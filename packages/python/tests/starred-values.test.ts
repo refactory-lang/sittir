@@ -4,7 +4,7 @@ import { sharedEngine } from '@semmetree/common/testing';
 import python from '../src/index.ts';
 
 const py = await sharedEngine(() => createEngine(python, { api: 'portable' }));
-const valueOf = (source: string): unknown => (py.parse(source).statements![0]! as { readonly value?: unknown }).value;
+const valueOf = (source: string): unknown => (py.parse(source).statements![0]! as { readonly right?: unknown }).right;
 
 describe('a tuple without parentheses on the right side holds expressions', () => {
 	it.each([

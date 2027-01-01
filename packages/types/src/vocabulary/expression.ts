@@ -31,9 +31,11 @@ export namespace Expression {
 		// claimed by prt
 		readonly $path: K;
 		readonly left?: Slot<G, K, 'left', V.Pattern.AnyWithExpression<G> | string>;
-		readonly right?: Slot<G, K, 'right', V.Expression.Any<G>>;
+		readonly right?: Slot<G, K, 'right', V.Expression.Any<G> | V.Declaration.Constant<G>>;
 	}
 	export namespace Assignment {
+		/** The form an assignment built on its own has, by the name a language's bindings give it: Python's `(assignment_untyped …) @expression.assignment.Statement` is `x = a`, and `x := a` stands only inside an expression. */
+		export type DefaultForm = 'Statement';
 		export interface Compound<G extends GrammarMap, K extends Under<'expression.assignment.compound'> = 'expression.assignment.compound'> extends SubKindOf<V.Expression.Assignment<G, K>, 'left' | 'right'> {
 			// claimed by prt
 			readonly $path: K;

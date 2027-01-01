@@ -114,7 +114,7 @@ pub enum AnyNode {
     DecoratedDefinition(Box<DecoratedDefinitionNode>),
     #[kind(kind::BLOCK)]
     Block(BlockNode),
-    #[kind(kind::EXPRESSION_LIST)]
+    #[kind(display(kind::EXPRESSION_LIST))]
     ExpressionList(ExpressionListNode),
     #[kind(display(kind::DOTTED_NAME))]
     DottedName(DottedNameNode),
@@ -2635,8 +2635,6 @@ pub enum ExpressionNode {
     PrimaryExpression(PrimaryExpressionNode),
     #[kind(kind::CONDITIONAL_EXPRESSION)]
     ConditionalExpression(ConditionalExpressionNode),
-    #[kind(kind::NAMED_EXPRESSION)]
-    NamedExpression(NamedExpressionNode),
     #[node(verbatim)]
     Verbatim(VerbatimNode),
 }
@@ -2650,7 +2648,6 @@ impl ::semmetree_core::prepare::Prepare for ExpressionNode {
             ExpressionNode::Lambda(t) => t.prepare(ctx),
             ExpressionNode::PrimaryExpression(t) => t.prepare(ctx),
             ExpressionNode::ConditionalExpression(t) => t.prepare(ctx),
-            ExpressionNode::NamedExpression(t) => t.prepare(ctx),
             ExpressionNode::Verbatim(t) => t.prepare(ctx),
         }
     }
@@ -2662,7 +2659,6 @@ impl ::semmetree_core::prepare::Prepare for ExpressionNode {
             ExpressionNode::Lambda(t) => t.gap_edges(),
             ExpressionNode::PrimaryExpression(t) => t.gap_edges(),
             ExpressionNode::ConditionalExpression(t) => t.gap_edges(),
-            ExpressionNode::NamedExpression(t) => t.gap_edges(),
             ExpressionNode::Verbatim(t) => t.gap_edges(),
         }
     }
@@ -2674,7 +2670,6 @@ impl ::semmetree_core::prepare::Prepare for ExpressionNode {
             ExpressionNode::Lambda(t) => t.source_coordinate(),
             ExpressionNode::PrimaryExpression(t) => t.source_coordinate(),
             ExpressionNode::ConditionalExpression(t) => t.source_coordinate(),
-            ExpressionNode::NamedExpression(t) => t.source_coordinate(),
             ExpressionNode::Verbatim(t) => t.source_coordinate(),
         }
     }
@@ -2695,7 +2690,6 @@ impl ::semmetree_core::view::KindOf for ExpressionNode {
             Self::Lambda(inner) => inner.kind_in(kinds),
             Self::PrimaryExpression(inner) => inner.kind_in(kinds),
             Self::ConditionalExpression(inner) => inner.kind_in(kinds),
-            Self::NamedExpression(inner) => inner.kind_in(kinds),
             Self::Verbatim(_) => false,
         }
     }
@@ -2717,7 +2711,6 @@ impl ::semmetree_core::view::KindOf for ExpressionNodeRecord<'_> {
             Self::Lambda(inner) => inner.kind_in(kinds),
             Self::PrimaryExpression(inner) => inner.kind_in(kinds),
             Self::ConditionalExpression(inner) => inner.kind_in(kinds),
-            Self::NamedExpression(inner) => inner.kind_in(kinds),
             Self::Verbatim(_) => false,
         }
     }
@@ -4648,8 +4641,6 @@ pub enum ExpressionStatementContentNodeSlot {
     GeneratorExpression(GeneratorExpressionNode),
     #[kind(kind::CONDITIONAL_EXPRESSION)]
     ConditionalExpression(ConditionalExpressionNode),
-    #[kind(kind::NAMED_EXPRESSION)]
-    NamedExpression(NamedExpressionNode),
     #[kind(kind::EXPRESSION_STATEMENT_TUPLE)]
     ExpressionStatementTuple(ExpressionStatementTupleNode),
     #[kind(kind::ASSIGNMENT_UNTYPED)]
@@ -4718,7 +4709,6 @@ impl ::semmetree_core::prepare::Prepare for ExpressionStatementContentNodeSlot {
             ExpressionStatementContentNodeSlot::ParenthesizedExpression(t) => t.prepare(ctx),
             ExpressionStatementContentNodeSlot::GeneratorExpression(t) => t.prepare(ctx),
             ExpressionStatementContentNodeSlot::ConditionalExpression(t) => t.prepare(ctx),
-            ExpressionStatementContentNodeSlot::NamedExpression(t) => t.prepare(ctx),
             ExpressionStatementContentNodeSlot::ExpressionStatementTuple(t) => t.prepare(ctx),
             ExpressionStatementContentNodeSlot::AssignmentUntyped(t) => t.prepare(ctx),
             ExpressionStatementContentNodeSlot::AssignmentUninitialized(t) => t.prepare(ctx),
@@ -4771,7 +4761,6 @@ impl ::semmetree_core::prepare::Prepare for ExpressionStatementContentNodeSlot {
             ExpressionStatementContentNodeSlot::ParenthesizedExpression(t) => t.gap_edges(),
             ExpressionStatementContentNodeSlot::GeneratorExpression(t) => t.gap_edges(),
             ExpressionStatementContentNodeSlot::ConditionalExpression(t) => t.gap_edges(),
-            ExpressionStatementContentNodeSlot::NamedExpression(t) => t.gap_edges(),
             ExpressionStatementContentNodeSlot::ExpressionStatementTuple(t) => t.gap_edges(),
             ExpressionStatementContentNodeSlot::AssignmentUntyped(t) => t.gap_edges(),
             ExpressionStatementContentNodeSlot::AssignmentUninitialized(t) => t.gap_edges(),
@@ -4824,7 +4813,6 @@ impl ::semmetree_core::prepare::Prepare for ExpressionStatementContentNodeSlot {
             ExpressionStatementContentNodeSlot::ParenthesizedExpression(t) => t.source_coordinate(),
             ExpressionStatementContentNodeSlot::GeneratorExpression(t) => t.source_coordinate(),
             ExpressionStatementContentNodeSlot::ConditionalExpression(t) => t.source_coordinate(),
-            ExpressionStatementContentNodeSlot::NamedExpression(t) => t.source_coordinate(),
             ExpressionStatementContentNodeSlot::ExpressionStatementTuple(t) => t.source_coordinate(),
             ExpressionStatementContentNodeSlot::AssignmentUntyped(t) => t.source_coordinate(),
             ExpressionStatementContentNodeSlot::AssignmentUninitialized(t) => t.source_coordinate(),
@@ -4886,7 +4874,6 @@ impl ::semmetree_core::view::KindOf for ExpressionStatementContentNodeSlot {
             Self::ParenthesizedExpression(inner) => inner.kind_in(kinds),
             Self::GeneratorExpression(inner) => inner.kind_in(kinds),
             Self::ConditionalExpression(inner) => inner.kind_in(kinds),
-            Self::NamedExpression(inner) => inner.kind_in(kinds),
             Self::ExpressionStatementTuple(inner) => inner.kind_in(kinds),
             Self::AssignmentUntyped(inner) => inner.kind_in(kinds),
             Self::AssignmentUninitialized(inner) => inner.kind_in(kinds),
@@ -4942,7 +4929,6 @@ impl ::semmetree_core::render::Render for ExpressionStatementContentNodeSlot {
             ExpressionStatementContentNodeSlot::ParenthesizedExpression(inner) => inner.render(w),
             ExpressionStatementContentNodeSlot::GeneratorExpression(inner) => inner.render(w),
             ExpressionStatementContentNodeSlot::ConditionalExpression(inner) => inner.render(w),
-            ExpressionStatementContentNodeSlot::NamedExpression(inner) => inner.render(w),
             ExpressionStatementContentNodeSlot::ExpressionStatementTuple(inner) => inner.render(w),
             ExpressionStatementContentNodeSlot::AssignmentUntyped(inner) => inner.render(w),
             ExpressionStatementContentNodeSlot::AssignmentUninitialized(inner) => inner.render(w),
@@ -4999,7 +4985,6 @@ impl ::semmetree_core::view::KindOf for ExpressionStatementContentNodeSlotRecord
             Self::ParenthesizedExpression(inner) => inner.kind_in(kinds),
             Self::GeneratorExpression(inner) => inner.kind_in(kinds),
             Self::ConditionalExpression(inner) => inner.kind_in(kinds),
-            Self::NamedExpression(inner) => inner.kind_in(kinds),
             Self::ExpressionStatementTuple(inner) => inner.kind_in(kinds),
             Self::AssignmentUntyped(inner) => inner.kind_in(kinds),
             Self::AssignmentUninitialized(inner) => inner.kind_in(kinds),
@@ -5055,7 +5040,6 @@ impl ::semmetree_core::render::Render for ExpressionStatementContentNodeSlotReco
             ExpressionStatementContentNodeSlotRecord::ParenthesizedExpression(inner) => inner.render(w),
             ExpressionStatementContentNodeSlotRecord::GeneratorExpression(inner) => inner.render(w),
             ExpressionStatementContentNodeSlotRecord::ConditionalExpression(inner) => inner.render(w),
-            ExpressionStatementContentNodeSlotRecord::NamedExpression(inner) => inner.render(w),
             ExpressionStatementContentNodeSlotRecord::ExpressionStatementTuple(inner) => inner.render(w),
             ExpressionStatementContentNodeSlotRecord::AssignmentUntyped(inner) => inner.render(w),
             ExpressionStatementContentNodeSlotRecord::AssignmentUninitialized(inner) => inner.render(w),
@@ -5149,9 +5133,7 @@ pub enum ReturnStatementExpressionsNodeSlot {
     GeneratorExpression(GeneratorExpressionNode),
     #[kind(kind::CONDITIONAL_EXPRESSION)]
     ConditionalExpression(ConditionalExpressionNode),
-    #[kind(kind::NAMED_EXPRESSION)]
-    NamedExpression(NamedExpressionNode),
-    #[kind(kind::EXPRESSION_LIST)]
+    #[kind(kind::_EXPRESSION_LIST_WITHOUT_NAMED, display(kind::EXPRESSION_LIST))]
     ExpressionList(ExpressionListNode),
     #[kind(kind::TRUE)]
     #[node(edged)]
@@ -5209,7 +5191,6 @@ impl ::semmetree_core::prepare::Prepare for ReturnStatementExpressionsNodeSlot {
             ReturnStatementExpressionsNodeSlot::ParenthesizedExpression(t) => t.prepare(ctx),
             ReturnStatementExpressionsNodeSlot::GeneratorExpression(t) => t.prepare(ctx),
             ReturnStatementExpressionsNodeSlot::ConditionalExpression(t) => t.prepare(ctx),
-            ReturnStatementExpressionsNodeSlot::NamedExpression(t) => t.prepare(ctx),
             ReturnStatementExpressionsNodeSlot::ExpressionList(t) => t.prepare(ctx),
             ReturnStatementExpressionsNodeSlot::True(_) => Ok(()),
             ReturnStatementExpressionsNodeSlot::False(_) => Ok(()),
@@ -5257,7 +5238,6 @@ impl ::semmetree_core::prepare::Prepare for ReturnStatementExpressionsNodeSlot {
             ReturnStatementExpressionsNodeSlot::ParenthesizedExpression(t) => t.gap_edges(),
             ReturnStatementExpressionsNodeSlot::GeneratorExpression(t) => t.gap_edges(),
             ReturnStatementExpressionsNodeSlot::ConditionalExpression(t) => t.gap_edges(),
-            ReturnStatementExpressionsNodeSlot::NamedExpression(t) => t.gap_edges(),
             ReturnStatementExpressionsNodeSlot::ExpressionList(t) => t.gap_edges(),
             ReturnStatementExpressionsNodeSlot::True(edges) => Some(edges),
             ReturnStatementExpressionsNodeSlot::False(edges) => Some(edges),
@@ -5305,7 +5285,6 @@ impl ::semmetree_core::prepare::Prepare for ReturnStatementExpressionsNodeSlot {
             ReturnStatementExpressionsNodeSlot::ParenthesizedExpression(t) => t.source_coordinate(),
             ReturnStatementExpressionsNodeSlot::GeneratorExpression(t) => t.source_coordinate(),
             ReturnStatementExpressionsNodeSlot::ConditionalExpression(t) => t.source_coordinate(),
-            ReturnStatementExpressionsNodeSlot::NamedExpression(t) => t.source_coordinate(),
             ReturnStatementExpressionsNodeSlot::ExpressionList(t) => t.source_coordinate(),
             ReturnStatementExpressionsNodeSlot::True(_) => None,
             ReturnStatementExpressionsNodeSlot::False(_) => None,
@@ -5362,7 +5341,6 @@ impl ::semmetree_core::view::KindOf for ReturnStatementExpressionsNodeSlot {
             Self::ParenthesizedExpression(inner) => inner.kind_in(kinds),
             Self::GeneratorExpression(inner) => inner.kind_in(kinds),
             Self::ConditionalExpression(inner) => inner.kind_in(kinds),
-            Self::NamedExpression(inner) => inner.kind_in(kinds),
             Self::ExpressionList(inner) => inner.kind_in(kinds),
             Self::True(_) => [::semmetree_core::types::KindId(70)].iter().any(|k| kinds.contains(k)),
             Self::False(_) => [::semmetree_core::types::KindId(71)].iter().any(|k| kinds.contains(k)),
@@ -5413,7 +5391,6 @@ impl ::semmetree_core::render::Render for ReturnStatementExpressionsNodeSlot {
             ReturnStatementExpressionsNodeSlot::ParenthesizedExpression(inner) => inner.render(w),
             ReturnStatementExpressionsNodeSlot::GeneratorExpression(inner) => inner.render(w),
             ReturnStatementExpressionsNodeSlot::ConditionalExpression(inner) => inner.render(w),
-            ReturnStatementExpressionsNodeSlot::NamedExpression(inner) => inner.render(w),
             ReturnStatementExpressionsNodeSlot::ExpressionList(inner) => inner.render(w),
             ReturnStatementExpressionsNodeSlot::True(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(70), edges, w, render_true),
             ReturnStatementExpressionsNodeSlot::False(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(71), edges, w, render_false),
@@ -5465,7 +5442,6 @@ impl ::semmetree_core::view::KindOf for ReturnStatementExpressionsNodeSlotRecord
             Self::ParenthesizedExpression(inner) => inner.kind_in(kinds),
             Self::GeneratorExpression(inner) => inner.kind_in(kinds),
             Self::ConditionalExpression(inner) => inner.kind_in(kinds),
-            Self::NamedExpression(inner) => inner.kind_in(kinds),
             Self::ExpressionList(inner) => inner.kind_in(kinds),
             Self::True(_) => [::semmetree_core::types::KindId(70)].iter().any(|k| kinds.contains(k)),
             Self::False(_) => [::semmetree_core::types::KindId(71)].iter().any(|k| kinds.contains(k)),
@@ -5516,13 +5492,459 @@ impl ::semmetree_core::render::Render for ReturnStatementExpressionsNodeSlotReco
             ReturnStatementExpressionsNodeSlotRecord::ParenthesizedExpression(inner) => inner.render(w),
             ReturnStatementExpressionsNodeSlotRecord::GeneratorExpression(inner) => inner.render(w),
             ReturnStatementExpressionsNodeSlotRecord::ConditionalExpression(inner) => inner.render(w),
-            ReturnStatementExpressionsNodeSlotRecord::NamedExpression(inner) => inner.render(w),
             ReturnStatementExpressionsNodeSlotRecord::ExpressionList(inner) => inner.render(w),
             ReturnStatementExpressionsNodeSlotRecord::True(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(70), edges, w, render_true),
             ReturnStatementExpressionsNodeSlotRecord::False(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(71), edges, w, render_false),
             ReturnStatementExpressionsNodeSlotRecord::None(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(72), edges, w, render_none),
             ReturnStatementExpressionsNodeSlotRecord::Ellipsis(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(64), edges, w, render_ellipsis),
             ReturnStatementExpressionsNodeSlotRecord::Verbatim(inner) => inner.render(w),
+        }
+    }
+}
+}
+
+#[derive(Debug, Clone, PartialEq,::semmetree_core::Node)]
+#[node(choice, stamp = kind::decided_kind, view = IfStatementConditionNodeSlotRecord)]
+pub enum IfStatementConditionNodeSlot {
+    #[kind(kind::COMPARISON_OPERATOR)]
+    ComparisonOperator(ComparisonOperatorNode),
+    #[kind(kind::NOT_OPERATOR)]
+    NotOperator(NotOperatorNode),
+    #[kind(kind::BOOLEAN_OPERATOR)]
+    BooleanOperator(BooleanOperatorNode),
+    #[kind(kind::LAMBDA)]
+    Lambda(LambdaNode),
+    #[kind(kind::AWAIT)]
+    Await(AwaitNode),
+    #[kind(kind::BINARY_OPERATOR)]
+    BinaryOperator(BinaryOperatorNode),
+    #[kind(kind::IDENTIFIER)]
+    Identifier(IdentifierNode),
+    #[kind(kind::STRING)]
+    String(StringNode),
+    #[kind(kind::CONCATENATED_STRING)]
+    ConcatenatedString(ConcatenatedStringNode),
+    #[kind(kind::INTEGER_HEX_LONG)]
+    IntegerHexLong(IntegerHexLongNode),
+    #[kind(kind::INTEGER_HEX_PLAIN)]
+    IntegerHexPlain(IntegerHexPlainNode),
+    #[kind(kind::INTEGER_OCTAL_LONG)]
+    IntegerOctalLong(IntegerOctalLongNode),
+    #[kind(kind::INTEGER_OCTAL_PLAIN)]
+    IntegerOctalPlain(IntegerOctalPlainNode),
+    #[kind(kind::INTEGER_BINARY_LONG)]
+    IntegerBinaryLong(IntegerBinaryLongNode),
+    #[kind(kind::INTEGER_BINARY_PLAIN)]
+    IntegerBinaryPlain(IntegerBinaryPlainNode),
+    #[kind(kind::INTEGER_LEGACY_OCTAL_LONG)]
+    IntegerLegacyOctalLong(IntegerLegacyOctalLongNode),
+    #[kind(kind::INTEGER_LEGACY_OCTAL_PLAIN)]
+    IntegerLegacyOctalPlain(IntegerLegacyOctalPlainNode),
+    #[kind(kind::INTEGER_DECIMAL_LONG)]
+    IntegerDecimalLong(IntegerDecimalLongNode),
+    #[kind(kind::INTEGER_DECIMAL_IMAGINARY)]
+    IntegerDecimalImaginary(IntegerDecimalImaginaryNode),
+    #[kind(kind::INTEGER_DECIMAL_PLAIN)]
+    IntegerDecimalPlain(IntegerDecimalPlainNode),
+    #[kind(kind::FLOAT_POINT)]
+    FloatPoint(FloatPointNode),
+    #[kind(kind::FLOAT_LEADING_POINT)]
+    FloatLeadingPoint(FloatLeadingPointNode),
+    #[kind(kind::FLOAT_SCIENTIFIC)]
+    FloatScientific(FloatScientificNode),
+    #[kind(kind::UNARY_OPERATOR)]
+    UnaryOperator(UnaryOperatorNode),
+    #[kind(kind::ATTRIBUTE)]
+    Attribute(AttributeNode),
+    #[kind(kind::SUBSCRIPT)]
+    Subscript(SubscriptNode),
+    #[kind(kind::CALL)]
+    Call(CallNode),
+    #[kind(kind::LIST)]
+    List(ListNode),
+    #[kind(kind::LIST_COMPREHENSION)]
+    ListComprehension(ListComprehensionNode),
+    #[kind(kind::DICTIONARY)]
+    Dictionary(DictionaryNode),
+    #[kind(kind::DICTIONARY_COMPREHENSION)]
+    DictionaryComprehension(DictionaryComprehensionNode),
+    #[kind(kind::SET)]
+    Set(SetNode),
+    #[kind(kind::SET_COMPREHENSION)]
+    SetComprehension(SetComprehensionNode),
+    #[kind(kind::TUPLE)]
+    Tuple(TupleNode),
+    #[kind(kind::PARENTHESIZED_EXPRESSION)]
+    ParenthesizedExpression(ParenthesizedExpressionNode),
+    #[kind(kind::GENERATOR_EXPRESSION)]
+    GeneratorExpression(GeneratorExpressionNode),
+    #[kind(kind::CONDITIONAL_EXPRESSION)]
+    ConditionalExpression(ConditionalExpressionNode),
+    #[kind(kind::NAMED_EXPRESSION)]
+    NamedExpression(NamedExpressionNode),
+    #[kind(kind::TRUE)]
+    #[node(edged)]
+    True(::semmetree_core::options::Edges),
+    #[kind(kind::FALSE)]
+    #[node(edged)]
+    False(::semmetree_core::options::Edges),
+    #[kind(kind::NONE)]
+    #[node(edged)]
+    None(::semmetree_core::options::Edges),
+    #[kind(kind::ELLIPSIS)]
+    #[node(edged)]
+    Ellipsis(::semmetree_core::options::Edges),
+    #[node(verbatim)]
+    Verbatim(VerbatimNode),
+}
+
+impl ::semmetree_core::prepare::Prepare for IfStatementConditionNodeSlot {
+    fn prepare(&mut self, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
+        match self {
+            IfStatementConditionNodeSlot::ComparisonOperator(t) => t.prepare(ctx),
+            IfStatementConditionNodeSlot::NotOperator(t) => t.prepare(ctx),
+            IfStatementConditionNodeSlot::BooleanOperator(t) => t.prepare(ctx),
+            IfStatementConditionNodeSlot::Lambda(t) => t.prepare(ctx),
+            IfStatementConditionNodeSlot::Await(t) => t.prepare(ctx),
+            IfStatementConditionNodeSlot::BinaryOperator(t) => t.prepare(ctx),
+            IfStatementConditionNodeSlot::Identifier(t) => t.prepare(ctx),
+            IfStatementConditionNodeSlot::String(t) => t.prepare(ctx),
+            IfStatementConditionNodeSlot::ConcatenatedString(t) => t.prepare(ctx),
+            IfStatementConditionNodeSlot::IntegerHexLong(t) => t.prepare(ctx),
+            IfStatementConditionNodeSlot::IntegerHexPlain(t) => t.prepare(ctx),
+            IfStatementConditionNodeSlot::IntegerOctalLong(t) => t.prepare(ctx),
+            IfStatementConditionNodeSlot::IntegerOctalPlain(t) => t.prepare(ctx),
+            IfStatementConditionNodeSlot::IntegerBinaryLong(t) => t.prepare(ctx),
+            IfStatementConditionNodeSlot::IntegerBinaryPlain(t) => t.prepare(ctx),
+            IfStatementConditionNodeSlot::IntegerLegacyOctalLong(t) => t.prepare(ctx),
+            IfStatementConditionNodeSlot::IntegerLegacyOctalPlain(t) => t.prepare(ctx),
+            IfStatementConditionNodeSlot::IntegerDecimalLong(t) => t.prepare(ctx),
+            IfStatementConditionNodeSlot::IntegerDecimalImaginary(t) => t.prepare(ctx),
+            IfStatementConditionNodeSlot::IntegerDecimalPlain(t) => t.prepare(ctx),
+            IfStatementConditionNodeSlot::FloatPoint(t) => t.prepare(ctx),
+            IfStatementConditionNodeSlot::FloatLeadingPoint(t) => t.prepare(ctx),
+            IfStatementConditionNodeSlot::FloatScientific(t) => t.prepare(ctx),
+            IfStatementConditionNodeSlot::UnaryOperator(t) => t.prepare(ctx),
+            IfStatementConditionNodeSlot::Attribute(t) => t.prepare(ctx),
+            IfStatementConditionNodeSlot::Subscript(t) => t.prepare(ctx),
+            IfStatementConditionNodeSlot::Call(t) => t.prepare(ctx),
+            IfStatementConditionNodeSlot::List(t) => t.prepare(ctx),
+            IfStatementConditionNodeSlot::ListComprehension(t) => t.prepare(ctx),
+            IfStatementConditionNodeSlot::Dictionary(t) => t.prepare(ctx),
+            IfStatementConditionNodeSlot::DictionaryComprehension(t) => t.prepare(ctx),
+            IfStatementConditionNodeSlot::Set(t) => t.prepare(ctx),
+            IfStatementConditionNodeSlot::SetComprehension(t) => t.prepare(ctx),
+            IfStatementConditionNodeSlot::Tuple(t) => t.prepare(ctx),
+            IfStatementConditionNodeSlot::ParenthesizedExpression(t) => t.prepare(ctx),
+            IfStatementConditionNodeSlot::GeneratorExpression(t) => t.prepare(ctx),
+            IfStatementConditionNodeSlot::ConditionalExpression(t) => t.prepare(ctx),
+            IfStatementConditionNodeSlot::NamedExpression(t) => t.prepare(ctx),
+            IfStatementConditionNodeSlot::True(_) => Ok(()),
+            IfStatementConditionNodeSlot::False(_) => Ok(()),
+            IfStatementConditionNodeSlot::None(_) => Ok(()),
+            IfStatementConditionNodeSlot::Ellipsis(_) => Ok(()),
+            IfStatementConditionNodeSlot::Verbatim(t) => t.prepare(ctx),
+        }
+    }
+    fn gap_edges(&mut self) -> Option<&mut ::semmetree_core::options::Edges> {
+        match self {
+            IfStatementConditionNodeSlot::ComparisonOperator(t) => t.gap_edges(),
+            IfStatementConditionNodeSlot::NotOperator(t) => t.gap_edges(),
+            IfStatementConditionNodeSlot::BooleanOperator(t) => t.gap_edges(),
+            IfStatementConditionNodeSlot::Lambda(t) => t.gap_edges(),
+            IfStatementConditionNodeSlot::Await(t) => t.gap_edges(),
+            IfStatementConditionNodeSlot::BinaryOperator(t) => t.gap_edges(),
+            IfStatementConditionNodeSlot::Identifier(t) => t.gap_edges(),
+            IfStatementConditionNodeSlot::String(t) => t.gap_edges(),
+            IfStatementConditionNodeSlot::ConcatenatedString(t) => t.gap_edges(),
+            IfStatementConditionNodeSlot::IntegerHexLong(t) => t.gap_edges(),
+            IfStatementConditionNodeSlot::IntegerHexPlain(t) => t.gap_edges(),
+            IfStatementConditionNodeSlot::IntegerOctalLong(t) => t.gap_edges(),
+            IfStatementConditionNodeSlot::IntegerOctalPlain(t) => t.gap_edges(),
+            IfStatementConditionNodeSlot::IntegerBinaryLong(t) => t.gap_edges(),
+            IfStatementConditionNodeSlot::IntegerBinaryPlain(t) => t.gap_edges(),
+            IfStatementConditionNodeSlot::IntegerLegacyOctalLong(t) => t.gap_edges(),
+            IfStatementConditionNodeSlot::IntegerLegacyOctalPlain(t) => t.gap_edges(),
+            IfStatementConditionNodeSlot::IntegerDecimalLong(t) => t.gap_edges(),
+            IfStatementConditionNodeSlot::IntegerDecimalImaginary(t) => t.gap_edges(),
+            IfStatementConditionNodeSlot::IntegerDecimalPlain(t) => t.gap_edges(),
+            IfStatementConditionNodeSlot::FloatPoint(t) => t.gap_edges(),
+            IfStatementConditionNodeSlot::FloatLeadingPoint(t) => t.gap_edges(),
+            IfStatementConditionNodeSlot::FloatScientific(t) => t.gap_edges(),
+            IfStatementConditionNodeSlot::UnaryOperator(t) => t.gap_edges(),
+            IfStatementConditionNodeSlot::Attribute(t) => t.gap_edges(),
+            IfStatementConditionNodeSlot::Subscript(t) => t.gap_edges(),
+            IfStatementConditionNodeSlot::Call(t) => t.gap_edges(),
+            IfStatementConditionNodeSlot::List(t) => t.gap_edges(),
+            IfStatementConditionNodeSlot::ListComprehension(t) => t.gap_edges(),
+            IfStatementConditionNodeSlot::Dictionary(t) => t.gap_edges(),
+            IfStatementConditionNodeSlot::DictionaryComprehension(t) => t.gap_edges(),
+            IfStatementConditionNodeSlot::Set(t) => t.gap_edges(),
+            IfStatementConditionNodeSlot::SetComprehension(t) => t.gap_edges(),
+            IfStatementConditionNodeSlot::Tuple(t) => t.gap_edges(),
+            IfStatementConditionNodeSlot::ParenthesizedExpression(t) => t.gap_edges(),
+            IfStatementConditionNodeSlot::GeneratorExpression(t) => t.gap_edges(),
+            IfStatementConditionNodeSlot::ConditionalExpression(t) => t.gap_edges(),
+            IfStatementConditionNodeSlot::NamedExpression(t) => t.gap_edges(),
+            IfStatementConditionNodeSlot::True(edges) => Some(edges),
+            IfStatementConditionNodeSlot::False(edges) => Some(edges),
+            IfStatementConditionNodeSlot::None(edges) => Some(edges),
+            IfStatementConditionNodeSlot::Ellipsis(edges) => Some(edges),
+            IfStatementConditionNodeSlot::Verbatim(t) => t.gap_edges(),
+        }
+    }
+    fn source_coordinate(&self) -> Option<&::semmetree_core::slot::NodeCoordinate> {
+        match self {
+            IfStatementConditionNodeSlot::ComparisonOperator(t) => t.source_coordinate(),
+            IfStatementConditionNodeSlot::NotOperator(t) => t.source_coordinate(),
+            IfStatementConditionNodeSlot::BooleanOperator(t) => t.source_coordinate(),
+            IfStatementConditionNodeSlot::Lambda(t) => t.source_coordinate(),
+            IfStatementConditionNodeSlot::Await(t) => t.source_coordinate(),
+            IfStatementConditionNodeSlot::BinaryOperator(t) => t.source_coordinate(),
+            IfStatementConditionNodeSlot::Identifier(t) => t.source_coordinate(),
+            IfStatementConditionNodeSlot::String(t) => t.source_coordinate(),
+            IfStatementConditionNodeSlot::ConcatenatedString(t) => t.source_coordinate(),
+            IfStatementConditionNodeSlot::IntegerHexLong(t) => t.source_coordinate(),
+            IfStatementConditionNodeSlot::IntegerHexPlain(t) => t.source_coordinate(),
+            IfStatementConditionNodeSlot::IntegerOctalLong(t) => t.source_coordinate(),
+            IfStatementConditionNodeSlot::IntegerOctalPlain(t) => t.source_coordinate(),
+            IfStatementConditionNodeSlot::IntegerBinaryLong(t) => t.source_coordinate(),
+            IfStatementConditionNodeSlot::IntegerBinaryPlain(t) => t.source_coordinate(),
+            IfStatementConditionNodeSlot::IntegerLegacyOctalLong(t) => t.source_coordinate(),
+            IfStatementConditionNodeSlot::IntegerLegacyOctalPlain(t) => t.source_coordinate(),
+            IfStatementConditionNodeSlot::IntegerDecimalLong(t) => t.source_coordinate(),
+            IfStatementConditionNodeSlot::IntegerDecimalImaginary(t) => t.source_coordinate(),
+            IfStatementConditionNodeSlot::IntegerDecimalPlain(t) => t.source_coordinate(),
+            IfStatementConditionNodeSlot::FloatPoint(t) => t.source_coordinate(),
+            IfStatementConditionNodeSlot::FloatLeadingPoint(t) => t.source_coordinate(),
+            IfStatementConditionNodeSlot::FloatScientific(t) => t.source_coordinate(),
+            IfStatementConditionNodeSlot::UnaryOperator(t) => t.source_coordinate(),
+            IfStatementConditionNodeSlot::Attribute(t) => t.source_coordinate(),
+            IfStatementConditionNodeSlot::Subscript(t) => t.source_coordinate(),
+            IfStatementConditionNodeSlot::Call(t) => t.source_coordinate(),
+            IfStatementConditionNodeSlot::List(t) => t.source_coordinate(),
+            IfStatementConditionNodeSlot::ListComprehension(t) => t.source_coordinate(),
+            IfStatementConditionNodeSlot::Dictionary(t) => t.source_coordinate(),
+            IfStatementConditionNodeSlot::DictionaryComprehension(t) => t.source_coordinate(),
+            IfStatementConditionNodeSlot::Set(t) => t.source_coordinate(),
+            IfStatementConditionNodeSlot::SetComprehension(t) => t.source_coordinate(),
+            IfStatementConditionNodeSlot::Tuple(t) => t.source_coordinate(),
+            IfStatementConditionNodeSlot::ParenthesizedExpression(t) => t.source_coordinate(),
+            IfStatementConditionNodeSlot::GeneratorExpression(t) => t.source_coordinate(),
+            IfStatementConditionNodeSlot::ConditionalExpression(t) => t.source_coordinate(),
+            IfStatementConditionNodeSlot::NamedExpression(t) => t.source_coordinate(),
+            IfStatementConditionNodeSlot::True(_) => None,
+            IfStatementConditionNodeSlot::False(_) => None,
+            IfStatementConditionNodeSlot::None(_) => None,
+            IfStatementConditionNodeSlot::Ellipsis(_) => None,
+            IfStatementConditionNodeSlot::Verbatim(t) => t.source_coordinate(),
+        }
+    }
+    fn read_coordinate(cursor: &mut ::semmetree_core::tree_sitter::TreeCursor<'_>, ctx: &mut ::semmetree_core::read::ReadCtx<'_>) -> Option<Result<Self, ::semmetree_core::read::ReadError>> {
+        Some(::semmetree_core::read::read_coordinate(cursor, ctx))
+    }
+    fn reads_record(grammar: ::semmetree_core::types::KindId, display: ::semmetree_core::types::KindId) -> bool {
+        <Self as ::semmetree_core::read::ReadNode>::router(grammar, display).is_some()
+    }
+}
+
+impl ::semmetree_core::view::KindOf for IfStatementConditionNodeSlot {
+    fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
+        match self {
+            Self::ComparisonOperator(inner) => inner.kind_in(kinds),
+            Self::NotOperator(inner) => inner.kind_in(kinds),
+            Self::BooleanOperator(inner) => inner.kind_in(kinds),
+            Self::Lambda(inner) => inner.kind_in(kinds),
+            Self::Await(inner) => inner.kind_in(kinds),
+            Self::BinaryOperator(inner) => inner.kind_in(kinds),
+            Self::Identifier(inner) => inner.kind_in(kinds),
+            Self::String(inner) => inner.kind_in(kinds),
+            Self::ConcatenatedString(inner) => inner.kind_in(kinds),
+            Self::IntegerHexLong(inner) => inner.kind_in(kinds),
+            Self::IntegerHexPlain(inner) => inner.kind_in(kinds),
+            Self::IntegerOctalLong(inner) => inner.kind_in(kinds),
+            Self::IntegerOctalPlain(inner) => inner.kind_in(kinds),
+            Self::IntegerBinaryLong(inner) => inner.kind_in(kinds),
+            Self::IntegerBinaryPlain(inner) => inner.kind_in(kinds),
+            Self::IntegerLegacyOctalLong(inner) => inner.kind_in(kinds),
+            Self::IntegerLegacyOctalPlain(inner) => inner.kind_in(kinds),
+            Self::IntegerDecimalLong(inner) => inner.kind_in(kinds),
+            Self::IntegerDecimalImaginary(inner) => inner.kind_in(kinds),
+            Self::IntegerDecimalPlain(inner) => inner.kind_in(kinds),
+            Self::FloatPoint(inner) => inner.kind_in(kinds),
+            Self::FloatLeadingPoint(inner) => inner.kind_in(kinds),
+            Self::FloatScientific(inner) => inner.kind_in(kinds),
+            Self::UnaryOperator(inner) => inner.kind_in(kinds),
+            Self::Attribute(inner) => inner.kind_in(kinds),
+            Self::Subscript(inner) => inner.kind_in(kinds),
+            Self::Call(inner) => inner.kind_in(kinds),
+            Self::List(inner) => inner.kind_in(kinds),
+            Self::ListComprehension(inner) => inner.kind_in(kinds),
+            Self::Dictionary(inner) => inner.kind_in(kinds),
+            Self::DictionaryComprehension(inner) => inner.kind_in(kinds),
+            Self::Set(inner) => inner.kind_in(kinds),
+            Self::SetComprehension(inner) => inner.kind_in(kinds),
+            Self::Tuple(inner) => inner.kind_in(kinds),
+            Self::ParenthesizedExpression(inner) => inner.kind_in(kinds),
+            Self::GeneratorExpression(inner) => inner.kind_in(kinds),
+            Self::ConditionalExpression(inner) => inner.kind_in(kinds),
+            Self::NamedExpression(inner) => inner.kind_in(kinds),
+            Self::True(_) => [::semmetree_core::types::KindId(70)].iter().any(|k| kinds.contains(k)),
+            Self::False(_) => [::semmetree_core::types::KindId(71)].iter().any(|k| kinds.contains(k)),
+            Self::None(_) => [::semmetree_core::types::KindId(72)].iter().any(|k| kinds.contains(k)),
+            Self::Ellipsis(_) => [::semmetree_core::types::KindId(64)].iter().any(|k| kinds.contains(k)),
+            Self::Verbatim(_) => [::semmetree_core::types::KindId(1), ::semmetree_core::types::KindId(101)].iter().any(|k| kinds.contains(k)),
+        }
+    }
+}
+
+impl ::semmetree_core::render::Render for IfStatementConditionNodeSlot {
+    fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
+        match self {
+            IfStatementConditionNodeSlot::ComparisonOperator(inner) => inner.render(w),
+            IfStatementConditionNodeSlot::NotOperator(inner) => inner.render(w),
+            IfStatementConditionNodeSlot::BooleanOperator(inner) => inner.render(w),
+            IfStatementConditionNodeSlot::Lambda(inner) => inner.render(w),
+            IfStatementConditionNodeSlot::Await(inner) => inner.render(w),
+            IfStatementConditionNodeSlot::BinaryOperator(inner) => inner.render(w),
+            IfStatementConditionNodeSlot::Identifier(inner) => inner.render(w),
+            IfStatementConditionNodeSlot::String(inner) => inner.render(w),
+            IfStatementConditionNodeSlot::ConcatenatedString(inner) => inner.render(w),
+            IfStatementConditionNodeSlot::IntegerHexLong(inner) => inner.render(w),
+            IfStatementConditionNodeSlot::IntegerHexPlain(inner) => inner.render(w),
+            IfStatementConditionNodeSlot::IntegerOctalLong(inner) => inner.render(w),
+            IfStatementConditionNodeSlot::IntegerOctalPlain(inner) => inner.render(w),
+            IfStatementConditionNodeSlot::IntegerBinaryLong(inner) => inner.render(w),
+            IfStatementConditionNodeSlot::IntegerBinaryPlain(inner) => inner.render(w),
+            IfStatementConditionNodeSlot::IntegerLegacyOctalLong(inner) => inner.render(w),
+            IfStatementConditionNodeSlot::IntegerLegacyOctalPlain(inner) => inner.render(w),
+            IfStatementConditionNodeSlot::IntegerDecimalLong(inner) => inner.render(w),
+            IfStatementConditionNodeSlot::IntegerDecimalImaginary(inner) => inner.render(w),
+            IfStatementConditionNodeSlot::IntegerDecimalPlain(inner) => inner.render(w),
+            IfStatementConditionNodeSlot::FloatPoint(inner) => inner.render(w),
+            IfStatementConditionNodeSlot::FloatLeadingPoint(inner) => inner.render(w),
+            IfStatementConditionNodeSlot::FloatScientific(inner) => inner.render(w),
+            IfStatementConditionNodeSlot::UnaryOperator(inner) => inner.render(w),
+            IfStatementConditionNodeSlot::Attribute(inner) => inner.render(w),
+            IfStatementConditionNodeSlot::Subscript(inner) => inner.render(w),
+            IfStatementConditionNodeSlot::Call(inner) => inner.render(w),
+            IfStatementConditionNodeSlot::List(inner) => inner.render(w),
+            IfStatementConditionNodeSlot::ListComprehension(inner) => inner.render(w),
+            IfStatementConditionNodeSlot::Dictionary(inner) => inner.render(w),
+            IfStatementConditionNodeSlot::DictionaryComprehension(inner) => inner.render(w),
+            IfStatementConditionNodeSlot::Set(inner) => inner.render(w),
+            IfStatementConditionNodeSlot::SetComprehension(inner) => inner.render(w),
+            IfStatementConditionNodeSlot::Tuple(inner) => inner.render(w),
+            IfStatementConditionNodeSlot::ParenthesizedExpression(inner) => inner.render(w),
+            IfStatementConditionNodeSlot::GeneratorExpression(inner) => inner.render(w),
+            IfStatementConditionNodeSlot::ConditionalExpression(inner) => inner.render(w),
+            IfStatementConditionNodeSlot::NamedExpression(inner) => inner.render(w),
+            IfStatementConditionNodeSlot::True(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(70), edges, w, render_true),
+            IfStatementConditionNodeSlot::False(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(71), edges, w, render_false),
+            IfStatementConditionNodeSlot::None(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(72), edges, w, render_none),
+            IfStatementConditionNodeSlot::Ellipsis(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(64), edges, w, render_ellipsis),
+            IfStatementConditionNodeSlot::Verbatim(inner) => inner.render(w),
+        }
+    }
+}
+
+::semmetree_core::records_codec! {
+impl ::semmetree_core::view::KindOf for IfStatementConditionNodeSlotRecord<'_> {
+    fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
+        match self {
+            Self::ComparisonOperator(inner) => inner.kind_in(kinds),
+            Self::NotOperator(inner) => inner.kind_in(kinds),
+            Self::BooleanOperator(inner) => inner.kind_in(kinds),
+            Self::Lambda(inner) => inner.kind_in(kinds),
+            Self::Await(inner) => inner.kind_in(kinds),
+            Self::BinaryOperator(inner) => inner.kind_in(kinds),
+            Self::Identifier(inner) => inner.kind_in(kinds),
+            Self::String(inner) => inner.kind_in(kinds),
+            Self::ConcatenatedString(inner) => inner.kind_in(kinds),
+            Self::IntegerHexLong(inner) => inner.kind_in(kinds),
+            Self::IntegerHexPlain(inner) => inner.kind_in(kinds),
+            Self::IntegerOctalLong(inner) => inner.kind_in(kinds),
+            Self::IntegerOctalPlain(inner) => inner.kind_in(kinds),
+            Self::IntegerBinaryLong(inner) => inner.kind_in(kinds),
+            Self::IntegerBinaryPlain(inner) => inner.kind_in(kinds),
+            Self::IntegerLegacyOctalLong(inner) => inner.kind_in(kinds),
+            Self::IntegerLegacyOctalPlain(inner) => inner.kind_in(kinds),
+            Self::IntegerDecimalLong(inner) => inner.kind_in(kinds),
+            Self::IntegerDecimalImaginary(inner) => inner.kind_in(kinds),
+            Self::IntegerDecimalPlain(inner) => inner.kind_in(kinds),
+            Self::FloatPoint(inner) => inner.kind_in(kinds),
+            Self::FloatLeadingPoint(inner) => inner.kind_in(kinds),
+            Self::FloatScientific(inner) => inner.kind_in(kinds),
+            Self::UnaryOperator(inner) => inner.kind_in(kinds),
+            Self::Attribute(inner) => inner.kind_in(kinds),
+            Self::Subscript(inner) => inner.kind_in(kinds),
+            Self::Call(inner) => inner.kind_in(kinds),
+            Self::List(inner) => inner.kind_in(kinds),
+            Self::ListComprehension(inner) => inner.kind_in(kinds),
+            Self::Dictionary(inner) => inner.kind_in(kinds),
+            Self::DictionaryComprehension(inner) => inner.kind_in(kinds),
+            Self::Set(inner) => inner.kind_in(kinds),
+            Self::SetComprehension(inner) => inner.kind_in(kinds),
+            Self::Tuple(inner) => inner.kind_in(kinds),
+            Self::ParenthesizedExpression(inner) => inner.kind_in(kinds),
+            Self::GeneratorExpression(inner) => inner.kind_in(kinds),
+            Self::ConditionalExpression(inner) => inner.kind_in(kinds),
+            Self::NamedExpression(inner) => inner.kind_in(kinds),
+            Self::True(_) => [::semmetree_core::types::KindId(70)].iter().any(|k| kinds.contains(k)),
+            Self::False(_) => [::semmetree_core::types::KindId(71)].iter().any(|k| kinds.contains(k)),
+            Self::None(_) => [::semmetree_core::types::KindId(72)].iter().any(|k| kinds.contains(k)),
+            Self::Ellipsis(_) => [::semmetree_core::types::KindId(64)].iter().any(|k| kinds.contains(k)),
+            Self::Verbatim(_) => [::semmetree_core::types::KindId(1), ::semmetree_core::types::KindId(101)].iter().any(|k| kinds.contains(k)),
+        }
+    }
+}
+
+impl ::semmetree_core::render::Render for IfStatementConditionNodeSlotRecord<'_> {
+    fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
+        match self {
+            IfStatementConditionNodeSlotRecord::ComparisonOperator(inner) => inner.render(w),
+            IfStatementConditionNodeSlotRecord::NotOperator(inner) => inner.render(w),
+            IfStatementConditionNodeSlotRecord::BooleanOperator(inner) => inner.render(w),
+            IfStatementConditionNodeSlotRecord::Lambda(inner) => inner.render(w),
+            IfStatementConditionNodeSlotRecord::Await(inner) => inner.render(w),
+            IfStatementConditionNodeSlotRecord::BinaryOperator(inner) => inner.render(w),
+            IfStatementConditionNodeSlotRecord::Identifier(inner) => inner.render(w),
+            IfStatementConditionNodeSlotRecord::String(inner) => inner.render(w),
+            IfStatementConditionNodeSlotRecord::ConcatenatedString(inner) => inner.render(w),
+            IfStatementConditionNodeSlotRecord::IntegerHexLong(inner) => inner.render(w),
+            IfStatementConditionNodeSlotRecord::IntegerHexPlain(inner) => inner.render(w),
+            IfStatementConditionNodeSlotRecord::IntegerOctalLong(inner) => inner.render(w),
+            IfStatementConditionNodeSlotRecord::IntegerOctalPlain(inner) => inner.render(w),
+            IfStatementConditionNodeSlotRecord::IntegerBinaryLong(inner) => inner.render(w),
+            IfStatementConditionNodeSlotRecord::IntegerBinaryPlain(inner) => inner.render(w),
+            IfStatementConditionNodeSlotRecord::IntegerLegacyOctalLong(inner) => inner.render(w),
+            IfStatementConditionNodeSlotRecord::IntegerLegacyOctalPlain(inner) => inner.render(w),
+            IfStatementConditionNodeSlotRecord::IntegerDecimalLong(inner) => inner.render(w),
+            IfStatementConditionNodeSlotRecord::IntegerDecimalImaginary(inner) => inner.render(w),
+            IfStatementConditionNodeSlotRecord::IntegerDecimalPlain(inner) => inner.render(w),
+            IfStatementConditionNodeSlotRecord::FloatPoint(inner) => inner.render(w),
+            IfStatementConditionNodeSlotRecord::FloatLeadingPoint(inner) => inner.render(w),
+            IfStatementConditionNodeSlotRecord::FloatScientific(inner) => inner.render(w),
+            IfStatementConditionNodeSlotRecord::UnaryOperator(inner) => inner.render(w),
+            IfStatementConditionNodeSlotRecord::Attribute(inner) => inner.render(w),
+            IfStatementConditionNodeSlotRecord::Subscript(inner) => inner.render(w),
+            IfStatementConditionNodeSlotRecord::Call(inner) => inner.render(w),
+            IfStatementConditionNodeSlotRecord::List(inner) => inner.render(w),
+            IfStatementConditionNodeSlotRecord::ListComprehension(inner) => inner.render(w),
+            IfStatementConditionNodeSlotRecord::Dictionary(inner) => inner.render(w),
+            IfStatementConditionNodeSlotRecord::DictionaryComprehension(inner) => inner.render(w),
+            IfStatementConditionNodeSlotRecord::Set(inner) => inner.render(w),
+            IfStatementConditionNodeSlotRecord::SetComprehension(inner) => inner.render(w),
+            IfStatementConditionNodeSlotRecord::Tuple(inner) => inner.render(w),
+            IfStatementConditionNodeSlotRecord::ParenthesizedExpression(inner) => inner.render(w),
+            IfStatementConditionNodeSlotRecord::GeneratorExpression(inner) => inner.render(w),
+            IfStatementConditionNodeSlotRecord::ConditionalExpression(inner) => inner.render(w),
+            IfStatementConditionNodeSlotRecord::NamedExpression(inner) => inner.render(w),
+            IfStatementConditionNodeSlotRecord::True(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(70), edges, w, render_true),
+            IfStatementConditionNodeSlotRecord::False(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(71), edges, w, render_false),
+            IfStatementConditionNodeSlotRecord::None(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(72), edges, w, render_none),
+            IfStatementConditionNodeSlotRecord::Ellipsis(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(64), edges, w, render_ellipsis),
+            IfStatementConditionNodeSlotRecord::Verbatim(inner) => inner.render(w),
         }
     }
 }
@@ -5597,6 +6019,462 @@ impl ::semmetree_core::render::Render for IfStatementAlternativeNodeSlotRecord<'
         match self {
             IfStatementAlternativeNodeSlotRecord::ElifClause(inner) => inner.render(w),
             IfStatementAlternativeNodeSlotRecord::ElseClause(inner) => inner.render(w),
+        }
+    }
+}
+}
+
+#[derive(Debug, Clone, PartialEq,::semmetree_core::Node)]
+#[node(choice, stamp = kind::decided_kind, view = MatchStatementSubjectNodeSlotRecord)]
+pub enum MatchStatementSubjectNodeSlot {
+    #[kind(kind::COMPARISON_OPERATOR)]
+    ComparisonOperator(ComparisonOperatorNode),
+    #[kind(kind::NOT_OPERATOR)]
+    NotOperator(NotOperatorNode),
+    #[kind(kind::BOOLEAN_OPERATOR)]
+    BooleanOperator(BooleanOperatorNode),
+    #[kind(kind::LAMBDA)]
+    Lambda(LambdaNode),
+    #[kind(kind::AWAIT)]
+    Await(AwaitNode),
+    #[kind(kind::BINARY_OPERATOR)]
+    BinaryOperator(BinaryOperatorNode),
+    #[kind(kind::IDENTIFIER)]
+    Identifier(IdentifierNode),
+    #[kind(kind::STRING)]
+    String(StringNode),
+    #[kind(kind::CONCATENATED_STRING)]
+    ConcatenatedString(ConcatenatedStringNode),
+    #[kind(kind::INTEGER_HEX_LONG)]
+    IntegerHexLong(IntegerHexLongNode),
+    #[kind(kind::INTEGER_HEX_PLAIN)]
+    IntegerHexPlain(IntegerHexPlainNode),
+    #[kind(kind::INTEGER_OCTAL_LONG)]
+    IntegerOctalLong(IntegerOctalLongNode),
+    #[kind(kind::INTEGER_OCTAL_PLAIN)]
+    IntegerOctalPlain(IntegerOctalPlainNode),
+    #[kind(kind::INTEGER_BINARY_LONG)]
+    IntegerBinaryLong(IntegerBinaryLongNode),
+    #[kind(kind::INTEGER_BINARY_PLAIN)]
+    IntegerBinaryPlain(IntegerBinaryPlainNode),
+    #[kind(kind::INTEGER_LEGACY_OCTAL_LONG)]
+    IntegerLegacyOctalLong(IntegerLegacyOctalLongNode),
+    #[kind(kind::INTEGER_LEGACY_OCTAL_PLAIN)]
+    IntegerLegacyOctalPlain(IntegerLegacyOctalPlainNode),
+    #[kind(kind::INTEGER_DECIMAL_LONG)]
+    IntegerDecimalLong(IntegerDecimalLongNode),
+    #[kind(kind::INTEGER_DECIMAL_IMAGINARY)]
+    IntegerDecimalImaginary(IntegerDecimalImaginaryNode),
+    #[kind(kind::INTEGER_DECIMAL_PLAIN)]
+    IntegerDecimalPlain(IntegerDecimalPlainNode),
+    #[kind(kind::FLOAT_POINT)]
+    FloatPoint(FloatPointNode),
+    #[kind(kind::FLOAT_LEADING_POINT)]
+    FloatLeadingPoint(FloatLeadingPointNode),
+    #[kind(kind::FLOAT_SCIENTIFIC)]
+    FloatScientific(FloatScientificNode),
+    #[kind(kind::UNARY_OPERATOR)]
+    UnaryOperator(UnaryOperatorNode),
+    #[kind(kind::ATTRIBUTE)]
+    Attribute(AttributeNode),
+    #[kind(kind::SUBSCRIPT)]
+    Subscript(SubscriptNode),
+    #[kind(kind::CALL)]
+    Call(CallNode),
+    #[kind(kind::LIST)]
+    List(ListNode),
+    #[kind(kind::LIST_COMPREHENSION)]
+    ListComprehension(ListComprehensionNode),
+    #[kind(kind::DICTIONARY)]
+    Dictionary(DictionaryNode),
+    #[kind(kind::DICTIONARY_COMPREHENSION)]
+    DictionaryComprehension(DictionaryComprehensionNode),
+    #[kind(kind::SET)]
+    Set(SetNode),
+    #[kind(kind::SET_COMPREHENSION)]
+    SetComprehension(SetComprehensionNode),
+    #[kind(kind::TUPLE)]
+    Tuple(TupleNode),
+    #[kind(kind::PARENTHESIZED_EXPRESSION)]
+    ParenthesizedExpression(ParenthesizedExpressionNode),
+    #[kind(kind::GENERATOR_EXPRESSION)]
+    GeneratorExpression(GeneratorExpressionNode),
+    #[kind(kind::CONDITIONAL_EXPRESSION)]
+    ConditionalExpression(ConditionalExpressionNode),
+    #[kind(kind::NAMED_EXPRESSION)]
+    NamedExpression(NamedExpressionNode),
+    #[kind(display(kind::EXPRESSION_LIST))]
+    ExpressionList(ExpressionListNode),
+    #[kind(kind::TRUE)]
+    #[node(edged)]
+    True(::semmetree_core::options::Edges),
+    #[kind(kind::FALSE)]
+    #[node(edged)]
+    False(::semmetree_core::options::Edges),
+    #[kind(kind::NONE)]
+    #[node(edged)]
+    None(::semmetree_core::options::Edges),
+    #[kind(kind::ELLIPSIS)]
+    #[node(edged)]
+    Ellipsis(::semmetree_core::options::Edges),
+    #[node(verbatim)]
+    Verbatim(VerbatimNode),
+}
+
+impl ::semmetree_core::prepare::Prepare for MatchStatementSubjectNodeSlot {
+    fn prepare(&mut self, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
+        match self {
+            MatchStatementSubjectNodeSlot::ComparisonOperator(t) => t.prepare(ctx),
+            MatchStatementSubjectNodeSlot::NotOperator(t) => t.prepare(ctx),
+            MatchStatementSubjectNodeSlot::BooleanOperator(t) => t.prepare(ctx),
+            MatchStatementSubjectNodeSlot::Lambda(t) => t.prepare(ctx),
+            MatchStatementSubjectNodeSlot::Await(t) => t.prepare(ctx),
+            MatchStatementSubjectNodeSlot::BinaryOperator(t) => t.prepare(ctx),
+            MatchStatementSubjectNodeSlot::Identifier(t) => t.prepare(ctx),
+            MatchStatementSubjectNodeSlot::String(t) => t.prepare(ctx),
+            MatchStatementSubjectNodeSlot::ConcatenatedString(t) => t.prepare(ctx),
+            MatchStatementSubjectNodeSlot::IntegerHexLong(t) => t.prepare(ctx),
+            MatchStatementSubjectNodeSlot::IntegerHexPlain(t) => t.prepare(ctx),
+            MatchStatementSubjectNodeSlot::IntegerOctalLong(t) => t.prepare(ctx),
+            MatchStatementSubjectNodeSlot::IntegerOctalPlain(t) => t.prepare(ctx),
+            MatchStatementSubjectNodeSlot::IntegerBinaryLong(t) => t.prepare(ctx),
+            MatchStatementSubjectNodeSlot::IntegerBinaryPlain(t) => t.prepare(ctx),
+            MatchStatementSubjectNodeSlot::IntegerLegacyOctalLong(t) => t.prepare(ctx),
+            MatchStatementSubjectNodeSlot::IntegerLegacyOctalPlain(t) => t.prepare(ctx),
+            MatchStatementSubjectNodeSlot::IntegerDecimalLong(t) => t.prepare(ctx),
+            MatchStatementSubjectNodeSlot::IntegerDecimalImaginary(t) => t.prepare(ctx),
+            MatchStatementSubjectNodeSlot::IntegerDecimalPlain(t) => t.prepare(ctx),
+            MatchStatementSubjectNodeSlot::FloatPoint(t) => t.prepare(ctx),
+            MatchStatementSubjectNodeSlot::FloatLeadingPoint(t) => t.prepare(ctx),
+            MatchStatementSubjectNodeSlot::FloatScientific(t) => t.prepare(ctx),
+            MatchStatementSubjectNodeSlot::UnaryOperator(t) => t.prepare(ctx),
+            MatchStatementSubjectNodeSlot::Attribute(t) => t.prepare(ctx),
+            MatchStatementSubjectNodeSlot::Subscript(t) => t.prepare(ctx),
+            MatchStatementSubjectNodeSlot::Call(t) => t.prepare(ctx),
+            MatchStatementSubjectNodeSlot::List(t) => t.prepare(ctx),
+            MatchStatementSubjectNodeSlot::ListComprehension(t) => t.prepare(ctx),
+            MatchStatementSubjectNodeSlot::Dictionary(t) => t.prepare(ctx),
+            MatchStatementSubjectNodeSlot::DictionaryComprehension(t) => t.prepare(ctx),
+            MatchStatementSubjectNodeSlot::Set(t) => t.prepare(ctx),
+            MatchStatementSubjectNodeSlot::SetComprehension(t) => t.prepare(ctx),
+            MatchStatementSubjectNodeSlot::Tuple(t) => t.prepare(ctx),
+            MatchStatementSubjectNodeSlot::ParenthesizedExpression(t) => t.prepare(ctx),
+            MatchStatementSubjectNodeSlot::GeneratorExpression(t) => t.prepare(ctx),
+            MatchStatementSubjectNodeSlot::ConditionalExpression(t) => t.prepare(ctx),
+            MatchStatementSubjectNodeSlot::NamedExpression(t) => t.prepare(ctx),
+            MatchStatementSubjectNodeSlot::ExpressionList(t) => t.prepare(ctx),
+            MatchStatementSubjectNodeSlot::True(_) => Ok(()),
+            MatchStatementSubjectNodeSlot::False(_) => Ok(()),
+            MatchStatementSubjectNodeSlot::None(_) => Ok(()),
+            MatchStatementSubjectNodeSlot::Ellipsis(_) => Ok(()),
+            MatchStatementSubjectNodeSlot::Verbatim(t) => t.prepare(ctx),
+        }
+    }
+    fn gap_edges(&mut self) -> Option<&mut ::semmetree_core::options::Edges> {
+        match self {
+            MatchStatementSubjectNodeSlot::ComparisonOperator(t) => t.gap_edges(),
+            MatchStatementSubjectNodeSlot::NotOperator(t) => t.gap_edges(),
+            MatchStatementSubjectNodeSlot::BooleanOperator(t) => t.gap_edges(),
+            MatchStatementSubjectNodeSlot::Lambda(t) => t.gap_edges(),
+            MatchStatementSubjectNodeSlot::Await(t) => t.gap_edges(),
+            MatchStatementSubjectNodeSlot::BinaryOperator(t) => t.gap_edges(),
+            MatchStatementSubjectNodeSlot::Identifier(t) => t.gap_edges(),
+            MatchStatementSubjectNodeSlot::String(t) => t.gap_edges(),
+            MatchStatementSubjectNodeSlot::ConcatenatedString(t) => t.gap_edges(),
+            MatchStatementSubjectNodeSlot::IntegerHexLong(t) => t.gap_edges(),
+            MatchStatementSubjectNodeSlot::IntegerHexPlain(t) => t.gap_edges(),
+            MatchStatementSubjectNodeSlot::IntegerOctalLong(t) => t.gap_edges(),
+            MatchStatementSubjectNodeSlot::IntegerOctalPlain(t) => t.gap_edges(),
+            MatchStatementSubjectNodeSlot::IntegerBinaryLong(t) => t.gap_edges(),
+            MatchStatementSubjectNodeSlot::IntegerBinaryPlain(t) => t.gap_edges(),
+            MatchStatementSubjectNodeSlot::IntegerLegacyOctalLong(t) => t.gap_edges(),
+            MatchStatementSubjectNodeSlot::IntegerLegacyOctalPlain(t) => t.gap_edges(),
+            MatchStatementSubjectNodeSlot::IntegerDecimalLong(t) => t.gap_edges(),
+            MatchStatementSubjectNodeSlot::IntegerDecimalImaginary(t) => t.gap_edges(),
+            MatchStatementSubjectNodeSlot::IntegerDecimalPlain(t) => t.gap_edges(),
+            MatchStatementSubjectNodeSlot::FloatPoint(t) => t.gap_edges(),
+            MatchStatementSubjectNodeSlot::FloatLeadingPoint(t) => t.gap_edges(),
+            MatchStatementSubjectNodeSlot::FloatScientific(t) => t.gap_edges(),
+            MatchStatementSubjectNodeSlot::UnaryOperator(t) => t.gap_edges(),
+            MatchStatementSubjectNodeSlot::Attribute(t) => t.gap_edges(),
+            MatchStatementSubjectNodeSlot::Subscript(t) => t.gap_edges(),
+            MatchStatementSubjectNodeSlot::Call(t) => t.gap_edges(),
+            MatchStatementSubjectNodeSlot::List(t) => t.gap_edges(),
+            MatchStatementSubjectNodeSlot::ListComprehension(t) => t.gap_edges(),
+            MatchStatementSubjectNodeSlot::Dictionary(t) => t.gap_edges(),
+            MatchStatementSubjectNodeSlot::DictionaryComprehension(t) => t.gap_edges(),
+            MatchStatementSubjectNodeSlot::Set(t) => t.gap_edges(),
+            MatchStatementSubjectNodeSlot::SetComprehension(t) => t.gap_edges(),
+            MatchStatementSubjectNodeSlot::Tuple(t) => t.gap_edges(),
+            MatchStatementSubjectNodeSlot::ParenthesizedExpression(t) => t.gap_edges(),
+            MatchStatementSubjectNodeSlot::GeneratorExpression(t) => t.gap_edges(),
+            MatchStatementSubjectNodeSlot::ConditionalExpression(t) => t.gap_edges(),
+            MatchStatementSubjectNodeSlot::NamedExpression(t) => t.gap_edges(),
+            MatchStatementSubjectNodeSlot::ExpressionList(t) => t.gap_edges(),
+            MatchStatementSubjectNodeSlot::True(edges) => Some(edges),
+            MatchStatementSubjectNodeSlot::False(edges) => Some(edges),
+            MatchStatementSubjectNodeSlot::None(edges) => Some(edges),
+            MatchStatementSubjectNodeSlot::Ellipsis(edges) => Some(edges),
+            MatchStatementSubjectNodeSlot::Verbatim(t) => t.gap_edges(),
+        }
+    }
+    fn source_coordinate(&self) -> Option<&::semmetree_core::slot::NodeCoordinate> {
+        match self {
+            MatchStatementSubjectNodeSlot::ComparisonOperator(t) => t.source_coordinate(),
+            MatchStatementSubjectNodeSlot::NotOperator(t) => t.source_coordinate(),
+            MatchStatementSubjectNodeSlot::BooleanOperator(t) => t.source_coordinate(),
+            MatchStatementSubjectNodeSlot::Lambda(t) => t.source_coordinate(),
+            MatchStatementSubjectNodeSlot::Await(t) => t.source_coordinate(),
+            MatchStatementSubjectNodeSlot::BinaryOperator(t) => t.source_coordinate(),
+            MatchStatementSubjectNodeSlot::Identifier(t) => t.source_coordinate(),
+            MatchStatementSubjectNodeSlot::String(t) => t.source_coordinate(),
+            MatchStatementSubjectNodeSlot::ConcatenatedString(t) => t.source_coordinate(),
+            MatchStatementSubjectNodeSlot::IntegerHexLong(t) => t.source_coordinate(),
+            MatchStatementSubjectNodeSlot::IntegerHexPlain(t) => t.source_coordinate(),
+            MatchStatementSubjectNodeSlot::IntegerOctalLong(t) => t.source_coordinate(),
+            MatchStatementSubjectNodeSlot::IntegerOctalPlain(t) => t.source_coordinate(),
+            MatchStatementSubjectNodeSlot::IntegerBinaryLong(t) => t.source_coordinate(),
+            MatchStatementSubjectNodeSlot::IntegerBinaryPlain(t) => t.source_coordinate(),
+            MatchStatementSubjectNodeSlot::IntegerLegacyOctalLong(t) => t.source_coordinate(),
+            MatchStatementSubjectNodeSlot::IntegerLegacyOctalPlain(t) => t.source_coordinate(),
+            MatchStatementSubjectNodeSlot::IntegerDecimalLong(t) => t.source_coordinate(),
+            MatchStatementSubjectNodeSlot::IntegerDecimalImaginary(t) => t.source_coordinate(),
+            MatchStatementSubjectNodeSlot::IntegerDecimalPlain(t) => t.source_coordinate(),
+            MatchStatementSubjectNodeSlot::FloatPoint(t) => t.source_coordinate(),
+            MatchStatementSubjectNodeSlot::FloatLeadingPoint(t) => t.source_coordinate(),
+            MatchStatementSubjectNodeSlot::FloatScientific(t) => t.source_coordinate(),
+            MatchStatementSubjectNodeSlot::UnaryOperator(t) => t.source_coordinate(),
+            MatchStatementSubjectNodeSlot::Attribute(t) => t.source_coordinate(),
+            MatchStatementSubjectNodeSlot::Subscript(t) => t.source_coordinate(),
+            MatchStatementSubjectNodeSlot::Call(t) => t.source_coordinate(),
+            MatchStatementSubjectNodeSlot::List(t) => t.source_coordinate(),
+            MatchStatementSubjectNodeSlot::ListComprehension(t) => t.source_coordinate(),
+            MatchStatementSubjectNodeSlot::Dictionary(t) => t.source_coordinate(),
+            MatchStatementSubjectNodeSlot::DictionaryComprehension(t) => t.source_coordinate(),
+            MatchStatementSubjectNodeSlot::Set(t) => t.source_coordinate(),
+            MatchStatementSubjectNodeSlot::SetComprehension(t) => t.source_coordinate(),
+            MatchStatementSubjectNodeSlot::Tuple(t) => t.source_coordinate(),
+            MatchStatementSubjectNodeSlot::ParenthesizedExpression(t) => t.source_coordinate(),
+            MatchStatementSubjectNodeSlot::GeneratorExpression(t) => t.source_coordinate(),
+            MatchStatementSubjectNodeSlot::ConditionalExpression(t) => t.source_coordinate(),
+            MatchStatementSubjectNodeSlot::NamedExpression(t) => t.source_coordinate(),
+            MatchStatementSubjectNodeSlot::ExpressionList(t) => t.source_coordinate(),
+            MatchStatementSubjectNodeSlot::True(_) => None,
+            MatchStatementSubjectNodeSlot::False(_) => None,
+            MatchStatementSubjectNodeSlot::None(_) => None,
+            MatchStatementSubjectNodeSlot::Ellipsis(_) => None,
+            MatchStatementSubjectNodeSlot::Verbatim(t) => t.source_coordinate(),
+        }
+    }
+    fn read_coordinate(cursor: &mut ::semmetree_core::tree_sitter::TreeCursor<'_>, ctx: &mut ::semmetree_core::read::ReadCtx<'_>) -> Option<Result<Self, ::semmetree_core::read::ReadError>> {
+        Some(::semmetree_core::read::read_coordinate(cursor, ctx))
+    }
+    fn reads_record(grammar: ::semmetree_core::types::KindId, display: ::semmetree_core::types::KindId) -> bool {
+        <Self as ::semmetree_core::read::ReadNode>::router(grammar, display).is_some()
+    }
+}
+
+impl ::semmetree_core::view::KindOf for MatchStatementSubjectNodeSlot {
+    fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
+        match self {
+            Self::ComparisonOperator(inner) => inner.kind_in(kinds),
+            Self::NotOperator(inner) => inner.kind_in(kinds),
+            Self::BooleanOperator(inner) => inner.kind_in(kinds),
+            Self::Lambda(inner) => inner.kind_in(kinds),
+            Self::Await(inner) => inner.kind_in(kinds),
+            Self::BinaryOperator(inner) => inner.kind_in(kinds),
+            Self::Identifier(inner) => inner.kind_in(kinds),
+            Self::String(inner) => inner.kind_in(kinds),
+            Self::ConcatenatedString(inner) => inner.kind_in(kinds),
+            Self::IntegerHexLong(inner) => inner.kind_in(kinds),
+            Self::IntegerHexPlain(inner) => inner.kind_in(kinds),
+            Self::IntegerOctalLong(inner) => inner.kind_in(kinds),
+            Self::IntegerOctalPlain(inner) => inner.kind_in(kinds),
+            Self::IntegerBinaryLong(inner) => inner.kind_in(kinds),
+            Self::IntegerBinaryPlain(inner) => inner.kind_in(kinds),
+            Self::IntegerLegacyOctalLong(inner) => inner.kind_in(kinds),
+            Self::IntegerLegacyOctalPlain(inner) => inner.kind_in(kinds),
+            Self::IntegerDecimalLong(inner) => inner.kind_in(kinds),
+            Self::IntegerDecimalImaginary(inner) => inner.kind_in(kinds),
+            Self::IntegerDecimalPlain(inner) => inner.kind_in(kinds),
+            Self::FloatPoint(inner) => inner.kind_in(kinds),
+            Self::FloatLeadingPoint(inner) => inner.kind_in(kinds),
+            Self::FloatScientific(inner) => inner.kind_in(kinds),
+            Self::UnaryOperator(inner) => inner.kind_in(kinds),
+            Self::Attribute(inner) => inner.kind_in(kinds),
+            Self::Subscript(inner) => inner.kind_in(kinds),
+            Self::Call(inner) => inner.kind_in(kinds),
+            Self::List(inner) => inner.kind_in(kinds),
+            Self::ListComprehension(inner) => inner.kind_in(kinds),
+            Self::Dictionary(inner) => inner.kind_in(kinds),
+            Self::DictionaryComprehension(inner) => inner.kind_in(kinds),
+            Self::Set(inner) => inner.kind_in(kinds),
+            Self::SetComprehension(inner) => inner.kind_in(kinds),
+            Self::Tuple(inner) => inner.kind_in(kinds),
+            Self::ParenthesizedExpression(inner) => inner.kind_in(kinds),
+            Self::GeneratorExpression(inner) => inner.kind_in(kinds),
+            Self::ConditionalExpression(inner) => inner.kind_in(kinds),
+            Self::NamedExpression(inner) => inner.kind_in(kinds),
+            Self::ExpressionList(inner) => inner.kind_in(kinds),
+            Self::True(_) => [::semmetree_core::types::KindId(70)].iter().any(|k| kinds.contains(k)),
+            Self::False(_) => [::semmetree_core::types::KindId(71)].iter().any(|k| kinds.contains(k)),
+            Self::None(_) => [::semmetree_core::types::KindId(72)].iter().any(|k| kinds.contains(k)),
+            Self::Ellipsis(_) => [::semmetree_core::types::KindId(64)].iter().any(|k| kinds.contains(k)),
+            Self::Verbatim(_) => [::semmetree_core::types::KindId(1), ::semmetree_core::types::KindId(101)].iter().any(|k| kinds.contains(k)),
+        }
+    }
+}
+
+impl ::semmetree_core::render::Render for MatchStatementSubjectNodeSlot {
+    fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
+        match self {
+            MatchStatementSubjectNodeSlot::ComparisonOperator(inner) => inner.render(w),
+            MatchStatementSubjectNodeSlot::NotOperator(inner) => inner.render(w),
+            MatchStatementSubjectNodeSlot::BooleanOperator(inner) => inner.render(w),
+            MatchStatementSubjectNodeSlot::Lambda(inner) => inner.render(w),
+            MatchStatementSubjectNodeSlot::Await(inner) => inner.render(w),
+            MatchStatementSubjectNodeSlot::BinaryOperator(inner) => inner.render(w),
+            MatchStatementSubjectNodeSlot::Identifier(inner) => inner.render(w),
+            MatchStatementSubjectNodeSlot::String(inner) => inner.render(w),
+            MatchStatementSubjectNodeSlot::ConcatenatedString(inner) => inner.render(w),
+            MatchStatementSubjectNodeSlot::IntegerHexLong(inner) => inner.render(w),
+            MatchStatementSubjectNodeSlot::IntegerHexPlain(inner) => inner.render(w),
+            MatchStatementSubjectNodeSlot::IntegerOctalLong(inner) => inner.render(w),
+            MatchStatementSubjectNodeSlot::IntegerOctalPlain(inner) => inner.render(w),
+            MatchStatementSubjectNodeSlot::IntegerBinaryLong(inner) => inner.render(w),
+            MatchStatementSubjectNodeSlot::IntegerBinaryPlain(inner) => inner.render(w),
+            MatchStatementSubjectNodeSlot::IntegerLegacyOctalLong(inner) => inner.render(w),
+            MatchStatementSubjectNodeSlot::IntegerLegacyOctalPlain(inner) => inner.render(w),
+            MatchStatementSubjectNodeSlot::IntegerDecimalLong(inner) => inner.render(w),
+            MatchStatementSubjectNodeSlot::IntegerDecimalImaginary(inner) => inner.render(w),
+            MatchStatementSubjectNodeSlot::IntegerDecimalPlain(inner) => inner.render(w),
+            MatchStatementSubjectNodeSlot::FloatPoint(inner) => inner.render(w),
+            MatchStatementSubjectNodeSlot::FloatLeadingPoint(inner) => inner.render(w),
+            MatchStatementSubjectNodeSlot::FloatScientific(inner) => inner.render(w),
+            MatchStatementSubjectNodeSlot::UnaryOperator(inner) => inner.render(w),
+            MatchStatementSubjectNodeSlot::Attribute(inner) => inner.render(w),
+            MatchStatementSubjectNodeSlot::Subscript(inner) => inner.render(w),
+            MatchStatementSubjectNodeSlot::Call(inner) => inner.render(w),
+            MatchStatementSubjectNodeSlot::List(inner) => inner.render(w),
+            MatchStatementSubjectNodeSlot::ListComprehension(inner) => inner.render(w),
+            MatchStatementSubjectNodeSlot::Dictionary(inner) => inner.render(w),
+            MatchStatementSubjectNodeSlot::DictionaryComprehension(inner) => inner.render(w),
+            MatchStatementSubjectNodeSlot::Set(inner) => inner.render(w),
+            MatchStatementSubjectNodeSlot::SetComprehension(inner) => inner.render(w),
+            MatchStatementSubjectNodeSlot::Tuple(inner) => inner.render(w),
+            MatchStatementSubjectNodeSlot::ParenthesizedExpression(inner) => inner.render(w),
+            MatchStatementSubjectNodeSlot::GeneratorExpression(inner) => inner.render(w),
+            MatchStatementSubjectNodeSlot::ConditionalExpression(inner) => inner.render(w),
+            MatchStatementSubjectNodeSlot::NamedExpression(inner) => inner.render(w),
+            MatchStatementSubjectNodeSlot::ExpressionList(inner) => inner.render(w),
+            MatchStatementSubjectNodeSlot::True(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(70), edges, w, render_true),
+            MatchStatementSubjectNodeSlot::False(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(71), edges, w, render_false),
+            MatchStatementSubjectNodeSlot::None(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(72), edges, w, render_none),
+            MatchStatementSubjectNodeSlot::Ellipsis(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(64), edges, w, render_ellipsis),
+            MatchStatementSubjectNodeSlot::Verbatim(inner) => inner.render(w),
+        }
+    }
+}
+
+::semmetree_core::records_codec! {
+impl ::semmetree_core::view::KindOf for MatchStatementSubjectNodeSlotRecord<'_> {
+    fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
+        match self {
+            Self::ComparisonOperator(inner) => inner.kind_in(kinds),
+            Self::NotOperator(inner) => inner.kind_in(kinds),
+            Self::BooleanOperator(inner) => inner.kind_in(kinds),
+            Self::Lambda(inner) => inner.kind_in(kinds),
+            Self::Await(inner) => inner.kind_in(kinds),
+            Self::BinaryOperator(inner) => inner.kind_in(kinds),
+            Self::Identifier(inner) => inner.kind_in(kinds),
+            Self::String(inner) => inner.kind_in(kinds),
+            Self::ConcatenatedString(inner) => inner.kind_in(kinds),
+            Self::IntegerHexLong(inner) => inner.kind_in(kinds),
+            Self::IntegerHexPlain(inner) => inner.kind_in(kinds),
+            Self::IntegerOctalLong(inner) => inner.kind_in(kinds),
+            Self::IntegerOctalPlain(inner) => inner.kind_in(kinds),
+            Self::IntegerBinaryLong(inner) => inner.kind_in(kinds),
+            Self::IntegerBinaryPlain(inner) => inner.kind_in(kinds),
+            Self::IntegerLegacyOctalLong(inner) => inner.kind_in(kinds),
+            Self::IntegerLegacyOctalPlain(inner) => inner.kind_in(kinds),
+            Self::IntegerDecimalLong(inner) => inner.kind_in(kinds),
+            Self::IntegerDecimalImaginary(inner) => inner.kind_in(kinds),
+            Self::IntegerDecimalPlain(inner) => inner.kind_in(kinds),
+            Self::FloatPoint(inner) => inner.kind_in(kinds),
+            Self::FloatLeadingPoint(inner) => inner.kind_in(kinds),
+            Self::FloatScientific(inner) => inner.kind_in(kinds),
+            Self::UnaryOperator(inner) => inner.kind_in(kinds),
+            Self::Attribute(inner) => inner.kind_in(kinds),
+            Self::Subscript(inner) => inner.kind_in(kinds),
+            Self::Call(inner) => inner.kind_in(kinds),
+            Self::List(inner) => inner.kind_in(kinds),
+            Self::ListComprehension(inner) => inner.kind_in(kinds),
+            Self::Dictionary(inner) => inner.kind_in(kinds),
+            Self::DictionaryComprehension(inner) => inner.kind_in(kinds),
+            Self::Set(inner) => inner.kind_in(kinds),
+            Self::SetComprehension(inner) => inner.kind_in(kinds),
+            Self::Tuple(inner) => inner.kind_in(kinds),
+            Self::ParenthesizedExpression(inner) => inner.kind_in(kinds),
+            Self::GeneratorExpression(inner) => inner.kind_in(kinds),
+            Self::ConditionalExpression(inner) => inner.kind_in(kinds),
+            Self::NamedExpression(inner) => inner.kind_in(kinds),
+            Self::ExpressionList(inner) => inner.kind_in(kinds),
+            Self::True(_) => [::semmetree_core::types::KindId(70)].iter().any(|k| kinds.contains(k)),
+            Self::False(_) => [::semmetree_core::types::KindId(71)].iter().any(|k| kinds.contains(k)),
+            Self::None(_) => [::semmetree_core::types::KindId(72)].iter().any(|k| kinds.contains(k)),
+            Self::Ellipsis(_) => [::semmetree_core::types::KindId(64)].iter().any(|k| kinds.contains(k)),
+            Self::Verbatim(_) => [::semmetree_core::types::KindId(1), ::semmetree_core::types::KindId(101)].iter().any(|k| kinds.contains(k)),
+        }
+    }
+}
+
+impl ::semmetree_core::render::Render for MatchStatementSubjectNodeSlotRecord<'_> {
+    fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
+        match self {
+            MatchStatementSubjectNodeSlotRecord::ComparisonOperator(inner) => inner.render(w),
+            MatchStatementSubjectNodeSlotRecord::NotOperator(inner) => inner.render(w),
+            MatchStatementSubjectNodeSlotRecord::BooleanOperator(inner) => inner.render(w),
+            MatchStatementSubjectNodeSlotRecord::Lambda(inner) => inner.render(w),
+            MatchStatementSubjectNodeSlotRecord::Await(inner) => inner.render(w),
+            MatchStatementSubjectNodeSlotRecord::BinaryOperator(inner) => inner.render(w),
+            MatchStatementSubjectNodeSlotRecord::Identifier(inner) => inner.render(w),
+            MatchStatementSubjectNodeSlotRecord::String(inner) => inner.render(w),
+            MatchStatementSubjectNodeSlotRecord::ConcatenatedString(inner) => inner.render(w),
+            MatchStatementSubjectNodeSlotRecord::IntegerHexLong(inner) => inner.render(w),
+            MatchStatementSubjectNodeSlotRecord::IntegerHexPlain(inner) => inner.render(w),
+            MatchStatementSubjectNodeSlotRecord::IntegerOctalLong(inner) => inner.render(w),
+            MatchStatementSubjectNodeSlotRecord::IntegerOctalPlain(inner) => inner.render(w),
+            MatchStatementSubjectNodeSlotRecord::IntegerBinaryLong(inner) => inner.render(w),
+            MatchStatementSubjectNodeSlotRecord::IntegerBinaryPlain(inner) => inner.render(w),
+            MatchStatementSubjectNodeSlotRecord::IntegerLegacyOctalLong(inner) => inner.render(w),
+            MatchStatementSubjectNodeSlotRecord::IntegerLegacyOctalPlain(inner) => inner.render(w),
+            MatchStatementSubjectNodeSlotRecord::IntegerDecimalLong(inner) => inner.render(w),
+            MatchStatementSubjectNodeSlotRecord::IntegerDecimalImaginary(inner) => inner.render(w),
+            MatchStatementSubjectNodeSlotRecord::IntegerDecimalPlain(inner) => inner.render(w),
+            MatchStatementSubjectNodeSlotRecord::FloatPoint(inner) => inner.render(w),
+            MatchStatementSubjectNodeSlotRecord::FloatLeadingPoint(inner) => inner.render(w),
+            MatchStatementSubjectNodeSlotRecord::FloatScientific(inner) => inner.render(w),
+            MatchStatementSubjectNodeSlotRecord::UnaryOperator(inner) => inner.render(w),
+            MatchStatementSubjectNodeSlotRecord::Attribute(inner) => inner.render(w),
+            MatchStatementSubjectNodeSlotRecord::Subscript(inner) => inner.render(w),
+            MatchStatementSubjectNodeSlotRecord::Call(inner) => inner.render(w),
+            MatchStatementSubjectNodeSlotRecord::List(inner) => inner.render(w),
+            MatchStatementSubjectNodeSlotRecord::ListComprehension(inner) => inner.render(w),
+            MatchStatementSubjectNodeSlotRecord::Dictionary(inner) => inner.render(w),
+            MatchStatementSubjectNodeSlotRecord::DictionaryComprehension(inner) => inner.render(w),
+            MatchStatementSubjectNodeSlotRecord::Set(inner) => inner.render(w),
+            MatchStatementSubjectNodeSlotRecord::SetComprehension(inner) => inner.render(w),
+            MatchStatementSubjectNodeSlotRecord::Tuple(inner) => inner.render(w),
+            MatchStatementSubjectNodeSlotRecord::ParenthesizedExpression(inner) => inner.render(w),
+            MatchStatementSubjectNodeSlotRecord::GeneratorExpression(inner) => inner.render(w),
+            MatchStatementSubjectNodeSlotRecord::ConditionalExpression(inner) => inner.render(w),
+            MatchStatementSubjectNodeSlotRecord::NamedExpression(inner) => inner.render(w),
+            MatchStatementSubjectNodeSlotRecord::ExpressionList(inner) => inner.render(w),
+            MatchStatementSubjectNodeSlotRecord::True(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(70), edges, w, render_true),
+            MatchStatementSubjectNodeSlotRecord::False(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(71), edges, w, render_false),
+            MatchStatementSubjectNodeSlotRecord::None(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(72), edges, w, render_none),
+            MatchStatementSubjectNodeSlotRecord::Ellipsis(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(64), edges, w, render_ellipsis),
+            MatchStatementSubjectNodeSlotRecord::Verbatim(inner) => inner.render(w),
         }
     }
 }
@@ -7855,12 +8733,8 @@ pub enum AugmentedAssignmentRightNodeSlot {
     GeneratorExpression(GeneratorExpressionNode),
     #[kind(kind::CONDITIONAL_EXPRESSION)]
     ConditionalExpression(ConditionalExpressionNode),
-    #[kind(kind::NAMED_EXPRESSION)]
-    NamedExpression(NamedExpressionNode),
-    #[kind(kind::EXPRESSION_LIST)]
+    #[kind(kind::_EXPRESSION_LIST_WITHOUT_NAMED, display(kind::EXPRESSION_LIST))]
     ExpressionList(ExpressionListNode),
-    #[kind(display(kind::BARE_TUPLE_PATTERN))]
-    BareTuplePattern(BareTuplePatternNode),
     #[kind(kind::YIELD)]
     Yield(YieldNode),
     #[kind(kind::TRUE)]
@@ -7919,9 +8793,7 @@ impl ::semmetree_core::prepare::Prepare for AugmentedAssignmentRightNodeSlot {
             AugmentedAssignmentRightNodeSlot::ParenthesizedExpression(t) => t.prepare(ctx),
             AugmentedAssignmentRightNodeSlot::GeneratorExpression(t) => t.prepare(ctx),
             AugmentedAssignmentRightNodeSlot::ConditionalExpression(t) => t.prepare(ctx),
-            AugmentedAssignmentRightNodeSlot::NamedExpression(t) => t.prepare(ctx),
             AugmentedAssignmentRightNodeSlot::ExpressionList(t) => t.prepare(ctx),
-            AugmentedAssignmentRightNodeSlot::BareTuplePattern(t) => t.prepare(ctx),
             AugmentedAssignmentRightNodeSlot::Yield(t) => t.prepare(ctx),
             AugmentedAssignmentRightNodeSlot::True(_) => Ok(()),
             AugmentedAssignmentRightNodeSlot::False(_) => Ok(()),
@@ -7969,9 +8841,7 @@ impl ::semmetree_core::prepare::Prepare for AugmentedAssignmentRightNodeSlot {
             AugmentedAssignmentRightNodeSlot::ParenthesizedExpression(t) => t.gap_edges(),
             AugmentedAssignmentRightNodeSlot::GeneratorExpression(t) => t.gap_edges(),
             AugmentedAssignmentRightNodeSlot::ConditionalExpression(t) => t.gap_edges(),
-            AugmentedAssignmentRightNodeSlot::NamedExpression(t) => t.gap_edges(),
             AugmentedAssignmentRightNodeSlot::ExpressionList(t) => t.gap_edges(),
-            AugmentedAssignmentRightNodeSlot::BareTuplePattern(t) => t.gap_edges(),
             AugmentedAssignmentRightNodeSlot::Yield(t) => t.gap_edges(),
             AugmentedAssignmentRightNodeSlot::True(edges) => Some(edges),
             AugmentedAssignmentRightNodeSlot::False(edges) => Some(edges),
@@ -8019,9 +8889,7 @@ impl ::semmetree_core::prepare::Prepare for AugmentedAssignmentRightNodeSlot {
             AugmentedAssignmentRightNodeSlot::ParenthesizedExpression(t) => t.source_coordinate(),
             AugmentedAssignmentRightNodeSlot::GeneratorExpression(t) => t.source_coordinate(),
             AugmentedAssignmentRightNodeSlot::ConditionalExpression(t) => t.source_coordinate(),
-            AugmentedAssignmentRightNodeSlot::NamedExpression(t) => t.source_coordinate(),
             AugmentedAssignmentRightNodeSlot::ExpressionList(t) => t.source_coordinate(),
-            AugmentedAssignmentRightNodeSlot::BareTuplePattern(t) => t.source_coordinate(),
             AugmentedAssignmentRightNodeSlot::Yield(t) => t.source_coordinate(),
             AugmentedAssignmentRightNodeSlot::True(_) => None,
             AugmentedAssignmentRightNodeSlot::False(_) => None,
@@ -8078,9 +8946,7 @@ impl ::semmetree_core::view::KindOf for AugmentedAssignmentRightNodeSlot {
             Self::ParenthesizedExpression(inner) => inner.kind_in(kinds),
             Self::GeneratorExpression(inner) => inner.kind_in(kinds),
             Self::ConditionalExpression(inner) => inner.kind_in(kinds),
-            Self::NamedExpression(inner) => inner.kind_in(kinds),
             Self::ExpressionList(inner) => inner.kind_in(kinds),
-            Self::BareTuplePattern(inner) => inner.kind_in(kinds),
             Self::Yield(inner) => inner.kind_in(kinds),
             Self::True(_) => [::semmetree_core::types::KindId(70)].iter().any(|k| kinds.contains(k)),
             Self::False(_) => [::semmetree_core::types::KindId(71)].iter().any(|k| kinds.contains(k)),
@@ -8131,9 +8997,7 @@ impl ::semmetree_core::render::Render for AugmentedAssignmentRightNodeSlot {
             AugmentedAssignmentRightNodeSlot::ParenthesizedExpression(inner) => inner.render(w),
             AugmentedAssignmentRightNodeSlot::GeneratorExpression(inner) => inner.render(w),
             AugmentedAssignmentRightNodeSlot::ConditionalExpression(inner) => inner.render(w),
-            AugmentedAssignmentRightNodeSlot::NamedExpression(inner) => inner.render(w),
             AugmentedAssignmentRightNodeSlot::ExpressionList(inner) => inner.render(w),
-            AugmentedAssignmentRightNodeSlot::BareTuplePattern(inner) => inner.render(w),
             AugmentedAssignmentRightNodeSlot::Yield(inner) => inner.render(w),
             AugmentedAssignmentRightNodeSlot::True(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(70), edges, w, render_true),
             AugmentedAssignmentRightNodeSlot::False(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(71), edges, w, render_false),
@@ -8185,9 +9049,7 @@ impl ::semmetree_core::view::KindOf for AugmentedAssignmentRightNodeSlotRecord<'
             Self::ParenthesizedExpression(inner) => inner.kind_in(kinds),
             Self::GeneratorExpression(inner) => inner.kind_in(kinds),
             Self::ConditionalExpression(inner) => inner.kind_in(kinds),
-            Self::NamedExpression(inner) => inner.kind_in(kinds),
             Self::ExpressionList(inner) => inner.kind_in(kinds),
-            Self::BareTuplePattern(inner) => inner.kind_in(kinds),
             Self::Yield(inner) => inner.kind_in(kinds),
             Self::True(_) => [::semmetree_core::types::KindId(70)].iter().any(|k| kinds.contains(k)),
             Self::False(_) => [::semmetree_core::types::KindId(71)].iter().any(|k| kinds.contains(k)),
@@ -8238,9 +9100,7 @@ impl ::semmetree_core::render::Render for AugmentedAssignmentRightNodeSlotRecord
             AugmentedAssignmentRightNodeSlotRecord::ParenthesizedExpression(inner) => inner.render(w),
             AugmentedAssignmentRightNodeSlotRecord::GeneratorExpression(inner) => inner.render(w),
             AugmentedAssignmentRightNodeSlotRecord::ConditionalExpression(inner) => inner.render(w),
-            AugmentedAssignmentRightNodeSlotRecord::NamedExpression(inner) => inner.render(w),
             AugmentedAssignmentRightNodeSlotRecord::ExpressionList(inner) => inner.render(w),
-            AugmentedAssignmentRightNodeSlotRecord::BareTuplePattern(inner) => inner.render(w),
             AugmentedAssignmentRightNodeSlotRecord::Yield(inner) => inner.render(w),
             AugmentedAssignmentRightNodeSlotRecord::True(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(70), edges, w, render_true),
             AugmentedAssignmentRightNodeSlotRecord::False(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(71), edges, w, render_false),
@@ -8331,9 +9191,7 @@ pub enum YieldContentNodeSlot {
     GeneratorExpression(GeneratorExpressionNode),
     #[kind(kind::CONDITIONAL_EXPRESSION)]
     ConditionalExpression(ConditionalExpressionNode),
-    #[kind(kind::NAMED_EXPRESSION)]
-    NamedExpression(NamedExpressionNode),
-    #[kind(kind::EXPRESSION_LIST)]
+    #[kind(kind::_EXPRESSION_LIST_WITHOUT_NAMED, display(kind::EXPRESSION_LIST))]
     ExpressionList(ExpressionListNode),
     #[kind(kind::TRUE)]
     #[node(edged)]
@@ -8392,7 +9250,6 @@ impl ::semmetree_core::prepare::Prepare for YieldContentNodeSlot {
             YieldContentNodeSlot::ParenthesizedExpression(t) => t.prepare(ctx),
             YieldContentNodeSlot::GeneratorExpression(t) => t.prepare(ctx),
             YieldContentNodeSlot::ConditionalExpression(t) => t.prepare(ctx),
-            YieldContentNodeSlot::NamedExpression(t) => t.prepare(ctx),
             YieldContentNodeSlot::ExpressionList(t) => t.prepare(ctx),
             YieldContentNodeSlot::True(_) => Ok(()),
             YieldContentNodeSlot::False(_) => Ok(()),
@@ -8441,7 +9298,6 @@ impl ::semmetree_core::prepare::Prepare for YieldContentNodeSlot {
             YieldContentNodeSlot::ParenthesizedExpression(t) => t.gap_edges(),
             YieldContentNodeSlot::GeneratorExpression(t) => t.gap_edges(),
             YieldContentNodeSlot::ConditionalExpression(t) => t.gap_edges(),
-            YieldContentNodeSlot::NamedExpression(t) => t.gap_edges(),
             YieldContentNodeSlot::ExpressionList(t) => t.gap_edges(),
             YieldContentNodeSlot::True(edges) => Some(edges),
             YieldContentNodeSlot::False(edges) => Some(edges),
@@ -8490,7 +9346,6 @@ impl ::semmetree_core::prepare::Prepare for YieldContentNodeSlot {
             YieldContentNodeSlot::ParenthesizedExpression(t) => t.source_coordinate(),
             YieldContentNodeSlot::GeneratorExpression(t) => t.source_coordinate(),
             YieldContentNodeSlot::ConditionalExpression(t) => t.source_coordinate(),
-            YieldContentNodeSlot::NamedExpression(t) => t.source_coordinate(),
             YieldContentNodeSlot::ExpressionList(t) => t.source_coordinate(),
             YieldContentNodeSlot::True(_) => None,
             YieldContentNodeSlot::False(_) => None,
@@ -8548,7 +9403,6 @@ impl ::semmetree_core::view::KindOf for YieldContentNodeSlot {
             Self::ParenthesizedExpression(inner) => inner.kind_in(kinds),
             Self::GeneratorExpression(inner) => inner.kind_in(kinds),
             Self::ConditionalExpression(inner) => inner.kind_in(kinds),
-            Self::NamedExpression(inner) => inner.kind_in(kinds),
             Self::ExpressionList(inner) => inner.kind_in(kinds),
             Self::True(_) => [::semmetree_core::types::KindId(70)].iter().any(|k| kinds.contains(k)),
             Self::False(_) => [::semmetree_core::types::KindId(71)].iter().any(|k| kinds.contains(k)),
@@ -8600,7 +9454,6 @@ impl ::semmetree_core::render::Render for YieldContentNodeSlot {
             YieldContentNodeSlot::ParenthesizedExpression(inner) => inner.render(w),
             YieldContentNodeSlot::GeneratorExpression(inner) => inner.render(w),
             YieldContentNodeSlot::ConditionalExpression(inner) => inner.render(w),
-            YieldContentNodeSlot::NamedExpression(inner) => inner.render(w),
             YieldContentNodeSlot::ExpressionList(inner) => inner.render(w),
             YieldContentNodeSlot::True(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(70), edges, w, render_true),
             YieldContentNodeSlot::False(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(71), edges, w, render_false),
@@ -8653,7 +9506,6 @@ impl ::semmetree_core::view::KindOf for YieldContentNodeSlotRecord<'_> {
             Self::ParenthesizedExpression(inner) => inner.kind_in(kinds),
             Self::GeneratorExpression(inner) => inner.kind_in(kinds),
             Self::ConditionalExpression(inner) => inner.kind_in(kinds),
-            Self::NamedExpression(inner) => inner.kind_in(kinds),
             Self::ExpressionList(inner) => inner.kind_in(kinds),
             Self::True(_) => [::semmetree_core::types::KindId(70)].iter().any(|k| kinds.contains(k)),
             Self::False(_) => [::semmetree_core::types::KindId(71)].iter().any(|k| kinds.contains(k)),
@@ -8705,7 +9557,6 @@ impl ::semmetree_core::render::Render for YieldContentNodeSlotRecord<'_> {
             YieldContentNodeSlotRecord::ParenthesizedExpression(inner) => inner.render(w),
             YieldContentNodeSlotRecord::GeneratorExpression(inner) => inner.render(w),
             YieldContentNodeSlotRecord::ConditionalExpression(inner) => inner.render(w),
-            YieldContentNodeSlotRecord::NamedExpression(inner) => inner.render(w),
             YieldContentNodeSlotRecord::ExpressionList(inner) => inner.render(w),
             YieldContentNodeSlotRecord::True(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(70), edges, w, render_true),
             YieldContentNodeSlotRecord::False(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(71), edges, w, render_false),
@@ -8960,8 +9811,6 @@ pub enum TypeContentNodeSlot {
     GeneratorExpression(GeneratorExpressionNode),
     #[kind(kind::CONDITIONAL_EXPRESSION)]
     ConditionalExpression(ConditionalExpressionNode),
-    #[kind(kind::NAMED_EXPRESSION)]
-    NamedExpression(NamedExpressionNode),
     #[kind(kind::SPLAT_TYPE)]
     SplatType(SplatTypeNode),
     #[kind(kind::GENERIC_TYPE)]
@@ -9028,7 +9877,6 @@ impl ::semmetree_core::prepare::Prepare for TypeContentNodeSlot {
             TypeContentNodeSlot::ParenthesizedExpression(t) => t.prepare(ctx),
             TypeContentNodeSlot::GeneratorExpression(t) => t.prepare(ctx),
             TypeContentNodeSlot::ConditionalExpression(t) => t.prepare(ctx),
-            TypeContentNodeSlot::NamedExpression(t) => t.prepare(ctx),
             TypeContentNodeSlot::SplatType(t) => t.prepare(ctx),
             TypeContentNodeSlot::GenericType(t) => t.prepare(ctx),
             TypeContentNodeSlot::UnionType(t) => t.prepare(ctx),
@@ -9080,7 +9928,6 @@ impl ::semmetree_core::prepare::Prepare for TypeContentNodeSlot {
             TypeContentNodeSlot::ParenthesizedExpression(t) => t.gap_edges(),
             TypeContentNodeSlot::GeneratorExpression(t) => t.gap_edges(),
             TypeContentNodeSlot::ConditionalExpression(t) => t.gap_edges(),
-            TypeContentNodeSlot::NamedExpression(t) => t.gap_edges(),
             TypeContentNodeSlot::SplatType(t) => t.gap_edges(),
             TypeContentNodeSlot::GenericType(t) => t.gap_edges(),
             TypeContentNodeSlot::UnionType(t) => t.gap_edges(),
@@ -9132,7 +9979,6 @@ impl ::semmetree_core::prepare::Prepare for TypeContentNodeSlot {
             TypeContentNodeSlot::ParenthesizedExpression(t) => t.source_coordinate(),
             TypeContentNodeSlot::GeneratorExpression(t) => t.source_coordinate(),
             TypeContentNodeSlot::ConditionalExpression(t) => t.source_coordinate(),
-            TypeContentNodeSlot::NamedExpression(t) => t.source_coordinate(),
             TypeContentNodeSlot::SplatType(t) => t.source_coordinate(),
             TypeContentNodeSlot::GenericType(t) => t.source_coordinate(),
             TypeContentNodeSlot::UnionType(t) => t.source_coordinate(),
@@ -9193,7 +10039,6 @@ impl ::semmetree_core::view::KindOf for TypeContentNodeSlot {
             Self::ParenthesizedExpression(inner) => inner.kind_in(kinds),
             Self::GeneratorExpression(inner) => inner.kind_in(kinds),
             Self::ConditionalExpression(inner) => inner.kind_in(kinds),
-            Self::NamedExpression(inner) => inner.kind_in(kinds),
             Self::SplatType(inner) => inner.kind_in(kinds),
             Self::GenericType(inner) => inner.kind_in(kinds),
             Self::UnionType(inner) => inner.kind_in(kinds),
@@ -9248,7 +10093,6 @@ impl ::semmetree_core::render::Render for TypeContentNodeSlot {
             TypeContentNodeSlot::ParenthesizedExpression(inner) => inner.render(w),
             TypeContentNodeSlot::GeneratorExpression(inner) => inner.render(w),
             TypeContentNodeSlot::ConditionalExpression(inner) => inner.render(w),
-            TypeContentNodeSlot::NamedExpression(inner) => inner.render(w),
             TypeContentNodeSlot::SplatType(inner) => inner.render(w),
             TypeContentNodeSlot::GenericType(inner) => inner.render(w),
             TypeContentNodeSlot::UnionType(inner) => inner.render(w),
@@ -9304,7 +10148,6 @@ impl ::semmetree_core::view::KindOf for TypeContentNodeSlotRecord<'_> {
             Self::ParenthesizedExpression(inner) => inner.kind_in(kinds),
             Self::GeneratorExpression(inner) => inner.kind_in(kinds),
             Self::ConditionalExpression(inner) => inner.kind_in(kinds),
-            Self::NamedExpression(inner) => inner.kind_in(kinds),
             Self::SplatType(inner) => inner.kind_in(kinds),
             Self::GenericType(inner) => inner.kind_in(kinds),
             Self::UnionType(inner) => inner.kind_in(kinds),
@@ -9359,7 +10202,6 @@ impl ::semmetree_core::render::Render for TypeContentNodeSlotRecord<'_> {
             TypeContentNodeSlotRecord::ParenthesizedExpression(inner) => inner.render(w),
             TypeContentNodeSlotRecord::GeneratorExpression(inner) => inner.render(w),
             TypeContentNodeSlotRecord::ConditionalExpression(inner) => inner.render(w),
-            TypeContentNodeSlotRecord::NamedExpression(inner) => inner.render(w),
             TypeContentNodeSlotRecord::SplatType(inner) => inner.render(w),
             TypeContentNodeSlotRecord::GenericType(inner) => inner.render(w),
             TypeContentNodeSlotRecord::UnionType(inner) => inner.render(w),
@@ -10467,14 +11309,14 @@ pub enum CollectionElementsItemNodeSlot {
     GeneratorExpression(GeneratorExpressionNode),
     #[kind(kind::CONDITIONAL_EXPRESSION)]
     ConditionalExpression(ConditionalExpressionNode),
-    #[kind(kind::NAMED_EXPRESSION)]
-    NamedExpression(NamedExpressionNode),
     #[kind(kind::YIELD)]
     Yield(YieldNode),
     #[kind(kind::LIST_SPLAT)]
     ListSplat(ListSplatNode),
     #[kind(kind::PARENTHESIZED_LIST_SPLAT)]
     ParenthesizedListSplat(ParenthesizedListSplatNode),
+    #[kind(kind::NAMED_EXPRESSION)]
+    NamedExpression(NamedExpressionNode),
     #[kind(kind::TRUE)]
     #[node(edged)]
     True(::semmetree_core::options::Edges),
@@ -10531,10 +11373,10 @@ impl ::semmetree_core::prepare::Prepare for CollectionElementsItemNodeSlot {
             CollectionElementsItemNodeSlot::ParenthesizedExpression(t) => t.prepare(ctx),
             CollectionElementsItemNodeSlot::GeneratorExpression(t) => t.prepare(ctx),
             CollectionElementsItemNodeSlot::ConditionalExpression(t) => t.prepare(ctx),
-            CollectionElementsItemNodeSlot::NamedExpression(t) => t.prepare(ctx),
             CollectionElementsItemNodeSlot::Yield(t) => t.prepare(ctx),
             CollectionElementsItemNodeSlot::ListSplat(t) => t.prepare(ctx),
             CollectionElementsItemNodeSlot::ParenthesizedListSplat(t) => t.prepare(ctx),
+            CollectionElementsItemNodeSlot::NamedExpression(t) => t.prepare(ctx),
             CollectionElementsItemNodeSlot::True(_) => Ok(()),
             CollectionElementsItemNodeSlot::False(_) => Ok(()),
             CollectionElementsItemNodeSlot::None(_) => Ok(()),
@@ -10581,10 +11423,10 @@ impl ::semmetree_core::prepare::Prepare for CollectionElementsItemNodeSlot {
             CollectionElementsItemNodeSlot::ParenthesizedExpression(t) => t.gap_edges(),
             CollectionElementsItemNodeSlot::GeneratorExpression(t) => t.gap_edges(),
             CollectionElementsItemNodeSlot::ConditionalExpression(t) => t.gap_edges(),
-            CollectionElementsItemNodeSlot::NamedExpression(t) => t.gap_edges(),
             CollectionElementsItemNodeSlot::Yield(t) => t.gap_edges(),
             CollectionElementsItemNodeSlot::ListSplat(t) => t.gap_edges(),
             CollectionElementsItemNodeSlot::ParenthesizedListSplat(t) => t.gap_edges(),
+            CollectionElementsItemNodeSlot::NamedExpression(t) => t.gap_edges(),
             CollectionElementsItemNodeSlot::True(edges) => Some(edges),
             CollectionElementsItemNodeSlot::False(edges) => Some(edges),
             CollectionElementsItemNodeSlot::None(edges) => Some(edges),
@@ -10631,10 +11473,10 @@ impl ::semmetree_core::prepare::Prepare for CollectionElementsItemNodeSlot {
             CollectionElementsItemNodeSlot::ParenthesizedExpression(t) => t.source_coordinate(),
             CollectionElementsItemNodeSlot::GeneratorExpression(t) => t.source_coordinate(),
             CollectionElementsItemNodeSlot::ConditionalExpression(t) => t.source_coordinate(),
-            CollectionElementsItemNodeSlot::NamedExpression(t) => t.source_coordinate(),
             CollectionElementsItemNodeSlot::Yield(t) => t.source_coordinate(),
             CollectionElementsItemNodeSlot::ListSplat(t) => t.source_coordinate(),
             CollectionElementsItemNodeSlot::ParenthesizedListSplat(t) => t.source_coordinate(),
+            CollectionElementsItemNodeSlot::NamedExpression(t) => t.source_coordinate(),
             CollectionElementsItemNodeSlot::True(_) => None,
             CollectionElementsItemNodeSlot::False(_) => None,
             CollectionElementsItemNodeSlot::None(_) => None,
@@ -10690,10 +11532,10 @@ impl ::semmetree_core::view::KindOf for CollectionElementsItemNodeSlot {
             Self::ParenthesizedExpression(inner) => inner.kind_in(kinds),
             Self::GeneratorExpression(inner) => inner.kind_in(kinds),
             Self::ConditionalExpression(inner) => inner.kind_in(kinds),
-            Self::NamedExpression(inner) => inner.kind_in(kinds),
             Self::Yield(inner) => inner.kind_in(kinds),
             Self::ListSplat(inner) => inner.kind_in(kinds),
             Self::ParenthesizedListSplat(inner) => inner.kind_in(kinds),
+            Self::NamedExpression(inner) => inner.kind_in(kinds),
             Self::True(_) => [::semmetree_core::types::KindId(70)].iter().any(|k| kinds.contains(k)),
             Self::False(_) => [::semmetree_core::types::KindId(71)].iter().any(|k| kinds.contains(k)),
             Self::None(_) => [::semmetree_core::types::KindId(72)].iter().any(|k| kinds.contains(k)),
@@ -10743,10 +11585,10 @@ impl ::semmetree_core::render::Render for CollectionElementsItemNodeSlot {
             CollectionElementsItemNodeSlot::ParenthesizedExpression(inner) => inner.render(w),
             CollectionElementsItemNodeSlot::GeneratorExpression(inner) => inner.render(w),
             CollectionElementsItemNodeSlot::ConditionalExpression(inner) => inner.render(w),
-            CollectionElementsItemNodeSlot::NamedExpression(inner) => inner.render(w),
             CollectionElementsItemNodeSlot::Yield(inner) => inner.render(w),
             CollectionElementsItemNodeSlot::ListSplat(inner) => inner.render(w),
             CollectionElementsItemNodeSlot::ParenthesizedListSplat(inner) => inner.render(w),
+            CollectionElementsItemNodeSlot::NamedExpression(inner) => inner.render(w),
             CollectionElementsItemNodeSlot::True(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(70), edges, w, render_true),
             CollectionElementsItemNodeSlot::False(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(71), edges, w, render_false),
             CollectionElementsItemNodeSlot::None(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(72), edges, w, render_none),
@@ -10797,10 +11639,10 @@ impl ::semmetree_core::view::KindOf for CollectionElementsItemNodeSlotRecord<'_>
             Self::ParenthesizedExpression(inner) => inner.kind_in(kinds),
             Self::GeneratorExpression(inner) => inner.kind_in(kinds),
             Self::ConditionalExpression(inner) => inner.kind_in(kinds),
-            Self::NamedExpression(inner) => inner.kind_in(kinds),
             Self::Yield(inner) => inner.kind_in(kinds),
             Self::ListSplat(inner) => inner.kind_in(kinds),
             Self::ParenthesizedListSplat(inner) => inner.kind_in(kinds),
+            Self::NamedExpression(inner) => inner.kind_in(kinds),
             Self::True(_) => [::semmetree_core::types::KindId(70)].iter().any(|k| kinds.contains(k)),
             Self::False(_) => [::semmetree_core::types::KindId(71)].iter().any(|k| kinds.contains(k)),
             Self::None(_) => [::semmetree_core::types::KindId(72)].iter().any(|k| kinds.contains(k)),
@@ -10850,10 +11692,10 @@ impl ::semmetree_core::render::Render for CollectionElementsItemNodeSlotRecord<'
             CollectionElementsItemNodeSlotRecord::ParenthesizedExpression(inner) => inner.render(w),
             CollectionElementsItemNodeSlotRecord::GeneratorExpression(inner) => inner.render(w),
             CollectionElementsItemNodeSlotRecord::ConditionalExpression(inner) => inner.render(w),
-            CollectionElementsItemNodeSlotRecord::NamedExpression(inner) => inner.render(w),
             CollectionElementsItemNodeSlotRecord::Yield(inner) => inner.render(w),
             CollectionElementsItemNodeSlotRecord::ListSplat(inner) => inner.render(w),
             CollectionElementsItemNodeSlotRecord::ParenthesizedListSplat(inner) => inner.render(w),
+            CollectionElementsItemNodeSlotRecord::NamedExpression(inner) => inner.render(w),
             CollectionElementsItemNodeSlotRecord::True(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(70), edges, w, render_true),
             CollectionElementsItemNodeSlotRecord::False(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(71), edges, w, render_false),
             CollectionElementsItemNodeSlotRecord::None(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(72), edges, w, render_none),
@@ -11325,8 +12167,6 @@ pub enum ArgumentListElementsItemNodeSlot {
     GeneratorExpression(GeneratorExpressionNode),
     #[kind(kind::CONDITIONAL_EXPRESSION)]
     ConditionalExpression(ConditionalExpressionNode),
-    #[kind(kind::NAMED_EXPRESSION)]
-    NamedExpression(NamedExpressionNode),
     #[kind(kind::LIST_SPLAT)]
     ListSplat(ListSplatNode),
     #[kind(kind::DICTIONARY_SPLAT)]
@@ -11335,6 +12175,8 @@ pub enum ArgumentListElementsItemNodeSlot {
     ParenthesizedListSplat(ParenthesizedListSplatNode),
     #[kind(kind::KEYWORD_ARGUMENT)]
     KeywordArgument(KeywordArgumentNode),
+    #[kind(kind::NAMED_EXPRESSION)]
+    NamedExpression(NamedExpressionNode),
     #[kind(kind::TRUE)]
     #[node(edged)]
     True(::semmetree_core::options::Edges),
@@ -11391,11 +12233,11 @@ impl ::semmetree_core::prepare::Prepare for ArgumentListElementsItemNodeSlot {
             ArgumentListElementsItemNodeSlot::ParenthesizedExpression(t) => t.prepare(ctx),
             ArgumentListElementsItemNodeSlot::GeneratorExpression(t) => t.prepare(ctx),
             ArgumentListElementsItemNodeSlot::ConditionalExpression(t) => t.prepare(ctx),
-            ArgumentListElementsItemNodeSlot::NamedExpression(t) => t.prepare(ctx),
             ArgumentListElementsItemNodeSlot::ListSplat(t) => t.prepare(ctx),
             ArgumentListElementsItemNodeSlot::DictionarySplat(t) => t.prepare(ctx),
             ArgumentListElementsItemNodeSlot::ParenthesizedListSplat(t) => t.prepare(ctx),
             ArgumentListElementsItemNodeSlot::KeywordArgument(t) => t.prepare(ctx),
+            ArgumentListElementsItemNodeSlot::NamedExpression(t) => t.prepare(ctx),
             ArgumentListElementsItemNodeSlot::True(_) => Ok(()),
             ArgumentListElementsItemNodeSlot::False(_) => Ok(()),
             ArgumentListElementsItemNodeSlot::None(_) => Ok(()),
@@ -11442,11 +12284,11 @@ impl ::semmetree_core::prepare::Prepare for ArgumentListElementsItemNodeSlot {
             ArgumentListElementsItemNodeSlot::ParenthesizedExpression(t) => t.gap_edges(),
             ArgumentListElementsItemNodeSlot::GeneratorExpression(t) => t.gap_edges(),
             ArgumentListElementsItemNodeSlot::ConditionalExpression(t) => t.gap_edges(),
-            ArgumentListElementsItemNodeSlot::NamedExpression(t) => t.gap_edges(),
             ArgumentListElementsItemNodeSlot::ListSplat(t) => t.gap_edges(),
             ArgumentListElementsItemNodeSlot::DictionarySplat(t) => t.gap_edges(),
             ArgumentListElementsItemNodeSlot::ParenthesizedListSplat(t) => t.gap_edges(),
             ArgumentListElementsItemNodeSlot::KeywordArgument(t) => t.gap_edges(),
+            ArgumentListElementsItemNodeSlot::NamedExpression(t) => t.gap_edges(),
             ArgumentListElementsItemNodeSlot::True(edges) => Some(edges),
             ArgumentListElementsItemNodeSlot::False(edges) => Some(edges),
             ArgumentListElementsItemNodeSlot::None(edges) => Some(edges),
@@ -11493,11 +12335,11 @@ impl ::semmetree_core::prepare::Prepare for ArgumentListElementsItemNodeSlot {
             ArgumentListElementsItemNodeSlot::ParenthesizedExpression(t) => t.source_coordinate(),
             ArgumentListElementsItemNodeSlot::GeneratorExpression(t) => t.source_coordinate(),
             ArgumentListElementsItemNodeSlot::ConditionalExpression(t) => t.source_coordinate(),
-            ArgumentListElementsItemNodeSlot::NamedExpression(t) => t.source_coordinate(),
             ArgumentListElementsItemNodeSlot::ListSplat(t) => t.source_coordinate(),
             ArgumentListElementsItemNodeSlot::DictionarySplat(t) => t.source_coordinate(),
             ArgumentListElementsItemNodeSlot::ParenthesizedListSplat(t) => t.source_coordinate(),
             ArgumentListElementsItemNodeSlot::KeywordArgument(t) => t.source_coordinate(),
+            ArgumentListElementsItemNodeSlot::NamedExpression(t) => t.source_coordinate(),
             ArgumentListElementsItemNodeSlot::True(_) => None,
             ArgumentListElementsItemNodeSlot::False(_) => None,
             ArgumentListElementsItemNodeSlot::None(_) => None,
@@ -11553,11 +12395,11 @@ impl ::semmetree_core::view::KindOf for ArgumentListElementsItemNodeSlot {
             Self::ParenthesizedExpression(inner) => inner.kind_in(kinds),
             Self::GeneratorExpression(inner) => inner.kind_in(kinds),
             Self::ConditionalExpression(inner) => inner.kind_in(kinds),
-            Self::NamedExpression(inner) => inner.kind_in(kinds),
             Self::ListSplat(inner) => inner.kind_in(kinds),
             Self::DictionarySplat(inner) => inner.kind_in(kinds),
             Self::ParenthesizedListSplat(inner) => inner.kind_in(kinds),
             Self::KeywordArgument(inner) => inner.kind_in(kinds),
+            Self::NamedExpression(inner) => inner.kind_in(kinds),
             Self::True(_) => [::semmetree_core::types::KindId(70)].iter().any(|k| kinds.contains(k)),
             Self::False(_) => [::semmetree_core::types::KindId(71)].iter().any(|k| kinds.contains(k)),
             Self::None(_) => [::semmetree_core::types::KindId(72)].iter().any(|k| kinds.contains(k)),
@@ -11607,11 +12449,11 @@ impl ::semmetree_core::render::Render for ArgumentListElementsItemNodeSlot {
             ArgumentListElementsItemNodeSlot::ParenthesizedExpression(inner) => inner.render(w),
             ArgumentListElementsItemNodeSlot::GeneratorExpression(inner) => inner.render(w),
             ArgumentListElementsItemNodeSlot::ConditionalExpression(inner) => inner.render(w),
-            ArgumentListElementsItemNodeSlot::NamedExpression(inner) => inner.render(w),
             ArgumentListElementsItemNodeSlot::ListSplat(inner) => inner.render(w),
             ArgumentListElementsItemNodeSlot::DictionarySplat(inner) => inner.render(w),
             ArgumentListElementsItemNodeSlot::ParenthesizedListSplat(inner) => inner.render(w),
             ArgumentListElementsItemNodeSlot::KeywordArgument(inner) => inner.render(w),
+            ArgumentListElementsItemNodeSlot::NamedExpression(inner) => inner.render(w),
             ArgumentListElementsItemNodeSlot::True(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(70), edges, w, render_true),
             ArgumentListElementsItemNodeSlot::False(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(71), edges, w, render_false),
             ArgumentListElementsItemNodeSlot::None(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(72), edges, w, render_none),
@@ -11662,11 +12504,11 @@ impl ::semmetree_core::view::KindOf for ArgumentListElementsItemNodeSlotRecord<'
             Self::ParenthesizedExpression(inner) => inner.kind_in(kinds),
             Self::GeneratorExpression(inner) => inner.kind_in(kinds),
             Self::ConditionalExpression(inner) => inner.kind_in(kinds),
-            Self::NamedExpression(inner) => inner.kind_in(kinds),
             Self::ListSplat(inner) => inner.kind_in(kinds),
             Self::DictionarySplat(inner) => inner.kind_in(kinds),
             Self::ParenthesizedListSplat(inner) => inner.kind_in(kinds),
             Self::KeywordArgument(inner) => inner.kind_in(kinds),
+            Self::NamedExpression(inner) => inner.kind_in(kinds),
             Self::True(_) => [::semmetree_core::types::KindId(70)].iter().any(|k| kinds.contains(k)),
             Self::False(_) => [::semmetree_core::types::KindId(71)].iter().any(|k| kinds.contains(k)),
             Self::None(_) => [::semmetree_core::types::KindId(72)].iter().any(|k| kinds.contains(k)),
@@ -11716,11 +12558,11 @@ impl ::semmetree_core::render::Render for ArgumentListElementsItemNodeSlotRecord
             ArgumentListElementsItemNodeSlotRecord::ParenthesizedExpression(inner) => inner.render(w),
             ArgumentListElementsItemNodeSlotRecord::GeneratorExpression(inner) => inner.render(w),
             ArgumentListElementsItemNodeSlotRecord::ConditionalExpression(inner) => inner.render(w),
-            ArgumentListElementsItemNodeSlotRecord::NamedExpression(inner) => inner.render(w),
             ArgumentListElementsItemNodeSlotRecord::ListSplat(inner) => inner.render(w),
             ArgumentListElementsItemNodeSlotRecord::DictionarySplat(inner) => inner.render(w),
             ArgumentListElementsItemNodeSlotRecord::ParenthesizedListSplat(inner) => inner.render(w),
             ArgumentListElementsItemNodeSlotRecord::KeywordArgument(inner) => inner.render(w),
+            ArgumentListElementsItemNodeSlotRecord::NamedExpression(inner) => inner.render(w),
             ArgumentListElementsItemNodeSlotRecord::True(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(70), edges, w, render_true),
             ArgumentListElementsItemNodeSlotRecord::False(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(71), edges, w, render_false),
             ArgumentListElementsItemNodeSlotRecord::None(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(72), edges, w, render_none),
@@ -12345,6 +13187,480 @@ impl ::semmetree_core::render::Render for SubscriptsElementsNodeSlotRecord<'_> {
 }
 
 #[derive(Debug, Clone, PartialEq,::semmetree_core::Node)]
+#[node(choice, stamp = kind::decided_kind, view = TupleElementsItemNodeSlotRecord)]
+pub enum TupleElementsItemNodeSlot {
+    #[kind(kind::COMPARISON_OPERATOR)]
+    ComparisonOperator(ComparisonOperatorNode),
+    #[kind(kind::NOT_OPERATOR)]
+    NotOperator(NotOperatorNode),
+    #[kind(kind::BOOLEAN_OPERATOR)]
+    BooleanOperator(BooleanOperatorNode),
+    #[kind(kind::LAMBDA)]
+    Lambda(LambdaNode),
+    #[kind(kind::AWAIT)]
+    Await(AwaitNode),
+    #[kind(kind::BINARY_OPERATOR)]
+    BinaryOperator(BinaryOperatorNode),
+    #[kind(kind::IDENTIFIER)]
+    Identifier(IdentifierNode),
+    #[kind(kind::STRING)]
+    String(StringNode),
+    #[kind(kind::CONCATENATED_STRING)]
+    ConcatenatedString(ConcatenatedStringNode),
+    #[kind(kind::INTEGER_HEX_LONG)]
+    IntegerHexLong(IntegerHexLongNode),
+    #[kind(kind::INTEGER_HEX_PLAIN)]
+    IntegerHexPlain(IntegerHexPlainNode),
+    #[kind(kind::INTEGER_OCTAL_LONG)]
+    IntegerOctalLong(IntegerOctalLongNode),
+    #[kind(kind::INTEGER_OCTAL_PLAIN)]
+    IntegerOctalPlain(IntegerOctalPlainNode),
+    #[kind(kind::INTEGER_BINARY_LONG)]
+    IntegerBinaryLong(IntegerBinaryLongNode),
+    #[kind(kind::INTEGER_BINARY_PLAIN)]
+    IntegerBinaryPlain(IntegerBinaryPlainNode),
+    #[kind(kind::INTEGER_LEGACY_OCTAL_LONG)]
+    IntegerLegacyOctalLong(IntegerLegacyOctalLongNode),
+    #[kind(kind::INTEGER_LEGACY_OCTAL_PLAIN)]
+    IntegerLegacyOctalPlain(IntegerLegacyOctalPlainNode),
+    #[kind(kind::INTEGER_DECIMAL_LONG)]
+    IntegerDecimalLong(IntegerDecimalLongNode),
+    #[kind(kind::INTEGER_DECIMAL_IMAGINARY)]
+    IntegerDecimalImaginary(IntegerDecimalImaginaryNode),
+    #[kind(kind::INTEGER_DECIMAL_PLAIN)]
+    IntegerDecimalPlain(IntegerDecimalPlainNode),
+    #[kind(kind::FLOAT_POINT)]
+    FloatPoint(FloatPointNode),
+    #[kind(kind::FLOAT_LEADING_POINT)]
+    FloatLeadingPoint(FloatLeadingPointNode),
+    #[kind(kind::FLOAT_SCIENTIFIC)]
+    FloatScientific(FloatScientificNode),
+    #[kind(kind::UNARY_OPERATOR)]
+    UnaryOperator(UnaryOperatorNode),
+    #[kind(kind::ATTRIBUTE)]
+    Attribute(AttributeNode),
+    #[kind(kind::SUBSCRIPT)]
+    Subscript(SubscriptNode),
+    #[kind(kind::CALL)]
+    Call(CallNode),
+    #[kind(kind::LIST)]
+    List(ListNode),
+    #[kind(kind::LIST_COMPREHENSION)]
+    ListComprehension(ListComprehensionNode),
+    #[kind(kind::DICTIONARY)]
+    Dictionary(DictionaryNode),
+    #[kind(kind::DICTIONARY_COMPREHENSION)]
+    DictionaryComprehension(DictionaryComprehensionNode),
+    #[kind(kind::SET)]
+    Set(SetNode),
+    #[kind(kind::SET_COMPREHENSION)]
+    SetComprehension(SetComprehensionNode),
+    #[kind(kind::TUPLE)]
+    Tuple(TupleNode),
+    #[kind(kind::PARENTHESIZED_EXPRESSION)]
+    ParenthesizedExpression(ParenthesizedExpressionNode),
+    #[kind(kind::GENERATOR_EXPRESSION)]
+    GeneratorExpression(GeneratorExpressionNode),
+    #[kind(kind::CONDITIONAL_EXPRESSION)]
+    ConditionalExpression(ConditionalExpressionNode),
+    #[kind(kind::NAMED_EXPRESSION)]
+    NamedExpression(NamedExpressionNode),
+    #[kind(kind::YIELD)]
+    Yield(YieldNode),
+    #[kind(kind::LIST_SPLAT)]
+    ListSplat(ListSplatNode),
+    #[kind(kind::PARENTHESIZED_LIST_SPLAT)]
+    ParenthesizedListSplat(ParenthesizedListSplatNode),
+    #[kind(kind::TRUE)]
+    #[node(edged)]
+    True(::semmetree_core::options::Edges),
+    #[kind(kind::FALSE)]
+    #[node(edged)]
+    False(::semmetree_core::options::Edges),
+    #[kind(kind::NONE)]
+    #[node(edged)]
+    None(::semmetree_core::options::Edges),
+    #[kind(kind::ELLIPSIS)]
+    #[node(edged)]
+    Ellipsis(::semmetree_core::options::Edges),
+    #[node(verbatim)]
+    Verbatim(VerbatimNode),
+}
+
+impl ::semmetree_core::prepare::Prepare for TupleElementsItemNodeSlot {
+    fn prepare(&mut self, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
+        match self {
+            TupleElementsItemNodeSlot::ComparisonOperator(t) => t.prepare(ctx),
+            TupleElementsItemNodeSlot::NotOperator(t) => t.prepare(ctx),
+            TupleElementsItemNodeSlot::BooleanOperator(t) => t.prepare(ctx),
+            TupleElementsItemNodeSlot::Lambda(t) => t.prepare(ctx),
+            TupleElementsItemNodeSlot::Await(t) => t.prepare(ctx),
+            TupleElementsItemNodeSlot::BinaryOperator(t) => t.prepare(ctx),
+            TupleElementsItemNodeSlot::Identifier(t) => t.prepare(ctx),
+            TupleElementsItemNodeSlot::String(t) => t.prepare(ctx),
+            TupleElementsItemNodeSlot::ConcatenatedString(t) => t.prepare(ctx),
+            TupleElementsItemNodeSlot::IntegerHexLong(t) => t.prepare(ctx),
+            TupleElementsItemNodeSlot::IntegerHexPlain(t) => t.prepare(ctx),
+            TupleElementsItemNodeSlot::IntegerOctalLong(t) => t.prepare(ctx),
+            TupleElementsItemNodeSlot::IntegerOctalPlain(t) => t.prepare(ctx),
+            TupleElementsItemNodeSlot::IntegerBinaryLong(t) => t.prepare(ctx),
+            TupleElementsItemNodeSlot::IntegerBinaryPlain(t) => t.prepare(ctx),
+            TupleElementsItemNodeSlot::IntegerLegacyOctalLong(t) => t.prepare(ctx),
+            TupleElementsItemNodeSlot::IntegerLegacyOctalPlain(t) => t.prepare(ctx),
+            TupleElementsItemNodeSlot::IntegerDecimalLong(t) => t.prepare(ctx),
+            TupleElementsItemNodeSlot::IntegerDecimalImaginary(t) => t.prepare(ctx),
+            TupleElementsItemNodeSlot::IntegerDecimalPlain(t) => t.prepare(ctx),
+            TupleElementsItemNodeSlot::FloatPoint(t) => t.prepare(ctx),
+            TupleElementsItemNodeSlot::FloatLeadingPoint(t) => t.prepare(ctx),
+            TupleElementsItemNodeSlot::FloatScientific(t) => t.prepare(ctx),
+            TupleElementsItemNodeSlot::UnaryOperator(t) => t.prepare(ctx),
+            TupleElementsItemNodeSlot::Attribute(t) => t.prepare(ctx),
+            TupleElementsItemNodeSlot::Subscript(t) => t.prepare(ctx),
+            TupleElementsItemNodeSlot::Call(t) => t.prepare(ctx),
+            TupleElementsItemNodeSlot::List(t) => t.prepare(ctx),
+            TupleElementsItemNodeSlot::ListComprehension(t) => t.prepare(ctx),
+            TupleElementsItemNodeSlot::Dictionary(t) => t.prepare(ctx),
+            TupleElementsItemNodeSlot::DictionaryComprehension(t) => t.prepare(ctx),
+            TupleElementsItemNodeSlot::Set(t) => t.prepare(ctx),
+            TupleElementsItemNodeSlot::SetComprehension(t) => t.prepare(ctx),
+            TupleElementsItemNodeSlot::Tuple(t) => t.prepare(ctx),
+            TupleElementsItemNodeSlot::ParenthesizedExpression(t) => t.prepare(ctx),
+            TupleElementsItemNodeSlot::GeneratorExpression(t) => t.prepare(ctx),
+            TupleElementsItemNodeSlot::ConditionalExpression(t) => t.prepare(ctx),
+            TupleElementsItemNodeSlot::NamedExpression(t) => t.prepare(ctx),
+            TupleElementsItemNodeSlot::Yield(t) => t.prepare(ctx),
+            TupleElementsItemNodeSlot::ListSplat(t) => t.prepare(ctx),
+            TupleElementsItemNodeSlot::ParenthesizedListSplat(t) => t.prepare(ctx),
+            TupleElementsItemNodeSlot::True(_) => Ok(()),
+            TupleElementsItemNodeSlot::False(_) => Ok(()),
+            TupleElementsItemNodeSlot::None(_) => Ok(()),
+            TupleElementsItemNodeSlot::Ellipsis(_) => Ok(()),
+            TupleElementsItemNodeSlot::Verbatim(t) => t.prepare(ctx),
+        }
+    }
+    fn gap_edges(&mut self) -> Option<&mut ::semmetree_core::options::Edges> {
+        match self {
+            TupleElementsItemNodeSlot::ComparisonOperator(t) => t.gap_edges(),
+            TupleElementsItemNodeSlot::NotOperator(t) => t.gap_edges(),
+            TupleElementsItemNodeSlot::BooleanOperator(t) => t.gap_edges(),
+            TupleElementsItemNodeSlot::Lambda(t) => t.gap_edges(),
+            TupleElementsItemNodeSlot::Await(t) => t.gap_edges(),
+            TupleElementsItemNodeSlot::BinaryOperator(t) => t.gap_edges(),
+            TupleElementsItemNodeSlot::Identifier(t) => t.gap_edges(),
+            TupleElementsItemNodeSlot::String(t) => t.gap_edges(),
+            TupleElementsItemNodeSlot::ConcatenatedString(t) => t.gap_edges(),
+            TupleElementsItemNodeSlot::IntegerHexLong(t) => t.gap_edges(),
+            TupleElementsItemNodeSlot::IntegerHexPlain(t) => t.gap_edges(),
+            TupleElementsItemNodeSlot::IntegerOctalLong(t) => t.gap_edges(),
+            TupleElementsItemNodeSlot::IntegerOctalPlain(t) => t.gap_edges(),
+            TupleElementsItemNodeSlot::IntegerBinaryLong(t) => t.gap_edges(),
+            TupleElementsItemNodeSlot::IntegerBinaryPlain(t) => t.gap_edges(),
+            TupleElementsItemNodeSlot::IntegerLegacyOctalLong(t) => t.gap_edges(),
+            TupleElementsItemNodeSlot::IntegerLegacyOctalPlain(t) => t.gap_edges(),
+            TupleElementsItemNodeSlot::IntegerDecimalLong(t) => t.gap_edges(),
+            TupleElementsItemNodeSlot::IntegerDecimalImaginary(t) => t.gap_edges(),
+            TupleElementsItemNodeSlot::IntegerDecimalPlain(t) => t.gap_edges(),
+            TupleElementsItemNodeSlot::FloatPoint(t) => t.gap_edges(),
+            TupleElementsItemNodeSlot::FloatLeadingPoint(t) => t.gap_edges(),
+            TupleElementsItemNodeSlot::FloatScientific(t) => t.gap_edges(),
+            TupleElementsItemNodeSlot::UnaryOperator(t) => t.gap_edges(),
+            TupleElementsItemNodeSlot::Attribute(t) => t.gap_edges(),
+            TupleElementsItemNodeSlot::Subscript(t) => t.gap_edges(),
+            TupleElementsItemNodeSlot::Call(t) => t.gap_edges(),
+            TupleElementsItemNodeSlot::List(t) => t.gap_edges(),
+            TupleElementsItemNodeSlot::ListComprehension(t) => t.gap_edges(),
+            TupleElementsItemNodeSlot::Dictionary(t) => t.gap_edges(),
+            TupleElementsItemNodeSlot::DictionaryComprehension(t) => t.gap_edges(),
+            TupleElementsItemNodeSlot::Set(t) => t.gap_edges(),
+            TupleElementsItemNodeSlot::SetComprehension(t) => t.gap_edges(),
+            TupleElementsItemNodeSlot::Tuple(t) => t.gap_edges(),
+            TupleElementsItemNodeSlot::ParenthesizedExpression(t) => t.gap_edges(),
+            TupleElementsItemNodeSlot::GeneratorExpression(t) => t.gap_edges(),
+            TupleElementsItemNodeSlot::ConditionalExpression(t) => t.gap_edges(),
+            TupleElementsItemNodeSlot::NamedExpression(t) => t.gap_edges(),
+            TupleElementsItemNodeSlot::Yield(t) => t.gap_edges(),
+            TupleElementsItemNodeSlot::ListSplat(t) => t.gap_edges(),
+            TupleElementsItemNodeSlot::ParenthesizedListSplat(t) => t.gap_edges(),
+            TupleElementsItemNodeSlot::True(edges) => Some(edges),
+            TupleElementsItemNodeSlot::False(edges) => Some(edges),
+            TupleElementsItemNodeSlot::None(edges) => Some(edges),
+            TupleElementsItemNodeSlot::Ellipsis(edges) => Some(edges),
+            TupleElementsItemNodeSlot::Verbatim(t) => t.gap_edges(),
+        }
+    }
+    fn source_coordinate(&self) -> Option<&::semmetree_core::slot::NodeCoordinate> {
+        match self {
+            TupleElementsItemNodeSlot::ComparisonOperator(t) => t.source_coordinate(),
+            TupleElementsItemNodeSlot::NotOperator(t) => t.source_coordinate(),
+            TupleElementsItemNodeSlot::BooleanOperator(t) => t.source_coordinate(),
+            TupleElementsItemNodeSlot::Lambda(t) => t.source_coordinate(),
+            TupleElementsItemNodeSlot::Await(t) => t.source_coordinate(),
+            TupleElementsItemNodeSlot::BinaryOperator(t) => t.source_coordinate(),
+            TupleElementsItemNodeSlot::Identifier(t) => t.source_coordinate(),
+            TupleElementsItemNodeSlot::String(t) => t.source_coordinate(),
+            TupleElementsItemNodeSlot::ConcatenatedString(t) => t.source_coordinate(),
+            TupleElementsItemNodeSlot::IntegerHexLong(t) => t.source_coordinate(),
+            TupleElementsItemNodeSlot::IntegerHexPlain(t) => t.source_coordinate(),
+            TupleElementsItemNodeSlot::IntegerOctalLong(t) => t.source_coordinate(),
+            TupleElementsItemNodeSlot::IntegerOctalPlain(t) => t.source_coordinate(),
+            TupleElementsItemNodeSlot::IntegerBinaryLong(t) => t.source_coordinate(),
+            TupleElementsItemNodeSlot::IntegerBinaryPlain(t) => t.source_coordinate(),
+            TupleElementsItemNodeSlot::IntegerLegacyOctalLong(t) => t.source_coordinate(),
+            TupleElementsItemNodeSlot::IntegerLegacyOctalPlain(t) => t.source_coordinate(),
+            TupleElementsItemNodeSlot::IntegerDecimalLong(t) => t.source_coordinate(),
+            TupleElementsItemNodeSlot::IntegerDecimalImaginary(t) => t.source_coordinate(),
+            TupleElementsItemNodeSlot::IntegerDecimalPlain(t) => t.source_coordinate(),
+            TupleElementsItemNodeSlot::FloatPoint(t) => t.source_coordinate(),
+            TupleElementsItemNodeSlot::FloatLeadingPoint(t) => t.source_coordinate(),
+            TupleElementsItemNodeSlot::FloatScientific(t) => t.source_coordinate(),
+            TupleElementsItemNodeSlot::UnaryOperator(t) => t.source_coordinate(),
+            TupleElementsItemNodeSlot::Attribute(t) => t.source_coordinate(),
+            TupleElementsItemNodeSlot::Subscript(t) => t.source_coordinate(),
+            TupleElementsItemNodeSlot::Call(t) => t.source_coordinate(),
+            TupleElementsItemNodeSlot::List(t) => t.source_coordinate(),
+            TupleElementsItemNodeSlot::ListComprehension(t) => t.source_coordinate(),
+            TupleElementsItemNodeSlot::Dictionary(t) => t.source_coordinate(),
+            TupleElementsItemNodeSlot::DictionaryComprehension(t) => t.source_coordinate(),
+            TupleElementsItemNodeSlot::Set(t) => t.source_coordinate(),
+            TupleElementsItemNodeSlot::SetComprehension(t) => t.source_coordinate(),
+            TupleElementsItemNodeSlot::Tuple(t) => t.source_coordinate(),
+            TupleElementsItemNodeSlot::ParenthesizedExpression(t) => t.source_coordinate(),
+            TupleElementsItemNodeSlot::GeneratorExpression(t) => t.source_coordinate(),
+            TupleElementsItemNodeSlot::ConditionalExpression(t) => t.source_coordinate(),
+            TupleElementsItemNodeSlot::NamedExpression(t) => t.source_coordinate(),
+            TupleElementsItemNodeSlot::Yield(t) => t.source_coordinate(),
+            TupleElementsItemNodeSlot::ListSplat(t) => t.source_coordinate(),
+            TupleElementsItemNodeSlot::ParenthesizedListSplat(t) => t.source_coordinate(),
+            TupleElementsItemNodeSlot::True(_) => None,
+            TupleElementsItemNodeSlot::False(_) => None,
+            TupleElementsItemNodeSlot::None(_) => None,
+            TupleElementsItemNodeSlot::Ellipsis(_) => None,
+            TupleElementsItemNodeSlot::Verbatim(t) => t.source_coordinate(),
+        }
+    }
+    fn read_coordinate(cursor: &mut ::semmetree_core::tree_sitter::TreeCursor<'_>, ctx: &mut ::semmetree_core::read::ReadCtx<'_>) -> Option<Result<Self, ::semmetree_core::read::ReadError>> {
+        Some(::semmetree_core::read::read_coordinate(cursor, ctx))
+    }
+    fn reads_record(grammar: ::semmetree_core::types::KindId, display: ::semmetree_core::types::KindId) -> bool {
+        <Self as ::semmetree_core::read::ReadNode>::router(grammar, display).is_some()
+    }
+}
+
+impl ::semmetree_core::view::KindOf for TupleElementsItemNodeSlot {
+    fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
+        match self {
+            Self::ComparisonOperator(inner) => inner.kind_in(kinds),
+            Self::NotOperator(inner) => inner.kind_in(kinds),
+            Self::BooleanOperator(inner) => inner.kind_in(kinds),
+            Self::Lambda(inner) => inner.kind_in(kinds),
+            Self::Await(inner) => inner.kind_in(kinds),
+            Self::BinaryOperator(inner) => inner.kind_in(kinds),
+            Self::Identifier(inner) => inner.kind_in(kinds),
+            Self::String(inner) => inner.kind_in(kinds),
+            Self::ConcatenatedString(inner) => inner.kind_in(kinds),
+            Self::IntegerHexLong(inner) => inner.kind_in(kinds),
+            Self::IntegerHexPlain(inner) => inner.kind_in(kinds),
+            Self::IntegerOctalLong(inner) => inner.kind_in(kinds),
+            Self::IntegerOctalPlain(inner) => inner.kind_in(kinds),
+            Self::IntegerBinaryLong(inner) => inner.kind_in(kinds),
+            Self::IntegerBinaryPlain(inner) => inner.kind_in(kinds),
+            Self::IntegerLegacyOctalLong(inner) => inner.kind_in(kinds),
+            Self::IntegerLegacyOctalPlain(inner) => inner.kind_in(kinds),
+            Self::IntegerDecimalLong(inner) => inner.kind_in(kinds),
+            Self::IntegerDecimalImaginary(inner) => inner.kind_in(kinds),
+            Self::IntegerDecimalPlain(inner) => inner.kind_in(kinds),
+            Self::FloatPoint(inner) => inner.kind_in(kinds),
+            Self::FloatLeadingPoint(inner) => inner.kind_in(kinds),
+            Self::FloatScientific(inner) => inner.kind_in(kinds),
+            Self::UnaryOperator(inner) => inner.kind_in(kinds),
+            Self::Attribute(inner) => inner.kind_in(kinds),
+            Self::Subscript(inner) => inner.kind_in(kinds),
+            Self::Call(inner) => inner.kind_in(kinds),
+            Self::List(inner) => inner.kind_in(kinds),
+            Self::ListComprehension(inner) => inner.kind_in(kinds),
+            Self::Dictionary(inner) => inner.kind_in(kinds),
+            Self::DictionaryComprehension(inner) => inner.kind_in(kinds),
+            Self::Set(inner) => inner.kind_in(kinds),
+            Self::SetComprehension(inner) => inner.kind_in(kinds),
+            Self::Tuple(inner) => inner.kind_in(kinds),
+            Self::ParenthesizedExpression(inner) => inner.kind_in(kinds),
+            Self::GeneratorExpression(inner) => inner.kind_in(kinds),
+            Self::ConditionalExpression(inner) => inner.kind_in(kinds),
+            Self::NamedExpression(inner) => inner.kind_in(kinds),
+            Self::Yield(inner) => inner.kind_in(kinds),
+            Self::ListSplat(inner) => inner.kind_in(kinds),
+            Self::ParenthesizedListSplat(inner) => inner.kind_in(kinds),
+            Self::True(_) => [::semmetree_core::types::KindId(70)].iter().any(|k| kinds.contains(k)),
+            Self::False(_) => [::semmetree_core::types::KindId(71)].iter().any(|k| kinds.contains(k)),
+            Self::None(_) => [::semmetree_core::types::KindId(72)].iter().any(|k| kinds.contains(k)),
+            Self::Ellipsis(_) => [::semmetree_core::types::KindId(64)].iter().any(|k| kinds.contains(k)),
+            Self::Verbatim(_) => [::semmetree_core::types::KindId(1), ::semmetree_core::types::KindId(101)].iter().any(|k| kinds.contains(k)),
+        }
+    }
+}
+
+impl ::semmetree_core::render::Render for TupleElementsItemNodeSlot {
+    fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
+        match self {
+            TupleElementsItemNodeSlot::ComparisonOperator(inner) => inner.render(w),
+            TupleElementsItemNodeSlot::NotOperator(inner) => inner.render(w),
+            TupleElementsItemNodeSlot::BooleanOperator(inner) => inner.render(w),
+            TupleElementsItemNodeSlot::Lambda(inner) => inner.render(w),
+            TupleElementsItemNodeSlot::Await(inner) => inner.render(w),
+            TupleElementsItemNodeSlot::BinaryOperator(inner) => inner.render(w),
+            TupleElementsItemNodeSlot::Identifier(inner) => inner.render(w),
+            TupleElementsItemNodeSlot::String(inner) => inner.render(w),
+            TupleElementsItemNodeSlot::ConcatenatedString(inner) => inner.render(w),
+            TupleElementsItemNodeSlot::IntegerHexLong(inner) => inner.render(w),
+            TupleElementsItemNodeSlot::IntegerHexPlain(inner) => inner.render(w),
+            TupleElementsItemNodeSlot::IntegerOctalLong(inner) => inner.render(w),
+            TupleElementsItemNodeSlot::IntegerOctalPlain(inner) => inner.render(w),
+            TupleElementsItemNodeSlot::IntegerBinaryLong(inner) => inner.render(w),
+            TupleElementsItemNodeSlot::IntegerBinaryPlain(inner) => inner.render(w),
+            TupleElementsItemNodeSlot::IntegerLegacyOctalLong(inner) => inner.render(w),
+            TupleElementsItemNodeSlot::IntegerLegacyOctalPlain(inner) => inner.render(w),
+            TupleElementsItemNodeSlot::IntegerDecimalLong(inner) => inner.render(w),
+            TupleElementsItemNodeSlot::IntegerDecimalImaginary(inner) => inner.render(w),
+            TupleElementsItemNodeSlot::IntegerDecimalPlain(inner) => inner.render(w),
+            TupleElementsItemNodeSlot::FloatPoint(inner) => inner.render(w),
+            TupleElementsItemNodeSlot::FloatLeadingPoint(inner) => inner.render(w),
+            TupleElementsItemNodeSlot::FloatScientific(inner) => inner.render(w),
+            TupleElementsItemNodeSlot::UnaryOperator(inner) => inner.render(w),
+            TupleElementsItemNodeSlot::Attribute(inner) => inner.render(w),
+            TupleElementsItemNodeSlot::Subscript(inner) => inner.render(w),
+            TupleElementsItemNodeSlot::Call(inner) => inner.render(w),
+            TupleElementsItemNodeSlot::List(inner) => inner.render(w),
+            TupleElementsItemNodeSlot::ListComprehension(inner) => inner.render(w),
+            TupleElementsItemNodeSlot::Dictionary(inner) => inner.render(w),
+            TupleElementsItemNodeSlot::DictionaryComprehension(inner) => inner.render(w),
+            TupleElementsItemNodeSlot::Set(inner) => inner.render(w),
+            TupleElementsItemNodeSlot::SetComprehension(inner) => inner.render(w),
+            TupleElementsItemNodeSlot::Tuple(inner) => inner.render(w),
+            TupleElementsItemNodeSlot::ParenthesizedExpression(inner) => inner.render(w),
+            TupleElementsItemNodeSlot::GeneratorExpression(inner) => inner.render(w),
+            TupleElementsItemNodeSlot::ConditionalExpression(inner) => inner.render(w),
+            TupleElementsItemNodeSlot::NamedExpression(inner) => inner.render(w),
+            TupleElementsItemNodeSlot::Yield(inner) => inner.render(w),
+            TupleElementsItemNodeSlot::ListSplat(inner) => inner.render(w),
+            TupleElementsItemNodeSlot::ParenthesizedListSplat(inner) => inner.render(w),
+            TupleElementsItemNodeSlot::True(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(70), edges, w, render_true),
+            TupleElementsItemNodeSlot::False(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(71), edges, w, render_false),
+            TupleElementsItemNodeSlot::None(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(72), edges, w, render_none),
+            TupleElementsItemNodeSlot::Ellipsis(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(64), edges, w, render_ellipsis),
+            TupleElementsItemNodeSlot::Verbatim(inner) => inner.render(w),
+        }
+    }
+}
+
+::semmetree_core::records_codec! {
+impl ::semmetree_core::view::KindOf for TupleElementsItemNodeSlotRecord<'_> {
+    fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
+        match self {
+            Self::ComparisonOperator(inner) => inner.kind_in(kinds),
+            Self::NotOperator(inner) => inner.kind_in(kinds),
+            Self::BooleanOperator(inner) => inner.kind_in(kinds),
+            Self::Lambda(inner) => inner.kind_in(kinds),
+            Self::Await(inner) => inner.kind_in(kinds),
+            Self::BinaryOperator(inner) => inner.kind_in(kinds),
+            Self::Identifier(inner) => inner.kind_in(kinds),
+            Self::String(inner) => inner.kind_in(kinds),
+            Self::ConcatenatedString(inner) => inner.kind_in(kinds),
+            Self::IntegerHexLong(inner) => inner.kind_in(kinds),
+            Self::IntegerHexPlain(inner) => inner.kind_in(kinds),
+            Self::IntegerOctalLong(inner) => inner.kind_in(kinds),
+            Self::IntegerOctalPlain(inner) => inner.kind_in(kinds),
+            Self::IntegerBinaryLong(inner) => inner.kind_in(kinds),
+            Self::IntegerBinaryPlain(inner) => inner.kind_in(kinds),
+            Self::IntegerLegacyOctalLong(inner) => inner.kind_in(kinds),
+            Self::IntegerLegacyOctalPlain(inner) => inner.kind_in(kinds),
+            Self::IntegerDecimalLong(inner) => inner.kind_in(kinds),
+            Self::IntegerDecimalImaginary(inner) => inner.kind_in(kinds),
+            Self::IntegerDecimalPlain(inner) => inner.kind_in(kinds),
+            Self::FloatPoint(inner) => inner.kind_in(kinds),
+            Self::FloatLeadingPoint(inner) => inner.kind_in(kinds),
+            Self::FloatScientific(inner) => inner.kind_in(kinds),
+            Self::UnaryOperator(inner) => inner.kind_in(kinds),
+            Self::Attribute(inner) => inner.kind_in(kinds),
+            Self::Subscript(inner) => inner.kind_in(kinds),
+            Self::Call(inner) => inner.kind_in(kinds),
+            Self::List(inner) => inner.kind_in(kinds),
+            Self::ListComprehension(inner) => inner.kind_in(kinds),
+            Self::Dictionary(inner) => inner.kind_in(kinds),
+            Self::DictionaryComprehension(inner) => inner.kind_in(kinds),
+            Self::Set(inner) => inner.kind_in(kinds),
+            Self::SetComprehension(inner) => inner.kind_in(kinds),
+            Self::Tuple(inner) => inner.kind_in(kinds),
+            Self::ParenthesizedExpression(inner) => inner.kind_in(kinds),
+            Self::GeneratorExpression(inner) => inner.kind_in(kinds),
+            Self::ConditionalExpression(inner) => inner.kind_in(kinds),
+            Self::NamedExpression(inner) => inner.kind_in(kinds),
+            Self::Yield(inner) => inner.kind_in(kinds),
+            Self::ListSplat(inner) => inner.kind_in(kinds),
+            Self::ParenthesizedListSplat(inner) => inner.kind_in(kinds),
+            Self::True(_) => [::semmetree_core::types::KindId(70)].iter().any(|k| kinds.contains(k)),
+            Self::False(_) => [::semmetree_core::types::KindId(71)].iter().any(|k| kinds.contains(k)),
+            Self::None(_) => [::semmetree_core::types::KindId(72)].iter().any(|k| kinds.contains(k)),
+            Self::Ellipsis(_) => [::semmetree_core::types::KindId(64)].iter().any(|k| kinds.contains(k)),
+            Self::Verbatim(_) => [::semmetree_core::types::KindId(1), ::semmetree_core::types::KindId(101)].iter().any(|k| kinds.contains(k)),
+        }
+    }
+}
+
+impl ::semmetree_core::render::Render for TupleElementsItemNodeSlotRecord<'_> {
+    fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
+        match self {
+            TupleElementsItemNodeSlotRecord::ComparisonOperator(inner) => inner.render(w),
+            TupleElementsItemNodeSlotRecord::NotOperator(inner) => inner.render(w),
+            TupleElementsItemNodeSlotRecord::BooleanOperator(inner) => inner.render(w),
+            TupleElementsItemNodeSlotRecord::Lambda(inner) => inner.render(w),
+            TupleElementsItemNodeSlotRecord::Await(inner) => inner.render(w),
+            TupleElementsItemNodeSlotRecord::BinaryOperator(inner) => inner.render(w),
+            TupleElementsItemNodeSlotRecord::Identifier(inner) => inner.render(w),
+            TupleElementsItemNodeSlotRecord::String(inner) => inner.render(w),
+            TupleElementsItemNodeSlotRecord::ConcatenatedString(inner) => inner.render(w),
+            TupleElementsItemNodeSlotRecord::IntegerHexLong(inner) => inner.render(w),
+            TupleElementsItemNodeSlotRecord::IntegerHexPlain(inner) => inner.render(w),
+            TupleElementsItemNodeSlotRecord::IntegerOctalLong(inner) => inner.render(w),
+            TupleElementsItemNodeSlotRecord::IntegerOctalPlain(inner) => inner.render(w),
+            TupleElementsItemNodeSlotRecord::IntegerBinaryLong(inner) => inner.render(w),
+            TupleElementsItemNodeSlotRecord::IntegerBinaryPlain(inner) => inner.render(w),
+            TupleElementsItemNodeSlotRecord::IntegerLegacyOctalLong(inner) => inner.render(w),
+            TupleElementsItemNodeSlotRecord::IntegerLegacyOctalPlain(inner) => inner.render(w),
+            TupleElementsItemNodeSlotRecord::IntegerDecimalLong(inner) => inner.render(w),
+            TupleElementsItemNodeSlotRecord::IntegerDecimalImaginary(inner) => inner.render(w),
+            TupleElementsItemNodeSlotRecord::IntegerDecimalPlain(inner) => inner.render(w),
+            TupleElementsItemNodeSlotRecord::FloatPoint(inner) => inner.render(w),
+            TupleElementsItemNodeSlotRecord::FloatLeadingPoint(inner) => inner.render(w),
+            TupleElementsItemNodeSlotRecord::FloatScientific(inner) => inner.render(w),
+            TupleElementsItemNodeSlotRecord::UnaryOperator(inner) => inner.render(w),
+            TupleElementsItemNodeSlotRecord::Attribute(inner) => inner.render(w),
+            TupleElementsItemNodeSlotRecord::Subscript(inner) => inner.render(w),
+            TupleElementsItemNodeSlotRecord::Call(inner) => inner.render(w),
+            TupleElementsItemNodeSlotRecord::List(inner) => inner.render(w),
+            TupleElementsItemNodeSlotRecord::ListComprehension(inner) => inner.render(w),
+            TupleElementsItemNodeSlotRecord::Dictionary(inner) => inner.render(w),
+            TupleElementsItemNodeSlotRecord::DictionaryComprehension(inner) => inner.render(w),
+            TupleElementsItemNodeSlotRecord::Set(inner) => inner.render(w),
+            TupleElementsItemNodeSlotRecord::SetComprehension(inner) => inner.render(w),
+            TupleElementsItemNodeSlotRecord::Tuple(inner) => inner.render(w),
+            TupleElementsItemNodeSlotRecord::ParenthesizedExpression(inner) => inner.render(w),
+            TupleElementsItemNodeSlotRecord::GeneratorExpression(inner) => inner.render(w),
+            TupleElementsItemNodeSlotRecord::ConditionalExpression(inner) => inner.render(w),
+            TupleElementsItemNodeSlotRecord::NamedExpression(inner) => inner.render(w),
+            TupleElementsItemNodeSlotRecord::Yield(inner) => inner.render(w),
+            TupleElementsItemNodeSlotRecord::ListSplat(inner) => inner.render(w),
+            TupleElementsItemNodeSlotRecord::ParenthesizedListSplat(inner) => inner.render(w),
+            TupleElementsItemNodeSlotRecord::True(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(70), edges, w, render_true),
+            TupleElementsItemNodeSlotRecord::False(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(71), edges, w, render_false),
+            TupleElementsItemNodeSlotRecord::None(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(72), edges, w, render_none),
+            TupleElementsItemNodeSlotRecord::Ellipsis(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(64), edges, w, render_ellipsis),
+            TupleElementsItemNodeSlotRecord::Verbatim(inner) => inner.render(w),
+        }
+    }
+}
+}
+
+#[derive(Debug, Clone, PartialEq,::semmetree_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = ComprehensionClausesContentNodeSlotRecord)]
 pub enum ComprehensionClausesContentNodeSlot {
     #[kind(kind::FOR_IN_CLAUSE)]
@@ -12493,8 +13809,8 @@ impl ::semmetree_core::render::Render for ExceptClauseExceptionContentNodeSlotRe
 }
 
 #[derive(Debug, Clone, PartialEq,::semmetree_core::Node)]
-#[node(choice, stamp = kind::decided_kind, view = AssignmentUntypedValueNodeSlotRecord)]
-pub enum AssignmentUntypedValueNodeSlot {
+#[node(choice, stamp = kind::decided_kind, view = AssignmentUntypedRightNodeSlotRecord)]
+pub enum AssignmentUntypedRightNodeSlot {
     #[kind(kind::COMPARISON_OPERATOR)]
     ComparisonOperator(ComparisonOperatorNode),
     #[kind(kind::NOT_OPERATOR)]
@@ -12569,20 +13885,12 @@ pub enum AssignmentUntypedValueNodeSlot {
     GeneratorExpression(GeneratorExpressionNode),
     #[kind(kind::CONDITIONAL_EXPRESSION)]
     ConditionalExpression(ConditionalExpressionNode),
-    #[kind(kind::NAMED_EXPRESSION)]
-    NamedExpression(NamedExpressionNode),
-    #[kind(kind::EXPRESSION_LIST)]
+    #[kind(kind::_EXPRESSION_LIST_WITHOUT_NAMED, display(kind::EXPRESSION_LIST))]
     ExpressionList(ExpressionListNode),
-    #[kind(display(kind::BARE_TUPLE_PATTERN))]
-    BareTuplePattern(BareTuplePatternNode),
     #[kind(kind::YIELD)]
     Yield(YieldNode),
     #[kind(kind::ASSIGNMENT_UNTYPED)]
     AssignmentUntyped(AssignmentUntypedNode),
-    #[kind(kind::ASSIGNMENT_UNINITIALIZED)]
-    AssignmentUninitialized(AssignmentUninitializedNode),
-    #[kind(kind::ASSIGNMENT_TYPED)]
-    AssignmentTyped(Box<AssignmentTypedNode>),
     #[kind(kind::TRUE)]
     #[node(edged)]
     True(::semmetree_core::options::Edges),
@@ -12599,164 +13907,152 @@ pub enum AssignmentUntypedValueNodeSlot {
     Verbatim(VerbatimNode),
 }
 
-impl ::semmetree_core::prepare::Prepare for AssignmentUntypedValueNodeSlot {
+impl ::semmetree_core::prepare::Prepare for AssignmentUntypedRightNodeSlot {
     fn prepare(&mut self, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
         match self {
-            AssignmentUntypedValueNodeSlot::ComparisonOperator(t) => t.prepare(ctx),
-            AssignmentUntypedValueNodeSlot::NotOperator(t) => t.prepare(ctx),
-            AssignmentUntypedValueNodeSlot::BooleanOperator(t) => t.prepare(ctx),
-            AssignmentUntypedValueNodeSlot::Lambda(t) => t.prepare(ctx),
-            AssignmentUntypedValueNodeSlot::Await(t) => t.prepare(ctx),
-            AssignmentUntypedValueNodeSlot::BinaryOperator(t) => t.prepare(ctx),
-            AssignmentUntypedValueNodeSlot::Identifier(t) => t.prepare(ctx),
-            AssignmentUntypedValueNodeSlot::String(t) => t.prepare(ctx),
-            AssignmentUntypedValueNodeSlot::ConcatenatedString(t) => t.prepare(ctx),
-            AssignmentUntypedValueNodeSlot::IntegerHexLong(t) => t.prepare(ctx),
-            AssignmentUntypedValueNodeSlot::IntegerHexPlain(t) => t.prepare(ctx),
-            AssignmentUntypedValueNodeSlot::IntegerOctalLong(t) => t.prepare(ctx),
-            AssignmentUntypedValueNodeSlot::IntegerOctalPlain(t) => t.prepare(ctx),
-            AssignmentUntypedValueNodeSlot::IntegerBinaryLong(t) => t.prepare(ctx),
-            AssignmentUntypedValueNodeSlot::IntegerBinaryPlain(t) => t.prepare(ctx),
-            AssignmentUntypedValueNodeSlot::IntegerLegacyOctalLong(t) => t.prepare(ctx),
-            AssignmentUntypedValueNodeSlot::IntegerLegacyOctalPlain(t) => t.prepare(ctx),
-            AssignmentUntypedValueNodeSlot::IntegerDecimalLong(t) => t.prepare(ctx),
-            AssignmentUntypedValueNodeSlot::IntegerDecimalImaginary(t) => t.prepare(ctx),
-            AssignmentUntypedValueNodeSlot::IntegerDecimalPlain(t) => t.prepare(ctx),
-            AssignmentUntypedValueNodeSlot::FloatPoint(t) => t.prepare(ctx),
-            AssignmentUntypedValueNodeSlot::FloatLeadingPoint(t) => t.prepare(ctx),
-            AssignmentUntypedValueNodeSlot::FloatScientific(t) => t.prepare(ctx),
-            AssignmentUntypedValueNodeSlot::UnaryOperator(t) => t.prepare(ctx),
-            AssignmentUntypedValueNodeSlot::Attribute(t) => t.prepare(ctx),
-            AssignmentUntypedValueNodeSlot::Subscript(t) => t.prepare(ctx),
-            AssignmentUntypedValueNodeSlot::Call(t) => t.prepare(ctx),
-            AssignmentUntypedValueNodeSlot::List(t) => t.prepare(ctx),
-            AssignmentUntypedValueNodeSlot::ListComprehension(t) => t.prepare(ctx),
-            AssignmentUntypedValueNodeSlot::Dictionary(t) => t.prepare(ctx),
-            AssignmentUntypedValueNodeSlot::DictionaryComprehension(t) => t.prepare(ctx),
-            AssignmentUntypedValueNodeSlot::Set(t) => t.prepare(ctx),
-            AssignmentUntypedValueNodeSlot::SetComprehension(t) => t.prepare(ctx),
-            AssignmentUntypedValueNodeSlot::Tuple(t) => t.prepare(ctx),
-            AssignmentUntypedValueNodeSlot::ParenthesizedExpression(t) => t.prepare(ctx),
-            AssignmentUntypedValueNodeSlot::GeneratorExpression(t) => t.prepare(ctx),
-            AssignmentUntypedValueNodeSlot::ConditionalExpression(t) => t.prepare(ctx),
-            AssignmentUntypedValueNodeSlot::NamedExpression(t) => t.prepare(ctx),
-            AssignmentUntypedValueNodeSlot::ExpressionList(t) => t.prepare(ctx),
-            AssignmentUntypedValueNodeSlot::BareTuplePattern(t) => t.prepare(ctx),
-            AssignmentUntypedValueNodeSlot::Yield(t) => t.prepare(ctx),
-            AssignmentUntypedValueNodeSlot::AssignmentUntyped(t) => t.prepare(ctx),
-            AssignmentUntypedValueNodeSlot::AssignmentUninitialized(t) => t.prepare(ctx),
-            AssignmentUntypedValueNodeSlot::AssignmentTyped(t) => t.prepare(ctx),
-            AssignmentUntypedValueNodeSlot::True(_) => Ok(()),
-            AssignmentUntypedValueNodeSlot::False(_) => Ok(()),
-            AssignmentUntypedValueNodeSlot::None(_) => Ok(()),
-            AssignmentUntypedValueNodeSlot::Ellipsis(_) => Ok(()),
-            AssignmentUntypedValueNodeSlot::Verbatim(t) => t.prepare(ctx),
+            AssignmentUntypedRightNodeSlot::ComparisonOperator(t) => t.prepare(ctx),
+            AssignmentUntypedRightNodeSlot::NotOperator(t) => t.prepare(ctx),
+            AssignmentUntypedRightNodeSlot::BooleanOperator(t) => t.prepare(ctx),
+            AssignmentUntypedRightNodeSlot::Lambda(t) => t.prepare(ctx),
+            AssignmentUntypedRightNodeSlot::Await(t) => t.prepare(ctx),
+            AssignmentUntypedRightNodeSlot::BinaryOperator(t) => t.prepare(ctx),
+            AssignmentUntypedRightNodeSlot::Identifier(t) => t.prepare(ctx),
+            AssignmentUntypedRightNodeSlot::String(t) => t.prepare(ctx),
+            AssignmentUntypedRightNodeSlot::ConcatenatedString(t) => t.prepare(ctx),
+            AssignmentUntypedRightNodeSlot::IntegerHexLong(t) => t.prepare(ctx),
+            AssignmentUntypedRightNodeSlot::IntegerHexPlain(t) => t.prepare(ctx),
+            AssignmentUntypedRightNodeSlot::IntegerOctalLong(t) => t.prepare(ctx),
+            AssignmentUntypedRightNodeSlot::IntegerOctalPlain(t) => t.prepare(ctx),
+            AssignmentUntypedRightNodeSlot::IntegerBinaryLong(t) => t.prepare(ctx),
+            AssignmentUntypedRightNodeSlot::IntegerBinaryPlain(t) => t.prepare(ctx),
+            AssignmentUntypedRightNodeSlot::IntegerLegacyOctalLong(t) => t.prepare(ctx),
+            AssignmentUntypedRightNodeSlot::IntegerLegacyOctalPlain(t) => t.prepare(ctx),
+            AssignmentUntypedRightNodeSlot::IntegerDecimalLong(t) => t.prepare(ctx),
+            AssignmentUntypedRightNodeSlot::IntegerDecimalImaginary(t) => t.prepare(ctx),
+            AssignmentUntypedRightNodeSlot::IntegerDecimalPlain(t) => t.prepare(ctx),
+            AssignmentUntypedRightNodeSlot::FloatPoint(t) => t.prepare(ctx),
+            AssignmentUntypedRightNodeSlot::FloatLeadingPoint(t) => t.prepare(ctx),
+            AssignmentUntypedRightNodeSlot::FloatScientific(t) => t.prepare(ctx),
+            AssignmentUntypedRightNodeSlot::UnaryOperator(t) => t.prepare(ctx),
+            AssignmentUntypedRightNodeSlot::Attribute(t) => t.prepare(ctx),
+            AssignmentUntypedRightNodeSlot::Subscript(t) => t.prepare(ctx),
+            AssignmentUntypedRightNodeSlot::Call(t) => t.prepare(ctx),
+            AssignmentUntypedRightNodeSlot::List(t) => t.prepare(ctx),
+            AssignmentUntypedRightNodeSlot::ListComprehension(t) => t.prepare(ctx),
+            AssignmentUntypedRightNodeSlot::Dictionary(t) => t.prepare(ctx),
+            AssignmentUntypedRightNodeSlot::DictionaryComprehension(t) => t.prepare(ctx),
+            AssignmentUntypedRightNodeSlot::Set(t) => t.prepare(ctx),
+            AssignmentUntypedRightNodeSlot::SetComprehension(t) => t.prepare(ctx),
+            AssignmentUntypedRightNodeSlot::Tuple(t) => t.prepare(ctx),
+            AssignmentUntypedRightNodeSlot::ParenthesizedExpression(t) => t.prepare(ctx),
+            AssignmentUntypedRightNodeSlot::GeneratorExpression(t) => t.prepare(ctx),
+            AssignmentUntypedRightNodeSlot::ConditionalExpression(t) => t.prepare(ctx),
+            AssignmentUntypedRightNodeSlot::ExpressionList(t) => t.prepare(ctx),
+            AssignmentUntypedRightNodeSlot::Yield(t) => t.prepare(ctx),
+            AssignmentUntypedRightNodeSlot::AssignmentUntyped(t) => t.prepare(ctx),
+            AssignmentUntypedRightNodeSlot::True(_) => Ok(()),
+            AssignmentUntypedRightNodeSlot::False(_) => Ok(()),
+            AssignmentUntypedRightNodeSlot::None(_) => Ok(()),
+            AssignmentUntypedRightNodeSlot::Ellipsis(_) => Ok(()),
+            AssignmentUntypedRightNodeSlot::Verbatim(t) => t.prepare(ctx),
         }
     }
     fn gap_edges(&mut self) -> Option<&mut ::semmetree_core::options::Edges> {
         match self {
-            AssignmentUntypedValueNodeSlot::ComparisonOperator(t) => t.gap_edges(),
-            AssignmentUntypedValueNodeSlot::NotOperator(t) => t.gap_edges(),
-            AssignmentUntypedValueNodeSlot::BooleanOperator(t) => t.gap_edges(),
-            AssignmentUntypedValueNodeSlot::Lambda(t) => t.gap_edges(),
-            AssignmentUntypedValueNodeSlot::Await(t) => t.gap_edges(),
-            AssignmentUntypedValueNodeSlot::BinaryOperator(t) => t.gap_edges(),
-            AssignmentUntypedValueNodeSlot::Identifier(t) => t.gap_edges(),
-            AssignmentUntypedValueNodeSlot::String(t) => t.gap_edges(),
-            AssignmentUntypedValueNodeSlot::ConcatenatedString(t) => t.gap_edges(),
-            AssignmentUntypedValueNodeSlot::IntegerHexLong(t) => t.gap_edges(),
-            AssignmentUntypedValueNodeSlot::IntegerHexPlain(t) => t.gap_edges(),
-            AssignmentUntypedValueNodeSlot::IntegerOctalLong(t) => t.gap_edges(),
-            AssignmentUntypedValueNodeSlot::IntegerOctalPlain(t) => t.gap_edges(),
-            AssignmentUntypedValueNodeSlot::IntegerBinaryLong(t) => t.gap_edges(),
-            AssignmentUntypedValueNodeSlot::IntegerBinaryPlain(t) => t.gap_edges(),
-            AssignmentUntypedValueNodeSlot::IntegerLegacyOctalLong(t) => t.gap_edges(),
-            AssignmentUntypedValueNodeSlot::IntegerLegacyOctalPlain(t) => t.gap_edges(),
-            AssignmentUntypedValueNodeSlot::IntegerDecimalLong(t) => t.gap_edges(),
-            AssignmentUntypedValueNodeSlot::IntegerDecimalImaginary(t) => t.gap_edges(),
-            AssignmentUntypedValueNodeSlot::IntegerDecimalPlain(t) => t.gap_edges(),
-            AssignmentUntypedValueNodeSlot::FloatPoint(t) => t.gap_edges(),
-            AssignmentUntypedValueNodeSlot::FloatLeadingPoint(t) => t.gap_edges(),
-            AssignmentUntypedValueNodeSlot::FloatScientific(t) => t.gap_edges(),
-            AssignmentUntypedValueNodeSlot::UnaryOperator(t) => t.gap_edges(),
-            AssignmentUntypedValueNodeSlot::Attribute(t) => t.gap_edges(),
-            AssignmentUntypedValueNodeSlot::Subscript(t) => t.gap_edges(),
-            AssignmentUntypedValueNodeSlot::Call(t) => t.gap_edges(),
-            AssignmentUntypedValueNodeSlot::List(t) => t.gap_edges(),
-            AssignmentUntypedValueNodeSlot::ListComprehension(t) => t.gap_edges(),
-            AssignmentUntypedValueNodeSlot::Dictionary(t) => t.gap_edges(),
-            AssignmentUntypedValueNodeSlot::DictionaryComprehension(t) => t.gap_edges(),
-            AssignmentUntypedValueNodeSlot::Set(t) => t.gap_edges(),
-            AssignmentUntypedValueNodeSlot::SetComprehension(t) => t.gap_edges(),
-            AssignmentUntypedValueNodeSlot::Tuple(t) => t.gap_edges(),
-            AssignmentUntypedValueNodeSlot::ParenthesizedExpression(t) => t.gap_edges(),
-            AssignmentUntypedValueNodeSlot::GeneratorExpression(t) => t.gap_edges(),
-            AssignmentUntypedValueNodeSlot::ConditionalExpression(t) => t.gap_edges(),
-            AssignmentUntypedValueNodeSlot::NamedExpression(t) => t.gap_edges(),
-            AssignmentUntypedValueNodeSlot::ExpressionList(t) => t.gap_edges(),
-            AssignmentUntypedValueNodeSlot::BareTuplePattern(t) => t.gap_edges(),
-            AssignmentUntypedValueNodeSlot::Yield(t) => t.gap_edges(),
-            AssignmentUntypedValueNodeSlot::AssignmentUntyped(t) => t.gap_edges(),
-            AssignmentUntypedValueNodeSlot::AssignmentUninitialized(t) => t.gap_edges(),
-            AssignmentUntypedValueNodeSlot::AssignmentTyped(t) => t.gap_edges(),
-            AssignmentUntypedValueNodeSlot::True(edges) => Some(edges),
-            AssignmentUntypedValueNodeSlot::False(edges) => Some(edges),
-            AssignmentUntypedValueNodeSlot::None(edges) => Some(edges),
-            AssignmentUntypedValueNodeSlot::Ellipsis(edges) => Some(edges),
-            AssignmentUntypedValueNodeSlot::Verbatim(t) => t.gap_edges(),
+            AssignmentUntypedRightNodeSlot::ComparisonOperator(t) => t.gap_edges(),
+            AssignmentUntypedRightNodeSlot::NotOperator(t) => t.gap_edges(),
+            AssignmentUntypedRightNodeSlot::BooleanOperator(t) => t.gap_edges(),
+            AssignmentUntypedRightNodeSlot::Lambda(t) => t.gap_edges(),
+            AssignmentUntypedRightNodeSlot::Await(t) => t.gap_edges(),
+            AssignmentUntypedRightNodeSlot::BinaryOperator(t) => t.gap_edges(),
+            AssignmentUntypedRightNodeSlot::Identifier(t) => t.gap_edges(),
+            AssignmentUntypedRightNodeSlot::String(t) => t.gap_edges(),
+            AssignmentUntypedRightNodeSlot::ConcatenatedString(t) => t.gap_edges(),
+            AssignmentUntypedRightNodeSlot::IntegerHexLong(t) => t.gap_edges(),
+            AssignmentUntypedRightNodeSlot::IntegerHexPlain(t) => t.gap_edges(),
+            AssignmentUntypedRightNodeSlot::IntegerOctalLong(t) => t.gap_edges(),
+            AssignmentUntypedRightNodeSlot::IntegerOctalPlain(t) => t.gap_edges(),
+            AssignmentUntypedRightNodeSlot::IntegerBinaryLong(t) => t.gap_edges(),
+            AssignmentUntypedRightNodeSlot::IntegerBinaryPlain(t) => t.gap_edges(),
+            AssignmentUntypedRightNodeSlot::IntegerLegacyOctalLong(t) => t.gap_edges(),
+            AssignmentUntypedRightNodeSlot::IntegerLegacyOctalPlain(t) => t.gap_edges(),
+            AssignmentUntypedRightNodeSlot::IntegerDecimalLong(t) => t.gap_edges(),
+            AssignmentUntypedRightNodeSlot::IntegerDecimalImaginary(t) => t.gap_edges(),
+            AssignmentUntypedRightNodeSlot::IntegerDecimalPlain(t) => t.gap_edges(),
+            AssignmentUntypedRightNodeSlot::FloatPoint(t) => t.gap_edges(),
+            AssignmentUntypedRightNodeSlot::FloatLeadingPoint(t) => t.gap_edges(),
+            AssignmentUntypedRightNodeSlot::FloatScientific(t) => t.gap_edges(),
+            AssignmentUntypedRightNodeSlot::UnaryOperator(t) => t.gap_edges(),
+            AssignmentUntypedRightNodeSlot::Attribute(t) => t.gap_edges(),
+            AssignmentUntypedRightNodeSlot::Subscript(t) => t.gap_edges(),
+            AssignmentUntypedRightNodeSlot::Call(t) => t.gap_edges(),
+            AssignmentUntypedRightNodeSlot::List(t) => t.gap_edges(),
+            AssignmentUntypedRightNodeSlot::ListComprehension(t) => t.gap_edges(),
+            AssignmentUntypedRightNodeSlot::Dictionary(t) => t.gap_edges(),
+            AssignmentUntypedRightNodeSlot::DictionaryComprehension(t) => t.gap_edges(),
+            AssignmentUntypedRightNodeSlot::Set(t) => t.gap_edges(),
+            AssignmentUntypedRightNodeSlot::SetComprehension(t) => t.gap_edges(),
+            AssignmentUntypedRightNodeSlot::Tuple(t) => t.gap_edges(),
+            AssignmentUntypedRightNodeSlot::ParenthesizedExpression(t) => t.gap_edges(),
+            AssignmentUntypedRightNodeSlot::GeneratorExpression(t) => t.gap_edges(),
+            AssignmentUntypedRightNodeSlot::ConditionalExpression(t) => t.gap_edges(),
+            AssignmentUntypedRightNodeSlot::ExpressionList(t) => t.gap_edges(),
+            AssignmentUntypedRightNodeSlot::Yield(t) => t.gap_edges(),
+            AssignmentUntypedRightNodeSlot::AssignmentUntyped(t) => t.gap_edges(),
+            AssignmentUntypedRightNodeSlot::True(edges) => Some(edges),
+            AssignmentUntypedRightNodeSlot::False(edges) => Some(edges),
+            AssignmentUntypedRightNodeSlot::None(edges) => Some(edges),
+            AssignmentUntypedRightNodeSlot::Ellipsis(edges) => Some(edges),
+            AssignmentUntypedRightNodeSlot::Verbatim(t) => t.gap_edges(),
         }
     }
     fn source_coordinate(&self) -> Option<&::semmetree_core::slot::NodeCoordinate> {
         match self {
-            AssignmentUntypedValueNodeSlot::ComparisonOperator(t) => t.source_coordinate(),
-            AssignmentUntypedValueNodeSlot::NotOperator(t) => t.source_coordinate(),
-            AssignmentUntypedValueNodeSlot::BooleanOperator(t) => t.source_coordinate(),
-            AssignmentUntypedValueNodeSlot::Lambda(t) => t.source_coordinate(),
-            AssignmentUntypedValueNodeSlot::Await(t) => t.source_coordinate(),
-            AssignmentUntypedValueNodeSlot::BinaryOperator(t) => t.source_coordinate(),
-            AssignmentUntypedValueNodeSlot::Identifier(t) => t.source_coordinate(),
-            AssignmentUntypedValueNodeSlot::String(t) => t.source_coordinate(),
-            AssignmentUntypedValueNodeSlot::ConcatenatedString(t) => t.source_coordinate(),
-            AssignmentUntypedValueNodeSlot::IntegerHexLong(t) => t.source_coordinate(),
-            AssignmentUntypedValueNodeSlot::IntegerHexPlain(t) => t.source_coordinate(),
-            AssignmentUntypedValueNodeSlot::IntegerOctalLong(t) => t.source_coordinate(),
-            AssignmentUntypedValueNodeSlot::IntegerOctalPlain(t) => t.source_coordinate(),
-            AssignmentUntypedValueNodeSlot::IntegerBinaryLong(t) => t.source_coordinate(),
-            AssignmentUntypedValueNodeSlot::IntegerBinaryPlain(t) => t.source_coordinate(),
-            AssignmentUntypedValueNodeSlot::IntegerLegacyOctalLong(t) => t.source_coordinate(),
-            AssignmentUntypedValueNodeSlot::IntegerLegacyOctalPlain(t) => t.source_coordinate(),
-            AssignmentUntypedValueNodeSlot::IntegerDecimalLong(t) => t.source_coordinate(),
-            AssignmentUntypedValueNodeSlot::IntegerDecimalImaginary(t) => t.source_coordinate(),
-            AssignmentUntypedValueNodeSlot::IntegerDecimalPlain(t) => t.source_coordinate(),
-            AssignmentUntypedValueNodeSlot::FloatPoint(t) => t.source_coordinate(),
-            AssignmentUntypedValueNodeSlot::FloatLeadingPoint(t) => t.source_coordinate(),
-            AssignmentUntypedValueNodeSlot::FloatScientific(t) => t.source_coordinate(),
-            AssignmentUntypedValueNodeSlot::UnaryOperator(t) => t.source_coordinate(),
-            AssignmentUntypedValueNodeSlot::Attribute(t) => t.source_coordinate(),
-            AssignmentUntypedValueNodeSlot::Subscript(t) => t.source_coordinate(),
-            AssignmentUntypedValueNodeSlot::Call(t) => t.source_coordinate(),
-            AssignmentUntypedValueNodeSlot::List(t) => t.source_coordinate(),
-            AssignmentUntypedValueNodeSlot::ListComprehension(t) => t.source_coordinate(),
-            AssignmentUntypedValueNodeSlot::Dictionary(t) => t.source_coordinate(),
-            AssignmentUntypedValueNodeSlot::DictionaryComprehension(t) => t.source_coordinate(),
-            AssignmentUntypedValueNodeSlot::Set(t) => t.source_coordinate(),
-            AssignmentUntypedValueNodeSlot::SetComprehension(t) => t.source_coordinate(),
-            AssignmentUntypedValueNodeSlot::Tuple(t) => t.source_coordinate(),
-            AssignmentUntypedValueNodeSlot::ParenthesizedExpression(t) => t.source_coordinate(),
-            AssignmentUntypedValueNodeSlot::GeneratorExpression(t) => t.source_coordinate(),
-            AssignmentUntypedValueNodeSlot::ConditionalExpression(t) => t.source_coordinate(),
-            AssignmentUntypedValueNodeSlot::NamedExpression(t) => t.source_coordinate(),
-            AssignmentUntypedValueNodeSlot::ExpressionList(t) => t.source_coordinate(),
-            AssignmentUntypedValueNodeSlot::BareTuplePattern(t) => t.source_coordinate(),
-            AssignmentUntypedValueNodeSlot::Yield(t) => t.source_coordinate(),
-            AssignmentUntypedValueNodeSlot::AssignmentUntyped(t) => t.source_coordinate(),
-            AssignmentUntypedValueNodeSlot::AssignmentUninitialized(t) => t.source_coordinate(),
-            AssignmentUntypedValueNodeSlot::AssignmentTyped(t) => t.source_coordinate(),
-            AssignmentUntypedValueNodeSlot::True(_) => None,
-            AssignmentUntypedValueNodeSlot::False(_) => None,
-            AssignmentUntypedValueNodeSlot::None(_) => None,
-            AssignmentUntypedValueNodeSlot::Ellipsis(_) => None,
-            AssignmentUntypedValueNodeSlot::Verbatim(t) => t.source_coordinate(),
+            AssignmentUntypedRightNodeSlot::ComparisonOperator(t) => t.source_coordinate(),
+            AssignmentUntypedRightNodeSlot::NotOperator(t) => t.source_coordinate(),
+            AssignmentUntypedRightNodeSlot::BooleanOperator(t) => t.source_coordinate(),
+            AssignmentUntypedRightNodeSlot::Lambda(t) => t.source_coordinate(),
+            AssignmentUntypedRightNodeSlot::Await(t) => t.source_coordinate(),
+            AssignmentUntypedRightNodeSlot::BinaryOperator(t) => t.source_coordinate(),
+            AssignmentUntypedRightNodeSlot::Identifier(t) => t.source_coordinate(),
+            AssignmentUntypedRightNodeSlot::String(t) => t.source_coordinate(),
+            AssignmentUntypedRightNodeSlot::ConcatenatedString(t) => t.source_coordinate(),
+            AssignmentUntypedRightNodeSlot::IntegerHexLong(t) => t.source_coordinate(),
+            AssignmentUntypedRightNodeSlot::IntegerHexPlain(t) => t.source_coordinate(),
+            AssignmentUntypedRightNodeSlot::IntegerOctalLong(t) => t.source_coordinate(),
+            AssignmentUntypedRightNodeSlot::IntegerOctalPlain(t) => t.source_coordinate(),
+            AssignmentUntypedRightNodeSlot::IntegerBinaryLong(t) => t.source_coordinate(),
+            AssignmentUntypedRightNodeSlot::IntegerBinaryPlain(t) => t.source_coordinate(),
+            AssignmentUntypedRightNodeSlot::IntegerLegacyOctalLong(t) => t.source_coordinate(),
+            AssignmentUntypedRightNodeSlot::IntegerLegacyOctalPlain(t) => t.source_coordinate(),
+            AssignmentUntypedRightNodeSlot::IntegerDecimalLong(t) => t.source_coordinate(),
+            AssignmentUntypedRightNodeSlot::IntegerDecimalImaginary(t) => t.source_coordinate(),
+            AssignmentUntypedRightNodeSlot::IntegerDecimalPlain(t) => t.source_coordinate(),
+            AssignmentUntypedRightNodeSlot::FloatPoint(t) => t.source_coordinate(),
+            AssignmentUntypedRightNodeSlot::FloatLeadingPoint(t) => t.source_coordinate(),
+            AssignmentUntypedRightNodeSlot::FloatScientific(t) => t.source_coordinate(),
+            AssignmentUntypedRightNodeSlot::UnaryOperator(t) => t.source_coordinate(),
+            AssignmentUntypedRightNodeSlot::Attribute(t) => t.source_coordinate(),
+            AssignmentUntypedRightNodeSlot::Subscript(t) => t.source_coordinate(),
+            AssignmentUntypedRightNodeSlot::Call(t) => t.source_coordinate(),
+            AssignmentUntypedRightNodeSlot::List(t) => t.source_coordinate(),
+            AssignmentUntypedRightNodeSlot::ListComprehension(t) => t.source_coordinate(),
+            AssignmentUntypedRightNodeSlot::Dictionary(t) => t.source_coordinate(),
+            AssignmentUntypedRightNodeSlot::DictionaryComprehension(t) => t.source_coordinate(),
+            AssignmentUntypedRightNodeSlot::Set(t) => t.source_coordinate(),
+            AssignmentUntypedRightNodeSlot::SetComprehension(t) => t.source_coordinate(),
+            AssignmentUntypedRightNodeSlot::Tuple(t) => t.source_coordinate(),
+            AssignmentUntypedRightNodeSlot::ParenthesizedExpression(t) => t.source_coordinate(),
+            AssignmentUntypedRightNodeSlot::GeneratorExpression(t) => t.source_coordinate(),
+            AssignmentUntypedRightNodeSlot::ConditionalExpression(t) => t.source_coordinate(),
+            AssignmentUntypedRightNodeSlot::ExpressionList(t) => t.source_coordinate(),
+            AssignmentUntypedRightNodeSlot::Yield(t) => t.source_coordinate(),
+            AssignmentUntypedRightNodeSlot::AssignmentUntyped(t) => t.source_coordinate(),
+            AssignmentUntypedRightNodeSlot::True(_) => None,
+            AssignmentUntypedRightNodeSlot::False(_) => None,
+            AssignmentUntypedRightNodeSlot::None(_) => None,
+            AssignmentUntypedRightNodeSlot::Ellipsis(_) => None,
+            AssignmentUntypedRightNodeSlot::Verbatim(t) => t.source_coordinate(),
         }
     }
     fn read_coordinate(cursor: &mut ::semmetree_core::tree_sitter::TreeCursor<'_>, ctx: &mut ::semmetree_core::read::ReadCtx<'_>) -> Option<Result<Self, ::semmetree_core::read::ReadError>> {
@@ -12767,7 +14063,7 @@ impl ::semmetree_core::prepare::Prepare for AssignmentUntypedValueNodeSlot {
     }
 }
 
-impl ::semmetree_core::view::KindOf for AssignmentUntypedValueNodeSlot {
+impl ::semmetree_core::view::KindOf for AssignmentUntypedRightNodeSlot {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
         match self {
             Self::ComparisonOperator(inner) => inner.kind_in(kinds),
@@ -12807,13 +14103,9 @@ impl ::semmetree_core::view::KindOf for AssignmentUntypedValueNodeSlot {
             Self::ParenthesizedExpression(inner) => inner.kind_in(kinds),
             Self::GeneratorExpression(inner) => inner.kind_in(kinds),
             Self::ConditionalExpression(inner) => inner.kind_in(kinds),
-            Self::NamedExpression(inner) => inner.kind_in(kinds),
             Self::ExpressionList(inner) => inner.kind_in(kinds),
-            Self::BareTuplePattern(inner) => inner.kind_in(kinds),
             Self::Yield(inner) => inner.kind_in(kinds),
             Self::AssignmentUntyped(inner) => inner.kind_in(kinds),
-            Self::AssignmentUninitialized(inner) => inner.kind_in(kinds),
-            Self::AssignmentTyped(inner) => inner.kind_in(kinds),
             Self::True(_) => [::semmetree_core::types::KindId(70)].iter().any(|k| kinds.contains(k)),
             Self::False(_) => [::semmetree_core::types::KindId(71)].iter().any(|k| kinds.contains(k)),
             Self::None(_) => [::semmetree_core::types::KindId(72)].iter().any(|k| kinds.contains(k)),
@@ -12823,64 +14115,60 @@ impl ::semmetree_core::view::KindOf for AssignmentUntypedValueNodeSlot {
     }
 }
 
-impl ::semmetree_core::render::Render for AssignmentUntypedValueNodeSlot {
+impl ::semmetree_core::render::Render for AssignmentUntypedRightNodeSlot {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
         match self {
-            AssignmentUntypedValueNodeSlot::ComparisonOperator(inner) => inner.render(w),
-            AssignmentUntypedValueNodeSlot::NotOperator(inner) => inner.render(w),
-            AssignmentUntypedValueNodeSlot::BooleanOperator(inner) => inner.render(w),
-            AssignmentUntypedValueNodeSlot::Lambda(inner) => inner.render(w),
-            AssignmentUntypedValueNodeSlot::Await(inner) => inner.render(w),
-            AssignmentUntypedValueNodeSlot::BinaryOperator(inner) => inner.render(w),
-            AssignmentUntypedValueNodeSlot::Identifier(inner) => inner.render(w),
-            AssignmentUntypedValueNodeSlot::String(inner) => inner.render(w),
-            AssignmentUntypedValueNodeSlot::ConcatenatedString(inner) => inner.render(w),
-            AssignmentUntypedValueNodeSlot::IntegerHexLong(inner) => inner.render(w),
-            AssignmentUntypedValueNodeSlot::IntegerHexPlain(inner) => inner.render(w),
-            AssignmentUntypedValueNodeSlot::IntegerOctalLong(inner) => inner.render(w),
-            AssignmentUntypedValueNodeSlot::IntegerOctalPlain(inner) => inner.render(w),
-            AssignmentUntypedValueNodeSlot::IntegerBinaryLong(inner) => inner.render(w),
-            AssignmentUntypedValueNodeSlot::IntegerBinaryPlain(inner) => inner.render(w),
-            AssignmentUntypedValueNodeSlot::IntegerLegacyOctalLong(inner) => inner.render(w),
-            AssignmentUntypedValueNodeSlot::IntegerLegacyOctalPlain(inner) => inner.render(w),
-            AssignmentUntypedValueNodeSlot::IntegerDecimalLong(inner) => inner.render(w),
-            AssignmentUntypedValueNodeSlot::IntegerDecimalImaginary(inner) => inner.render(w),
-            AssignmentUntypedValueNodeSlot::IntegerDecimalPlain(inner) => inner.render(w),
-            AssignmentUntypedValueNodeSlot::FloatPoint(inner) => inner.render(w),
-            AssignmentUntypedValueNodeSlot::FloatLeadingPoint(inner) => inner.render(w),
-            AssignmentUntypedValueNodeSlot::FloatScientific(inner) => inner.render(w),
-            AssignmentUntypedValueNodeSlot::UnaryOperator(inner) => inner.render(w),
-            AssignmentUntypedValueNodeSlot::Attribute(inner) => inner.render(w),
-            AssignmentUntypedValueNodeSlot::Subscript(inner) => inner.render(w),
-            AssignmentUntypedValueNodeSlot::Call(inner) => inner.render(w),
-            AssignmentUntypedValueNodeSlot::List(inner) => inner.render(w),
-            AssignmentUntypedValueNodeSlot::ListComprehension(inner) => inner.render(w),
-            AssignmentUntypedValueNodeSlot::Dictionary(inner) => inner.render(w),
-            AssignmentUntypedValueNodeSlot::DictionaryComprehension(inner) => inner.render(w),
-            AssignmentUntypedValueNodeSlot::Set(inner) => inner.render(w),
-            AssignmentUntypedValueNodeSlot::SetComprehension(inner) => inner.render(w),
-            AssignmentUntypedValueNodeSlot::Tuple(inner) => inner.render(w),
-            AssignmentUntypedValueNodeSlot::ParenthesizedExpression(inner) => inner.render(w),
-            AssignmentUntypedValueNodeSlot::GeneratorExpression(inner) => inner.render(w),
-            AssignmentUntypedValueNodeSlot::ConditionalExpression(inner) => inner.render(w),
-            AssignmentUntypedValueNodeSlot::NamedExpression(inner) => inner.render(w),
-            AssignmentUntypedValueNodeSlot::ExpressionList(inner) => inner.render(w),
-            AssignmentUntypedValueNodeSlot::BareTuplePattern(inner) => inner.render(w),
-            AssignmentUntypedValueNodeSlot::Yield(inner) => inner.render(w),
-            AssignmentUntypedValueNodeSlot::AssignmentUntyped(inner) => inner.render(w),
-            AssignmentUntypedValueNodeSlot::AssignmentUninitialized(inner) => inner.render(w),
-            AssignmentUntypedValueNodeSlot::AssignmentTyped(inner) => inner.as_ref().render(w),
-            AssignmentUntypedValueNodeSlot::True(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(70), edges, w, render_true),
-            AssignmentUntypedValueNodeSlot::False(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(71), edges, w, render_false),
-            AssignmentUntypedValueNodeSlot::None(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(72), edges, w, render_none),
-            AssignmentUntypedValueNodeSlot::Ellipsis(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(64), edges, w, render_ellipsis),
-            AssignmentUntypedValueNodeSlot::Verbatim(inner) => inner.render(w),
+            AssignmentUntypedRightNodeSlot::ComparisonOperator(inner) => inner.render(w),
+            AssignmentUntypedRightNodeSlot::NotOperator(inner) => inner.render(w),
+            AssignmentUntypedRightNodeSlot::BooleanOperator(inner) => inner.render(w),
+            AssignmentUntypedRightNodeSlot::Lambda(inner) => inner.render(w),
+            AssignmentUntypedRightNodeSlot::Await(inner) => inner.render(w),
+            AssignmentUntypedRightNodeSlot::BinaryOperator(inner) => inner.render(w),
+            AssignmentUntypedRightNodeSlot::Identifier(inner) => inner.render(w),
+            AssignmentUntypedRightNodeSlot::String(inner) => inner.render(w),
+            AssignmentUntypedRightNodeSlot::ConcatenatedString(inner) => inner.render(w),
+            AssignmentUntypedRightNodeSlot::IntegerHexLong(inner) => inner.render(w),
+            AssignmentUntypedRightNodeSlot::IntegerHexPlain(inner) => inner.render(w),
+            AssignmentUntypedRightNodeSlot::IntegerOctalLong(inner) => inner.render(w),
+            AssignmentUntypedRightNodeSlot::IntegerOctalPlain(inner) => inner.render(w),
+            AssignmentUntypedRightNodeSlot::IntegerBinaryLong(inner) => inner.render(w),
+            AssignmentUntypedRightNodeSlot::IntegerBinaryPlain(inner) => inner.render(w),
+            AssignmentUntypedRightNodeSlot::IntegerLegacyOctalLong(inner) => inner.render(w),
+            AssignmentUntypedRightNodeSlot::IntegerLegacyOctalPlain(inner) => inner.render(w),
+            AssignmentUntypedRightNodeSlot::IntegerDecimalLong(inner) => inner.render(w),
+            AssignmentUntypedRightNodeSlot::IntegerDecimalImaginary(inner) => inner.render(w),
+            AssignmentUntypedRightNodeSlot::IntegerDecimalPlain(inner) => inner.render(w),
+            AssignmentUntypedRightNodeSlot::FloatPoint(inner) => inner.render(w),
+            AssignmentUntypedRightNodeSlot::FloatLeadingPoint(inner) => inner.render(w),
+            AssignmentUntypedRightNodeSlot::FloatScientific(inner) => inner.render(w),
+            AssignmentUntypedRightNodeSlot::UnaryOperator(inner) => inner.render(w),
+            AssignmentUntypedRightNodeSlot::Attribute(inner) => inner.render(w),
+            AssignmentUntypedRightNodeSlot::Subscript(inner) => inner.render(w),
+            AssignmentUntypedRightNodeSlot::Call(inner) => inner.render(w),
+            AssignmentUntypedRightNodeSlot::List(inner) => inner.render(w),
+            AssignmentUntypedRightNodeSlot::ListComprehension(inner) => inner.render(w),
+            AssignmentUntypedRightNodeSlot::Dictionary(inner) => inner.render(w),
+            AssignmentUntypedRightNodeSlot::DictionaryComprehension(inner) => inner.render(w),
+            AssignmentUntypedRightNodeSlot::Set(inner) => inner.render(w),
+            AssignmentUntypedRightNodeSlot::SetComprehension(inner) => inner.render(w),
+            AssignmentUntypedRightNodeSlot::Tuple(inner) => inner.render(w),
+            AssignmentUntypedRightNodeSlot::ParenthesizedExpression(inner) => inner.render(w),
+            AssignmentUntypedRightNodeSlot::GeneratorExpression(inner) => inner.render(w),
+            AssignmentUntypedRightNodeSlot::ConditionalExpression(inner) => inner.render(w),
+            AssignmentUntypedRightNodeSlot::ExpressionList(inner) => inner.render(w),
+            AssignmentUntypedRightNodeSlot::Yield(inner) => inner.render(w),
+            AssignmentUntypedRightNodeSlot::AssignmentUntyped(inner) => inner.render(w),
+            AssignmentUntypedRightNodeSlot::True(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(70), edges, w, render_true),
+            AssignmentUntypedRightNodeSlot::False(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(71), edges, w, render_false),
+            AssignmentUntypedRightNodeSlot::None(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(72), edges, w, render_none),
+            AssignmentUntypedRightNodeSlot::Ellipsis(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(64), edges, w, render_ellipsis),
+            AssignmentUntypedRightNodeSlot::Verbatim(inner) => inner.render(w),
         }
     }
 }
 
 ::semmetree_core::records_codec! {
-impl ::semmetree_core::view::KindOf for AssignmentUntypedValueNodeSlotRecord<'_> {
+impl ::semmetree_core::view::KindOf for AssignmentUntypedRightNodeSlotRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
         match self {
             Self::ComparisonOperator(inner) => inner.kind_in(kinds),
@@ -12920,13 +14208,9 @@ impl ::semmetree_core::view::KindOf for AssignmentUntypedValueNodeSlotRecord<'_>
             Self::ParenthesizedExpression(inner) => inner.kind_in(kinds),
             Self::GeneratorExpression(inner) => inner.kind_in(kinds),
             Self::ConditionalExpression(inner) => inner.kind_in(kinds),
-            Self::NamedExpression(inner) => inner.kind_in(kinds),
             Self::ExpressionList(inner) => inner.kind_in(kinds),
-            Self::BareTuplePattern(inner) => inner.kind_in(kinds),
             Self::Yield(inner) => inner.kind_in(kinds),
             Self::AssignmentUntyped(inner) => inner.kind_in(kinds),
-            Self::AssignmentUninitialized(inner) => inner.kind_in(kinds),
-            Self::AssignmentTyped(inner) => inner.kind_in(kinds),
             Self::True(_) => [::semmetree_core::types::KindId(70)].iter().any(|k| kinds.contains(k)),
             Self::False(_) => [::semmetree_core::types::KindId(71)].iter().any(|k| kinds.contains(k)),
             Self::None(_) => [::semmetree_core::types::KindId(72)].iter().any(|k| kinds.contains(k)),
@@ -12936,58 +14220,501 @@ impl ::semmetree_core::view::KindOf for AssignmentUntypedValueNodeSlotRecord<'_>
     }
 }
 
-impl ::semmetree_core::render::Render for AssignmentUntypedValueNodeSlotRecord<'_> {
+impl ::semmetree_core::render::Render for AssignmentUntypedRightNodeSlotRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
         match self {
-            AssignmentUntypedValueNodeSlotRecord::ComparisonOperator(inner) => inner.render(w),
-            AssignmentUntypedValueNodeSlotRecord::NotOperator(inner) => inner.render(w),
-            AssignmentUntypedValueNodeSlotRecord::BooleanOperator(inner) => inner.render(w),
-            AssignmentUntypedValueNodeSlotRecord::Lambda(inner) => inner.render(w),
-            AssignmentUntypedValueNodeSlotRecord::Await(inner) => inner.render(w),
-            AssignmentUntypedValueNodeSlotRecord::BinaryOperator(inner) => inner.render(w),
-            AssignmentUntypedValueNodeSlotRecord::Identifier(inner) => inner.render(w),
-            AssignmentUntypedValueNodeSlotRecord::String(inner) => inner.render(w),
-            AssignmentUntypedValueNodeSlotRecord::ConcatenatedString(inner) => inner.render(w),
-            AssignmentUntypedValueNodeSlotRecord::IntegerHexLong(inner) => inner.render(w),
-            AssignmentUntypedValueNodeSlotRecord::IntegerHexPlain(inner) => inner.render(w),
-            AssignmentUntypedValueNodeSlotRecord::IntegerOctalLong(inner) => inner.render(w),
-            AssignmentUntypedValueNodeSlotRecord::IntegerOctalPlain(inner) => inner.render(w),
-            AssignmentUntypedValueNodeSlotRecord::IntegerBinaryLong(inner) => inner.render(w),
-            AssignmentUntypedValueNodeSlotRecord::IntegerBinaryPlain(inner) => inner.render(w),
-            AssignmentUntypedValueNodeSlotRecord::IntegerLegacyOctalLong(inner) => inner.render(w),
-            AssignmentUntypedValueNodeSlotRecord::IntegerLegacyOctalPlain(inner) => inner.render(w),
-            AssignmentUntypedValueNodeSlotRecord::IntegerDecimalLong(inner) => inner.render(w),
-            AssignmentUntypedValueNodeSlotRecord::IntegerDecimalImaginary(inner) => inner.render(w),
-            AssignmentUntypedValueNodeSlotRecord::IntegerDecimalPlain(inner) => inner.render(w),
-            AssignmentUntypedValueNodeSlotRecord::FloatPoint(inner) => inner.render(w),
-            AssignmentUntypedValueNodeSlotRecord::FloatLeadingPoint(inner) => inner.render(w),
-            AssignmentUntypedValueNodeSlotRecord::FloatScientific(inner) => inner.render(w),
-            AssignmentUntypedValueNodeSlotRecord::UnaryOperator(inner) => inner.render(w),
-            AssignmentUntypedValueNodeSlotRecord::Attribute(inner) => inner.render(w),
-            AssignmentUntypedValueNodeSlotRecord::Subscript(inner) => inner.render(w),
-            AssignmentUntypedValueNodeSlotRecord::Call(inner) => inner.render(w),
-            AssignmentUntypedValueNodeSlotRecord::List(inner) => inner.render(w),
-            AssignmentUntypedValueNodeSlotRecord::ListComprehension(inner) => inner.render(w),
-            AssignmentUntypedValueNodeSlotRecord::Dictionary(inner) => inner.render(w),
-            AssignmentUntypedValueNodeSlotRecord::DictionaryComprehension(inner) => inner.render(w),
-            AssignmentUntypedValueNodeSlotRecord::Set(inner) => inner.render(w),
-            AssignmentUntypedValueNodeSlotRecord::SetComprehension(inner) => inner.render(w),
-            AssignmentUntypedValueNodeSlotRecord::Tuple(inner) => inner.render(w),
-            AssignmentUntypedValueNodeSlotRecord::ParenthesizedExpression(inner) => inner.render(w),
-            AssignmentUntypedValueNodeSlotRecord::GeneratorExpression(inner) => inner.render(w),
-            AssignmentUntypedValueNodeSlotRecord::ConditionalExpression(inner) => inner.render(w),
-            AssignmentUntypedValueNodeSlotRecord::NamedExpression(inner) => inner.render(w),
-            AssignmentUntypedValueNodeSlotRecord::ExpressionList(inner) => inner.render(w),
-            AssignmentUntypedValueNodeSlotRecord::BareTuplePattern(inner) => inner.render(w),
-            AssignmentUntypedValueNodeSlotRecord::Yield(inner) => inner.render(w),
-            AssignmentUntypedValueNodeSlotRecord::AssignmentUntyped(inner) => inner.render(w),
-            AssignmentUntypedValueNodeSlotRecord::AssignmentUninitialized(inner) => inner.render(w),
-            AssignmentUntypedValueNodeSlotRecord::AssignmentTyped(inner) => inner.render(w),
-            AssignmentUntypedValueNodeSlotRecord::True(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(70), edges, w, render_true),
-            AssignmentUntypedValueNodeSlotRecord::False(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(71), edges, w, render_false),
-            AssignmentUntypedValueNodeSlotRecord::None(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(72), edges, w, render_none),
-            AssignmentUntypedValueNodeSlotRecord::Ellipsis(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(64), edges, w, render_ellipsis),
-            AssignmentUntypedValueNodeSlotRecord::Verbatim(inner) => inner.render(w),
+            AssignmentUntypedRightNodeSlotRecord::ComparisonOperator(inner) => inner.render(w),
+            AssignmentUntypedRightNodeSlotRecord::NotOperator(inner) => inner.render(w),
+            AssignmentUntypedRightNodeSlotRecord::BooleanOperator(inner) => inner.render(w),
+            AssignmentUntypedRightNodeSlotRecord::Lambda(inner) => inner.render(w),
+            AssignmentUntypedRightNodeSlotRecord::Await(inner) => inner.render(w),
+            AssignmentUntypedRightNodeSlotRecord::BinaryOperator(inner) => inner.render(w),
+            AssignmentUntypedRightNodeSlotRecord::Identifier(inner) => inner.render(w),
+            AssignmentUntypedRightNodeSlotRecord::String(inner) => inner.render(w),
+            AssignmentUntypedRightNodeSlotRecord::ConcatenatedString(inner) => inner.render(w),
+            AssignmentUntypedRightNodeSlotRecord::IntegerHexLong(inner) => inner.render(w),
+            AssignmentUntypedRightNodeSlotRecord::IntegerHexPlain(inner) => inner.render(w),
+            AssignmentUntypedRightNodeSlotRecord::IntegerOctalLong(inner) => inner.render(w),
+            AssignmentUntypedRightNodeSlotRecord::IntegerOctalPlain(inner) => inner.render(w),
+            AssignmentUntypedRightNodeSlotRecord::IntegerBinaryLong(inner) => inner.render(w),
+            AssignmentUntypedRightNodeSlotRecord::IntegerBinaryPlain(inner) => inner.render(w),
+            AssignmentUntypedRightNodeSlotRecord::IntegerLegacyOctalLong(inner) => inner.render(w),
+            AssignmentUntypedRightNodeSlotRecord::IntegerLegacyOctalPlain(inner) => inner.render(w),
+            AssignmentUntypedRightNodeSlotRecord::IntegerDecimalLong(inner) => inner.render(w),
+            AssignmentUntypedRightNodeSlotRecord::IntegerDecimalImaginary(inner) => inner.render(w),
+            AssignmentUntypedRightNodeSlotRecord::IntegerDecimalPlain(inner) => inner.render(w),
+            AssignmentUntypedRightNodeSlotRecord::FloatPoint(inner) => inner.render(w),
+            AssignmentUntypedRightNodeSlotRecord::FloatLeadingPoint(inner) => inner.render(w),
+            AssignmentUntypedRightNodeSlotRecord::FloatScientific(inner) => inner.render(w),
+            AssignmentUntypedRightNodeSlotRecord::UnaryOperator(inner) => inner.render(w),
+            AssignmentUntypedRightNodeSlotRecord::Attribute(inner) => inner.render(w),
+            AssignmentUntypedRightNodeSlotRecord::Subscript(inner) => inner.render(w),
+            AssignmentUntypedRightNodeSlotRecord::Call(inner) => inner.render(w),
+            AssignmentUntypedRightNodeSlotRecord::List(inner) => inner.render(w),
+            AssignmentUntypedRightNodeSlotRecord::ListComprehension(inner) => inner.render(w),
+            AssignmentUntypedRightNodeSlotRecord::Dictionary(inner) => inner.render(w),
+            AssignmentUntypedRightNodeSlotRecord::DictionaryComprehension(inner) => inner.render(w),
+            AssignmentUntypedRightNodeSlotRecord::Set(inner) => inner.render(w),
+            AssignmentUntypedRightNodeSlotRecord::SetComprehension(inner) => inner.render(w),
+            AssignmentUntypedRightNodeSlotRecord::Tuple(inner) => inner.render(w),
+            AssignmentUntypedRightNodeSlotRecord::ParenthesizedExpression(inner) => inner.render(w),
+            AssignmentUntypedRightNodeSlotRecord::GeneratorExpression(inner) => inner.render(w),
+            AssignmentUntypedRightNodeSlotRecord::ConditionalExpression(inner) => inner.render(w),
+            AssignmentUntypedRightNodeSlotRecord::ExpressionList(inner) => inner.render(w),
+            AssignmentUntypedRightNodeSlotRecord::Yield(inner) => inner.render(w),
+            AssignmentUntypedRightNodeSlotRecord::AssignmentUntyped(inner) => inner.render(w),
+            AssignmentUntypedRightNodeSlotRecord::True(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(70), edges, w, render_true),
+            AssignmentUntypedRightNodeSlotRecord::False(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(71), edges, w, render_false),
+            AssignmentUntypedRightNodeSlotRecord::None(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(72), edges, w, render_none),
+            AssignmentUntypedRightNodeSlotRecord::Ellipsis(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(64), edges, w, render_ellipsis),
+            AssignmentUntypedRightNodeSlotRecord::Verbatim(inner) => inner.render(w),
+        }
+    }
+}
+}
+
+#[derive(Debug, Clone, PartialEq,::semmetree_core::Node)]
+#[node(choice, stamp = kind::decided_kind, view = ExpressionStatementTupleElementsNodeSlotRecord)]
+pub enum ExpressionStatementTupleElementsNodeSlot {
+    #[kind(kind::COMPARISON_OPERATOR)]
+    ComparisonOperator(ComparisonOperatorNode),
+    #[kind(kind::NOT_OPERATOR)]
+    NotOperator(NotOperatorNode),
+    #[kind(kind::BOOLEAN_OPERATOR)]
+    BooleanOperator(BooleanOperatorNode),
+    #[kind(kind::LAMBDA)]
+    Lambda(LambdaNode),
+    #[kind(kind::AWAIT)]
+    Await(AwaitNode),
+    #[kind(kind::BINARY_OPERATOR)]
+    BinaryOperator(BinaryOperatorNode),
+    #[kind(kind::IDENTIFIER)]
+    Identifier(IdentifierNode),
+    #[kind(kind::STRING)]
+    String(StringNode),
+    #[kind(kind::CONCATENATED_STRING)]
+    ConcatenatedString(ConcatenatedStringNode),
+    #[kind(kind::INTEGER_HEX_LONG)]
+    IntegerHexLong(IntegerHexLongNode),
+    #[kind(kind::INTEGER_HEX_PLAIN)]
+    IntegerHexPlain(IntegerHexPlainNode),
+    #[kind(kind::INTEGER_OCTAL_LONG)]
+    IntegerOctalLong(IntegerOctalLongNode),
+    #[kind(kind::INTEGER_OCTAL_PLAIN)]
+    IntegerOctalPlain(IntegerOctalPlainNode),
+    #[kind(kind::INTEGER_BINARY_LONG)]
+    IntegerBinaryLong(IntegerBinaryLongNode),
+    #[kind(kind::INTEGER_BINARY_PLAIN)]
+    IntegerBinaryPlain(IntegerBinaryPlainNode),
+    #[kind(kind::INTEGER_LEGACY_OCTAL_LONG)]
+    IntegerLegacyOctalLong(IntegerLegacyOctalLongNode),
+    #[kind(kind::INTEGER_LEGACY_OCTAL_PLAIN)]
+    IntegerLegacyOctalPlain(IntegerLegacyOctalPlainNode),
+    #[kind(kind::INTEGER_DECIMAL_LONG)]
+    IntegerDecimalLong(IntegerDecimalLongNode),
+    #[kind(kind::INTEGER_DECIMAL_IMAGINARY)]
+    IntegerDecimalImaginary(IntegerDecimalImaginaryNode),
+    #[kind(kind::INTEGER_DECIMAL_PLAIN)]
+    IntegerDecimalPlain(IntegerDecimalPlainNode),
+    #[kind(kind::FLOAT_POINT)]
+    FloatPoint(FloatPointNode),
+    #[kind(kind::FLOAT_LEADING_POINT)]
+    FloatLeadingPoint(FloatLeadingPointNode),
+    #[kind(kind::FLOAT_SCIENTIFIC)]
+    FloatScientific(FloatScientificNode),
+    #[kind(kind::UNARY_OPERATOR)]
+    UnaryOperator(UnaryOperatorNode),
+    #[kind(kind::ATTRIBUTE)]
+    Attribute(AttributeNode),
+    #[kind(kind::SUBSCRIPT)]
+    Subscript(SubscriptNode),
+    #[kind(kind::CALL)]
+    Call(CallNode),
+    #[kind(kind::LIST)]
+    List(ListNode),
+    #[kind(kind::LIST_COMPREHENSION)]
+    ListComprehension(ListComprehensionNode),
+    #[kind(kind::DICTIONARY)]
+    Dictionary(DictionaryNode),
+    #[kind(kind::DICTIONARY_COMPREHENSION)]
+    DictionaryComprehension(DictionaryComprehensionNode),
+    #[kind(kind::SET)]
+    Set(SetNode),
+    #[kind(kind::SET_COMPREHENSION)]
+    SetComprehension(SetComprehensionNode),
+    #[kind(kind::TUPLE)]
+    Tuple(TupleNode),
+    #[kind(kind::PARENTHESIZED_EXPRESSION)]
+    ParenthesizedExpression(ParenthesizedExpressionNode),
+    #[kind(kind::GENERATOR_EXPRESSION)]
+    GeneratorExpression(GeneratorExpressionNode),
+    #[kind(kind::CONDITIONAL_EXPRESSION)]
+    ConditionalExpression(ConditionalExpressionNode),
+    #[kind(kind::LIST_SPLAT)]
+    ListSplat(ListSplatNode),
+    #[kind(kind::TRUE)]
+    #[node(edged)]
+    True(::semmetree_core::options::Edges),
+    #[kind(kind::FALSE)]
+    #[node(edged)]
+    False(::semmetree_core::options::Edges),
+    #[kind(kind::NONE)]
+    #[node(edged)]
+    None(::semmetree_core::options::Edges),
+    #[kind(kind::ELLIPSIS)]
+    #[node(edged)]
+    Ellipsis(::semmetree_core::options::Edges),
+    #[node(verbatim)]
+    Verbatim(VerbatimNode),
+}
+
+impl ::semmetree_core::prepare::Prepare for ExpressionStatementTupleElementsNodeSlot {
+    fn prepare(&mut self, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
+        match self {
+            ExpressionStatementTupleElementsNodeSlot::ComparisonOperator(t) => t.prepare(ctx),
+            ExpressionStatementTupleElementsNodeSlot::NotOperator(t) => t.prepare(ctx),
+            ExpressionStatementTupleElementsNodeSlot::BooleanOperator(t) => t.prepare(ctx),
+            ExpressionStatementTupleElementsNodeSlot::Lambda(t) => t.prepare(ctx),
+            ExpressionStatementTupleElementsNodeSlot::Await(t) => t.prepare(ctx),
+            ExpressionStatementTupleElementsNodeSlot::BinaryOperator(t) => t.prepare(ctx),
+            ExpressionStatementTupleElementsNodeSlot::Identifier(t) => t.prepare(ctx),
+            ExpressionStatementTupleElementsNodeSlot::String(t) => t.prepare(ctx),
+            ExpressionStatementTupleElementsNodeSlot::ConcatenatedString(t) => t.prepare(ctx),
+            ExpressionStatementTupleElementsNodeSlot::IntegerHexLong(t) => t.prepare(ctx),
+            ExpressionStatementTupleElementsNodeSlot::IntegerHexPlain(t) => t.prepare(ctx),
+            ExpressionStatementTupleElementsNodeSlot::IntegerOctalLong(t) => t.prepare(ctx),
+            ExpressionStatementTupleElementsNodeSlot::IntegerOctalPlain(t) => t.prepare(ctx),
+            ExpressionStatementTupleElementsNodeSlot::IntegerBinaryLong(t) => t.prepare(ctx),
+            ExpressionStatementTupleElementsNodeSlot::IntegerBinaryPlain(t) => t.prepare(ctx),
+            ExpressionStatementTupleElementsNodeSlot::IntegerLegacyOctalLong(t) => t.prepare(ctx),
+            ExpressionStatementTupleElementsNodeSlot::IntegerLegacyOctalPlain(t) => t.prepare(ctx),
+            ExpressionStatementTupleElementsNodeSlot::IntegerDecimalLong(t) => t.prepare(ctx),
+            ExpressionStatementTupleElementsNodeSlot::IntegerDecimalImaginary(t) => t.prepare(ctx),
+            ExpressionStatementTupleElementsNodeSlot::IntegerDecimalPlain(t) => t.prepare(ctx),
+            ExpressionStatementTupleElementsNodeSlot::FloatPoint(t) => t.prepare(ctx),
+            ExpressionStatementTupleElementsNodeSlot::FloatLeadingPoint(t) => t.prepare(ctx),
+            ExpressionStatementTupleElementsNodeSlot::FloatScientific(t) => t.prepare(ctx),
+            ExpressionStatementTupleElementsNodeSlot::UnaryOperator(t) => t.prepare(ctx),
+            ExpressionStatementTupleElementsNodeSlot::Attribute(t) => t.prepare(ctx),
+            ExpressionStatementTupleElementsNodeSlot::Subscript(t) => t.prepare(ctx),
+            ExpressionStatementTupleElementsNodeSlot::Call(t) => t.prepare(ctx),
+            ExpressionStatementTupleElementsNodeSlot::List(t) => t.prepare(ctx),
+            ExpressionStatementTupleElementsNodeSlot::ListComprehension(t) => t.prepare(ctx),
+            ExpressionStatementTupleElementsNodeSlot::Dictionary(t) => t.prepare(ctx),
+            ExpressionStatementTupleElementsNodeSlot::DictionaryComprehension(t) => t.prepare(ctx),
+            ExpressionStatementTupleElementsNodeSlot::Set(t) => t.prepare(ctx),
+            ExpressionStatementTupleElementsNodeSlot::SetComprehension(t) => t.prepare(ctx),
+            ExpressionStatementTupleElementsNodeSlot::Tuple(t) => t.prepare(ctx),
+            ExpressionStatementTupleElementsNodeSlot::ParenthesizedExpression(t) => t.prepare(ctx),
+            ExpressionStatementTupleElementsNodeSlot::GeneratorExpression(t) => t.prepare(ctx),
+            ExpressionStatementTupleElementsNodeSlot::ConditionalExpression(t) => t.prepare(ctx),
+            ExpressionStatementTupleElementsNodeSlot::ListSplat(t) => t.prepare(ctx),
+            ExpressionStatementTupleElementsNodeSlot::True(_) => Ok(()),
+            ExpressionStatementTupleElementsNodeSlot::False(_) => Ok(()),
+            ExpressionStatementTupleElementsNodeSlot::None(_) => Ok(()),
+            ExpressionStatementTupleElementsNodeSlot::Ellipsis(_) => Ok(()),
+            ExpressionStatementTupleElementsNodeSlot::Verbatim(t) => t.prepare(ctx),
+        }
+    }
+    fn gap_edges(&mut self) -> Option<&mut ::semmetree_core::options::Edges> {
+        match self {
+            ExpressionStatementTupleElementsNodeSlot::ComparisonOperator(t) => t.gap_edges(),
+            ExpressionStatementTupleElementsNodeSlot::NotOperator(t) => t.gap_edges(),
+            ExpressionStatementTupleElementsNodeSlot::BooleanOperator(t) => t.gap_edges(),
+            ExpressionStatementTupleElementsNodeSlot::Lambda(t) => t.gap_edges(),
+            ExpressionStatementTupleElementsNodeSlot::Await(t) => t.gap_edges(),
+            ExpressionStatementTupleElementsNodeSlot::BinaryOperator(t) => t.gap_edges(),
+            ExpressionStatementTupleElementsNodeSlot::Identifier(t) => t.gap_edges(),
+            ExpressionStatementTupleElementsNodeSlot::String(t) => t.gap_edges(),
+            ExpressionStatementTupleElementsNodeSlot::ConcatenatedString(t) => t.gap_edges(),
+            ExpressionStatementTupleElementsNodeSlot::IntegerHexLong(t) => t.gap_edges(),
+            ExpressionStatementTupleElementsNodeSlot::IntegerHexPlain(t) => t.gap_edges(),
+            ExpressionStatementTupleElementsNodeSlot::IntegerOctalLong(t) => t.gap_edges(),
+            ExpressionStatementTupleElementsNodeSlot::IntegerOctalPlain(t) => t.gap_edges(),
+            ExpressionStatementTupleElementsNodeSlot::IntegerBinaryLong(t) => t.gap_edges(),
+            ExpressionStatementTupleElementsNodeSlot::IntegerBinaryPlain(t) => t.gap_edges(),
+            ExpressionStatementTupleElementsNodeSlot::IntegerLegacyOctalLong(t) => t.gap_edges(),
+            ExpressionStatementTupleElementsNodeSlot::IntegerLegacyOctalPlain(t) => t.gap_edges(),
+            ExpressionStatementTupleElementsNodeSlot::IntegerDecimalLong(t) => t.gap_edges(),
+            ExpressionStatementTupleElementsNodeSlot::IntegerDecimalImaginary(t) => t.gap_edges(),
+            ExpressionStatementTupleElementsNodeSlot::IntegerDecimalPlain(t) => t.gap_edges(),
+            ExpressionStatementTupleElementsNodeSlot::FloatPoint(t) => t.gap_edges(),
+            ExpressionStatementTupleElementsNodeSlot::FloatLeadingPoint(t) => t.gap_edges(),
+            ExpressionStatementTupleElementsNodeSlot::FloatScientific(t) => t.gap_edges(),
+            ExpressionStatementTupleElementsNodeSlot::UnaryOperator(t) => t.gap_edges(),
+            ExpressionStatementTupleElementsNodeSlot::Attribute(t) => t.gap_edges(),
+            ExpressionStatementTupleElementsNodeSlot::Subscript(t) => t.gap_edges(),
+            ExpressionStatementTupleElementsNodeSlot::Call(t) => t.gap_edges(),
+            ExpressionStatementTupleElementsNodeSlot::List(t) => t.gap_edges(),
+            ExpressionStatementTupleElementsNodeSlot::ListComprehension(t) => t.gap_edges(),
+            ExpressionStatementTupleElementsNodeSlot::Dictionary(t) => t.gap_edges(),
+            ExpressionStatementTupleElementsNodeSlot::DictionaryComprehension(t) => t.gap_edges(),
+            ExpressionStatementTupleElementsNodeSlot::Set(t) => t.gap_edges(),
+            ExpressionStatementTupleElementsNodeSlot::SetComprehension(t) => t.gap_edges(),
+            ExpressionStatementTupleElementsNodeSlot::Tuple(t) => t.gap_edges(),
+            ExpressionStatementTupleElementsNodeSlot::ParenthesizedExpression(t) => t.gap_edges(),
+            ExpressionStatementTupleElementsNodeSlot::GeneratorExpression(t) => t.gap_edges(),
+            ExpressionStatementTupleElementsNodeSlot::ConditionalExpression(t) => t.gap_edges(),
+            ExpressionStatementTupleElementsNodeSlot::ListSplat(t) => t.gap_edges(),
+            ExpressionStatementTupleElementsNodeSlot::True(edges) => Some(edges),
+            ExpressionStatementTupleElementsNodeSlot::False(edges) => Some(edges),
+            ExpressionStatementTupleElementsNodeSlot::None(edges) => Some(edges),
+            ExpressionStatementTupleElementsNodeSlot::Ellipsis(edges) => Some(edges),
+            ExpressionStatementTupleElementsNodeSlot::Verbatim(t) => t.gap_edges(),
+        }
+    }
+    fn source_coordinate(&self) -> Option<&::semmetree_core::slot::NodeCoordinate> {
+        match self {
+            ExpressionStatementTupleElementsNodeSlot::ComparisonOperator(t) => t.source_coordinate(),
+            ExpressionStatementTupleElementsNodeSlot::NotOperator(t) => t.source_coordinate(),
+            ExpressionStatementTupleElementsNodeSlot::BooleanOperator(t) => t.source_coordinate(),
+            ExpressionStatementTupleElementsNodeSlot::Lambda(t) => t.source_coordinate(),
+            ExpressionStatementTupleElementsNodeSlot::Await(t) => t.source_coordinate(),
+            ExpressionStatementTupleElementsNodeSlot::BinaryOperator(t) => t.source_coordinate(),
+            ExpressionStatementTupleElementsNodeSlot::Identifier(t) => t.source_coordinate(),
+            ExpressionStatementTupleElementsNodeSlot::String(t) => t.source_coordinate(),
+            ExpressionStatementTupleElementsNodeSlot::ConcatenatedString(t) => t.source_coordinate(),
+            ExpressionStatementTupleElementsNodeSlot::IntegerHexLong(t) => t.source_coordinate(),
+            ExpressionStatementTupleElementsNodeSlot::IntegerHexPlain(t) => t.source_coordinate(),
+            ExpressionStatementTupleElementsNodeSlot::IntegerOctalLong(t) => t.source_coordinate(),
+            ExpressionStatementTupleElementsNodeSlot::IntegerOctalPlain(t) => t.source_coordinate(),
+            ExpressionStatementTupleElementsNodeSlot::IntegerBinaryLong(t) => t.source_coordinate(),
+            ExpressionStatementTupleElementsNodeSlot::IntegerBinaryPlain(t) => t.source_coordinate(),
+            ExpressionStatementTupleElementsNodeSlot::IntegerLegacyOctalLong(t) => t.source_coordinate(),
+            ExpressionStatementTupleElementsNodeSlot::IntegerLegacyOctalPlain(t) => t.source_coordinate(),
+            ExpressionStatementTupleElementsNodeSlot::IntegerDecimalLong(t) => t.source_coordinate(),
+            ExpressionStatementTupleElementsNodeSlot::IntegerDecimalImaginary(t) => t.source_coordinate(),
+            ExpressionStatementTupleElementsNodeSlot::IntegerDecimalPlain(t) => t.source_coordinate(),
+            ExpressionStatementTupleElementsNodeSlot::FloatPoint(t) => t.source_coordinate(),
+            ExpressionStatementTupleElementsNodeSlot::FloatLeadingPoint(t) => t.source_coordinate(),
+            ExpressionStatementTupleElementsNodeSlot::FloatScientific(t) => t.source_coordinate(),
+            ExpressionStatementTupleElementsNodeSlot::UnaryOperator(t) => t.source_coordinate(),
+            ExpressionStatementTupleElementsNodeSlot::Attribute(t) => t.source_coordinate(),
+            ExpressionStatementTupleElementsNodeSlot::Subscript(t) => t.source_coordinate(),
+            ExpressionStatementTupleElementsNodeSlot::Call(t) => t.source_coordinate(),
+            ExpressionStatementTupleElementsNodeSlot::List(t) => t.source_coordinate(),
+            ExpressionStatementTupleElementsNodeSlot::ListComprehension(t) => t.source_coordinate(),
+            ExpressionStatementTupleElementsNodeSlot::Dictionary(t) => t.source_coordinate(),
+            ExpressionStatementTupleElementsNodeSlot::DictionaryComprehension(t) => t.source_coordinate(),
+            ExpressionStatementTupleElementsNodeSlot::Set(t) => t.source_coordinate(),
+            ExpressionStatementTupleElementsNodeSlot::SetComprehension(t) => t.source_coordinate(),
+            ExpressionStatementTupleElementsNodeSlot::Tuple(t) => t.source_coordinate(),
+            ExpressionStatementTupleElementsNodeSlot::ParenthesizedExpression(t) => t.source_coordinate(),
+            ExpressionStatementTupleElementsNodeSlot::GeneratorExpression(t) => t.source_coordinate(),
+            ExpressionStatementTupleElementsNodeSlot::ConditionalExpression(t) => t.source_coordinate(),
+            ExpressionStatementTupleElementsNodeSlot::ListSplat(t) => t.source_coordinate(),
+            ExpressionStatementTupleElementsNodeSlot::True(_) => None,
+            ExpressionStatementTupleElementsNodeSlot::False(_) => None,
+            ExpressionStatementTupleElementsNodeSlot::None(_) => None,
+            ExpressionStatementTupleElementsNodeSlot::Ellipsis(_) => None,
+            ExpressionStatementTupleElementsNodeSlot::Verbatim(t) => t.source_coordinate(),
+        }
+    }
+    fn read_coordinate(cursor: &mut ::semmetree_core::tree_sitter::TreeCursor<'_>, ctx: &mut ::semmetree_core::read::ReadCtx<'_>) -> Option<Result<Self, ::semmetree_core::read::ReadError>> {
+        Some(::semmetree_core::read::read_coordinate(cursor, ctx))
+    }
+    fn reads_record(grammar: ::semmetree_core::types::KindId, display: ::semmetree_core::types::KindId) -> bool {
+        <Self as ::semmetree_core::read::ReadNode>::router(grammar, display).is_some()
+    }
+}
+
+impl ::semmetree_core::view::KindOf for ExpressionStatementTupleElementsNodeSlot {
+    fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
+        match self {
+            Self::ComparisonOperator(inner) => inner.kind_in(kinds),
+            Self::NotOperator(inner) => inner.kind_in(kinds),
+            Self::BooleanOperator(inner) => inner.kind_in(kinds),
+            Self::Lambda(inner) => inner.kind_in(kinds),
+            Self::Await(inner) => inner.kind_in(kinds),
+            Self::BinaryOperator(inner) => inner.kind_in(kinds),
+            Self::Identifier(inner) => inner.kind_in(kinds),
+            Self::String(inner) => inner.kind_in(kinds),
+            Self::ConcatenatedString(inner) => inner.kind_in(kinds),
+            Self::IntegerHexLong(inner) => inner.kind_in(kinds),
+            Self::IntegerHexPlain(inner) => inner.kind_in(kinds),
+            Self::IntegerOctalLong(inner) => inner.kind_in(kinds),
+            Self::IntegerOctalPlain(inner) => inner.kind_in(kinds),
+            Self::IntegerBinaryLong(inner) => inner.kind_in(kinds),
+            Self::IntegerBinaryPlain(inner) => inner.kind_in(kinds),
+            Self::IntegerLegacyOctalLong(inner) => inner.kind_in(kinds),
+            Self::IntegerLegacyOctalPlain(inner) => inner.kind_in(kinds),
+            Self::IntegerDecimalLong(inner) => inner.kind_in(kinds),
+            Self::IntegerDecimalImaginary(inner) => inner.kind_in(kinds),
+            Self::IntegerDecimalPlain(inner) => inner.kind_in(kinds),
+            Self::FloatPoint(inner) => inner.kind_in(kinds),
+            Self::FloatLeadingPoint(inner) => inner.kind_in(kinds),
+            Self::FloatScientific(inner) => inner.kind_in(kinds),
+            Self::UnaryOperator(inner) => inner.kind_in(kinds),
+            Self::Attribute(inner) => inner.kind_in(kinds),
+            Self::Subscript(inner) => inner.kind_in(kinds),
+            Self::Call(inner) => inner.kind_in(kinds),
+            Self::List(inner) => inner.kind_in(kinds),
+            Self::ListComprehension(inner) => inner.kind_in(kinds),
+            Self::Dictionary(inner) => inner.kind_in(kinds),
+            Self::DictionaryComprehension(inner) => inner.kind_in(kinds),
+            Self::Set(inner) => inner.kind_in(kinds),
+            Self::SetComprehension(inner) => inner.kind_in(kinds),
+            Self::Tuple(inner) => inner.kind_in(kinds),
+            Self::ParenthesizedExpression(inner) => inner.kind_in(kinds),
+            Self::GeneratorExpression(inner) => inner.kind_in(kinds),
+            Self::ConditionalExpression(inner) => inner.kind_in(kinds),
+            Self::ListSplat(inner) => inner.kind_in(kinds),
+            Self::True(_) => [::semmetree_core::types::KindId(70)].iter().any(|k| kinds.contains(k)),
+            Self::False(_) => [::semmetree_core::types::KindId(71)].iter().any(|k| kinds.contains(k)),
+            Self::None(_) => [::semmetree_core::types::KindId(72)].iter().any(|k| kinds.contains(k)),
+            Self::Ellipsis(_) => [::semmetree_core::types::KindId(64)].iter().any(|k| kinds.contains(k)),
+            Self::Verbatim(_) => [::semmetree_core::types::KindId(1), ::semmetree_core::types::KindId(101)].iter().any(|k| kinds.contains(k)),
+        }
+    }
+}
+
+impl ::semmetree_core::render::Render for ExpressionStatementTupleElementsNodeSlot {
+    fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
+        match self {
+            ExpressionStatementTupleElementsNodeSlot::ComparisonOperator(inner) => inner.render(w),
+            ExpressionStatementTupleElementsNodeSlot::NotOperator(inner) => inner.render(w),
+            ExpressionStatementTupleElementsNodeSlot::BooleanOperator(inner) => inner.render(w),
+            ExpressionStatementTupleElementsNodeSlot::Lambda(inner) => inner.render(w),
+            ExpressionStatementTupleElementsNodeSlot::Await(inner) => inner.render(w),
+            ExpressionStatementTupleElementsNodeSlot::BinaryOperator(inner) => inner.render(w),
+            ExpressionStatementTupleElementsNodeSlot::Identifier(inner) => inner.render(w),
+            ExpressionStatementTupleElementsNodeSlot::String(inner) => inner.render(w),
+            ExpressionStatementTupleElementsNodeSlot::ConcatenatedString(inner) => inner.render(w),
+            ExpressionStatementTupleElementsNodeSlot::IntegerHexLong(inner) => inner.render(w),
+            ExpressionStatementTupleElementsNodeSlot::IntegerHexPlain(inner) => inner.render(w),
+            ExpressionStatementTupleElementsNodeSlot::IntegerOctalLong(inner) => inner.render(w),
+            ExpressionStatementTupleElementsNodeSlot::IntegerOctalPlain(inner) => inner.render(w),
+            ExpressionStatementTupleElementsNodeSlot::IntegerBinaryLong(inner) => inner.render(w),
+            ExpressionStatementTupleElementsNodeSlot::IntegerBinaryPlain(inner) => inner.render(w),
+            ExpressionStatementTupleElementsNodeSlot::IntegerLegacyOctalLong(inner) => inner.render(w),
+            ExpressionStatementTupleElementsNodeSlot::IntegerLegacyOctalPlain(inner) => inner.render(w),
+            ExpressionStatementTupleElementsNodeSlot::IntegerDecimalLong(inner) => inner.render(w),
+            ExpressionStatementTupleElementsNodeSlot::IntegerDecimalImaginary(inner) => inner.render(w),
+            ExpressionStatementTupleElementsNodeSlot::IntegerDecimalPlain(inner) => inner.render(w),
+            ExpressionStatementTupleElementsNodeSlot::FloatPoint(inner) => inner.render(w),
+            ExpressionStatementTupleElementsNodeSlot::FloatLeadingPoint(inner) => inner.render(w),
+            ExpressionStatementTupleElementsNodeSlot::FloatScientific(inner) => inner.render(w),
+            ExpressionStatementTupleElementsNodeSlot::UnaryOperator(inner) => inner.render(w),
+            ExpressionStatementTupleElementsNodeSlot::Attribute(inner) => inner.render(w),
+            ExpressionStatementTupleElementsNodeSlot::Subscript(inner) => inner.render(w),
+            ExpressionStatementTupleElementsNodeSlot::Call(inner) => inner.render(w),
+            ExpressionStatementTupleElementsNodeSlot::List(inner) => inner.render(w),
+            ExpressionStatementTupleElementsNodeSlot::ListComprehension(inner) => inner.render(w),
+            ExpressionStatementTupleElementsNodeSlot::Dictionary(inner) => inner.render(w),
+            ExpressionStatementTupleElementsNodeSlot::DictionaryComprehension(inner) => inner.render(w),
+            ExpressionStatementTupleElementsNodeSlot::Set(inner) => inner.render(w),
+            ExpressionStatementTupleElementsNodeSlot::SetComprehension(inner) => inner.render(w),
+            ExpressionStatementTupleElementsNodeSlot::Tuple(inner) => inner.render(w),
+            ExpressionStatementTupleElementsNodeSlot::ParenthesizedExpression(inner) => inner.render(w),
+            ExpressionStatementTupleElementsNodeSlot::GeneratorExpression(inner) => inner.render(w),
+            ExpressionStatementTupleElementsNodeSlot::ConditionalExpression(inner) => inner.render(w),
+            ExpressionStatementTupleElementsNodeSlot::ListSplat(inner) => inner.render(w),
+            ExpressionStatementTupleElementsNodeSlot::True(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(70), edges, w, render_true),
+            ExpressionStatementTupleElementsNodeSlot::False(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(71), edges, w, render_false),
+            ExpressionStatementTupleElementsNodeSlot::None(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(72), edges, w, render_none),
+            ExpressionStatementTupleElementsNodeSlot::Ellipsis(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(64), edges, w, render_ellipsis),
+            ExpressionStatementTupleElementsNodeSlot::Verbatim(inner) => inner.render(w),
+        }
+    }
+}
+
+::semmetree_core::records_codec! {
+impl ::semmetree_core::view::KindOf for ExpressionStatementTupleElementsNodeSlotRecord<'_> {
+    fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
+        match self {
+            Self::ComparisonOperator(inner) => inner.kind_in(kinds),
+            Self::NotOperator(inner) => inner.kind_in(kinds),
+            Self::BooleanOperator(inner) => inner.kind_in(kinds),
+            Self::Lambda(inner) => inner.kind_in(kinds),
+            Self::Await(inner) => inner.kind_in(kinds),
+            Self::BinaryOperator(inner) => inner.kind_in(kinds),
+            Self::Identifier(inner) => inner.kind_in(kinds),
+            Self::String(inner) => inner.kind_in(kinds),
+            Self::ConcatenatedString(inner) => inner.kind_in(kinds),
+            Self::IntegerHexLong(inner) => inner.kind_in(kinds),
+            Self::IntegerHexPlain(inner) => inner.kind_in(kinds),
+            Self::IntegerOctalLong(inner) => inner.kind_in(kinds),
+            Self::IntegerOctalPlain(inner) => inner.kind_in(kinds),
+            Self::IntegerBinaryLong(inner) => inner.kind_in(kinds),
+            Self::IntegerBinaryPlain(inner) => inner.kind_in(kinds),
+            Self::IntegerLegacyOctalLong(inner) => inner.kind_in(kinds),
+            Self::IntegerLegacyOctalPlain(inner) => inner.kind_in(kinds),
+            Self::IntegerDecimalLong(inner) => inner.kind_in(kinds),
+            Self::IntegerDecimalImaginary(inner) => inner.kind_in(kinds),
+            Self::IntegerDecimalPlain(inner) => inner.kind_in(kinds),
+            Self::FloatPoint(inner) => inner.kind_in(kinds),
+            Self::FloatLeadingPoint(inner) => inner.kind_in(kinds),
+            Self::FloatScientific(inner) => inner.kind_in(kinds),
+            Self::UnaryOperator(inner) => inner.kind_in(kinds),
+            Self::Attribute(inner) => inner.kind_in(kinds),
+            Self::Subscript(inner) => inner.kind_in(kinds),
+            Self::Call(inner) => inner.kind_in(kinds),
+            Self::List(inner) => inner.kind_in(kinds),
+            Self::ListComprehension(inner) => inner.kind_in(kinds),
+            Self::Dictionary(inner) => inner.kind_in(kinds),
+            Self::DictionaryComprehension(inner) => inner.kind_in(kinds),
+            Self::Set(inner) => inner.kind_in(kinds),
+            Self::SetComprehension(inner) => inner.kind_in(kinds),
+            Self::Tuple(inner) => inner.kind_in(kinds),
+            Self::ParenthesizedExpression(inner) => inner.kind_in(kinds),
+            Self::GeneratorExpression(inner) => inner.kind_in(kinds),
+            Self::ConditionalExpression(inner) => inner.kind_in(kinds),
+            Self::ListSplat(inner) => inner.kind_in(kinds),
+            Self::True(_) => [::semmetree_core::types::KindId(70)].iter().any(|k| kinds.contains(k)),
+            Self::False(_) => [::semmetree_core::types::KindId(71)].iter().any(|k| kinds.contains(k)),
+            Self::None(_) => [::semmetree_core::types::KindId(72)].iter().any(|k| kinds.contains(k)),
+            Self::Ellipsis(_) => [::semmetree_core::types::KindId(64)].iter().any(|k| kinds.contains(k)),
+            Self::Verbatim(_) => [::semmetree_core::types::KindId(1), ::semmetree_core::types::KindId(101)].iter().any(|k| kinds.contains(k)),
+        }
+    }
+}
+
+impl ::semmetree_core::render::Render for ExpressionStatementTupleElementsNodeSlotRecord<'_> {
+    fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
+        match self {
+            ExpressionStatementTupleElementsNodeSlotRecord::ComparisonOperator(inner) => inner.render(w),
+            ExpressionStatementTupleElementsNodeSlotRecord::NotOperator(inner) => inner.render(w),
+            ExpressionStatementTupleElementsNodeSlotRecord::BooleanOperator(inner) => inner.render(w),
+            ExpressionStatementTupleElementsNodeSlotRecord::Lambda(inner) => inner.render(w),
+            ExpressionStatementTupleElementsNodeSlotRecord::Await(inner) => inner.render(w),
+            ExpressionStatementTupleElementsNodeSlotRecord::BinaryOperator(inner) => inner.render(w),
+            ExpressionStatementTupleElementsNodeSlotRecord::Identifier(inner) => inner.render(w),
+            ExpressionStatementTupleElementsNodeSlotRecord::String(inner) => inner.render(w),
+            ExpressionStatementTupleElementsNodeSlotRecord::ConcatenatedString(inner) => inner.render(w),
+            ExpressionStatementTupleElementsNodeSlotRecord::IntegerHexLong(inner) => inner.render(w),
+            ExpressionStatementTupleElementsNodeSlotRecord::IntegerHexPlain(inner) => inner.render(w),
+            ExpressionStatementTupleElementsNodeSlotRecord::IntegerOctalLong(inner) => inner.render(w),
+            ExpressionStatementTupleElementsNodeSlotRecord::IntegerOctalPlain(inner) => inner.render(w),
+            ExpressionStatementTupleElementsNodeSlotRecord::IntegerBinaryLong(inner) => inner.render(w),
+            ExpressionStatementTupleElementsNodeSlotRecord::IntegerBinaryPlain(inner) => inner.render(w),
+            ExpressionStatementTupleElementsNodeSlotRecord::IntegerLegacyOctalLong(inner) => inner.render(w),
+            ExpressionStatementTupleElementsNodeSlotRecord::IntegerLegacyOctalPlain(inner) => inner.render(w),
+            ExpressionStatementTupleElementsNodeSlotRecord::IntegerDecimalLong(inner) => inner.render(w),
+            ExpressionStatementTupleElementsNodeSlotRecord::IntegerDecimalImaginary(inner) => inner.render(w),
+            ExpressionStatementTupleElementsNodeSlotRecord::IntegerDecimalPlain(inner) => inner.render(w),
+            ExpressionStatementTupleElementsNodeSlotRecord::FloatPoint(inner) => inner.render(w),
+            ExpressionStatementTupleElementsNodeSlotRecord::FloatLeadingPoint(inner) => inner.render(w),
+            ExpressionStatementTupleElementsNodeSlotRecord::FloatScientific(inner) => inner.render(w),
+            ExpressionStatementTupleElementsNodeSlotRecord::UnaryOperator(inner) => inner.render(w),
+            ExpressionStatementTupleElementsNodeSlotRecord::Attribute(inner) => inner.render(w),
+            ExpressionStatementTupleElementsNodeSlotRecord::Subscript(inner) => inner.render(w),
+            ExpressionStatementTupleElementsNodeSlotRecord::Call(inner) => inner.render(w),
+            ExpressionStatementTupleElementsNodeSlotRecord::List(inner) => inner.render(w),
+            ExpressionStatementTupleElementsNodeSlotRecord::ListComprehension(inner) => inner.render(w),
+            ExpressionStatementTupleElementsNodeSlotRecord::Dictionary(inner) => inner.render(w),
+            ExpressionStatementTupleElementsNodeSlotRecord::DictionaryComprehension(inner) => inner.render(w),
+            ExpressionStatementTupleElementsNodeSlotRecord::Set(inner) => inner.render(w),
+            ExpressionStatementTupleElementsNodeSlotRecord::SetComprehension(inner) => inner.render(w),
+            ExpressionStatementTupleElementsNodeSlotRecord::Tuple(inner) => inner.render(w),
+            ExpressionStatementTupleElementsNodeSlotRecord::ParenthesizedExpression(inner) => inner.render(w),
+            ExpressionStatementTupleElementsNodeSlotRecord::GeneratorExpression(inner) => inner.render(w),
+            ExpressionStatementTupleElementsNodeSlotRecord::ConditionalExpression(inner) => inner.render(w),
+            ExpressionStatementTupleElementsNodeSlotRecord::ListSplat(inner) => inner.render(w),
+            ExpressionStatementTupleElementsNodeSlotRecord::True(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(70), edges, w, render_true),
+            ExpressionStatementTupleElementsNodeSlotRecord::False(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(71), edges, w, render_false),
+            ExpressionStatementTupleElementsNodeSlotRecord::None(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(72), edges, w, render_none),
+            ExpressionStatementTupleElementsNodeSlotRecord::Ellipsis(edges) => ::semmetree_core::render::render_edged(::semmetree_core::types::KindId(64), edges, w, render_ellipsis),
+            ExpressionStatementTupleElementsNodeSlotRecord::Verbatim(inner) => inner.render(w),
         }
     }
 }
@@ -15263,7 +16990,7 @@ pub struct IfStatementNode {
     height: u16,
     #[wire(key = "_condition")]
     #[slot(number = 0, field = field::CONDITION, word = 2)]
-    pub condition: ::semmetree_core::SlotValue<ExpressionNode>,
+    pub condition: ::semmetree_core::SlotValue<IfStatementConditionNodeSlot>,
     #[wire(key = "_consequence")]
     #[slot(number = 1, field = field::CONSEQUENCE, word = 3)]
     pub consequence: ::semmetree_core::SlotValue<SuiteNode>,
@@ -15348,7 +17075,7 @@ pub struct ElifClauseNode {
     height: u16,
     #[wire(key = "_condition")]
     #[slot(number = 0, field = field::CONDITION, word = 2)]
-    pub condition: ::semmetree_core::SlotValue<ExpressionNode>,
+    pub condition: ::semmetree_core::SlotValue<IfStatementConditionNodeSlot>,
     #[wire(key = "_consequence")]
     #[slot(number = 1, field = field::CONSEQUENCE, word = 3)]
     pub consequence: ::semmetree_core::SlotValue<SuiteNode>,
@@ -15510,7 +17237,7 @@ pub struct MatchStatementNode {
     height: u16,
     #[wire(key = "_subject")]
     #[slot(number = 0, field = field::SUBJECT, word = 2)]
-    pub subject: ::semmetree_core::SlotValue<ReturnStatementExpressionsNodeSlot>,
+    pub subject: ::semmetree_core::SlotValue<MatchStatementSubjectNodeSlot>,
     #[wire(key = "_body")]
     #[slot(number = 1, field = field::BODY, word = 3)]
     pub body: ::semmetree_core::SlotValue<MatchBlockNode>,
@@ -15853,7 +17580,7 @@ pub struct WhileStatementNode {
     height: u16,
     #[wire(key = "_condition")]
     #[slot(number = 0, field = field::CONDITION, word = 2)]
-    pub condition: ::semmetree_core::SlotValue<ExpressionNode>,
+    pub condition: ::semmetree_core::SlotValue<IfStatementConditionNodeSlot>,
     #[wire(key = "_body")]
     #[slot(number = 1, field = field::BODY, word = 3)]
     pub body: ::semmetree_core::SlotValue<SuiteNode>,
@@ -17590,7 +19317,7 @@ fn prepare_block<N: BlockPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overla
 }
 
 #[derive(Debug, Clone, PartialEq,::semmetree_core::Node)]
-#[node(kind = kind::EXPRESSION_LIST, item = elements, words = 3, order = [elements], edges =([slot(elements)], [slot(elements)]), fields = ExpressionListFields, prepare = ExpressionListPrepare, view = ExpressionListNodeRecord, prepare_fn = prepare_expression_list)]
+#[node(kind = kind::EXPRESSION_LIST, stamp = kind::decided_kind, item = elements, words = 3, order = [elements], edges =([slot(elements)], [slot(elements)]), fields = ExpressionListFields, prepare = ExpressionListPrepare, view = ExpressionListNodeRecord, prepare_fn = prepare_expression_list)]
 pub struct ExpressionListNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -21733,7 +23460,7 @@ pub struct IfClauseNode {
     height: u16,
     #[wire(key = "_condition")]
     #[slot(number = 0, field = field::CONDITION, word = 2)]
-    pub condition: ::semmetree_core::SlotValue<ExpressionNode>,
+    pub condition: ::semmetree_core::SlotValue<IfStatementConditionNodeSlot>,
 }
 
 impl ::semmetree_core::view::KindOf for IfClauseNode {
@@ -24061,7 +25788,7 @@ pub struct TupleElementsNode {
     height: u16,
     #[wire(key = "_item")]
     #[slot(number = 0, field = field::ITEM, separator = kind::COMMA, word = 2, run, seated)]
-    pub item: ::semmetree_core::NonEmptyVec<::semmetree_core::SlotValue<CollectionElementsItemNodeSlot>>,
+    pub item: ::semmetree_core::NonEmptyVec<::semmetree_core::SlotValue<TupleElementsItemNodeSlot>>,
     #[wire(key = "_delimiter")]
     #[flank(trailing = 0)]
     pub delimiter: Option<::semmetree_core::types::Delimiter>,
@@ -27094,19 +28821,19 @@ fn prepare_parenthesized_import_list<N: ParenthesizedImportListPrepare + ?Sized>
 }
 
 #[derive(Debug, Clone, PartialEq,::semmetree_core::Node)]
-#[node(kind = kind::ASSIGNMENT_UNTYPED, layout = [kind::EQ], words = 4, order = [name, value], edges =([slot(name)], [slot(value)]), fields = AssignmentUntypedFields, prepare = AssignmentUntypedPrepare, view = AssignmentUntypedNodeRecord, prepare_fn = prepare_assignment_untyped)]
+#[node(kind = kind::ASSIGNMENT_UNTYPED, layout = [kind::EQ], words = 4, order = [left, right], edges =([slot(left)], [slot(right)]), fields = AssignmentUntypedFields, prepare = AssignmentUntypedPrepare, view = AssignmentUntypedNodeRecord, prepare_fn = prepare_assignment_untyped)]
 pub struct AssignmentUntypedNode {
     #[wire(key = "$_layout")]
     #[layout]
     pub layout: Option<Box<NodeLayout>>,
     #[height]
     height: u16,
-    #[wire(key = "_name")]
-    #[slot(number = 0, field = field::NAME, word = 2)]
-    pub name: ::semmetree_core::SlotValue<ForStatementTargetNodeSlot>,
-    #[wire(key = "_value")]
-    #[slot(number = 1, field = field::VALUE, word = 3)]
-    pub value: ::semmetree_core::SlotValue<Box<AssignmentUntypedValueNodeSlot>>,
+    #[wire(key = "_left")]
+    #[slot(number = 0, field = field::LEFT, word = 2)]
+    pub left: ::semmetree_core::SlotValue<ForStatementTargetNodeSlot>,
+    #[wire(key = "_right")]
+    #[slot(number = 1, field = field::RIGHT, word = 3)]
+    pub right: ::semmetree_core::SlotValue<Box<AssignmentUntypedRightNodeSlot>>,
 }
 
 impl ::semmetree_core::view::KindOf for AssignmentUntypedNode {
@@ -27169,8 +28896,8 @@ fn prepare_assignment_untyped<N: AssignmentUntypedPrepare + ?Sized>(node: &mut N
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
     ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(304), (None, None), ctx);
-    ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.name, overlay, ctx)?;
-    ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.value, overlay, ctx)?;
+    ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.left, overlay, ctx)?;
+    ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.right, overlay, ctx)?;
     Ok(())
 }
 
@@ -27350,7 +29077,7 @@ pub struct ExpressionStatementTupleNode {
     height: u16,
     #[wire(key = "_elements")]
     #[slot(number = 0, field = field::ELEMENTS, separator = kind::COMMA, word = 2, run, seated)]
-    pub elements: ::semmetree_core::NonEmptyVec<::semmetree_core::SlotValue<ExpressionListElementsNodeSlot>>,
+    pub elements: ::semmetree_core::NonEmptyVec<::semmetree_core::SlotValue<ExpressionStatementTupleElementsNodeSlot>>,
     #[wire(key = "_delimiter")]
     #[flank(trailing = 0)]
     pub delimiter: Option<::semmetree_core::types::Delimiter>,
@@ -28081,13 +29808,13 @@ pub struct CaseListPatternNode {
 
 impl ::semmetree_core::view::KindOf for CaseListPatternNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(323)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(324)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for CaseListPatternNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(323)
+        ::semmetree_core::types::KindId(324)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -28099,20 +29826,20 @@ impl ::semmetree_core::options::Edged for CaseListPatternNode {
 
 impl ::semmetree_core::render::Render for CaseListPatternNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(323)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_case_list_pattern(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(324)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_case_list_pattern(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for CaseListPatternNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(323)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(324)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for CaseListPatternNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(CaseListPatternFields::layout(self), Some(::semmetree_core::types::KindId(323)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_case_list_pattern(self, w))
+        ::semmetree_core::arena::RecordLayout::render(CaseListPatternFields::layout(self), Some(::semmetree_core::types::KindId(324)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_case_list_pattern(self, w))
     }
 }
 }
@@ -28138,7 +29865,7 @@ impl ::semmetree_core::prepare::Prepare for CaseListPatternNode {
 fn prepare_case_list_pattern<N: CaseListPatternPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(323), (None, None), ctx);
+    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(324), (None, None), ctx);
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.elements, overlay, ctx)?;
     Ok(())
 }
@@ -28158,13 +29885,13 @@ pub struct CaseTuplePatternNode {
 
 impl ::semmetree_core::view::KindOf for CaseTuplePatternNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(324)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(325)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for CaseTuplePatternNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(324)
+        ::semmetree_core::types::KindId(325)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -28176,20 +29903,20 @@ impl ::semmetree_core::options::Edged for CaseTuplePatternNode {
 
 impl ::semmetree_core::render::Render for CaseTuplePatternNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(324)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_case_tuple_pattern(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(325)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_case_tuple_pattern(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for CaseTuplePatternNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(324)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(325)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for CaseTuplePatternNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(CaseTuplePatternFields::layout(self), Some(::semmetree_core::types::KindId(324)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_case_tuple_pattern(self, w))
+        ::semmetree_core::arena::RecordLayout::render(CaseTuplePatternFields::layout(self), Some(::semmetree_core::types::KindId(325)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_case_tuple_pattern(self, w))
     }
 }
 }
@@ -28215,7 +29942,7 @@ impl ::semmetree_core::prepare::Prepare for CaseTuplePatternNode {
 fn prepare_case_tuple_pattern<N: CaseTuplePatternPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(324), (None, None), ctx);
+    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(325), (None, None), ctx);
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.elements, overlay, ctx)?;
     Ok(())
 }
@@ -28235,13 +29962,13 @@ pub struct CaseParenthesizedPatternNode {
 
 impl ::semmetree_core::view::KindOf for CaseParenthesizedPatternNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(325)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(326)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for CaseParenthesizedPatternNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(325)
+        ::semmetree_core::types::KindId(326)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -28253,20 +29980,20 @@ impl ::semmetree_core::options::Edged for CaseParenthesizedPatternNode {
 
 impl ::semmetree_core::render::Render for CaseParenthesizedPatternNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(325)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_case_parenthesized_pattern(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(326)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_case_parenthesized_pattern(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for CaseParenthesizedPatternNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(325)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(326)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for CaseParenthesizedPatternNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(CaseParenthesizedPatternFields::layout(self), Some(::semmetree_core::types::KindId(325)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_case_parenthesized_pattern(self, w))
+        ::semmetree_core::arena::RecordLayout::render(CaseParenthesizedPatternFields::layout(self), Some(::semmetree_core::types::KindId(326)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_case_parenthesized_pattern(self, w))
     }
 }
 }
@@ -28292,7 +30019,7 @@ impl ::semmetree_core::prepare::Prepare for CaseParenthesizedPatternNode {
 fn prepare_case_parenthesized_pattern<N: CaseParenthesizedPatternPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(325), (None, None), ctx);
+    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(326), (None, None), ctx);
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.pattern, overlay, ctx)?;
     Ok(())
 }
@@ -28312,13 +30039,13 @@ pub struct DecoratorPlainNode {
 
 impl ::semmetree_core::view::KindOf for DecoratorPlainNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(328)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(329)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for DecoratorPlainNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(328)
+        ::semmetree_core::types::KindId(329)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -28330,20 +30057,20 @@ impl ::semmetree_core::options::Edged for DecoratorPlainNode {
 
 impl ::semmetree_core::render::Render for DecoratorPlainNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(328)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_decorator_plain(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(329)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_decorator_plain(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for DecoratorPlainNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(328)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(329)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for DecoratorPlainNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(DecoratorPlainFields::layout(self), Some(::semmetree_core::types::KindId(328)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_decorator_plain(self, w))
+        ::semmetree_core::arena::RecordLayout::render(DecoratorPlainFields::layout(self), Some(::semmetree_core::types::KindId(329)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_decorator_plain(self, w))
     }
 }
 }
@@ -28369,7 +30096,7 @@ impl ::semmetree_core::prepare::Prepare for DecoratorPlainNode {
 fn prepare_decorator_plain<N: DecoratorPlainPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(328), (None, None), ctx);
+    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(329), (None, None), ctx);
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.path, overlay, ctx)?;
     Ok(())
 }
@@ -28392,13 +30119,13 @@ pub struct DecoratorCallNode {
 
 impl ::semmetree_core::view::KindOf for DecoratorCallNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(329)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(330)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for DecoratorCallNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(329)
+        ::semmetree_core::types::KindId(330)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -28410,20 +30137,20 @@ impl ::semmetree_core::options::Edged for DecoratorCallNode {
 
 impl ::semmetree_core::render::Render for DecoratorCallNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(329)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_decorator_call(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(330)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_decorator_call(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for DecoratorCallNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(329)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(330)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for DecoratorCallNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(DecoratorCallFields::layout(self), Some(::semmetree_core::types::KindId(329)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_decorator_call(self, w))
+        ::semmetree_core::arena::RecordLayout::render(DecoratorCallFields::layout(self), Some(::semmetree_core::types::KindId(330)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_decorator_call(self, w))
     }
 }
 }
@@ -28449,7 +30176,7 @@ impl ::semmetree_core::prepare::Prepare for DecoratorCallNode {
 fn prepare_decorator_call<N: DecoratorCallPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(329), (None, None), ctx);
+    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(330), (None, None), ctx);
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.path, overlay, ctx)?;
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.arguments, overlay, ctx)?;
     Ok(())
@@ -28465,18 +30192,18 @@ pub struct DecoratorExpressionNode {
     height: u16,
     #[wire(key = "_expression")]
     #[slot(number = 0, field = field::EXPRESSION, word = 2)]
-    pub expression: ::semmetree_core::SlotValue<ExpressionNode>,
+    pub expression: ::semmetree_core::SlotValue<IfStatementConditionNodeSlot>,
 }
 
 impl ::semmetree_core::view::KindOf for DecoratorExpressionNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(330)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(331)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for DecoratorExpressionNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(330)
+        ::semmetree_core::types::KindId(331)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -28488,20 +30215,20 @@ impl ::semmetree_core::options::Edged for DecoratorExpressionNode {
 
 impl ::semmetree_core::render::Render for DecoratorExpressionNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(330)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_decorator_expression(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(331)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_decorator_expression(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for DecoratorExpressionNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(330)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(331)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for DecoratorExpressionNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(DecoratorExpressionFields::layout(self), Some(::semmetree_core::types::KindId(330)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_decorator_expression(self, w))
+        ::semmetree_core::arena::RecordLayout::render(DecoratorExpressionFields::layout(self), Some(::semmetree_core::types::KindId(331)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_decorator_expression(self, w))
     }
 }
 }
@@ -28527,7 +30254,7 @@ impl ::semmetree_core::prepare::Prepare for DecoratorExpressionNode {
 fn prepare_decorator_expression<N: DecoratorExpressionPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(330), (None, None), ctx);
+    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(331), (None, None), ctx);
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.expression, overlay, ctx)?;
     Ok(())
 }
@@ -28556,13 +30283,13 @@ pub struct NamesNode {
 
 impl ::semmetree_core::view::KindOf for NamesNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(331)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(332)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for NamesNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(331)
+        ::semmetree_core::types::KindId(332)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -28574,20 +30301,20 @@ impl ::semmetree_core::options::Edged for NamesNode {
 
 impl ::semmetree_core::render::Render for NamesNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(331)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_names(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(332)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_names(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for NamesNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(331)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(332)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for NamesNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(NamesFields::layout(self), Some(::semmetree_core::types::KindId(331)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_names(self, w))
+        ::semmetree_core::arena::RecordLayout::render(NamesFields::layout(self), Some(::semmetree_core::types::KindId(332)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_names(self, w))
     }
 }
 }
@@ -28645,13 +30372,13 @@ pub struct TypeParamTypeVarNode {
 
 impl ::semmetree_core::view::KindOf for TypeParamTypeVarNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(333)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(334)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for TypeParamTypeVarNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(333)
+        ::semmetree_core::types::KindId(334)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -28663,20 +30390,20 @@ impl ::semmetree_core::options::Edged for TypeParamTypeVarNode {
 
 impl ::semmetree_core::render::Render for TypeParamTypeVarNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(333)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_type_param_type_var(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(334)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_type_param_type_var(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for TypeParamTypeVarNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(333)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(334)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for TypeParamTypeVarNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(TypeParamTypeVarFields::layout(self), Some(::semmetree_core::types::KindId(333)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_type_param_type_var(self, w))
+        ::semmetree_core::arena::RecordLayout::render(TypeParamTypeVarFields::layout(self), Some(::semmetree_core::types::KindId(334)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_type_param_type_var(self, w))
     }
 }
 }
@@ -28702,7 +30429,7 @@ impl ::semmetree_core::prepare::Prepare for TypeParamTypeVarNode {
 fn prepare_type_param_type_var<N: TypeParamTypeVarPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(333), (None, None), ctx);
+    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(334), (None, None), ctx);
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.name, overlay, ctx)?;
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.bounds, overlay, ctx)?;
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.default, overlay, ctx)?;
@@ -28727,13 +30454,13 @@ pub struct TypeParamTypeVarTupleNode {
 
 impl ::semmetree_core::view::KindOf for TypeParamTypeVarTupleNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(334)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(335)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for TypeParamTypeVarTupleNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(334)
+        ::semmetree_core::types::KindId(335)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -28745,20 +30472,20 @@ impl ::semmetree_core::options::Edged for TypeParamTypeVarTupleNode {
 
 impl ::semmetree_core::render::Render for TypeParamTypeVarTupleNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(334)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_type_param_type_var_tuple(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(335)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_type_param_type_var_tuple(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for TypeParamTypeVarTupleNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(334)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(335)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for TypeParamTypeVarTupleNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(TypeParamTypeVarTupleFields::layout(self), Some(::semmetree_core::types::KindId(334)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_type_param_type_var_tuple(self, w))
+        ::semmetree_core::arena::RecordLayout::render(TypeParamTypeVarTupleFields::layout(self), Some(::semmetree_core::types::KindId(335)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_type_param_type_var_tuple(self, w))
     }
 }
 }
@@ -28784,7 +30511,7 @@ impl ::semmetree_core::prepare::Prepare for TypeParamTypeVarTupleNode {
 fn prepare_type_param_type_var_tuple<N: TypeParamTypeVarTuplePrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(334), (None, None), ctx);
+    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(335), (None, None), ctx);
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.name, overlay, ctx)?;
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.default, overlay, ctx)?;
     Ok(())
@@ -28808,13 +30535,13 @@ pub struct TypeParamParamSpecNode {
 
 impl ::semmetree_core::view::KindOf for TypeParamParamSpecNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(335)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(336)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for TypeParamParamSpecNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(335)
+        ::semmetree_core::types::KindId(336)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -28826,20 +30553,20 @@ impl ::semmetree_core::options::Edged for TypeParamParamSpecNode {
 
 impl ::semmetree_core::render::Render for TypeParamParamSpecNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(335)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_type_param_param_spec(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(336)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_type_param_param_spec(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for TypeParamParamSpecNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(335)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(336)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for TypeParamParamSpecNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(TypeParamParamSpecFields::layout(self), Some(::semmetree_core::types::KindId(335)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_type_param_param_spec(self, w))
+        ::semmetree_core::arena::RecordLayout::render(TypeParamParamSpecFields::layout(self), Some(::semmetree_core::types::KindId(336)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_type_param_param_spec(self, w))
     }
 }
 }
@@ -28865,7 +30592,7 @@ impl ::semmetree_core::prepare::Prepare for TypeParamParamSpecNode {
 fn prepare_type_param_param_spec<N: TypeParamParamSpecPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(335), (None, None), ctx);
+    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(336), (None, None), ctx);
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.name, overlay, ctx)?;
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.default, overlay, ctx)?;
     Ok(())
@@ -28886,13 +30613,13 @@ pub struct ParenthesizedPatternNode {
 
 impl ::semmetree_core::view::KindOf for ParenthesizedPatternNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(336)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(337)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for ParenthesizedPatternNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(336)
+        ::semmetree_core::types::KindId(337)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -28904,20 +30631,20 @@ impl ::semmetree_core::options::Edged for ParenthesizedPatternNode {
 
 impl ::semmetree_core::render::Render for ParenthesizedPatternNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(336)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_parenthesized_pattern(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(337)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_parenthesized_pattern(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for ParenthesizedPatternNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(336)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(337)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for ParenthesizedPatternNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(ParenthesizedPatternFields::layout(self), Some(::semmetree_core::types::KindId(336)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_parenthesized_pattern(self, w))
+        ::semmetree_core::arena::RecordLayout::render(ParenthesizedPatternFields::layout(self), Some(::semmetree_core::types::KindId(337)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_parenthesized_pattern(self, w))
     }
 }
 }
@@ -28943,7 +30670,7 @@ impl ::semmetree_core::prepare::Prepare for ParenthesizedPatternNode {
 fn prepare_parenthesized_pattern<N: ParenthesizedPatternPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(336), (None, None), ctx);
+    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(337), (None, None), ctx);
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.pattern, overlay, ctx)?;
     Ok(())
 }
@@ -29615,13 +31342,13 @@ pub struct ConstructorDeclarationNode {
 
 impl ::semmetree_core::view::KindOf for ConstructorDeclarationNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(337)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(338)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for ConstructorDeclarationNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(337)
+        ::semmetree_core::types::KindId(338)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -29633,20 +31360,20 @@ impl ::semmetree_core::options::Edged for ConstructorDeclarationNode {
 
 impl ::semmetree_core::render::Render for ConstructorDeclarationNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(337)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_constructor_declaration(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(338)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_constructor_declaration(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for ConstructorDeclarationNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(337)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(338)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for ConstructorDeclarationNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(ConstructorDeclarationFields::layout(self), Some(::semmetree_core::types::KindId(337)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_constructor_declaration(self, w))
+        ::semmetree_core::arena::RecordLayout::render(ConstructorDeclarationFields::layout(self), Some(::semmetree_core::types::KindId(338)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_constructor_declaration(self, w))
     }
 }
 }
@@ -29672,7 +31399,7 @@ impl ::semmetree_core::prepare::Prepare for ConstructorDeclarationNode {
 fn prepare_constructor_declaration<N: ConstructorDeclarationPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(337), (None, None), ctx);
+    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(338), (None, None), ctx);
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.type_parameters, overlay, ctx)?;
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.parameters, overlay, ctx)?;
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.return_type, overlay, ctx)?;
@@ -29698,13 +31425,13 @@ pub struct BlockClassDeclarationNode {
 
 impl ::semmetree_core::view::KindOf for BlockClassDeclarationNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(339)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(340)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for BlockClassDeclarationNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(339)
+        ::semmetree_core::types::KindId(340)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -29716,20 +31443,20 @@ impl ::semmetree_core::options::Edged for BlockClassDeclarationNode {
 
 impl ::semmetree_core::render::Render for BlockClassDeclarationNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(339)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_block_class_declaration(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(340)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_block_class_declaration(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for BlockClassDeclarationNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(339)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(340)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for BlockClassDeclarationNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(BlockClassDeclarationFields::layout(self), Some(::semmetree_core::types::KindId(339)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_block_class_declaration(self, w))
+        ::semmetree_core::arena::RecordLayout::render(BlockClassDeclarationFields::layout(self), Some(::semmetree_core::types::KindId(340)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_block_class_declaration(self, w))
     }
 }
 }
@@ -29755,7 +31482,7 @@ impl ::semmetree_core::prepare::Prepare for BlockClassDeclarationNode {
 fn prepare_block_class_declaration<N: BlockClassDeclarationPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(339), (None, None), ctx);
+    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(340), (None, None), ctx);
     {
         let slot = ::semmetree_core::prepare::LayoutTarget::slot(&parts.layout, overlay, "_statements");
         ::semmetree_core::prepare::SlotTarget::fill_gaps(&mut parts.statements, overlay, slot.as_deref());
@@ -29780,13 +31507,13 @@ pub struct SuiteBlockClassDeclarationNode {
 
 impl ::semmetree_core::view::KindOf for SuiteBlockClassDeclarationNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(340)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(341)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for SuiteBlockClassDeclarationNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(340)
+        ::semmetree_core::types::KindId(341)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -29798,20 +31525,20 @@ impl ::semmetree_core::options::Edged for SuiteBlockClassDeclarationNode {
 
 impl ::semmetree_core::render::Render for SuiteBlockClassDeclarationNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(340)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_suite_block_class_declaration(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(341)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_suite_block_class_declaration(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for SuiteBlockClassDeclarationNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(340)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(341)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for SuiteBlockClassDeclarationNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(SuiteBlockClassDeclarationFields::layout(self), Some(::semmetree_core::types::KindId(340)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_suite_block_class_declaration(self, w))
+        ::semmetree_core::arena::RecordLayout::render(SuiteBlockClassDeclarationFields::layout(self), Some(::semmetree_core::types::KindId(341)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_suite_block_class_declaration(self, w))
     }
 }
 }
@@ -29837,7 +31564,7 @@ impl ::semmetree_core::prepare::Prepare for SuiteBlockClassDeclarationNode {
 fn prepare_suite_block_class_declaration<N: SuiteBlockClassDeclarationPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(340), (None, None), ctx);
+    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(341), (None, None), ctx);
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.block_class_declaration, overlay, ctx)?;
     Ok(())
 }
@@ -29863,13 +31590,13 @@ pub struct DecoratedDefinitionClassDeclarationNode {
 
 impl ::semmetree_core::view::KindOf for DecoratedDefinitionClassDeclarationNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(341)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(342)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for DecoratedDefinitionClassDeclarationNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(341)
+        ::semmetree_core::types::KindId(342)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -29881,20 +31608,20 @@ impl ::semmetree_core::options::Edged for DecoratedDefinitionClassDeclarationNod
 
 impl ::semmetree_core::render::Render for DecoratedDefinitionClassDeclarationNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(341)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_decorated_definition_class_declaration(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(342)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_decorated_definition_class_declaration(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for DecoratedDefinitionClassDeclarationNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(341)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(342)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for DecoratedDefinitionClassDeclarationNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(DecoratedDefinitionClassDeclarationFields::layout(self), Some(::semmetree_core::types::KindId(341)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_decorated_definition_class_declaration(self, w))
+        ::semmetree_core::arena::RecordLayout::render(DecoratedDefinitionClassDeclarationFields::layout(self), Some(::semmetree_core::types::KindId(342)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_decorated_definition_class_declaration(self, w))
     }
 }
 }
@@ -29920,7 +31647,7 @@ impl ::semmetree_core::prepare::Prepare for DecoratedDefinitionClassDeclarationN
 fn prepare_decorated_definition_class_declaration<N: DecoratedDefinitionClassDeclarationPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::semmetree_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(341), (None, None), ctx);
+    ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(342), (None, None), ctx);
     {
         let slot = ::semmetree_core::prepare::LayoutTarget::slot(&parts.layout, overlay, "_decorators");
         ::semmetree_core::prepare::SlotTarget::fill_gaps(&mut parts.decorators, overlay, slot.as_deref());
@@ -30192,13 +31919,13 @@ pub struct AsPatternTargetNode {
 
 impl ::semmetree_core::view::KindOf for AsPatternTargetNode {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(380)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(382)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::options::Edged for AsPatternTargetNode {
     fn kind_id(&self) -> ::semmetree_core::types::KindId {
-        ::semmetree_core::types::KindId(380)
+        ::semmetree_core::types::KindId(382)
     }
     fn edges(&self) -> &::semmetree_core::options::Edges {
         self.layout.edges()
@@ -30210,20 +31937,20 @@ impl ::semmetree_core::options::Edged for AsPatternTargetNode {
 
 impl ::semmetree_core::render::Render for AsPatternTargetNode {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(380)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_as_pattern_target(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::semmetree_core::types::KindId(382)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_as_pattern_target(self, w))
     }
 }
 
 ::semmetree_core::records_codec! {
 impl ::semmetree_core::view::KindOf for AsPatternTargetNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::semmetree_core::types::KindId]) -> bool {
-        [::semmetree_core::types::KindId(380)].iter().any(|k| kinds.contains(k))
+        [::semmetree_core::types::KindId(382)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::semmetree_core::render::Render for AsPatternTargetNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-        ::semmetree_core::arena::RecordLayout::render(AsPatternTargetFields::layout(self), Some(::semmetree_core::types::KindId(380)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_as_pattern_target(self, w))
+        ::semmetree_core::arena::RecordLayout::render(AsPatternTargetFields::layout(self), Some(::semmetree_core::types::KindId(382)), ::semmetree_core::layout::TriviaRole::Owner, w, |w| render_as_pattern_target(self, w))
     }
 }
 }
@@ -33941,7 +35668,7 @@ impl ::semmetree_core::prepare::SeatTarget for ComparisonOperatorComparatorNode 
 
 impl ::semmetree_core::prepare::SeatTarget for CaseListPatternNode {
     fn seat_target(&mut self, table: &[Option<::semmetree_core::types::SiteId>], _ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Option<(&mut ::semmetree_core::options::Edges, ::semmetree_core::types::SiteId)> {
-        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(323)) {
+        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(324)) {
             return Some((self.layout.edges_mut(), site));
         }
         None
@@ -33950,7 +35677,7 @@ impl ::semmetree_core::prepare::SeatTarget for CaseListPatternNode {
 
 impl ::semmetree_core::prepare::SeatTarget for CaseTuplePatternNode {
     fn seat_target(&mut self, table: &[Option<::semmetree_core::types::SiteId>], _ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Option<(&mut ::semmetree_core::options::Edges, ::semmetree_core::types::SiteId)> {
-        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(324)) {
+        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(325)) {
             return Some((self.layout.edges_mut(), site));
         }
         None
@@ -33959,7 +35686,7 @@ impl ::semmetree_core::prepare::SeatTarget for CaseTuplePatternNode {
 
 impl ::semmetree_core::prepare::SeatTarget for CaseParenthesizedPatternNode {
     fn seat_target(&mut self, table: &[Option<::semmetree_core::types::SiteId>], _ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Option<(&mut ::semmetree_core::options::Edges, ::semmetree_core::types::SiteId)> {
-        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(325)) {
+        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(326)) {
             return Some((self.layout.edges_mut(), site));
         }
         None
@@ -33968,7 +35695,7 @@ impl ::semmetree_core::prepare::SeatTarget for CaseParenthesizedPatternNode {
 
 impl ::semmetree_core::prepare::SeatTarget for DecoratorPlainNode {
     fn seat_target(&mut self, table: &[Option<::semmetree_core::types::SiteId>], _ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Option<(&mut ::semmetree_core::options::Edges, ::semmetree_core::types::SiteId)> {
-        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(328)) {
+        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(329)) {
             return Some((self.layout.edges_mut(), site));
         }
         None
@@ -33977,7 +35704,7 @@ impl ::semmetree_core::prepare::SeatTarget for DecoratorPlainNode {
 
 impl ::semmetree_core::prepare::SeatTarget for DecoratorCallNode {
     fn seat_target(&mut self, table: &[Option<::semmetree_core::types::SiteId>], _ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Option<(&mut ::semmetree_core::options::Edges, ::semmetree_core::types::SiteId)> {
-        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(329)) {
+        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(330)) {
             return Some((self.layout.edges_mut(), site));
         }
         None
@@ -33986,7 +35713,7 @@ impl ::semmetree_core::prepare::SeatTarget for DecoratorCallNode {
 
 impl ::semmetree_core::prepare::SeatTarget for DecoratorExpressionNode {
     fn seat_target(&mut self, table: &[Option<::semmetree_core::types::SiteId>], _ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Option<(&mut ::semmetree_core::options::Edges, ::semmetree_core::types::SiteId)> {
-        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(330)) {
+        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(331)) {
             return Some((self.layout.edges_mut(), site));
         }
         None
@@ -33995,7 +35722,7 @@ impl ::semmetree_core::prepare::SeatTarget for DecoratorExpressionNode {
 
 impl ::semmetree_core::prepare::SeatTarget for TypeParamTypeVarNode {
     fn seat_target(&mut self, table: &[Option<::semmetree_core::types::SiteId>], _ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Option<(&mut ::semmetree_core::options::Edges, ::semmetree_core::types::SiteId)> {
-        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(333)) {
+        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(334)) {
             return Some((self.layout.edges_mut(), site));
         }
         None
@@ -34004,7 +35731,7 @@ impl ::semmetree_core::prepare::SeatTarget for TypeParamTypeVarNode {
 
 impl ::semmetree_core::prepare::SeatTarget for TypeParamTypeVarTupleNode {
     fn seat_target(&mut self, table: &[Option<::semmetree_core::types::SiteId>], _ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Option<(&mut ::semmetree_core::options::Edges, ::semmetree_core::types::SiteId)> {
-        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(334)) {
+        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(335)) {
             return Some((self.layout.edges_mut(), site));
         }
         None
@@ -34013,7 +35740,7 @@ impl ::semmetree_core::prepare::SeatTarget for TypeParamTypeVarTupleNode {
 
 impl ::semmetree_core::prepare::SeatTarget for TypeParamParamSpecNode {
     fn seat_target(&mut self, table: &[Option<::semmetree_core::types::SiteId>], _ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Option<(&mut ::semmetree_core::options::Edges, ::semmetree_core::types::SiteId)> {
-        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(335)) {
+        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(336)) {
             return Some((self.layout.edges_mut(), site));
         }
         None
@@ -34022,7 +35749,7 @@ impl ::semmetree_core::prepare::SeatTarget for TypeParamParamSpecNode {
 
 impl ::semmetree_core::prepare::SeatTarget for ParenthesizedPatternNode {
     fn seat_target(&mut self, table: &[Option<::semmetree_core::types::SiteId>], _ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Option<(&mut ::semmetree_core::options::Edges, ::semmetree_core::types::SiteId)> {
-        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(336)) {
+        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(337)) {
             return Some((self.layout.edges_mut(), site));
         }
         None
@@ -34031,7 +35758,7 @@ impl ::semmetree_core::prepare::SeatTarget for ParenthesizedPatternNode {
 
 impl ::semmetree_core::prepare::SeatTarget for ConstructorDeclarationNode {
     fn seat_target(&mut self, table: &[Option<::semmetree_core::types::SiteId>], _ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Option<(&mut ::semmetree_core::options::Edges, ::semmetree_core::types::SiteId)> {
-        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(337)) {
+        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(338)) {
             return Some((self.layout.edges_mut(), site));
         }
         None
@@ -34040,7 +35767,7 @@ impl ::semmetree_core::prepare::SeatTarget for ConstructorDeclarationNode {
 
 impl ::semmetree_core::prepare::SeatTarget for DecoratedDefinitionClassDeclarationNode {
     fn seat_target(&mut self, table: &[Option<::semmetree_core::types::SiteId>], _ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Option<(&mut ::semmetree_core::options::Edges, ::semmetree_core::types::SiteId)> {
-        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(341)) {
+        if let Some(site) = ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(342)) {
             return Some((self.layout.edges_mut(), site));
         }
         None
@@ -34175,7 +35902,6 @@ impl ::semmetree_core::prepare::SeatTarget for ExpressionNode {
             Self::Lambda(t) => t.seat_target(table, ctx),
             Self::PrimaryExpression(t) => t.seat_target(table, ctx),
             Self::ConditionalExpression(t) => t.seat_target(table, ctx),
-            Self::NamedExpression(t) => t.seat_target(table, ctx),
             Self::Verbatim { .. } => None,
         }
     }
@@ -34359,7 +36085,6 @@ impl ::semmetree_core::prepare::SeatTarget for ExpressionStatementContentNodeSlo
             Self::GeneratorExpression(t) => t.seat_target(table, ctx),
             Self::Ellipsis(edges) => ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(64)).map(|site| (edges, site)),
             Self::ConditionalExpression(t) => t.seat_target(table, ctx),
-            Self::NamedExpression(t) => t.seat_target(table, ctx),
             Self::AssignmentUntyped(t) => t.seat_target(table, ctx),
             Self::AssignmentUninitialized(t) => t.seat_target(table, ctx),
             Self::AssignmentTyped(t) => t.seat_target(table, ctx),
@@ -34388,6 +36113,108 @@ impl ::semmetree_core::prepare::SeatTarget for ExpressionStatementContentNodeSlo
 }
 
 impl ::semmetree_core::prepare::SeatTarget for ReturnStatementExpressionsNodeSlot {
+    fn seat_target(&mut self, table: &[Option<::semmetree_core::types::SiteId>], ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Option<(&mut ::semmetree_core::options::Edges, ::semmetree_core::types::SiteId)> {
+        match self {
+            Self::ComparisonOperator(t) => t.seat_target(table, ctx),
+            Self::NotOperator(t) => t.seat_target(table, ctx),
+            Self::BooleanOperator(t) => t.seat_target(table, ctx),
+            Self::Lambda(t) => t.seat_target(table, ctx),
+            Self::Await(t) => t.seat_target(table, ctx),
+            Self::BinaryOperator(t) => t.seat_target(table, ctx),
+            Self::String(t) => t.seat_target(table, ctx),
+            Self::ConcatenatedString(t) => t.seat_target(table, ctx),
+            Self::True(edges) => ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(70)).map(|site| (edges, site)),
+            Self::False(edges) => ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(71)).map(|site| (edges, site)),
+            Self::None(edges) => ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(72)).map(|site| (edges, site)),
+            Self::UnaryOperator(t) => t.seat_target(table, ctx),
+            Self::Attribute(t) => t.seat_target(table, ctx),
+            Self::Subscript(t) => t.seat_target(table, ctx),
+            Self::Call(t) => t.seat_target(table, ctx),
+            Self::List(t) => t.seat_target(table, ctx),
+            Self::ListComprehension(t) => t.seat_target(table, ctx),
+            Self::Dictionary(t) => t.seat_target(table, ctx),
+            Self::DictionaryComprehension(t) => t.seat_target(table, ctx),
+            Self::Set(t) => t.seat_target(table, ctx),
+            Self::SetComprehension(t) => t.seat_target(table, ctx),
+            Self::Tuple(t) => t.seat_target(table, ctx),
+            Self::ParenthesizedExpression(t) => t.seat_target(table, ctx),
+            Self::GeneratorExpression(t) => t.seat_target(table, ctx),
+            Self::Ellipsis(edges) => ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(64)).map(|site| (edges, site)),
+            Self::ConditionalExpression(t) => t.seat_target(table, ctx),
+                Self::Identifier { .. } |
+                Self::IntegerHexLong { .. } |
+                Self::IntegerHexPlain { .. } |
+                Self::IntegerOctalLong { .. } |
+                Self::IntegerOctalPlain { .. } |
+                Self::IntegerBinaryLong { .. } |
+                Self::IntegerBinaryPlain { .. } |
+                Self::IntegerLegacyOctalLong { .. } |
+                Self::IntegerLegacyOctalPlain { .. } |
+                Self::IntegerDecimalLong { .. } |
+                Self::IntegerDecimalImaginary { .. } |
+                Self::IntegerDecimalPlain { .. } |
+                Self::FloatPoint { .. } |
+                Self::FloatLeadingPoint { .. } |
+                Self::FloatScientific { .. } |
+                Self::ExpressionList { .. } |
+                Self::Verbatim { .. }
+            => None,
+        }
+    }
+}
+
+impl ::semmetree_core::prepare::SeatTarget for IfStatementConditionNodeSlot {
+    fn seat_target(&mut self, table: &[Option<::semmetree_core::types::SiteId>], ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Option<(&mut ::semmetree_core::options::Edges, ::semmetree_core::types::SiteId)> {
+        match self {
+            Self::ComparisonOperator(t) => t.seat_target(table, ctx),
+            Self::NotOperator(t) => t.seat_target(table, ctx),
+            Self::BooleanOperator(t) => t.seat_target(table, ctx),
+            Self::Lambda(t) => t.seat_target(table, ctx),
+            Self::Await(t) => t.seat_target(table, ctx),
+            Self::BinaryOperator(t) => t.seat_target(table, ctx),
+            Self::String(t) => t.seat_target(table, ctx),
+            Self::ConcatenatedString(t) => t.seat_target(table, ctx),
+            Self::True(edges) => ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(70)).map(|site| (edges, site)),
+            Self::False(edges) => ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(71)).map(|site| (edges, site)),
+            Self::None(edges) => ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(72)).map(|site| (edges, site)),
+            Self::UnaryOperator(t) => t.seat_target(table, ctx),
+            Self::Attribute(t) => t.seat_target(table, ctx),
+            Self::Subscript(t) => t.seat_target(table, ctx),
+            Self::Call(t) => t.seat_target(table, ctx),
+            Self::List(t) => t.seat_target(table, ctx),
+            Self::ListComprehension(t) => t.seat_target(table, ctx),
+            Self::Dictionary(t) => t.seat_target(table, ctx),
+            Self::DictionaryComprehension(t) => t.seat_target(table, ctx),
+            Self::Set(t) => t.seat_target(table, ctx),
+            Self::SetComprehension(t) => t.seat_target(table, ctx),
+            Self::Tuple(t) => t.seat_target(table, ctx),
+            Self::ParenthesizedExpression(t) => t.seat_target(table, ctx),
+            Self::GeneratorExpression(t) => t.seat_target(table, ctx),
+            Self::Ellipsis(edges) => ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(64)).map(|site| (edges, site)),
+            Self::ConditionalExpression(t) => t.seat_target(table, ctx),
+            Self::NamedExpression(t) => t.seat_target(table, ctx),
+                Self::Identifier { .. } |
+                Self::IntegerHexLong { .. } |
+                Self::IntegerHexPlain { .. } |
+                Self::IntegerOctalLong { .. } |
+                Self::IntegerOctalPlain { .. } |
+                Self::IntegerBinaryLong { .. } |
+                Self::IntegerBinaryPlain { .. } |
+                Self::IntegerLegacyOctalLong { .. } |
+                Self::IntegerLegacyOctalPlain { .. } |
+                Self::IntegerDecimalLong { .. } |
+                Self::IntegerDecimalImaginary { .. } |
+                Self::IntegerDecimalPlain { .. } |
+                Self::FloatPoint { .. } |
+                Self::FloatLeadingPoint { .. } |
+                Self::FloatScientific { .. } |
+                Self::Verbatim { .. }
+            => None,
+        }
+    }
+}
+
+impl ::semmetree_core::prepare::SeatTarget for MatchStatementSubjectNodeSlot {
     fn seat_target(&mut self, table: &[Option<::semmetree_core::types::SiteId>], ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Option<(&mut ::semmetree_core::options::Edges, ::semmetree_core::types::SiteId)> {
         match self {
             Self::ComparisonOperator(t) => t.seat_target(table, ctx),
@@ -34665,7 +36492,6 @@ impl ::semmetree_core::prepare::SeatTarget for AugmentedAssignmentRightNodeSlot 
             Self::GeneratorExpression(t) => t.seat_target(table, ctx),
             Self::Ellipsis(edges) => ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(64)).map(|site| (edges, site)),
             Self::ConditionalExpression(t) => t.seat_target(table, ctx),
-            Self::NamedExpression(t) => t.seat_target(table, ctx),
             Self::Yield(t) => t.seat_target(table, ctx),
                 Self::Identifier { .. } |
                 Self::IntegerHexLong { .. } |
@@ -34683,7 +36509,6 @@ impl ::semmetree_core::prepare::SeatTarget for AugmentedAssignmentRightNodeSlot 
                 Self::FloatLeadingPoint { .. } |
                 Self::FloatScientific { .. } |
                 Self::ExpressionList { .. } |
-                Self::BareTuplePattern { .. } |
                 Self::Verbatim { .. }
             => None,
         }
@@ -34719,7 +36544,6 @@ impl ::semmetree_core::prepare::SeatTarget for YieldContentNodeSlot {
             Self::GeneratorExpression(t) => t.seat_target(table, ctx),
             Self::Ellipsis(edges) => ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(64)).map(|site| (edges, site)),
             Self::ConditionalExpression(t) => t.seat_target(table, ctx),
-            Self::NamedExpression(t) => t.seat_target(table, ctx),
                 Self::YieldFromClause { .. } |
                 Self::Identifier { .. } |
                 Self::IntegerHexLong { .. } |
@@ -34793,7 +36617,6 @@ impl ::semmetree_core::prepare::SeatTarget for TypeContentNodeSlot {
             Self::GeneratorExpression(t) => t.seat_target(table, ctx),
             Self::Ellipsis(edges) => ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(64)).map(|site| (edges, site)),
             Self::ConditionalExpression(t) => t.seat_target(table, ctx),
-            Self::NamedExpression(t) => t.seat_target(table, ctx),
             Self::SplatType(t) => t.seat_target(table, ctx),
             Self::GenericType(t) => t.seat_target(table, ctx),
             Self::ConstrainedType(t) => t.seat_target(table, ctx),
@@ -34966,10 +36789,10 @@ impl ::semmetree_core::prepare::SeatTarget for CollectionElementsItemNodeSlot {
             Self::GeneratorExpression(t) => t.seat_target(table, ctx),
             Self::Ellipsis(edges) => ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(64)).map(|site| (edges, site)),
             Self::ConditionalExpression(t) => t.seat_target(table, ctx),
-            Self::NamedExpression(t) => t.seat_target(table, ctx),
             Self::Yield(t) => t.seat_target(table, ctx),
             Self::ListSplat(t) => t.seat_target(table, ctx),
             Self::ParenthesizedListSplat(t) => t.seat_target(table, ctx),
+            Self::NamedExpression(t) => t.seat_target(table, ctx),
                 Self::Identifier { .. } |
                 Self::IntegerHexLong { .. } |
                 Self::IntegerHexPlain { .. } |
@@ -35020,11 +36843,11 @@ impl ::semmetree_core::prepare::SeatTarget for ArgumentListElementsItemNodeSlot 
             Self::GeneratorExpression(t) => t.seat_target(table, ctx),
             Self::Ellipsis(edges) => ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(64)).map(|site| (edges, site)),
             Self::ConditionalExpression(t) => t.seat_target(table, ctx),
-            Self::NamedExpression(t) => t.seat_target(table, ctx),
             Self::ListSplat(t) => t.seat_target(table, ctx),
             Self::DictionarySplat(t) => t.seat_target(table, ctx),
             Self::ParenthesizedListSplat(t) => t.seat_target(table, ctx),
             Self::KeywordArgument(t) => t.seat_target(table, ctx),
+            Self::NamedExpression(t) => t.seat_target(table, ctx),
                 Self::Identifier { .. } |
                 Self::IntegerHexLong { .. } |
                 Self::IntegerHexPlain { .. } |
@@ -35117,16 +36940,7 @@ impl ::semmetree_core::prepare::SeatTarget for SubscriptsElementsNodeSlot {
     }
 }
 
-impl ::semmetree_core::prepare::SeatTarget for ComprehensionClausesContentNodeSlot {
-    fn seat_target(&mut self, table: &[Option<::semmetree_core::types::SiteId>], ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Option<(&mut ::semmetree_core::options::Edges, ::semmetree_core::types::SiteId)> {
-        match self {
-            Self::ForInClause(t) => t.seat_target(table, ctx),
-            Self::IfClause(t) => t.seat_target(table, ctx),
-        }
-    }
-}
-
-impl ::semmetree_core::prepare::SeatTarget for AssignmentUntypedValueNodeSlot {
+impl ::semmetree_core::prepare::SeatTarget for TupleElementsItemNodeSlot {
     fn seat_target(&mut self, table: &[Option<::semmetree_core::types::SiteId>], ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Option<(&mut ::semmetree_core::options::Edges, ::semmetree_core::types::SiteId)> {
         match self {
             Self::ComparisonOperator(t) => t.seat_target(table, ctx),
@@ -35157,9 +36971,69 @@ impl ::semmetree_core::prepare::SeatTarget for AssignmentUntypedValueNodeSlot {
             Self::ConditionalExpression(t) => t.seat_target(table, ctx),
             Self::NamedExpression(t) => t.seat_target(table, ctx),
             Self::Yield(t) => t.seat_target(table, ctx),
+            Self::ListSplat(t) => t.seat_target(table, ctx),
+            Self::ParenthesizedListSplat(t) => t.seat_target(table, ctx),
+                Self::Identifier { .. } |
+                Self::IntegerHexLong { .. } |
+                Self::IntegerHexPlain { .. } |
+                Self::IntegerOctalLong { .. } |
+                Self::IntegerOctalPlain { .. } |
+                Self::IntegerBinaryLong { .. } |
+                Self::IntegerBinaryPlain { .. } |
+                Self::IntegerLegacyOctalLong { .. } |
+                Self::IntegerLegacyOctalPlain { .. } |
+                Self::IntegerDecimalLong { .. } |
+                Self::IntegerDecimalImaginary { .. } |
+                Self::IntegerDecimalPlain { .. } |
+                Self::FloatPoint { .. } |
+                Self::FloatLeadingPoint { .. } |
+                Self::FloatScientific { .. } |
+                Self::Verbatim { .. }
+            => None,
+        }
+    }
+}
+
+impl ::semmetree_core::prepare::SeatTarget for ComprehensionClausesContentNodeSlot {
+    fn seat_target(&mut self, table: &[Option<::semmetree_core::types::SiteId>], ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Option<(&mut ::semmetree_core::options::Edges, ::semmetree_core::types::SiteId)> {
+        match self {
+            Self::ForInClause(t) => t.seat_target(table, ctx),
+            Self::IfClause(t) => t.seat_target(table, ctx),
+        }
+    }
+}
+
+impl ::semmetree_core::prepare::SeatTarget for AssignmentUntypedRightNodeSlot {
+    fn seat_target(&mut self, table: &[Option<::semmetree_core::types::SiteId>], ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Option<(&mut ::semmetree_core::options::Edges, ::semmetree_core::types::SiteId)> {
+        match self {
+            Self::ComparisonOperator(t) => t.seat_target(table, ctx),
+            Self::NotOperator(t) => t.seat_target(table, ctx),
+            Self::BooleanOperator(t) => t.seat_target(table, ctx),
+            Self::Lambda(t) => t.seat_target(table, ctx),
+            Self::Await(t) => t.seat_target(table, ctx),
+            Self::BinaryOperator(t) => t.seat_target(table, ctx),
+            Self::String(t) => t.seat_target(table, ctx),
+            Self::ConcatenatedString(t) => t.seat_target(table, ctx),
+            Self::True(edges) => ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(70)).map(|site| (edges, site)),
+            Self::False(edges) => ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(71)).map(|site| (edges, site)),
+            Self::None(edges) => ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(72)).map(|site| (edges, site)),
+            Self::UnaryOperator(t) => t.seat_target(table, ctx),
+            Self::Attribute(t) => t.seat_target(table, ctx),
+            Self::Subscript(t) => t.seat_target(table, ctx),
+            Self::Call(t) => t.seat_target(table, ctx),
+            Self::List(t) => t.seat_target(table, ctx),
+            Self::ListComprehension(t) => t.seat_target(table, ctx),
+            Self::Dictionary(t) => t.seat_target(table, ctx),
+            Self::DictionaryComprehension(t) => t.seat_target(table, ctx),
+            Self::Set(t) => t.seat_target(table, ctx),
+            Self::SetComprehension(t) => t.seat_target(table, ctx),
+            Self::Tuple(t) => t.seat_target(table, ctx),
+            Self::ParenthesizedExpression(t) => t.seat_target(table, ctx),
+            Self::GeneratorExpression(t) => t.seat_target(table, ctx),
+            Self::Ellipsis(edges) => ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(64)).map(|site| (edges, site)),
+            Self::ConditionalExpression(t) => t.seat_target(table, ctx),
+            Self::Yield(t) => t.seat_target(table, ctx),
             Self::AssignmentUntyped(t) => t.seat_target(table, ctx),
-            Self::AssignmentUninitialized(t) => t.seat_target(table, ctx),
-            Self::AssignmentTyped(t) => t.seat_target(table, ctx),
                 Self::Identifier { .. } |
                 Self::IntegerHexLong { .. } |
                 Self::IntegerHexPlain { .. } |
@@ -35176,7 +37050,57 @@ impl ::semmetree_core::prepare::SeatTarget for AssignmentUntypedValueNodeSlot {
                 Self::FloatLeadingPoint { .. } |
                 Self::FloatScientific { .. } |
                 Self::ExpressionList { .. } |
-                Self::BareTuplePattern { .. } |
+                Self::Verbatim { .. }
+            => None,
+        }
+    }
+}
+
+impl ::semmetree_core::prepare::SeatTarget for ExpressionStatementTupleElementsNodeSlot {
+    fn seat_target(&mut self, table: &[Option<::semmetree_core::types::SiteId>], ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Option<(&mut ::semmetree_core::options::Edges, ::semmetree_core::types::SiteId)> {
+        match self {
+            Self::ComparisonOperator(t) => t.seat_target(table, ctx),
+            Self::NotOperator(t) => t.seat_target(table, ctx),
+            Self::BooleanOperator(t) => t.seat_target(table, ctx),
+            Self::Lambda(t) => t.seat_target(table, ctx),
+            Self::Await(t) => t.seat_target(table, ctx),
+            Self::BinaryOperator(t) => t.seat_target(table, ctx),
+            Self::String(t) => t.seat_target(table, ctx),
+            Self::ConcatenatedString(t) => t.seat_target(table, ctx),
+            Self::True(edges) => ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(70)).map(|site| (edges, site)),
+            Self::False(edges) => ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(71)).map(|site| (edges, site)),
+            Self::None(edges) => ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(72)).map(|site| (edges, site)),
+            Self::UnaryOperator(t) => t.seat_target(table, ctx),
+            Self::Attribute(t) => t.seat_target(table, ctx),
+            Self::Subscript(t) => t.seat_target(table, ctx),
+            Self::Call(t) => t.seat_target(table, ctx),
+            Self::List(t) => t.seat_target(table, ctx),
+            Self::ListComprehension(t) => t.seat_target(table, ctx),
+            Self::Dictionary(t) => t.seat_target(table, ctx),
+            Self::DictionaryComprehension(t) => t.seat_target(table, ctx),
+            Self::Set(t) => t.seat_target(table, ctx),
+            Self::SetComprehension(t) => t.seat_target(table, ctx),
+            Self::Tuple(t) => t.seat_target(table, ctx),
+            Self::ParenthesizedExpression(t) => t.seat_target(table, ctx),
+            Self::GeneratorExpression(t) => t.seat_target(table, ctx),
+            Self::Ellipsis(edges) => ::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(64)).map(|site| (edges, site)),
+            Self::ConditionalExpression(t) => t.seat_target(table, ctx),
+            Self::ListSplat(t) => t.seat_target(table, ctx),
+                Self::Identifier { .. } |
+                Self::IntegerHexLong { .. } |
+                Self::IntegerHexPlain { .. } |
+                Self::IntegerOctalLong { .. } |
+                Self::IntegerOctalPlain { .. } |
+                Self::IntegerBinaryLong { .. } |
+                Self::IntegerBinaryPlain { .. } |
+                Self::IntegerLegacyOctalLong { .. } |
+                Self::IntegerLegacyOctalPlain { .. } |
+                Self::IntegerDecimalLong { .. } |
+                Self::IntegerDecimalImaginary { .. } |
+                Self::IntegerDecimalPlain { .. } |
+                Self::FloatPoint { .. } |
+                Self::FloatLeadingPoint { .. } |
+                Self::FloatScientific { .. } |
                 Self::Verbatim { .. }
             => None,
         }
@@ -37836,14 +39760,14 @@ fn render_parenthesized_import_list<N: ParenthesizedImportListFields + ?Sized>(n
 }
 
 fn render_assignment_untyped<N: AssignmentUntypedFields + ?Sized>(node: &N, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
-    let name = node.name();
-    let value = node.value();
+    let left = node.left();
+    let right = node.right();
     w.edge(::semmetree_core::types::KindId(304), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
-    ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_name", ::semmetree_core::types::ItemIndex(0), w, |w| name.render(w))?;
+    ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_left", ::semmetree_core::types::ItemIndex(0), w, |w| left.render(w))?;
     w.site_at(options::SITE_ASSIGNMENT_UNTYPED_EQ_BEFORE);
     w.text("=")?;
     w.site_at(options::SITE_ASSIGNMENT_UNTYPED_EQ_AFTER);
-    ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_value", ::semmetree_core::types::ItemIndex(0), w, |w| value.render(w))?;
+    ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_right", ::semmetree_core::types::ItemIndex(0), w, |w| right.render(w))?;
     w.edge(::semmetree_core::types::KindId(304), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
@@ -38025,74 +39949,74 @@ fn render_yield_from_clause<N: YieldFromClauseFields + ?Sized>(node: &N, w: &mut
 
 fn render_case_list_pattern<N: CaseListPatternFields + ?Sized>(node: &N, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
     let elements = View::new(node.elements(), "{}");
-    w.edge(::semmetree_core::types::KindId(323), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
+    w.edge(::semmetree_core::types::KindId(324), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     w.text("[")?;
     w.site_at(options::SITE_CASE_LIST_PATTERN_LBRACK_AFTER);
     ::semmetree_core::layout::BodyLayout::render_inner(node.layout(), w)?;
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_elements", ::semmetree_core::types::ItemIndex(0), w, |w| elements.render(w))?;
     w.site_at(options::SITE_CASE_LIST_PATTERN_RBRACK_BEFORE);
     w.text("]")?;
-    w.edge(::semmetree_core::types::KindId(323), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::semmetree_core::types::KindId(324), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
 fn render_case_tuple_pattern<N: CaseTuplePatternFields + ?Sized>(node: &N, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
     let elements = View::new(node.elements(), "{}");
-    w.edge(::semmetree_core::types::KindId(324), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
+    w.edge(::semmetree_core::types::KindId(325), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     w.text("(")?;
     w.site_at(options::SITE_CASE_TUPLE_PATTERN_LPAREN_AFTER);
     ::semmetree_core::layout::BodyLayout::render_inner(node.layout(), w)?;
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_elements", ::semmetree_core::types::ItemIndex(0), w, |w| elements.render(w))?;
     w.site_at(options::SITE_CASE_TUPLE_PATTERN_RPAREN_BEFORE);
     w.text(")")?;
-    w.edge(::semmetree_core::types::KindId(324), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::semmetree_core::types::KindId(325), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
 fn render_case_parenthesized_pattern<N: CaseParenthesizedPatternFields + ?Sized>(node: &N, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
     let pattern = node.pattern();
-    w.edge(::semmetree_core::types::KindId(325), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
+    w.edge(::semmetree_core::types::KindId(326), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     w.text("(")?;
     w.site_at(options::SITE_CASE_PARENTHESIZED_PATTERN_LPAREN_AFTER);
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_pattern", ::semmetree_core::types::ItemIndex(0), w, |w| pattern.render(w))?;
     w.site_at(options::SITE_CASE_PARENTHESIZED_PATTERN_RPAREN_BEFORE);
     w.text(")")?;
-    w.edge(::semmetree_core::types::KindId(325), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::semmetree_core::types::KindId(326), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
 fn render_decorator_plain<N: DecoratorPlainFields + ?Sized>(node: &N, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
     let path = node.path();
-    w.edge(::semmetree_core::types::KindId(328), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
+    w.edge(::semmetree_core::types::KindId(329), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     w.text("@")?;
     w.site_at(options::SITE_DECORATOR_PLAIN_AT_AFTER);
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_path", ::semmetree_core::types::ItemIndex(0), w, |w| path.render(w))?;
     w.seam(::semmetree_core::layout_kinds::LayoutKinds::NEWLINE);
-    w.edge(::semmetree_core::types::KindId(328), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::semmetree_core::types::KindId(329), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
 fn render_decorator_call<N: DecoratorCallFields + ?Sized>(node: &N, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
     let arguments = node.arguments();
     let path = node.path();
-    w.edge(::semmetree_core::types::KindId(329), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
+    w.edge(::semmetree_core::types::KindId(330), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     w.text("@")?;
     w.site_at(options::SITE_DECORATOR_CALL_AT_AFTER);
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_path", ::semmetree_core::types::ItemIndex(0), w, |w| path.render(w))?;
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_arguments", ::semmetree_core::types::ItemIndex(0), w, |w| arguments.render(w))?;
     w.seam(::semmetree_core::layout_kinds::LayoutKinds::NEWLINE);
-    w.edge(::semmetree_core::types::KindId(329), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::semmetree_core::types::KindId(330), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
 fn render_decorator_expression<N: DecoratorExpressionFields + ?Sized>(node: &N, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
     let expression = node.expression();
-    w.edge(::semmetree_core::types::KindId(330), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
+    w.edge(::semmetree_core::types::KindId(331), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     w.text("@")?;
     w.site_at(options::SITE_DECORATOR_EXPRESSION_AT_AFTER);
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_expression", ::semmetree_core::types::ItemIndex(0), w, |w| expression.render(w))?;
     w.seam(::semmetree_core::layout_kinds::LayoutKinds::NEWLINE);
-    w.edge(::semmetree_core::types::KindId(330), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::semmetree_core::types::KindId(331), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
@@ -38118,7 +40042,7 @@ fn render_type_param_type_var<N: TypeParamTypeVarFields + ?Sized>(node: &N, w: &
     let bounds = View::new(node.bounds(), "{}");
     let default = View::new(node.default(), "{}");
     let name = node.name();
-    w.edge(::semmetree_core::types::KindId(333), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
+    w.edge(::semmetree_core::types::KindId(334), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_name", ::semmetree_core::types::ItemIndex(0), w, |w| name.render(w))?;
     if bounds.is_present() {
         w.site_at(options::SITE_TYPE_PARAM_TYPE_VAR_COLON_BEFORE);
@@ -38132,14 +40056,14 @@ fn render_type_param_type_var<N: TypeParamTypeVarFields + ?Sized>(node: &N, w: &
         w.site_at(options::SITE_TYPE_PARAM_TYPE_VAR_EQ_AFTER);
         ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_default", ::semmetree_core::types::ItemIndex(0), w, |w| default.render(w))?;
     }
-    w.edge(::semmetree_core::types::KindId(333), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::semmetree_core::types::KindId(334), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
 fn render_type_param_type_var_tuple<N: TypeParamTypeVarTupleFields + ?Sized>(node: &N, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
     let default = View::new(node.default(), "{}");
     let name = node.name();
-    w.edge(::semmetree_core::types::KindId(334), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
+    w.edge(::semmetree_core::types::KindId(335), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     w.text("*")?;
     w.site_at(options::SITE_TYPE_PARAM_TYPE_VAR_TUPLE_STAR_AFTER);
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_name", ::semmetree_core::types::ItemIndex(0), w, |w| name.render(w))?;
@@ -38149,14 +40073,14 @@ fn render_type_param_type_var_tuple<N: TypeParamTypeVarTupleFields + ?Sized>(nod
         w.site_at(options::SITE_TYPE_PARAM_TYPE_VAR_TUPLE_EQ_AFTER);
         ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_default", ::semmetree_core::types::ItemIndex(0), w, |w| default.render(w))?;
     }
-    w.edge(::semmetree_core::types::KindId(334), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::semmetree_core::types::KindId(335), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
 fn render_type_param_param_spec<N: TypeParamParamSpecFields + ?Sized>(node: &N, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
     let default = View::new(node.default(), "{}");
     let name = node.name();
-    w.edge(::semmetree_core::types::KindId(335), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
+    w.edge(::semmetree_core::types::KindId(336), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     w.text("**")?;
     w.site_at(options::SITE_TYPE_PARAM_PARAM_SPEC_STAR_STAR_AFTER);
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_name", ::semmetree_core::types::ItemIndex(0), w, |w| name.render(w))?;
@@ -38166,19 +40090,19 @@ fn render_type_param_param_spec<N: TypeParamParamSpecFields + ?Sized>(node: &N, 
         w.site_at(options::SITE_TYPE_PARAM_PARAM_SPEC_EQ_AFTER);
         ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_default", ::semmetree_core::types::ItemIndex(0), w, |w| default.render(w))?;
     }
-    w.edge(::semmetree_core::types::KindId(335), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::semmetree_core::types::KindId(336), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
 fn render_parenthesized_pattern<N: ParenthesizedPatternFields + ?Sized>(node: &N, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
     let pattern = node.pattern();
-    w.edge(::semmetree_core::types::KindId(336), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
+    w.edge(::semmetree_core::types::KindId(337), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     w.text("(")?;
     w.site_at(options::SITE_PARENTHESIZED_PATTERN_LPAREN_AFTER);
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_pattern", ::semmetree_core::types::ItemIndex(0), w, |w| pattern.render(w))?;
     w.site_at(options::SITE_PARENTHESIZED_PATTERN_RPAREN_BEFORE);
     w.text(")")?;
-    w.edge(::semmetree_core::types::KindId(336), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::semmetree_core::types::KindId(337), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
@@ -38220,7 +40144,7 @@ fn render_constructor_declaration<N: ConstructorDeclarationFields + ?Sized>(node
     let parameters = node.parameters();
     let return_type = View::new(node.return_type(), "{}");
     let type_parameters = View::new(node.type_parameters(), "{}");
-    w.edge(::semmetree_core::types::KindId(337), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
+    w.edge(::semmetree_core::types::KindId(338), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     if async_.is_present() {
         ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_async", ::semmetree_core::types::ItemIndex(0), w, |w| async_.render(w))?;
         w.site_at(options::SITE_CONSTRUCTOR_DECLARATION_ASYNC_AFTER);
@@ -38241,7 +40165,7 @@ fn render_constructor_declaration<N: ConstructorDeclarationFields + ?Sized>(node
     w.text(":")?;
     w.site_at(options::SITE_CONSTRUCTOR_DECLARATION_COLON_AFTER);
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_body", ::semmetree_core::types::ItemIndex(0), w, |w| body.render(w))?;
-    w.edge(::semmetree_core::types::KindId(337), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::semmetree_core::types::KindId(338), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
@@ -38259,24 +40183,24 @@ fn render_block_class_declaration<N: BlockClassDeclarationFields + ?Sized>(node:
         units: ::semmetree_core::layout::BodyLayout::list_units(node.layout(), "_statements"),
         join: ::semmetree_core::render::JoinArm::NONE,
     };
-    w.edge(::semmetree_core::types::KindId(339), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
+    w.edge(::semmetree_core::types::KindId(340), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     statements.render(w)?;
     if statements.is_present() {
         w.seam(::semmetree_core::layout_kinds::LayoutKinds::TIGHT);
     }
     w.dedent(::semmetree_core::layout_kinds::LayoutKinds::NONE);
-    w.edge(::semmetree_core::types::KindId(339), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::semmetree_core::types::KindId(340), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
 fn render_suite_block_class_declaration<N: SuiteBlockClassDeclarationFields + ?Sized>(node: &N, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
     let block_class_declaration = node.block_class_declaration();
-    w.edge(::semmetree_core::types::KindId(340), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
+    w.edge(::semmetree_core::types::KindId(341), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     w.indent();
     w.seam(::semmetree_core::layout_kinds::LayoutKinds::from_bits(120));
     w.seam(::semmetree_core::layout_kinds::LayoutKinds::TIGHT);
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_block_class_declaration", ::semmetree_core::types::ItemIndex(0), w, |w| block_class_declaration.render(w))?;
-    w.edge(::semmetree_core::types::KindId(340), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::semmetree_core::types::KindId(341), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
@@ -38295,10 +40219,10 @@ fn render_decorated_definition_class_declaration<N: DecoratedDefinitionClassDecl
         join: ::semmetree_core::render::JoinArm::NONE,
     };
     let definition = node.definition();
-    w.edge(::semmetree_core::types::KindId(341), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
+    w.edge(::semmetree_core::types::KindId(342), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges(node.layout()).before);
     decorators.render(w)?;
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_definition", ::semmetree_core::types::ItemIndex(0), w, |w| definition.render(w))?;
-    w.edge(::semmetree_core::types::KindId(341), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::semmetree_core::types::KindId(342), ::semmetree_core::options::Side::After, ::semmetree_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
@@ -39056,7 +40980,6 @@ fn render_expression(t: &ExpressionNode, w: &mut dyn ::semmetree_core::render::R
         ExpressionNode::Lambda(inner) => inner.render(w),
         ExpressionNode::PrimaryExpression(inner) => inner.render(w),
         ExpressionNode::ConditionalExpression(inner) => inner.render(w),
-        ExpressionNode::NamedExpression(inner) => inner.render(w),
         ExpressionNode::Verbatim(inner) => inner.render(w),
     }
 }
@@ -39070,7 +40993,6 @@ fn render_expression_record(t: &ExpressionNodeRecord<'_>, w: &mut dyn ::semmetre
         ExpressionNodeRecord::Lambda(inner) => inner.render(w),
         ExpressionNodeRecord::PrimaryExpression(inner) => inner.render(w),
         ExpressionNodeRecord::ConditionalExpression(inner) => inner.render(w),
-        ExpressionNodeRecord::NamedExpression(inner) => inner.render(w),
         ExpressionNodeRecord::Verbatim(inner) => inner.render(w),
     }
 }
@@ -41154,7 +43076,7 @@ const _: () = assert!(::core::mem::size_of::<WithStatementNode>() <= 256, "WithS
 const _: () = assert!(::core::mem::size_of::<YieldFromClauseNode>() <= 256, "YieldFromClauseNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<YieldNode>() <= 256, "YieldNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 
-::semmetree_core::grammar_nodes!(TriviaNode; AnyNode, StatementNode, SimpleStatementNode, CompoundStatementNode, WithClauseNode, DecoratorNode, SuiteNode, ParameterNode, PatternNode, ExpressionNode, PrimaryExpressionNode, IntegerNode, FloatNode, TypeParamNode, IntegerHexNode, IntegerOctalNode, IntegerBinaryNode, IntegerLegacyOctalNode, IntegerDecimalNode, DisjunctionNode, PatternWithoutSplatNode, ExpressionWithoutNamedNode, CompoundStatementClassDefinitionNode, StatementClassDefinitionNode, SuiteClassDefinitionNode, FutureImportStatementContentNodeSlot, ImportFromStatementModuleNodeSlot, ImportFromStatementContentNodeSlot, ImportListNameNodeSlot, PrintStatementContentNodeSlot, ExpressionStatementContentNodeSlot, ReturnStatementExpressionsNodeSlot, IfStatementAlternativeNodeSlot, CaseClausePatternNodeSlot, ForStatementTargetNodeSlot, ExecStatementCodeNodeSlot, ParenthesizedListSplatExpressionNodeSlot, DecoratedDefinitionDefinitionNodeSlot, ExpressionListElementsNodeSlot, CasePatternContentNodeSlot, SimplePatternContentNodeSlot, KeyValuePatternKeyNodeSlot, ComplexPatternLeftNodeSlot, ComplexPatternOperatorNodeSlot, DefaultParameterNameNodeSlot, BooleanOperatorOperatorNodeSlot, BinaryOperatorOperatorNodeSlot, UnaryOperatorOperatorNodeSlot, AugmentedAssignmentOperatorNodeSlot, AugmentedAssignmentRightNodeSlot, YieldContentNodeSlot, CallArgumentsNodeSlot, TypedParameterNameNodeSlot, TypeContentNodeSlot, SplatTypeTypeNodeSlot, MemberTypeQualifierNodeSlot, DictionaryComprehensionBodyNodeSlot, ParenthesizedExpressionExpressionNodeSlot, CollectionElementsItemNodeSlot, StringContentNodeSlot, StringContentElementsNodeSlot, FormatSpecifierElementsNodeSlot, ArgumentListElementsItemNodeSlot, ListPatternCasePatternsItemNodeSlot, DictPatternElementsItemNodeSlot, SubscriptsElementsNodeSlot, ComprehensionClausesContentNodeSlot, ExceptClauseExceptionContentNodeSlot, AssignmentUntypedValueNodeSlot, ComparisonOperatorComparatorOperatorsNodeSlot, DecoratorPlainPathNodeSlot, NamesNameNodeSlot, DecoratedDefinitionClassDeclarationDefinitionNodeSlot, BareTuplePatternElementsNodeSlot, SpreadPatternPatternNodeSlot, MapSpreadPatternPatternNodeSlot, ModuleNode, SimpleStatementsNode, ImportStatementNode, ImportPrefixNode, RelativeImportNode, FutureImportStatementNode, ImportFromStatementNode, ImportListNode, AliasedImportNode, WildcardImportNode, PrintStatementNode, ChevronNode, AssertStatementNode, ExpressionStatementNode, NamedExpressionNode, NamedExpressionLhsNode, ReturnStatementNode, DeleteStatementNode, RaiseStatementNode, PassStatementNode, BreakStatementNode, ContinueStatementNode, IfStatementNode, ElifClauseNode, ElseClauseNode, MatchStatementNode, MatchBlockNode, CaseClauseNode, ForStatementNode, WhileStatementNode, TryStatementNode, ExceptClauseNode, FinallyClauseNode, WithStatementNode, WithItemNode, FunctionDefinitionNode, ParametersNode, LambdaParametersNode, ListSplatNode, DictionarySplatNode, GlobalStatementNode, NonlocalStatementNode, ExecStatementNode, TypeAliasStatementNode, ClassDefinitionNode, TypeParameterNode, ParenthesizedListSplatNode, ArgumentListNode, DecoratedDefinitionNode, BlockNode, ExpressionListNode, DottedNameNode, CasePatternNode, SimplePatternNode, CaseAsPatternNode, UnionPatternNode, DictPatternNode, KeyValuePatternNode, KeywordPatternNode, ClassPatternNode, ComplexPatternNode, ParametersElementsNode, PatternsNode, TuplePatternNode, ListPatternNode, DefaultParameterNode, TypedDefaultParameterNode, AsPatternNode, NotOperatorNode, BooleanOperatorNode, BinaryOperatorNode, UnaryOperatorNode, ComparisonOperatorNode, LambdaNode, AugmentedAssignmentNode, YieldNode, AttributeNode, SubscriptNode, SliceNode, EllipsisNode, CallNode, TypedParameterNode, TypeNode, SplatTypeNode, GenericTypeNode, UnionTypeNode, ConstrainedTypeNode, MemberTypeNode, KeywordArgumentNode, ListNode, SetNode, TupleNode, DictionaryNode, PairNode, ListComprehensionNode, DictionaryComprehensionNode, SetComprehensionNode, GeneratorExpressionNode, ParenthesizedExpressionNode, CollectionElementsNode, ForInClauseNode, IfClauseNode, ConditionalExpressionNode, ConcatenatedStringNode, StringNode, StringContentNode, InterpolationNode, NotEscapeSequenceNode, FormatSpecifierNode, FormatSpecifierTextNode, TypeConversionNode, IdentifierNode, TrueNode, FalseNode, NoneNode, AwaitNode, CommentNode, PositionalSeparatorNode, KeywordSeparatorNode, SimpleStatementsElementsNode, WithClauseWithItemsNode, TypesNode, ArgumentListElementsNode, ListPatternCasePatternsNode, DictPatternElementsNode, SubscriptsNode, DictionaryElementsNode, SliceGroupNode, TypeParamsNode, TypeParamsItemsNode, TuplePatternElementsNode, TupleElementsNode, CaseTuplePatternElementsNode, PrintArgumentsNode, PrintChevronArgumentsNode, PrintStatementChevronNode, PrintStatementPlainNode, WildcardPatternNode, ClassPatternArgumentsNode, ComprehensionClausesNode, IntegerHexLongNode, IntegerHexPlainNode, IntegerOctalLongNode, IntegerOctalPlainNode, IntegerBinaryLongNode, IntegerBinaryPlainNode, IntegerLegacyOctalLongNode, IntegerLegacyOctalPlainNode, IntegerDecimalLongNode, IntegerDecimalImaginaryNode, IntegerDecimalPlainNode, FloatPointNode, FloatLeadingPointNode, FloatScientificNode, EscapeSequenceUnicodeFixedNode, EscapeSequenceUnicodeWideNode, EscapeSequenceHexNode, EscapeSequenceOctalNode, EscapeSequenceLineBreakNode, EscapeSequenceSimpleNode, EscapeSequenceNamedNode, LineContinuationNewlineNode, LineContinuationNulNode, SimplePatternNegativeNode, ExceptClauseExceptionNamedNode, ExceptClauseExceptionListNode, ExceptClauseExceptionNode, ParenthesizedImportListNode, AssignmentUntypedNode, AssignmentUninitializedNode, AssignmentTypedNode, ExpressionStatementTupleNode, WithClauseBareNode, WithClauseParenthesizedNode, SuiteInlineNode, SuiteBlockNode, SuiteEmptyNode, NamespaceImportDeclarationNode, ComparisonOperatorComparatorNode, YieldFromClauseNode, CaseListPatternNode, CaseTuplePatternNode, CaseParenthesizedPatternNode, DecoratorPlainNode, DecoratorCallNode, DecoratorExpressionNode, NamesNode, TypeParamTypeVarNode, TypeParamTypeVarTupleNode, TypeParamParamSpecNode, ParenthesizedPatternNode, StringStartNode, StringFragmentNode, EscapeInterpolationNode, StringEndNode, IndentNode, DedentNode, TightNode, SpaceNode, TabNode, NewlineNode, BlanklineNode, DoubleBlanklineNode, ConstructorDeclarationNode, BlockClassDeclarationNode, SuiteBlockClassDeclarationNode, DecoratedDefinitionClassDeclarationNode, BareTuplePatternNode, SpreadPatternNode, MapSpreadPatternNode, AsPatternTargetNode, LazyKeywordNode, ImportKeywordNode, DotNode, FromKeywordNode, FutureUKeywordNode, AsKeywordNode, StarNode, GtGtNode, AssertKeywordNode, CommaNode, ColonEqNode, ReturnKeywordNode, DelKeywordNode, RaiseKeywordNode, PassKeywordNode, BreakKeywordNode, ContinueKeywordNode, IfKeywordNode, ColonNode, ElifKeywordNode, ElseKeywordNode, MatchKeywordNode, CaseKeywordNode, AsyncKeywordNode, ForKeywordNode, InKeywordNode, WhileKeywordNode, TryKeywordNode, ExceptKeywordNode, FinallyKeywordNode, WithKeywordNode, DefKeywordNode, DashGtNode, LparenNode, RparenNode, StarStarNode, GlobalKeywordNode, NonlocalKeywordNode, ExecKeywordNode, TypeKeywordNode, EqNode, ClassKeywordNode, LbrackNode, RbrackNode, LbraceNode, RbraceNode, DashNode, PlusNode, NotKeywordNode, AndKeywordNode, OrKeywordNode, AtNode, SlashNode, PercentNode, SlashSlashNode, PipeNode, AmpNode, CaretNode, LtLtNode, TildeNode, LambdaKeywordNode, PlusEqNode, DashEqNode, StarEqNode, SlashEqNode, AtEqNode, SlashSlashEqNode, PercentEqNode, StarStarEqNode, GtGtEqNode, LtLtEqNode, AmpEqNode, CaretEqNode, PipeEqNode, YieldKeywordNode, BslashNode, AwaitKeywordNode, PrintKeywordNode, UnderscoreNode, LtNode, LtEqNode, EqEqNode, BangEqNode, GtEqNode, GtNode, LtGtNode, NotInNode, IsKeywordNode, IsNotNode, InitUKeywordNode, TriviaNode);
+::semmetree_core::grammar_nodes!(TriviaNode; AnyNode, StatementNode, SimpleStatementNode, CompoundStatementNode, WithClauseNode, DecoratorNode, SuiteNode, ParameterNode, PatternNode, ExpressionNode, PrimaryExpressionNode, IntegerNode, FloatNode, TypeParamNode, IntegerHexNode, IntegerOctalNode, IntegerBinaryNode, IntegerLegacyOctalNode, IntegerDecimalNode, DisjunctionNode, PatternWithoutSplatNode, ExpressionWithoutNamedNode, CompoundStatementClassDefinitionNode, StatementClassDefinitionNode, SuiteClassDefinitionNode, FutureImportStatementContentNodeSlot, ImportFromStatementModuleNodeSlot, ImportFromStatementContentNodeSlot, ImportListNameNodeSlot, PrintStatementContentNodeSlot, ExpressionStatementContentNodeSlot, ReturnStatementExpressionsNodeSlot, IfStatementConditionNodeSlot, IfStatementAlternativeNodeSlot, MatchStatementSubjectNodeSlot, CaseClausePatternNodeSlot, ForStatementTargetNodeSlot, ExecStatementCodeNodeSlot, ParenthesizedListSplatExpressionNodeSlot, DecoratedDefinitionDefinitionNodeSlot, ExpressionListElementsNodeSlot, CasePatternContentNodeSlot, SimplePatternContentNodeSlot, KeyValuePatternKeyNodeSlot, ComplexPatternLeftNodeSlot, ComplexPatternOperatorNodeSlot, DefaultParameterNameNodeSlot, BooleanOperatorOperatorNodeSlot, BinaryOperatorOperatorNodeSlot, UnaryOperatorOperatorNodeSlot, AugmentedAssignmentOperatorNodeSlot, AugmentedAssignmentRightNodeSlot, YieldContentNodeSlot, CallArgumentsNodeSlot, TypedParameterNameNodeSlot, TypeContentNodeSlot, SplatTypeTypeNodeSlot, MemberTypeQualifierNodeSlot, DictionaryComprehensionBodyNodeSlot, ParenthesizedExpressionExpressionNodeSlot, CollectionElementsItemNodeSlot, StringContentNodeSlot, StringContentElementsNodeSlot, FormatSpecifierElementsNodeSlot, ArgumentListElementsItemNodeSlot, ListPatternCasePatternsItemNodeSlot, DictPatternElementsItemNodeSlot, SubscriptsElementsNodeSlot, TupleElementsItemNodeSlot, ComprehensionClausesContentNodeSlot, ExceptClauseExceptionContentNodeSlot, AssignmentUntypedRightNodeSlot, ExpressionStatementTupleElementsNodeSlot, ComparisonOperatorComparatorOperatorsNodeSlot, DecoratorPlainPathNodeSlot, NamesNameNodeSlot, DecoratedDefinitionClassDeclarationDefinitionNodeSlot, BareTuplePatternElementsNodeSlot, SpreadPatternPatternNodeSlot, MapSpreadPatternPatternNodeSlot, ModuleNode, SimpleStatementsNode, ImportStatementNode, ImportPrefixNode, RelativeImportNode, FutureImportStatementNode, ImportFromStatementNode, ImportListNode, AliasedImportNode, WildcardImportNode, PrintStatementNode, ChevronNode, AssertStatementNode, ExpressionStatementNode, NamedExpressionNode, NamedExpressionLhsNode, ReturnStatementNode, DeleteStatementNode, RaiseStatementNode, PassStatementNode, BreakStatementNode, ContinueStatementNode, IfStatementNode, ElifClauseNode, ElseClauseNode, MatchStatementNode, MatchBlockNode, CaseClauseNode, ForStatementNode, WhileStatementNode, TryStatementNode, ExceptClauseNode, FinallyClauseNode, WithStatementNode, WithItemNode, FunctionDefinitionNode, ParametersNode, LambdaParametersNode, ListSplatNode, DictionarySplatNode, GlobalStatementNode, NonlocalStatementNode, ExecStatementNode, TypeAliasStatementNode, ClassDefinitionNode, TypeParameterNode, ParenthesizedListSplatNode, ArgumentListNode, DecoratedDefinitionNode, BlockNode, ExpressionListNode, DottedNameNode, CasePatternNode, SimplePatternNode, CaseAsPatternNode, UnionPatternNode, DictPatternNode, KeyValuePatternNode, KeywordPatternNode, ClassPatternNode, ComplexPatternNode, ParametersElementsNode, PatternsNode, TuplePatternNode, ListPatternNode, DefaultParameterNode, TypedDefaultParameterNode, AsPatternNode, NotOperatorNode, BooleanOperatorNode, BinaryOperatorNode, UnaryOperatorNode, ComparisonOperatorNode, LambdaNode, AugmentedAssignmentNode, YieldNode, AttributeNode, SubscriptNode, SliceNode, EllipsisNode, CallNode, TypedParameterNode, TypeNode, SplatTypeNode, GenericTypeNode, UnionTypeNode, ConstrainedTypeNode, MemberTypeNode, KeywordArgumentNode, ListNode, SetNode, TupleNode, DictionaryNode, PairNode, ListComprehensionNode, DictionaryComprehensionNode, SetComprehensionNode, GeneratorExpressionNode, ParenthesizedExpressionNode, CollectionElementsNode, ForInClauseNode, IfClauseNode, ConditionalExpressionNode, ConcatenatedStringNode, StringNode, StringContentNode, InterpolationNode, NotEscapeSequenceNode, FormatSpecifierNode, FormatSpecifierTextNode, TypeConversionNode, IdentifierNode, TrueNode, FalseNode, NoneNode, AwaitNode, CommentNode, PositionalSeparatorNode, KeywordSeparatorNode, SimpleStatementsElementsNode, WithClauseWithItemsNode, TypesNode, ArgumentListElementsNode, ListPatternCasePatternsNode, DictPatternElementsNode, SubscriptsNode, DictionaryElementsNode, SliceGroupNode, TypeParamsNode, TypeParamsItemsNode, TuplePatternElementsNode, TupleElementsNode, CaseTuplePatternElementsNode, PrintArgumentsNode, PrintChevronArgumentsNode, PrintStatementChevronNode, PrintStatementPlainNode, WildcardPatternNode, ClassPatternArgumentsNode, ComprehensionClausesNode, IntegerHexLongNode, IntegerHexPlainNode, IntegerOctalLongNode, IntegerOctalPlainNode, IntegerBinaryLongNode, IntegerBinaryPlainNode, IntegerLegacyOctalLongNode, IntegerLegacyOctalPlainNode, IntegerDecimalLongNode, IntegerDecimalImaginaryNode, IntegerDecimalPlainNode, FloatPointNode, FloatLeadingPointNode, FloatScientificNode, EscapeSequenceUnicodeFixedNode, EscapeSequenceUnicodeWideNode, EscapeSequenceHexNode, EscapeSequenceOctalNode, EscapeSequenceLineBreakNode, EscapeSequenceSimpleNode, EscapeSequenceNamedNode, LineContinuationNewlineNode, LineContinuationNulNode, SimplePatternNegativeNode, ExceptClauseExceptionNamedNode, ExceptClauseExceptionListNode, ExceptClauseExceptionNode, ParenthesizedImportListNode, AssignmentUntypedNode, AssignmentUninitializedNode, AssignmentTypedNode, ExpressionStatementTupleNode, WithClauseBareNode, WithClauseParenthesizedNode, SuiteInlineNode, SuiteBlockNode, SuiteEmptyNode, NamespaceImportDeclarationNode, ComparisonOperatorComparatorNode, YieldFromClauseNode, CaseListPatternNode, CaseTuplePatternNode, CaseParenthesizedPatternNode, DecoratorPlainNode, DecoratorCallNode, DecoratorExpressionNode, NamesNode, TypeParamTypeVarNode, TypeParamTypeVarTupleNode, TypeParamParamSpecNode, ParenthesizedPatternNode, StringStartNode, StringFragmentNode, EscapeInterpolationNode, StringEndNode, IndentNode, DedentNode, TightNode, SpaceNode, TabNode, NewlineNode, BlanklineNode, DoubleBlanklineNode, ConstructorDeclarationNode, BlockClassDeclarationNode, SuiteBlockClassDeclarationNode, DecoratedDefinitionClassDeclarationNode, BareTuplePatternNode, SpreadPatternNode, MapSpreadPatternNode, AsPatternTargetNode, LazyKeywordNode, ImportKeywordNode, DotNode, FromKeywordNode, FutureUKeywordNode, AsKeywordNode, StarNode, GtGtNode, AssertKeywordNode, CommaNode, ColonEqNode, ReturnKeywordNode, DelKeywordNode, RaiseKeywordNode, PassKeywordNode, BreakKeywordNode, ContinueKeywordNode, IfKeywordNode, ColonNode, ElifKeywordNode, ElseKeywordNode, MatchKeywordNode, CaseKeywordNode, AsyncKeywordNode, ForKeywordNode, InKeywordNode, WhileKeywordNode, TryKeywordNode, ExceptKeywordNode, FinallyKeywordNode, WithKeywordNode, DefKeywordNode, DashGtNode, LparenNode, RparenNode, StarStarNode, GlobalKeywordNode, NonlocalKeywordNode, ExecKeywordNode, TypeKeywordNode, EqNode, ClassKeywordNode, LbrackNode, RbrackNode, LbraceNode, RbraceNode, DashNode, PlusNode, NotKeywordNode, AndKeywordNode, OrKeywordNode, AtNode, SlashNode, PercentNode, SlashSlashNode, PipeNode, AmpNode, CaretNode, LtLtNode, TildeNode, LambdaKeywordNode, PlusEqNode, DashEqNode, StarEqNode, SlashEqNode, AtEqNode, SlashSlashEqNode, PercentEqNode, StarStarEqNode, GtGtEqNode, LtLtEqNode, AmpEqNode, CaretEqNode, PipeEqNode, YieldKeywordNode, BslashNode, AwaitKeywordNode, PrintKeywordNode, UnderscoreNode, LtNode, LtEqNode, EqEqNode, BangEqNode, GtEqNode, GtNode, LtGtNode, NotInNode, IsKeywordNode, IsNotNode, InitUKeywordNode, TriviaNode);
 
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<AliasedImportNode>() == 152, "AliasedImportNode is not the 152 bytes the byte rule in boxed-payloads.ts sizes it");
@@ -41189,7 +43111,7 @@ const _: () = assert!(::core::mem::size_of::<AssignmentUninitializedNode>() == 1
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<AssignmentUntypedNode>() == 176, "AssignmentUntypedNode is not the 176 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<AssignmentUntypedValueNodeSlot>() == 200, "AssignmentUntypedValueNodeSlot is not the 200 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<AssignmentUntypedRightNodeSlot>() == 200, "AssignmentUntypedRightNodeSlot is not the 200 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<AsyncKeywordNode>() == 0, "AsyncKeywordNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -41435,6 +43357,8 @@ const _: () = assert!(::core::mem::size_of::<ExpressionStatementContentNodeSlot>
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<ExpressionStatementNode>() == 216, "ExpressionStatementNode is not the 216 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
+const _: () = assert!(::core::mem::size_of::<ExpressionStatementTupleElementsNodeSlot>() == 200, "ExpressionStatementTupleElementsNodeSlot is not the 200 bytes the byte rule in boxed-payloads.ts sizes it");
+#[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<ExpressionStatementTupleNode>() == 48, "ExpressionStatementTupleNode is not the 48 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<ExpressionWithoutNamedNode>() == 200, "ExpressionWithoutNamedNode is not the 200 bytes the byte rule in boxed-payloads.ts sizes it");
@@ -41500,6 +43424,8 @@ const _: () = assert!(::core::mem::size_of::<IfClauseNode>() == 216, "IfClauseNo
 const _: () = assert!(::core::mem::size_of::<IfKeywordNode>() == 0, "IfKeywordNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<IfStatementAlternativeNodeSlot>() == 88, "IfStatementAlternativeNodeSlot is not the 88 bytes the byte rule in boxed-payloads.ts sizes it");
+#[cfg(target_pointer_width = "64")]
+const _: () = assert!(::core::mem::size_of::<IfStatementConditionNodeSlot>() == 200, "IfStatementConditionNodeSlot is not the 200 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<IfStatementNode>() == 376, "IfStatementNode is not the 376 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -41624,6 +43550,8 @@ const _: () = assert!(::core::mem::size_of::<MatchBlockNode>() == 40, "MatchBloc
 const _: () = assert!(::core::mem::size_of::<MatchKeywordNode>() == 0, "MatchKeywordNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<MatchStatementNode>() == 264, "MatchStatementNode is not the 264 bytes the byte rule in boxed-payloads.ts sizes it");
+#[cfg(target_pointer_width = "64")]
+const _: () = assert!(::core::mem::size_of::<MatchStatementSubjectNodeSlot>() == 200, "MatchStatementSubjectNodeSlot is not the 200 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<MemberTypeNode>() == 96, "MemberTypeNode is not the 96 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -41832,6 +43760,8 @@ const _: () = assert!(::core::mem::size_of::<TrueNode>() == 8, "TrueNode is not 
 const _: () = assert!(::core::mem::size_of::<TryKeywordNode>() == 0, "TryKeywordNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<TryStatementNode>() == 288, "TryStatementNode is not the 288 bytes the byte rule in boxed-payloads.ts sizes it");
+#[cfg(target_pointer_width = "64")]
+const _: () = assert!(::core::mem::size_of::<TupleElementsItemNodeSlot>() == 200, "TupleElementsItemNodeSlot is not the 200 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<TupleElementsNode>() == 48, "TupleElementsNode is not the 48 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]

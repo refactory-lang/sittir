@@ -1076,13 +1076,6 @@
 			"snapshot": "2 ** 2 ** 3"
 		},
 		{
-			"entry": "Named expressions",
-			"line": 6,
-			"class": "whitespace",
-			"live": "  return answer;",
-			"snapshot": "    return answer;"
-		},
-		{
 			"entry": "Yield expressions",
 			"line": 2,
 			"class": "whitespace",

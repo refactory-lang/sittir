@@ -9,8 +9,8 @@ export function rebuildKeywordOpenersPythonLoose() {
 			body: py.build.suiteBlock(
 				py.build.simpleStatements(
 					py.build.assignmentUntyped({
-						name: 'x',
-						value: py.build.binaryOperator({
+						left: 'x',
+						right: py.build.binaryOperator({
 							left: py.build.parenthesizedExpression(
 								py.build.binaryOperator({ left: '1', operator: py.kinds.Plus, right: '2' })
 							),
@@ -28,7 +28,7 @@ export function rebuildKeywordOpenersPythonLoose() {
 				py.build.whileStatement({
 					condition: py.build.parenthesizedExpression('x'),
 					body: py.build.suiteBlock(
-						py.build.simpleStatements(py.build.assignmentUntyped({ name: 'x', value: py.build.list('1') }))
+						py.build.simpleStatements(py.build.assignmentUntyped({ left: 'x', right: py.build.list('1') }))
 					)
 				}),
 				py.build.forStatement({
@@ -40,17 +40,17 @@ export function rebuildKeywordOpenersPythonLoose() {
 				py.build.simpleStatements(py.build.deleteStatement(py.build.parenthesizedExpression('x'))),
 				py.build.simpleStatements(
 					py.build.assignmentUntyped({
-						name: 'g',
-						value: py.build.lambda({ body: py.build.parenthesizedExpression('x') })
+						left: 'g',
+						right: py.build.lambda({ body: py.build.parenthesizedExpression('x') })
 					})
 				),
 				py.build.simpleStatements(
-					py.build.assignmentUntyped({ name: 'y', value: py.build.notOperator(py.build.parenthesizedExpression('x')) })
+					py.build.assignmentUntyped({ left: 'y', right: py.build.notOperator(py.build.parenthesizedExpression('x')) })
 				),
 				py.build.simpleStatements(
 					py.build.assignmentUntyped({
-						name: 'z',
-						value: py.build.booleanOperator({
+						left: 'z',
+						right: py.build.booleanOperator({
 							left: py.build.booleanOperator({
 								left: 'x',
 								operator: py.kinds.AndKeyword,
@@ -65,8 +65,8 @@ export function rebuildKeywordOpenersPythonLoose() {
 				py.build.simpleStatements(py.build.raiseStatement({ expressions: py.build.parenthesizedExpression('E') })),
 				py.build.simpleStatements(
 					py.build.assignmentUntyped({
-						name: 'w',
-						value: py.build.listComprehension({
+						left: 'w',
+						right: py.build.listComprehension({
 							body: 'i',
 							clauses: [
 								py.build.forInClause({ target: 'i', iterable: py.build.parenthesizedExpression('a') }),
@@ -77,14 +77,14 @@ export function rebuildKeywordOpenersPythonLoose() {
 				),
 				py.build.simpleStatements(
 					py.build.assignmentUntyped({
-						name: 'v',
-						value: py.build.subscript({ object: 'a', index: [py.build.parenthesizedExpression('1')] })
+						left: 'v',
+						right: py.build.subscript({ object: 'a', index: [py.build.parenthesizedExpression('1')] })
 					})
 				),
 				py.build.simpleStatements(
 					py.build.assignmentUntyped({
-						name: 'u',
-						value: py.build.dictionary(
+						left: 'u',
+						right: py.build.dictionary(
 							py.build.pair({
 								key: py.build.string({ contents: [py.build.stringContent('k')] }),
 								value: py.build.parenthesizedExpression('1')
@@ -98,8 +98,8 @@ export function rebuildKeywordOpenersPythonLoose() {
 				),
 				py.build.simpleStatements(
 					py.build.assignmentUntyped({
-						name: 's',
-						value: py.build.string({
+						left: 's',
+						right: py.build.string({
 							prefix: 'f',
 							contents: [
 								py.build.stringContent('a'),

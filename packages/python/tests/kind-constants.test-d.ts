@@ -12,7 +12,7 @@ import { createEngine } from '@semmetree/common';
 const { build, kinds } = await createEngine(python);
 
 export function heldConstants(): void {
-	build.assignment.untyped({ name: 'x', value: kinds.True });
+	build.assignment.untyped({ left: 'x', right: kinds.True });
 	build.returnStatement(kinds.None);
 	build.list(kinds.True, 1);
 	build.unionPattern(kinds.WildcardPattern, '1');
@@ -20,11 +20,11 @@ export function heldConstants(): void {
 }
 
 export function numbers(count: number, big: bigint): void {
-	build.assignment.untyped({ name: 'x', value: 287 });
-	build.assignment.untyped({ name: 'x', value: 1.5 });
-	build.assignment.untyped({ name: 'x', value: 10n });
-	build.assignment.untyped({ name: 'x', value: count });
-	build.assignment.untyped({ name: 'x', value: big });
+	build.assignment.untyped({ left: 'x', right: 287 });
+	build.assignment.untyped({ left: 'x', right: 1.5 });
+	build.assignment.untyped({ left: 'x', right: 10n });
+	build.assignment.untyped({ left: 'x', right: count });
+	build.assignment.untyped({ left: 'x', right: big });
 	build.returnStatement(1);
 	build.list(1, count, 287);
 	build.argumentList(1, count);
@@ -33,11 +33,11 @@ export function numbers(count: number, big: bigint): void {
 
 export function otherConstants(either: typeof kinds.True | typeof kinds.WildcardPattern): void {
 	// @ts-expect-error a wildcard pattern is no expression
-	build.assignment.untyped({ name: 'x', value: kinds.WildcardPattern });
+	build.assignment.untyped({ left: 'x', right: kinds.WildcardPattern });
 	// @ts-expect-error nor is a keyword
 	build.returnStatement(kinds.AssertKeyword);
 	// @ts-expect-error one of the two is no expression
-	build.assignment.untyped({ name: 'x', value: either });
+	build.assignment.untyped({ left: 'x', right: either });
 	// @ts-expect-error a list item is held to the same
 	build.list(1, kinds.WildcardPattern);
 	// @ts-expect-error an argument too

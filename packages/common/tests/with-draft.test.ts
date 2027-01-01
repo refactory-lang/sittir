@@ -744,7 +744,7 @@ describe.each(cases)('a draft of $editor in $nodeStorage storage', ({ nodeStorag
 	it('keeps no choice against a trailing separator on a list left with one item that always spells it, and refuses one set there', () => {
 		const pairs = {
 			built: () => (py as any).build.bareTuplePattern({ delimiter: Delimiter.None }, 'a', 'b'),
-			read: () => readIn(py, 'a, b = c\n', (statement) => statement.statements()[0].content().name())
+			read: () => readIn(py, 'a, b = c\n', (statement) => statement.statements()[0].content().left())
 		};
 		for (const [origin, pair] of Object.entries(pairs)) {
 			const one = edit(pair(), (draft) => void draft.pop());
@@ -1067,7 +1067,7 @@ describe.each(cases)('a draft of $editor in $nodeStorage storage', ({ nodeStorag
 				[ts, 'let x: number = 1;', (statement) => statement, 'kind', false],
 				[ts, 'let x: number = 1;', (statement) => statement, 'terminator', false],
 				[ts, 'x = 1 + 2;', (statement) => statement.expression().right(), 'operator', false],
-				[py, 'x = not None\n', (line) => line.statements()[0].content().value(), 'argument', true]
+				[py, 'x = not None\n', (line) => line.statements()[0].content().right(), 'argument', true]
 			];
 			for (const [reading, source, of, slot, object] of slots) {
 				const holder = readIn(reading, source, of);
@@ -1194,7 +1194,7 @@ describe.each(cases)('a draft of $editor in $nodeStorage storage', ({ nodeStorag
 		});
 
 		it('gives a string start the quote its builder prefers', () => {
-			const list = (): any => readIn(py, 'x = ["a"]\n', (line) => line.statements()[0].content().value());
+			const list = (): any => readIn(py, 'x = ["a"]\n', (line) => line.statements()[0].content().right());
 			const requoted = (string: any, build: any): unknown => build.string({ stringStart: string.stringStart, contents: [...string.contents], stringEnd: string.stringEnd }, { quote: "'" });
 			const node = list();
 			const string = node.elements()[0];
@@ -1374,7 +1374,7 @@ describe.each(cases)('a draft of $editor in $nodeStorage storage', ({ nodeStorag
 		it('sets the items where the slot holds another kind of list, or items of its own', () => {
 			const closure = edit(read('fn f(a: A, /* c */ b: B,) { let g = |x| x; }'), (draft) => void (draft.body.statements[0].value.parameters = draft.parameters));
 			expect(shown(closure)).toBe('fn f(a: A, /* c */ b: B,) { let g = |a: A, /* c */ b: B| x; }');
-			const call = edit(readIn(py, 'x = [(1, f(3)), f(2)]\n', (line) => line.statements()[0].content().value()), (draft) => void (draft.elements[1].arguments = draft.elements[0]));
+			const call = edit(readIn(py, 'x = [(1, f(3)), f(2)]\n', (line) => line.statements()[0].content().right()), (draft) => void (draft.elements[1].arguments = draft.elements[0]));
 			expect(String(py.render(call))).toBe('[(1, f(3)), f(1, f(3))]');
 		});
 

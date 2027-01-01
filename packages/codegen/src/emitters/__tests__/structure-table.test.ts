@@ -40,7 +40,7 @@ describe('the structure table: what a built node of each kind must hold', () => 
 			lists: [['decorators', false, 'key']]
 		});
 		expect(compoundStructureRow(node('case_clause') as never, nodeMap, kindEntries)).toMatchObject({
-			hoisted: [['guard', 'CaseClause.guard', 'a built IfClause', [node('if_clause').kindId!, node('expression').kindId!].sort((a, b) => a - b)]]
+			hoisted: [['guard', 'CaseClause.guard', 'a built IfClause', [node('if_clause').kindId!, node('expression').kindId!, node('named_expression').kindId!].sort((a, b) => a - b)]]
 		});
 	});
 
@@ -59,7 +59,7 @@ describe('the structure table: what a built node of each kind must hold', () => 
 			],
 			nodeOnly: [
 				['_target', 'ForInClause.target', 'a built Pattern / BareTuplePattern', ids('pattern', 'bare_tuple_pattern')],
-				['_iterable', 'ForInClause.iterable', 'a built Exclude<Expression, ConditionalExpression | Lambda | NamedExpression>', ids('_disjunction')]
+				['_iterable', 'ForInClause.iterable', 'a built Exclude<Expression, ConditionalExpression | Lambda>', ids('_disjunction')]
 			],
 			booleans: [['_async', 'ForInClause.async']],
 			folds: [
@@ -102,11 +102,18 @@ describe('the structure table: what a built node of each kind must hold', () => 
 
 	it('rows a non-empty separated list by its elements, each held to what its storage takes', () => {
 		const list = node('expression_list');
+		const ids = (...kinds: string[]) => kinds.map((k) => node(k).kindId!).sort((a, b) => a - b);
 		expect(list).toBeInstanceOf(AssembledList);
 		expect(listStructureRow(list as AssembledList, nodeMap, kindEntries)).toEqual({
 			kind: 'expression_list',
 			nonEmpty: [['_elements', 'expression_list.elements']],
-			nodeOnly: [['_elements', 'ExpressionList.elements', 'a built Expression / ListSplat', [node('list_splat').kindId!, node('expression').kindId!]]],
+			nodeOnly: [['_elements', 'ExpressionList.elements', 'a built Expression / NamedExpression / ListSplat', ids('named_expression', 'list_splat', 'expression')]],
+			narrowings: [
+				[
+					'a expression_list whose elements is ellipsis / true / false / none / list_splat / expression',
+					[['elements', ids('ellipsis', 'true', 'false', 'none', 'list_splat', 'expression'), true]]
+				]
+			],
 			lists: [['elements', false, 0]],
 			options: ['delimiter']
 		});

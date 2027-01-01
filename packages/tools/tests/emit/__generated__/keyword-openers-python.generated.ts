@@ -16,8 +16,8 @@ export function rebuildKeywordOpenersPythonGenerated() {
 				py.build.simpleStatements(
 					py.build.expressionStatement(
 						py.build.assignmentUntyped({
-							name: py.build.identifier('x'),
-							value: py.build.binaryOperator({
+							left: py.build.identifier('x'),
+							right: py.build.binaryOperator({
 								left: py.build.parenthesizedExpression(
 									py.build.binaryOperator({
 										left: py.build.integerDecimal.plain('1'),
@@ -45,8 +45,8 @@ export function rebuildKeywordOpenersPythonGenerated() {
 						py.build.simpleStatements(
 							py.build.expressionStatement(
 								py.build.assignmentUntyped({
-									name: py.build.identifier('x'),
-									value: py.build.list(py.build.integerDecimal.plain('1'))
+									left: py.build.identifier('x'),
+									right: py.build.list(py.build.integerDecimal.plain('1'))
 								})
 							)
 						)
@@ -64,24 +64,24 @@ export function rebuildKeywordOpenersPythonGenerated() {
 				py.build.simpleStatements(
 					py.build.expressionStatement(
 						py.build.assignmentUntyped({
-							name: py.build.identifier('g'),
-							value: py.build.lambda({ body: py.build.parenthesizedExpression(py.build.identifier('x')) })
+							left: py.build.identifier('g'),
+							right: py.build.lambda({ body: py.build.parenthesizedExpression(py.build.identifier('x')) })
 						})
 					)
 				),
 				py.build.simpleStatements(
 					py.build.expressionStatement(
 						py.build.assignmentUntyped({
-							name: py.build.identifier('y'),
-							value: py.build.notOperator(py.build.parenthesizedExpression(py.build.identifier('x')))
+							left: py.build.identifier('y'),
+							right: py.build.notOperator(py.build.parenthesizedExpression(py.build.identifier('x')))
 						})
 					)
 				),
 				py.build.simpleStatements(
 					py.build.expressionStatement(
 						py.build.assignmentUntyped({
-							name: py.build.identifier('z'),
-							value: py.build.booleanOperator({
+							left: py.build.identifier('z'),
+							right: py.build.booleanOperator({
 								left: py.build.booleanOperator({
 									left: py.build.identifier('x'),
 									operator: py.kinds.AndKeyword,
@@ -102,8 +102,8 @@ export function rebuildKeywordOpenersPythonGenerated() {
 				py.build.simpleStatements(
 					py.build.expressionStatement(
 						py.build.assignmentUntyped({
-							name: py.build.identifier('w'),
-							value: py.build.listComprehension({
+							left: py.build.identifier('w'),
+							right: py.build.listComprehension({
 								body: py.build.identifier('i'),
 								clauses: py.build.comprehensionClauses(
 									py.build.forInClause({
@@ -119,8 +119,8 @@ export function rebuildKeywordOpenersPythonGenerated() {
 				py.build.simpleStatements(
 					py.build.expressionStatement(
 						py.build.assignmentUntyped({
-							name: py.build.identifier('v'),
-							value: py.build.subscript({
+							left: py.build.identifier('v'),
+							right: py.build.subscript({
 								object: py.build.identifier('a'),
 								index: [py.build.parenthesizedExpression(py.build.integerDecimal.plain('1'))]
 							})
@@ -130,8 +130,8 @@ export function rebuildKeywordOpenersPythonGenerated() {
 				py.build.simpleStatements(
 					py.build.expressionStatement(
 						py.build.assignmentUntyped({
-							name: py.build.identifier('u'),
-							value: py.build.dictionary(
+							left: py.build.identifier('u'),
+							right: py.build.dictionary(
 								py.build.pair({
 									key: py.build.string({ contents: [py.build.stringContent(py.build.stringFragment('k'))] }),
 									value: py.build.parenthesizedExpression(py.build.integerDecimal.plain('1'))
@@ -147,8 +147,8 @@ export function rebuildKeywordOpenersPythonGenerated() {
 				py.build.simpleStatements(
 					py.build.expressionStatement(
 						py.build.assignmentUntyped({
-							name: py.build.identifier('s'),
-							value: py.build.string({
+							left: py.build.identifier('s'),
+							right: py.build.string({
 								prefix: 'f',
 								contents: [
 									py.build.stringContent(py.build.stringFragment('a')),

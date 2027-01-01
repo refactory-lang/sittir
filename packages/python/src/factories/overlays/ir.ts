@@ -1282,10 +1282,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 	);
 	const yieldFromClause$conditional: Overlay.Routes<Builders>['yieldFromClause$conditional'] =
 		K.yieldFromClause$conditional(F.buildYieldFromClause, $at('buildConditionalExpression'));
-	const yieldFromClause$named: Overlay.Routes<Builders>['yieldFromClause$named'] = K.yieldFromClause$named(
-		F.buildYieldFromClause,
-		$at('buildNamedExpression')
-	);
 	const yieldFromClause$primary$await: Overlay.Routes<Builders>['yieldFromClause$primary$await'] =
 		K.yieldFromClause$primary$await(F.buildYieldFromClause, primaryExpression.await);
 	const yieldFromClause$primary$binary: Overlay.Routes<Builders>['yieldFromClause$primary$binary'] =
@@ -1329,8 +1325,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		K.yieldFromClause$primary$parenthesized(F.buildYieldFromClause, primaryExpression.parenthesized);
 	const yieldFromClause$primary$generator: Overlay.Routes<Builders>['yieldFromClause$primary$generator'] =
 		K.yieldFromClause$primary$generator(F.buildYieldFromClause, primaryExpression.generator);
-	const yieldFromClause$named$identifier: Overlay.Routes<Builders>['yieldFromClause$named$identifier'] =
-		K.yieldFromClause$named$identifier(F.buildYieldFromClause, namedExpression.identifier);
 	const yieldFromClause: Overlay.Routes<Builders>['yieldFromClause'] = Object.freeze({
 		comparison: yieldFromClause$comparison,
 		not: yieldFromClause$not,
@@ -1358,10 +1352,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 			parenthesized: yieldFromClause$primary$parenthesized,
 			generator: yieldFromClause$primary$generator
 		} as const),
-		conditional: yieldFromClause$conditional,
-		named: Object.freeze(
-			Object.assign(yieldFromClause$named, { identifier: yieldFromClause$named$identifier } as const)
-		)
+		conditional: yieldFromClause$conditional
 	} as const);
 	const yield_$fromClause: Overlay.Routes<Builders>['yield_$fromClause'] = K.yield_$fromClause(
 		F.buildYield,
@@ -1380,10 +1371,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 	const yield_$conditional: Overlay.Routes<Builders>['yield_$conditional'] = K.yield_$conditional(
 		F.buildYield,
 		$at('buildConditionalExpression')
-	);
-	const yield_$named: Overlay.Routes<Builders>['yield_$named'] = K.yield_$named(
-		F.buildYield,
-		$at('buildNamedExpression')
 	);
 	const yield_$expressionList: Overlay.Routes<Builders>['yield_$expressionList'] = K.yield_$expressionList(
 		F.buildYield,
@@ -1405,10 +1392,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 	);
 	const yield_$fromClause$conditional: Overlay.Routes<Builders>['yield_$fromClause$conditional'] =
 		K.yield_$fromClause$conditional(F.buildYield, yieldFromClause.conditional);
-	const yield_$fromClause$named: Overlay.Routes<Builders>['yield_$fromClause$named'] = K.yield_$fromClause$named(
-		F.buildYield,
-		yieldFromClause.named
-	);
 	const yield_$fromClause$primary$await: Overlay.Routes<Builders>['yield_$fromClause$primary$await'] =
 		K.yield_$fromClause$primary$await(F.buildYield, yieldFromClause.primary.await);
 	const yield_$fromClause$primary$binary: Overlay.Routes<Builders>['yield_$fromClause$primary$binary'] =
@@ -1449,8 +1432,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		K.yield_$fromClause$primary$parenthesized(F.buildYield, yieldFromClause.primary.parenthesized);
 	const yield_$fromClause$primary$generator: Overlay.Routes<Builders>['yield_$fromClause$primary$generator'] =
 		K.yield_$fromClause$primary$generator(F.buildYield, yieldFromClause.primary.generator);
-	const yield_$fromClause$named$identifier: Overlay.Routes<Builders>['yield_$fromClause$named$identifier'] =
-		K.yield_$fromClause$named$identifier(F.buildYield, yieldFromClause.named.identifier);
 	const yield_$primary$await: Overlay.Routes<Builders>['yield_$primary$await'] = K.yield_$primary$await(
 		F.buildYield,
 		primaryExpression.await
@@ -1521,10 +1502,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		F.buildYield,
 		primaryExpression.generator
 	);
-	const yield_$named$identifier: Overlay.Routes<Builders>['yield_$named$identifier'] = K.yield_$named$identifier(
-		F.buildYield,
-		namedExpression.identifier
-	);
 	const yield_: Overlay.Routes<Builders>['yield_'] = Object.freeze(
 		Object.assign(delegate($at('buildYield')), {
 			fromClause: Object.freeze(
@@ -1555,10 +1532,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 						parenthesized: yield_$fromClause$primary$parenthesized,
 						generator: yield_$fromClause$primary$generator
 					} as const),
-					conditional: yield_$fromClause$conditional,
-					named: Object.freeze(
-						Object.assign(yield_$fromClause$named, { identifier: yield_$fromClause$named$identifier } as const)
-					)
+					conditional: yield_$fromClause$conditional
 				} as const)
 			),
 			comparison: yield_$comparison,
@@ -1588,7 +1562,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 				generator: yield_$primary$generator
 			} as const),
 			conditional: yield_$conditional,
-			named: Object.freeze(Object.assign(yield_$named, { identifier: yield_$named$identifier } as const)),
 			expressionList: yield_$expressionList
 		} as const)
 	);
@@ -1604,10 +1577,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		K.expressionStatement$lambda(F.buildExpressionStatement, $at('buildLambda'));
 	const expressionStatement$conditional: Overlay.Routes<Builders>['expressionStatement$conditional'] =
 		K.expressionStatement$conditional(F.buildExpressionStatement, $at('buildConditionalExpression'));
-	const expressionStatement$named: Overlay.Routes<Builders>['expressionStatement$named'] = K.expressionStatement$named(
-		F.buildExpressionStatement,
-		$at('buildNamedExpression')
-	);
 	const expressionStatement$tuple: Overlay.Routes<Builders>['expressionStatement$tuple'] = K.expressionStatement$tuple(
 		F.buildExpressionStatement,
 		$at('buildExpressionStatementTuple')
@@ -1669,8 +1638,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		K.expressionStatement$primary$parenthesized(F.buildExpressionStatement, primaryExpression.parenthesized);
 	const expressionStatement$primary$generator: Overlay.Routes<Builders>['expressionStatement$primary$generator'] =
 		K.expressionStatement$primary$generator(F.buildExpressionStatement, primaryExpression.generator);
-	const expressionStatement$named$identifier: Overlay.Routes<Builders>['expressionStatement$named$identifier'] =
-		K.expressionStatement$named$identifier(F.buildExpressionStatement, namedExpression.identifier);
 	const expressionStatement$yield$fromClause: Overlay.Routes<Builders>['expressionStatement$yield$fromClause'] =
 		K.expressionStatement$yield$fromClause(F.buildExpressionStatement, yield_.fromClause);
 	const expressionStatement$yield$comparison: Overlay.Routes<Builders>['expressionStatement$yield$comparison'] =
@@ -1683,8 +1650,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		K.expressionStatement$yield$lambda(F.buildExpressionStatement, yield_.lambda);
 	const expressionStatement$yield$conditional: Overlay.Routes<Builders>['expressionStatement$yield$conditional'] =
 		K.expressionStatement$yield$conditional(F.buildExpressionStatement, yield_.conditional);
-	const expressionStatement$yield$named: Overlay.Routes<Builders>['expressionStatement$yield$named'] =
-		K.expressionStatement$yield$named(F.buildExpressionStatement, yield_.named);
 	const expressionStatement$yield$expressionList: Overlay.Routes<Builders>['expressionStatement$yield$expressionList'] =
 		K.expressionStatement$yield$expressionList(F.buildExpressionStatement, yield_.expressionList);
 	const expressionStatement$yield$fromClause$comparison: Overlay.Routes<Builders>['expressionStatement$yield$fromClause$comparison'] =
@@ -1697,8 +1662,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		K.expressionStatement$yield$fromClause$lambda(F.buildExpressionStatement, yield_.fromClause.lambda);
 	const expressionStatement$yield$fromClause$conditional: Overlay.Routes<Builders>['expressionStatement$yield$fromClause$conditional'] =
 		K.expressionStatement$yield$fromClause$conditional(F.buildExpressionStatement, yield_.fromClause.conditional);
-	const expressionStatement$yield$fromClause$named: Overlay.Routes<Builders>['expressionStatement$yield$fromClause$named'] =
-		K.expressionStatement$yield$fromClause$named(F.buildExpressionStatement, yield_.fromClause.named);
 	const expressionStatement$yield$fromClause$primary$await: Overlay.Routes<Builders>['expressionStatement$yield$fromClause$primary$await'] =
 		K.expressionStatement$yield$fromClause$primary$await(F.buildExpressionStatement, yield_.fromClause.primary.await);
 	const expressionStatement$yield$fromClause$primary$binary: Overlay.Routes<Builders>['expressionStatement$yield$fromClause$primary$binary'] =
@@ -1772,11 +1735,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 			F.buildExpressionStatement,
 			yield_.fromClause.primary.generator
 		);
-	const expressionStatement$yield$fromClause$named$identifier: Overlay.Routes<Builders>['expressionStatement$yield$fromClause$named$identifier'] =
-		K.expressionStatement$yield$fromClause$named$identifier(
-			F.buildExpressionStatement,
-			yield_.fromClause.named.identifier
-		);
 	const expressionStatement$yield$primary$await: Overlay.Routes<Builders>['expressionStatement$yield$primary$await'] =
 		K.expressionStatement$yield$primary$await(F.buildExpressionStatement, yield_.primary.await);
 	const expressionStatement$yield$primary$binary: Overlay.Routes<Builders>['expressionStatement$yield$primary$binary'] =
@@ -1823,8 +1781,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		K.expressionStatement$yield$primary$parenthesized(F.buildExpressionStatement, yield_.primary.parenthesized);
 	const expressionStatement$yield$primary$generator: Overlay.Routes<Builders>['expressionStatement$yield$primary$generator'] =
 		K.expressionStatement$yield$primary$generator(F.buildExpressionStatement, yield_.primary.generator);
-	const expressionStatement$yield$named$identifier: Overlay.Routes<Builders>['expressionStatement$yield$named$identifier'] =
-		K.expressionStatement$yield$named$identifier(F.buildExpressionStatement, yield_.named.identifier);
 	const expressionStatement: Overlay.Routes<Builders>['expressionStatement'] = Object.freeze(
 		Object.assign(delegate($at('buildExpressionStatement')), {
 			comparison: expressionStatement$comparison,
@@ -1854,9 +1810,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 				generator: expressionStatement$primary$generator
 			} as const),
 			conditional: expressionStatement$conditional,
-			named: Object.freeze(
-				Object.assign(expressionStatement$named, { identifier: expressionStatement$named$identifier } as const)
-			),
 			tuple: expressionStatement$tuple,
 			untyped: expressionStatement$untyped,
 			uninitialized: expressionStatement$uninitialized,
@@ -1892,12 +1845,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 								parenthesized: expressionStatement$yield$fromClause$primary$parenthesized,
 								generator: expressionStatement$yield$fromClause$primary$generator
 							} as const),
-							conditional: expressionStatement$yield$fromClause$conditional,
-							named: Object.freeze(
-								Object.assign(expressionStatement$yield$fromClause$named, {
-									identifier: expressionStatement$yield$fromClause$named$identifier
-								} as const)
-							)
+							conditional: expressionStatement$yield$fromClause$conditional
 						} as const)
 					),
 					comparison: expressionStatement$yield$comparison,
@@ -1927,11 +1875,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 						generator: expressionStatement$yield$primary$generator
 					} as const),
 					conditional: expressionStatement$yield$conditional,
-					named: Object.freeze(
-						Object.assign(expressionStatement$yield$named, {
-							identifier: expressionStatement$yield$named$identifier
-						} as const)
-					),
 					expressionList: expressionStatement$yield$expressionList
 				} as const)
 			)
@@ -1953,10 +1896,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 	);
 	const returnStatement$conditional: Overlay.Routes<Builders>['returnStatement$conditional'] =
 		K.returnStatement$conditional(F.buildReturnStatement, $at('buildConditionalExpression'));
-	const returnStatement$named: Overlay.Routes<Builders>['returnStatement$named'] = K.returnStatement$named(
-		F.buildReturnStatement,
-		$at('buildNamedExpression')
-	);
 	const returnStatement$expressionList: Overlay.Routes<Builders>['returnStatement$expressionList'] =
 		K.returnStatement$expressionList(F.buildReturnStatement, $at('buildExpressionList'));
 	const returnStatement$primary$await: Overlay.Routes<Builders>['returnStatement$primary$await'] =
@@ -2002,8 +1941,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		K.returnStatement$primary$parenthesized(F.buildReturnStatement, primaryExpression.parenthesized);
 	const returnStatement$primary$generator: Overlay.Routes<Builders>['returnStatement$primary$generator'] =
 		K.returnStatement$primary$generator(F.buildReturnStatement, primaryExpression.generator);
-	const returnStatement$named$identifier: Overlay.Routes<Builders>['returnStatement$named$identifier'] =
-		K.returnStatement$named$identifier(F.buildReturnStatement, namedExpression.identifier);
 	const returnStatement: Overlay.Routes<Builders>['returnStatement'] = Object.freeze(
 		Object.assign(delegate($at('buildReturnStatement')), {
 			comparison: returnStatement$comparison,
@@ -2033,9 +1970,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 				generator: returnStatement$primary$generator
 			} as const),
 			conditional: returnStatement$conditional,
-			named: Object.freeze(
-				Object.assign(returnStatement$named, { identifier: returnStatement$named$identifier } as const)
-			),
 			expressionList: returnStatement$expressionList
 		} as const)
 	);
@@ -2055,10 +1989,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 	);
 	const deleteStatement$conditional: Overlay.Routes<Builders>['deleteStatement$conditional'] =
 		K.deleteStatement$conditional(F.buildDeleteStatement, $at('buildConditionalExpression'));
-	const deleteStatement$named: Overlay.Routes<Builders>['deleteStatement$named'] = K.deleteStatement$named(
-		F.buildDeleteStatement,
-		$at('buildNamedExpression')
-	);
 	const deleteStatement$expressionList: Overlay.Routes<Builders>['deleteStatement$expressionList'] =
 		K.deleteStatement$expressionList(F.buildDeleteStatement, $at('buildExpressionList'));
 	const deleteStatement$primary$await: Overlay.Routes<Builders>['deleteStatement$primary$await'] =
@@ -2104,8 +2034,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		K.deleteStatement$primary$parenthesized(F.buildDeleteStatement, primaryExpression.parenthesized);
 	const deleteStatement$primary$generator: Overlay.Routes<Builders>['deleteStatement$primary$generator'] =
 		K.deleteStatement$primary$generator(F.buildDeleteStatement, primaryExpression.generator);
-	const deleteStatement$named$identifier: Overlay.Routes<Builders>['deleteStatement$named$identifier'] =
-		K.deleteStatement$named$identifier(F.buildDeleteStatement, namedExpression.identifier);
 	const deleteStatement: Overlay.Routes<Builders>['deleteStatement'] = Object.freeze(
 		Object.assign(delegate($at('buildDeleteStatement')), {
 			comparison: deleteStatement$comparison,
@@ -2135,9 +2063,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 				generator: deleteStatement$primary$generator
 			} as const),
 			conditional: deleteStatement$conditional,
-			named: Object.freeze(
-				Object.assign(deleteStatement$named, { identifier: deleteStatement$named$identifier } as const)
-			),
 			expressionList: deleteStatement$expressionList
 		} as const)
 	);
@@ -2159,10 +2084,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 	);
 	const raiseStatement$conditional: Overlay.Routes<Builders>['raiseStatement$conditional'] =
 		K.raiseStatement$conditional($at('buildRaiseStatement'), $at('buildConditionalExpression'));
-	const raiseStatement$named: Overlay.Routes<Builders>['raiseStatement$named'] = K.raiseStatement$named(
-		$at('buildRaiseStatement'),
-		$at('buildNamedExpression')
-	);
 	const raiseStatement$expressionList: Overlay.Routes<Builders>['raiseStatement$expressionList'] =
 		K.raiseStatement$expressionList($at('buildRaiseStatement'), $at('buildExpressionList'));
 	const raiseStatement$primary$await: Overlay.Routes<Builders>['raiseStatement$primary$await'] =
@@ -2208,8 +2129,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		K.raiseStatement$primary$parenthesized($at('buildRaiseStatement'), primaryExpression.parenthesized);
 	const raiseStatement$primary$generator: Overlay.Routes<Builders>['raiseStatement$primary$generator'] =
 		K.raiseStatement$primary$generator($at('buildRaiseStatement'), primaryExpression.generator);
-	const raiseStatement$named$identifier: Overlay.Routes<Builders>['raiseStatement$named$identifier'] =
-		K.raiseStatement$named$identifier($at('buildRaiseStatement'), namedExpression.identifier);
 	const raiseStatement: Overlay.Routes<Builders>['raiseStatement'] = Object.freeze(
 		Object.assign(delegate($at('buildRaiseStatement')), {
 			comparison: raiseStatement$comparison,
@@ -2239,9 +2158,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 				generator: raiseStatement$primary$generator
 			} as const),
 			conditional: raiseStatement$conditional,
-			named: Object.freeze(
-				Object.assign(raiseStatement$named, { identifier: raiseStatement$named$identifier } as const)
-			),
 			expressionList: raiseStatement$expressionList
 		} as const)
 	);
@@ -2259,7 +2175,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		F.buildType,
 		$at('buildConditionalExpression')
 	);
-	const type$named: Overlay.Routes<Builders>['type$named'] = K.type$named(F.buildType, $at('buildNamedExpression'));
 	const type$splatType: Overlay.Routes<Builders>['type$splatType'] = K.type$splatType(
 		F.buildType,
 		$at('buildSplatType')
@@ -2350,10 +2265,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		F.buildType,
 		primaryExpression.generator
 	);
-	const type$named$identifier: Overlay.Routes<Builders>['type$named$identifier'] = K.type$named$identifier(
-		F.buildType,
-		namedExpression.identifier
-	);
 	const type: Overlay.Routes<Builders>['type'] = Object.freeze(
 		Object.assign(delegate($at('buildType')), {
 			comparison: type$comparison,
@@ -2383,7 +2294,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 				generator: type$primary$generator
 			} as const),
 			conditional: type$conditional,
-			named: Object.freeze(Object.assign(type$named, { identifier: type$named$identifier } as const)),
 			splatType: type$splatType,
 			genericType: type$genericType,
 			unionType: type$unionType,
@@ -2415,8 +2325,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		boolean: $at('buildBooleanOperator'),
 		lambda: $at('buildLambda'),
 		primary: primaryExpression,
-		conditional: $at('buildConditionalExpression'),
-		named: namedExpression
+		conditional: $at('buildConditionalExpression')
 	} as const);
 	return Object.freeze({
 		module: $at('buildModule'),

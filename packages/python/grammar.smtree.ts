@@ -83,6 +83,7 @@ const SPLAT_OUTSIDE_SEQUENCE_WITNESSES = [
 	{ text: 'match x:\n    case {"k": *a}:\n        pass\n', form: [{ symbol: 'splat_pattern' }], kind: 'case_pattern', production: SPLAT_PRODUCTION },
 	{ text: 'match x:\n    case *a | b:\n        pass\n', form: [{ symbol: 'splat_pattern' }], kind: 'case_pattern', production: SPLAT_PRODUCTION }
 ] as const;
+const expressionOrNamed = ($: any) => choice($.expression, $.named_expression);
 const WITH_PARENTHESES = ($: any, member: any) => choice(member, $.parenthesized_pattern);
 const caseTupleElements = ($: any) => tupleElements(field('item', choice($.case_pattern, $.splat_pattern_list)));
 const PARENTHESIZED_PATTERN_GAP = [
@@ -115,12 +116,16 @@ const ASSIGNMENT_PRODUCTION =
 	'CPython assignment: (star_targets "=")+ (yield_expr | star_expressions) | single_target augassign ~ (yield_expr | star_expressions) | single_target ":" expression ["=" annotated_rhs]; annotated_rhs: yield_expr | star_expressions';
 
 const RIGHT_HAND_SIDE_WITNESSES = [
+	{ text: 'x = a, y := b\n', form: [{ symbol: '_left_hand_side' }, '=', { symbol: 'expression_list' }], kind: 'assignment', production: ASSIGNMENT_PRODUCTION },
 	{ text: 'x += y = 1\n', form: [{ symbol: '_left_hand_side' }, '+=', { symbol: 'assignment' }], kind: 'augmented_assignment', production: ASSIGNMENT_PRODUCTION },
 	{ text: 'x += y += 1\n', form: [{ symbol: '_left_hand_side' }, '+=', { symbol: 'augmented_assignment' }], kind: 'augmented_assignment', production: ASSIGNMENT_PRODUCTION },
 	{ text: 'x: int = y = 1\n', form: [{ symbol: '_left_hand_side' }, ':', { symbol: 'type' }, '=', { symbol: 'assignment' }], kind: 'assignment', production: ASSIGNMENT_PRODUCTION }
 ] as const;
 
+const FORMAT_AFTER_LIST_MISREAD = [{ text: 'x = f"{a, b:=5}"\n', form: [{ symbol: 'expression' }, ',', { symbol: 'named_expression' }], kind: 'format_specifier', nodeText: ':=5' }] as const;
+
 const ASSIGNMENT_WITNESSES = [
+	{ text: 'x = y: int = 1\n', form: [{ symbol: '_left_hand_side' }, '=', { symbol: 'assignment' }], kind: 'assignment', production: ASSIGNMENT_PRODUCTION },
 	{ text: 'x = y += 1\n', form: [{ symbol: '_left_hand_side' }, '=', { symbol: 'augmented_assignment' }], kind: 'assignment', production: ASSIGNMENT_PRODUCTION }
 ] as const;
 
@@ -292,6 +297,14 @@ const LAZY_IMPORT_WITNESSES = {
 
 const AS_BINDING_PRODUCTION =
 	'CPython grammar: `as` binds a target only in a with item (with_item: expression "as" star_target), an except clause (except_block: "except" expression "as" NAME), an import alias (dotted_as_name, import_from_as_name) and a case pattern (as_pattern: or_pattern "as" pattern_capture_target); no expression rule holds `as`, so CPython rejects `x = a as b` and `f(a as b)` with "invalid syntax"';
+
+const NAMED_EXPRESSION_PRODUCTION =
+	'CPython grammar: `:=` stands in a named_expression (named_expression: NAME ":=" expression | expression), which only an item between brackets, the condition of an if, elif, while and case, the subject of a match and a decorator take; every other rule takes an expression, which holds no `:=`, so CPython rejects `x = y := a` and `lambda: y := a` with "invalid syntax"';
+
+const NAMED_EXPRESSION_WITNESSES = [
+	{ text: 'x = y := a\n', form: [{ symbol: '_left_hand_side' }, '=', { symbol: 'named_expression' }], kind: 'assignment', production: NAMED_EXPRESSION_PRODUCTION },
+	{ text: 'f(k=y := a)\n', form: [{ symbol: 'identifier' }, '=', { symbol: 'named_expression' }], kind: 'keyword_argument', production: NAMED_EXPRESSION_PRODUCTION }
+] as const;
 
 const AS_OUTSIDE_WITH_WITNESSES = [
 	{ text: 'x = a as b\n', form: [{ symbol: '_left_hand_side' }, '=', { symbol: 'as_pattern' }], kind: 'assignment', production: AS_BINDING_PRODUCTION },
@@ -465,14 +478,14 @@ export default grammar(enrich(base), wire({
 		list_splat_pattern: { 1: field('target') },
 		dictionary_splat_pattern: { 1: field('target') },
 		typed_parameter: { 0: field('name') },
-		parenthesized_expression: { 1: field('expression') },
+		parenthesized_expression: { 1: ($) => field('expression', choice(expressionOrNamed($), $.yield)) },
 		// See docs/python-grammar-semmetree-glossary.md::case_pattern
 		case_pattern: { 0: alias('case_as_pattern') },
 		// See docs/python-grammar-semmetree-glossary.md::comprehension_clauses
-		list_comprehension: [{ 1: ($) => field('body', choice($.expression, $.list_splat)), 2: comprehensionClauses }, { 2: field('clauses') }],
+		list_comprehension: [{ 1: ($) => field('body', choice(expressionOrNamed($), $.list_splat)), 2: comprehensionClauses }, { 2: field('clauses') }],
 		dictionary_comprehension: [{ 1: ($) => field('body', choice($.pair, $.dictionary_splat)), 2: comprehensionClauses }, { 2: field('clauses') }],
-		set_comprehension: [{ 1: ($) => field('body', choice($.expression, $.list_splat)), 2: comprehensionClauses }, { 2: field('clauses') }],
-		generator_expression: [{ 1: ($) => field('body', choice($.expression, $.list_splat)), 2: comprehensionClauses }, { 2: field('clauses') }],
+		set_comprehension: [{ 1: ($) => field('body', choice(expressionOrNamed($), $.list_splat)), 2: comprehensionClauses }, { 2: field('clauses') }],
+		generator_expression: [{ 1: ($) => field('body', choice(expressionOrNamed($), $.list_splat)), 2: comprehensionClauses }, { 2: field('clauses') }],
 		integer: {
 			'0/0/0/0': field('radix_prefix'),
 			'0/1/0/0': field('radix_prefix'),
@@ -651,14 +664,17 @@ export default grammar(enrich(base), wire({
 			1: ($) => field('name', $.identifier)
 		},
 		if_statement: [
-			{ 4: ($) => optional(field('alternative', choice($.elif_clause, $.else_clause))), 5: blank() },
+			{ 1: ($) => field('condition', expressionOrNamed($)), 4: ($) => optional(field('alternative', choice($.elif_clause, $.else_clause))), 5: blank() },
 			{ '4/0/0/1': arm.default }
 		],
 		elif_clause: [
-			{ 3: ($) => seq(field('consequence', $._suite), optional(field('alternative', choice($.elif_clause, $.else_clause)))) },
+			{ 1: ($) => field('condition', expressionOrNamed($)), 3: ($) => seq(field('consequence', $._suite), optional(field('alternative', choice($.elif_clause, $.else_clause)))) },
 			{ '3/1/0/0/1': arm.default }
 		],
-		if_clause: { 1: field('condition') },
+		if_clause: { 1: ($) => field('condition', expressionOrNamed($)) },
+		while_statement: { 1: ($) => field('condition', expressionOrNamed($)) },
+		argument_list_elements: { 'item:': ($, item) => choice(item, $.named_expression) },
+		_collection_elements: { 'item:': ($, item) => choice(item, $.named_expression) },
 		print_statement: { '(print_statement_plain)': arm.default },
 
 		assignment: { '1/0': variant('untyped'), '1/1': variant('uninitialized'), '1/2': variant('typed') },
@@ -667,8 +683,9 @@ export default grammar(enrich(base), wire({
 			1: variant('tuple')
 		},
 		expression_statement_tuple: { 'item:': ($) => choice($.expression, $.list_splat) },
-		expression_list: { 'item:': ($) => choice($.expression, $.list_splat) },
-		subscripts: { 'subscript:': ($) => choice($.expression, $.slice, $.list_splat) },
+		expression_list: { 'item:': ($) => choice(expressionOrNamed($), $.list_splat) },
+		_expressions: { '(expression_list)': ($) => alias($._expression_list_without_named, $.expression_list) },
+		subscripts: { 'subscript:': ($) => choice(expressionOrNamed($), $.slice, $.list_splat) },
 
 		with_clause: [
 			{ '1/0': () => prec.dynamic(1, '(') },
@@ -737,7 +754,7 @@ export default grammar(enrich(base), wire({
 			return choice(
 				prec.dynamic(1, variant('plain', seq(at, path, end), { default: true })),
 				prec.dynamic(1, variant('call', seq(at, path, field('arguments', $.argument_list), end))),
-				variant('expression', seq(at, field('expression', $.expression), end))
+				variant('expression', seq(at, field('expression', expressionOrNamed($)), end))
 			);
 		}),
 		_decorator_dotted_name: vocabulary(($) => decoratorName('_decorator_dotted_name', seq(field('qualifier', decoratorQualifier($)), field('name', $.identifier)))),
@@ -755,22 +772,24 @@ export default grammar(enrich(base), wire({
 			)
 		),
 		for_in_clause: reauthored('accepts-invalid-syntax', COMPREHENSION_FOR_WITNESSES, ($, original) => edit(original, { 4: field('right', $._disjunction), 5: blank() })),
-		match_statement: reauthored('rejects-valid-syntax', MATCH_SUBJECT_WITNESSES, ($, original) => edit(original, { 1: field('subject', $._expressions) })),
+		match_statement: reauthored('rejects-valid-syntax', MATCH_SUBJECT_WITNESSES, ($, original) => edit(original, { 1: field('subject', choice(expressionOrNamed($), $.expression_list)) })),
+		_expression_list_without_named: vocabulary({ serves: 'expression' }, () => edit(copy('expression_list', { name: '_expression_list_without_named' }), { 'item:': ($) => choice($.expression, $.list_splat) })),
 		with_item: reauthored('misreads-valid-syntax', WITH_TUPLE_MISREAD, ($, original) =>
 			edit(original, { 0: field('value', edit(copy('expression', { name: '_expression_without_named' }), { '.': narrow.except(match('named_expression')) })) })
 		),
 		_match_block: reauthored('accepts-invalid-syntax', MATCH_BLOCK_WITNESSES, ($, original) => original.members[0]),
-		expression: reauthored('accepts-invalid-syntax', AS_OUTSIDE_WITH_WITNESSES, ($, original) => edit(original, { '.': narrow.except(match('as_pattern')) })),
+		expression: reauthored('accepts-invalid-syntax', [...AS_OUTSIDE_WITH_WITNESSES, ...NAMED_EXPRESSION_WITNESSES], ($, original) => edit(original, { '.': narrow.except(match('as_pattern'), match('named_expression')) })),
 		primary_expression: reauthored('misreads-valid-syntax', STAR_OPERAND_MISREAD, ($, original) => edit(original, { '.': narrow.except(match('list_splat_pattern')) })),
 		binary_operator: reauthored('misreads-valid-syntax', BITWISE_ORDER_MISREAD, ($, original) =>
 			choice(...original.members.map((arm: any) => (arm.value in BITWISE_RANKS ? prec.left(BITWISE_RANKS[arm.value]!, arm.content) : arm)))
 		),
 		await: reauthored('misreads-valid-syntax', AWAIT_OPERAND_MISREAD, ($) => prec.right(UPSTREAM_CALL, seq('await', field('expression', $.primary_expression)))),
 		_right_hand_side: reauthored('accepts-invalid-syntax', RIGHT_HAND_SIDE_WITNESSES, ($) =>
-			choice($.expression, $.expression_list, prec.dynamic(-1, $.pattern_list), $.yield)
+			choice($.expression, alias($._expression_list_without_named, $.expression_list), $.yield)
 		),
+		_f_expression: reauthored('misreads-valid-syntax', FORMAT_AFTER_LIST_MISREAD, ($) => choice($.expression, alias($._expression_list_without_named, $.expression_list), $.yield)),
 		assignment: reauthored('accepts-invalid-syntax', ASSIGNMENT_WITNESSES, ($, original) =>
-			edit(original, { '1/0/1': field('right', choice($._right_hand_side, $.assignment)) })
+			edit(original, { '1/0/1': field('right', choice($._right_hand_side, $.assignment_untyped)) })
 		),
 		function_definition: reauthored(
 			[
@@ -800,7 +819,7 @@ export default grammar(enrich(base), wire({
 			seq(field('item', $.type_param), repeat(seq(',', field('item', $.type_param))), optional(','))
 		),
 		type: reauthored('semantic-gap', ANNOTATION_UNION_GAP, ($, original) =>
-			choice(prec(1, edit(copy('expression', { name: '_annotation_expression' }), { '.': narrow.except(match('as_pattern')) })), ...original.members.slice(1))
+			choice(prec(1, edit(copy('expression', { name: '_annotation_expression' }), { '.': narrow.except(match('as_pattern'), match('named_expression')) })), ...original.members.slice(1))
 		),
 		union_type: reauthored('semantic-gap', UNION_TYPES_GAP, ($) => {
 			const type = field('type', alias($._union_member, $.type));
@@ -851,7 +870,7 @@ export default grammar(enrich(base), wire({
 				)
 		),
 		// See docs/python-grammar-semmetree-glossary.md::tuple
-		_tuple_elements: vocabulary(($) => tupleElements(field('item', choice($.expression, $.yield, $.list_splat, $.parenthesized_list_splat)))),
+		_tuple_elements: vocabulary(($) => tupleElements(field('item', choice(expressionOrNamed($), $.yield, $.list_splat, $.parenthesized_list_splat)))),
 		tuple: reauthored(
 			'accepts-other-kind',
 			[{ text: '(a)', form: ['(', { symbol: 'expression' }, ')'], kind: 'parenthesized_expression' }],

@@ -1157,10 +1157,20 @@ function objectNamedExpressionLhs$view(
 	return node;
 }
 
-export function buildReturnStatement<V extends Admit<T.Expression | T.ExpressionList>>(
+export function buildReturnStatement<
+	V extends Admit<
+		| T.Expression
+		| { readonly $type: TSKindId.ExpressionList; readonly elements: () => NonEmptyArray<T.Expression | T.ListSplat> }
+	>
+>(
 	...value: [value?: V] & RefuseUndeclared<V, RefusedWordsAt<T.ReturnStatement, 'expressions'>>
 ): T.ReturnStatement.Bound;
-export function buildReturnStatement(value?: Admit<T.Expression | T.ExpressionList>): T.ReturnStatement.Bound {
+export function buildReturnStatement(
+	value?: Admit<
+		| T.Expression
+		| { readonly $type: TSKindId.ExpressionList; readonly elements: () => NonEmptyArray<T.Expression | T.ListSplat> }
+	>
+): T.ReturnStatement.Bound {
 	const { _expressions } = D.buildReturnStatement$data(value);
 	const handle = currentHandle();
 	const start = startOf(handle);
@@ -1207,10 +1217,18 @@ function objectReturnStatement$view(
 	return node;
 }
 
-export function buildDeleteStatement<V extends Admit<T.Expression | T.ExpressionList>>(
-	value: V & RefuseUndeclared<V, RefusedWordsAt<T.DeleteStatement, 'expressions'>>
-): T.DeleteStatement.Bound;
-export function buildDeleteStatement(value: Admit<T.Expression | T.ExpressionList>): T.DeleteStatement.Bound {
+export function buildDeleteStatement<
+	V extends Admit<
+		| T.Expression
+		| { readonly $type: TSKindId.ExpressionList; readonly elements: () => NonEmptyArray<T.Expression | T.ListSplat> }
+	>
+>(value: V & RefuseUndeclared<V, RefusedWordsAt<T.DeleteStatement, 'expressions'>>): T.DeleteStatement.Bound;
+export function buildDeleteStatement(
+	value: Admit<
+		| T.Expression
+		| { readonly $type: TSKindId.ExpressionList; readonly elements: () => NonEmptyArray<T.Expression | T.ListSplat> }
+	>
+): T.DeleteStatement.Bound {
 	const { _expressions } = D.buildDeleteStatement$data(value);
 	const handle = currentHandle();
 	const start = startOf(handle);
@@ -2110,10 +2128,10 @@ function objectWithStatement$view(data: NodeData, handle: EngineHandle | undefin
 	return node;
 }
 
-export function buildWithItem<V extends Admit<Exclude<T.Expression, T.NamedExpression> | T.AsPattern>>(
+export function buildWithItem<V extends Admit<T.Expression | T.AsPattern>>(
 	value: V & RefuseUndeclared<V, RefusedWordsAt<T.WithItem, 'value'>>
 ): T.WithItem.Bound;
-export function buildWithItem(value: Admit<Exclude<T.Expression, T.NamedExpression> | T.AsPattern>): T.WithItem.Bound {
+export function buildWithItem(value: Admit<T.Expression | T.AsPattern>): T.WithItem.Bound {
 	const { _value } = D.buildWithItem$data(value);
 	const handle = currentHandle();
 	const start = startOf(handle);
@@ -3235,7 +3253,9 @@ export function buildArgumentList<V extends Admit<T.ArgumentListElements>>(
 ): ReturnType<typeof _buildArgumentList>;
 export function buildArgumentList<
 	A extends NonEmptyArgs<
-		Admit<T.Expression | T.ListSplat | T.DictionarySplat | T.ParenthesizedListSplat | T.KeywordArgument>
+		Admit<
+			T.Expression | T.ListSplat | T.DictionarySplat | T.ParenthesizedListSplat | T.KeywordArgument | T.NamedExpression
+		>
 	>
 >(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
@@ -3243,14 +3263,25 @@ export function buildArgumentList<
 ): ReturnType<typeof _buildArgumentList>;
 export function buildArgumentList<
 	A extends NonEmptyArgs<
-		Admit<T.Expression | T.ListSplat | T.DictionarySplat | T.ParenthesizedListSplat | T.KeywordArgument>
+		Admit<
+			T.Expression | T.ListSplat | T.DictionarySplat | T.ParenthesizedListSplat | T.KeywordArgument | T.NamedExpression
+		>
 	>
 >(
 	...elements: A & RefuseUndeclared<A, RefusedWordsAt<T.ArgumentListElements, 'items'>>
 ): ReturnType<typeof _buildArgumentList>;
 export function buildArgumentList<
 	V extends ListItems<
-		NonEmptyArgs<Admit<T.Expression | T.ListSplat | T.DictionarySplat | T.ParenthesizedListSplat | T.KeywordArgument>>
+		NonEmptyArgs<
+			Admit<
+				| T.Expression
+				| T.ListSplat
+				| T.DictionarySplat
+				| T.ParenthesizedListSplat
+				| T.KeywordArgument
+				| T.NamedExpression
+			>
+		>
 	>
 >(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
@@ -3258,19 +3289,32 @@ export function buildArgumentList<
 ): ReturnType<typeof _buildArgumentList>;
 export function buildArgumentList<
 	V extends ListItems<
-		NonEmptyArgs<Admit<T.Expression | T.ListSplat | T.DictionarySplat | T.ParenthesizedListSplat | T.KeywordArgument>>
+		NonEmptyArgs<
+			Admit<
+				| T.Expression
+				| T.ListSplat
+				| T.DictionarySplat
+				| T.ParenthesizedListSplat
+				| T.KeywordArgument
+				| T.NamedExpression
+			>
+		>
 	>
 >(
 	elements: V & RefuseUndeclared<V, RefusedWordsAt<T.ArgumentListElements, 'items'>>
 ): ReturnType<typeof _buildArgumentList>;
 export function buildArgumentList<
-	A extends Admit<T.Expression | T.ListSplat | T.DictionarySplat | T.ParenthesizedListSplat | T.KeywordArgument>[]
+	A extends Admit<
+		T.Expression | T.ListSplat | T.DictionarySplat | T.ParenthesizedListSplat | T.KeywordArgument | T.NamedExpression
+	>[]
 >(
 	...elements: A & RefuseUndeclared<A, RefusedWordsAt<T.ArgumentListElements, 'items'>>
 ): ReturnType<typeof _buildArgumentList>;
 export function buildArgumentList<
 	V extends ListItems<
-		Admit<T.Expression | T.ListSplat | T.DictionarySplat | T.ParenthesizedListSplat | T.KeywordArgument>[]
+		Admit<
+			T.Expression | T.ListSplat | T.DictionarySplat | T.ParenthesizedListSplat | T.KeywordArgument | T.NamedExpression
+		>[]
 	>
 >(
 	elements: V & RefuseUndeclared<V, RefusedWordsAt<T.ArgumentListElements, 'items'>>
@@ -3505,20 +3549,24 @@ function objectBlock$view(data: NodeData, handle: EngineHandle | undefined, rout
 	return node;
 }
 
-export function buildExpressionList<A extends NonEmptyArgs<Admit<T.Expression | T.ListSplat>>>(
+export function buildExpressionList<A extends NonEmptyArgs<Admit<T.Expression | T.NamedExpression | T.ListSplat>>>(
 	...elements: A & RefuseUndeclared<A, RefusedWordsAt<T.ExpressionList, 'elements'>>
-): ReturnType<typeof _buildExpressionList>;
-export function buildExpressionList<V extends ListItems<NonEmptyArgs<Admit<T.Expression | T.ListSplat>>>>(
+): FoldBuilt<{ readonly elements: A }, TSKindId.ExpressionList, T.FoldFacts>;
+export function buildExpressionList<
+	V extends ListItems<NonEmptyArgs<Admit<T.Expression | T.NamedExpression | T.ListSplat>>>
+>(
 	elements: V & RefuseUndeclared<V, RefusedWordsAt<T.ExpressionList, 'elements'>>
-): ReturnType<typeof _buildExpressionList>;
-export function buildExpressionList<A extends NonEmptyArgs<Admit<T.Expression | T.ListSplat>>>(
+): FoldBuilt<{ readonly elements: V }, TSKindId.ExpressionList, T.FoldFacts>;
+export function buildExpressionList<A extends NonEmptyArgs<Admit<T.Expression | T.NamedExpression | T.ListSplat>>>(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	...elements: A & RefuseUndeclared<A, RefusedWordsAt<T.ExpressionList, 'elements'>>
-): ReturnType<typeof _buildExpressionList>;
-export function buildExpressionList<V extends ListItems<NonEmptyArgs<Admit<T.Expression | T.ListSplat>>>>(
+): FoldBuilt<{ readonly elements: A }, TSKindId.ExpressionList, T.FoldFacts>;
+export function buildExpressionList<
+	V extends ListItems<NonEmptyArgs<Admit<T.Expression | T.NamedExpression | T.ListSplat>>>
+>(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	elements: V & RefuseUndeclared<V, RefusedWordsAt<T.ExpressionList, 'elements'>>
-): ReturnType<typeof _buildExpressionList>;
+): FoldBuilt<{ readonly elements: V }, TSKindId.ExpressionList, T.FoldFacts>;
 export function buildExpressionList(...args: unknown[]) {
 	const _optsFirst =
 		typeof args[0] === 'object' &&
@@ -3530,11 +3578,11 @@ export function buildExpressionList(...args: unknown[]) {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
 	const given = (_optsFirst ? args.slice(1) : args) as unknown as readonly unknown[];
-	const elements = restItems(given) as unknown as NonEmptyArray<Admit<T.Expression | T.ListSplat>>;
+	const elements = restItems(given) as unknown as NonEmptyArray<Admit<T.Expression | T.NamedExpression | T.ListSplat>>;
 	return _buildExpressionList(elements, options);
 }
 function _buildExpressionList(
-	elements: NonEmptyArray<Admit<T.Expression | T.ListSplat>>,
+	elements: NonEmptyArray<Admit<T.Expression | T.NamedExpression | T.ListSplat>>,
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.ExpressionList.Bound {
 	currentHandle()?.admit?.(TSKindId.ExpressionList, elements);
@@ -5597,10 +5645,20 @@ function objectAugmentedAssignment$view(
 	return node;
 }
 
-export function buildYield<V extends Admit<T.YieldFromClause | T.Expression | T.ExpressionList>>(
-	...value: [value?: V] & RefuseUndeclared<V, RefusedWordsAt<T.Yield, 'content'>>
-): T.Yield.Bound;
-export function buildYield(value?: Admit<T.YieldFromClause | T.Expression | T.ExpressionList>): T.Yield.Bound {
+export function buildYield<
+	V extends Admit<
+		| T.YieldFromClause
+		| T.Expression
+		| { readonly $type: TSKindId.ExpressionList; readonly elements: () => NonEmptyArray<T.Expression | T.ListSplat> }
+	>
+>(...value: [value?: V] & RefuseUndeclared<V, RefusedWordsAt<T.Yield, 'content'>>): T.Yield.Bound;
+export function buildYield(
+	value?: Admit<
+		| T.YieldFromClause
+		| T.Expression
+		| { readonly $type: TSKindId.ExpressionList; readonly elements: () => NonEmptyArray<T.Expression | T.ListSplat> }
+	>
+): T.Yield.Bound {
 	const { _content } = D.buildYield$data(value);
 	const handle = currentHandle();
 	const start = startOf(handle);
@@ -6363,28 +6421,32 @@ export function buildList<V extends Admit<T.CollectionElements>>(
 	...value: [value?: V] & RefuseUndeclared<V>
 ): ReturnType<typeof _buildList>;
 export function buildList<
-	A extends NonEmptyArgs<Admit<T.Expression | T.Yield | T.ListSplat | T.ParenthesizedListSplat>>
+	A extends NonEmptyArgs<Admit<T.Expression | T.Yield | T.ListSplat | T.ParenthesizedListSplat | T.NamedExpression>>
 >(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	...elements: A & RefuseUndeclared<A, RefusedWordsAt<T.CollectionElements, 'items'>>
 ): ReturnType<typeof _buildList>;
 export function buildList<
-	A extends NonEmptyArgs<Admit<T.Expression | T.Yield | T.ListSplat | T.ParenthesizedListSplat>>
+	A extends NonEmptyArgs<Admit<T.Expression | T.Yield | T.ListSplat | T.ParenthesizedListSplat | T.NamedExpression>>
 >(...elements: A & RefuseUndeclared<A, RefusedWordsAt<T.CollectionElements, 'items'>>): ReturnType<typeof _buildList>;
 export function buildList<
-	V extends ListItems<NonEmptyArgs<Admit<T.Expression | T.Yield | T.ListSplat | T.ParenthesizedListSplat>>>
+	V extends ListItems<
+		NonEmptyArgs<Admit<T.Expression | T.Yield | T.ListSplat | T.ParenthesizedListSplat | T.NamedExpression>>
+	>
 >(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	elements: V & RefuseUndeclared<V, RefusedWordsAt<T.CollectionElements, 'items'>>
 ): ReturnType<typeof _buildList>;
 export function buildList<
-	V extends ListItems<NonEmptyArgs<Admit<T.Expression | T.Yield | T.ListSplat | T.ParenthesizedListSplat>>>
+	V extends ListItems<
+		NonEmptyArgs<Admit<T.Expression | T.Yield | T.ListSplat | T.ParenthesizedListSplat | T.NamedExpression>>
+	>
 >(elements: V & RefuseUndeclared<V, RefusedWordsAt<T.CollectionElements, 'items'>>): ReturnType<typeof _buildList>;
-export function buildList<A extends Admit<T.Expression | T.Yield | T.ListSplat | T.ParenthesizedListSplat>[]>(
-	...elements: A & RefuseUndeclared<A, RefusedWordsAt<T.CollectionElements, 'items'>>
-): ReturnType<typeof _buildList>;
 export function buildList<
-	V extends ListItems<Admit<T.Expression | T.Yield | T.ListSplat | T.ParenthesizedListSplat>[]>
+	A extends Admit<T.Expression | T.Yield | T.ListSplat | T.ParenthesizedListSplat | T.NamedExpression>[]
+>(...elements: A & RefuseUndeclared<A, RefusedWordsAt<T.CollectionElements, 'items'>>): ReturnType<typeof _buildList>;
+export function buildList<
+	V extends ListItems<Admit<T.Expression | T.Yield | T.ListSplat | T.ParenthesizedListSplat | T.NamedExpression>[]>
 >(elements: V & RefuseUndeclared<V, RefusedWordsAt<T.CollectionElements, 'items'>>): ReturnType<typeof _buildList>;
 export function buildList(...args: unknown[]) {
 	if (
@@ -6514,22 +6576,26 @@ export function buildSet<V extends Admit<T.CollectionElements>>(
 	value: V & RefuseUndeclared<V>
 ): ReturnType<typeof _buildSet>;
 export function buildSet<
-	A extends NonEmptyArgs<Admit<T.Expression | T.Yield | T.ListSplat | T.ParenthesizedListSplat>>
+	A extends NonEmptyArgs<Admit<T.Expression | T.Yield | T.ListSplat | T.ParenthesizedListSplat | T.NamedExpression>>
 >(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	...elements: A & RefuseUndeclared<A, RefusedWordsAt<T.CollectionElements, 'items'>>
 ): ReturnType<typeof _buildSet>;
 export function buildSet<
-	A extends NonEmptyArgs<Admit<T.Expression | T.Yield | T.ListSplat | T.ParenthesizedListSplat>>
+	A extends NonEmptyArgs<Admit<T.Expression | T.Yield | T.ListSplat | T.ParenthesizedListSplat | T.NamedExpression>>
 >(...elements: A & RefuseUndeclared<A, RefusedWordsAt<T.CollectionElements, 'items'>>): ReturnType<typeof _buildSet>;
 export function buildSet<
-	V extends ListItems<NonEmptyArgs<Admit<T.Expression | T.Yield | T.ListSplat | T.ParenthesizedListSplat>>>
+	V extends ListItems<
+		NonEmptyArgs<Admit<T.Expression | T.Yield | T.ListSplat | T.ParenthesizedListSplat | T.NamedExpression>>
+	>
 >(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	elements: V & RefuseUndeclared<V, RefusedWordsAt<T.CollectionElements, 'items'>>
 ): ReturnType<typeof _buildSet>;
 export function buildSet<
-	V extends ListItems<NonEmptyArgs<Admit<T.Expression | T.Yield | T.ListSplat | T.ParenthesizedListSplat>>>
+	V extends ListItems<
+		NonEmptyArgs<Admit<T.Expression | T.Yield | T.ListSplat | T.ParenthesizedListSplat | T.NamedExpression>>
+	>
 >(elements: V & RefuseUndeclared<V, RefusedWordsAt<T.CollectionElements, 'items'>>): ReturnType<typeof _buildSet>;
 export function buildSet(...args: unknown[]) {
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
@@ -6649,28 +6715,32 @@ export function buildTuple<V extends Admit<T.TupleElements>>(
 	...value: [value?: V] & RefuseUndeclared<V>
 ): ReturnType<typeof _buildTuple>;
 export function buildTuple<
-	A extends NonEmptyArgs<Admit<T.Expression | T.Yield | T.ListSplat | T.ParenthesizedListSplat>>
+	A extends NonEmptyArgs<Admit<T.Expression | T.NamedExpression | T.Yield | T.ListSplat | T.ParenthesizedListSplat>>
 >(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	...elements: A & RefuseUndeclared<A, RefusedWordsAt<T.TupleElements, 'items'>>
 ): ReturnType<typeof _buildTuple>;
 export function buildTuple<
-	A extends NonEmptyArgs<Admit<T.Expression | T.Yield | T.ListSplat | T.ParenthesizedListSplat>>
+	A extends NonEmptyArgs<Admit<T.Expression | T.NamedExpression | T.Yield | T.ListSplat | T.ParenthesizedListSplat>>
 >(...elements: A & RefuseUndeclared<A, RefusedWordsAt<T.TupleElements, 'items'>>): ReturnType<typeof _buildTuple>;
 export function buildTuple<
-	V extends ListItems<NonEmptyArgs<Admit<T.Expression | T.Yield | T.ListSplat | T.ParenthesizedListSplat>>>
+	V extends ListItems<
+		NonEmptyArgs<Admit<T.Expression | T.NamedExpression | T.Yield | T.ListSplat | T.ParenthesizedListSplat>>
+	>
 >(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	elements: V & RefuseUndeclared<V, RefusedWordsAt<T.TupleElements, 'items'>>
 ): ReturnType<typeof _buildTuple>;
 export function buildTuple<
-	V extends ListItems<NonEmptyArgs<Admit<T.Expression | T.Yield | T.ListSplat | T.ParenthesizedListSplat>>>
+	V extends ListItems<
+		NonEmptyArgs<Admit<T.Expression | T.NamedExpression | T.Yield | T.ListSplat | T.ParenthesizedListSplat>>
+	>
 >(elements: V & RefuseUndeclared<V, RefusedWordsAt<T.TupleElements, 'items'>>): ReturnType<typeof _buildTuple>;
-export function buildTuple<A extends Admit<T.Expression | T.Yield | T.ListSplat | T.ParenthesizedListSplat>[]>(
-	...elements: A & RefuseUndeclared<A, RefusedWordsAt<T.TupleElements, 'items'>>
-): ReturnType<typeof _buildTuple>;
 export function buildTuple<
-	V extends ListItems<Admit<T.Expression | T.Yield | T.ListSplat | T.ParenthesizedListSplat>[]>
+	A extends Admit<T.Expression | T.NamedExpression | T.Yield | T.ListSplat | T.ParenthesizedListSplat>[]
+>(...elements: A & RefuseUndeclared<A, RefusedWordsAt<T.TupleElements, 'items'>>): ReturnType<typeof _buildTuple>;
+export function buildTuple<
+	V extends ListItems<Admit<T.Expression | T.NamedExpression | T.Yield | T.ListSplat | T.ParenthesizedListSplat>[]>
 >(elements: V & RefuseUndeclared<V, RefusedWordsAt<T.TupleElements, 'items'>>): ReturnType<typeof _buildTuple>;
 export function buildTuple(...args: unknown[]) {
 	if (
@@ -7256,10 +7326,12 @@ function objectGeneratorExpression$view(
 	return node;
 }
 
-export function buildParenthesizedExpression<V extends Admit<T.Expression | T.Yield>>(
+export function buildParenthesizedExpression<V extends Admit<T.Expression | T.NamedExpression | T.Yield>>(
 	value: V & RefuseUndeclared<V, RefusedWordsAt<T.ParenthesizedExpression, 'expression'>>
 ): T.ParenthesizedExpression.Bound;
-export function buildParenthesizedExpression(value: Admit<T.Expression | T.Yield>): T.ParenthesizedExpression.Bound {
+export function buildParenthesizedExpression(
+	value: Admit<T.Expression | T.NamedExpression | T.Yield>
+): T.ParenthesizedExpression.Bound {
 	const { _expression } = D.buildParenthesizedExpression$data(value);
 	const handle = currentHandle();
 	const start = startOf(handle);
@@ -7307,23 +7379,27 @@ function objectParenthesizedExpression$view(
 }
 
 export function buildCollectionElements<
-	A extends NonEmptyArgs<Admit<T.Expression | T.Yield | T.ListSplat | T.ParenthesizedListSplat>>
+	A extends NonEmptyArgs<Admit<T.Expression | T.Yield | T.ListSplat | T.ParenthesizedListSplat | T.NamedExpression>>
 >(
 	...elements: A & RefuseUndeclared<A, RefusedWordsAt<T.CollectionElements, 'items'>>
 ): ReturnType<typeof _buildCollectionElements>;
 export function buildCollectionElements<
-	V extends ListItems<NonEmptyArgs<Admit<T.Expression | T.Yield | T.ListSplat | T.ParenthesizedListSplat>>>
+	V extends ListItems<
+		NonEmptyArgs<Admit<T.Expression | T.Yield | T.ListSplat | T.ParenthesizedListSplat | T.NamedExpression>>
+	>
 >(
 	elements: V & RefuseUndeclared<V, RefusedWordsAt<T.CollectionElements, 'items'>>
 ): ReturnType<typeof _buildCollectionElements>;
 export function buildCollectionElements<
-	A extends NonEmptyArgs<Admit<T.Expression | T.Yield | T.ListSplat | T.ParenthesizedListSplat>>
+	A extends NonEmptyArgs<Admit<T.Expression | T.Yield | T.ListSplat | T.ParenthesizedListSplat | T.NamedExpression>>
 >(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	...elements: A & RefuseUndeclared<A, RefusedWordsAt<T.CollectionElements, 'items'>>
 ): ReturnType<typeof _buildCollectionElements>;
 export function buildCollectionElements<
-	V extends ListItems<NonEmptyArgs<Admit<T.Expression | T.Yield | T.ListSplat | T.ParenthesizedListSplat>>>
+	V extends ListItems<
+		NonEmptyArgs<Admit<T.Expression | T.Yield | T.ListSplat | T.ParenthesizedListSplat | T.NamedExpression>>
+	>
 >(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	elements: V & RefuseUndeclared<V, RefusedWordsAt<T.CollectionElements, 'items'>>
@@ -7340,12 +7416,12 @@ export function buildCollectionElements(...args: unknown[]) {
 	};
 	const given = (_optsFirst ? args.slice(1) : args) as unknown as readonly unknown[];
 	const elements = restItems(given) as unknown as NonEmptyArray<
-		Admit<T.Expression | T.Yield | T.ListSplat | T.ParenthesizedListSplat>
+		Admit<T.Expression | T.Yield | T.ListSplat | T.ParenthesizedListSplat | T.NamedExpression>
 	>;
 	return _buildCollectionElements(elements, options);
 }
 function _buildCollectionElements(
-	elements: NonEmptyArray<Admit<T.Expression | T.Yield | T.ListSplat | T.ParenthesizedListSplat>>,
+	elements: NonEmptyArray<Admit<T.Expression | T.Yield | T.ListSplat | T.ParenthesizedListSplat | T.NamedExpression>>,
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.CollectionElements.Bound {
 	currentHandle()?.admit?.(TSKindId.CollectionElements, elements);
@@ -7495,10 +7571,10 @@ function objectForInClause$view(data: NodeData, handle: EngineHandle | undefined
 	return node;
 }
 
-export function buildIfClause<V extends Admit<T.Expression>>(
+export function buildIfClause<V extends Admit<T.Expression | T.NamedExpression>>(
 	value: V & RefuseUndeclared<V, RefusedWordsAt<T.IfClause, 'condition'>>
 ): T.IfClause.Bound;
-export function buildIfClause(value: Admit<T.Expression>): T.IfClause.Bound {
+export function buildIfClause(value: Admit<T.Expression | T.NamedExpression>): T.IfClause.Bound {
 	const { _condition } = D.buildIfClause$data(value);
 	const handle = currentHandle();
 	const start = startOf(handle);
@@ -8439,21 +8515,34 @@ function objectTypes$view(
 
 export function buildArgumentListElements<
 	A extends NonEmptyArgs<
-		Admit<T.Expression | T.ListSplat | T.DictionarySplat | T.ParenthesizedListSplat | T.KeywordArgument>
+		Admit<
+			T.Expression | T.ListSplat | T.DictionarySplat | T.ParenthesizedListSplat | T.KeywordArgument | T.NamedExpression
+		>
 	>
 >(
 	...elements: A & RefuseUndeclared<A, RefusedWordsAt<T.ArgumentListElements, 'items'>>
 ): ReturnType<typeof _buildArgumentListElements>;
 export function buildArgumentListElements<
 	V extends ListItems<
-		NonEmptyArgs<Admit<T.Expression | T.ListSplat | T.DictionarySplat | T.ParenthesizedListSplat | T.KeywordArgument>>
+		NonEmptyArgs<
+			Admit<
+				| T.Expression
+				| T.ListSplat
+				| T.DictionarySplat
+				| T.ParenthesizedListSplat
+				| T.KeywordArgument
+				| T.NamedExpression
+			>
+		>
 	>
 >(
 	elements: V & RefuseUndeclared<V, RefusedWordsAt<T.ArgumentListElements, 'items'>>
 ): ReturnType<typeof _buildArgumentListElements>;
 export function buildArgumentListElements<
 	A extends NonEmptyArgs<
-		Admit<T.Expression | T.ListSplat | T.DictionarySplat | T.ParenthesizedListSplat | T.KeywordArgument>
+		Admit<
+			T.Expression | T.ListSplat | T.DictionarySplat | T.ParenthesizedListSplat | T.KeywordArgument | T.NamedExpression
+		>
 	>
 >(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
@@ -8461,7 +8550,16 @@ export function buildArgumentListElements<
 ): ReturnType<typeof _buildArgumentListElements>;
 export function buildArgumentListElements<
 	V extends ListItems<
-		NonEmptyArgs<Admit<T.Expression | T.ListSplat | T.DictionarySplat | T.ParenthesizedListSplat | T.KeywordArgument>>
+		NonEmptyArgs<
+			Admit<
+				| T.Expression
+				| T.ListSplat
+				| T.DictionarySplat
+				| T.ParenthesizedListSplat
+				| T.KeywordArgument
+				| T.NamedExpression
+			>
+		>
 	>
 >(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
@@ -8479,13 +8577,17 @@ export function buildArgumentListElements(...args: unknown[]) {
 	};
 	const given = (_optsFirst ? args.slice(1) : args) as unknown as readonly unknown[];
 	const elements = restItems(given) as unknown as NonEmptyArray<
-		Admit<T.Expression | T.ListSplat | T.DictionarySplat | T.ParenthesizedListSplat | T.KeywordArgument>
+		Admit<
+			T.Expression | T.ListSplat | T.DictionarySplat | T.ParenthesizedListSplat | T.KeywordArgument | T.NamedExpression
+		>
 	>;
 	return _buildArgumentListElements(elements, options);
 }
 function _buildArgumentListElements(
 	elements: NonEmptyArray<
-		Admit<T.Expression | T.ListSplat | T.DictionarySplat | T.ParenthesizedListSplat | T.KeywordArgument>
+		Admit<
+			T.Expression | T.ListSplat | T.DictionarySplat | T.ParenthesizedListSplat | T.KeywordArgument | T.NamedExpression
+		>
 	>,
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.ArgumentListElements.Bound {
@@ -8834,17 +8936,21 @@ function objectDictPatternElements$view(
 	return node;
 }
 
-export function buildSubscripts<A extends NonEmptyArgs<Admit<T.Expression | T.Slice | T.ListSplat>>>(
-	...elements: A & RefuseUndeclared<A, RefusedWordsAt<T.Subscripts, 'elements'>>
-): ReturnType<typeof _buildSubscripts>;
-export function buildSubscripts<V extends ListItems<NonEmptyArgs<Admit<T.Expression | T.Slice | T.ListSplat>>>>(
-	elements: V & RefuseUndeclared<V, RefusedWordsAt<T.Subscripts, 'elements'>>
-): ReturnType<typeof _buildSubscripts>;
-export function buildSubscripts<A extends NonEmptyArgs<Admit<T.Expression | T.Slice | T.ListSplat>>>(
+export function buildSubscripts<
+	A extends NonEmptyArgs<Admit<T.Expression | T.NamedExpression | T.Slice | T.ListSplat>>
+>(...elements: A & RefuseUndeclared<A, RefusedWordsAt<T.Subscripts, 'elements'>>): ReturnType<typeof _buildSubscripts>;
+export function buildSubscripts<
+	V extends ListItems<NonEmptyArgs<Admit<T.Expression | T.NamedExpression | T.Slice | T.ListSplat>>>
+>(elements: V & RefuseUndeclared<V, RefusedWordsAt<T.Subscripts, 'elements'>>): ReturnType<typeof _buildSubscripts>;
+export function buildSubscripts<
+	A extends NonEmptyArgs<Admit<T.Expression | T.NamedExpression | T.Slice | T.ListSplat>>
+>(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	...elements: A & RefuseUndeclared<A, RefusedWordsAt<T.Subscripts, 'elements'>>
 ): ReturnType<typeof _buildSubscripts>;
-export function buildSubscripts<V extends ListItems<NonEmptyArgs<Admit<T.Expression | T.Slice | T.ListSplat>>>>(
+export function buildSubscripts<
+	V extends ListItems<NonEmptyArgs<Admit<T.Expression | T.NamedExpression | T.Slice | T.ListSplat>>>
+>(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	elements: V & RefuseUndeclared<V, RefusedWordsAt<T.Subscripts, 'elements'>>
 ): ReturnType<typeof _buildSubscripts>;
@@ -8859,11 +8965,13 @@ export function buildSubscripts(...args: unknown[]) {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
 	const given = (_optsFirst ? args.slice(1) : args) as unknown as readonly unknown[];
-	const elements = restItems(given) as unknown as NonEmptyArray<Admit<T.Expression | T.Slice | T.ListSplat>>;
+	const elements = restItems(given) as unknown as NonEmptyArray<
+		Admit<T.Expression | T.NamedExpression | T.Slice | T.ListSplat>
+	>;
 	return _buildSubscripts(elements, options);
 }
 function _buildSubscripts(
-	elements: NonEmptyArray<Admit<T.Expression | T.Slice | T.ListSplat>>,
+	elements: NonEmptyArray<Admit<T.Expression | T.NamedExpression | T.Slice | T.ListSplat>>,
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.Subscripts.Bound {
 	currentHandle()?.admit?.(TSKindId.Subscripts, elements);
@@ -9489,21 +9597,25 @@ function objectTuplePatternElements$view(
 }
 
 export function buildTupleElements<
-	A extends NonEmptyArgs<Admit<T.Expression | T.Yield | T.ListSplat | T.ParenthesizedListSplat>>
+	A extends NonEmptyArgs<Admit<T.Expression | T.NamedExpression | T.Yield | T.ListSplat | T.ParenthesizedListSplat>>
 >(
 	...elements: A & RefuseUndeclared<A, RefusedWordsAt<T.TupleElements, 'items'>>
 ): ReturnType<typeof _buildTupleElements>;
 export function buildTupleElements<
-	V extends ListItems<NonEmptyArgs<Admit<T.Expression | T.Yield | T.ListSplat | T.ParenthesizedListSplat>>>
+	V extends ListItems<
+		NonEmptyArgs<Admit<T.Expression | T.NamedExpression | T.Yield | T.ListSplat | T.ParenthesizedListSplat>>
+	>
 >(elements: V & RefuseUndeclared<V, RefusedWordsAt<T.TupleElements, 'items'>>): ReturnType<typeof _buildTupleElements>;
 export function buildTupleElements<
-	A extends NonEmptyArgs<Admit<T.Expression | T.Yield | T.ListSplat | T.ParenthesizedListSplat>>
+	A extends NonEmptyArgs<Admit<T.Expression | T.NamedExpression | T.Yield | T.ListSplat | T.ParenthesizedListSplat>>
 >(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	...elements: A & RefuseUndeclared<A, RefusedWordsAt<T.TupleElements, 'items'>>
 ): ReturnType<typeof _buildTupleElements>;
 export function buildTupleElements<
-	V extends ListItems<NonEmptyArgs<Admit<T.Expression | T.Yield | T.ListSplat | T.ParenthesizedListSplat>>>
+	V extends ListItems<
+		NonEmptyArgs<Admit<T.Expression | T.NamedExpression | T.Yield | T.ListSplat | T.ParenthesizedListSplat>>
+	>
 >(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	elements: V & RefuseUndeclared<V, RefusedWordsAt<T.TupleElements, 'items'>>
@@ -9520,12 +9632,12 @@ export function buildTupleElements(...args: unknown[]) {
 	};
 	const given = (_optsFirst ? args.slice(1) : args) as unknown as readonly unknown[];
 	const elements = restItems(given) as unknown as NonEmptyArray<
-		Admit<T.Expression | T.Yield | T.ListSplat | T.ParenthesizedListSplat>
+		Admit<T.Expression | T.NamedExpression | T.Yield | T.ListSplat | T.ParenthesizedListSplat>
 	>;
 	return _buildTupleElements(elements, options);
 }
 function _buildTupleElements(
-	elements: NonEmptyArray<Admit<T.Expression | T.Yield | T.ListSplat | T.ParenthesizedListSplat>>,
+	elements: NonEmptyArray<Admit<T.Expression | T.NamedExpression | T.Yield | T.ListSplat | T.ParenthesizedListSplat>>,
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.TupleElements.Bound {
 	currentHandle()?.admit?.(TSKindId.TupleElements, elements);
@@ -12099,21 +12211,21 @@ function objectParenthesizedImportList$view(
 }
 
 export function buildAssignmentUntyped<
-	NameSlot extends T.AssignmentUntyped.Config['name'],
-	ValueSlot extends T.AssignmentUntyped.Config['value']
+	LeftSlot extends T.AssignmentUntyped.Config['left'],
+	RightSlot extends T.AssignmentUntyped.Config['right']
 >(
-	config: RefusingConfig<T.AssignmentUntyped.Config, { name: NameSlot; value: ValueSlot }, T.AssignmentUntyped>
+	config: RefusingConfig<T.AssignmentUntyped.Config, { left: LeftSlot; right: RightSlot }, T.AssignmentUntyped>
 ): T.AssignmentUntyped.Bound;
 export function buildAssignmentUntyped(config: T.AssignmentUntyped.Config): T.AssignmentUntyped.Bound {
 	currentHandle()?.admit?.(TSKindId.AssignmentUntyped, [config]);
-	const { _name, _value } = D.buildAssignmentUntyped$data(config);
+	const { _left, _right } = D.buildAssignmentUntyped$data(config);
 	const handle = currentHandle();
 	const start = startOf(handle);
 	return objectAssignmentUntyped$view(
 		{
 			$type: TSKindId.AssignmentUntyped as const,
-			_name: placeSlot(handle, 'assignment_untyped', 'name', start, '_name', _name),
-			_value: placeSlot(handle, 'assignment_untyped', 'value', start, '_value', _value),
+			_left: placeSlot(handle, 'assignment_untyped', 'left', start, '_left', _left),
+			_right: placeSlot(handle, 'assignment_untyped', 'right', start, '_right', _right),
 			$_layout: undefined
 		},
 		handle,
@@ -12121,11 +12233,11 @@ export function buildAssignmentUntyped(config: T.AssignmentUntyped.Config): T.As
 	) as unknown as T.AssignmentUntyped.Bound;
 }
 
-function objectAssignmentUntyped$name(this: Held): unknown {
-	return objectSlot(this, '_name', viewNode);
+function objectAssignmentUntyped$left(this: Held): unknown {
+	return objectSlot(this, '_left', viewNode);
 }
-function objectAssignmentUntyped$value(this: Held): unknown {
-	return objectSlot(this, '_value', viewNode);
+function objectAssignmentUntyped$right(this: Held): unknown {
+	return objectSlot(this, '_right', viewNode);
 }
 function objectAssignmentUntyped$view(
 	data: NodeData,
@@ -12136,8 +12248,8 @@ function objectAssignmentUntyped$view(
 		$type: TSKindId.AssignmentUntyped as const,
 		$link: route,
 		$with: undefined as unknown as object,
-		name: objectAssignmentUntyped$name,
-		value: objectAssignmentUntyped$value,
+		left: objectAssignmentUntyped$left,
+		right: objectAssignmentUntyped$right,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -12151,7 +12263,7 @@ function objectAssignmentUntyped$view(
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
 	};
-	node.$with = { name: $with$name, value: $with$value, [RECEIVER]: node };
+	node.$with = { left: $with$left, right: $with$right, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
@@ -13633,10 +13745,10 @@ function objectDecoratorCall$view(data: NodeData, handle: EngineHandle | undefin
 	return node;
 }
 
-export function buildDecoratorExpression<V extends Admit<T.Expression>>(
+export function buildDecoratorExpression<V extends Admit<T.Expression | T.NamedExpression>>(
 	value: V & RefuseUndeclared<V, RefusedWordsAt<T.DecoratorExpression, 'expression'>>
 ): T.DecoratorExpression.Bound;
-export function buildDecoratorExpression(value: Admit<T.Expression>): T.DecoratorExpression.Bound {
+export function buildDecoratorExpression(value: Admit<T.Expression | T.NamedExpression>): T.DecoratorExpression.Bound {
 	const { _expression } = D.buildDecoratorExpression$data(value);
 	const handle = currentHandle();
 	const start = startOf(handle);
@@ -15751,9 +15863,10 @@ export function viewNode(
 		case 188 /* Block */:
 			return objectBlock$view(data, handle, route);
 		case 189 /* ExpressionList */:
+		case 320 /* ExpressionList */:
 			return objectExpressionList$view(data, handle, route, given);
 		case 190 /* DottedName */:
-		case 327 /* DottedName */:
+		case 328 /* DottedName */:
 		case 317 /* DottedName */:
 		case 318 /* DottedName */:
 		case 316 /* DottedName */:
@@ -15761,7 +15874,7 @@ export function viewNode(
 		case 191 /* CasePattern */:
 			return objectCasePattern$view(data, handle, route);
 		case 192 /* SimplePattern */:
-		case 326 /* SimplePattern */:
+		case 327 /* SimplePattern */:
 			return objectSimplePattern$view(data, handle, route);
 		case 193 /* CaseAsPattern */:
 			return objectCaseAsPattern$view(data, handle, route);
@@ -15818,7 +15931,7 @@ export function viewNode(
 		case 230 /* TypedParameter */:
 			return objectTypedParameter$view(data, handle, route);
 		case 231 /* Type */:
-		case 321 /* Type */:
+		case 322 /* Type */:
 			return objectType$view(data, handle, route);
 		case 232 /* SplatType */:
 			return objectSplatType$view(data, handle, route);
@@ -15988,39 +16101,39 @@ export function viewNode(
 			return objectComparisonOperatorComparator$view(data, handle, route);
 		case 315 /* YieldFromClause */:
 			return objectYieldFromClause$view(data, handle, route);
-		case 323 /* CaseListPattern */:
+		case 324 /* CaseListPattern */:
 			return objectCaseListPattern$view(data, handle, route, given);
-		case 324 /* CaseTuplePattern */:
+		case 325 /* CaseTuplePattern */:
 			return objectCaseTuplePattern$view(data, handle, route, given);
-		case 325 /* CaseParenthesizedPattern */:
+		case 326 /* CaseParenthesizedPattern */:
 			return objectCaseParenthesizedPattern$view(data, handle, route);
-		case 328 /* DecoratorPlain */:
+		case 329 /* DecoratorPlain */:
 			return objectDecoratorPlain$view(data, handle, route);
-		case 329 /* DecoratorCall */:
+		case 330 /* DecoratorCall */:
 			return objectDecoratorCall$view(data, handle, route);
-		case 330 /* DecoratorExpression */:
+		case 331 /* DecoratorExpression */:
 			return objectDecoratorExpression$view(data, handle, route);
-		case 331 /* Names */:
+		case 332 /* Names */:
 			return objectNames$view(data, handle, route, given);
-		case 333 /* TypeParamTypeVar */:
+		case 334 /* TypeParamTypeVar */:
 			return objectTypeParamTypeVar$view(data, handle, route);
-		case 334 /* TypeParamTypeVarTuple */:
+		case 335 /* TypeParamTypeVarTuple */:
 			return objectTypeParamTypeVarTuple$view(data, handle, route);
-		case 335 /* TypeParamParamSpec */:
+		case 336 /* TypeParamParamSpec */:
 			return objectTypeParamParamSpec$view(data, handle, route);
-		case 336 /* ParenthesizedPattern */:
+		case 337 /* ParenthesizedPattern */:
 			return objectParenthesizedPattern$view(data, handle, route);
 		case 125 /* StringStart */:
 			return objectStringStart$view(data, handle, route);
 		case 128 /* StringEnd */:
 			return objectStringEnd$view(data, handle, route);
-		case 337 /* ConstructorDeclaration */:
+		case 338 /* ConstructorDeclaration */:
 			return objectConstructorDeclaration$view(data, handle, route);
-		case 339 /* BlockClassDeclaration */:
+		case 340 /* BlockClassDeclaration */:
 			return objectBlockClassDeclaration$view(data, handle, route);
-		case 340 /* SuiteBlockClassDeclaration */:
+		case 341 /* SuiteBlockClassDeclaration */:
 			return objectSuiteBlockClassDeclaration$view(data, handle, route);
-		case 341 /* DecoratedDefinitionClassDeclaration */:
+		case 342 /* DecoratedDefinitionClassDeclaration */:
 			return objectDecoratedDefinitionClassDeclaration$view(data, handle, route);
 		case 223 /* BareTuplePattern */:
 		case 282 /* BareTuplePattern */:
@@ -16031,11 +16144,11 @@ export function viewNode(
 		case 209 /* MapSpreadPattern */:
 		case 303 /* MapSpreadPattern */:
 			return objectMapSpreadPattern$view(data, handle, route);
-		case 380 /* AsPatternTarget */:
+		case 382 /* AsPatternTarget */:
 			return objectAsPatternTarget$view(data, handle, route);
-		case 381 /* FormatExpression */:
+		case 383 /* FormatExpression */:
 			return objectFormatExpression$view(data, handle, route);
-		case 382 /* MethodDeclaration */:
+		case 384 /* MethodDeclaration */:
 			return objectMethodDeclaration$view(data, handle, route);
 		case 66 /* FormatSpecifierText */:
 		case 67 /* TypeConversion */:

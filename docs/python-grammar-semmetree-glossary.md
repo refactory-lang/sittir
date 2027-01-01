@@ -278,6 +278,37 @@ comma after it. Upstream takes several, a comma after the last, and a bare
 lambda or `y := z` among them, which is Python 2's `list_for`; so
 `[x for x in 1, 2]`, valid in Python 2 alone, is refused.
 
+### `expression`, `expressionOrNamed` (`packages/python/grammar.smtree.ts`)
+
+CPython's `expression`, which holds neither `:=` nor `as`. Upstream has both as
+arms of `expression`, so it takes `x = y := a`, `lambda: y := a` and
+`return y := a`. The places where CPython's grammar says `named_expression`
+take `expressionOrNamed`: an item of a call, a class's arguments, a list, a
+set, a tuple in parentheses or a subscript, the first part of a comprehension,
+the parentheses themselves, the condition of `if`, `elif`, `while` and a
+`case`, the subject of a `match`, and a decorator.
+
+A comprehension's `if` takes it too, though CPython refuses it there. The
+comprehension and the `case` share the kind `if_clause`. A narrower clause for
+one of them would be a second type for one kind, written out at every slot that
+holds it, and the package's types then recurse too deeply to compile.
+
+### `_expression_list_without_named`, `_right_hand_side`, `_f_expression` (`packages/python/grammar.smtree.ts`)
+
+A list of values without parentheses holds `:=` only as the subject of a
+`match`. After `return`, `yield`, `del`, `raise`, `in` and `=`, and in an
+f-string, the narrower copy stands, shown as `expression_list`.
+
+Upstream also takes a `pattern_list` after `=` and in an f-string. Whatever fits
+it fits `expression_list` too, so which of the two a value read as hung on the
+order of the rules, and `x += *a, (b, c)` read as a pattern here. The arm is
+left out.
+
+### `assignment` (`packages/python/grammar.smtree.ts`, `rules`)
+
+What follows `=` may be a further plain assignment, `x = y = a`, and no
+annotated one: CPython refuses `x = y: int = a`.
+
 ### `_disjunction` (`packages/python/grammar.smtree.ts`, `rules`)
 
 CPython's `disjunction`: `expression` without the forms that bind weaker than
@@ -720,8 +751,8 @@ holds it, and the package's types then recurse too deeply to compile.
 
 ### `match_statement` (`packages/python/grammar.smtree.ts`)
 
-The subject is what every other list of values is, an `expression` or an
-`expression_list`. Upstream writes a comma-separated list of its own there,
+The subject is an `expression`, a `:=`, or an `expression_list`, whose items
+may hold a `:=` here. Upstream writes a comma-separated list of its own there,
 whose one item needs no comma, so it would take `match *a:`, which CPython
 refuses.
 

@@ -23,7 +23,7 @@ describe.each(STORAGES)('a docstring is the doc of the function or class its str
 	it.each([
 		['def f():\n    "doc"\n    x\n', 'statements', ['x']],
 		['def f():\n    "doc"\n', 'statements', []],
-		['class C:\n    "doc"\n    x = 1\n', 'members', [{ $path: 'declaration.variable', name: 'x', value: { $path: 'literal.number.integer', $value: 1 } }]]
+		['class C:\n    "doc"\n    x = 1\n', 'members', [{ $path: 'expression.assignment', left: 'x', right: { $path: 'literal.number.integer', $value: 1 } }]]
 	] as const)('%j reads the opening string as doc, leaves it out of %s, and builds back as written', (source, list, rest) => {
 		const read = declared(source);
 		expect(read.doc).toEqual(doc);

@@ -10,7 +10,7 @@ const listed = (node: Held, accessor: string): readonly Held[] => (node[accessor
 
 const ROWS: readonly (readonly [source: string, held: (root: Held) => Held, kind: number])[] = [
 	['match x:\n    case [a], b:\n        pass\n', (root) => listed(call(listed(listed(root, 'statements')[0]!, 'body')[0]!, 'pattern'), 'elements')[0]!, python.kinds.CaseListPattern],
-	['[a], b = c\n', (root) => listed(call(call(listed(call(listed(root, 'statements')[0]!, 'statements'), 'items')[0]!, 'content'), 'name'), 'elements')[0]!, python.kinds.ListPattern]
+	['[a], b = c\n', (root) => listed(call(call(listed(call(listed(root, 'statements')[0]!, 'statements'), 'items')[0]!, 'content'), 'left'), 'elements')[0]!, python.kinds.ListPattern]
 ];
 
 describe.each(['object', 'arena'] as const)('a bare tuple read through the fold, in %s storage', async (nodeStorage) => {

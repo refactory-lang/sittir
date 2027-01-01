@@ -53,10 +53,11 @@
 (type_param_type_var_tuple default: (_) @default)
 (type_param_param_spec) @declaration.type_parameter.parameters
 (type_param_param_spec default: (_) @default)
+((assignment_untyped left: (identifier) @name right: (_) @value) @declaration.constant (#match? @name "^[A-Z][A-Z_0-9]*$"))
+(assignment_untyped left: (_) @left right: (_) @right) @expression.assignment.Statement
 (assignment_untyped left: (_) @name right: (_) @value) @declaration.variable
 (assignment_typed left: (_) @name right: (_) @value) @declaration.variable
 (assignment_uninitialized left: (_) @name) @declaration.variable
-((assignment_untyped left: (identifier) @name) @declaration.constant (#match? @name "^[A-Z][A-Z_0-9]*$"))
 ((assignment_typed left: (identifier) @name) @declaration.constant (#match? @name "^[A-Z][A-Z_0-9]*$"))
 ((assignment_uninitialized left: (identifier) @name) @declaration.constant (#match? @name "^[A-Z][A-Z_0-9]*$"))
 (type_alias_statement) @declaration.type.type_alias
@@ -250,7 +251,7 @@
 (augmented_assignment operator: "^=") @expression.assignment.augmented.bitwise_xor
 (augmented_assignment operator: "<<=") @expression.assignment.augmented.shift_left
 (augmented_assignment operator: ">>=") @expression.assignment.augmented.shift_right
-(named_expression name: (_) @left value: (_) @right) @expression.assignment
+(named_expression name: (_) @left value: (_) @right) @expression.assignment.Named
 (conditional_expression body: (_)? @consequence) @expression.conditional
 (attribute attribute: (_) @property) @expression.attribute
 ((attribute attribute: (identifier) @property) @expression.attribute.privateName (#match? @property "^__(?<property>.*[^_]_?)$"))

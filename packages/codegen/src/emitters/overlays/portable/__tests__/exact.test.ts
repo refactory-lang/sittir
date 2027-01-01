@@ -159,7 +159,7 @@ describe('exactSetsOf, python', () => {
 	it("takes a slot's set from its read routes where no claim's level declares the slot: a constant's value", () => {
 		const set = setIn(python, 'declaration.constant', 'value');
 		expect(set.unmapped).toEqual([]);
-		expect(set.kinds).toContain('declaration.variable');
+		expect(set.kinds).toContain('expression.assignment');
 	});
 
 	it("holds in a slot the paths a kind reads as only inside the container the slot reaches it through: a class's decorated methods", () => {

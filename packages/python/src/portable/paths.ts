@@ -634,11 +634,11 @@ export const pathOf271 = (node: any): any => {
 };
 
 export const pathOf304 = (node: any): any => {
-	const node_name = node.name();
-	const node_name_items = presentItems(node_name);
-	const held0 = holds6(node_name_items);
+	const node_left = node.left();
+	const node_left_items = presentItems(node_left);
+	const held0 = holds6(node_left_items);
 	if (held0) return 'declaration.constant';
-	return 'declaration.variable';
+	return 'expression.assignment';
 };
 
 export const pathOf305 = (node: any): any => {
@@ -694,7 +694,7 @@ export const pathOf314 = (node: any): any => {
 	return 'element.comparator';
 };
 
-export const pathOf321 = (node: any): any => {
+export const pathOf322 = (node: any): any => {
 	const node_content = node.content();
 	const node_content_items = presentItems(node_content);
 	const held0 = holds2(node_content_items);
@@ -708,7 +708,7 @@ export const pathOf321 = (node: any): any => {
 	return undefined;
 };
 
-export const pathOf337 = (node: any): any => {
+export const pathOf338 = (node: any): any => {
 	const node_parameters = storedSlotRead(node, 'parameters', '_parameters');
 	const node_parameters_items = presentItems(node_parameters);
 	const held0 = holds7(node_parameters_items);
@@ -716,7 +716,7 @@ export const pathOf337 = (node: any): any => {
 	return 'declaration.function';
 };
 
-export const pathOf382 = (node: any): any => {
+export const pathOf384 = (node: any): any => {
 	const node_parameters = storedSlotRead(node, 'parameters', '_parameters');
 	const node_parameters_items = presentItems(node_parameters);
 	const held0 = holds7(node_parameters_items);

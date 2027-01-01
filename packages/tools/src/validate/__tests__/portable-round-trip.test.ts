@@ -34,7 +34,7 @@ const PARSE_ERRORS: Record<keyof typeof CARRIED_CEILING, number> = {
 	csharp: 1,
 	go: 2,
 	java: 32,
-	python: 3,
+	python: 4,
 	rust: 4,
 	typescript: 11
 };

@@ -59,7 +59,7 @@ describe('the portable read', () => {
 	});
 
 	it('reads True, None and the ellipsis as their path and value, `pass` as its text, and builds them back', () => {
-		const value = (source: string) => (firstOf(source) as Read).value;
+		const value = (source: string) => (firstOf(source) as Read).right;
 		expect(value('x = True')).toEqual({ $path: 'literal.boolean.true', $value: true });
 		expect(value('x = None')).toEqual({ $path: 'literal.null' });
 		expect(value('x = ...')).toEqual({ $path: 'literal.ellipsis' });
@@ -75,7 +75,7 @@ describe('the portable read', () => {
 		['rb"\\\\"', 'literal.string.bytes.raw', '\\\\']
 	])('reads the escape pairs a raw string\'s closer holds as its text, and builds %s back', (string, path, text) => {
 		const source = `x = ${string}`;
-		expect((firstOf(source) as Read).value).toEqual({ $path: path, $value: text });
+		expect((firstOf(source) as Read).right).toEqual({ $path: path, $value: text });
 		expect(roundTrip(source)).toBe(`${source}\n`);
 	});
 
@@ -86,7 +86,7 @@ describe('the portable read', () => {
 
 	it('reads a non-raw string\'s escape pair as its escape, not as text', () => {
 		const source = 'x = "\\\\"';
-		expect((firstOf(source) as Read).value).toEqual({ $path: 'literal.string', elements: [{ $path: 'literal.string.escape', $value: '\\' }] });
+		expect((firstOf(source) as Read).right).toEqual({ $path: 'literal.string', elements: [{ $path: 'literal.string.escape', $value: '\\' }] });
 		expect(roundTrip(source)).toBe(`${source}\n`);
 	});
 
@@ -100,13 +100,13 @@ describe('the portable read', () => {
 		['f"{{"', '{{']
 	])('reads the escape in %s as its text after the backslash, and builds it back in the form that text spells', (string, text) => {
 		const source = `x = ${string}`;
-		expect(((firstOf(source) as Read).value as Read).elements).toEqual([{ $path: 'literal.string.escape', $value: text }]);
+		expect(((firstOf(source) as Read).right as Read).elements).toEqual([{ $path: 'literal.string.escape', $value: text }]);
 		expect(roundTrip(source)).toBe(`${source}\n`);
 	});
 
 	it('reads a string\'s text and escapes by their paths, a format spec by its text, and builds them back', () => {
 		const source = 'x = f"a{{b\\n{c:>3}"';
-		expect((firstOf(source) as Read).value).toEqual({
+		expect((firstOf(source) as Read).right).toEqual({
 			$path: 'literal.string.interpolated',
 			elements: [
 				{ $path: 'literal.string.text', $value: 'a' },
@@ -138,7 +138,7 @@ describe('the portable read', () => {
 	});
 
 	it('reads a literal its seat would not build back from a bare value as its path and value, and reads digit separators and exponent spellings by value', () => {
-		expect(firstOf('x = 1j')).toMatchObject({ value: { $path: 'literal.number.integer.imaginary', $value: 1 } });
+		expect(firstOf('x = 1j')).toMatchObject({ right: { $path: 'literal.number.integer.imaginary', $value: 1 } });
 		expect(roundTrip('x = 1j')).toBe('x = 1j\n');
 		expect(roundTrip('x = 0B1_1')).toBe('x = 0b11\n');
 		expect(roundTrip('x = 1e-3')).toBe('x = 1e-3\n');
@@ -151,11 +151,11 @@ describe('the portable read', () => {
 	});
 
 	it('reads a bare tuple\'s trailing comma as its flag where it holds two items or more, and builds it back from the flag', () => {
-		const tuple = (source: string) => (firstOf(source) as Read).value;
+		const tuple = (source: string) => (firstOf(source) as Read).right;
 		expect(tuple('x = 1, 2,')).toMatchObject({ $path: 'expression.collection.tuple.bare', $modifiers: ['trailingComma'] });
 		expect(tuple('x = 1, 2')).not.toHaveProperty('$modifiers');
 		expect(tuple('x = 1,')).not.toHaveProperty('$modifiers');
-		expect((firstOf('a, b, = c') as Read).name).toMatchObject({ $path: 'pattern.expression.collection.tuple.bare', $modifiers: ['trailingComma'] });
+		expect((firstOf('a, b, = c') as Read).left).toMatchObject({ $path: 'pattern.expression.collection.tuple.bare', $modifiers: ['trailingComma'] });
 		for (const source of ['x = 1, 2,\n', 'x = 1, 2\n', 'x = 1,\n', 'a, b, = c\n', 'for a, b, in c:\n    pass\n', 'match x:\n    case a, b,:\n        pass\n']) expect(roundTrip(source)).toBe(source);
 		const built = (flags: readonly string[]) =>
 			String(
