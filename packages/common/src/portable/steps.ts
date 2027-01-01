@@ -7,13 +7,15 @@ const isStructure = (input: unknown): input is { readonly $modifiers?: readonly 
 export function withModifiers(input: unknown, names: readonly string[]): unknown {
 	if (input === undefined) return { $modifiers: names };
 	if (typeof input !== 'object') return { $value: input, $modifiers: names };
-	return isStructure(input) ? { ...input, $modifiers: [...new Set([...(input.$modifiers ?? []), ...names])] } : input;
+	if (!isStructure(input)) return input;
+	return { ...input, $modifiers: input.$modifiers?.length ? [...new Set([...input.$modifiers, ...names])] : names };
 }
 
 export function listing(build: PathBuild, names: readonly string[]): PathBuild {
 	if (typeof build !== 'function') return {};
 	const own = build as (input: never) => unknown;
-	return countedLike((input: unknown) => own(withModifiers(input, names) as never), own);
+	const once = [...new Set(names)];
+	return countedLike((input: unknown) => own(withModifiers(input, once) as never), own);
 }
 
 export function steps<F extends PathBuild>(build: F, makers: Readonly<Record<string, () => PathBuild>>): F {

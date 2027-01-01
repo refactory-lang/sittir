@@ -31,6 +31,12 @@ describe('a build that lists the modifiers of steps', () => {
 		expect(listed({ name: 'm' })).toEqual({ name: 'm', $modifiers: ['async'] });
 		expect(builderCountOf(listed)).toEqual(builderCountOf(build));
 	});
+
+	it('lists a modifier once that untyped code chose twice', () => {
+		const listed = listing((input: unknown) => input, ['async', 'override', 'async']) as (input: unknown) => unknown;
+		expect(listed({ name: 'm' })).toEqual({ name: 'm', $modifiers: ['async', 'override'] });
+		expect(listed(1.5)).toEqual({ $value: 1.5, $modifiers: ['async', 'override'] });
+	});
 });
 
 describe('a value with no build of its own', () => {

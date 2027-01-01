@@ -2475,15 +2475,15 @@ Whether a list a build takes is empty, told by the item at one of its ends, whic
 
 ### `packages/common/src/portable/steps.ts::steps`
 
-Gives a build function its modifier steps: a getter for each name, which makes the build behind the step when it is first read and keeps it. A chain in a loop so costs what a plain call does. A path that stands beneath the function already keeps its place, so `method.static` is the function the path has anyway. The getters are not among the function's keys: what lists a language's builds finds each path once, and not once for every order.
+Gives a build function its modifier steps: a getter for each name, which makes the build behind the step when it is first read and keeps it. The functions of a chain are so made once. Reading a step costs what reading any member of the builds does, and a step kept in a variable is called like the path's own function. A path that stands beneath the function already keeps its place, so `method.static` is the function the path has anyway. The getters are not among the function's keys: what lists a language's builds finds each path once, and not once for every order.
 
 ### `packages/common/src/portable/steps.ts::listing`
 
-The build of a path that adds the names of listed modifiers to what it is given. It takes as many arguments as the path's own build. A value with no build of its own gives an empty object, for the steps beneath it.
+The build of a path that adds the names of listed modifiers to what it is given. It takes as many arguments as the path's own build. A name that came twice is taken once, here and not in each call. A value with no build of its own gives an empty object, for the steps beneath it.
 
 ### `packages/common/src/portable/steps.ts::withModifiers`
 
-A build's input with the modifiers of steps: added to those the structure states, each once. A bare value becomes a structure with that `$value`, and no input one with only the modifiers. A list, a node or `null` stays what it is, since the build refuses it with its own message.
+A build's input with the modifiers of steps: added to those the structure states, each once. The names of the steps are given each once (`listing`), so they are compared only with names the structure states. A bare value becomes a structure with that `$value`, and no input one with only the modifiers. A list, a node or `null` stays what it is, since the build refuses it with its own message.
 
 ### `packages/common/src/portable/steps.ts::unstepped`
 
