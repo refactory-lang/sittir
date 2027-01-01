@@ -299,18 +299,22 @@ bool tree_sitter_python_external_scanner_scan(void *payload, TSLexer *lexer, con
 
     // In a format (`{x: >5}`) a space is text, and only a brace may follow it.
     if (valid_symbols[OPEN_BRACE] && valid_symbols[CLOSE_BRACE] && !valid_symbols[OPEN_PAREN] &&
-        bracket_of(lexer->lookahead) == REFUSED) {
+        lexer->lookahead != '{' && lexer->lookahead != '}') {
         if (scanner->delimiters.size == 0 || is_triple(array_back(&scanner->delimiters))) {
             return false;
         }
         while (!lexer->eof(lexer) && lexer->lookahead != '{' && lexer->lookahead != '}' && lexer->lookahead != '\n') {
-            bool joins = lexer->lookahead == '\\';
+            bool escapes = lexer->lookahead == '\\';
             advance(lexer);
-            if (joins && lexer->lookahead == '\r') {
+            if (escapes && lexer->lookahead == '\\') {
                 advance(lexer);
-            }
-            if (joins && lexer->lookahead == '\n') {
-                advance(lexer);
+            } else if (escapes) {
+                if (lexer->lookahead == '\r') {
+                    advance(lexer);
+                }
+                if (lexer->lookahead == '\n') {
+                    advance(lexer);
+                }
             }
         }
         lexer->result_symbol = REFUSED;

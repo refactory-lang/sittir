@@ -18,6 +18,8 @@ const TAKEN = [
 	'@d(\na)\n\n# c\n\n@e\nclass C:\n    pass\n',
 	'x = 1 + \\\n2\n',
 	'x = f"{1:\\\n}"\n',
+	'x = f"{1:(\\\n}"\n',
+	'x = f"{1:\\\\\\\n}"\n',
 	'x = f"""{1:\n}"""\n',
 	'x = f"{1:{2\n}}"\n',
 	'x = f"{1\n:5}"\n'
@@ -36,10 +38,21 @@ const REFUSED = [
 	'x = f"{{ # c\n{b}"\n',
 	'x = f"{1:\n}"\n',
 	'x = f"{1:{2}\n}"\n',
+	'x = f"{1:(\n}"\n',
+	'x = f"{1:)\n}"\n',
+	'x = f"{1:[\n}"\n',
+	'x = f"{1:]\n}"\n',
+	'x = f"{1:\\\\\n}"\n',
+	'x = f"{1:\\\\\\\\\n}"\n',
 	'x = t"{1:>\n5}"\n',
 	'import\na\n',
 	'x = (a\n'
 ];
+
+// CPython 3.15 takes each of these formats, and refuses every other text of up
+// to four of the characters: a line break needs a backslash that is its own.
+const TAKEN_FORMAT = /^(?:[^\\\n]|\\[\s\S])*\\?$/;
+const FORMATS = [1, 2, 3, 4].reduce<readonly string[][]>((lengths) => [...lengths, lengths.at(-1)!.flatMap((text) => ['(', ')', '[', ']', '\\', '\n', 'a'].map((next) => text + next))], [['']]).flat();
 
 describe.each(['arena', 'object'] as const)('a line break in python, in %s storage', async (nodeStorage) => {
 	const py = await sharedEngine(() => createEngine(python, { nodeStorage }));
@@ -54,6 +67,14 @@ describe.each(['arena', 'object'] as const)('a line break in python, in %s stora
 	it.each(REFUSED)('is refused where CPython refuses it: %j', (source) => {
 		const tree = py.parse(source);
 		expect(py.isErrorNode(tree) || tree.$errors.length > 0).toBe(true);
+	});
+
+	it('ends a format on one line unless a backslash takes it along, whatever the format starts with', () => {
+		const isTaken = (format: string): boolean => {
+			const tree = py.parse(`x = f"{1:${format}}"\n`);
+			return !py.isErrorNode(tree) && tree.$errors.length === 0;
+		};
+		expect(FORMATS.filter((format) => isTaken(format) !== TAKEN_FORMAT.test(format))).toEqual([]);
 	});
 
 	it.each(['f(\n    $\n)\n', 'f(a,\n    $\n)\n'])('keeps a call whose closing bracket starts a line, around a broken part: %j', (source) => {
