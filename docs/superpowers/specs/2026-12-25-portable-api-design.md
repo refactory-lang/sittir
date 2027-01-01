@@ -150,13 +150,17 @@ Contexts and exclusions hold as the [builders spec](2026-12-25-builders-design.m
 ```ts
 engine.build.declaration.member.method.private.static({ name: 'm', … })
 engine.build.declaration.member.method.static.private({ name: 'm', … })   // the same node
+engine.build.declaration.member.method.async.static({ name: 'm', … })     // static in the path, async in $modifiers
+
+engine.is.declaration.member.method.async.private(x)                       // a private method that is async
 ```
 
-- **Every modifier is a step after its kind's builder,** in any order, wherever the structure keeps it. The two calls above build one node, whose `$path` is `declaration.member.method.static.private`.
-- **Guards have the same steps:** `is.declaration.member.method.async.override(x)`.
-- **A step leaves out what no longer goes with it.** After one access level there is no other. A narrower value follows its wider one: `.restricted` is offered only right after `.public`. A slot that a chosen modifier excludes isn't in the input any more, and one that it requires is required.
-- **The vocabulary says which values exclude each other.** A value that belongs to a fact extends a marker with the fact's name (`ModifierOf<'receiver'>`), as access levels already do (the user, 2026-12-09: "Marker naming the fact").
-- **The chains are generated code:** one getter per modifier, and one `switch` over the chosen ones. The size grows with the modifiers, not with their orders.
+- **Every modifier is a step after its kind's builder,** in any order, wherever the structure keeps it. The first two calls build one node, whose `$path` is `declaration.member.method.static.private`. The steps add to the `$modifiers` that the structure states.
+- **Guards have the same steps,** and each asks for its own modifier. A guard that fails doesn't rule out the kind: where `is.declaration.member.method.async(x)` is false, `x` may still be a method, and its type says so.
+- **A step leaves out what no longer goes with it.** After one access level there is no other. A narrower value follows its wider one: `.restricted` is offered once `.public` is chosen. What only one language excludes, such as `static` with `abstract` on a typescript field or a value after `.optional`, the steps leave out as soon as the grammars declare it ([builders spec, section 9](2026-12-25-builders-design.md#9-what-one-node-may-hold-exclusions), not built). Until then such a build writes what it was given.
+- **The vocabulary says which values exclude each other.** A value that belongs to a fact extends a marker with the fact's name (`ModifierOf<'receiver'>`), as access levels already say theirs (the user, 2026-12-09: "Marker naming the fact"). It is needed where two facts meet in one path, as `static` and `private` do. A segment without one is a kind and keeps its place: there is `method.signature.private` and no `method.private.signature`.
+- **The steps are generated code:** per kind one function, with one getter per modifier and one `switch` over the values kept in the path. The size grows with the modifiers, not with their orders. A step keeps the function it made, so a chain that is written in a loop costs what the plain call does.
+- **`kinds` has no steps,** since a path names one kind for a query. A condition asks: `where((m) => m.is('static').and(m.is('async')))`. It takes a value that is kept in the path like any other modifier.
 - **A plain `build.<path>(…)` stays as it is.**
 
 ## 6. The types
