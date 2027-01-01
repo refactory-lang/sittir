@@ -204,8 +204,8 @@ nodes.ofType(P.declaration.function).where(f => f.result.eq('T'));
 *Not built.* Today a condition after a portable path still has the grammar's slots, so it works in one language: rust has `function` where python has `callee`, and typescript and c# refuse `callee` because a form of theirs has none.
 
 - **After a portable path a condition has the vocabulary's names:** the slots, the modifiers and the [fields](2026-09-13-bindings-and-vocabulary-design.md#37-fields-only-a-condition-has) such as `name` and `result`. The grammar's own names are refused there, and the message gives the vocabulary's: rust's `c.function` is `c.callee`.
-- **It takes what the path declares** (*proposed*), also where a form beneath the path lacks it. That form fails the test, and `not` turns it round, as for [any slot a form doesn't have](#keywords-and-slots-a-form-doesnt-have). `expression.call` declares `callee` and `arguments`. C#'s `new() { … }` has no callee and typescript's `new Foo` no arguments, so with only what every form has, the second condition above would be refused in both languages. After a namespace it is what every kind has that the language reads there: python's getter and setter both have a `result`, the one from its `type` and the other from its `returnType`.
-- **The `ofType` before it decides** (*proposed*): after a portable path the vocabulary's names, after a grammar's own kind (`rs.kinds.CallExpression`) the grammar's.
+- **It takes what the path declares** (the user, 2026-12-31: "Yes (Recommended)"), also where a form beneath the path lacks it. That form fails the test, and `not` turns it round, as for [any slot a form doesn't have](#keywords-and-slots-a-form-doesnt-have). `expression.call` declares `callee` and `arguments`. C#'s `new() { … }` has no callee and typescript's `new Foo` no arguments, so with only what every form has, the second condition above would be refused in both languages. After a namespace it is what every kind has that the language reads there: python's getter and setter both have a `result`, the one from its `type` and the other from its `returnType`.
+- **The last `ofType` before it decides** (the user, 2026-12-31: "The last ofType decides (Recommended)"): after a portable path the vocabulary's names and texts, after a grammar's own kind the grammar's. After `.ofType(P.declaration.function).ofType(ts.kinds.FunctionDeclaration)` it is `f.returnType.eq(': T')`, and with the two swapped `f.returnType.eq('T')`.
 - **A test compares what the portable read gives** (the user, 2026-12-31: "As the read gives it (Recommended)"): a text as it is, and everything that has a path by its code as it is written. So a condition never contradicts the structure, and one condition fits every language:
 
   | source | the grammar's text | after a portable path |
@@ -216,6 +216,7 @@ nodes.ofType(P.declaration.function).where(f => f.result.eq('T'));
   | rust `a::f()` | `a::f` | the same |
 
   `name.eq('#f')` finds nothing then, and is no error.
+- **`count`, `some` and `at` go over the structure's list.** `c.arguments.count()` is 0 for `g()` in every language. After the grammar's own kind they go over what the grammar's slot holds, which for python's `g()`, typescript's `new A()` and c#'s `new A()` is one item, the argument list itself.
 - **`name` compares a name,** whatever the source spells it with (the user, 2026-12-29: "As written"). Where a form's `name` holds no text:
 
   | in the slot | source | compared |
@@ -226,7 +227,8 @@ nodes.ofType(P.declaration.function).where(f => f.result.eq('T'));
   | a qualified name | c# `namespace A.B { }` | `A.B` |
   | anything else | `"\u0066"() {}`, `[f]() {}`, `[Symbol.iterator]() {}`, `const { a } = o` | no name: `eq` and `match` fail |
 
-  Nothing is decoded, in neither evaluator. What stands in the slot can still be asked: `m.name.some(k => k.expression.eq('Symbol.iterator'))`. *Open:* whether the `key` of a pair and the `export` of a specifier, which can be strings too, compare the same way. Until then they compare like every other slot, quotes included.
+  Nothing is decoded, in neither evaluator. What stands in the slot can still be asked: `m.name.some(k => k.expression.eq('Symbol.iterator'))`.
+- **The `key` of a pair and the `export` of a specifier compare like every other slot,** a string with its quotes. In python `{a: 1}` has the variable `a` as its key and `{"a": 1}` the text, and `key.eq('a')` finds the first only.
 - **A hit is a node of the path for which the condition holds.** `not` turns the condition round and never the path.
 
 ## 6. In a project
