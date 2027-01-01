@@ -8,7 +8,7 @@ const CEILINGS: Record<
 > = {
 	rust: { previous: 1, next: 1, pairs: 1, blocked: 11 },
 	python: { previous: 0, next: 0, pairs: 0, blocked: 0 },
-	typescript: { previous: 1, next: 3, pairs: 1, blocked: 1 },
+	typescript: { previous: 1, next: 2, pairs: 1, blocked: 1 },
 	regex: { previous: 0, next: 0, pairs: 0, blocked: 0 },
 	scm: { previous: 0, next: 0, pairs: 0, blocked: 0 }
 };

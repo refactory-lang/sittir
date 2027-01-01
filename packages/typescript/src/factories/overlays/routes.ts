@@ -3,14 +3,13 @@ import type * as F from '../raw.js';
 import type {
 	ArgsOf,
 	ConfigObject,
-	FormArgs,
 	OmitEach,
 	OptionsArg,
 	RefuseUndeclared,
 	Seat,
 	ShadowedTextsAt
 } from '@sittir/types';
-import { counted, countedLike, formArgument, formConfig, isFormConfig, isNodeValue } from '@sittir/common/utils';
+import { counted, countedLike, formConfig, isNodeValue } from '@sittir/common/utils';
 import type * as T from '../../types-internal.js';
 import type * as Overlay from './groups.js';
 import type * as LooseBuilders from '../loose.js';
@@ -167,24 +166,14 @@ export interface Routes<Builders extends AnyBuilders> {
 	readonly importSpecifier: Builders['buildImportSpecifier'] & {
 		readonly default: Overlay.Routes<Builders>['importSpecifier$default'];
 	};
-	readonly importAttribute$with: Seat<
-		FormArgs<
-			OmitEach<ArgsOf<Builders['buildImportAttribute']>[0], 'operator'>,
-			'elements',
-			ArgsOf<Builders['buildImportAttributeElements']>,
-			true
-		>,
-		ReturnType<Builders['buildImportAttribute']>
-	>;
-	readonly importAttribute$assert: Seat<
-		FormArgs<
-			OmitEach<ArgsOf<Builders['buildImportAttribute']>[0], 'operator'>,
-			'elements',
-			ArgsOf<Builders['buildImportAttributeElements']>,
-			true
-		>,
-		ReturnType<Builders['buildImportAttribute']>
-	>;
+	readonly importAttribute$with: <const V extends ArgsOf<Builders['buildImportAttribute']>[0]>(
+		...arg: [arg?: V, options?: OptionsArg<Builders['buildImportAttribute']>] &
+			RefuseUndeclared<V, ArgsOf<Builders['buildImportAttribute']>[0]>
+	) => ReturnType<Builders['buildImportAttribute']>;
+	readonly importAttribute$assert: <const V extends ArgsOf<Builders['buildImportAttribute']>[0]>(
+		...arg: [arg?: V, options?: OptionsArg<Builders['buildImportAttribute']>] &
+			RefuseUndeclared<V, ArgsOf<Builders['buildImportAttribute']>[0]>
+	) => ReturnType<Builders['buildImportAttribute']>;
 	readonly importAttribute: Builders['buildImportAttribute'] & {
 		readonly with: Overlay.Routes<Builders>['importAttribute$with'];
 		readonly assert: Overlay.Routes<Builders>['importAttribute$assert'];
@@ -1260,48 +1249,18 @@ export const importSpecifier$default = <PF extends (...args: never[]) => unknown
 		1
 	);
 
-export const importAttribute$with = <
-	PF extends (...args: never[]) => unknown,
-	CF extends (...args: never[]) => unknown
->(
-	parent: PF,
-	child: CF,
-	held: number,
-	kind: number,
-	pins: Readonly<Record<string, unknown>>,
-	loose: boolean
-) =>
-	countedLike(
-		(...args: readonly unknown[]): ReturnType<PF> =>
-			_s<ReturnType<PF>>(parent)(
-				args.length === 1 && loose && isFormConfig(args[0], 'elements', kind, pins)
-					? { ...formConfig(args[0], kind, pins), operator: pins.operator }
-					: { elements: formArgument(args, held, _c(child)), operator: pins.operator }
-			),
-		child,
-		1
+export const importAttribute$with = <PF extends (value: never) => unknown>(parent: PF, value: unknown) =>
+	counted(
+		(arg?: ArgsOf<PF>[0], options?: OptionsArg<PF>): ReturnType<PF> =>
+			_s<ReturnType<PF>>(parent)(arg as never, _m(options, { operator: value }) as never),
+		2
 	);
 
-export const importAttribute$assert = <
-	PF extends (...args: never[]) => unknown,
-	CF extends (...args: never[]) => unknown
->(
-	parent: PF,
-	child: CF,
-	held: number,
-	kind: number,
-	pins: Readonly<Record<string, unknown>>,
-	loose: boolean
-) =>
-	countedLike(
-		(...args: readonly unknown[]): ReturnType<PF> =>
-			_s<ReturnType<PF>>(parent)(
-				args.length === 1 && loose && isFormConfig(args[0], 'elements', kind, pins)
-					? { ...formConfig(args[0], kind, pins), operator: pins.operator }
-					: { elements: formArgument(args, held, _c(child)), operator: pins.operator }
-			),
-		child,
-		1
+export const importAttribute$assert = <PF extends (value: never) => unknown>(parent: PF, value: unknown) =>
+	counted(
+		(arg?: ArgsOf<PF>[0], options?: OptionsArg<PF>): ReturnType<PF> =>
+			_s<ReturnType<PF>>(parent)(arg as never, _m(options, { operator: value }) as never),
+		2
 	);
 
 export const catchClause$flatten$catchClauseGroup = <

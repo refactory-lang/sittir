@@ -28,7 +28,8 @@ function labelArms(rules: Record<string, Rule<'evaluate'>>): Record<string, Rule
 		new Set(),
 		new Set(),
 		new Set(),
-		predictedSymbolSourceOf({ rules: stamped as never, externals: [], inline: [], supertypes: [], extras: [], word: null })
+		predictedSymbolSourceOf({ rules: stamped as never, externals: [], inline: [], supertypes: [], extras: [], word: null }),
+		new Set()
 	);
 	return stamped as Record<string, Rule<'evaluate'>>;
 }

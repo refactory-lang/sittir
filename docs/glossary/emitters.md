@@ -8808,11 +8808,17 @@ The place of the word lists' import among the declarations.
 
 What `FromEmitter` hands over before the word lists have names: the module's declarations and the lists themselves. The names come from `nameRefusedWords`, because the portable table shares equal lists.
 
+### `packages/codegen/src/emitters/from.ts::CoerceEmitDraft::comments`
+
+A second module, `factories/comments.ts`, holding the coercers a comment string is built by: `ir.comment`'s, each spelled form that has no strict builder of its own, and every coercer those name. Every engine needs them at its start, to take a comment given as text, and none of the other loose builders: the engine's hooks import them from here, and `factories/coerce.ts` re-exports them and imports the ones its own code names, so each is declared once. A draft's slots of a comment kind are resolved there too, by `resolveCommentSlot`, which `resolveSlot` hands every kind it has no case for, so no module builds a slot function its own builders don't call. A slot function or helper both modules need is written in both, private to each. Absent where the grammar has no comment coercer.
+
 ### `packages/codegen/src/emitters/shared.ts::slotStoredIds`
 
 The kind ids a slot can store: its members' in the slot's order, those of the kinds it holds that are stored by id, and those of its fixed tokens. The types and the loose builders both read it, so a kind constant the types take is one the builder takes.
 
 ### `packages/codegen/src/emitters/from.ts::FromEmitter::finalize`
+
+Where the grammar has comment coercers, two modules are assembled, each from a new emitter asked only for the emissions of the coercers it keeps, so that it holds what they call and nothing else: a coercer filtered out of an assembled module would leave behind what it had already asked `SlotFunctions` for. Each emission is therefore recorded as it is asked for. The comment module takes the coercers a comment string is built by and every coercer they name, found by walking the items for words, since a slot function names a coercer in its own structured fields, which `referencesOf` does not read. Each module resolves the slots of its own kinds.
 
 #### body
 

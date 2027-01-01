@@ -27,7 +27,7 @@ import {
 	structure,
 	triviaFacts
 } from './utils.js';
-import { coerceToLineComment, coerceToBlockComment } from './factories/coerce.js';
+import { coerceToLineComment, coerceToBlockComment } from './factories/comments.js';
 import { viewNode } from './factories/objects.js';
 import { RENDER_MODULE_HASH } from './hash.js';
 import { createRenderEngine, type SourceFileRoot } from './render-engine.js';
