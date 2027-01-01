@@ -403,3 +403,59 @@ describe.each(['arena', 'object'] as const)('where a carried line comment moves,
 		expect(String(engine.build.statement.return(returning(call)))).toBe('// n\nreturn g();');
 	});
 });
+
+describe.each(['arena', 'object'] as const)('a carried comment in an unusual structure, in %s storage', (nodeStorage) => {
+	const block = ($value: string) => ({ $path: 'comment.block', $value });
+	const returned = (trivia?: object) => ({ $path: 'statement.return', expression: 'x', ...(trivia && { $trivia: trivia }) });
+	const inFile = (statement: object) => ({ $path: 'file', statements: [statement] });
+	const functionWith = (statements: readonly unknown[], trivia: object) => ({ $path: 'declaration.function', name: 'g', parameters: [], statements, $trivia: trivia });
+
+	it('moves a comment that a getter builds anew on every read', async () => {
+		using engine = await engineIn('typescript', nodeStorage);
+		const statement = {
+			$path: 'statement.return',
+			get expression() {
+				return named('x', { leading: [{ ...line }] });
+			}
+		};
+		expect(String(engine.build.file(inFile(statement)))).toBe('// n\nreturn x;\n');
+	});
+
+	it('keeps the order of the comments that no node takes when one of them moves', async () => {
+		using engine = await engineIn('typescript', nodeStorage);
+		const [declared] = (engine as unknown as { parse(source: string): { statements: object[] } }).parse('declare class C {\n  a: number;\n}\n').statements;
+		const written = String(engine.build.file(inFile({ ...declared, $trivia: { inner: [block(' first '), line] } })));
+		expect(written.indexOf('first')).toBeLessThan(written.indexOf('// n'));
+	});
+
+	it.each([
+		['line', line],
+		['block', block(' b ')]
+	])('refuses a %s comment on the pattern of a regex', async (_, comment) => {
+		using engine = await engineIn('typescript', nodeStorage);
+		const regex = { $path: 'literal.regex', pattern: { $path: 'literal.regex.pattern', $value: 'ab', $trivia: { trailing: [comment] } } };
+		expect(() => engine.build.file(inFile({ $path: 'expression.assignment', left: 'x', right: regex }))).toThrow(/holds no comment of the kind/);
+	});
+
+	it('keeps an inner comment beside a leading one on the same statement', async () => {
+		using engine = await engineIn('typescript', nodeStorage);
+		expect(String(engine.build.file(inFile(returned({ leading: [block(' L ')], inner: [block(' I ')] }))))).toBe('/* L */ /* I */ return x;\n');
+	});
+
+	it('takes an inner comment for a body that holds a built statement, in an edit callback', async () => {
+		using engine = await engineIn('typescript', nodeStorage);
+		const built = engine.build.statement.return(returned());
+		const holder = engine.build.declaration.function({ name: 'f', parameters: [], statements: [] });
+		holder.$update((draft, build) => {
+			statementsOf.typescript(draft).push((build as unknown as Builders['build']).declaration.function(functionWith([built], { inner: [block(' inside ')] })));
+		});
+		expect(String(holder)).toContain('function g(/* inside */) {');
+	});
+
+	it('spaces a plain comment built on its own that would read as a doc comment', async () => {
+		using engine = await engineIn('typescript', nodeStorage);
+		const comment = engine.build.comment.block(block('* @deprecated '));
+		expect(String(comment)).toBe('/* * @deprecated */');
+		expect(String(engine.build.file(inFile(returned({ leading: [comment] }))))).toBe('/* * @deprecated */ return x;\n');
+	});
+});

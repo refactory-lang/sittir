@@ -27,6 +27,12 @@ describe('the portable surface', async () => {
 		expectTypeOf(engine.parse('').$trivia?.inner).toEqualTypeOf<readonly CommentStructure[] | undefined>();
 	});
 
+	it('takes a comment structure only at a path a comment has', () => {
+		engine.build.file({ statements: [], $trivia: { inner: [{ $path: 'comment.line', $value: 'a' }] } });
+		// @ts-expect-error no comment has this path, so no build could write it
+		engine.build.file({ statements: [], $trivia: { inner: [{ $path: 'comment.typo', $value: 'a' }] } });
+	});
+
 	it("projects a node of its language, and reports each node it keeps", () => {
 		const read = engine.project(strict.parse(''), (node, carry) => {
 			expectTypeOf(node.$type).toBeNumber();

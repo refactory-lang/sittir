@@ -167532,7 +167532,7 @@ const clause_import_attributes_legacy$209 = (
 };
 const comment_block$134 = (input: PathInput<TypeScriptMap, 'comment.block'>): ReturnType<typeof b.commentBlock> => {
 	refuseUnheld('comment.block', input, ['$value']);
-	const text = input.$value;
+	const text = spacedWhere(input.$value, readsAsDoc_comment_block);
 	return b.commentBlock(text);
 };
 const comment_block_doc$134 = (
@@ -183954,9 +183954,7 @@ const commentNodes = placingAbove(
 					return [comment_line(comment)];
 				case 'comment.block':
 					return firstWritten(
-						() => [
-							comment_block({ $path: 'comment.block', $value: spacedWhere(comment.$value, readsAsDoc_comment_block) })
-						],
+						() => [comment_block(comment)],
 						() =>
 							blockLines(comment.$value).map((line: string) => {
 								return comment_line({ $path: 'comment.line', $value: line });

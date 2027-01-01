@@ -81341,7 +81341,7 @@ const clause_module_uses$241 = (
 };
 const comment_block$118 = (input: PathInput<JavaMap, 'comment.block'>): ReturnType<typeof b.blockComment> => {
 	refuseUnheld('comment.block', input, ['$value']);
-	const text = input.$value;
+	const text = spacedWhere(input.$value, readsAsDoc_comment_block);
 	return b.blockComment(text);
 };
 const comment_block_doc$118 = (input: PathInput<JavaMap, 'comment.block.doc'>): ReturnType<typeof b.blockComment> => {
@@ -94623,9 +94623,7 @@ const commentNodes = joiningRuns(
 				return [comment_line(comment)];
 			case 'comment.block':
 				return firstWritten(
-					() => [
-						comment_block({ $path: 'comment.block', $value: spacedWhere(comment.$value, readsAsDoc_comment_block) })
-					],
+					() => [comment_block(comment)],
 					() =>
 						blockLines(comment.$value).map((line: string) => {
 							return comment_line({ $path: 'comment.line', $value: line });

@@ -1,4 +1,4 @@
-import { setSides } from '../sides.ts';
+import { entriesBeside, setSides, sidesRead } from '../sides.ts';
 import { TRIVIA_SIDES } from '../trivia.ts';
 import type { TriviaSideName } from '../read.ts';
 import { isLeafLiteral } from '../handle.ts';
@@ -145,7 +145,7 @@ const innerHolder = (node: Built, takes: (kind: number) => boolean, isStructure:
 			const children = draft === undefined ? childrenOf(each) : (draft.childrenOf(each as unknown as DraftNode) as unknown as readonly Built[]);
 			if (takes(each.$type)) {
 				if (children.length === 0 && (draft === undefined ? sidesOf(each) : draft.sidesOf(each))?.inner === undefined) holder = each;
-			} else if (each === node || !isStructure(each.$type)) below.push(...children);
+			} else if (each === node || !isStructure(each.$type)) below.push(...(draft === undefined ? children : children.filter((child) => (child as object) instanceof DraftNode)));
 		}
 		if (holder !== undefined) return holder;
 		level = below;
@@ -254,7 +254,9 @@ const runsOf = (entries: readonly unknown[], joins: CommentNodes['joins']): read
 		const joining = $path !== undefined && joins($path, $value) ? { $path, $value } : undefined;
 		if (joining !== undefined && run?.$path === $path && !startsApart(entry as object)) {
 			run = { $path: joining.$path, $value: `${run!.$value}\n${$value}` };
-			runs[runs.length - 1] = [run, [...runs.at(-1)![1], entry as object]];
+			const joined = runs.at(-1)![1];
+			joined.push(entry as object);
+			runs[runs.length - 1] = [run, joined];
 		} else {
 			run = joining;
 			runs.push([entry, [entry as object]]);
@@ -295,8 +297,9 @@ const attachGiven = <N>(node: N, input: object, given: unknown, comment: Comment
 	if (isLeafLiteral(node)) {
 		const leading = [...nodesOf('leading', true), ...nodesOf('inner', true)];
 		const trailing = nodesOf('trailing', true);
-		recorded();
 		const sides = { ...(leading.length > 0 && { leading }), ...(trailing.length > 0 && { trailing }) };
+		entriesBeside(node, sides);
+		recorded();
 		commentOncePlaced(node as object, sides);
 		return node;
 	}
@@ -324,9 +327,17 @@ export const standsBeside = (structure: unknown): boolean => {
 
 export const commentedAround = (value: unknown, seat: SeatAgain, comment: CommentNodes, isStructure: StructureKinds): never => {
 	const structure = value as { readonly $trivia: Sides };
-	const { leading, trailing, ...rest } = structure.$trivia;
+	const { leading: _leading, trailing: _trailing, ...rest } = structure.$trivia;
 	const built = seat({ ...structure, $trivia: Object.keys(rest).length === 0 ? undefined : rest } as never);
-	return commentedBuild(built, { $trivia: { leading, trailing } }, comment, isStructure, (value as { readonly $path?: string }).$path) as never;
+	return commentedBuild(built, { $trivia: sidesAround(built, structure.$trivia) }, comment, isStructure, (value as { readonly $path?: string }).$path) as never;
+};
+
+const sidesAround = (built: unknown, given: Sides): Sides => {
+	const { leading, trailing, inner } = given;
+	if (inner === undefined || typeof built !== 'object' || built === null) return { leading, trailing };
+	if (isLeafLiteral(built)) return given;
+	const held = (built instanceof DraftNode ? draftInScope()!.sidesOf(built) : sidesRead(built))?.leading;
+	return { leading: held === undefined ? leading : [...(leading ?? []), ...held], trailing };
 };
 
 export function refuseOtherValue(path: string, structure: string | { readonly $value?: unknown }, own: boolean | number | string): void {

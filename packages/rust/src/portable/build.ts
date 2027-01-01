@@ -193833,7 +193833,7 @@ const clause_let_chain$289 = (
 };
 const comment_block$340 = (input: PathInput<RustMap, 'comment.block'>): ReturnType<typeof b.blockComment> => {
 	refuseUnheld('comment.block', input, ['$value']);
-	const text = input.$value;
+	const text = spacedWhere(input.$value, readsAsDoc_comment_block);
 	return b.blockComment(text === '' ? undefined : b.blockCommentRegular(text));
 };
 const comment_block_doc$340 = (input: PathInput<RustMap, 'comment.block.doc'>): ReturnType<typeof b.blockComment> => {
@@ -193854,7 +193854,7 @@ const comment_line$337 = (input: PathInput<RustMap, 'comment.line'>): ReturnType
 };
 const comment_line$337$1 = (input: PathInput<RustMap, 'comment.line'>): ReturnType<typeof b.lineComment> => {
 	refuseUnheld('comment.line', input, ['$value']);
-	const text = input.$value;
+	const text = spacedWhere(input.$value, readsAsDoc_comment_line);
 	return b.lineComment(b.lineCommentRegular(text));
 };
 const comment_line_doc$337 = (input: PathInput<RustMap, 'comment.line.doc'>): ReturnType<typeof b.lineComment> => {
@@ -218220,15 +218220,13 @@ const commentNodes = (comment: any) => {
 	if (comment.$path === undefined) return [comment];
 	switch (comment.$path) {
 		case 'comment.line':
-			return [comment_line({ $path: 'comment.line', $value: spacedWhere(comment.$value, readsAsDoc_comment_line) })];
+			return [comment_line(comment)];
 		case 'comment.block':
 			return firstWritten(
-				() => [
-					comment_block({ $path: 'comment.block', $value: spacedWhere(comment.$value, readsAsDoc_comment_block) })
-				],
+				() => [comment_block(comment)],
 				() =>
 					blockLines(comment.$value).map((line: string) => {
-						return comment_line({ $path: 'comment.line', $value: spacedWhere(line, readsAsDoc_comment_line) });
+						return comment_line({ $path: 'comment.line', $value: line });
 					})
 			);
 		case 'comment.line.doc':
@@ -218237,7 +218235,7 @@ const commentNodes = (comment: any) => {
 				() => [comment_block_doc({ $path: 'comment.block.doc', $value: docBlock(comment.$value) })],
 				() =>
 					commentLines(comment.$value).map((line: string) => {
-						return comment_line({ $path: 'comment.line', $value: spacedWhere(line, readsAsDoc_comment_line) });
+						return comment_line({ $path: 'comment.line', $value: line });
 					})
 			);
 		case 'comment.block.doc':
@@ -218245,7 +218243,7 @@ const commentNodes = (comment: any) => {
 				() => [comment_block_doc(comment)],
 				() =>
 					blockLines(comment.$value).map((line: string) => {
-						return comment_line({ $path: 'comment.line', $value: spacedWhere(line, readsAsDoc_comment_line) });
+						return comment_line({ $path: 'comment.line', $value: line });
 					})
 			);
 		case 'comment.line.doc.inner':
@@ -218255,7 +218253,7 @@ const commentNodes = (comment: any) => {
 				() => [comment_block_doc({ $path: 'comment.block.doc', $value: docBlock(comment.$value) })],
 				() =>
 					commentLines(comment.$value).map((line: string) => {
-						return comment_line({ $path: 'comment.line', $value: spacedWhere(line, readsAsDoc_comment_line) });
+						return comment_line({ $path: 'comment.line', $value: line });
 					})
 			);
 		case 'comment.block.doc.inner':
@@ -218264,16 +218262,11 @@ const commentNodes = (comment: any) => {
 				() => [comment_block_doc({ $path: 'comment.block.doc', $value: comment.$value })],
 				() =>
 					blockLines(comment.$value).map((line: string) => {
-						return comment_line({ $path: 'comment.line', $value: spacedWhere(line, readsAsDoc_comment_line) });
+						return comment_line({ $path: 'comment.line', $value: line });
 					})
 			);
 		case 'comment.html':
-			return [
-				comment_line({
-					$path: 'comment.line',
-					$value: spacedWhere(unmarkedHtml(comment.$value), readsAsDoc_comment_line)
-				})
-			];
+			return [comment_line({ $path: 'comment.line', $value: unmarkedHtml(comment.$value) })];
 		default:
 			return unbuilt('$trivia', comment);
 	}

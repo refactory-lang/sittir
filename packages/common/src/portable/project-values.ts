@@ -206,11 +206,13 @@ export const withRead = <T>(read: () => T): T => {
 	const outerLentTo = lentTo;
 	const outerLent = lent;
 	const outerWhole = whole;
+	const outerMarks = marks;
 	handedOn = new Set();
 	shownAs = new Map();
 	lentTo = new Map();
 	lent = new Map();
 	whole = new Set();
+	marks = undefined;
 	try {
 		return read();
 	} finally {
@@ -219,6 +221,7 @@ export const withRead = <T>(read: () => T): T => {
 		lentTo = outerLentTo;
 		lent = outerLent;
 		whole = outerWhole;
+		marks = outerMarks;
 	}
 };
 

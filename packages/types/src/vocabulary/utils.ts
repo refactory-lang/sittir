@@ -1,4 +1,4 @@
-import type { GrammarMap } from './map.ts';
+import type { GrammarMap, Paths } from './map.ts';
 
 export type Under<P extends string> = P | `${P}.${string}`;
 
@@ -64,7 +64,7 @@ type FactsAt<G extends GrammarMap, P> = P extends keyof G['facts'] ? G['facts'][
 
 /** A comment in a portable structure: its path under `comment` and its text, without the language's marks. */
 export interface CommentStructure {
-	readonly $path: 'comment' | `comment.${string}`;
+	readonly $path: Extract<keyof Paths<GrammarMap>, `comment.${string}`>;
 	readonly $value?: string;
 	readonly $trivia?: never;
 }

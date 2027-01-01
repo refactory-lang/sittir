@@ -1081,6 +1081,10 @@ The sides a built leaf holds as its own data (`writtenSides`), as wires of `aren
 
 Gives the units of a node a builder made the sides `units` lists, all of them at once: a built record's in its arena (`Arena::writeUnitSides`), any other's in its data (`ObjectStorage::writeUnitSides`, or a raw object's `$_layout`). A draft calls it on the node it has just made, with the sides that stood and the ones it was given.
 
+### `packages/common/src/sides.ts::entriesBeside`
+
+The entries for the sides given to a leaf, refused (`refuseUnreadableComments`) where the text beside that kind would not be read as a comment. A build calls it before it records a comment that has to move, so that moving can't make an accepted input of a refused one.
+
 ### `packages/common/src/sides.ts::writePlacedSides`
 
 Writes the comment sides of a leaf at the place a build first put it, after `refuseUnreadableComments`: in object storage on the leaf's own data (`ObjectStorage::writePlacedSides`), in an arena as the unit's rows on the holder's record (`Arena::writePlacedSides`). Only a build calls it, on nodes nothing else has read yet.
@@ -2507,7 +2511,7 @@ Whether a structure states a comment on a side that lies outside its node, `lead
 
 ### `packages/common/src/portable/structures.ts::commentedAround`
 
-Builds a structure through a seat that can wrap it in a node with its own terminator, such as an expression statement's `;`, with the structure's `leading` and `trailing` on the node the seat returns, so a trailing comment comes after the terminator. Where the seat wraps nothing, that node is the structure's own. It runs the seat again on the structure without those two sides and writes them on what the seat returns. It returns `never` so that the seat's inferred type is the node its own cases return.
+Builds a structure through a seat that can wrap it in a node with its own terminator, such as an expression statement's `;`, with the structure's `leading` and `trailing` on the node the seat returns, so a trailing comment comes after the terminator. Where the seat wraps nothing, that node is the structure's own. It runs the seat again on the structure without those two sides and writes them on what the seat returns. An `inner` comment that no node took is already on that node's leading side, so the structure's `leading` goes in front of it; a leaf takes all three sides together, since the later write replaces the earlier. It returns `never` so that the seat's inferred type is the node its own cases return.
 
 ### `packages/common/src/portable/structures.ts::joiningRuns`
 
@@ -5003,13 +5007,13 @@ Gives a language's comment builder the move a build makes before it stands. `pla
 
 In a copy of the structure given, a comment inside an item of a list written one item per line goes to the leading side of that item, below the comments already there. What is built counts as such an item too where its kind starts a line wherever it is placed (`startsLine`). A value of any other kind may be nested anywhere, as a sum after `return`, where a comment moved in front of it would change what the code does: there only the lists inside it move comments. Of the comments in front of a value, those up to the last one in `ends` move, in their order; those after a value move all together when one of them is in `ends`. An item of a bracketed list keeps its own comments. A single value that brings its own brackets does not: they stand before or after them, so they move, and only what is inside stays.
 
-An `inner` comment of an item that no node under it takes is written before the node it was given to, which a wrapper around that node can put in the middle of the statement, as `declare` does. Such a comment moves to the item's leading side too.
+An `inner` comment of an item that no node under it takes is written before the node it was given to, which a wrapper around that node can put in the middle of the statement, as `declare` does. Those up to the last one in `ends` move to the item's leading side too, in their order.
 
 Where brackets join lines (`bracketsJoinLines`: python), nothing below a bracketed list or value moves either, until a list written one item per line starts again. Where the language takes a line comment only in front of an item (`frontOnly`: go), a trailing one goes to the front of the next item, or of its own where the next is no structure.
 
 A moved comment given as a structure starts apart (`startsApart`), so it doesn't join a run with the comments it lands beside.
 
-Only the way down to a comment that moves is copied, and a node already built is never entered, so a value the caller holds is never changed, and a comment of a value built on its own stays where it is. The engine calls it once for an outermost build that wrote such a comment, and builds again only where it returns something new. It goes once the writer moves such a comment itself.
+Only the way down to a comment that moves is copied, and a node already built is never entered, so a value the caller holds is never changed, and a comment of a value built on its own stays where it is. A structure with accessor properties can give a new comment on every read, so one of plain objects that has any is read once into a copy, the comments in `ends` are then matched by their path and text, and the copy is returned so the build is made from it. The engine calls it once for an outermost build that wrote such a comment, and builds again only where it returns something new. It goes once the writer moves such a comment itself.
 
 `endsLine` answers whether a comment kind ends its line; `commentedBuild` asks it of each comment it writes.
 

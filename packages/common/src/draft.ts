@@ -212,9 +212,9 @@ export class DraftSession {
 		this.#nodes!.set(node, { ...data, sides: { ...data.sides, ...sides } });
 	}
 
-	childrenOf(node: DraftNode): readonly DraftNode[] {
+	childrenOf(node: DraftNode): readonly object[] {
 		const data = this.dataOf(node);
-		return data.form === 'slots' ? Object.values(data.slots).flat().filter((child) => child instanceof DraftNode) : [];
+		return data.form === 'slots' ? Object.values(data.slots).flat().filter((child): child is object => child instanceof DraftNode || (typeof child === 'object' && child !== null && '$type' in child)) : [];
 	}
 
 	dataOf(value: DraftNode): DraftData {

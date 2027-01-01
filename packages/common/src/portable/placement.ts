@@ -7,7 +7,7 @@ interface PlacementRules {
 	readonly frontOnly: boolean;
 	readonly bracketsJoinLines: boolean;
 	readonly startsLine: (kind: number) => boolean;
-	readonly ends: ReadonlySet<object>;
+	readonly ends: Pick<ReadonlySet<object>, 'has'>;
 }
 
 type Entry = object;
@@ -82,9 +82,10 @@ function within(value: unknown, rules: PlacementRules, above: Entry[] | undefine
 function liftedFallback(value: unknown, rules: PlacementRules, above: Entry[]): unknown {
 	const given = structureOf(value);
 	const inner = given?.$trivia?.inner;
-	if (given === undefined || inner?.some((entry) => rules.ends.has(entry)) !== true) return value;
-	above.push(...setApart(inner.filter((entry) => rules.ends.has(entry))));
-	return withSides(given, { inner: held(inner.filter((entry) => !rules.ends.has(entry))) });
+	const taken = (inner?.findLastIndex((entry) => rules.ends.has(entry)) ?? -1) + 1;
+	if (taken === 0) return value;
+	above.push(...setApart(inner!.slice(0, taken)));
+	return withSides(given!, { inner: held(inner!.slice(taken)) });
 }
 
 const asLine = (item: unknown, rules: PlacementRules): unknown => {
@@ -122,13 +123,40 @@ function toFront(items: unknown[], at: number, rules: PlacementRules): void {
 	}
 }
 
+const isPlain = (value: unknown): value is object => {
+	if (typeof value !== 'object' || value === null) return false;
+	const prototype: unknown = Object.getPrototypeOf(value);
+	return (prototype === Object.prototype || prototype === null) && (value as Structure).$type === undefined;
+};
+
+const holdsAccessor = (value: unknown): boolean => {
+	if (Array.isArray(value)) return value.some(holdsAccessor);
+	return isPlain(value) && Object.values(Object.getOwnPropertyDescriptors(value)).some((own) => own.get !== undefined || holdsAccessor(own.value));
+};
+
+const readOnce = (value: unknown): unknown => {
+	if (Array.isArray(value)) return value.map(readOnce);
+	return isPlain(value) ? Object.fromEntries(Object.entries(value).map(([key, item]) => [key, readOnce(item)])) : value;
+};
+
+const byText = (ends: ReadonlySet<object>): PlacementRules['ends'] => {
+	const textOf = (entry: object): unknown => {
+		const { $path, $value = '' } = entry as { readonly $path?: string; readonly $value?: string };
+		return $path === undefined ? entry : `${$path}\n${$value}`;
+	};
+	const texts = new Set([...ends].map(textOf));
+	return { has: (entry) => texts.has(textOf(entry)) };
+};
+
 export function placingAbove<N extends object>(nodes: N, layoutOf: SlotLayout, endsLine: (kind: number) => boolean, language: Pick<PlacementRules, 'frontOnly' | 'bracketsJoinLines' | 'startsLine'>): N & { readonly placed: Placing; readonly endsLine: (kind: number) => boolean } {
 	return Object.assign(nodes, {
 		endsLine,
 		placed: (args: readonly unknown[], ends: ReadonlySet<object>, kind: number | undefined): readonly unknown[] => {
-			const rules = { ...language, layoutOf, ends };
+			const accessed = args.some(holdsAccessor);
+			const given = accessed ? args.map(readOnce) : args;
+			const rules = { ...language, layoutOf, ends: accessed ? byText(ends) : ends };
 			const line = kind !== undefined && language.startsLine(kind);
-			return mapped(args, (arg) => (line ? asLine(arg, rules) : within(arg, rules, undefined, true, false)));
+			return mapped(given, (arg) => (line ? asLine(arg, rules) : within(arg, rules, undefined, true, false)));
 		}
 	});
 }
