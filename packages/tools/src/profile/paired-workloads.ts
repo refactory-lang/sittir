@@ -11,7 +11,6 @@ import { harnessScript, type NodeStorage } from './paired-gate.ts';
 import { arenaValues } from './paired-memory.ts';
 import { namedKinds } from './paired-inputs.ts';
 import { KINDS, fixedRowKindOf, kindOrder, stepKindOf, type HeldMode, type RebuiltShape, type WorkerKind } from './paired-kinds.ts';
-import { collectGarbage } from './storage-common.ts';
 
 export interface EntryHashes {
 	readonly name: string;
@@ -114,10 +113,10 @@ interface ConstructionModule {
 	sha(text: string): string;
 	constructionCases(engine: Engine): ConstructionCases;
 	parsedList(cases: ConstructionCases): () => ListSample;
-	retainedPopulation(cases: ConstructionCases): {
+	retainedPopulation(cases: ConstructionCases): Promise<{
 		sample: { retainedFunctionRoots: number; delta: Readonly<Record<string, number>> };
 		sink: number;
-	};
+	}>;
 }
 
 interface CommentedListModule {
@@ -133,7 +132,7 @@ interface UpdatedListModule {
 }
 
 interface HeldModule {
-	settle(): Promise<void>;
+	settle(rounds?: number): Promise<void>;
 	heldTrees(
 		engine: Engine,
 		entries: readonly { readonly source: string }[],
@@ -257,7 +256,7 @@ async function corpusWorkload(request: WorkloadRequest, engine: Engine): Promise
 		calibrated: true,
 		sample,
 		after: async (count) => {
-			await settle();
+			await settle(2);
 			const matched: Sample[] = [];
 			for (let batch = 0; batch < count; batch++) {
 				const run = sample();
@@ -308,8 +307,8 @@ async function rustWorkload(request: WorkloadRequest, engine: Engine): Promise<W
 		return {
 			calibrated: false,
 			warmup,
-			measure: () => {
-				const { sample, sink } = construction.retainedPopulation(cases);
+			measure: async () => {
+				const { sample, sink } = await construction.retainedPopulation(cases);
 				const facts = { 'function roots': String(sample.retainedFunctionRoots), 'rendered length': String(sink) };
 				return { values: memoryValues(sample.delta), identity: facts, facts };
 			}
@@ -552,6 +551,7 @@ async function validationWorkload(request: WorkloadRequest): Promise<Workload> {
 }
 
 async function libraryWorkload(request: WorkloadRequest): Promise<Workload> {
+	const { settle } = await scriptModule<HeldModule>('scripts/ci/paired-refs/held-trees.mjs');
 	const loaded = async (grammar: string): Promise<void> => {
 		const source = SAMPLE_SOURCE[grammar];
 		if (source === undefined) throw new Error(`no sample source for grammar ${grammar}`);
@@ -560,7 +560,7 @@ async function libraryWorkload(request: WorkloadRequest): Promise<Workload> {
 	};
 	const residentAfter = async (grammars: readonly string[]): Promise<number> => {
 		for (const grammar of grammars) await loaded(grammar);
-		await collectGarbage();
+		await settle();
 		return process.memoryUsage.rss();
 	};
 	return {
