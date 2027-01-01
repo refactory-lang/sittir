@@ -1,0 +1,61 @@
+import type grammar from '../../../../packages/typescript/dist/index.js';
+
+export function open(language: typeof grammar, nodeStorage: 'object' | 'arena') {
+  return language.createEngine({ nodeStorage });
+}
+
+export function views(engine: Awaited<ReturnType<typeof open>>) {
+  const root = engine.parse('f(1); f(); g(1); g(); obj.f(2); obj.g(3);');
+  const calls = root.$query().$descendants.ofType(engine.kinds.CallExpression);
+  const arrays = engine.parse('[a,,b]; [a,b]; [b];').$query().$descendants.ofType(engine.kinds.Array);
+  let needle = 'f';
+  const count = 1;
+  const first = calls.where(/* @sittir */ (c) => c.callee === needle);
+  needle = 'g';
+  const second = calls.where(/* @sittir */ (c) => c.callee === needle);
+  function nested(needle: string) {
+    return calls.where(/* @sittir */ (c) => c.callee.some((t) => t.property === needle || t.property === 'g'));
+  }
+  return {
+    holes: [
+      arrays.where(/* @sittir */ (a) => a.elements.count() === 3 && a.elements.at(-1) === 'b'),
+      arrays.where((a) => a.elements.count().eq(3).and(a.elements.at(-1).eq('b')))
+    ],
+    and: [
+      calls.where(/* @sittir */ (c) => c.callee.eq('f') && c.arguments.count().eq(1)),
+      calls.where((c) => c.callee.eq('f').and(c.arguments.count().eq(1)))
+    ],
+    or: [
+      calls.where(/* @sittir */ (c) => c.callee.eq('f') || c.arguments.count().eq(1)),
+      calls.where((c) => c.callee.eq('f').or(c.arguments.count().eq(1)))
+    ],
+    precedence: [
+      calls.where(/* @sittir */ (c) => c.callee === 'f' || (c.callee === needle && c.arguments.count() >= count)),
+      calls.where((c) => c.callee.eq('f').or(c.callee.eq('g').and(c.arguments.count().gte(1))))
+    ],
+    grouping: [
+      calls.where(/* @sittir */ (c) => (c.callee === 'f' || c.callee === needle) && c.arguments.count() >= count),
+      calls.where((c) => c.callee.eq('f').or(c.callee.eq('g')).and(c.arguments.count().gte(1)))
+    ],
+    negation: [
+      calls.where(/* @sittir */ (c) => !(c.callee === 'f' || c.arguments.count() < 1)),
+      calls.where((c) => c.callee.eq('f').or(c.arguments.count().lt(1)).not())
+    ],
+    last: [
+      calls.where(/* @sittir */ (c) => c.arguments.at(-1) === '1' && c.callee !== needle),
+      calls.where((c) => c.arguments.at(-1).eq('1').and(c.callee.eq('g').not()))
+    ],
+    match: [
+      calls.where(/* @sittir */ (c) => c.callee.match(/^obj\./) && c.arguments.count() > 0),
+      calls.where((c) => c.callee.match(/^obj\./).and(c.arguments.count().gt(0)))
+    ],
+    some: [nested('f'), calls.where((c) => c.callee.some((t) => t.property.eq('f').or(t.property.eq('g'))))],
+    first: [first, calls.where((c) => c.callee.eq('f'))],
+    second: [second, calls.where((c) => c.callee.eq('g'))],
+    empty: [calls.where(/* @sittir */ (c) => c.arguments.count() <= 0), calls.where((c) => c.arguments.count().lte(0))],
+    none: [
+      calls.where(/* @sittir */ (c) => c.callee === 'f' && c.callee === 'g'),
+      calls.where((c) => c.callee.eq('f').and(c.callee.eq('g')))
+    ]
+  };
+}
