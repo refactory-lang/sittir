@@ -1,7 +1,7 @@
 // A flat alias display is one node with its storage's slots, and rebuilt
 // around them it keeps its bytes.
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 import typescript from '../src/index.ts';
 
 const ts = await createEngine(typescript);

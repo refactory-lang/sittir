@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, describe, expect, it, vi } from 'vitest';
 
-const probeDir = mkdtempSync(join(tmpdir(), 'sittir-binding-grammars-'));
+const probeDir = mkdtempSync(join(tmpdir(), 'semmetree-binding-grammars-'));
 writeFileSync(join(probeDir, 'bindings.scm'), '(identifier) @identifier\n');
 
 vi.mock('../../grammars.ts', async (original) => {

@@ -1,5 +1,5 @@
-import type { GrammarJson, GrammarRule } from '@sittir/model/grammar-json';
-import type { CommentSides } from '@sittir/model/join-seams';
+import type { GrammarJson, GrammarRule } from '@semmetree/model/grammar-json';
+import type { CommentSides } from '@semmetree/model/join-seams';
 import type { CommentTrialRecord, JoinSeamFacts, TightSeamRecord } from './file.ts';
 
 type Side = keyof CommentSides;

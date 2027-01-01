@@ -119,7 +119,7 @@ See [AGENTS.md § Wave-style decomposition before commits](../../AGENTS.md).
  * never disagree about what counts as "generated."
  *
  * Intentional exclusions vs cleanup-rules.md §A1:
- *   - `grammar.sittir.ts` (hand-edited adjuster) — never generated.
+ *   - `grammar.smtree.ts` (hand-edited adjuster) — never generated.
  */
 ```
 
@@ -168,12 +168,12 @@ The repo-relative paths git tracks or would track: `git ls-files --cached --othe
  * "bootstrap mode" — that turned out to be a verification-bypass surface: any
  * caller that wanted to skip verification could just delete the manifest file
  * and proceed). The legitimate bootstrap path is "run codegen first":
- * `packages/codegen/src/cli.ts` runs with `SITTIR_INTERNAL_CODEGEN_RUN=1` set
+ * `packages/codegen/src/cli.ts` runs with `SMTREE_INTERNAL_CODEGEN_RUN=1` set
  * (see below) so its OWN internal validators bypass verification, and codegen
  * writes the manifest at the end of its run. Once that happens, subsequent
  * external runs see a present manifest and verify normally.
  *
- * Codegen-internal bypass: when `SITTIR_INTERNAL_CODEGEN_RUN=1` is set, the
+ * Codegen-internal bypass: when `SMTREE_INTERNAL_CODEGEN_RUN=1` is set, the
  * call returns silently. This env is set ONLY by `packages/codegen/src/cli.ts`
  * during its own internal validator runs (e.g. extractParityFixtures uses
  * validateReadRenderParse to extract parity fixtures BEFORE the manifest is
@@ -186,7 +186,7 @@ The repo-relative paths git tracks or would track: `git ls-files --cached --othe
 
 ### `packages/codegen/src/scripts/napi-typedefs.ts::removeNapiTypedefs`
 
-Removes the napi typedef directories of one grammar under a cargo target directory (`napi-rs/sittir-<grammar>-<hash>`). napi-derive appends each exported type's typedef to a file in that directory and never clears it, so a type that stops being napi-exported stays in the directory and is merged into every later `index.d.ts`; a build from a clean checkout has no such leftovers. The grammar's directories are matched by name, so another grammar's directories are untouched.
+Removes the napi typedef directories of one grammar under a cargo target directory (`napi-rs/semmetree-<grammar>-<hash>`). napi-derive appends each exported type's typedef to a file in that directory and never clears it, so a type that stops being napi-exported stays in the directory and is merged into every later `index.d.ts`; a build from a clean checkout has no such leftovers. The grammar's directories are matched by name, so another grammar's directories are untouched.
 
 ### `packages/codegen/src/scripts/napi-typedefs.ts::clearNapiTypedefs`
 
@@ -204,11 +204,11 @@ Throws when any present binary is stale, with each one's reason. No-op when no b
 
 ### `packages/codegen/src/scripts/native-binary-freshness.ts::nativeInputs`
 
-Every file a grammar's native build compiles from or is driven by, by repo-relative path, with its SHA-256: the workspace `Cargo.toml`, `Cargo.lock`, `rust-toolchain.toml` and `pnpm-lock.yaml` (the installed napi CLI); the `Cargo.toml`, `package.json` (napi configuration and build scripts), `build.rs`, `src/` and `templates/` of the grammar's crate and of every crate it reaches through path dependencies (`crateClosure`: sittir-core and the node macros today); the build driver and every module it runs (`moduleClosure` of `BUILD_DRIVER`); the grammar's generated parser (`.sittir/src`), which the crate's `build.rs` compiles; and every file its scanners include, however far outside `.sittir/src` (`parserSourceFiles`, which follows `quotedIncludesOf`; TypeScript's scanner includes the shared `packages/typescript/common/scanner.h`). A file added or removed changes the map as an edit does.
+Every file a grammar's native build compiles from or is driven by, by repo-relative path, with its SHA-256: the workspace `Cargo.toml`, `Cargo.lock`, `rust-toolchain.toml` and `pnpm-lock.yaml` (the installed napi CLI); the `Cargo.toml`, `package.json` (napi configuration and build scripts), `build.rs`, `src/` and `templates/` of the grammar's crate and of every crate it reaches through path dependencies (`crateClosure`: semmetree-core and the node macros today); the build driver and every module it runs (`moduleClosure` of `BUILD_DRIVER`); the grammar's generated parser (`.smtree/src`), which the crate's `build.rs` compiles; and every file its scanners include, however far outside `.smtree/src` (`parserSourceFiles`, which follows `quotedIncludesOf`; TypeScript's scanner includes the shared `packages/typescript/common/scanner.h`). A file added or removed changes the map as an edit does.
 
 ### `packages/codegen/src/scripts/native-binary-freshness.ts::writeNativeBuildStamp`
 
-Records the build that just wrote `binary`: its profile, the binary's SHA-256, and the fingerprint taken before the build started (`built`, from `nativeBuildFingerprint`), in `node_modules/.cache/sittir/native-build/<grammar>/<binary>.json` under the checkout. One stamp per binary, so building one target never invalidates another target's binary. `scripts/build-native.mts` takes the fingerprint before it runs cargo, under the environment the build runs with, and calls this after every successful build, so every native build that goes through the crate scripts, codegen or CI is recorded. CI ships the stamp directory in the native artifact alongside the binaries. The file is written with `writeFileAtomic`.
+Records the build that just wrote `binary`: its profile, the binary's SHA-256, and the fingerprint taken before the build started (`built`, from `nativeBuildFingerprint`), in `node_modules/.cache/semmetree/native-build/<grammar>/<binary>.json` under the checkout. One stamp per binary, so building one target never invalidates another target's binary. `scripts/build-native.mts` takes the fingerprint before it runs cargo, under the environment the build runs with, and calls this after every successful build, so every native build that goes through the crate scripts, codegen or CI is recorded. CI ships the stamp directory in the native artifact alongside the binaries. The file is written with `writeFileAtomic`.
 
 ### `packages/codegen/src/scripts/native-binary-freshness.ts::NativeBuildFingerprint`
 
@@ -244,7 +244,7 @@ The toolchain and environment a build runs under. Omitted fields are read from t
 
 ### `packages/codegen/src/scripts/native-binary-freshness.ts::hostBinaryName`
 
-The file name of the grammar's binary for the platform this process runs on (`<binary>.<platform suffix>.node`, via `@sittir/common/engine`'s `platformSuffix(hostPlatform())`): the binary the grammar package's loader selects.
+The file name of the grammar's binary for the platform this process runs on (`<binary>.<platform suffix>.node`, via `@semmetree/common/engine`'s `platformSuffix(hostPlatform())`): the binary the grammar package's loader selects.
 
 ### `packages/codegen/src/scripts/native-binary-freshness.ts::nativeBuildConfig`
 
@@ -288,7 +288,7 @@ Freshness report for one binary.
 
 ### `packages/codegen/src/scripts/native-binary-freshness.ts::rel`
 
-Repo-relative binary path, e.g. `packages/rust/native/sittir-rust.darwin-arm64.node`.
+Repo-relative binary path, e.g. `packages/rust/native/semmetree-rust.darwin-arm64.node`.
 
 ### `packages/codegen/src/scripts/native-binary-freshness.ts::binaryMtimeMs`
 
@@ -336,7 +336,7 @@ The profile of the build that wrote this binary, when the build stamp names it.
 
 Records and verifies that a grammar's generated files came from its current source inputs.
 
-Nothing about this is committed. Each grammar has a local manifest at `node_modules/.cache/sittir/generated-manifest/<grammar>.json` under the checkout (`manifestPath`): ignored by git, never inside a published package, and separate for every worktree. It holds a content hash per generated file as of the last generation recorded, and a bounded list of known-good pairs (`GenerationPair`, `KNOWN_PAIR_LIMIT`).
+Nothing about this is committed. Each grammar has a local manifest at `node_modules/.cache/semmetree/generated-manifest/<grammar>.json` under the checkout (`manifestPath`): ignored by git, never inside a published package, and separate for every worktree. It holds a content hash per generated file as of the last generation recorded, and a bounded list of known-good pairs (`GenerationPair`, `KNOWN_PAIR_LIMIT`).
 
 `writeManifestForGrammar` is called by `runCodegen` at the end of each successful regeneration and records the pair it produced. There is no separate command for writing it.
 
@@ -346,7 +346,7 @@ What this does not do: say whether a commit's generated output is what its sourc
 
 ### `packages/codegen/src/scripts/generated-manifest.ts::codegenSourceHash`
 
-The codegen side of a grammar's source hash: every codegen source input (`codegenSourceFiles`), then every other file that generation executes (`runtimeClosure`), each by path and content. Generation runs `@sittir/common` helpers whose results land in generated files (factories embed host templates computed by the reparse helpers, for example), so an edit there changes what generation writes as surely as an edit to codegen does.
+The codegen side of a grammar's source hash: every codegen source input (`codegenSourceFiles`), then every other file that generation executes (`runtimeClosure`), each by path and content. Generation runs `@semmetree/common` helpers whose results land in generated files (factories embed host templates computed by the reparse helpers, for example), so an edit there changes what generation writes as surely as an edit to codegen does.
 
 #### body
 
@@ -409,7 +409,7 @@ Whether the grammar's generated files came from its current source inputs. The r
 
 A tree equal to a trusted commit is trusted only while its installed upstream (`upstreamDigest`) equals the newest recorded generation's: `node_modules` is invisible to git, so an upstream that moved under an unchanged tree would otherwise pass. With no generation on record there is nothing to compare locally. The upstream digest leaves the toolchain out, so installing or removing a toolchain after a generation was recorded is judged only by the toolchain check below.
 
-It is also trusted only while the toolchain the committed tree names equals the installed one (`toolchainMove`), with or without a manifest: the toolchain is not in any commit, so the committed `.sittir/upstream.json` is the only record of what built the committed parsers. A move is reported in `toolchainMoved`, and nothing is recorded. With no toolchain installed there is nothing to compare: nothing here can have built the parsers, and a generation installs the toolchain before it runs, so the committed tree is trusted.
+It is also trusted only while the toolchain the committed tree names equals the installed one (`toolchainMove`), with or without a manifest: the toolchain is not in any commit, so the committed `.smtree/upstream.json` is the only record of what built the committed parsers. A move is reported in `toolchainMoved`, and nothing is recorded. With no toolchain installed there is nothing to compare: nothing here can have built the parsers, and a generation installs the toolchain before it runs, so the committed tree is trusted.
 
 A tree found equal to a trusted commit, on its toolchain, has its pair recorded, so that a later hand edit is named file by file and a branch switch does not cost a comparison every time. Only a checkout records; a snapshot of the index never writes.
 
@@ -423,11 +423,11 @@ What `verifyManifestForGrammar` found for one grammar: `ok`, and each reason it 
 
 ### `packages/codegen/src/scripts/generated-manifest.ts::ToolchainMove`
 
-The toolchain list a committed tree names (`committed`, empty when its `.sittir/upstream.json` has none) and the current one (`current`).
+The toolchain list a committed tree names (`committed`, empty when its `.smtree/upstream.json` has none) and the current one (`current`).
 
 ### `packages/codegen/src/scripts/generated-manifest.ts::toolchainMove`
 
-`undefined` when the wasm toolchain is not installed (`wasmToolchainInstalled`). Otherwise the `ToolchainMove` for a grammar when the list in its `.sittir/upstream.json`, read from the source's root (so a staged snapshot reads the staged record), differs from `treeSitterToolchain`; `undefined` when they are equal.
+`undefined` when the wasm toolchain is not installed (`wasmToolchainInstalled`). Otherwise the `ToolchainMove` for a grammar when the list in its `.smtree/upstream.json`, read from the source's root (so a staged snapshot reads the staged record), differs from `treeSitterToolchain`; `undefined` when they are equal.
 
 ### `packages/codegen/src/scripts/generated-manifest.ts::differencesFromTrustedCommit`
 
@@ -445,9 +445,9 @@ Whether a repo-relative path is a codegen source that takes part in generation: 
 
 ### `packages/codegen/src/scripts/native-binary-freshness.ts::module`
 
-Freshness of grammar-owned napi binaries (`*.node`). A binary compiles in the grammar crate's generated sources, the grammar's generated parser, and the crates it depends on (sittir-core and the node macros), under the workspace's `Cargo.toml`, `Cargo.lock` and toolchain; a binary built from any other version of them renders stale code, or segfaults mid-gate. Freshness is content, not time: the binary and its inputs must equal the stamp the build that wrote it recorded (`writeNativeBuildStamp`). The stamp also records the profile, the toolchain and the build configuration. Validation accepts any of them (`hostBinaryFreshnessFor`), so a binary built elsewhere validates wherever its stamp travels with it; a regeneration accepts only what it would build now (`nativeBuildFreshness`).
+Freshness of grammar-owned napi binaries (`*.node`). A binary compiles in the grammar crate's generated sources, the grammar's generated parser, and the crates it depends on (semmetree-core and the node macros), under the workspace's `Cargo.toml`, `Cargo.lock` and toolchain; a binary built from any other version of them renders stale code, or segfaults mid-gate. Freshness is content, not time: the binary and its inputs must equal the stamp the build that wrote it recorded (`writeNativeBuildStamp`). The stamp also records the profile, the toolchain and the build configuration. Validation accepts any of them (`hostBinaryFreshnessFor`), so a binary built elsewhere validates wherever its stamp travels with it; a regeneration accepts only what it would build now (`nativeBuildFreshness`).
 
-Shared leaf module, consumed by `generated-manifest.ts` (manifest verification), `validate/common.ts` (`loadNativeEngine`), `tools/src/regen.ts` (the regeneration skip) and `scripts/build-native.mts` (the stamp). It imports only `grammars.ts` and `@sittir/common/engine` (for the host platform suffix), so no consumer picks up an import cycle.
+Shared leaf module, consumed by `generated-manifest.ts` (manifest verification), `validate/common.ts` (`loadNativeEngine`), `tools/src/regen.ts` (the regeneration skip) and `scripts/build-native.mts` (the stamp). It imports only `grammars.ts` and `@semmetree/common/engine` (for the host platform suffix), so no consumer picks up an import cycle.
 
 ### `packages/codegen/src/scripts/emit-diff.ts::module`
 
@@ -512,7 +512,7 @@ Materializes the files of the index under the given pathspecs into a scratch dir
 
 ### `packages/codegen/src/scripts/generated-manifest.ts::grammarSourceInputs`
 
-The files a generation depends on besides the codegen source and the upstream: `grammar.sittir.ts`, `base.ts` (which loads the upstream grammar), `package.json`, the `bindings.scm` path, `pnpm-lock.yaml` (every installed tool generation runs or spawns, the formatter and the napi CLI among them) and the package's tracked scanner copies (`TRACKED_SCANNER_COPIES`), whether or not the file exists, so deleting it is a difference to the trusted commit; and for a grammar that ships a `bindings.scm`, `bootstrap.json` and every source of the vocabulary (`bindings/vocabulary.ts::vocabularySources`), since `node-model-portable.json5` is read from `bindings.scm` through the pinned reader and its routes against the vocabulary. A grammar with no `bindings.scm` depends on neither the pin nor the vocabulary, so changing them leaves that grammar fresh. A tree with no vocabulary directory hashes none, as an absent input is not hashed.
+The files a generation depends on besides the codegen source and the upstream: `grammar.smtree.ts`, `base.ts` (which loads the upstream grammar), `package.json`, the `bindings.scm` path, `pnpm-lock.yaml` (every installed tool generation runs or spawns, the formatter and the napi CLI among them) and the package's tracked scanner copies (`TRACKED_SCANNER_COPIES`), whether or not the file exists, so deleting it is a difference to the trusted commit; and for a grammar that ships a `bindings.scm`, `bootstrap.json` and every source of the vocabulary (`bindings/vocabulary.ts::vocabularySources`), since `node-model-portable.json5` is read from `bindings.scm` through the pinned reader and its routes against the vocabulary. A grammar with no `bindings.scm` depends on neither the pin nor the vocabulary, so changing them leaves that grammar fresh. A tree with no vocabulary directory hashes none, as an absent input is not hashed.
 
 ### `packages/codegen/src/scripts/generated-manifest.ts::VOCABULARY_SOURCE_DIR`
 
@@ -560,7 +560,7 @@ The `tree-sitter-*` grammars a package depends on (dependencies and peer depende
 
 ### `packages/codegen/src/scripts/generated-manifest.ts::COMMON_PACKAGE_DIR`
 
-`packages/common`: the shared runtime package, whose sources generation executes through `@sittir/common`.
+`packages/common`: the shared runtime package, whose sources generation executes through `@semmetree/common`.
 
 ### `packages/codegen/src/scripts/generated-manifest.ts::codegenSourceFiles`
 
@@ -568,7 +568,7 @@ The codegen source inputs (`isCodegenSourceInput`) under `packages/codegen/src`,
 
 ### `packages/codegen/src/scripts/generated-manifest.ts::runtimeClosure`
 
-Every file generation executes beyond the codegen source inputs: the import closure (`moduleClosure`) of the codegen source, less the inputs themselves, as sorted repo-relative paths. That is the shared runtime (`@sittir/common`) and any codegen module outside the inputs that generation still loads, such as the validate modules the emitters import. Computed from the imports themselves, so it follows the code: a module generation starts using joins it, and a module reached only by type imports stays out, so editing it never asks for a regeneration. Cached per manifest source (`runtimeClosureBySource`).
+Every file generation executes beyond the codegen source inputs: the import closure (`moduleClosure`) of the codegen source, less the inputs themselves, as sorted repo-relative paths. That is the shared runtime (`@semmetree/common`) and any codegen module outside the inputs that generation still loads, such as the validate modules the emitters import. Computed from the imports themselves, so it follows the code: a module generation starts using joins it, and a module reached only by type imports stays out, so editing it never asks for a regeneration. Cached per manifest source (`runtimeClosureBySource`).
 
 ### `packages/codegen/src/scripts/generated-manifest.ts::runtimeClosureBySource`
 

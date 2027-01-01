@@ -3,7 +3,7 @@
  * takes what the narrowing reads there, its text included, and every other key takes what the kind's own config takes.
  * A text that would build a kind the narrowing leaves out is refused as a literal.
  *
- * Run with: pnpm --filter @sittir/types type-check
+ * Run with: pnpm --filter @semmetree/types type-check
  */
 
 import type { NodeMarker, KindEnum, LooseValue, NodeNs, RefuseUndeclared } from '../src/index.ts';

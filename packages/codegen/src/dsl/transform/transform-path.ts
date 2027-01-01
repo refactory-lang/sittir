@@ -1,4 +1,4 @@
-import { IMMEDIATE_TOKEN } from '@sittir/model/rule-types'; // @rule-type-consts
+import { IMMEDIATE_TOKEN } from '@semmetree/model/rule-types'; // @rule-type-consts
 import {
 	isPrecWrapper as isPrecWrapperShape,
 	isContainerType,
@@ -8,14 +8,14 @@ import {
 	isFieldType,
 	isTokenWrapperType
 } from '../../types/runtime-shapes.ts';
-import type { RuntimeRule } from '@sittir/model/runtime-shapes';
+import type { RuntimeRule } from '@semmetree/model/runtime-shapes';
 import { wireAtomic, wireCopy, wireCopyBody, wireCopyEdited, wireCopyOf, wireEnteringRule, wireGetLiftBody, wireIsInsideCopy, wireNoteCopyReference, wireSetLiftBody, wireWithLiftScope, withWireContext } from '../wire/wire.ts';
 import type { WireCopyRequest } from '../wire/wire.ts';
 import { copyReference, reachedCopyReference } from '../primitives/copy.ts';
 import { annotationsOf, isVisibleGroupAlias, withAnnotations } from '../annotations.ts';
-import { readAnnotations } from '@sittir/model/annotations';
+import { readAnnotations } from '@semmetree/model/annotations';
 import { isBlank, isEnrichedField } from '../rule-patterns.ts';
-import { isParserHiddenName } from '@sittir/model/rule-patterns';
+import { isParserHiddenName } from '@semmetree/model/rule-patterns';
 
 interface RuntimeDsl {
 	seq?: (...members: RuntimeRule[]) => RuntimeRule;
@@ -41,7 +41,7 @@ function nativeRequired<K extends keyof RuntimeDsl>(name: K): NonNullable<Runtim
 	const fn = dsl()[name];
 	if (typeof fn !== 'function') {
 		throw new Error(
-			`transform: no global ${String(name)}() found — must be called inside a runtime that injects ${String(name)}() (sittir evaluate.ts or tree-sitter CLI)`
+			`transform: no global ${String(name)}() found — must be called inside a runtime that injects ${String(name)}() (semmetree evaluate.ts or tree-sitter CLI)`
 		);
 	}
 	return fn as NonNullable<RuntimeDsl[K]>;

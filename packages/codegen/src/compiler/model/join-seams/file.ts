@@ -125,8 +125,8 @@ export function printJoinSeams(file: JoinSeamsFile): string {
 	return printRecordLines(file);
 }
 
-export function readJoinSeams(sittirDir: string): JoinSeamsFile | undefined {
-	const path = join(sittirDir, JOIN_SEAMS_FILE);
+export function readJoinSeams(semmetreeDir: string): JoinSeamsFile | undefined {
+	const path = join(semmetreeDir, JOIN_SEAMS_FILE);
 	return existsSync(path) ? (JSON.parse(readFileSync(path, 'utf8')) as JoinSeamsFile) : undefined;
 }
 

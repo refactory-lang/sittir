@@ -2,11 +2,11 @@
 # list. See docs/CODE-PARSING.md, "Indexing a directory those rules
 # exclude".
 #
-# Why .pnpm paths for the first four: sittir's own source imports those
+# Why .pnpm paths for the first four: semmetree's own source imports those
 # grammars by that exact path --
 #
-#   packages/python/grammar.sittir.ts:11
-#   packages/typescript/grammar.sittir.ts:11
+#   packages/python/grammar.smtree.ts:11
+#   packages/typescript/grammar.smtree.ts:11
 #   packages/rust/base.ts:10
 #
 # -- and a File node is keyed by the path it was walked under, so indexing
@@ -42,14 +42,14 @@ enabled = true
 # and clone noise.
 [ignore]
 code = ["docs/superpowers/probes/"]
-docs = [".sittir/", "packages/*/src/", "rust/crates/*/src/", "validation-report.json", "test-fixtures.json"]
+docs = [".smtree/", "packages/*/src/", "rust/crates/*/src/", "validation-report.json", "test-fixtures.json"]
 # Language packages are mostly generated; keep their symbols in the graph and
-# text search but out of the vector index. Only each grammar.sittir.ts is
+# text search but out of the vector index. Only each grammar.smtree.ts is
 # hand-written. (Order matters: the `!` re-includes a file after its package.)
 vector = [
     "packages/csharp/*", "packages/go/*", "packages/java/*", "packages/python/*",
     "packages/regex/*", "packages/rust/*", "packages/scm/*", "packages/typescript/*",
-    "!packages/*/grammar.sittir.ts",
+    "!packages/*/grammar.smtree.ts",
 ]
 
 # Note: this indexes each grammar's generated src/parser.c (2-3MB of parser
@@ -64,7 +64,7 @@ vector = [
 [graph]
 compaction = true
 
-# SCIP enrichment off for python: sittir's python is probe/census scripts, and
+# SCIP enrichment off for python: semmetree's python is probe/census scripts, and
 # scip-python yields no usable output on them. tree-sitter still indexes them.
 [scip]
 disable = ["python", "cpp", "yaml"]

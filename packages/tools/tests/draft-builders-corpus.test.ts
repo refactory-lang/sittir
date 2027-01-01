@@ -12,8 +12,8 @@
 // given, and stages the same: a part of a draft is taken as the node it is, a
 // list included, though a draft shows a list as an array.
 import { afterAll, describe, expect, it, vi } from 'vitest';
-import { isNode, snapshotOf, storedSlotValues, withOptions } from '@sittir/common/utils';
-import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
+import { isNode, snapshotOf, storedSlotValues, withOptions } from '@semmetree/common/utils';
+import { FULL_PIPELINE_TIMEOUT } from '@semmetree/model/timeouts';
 import { editorOf, type DraftEditors } from '../../common/src/engine-scope.ts';
 import { DraftNode, type DraftSession } from '../../common/src/draft.ts';
 import { DraftEdit } from '../../common/src/with-draft.ts';
@@ -123,13 +123,13 @@ function comparing<T>(engine: object, ordinary: T, table: unknown, path: string)
 	}) as T;
 }
 
-vi.mock('@sittir/common/engine', async (original) => {
-	const real = await original<typeof import('@sittir/common/engine')>();
+vi.mock('@semmetree/common/engine', async (original) => {
+	const real = await original<typeof import('@semmetree/common/engine')>();
 	return { ...real, scopeBuilders: <T extends object>(engine: object, table: T): T => comparing(engine, real.scopeBuilders(engine, table), table, '') };
 });
 
-vi.mock('@sittir/common', async (original) => {
-	const real = await original<typeof import('@sittir/common')>();
+vi.mock('@semmetree/common', async (original) => {
+	const real = await original<typeof import('@semmetree/common')>();
 	const createEngine = (language: never, options: object): unknown => real.createEngine(language, { ...options, verifyStructure: 'compileTimeOnly' });
 	return { ...real, createEngine };
 });

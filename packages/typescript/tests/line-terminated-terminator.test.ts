@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 import { editedRender } from '../../common/tests/support/edited-render.ts';
 import typescript from '../src/index.ts';
 

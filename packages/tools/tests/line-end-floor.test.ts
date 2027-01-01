@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 import { languageByName } from '../src/languages.ts';
 
 async function rebuilt(source: string): Promise<{ readonly built: string; readonly given: string }> {

@@ -3,24 +3,24 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { evaluateTempGrammar } from '../../__tests__/helpers/temp-grammar.ts';
-import { writeSittirGrammarPackage } from '../../__tests__/helpers/sittir-grammar.ts';
+import { writeSemmetreeGrammarPackage } from '../../__tests__/helpers/semmetree-grammar.ts';
 import { unverifiedRuleNames } from '../../compiler/diagnostics/rule-causes.ts';
-import { NO_FILE_TYPES } from '@sittir/model/upstream-file-types';
+import { NO_FILE_TYPES } from '@semmetree/model/upstream-file-types';
 import { EMPTY_CONFLICT_RESOLUTIONS } from '../conflict-resolutions.ts';
 import { evaluate } from '../evaluate.ts';
-import { GRAMMAR_ENTRY } from '@sittir/model/grammars';
+import { GRAMMAR_ENTRY } from '@semmetree/model/grammars';
 
 const RULES = "src: ($) => seq('(', $.word, ')'), owner: ($) => seq('a', $.word), other: ($) => seq('b', $.word)";
 
 const inner = { type: 'FIELD', name: 'inner', content: { type: 'SYMBOL', name: 'word' } };
 
 async function evaluateLayers(upstreamRules: string, first: string, ...later: readonly string[]): Promise<Awaited<ReturnType<typeof evaluate>>> {
-	const dir = mkdtempSync(join(tmpdir(), 'sittir-layers-'));
+	const dir = mkdtempSync(join(tmpdir(), 'semmetree-layers-'));
 	const dsl = (file: string) => JSON.stringify(resolve(__dirname, '..', file));
 	try {
 		const base = join(dir, 'base.js');
 		writeFileSync(base, `module.exports = grammar({ name: 'demo', extras: () => [], rules: { source: ($) => repeat($.src), ${upstreamRules} } });\n`);
-		writeSittirGrammarPackage(dir, base, 'demo', first, EMPTY_CONFLICT_RESOLUTIONS);
+		writeSemmetreeGrammarPackage(dir, base, 'demo', first, EMPTY_CONFLICT_RESOLUTIONS);
 		let below = GRAMMAR_ENTRY;
 		for (const [index, config] of later.entries()) {
 			const file = `layer${index + 2}.ts`;

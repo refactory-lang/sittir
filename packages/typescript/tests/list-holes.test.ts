@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import typescript from '../src/index.ts';
-import { createEngine } from '@sittir/common';
-import type { NodeStorageOptions } from '@sittir/types';
+import { createEngine } from '@semmetree/common';
+import type { NodeStorageOptions } from '@semmetree/types';
 
 type Holed = { elements(): readonly unknown[] };
 type Built = Holed & { readonly $type: number };

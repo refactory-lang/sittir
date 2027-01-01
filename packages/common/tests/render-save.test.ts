@@ -2,8 +2,8 @@ import { mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'node
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import rust, { type RustAPI } from '@sittir/rust';
-import type { Engine, EngineOptions } from '@sittir/types';
+import rust, { type RustAPI } from '@semmetree/rust';
+import type { Engine, EngineOptions } from '@semmetree/types';
 import { createEngine } from '../src/create-engine.ts';
 import { saverOf } from '../src/engine.ts';
 
@@ -11,7 +11,7 @@ const engines: { dispose(): void }[] = [];
 let directory = '';
 
 beforeEach(() => {
-	directory = mkdtempSync(join(tmpdir(), 'sittir-render-save-'));
+	directory = mkdtempSync(join(tmpdir(), 'semmetree-render-save-'));
 });
 
 afterEach(() => {

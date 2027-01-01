@@ -1,4 +1,4 @@
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 import python from '../src/index.ts';
 
 const { build } = await createEngine(python);

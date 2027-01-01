@@ -8,9 +8,9 @@
 #    its row of the target table (packages/tools/src/native-targets.ts),
 #    with the engine and std copies they link.
 # 3. `publish`: napi makes each grammar's platform packages
-#    (`sittir-<grammar>-<platform>`) and declares them as optional
-#    dependencies of `@sittir/<grammar>`; `check:published --release` checks
-#    every pack; the platform packages publish; then the `@sittir/*` packages.
+#    (`semmetree-<grammar>-<platform>`) and declares them as optional
+#    dependencies of `@semmetree/<grammar>`; `check:published --release` checks
+#    every pack; the platform packages publish; then the `@semmetree/*` packages.
 #    A platform package is never later than the grammar package that needs it.
 #    A rerun skips every version npm already has.
 #
@@ -221,12 +221,12 @@ jobs:
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
           NPM_CONFIG_PROVENANCE: true
-      - name: Publish the @sittir packages (dry run)
+      - name: Publish the @semmetree packages (dry run)
         if: ${{ inputs.dry-run }}
         run: pnpm -r --filter "./packages/*" publish --dry-run --no-git-checks
         env:
           NPM_CONFIG_PROVENANCE: true
-      - name: Publish the @sittir packages
+      - name: Publish the @semmetree packages
         if: ${{ !inputs.dry-run }}
         uses: changesets/action@v1
         with:

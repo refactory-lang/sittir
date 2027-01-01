@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { assembleUnsurfaced, predictedRawGrammarOf } from '../../__tests__/helpers/linked.ts';
 import { layoutNodeOf } from '../../compiler/model/node-map.ts';
 import type { RawGrammar } from '../../compiler/types.ts';
-import type { Body } from '@sittir/model/render-body';
+import type { Body } from '@semmetree/model/render-body';
 import { renderBodyOf } from '../templates.ts';
 
 const SYM = (name: string) => ({ type: 'SYMBOL', name });

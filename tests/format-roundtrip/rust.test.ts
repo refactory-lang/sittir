@@ -4,8 +4,8 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { createEngine } from '@sittir/common';
-import rust from '@sittir/rust';
+import { createEngine } from '@semmetree/common';
+import rust from '@semmetree/rust';
 import {
 	loadFixtureSource,
 	loadFormatCorpusEntries,

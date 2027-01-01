@@ -13,7 +13,7 @@
 
 **Base:** master after the grammar rule library merges (`feat/rule-library`). Java exists only on that branch, and so does the answer this plan reuses from its Task 1c Step 1: how the corpus-tree validators read a kind the layer removed. If the work must start sooner, the branch stacks on `feat/rule-library` with its PR based there, and the two merge top down. The implementer is named then.
 
-**Status:** written 2026-12-05 by sittir-design. Not started.
+**Status:** written 2026-12-05 by smtree-design. Not started.
 
 ## Rulings
 
@@ -22,21 +22,21 @@
 
 ## Global Constraints
 
-- **Generated outputs are never hand-edited:** `packages/*/src/*`, `packages/*/.sittir/*`, `rust/crates/sittir-*/src/*`.
+- **Generated outputs are never hand-edited:** `packages/*/src/*`, `packages/*/.smtree/*`, `rust/crates/semmetree-*/src/*`.
 - **History and commits.** No stash, amend, rebase, revert or force-push. Never `--no-verify`. Commit by pathspec. Check in one call, then commit in a separate call.
 - **The grammar runs twice.** `permutation` is imported by grammar files that tree-sitter's CLI runs, so its module and everything it imports are erasable TypeScript.
 - **Glossary, not comments.** No explanatory comments in `packages/{codegen,common,tools,types}/src`. Each new declaration gets its glossary entry in the same commit, through `mcp__infigraph__doc_entry`.
 - **Naming.** No spec, plan, PR or task numbers in code, comments or docs, and no new jargon.
   - The words are the spec's: permutation phrase, part, the `seq` lowering, the `repeat` lowering, the count, the threshold, the stamp.
   - A field name the vocabulary, the bindings or the JLS doesn't already give is a stop.
-- **Three-way verification** before every commit that can change what the pipeline reads, renders, parses or validates: targeted probes, `sittir validate history` across every grammar with numbers compared, and the full suite plus the cargo workspace.
-- **A failed gate stops the work.** Keep the failing state, with no revert, and report to sittir-design and sittir-brainstorm.
+- **Three-way verification** before every commit that can change what the pipeline reads, renders, parses or validates: targeted probes, `semmetree validate history` across every grammar with numbers compared, and the full suite plus the cargo workspace.
+- **A failed gate stops the work.** Keep the failing state, with no revert, and report to smtree-design and smtree-brainstorm.
 - **Tooling.** Use `tsrs` for type-checks. grep inside a Bash command is blocked: use Infigraph `search` (`regex=true`).
 - **The PR.** No merge and no arming without the user's word. The body starts `Owner: <the implementer>`. Every API change goes to the user through brainstorm.
 
 ## Stop rules
 
-Stop, keep the tree as it is, and send sittir-design (copy sittir-brainstorm) the file, the step and the output, when any of these happens:
+Stop, keep the tree as it is, and send smtree-design (copy smtree-brainstorm) the file, the step and the output, when any of these happens:
 1. Task 1's census differs from § What is known.
 2. A stable grammar's generated output moves anywhere outside § Expected generated diff.
 3. Tree-sitter reports a conflict, or refuses a lowering.
@@ -63,7 +63,7 @@ Design's census, at rule library `e559e1920`:
   - **Expected:** § What is known. A difference is stop 1.
 - [ ] **Step 2:** Take from the rule library's Task 1c Step 1 how the corpus-tree validators read a kind the layer removed. If that answer was a stop for design, this plan waits on its ruling.
 - [ ] **Step 3: Probe tree-sitter with the stamp.** Write a `grammar.json` rule whose `CHOICE` and `REPEAT1` carry an `annotations` member, as a choice arm carries `variantOf`, and run tree-sitter 0.27.1's `generate` on it.
-  - **Expected:** it generates. If it doesn't, find where sittir drops `annotations` before tree-sitter reads `grammar.json`, and record it. A stamp that can't reach `grammar.json` is a stop.
+  - **Expected:** it generates. If it doesn't, find where semmetree drops `annotations` before tree-sitter reads `grammar.json`, and record it. A stamp that can't reach `grammar.json` is a stop.
 
 ### Task 2: `permutation` in the DSL, tests first
 
@@ -112,7 +112,7 @@ Design's census, at rule library `e559e1920`:
 
 ### Task 4: Java's declarations take the phrase
 
-**Files:** `packages/java/grammar.sittir.ts`; `packages/java/bindings.scm`; `packages/tools/src/__tests__/reauthor-witness.test.ts`.
+**Files:** `packages/java/grammar.smtree.ts`; `packages/java/bindings.scm`; `packages/tools/src/__tests__/reauthor-witness.test.ts`.
 
 - [ ] **Step 1: Red cases.**
   - **Builds,** through the interpreter and the generated root (`bothBuilds`), each rendered and parsed back with the same kinds:

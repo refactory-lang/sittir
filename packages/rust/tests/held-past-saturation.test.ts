@@ -1,5 +1,5 @@
-import { createEngine } from '@sittir/common';
-import { cellFormatOf } from '@sittir/common/engine';
+import { createEngine } from '@semmetree/common';
+import { cellFormatOf } from '@semmetree/common/engine';
 import { describe, expect, it } from 'vitest';
 import { getActiveBackend } from '../src/backend.ts';
 import rust from '../src/index.ts';

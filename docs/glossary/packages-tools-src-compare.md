@@ -1,6 +1,6 @@
 # `packages/tools/src/compare` — Function Glossary
 
-Comparisons of two trees of this repository, run as `sittir tool <name>`. A tree is a git ref or a checkout. These commands report; none of them is a gate.
+Comparisons of two trees of this repository, run as `semmetree tool <name>`. A tree is a git ref or a checkout. These commands report; none of them is a gate.
 
 ---
 

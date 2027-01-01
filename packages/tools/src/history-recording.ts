@@ -29,14 +29,14 @@ function branchOf(path: string): string | undefined {
 /**
  * How a run records into the history file at `path`: nothing off the
  * recording branches (a detached head and a directory outside git included)
- * unless `SITTIR_HISTORY_COMMIT=1` asks for it; on them, an uncommitted append
- * when `SITTIR_HISTORY_NO_COMMIT=1` or a codegen-internal run
- * (`SITTIR_INTERNAL_CODEGEN_RUN=1`) asks for one, and a commit otherwise.
+ * unless `SMTREE_HISTORY_COMMIT=1` asks for it; on them, an uncommitted append
+ * when `SMTREE_HISTORY_NO_COMMIT=1` or a codegen-internal run
+ * (`SMTREE_INTERNAL_CODEGEN_RUN=1`) asks for one, and a commit otherwise.
  */
 export function historyRecording(path: string): HistoryRecording {
 	const branch = branchOf(path);
-	const recording = process.env['SITTIR_HISTORY_COMMIT'] === '1' || (branch !== undefined && RECORDING_BRANCHES.includes(branch));
+	const recording = process.env['SMTREE_HISTORY_COMMIT'] === '1' || (branch !== undefined && RECORDING_BRANCHES.includes(branch));
 	if (!recording) return 'none';
-	if (process.env['SITTIR_HISTORY_NO_COMMIT'] === '1' || process.env['SITTIR_INTERNAL_CODEGEN_RUN'] === '1') return 'append';
+	if (process.env['SMTREE_HISTORY_NO_COMMIT'] === '1' || process.env['SMTREE_INTERNAL_CODEGEN_RUN'] === '1') return 'append';
 	return 'commit';
 }

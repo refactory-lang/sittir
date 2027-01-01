@@ -7,7 +7,7 @@
  * These are compile-time tests — they verify the projected shapes
  * directly. If any assertion fails, the file won't compile.
  *
- * Run with: pnpm --filter @sittir/types type-check
+ * Run with: pnpm --filter @semmetree/types type-check
  */
 
 import type { ArgsOf, OmitEach, OmitLeadingOption, Seat } from '../src/index.ts';

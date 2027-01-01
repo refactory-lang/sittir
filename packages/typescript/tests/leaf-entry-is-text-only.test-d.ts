@@ -2,7 +2,7 @@
  * Type-level pin: a leaf's entry takes text and nothing else, at the top of
  * `ir` and under a parent alike, and is the same builder in the strict builder namespace.
  *
- * Compile-time only: `pnpm --filter @sittir/typescript type-check`.
+ * Compile-time only: `pnpm --filter @semmetree/typescript type-check`.
  */
 
 import { ir } from '../src/ir.ts';

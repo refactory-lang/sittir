@@ -1,4 +1,4 @@
-import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
+import type { GrammarDiagnostic } from '@semmetree/model/diagnostics';
 import type { FlaggedPattern, RawGrammar } from '../types.ts';
 import { positionsWithin, rulePositionsOf, type RuleNode } from './rule-positions.ts';
 
@@ -29,7 +29,7 @@ export function flaggedPatternRecords(raw: Pick<RawGrammar, 'name' | 'flaggedPat
 		severity: 'fail',
 		grammar: raw.name,
 		...(ownerKind === undefined ? {} : { ownerKind }),
-		message: `${ownerKind === undefined ? `The grammar's '${path}'` : `'${ownerKind}' at ${path === '' ? 'its root' : `'${path}'`}`} holds a pattern with flags '${flags}': tree-sitter reads the flags, and sittir would read the pattern without them`,
+		message: `${ownerKind === undefined ? `The grammar's '${path}'` : `'${ownerKind}' at ${path === '' ? 'its root' : `'${path}'`}`} holds a pattern with flags '${flags}': tree-sitter reads the flags, and semmetree would read the pattern without them`,
 		proposal: 'Write the pattern without flags, for example a character class for each case of a letter in place of the i flag.',
 		canProceed: false,
 		details: { path, flags }

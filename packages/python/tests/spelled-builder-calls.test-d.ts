@@ -4,10 +4,10 @@
  * spelling is refused (its caller types both), and the argument lists of its
  * overloads are its `LooseArgs` row.
  *
- * Compile-time only: `pnpm --filter @sittir/python type-check`.
+ * Compile-time only: `pnpm --filter @semmetree/python type-check`.
  */
 
-import type { ArgsOf } from '@sittir/types';
+import type { ArgsOf } from '@semmetree/types';
 import type { SameArguments } from '../../types/tests/support/row-is-the-call.ts';
 import { ir } from '../src/ir.ts';
 import type * as T from '../src/types.ts';

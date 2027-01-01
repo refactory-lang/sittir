@@ -1,6 +1,6 @@
 // Usage: node candidates.mts <grammar> <cells.tsv> <source list> [<rounds>]
 //        node candidates.mts <grammar> <cells.tsv> <source list> --one <candidate> <rounds>
-// Lays out the cells read_census.rs dumped (SITTIR_CENSUS_LEAVES) in each
+// Lays out the cells read_census.rs dumped (SMTREE_CENSUS_LEAVES) in each
 // candidate's words, in chunks of 2^14 words as the arena's, checks that
 // every candidate acquires each cell's kind and span as the dump holds them,
 // then times acquiring them, in walk order: kind and span alone, then with

@@ -1,10 +1,10 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import ts from 'typescript6';
-import { REPO_ROOT, grammarPackageDir, sittirDirOf } from '@sittir/codegen/grammars';
-import { PORTABLE_MAP_FILE, type GrammarName } from '@sittir/model/grammars';
-import { VOCABULARY_DIR, portableGrammars, readVocabulary } from '@sittir/codegen/bindings';
-import { generate, grammarMapName, rawGroupOf, type ExactSet, type PortableMapOutput } from '@sittir/codegen';
+import { REPO_ROOT, grammarPackageDir, semmetreeDirOf } from '@semmetree/codegen/grammars';
+import { PORTABLE_MAP_FILE, type GrammarName } from '@semmetree/model/grammars';
+import { VOCABULARY_DIR, portableGrammars, readVocabulary } from '@semmetree/codegen/bindings';
+import { generate, grammarMapName, rawGroupOf, type ExactSet, type PortableMapOutput } from '@semmetree/codegen';
 
 export interface AdmissionSlot {
 	readonly grammar: string;
@@ -55,7 +55,7 @@ function typeAliases(grammar: string, mapSource: string, aliases: readonly strin
 	const dir = grammarPackageDir(grammar as GrammarName);
 	const map = grammarMapName(grammar);
 	const mapFile = join(dir, 'src', PORTABLE_MAP_FILE);
-	const census = join(sittirDirOf({ dir }), '__slots.ts');
+	const census = join(semmetreeDirOf({ dir }), '__slots.ts');
 	const text = `import type * as V from '../../types/src/vocabulary/index.ts';\nimport type { ${map} } from '../src/${PORTABLE_MAP_FILE}';\n${aliases.map((alias, i) => `export type A${i} = ${alias};`).join('\n')}\n`;
 	const host = ts.createCompilerHost(COMPILER_OPTIONS);
 	const getSourceFile = host.getSourceFile.bind(host);

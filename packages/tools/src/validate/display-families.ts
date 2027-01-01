@@ -1,4 +1,4 @@
-import type { NodeModelRecord } from '@sittir/model/node-model';
+import type { NodeModelRecord } from '@semmetree/model/node-model';
 
 export type DisplayFamilies = NodeModelRecord['displayUnions'];
 

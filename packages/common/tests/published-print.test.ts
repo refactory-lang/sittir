@@ -2,12 +2,12 @@
 // from: the tree then prints, and takes its next edit, as a read of that print
 // would.
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import go from '@sittir/go';
-import java from '@sittir/java';
-import python from '@sittir/python';
-import rust from '@sittir/rust';
-import typescript from '@sittir/typescript';
-import { Delimiter } from '@sittir/common/utils';
+import go from '@semmetree/go';
+import java from '@semmetree/java';
+import python from '@semmetree/python';
+import rust from '@semmetree/rust';
+import typescript from '@semmetree/typescript';
+import { Delimiter } from '@semmetree/common/utils';
 import { publication } from '../src/built-arena.ts';
 import { arenaRefOf } from '../src/built-ref.ts';
 

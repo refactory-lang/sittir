@@ -1,7 +1,7 @@
 import { flatOrderParses, flatSlotOrder, slotNameInBody, type ChoicePartition, type PartitionTree } from '../compiler/model/choice-partition.ts';
 import type { SlotBearingCompound } from '../compiler/model/node-map.ts';
 import { emitShapeFailure } from '../compiler/diagnostics/emit-diagnostics.ts';
-import { CHOICE, DEDENT, EOF, INDENT, NEWLINE, PATTERN, SEQ, STRING, SUPERTYPE, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
+import { CHOICE, DEDENT, EOF, INDENT, NEWLINE, PATTERN, SEQ, STRING, SUPERTYPE, SYMBOL } from '@semmetree/model/rule-types'; // @rule-type-consts
 import { isBuilderTextLeaf, layoutNodeOf, ownedSlotsOf, seamNeedsSpace, slotWrittenAt, wordCharPredicate } from '../compiler/model/node-map.ts';
 import { isNonterminalRuleType, collectFixedLiteral, isFixedToken, ruleListParts } from '../dsl/rule-patterns.ts';
 import type { NodeMap } from '../compiler/types.ts';
@@ -24,18 +24,18 @@ import {
 	isFixedTextLeaf
 } from '../compiler/model/node-map.ts';
 import type { AssembledAlias, AssembledNode, AssembledNonterminal, NodeOrTerminal, SeamEdgeClass, StorageNode } from '../compiler/model/node-map.ts';
-import type { Rule, RuleBase, RenderRule, SeamOrigin, RuleSeparator } from '@sittir/model/rule';
-import type { Multiplicity } from '@sittir/model/multiplicity';
+import type { Rule, RuleBase, RenderRule, SeamOrigin, RuleSeparator } from '@semmetree/model/rule';
+import type { Multiplicity } from '@semmetree/model/multiplicity';
 import type { DiagnosticSink } from '../types/diagnostics.ts';
 import type { DroppedTokens, MisplacedToken } from '../compiler/diagnostics/grammar-diagnostics.ts';
 import { type Layout } from '../dsl/primitives/spacing.ts';
-import { DEDENT_TEXT, INDENT_TEXT } from '@sittir/model/spacing';
+import { DEDENT_TEXT, INDENT_TEXT } from '@semmetree/model/spacing';
 import type { CodegenEmitter } from './emitter.ts';
 import { classifyTemplateEmission, listDelimitersOf, type ListDelimiters } from './shared.ts';
 import { resolveFieldStorageInfo } from '../compiler/model/field-storage.ts';
 import { wordCharAsciiTable } from '../util/word-matcher.ts';
 import { ruleJoinArm, slotJoinArm } from '../compiler/model/join-seams/index.ts';
-import type { JoinFacts } from '@sittir/model/join-seams';
+import type { JoinFacts } from '@semmetree/model/join-seams';
 import {
 	flanksOf,
 	hasArmEdgeSeams,
@@ -49,12 +49,12 @@ import {
 	spacingSitesOf,
 	type RenderRules
 } from '../compiler/model/render-rules.ts';
-import type { KindEntryLike } from '@sittir/model/symbol-table';
+import type { KindEntryLike } from '@semmetree/model/symbol-table';
 import { ADJACENT, adjacentInto, DEDENT as DEDENT_BODY, DYNAMIC_EDGE, INDENT as INDENT_BODY, MARKER_EDGE, SPACE, branches, edgeChar, equalBodies, sharedBody, repeat, gateOptionalSlotSeams, gateKeywordSlotSeams, isExpression, mentions, dropSlotSeams, duplicateSlots, literalBody, seam, weight, writesTokenSeam, withJoinArm, withSlotArms, withoutSlotArms, armTests } from './render-body.ts';
-import { EMPTY, concat, gate, slot as slotRef, text } from '@sittir/model/render-body';
-import { type Body, type BodyNode, type IfArm } from '@sittir/model/render-body';
+import { EMPTY, concat, gate, slot as slotRef, text } from '@semmetree/model/render-body';
+import { type Body, type BodyNode, type IfArm } from '@semmetree/model/render-body';
 import { codegenSwitch } from '../compiler/codegen-switches.ts';
-import { guaranteesOne, isRepeatedMultiplicity, isSingle } from '@sittir/model/multiplicity';
+import { guaranteesOne, isRepeatedMultiplicity, isSingle } from '@semmetree/model/multiplicity';
 
 export interface EmitTemplatesConfig {
 	grammar: string;
@@ -264,7 +264,7 @@ export class TemplateEmitter implements CodegenEmitter<EmittedTemplates> {
 			this.#bodies.set(node.kind, EMPTY);
 			return;
 		}
-		if (codegenSwitch('SITTIR_SLOT_PRESERVATION') !== '0') {
+		if (codegenSwitch('SMTREE_SLOT_PRESERVATION') !== '0') {
 			assertSlotPreservation(node, body);
 			assertNoDuplicateSlots(node, body);
 		}
@@ -1326,7 +1326,7 @@ export function emitKindGatedLiterals(
 ): Body | undefined {
 	if (rule.members.length < 2) return undefined;
 	if (!rule.members.some((m) => m.type === SEQ && m.members.some(isFixedToken))) return undefined;
-	const trace = process.env.SITTIR_TRACE_GATED !== undefined && ctx.currentKind === process.env.SITTIR_TRACE_GATED;
+	const trace = process.env.SMTREE_TRACE_GATED !== undefined && ctx.currentKind === process.env.SMTREE_TRACE_GATED;
 	const bail = (why: string): undefined => {
 		if (trace) process.stderr.write(`[gated] ${ctx.currentKind} field=${fieldName}: ${why}\n`);
 		return undefined;

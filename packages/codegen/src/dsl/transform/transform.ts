@@ -1,4 +1,4 @@
-import type { ReplacingFn } from '@sittir/model/transform';
+import type { ReplacingFn } from '@semmetree/model/transform';
 import {
 	parsePath,
 	applyPath,
@@ -26,7 +26,7 @@ import type { AliasPlaceholder } from '../primitives/alias.ts';
 import { isRulePlaceholder, type RulePlaceholder } from '../primitives/rule.ts';
 import { canonicalRuleText } from './token-forms.ts';
 import { ABSENT_VARIANT_NAME, directVariantOf, isVariantPlaceholder, variant, variantMintName, variantOwnerKind } from '../primitives/variant.ts';
-import { isBlankVariantName } from '@sittir/model/variant';
+import { isBlankVariantName } from '@semmetree/model/variant';
 import { isRefinePlaceholder, refine, type RefinePlaceholder } from '../primitives/refine.ts';
 import type { VariantPlaceholder } from '../primitives/variant.ts';
 import { isArmDefault } from '../primitives/arm.ts';
@@ -43,7 +43,7 @@ import { isRenamePlaceholder, type RenamePlaceholder } from '../primitives/renam
 import { VerbRefusal } from '../verbs/copy.ts';
 import type { GroupPlaceholder } from '../primitives/group.ts';
 import { clearedEmptyChoices, clearedEmptyChoicesWithin, emptyChoicesAt, emptyChoicesWithin, withAnnotations, withEmptyChoices, withHoistedAnnotation, withOwnAnnotations, withoutEmptyChoices, withoutSourceKeys } from '../annotations.ts';
-import type { RuleAnnotationsShape } from '@sittir/model/annotations';
+import type { RuleAnnotationsShape } from '@semmetree/model/annotations';
 import { wireRenameLift, wireWithPatchSites, wireRecordBindingEffect, wireHasAuthoredRule, wireIsBaseSupertype, wireSymbols, wireRegisterMintedRule, wireGetCurrentRuleKind, wireGetFieldOwner, wireGetCurrentDollar, wireIsExtraRule, wireRegisterFlattenedParent, wireHasDeposit, wireDeclareRuleBody, wireDepositTextToken, wireApplyingEntries, wireIsApplyingEntries, wireIsInlineWrite, wireIsInsideCopy, wireNoteInlineWrite, wireTextTokenBody, wireTextTokenOf, wireAutomaticVariants, wireRecordPatchSite, wireQueueLead, wireQueueNarrow, wireQueueMerge, wireQueueRename, wireRefuse, wireWarn, wireInfo, wireAliasTargetIssue, wireSiteFlipIssue, wireBindingEffectCount, wireRecordSiteAlias, wireCopyOf, wireAliasSite, wireRuleBody, wireElementSlotOf, wireLiftRenamedTo, wireSetLiftBody, wireAtomic, wireEntry, makeSimpleDollarProxy, type PatchSite, wireRecordRenamedField } from '../wire/wire.ts';
 import { polymorphVisibleName } from '../arm-names.ts';
 import {
@@ -57,10 +57,10 @@ import {
 	isSymbolType,
 	isSymbolLike
 } from '../../types/runtime-shapes.ts';
-import { type RuntimeRule } from '@sittir/model/runtime-shapes';
+import { type RuntimeRule } from '@semmetree/model/runtime-shapes';
 import { type FieldLike } from '../../types/runtime-shapes.ts';
 import { droppedEmptyChoices, flattenedListBody, isArmChoice, isBlank, isEmptyChoice, isHiddenKind, lexesAsOneToken, mintAddsNodeLevel, matchesEmpty, mintedBodyPrecs, optionalContentOf, peelPrecs, unwrapPrec, withOptionalContent } from '../rule-patterns.ts';
-import { isParserHiddenName } from '@sittir/model/rule-patterns';
+import { isParserHiddenName } from '@semmetree/model/rule-patterns';
 import { nativeRuleFn } from '../enrich.ts';
 import { carriedLabel, relabelledArm, withAuthoredLabel, withoutAutomaticVariants, withoutLabel } from '../automatic-variants.ts';
 
@@ -149,7 +149,7 @@ function stripDirectVariants(rule: unknown, path: readonly string[] | undefined,
 export const PATH_MODE_PLACEHOLDERS = ['alias', 'rule', 'variant', 'default', 'group', 'flatten', 'regex', 'narrow', 'lead', 'rename', 'merge', 'refine'] as const;
 
 const isPathModePlaceholder = (value: unknown): boolean =>
-	typeof value === 'object' && value !== null && (PATH_MODE_PLACEHOLDERS as readonly unknown[]).includes((value as { readonly __sittirPlaceholder?: unknown }).__sittirPlaceholder);
+	typeof value === 'object' && value !== null && (PATH_MODE_PLACEHOLDERS as readonly unknown[]).includes((value as { readonly __semmetreePlaceholder?: unknown }).__semmetreePlaceholder);
 
 function applyPatchSet(rule: RuntimeRule, patches: PatchSet, variantKeys: readonly string[]): RuntimeRule {
 	recordPatchSites(patches);
@@ -533,7 +533,7 @@ function applyVariantPatches(
 		const absent = ordered.find(([, v]) => v.absent === true);
 		if (absent !== undefined) {
 			throw new Error(
-				`variant('${absent[1].name}', { absent: true }) at '${absent[0]}' on '${wireGetCurrentRuleKind()}': the absent case only exists when the sibling variants hoist whole-arm (run with SITTIR_DEBUG=1 for the reason they did not)`
+				`variant('${absent[1].name}', { absent: true }) at '${absent[0]}' on '${wireGetCurrentRuleKind()}': the absent case only exists when the sibling variants hoist whole-arm (run with SMTREE_DEBUG=1 for the reason they did not)`
 			);
 		}
 	}
@@ -866,10 +866,10 @@ function peelPrecWrappersFromRule(rule: RuntimeRule): {
 	precStack: RuntimeRule[];
 	core: RuntimeRule;
 } {
-	const dbg = typeof process !== 'undefined' ? process?.env?.SITTIR_DEBUG : undefined;
+	const dbg = typeof process !== 'undefined' ? process?.env?.SMTREE_DEBUG : undefined;
 	const kindFor = wireGetCurrentRuleKind() ?? '(unknown)';
 	const bail = (reason: string): null => {
-		if (dbg) console.error(`[sittir] hoist skipped on '${kindFor}': ${reason}`);
+		if (dbg) console.error(`[semmetree] hoist skipped on '${kindFor}': ${reason}`);
 		return null;
 	};
 	const { precs: precStack, core } = peelPrecs(rule);
@@ -1186,7 +1186,7 @@ function resolveAt(patch: PatchValue, member: RuntimeRule, key: string, enclosin
 }
 
 function replacesMember(patch: PatchValue): boolean {
-	return typeof patch === 'function' || (typeof (patch as { type?: unknown }).type === 'string' && !('__sittirPlaceholder' in patch));
+	return typeof patch === 'function' || (typeof (patch as { type?: unknown }).type === 'string' && !('__semmetreePlaceholder' in patch));
 }
 
 interface SiteShape {
@@ -1480,7 +1480,7 @@ function resolveFieldPlaceholder(
 		const existingName = (content as { name?: string }).name ?? '(unknown)';
 		const isEnrichShaped = isEnrichShapedFieldWrapper(content);
 		if (overrideName !== existingName) wireRecordRenamedField(existingName, overrideName);
-		if (overrideName === existingName && !process.env.SITTIR_QUIET) {
+		if (overrideName === existingName && !process.env.SMTREE_QUIET) {
 			const parentKind = wireGetCurrentRuleKind() ?? '(unknown)';
 			const label = isEnrichShaped ? 'an enrich-labeled FIELD' : 'an existing FIELD';
 			const advice = isEnrichShaped ? 'enrich will cover it automatically.' : 'it already has this name.';
@@ -1520,7 +1520,7 @@ function resolveFieldPlaceholder(
 	const native = (globalThis as { field?: (n: string, c: unknown) => unknown }).field;
 	if (typeof native !== 'function') {
 		throw new Error(
-			'transform: no global field() found — patches that use the one-arg field() form require a runtime that injects field() (sittir evaluate.ts or tree-sitter CLI)'
+			'transform: no global field() found — patches that use the one-arg field() form require a runtime that injects field() (semmetree evaluate.ts or tree-sitter CLI)'
 		);
 	}
 	const result = native(patch.name, content) as object;

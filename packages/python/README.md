@@ -1,6 +1,6 @@
-# @sittir/python
+# @semmetree/python
 
-Typed factories, guards, kind ids, a reader and a native renderer for Python, generated from the tree-sitter-python grammar by `@sittir/codegen`. The package exports the language descriptor and its types; everything you call is reached through an engine.
+Typed factories, guards, kind ids, a reader and a native renderer for Python, generated from the tree-sitter-python grammar by `@semmetree/codegen`. The package exports the language descriptor and its types; everything you call is reached through an engine.
 
 A [portable surface](../common/README.md#the-portable-surface), selected with `api: 'portable'`, parses this language into structures of a cross-language vocabulary and builds nodes from them. Queries and edits use the grammar-specific engine shown below.
 
@@ -9,13 +9,13 @@ A [portable surface](../common/README.md#the-portable-surface), selected with `a
 Install the language package with your preferred package manager; for example:
 
 ```bash
-npm install @sittir/python
+npm install @semmetree/python
 ```
 
 ## Quick start
 
 ```ts
-import python from '@sittir/python';
+import python from '@semmetree/python';
 
 using py = await python.createEngine();
 
@@ -37,7 +37,7 @@ A node belongs to the engine that built or read it, and renders, edits and takes
 `parse` returns a lazily hydrated tree: a child is read the first time an accessor reaches it. Nothing you leave alone is re-spelled, so an untouched tree renders back to its own source, byte for byte.
 
 ```ts
-import python from '@sittir/python';
+import python from '@semmetree/python';
 
 using py = await python.createEngine();
 const source = 'def greet(name):\n    # say hello\n    print( name )\n';
@@ -51,7 +51,7 @@ module.$render() === source; // true
 `$trivia.with` gives a copy of a node with other comments around it; `$update` changes them on the node itself. A loose string is built into the grammar's default comment.
 
 ```ts
-import python from '@sittir/python';
+import python from '@semmetree/python';
 
 using py = await python.createEngine();
 
@@ -69,7 +69,7 @@ fn.$trivia.with({ leading: ['# entry point'] }).$render(); // "# entry point\nde
 The guards narrow to this engine's language: a node of another engine of the language passes, a node of another language does not, and a value with no engine never does.
 
 ```ts
-import python from '@sittir/python';
+import python from '@semmetree/python';
 
 using py = await python.createEngine();
 const built = py.build.functionDefinition({
@@ -87,7 +87,7 @@ py.isNode({ $type: built.$type }); // false
 The package index exports types only, besides the descriptor.
 
 ```ts
-import type { PythonAPI, FunctionDefinition, ClassDefinition } from '@sittir/python';
+import type { PythonAPI, FunctionDefinition, ClassDefinition } from '@semmetree/python';
 ```
 
 `PythonAPI` is the language's type-level shape, from which every engine type is derived (`Engine<PythonAPI>`).

@@ -16,7 +16,7 @@ function cargoTargetDir(cwd: string): string {
 function napiTypedefDirs(targetDir: string, grammar: string): string[] {
 	const root = join(targetDir, 'napi-rs');
 	if (!existsSync(root)) return [];
-	const own = new RegExp(`^sittir-${grammar}-[0-9a-f]+$`);
+	const own = new RegExp(`^semmetree-${grammar}-[0-9a-f]+$`);
 	return readdirSync(root)
 		.filter((name) => own.test(name))
 		.map((name) => join(root, name));

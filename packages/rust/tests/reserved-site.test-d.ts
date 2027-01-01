@@ -3,12 +3,12 @@
  * hint names a node type rather than the config; a word the slot admits, or whose text is only known at run time, is
  * accepted.
  *
- * Compile-time only: `pnpm --filter @sittir/rust type-check`.
+ * Compile-time only: `pnpm --filter @semmetree/rust type-check`.
  */
 
 import type * as T from '../src/types.ts';
 import language from '../src/index.ts';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 
 const strict = await createEngine(language, { api: 'strict' });
 

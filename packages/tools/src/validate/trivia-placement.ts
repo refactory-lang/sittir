@@ -1,5 +1,5 @@
-import { assertGrammar, stableGrammars } from '@sittir/codegen/grammars';
-import { isCoordinate, type TreeHandle } from '@sittir/common/utils';
+import { assertGrammar, stableGrammars } from '@semmetree/codegen/grammars';
+import { isCoordinate, type TreeHandle } from '@semmetree/common/utils';
 import { loadCorpusEntries, loadLanguageForGrammar, loadNativeEngine, parseNativeTree, treeParser, type ParsedTree, type TSNode } from './common.ts';
 
 export type TriviaPosition = 'leading' | 'trailing' | 'inner' | 'lost';

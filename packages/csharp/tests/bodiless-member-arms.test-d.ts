@@ -2,7 +2,7 @@
  * Type-level pins: a member whose body is a choice of arms, one of them only `;`, builds with or without its body, and
  * a yield statement with or without its expression.
  *
- * Compile-time only: `pnpm --filter @sittir/csharp type-check`.
+ * Compile-time only: `pnpm --filter @semmetree/csharp type-check`.
  */
 
 import csharp from '../src/index.ts';

@@ -4,8 +4,8 @@
 #   the parser could have read there. The render's output is reparsed with the
 #   parse log on; the states in which the token after the gap was lexed are
 #   looked up, and the watched tokens valid in them recorded.
-# Needs:  the oracle variant built for the grammar (SITTIR_SEAM_ORACLE and
-#   SITTIR_SEAM_WATCH are its switches). The renders are the validators' own
+# Needs:  the oracle variant built for the grammar (SMTREE_SEAM_ORACLE and
+#   SMTREE_SEAM_WATCH are its switches). The renders are the validators' own
 #   (`validate counts`), so coverage is the corpus's.
 # Run (from the oracle worktree's root):
 #   sh <probes>/oracle-run.sh <grammar> <out-dir>
@@ -24,7 +24,7 @@ grammar=$1
 mkdir -p "$2"
 out=$(cd "$2" && pwd)
 : > "$out/$grammar.jsonl"
-SITTIR_HISTORY_NO_COMMIT=1 SITTIR_SEAM_ORACLE="$out" SITTIR_SEAM_WATCH=$(python3 "$P/oracle_lib.py" "$grammar" watch) \
+SMTREE_HISTORY_NO_COMMIT=1 SMTREE_SEAM_ORACLE="$out" SMTREE_SEAM_WATCH=$(python3 "$P/oracle_lib.py" "$grammar" watch) \
   ./node_modules/.bin/tsx packages/cli/src/cli.ts validate counts "$grammar" > "$out/validate.log" 2>&1
 awk '/Pass=/' "$out/validate.log"
 echo "$(wc -l < "$out/$grammar.jsonl" | tr -d ' ') gap records in $out/$grammar.jsonl"

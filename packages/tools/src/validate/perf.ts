@@ -6,8 +6,8 @@
  * the path provided via `--metrics`). Compares `ffi.meanRoundtripMs` and
  * `ffi.totalCalls`; exits per the verdict rules in spec FR-007:
  *
- *   - regression > 10% AND `SITTIR_METRICS_FFI_WARN_ONLY` unset → exit 1
- *   - regression > 10% AND `SITTIR_METRICS_FFI_WARN_ONLY=1`     → exit 0 + `[WARN]` to stderr
+ *   - regression > 10% AND `SMTREE_METRICS_FFI_WARN_ONLY` unset → exit 1
+ *   - regression > 10% AND `SMTREE_METRICS_FFI_WARN_ONLY=1`     → exit 0 + `[WARN]` to stderr
  *   - `collectedOn.platform` differs                            → exit 0 + `[INFO]` to stderr
  *   - `schemaVersion` differs                                   → exit 2
  *   - all good                                                  → exit 0 (silent)
@@ -172,7 +172,7 @@ export interface CheckResult {
  * @param baselinePath - Path to the committed `PerfBaseline` JSON.
  * @param metricsPath  - Path to a freshly produced `MetricsFile` JSON.
  * @param warnOnly     - When true, regressions print a warning instead of
- *   exiting non-zero. Driven by `SITTIR_METRICS_FFI_WARN_ONLY=1` in the CLI.
+ *   exiting non-zero. Driven by `SMTREE_METRICS_FFI_WARN_ONLY=1` in the CLI.
  */
 export function checkPerfBaseline(baselinePath: string, metricsPath: string, warnOnly: boolean): CheckResult {
 	const baseline = readJson<PerfBaseline>(baselinePath);
@@ -227,7 +227,7 @@ export async function run(opts: CheckPerfOptions): Promise<number> {
 	const defaultMetrics = resolve(process.cwd(), 'metrics-native.json');
 	const baselinePath = opts.baseline ? resolve(process.cwd(), opts.baseline) : defaultBaseline;
 	const metricsPath = opts.metrics ? resolve(process.cwd(), opts.metrics) : defaultMetrics;
-	const warnOnly = process.env['SITTIR_METRICS_FFI_WARN_ONLY'] === '1';
+	const warnOnly = process.env['SMTREE_METRICS_FFI_WARN_ONLY'] === '1';
 	const result = checkPerfBaseline(baselinePath, metricsPath, warnOnly);
 	if (result.stderrLine) process.stderr.write(`${result.stderrLine}\n`);
 	return result.exitCode;

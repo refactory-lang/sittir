@@ -7,7 +7,7 @@ on:
         description: The runner label every job runs on, which benchmarks.yml sets once
         type: string
         required: true
-      sittir-ref:
+      semmetree-ref:
         type: string
         required: true
       profile:
@@ -76,8 +76,8 @@ jobs:
       - name: Resolve the commit
         shell: bash
         env:
-          FEATURE_REF: ${{ inputs.sittir-ref }}
-          MASTER_REF: ${{ inputs.sittir-ref }}
+          FEATURE_REF: ${{ inputs.semmetree-ref }}
+          MASTER_REF: ${{ inputs.semmetree-ref }}
           PROFILE: ${{ inputs.profile }}
           ARENA: 'true'
           CANDIDATES: ''
@@ -87,7 +87,7 @@ jobs:
           scripts/ci/paired-refs/resolve-refs.sh "$RUNNER_TEMP/corpus-reference"
       # The copies build the same tree, so the first alone packs what it built,
       # and typescript's alone is stored.
-      - name: Build sittir
+      - name: Build semmetree
         shell: bash
         env:
           BUILD_STORE: 'true'
@@ -121,11 +121,11 @@ jobs:
           NODE_ENV: production
           GRAMMAR: ${{ matrix.grammar }}
         run: node scripts/ci/paired-refs/reference/admit.mjs "$RUNNER_TEMP/trees/feature" "$RUNNER_TEMP/corpus-reference/corpora" "$GRAMMAR"
-      - name: Build the tree-sitter walk probe on sittir's parser
+      - name: Build the tree-sitter walk probe on semmetree's parser
         shell: bash
         env:
-          SITTIR_GRAMMAR: ${{ matrix.grammar }}
-          SITTIR_SRC: ${{ runner.temp }}/trees/feature/packages/${{ matrix.grammar }}/.sittir/src
+          SMTREE_GRAMMAR: ${{ matrix.grammar }}
+          SMTREE_SRC: ${{ runner.temp }}/trees/feature/packages/${{ matrix.grammar }}/.smtree/src
           CARGO_TARGET_DIR: ${{ runner.temp }}/walk-target
         run: cargo build --release --manifest-path scripts/ci/paired-refs/reference/walk/Cargo.toml
       - name: Measure each tool in alternating fresh processes

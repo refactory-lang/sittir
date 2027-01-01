@@ -13,7 +13,7 @@
  * cross-commit DRIFT DETECTOR, same spirit as the generated-manifest guard
  * (`project_manifest_committed`): does the structural derivation, computed
  * LIVE from the current pipeline, still equal what's COMMITTED in
- * `packages/<lang>/.sittir/node-model.json5`'s `polymorphVariants` section?
+ * `packages/<lang>/.smtree/node-model.json5`'s `polymorphVariants` section?
  *
  * A mismatch here means either (a) a grammar/override edit changed which
  * kinds structurally adopt variant children WITHOUT regenerating
@@ -55,8 +55,8 @@
  *   1  at least one DRIFT found (stale commit or predicate regression)
  */
 
-import { assertGrammar, stableGrammars } from '@sittir/codegen/grammars';
-import type { GrammarName } from '@sittir/model/grammars';
+import { assertGrammar, stableGrammars } from '@semmetree/codegen/grammars';
+import type { GrammarName } from '@semmetree/model/grammars';
 import { load, buildSimplifiedGrammar, storageNodeOf } from '../codegen-surface.ts';
 import { loadNodeModel } from '../validate/common.ts';
 

@@ -9,7 +9,7 @@ const written = (input: FieldIdsEmitInput): string => {
 	return text!;
 };
 
-const HEAD = '// @generated from packages/rust/.sittir/src/parser.c - do not hand-edit.\n\nuse ::sittir_core::types::FieldId;\n';
+const HEAD = '// @generated from packages/rust/.smtree/src/parser.c - do not hand-edit.\n\nuse ::semmetree_core::types::FieldId;\n';
 
 describe.skipIf(!isBootstrapped(bootstrapDir()))('the field id module through the pinned builders', () => {
 	it('writes the header, the type it names and one constant per field', () => {
@@ -58,10 +58,10 @@ const kindIds = (input: KindIdsEmitInput): string => {
 describe.skipIf(!isBootstrapped(bootstrapDir()))('the kind id module through the pinned builders', () => {
 	it('writes the constants, the error assertion and the surface and root kinds', () => {
 		const text = kindIds(KIND_IDS);
-		expect(text).toContain("// @generated from packages/rust/.sittir/src/parser.c - do not hand-edit.\n// Per-kind numeric ID constants matching the TS-side `TSKindId` enum.\n//\n");
-		expect(text).toContain('\n\nuse ::sittir_core::types::KindId;\n\npub const IDENTIFIER: KindId = KindId(1);\npub const ERROR: KindId = KindId(65535);\n\nconst _: () = assert!(ERROR.get() == KindId::ERROR.get());\n\n/// The surface kinds:');
+		expect(text).toContain("// @generated from packages/rust/.smtree/src/parser.c - do not hand-edit.\n// Per-kind numeric ID constants matching the TS-side `TSKindId` enum.\n//\n");
+		expect(text).toContain('\n\nuse ::semmetree_core::types::KindId;\n\npub const IDENTIFIER: KindId = KindId(1);\npub const ERROR: KindId = KindId(65535);\n\nconst _: () = assert!(ERROR.get() == KindId::ERROR.get());\n\n/// The surface kinds:');
 		expect(text).toContain(
-			'pub const SURFACE_KINDS: ::sittir_core::trivia_table::SurfaceKinds = ::sittir_core::trivia_table::SurfaceKinds { lists: &[KindId(1), KindId(2)], wrappers: &[], units: &[KindId(3)], layout: &[], indent: KindId(0), dedent: KindId(0), inner: &[KindId(1)], named_extras: true, };\n'
+			'pub const SURFACE_KINDS: ::semmetree_core::trivia_table::SurfaceKinds = ::semmetree_core::trivia_table::SurfaceKinds { lists: &[KindId(1), KindId(2)], wrappers: &[], units: &[KindId(3)], layout: &[], indent: KindId(0), dedent: KindId(0), inner: &[KindId(1)], named_extras: true, };\n'
 		);
 		expect(text).toContain("/// The grammar's root kinds: a render whose root is one of them is a document.\npub const ROOT_KINDS: &[KindId] = &[KindId(1)];\n");
 	});

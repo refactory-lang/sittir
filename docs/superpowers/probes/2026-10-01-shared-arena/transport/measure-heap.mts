@@ -2,7 +2,7 @@
  * Retained JS heap of fixed node populations, runnable unchanged at either commit, so the
  * 2026-10-01 (69b821c18) and 2026-10-04 (106475358) heap rows compare like for like.
  *
- *   cd <checkout> && SITTIR_ROOT=$PWD pnpm exec tsx --expose-gc <this file> <grammar> <source file>
+ *   cd <checkout> && SMTREE_ROOT=$PWD pnpm exec tsx --expose-gc <this file> <grammar> <source file>
  *
  * Populations (each warmed once, then the median of 5 runs, double gc around each):
  *   raw            JSON.parse of the deep raw read: read data only, nothing wrapped
@@ -24,15 +24,15 @@
 import { createRequire } from 'node:module';
 import { existsSync, readFileSync } from 'node:fs';
 
-const REPO = process.env.SITTIR_ROOT ?? process.cwd();
-const [grammar = 'rust', sourcePath = `${REPO}/rust/crates/sittir-core/src/engine.rs`] = process.argv.slice(2);
+const REPO = process.env.SMTREE_ROOT ?? process.cwd();
+const [grammar = 'rust', sourcePath = `${REPO}/rust/crates/semmetree-core/src/engine.rs`] = process.argv.slice(2);
 process.env.NODE_ENV ??= 'production';
 
 const req = createRequire(import.meta.url);
-const loaderPath = [`${REPO}/packages/${grammar}/native/index.cjs`, `${REPO}/rust/crates/sittir-${grammar}/index.js`].find(existsSync);
+const loaderPath = [`${REPO}/packages/${grammar}/native/index.cjs`, `${REPO}/rust/crates/semmetree-${grammar}/index.js`].find(existsSync);
 if (!loaderPath) throw new Error(`no native loader under ${REPO}`);
 const native = req(loaderPath) as {
-	SittirEngine: new () => {
+	SemmetreeEngine: new () => {
 		parseAndRead?(source: string, depth?: number): string;
 		readRoot?(treeId: number, depth?: number): string;
 		parse?(source: string): string;
@@ -125,7 +125,7 @@ function retained(build: () => unknown): number {
 	return samples[Math.floor(samples.length / 2)]!;
 }
 
-const raw = new native.SittirEngine();
+const raw = new native.SemmetreeEngine();
 const dispose = (treeId: number) => (native.disposeTree ? native.disposeTree(treeId) : raw.disposeTree!(treeId));
 const live = JSON.parse(raw.parseAndRead ? raw.parseAndRead(source) : raw.parse!(source)) as { treeId: number };
 const readDeep = (): unknown => (raw.readRoot ? JSON.parse(raw.readRoot(live.treeId, Infinity)) : raw.read!(live.treeId, 0, Infinity));

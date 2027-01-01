@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
-import { scopeBuilders } from '@sittir/common/engine';
+import { createEngine } from '@semmetree/common';
+import { scopeBuilders } from '@semmetree/common/engine';
 import rust from '../src/index.ts';
 import { portableBuild } from '../src/portable/build.ts';
 import { ir } from '../src/ir.ts';

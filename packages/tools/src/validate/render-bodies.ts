@@ -1,18 +1,18 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { grammarPackageDir, sittirDirOf } from '@sittir/codegen/grammars';
-import type { TemplateRule } from '@sittir/types';
-import type { Body } from '@sittir/model/render-body';
-import { DEDENT_TEXT, INDENT_TEXT } from '@sittir/model/spacing';
+import { grammarPackageDir, semmetreeDirOf } from '@semmetree/codegen/grammars';
+import type { TemplateRule } from '@semmetree/types';
+import type { Body } from '@semmetree/model/render-body';
+import { DEDENT_TEXT, INDENT_TEXT } from '@semmetree/model/spacing';
 
 
 export function renderBodiesPath(grammar: string): string {
-	return join(sittirDirOf({ dir: grammarPackageDir(grammar) }), 'render-bodies.json');
+	return join(semmetreeDirOf({ dir: grammarPackageDir(grammar) }), 'render-bodies.json');
 }
 
 export function loadRenderBodies(grammar: string): Map<string, Body> {
 	const path = renderBodiesPath(grammar);
-	if (!existsSync(path)) throw new Error(`render-bodies: no catalog at ${path} — regenerate with \`sittir gen\``);
+	if (!existsSync(path)) throw new Error(`render-bodies: no catalog at ${path} — regenerate with \`semmetree gen\``);
 	const parsed = JSON.parse(readFileSync(path, 'utf8')) as Record<string, Body>;
 	return new Map(Object.entries(parsed));
 }

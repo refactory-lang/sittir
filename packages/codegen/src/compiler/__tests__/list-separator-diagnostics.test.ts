@@ -1,11 +1,11 @@
 import { diagnosePredicted } from '../../__tests__/helpers/linked.ts';
 import { createRequire } from 'node:module';
 import { describe, expect, it } from 'vitest';
-import { CHOICE, PATTERN, STRING, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
-import type { RenderRule, SimplifiedRule } from '@sittir/model/rule';
-import { evaluateSittirGrammar } from '../../__tests__/helpers/sittir-grammar.ts';
+import { CHOICE, PATTERN, STRING, SYMBOL } from '@semmetree/model/rule-types'; // @rule-type-consts
+import type { RenderRule, SimplifiedRule } from '@semmetree/model/rule';
+import { evaluateSemmetreeGrammar } from '../../__tests__/helpers/semmetree-grammar.ts';
 import { undeclaredSeparatorDiagnostics } from '../diagnostics/grammar-diagnostics.ts';
-import { blockedRecords } from '@sittir/model/grammar-diagnostics';
+import { blockedRecords } from '@semmetree/model/grammar-diagnostics';
 import { AssembledList, AssembledPattern, type AssembledNode, type SeparatedListElementRule, storageNodeOf } from '../model/node-map.ts';
 import { makeNodeMapWith } from '../../__tests__/helpers/node-map-fixtures.ts';
 
@@ -14,7 +14,7 @@ const LIST_CODES = ['separator-pattern', 'separator-default-undeclared', 'field-
 
 describe('list separator and flank shapes are blocking records', () => {
 	it('tree-sitter-go: newline-or-semicolon separators with no declared default are recorded, a headless repeat is not a list with a flank, and floors clear the records at the gate', async () => {
-		const raw = await evaluateSittirGrammar(require.resolve('tree-sitter-go/grammar.js'), 'go');
+		const raw = await evaluateSemmetreeGrammar(require.resolve('tree-sitter-go/grammar.js'), 'go');
 		const { diagnostics, nodeMap } = diagnosePredicted(raw);
 		const records = diagnostics.filter((d) => LIST_CODES.includes(d.code));
 		const owners = (code: string): string[] => records.filter((d) => d.code === code).map((d) => d.ownerKind!).sort();

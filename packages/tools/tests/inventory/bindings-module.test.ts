@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { bindingsModulePath } from '@sittir/codegen/bindings';
-import { allGrammars } from '@sittir/codegen/grammars';
+import { bindingsModulePath } from '@semmetree/codegen/bindings';
+import { allGrammars } from '@semmetree/codegen/grammars';
 import { bindingsModule } from '../../src/inventory/index.ts';
 
 describe('the committed grammar.bindings.ts', () => {

@@ -1,5 +1,5 @@
 import { afterAll, describe, expect, it } from 'vitest';
-import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
+import { FULL_PIPELINE_TIMEOUT } from '@semmetree/model/timeouts';
 import { disposeNativeEngines, useValidationNodeStorage } from '../src/validate/common.ts';
 import { validateFactoryStorage } from '../src/validate/factory-storage.ts';
 

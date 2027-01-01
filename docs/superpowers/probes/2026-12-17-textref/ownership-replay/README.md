@@ -6,7 +6,7 @@ The [editing API](../../../specs/2026-12-16-textref-rendered-text-design.md#owne
 
 ## Inputs and assumptions
 
-The capture used Sittir `ef805f1d2397d0c8b0bff5f84bd557f7c7509ee3` on macOS arm64. [capture.mjs](capture.mjs) starts a fresh arena engine for each input, skips files with diagnostics and checks for zero live allocations after release. The 57 exclusions apply to both policies.
+The capture used Semmetree `ef805f1d2397d0c8b0bff5f84bd557f7c7509ee3` on macOS arm64. [capture.mjs](capture.mjs) starts a fresh arena engine for each input, skips files with diagnostics and checks for zero live allocations after release. The 57 exclusions apply to both policies.
 
 | Language | Accepted / attempted | Records | Compound list items | Text positions | Arena bytes |
 |---|---:|---:|---:|---:|---:|
@@ -15,7 +15,7 @@ The capture used Sittir `ef805f1d2397d0c8b0bff5f84bd557f7c7509ee3` on macOS arm6
 | Python | 209 / 244 | 538,188 | 181,905 | 291,999 | 43,703,552 |
 | Total | 1,411 / 1,468 | 2,309,097 | 838,086 | 1,216,780 | 192,890,592 |
 
-- Rust includes all `.rs` files recursively under the `src` directories of Sittir core, serde_json 1.0.154, bytes 1.12.1, anyhow 1.0.104, regex 1.13.1, memchr 2.8.3 and syn 3.0.9.
+- Rust includes all `.rs` files recursively under the `src` directories of Semmetree core, serde_json 1.0.154, bytes 1.12.1, anyhow 1.0.104, regex 1.13.1, memchr 2.8.3 and syn 3.0.9.
 - TypeScript includes all `.ts` files recursively under the codegen, common and model packages’ `src` directories, including tests.
 - Python includes `.py` files directly in the Python 3.9.6 standard library root and directly in asyncio, email and multiprocessing.
 
@@ -60,14 +60,14 @@ The replay uses synthetic addresses, preallocated words and opaque spelling and 
 
 ## Reproduce
 
-Use a little-endian machine, a built Sittir checkout with all three arena bindings, Node 26.15.0, rustc 1.100.1 and Python 3.9 or later. For matching inputs, set `CRATES` to the Cargo registry source directory containing the six versions above and `PYTHON_STDLIB` to the Python 3.9.6 library directory. Use absolute paths. From the checkout root run this block in a shell with those two variables exported.
+Use a little-endian machine, a built Semmetree checkout with all three arena bindings, Node 26.15.0, rustc 1.100.1 and Python 3.9 or later. For matching inputs, set `CRATES` to the Cargo registry source directory containing the six versions above and `PYTHON_STDLIB` to the Python 3.9.6 library directory. Use absolute paths. From the checkout root run this block in a shell with those two variables exported.
 
 ```sh
 set -e
-export SITTIR="$PWD"
-export SITTIR_ALLOW_DEBUG_VALIDATE=1
+export SMTREE="$PWD"
+export SMTREE_ALLOW_DEBUG_VALIDATE=1
 export OUT="$(mktemp -d)"
-probe="$SITTIR/docs/superpowers/probes/2026-12-17-textref/ownership-replay"
+probe="$SMTREE/docs/superpowers/probes/2026-12-17-textref/ownership-replay"
 for language in rust typescript python
 do
   node "$probe/capture.mjs" "$language"

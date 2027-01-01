@@ -3,11 +3,11 @@
  * can hold carries, always or by its own slots, and none that a kind it holds
  * declares only through its context.
  *
- * Compile-time only: `pnpm --filter @sittir/rust type-check`.
+ * Compile-time only: `pnpm --filter @semmetree/rust type-check`.
  */
 
 import rust from '../src/index.ts';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 
 const engine = await createEngine(rust);
 const params = engine.parse('fn f(a: u8) {}').$query().$descendants.ofType(engine.kinds.Parameter);

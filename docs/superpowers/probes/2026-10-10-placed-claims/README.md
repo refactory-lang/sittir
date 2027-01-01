@@ -22,10 +22,10 @@ The reader also drops anchors, so today it cannot test the docstrings' position 
 - `feat/bindings` at `68a5b8ba2`, in a worktree. Its `bindings.scm` files and codegen's bindings
   reader are those of that commit.
 - A placed claim is one the bindings reader marks `toplevel: false`: its node is not its pattern's
-  top. The reader is `@sittir/codegen/bindings`, the pinned reader in its child process.
+  top. The reader is `@semmetree/codegen/bindings`, the pinned reader in its child process.
   `placed-claims.mts` reads each pattern on its own, so each claim keeps its line and source.
-- Sites are read from each grammar's committed `.sittir/src/grammar.json`. On `68a5b8ba2` that is
-  the base grammar: the grammar bindings are not yet wired into `grammar.sittir.ts`, and `bindings.scm`
+- Sites are read from each grammar's committed `.smtree/src/grammar.json`. On `68a5b8ba2` that is
+  the base grammar: the grammar bindings are not yet wired into `grammar.smtree.ts`, and `bindings.scm`
   names base kinds.
 - `sites.py` reads each claim's chain from its pattern, top to the claimed node, with fields and
   anchors, and checks the chain against the reader's `within`.

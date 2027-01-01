@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
-import { hasKind } from '@sittir/common/portable';
-import { accessedValues, storedValues } from '@sittir/common/portable/utils';
+import { createEngine } from '@semmetree/common';
+import { hasKind } from '@semmetree/common/portable';
+import { accessedValues, storedValues } from '@semmetree/common/portable/utils';
 import { requireGrammarModule } from '../src/grammar-internals.ts';
 import { languageByName } from '../src/languages.ts';
 

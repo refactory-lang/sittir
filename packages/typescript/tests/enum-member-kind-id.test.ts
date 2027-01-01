@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 import typescript from '../src/index.ts';
 
 const base = { name: { $type: typescript.kinds.LhsExpression, content: typescript.kinds.Undefined as never } as never };

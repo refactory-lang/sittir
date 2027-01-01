@@ -2,7 +2,7 @@
 // the comments its items carry. What the list ends up holding is what copying
 // them one by one gives, and a list that fails leaves none of them behind.
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 import { getActiveBackend } from '../../rust/src/backend.ts';
 import rust from '../../rust/src/index.ts';
 import { Arena } from '../src/built-arena.ts';

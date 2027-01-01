@@ -18,7 +18,7 @@ import type { LooseRefusal } from './shared.ts';
 import { ownTextLeaf, resolveSingleFieldFactorySlot } from '../compiler/model/shared.ts';
 import { anchoredLeafRegex, regexLiteral } from '../compiler/model/leaf-pattern.ts';
 import { includesNonEmpty, patternDfa, patternsMeet } from '../compiler/model/pattern-automaton.ts';
-import { integerSpelling } from '@sittir/common/portable/utils';
+import { integerSpelling } from '@semmetree/common/portable/utils';
 import { bareNumberText, flattenNodes, interiorBody, interiorEnumArms, interiorNodesOf, interiorOf, leafGuard, numberShape, numberSlotsOf, numericSlotShape, slotNumberShape, wholeNumberShape, wholeTextShape, type InteriorEntry, type InteriorNode, type NodeInterior, type NumberShape } from '../compiler/model/interior.ts';
 
 export function interiorSlotGuards(

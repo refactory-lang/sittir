@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { RenderRule } from '@sittir/model/rule';
+import type { RenderRule } from '@semmetree/model/rule';
 import { copyDifference, foldDifference, layoutOf, mergeDifference, slotKindsInLayout, type MergeShape } from '../merge-shape.ts';
 
 const slot = (name: string, required = true, multiple = false, minimum?: 2) => ({ name, required, multiple, ...(minimum === undefined ? {} : { minimum }) });

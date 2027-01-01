@@ -1,5 +1,5 @@
-import rust, { type RustNode } from '@sittir/rust';
-import python, { type PythonNode } from '@sittir/python';
+import rust, { type RustNode } from '@semmetree/rust';
+import python, { type PythonNode } from '@semmetree/python';
 
 declare const rustNode: RustNode;
 declare const pythonNode: PythonNode;

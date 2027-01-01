@@ -1,5 +1,5 @@
-import { createEngine } from '@sittir/common';
-import type { ByteSpan } from '@sittir/types';
+import { createEngine } from '@semmetree/common';
+import type { ByteSpan } from '@semmetree/types';
 import { describe, expect, it } from 'vitest';
 import { BaseRows, REPLACED_PARTS, withoutEnds, type FormerValue, type NotedRange, type PresentValue } from '../src/base-slice.ts';
 import { cellFormatOf, tableRowWords } from '../src/record-cell.ts';

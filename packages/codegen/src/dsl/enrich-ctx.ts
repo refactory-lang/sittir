@@ -1,7 +1,7 @@
-import type { Rule } from '@sittir/model/rule';
-import type { RuntimeRule } from '@sittir/model/runtime-shapes';
+import type { Rule } from '@semmetree/model/rule';
+import type { RuntimeRule } from '@semmetree/model/runtime-shapes';
 import { ruleListParts, type RuleListEntry, type SymbolSource } from './rule-patterns.ts';
-import { isParserHiddenName } from '@sittir/model/rule-patterns';
+import { isParserHiddenName } from '@semmetree/model/rule-patterns';
 import { predictedSymbolSourceOf } from './symbol-table.ts';
 import { EnrichShapeLog } from './enrich-shapes.ts';
 

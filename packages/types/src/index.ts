@@ -1,5 +1,5 @@
 /**
- * Language-agnostic types for sittir nodes, their namespaces and the
+ * Language-agnostic types for semmetree nodes, their namespaces and the
  * language engine. Pure type-level module — zero runtime code.
  *
  * @module index

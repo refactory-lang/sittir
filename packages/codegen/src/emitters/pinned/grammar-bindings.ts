@@ -1,4 +1,4 @@
-import type { LeadMatch } from '@sittir/model/effects';
+import type { LeadMatch } from '@semmetree/model/effects';
 import type { BindingsEditInput, BindingsEditSetInput, BindingsRuleInput, GrammarBindingsEmitInput } from '../inputs/grammar-bindings.ts';
 import { codeKit, pinnedGapsOf, type B, type Expression } from './code.ts';
 import type { PinnedKinds } from './engine.ts';
@@ -60,11 +60,11 @@ export function emitGrammarBindings(builders: B, input: GrammarBindingsEmitInput
 	};
 	const setOf = (set: BindingsEditSetInput) => obj(set.map(([path, edit]) => [path, editOf(edit)]));
 	const edits = obj(input.edits.map(([kind, sets]) => [kind, sets.length === 1 ? setOf(sets[0]!) : t.array(...sets.map(setOf))]));
-	const layer = apply('grammar', apply('enrich', id('sittir')), apply('wire', obj([['generated', t.true], ['edits', edits]])));
+	const layer = apply('grammar', apply('enrich', id('semmetree')), apply('wire', obj([['generated', t.true], ['edits', edits]])));
 	const exported = (name: string, value: Expression) => t.exportStatementDefaultDeclaration({ content: constant(name, value) });
 	const root = t.program({
 		statements: [
-			defaultImport(input.base, 'sittir').$trivia.leading(
+			defaultImport(input.base, 'semmetree').$trivia.leading(
 				t.comment.line(` Generated from bindings.scm and the vocabulary by \`${input.command}\`. Do not edit.`),
 				t.comment.line(`/ <reference path="${DSL}/authoring-globals.d.ts" />`)
 			),

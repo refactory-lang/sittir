@@ -3,9 +3,9 @@
  * Same stages and inputs as ../2026-10-01/measure-boundary.mts (master 69b821c18), adapted to the
  * current loader path and `toTransportData(node, view)`.
  *
- *   SITTIR_ROOT=<checkout> pnpm exec tsx --expose-gc <this file> <grammar> <source file>
+ *   SMTREE_ROOT=<checkout> pnpm exec tsx --expose-gc <this file> <grammar> <source file>
  *
- * SITTIR_ROOT defaults to the current directory; the numbers were taken at master 106475358. The
+ * SMTREE_ROOT defaults to the current directory; the numbers were taken at master 106475358. The
  * projection time is `toTransportData` with STORED_TRIVIA, a lower bound: the engine's
  * own trivia view also asks native for line gaps.
  */
@@ -13,14 +13,14 @@ import { createRequire } from 'node:module';
 import { readFileSync } from 'node:fs';
 import { performance } from 'node:perf_hooks';
 
-const REPO = process.env.SITTIR_ROOT ?? process.cwd();
-const [grammar = 'rust', sourcePath = `${REPO}/rust/crates/sittir-core/src/engine.rs`] = process.argv.slice(2);
+const REPO = process.env.SMTREE_ROOT ?? process.cwd();
+const [grammar = 'rust', sourcePath = `${REPO}/rust/crates/semmetree-core/src/engine.rs`] = process.argv.slice(2);
 
 process.env.NODE_ENV ??= 'production';
 
 const req = createRequire(import.meta.url);
 const native = req(`${REPO}/packages/${grammar}/native/index.cjs`) as {
-	SittirEngine: new () => {
+	SemmetreeEngine: new () => {
 		parseAndRead(source: string, depth?: number): string;
 		readRoot(treeId: number, depth?: number): string;
 		readUntypedNode(handle: number, childIndex: number, depth?: number): string;
@@ -119,7 +119,7 @@ function walk(node: any, seen = new Set<object>()): [number, number] {
 console.log(`# ${grammar} — ${sourcePath.replace(REPO + '/', '')} — ${bytes} bytes`);
 
 // --- A. the raw boundary -------------------------------------------------------------------
-const raw = new native.SittirEngine();
+const raw = new native.SemmetreeEngine();
 console.log(`native build profile: ${raw.buildProfile}`);
 
 const shallow = time(30, () => {

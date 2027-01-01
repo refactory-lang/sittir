@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
-import { coordinateOf, decodeIndex, isCoordinate } from '@sittir/common/utils';
+import { createEngine } from '@semmetree/common';
+import { coordinateOf, decodeIndex, isCoordinate } from '@semmetree/common/utils';
 import { languageByName } from '../src/languages.ts';
 import { findWrappedNode, loadKindNameFromId, loadSlotAccessorOf, materializeShallow, type ReadNodeLike } from '../src/validate/common.ts';
 

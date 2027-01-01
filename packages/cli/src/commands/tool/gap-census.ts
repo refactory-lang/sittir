@@ -14,7 +14,7 @@ export const gapCensus: CommandModule = {
 			.option('--examples <n>', 'Examples to print per lossy shape', '3')
 			.option('--json', 'Print every lossy row and the summary as JSON')
 			.action(async (opts: { grammar?: string; allGrammars?: boolean; files?: string[]; crlf?: boolean; runs?: boolean; top: string; examples: string; json?: boolean }) => {
-				const { gapCensus: runGapCensus } = await import('@sittir/tools');
+				const { gapCensus: runGapCensus } = await import('@semmetree/tools');
 				const code = await runGapCensus({
 					grammar: opts.grammar ?? 'rust',
 					allGrammars: opts.allGrammars ?? false,

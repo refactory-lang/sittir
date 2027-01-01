@@ -16,9 +16,9 @@
 // arena. A child process per mode, because the capture wraps the process's
 // one native module and takes every chunk it hands out.
 import { createHash } from 'node:crypto';
-import { createEngine } from '@sittir/common';
-import { armsRequireSlot } from '@sittir/model/arms';
-import type { StructureTable } from '@sittir/types';
+import { createEngine } from '@semmetree/common';
+import { armsRequireSlot } from '@semmetree/model/arms';
+import type { StructureTable } from '@semmetree/types';
 import { loadCorpusEntries } from '../../../src/validate/common.ts';
 
 const [grammar, mode, occurrences = '3', unmadeSteps = '{}'] = process.argv.slice(2);

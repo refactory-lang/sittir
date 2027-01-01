@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
+import { FULL_PIPELINE_TIMEOUT } from '@semmetree/model/timeouts';
 import { compileGrammar } from '../../compiler/compile.ts';
 import { grammarPackage } from '../../grammars.ts';
 import { buildNodeModel } from '../node-model.ts';
-import { valueNameOf } from '@sittir/model/node-model-read';
+import { valueNameOf } from '@semmetree/model/node-model-read';
 
 describe('a hoisted group whose builder forwards to another kind\'s builder', () => {
 	it('is seated on its parent as an arm mounted under the slot name, wherever the parent takes it', async () => {

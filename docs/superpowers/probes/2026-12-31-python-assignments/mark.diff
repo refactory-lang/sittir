@@ -13,8 +13,8 @@
  ((assignment_typed left: (identifier) @name) @declaration.constant (#match? @name "^[A-Z][A-Z_0-9]*$"))
  ((assignment_uninitialized left: (identifier) @name) @declaration.constant (#match? @name "^[A-Z][A-Z_0-9]*$"))
  (type_alias_statement) @declaration.type.type_alias
---- a/packages/python/grammar.sittir.ts
-+++ b/packages/python/grammar.sittir.ts
+--- a/packages/python/grammar.smtree.ts
++++ b/packages/python/grammar.smtree.ts
 @@ -274,7 +274,6 @@
  	'CPython grammar: `as` binds a target only in a with item (with_item: expression "as" star_target), an except clause (except_block: "except" expression "as" NAME), an import alias (dotted_as_name, import_from_as_name) and a case pattern (as_pattern: or_pattern "as" pattern_capture_target); no expression rule holds `as`, so CPython rejects `x = a as b` and `f(a as b)` with "invalid syntax"';
  

@@ -1,9 +1,9 @@
 import { describe, it, expect, vi } from 'vitest';
 import { Command } from 'commander';
 
-vi.mock('@sittir/tools', () => ({ dumpAstMismatches: vi.fn().mockResolvedValue(0) }));
+vi.mock('@semmetree/tools', () => ({ dumpAstMismatches: vi.fn().mockResolvedValue(0) }));
 import { dumpAstMismatches as dumpAstMismatchesCmd } from '../../../src/commands/tool/dump-ast-mismatches.ts';
-import { dumpAstMismatches as runDumpAstMismatches } from '@sittir/tools';
+import { dumpAstMismatches as runDumpAstMismatches } from '@semmetree/tools';
 
 describe('tool dump-ast-mismatches command', () => {
 	it('registers with expected options', () => {

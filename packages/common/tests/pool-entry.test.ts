@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 import { routeReadOf } from '../src/record-view.ts';
 import rust from '../../rust/src/index.ts';
 

@@ -1,7 +1,7 @@
-import type { GrammarName } from '@sittir/model/grammars';
+import type { GrammarName } from '@semmetree/model/grammars';
 import { roundtripPhases, type RoundtripProfile } from '../validate/roundtrip-profile.ts';
 import type { corpusFingerprint } from './storage-common.ts';
-import type { NodeStorage } from '@sittir/types';
+import type { NodeStorage } from '@semmetree/types';
 
 export const validationBuckets = ['read-render-parse', 'factory-render-parse', 'ir-render-parse'] as const;
 export const validationPhases = ['validator', ...roundtripPhases] as const;

@@ -8,7 +8,7 @@ export const pairedReference: CommandModule = {
 			.option('--commit <sha>', 'The commit to build it at (origin/master, fetched, unless named)')
 			.option('--profile <profile>', 'The cargo profile its addons are built under', 'release')
 			.action(async (opts: { commit?: string; profile: string }) => {
-				const { pairedReference: run } = await import('@sittir/tools');
+				const { pairedReference: run } = await import('@semmetree/tools');
 				process.exitCode = await run({ commit: opts.commit, profile: opts.profile as NonNullable<Parameters<typeof run>[0]>['profile'] });
 			});
 	}

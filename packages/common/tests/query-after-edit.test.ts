@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import python from '@sittir/python';
-import { sharedEngine } from '@sittir/common/testing';
+import python from '@semmetree/python';
+import { sharedEngine } from '@semmetree/common/testing';
 import { createEngine } from '../src/create-engine.ts';
 import { EXPIRED_VIEW } from '../src/handle.ts';
 

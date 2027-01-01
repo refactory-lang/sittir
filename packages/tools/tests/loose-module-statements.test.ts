@@ -2,9 +2,9 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { transform } from 'esbuild';
 import { describe, expect, it } from 'vitest';
-import { allGrammars, grammarPackageDir } from '@sittir/codegen/grammars';
+import { allGrammars, grammarPackageDir } from '@semmetree/codegen/grammars';
 
-const IMPORTED = ['./raw.js', './comments.js', '../kinds.js', '../refused-words.js', '@sittir/common/utils'];
+const IMPORTED = ['./raw.js', './comments.js', '../kinds.js', '../refused-words.js', '@semmetree/common/utils'];
 const PATTERN = /^const _(?:pattern|spelling)_\w+ = \/.+\/[a-z]*;$/;
 
 describe('the loose builders read no table', () => {

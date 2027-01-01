@@ -1,6 +1,6 @@
 
 import type { LeadEffect } from '../../dsl/verbs/effects.ts';
-import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
+import type { GrammarDiagnostic } from '@semmetree/model/diagnostics';
 import type { NodeMap } from '../types.ts';
 import { storageNodeOf, AbstractAssembledCompound, AssembledList, isMultiple, isPatternValue, isTerminalValue, valueParseKindsOf, type AssembledNonterminal } from './node-map.ts';
 import { isTextEnum, resolveFieldStorageInfo } from './field-storage.ts';

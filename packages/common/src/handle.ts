@@ -1,4 +1,4 @@
-import type { NodeCoordinate } from '@sittir/types';
+import type { NodeCoordinate } from '@semmetree/types';
 import type { BuiltText } from './built-arena.ts';
 import type { EngineHandle } from './engine-scope.ts';
 import type { LeafLiteral } from './leaf-literal.ts';
@@ -10,7 +10,7 @@ export interface RouteStep {
 	readonly item: number;
 }
 
-export const LINK: unique symbol = Symbol('sittir.link');
+export const LINK: unique symbol = Symbol('semmetree.link');
 
 export const BUILT_OWNER = 'a built owner';
 
@@ -264,7 +264,7 @@ export interface LeafHandle {
 	[RELEASE_COUNT]: number;
 }
 
-export const RELEASE_COUNT: unique symbol = Symbol('sittir.releaseCount');
+export const RELEASE_COUNT: unique symbol = Symbol('semmetree.releaseCount');
 
 export type LeafMaker = (tree: TreeHandle, textRef: BuiltText, site: LeafSite | undefined, allocation: number | undefined, releaseCount: number, link: Link | null) => object;
 
@@ -285,7 +285,7 @@ export function calledOn<T extends object>(node: T | undefined, member: string):
 }
 
 export const HANDLE: unique symbol = Symbol('handle');
-export const SELF: unique symbol = Symbol('sittir.self');
+export const SELF: unique symbol = Symbol('semmetree.self');
 export const INPUT: unique symbol = Symbol('input');
 
 export interface Held extends LinkedObject {
@@ -346,7 +346,7 @@ export function isLeafHandle(value: unknown): value is LeafHandle {
 	return typeof value === 'object' && value !== null && (value as { readonly $textRef?: unknown }).$textRef !== undefined && (value as { readonly $tree?: unknown }).$tree !== undefined;
 }
 
-export const LEAF_TEXT: unique symbol = Symbol('sittir.leafText');
+export const LEAF_TEXT: unique symbol = Symbol('semmetree.leafText');
 
 export function isLeafLiteral(value: unknown): value is LeafLiteral {
 	return typeof value === 'object' && value !== null && LEAF_TEXT in value;

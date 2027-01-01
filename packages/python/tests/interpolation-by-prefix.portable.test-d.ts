@@ -3,7 +3,7 @@
  * `literal.string.interpolated` paths hold them, and every other `literal.string` path holds text only. An escape reads its
  * `content` and a concatenation its `strings`, so neither reads `elements`.
  *
- * Compile-time only: `pnpm --filter @sittir/python type-check`.
+ * Compile-time only: `pnpm --filter @semmetree/python type-check`.
  */
 
 import type * as V from '../../types/src/vocabulary/index.ts';

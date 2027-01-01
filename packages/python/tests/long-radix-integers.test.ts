@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
-import { portableOn, sharedEngine } from '@sittir/common/testing';
+import { createEngine } from '@semmetree/common';
+import { portableOn, sharedEngine } from '@semmetree/common/testing';
 import python from '../src/index.ts';
 
 type Read = { readonly $path: string; readonly [slot: string]: unknown };
@@ -14,7 +14,7 @@ const roundTrip = (source: string): string => String(runtime.engine.render(runti
 
 describe('long and plain hex, octal and binary integers', () => {
 	it('are kinds the parser has, one token each, under the radix kind', () => {
-		const grammar = JSON.parse(readFileSync(new URL('../.sittir/src/grammar.json', import.meta.url), 'utf8')) as {
+		const grammar = JSON.parse(readFileSync(new URL('../.smtree/src/grammar.json', import.meta.url), 'utf8')) as {
 			readonly rules: Record<string, { readonly type: string; readonly members?: readonly { readonly name?: string }[] }>;
 		};
 		for (const radix of ['hex', 'octal', 'binary']) {

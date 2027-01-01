@@ -2,7 +2,7 @@
 //
 // A placed claim is one the bindings reader marks `toplevel: false`: its node is not its pattern's
 // top, so an ancestor decides it. Each pattern is read on its own through the codegen reader
-// (`@sittir/codegen/bindings`, the pinned reader in its child process), so each claim keeps its
+// (`@semmetree/codegen/bindings`, the pinned reader in its child process), so each claim keeps its
 // pattern's line and source. The last line per grammar counts its claims and placed claims.
 import { readFileSync } from 'node:fs';
 

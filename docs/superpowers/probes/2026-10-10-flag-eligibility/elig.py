@@ -4,7 +4,7 @@ For each pair, compares what each kind admits (its fields and children, by type,
 expanded) and which (parent, field) slots admit it, from the bound grammar's node-types.json."""
 import json, sys
 g = sys.argv[1]
-nt = json.load(open(f'packages/{g}/.sittir/src/node-types.json'))
+nt = json.load(open(f'packages/{g}/.smtree/src/node-types.json'))
 sub = {n['type']: [s['type'] for s in n.get('subtypes', [])] for n in nt if n.get('subtypes')}
 def expand(t, seen=None):
     seen = seen or set()

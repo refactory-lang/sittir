@@ -3,8 +3,8 @@
 import { describe, expect, it } from 'vitest';
 import { dogfoodContract } from '../../../examples/helpers.ts';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import python from '@sittir/python';
-import { createEngine } from '@sittir/common';
+import python from '@semmetree/python';
+import { createEngine } from '@semmetree/common';
 
 const py = await createEngine(python);
 
@@ -19,7 +19,7 @@ const generatedRebuild = (file: string, exportName: string) => async (): Promise
 const rebuildPython4spaceGenerated = generatedRebuild('19-dogfood-python.generated.ts', 'rebuildPython4spaceGenerated');
 const rebuildPython4spaceLoose = generatedRebuild('19-dogfood-python-loose.generated.ts', 'rebuildPython4spaceLoose');
 
-// The generated rebuild: `sittir tool emit-factory-source` over the 4-space
+// The generated rebuild: `semmetree tool emit-factory-source` over the 4-space
 // fixture (probe-sweep.py is not a target: the override parser rejects its
 // `name=True` keyword defaults, see "Where the examples stand").
 describe('examples/19 generated rebuild (python-4space.py)', () => {

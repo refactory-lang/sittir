@@ -3,5 +3,5 @@ import { sourceAliases } from '../codegen/src/grammars.ts';
 import { sharedTest } from '../../vitest.base.config.ts';
 export default defineConfig({
 	resolve: { alias: sourceAliases() },
-	test: { ...sharedTest, include: ['tests/**/*.test.ts'], env: { SITTIR_BACKEND: 'native' } }
+	test: { ...sharedTest, include: ['tests/**/*.test.ts'], env: { SMTREE_BACKEND: 'native' } }
 });

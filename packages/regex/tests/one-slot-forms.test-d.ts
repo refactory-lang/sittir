@@ -2,11 +2,11 @@
  * Type-level pins: a form named after a token takes the value of the one slot it leaves, or the arguments of the
  * builder of the one kind that slot holds. The loose surface takes the config beside them.
  *
- * Compile-time only: `pnpm --filter @sittir/regex type-check`.
+ * Compile-time only: `pnpm --filter @semmetree/regex type-check`.
  */
 
 import regex from '../src/index.ts';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 
 const loose = await createEngine(regex);
 const strict = await createEngine(regex, { api: 'strict' });

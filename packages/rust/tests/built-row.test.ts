@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { Delimiter } from '@sittir/common/utils';
+import { Delimiter } from '@semmetree/common/utils';
 import { constructions } from './constructions.mts';
 
 type UseBounds = { readonly $with: { items(...items: unknown[]): unknown } };

@@ -3,7 +3,7 @@
 // line break after the comment: wherever the comment is written, its line ends
 // with the render's line ending, and the code after it stays code.
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 import typescript from '../src/index.ts';
 
 const NEWLINES = ['\n', '\r\n'] as const;

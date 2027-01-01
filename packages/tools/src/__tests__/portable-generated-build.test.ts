@@ -1,13 +1,13 @@
 import { isDeepStrictEqual } from 'node:util';
-import { createEngine } from '@sittir/common';
-import { portableOn } from '@sittir/common/testing';
-import { scopeBuilders } from '@sittir/common/engine';
-import { recordOf } from '@sittir/common/utils';
-import type { Engine, LanguageAPI } from '@sittir/types';
+import { createEngine } from '@semmetree/common';
+import { portableOn } from '@semmetree/common/testing';
+import { scopeBuilders } from '@semmetree/common/engine';
+import { recordOf } from '@semmetree/common/utils';
+import type { Engine, LanguageAPI } from '@semmetree/types';
 import { describe, expect, it } from 'vitest';
 import { languageByName } from '../languages.ts';
 import { loadCorpusEntries } from '../validate/common.ts';
-import { readPortableTable } from '@sittir/codegen/grammars';
+import { readPortableTable } from '@semmetree/codegen/grammars';
 
 const GRAMMARS = ['python', 'rust', 'typescript'] as const;
 

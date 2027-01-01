@@ -64,7 +64,7 @@ function renderedNodes(result: unknown, seen = new Set<object>()): unknown[] {
 }
 
 describe('the compile-checked examples run', () => {
-	const scratch = mkdtempSync(join(tmpdir(), 'sittir-examples-'));
+	const scratch = mkdtempSync(join(tmpdir(), 'semmetree-examples-'));
 
 	for (const name of compileCheckedModules()) {
 		it(`${name}: every exported function runs, and every node it returns renders`, async () => {
@@ -108,8 +108,8 @@ describe('the compile-checked examples run', () => {
 		expect(example.parameterTexts(PYTHON_SOURCE, 'load')).toEqual(['path', '*', 'strict=False']);
 		const renamed = example.renameFunction(PYTHON_SOURCE, '_parse', '_read')?.$render();
 		expect(renamed).toBe('def _read(text):\n    return text');
-		const { createEngine } = await import('@sittir/common');
-		const python = await createEngine((await import('@sittir/python')).default);
+		const { createEngine } = await import('@semmetree/common');
+		const python = await createEngine((await import('@semmetree/python')).default);
 		expect(python.parse(renamed ?? '').$errors).toEqual([]);
 		expect(example.renameInFile(PYTHON_SOURCE, 'load', 'read_file').$render()).toBe(
 			PYTHON_SOURCE.replace('def load(', 'def read_file(')

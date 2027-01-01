@@ -93,7 +93,7 @@ export { run as triviaTiming, measureTriviaTiming, type TriviaTimingOptions, typ
 export { run as exercise, type ExerciseOptions } from './exercise/roundtrip.ts';
 export { emitParityFixtures, runRoundtripProbes } from './post-generate.ts';
 
-// --- Canonical validation facade (absorbed from the former @sittir/validator) ---
+// --- Canonical validation facade (absorbed from the former @semmetree/validator) ---
 // Validation is a tool: it inspects the codegen product, so it lives here next to
 // the probes/baseline/diff diagnostics it shares infrastructure with.
 export {

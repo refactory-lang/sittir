@@ -8,7 +8,7 @@ export const probeParity: CommandModule = {
 		withGrammar(defineCommand(program, probeParity))
 			.option('-t, --target <kind>', 'Target kind to check coverage for', 'visibility_modifier')
 			.action(async (opts: { grammar?: string; target?: string }) => {
-				const { probeParity: runProbeParity } = await import('@sittir/tools');
+				const { probeParity: runProbeParity } = await import('@semmetree/tools');
 				const code = await runProbeParity({
 					grammar: opts.grammar ?? 'rust',
 					target: opts.target ?? 'visibility_modifier'

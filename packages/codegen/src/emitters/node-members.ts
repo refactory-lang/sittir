@@ -1,5 +1,5 @@
 import { asciiJson } from '../util/generated-source.ts';
-import { LIST_VIEW_MEMBERS } from '@sittir/common/utils';
+import { LIST_VIEW_MEMBERS } from '@semmetree/common/utils';
 import { configTupleKindAt } from '../compiler/model/sub-factories.ts';
 import { emptyForms, type InnerSideCtx } from '../compiler/model/trivia.ts';
 import type { NodeMap } from '../compiler/types.ts';

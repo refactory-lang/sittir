@@ -4,11 +4,11 @@
  * nested arms are reachable under each mount path, and a supertype arm that
  * already existed is reachable as a sub-factory arm.
  *
- * Compile-time only: `pnpm --filter @sittir/rust type-check`.
+ * Compile-time only: `pnpm --filter @semmetree/rust type-check`.
  */
 
-import rust from '@sittir/rust';
-import { createEngine } from '@sittir/common';
+import rust from '@semmetree/rust';
+import { createEngine } from '@semmetree/common';
 
 const rs = await createEngine(rust);
 

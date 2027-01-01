@@ -1,10 +1,10 @@
 // A parsed node read shallow holds each unread child as a coordinate; from()
 // takes that coordinate as a node of its kind and stores it as it is.
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
-import { dataOf, isCoordinate } from '@sittir/common/utils';
+import { createEngine } from '@semmetree/common';
+import { dataOf, isCoordinate } from '@semmetree/common/utils';
 import scm from '../src/index.ts';
-import { sharedEngine } from '@sittir/common/testing';
+import { sharedEngine } from '@semmetree/common/testing';
 
 const query = await sharedEngine(() => createEngine(scm, { nodeStorage: 'object' }));
 

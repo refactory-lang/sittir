@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { allGrammars } from '@sittir/codegen/grammars';
+import { allGrammars } from '@semmetree/codegen/grammars';
 import { treeParser } from '../validate/common.ts';
 import { ATOM, FRAMES, NAMES, operatorsOf, overriddenPrecedences, predict, rulesOf, sampleOf, touch, type Operator, type Operators } from './operator-grouping.ts';
 import { namedNodes, namedSpans, ourLanguageOf } from './upstream-parse.ts';

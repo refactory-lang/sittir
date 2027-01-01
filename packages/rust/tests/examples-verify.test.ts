@@ -29,8 +29,8 @@ const rebuildSpliceLoose = generatedRebuild('17-dogfood-rust-loose.generated.ts'
 import { writeFileSync, mkdtempSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
-import rust from '@sittir/rust';
-import { createEngine } from '@sittir/common';
+import rust from '@semmetree/rust';
+import { createEngine } from '@semmetree/common';
 
 const rs = await createEngine(rust);
 const rsStrict = await createEngine(rust, { api: 'strict' });
@@ -120,7 +120,7 @@ describe('examples/09 type guards', () => {
 
 describe('dogfoodContract helper', () => {
 	it('reports equality for a node that reproduces its own file', () => {
-		const dir = mkdtempSync(join(tmpdir(), 'sittir-dogfood-'));
+		const dir = mkdtempSync(join(tmpdir(), 'semmetree-dogfood-'));
 		const target = join(dir, 'main.rs');
 		writeFileSync(target, 'pub fn main() { }\n');
 		const rebuilt = rs.build.sourceFile({
@@ -139,7 +139,7 @@ describe('dogfoodContract helper', () => {
 		expect(result.firstDifference).toBeUndefined();
 	});
 	it('names the first token that differs', () => {
-		const dir = mkdtempSync(join(tmpdir(), 'sittir-dogfood-'));
+		const dir = mkdtempSync(join(tmpdir(), 'semmetree-dogfood-'));
 		const target = join(dir, 'main.rs');
 		writeFileSync(target, 'pub fn other() { }\n');
 		const rebuilt = rs.build.functionItem({
@@ -197,7 +197,7 @@ describe('namespaced constructors reach the arm kinds', () => {
 	});
 });
 
-// The generated rebuild: `sittir tool emit-factory-source` over the dogfood-rust.rs fixture. It
+// The generated rebuild: `semmetree tool emit-factory-source` over the dogfood-rust.rs fixture. It
 // is checked in so the strict surface's gaps are a diff, not a description;
 // its type errors are counted under examples/generated-typecheck-ceiling.json.
 describe('examples/17 generated rebuild (splice.rs)', () => {

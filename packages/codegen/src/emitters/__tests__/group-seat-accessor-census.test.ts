@@ -1,6 +1,6 @@
 import type { KindEnumEntry } from '../../compiler/model/kind-discriminant.ts';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
+import { FULL_PIPELINE_TIMEOUT } from '@semmetree/model/timeouts';
 import { readFileSync } from 'node:fs';
 import { emitReadyModel } from '../../__tests__/helpers/emit-ready-model.ts';
 import { constructorHolderOf } from '../../compiler/model/factories.ts';

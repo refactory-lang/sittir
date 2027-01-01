@@ -1,7 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import { generatedRootsFor } from './generated-manifest.ts';
 import { REPO_ROOT } from '../grammars.ts';
-import type { GrammarName } from '@sittir/model/grammars';
+import type { GrammarName } from '@semmetree/model/grammars';
 import { compareOrdinal } from '../util/ordinal.ts';
 
 const EMITTER_ORDER = [
@@ -37,7 +37,7 @@ function emitterFor(rel: string): Emitter {
 		return 'native';
 	}
 	if (rel.includes('/templates/')) return 'templates';
-	if (rel.includes('/.sittir/')) return 'metadata';
+	if (rel.includes('/.smtree/')) return 'metadata';
 	switch (base) {
 		case 'factories.ts':
 			return 'factory';

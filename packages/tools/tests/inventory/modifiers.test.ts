@@ -2,7 +2,7 @@ import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { readVocabulary } from '@sittir/codegen/bindings';
+import { readVocabulary } from '@semmetree/codegen/bindings';
 
 function vocabularyIn(dir: string): void {
 	writeFileSync(

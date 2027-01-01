@@ -11,7 +11,7 @@ function compileOnBun(entry: string, opts: CompileCliOptions): void {
 	const child = spawnSync('bun', args, { stdio: 'inherit' });
 	if (child.error)
 		throw new Error(
-			`sittir compile builds the executable with Bun, which did not start (${child.error.message}). Start the command with it instead: bun ${args.join(' ')}`,
+			`semmetree compile builds the executable with Bun, which did not start (${child.error.message}). Start the command with it instead: bun ${args.join(' ')}`,
 			{
 				cause: child.error
 			}
@@ -33,7 +33,7 @@ export const compile: CommandModule = {
 					compileOnBun(entry, opts);
 					return;
 				}
-				const { compile: compileEntry } = await import('@sittir/tools');
+				const { compile: compileEntry } = await import('@semmetree/tools');
 				const { path, warnings } = await compileEntry({ entry, outfile: opts.outfile, aot: opts.aot });
 				for (const warning of warnings) process.stderr.write(`warning: ${warning}\n`);
 				process.stdout.write(`${path}\n`);

@@ -18,7 +18,7 @@ Each folder's README lists its tools, the commands that reproduce its numbers, a
 ## Running
 
 - Run a script from the root of a checkout at the commit it was measured at, with that checkout's
-  natives built. A script measures the checkout in `SITTIR_ROOT`, or else the current directory.
+  natives built. A script measures the checkout in `SMTREE_ROOT`, or else the current directory.
 - The Cargo crates (`2026-10-01/arena-proto/`, `transport/proto/`) build on their own with
   `CARGO_TARGET_DIR=$PWD/target`. Copy the checkout's `Cargo.lock` into `transport/proto/` to build
   offline. `transport/proto/time-synthetic.sh` writes `transport/proto/synthetic/src/kinds.rs` for each

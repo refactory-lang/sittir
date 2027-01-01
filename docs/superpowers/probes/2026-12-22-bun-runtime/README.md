@@ -1,12 +1,12 @@
-# Sittir on Bun
+# Semmetree on Bun
 
-**Compile short-lived codemods with `sittir compile`, which writes a stable Bun executable with bytecode. Use `--aot` only when a launch must be faster still or the file smaller: Bun marks that compiler as experimental.** One edit of a small Rust file, from launch to exit, took 53 ms with bytecode, 24 ms with AOT and 198 ms on Node. The stable executable already gives most of that gain, and the remaining 29 ms matters only to a tool that is launched many times.
+**Compile short-lived codemods with `semmetree compile`, which writes a stable Bun executable with bytecode. Use `--aot` only when a launch must be faster still or the file smaller: Bun marks that compiler as experimental.** One edit of a small Rust file, from launch to exit, took 53 ms with bytecode, 24 ms with AOT and 198 ms on Node. The stable executable already gives most of that gain, and the remaining 29 ms matters only to a tool that is launched many times.
 
-The napi-rs interface and the native libraries are the same on every host. Sittir's command line, generator, validators and tests also run on Bun. Node stays the default, and pnpm stays the package manager.
+The napi-rs interface and the native libraries are the same on every host. Semmetree's command line, generator, validators and tests also run on Bun. Node stays the default, and pnpm stays the package manager.
 
 ## Try the codemod
 
-Use Linux x64 glibc with Node 24 and Bun 1.5.0. Start at the root of a built Sittir checkout. See [Development](../../../../DEVELOPMENT.md) for `pnpm run setup` and `pnpm build`. To reproduce the exact build, use a clean checkout of the [tested revision](https://github.com/refactory-lang/sittir/commit/b7db4fcaae5f3ab2ffbaa78918641722a3712280) with both CI archives below extracted at its root. Pass that checkout to `prepare.mjs` and `run.sh` in place of `"$PWD"`. The probe and the `sittir` command come from the current checkout.
+Use Linux x64 glibc with Node 24 and Bun 1.5.0. Start at the root of a built Semmetree checkout. See [Development](../../../../DEVELOPMENT.md) for `pnpm run setup` and `pnpm build`. To reproduce the exact build, use a clean checkout of the [tested revision](https://github.com/refactory-lang/sittir/commit/b7db4fcaae5f3ab2ffbaa78918641722a3712280) with both CI archives below extracted at its root. Pass that checkout to `prepare.mjs` and `run.sh` in place of `"$PWD"`. The probe and the `semmetree` command come from the current checkout.
 
 ```bash
 probe=docs/superpowers/probes/2026-12-22-bun-runtime
@@ -31,7 +31,7 @@ bash "$probe/run.sh" "$PWD" "$out/run"
 cat "$out/run/results.json"
 ```
 
-The runner stages copies of the distributions, native libraries, loaders and manifests. It applies each package's publish export map to the staged copy so workspace TypeScript is never loaded. The comparison uses local builds from the staged packages. `sittir compile` prints the compiler's warnings about the codemod itself and leaves out those about Sittir's own packages. Every program runs in the same new temporary directory, which is also its home, with no Node or Bun on PATH. Bun keeps its default transpiler cache there, so its startup is measured with the cache filled.
+The runner stages copies of the distributions, native libraries, loaders and manifests. It applies each package's publish export map to the staged copy so workspace TypeScript is never loaded. The comparison uses local builds from the staged packages. `semmetree compile` prints the compiler's warnings about the codemod itself and leaves out those about Semmetree's own packages. Every program runs in the same new temporary directory, which is also its home, with no Node or Bun on PATH. Bun keeps its default transpiler cache there, so its startup is measured with the cache filled.
 
 - [Compatibility](compat.mjs) compares ordered descendants and exact round trips for one Rust, TypeScript, Python, regex and SCM fixture per storage mode. Rust adds a query predicate, building, renaming, reparsing, malformed input, scope invalidation and two worker lifecycles. All four hosts passed, including the five-grammar executables.
 - [CLI checks](compare.mjs) verify stdout, stderr and exit status for ten inputs in each storage mode on Node, Bun and both executables. All 80 cases passed.
@@ -39,7 +39,7 @@ The runner stages copies of the distributions, native libraries, loaders and man
 
 ## Packaging and measurements
 
-`sittir compile` writes both executables. It embeds each grammar's addon with the engine and Rust standard library that the addon links. The first run writes them side by side to one directory per grammar and build under the temporary directory, and later runs reuse them. Bun alone is not enough: a stable executable unpacks an embedded `.node` file without the libraries beside it. The executable needs writable temporary storage that permits loading native code.
+`semmetree compile` writes both executables. It embeds each grammar's addon with the engine and Rust standard library that the addon links. The first run writes them side by side to one directory per grammar and build under the temporary directory, and later runs reuse them. Bun alone is not enough: a stable executable unpacks an embedded `.node` file without the libraries beside it. The executable needs writable temporary storage that permits loading native code.
 
 Bytecode is part of Bun's stable `bun build --compile`. AOT is a separate compiler that [Bun marks as experimental](https://bun.com/docs/compiler/compatibility).
 
@@ -75,7 +75,7 @@ These are local measurements on one Linux x64 machine with four Xeon cores at 2.
 
 The tested build uses napi-rs (`napi` 3.16.1, Node-API 10). Bun supplies its own [Node-API implementation](https://bun.com/docs/runtime/node-api). We used the same prebuilt grammar addons on every host. The observations below distinguish the installed binding from a separate Node-API diagnostic.
 
-**Actual Sittir arena.** The root and its function returned the same 1,024-word `Uint32Array` over an ordinary `ArrayBuffer`. A retained four-byte sibling remained attached immediately after scope close. In one trial we then disposed the engine and the sibling detached. In another, attempting to render the released root threw and the sibling was already detached when checked again. The saved name, built function and edited function also rejected access. A standalone built identifier still rendered. These observations matched on Node, Bun and both executables. Detached views alone tell us nothing about when the backing bytes were freed.
+**Actual Semmetree arena.** The root and its function returned the same 1,024-word `Uint32Array` over an ordinary `ArrayBuffer`. A retained four-byte sibling remained attached immediately after scope close. In one trial we then disposed the engine and the sibling detached. In another, attempting to render the released root threw and the sibling was already detached when checked again. The saved name, built function and edited function also rejected access. A standalone built identifier still rendered. These observations matched on Node, Bun and both executables. Detached views alone tell us nothing about when the backing bytes were freed.
 
 **Isolated Node-API diagnostic.** [The C++ addon](native/lifetime.cc) exports a 4 KiB native allocation as an external `ArrayBuffer`, keeps a strong reference, and verifies that native code can observe a typed-array write after collection. It detaches with two live views, checks that both become empty and rejects a stale borrow. Each scenario runs in its own process. Worker shutdown loads the addon in its own environment. No arena is shared between workers.
 

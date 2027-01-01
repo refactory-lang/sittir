@@ -1,7 +1,7 @@
 import { join } from 'node:path';
 import { build } from 'esbuild';
 import { describe, expect, it } from 'vitest';
-import { REPO_ROOT } from '@sittir/codegen/grammars';
+import { REPO_ROOT } from '@semmetree/codegen/grammars';
 
 const BUILDERS = {
 	csharp: 'buildAwaitExpression',
@@ -72,7 +72,7 @@ describe('a bundle of one loose builder', () => {
 async function engineFiles(grammar: string): Promise<{ readonly all: readonly string[]; readonly atStart: readonly string[] }> {
 	const source = join(REPO_ROOT, 'packages', grammar, 'src/index.ts');
 	const { metafile } = await build({
-		stdin: { contents: `import { createEngine } from '@sittir/common';\nimport language from ${JSON.stringify(source)};\nexport const engine = createEngine(language);`, resolveDir: join(REPO_ROOT, 'packages', grammar), loader: 'ts' },
+		stdin: { contents: `import { createEngine } from '@semmetree/common';\nimport language from ${JSON.stringify(source)};\nexport const engine = createEngine(language);`, resolveDir: join(REPO_ROOT, 'packages', grammar), loader: 'ts' },
 		bundle: true,
 		splitting: true,
 		write: false,

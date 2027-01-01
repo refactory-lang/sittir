@@ -1,7 +1,7 @@
 // Puts a comment on sampled nodes of real files and writes each changed file, with rows.json for the checks.
 // A line comment above a node that starts a line; a block comment before any other. A language without block
 // comments gets the line comment above the nearest node around it that starts a line.
-// node place.mjs <language> <folder> <extension> <built package> <built @sittir/common> <output folder> [nodes per file]
+// node place.mjs <language> <folder> <extension> <built package> <built @semmetree/common> <output folder> [nodes per file]
 import { readFileSync, readdirSync, writeFileSync, statSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 

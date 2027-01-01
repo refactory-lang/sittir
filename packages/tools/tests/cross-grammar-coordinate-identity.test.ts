@@ -5,14 +5,14 @@
 // grammar's engine is refused by another grammar's, naming both languages,
 // whether it is rendered or handed to a builder.
 import { afterAll, describe, expect, it, vi } from 'vitest';
-import type { AnyUntypedNode, TriviaEntry } from '@sittir/types';
-import { createEngine } from '@sittir/common';
+import type { AnyUntypedNode, TriviaEntry } from '@semmetree/types';
+import { createEngine } from '@semmetree/common';
 import { writeTrivia } from '../../common/src/sides.ts';
 import { languageByName } from '../src/languages.ts';
 import { treeIdCounter } from '../src/tree-id-counter.ts';
 import { releaseTrackedEngines } from './helpers/track-engines.ts';
 
-vi.mock('@sittir/common', async (importOriginal) => (await import('./helpers/track-engines.ts')).trackingEngines(await importOriginal<typeof import('@sittir/common')>()));
+vi.mock('@semmetree/common', async (importOriginal) => (await import('./helpers/track-engines.ts')).trackingEngines(await importOriginal<typeof import('@semmetree/common')>()));
 afterAll(releaseTrackedEngines);
 
 describe('a coordinate names its tree across grammars', () => {

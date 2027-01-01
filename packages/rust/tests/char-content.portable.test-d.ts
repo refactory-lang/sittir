@@ -3,7 +3,7 @@
  * character literal is one token until a grammar refinement splits its escapes from its text, so its content is text.
  */
 
-import type * as V from '@sittir/types/vocabulary';
+import type * as V from '@semmetree/types/vocabulary';
 import type { RustMap } from '../src/portable/map.ts';
 
 type Holds<S, A> = [Extract<S, A>] extends [never] ? false : true;

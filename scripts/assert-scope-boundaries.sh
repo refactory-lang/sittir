@@ -4,14 +4,14 @@
 # Fails the build if any of the following slip into the MVP:
 #   (a) WASM artifacts in any package — `*.wasm` files leaked from
 #       a deferred US3 implementation.
-#   (b) `cargo publish` lurking in any workflow file — sittir-core is
+#   (b) `cargo publish` lurking in any workflow file — semmetree-core is
 #       not published to crates.io.
 #   (c) Non-source files inside grammar-owned render artifacts —
 #       generated render modules contain ONLY `*.rs` plus the
 #       parity-test data file `test-fixtures.json`.
 #   (d) Disallowed derive-macro / proc-macro crates in the Rust
 #       workspace dep graph (only `napi-derive`, `serde_derive`,
-#       `sittir-node-macros`, and tree-sitter internals are allowed).
+#       `semmetree-node-macros`, and tree-sitter internals are allowed).
 #
 # Run as a CI step under the `rust` job. Exits non-zero on the first
 # violation; the message names the offending file or crate so the
@@ -30,11 +30,11 @@ fail=0
 # fast and equally definitive: if any `.wasm` shows up under
 # `packages/*/`, the deferred US3 leaked into the MVP scope.
 echo "[scope] (a) checking for WASM artifacts in packages/…"
-wasm_files=$(find packages -name '*.wasm' -not -path '*/.sittir/*' -not -path '*/node_modules/*' 2>/dev/null || true)
+wasm_files=$(find packages -name '*.wasm' -not -path '*/.smtree/*' -not -path '*/node_modules/*' 2>/dev/null || true)
 if [ -n "${wasm_files}" ]; then
     echo "FAIL (a): WASM artifacts found in publishable packages:"
     echo "${wasm_files}" | sed 's/^/  /'
-    echo "         WASM is deferred to US3; remove these or move under .sittir/."
+    echo "         WASM is deferred to US3; remove these or move under .smtree/."
     fail=1
 fi
 
@@ -47,12 +47,12 @@ publish_hits=$(grep -RnE '^[^#]*cargo[[:space:]]+publish' .github/workflows/ 2>/
 if [ -n "${publish_hits}" ]; then
     echo "FAIL (b): cargo publish step found in a CI workflow:"
     echo "${publish_hits}" | sed 's/^/  /'
-    echo "         sittir-core MUST NOT be published to crates.io in the MVP (FR-018)."
+    echo "         semmetree-core MUST NOT be published to crates.io in the MVP (FR-018)."
     fail=1
 fi
 
 # ---- (c) only allowed file kinds inside grammar-owned render dirs -----------
-echo "[scope] (c) scanning rust/crates/sittir-*/ render artifacts for unexpected files…"
+echo "[scope] (c) scanning rust/crates/semmetree-*/ render artifacts for unexpected files…"
 disallowed=()
 while IFS= read -r f; do
     case "${f}" in
@@ -67,13 +67,13 @@ while IFS= read -r f; do
             ;;
     esac
 done < <(find \
-    rust/crates/sittir-rust/src/render rust/crates/sittir-rust/test-fixtures.json \
-    rust/crates/sittir-typescript/src/render rust/crates/sittir-typescript/test-fixtures.json \
-    rust/crates/sittir-python/src/render rust/crates/sittir-python/test-fixtures.json \
+    rust/crates/semmetree-rust/src/render rust/crates/semmetree-rust/test-fixtures.json \
+    rust/crates/semmetree-typescript/src/render rust/crates/semmetree-typescript/test-fixtures.json \
+    rust/crates/semmetree-python/src/render rust/crates/semmetree-python/test-fixtures.json \
     -type f 2>/dev/null)
 
 if [ ${#disallowed[@]} -gt 0 ]; then
-    echo "FAIL (c): disallowed files in rust/crates/sittir-* render artifacts (FR-019):"
+    echo "FAIL (c): disallowed files in rust/crates/semmetree-* render artifacts (FR-019):"
     printf '  %s\n' "${disallowed[@]}"
     echo "         Allowed: src/render/*.rs, test-fixtures.json."
     fail=1
@@ -95,7 +95,7 @@ allow=(
     # Spec-named: boundary + serde + tree-sitter
     "napi-derive"              # napi 3 — `#[napi(object)]` + `#[napi]`
     "serde_derive"             # serde 1 — `#[derive(Serialize/Deserialize)]`
-    "sittir-node-macros"  # the typed reader's `#[derive(Node)]`: expands codegen-stamped attributes into reads
+    "semmetree-node-macros"  # the typed reader's `#[derive(Node)]`: expands codegen-stamped attributes into reads
     # Tree-sitter internals (transitive — pulled in by tree-sitter and
     # the per-grammar tree-sitter-{lang} crates the napi bindings link).
     "thiserror-impl"           # tree-sitter error chain

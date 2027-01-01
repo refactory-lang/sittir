@@ -1,8 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
 import type { Options } from '../src/options.ts';
-import { Delimiter } from '@sittir/common/utils';
-import { createEngine } from '@sittir/common';
+import { Delimiter } from '@semmetree/common/utils';
+import { createEngine } from '@semmetree/common';
 import typescript from '../src/index.ts';
 
 const ts = await createEngine(typescript);

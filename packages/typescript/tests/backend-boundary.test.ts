@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { RENDER_MODULE_HASH } from '../src/hash.ts';
 import typescript from '../src/index.ts';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 
 const ts = await createEngine(typescript);
 
@@ -18,7 +18,7 @@ describe('engine render boundary', () => {
 		vi.doUnmock('node:module');
 		vi.restoreAllMocks();
 		vi.resetModules();
-		delete process.env.SITTIR_BACKEND;
+		delete process.env.SMTREE_BACKEND;
 	});
 
 	function mockNativeBackend(render: (node: Record<string, unknown>) => string, functions: object = {}): void {
@@ -45,7 +45,7 @@ describe('engine render boundary', () => {
 	}
 
 	async function mockedEngine() {
-		const { createEngine } = await import('@sittir/common');
+		const { createEngine } = await import('@semmetree/common');
 		const descriptor = (await import('../src/index.ts')).default;
 		return createEngine(descriptor, { nodeStorage: 'object' });
 	}

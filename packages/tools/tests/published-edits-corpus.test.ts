@@ -10,9 +10,9 @@
 // left unchanged moved onto its output at once or still waits to; and printing
 // again changes nothing, for a tree and for a copy of a part of one.
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
-import { allGrammars } from '@sittir/codegen/grammars';
-import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
+import { createEngine } from '@semmetree/common';
+import { allGrammars } from '@semmetree/codegen/grammars';
+import { FULL_PIPELINE_TIMEOUT } from '@semmetree/model/timeouts';
 import { publication } from '../../common/src/built-arena.ts';
 import { arenaRefOf } from '../../common/src/built-ref.ts';
 import { textEntriesOf } from '../../common/tests/text-entries.ts';

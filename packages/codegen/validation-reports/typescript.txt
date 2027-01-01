@@ -12,7 +12,7 @@ Generating typescript IR...
   'throw_statement': node-types=container, grammar=leaf
   'tuple_type': node-types=container, grammar=leaf
 
-@sittir/typescript: 145 kinds
+@semmetree/typescript: 145 kinds
   v 145/145 variable resolution
   v 145/145 field coverage
   v 46/46 override consistency (46 nodes with overrides)

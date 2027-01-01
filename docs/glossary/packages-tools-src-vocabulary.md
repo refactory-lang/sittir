@@ -1,6 +1,6 @@
 # `packages/tools/src/vocabulary` — Function Glossary
 
-The vocabulary feature tool, `sittir tool vocabulary-features`. The vocabulary under `packages/types/src/vocabulary/` has two authored parts:
+The vocabulary feature tool, `semmetree tool vocabulary-features`. The vocabulary under `packages/types/src/vocabulary/` has two authored parts:
 
 - **The base:** the namespace files.
 - **The feature folders:** `features/<name>/`, nested where one feature extends another. Each folder has a marker interface in its `index.ts` and stub files that mirror the base's namespace files.
@@ -182,7 +182,7 @@ The gate: the plan's issues, or the drift when there are none. Empty means the v
 
 ### `packages/tools/src/vocabulary/index.ts::run`
 
-`sittir tool vocabulary-features`. It prints:
+`semmetree tool vocabulary-features`. It prints:
 - the counts: features, the kinds they add, the members they own, kinds and levels, and the members kinds restate;
 - the notes;
 - the issues, exiting 1 if there are any.

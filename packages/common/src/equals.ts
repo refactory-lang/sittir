@@ -1,4 +1,4 @@
-import type { NodeCoordinate, NodeLayout } from '@sittir/types';
+import type { NodeCoordinate, NodeLayout } from '@semmetree/types';
 import { leafIsLive, sameLeafSite } from './built-ref.ts';
 import { dataOf, isExpired, isObjectNode, LINK, RECEIVER, resolveRoot, SELF, type LeafSite, type Link, type Received } from './handle.ts';
 import type { TreeHandle } from './read.ts';

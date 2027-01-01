@@ -9,7 +9,7 @@
 // with nothing in the API to say which.
 import { describe, expect, it } from 'vitest';
 import rust from '../src/index.ts';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 
 const rs = await createEngine(rust);
 const verifying = await createEngine(rust, { verifyStructure: 'runtime' });

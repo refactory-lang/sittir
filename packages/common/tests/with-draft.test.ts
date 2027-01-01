@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
-import type { Engine } from '@sittir/types';
+import type { Engine } from '@semmetree/types';
 import csharp, { type CsharpAPI } from '../../csharp/src/index.ts';
 import java, { type JavaAPI } from '../../java/src/index.ts';
 import python, { type PythonAPI } from '../../python/src/index.ts';

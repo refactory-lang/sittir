@@ -1,10 +1,10 @@
-import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
-import type { Rule } from '@sittir/model/rule';
-import type { RuntimeRule } from '@sittir/model/runtime-shapes';
+import type { GrammarDiagnostic } from '@semmetree/model/diagnostics';
+import type { Rule } from '@semmetree/model/rule';
+import type { RuntimeRule } from '@semmetree/model/runtime-shapes';
 import { undisplayedKindAddress } from '../arm-names.ts';
 import type { EnrichRuleOrigin } from '../enrich-ctx.ts';
 import { listEntryName, nodelessNamesOf, rulesEqual, supertypesOf } from '../rule-patterns.ts';
-import { isRecord, type GrammarRecord } from '@sittir/model/rule-patterns';
+import { isRecord, type GrammarRecord } from '@semmetree/model/rule-patterns';
 import type { CopyEffect, CopyOrigin, Effect, NarrowingOrigin } from './effects.ts';
 
 export type VerbRefusalCode = 'edit-site-missing' | 'edit-entry-invalid' | 'narrow-invalid' | 'rename-invalid' | 'merge-invalid' | 'edit-site-conflict' | 'rule-name-taken' | 'alias-target-invalid';

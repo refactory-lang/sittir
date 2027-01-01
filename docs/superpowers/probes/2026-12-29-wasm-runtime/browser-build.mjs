@@ -11,7 +11,7 @@ const loader = join(here, 'loader.mjs');
 const denied = names => 'export { ' + names.map(name => 'refuse as ' + name).join(', ') +
   ' } from ' + JSON.stringify(loader);
 const host = {
-  name: 'sittir-worker-host',
+  name: 'semmetree-worker-host',
   setup(b) {
     // This experiment substitutes only at bundle time. Keep generated sources untouched.
     b.onResolve({ filter: /\/backend\.(js|ts)$/ }, () => ({ path: loader }));

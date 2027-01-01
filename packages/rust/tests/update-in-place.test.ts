@@ -1,7 +1,7 @@
 import { afterAll, beforeAll, describe, expect, it, onTestFinished, vi } from 'vitest';
-import { createEngine } from '@sittir/common';
-import { cellFormatOf, wordOf } from '@sittir/common/engine';
-import { Delimiter } from '@sittir/common/utils';
+import { createEngine } from '@semmetree/common';
+import { cellFormatOf, wordOf } from '@semmetree/common/engine';
+import { Delimiter } from '@semmetree/common/utils';
 import { Arena, publication } from '../../common/src/built-arena.ts';
 import { arenaRefOf } from '../../common/src/built-ref.ts';
 import { decodeSideRows } from '../../common/src/record-cell.ts';

@@ -1,5 +1,5 @@
 // A corpus written by fetch-corpora.mts, read back with every file's sha256
-// checked, and the tools measured on it: a grammar's sittir engine and oxfmt,
+// checked, and the tools measured on it: a grammar's semmetree engine and oxfmt,
 // both loaded from the measured tree (oxfmt at the version its lockfile pins).
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
@@ -21,7 +21,7 @@ export function loadCorpus(manifestPath) {
 
 export const loadLanguage = async (tree, grammar) => (await import(pathToFileURL(path.join(tree, 'packages', grammar, 'dist/index.js')).href)).default;
 
-export const loadSittir = async (tree, grammar, nodeStorage) => (await loadLanguage(tree, grammar)).createEngine({ nodeStorage });
+export const loadSemmetree = async (tree, grammar, nodeStorage) => (await loadLanguage(tree, grammar)).createEngine({ nodeStorage });
 
 export const loadNative = (tree, grammar) => createRequire(path.join(tree, 'packages', grammar, 'package.json'))('./native/index.cjs');
 

@@ -1,6 +1,6 @@
 # C# Reads and Builds Through the Vocabulary
 
-**Status:** Built on `feat/csharp-bindings` (2026-12-28, sittir-design), checked on this machine, before CI. The user's answers are built (§ Rulings). Every name below is an API row the user sees with the pull request.
+**Status:** Built on `feat/csharp-bindings` (2026-12-28, smtree-design), checked on this machine, before CI. The user's answers are built (§ Rulings). Every name below is an API row the user sees with the pull request.
 
 **Goal:** `packages/csharp/bindings.scm`, so that C# has the portable API and its own builders take the vocabulary's slot names.
 

@@ -63,9 +63,9 @@ export function addonFileName(binaryName: string, suffix: string): string {
 }
 
 export function engineLibraryName(suffix: string): string {
-	if (suffix.startsWith('darwin-')) return 'libsittir_engine.dylib';
-	if (suffix.startsWith('win32-')) return 'sittir_engine.dll';
-	return 'libsittir_engine.so';
+	if (suffix.startsWith('darwin-')) return 'libsemmetree_engine.dylib';
+	if (suffix.startsWith('win32-')) return 'semmetree_engine.dll';
+	return 'libsemmetree_engine.so';
 }
 
 const STD_LIBRARY_NAME = String.raw`(?:lib)?std-[0-9a-f]+\.(?:dylib|so|dll)`;
@@ -91,9 +91,9 @@ function shippedSuffixes(spec: NativeBindingSpec): string[] {
 
 const LOADER_OVERRIDES = ['NAPI_RS_NATIVE_LIBRARY_PATH', 'NAPI_RS_FORCE_WASI'] as const;
 
-export const LOADED_ENGINE = Symbol.for('sittir.engine');
+export const LOADED_ENGINE = Symbol.for('semmetree.engine');
 
-export const ENGINE_REFUSAL = 'sittir: ';
+export const ENGINE_REFUSAL = 'semmetree: ';
 const LOADER_SYMBOL_FAILURE =
 	/Symbol not found|undefined symbol|Error relocating .*: symbol not found|The specified procedure could not be found/;
 
@@ -102,7 +102,7 @@ interface LoadedEngine {
 	readonly path?: string;
 }
 
-const STAMP_MARKER = Buffer.from('sittir-engine-stamp:');
+const STAMP_MARKER = Buffer.from('semmetree-engine-stamp:');
 const STAMP_SHAPE = /^[0-9A-Za-z.+-]+@[0-9A-Za-z._-]+$/;
 const STAMP_MAX_LENGTH = 256;
 
@@ -222,7 +222,7 @@ function messagesOf(error: unknown): string[] {
  * (`NAPI_RS_NATIVE_LIBRARY_PATH`, `NAPI_RS_FORCE_WASI`), the packaged binary
  * was never tried: the override and the loader's own error. Otherwise the
  * binary is looked for where the loader looks for it: `native/`, then the
- * installed per-platform package. When neither holds it: sittir's own message
+ * installed per-platform package. When neither holds it: semmetree's own message
  * when the loader threw one, as a compiled executable's does; else the file, the
  * package and the platforms `native/` holds. When the binary is there: the reason it
  * would not load — the engine's refusal when it was built against another

@@ -1,6 +1,6 @@
 import { emptyChoiceIdentity, emptyChoicesAt } from '../../dsl/annotations.ts';
 import { isEmptyChoice } from '../../dsl/rule-patterns.ts';
-import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
+import type { GrammarDiagnostic } from '@semmetree/model/diagnostics';
 import type { EmptyChoice, RawGrammar } from '../types.ts';
 import { isRuleNode, rulePositionsOf } from './rule-positions.ts';
 
@@ -21,7 +21,7 @@ export function emptyChoiceRecords(raw: Pick<RawGrammar, 'name' | 'emptyChoices'
 		severity: 'fail',
 		grammar: raw.name,
 		ownerKind,
-		message: `'${ownerKind}' holds an empty choice at ${path === '' ? 'its root' : `'${path}'`}: tree-sitter reads it as matching nothing, and sittir reads it as matching the empty string`,
+		message: `'${ownerKind}' holds an empty choice at ${path === '' ? 'its root' : `'${path}'`}: tree-sitter reads it as matching nothing, and semmetree reads it as matching the empty string`,
 		proposal: 'Write blank() for an alternative that matches the empty string, or remove the choice.',
 		canProceed: false,
 		details: { path }

@@ -1,1 +1,1 @@
-export { armsDiffer, armsRequireSlot } from '@sittir/model/arms';
+export { armsDiffer, armsRequireSlot } from '@semmetree/model/arms';

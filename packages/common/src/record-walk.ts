@@ -1,4 +1,4 @@
-import type { VisitPlaces } from '@sittir/types';
+import type { VisitPlaces } from '@semmetree/types';
 import { BLANK_KIND_ID } from './blank-arm.ts';
 import { recordWordsOf, type Arena } from './built-arena.ts';
 import { arenaRefOf } from './built-ref.ts';

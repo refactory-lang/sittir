@@ -17,7 +17,7 @@ export function emitConfig(builders: B, input: ConfigEmitInput, pin: string, kin
 				t.spreadElement(id('sharedTest')),
 				t.pair({ key: key('include'), value: t.array(str('tests/**/*.test.ts')) }),
 				...(input.stable ? [] : [t.pair({ key: key('passWithNoTests'), value: t.true })]),
-				t.pair({ key: key('env'), value: obj([['SITTIR_BACKEND', str('native')]]) })
+				t.pair({ key: key('env'), value: obj([['SMTREE_BACKEND', str('native')]]) })
 			)
 		]
 	]);
@@ -60,9 +60,9 @@ export function emitDescriptor(builders: B, input: DescriptorEmitInput, pin: str
 	const language = typeRef(portable === undefined ? 'Language' : 'PortableLanguage', api);
 	const hook = (name: string) => t.lookupType({ objectType: language, indexType: literal(name) });
 	const imports = [
-		typeImported('@sittir/types', specifier('ApiSurface'), specifier('BuilderMode'), specifier('CreateEngineOptions'), t.importSpecifier.as({ export: 'Engine', name: 'EngineOf' }), ...(portable === undefined ? ['Language'] : ['PortableSurface', 'PortableSurfaceOptions', 'PortableLanguage']).map(specifier)),
+		typeImported('@semmetree/types', specifier('ApiSurface'), specifier('BuilderMode'), specifier('CreateEngineOptions'), t.importSpecifier.as({ export: 'Engine', name: 'EngineOf' }), ...(portable === undefined ? ['Language'] : ['PortableSurface', 'PortableSurfaceOptions', 'PortableLanguage']).map(specifier)),
 		types('./api.js', api),
-		values('@sittir/common/language', 'languageGuards'),
+		values('@semmetree/common/language', 'languageGuards'),
 		t.importStatement.clauseFrom({ importClause: t.importClause(t.namespaceImport(id(self))), source: str('./descriptor.js') }),
 		values('./kinds.js', 'TSKindId'),
 		values('./is.js', 'guardsWith'),
@@ -98,7 +98,7 @@ export function emitDescriptor(builders: B, input: DescriptorEmitInput, pin: str
 	const promised = (type: TypeNode) => t.typeAnnotation(typeRef('Promise', type));
 	const throughCommon = (made: Expression, result?: TypeNode) =>
 		t.callExpressionCall({
-			callee: dot(call(t.import, str('@sittir/common')), 'then'),
+			callee: dot(call(t.import, str('@semmetree/common')), 'then'),
 			...(result === undefined ? {} : { typeArguments: t.typeArguments(result) }),
 			arguments: t.arguments(t.arrowFunction.parameter({ content: id('m'), body: made }))
 		});
@@ -154,7 +154,7 @@ export function emitDescriptor(builders: B, input: DescriptorEmitInput, pin: str
 			exportedTypes(['IsGuards'], './is.js'),
 			exportedTypes([api], './api.js'),
 			...(portable === undefined ? [] : [exportedTypes([portable.map.name], portable.map.module)]),
-			exportedTypes(['CSTNode'], '@sittir/types'),
+			exportedTypes(['CSTNode'], '@semmetree/types'),
 			exported(engineType),
 			constant('name', str(self)),
 			constant('fileTypes', freeze(t.array(...input.fileTypes.map(str))), t.readonlyType(t.arrayType(kinds.StringKeyword))),

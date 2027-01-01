@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { enrichWhitespace } from '../dsl/whitespace.ts';
 import type { RuleListEntry } from '../dsl/rule-patterns.ts';
-import type { Rule } from '@sittir/model/rule';
+import type { Rule } from '@semmetree/model/rule';
 import { evaluatePackage } from '../dsl/evaluate-package.ts';
 import { grammarPackage } from '../grammars.ts';
 
@@ -26,7 +26,7 @@ async function mintedExternals(grammar: string): Promise<readonly string[]> {
 }
 
 function parserSource(grammar: string): string {
-	return readFileSync(fileURLToPath(new URL(`../../../${grammar}/.sittir/src/parser.c`, import.meta.url)), 'utf8');
+	return readFileSync(fileURLToPath(new URL(`../../../${grammar}/.smtree/src/parser.c`, import.meta.url)), 'utf8');
 }
 
 function count(haystack: string, needle: string): number {

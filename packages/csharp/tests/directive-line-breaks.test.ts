@@ -5,7 +5,7 @@
 // break and not to the argument. A line continuation inside the argument is
 // the argument's, and keeps its spelling.
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 import language from '../src/index.ts';
 
 const NEWLINES = ['\n', '\r\n'] as const;

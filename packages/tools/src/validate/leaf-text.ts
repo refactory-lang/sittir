@@ -1,4 +1,4 @@
-import { nodeText } from '@sittir/common/utils';
+import { nodeText } from '@semmetree/common/utils';
 import { storedSlotValues, type SlotAccessorOf } from './common.ts';
 
 export type LeafTexts = ReadonlyMap<string, number>;

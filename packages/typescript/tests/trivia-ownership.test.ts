@@ -1,7 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 import typescript from '../src/index.ts';
 
 const ts = await createEngine(typescript);
@@ -156,7 +156,7 @@ describe("a snapshot of a rebuilt node names no tree, its units' sides included"
 		const out = execFileSync(process.execPath, ['--expose-gc', '--import', 'tsx', fixture], {
 			cwd: fileURLToPath(new URL('..', import.meta.url)),
 			encoding: 'utf8',
-			env: { ...process.env, SITTIR_BACKEND: 'native' }
+			env: { ...process.env, SMTREE_BACKEND: 'native' }
 		});
 		expect(JSON.parse(out.trim().split('\n').at(-1) ?? '')).toEqual({ coordinate: false, comment: true, same: true });
 	}, 60_000);

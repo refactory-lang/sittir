@@ -5,7 +5,7 @@
 // U+FFFD, as its UTF-8 holds it, and an arena leaf read after its tree is
 // released refuses.
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 
 interface Case {
 	readonly source: string;

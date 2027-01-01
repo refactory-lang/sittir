@@ -22,8 +22,8 @@ refuses together. Typescript has three such groups, and rust and python have non
 
 ## Setup
 
-- master at `7b79ffcff`, read from each bound grammar's `.sittir/src/node-types.json` and
-  `.sittir/src/grammar.json`. Run both tools from the repository root.
+- master at `7b79ffcff`, read from each bound grammar's `.smtree/src/node-types.json` and
+  `.smtree/src/grammar.json`. Run both tools from the repository root.
 - `elig.py <grammar> <plain> <flagged> [...]` compares each pair of grammar kinds on two things:
   what each admits (its fields and children, by kind, with supertypes expanded) and which
   `parent.field` slots admit it.

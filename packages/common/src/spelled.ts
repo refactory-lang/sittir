@@ -1,4 +1,4 @@
-import type { QuerySlotEntry } from '@sittir/types';
+import type { QuerySlotEntry } from '@semmetree/types';
 
 let stored = false;
 

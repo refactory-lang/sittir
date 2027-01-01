@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { ALIAS, CHOICE, PATTERN, REPEAT, SEQ, STRING, SYMBOL, TOKEN } from '@sittir/model/rule-types'; // @rule-type-consts
-import type { AnyRule } from '@sittir/model/rule';
+import { ALIAS, CHOICE, PATTERN, REPEAT, SEQ, STRING, SYMBOL, TOKEN } from '@semmetree/model/rule-types'; // @rule-type-consts
+import type { AnyRule } from '@semmetree/model/rule';
 import type { RuleListEntry } from '../../../dsl/rule-patterns.ts';
 import { admittedLineEndings, type LineGrammar } from '../line-endings.ts';
-import { CharSet } from '@sittir/model/pattern-automaton';
+import { CharSet } from '@semmetree/model/pattern-automaton';
 
 const layout = (...members: string[]): AnyRule =>
 	({

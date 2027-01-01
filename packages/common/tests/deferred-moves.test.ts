@@ -6,7 +6,7 @@ import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, afterEach, beforeAll, describe, expect, it, onTestFinished, vi } from 'vitest';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 import { getActiveBackend } from '../../rust/src/backend.ts';
 import rust from '../../rust/src/index.ts';
 import { Arena, publication } from '../src/built-arena.ts';
@@ -41,7 +41,7 @@ const printed = (engine: any): { readonly root: any; readonly source: number; re
 let directory: string;
 beforeAll(() => {
 	publication.on = true;
-	directory = mkdtempSync(join(tmpdir(), 'sittir-deferred-moves-'));
+	directory = mkdtempSync(join(tmpdir(), 'semmetree-deferred-moves-'));
 });
 afterAll(() => {
 	publication.on = false;

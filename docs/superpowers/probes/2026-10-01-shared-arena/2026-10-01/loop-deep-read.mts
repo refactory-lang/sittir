@@ -2,12 +2,12 @@
 import { createRequire } from 'node:module';
 import { readFileSync } from 'node:fs';
 
-const REPO = process.env.SITTIR_ROOT ?? process.cwd();
-const [grammar = 'rust', sourcePath = `${REPO}/rust/crates/sittir-core/src/engine.rs`, mode = 'deep-read', seconds = '12'] =
+const REPO = process.env.SMTREE_ROOT ?? process.cwd();
+const [grammar = 'rust', sourcePath = `${REPO}/rust/crates/semmetree-core/src/engine.rs`, mode = 'deep-read', seconds = '12'] =
 	process.argv.slice(2);
 const req = createRequire(import.meta.url);
-const native = req(`${REPO}/rust/crates/sittir-${grammar}/index.js`);
-const raw = new native.SittirEngine();
+const native = req(`${REPO}/rust/crates/semmetree-${grammar}/index.js`);
+const raw = new native.SemmetreeEngine();
 const source = readFileSync(sourcePath, 'utf8');
 const live = JSON.parse(raw.parseAndRead(source)).treeId as number;
 
@@ -19,7 +19,7 @@ if (mode === 'deep-read') {
 		n++;
 	}
 } else if (mode === 'render-fixtures') {
-	const fixtures = JSON.parse(readFileSync(`${REPO}/rust/crates/sittir-${grammar}/test-fixtures.json`, 'utf8')) as {
+	const fixtures = JSON.parse(readFileSync(`${REPO}/rust/crates/semmetree-${grammar}/test-fixtures.json`, 'utf8')) as {
 		kind: string;
 		input: unknown;
 	}[];

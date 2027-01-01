@@ -1,10 +1,10 @@
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { allGrammars, grammarPackageDir } from '@sittir/codegen/grammars';
-import { createEngine } from '@sittir/common';
-import { fillsSlot } from '@sittir/common/utils';
-import { armAdmits, armsAfter } from '@sittir/model/arms';
-import type { StructureTable } from '@sittir/types';
+import { allGrammars, grammarPackageDir } from '@semmetree/codegen/grammars';
+import { createEngine } from '@semmetree/common';
+import { fillsSlot } from '@semmetree/common/utils';
+import { armAdmits, armsAfter } from '@semmetree/model/arms';
+import type { StructureTable } from '@semmetree/types';
 import { languageByName } from '../src/languages.ts';
 import { loadCorpusEntries } from '../src/validate/common.ts';
 

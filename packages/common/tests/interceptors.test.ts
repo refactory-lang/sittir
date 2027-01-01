@@ -2,8 +2,8 @@ import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import rust, { type RustAPI } from '@sittir/rust';
-import type { BuilderMode, CreateEngineOptions, Engine, EngineOptions, Interceptor, Language } from '@sittir/types';
+import rust, { type RustAPI } from '@semmetree/rust';
+import type { BuilderMode, CreateEngineOptions, Engine, EngineOptions, Interceptor, Language } from '@semmetree/types';
 import { createEngine } from '../src/create-engine.ts';
 
 const engines: { dispose(): void }[] = [];
@@ -65,7 +65,7 @@ describe('engine middleware', () => {
 	});
 
 	it('runs lazy render middleware once with resolved options across output methods', async () => {
-		const directory = mkdtempSync(join(tmpdir(), 'sittir-intercept-'));
+		const directory = mkdtempSync(join(tmpdir(), 'semmetree-intercept-'));
 		const calls: unknown[] = [];
 		const output = vi.spyOn(process.stdout, 'write').mockImplementation(() => true);
 		try {

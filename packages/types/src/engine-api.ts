@@ -239,7 +239,7 @@ export interface Language<API extends LanguageAPI> {
 	readonly __api?: API;
 	/**
 	 * Creates an engine for this language, the same as `createEngine(language, options)` from
-	 * `@sittir/common`. The implementation loads on the first call; importing the descriptor does not.
+	 * `@semmetree/common`. The implementation loads on the first call; importing the descriptor does not.
 	 *
 	 * @param options - Engine options. `api` picks the builder namespace the engine builds with, the default engine's
 	 * loose builders or the strict ones (`'strict'`), and only that table loads. `render` sets the engine's render

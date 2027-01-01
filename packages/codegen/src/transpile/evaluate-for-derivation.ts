@@ -8,7 +8,7 @@ import { sha256 } from '../util/content-hash.ts';
 import type { UpstreamContext } from './derive-conflicts.ts';
 import { treeSitterPruned, type TreeSitterGrammarDoc } from './prune-grammar-json.ts';
 import { treeSitterCliVersion } from './tree-sitter-cli.ts';
-import { canonical } from '@sittir/model/evaluate-for-derivation';
+import { canonical } from '@semmetree/model/evaluate-for-derivation';
 
 export interface GrammarDerivationInputs extends UpstreamContext {
 	readonly grammarHash: string;
@@ -20,7 +20,7 @@ export interface DerivationInputs {
 	readonly bound: GrammarDerivationInputs;
 }
 
-export const DERIVATION_INPUTS_MARKER = '\u0000sittir-derivation-inputs\u0000';
+export const DERIVATION_INPUTS_MARKER = '\u0000semmetree-derivation-inputs\u0000';
 
 const PARSER_INPUT = ['rules', 'extras', 'externals', 'inline', 'supertypes', 'word', 'precedences', 'reserved'] as const satisfies readonly (keyof TreeSitterGrammarDoc)[];
 
@@ -48,7 +48,7 @@ export function derivationInputsOf(evaluated: EvaluatedGrammar): GrammarDerivati
 const requireFromHere = createRequire(import.meta.url);
 
 export function evaluateForDerivation(pkg: Pick<GrammarPackage, 'dir'>): DerivationInputs {
-	const layers = [layerPath(pkg, 'sittir'), layerPath(pkg, 'top')];
+	const layers = [layerPath(pkg, 'semmetree'), layerPath(pkg, 'top')];
 	const child = spawnSync(
 		process.execPath,
 		['--import', pathToFileURL(requireFromHere.resolve('tsx')).href, fileURLToPath(new URL('./evaluate-for-derivation.child.ts', import.meta.url)), ...layers],

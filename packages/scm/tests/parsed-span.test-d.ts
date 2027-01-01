@@ -2,10 +2,10 @@
  * Type-level pin: a parsed node's position is internal, so `$span` is not on
  * the public node type.
  *
- * Compile-time only: `pnpm --filter @sittir/scm type-check`.
+ * Compile-time only: `pnpm --filter @semmetree/scm type-check`.
  */
 
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 import scm from '../src/index.ts';
 
 const scmEngine = await createEngine(scm);

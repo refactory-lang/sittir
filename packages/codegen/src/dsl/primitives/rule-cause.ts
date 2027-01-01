@@ -62,7 +62,7 @@ export interface VocabularyOptions {
 	readonly serves: string;
 }
 
-const RULE_CAUSE = Symbol.for('sittir.ruleCause');
+const RULE_CAUSE = Symbol.for('semmetree.ruleCause');
 
 function tag<F extends (...args: never[]) => unknown>(body: F, declaration: RuleCauseDeclaration): F {
 	Object.defineProperty(body, RULE_CAUSE, { value: declaration, enumerable: false, writable: false });

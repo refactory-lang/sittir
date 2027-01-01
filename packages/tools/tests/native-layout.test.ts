@@ -5,15 +5,15 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { REPO_ROOT, allGrammars, nativeBindingDir } from '@sittir/codegen/grammars';
-import { NATIVE_LOADER, type GrammarName, nativeBinaryName, nativePlatformPackage } from '@sittir/model/grammars';
-import { LOADED_ENGINE, engineLibraryName, engineStampOf, hostPlatform, isStdLibrary, platformSuffix } from '@sittir/common/engine';
+import { REPO_ROOT, allGrammars, nativeBindingDir } from '@semmetree/codegen/grammars';
+import { NATIVE_LOADER, type GrammarName, nativeBinaryName, nativePlatformPackage } from '@semmetree/model/grammars';
+import { LOADED_ENGINE, engineLibraryName, engineStampOf, hostPlatform, isStdLibrary, platformSuffix } from '@semmetree/common/engine';
 import { load } from '../src/codegen-surface.ts';
 import { languageByName } from '../src/languages.ts';
 import { imageSymbols, mappedImages } from '../src/native-images.ts';
 
 const ENGINE = engineLibraryName(platformSuffix(hostPlatform()));
-const ENGINE_LOADED_STATIC = /13sittir_engine5stamp6LOADED/;
+const ENGINE_LOADED_STATIC = /16semmetree_engine5stamp6LOADED/;
 
 const run = (command: string, args: readonly string[]): string =>
 	execFileSync(command, args, { encoding: 'utf8', maxBuffer: 1 << 28 });
@@ -31,7 +31,7 @@ try {
 
 function reasonInAFreshProcess(grammar: GrammarName, dir: string): string {
 	const binding = pathToFileURL(join(REPO_ROOT, 'packages', 'common', 'src', 'native-binding.ts')).href;
-	const args = [binding, join(dir, NATIVE_LOADER), `@sittir/${grammar}`, nativeBinaryName(grammar), nativePlatformPackage(grammar), dir];
+	const args = [binding, join(dir, NATIVE_LOADER), `@semmetree/${grammar}`, nativeBinaryName(grammar), nativePlatformPackage(grammar), dir];
 	return execFileSync(process.execPath, ['--import', 'tsx', '--input-type=module', '-e', LOAD_FAILURE_PROBE, ...args], {
 		cwd: REPO_ROOT,
 		encoding: 'utf8'
@@ -124,11 +124,11 @@ describe('a grammar binding ships the engine and std copies its .node loads', { 
 				'names its %s copy when native/ lacks it, from the reason a fresh process gets',
 				(copy) => {
 					const missing = copy === 'engine' ? ENGINE : std[0]!;
-					const scratch = mkdtempSync(join(tmpdir(), 'sittir-missing-copy-'));
+					const scratch = mkdtempSync(join(tmpdir(), 'semmetree-missing-copy-'));
 					for (const file of [NATIVE_LOADER, node!, ENGINE, std[0]!].filter((file) => file !== missing))
 						copyFileSync(join(dir, file), join(scratch, file));
 					expect(reasonInAFreshProcess(grammar, scratch)).toBe(
-						`@sittir/${grammar}: native/${node} is present and failed to load: ${missing}, which it links, is missing from native/`
+						`@semmetree/${grammar}: native/${node} is present and failed to load: ${missing}, which it links, is missing from native/`
 					);
 				}
 			);
@@ -164,7 +164,7 @@ describe('a grammar binding ships the engine and std copies its .node loads', { 
 					const engine = join(dir, ENGINE);
 					const stdCopy = join(dir, std[0]!);
 					expect(links(engine).libraries).toEqual(
-						expect.arrayContaining(['@rpath/libsittir_engine.dylib', `@rpath/${std[0]}`])
+						expect.arrayContaining(['@rpath/libsemmetree_engine.dylib', `@rpath/${std[0]}`])
 					);
 					expect(links(stdCopy).libraries[0]).toBe(`@rpath/${std[0]}`);
 					for (const image of [join(dir, node!), engine, stdCopy])
@@ -190,7 +190,7 @@ describe('a process that loads two grammar bindings', () => {
 	it("maps one engine and one std image, from the first binding's folder", () => {
 		const [first, second] = ['python', 'rust'] as const;
 		const loaders = [first, second].map((grammar) => join(nativeBindingDir(grammar), NATIVE_LOADER));
-		const script = join(mkdtempSync(join(tmpdir(), 'sittir-mapped-')), 'load.mjs');
+		const script = join(mkdtempSync(join(tmpdir(), 'semmetree-mapped-')), 'load.mjs');
 		writeFileSync(script, `import { createRequire } from 'node:module';\nconst require = createRequire(import.meta.url);\nfor (const loader of ${JSON.stringify(loaders)}) require(loader);\n`);
 		const mapped = mappedImages(script);
 		const folders = (kind: string) => mapped.filter((entry) => entry.kind === kind).map((entry) => dirname(realpathSync.native(entry.image)));

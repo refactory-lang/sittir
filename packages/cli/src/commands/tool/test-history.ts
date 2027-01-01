@@ -8,7 +8,7 @@ export const testHistory: CommandModule = {
 			.argument('[n]', 'Number of entries to show (ignored with --record)', '10')
 			.option('--record', 'Run the full vitest suite and record a new entry')
 			.action(async (n: string, opts: { record?: boolean }) => {
-				const { recordTestRun, formatTestRunReport, runTestHistoryCli } = await import('@sittir/tools');
+				const { recordTestRun, formatTestRunReport, runTestHistoryCli } = await import('@semmetree/tools');
 				if (opts.record) {
 					const result = await recordTestRun();
 					console.log(formatTestRunReport(result));

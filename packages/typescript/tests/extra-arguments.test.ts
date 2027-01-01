@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 import typescript from '../src/index.ts';
 
 describe.each(['object', 'arena'] as const)('a seated key setter given more arguments than it takes, in %s storage', (nodeStorage) => {

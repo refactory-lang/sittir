@@ -1,5 +1,5 @@
 import { isContainerType, isWrapperType } from '../../types/runtime-shapes.ts';
-import { isPrecWrapperType } from '@sittir/model/runtime-shapes';
+import { isPrecWrapperType } from '@semmetree/model/runtime-shapes';
 import { copyBaseOf, type CopyBase } from '../../dsl/automatic-variants.ts';
 import type { RawGrammar } from '../../compiler/types.ts';
 import { sourceChain } from '../../dsl/conflict-resolutions.ts';

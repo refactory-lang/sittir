@@ -50,7 +50,7 @@ export function optionSlotsEmitInput(nodeMap: NodeMap, kindEntries: readonly Kin
 		throw new Error(`option slots: an option takes a kind id or its text, not what a ${item.kind} builds`);
 	});
 	return {
-		items: [importsOf('../kinds.js', false, ['TSKindId']), importsOf('@sittir/common/utils', false, ['describeValue']), ...functions.helpers(new Set()).items, ...exported],
+		items: [importsOf('../kinds.js', false, ['TSKindId']), importsOf('@semmetree/common/utils', false, ['describeValue']), ...functions.helpers(new Set()).items, ...exported],
 		words: []
 	};
 }

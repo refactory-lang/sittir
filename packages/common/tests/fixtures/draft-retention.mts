@@ -5,7 +5,7 @@
 // keeps every one, which shows that the count tells the two apart. A child
 // process, because a collection can only be forced under `--expose-gc`.
 import rust, { type RustAPI } from '../../../rust/src/index.ts';
-import type { Engine } from '@sittir/types';
+import type { Engine } from '@semmetree/types';
 import { Delimiter } from '../../src/delimiter.ts';
 
 if (typeof globalThis.gc !== 'function') throw new Error('run with --expose-gc');

@@ -34,7 +34,7 @@ describe('the paired worker', { timeout: 120_000 }, () => {
 	});
 
 	it('calibrates its count to the window when none is given', () => {
-		const result = run({ kind: 'corpus', grammar: 'regex', storage: 'object', warmupMs: 200, count: null }, { SITTIR_PAIRED_WINDOW_MS: '300' });
+		const result = run({ kind: 'corpus', grammar: 'regex', storage: 'object', warmupMs: 200, count: null }, { SMTREE_PAIRED_WINDOW_MS: '300' });
 		expect(result.count).toBeGreaterThanOrEqual(1);
 		expect(result.wallMs).toBeGreaterThanOrEqual(300);
 		expect(result.wallMs).toBeLessThan(900);

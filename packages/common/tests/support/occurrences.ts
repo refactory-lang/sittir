@@ -1,4 +1,4 @@
-import type { QuerySlots } from '@sittir/types';
+import type { QuerySlots } from '@semmetree/types';
 import { slotItems } from '../../src/record-view.ts';
 import { spanOf } from '../../src/utils.ts';
 

@@ -1,6 +1,6 @@
 import { asciiJson } from '../util/generated-source.ts';
 import type { KindEnumEntry } from '../compiler/model/kind-discriminant.ts';
-import type { CommentSides } from '@sittir/model/join-seams';
+import type { CommentSides } from '@semmetree/model/join-seams';
 import type { InnerSideCtx } from '../compiler/model/trivia.ts';
 import { kindIdRef } from './kind-discriminant.ts';
 import { triviaPositionsOf } from './node-members.ts';

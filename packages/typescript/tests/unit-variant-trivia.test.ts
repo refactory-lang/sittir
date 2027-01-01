@@ -2,7 +2,7 @@
 // trivia, so an extra beside it goes to the next owner by the placement rule
 // and survives a render from the read's data.
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 import typescript from '../src/index.ts';
 
 const ts = await createEngine(typescript);

@@ -2,7 +2,7 @@
  * Type-level pin: a numeric builder refuses, at compile time, the literals
  * its runtime guard refuses.
  *
- * Compile-time only: `pnpm --filter @sittir/python type-check`.
+ * Compile-time only: `pnpm --filter @semmetree/python type-check`.
  */
 
 import { ir } from '../src/ir.ts';

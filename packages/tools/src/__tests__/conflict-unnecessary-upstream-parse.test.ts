@@ -1,8 +1,8 @@
 import { existsSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import ts from 'typescript6';
-import { allGrammars } from '@sittir/codegen/grammars';
-import type { GrammarName } from '@sittir/model/grammars';
+import { allGrammars } from '@semmetree/codegen/grammars';
+import type { GrammarName } from '@semmetree/model/grammars';
 import { evaluateGrammar, invoke, type RawGrammar } from '../codegen-surface.ts';
 import { grammarDiagnosticsPath, readGrammarDiagnostics } from '../validate/grammar-diagnostics-file.ts';
 import { loadNodeModel, treeParser, upstreamLanguageOf, type ParserLanguage, type TSNode } from '../validate/common.ts';

@@ -1,4 +1,4 @@
-import { BASE_ENTRY, BOOTSTRAP_INDENT_UNIT, BUN_ENGINES, GRAMMAR_ENTRY, GRAMMAR_TSCONFIG, GRAMMAR_TYPECHECK_CEILING, GRAMMAR_TYPECHECK_SCRIPT, NATIVE_LOADER, NATIVE_TYPINGS, NODE_ENGINES, nativePlatformPackage } from '@sittir/model/grammars';
+import { BASE_ENTRY, BOOTSTRAP_INDENT_UNIT, BUN_ENGINES, GRAMMAR_ENTRY, GRAMMAR_TSCONFIG, GRAMMAR_TYPECHECK_CEILING, GRAMMAR_TYPECHECK_SCRIPT, NATIVE_LOADER, NATIVE_TYPINGS, NODE_ENGINES, nativePlatformPackage } from '@semmetree/model/grammars';
 
 export interface GrammarTemplateVars {
 	readonly name: string;
@@ -19,7 +19,7 @@ export function grammarPackageFiles(v: GrammarTemplateVars): TemplateFile[] {
 		{
 			path: 'package.json',
 			contents: json({
-				name: `@sittir/${v.name}`,
+				name: `@semmetree/${v.name}`,
 				version: '0.1.0',
 				description: `Typed ${v.Name} IR builder — node kinds from the ${v.upstreamDependency} grammar`,
 				keywords: ['ast', 'codegen', 'ir', v.name, 'tree-sitter'],
@@ -49,15 +49,15 @@ export function grammarPackageFiles(v: GrammarTemplateVars): TemplateFile[] {
 					[GRAMMAR_TYPECHECK_SCRIPT]: `tsrs -p ${GRAMMAR_TSCONFIG}`
 				},
 				dependencies: {
-					'@sittir/types': 'workspace:*',
-					'@sittir/common': 'workspace:*'
+					'@semmetree/types': 'workspace:*',
+					'@semmetree/common': 'workspace:*'
 				},
 				devDependencies: {
-					'@sittir/model': 'workspace:*',
+					'@semmetree/model': 'workspace:*',
 					'@types/node': '^25.6.0',
 					[v.upstreamDependency]: v.upstreamRange
 				},
-				'//native': `Native artifacts are grammar-local implementation details for @sittir/${v.name}, built from rust/crates/sittir-${v.name}: native/ holds the loader and its typings, and each platform's binary ships in its own ${nativePlatformPackage(v.name)}-<platform> package with the engine and std it links.`
+				'//native': `Native artifacts are grammar-local implementation details for @semmetree/${v.name}, built from rust/crates/semmetree-${v.name}: native/ holds the loader and its typings, and each platform's binary ships in its own ${nativePlatformPackage(v.name)}-<platform> package with the engine and std it links.`
 			})
 		},
 		{
@@ -110,7 +110,7 @@ export default raw;
 			path: GRAMMAR_ENTRY,
 			contents: `/// <reference path="../codegen/src/dsl/authoring-globals.d.ts" />
 import base from './${BASE_ENTRY}';
-import resolutions from './.sittir/resolutions.json' with { type: 'json' };
+import resolutions from './.smtree/resolutions.json' with { type: 'json' };
 import { enrich, preference, wire } from '../codegen/src/dsl/index.ts';
 
 export default grammar(enrich(base), wire({
@@ -121,9 +121,9 @@ export default grammar(enrich(base), wire({
 		},
 		{
 			path: 'README.md',
-			contents: `# @sittir/${v.name}
+			contents: `# @semmetree/${v.name}
 
-Typed ${v.Name} IR builders generated from the \`${v.upstreamDependency}\` grammar by \`@sittir/codegen\`.
+Typed ${v.Name} IR builders generated from the \`${v.upstreamDependency}\` grammar by \`@semmetree/codegen\`.
 
 Regenerate:
 
@@ -132,7 +132,7 @@ pnpm exec tsx packages/cli/src/cli.ts gen --grammar ${v.name} --all --output pac
 \`\`\`
 
 This grammar is not yet part of the default validation gates. Once it matures, add
-\`"sittir": { "stable": true }\` to \`package.json\`.
+\`"semmetree": { "stable": true }\` to \`package.json\`.
 `
 		}
 	];

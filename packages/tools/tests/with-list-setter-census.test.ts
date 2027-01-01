@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { PACKAGES_DIR, allGrammars } from '@sittir/codegen/grammars';
+import { PACKAGES_DIR, allGrammars } from '@semmetree/codegen/grammars';
 import { loadNodeModel } from '../src/validate/common.ts';
 
 /** The text of each setter a grammar's `source` has for one kind, by the slot it sets; `undefined` for a kind without setters. */

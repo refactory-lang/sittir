@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 import { languageByName } from '../src/languages.ts';
 
 const cases: Record<string, { readonly renders: Record<string, string>; readonly refuses: readonly string[] }> = {

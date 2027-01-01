@@ -7,9 +7,9 @@
  * surface mirrors those under `ir.<supertype>.<member>`.)
  */
 import { describe, expect, it } from 'vitest';
-import rust from '@sittir/rust';
-import { createEngine } from '@sittir/common';
-import { snapshotOf } from '@sittir/common/utils';
+import rust from '@semmetree/rust';
+import { createEngine } from '@semmetree/common';
+import { snapshotOf } from '@semmetree/common/utils';
 
 const rs = await createEngine(rust);
 const rsStrict = await createEngine(rust, { api: 'strict' });

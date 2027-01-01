@@ -12,7 +12,7 @@ const LEAF = new Set(['pattern', 'lexedPattern']);
 const models = new Map();
 export const modelOf = (grammar) => {
 	if (!models.has(grammar)) {
-		const model = JSON.parse(readFileSync(join(root, `packages/${grammar}/.sittir/node-model.json5`), 'utf8'));
+		const model = JSON.parse(readFileSync(join(root, `packages/${grammar}/.smtree/node-model.json5`), 'utf8'));
 		const types = readFileSync(join(root, `packages/${grammar}/src/types.ts`), 'utf8');
 		const start = types.indexOf('export const KIND_NAMES');
 		const names = new Map([...types.slice(start, types.indexOf(']);', start)).matchAll(/\[(\d+), '([^']*)'\]/g)].map(([, id, name]) => [id, name]));

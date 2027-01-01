@@ -15,7 +15,7 @@ export interface TreeToken {
  * copy by string keys do not, so data that left this thread arrives holding
  * no tree.
  */
-const TREE = Symbol("sittir.tree");
+const TREE = Symbol("semmetree.tree");
 
 type Holder = { [TREE]?: TreeToken };
 

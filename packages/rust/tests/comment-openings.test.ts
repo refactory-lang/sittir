@@ -1,4 +1,4 @@
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import rust from '../src/index.ts';
 

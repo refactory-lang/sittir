@@ -13,7 +13,7 @@ import {
 	decodeTextRef,
 	wordOf,
 	type RecordCell
-} from '@sittir/common/engine';
+} from '@semmetree/common/engine';
 import { builtSideWords, decodeBuiltSide, storedSeparatorIn, type BuiltSide } from '../../common/src/record-cell.ts';
 import { getActiveBackend } from '../src/backend.ts';
 
@@ -26,7 +26,7 @@ type Entry = Record<string, unknown> & {
 type Chunk = { readonly chunk: number; readonly words?: readonly number[]; readonly textRefs?: readonly number[]; readonly bytes?: readonly number[] };
 
 const fixture = JSON.parse(
-	readFileSync(new URL('../../../rust/crates/sittir-core/src/arena/cell-forms.json', import.meta.url), 'utf8')
+	readFileSync(new URL('../../../rust/crates/semmetree-core/src/arena/cell-forms.json', import.meta.url), 'utf8')
 ) as {
 	readonly chunks: readonly Chunk[];
 	readonly cells: readonly Entry[];

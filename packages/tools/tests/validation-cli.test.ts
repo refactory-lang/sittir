@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { stableGrammars } from '@sittir/codegen/grammars';
+import { stableGrammars } from '@semmetree/codegen/grammars';
 import type { ValidationRun } from '../src/history.ts';
 
 // Mock the run module so CLI tests don't launch live validators.
@@ -117,7 +117,7 @@ import { runFrom, runRt, runFactory, runCoverage } from '../src/run.ts';
 import { appendHistory, readHistory } from '../src/history.ts';
 import { cachedNativeEngineProfile } from '../src/validate/common.ts';
 
-describe('@sittir/validator cli surface — exports', () => {
+describe('@semmetree/validator cli surface — exports', () => {
 	it('exports runCountsCli as a function', () => {
 		expect(typeof runCountsCli).toBe('function');
 	});
@@ -130,7 +130,7 @@ describe('@sittir/validator cli surface — exports', () => {
 		expect(typeof runHistoryCli).toBe('function');
 	});
 
-	it('re-exported from @sittir/validator index', async () => {
+	it('re-exported from @semmetree/validator index', async () => {
 		const mod = await import('../src/index.ts');
 		expect(typeof mod.runCountsCli).toBe('function');
 		expect(typeof mod.runProbeFactoryCli).toBe('function');
@@ -138,7 +138,7 @@ describe('@sittir/validator cli surface — exports', () => {
 	});
 });
 
-describe('@sittir/validator cli surface — runHistoryCli behavior', () => {
+describe('@semmetree/validator cli surface — runHistoryCli behavior', () => {
 	beforeEach(() => {
 		vi.clearAllMocks();
 	});
@@ -172,7 +172,7 @@ describe('@sittir/validator cli surface — runHistoryCli behavior', () => {
 	});
 });
 
-describe('@sittir/validator cli surface — runCountsCli behavior', () => {
+describe('@semmetree/validator cli surface — runCountsCli behavior', () => {
 	beforeEach(() => {
 		vi.clearAllMocks();
 		vi.mocked(runRt)
@@ -294,7 +294,7 @@ describe('@sittir/validator cli surface — runCountsCli behavior', () => {
 	});
 });
 
-describe('@sittir/validator cli surface — runProbeFactoryCli behavior', () => {
+describe('@semmetree/validator cli surface — runProbeFactoryCli behavior', () => {
 	beforeEach(() => {
 		vi.clearAllMocks();
 	});

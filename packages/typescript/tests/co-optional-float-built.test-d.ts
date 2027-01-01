@@ -5,7 +5,7 @@
  * yields the present shape, and clearing that slot on a present branch yields
  * the absent shape.
  *
- * Compile-time only: `pnpm --filter @sittir/typescript type-check`.
+ * Compile-time only: `pnpm --filter @semmetree/typescript type-check`.
  */
 
 import type * as T from '../src/types.ts';

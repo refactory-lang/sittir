@@ -7,7 +7,7 @@ const CEILINGS: Record<string, number> = { typescript: 0, rust: 9, python: 10, s
 
 describe('hand-written rule ratchet', () => {
 	for (const [grammar, ceiling] of Object.entries(CEILINGS)) {
-		it(`${grammar}: rules: entries that stand for something sittir cannot yet derive stay at or below ${ceiling}`, async () => {
+		it(`${grammar}: rules: entries that stand for something semmetree cannot yet derive stay at or below ${ceiling}`, async () => {
 			const raw = await evaluatePackage(grammarPackage(grammar));
 			const names = unverifiedRuleNames(raw);
 			expect(new Set(names).size, 'a rule name appears in both declared and undeclared').toBe(names.length);

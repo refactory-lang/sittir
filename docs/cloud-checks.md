@@ -4,9 +4,9 @@ Every slot with every node, type counts over a whole grammar, before and after r
 
 **Tried on 2026-12-25** with Sonnet at `2be6eb744`: all eight languages ran, in both storages. Setting up took 93 seconds on a clean clone, and up to 4 minutes the first time. A command of 700 seconds in the background finished. The machine is x86_64 with 4 cores, 15 GiB of memory, no swap and 57 GB of free disk. A small probe of one language peaks at 250 to 300 MB.
 
-## What you hand to sittir-brainstorm
+## What you hand to smtree-brainstorm
 
-`sittir-brainstorm` starts every run, so that each one has the same setup and none gets the user's connected accounts.
+`smtree-brainstorm` starts every run, so that each one has the same setup and none gets the user's connected accounts.
 
 1. **What to check:** a commit on `master`, or the number of a pull request whose CI has finished its build job. A pull request with a conflict gets no CI run. For a comparison, name both sides.
 2. **The script, on a pushed branch:** `check/<topic>`, made from that commit, with the script added under `scratchpad/` (`git add -f`). The branch is deleted after the run, and never merged.

@@ -25,7 +25,7 @@ import type {
 	TextRef,
 	TriviaSetter,
 	NodeCoordinate
-} from '@sittir/types';
+} from '@semmetree/types';
 import { inTreeEngine, isLive, treeEngineHandle, type EngineHandle, type ViewNode } from './engine-scope.ts';
 import type { CellSite } from './record-cell.ts';
 import { isCoordinate, readNode, type ReadIdentity, type TreeHandle } from './read.ts';
@@ -35,7 +35,7 @@ import { childView, linked, linkOf, opaqueText, readChild } from './stored-slot.
 import { BLANK_KIND_ID } from './blank-arm.ts';
 import { sourceTextOf } from './node-data.ts';
 import { treeOf } from './tree-token.ts';
-import { holds, planSubjects, type PlanItems } from '@sittir/model/plan-holds';
+import { holds, planSubjects, type PlanItems } from '@semmetree/model/plan-holds';
 import { handleArenaOf } from './built-ref.ts';
 import { coordinateAddress, hydrateWith, nodeAddressOf, type NodeAddress } from './utils.ts';
 import { linkUnder, routeReadOf } from './record-view.ts';
@@ -1193,7 +1193,7 @@ function mergedArms(plans: readonly (readonly [kind: number, plan: QueryPlan])[]
 	return arms;
 }
 
-const CONFLICT = Symbol('sittir.conflict');
+const CONFLICT = Symbol('semmetree.conflict');
 
 function mergedSlots(tables: readonly SlotSubject['slots'][]): unknown {
 	const merged: Record<number, number> = {};
@@ -1222,9 +1222,9 @@ function mergedAt(values: readonly unknown[], key: string | undefined): unknown 
 	return entries.some(([, value]) => value === CONFLICT) ? CONFLICT : Object.fromEntries(entries);
 }
 
-const PLAN = Symbol('sittir.where');
+const PLAN = Symbol('semmetree.where');
 
-const SKIPS = Symbol('sittir.skips');
+const SKIPS = Symbol('semmetree.skips');
 
 type Recorded = Cond & { readonly [PLAN]: QueryPlan; readonly [SKIPS]: boolean };
 

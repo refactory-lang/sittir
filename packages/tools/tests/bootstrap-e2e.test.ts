@@ -3,12 +3,12 @@ import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { grammarPackage, layerPath, type GrammarPackage } from '@sittir/codegen/grammars';
+import { grammarPackage, layerPath, type GrammarPackage } from '@semmetree/codegen/grammars';
 import { transpileOverrides } from '../../codegen/src/transpile/transpile-overrides.ts';
 import { runTreeSitterGenerate } from '../../codegen/src/run-codegen.ts';
 import { buildParserWasm } from '../../codegen/src/transpile/compile-parser.ts';
 import { conflictResolutionsPath, ensureConflictResolutions } from '../../codegen/src/transpile/conflict-resolutions-file.ts';
-import type { ConflictResolutionsFile } from '@sittir/model/conflict-resolutions';
+import type { ConflictResolutionsFile } from '@semmetree/model/conflict-resolutions';
 import { loadPackageIdTables } from '../../codegen/src/compiler/generated-metadata.ts';
 import { compileGrammar } from '../../codegen/src/compiler/compile.ts';
 import { evaluatePackage } from '../../codegen/src/dsl/evaluate-package.ts';
@@ -16,7 +16,7 @@ import { GrammarDiagnosticError } from '../../codegen/src/compiler/diagnostics/g
 import { generate } from '../../codegen/src/generate.ts';
 import { surfaceCompilation, surfaceDiagnosis } from '../../codegen/src/emitters/surface/diagnostics.ts';
 import type { GeneratedIdTables } from '../../codegen/src/dsl/symbol-table.ts';
-import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
+import type { GrammarDiagnostic } from '@semmetree/model/diagnostics';
 import { grammarPackageFiles, type GrammarTemplateVars } from '../src/bootstrap/templates.ts';
 
 const codegenRequire = createRequire(resolve(__dirname, '../../codegen/package.json'));
@@ -35,7 +35,7 @@ const GRAMMAR_PATCHES: Readonly<Record<string, string>> = {
 };
 
 function entrySource(name: string, floors: Readonly<Record<string, readonly string[]>>): string {
-	const template = grammarPackageFiles(templateVars(name)).find((file) => file.path === 'grammar.sittir.ts')!.contents;
+	const template = grammarPackageFiles(templateVars(name)).find((file) => file.path === 'grammar.smtree.ts')!.contents;
 	return template
 		.replace("'../codegen/src/dsl/index.ts'", JSON.stringify(resolve(__dirname, '../../codegen/src/dsl/index.ts')))
 		.replace('\tresolutions,\n', () => `\tresolutions,\n\texpectDiagnostics: ${JSON.stringify(floors)},\n${GRAMMAR_PATCHES[name] ?? ''}`);
@@ -44,11 +44,11 @@ function entrySource(name: string, floors: Readonly<Record<string, readonly stri
 function writePackage(dir: string, name: string): GrammarPackage {
 	mkdirSync(join(dir, 'node_modules'), { recursive: true });
 	for (const file of grammarPackageFiles(templateVars(name))) {
-		if (file.path !== 'grammar.sittir.ts') writeFileSync(join(dir, file.path), file.contents);
+		if (file.path !== 'grammar.smtree.ts') writeFileSync(join(dir, file.path), file.contents);
 	}
 	symlinkSync(dirname(codegenRequire.resolve(`tree-sitter-${name}/package.json`)), join(dir, 'node_modules', `tree-sitter-${name}`), 'dir');
 	const pkg = grammarPackage(name, dir);
-	writeFileSync(layerPath(pkg, 'sittir'), entrySource(name, {}));
+	writeFileSync(layerPath(pkg, 'semmetree'), entrySource(name, {}));
 	ensureConflictResolutions(pkg);
 	return pkg;
 }
@@ -76,7 +76,7 @@ async function blockedRecords(pkg: GrammarPackage, generatedIdTables: GeneratedI
 }
 
 async function bootstrapEndToEnd(name: string): Promise<{ floors: Record<string, string[]>; typesSource: string }> {
-	const root = mkdtempSync(join(tmpdir(), `sittir-bootstrap-${name}-`));
+	const root = mkdtempSync(join(tmpdir(), `semmetree-bootstrap-${name}-`));
 	try {
 		writeFileSync(join(root, 'tsconfig.json'), JSON.stringify({ extends: resolve(__dirname, '../../../tsconfig.json') }));
 		const pkg = writePackage(join(root, 'packages', name), name);
@@ -88,7 +88,7 @@ async function bootstrapEndToEnd(name: string): Promise<{ floors: Record<string,
 
 		const probe = writePackage(join(root, 'packages', 'probe'), name);
 		const floors = floorsOf(await blockedRecords(probe, generatedIdTables));
-		writeFileSync(layerPath(pkg, 'sittir'), entrySource(name, floors));
+		writeFileSync(layerPath(pkg, 'semmetree'), entrySource(name, floors));
 
 		const compilation = await compileGrammar({ package: pkg, generatedIdTables, allowDiagnostics: ALLOWED });
 		const derived = JSON.parse(readFileSync(conflictResolutionsPath(pkg), 'utf8')) as ConflictResolutionsFile;

@@ -1,11 +1,11 @@
 /**
  * Measures: the native writer's own time per render and the layout table's
  *   size, with the JavaScript side and the napi decode left out. The timer
- *   sits inside the writer and is switched on by SITTIR_LAYOUT_STATS=1.
+ *   sits inside the writer and is switched on by SMTREE_LAYOUT_STATS=1.
  * Needs:  fixtures (make-fixtures.sh) and a prototype variant built for rust
  *   and typescript (the switch is the prototype's; master ignores it).
  * Run (from the root of the checkout to measure):
- *   SITTIR_LAYOUT_STATS=1 ./node_modules/.bin/tsx <probes>/writer-stats.mts off 100 2> run-1.log
+ *   SMTREE_LAYOUT_STATS=1 ./node_modules/.bin/tsx <probes>/writer-stats.mts off 100 2> run-1.log
  *   Repeat for as many runs as wanted, then: python3 <probes>/writer-stats.py run-*.log
  * Prints (stderr): per file and width, `TARGET <file> <width>`, then one
  *   `LAYOUT off total_ns=…` or `LAYOUT on walk_ns=… finish_ns=… total_ns=…

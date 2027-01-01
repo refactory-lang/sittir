@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join, posix, relative, sep, win32 } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { type BuildSetting, assertNativeBinaryFresh, hostBinaryFreshnessFor, hostBinaryName, llvmTool, nativeBuildConfig, nativeBuildFingerprint, nativeBuildFreshness, nativeBuildStamp, unstrippedBinaryPath, unstrippedReleaseBinary, writeNativeBuildStamp } from '../native-binary-freshness.ts';
-import { linkerMapOf } from '@sittir/model/native-binary-freshness';
+import { linkerMapOf } from '@semmetree/model/native-binary-freshness';
 import { posixRelative } from '../../util/files.ts';
 
 const TOOLCHAIN = 'rustc 1.90.0 (host: aarch64-apple-darwin)';
@@ -23,7 +23,7 @@ function write(rel: string, contents: string): void {
 }
 
 beforeEach(() => {
-	outer = mkdtempSync(join(tmpdir(), 'sittir-native-freshness-'));
+	outer = mkdtempSync(join(tmpdir(), 'semmetree-native-freshness-'));
 	root = join(outer, 'checkout');
 	BUILD_ENV = { PATH: '/usr/bin', CARGO_HOME: join(outer, 'cargo-home') };
 	current = { toolchain: TOOLCHAIN, env: BUILD_ENV };
@@ -33,21 +33,21 @@ beforeEach(() => {
 	write('pnpm-lock.yaml', "lockfileVersion: '9.0'\n");
 	write('scripts/build-native.mts', "import { cargoArgs } from './native-args.mts';\nexport const build = cargoArgs;\n");
 	write('scripts/native-args.mts', 'export const cargoArgs = [];\n');
-	write('rust/crates/sittir-core/package.json', '{}\n');
-	write('rust/crates/sittir-rust/package.json', '{"scripts":{"build:gate":"node ../../../scripts/build-native.mts rust --profile gate"}}\n');
-	write('rust/crates/sittir-core/Cargo.toml', '[package]\n[dependencies]\nsittir-node-macros = { path = "../sittir-node-macros" }\n');
-	write('rust/crates/sittir-core/build.rs', 'fn main() {}\n');
-	write('rust/crates/sittir-core/src/lib.rs', 'pub fn core() {}\n');
-	write('rust/crates/sittir-node-macros/Cargo.toml', '[package]\n');
-	write('rust/crates/sittir-node-macros/src/lib.rs', 'pub fn macros() {}\n');
-	write('rust/crates/sittir-unused/src/lib.rs', 'pub fn unused() {}\n');
-	write('rust/crates/sittir-rust/Cargo.toml', '[package]\n[dependencies]\nsittir-core = { path = "../sittir-core" }\n');
-	write('rust/crates/sittir-rust/napi.json', '{"binaryName":"sittir-rust"}\n');
-	write('rust/crates/sittir-rust/build.rs', 'fn main() {}\n');
-	write('rust/crates/sittir-rust/src/lib.rs', 'pub fn grammar() {}\n');
-	write('packages/rust/.sittir/src/parser.c', 'int parser;\n');
-	write('packages/rust/.sittir/src/scanner.c', '#include "tree_sitter/parser.h"\n#include <wctype.h>\n#include "../../common/scanner.h"\n');
-	write('packages/rust/.sittir/src/tree_sitter/parser.h', 'typedef int TSLexer;\n');
+	write('rust/crates/semmetree-core/package.json', '{}\n');
+	write('rust/crates/semmetree-rust/package.json', '{"scripts":{"build:gate":"node ../../../scripts/build-native.mts rust --profile gate"}}\n');
+	write('rust/crates/semmetree-core/Cargo.toml', '[package]\n[dependencies]\nsemmetree-node-macros = { path = "../semmetree-node-macros" }\n');
+	write('rust/crates/semmetree-core/build.rs', 'fn main() {}\n');
+	write('rust/crates/semmetree-core/src/lib.rs', 'pub fn core() {}\n');
+	write('rust/crates/semmetree-node-macros/Cargo.toml', '[package]\n');
+	write('rust/crates/semmetree-node-macros/src/lib.rs', 'pub fn macros() {}\n');
+	write('rust/crates/semmetree-unused/src/lib.rs', 'pub fn unused() {}\n');
+	write('rust/crates/semmetree-rust/Cargo.toml', '[package]\n[dependencies]\nsemmetree-core = { path = "../semmetree-core" }\n');
+	write('rust/crates/semmetree-rust/napi.json', '{"binaryName":"semmetree-rust"}\n');
+	write('rust/crates/semmetree-rust/build.rs', 'fn main() {}\n');
+	write('rust/crates/semmetree-rust/src/lib.rs', 'pub fn grammar() {}\n');
+	write('packages/rust/.smtree/src/parser.c', 'int parser;\n');
+	write('packages/rust/.smtree/src/scanner.c', '#include "tree_sitter/parser.h"\n#include <wctype.h>\n#include "../../common/scanner.h"\n');
+	write('packages/rust/.smtree/src/tree_sitter/parser.h', 'typedef int TSLexer;\n');
 	write('packages/rust/common/scanner.h', '#include "inner.h"\nint shared;\n');
 	write('packages/rust/common/inner.h', 'int inner;\n');
 	write(`packages/rust/native/${BINARY}`, 'binary v1');
@@ -63,21 +63,21 @@ describe('native build freshness', () => {
 	});
 
 	for (const input of [
-		'rust/crates/sittir-core/src/lib.rs',
-		'rust/crates/sittir-core/build.rs',
-		'rust/crates/sittir-node-macros/src/lib.rs',
-		'rust/crates/sittir-rust/src/lib.rs',
-		'rust/crates/sittir-rust/Cargo.toml',
-		'packages/rust/.sittir/src/parser.c',
+		'rust/crates/semmetree-core/src/lib.rs',
+		'rust/crates/semmetree-core/build.rs',
+		'rust/crates/semmetree-node-macros/src/lib.rs',
+		'rust/crates/semmetree-rust/src/lib.rs',
+		'rust/crates/semmetree-rust/Cargo.toml',
+		'packages/rust/.smtree/src/parser.c',
 		'packages/rust/common/scanner.h',
 		'packages/rust/common/inner.h',
 		'Cargo.toml',
 		'Cargo.lock',
 		'rust-toolchain.toml',
 		'pnpm-lock.yaml',
-		'rust/crates/sittir-core/package.json',
-		'rust/crates/sittir-rust/package.json',
-		'rust/crates/sittir-rust/napi.json',
+		'rust/crates/semmetree-core/package.json',
+		'rust/crates/semmetree-rust/package.json',
+		'rust/crates/semmetree-rust/napi.json',
 		'scripts/build-native.mts',
 		'scripts/native-args.mts'
 	]) {
@@ -91,10 +91,10 @@ describe('native build freshness', () => {
 
 	it('is stale when a native input is edited while the build runs', () => {
 		const built = nativeBuildFingerprint(root, 'rust', current);
-		write('rust/crates/sittir-rust/src/lib.rs', 'pub fn edited_mid_build() {}\n');
+		write('rust/crates/semmetree-rust/src/lib.rs', 'pub fn edited_mid_build() {}\n');
 		write(`packages/rust/native/${BINARY}`, 'binary v2');
 		writeNativeBuildStamp(root, 'rust', 'gate', BINARY, built);
-		expect(nativeBuildFreshness(root, 'rust', 'gate', current)).toEqual({ fresh: false, reason: 'rust/crates/sittir-rust/src/lib.rs changed since the build' });
+		expect(nativeBuildFreshness(root, 'rust', 'gate', current)).toEqual({ fresh: false, reason: 'rust/crates/semmetree-rust/src/lib.rs changed since the build' });
 	});
 
 	it('is not fresh for a regeneration when cargo configuration is edited while the build runs', () => {
@@ -105,13 +105,13 @@ describe('native build freshness', () => {
 	});
 
 	it('stays fresh when a crate the grammar crate does not depend on changes', () => {
-		write('rust/crates/sittir-unused/src/lib.rs', 'pub fn changed() {}\n');
+		write('rust/crates/semmetree-unused/src/lib.rs', 'pub fn changed() {}\n');
 		expect(nativeBuildFreshness(root, 'rust', 'gate', current).fresh).toBe(true);
 	});
 
 	it('is stale once a native source is added', () => {
-		write('rust/crates/sittir-core/src/added.rs', 'pub fn added() {}\n');
-		expect(nativeBuildFreshness(root, 'rust', 'gate', current).reason).toBe('rust/crates/sittir-core/src/added.rs changed since the build');
+		write('rust/crates/semmetree-core/src/added.rs', 'pub fn added() {}\n');
+		expect(nativeBuildFreshness(root, 'rust', 'gate', current).reason).toBe('rust/crates/semmetree-core/src/added.rs changed since the build');
 	});
 
 	it('is stale when the binary is not the one the build wrote', () => {
@@ -165,12 +165,12 @@ describe('what only a rebuild cares about', () => {
 		mkdirSync(join(outer, 'cargo-home'), { recursive: true });
 		writeFileSync(join(outer, 'cargo-home/config.toml'), '[net]\nretry = 3\n');
 		const nested = join(root, 'scratchpad/wt-inside');
-		mkdirSync(join(nested, 'rust/crates/sittir-rust'), { recursive: true });
+		mkdirSync(join(nested, 'rust/crates/semmetree-rust'), { recursive: true });
 		expect(nativeBuildConfig(nested, 'rust', BUILD_ENV)).toEqual(nativeBuildConfig(root, 'rust', BUILD_ENV));
 	});
 
 	for (const [where, path] of [
-		['in the crate it builds', 'checkout/rust/crates/sittir-rust/.cargo/config.toml'],
+		['in the crate it builds', 'checkout/rust/crates/semmetree-rust/.cargo/config.toml'],
 		['above the checkout', '.cargo/config.toml'],
 		['in the cargo home', 'cargo-home/config.toml']
 	] as const) {
@@ -213,23 +213,23 @@ describe('binaries for other targets', () => {
 	});
 
 	it('judges only the binary the host loads', () => {
-		write('packages/rust/native/sittir-rust.some-other-target.node', 'foreign');
+		write('packages/rust/native/semmetree-rust.some-other-target.node', 'foreign');
 		expect(hostBinaryFreshnessFor(root, 'rust')).toEqual([expect.objectContaining({ rel: `packages/rust/native/${BINARY}`, stale: false })]);
 		expect(nativeBuildFreshness(root, 'rust', 'gate', current).fresh).toBe(true);
 	});
 
 	it('keeps the host stamp when another target is built', () => {
-		write('packages/rust/native/sittir-rust.some-other-target.node', 'foreign');
-		writeNativeBuildStamp(root, 'rust', 'release', 'sittir-rust.some-other-target.node', nativeBuildFingerprint(root, 'rust', current));
+		write('packages/rust/native/semmetree-rust.some-other-target.node', 'foreign');
+		writeNativeBuildStamp(root, 'rust', 'release', 'semmetree-rust.some-other-target.node', nativeBuildFingerprint(root, 'rust', current));
 		expect(nativeBuildFreshness(root, 'rust', 'gate', current).fresh).toBe(true);
 	});
 });
 
 describe('a binary built elsewhere', () => {
 	it('validates in a checkout that receives the binary and its stamp, with no rust toolchain', () => {
-		const consumer = mkdtempSync(join(tmpdir(), 'sittir-native-consumer-'));
+		const consumer = mkdtempSync(join(tmpdir(), 'semmetree-native-consumer-'));
 		try {
-			for (const rel of ['Cargo.toml', 'Cargo.lock', 'rust-toolchain.toml', 'pnpm-lock.yaml', 'scripts', 'rust', 'packages/rust/.sittir', 'packages/rust/common']) cpSync(join(root, rel), join(consumer, rel), { recursive: true });
+			for (const rel of ['Cargo.toml', 'Cargo.lock', 'rust-toolchain.toml', 'pnpm-lock.yaml', 'scripts', 'rust', 'packages/rust/.smtree', 'packages/rust/common']) cpSync(join(root, rel), join(consumer, rel), { recursive: true });
 			cpSync(join(root, 'packages/rust/native'), join(consumer, 'packages/rust/native'), { recursive: true });
 			cpSync(join(root, 'node_modules'), join(consumer, 'node_modules'), { recursive: true });
 			expect(() => assertNativeBinaryFresh(consumer, 'rust')).not.toThrow();
@@ -241,8 +241,8 @@ describe('a binary built elsewhere', () => {
 
 describe('a path a stamp records from the checkout', () => {
 	it('is written with forward slashes on every host', () => {
-		expect(posixRelative('C:\\repo', 'C:\\repo\\node_modules\\.cache\\sittir\\native-build\\rust\\x.node', win32)).toBe('node_modules/.cache/sittir/native-build/rust/x.node');
-		expect(posixRelative('/repo', '/repo/node_modules/.cache/sittir/native-build/rust/x.node', posix)).toBe('node_modules/.cache/sittir/native-build/rust/x.node');
+		expect(posixRelative('C:\\repo', 'C:\\repo\\node_modules\\.cache\\semmetree\\native-build\\rust\\x.node', win32)).toBe('node_modules/.cache/semmetree/native-build/rust/x.node');
+		expect(posixRelative('/repo', '/repo/node_modules/.cache/semmetree/native-build/rust/x.node', posix)).toBe('node_modules/.cache/semmetree/native-build/rust/x.node');
 	});
 });
 
@@ -251,7 +251,7 @@ describe('a stripped release binary', () => {
 		const copy = unstrippedBinaryPath(root, 'rust', BINARY);
 		write(relative(root, copy), 'binary v1 with its symbols');
 		writeNativeBuildStamp(root, 'rust', 'release', BINARY, nativeBuildFingerprint(root, 'rust', current), copy);
-		expect(nativeBuildStamp(root, 'rust', BINARY)?.unstripped).toEqual({ path: `node_modules/.cache/sittir/native-build/rust/${BINARY}`, sha256: expect.stringMatching(/^[0-9a-f]{64}$/) });
+		expect(nativeBuildStamp(root, 'rust', BINARY)?.unstripped).toEqual({ path: `node_modules/.cache/semmetree/native-build/rust/${BINARY}`, sha256: expect.stringMatching(/^[0-9a-f]{64}$/) });
 		expect(hostBinaryFreshnessFor(root, 'rust')).toEqual([expect.objectContaining({ stale: false, profile: 'release' })]);
 	});
 
@@ -275,7 +275,7 @@ describe('a stripped release binary', () => {
 		writeNativeBuildStamp(root, 'rust', 'release', BINARY, nativeBuildFingerprint(root, 'rust', current), copy);
 		write(relative(root, copy), 'another build');
 		expect(() => unstrippedReleaseBinary(root, 'rust', BINARY)).toThrow('is not the unstripped copy its build kept');
-		write('rust/crates/sittir-rust/src/lib.rs', 'pub fn changed() {}\n');
+		write('rust/crates/semmetree-rust/src/lib.rs', 'pub fn changed() {}\n');
 		expect(() => unstrippedReleaseBinary(root, 'rust', BINARY)).toThrow('changed since the build');
 	});
 
@@ -286,7 +286,7 @@ describe('a stripped release binary', () => {
 		write(relative(root, copy), 'binary v1 with its symbols');
 		write(relative(root, map), ' 0001:00000010       f 0000000180001010 f   x.o\n');
 		writeNativeBuildStamp(root, 'rust', 'release', BINARY, nativeBuildFingerprint(root, 'rust', current), copy, map);
-		expect(nativeBuildStamp(root, 'rust', BINARY)?.linkerMap).toEqual({ path: `node_modules/.cache/sittir/native-build/rust/${BINARY}.map`, sha256: expect.stringMatching(/^[0-9a-f]{64}$/) });
+		expect(nativeBuildStamp(root, 'rust', BINARY)?.linkerMap).toEqual({ path: `node_modules/.cache/semmetree/native-build/rust/${BINARY}.map`, sha256: expect.stringMatching(/^[0-9a-f]{64}$/) });
 		expect(unstrippedReleaseBinary(root, 'rust', BINARY)).toBe(copy);
 		write(relative(root, map), 'another map');
 		expect(() => unstrippedReleaseBinary(root, 'rust', BINARY)).toThrow(`${BINARY}.map is not the linker map its build kept`);

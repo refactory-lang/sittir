@@ -1,7 +1,7 @@
 import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { PACKAGES_DIR } from '@sittir/codegen/grammars';
+import { PACKAGES_DIR } from '@semmetree/codegen/grammars';
 
 interface PublishedManifest {
 	readonly name: string;

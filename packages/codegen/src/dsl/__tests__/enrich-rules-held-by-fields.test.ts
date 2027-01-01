@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import type { Rule } from '@sittir/model/rule';
-import { ALIAS, CHOICE, FIELD, OPTIONAL, REPEAT, SEQ, STRING, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
+import type { Rule } from '@semmetree/model/rule';
+import { ALIAS, CHOICE, FIELD, OPTIONAL, REPEAT, SEQ, STRING, SYMBOL } from '@semmetree/model/rule-types'; // @rule-type-consts
 import { isFieldType } from '../../types/runtime-shapes.ts';
 import { enrich } from '../enrich.ts';
 import { RuleWalker } from '../rule-walker.ts';

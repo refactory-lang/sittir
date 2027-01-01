@@ -2,7 +2,7 @@
  * `ArgsOf` reads every signature a builder declares, also where one infers its config's fields: matching several
  * signatures at once reads the inferred fields as `any`, which such a builder refuses.
  *
- * Compile-time only: `pnpm --filter @sittir/types type-check`.
+ * Compile-time only: `pnpm --filter @semmetree/types type-check`.
  */
 
 import type { ArgsOf, RefuseUndeclared } from '../src/index.ts';

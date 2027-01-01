@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { readPortableTable } from '@sittir/codegen/grammars';
+import { readPortableTable } from '@semmetree/codegen/grammars';
 
 describe.each(['python', 'rust', 'typescript', 'java', 'go'])('the build table of %s', (grammar) => {
 	it('names as the empty form of a slot only a kind some path builds for an empty list', () => {

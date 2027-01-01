@@ -1,4 +1,4 @@
-import python from '@sittir/python';
+import python from '@semmetree/python';
 
 const py = await python.createEngine();
 const { kinds } = py;

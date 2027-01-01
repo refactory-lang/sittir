@@ -1,7 +1,7 @@
 /**
  * Compatibility shim — local wrapper for factory probe diagnostics.
  *
- * Kept inside `@sittir/codegen` so historical script paths continue to work
+ * Kept inside `@semmetree/codegen` so historical script paths continue to work
  * without importing the separate `packages/validator` package into the codegen
  * build graph.
  */

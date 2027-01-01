@@ -8,7 +8,7 @@ members = ["rust/crates/*"]
 # member live hierarchically below the workspace root (rejected with
 # "workspace member is not hierarchically below the workspace root"),
 # which is why the workspace manifest lives at the repo root while the
-# grammar-owned native crates live under `rust/crates/sittir-{lang}`.
+# grammar-owned native crates live under `rust/crates/semmetree-{lang}`.
 
 [workspace.lints.clippy]
 pedantic = { level = "warn", priority = -1 }
@@ -99,4 +99,4 @@ napi = { version = "3.15", default-features = false, features = ["napi10"] }
 napi-derive = "3.6"
 napi-build = "2"
 stacker = "0.1"
-sittir-engine = { path = "rust/crates/sittir-engine" }
+semmetree-engine = { path = "rust/crates/semmetree-engine" }

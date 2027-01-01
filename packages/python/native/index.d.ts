@@ -333,7 +333,7 @@ export declare function arenaRenderAt(engine: object, node: number, leading: boo
 export declare function arenaRenderToFile(engine: object, owner: object, address: number, leading: boolean, trailing: boolean, path: string, create: boolean, options: object | undefined | null, read: readonly [number, number] | undefined): boolean
 
 /** r" `slotLayouts` for the node a read left that the key `node` names. */
-export declare function arenaSlotLayouts(engine: object, node: number, read: readonly [number, number] | undefined): import('@sittir/types').SlotLayoutWire[]
+export declare function arenaSlotLayouts(engine: object, node: number, read: readonly [number, number] | undefined): import('@semmetree/types').SlotLayoutWire[]
 
 /** r" `slotSeparator` for the node a read left that the key `node` names. */
 export declare function arenaSlotSeparator(engine: object, node: number, read: readonly [number, number] | undefined): import('../src/types.ts').TSKindId | null
@@ -411,10 +411,10 @@ export declare function backerParity(engine: object, source: string): BackerPari
 
 /**
  * The profile build-native built this binary with, from the
- * `SITTIR_BUILD_PROFILE` it passes the build; `undefined` for a
+ * `SMTREE_BUILD_PROFILE` it passes the build; `undefined` for a
  * binary build-native didn't build.
  */
-export declare function buildProfile(): import('@sittir/types').EngineDiagnostics['buildProfile']
+export declare function buildProfile(): import('@semmetree/types').EngineDiagnostics['buildProfile']
 
 /**
  * r" The chunk-0 offset a built blank arm's cell names
@@ -496,7 +496,7 @@ export interface EngineOptions {
   options?: object
 }
 
-/** The engine image this process mapped (`sittir_engine::loaded`). */
+/** The engine image this process mapped (`semmetree_engine::loaded`). */
 export declare function engineStamp(): EngineStamp
 
 /**
@@ -636,7 +636,7 @@ export type NodeIndex = number
  * field and each side only when it holds something. Refuses as
  * `triviaSide` does.
  */
-export declare function nodeLayout(treeId: TreeId, index: NodeIndex): { trivia?: { leading?: import('@sittir/types').WireNode[]; trailing?: import('@sittir/types').WireNode[]; inner?: import('@sittir/types').WireNode[] }; units?: import('@sittir/types').UnitSidesWire[]; slots?: import('@sittir/types').SlotLayoutWire[]; flanks?: number; trailing?: boolean; text?: string; written?: import('@sittir/types').ByteSpan; withSides?: import('@sittir/types').ByteSpan; stretches?: import('@sittir/types').ByteSpan[][] }
+export declare function nodeLayout(treeId: TreeId, index: NodeIndex): { trivia?: { leading?: import('@semmetree/types').WireNode[]; trailing?: import('@semmetree/types').WireNode[]; inner?: import('@semmetree/types').WireNode[] }; units?: import('@semmetree/types').UnitSidesWire[]; slots?: import('@semmetree/types').SlotLayoutWire[]; flanks?: number; trailing?: boolean; text?: string; written?: import('@semmetree/types').ByteSpan; withSides?: import('@semmetree/types').ByteSpan; stretches?: import('@semmetree/types').ByteSpan[][] }
 
 /**
  * Parse `source` and keep its tree, adopting its style when
@@ -676,7 +676,7 @@ export declare function planHolds(addresses: string, plan: string): Array<boolea
  * and a node the model has no route for, naming the kind, the
  * child and the index.
  */
-export declare function read(treeId: TreeId, index: NodeIndex, depth?: number | undefined | null): import('@sittir/types').WireNode
+export declare function read(treeId: TreeId, index: NodeIndex, depth?: number | undefined | null): import('@semmetree/types').WireNode
 
 /**
  * r" The bytes of a built arena entry, optionally limited to a
@@ -744,7 +744,7 @@ export declare const RECORD_RELEASED: number
  * engine's. `reads` names each read `node` names records of
  * (`refuse_other_reads`).
  */
-export declare function render(engine: object, node: import('@sittir/types').WireNode, options?: object | undefined | null, reads?: readonly (readonly number[])[] | undefined | null): string
+export declare function render(engine: object, node: import('@semmetree/types').WireNode, options?: object | undefined | null, reads?: readonly (readonly number[])[] | undefined | null): string
 
 /**
  * The node at `index` of the live tree `treeId` rendered as `render`
@@ -787,7 +787,7 @@ export declare function renderModuleHash(): string
  * whether it wrote: `create` refuses a file at the path, and
  * otherwise a file already holding the text is left untouched.
  */
-export declare function renderToFile(engine: object, node: import('@sittir/types').WireNode, path: string, create: boolean, options?: object | undefined | null, reads?: readonly (readonly number[])[] | undefined | null): boolean
+export declare function renderToFile(engine: object, node: import('@semmetree/types').WireNode, path: string, create: boolean, options?: object | undefined | null, reads?: readonly (readonly number[])[] | undefined | null): boolean
 
 /**
  * r" A side record's fields before a list's delimiters setting, each
@@ -925,7 +925,7 @@ export declare const SIDE_WORDS_SPAN: number
  * after?, separator? }`, by its slot's wire key. Refuses as
  * `triviaSide` does.
  */
-export declare function slotLayouts(treeId: TreeId, index: NodeIndex): import('@sittir/types').SlotLayoutWire[]
+export declare function slotLayouts(treeId: TreeId, index: NodeIndex): import('@semmetree/types').SlotLayoutWire[]
 
 /**
  * The separator the list at `index` of the live tree `treeId`
@@ -1012,7 +1012,7 @@ export declare function treeMemory(): { trees: number; counted: number; reported
  * trivia placement assigns it. Refuses a tree that is not live, an
  * index naming no node of it, and any other side.
  */
-export declare function triviaSide(treeId: TreeId, index: NodeIndex, side: string): import('@sittir/types').WireNode[]
+export declare function triviaSide(treeId: TreeId, index: NodeIndex, side: string): import('@semmetree/types').WireNode[]
 
 /**
  * The sides of the unit children of the node at `index` of the
@@ -1020,7 +1020,7 @@ export declare function triviaSide(treeId: TreeId, index: NodeIndex, side: strin
  * `{ slot, item, leading?, trailing?, inner? }`, by its slot's wire
  * key and its item in that slot. Refuses as `triviaSide` does.
  */
-export declare function unitSides(treeId: TreeId, index: NodeIndex): import('@sittir/types').UnitSidesWire[]
+export declare function unitSides(treeId: TreeId, index: NodeIndex): import('@semmetree/types').UnitSidesWire[]
 
 /**
  * `text`, which a render interceptor produced in JavaScript,

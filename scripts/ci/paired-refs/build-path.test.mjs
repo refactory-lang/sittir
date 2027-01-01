@@ -113,7 +113,7 @@ test('a tree descended from the build path is built as it is, a tree it applies 
 function built(root, name, stamps) {
 	const dir = join(root, name);
 	for (const [binary, stamp] of Object.entries(stamps))
-		write(dir, { [`node_modules/.cache/sittir/native-build/${binary}.json`]: JSON.stringify({ binarySha256: name, inputs: { name }, ...stamp }) });
+		write(dir, { [`node_modules/.cache/semmetree/native-build/${binary}.json`]: JSON.stringify({ binarySha256: name, inputs: { name }, ...stamp }) });
 	return { name, dir };
 }
 
@@ -122,14 +122,14 @@ test('the stamps hold every tree to one build path: a tree built as it is on the
 	try {
 		const copy = { path: 'kept', sha256: 'kept' };
 		const after = { profile: 'release', unstripped: copy, config: { 'b.toml': 'b', 'a.toml': 'a' } };
-		const base = built(root, 'base', { 'regex/sittir-regex.linux-x64-gnu.node': after, 'rust/sittir-rust.linux-x64-gnu.node': after });
-		const feature = built(root, 'feature', { 'regex/sittir-regex.linux-x64-gnu.node': { ...after, config: { 'a.toml': 'a', 'b.toml': 'b' } } });
+		const base = built(root, 'base', { 'regex/semmetree-regex.linux-x64-gnu.node': after, 'rust/semmetree-rust.linux-x64-gnu.node': after });
+		const feature = built(root, 'feature', { 'regex/semmetree-regex.linux-x64-gnu.node': { ...after, config: { 'a.toml': 'a', 'b.toml': 'b' } } });
 		const fact = holdOnePath([base, feature]);
 		assert.deepEqual(fact, { profile: 'release', keptUnstrippedCopy: true, config: { 'a.toml': 'a', 'b.toml': 'b' } });
 
-		const atLink = built(root, 'master', { 'regex/sittir-regex.linux-x64-gnu.node': { profile: 'release', config: { ...after.config, CARGO_PROFILE_RELEASE_STRIP: 'symbols' } } });
-		assert.throws(() => holdOnePath([base, atLink]), /built on 2 build paths:[\s\S]*master regex\/sittir-regex/);
-		const uncopied = built(root, 'lean', { 'regex/sittir-regex.linux-x64-gnu.node': { profile: 'release', config: after.config } });
+		const atLink = built(root, 'master', { 'regex/semmetree-regex.linux-x64-gnu.node': { profile: 'release', config: { ...after.config, CARGO_PROFILE_RELEASE_STRIP: 'symbols' } } });
+		assert.throws(() => holdOnePath([base, atLink]), /built on 2 build paths:[\s\S]*master regex\/semmetree-regex/);
+		const uncopied = built(root, 'lean', { 'regex/semmetree-regex.linux-x64-gnu.node': { profile: 'release', config: after.config } });
 		assert.throws(() => holdOnePath([feature, uncopied]), /built on 2 build paths/);
 		assert.throws(() => holdOnePath([{ name: 'empty', dir: join(root, 'empty') }]), /no native build stamp/);
 

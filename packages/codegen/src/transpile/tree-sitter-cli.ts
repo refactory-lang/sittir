@@ -99,7 +99,7 @@ export function wasmToolchainInstalled(env: NodeJS.ProcessEnv = process.env): bo
 }
 
 function installWasmToolchain(): void {
-	const dir = mkdtempSync(join(tmpdir(), 'sittir-wasm-toolchain-'));
+	const dir = mkdtempSync(join(tmpdir(), 'semmetree-wasm-toolchain-'));
 	try {
 		writeFileSync(join(dir, 'grammar.js'), TOOLCHAIN_PROBE_GRAMMAR);
 		runTreeSitterCli(['generate'], dir, 'inherit');
@@ -161,7 +161,7 @@ function meetsFloor(version: string, floor: string): boolean {
 }
 
 function runsGrammarWith(runtime: string): string {
-	return `tree-sitter runs grammar.sittir.ts with ${parse(runtime).dir === '' ? `the \`${runtime}\` on PATH` : runtime}`;
+	return `tree-sitter runs grammar.smtree.ts with ${parse(runtime).dir === '' ? `the \`${runtime}\` on PATH` : runtime}`;
 }
 
 export function grammarRuntimeViolation(runtime: string, version: string, floor?: string): string | undefined {
@@ -170,7 +170,7 @@ export function grammarRuntimeViolation(runtime: string, version: string, floor?
 	if (name !== 'node' && name !== 'bun') return undefined;
 	const least = floor ?? RUNTIME_FLOORS[name];
 	if (meetsFloor(version, least)) return undefined;
-	return `${runsGrammarWith(runtime)}, which is ${version}; sittir needs ${name} ${least}`;
+	return `${runsGrammarWith(runtime)}, which is ${version}; semmetree needs ${name} ${least}`;
 }
 
 export function runtimeVersion(runtime: string): string {
@@ -184,7 +184,7 @@ export function runtimeVersion(runtime: string): string {
 
 export function assertBunFloor(version: string | undefined = process.versions.bun): void {
 	if (version === undefined || meetsFloor(version, RUNTIME_FLOORS.bun)) return;
-	throw new Error(`sittir needs bun ${RUNTIME_FLOORS.bun}, and this is bun ${version}`);
+	throw new Error(`semmetree needs bun ${RUNTIME_FLOORS.bun}, and this is bun ${version}`);
 }
 
 export function assertGrammarRuntime(): void {

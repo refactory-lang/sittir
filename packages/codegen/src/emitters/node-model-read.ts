@@ -1,4 +1,4 @@
-import type { NodeModelSlot } from '@sittir/model/node-model';
+import type { NodeModelSlot } from '@semmetree/model/node-model';
 import type { FactorySlotMeta } from '../compiler/model/factory-map.ts';
 import { storageCollapsesMultiplicity } from '../compiler/model/node-map.ts';
 

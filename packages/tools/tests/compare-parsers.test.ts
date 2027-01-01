@@ -2,7 +2,7 @@ import { mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { sourceSpans } from '@sittir/common';
+import { sourceSpans } from '@semmetree/common';
 import { load } from '../src/codegen-surface.ts';
 import { compareParsers, createSpanComparison, formatParserComparison, namedSpans, type NamedSpan } from '../src/compare/parsers.ts';
 import { repoTreeNamed } from '../src/compare/repo-tree.ts';
@@ -77,7 +77,7 @@ describe('a source with characters of more than one byte', () => {
 
 	it('spans its nodes in bytes', async () => {
 		const { languageOf, treeParser } = await load('engineLoader');
-		using parser = treeParser(await languageOf(repoTreeNamed('HEAD').read('packages/rust/.sittir/parser.wasm')));
+		using parser = treeParser(await languageOf(repoTreeNamed('HEAD').read('packages/rust/.smtree/parser.wasm')));
 		using tree = parser.parse(source);
 		const [, item] = namedSpans(tree.root, sourceSpans(source)).children;
 		expect(item).toMatchObject({ kind: 'function_item', start: bytesBefore('fn'), end: bytesBefore('}') + 1 });

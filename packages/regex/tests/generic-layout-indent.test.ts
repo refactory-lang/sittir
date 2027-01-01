@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import type { Engine, LanguageAPI } from '@sittir/types';
-import { createEngine } from '@sittir/common';
+import type { Engine, LanguageAPI } from '@semmetree/types';
+import { createEngine } from '@semmetree/common';
 import regex from '../src/index.ts';
 
 describe('the shared layout options on a grammar-independent engine', () => {

@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { withDslGlobals } from '../../dsl/evaluate.ts';
 import { enrich, getEnrichWordMatcher } from '../../dsl/enrich.ts';
 import { allGrammars, grammarPackage, grammarPackageDir } from '../../grammars.ts';
-import { BASE_ENTRY } from '@sittir/model/grammars';
+import { BASE_ENTRY } from '@semmetree/model/grammars';
 import { compileGrammar } from '../compile.ts';
 
 const shapeOf = (matcher: RegExp | undefined) => (matcher === undefined ? undefined : { source: matcher.source, flags: matcher.flags });

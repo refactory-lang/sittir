@@ -10,10 +10,10 @@
 // as another form than a call of any other name, so that name is not the one
 // edited.
 import { expect, it } from 'vitest';
-import type { QueryPlan, QuerySlotEntry, SlotSubject } from '@sittir/types';
-import { createEngine } from '@sittir/common';
-import { allGrammars } from '@sittir/codegen/grammars';
-import { holds, planSubjects, type PlanSubjects } from '@sittir/model/plan-holds';
+import type { QueryPlan, QuerySlotEntry, SlotSubject } from '@semmetree/types';
+import { createEngine } from '@semmetree/common';
+import { allGrammars } from '@semmetree/codegen/grammars';
+import { holds, planSubjects, type PlanSubjects } from '@semmetree/model/plan-holds';
 import { recordItems, storedItems, storedNodeOf } from '../../common/src/query.ts';
 import { storedRecordOf } from '../../common/src/record-walk.ts';
 import { handleArenaOf } from '../../common/src/built-ref.ts';

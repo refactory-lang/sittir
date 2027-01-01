@@ -1,4 +1,4 @@
-import type { PortableBuildTable, PortablePreset } from '@sittir/model/portable-table';
+import type { PortableBuildTable, PortablePreset } from '@semmetree/model/portable-table';
 
 export interface ListPresetInput {
 	readonly table: PortableBuildTable;

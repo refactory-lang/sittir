@@ -1,6 +1,6 @@
 /** What the engine API adds around the language's own builders, guards and render, on the real rust package. */
 import { performance } from 'node:perf_hooks';
-const WT = process.env.SITTIR_ROOT ?? process.cwd();
+const WT = process.env.SMTREE_ROOT ?? process.cwd();
 process.env.NODE_ENV ??= 'production';
 const { createEngine } = await import(`${WT}/packages/common/src/index.ts`);
 const { inEngine, engineOf } = await import(`${WT}/packages/common/src/engine-scope.ts`);

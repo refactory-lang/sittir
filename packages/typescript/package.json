@@ -1,5 +1,5 @@
 {
-	"name": "@sittir/typescript",
+	"name": "@semmetree/typescript",
 	"version": "0.1.0",
 	"description": "Typed TypeScript IR builder — node kinds from tree-sitter-typescript grammar",
 	"keywords": [
@@ -41,14 +41,14 @@
 		"test": "vitest run",
 		"test:coverage": "vitest run --coverage",
 		"type-check": "tsrs --noEmit",
-		"type-check:grammar": "tsrs -p tsconfig.grammar-sittir.json"
+		"type-check:grammar": "tsrs -p tsconfig.grammar-smtree.json"
 	},
 	"dependencies": {
-		"@sittir/types": "workspace:*",
-		"@sittir/common": "workspace:*"
+		"@semmetree/types": "workspace:*",
+		"@semmetree/common": "workspace:*"
 	},
 	"devDependencies": {
-		"@sittir/model": "workspace:*",
+		"@semmetree/model": "workspace:*",
 		"@types/node": "^25.6.0",
 		"tree-sitter-typescript": "^0.23.2"
 	},
@@ -56,8 +56,8 @@
 		"bun": ">=1.5.0",
 		"node": ">=26.0.0"
 	},
-	"//native": "Native artifacts are grammar-local implementation details for @sittir/typescript, built from rust/crates/sittir-typescript: native/ holds the loader and its typings, and each platform's binary ships in its own sittir-typescript-<platform> package with the engine and std it links.",
-	"sittir": {
+	"//native": "Native artifacts are grammar-local implementation details for @semmetree/typescript, built from rust/crates/semmetree-typescript: native/ holds the loader and its typings, and each platform's binary ships in its own semmetree-typescript-<platform> package with the engine and std it links.",
+	"semmetree": {
 		"stable": true,
 		"displayName": "TypeScript"
 	}

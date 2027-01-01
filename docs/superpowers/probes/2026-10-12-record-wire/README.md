@@ -1,7 +1,7 @@
 # Arena storage workflow measurements
 
-`sittir tool bench-storage`, which took every measurement below, is removed. Its
-workloads are kinds of the paired runner, `sittir tool paired-refs`:
+`semmetree tool bench-storage`, which took every measurement below, is removed. Its
+workloads are kinds of the paired runner, `semmetree tool paired-refs`:
 
 | Workload here | Paired-refs kind | Rows |
 | --- | --- | --- |
@@ -16,7 +16,7 @@ with no depth bound or after-shallow read, so the hydration rows cover all of it
 Run the kinds with `node packages/cli/dist/cli.js tool paired-refs <name>=<tree> ... --kinds
 hydration validation library`. The commands below record how these results were taken.
 
-Without `--validation`, `sittir tool bench-storage` measures the native workflow over the upstream and
+Without `--validation`, `semmetree tool bench-storage` measures the native workflow over the upstream and
 local corpora used by the storage parity test. It parses fresh syntax trees,
 hydrates records to the requested depth in Rust, then renders using native
 record addresses. It never constructs JavaScript node views or requests node

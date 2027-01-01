@@ -7,9 +7,9 @@
 // also equals the copy detached after it was made, with a node its template
 // alone writes detached as well.
 import { afterAll, describe, expect, it } from 'vitest';
-import { detachCoordinate, detachCoordinates } from '@sittir/common';
-import { readStored, TREE, treeTokenOf, type TreeToken } from '@sittir/common/utils';
-import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
+import { detachCoordinate, detachCoordinates } from '@semmetree/common';
+import { readStored, TREE, treeTokenOf, type TreeToken } from '@semmetree/common/utils';
+import { FULL_PIPELINE_TIMEOUT } from '@semmetree/model/timeouts';
 import {
 	buildReadHandle,
 	disposeNativeEngines,

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
-import { PLAIN_KINDS, toDetachedNodeData } from '@sittir/common/utils';
+import { createEngine } from '@semmetree/common';
+import { PLAIN_KINDS, toDetachedNodeData } from '@semmetree/common/utils';
 import python from '../src/index.ts';
 import { coerceToExecStatement, coerceToString } from '../src/factories/coerce.ts';
 

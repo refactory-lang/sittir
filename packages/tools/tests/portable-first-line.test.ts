@@ -1,16 +1,16 @@
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { REPO_ROOT } from '@sittir/codegen/grammars';
+import { REPO_ROOT } from '@semmetree/codegen/grammars';
 import { describe, expect, it } from 'vitest';
 import { parseTypeCheckDiagnostics, tsrsOutput } from '../../codegen/src/typecheck.ts';
 
 const packagePath = (path: string): string => join(REPO_ROOT, 'packages', path);
 
 function errorsOf(grammar: string, map: string, lines: readonly string[], before: readonly string[] = []): readonly string[] {
-	const dir = mkdtempSync(join(tmpdir(), 'sittir-first-line-'));
+	const dir = mkdtempSync(join(tmpdir(), 'semmetree-first-line-'));
 	try {
-		const compilerOptions = { strict: true, noEmit: true, allowImportingTsExtensions: true, target: 'esnext', module: 'esnext', moduleResolution: 'bundler', skipLibCheck: true, types: ['node'], typeRoots: [join(REPO_ROOT, 'node_modules/@types')], paths: { '@sittir/types': [packagePath('types/src/index.ts')], '@sittir/common': [packagePath('common/src/index.ts')], '@sittir/common/*': [packagePath('common/src/*')] } };
+		const compilerOptions = { strict: true, noEmit: true, allowImportingTsExtensions: true, target: 'esnext', module: 'esnext', moduleResolution: 'bundler', skipLibCheck: true, types: ['node'], typeRoots: [join(REPO_ROOT, 'node_modules/@types')], paths: { '@semmetree/types': [packagePath('types/src/index.ts')], '@semmetree/common': [packagePath('common/src/index.ts')], '@semmetree/common/*': [packagePath('common/src/*')] } };
 		writeFileSync(join(dir, 'tsconfig.json'), JSON.stringify({ compilerOptions, files: [...before.map(packagePath), 'program.ts'] }));
 		writeFileSync(join(dir, 'package.json'), '{"type":"module"}');
 		writeFileSync(join(dir, 'program.ts'), [`import type * as V from '${packagePath('types/src/vocabulary/index.ts')}';`, `import type { ${map} as M } from '${packagePath(`${grammar}/src/portable/map.ts`)}';`, ...lines, ''].join('\n'));

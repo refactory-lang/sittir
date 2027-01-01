@@ -1,18 +1,18 @@
 import { EMPTY_SEPARATOR_TOKEN, SEPARATOR_LABEL } from '../../dsl/primitives/spacing.ts';
 import { emitShapeFailure } from '../diagnostics/emit-diagnostics.ts';
-import type { SpacingAddress } from '@sittir/model/spacing';
+import type { SpacingAddress } from '@semmetree/model/spacing';
 import {
 	comparePreferencePaths,
 	parsePreferencePath,
 	type PreferenceSegment
 } from '../../dsl/primitives/preference-path.ts';
-import { findEntryForKindName, type KindEntryLike } from '@sittir/model/symbol-table';
+import { findEntryForKindName, type KindEntryLike } from '@semmetree/model/symbol-table';
 import type { NodeMap } from '../types.ts';
 import { displayNameOf } from './display-name.ts';
 import { AbstractAssembledCompound, AssembledSupertype, storageNodeOf, writtenWordOf, type AssembledNonterminal } from './node-map.ts';
 import type { AddressLabel, PathDeclaration } from '../../dsl/wire/options-block.ts';
 import type { SupertypeMembers } from './supertype-members.ts';
-import type { SeamOrigin } from '@sittir/model/rule';
+import type { SeamOrigin } from '@semmetree/model/rule';
 import type { EdgeArm } from './render-rules.ts';
 
 export interface SiteAddressInput {

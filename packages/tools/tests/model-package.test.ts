@@ -6,7 +6,7 @@ import { describe, expect, it } from 'vitest';
 import { forwardedSubpaths, moduleSpecifiersOf, unforwardedExportGaps } from '../src/native-pack.ts';
 
 const REPO = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
-const MODEL = '@sittir/model';
+const MODEL = '@semmetree/model';
 const PACKAGES = join(REPO, 'packages');
 
 interface Manifest {
@@ -47,8 +47,8 @@ const namesModel = (from: string, specifier: string): boolean =>
 	specifier.startsWith(`${MODEL}/`) || (specifier.startsWith('.') && resolve(dirname(from), specifier).startsWith(join(PACKAGES, 'model', 'src')));
 
 const namesCommon = (from: string, specifier: string): boolean =>
-	specifier === '@sittir/common' ||
-	specifier.startsWith('@sittir/common/') ||
+	specifier === '@semmetree/common' ||
+	specifier.startsWith('@semmetree/common/') ||
 	(specifier.startsWith('.') && resolve(dirname(from), specifier).startsWith(join(PACKAGES, 'common', 'src')));
 
 const specifierOf = (statement: ts.ImportDeclaration | ts.ExportDeclaration): string | undefined =>
@@ -90,7 +90,7 @@ function reExportsOfModel(file: string): string[] {
 
 const RULE_MODEL = ['rule', 'rule-types', 'spacing', 'rule-annotations-brand'];
 
-const GRAMMAR_ENTRIES = ['grammar.sittir.ts', 'grammar.bindings.ts'];
+const GRAMMAR_ENTRIES = ['grammar.smtree.ts', 'grammar.bindings.ts'];
 
 const namesRuleModel = (from: string, specifier: string): boolean =>
 	RULE_MODEL.some((name) => specifier === `${MODEL}/${name}` || (specifier.startsWith('.') && resolve(dirname(from), specifier) === join(PACKAGES, 'model', 'src', `${name}.ts`)));
@@ -124,21 +124,21 @@ describe('the scan of the packages', () => {
 	});
 });
 
-describe('@sittir/model', () => {
-	it('is published and depends on @sittir/types only', () => {
+describe('@semmetree/model', () => {
+	it('is published and depends on @semmetree/types only', () => {
 		const model = manifest();
 		expect(model.private).not.toBe(true);
-		expect(Object.keys(model.dependencies ?? {})).toEqual(['@sittir/types']);
+		expect(Object.keys(model.dependencies ?? {})).toEqual(['@semmetree/types']);
 		const others = [model.devDependencies, model.peerDependencies, model.optionalDependencies].flatMap((field) => Object.keys(field ?? {}));
-		expect(others.filter((name) => name.startsWith('@sittir/'))).toEqual([]);
+		expect(others.filter((name) => name.startsWith('@semmetree/'))).toEqual([]);
 	});
 
-	it('is re-exported by no module except a forward from @sittir/common', () => {
+	it('is re-exported by no module except a forward from @semmetree/common', () => {
 		const found = modules().flatMap((file) => reExportsOfModel(file).map((name) => `${relative(REPO, file)}: ${name}`));
 		expect(found).toEqual([]);
 	});
 
-	it('is where codegen and tools import its declarations from, never through @sittir/common', () => {
+	it('is where codegen and tools import its declarations from, never through @semmetree/common', () => {
 		const declared = declaredByModel();
 		expect(declared.size).toBeGreaterThan(0);
 		const found = ['codegen', 'tools'].flatMap((name) =>
@@ -169,7 +169,7 @@ describe('@sittir/model', () => {
 		expect(found).toEqual([]);
 	});
 
-	it('publishes exactly the subpaths @sittir/common forwards', () => {
+	it('publishes exactly the subpaths @semmetree/common forwards', () => {
 		const forwarded = forwardedSubpaths(MODEL, join(PACKAGES, 'common', 'src'));
 		expect(Object.keys(manifest().publishConfig?.exports ?? {}).sort()).toEqual(forwarded);
 		expect(unforwardedExportGaps(['./arms', './render-body'], forwarded)).toEqual(['./render-body: published but forwarded by nothing']);
@@ -182,32 +182,32 @@ describe('@sittir/model', () => {
 	});
 
 	it('names each module of the rule model however it is imported', () => {
-		const from = join(PACKAGES, 'go', 'grammar.sittir.ts');
+		const from = join(PACKAGES, 'go', 'grammar.smtree.ts');
 		const text = [
-			"import type { A } from '@sittir/model/rule';",
-			"export type B = import('@sittir/model/rule-types').B;",
+			"import type { A } from '@semmetree/model/rule';",
+			"export type B = import('@semmetree/model/rule-types').B;",
 			"const c = await import('../model/src/spacing.ts');",
-			"export { d } from '@sittir/model/rule-annotations-brand';",
-			"import type { E } from '@sittir/model/grammar-json';"
+			"export { d } from '@semmetree/model/rule-annotations-brand';",
+			"import type { E } from '@semmetree/model/grammar-json';"
 		].join('\n');
 		expect(moduleSpecifiersOf(text).filter((specifier) => namesRuleModel(from, specifier))).toEqual([
-			'@sittir/model/rule',
-			'@sittir/model/rule-types',
+			'@semmetree/model/rule',
+			'@semmetree/model/rule-types',
 			'../model/src/spacing.ts',
-			'@sittir/model/rule-annotations-brand'
+			'@semmetree/model/rule-annotations-brand'
 		]);
 	});
 
 	it('reads a forward however it is written', () => {
 		const text = [
-			"export { a } from '@sittir/model/a';",
-			"export * from '@sittir/model/b';",
-			"export * as C from '@sittir/model/c';",
-			"export type * as D from '@sittir/model/d';",
-			"import { e } from '@sittir/model/e';",
-			"export type F = import('@sittir/model/f').F;",
-			"const g = await import('@sittir/model/g');"
+			"export { a } from '@semmetree/model/a';",
+			"export * from '@semmetree/model/b';",
+			"export * as C from '@semmetree/model/c';",
+			"export type * as D from '@semmetree/model/d';",
+			"import { e } from '@semmetree/model/e';",
+			"export type F = import('@semmetree/model/f').F;",
+			"const g = await import('@semmetree/model/g');"
 		].join('\n');
-		expect(moduleSpecifiersOf(text)).toEqual(['a', 'b', 'c', 'd', 'e', 'f', 'g'].map((name) => `@sittir/model/${name}`));
+		expect(moduleSpecifiersOf(text)).toEqual(['a', 'b', 'c', 'd', 'e', 'f', 'g'].map((name) => `@semmetree/model/${name}`));
 	});
 });

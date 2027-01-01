@@ -7,13 +7,13 @@ import { assertBunFloor, ensureWasmToolchain, grammarRuntime, grammarRuntimeViol
 describe('grammarRuntimeViolation', () => {
 	it('reads its floors from the codegen package engines', () => {
 		expect(grammarRuntimeViolation('node', 'v25.9.0')).toContain('>=26.0.0');
-		expect(grammarRuntimeViolation('bun', '1.4.5')).toBe('tree-sitter runs grammar.sittir.ts with the `bun` on PATH, which is 1.4.5; sittir needs bun >=1.5.0');
+		expect(grammarRuntimeViolation('bun', '1.4.5')).toBe('tree-sitter runs grammar.smtree.ts with the `bun` on PATH, which is 1.4.5; semmetree needs bun >=1.5.0');
 		expect(grammarRuntimeViolation('bun', '1.5.0')).toBeUndefined();
 	});
 
 	it('knows a runtime named by its path, and has no floor for one it does not know', () => {
 		expect(grammarRuntimeViolation('/opt/old/node', 'v20.0.0', '>=26.0.0')).toBe(
-			'tree-sitter runs grammar.sittir.ts with /opt/old/node, which is v20.0.0; sittir needs node >=26.0.0'
+			'tree-sitter runs grammar.smtree.ts with /opt/old/node, which is v20.0.0; semmetree needs node >=26.0.0'
 		);
 		expect(grammarRuntimeViolation('deno', '1.0.0')).toBeUndefined();
 	});
@@ -27,13 +27,13 @@ describe('grammarRuntimeViolation', () => {
 	it('names a runtime that does not start, and the way to choose another', () => {
 		expect(runtimeVersion(process.execPath)).toMatch(/^v?\d+\./);
 		expect(() => runtimeVersion('no-such-runtime')).toThrow(
-			/^tree-sitter runs grammar\.sittir\.ts with the `no-such-runtime` on PATH, which did not start \(.+\); install it, or name another runtime with TREE_SITTER_JS_RUNTIME$/
+			/^tree-sitter runs grammar\.smtree\.ts with the `no-such-runtime` on PATH, which did not start \(.+\); install it, or name another runtime with TREE_SITTER_JS_RUNTIME$/
 		);
 	});
 
 	it.each(['v20.19.0', 'v22.20.0', 'v24.12.0', 'v25.9.9'])('refuses %s below 26', (version) => {
 		expect(grammarRuntimeViolation('node', version, '>=26.0.0')).toBe(
-			`tree-sitter runs grammar.sittir.ts with the \`node\` on PATH, which is ${version}; sittir needs node >=26.0.0`
+			`tree-sitter runs grammar.smtree.ts with the \`node\` on PATH, which is ${version}; semmetree needs node >=26.0.0`
 		);
 	});
 
@@ -44,7 +44,7 @@ describe('grammarRuntimeViolation', () => {
 
 describe('assertBunFloor', () => {
 	it.each(['1.4.5', '1.4.99', '0.9.0'])('refuses bun %s', (version) => {
-		expect(() => assertBunFloor(version)).toThrow(`sittir needs bun >=1.5.0, and this is bun ${version}`);
+		expect(() => assertBunFloor(version)).toThrow(`semmetree needs bun >=1.5.0, and this is bun ${version}`);
 	});
 
 	it.each(['1.5.0', '1.5.1', '1.10.0', '2.0.0'])('accepts bun %s', (version) => {
@@ -104,7 +104,7 @@ describe('the wasm toolchain identity', () => {
 	};
 
 	beforeEach(() => {
-		cache = mkdtempSync(join(tmpdir(), 'sittir-wasm-toolchain-'));
+		cache = mkdtempSync(join(tmpdir(), 'semmetree-wasm-toolchain-'));
 		env = { XDG_CACHE_HOME: cache };
 		install(join(cache, 'tree-sitter', 'wasi-sdk'), '34.0');
 		install(join(cache, 'tree-sitter', 'binaryen'), '132');

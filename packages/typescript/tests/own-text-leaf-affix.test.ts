@@ -4,7 +4,7 @@
 // A slot that holds such a leaf still takes either form.
 import { describe, expect, it } from 'vitest';
 import typescript from '../src/index.ts';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 
 const ir = (await createEngine(typescript)).build;
 
