@@ -299,9 +299,10 @@ A list of values without parentheses holds `:=` only as the subject of a
 `match`. After `return`, `yield`, `del`, `raise`, `in` and `=`, and in an
 f-string, the narrower copy stands, shown as `expression_list`.
 
-Upstream also takes a `pattern_list` after `=` and in an f-string, because its
-`expression_list` has no `*a`. Ours has, so the arm fits nothing else, and it
-read values as patterns: `x += *a, (b, c)`. It is left out.
+Upstream also takes a `pattern_list` after `=` and in an f-string. Whatever fits
+it fits `expression_list` too, so which of the two a value read as hung on the
+order of the rules, and `x += *a, (b, c)` read as a pattern here. The arm is
+left out.
 
 ### `assignment` (`packages/python/grammar.smtree.ts`, `rules`)
 

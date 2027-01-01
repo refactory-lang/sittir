@@ -227283,7 +227283,7 @@
     "wrappedText": "@classmethod\n\nclass C:\n  @d(1)\n  @e[2].f.g\n  def f():\n    g\n\n  @f()\n  async def f():\n    g"
   },
   {
-    "expectedOutput": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n  return answer;\n\n\ndef foo(answer: (p := 42) = 5):\n  return answer;\n\n\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n",
+    "expectedOutput": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n    return answer;\n\n\ndef foo(answer: (p := 42) = 5):\n    return answer;\n\n\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n",
     "grammar": "python",
     "input": {
       "$_layout": {},
@@ -227497,6 +227497,13 @@
           }
         },
         {
+          "$_layout": {
+            "trivia": {
+              "trailing": [
+                133
+              ]
+            }
+          },
           "$type": 173,
           "_async": false,
           "_body": {
@@ -227565,6 +227572,13 @@
           }
         },
         {
+          "$_layout": {
+            "trivia": {
+              "trailing": [
+                133
+              ]
+            }
+          },
           "$type": 173,
           "_async": false,
           "_body": {
@@ -227767,18 +227781,18 @@
     },
     "kind": "render",
     "pattern": "module",
-    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n  return answer;\ndef foo(answer: (p := 42) = 5):\n  return answer;\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
+    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n    return answer;\n\n\ndef foo(answer: (p := 42) = 5):\n    return answer;\n\n\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
   },
   {
     "edits": [],
     "expectedReparseTree": "(module statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (parenthesized_expression expression: (named_expression left: (identifier) right: (identifier))))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (parenthesized_expression expression: (named_expression left: (identifier) right: (call callee: (identifier) arguments: (argument_list arguments: (argument_list_elements item: (identifier)))))))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (call callee: (identifier) arguments: (argument_list arguments: (argument_list_elements item: (keyword_argument parameter: (identifier) value: (parenthesized_expression expression: (named_expression left: (identifier) right: (call callee: (identifier) arguments: (argument_list arguments: (argument_list_elements item: (identifier)))))))))))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (assignment_untyped left: (identifier) right: (parenthesized_expression expression: (named_expression left: (identifier) right: (call callee: (identifier) arguments: (argument_list arguments: (argument_list_elements item: (identifier))))))))) (newline)) statements: (function_definition name: (identifier) parameters: (parameters elements: (parameters_elements item: (default_parameter name: (identifier) default: (parenthesized_expression expression: (named_expression left: (identifier) right: (integer_decimal_plain)))))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (return_statement (identifier))) (newline)) (dedent)))) statements: (function_definition name: (identifier) parameters: (parameters elements: (parameters_elements item: (typed_default_parameter name: (identifier) type: (type (parenthesized_expression expression: (named_expression left: (identifier) right: (integer_decimal_plain)))) default: (integer_decimal_plain)))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (return_statement (identifier))) (newline)) (dedent)))) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (call callee: (identifier) arguments: (argument_list arguments: (argument_list_elements item: (named_expression left: (identifier) right: (integer_decimal_plain)) item: (keyword_argument parameter: (identifier) value: (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)))))))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (parenthesized_expression expression: (named_expression left: (identifier) right: (parenthesized_expression expression: (named_expression left: (identifier) right: (parenthesized_expression expression: (named_expression left: (identifier) right: (integer_decimal_plain))))))))) (newline)))",
-    "expectedSourceOut": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n  return answer;\n\n\ndef foo(answer: (p := 42) = 5):\n  return answer;\n\n\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n",
+    "expectedSourceOut": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n    return answer;\n\n\ndef foo(answer: (p := 42) = 5):\n    return answer;\n\n\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n",
     "grammar": "python",
     "kind": "roundtrip",
     "pattern": "module",
-    "sourceIn": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n  return answer;\ndef foo(answer: (p := 42) = 5):\n  return answer;\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n",
+    "sourceIn": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n    return answer;\n\n\ndef foo(answer: (p := 42) = 5):\n    return answer;\n\n\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n",
     "wrappedOffset": 0,
-    "wrappedText": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n  return answer;\n\n\ndef foo(answer: (p := 42) = 5):\n  return answer;\n\n\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
+    "wrappedText": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n    return answer;\n\n\ndef foo(answer: (p := 42) = 5):\n    return answer;\n\n\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
   },
   {
     "expectedOutput": "(a := x)\n",
@@ -227814,7 +227828,7 @@
     },
     "kind": "render",
     "pattern": "_simple_statements",
-    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n  return answer;\ndef foo(answer: (p := 42) = 5):\n  return answer;\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
+    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n    return answer;\n\n\ndef foo(answer: (p := 42) = 5):\n    return answer;\n\n\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
   },
   {
     "edits": [],
@@ -227880,7 +227894,7 @@
     },
     "kind": "render",
     "pattern": "_simple_statements",
-    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n  return answer;\ndef foo(answer: (p := 42) = 5):\n  return answer;\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
+    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n    return answer;\n\n\ndef foo(answer: (p := 42) = 5):\n    return answer;\n\n\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
   },
   {
     "edits": [],
@@ -227972,7 +227986,7 @@
     },
     "kind": "render",
     "pattern": "_simple_statements",
-    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n  return answer;\ndef foo(answer: (p := 42) = 5):\n  return answer;\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
+    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n    return answer;\n\n\ndef foo(answer: (p := 42) = 5):\n    return answer;\n\n\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
   },
   {
     "edits": [],
@@ -228045,7 +228059,7 @@
     },
     "kind": "render",
     "pattern": "_simple_statements",
-    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n  return answer;\ndef foo(answer: (p := 42) = 5):\n  return answer;\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
+    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n    return answer;\n\n\ndef foo(answer: (p := 42) = 5):\n    return answer;\n\n\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
   },
   {
     "edits": [],
@@ -228082,7 +228096,7 @@
     },
     "kind": "render",
     "pattern": "_simple_statements",
-    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n  return answer;\ndef foo(answer: (p := 42) = 5):\n  return answer;\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
+    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n    return answer;\n\n\ndef foo(answer: (p := 42) = 5):\n    return answer;\n\n\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
   },
   {
     "edits": [],
@@ -228119,7 +228133,7 @@
     },
     "kind": "render",
     "pattern": "_simple_statements",
-    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n  return answer;\ndef foo(answer: (p := 42) = 5):\n  return answer;\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
+    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n    return answer;\n\n\ndef foo(answer: (p := 42) = 5):\n    return answer;\n\n\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
   },
   {
     "edits": [],
@@ -228212,7 +228226,7 @@
     },
     "kind": "render",
     "pattern": "_simple_statements",
-    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n  return answer;\ndef foo(answer: (p := 42) = 5):\n  return answer;\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
+    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n    return answer;\n\n\ndef foo(answer: (p := 42) = 5):\n    return answer;\n\n\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
   },
   {
     "edits": [],
@@ -228279,7 +228293,7 @@
     },
     "kind": "render",
     "pattern": "_simple_statements",
-    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n  return answer;\ndef foo(answer: (p := 42) = 5):\n  return answer;\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
+    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n    return answer;\n\n\ndef foo(answer: (p := 42) = 5):\n    return answer;\n\n\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
   },
   {
     "edits": [],
@@ -228323,7 +228337,7 @@
     },
     "kind": "render",
     "pattern": "simple_statements_elements",
-    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n  return answer;\ndef foo(answer: (p := 42) = 5):\n  return answer;\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
+    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n    return answer;\n\n\ndef foo(answer: (p := 42) = 5):\n    return answer;\n\n\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
   },
   {
     "edits": [],
@@ -228386,7 +228400,7 @@
     },
     "kind": "render",
     "pattern": "simple_statements_elements",
-    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n  return answer;\ndef foo(answer: (p := 42) = 5):\n  return answer;\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
+    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n    return answer;\n\n\ndef foo(answer: (p := 42) = 5):\n    return answer;\n\n\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
   },
   {
     "edits": [],
@@ -228475,7 +228489,7 @@
     },
     "kind": "render",
     "pattern": "simple_statements_elements",
-    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n  return answer;\ndef foo(answer: (p := 42) = 5):\n  return answer;\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
+    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n    return answer;\n\n\ndef foo(answer: (p := 42) = 5):\n    return answer;\n\n\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
   },
   {
     "edits": [],
@@ -228545,7 +228559,7 @@
     },
     "kind": "render",
     "pattern": "simple_statements_elements",
-    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n  return answer;\ndef foo(answer: (p := 42) = 5):\n  return answer;\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
+    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n    return answer;\n\n\ndef foo(answer: (p := 42) = 5):\n    return answer;\n\n\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
   },
   {
     "edits": [],
@@ -228579,7 +228593,7 @@
     },
     "kind": "render",
     "pattern": "simple_statements_elements",
-    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n  return answer;\ndef foo(answer: (p := 42) = 5):\n  return answer;\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
+    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n    return answer;\n\n\ndef foo(answer: (p := 42) = 5):\n    return answer;\n\n\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
   },
   {
     "edits": [],
@@ -228613,7 +228627,7 @@
     },
     "kind": "render",
     "pattern": "simple_statements_elements",
-    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n  return answer;\ndef foo(answer: (p := 42) = 5):\n  return answer;\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
+    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n    return answer;\n\n\ndef foo(answer: (p := 42) = 5):\n    return answer;\n\n\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
   },
   {
     "edits": [],
@@ -228703,7 +228717,7 @@
     },
     "kind": "render",
     "pattern": "simple_statements_elements",
-    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n  return answer;\ndef foo(answer: (p := 42) = 5):\n  return answer;\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
+    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n    return answer;\n\n\ndef foo(answer: (p := 42) = 5):\n    return answer;\n\n\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
   },
   {
     "edits": [],
@@ -228767,7 +228781,7 @@
     },
     "kind": "render",
     "pattern": "simple_statements_elements",
-    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n  return answer;\ndef foo(answer: (p := 42) = 5):\n  return answer;\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
+    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n    return answer;\n\n\ndef foo(answer: (p := 42) = 5):\n    return answer;\n\n\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
   },
   {
     "edits": [],
@@ -228802,7 +228816,7 @@
     },
     "kind": "render",
     "pattern": "expression_statement",
-    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n  return answer;\ndef foo(answer: (p := 42) = 5):\n  return answer;\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
+    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n    return answer;\n\n\ndef foo(answer: (p := 42) = 5):\n    return answer;\n\n\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
   },
   {
     "edits": [],
@@ -228856,7 +228870,7 @@
     },
     "kind": "render",
     "pattern": "expression_statement",
-    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n  return answer;\ndef foo(answer: (p := 42) = 5):\n  return answer;\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
+    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n    return answer;\n\n\ndef foo(answer: (p := 42) = 5):\n    return answer;\n\n\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
   },
   {
     "edits": [],
@@ -228936,7 +228950,7 @@
     },
     "kind": "render",
     "pattern": "expression_statement",
-    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n  return answer;\ndef foo(answer: (p := 42) = 5):\n  return answer;\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
+    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n    return answer;\n\n\ndef foo(answer: (p := 42) = 5):\n    return answer;\n\n\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
   },
   {
     "edits": [],
@@ -228997,7 +229011,7 @@
     },
     "kind": "render",
     "pattern": "expression_statement",
-    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n  return answer;\ndef foo(answer: (p := 42) = 5):\n  return answer;\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
+    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n    return answer;\n\n\ndef foo(answer: (p := 42) = 5):\n    return answer;\n\n\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
   },
   {
     "edits": [],
@@ -229078,7 +229092,7 @@
     },
     "kind": "render",
     "pattern": "expression_statement",
-    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n  return answer;\ndef foo(answer: (p := 42) = 5):\n  return answer;\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
+    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n    return answer;\n\n\ndef foo(answer: (p := 42) = 5):\n    return answer;\n\n\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
   },
   {
     "edits": [],
@@ -229133,7 +229147,7 @@
     },
     "kind": "render",
     "pattern": "expression_statement",
-    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n  return answer;\ndef foo(answer: (p := 42) = 5):\n  return answer;\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
+    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n    return answer;\n\n\ndef foo(answer: (p := 42) = 5):\n    return answer;\n\n\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
   },
   {
     "edits": [],
@@ -229165,7 +229179,7 @@
     },
     "kind": "render",
     "pattern": "parenthesized_expression",
-    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n  return answer;\ndef foo(answer: (p := 42) = 5):\n  return answer;\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
+    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n    return answer;\n\n\ndef foo(answer: (p := 42) = 5):\n    return answer;\n\n\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
   },
   {
     "edits": [],
@@ -229216,7 +229230,7 @@
     },
     "kind": "render",
     "pattern": "parenthesized_expression",
-    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n  return answer;\ndef foo(answer: (p := 42) = 5):\n  return answer;\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
+    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n    return answer;\n\n\ndef foo(answer: (p := 42) = 5):\n    return answer;\n\n\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
   },
   {
     "edits": [],
@@ -229267,7 +229281,7 @@
     },
     "kind": "render",
     "pattern": "parenthesized_expression",
-    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n  return answer;\ndef foo(answer: (p := 42) = 5):\n  return answer;\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
+    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n    return answer;\n\n\ndef foo(answer: (p := 42) = 5):\n    return answer;\n\n\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
   },
   {
     "edits": [],
@@ -229318,7 +229332,7 @@
     },
     "kind": "render",
     "pattern": "parenthesized_expression",
-    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n  return answer;\ndef foo(answer: (p := 42) = 5):\n  return answer;\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
+    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n    return answer;\n\n\ndef foo(answer: (p := 42) = 5):\n    return answer;\n\n\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
   },
   {
     "edits": [],
@@ -229350,7 +229364,7 @@
     },
     "kind": "render",
     "pattern": "parenthesized_expression",
-    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n  return answer;\ndef foo(answer: (p := 42) = 5):\n  return answer;\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
+    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n    return answer;\n\n\ndef foo(answer: (p := 42) = 5):\n    return answer;\n\n\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
   },
   {
     "edits": [],
@@ -229382,7 +229396,7 @@
     },
     "kind": "render",
     "pattern": "parenthesized_expression",
-    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n  return answer;\ndef foo(answer: (p := 42) = 5):\n  return answer;\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
+    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n    return answer;\n\n\ndef foo(answer: (p := 42) = 5):\n    return answer;\n\n\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
   },
   {
     "edits": [],
@@ -229434,7 +229448,7 @@
     },
     "kind": "render",
     "pattern": "parenthesized_expression",
-    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n  return answer;\ndef foo(answer: (p := 42) = 5):\n  return answer;\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
+    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n    return answer;\n\n\ndef foo(answer: (p := 42) = 5):\n    return answer;\n\n\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
   },
   {
     "edits": [],
@@ -229476,7 +229490,7 @@
     },
     "kind": "render",
     "pattern": "parenthesized_expression",
-    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n  return answer;\ndef foo(answer: (p := 42) = 5):\n  return answer;\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
+    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n    return answer;\n\n\ndef foo(answer: (p := 42) = 5):\n    return answer;\n\n\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
   },
   {
     "edits": [],
@@ -229508,7 +229522,7 @@
     },
     "kind": "render",
     "pattern": "parenthesized_expression",
-    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n  return answer;\ndef foo(answer: (p := 42) = 5):\n  return answer;\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
+    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n    return answer;\n\n\ndef foo(answer: (p := 42) = 5):\n    return answer;\n\n\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
   },
   {
     "edits": [],
@@ -229537,7 +229551,7 @@
     },
     "kind": "render",
     "pattern": "named_expression",
-    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n  return answer;\ndef foo(answer: (p := 42) = 5):\n  return answer;\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
+    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n    return answer;\n\n\ndef foo(answer: (p := 42) = 5):\n    return answer;\n\n\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
   },
   {
     "edits": [],
@@ -229585,7 +229599,7 @@
     },
     "kind": "render",
     "pattern": "named_expression",
-    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n  return answer;\ndef foo(answer: (p := 42) = 5):\n  return answer;\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
+    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n    return answer;\n\n\ndef foo(answer: (p := 42) = 5):\n    return answer;\n\n\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
   },
   {
     "edits": [],
@@ -229633,7 +229647,7 @@
     },
     "kind": "render",
     "pattern": "named_expression",
-    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n  return answer;\ndef foo(answer: (p := 42) = 5):\n  return answer;\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
+    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n    return answer;\n\n\ndef foo(answer: (p := 42) = 5):\n    return answer;\n\n\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
   },
   {
     "edits": [],
@@ -229681,7 +229695,7 @@
     },
     "kind": "render",
     "pattern": "named_expression",
-    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n  return answer;\ndef foo(answer: (p := 42) = 5):\n  return answer;\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
+    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n    return answer;\n\n\ndef foo(answer: (p := 42) = 5):\n    return answer;\n\n\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
   },
   {
     "edits": [],
@@ -229710,7 +229724,7 @@
     },
     "kind": "render",
     "pattern": "named_expression",
-    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n  return answer;\ndef foo(answer: (p := 42) = 5):\n  return answer;\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
+    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n    return answer;\n\n\ndef foo(answer: (p := 42) = 5):\n    return answer;\n\n\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
   },
   {
     "edits": [],
@@ -229739,7 +229753,7 @@
     },
     "kind": "render",
     "pattern": "named_expression",
-    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n  return answer;\ndef foo(answer: (p := 42) = 5):\n  return answer;\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
+    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n    return answer;\n\n\ndef foo(answer: (p := 42) = 5):\n    return answer;\n\n\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
   },
   {
     "edits": [],
@@ -229768,7 +229782,7 @@
     },
     "kind": "render",
     "pattern": "named_expression",
-    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n  return answer;\ndef foo(answer: (p := 42) = 5):\n  return answer;\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
+    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n    return answer;\n\n\ndef foo(answer: (p := 42) = 5):\n    return answer;\n\n\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
   },
   {
     "edits": [],
@@ -229817,7 +229831,7 @@
     },
     "kind": "render",
     "pattern": "named_expression",
-    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n  return answer;\ndef foo(answer: (p := 42) = 5):\n  return answer;\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
+    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n    return answer;\n\n\ndef foo(answer: (p := 42) = 5):\n    return answer;\n\n\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
   },
   {
     "edits": [],
@@ -229856,7 +229870,7 @@
     },
     "kind": "render",
     "pattern": "named_expression",
-    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n  return answer;\ndef foo(answer: (p := 42) = 5):\n  return answer;\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
+    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n    return answer;\n\n\ndef foo(answer: (p := 42) = 5):\n    return answer;\n\n\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
   },
   {
     "edits": [],
@@ -229885,7 +229899,7 @@
     },
     "kind": "render",
     "pattern": "named_expression",
-    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n  return answer;\ndef foo(answer: (p := 42) = 5):\n  return answer;\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
+    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n    return answer;\n\n\ndef foo(answer: (p := 42) = 5):\n    return answer;\n\n\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
   },
   {
     "edits": [],
@@ -229926,7 +229940,7 @@
     },
     "kind": "render",
     "pattern": "call",
-    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n  return answer;\ndef foo(answer: (p := 42) = 5):\n  return answer;\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
+    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n    return answer;\n\n\ndef foo(answer: (p := 42) = 5):\n    return answer;\n\n\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
   },
   {
     "edits": [],
@@ -230003,7 +230017,7 @@
     },
     "kind": "render",
     "pattern": "call",
-    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n  return answer;\ndef foo(answer: (p := 42) = 5):\n  return answer;\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
+    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n    return answer;\n\n\ndef foo(answer: (p := 42) = 5):\n    return answer;\n\n\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
   },
   {
     "edits": [],
@@ -230044,7 +230058,7 @@
     },
     "kind": "render",
     "pattern": "call",
-    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n  return answer;\ndef foo(answer: (p := 42) = 5):\n  return answer;\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
+    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n    return answer;\n\n\ndef foo(answer: (p := 42) = 5):\n    return answer;\n\n\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
   },
   {
     "edits": [],
@@ -230085,7 +230099,7 @@
     },
     "kind": "render",
     "pattern": "call",
-    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n  return answer;\ndef foo(answer: (p := 42) = 5):\n  return answer;\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
+    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n    return answer;\n\n\ndef foo(answer: (p := 42) = 5):\n    return answer;\n\n\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
   },
   {
     "edits": [],
@@ -230163,7 +230177,7 @@
     },
     "kind": "render",
     "pattern": "call",
-    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n  return answer;\ndef foo(answer: (p := 42) = 5):\n  return answer;\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
+    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n    return answer;\n\n\ndef foo(answer: (p := 42) = 5):\n    return answer;\n\n\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
   },
   {
     "edits": [],
@@ -230197,7 +230211,7 @@
     },
     "kind": "render",
     "pattern": "argument_list",
-    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n  return answer;\ndef foo(answer: (p := 42) = 5):\n  return answer;\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
+    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n    return answer;\n\n\ndef foo(answer: (p := 42) = 5):\n    return answer;\n\n\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
   },
   {
     "edits": [],
@@ -230267,7 +230281,7 @@
     },
     "kind": "render",
     "pattern": "argument_list",
-    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n  return answer;\ndef foo(answer: (p := 42) = 5):\n  return answer;\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
+    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n    return answer;\n\n\ndef foo(answer: (p := 42) = 5):\n    return answer;\n\n\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
   },
   {
     "edits": [],
@@ -230301,7 +230315,7 @@
     },
     "kind": "render",
     "pattern": "argument_list",
-    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n  return answer;\ndef foo(answer: (p := 42) = 5):\n  return answer;\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
+    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n    return answer;\n\n\ndef foo(answer: (p := 42) = 5):\n    return answer;\n\n\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
   },
   {
     "edits": [],
@@ -230335,7 +230349,7 @@
     },
     "kind": "render",
     "pattern": "argument_list",
-    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n  return answer;\ndef foo(answer: (p := 42) = 5):\n  return answer;\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
+    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n    return answer;\n\n\ndef foo(answer: (p := 42) = 5):\n    return answer;\n\n\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
   },
   {
     "edits": [],
@@ -230406,7 +230420,7 @@
     },
     "kind": "render",
     "pattern": "argument_list",
-    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n  return answer;\ndef foo(answer: (p := 42) = 5):\n  return answer;\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
+    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n    return answer;\n\n\ndef foo(answer: (p := 42) = 5):\n    return answer;\n\n\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
   },
   {
     "edits": [],
@@ -230437,7 +230451,7 @@
     },
     "kind": "render",
     "pattern": "argument_list_elements",
-    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n  return answer;\ndef foo(answer: (p := 42) = 5):\n  return answer;\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
+    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n    return answer;\n\n\ndef foo(answer: (p := 42) = 5):\n    return answer;\n\n\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
   },
   {
     "edits": [],
@@ -230504,7 +230518,7 @@
     },
     "kind": "render",
     "pattern": "argument_list_elements",
-    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n  return answer;\ndef foo(answer: (p := 42) = 5):\n  return answer;\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
+    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n    return answer;\n\n\ndef foo(answer: (p := 42) = 5):\n    return answer;\n\n\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
   },
   {
     "edits": [],
@@ -230535,7 +230549,7 @@
     },
     "kind": "render",
     "pattern": "argument_list_elements",
-    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n  return answer;\ndef foo(answer: (p := 42) = 5):\n  return answer;\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
+    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n    return answer;\n\n\ndef foo(answer: (p := 42) = 5):\n    return answer;\n\n\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
   },
   {
     "edits": [],
@@ -230566,7 +230580,7 @@
     },
     "kind": "render",
     "pattern": "argument_list_elements",
-    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n  return answer;\ndef foo(answer: (p := 42) = 5):\n  return answer;\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
+    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n    return answer;\n\n\ndef foo(answer: (p := 42) = 5):\n    return answer;\n\n\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
   },
   {
     "edits": [],
@@ -230634,7 +230648,7 @@
     },
     "kind": "render",
     "pattern": "argument_list_elements",
-    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n  return answer;\ndef foo(answer: (p := 42) = 5):\n  return answer;\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
+    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n    return answer;\n\n\ndef foo(answer: (p := 42) = 5):\n    return answer;\n\n\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
   },
   {
     "edits": [],
@@ -230692,7 +230706,7 @@
     },
     "kind": "render",
     "pattern": "keyword_argument",
-    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n  return answer;\ndef foo(answer: (p := 42) = 5):\n  return answer;\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
+    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n    return answer;\n\n\ndef foo(answer: (p := 42) = 5):\n    return answer;\n\n\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
   },
   {
     "edits": [],
@@ -230740,7 +230754,7 @@
     },
     "kind": "render",
     "pattern": "keyword_argument",
-    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n  return answer;\ndef foo(answer: (p := 42) = 5):\n  return answer;\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
+    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n    return answer;\n\n\ndef foo(answer: (p := 42) = 5):\n    return answer;\n\n\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
   },
   {
     "edits": [],
@@ -230798,7 +230812,7 @@
     },
     "kind": "render",
     "pattern": "assignment_untyped",
-    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n  return answer;\ndef foo(answer: (p := 42) = 5):\n  return answer;\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
+    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n    return answer;\n\n\ndef foo(answer: (p := 42) = 5):\n    return answer;\n\n\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
   },
   {
     "edits": [],
@@ -230812,7 +230826,7 @@
     "wrappedText": "y0 = (y1 := f(x))"
   },
   {
-    "expectedOutput": "def foo(answer=(p := 42)):\n  return answer;\n",
+    "expectedOutput": "def foo(answer=(p := 42)):\n    return answer;\n",
     "grammar": "python",
     "input": {
       "$type": 173,
@@ -230884,21 +230898,21 @@
     },
     "kind": "render",
     "pattern": "function_definition",
-    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n  return answer;\ndef foo(answer: (p := 42) = 5):\n  return answer;\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
+    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n    return answer;\n\n\ndef foo(answer: (p := 42) = 5):\n    return answer;\n\n\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
   },
   {
     "edits": [],
     "expectedReparseTree": "(function_definition name: (identifier) parameters: (parameters elements: (parameters_elements item: (default_parameter name: (identifier) default: (parenthesized_expression expression: (named_expression left: (identifier) right: (integer_decimal_plain)))))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (return_statement (identifier))) (newline)) (dedent))))",
-    "expectedSourceOut": "def foo(answer=(p := 42)):\n  return answer;\n",
+    "expectedSourceOut": "def foo(answer=(p := 42)):\n    return answer;\n",
     "grammar": "python",
     "kind": "roundtrip",
     "pattern": "function_definition",
-    "sourceIn": "def foo(answer=(p := 42)):\n  return answer;",
+    "sourceIn": "def foo(answer=(p := 42)):\n    return answer;",
     "wrappedOffset": 0,
-    "wrappedText": "def foo(answer=(p := 42)):\n  return answer;\n"
+    "wrappedText": "def foo(answer=(p := 42)):\n    return answer;\n"
   },
   {
-    "expectedOutput": "def foo(answer: (p := 42) = 5):\n  return answer;\n",
+    "expectedOutput": "def foo(answer: (p := 42) = 5):\n    return answer;\n",
     "grammar": "python",
     "input": {
       "$type": 173,
@@ -230977,18 +230991,18 @@
     },
     "kind": "render",
     "pattern": "function_definition",
-    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n  return answer;\ndef foo(answer: (p := 42) = 5):\n  return answer;\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
+    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n    return answer;\n\n\ndef foo(answer: (p := 42) = 5):\n    return answer;\n\n\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
   },
   {
     "edits": [],
     "expectedReparseTree": "(function_definition name: (identifier) parameters: (parameters elements: (parameters_elements item: (typed_default_parameter name: (identifier) type: (type (parenthesized_expression expression: (named_expression left: (identifier) right: (integer_decimal_plain)))) default: (integer_decimal_plain)))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (return_statement (identifier))) (newline)) (dedent))))",
-    "expectedSourceOut": "def foo(answer: (p := 42) = 5):\n  return answer;\n",
+    "expectedSourceOut": "def foo(answer: (p := 42) = 5):\n    return answer;\n",
     "grammar": "python",
     "kind": "roundtrip",
     "pattern": "function_definition",
-    "sourceIn": "def foo(answer: (p := 42) = 5):\n  return answer;",
+    "sourceIn": "def foo(answer: (p := 42) = 5):\n    return answer;",
     "wrappedOffset": 0,
-    "wrappedText": "def foo(answer: (p := 42) = 5):\n  return answer;\n"
+    "wrappedText": "def foo(answer: (p := 42) = 5):\n    return answer;\n"
   },
   {
     "expectedOutput": "(answer=(p := 42))",
@@ -231028,7 +231042,7 @@
     },
     "kind": "render",
     "pattern": "parameters",
-    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n  return answer;\ndef foo(answer: (p := 42) = 5):\n  return answer;\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
+    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n    return answer;\n\n\ndef foo(answer: (p := 42) = 5):\n    return answer;\n\n\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
   },
   {
     "edits": [],
@@ -231086,7 +231100,7 @@
     },
     "kind": "render",
     "pattern": "parameters",
-    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n  return answer;\ndef foo(answer: (p := 42) = 5):\n  return answer;\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
+    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n    return answer;\n\n\ndef foo(answer: (p := 42) = 5):\n    return answer;\n\n\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
   },
   {
     "edits": [],
@@ -231134,7 +231148,7 @@
     },
     "kind": "render",
     "pattern": "parameters_elements",
-    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n  return answer;\ndef foo(answer: (p := 42) = 5):\n  return answer;\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
+    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n    return answer;\n\n\ndef foo(answer: (p := 42) = 5):\n    return answer;\n\n\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
   },
   {
     "edits": [],
@@ -231189,7 +231203,7 @@
     },
     "kind": "render",
     "pattern": "parameters_elements",
-    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n  return answer;\ndef foo(answer: (p := 42) = 5):\n  return answer;\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
+    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n    return answer;\n\n\ndef foo(answer: (p := 42) = 5):\n    return answer;\n\n\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
   },
   {
     "edits": [],
@@ -231228,7 +231242,7 @@
     },
     "kind": "render",
     "pattern": "default_parameter",
-    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n  return answer;\ndef foo(answer: (p := 42) = 5):\n  return answer;\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
+    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n    return answer;\n\n\ndef foo(answer: (p := 42) = 5):\n    return answer;\n\n\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
   },
   {
     "edits": [],
@@ -231273,7 +231287,7 @@
     },
     "kind": "render",
     "pattern": "suite_block",
-    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n  return answer;\ndef foo(answer: (p := 42) = 5):\n  return answer;\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
+    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n    return answer;\n\n\ndef foo(answer: (p := 42) = 5):\n    return answer;\n\n\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
   },
   {
     "edits": [],
@@ -231282,7 +231296,7 @@
     "grammar": "python",
     "kind": "roundtrip",
     "pattern": "suite_block",
-    "sourceIn": "\n  return answer;",
+    "sourceIn": "\n    return answer;",
     "wrappedOffset": 8,
     "wrappedText": "if a:\n  return answer;\n  "
   },
@@ -231318,7 +231332,7 @@
     },
     "kind": "render",
     "pattern": "suite_block",
-    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n  return answer;\ndef foo(answer: (p := 42) = 5):\n  return answer;\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
+    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n    return answer;\n\n\ndef foo(answer: (p := 42) = 5):\n    return answer;\n\n\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
   },
   {
     "edits": [],
@@ -231327,7 +231341,7 @@
     "grammar": "python",
     "kind": "roundtrip",
     "pattern": "suite_block",
-    "sourceIn": "\n  return answer;",
+    "sourceIn": "\n    return answer;",
     "wrappedOffset": 8,
     "wrappedText": "if a:\n  return answer;\n  "
   },
@@ -231360,7 +231374,7 @@
     },
     "kind": "render",
     "pattern": "block",
-    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n  return answer;\ndef foo(answer: (p := 42) = 5):\n  return answer;\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
+    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n    return answer;\n\n\ndef foo(answer: (p := 42) = 5):\n    return answer;\n\n\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
   },
   {
     "edits": [],
@@ -231402,7 +231416,7 @@
     },
     "kind": "render",
     "pattern": "block",
-    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n  return answer;\ndef foo(answer: (p := 42) = 5):\n  return answer;\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
+    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n    return answer;\n\n\ndef foo(answer: (p := 42) = 5):\n    return answer;\n\n\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
   },
   {
     "edits": [],
@@ -231427,7 +231441,7 @@
     },
     "kind": "render",
     "pattern": "return_statement",
-    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n  return answer;\ndef foo(answer: (p := 42) = 5):\n  return answer;\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
+    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n    return answer;\n\n\ndef foo(answer: (p := 42) = 5):\n    return answer;\n\n\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
   },
   {
     "edits": [],
@@ -231452,7 +231466,7 @@
     },
     "kind": "render",
     "pattern": "return_statement",
-    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n  return answer;\ndef foo(answer: (p := 42) = 5):\n  return answer;\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
+    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n    return answer;\n\n\ndef foo(answer: (p := 42) = 5):\n    return answer;\n\n\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
   },
   {
     "edits": [],
@@ -231498,7 +231512,7 @@
     },
     "kind": "render",
     "pattern": "typed_default_parameter",
-    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n  return answer;\ndef foo(answer: (p := 42) = 5):\n  return answer;\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
+    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n    return answer;\n\n\ndef foo(answer: (p := 42) = 5):\n    return answer;\n\n\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
   },
   {
     "edits": [],
@@ -231533,7 +231547,7 @@
     },
     "kind": "render",
     "pattern": "type",
-    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n  return answer;\ndef foo(answer: (p := 42) = 5):\n  return answer;\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
+    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n    return answer;\n\n\ndef foo(answer: (p := 42) = 5):\n    return answer;\n\n\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
   },
   {
     "edits": [],
@@ -231574,7 +231588,7 @@
     },
     "kind": "render",
     "pattern": "string",
-    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n  return answer;\ndef foo(answer: (p := 42) = 5):\n  return answer;\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
+    "source": "\n(a := x)\n(y := f(x))\nfoo(x=(y := f(x)))\ny0 = (y1 := f(x))\ndef foo(answer=(p := 42)):\n    return answer;\n\n\ndef foo(answer: (p := 42) = 5):\n    return answer;\n\n\nfoo(x := 3, cat='vector')\n(z := (y := (x := 0)))\n"
   },
   {
     "edits": [],

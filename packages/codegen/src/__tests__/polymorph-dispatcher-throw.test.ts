@@ -29,13 +29,13 @@ beforeAll(async () => {
 
 describe('generated from() resolver — silent-failure gaps', () => {
 	it('throws a clear error when a slot receives an unresolvable object (Gap B)', () => {
-		expect(() => assignment({ name: { totally: 'garbage' }, content: { also: 'garbage' } })).toThrow(
-			'AssignmentUntyped.name: takes pattern, bare_tuple_pattern, not {"totally":"garbage"}'
+		expect(() => assignment({ left: { totally: 'garbage' }, content: { also: 'garbage' } })).toThrow(
+			'AssignmentUntyped.left: takes pattern, bare_tuple_pattern, not {"totally":"garbage"}'
 		);
 	});
 
 	it('embeds the offending value in the Gap B error message', () => {
-		expect(() => assignment({ name: { totally: 'garbage' } })).toThrow(/totally/);
+		expect(() => assignment({ left: { totally: 'garbage' } })).toThrow(/totally/);
 	});
 
 	it('throws on null input (malformed)', () => {

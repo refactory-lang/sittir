@@ -195,7 +195,7 @@ describe('emitGrammarMap, python', () => {
 
 	it("types a slot no claim's level declares by what its routes read: a constant's value admits the reads of its routes, and no node outside a path", () => {
 		const value = armsAt(map, 'declaration.constant', 'value');
-		expect(value).toContain('V.Read<PythonMap, "declaration.variable">');
+		expect(value).toContain('V.Read<PythonMap, "expression.assignment", "assignment_untyped">');
 		expect(value.filter((arm) => arm.startsWith('V.Unmapped'))).toEqual([]);
 		expect(armsAt(map, 'declaration.constant', 'name')).toEqual(['V.Read<PythonMap, "identifier.simple">']);
 	});

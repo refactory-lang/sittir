@@ -10,7 +10,7 @@ import { grammarPackage, semmetreeDirOf } from '../grammars.ts';
 const PINS: Record<string, number> = {
 	rust: 13,
 	typescript: 20,
-	python: 10,
+	python: 11,
 	scm: 4,
 	regex: 1
 };

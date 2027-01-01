@@ -116,13 +116,13 @@ const ASSIGNMENT_PRODUCTION =
 	'CPython assignment: (star_targets "=")+ (yield_expr | star_expressions) | single_target augassign ~ (yield_expr | star_expressions) | single_target ":" expression ["=" annotated_rhs]; annotated_rhs: yield_expr | star_expressions';
 
 const RIGHT_HAND_SIDE_WITNESSES = [
+	{ text: 'x = a, y := b\n', form: [{ symbol: '_left_hand_side' }, '=', { symbol: 'expression_list' }], kind: 'assignment', production: ASSIGNMENT_PRODUCTION },
 	{ text: 'x += y = 1\n', form: [{ symbol: '_left_hand_side' }, '+=', { symbol: 'assignment' }], kind: 'augmented_assignment', production: ASSIGNMENT_PRODUCTION },
 	{ text: 'x += y += 1\n', form: [{ symbol: '_left_hand_side' }, '+=', { symbol: 'augmented_assignment' }], kind: 'augmented_assignment', production: ASSIGNMENT_PRODUCTION },
 	{ text: 'x: int = y = 1\n', form: [{ symbol: '_left_hand_side' }, ':', { symbol: 'type' }, '=', { symbol: 'assignment' }], kind: 'assignment', production: ASSIGNMENT_PRODUCTION }
 ] as const;
 
-const VALUE_LIST_MISREAD = [{ text: 'x = *a, b\n', form: [{ symbol: 'list_splat' }, ',', { symbol: 'expression' }], kind: 'expression_list', nodeText: '*a, b' }] as const;
-const FORMAT_VALUE_LIST_MISREAD = [{ text: 'x = f"{*a, b}"\n', form: [{ symbol: 'list_splat' }, ',', { symbol: 'expression' }], kind: 'expression_list', nodeText: '*a, b' }] as const;
+const FORMAT_AFTER_LIST_MISREAD = [{ text: 'x = f"{a, b:=5}"\n', form: [{ symbol: 'expression' }, ',', { symbol: 'named_expression' }], kind: 'format_specifier', nodeText: ':=5' }] as const;
 
 const ASSIGNMENT_WITNESSES = [
 	{ text: 'x = y: int = 1\n', form: [{ symbol: '_left_hand_side' }, '=', { symbol: 'assignment' }], kind: 'assignment', production: ASSIGNMENT_PRODUCTION },
@@ -773,7 +773,7 @@ export default grammar(enrich(base), wire({
 		),
 		for_in_clause: reauthored('accepts-invalid-syntax', COMPREHENSION_FOR_WITNESSES, ($, original) => edit(original, { 4: field('right', $._disjunction), 5: blank() })),
 		match_statement: reauthored('rejects-valid-syntax', MATCH_SUBJECT_WITNESSES, ($, original) => edit(original, { 1: field('subject', choice(expressionOrNamed($), $.expression_list)) })),
-		_expression_list_without_named: vocabulary(() => edit(copy('expression_list', { name: '_expression_list_without_named' }), { 'item:': ($) => choice($.expression, $.list_splat) })),
+		_expression_list_without_named: vocabulary({ serves: 'expression' }, () => edit(copy('expression_list', { name: '_expression_list_without_named' }), { 'item:': ($) => choice($.expression, $.list_splat) })),
 		with_item: reauthored('misreads-valid-syntax', WITH_TUPLE_MISREAD, ($, original) =>
 			edit(original, { 0: field('value', edit(copy('expression', { name: '_expression_without_named' }), { '.': narrow.except(match('named_expression')) })) })
 		),
@@ -784,14 +784,10 @@ export default grammar(enrich(base), wire({
 			choice(...original.members.map((arm: any) => (arm.value in BITWISE_RANKS ? prec.left(BITWISE_RANKS[arm.value]!, arm.content) : arm)))
 		),
 		await: reauthored('misreads-valid-syntax', AWAIT_OPERAND_MISREAD, ($) => prec.right(UPSTREAM_CALL, seq('await', field('expression', $.primary_expression)))),
-		_right_hand_side: reauthored(
-			[
-				['accepts-invalid-syntax', RIGHT_HAND_SIDE_WITNESSES],
-				['misreads-valid-syntax', VALUE_LIST_MISREAD]
-			],
-			($) => choice($.expression, alias($._expression_list_without_named, $.expression_list), $.yield)
+		_right_hand_side: reauthored('accepts-invalid-syntax', RIGHT_HAND_SIDE_WITNESSES, ($) =>
+			choice($.expression, alias($._expression_list_without_named, $.expression_list), $.yield)
 		),
-		_f_expression: reauthored('misreads-valid-syntax', FORMAT_VALUE_LIST_MISREAD, ($) => choice($.expression, alias($._expression_list_without_named, $.expression_list), $.yield)),
+		_f_expression: reauthored('misreads-valid-syntax', FORMAT_AFTER_LIST_MISREAD, ($) => choice($.expression, alias($._expression_list_without_named, $.expression_list), $.yield)),
 		assignment: reauthored('accepts-invalid-syntax', ASSIGNMENT_WITNESSES, ($, original) =>
 			edit(original, { '1/0/1': field('right', choice($._right_hand_side, $.assignment_untyped)) })
 		),

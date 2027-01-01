@@ -53,7 +53,7 @@ it('names recursive narrowings through the grammar namespace in inferred declara
 		'const ir = (await createEngine(rust)).build;',
 		"export const path = ir.useDeclaration({ argument: 'x' }).argument();",
 		'export function expression(call: rust.CallExpression.Parsed) { return call.function(); }',
-		'export function value(node: python.AssignmentUntyped.Bound) { return node.value(); }',
+		'export function left(node: python.AssignmentUntyped.Bound) { return node.left(); }',
 		'export function name(path: rust.QualifiedIdentifier.TypePath.Bound): rust.Identifier.Bound { return path.name(); }',
 		'export function parsed(path: rust.QualifiedIdentifier.TypePath.Parsed): rust.Identifier.Parsed { return path.name(); }',
 		''
