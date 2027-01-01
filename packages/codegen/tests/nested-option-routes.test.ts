@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { createEngine } from '@semmetree/common';
+import { scopeBuilders } from '@semmetree/common/engine';
 import { storedSlotRead, type ViewNode } from '@semmetree/common/utils';
 import { PACKAGES_DIR } from '../src/grammars.ts';
 import python from '../../python/src/index.ts';
@@ -297,8 +298,8 @@ describe.each(['object', 'arena'] as const)('a nested child option reaches the c
 		const declared = new Set<string>();
 		for (const { name, definition } of GRAMMARS) {
 			const engine = (await createEngine(definition as never, { nodeStorage })) as unknown as Engine;
-			const coercers = (await import(`../../${name}/src/factories/coerce.ts`)) as Coercers;
-			const { viewNode } = (await import(`../../${name}/src/factories/objects.ts`)) as { readonly viewNode: ViewNode };
+			const coercers = scopeBuilders(engine, { ...(await import(`../../${name}/src/factories/coerce.ts`)) }) as unknown as Coercers;
+			const { viewNode } = (await import(`../../${name}/src/objects/views.ts`)) as { readonly viewNode: ViewNode };
 			try {
 				const nodes = nodesOf(name);
 				for (const root of nodes) {

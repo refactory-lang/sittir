@@ -13,6 +13,7 @@ import type {
 	LayoutNs,
 	LeafNs,
 	NameArgs,
+	NameWordsAt,
 	Terminal,
 	NonEmptyArray,
 	TwoOrMoreArray,
@@ -34044,7 +34045,13 @@ export interface IdentifierNs extends LeafNs<
 	string,
 	Identifier.Bound,
 	TSKindId.Identifier,
-	NameArgs<Identifier | string, number, F$._ReservedWord_buildIdentifier>
+	NameArgs<
+		Identifier | string,
+		number,
+		F$._ReservedWord_buildIdentifier,
+		NameWordsAt<QualifiedName, 'qualifier'>,
+		NameWordsAt<QualifiedName, 'name'>
+	>
 > {}
 
 export interface PreprocIfText2Ns extends LeafNs<

@@ -1,6 +1,6 @@
 import type { Engine, Pending, Types } from '@semmetree/types';
 import type { FunctionItem, RustAPI } from '@semmetree/rust';
-import type { SourceFileTree } from '../src/wrap.ts';
+import type { SourceFileTree } from '../src/records/views.ts';
 
 declare const rs: Engine<RustAPI>;
 

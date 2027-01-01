@@ -14,7 +14,8 @@ import type {
 	OrTypeExpression
 } from '@semmetree/typescript';
 import { isNode, parsedTypescript, type Kinds, type Span, type Statement, type TypescriptSource } from './pinned-typescript.ts';
-import { ANY_WITH, type Declared, EXCLUDE, type FeatureIndex, MODIFIED, MODIFIER, GATED, type DeclaredSlot, type SlotArity, PATH_FACTS, SLOT, SUB_KIND_OF, TEXT } from './vocabulary.ts';
+import { isPlaceName } from './facts.ts';
+import { ANY_WITH, DEFAULT_FORM, type Declared, EXCLUDE, type FeatureIndex, MODIFIED, MODIFIER, GATED, type DeclaredSlot, type SlotArity, PATH_FACTS, SLOT, SUB_KIND_OF, TEXT } from './vocabulary.ts';
 
 interface Source extends Omit<TypescriptSource, 'spelled'> {
 	readonly text: (item: object | number) => string;
@@ -143,6 +144,13 @@ function aliasTarget(value: AliasType, source: Source): string | undefined {
 	return spelled.startsWith('V.') ? spelled.slice(2) : undefined;
 }
 
+function placeIn(declaration: TypeAliasDeclaration.Parsed, scope: readonly string[], source: Source): string {
+	const value = declaration.value();
+	const place = stringIndex(value, source);
+	if (place !== undefined && isPlaceName(place)) return place;
+	throw new Error(`vocabulary: the ${DEFAULT_FORM} of ${scope.join('.')} is ${source.text(value)}; write a kind beneath it as V.…<G>, or a form of the bindings as a text like 'Path'`);
+}
+
 function declareText(declaration: TypeAliasDeclaration.Parsed, scope: readonly string[], out: Declared[], source: Source): void {
 	const { K, text } = source;
 	const value = declaration.value();
@@ -155,6 +163,10 @@ function declareText(declaration: TypeAliasDeclaration.Parsed, scope: readonly s
 		return;
 	}
 	const target = aliasTarget(value, source);
+	if (scope.length > 0 && text(declaration.name()) === DEFAULT_FORM) {
+		out.push({ qname: scope.join('.'), path: undefined, parent: undefined, heritage: [], restated: [], slots: [], defaultForm: target === undefined ? { place: placeIn(declaration, scope, source) } : { name: target } });
+		return;
+	}
 	if (target !== undefined) {
 		out.push({ qname: [...scope, text(declaration.name())].join('.'), path: undefined, parent: undefined, heritage: [], restated: [], slots: [], target });
 		return;

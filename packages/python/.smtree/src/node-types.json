@@ -1943,7 +1943,7 @@
     "fields": {
       "decorators": {
         "multiple": true,
-        "required": true,
+        "required": false,
         "types": [
           {
             "type": "decorator",
@@ -1973,7 +1973,7 @@
     "fields": {
       "decorators": {
         "multiple": true,
-        "required": true,
+        "required": false,
         "types": [
           {
             "type": "decorator",

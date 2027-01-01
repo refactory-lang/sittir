@@ -3,8 +3,12 @@ import { ir as b } from '../ir-strict.js';
 import type {
 	ArmInput,
 	BuildInput,
+	NodeInput,
 	PathInput,
+	PathWords,
+	StatedBuild,
 	StatedInput,
+	StatedLeaf,
 	StructureInput,
 	TailInput,
 	Text,
@@ -12,8 +16,18 @@ import type {
 	WrappedBuild
 } from '@semmetree/types/vocabulary';
 import type { TypeScriptMap, Pair$476 } from './map.js';
-import type { NarrowingMember, NamesFromText, SeveralNames, SpreadNames, SupertypeSurface } from '@semmetree/types';
+import type {
+	NarrowingMember,
+	NamesBuilt,
+	NamesFromText,
+	NamesStated,
+	RefuseNames,
+	SeveralNames,
+	SpreadNames,
+	SupertypeSurface
+} from '@semmetree/types';
 import type { BoundByKindId } from '../types.js';
+import type { FoldFacts } from '../types-internal.js';
 import type {
 	AndTypeExpression as Built$AndTypeExpression,
 	CallSignature as Built$CallSignature,
@@ -144,22 +158,22 @@ type _I0 =
 	| true
 	| ArmInput<BuildInput<TypeScriptMap, 'element.spread'>, element_spread$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'element.spread', 'spread'>, element_spread$Slots>
-	| TypeScriptMap['nodes']['element.spread']
+	| NodeInput<TypeScriptMap, 'element.spread'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.assignment'>, expression_assignment$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.assignment', 'assignment'>, expression_assignment$Slots>
-	| TypeScriptMap['nodes']['expression.assignment']
+	| NodeInput<TypeScriptMap, 'expression.assignment'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.assignment.compound.add'>, expression_assignment_compound_add$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'expression.assignment.compound.add', 'compound.add'>,
 			expression_assignment_compound_add$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.add']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.add'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.assignment.compound.and'>, expression_assignment_compound_and$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'expression.assignment.compound.and', 'compound.and'>,
 			expression_assignment_compound_and$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.and']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.and'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.bitwise_and'>,
 			expression_assignment_compound_bitwise_and$Slots
@@ -168,7 +182,7 @@ type _I0 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.bitwise_and', 'bitwise_and'>,
 			expression_assignment_compound_bitwise_and$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.bitwise_and']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.bitwise_and'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.bitwise_or'>,
 			expression_assignment_compound_bitwise_or$Slots
@@ -177,7 +191,7 @@ type _I0 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.bitwise_or', 'bitwise_or'>,
 			expression_assignment_compound_bitwise_or$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.bitwise_or']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.bitwise_or'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.bitwise_xor'>,
 			expression_assignment_compound_bitwise_xor$Slots
@@ -186,7 +200,7 @@ type _I0 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.bitwise_xor', 'bitwise_xor'>,
 			expression_assignment_compound_bitwise_xor$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.bitwise_xor']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.bitwise_xor'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.coalesce'>,
 			expression_assignment_compound_coalesce$Slots
@@ -195,7 +209,7 @@ type _I0 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.coalesce', 'compound.coalesce'>,
 			expression_assignment_compound_coalesce$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.coalesce']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.coalesce'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.divide'>,
 			expression_assignment_compound_divide$Slots
@@ -204,7 +218,7 @@ type _I0 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.divide', 'compound.divide'>,
 			expression_assignment_compound_divide$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.divide']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.divide'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.exponent'>,
 			expression_assignment_compound_exponent$Slots
@@ -213,7 +227,7 @@ type _I0 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.exponent', 'compound.exponent'>,
 			expression_assignment_compound_exponent$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.exponent']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.exponent'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.modulo'>,
 			expression_assignment_compound_modulo$Slots
@@ -222,7 +236,7 @@ type _I0 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.modulo', 'compound.modulo'>,
 			expression_assignment_compound_modulo$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.modulo']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.modulo'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.multiply'>,
 			expression_assignment_compound_multiply$Slots
@@ -231,13 +245,13 @@ type _I0 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.multiply', 'compound.multiply'>,
 			expression_assignment_compound_multiply$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.multiply']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.multiply'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.assignment.compound.or'>, expression_assignment_compound_or$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'expression.assignment.compound.or', 'compound.or'>,
 			expression_assignment_compound_or$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.or']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.or'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.shift_left'>,
 			expression_assignment_compound_shift_left$Slots
@@ -246,7 +260,7 @@ type _I0 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.shift_left', 'shift_left'>,
 			expression_assignment_compound_shift_left$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.shift_left']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.shift_left'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.shift_right'>,
 			expression_assignment_compound_shift_right$Slots
@@ -255,7 +269,7 @@ type _I0 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.shift_right', 'shift_right'>,
 			expression_assignment_compound_shift_right$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.shift_right']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.shift_right'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.shift_right_unsigned'>,
 			expression_assignment_compound_shift_right_unsigned$Slots
@@ -264,7 +278,7 @@ type _I0 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.shift_right_unsigned', 'shift_right_unsigned'>,
 			expression_assignment_compound_shift_right_unsigned$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.shift_right_unsigned']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.shift_right_unsigned'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.subtract'>,
 			expression_assignment_compound_subtract$Slots
@@ -273,16 +287,16 @@ type _I0 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.subtract', 'compound.subtract'>,
 			expression_assignment_compound_subtract$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.subtract']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.subtract'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.await'>, expression_await$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.await', 'await'>, expression_await$Slots>
-	| TypeScriptMap['nodes']['expression.await']
+	| NodeInput<TypeScriptMap, 'expression.await'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.arithmetic.add'>, expression_binary_arithmetic_add$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'expression.binary.arithmetic.add', 'arithmetic.add'>,
 			expression_binary_arithmetic_add$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.arithmetic.add']
+	| NodeInput<TypeScriptMap, 'expression.binary.arithmetic.add'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.arithmetic.divide'>,
 			expression_binary_arithmetic_divide$Slots
@@ -291,7 +305,7 @@ type _I0 =
 			TailInput<TypeScriptMap, 'expression.binary.arithmetic.divide', 'arithmetic.divide'>,
 			expression_binary_arithmetic_divide$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.arithmetic.divide']
+	| NodeInput<TypeScriptMap, 'expression.binary.arithmetic.divide'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.arithmetic.exponent'>,
 			expression_binary_arithmetic_exponent$Slots
@@ -300,7 +314,7 @@ type _I0 =
 			TailInput<TypeScriptMap, 'expression.binary.arithmetic.exponent', 'arithmetic.exponent'>,
 			expression_binary_arithmetic_exponent$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.arithmetic.exponent']
+	| NodeInput<TypeScriptMap, 'expression.binary.arithmetic.exponent'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.arithmetic.modulo'>,
 			expression_binary_arithmetic_modulo$Slots
@@ -309,7 +323,7 @@ type _I0 =
 			TailInput<TypeScriptMap, 'expression.binary.arithmetic.modulo', 'arithmetic.modulo'>,
 			expression_binary_arithmetic_modulo$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.arithmetic.modulo']
+	| NodeInput<TypeScriptMap, 'expression.binary.arithmetic.modulo'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.arithmetic.multiply'>,
 			expression_binary_arithmetic_multiply$Slots
@@ -318,7 +332,7 @@ type _I0 =
 			TailInput<TypeScriptMap, 'expression.binary.arithmetic.multiply', 'arithmetic.multiply'>,
 			expression_binary_arithmetic_multiply$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.arithmetic.multiply']
+	| NodeInput<TypeScriptMap, 'expression.binary.arithmetic.multiply'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.arithmetic.subtract'>,
 			expression_binary_arithmetic_subtract$Slots
@@ -327,31 +341,31 @@ type _I0 =
 			TailInput<TypeScriptMap, 'expression.binary.arithmetic.subtract', 'arithmetic.subtract'>,
 			expression_binary_arithmetic_subtract$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.arithmetic.subtract']
+	| NodeInput<TypeScriptMap, 'expression.binary.arithmetic.subtract'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.bitwise.and'>, expression_binary_bitwise_and$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'expression.binary.bitwise.and', 'bitwise.and'>,
 			expression_binary_bitwise_and$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.bitwise.and']
+	| NodeInput<TypeScriptMap, 'expression.binary.bitwise.and'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.bitwise.or'>, expression_binary_bitwise_or$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.binary.bitwise.or', 'bitwise.or'>, expression_binary_bitwise_or$Slots>
-	| TypeScriptMap['nodes']['expression.binary.bitwise.or']
+	| NodeInput<TypeScriptMap, 'expression.binary.bitwise.or'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.bitwise.xor'>, expression_binary_bitwise_xor$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.binary.bitwise.xor', 'xor'>, expression_binary_bitwise_xor$Slots>
-	| TypeScriptMap['nodes']['expression.binary.bitwise.xor']
+	| NodeInput<TypeScriptMap, 'expression.binary.bitwise.xor'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.coalesce'>, expression_binary_coalesce$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'expression.binary.coalesce', 'binary.coalesce'>,
 			expression_binary_coalesce$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.coalesce']
+	| NodeInput<TypeScriptMap, 'expression.binary.coalesce'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.comparison.equal'>, expression_binary_comparison_equal$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'expression.binary.comparison.equal', 'equal'>,
 			expression_binary_comparison_equal$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.comparison.equal']
+	| NodeInput<TypeScriptMap, 'expression.binary.comparison.equal'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.comparison.greater'>,
 			expression_binary_comparison_greater$Slots
@@ -360,7 +374,7 @@ type _I0 =
 			TailInput<TypeScriptMap, 'expression.binary.comparison.greater', 'greater'>,
 			expression_binary_comparison_greater$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.comparison.greater']
+	| NodeInput<TypeScriptMap, 'expression.binary.comparison.greater'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.comparison.greater_equal'>,
 			expression_binary_comparison_greater_equal$Slots
@@ -369,13 +383,13 @@ type _I0 =
 			TailInput<TypeScriptMap, 'expression.binary.comparison.greater_equal', 'greater_equal'>,
 			expression_binary_comparison_greater_equal$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.comparison.greater_equal']
+	| NodeInput<TypeScriptMap, 'expression.binary.comparison.greater_equal'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.comparison.less'>, expression_binary_comparison_less$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'expression.binary.comparison.less', 'less'>,
 			expression_binary_comparison_less$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.comparison.less']
+	| NodeInput<TypeScriptMap, 'expression.binary.comparison.less'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.comparison.less_equal'>,
 			expression_binary_comparison_less_equal$Slots
@@ -384,7 +398,7 @@ type _I0 =
 			TailInput<TypeScriptMap, 'expression.binary.comparison.less_equal', 'less_equal'>,
 			expression_binary_comparison_less_equal$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.comparison.less_equal']
+	| NodeInput<TypeScriptMap, 'expression.binary.comparison.less_equal'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.comparison.loose_equal'>,
 			expression_binary_comparison_loose_equal$Slots
@@ -393,7 +407,7 @@ type _I0 =
 			TailInput<TypeScriptMap, 'expression.binary.comparison.loose_equal', 'loose_equal'>,
 			expression_binary_comparison_loose_equal$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.comparison.loose_equal']
+	| NodeInput<TypeScriptMap, 'expression.binary.comparison.loose_equal'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.comparison.loose_not_equal'>,
 			expression_binary_comparison_loose_not_equal$Slots
@@ -402,7 +416,7 @@ type _I0 =
 			TailInput<TypeScriptMap, 'expression.binary.comparison.loose_not_equal', 'loose_not_equal'>,
 			expression_binary_comparison_loose_not_equal$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.comparison.loose_not_equal']
+	| NodeInput<TypeScriptMap, 'expression.binary.comparison.loose_not_equal'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.comparison.not_equal'>,
 			expression_binary_comparison_not_equal$Slots
@@ -411,19 +425,19 @@ type _I0 =
 			TailInput<TypeScriptMap, 'expression.binary.comparison.not_equal', 'not_equal'>,
 			expression_binary_comparison_not_equal$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.comparison.not_equal']
+	| NodeInput<TypeScriptMap, 'expression.binary.comparison.not_equal'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.logical.and'>, expression_binary_logical_and$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'expression.binary.logical.and', 'logical.and'>,
 			expression_binary_logical_and$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.logical.and']
+	| NodeInput<TypeScriptMap, 'expression.binary.logical.and'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.logical.or'>, expression_binary_logical_or$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.binary.logical.or', 'logical.or'>, expression_binary_logical_or$Slots>
-	| TypeScriptMap['nodes']['expression.binary.logical.or']
+	| NodeInput<TypeScriptMap, 'expression.binary.logical.or'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.membership.in'>, expression_binary_membership_in$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.binary.membership.in', 'in'>, expression_binary_membership_in$Slots>
-	| TypeScriptMap['nodes']['expression.binary.membership.in']
+	| NodeInput<TypeScriptMap, 'expression.binary.membership.in'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.membership.instanceof'>,
 			expression_binary_membership_instanceof$Slots
@@ -432,13 +446,13 @@ type _I0 =
 			TailInput<TypeScriptMap, 'expression.binary.membership.instanceof', 'instanceof'>,
 			expression_binary_membership_instanceof$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.membership.instanceof']
+	| NodeInput<TypeScriptMap, 'expression.binary.membership.instanceof'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.shift.left'>, expression_binary_shift_left$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.binary.shift.left', 'left'>, expression_binary_shift_left$Slots>
-	| TypeScriptMap['nodes']['expression.binary.shift.left']
+	| NodeInput<TypeScriptMap, 'expression.binary.shift.left'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.shift.right'>, expression_binary_shift_right$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.binary.shift.right', 'right'>, expression_binary_shift_right$Slots>
-	| TypeScriptMap['nodes']['expression.binary.shift.right']
+	| NodeInput<TypeScriptMap, 'expression.binary.shift.right'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.shift.right_unsigned'>,
 			expression_binary_shift_right_unsigned$Slots
@@ -447,25 +461,25 @@ type _I0 =
 			TailInput<TypeScriptMap, 'expression.binary.shift.right_unsigned', 'right_unsigned'>,
 			expression_binary_shift_right_unsigned$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.shift.right_unsigned']
+	| NodeInput<TypeScriptMap, 'expression.binary.shift.right_unsigned'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call'>, expression_call$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call', 'call'>, expression_call$Slots>
-	| TypeScriptMap['nodes']['expression.call']
+	| NodeInput<TypeScriptMap, 'expression.call'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.construct'>, expression_call_construct$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call.construct', 'construct'>, expression_call_construct$Slots>
-	| TypeScriptMap['nodes']['expression.call.construct']
+	| NodeInput<TypeScriptMap, 'expression.call.construct'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.construct.bare'>, expression_call_construct_bare$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call.construct.bare', 'bare'>, expression_call_construct_bare$Slots>
-	| TypeScriptMap['nodes']['expression.call.construct.bare']
+	| NodeInput<TypeScriptMap, 'expression.call.construct.bare'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.member'>, expression_call_member$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call.member', 'call.member'>, expression_call_member$Slots>
-	| TypeScriptMap['nodes']['expression.call.member']
+	| NodeInput<TypeScriptMap, 'expression.call.member'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.template'>, expression_call_template$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call.template', 'template'>, expression_call_template$Slots>
-	| TypeScriptMap['nodes']['expression.call.template']
+	| NodeInput<TypeScriptMap, 'expression.call.template'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.assertion'>, expression_cast_assertion$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.assertion', 'assertion'>, expression_cast_assertion$Slots>
-	| TypeScriptMap['nodes']['expression.cast.assertion']
+	| NodeInput<TypeScriptMap, 'expression.cast.assertion'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.cast.assertion.angle_bracket'>,
 			expression_cast_assertion_angle_bracket$Slots
@@ -474,28 +488,28 @@ type _I0 =
 			TailInput<TypeScriptMap, 'expression.cast.assertion.angle_bracket', 'angle_bracket'>,
 			expression_cast_assertion_angle_bracket$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.cast.assertion.angle_bracket']
+	| NodeInput<TypeScriptMap, 'expression.cast.assertion.angle_bracket'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.non_null'>, expression_cast_non_null$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.non_null', 'non_null'>, expression_cast_non_null$Slots>
-	| TypeScriptMap['nodes']['expression.cast.non_null']
+	| NodeInput<TypeScriptMap, 'expression.cast.non_null'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.satisfies'>, expression_cast_satisfies$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.satisfies', 'satisfies'>, expression_cast_satisfies$Slots>
-	| TypeScriptMap['nodes']['expression.cast.satisfies']
+	| NodeInput<TypeScriptMap, 'expression.cast.satisfies'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.class'>, expression_class$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.class', 'class'>, expression_class$Slots>
-	| TypeScriptMap['nodes']['expression.class']
+	| NodeInput<TypeScriptMap, 'expression.class'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.collection.list'>, expression_collection_list$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.collection.list', 'list'>, expression_collection_list$Slots>
-	| TypeScriptMap['nodes']['expression.collection.list']
+	| NodeInput<TypeScriptMap, 'expression.collection.list'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.collection.object'>, expression_collection_object$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.collection.object', 'object'>, expression_collection_object$Slots>
-	| TypeScriptMap['nodes']['expression.collection.object']
+	| NodeInput<TypeScriptMap, 'expression.collection.object'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.conditional'>, expression_conditional$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.conditional', 'conditional'>, expression_conditional$Slots>
-	| TypeScriptMap['nodes']['expression.conditional']
+	| NodeInput<TypeScriptMap, 'expression.conditional'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.function'>, expression_function$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.function', 'function'>, expression_function$Slots>
-	| TypeScriptMap['nodes']['expression.function']
+	| NodeInput<TypeScriptMap, 'expression.function'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>,
 			expression_instantiation$Slots
@@ -504,111 +518,111 @@ type _I0 =
 			TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation', 'instantiation_expression'>,
 			expression_instantiation$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.instantiation']
+	| NodeInput<TypeScriptMap, 'expression.instantiation'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
-	| TypeScriptMap['nodes']['expression.lambda']
+	| NodeInput<TypeScriptMap, 'expression.lambda'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
-	| TypeScriptMap['nodes']['expression.member']
+	| NodeInput<TypeScriptMap, 'expression.member'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
-	| TypeScriptMap['nodes']['expression.parenthesized']
+	| NodeInput<TypeScriptMap, 'expression.parenthesized'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.subscript'>, expression_subscript$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
-	| TypeScriptMap['nodes']['expression.subscript']
+	| NodeInput<TypeScriptMap, 'expression.subscript'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.bitwise_not'>, expression_unary_bitwise_not$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'expression.unary.bitwise_not', 'bitwise_not'>,
 			expression_unary_bitwise_not$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.unary.bitwise_not']
+	| NodeInput<TypeScriptMap, 'expression.unary.bitwise_not'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.delete'>, expression_unary_delete$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.unary.delete', 'delete'>, expression_unary_delete$Slots>
-	| TypeScriptMap['nodes']['expression.unary.delete']
+	| NodeInput<TypeScriptMap, 'expression.unary.delete'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.negation'>, expression_unary_negation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.unary.negation', 'negation'>, expression_unary_negation$Slots>
-	| TypeScriptMap['nodes']['expression.unary.negation']
+	| NodeInput<TypeScriptMap, 'expression.unary.negation'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.not'>, expression_unary_not$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.unary.not', 'not'>, expression_unary_not$Slots>
-	| TypeScriptMap['nodes']['expression.unary.not']
+	| NodeInput<TypeScriptMap, 'expression.unary.not'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.plus'>, expression_unary_plus$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.unary.plus', 'plus'>, expression_unary_plus$Slots>
-	| TypeScriptMap['nodes']['expression.unary.plus']
+	| NodeInput<TypeScriptMap, 'expression.unary.plus'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.typeof'>, expression_unary_typeof$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.unary.typeof', 'typeof'>, expression_unary_typeof$Slots>
-	| TypeScriptMap['nodes']['expression.unary.typeof']
+	| NodeInput<TypeScriptMap, 'expression.unary.typeof'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.void'>, expression_unary_void$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.unary.void', 'void'>, expression_unary_void$Slots>
-	| TypeScriptMap['nodes']['expression.unary.void']
+	| NodeInput<TypeScriptMap, 'expression.unary.void'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.update.decrement'>, expression_update_decrement$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.update.decrement', 'decrement'>, expression_update_decrement$Slots>
-	| TypeScriptMap['nodes']['expression.update.decrement']
+	| NodeInput<TypeScriptMap, 'expression.update.decrement'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.update.increment'>, expression_update_increment$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.update.increment', 'increment'>, expression_update_increment$Slots>
-	| TypeScriptMap['nodes']['expression.update.increment']
+	| NodeInput<TypeScriptMap, 'expression.update.increment'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.yield'>, expression_yield$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.yield', 'yield'>, expression_yield$Slots>
-	| TypeScriptMap['nodes']['expression.yield']
+	| NodeInput<TypeScriptMap, 'expression.yield'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.yield.delegate'>, expression_yield_delegate$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.yield.delegate', 'delegate'>, expression_yield_delegate$Slots>
-	| TypeScriptMap['nodes']['expression.yield.delegate']
+	| NodeInput<TypeScriptMap, 'expression.yield.delegate'>
 	| BuildInput<TypeScriptMap, 'identifier.simple'>
 	| TailInput<TypeScriptMap, 'identifier.simple', 'simple' | 'identifier'>
-	| TypeScriptMap['nodes']['identifier.simple']
+	| NodeInput<TypeScriptMap, 'identifier.simple'>
 	| BuildInput<TypeScriptMap, 'literal.boolean.false'>
 	| TailInput<TypeScriptMap, 'literal.boolean.false', 'false'>
-	| TypeScriptMap['nodes']['literal.boolean.false']
+	| NodeInput<TypeScriptMap, 'literal.boolean.false'>
 	| BuildInput<TypeScriptMap, 'literal.boolean.true'>
 	| TailInput<TypeScriptMap, 'literal.boolean.true', 'true'>
-	| TypeScriptMap['nodes']['literal.boolean.true']
+	| NodeInput<TypeScriptMap, 'literal.boolean.true'>
 	| BuildInput<TypeScriptMap, 'literal.null'>
 	| TailInput<TypeScriptMap, 'literal.null', 'null'>
-	| TypeScriptMap['nodes']['literal.null']
+	| NodeInput<TypeScriptMap, 'literal.null'>
 	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
 	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
-	| TypeScriptMap['nodes']['literal.null.undefined']
+	| NodeInput<TypeScriptMap, 'literal.null.undefined'>
 	| BuildInput<TypeScriptMap, 'literal.number.float'>
 	| TailInput<TypeScriptMap, 'literal.number.float', 'float'>
-	| TypeScriptMap['nodes']['literal.number.float']
+	| NodeInput<TypeScriptMap, 'literal.number.float'>
 	| BuildInput<TypeScriptMap, 'literal.number.float.leading_point'>
 	| TailInput<TypeScriptMap, 'literal.number.float.leading_point', 'leading_point'>
-	| TypeScriptMap['nodes']['literal.number.float.leading_point']
+	| NodeInput<TypeScriptMap, 'literal.number.float.leading_point'>
 	| BuildInput<TypeScriptMap, 'literal.number.float.scientific'>
 	| TailInput<TypeScriptMap, 'literal.number.float.scientific', 'scientific'>
-	| TypeScriptMap['nodes']['literal.number.float.scientific']
+	| NodeInput<TypeScriptMap, 'literal.number.float.scientific'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer'>
 	| TailInput<TypeScriptMap, 'literal.number.integer', 'integer'>
-	| TypeScriptMap['nodes']['literal.number.integer']
+	| NodeInput<TypeScriptMap, 'literal.number.integer'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.big'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.big', 'big'>
-	| TypeScriptMap['nodes']['literal.number.integer.big']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.big'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.big.binary'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.big.binary', 'big.binary'>
-	| TypeScriptMap['nodes']['literal.number.integer.big.binary']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.big.binary'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.big.hex'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.big.hex', 'big.hex'>
-	| TypeScriptMap['nodes']['literal.number.integer.big.hex']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.big.hex'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.big.octal'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.big.octal', 'big.octal'>
-	| TypeScriptMap['nodes']['literal.number.integer.big.octal']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.big.octal'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.binary'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.binary', 'integer.binary'>
-	| TypeScriptMap['nodes']['literal.number.integer.binary']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.binary'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.hex'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.hex', 'integer.hex'>
-	| TypeScriptMap['nodes']['literal.number.integer.hex']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.hex'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.octal'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.octal', 'integer.octal'>
-	| TypeScriptMap['nodes']['literal.number.integer.octal']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.octal'>
 	| BuildInput<TypeScriptMap, 'literal.regex'>
 	| TailInput<TypeScriptMap, 'literal.regex', 'regex'>
-	| TypeScriptMap['nodes']['literal.regex']
+	| NodeInput<TypeScriptMap, 'literal.regex'>
 	| BuildInput<TypeScriptMap, 'literal.string'>
 	| TailInput<TypeScriptMap, 'literal.string', 'string'>
-	| TypeScriptMap['nodes']['literal.string']
+	| NodeInput<TypeScriptMap, 'literal.string'>
 	| ArmInput<BuildInput<TypeScriptMap, 'literal.string.interpolated'>, literal_string_interpolated$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'literal.string.interpolated', 'interpolated'>, literal_string_interpolated$Slots>
-	| TypeScriptMap['nodes']['literal.string.interpolated']
+	| NodeInput<TypeScriptMap, 'literal.string.interpolated'>
 	| {
 			readonly $path: 'literal.number';
 			readonly $value: number | bigint;
@@ -629,19 +643,19 @@ type _I1 =
 	| true
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.assignment'>, expression_assignment$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.assignment', 'assignment'>, expression_assignment$Slots>
-	| TypeScriptMap['nodes']['expression.assignment']
+	| NodeInput<TypeScriptMap, 'expression.assignment'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.assignment.compound.add'>, expression_assignment_compound_add$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'expression.assignment.compound.add', 'compound.add'>,
 			expression_assignment_compound_add$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.add']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.add'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.assignment.compound.and'>, expression_assignment_compound_and$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'expression.assignment.compound.and', 'compound.and'>,
 			expression_assignment_compound_and$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.and']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.and'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.bitwise_and'>,
 			expression_assignment_compound_bitwise_and$Slots
@@ -650,7 +664,7 @@ type _I1 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.bitwise_and', 'bitwise_and'>,
 			expression_assignment_compound_bitwise_and$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.bitwise_and']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.bitwise_and'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.bitwise_or'>,
 			expression_assignment_compound_bitwise_or$Slots
@@ -659,7 +673,7 @@ type _I1 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.bitwise_or', 'bitwise_or'>,
 			expression_assignment_compound_bitwise_or$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.bitwise_or']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.bitwise_or'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.bitwise_xor'>,
 			expression_assignment_compound_bitwise_xor$Slots
@@ -668,7 +682,7 @@ type _I1 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.bitwise_xor', 'bitwise_xor'>,
 			expression_assignment_compound_bitwise_xor$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.bitwise_xor']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.bitwise_xor'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.coalesce'>,
 			expression_assignment_compound_coalesce$Slots
@@ -677,7 +691,7 @@ type _I1 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.coalesce', 'compound.coalesce'>,
 			expression_assignment_compound_coalesce$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.coalesce']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.coalesce'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.divide'>,
 			expression_assignment_compound_divide$Slots
@@ -686,7 +700,7 @@ type _I1 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.divide', 'compound.divide'>,
 			expression_assignment_compound_divide$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.divide']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.divide'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.exponent'>,
 			expression_assignment_compound_exponent$Slots
@@ -695,7 +709,7 @@ type _I1 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.exponent', 'compound.exponent'>,
 			expression_assignment_compound_exponent$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.exponent']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.exponent'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.modulo'>,
 			expression_assignment_compound_modulo$Slots
@@ -704,7 +718,7 @@ type _I1 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.modulo', 'compound.modulo'>,
 			expression_assignment_compound_modulo$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.modulo']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.modulo'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.multiply'>,
 			expression_assignment_compound_multiply$Slots
@@ -713,13 +727,13 @@ type _I1 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.multiply', 'compound.multiply'>,
 			expression_assignment_compound_multiply$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.multiply']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.multiply'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.assignment.compound.or'>, expression_assignment_compound_or$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'expression.assignment.compound.or', 'compound.or'>,
 			expression_assignment_compound_or$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.or']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.or'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.shift_left'>,
 			expression_assignment_compound_shift_left$Slots
@@ -728,7 +742,7 @@ type _I1 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.shift_left', 'shift_left'>,
 			expression_assignment_compound_shift_left$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.shift_left']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.shift_left'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.shift_right'>,
 			expression_assignment_compound_shift_right$Slots
@@ -737,7 +751,7 @@ type _I1 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.shift_right', 'shift_right'>,
 			expression_assignment_compound_shift_right$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.shift_right']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.shift_right'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.shift_right_unsigned'>,
 			expression_assignment_compound_shift_right_unsigned$Slots
@@ -746,7 +760,7 @@ type _I1 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.shift_right_unsigned', 'shift_right_unsigned'>,
 			expression_assignment_compound_shift_right_unsigned$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.shift_right_unsigned']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.shift_right_unsigned'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.subtract'>,
 			expression_assignment_compound_subtract$Slots
@@ -755,16 +769,16 @@ type _I1 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.subtract', 'compound.subtract'>,
 			expression_assignment_compound_subtract$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.subtract']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.subtract'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.await'>, expression_await$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.await', 'await'>, expression_await$Slots>
-	| TypeScriptMap['nodes']['expression.await']
+	| NodeInput<TypeScriptMap, 'expression.await'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.arithmetic.add'>, expression_binary_arithmetic_add$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'expression.binary.arithmetic.add', 'arithmetic.add'>,
 			expression_binary_arithmetic_add$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.arithmetic.add']
+	| NodeInput<TypeScriptMap, 'expression.binary.arithmetic.add'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.arithmetic.divide'>,
 			expression_binary_arithmetic_divide$Slots
@@ -773,7 +787,7 @@ type _I1 =
 			TailInput<TypeScriptMap, 'expression.binary.arithmetic.divide', 'arithmetic.divide'>,
 			expression_binary_arithmetic_divide$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.arithmetic.divide']
+	| NodeInput<TypeScriptMap, 'expression.binary.arithmetic.divide'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.arithmetic.exponent'>,
 			expression_binary_arithmetic_exponent$Slots
@@ -782,7 +796,7 @@ type _I1 =
 			TailInput<TypeScriptMap, 'expression.binary.arithmetic.exponent', 'arithmetic.exponent'>,
 			expression_binary_arithmetic_exponent$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.arithmetic.exponent']
+	| NodeInput<TypeScriptMap, 'expression.binary.arithmetic.exponent'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.arithmetic.modulo'>,
 			expression_binary_arithmetic_modulo$Slots
@@ -791,7 +805,7 @@ type _I1 =
 			TailInput<TypeScriptMap, 'expression.binary.arithmetic.modulo', 'arithmetic.modulo'>,
 			expression_binary_arithmetic_modulo$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.arithmetic.modulo']
+	| NodeInput<TypeScriptMap, 'expression.binary.arithmetic.modulo'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.arithmetic.multiply'>,
 			expression_binary_arithmetic_multiply$Slots
@@ -800,7 +814,7 @@ type _I1 =
 			TailInput<TypeScriptMap, 'expression.binary.arithmetic.multiply', 'arithmetic.multiply'>,
 			expression_binary_arithmetic_multiply$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.arithmetic.multiply']
+	| NodeInput<TypeScriptMap, 'expression.binary.arithmetic.multiply'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.arithmetic.subtract'>,
 			expression_binary_arithmetic_subtract$Slots
@@ -809,31 +823,31 @@ type _I1 =
 			TailInput<TypeScriptMap, 'expression.binary.arithmetic.subtract', 'arithmetic.subtract'>,
 			expression_binary_arithmetic_subtract$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.arithmetic.subtract']
+	| NodeInput<TypeScriptMap, 'expression.binary.arithmetic.subtract'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.bitwise.and'>, expression_binary_bitwise_and$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'expression.binary.bitwise.and', 'bitwise.and'>,
 			expression_binary_bitwise_and$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.bitwise.and']
+	| NodeInput<TypeScriptMap, 'expression.binary.bitwise.and'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.bitwise.or'>, expression_binary_bitwise_or$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.binary.bitwise.or', 'bitwise.or'>, expression_binary_bitwise_or$Slots>
-	| TypeScriptMap['nodes']['expression.binary.bitwise.or']
+	| NodeInput<TypeScriptMap, 'expression.binary.bitwise.or'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.bitwise.xor'>, expression_binary_bitwise_xor$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.binary.bitwise.xor', 'xor'>, expression_binary_bitwise_xor$Slots>
-	| TypeScriptMap['nodes']['expression.binary.bitwise.xor']
+	| NodeInput<TypeScriptMap, 'expression.binary.bitwise.xor'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.coalesce'>, expression_binary_coalesce$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'expression.binary.coalesce', 'binary.coalesce'>,
 			expression_binary_coalesce$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.coalesce']
+	| NodeInput<TypeScriptMap, 'expression.binary.coalesce'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.comparison.equal'>, expression_binary_comparison_equal$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'expression.binary.comparison.equal', 'equal'>,
 			expression_binary_comparison_equal$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.comparison.equal']
+	| NodeInput<TypeScriptMap, 'expression.binary.comparison.equal'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.comparison.greater'>,
 			expression_binary_comparison_greater$Slots
@@ -842,7 +856,7 @@ type _I1 =
 			TailInput<TypeScriptMap, 'expression.binary.comparison.greater', 'greater'>,
 			expression_binary_comparison_greater$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.comparison.greater']
+	| NodeInput<TypeScriptMap, 'expression.binary.comparison.greater'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.comparison.greater_equal'>,
 			expression_binary_comparison_greater_equal$Slots
@@ -851,13 +865,13 @@ type _I1 =
 			TailInput<TypeScriptMap, 'expression.binary.comparison.greater_equal', 'greater_equal'>,
 			expression_binary_comparison_greater_equal$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.comparison.greater_equal']
+	| NodeInput<TypeScriptMap, 'expression.binary.comparison.greater_equal'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.comparison.less'>, expression_binary_comparison_less$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'expression.binary.comparison.less', 'less'>,
 			expression_binary_comparison_less$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.comparison.less']
+	| NodeInput<TypeScriptMap, 'expression.binary.comparison.less'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.comparison.less_equal'>,
 			expression_binary_comparison_less_equal$Slots
@@ -866,7 +880,7 @@ type _I1 =
 			TailInput<TypeScriptMap, 'expression.binary.comparison.less_equal', 'less_equal'>,
 			expression_binary_comparison_less_equal$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.comparison.less_equal']
+	| NodeInput<TypeScriptMap, 'expression.binary.comparison.less_equal'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.comparison.loose_equal'>,
 			expression_binary_comparison_loose_equal$Slots
@@ -875,7 +889,7 @@ type _I1 =
 			TailInput<TypeScriptMap, 'expression.binary.comparison.loose_equal', 'loose_equal'>,
 			expression_binary_comparison_loose_equal$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.comparison.loose_equal']
+	| NodeInput<TypeScriptMap, 'expression.binary.comparison.loose_equal'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.comparison.loose_not_equal'>,
 			expression_binary_comparison_loose_not_equal$Slots
@@ -884,7 +898,7 @@ type _I1 =
 			TailInput<TypeScriptMap, 'expression.binary.comparison.loose_not_equal', 'loose_not_equal'>,
 			expression_binary_comparison_loose_not_equal$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.comparison.loose_not_equal']
+	| NodeInput<TypeScriptMap, 'expression.binary.comparison.loose_not_equal'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.comparison.not_equal'>,
 			expression_binary_comparison_not_equal$Slots
@@ -893,19 +907,19 @@ type _I1 =
 			TailInput<TypeScriptMap, 'expression.binary.comparison.not_equal', 'not_equal'>,
 			expression_binary_comparison_not_equal$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.comparison.not_equal']
+	| NodeInput<TypeScriptMap, 'expression.binary.comparison.not_equal'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.logical.and'>, expression_binary_logical_and$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'expression.binary.logical.and', 'logical.and'>,
 			expression_binary_logical_and$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.logical.and']
+	| NodeInput<TypeScriptMap, 'expression.binary.logical.and'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.logical.or'>, expression_binary_logical_or$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.binary.logical.or', 'logical.or'>, expression_binary_logical_or$Slots>
-	| TypeScriptMap['nodes']['expression.binary.logical.or']
+	| NodeInput<TypeScriptMap, 'expression.binary.logical.or'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.membership.in'>, expression_binary_membership_in$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.binary.membership.in', 'in'>, expression_binary_membership_in$Slots>
-	| TypeScriptMap['nodes']['expression.binary.membership.in']
+	| NodeInput<TypeScriptMap, 'expression.binary.membership.in'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.membership.instanceof'>,
 			expression_binary_membership_instanceof$Slots
@@ -914,13 +928,13 @@ type _I1 =
 			TailInput<TypeScriptMap, 'expression.binary.membership.instanceof', 'instanceof'>,
 			expression_binary_membership_instanceof$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.membership.instanceof']
+	| NodeInput<TypeScriptMap, 'expression.binary.membership.instanceof'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.shift.left'>, expression_binary_shift_left$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.binary.shift.left', 'left'>, expression_binary_shift_left$Slots>
-	| TypeScriptMap['nodes']['expression.binary.shift.left']
+	| NodeInput<TypeScriptMap, 'expression.binary.shift.left'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.shift.right'>, expression_binary_shift_right$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.binary.shift.right', 'right'>, expression_binary_shift_right$Slots>
-	| TypeScriptMap['nodes']['expression.binary.shift.right']
+	| NodeInput<TypeScriptMap, 'expression.binary.shift.right'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.shift.right_unsigned'>,
 			expression_binary_shift_right_unsigned$Slots
@@ -929,25 +943,25 @@ type _I1 =
 			TailInput<TypeScriptMap, 'expression.binary.shift.right_unsigned', 'right_unsigned'>,
 			expression_binary_shift_right_unsigned$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.shift.right_unsigned']
+	| NodeInput<TypeScriptMap, 'expression.binary.shift.right_unsigned'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call'>, expression_call$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call', 'call'>, expression_call$Slots>
-	| TypeScriptMap['nodes']['expression.call']
+	| NodeInput<TypeScriptMap, 'expression.call'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.construct'>, expression_call_construct$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call.construct', 'construct'>, expression_call_construct$Slots>
-	| TypeScriptMap['nodes']['expression.call.construct']
+	| NodeInput<TypeScriptMap, 'expression.call.construct'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.construct.bare'>, expression_call_construct_bare$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call.construct.bare', 'bare'>, expression_call_construct_bare$Slots>
-	| TypeScriptMap['nodes']['expression.call.construct.bare']
+	| NodeInput<TypeScriptMap, 'expression.call.construct.bare'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.member'>, expression_call_member$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call.member', 'call.member'>, expression_call_member$Slots>
-	| TypeScriptMap['nodes']['expression.call.member']
+	| NodeInput<TypeScriptMap, 'expression.call.member'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.template'>, expression_call_template$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call.template', 'template'>, expression_call_template$Slots>
-	| TypeScriptMap['nodes']['expression.call.template']
+	| NodeInput<TypeScriptMap, 'expression.call.template'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.assertion'>, expression_cast_assertion$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.assertion', 'assertion'>, expression_cast_assertion$Slots>
-	| TypeScriptMap['nodes']['expression.cast.assertion']
+	| NodeInput<TypeScriptMap, 'expression.cast.assertion'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.cast.assertion.angle_bracket'>,
 			expression_cast_assertion_angle_bracket$Slots
@@ -956,28 +970,28 @@ type _I1 =
 			TailInput<TypeScriptMap, 'expression.cast.assertion.angle_bracket', 'angle_bracket'>,
 			expression_cast_assertion_angle_bracket$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.cast.assertion.angle_bracket']
+	| NodeInput<TypeScriptMap, 'expression.cast.assertion.angle_bracket'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.non_null'>, expression_cast_non_null$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.non_null', 'non_null'>, expression_cast_non_null$Slots>
-	| TypeScriptMap['nodes']['expression.cast.non_null']
+	| NodeInput<TypeScriptMap, 'expression.cast.non_null'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.satisfies'>, expression_cast_satisfies$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.satisfies', 'satisfies'>, expression_cast_satisfies$Slots>
-	| TypeScriptMap['nodes']['expression.cast.satisfies']
+	| NodeInput<TypeScriptMap, 'expression.cast.satisfies'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.class'>, expression_class$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.class', 'class'>, expression_class$Slots>
-	| TypeScriptMap['nodes']['expression.class']
+	| NodeInput<TypeScriptMap, 'expression.class'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.collection.list'>, expression_collection_list$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.collection.list', 'list'>, expression_collection_list$Slots>
-	| TypeScriptMap['nodes']['expression.collection.list']
+	| NodeInput<TypeScriptMap, 'expression.collection.list'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.collection.object'>, expression_collection_object$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.collection.object', 'object'>, expression_collection_object$Slots>
-	| TypeScriptMap['nodes']['expression.collection.object']
+	| NodeInput<TypeScriptMap, 'expression.collection.object'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.conditional'>, expression_conditional$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.conditional', 'conditional'>, expression_conditional$Slots>
-	| TypeScriptMap['nodes']['expression.conditional']
+	| NodeInput<TypeScriptMap, 'expression.conditional'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.function'>, expression_function$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.function', 'function'>, expression_function$Slots>
-	| TypeScriptMap['nodes']['expression.function']
+	| NodeInput<TypeScriptMap, 'expression.function'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>,
 			expression_instantiation$Slots
@@ -986,114 +1000,114 @@ type _I1 =
 			TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation', 'instantiation_expression'>,
 			expression_instantiation$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.instantiation']
+	| NodeInput<TypeScriptMap, 'expression.instantiation'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
-	| TypeScriptMap['nodes']['expression.lambda']
+	| NodeInput<TypeScriptMap, 'expression.lambda'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
-	| TypeScriptMap['nodes']['expression.member']
+	| NodeInput<TypeScriptMap, 'expression.member'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
-	| TypeScriptMap['nodes']['expression.parenthesized']
+	| NodeInput<TypeScriptMap, 'expression.parenthesized'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.sequence'>, expression_sequence$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.sequence', 'sequence'>, expression_sequence$Slots>
-	| TypeScriptMap['nodes']['expression.sequence']
+	| NodeInput<TypeScriptMap, 'expression.sequence'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.subscript'>, expression_subscript$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
-	| TypeScriptMap['nodes']['expression.subscript']
+	| NodeInput<TypeScriptMap, 'expression.subscript'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.bitwise_not'>, expression_unary_bitwise_not$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'expression.unary.bitwise_not', 'bitwise_not'>,
 			expression_unary_bitwise_not$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.unary.bitwise_not']
+	| NodeInput<TypeScriptMap, 'expression.unary.bitwise_not'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.delete'>, expression_unary_delete$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.unary.delete', 'delete'>, expression_unary_delete$Slots>
-	| TypeScriptMap['nodes']['expression.unary.delete']
+	| NodeInput<TypeScriptMap, 'expression.unary.delete'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.negation'>, expression_unary_negation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.unary.negation', 'negation'>, expression_unary_negation$Slots>
-	| TypeScriptMap['nodes']['expression.unary.negation']
+	| NodeInput<TypeScriptMap, 'expression.unary.negation'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.not'>, expression_unary_not$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.unary.not', 'not'>, expression_unary_not$Slots>
-	| TypeScriptMap['nodes']['expression.unary.not']
+	| NodeInput<TypeScriptMap, 'expression.unary.not'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.plus'>, expression_unary_plus$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.unary.plus', 'plus'>, expression_unary_plus$Slots>
-	| TypeScriptMap['nodes']['expression.unary.plus']
+	| NodeInput<TypeScriptMap, 'expression.unary.plus'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.typeof'>, expression_unary_typeof$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.unary.typeof', 'typeof'>, expression_unary_typeof$Slots>
-	| TypeScriptMap['nodes']['expression.unary.typeof']
+	| NodeInput<TypeScriptMap, 'expression.unary.typeof'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.void'>, expression_unary_void$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.unary.void', 'void'>, expression_unary_void$Slots>
-	| TypeScriptMap['nodes']['expression.unary.void']
+	| NodeInput<TypeScriptMap, 'expression.unary.void'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.update.decrement'>, expression_update_decrement$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.update.decrement', 'decrement'>, expression_update_decrement$Slots>
-	| TypeScriptMap['nodes']['expression.update.decrement']
+	| NodeInput<TypeScriptMap, 'expression.update.decrement'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.update.increment'>, expression_update_increment$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.update.increment', 'increment'>, expression_update_increment$Slots>
-	| TypeScriptMap['nodes']['expression.update.increment']
+	| NodeInput<TypeScriptMap, 'expression.update.increment'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.yield'>, expression_yield$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.yield', 'yield'>, expression_yield$Slots>
-	| TypeScriptMap['nodes']['expression.yield']
+	| NodeInput<TypeScriptMap, 'expression.yield'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.yield.delegate'>, expression_yield_delegate$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.yield.delegate', 'delegate'>, expression_yield_delegate$Slots>
-	| TypeScriptMap['nodes']['expression.yield.delegate']
+	| NodeInput<TypeScriptMap, 'expression.yield.delegate'>
 	| BuildInput<TypeScriptMap, 'identifier.simple'>
 	| TailInput<TypeScriptMap, 'identifier.simple', 'simple' | 'identifier'>
-	| TypeScriptMap['nodes']['identifier.simple']
+	| NodeInput<TypeScriptMap, 'identifier.simple'>
 	| BuildInput<TypeScriptMap, 'literal.boolean.false'>
 	| TailInput<TypeScriptMap, 'literal.boolean.false', 'false'>
-	| TypeScriptMap['nodes']['literal.boolean.false']
+	| NodeInput<TypeScriptMap, 'literal.boolean.false'>
 	| BuildInput<TypeScriptMap, 'literal.boolean.true'>
 	| TailInput<TypeScriptMap, 'literal.boolean.true', 'true'>
-	| TypeScriptMap['nodes']['literal.boolean.true']
+	| NodeInput<TypeScriptMap, 'literal.boolean.true'>
 	| BuildInput<TypeScriptMap, 'literal.null'>
 	| TailInput<TypeScriptMap, 'literal.null', 'null'>
-	| TypeScriptMap['nodes']['literal.null']
+	| NodeInput<TypeScriptMap, 'literal.null'>
 	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
 	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
-	| TypeScriptMap['nodes']['literal.null.undefined']
+	| NodeInput<TypeScriptMap, 'literal.null.undefined'>
 	| BuildInput<TypeScriptMap, 'literal.number.float'>
 	| TailInput<TypeScriptMap, 'literal.number.float', 'float'>
-	| TypeScriptMap['nodes']['literal.number.float']
+	| NodeInput<TypeScriptMap, 'literal.number.float'>
 	| BuildInput<TypeScriptMap, 'literal.number.float.leading_point'>
 	| TailInput<TypeScriptMap, 'literal.number.float.leading_point', 'leading_point'>
-	| TypeScriptMap['nodes']['literal.number.float.leading_point']
+	| NodeInput<TypeScriptMap, 'literal.number.float.leading_point'>
 	| BuildInput<TypeScriptMap, 'literal.number.float.scientific'>
 	| TailInput<TypeScriptMap, 'literal.number.float.scientific', 'scientific'>
-	| TypeScriptMap['nodes']['literal.number.float.scientific']
+	| NodeInput<TypeScriptMap, 'literal.number.float.scientific'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer'>
 	| TailInput<TypeScriptMap, 'literal.number.integer', 'integer'>
-	| TypeScriptMap['nodes']['literal.number.integer']
+	| NodeInput<TypeScriptMap, 'literal.number.integer'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.big'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.big', 'big'>
-	| TypeScriptMap['nodes']['literal.number.integer.big']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.big'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.big.binary'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.big.binary', 'big.binary'>
-	| TypeScriptMap['nodes']['literal.number.integer.big.binary']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.big.binary'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.big.hex'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.big.hex', 'big.hex'>
-	| TypeScriptMap['nodes']['literal.number.integer.big.hex']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.big.hex'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.big.octal'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.big.octal', 'big.octal'>
-	| TypeScriptMap['nodes']['literal.number.integer.big.octal']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.big.octal'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.binary'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.binary', 'integer.binary'>
-	| TypeScriptMap['nodes']['literal.number.integer.binary']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.binary'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.hex'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.hex', 'integer.hex'>
-	| TypeScriptMap['nodes']['literal.number.integer.hex']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.hex'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.octal'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.octal', 'integer.octal'>
-	| TypeScriptMap['nodes']['literal.number.integer.octal']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.octal'>
 	| BuildInput<TypeScriptMap, 'literal.regex'>
 	| TailInput<TypeScriptMap, 'literal.regex', 'regex'>
-	| TypeScriptMap['nodes']['literal.regex']
+	| NodeInput<TypeScriptMap, 'literal.regex'>
 	| BuildInput<TypeScriptMap, 'literal.string'>
 	| TailInput<TypeScriptMap, 'literal.string', 'string'>
-	| TypeScriptMap['nodes']['literal.string']
+	| NodeInput<TypeScriptMap, 'literal.string'>
 	| ArmInput<BuildInput<TypeScriptMap, 'literal.string.interpolated'>, literal_string_interpolated$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'literal.string.interpolated', 'interpolated'>, literal_string_interpolated$Slots>
-	| TypeScriptMap['nodes']['literal.string.interpolated']
+	| NodeInput<TypeScriptMap, 'literal.string.interpolated'>
 	| {
 			readonly $path: 'literal.number';
 			readonly $value: number | bigint;
@@ -1102,10 +1116,10 @@ type _I2 =
 	| Text<TypeScriptMap, 'identifier.simple'>
 	| PathInput<TypeScriptMap, 'identifier.qualified', never, 'nested_identifier'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified', 'nested_identifier'>
-	| TypeScriptMap['nodes']['identifier.qualified']
+	| NodeInput<TypeScriptMap, 'identifier.qualified'>
 	| BuildInput<TypeScriptMap, 'identifier.simple'>
 	| TailInput<TypeScriptMap, 'identifier.simple', 'simple' | 'identifier'>
-	| TypeScriptMap['nodes']['identifier.simple'];
+	| NodeInput<TypeScriptMap, 'identifier.simple'>;
 type _I3 =
 	| 'any'
 	| 'bigint'
@@ -1140,103 +1154,103 @@ type _I3 =
 	| true
 	| BuildInput<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified', 'nested_type_identifier'>
-	| TypeScriptMap['nodes']['identifier.qualified']
+	| NodeInput<TypeScriptMap, 'identifier.qualified'>
 	| BuildInput<TypeScriptMap, 'identifier.simple'>
 	| TailInput<TypeScriptMap, 'identifier.simple', 'simple' | 'identifier'>
-	| TypeScriptMap['nodes']['identifier.simple']
+	| NodeInput<TypeScriptMap, 'identifier.simple'>
 	| BuildInput<TypeScriptMap, 'literal.boolean.false'>
 	| TailInput<TypeScriptMap, 'literal.boolean.false', 'false'>
-	| TypeScriptMap['nodes']['literal.boolean.false']
+	| NodeInput<TypeScriptMap, 'literal.boolean.false'>
 	| BuildInput<TypeScriptMap, 'literal.boolean.true'>
 	| TailInput<TypeScriptMap, 'literal.boolean.true', 'true'>
-	| TypeScriptMap['nodes']['literal.boolean.true']
+	| NodeInput<TypeScriptMap, 'literal.boolean.true'>
 	| BuildInput<TypeScriptMap, 'literal.null'>
 	| TailInput<TypeScriptMap, 'literal.null', 'null'>
-	| TypeScriptMap['nodes']['literal.null']
+	| NodeInput<TypeScriptMap, 'literal.null'>
 	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
 	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
-	| TypeScriptMap['nodes']['literal.null.undefined']
+	| NodeInput<TypeScriptMap, 'literal.null.undefined'>
 	| BuildInput<TypeScriptMap, 'literal.number.float'>
 	| TailInput<TypeScriptMap, 'literal.number.float', 'float'>
-	| TypeScriptMap['nodes']['literal.number.float']
+	| NodeInput<TypeScriptMap, 'literal.number.float'>
 	| BuildInput<TypeScriptMap, 'literal.number.float.leading_point'>
 	| TailInput<TypeScriptMap, 'literal.number.float.leading_point', 'leading_point'>
-	| TypeScriptMap['nodes']['literal.number.float.leading_point']
+	| NodeInput<TypeScriptMap, 'literal.number.float.leading_point'>
 	| BuildInput<TypeScriptMap, 'literal.number.float.scientific'>
 	| TailInput<TypeScriptMap, 'literal.number.float.scientific', 'scientific'>
-	| TypeScriptMap['nodes']['literal.number.float.scientific']
+	| NodeInput<TypeScriptMap, 'literal.number.float.scientific'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer'>
 	| TailInput<TypeScriptMap, 'literal.number.integer', 'integer'>
-	| TypeScriptMap['nodes']['literal.number.integer']
+	| NodeInput<TypeScriptMap, 'literal.number.integer'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.big'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.big', 'big'>
-	| TypeScriptMap['nodes']['literal.number.integer.big']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.big'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.big.binary'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.big.binary', 'big.binary'>
-	| TypeScriptMap['nodes']['literal.number.integer.big.binary']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.big.binary'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.big.hex'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.big.hex', 'big.hex'>
-	| TypeScriptMap['nodes']['literal.number.integer.big.hex']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.big.hex'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.big.octal'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.big.octal', 'big.octal'>
-	| TypeScriptMap['nodes']['literal.number.integer.big.octal']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.big.octal'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.binary'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.binary', 'integer.binary'>
-	| TypeScriptMap['nodes']['literal.number.integer.binary']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.binary'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.hex'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.hex', 'integer.hex'>
-	| TypeScriptMap['nodes']['literal.number.integer.hex']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.hex'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.octal'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.octal', 'integer.octal'>
-	| TypeScriptMap['nodes']['literal.number.integer.octal']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.octal'>
 	| BuildInput<TypeScriptMap, 'literal.number.negative'>
 	| TailInput<TypeScriptMap, 'literal.number.negative', 'negative'>
-	| TypeScriptMap['nodes']['literal.number.negative']
+	| NodeInput<TypeScriptMap, 'literal.number.negative'>
 	| BuildInput<TypeScriptMap, 'literal.string'>
 	| TailInput<TypeScriptMap, 'literal.string', 'string'>
-	| TypeScriptMap['nodes']['literal.string']
+	| NodeInput<TypeScriptMap, 'literal.string'>
 	| ArmInput<BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>, type_declaration_type_parameter$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>,
 			type_declaration_type_parameter$Slots
 	  >
-	| TypeScriptMap['nodes']['type.declaration.type_parameter']
+	| NodeInput<TypeScriptMap, 'type.declaration.type_parameter'>
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>, type_expression_binary_logical_and$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>,
 			type_expression_binary_logical_and$Slots
 	  >
-	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
+	| NodeInput<TypeScriptMap, 'type.expression.binary.logical.and'>
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>, type_expression_binary_logical_or$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>,
 			type_expression_binary_logical_or$Slots
 	  >
-	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
+	| NodeInput<TypeScriptMap, 'type.expression.binary.logical.or'>
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.call.import'>, type_expression_call_import$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.expression.call.import', 'import'>, type_expression_call_import$Slots>
-	| TypeScriptMap['nodes']['type.expression.call.import']
+	| NodeInput<TypeScriptMap, 'type.expression.call.import'>
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.collection.list'>, type_expression_collection_list$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.expression.collection.list', 'list'>, type_expression_collection_list$Slots>
-	| TypeScriptMap['nodes']['type.expression.collection.list']
+	| NodeInput<TypeScriptMap, 'type.expression.collection.list'>
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.collection.object'>, type_expression_collection_object$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.collection.object', 'object'>,
 			type_expression_collection_object$Slots
 	  >
-	| TypeScriptMap['nodes']['type.expression.collection.object']
+	| NodeInput<TypeScriptMap, 'type.expression.collection.object'>
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.collection.tuple'>, type_expression_collection_tuple$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.collection.tuple', 'tuple'>,
 			type_expression_collection_tuple$Slots
 	  >
-	| TypeScriptMap['nodes']['type.expression.collection.tuple']
+	| NodeInput<TypeScriptMap, 'type.expression.collection.tuple'>
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.comprehension.map'>, type_expression_comprehension_map$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.comprehension.map', 'map'>,
 			type_expression_comprehension_map$Slots
 	  >
-	| TypeScriptMap['nodes']['type.expression.comprehension.map']
+	| NodeInput<TypeScriptMap, 'type.expression.comprehension.map'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'type.expression.comprehension.map.mutable'>,
 			type_expression_comprehension_map_mutable$Slots
@@ -1245,7 +1259,7 @@ type _I3 =
 			TailInput<TypeScriptMap, 'type.expression.comprehension.map.mutable', 'mutable'>,
 			type_expression_comprehension_map_mutable$Slots
 	  >
-	| TypeScriptMap['nodes']['type.expression.comprehension.map.mutable']
+	| NodeInput<TypeScriptMap, 'type.expression.comprehension.map.mutable'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'type.expression.comprehension.map.mutable.optional'>,
 			type_expression_comprehension_map_mutable_optional$Slots
@@ -1254,7 +1268,7 @@ type _I3 =
 			TailInput<TypeScriptMap, 'type.expression.comprehension.map.mutable.optional', 'mutable.optional'>,
 			type_expression_comprehension_map_mutable_optional$Slots
 	  >
-	| TypeScriptMap['nodes']['type.expression.comprehension.map.mutable.optional']
+	| NodeInput<TypeScriptMap, 'type.expression.comprehension.map.mutable.optional'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'type.expression.comprehension.map.mutable.required'>,
 			type_expression_comprehension_map_mutable_required$Slots
@@ -1263,7 +1277,7 @@ type _I3 =
 			TailInput<TypeScriptMap, 'type.expression.comprehension.map.mutable.required', 'mutable.required'>,
 			type_expression_comprehension_map_mutable_required$Slots
 	  >
-	| TypeScriptMap['nodes']['type.expression.comprehension.map.mutable.required']
+	| NodeInput<TypeScriptMap, 'type.expression.comprehension.map.mutable.required'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'type.expression.comprehension.map.optional'>,
 			type_expression_comprehension_map_optional$Slots
@@ -1272,7 +1286,7 @@ type _I3 =
 			TailInput<TypeScriptMap, 'type.expression.comprehension.map.optional', 'map.optional'>,
 			type_expression_comprehension_map_optional$Slots
 	  >
-	| TypeScriptMap['nodes']['type.expression.comprehension.map.optional']
+	| NodeInput<TypeScriptMap, 'type.expression.comprehension.map.optional'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'type.expression.comprehension.map.readonly'>,
 			type_expression_comprehension_map_readonly$Slots
@@ -1281,7 +1295,7 @@ type _I3 =
 			TailInput<TypeScriptMap, 'type.expression.comprehension.map.readonly', 'map.readonly'>,
 			type_expression_comprehension_map_readonly$Slots
 	  >
-	| TypeScriptMap['nodes']['type.expression.comprehension.map.readonly']
+	| NodeInput<TypeScriptMap, 'type.expression.comprehension.map.readonly'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'type.expression.comprehension.map.readonly.optional'>,
 			type_expression_comprehension_map_readonly_optional$Slots
@@ -1290,7 +1304,7 @@ type _I3 =
 			TailInput<TypeScriptMap, 'type.expression.comprehension.map.readonly.optional', 'readonly.optional'>,
 			type_expression_comprehension_map_readonly_optional$Slots
 	  >
-	| TypeScriptMap['nodes']['type.expression.comprehension.map.readonly.optional']
+	| NodeInput<TypeScriptMap, 'type.expression.comprehension.map.readonly.optional'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'type.expression.comprehension.map.readonly.required'>,
 			type_expression_comprehension_map_readonly_required$Slots
@@ -1299,7 +1313,7 @@ type _I3 =
 			TailInput<TypeScriptMap, 'type.expression.comprehension.map.readonly.required', 'readonly.required'>,
 			type_expression_comprehension_map_readonly_required$Slots
 	  >
-	| TypeScriptMap['nodes']['type.expression.comprehension.map.readonly.required']
+	| NodeInput<TypeScriptMap, 'type.expression.comprehension.map.readonly.required'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'type.expression.comprehension.map.required'>,
 			type_expression_comprehension_map_required$Slots
@@ -1308,13 +1322,13 @@ type _I3 =
 			TailInput<TypeScriptMap, 'type.expression.comprehension.map.required', 'map.required'>,
 			type_expression_comprehension_map_required$Slots
 	  >
-	| TypeScriptMap['nodes']['type.expression.comprehension.map.required']
+	| NodeInput<TypeScriptMap, 'type.expression.comprehension.map.required'>
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.conditional'>, type_expression_conditional$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.expression.conditional', 'conditional'>, type_expression_conditional$Slots>
-	| TypeScriptMap['nodes']['type.expression.conditional']
+	| NodeInput<TypeScriptMap, 'type.expression.conditional'>
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.function'>, type_expression_function$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.expression.function', 'function'>, type_expression_function$Slots>
-	| TypeScriptMap['nodes']['type.expression.function']
+	| NodeInput<TypeScriptMap, 'type.expression.function'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'type.expression.function.constructor'>,
 			type_expression_function_constructor$Slots
@@ -1323,37 +1337,37 @@ type _I3 =
 			TailInput<TypeScriptMap, 'type.expression.function.constructor', 'constructor'>,
 			type_expression_function_constructor$Slots
 	  >
-	| TypeScriptMap['nodes']['type.expression.function.constructor']
+	| NodeInput<TypeScriptMap, 'type.expression.function.constructor'>
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.instantiation'>, type_expression_instantiation$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.instantiation', 'instantiation'>,
 			type_expression_instantiation$Slots
 	  >
-	| TypeScriptMap['nodes']['type.expression.instantiation']
+	| NodeInput<TypeScriptMap, 'type.expression.instantiation'>
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.parenthesized'>, type_expression_parenthesized$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.parenthesized', 'parenthesized'>,
 			type_expression_parenthesized$Slots
 	  >
-	| TypeScriptMap['nodes']['type.expression.parenthesized']
+	| NodeInput<TypeScriptMap, 'type.expression.parenthesized'>
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.subscript'>, type_expression_subscript$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.expression.subscript', 'subscript'>, type_expression_subscript$Slots>
-	| TypeScriptMap['nodes']['type.expression.subscript']
+	| NodeInput<TypeScriptMap, 'type.expression.subscript'>
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.unary.keyof'>, type_expression_unary_keyof$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.expression.unary.keyof', 'keyof'>, type_expression_unary_keyof$Slots>
-	| TypeScriptMap['nodes']['type.expression.unary.keyof']
+	| NodeInput<TypeScriptMap, 'type.expression.unary.keyof'>
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.unary.readonly'>, type_expression_unary_readonly$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.unary.readonly', 'unary.readonly'>,
 			type_expression_unary_readonly$Slots
 	  >
-	| TypeScriptMap['nodes']['type.expression.unary.readonly']
+	| NodeInput<TypeScriptMap, 'type.expression.unary.readonly'>
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>, type_expression_unary_typeof$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>, type_expression_unary_typeof$Slots>
-	| TypeScriptMap['nodes']['type.expression.unary.typeof']
+	| NodeInput<TypeScriptMap, 'type.expression.unary.typeof'>
 	| ArmInput<BuildInput<TypeScriptMap, 'type.template'>, type_template$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.template', 'template'>, type_template$Slots>
-	| TypeScriptMap['nodes']['type.template']
+	| NodeInput<TypeScriptMap, 'type.template'>
 	| {
 			readonly $path: 'literal.number';
 			readonly $value: number | bigint;
@@ -1376,19 +1390,19 @@ type _I4 =
 	| true
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.assignment'>, expression_assignment$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.assignment', 'assignment'>, expression_assignment$Slots>
-	| TypeScriptMap['nodes']['expression.assignment']
+	| NodeInput<TypeScriptMap, 'expression.assignment'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.assignment.compound.add'>, expression_assignment_compound_add$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'expression.assignment.compound.add', 'compound.add'>,
 			expression_assignment_compound_add$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.add']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.add'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.assignment.compound.and'>, expression_assignment_compound_and$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'expression.assignment.compound.and', 'compound.and'>,
 			expression_assignment_compound_and$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.and']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.and'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.bitwise_and'>,
 			expression_assignment_compound_bitwise_and$Slots
@@ -1397,7 +1411,7 @@ type _I4 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.bitwise_and', 'bitwise_and'>,
 			expression_assignment_compound_bitwise_and$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.bitwise_and']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.bitwise_and'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.bitwise_or'>,
 			expression_assignment_compound_bitwise_or$Slots
@@ -1406,7 +1420,7 @@ type _I4 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.bitwise_or', 'bitwise_or'>,
 			expression_assignment_compound_bitwise_or$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.bitwise_or']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.bitwise_or'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.bitwise_xor'>,
 			expression_assignment_compound_bitwise_xor$Slots
@@ -1415,7 +1429,7 @@ type _I4 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.bitwise_xor', 'bitwise_xor'>,
 			expression_assignment_compound_bitwise_xor$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.bitwise_xor']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.bitwise_xor'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.coalesce'>,
 			expression_assignment_compound_coalesce$Slots
@@ -1424,7 +1438,7 @@ type _I4 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.coalesce', 'compound.coalesce'>,
 			expression_assignment_compound_coalesce$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.coalesce']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.coalesce'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.divide'>,
 			expression_assignment_compound_divide$Slots
@@ -1433,7 +1447,7 @@ type _I4 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.divide', 'compound.divide'>,
 			expression_assignment_compound_divide$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.divide']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.divide'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.exponent'>,
 			expression_assignment_compound_exponent$Slots
@@ -1442,7 +1456,7 @@ type _I4 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.exponent', 'compound.exponent'>,
 			expression_assignment_compound_exponent$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.exponent']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.exponent'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.modulo'>,
 			expression_assignment_compound_modulo$Slots
@@ -1451,7 +1465,7 @@ type _I4 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.modulo', 'compound.modulo'>,
 			expression_assignment_compound_modulo$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.modulo']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.modulo'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.multiply'>,
 			expression_assignment_compound_multiply$Slots
@@ -1460,13 +1474,13 @@ type _I4 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.multiply', 'compound.multiply'>,
 			expression_assignment_compound_multiply$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.multiply']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.multiply'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.assignment.compound.or'>, expression_assignment_compound_or$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'expression.assignment.compound.or', 'compound.or'>,
 			expression_assignment_compound_or$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.or']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.or'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.shift_left'>,
 			expression_assignment_compound_shift_left$Slots
@@ -1475,7 +1489,7 @@ type _I4 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.shift_left', 'shift_left'>,
 			expression_assignment_compound_shift_left$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.shift_left']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.shift_left'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.shift_right'>,
 			expression_assignment_compound_shift_right$Slots
@@ -1484,7 +1498,7 @@ type _I4 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.shift_right', 'shift_right'>,
 			expression_assignment_compound_shift_right$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.shift_right']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.shift_right'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.shift_right_unsigned'>,
 			expression_assignment_compound_shift_right_unsigned$Slots
@@ -1493,7 +1507,7 @@ type _I4 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.shift_right_unsigned', 'shift_right_unsigned'>,
 			expression_assignment_compound_shift_right_unsigned$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.shift_right_unsigned']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.shift_right_unsigned'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.subtract'>,
 			expression_assignment_compound_subtract$Slots
@@ -1502,16 +1516,16 @@ type _I4 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.subtract', 'compound.subtract'>,
 			expression_assignment_compound_subtract$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.subtract']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.subtract'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.await'>, expression_await$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.await', 'await'>, expression_await$Slots>
-	| TypeScriptMap['nodes']['expression.await']
+	| NodeInput<TypeScriptMap, 'expression.await'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.arithmetic.add'>, expression_binary_arithmetic_add$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'expression.binary.arithmetic.add', 'arithmetic.add'>,
 			expression_binary_arithmetic_add$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.arithmetic.add']
+	| NodeInput<TypeScriptMap, 'expression.binary.arithmetic.add'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.arithmetic.divide'>,
 			expression_binary_arithmetic_divide$Slots
@@ -1520,7 +1534,7 @@ type _I4 =
 			TailInput<TypeScriptMap, 'expression.binary.arithmetic.divide', 'arithmetic.divide'>,
 			expression_binary_arithmetic_divide$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.arithmetic.divide']
+	| NodeInput<TypeScriptMap, 'expression.binary.arithmetic.divide'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.arithmetic.exponent'>,
 			expression_binary_arithmetic_exponent$Slots
@@ -1529,7 +1543,7 @@ type _I4 =
 			TailInput<TypeScriptMap, 'expression.binary.arithmetic.exponent', 'arithmetic.exponent'>,
 			expression_binary_arithmetic_exponent$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.arithmetic.exponent']
+	| NodeInput<TypeScriptMap, 'expression.binary.arithmetic.exponent'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.arithmetic.modulo'>,
 			expression_binary_arithmetic_modulo$Slots
@@ -1538,7 +1552,7 @@ type _I4 =
 			TailInput<TypeScriptMap, 'expression.binary.arithmetic.modulo', 'arithmetic.modulo'>,
 			expression_binary_arithmetic_modulo$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.arithmetic.modulo']
+	| NodeInput<TypeScriptMap, 'expression.binary.arithmetic.modulo'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.arithmetic.multiply'>,
 			expression_binary_arithmetic_multiply$Slots
@@ -1547,7 +1561,7 @@ type _I4 =
 			TailInput<TypeScriptMap, 'expression.binary.arithmetic.multiply', 'arithmetic.multiply'>,
 			expression_binary_arithmetic_multiply$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.arithmetic.multiply']
+	| NodeInput<TypeScriptMap, 'expression.binary.arithmetic.multiply'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.arithmetic.subtract'>,
 			expression_binary_arithmetic_subtract$Slots
@@ -1556,31 +1570,31 @@ type _I4 =
 			TailInput<TypeScriptMap, 'expression.binary.arithmetic.subtract', 'arithmetic.subtract'>,
 			expression_binary_arithmetic_subtract$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.arithmetic.subtract']
+	| NodeInput<TypeScriptMap, 'expression.binary.arithmetic.subtract'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.bitwise.and'>, expression_binary_bitwise_and$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'expression.binary.bitwise.and', 'bitwise.and'>,
 			expression_binary_bitwise_and$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.bitwise.and']
+	| NodeInput<TypeScriptMap, 'expression.binary.bitwise.and'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.bitwise.or'>, expression_binary_bitwise_or$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.binary.bitwise.or', 'bitwise.or'>, expression_binary_bitwise_or$Slots>
-	| TypeScriptMap['nodes']['expression.binary.bitwise.or']
+	| NodeInput<TypeScriptMap, 'expression.binary.bitwise.or'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.bitwise.xor'>, expression_binary_bitwise_xor$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.binary.bitwise.xor', 'xor'>, expression_binary_bitwise_xor$Slots>
-	| TypeScriptMap['nodes']['expression.binary.bitwise.xor']
+	| NodeInput<TypeScriptMap, 'expression.binary.bitwise.xor'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.coalesce'>, expression_binary_coalesce$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'expression.binary.coalesce', 'binary.coalesce'>,
 			expression_binary_coalesce$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.coalesce']
+	| NodeInput<TypeScriptMap, 'expression.binary.coalesce'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.comparison.equal'>, expression_binary_comparison_equal$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'expression.binary.comparison.equal', 'equal'>,
 			expression_binary_comparison_equal$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.comparison.equal']
+	| NodeInput<TypeScriptMap, 'expression.binary.comparison.equal'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.comparison.greater'>,
 			expression_binary_comparison_greater$Slots
@@ -1589,7 +1603,7 @@ type _I4 =
 			TailInput<TypeScriptMap, 'expression.binary.comparison.greater', 'greater'>,
 			expression_binary_comparison_greater$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.comparison.greater']
+	| NodeInput<TypeScriptMap, 'expression.binary.comparison.greater'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.comparison.greater_equal'>,
 			expression_binary_comparison_greater_equal$Slots
@@ -1598,13 +1612,13 @@ type _I4 =
 			TailInput<TypeScriptMap, 'expression.binary.comparison.greater_equal', 'greater_equal'>,
 			expression_binary_comparison_greater_equal$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.comparison.greater_equal']
+	| NodeInput<TypeScriptMap, 'expression.binary.comparison.greater_equal'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.comparison.less'>, expression_binary_comparison_less$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'expression.binary.comparison.less', 'less'>,
 			expression_binary_comparison_less$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.comparison.less']
+	| NodeInput<TypeScriptMap, 'expression.binary.comparison.less'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.comparison.less_equal'>,
 			expression_binary_comparison_less_equal$Slots
@@ -1613,7 +1627,7 @@ type _I4 =
 			TailInput<TypeScriptMap, 'expression.binary.comparison.less_equal', 'less_equal'>,
 			expression_binary_comparison_less_equal$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.comparison.less_equal']
+	| NodeInput<TypeScriptMap, 'expression.binary.comparison.less_equal'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.comparison.loose_equal'>,
 			expression_binary_comparison_loose_equal$Slots
@@ -1622,7 +1636,7 @@ type _I4 =
 			TailInput<TypeScriptMap, 'expression.binary.comparison.loose_equal', 'loose_equal'>,
 			expression_binary_comparison_loose_equal$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.comparison.loose_equal']
+	| NodeInput<TypeScriptMap, 'expression.binary.comparison.loose_equal'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.comparison.loose_not_equal'>,
 			expression_binary_comparison_loose_not_equal$Slots
@@ -1631,7 +1645,7 @@ type _I4 =
 			TailInput<TypeScriptMap, 'expression.binary.comparison.loose_not_equal', 'loose_not_equal'>,
 			expression_binary_comparison_loose_not_equal$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.comparison.loose_not_equal']
+	| NodeInput<TypeScriptMap, 'expression.binary.comparison.loose_not_equal'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.comparison.not_equal'>,
 			expression_binary_comparison_not_equal$Slots
@@ -1640,19 +1654,19 @@ type _I4 =
 			TailInput<TypeScriptMap, 'expression.binary.comparison.not_equal', 'not_equal'>,
 			expression_binary_comparison_not_equal$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.comparison.not_equal']
+	| NodeInput<TypeScriptMap, 'expression.binary.comparison.not_equal'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.logical.and'>, expression_binary_logical_and$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'expression.binary.logical.and', 'logical.and'>,
 			expression_binary_logical_and$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.logical.and']
+	| NodeInput<TypeScriptMap, 'expression.binary.logical.and'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.logical.or'>, expression_binary_logical_or$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.binary.logical.or', 'logical.or'>, expression_binary_logical_or$Slots>
-	| TypeScriptMap['nodes']['expression.binary.logical.or']
+	| NodeInput<TypeScriptMap, 'expression.binary.logical.or'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.membership.in'>, expression_binary_membership_in$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.binary.membership.in', 'in'>, expression_binary_membership_in$Slots>
-	| TypeScriptMap['nodes']['expression.binary.membership.in']
+	| NodeInput<TypeScriptMap, 'expression.binary.membership.in'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.membership.instanceof'>,
 			expression_binary_membership_instanceof$Slots
@@ -1661,13 +1675,13 @@ type _I4 =
 			TailInput<TypeScriptMap, 'expression.binary.membership.instanceof', 'instanceof'>,
 			expression_binary_membership_instanceof$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.membership.instanceof']
+	| NodeInput<TypeScriptMap, 'expression.binary.membership.instanceof'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.shift.left'>, expression_binary_shift_left$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.binary.shift.left', 'left'>, expression_binary_shift_left$Slots>
-	| TypeScriptMap['nodes']['expression.binary.shift.left']
+	| NodeInput<TypeScriptMap, 'expression.binary.shift.left'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.shift.right'>, expression_binary_shift_right$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.binary.shift.right', 'right'>, expression_binary_shift_right$Slots>
-	| TypeScriptMap['nodes']['expression.binary.shift.right']
+	| NodeInput<TypeScriptMap, 'expression.binary.shift.right'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.shift.right_unsigned'>,
 			expression_binary_shift_right_unsigned$Slots
@@ -1676,25 +1690,25 @@ type _I4 =
 			TailInput<TypeScriptMap, 'expression.binary.shift.right_unsigned', 'right_unsigned'>,
 			expression_binary_shift_right_unsigned$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.shift.right_unsigned']
+	| NodeInput<TypeScriptMap, 'expression.binary.shift.right_unsigned'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call'>, expression_call$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call', 'call'>, expression_call$Slots>
-	| TypeScriptMap['nodes']['expression.call']
+	| NodeInput<TypeScriptMap, 'expression.call'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.construct'>, expression_call_construct$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call.construct', 'construct'>, expression_call_construct$Slots>
-	| TypeScriptMap['nodes']['expression.call.construct']
+	| NodeInput<TypeScriptMap, 'expression.call.construct'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.construct.bare'>, expression_call_construct_bare$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call.construct.bare', 'bare'>, expression_call_construct_bare$Slots>
-	| TypeScriptMap['nodes']['expression.call.construct.bare']
+	| NodeInput<TypeScriptMap, 'expression.call.construct.bare'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.member'>, expression_call_member$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call.member', 'call.member'>, expression_call_member$Slots>
-	| TypeScriptMap['nodes']['expression.call.member']
+	| NodeInput<TypeScriptMap, 'expression.call.member'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.template'>, expression_call_template$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call.template', 'template'>, expression_call_template$Slots>
-	| TypeScriptMap['nodes']['expression.call.template']
+	| NodeInput<TypeScriptMap, 'expression.call.template'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.assertion'>, expression_cast_assertion$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.assertion', 'assertion'>, expression_cast_assertion$Slots>
-	| TypeScriptMap['nodes']['expression.cast.assertion']
+	| NodeInput<TypeScriptMap, 'expression.cast.assertion'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.cast.assertion.angle_bracket'>,
 			expression_cast_assertion_angle_bracket$Slots
@@ -1703,28 +1717,28 @@ type _I4 =
 			TailInput<TypeScriptMap, 'expression.cast.assertion.angle_bracket', 'angle_bracket'>,
 			expression_cast_assertion_angle_bracket$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.cast.assertion.angle_bracket']
+	| NodeInput<TypeScriptMap, 'expression.cast.assertion.angle_bracket'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.non_null'>, expression_cast_non_null$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.non_null', 'non_null'>, expression_cast_non_null$Slots>
-	| TypeScriptMap['nodes']['expression.cast.non_null']
+	| NodeInput<TypeScriptMap, 'expression.cast.non_null'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.satisfies'>, expression_cast_satisfies$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.satisfies', 'satisfies'>, expression_cast_satisfies$Slots>
-	| TypeScriptMap['nodes']['expression.cast.satisfies']
+	| NodeInput<TypeScriptMap, 'expression.cast.satisfies'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.class'>, expression_class$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.class', 'class'>, expression_class$Slots>
-	| TypeScriptMap['nodes']['expression.class']
+	| NodeInput<TypeScriptMap, 'expression.class'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.collection.list'>, expression_collection_list$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.collection.list', 'list'>, expression_collection_list$Slots>
-	| TypeScriptMap['nodes']['expression.collection.list']
+	| NodeInput<TypeScriptMap, 'expression.collection.list'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.collection.object'>, expression_collection_object$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.collection.object', 'object'>, expression_collection_object$Slots>
-	| TypeScriptMap['nodes']['expression.collection.object']
+	| NodeInput<TypeScriptMap, 'expression.collection.object'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.conditional'>, expression_conditional$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.conditional', 'conditional'>, expression_conditional$Slots>
-	| TypeScriptMap['nodes']['expression.conditional']
+	| NodeInput<TypeScriptMap, 'expression.conditional'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.function'>, expression_function$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.function', 'function'>, expression_function$Slots>
-	| TypeScriptMap['nodes']['expression.function']
+	| NodeInput<TypeScriptMap, 'expression.function'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>,
 			expression_instantiation$Slots
@@ -1733,114 +1747,114 @@ type _I4 =
 			TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation', 'instantiation_expression'>,
 			expression_instantiation$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.instantiation']
+	| NodeInput<TypeScriptMap, 'expression.instantiation'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
-	| TypeScriptMap['nodes']['expression.lambda']
+	| NodeInput<TypeScriptMap, 'expression.lambda'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
-	| TypeScriptMap['nodes']['expression.member']
+	| NodeInput<TypeScriptMap, 'expression.member'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
-	| TypeScriptMap['nodes']['expression.parenthesized']
+	| NodeInput<TypeScriptMap, 'expression.parenthesized'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.sequence'>, expression_sequence$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.sequence', 'sequence'>, expression_sequence$Slots>
-	| TypeScriptMap['nodes']['expression.sequence']
+	| NodeInput<TypeScriptMap, 'expression.sequence'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.subscript'>, expression_subscript$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
-	| TypeScriptMap['nodes']['expression.subscript']
+	| NodeInput<TypeScriptMap, 'expression.subscript'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.bitwise_not'>, expression_unary_bitwise_not$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'expression.unary.bitwise_not', 'bitwise_not'>,
 			expression_unary_bitwise_not$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.unary.bitwise_not']
+	| NodeInput<TypeScriptMap, 'expression.unary.bitwise_not'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.delete'>, expression_unary_delete$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.unary.delete', 'delete'>, expression_unary_delete$Slots>
-	| TypeScriptMap['nodes']['expression.unary.delete']
+	| NodeInput<TypeScriptMap, 'expression.unary.delete'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.negation'>, expression_unary_negation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.unary.negation', 'negation'>, expression_unary_negation$Slots>
-	| TypeScriptMap['nodes']['expression.unary.negation']
+	| NodeInput<TypeScriptMap, 'expression.unary.negation'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.not'>, expression_unary_not$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.unary.not', 'not'>, expression_unary_not$Slots>
-	| TypeScriptMap['nodes']['expression.unary.not']
+	| NodeInput<TypeScriptMap, 'expression.unary.not'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.plus'>, expression_unary_plus$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.unary.plus', 'plus'>, expression_unary_plus$Slots>
-	| TypeScriptMap['nodes']['expression.unary.plus']
+	| NodeInput<TypeScriptMap, 'expression.unary.plus'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.typeof'>, expression_unary_typeof$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.unary.typeof', 'typeof'>, expression_unary_typeof$Slots>
-	| TypeScriptMap['nodes']['expression.unary.typeof']
+	| NodeInput<TypeScriptMap, 'expression.unary.typeof'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.void'>, expression_unary_void$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.unary.void', 'void'>, expression_unary_void$Slots>
-	| TypeScriptMap['nodes']['expression.unary.void']
+	| NodeInput<TypeScriptMap, 'expression.unary.void'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.update.decrement'>, expression_update_decrement$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.update.decrement', 'decrement'>, expression_update_decrement$Slots>
-	| TypeScriptMap['nodes']['expression.update.decrement']
+	| NodeInput<TypeScriptMap, 'expression.update.decrement'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.update.increment'>, expression_update_increment$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.update.increment', 'increment'>, expression_update_increment$Slots>
-	| TypeScriptMap['nodes']['expression.update.increment']
+	| NodeInput<TypeScriptMap, 'expression.update.increment'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.yield'>, expression_yield$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.yield', 'yield'>, expression_yield$Slots>
-	| TypeScriptMap['nodes']['expression.yield']
+	| NodeInput<TypeScriptMap, 'expression.yield'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.yield.delegate'>, expression_yield_delegate$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.yield.delegate', 'delegate'>, expression_yield_delegate$Slots>
-	| TypeScriptMap['nodes']['expression.yield.delegate']
+	| NodeInput<TypeScriptMap, 'expression.yield.delegate'>
 	| BuildInput<TypeScriptMap, 'identifier.simple'>
 	| TailInput<TypeScriptMap, 'identifier.simple', 'simple' | 'identifier'>
-	| TypeScriptMap['nodes']['identifier.simple']
+	| NodeInput<TypeScriptMap, 'identifier.simple'>
 	| BuildInput<TypeScriptMap, 'literal.boolean.false'>
 	| TailInput<TypeScriptMap, 'literal.boolean.false', 'false'>
-	| TypeScriptMap['nodes']['literal.boolean.false']
+	| NodeInput<TypeScriptMap, 'literal.boolean.false'>
 	| BuildInput<TypeScriptMap, 'literal.boolean.true'>
 	| TailInput<TypeScriptMap, 'literal.boolean.true', 'true'>
-	| TypeScriptMap['nodes']['literal.boolean.true']
+	| NodeInput<TypeScriptMap, 'literal.boolean.true'>
 	| BuildInput<TypeScriptMap, 'literal.null'>
 	| TailInput<TypeScriptMap, 'literal.null', 'null'>
-	| TypeScriptMap['nodes']['literal.null']
+	| NodeInput<TypeScriptMap, 'literal.null'>
 	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
 	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
-	| TypeScriptMap['nodes']['literal.null.undefined']
+	| NodeInput<TypeScriptMap, 'literal.null.undefined'>
 	| BuildInput<TypeScriptMap, 'literal.number.float'>
 	| TailInput<TypeScriptMap, 'literal.number.float', 'float'>
-	| TypeScriptMap['nodes']['literal.number.float']
+	| NodeInput<TypeScriptMap, 'literal.number.float'>
 	| BuildInput<TypeScriptMap, 'literal.number.float.leading_point'>
 	| TailInput<TypeScriptMap, 'literal.number.float.leading_point', 'leading_point'>
-	| TypeScriptMap['nodes']['literal.number.float.leading_point']
+	| NodeInput<TypeScriptMap, 'literal.number.float.leading_point'>
 	| BuildInput<TypeScriptMap, 'literal.number.float.scientific'>
 	| TailInput<TypeScriptMap, 'literal.number.float.scientific', 'scientific'>
-	| TypeScriptMap['nodes']['literal.number.float.scientific']
+	| NodeInput<TypeScriptMap, 'literal.number.float.scientific'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer'>
 	| TailInput<TypeScriptMap, 'literal.number.integer', 'integer'>
-	| TypeScriptMap['nodes']['literal.number.integer']
+	| NodeInput<TypeScriptMap, 'literal.number.integer'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.big'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.big', 'big'>
-	| TypeScriptMap['nodes']['literal.number.integer.big']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.big'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.big.binary'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.big.binary', 'big.binary'>
-	| TypeScriptMap['nodes']['literal.number.integer.big.binary']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.big.binary'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.big.hex'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.big.hex', 'big.hex'>
-	| TypeScriptMap['nodes']['literal.number.integer.big.hex']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.big.hex'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.big.octal'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.big.octal', 'big.octal'>
-	| TypeScriptMap['nodes']['literal.number.integer.big.octal']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.big.octal'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.binary'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.binary', 'integer.binary'>
-	| TypeScriptMap['nodes']['literal.number.integer.binary']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.binary'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.hex'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.hex', 'integer.hex'>
-	| TypeScriptMap['nodes']['literal.number.integer.hex']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.hex'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.octal'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.octal', 'integer.octal'>
-	| TypeScriptMap['nodes']['literal.number.integer.octal']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.octal'>
 	| BuildInput<TypeScriptMap, 'literal.regex'>
 	| TailInput<TypeScriptMap, 'literal.regex', 'regex'>
-	| TypeScriptMap['nodes']['literal.regex']
+	| NodeInput<TypeScriptMap, 'literal.regex'>
 	| BuildInput<TypeScriptMap, 'literal.string'>
 	| TailInput<TypeScriptMap, 'literal.string', 'string'>
-	| TypeScriptMap['nodes']['literal.string']
+	| NodeInput<TypeScriptMap, 'literal.string'>
 	| ArmInput<BuildInput<TypeScriptMap, 'literal.string.interpolated'>, literal_string_interpolated$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'literal.string.interpolated', 'interpolated'>, literal_string_interpolated$Slots>
-	| TypeScriptMap['nodes']['literal.string.interpolated']
+	| NodeInput<TypeScriptMap, 'literal.string.interpolated'>
 	| {
 			readonly $path: 'literal.number';
 			readonly $value: number | bigint;
@@ -1862,37 +1876,37 @@ type _I5 =
 	| number
 	| true
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.function'>, declaration_function$Slots>
-	| TypeScriptMap['nodes']['declaration.function']
+	| NodeInput<TypeScriptMap, 'declaration.function'>
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.function.signature'>, declaration_function_signature$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'declaration.function.signature', 'signature'>,
 			declaration_function_signature$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.function.signature']
+	| NodeInput<TypeScriptMap, 'declaration.function.signature'>
 	| BuildInput<TypeScriptMap, 'declaration.import.alias'>
 	| TailInput<TypeScriptMap, 'declaration.import.alias', 'alias'>
-	| TypeScriptMap['nodes']['declaration.import.alias']
+	| NodeInput<TypeScriptMap, 'declaration.import.alias'>
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.module'>, declaration_module$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.module', 'module'>, declaration_module$Slots>
-	| TypeScriptMap['nodes']['declaration.module']
+	| NodeInput<TypeScriptMap, 'declaration.module'>
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.module.external'>, declaration_module_external$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.module.external', 'external'>, declaration_module_external$Slots>
-	| TypeScriptMap['nodes']['declaration.module.external']
+	| NodeInput<TypeScriptMap, 'declaration.module.external'>
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.module.global'>, declaration_module_global$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.module.global', 'global'>, declaration_module_global$Slots>
-	| TypeScriptMap['nodes']['declaration.module.global']
+	| NodeInput<TypeScriptMap, 'declaration.module.global'>
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.type.class'>, declaration_type_class$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.type.class', 'type.class'>, declaration_type_class$Slots>
-	| TypeScriptMap['nodes']['declaration.type.class']
+	| NodeInput<TypeScriptMap, 'declaration.type.class'>
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.type.enum'>, declaration_type_enum$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.type.enum', 'enum'>, declaration_type_enum$Slots>
-	| TypeScriptMap['nodes']['declaration.type.enum']
+	| NodeInput<TypeScriptMap, 'declaration.type.enum'>
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.type.interface'>, declaration_type_interface$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.type.interface', 'interface'>, declaration_type_interface$Slots>
-	| TypeScriptMap['nodes']['declaration.type.interface']
+	| NodeInput<TypeScriptMap, 'declaration.type.interface'>
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.type.type_alias'>, declaration_type_type_alias$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.type.type_alias', 'type_alias'>, declaration_type_type_alias$Slots>
-	| TypeScriptMap['nodes']['declaration.type.type_alias']
+	| NodeInput<TypeScriptMap, 'declaration.type.type_alias'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.variable.constant', 'lexical_declaration'>,
 			declaration_variable_constant$Slots
@@ -1901,7 +1915,7 @@ type _I5 =
 			TailInput<TypeScriptMap, 'declaration.variable.constant', 'constant', 'lexical_declaration'>,
 			declaration_variable_constant$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.variable.constant']
+	| NodeInput<TypeScriptMap, 'declaration.variable.constant'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.variable.reassignable', 'lexical_declaration'>,
 			declaration_variable_reassignable$Slots
@@ -1910,7 +1924,7 @@ type _I5 =
 			TailInput<TypeScriptMap, 'declaration.variable.reassignable', 'reassignable', 'lexical_declaration'>,
 			declaration_variable_reassignable$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.variable.reassignable']
+	| NodeInput<TypeScriptMap, 'declaration.variable.reassignable'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.variable.reassignable.function_scoped', 'variable_declaration'>,
 			declaration_variable_reassignable_function_scoped$Slots
@@ -1924,22 +1938,22 @@ type _I5 =
 			>,
 			declaration_variable_reassignable_function_scoped$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.variable.reassignable.function_scoped']
+	| NodeInput<TypeScriptMap, 'declaration.variable.reassignable.function_scoped'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.assignment'>, expression_assignment$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.assignment', 'assignment'>, expression_assignment$Slots>
-	| TypeScriptMap['nodes']['expression.assignment']
+	| NodeInput<TypeScriptMap, 'expression.assignment'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.assignment.compound.add'>, expression_assignment_compound_add$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'expression.assignment.compound.add', 'compound.add'>,
 			expression_assignment_compound_add$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.add']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.add'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.assignment.compound.and'>, expression_assignment_compound_and$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'expression.assignment.compound.and', 'compound.and'>,
 			expression_assignment_compound_and$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.and']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.and'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.bitwise_and'>,
 			expression_assignment_compound_bitwise_and$Slots
@@ -1948,7 +1962,7 @@ type _I5 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.bitwise_and', 'bitwise_and'>,
 			expression_assignment_compound_bitwise_and$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.bitwise_and']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.bitwise_and'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.bitwise_or'>,
 			expression_assignment_compound_bitwise_or$Slots
@@ -1957,7 +1971,7 @@ type _I5 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.bitwise_or', 'bitwise_or'>,
 			expression_assignment_compound_bitwise_or$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.bitwise_or']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.bitwise_or'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.bitwise_xor'>,
 			expression_assignment_compound_bitwise_xor$Slots
@@ -1966,7 +1980,7 @@ type _I5 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.bitwise_xor', 'bitwise_xor'>,
 			expression_assignment_compound_bitwise_xor$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.bitwise_xor']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.bitwise_xor'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.coalesce'>,
 			expression_assignment_compound_coalesce$Slots
@@ -1975,7 +1989,7 @@ type _I5 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.coalesce', 'compound.coalesce'>,
 			expression_assignment_compound_coalesce$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.coalesce']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.coalesce'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.divide'>,
 			expression_assignment_compound_divide$Slots
@@ -1984,7 +1998,7 @@ type _I5 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.divide', 'compound.divide'>,
 			expression_assignment_compound_divide$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.divide']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.divide'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.exponent'>,
 			expression_assignment_compound_exponent$Slots
@@ -1993,7 +2007,7 @@ type _I5 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.exponent', 'compound.exponent'>,
 			expression_assignment_compound_exponent$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.exponent']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.exponent'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.modulo'>,
 			expression_assignment_compound_modulo$Slots
@@ -2002,7 +2016,7 @@ type _I5 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.modulo', 'compound.modulo'>,
 			expression_assignment_compound_modulo$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.modulo']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.modulo'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.multiply'>,
 			expression_assignment_compound_multiply$Slots
@@ -2011,13 +2025,13 @@ type _I5 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.multiply', 'compound.multiply'>,
 			expression_assignment_compound_multiply$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.multiply']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.multiply'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.assignment.compound.or'>, expression_assignment_compound_or$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'expression.assignment.compound.or', 'compound.or'>,
 			expression_assignment_compound_or$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.or']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.or'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.shift_left'>,
 			expression_assignment_compound_shift_left$Slots
@@ -2026,7 +2040,7 @@ type _I5 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.shift_left', 'shift_left'>,
 			expression_assignment_compound_shift_left$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.shift_left']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.shift_left'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.shift_right'>,
 			expression_assignment_compound_shift_right$Slots
@@ -2035,7 +2049,7 @@ type _I5 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.shift_right', 'shift_right'>,
 			expression_assignment_compound_shift_right$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.shift_right']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.shift_right'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.shift_right_unsigned'>,
 			expression_assignment_compound_shift_right_unsigned$Slots
@@ -2044,7 +2058,7 @@ type _I5 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.shift_right_unsigned', 'shift_right_unsigned'>,
 			expression_assignment_compound_shift_right_unsigned$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.shift_right_unsigned']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.shift_right_unsigned'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.subtract'>,
 			expression_assignment_compound_subtract$Slots
@@ -2053,16 +2067,16 @@ type _I5 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.subtract', 'compound.subtract'>,
 			expression_assignment_compound_subtract$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.subtract']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.subtract'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.await'>, expression_await$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.await', 'await'>, expression_await$Slots>
-	| TypeScriptMap['nodes']['expression.await']
+	| NodeInput<TypeScriptMap, 'expression.await'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.arithmetic.add'>, expression_binary_arithmetic_add$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'expression.binary.arithmetic.add', 'arithmetic.add'>,
 			expression_binary_arithmetic_add$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.arithmetic.add']
+	| NodeInput<TypeScriptMap, 'expression.binary.arithmetic.add'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.arithmetic.divide'>,
 			expression_binary_arithmetic_divide$Slots
@@ -2071,7 +2085,7 @@ type _I5 =
 			TailInput<TypeScriptMap, 'expression.binary.arithmetic.divide', 'arithmetic.divide'>,
 			expression_binary_arithmetic_divide$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.arithmetic.divide']
+	| NodeInput<TypeScriptMap, 'expression.binary.arithmetic.divide'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.arithmetic.exponent'>,
 			expression_binary_arithmetic_exponent$Slots
@@ -2080,7 +2094,7 @@ type _I5 =
 			TailInput<TypeScriptMap, 'expression.binary.arithmetic.exponent', 'arithmetic.exponent'>,
 			expression_binary_arithmetic_exponent$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.arithmetic.exponent']
+	| NodeInput<TypeScriptMap, 'expression.binary.arithmetic.exponent'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.arithmetic.modulo'>,
 			expression_binary_arithmetic_modulo$Slots
@@ -2089,7 +2103,7 @@ type _I5 =
 			TailInput<TypeScriptMap, 'expression.binary.arithmetic.modulo', 'arithmetic.modulo'>,
 			expression_binary_arithmetic_modulo$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.arithmetic.modulo']
+	| NodeInput<TypeScriptMap, 'expression.binary.arithmetic.modulo'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.arithmetic.multiply'>,
 			expression_binary_arithmetic_multiply$Slots
@@ -2098,7 +2112,7 @@ type _I5 =
 			TailInput<TypeScriptMap, 'expression.binary.arithmetic.multiply', 'arithmetic.multiply'>,
 			expression_binary_arithmetic_multiply$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.arithmetic.multiply']
+	| NodeInput<TypeScriptMap, 'expression.binary.arithmetic.multiply'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.arithmetic.subtract'>,
 			expression_binary_arithmetic_subtract$Slots
@@ -2107,31 +2121,31 @@ type _I5 =
 			TailInput<TypeScriptMap, 'expression.binary.arithmetic.subtract', 'arithmetic.subtract'>,
 			expression_binary_arithmetic_subtract$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.arithmetic.subtract']
+	| NodeInput<TypeScriptMap, 'expression.binary.arithmetic.subtract'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.bitwise.and'>, expression_binary_bitwise_and$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'expression.binary.bitwise.and', 'bitwise.and'>,
 			expression_binary_bitwise_and$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.bitwise.and']
+	| NodeInput<TypeScriptMap, 'expression.binary.bitwise.and'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.bitwise.or'>, expression_binary_bitwise_or$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.binary.bitwise.or', 'bitwise.or'>, expression_binary_bitwise_or$Slots>
-	| TypeScriptMap['nodes']['expression.binary.bitwise.or']
+	| NodeInput<TypeScriptMap, 'expression.binary.bitwise.or'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.bitwise.xor'>, expression_binary_bitwise_xor$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.binary.bitwise.xor', 'xor'>, expression_binary_bitwise_xor$Slots>
-	| TypeScriptMap['nodes']['expression.binary.bitwise.xor']
+	| NodeInput<TypeScriptMap, 'expression.binary.bitwise.xor'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.coalesce'>, expression_binary_coalesce$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'expression.binary.coalesce', 'binary.coalesce'>,
 			expression_binary_coalesce$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.coalesce']
+	| NodeInput<TypeScriptMap, 'expression.binary.coalesce'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.comparison.equal'>, expression_binary_comparison_equal$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'expression.binary.comparison.equal', 'equal'>,
 			expression_binary_comparison_equal$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.comparison.equal']
+	| NodeInput<TypeScriptMap, 'expression.binary.comparison.equal'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.comparison.greater'>,
 			expression_binary_comparison_greater$Slots
@@ -2140,7 +2154,7 @@ type _I5 =
 			TailInput<TypeScriptMap, 'expression.binary.comparison.greater', 'greater'>,
 			expression_binary_comparison_greater$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.comparison.greater']
+	| NodeInput<TypeScriptMap, 'expression.binary.comparison.greater'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.comparison.greater_equal'>,
 			expression_binary_comparison_greater_equal$Slots
@@ -2149,13 +2163,13 @@ type _I5 =
 			TailInput<TypeScriptMap, 'expression.binary.comparison.greater_equal', 'greater_equal'>,
 			expression_binary_comparison_greater_equal$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.comparison.greater_equal']
+	| NodeInput<TypeScriptMap, 'expression.binary.comparison.greater_equal'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.comparison.less'>, expression_binary_comparison_less$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'expression.binary.comparison.less', 'less'>,
 			expression_binary_comparison_less$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.comparison.less']
+	| NodeInput<TypeScriptMap, 'expression.binary.comparison.less'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.comparison.less_equal'>,
 			expression_binary_comparison_less_equal$Slots
@@ -2164,7 +2178,7 @@ type _I5 =
 			TailInput<TypeScriptMap, 'expression.binary.comparison.less_equal', 'less_equal'>,
 			expression_binary_comparison_less_equal$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.comparison.less_equal']
+	| NodeInput<TypeScriptMap, 'expression.binary.comparison.less_equal'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.comparison.loose_equal'>,
 			expression_binary_comparison_loose_equal$Slots
@@ -2173,7 +2187,7 @@ type _I5 =
 			TailInput<TypeScriptMap, 'expression.binary.comparison.loose_equal', 'loose_equal'>,
 			expression_binary_comparison_loose_equal$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.comparison.loose_equal']
+	| NodeInput<TypeScriptMap, 'expression.binary.comparison.loose_equal'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.comparison.loose_not_equal'>,
 			expression_binary_comparison_loose_not_equal$Slots
@@ -2182,7 +2196,7 @@ type _I5 =
 			TailInput<TypeScriptMap, 'expression.binary.comparison.loose_not_equal', 'loose_not_equal'>,
 			expression_binary_comparison_loose_not_equal$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.comparison.loose_not_equal']
+	| NodeInput<TypeScriptMap, 'expression.binary.comparison.loose_not_equal'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.comparison.not_equal'>,
 			expression_binary_comparison_not_equal$Slots
@@ -2191,19 +2205,19 @@ type _I5 =
 			TailInput<TypeScriptMap, 'expression.binary.comparison.not_equal', 'not_equal'>,
 			expression_binary_comparison_not_equal$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.comparison.not_equal']
+	| NodeInput<TypeScriptMap, 'expression.binary.comparison.not_equal'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.logical.and'>, expression_binary_logical_and$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'expression.binary.logical.and', 'logical.and'>,
 			expression_binary_logical_and$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.logical.and']
+	| NodeInput<TypeScriptMap, 'expression.binary.logical.and'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.logical.or'>, expression_binary_logical_or$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.binary.logical.or', 'logical.or'>, expression_binary_logical_or$Slots>
-	| TypeScriptMap['nodes']['expression.binary.logical.or']
+	| NodeInput<TypeScriptMap, 'expression.binary.logical.or'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.membership.in'>, expression_binary_membership_in$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.binary.membership.in', 'in'>, expression_binary_membership_in$Slots>
-	| TypeScriptMap['nodes']['expression.binary.membership.in']
+	| NodeInput<TypeScriptMap, 'expression.binary.membership.in'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.membership.instanceof'>,
 			expression_binary_membership_instanceof$Slots
@@ -2212,13 +2226,13 @@ type _I5 =
 			TailInput<TypeScriptMap, 'expression.binary.membership.instanceof', 'instanceof'>,
 			expression_binary_membership_instanceof$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.membership.instanceof']
+	| NodeInput<TypeScriptMap, 'expression.binary.membership.instanceof'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.shift.left'>, expression_binary_shift_left$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.binary.shift.left', 'left'>, expression_binary_shift_left$Slots>
-	| TypeScriptMap['nodes']['expression.binary.shift.left']
+	| NodeInput<TypeScriptMap, 'expression.binary.shift.left'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.shift.right'>, expression_binary_shift_right$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.binary.shift.right', 'right'>, expression_binary_shift_right$Slots>
-	| TypeScriptMap['nodes']['expression.binary.shift.right']
+	| NodeInput<TypeScriptMap, 'expression.binary.shift.right'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.shift.right_unsigned'>,
 			expression_binary_shift_right_unsigned$Slots
@@ -2227,25 +2241,25 @@ type _I5 =
 			TailInput<TypeScriptMap, 'expression.binary.shift.right_unsigned', 'right_unsigned'>,
 			expression_binary_shift_right_unsigned$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.shift.right_unsigned']
+	| NodeInput<TypeScriptMap, 'expression.binary.shift.right_unsigned'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call'>, expression_call$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call', 'call'>, expression_call$Slots>
-	| TypeScriptMap['nodes']['expression.call']
+	| NodeInput<TypeScriptMap, 'expression.call'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.construct'>, expression_call_construct$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call.construct', 'construct'>, expression_call_construct$Slots>
-	| TypeScriptMap['nodes']['expression.call.construct']
+	| NodeInput<TypeScriptMap, 'expression.call.construct'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.construct.bare'>, expression_call_construct_bare$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call.construct.bare', 'bare'>, expression_call_construct_bare$Slots>
-	| TypeScriptMap['nodes']['expression.call.construct.bare']
+	| NodeInput<TypeScriptMap, 'expression.call.construct.bare'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.member'>, expression_call_member$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call.member', 'call.member'>, expression_call_member$Slots>
-	| TypeScriptMap['nodes']['expression.call.member']
+	| NodeInput<TypeScriptMap, 'expression.call.member'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.template'>, expression_call_template$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call.template', 'template'>, expression_call_template$Slots>
-	| TypeScriptMap['nodes']['expression.call.template']
+	| NodeInput<TypeScriptMap, 'expression.call.template'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.assertion'>, expression_cast_assertion$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.assertion', 'assertion'>, expression_cast_assertion$Slots>
-	| TypeScriptMap['nodes']['expression.cast.assertion']
+	| NodeInput<TypeScriptMap, 'expression.cast.assertion'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.cast.assertion.angle_bracket'>,
 			expression_cast_assertion_angle_bracket$Slots
@@ -2254,26 +2268,26 @@ type _I5 =
 			TailInput<TypeScriptMap, 'expression.cast.assertion.angle_bracket', 'angle_bracket'>,
 			expression_cast_assertion_angle_bracket$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.cast.assertion.angle_bracket']
+	| NodeInput<TypeScriptMap, 'expression.cast.assertion.angle_bracket'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.non_null'>, expression_cast_non_null$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.non_null', 'non_null'>, expression_cast_non_null$Slots>
-	| TypeScriptMap['nodes']['expression.cast.non_null']
+	| NodeInput<TypeScriptMap, 'expression.cast.non_null'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.satisfies'>, expression_cast_satisfies$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.satisfies', 'satisfies'>, expression_cast_satisfies$Slots>
-	| TypeScriptMap['nodes']['expression.cast.satisfies']
+	| NodeInput<TypeScriptMap, 'expression.cast.satisfies'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.class'>, expression_class$Slots>
-	| TypeScriptMap['nodes']['expression.class']
+	| NodeInput<TypeScriptMap, 'expression.class'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.collection.list'>, expression_collection_list$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.collection.list', 'list'>, expression_collection_list$Slots>
-	| TypeScriptMap['nodes']['expression.collection.list']
+	| NodeInput<TypeScriptMap, 'expression.collection.list'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.collection.object'>, expression_collection_object$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.collection.object', 'object'>, expression_collection_object$Slots>
-	| TypeScriptMap['nodes']['expression.collection.object']
+	| NodeInput<TypeScriptMap, 'expression.collection.object'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.conditional'>, expression_conditional$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.conditional', 'conditional'>, expression_conditional$Slots>
-	| TypeScriptMap['nodes']['expression.conditional']
+	| NodeInput<TypeScriptMap, 'expression.conditional'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.function'>, expression_function$Slots>
-	| TypeScriptMap['nodes']['expression.function']
+	| NodeInput<TypeScriptMap, 'expression.function'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>,
 			expression_instantiation$Slots
@@ -2282,165 +2296,165 @@ type _I5 =
 			TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation', 'instantiation_expression'>,
 			expression_instantiation$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.instantiation']
+	| NodeInput<TypeScriptMap, 'expression.instantiation'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
-	| TypeScriptMap['nodes']['expression.lambda']
+	| NodeInput<TypeScriptMap, 'expression.lambda'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
-	| TypeScriptMap['nodes']['expression.member']
+	| NodeInput<TypeScriptMap, 'expression.member'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
-	| TypeScriptMap['nodes']['expression.parenthesized']
+	| NodeInput<TypeScriptMap, 'expression.parenthesized'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.sequence'>, expression_sequence$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.sequence', 'sequence'>, expression_sequence$Slots>
-	| TypeScriptMap['nodes']['expression.sequence']
+	| NodeInput<TypeScriptMap, 'expression.sequence'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.subscript'>, expression_subscript$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
-	| TypeScriptMap['nodes']['expression.subscript']
+	| NodeInput<TypeScriptMap, 'expression.subscript'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.bitwise_not'>, expression_unary_bitwise_not$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'expression.unary.bitwise_not', 'bitwise_not'>,
 			expression_unary_bitwise_not$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.unary.bitwise_not']
+	| NodeInput<TypeScriptMap, 'expression.unary.bitwise_not'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.delete'>, expression_unary_delete$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.unary.delete', 'delete'>, expression_unary_delete$Slots>
-	| TypeScriptMap['nodes']['expression.unary.delete']
+	| NodeInput<TypeScriptMap, 'expression.unary.delete'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.negation'>, expression_unary_negation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.unary.negation', 'negation'>, expression_unary_negation$Slots>
-	| TypeScriptMap['nodes']['expression.unary.negation']
+	| NodeInput<TypeScriptMap, 'expression.unary.negation'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.not'>, expression_unary_not$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.unary.not', 'not'>, expression_unary_not$Slots>
-	| TypeScriptMap['nodes']['expression.unary.not']
+	| NodeInput<TypeScriptMap, 'expression.unary.not'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.plus'>, expression_unary_plus$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.unary.plus', 'plus'>, expression_unary_plus$Slots>
-	| TypeScriptMap['nodes']['expression.unary.plus']
+	| NodeInput<TypeScriptMap, 'expression.unary.plus'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.typeof'>, expression_unary_typeof$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.unary.typeof', 'typeof'>, expression_unary_typeof$Slots>
-	| TypeScriptMap['nodes']['expression.unary.typeof']
+	| NodeInput<TypeScriptMap, 'expression.unary.typeof'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.void'>, expression_unary_void$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.unary.void', 'void'>, expression_unary_void$Slots>
-	| TypeScriptMap['nodes']['expression.unary.void']
+	| NodeInput<TypeScriptMap, 'expression.unary.void'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.update.decrement'>, expression_update_decrement$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.update.decrement', 'decrement'>, expression_update_decrement$Slots>
-	| TypeScriptMap['nodes']['expression.update.decrement']
+	| NodeInput<TypeScriptMap, 'expression.update.decrement'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.update.increment'>, expression_update_increment$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.update.increment', 'increment'>, expression_update_increment$Slots>
-	| TypeScriptMap['nodes']['expression.update.increment']
+	| NodeInput<TypeScriptMap, 'expression.update.increment'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.yield'>, expression_yield$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.yield', 'yield'>, expression_yield$Slots>
-	| TypeScriptMap['nodes']['expression.yield']
+	| NodeInput<TypeScriptMap, 'expression.yield'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.yield.delegate'>, expression_yield_delegate$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.yield.delegate', 'delegate'>, expression_yield_delegate$Slots>
-	| TypeScriptMap['nodes']['expression.yield.delegate']
+	| NodeInput<TypeScriptMap, 'expression.yield.delegate'>
 	| BuildInput<TypeScriptMap, 'identifier.simple'>
 	| TailInput<TypeScriptMap, 'identifier.simple', 'simple' | 'identifier'>
-	| TypeScriptMap['nodes']['identifier.simple']
+	| NodeInput<TypeScriptMap, 'identifier.simple'>
 	| BuildInput<TypeScriptMap, 'literal.boolean.false'>
 	| TailInput<TypeScriptMap, 'literal.boolean.false', 'false'>
-	| TypeScriptMap['nodes']['literal.boolean.false']
+	| NodeInput<TypeScriptMap, 'literal.boolean.false'>
 	| BuildInput<TypeScriptMap, 'literal.boolean.true'>
 	| TailInput<TypeScriptMap, 'literal.boolean.true', 'true'>
-	| TypeScriptMap['nodes']['literal.boolean.true']
+	| NodeInput<TypeScriptMap, 'literal.boolean.true'>
 	| BuildInput<TypeScriptMap, 'literal.null'>
 	| TailInput<TypeScriptMap, 'literal.null', 'null'>
-	| TypeScriptMap['nodes']['literal.null']
+	| NodeInput<TypeScriptMap, 'literal.null'>
 	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
 	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
-	| TypeScriptMap['nodes']['literal.null.undefined']
+	| NodeInput<TypeScriptMap, 'literal.null.undefined'>
 	| BuildInput<TypeScriptMap, 'literal.number.float'>
 	| TailInput<TypeScriptMap, 'literal.number.float', 'float'>
-	| TypeScriptMap['nodes']['literal.number.float']
+	| NodeInput<TypeScriptMap, 'literal.number.float'>
 	| BuildInput<TypeScriptMap, 'literal.number.float.leading_point'>
 	| TailInput<TypeScriptMap, 'literal.number.float.leading_point', 'leading_point'>
-	| TypeScriptMap['nodes']['literal.number.float.leading_point']
+	| NodeInput<TypeScriptMap, 'literal.number.float.leading_point'>
 	| BuildInput<TypeScriptMap, 'literal.number.float.scientific'>
 	| TailInput<TypeScriptMap, 'literal.number.float.scientific', 'scientific'>
-	| TypeScriptMap['nodes']['literal.number.float.scientific']
+	| NodeInput<TypeScriptMap, 'literal.number.float.scientific'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer'>
 	| TailInput<TypeScriptMap, 'literal.number.integer', 'integer'>
-	| TypeScriptMap['nodes']['literal.number.integer']
+	| NodeInput<TypeScriptMap, 'literal.number.integer'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.big'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.big', 'big'>
-	| TypeScriptMap['nodes']['literal.number.integer.big']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.big'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.big.binary'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.big.binary', 'big.binary'>
-	| TypeScriptMap['nodes']['literal.number.integer.big.binary']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.big.binary'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.big.hex'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.big.hex', 'big.hex'>
-	| TypeScriptMap['nodes']['literal.number.integer.big.hex']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.big.hex'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.big.octal'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.big.octal', 'big.octal'>
-	| TypeScriptMap['nodes']['literal.number.integer.big.octal']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.big.octal'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.binary'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.binary', 'integer.binary'>
-	| TypeScriptMap['nodes']['literal.number.integer.binary']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.binary'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.hex'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.hex', 'integer.hex'>
-	| TypeScriptMap['nodes']['literal.number.integer.hex']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.hex'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.octal'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.octal', 'integer.octal'>
-	| TypeScriptMap['nodes']['literal.number.integer.octal']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.octal'>
 	| BuildInput<TypeScriptMap, 'literal.regex'>
 	| TailInput<TypeScriptMap, 'literal.regex', 'regex'>
-	| TypeScriptMap['nodes']['literal.regex']
+	| NodeInput<TypeScriptMap, 'literal.regex'>
 	| BuildInput<TypeScriptMap, 'literal.string'>
 	| TailInput<TypeScriptMap, 'literal.string', 'string'>
-	| TypeScriptMap['nodes']['literal.string']
+	| NodeInput<TypeScriptMap, 'literal.string'>
 	| ArmInput<BuildInput<TypeScriptMap, 'literal.string.interpolated'>, literal_string_interpolated$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'literal.string.interpolated', 'interpolated'>, literal_string_interpolated$Slots>
-	| TypeScriptMap['nodes']['literal.string.interpolated']
+	| NodeInput<TypeScriptMap, 'literal.string.interpolated'>
 	| ArmInput<BuildInput<TypeScriptMap, 'statement.block'>, statement_block$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'statement.block', 'block'>, statement_block$Slots>
-	| TypeScriptMap['nodes']['statement.block']
+	| NodeInput<TypeScriptMap, 'statement.block'>
 	| BuildInput<TypeScriptMap, 'statement.break'>
 	| TailInput<TypeScriptMap, 'statement.break', 'break'>
-	| TypeScriptMap['nodes']['statement.break']
+	| NodeInput<TypeScriptMap, 'statement.break'>
 	| BuildInput<TypeScriptMap, 'statement.continue'>
 	| TailInput<TypeScriptMap, 'statement.continue', 'continue'>
-	| TypeScriptMap['nodes']['statement.continue']
+	| NodeInput<TypeScriptMap, 'statement.continue'>
 	| BuildInput<TypeScriptMap, 'statement.debugger'>
 	| TailInput<TypeScriptMap, 'statement.debugger', 'debugger'>
-	| TypeScriptMap['nodes']['statement.debugger']
+	| NodeInput<TypeScriptMap, 'statement.debugger'>
 	| ArmInput<BuildInput<TypeScriptMap, 'statement.if'>, statement_if$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'statement.if', 'if'>, statement_if$Slots>
-	| TypeScriptMap['nodes']['statement.if']
+	| NodeInput<TypeScriptMap, 'statement.if'>
 	| ArmInput<BuildInput<TypeScriptMap, 'statement.labeled'>, statement_labeled$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'statement.labeled', 'labeled'>, statement_labeled$Slots>
-	| TypeScriptMap['nodes']['statement.labeled']
+	| NodeInput<TypeScriptMap, 'statement.labeled'>
 	| ArmInput<BuildInput<TypeScriptMap, 'statement.loop.counted'>, statement_loop_counted$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'statement.loop.counted', 'counted'>, statement_loop_counted$Slots>
-	| TypeScriptMap['nodes']['statement.loop.counted']
+	| NodeInput<TypeScriptMap, 'statement.loop.counted'>
 	| ArmInput<BuildInput<TypeScriptMap, 'statement.loop.do_while'>, statement_loop_do_while$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'statement.loop.do_while', 'do_while'>, statement_loop_do_while$Slots>
-	| TypeScriptMap['nodes']['statement.loop.do_while']
+	| NodeInput<TypeScriptMap, 'statement.loop.do_while'>
 	| ArmInput<BuildInput<TypeScriptMap, 'statement.loop.for_each'>, statement_loop_for_each$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'statement.loop.for_each', 'for_each'>, statement_loop_for_each$Slots>
-	| TypeScriptMap['nodes']['statement.loop.for_each']
+	| NodeInput<TypeScriptMap, 'statement.loop.for_each'>
 	| ArmInput<BuildInput<TypeScriptMap, 'statement.loop.for_each.enumerate'>, statement_loop_for_each_enumerate$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'statement.loop.for_each.enumerate', 'enumerate'>,
 			statement_loop_for_each_enumerate$Slots
 	  >
-	| TypeScriptMap['nodes']['statement.loop.for_each.enumerate']
+	| NodeInput<TypeScriptMap, 'statement.loop.for_each.enumerate'>
 	| ArmInput<BuildInput<TypeScriptMap, 'statement.loop.while'>, statement_loop_while$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'statement.loop.while', 'while'>, statement_loop_while$Slots>
-	| TypeScriptMap['nodes']['statement.loop.while']
+	| NodeInput<TypeScriptMap, 'statement.loop.while'>
 	| ArmInput<BuildInput<TypeScriptMap, 'statement.return'>, statement_return$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'statement.return', 'return'>, statement_return$Slots>
-	| TypeScriptMap['nodes']['statement.return']
+	| NodeInput<TypeScriptMap, 'statement.return'>
 	| ArmInput<BuildInput<TypeScriptMap, 'statement.scope'>, statement_scope$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'statement.scope', 'scope'>, statement_scope$Slots>
-	| TypeScriptMap['nodes']['statement.scope']
+	| NodeInput<TypeScriptMap, 'statement.scope'>
 	| ArmInput<BuildInput<TypeScriptMap, 'statement.switch'>, statement_switch$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'statement.switch', 'switch'>, statement_switch$Slots>
-	| TypeScriptMap['nodes']['statement.switch']
+	| NodeInput<TypeScriptMap, 'statement.switch'>
 	| ArmInput<BuildInput<TypeScriptMap, 'statement.throw'>, statement_throw$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'statement.throw', 'throw'>, statement_throw$Slots>
-	| TypeScriptMap['nodes']['statement.throw']
+	| NodeInput<TypeScriptMap, 'statement.throw'>
 	| ArmInput<BuildInput<TypeScriptMap, 'statement.try'>, statement_try$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'statement.try', 'try'>, statement_try$Slots>
-	| TypeScriptMap['nodes']['statement.try']
+	| NodeInput<TypeScriptMap, 'statement.try'>
 	| {
 			readonly $path: 'literal.number';
 			readonly $value: number | bigint;
@@ -2449,13 +2463,13 @@ type _I6 =
 	| Text<TypeScriptMap, 'identifier.simple'>
 	| BuildInput<TypeScriptMap, 'identifier.simple'>
 	| TailInput<TypeScriptMap, 'identifier.simple', 'simple' | 'identifier'>
-	| TypeScriptMap['nodes']['identifier.simple']
+	| NodeInput<TypeScriptMap, 'identifier.simple'>
 	| ArmInput<BuildInput<TypeScriptMap, 'pattern.expression.collection.list'>, pattern_expression_collection_list$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'pattern.expression.collection.list', 'list'>,
 			pattern_expression_collection_list$Slots
 	  >
-	| TypeScriptMap['nodes']['pattern.expression.collection.list']
+	| NodeInput<TypeScriptMap, 'pattern.expression.collection.list'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'pattern.expression.collection.object'>,
 			pattern_expression_collection_object$Slots
@@ -2464,7 +2478,7 @@ type _I6 =
 			TailInput<TypeScriptMap, 'pattern.expression.collection.object', 'object'>,
 			pattern_expression_collection_object$Slots
 	  >
-	| TypeScriptMap['nodes']['pattern.expression.collection.object'];
+	| NodeInput<TypeScriptMap, 'pattern.expression.collection.object'>;
 type _I7 =
 	| ';'
 	| 'import.meta'
@@ -2482,43 +2496,43 @@ type _I7 =
 	| number
 	| true
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.function'>, declaration_function$Slots>
-	| TypeScriptMap['nodes']['declaration.function']
+	| NodeInput<TypeScriptMap, 'declaration.function'>
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.function.signature'>, declaration_function_signature$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'declaration.function.signature', 'signature'>,
 			declaration_function_signature$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.function.signature']
+	| NodeInput<TypeScriptMap, 'declaration.function.signature'>
 	| BuildInput<TypeScriptMap, 'declaration.import.alias'>
 	| TailInput<TypeScriptMap, 'declaration.import.alias', 'alias'>
-	| TypeScriptMap['nodes']['declaration.import.alias']
+	| NodeInput<TypeScriptMap, 'declaration.import.alias'>
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.module'>, declaration_module$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.module', 'module'>, declaration_module$Slots>
-	| TypeScriptMap['nodes']['declaration.module']
+	| NodeInput<TypeScriptMap, 'declaration.module'>
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.module.external'>, declaration_module_external$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.module.external', 'external'>, declaration_module_external$Slots>
-	| TypeScriptMap['nodes']['declaration.module.external']
+	| NodeInput<TypeScriptMap, 'declaration.module.external'>
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.module.global'>, declaration_module_global$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.module.global', 'global'>, declaration_module_global$Slots>
-	| TypeScriptMap['nodes']['declaration.module.global']
+	| NodeInput<TypeScriptMap, 'declaration.module.global'>
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.type.class'>, declaration_type_class$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.type.class', 'type.class'>, declaration_type_class$Slots>
-	| TypeScriptMap['nodes']['declaration.type.class']
+	| NodeInput<TypeScriptMap, 'declaration.type.class'>
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.type.enum'>, declaration_type_enum$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.type.enum', 'enum'>, declaration_type_enum$Slots>
-	| TypeScriptMap['nodes']['declaration.type.enum']
+	| NodeInput<TypeScriptMap, 'declaration.type.enum'>
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.type.interface'>, declaration_type_interface$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.type.interface', 'interface'>, declaration_type_interface$Slots>
-	| TypeScriptMap['nodes']['declaration.type.interface']
+	| NodeInput<TypeScriptMap, 'declaration.type.interface'>
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.type.type_alias'>, declaration_type_type_alias$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.type.type_alias', 'type_alias'>, declaration_type_type_alias$Slots>
-	| TypeScriptMap['nodes']['declaration.type.type_alias']
+	| NodeInput<TypeScriptMap, 'declaration.type.type_alias'>
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.variable', 'using_declaration'>, declaration_variable$214$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'declaration.variable', 'variable', 'using_declaration'>,
 			declaration_variable$214$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.variable']
+	| NodeInput<TypeScriptMap, 'declaration.variable'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.variable.constant', 'lexical_declaration'>,
 			declaration_variable_constant$Slots
@@ -2527,7 +2541,7 @@ type _I7 =
 			TailInput<TypeScriptMap, 'declaration.variable.constant', 'constant', 'lexical_declaration'>,
 			declaration_variable_constant$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.variable.constant']
+	| NodeInput<TypeScriptMap, 'declaration.variable.constant'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.variable.reassignable', 'lexical_declaration'>,
 			declaration_variable_reassignable$Slots
@@ -2536,7 +2550,7 @@ type _I7 =
 			TailInput<TypeScriptMap, 'declaration.variable.reassignable', 'reassignable', 'lexical_declaration'>,
 			declaration_variable_reassignable$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.variable.reassignable']
+	| NodeInput<TypeScriptMap, 'declaration.variable.reassignable'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.variable.reassignable.function_scoped', 'variable_declaration'>,
 			declaration_variable_reassignable_function_scoped$Slots
@@ -2550,21 +2564,21 @@ type _I7 =
 			>,
 			declaration_variable_reassignable_function_scoped$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.variable.reassignable.function_scoped']
+	| NodeInput<TypeScriptMap, 'declaration.variable.reassignable.function_scoped'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.assignment'>, expression_assignment$Slots>
-	| TypeScriptMap['nodes']['expression.assignment']
+	| NodeInput<TypeScriptMap, 'expression.assignment'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.assignment.compound.add'>, expression_assignment_compound_add$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'expression.assignment.compound.add', 'compound.add'>,
 			expression_assignment_compound_add$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.add']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.add'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.assignment.compound.and'>, expression_assignment_compound_and$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'expression.assignment.compound.and', 'compound.and'>,
 			expression_assignment_compound_and$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.and']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.and'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.bitwise_and'>,
 			expression_assignment_compound_bitwise_and$Slots
@@ -2573,7 +2587,7 @@ type _I7 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.bitwise_and', 'bitwise_and'>,
 			expression_assignment_compound_bitwise_and$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.bitwise_and']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.bitwise_and'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.bitwise_or'>,
 			expression_assignment_compound_bitwise_or$Slots
@@ -2582,7 +2596,7 @@ type _I7 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.bitwise_or', 'bitwise_or'>,
 			expression_assignment_compound_bitwise_or$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.bitwise_or']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.bitwise_or'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.bitwise_xor'>,
 			expression_assignment_compound_bitwise_xor$Slots
@@ -2591,7 +2605,7 @@ type _I7 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.bitwise_xor', 'bitwise_xor'>,
 			expression_assignment_compound_bitwise_xor$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.bitwise_xor']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.bitwise_xor'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.coalesce'>,
 			expression_assignment_compound_coalesce$Slots
@@ -2600,7 +2614,7 @@ type _I7 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.coalesce', 'compound.coalesce'>,
 			expression_assignment_compound_coalesce$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.coalesce']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.coalesce'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.divide'>,
 			expression_assignment_compound_divide$Slots
@@ -2609,7 +2623,7 @@ type _I7 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.divide', 'compound.divide'>,
 			expression_assignment_compound_divide$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.divide']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.divide'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.exponent'>,
 			expression_assignment_compound_exponent$Slots
@@ -2618,7 +2632,7 @@ type _I7 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.exponent', 'compound.exponent'>,
 			expression_assignment_compound_exponent$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.exponent']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.exponent'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.modulo'>,
 			expression_assignment_compound_modulo$Slots
@@ -2627,7 +2641,7 @@ type _I7 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.modulo', 'compound.modulo'>,
 			expression_assignment_compound_modulo$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.modulo']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.modulo'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.multiply'>,
 			expression_assignment_compound_multiply$Slots
@@ -2636,13 +2650,13 @@ type _I7 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.multiply', 'compound.multiply'>,
 			expression_assignment_compound_multiply$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.multiply']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.multiply'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.assignment.compound.or'>, expression_assignment_compound_or$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'expression.assignment.compound.or', 'compound.or'>,
 			expression_assignment_compound_or$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.or']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.or'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.shift_left'>,
 			expression_assignment_compound_shift_left$Slots
@@ -2651,7 +2665,7 @@ type _I7 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.shift_left', 'shift_left'>,
 			expression_assignment_compound_shift_left$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.shift_left']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.shift_left'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.shift_right'>,
 			expression_assignment_compound_shift_right$Slots
@@ -2660,7 +2674,7 @@ type _I7 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.shift_right', 'shift_right'>,
 			expression_assignment_compound_shift_right$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.shift_right']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.shift_right'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.shift_right_unsigned'>,
 			expression_assignment_compound_shift_right_unsigned$Slots
@@ -2669,7 +2683,7 @@ type _I7 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.shift_right_unsigned', 'shift_right_unsigned'>,
 			expression_assignment_compound_shift_right_unsigned$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.shift_right_unsigned']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.shift_right_unsigned'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.subtract'>,
 			expression_assignment_compound_subtract$Slots
@@ -2678,16 +2692,16 @@ type _I7 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.subtract', 'compound.subtract'>,
 			expression_assignment_compound_subtract$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.subtract']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.subtract'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.await'>, expression_await$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.await', 'await'>, expression_await$Slots>
-	| TypeScriptMap['nodes']['expression.await']
+	| NodeInput<TypeScriptMap, 'expression.await'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.arithmetic.add'>, expression_binary_arithmetic_add$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'expression.binary.arithmetic.add', 'arithmetic.add'>,
 			expression_binary_arithmetic_add$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.arithmetic.add']
+	| NodeInput<TypeScriptMap, 'expression.binary.arithmetic.add'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.arithmetic.divide'>,
 			expression_binary_arithmetic_divide$Slots
@@ -2696,7 +2710,7 @@ type _I7 =
 			TailInput<TypeScriptMap, 'expression.binary.arithmetic.divide', 'arithmetic.divide'>,
 			expression_binary_arithmetic_divide$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.arithmetic.divide']
+	| NodeInput<TypeScriptMap, 'expression.binary.arithmetic.divide'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.arithmetic.exponent'>,
 			expression_binary_arithmetic_exponent$Slots
@@ -2705,7 +2719,7 @@ type _I7 =
 			TailInput<TypeScriptMap, 'expression.binary.arithmetic.exponent', 'arithmetic.exponent'>,
 			expression_binary_arithmetic_exponent$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.arithmetic.exponent']
+	| NodeInput<TypeScriptMap, 'expression.binary.arithmetic.exponent'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.arithmetic.modulo'>,
 			expression_binary_arithmetic_modulo$Slots
@@ -2714,7 +2728,7 @@ type _I7 =
 			TailInput<TypeScriptMap, 'expression.binary.arithmetic.modulo', 'arithmetic.modulo'>,
 			expression_binary_arithmetic_modulo$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.arithmetic.modulo']
+	| NodeInput<TypeScriptMap, 'expression.binary.arithmetic.modulo'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.arithmetic.multiply'>,
 			expression_binary_arithmetic_multiply$Slots
@@ -2723,7 +2737,7 @@ type _I7 =
 			TailInput<TypeScriptMap, 'expression.binary.arithmetic.multiply', 'arithmetic.multiply'>,
 			expression_binary_arithmetic_multiply$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.arithmetic.multiply']
+	| NodeInput<TypeScriptMap, 'expression.binary.arithmetic.multiply'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.arithmetic.subtract'>,
 			expression_binary_arithmetic_subtract$Slots
@@ -2732,31 +2746,31 @@ type _I7 =
 			TailInput<TypeScriptMap, 'expression.binary.arithmetic.subtract', 'arithmetic.subtract'>,
 			expression_binary_arithmetic_subtract$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.arithmetic.subtract']
+	| NodeInput<TypeScriptMap, 'expression.binary.arithmetic.subtract'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.bitwise.and'>, expression_binary_bitwise_and$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'expression.binary.bitwise.and', 'bitwise.and'>,
 			expression_binary_bitwise_and$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.bitwise.and']
+	| NodeInput<TypeScriptMap, 'expression.binary.bitwise.and'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.bitwise.or'>, expression_binary_bitwise_or$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.binary.bitwise.or', 'bitwise.or'>, expression_binary_bitwise_or$Slots>
-	| TypeScriptMap['nodes']['expression.binary.bitwise.or']
+	| NodeInput<TypeScriptMap, 'expression.binary.bitwise.or'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.bitwise.xor'>, expression_binary_bitwise_xor$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.binary.bitwise.xor', 'xor'>, expression_binary_bitwise_xor$Slots>
-	| TypeScriptMap['nodes']['expression.binary.bitwise.xor']
+	| NodeInput<TypeScriptMap, 'expression.binary.bitwise.xor'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.coalesce'>, expression_binary_coalesce$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'expression.binary.coalesce', 'binary.coalesce'>,
 			expression_binary_coalesce$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.coalesce']
+	| NodeInput<TypeScriptMap, 'expression.binary.coalesce'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.comparison.equal'>, expression_binary_comparison_equal$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'expression.binary.comparison.equal', 'equal'>,
 			expression_binary_comparison_equal$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.comparison.equal']
+	| NodeInput<TypeScriptMap, 'expression.binary.comparison.equal'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.comparison.greater'>,
 			expression_binary_comparison_greater$Slots
@@ -2765,7 +2779,7 @@ type _I7 =
 			TailInput<TypeScriptMap, 'expression.binary.comparison.greater', 'greater'>,
 			expression_binary_comparison_greater$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.comparison.greater']
+	| NodeInput<TypeScriptMap, 'expression.binary.comparison.greater'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.comparison.greater_equal'>,
 			expression_binary_comparison_greater_equal$Slots
@@ -2774,13 +2788,13 @@ type _I7 =
 			TailInput<TypeScriptMap, 'expression.binary.comparison.greater_equal', 'greater_equal'>,
 			expression_binary_comparison_greater_equal$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.comparison.greater_equal']
+	| NodeInput<TypeScriptMap, 'expression.binary.comparison.greater_equal'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.comparison.less'>, expression_binary_comparison_less$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'expression.binary.comparison.less', 'less'>,
 			expression_binary_comparison_less$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.comparison.less']
+	| NodeInput<TypeScriptMap, 'expression.binary.comparison.less'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.comparison.less_equal'>,
 			expression_binary_comparison_less_equal$Slots
@@ -2789,7 +2803,7 @@ type _I7 =
 			TailInput<TypeScriptMap, 'expression.binary.comparison.less_equal', 'less_equal'>,
 			expression_binary_comparison_less_equal$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.comparison.less_equal']
+	| NodeInput<TypeScriptMap, 'expression.binary.comparison.less_equal'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.comparison.loose_equal'>,
 			expression_binary_comparison_loose_equal$Slots
@@ -2798,7 +2812,7 @@ type _I7 =
 			TailInput<TypeScriptMap, 'expression.binary.comparison.loose_equal', 'loose_equal'>,
 			expression_binary_comparison_loose_equal$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.comparison.loose_equal']
+	| NodeInput<TypeScriptMap, 'expression.binary.comparison.loose_equal'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.comparison.loose_not_equal'>,
 			expression_binary_comparison_loose_not_equal$Slots
@@ -2807,7 +2821,7 @@ type _I7 =
 			TailInput<TypeScriptMap, 'expression.binary.comparison.loose_not_equal', 'loose_not_equal'>,
 			expression_binary_comparison_loose_not_equal$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.comparison.loose_not_equal']
+	| NodeInput<TypeScriptMap, 'expression.binary.comparison.loose_not_equal'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.comparison.not_equal'>,
 			expression_binary_comparison_not_equal$Slots
@@ -2816,19 +2830,19 @@ type _I7 =
 			TailInput<TypeScriptMap, 'expression.binary.comparison.not_equal', 'not_equal'>,
 			expression_binary_comparison_not_equal$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.comparison.not_equal']
+	| NodeInput<TypeScriptMap, 'expression.binary.comparison.not_equal'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.logical.and'>, expression_binary_logical_and$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'expression.binary.logical.and', 'logical.and'>,
 			expression_binary_logical_and$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.logical.and']
+	| NodeInput<TypeScriptMap, 'expression.binary.logical.and'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.logical.or'>, expression_binary_logical_or$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.binary.logical.or', 'logical.or'>, expression_binary_logical_or$Slots>
-	| TypeScriptMap['nodes']['expression.binary.logical.or']
+	| NodeInput<TypeScriptMap, 'expression.binary.logical.or'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.membership.in'>, expression_binary_membership_in$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.binary.membership.in', 'in'>, expression_binary_membership_in$Slots>
-	| TypeScriptMap['nodes']['expression.binary.membership.in']
+	| NodeInput<TypeScriptMap, 'expression.binary.membership.in'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.membership.instanceof'>,
 			expression_binary_membership_instanceof$Slots
@@ -2837,13 +2851,13 @@ type _I7 =
 			TailInput<TypeScriptMap, 'expression.binary.membership.instanceof', 'instanceof'>,
 			expression_binary_membership_instanceof$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.membership.instanceof']
+	| NodeInput<TypeScriptMap, 'expression.binary.membership.instanceof'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.shift.left'>, expression_binary_shift_left$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.binary.shift.left', 'left'>, expression_binary_shift_left$Slots>
-	| TypeScriptMap['nodes']['expression.binary.shift.left']
+	| NodeInput<TypeScriptMap, 'expression.binary.shift.left'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.shift.right'>, expression_binary_shift_right$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.binary.shift.right', 'right'>, expression_binary_shift_right$Slots>
-	| TypeScriptMap['nodes']['expression.binary.shift.right']
+	| NodeInput<TypeScriptMap, 'expression.binary.shift.right'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.shift.right_unsigned'>,
 			expression_binary_shift_right_unsigned$Slots
@@ -2852,25 +2866,25 @@ type _I7 =
 			TailInput<TypeScriptMap, 'expression.binary.shift.right_unsigned', 'right_unsigned'>,
 			expression_binary_shift_right_unsigned$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.shift.right_unsigned']
+	| NodeInput<TypeScriptMap, 'expression.binary.shift.right_unsigned'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call'>, expression_call$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call', 'call'>, expression_call$Slots>
-	| TypeScriptMap['nodes']['expression.call']
+	| NodeInput<TypeScriptMap, 'expression.call'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.construct'>, expression_call_construct$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call.construct', 'construct'>, expression_call_construct$Slots>
-	| TypeScriptMap['nodes']['expression.call.construct']
+	| NodeInput<TypeScriptMap, 'expression.call.construct'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.construct.bare'>, expression_call_construct_bare$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call.construct.bare', 'bare'>, expression_call_construct_bare$Slots>
-	| TypeScriptMap['nodes']['expression.call.construct.bare']
+	| NodeInput<TypeScriptMap, 'expression.call.construct.bare'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.member'>, expression_call_member$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call.member', 'call.member'>, expression_call_member$Slots>
-	| TypeScriptMap['nodes']['expression.call.member']
+	| NodeInput<TypeScriptMap, 'expression.call.member'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.template'>, expression_call_template$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call.template', 'template'>, expression_call_template$Slots>
-	| TypeScriptMap['nodes']['expression.call.template']
+	| NodeInput<TypeScriptMap, 'expression.call.template'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.assertion'>, expression_cast_assertion$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.assertion', 'assertion'>, expression_cast_assertion$Slots>
-	| TypeScriptMap['nodes']['expression.cast.assertion']
+	| NodeInput<TypeScriptMap, 'expression.cast.assertion'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.cast.assertion.angle_bracket'>,
 			expression_cast_assertion_angle_bracket$Slots
@@ -2879,26 +2893,26 @@ type _I7 =
 			TailInput<TypeScriptMap, 'expression.cast.assertion.angle_bracket', 'angle_bracket'>,
 			expression_cast_assertion_angle_bracket$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.cast.assertion.angle_bracket']
+	| NodeInput<TypeScriptMap, 'expression.cast.assertion.angle_bracket'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.non_null'>, expression_cast_non_null$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.non_null', 'non_null'>, expression_cast_non_null$Slots>
-	| TypeScriptMap['nodes']['expression.cast.non_null']
+	| NodeInput<TypeScriptMap, 'expression.cast.non_null'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.satisfies'>, expression_cast_satisfies$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.satisfies', 'satisfies'>, expression_cast_satisfies$Slots>
-	| TypeScriptMap['nodes']['expression.cast.satisfies']
+	| NodeInput<TypeScriptMap, 'expression.cast.satisfies'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.class'>, expression_class$Slots>
-	| TypeScriptMap['nodes']['expression.class']
+	| NodeInput<TypeScriptMap, 'expression.class'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.collection.list'>, expression_collection_list$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.collection.list', 'list'>, expression_collection_list$Slots>
-	| TypeScriptMap['nodes']['expression.collection.list']
+	| NodeInput<TypeScriptMap, 'expression.collection.list'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.collection.object'>, expression_collection_object$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.collection.object', 'object'>, expression_collection_object$Slots>
-	| TypeScriptMap['nodes']['expression.collection.object']
+	| NodeInput<TypeScriptMap, 'expression.collection.object'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.conditional'>, expression_conditional$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.conditional', 'conditional'>, expression_conditional$Slots>
-	| TypeScriptMap['nodes']['expression.conditional']
+	| NodeInput<TypeScriptMap, 'expression.conditional'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.function'>, expression_function$Slots>
-	| TypeScriptMap['nodes']['expression.function']
+	| NodeInput<TypeScriptMap, 'expression.function'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>,
 			expression_instantiation$Slots
@@ -2907,180 +2921,180 @@ type _I7 =
 			TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation', 'instantiation_expression'>,
 			expression_instantiation$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.instantiation']
+	| NodeInput<TypeScriptMap, 'expression.instantiation'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
-	| TypeScriptMap['nodes']['expression.lambda']
+	| NodeInput<TypeScriptMap, 'expression.lambda'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
-	| TypeScriptMap['nodes']['expression.member']
+	| NodeInput<TypeScriptMap, 'expression.member'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
-	| TypeScriptMap['nodes']['expression.parenthesized']
+	| NodeInput<TypeScriptMap, 'expression.parenthesized'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.sequence'>, expression_sequence$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.sequence', 'sequence'>, expression_sequence$Slots>
-	| TypeScriptMap['nodes']['expression.sequence']
+	| NodeInput<TypeScriptMap, 'expression.sequence'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.subscript'>, expression_subscript$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
-	| TypeScriptMap['nodes']['expression.subscript']
+	| NodeInput<TypeScriptMap, 'expression.subscript'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.bitwise_not'>, expression_unary_bitwise_not$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'expression.unary.bitwise_not', 'bitwise_not'>,
 			expression_unary_bitwise_not$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.unary.bitwise_not']
+	| NodeInput<TypeScriptMap, 'expression.unary.bitwise_not'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.delete'>, expression_unary_delete$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.unary.delete', 'delete'>, expression_unary_delete$Slots>
-	| TypeScriptMap['nodes']['expression.unary.delete']
+	| NodeInput<TypeScriptMap, 'expression.unary.delete'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.negation'>, expression_unary_negation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.unary.negation', 'negation'>, expression_unary_negation$Slots>
-	| TypeScriptMap['nodes']['expression.unary.negation']
+	| NodeInput<TypeScriptMap, 'expression.unary.negation'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.not'>, expression_unary_not$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.unary.not', 'not'>, expression_unary_not$Slots>
-	| TypeScriptMap['nodes']['expression.unary.not']
+	| NodeInput<TypeScriptMap, 'expression.unary.not'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.plus'>, expression_unary_plus$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.unary.plus', 'plus'>, expression_unary_plus$Slots>
-	| TypeScriptMap['nodes']['expression.unary.plus']
+	| NodeInput<TypeScriptMap, 'expression.unary.plus'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.typeof'>, expression_unary_typeof$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.unary.typeof', 'typeof'>, expression_unary_typeof$Slots>
-	| TypeScriptMap['nodes']['expression.unary.typeof']
+	| NodeInput<TypeScriptMap, 'expression.unary.typeof'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.void'>, expression_unary_void$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.unary.void', 'void'>, expression_unary_void$Slots>
-	| TypeScriptMap['nodes']['expression.unary.void']
+	| NodeInput<TypeScriptMap, 'expression.unary.void'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.update.decrement'>, expression_update_decrement$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.update.decrement', 'decrement'>, expression_update_decrement$Slots>
-	| TypeScriptMap['nodes']['expression.update.decrement']
+	| NodeInput<TypeScriptMap, 'expression.update.decrement'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.update.increment'>, expression_update_increment$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.update.increment', 'increment'>, expression_update_increment$Slots>
-	| TypeScriptMap['nodes']['expression.update.increment']
+	| NodeInput<TypeScriptMap, 'expression.update.increment'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.yield'>, expression_yield$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.yield', 'yield'>, expression_yield$Slots>
-	| TypeScriptMap['nodes']['expression.yield']
+	| NodeInput<TypeScriptMap, 'expression.yield'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.yield.delegate'>, expression_yield_delegate$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.yield.delegate', 'delegate'>, expression_yield_delegate$Slots>
-	| TypeScriptMap['nodes']['expression.yield.delegate']
+	| NodeInput<TypeScriptMap, 'expression.yield.delegate'>
 	| BuildInput<TypeScriptMap, 'identifier.simple'>
 	| TailInput<TypeScriptMap, 'identifier.simple', 'simple' | 'identifier'>
-	| TypeScriptMap['nodes']['identifier.simple']
+	| NodeInput<TypeScriptMap, 'identifier.simple'>
 	| BuildInput<TypeScriptMap, 'literal.boolean.false'>
 	| TailInput<TypeScriptMap, 'literal.boolean.false', 'false'>
-	| TypeScriptMap['nodes']['literal.boolean.false']
+	| NodeInput<TypeScriptMap, 'literal.boolean.false'>
 	| BuildInput<TypeScriptMap, 'literal.boolean.true'>
 	| TailInput<TypeScriptMap, 'literal.boolean.true', 'true'>
-	| TypeScriptMap['nodes']['literal.boolean.true']
+	| NodeInput<TypeScriptMap, 'literal.boolean.true'>
 	| BuildInput<TypeScriptMap, 'literal.null'>
 	| TailInput<TypeScriptMap, 'literal.null', 'null'>
-	| TypeScriptMap['nodes']['literal.null']
+	| NodeInput<TypeScriptMap, 'literal.null'>
 	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
 	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
-	| TypeScriptMap['nodes']['literal.null.undefined']
+	| NodeInput<TypeScriptMap, 'literal.null.undefined'>
 	| BuildInput<TypeScriptMap, 'literal.number.float'>
 	| TailInput<TypeScriptMap, 'literal.number.float', 'float'>
-	| TypeScriptMap['nodes']['literal.number.float']
+	| NodeInput<TypeScriptMap, 'literal.number.float'>
 	| BuildInput<TypeScriptMap, 'literal.number.float.leading_point'>
 	| TailInput<TypeScriptMap, 'literal.number.float.leading_point', 'leading_point'>
-	| TypeScriptMap['nodes']['literal.number.float.leading_point']
+	| NodeInput<TypeScriptMap, 'literal.number.float.leading_point'>
 	| BuildInput<TypeScriptMap, 'literal.number.float.scientific'>
 	| TailInput<TypeScriptMap, 'literal.number.float.scientific', 'scientific'>
-	| TypeScriptMap['nodes']['literal.number.float.scientific']
+	| NodeInput<TypeScriptMap, 'literal.number.float.scientific'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer'>
 	| TailInput<TypeScriptMap, 'literal.number.integer', 'integer'>
-	| TypeScriptMap['nodes']['literal.number.integer']
+	| NodeInput<TypeScriptMap, 'literal.number.integer'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.big'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.big', 'big'>
-	| TypeScriptMap['nodes']['literal.number.integer.big']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.big'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.big.binary'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.big.binary', 'big.binary'>
-	| TypeScriptMap['nodes']['literal.number.integer.big.binary']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.big.binary'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.big.hex'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.big.hex', 'big.hex'>
-	| TypeScriptMap['nodes']['literal.number.integer.big.hex']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.big.hex'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.big.octal'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.big.octal', 'big.octal'>
-	| TypeScriptMap['nodes']['literal.number.integer.big.octal']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.big.octal'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.binary'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.binary', 'integer.binary'>
-	| TypeScriptMap['nodes']['literal.number.integer.binary']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.binary'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.hex'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.hex', 'integer.hex'>
-	| TypeScriptMap['nodes']['literal.number.integer.hex']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.hex'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.octal'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.octal', 'integer.octal'>
-	| TypeScriptMap['nodes']['literal.number.integer.octal']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.octal'>
 	| BuildInput<TypeScriptMap, 'literal.regex'>
 	| TailInput<TypeScriptMap, 'literal.regex', 'regex'>
-	| TypeScriptMap['nodes']['literal.regex']
+	| NodeInput<TypeScriptMap, 'literal.regex'>
 	| BuildInput<TypeScriptMap, 'literal.string'>
 	| TailInput<TypeScriptMap, 'literal.string', 'string'>
-	| TypeScriptMap['nodes']['literal.string']
+	| NodeInput<TypeScriptMap, 'literal.string'>
 	| ArmInput<BuildInput<TypeScriptMap, 'literal.string.interpolated'>, literal_string_interpolated$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'literal.string.interpolated', 'interpolated'>, literal_string_interpolated$Slots>
-	| TypeScriptMap['nodes']['literal.string.interpolated']
+	| NodeInput<TypeScriptMap, 'literal.string.interpolated'>
 	| ArmInput<BuildInput<TypeScriptMap, 'statement.block'>, statement_block$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'statement.block', 'block'>, statement_block$Slots>
-	| TypeScriptMap['nodes']['statement.block']
+	| NodeInput<TypeScriptMap, 'statement.block'>
 	| BuildInput<TypeScriptMap, 'statement.break'>
 	| TailInput<TypeScriptMap, 'statement.break', 'break'>
-	| TypeScriptMap['nodes']['statement.break']
+	| NodeInput<TypeScriptMap, 'statement.break'>
 	| BuildInput<TypeScriptMap, 'statement.continue'>
 	| TailInput<TypeScriptMap, 'statement.continue', 'continue'>
-	| TypeScriptMap['nodes']['statement.continue']
+	| NodeInput<TypeScriptMap, 'statement.continue'>
 	| BuildInput<TypeScriptMap, 'statement.debugger'>
 	| TailInput<TypeScriptMap, 'statement.debugger', 'debugger'>
-	| TypeScriptMap['nodes']['statement.debugger']
+	| NodeInput<TypeScriptMap, 'statement.debugger'>
 	| ArmInput<BuildInput<TypeScriptMap, 'statement.export'>, statement_export$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'statement.export', 'export'>, statement_export$Slots>
-	| TypeScriptMap['nodes']['statement.export']
+	| NodeInput<TypeScriptMap, 'statement.export'>
 	| ArmInput<BuildInput<TypeScriptMap, 'statement.export.assignment'>, statement_export_assignment$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'statement.export.assignment', 'export.assignment'>,
 			statement_export_assignment$Slots
 	  >
-	| TypeScriptMap['nodes']['statement.export.assignment']
+	| NodeInput<TypeScriptMap, 'statement.export.assignment'>
 	| ArmInput<BuildInput<TypeScriptMap, 'statement.export.default'>, statement_export_default$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'statement.export.default', 'default'>, statement_export_default$Slots>
-	| TypeScriptMap['nodes']['statement.export.default']
+	| NodeInput<TypeScriptMap, 'statement.export.default'>
 	| ArmInput<BuildInput<TypeScriptMap, 'statement.if'>, statement_if$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'statement.if', 'if'>, statement_if$Slots>
-	| TypeScriptMap['nodes']['statement.if']
+	| NodeInput<TypeScriptMap, 'statement.if'>
 	| ArmInput<BuildInput<TypeScriptMap, 'statement.import'>, statement_import$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'statement.import', 'import'>, statement_import$Slots>
-	| TypeScriptMap['nodes']['statement.import']
+	| NodeInput<TypeScriptMap, 'statement.import'>
 	| ArmInput<BuildInput<TypeScriptMap, 'statement.labeled'>, statement_labeled$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'statement.labeled', 'labeled'>, statement_labeled$Slots>
-	| TypeScriptMap['nodes']['statement.labeled']
+	| NodeInput<TypeScriptMap, 'statement.labeled'>
 	| ArmInput<BuildInput<TypeScriptMap, 'statement.loop.counted'>, statement_loop_counted$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'statement.loop.counted', 'counted'>, statement_loop_counted$Slots>
-	| TypeScriptMap['nodes']['statement.loop.counted']
+	| NodeInput<TypeScriptMap, 'statement.loop.counted'>
 	| ArmInput<BuildInput<TypeScriptMap, 'statement.loop.do_while'>, statement_loop_do_while$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'statement.loop.do_while', 'do_while'>, statement_loop_do_while$Slots>
-	| TypeScriptMap['nodes']['statement.loop.do_while']
+	| NodeInput<TypeScriptMap, 'statement.loop.do_while'>
 	| ArmInput<BuildInput<TypeScriptMap, 'statement.loop.for_each'>, statement_loop_for_each$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'statement.loop.for_each', 'for_each'>, statement_loop_for_each$Slots>
-	| TypeScriptMap['nodes']['statement.loop.for_each']
+	| NodeInput<TypeScriptMap, 'statement.loop.for_each'>
 	| ArmInput<BuildInput<TypeScriptMap, 'statement.loop.for_each.enumerate'>, statement_loop_for_each_enumerate$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'statement.loop.for_each.enumerate', 'enumerate'>,
 			statement_loop_for_each_enumerate$Slots
 	  >
-	| TypeScriptMap['nodes']['statement.loop.for_each.enumerate']
+	| NodeInput<TypeScriptMap, 'statement.loop.for_each.enumerate'>
 	| ArmInput<BuildInput<TypeScriptMap, 'statement.loop.while'>, statement_loop_while$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'statement.loop.while', 'while'>, statement_loop_while$Slots>
-	| TypeScriptMap['nodes']['statement.loop.while']
+	| NodeInput<TypeScriptMap, 'statement.loop.while'>
 	| ArmInput<BuildInput<TypeScriptMap, 'statement.return'>, statement_return$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'statement.return', 'return'>, statement_return$Slots>
-	| TypeScriptMap['nodes']['statement.return']
+	| NodeInput<TypeScriptMap, 'statement.return'>
 	| ArmInput<BuildInput<TypeScriptMap, 'statement.scope'>, statement_scope$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'statement.scope', 'scope'>, statement_scope$Slots>
-	| TypeScriptMap['nodes']['statement.scope']
+	| NodeInput<TypeScriptMap, 'statement.scope'>
 	| ArmInput<BuildInput<TypeScriptMap, 'statement.switch'>, statement_switch$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'statement.switch', 'switch'>, statement_switch$Slots>
-	| TypeScriptMap['nodes']['statement.switch']
+	| NodeInput<TypeScriptMap, 'statement.switch'>
 	| ArmInput<BuildInput<TypeScriptMap, 'statement.throw'>, statement_throw$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'statement.throw', 'throw'>, statement_throw$Slots>
-	| TypeScriptMap['nodes']['statement.throw']
+	| NodeInput<TypeScriptMap, 'statement.throw'>
 	| ArmInput<BuildInput<TypeScriptMap, 'statement.try'>, statement_try$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'statement.try', 'try'>, statement_try$Slots>
-	| TypeScriptMap['nodes']['statement.try']
+	| NodeInput<TypeScriptMap, 'statement.try'>
 	| {
 			readonly $path: 'literal.number';
 			readonly $value: number | bigint;
@@ -3089,30 +3103,30 @@ type _I8 =
 	| Text<TypeScriptMap, 'identifier.simple'>
 	| BuildInput<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified', 'nested_type_identifier'>
-	| TypeScriptMap['nodes']['identifier.qualified']
+	| NodeInput<TypeScriptMap, 'identifier.qualified'>
 	| BuildInput<TypeScriptMap, 'identifier.simple'>
 	| TailInput<TypeScriptMap, 'identifier.simple', 'simple' | 'identifier'>
-	| TypeScriptMap['nodes']['identifier.simple']
+	| NodeInput<TypeScriptMap, 'identifier.simple'>
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.instantiation'>, type_expression_instantiation$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.instantiation', 'instantiation'>,
 			type_expression_instantiation$Slots
 	  >
-	| TypeScriptMap['nodes']['type.expression.instantiation'];
+	| NodeInput<TypeScriptMap, 'type.expression.instantiation'>;
 type _I9 =
 	| 'default'
 	| Text<TypeScriptMap, 'identifier.simple'>
 	| BuildInput<TypeScriptMap, 'identifier.simple'>
 	| TailInput<TypeScriptMap, 'identifier.simple', 'simple' | 'identifier'>
-	| TypeScriptMap['nodes']['identifier.simple']
+	| NodeInput<TypeScriptMap, 'identifier.simple'>
 	| PathInput<TypeScriptMap, 'literal.string'>
 	| TailInput<TypeScriptMap, 'literal.string', 'string'>
-	| TypeScriptMap['nodes']['literal.string'];
+	| NodeInput<TypeScriptMap, 'literal.string'>;
 type _I10 =
 	| Text<TypeScriptMap, 'identifier.simple'>
 	| BuildInput<TypeScriptMap, 'identifier.simple'>
 	| TailInput<TypeScriptMap, 'identifier.simple', 'identifier'>
-	| TypeScriptMap['nodes']['identifier.simple'];
+	| NodeInput<TypeScriptMap, 'identifier.simple'>;
 type _I11 =
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.parameter', 'optional_parameter' | 'required_parameter'>,
@@ -3130,7 +3144,7 @@ type _I11 =
 			TailInput<TypeScriptMap, 'declaration.parameter', 'parameter', 'optional_parameter' | 'required_parameter'>,
 			declaration_parameter$331$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.parameter']
+	| NodeInput<TypeScriptMap, 'declaration.parameter'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.parameter.private', 'optional_parameter' | 'required_parameter'>,
 			declaration_parameter_private$330$Slots
@@ -3147,7 +3161,7 @@ type _I11 =
 			TailInput<TypeScriptMap, 'declaration.parameter.private', 'private', 'optional_parameter' | 'required_parameter'>,
 			declaration_parameter_private$331$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.parameter.private']
+	| NodeInput<TypeScriptMap, 'declaration.parameter.private'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.parameter.protected', 'optional_parameter' | 'required_parameter'>,
 			declaration_parameter_protected$330$Slots
@@ -3174,7 +3188,7 @@ type _I11 =
 			>,
 			declaration_parameter_protected$331$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.parameter.protected']
+	| NodeInput<TypeScriptMap, 'declaration.parameter.protected'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.parameter.public', 'optional_parameter' | 'required_parameter'>,
 			declaration_parameter_public$330$Slots
@@ -3191,10 +3205,10 @@ type _I11 =
 			TailInput<TypeScriptMap, 'declaration.parameter.public', 'public', 'optional_parameter' | 'required_parameter'>,
 			declaration_parameter_public$331$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.parameter.public'];
+	| NodeInput<TypeScriptMap, 'declaration.parameter.public'>;
 type _I12 =
 	| ArmInput<PathInput<TypeScriptMap, 'declaration.parameter.receiver'>, declaration_parameter_receiver$Slots>
-	| TypeScriptMap['nodes']['declaration.parameter.receiver'];
+	| NodeInput<TypeScriptMap, 'declaration.parameter.receiver'>;
 type _I13 =
 	| 'any'
 	| 'bigint'
@@ -3229,103 +3243,103 @@ type _I13 =
 	| true
 	| BuildInput<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified', 'nested_type_identifier'>
-	| TypeScriptMap['nodes']['identifier.qualified']
+	| NodeInput<TypeScriptMap, 'identifier.qualified'>
 	| BuildInput<TypeScriptMap, 'identifier.simple'>
 	| TailInput<TypeScriptMap, 'identifier.simple', 'simple' | 'identifier'>
-	| TypeScriptMap['nodes']['identifier.simple']
+	| NodeInput<TypeScriptMap, 'identifier.simple'>
 	| BuildInput<TypeScriptMap, 'literal.boolean.false'>
 	| TailInput<TypeScriptMap, 'literal.boolean.false', 'false'>
-	| TypeScriptMap['nodes']['literal.boolean.false']
+	| NodeInput<TypeScriptMap, 'literal.boolean.false'>
 	| BuildInput<TypeScriptMap, 'literal.boolean.true'>
 	| TailInput<TypeScriptMap, 'literal.boolean.true', 'true'>
-	| TypeScriptMap['nodes']['literal.boolean.true']
+	| NodeInput<TypeScriptMap, 'literal.boolean.true'>
 	| BuildInput<TypeScriptMap, 'literal.null'>
 	| TailInput<TypeScriptMap, 'literal.null', 'null'>
-	| TypeScriptMap['nodes']['literal.null']
+	| NodeInput<TypeScriptMap, 'literal.null'>
 	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
 	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
-	| TypeScriptMap['nodes']['literal.null.undefined']
+	| NodeInput<TypeScriptMap, 'literal.null.undefined'>
 	| BuildInput<TypeScriptMap, 'literal.number.float'>
 	| TailInput<TypeScriptMap, 'literal.number.float', 'float'>
-	| TypeScriptMap['nodes']['literal.number.float']
+	| NodeInput<TypeScriptMap, 'literal.number.float'>
 	| BuildInput<TypeScriptMap, 'literal.number.float.leading_point'>
 	| TailInput<TypeScriptMap, 'literal.number.float.leading_point', 'leading_point'>
-	| TypeScriptMap['nodes']['literal.number.float.leading_point']
+	| NodeInput<TypeScriptMap, 'literal.number.float.leading_point'>
 	| BuildInput<TypeScriptMap, 'literal.number.float.scientific'>
 	| TailInput<TypeScriptMap, 'literal.number.float.scientific', 'scientific'>
-	| TypeScriptMap['nodes']['literal.number.float.scientific']
+	| NodeInput<TypeScriptMap, 'literal.number.float.scientific'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer'>
 	| TailInput<TypeScriptMap, 'literal.number.integer', 'integer'>
-	| TypeScriptMap['nodes']['literal.number.integer']
+	| NodeInput<TypeScriptMap, 'literal.number.integer'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.big'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.big', 'big'>
-	| TypeScriptMap['nodes']['literal.number.integer.big']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.big'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.big.binary'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.big.binary', 'big.binary'>
-	| TypeScriptMap['nodes']['literal.number.integer.big.binary']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.big.binary'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.big.hex'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.big.hex', 'big.hex'>
-	| TypeScriptMap['nodes']['literal.number.integer.big.hex']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.big.hex'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.big.octal'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.big.octal', 'big.octal'>
-	| TypeScriptMap['nodes']['literal.number.integer.big.octal']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.big.octal'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.binary'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.binary', 'integer.binary'>
-	| TypeScriptMap['nodes']['literal.number.integer.binary']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.binary'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.hex'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.hex', 'integer.hex'>
-	| TypeScriptMap['nodes']['literal.number.integer.hex']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.hex'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.octal'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.octal', 'integer.octal'>
-	| TypeScriptMap['nodes']['literal.number.integer.octal']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.octal'>
 	| BuildInput<TypeScriptMap, 'literal.number.negative'>
 	| TailInput<TypeScriptMap, 'literal.number.negative', 'negative'>
-	| TypeScriptMap['nodes']['literal.number.negative']
+	| NodeInput<TypeScriptMap, 'literal.number.negative'>
 	| BuildInput<TypeScriptMap, 'literal.string'>
 	| TailInput<TypeScriptMap, 'literal.string', 'string'>
-	| TypeScriptMap['nodes']['literal.string']
+	| NodeInput<TypeScriptMap, 'literal.string'>
 	| ArmInput<BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>, type_declaration_type_parameter$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>,
 			type_declaration_type_parameter$Slots
 	  >
-	| TypeScriptMap['nodes']['type.declaration.type_parameter']
+	| NodeInput<TypeScriptMap, 'type.declaration.type_parameter'>
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>, type_expression_binary_logical_and$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>,
 			type_expression_binary_logical_and$Slots
 	  >
-	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
+	| NodeInput<TypeScriptMap, 'type.expression.binary.logical.and'>
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>, type_expression_binary_logical_or$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>,
 			type_expression_binary_logical_or$Slots
 	  >
-	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
+	| NodeInput<TypeScriptMap, 'type.expression.binary.logical.or'>
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.call.import'>, type_expression_call_import$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.expression.call.import', 'import'>, type_expression_call_import$Slots>
-	| TypeScriptMap['nodes']['type.expression.call.import']
+	| NodeInput<TypeScriptMap, 'type.expression.call.import'>
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.collection.list'>, type_expression_collection_list$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.expression.collection.list', 'list'>, type_expression_collection_list$Slots>
-	| TypeScriptMap['nodes']['type.expression.collection.list']
+	| NodeInput<TypeScriptMap, 'type.expression.collection.list'>
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.collection.object'>, type_expression_collection_object$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.collection.object', 'object'>,
 			type_expression_collection_object$Slots
 	  >
-	| TypeScriptMap['nodes']['type.expression.collection.object']
+	| NodeInput<TypeScriptMap, 'type.expression.collection.object'>
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.collection.tuple'>, type_expression_collection_tuple$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.collection.tuple', 'tuple'>,
 			type_expression_collection_tuple$Slots
 	  >
-	| TypeScriptMap['nodes']['type.expression.collection.tuple']
+	| NodeInput<TypeScriptMap, 'type.expression.collection.tuple'>
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.comprehension.map'>, type_expression_comprehension_map$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.comprehension.map', 'map'>,
 			type_expression_comprehension_map$Slots
 	  >
-	| TypeScriptMap['nodes']['type.expression.comprehension.map']
+	| NodeInput<TypeScriptMap, 'type.expression.comprehension.map'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'type.expression.comprehension.map.mutable'>,
 			type_expression_comprehension_map_mutable$Slots
@@ -3334,7 +3348,7 @@ type _I13 =
 			TailInput<TypeScriptMap, 'type.expression.comprehension.map.mutable', 'mutable'>,
 			type_expression_comprehension_map_mutable$Slots
 	  >
-	| TypeScriptMap['nodes']['type.expression.comprehension.map.mutable']
+	| NodeInput<TypeScriptMap, 'type.expression.comprehension.map.mutable'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'type.expression.comprehension.map.mutable.optional'>,
 			type_expression_comprehension_map_mutable_optional$Slots
@@ -3343,7 +3357,7 @@ type _I13 =
 			TailInput<TypeScriptMap, 'type.expression.comprehension.map.mutable.optional', 'mutable.optional'>,
 			type_expression_comprehension_map_mutable_optional$Slots
 	  >
-	| TypeScriptMap['nodes']['type.expression.comprehension.map.mutable.optional']
+	| NodeInput<TypeScriptMap, 'type.expression.comprehension.map.mutable.optional'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'type.expression.comprehension.map.mutable.required'>,
 			type_expression_comprehension_map_mutable_required$Slots
@@ -3352,7 +3366,7 @@ type _I13 =
 			TailInput<TypeScriptMap, 'type.expression.comprehension.map.mutable.required', 'mutable.required'>,
 			type_expression_comprehension_map_mutable_required$Slots
 	  >
-	| TypeScriptMap['nodes']['type.expression.comprehension.map.mutable.required']
+	| NodeInput<TypeScriptMap, 'type.expression.comprehension.map.mutable.required'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'type.expression.comprehension.map.optional'>,
 			type_expression_comprehension_map_optional$Slots
@@ -3361,7 +3375,7 @@ type _I13 =
 			TailInput<TypeScriptMap, 'type.expression.comprehension.map.optional', 'map.optional'>,
 			type_expression_comprehension_map_optional$Slots
 	  >
-	| TypeScriptMap['nodes']['type.expression.comprehension.map.optional']
+	| NodeInput<TypeScriptMap, 'type.expression.comprehension.map.optional'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'type.expression.comprehension.map.readonly'>,
 			type_expression_comprehension_map_readonly$Slots
@@ -3370,7 +3384,7 @@ type _I13 =
 			TailInput<TypeScriptMap, 'type.expression.comprehension.map.readonly', 'map.readonly'>,
 			type_expression_comprehension_map_readonly$Slots
 	  >
-	| TypeScriptMap['nodes']['type.expression.comprehension.map.readonly']
+	| NodeInput<TypeScriptMap, 'type.expression.comprehension.map.readonly'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'type.expression.comprehension.map.readonly.optional'>,
 			type_expression_comprehension_map_readonly_optional$Slots
@@ -3379,7 +3393,7 @@ type _I13 =
 			TailInput<TypeScriptMap, 'type.expression.comprehension.map.readonly.optional', 'readonly.optional'>,
 			type_expression_comprehension_map_readonly_optional$Slots
 	  >
-	| TypeScriptMap['nodes']['type.expression.comprehension.map.readonly.optional']
+	| NodeInput<TypeScriptMap, 'type.expression.comprehension.map.readonly.optional'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'type.expression.comprehension.map.readonly.required'>,
 			type_expression_comprehension_map_readonly_required$Slots
@@ -3388,7 +3402,7 @@ type _I13 =
 			TailInput<TypeScriptMap, 'type.expression.comprehension.map.readonly.required', 'readonly.required'>,
 			type_expression_comprehension_map_readonly_required$Slots
 	  >
-	| TypeScriptMap['nodes']['type.expression.comprehension.map.readonly.required']
+	| NodeInput<TypeScriptMap, 'type.expression.comprehension.map.readonly.required'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'type.expression.comprehension.map.required'>,
 			type_expression_comprehension_map_required$Slots
@@ -3397,13 +3411,13 @@ type _I13 =
 			TailInput<TypeScriptMap, 'type.expression.comprehension.map.required', 'map.required'>,
 			type_expression_comprehension_map_required$Slots
 	  >
-	| TypeScriptMap['nodes']['type.expression.comprehension.map.required']
+	| NodeInput<TypeScriptMap, 'type.expression.comprehension.map.required'>
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.conditional'>, type_expression_conditional$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.expression.conditional', 'conditional'>, type_expression_conditional$Slots>
-	| TypeScriptMap['nodes']['type.expression.conditional']
+	| NodeInput<TypeScriptMap, 'type.expression.conditional'>
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.function'>, type_expression_function$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.expression.function', 'function'>, type_expression_function$Slots>
-	| TypeScriptMap['nodes']['type.expression.function']
+	| NodeInput<TypeScriptMap, 'type.expression.function'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'type.expression.function.constructor'>,
 			type_expression_function_constructor$Slots
@@ -3412,64 +3426,64 @@ type _I13 =
 			TailInput<TypeScriptMap, 'type.expression.function.constructor', 'constructor'>,
 			type_expression_function_constructor$Slots
 	  >
-	| TypeScriptMap['nodes']['type.expression.function.constructor']
+	| NodeInput<TypeScriptMap, 'type.expression.function.constructor'>
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.instantiation'>, type_expression_instantiation$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.instantiation', 'instantiation'>,
 			type_expression_instantiation$Slots
 	  >
-	| TypeScriptMap['nodes']['type.expression.instantiation']
+	| NodeInput<TypeScriptMap, 'type.expression.instantiation'>
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.parenthesized'>, type_expression_parenthesized$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.parenthesized', 'parenthesized'>,
 			type_expression_parenthesized$Slots
 	  >
-	| TypeScriptMap['nodes']['type.expression.parenthesized']
+	| NodeInput<TypeScriptMap, 'type.expression.parenthesized'>
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.subscript'>, type_expression_subscript$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.expression.subscript', 'subscript'>, type_expression_subscript$Slots>
-	| TypeScriptMap['nodes']['type.expression.subscript']
+	| NodeInput<TypeScriptMap, 'type.expression.subscript'>
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.unary.keyof'>, type_expression_unary_keyof$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.expression.unary.keyof', 'keyof'>, type_expression_unary_keyof$Slots>
-	| TypeScriptMap['nodes']['type.expression.unary.keyof']
+	| NodeInput<TypeScriptMap, 'type.expression.unary.keyof'>
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.unary.readonly'>, type_expression_unary_readonly$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.unary.readonly', 'unary.readonly'>,
 			type_expression_unary_readonly$Slots
 	  >
-	| TypeScriptMap['nodes']['type.expression.unary.readonly']
+	| NodeInput<TypeScriptMap, 'type.expression.unary.readonly'>
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>, type_expression_unary_typeof$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>, type_expression_unary_typeof$Slots>
-	| TypeScriptMap['nodes']['type.expression.unary.typeof']
+	| NodeInput<TypeScriptMap, 'type.expression.unary.typeof'>
 	| ArmInput<BuildInput<TypeScriptMap, 'type.predicate'>, type_predicate$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.predicate', 'predicate'>, type_predicate$Slots>
-	| TypeScriptMap['nodes']['type.predicate']
+	| NodeInput<TypeScriptMap, 'type.predicate'>
 	| ArmInput<BuildInput<TypeScriptMap, 'type.template'>, type_template$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.template', 'template'>, type_template$Slots>
-	| TypeScriptMap['nodes']['type.template']
+	| NodeInput<TypeScriptMap, 'type.template'>
 	| {
 			readonly $path: 'literal.number';
 			readonly $value: number | bigint;
 	  };
 type _I14 =
 	| ArmInput<PathInput<TypeScriptMap, 'declaration.type_parameter'>, declaration_type_parameter$Slots>
-	| TypeScriptMap['nodes']['declaration.type_parameter'];
+	| NodeInput<TypeScriptMap, 'declaration.type_parameter'>;
 type _I15 =
 	| Text<TypeScriptMap, 'identifier.simple'>
 	| PathInput<TypeScriptMap, 'identifier.qualified', never, 'qualified_identifier$486'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified', 'qualified_identifier$486'>
-	| TypeScriptMap['nodes']['identifier.qualified']
+	| NodeInput<TypeScriptMap, 'identifier.qualified'>
 	| BuildInput<TypeScriptMap, 'identifier.simple'>
 	| TailInput<TypeScriptMap, 'identifier.simple', 'simple' | 'identifier'>
-	| TypeScriptMap['nodes']['identifier.simple'];
-type _I16 = PathInput<TypeScriptMap, 'literal.string'> | TypeScriptMap['nodes']['literal.string'];
+	| NodeInput<TypeScriptMap, 'identifier.simple'>;
+type _I16 = PathInput<TypeScriptMap, 'literal.string'> | NodeInput<TypeScriptMap, 'literal.string'>;
 type _I17 =
 	| BuildInput<TypeScriptMap, 'declaration.import.namespace'>
 	| TailInput<TypeScriptMap, 'declaration.import.namespace', 'namespace'>
-	| TypeScriptMap['nodes']['declaration.import.namespace']
+	| NodeInput<TypeScriptMap, 'declaration.import.namespace'>
 	| BuildInput<TypeScriptMap, 'declaration.import.specifier'>
 	| TailInput<TypeScriptMap, 'declaration.import.specifier', 'specifier'>
-	| TypeScriptMap['nodes']['declaration.import.specifier'];
-type _I18 = ArmInput<PathInput<TypeScriptMap, 'attribute'>, attribute$Slots> | TypeScriptMap['nodes']['attribute'];
+	| NodeInput<TypeScriptMap, 'declaration.import.specifier'>;
+type _I18 = ArmInput<PathInput<TypeScriptMap, 'attribute'>, attribute$Slots> | NodeInput<TypeScriptMap, 'attribute'>;
 type _I19 =
 	| Text<TypeScriptMap, 'identifier.simple'>
 	| Text<TypeScriptMap, 'literal.number.integer'>
@@ -3477,46 +3491,46 @@ type _I19 =
 	| number
 	| ArmInput<BuildInput<TypeScriptMap, 'identifier.computed'>, identifier_computed$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'identifier.computed', 'computed'>, identifier_computed$Slots>
-	| TypeScriptMap['nodes']['identifier.computed']
+	| NodeInput<TypeScriptMap, 'identifier.computed'>
 	| BuildInput<TypeScriptMap, 'identifier.simple'>
 	| TailInput<TypeScriptMap, 'identifier.simple', 'simple' | 'identifier'>
-	| TypeScriptMap['nodes']['identifier.simple']
+	| NodeInput<TypeScriptMap, 'identifier.simple'>
 	| BuildInput<TypeScriptMap, 'literal.number.float'>
 	| TailInput<TypeScriptMap, 'literal.number.float', 'float'>
-	| TypeScriptMap['nodes']['literal.number.float']
+	| NodeInput<TypeScriptMap, 'literal.number.float'>
 	| BuildInput<TypeScriptMap, 'literal.number.float.leading_point'>
 	| TailInput<TypeScriptMap, 'literal.number.float.leading_point', 'leading_point'>
-	| TypeScriptMap['nodes']['literal.number.float.leading_point']
+	| NodeInput<TypeScriptMap, 'literal.number.float.leading_point'>
 	| BuildInput<TypeScriptMap, 'literal.number.float.scientific'>
 	| TailInput<TypeScriptMap, 'literal.number.float.scientific', 'scientific'>
-	| TypeScriptMap['nodes']['literal.number.float.scientific']
+	| NodeInput<TypeScriptMap, 'literal.number.float.scientific'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer'>
 	| TailInput<TypeScriptMap, 'literal.number.integer', 'integer'>
-	| TypeScriptMap['nodes']['literal.number.integer']
+	| NodeInput<TypeScriptMap, 'literal.number.integer'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.big'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.big', 'big'>
-	| TypeScriptMap['nodes']['literal.number.integer.big']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.big'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.big.binary'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.big.binary', 'big.binary'>
-	| TypeScriptMap['nodes']['literal.number.integer.big.binary']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.big.binary'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.big.hex'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.big.hex', 'big.hex'>
-	| TypeScriptMap['nodes']['literal.number.integer.big.hex']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.big.hex'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.big.octal'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.big.octal', 'big.octal'>
-	| TypeScriptMap['nodes']['literal.number.integer.big.octal']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.big.octal'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.binary'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.binary', 'integer.binary'>
-	| TypeScriptMap['nodes']['literal.number.integer.binary']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.binary'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.hex'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.hex', 'integer.hex'>
-	| TypeScriptMap['nodes']['literal.number.integer.hex']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.hex'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.octal'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.octal', 'integer.octal'>
-	| TypeScriptMap['nodes']['literal.number.integer.octal']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.octal'>
 	| BuildInput<TypeScriptMap, 'literal.string'>
 	| TailInput<TypeScriptMap, 'literal.string', 'string'>
-	| TypeScriptMap['nodes']['literal.string']
+	| NodeInput<TypeScriptMap, 'literal.string'>
 	| {
 			readonly $path: 'literal.number';
 			readonly $value: number | bigint;
@@ -3528,46 +3542,46 @@ type _I20 =
 	| number
 	| ArmInput<BuildInput<TypeScriptMap, 'identifier.computed'>, identifier_computed$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'identifier.computed', 'computed'>, identifier_computed$Slots>
-	| TypeScriptMap['nodes']['identifier.computed']
+	| NodeInput<TypeScriptMap, 'identifier.computed'>
 	| BuildInput<TypeScriptMap, 'identifier.simple'>
 	| TailInput<TypeScriptMap, 'identifier.simple', 'simple' | 'identifier'>
-	| TypeScriptMap['nodes']['identifier.simple']
+	| NodeInput<TypeScriptMap, 'identifier.simple'>
 	| BuildInput<TypeScriptMap, 'literal.number.float'>
 	| TailInput<TypeScriptMap, 'literal.number.float', 'float'>
-	| TypeScriptMap['nodes']['literal.number.float']
+	| NodeInput<TypeScriptMap, 'literal.number.float'>
 	| BuildInput<TypeScriptMap, 'literal.number.float.leading_point'>
 	| TailInput<TypeScriptMap, 'literal.number.float.leading_point', 'leading_point'>
-	| TypeScriptMap['nodes']['literal.number.float.leading_point']
+	| NodeInput<TypeScriptMap, 'literal.number.float.leading_point'>
 	| BuildInput<TypeScriptMap, 'literal.number.float.scientific'>
 	| TailInput<TypeScriptMap, 'literal.number.float.scientific', 'scientific'>
-	| TypeScriptMap['nodes']['literal.number.float.scientific']
+	| NodeInput<TypeScriptMap, 'literal.number.float.scientific'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer'>
 	| TailInput<TypeScriptMap, 'literal.number.integer', 'integer'>
-	| TypeScriptMap['nodes']['literal.number.integer']
+	| NodeInput<TypeScriptMap, 'literal.number.integer'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.big'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.big', 'big'>
-	| TypeScriptMap['nodes']['literal.number.integer.big']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.big'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.big.binary'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.big.binary', 'big.binary'>
-	| TypeScriptMap['nodes']['literal.number.integer.big.binary']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.big.binary'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.big.hex'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.big.hex', 'big.hex'>
-	| TypeScriptMap['nodes']['literal.number.integer.big.hex']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.big.hex'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.big.octal'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.big.octal', 'big.octal'>
-	| TypeScriptMap['nodes']['literal.number.integer.big.octal']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.big.octal'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.binary'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.binary', 'integer.binary'>
-	| TypeScriptMap['nodes']['literal.number.integer.binary']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.binary'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.hex'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.hex', 'integer.hex'>
-	| TypeScriptMap['nodes']['literal.number.integer.hex']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.hex'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.octal'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.octal', 'integer.octal'>
-	| TypeScriptMap['nodes']['literal.number.integer.octal']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.octal'>
 	| BuildInput<TypeScriptMap, 'literal.string'>
 	| TailInput<TypeScriptMap, 'literal.string', 'string'>
-	| TypeScriptMap['nodes']['literal.string']
+	| NodeInput<TypeScriptMap, 'literal.string'>
 	| {
 			readonly $path: 'literal.number';
 			readonly $value: number | bigint;
@@ -3579,7 +3593,7 @@ type _I21 =
 			TailInput<TypeScriptMap, 'declaration.parameter', 'parameter', 'setter_parameter'>,
 			declaration_parameter$464$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.parameter']
+	| NodeInput<TypeScriptMap, 'declaration.parameter'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.parameter.private', 'setter_parameter'>,
 			declaration_parameter_private$464$Slots
@@ -3588,7 +3602,7 @@ type _I21 =
 			TailInput<TypeScriptMap, 'declaration.parameter.private', 'private', 'setter_parameter'>,
 			declaration_parameter_private$464$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.parameter.private']
+	| NodeInput<TypeScriptMap, 'declaration.parameter.private'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.parameter.protected', 'setter_parameter'>,
 			declaration_parameter_protected$464$Slots
@@ -3597,7 +3611,7 @@ type _I21 =
 			TailInput<TypeScriptMap, 'declaration.parameter.protected', 'protected', 'setter_parameter'>,
 			declaration_parameter_protected$464$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.parameter.protected']
+	| NodeInput<TypeScriptMap, 'declaration.parameter.protected'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.parameter.public', 'setter_parameter'>,
 			declaration_parameter_public$464$Slots
@@ -3606,7 +3620,7 @@ type _I21 =
 			TailInput<TypeScriptMap, 'declaration.parameter.public', 'public', 'setter_parameter'>,
 			declaration_parameter_public$464$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.parameter.public'];
+	| NodeInput<TypeScriptMap, 'declaration.parameter.public'>;
 type _I22 =
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.parameter', 'required_parameter$481' | 'optional_parameter'>,
@@ -3624,7 +3638,7 @@ type _I22 =
 			TailInput<TypeScriptMap, 'declaration.parameter', 'parameter', 'required_parameter$481' | 'optional_parameter'>,
 			declaration_parameter$481$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.parameter']
+	| NodeInput<TypeScriptMap, 'declaration.parameter'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.parameter.private', 'required_parameter$481' | 'optional_parameter'>,
 			declaration_parameter_private$331$Slots
@@ -3651,7 +3665,7 @@ type _I22 =
 			>,
 			declaration_parameter_private$481$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.parameter.private']
+	| NodeInput<TypeScriptMap, 'declaration.parameter.private'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.parameter.protected', 'required_parameter$481' | 'optional_parameter'>,
 			declaration_parameter_protected$331$Slots
@@ -3678,7 +3692,7 @@ type _I22 =
 			>,
 			declaration_parameter_protected$481$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.parameter.protected']
+	| NodeInput<TypeScriptMap, 'declaration.parameter.protected'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.parameter.public', 'required_parameter$481' | 'optional_parameter'>,
 			declaration_parameter_public$331$Slots
@@ -3705,7 +3719,7 @@ type _I22 =
 			>,
 			declaration_parameter_public$481$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.parameter.public'];
+	| NodeInput<TypeScriptMap, 'declaration.parameter.public'>;
 type _I23 =
 	| 'import.meta'
 	| 'new.target'
@@ -3722,19 +3736,19 @@ type _I23 =
 	| true
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.assignment'>, expression_assignment$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.assignment', 'assignment'>, expression_assignment$Slots>
-	| TypeScriptMap['nodes']['expression.assignment']
+	| NodeInput<TypeScriptMap, 'expression.assignment'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.assignment.compound.add'>, expression_assignment_compound_add$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'expression.assignment.compound.add', 'compound.add'>,
 			expression_assignment_compound_add$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.add']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.add'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.assignment.compound.and'>, expression_assignment_compound_and$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'expression.assignment.compound.and', 'compound.and'>,
 			expression_assignment_compound_and$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.and']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.and'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.bitwise_and'>,
 			expression_assignment_compound_bitwise_and$Slots
@@ -3743,7 +3757,7 @@ type _I23 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.bitwise_and', 'bitwise_and'>,
 			expression_assignment_compound_bitwise_and$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.bitwise_and']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.bitwise_and'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.bitwise_or'>,
 			expression_assignment_compound_bitwise_or$Slots
@@ -3752,7 +3766,7 @@ type _I23 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.bitwise_or', 'bitwise_or'>,
 			expression_assignment_compound_bitwise_or$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.bitwise_or']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.bitwise_or'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.bitwise_xor'>,
 			expression_assignment_compound_bitwise_xor$Slots
@@ -3761,7 +3775,7 @@ type _I23 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.bitwise_xor', 'bitwise_xor'>,
 			expression_assignment_compound_bitwise_xor$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.bitwise_xor']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.bitwise_xor'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.coalesce'>,
 			expression_assignment_compound_coalesce$Slots
@@ -3770,7 +3784,7 @@ type _I23 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.coalesce', 'compound.coalesce'>,
 			expression_assignment_compound_coalesce$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.coalesce']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.coalesce'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.divide'>,
 			expression_assignment_compound_divide$Slots
@@ -3779,7 +3793,7 @@ type _I23 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.divide', 'compound.divide'>,
 			expression_assignment_compound_divide$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.divide']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.divide'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.exponent'>,
 			expression_assignment_compound_exponent$Slots
@@ -3788,7 +3802,7 @@ type _I23 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.exponent', 'compound.exponent'>,
 			expression_assignment_compound_exponent$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.exponent']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.exponent'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.modulo'>,
 			expression_assignment_compound_modulo$Slots
@@ -3797,7 +3811,7 @@ type _I23 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.modulo', 'compound.modulo'>,
 			expression_assignment_compound_modulo$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.modulo']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.modulo'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.multiply'>,
 			expression_assignment_compound_multiply$Slots
@@ -3806,13 +3820,13 @@ type _I23 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.multiply', 'compound.multiply'>,
 			expression_assignment_compound_multiply$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.multiply']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.multiply'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.assignment.compound.or'>, expression_assignment_compound_or$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'expression.assignment.compound.or', 'compound.or'>,
 			expression_assignment_compound_or$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.or']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.or'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.shift_left'>,
 			expression_assignment_compound_shift_left$Slots
@@ -3821,7 +3835,7 @@ type _I23 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.shift_left', 'shift_left'>,
 			expression_assignment_compound_shift_left$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.shift_left']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.shift_left'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.shift_right'>,
 			expression_assignment_compound_shift_right$Slots
@@ -3830,7 +3844,7 @@ type _I23 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.shift_right', 'shift_right'>,
 			expression_assignment_compound_shift_right$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.shift_right']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.shift_right'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.shift_right_unsigned'>,
 			expression_assignment_compound_shift_right_unsigned$Slots
@@ -3839,7 +3853,7 @@ type _I23 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.shift_right_unsigned', 'shift_right_unsigned'>,
 			expression_assignment_compound_shift_right_unsigned$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.shift_right_unsigned']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.shift_right_unsigned'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.subtract'>,
 			expression_assignment_compound_subtract$Slots
@@ -3848,16 +3862,16 @@ type _I23 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.subtract', 'compound.subtract'>,
 			expression_assignment_compound_subtract$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.subtract']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.subtract'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.await'>, expression_await$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.await', 'await'>, expression_await$Slots>
-	| TypeScriptMap['nodes']['expression.await']
+	| NodeInput<TypeScriptMap, 'expression.await'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.arithmetic.add'>, expression_binary_arithmetic_add$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'expression.binary.arithmetic.add', 'arithmetic.add'>,
 			expression_binary_arithmetic_add$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.arithmetic.add']
+	| NodeInput<TypeScriptMap, 'expression.binary.arithmetic.add'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.arithmetic.divide'>,
 			expression_binary_arithmetic_divide$Slots
@@ -3866,7 +3880,7 @@ type _I23 =
 			TailInput<TypeScriptMap, 'expression.binary.arithmetic.divide', 'arithmetic.divide'>,
 			expression_binary_arithmetic_divide$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.arithmetic.divide']
+	| NodeInput<TypeScriptMap, 'expression.binary.arithmetic.divide'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.arithmetic.exponent'>,
 			expression_binary_arithmetic_exponent$Slots
@@ -3875,7 +3889,7 @@ type _I23 =
 			TailInput<TypeScriptMap, 'expression.binary.arithmetic.exponent', 'arithmetic.exponent'>,
 			expression_binary_arithmetic_exponent$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.arithmetic.exponent']
+	| NodeInput<TypeScriptMap, 'expression.binary.arithmetic.exponent'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.arithmetic.modulo'>,
 			expression_binary_arithmetic_modulo$Slots
@@ -3884,7 +3898,7 @@ type _I23 =
 			TailInput<TypeScriptMap, 'expression.binary.arithmetic.modulo', 'arithmetic.modulo'>,
 			expression_binary_arithmetic_modulo$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.arithmetic.modulo']
+	| NodeInput<TypeScriptMap, 'expression.binary.arithmetic.modulo'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.arithmetic.multiply'>,
 			expression_binary_arithmetic_multiply$Slots
@@ -3893,7 +3907,7 @@ type _I23 =
 			TailInput<TypeScriptMap, 'expression.binary.arithmetic.multiply', 'arithmetic.multiply'>,
 			expression_binary_arithmetic_multiply$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.arithmetic.multiply']
+	| NodeInput<TypeScriptMap, 'expression.binary.arithmetic.multiply'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.arithmetic.subtract'>,
 			expression_binary_arithmetic_subtract$Slots
@@ -3902,31 +3916,31 @@ type _I23 =
 			TailInput<TypeScriptMap, 'expression.binary.arithmetic.subtract', 'arithmetic.subtract'>,
 			expression_binary_arithmetic_subtract$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.arithmetic.subtract']
+	| NodeInput<TypeScriptMap, 'expression.binary.arithmetic.subtract'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.bitwise.and'>, expression_binary_bitwise_and$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'expression.binary.bitwise.and', 'bitwise.and'>,
 			expression_binary_bitwise_and$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.bitwise.and']
+	| NodeInput<TypeScriptMap, 'expression.binary.bitwise.and'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.bitwise.or'>, expression_binary_bitwise_or$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.binary.bitwise.or', 'bitwise.or'>, expression_binary_bitwise_or$Slots>
-	| TypeScriptMap['nodes']['expression.binary.bitwise.or']
+	| NodeInput<TypeScriptMap, 'expression.binary.bitwise.or'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.bitwise.xor'>, expression_binary_bitwise_xor$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.binary.bitwise.xor', 'xor'>, expression_binary_bitwise_xor$Slots>
-	| TypeScriptMap['nodes']['expression.binary.bitwise.xor']
+	| NodeInput<TypeScriptMap, 'expression.binary.bitwise.xor'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.coalesce'>, expression_binary_coalesce$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'expression.binary.coalesce', 'binary.coalesce'>,
 			expression_binary_coalesce$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.coalesce']
+	| NodeInput<TypeScriptMap, 'expression.binary.coalesce'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.comparison.equal'>, expression_binary_comparison_equal$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'expression.binary.comparison.equal', 'equal'>,
 			expression_binary_comparison_equal$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.comparison.equal']
+	| NodeInput<TypeScriptMap, 'expression.binary.comparison.equal'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.comparison.greater'>,
 			expression_binary_comparison_greater$Slots
@@ -3935,7 +3949,7 @@ type _I23 =
 			TailInput<TypeScriptMap, 'expression.binary.comparison.greater', 'greater'>,
 			expression_binary_comparison_greater$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.comparison.greater']
+	| NodeInput<TypeScriptMap, 'expression.binary.comparison.greater'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.comparison.greater_equal'>,
 			expression_binary_comparison_greater_equal$Slots
@@ -3944,13 +3958,13 @@ type _I23 =
 			TailInput<TypeScriptMap, 'expression.binary.comparison.greater_equal', 'greater_equal'>,
 			expression_binary_comparison_greater_equal$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.comparison.greater_equal']
+	| NodeInput<TypeScriptMap, 'expression.binary.comparison.greater_equal'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.comparison.less'>, expression_binary_comparison_less$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'expression.binary.comparison.less', 'less'>,
 			expression_binary_comparison_less$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.comparison.less']
+	| NodeInput<TypeScriptMap, 'expression.binary.comparison.less'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.comparison.less_equal'>,
 			expression_binary_comparison_less_equal$Slots
@@ -3959,7 +3973,7 @@ type _I23 =
 			TailInput<TypeScriptMap, 'expression.binary.comparison.less_equal', 'less_equal'>,
 			expression_binary_comparison_less_equal$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.comparison.less_equal']
+	| NodeInput<TypeScriptMap, 'expression.binary.comparison.less_equal'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.comparison.loose_equal'>,
 			expression_binary_comparison_loose_equal$Slots
@@ -3968,7 +3982,7 @@ type _I23 =
 			TailInput<TypeScriptMap, 'expression.binary.comparison.loose_equal', 'loose_equal'>,
 			expression_binary_comparison_loose_equal$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.comparison.loose_equal']
+	| NodeInput<TypeScriptMap, 'expression.binary.comparison.loose_equal'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.comparison.loose_not_equal'>,
 			expression_binary_comparison_loose_not_equal$Slots
@@ -3977,7 +3991,7 @@ type _I23 =
 			TailInput<TypeScriptMap, 'expression.binary.comparison.loose_not_equal', 'loose_not_equal'>,
 			expression_binary_comparison_loose_not_equal$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.comparison.loose_not_equal']
+	| NodeInput<TypeScriptMap, 'expression.binary.comparison.loose_not_equal'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.comparison.not_equal'>,
 			expression_binary_comparison_not_equal$Slots
@@ -3986,19 +4000,19 @@ type _I23 =
 			TailInput<TypeScriptMap, 'expression.binary.comparison.not_equal', 'not_equal'>,
 			expression_binary_comparison_not_equal$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.comparison.not_equal']
+	| NodeInput<TypeScriptMap, 'expression.binary.comparison.not_equal'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.logical.and'>, expression_binary_logical_and$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'expression.binary.logical.and', 'logical.and'>,
 			expression_binary_logical_and$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.logical.and']
+	| NodeInput<TypeScriptMap, 'expression.binary.logical.and'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.logical.or'>, expression_binary_logical_or$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.binary.logical.or', 'logical.or'>, expression_binary_logical_or$Slots>
-	| TypeScriptMap['nodes']['expression.binary.logical.or']
+	| NodeInput<TypeScriptMap, 'expression.binary.logical.or'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.membership.in'>, expression_binary_membership_in$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.binary.membership.in', 'in'>, expression_binary_membership_in$Slots>
-	| TypeScriptMap['nodes']['expression.binary.membership.in']
+	| NodeInput<TypeScriptMap, 'expression.binary.membership.in'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.membership.instanceof'>,
 			expression_binary_membership_instanceof$Slots
@@ -4007,13 +4021,13 @@ type _I23 =
 			TailInput<TypeScriptMap, 'expression.binary.membership.instanceof', 'instanceof'>,
 			expression_binary_membership_instanceof$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.membership.instanceof']
+	| NodeInput<TypeScriptMap, 'expression.binary.membership.instanceof'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.shift.left'>, expression_binary_shift_left$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.binary.shift.left', 'left'>, expression_binary_shift_left$Slots>
-	| TypeScriptMap['nodes']['expression.binary.shift.left']
+	| NodeInput<TypeScriptMap, 'expression.binary.shift.left'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.shift.right'>, expression_binary_shift_right$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.binary.shift.right', 'right'>, expression_binary_shift_right$Slots>
-	| TypeScriptMap['nodes']['expression.binary.shift.right']
+	| NodeInput<TypeScriptMap, 'expression.binary.shift.right'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.shift.right_unsigned'>,
 			expression_binary_shift_right_unsigned$Slots
@@ -4022,25 +4036,25 @@ type _I23 =
 			TailInput<TypeScriptMap, 'expression.binary.shift.right_unsigned', 'right_unsigned'>,
 			expression_binary_shift_right_unsigned$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.shift.right_unsigned']
+	| NodeInput<TypeScriptMap, 'expression.binary.shift.right_unsigned'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call'>, expression_call$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call', 'call'>, expression_call$Slots>
-	| TypeScriptMap['nodes']['expression.call']
+	| NodeInput<TypeScriptMap, 'expression.call'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.construct'>, expression_call_construct$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call.construct', 'construct'>, expression_call_construct$Slots>
-	| TypeScriptMap['nodes']['expression.call.construct']
+	| NodeInput<TypeScriptMap, 'expression.call.construct'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.construct.bare'>, expression_call_construct_bare$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call.construct.bare', 'bare'>, expression_call_construct_bare$Slots>
-	| TypeScriptMap['nodes']['expression.call.construct.bare']
+	| NodeInput<TypeScriptMap, 'expression.call.construct.bare'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.member'>, expression_call_member$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call.member', 'call.member'>, expression_call_member$Slots>
-	| TypeScriptMap['nodes']['expression.call.member']
+	| NodeInput<TypeScriptMap, 'expression.call.member'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.template'>, expression_call_template$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call.template', 'template'>, expression_call_template$Slots>
-	| TypeScriptMap['nodes']['expression.call.template']
+	| NodeInput<TypeScriptMap, 'expression.call.template'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.assertion'>, expression_cast_assertion$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.assertion', 'assertion'>, expression_cast_assertion$Slots>
-	| TypeScriptMap['nodes']['expression.cast.assertion']
+	| NodeInput<TypeScriptMap, 'expression.cast.assertion'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.cast.assertion.angle_bracket'>,
 			expression_cast_assertion_angle_bracket$Slots
@@ -4049,28 +4063,28 @@ type _I23 =
 			TailInput<TypeScriptMap, 'expression.cast.assertion.angle_bracket', 'angle_bracket'>,
 			expression_cast_assertion_angle_bracket$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.cast.assertion.angle_bracket']
+	| NodeInput<TypeScriptMap, 'expression.cast.assertion.angle_bracket'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.non_null'>, expression_cast_non_null$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.non_null', 'non_null'>, expression_cast_non_null$Slots>
-	| TypeScriptMap['nodes']['expression.cast.non_null']
+	| NodeInput<TypeScriptMap, 'expression.cast.non_null'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.satisfies'>, expression_cast_satisfies$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.satisfies', 'satisfies'>, expression_cast_satisfies$Slots>
-	| TypeScriptMap['nodes']['expression.cast.satisfies']
+	| NodeInput<TypeScriptMap, 'expression.cast.satisfies'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.class'>, expression_class$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.class', 'class'>, expression_class$Slots>
-	| TypeScriptMap['nodes']['expression.class']
+	| NodeInput<TypeScriptMap, 'expression.class'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.collection.list'>, expression_collection_list$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.collection.list', 'list'>, expression_collection_list$Slots>
-	| TypeScriptMap['nodes']['expression.collection.list']
+	| NodeInput<TypeScriptMap, 'expression.collection.list'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.collection.object'>, expression_collection_object$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.collection.object', 'object'>, expression_collection_object$Slots>
-	| TypeScriptMap['nodes']['expression.collection.object']
+	| NodeInput<TypeScriptMap, 'expression.collection.object'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.conditional'>, expression_conditional$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.conditional', 'conditional'>, expression_conditional$Slots>
-	| TypeScriptMap['nodes']['expression.conditional']
+	| NodeInput<TypeScriptMap, 'expression.conditional'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.function'>, expression_function$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.function', 'function'>, expression_function$Slots>
-	| TypeScriptMap['nodes']['expression.function']
+	| NodeInput<TypeScriptMap, 'expression.function'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>,
 			expression_instantiation$Slots
@@ -4079,111 +4093,111 @@ type _I23 =
 			TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation', 'instantiation_expression'>,
 			expression_instantiation$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.instantiation']
+	| NodeInput<TypeScriptMap, 'expression.instantiation'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
-	| TypeScriptMap['nodes']['expression.lambda']
+	| NodeInput<TypeScriptMap, 'expression.lambda'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
-	| TypeScriptMap['nodes']['expression.member']
+	| NodeInput<TypeScriptMap, 'expression.member'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
-	| TypeScriptMap['nodes']['expression.parenthesized']
+	| NodeInput<TypeScriptMap, 'expression.parenthesized'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.subscript'>, expression_subscript$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
-	| TypeScriptMap['nodes']['expression.subscript']
+	| NodeInput<TypeScriptMap, 'expression.subscript'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.bitwise_not'>, expression_unary_bitwise_not$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'expression.unary.bitwise_not', 'bitwise_not'>,
 			expression_unary_bitwise_not$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.unary.bitwise_not']
+	| NodeInput<TypeScriptMap, 'expression.unary.bitwise_not'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.delete'>, expression_unary_delete$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.unary.delete', 'delete'>, expression_unary_delete$Slots>
-	| TypeScriptMap['nodes']['expression.unary.delete']
+	| NodeInput<TypeScriptMap, 'expression.unary.delete'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.negation'>, expression_unary_negation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.unary.negation', 'negation'>, expression_unary_negation$Slots>
-	| TypeScriptMap['nodes']['expression.unary.negation']
+	| NodeInput<TypeScriptMap, 'expression.unary.negation'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.not'>, expression_unary_not$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.unary.not', 'not'>, expression_unary_not$Slots>
-	| TypeScriptMap['nodes']['expression.unary.not']
+	| NodeInput<TypeScriptMap, 'expression.unary.not'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.plus'>, expression_unary_plus$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.unary.plus', 'plus'>, expression_unary_plus$Slots>
-	| TypeScriptMap['nodes']['expression.unary.plus']
+	| NodeInput<TypeScriptMap, 'expression.unary.plus'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.typeof'>, expression_unary_typeof$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.unary.typeof', 'typeof'>, expression_unary_typeof$Slots>
-	| TypeScriptMap['nodes']['expression.unary.typeof']
+	| NodeInput<TypeScriptMap, 'expression.unary.typeof'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.void'>, expression_unary_void$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.unary.void', 'void'>, expression_unary_void$Slots>
-	| TypeScriptMap['nodes']['expression.unary.void']
+	| NodeInput<TypeScriptMap, 'expression.unary.void'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.update.decrement'>, expression_update_decrement$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.update.decrement', 'decrement'>, expression_update_decrement$Slots>
-	| TypeScriptMap['nodes']['expression.update.decrement']
+	| NodeInput<TypeScriptMap, 'expression.update.decrement'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.update.increment'>, expression_update_increment$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.update.increment', 'increment'>, expression_update_increment$Slots>
-	| TypeScriptMap['nodes']['expression.update.increment']
+	| NodeInput<TypeScriptMap, 'expression.update.increment'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.yield'>, expression_yield$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.yield', 'yield'>, expression_yield$Slots>
-	| TypeScriptMap['nodes']['expression.yield']
+	| NodeInput<TypeScriptMap, 'expression.yield'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.yield.delegate'>, expression_yield_delegate$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.yield.delegate', 'delegate'>, expression_yield_delegate$Slots>
-	| TypeScriptMap['nodes']['expression.yield.delegate']
+	| NodeInput<TypeScriptMap, 'expression.yield.delegate'>
 	| BuildInput<TypeScriptMap, 'identifier.simple'>
 	| TailInput<TypeScriptMap, 'identifier.simple', 'simple' | 'identifier'>
-	| TypeScriptMap['nodes']['identifier.simple']
+	| NodeInput<TypeScriptMap, 'identifier.simple'>
 	| BuildInput<TypeScriptMap, 'literal.boolean.false'>
 	| TailInput<TypeScriptMap, 'literal.boolean.false', 'false'>
-	| TypeScriptMap['nodes']['literal.boolean.false']
+	| NodeInput<TypeScriptMap, 'literal.boolean.false'>
 	| BuildInput<TypeScriptMap, 'literal.boolean.true'>
 	| TailInput<TypeScriptMap, 'literal.boolean.true', 'true'>
-	| TypeScriptMap['nodes']['literal.boolean.true']
+	| NodeInput<TypeScriptMap, 'literal.boolean.true'>
 	| BuildInput<TypeScriptMap, 'literal.null'>
 	| TailInput<TypeScriptMap, 'literal.null', 'null'>
-	| TypeScriptMap['nodes']['literal.null']
+	| NodeInput<TypeScriptMap, 'literal.null'>
 	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
 	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
-	| TypeScriptMap['nodes']['literal.null.undefined']
+	| NodeInput<TypeScriptMap, 'literal.null.undefined'>
 	| BuildInput<TypeScriptMap, 'literal.number.float'>
 	| TailInput<TypeScriptMap, 'literal.number.float', 'float'>
-	| TypeScriptMap['nodes']['literal.number.float']
+	| NodeInput<TypeScriptMap, 'literal.number.float'>
 	| BuildInput<TypeScriptMap, 'literal.number.float.leading_point'>
 	| TailInput<TypeScriptMap, 'literal.number.float.leading_point', 'leading_point'>
-	| TypeScriptMap['nodes']['literal.number.float.leading_point']
+	| NodeInput<TypeScriptMap, 'literal.number.float.leading_point'>
 	| BuildInput<TypeScriptMap, 'literal.number.float.scientific'>
 	| TailInput<TypeScriptMap, 'literal.number.float.scientific', 'scientific'>
-	| TypeScriptMap['nodes']['literal.number.float.scientific']
+	| NodeInput<TypeScriptMap, 'literal.number.float.scientific'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer'>
 	| TailInput<TypeScriptMap, 'literal.number.integer', 'integer'>
-	| TypeScriptMap['nodes']['literal.number.integer']
+	| NodeInput<TypeScriptMap, 'literal.number.integer'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.big'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.big', 'big'>
-	| TypeScriptMap['nodes']['literal.number.integer.big']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.big'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.big.binary'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.big.binary', 'big.binary'>
-	| TypeScriptMap['nodes']['literal.number.integer.big.binary']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.big.binary'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.big.hex'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.big.hex', 'big.hex'>
-	| TypeScriptMap['nodes']['literal.number.integer.big.hex']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.big.hex'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.big.octal'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.big.octal', 'big.octal'>
-	| TypeScriptMap['nodes']['literal.number.integer.big.octal']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.big.octal'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.binary'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.binary', 'integer.binary'>
-	| TypeScriptMap['nodes']['literal.number.integer.binary']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.binary'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.hex'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.hex', 'integer.hex'>
-	| TypeScriptMap['nodes']['literal.number.integer.hex']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.hex'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.octal'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.octal', 'integer.octal'>
-	| TypeScriptMap['nodes']['literal.number.integer.octal']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.octal'>
 	| BuildInput<TypeScriptMap, 'literal.regex'>
 	| TailInput<TypeScriptMap, 'literal.regex', 'regex'>
-	| TypeScriptMap['nodes']['literal.regex']
+	| NodeInput<TypeScriptMap, 'literal.regex'>
 	| BuildInput<TypeScriptMap, 'literal.string'>
 	| TailInput<TypeScriptMap, 'literal.string', 'string'>
-	| TypeScriptMap['nodes']['literal.string']
+	| NodeInput<TypeScriptMap, 'literal.string'>
 	| ArmInput<BuildInput<TypeScriptMap, 'literal.string.interpolated'>, literal_string_interpolated$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'literal.string.interpolated', 'interpolated'>, literal_string_interpolated$Slots>
-	| TypeScriptMap['nodes']['literal.string.interpolated']
+	| NodeInput<TypeScriptMap, 'literal.string.interpolated'>
 	| {
 			readonly $path: 'literal.number';
 			readonly $value: number | bigint;
@@ -4223,7 +4237,7 @@ type _I24 =
 			>,
 			declaration_parameter$331$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.parameter']
+	| NodeInput<TypeScriptMap, 'declaration.parameter'>
 	| ArmInput<
 			BuildInput<
 				TypeScriptMap,
@@ -4258,7 +4272,7 @@ type _I24 =
 			>,
 			declaration_parameter_private$331$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.parameter.private']
+	| NodeInput<TypeScriptMap, 'declaration.parameter.private'>
 	| ArmInput<
 			BuildInput<
 				TypeScriptMap,
@@ -4293,7 +4307,7 @@ type _I24 =
 			>,
 			declaration_parameter_protected$331$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.parameter.protected']
+	| NodeInput<TypeScriptMap, 'declaration.parameter.protected'>
 	| ArmInput<
 			BuildInput<
 				TypeScriptMap,
@@ -4328,46 +4342,46 @@ type _I24 =
 			>,
 			declaration_parameter_public$331$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.parameter.public'];
+	| NodeInput<TypeScriptMap, 'declaration.parameter.public'>;
 type _I25 =
 	| Text<TypeScriptMap, 'identifier.simple'>
 	| BuildInput<TypeScriptMap, 'identifier.qualified', 'nested_identifier'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified', 'nested_identifier'>
-	| TypeScriptMap['nodes']['identifier.qualified']
+	| NodeInput<TypeScriptMap, 'identifier.qualified'>
 	| BuildInput<TypeScriptMap, 'identifier.simple'>
 	| TailInput<TypeScriptMap, 'identifier.simple', 'simple' | 'identifier'>
-	| TypeScriptMap['nodes']['identifier.simple']
+	| NodeInput<TypeScriptMap, 'identifier.simple'>
 	| BuildInput<TypeScriptMap, 'literal.string'>
 	| TailInput<TypeScriptMap, 'literal.string', 'string'>
-	| TypeScriptMap['nodes']['literal.string'];
+	| NodeInput<TypeScriptMap, 'literal.string'>;
 type _I26 =
 	| 'this'
 	| Text<TypeScriptMap, 'identifier.receiver'>
 	| Text<TypeScriptMap, 'identifier.simple'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.non_null'>, expression_cast_non_null$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.non_null', 'non_null'>, expression_cast_non_null$Slots>
-	| TypeScriptMap['nodes']['expression.cast.non_null']
+	| NodeInput<TypeScriptMap, 'expression.cast.non_null'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.member', 'member'>, expression_member$Slots>
-	| TypeScriptMap['nodes']['expression.member']
+	| NodeInput<TypeScriptMap, 'expression.member'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.subscript'>, expression_subscript$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
-	| TypeScriptMap['nodes']['expression.subscript']
+	| NodeInput<TypeScriptMap, 'expression.subscript'>
 	| BuildInput<TypeScriptMap, 'identifier.simple'>
 	| TailInput<TypeScriptMap, 'identifier.simple', 'simple' | 'identifier'>
-	| TypeScriptMap['nodes']['identifier.simple']
+	| NodeInput<TypeScriptMap, 'identifier.simple'>
 	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
 	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
-	| TypeScriptMap['nodes']['literal.null.undefined']
+	| NodeInput<TypeScriptMap, 'literal.null.undefined'>
 	| ArmInput<BuildInput<TypeScriptMap, 'pattern.element.spread'>, pattern_element_spread$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'pattern.element.spread', 'spread'>, pattern_element_spread$Slots>
-	| TypeScriptMap['nodes']['pattern.element.spread']
+	| NodeInput<TypeScriptMap, 'pattern.element.spread'>
 	| ArmInput<BuildInput<TypeScriptMap, 'pattern.expression.collection.list'>, pattern_expression_collection_list$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'pattern.expression.collection.list', 'list'>,
 			pattern_expression_collection_list$Slots
 	  >
-	| TypeScriptMap['nodes']['pattern.expression.collection.list']
+	| NodeInput<TypeScriptMap, 'pattern.expression.collection.list'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'pattern.expression.collection.object'>,
 			pattern_expression_collection_object$Slots
@@ -4376,32 +4390,32 @@ type _I26 =
 			TailInput<TypeScriptMap, 'pattern.expression.collection.object', 'object'>,
 			pattern_expression_collection_object$Slots
 	  >
-	| TypeScriptMap['nodes']['pattern.expression.collection.object'];
+	| NodeInput<TypeScriptMap, 'pattern.expression.collection.object'>;
 type _I27 =
 	| 'this'
 	| Text<TypeScriptMap, 'identifier.receiver'>
 	| Text<TypeScriptMap, 'identifier.simple'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.non_null'>, expression_cast_non_null$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.non_null', 'non_null'>, expression_cast_non_null$Slots>
-	| TypeScriptMap['nodes']['expression.cast.non_null']
+	| NodeInput<TypeScriptMap, 'expression.cast.non_null'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.member', 'member'>, expression_member$Slots>
-	| TypeScriptMap['nodes']['expression.member']
+	| NodeInput<TypeScriptMap, 'expression.member'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.subscript'>, expression_subscript$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
-	| TypeScriptMap['nodes']['expression.subscript']
+	| NodeInput<TypeScriptMap, 'expression.subscript'>
 	| BuildInput<TypeScriptMap, 'identifier.simple'>
 	| TailInput<TypeScriptMap, 'identifier.simple', 'simple' | 'identifier'>
-	| TypeScriptMap['nodes']['identifier.simple']
+	| NodeInput<TypeScriptMap, 'identifier.simple'>
 	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
 	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
-	| TypeScriptMap['nodes']['literal.null.undefined']
+	| NodeInput<TypeScriptMap, 'literal.null.undefined'>
 	| ArmInput<BuildInput<TypeScriptMap, 'pattern.expression.collection.list'>, pattern_expression_collection_list$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'pattern.expression.collection.list', 'list'>,
 			pattern_expression_collection_list$Slots
 	  >
-	| TypeScriptMap['nodes']['pattern.expression.collection.list']
+	| NodeInput<TypeScriptMap, 'pattern.expression.collection.list'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'pattern.expression.collection.object'>,
 			pattern_expression_collection_object$Slots
@@ -4410,8 +4424,8 @@ type _I27 =
 			TailInput<TypeScriptMap, 'pattern.expression.collection.object', 'object'>,
 			pattern_expression_collection_object$Slots
 	  >
-	| TypeScriptMap['nodes']['pattern.expression.collection.object'];
-type _I28 = PathInput<TypeScriptMap, 'clause.extends'> | TypeScriptMap['nodes']['clause.extends'];
+	| NodeInput<TypeScriptMap, 'pattern.expression.collection.object'>;
+type _I28 = PathInput<TypeScriptMap, 'clause.extends'> | NodeInput<TypeScriptMap, 'clause.extends'>;
 type _I29 =
 	| ';'
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.member.accessor.getter'>, declaration_member_accessor_getter$Slots>
@@ -4419,7 +4433,7 @@ type _I29 =
 			TailInput<TypeScriptMap, 'declaration.member.accessor.getter', 'getter'>,
 			declaration_member_accessor_getter$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.accessor.getter']
+	| NodeInput<TypeScriptMap, 'declaration.member.accessor.getter'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.member.accessor.getter.private'>,
 			declaration_member_accessor_getter_private$Slots
@@ -4428,7 +4442,7 @@ type _I29 =
 			TailInput<TypeScriptMap, 'declaration.member.accessor.getter.private', 'getter.private'>,
 			declaration_member_accessor_getter_private$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.accessor.getter.private']
+	| NodeInput<TypeScriptMap, 'declaration.member.accessor.getter.private'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.member.accessor.getter.private_name'>,
 			declaration_member_accessor_getter_private_name$Slots
@@ -4437,7 +4451,7 @@ type _I29 =
 			TailInput<TypeScriptMap, 'declaration.member.accessor.getter.private_name', 'getter.private_name'>,
 			declaration_member_accessor_getter_private_name$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.accessor.getter.private_name']
+	| NodeInput<TypeScriptMap, 'declaration.member.accessor.getter.private_name'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.member.accessor.getter.protected'>,
 			declaration_member_accessor_getter_protected$Slots
@@ -4446,7 +4460,7 @@ type _I29 =
 			TailInput<TypeScriptMap, 'declaration.member.accessor.getter.protected', 'getter.protected'>,
 			declaration_member_accessor_getter_protected$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.accessor.getter.protected']
+	| NodeInput<TypeScriptMap, 'declaration.member.accessor.getter.protected'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.member.accessor.getter.public'>,
 			declaration_member_accessor_getter_public$Slots
@@ -4455,7 +4469,7 @@ type _I29 =
 			TailInput<TypeScriptMap, 'declaration.member.accessor.getter.public', 'getter.public'>,
 			declaration_member_accessor_getter_public$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.accessor.getter.public']
+	| NodeInput<TypeScriptMap, 'declaration.member.accessor.getter.public'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.member.accessor.getter.signature'>,
 			declaration_member_accessor_getter_signature$Slots
@@ -4464,7 +4478,7 @@ type _I29 =
 			TailInput<TypeScriptMap, 'declaration.member.accessor.getter.signature', 'getter.signature'>,
 			declaration_member_accessor_getter_signature$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.accessor.getter.signature']
+	| NodeInput<TypeScriptMap, 'declaration.member.accessor.getter.signature'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.member.accessor.getter.signature.abstract'>,
 			declaration_member_accessor_getter_signature_abstract$Slots
@@ -4473,7 +4487,7 @@ type _I29 =
 			TailInput<TypeScriptMap, 'declaration.member.accessor.getter.signature.abstract', 'getter.signature.abstract'>,
 			declaration_member_accessor_getter_signature_abstract$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.accessor.getter.signature.abstract']
+	| NodeInput<TypeScriptMap, 'declaration.member.accessor.getter.signature.abstract'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.member.accessor.getter.signature.abstract.private'>,
 			declaration_member_accessor_getter_signature_abstract_private$Slots
@@ -4486,7 +4500,7 @@ type _I29 =
 			>,
 			declaration_member_accessor_getter_signature_abstract_private$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.accessor.getter.signature.abstract.private']
+	| NodeInput<TypeScriptMap, 'declaration.member.accessor.getter.signature.abstract.private'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.member.accessor.getter.signature.abstract.protected'>,
 			declaration_member_accessor_getter_signature_abstract_protected$Slots
@@ -4499,7 +4513,7 @@ type _I29 =
 			>,
 			declaration_member_accessor_getter_signature_abstract_protected$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.accessor.getter.signature.abstract.protected']
+	| NodeInput<TypeScriptMap, 'declaration.member.accessor.getter.signature.abstract.protected'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.member.accessor.getter.signature.abstract.public'>,
 			declaration_member_accessor_getter_signature_abstract_public$Slots
@@ -4512,7 +4526,7 @@ type _I29 =
 			>,
 			declaration_member_accessor_getter_signature_abstract_public$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.accessor.getter.signature.abstract.public']
+	| NodeInput<TypeScriptMap, 'declaration.member.accessor.getter.signature.abstract.public'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.member.accessor.getter.signature.private'>,
 			declaration_member_accessor_getter_signature_private$Slots
@@ -4521,7 +4535,7 @@ type _I29 =
 			TailInput<TypeScriptMap, 'declaration.member.accessor.getter.signature.private', 'getter.signature.private'>,
 			declaration_member_accessor_getter_signature_private$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.accessor.getter.signature.private']
+	| NodeInput<TypeScriptMap, 'declaration.member.accessor.getter.signature.private'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.member.accessor.getter.signature.private_name'>,
 			declaration_member_accessor_getter_signature_private_name$Slots
@@ -4534,7 +4548,7 @@ type _I29 =
 			>,
 			declaration_member_accessor_getter_signature_private_name$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.accessor.getter.signature.private_name']
+	| NodeInput<TypeScriptMap, 'declaration.member.accessor.getter.signature.private_name'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.member.accessor.getter.signature.protected'>,
 			declaration_member_accessor_getter_signature_protected$Slots
@@ -4543,7 +4557,7 @@ type _I29 =
 			TailInput<TypeScriptMap, 'declaration.member.accessor.getter.signature.protected', 'getter.signature.protected'>,
 			declaration_member_accessor_getter_signature_protected$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.accessor.getter.signature.protected']
+	| NodeInput<TypeScriptMap, 'declaration.member.accessor.getter.signature.protected'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.member.accessor.getter.signature.public'>,
 			declaration_member_accessor_getter_signature_public$Slots
@@ -4552,13 +4566,13 @@ type _I29 =
 			TailInput<TypeScriptMap, 'declaration.member.accessor.getter.signature.public', 'getter.signature.public'>,
 			declaration_member_accessor_getter_signature_public$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.accessor.getter.signature.public']
+	| NodeInput<TypeScriptMap, 'declaration.member.accessor.getter.signature.public'>
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.member.accessor.setter'>, declaration_member_accessor_setter$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'declaration.member.accessor.setter', 'setter'>,
 			declaration_member_accessor_setter$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.accessor.setter']
+	| NodeInput<TypeScriptMap, 'declaration.member.accessor.setter'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.member.accessor.setter.private'>,
 			declaration_member_accessor_setter_private$Slots
@@ -4567,7 +4581,7 @@ type _I29 =
 			TailInput<TypeScriptMap, 'declaration.member.accessor.setter.private', 'setter.private'>,
 			declaration_member_accessor_setter_private$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.accessor.setter.private']
+	| NodeInput<TypeScriptMap, 'declaration.member.accessor.setter.private'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.member.accessor.setter.private_name'>,
 			declaration_member_accessor_setter_private_name$Slots
@@ -4576,7 +4590,7 @@ type _I29 =
 			TailInput<TypeScriptMap, 'declaration.member.accessor.setter.private_name', 'setter.private_name'>,
 			declaration_member_accessor_setter_private_name$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.accessor.setter.private_name']
+	| NodeInput<TypeScriptMap, 'declaration.member.accessor.setter.private_name'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.member.accessor.setter.protected'>,
 			declaration_member_accessor_setter_protected$Slots
@@ -4585,7 +4599,7 @@ type _I29 =
 			TailInput<TypeScriptMap, 'declaration.member.accessor.setter.protected', 'setter.protected'>,
 			declaration_member_accessor_setter_protected$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.accessor.setter.protected']
+	| NodeInput<TypeScriptMap, 'declaration.member.accessor.setter.protected'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.member.accessor.setter.public'>,
 			declaration_member_accessor_setter_public$Slots
@@ -4594,7 +4608,7 @@ type _I29 =
 			TailInput<TypeScriptMap, 'declaration.member.accessor.setter.public', 'setter.public'>,
 			declaration_member_accessor_setter_public$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.accessor.setter.public']
+	| NodeInput<TypeScriptMap, 'declaration.member.accessor.setter.public'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.member.accessor.setter.signature'>,
 			declaration_member_accessor_setter_signature$Slots
@@ -4603,7 +4617,7 @@ type _I29 =
 			TailInput<TypeScriptMap, 'declaration.member.accessor.setter.signature', 'setter.signature'>,
 			declaration_member_accessor_setter_signature$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.accessor.setter.signature']
+	| NodeInput<TypeScriptMap, 'declaration.member.accessor.setter.signature'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.member.accessor.setter.signature.abstract'>,
 			declaration_member_accessor_setter_signature_abstract$Slots
@@ -4612,7 +4626,7 @@ type _I29 =
 			TailInput<TypeScriptMap, 'declaration.member.accessor.setter.signature.abstract', 'setter.signature.abstract'>,
 			declaration_member_accessor_setter_signature_abstract$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.accessor.setter.signature.abstract']
+	| NodeInput<TypeScriptMap, 'declaration.member.accessor.setter.signature.abstract'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.member.accessor.setter.signature.abstract.private'>,
 			declaration_member_accessor_setter_signature_abstract_private$Slots
@@ -4625,7 +4639,7 @@ type _I29 =
 			>,
 			declaration_member_accessor_setter_signature_abstract_private$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.accessor.setter.signature.abstract.private']
+	| NodeInput<TypeScriptMap, 'declaration.member.accessor.setter.signature.abstract.private'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.member.accessor.setter.signature.abstract.protected'>,
 			declaration_member_accessor_setter_signature_abstract_protected$Slots
@@ -4638,7 +4652,7 @@ type _I29 =
 			>,
 			declaration_member_accessor_setter_signature_abstract_protected$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.accessor.setter.signature.abstract.protected']
+	| NodeInput<TypeScriptMap, 'declaration.member.accessor.setter.signature.abstract.protected'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.member.accessor.setter.signature.abstract.public'>,
 			declaration_member_accessor_setter_signature_abstract_public$Slots
@@ -4651,7 +4665,7 @@ type _I29 =
 			>,
 			declaration_member_accessor_setter_signature_abstract_public$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.accessor.setter.signature.abstract.public']
+	| NodeInput<TypeScriptMap, 'declaration.member.accessor.setter.signature.abstract.public'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.member.accessor.setter.signature.private'>,
 			declaration_member_accessor_setter_signature_private$Slots
@@ -4660,7 +4674,7 @@ type _I29 =
 			TailInput<TypeScriptMap, 'declaration.member.accessor.setter.signature.private', 'setter.signature.private'>,
 			declaration_member_accessor_setter_signature_private$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.accessor.setter.signature.private']
+	| NodeInput<TypeScriptMap, 'declaration.member.accessor.setter.signature.private'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.member.accessor.setter.signature.private_name'>,
 			declaration_member_accessor_setter_signature_private_name$Slots
@@ -4673,7 +4687,7 @@ type _I29 =
 			>,
 			declaration_member_accessor_setter_signature_private_name$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.accessor.setter.signature.private_name']
+	| NodeInput<TypeScriptMap, 'declaration.member.accessor.setter.signature.private_name'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.member.accessor.setter.signature.protected'>,
 			declaration_member_accessor_setter_signature_protected$Slots
@@ -4682,7 +4696,7 @@ type _I29 =
 			TailInput<TypeScriptMap, 'declaration.member.accessor.setter.signature.protected', 'setter.signature.protected'>,
 			declaration_member_accessor_setter_signature_protected$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.accessor.setter.signature.protected']
+	| NodeInput<TypeScriptMap, 'declaration.member.accessor.setter.signature.protected'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.member.accessor.setter.signature.public'>,
 			declaration_member_accessor_setter_signature_public$Slots
@@ -4691,13 +4705,13 @@ type _I29 =
 			TailInput<TypeScriptMap, 'declaration.member.accessor.setter.signature.public', 'setter.signature.public'>,
 			declaration_member_accessor_setter_signature_public$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.accessor.setter.signature.public']
+	| NodeInput<TypeScriptMap, 'declaration.member.accessor.setter.signature.public'>
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.member.constructor'>, declaration_member_constructor$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'declaration.member.constructor', 'constructor'>,
 			declaration_member_constructor$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.constructor']
+	| NodeInput<TypeScriptMap, 'declaration.member.constructor'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.member.constructor.private'>,
 			declaration_member_constructor_private$Slots
@@ -4706,7 +4720,7 @@ type _I29 =
 			TailInput<TypeScriptMap, 'declaration.member.constructor.private', 'constructor.private'>,
 			declaration_member_constructor_private$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.constructor.private']
+	| NodeInput<TypeScriptMap, 'declaration.member.constructor.private'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.member.constructor.protected'>,
 			declaration_member_constructor_protected$Slots
@@ -4715,7 +4729,7 @@ type _I29 =
 			TailInput<TypeScriptMap, 'declaration.member.constructor.protected', 'constructor.protected'>,
 			declaration_member_constructor_protected$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.constructor.protected']
+	| NodeInput<TypeScriptMap, 'declaration.member.constructor.protected'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.member.constructor.public'>,
 			declaration_member_constructor_public$Slots
@@ -4724,7 +4738,7 @@ type _I29 =
 			TailInput<TypeScriptMap, 'declaration.member.constructor.public', 'constructor.public'>,
 			declaration_member_constructor_public$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.constructor.public']
+	| NodeInput<TypeScriptMap, 'declaration.member.constructor.public'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.member.constructor.signature'>,
 			declaration_member_constructor_signature$Slots
@@ -4733,7 +4747,7 @@ type _I29 =
 			TailInput<TypeScriptMap, 'declaration.member.constructor.signature', 'constructor.signature'>,
 			declaration_member_constructor_signature$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.constructor.signature']
+	| NodeInput<TypeScriptMap, 'declaration.member.constructor.signature'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.member.constructor.signature.private'>,
 			declaration_member_constructor_signature_private$Slots
@@ -4742,7 +4756,7 @@ type _I29 =
 			TailInput<TypeScriptMap, 'declaration.member.constructor.signature.private', 'constructor.signature.private'>,
 			declaration_member_constructor_signature_private$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.constructor.signature.private']
+	| NodeInput<TypeScriptMap, 'declaration.member.constructor.signature.private'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.member.constructor.signature.protected'>,
 			declaration_member_constructor_signature_protected$Slots
@@ -4751,7 +4765,7 @@ type _I29 =
 			TailInput<TypeScriptMap, 'declaration.member.constructor.signature.protected', 'constructor.signature.protected'>,
 			declaration_member_constructor_signature_protected$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.constructor.signature.protected']
+	| NodeInput<TypeScriptMap, 'declaration.member.constructor.signature.protected'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.member.constructor.signature.public'>,
 			declaration_member_constructor_signature_public$Slots
@@ -4760,16 +4774,16 @@ type _I29 =
 			TailInput<TypeScriptMap, 'declaration.member.constructor.signature.public', 'constructor.signature.public'>,
 			declaration_member_constructor_signature_public$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.constructor.signature.public']
+	| NodeInput<TypeScriptMap, 'declaration.member.constructor.signature.public'>
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.member.field'>, declaration_member_field$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.member.field', 'field'>, declaration_member_field$Slots>
-	| TypeScriptMap['nodes']['declaration.member.field']
+	| NodeInput<TypeScriptMap, 'declaration.member.field'>
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.member.field.definite'>, declaration_member_field_definite$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'declaration.member.field.definite', 'field.definite'>,
 			declaration_member_field_definite$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.field.definite']
+	| NodeInput<TypeScriptMap, 'declaration.member.field.definite'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.member.field.definite.private'>,
 			declaration_member_field_definite_private$Slots
@@ -4778,7 +4792,7 @@ type _I29 =
 			TailInput<TypeScriptMap, 'declaration.member.field.definite.private', 'field.definite.private'>,
 			declaration_member_field_definite_private$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.field.definite.private']
+	| NodeInput<TypeScriptMap, 'declaration.member.field.definite.private'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.member.field.definite.private_name'>,
 			declaration_member_field_definite_private_name$Slots
@@ -4787,7 +4801,7 @@ type _I29 =
 			TailInput<TypeScriptMap, 'declaration.member.field.definite.private_name', 'field.definite.private_name'>,
 			declaration_member_field_definite_private_name$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.field.definite.private_name']
+	| NodeInput<TypeScriptMap, 'declaration.member.field.definite.private_name'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.member.field.definite.protected'>,
 			declaration_member_field_definite_protected$Slots
@@ -4796,7 +4810,7 @@ type _I29 =
 			TailInput<TypeScriptMap, 'declaration.member.field.definite.protected', 'field.definite.protected'>,
 			declaration_member_field_definite_protected$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.field.definite.protected']
+	| NodeInput<TypeScriptMap, 'declaration.member.field.definite.protected'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.member.field.definite.public'>,
 			declaration_member_field_definite_public$Slots
@@ -4805,13 +4819,13 @@ type _I29 =
 			TailInput<TypeScriptMap, 'declaration.member.field.definite.public', 'field.definite.public'>,
 			declaration_member_field_definite_public$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.field.definite.public']
+	| NodeInput<TypeScriptMap, 'declaration.member.field.definite.public'>
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.member.field.optional'>, declaration_member_field_optional$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'declaration.member.field.optional', 'optional'>,
 			declaration_member_field_optional$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.field.optional']
+	| NodeInput<TypeScriptMap, 'declaration.member.field.optional'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.member.field.optional.private'>,
 			declaration_member_field_optional_private$Slots
@@ -4820,7 +4834,7 @@ type _I29 =
 			TailInput<TypeScriptMap, 'declaration.member.field.optional.private', 'optional.private'>,
 			declaration_member_field_optional_private$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.field.optional.private']
+	| NodeInput<TypeScriptMap, 'declaration.member.field.optional.private'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.member.field.optional.private_name'>,
 			declaration_member_field_optional_private_name$Slots
@@ -4829,7 +4843,7 @@ type _I29 =
 			TailInput<TypeScriptMap, 'declaration.member.field.optional.private_name', 'optional.private_name'>,
 			declaration_member_field_optional_private_name$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.field.optional.private_name']
+	| NodeInput<TypeScriptMap, 'declaration.member.field.optional.private_name'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.member.field.optional.protected'>,
 			declaration_member_field_optional_protected$Slots
@@ -4838,7 +4852,7 @@ type _I29 =
 			TailInput<TypeScriptMap, 'declaration.member.field.optional.protected', 'optional.protected'>,
 			declaration_member_field_optional_protected$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.field.optional.protected']
+	| NodeInput<TypeScriptMap, 'declaration.member.field.optional.protected'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.member.field.optional.public'>,
 			declaration_member_field_optional_public$Slots
@@ -4847,13 +4861,13 @@ type _I29 =
 			TailInput<TypeScriptMap, 'declaration.member.field.optional.public', 'optional.public'>,
 			declaration_member_field_optional_public$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.field.optional.public']
+	| NodeInput<TypeScriptMap, 'declaration.member.field.optional.public'>
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.member.field.private'>, declaration_member_field_private$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'declaration.member.field.private', 'field.private'>,
 			declaration_member_field_private$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.field.private']
+	| NodeInput<TypeScriptMap, 'declaration.member.field.private'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.member.field.private_name'>,
 			declaration_member_field_private_name$Slots
@@ -4862,28 +4876,28 @@ type _I29 =
 			TailInput<TypeScriptMap, 'declaration.member.field.private_name', 'field.private_name'>,
 			declaration_member_field_private_name$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.field.private_name']
+	| NodeInput<TypeScriptMap, 'declaration.member.field.private_name'>
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.member.field.protected'>, declaration_member_field_protected$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'declaration.member.field.protected', 'field.protected'>,
 			declaration_member_field_protected$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.field.protected']
+	| NodeInput<TypeScriptMap, 'declaration.member.field.protected'>
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.member.field.public'>, declaration_member_field_public$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'declaration.member.field.public', 'field.public'>,
 			declaration_member_field_public$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.field.public']
+	| NodeInput<TypeScriptMap, 'declaration.member.field.public'>
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.member.method'>, declaration_member_method$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.member.method', 'method'>, declaration_member_method$Slots>
-	| TypeScriptMap['nodes']['declaration.member.method']
+	| NodeInput<TypeScriptMap, 'declaration.member.method'>
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.member.method.private'>, declaration_member_method_private$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'declaration.member.method.private', 'method.private'>,
 			declaration_member_method_private$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.method.private']
+	| NodeInput<TypeScriptMap, 'declaration.member.method.private'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.member.method.private_name'>,
 			declaration_member_method_private_name$Slots
@@ -4892,7 +4906,7 @@ type _I29 =
 			TailInput<TypeScriptMap, 'declaration.member.method.private_name', 'method.private_name'>,
 			declaration_member_method_private_name$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.method.private_name']
+	| NodeInput<TypeScriptMap, 'declaration.member.method.private_name'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.member.method.protected'>,
 			declaration_member_method_protected$Slots
@@ -4901,13 +4915,13 @@ type _I29 =
 			TailInput<TypeScriptMap, 'declaration.member.method.protected', 'method.protected'>,
 			declaration_member_method_protected$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.method.protected']
+	| NodeInput<TypeScriptMap, 'declaration.member.method.protected'>
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.member.method.public'>, declaration_member_method_public$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'declaration.member.method.public', 'method.public'>,
 			declaration_member_method_public$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.method.public']
+	| NodeInput<TypeScriptMap, 'declaration.member.method.public'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.member.method.signature'>,
 			declaration_member_method_signature$Slots
@@ -4916,7 +4930,7 @@ type _I29 =
 			TailInput<TypeScriptMap, 'declaration.member.method.signature', 'method.signature'>,
 			declaration_member_method_signature$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.method.signature']
+	| NodeInput<TypeScriptMap, 'declaration.member.method.signature'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.member.method.signature.abstract'>,
 			declaration_member_method_signature_abstract$Slots
@@ -4925,7 +4939,7 @@ type _I29 =
 			TailInput<TypeScriptMap, 'declaration.member.method.signature.abstract', 'method.signature.abstract'>,
 			declaration_member_method_signature_abstract$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.method.signature.abstract']
+	| NodeInput<TypeScriptMap, 'declaration.member.method.signature.abstract'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.member.method.signature.abstract.private'>,
 			declaration_member_method_signature_abstract_private$Slots
@@ -4938,7 +4952,7 @@ type _I29 =
 			>,
 			declaration_member_method_signature_abstract_private$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.method.signature.abstract.private']
+	| NodeInput<TypeScriptMap, 'declaration.member.method.signature.abstract.private'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.member.method.signature.abstract.protected'>,
 			declaration_member_method_signature_abstract_protected$Slots
@@ -4951,7 +4965,7 @@ type _I29 =
 			>,
 			declaration_member_method_signature_abstract_protected$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.method.signature.abstract.protected']
+	| NodeInput<TypeScriptMap, 'declaration.member.method.signature.abstract.protected'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.member.method.signature.abstract.public'>,
 			declaration_member_method_signature_abstract_public$Slots
@@ -4964,7 +4978,7 @@ type _I29 =
 			>,
 			declaration_member_method_signature_abstract_public$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.method.signature.abstract.public']
+	| NodeInput<TypeScriptMap, 'declaration.member.method.signature.abstract.public'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.member.method.signature.private'>,
 			declaration_member_method_signature_private$Slots
@@ -4973,7 +4987,7 @@ type _I29 =
 			TailInput<TypeScriptMap, 'declaration.member.method.signature.private', 'method.signature.private'>,
 			declaration_member_method_signature_private$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.method.signature.private']
+	| NodeInput<TypeScriptMap, 'declaration.member.method.signature.private'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.member.method.signature.private_name'>,
 			declaration_member_method_signature_private_name$Slots
@@ -4982,7 +4996,7 @@ type _I29 =
 			TailInput<TypeScriptMap, 'declaration.member.method.signature.private_name', 'method.signature.private_name'>,
 			declaration_member_method_signature_private_name$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.method.signature.private_name']
+	| NodeInput<TypeScriptMap, 'declaration.member.method.signature.private_name'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.member.method.signature.protected'>,
 			declaration_member_method_signature_protected$Slots
@@ -4991,7 +5005,7 @@ type _I29 =
 			TailInput<TypeScriptMap, 'declaration.member.method.signature.protected', 'method.signature.protected'>,
 			declaration_member_method_signature_protected$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.method.signature.protected']
+	| NodeInput<TypeScriptMap, 'declaration.member.method.signature.protected'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.member.method.signature.public'>,
 			declaration_member_method_signature_public$Slots
@@ -5000,7 +5014,7 @@ type _I29 =
 			TailInput<TypeScriptMap, 'declaration.member.method.signature.public', 'method.signature.public'>,
 			declaration_member_method_signature_public$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.method.signature.public']
+	| NodeInput<TypeScriptMap, 'declaration.member.method.signature.public'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.member.method.signature.static'>,
 			declaration_member_method_signature_static$Slots
@@ -5009,7 +5023,7 @@ type _I29 =
 			TailInput<TypeScriptMap, 'declaration.member.method.signature.static', 'signature.static'>,
 			declaration_member_method_signature_static$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.method.signature.static']
+	| NodeInput<TypeScriptMap, 'declaration.member.method.signature.static'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.member.method.signature.static.private'>,
 			declaration_member_method_signature_static_private$Slots
@@ -5018,7 +5032,7 @@ type _I29 =
 			TailInput<TypeScriptMap, 'declaration.member.method.signature.static.private', 'signature.static.private'>,
 			declaration_member_method_signature_static_private$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.method.signature.static.private']
+	| NodeInput<TypeScriptMap, 'declaration.member.method.signature.static.private'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.member.method.signature.static.private_name'>,
 			declaration_member_method_signature_static_private_name$Slots
@@ -5031,7 +5045,7 @@ type _I29 =
 			>,
 			declaration_member_method_signature_static_private_name$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.method.signature.static.private_name']
+	| NodeInput<TypeScriptMap, 'declaration.member.method.signature.static.private_name'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.member.method.signature.static.protected'>,
 			declaration_member_method_signature_static_protected$Slots
@@ -5040,7 +5054,7 @@ type _I29 =
 			TailInput<TypeScriptMap, 'declaration.member.method.signature.static.protected', 'signature.static.protected'>,
 			declaration_member_method_signature_static_protected$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.method.signature.static.protected']
+	| NodeInput<TypeScriptMap, 'declaration.member.method.signature.static.protected'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.member.method.signature.static.public'>,
 			declaration_member_method_signature_static_public$Slots
@@ -5049,13 +5063,13 @@ type _I29 =
 			TailInput<TypeScriptMap, 'declaration.member.method.signature.static.public', 'signature.static.public'>,
 			declaration_member_method_signature_static_public$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.method.signature.static.public']
+	| NodeInput<TypeScriptMap, 'declaration.member.method.signature.static.public'>
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.member.method.static'>, declaration_member_method_static$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'declaration.member.method.static', 'method.static'>,
 			declaration_member_method_static$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.method.static']
+	| NodeInput<TypeScriptMap, 'declaration.member.method.static'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.member.method.static.private'>,
 			declaration_member_method_static_private$Slots
@@ -5064,7 +5078,7 @@ type _I29 =
 			TailInput<TypeScriptMap, 'declaration.member.method.static.private', 'method.static.private'>,
 			declaration_member_method_static_private$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.method.static.private']
+	| NodeInput<TypeScriptMap, 'declaration.member.method.static.private'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.member.method.static.private_name'>,
 			declaration_member_method_static_private_name$Slots
@@ -5073,7 +5087,7 @@ type _I29 =
 			TailInput<TypeScriptMap, 'declaration.member.method.static.private_name', 'method.static.private_name'>,
 			declaration_member_method_static_private_name$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.method.static.private_name']
+	| NodeInput<TypeScriptMap, 'declaration.member.method.static.private_name'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.member.method.static.protected'>,
 			declaration_member_method_static_protected$Slots
@@ -5082,7 +5096,7 @@ type _I29 =
 			TailInput<TypeScriptMap, 'declaration.member.method.static.protected', 'method.static.protected'>,
 			declaration_member_method_static_protected$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.method.static.protected']
+	| NodeInput<TypeScriptMap, 'declaration.member.method.static.protected'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.member.method.static.public'>,
 			declaration_member_method_static_public$Slots
@@ -5091,10 +5105,10 @@ type _I29 =
 			TailInput<TypeScriptMap, 'declaration.member.method.static.public', 'method.static.public'>,
 			declaration_member_method_static_public$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.method.static.public']
+	| NodeInput<TypeScriptMap, 'declaration.member.method.static.public'>
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.member.property'>, declaration_member_property$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.member.property', 'property'>, declaration_member_property$Slots>
-	| TypeScriptMap['nodes']['declaration.member.property']
+	| NodeInput<TypeScriptMap, 'declaration.member.property'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.member.property.definite'>,
 			declaration_member_property_definite$Slots
@@ -5103,7 +5117,7 @@ type _I29 =
 			TailInput<TypeScriptMap, 'declaration.member.property.definite', 'property.definite'>,
 			declaration_member_property_definite$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.property.definite']
+	| NodeInput<TypeScriptMap, 'declaration.member.property.definite'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.member.property.definite.private'>,
 			declaration_member_property_definite_private$Slots
@@ -5112,7 +5126,7 @@ type _I29 =
 			TailInput<TypeScriptMap, 'declaration.member.property.definite.private', 'property.definite.private'>,
 			declaration_member_property_definite_private$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.property.definite.private']
+	| NodeInput<TypeScriptMap, 'declaration.member.property.definite.private'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.member.property.definite.private_name'>,
 			declaration_member_property_definite_private_name$Slots
@@ -5121,7 +5135,7 @@ type _I29 =
 			TailInput<TypeScriptMap, 'declaration.member.property.definite.private_name', 'property.definite.private_name'>,
 			declaration_member_property_definite_private_name$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.property.definite.private_name']
+	| NodeInput<TypeScriptMap, 'declaration.member.property.definite.private_name'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.member.property.definite.protected'>,
 			declaration_member_property_definite_protected$Slots
@@ -5130,7 +5144,7 @@ type _I29 =
 			TailInput<TypeScriptMap, 'declaration.member.property.definite.protected', 'property.definite.protected'>,
 			declaration_member_property_definite_protected$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.property.definite.protected']
+	| NodeInput<TypeScriptMap, 'declaration.member.property.definite.protected'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.member.property.definite.public'>,
 			declaration_member_property_definite_public$Slots
@@ -5139,7 +5153,7 @@ type _I29 =
 			TailInput<TypeScriptMap, 'declaration.member.property.definite.public', 'property.definite.public'>,
 			declaration_member_property_definite_public$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.property.definite.public']
+	| NodeInput<TypeScriptMap, 'declaration.member.property.definite.public'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.member.property.private'>,
 			declaration_member_property_private$Slots
@@ -5148,7 +5162,7 @@ type _I29 =
 			TailInput<TypeScriptMap, 'declaration.member.property.private', 'property.private'>,
 			declaration_member_property_private$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.property.private']
+	| NodeInput<TypeScriptMap, 'declaration.member.property.private'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.member.property.private_name'>,
 			declaration_member_property_private_name$Slots
@@ -5157,7 +5171,7 @@ type _I29 =
 			TailInput<TypeScriptMap, 'declaration.member.property.private_name', 'property.private_name'>,
 			declaration_member_property_private_name$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.property.private_name']
+	| NodeInput<TypeScriptMap, 'declaration.member.property.private_name'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.member.property.protected'>,
 			declaration_member_property_protected$Slots
@@ -5166,13 +5180,13 @@ type _I29 =
 			TailInput<TypeScriptMap, 'declaration.member.property.protected', 'property.protected'>,
 			declaration_member_property_protected$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.property.protected']
+	| NodeInput<TypeScriptMap, 'declaration.member.property.protected'>
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.member.property.public'>, declaration_member_property_public$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'declaration.member.property.public', 'property.public'>,
 			declaration_member_property_public$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.property.public']
+	| NodeInput<TypeScriptMap, 'declaration.member.property.public'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.member.property.signature.abstract'>,
 			declaration_member_property_signature_abstract$Slots
@@ -5181,7 +5195,7 @@ type _I29 =
 			TailInput<TypeScriptMap, 'declaration.member.property.signature.abstract', 'property.signature.abstract'>,
 			declaration_member_property_signature_abstract$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.property.signature.abstract']
+	| NodeInput<TypeScriptMap, 'declaration.member.property.signature.abstract'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.member.property.signature.abstract.private'>,
 			declaration_member_property_signature_abstract_private$Slots
@@ -5194,7 +5208,7 @@ type _I29 =
 			>,
 			declaration_member_property_signature_abstract_private$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.property.signature.abstract.private']
+	| NodeInput<TypeScriptMap, 'declaration.member.property.signature.abstract.private'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.member.property.signature.abstract.protected'>,
 			declaration_member_property_signature_abstract_protected$Slots
@@ -5207,7 +5221,7 @@ type _I29 =
 			>,
 			declaration_member_property_signature_abstract_protected$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.property.signature.abstract.protected']
+	| NodeInput<TypeScriptMap, 'declaration.member.property.signature.abstract.protected'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.member.property.signature.abstract.public'>,
 			declaration_member_property_signature_abstract_public$Slots
@@ -5220,22 +5234,22 @@ type _I29 =
 			>,
 			declaration_member_property_signature_abstract_public$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.property.signature.abstract.public']
+	| NodeInput<TypeScriptMap, 'declaration.member.property.signature.abstract.public'>
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.member.signature.index'>, declaration_member_signature_index$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'declaration.member.signature.index', 'index'>,
 			declaration_member_signature_index$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.signature.index']
+	| NodeInput<TypeScriptMap, 'declaration.member.signature.index'>
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.member.static_block'>, declaration_member_static_block$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'declaration.member.static_block', 'static_block'>,
 			declaration_member_static_block$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.static_block'];
+	| NodeInput<TypeScriptMap, 'declaration.member.static_block'>;
 type _I30 =
 	| ArmInput<PathInput<TypeScriptMap, 'declaration.member.enum_member'>, declaration_member_enum_member$Slots>
-	| TypeScriptMap['nodes']['declaration.member.enum_member'];
+	| NodeInput<TypeScriptMap, 'declaration.member.enum_member'>;
 type _I31 =
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.member.accessor.getter.signature'>,
@@ -5245,7 +5259,7 @@ type _I31 =
 			TailInput<TypeScriptMap, 'declaration.member.accessor.getter.signature', 'getter.signature'>,
 			declaration_member_accessor_getter_signature$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.accessor.getter.signature']
+	| NodeInput<TypeScriptMap, 'declaration.member.accessor.getter.signature'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.member.accessor.getter.signature.private'>,
 			declaration_member_accessor_getter_signature_private$Slots
@@ -5254,7 +5268,7 @@ type _I31 =
 			TailInput<TypeScriptMap, 'declaration.member.accessor.getter.signature.private', 'getter.signature.private'>,
 			declaration_member_accessor_getter_signature_private$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.accessor.getter.signature.private']
+	| NodeInput<TypeScriptMap, 'declaration.member.accessor.getter.signature.private'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.member.accessor.getter.signature.private_name'>,
 			declaration_member_accessor_getter_signature_private_name$Slots
@@ -5267,7 +5281,7 @@ type _I31 =
 			>,
 			declaration_member_accessor_getter_signature_private_name$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.accessor.getter.signature.private_name']
+	| NodeInput<TypeScriptMap, 'declaration.member.accessor.getter.signature.private_name'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.member.accessor.getter.signature.protected'>,
 			declaration_member_accessor_getter_signature_protected$Slots
@@ -5276,7 +5290,7 @@ type _I31 =
 			TailInput<TypeScriptMap, 'declaration.member.accessor.getter.signature.protected', 'getter.signature.protected'>,
 			declaration_member_accessor_getter_signature_protected$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.accessor.getter.signature.protected']
+	| NodeInput<TypeScriptMap, 'declaration.member.accessor.getter.signature.protected'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.member.accessor.getter.signature.public'>,
 			declaration_member_accessor_getter_signature_public$Slots
@@ -5285,7 +5299,7 @@ type _I31 =
 			TailInput<TypeScriptMap, 'declaration.member.accessor.getter.signature.public', 'getter.signature.public'>,
 			declaration_member_accessor_getter_signature_public$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.accessor.getter.signature.public']
+	| NodeInput<TypeScriptMap, 'declaration.member.accessor.getter.signature.public'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.member.accessor.setter.signature'>,
 			declaration_member_accessor_setter_signature$Slots
@@ -5294,7 +5308,7 @@ type _I31 =
 			TailInput<TypeScriptMap, 'declaration.member.accessor.setter.signature', 'setter.signature'>,
 			declaration_member_accessor_setter_signature$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.accessor.setter.signature']
+	| NodeInput<TypeScriptMap, 'declaration.member.accessor.setter.signature'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.member.accessor.setter.signature.private'>,
 			declaration_member_accessor_setter_signature_private$Slots
@@ -5303,7 +5317,7 @@ type _I31 =
 			TailInput<TypeScriptMap, 'declaration.member.accessor.setter.signature.private', 'setter.signature.private'>,
 			declaration_member_accessor_setter_signature_private$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.accessor.setter.signature.private']
+	| NodeInput<TypeScriptMap, 'declaration.member.accessor.setter.signature.private'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.member.accessor.setter.signature.private_name'>,
 			declaration_member_accessor_setter_signature_private_name$Slots
@@ -5316,7 +5330,7 @@ type _I31 =
 			>,
 			declaration_member_accessor_setter_signature_private_name$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.accessor.setter.signature.private_name']
+	| NodeInput<TypeScriptMap, 'declaration.member.accessor.setter.signature.private_name'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.member.accessor.setter.signature.protected'>,
 			declaration_member_accessor_setter_signature_protected$Slots
@@ -5325,7 +5339,7 @@ type _I31 =
 			TailInput<TypeScriptMap, 'declaration.member.accessor.setter.signature.protected', 'setter.signature.protected'>,
 			declaration_member_accessor_setter_signature_protected$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.accessor.setter.signature.protected']
+	| NodeInput<TypeScriptMap, 'declaration.member.accessor.setter.signature.protected'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.member.accessor.setter.signature.public'>,
 			declaration_member_accessor_setter_signature_public$Slots
@@ -5334,13 +5348,13 @@ type _I31 =
 			TailInput<TypeScriptMap, 'declaration.member.accessor.setter.signature.public', 'setter.signature.public'>,
 			declaration_member_accessor_setter_signature_public$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.accessor.setter.signature.public']
+	| NodeInput<TypeScriptMap, 'declaration.member.accessor.setter.signature.public'>
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.member.field.signature'>, declaration_member_field_signature$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'declaration.member.field.signature', 'field.signature'>,
 			declaration_member_field_signature$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.field.signature']
+	| NodeInput<TypeScriptMap, 'declaration.member.field.signature'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.member.field.signature.private'>,
 			declaration_member_field_signature_private$Slots
@@ -5349,7 +5363,7 @@ type _I31 =
 			TailInput<TypeScriptMap, 'declaration.member.field.signature.private', 'field.signature.private'>,
 			declaration_member_field_signature_private$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.field.signature.private']
+	| NodeInput<TypeScriptMap, 'declaration.member.field.signature.private'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.member.field.signature.private_name'>,
 			declaration_member_field_signature_private_name$Slots
@@ -5358,7 +5372,7 @@ type _I31 =
 			TailInput<TypeScriptMap, 'declaration.member.field.signature.private_name', 'field.signature.private_name'>,
 			declaration_member_field_signature_private_name$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.field.signature.private_name']
+	| NodeInput<TypeScriptMap, 'declaration.member.field.signature.private_name'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.member.field.signature.protected'>,
 			declaration_member_field_signature_protected$Slots
@@ -5367,7 +5381,7 @@ type _I31 =
 			TailInput<TypeScriptMap, 'declaration.member.field.signature.protected', 'field.signature.protected'>,
 			declaration_member_field_signature_protected$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.field.signature.protected']
+	| NodeInput<TypeScriptMap, 'declaration.member.field.signature.protected'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.member.field.signature.public'>,
 			declaration_member_field_signature_public$Slots
@@ -5376,7 +5390,7 @@ type _I31 =
 			TailInput<TypeScriptMap, 'declaration.member.field.signature.public', 'field.signature.public'>,
 			declaration_member_field_signature_public$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.field.signature.public']
+	| NodeInput<TypeScriptMap, 'declaration.member.field.signature.public'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.member.method.signature'>,
 			declaration_member_method_signature$Slots
@@ -5385,7 +5399,7 @@ type _I31 =
 			TailInput<TypeScriptMap, 'declaration.member.method.signature', 'method.signature'>,
 			declaration_member_method_signature$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.method.signature']
+	| NodeInput<TypeScriptMap, 'declaration.member.method.signature'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.member.method.signature.private'>,
 			declaration_member_method_signature_private$Slots
@@ -5394,7 +5408,7 @@ type _I31 =
 			TailInput<TypeScriptMap, 'declaration.member.method.signature.private', 'method.signature.private'>,
 			declaration_member_method_signature_private$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.method.signature.private']
+	| NodeInput<TypeScriptMap, 'declaration.member.method.signature.private'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.member.method.signature.private_name'>,
 			declaration_member_method_signature_private_name$Slots
@@ -5403,7 +5417,7 @@ type _I31 =
 			TailInput<TypeScriptMap, 'declaration.member.method.signature.private_name', 'method.signature.private_name'>,
 			declaration_member_method_signature_private_name$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.method.signature.private_name']
+	| NodeInput<TypeScriptMap, 'declaration.member.method.signature.private_name'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.member.method.signature.protected'>,
 			declaration_member_method_signature_protected$Slots
@@ -5412,7 +5426,7 @@ type _I31 =
 			TailInput<TypeScriptMap, 'declaration.member.method.signature.protected', 'method.signature.protected'>,
 			declaration_member_method_signature_protected$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.method.signature.protected']
+	| NodeInput<TypeScriptMap, 'declaration.member.method.signature.protected'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.member.method.signature.public'>,
 			declaration_member_method_signature_public$Slots
@@ -5421,7 +5435,7 @@ type _I31 =
 			TailInput<TypeScriptMap, 'declaration.member.method.signature.public', 'method.signature.public'>,
 			declaration_member_method_signature_public$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.method.signature.public']
+	| NodeInput<TypeScriptMap, 'declaration.member.method.signature.public'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.member.method.signature.static'>,
 			declaration_member_method_signature_static$Slots
@@ -5430,7 +5444,7 @@ type _I31 =
 			TailInput<TypeScriptMap, 'declaration.member.method.signature.static', 'static'>,
 			declaration_member_method_signature_static$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.method.signature.static']
+	| NodeInput<TypeScriptMap, 'declaration.member.method.signature.static'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.member.method.signature.static.private'>,
 			declaration_member_method_signature_static_private$Slots
@@ -5439,7 +5453,7 @@ type _I31 =
 			TailInput<TypeScriptMap, 'declaration.member.method.signature.static.private', 'static.private'>,
 			declaration_member_method_signature_static_private$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.method.signature.static.private']
+	| NodeInput<TypeScriptMap, 'declaration.member.method.signature.static.private'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.member.method.signature.static.private_name'>,
 			declaration_member_method_signature_static_private_name$Slots
@@ -5448,7 +5462,7 @@ type _I31 =
 			TailInput<TypeScriptMap, 'declaration.member.method.signature.static.private_name', 'static.private_name'>,
 			declaration_member_method_signature_static_private_name$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.method.signature.static.private_name']
+	| NodeInput<TypeScriptMap, 'declaration.member.method.signature.static.private_name'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.member.method.signature.static.protected'>,
 			declaration_member_method_signature_static_protected$Slots
@@ -5457,7 +5471,7 @@ type _I31 =
 			TailInput<TypeScriptMap, 'declaration.member.method.signature.static.protected', 'static.protected'>,
 			declaration_member_method_signature_static_protected$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.method.signature.static.protected']
+	| NodeInput<TypeScriptMap, 'declaration.member.method.signature.static.protected'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.member.method.signature.static.public'>,
 			declaration_member_method_signature_static_public$Slots
@@ -5466,13 +5480,13 @@ type _I31 =
 			TailInput<TypeScriptMap, 'declaration.member.method.signature.static.public', 'static.public'>,
 			declaration_member_method_signature_static_public$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.method.signature.static.public']
+	| NodeInput<TypeScriptMap, 'declaration.member.method.signature.static.public'>
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.member.signature.call'>, declaration_member_signature_call$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'declaration.member.signature.call', 'call'>,
 			declaration_member_signature_call$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.signature.call']
+	| NodeInput<TypeScriptMap, 'declaration.member.signature.call'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.member.signature.construct'>,
 			declaration_member_signature_construct$Slots
@@ -5481,13 +5495,13 @@ type _I31 =
 			TailInput<TypeScriptMap, 'declaration.member.signature.construct', 'construct'>,
 			declaration_member_signature_construct$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.signature.construct']
+	| NodeInput<TypeScriptMap, 'declaration.member.signature.construct'>
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.member.signature.index'>, declaration_member_signature_index$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'declaration.member.signature.index', 'index'>,
 			declaration_member_signature_index$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.signature.index'];
+	| NodeInput<TypeScriptMap, 'declaration.member.signature.index'>;
 type _I32 =
 	| ArmInput<
 			BuildInput<
@@ -5523,7 +5537,7 @@ type _I32 =
 			>,
 			declaration_variable$447$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.variable']
+	| NodeInput<TypeScriptMap, 'declaration.variable'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.variable.pattern', 'for_binding' | 'variable_declarator_plain'>,
 			declaration_variable_pattern$Slots
@@ -5532,7 +5546,7 @@ type _I32 =
 			TailInput<TypeScriptMap, 'declaration.variable.pattern', 'pattern', 'for_binding' | 'variable_declarator_plain'>,
 			declaration_variable_pattern$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.variable.pattern'];
+	| NodeInput<TypeScriptMap, 'declaration.variable.pattern'>;
 type _I33 =
 	| BuildInput<
 			TypeScriptMap,
@@ -5545,7 +5559,7 @@ type _I33 =
 			'variable',
 			'for_binding' | 'variable_declarator_definite' | 'variable_declarator_plain'
 	  >
-	| TypeScriptMap['nodes']['declaration.variable']
+	| NodeInput<TypeScriptMap, 'declaration.variable'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.variable.pattern', 'for_binding' | 'variable_declarator_plain'>,
 			declaration_variable_pattern$421$Slots
@@ -5554,14 +5568,14 @@ type _I33 =
 			TailInput<TypeScriptMap, 'declaration.variable.pattern', 'pattern', 'for_binding' | 'variable_declarator_plain'>,
 			declaration_variable_pattern$421$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.variable.pattern'];
+	| NodeInput<TypeScriptMap, 'declaration.variable.pattern'>;
 type _I34 =
 	| ArmInput<BuildInput<TypeScriptMap, 'pattern.expression.collection.list'>, pattern_expression_collection_list$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'pattern.expression.collection.list', 'list'>,
 			pattern_expression_collection_list$Slots
 	  >
-	| TypeScriptMap['nodes']['pattern.expression.collection.list']
+	| NodeInput<TypeScriptMap, 'pattern.expression.collection.list'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'pattern.expression.collection.object'>,
 			pattern_expression_collection_object$Slots
@@ -5570,7 +5584,7 @@ type _I34 =
 			TailInput<TypeScriptMap, 'pattern.expression.collection.object', 'object'>,
 			pattern_expression_collection_object$Slots
 	  >
-	| TypeScriptMap['nodes']['pattern.expression.collection.object'];
+	| NodeInput<TypeScriptMap, 'pattern.expression.collection.object'>;
 type _I35 =
 	| Text<TypeScriptMap, 'identifier.simple'>
 	| Text<TypeScriptMap, 'literal.number.integer'>
@@ -5578,10 +5592,10 @@ type _I35 =
 	| number
 	| BuildInput<TypeScriptMap, 'identifier.simple'>
 	| TailInput<TypeScriptMap, 'identifier.simple', 'simple' | 'identifier'>
-	| TypeScriptMap['nodes']['identifier.simple']
+	| NodeInput<TypeScriptMap, 'identifier.simple'>
 	| BuildInput<TypeScriptMap, 'literal.string'>
 	| TailInput<TypeScriptMap, 'literal.string', 'string'>
-	| TypeScriptMap['nodes']['literal.string']
+	| NodeInput<TypeScriptMap, 'literal.string'>
 	| {
 			readonly $path: 'literal.number';
 			readonly $value: number | bigint;
@@ -5591,28 +5605,28 @@ type _I36 =
 	| Text<TypeScriptMap, 'identifier.simple'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.non_null'>, expression_cast_non_null$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.non_null', 'non_null'>, expression_cast_non_null$Slots>
-	| TypeScriptMap['nodes']['expression.cast.non_null']
+	| NodeInput<TypeScriptMap, 'expression.cast.non_null'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.member', 'member'>, expression_member$Slots>
-	| TypeScriptMap['nodes']['expression.member']
+	| NodeInput<TypeScriptMap, 'expression.member'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
-	| TypeScriptMap['nodes']['expression.parenthesized']
+	| NodeInput<TypeScriptMap, 'expression.parenthesized'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.subscript'>, expression_subscript$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
-	| TypeScriptMap['nodes']['expression.subscript']
+	| NodeInput<TypeScriptMap, 'expression.subscript'>
 	| BuildInput<TypeScriptMap, 'identifier.simple'>
 	| TailInput<TypeScriptMap, 'identifier.simple', 'simple' | 'identifier'>
-	| TypeScriptMap['nodes']['identifier.simple']
+	| NodeInput<TypeScriptMap, 'identifier.simple'>
 	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
 	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
-	| TypeScriptMap['nodes']['literal.null.undefined']
+	| NodeInput<TypeScriptMap, 'literal.null.undefined'>
 	| ArmInput<BuildInput<TypeScriptMap, 'pattern.expression.collection.list'>, pattern_expression_collection_list$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'pattern.expression.collection.list', 'list'>,
 			pattern_expression_collection_list$Slots
 	  >
-	| TypeScriptMap['nodes']['pattern.expression.collection.list']
+	| NodeInput<TypeScriptMap, 'pattern.expression.collection.list'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'pattern.expression.collection.object'>,
 			pattern_expression_collection_object$Slots
@@ -5621,24 +5635,24 @@ type _I36 =
 			TailInput<TypeScriptMap, 'pattern.expression.collection.object', 'object'>,
 			pattern_expression_collection_object$Slots
 	  >
-	| TypeScriptMap['nodes']['pattern.expression.collection.object'];
+	| NodeInput<TypeScriptMap, 'pattern.expression.collection.object'>;
 type _I37 =
 	| Text<TypeScriptMap, 'identifier.simple'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.non_null'>, expression_cast_non_null$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.non_null', 'non_null'>, expression_cast_non_null$Slots>
-	| TypeScriptMap['nodes']['expression.cast.non_null']
+	| NodeInput<TypeScriptMap, 'expression.cast.non_null'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.member', 'member'>, expression_member$Slots>
-	| TypeScriptMap['nodes']['expression.member']
+	| NodeInput<TypeScriptMap, 'expression.member'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
-	| TypeScriptMap['nodes']['expression.parenthesized']
+	| NodeInput<TypeScriptMap, 'expression.parenthesized'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.subscript'>, expression_subscript$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
-	| TypeScriptMap['nodes']['expression.subscript']
+	| NodeInput<TypeScriptMap, 'expression.subscript'>
 	| BuildInput<TypeScriptMap, 'identifier.simple'>
 	| TailInput<TypeScriptMap, 'identifier.simple', 'simple' | 'identifier'>
-	| TypeScriptMap['nodes']['identifier.simple'];
+	| NodeInput<TypeScriptMap, 'identifier.simple'>;
 type _I38 =
 	| 'import.meta'
 	| 'new.target'
@@ -5655,19 +5669,19 @@ type _I38 =
 	| true
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.assignment'>, expression_assignment$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.assignment', 'assignment'>, expression_assignment$Slots>
-	| TypeScriptMap['nodes']['expression.assignment']
+	| NodeInput<TypeScriptMap, 'expression.assignment'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.assignment.compound.add'>, expression_assignment_compound_add$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'expression.assignment.compound.add', 'compound.add'>,
 			expression_assignment_compound_add$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.add']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.add'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.assignment.compound.and'>, expression_assignment_compound_and$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'expression.assignment.compound.and', 'compound.and'>,
 			expression_assignment_compound_and$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.and']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.and'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.bitwise_and'>,
 			expression_assignment_compound_bitwise_and$Slots
@@ -5676,7 +5690,7 @@ type _I38 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.bitwise_and', 'bitwise_and'>,
 			expression_assignment_compound_bitwise_and$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.bitwise_and']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.bitwise_and'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.bitwise_or'>,
 			expression_assignment_compound_bitwise_or$Slots
@@ -5685,7 +5699,7 @@ type _I38 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.bitwise_or', 'bitwise_or'>,
 			expression_assignment_compound_bitwise_or$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.bitwise_or']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.bitwise_or'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.bitwise_xor'>,
 			expression_assignment_compound_bitwise_xor$Slots
@@ -5694,7 +5708,7 @@ type _I38 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.bitwise_xor', 'bitwise_xor'>,
 			expression_assignment_compound_bitwise_xor$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.bitwise_xor']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.bitwise_xor'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.coalesce'>,
 			expression_assignment_compound_coalesce$Slots
@@ -5703,7 +5717,7 @@ type _I38 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.coalesce', 'compound.coalesce'>,
 			expression_assignment_compound_coalesce$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.coalesce']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.coalesce'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.divide'>,
 			expression_assignment_compound_divide$Slots
@@ -5712,7 +5726,7 @@ type _I38 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.divide', 'compound.divide'>,
 			expression_assignment_compound_divide$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.divide']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.divide'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.exponent'>,
 			expression_assignment_compound_exponent$Slots
@@ -5721,7 +5735,7 @@ type _I38 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.exponent', 'compound.exponent'>,
 			expression_assignment_compound_exponent$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.exponent']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.exponent'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.modulo'>,
 			expression_assignment_compound_modulo$Slots
@@ -5730,7 +5744,7 @@ type _I38 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.modulo', 'compound.modulo'>,
 			expression_assignment_compound_modulo$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.modulo']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.modulo'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.multiply'>,
 			expression_assignment_compound_multiply$Slots
@@ -5739,13 +5753,13 @@ type _I38 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.multiply', 'compound.multiply'>,
 			expression_assignment_compound_multiply$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.multiply']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.multiply'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.assignment.compound.or'>, expression_assignment_compound_or$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'expression.assignment.compound.or', 'compound.or'>,
 			expression_assignment_compound_or$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.or']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.or'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.shift_left'>,
 			expression_assignment_compound_shift_left$Slots
@@ -5754,7 +5768,7 @@ type _I38 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.shift_left', 'shift_left'>,
 			expression_assignment_compound_shift_left$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.shift_left']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.shift_left'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.shift_right'>,
 			expression_assignment_compound_shift_right$Slots
@@ -5763,7 +5777,7 @@ type _I38 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.shift_right', 'shift_right'>,
 			expression_assignment_compound_shift_right$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.shift_right']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.shift_right'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.shift_right_unsigned'>,
 			expression_assignment_compound_shift_right_unsigned$Slots
@@ -5772,7 +5786,7 @@ type _I38 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.shift_right_unsigned', 'shift_right_unsigned'>,
 			expression_assignment_compound_shift_right_unsigned$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.shift_right_unsigned']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.shift_right_unsigned'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.subtract'>,
 			expression_assignment_compound_subtract$Slots
@@ -5781,16 +5795,16 @@ type _I38 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.subtract', 'compound.subtract'>,
 			expression_assignment_compound_subtract$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.subtract']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.subtract'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.await'>, expression_await$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.await', 'await'>, expression_await$Slots>
-	| TypeScriptMap['nodes']['expression.await']
+	| NodeInput<TypeScriptMap, 'expression.await'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.arithmetic.add'>, expression_binary_arithmetic_add$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'expression.binary.arithmetic.add', 'arithmetic.add'>,
 			expression_binary_arithmetic_add$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.arithmetic.add']
+	| NodeInput<TypeScriptMap, 'expression.binary.arithmetic.add'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.arithmetic.divide'>,
 			expression_binary_arithmetic_divide$Slots
@@ -5799,7 +5813,7 @@ type _I38 =
 			TailInput<TypeScriptMap, 'expression.binary.arithmetic.divide', 'arithmetic.divide'>,
 			expression_binary_arithmetic_divide$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.arithmetic.divide']
+	| NodeInput<TypeScriptMap, 'expression.binary.arithmetic.divide'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.arithmetic.exponent'>,
 			expression_binary_arithmetic_exponent$Slots
@@ -5808,7 +5822,7 @@ type _I38 =
 			TailInput<TypeScriptMap, 'expression.binary.arithmetic.exponent', 'arithmetic.exponent'>,
 			expression_binary_arithmetic_exponent$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.arithmetic.exponent']
+	| NodeInput<TypeScriptMap, 'expression.binary.arithmetic.exponent'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.arithmetic.modulo'>,
 			expression_binary_arithmetic_modulo$Slots
@@ -5817,7 +5831,7 @@ type _I38 =
 			TailInput<TypeScriptMap, 'expression.binary.arithmetic.modulo', 'arithmetic.modulo'>,
 			expression_binary_arithmetic_modulo$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.arithmetic.modulo']
+	| NodeInput<TypeScriptMap, 'expression.binary.arithmetic.modulo'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.arithmetic.multiply'>,
 			expression_binary_arithmetic_multiply$Slots
@@ -5826,7 +5840,7 @@ type _I38 =
 			TailInput<TypeScriptMap, 'expression.binary.arithmetic.multiply', 'arithmetic.multiply'>,
 			expression_binary_arithmetic_multiply$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.arithmetic.multiply']
+	| NodeInput<TypeScriptMap, 'expression.binary.arithmetic.multiply'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.arithmetic.subtract'>,
 			expression_binary_arithmetic_subtract$Slots
@@ -5835,31 +5849,31 @@ type _I38 =
 			TailInput<TypeScriptMap, 'expression.binary.arithmetic.subtract', 'arithmetic.subtract'>,
 			expression_binary_arithmetic_subtract$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.arithmetic.subtract']
+	| NodeInput<TypeScriptMap, 'expression.binary.arithmetic.subtract'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.bitwise.and'>, expression_binary_bitwise_and$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'expression.binary.bitwise.and', 'bitwise.and'>,
 			expression_binary_bitwise_and$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.bitwise.and']
+	| NodeInput<TypeScriptMap, 'expression.binary.bitwise.and'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.bitwise.or'>, expression_binary_bitwise_or$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.binary.bitwise.or', 'bitwise.or'>, expression_binary_bitwise_or$Slots>
-	| TypeScriptMap['nodes']['expression.binary.bitwise.or']
+	| NodeInput<TypeScriptMap, 'expression.binary.bitwise.or'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.bitwise.xor'>, expression_binary_bitwise_xor$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.binary.bitwise.xor', 'xor'>, expression_binary_bitwise_xor$Slots>
-	| TypeScriptMap['nodes']['expression.binary.bitwise.xor']
+	| NodeInput<TypeScriptMap, 'expression.binary.bitwise.xor'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.coalesce'>, expression_binary_coalesce$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'expression.binary.coalesce', 'binary.coalesce'>,
 			expression_binary_coalesce$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.coalesce']
+	| NodeInput<TypeScriptMap, 'expression.binary.coalesce'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.comparison.equal'>, expression_binary_comparison_equal$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'expression.binary.comparison.equal', 'equal'>,
 			expression_binary_comparison_equal$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.comparison.equal']
+	| NodeInput<TypeScriptMap, 'expression.binary.comparison.equal'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.comparison.greater'>,
 			expression_binary_comparison_greater$Slots
@@ -5868,7 +5882,7 @@ type _I38 =
 			TailInput<TypeScriptMap, 'expression.binary.comparison.greater', 'greater'>,
 			expression_binary_comparison_greater$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.comparison.greater']
+	| NodeInput<TypeScriptMap, 'expression.binary.comparison.greater'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.comparison.greater_equal'>,
 			expression_binary_comparison_greater_equal$Slots
@@ -5877,13 +5891,13 @@ type _I38 =
 			TailInput<TypeScriptMap, 'expression.binary.comparison.greater_equal', 'greater_equal'>,
 			expression_binary_comparison_greater_equal$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.comparison.greater_equal']
+	| NodeInput<TypeScriptMap, 'expression.binary.comparison.greater_equal'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.comparison.less'>, expression_binary_comparison_less$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'expression.binary.comparison.less', 'less'>,
 			expression_binary_comparison_less$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.comparison.less']
+	| NodeInput<TypeScriptMap, 'expression.binary.comparison.less'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.comparison.less_equal'>,
 			expression_binary_comparison_less_equal$Slots
@@ -5892,7 +5906,7 @@ type _I38 =
 			TailInput<TypeScriptMap, 'expression.binary.comparison.less_equal', 'less_equal'>,
 			expression_binary_comparison_less_equal$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.comparison.less_equal']
+	| NodeInput<TypeScriptMap, 'expression.binary.comparison.less_equal'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.comparison.loose_equal'>,
 			expression_binary_comparison_loose_equal$Slots
@@ -5901,7 +5915,7 @@ type _I38 =
 			TailInput<TypeScriptMap, 'expression.binary.comparison.loose_equal', 'loose_equal'>,
 			expression_binary_comparison_loose_equal$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.comparison.loose_equal']
+	| NodeInput<TypeScriptMap, 'expression.binary.comparison.loose_equal'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.comparison.loose_not_equal'>,
 			expression_binary_comparison_loose_not_equal$Slots
@@ -5910,7 +5924,7 @@ type _I38 =
 			TailInput<TypeScriptMap, 'expression.binary.comparison.loose_not_equal', 'loose_not_equal'>,
 			expression_binary_comparison_loose_not_equal$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.comparison.loose_not_equal']
+	| NodeInput<TypeScriptMap, 'expression.binary.comparison.loose_not_equal'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.comparison.not_equal'>,
 			expression_binary_comparison_not_equal$Slots
@@ -5919,19 +5933,19 @@ type _I38 =
 			TailInput<TypeScriptMap, 'expression.binary.comparison.not_equal', 'not_equal'>,
 			expression_binary_comparison_not_equal$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.comparison.not_equal']
+	| NodeInput<TypeScriptMap, 'expression.binary.comparison.not_equal'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.logical.and'>, expression_binary_logical_and$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'expression.binary.logical.and', 'logical.and'>,
 			expression_binary_logical_and$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.logical.and']
+	| NodeInput<TypeScriptMap, 'expression.binary.logical.and'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.logical.or'>, expression_binary_logical_or$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.binary.logical.or', 'logical.or'>, expression_binary_logical_or$Slots>
-	| TypeScriptMap['nodes']['expression.binary.logical.or']
+	| NodeInput<TypeScriptMap, 'expression.binary.logical.or'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.membership.in'>, expression_binary_membership_in$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.binary.membership.in', 'in'>, expression_binary_membership_in$Slots>
-	| TypeScriptMap['nodes']['expression.binary.membership.in']
+	| NodeInput<TypeScriptMap, 'expression.binary.membership.in'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.membership.instanceof'>,
 			expression_binary_membership_instanceof$Slots
@@ -5940,13 +5954,13 @@ type _I38 =
 			TailInput<TypeScriptMap, 'expression.binary.membership.instanceof', 'instanceof'>,
 			expression_binary_membership_instanceof$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.membership.instanceof']
+	| NodeInput<TypeScriptMap, 'expression.binary.membership.instanceof'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.shift.left'>, expression_binary_shift_left$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.binary.shift.left', 'left'>, expression_binary_shift_left$Slots>
-	| TypeScriptMap['nodes']['expression.binary.shift.left']
+	| NodeInput<TypeScriptMap, 'expression.binary.shift.left'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.shift.right'>, expression_binary_shift_right$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.binary.shift.right', 'right'>, expression_binary_shift_right$Slots>
-	| TypeScriptMap['nodes']['expression.binary.shift.right']
+	| NodeInput<TypeScriptMap, 'expression.binary.shift.right'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.shift.right_unsigned'>,
 			expression_binary_shift_right_unsigned$Slots
@@ -5955,25 +5969,25 @@ type _I38 =
 			TailInput<TypeScriptMap, 'expression.binary.shift.right_unsigned', 'right_unsigned'>,
 			expression_binary_shift_right_unsigned$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.shift.right_unsigned']
+	| NodeInput<TypeScriptMap, 'expression.binary.shift.right_unsigned'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call'>, expression_call$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call', 'call'>, expression_call$Slots>
-	| TypeScriptMap['nodes']['expression.call']
+	| NodeInput<TypeScriptMap, 'expression.call'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.construct'>, expression_call_construct$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call.construct', 'construct'>, expression_call_construct$Slots>
-	| TypeScriptMap['nodes']['expression.call.construct']
+	| NodeInput<TypeScriptMap, 'expression.call.construct'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.construct.bare'>, expression_call_construct_bare$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call.construct.bare', 'bare'>, expression_call_construct_bare$Slots>
-	| TypeScriptMap['nodes']['expression.call.construct.bare']
+	| NodeInput<TypeScriptMap, 'expression.call.construct.bare'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.member'>, expression_call_member$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call.member', 'call.member'>, expression_call_member$Slots>
-	| TypeScriptMap['nodes']['expression.call.member']
+	| NodeInput<TypeScriptMap, 'expression.call.member'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.template'>, expression_call_template$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call.template', 'template'>, expression_call_template$Slots>
-	| TypeScriptMap['nodes']['expression.call.template']
+	| NodeInput<TypeScriptMap, 'expression.call.template'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.assertion'>, expression_cast_assertion$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.assertion', 'assertion'>, expression_cast_assertion$Slots>
-	| TypeScriptMap['nodes']['expression.cast.assertion']
+	| NodeInput<TypeScriptMap, 'expression.cast.assertion'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.cast.assertion.angle_bracket'>,
 			expression_cast_assertion_angle_bracket$Slots
@@ -5982,28 +5996,28 @@ type _I38 =
 			TailInput<TypeScriptMap, 'expression.cast.assertion.angle_bracket', 'angle_bracket'>,
 			expression_cast_assertion_angle_bracket$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.cast.assertion.angle_bracket']
+	| NodeInput<TypeScriptMap, 'expression.cast.assertion.angle_bracket'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.non_null'>, expression_cast_non_null$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.non_null', 'non_null'>, expression_cast_non_null$Slots>
-	| TypeScriptMap['nodes']['expression.cast.non_null']
+	| NodeInput<TypeScriptMap, 'expression.cast.non_null'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.satisfies'>, expression_cast_satisfies$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.satisfies', 'satisfies'>, expression_cast_satisfies$Slots>
-	| TypeScriptMap['nodes']['expression.cast.satisfies']
+	| NodeInput<TypeScriptMap, 'expression.cast.satisfies'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.class'>, expression_class$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.class', 'class'>, expression_class$Slots>
-	| TypeScriptMap['nodes']['expression.class']
+	| NodeInput<TypeScriptMap, 'expression.class'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.collection.list'>, expression_collection_list$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.collection.list', 'list'>, expression_collection_list$Slots>
-	| TypeScriptMap['nodes']['expression.collection.list']
+	| NodeInput<TypeScriptMap, 'expression.collection.list'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.collection.object'>, expression_collection_object$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.collection.object', 'object'>, expression_collection_object$Slots>
-	| TypeScriptMap['nodes']['expression.collection.object']
+	| NodeInput<TypeScriptMap, 'expression.collection.object'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.conditional'>, expression_conditional$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.conditional', 'conditional'>, expression_conditional$Slots>
-	| TypeScriptMap['nodes']['expression.conditional']
+	| NodeInput<TypeScriptMap, 'expression.conditional'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.function'>, expression_function$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.function', 'function'>, expression_function$Slots>
-	| TypeScriptMap['nodes']['expression.function']
+	| NodeInput<TypeScriptMap, 'expression.function'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>,
 			expression_instantiation$Slots
@@ -6012,111 +6026,111 @@ type _I38 =
 			TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation', 'instantiation_expression'>,
 			expression_instantiation$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.instantiation']
+	| NodeInput<TypeScriptMap, 'expression.instantiation'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
-	| TypeScriptMap['nodes']['expression.lambda']
+	| NodeInput<TypeScriptMap, 'expression.lambda'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
-	| TypeScriptMap['nodes']['expression.member']
+	| NodeInput<TypeScriptMap, 'expression.member'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
-	| TypeScriptMap['nodes']['expression.parenthesized']
+	| NodeInput<TypeScriptMap, 'expression.parenthesized'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.subscript'>, expression_subscript$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
-	| TypeScriptMap['nodes']['expression.subscript']
+	| NodeInput<TypeScriptMap, 'expression.subscript'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.bitwise_not'>, expression_unary_bitwise_not$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'expression.unary.bitwise_not', 'bitwise_not'>,
 			expression_unary_bitwise_not$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.unary.bitwise_not']
+	| NodeInput<TypeScriptMap, 'expression.unary.bitwise_not'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.delete'>, expression_unary_delete$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.unary.delete', 'delete'>, expression_unary_delete$Slots>
-	| TypeScriptMap['nodes']['expression.unary.delete']
+	| NodeInput<TypeScriptMap, 'expression.unary.delete'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.negation'>, expression_unary_negation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.unary.negation', 'negation'>, expression_unary_negation$Slots>
-	| TypeScriptMap['nodes']['expression.unary.negation']
+	| NodeInput<TypeScriptMap, 'expression.unary.negation'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.not'>, expression_unary_not$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.unary.not', 'not'>, expression_unary_not$Slots>
-	| TypeScriptMap['nodes']['expression.unary.not']
+	| NodeInput<TypeScriptMap, 'expression.unary.not'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.plus'>, expression_unary_plus$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.unary.plus', 'plus'>, expression_unary_plus$Slots>
-	| TypeScriptMap['nodes']['expression.unary.plus']
+	| NodeInput<TypeScriptMap, 'expression.unary.plus'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.typeof'>, expression_unary_typeof$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.unary.typeof', 'typeof'>, expression_unary_typeof$Slots>
-	| TypeScriptMap['nodes']['expression.unary.typeof']
+	| NodeInput<TypeScriptMap, 'expression.unary.typeof'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.void'>, expression_unary_void$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.unary.void', 'void'>, expression_unary_void$Slots>
-	| TypeScriptMap['nodes']['expression.unary.void']
+	| NodeInput<TypeScriptMap, 'expression.unary.void'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.update.decrement'>, expression_update_decrement$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.update.decrement', 'decrement'>, expression_update_decrement$Slots>
-	| TypeScriptMap['nodes']['expression.update.decrement']
+	| NodeInput<TypeScriptMap, 'expression.update.decrement'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.update.increment'>, expression_update_increment$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.update.increment', 'increment'>, expression_update_increment$Slots>
-	| TypeScriptMap['nodes']['expression.update.increment']
+	| NodeInput<TypeScriptMap, 'expression.update.increment'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.yield'>, expression_yield$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.yield', 'yield'>, expression_yield$Slots>
-	| TypeScriptMap['nodes']['expression.yield']
+	| NodeInput<TypeScriptMap, 'expression.yield'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.yield.delegate'>, expression_yield_delegate$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.yield.delegate', 'delegate'>, expression_yield_delegate$Slots>
-	| TypeScriptMap['nodes']['expression.yield.delegate']
+	| NodeInput<TypeScriptMap, 'expression.yield.delegate'>
 	| BuildInput<TypeScriptMap, 'identifier.simple'>
 	| TailInput<TypeScriptMap, 'identifier.simple', 'simple' | 'identifier'>
-	| TypeScriptMap['nodes']['identifier.simple']
+	| NodeInput<TypeScriptMap, 'identifier.simple'>
 	| BuildInput<TypeScriptMap, 'literal.boolean.false'>
 	| TailInput<TypeScriptMap, 'literal.boolean.false', 'false'>
-	| TypeScriptMap['nodes']['literal.boolean.false']
+	| NodeInput<TypeScriptMap, 'literal.boolean.false'>
 	| BuildInput<TypeScriptMap, 'literal.boolean.true'>
 	| TailInput<TypeScriptMap, 'literal.boolean.true', 'true'>
-	| TypeScriptMap['nodes']['literal.boolean.true']
+	| NodeInput<TypeScriptMap, 'literal.boolean.true'>
 	| BuildInput<TypeScriptMap, 'literal.null'>
 	| TailInput<TypeScriptMap, 'literal.null', 'null'>
-	| TypeScriptMap['nodes']['literal.null']
+	| NodeInput<TypeScriptMap, 'literal.null'>
 	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
 	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
-	| TypeScriptMap['nodes']['literal.null.undefined']
+	| NodeInput<TypeScriptMap, 'literal.null.undefined'>
 	| BuildInput<TypeScriptMap, 'literal.number.float'>
 	| TailInput<TypeScriptMap, 'literal.number.float', 'float'>
-	| TypeScriptMap['nodes']['literal.number.float']
+	| NodeInput<TypeScriptMap, 'literal.number.float'>
 	| BuildInput<TypeScriptMap, 'literal.number.float.leading_point'>
 	| TailInput<TypeScriptMap, 'literal.number.float.leading_point', 'leading_point'>
-	| TypeScriptMap['nodes']['literal.number.float.leading_point']
+	| NodeInput<TypeScriptMap, 'literal.number.float.leading_point'>
 	| BuildInput<TypeScriptMap, 'literal.number.float.scientific'>
 	| TailInput<TypeScriptMap, 'literal.number.float.scientific', 'scientific'>
-	| TypeScriptMap['nodes']['literal.number.float.scientific']
+	| NodeInput<TypeScriptMap, 'literal.number.float.scientific'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer'>
 	| TailInput<TypeScriptMap, 'literal.number.integer', 'integer'>
-	| TypeScriptMap['nodes']['literal.number.integer']
+	| NodeInput<TypeScriptMap, 'literal.number.integer'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.big'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.big', 'big'>
-	| TypeScriptMap['nodes']['literal.number.integer.big']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.big'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.big.binary'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.big.binary', 'big.binary'>
-	| TypeScriptMap['nodes']['literal.number.integer.big.binary']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.big.binary'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.big.hex'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.big.hex', 'big.hex'>
-	| TypeScriptMap['nodes']['literal.number.integer.big.hex']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.big.hex'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.big.octal'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.big.octal', 'big.octal'>
-	| TypeScriptMap['nodes']['literal.number.integer.big.octal']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.big.octal'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.binary'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.binary', 'integer.binary'>
-	| TypeScriptMap['nodes']['literal.number.integer.binary']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.binary'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.hex'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.hex', 'integer.hex'>
-	| TypeScriptMap['nodes']['literal.number.integer.hex']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.hex'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.octal'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.octal', 'integer.octal'>
-	| TypeScriptMap['nodes']['literal.number.integer.octal']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.octal'>
 	| BuildInput<TypeScriptMap, 'literal.regex'>
 	| TailInput<TypeScriptMap, 'literal.regex', 'regex'>
-	| TypeScriptMap['nodes']['literal.regex']
+	| NodeInput<TypeScriptMap, 'literal.regex'>
 	| BuildInput<TypeScriptMap, 'literal.string'>
 	| TailInput<TypeScriptMap, 'literal.string', 'string'>
-	| TypeScriptMap['nodes']['literal.string']
+	| NodeInput<TypeScriptMap, 'literal.string'>
 	| ArmInput<BuildInput<TypeScriptMap, 'literal.string.interpolated'>, literal_string_interpolated$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'literal.string.interpolated', 'interpolated'>, literal_string_interpolated$Slots>
-	| TypeScriptMap['nodes']['literal.string.interpolated']
+	| NodeInput<TypeScriptMap, 'literal.string.interpolated'>
 	| {
 			readonly $path: 'literal.number';
 			readonly $value: number | bigint;
@@ -6140,97 +6154,97 @@ type _I39 =
 	| true
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call'>, expression_call$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call', 'call'>, expression_call$Slots>
-	| TypeScriptMap['nodes']['expression.call']
+	| NodeInput<TypeScriptMap, 'expression.call'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.construct'>, expression_call_construct$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call.construct', 'construct'>, expression_call_construct$Slots>
-	| TypeScriptMap['nodes']['expression.call.construct']
+	| NodeInput<TypeScriptMap, 'expression.call.construct'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.construct.bare'>, expression_call_construct_bare$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call.construct.bare', 'bare'>, expression_call_construct_bare$Slots>
-	| TypeScriptMap['nodes']['expression.call.construct.bare']
+	| NodeInput<TypeScriptMap, 'expression.call.construct.bare'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.member'>, expression_call_member$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call.member', 'call.member'>, expression_call_member$Slots>
-	| TypeScriptMap['nodes']['expression.call.member']
+	| NodeInput<TypeScriptMap, 'expression.call.member'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.template'>, expression_call_template$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call.template', 'template'>, expression_call_template$Slots>
-	| TypeScriptMap['nodes']['expression.call.template']
+	| NodeInput<TypeScriptMap, 'expression.call.template'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.non_null'>, expression_cast_non_null$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.non_null', 'non_null'>, expression_cast_non_null$Slots>
-	| TypeScriptMap['nodes']['expression.cast.non_null']
+	| NodeInput<TypeScriptMap, 'expression.cast.non_null'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.class'>, expression_class$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.class', 'class'>, expression_class$Slots>
-	| TypeScriptMap['nodes']['expression.class']
+	| NodeInput<TypeScriptMap, 'expression.class'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.collection.list'>, expression_collection_list$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.collection.list', 'list'>, expression_collection_list$Slots>
-	| TypeScriptMap['nodes']['expression.collection.list']
+	| NodeInput<TypeScriptMap, 'expression.collection.list'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.collection.object'>, expression_collection_object$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.collection.object', 'object'>, expression_collection_object$Slots>
-	| TypeScriptMap['nodes']['expression.collection.object']
+	| NodeInput<TypeScriptMap, 'expression.collection.object'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.function'>, expression_function$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.function', 'function'>, expression_function$Slots>
-	| TypeScriptMap['nodes']['expression.function']
+	| NodeInput<TypeScriptMap, 'expression.function'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
-	| TypeScriptMap['nodes']['expression.parenthesized']
+	| NodeInput<TypeScriptMap, 'expression.parenthesized'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.subscript'>, expression_subscript$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
-	| TypeScriptMap['nodes']['expression.subscript']
+	| NodeInput<TypeScriptMap, 'expression.subscript'>
 	| BuildInput<TypeScriptMap, 'identifier.simple'>
 	| TailInput<TypeScriptMap, 'identifier.simple', 'simple' | 'identifier'>
-	| TypeScriptMap['nodes']['identifier.simple']
+	| NodeInput<TypeScriptMap, 'identifier.simple'>
 	| BuildInput<TypeScriptMap, 'literal.boolean.false'>
 	| TailInput<TypeScriptMap, 'literal.boolean.false', 'false'>
-	| TypeScriptMap['nodes']['literal.boolean.false']
+	| NodeInput<TypeScriptMap, 'literal.boolean.false'>
 	| BuildInput<TypeScriptMap, 'literal.boolean.true'>
 	| TailInput<TypeScriptMap, 'literal.boolean.true', 'true'>
-	| TypeScriptMap['nodes']['literal.boolean.true']
+	| NodeInput<TypeScriptMap, 'literal.boolean.true'>
 	| BuildInput<TypeScriptMap, 'literal.null'>
 	| TailInput<TypeScriptMap, 'literal.null', 'null'>
-	| TypeScriptMap['nodes']['literal.null']
+	| NodeInput<TypeScriptMap, 'literal.null'>
 	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
 	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
-	| TypeScriptMap['nodes']['literal.null.undefined']
+	| NodeInput<TypeScriptMap, 'literal.null.undefined'>
 	| BuildInput<TypeScriptMap, 'literal.number.float'>
 	| TailInput<TypeScriptMap, 'literal.number.float', 'float'>
-	| TypeScriptMap['nodes']['literal.number.float']
+	| NodeInput<TypeScriptMap, 'literal.number.float'>
 	| BuildInput<TypeScriptMap, 'literal.number.float.leading_point'>
 	| TailInput<TypeScriptMap, 'literal.number.float.leading_point', 'leading_point'>
-	| TypeScriptMap['nodes']['literal.number.float.leading_point']
+	| NodeInput<TypeScriptMap, 'literal.number.float.leading_point'>
 	| BuildInput<TypeScriptMap, 'literal.number.float.scientific'>
 	| TailInput<TypeScriptMap, 'literal.number.float.scientific', 'scientific'>
-	| TypeScriptMap['nodes']['literal.number.float.scientific']
+	| NodeInput<TypeScriptMap, 'literal.number.float.scientific'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer'>
 	| TailInput<TypeScriptMap, 'literal.number.integer', 'integer'>
-	| TypeScriptMap['nodes']['literal.number.integer']
+	| NodeInput<TypeScriptMap, 'literal.number.integer'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.big'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.big', 'big'>
-	| TypeScriptMap['nodes']['literal.number.integer.big']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.big'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.big.binary'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.big.binary', 'big.binary'>
-	| TypeScriptMap['nodes']['literal.number.integer.big.binary']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.big.binary'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.big.hex'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.big.hex', 'big.hex'>
-	| TypeScriptMap['nodes']['literal.number.integer.big.hex']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.big.hex'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.big.octal'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.big.octal', 'big.octal'>
-	| TypeScriptMap['nodes']['literal.number.integer.big.octal']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.big.octal'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.binary'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.binary', 'integer.binary'>
-	| TypeScriptMap['nodes']['literal.number.integer.binary']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.binary'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.hex'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.hex', 'integer.hex'>
-	| TypeScriptMap['nodes']['literal.number.integer.hex']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.hex'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.octal'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.octal', 'integer.octal'>
-	| TypeScriptMap['nodes']['literal.number.integer.octal']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.octal'>
 	| BuildInput<TypeScriptMap, 'literal.regex'>
 	| TailInput<TypeScriptMap, 'literal.regex', 'regex'>
-	| TypeScriptMap['nodes']['literal.regex']
+	| NodeInput<TypeScriptMap, 'literal.regex'>
 	| BuildInput<TypeScriptMap, 'literal.string'>
 	| TailInput<TypeScriptMap, 'literal.string', 'string'>
-	| TypeScriptMap['nodes']['literal.string']
+	| NodeInput<TypeScriptMap, 'literal.string'>
 	| ArmInput<BuildInput<TypeScriptMap, 'literal.string.interpolated'>, literal_string_interpolated$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'literal.string.interpolated', 'interpolated'>, literal_string_interpolated$Slots>
-	| TypeScriptMap['nodes']['literal.string.interpolated']
+	| NodeInput<TypeScriptMap, 'literal.string.interpolated'>
 	| {
 			readonly $path: 'literal.number';
 			readonly $value: number | bigint;
@@ -6253,93 +6267,93 @@ type _I40 =
 	| true
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call'>, expression_call$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call', 'call'>, expression_call$Slots>
-	| TypeScriptMap['nodes']['expression.call']
+	| NodeInput<TypeScriptMap, 'expression.call'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.member'>, expression_call_member$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call.member', 'call.member'>, expression_call_member$Slots>
-	| TypeScriptMap['nodes']['expression.call.member']
+	| NodeInput<TypeScriptMap, 'expression.call.member'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.template'>, expression_call_template$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call.template', 'template'>, expression_call_template$Slots>
-	| TypeScriptMap['nodes']['expression.call.template']
+	| NodeInput<TypeScriptMap, 'expression.call.template'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.non_null'>, expression_cast_non_null$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.non_null', 'non_null'>, expression_cast_non_null$Slots>
-	| TypeScriptMap['nodes']['expression.cast.non_null']
+	| NodeInput<TypeScriptMap, 'expression.cast.non_null'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.class'>, expression_class$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.class', 'class'>, expression_class$Slots>
-	| TypeScriptMap['nodes']['expression.class']
+	| NodeInput<TypeScriptMap, 'expression.class'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.collection.list'>, expression_collection_list$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.collection.list', 'list'>, expression_collection_list$Slots>
-	| TypeScriptMap['nodes']['expression.collection.list']
+	| NodeInput<TypeScriptMap, 'expression.collection.list'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.collection.object'>, expression_collection_object$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.collection.object', 'object'>, expression_collection_object$Slots>
-	| TypeScriptMap['nodes']['expression.collection.object']
+	| NodeInput<TypeScriptMap, 'expression.collection.object'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.function'>, expression_function$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.function', 'function'>, expression_function$Slots>
-	| TypeScriptMap['nodes']['expression.function']
+	| NodeInput<TypeScriptMap, 'expression.function'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
-	| TypeScriptMap['nodes']['expression.member']
+	| NodeInput<TypeScriptMap, 'expression.member'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
-	| TypeScriptMap['nodes']['expression.parenthesized']
+	| NodeInput<TypeScriptMap, 'expression.parenthesized'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.subscript'>, expression_subscript$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
-	| TypeScriptMap['nodes']['expression.subscript']
+	| NodeInput<TypeScriptMap, 'expression.subscript'>
 	| BuildInput<TypeScriptMap, 'identifier.simple'>
 	| TailInput<TypeScriptMap, 'identifier.simple', 'simple' | 'identifier'>
-	| TypeScriptMap['nodes']['identifier.simple']
+	| NodeInput<TypeScriptMap, 'identifier.simple'>
 	| BuildInput<TypeScriptMap, 'literal.boolean.false'>
 	| TailInput<TypeScriptMap, 'literal.boolean.false', 'false'>
-	| TypeScriptMap['nodes']['literal.boolean.false']
+	| NodeInput<TypeScriptMap, 'literal.boolean.false'>
 	| BuildInput<TypeScriptMap, 'literal.boolean.true'>
 	| TailInput<TypeScriptMap, 'literal.boolean.true', 'true'>
-	| TypeScriptMap['nodes']['literal.boolean.true']
+	| NodeInput<TypeScriptMap, 'literal.boolean.true'>
 	| BuildInput<TypeScriptMap, 'literal.null'>
 	| TailInput<TypeScriptMap, 'literal.null', 'null'>
-	| TypeScriptMap['nodes']['literal.null']
+	| NodeInput<TypeScriptMap, 'literal.null'>
 	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
 	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
-	| TypeScriptMap['nodes']['literal.null.undefined']
+	| NodeInput<TypeScriptMap, 'literal.null.undefined'>
 	| BuildInput<TypeScriptMap, 'literal.number.float'>
 	| TailInput<TypeScriptMap, 'literal.number.float', 'float'>
-	| TypeScriptMap['nodes']['literal.number.float']
+	| NodeInput<TypeScriptMap, 'literal.number.float'>
 	| BuildInput<TypeScriptMap, 'literal.number.float.leading_point'>
 	| TailInput<TypeScriptMap, 'literal.number.float.leading_point', 'leading_point'>
-	| TypeScriptMap['nodes']['literal.number.float.leading_point']
+	| NodeInput<TypeScriptMap, 'literal.number.float.leading_point'>
 	| BuildInput<TypeScriptMap, 'literal.number.float.scientific'>
 	| TailInput<TypeScriptMap, 'literal.number.float.scientific', 'scientific'>
-	| TypeScriptMap['nodes']['literal.number.float.scientific']
+	| NodeInput<TypeScriptMap, 'literal.number.float.scientific'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer'>
 	| TailInput<TypeScriptMap, 'literal.number.integer', 'integer'>
-	| TypeScriptMap['nodes']['literal.number.integer']
+	| NodeInput<TypeScriptMap, 'literal.number.integer'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.big'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.big', 'big'>
-	| TypeScriptMap['nodes']['literal.number.integer.big']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.big'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.big.binary'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.big.binary', 'big.binary'>
-	| TypeScriptMap['nodes']['literal.number.integer.big.binary']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.big.binary'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.big.hex'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.big.hex', 'big.hex'>
-	| TypeScriptMap['nodes']['literal.number.integer.big.hex']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.big.hex'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.big.octal'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.big.octal', 'big.octal'>
-	| TypeScriptMap['nodes']['literal.number.integer.big.octal']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.big.octal'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.binary'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.binary', 'integer.binary'>
-	| TypeScriptMap['nodes']['literal.number.integer.binary']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.binary'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.hex'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.hex', 'integer.hex'>
-	| TypeScriptMap['nodes']['literal.number.integer.hex']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.hex'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.octal'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.octal', 'integer.octal'>
-	| TypeScriptMap['nodes']['literal.number.integer.octal']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.octal'>
 	| BuildInput<TypeScriptMap, 'literal.regex'>
 	| TailInput<TypeScriptMap, 'literal.regex', 'regex'>
-	| TypeScriptMap['nodes']['literal.regex']
+	| NodeInput<TypeScriptMap, 'literal.regex'>
 	| BuildInput<TypeScriptMap, 'literal.string'>
 	| TailInput<TypeScriptMap, 'literal.string', 'string'>
-	| TypeScriptMap['nodes']['literal.string']
+	| NodeInput<TypeScriptMap, 'literal.string'>
 	| ArmInput<BuildInput<TypeScriptMap, 'literal.string.interpolated'>, literal_string_interpolated$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'literal.string.interpolated', 'interpolated'>, literal_string_interpolated$Slots>
-	| TypeScriptMap['nodes']['literal.string.interpolated']
+	| NodeInput<TypeScriptMap, 'literal.string.interpolated'>
 	| {
 			readonly $path: 'literal.number';
 			readonly $value: number | bigint;
@@ -6360,109 +6374,109 @@ type _I41 =
 	| true
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call'>, expression_call$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call', 'call'>, expression_call$Slots>
-	| TypeScriptMap['nodes']['expression.call']
+	| NodeInput<TypeScriptMap, 'expression.call'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.construct'>, expression_call_construct$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call.construct', 'construct'>, expression_call_construct$Slots>
-	| TypeScriptMap['nodes']['expression.call.construct']
+	| NodeInput<TypeScriptMap, 'expression.call.construct'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.construct.bare'>, expression_call_construct_bare$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call.construct.bare', 'bare'>, expression_call_construct_bare$Slots>
-	| TypeScriptMap['nodes']['expression.call.construct.bare']
+	| NodeInput<TypeScriptMap, 'expression.call.construct.bare'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.member'>, expression_call_member$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call.member', 'call.member'>, expression_call_member$Slots>
-	| TypeScriptMap['nodes']['expression.call.member']
+	| NodeInput<TypeScriptMap, 'expression.call.member'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.template'>, expression_call_template$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call.template', 'template'>, expression_call_template$Slots>
-	| TypeScriptMap['nodes']['expression.call.template']
+	| NodeInput<TypeScriptMap, 'expression.call.template'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.non_null'>, expression_cast_non_null$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.non_null', 'non_null'>, expression_cast_non_null$Slots>
-	| TypeScriptMap['nodes']['expression.cast.non_null']
+	| NodeInput<TypeScriptMap, 'expression.cast.non_null'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.class'>, expression_class$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.class', 'class'>, expression_class$Slots>
-	| TypeScriptMap['nodes']['expression.class']
+	| NodeInput<TypeScriptMap, 'expression.class'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.collection.list'>, expression_collection_list$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.collection.list', 'list'>, expression_collection_list$Slots>
-	| TypeScriptMap['nodes']['expression.collection.list']
+	| NodeInput<TypeScriptMap, 'expression.collection.list'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.collection.object'>, expression_collection_object$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.collection.object', 'object'>, expression_collection_object$Slots>
-	| TypeScriptMap['nodes']['expression.collection.object']
+	| NodeInput<TypeScriptMap, 'expression.collection.object'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.function'>, expression_function$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.function', 'function'>, expression_function$Slots>
-	| TypeScriptMap['nodes']['expression.function']
+	| NodeInput<TypeScriptMap, 'expression.function'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
-	| TypeScriptMap['nodes']['expression.member']
+	| NodeInput<TypeScriptMap, 'expression.member'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
-	| TypeScriptMap['nodes']['expression.parenthesized']
+	| NodeInput<TypeScriptMap, 'expression.parenthesized'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.subscript'>, expression_subscript$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
-	| TypeScriptMap['nodes']['expression.subscript']
+	| NodeInput<TypeScriptMap, 'expression.subscript'>
 	| BuildInput<TypeScriptMap, 'identifier.simple'>
 	| TailInput<TypeScriptMap, 'identifier.simple', 'simple' | 'identifier'>
-	| TypeScriptMap['nodes']['identifier.simple']
+	| NodeInput<TypeScriptMap, 'identifier.simple'>
 	| BuildInput<TypeScriptMap, 'literal.boolean.false'>
 	| TailInput<TypeScriptMap, 'literal.boolean.false', 'false'>
-	| TypeScriptMap['nodes']['literal.boolean.false']
+	| NodeInput<TypeScriptMap, 'literal.boolean.false'>
 	| BuildInput<TypeScriptMap, 'literal.boolean.true'>
 	| TailInput<TypeScriptMap, 'literal.boolean.true', 'true'>
-	| TypeScriptMap['nodes']['literal.boolean.true']
+	| NodeInput<TypeScriptMap, 'literal.boolean.true'>
 	| BuildInput<TypeScriptMap, 'literal.null'>
 	| TailInput<TypeScriptMap, 'literal.null', 'null'>
-	| TypeScriptMap['nodes']['literal.null']
+	| NodeInput<TypeScriptMap, 'literal.null'>
 	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
 	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
-	| TypeScriptMap['nodes']['literal.null.undefined']
+	| NodeInput<TypeScriptMap, 'literal.null.undefined'>
 	| BuildInput<TypeScriptMap, 'literal.number.float'>
 	| TailInput<TypeScriptMap, 'literal.number.float', 'float'>
-	| TypeScriptMap['nodes']['literal.number.float']
+	| NodeInput<TypeScriptMap, 'literal.number.float'>
 	| BuildInput<TypeScriptMap, 'literal.number.float.leading_point'>
 	| TailInput<TypeScriptMap, 'literal.number.float.leading_point', 'leading_point'>
-	| TypeScriptMap['nodes']['literal.number.float.leading_point']
+	| NodeInput<TypeScriptMap, 'literal.number.float.leading_point'>
 	| BuildInput<TypeScriptMap, 'literal.number.float.scientific'>
 	| TailInput<TypeScriptMap, 'literal.number.float.scientific', 'scientific'>
-	| TypeScriptMap['nodes']['literal.number.float.scientific']
+	| NodeInput<TypeScriptMap, 'literal.number.float.scientific'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer'>
 	| TailInput<TypeScriptMap, 'literal.number.integer', 'integer'>
-	| TypeScriptMap['nodes']['literal.number.integer']
+	| NodeInput<TypeScriptMap, 'literal.number.integer'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.big'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.big', 'big'>
-	| TypeScriptMap['nodes']['literal.number.integer.big']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.big'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.big.binary'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.big.binary', 'big.binary'>
-	| TypeScriptMap['nodes']['literal.number.integer.big.binary']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.big.binary'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.big.hex'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.big.hex', 'big.hex'>
-	| TypeScriptMap['nodes']['literal.number.integer.big.hex']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.big.hex'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.big.octal'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.big.octal', 'big.octal'>
-	| TypeScriptMap['nodes']['literal.number.integer.big.octal']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.big.octal'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.binary'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.binary', 'integer.binary'>
-	| TypeScriptMap['nodes']['literal.number.integer.binary']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.binary'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.hex'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.hex', 'integer.hex'>
-	| TypeScriptMap['nodes']['literal.number.integer.hex']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.hex'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.octal'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.octal', 'integer.octal'>
-	| TypeScriptMap['nodes']['literal.number.integer.octal']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.octal'>
 	| BuildInput<TypeScriptMap, 'literal.regex'>
 	| TailInput<TypeScriptMap, 'literal.regex', 'regex'>
-	| TypeScriptMap['nodes']['literal.regex']
+	| NodeInput<TypeScriptMap, 'literal.regex'>
 	| BuildInput<TypeScriptMap, 'literal.string'>
 	| TailInput<TypeScriptMap, 'literal.string', 'string'>
-	| TypeScriptMap['nodes']['literal.string']
+	| NodeInput<TypeScriptMap, 'literal.string'>
 	| ArmInput<BuildInput<TypeScriptMap, 'literal.string.interpolated'>, literal_string_interpolated$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'literal.string.interpolated', 'interpolated'>, literal_string_interpolated$Slots>
-	| TypeScriptMap['nodes']['literal.string.interpolated']
+	| NodeInput<TypeScriptMap, 'literal.string.interpolated'>
 	| {
 			readonly $path: 'literal.number';
 			readonly $value: number | bigint;
 	  };
 type _I42 =
 	| ArmInput<PathInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
-	| TypeScriptMap['nodes']['expression.member'];
+	| NodeInput<TypeScriptMap, 'expression.member'>;
 type _I43 =
 	| ArmInput<PathInput<TypeScriptMap, 'literal.string.interpolated'>, literal_string_interpolated$Slots>
-	| TypeScriptMap['nodes']['literal.string.interpolated'];
+	| NodeInput<TypeScriptMap, 'literal.string.interpolated'>;
 type _I44 =
 	| 'import.meta'
 	| 'new.target'
@@ -6479,34 +6493,34 @@ type _I44 =
 	| true
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call'>, expression_call$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call', 'call'>, expression_call$Slots>
-	| TypeScriptMap['nodes']['expression.call']
+	| NodeInput<TypeScriptMap, 'expression.call'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.construct'>, expression_call_construct$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call.construct', 'construct'>, expression_call_construct$Slots>
-	| TypeScriptMap['nodes']['expression.call.construct']
+	| NodeInput<TypeScriptMap, 'expression.call.construct'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.construct.bare'>, expression_call_construct_bare$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call.construct.bare', 'bare'>, expression_call_construct_bare$Slots>
-	| TypeScriptMap['nodes']['expression.call.construct.bare']
+	| NodeInput<TypeScriptMap, 'expression.call.construct.bare'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.member'>, expression_call_member$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call.member', 'call.member'>, expression_call_member$Slots>
-	| TypeScriptMap['nodes']['expression.call.member']
+	| NodeInput<TypeScriptMap, 'expression.call.member'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.template'>, expression_call_template$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call.template', 'template'>, expression_call_template$Slots>
-	| TypeScriptMap['nodes']['expression.call.template']
+	| NodeInput<TypeScriptMap, 'expression.call.template'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.non_null'>, expression_cast_non_null$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.non_null', 'non_null'>, expression_cast_non_null$Slots>
-	| TypeScriptMap['nodes']['expression.cast.non_null']
+	| NodeInput<TypeScriptMap, 'expression.cast.non_null'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.class'>, expression_class$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.class', 'class'>, expression_class$Slots>
-	| TypeScriptMap['nodes']['expression.class']
+	| NodeInput<TypeScriptMap, 'expression.class'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.collection.list'>, expression_collection_list$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.collection.list', 'list'>, expression_collection_list$Slots>
-	| TypeScriptMap['nodes']['expression.collection.list']
+	| NodeInput<TypeScriptMap, 'expression.collection.list'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.collection.object'>, expression_collection_object$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.collection.object', 'object'>, expression_collection_object$Slots>
-	| TypeScriptMap['nodes']['expression.collection.object']
+	| NodeInput<TypeScriptMap, 'expression.collection.object'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.function'>, expression_function$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.function', 'function'>, expression_function$Slots>
-	| TypeScriptMap['nodes']['expression.function']
+	| NodeInput<TypeScriptMap, 'expression.function'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>,
 			expression_instantiation$Slots
@@ -6515,72 +6529,72 @@ type _I44 =
 			TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation', 'instantiation_expression'>,
 			expression_instantiation$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.instantiation']
+	| NodeInput<TypeScriptMap, 'expression.instantiation'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
-	| TypeScriptMap['nodes']['expression.member']
+	| NodeInput<TypeScriptMap, 'expression.member'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
-	| TypeScriptMap['nodes']['expression.parenthesized']
+	| NodeInput<TypeScriptMap, 'expression.parenthesized'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.subscript'>, expression_subscript$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
-	| TypeScriptMap['nodes']['expression.subscript']
+	| NodeInput<TypeScriptMap, 'expression.subscript'>
 	| BuildInput<TypeScriptMap, 'identifier.simple'>
 	| TailInput<TypeScriptMap, 'identifier.simple', 'simple' | 'identifier'>
-	| TypeScriptMap['nodes']['identifier.simple']
+	| NodeInput<TypeScriptMap, 'identifier.simple'>
 	| BuildInput<TypeScriptMap, 'literal.boolean.false'>
 	| TailInput<TypeScriptMap, 'literal.boolean.false', 'false'>
-	| TypeScriptMap['nodes']['literal.boolean.false']
+	| NodeInput<TypeScriptMap, 'literal.boolean.false'>
 	| BuildInput<TypeScriptMap, 'literal.boolean.true'>
 	| TailInput<TypeScriptMap, 'literal.boolean.true', 'true'>
-	| TypeScriptMap['nodes']['literal.boolean.true']
+	| NodeInput<TypeScriptMap, 'literal.boolean.true'>
 	| BuildInput<TypeScriptMap, 'literal.null'>
 	| TailInput<TypeScriptMap, 'literal.null', 'null'>
-	| TypeScriptMap['nodes']['literal.null']
+	| NodeInput<TypeScriptMap, 'literal.null'>
 	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
 	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
-	| TypeScriptMap['nodes']['literal.null.undefined']
+	| NodeInput<TypeScriptMap, 'literal.null.undefined'>
 	| BuildInput<TypeScriptMap, 'literal.number.float'>
 	| TailInput<TypeScriptMap, 'literal.number.float', 'float'>
-	| TypeScriptMap['nodes']['literal.number.float']
+	| NodeInput<TypeScriptMap, 'literal.number.float'>
 	| BuildInput<TypeScriptMap, 'literal.number.float.leading_point'>
 	| TailInput<TypeScriptMap, 'literal.number.float.leading_point', 'leading_point'>
-	| TypeScriptMap['nodes']['literal.number.float.leading_point']
+	| NodeInput<TypeScriptMap, 'literal.number.float.leading_point'>
 	| BuildInput<TypeScriptMap, 'literal.number.float.scientific'>
 	| TailInput<TypeScriptMap, 'literal.number.float.scientific', 'scientific'>
-	| TypeScriptMap['nodes']['literal.number.float.scientific']
+	| NodeInput<TypeScriptMap, 'literal.number.float.scientific'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer'>
 	| TailInput<TypeScriptMap, 'literal.number.integer', 'integer'>
-	| TypeScriptMap['nodes']['literal.number.integer']
+	| NodeInput<TypeScriptMap, 'literal.number.integer'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.big'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.big', 'big'>
-	| TypeScriptMap['nodes']['literal.number.integer.big']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.big'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.big.binary'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.big.binary', 'big.binary'>
-	| TypeScriptMap['nodes']['literal.number.integer.big.binary']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.big.binary'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.big.hex'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.big.hex', 'big.hex'>
-	| TypeScriptMap['nodes']['literal.number.integer.big.hex']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.big.hex'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.big.octal'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.big.octal', 'big.octal'>
-	| TypeScriptMap['nodes']['literal.number.integer.big.octal']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.big.octal'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.binary'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.binary', 'integer.binary'>
-	| TypeScriptMap['nodes']['literal.number.integer.binary']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.binary'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.hex'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.hex', 'integer.hex'>
-	| TypeScriptMap['nodes']['literal.number.integer.hex']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.hex'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.octal'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.octal', 'integer.octal'>
-	| TypeScriptMap['nodes']['literal.number.integer.octal']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.octal'>
 	| BuildInput<TypeScriptMap, 'literal.regex'>
 	| TailInput<TypeScriptMap, 'literal.regex', 'regex'>
-	| TypeScriptMap['nodes']['literal.regex']
+	| NodeInput<TypeScriptMap, 'literal.regex'>
 	| BuildInput<TypeScriptMap, 'literal.string'>
 	| TailInput<TypeScriptMap, 'literal.string', 'string'>
-	| TypeScriptMap['nodes']['literal.string']
+	| NodeInput<TypeScriptMap, 'literal.string'>
 	| ArmInput<BuildInput<TypeScriptMap, 'literal.string.interpolated'>, literal_string_interpolated$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'literal.string.interpolated', 'interpolated'>, literal_string_interpolated$Slots>
-	| TypeScriptMap['nodes']['literal.string.interpolated']
+	| NodeInput<TypeScriptMap, 'literal.string.interpolated'>
 	| {
 			readonly $path: 'literal.number';
 			readonly $value: number | bigint;
@@ -6602,22 +6616,22 @@ type _I45 =
 	| true
 	| ArmInput<BuildInput<TypeScriptMap, 'element.spread'>, element_spread$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'element.spread', 'spread'>, element_spread$Slots>
-	| TypeScriptMap['nodes']['element.spread']
+	| NodeInput<TypeScriptMap, 'element.spread'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.assignment'>, expression_assignment$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.assignment', 'assignment'>, expression_assignment$Slots>
-	| TypeScriptMap['nodes']['expression.assignment']
+	| NodeInput<TypeScriptMap, 'expression.assignment'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.assignment.compound.add'>, expression_assignment_compound_add$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'expression.assignment.compound.add', 'compound.add'>,
 			expression_assignment_compound_add$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.add']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.add'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.assignment.compound.and'>, expression_assignment_compound_and$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'expression.assignment.compound.and', 'compound.and'>,
 			expression_assignment_compound_and$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.and']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.and'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.bitwise_and'>,
 			expression_assignment_compound_bitwise_and$Slots
@@ -6626,7 +6640,7 @@ type _I45 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.bitwise_and', 'bitwise_and'>,
 			expression_assignment_compound_bitwise_and$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.bitwise_and']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.bitwise_and'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.bitwise_or'>,
 			expression_assignment_compound_bitwise_or$Slots
@@ -6635,7 +6649,7 @@ type _I45 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.bitwise_or', 'bitwise_or'>,
 			expression_assignment_compound_bitwise_or$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.bitwise_or']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.bitwise_or'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.bitwise_xor'>,
 			expression_assignment_compound_bitwise_xor$Slots
@@ -6644,7 +6658,7 @@ type _I45 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.bitwise_xor', 'bitwise_xor'>,
 			expression_assignment_compound_bitwise_xor$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.bitwise_xor']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.bitwise_xor'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.coalesce'>,
 			expression_assignment_compound_coalesce$Slots
@@ -6653,7 +6667,7 @@ type _I45 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.coalesce', 'compound.coalesce'>,
 			expression_assignment_compound_coalesce$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.coalesce']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.coalesce'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.divide'>,
 			expression_assignment_compound_divide$Slots
@@ -6662,7 +6676,7 @@ type _I45 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.divide', 'compound.divide'>,
 			expression_assignment_compound_divide$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.divide']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.divide'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.exponent'>,
 			expression_assignment_compound_exponent$Slots
@@ -6671,7 +6685,7 @@ type _I45 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.exponent', 'compound.exponent'>,
 			expression_assignment_compound_exponent$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.exponent']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.exponent'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.modulo'>,
 			expression_assignment_compound_modulo$Slots
@@ -6680,7 +6694,7 @@ type _I45 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.modulo', 'compound.modulo'>,
 			expression_assignment_compound_modulo$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.modulo']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.modulo'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.multiply'>,
 			expression_assignment_compound_multiply$Slots
@@ -6689,13 +6703,13 @@ type _I45 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.multiply', 'compound.multiply'>,
 			expression_assignment_compound_multiply$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.multiply']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.multiply'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.assignment.compound.or'>, expression_assignment_compound_or$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'expression.assignment.compound.or', 'compound.or'>,
 			expression_assignment_compound_or$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.or']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.or'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.shift_left'>,
 			expression_assignment_compound_shift_left$Slots
@@ -6704,7 +6718,7 @@ type _I45 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.shift_left', 'shift_left'>,
 			expression_assignment_compound_shift_left$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.shift_left']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.shift_left'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.shift_right'>,
 			expression_assignment_compound_shift_right$Slots
@@ -6713,7 +6727,7 @@ type _I45 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.shift_right', 'shift_right'>,
 			expression_assignment_compound_shift_right$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.shift_right']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.shift_right'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.shift_right_unsigned'>,
 			expression_assignment_compound_shift_right_unsigned$Slots
@@ -6722,7 +6736,7 @@ type _I45 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.shift_right_unsigned', 'shift_right_unsigned'>,
 			expression_assignment_compound_shift_right_unsigned$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.shift_right_unsigned']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.shift_right_unsigned'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.subtract'>,
 			expression_assignment_compound_subtract$Slots
@@ -6731,16 +6745,16 @@ type _I45 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.subtract', 'compound.subtract'>,
 			expression_assignment_compound_subtract$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.subtract']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.subtract'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.await'>, expression_await$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.await', 'await'>, expression_await$Slots>
-	| TypeScriptMap['nodes']['expression.await']
+	| NodeInput<TypeScriptMap, 'expression.await'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.arithmetic.add'>, expression_binary_arithmetic_add$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'expression.binary.arithmetic.add', 'arithmetic.add'>,
 			expression_binary_arithmetic_add$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.arithmetic.add']
+	| NodeInput<TypeScriptMap, 'expression.binary.arithmetic.add'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.arithmetic.divide'>,
 			expression_binary_arithmetic_divide$Slots
@@ -6749,7 +6763,7 @@ type _I45 =
 			TailInput<TypeScriptMap, 'expression.binary.arithmetic.divide', 'arithmetic.divide'>,
 			expression_binary_arithmetic_divide$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.arithmetic.divide']
+	| NodeInput<TypeScriptMap, 'expression.binary.arithmetic.divide'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.arithmetic.exponent'>,
 			expression_binary_arithmetic_exponent$Slots
@@ -6758,7 +6772,7 @@ type _I45 =
 			TailInput<TypeScriptMap, 'expression.binary.arithmetic.exponent', 'arithmetic.exponent'>,
 			expression_binary_arithmetic_exponent$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.arithmetic.exponent']
+	| NodeInput<TypeScriptMap, 'expression.binary.arithmetic.exponent'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.arithmetic.modulo'>,
 			expression_binary_arithmetic_modulo$Slots
@@ -6767,7 +6781,7 @@ type _I45 =
 			TailInput<TypeScriptMap, 'expression.binary.arithmetic.modulo', 'arithmetic.modulo'>,
 			expression_binary_arithmetic_modulo$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.arithmetic.modulo']
+	| NodeInput<TypeScriptMap, 'expression.binary.arithmetic.modulo'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.arithmetic.multiply'>,
 			expression_binary_arithmetic_multiply$Slots
@@ -6776,7 +6790,7 @@ type _I45 =
 			TailInput<TypeScriptMap, 'expression.binary.arithmetic.multiply', 'arithmetic.multiply'>,
 			expression_binary_arithmetic_multiply$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.arithmetic.multiply']
+	| NodeInput<TypeScriptMap, 'expression.binary.arithmetic.multiply'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.arithmetic.subtract'>,
 			expression_binary_arithmetic_subtract$Slots
@@ -6785,31 +6799,31 @@ type _I45 =
 			TailInput<TypeScriptMap, 'expression.binary.arithmetic.subtract', 'arithmetic.subtract'>,
 			expression_binary_arithmetic_subtract$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.arithmetic.subtract']
+	| NodeInput<TypeScriptMap, 'expression.binary.arithmetic.subtract'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.bitwise.and'>, expression_binary_bitwise_and$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'expression.binary.bitwise.and', 'bitwise.and'>,
 			expression_binary_bitwise_and$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.bitwise.and']
+	| NodeInput<TypeScriptMap, 'expression.binary.bitwise.and'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.bitwise.or'>, expression_binary_bitwise_or$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.binary.bitwise.or', 'bitwise.or'>, expression_binary_bitwise_or$Slots>
-	| TypeScriptMap['nodes']['expression.binary.bitwise.or']
+	| NodeInput<TypeScriptMap, 'expression.binary.bitwise.or'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.bitwise.xor'>, expression_binary_bitwise_xor$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.binary.bitwise.xor', 'xor'>, expression_binary_bitwise_xor$Slots>
-	| TypeScriptMap['nodes']['expression.binary.bitwise.xor']
+	| NodeInput<TypeScriptMap, 'expression.binary.bitwise.xor'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.coalesce'>, expression_binary_coalesce$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'expression.binary.coalesce', 'binary.coalesce'>,
 			expression_binary_coalesce$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.coalesce']
+	| NodeInput<TypeScriptMap, 'expression.binary.coalesce'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.comparison.equal'>, expression_binary_comparison_equal$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'expression.binary.comparison.equal', 'equal'>,
 			expression_binary_comparison_equal$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.comparison.equal']
+	| NodeInput<TypeScriptMap, 'expression.binary.comparison.equal'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.comparison.greater'>,
 			expression_binary_comparison_greater$Slots
@@ -6818,7 +6832,7 @@ type _I45 =
 			TailInput<TypeScriptMap, 'expression.binary.comparison.greater', 'greater'>,
 			expression_binary_comparison_greater$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.comparison.greater']
+	| NodeInput<TypeScriptMap, 'expression.binary.comparison.greater'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.comparison.greater_equal'>,
 			expression_binary_comparison_greater_equal$Slots
@@ -6827,13 +6841,13 @@ type _I45 =
 			TailInput<TypeScriptMap, 'expression.binary.comparison.greater_equal', 'greater_equal'>,
 			expression_binary_comparison_greater_equal$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.comparison.greater_equal']
+	| NodeInput<TypeScriptMap, 'expression.binary.comparison.greater_equal'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.comparison.less'>, expression_binary_comparison_less$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'expression.binary.comparison.less', 'less'>,
 			expression_binary_comparison_less$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.comparison.less']
+	| NodeInput<TypeScriptMap, 'expression.binary.comparison.less'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.comparison.less_equal'>,
 			expression_binary_comparison_less_equal$Slots
@@ -6842,7 +6856,7 @@ type _I45 =
 			TailInput<TypeScriptMap, 'expression.binary.comparison.less_equal', 'less_equal'>,
 			expression_binary_comparison_less_equal$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.comparison.less_equal']
+	| NodeInput<TypeScriptMap, 'expression.binary.comparison.less_equal'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.comparison.loose_equal'>,
 			expression_binary_comparison_loose_equal$Slots
@@ -6851,7 +6865,7 @@ type _I45 =
 			TailInput<TypeScriptMap, 'expression.binary.comparison.loose_equal', 'loose_equal'>,
 			expression_binary_comparison_loose_equal$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.comparison.loose_equal']
+	| NodeInput<TypeScriptMap, 'expression.binary.comparison.loose_equal'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.comparison.loose_not_equal'>,
 			expression_binary_comparison_loose_not_equal$Slots
@@ -6860,7 +6874,7 @@ type _I45 =
 			TailInput<TypeScriptMap, 'expression.binary.comparison.loose_not_equal', 'loose_not_equal'>,
 			expression_binary_comparison_loose_not_equal$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.comparison.loose_not_equal']
+	| NodeInput<TypeScriptMap, 'expression.binary.comparison.loose_not_equal'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.comparison.not_equal'>,
 			expression_binary_comparison_not_equal$Slots
@@ -6869,19 +6883,19 @@ type _I45 =
 			TailInput<TypeScriptMap, 'expression.binary.comparison.not_equal', 'not_equal'>,
 			expression_binary_comparison_not_equal$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.comparison.not_equal']
+	| NodeInput<TypeScriptMap, 'expression.binary.comparison.not_equal'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.logical.and'>, expression_binary_logical_and$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'expression.binary.logical.and', 'logical.and'>,
 			expression_binary_logical_and$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.logical.and']
+	| NodeInput<TypeScriptMap, 'expression.binary.logical.and'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.logical.or'>, expression_binary_logical_or$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.binary.logical.or', 'logical.or'>, expression_binary_logical_or$Slots>
-	| TypeScriptMap['nodes']['expression.binary.logical.or']
+	| NodeInput<TypeScriptMap, 'expression.binary.logical.or'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.membership.in'>, expression_binary_membership_in$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.binary.membership.in', 'in'>, expression_binary_membership_in$Slots>
-	| TypeScriptMap['nodes']['expression.binary.membership.in']
+	| NodeInput<TypeScriptMap, 'expression.binary.membership.in'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.membership.instanceof'>,
 			expression_binary_membership_instanceof$Slots
@@ -6890,13 +6904,13 @@ type _I45 =
 			TailInput<TypeScriptMap, 'expression.binary.membership.instanceof', 'instanceof'>,
 			expression_binary_membership_instanceof$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.membership.instanceof']
+	| NodeInput<TypeScriptMap, 'expression.binary.membership.instanceof'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.shift.left'>, expression_binary_shift_left$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.binary.shift.left', 'left'>, expression_binary_shift_left$Slots>
-	| TypeScriptMap['nodes']['expression.binary.shift.left']
+	| NodeInput<TypeScriptMap, 'expression.binary.shift.left'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.shift.right'>, expression_binary_shift_right$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.binary.shift.right', 'right'>, expression_binary_shift_right$Slots>
-	| TypeScriptMap['nodes']['expression.binary.shift.right']
+	| NodeInput<TypeScriptMap, 'expression.binary.shift.right'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.shift.right_unsigned'>,
 			expression_binary_shift_right_unsigned$Slots
@@ -6905,25 +6919,25 @@ type _I45 =
 			TailInput<TypeScriptMap, 'expression.binary.shift.right_unsigned', 'right_unsigned'>,
 			expression_binary_shift_right_unsigned$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.shift.right_unsigned']
+	| NodeInput<TypeScriptMap, 'expression.binary.shift.right_unsigned'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call'>, expression_call$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call', 'call'>, expression_call$Slots>
-	| TypeScriptMap['nodes']['expression.call']
+	| NodeInput<TypeScriptMap, 'expression.call'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.construct'>, expression_call_construct$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call.construct', 'construct'>, expression_call_construct$Slots>
-	| TypeScriptMap['nodes']['expression.call.construct']
+	| NodeInput<TypeScriptMap, 'expression.call.construct'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.construct.bare'>, expression_call_construct_bare$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call.construct.bare', 'bare'>, expression_call_construct_bare$Slots>
-	| TypeScriptMap['nodes']['expression.call.construct.bare']
+	| NodeInput<TypeScriptMap, 'expression.call.construct.bare'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.member'>, expression_call_member$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call.member', 'call.member'>, expression_call_member$Slots>
-	| TypeScriptMap['nodes']['expression.call.member']
+	| NodeInput<TypeScriptMap, 'expression.call.member'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.template'>, expression_call_template$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call.template', 'template'>, expression_call_template$Slots>
-	| TypeScriptMap['nodes']['expression.call.template']
+	| NodeInput<TypeScriptMap, 'expression.call.template'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.assertion'>, expression_cast_assertion$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.assertion', 'assertion'>, expression_cast_assertion$Slots>
-	| TypeScriptMap['nodes']['expression.cast.assertion']
+	| NodeInput<TypeScriptMap, 'expression.cast.assertion'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.cast.assertion.angle_bracket'>,
 			expression_cast_assertion_angle_bracket$Slots
@@ -6932,28 +6946,28 @@ type _I45 =
 			TailInput<TypeScriptMap, 'expression.cast.assertion.angle_bracket', 'angle_bracket'>,
 			expression_cast_assertion_angle_bracket$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.cast.assertion.angle_bracket']
+	| NodeInput<TypeScriptMap, 'expression.cast.assertion.angle_bracket'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.non_null'>, expression_cast_non_null$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.non_null', 'non_null'>, expression_cast_non_null$Slots>
-	| TypeScriptMap['nodes']['expression.cast.non_null']
+	| NodeInput<TypeScriptMap, 'expression.cast.non_null'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.satisfies'>, expression_cast_satisfies$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.satisfies', 'satisfies'>, expression_cast_satisfies$Slots>
-	| TypeScriptMap['nodes']['expression.cast.satisfies']
+	| NodeInput<TypeScriptMap, 'expression.cast.satisfies'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.class'>, expression_class$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.class', 'class'>, expression_class$Slots>
-	| TypeScriptMap['nodes']['expression.class']
+	| NodeInput<TypeScriptMap, 'expression.class'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.collection.list'>, expression_collection_list$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.collection.list', 'list'>, expression_collection_list$Slots>
-	| TypeScriptMap['nodes']['expression.collection.list']
+	| NodeInput<TypeScriptMap, 'expression.collection.list'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.collection.object'>, expression_collection_object$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.collection.object', 'object'>, expression_collection_object$Slots>
-	| TypeScriptMap['nodes']['expression.collection.object']
+	| NodeInput<TypeScriptMap, 'expression.collection.object'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.conditional'>, expression_conditional$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.conditional', 'conditional'>, expression_conditional$Slots>
-	| TypeScriptMap['nodes']['expression.conditional']
+	| NodeInput<TypeScriptMap, 'expression.conditional'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.function'>, expression_function$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.function', 'function'>, expression_function$Slots>
-	| TypeScriptMap['nodes']['expression.function']
+	| NodeInput<TypeScriptMap, 'expression.function'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>,
 			expression_instantiation$Slots
@@ -6962,111 +6976,111 @@ type _I45 =
 			TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation', 'instantiation_expression'>,
 			expression_instantiation$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.instantiation']
+	| NodeInput<TypeScriptMap, 'expression.instantiation'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
-	| TypeScriptMap['nodes']['expression.lambda']
+	| NodeInput<TypeScriptMap, 'expression.lambda'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
-	| TypeScriptMap['nodes']['expression.member']
+	| NodeInput<TypeScriptMap, 'expression.member'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
-	| TypeScriptMap['nodes']['expression.parenthesized']
+	| NodeInput<TypeScriptMap, 'expression.parenthesized'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.subscript'>, expression_subscript$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
-	| TypeScriptMap['nodes']['expression.subscript']
+	| NodeInput<TypeScriptMap, 'expression.subscript'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.bitwise_not'>, expression_unary_bitwise_not$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'expression.unary.bitwise_not', 'bitwise_not'>,
 			expression_unary_bitwise_not$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.unary.bitwise_not']
+	| NodeInput<TypeScriptMap, 'expression.unary.bitwise_not'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.delete'>, expression_unary_delete$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.unary.delete', 'delete'>, expression_unary_delete$Slots>
-	| TypeScriptMap['nodes']['expression.unary.delete']
+	| NodeInput<TypeScriptMap, 'expression.unary.delete'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.negation'>, expression_unary_negation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.unary.negation', 'negation'>, expression_unary_negation$Slots>
-	| TypeScriptMap['nodes']['expression.unary.negation']
+	| NodeInput<TypeScriptMap, 'expression.unary.negation'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.not'>, expression_unary_not$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.unary.not', 'not'>, expression_unary_not$Slots>
-	| TypeScriptMap['nodes']['expression.unary.not']
+	| NodeInput<TypeScriptMap, 'expression.unary.not'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.plus'>, expression_unary_plus$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.unary.plus', 'plus'>, expression_unary_plus$Slots>
-	| TypeScriptMap['nodes']['expression.unary.plus']
+	| NodeInput<TypeScriptMap, 'expression.unary.plus'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.typeof'>, expression_unary_typeof$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.unary.typeof', 'typeof'>, expression_unary_typeof$Slots>
-	| TypeScriptMap['nodes']['expression.unary.typeof']
+	| NodeInput<TypeScriptMap, 'expression.unary.typeof'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.void'>, expression_unary_void$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.unary.void', 'void'>, expression_unary_void$Slots>
-	| TypeScriptMap['nodes']['expression.unary.void']
+	| NodeInput<TypeScriptMap, 'expression.unary.void'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.update.decrement'>, expression_update_decrement$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.update.decrement', 'decrement'>, expression_update_decrement$Slots>
-	| TypeScriptMap['nodes']['expression.update.decrement']
+	| NodeInput<TypeScriptMap, 'expression.update.decrement'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.update.increment'>, expression_update_increment$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.update.increment', 'increment'>, expression_update_increment$Slots>
-	| TypeScriptMap['nodes']['expression.update.increment']
+	| NodeInput<TypeScriptMap, 'expression.update.increment'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.yield'>, expression_yield$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.yield', 'yield'>, expression_yield$Slots>
-	| TypeScriptMap['nodes']['expression.yield']
+	| NodeInput<TypeScriptMap, 'expression.yield'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.yield.delegate'>, expression_yield_delegate$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.yield.delegate', 'delegate'>, expression_yield_delegate$Slots>
-	| TypeScriptMap['nodes']['expression.yield.delegate']
+	| NodeInput<TypeScriptMap, 'expression.yield.delegate'>
 	| BuildInput<TypeScriptMap, 'identifier.simple'>
 	| TailInput<TypeScriptMap, 'identifier.simple', 'simple' | 'identifier'>
-	| TypeScriptMap['nodes']['identifier.simple']
+	| NodeInput<TypeScriptMap, 'identifier.simple'>
 	| BuildInput<TypeScriptMap, 'literal.boolean.false'>
 	| TailInput<TypeScriptMap, 'literal.boolean.false', 'false'>
-	| TypeScriptMap['nodes']['literal.boolean.false']
+	| NodeInput<TypeScriptMap, 'literal.boolean.false'>
 	| BuildInput<TypeScriptMap, 'literal.boolean.true'>
 	| TailInput<TypeScriptMap, 'literal.boolean.true', 'true'>
-	| TypeScriptMap['nodes']['literal.boolean.true']
+	| NodeInput<TypeScriptMap, 'literal.boolean.true'>
 	| BuildInput<TypeScriptMap, 'literal.null'>
 	| TailInput<TypeScriptMap, 'literal.null', 'null'>
-	| TypeScriptMap['nodes']['literal.null']
+	| NodeInput<TypeScriptMap, 'literal.null'>
 	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
 	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
-	| TypeScriptMap['nodes']['literal.null.undefined']
+	| NodeInput<TypeScriptMap, 'literal.null.undefined'>
 	| BuildInput<TypeScriptMap, 'literal.number.float'>
 	| TailInput<TypeScriptMap, 'literal.number.float', 'float'>
-	| TypeScriptMap['nodes']['literal.number.float']
+	| NodeInput<TypeScriptMap, 'literal.number.float'>
 	| BuildInput<TypeScriptMap, 'literal.number.float.leading_point'>
 	| TailInput<TypeScriptMap, 'literal.number.float.leading_point', 'leading_point'>
-	| TypeScriptMap['nodes']['literal.number.float.leading_point']
+	| NodeInput<TypeScriptMap, 'literal.number.float.leading_point'>
 	| BuildInput<TypeScriptMap, 'literal.number.float.scientific'>
 	| TailInput<TypeScriptMap, 'literal.number.float.scientific', 'scientific'>
-	| TypeScriptMap['nodes']['literal.number.float.scientific']
+	| NodeInput<TypeScriptMap, 'literal.number.float.scientific'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer'>
 	| TailInput<TypeScriptMap, 'literal.number.integer', 'integer'>
-	| TypeScriptMap['nodes']['literal.number.integer']
+	| NodeInput<TypeScriptMap, 'literal.number.integer'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.big'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.big', 'big'>
-	| TypeScriptMap['nodes']['literal.number.integer.big']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.big'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.big.binary'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.big.binary', 'big.binary'>
-	| TypeScriptMap['nodes']['literal.number.integer.big.binary']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.big.binary'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.big.hex'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.big.hex', 'big.hex'>
-	| TypeScriptMap['nodes']['literal.number.integer.big.hex']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.big.hex'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.big.octal'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.big.octal', 'big.octal'>
-	| TypeScriptMap['nodes']['literal.number.integer.big.octal']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.big.octal'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.binary'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.binary', 'integer.binary'>
-	| TypeScriptMap['nodes']['literal.number.integer.binary']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.binary'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.hex'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.hex', 'integer.hex'>
-	| TypeScriptMap['nodes']['literal.number.integer.hex']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.hex'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.octal'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.octal', 'integer.octal'>
-	| TypeScriptMap['nodes']['literal.number.integer.octal']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.octal'>
 	| BuildInput<TypeScriptMap, 'literal.regex'>
 	| TailInput<TypeScriptMap, 'literal.regex', 'regex'>
-	| TypeScriptMap['nodes']['literal.regex']
+	| NodeInput<TypeScriptMap, 'literal.regex'>
 	| BuildInput<TypeScriptMap, 'literal.string'>
 	| TailInput<TypeScriptMap, 'literal.string', 'string'>
-	| TypeScriptMap['nodes']['literal.string']
+	| NodeInput<TypeScriptMap, 'literal.string'>
 	| ArmInput<BuildInput<TypeScriptMap, 'literal.string.interpolated'>, literal_string_interpolated$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'literal.string.interpolated', 'interpolated'>, literal_string_interpolated$Slots>
-	| TypeScriptMap['nodes']['literal.string.interpolated']
+	| NodeInput<TypeScriptMap, 'literal.string.interpolated'>
 	| {
 			readonly $path: 'literal.number';
 			readonly $value: number | bigint;
@@ -7078,7 +7092,7 @@ type _I46 =
 			TailInput<TypeScriptMap, 'declaration.member.accessor.getter', 'getter'>,
 			declaration_member_accessor_getter$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.accessor.getter']
+	| NodeInput<TypeScriptMap, 'declaration.member.accessor.getter'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.member.accessor.getter.private'>,
 			declaration_member_accessor_getter_private$Slots
@@ -7087,7 +7101,7 @@ type _I46 =
 			TailInput<TypeScriptMap, 'declaration.member.accessor.getter.private', 'getter.private'>,
 			declaration_member_accessor_getter_private$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.accessor.getter.private']
+	| NodeInput<TypeScriptMap, 'declaration.member.accessor.getter.private'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.member.accessor.getter.private_name'>,
 			declaration_member_accessor_getter_private_name$Slots
@@ -7096,7 +7110,7 @@ type _I46 =
 			TailInput<TypeScriptMap, 'declaration.member.accessor.getter.private_name', 'getter.private_name'>,
 			declaration_member_accessor_getter_private_name$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.accessor.getter.private_name']
+	| NodeInput<TypeScriptMap, 'declaration.member.accessor.getter.private_name'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.member.accessor.getter.protected'>,
 			declaration_member_accessor_getter_protected$Slots
@@ -7105,7 +7119,7 @@ type _I46 =
 			TailInput<TypeScriptMap, 'declaration.member.accessor.getter.protected', 'getter.protected'>,
 			declaration_member_accessor_getter_protected$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.accessor.getter.protected']
+	| NodeInput<TypeScriptMap, 'declaration.member.accessor.getter.protected'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.member.accessor.getter.public'>,
 			declaration_member_accessor_getter_public$Slots
@@ -7114,13 +7128,13 @@ type _I46 =
 			TailInput<TypeScriptMap, 'declaration.member.accessor.getter.public', 'getter.public'>,
 			declaration_member_accessor_getter_public$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.accessor.getter.public']
+	| NodeInput<TypeScriptMap, 'declaration.member.accessor.getter.public'>
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.member.accessor.setter'>, declaration_member_accessor_setter$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'declaration.member.accessor.setter', 'setter'>,
 			declaration_member_accessor_setter$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.accessor.setter']
+	| NodeInput<TypeScriptMap, 'declaration.member.accessor.setter'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.member.accessor.setter.private'>,
 			declaration_member_accessor_setter_private$Slots
@@ -7129,7 +7143,7 @@ type _I46 =
 			TailInput<TypeScriptMap, 'declaration.member.accessor.setter.private', 'setter.private'>,
 			declaration_member_accessor_setter_private$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.accessor.setter.private']
+	| NodeInput<TypeScriptMap, 'declaration.member.accessor.setter.private'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.member.accessor.setter.private_name'>,
 			declaration_member_accessor_setter_private_name$Slots
@@ -7138,7 +7152,7 @@ type _I46 =
 			TailInput<TypeScriptMap, 'declaration.member.accessor.setter.private_name', 'setter.private_name'>,
 			declaration_member_accessor_setter_private_name$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.accessor.setter.private_name']
+	| NodeInput<TypeScriptMap, 'declaration.member.accessor.setter.private_name'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.member.accessor.setter.protected'>,
 			declaration_member_accessor_setter_protected$Slots
@@ -7147,7 +7161,7 @@ type _I46 =
 			TailInput<TypeScriptMap, 'declaration.member.accessor.setter.protected', 'setter.protected'>,
 			declaration_member_accessor_setter_protected$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.accessor.setter.protected']
+	| NodeInput<TypeScriptMap, 'declaration.member.accessor.setter.protected'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.member.accessor.setter.public'>,
 			declaration_member_accessor_setter_public$Slots
@@ -7156,16 +7170,16 @@ type _I46 =
 			TailInput<TypeScriptMap, 'declaration.member.accessor.setter.public', 'setter.public'>,
 			declaration_member_accessor_setter_public$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.accessor.setter.public']
+	| NodeInput<TypeScriptMap, 'declaration.member.accessor.setter.public'>
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.member.method'>, declaration_member_method$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.member.method', 'method'>, declaration_member_method$Slots>
-	| TypeScriptMap['nodes']['declaration.member.method']
+	| NodeInput<TypeScriptMap, 'declaration.member.method'>
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.member.method.private'>, declaration_member_method_private$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'declaration.member.method.private', 'method.private'>,
 			declaration_member_method_private$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.method.private']
+	| NodeInput<TypeScriptMap, 'declaration.member.method.private'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.member.method.private_name'>,
 			declaration_member_method_private_name$Slots
@@ -7174,7 +7188,7 @@ type _I46 =
 			TailInput<TypeScriptMap, 'declaration.member.method.private_name', 'method.private_name'>,
 			declaration_member_method_private_name$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.method.private_name']
+	| NodeInput<TypeScriptMap, 'declaration.member.method.private_name'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.member.method.protected'>,
 			declaration_member_method_protected$Slots
@@ -7183,19 +7197,19 @@ type _I46 =
 			TailInput<TypeScriptMap, 'declaration.member.method.protected', 'method.protected'>,
 			declaration_member_method_protected$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.method.protected']
+	| NodeInput<TypeScriptMap, 'declaration.member.method.protected'>
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.member.method.public'>, declaration_member_method_public$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'declaration.member.method.public', 'method.public'>,
 			declaration_member_method_public$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.method.public']
+	| NodeInput<TypeScriptMap, 'declaration.member.method.public'>
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.member.method.static'>, declaration_member_method_static$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'declaration.member.method.static', 'static'>,
 			declaration_member_method_static$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.method.static']
+	| NodeInput<TypeScriptMap, 'declaration.member.method.static'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.member.method.static.private'>,
 			declaration_member_method_static_private$Slots
@@ -7204,7 +7218,7 @@ type _I46 =
 			TailInput<TypeScriptMap, 'declaration.member.method.static.private', 'static.private'>,
 			declaration_member_method_static_private$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.method.static.private']
+	| NodeInput<TypeScriptMap, 'declaration.member.method.static.private'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.member.method.static.private_name'>,
 			declaration_member_method_static_private_name$Slots
@@ -7213,7 +7227,7 @@ type _I46 =
 			TailInput<TypeScriptMap, 'declaration.member.method.static.private_name', 'static.private_name'>,
 			declaration_member_method_static_private_name$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.method.static.private_name']
+	| NodeInput<TypeScriptMap, 'declaration.member.method.static.private_name'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.member.method.static.protected'>,
 			declaration_member_method_static_protected$Slots
@@ -7222,7 +7236,7 @@ type _I46 =
 			TailInput<TypeScriptMap, 'declaration.member.method.static.protected', 'static.protected'>,
 			declaration_member_method_static_protected$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.method.static.protected']
+	| NodeInput<TypeScriptMap, 'declaration.member.method.static.protected'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.member.method.static.public'>,
 			declaration_member_method_static_public$Slots
@@ -7231,16 +7245,16 @@ type _I46 =
 			TailInput<TypeScriptMap, 'declaration.member.method.static.public', 'static.public'>,
 			declaration_member_method_static_public$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.member.method.static.public']
+	| NodeInput<TypeScriptMap, 'declaration.member.method.static.public'>
 	| ArmInput<BuildInput<TypeScriptMap, 'element.pair', 'pair'>, element_pair$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'element.pair', 'pair', 'pair'>, element_pair$Slots>
-	| TypeScriptMap['nodes']['element.pair']
+	| NodeInput<TypeScriptMap, 'element.pair'>
 	| ArmInput<BuildInput<TypeScriptMap, 'element.spread'>, element_spread$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'element.spread', 'spread'>, element_spread$Slots>
-	| TypeScriptMap['nodes']['element.spread']
+	| NodeInput<TypeScriptMap, 'element.spread'>
 	| BuildInput<TypeScriptMap, 'identifier.simple'>
 	| TailInput<TypeScriptMap, 'identifier.simple', 'simple' | 'identifier'>
-	| TypeScriptMap['nodes']['identifier.simple'];
+	| NodeInput<TypeScriptMap, 'identifier.simple'>;
 type _I47 =
 	| 'import.meta'
 	| 'new.target'
@@ -7257,99 +7271,99 @@ type _I47 =
 	| true
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call'>, expression_call$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call', 'call'>, expression_call$Slots>
-	| TypeScriptMap['nodes']['expression.call']
+	| NodeInput<TypeScriptMap, 'expression.call'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.construct'>, expression_call_construct$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call.construct', 'construct'>, expression_call_construct$Slots>
-	| TypeScriptMap['nodes']['expression.call.construct']
+	| NodeInput<TypeScriptMap, 'expression.call.construct'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.construct.bare'>, expression_call_construct_bare$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call.construct.bare', 'bare'>, expression_call_construct_bare$Slots>
-	| TypeScriptMap['nodes']['expression.call.construct.bare']
+	| NodeInput<TypeScriptMap, 'expression.call.construct.bare'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.member'>, expression_call_member$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call.member', 'call.member'>, expression_call_member$Slots>
-	| TypeScriptMap['nodes']['expression.call.member']
+	| NodeInput<TypeScriptMap, 'expression.call.member'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.template'>, expression_call_template$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call.template', 'template'>, expression_call_template$Slots>
-	| TypeScriptMap['nodes']['expression.call.template']
+	| NodeInput<TypeScriptMap, 'expression.call.template'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.non_null'>, expression_cast_non_null$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.non_null', 'non_null'>, expression_cast_non_null$Slots>
-	| TypeScriptMap['nodes']['expression.cast.non_null']
+	| NodeInput<TypeScriptMap, 'expression.cast.non_null'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.class'>, expression_class$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.class', 'class'>, expression_class$Slots>
-	| TypeScriptMap['nodes']['expression.class']
+	| NodeInput<TypeScriptMap, 'expression.class'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.collection.list'>, expression_collection_list$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.collection.list', 'list'>, expression_collection_list$Slots>
-	| TypeScriptMap['nodes']['expression.collection.list']
+	| NodeInput<TypeScriptMap, 'expression.collection.list'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.collection.object'>, expression_collection_object$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.collection.object', 'object'>, expression_collection_object$Slots>
-	| TypeScriptMap['nodes']['expression.collection.object']
+	| NodeInput<TypeScriptMap, 'expression.collection.object'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.function'>, expression_function$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.function', 'function'>, expression_function$Slots>
-	| TypeScriptMap['nodes']['expression.function']
+	| NodeInput<TypeScriptMap, 'expression.function'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
-	| TypeScriptMap['nodes']['expression.member']
+	| NodeInput<TypeScriptMap, 'expression.member'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
-	| TypeScriptMap['nodes']['expression.parenthesized']
+	| NodeInput<TypeScriptMap, 'expression.parenthesized'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.subscript'>, expression_subscript$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
-	| TypeScriptMap['nodes']['expression.subscript']
+	| NodeInput<TypeScriptMap, 'expression.subscript'>
 	| BuildInput<TypeScriptMap, 'identifier.simple'>
 	| TailInput<TypeScriptMap, 'identifier.simple', 'simple' | 'identifier'>
-	| TypeScriptMap['nodes']['identifier.simple']
+	| NodeInput<TypeScriptMap, 'identifier.simple'>
 	| BuildInput<TypeScriptMap, 'literal.boolean.false'>
 	| TailInput<TypeScriptMap, 'literal.boolean.false', 'false'>
-	| TypeScriptMap['nodes']['literal.boolean.false']
+	| NodeInput<TypeScriptMap, 'literal.boolean.false'>
 	| BuildInput<TypeScriptMap, 'literal.boolean.true'>
 	| TailInput<TypeScriptMap, 'literal.boolean.true', 'true'>
-	| TypeScriptMap['nodes']['literal.boolean.true']
+	| NodeInput<TypeScriptMap, 'literal.boolean.true'>
 	| BuildInput<TypeScriptMap, 'literal.null'>
 	| TailInput<TypeScriptMap, 'literal.null', 'null'>
-	| TypeScriptMap['nodes']['literal.null']
+	| NodeInput<TypeScriptMap, 'literal.null'>
 	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
 	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
-	| TypeScriptMap['nodes']['literal.null.undefined']
+	| NodeInput<TypeScriptMap, 'literal.null.undefined'>
 	| BuildInput<TypeScriptMap, 'literal.number.float'>
 	| TailInput<TypeScriptMap, 'literal.number.float', 'float'>
-	| TypeScriptMap['nodes']['literal.number.float']
+	| NodeInput<TypeScriptMap, 'literal.number.float'>
 	| BuildInput<TypeScriptMap, 'literal.number.float.leading_point'>
 	| TailInput<TypeScriptMap, 'literal.number.float.leading_point', 'leading_point'>
-	| TypeScriptMap['nodes']['literal.number.float.leading_point']
+	| NodeInput<TypeScriptMap, 'literal.number.float.leading_point'>
 	| BuildInput<TypeScriptMap, 'literal.number.float.scientific'>
 	| TailInput<TypeScriptMap, 'literal.number.float.scientific', 'scientific'>
-	| TypeScriptMap['nodes']['literal.number.float.scientific']
+	| NodeInput<TypeScriptMap, 'literal.number.float.scientific'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer'>
 	| TailInput<TypeScriptMap, 'literal.number.integer', 'integer'>
-	| TypeScriptMap['nodes']['literal.number.integer']
+	| NodeInput<TypeScriptMap, 'literal.number.integer'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.big'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.big', 'big'>
-	| TypeScriptMap['nodes']['literal.number.integer.big']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.big'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.big.binary'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.big.binary', 'big.binary'>
-	| TypeScriptMap['nodes']['literal.number.integer.big.binary']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.big.binary'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.big.hex'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.big.hex', 'big.hex'>
-	| TypeScriptMap['nodes']['literal.number.integer.big.hex']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.big.hex'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.big.octal'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.big.octal', 'big.octal'>
-	| TypeScriptMap['nodes']['literal.number.integer.big.octal']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.big.octal'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.binary'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.binary', 'integer.binary'>
-	| TypeScriptMap['nodes']['literal.number.integer.binary']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.binary'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.hex'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.hex', 'integer.hex'>
-	| TypeScriptMap['nodes']['literal.number.integer.hex']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.hex'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.octal'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.octal', 'integer.octal'>
-	| TypeScriptMap['nodes']['literal.number.integer.octal']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.octal'>
 	| BuildInput<TypeScriptMap, 'literal.regex'>
 	| TailInput<TypeScriptMap, 'literal.regex', 'regex'>
-	| TypeScriptMap['nodes']['literal.regex']
+	| NodeInput<TypeScriptMap, 'literal.regex'>
 	| BuildInput<TypeScriptMap, 'literal.string'>
 	| TailInput<TypeScriptMap, 'literal.string', 'string'>
-	| TypeScriptMap['nodes']['literal.string']
+	| NodeInput<TypeScriptMap, 'literal.string'>
 	| ArmInput<BuildInput<TypeScriptMap, 'literal.string.interpolated'>, literal_string_interpolated$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'literal.string.interpolated', 'interpolated'>, literal_string_interpolated$Slots>
-	| TypeScriptMap['nodes']['literal.string.interpolated']
+	| NodeInput<TypeScriptMap, 'literal.string.interpolated'>
 	| {
 			readonly $path: 'literal.number';
 			readonly $value: number | bigint;
@@ -7371,10 +7385,10 @@ type _I48 =
 	| true
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
-	| TypeScriptMap['nodes']['identifier.qualified']
+	| NodeInput<TypeScriptMap, 'identifier.qualified'>
 	| BuildInput<TypeScriptMap, 'identifier.simple'>
 	| TailInput<TypeScriptMap, 'identifier.simple', 'simple' | 'identifier'>
-	| TypeScriptMap['nodes']['identifier.simple']
+	| NodeInput<TypeScriptMap, 'identifier.simple'>
 	| {
 			readonly $path: 'literal.boolean.false';
 			readonly $value: false;
@@ -7414,7 +7428,7 @@ type _I49 =
 			TailInput<TypeScriptMap, 'declaration.parameter', 'parameter', 'required_parameter$481' | 'optional_parameter'>,
 			declaration_parameter$481$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.parameter']
+	| NodeInput<TypeScriptMap, 'declaration.parameter'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.parameter.private', 'required_parameter$481' | 'optional_parameter'>,
 			declaration_parameter_private$331$Slots
@@ -7441,7 +7455,7 @@ type _I49 =
 			>,
 			declaration_parameter_private$481$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.parameter.private']
+	| NodeInput<TypeScriptMap, 'declaration.parameter.private'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.parameter.protected', 'required_parameter$481' | 'optional_parameter'>,
 			declaration_parameter_protected$331$Slots
@@ -7468,7 +7482,7 @@ type _I49 =
 			>,
 			declaration_parameter_protected$481$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.parameter.protected']
+	| NodeInput<TypeScriptMap, 'declaration.parameter.protected'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.parameter.public', 'required_parameter$481' | 'optional_parameter'>,
 			declaration_parameter_public$331$Slots
@@ -7495,10 +7509,10 @@ type _I49 =
 			>,
 			declaration_parameter_public$481$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.parameter.public']
+	| NodeInput<TypeScriptMap, 'declaration.parameter.public'>
 	| BuildInput<TypeScriptMap, 'identifier.simple'>
 	| TailInput<TypeScriptMap, 'identifier.simple', 'simple' | 'identifier'>
-	| TypeScriptMap['nodes']['identifier.simple'];
+	| NodeInput<TypeScriptMap, 'identifier.simple'>;
 type _I50 =
 	| 'import'
 	| 'import.meta'
@@ -7517,99 +7531,99 @@ type _I50 =
 	| true
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call'>, expression_call$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call', 'call'>, expression_call$Slots>
-	| TypeScriptMap['nodes']['expression.call']
+	| NodeInput<TypeScriptMap, 'expression.call'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.construct'>, expression_call_construct$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call.construct', 'construct'>, expression_call_construct$Slots>
-	| TypeScriptMap['nodes']['expression.call.construct']
+	| NodeInput<TypeScriptMap, 'expression.call.construct'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.construct.bare'>, expression_call_construct_bare$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call.construct.bare', 'bare'>, expression_call_construct_bare$Slots>
-	| TypeScriptMap['nodes']['expression.call.construct.bare']
+	| NodeInput<TypeScriptMap, 'expression.call.construct.bare'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.member'>, expression_call_member$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call.member', 'call.member'>, expression_call_member$Slots>
-	| TypeScriptMap['nodes']['expression.call.member']
+	| NodeInput<TypeScriptMap, 'expression.call.member'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.template'>, expression_call_template$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call.template', 'template'>, expression_call_template$Slots>
-	| TypeScriptMap['nodes']['expression.call.template']
+	| NodeInput<TypeScriptMap, 'expression.call.template'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.non_null'>, expression_cast_non_null$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.non_null', 'non_null'>, expression_cast_non_null$Slots>
-	| TypeScriptMap['nodes']['expression.cast.non_null']
+	| NodeInput<TypeScriptMap, 'expression.cast.non_null'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.class'>, expression_class$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.class', 'class'>, expression_class$Slots>
-	| TypeScriptMap['nodes']['expression.class']
+	| NodeInput<TypeScriptMap, 'expression.class'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.collection.list'>, expression_collection_list$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.collection.list', 'list'>, expression_collection_list$Slots>
-	| TypeScriptMap['nodes']['expression.collection.list']
+	| NodeInput<TypeScriptMap, 'expression.collection.list'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.collection.object'>, expression_collection_object$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.collection.object', 'object'>, expression_collection_object$Slots>
-	| TypeScriptMap['nodes']['expression.collection.object']
+	| NodeInput<TypeScriptMap, 'expression.collection.object'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.function'>, expression_function$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.function', 'function'>, expression_function$Slots>
-	| TypeScriptMap['nodes']['expression.function']
+	| NodeInput<TypeScriptMap, 'expression.function'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
-	| TypeScriptMap['nodes']['expression.member']
+	| NodeInput<TypeScriptMap, 'expression.member'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
-	| TypeScriptMap['nodes']['expression.parenthesized']
+	| NodeInput<TypeScriptMap, 'expression.parenthesized'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.subscript'>, expression_subscript$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
-	| TypeScriptMap['nodes']['expression.subscript']
+	| NodeInput<TypeScriptMap, 'expression.subscript'>
 	| BuildInput<TypeScriptMap, 'identifier.simple'>
 	| TailInput<TypeScriptMap, 'identifier.simple', 'simple' | 'identifier'>
-	| TypeScriptMap['nodes']['identifier.simple']
+	| NodeInput<TypeScriptMap, 'identifier.simple'>
 	| BuildInput<TypeScriptMap, 'literal.boolean.false'>
 	| TailInput<TypeScriptMap, 'literal.boolean.false', 'false'>
-	| TypeScriptMap['nodes']['literal.boolean.false']
+	| NodeInput<TypeScriptMap, 'literal.boolean.false'>
 	| BuildInput<TypeScriptMap, 'literal.boolean.true'>
 	| TailInput<TypeScriptMap, 'literal.boolean.true', 'true'>
-	| TypeScriptMap['nodes']['literal.boolean.true']
+	| NodeInput<TypeScriptMap, 'literal.boolean.true'>
 	| BuildInput<TypeScriptMap, 'literal.null'>
 	| TailInput<TypeScriptMap, 'literal.null', 'null'>
-	| TypeScriptMap['nodes']['literal.null']
+	| NodeInput<TypeScriptMap, 'literal.null'>
 	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
 	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
-	| TypeScriptMap['nodes']['literal.null.undefined']
+	| NodeInput<TypeScriptMap, 'literal.null.undefined'>
 	| BuildInput<TypeScriptMap, 'literal.number.float'>
 	| TailInput<TypeScriptMap, 'literal.number.float', 'float'>
-	| TypeScriptMap['nodes']['literal.number.float']
+	| NodeInput<TypeScriptMap, 'literal.number.float'>
 	| BuildInput<TypeScriptMap, 'literal.number.float.leading_point'>
 	| TailInput<TypeScriptMap, 'literal.number.float.leading_point', 'leading_point'>
-	| TypeScriptMap['nodes']['literal.number.float.leading_point']
+	| NodeInput<TypeScriptMap, 'literal.number.float.leading_point'>
 	| BuildInput<TypeScriptMap, 'literal.number.float.scientific'>
 	| TailInput<TypeScriptMap, 'literal.number.float.scientific', 'scientific'>
-	| TypeScriptMap['nodes']['literal.number.float.scientific']
+	| NodeInput<TypeScriptMap, 'literal.number.float.scientific'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer'>
 	| TailInput<TypeScriptMap, 'literal.number.integer', 'integer'>
-	| TypeScriptMap['nodes']['literal.number.integer']
+	| NodeInput<TypeScriptMap, 'literal.number.integer'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.big'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.big', 'big'>
-	| TypeScriptMap['nodes']['literal.number.integer.big']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.big'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.big.binary'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.big.binary', 'big.binary'>
-	| TypeScriptMap['nodes']['literal.number.integer.big.binary']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.big.binary'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.big.hex'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.big.hex', 'big.hex'>
-	| TypeScriptMap['nodes']['literal.number.integer.big.hex']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.big.hex'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.big.octal'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.big.octal', 'big.octal'>
-	| TypeScriptMap['nodes']['literal.number.integer.big.octal']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.big.octal'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.binary'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.binary', 'integer.binary'>
-	| TypeScriptMap['nodes']['literal.number.integer.binary']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.binary'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.hex'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.hex', 'integer.hex'>
-	| TypeScriptMap['nodes']['literal.number.integer.hex']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.hex'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.octal'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.octal', 'integer.octal'>
-	| TypeScriptMap['nodes']['literal.number.integer.octal']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.octal'>
 	| BuildInput<TypeScriptMap, 'literal.regex'>
 	| TailInput<TypeScriptMap, 'literal.regex', 'regex'>
-	| TypeScriptMap['nodes']['literal.regex']
+	| NodeInput<TypeScriptMap, 'literal.regex'>
 	| BuildInput<TypeScriptMap, 'literal.string'>
 	| TailInput<TypeScriptMap, 'literal.string', 'string'>
-	| TypeScriptMap['nodes']['literal.string']
+	| NodeInput<TypeScriptMap, 'literal.string'>
 	| ArmInput<BuildInput<TypeScriptMap, 'literal.string.interpolated'>, literal_string_interpolated$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'literal.string.interpolated', 'interpolated'>, literal_string_interpolated$Slots>
-	| TypeScriptMap['nodes']['literal.string.interpolated']
+	| NodeInput<TypeScriptMap, 'literal.string.interpolated'>
 	| {
 			readonly $path: 'literal.number';
 			readonly $value: number | bigint;
@@ -7618,7 +7632,7 @@ type _I51 =
 	| Text<TypeScriptMap, 'identifier.simple'>
 	| BuildInput<TypeScriptMap, 'identifier.simple'>
 	| TailInput<TypeScriptMap, 'identifier.simple', 'identifier'>
-	| TypeScriptMap['nodes']['identifier.simple']
+	| NodeInput<TypeScriptMap, 'identifier.simple'>
 	| Unmapped<'typescript:private_property_identifier'>;
 type _I52 =
 	| 'this'
@@ -7626,47 +7640,47 @@ type _I52 =
 	| Text<TypeScriptMap, 'identifier.simple'>
 	| PathInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
-	| TypeScriptMap['nodes']['identifier.qualified']
+	| NodeInput<TypeScriptMap, 'identifier.qualified'>
 	| BuildInput<TypeScriptMap, 'identifier.simple'>
 	| TailInput<TypeScriptMap, 'identifier.simple', 'simple' | 'identifier'>
-	| TypeScriptMap['nodes']['identifier.simple']
+	| NodeInput<TypeScriptMap, 'identifier.simple'>
 	| Unmapped<'typescript:type_query_subscript_expression'>;
 type _I53 =
 	| bigint
 	| number
 	| BuildInput<TypeScriptMap, 'literal.number.float'>
 	| TailInput<TypeScriptMap, 'literal.number.float', 'float'>
-	| TypeScriptMap['nodes']['literal.number.float']
+	| NodeInput<TypeScriptMap, 'literal.number.float'>
 	| BuildInput<TypeScriptMap, 'literal.number.float.leading_point'>
 	| TailInput<TypeScriptMap, 'literal.number.float.leading_point', 'leading_point'>
-	| TypeScriptMap['nodes']['literal.number.float.leading_point']
+	| NodeInput<TypeScriptMap, 'literal.number.float.leading_point'>
 	| BuildInput<TypeScriptMap, 'literal.number.float.scientific'>
 	| TailInput<TypeScriptMap, 'literal.number.float.scientific', 'scientific'>
-	| TypeScriptMap['nodes']['literal.number.float.scientific']
+	| NodeInput<TypeScriptMap, 'literal.number.float.scientific'>
 	| StructureInput<TypeScriptMap, 'literal.number.integer'>
 	| TailInput<TypeScriptMap, 'literal.number.integer', 'integer'>
-	| TypeScriptMap['nodes']['literal.number.integer']
+	| NodeInput<TypeScriptMap, 'literal.number.integer'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.big'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.big', 'big'>
-	| TypeScriptMap['nodes']['literal.number.integer.big']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.big'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.big.binary'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.big.binary', 'big.binary'>
-	| TypeScriptMap['nodes']['literal.number.integer.big.binary']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.big.binary'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.big.hex'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.big.hex', 'big.hex'>
-	| TypeScriptMap['nodes']['literal.number.integer.big.hex']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.big.hex'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.big.octal'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.big.octal', 'big.octal'>
-	| TypeScriptMap['nodes']['literal.number.integer.big.octal']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.big.octal'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.binary'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.binary', 'integer.binary'>
-	| TypeScriptMap['nodes']['literal.number.integer.binary']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.binary'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.hex'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.hex', 'integer.hex'>
-	| TypeScriptMap['nodes']['literal.number.integer.hex']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.hex'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.octal'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.octal', 'integer.octal'>
-	| TypeScriptMap['nodes']['literal.number.integer.octal']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.octal'>
 	| {
 			readonly $path: 'literal.number';
 			readonly $value: number | bigint;
@@ -7674,16 +7688,16 @@ type _I53 =
 type _I54 =
 	| Text<TypeScriptMap, 'literal.regex.flags'>
 	| BuildInput<TypeScriptMap, 'literal.regex.flags'>
-	| TypeScriptMap['nodes']['literal.regex.flags'];
+	| NodeInput<TypeScriptMap, 'literal.regex.flags'>;
 type _I55 =
 	| Text<TypeScriptMap, 'literal.regex.pattern'>
 	| BuildInput<TypeScriptMap, 'literal.regex.pattern'>
-	| TypeScriptMap['nodes']['literal.regex.pattern'];
+	| NodeInput<TypeScriptMap, 'literal.regex.pattern'>;
 type _I56 =
 	| Text<TypeScriptMap, 'literal.string.text'>
 	| BuildInput<TypeScriptMap, 'literal.string.escape'>
 	| TailInput<TypeScriptMap, 'literal.string.escape', 'escape'>
-	| TypeScriptMap['nodes']['literal.string.escape']
+	| NodeInput<TypeScriptMap, 'literal.string.escape'>
 	| BuildInput<
 			TypeScriptMap,
 			'literal.string.text',
@@ -7695,38 +7709,38 @@ type _I56 =
 			'text',
 			'unescaped_double_string_fragment' | 'unescaped_single_string_fragment'
 	  >
-	| TypeScriptMap['nodes']['literal.string.text'];
+	| NodeInput<TypeScriptMap, 'literal.string.text'>;
 type _I57 =
 	| Text<TypeScriptMap, 'literal.string.text'>
 	| ArmInput<PathInput<TypeScriptMap, 'expression.interpolation'>, expression_interpolation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.interpolation', 'interpolation'>, expression_interpolation$Slots>
-	| TypeScriptMap['nodes']['expression.interpolation']
+	| NodeInput<TypeScriptMap, 'expression.interpolation'>
 	| BuildInput<TypeScriptMap, 'literal.string.escape'>
 	| TailInput<TypeScriptMap, 'literal.string.escape', 'escape'>
-	| TypeScriptMap['nodes']['literal.string.escape']
+	| NodeInput<TypeScriptMap, 'literal.string.escape'>
 	| BuildInput<TypeScriptMap, 'literal.string.text', '_template_chars'>
 	| TailInput<TypeScriptMap, 'literal.string.text', 'text', '_template_chars'>
-	| TypeScriptMap['nodes']['literal.string.text'];
+	| NodeInput<TypeScriptMap, 'literal.string.text'>;
 type _I58 =
 	| Text<TypeScriptMap, 'identifier.simple'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.non_null'>, expression_cast_non_null$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.non_null', 'non_null'>, expression_cast_non_null$Slots>
-	| TypeScriptMap['nodes']['expression.cast.non_null']
+	| NodeInput<TypeScriptMap, 'expression.cast.non_null'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.member', 'member'>, expression_member$Slots>
-	| TypeScriptMap['nodes']['expression.member']
+	| NodeInput<TypeScriptMap, 'expression.member'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.subscript'>, expression_subscript$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
-	| TypeScriptMap['nodes']['expression.subscript']
+	| NodeInput<TypeScriptMap, 'expression.subscript'>
 	| BuildInput<TypeScriptMap, 'identifier.simple'>
 	| TailInput<TypeScriptMap, 'identifier.simple', 'simple' | 'identifier'>
-	| TypeScriptMap['nodes']['identifier.simple']
+	| NodeInput<TypeScriptMap, 'identifier.simple'>
 	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
 	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
-	| TypeScriptMap['nodes']['literal.null.undefined']
+	| NodeInput<TypeScriptMap, 'literal.null.undefined'>
 	| ArmInput<BuildInput<TypeScriptMap, 'pattern.element.spread'>, pattern_element_spread$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'pattern.element.spread', 'spread'>, pattern_element_spread$Slots>
-	| TypeScriptMap['nodes']['pattern.element.spread']
+	| NodeInput<TypeScriptMap, 'pattern.element.spread'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'pattern.expression.assignment', 'assignment_pattern'>,
 			pattern_expression_assignment$245$Slots
@@ -7735,13 +7749,13 @@ type _I58 =
 			TailInput<TypeScriptMap, 'pattern.expression.assignment', 'assignment', 'assignment_pattern'>,
 			pattern_expression_assignment$245$Slots
 	  >
-	| TypeScriptMap['nodes']['pattern.expression.assignment']
+	| NodeInput<TypeScriptMap, 'pattern.expression.assignment'>
 	| ArmInput<BuildInput<TypeScriptMap, 'pattern.expression.collection.list'>, pattern_expression_collection_list$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'pattern.expression.collection.list', 'list'>,
 			pattern_expression_collection_list$Slots
 	  >
-	| TypeScriptMap['nodes']['pattern.expression.collection.list']
+	| NodeInput<TypeScriptMap, 'pattern.expression.collection.list'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'pattern.expression.collection.object'>,
 			pattern_expression_collection_object$Slots
@@ -7750,30 +7764,30 @@ type _I58 =
 			TailInput<TypeScriptMap, 'pattern.expression.collection.object', 'object'>,
 			pattern_expression_collection_object$Slots
 	  >
-	| TypeScriptMap['nodes']['pattern.expression.collection.object'];
+	| NodeInput<TypeScriptMap, 'pattern.expression.collection.object'>;
 type _I59 =
 	| Text<TypeScriptMap, 'identifier.simple'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.non_null'>, expression_cast_non_null$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.non_null', 'non_null'>, expression_cast_non_null$Slots>
-	| TypeScriptMap['nodes']['expression.cast.non_null']
+	| NodeInput<TypeScriptMap, 'expression.cast.non_null'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.member', 'member'>, expression_member$Slots>
-	| TypeScriptMap['nodes']['expression.member']
+	| NodeInput<TypeScriptMap, 'expression.member'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.subscript'>, expression_subscript$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
-	| TypeScriptMap['nodes']['expression.subscript']
+	| NodeInput<TypeScriptMap, 'expression.subscript'>
 	| BuildInput<TypeScriptMap, 'identifier.simple'>
 	| TailInput<TypeScriptMap, 'identifier.simple', 'simple' | 'identifier'>
-	| TypeScriptMap['nodes']['identifier.simple']
+	| NodeInput<TypeScriptMap, 'identifier.simple'>
 	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
 	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
-	| TypeScriptMap['nodes']['literal.null.undefined']
+	| NodeInput<TypeScriptMap, 'literal.null.undefined'>
 	| ArmInput<BuildInput<TypeScriptMap, 'pattern.expression.collection.list'>, pattern_expression_collection_list$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'pattern.expression.collection.list', 'list'>,
 			pattern_expression_collection_list$Slots
 	  >
-	| TypeScriptMap['nodes']['pattern.expression.collection.list']
+	| NodeInput<TypeScriptMap, 'pattern.expression.collection.list'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'pattern.expression.collection.object'>,
 			pattern_expression_collection_object$Slots
@@ -7782,33 +7796,33 @@ type _I59 =
 			TailInput<TypeScriptMap, 'pattern.expression.collection.object', 'object'>,
 			pattern_expression_collection_object$Slots
 	  >
-	| TypeScriptMap['nodes']['pattern.expression.collection.object'];
+	| NodeInput<TypeScriptMap, 'pattern.expression.collection.object'>;
 type _I60 =
 	| Text<TypeScriptMap, 'identifier.simple'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.non_null'>, expression_cast_non_null$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.non_null', 'non_null'>, expression_cast_non_null$Slots>
-	| TypeScriptMap['nodes']['expression.cast.non_null']
+	| NodeInput<TypeScriptMap, 'expression.cast.non_null'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.member', 'member'>, expression_member$Slots>
-	| TypeScriptMap['nodes']['expression.member']
+	| NodeInput<TypeScriptMap, 'expression.member'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.subscript'>, expression_subscript$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
-	| TypeScriptMap['nodes']['expression.subscript']
+	| NodeInput<TypeScriptMap, 'expression.subscript'>
 	| BuildInput<TypeScriptMap, 'identifier.simple'>
 	| TailInput<TypeScriptMap, 'identifier.simple', 'simple' | 'identifier'>
-	| TypeScriptMap['nodes']['identifier.simple']
+	| NodeInput<TypeScriptMap, 'identifier.simple'>
 	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
 	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
-	| TypeScriptMap['nodes']['literal.null.undefined']
+	| NodeInput<TypeScriptMap, 'literal.null.undefined'>
 	| ArmInput<BuildInput<TypeScriptMap, 'pattern.element.spread'>, pattern_element_spread$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'pattern.element.spread', 'spread'>, pattern_element_spread$Slots>
-	| TypeScriptMap['nodes']['pattern.element.spread']
+	| NodeInput<TypeScriptMap, 'pattern.element.spread'>
 	| ArmInput<BuildInput<TypeScriptMap, 'pattern.expression.collection.list'>, pattern_expression_collection_list$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'pattern.expression.collection.list', 'list'>,
 			pattern_expression_collection_list$Slots
 	  >
-	| TypeScriptMap['nodes']['pattern.expression.collection.list']
+	| NodeInput<TypeScriptMap, 'pattern.expression.collection.list'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'pattern.expression.collection.object'>,
 			pattern_expression_collection_object$Slots
@@ -7817,28 +7831,28 @@ type _I60 =
 			TailInput<TypeScriptMap, 'pattern.expression.collection.object', 'object'>,
 			pattern_expression_collection_object$Slots
 	  >
-	| TypeScriptMap['nodes']['pattern.expression.collection.object'];
+	| NodeInput<TypeScriptMap, 'pattern.expression.collection.object'>;
 type _I61 =
 	| null
 	| Text<TypeScriptMap, 'identifier.simple'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.non_null'>, expression_cast_non_null$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.non_null', 'non_null'>, expression_cast_non_null$Slots>
-	| TypeScriptMap['nodes']['expression.cast.non_null']
+	| NodeInput<TypeScriptMap, 'expression.cast.non_null'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.member', 'member'>, expression_member$Slots>
-	| TypeScriptMap['nodes']['expression.member']
+	| NodeInput<TypeScriptMap, 'expression.member'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.subscript'>, expression_subscript$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
-	| TypeScriptMap['nodes']['expression.subscript']
+	| NodeInput<TypeScriptMap, 'expression.subscript'>
 	| BuildInput<TypeScriptMap, 'identifier.simple'>
 	| TailInput<TypeScriptMap, 'identifier.simple', 'simple' | 'identifier'>
-	| TypeScriptMap['nodes']['identifier.simple']
+	| NodeInput<TypeScriptMap, 'identifier.simple'>
 	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
 	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
-	| TypeScriptMap['nodes']['literal.null.undefined']
+	| NodeInput<TypeScriptMap, 'literal.null.undefined'>
 	| ArmInput<BuildInput<TypeScriptMap, 'pattern.element.spread'>, pattern_element_spread$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'pattern.element.spread', 'spread'>, pattern_element_spread$Slots>
-	| TypeScriptMap['nodes']['pattern.element.spread']
+	| NodeInput<TypeScriptMap, 'pattern.element.spread'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'pattern.expression.assignment', 'assignment_pattern'>,
 			pattern_expression_assignment$245$Slots
@@ -7847,13 +7861,13 @@ type _I61 =
 			TailInput<TypeScriptMap, 'pattern.expression.assignment', 'assignment', 'assignment_pattern'>,
 			pattern_expression_assignment$245$Slots
 	  >
-	| TypeScriptMap['nodes']['pattern.expression.assignment']
+	| NodeInput<TypeScriptMap, 'pattern.expression.assignment'>
 	| ArmInput<BuildInput<TypeScriptMap, 'pattern.expression.collection.list'>, pattern_expression_collection_list$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'pattern.expression.collection.list', 'list'>,
 			pattern_expression_collection_list$Slots
 	  >
-	| TypeScriptMap['nodes']['pattern.expression.collection.list']
+	| NodeInput<TypeScriptMap, 'pattern.expression.collection.list'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'pattern.expression.collection.object'>,
 			pattern_expression_collection_object$Slots
@@ -7862,18 +7876,18 @@ type _I61 =
 			TailInput<TypeScriptMap, 'pattern.expression.collection.object', 'object'>,
 			pattern_expression_collection_object$Slots
 	  >
-	| TypeScriptMap['nodes']['pattern.expression.collection.object'];
+	| NodeInput<TypeScriptMap, 'pattern.expression.collection.object'>;
 type _I62 =
 	| Text<TypeScriptMap, 'identifier.simple'>
 	| BuildInput<TypeScriptMap, 'identifier.simple'>
 	| TailInput<TypeScriptMap, 'identifier.simple', 'simple' | 'identifier'>
-	| TypeScriptMap['nodes']['identifier.simple']
+	| NodeInput<TypeScriptMap, 'identifier.simple'>
 	| ArmInput<BuildInput<TypeScriptMap, 'pattern.element.pair'>, pattern_element_pair$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'pattern.element.pair', 'pair'>, pattern_element_pair$Slots>
-	| TypeScriptMap['nodes']['pattern.element.pair']
+	| NodeInput<TypeScriptMap, 'pattern.element.pair'>
 	| ArmInput<BuildInput<TypeScriptMap, 'pattern.element.spread'>, pattern_element_spread$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'pattern.element.spread', 'spread'>, pattern_element_spread$Slots>
-	| TypeScriptMap['nodes']['pattern.element.spread']
+	| NodeInput<TypeScriptMap, 'pattern.element.spread'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'pattern.expression.assignment', 'object_assignment_pattern'>,
 			pattern_expression_assignment$246$Slots
@@ -7882,48 +7896,48 @@ type _I62 =
 			TailInput<TypeScriptMap, 'pattern.expression.assignment', 'assignment', 'object_assignment_pattern'>,
 			pattern_expression_assignment$246$Slots
 	  >
-	| TypeScriptMap['nodes']['pattern.expression.assignment'];
+	| NodeInput<TypeScriptMap, 'pattern.expression.assignment'>;
 type _I63 =
 	| BuildInput<TypeScriptMap, 'declaration.export.namespace'>
 	| TailInput<TypeScriptMap, 'declaration.export.namespace', 'namespace'>
-	| TypeScriptMap['nodes']['declaration.export.namespace']
+	| NodeInput<TypeScriptMap, 'declaration.export.namespace'>
 	| BuildInput<TypeScriptMap, 'declaration.export.specifier', 'export_specifier' | 'reexport_specifier'>
 	| TailInput<TypeScriptMap, 'declaration.export.specifier', 'specifier', 'export_specifier' | 'reexport_specifier'>
-	| TypeScriptMap['nodes']['declaration.export.specifier'];
+	| NodeInput<TypeScriptMap, 'declaration.export.specifier'>;
 type _I64 =
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.function'>, declaration_function$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.function', 'function'>, declaration_function$Slots>
-	| TypeScriptMap['nodes']['declaration.function']
+	| NodeInput<TypeScriptMap, 'declaration.function'>
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.function.signature'>, declaration_function_signature$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'declaration.function.signature', 'signature'>,
 			declaration_function_signature$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.function.signature']
+	| NodeInput<TypeScriptMap, 'declaration.function.signature'>
 	| BuildInput<TypeScriptMap, 'declaration.import.alias'>
 	| TailInput<TypeScriptMap, 'declaration.import.alias', 'alias'>
-	| TypeScriptMap['nodes']['declaration.import.alias']
+	| NodeInput<TypeScriptMap, 'declaration.import.alias'>
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.module'>, declaration_module$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.module', 'module'>, declaration_module$Slots>
-	| TypeScriptMap['nodes']['declaration.module']
+	| NodeInput<TypeScriptMap, 'declaration.module'>
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.module.external'>, declaration_module_external$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.module.external', 'external'>, declaration_module_external$Slots>
-	| TypeScriptMap['nodes']['declaration.module.external']
+	| NodeInput<TypeScriptMap, 'declaration.module.external'>
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.module.global'>, declaration_module_global$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.module.global', 'global'>, declaration_module_global$Slots>
-	| TypeScriptMap['nodes']['declaration.module.global']
+	| NodeInput<TypeScriptMap, 'declaration.module.global'>
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.type.class'>, declaration_type_class$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.type.class', 'class'>, declaration_type_class$Slots>
-	| TypeScriptMap['nodes']['declaration.type.class']
+	| NodeInput<TypeScriptMap, 'declaration.type.class'>
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.type.enum'>, declaration_type_enum$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.type.enum', 'enum'>, declaration_type_enum$Slots>
-	| TypeScriptMap['nodes']['declaration.type.enum']
+	| NodeInput<TypeScriptMap, 'declaration.type.enum'>
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.type.interface'>, declaration_type_interface$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.type.interface', 'interface'>, declaration_type_interface$Slots>
-	| TypeScriptMap['nodes']['declaration.type.interface']
+	| NodeInput<TypeScriptMap, 'declaration.type.interface'>
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.type.type_alias'>, declaration_type_type_alias$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.type.type_alias', 'type_alias'>, declaration_type_type_alias$Slots>
-	| TypeScriptMap['nodes']['declaration.type.type_alias']
+	| NodeInput<TypeScriptMap, 'declaration.type.type_alias'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.variable.constant', 'lexical_declaration'>,
 			declaration_variable_constant$Slots
@@ -7932,7 +7946,7 @@ type _I64 =
 			TailInput<TypeScriptMap, 'declaration.variable.constant', 'constant', 'lexical_declaration'>,
 			declaration_variable_constant$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.variable.constant']
+	| NodeInput<TypeScriptMap, 'declaration.variable.constant'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.variable.reassignable', 'lexical_declaration'>,
 			declaration_variable_reassignable$Slots
@@ -7941,7 +7955,7 @@ type _I64 =
 			TailInput<TypeScriptMap, 'declaration.variable.reassignable', 'reassignable', 'lexical_declaration'>,
 			declaration_variable_reassignable$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.variable.reassignable']
+	| NodeInput<TypeScriptMap, 'declaration.variable.reassignable'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.variable.reassignable.function_scoped', 'variable_declaration'>,
 			declaration_variable_reassignable_function_scoped$Slots
@@ -7955,37 +7969,39 @@ type _I64 =
 			>,
 			declaration_variable_reassignable_function_scoped$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.variable.reassignable.function_scoped'];
+	| NodeInput<TypeScriptMap, 'declaration.variable.reassignable.function_scoped'>;
 type _I65 =
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.function'>, declaration_function$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.function', 'function'>, declaration_function$Slots>
-	| TypeScriptMap['nodes']['declaration.function']
+	| NodeInput<TypeScriptMap, 'declaration.function'>
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.function.signature'>, declaration_function_signature$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'declaration.function.signature', 'signature'>,
 			declaration_function_signature$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.function.signature']
+	| NodeInput<TypeScriptMap, 'declaration.function.signature'>
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.type.class'>, declaration_type_class$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.type.class', 'class'>, declaration_type_class$Slots>
-	| TypeScriptMap['nodes']['declaration.type.class']
+	| NodeInput<TypeScriptMap, 'declaration.type.class'>
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.type.interface'>, declaration_type_interface$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.type.interface', 'interface'>, declaration_type_interface$Slots>
-	| TypeScriptMap['nodes']['declaration.type.interface'];
+	| NodeInput<TypeScriptMap, 'declaration.type.interface'>;
 type _I66 =
 	| ArmInput<PathInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
-	| TypeScriptMap['nodes']['expression.parenthesized'];
+	| NodeInput<TypeScriptMap, 'expression.parenthesized'>;
 type _I67 =
 	| ArmInput<BuildInput<TypeScriptMap, 'clause.import.attributes'>, clause_import_attributes$209$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'clause.import.attributes', 'attributes'>, clause_import_attributes$209$Slots>
-	| TypeScriptMap['nodes']['clause.import.attributes']
+	| NodeInput<TypeScriptMap, 'clause.import.attributes'>
 	| ArmInput<BuildInput<TypeScriptMap, 'clause.import.attributes.legacy'>, clause_import_attributes_legacy$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'clause.import.attributes.legacy', 'legacy'>,
 			clause_import_attributes_legacy$Slots
 	  >
-	| TypeScriptMap['nodes']['clause.import.attributes.legacy'];
-type _I68 = PathInput<TypeScriptMap, 'declaration.import.clause'> | TypeScriptMap['nodes']['declaration.import.clause'];
+	| NodeInput<TypeScriptMap, 'clause.import.attributes.legacy'>;
+type _I68 =
+	| PathInput<TypeScriptMap, 'declaration.import.clause'>
+	| NodeInput<TypeScriptMap, 'declaration.import.clause'>;
 type _I69 =
 	| ';'
 	| 'import.meta'
@@ -8004,19 +8020,19 @@ type _I69 =
 	| true
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.assignment'>, expression_assignment$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.assignment', 'assignment'>, expression_assignment$Slots>
-	| TypeScriptMap['nodes']['expression.assignment']
+	| NodeInput<TypeScriptMap, 'expression.assignment'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.assignment.compound.add'>, expression_assignment_compound_add$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'expression.assignment.compound.add', 'compound.add'>,
 			expression_assignment_compound_add$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.add']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.add'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.assignment.compound.and'>, expression_assignment_compound_and$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'expression.assignment.compound.and', 'compound.and'>,
 			expression_assignment_compound_and$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.and']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.and'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.bitwise_and'>,
 			expression_assignment_compound_bitwise_and$Slots
@@ -8025,7 +8041,7 @@ type _I69 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.bitwise_and', 'bitwise_and'>,
 			expression_assignment_compound_bitwise_and$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.bitwise_and']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.bitwise_and'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.bitwise_or'>,
 			expression_assignment_compound_bitwise_or$Slots
@@ -8034,7 +8050,7 @@ type _I69 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.bitwise_or', 'bitwise_or'>,
 			expression_assignment_compound_bitwise_or$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.bitwise_or']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.bitwise_or'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.bitwise_xor'>,
 			expression_assignment_compound_bitwise_xor$Slots
@@ -8043,7 +8059,7 @@ type _I69 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.bitwise_xor', 'bitwise_xor'>,
 			expression_assignment_compound_bitwise_xor$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.bitwise_xor']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.bitwise_xor'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.coalesce'>,
 			expression_assignment_compound_coalesce$Slots
@@ -8052,7 +8068,7 @@ type _I69 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.coalesce', 'compound.coalesce'>,
 			expression_assignment_compound_coalesce$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.coalesce']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.coalesce'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.divide'>,
 			expression_assignment_compound_divide$Slots
@@ -8061,7 +8077,7 @@ type _I69 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.divide', 'compound.divide'>,
 			expression_assignment_compound_divide$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.divide']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.divide'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.exponent'>,
 			expression_assignment_compound_exponent$Slots
@@ -8070,7 +8086,7 @@ type _I69 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.exponent', 'compound.exponent'>,
 			expression_assignment_compound_exponent$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.exponent']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.exponent'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.modulo'>,
 			expression_assignment_compound_modulo$Slots
@@ -8079,7 +8095,7 @@ type _I69 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.modulo', 'compound.modulo'>,
 			expression_assignment_compound_modulo$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.modulo']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.modulo'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.multiply'>,
 			expression_assignment_compound_multiply$Slots
@@ -8088,13 +8104,13 @@ type _I69 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.multiply', 'compound.multiply'>,
 			expression_assignment_compound_multiply$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.multiply']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.multiply'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.assignment.compound.or'>, expression_assignment_compound_or$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'expression.assignment.compound.or', 'compound.or'>,
 			expression_assignment_compound_or$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.or']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.or'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.shift_left'>,
 			expression_assignment_compound_shift_left$Slots
@@ -8103,7 +8119,7 @@ type _I69 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.shift_left', 'shift_left'>,
 			expression_assignment_compound_shift_left$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.shift_left']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.shift_left'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.shift_right'>,
 			expression_assignment_compound_shift_right$Slots
@@ -8112,7 +8128,7 @@ type _I69 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.shift_right', 'shift_right'>,
 			expression_assignment_compound_shift_right$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.shift_right']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.shift_right'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.shift_right_unsigned'>,
 			expression_assignment_compound_shift_right_unsigned$Slots
@@ -8121,7 +8137,7 @@ type _I69 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.shift_right_unsigned', 'shift_right_unsigned'>,
 			expression_assignment_compound_shift_right_unsigned$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.shift_right_unsigned']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.shift_right_unsigned'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.subtract'>,
 			expression_assignment_compound_subtract$Slots
@@ -8130,16 +8146,16 @@ type _I69 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.subtract', 'compound.subtract'>,
 			expression_assignment_compound_subtract$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.subtract']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.subtract'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.await'>, expression_await$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.await', 'await'>, expression_await$Slots>
-	| TypeScriptMap['nodes']['expression.await']
+	| NodeInput<TypeScriptMap, 'expression.await'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.arithmetic.add'>, expression_binary_arithmetic_add$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'expression.binary.arithmetic.add', 'arithmetic.add'>,
 			expression_binary_arithmetic_add$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.arithmetic.add']
+	| NodeInput<TypeScriptMap, 'expression.binary.arithmetic.add'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.arithmetic.divide'>,
 			expression_binary_arithmetic_divide$Slots
@@ -8148,7 +8164,7 @@ type _I69 =
 			TailInput<TypeScriptMap, 'expression.binary.arithmetic.divide', 'arithmetic.divide'>,
 			expression_binary_arithmetic_divide$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.arithmetic.divide']
+	| NodeInput<TypeScriptMap, 'expression.binary.arithmetic.divide'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.arithmetic.exponent'>,
 			expression_binary_arithmetic_exponent$Slots
@@ -8157,7 +8173,7 @@ type _I69 =
 			TailInput<TypeScriptMap, 'expression.binary.arithmetic.exponent', 'arithmetic.exponent'>,
 			expression_binary_arithmetic_exponent$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.arithmetic.exponent']
+	| NodeInput<TypeScriptMap, 'expression.binary.arithmetic.exponent'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.arithmetic.modulo'>,
 			expression_binary_arithmetic_modulo$Slots
@@ -8166,7 +8182,7 @@ type _I69 =
 			TailInput<TypeScriptMap, 'expression.binary.arithmetic.modulo', 'arithmetic.modulo'>,
 			expression_binary_arithmetic_modulo$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.arithmetic.modulo']
+	| NodeInput<TypeScriptMap, 'expression.binary.arithmetic.modulo'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.arithmetic.multiply'>,
 			expression_binary_arithmetic_multiply$Slots
@@ -8175,7 +8191,7 @@ type _I69 =
 			TailInput<TypeScriptMap, 'expression.binary.arithmetic.multiply', 'arithmetic.multiply'>,
 			expression_binary_arithmetic_multiply$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.arithmetic.multiply']
+	| NodeInput<TypeScriptMap, 'expression.binary.arithmetic.multiply'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.arithmetic.subtract'>,
 			expression_binary_arithmetic_subtract$Slots
@@ -8184,31 +8200,31 @@ type _I69 =
 			TailInput<TypeScriptMap, 'expression.binary.arithmetic.subtract', 'arithmetic.subtract'>,
 			expression_binary_arithmetic_subtract$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.arithmetic.subtract']
+	| NodeInput<TypeScriptMap, 'expression.binary.arithmetic.subtract'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.bitwise.and'>, expression_binary_bitwise_and$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'expression.binary.bitwise.and', 'bitwise.and'>,
 			expression_binary_bitwise_and$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.bitwise.and']
+	| NodeInput<TypeScriptMap, 'expression.binary.bitwise.and'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.bitwise.or'>, expression_binary_bitwise_or$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.binary.bitwise.or', 'bitwise.or'>, expression_binary_bitwise_or$Slots>
-	| TypeScriptMap['nodes']['expression.binary.bitwise.or']
+	| NodeInput<TypeScriptMap, 'expression.binary.bitwise.or'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.bitwise.xor'>, expression_binary_bitwise_xor$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.binary.bitwise.xor', 'xor'>, expression_binary_bitwise_xor$Slots>
-	| TypeScriptMap['nodes']['expression.binary.bitwise.xor']
+	| NodeInput<TypeScriptMap, 'expression.binary.bitwise.xor'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.coalesce'>, expression_binary_coalesce$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'expression.binary.coalesce', 'binary.coalesce'>,
 			expression_binary_coalesce$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.coalesce']
+	| NodeInput<TypeScriptMap, 'expression.binary.coalesce'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.comparison.equal'>, expression_binary_comparison_equal$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'expression.binary.comparison.equal', 'equal'>,
 			expression_binary_comparison_equal$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.comparison.equal']
+	| NodeInput<TypeScriptMap, 'expression.binary.comparison.equal'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.comparison.greater'>,
 			expression_binary_comparison_greater$Slots
@@ -8217,7 +8233,7 @@ type _I69 =
 			TailInput<TypeScriptMap, 'expression.binary.comparison.greater', 'greater'>,
 			expression_binary_comparison_greater$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.comparison.greater']
+	| NodeInput<TypeScriptMap, 'expression.binary.comparison.greater'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.comparison.greater_equal'>,
 			expression_binary_comparison_greater_equal$Slots
@@ -8226,13 +8242,13 @@ type _I69 =
 			TailInput<TypeScriptMap, 'expression.binary.comparison.greater_equal', 'greater_equal'>,
 			expression_binary_comparison_greater_equal$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.comparison.greater_equal']
+	| NodeInput<TypeScriptMap, 'expression.binary.comparison.greater_equal'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.comparison.less'>, expression_binary_comparison_less$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'expression.binary.comparison.less', 'less'>,
 			expression_binary_comparison_less$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.comparison.less']
+	| NodeInput<TypeScriptMap, 'expression.binary.comparison.less'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.comparison.less_equal'>,
 			expression_binary_comparison_less_equal$Slots
@@ -8241,7 +8257,7 @@ type _I69 =
 			TailInput<TypeScriptMap, 'expression.binary.comparison.less_equal', 'less_equal'>,
 			expression_binary_comparison_less_equal$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.comparison.less_equal']
+	| NodeInput<TypeScriptMap, 'expression.binary.comparison.less_equal'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.comparison.loose_equal'>,
 			expression_binary_comparison_loose_equal$Slots
@@ -8250,7 +8266,7 @@ type _I69 =
 			TailInput<TypeScriptMap, 'expression.binary.comparison.loose_equal', 'loose_equal'>,
 			expression_binary_comparison_loose_equal$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.comparison.loose_equal']
+	| NodeInput<TypeScriptMap, 'expression.binary.comparison.loose_equal'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.comparison.loose_not_equal'>,
 			expression_binary_comparison_loose_not_equal$Slots
@@ -8259,7 +8275,7 @@ type _I69 =
 			TailInput<TypeScriptMap, 'expression.binary.comparison.loose_not_equal', 'loose_not_equal'>,
 			expression_binary_comparison_loose_not_equal$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.comparison.loose_not_equal']
+	| NodeInput<TypeScriptMap, 'expression.binary.comparison.loose_not_equal'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.comparison.not_equal'>,
 			expression_binary_comparison_not_equal$Slots
@@ -8268,19 +8284,19 @@ type _I69 =
 			TailInput<TypeScriptMap, 'expression.binary.comparison.not_equal', 'not_equal'>,
 			expression_binary_comparison_not_equal$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.comparison.not_equal']
+	| NodeInput<TypeScriptMap, 'expression.binary.comparison.not_equal'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.logical.and'>, expression_binary_logical_and$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'expression.binary.logical.and', 'logical.and'>,
 			expression_binary_logical_and$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.logical.and']
+	| NodeInput<TypeScriptMap, 'expression.binary.logical.and'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.logical.or'>, expression_binary_logical_or$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.binary.logical.or', 'logical.or'>, expression_binary_logical_or$Slots>
-	| TypeScriptMap['nodes']['expression.binary.logical.or']
+	| NodeInput<TypeScriptMap, 'expression.binary.logical.or'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.membership.in'>, expression_binary_membership_in$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.binary.membership.in', 'in'>, expression_binary_membership_in$Slots>
-	| TypeScriptMap['nodes']['expression.binary.membership.in']
+	| NodeInput<TypeScriptMap, 'expression.binary.membership.in'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.membership.instanceof'>,
 			expression_binary_membership_instanceof$Slots
@@ -8289,13 +8305,13 @@ type _I69 =
 			TailInput<TypeScriptMap, 'expression.binary.membership.instanceof', 'instanceof'>,
 			expression_binary_membership_instanceof$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.membership.instanceof']
+	| NodeInput<TypeScriptMap, 'expression.binary.membership.instanceof'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.shift.left'>, expression_binary_shift_left$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.binary.shift.left', 'left'>, expression_binary_shift_left$Slots>
-	| TypeScriptMap['nodes']['expression.binary.shift.left']
+	| NodeInput<TypeScriptMap, 'expression.binary.shift.left'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.shift.right'>, expression_binary_shift_right$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.binary.shift.right', 'right'>, expression_binary_shift_right$Slots>
-	| TypeScriptMap['nodes']['expression.binary.shift.right']
+	| NodeInput<TypeScriptMap, 'expression.binary.shift.right'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.shift.right_unsigned'>,
 			expression_binary_shift_right_unsigned$Slots
@@ -8304,25 +8320,25 @@ type _I69 =
 			TailInput<TypeScriptMap, 'expression.binary.shift.right_unsigned', 'right_unsigned'>,
 			expression_binary_shift_right_unsigned$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.shift.right_unsigned']
+	| NodeInput<TypeScriptMap, 'expression.binary.shift.right_unsigned'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call'>, expression_call$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call', 'call'>, expression_call$Slots>
-	| TypeScriptMap['nodes']['expression.call']
+	| NodeInput<TypeScriptMap, 'expression.call'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.construct'>, expression_call_construct$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call.construct', 'construct'>, expression_call_construct$Slots>
-	| TypeScriptMap['nodes']['expression.call.construct']
+	| NodeInput<TypeScriptMap, 'expression.call.construct'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.construct.bare'>, expression_call_construct_bare$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call.construct.bare', 'bare'>, expression_call_construct_bare$Slots>
-	| TypeScriptMap['nodes']['expression.call.construct.bare']
+	| NodeInput<TypeScriptMap, 'expression.call.construct.bare'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.member'>, expression_call_member$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call.member', 'call.member'>, expression_call_member$Slots>
-	| TypeScriptMap['nodes']['expression.call.member']
+	| NodeInput<TypeScriptMap, 'expression.call.member'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.template'>, expression_call_template$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call.template', 'template'>, expression_call_template$Slots>
-	| TypeScriptMap['nodes']['expression.call.template']
+	| NodeInput<TypeScriptMap, 'expression.call.template'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.assertion'>, expression_cast_assertion$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.assertion', 'assertion'>, expression_cast_assertion$Slots>
-	| TypeScriptMap['nodes']['expression.cast.assertion']
+	| NodeInput<TypeScriptMap, 'expression.cast.assertion'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.cast.assertion.angle_bracket'>,
 			expression_cast_assertion_angle_bracket$Slots
@@ -8331,28 +8347,28 @@ type _I69 =
 			TailInput<TypeScriptMap, 'expression.cast.assertion.angle_bracket', 'angle_bracket'>,
 			expression_cast_assertion_angle_bracket$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.cast.assertion.angle_bracket']
+	| NodeInput<TypeScriptMap, 'expression.cast.assertion.angle_bracket'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.non_null'>, expression_cast_non_null$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.non_null', 'non_null'>, expression_cast_non_null$Slots>
-	| TypeScriptMap['nodes']['expression.cast.non_null']
+	| NodeInput<TypeScriptMap, 'expression.cast.non_null'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.satisfies'>, expression_cast_satisfies$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.satisfies', 'satisfies'>, expression_cast_satisfies$Slots>
-	| TypeScriptMap['nodes']['expression.cast.satisfies']
+	| NodeInput<TypeScriptMap, 'expression.cast.satisfies'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.class'>, expression_class$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.class', 'class'>, expression_class$Slots>
-	| TypeScriptMap['nodes']['expression.class']
+	| NodeInput<TypeScriptMap, 'expression.class'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.collection.list'>, expression_collection_list$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.collection.list', 'list'>, expression_collection_list$Slots>
-	| TypeScriptMap['nodes']['expression.collection.list']
+	| NodeInput<TypeScriptMap, 'expression.collection.list'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.collection.object'>, expression_collection_object$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.collection.object', 'object'>, expression_collection_object$Slots>
-	| TypeScriptMap['nodes']['expression.collection.object']
+	| NodeInput<TypeScriptMap, 'expression.collection.object'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.conditional'>, expression_conditional$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.conditional', 'conditional'>, expression_conditional$Slots>
-	| TypeScriptMap['nodes']['expression.conditional']
+	| NodeInput<TypeScriptMap, 'expression.conditional'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.function'>, expression_function$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.function', 'function'>, expression_function$Slots>
-	| TypeScriptMap['nodes']['expression.function']
+	| NodeInput<TypeScriptMap, 'expression.function'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>,
 			expression_instantiation$Slots
@@ -8361,165 +8377,165 @@ type _I69 =
 			TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation', 'instantiation_expression'>,
 			expression_instantiation$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.instantiation']
+	| NodeInput<TypeScriptMap, 'expression.instantiation'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
-	| TypeScriptMap['nodes']['expression.lambda']
+	| NodeInput<TypeScriptMap, 'expression.lambda'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
-	| TypeScriptMap['nodes']['expression.member']
+	| NodeInput<TypeScriptMap, 'expression.member'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
-	| TypeScriptMap['nodes']['expression.parenthesized']
+	| NodeInput<TypeScriptMap, 'expression.parenthesized'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.sequence'>, expression_sequence$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.sequence', 'sequence'>, expression_sequence$Slots>
-	| TypeScriptMap['nodes']['expression.sequence']
+	| NodeInput<TypeScriptMap, 'expression.sequence'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.subscript'>, expression_subscript$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
-	| TypeScriptMap['nodes']['expression.subscript']
+	| NodeInput<TypeScriptMap, 'expression.subscript'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.bitwise_not'>, expression_unary_bitwise_not$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'expression.unary.bitwise_not', 'bitwise_not'>,
 			expression_unary_bitwise_not$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.unary.bitwise_not']
+	| NodeInput<TypeScriptMap, 'expression.unary.bitwise_not'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.delete'>, expression_unary_delete$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.unary.delete', 'delete'>, expression_unary_delete$Slots>
-	| TypeScriptMap['nodes']['expression.unary.delete']
+	| NodeInput<TypeScriptMap, 'expression.unary.delete'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.negation'>, expression_unary_negation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.unary.negation', 'negation'>, expression_unary_negation$Slots>
-	| TypeScriptMap['nodes']['expression.unary.negation']
+	| NodeInput<TypeScriptMap, 'expression.unary.negation'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.not'>, expression_unary_not$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.unary.not', 'not'>, expression_unary_not$Slots>
-	| TypeScriptMap['nodes']['expression.unary.not']
+	| NodeInput<TypeScriptMap, 'expression.unary.not'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.plus'>, expression_unary_plus$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.unary.plus', 'plus'>, expression_unary_plus$Slots>
-	| TypeScriptMap['nodes']['expression.unary.plus']
+	| NodeInput<TypeScriptMap, 'expression.unary.plus'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.typeof'>, expression_unary_typeof$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.unary.typeof', 'typeof'>, expression_unary_typeof$Slots>
-	| TypeScriptMap['nodes']['expression.unary.typeof']
+	| NodeInput<TypeScriptMap, 'expression.unary.typeof'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.void'>, expression_unary_void$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.unary.void', 'void'>, expression_unary_void$Slots>
-	| TypeScriptMap['nodes']['expression.unary.void']
+	| NodeInput<TypeScriptMap, 'expression.unary.void'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.update.decrement'>, expression_update_decrement$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.update.decrement', 'decrement'>, expression_update_decrement$Slots>
-	| TypeScriptMap['nodes']['expression.update.decrement']
+	| NodeInput<TypeScriptMap, 'expression.update.decrement'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.update.increment'>, expression_update_increment$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.update.increment', 'increment'>, expression_update_increment$Slots>
-	| TypeScriptMap['nodes']['expression.update.increment']
+	| NodeInput<TypeScriptMap, 'expression.update.increment'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.yield'>, expression_yield$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.yield', 'yield'>, expression_yield$Slots>
-	| TypeScriptMap['nodes']['expression.yield']
+	| NodeInput<TypeScriptMap, 'expression.yield'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.yield.delegate'>, expression_yield_delegate$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.yield.delegate', 'delegate'>, expression_yield_delegate$Slots>
-	| TypeScriptMap['nodes']['expression.yield.delegate']
+	| NodeInput<TypeScriptMap, 'expression.yield.delegate'>
 	| BuildInput<TypeScriptMap, 'identifier.simple'>
 	| TailInput<TypeScriptMap, 'identifier.simple', 'simple' | 'identifier'>
-	| TypeScriptMap['nodes']['identifier.simple']
+	| NodeInput<TypeScriptMap, 'identifier.simple'>
 	| BuildInput<TypeScriptMap, 'literal.boolean.false'>
 	| TailInput<TypeScriptMap, 'literal.boolean.false', 'false'>
-	| TypeScriptMap['nodes']['literal.boolean.false']
+	| NodeInput<TypeScriptMap, 'literal.boolean.false'>
 	| BuildInput<TypeScriptMap, 'literal.boolean.true'>
 	| TailInput<TypeScriptMap, 'literal.boolean.true', 'true'>
-	| TypeScriptMap['nodes']['literal.boolean.true']
+	| NodeInput<TypeScriptMap, 'literal.boolean.true'>
 	| BuildInput<TypeScriptMap, 'literal.null'>
 	| TailInput<TypeScriptMap, 'literal.null', 'null'>
-	| TypeScriptMap['nodes']['literal.null']
+	| NodeInput<TypeScriptMap, 'literal.null'>
 	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
 	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
-	| TypeScriptMap['nodes']['literal.null.undefined']
+	| NodeInput<TypeScriptMap, 'literal.null.undefined'>
 	| BuildInput<TypeScriptMap, 'literal.number.float'>
 	| TailInput<TypeScriptMap, 'literal.number.float', 'float'>
-	| TypeScriptMap['nodes']['literal.number.float']
+	| NodeInput<TypeScriptMap, 'literal.number.float'>
 	| BuildInput<TypeScriptMap, 'literal.number.float.leading_point'>
 	| TailInput<TypeScriptMap, 'literal.number.float.leading_point', 'leading_point'>
-	| TypeScriptMap['nodes']['literal.number.float.leading_point']
+	| NodeInput<TypeScriptMap, 'literal.number.float.leading_point'>
 	| BuildInput<TypeScriptMap, 'literal.number.float.scientific'>
 	| TailInput<TypeScriptMap, 'literal.number.float.scientific', 'scientific'>
-	| TypeScriptMap['nodes']['literal.number.float.scientific']
+	| NodeInput<TypeScriptMap, 'literal.number.float.scientific'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer'>
 	| TailInput<TypeScriptMap, 'literal.number.integer', 'integer'>
-	| TypeScriptMap['nodes']['literal.number.integer']
+	| NodeInput<TypeScriptMap, 'literal.number.integer'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.big'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.big', 'big'>
-	| TypeScriptMap['nodes']['literal.number.integer.big']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.big'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.big.binary'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.big.binary', 'big.binary'>
-	| TypeScriptMap['nodes']['literal.number.integer.big.binary']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.big.binary'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.big.hex'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.big.hex', 'big.hex'>
-	| TypeScriptMap['nodes']['literal.number.integer.big.hex']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.big.hex'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.big.octal'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.big.octal', 'big.octal'>
-	| TypeScriptMap['nodes']['literal.number.integer.big.octal']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.big.octal'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.binary'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.binary', 'integer.binary'>
-	| TypeScriptMap['nodes']['literal.number.integer.binary']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.binary'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.hex'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.hex', 'integer.hex'>
-	| TypeScriptMap['nodes']['literal.number.integer.hex']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.hex'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.octal'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.octal', 'integer.octal'>
-	| TypeScriptMap['nodes']['literal.number.integer.octal']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.octal'>
 	| BuildInput<TypeScriptMap, 'literal.regex'>
 	| TailInput<TypeScriptMap, 'literal.regex', 'regex'>
-	| TypeScriptMap['nodes']['literal.regex']
+	| NodeInput<TypeScriptMap, 'literal.regex'>
 	| BuildInput<TypeScriptMap, 'literal.string'>
 	| TailInput<TypeScriptMap, 'literal.string', 'string'>
-	| TypeScriptMap['nodes']['literal.string']
+	| NodeInput<TypeScriptMap, 'literal.string'>
 	| ArmInput<BuildInput<TypeScriptMap, 'literal.string.interpolated'>, literal_string_interpolated$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'literal.string.interpolated', 'interpolated'>, literal_string_interpolated$Slots>
-	| TypeScriptMap['nodes']['literal.string.interpolated']
+	| NodeInput<TypeScriptMap, 'literal.string.interpolated'>
 	| ArmInput<BuildInput<TypeScriptMap, 'statement.block'>, statement_block$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'statement.block', 'block'>, statement_block$Slots>
-	| TypeScriptMap['nodes']['statement.block']
+	| NodeInput<TypeScriptMap, 'statement.block'>
 	| BuildInput<TypeScriptMap, 'statement.break'>
 	| TailInput<TypeScriptMap, 'statement.break', 'break'>
-	| TypeScriptMap['nodes']['statement.break']
+	| NodeInput<TypeScriptMap, 'statement.break'>
 	| BuildInput<TypeScriptMap, 'statement.continue'>
 	| TailInput<TypeScriptMap, 'statement.continue', 'continue'>
-	| TypeScriptMap['nodes']['statement.continue']
+	| NodeInput<TypeScriptMap, 'statement.continue'>
 	| BuildInput<TypeScriptMap, 'statement.debugger'>
 	| TailInput<TypeScriptMap, 'statement.debugger', 'debugger'>
-	| TypeScriptMap['nodes']['statement.debugger']
+	| NodeInput<TypeScriptMap, 'statement.debugger'>
 	| ArmInput<BuildInput<TypeScriptMap, 'statement.if'>, statement_if$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'statement.if', 'if'>, statement_if$Slots>
-	| TypeScriptMap['nodes']['statement.if']
+	| NodeInput<TypeScriptMap, 'statement.if'>
 	| ArmInput<BuildInput<TypeScriptMap, 'statement.labeled'>, statement_labeled$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'statement.labeled', 'labeled'>, statement_labeled$Slots>
-	| TypeScriptMap['nodes']['statement.labeled']
+	| NodeInput<TypeScriptMap, 'statement.labeled'>
 	| ArmInput<BuildInput<TypeScriptMap, 'statement.loop.counted'>, statement_loop_counted$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'statement.loop.counted', 'counted'>, statement_loop_counted$Slots>
-	| TypeScriptMap['nodes']['statement.loop.counted']
+	| NodeInput<TypeScriptMap, 'statement.loop.counted'>
 	| ArmInput<BuildInput<TypeScriptMap, 'statement.loop.do_while'>, statement_loop_do_while$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'statement.loop.do_while', 'do_while'>, statement_loop_do_while$Slots>
-	| TypeScriptMap['nodes']['statement.loop.do_while']
+	| NodeInput<TypeScriptMap, 'statement.loop.do_while'>
 	| ArmInput<BuildInput<TypeScriptMap, 'statement.loop.for_each'>, statement_loop_for_each$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'statement.loop.for_each', 'for_each'>, statement_loop_for_each$Slots>
-	| TypeScriptMap['nodes']['statement.loop.for_each']
+	| NodeInput<TypeScriptMap, 'statement.loop.for_each'>
 	| ArmInput<BuildInput<TypeScriptMap, 'statement.loop.for_each.enumerate'>, statement_loop_for_each_enumerate$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'statement.loop.for_each.enumerate', 'enumerate'>,
 			statement_loop_for_each_enumerate$Slots
 	  >
-	| TypeScriptMap['nodes']['statement.loop.for_each.enumerate']
+	| NodeInput<TypeScriptMap, 'statement.loop.for_each.enumerate'>
 	| ArmInput<BuildInput<TypeScriptMap, 'statement.loop.while'>, statement_loop_while$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'statement.loop.while', 'while'>, statement_loop_while$Slots>
-	| TypeScriptMap['nodes']['statement.loop.while']
+	| NodeInput<TypeScriptMap, 'statement.loop.while'>
 	| ArmInput<BuildInput<TypeScriptMap, 'statement.return'>, statement_return$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'statement.return', 'return'>, statement_return$Slots>
-	| TypeScriptMap['nodes']['statement.return']
+	| NodeInput<TypeScriptMap, 'statement.return'>
 	| ArmInput<BuildInput<TypeScriptMap, 'statement.scope'>, statement_scope$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'statement.scope', 'scope'>, statement_scope$Slots>
-	| TypeScriptMap['nodes']['statement.scope']
+	| NodeInput<TypeScriptMap, 'statement.scope'>
 	| ArmInput<BuildInput<TypeScriptMap, 'statement.switch'>, statement_switch$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'statement.switch', 'switch'>, statement_switch$Slots>
-	| TypeScriptMap['nodes']['statement.switch']
+	| NodeInput<TypeScriptMap, 'statement.switch'>
 	| ArmInput<BuildInput<TypeScriptMap, 'statement.throw'>, statement_throw$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'statement.throw', 'throw'>, statement_throw$Slots>
-	| TypeScriptMap['nodes']['statement.throw']
+	| NodeInput<TypeScriptMap, 'statement.throw'>
 	| ArmInput<BuildInput<TypeScriptMap, 'statement.try'>, statement_try$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'statement.try', 'try'>, statement_try$Slots>
-	| TypeScriptMap['nodes']['statement.try']
+	| NodeInput<TypeScriptMap, 'statement.try'>
 	| {
 			readonly $path: 'literal.number';
 			readonly $value: number | bigint;
@@ -8542,19 +8558,19 @@ type _I70 =
 	| true
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.assignment'>, expression_assignment$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.assignment', 'assignment'>, expression_assignment$Slots>
-	| TypeScriptMap['nodes']['expression.assignment']
+	| NodeInput<TypeScriptMap, 'expression.assignment'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.assignment.compound.add'>, expression_assignment_compound_add$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'expression.assignment.compound.add', 'compound.add'>,
 			expression_assignment_compound_add$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.add']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.add'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.assignment.compound.and'>, expression_assignment_compound_and$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'expression.assignment.compound.and', 'compound.and'>,
 			expression_assignment_compound_and$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.and']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.and'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.bitwise_and'>,
 			expression_assignment_compound_bitwise_and$Slots
@@ -8563,7 +8579,7 @@ type _I70 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.bitwise_and', 'bitwise_and'>,
 			expression_assignment_compound_bitwise_and$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.bitwise_and']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.bitwise_and'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.bitwise_or'>,
 			expression_assignment_compound_bitwise_or$Slots
@@ -8572,7 +8588,7 @@ type _I70 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.bitwise_or', 'bitwise_or'>,
 			expression_assignment_compound_bitwise_or$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.bitwise_or']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.bitwise_or'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.bitwise_xor'>,
 			expression_assignment_compound_bitwise_xor$Slots
@@ -8581,7 +8597,7 @@ type _I70 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.bitwise_xor', 'bitwise_xor'>,
 			expression_assignment_compound_bitwise_xor$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.bitwise_xor']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.bitwise_xor'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.coalesce'>,
 			expression_assignment_compound_coalesce$Slots
@@ -8590,7 +8606,7 @@ type _I70 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.coalesce', 'compound.coalesce'>,
 			expression_assignment_compound_coalesce$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.coalesce']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.coalesce'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.divide'>,
 			expression_assignment_compound_divide$Slots
@@ -8599,7 +8615,7 @@ type _I70 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.divide', 'compound.divide'>,
 			expression_assignment_compound_divide$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.divide']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.divide'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.exponent'>,
 			expression_assignment_compound_exponent$Slots
@@ -8608,7 +8624,7 @@ type _I70 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.exponent', 'compound.exponent'>,
 			expression_assignment_compound_exponent$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.exponent']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.exponent'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.modulo'>,
 			expression_assignment_compound_modulo$Slots
@@ -8617,7 +8633,7 @@ type _I70 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.modulo', 'compound.modulo'>,
 			expression_assignment_compound_modulo$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.modulo']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.modulo'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.multiply'>,
 			expression_assignment_compound_multiply$Slots
@@ -8626,13 +8642,13 @@ type _I70 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.multiply', 'compound.multiply'>,
 			expression_assignment_compound_multiply$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.multiply']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.multiply'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.assignment.compound.or'>, expression_assignment_compound_or$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'expression.assignment.compound.or', 'compound.or'>,
 			expression_assignment_compound_or$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.or']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.or'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.shift_left'>,
 			expression_assignment_compound_shift_left$Slots
@@ -8641,7 +8657,7 @@ type _I70 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.shift_left', 'shift_left'>,
 			expression_assignment_compound_shift_left$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.shift_left']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.shift_left'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.shift_right'>,
 			expression_assignment_compound_shift_right$Slots
@@ -8650,7 +8666,7 @@ type _I70 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.shift_right', 'shift_right'>,
 			expression_assignment_compound_shift_right$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.shift_right']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.shift_right'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.shift_right_unsigned'>,
 			expression_assignment_compound_shift_right_unsigned$Slots
@@ -8659,7 +8675,7 @@ type _I70 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.shift_right_unsigned', 'shift_right_unsigned'>,
 			expression_assignment_compound_shift_right_unsigned$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.shift_right_unsigned']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.shift_right_unsigned'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.subtract'>,
 			expression_assignment_compound_subtract$Slots
@@ -8668,16 +8684,16 @@ type _I70 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.subtract', 'compound.subtract'>,
 			expression_assignment_compound_subtract$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.subtract']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.subtract'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.await'>, expression_await$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.await', 'await'>, expression_await$Slots>
-	| TypeScriptMap['nodes']['expression.await']
+	| NodeInput<TypeScriptMap, 'expression.await'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.arithmetic.add'>, expression_binary_arithmetic_add$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'expression.binary.arithmetic.add', 'arithmetic.add'>,
 			expression_binary_arithmetic_add$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.arithmetic.add']
+	| NodeInput<TypeScriptMap, 'expression.binary.arithmetic.add'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.arithmetic.divide'>,
 			expression_binary_arithmetic_divide$Slots
@@ -8686,7 +8702,7 @@ type _I70 =
 			TailInput<TypeScriptMap, 'expression.binary.arithmetic.divide', 'arithmetic.divide'>,
 			expression_binary_arithmetic_divide$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.arithmetic.divide']
+	| NodeInput<TypeScriptMap, 'expression.binary.arithmetic.divide'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.arithmetic.exponent'>,
 			expression_binary_arithmetic_exponent$Slots
@@ -8695,7 +8711,7 @@ type _I70 =
 			TailInput<TypeScriptMap, 'expression.binary.arithmetic.exponent', 'arithmetic.exponent'>,
 			expression_binary_arithmetic_exponent$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.arithmetic.exponent']
+	| NodeInput<TypeScriptMap, 'expression.binary.arithmetic.exponent'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.arithmetic.modulo'>,
 			expression_binary_arithmetic_modulo$Slots
@@ -8704,7 +8720,7 @@ type _I70 =
 			TailInput<TypeScriptMap, 'expression.binary.arithmetic.modulo', 'arithmetic.modulo'>,
 			expression_binary_arithmetic_modulo$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.arithmetic.modulo']
+	| NodeInput<TypeScriptMap, 'expression.binary.arithmetic.modulo'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.arithmetic.multiply'>,
 			expression_binary_arithmetic_multiply$Slots
@@ -8713,7 +8729,7 @@ type _I70 =
 			TailInput<TypeScriptMap, 'expression.binary.arithmetic.multiply', 'arithmetic.multiply'>,
 			expression_binary_arithmetic_multiply$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.arithmetic.multiply']
+	| NodeInput<TypeScriptMap, 'expression.binary.arithmetic.multiply'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.arithmetic.subtract'>,
 			expression_binary_arithmetic_subtract$Slots
@@ -8722,31 +8738,31 @@ type _I70 =
 			TailInput<TypeScriptMap, 'expression.binary.arithmetic.subtract', 'arithmetic.subtract'>,
 			expression_binary_arithmetic_subtract$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.arithmetic.subtract']
+	| NodeInput<TypeScriptMap, 'expression.binary.arithmetic.subtract'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.bitwise.and'>, expression_binary_bitwise_and$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'expression.binary.bitwise.and', 'bitwise.and'>,
 			expression_binary_bitwise_and$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.bitwise.and']
+	| NodeInput<TypeScriptMap, 'expression.binary.bitwise.and'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.bitwise.or'>, expression_binary_bitwise_or$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.binary.bitwise.or', 'bitwise.or'>, expression_binary_bitwise_or$Slots>
-	| TypeScriptMap['nodes']['expression.binary.bitwise.or']
+	| NodeInput<TypeScriptMap, 'expression.binary.bitwise.or'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.bitwise.xor'>, expression_binary_bitwise_xor$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.binary.bitwise.xor', 'xor'>, expression_binary_bitwise_xor$Slots>
-	| TypeScriptMap['nodes']['expression.binary.bitwise.xor']
+	| NodeInput<TypeScriptMap, 'expression.binary.bitwise.xor'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.coalesce'>, expression_binary_coalesce$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'expression.binary.coalesce', 'binary.coalesce'>,
 			expression_binary_coalesce$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.coalesce']
+	| NodeInput<TypeScriptMap, 'expression.binary.coalesce'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.comparison.equal'>, expression_binary_comparison_equal$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'expression.binary.comparison.equal', 'equal'>,
 			expression_binary_comparison_equal$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.comparison.equal']
+	| NodeInput<TypeScriptMap, 'expression.binary.comparison.equal'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.comparison.greater'>,
 			expression_binary_comparison_greater$Slots
@@ -8755,7 +8771,7 @@ type _I70 =
 			TailInput<TypeScriptMap, 'expression.binary.comparison.greater', 'greater'>,
 			expression_binary_comparison_greater$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.comparison.greater']
+	| NodeInput<TypeScriptMap, 'expression.binary.comparison.greater'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.comparison.greater_equal'>,
 			expression_binary_comparison_greater_equal$Slots
@@ -8764,13 +8780,13 @@ type _I70 =
 			TailInput<TypeScriptMap, 'expression.binary.comparison.greater_equal', 'greater_equal'>,
 			expression_binary_comparison_greater_equal$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.comparison.greater_equal']
+	| NodeInput<TypeScriptMap, 'expression.binary.comparison.greater_equal'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.comparison.less'>, expression_binary_comparison_less$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'expression.binary.comparison.less', 'less'>,
 			expression_binary_comparison_less$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.comparison.less']
+	| NodeInput<TypeScriptMap, 'expression.binary.comparison.less'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.comparison.less_equal'>,
 			expression_binary_comparison_less_equal$Slots
@@ -8779,7 +8795,7 @@ type _I70 =
 			TailInput<TypeScriptMap, 'expression.binary.comparison.less_equal', 'less_equal'>,
 			expression_binary_comparison_less_equal$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.comparison.less_equal']
+	| NodeInput<TypeScriptMap, 'expression.binary.comparison.less_equal'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.comparison.loose_equal'>,
 			expression_binary_comparison_loose_equal$Slots
@@ -8788,7 +8804,7 @@ type _I70 =
 			TailInput<TypeScriptMap, 'expression.binary.comparison.loose_equal', 'loose_equal'>,
 			expression_binary_comparison_loose_equal$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.comparison.loose_equal']
+	| NodeInput<TypeScriptMap, 'expression.binary.comparison.loose_equal'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.comparison.loose_not_equal'>,
 			expression_binary_comparison_loose_not_equal$Slots
@@ -8797,7 +8813,7 @@ type _I70 =
 			TailInput<TypeScriptMap, 'expression.binary.comparison.loose_not_equal', 'loose_not_equal'>,
 			expression_binary_comparison_loose_not_equal$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.comparison.loose_not_equal']
+	| NodeInput<TypeScriptMap, 'expression.binary.comparison.loose_not_equal'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.comparison.not_equal'>,
 			expression_binary_comparison_not_equal$Slots
@@ -8806,19 +8822,19 @@ type _I70 =
 			TailInput<TypeScriptMap, 'expression.binary.comparison.not_equal', 'not_equal'>,
 			expression_binary_comparison_not_equal$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.comparison.not_equal']
+	| NodeInput<TypeScriptMap, 'expression.binary.comparison.not_equal'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.logical.and'>, expression_binary_logical_and$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'expression.binary.logical.and', 'logical.and'>,
 			expression_binary_logical_and$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.logical.and']
+	| NodeInput<TypeScriptMap, 'expression.binary.logical.and'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.logical.or'>, expression_binary_logical_or$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.binary.logical.or', 'logical.or'>, expression_binary_logical_or$Slots>
-	| TypeScriptMap['nodes']['expression.binary.logical.or']
+	| NodeInput<TypeScriptMap, 'expression.binary.logical.or'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.membership.in'>, expression_binary_membership_in$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.binary.membership.in', 'in'>, expression_binary_membership_in$Slots>
-	| TypeScriptMap['nodes']['expression.binary.membership.in']
+	| NodeInput<TypeScriptMap, 'expression.binary.membership.in'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.membership.instanceof'>,
 			expression_binary_membership_instanceof$Slots
@@ -8827,13 +8843,13 @@ type _I70 =
 			TailInput<TypeScriptMap, 'expression.binary.membership.instanceof', 'instanceof'>,
 			expression_binary_membership_instanceof$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.membership.instanceof']
+	| NodeInput<TypeScriptMap, 'expression.binary.membership.instanceof'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.shift.left'>, expression_binary_shift_left$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.binary.shift.left', 'left'>, expression_binary_shift_left$Slots>
-	| TypeScriptMap['nodes']['expression.binary.shift.left']
+	| NodeInput<TypeScriptMap, 'expression.binary.shift.left'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.shift.right'>, expression_binary_shift_right$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.binary.shift.right', 'right'>, expression_binary_shift_right$Slots>
-	| TypeScriptMap['nodes']['expression.binary.shift.right']
+	| NodeInput<TypeScriptMap, 'expression.binary.shift.right'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.shift.right_unsigned'>,
 			expression_binary_shift_right_unsigned$Slots
@@ -8842,25 +8858,25 @@ type _I70 =
 			TailInput<TypeScriptMap, 'expression.binary.shift.right_unsigned', 'right_unsigned'>,
 			expression_binary_shift_right_unsigned$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.shift.right_unsigned']
+	| NodeInput<TypeScriptMap, 'expression.binary.shift.right_unsigned'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call'>, expression_call$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call', 'call'>, expression_call$Slots>
-	| TypeScriptMap['nodes']['expression.call']
+	| NodeInput<TypeScriptMap, 'expression.call'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.construct'>, expression_call_construct$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call.construct', 'construct'>, expression_call_construct$Slots>
-	| TypeScriptMap['nodes']['expression.call.construct']
+	| NodeInput<TypeScriptMap, 'expression.call.construct'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.construct.bare'>, expression_call_construct_bare$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call.construct.bare', 'bare'>, expression_call_construct_bare$Slots>
-	| TypeScriptMap['nodes']['expression.call.construct.bare']
+	| NodeInput<TypeScriptMap, 'expression.call.construct.bare'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.member'>, expression_call_member$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call.member', 'call.member'>, expression_call_member$Slots>
-	| TypeScriptMap['nodes']['expression.call.member']
+	| NodeInput<TypeScriptMap, 'expression.call.member'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.template'>, expression_call_template$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call.template', 'template'>, expression_call_template$Slots>
-	| TypeScriptMap['nodes']['expression.call.template']
+	| NodeInput<TypeScriptMap, 'expression.call.template'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.assertion'>, expression_cast_assertion$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.assertion', 'assertion'>, expression_cast_assertion$Slots>
-	| TypeScriptMap['nodes']['expression.cast.assertion']
+	| NodeInput<TypeScriptMap, 'expression.cast.assertion'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.cast.assertion.angle_bracket'>,
 			expression_cast_assertion_angle_bracket$Slots
@@ -8869,28 +8885,28 @@ type _I70 =
 			TailInput<TypeScriptMap, 'expression.cast.assertion.angle_bracket', 'angle_bracket'>,
 			expression_cast_assertion_angle_bracket$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.cast.assertion.angle_bracket']
+	| NodeInput<TypeScriptMap, 'expression.cast.assertion.angle_bracket'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.non_null'>, expression_cast_non_null$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.non_null', 'non_null'>, expression_cast_non_null$Slots>
-	| TypeScriptMap['nodes']['expression.cast.non_null']
+	| NodeInput<TypeScriptMap, 'expression.cast.non_null'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.satisfies'>, expression_cast_satisfies$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.satisfies', 'satisfies'>, expression_cast_satisfies$Slots>
-	| TypeScriptMap['nodes']['expression.cast.satisfies']
+	| NodeInput<TypeScriptMap, 'expression.cast.satisfies'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.class'>, expression_class$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.class', 'class'>, expression_class$Slots>
-	| TypeScriptMap['nodes']['expression.class']
+	| NodeInput<TypeScriptMap, 'expression.class'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.collection.list'>, expression_collection_list$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.collection.list', 'list'>, expression_collection_list$Slots>
-	| TypeScriptMap['nodes']['expression.collection.list']
+	| NodeInput<TypeScriptMap, 'expression.collection.list'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.collection.object'>, expression_collection_object$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.collection.object', 'object'>, expression_collection_object$Slots>
-	| TypeScriptMap['nodes']['expression.collection.object']
+	| NodeInput<TypeScriptMap, 'expression.collection.object'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.conditional'>, expression_conditional$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.conditional', 'conditional'>, expression_conditional$Slots>
-	| TypeScriptMap['nodes']['expression.conditional']
+	| NodeInput<TypeScriptMap, 'expression.conditional'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.function'>, expression_function$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.function', 'function'>, expression_function$Slots>
-	| TypeScriptMap['nodes']['expression.function']
+	| NodeInput<TypeScriptMap, 'expression.function'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>,
 			expression_instantiation$Slots
@@ -8899,114 +8915,114 @@ type _I70 =
 			TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation', 'instantiation_expression'>,
 			expression_instantiation$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.instantiation']
+	| NodeInput<TypeScriptMap, 'expression.instantiation'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
-	| TypeScriptMap['nodes']['expression.lambda']
+	| NodeInput<TypeScriptMap, 'expression.lambda'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
-	| TypeScriptMap['nodes']['expression.member']
+	| NodeInput<TypeScriptMap, 'expression.member'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
-	| TypeScriptMap['nodes']['expression.parenthesized']
+	| NodeInput<TypeScriptMap, 'expression.parenthesized'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.sequence'>, expression_sequence$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.sequence', 'sequence'>, expression_sequence$Slots>
-	| TypeScriptMap['nodes']['expression.sequence']
+	| NodeInput<TypeScriptMap, 'expression.sequence'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.subscript'>, expression_subscript$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
-	| TypeScriptMap['nodes']['expression.subscript']
+	| NodeInput<TypeScriptMap, 'expression.subscript'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.bitwise_not'>, expression_unary_bitwise_not$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'expression.unary.bitwise_not', 'bitwise_not'>,
 			expression_unary_bitwise_not$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.unary.bitwise_not']
+	| NodeInput<TypeScriptMap, 'expression.unary.bitwise_not'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.delete'>, expression_unary_delete$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.unary.delete', 'delete'>, expression_unary_delete$Slots>
-	| TypeScriptMap['nodes']['expression.unary.delete']
+	| NodeInput<TypeScriptMap, 'expression.unary.delete'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.negation'>, expression_unary_negation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.unary.negation', 'negation'>, expression_unary_negation$Slots>
-	| TypeScriptMap['nodes']['expression.unary.negation']
+	| NodeInput<TypeScriptMap, 'expression.unary.negation'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.not'>, expression_unary_not$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.unary.not', 'not'>, expression_unary_not$Slots>
-	| TypeScriptMap['nodes']['expression.unary.not']
+	| NodeInput<TypeScriptMap, 'expression.unary.not'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.plus'>, expression_unary_plus$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.unary.plus', 'plus'>, expression_unary_plus$Slots>
-	| TypeScriptMap['nodes']['expression.unary.plus']
+	| NodeInput<TypeScriptMap, 'expression.unary.plus'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.typeof'>, expression_unary_typeof$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.unary.typeof', 'typeof'>, expression_unary_typeof$Slots>
-	| TypeScriptMap['nodes']['expression.unary.typeof']
+	| NodeInput<TypeScriptMap, 'expression.unary.typeof'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.void'>, expression_unary_void$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.unary.void', 'void'>, expression_unary_void$Slots>
-	| TypeScriptMap['nodes']['expression.unary.void']
+	| NodeInput<TypeScriptMap, 'expression.unary.void'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.update.decrement'>, expression_update_decrement$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.update.decrement', 'decrement'>, expression_update_decrement$Slots>
-	| TypeScriptMap['nodes']['expression.update.decrement']
+	| NodeInput<TypeScriptMap, 'expression.update.decrement'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.update.increment'>, expression_update_increment$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.update.increment', 'increment'>, expression_update_increment$Slots>
-	| TypeScriptMap['nodes']['expression.update.increment']
+	| NodeInput<TypeScriptMap, 'expression.update.increment'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.yield'>, expression_yield$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.yield', 'yield'>, expression_yield$Slots>
-	| TypeScriptMap['nodes']['expression.yield']
+	| NodeInput<TypeScriptMap, 'expression.yield'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.yield.delegate'>, expression_yield_delegate$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.yield.delegate', 'delegate'>, expression_yield_delegate$Slots>
-	| TypeScriptMap['nodes']['expression.yield.delegate']
+	| NodeInput<TypeScriptMap, 'expression.yield.delegate'>
 	| BuildInput<TypeScriptMap, 'identifier.simple'>
 	| TailInput<TypeScriptMap, 'identifier.simple', 'simple' | 'identifier'>
-	| TypeScriptMap['nodes']['identifier.simple']
+	| NodeInput<TypeScriptMap, 'identifier.simple'>
 	| BuildInput<TypeScriptMap, 'literal.boolean.false'>
 	| TailInput<TypeScriptMap, 'literal.boolean.false', 'false'>
-	| TypeScriptMap['nodes']['literal.boolean.false']
+	| NodeInput<TypeScriptMap, 'literal.boolean.false'>
 	| BuildInput<TypeScriptMap, 'literal.boolean.true'>
 	| TailInput<TypeScriptMap, 'literal.boolean.true', 'true'>
-	| TypeScriptMap['nodes']['literal.boolean.true']
+	| NodeInput<TypeScriptMap, 'literal.boolean.true'>
 	| BuildInput<TypeScriptMap, 'literal.null'>
 	| TailInput<TypeScriptMap, 'literal.null', 'null'>
-	| TypeScriptMap['nodes']['literal.null']
+	| NodeInput<TypeScriptMap, 'literal.null'>
 	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
 	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
-	| TypeScriptMap['nodes']['literal.null.undefined']
+	| NodeInput<TypeScriptMap, 'literal.null.undefined'>
 	| BuildInput<TypeScriptMap, 'literal.number.float'>
 	| TailInput<TypeScriptMap, 'literal.number.float', 'float'>
-	| TypeScriptMap['nodes']['literal.number.float']
+	| NodeInput<TypeScriptMap, 'literal.number.float'>
 	| BuildInput<TypeScriptMap, 'literal.number.float.leading_point'>
 	| TailInput<TypeScriptMap, 'literal.number.float.leading_point', 'leading_point'>
-	| TypeScriptMap['nodes']['literal.number.float.leading_point']
+	| NodeInput<TypeScriptMap, 'literal.number.float.leading_point'>
 	| BuildInput<TypeScriptMap, 'literal.number.float.scientific'>
 	| TailInput<TypeScriptMap, 'literal.number.float.scientific', 'scientific'>
-	| TypeScriptMap['nodes']['literal.number.float.scientific']
+	| NodeInput<TypeScriptMap, 'literal.number.float.scientific'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer'>
 	| TailInput<TypeScriptMap, 'literal.number.integer', 'integer'>
-	| TypeScriptMap['nodes']['literal.number.integer']
+	| NodeInput<TypeScriptMap, 'literal.number.integer'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.big'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.big', 'big'>
-	| TypeScriptMap['nodes']['literal.number.integer.big']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.big'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.big.binary'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.big.binary', 'big.binary'>
-	| TypeScriptMap['nodes']['literal.number.integer.big.binary']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.big.binary'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.big.hex'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.big.hex', 'big.hex'>
-	| TypeScriptMap['nodes']['literal.number.integer.big.hex']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.big.hex'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.big.octal'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.big.octal', 'big.octal'>
-	| TypeScriptMap['nodes']['literal.number.integer.big.octal']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.big.octal'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.binary'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.binary', 'integer.binary'>
-	| TypeScriptMap['nodes']['literal.number.integer.binary']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.binary'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.hex'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.hex', 'integer.hex'>
-	| TypeScriptMap['nodes']['literal.number.integer.hex']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.hex'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.octal'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.octal', 'integer.octal'>
-	| TypeScriptMap['nodes']['literal.number.integer.octal']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.octal'>
 	| BuildInput<TypeScriptMap, 'literal.regex'>
 	| TailInput<TypeScriptMap, 'literal.regex', 'regex'>
-	| TypeScriptMap['nodes']['literal.regex']
+	| NodeInput<TypeScriptMap, 'literal.regex'>
 	| BuildInput<TypeScriptMap, 'literal.string'>
 	| TailInput<TypeScriptMap, 'literal.string', 'string'>
-	| TypeScriptMap['nodes']['literal.string']
+	| NodeInput<TypeScriptMap, 'literal.string'>
 	| ArmInput<BuildInput<TypeScriptMap, 'literal.string.interpolated'>, literal_string_interpolated$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'literal.string.interpolated', 'interpolated'>, literal_string_interpolated$Slots>
-	| TypeScriptMap['nodes']['literal.string.interpolated']
+	| NodeInput<TypeScriptMap, 'literal.string.interpolated'>
 	| {
 			readonly $path: 'literal.number';
 			readonly $value: number | bigint;
@@ -9035,7 +9051,7 @@ type _I71 =
 			TailInput<TypeScriptMap, 'declaration.variable', 'variable', 'for_initializer_disposable'>,
 			declaration_variable$455$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.variable']
+	| NodeInput<TypeScriptMap, 'declaration.variable'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.variable.constant', 'for_initializer_block_scoped'>,
 			declaration_variable_constant$453$Slots
@@ -9044,7 +9060,7 @@ type _I71 =
 			TailInput<TypeScriptMap, 'declaration.variable.constant', 'constant', 'for_initializer_block_scoped'>,
 			declaration_variable_constant$453$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.variable.constant']
+	| NodeInput<TypeScriptMap, 'declaration.variable.constant'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.variable.reassignable', 'for_initializer_block_scoped'>,
 			declaration_variable_reassignable$453$Slots
@@ -9053,7 +9069,7 @@ type _I71 =
 			TailInput<TypeScriptMap, 'declaration.variable.reassignable', 'reassignable', 'for_initializer_block_scoped'>,
 			declaration_variable_reassignable$453$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.variable.reassignable']
+	| NodeInput<TypeScriptMap, 'declaration.variable.reassignable'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.variable.reassignable.function_scoped', 'for_initializer_function_scoped'>,
 			declaration_variable_reassignable_function_scoped$454$Slots
@@ -9067,22 +9083,22 @@ type _I71 =
 			>,
 			declaration_variable_reassignable_function_scoped$454$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.variable.reassignable.function_scoped']
+	| NodeInput<TypeScriptMap, 'declaration.variable.reassignable.function_scoped'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.assignment'>, expression_assignment$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.assignment', 'assignment'>, expression_assignment$Slots>
-	| TypeScriptMap['nodes']['expression.assignment']
+	| NodeInput<TypeScriptMap, 'expression.assignment'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.assignment.compound.add'>, expression_assignment_compound_add$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'expression.assignment.compound.add', 'compound.add'>,
 			expression_assignment_compound_add$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.add']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.add'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.assignment.compound.and'>, expression_assignment_compound_and$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'expression.assignment.compound.and', 'compound.and'>,
 			expression_assignment_compound_and$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.and']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.and'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.bitwise_and'>,
 			expression_assignment_compound_bitwise_and$Slots
@@ -9091,7 +9107,7 @@ type _I71 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.bitwise_and', 'bitwise_and'>,
 			expression_assignment_compound_bitwise_and$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.bitwise_and']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.bitwise_and'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.bitwise_or'>,
 			expression_assignment_compound_bitwise_or$Slots
@@ -9100,7 +9116,7 @@ type _I71 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.bitwise_or', 'bitwise_or'>,
 			expression_assignment_compound_bitwise_or$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.bitwise_or']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.bitwise_or'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.bitwise_xor'>,
 			expression_assignment_compound_bitwise_xor$Slots
@@ -9109,7 +9125,7 @@ type _I71 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.bitwise_xor', 'bitwise_xor'>,
 			expression_assignment_compound_bitwise_xor$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.bitwise_xor']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.bitwise_xor'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.coalesce'>,
 			expression_assignment_compound_coalesce$Slots
@@ -9118,7 +9134,7 @@ type _I71 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.coalesce', 'compound.coalesce'>,
 			expression_assignment_compound_coalesce$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.coalesce']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.coalesce'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.divide'>,
 			expression_assignment_compound_divide$Slots
@@ -9127,7 +9143,7 @@ type _I71 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.divide', 'compound.divide'>,
 			expression_assignment_compound_divide$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.divide']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.divide'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.exponent'>,
 			expression_assignment_compound_exponent$Slots
@@ -9136,7 +9152,7 @@ type _I71 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.exponent', 'compound.exponent'>,
 			expression_assignment_compound_exponent$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.exponent']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.exponent'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.modulo'>,
 			expression_assignment_compound_modulo$Slots
@@ -9145,7 +9161,7 @@ type _I71 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.modulo', 'compound.modulo'>,
 			expression_assignment_compound_modulo$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.modulo']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.modulo'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.multiply'>,
 			expression_assignment_compound_multiply$Slots
@@ -9154,13 +9170,13 @@ type _I71 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.multiply', 'compound.multiply'>,
 			expression_assignment_compound_multiply$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.multiply']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.multiply'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.assignment.compound.or'>, expression_assignment_compound_or$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'expression.assignment.compound.or', 'compound.or'>,
 			expression_assignment_compound_or$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.or']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.or'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.shift_left'>,
 			expression_assignment_compound_shift_left$Slots
@@ -9169,7 +9185,7 @@ type _I71 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.shift_left', 'shift_left'>,
 			expression_assignment_compound_shift_left$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.shift_left']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.shift_left'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.shift_right'>,
 			expression_assignment_compound_shift_right$Slots
@@ -9178,7 +9194,7 @@ type _I71 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.shift_right', 'shift_right'>,
 			expression_assignment_compound_shift_right$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.shift_right']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.shift_right'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.shift_right_unsigned'>,
 			expression_assignment_compound_shift_right_unsigned$Slots
@@ -9187,7 +9203,7 @@ type _I71 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.shift_right_unsigned', 'shift_right_unsigned'>,
 			expression_assignment_compound_shift_right_unsigned$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.shift_right_unsigned']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.shift_right_unsigned'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.subtract'>,
 			expression_assignment_compound_subtract$Slots
@@ -9196,16 +9212,16 @@ type _I71 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.subtract', 'compound.subtract'>,
 			expression_assignment_compound_subtract$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.subtract']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.subtract'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.await'>, expression_await$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.await', 'await'>, expression_await$Slots>
-	| TypeScriptMap['nodes']['expression.await']
+	| NodeInput<TypeScriptMap, 'expression.await'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.arithmetic.add'>, expression_binary_arithmetic_add$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'expression.binary.arithmetic.add', 'arithmetic.add'>,
 			expression_binary_arithmetic_add$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.arithmetic.add']
+	| NodeInput<TypeScriptMap, 'expression.binary.arithmetic.add'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.arithmetic.divide'>,
 			expression_binary_arithmetic_divide$Slots
@@ -9214,7 +9230,7 @@ type _I71 =
 			TailInput<TypeScriptMap, 'expression.binary.arithmetic.divide', 'arithmetic.divide'>,
 			expression_binary_arithmetic_divide$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.arithmetic.divide']
+	| NodeInput<TypeScriptMap, 'expression.binary.arithmetic.divide'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.arithmetic.exponent'>,
 			expression_binary_arithmetic_exponent$Slots
@@ -9223,7 +9239,7 @@ type _I71 =
 			TailInput<TypeScriptMap, 'expression.binary.arithmetic.exponent', 'arithmetic.exponent'>,
 			expression_binary_arithmetic_exponent$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.arithmetic.exponent']
+	| NodeInput<TypeScriptMap, 'expression.binary.arithmetic.exponent'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.arithmetic.modulo'>,
 			expression_binary_arithmetic_modulo$Slots
@@ -9232,7 +9248,7 @@ type _I71 =
 			TailInput<TypeScriptMap, 'expression.binary.arithmetic.modulo', 'arithmetic.modulo'>,
 			expression_binary_arithmetic_modulo$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.arithmetic.modulo']
+	| NodeInput<TypeScriptMap, 'expression.binary.arithmetic.modulo'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.arithmetic.multiply'>,
 			expression_binary_arithmetic_multiply$Slots
@@ -9241,7 +9257,7 @@ type _I71 =
 			TailInput<TypeScriptMap, 'expression.binary.arithmetic.multiply', 'arithmetic.multiply'>,
 			expression_binary_arithmetic_multiply$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.arithmetic.multiply']
+	| NodeInput<TypeScriptMap, 'expression.binary.arithmetic.multiply'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.arithmetic.subtract'>,
 			expression_binary_arithmetic_subtract$Slots
@@ -9250,31 +9266,31 @@ type _I71 =
 			TailInput<TypeScriptMap, 'expression.binary.arithmetic.subtract', 'arithmetic.subtract'>,
 			expression_binary_arithmetic_subtract$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.arithmetic.subtract']
+	| NodeInput<TypeScriptMap, 'expression.binary.arithmetic.subtract'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.bitwise.and'>, expression_binary_bitwise_and$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'expression.binary.bitwise.and', 'bitwise.and'>,
 			expression_binary_bitwise_and$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.bitwise.and']
+	| NodeInput<TypeScriptMap, 'expression.binary.bitwise.and'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.bitwise.or'>, expression_binary_bitwise_or$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.binary.bitwise.or', 'bitwise.or'>, expression_binary_bitwise_or$Slots>
-	| TypeScriptMap['nodes']['expression.binary.bitwise.or']
+	| NodeInput<TypeScriptMap, 'expression.binary.bitwise.or'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.bitwise.xor'>, expression_binary_bitwise_xor$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.binary.bitwise.xor', 'xor'>, expression_binary_bitwise_xor$Slots>
-	| TypeScriptMap['nodes']['expression.binary.bitwise.xor']
+	| NodeInput<TypeScriptMap, 'expression.binary.bitwise.xor'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.coalesce'>, expression_binary_coalesce$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'expression.binary.coalesce', 'binary.coalesce'>,
 			expression_binary_coalesce$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.coalesce']
+	| NodeInput<TypeScriptMap, 'expression.binary.coalesce'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.comparison.equal'>, expression_binary_comparison_equal$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'expression.binary.comparison.equal', 'equal'>,
 			expression_binary_comparison_equal$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.comparison.equal']
+	| NodeInput<TypeScriptMap, 'expression.binary.comparison.equal'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.comparison.greater'>,
 			expression_binary_comparison_greater$Slots
@@ -9283,7 +9299,7 @@ type _I71 =
 			TailInput<TypeScriptMap, 'expression.binary.comparison.greater', 'greater'>,
 			expression_binary_comparison_greater$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.comparison.greater']
+	| NodeInput<TypeScriptMap, 'expression.binary.comparison.greater'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.comparison.greater_equal'>,
 			expression_binary_comparison_greater_equal$Slots
@@ -9292,13 +9308,13 @@ type _I71 =
 			TailInput<TypeScriptMap, 'expression.binary.comparison.greater_equal', 'greater_equal'>,
 			expression_binary_comparison_greater_equal$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.comparison.greater_equal']
+	| NodeInput<TypeScriptMap, 'expression.binary.comparison.greater_equal'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.comparison.less'>, expression_binary_comparison_less$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'expression.binary.comparison.less', 'less'>,
 			expression_binary_comparison_less$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.comparison.less']
+	| NodeInput<TypeScriptMap, 'expression.binary.comparison.less'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.comparison.less_equal'>,
 			expression_binary_comparison_less_equal$Slots
@@ -9307,7 +9323,7 @@ type _I71 =
 			TailInput<TypeScriptMap, 'expression.binary.comparison.less_equal', 'less_equal'>,
 			expression_binary_comparison_less_equal$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.comparison.less_equal']
+	| NodeInput<TypeScriptMap, 'expression.binary.comparison.less_equal'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.comparison.loose_equal'>,
 			expression_binary_comparison_loose_equal$Slots
@@ -9316,7 +9332,7 @@ type _I71 =
 			TailInput<TypeScriptMap, 'expression.binary.comparison.loose_equal', 'loose_equal'>,
 			expression_binary_comparison_loose_equal$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.comparison.loose_equal']
+	| NodeInput<TypeScriptMap, 'expression.binary.comparison.loose_equal'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.comparison.loose_not_equal'>,
 			expression_binary_comparison_loose_not_equal$Slots
@@ -9325,7 +9341,7 @@ type _I71 =
 			TailInput<TypeScriptMap, 'expression.binary.comparison.loose_not_equal', 'loose_not_equal'>,
 			expression_binary_comparison_loose_not_equal$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.comparison.loose_not_equal']
+	| NodeInput<TypeScriptMap, 'expression.binary.comparison.loose_not_equal'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.comparison.not_equal'>,
 			expression_binary_comparison_not_equal$Slots
@@ -9334,19 +9350,19 @@ type _I71 =
 			TailInput<TypeScriptMap, 'expression.binary.comparison.not_equal', 'not_equal'>,
 			expression_binary_comparison_not_equal$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.comparison.not_equal']
+	| NodeInput<TypeScriptMap, 'expression.binary.comparison.not_equal'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.logical.and'>, expression_binary_logical_and$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'expression.binary.logical.and', 'logical.and'>,
 			expression_binary_logical_and$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.logical.and']
+	| NodeInput<TypeScriptMap, 'expression.binary.logical.and'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.logical.or'>, expression_binary_logical_or$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.binary.logical.or', 'logical.or'>, expression_binary_logical_or$Slots>
-	| TypeScriptMap['nodes']['expression.binary.logical.or']
+	| NodeInput<TypeScriptMap, 'expression.binary.logical.or'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.membership.in'>, expression_binary_membership_in$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.binary.membership.in', 'in'>, expression_binary_membership_in$Slots>
-	| TypeScriptMap['nodes']['expression.binary.membership.in']
+	| NodeInput<TypeScriptMap, 'expression.binary.membership.in'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.membership.instanceof'>,
 			expression_binary_membership_instanceof$Slots
@@ -9355,13 +9371,13 @@ type _I71 =
 			TailInput<TypeScriptMap, 'expression.binary.membership.instanceof', 'instanceof'>,
 			expression_binary_membership_instanceof$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.membership.instanceof']
+	| NodeInput<TypeScriptMap, 'expression.binary.membership.instanceof'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.shift.left'>, expression_binary_shift_left$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.binary.shift.left', 'left'>, expression_binary_shift_left$Slots>
-	| TypeScriptMap['nodes']['expression.binary.shift.left']
+	| NodeInput<TypeScriptMap, 'expression.binary.shift.left'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.shift.right'>, expression_binary_shift_right$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.binary.shift.right', 'right'>, expression_binary_shift_right$Slots>
-	| TypeScriptMap['nodes']['expression.binary.shift.right']
+	| NodeInput<TypeScriptMap, 'expression.binary.shift.right'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.shift.right_unsigned'>,
 			expression_binary_shift_right_unsigned$Slots
@@ -9370,25 +9386,25 @@ type _I71 =
 			TailInput<TypeScriptMap, 'expression.binary.shift.right_unsigned', 'right_unsigned'>,
 			expression_binary_shift_right_unsigned$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.shift.right_unsigned']
+	| NodeInput<TypeScriptMap, 'expression.binary.shift.right_unsigned'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call'>, expression_call$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call', 'call'>, expression_call$Slots>
-	| TypeScriptMap['nodes']['expression.call']
+	| NodeInput<TypeScriptMap, 'expression.call'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.construct'>, expression_call_construct$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call.construct', 'construct'>, expression_call_construct$Slots>
-	| TypeScriptMap['nodes']['expression.call.construct']
+	| NodeInput<TypeScriptMap, 'expression.call.construct'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.construct.bare'>, expression_call_construct_bare$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call.construct.bare', 'bare'>, expression_call_construct_bare$Slots>
-	| TypeScriptMap['nodes']['expression.call.construct.bare']
+	| NodeInput<TypeScriptMap, 'expression.call.construct.bare'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.member'>, expression_call_member$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call.member', 'call.member'>, expression_call_member$Slots>
-	| TypeScriptMap['nodes']['expression.call.member']
+	| NodeInput<TypeScriptMap, 'expression.call.member'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.template'>, expression_call_template$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call.template', 'template'>, expression_call_template$Slots>
-	| TypeScriptMap['nodes']['expression.call.template']
+	| NodeInput<TypeScriptMap, 'expression.call.template'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.assertion'>, expression_cast_assertion$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.assertion', 'assertion'>, expression_cast_assertion$Slots>
-	| TypeScriptMap['nodes']['expression.cast.assertion']
+	| NodeInput<TypeScriptMap, 'expression.cast.assertion'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.cast.assertion.angle_bracket'>,
 			expression_cast_assertion_angle_bracket$Slots
@@ -9397,28 +9413,28 @@ type _I71 =
 			TailInput<TypeScriptMap, 'expression.cast.assertion.angle_bracket', 'angle_bracket'>,
 			expression_cast_assertion_angle_bracket$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.cast.assertion.angle_bracket']
+	| NodeInput<TypeScriptMap, 'expression.cast.assertion.angle_bracket'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.non_null'>, expression_cast_non_null$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.non_null', 'non_null'>, expression_cast_non_null$Slots>
-	| TypeScriptMap['nodes']['expression.cast.non_null']
+	| NodeInput<TypeScriptMap, 'expression.cast.non_null'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.satisfies'>, expression_cast_satisfies$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.satisfies', 'satisfies'>, expression_cast_satisfies$Slots>
-	| TypeScriptMap['nodes']['expression.cast.satisfies']
+	| NodeInput<TypeScriptMap, 'expression.cast.satisfies'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.class'>, expression_class$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.class', 'class'>, expression_class$Slots>
-	| TypeScriptMap['nodes']['expression.class']
+	| NodeInput<TypeScriptMap, 'expression.class'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.collection.list'>, expression_collection_list$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.collection.list', 'list'>, expression_collection_list$Slots>
-	| TypeScriptMap['nodes']['expression.collection.list']
+	| NodeInput<TypeScriptMap, 'expression.collection.list'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.collection.object'>, expression_collection_object$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.collection.object', 'object'>, expression_collection_object$Slots>
-	| TypeScriptMap['nodes']['expression.collection.object']
+	| NodeInput<TypeScriptMap, 'expression.collection.object'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.conditional'>, expression_conditional$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.conditional', 'conditional'>, expression_conditional$Slots>
-	| TypeScriptMap['nodes']['expression.conditional']
+	| NodeInput<TypeScriptMap, 'expression.conditional'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.function'>, expression_function$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.function', 'function'>, expression_function$Slots>
-	| TypeScriptMap['nodes']['expression.function']
+	| NodeInput<TypeScriptMap, 'expression.function'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>,
 			expression_instantiation$Slots
@@ -9427,114 +9443,114 @@ type _I71 =
 			TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation', 'instantiation_expression'>,
 			expression_instantiation$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.instantiation']
+	| NodeInput<TypeScriptMap, 'expression.instantiation'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
-	| TypeScriptMap['nodes']['expression.lambda']
+	| NodeInput<TypeScriptMap, 'expression.lambda'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
-	| TypeScriptMap['nodes']['expression.member']
+	| NodeInput<TypeScriptMap, 'expression.member'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
-	| TypeScriptMap['nodes']['expression.parenthesized']
+	| NodeInput<TypeScriptMap, 'expression.parenthesized'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.sequence'>, expression_sequence$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.sequence', 'sequence'>, expression_sequence$Slots>
-	| TypeScriptMap['nodes']['expression.sequence']
+	| NodeInput<TypeScriptMap, 'expression.sequence'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.subscript'>, expression_subscript$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
-	| TypeScriptMap['nodes']['expression.subscript']
+	| NodeInput<TypeScriptMap, 'expression.subscript'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.bitwise_not'>, expression_unary_bitwise_not$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'expression.unary.bitwise_not', 'bitwise_not'>,
 			expression_unary_bitwise_not$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.unary.bitwise_not']
+	| NodeInput<TypeScriptMap, 'expression.unary.bitwise_not'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.delete'>, expression_unary_delete$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.unary.delete', 'delete'>, expression_unary_delete$Slots>
-	| TypeScriptMap['nodes']['expression.unary.delete']
+	| NodeInput<TypeScriptMap, 'expression.unary.delete'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.negation'>, expression_unary_negation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.unary.negation', 'negation'>, expression_unary_negation$Slots>
-	| TypeScriptMap['nodes']['expression.unary.negation']
+	| NodeInput<TypeScriptMap, 'expression.unary.negation'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.not'>, expression_unary_not$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.unary.not', 'not'>, expression_unary_not$Slots>
-	| TypeScriptMap['nodes']['expression.unary.not']
+	| NodeInput<TypeScriptMap, 'expression.unary.not'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.plus'>, expression_unary_plus$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.unary.plus', 'plus'>, expression_unary_plus$Slots>
-	| TypeScriptMap['nodes']['expression.unary.plus']
+	| NodeInput<TypeScriptMap, 'expression.unary.plus'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.typeof'>, expression_unary_typeof$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.unary.typeof', 'typeof'>, expression_unary_typeof$Slots>
-	| TypeScriptMap['nodes']['expression.unary.typeof']
+	| NodeInput<TypeScriptMap, 'expression.unary.typeof'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.void'>, expression_unary_void$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.unary.void', 'void'>, expression_unary_void$Slots>
-	| TypeScriptMap['nodes']['expression.unary.void']
+	| NodeInput<TypeScriptMap, 'expression.unary.void'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.update.decrement'>, expression_update_decrement$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.update.decrement', 'decrement'>, expression_update_decrement$Slots>
-	| TypeScriptMap['nodes']['expression.update.decrement']
+	| NodeInput<TypeScriptMap, 'expression.update.decrement'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.update.increment'>, expression_update_increment$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.update.increment', 'increment'>, expression_update_increment$Slots>
-	| TypeScriptMap['nodes']['expression.update.increment']
+	| NodeInput<TypeScriptMap, 'expression.update.increment'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.yield'>, expression_yield$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.yield', 'yield'>, expression_yield$Slots>
-	| TypeScriptMap['nodes']['expression.yield']
+	| NodeInput<TypeScriptMap, 'expression.yield'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.yield.delegate'>, expression_yield_delegate$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.yield.delegate', 'delegate'>, expression_yield_delegate$Slots>
-	| TypeScriptMap['nodes']['expression.yield.delegate']
+	| NodeInput<TypeScriptMap, 'expression.yield.delegate'>
 	| BuildInput<TypeScriptMap, 'identifier.simple'>
 	| TailInput<TypeScriptMap, 'identifier.simple', 'simple' | 'identifier'>
-	| TypeScriptMap['nodes']['identifier.simple']
+	| NodeInput<TypeScriptMap, 'identifier.simple'>
 	| BuildInput<TypeScriptMap, 'literal.boolean.false'>
 	| TailInput<TypeScriptMap, 'literal.boolean.false', 'false'>
-	| TypeScriptMap['nodes']['literal.boolean.false']
+	| NodeInput<TypeScriptMap, 'literal.boolean.false'>
 	| BuildInput<TypeScriptMap, 'literal.boolean.true'>
 	| TailInput<TypeScriptMap, 'literal.boolean.true', 'true'>
-	| TypeScriptMap['nodes']['literal.boolean.true']
+	| NodeInput<TypeScriptMap, 'literal.boolean.true'>
 	| BuildInput<TypeScriptMap, 'literal.null'>
 	| TailInput<TypeScriptMap, 'literal.null', 'null'>
-	| TypeScriptMap['nodes']['literal.null']
+	| NodeInput<TypeScriptMap, 'literal.null'>
 	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
 	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
-	| TypeScriptMap['nodes']['literal.null.undefined']
+	| NodeInput<TypeScriptMap, 'literal.null.undefined'>
 	| BuildInput<TypeScriptMap, 'literal.number.float'>
 	| TailInput<TypeScriptMap, 'literal.number.float', 'float'>
-	| TypeScriptMap['nodes']['literal.number.float']
+	| NodeInput<TypeScriptMap, 'literal.number.float'>
 	| BuildInput<TypeScriptMap, 'literal.number.float.leading_point'>
 	| TailInput<TypeScriptMap, 'literal.number.float.leading_point', 'leading_point'>
-	| TypeScriptMap['nodes']['literal.number.float.leading_point']
+	| NodeInput<TypeScriptMap, 'literal.number.float.leading_point'>
 	| BuildInput<TypeScriptMap, 'literal.number.float.scientific'>
 	| TailInput<TypeScriptMap, 'literal.number.float.scientific', 'scientific'>
-	| TypeScriptMap['nodes']['literal.number.float.scientific']
+	| NodeInput<TypeScriptMap, 'literal.number.float.scientific'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer'>
 	| TailInput<TypeScriptMap, 'literal.number.integer', 'integer'>
-	| TypeScriptMap['nodes']['literal.number.integer']
+	| NodeInput<TypeScriptMap, 'literal.number.integer'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.big'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.big', 'big'>
-	| TypeScriptMap['nodes']['literal.number.integer.big']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.big'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.big.binary'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.big.binary', 'big.binary'>
-	| TypeScriptMap['nodes']['literal.number.integer.big.binary']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.big.binary'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.big.hex'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.big.hex', 'big.hex'>
-	| TypeScriptMap['nodes']['literal.number.integer.big.hex']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.big.hex'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.big.octal'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.big.octal', 'big.octal'>
-	| TypeScriptMap['nodes']['literal.number.integer.big.octal']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.big.octal'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.binary'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.binary', 'integer.binary'>
-	| TypeScriptMap['nodes']['literal.number.integer.binary']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.binary'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.hex'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.hex', 'integer.hex'>
-	| TypeScriptMap['nodes']['literal.number.integer.hex']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.hex'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.octal'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.octal', 'integer.octal'>
-	| TypeScriptMap['nodes']['literal.number.integer.octal']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.octal'>
 	| BuildInput<TypeScriptMap, 'literal.regex'>
 	| TailInput<TypeScriptMap, 'literal.regex', 'regex'>
-	| TypeScriptMap['nodes']['literal.regex']
+	| NodeInput<TypeScriptMap, 'literal.regex'>
 	| BuildInput<TypeScriptMap, 'literal.string'>
 	| TailInput<TypeScriptMap, 'literal.string', 'string'>
-	| TypeScriptMap['nodes']['literal.string']
+	| NodeInput<TypeScriptMap, 'literal.string'>
 	| ArmInput<BuildInput<TypeScriptMap, 'literal.string.interpolated'>, literal_string_interpolated$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'literal.string.interpolated', 'interpolated'>, literal_string_interpolated$Slots>
-	| TypeScriptMap['nodes']['literal.string.interpolated']
+	| NodeInput<TypeScriptMap, 'literal.string.interpolated'>
 	| {
 			readonly $path: 'literal.number';
 			readonly $value: number | bigint;
@@ -9549,7 +9565,7 @@ type _I72 =
 			TailInput<TypeScriptMap, 'declaration.variable', 'variable', 'for_declaration_disposable'>,
 			declaration_variable$452$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.variable']
+	| NodeInput<TypeScriptMap, 'declaration.variable'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.variable.constant', 'for_declaration_block_scoped'>,
 			declaration_variable_constant$451$Slots
@@ -9558,7 +9574,7 @@ type _I72 =
 			TailInput<TypeScriptMap, 'declaration.variable.constant', 'constant', 'for_declaration_block_scoped'>,
 			declaration_variable_constant$451$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.variable.constant']
+	| NodeInput<TypeScriptMap, 'declaration.variable.constant'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.variable.reassignable', 'for_declaration_block_scoped'>,
 			declaration_variable_reassignable$451$Slots
@@ -9567,7 +9583,7 @@ type _I72 =
 			TailInput<TypeScriptMap, 'declaration.variable.reassignable', 'reassignable', 'for_declaration_block_scoped'>,
 			declaration_variable_reassignable$451$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.variable.reassignable']
+	| NodeInput<TypeScriptMap, 'declaration.variable.reassignable'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.variable.reassignable.function_scoped', 'for_declaration_function_scoped'>,
 			declaration_variable_reassignable_function_scoped$450$Slots
@@ -9581,31 +9597,31 @@ type _I72 =
 			>,
 			declaration_variable_reassignable_function_scoped$450$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.variable.reassignable.function_scoped']
+	| NodeInput<TypeScriptMap, 'declaration.variable.reassignable.function_scoped'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.non_null'>, expression_cast_non_null$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.non_null', 'non_null'>, expression_cast_non_null$Slots>
-	| TypeScriptMap['nodes']['expression.cast.non_null']
+	| NodeInput<TypeScriptMap, 'expression.cast.non_null'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.member', 'member'>, expression_member$Slots>
-	| TypeScriptMap['nodes']['expression.member']
+	| NodeInput<TypeScriptMap, 'expression.member'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
-	| TypeScriptMap['nodes']['expression.parenthesized']
+	| NodeInput<TypeScriptMap, 'expression.parenthesized'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.subscript'>, expression_subscript$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
-	| TypeScriptMap['nodes']['expression.subscript']
+	| NodeInput<TypeScriptMap, 'expression.subscript'>
 	| BuildInput<TypeScriptMap, 'identifier.simple'>
 	| TailInput<TypeScriptMap, 'identifier.simple', 'simple' | 'identifier'>
-	| TypeScriptMap['nodes']['identifier.simple']
+	| NodeInput<TypeScriptMap, 'identifier.simple'>
 	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
 	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
-	| TypeScriptMap['nodes']['literal.null.undefined']
+	| NodeInput<TypeScriptMap, 'literal.null.undefined'>
 	| ArmInput<BuildInput<TypeScriptMap, 'pattern.expression.collection.list'>, pattern_expression_collection_list$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'pattern.expression.collection.list', 'list'>,
 			pattern_expression_collection_list$Slots
 	  >
-	| TypeScriptMap['nodes']['pattern.expression.collection.list']
+	| NodeInput<TypeScriptMap, 'pattern.expression.collection.list'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'pattern.expression.collection.object'>,
 			pattern_expression_collection_object$Slots
@@ -9614,7 +9630,7 @@ type _I72 =
 			TailInput<TypeScriptMap, 'pattern.expression.collection.object', 'object'>,
 			pattern_expression_collection_object$Slots
 	  >
-	| TypeScriptMap['nodes']['pattern.expression.collection.object'];
+	| NodeInput<TypeScriptMap, 'pattern.expression.collection.object'>;
 type _I73 =
 	| ';'
 	| 'import.meta'
@@ -9632,19 +9648,19 @@ type _I73 =
 	| number
 	| true
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.function'>, declaration_function$Slots>
-	| TypeScriptMap['nodes']['declaration.function']
+	| NodeInput<TypeScriptMap, 'declaration.function'>
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.function.signature'>, declaration_function_signature$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'declaration.function.signature', 'signature'>,
 			declaration_function_signature$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.function.signature']
+	| NodeInput<TypeScriptMap, 'declaration.function.signature'>
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.type.class'>, declaration_type_class$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.type.class', 'type.class'>, declaration_type_class$Slots>
-	| TypeScriptMap['nodes']['declaration.type.class']
+	| NodeInput<TypeScriptMap, 'declaration.type.class'>
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.type.enum'>, declaration_type_enum$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.type.enum', 'enum'>, declaration_type_enum$Slots>
-	| TypeScriptMap['nodes']['declaration.type.enum']
+	| NodeInput<TypeScriptMap, 'declaration.type.enum'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.variable.reassignable.function_scoped', 'variable_declaration'>,
 			declaration_variable_reassignable_function_scoped$Slots
@@ -9658,22 +9674,22 @@ type _I73 =
 			>,
 			declaration_variable_reassignable_function_scoped$Slots
 	  >
-	| TypeScriptMap['nodes']['declaration.variable.reassignable.function_scoped']
+	| NodeInput<TypeScriptMap, 'declaration.variable.reassignable.function_scoped'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.assignment'>, expression_assignment$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.assignment', 'assignment'>, expression_assignment$Slots>
-	| TypeScriptMap['nodes']['expression.assignment']
+	| NodeInput<TypeScriptMap, 'expression.assignment'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.assignment.compound.add'>, expression_assignment_compound_add$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'expression.assignment.compound.add', 'compound.add'>,
 			expression_assignment_compound_add$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.add']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.add'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.assignment.compound.and'>, expression_assignment_compound_and$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'expression.assignment.compound.and', 'compound.and'>,
 			expression_assignment_compound_and$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.and']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.and'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.bitwise_and'>,
 			expression_assignment_compound_bitwise_and$Slots
@@ -9682,7 +9698,7 @@ type _I73 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.bitwise_and', 'bitwise_and'>,
 			expression_assignment_compound_bitwise_and$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.bitwise_and']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.bitwise_and'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.bitwise_or'>,
 			expression_assignment_compound_bitwise_or$Slots
@@ -9691,7 +9707,7 @@ type _I73 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.bitwise_or', 'bitwise_or'>,
 			expression_assignment_compound_bitwise_or$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.bitwise_or']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.bitwise_or'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.bitwise_xor'>,
 			expression_assignment_compound_bitwise_xor$Slots
@@ -9700,7 +9716,7 @@ type _I73 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.bitwise_xor', 'bitwise_xor'>,
 			expression_assignment_compound_bitwise_xor$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.bitwise_xor']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.bitwise_xor'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.coalesce'>,
 			expression_assignment_compound_coalesce$Slots
@@ -9709,7 +9725,7 @@ type _I73 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.coalesce', 'compound.coalesce'>,
 			expression_assignment_compound_coalesce$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.coalesce']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.coalesce'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.divide'>,
 			expression_assignment_compound_divide$Slots
@@ -9718,7 +9734,7 @@ type _I73 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.divide', 'compound.divide'>,
 			expression_assignment_compound_divide$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.divide']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.divide'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.exponent'>,
 			expression_assignment_compound_exponent$Slots
@@ -9727,7 +9743,7 @@ type _I73 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.exponent', 'compound.exponent'>,
 			expression_assignment_compound_exponent$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.exponent']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.exponent'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.modulo'>,
 			expression_assignment_compound_modulo$Slots
@@ -9736,7 +9752,7 @@ type _I73 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.modulo', 'compound.modulo'>,
 			expression_assignment_compound_modulo$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.modulo']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.modulo'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.multiply'>,
 			expression_assignment_compound_multiply$Slots
@@ -9745,13 +9761,13 @@ type _I73 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.multiply', 'compound.multiply'>,
 			expression_assignment_compound_multiply$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.multiply']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.multiply'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.assignment.compound.or'>, expression_assignment_compound_or$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'expression.assignment.compound.or', 'compound.or'>,
 			expression_assignment_compound_or$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.or']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.or'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.shift_left'>,
 			expression_assignment_compound_shift_left$Slots
@@ -9760,7 +9776,7 @@ type _I73 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.shift_left', 'shift_left'>,
 			expression_assignment_compound_shift_left$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.shift_left']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.shift_left'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.shift_right'>,
 			expression_assignment_compound_shift_right$Slots
@@ -9769,7 +9785,7 @@ type _I73 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.shift_right', 'shift_right'>,
 			expression_assignment_compound_shift_right$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.shift_right']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.shift_right'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.shift_right_unsigned'>,
 			expression_assignment_compound_shift_right_unsigned$Slots
@@ -9778,7 +9794,7 @@ type _I73 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.shift_right_unsigned', 'shift_right_unsigned'>,
 			expression_assignment_compound_shift_right_unsigned$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.shift_right_unsigned']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.shift_right_unsigned'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.assignment.compound.subtract'>,
 			expression_assignment_compound_subtract$Slots
@@ -9787,16 +9803,16 @@ type _I73 =
 			TailInput<TypeScriptMap, 'expression.assignment.compound.subtract', 'compound.subtract'>,
 			expression_assignment_compound_subtract$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.subtract']
+	| NodeInput<TypeScriptMap, 'expression.assignment.compound.subtract'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.await'>, expression_await$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.await', 'await'>, expression_await$Slots>
-	| TypeScriptMap['nodes']['expression.await']
+	| NodeInput<TypeScriptMap, 'expression.await'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.arithmetic.add'>, expression_binary_arithmetic_add$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'expression.binary.arithmetic.add', 'arithmetic.add'>,
 			expression_binary_arithmetic_add$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.arithmetic.add']
+	| NodeInput<TypeScriptMap, 'expression.binary.arithmetic.add'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.arithmetic.divide'>,
 			expression_binary_arithmetic_divide$Slots
@@ -9805,7 +9821,7 @@ type _I73 =
 			TailInput<TypeScriptMap, 'expression.binary.arithmetic.divide', 'arithmetic.divide'>,
 			expression_binary_arithmetic_divide$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.arithmetic.divide']
+	| NodeInput<TypeScriptMap, 'expression.binary.arithmetic.divide'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.arithmetic.exponent'>,
 			expression_binary_arithmetic_exponent$Slots
@@ -9814,7 +9830,7 @@ type _I73 =
 			TailInput<TypeScriptMap, 'expression.binary.arithmetic.exponent', 'arithmetic.exponent'>,
 			expression_binary_arithmetic_exponent$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.arithmetic.exponent']
+	| NodeInput<TypeScriptMap, 'expression.binary.arithmetic.exponent'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.arithmetic.modulo'>,
 			expression_binary_arithmetic_modulo$Slots
@@ -9823,7 +9839,7 @@ type _I73 =
 			TailInput<TypeScriptMap, 'expression.binary.arithmetic.modulo', 'arithmetic.modulo'>,
 			expression_binary_arithmetic_modulo$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.arithmetic.modulo']
+	| NodeInput<TypeScriptMap, 'expression.binary.arithmetic.modulo'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.arithmetic.multiply'>,
 			expression_binary_arithmetic_multiply$Slots
@@ -9832,7 +9848,7 @@ type _I73 =
 			TailInput<TypeScriptMap, 'expression.binary.arithmetic.multiply', 'arithmetic.multiply'>,
 			expression_binary_arithmetic_multiply$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.arithmetic.multiply']
+	| NodeInput<TypeScriptMap, 'expression.binary.arithmetic.multiply'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.arithmetic.subtract'>,
 			expression_binary_arithmetic_subtract$Slots
@@ -9841,31 +9857,31 @@ type _I73 =
 			TailInput<TypeScriptMap, 'expression.binary.arithmetic.subtract', 'arithmetic.subtract'>,
 			expression_binary_arithmetic_subtract$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.arithmetic.subtract']
+	| NodeInput<TypeScriptMap, 'expression.binary.arithmetic.subtract'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.bitwise.and'>, expression_binary_bitwise_and$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'expression.binary.bitwise.and', 'bitwise.and'>,
 			expression_binary_bitwise_and$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.bitwise.and']
+	| NodeInput<TypeScriptMap, 'expression.binary.bitwise.and'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.bitwise.or'>, expression_binary_bitwise_or$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.binary.bitwise.or', 'bitwise.or'>, expression_binary_bitwise_or$Slots>
-	| TypeScriptMap['nodes']['expression.binary.bitwise.or']
+	| NodeInput<TypeScriptMap, 'expression.binary.bitwise.or'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.bitwise.xor'>, expression_binary_bitwise_xor$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.binary.bitwise.xor', 'xor'>, expression_binary_bitwise_xor$Slots>
-	| TypeScriptMap['nodes']['expression.binary.bitwise.xor']
+	| NodeInput<TypeScriptMap, 'expression.binary.bitwise.xor'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.coalesce'>, expression_binary_coalesce$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'expression.binary.coalesce', 'binary.coalesce'>,
 			expression_binary_coalesce$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.coalesce']
+	| NodeInput<TypeScriptMap, 'expression.binary.coalesce'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.comparison.equal'>, expression_binary_comparison_equal$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'expression.binary.comparison.equal', 'equal'>,
 			expression_binary_comparison_equal$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.comparison.equal']
+	| NodeInput<TypeScriptMap, 'expression.binary.comparison.equal'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.comparison.greater'>,
 			expression_binary_comparison_greater$Slots
@@ -9874,7 +9890,7 @@ type _I73 =
 			TailInput<TypeScriptMap, 'expression.binary.comparison.greater', 'greater'>,
 			expression_binary_comparison_greater$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.comparison.greater']
+	| NodeInput<TypeScriptMap, 'expression.binary.comparison.greater'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.comparison.greater_equal'>,
 			expression_binary_comparison_greater_equal$Slots
@@ -9883,13 +9899,13 @@ type _I73 =
 			TailInput<TypeScriptMap, 'expression.binary.comparison.greater_equal', 'greater_equal'>,
 			expression_binary_comparison_greater_equal$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.comparison.greater_equal']
+	| NodeInput<TypeScriptMap, 'expression.binary.comparison.greater_equal'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.comparison.less'>, expression_binary_comparison_less$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'expression.binary.comparison.less', 'less'>,
 			expression_binary_comparison_less$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.comparison.less']
+	| NodeInput<TypeScriptMap, 'expression.binary.comparison.less'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.comparison.less_equal'>,
 			expression_binary_comparison_less_equal$Slots
@@ -9898,7 +9914,7 @@ type _I73 =
 			TailInput<TypeScriptMap, 'expression.binary.comparison.less_equal', 'less_equal'>,
 			expression_binary_comparison_less_equal$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.comparison.less_equal']
+	| NodeInput<TypeScriptMap, 'expression.binary.comparison.less_equal'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.comparison.loose_equal'>,
 			expression_binary_comparison_loose_equal$Slots
@@ -9907,7 +9923,7 @@ type _I73 =
 			TailInput<TypeScriptMap, 'expression.binary.comparison.loose_equal', 'loose_equal'>,
 			expression_binary_comparison_loose_equal$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.comparison.loose_equal']
+	| NodeInput<TypeScriptMap, 'expression.binary.comparison.loose_equal'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.comparison.loose_not_equal'>,
 			expression_binary_comparison_loose_not_equal$Slots
@@ -9916,7 +9932,7 @@ type _I73 =
 			TailInput<TypeScriptMap, 'expression.binary.comparison.loose_not_equal', 'loose_not_equal'>,
 			expression_binary_comparison_loose_not_equal$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.comparison.loose_not_equal']
+	| NodeInput<TypeScriptMap, 'expression.binary.comparison.loose_not_equal'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.comparison.not_equal'>,
 			expression_binary_comparison_not_equal$Slots
@@ -9925,19 +9941,19 @@ type _I73 =
 			TailInput<TypeScriptMap, 'expression.binary.comparison.not_equal', 'not_equal'>,
 			expression_binary_comparison_not_equal$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.comparison.not_equal']
+	| NodeInput<TypeScriptMap, 'expression.binary.comparison.not_equal'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.logical.and'>, expression_binary_logical_and$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'expression.binary.logical.and', 'logical.and'>,
 			expression_binary_logical_and$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.logical.and']
+	| NodeInput<TypeScriptMap, 'expression.binary.logical.and'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.logical.or'>, expression_binary_logical_or$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.binary.logical.or', 'logical.or'>, expression_binary_logical_or$Slots>
-	| TypeScriptMap['nodes']['expression.binary.logical.or']
+	| NodeInput<TypeScriptMap, 'expression.binary.logical.or'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.membership.in'>, expression_binary_membership_in$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.binary.membership.in', 'in'>, expression_binary_membership_in$Slots>
-	| TypeScriptMap['nodes']['expression.binary.membership.in']
+	| NodeInput<TypeScriptMap, 'expression.binary.membership.in'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.membership.instanceof'>,
 			expression_binary_membership_instanceof$Slots
@@ -9946,13 +9962,13 @@ type _I73 =
 			TailInput<TypeScriptMap, 'expression.binary.membership.instanceof', 'instanceof'>,
 			expression_binary_membership_instanceof$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.membership.instanceof']
+	| NodeInput<TypeScriptMap, 'expression.binary.membership.instanceof'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.shift.left'>, expression_binary_shift_left$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.binary.shift.left', 'left'>, expression_binary_shift_left$Slots>
-	| TypeScriptMap['nodes']['expression.binary.shift.left']
+	| NodeInput<TypeScriptMap, 'expression.binary.shift.left'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.shift.right'>, expression_binary_shift_right$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.binary.shift.right', 'right'>, expression_binary_shift_right$Slots>
-	| TypeScriptMap['nodes']['expression.binary.shift.right']
+	| NodeInput<TypeScriptMap, 'expression.binary.shift.right'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.binary.shift.right_unsigned'>,
 			expression_binary_shift_right_unsigned$Slots
@@ -9961,25 +9977,25 @@ type _I73 =
 			TailInput<TypeScriptMap, 'expression.binary.shift.right_unsigned', 'right_unsigned'>,
 			expression_binary_shift_right_unsigned$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.binary.shift.right_unsigned']
+	| NodeInput<TypeScriptMap, 'expression.binary.shift.right_unsigned'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call'>, expression_call$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call', 'call'>, expression_call$Slots>
-	| TypeScriptMap['nodes']['expression.call']
+	| NodeInput<TypeScriptMap, 'expression.call'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.construct'>, expression_call_construct$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call.construct', 'construct'>, expression_call_construct$Slots>
-	| TypeScriptMap['nodes']['expression.call.construct']
+	| NodeInput<TypeScriptMap, 'expression.call.construct'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.construct.bare'>, expression_call_construct_bare$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call.construct.bare', 'bare'>, expression_call_construct_bare$Slots>
-	| TypeScriptMap['nodes']['expression.call.construct.bare']
+	| NodeInput<TypeScriptMap, 'expression.call.construct.bare'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.member'>, expression_call_member$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call.member', 'call.member'>, expression_call_member$Slots>
-	| TypeScriptMap['nodes']['expression.call.member']
+	| NodeInput<TypeScriptMap, 'expression.call.member'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.template'>, expression_call_template$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call.template', 'template'>, expression_call_template$Slots>
-	| TypeScriptMap['nodes']['expression.call.template']
+	| NodeInput<TypeScriptMap, 'expression.call.template'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.assertion'>, expression_cast_assertion$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.assertion', 'assertion'>, expression_cast_assertion$Slots>
-	| TypeScriptMap['nodes']['expression.cast.assertion']
+	| NodeInput<TypeScriptMap, 'expression.cast.assertion'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.cast.assertion.angle_bracket'>,
 			expression_cast_assertion_angle_bracket$Slots
@@ -9988,26 +10004,26 @@ type _I73 =
 			TailInput<TypeScriptMap, 'expression.cast.assertion.angle_bracket', 'angle_bracket'>,
 			expression_cast_assertion_angle_bracket$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.cast.assertion.angle_bracket']
+	| NodeInput<TypeScriptMap, 'expression.cast.assertion.angle_bracket'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.non_null'>, expression_cast_non_null$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.non_null', 'non_null'>, expression_cast_non_null$Slots>
-	| TypeScriptMap['nodes']['expression.cast.non_null']
+	| NodeInput<TypeScriptMap, 'expression.cast.non_null'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.satisfies'>, expression_cast_satisfies$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.satisfies', 'satisfies'>, expression_cast_satisfies$Slots>
-	| TypeScriptMap['nodes']['expression.cast.satisfies']
+	| NodeInput<TypeScriptMap, 'expression.cast.satisfies'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.class'>, expression_class$Slots>
-	| TypeScriptMap['nodes']['expression.class']
+	| NodeInput<TypeScriptMap, 'expression.class'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.collection.list'>, expression_collection_list$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.collection.list', 'list'>, expression_collection_list$Slots>
-	| TypeScriptMap['nodes']['expression.collection.list']
+	| NodeInput<TypeScriptMap, 'expression.collection.list'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.collection.object'>, expression_collection_object$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.collection.object', 'object'>, expression_collection_object$Slots>
-	| TypeScriptMap['nodes']['expression.collection.object']
+	| NodeInput<TypeScriptMap, 'expression.collection.object'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.conditional'>, expression_conditional$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.conditional', 'conditional'>, expression_conditional$Slots>
-	| TypeScriptMap['nodes']['expression.conditional']
+	| NodeInput<TypeScriptMap, 'expression.conditional'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.function'>, expression_function$Slots>
-	| TypeScriptMap['nodes']['expression.function']
+	| NodeInput<TypeScriptMap, 'expression.function'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>,
 			expression_instantiation$Slots
@@ -10016,183 +10032,183 @@ type _I73 =
 			TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation', 'instantiation_expression'>,
 			expression_instantiation$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.instantiation']
+	| NodeInput<TypeScriptMap, 'expression.instantiation'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
-	| TypeScriptMap['nodes']['expression.lambda']
+	| NodeInput<TypeScriptMap, 'expression.lambda'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
-	| TypeScriptMap['nodes']['expression.member']
+	| NodeInput<TypeScriptMap, 'expression.member'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
-	| TypeScriptMap['nodes']['expression.parenthesized']
+	| NodeInput<TypeScriptMap, 'expression.parenthesized'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.sequence'>, expression_sequence$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.sequence', 'sequence'>, expression_sequence$Slots>
-	| TypeScriptMap['nodes']['expression.sequence']
+	| NodeInput<TypeScriptMap, 'expression.sequence'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.subscript'>, expression_subscript$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
-	| TypeScriptMap['nodes']['expression.subscript']
+	| NodeInput<TypeScriptMap, 'expression.subscript'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.bitwise_not'>, expression_unary_bitwise_not$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'expression.unary.bitwise_not', 'bitwise_not'>,
 			expression_unary_bitwise_not$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.unary.bitwise_not']
+	| NodeInput<TypeScriptMap, 'expression.unary.bitwise_not'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.delete'>, expression_unary_delete$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.unary.delete', 'delete'>, expression_unary_delete$Slots>
-	| TypeScriptMap['nodes']['expression.unary.delete']
+	| NodeInput<TypeScriptMap, 'expression.unary.delete'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.negation'>, expression_unary_negation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.unary.negation', 'negation'>, expression_unary_negation$Slots>
-	| TypeScriptMap['nodes']['expression.unary.negation']
+	| NodeInput<TypeScriptMap, 'expression.unary.negation'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.not'>, expression_unary_not$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.unary.not', 'not'>, expression_unary_not$Slots>
-	| TypeScriptMap['nodes']['expression.unary.not']
+	| NodeInput<TypeScriptMap, 'expression.unary.not'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.plus'>, expression_unary_plus$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.unary.plus', 'plus'>, expression_unary_plus$Slots>
-	| TypeScriptMap['nodes']['expression.unary.plus']
+	| NodeInput<TypeScriptMap, 'expression.unary.plus'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.typeof'>, expression_unary_typeof$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.unary.typeof', 'typeof'>, expression_unary_typeof$Slots>
-	| TypeScriptMap['nodes']['expression.unary.typeof']
+	| NodeInput<TypeScriptMap, 'expression.unary.typeof'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.void'>, expression_unary_void$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.unary.void', 'void'>, expression_unary_void$Slots>
-	| TypeScriptMap['nodes']['expression.unary.void']
+	| NodeInput<TypeScriptMap, 'expression.unary.void'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.update.decrement'>, expression_update_decrement$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.update.decrement', 'decrement'>, expression_update_decrement$Slots>
-	| TypeScriptMap['nodes']['expression.update.decrement']
+	| NodeInput<TypeScriptMap, 'expression.update.decrement'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.update.increment'>, expression_update_increment$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.update.increment', 'increment'>, expression_update_increment$Slots>
-	| TypeScriptMap['nodes']['expression.update.increment']
+	| NodeInput<TypeScriptMap, 'expression.update.increment'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.yield'>, expression_yield$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.yield', 'yield'>, expression_yield$Slots>
-	| TypeScriptMap['nodes']['expression.yield']
+	| NodeInput<TypeScriptMap, 'expression.yield'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.yield.delegate'>, expression_yield_delegate$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.yield.delegate', 'delegate'>, expression_yield_delegate$Slots>
-	| TypeScriptMap['nodes']['expression.yield.delegate']
+	| NodeInput<TypeScriptMap, 'expression.yield.delegate'>
 	| BuildInput<TypeScriptMap, 'identifier.simple'>
 	| TailInput<TypeScriptMap, 'identifier.simple', 'simple' | 'identifier'>
-	| TypeScriptMap['nodes']['identifier.simple']
+	| NodeInput<TypeScriptMap, 'identifier.simple'>
 	| BuildInput<TypeScriptMap, 'literal.boolean.false'>
 	| TailInput<TypeScriptMap, 'literal.boolean.false', 'false'>
-	| TypeScriptMap['nodes']['literal.boolean.false']
+	| NodeInput<TypeScriptMap, 'literal.boolean.false'>
 	| BuildInput<TypeScriptMap, 'literal.boolean.true'>
 	| TailInput<TypeScriptMap, 'literal.boolean.true', 'true'>
-	| TypeScriptMap['nodes']['literal.boolean.true']
+	| NodeInput<TypeScriptMap, 'literal.boolean.true'>
 	| BuildInput<TypeScriptMap, 'literal.null'>
 	| TailInput<TypeScriptMap, 'literal.null', 'null'>
-	| TypeScriptMap['nodes']['literal.null']
+	| NodeInput<TypeScriptMap, 'literal.null'>
 	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
 	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
-	| TypeScriptMap['nodes']['literal.null.undefined']
+	| NodeInput<TypeScriptMap, 'literal.null.undefined'>
 	| BuildInput<TypeScriptMap, 'literal.number.float'>
 	| TailInput<TypeScriptMap, 'literal.number.float', 'float'>
-	| TypeScriptMap['nodes']['literal.number.float']
+	| NodeInput<TypeScriptMap, 'literal.number.float'>
 	| BuildInput<TypeScriptMap, 'literal.number.float.leading_point'>
 	| TailInput<TypeScriptMap, 'literal.number.float.leading_point', 'leading_point'>
-	| TypeScriptMap['nodes']['literal.number.float.leading_point']
+	| NodeInput<TypeScriptMap, 'literal.number.float.leading_point'>
 	| BuildInput<TypeScriptMap, 'literal.number.float.scientific'>
 	| TailInput<TypeScriptMap, 'literal.number.float.scientific', 'scientific'>
-	| TypeScriptMap['nodes']['literal.number.float.scientific']
+	| NodeInput<TypeScriptMap, 'literal.number.float.scientific'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer'>
 	| TailInput<TypeScriptMap, 'literal.number.integer', 'integer'>
-	| TypeScriptMap['nodes']['literal.number.integer']
+	| NodeInput<TypeScriptMap, 'literal.number.integer'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.big'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.big', 'big'>
-	| TypeScriptMap['nodes']['literal.number.integer.big']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.big'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.big.binary'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.big.binary', 'big.binary'>
-	| TypeScriptMap['nodes']['literal.number.integer.big.binary']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.big.binary'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.big.hex'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.big.hex', 'big.hex'>
-	| TypeScriptMap['nodes']['literal.number.integer.big.hex']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.big.hex'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.big.octal'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.big.octal', 'big.octal'>
-	| TypeScriptMap['nodes']['literal.number.integer.big.octal']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.big.octal'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.binary'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.binary', 'integer.binary'>
-	| TypeScriptMap['nodes']['literal.number.integer.binary']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.binary'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.hex'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.hex', 'integer.hex'>
-	| TypeScriptMap['nodes']['literal.number.integer.hex']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.hex'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.octal'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.octal', 'integer.octal'>
-	| TypeScriptMap['nodes']['literal.number.integer.octal']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.octal'>
 	| BuildInput<TypeScriptMap, 'literal.regex'>
 	| TailInput<TypeScriptMap, 'literal.regex', 'regex'>
-	| TypeScriptMap['nodes']['literal.regex']
+	| NodeInput<TypeScriptMap, 'literal.regex'>
 	| BuildInput<TypeScriptMap, 'literal.string'>
 	| TailInput<TypeScriptMap, 'literal.string', 'string'>
-	| TypeScriptMap['nodes']['literal.string']
+	| NodeInput<TypeScriptMap, 'literal.string'>
 	| ArmInput<BuildInput<TypeScriptMap, 'literal.string.interpolated'>, literal_string_interpolated$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'literal.string.interpolated', 'interpolated'>, literal_string_interpolated$Slots>
-	| TypeScriptMap['nodes']['literal.string.interpolated']
+	| NodeInput<TypeScriptMap, 'literal.string.interpolated'>
 	| ArmInput<BuildInput<TypeScriptMap, 'statement.block'>, statement_block$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'statement.block', 'block'>, statement_block$Slots>
-	| TypeScriptMap['nodes']['statement.block']
+	| NodeInput<TypeScriptMap, 'statement.block'>
 	| BuildInput<TypeScriptMap, 'statement.break'>
 	| TailInput<TypeScriptMap, 'statement.break', 'break'>
-	| TypeScriptMap['nodes']['statement.break']
+	| NodeInput<TypeScriptMap, 'statement.break'>
 	| BuildInput<TypeScriptMap, 'statement.continue'>
 	| TailInput<TypeScriptMap, 'statement.continue', 'continue'>
-	| TypeScriptMap['nodes']['statement.continue']
+	| NodeInput<TypeScriptMap, 'statement.continue'>
 	| BuildInput<TypeScriptMap, 'statement.debugger'>
 	| TailInput<TypeScriptMap, 'statement.debugger', 'debugger'>
-	| TypeScriptMap['nodes']['statement.debugger']
+	| NodeInput<TypeScriptMap, 'statement.debugger'>
 	| ArmInput<BuildInput<TypeScriptMap, 'statement.if'>, statement_if$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'statement.if', 'if'>, statement_if$Slots>
-	| TypeScriptMap['nodes']['statement.if']
+	| NodeInput<TypeScriptMap, 'statement.if'>
 	| ArmInput<BuildInput<TypeScriptMap, 'statement.labeled'>, statement_labeled$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'statement.labeled', 'labeled'>, statement_labeled$Slots>
-	| TypeScriptMap['nodes']['statement.labeled']
+	| NodeInput<TypeScriptMap, 'statement.labeled'>
 	| ArmInput<BuildInput<TypeScriptMap, 'statement.loop.counted'>, statement_loop_counted$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'statement.loop.counted', 'counted'>, statement_loop_counted$Slots>
-	| TypeScriptMap['nodes']['statement.loop.counted']
+	| NodeInput<TypeScriptMap, 'statement.loop.counted'>
 	| ArmInput<BuildInput<TypeScriptMap, 'statement.loop.do_while'>, statement_loop_do_while$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'statement.loop.do_while', 'do_while'>, statement_loop_do_while$Slots>
-	| TypeScriptMap['nodes']['statement.loop.do_while']
+	| NodeInput<TypeScriptMap, 'statement.loop.do_while'>
 	| ArmInput<BuildInput<TypeScriptMap, 'statement.loop.for_each'>, statement_loop_for_each$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'statement.loop.for_each', 'for_each'>, statement_loop_for_each$Slots>
-	| TypeScriptMap['nodes']['statement.loop.for_each']
+	| NodeInput<TypeScriptMap, 'statement.loop.for_each'>
 	| ArmInput<BuildInput<TypeScriptMap, 'statement.loop.for_each.enumerate'>, statement_loop_for_each_enumerate$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'statement.loop.for_each.enumerate', 'enumerate'>,
 			statement_loop_for_each_enumerate$Slots
 	  >
-	| TypeScriptMap['nodes']['statement.loop.for_each.enumerate']
+	| NodeInput<TypeScriptMap, 'statement.loop.for_each.enumerate'>
 	| ArmInput<BuildInput<TypeScriptMap, 'statement.loop.while'>, statement_loop_while$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'statement.loop.while', 'while'>, statement_loop_while$Slots>
-	| TypeScriptMap['nodes']['statement.loop.while']
+	| NodeInput<TypeScriptMap, 'statement.loop.while'>
 	| ArmInput<BuildInput<TypeScriptMap, 'statement.return'>, statement_return$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'statement.return', 'return'>, statement_return$Slots>
-	| TypeScriptMap['nodes']['statement.return']
+	| NodeInput<TypeScriptMap, 'statement.return'>
 	| ArmInput<BuildInput<TypeScriptMap, 'statement.scope'>, statement_scope$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'statement.scope', 'scope'>, statement_scope$Slots>
-	| TypeScriptMap['nodes']['statement.scope']
+	| NodeInput<TypeScriptMap, 'statement.scope'>
 	| ArmInput<BuildInput<TypeScriptMap, 'statement.switch'>, statement_switch$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'statement.switch', 'switch'>, statement_switch$Slots>
-	| TypeScriptMap['nodes']['statement.switch']
+	| NodeInput<TypeScriptMap, 'statement.switch'>
 	| ArmInput<BuildInput<TypeScriptMap, 'statement.throw'>, statement_throw$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'statement.throw', 'throw'>, statement_throw$Slots>
-	| TypeScriptMap['nodes']['statement.throw']
+	| NodeInput<TypeScriptMap, 'statement.throw'>
 	| ArmInput<BuildInput<TypeScriptMap, 'statement.try'>, statement_try$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'statement.try', 'try'>, statement_try$Slots>
-	| TypeScriptMap['nodes']['statement.try']
+	| NodeInput<TypeScriptMap, 'statement.try'>
 	| {
 			readonly $path: 'literal.number';
 			readonly $value: number | bigint;
 	  };
 type _I74 =
 	| ArmInput<PathInput<TypeScriptMap, 'clause.case.switch'>, clause_case_switch$Slots>
-	| TypeScriptMap['nodes']['clause.case.switch'];
+	| NodeInput<TypeScriptMap, 'clause.case.switch'>;
 type _I75 =
 	| ArmInput<PathInput<TypeScriptMap, 'clause.catch'>, clause_catch$Slots>
-	| TypeScriptMap['nodes']['clause.catch'];
+	| NodeInput<TypeScriptMap, 'clause.catch'>;
 type _I76 =
 	| Text<TypeScriptMap, 'identifier.simple'>
 	| BuildInput<TypeScriptMap, 'identifier.simple'>
 	| TailInput<TypeScriptMap, 'identifier.simple', 'simple' | 'identifier'>
-	| TypeScriptMap['nodes']['identifier.simple']
+	| NodeInput<TypeScriptMap, 'identifier.simple'>
 	| ArmInput<PathInput<TypeScriptMap, 'pattern.element.spread'>, pattern_element_spread$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'pattern.element.spread', 'spread'>, pattern_element_spread$Slots>
-	| TypeScriptMap['nodes']['pattern.element.spread'];
+	| NodeInput<TypeScriptMap, 'pattern.element.spread'>;
 type _I77 =
 	| 'any'
 	| 'bigint'
@@ -10227,91 +10243,91 @@ type _I77 =
 	| true
 	| BuildInput<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified', 'nested_type_identifier'>
-	| TypeScriptMap['nodes']['identifier.qualified']
+	| NodeInput<TypeScriptMap, 'identifier.qualified'>
 	| BuildInput<TypeScriptMap, 'identifier.simple'>
 	| TailInput<TypeScriptMap, 'identifier.simple', 'simple' | 'identifier'>
-	| TypeScriptMap['nodes']['identifier.simple']
+	| NodeInput<TypeScriptMap, 'identifier.simple'>
 	| BuildInput<TypeScriptMap, 'literal.boolean.false'>
 	| TailInput<TypeScriptMap, 'literal.boolean.false', 'false'>
-	| TypeScriptMap['nodes']['literal.boolean.false']
+	| NodeInput<TypeScriptMap, 'literal.boolean.false'>
 	| BuildInput<TypeScriptMap, 'literal.boolean.true'>
 	| TailInput<TypeScriptMap, 'literal.boolean.true', 'true'>
-	| TypeScriptMap['nodes']['literal.boolean.true']
+	| NodeInput<TypeScriptMap, 'literal.boolean.true'>
 	| BuildInput<TypeScriptMap, 'literal.null'>
 	| TailInput<TypeScriptMap, 'literal.null', 'null'>
-	| TypeScriptMap['nodes']['literal.null']
+	| NodeInput<TypeScriptMap, 'literal.null'>
 	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
 	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
-	| TypeScriptMap['nodes']['literal.null.undefined']
+	| NodeInput<TypeScriptMap, 'literal.null.undefined'>
 	| BuildInput<TypeScriptMap, 'literal.number.float'>
 	| TailInput<TypeScriptMap, 'literal.number.float', 'float'>
-	| TypeScriptMap['nodes']['literal.number.float']
+	| NodeInput<TypeScriptMap, 'literal.number.float'>
 	| BuildInput<TypeScriptMap, 'literal.number.float.leading_point'>
 	| TailInput<TypeScriptMap, 'literal.number.float.leading_point', 'leading_point'>
-	| TypeScriptMap['nodes']['literal.number.float.leading_point']
+	| NodeInput<TypeScriptMap, 'literal.number.float.leading_point'>
 	| BuildInput<TypeScriptMap, 'literal.number.float.scientific'>
 	| TailInput<TypeScriptMap, 'literal.number.float.scientific', 'scientific'>
-	| TypeScriptMap['nodes']['literal.number.float.scientific']
+	| NodeInput<TypeScriptMap, 'literal.number.float.scientific'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer'>
 	| TailInput<TypeScriptMap, 'literal.number.integer', 'integer'>
-	| TypeScriptMap['nodes']['literal.number.integer']
+	| NodeInput<TypeScriptMap, 'literal.number.integer'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.big'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.big', 'big'>
-	| TypeScriptMap['nodes']['literal.number.integer.big']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.big'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.big.binary'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.big.binary', 'big.binary'>
-	| TypeScriptMap['nodes']['literal.number.integer.big.binary']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.big.binary'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.big.hex'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.big.hex', 'big.hex'>
-	| TypeScriptMap['nodes']['literal.number.integer.big.hex']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.big.hex'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.big.octal'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.big.octal', 'big.octal'>
-	| TypeScriptMap['nodes']['literal.number.integer.big.octal']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.big.octal'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.binary'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.binary', 'integer.binary'>
-	| TypeScriptMap['nodes']['literal.number.integer.binary']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.binary'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.hex'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.hex', 'integer.hex'>
-	| TypeScriptMap['nodes']['literal.number.integer.hex']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.hex'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.octal'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.octal', 'integer.octal'>
-	| TypeScriptMap['nodes']['literal.number.integer.octal']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.octal'>
 	| BuildInput<TypeScriptMap, 'literal.number.negative'>
 	| TailInput<TypeScriptMap, 'literal.number.negative', 'negative'>
-	| TypeScriptMap['nodes']['literal.number.negative']
+	| NodeInput<TypeScriptMap, 'literal.number.negative'>
 	| BuildInput<TypeScriptMap, 'literal.string'>
 	| TailInput<TypeScriptMap, 'literal.string', 'string'>
-	| TypeScriptMap['nodes']['literal.string']
+	| NodeInput<TypeScriptMap, 'literal.string'>
 	| ArmInput<BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>, type_declaration_type_parameter$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>,
 			type_declaration_type_parameter$Slots
 	  >
-	| TypeScriptMap['nodes']['type.declaration.type_parameter']
+	| NodeInput<TypeScriptMap, 'type.declaration.type_parameter'>
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.call.import'>, type_expression_call_import$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.expression.call.import', 'import'>, type_expression_call_import$Slots>
-	| TypeScriptMap['nodes']['type.expression.call.import']
+	| NodeInput<TypeScriptMap, 'type.expression.call.import'>
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.collection.list'>, type_expression_collection_list$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.expression.collection.list', 'list'>, type_expression_collection_list$Slots>
-	| TypeScriptMap['nodes']['type.expression.collection.list']
+	| NodeInput<TypeScriptMap, 'type.expression.collection.list'>
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.collection.object'>, type_expression_collection_object$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.collection.object', 'object'>,
 			type_expression_collection_object$Slots
 	  >
-	| TypeScriptMap['nodes']['type.expression.collection.object']
+	| NodeInput<TypeScriptMap, 'type.expression.collection.object'>
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.collection.tuple'>, type_expression_collection_tuple$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.collection.tuple', 'tuple'>,
 			type_expression_collection_tuple$Slots
 	  >
-	| TypeScriptMap['nodes']['type.expression.collection.tuple']
+	| NodeInput<TypeScriptMap, 'type.expression.collection.tuple'>
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.comprehension.map'>, type_expression_comprehension_map$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.comprehension.map', 'map'>,
 			type_expression_comprehension_map$Slots
 	  >
-	| TypeScriptMap['nodes']['type.expression.comprehension.map']
+	| NodeInput<TypeScriptMap, 'type.expression.comprehension.map'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'type.expression.comprehension.map.mutable'>,
 			type_expression_comprehension_map_mutable$Slots
@@ -10320,7 +10336,7 @@ type _I77 =
 			TailInput<TypeScriptMap, 'type.expression.comprehension.map.mutable', 'mutable'>,
 			type_expression_comprehension_map_mutable$Slots
 	  >
-	| TypeScriptMap['nodes']['type.expression.comprehension.map.mutable']
+	| NodeInput<TypeScriptMap, 'type.expression.comprehension.map.mutable'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'type.expression.comprehension.map.mutable.optional'>,
 			type_expression_comprehension_map_mutable_optional$Slots
@@ -10329,7 +10345,7 @@ type _I77 =
 			TailInput<TypeScriptMap, 'type.expression.comprehension.map.mutable.optional', 'mutable.optional'>,
 			type_expression_comprehension_map_mutable_optional$Slots
 	  >
-	| TypeScriptMap['nodes']['type.expression.comprehension.map.mutable.optional']
+	| NodeInput<TypeScriptMap, 'type.expression.comprehension.map.mutable.optional'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'type.expression.comprehension.map.mutable.required'>,
 			type_expression_comprehension_map_mutable_required$Slots
@@ -10338,7 +10354,7 @@ type _I77 =
 			TailInput<TypeScriptMap, 'type.expression.comprehension.map.mutable.required', 'mutable.required'>,
 			type_expression_comprehension_map_mutable_required$Slots
 	  >
-	| TypeScriptMap['nodes']['type.expression.comprehension.map.mutable.required']
+	| NodeInput<TypeScriptMap, 'type.expression.comprehension.map.mutable.required'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'type.expression.comprehension.map.optional'>,
 			type_expression_comprehension_map_optional$Slots
@@ -10347,7 +10363,7 @@ type _I77 =
 			TailInput<TypeScriptMap, 'type.expression.comprehension.map.optional', 'map.optional'>,
 			type_expression_comprehension_map_optional$Slots
 	  >
-	| TypeScriptMap['nodes']['type.expression.comprehension.map.optional']
+	| NodeInput<TypeScriptMap, 'type.expression.comprehension.map.optional'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'type.expression.comprehension.map.readonly'>,
 			type_expression_comprehension_map_readonly$Slots
@@ -10356,7 +10372,7 @@ type _I77 =
 			TailInput<TypeScriptMap, 'type.expression.comprehension.map.readonly', 'map.readonly'>,
 			type_expression_comprehension_map_readonly$Slots
 	  >
-	| TypeScriptMap['nodes']['type.expression.comprehension.map.readonly']
+	| NodeInput<TypeScriptMap, 'type.expression.comprehension.map.readonly'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'type.expression.comprehension.map.readonly.optional'>,
 			type_expression_comprehension_map_readonly_optional$Slots
@@ -10365,7 +10381,7 @@ type _I77 =
 			TailInput<TypeScriptMap, 'type.expression.comprehension.map.readonly.optional', 'readonly.optional'>,
 			type_expression_comprehension_map_readonly_optional$Slots
 	  >
-	| TypeScriptMap['nodes']['type.expression.comprehension.map.readonly.optional']
+	| NodeInput<TypeScriptMap, 'type.expression.comprehension.map.readonly.optional'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'type.expression.comprehension.map.readonly.required'>,
 			type_expression_comprehension_map_readonly_required$Slots
@@ -10374,7 +10390,7 @@ type _I77 =
 			TailInput<TypeScriptMap, 'type.expression.comprehension.map.readonly.required', 'readonly.required'>,
 			type_expression_comprehension_map_readonly_required$Slots
 	  >
-	| TypeScriptMap['nodes']['type.expression.comprehension.map.readonly.required']
+	| NodeInput<TypeScriptMap, 'type.expression.comprehension.map.readonly.required'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'type.expression.comprehension.map.required'>,
 			type_expression_comprehension_map_required$Slots
@@ -10383,37 +10399,37 @@ type _I77 =
 			TailInput<TypeScriptMap, 'type.expression.comprehension.map.required', 'map.required'>,
 			type_expression_comprehension_map_required$Slots
 	  >
-	| TypeScriptMap['nodes']['type.expression.comprehension.map.required']
+	| NodeInput<TypeScriptMap, 'type.expression.comprehension.map.required'>
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.instantiation'>, type_expression_instantiation$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.instantiation', 'instantiation'>,
 			type_expression_instantiation$Slots
 	  >
-	| TypeScriptMap['nodes']['type.expression.instantiation']
+	| NodeInput<TypeScriptMap, 'type.expression.instantiation'>
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.parenthesized'>, type_expression_parenthesized$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.parenthesized', 'parenthesized'>,
 			type_expression_parenthesized$Slots
 	  >
-	| TypeScriptMap['nodes']['type.expression.parenthesized']
+	| NodeInput<TypeScriptMap, 'type.expression.parenthesized'>
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.subscript'>, type_expression_subscript$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.expression.subscript', 'subscript'>, type_expression_subscript$Slots>
-	| TypeScriptMap['nodes']['type.expression.subscript']
+	| NodeInput<TypeScriptMap, 'type.expression.subscript'>
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.unary.keyof'>, type_expression_unary_keyof$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.expression.unary.keyof', 'keyof'>, type_expression_unary_keyof$Slots>
-	| TypeScriptMap['nodes']['type.expression.unary.keyof']
+	| NodeInput<TypeScriptMap, 'type.expression.unary.keyof'>
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.unary.readonly'>, type_expression_unary_readonly$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.unary.readonly', 'unary.readonly'>,
 			type_expression_unary_readonly$Slots
 	  >
-	| TypeScriptMap['nodes']['type.expression.unary.readonly']
+	| NodeInput<TypeScriptMap, 'type.expression.unary.readonly'>
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>, type_expression_unary_typeof$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>, type_expression_unary_typeof$Slots>
-	| TypeScriptMap['nodes']['type.expression.unary.typeof']
+	| NodeInput<TypeScriptMap, 'type.expression.unary.typeof'>
 	| ArmInput<BuildInput<TypeScriptMap, 'type.template'>, type_template$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.template', 'template'>, type_template$Slots>
-	| TypeScriptMap['nodes']['type.template']
+	| NodeInput<TypeScriptMap, 'type.template'>
 	| {
 			readonly $path: 'literal.number';
 			readonly $value: number | bigint;
@@ -10452,97 +10468,97 @@ type _I78 =
 	| true
 	| BuildInput<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified', 'nested_type_identifier'>
-	| TypeScriptMap['nodes']['identifier.qualified']
+	| NodeInput<TypeScriptMap, 'identifier.qualified'>
 	| BuildInput<TypeScriptMap, 'identifier.simple'>
 	| TailInput<TypeScriptMap, 'identifier.simple', 'simple' | 'identifier'>
-	| TypeScriptMap['nodes']['identifier.simple']
+	| NodeInput<TypeScriptMap, 'identifier.simple'>
 	| BuildInput<TypeScriptMap, 'literal.boolean.false'>
 	| TailInput<TypeScriptMap, 'literal.boolean.false', 'false'>
-	| TypeScriptMap['nodes']['literal.boolean.false']
+	| NodeInput<TypeScriptMap, 'literal.boolean.false'>
 	| BuildInput<TypeScriptMap, 'literal.boolean.true'>
 	| TailInput<TypeScriptMap, 'literal.boolean.true', 'true'>
-	| TypeScriptMap['nodes']['literal.boolean.true']
+	| NodeInput<TypeScriptMap, 'literal.boolean.true'>
 	| BuildInput<TypeScriptMap, 'literal.null'>
 	| TailInput<TypeScriptMap, 'literal.null', 'null'>
-	| TypeScriptMap['nodes']['literal.null']
+	| NodeInput<TypeScriptMap, 'literal.null'>
 	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
 	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
-	| TypeScriptMap['nodes']['literal.null.undefined']
+	| NodeInput<TypeScriptMap, 'literal.null.undefined'>
 	| BuildInput<TypeScriptMap, 'literal.number.float'>
 	| TailInput<TypeScriptMap, 'literal.number.float', 'float'>
-	| TypeScriptMap['nodes']['literal.number.float']
+	| NodeInput<TypeScriptMap, 'literal.number.float'>
 	| BuildInput<TypeScriptMap, 'literal.number.float.leading_point'>
 	| TailInput<TypeScriptMap, 'literal.number.float.leading_point', 'leading_point'>
-	| TypeScriptMap['nodes']['literal.number.float.leading_point']
+	| NodeInput<TypeScriptMap, 'literal.number.float.leading_point'>
 	| BuildInput<TypeScriptMap, 'literal.number.float.scientific'>
 	| TailInput<TypeScriptMap, 'literal.number.float.scientific', 'scientific'>
-	| TypeScriptMap['nodes']['literal.number.float.scientific']
+	| NodeInput<TypeScriptMap, 'literal.number.float.scientific'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer'>
 	| TailInput<TypeScriptMap, 'literal.number.integer', 'integer'>
-	| TypeScriptMap['nodes']['literal.number.integer']
+	| NodeInput<TypeScriptMap, 'literal.number.integer'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.big'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.big', 'big'>
-	| TypeScriptMap['nodes']['literal.number.integer.big']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.big'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.big.binary'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.big.binary', 'big.binary'>
-	| TypeScriptMap['nodes']['literal.number.integer.big.binary']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.big.binary'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.big.hex'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.big.hex', 'big.hex'>
-	| TypeScriptMap['nodes']['literal.number.integer.big.hex']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.big.hex'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.big.octal'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.big.octal', 'big.octal'>
-	| TypeScriptMap['nodes']['literal.number.integer.big.octal']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.big.octal'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.binary'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.binary', 'integer.binary'>
-	| TypeScriptMap['nodes']['literal.number.integer.binary']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.binary'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.hex'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.hex', 'integer.hex'>
-	| TypeScriptMap['nodes']['literal.number.integer.hex']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.hex'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.octal'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.octal', 'integer.octal'>
-	| TypeScriptMap['nodes']['literal.number.integer.octal']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.octal'>
 	| BuildInput<TypeScriptMap, 'literal.number.negative'>
 	| TailInput<TypeScriptMap, 'literal.number.negative', 'negative'>
-	| TypeScriptMap['nodes']['literal.number.negative']
+	| NodeInput<TypeScriptMap, 'literal.number.negative'>
 	| BuildInput<TypeScriptMap, 'literal.string'>
 	| TailInput<TypeScriptMap, 'literal.string', 'string'>
-	| TypeScriptMap['nodes']['literal.string']
+	| NodeInput<TypeScriptMap, 'literal.string'>
 	| ArmInput<BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>, type_declaration_type_parameter$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>,
 			type_declaration_type_parameter$Slots
 	  >
-	| TypeScriptMap['nodes']['type.declaration.type_parameter']
+	| NodeInput<TypeScriptMap, 'type.declaration.type_parameter'>
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>, type_expression_binary_logical_and$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>,
 			type_expression_binary_logical_and$Slots
 	  >
-	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
+	| NodeInput<TypeScriptMap, 'type.expression.binary.logical.and'>
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.call.import'>, type_expression_call_import$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.expression.call.import', 'import'>, type_expression_call_import$Slots>
-	| TypeScriptMap['nodes']['type.expression.call.import']
+	| NodeInput<TypeScriptMap, 'type.expression.call.import'>
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.collection.list'>, type_expression_collection_list$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.expression.collection.list', 'list'>, type_expression_collection_list$Slots>
-	| TypeScriptMap['nodes']['type.expression.collection.list']
+	| NodeInput<TypeScriptMap, 'type.expression.collection.list'>
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.collection.object'>, type_expression_collection_object$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.collection.object', 'object'>,
 			type_expression_collection_object$Slots
 	  >
-	| TypeScriptMap['nodes']['type.expression.collection.object']
+	| NodeInput<TypeScriptMap, 'type.expression.collection.object'>
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.collection.tuple'>, type_expression_collection_tuple$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.collection.tuple', 'tuple'>,
 			type_expression_collection_tuple$Slots
 	  >
-	| TypeScriptMap['nodes']['type.expression.collection.tuple']
+	| NodeInput<TypeScriptMap, 'type.expression.collection.tuple'>
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.comprehension.map'>, type_expression_comprehension_map$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.comprehension.map', 'map'>,
 			type_expression_comprehension_map$Slots
 	  >
-	| TypeScriptMap['nodes']['type.expression.comprehension.map']
+	| NodeInput<TypeScriptMap, 'type.expression.comprehension.map'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'type.expression.comprehension.map.mutable'>,
 			type_expression_comprehension_map_mutable$Slots
@@ -10551,7 +10567,7 @@ type _I78 =
 			TailInput<TypeScriptMap, 'type.expression.comprehension.map.mutable', 'mutable'>,
 			type_expression_comprehension_map_mutable$Slots
 	  >
-	| TypeScriptMap['nodes']['type.expression.comprehension.map.mutable']
+	| NodeInput<TypeScriptMap, 'type.expression.comprehension.map.mutable'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'type.expression.comprehension.map.mutable.optional'>,
 			type_expression_comprehension_map_mutable_optional$Slots
@@ -10560,7 +10576,7 @@ type _I78 =
 			TailInput<TypeScriptMap, 'type.expression.comprehension.map.mutable.optional', 'mutable.optional'>,
 			type_expression_comprehension_map_mutable_optional$Slots
 	  >
-	| TypeScriptMap['nodes']['type.expression.comprehension.map.mutable.optional']
+	| NodeInput<TypeScriptMap, 'type.expression.comprehension.map.mutable.optional'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'type.expression.comprehension.map.mutable.required'>,
 			type_expression_comprehension_map_mutable_required$Slots
@@ -10569,7 +10585,7 @@ type _I78 =
 			TailInput<TypeScriptMap, 'type.expression.comprehension.map.mutable.required', 'mutable.required'>,
 			type_expression_comprehension_map_mutable_required$Slots
 	  >
-	| TypeScriptMap['nodes']['type.expression.comprehension.map.mutable.required']
+	| NodeInput<TypeScriptMap, 'type.expression.comprehension.map.mutable.required'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'type.expression.comprehension.map.optional'>,
 			type_expression_comprehension_map_optional$Slots
@@ -10578,7 +10594,7 @@ type _I78 =
 			TailInput<TypeScriptMap, 'type.expression.comprehension.map.optional', 'map.optional'>,
 			type_expression_comprehension_map_optional$Slots
 	  >
-	| TypeScriptMap['nodes']['type.expression.comprehension.map.optional']
+	| NodeInput<TypeScriptMap, 'type.expression.comprehension.map.optional'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'type.expression.comprehension.map.readonly'>,
 			type_expression_comprehension_map_readonly$Slots
@@ -10587,7 +10603,7 @@ type _I78 =
 			TailInput<TypeScriptMap, 'type.expression.comprehension.map.readonly', 'map.readonly'>,
 			type_expression_comprehension_map_readonly$Slots
 	  >
-	| TypeScriptMap['nodes']['type.expression.comprehension.map.readonly']
+	| NodeInput<TypeScriptMap, 'type.expression.comprehension.map.readonly'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'type.expression.comprehension.map.readonly.optional'>,
 			type_expression_comprehension_map_readonly_optional$Slots
@@ -10596,7 +10612,7 @@ type _I78 =
 			TailInput<TypeScriptMap, 'type.expression.comprehension.map.readonly.optional', 'readonly.optional'>,
 			type_expression_comprehension_map_readonly_optional$Slots
 	  >
-	| TypeScriptMap['nodes']['type.expression.comprehension.map.readonly.optional']
+	| NodeInput<TypeScriptMap, 'type.expression.comprehension.map.readonly.optional'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'type.expression.comprehension.map.readonly.required'>,
 			type_expression_comprehension_map_readonly_required$Slots
@@ -10605,7 +10621,7 @@ type _I78 =
 			TailInput<TypeScriptMap, 'type.expression.comprehension.map.readonly.required', 'readonly.required'>,
 			type_expression_comprehension_map_readonly_required$Slots
 	  >
-	| TypeScriptMap['nodes']['type.expression.comprehension.map.readonly.required']
+	| NodeInput<TypeScriptMap, 'type.expression.comprehension.map.readonly.required'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'type.expression.comprehension.map.required'>,
 			type_expression_comprehension_map_required$Slots
@@ -10614,52 +10630,52 @@ type _I78 =
 			TailInput<TypeScriptMap, 'type.expression.comprehension.map.required', 'map.required'>,
 			type_expression_comprehension_map_required$Slots
 	  >
-	| TypeScriptMap['nodes']['type.expression.comprehension.map.required']
+	| NodeInput<TypeScriptMap, 'type.expression.comprehension.map.required'>
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.instantiation'>, type_expression_instantiation$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.instantiation', 'instantiation'>,
 			type_expression_instantiation$Slots
 	  >
-	| TypeScriptMap['nodes']['type.expression.instantiation']
+	| NodeInput<TypeScriptMap, 'type.expression.instantiation'>
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.parenthesized'>, type_expression_parenthesized$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.parenthesized', 'parenthesized'>,
 			type_expression_parenthesized$Slots
 	  >
-	| TypeScriptMap['nodes']['type.expression.parenthesized']
+	| NodeInput<TypeScriptMap, 'type.expression.parenthesized'>
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.subscript'>, type_expression_subscript$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.expression.subscript', 'subscript'>, type_expression_subscript$Slots>
-	| TypeScriptMap['nodes']['type.expression.subscript']
+	| NodeInput<TypeScriptMap, 'type.expression.subscript'>
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.unary.keyof'>, type_expression_unary_keyof$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.expression.unary.keyof', 'keyof'>, type_expression_unary_keyof$Slots>
-	| TypeScriptMap['nodes']['type.expression.unary.keyof']
+	| NodeInput<TypeScriptMap, 'type.expression.unary.keyof'>
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.unary.readonly'>, type_expression_unary_readonly$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.unary.readonly', 'unary.readonly'>,
 			type_expression_unary_readonly$Slots
 	  >
-	| TypeScriptMap['nodes']['type.expression.unary.readonly']
+	| NodeInput<TypeScriptMap, 'type.expression.unary.readonly'>
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>, type_expression_unary_typeof$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>, type_expression_unary_typeof$Slots>
-	| TypeScriptMap['nodes']['type.expression.unary.typeof']
+	| NodeInput<TypeScriptMap, 'type.expression.unary.typeof'>
 	| ArmInput<BuildInput<TypeScriptMap, 'type.template'>, type_template$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.template', 'template'>, type_template$Slots>
-	| TypeScriptMap['nodes']['type.template']
+	| NodeInput<TypeScriptMap, 'type.template'>
 	| {
 			readonly $path: 'literal.number';
 			readonly $value: number | bigint;
 	  };
 type _I79 =
 	| ArmInput<PathInput<TypeScriptMap, 'clause.import.attributes'>, clause_import_attributes$402$Slots>
-	| TypeScriptMap['nodes']['clause.import.attributes'];
+	| NodeInput<TypeScriptMap, 'clause.import.attributes'>;
 type _I80 =
 	| Text<TypeScriptMap, 'identifier.simple'>
 	| PathInput<TypeScriptMap, 'identifier.qualified', never, 'qualified_identifier$478'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified', 'qualified_identifier$478'>
-	| TypeScriptMap['nodes']['identifier.qualified']
+	| NodeInput<TypeScriptMap, 'identifier.qualified'>
 	| BuildInput<TypeScriptMap, 'identifier.simple'>
 	| TailInput<TypeScriptMap, 'identifier.simple', 'simple' | 'identifier'>
-	| TypeScriptMap['nodes']['identifier.simple'];
+	| NodeInput<TypeScriptMap, 'identifier.simple'>;
 type _I81 =
 	| 'any'
 	| 'bigint'
@@ -10694,85 +10710,85 @@ type _I81 =
 	| true
 	| BuildInput<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified', 'nested_type_identifier'>
-	| TypeScriptMap['nodes']['identifier.qualified']
+	| NodeInput<TypeScriptMap, 'identifier.qualified'>
 	| BuildInput<TypeScriptMap, 'identifier.simple'>
 	| TailInput<TypeScriptMap, 'identifier.simple', 'simple' | 'identifier'>
-	| TypeScriptMap['nodes']['identifier.simple']
+	| NodeInput<TypeScriptMap, 'identifier.simple'>
 	| BuildInput<TypeScriptMap, 'literal.boolean.false'>
 	| TailInput<TypeScriptMap, 'literal.boolean.false', 'false'>
-	| TypeScriptMap['nodes']['literal.boolean.false']
+	| NodeInput<TypeScriptMap, 'literal.boolean.false'>
 	| BuildInput<TypeScriptMap, 'literal.boolean.true'>
 	| TailInput<TypeScriptMap, 'literal.boolean.true', 'true'>
-	| TypeScriptMap['nodes']['literal.boolean.true']
+	| NodeInput<TypeScriptMap, 'literal.boolean.true'>
 	| BuildInput<TypeScriptMap, 'literal.null'>
 	| TailInput<TypeScriptMap, 'literal.null', 'null'>
-	| TypeScriptMap['nodes']['literal.null']
+	| NodeInput<TypeScriptMap, 'literal.null'>
 	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
 	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
-	| TypeScriptMap['nodes']['literal.null.undefined']
+	| NodeInput<TypeScriptMap, 'literal.null.undefined'>
 	| BuildInput<TypeScriptMap, 'literal.number.float'>
 	| TailInput<TypeScriptMap, 'literal.number.float', 'float'>
-	| TypeScriptMap['nodes']['literal.number.float']
+	| NodeInput<TypeScriptMap, 'literal.number.float'>
 	| BuildInput<TypeScriptMap, 'literal.number.float.leading_point'>
 	| TailInput<TypeScriptMap, 'literal.number.float.leading_point', 'leading_point'>
-	| TypeScriptMap['nodes']['literal.number.float.leading_point']
+	| NodeInput<TypeScriptMap, 'literal.number.float.leading_point'>
 	| BuildInput<TypeScriptMap, 'literal.number.float.scientific'>
 	| TailInput<TypeScriptMap, 'literal.number.float.scientific', 'scientific'>
-	| TypeScriptMap['nodes']['literal.number.float.scientific']
+	| NodeInput<TypeScriptMap, 'literal.number.float.scientific'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer'>
 	| TailInput<TypeScriptMap, 'literal.number.integer', 'integer'>
-	| TypeScriptMap['nodes']['literal.number.integer']
+	| NodeInput<TypeScriptMap, 'literal.number.integer'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.big'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.big', 'big'>
-	| TypeScriptMap['nodes']['literal.number.integer.big']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.big'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.big.binary'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.big.binary', 'big.binary'>
-	| TypeScriptMap['nodes']['literal.number.integer.big.binary']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.big.binary'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.big.hex'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.big.hex', 'big.hex'>
-	| TypeScriptMap['nodes']['literal.number.integer.big.hex']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.big.hex'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.big.octal'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.big.octal', 'big.octal'>
-	| TypeScriptMap['nodes']['literal.number.integer.big.octal']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.big.octal'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.binary'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.binary', 'integer.binary'>
-	| TypeScriptMap['nodes']['literal.number.integer.binary']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.binary'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.hex'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.hex', 'integer.hex'>
-	| TypeScriptMap['nodes']['literal.number.integer.hex']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.hex'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.octal'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.octal', 'integer.octal'>
-	| TypeScriptMap['nodes']['literal.number.integer.octal']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.octal'>
 	| BuildInput<TypeScriptMap, 'literal.number.negative'>
 	| TailInput<TypeScriptMap, 'literal.number.negative', 'negative'>
-	| TypeScriptMap['nodes']['literal.number.negative']
+	| NodeInput<TypeScriptMap, 'literal.number.negative'>
 	| BuildInput<TypeScriptMap, 'literal.string'>
 	| TailInput<TypeScriptMap, 'literal.string', 'string'>
-	| TypeScriptMap['nodes']['literal.string']
+	| NodeInput<TypeScriptMap, 'literal.string'>
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.call.import'>, type_expression_call_import$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.expression.call.import', 'import'>, type_expression_call_import$Slots>
-	| TypeScriptMap['nodes']['type.expression.call.import']
+	| NodeInput<TypeScriptMap, 'type.expression.call.import'>
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.collection.list'>, type_expression_collection_list$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.expression.collection.list', 'list'>, type_expression_collection_list$Slots>
-	| TypeScriptMap['nodes']['type.expression.collection.list']
+	| NodeInput<TypeScriptMap, 'type.expression.collection.list'>
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.collection.object'>, type_expression_collection_object$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.collection.object', 'object'>,
 			type_expression_collection_object$Slots
 	  >
-	| TypeScriptMap['nodes']['type.expression.collection.object']
+	| NodeInput<TypeScriptMap, 'type.expression.collection.object'>
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.collection.tuple'>, type_expression_collection_tuple$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.collection.tuple', 'tuple'>,
 			type_expression_collection_tuple$Slots
 	  >
-	| TypeScriptMap['nodes']['type.expression.collection.tuple']
+	| NodeInput<TypeScriptMap, 'type.expression.collection.tuple'>
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.comprehension.map'>, type_expression_comprehension_map$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.comprehension.map', 'map'>,
 			type_expression_comprehension_map$Slots
 	  >
-	| TypeScriptMap['nodes']['type.expression.comprehension.map']
+	| NodeInput<TypeScriptMap, 'type.expression.comprehension.map'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'type.expression.comprehension.map.mutable'>,
 			type_expression_comprehension_map_mutable$Slots
@@ -10781,7 +10797,7 @@ type _I81 =
 			TailInput<TypeScriptMap, 'type.expression.comprehension.map.mutable', 'mutable'>,
 			type_expression_comprehension_map_mutable$Slots
 	  >
-	| TypeScriptMap['nodes']['type.expression.comprehension.map.mutable']
+	| NodeInput<TypeScriptMap, 'type.expression.comprehension.map.mutable'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'type.expression.comprehension.map.mutable.optional'>,
 			type_expression_comprehension_map_mutable_optional$Slots
@@ -10790,7 +10806,7 @@ type _I81 =
 			TailInput<TypeScriptMap, 'type.expression.comprehension.map.mutable.optional', 'mutable.optional'>,
 			type_expression_comprehension_map_mutable_optional$Slots
 	  >
-	| TypeScriptMap['nodes']['type.expression.comprehension.map.mutable.optional']
+	| NodeInput<TypeScriptMap, 'type.expression.comprehension.map.mutable.optional'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'type.expression.comprehension.map.mutable.required'>,
 			type_expression_comprehension_map_mutable_required$Slots
@@ -10799,7 +10815,7 @@ type _I81 =
 			TailInput<TypeScriptMap, 'type.expression.comprehension.map.mutable.required', 'mutable.required'>,
 			type_expression_comprehension_map_mutable_required$Slots
 	  >
-	| TypeScriptMap['nodes']['type.expression.comprehension.map.mutable.required']
+	| NodeInput<TypeScriptMap, 'type.expression.comprehension.map.mutable.required'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'type.expression.comprehension.map.optional'>,
 			type_expression_comprehension_map_optional$Slots
@@ -10808,7 +10824,7 @@ type _I81 =
 			TailInput<TypeScriptMap, 'type.expression.comprehension.map.optional', 'map.optional'>,
 			type_expression_comprehension_map_optional$Slots
 	  >
-	| TypeScriptMap['nodes']['type.expression.comprehension.map.optional']
+	| NodeInput<TypeScriptMap, 'type.expression.comprehension.map.optional'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'type.expression.comprehension.map.readonly'>,
 			type_expression_comprehension_map_readonly$Slots
@@ -10817,7 +10833,7 @@ type _I81 =
 			TailInput<TypeScriptMap, 'type.expression.comprehension.map.readonly', 'readonly'>,
 			type_expression_comprehension_map_readonly$Slots
 	  >
-	| TypeScriptMap['nodes']['type.expression.comprehension.map.readonly']
+	| NodeInput<TypeScriptMap, 'type.expression.comprehension.map.readonly'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'type.expression.comprehension.map.readonly.optional'>,
 			type_expression_comprehension_map_readonly_optional$Slots
@@ -10826,7 +10842,7 @@ type _I81 =
 			TailInput<TypeScriptMap, 'type.expression.comprehension.map.readonly.optional', 'readonly.optional'>,
 			type_expression_comprehension_map_readonly_optional$Slots
 	  >
-	| TypeScriptMap['nodes']['type.expression.comprehension.map.readonly.optional']
+	| NodeInput<TypeScriptMap, 'type.expression.comprehension.map.readonly.optional'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'type.expression.comprehension.map.readonly.required'>,
 			type_expression_comprehension_map_readonly_required$Slots
@@ -10835,7 +10851,7 @@ type _I81 =
 			TailInput<TypeScriptMap, 'type.expression.comprehension.map.readonly.required', 'readonly.required'>,
 			type_expression_comprehension_map_readonly_required$Slots
 	  >
-	| TypeScriptMap['nodes']['type.expression.comprehension.map.readonly.required']
+	| NodeInput<TypeScriptMap, 'type.expression.comprehension.map.readonly.required'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'type.expression.comprehension.map.required'>,
 			type_expression_comprehension_map_required$Slots
@@ -10844,31 +10860,31 @@ type _I81 =
 			TailInput<TypeScriptMap, 'type.expression.comprehension.map.required', 'map.required'>,
 			type_expression_comprehension_map_required$Slots
 	  >
-	| TypeScriptMap['nodes']['type.expression.comprehension.map.required']
+	| NodeInput<TypeScriptMap, 'type.expression.comprehension.map.required'>
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.instantiation'>, type_expression_instantiation$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.instantiation', 'instantiation'>,
 			type_expression_instantiation$Slots
 	  >
-	| TypeScriptMap['nodes']['type.expression.instantiation']
+	| NodeInput<TypeScriptMap, 'type.expression.instantiation'>
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.parenthesized'>, type_expression_parenthesized$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.parenthesized', 'parenthesized'>,
 			type_expression_parenthesized$Slots
 	  >
-	| TypeScriptMap['nodes']['type.expression.parenthesized']
+	| NodeInput<TypeScriptMap, 'type.expression.parenthesized'>
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.subscript'>, type_expression_subscript$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.expression.subscript', 'subscript'>, type_expression_subscript$Slots>
-	| TypeScriptMap['nodes']['type.expression.subscript']
+	| NodeInput<TypeScriptMap, 'type.expression.subscript'>
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.unary.keyof'>, type_expression_unary_keyof$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.expression.unary.keyof', 'keyof'>, type_expression_unary_keyof$Slots>
-	| TypeScriptMap['nodes']['type.expression.unary.keyof']
+	| NodeInput<TypeScriptMap, 'type.expression.unary.keyof'>
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>, type_expression_unary_typeof$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>, type_expression_unary_typeof$Slots>
-	| TypeScriptMap['nodes']['type.expression.unary.typeof']
+	| NodeInput<TypeScriptMap, 'type.expression.unary.typeof'>
 	| ArmInput<BuildInput<TypeScriptMap, 'type.template'>, type_template$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.template', 'template'>, type_template$Slots>
-	| TypeScriptMap['nodes']['type.template']
+	| NodeInput<TypeScriptMap, 'type.template'>
 	| {
 			readonly $path: 'literal.number';
 			readonly $value: number | bigint;
@@ -10907,115 +10923,115 @@ type _I82 =
 	| true
 	| BuildInput<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified', 'nested_type_identifier'>
-	| TypeScriptMap['nodes']['identifier.qualified']
+	| NodeInput<TypeScriptMap, 'identifier.qualified'>
 	| BuildInput<TypeScriptMap, 'identifier.simple'>
 	| TailInput<TypeScriptMap, 'identifier.simple', 'simple' | 'identifier'>
-	| TypeScriptMap['nodes']['identifier.simple']
+	| NodeInput<TypeScriptMap, 'identifier.simple'>
 	| BuildInput<TypeScriptMap, 'literal.boolean.false'>
 	| TailInput<TypeScriptMap, 'literal.boolean.false', 'false'>
-	| TypeScriptMap['nodes']['literal.boolean.false']
+	| NodeInput<TypeScriptMap, 'literal.boolean.false'>
 	| BuildInput<TypeScriptMap, 'literal.boolean.true'>
 	| TailInput<TypeScriptMap, 'literal.boolean.true', 'true'>
-	| TypeScriptMap['nodes']['literal.boolean.true']
+	| NodeInput<TypeScriptMap, 'literal.boolean.true'>
 	| BuildInput<TypeScriptMap, 'literal.null'>
 	| TailInput<TypeScriptMap, 'literal.null', 'null'>
-	| TypeScriptMap['nodes']['literal.null']
+	| NodeInput<TypeScriptMap, 'literal.null'>
 	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
 	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
-	| TypeScriptMap['nodes']['literal.null.undefined']
+	| NodeInput<TypeScriptMap, 'literal.null.undefined'>
 	| BuildInput<TypeScriptMap, 'literal.number.float'>
 	| TailInput<TypeScriptMap, 'literal.number.float', 'float'>
-	| TypeScriptMap['nodes']['literal.number.float']
+	| NodeInput<TypeScriptMap, 'literal.number.float'>
 	| BuildInput<TypeScriptMap, 'literal.number.float.leading_point'>
 	| TailInput<TypeScriptMap, 'literal.number.float.leading_point', 'leading_point'>
-	| TypeScriptMap['nodes']['literal.number.float.leading_point']
+	| NodeInput<TypeScriptMap, 'literal.number.float.leading_point'>
 	| BuildInput<TypeScriptMap, 'literal.number.float.scientific'>
 	| TailInput<TypeScriptMap, 'literal.number.float.scientific', 'scientific'>
-	| TypeScriptMap['nodes']['literal.number.float.scientific']
+	| NodeInput<TypeScriptMap, 'literal.number.float.scientific'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer'>
 	| TailInput<TypeScriptMap, 'literal.number.integer', 'integer'>
-	| TypeScriptMap['nodes']['literal.number.integer']
+	| NodeInput<TypeScriptMap, 'literal.number.integer'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.big'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.big', 'big'>
-	| TypeScriptMap['nodes']['literal.number.integer.big']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.big'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.big.binary'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.big.binary', 'big.binary'>
-	| TypeScriptMap['nodes']['literal.number.integer.big.binary']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.big.binary'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.big.hex'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.big.hex', 'big.hex'>
-	| TypeScriptMap['nodes']['literal.number.integer.big.hex']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.big.hex'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.big.octal'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.big.octal', 'big.octal'>
-	| TypeScriptMap['nodes']['literal.number.integer.big.octal']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.big.octal'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.binary'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.binary', 'integer.binary'>
-	| TypeScriptMap['nodes']['literal.number.integer.binary']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.binary'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.hex'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.hex', 'integer.hex'>
-	| TypeScriptMap['nodes']['literal.number.integer.hex']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.hex'>
 	| BuildInput<TypeScriptMap, 'literal.number.integer.octal'>
 	| TailInput<TypeScriptMap, 'literal.number.integer.octal', 'integer.octal'>
-	| TypeScriptMap['nodes']['literal.number.integer.octal']
+	| NodeInput<TypeScriptMap, 'literal.number.integer.octal'>
 	| BuildInput<TypeScriptMap, 'literal.number.negative'>
 	| TailInput<TypeScriptMap, 'literal.number.negative', 'negative'>
-	| TypeScriptMap['nodes']['literal.number.negative']
+	| NodeInput<TypeScriptMap, 'literal.number.negative'>
 	| BuildInput<TypeScriptMap, 'literal.string'>
 	| TailInput<TypeScriptMap, 'literal.string', 'string'>
-	| TypeScriptMap['nodes']['literal.string']
+	| NodeInput<TypeScriptMap, 'literal.string'>
 	| ArmInput<BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>, type_declaration_type_parameter$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>,
 			type_declaration_type_parameter$Slots
 	  >
-	| TypeScriptMap['nodes']['type.declaration.type_parameter']
+	| NodeInput<TypeScriptMap, 'type.declaration.type_parameter'>
 	| ArmInput<BuildInput<TypeScriptMap, 'type.element.spread'>, type_element_spread$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.element.spread', 'spread'>, type_element_spread$Slots>
-	| TypeScriptMap['nodes']['type.element.spread']
+	| NodeInput<TypeScriptMap, 'type.element.spread'>
 	| ArmInput<BuildInput<TypeScriptMap, 'type.element.tuple.member'>, type_element_tuple_member$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.element.tuple.member', 'member'>, type_element_tuple_member$Slots>
-	| TypeScriptMap['nodes']['type.element.tuple.member']
+	| NodeInput<TypeScriptMap, 'type.element.tuple.member'>
 	| ArmInput<BuildInput<TypeScriptMap, 'type.element.tuple.member.optional'>, type_element_tuple_member_optional$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.element.tuple.member.optional', 'member.optional'>,
 			type_element_tuple_member_optional$Slots
 	  >
-	| TypeScriptMap['nodes']['type.element.tuple.member.optional']
+	| NodeInput<TypeScriptMap, 'type.element.tuple.member.optional'>
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>, type_expression_binary_logical_and$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>,
 			type_expression_binary_logical_and$Slots
 	  >
-	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
+	| NodeInput<TypeScriptMap, 'type.expression.binary.logical.and'>
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>, type_expression_binary_logical_or$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>,
 			type_expression_binary_logical_or$Slots
 	  >
-	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
+	| NodeInput<TypeScriptMap, 'type.expression.binary.logical.or'>
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.call.import'>, type_expression_call_import$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.expression.call.import', 'import'>, type_expression_call_import$Slots>
-	| TypeScriptMap['nodes']['type.expression.call.import']
+	| NodeInput<TypeScriptMap, 'type.expression.call.import'>
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.collection.list'>, type_expression_collection_list$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.expression.collection.list', 'list'>, type_expression_collection_list$Slots>
-	| TypeScriptMap['nodes']['type.expression.collection.list']
+	| NodeInput<TypeScriptMap, 'type.expression.collection.list'>
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.collection.object'>, type_expression_collection_object$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.collection.object', 'object'>,
 			type_expression_collection_object$Slots
 	  >
-	| TypeScriptMap['nodes']['type.expression.collection.object']
+	| NodeInput<TypeScriptMap, 'type.expression.collection.object'>
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.collection.tuple'>, type_expression_collection_tuple$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.collection.tuple', 'tuple'>,
 			type_expression_collection_tuple$Slots
 	  >
-	| TypeScriptMap['nodes']['type.expression.collection.tuple']
+	| NodeInput<TypeScriptMap, 'type.expression.collection.tuple'>
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.comprehension.map'>, type_expression_comprehension_map$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.comprehension.map', 'map'>,
 			type_expression_comprehension_map$Slots
 	  >
-	| TypeScriptMap['nodes']['type.expression.comprehension.map']
+	| NodeInput<TypeScriptMap, 'type.expression.comprehension.map'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'type.expression.comprehension.map.mutable'>,
 			type_expression_comprehension_map_mutable$Slots
@@ -11024,7 +11040,7 @@ type _I82 =
 			TailInput<TypeScriptMap, 'type.expression.comprehension.map.mutable', 'mutable'>,
 			type_expression_comprehension_map_mutable$Slots
 	  >
-	| TypeScriptMap['nodes']['type.expression.comprehension.map.mutable']
+	| NodeInput<TypeScriptMap, 'type.expression.comprehension.map.mutable'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'type.expression.comprehension.map.mutable.optional'>,
 			type_expression_comprehension_map_mutable_optional$Slots
@@ -11033,7 +11049,7 @@ type _I82 =
 			TailInput<TypeScriptMap, 'type.expression.comprehension.map.mutable.optional', 'mutable.optional'>,
 			type_expression_comprehension_map_mutable_optional$Slots
 	  >
-	| TypeScriptMap['nodes']['type.expression.comprehension.map.mutable.optional']
+	| NodeInput<TypeScriptMap, 'type.expression.comprehension.map.mutable.optional'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'type.expression.comprehension.map.mutable.required'>,
 			type_expression_comprehension_map_mutable_required$Slots
@@ -11042,7 +11058,7 @@ type _I82 =
 			TailInput<TypeScriptMap, 'type.expression.comprehension.map.mutable.required', 'mutable.required'>,
 			type_expression_comprehension_map_mutable_required$Slots
 	  >
-	| TypeScriptMap['nodes']['type.expression.comprehension.map.mutable.required']
+	| NodeInput<TypeScriptMap, 'type.expression.comprehension.map.mutable.required'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'type.expression.comprehension.map.optional'>,
 			type_expression_comprehension_map_optional$Slots
@@ -11051,7 +11067,7 @@ type _I82 =
 			TailInput<TypeScriptMap, 'type.expression.comprehension.map.optional', 'map.optional'>,
 			type_expression_comprehension_map_optional$Slots
 	  >
-	| TypeScriptMap['nodes']['type.expression.comprehension.map.optional']
+	| NodeInput<TypeScriptMap, 'type.expression.comprehension.map.optional'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'type.expression.comprehension.map.readonly'>,
 			type_expression_comprehension_map_readonly$Slots
@@ -11060,7 +11076,7 @@ type _I82 =
 			TailInput<TypeScriptMap, 'type.expression.comprehension.map.readonly', 'map.readonly'>,
 			type_expression_comprehension_map_readonly$Slots
 	  >
-	| TypeScriptMap['nodes']['type.expression.comprehension.map.readonly']
+	| NodeInput<TypeScriptMap, 'type.expression.comprehension.map.readonly'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'type.expression.comprehension.map.readonly.optional'>,
 			type_expression_comprehension_map_readonly_optional$Slots
@@ -11069,7 +11085,7 @@ type _I82 =
 			TailInput<TypeScriptMap, 'type.expression.comprehension.map.readonly.optional', 'readonly.optional'>,
 			type_expression_comprehension_map_readonly_optional$Slots
 	  >
-	| TypeScriptMap['nodes']['type.expression.comprehension.map.readonly.optional']
+	| NodeInput<TypeScriptMap, 'type.expression.comprehension.map.readonly.optional'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'type.expression.comprehension.map.readonly.required'>,
 			type_expression_comprehension_map_readonly_required$Slots
@@ -11078,7 +11094,7 @@ type _I82 =
 			TailInput<TypeScriptMap, 'type.expression.comprehension.map.readonly.required', 'readonly.required'>,
 			type_expression_comprehension_map_readonly_required$Slots
 	  >
-	| TypeScriptMap['nodes']['type.expression.comprehension.map.readonly.required']
+	| NodeInput<TypeScriptMap, 'type.expression.comprehension.map.readonly.required'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'type.expression.comprehension.map.required'>,
 			type_expression_comprehension_map_required$Slots
@@ -11087,13 +11103,13 @@ type _I82 =
 			TailInput<TypeScriptMap, 'type.expression.comprehension.map.required', 'map.required'>,
 			type_expression_comprehension_map_required$Slots
 	  >
-	| TypeScriptMap['nodes']['type.expression.comprehension.map.required']
+	| NodeInput<TypeScriptMap, 'type.expression.comprehension.map.required'>
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.conditional'>, type_expression_conditional$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.expression.conditional', 'conditional'>, type_expression_conditional$Slots>
-	| TypeScriptMap['nodes']['type.expression.conditional']
+	| NodeInput<TypeScriptMap, 'type.expression.conditional'>
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.function'>, type_expression_function$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.expression.function', 'function'>, type_expression_function$Slots>
-	| TypeScriptMap['nodes']['type.expression.function']
+	| NodeInput<TypeScriptMap, 'type.expression.function'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'type.expression.function.constructor'>,
 			type_expression_function_constructor$Slots
@@ -11102,37 +11118,37 @@ type _I82 =
 			TailInput<TypeScriptMap, 'type.expression.function.constructor', 'constructor'>,
 			type_expression_function_constructor$Slots
 	  >
-	| TypeScriptMap['nodes']['type.expression.function.constructor']
+	| NodeInput<TypeScriptMap, 'type.expression.function.constructor'>
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.instantiation'>, type_expression_instantiation$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.instantiation', 'instantiation'>,
 			type_expression_instantiation$Slots
 	  >
-	| TypeScriptMap['nodes']['type.expression.instantiation']
+	| NodeInput<TypeScriptMap, 'type.expression.instantiation'>
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.parenthesized'>, type_expression_parenthesized$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.parenthesized', 'parenthesized'>,
 			type_expression_parenthesized$Slots
 	  >
-	| TypeScriptMap['nodes']['type.expression.parenthesized']
+	| NodeInput<TypeScriptMap, 'type.expression.parenthesized'>
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.subscript'>, type_expression_subscript$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.expression.subscript', 'subscript'>, type_expression_subscript$Slots>
-	| TypeScriptMap['nodes']['type.expression.subscript']
+	| NodeInput<TypeScriptMap, 'type.expression.subscript'>
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.unary.keyof'>, type_expression_unary_keyof$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.expression.unary.keyof', 'keyof'>, type_expression_unary_keyof$Slots>
-	| TypeScriptMap['nodes']['type.expression.unary.keyof']
+	| NodeInput<TypeScriptMap, 'type.expression.unary.keyof'>
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.unary.readonly'>, type_expression_unary_readonly$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.unary.readonly', 'unary.readonly'>,
 			type_expression_unary_readonly$Slots
 	  >
-	| TypeScriptMap['nodes']['type.expression.unary.readonly']
+	| NodeInput<TypeScriptMap, 'type.expression.unary.readonly'>
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>, type_expression_unary_typeof$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>, type_expression_unary_typeof$Slots>
-	| TypeScriptMap['nodes']['type.expression.unary.typeof']
+	| NodeInput<TypeScriptMap, 'type.expression.unary.typeof'>
 	| ArmInput<BuildInput<TypeScriptMap, 'type.template'>, type_template$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.template', 'template'>, type_template$Slots>
-	| TypeScriptMap['nodes']['type.template']
+	| NodeInput<TypeScriptMap, 'type.template'>
 	| {
 			readonly $path: 'literal.number';
 			readonly $value: number | bigint;
@@ -11142,15 +11158,15 @@ type _I83 =
 			PathInput<TypeScriptMap, 'type.declaration.type_parameter', never, 'mapped_type_type_parameter'>,
 			type_declaration_type_parameter$406$Slots
 	  >
-	| TypeScriptMap['nodes']['type.declaration.type_parameter'];
+	| NodeInput<TypeScriptMap, 'type.declaration.type_parameter'>;
 type _I84 =
 	| Text<TypeScriptMap, 'identifier.simple'>
 	| PathInput<TypeScriptMap, 'identifier.qualified', never, 'nested_type_identifier'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified', 'nested_type_identifier'>
-	| TypeScriptMap['nodes']['identifier.qualified']
+	| NodeInput<TypeScriptMap, 'identifier.qualified'>
 	| BuildInput<TypeScriptMap, 'identifier.simple'>
 	| TailInput<TypeScriptMap, 'identifier.simple', 'simple' | 'identifier'>
-	| TypeScriptMap['nodes']['identifier.simple'];
+	| NodeInput<TypeScriptMap, 'identifier.simple'>;
 type _I85 =
 	| 'this'
 	| Text<TypeScriptMap, 'identifier.receiver'>
@@ -11163,16 +11179,16 @@ type _I85 =
 			TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation', 'type_query_instantiation_expression'>,
 			expression_instantiation$353$Slots
 	  >
-	| TypeScriptMap['nodes']['expression.instantiation']
+	| NodeInput<TypeScriptMap, 'expression.instantiation'>
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
-	| TypeScriptMap['nodes']['identifier.qualified']
+	| NodeInput<TypeScriptMap, 'identifier.qualified'>
 	| BuildInput<TypeScriptMap, 'identifier.simple'>
 	| TailInput<TypeScriptMap, 'identifier.simple', 'simple' | 'identifier'>
-	| TypeScriptMap['nodes']['identifier.simple']
+	| NodeInput<TypeScriptMap, 'identifier.simple'>
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.call.import'>, type_expression_call_import$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.expression.call.import', 'import'>, type_expression_call_import$Slots>
-	| TypeScriptMap['nodes']['type.expression.call.import']
+	| NodeInput<TypeScriptMap, 'type.expression.call.import'>
 	| Unmapped<'typescript:type_query_subscript_expression'>;
 type _I86 =
 	| 'any'
@@ -11202,7 +11218,7 @@ type _I86 =
 	| Text<TypeScriptMap, 'type.primitive.void'>
 	| BuildInput<TypeScriptMap, 'identifier.simple'>
 	| TailInput<TypeScriptMap, 'identifier.simple', 'simple' | 'identifier'>
-	| TypeScriptMap['nodes']['identifier.simple'];
+	| NodeInput<TypeScriptMap, 'identifier.simple'>;
 type _I87 =
 	| Text<TypeScriptMap, 'literal.string.text'>
 	| ArmInput<PathInput<TypeScriptMap, 'element.template.substitution'>, element_template_substitution$Slots>
@@ -11210,13 +11226,13 @@ type _I87 =
 			TailInput<TypeScriptMap, 'element.template.substitution', 'substitution'>,
 			element_template_substitution$Slots
 	  >
-	| TypeScriptMap['nodes']['element.template.substitution']
+	| NodeInput<TypeScriptMap, 'element.template.substitution'>
 	| BuildInput<TypeScriptMap, 'literal.string.escape'>
 	| TailInput<TypeScriptMap, 'literal.string.escape', 'escape'>
-	| TypeScriptMap['nodes']['literal.string.escape']
+	| NodeInput<TypeScriptMap, 'literal.string.escape'>
 	| BuildInput<TypeScriptMap, 'literal.string.text', '_template_chars'>
 	| TailInput<TypeScriptMap, 'literal.string.text', 'text', '_template_chars'>
-	| TypeScriptMap['nodes']['literal.string.text'];
+	| NodeInput<TypeScriptMap, 'literal.string.text'>;
 type attribute$Slots = {
 	readonly arguments: attribute$290_arguments$Item;
 	readonly expression: attribute$290_expression$Item;
@@ -176752,7 +176768,12 @@ const declaration_export_namespace = (
 };
 counted(declaration_export_namespace, 1);
 function declaration_function<const I>(
-	input: StatedInput<I, ArmInput<PathInput<TypeScriptMap, 'declaration.function'>, declaration_function$Slots>>
+	input: StatedInput<
+		I,
+		ArmInput<PathInput<TypeScriptMap, 'declaration.function'>, declaration_function$Slots>,
+		TypeScriptMap,
+		'declaration.function'
+	>
 ):
 	| WrappedBuild<
 			I,
@@ -176788,7 +176809,9 @@ counted(declaration_function, 1);
 function declaration_function_signature<const I>(
 	input: StatedInput<
 		I,
-		ArmInput<PathInput<TypeScriptMap, 'declaration.function.signature'>, declaration_function_signature$Slots>
+		ArmInput<PathInput<TypeScriptMap, 'declaration.function.signature'>, declaration_function_signature$Slots>,
+		TypeScriptMap,
+		'declaration.function.signature'
 	>
 ): WrappedBuild<I, never, 'ambient', ReturnType<typeof b.functionSignature>, ReturnType<typeof b.ambientDeclaration>>;
 function declaration_function_signature(
@@ -176803,7 +176826,7 @@ function declaration_function_signature(
 
 counted(declaration_function_signature, 1);
 function declaration_import_alias<const I>(
-	input: StatedInput<I, PathInput<TypeScriptMap, 'declaration.import.alias'>>
+	input: StatedInput<I, PathInput<TypeScriptMap, 'declaration.import.alias'>, TypeScriptMap, 'declaration.import.alias'>
 ):
 	| WrappedBuild<
 			I,
@@ -176858,7 +176881,9 @@ counted(declaration_import_specifier, 1);
 function declaration_member_accessor_getter<const I>(
 	input: StatedInput<
 		I,
-		ArmInput<PathInput<TypeScriptMap, 'declaration.member.accessor.getter'>, declaration_member_accessor_getter$Slots>
+		ArmInput<PathInput<TypeScriptMap, 'declaration.member.accessor.getter'>, declaration_member_accessor_getter$Slots>,
+		TypeScriptMap,
+		'declaration.member.accessor.getter'
 	>
 ): WrappedBuild<
 	I,
@@ -176889,7 +176914,9 @@ function declaration_member_accessor_getter_private<const I>(
 		ArmInput<
 			PathInput<TypeScriptMap, 'declaration.member.accessor.getter.private'>,
 			declaration_member_accessor_getter_private$Slots
-		>
+		>,
+		TypeScriptMap,
+		'declaration.member.accessor.getter.private'
 	>
 ): WrappedBuild<
 	I,
@@ -176920,7 +176947,9 @@ function declaration_member_accessor_getter_private_name<const I>(
 		ArmInput<
 			PathInput<TypeScriptMap, 'declaration.member.accessor.getter.private_name'>,
 			declaration_member_accessor_getter_private_name$Slots
-		>
+		>,
+		TypeScriptMap,
+		'declaration.member.accessor.getter.private_name'
 	>
 ): WrappedBuild<
 	I,
@@ -176951,7 +176980,9 @@ function declaration_member_accessor_getter_protected<const I>(
 		ArmInput<
 			PathInput<TypeScriptMap, 'declaration.member.accessor.getter.protected'>,
 			declaration_member_accessor_getter_protected$Slots
-		>
+		>,
+		TypeScriptMap,
+		'declaration.member.accessor.getter.protected'
 	>
 ): WrappedBuild<
 	I,
@@ -176982,7 +177013,9 @@ function declaration_member_accessor_getter_public<const I>(
 		ArmInput<
 			PathInput<TypeScriptMap, 'declaration.member.accessor.getter.public'>,
 			declaration_member_accessor_getter_public$Slots
-		>
+		>,
+		TypeScriptMap,
+		'declaration.member.accessor.getter.public'
 	>
 ): WrappedBuild<
 	I,
@@ -177100,7 +177133,9 @@ counted(declaration_member_accessor_getter_signature_public, 1);
 function declaration_member_accessor_setter<const I>(
 	input: StatedInput<
 		I,
-		ArmInput<PathInput<TypeScriptMap, 'declaration.member.accessor.setter'>, declaration_member_accessor_setter$Slots>
+		ArmInput<PathInput<TypeScriptMap, 'declaration.member.accessor.setter'>, declaration_member_accessor_setter$Slots>,
+		TypeScriptMap,
+		'declaration.member.accessor.setter'
 	>
 ): WrappedBuild<
 	I,
@@ -177131,7 +177166,9 @@ function declaration_member_accessor_setter_private<const I>(
 		ArmInput<
 			PathInput<TypeScriptMap, 'declaration.member.accessor.setter.private'>,
 			declaration_member_accessor_setter_private$Slots
-		>
+		>,
+		TypeScriptMap,
+		'declaration.member.accessor.setter.private'
 	>
 ): WrappedBuild<
 	I,
@@ -177162,7 +177199,9 @@ function declaration_member_accessor_setter_private_name<const I>(
 		ArmInput<
 			PathInput<TypeScriptMap, 'declaration.member.accessor.setter.private_name'>,
 			declaration_member_accessor_setter_private_name$Slots
-		>
+		>,
+		TypeScriptMap,
+		'declaration.member.accessor.setter.private_name'
 	>
 ): WrappedBuild<
 	I,
@@ -177193,7 +177232,9 @@ function declaration_member_accessor_setter_protected<const I>(
 		ArmInput<
 			PathInput<TypeScriptMap, 'declaration.member.accessor.setter.protected'>,
 			declaration_member_accessor_setter_protected$Slots
-		>
+		>,
+		TypeScriptMap,
+		'declaration.member.accessor.setter.protected'
 	>
 ): WrappedBuild<
 	I,
@@ -177224,7 +177265,9 @@ function declaration_member_accessor_setter_public<const I>(
 		ArmInput<
 			PathInput<TypeScriptMap, 'declaration.member.accessor.setter.public'>,
 			declaration_member_accessor_setter_public$Slots
-		>
+		>,
+		TypeScriptMap,
+		'declaration.member.accessor.setter.public'
 	>
 ): WrappedBuild<
 	I,
@@ -177618,7 +177661,9 @@ counted(declaration_member_field_signature_public, 1);
 function declaration_member_method<const I>(
 	input: StatedInput<
 		I,
-		ArmInput<PathInput<TypeScriptMap, 'declaration.member.method'>, declaration_member_method$Slots>
+		ArmInput<PathInput<TypeScriptMap, 'declaration.member.method'>, declaration_member_method$Slots>,
+		TypeScriptMap,
+		'declaration.member.method'
 	>
 ): WrappedBuild<
 	I,
@@ -177643,7 +177688,9 @@ counted(declaration_member_method, 1);
 function declaration_member_method_private<const I>(
 	input: StatedInput<
 		I,
-		ArmInput<PathInput<TypeScriptMap, 'declaration.member.method.private'>, declaration_member_method_private$Slots>
+		ArmInput<PathInput<TypeScriptMap, 'declaration.member.method.private'>, declaration_member_method_private$Slots>,
+		TypeScriptMap,
+		'declaration.member.method.private'
 	>
 ): WrappedBuild<
 	I,
@@ -177674,7 +177721,9 @@ function declaration_member_method_private_name<const I>(
 		ArmInput<
 			PathInput<TypeScriptMap, 'declaration.member.method.private_name'>,
 			declaration_member_method_private_name$Slots
-		>
+		>,
+		TypeScriptMap,
+		'declaration.member.method.private_name'
 	>
 ): WrappedBuild<
 	I,
@@ -177702,7 +177751,12 @@ counted(declaration_member_method_private_name, 1);
 function declaration_member_method_protected<const I>(
 	input: StatedInput<
 		I,
-		ArmInput<PathInput<TypeScriptMap, 'declaration.member.method.protected'>, declaration_member_method_protected$Slots>
+		ArmInput<
+			PathInput<TypeScriptMap, 'declaration.member.method.protected'>,
+			declaration_member_method_protected$Slots
+		>,
+		TypeScriptMap,
+		'declaration.member.method.protected'
 	>
 ): WrappedBuild<
 	I,
@@ -177730,7 +177784,9 @@ counted(declaration_member_method_protected, 1);
 function declaration_member_method_public<const I>(
 	input: StatedInput<
 		I,
-		ArmInput<PathInput<TypeScriptMap, 'declaration.member.method.public'>, declaration_member_method_public$Slots>
+		ArmInput<PathInput<TypeScriptMap, 'declaration.member.method.public'>, declaration_member_method_public$Slots>,
+		TypeScriptMap,
+		'declaration.member.method.public'
 	>
 ): WrappedBuild<
 	I,
@@ -177895,7 +177951,9 @@ counted(declaration_member_method_signature_static_public, 1);
 function declaration_member_method_static<const I>(
 	input: StatedInput<
 		I,
-		ArmInput<PathInput<TypeScriptMap, 'declaration.member.method.static'>, declaration_member_method_static$Slots>
+		ArmInput<PathInput<TypeScriptMap, 'declaration.member.method.static'>, declaration_member_method_static$Slots>,
+		TypeScriptMap,
+		'declaration.member.method.static'
 	>
 ): WrappedBuild<
 	I,
@@ -177923,7 +177981,9 @@ function declaration_member_method_static_private<const I>(
 		ArmInput<
 			PathInput<TypeScriptMap, 'declaration.member.method.static.private'>,
 			declaration_member_method_static_private$Slots
-		>
+		>,
+		TypeScriptMap,
+		'declaration.member.method.static.private'
 	>
 ): WrappedBuild<
 	I,
@@ -177954,7 +178014,9 @@ function declaration_member_method_static_private_name<const I>(
 		ArmInput<
 			PathInput<TypeScriptMap, 'declaration.member.method.static.private_name'>,
 			declaration_member_method_static_private_name$Slots
-		>
+		>,
+		TypeScriptMap,
+		'declaration.member.method.static.private_name'
 	>
 ): WrappedBuild<
 	I,
@@ -177985,7 +178047,9 @@ function declaration_member_method_static_protected<const I>(
 		ArmInput<
 			PathInput<TypeScriptMap, 'declaration.member.method.static.protected'>,
 			declaration_member_method_static_protected$Slots
-		>
+		>,
+		TypeScriptMap,
+		'declaration.member.method.static.protected'
 	>
 ): WrappedBuild<
 	I,
@@ -178016,7 +178080,9 @@ function declaration_member_method_static_public<const I>(
 		ArmInput<
 			PathInput<TypeScriptMap, 'declaration.member.method.static.public'>,
 			declaration_member_method_static_public$Slots
-		>
+		>,
+		TypeScriptMap,
+		'declaration.member.method.static.public'
 	>
 ): WrappedBuild<
 	I,
@@ -178216,7 +178282,12 @@ const declaration_member_static_block = (
 };
 counted(declaration_member_static_block, 1);
 function declaration_module<const I>(
-	input: StatedInput<I, ArmInput<PathInput<TypeScriptMap, 'declaration.module'>, declaration_module$Slots>>
+	input: StatedInput<
+		I,
+		ArmInput<PathInput<TypeScriptMap, 'declaration.module'>, declaration_module$Slots>,
+		TypeScriptMap,
+		'declaration.module'
+	>
 ): WrappedBuild<I, never, 'ambient', ReturnType<typeof b.internalModule>, ReturnType<typeof b.ambientDeclaration>>;
 function declaration_module(input: ArmInput<PathInput<TypeScriptMap, 'declaration.module'>, declaration_module$Slots>) {
 	refuseOtherPath('declaration.module', input);
@@ -178230,7 +178301,9 @@ counted(declaration_module, 1);
 function declaration_module_external<const I>(
 	input: StatedInput<
 		I,
-		ArmInput<PathInput<TypeScriptMap, 'declaration.module.external'>, declaration_module_external$Slots>
+		ArmInput<PathInput<TypeScriptMap, 'declaration.module.external'>, declaration_module_external$Slots>,
+		TypeScriptMap,
+		'declaration.module.external'
 	>
 ): WrappedBuild<I, never, 'ambient', ReturnType<typeof b.module>, ReturnType<typeof b.ambientDeclaration>>;
 function declaration_module_external(
@@ -178247,7 +178320,9 @@ counted(declaration_module_external, 1);
 function declaration_module_global<const I>(
 	input: StatedInput<
 		I,
-		ArmInput<PathInput<TypeScriptMap, 'declaration.module.global'>, declaration_module_global$Slots>
+		ArmInput<PathInput<TypeScriptMap, 'declaration.module.global'>, declaration_module_global$Slots>,
+		TypeScriptMap,
+		'declaration.module.global'
 	>
 ): WrappedBuild<
 	I,
@@ -178275,7 +178350,12 @@ const declaration_parameter_receiver = (
 };
 counted(declaration_parameter_receiver, 1);
 function declaration_type_class<const I>(
-	input: StatedInput<I, ArmInput<PathInput<TypeScriptMap, 'declaration.type.class'>, declaration_type_class$Slots>>
+	input: StatedInput<
+		I,
+		ArmInput<PathInput<TypeScriptMap, 'declaration.type.class'>, declaration_type_class$Slots>,
+		TypeScriptMap,
+		'declaration.type.class'
+	>
 ):
 	| WrappedBuild<
 			I,
@@ -178303,7 +178383,12 @@ function declaration_type_class(
 
 counted(declaration_type_class, 1);
 function declaration_type_enum<const I>(
-	input: StatedInput<I, ArmInput<PathInput<TypeScriptMap, 'declaration.type.enum'>, declaration_type_enum$Slots>>
+	input: StatedInput<
+		I,
+		ArmInput<PathInput<TypeScriptMap, 'declaration.type.enum'>, declaration_type_enum$Slots>,
+		TypeScriptMap,
+		'declaration.type.enum'
+	>
 ): WrappedBuild<I, never, 'ambient', ReturnType<typeof b.enumDeclaration>, ReturnType<typeof b.ambientDeclaration>>;
 function declaration_type_enum(
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.type.enum'>, declaration_type_enum$Slots>
@@ -178319,7 +178404,9 @@ counted(declaration_type_enum, 1);
 function declaration_type_interface<const I>(
 	input: StatedInput<
 		I,
-		ArmInput<PathInput<TypeScriptMap, 'declaration.type.interface'>, declaration_type_interface$Slots>
+		ArmInput<PathInput<TypeScriptMap, 'declaration.type.interface'>, declaration_type_interface$Slots>,
+		TypeScriptMap,
+		'declaration.type.interface'
 	>
 ): WrappedBuild<
 	I,
@@ -178342,7 +178429,9 @@ counted(declaration_type_interface, 1);
 function declaration_type_type_alias<const I>(
 	input: StatedInput<
 		I,
-		ArmInput<PathInput<TypeScriptMap, 'declaration.type.type_alias'>, declaration_type_type_alias$Slots>
+		ArmInput<PathInput<TypeScriptMap, 'declaration.type.type_alias'>, declaration_type_type_alias$Slots>,
+		TypeScriptMap,
+		'declaration.type.type_alias'
 	>
 ): WrappedBuild<
 	I,
@@ -178372,7 +178461,9 @@ counted(declaration_type_parameter, 1);
 function declaration_variable_constant<const I>(
 	input: StatedInput<
 		I,
-		ArmInput<PathInput<TypeScriptMap, 'declaration.variable.constant'>, declaration_variable_constant$Slots>
+		ArmInput<PathInput<TypeScriptMap, 'declaration.variable.constant'>, declaration_variable_constant$Slots>,
+		TypeScriptMap,
+		'declaration.variable.constant'
 	>
 ): WrappedBuild<I, never, 'ambient', ReturnType<typeof b.lexicalDeclaration>, ReturnType<typeof b.ambientDeclaration>>;
 function declaration_variable_constant(
@@ -178396,7 +178487,9 @@ counted(declaration_variable_pattern, 1);
 function declaration_variable_reassignable<const I>(
 	input: StatedInput<
 		I,
-		ArmInput<PathInput<TypeScriptMap, 'declaration.variable.reassignable'>, declaration_variable_reassignable$Slots>
+		ArmInput<PathInput<TypeScriptMap, 'declaration.variable.reassignable'>, declaration_variable_reassignable$Slots>,
+		TypeScriptMap,
+		'declaration.variable.reassignable'
 	>
 ): WrappedBuild<I, never, 'ambient', ReturnType<typeof b.lexicalDeclaration>, ReturnType<typeof b.ambientDeclaration>>;
 function declaration_variable_reassignable(
@@ -178419,7 +178512,9 @@ function declaration_variable_reassignable_function_scoped<const I>(
 		ArmInput<
 			PathInput<TypeScriptMap, 'declaration.variable.reassignable.function_scoped'>,
 			declaration_variable_reassignable_function_scoped$Slots
-		>
+		>,
+		TypeScriptMap,
+		'declaration.variable.reassignable.function_scoped'
 	>
 ): WrappedBuild<I, never, 'ambient', ReturnType<typeof b.variableDeclaration>, ReturnType<typeof b.ambientDeclaration>>;
 function declaration_variable_reassignable_function_scoped(
@@ -179107,22 +179202,35 @@ const identifier_computed = (
 	return identifier_computed$301(input);
 };
 counted(identifier_computed, 1);
-const identifier_qualified = (
-	input: PathInput<TypeScriptMap, 'identifier.qualified'>
-): Built$QualifiedIdentifier.Bound => {
+function identifier_qualified<const I>(
+	input: StatedInput<I, PathInput<TypeScriptMap, 'identifier.qualified'>, TypeScriptMap, 'identifier.qualified'>
+): NamesBuilt<
+	NamesStated<I, 'qualifier', 'name'>,
+	Built$QualifiedIdentifier.Bound,
+	'qualifier',
+	'name',
+	Built$QualifiedIdentifier.Bound['$type'],
+	FoldFacts
+>;
+function identifier_qualified(input: PathInput<TypeScriptMap, 'identifier.qualified'>) {
 	refuseOtherPath('identifier.qualified', input);
 	return identifier_qualified$249(input);
-};
+}
+
 counted(identifier_qualified, 1);
 const identifier_receiver = (input: PathInput<TypeScriptMap, 'identifier.receiver'>) => {
 	refuseOtherPath('identifier.receiver', input, ['this']);
 	return identifier_receiver$284(input);
 };
 counted(identifier_receiver, 1);
-const identifier_simple = (input: PathInput<TypeScriptMap, 'identifier.simple'>): ReturnType<typeof b.identifier> => {
+function identifier_simple<const I>(
+	input: StatedInput<I, PathInput<TypeScriptMap, 'identifier.simple'>, TypeScriptMap, 'identifier.simple'>
+): StatedLeaf<I, ReturnType<typeof b.identifier>>;
+function identifier_simple(input: PathInput<TypeScriptMap, 'identifier.simple'>) {
 	refuseOtherPath('identifier.simple', input, true);
 	return identifier_simple$1(input);
-};
+}
+
 counted(identifier_simple, 1);
 const identifier_super = (input: PathInput<TypeScriptMap, 'identifier.super'>) => {
 	refuseOtherPath('identifier.super', input, ['super']);
@@ -179354,7 +179462,12 @@ const pattern_expression_collection_object = (
 };
 counted(pattern_expression_collection_object, 1);
 function statement_block<const I>(
-	input: StatedInput<I, ArmInput<PathInput<TypeScriptMap, 'statement.block'>, statement_block$Slots>>
+	input: StatedInput<
+		I,
+		ArmInput<PathInput<TypeScriptMap, 'statement.block'>, statement_block$Slots>,
+		TypeScriptMap,
+		'statement.block'
+	>
 ): WrappedBuild<I, 'label', never, ReturnType<typeof b.statementBlock>, ReturnType<typeof b.labeledStatement>>;
 function statement_block(input: ArmInput<PathInput<TypeScriptMap, 'statement.block'>, statement_block$Slots>) {
 	refuseOtherPath('statement.block', input);
@@ -179484,7 +179597,12 @@ const statement_labeled = (
 };
 counted(statement_labeled, 1);
 function statement_loop_counted<const I>(
-	input: StatedInput<I, ArmInput<PathInput<TypeScriptMap, 'statement.loop.counted'>, statement_loop_counted$Slots>>
+	input: StatedInput<
+		I,
+		ArmInput<PathInput<TypeScriptMap, 'statement.loop.counted'>, statement_loop_counted$Slots>,
+		TypeScriptMap,
+		'statement.loop.counted'
+	>
 ): WrappedBuild<I, 'label', never, ReturnType<typeof b.forStatement>, ReturnType<typeof b.labeledStatement>>;
 function statement_loop_counted(
 	input: ArmInput<PathInput<TypeScriptMap, 'statement.loop.counted'>, statement_loop_counted$Slots>
@@ -179502,7 +179620,12 @@ function statement_loop_counted(
 
 counted(statement_loop_counted, 1);
 function statement_loop_do_while<const I>(
-	input: StatedInput<I, ArmInput<PathInput<TypeScriptMap, 'statement.loop.do_while'>, statement_loop_do_while$Slots>>
+	input: StatedInput<
+		I,
+		ArmInput<PathInput<TypeScriptMap, 'statement.loop.do_while'>, statement_loop_do_while$Slots>,
+		TypeScriptMap,
+		'statement.loop.do_while'
+	>
 ): WrappedBuild<I, 'label', never, ReturnType<typeof b.doStatement>, ReturnType<typeof b.labeledStatement>>;
 function statement_loop_do_while(
 	input: ArmInput<PathInput<TypeScriptMap, 'statement.loop.do_while'>, statement_loop_do_while$Slots>
@@ -179520,7 +179643,12 @@ function statement_loop_do_while(
 
 counted(statement_loop_do_while, 1);
 function statement_loop_for_each<const I>(
-	input: StatedInput<I, ArmInput<PathInput<TypeScriptMap, 'statement.loop.for_each'>, statement_loop_for_each$Slots>>
+	input: StatedInput<
+		I,
+		ArmInput<PathInput<TypeScriptMap, 'statement.loop.for_each'>, statement_loop_for_each$Slots>,
+		TypeScriptMap,
+		'statement.loop.for_each'
+	>
 ): WrappedBuild<I, 'label', never, ReturnType<typeof b.forInStatement>, ReturnType<typeof b.labeledStatement>>;
 function statement_loop_for_each(
 	input: ArmInput<PathInput<TypeScriptMap, 'statement.loop.for_each'>, statement_loop_for_each$Slots>
@@ -179540,7 +179668,9 @@ counted(statement_loop_for_each, 1);
 function statement_loop_for_each_enumerate<const I>(
 	input: StatedInput<
 		I,
-		ArmInput<PathInput<TypeScriptMap, 'statement.loop.for_each.enumerate'>, statement_loop_for_each_enumerate$Slots>
+		ArmInput<PathInput<TypeScriptMap, 'statement.loop.for_each.enumerate'>, statement_loop_for_each_enumerate$Slots>,
+		TypeScriptMap,
+		'statement.loop.for_each.enumerate'
 	>
 ): WrappedBuild<I, 'label', never, ReturnType<typeof b.forInStatement>, ReturnType<typeof b.labeledStatement>>;
 function statement_loop_for_each_enumerate(
@@ -179562,7 +179692,12 @@ function statement_loop_for_each_enumerate(
 
 counted(statement_loop_for_each_enumerate, 1);
 function statement_loop_while<const I>(
-	input: StatedInput<I, ArmInput<PathInput<TypeScriptMap, 'statement.loop.while'>, statement_loop_while$Slots>>
+	input: StatedInput<
+		I,
+		ArmInput<PathInput<TypeScriptMap, 'statement.loop.while'>, statement_loop_while$Slots>,
+		TypeScriptMap,
+		'statement.loop.while'
+	>
 ): WrappedBuild<I, 'label', never, ReturnType<typeof b.whileStatement>, ReturnType<typeof b.labeledStatement>>;
 function statement_loop_while(
 	input: ArmInput<PathInput<TypeScriptMap, 'statement.loop.while'>, statement_loop_while$Slots>
@@ -179954,23 +180089,36 @@ const type_template = (
 	return type_template$345(input);
 };
 counted(type_template, 1);
-type identifier$Name =
-	| string
-	| Extract<
-			TypeScriptMap['nodes']['identifier.simple'],
-			{
-				readonly $type: unknown;
-			}
-	  >
-	| ReturnType<typeof identifier_simple>;
-function identifier(...names: SeveralNames<identifier$Name>): ReturnType<typeof identifier_qualified>;
+type identifier$Name = string | NodeInput<TypeScriptMap, 'identifier.simple'>;
+function identifier<A extends SeveralNames<identifier$Name>>(
+	...names: A &
+		RefuseNames<
+			A,
+			PathWords<TypeScriptMap, 'identifier.qualified', 'qualifier'>,
+			PathWords<TypeScriptMap, 'identifier.qualified', 'name'>
+		>
+): NamesBuilt<
+	A,
+	ReturnType<typeof identifier_qualified>,
+	'qualifier',
+	'name',
+	ReturnType<typeof identifier_qualified>['$type'],
+	FoldFacts
+>;
 function identifier<A extends NamesFromText<identifier$Name>>(
-	...names: A & SpreadNames<A>
+	...names: A &
+		SpreadNames<A> &
+		RefuseNames<
+			A,
+			PathWords<TypeScriptMap, 'identifier.qualified', 'qualifier'>,
+			PathWords<TypeScriptMap, 'identifier.qualified', 'name'>,
+			PathWords<TypeScriptMap, 'identifier.simple', '$value'>
+		>
 ): ReturnType<typeof identifier_simple> | ReturnType<typeof identifier_qualified>;
-function identifier(
-	input: PathInput<TypeScriptMap, 'identifier'>,
+function identifier<const I>(
+	input: StatedInput<I, PathInput<TypeScriptMap, 'identifier'>, TypeScriptMap, 'identifier'>,
 	...none: never[]
-): ReturnType<typeof identifier_simple>;
+): StatedLeaf<I, ReturnType<typeof identifier_simple>>;
 function identifier(input: PathInput<TypeScriptMap, 'identifier'> | identifier$Name, ...more: any[]) {
 	if (more.length > 0)
 		return nameOfParts('identifier', [input, ...more], [1], (qualifier, name) =>
@@ -179993,23 +180141,54 @@ const literal_boolean = (input: PathInput<TypeScriptMap, 'literal.boolean'>) => 
 };
 counted(literal_boolean, 1);
 export const portableBuild = {
-	attribute: attribute,
+	attribute: attribute as StatedBuild<typeof attribute, TypeScriptMap, 'attribute'>,
 	clause: {
-		case: { label: { default: clause_case_label_default }, switch: clause_case_switch },
-		catch: clause_catch,
-		extends: Object.assign(clause_extends, { type: clause_extends_type }),
-		implements: clause_implements,
-		import: { attributes: { legacy: clause_import_attributes_legacy } }
+		case: {
+			label: { default: clause_case_label_default },
+			switch: clause_case_switch as StatedBuild<typeof clause_case_switch, TypeScriptMap, 'clause.case.switch'>
+		},
+		catch: clause_catch as StatedBuild<typeof clause_catch, TypeScriptMap, 'clause.catch'>,
+		extends: Object.assign(clause_extends as StatedBuild<typeof clause_extends, TypeScriptMap, 'clause.extends'>, {
+			type: clause_extends_type as StatedBuild<typeof clause_extends_type, TypeScriptMap, 'clause.extends.type'>
+		}),
+		implements: clause_implements as StatedBuild<typeof clause_implements, TypeScriptMap, 'clause.implements'>,
+		import: {
+			attributes: {
+				legacy: clause_import_attributes_legacy as StatedBuild<
+					typeof clause_import_attributes_legacy,
+					TypeScriptMap,
+					'clause.import.attributes.legacy'
+				>
+			}
+		}
 	},
 	comment: { block: Object.assign(comment_block, { doc: comment_block_doc }), html: comment_html, line: comment_line },
 	declaration: {
-		export: { namespace: declaration_export_namespace },
+		export: {
+			namespace: declaration_export_namespace as StatedBuild<
+				typeof declaration_export_namespace,
+				TypeScriptMap,
+				'declaration.export.namespace'
+			>
+		},
 		function: Object.assign(declaration_function, { signature: declaration_function_signature }),
 		import: {
 			alias: declaration_import_alias,
-			clause: declaration_import_clause,
-			namespace: declaration_import_namespace,
-			specifier: declaration_import_specifier
+			clause: declaration_import_clause as StatedBuild<
+				typeof declaration_import_clause,
+				TypeScriptMap,
+				'declaration.import.clause'
+			>,
+			namespace: declaration_import_namespace as StatedBuild<
+				typeof declaration_import_namespace,
+				TypeScriptMap,
+				'declaration.import.namespace'
+			>,
+			specifier: declaration_import_specifier as StatedBuild<
+				typeof declaration_import_specifier,
+				TypeScriptMap,
+				'declaration.import.specifier'
+			>
 		},
 		member: {
 			accessor: {
@@ -180018,93 +180197,376 @@ export const portableBuild = {
 					private_name: declaration_member_accessor_getter_private_name,
 					protected: declaration_member_accessor_getter_protected,
 					public: declaration_member_accessor_getter_public,
-					signature: Object.assign(declaration_member_accessor_getter_signature, {
-						abstract: Object.assign(declaration_member_accessor_getter_signature_abstract, {
-							private: declaration_member_accessor_getter_signature_abstract_private,
-							protected: declaration_member_accessor_getter_signature_abstract_protected,
-							public: declaration_member_accessor_getter_signature_abstract_public
-						}),
-						private: declaration_member_accessor_getter_signature_private,
-						private_name: declaration_member_accessor_getter_signature_private_name,
-						protected: declaration_member_accessor_getter_signature_protected,
-						public: declaration_member_accessor_getter_signature_public
-					})
+					signature: Object.assign(
+						declaration_member_accessor_getter_signature as StatedBuild<
+							typeof declaration_member_accessor_getter_signature,
+							TypeScriptMap,
+							'declaration.member.accessor.getter.signature'
+						>,
+						{
+							abstract: Object.assign(
+								declaration_member_accessor_getter_signature_abstract as StatedBuild<
+									typeof declaration_member_accessor_getter_signature_abstract,
+									TypeScriptMap,
+									'declaration.member.accessor.getter.signature.abstract'
+								>,
+								{
+									private: declaration_member_accessor_getter_signature_abstract_private as StatedBuild<
+										typeof declaration_member_accessor_getter_signature_abstract_private,
+										TypeScriptMap,
+										'declaration.member.accessor.getter.signature.abstract.private'
+									>,
+									protected: declaration_member_accessor_getter_signature_abstract_protected as StatedBuild<
+										typeof declaration_member_accessor_getter_signature_abstract_protected,
+										TypeScriptMap,
+										'declaration.member.accessor.getter.signature.abstract.protected'
+									>,
+									public: declaration_member_accessor_getter_signature_abstract_public as StatedBuild<
+										typeof declaration_member_accessor_getter_signature_abstract_public,
+										TypeScriptMap,
+										'declaration.member.accessor.getter.signature.abstract.public'
+									>
+								}
+							),
+							private: declaration_member_accessor_getter_signature_private as StatedBuild<
+								typeof declaration_member_accessor_getter_signature_private,
+								TypeScriptMap,
+								'declaration.member.accessor.getter.signature.private'
+							>,
+							private_name: declaration_member_accessor_getter_signature_private_name as StatedBuild<
+								typeof declaration_member_accessor_getter_signature_private_name,
+								TypeScriptMap,
+								'declaration.member.accessor.getter.signature.private_name'
+							>,
+							protected: declaration_member_accessor_getter_signature_protected as StatedBuild<
+								typeof declaration_member_accessor_getter_signature_protected,
+								TypeScriptMap,
+								'declaration.member.accessor.getter.signature.protected'
+							>,
+							public: declaration_member_accessor_getter_signature_public as StatedBuild<
+								typeof declaration_member_accessor_getter_signature_public,
+								TypeScriptMap,
+								'declaration.member.accessor.getter.signature.public'
+							>
+						}
+					)
 				}),
 				setter: Object.assign(declaration_member_accessor_setter, {
 					private: declaration_member_accessor_setter_private,
 					private_name: declaration_member_accessor_setter_private_name,
 					protected: declaration_member_accessor_setter_protected,
 					public: declaration_member_accessor_setter_public,
-					signature: Object.assign(declaration_member_accessor_setter_signature, {
-						abstract: Object.assign(declaration_member_accessor_setter_signature_abstract, {
-							private: declaration_member_accessor_setter_signature_abstract_private,
-							protected: declaration_member_accessor_setter_signature_abstract_protected,
-							public: declaration_member_accessor_setter_signature_abstract_public
-						}),
-						private: declaration_member_accessor_setter_signature_private,
-						private_name: declaration_member_accessor_setter_signature_private_name,
-						protected: declaration_member_accessor_setter_signature_protected,
-						public: declaration_member_accessor_setter_signature_public
-					})
+					signature: Object.assign(
+						declaration_member_accessor_setter_signature as StatedBuild<
+							typeof declaration_member_accessor_setter_signature,
+							TypeScriptMap,
+							'declaration.member.accessor.setter.signature'
+						>,
+						{
+							abstract: Object.assign(
+								declaration_member_accessor_setter_signature_abstract as StatedBuild<
+									typeof declaration_member_accessor_setter_signature_abstract,
+									TypeScriptMap,
+									'declaration.member.accessor.setter.signature.abstract'
+								>,
+								{
+									private: declaration_member_accessor_setter_signature_abstract_private as StatedBuild<
+										typeof declaration_member_accessor_setter_signature_abstract_private,
+										TypeScriptMap,
+										'declaration.member.accessor.setter.signature.abstract.private'
+									>,
+									protected: declaration_member_accessor_setter_signature_abstract_protected as StatedBuild<
+										typeof declaration_member_accessor_setter_signature_abstract_protected,
+										TypeScriptMap,
+										'declaration.member.accessor.setter.signature.abstract.protected'
+									>,
+									public: declaration_member_accessor_setter_signature_abstract_public as StatedBuild<
+										typeof declaration_member_accessor_setter_signature_abstract_public,
+										TypeScriptMap,
+										'declaration.member.accessor.setter.signature.abstract.public'
+									>
+								}
+							),
+							private: declaration_member_accessor_setter_signature_private as StatedBuild<
+								typeof declaration_member_accessor_setter_signature_private,
+								TypeScriptMap,
+								'declaration.member.accessor.setter.signature.private'
+							>,
+							private_name: declaration_member_accessor_setter_signature_private_name as StatedBuild<
+								typeof declaration_member_accessor_setter_signature_private_name,
+								TypeScriptMap,
+								'declaration.member.accessor.setter.signature.private_name'
+							>,
+							protected: declaration_member_accessor_setter_signature_protected as StatedBuild<
+								typeof declaration_member_accessor_setter_signature_protected,
+								TypeScriptMap,
+								'declaration.member.accessor.setter.signature.protected'
+							>,
+							public: declaration_member_accessor_setter_signature_public as StatedBuild<
+								typeof declaration_member_accessor_setter_signature_public,
+								TypeScriptMap,
+								'declaration.member.accessor.setter.signature.public'
+							>
+						}
+					)
 				})
 			},
-			constructor: Object.assign(declaration_member_constructor, {
-				private: declaration_member_constructor_private,
-				protected: declaration_member_constructor_protected,
-				public: declaration_member_constructor_public,
-				signature: Object.assign(declaration_member_constructor_signature, {
-					private: declaration_member_constructor_signature_private,
-					protected: declaration_member_constructor_signature_protected,
-					public: declaration_member_constructor_signature_public
-				})
-			}),
-			enum_member: declaration_member_enum_member,
-			field: Object.assign(declaration_member_field, {
-				definite: Object.assign(declaration_member_field_definite, {
-					private: declaration_member_field_definite_private,
-					private_name: declaration_member_field_definite_private_name,
-					protected: declaration_member_field_definite_protected,
-					public: declaration_member_field_definite_public
-				}),
-				optional: Object.assign(declaration_member_field_optional, {
-					private: declaration_member_field_optional_private,
-					private_name: declaration_member_field_optional_private_name,
-					protected: declaration_member_field_optional_protected,
-					public: declaration_member_field_optional_public
-				}),
-				private: declaration_member_field_private,
-				private_name: declaration_member_field_private_name,
-				protected: declaration_member_field_protected,
-				public: declaration_member_field_public,
-				signature: Object.assign(declaration_member_field_signature, {
-					private: declaration_member_field_signature_private,
-					private_name: declaration_member_field_signature_private_name,
-					protected: declaration_member_field_signature_protected,
-					public: declaration_member_field_signature_public
-				})
-			}),
+			constructor: Object.assign(
+				declaration_member_constructor as StatedBuild<
+					typeof declaration_member_constructor,
+					TypeScriptMap,
+					'declaration.member.constructor'
+				>,
+				{
+					private: declaration_member_constructor_private as StatedBuild<
+						typeof declaration_member_constructor_private,
+						TypeScriptMap,
+						'declaration.member.constructor.private'
+					>,
+					protected: declaration_member_constructor_protected as StatedBuild<
+						typeof declaration_member_constructor_protected,
+						TypeScriptMap,
+						'declaration.member.constructor.protected'
+					>,
+					public: declaration_member_constructor_public as StatedBuild<
+						typeof declaration_member_constructor_public,
+						TypeScriptMap,
+						'declaration.member.constructor.public'
+					>,
+					signature: Object.assign(
+						declaration_member_constructor_signature as StatedBuild<
+							typeof declaration_member_constructor_signature,
+							TypeScriptMap,
+							'declaration.member.constructor.signature'
+						>,
+						{
+							private: declaration_member_constructor_signature_private as StatedBuild<
+								typeof declaration_member_constructor_signature_private,
+								TypeScriptMap,
+								'declaration.member.constructor.signature.private'
+							>,
+							protected: declaration_member_constructor_signature_protected as StatedBuild<
+								typeof declaration_member_constructor_signature_protected,
+								TypeScriptMap,
+								'declaration.member.constructor.signature.protected'
+							>,
+							public: declaration_member_constructor_signature_public as StatedBuild<
+								typeof declaration_member_constructor_signature_public,
+								TypeScriptMap,
+								'declaration.member.constructor.signature.public'
+							>
+						}
+					)
+				}
+			),
+			enum_member: declaration_member_enum_member as StatedBuild<
+				typeof declaration_member_enum_member,
+				TypeScriptMap,
+				'declaration.member.enum_member'
+			>,
+			field: Object.assign(
+				declaration_member_field as StatedBuild<
+					typeof declaration_member_field,
+					TypeScriptMap,
+					'declaration.member.field'
+				>,
+				{
+					definite: Object.assign(
+						declaration_member_field_definite as StatedBuild<
+							typeof declaration_member_field_definite,
+							TypeScriptMap,
+							'declaration.member.field.definite'
+						>,
+						{
+							private: declaration_member_field_definite_private as StatedBuild<
+								typeof declaration_member_field_definite_private,
+								TypeScriptMap,
+								'declaration.member.field.definite.private'
+							>,
+							private_name: declaration_member_field_definite_private_name as StatedBuild<
+								typeof declaration_member_field_definite_private_name,
+								TypeScriptMap,
+								'declaration.member.field.definite.private_name'
+							>,
+							protected: declaration_member_field_definite_protected as StatedBuild<
+								typeof declaration_member_field_definite_protected,
+								TypeScriptMap,
+								'declaration.member.field.definite.protected'
+							>,
+							public: declaration_member_field_definite_public as StatedBuild<
+								typeof declaration_member_field_definite_public,
+								TypeScriptMap,
+								'declaration.member.field.definite.public'
+							>
+						}
+					),
+					optional: Object.assign(
+						declaration_member_field_optional as StatedBuild<
+							typeof declaration_member_field_optional,
+							TypeScriptMap,
+							'declaration.member.field.optional'
+						>,
+						{
+							private: declaration_member_field_optional_private as StatedBuild<
+								typeof declaration_member_field_optional_private,
+								TypeScriptMap,
+								'declaration.member.field.optional.private'
+							>,
+							private_name: declaration_member_field_optional_private_name as StatedBuild<
+								typeof declaration_member_field_optional_private_name,
+								TypeScriptMap,
+								'declaration.member.field.optional.private_name'
+							>,
+							protected: declaration_member_field_optional_protected as StatedBuild<
+								typeof declaration_member_field_optional_protected,
+								TypeScriptMap,
+								'declaration.member.field.optional.protected'
+							>,
+							public: declaration_member_field_optional_public as StatedBuild<
+								typeof declaration_member_field_optional_public,
+								TypeScriptMap,
+								'declaration.member.field.optional.public'
+							>
+						}
+					),
+					private: declaration_member_field_private as StatedBuild<
+						typeof declaration_member_field_private,
+						TypeScriptMap,
+						'declaration.member.field.private'
+					>,
+					private_name: declaration_member_field_private_name as StatedBuild<
+						typeof declaration_member_field_private_name,
+						TypeScriptMap,
+						'declaration.member.field.private_name'
+					>,
+					protected: declaration_member_field_protected as StatedBuild<
+						typeof declaration_member_field_protected,
+						TypeScriptMap,
+						'declaration.member.field.protected'
+					>,
+					public: declaration_member_field_public as StatedBuild<
+						typeof declaration_member_field_public,
+						TypeScriptMap,
+						'declaration.member.field.public'
+					>,
+					signature: Object.assign(
+						declaration_member_field_signature as StatedBuild<
+							typeof declaration_member_field_signature,
+							TypeScriptMap,
+							'declaration.member.field.signature'
+						>,
+						{
+							private: declaration_member_field_signature_private as StatedBuild<
+								typeof declaration_member_field_signature_private,
+								TypeScriptMap,
+								'declaration.member.field.signature.private'
+							>,
+							private_name: declaration_member_field_signature_private_name as StatedBuild<
+								typeof declaration_member_field_signature_private_name,
+								TypeScriptMap,
+								'declaration.member.field.signature.private_name'
+							>,
+							protected: declaration_member_field_signature_protected as StatedBuild<
+								typeof declaration_member_field_signature_protected,
+								TypeScriptMap,
+								'declaration.member.field.signature.protected'
+							>,
+							public: declaration_member_field_signature_public as StatedBuild<
+								typeof declaration_member_field_signature_public,
+								TypeScriptMap,
+								'declaration.member.field.signature.public'
+							>
+						}
+					)
+				}
+			),
 			method: Object.assign(declaration_member_method, {
 				private: declaration_member_method_private,
 				private_name: declaration_member_method_private_name,
 				protected: declaration_member_method_protected,
 				public: declaration_member_method_public,
-				signature: Object.assign(declaration_member_method_signature, {
-					abstract: Object.assign(declaration_member_method_signature_abstract, {
-						private: declaration_member_method_signature_abstract_private,
-						protected: declaration_member_method_signature_abstract_protected,
-						public: declaration_member_method_signature_abstract_public
-					}),
-					private: declaration_member_method_signature_private,
-					private_name: declaration_member_method_signature_private_name,
-					protected: declaration_member_method_signature_protected,
-					public: declaration_member_method_signature_public,
-					static: Object.assign(declaration_member_method_signature_static, {
-						private: declaration_member_method_signature_static_private,
-						private_name: declaration_member_method_signature_static_private_name,
-						protected: declaration_member_method_signature_static_protected,
-						public: declaration_member_method_signature_static_public
-					})
-				}),
+				signature: Object.assign(
+					declaration_member_method_signature as StatedBuild<
+						typeof declaration_member_method_signature,
+						TypeScriptMap,
+						'declaration.member.method.signature'
+					>,
+					{
+						abstract: Object.assign(
+							declaration_member_method_signature_abstract as StatedBuild<
+								typeof declaration_member_method_signature_abstract,
+								TypeScriptMap,
+								'declaration.member.method.signature.abstract'
+							>,
+							{
+								private: declaration_member_method_signature_abstract_private as StatedBuild<
+									typeof declaration_member_method_signature_abstract_private,
+									TypeScriptMap,
+									'declaration.member.method.signature.abstract.private'
+								>,
+								protected: declaration_member_method_signature_abstract_protected as StatedBuild<
+									typeof declaration_member_method_signature_abstract_protected,
+									TypeScriptMap,
+									'declaration.member.method.signature.abstract.protected'
+								>,
+								public: declaration_member_method_signature_abstract_public as StatedBuild<
+									typeof declaration_member_method_signature_abstract_public,
+									TypeScriptMap,
+									'declaration.member.method.signature.abstract.public'
+								>
+							}
+						),
+						private: declaration_member_method_signature_private as StatedBuild<
+							typeof declaration_member_method_signature_private,
+							TypeScriptMap,
+							'declaration.member.method.signature.private'
+						>,
+						private_name: declaration_member_method_signature_private_name as StatedBuild<
+							typeof declaration_member_method_signature_private_name,
+							TypeScriptMap,
+							'declaration.member.method.signature.private_name'
+						>,
+						protected: declaration_member_method_signature_protected as StatedBuild<
+							typeof declaration_member_method_signature_protected,
+							TypeScriptMap,
+							'declaration.member.method.signature.protected'
+						>,
+						public: declaration_member_method_signature_public as StatedBuild<
+							typeof declaration_member_method_signature_public,
+							TypeScriptMap,
+							'declaration.member.method.signature.public'
+						>,
+						static: Object.assign(
+							declaration_member_method_signature_static as StatedBuild<
+								typeof declaration_member_method_signature_static,
+								TypeScriptMap,
+								'declaration.member.method.signature.static'
+							>,
+							{
+								private: declaration_member_method_signature_static_private as StatedBuild<
+									typeof declaration_member_method_signature_static_private,
+									TypeScriptMap,
+									'declaration.member.method.signature.static.private'
+								>,
+								private_name: declaration_member_method_signature_static_private_name as StatedBuild<
+									typeof declaration_member_method_signature_static_private_name,
+									TypeScriptMap,
+									'declaration.member.method.signature.static.private_name'
+								>,
+								protected: declaration_member_method_signature_static_protected as StatedBuild<
+									typeof declaration_member_method_signature_static_protected,
+									TypeScriptMap,
+									'declaration.member.method.signature.static.protected'
+								>,
+								public: declaration_member_method_signature_static_public as StatedBuild<
+									typeof declaration_member_method_signature_static_public,
+									TypeScriptMap,
+									'declaration.member.method.signature.static.public'
+								>
+							}
+						)
+					}
+				),
 				static: Object.assign(declaration_member_method_static, {
 					private: declaration_member_method_static_private,
 					private_name: declaration_member_method_static_private_name,
@@ -180112,145 +180574,521 @@ export const portableBuild = {
 					public: declaration_member_method_static_public
 				})
 			}),
-			property: Object.assign(declaration_member_property, {
-				definite: Object.assign(declaration_member_property_definite, {
-					private: declaration_member_property_definite_private,
-					private_name: declaration_member_property_definite_private_name,
-					protected: declaration_member_property_definite_protected,
-					public: declaration_member_property_definite_public
-				}),
-				private: declaration_member_property_private,
-				private_name: declaration_member_property_private_name,
-				protected: declaration_member_property_protected,
-				public: declaration_member_property_public,
-				signature: {
-					abstract: Object.assign(declaration_member_property_signature_abstract, {
-						private: declaration_member_property_signature_abstract_private,
-						protected: declaration_member_property_signature_abstract_protected,
-						public: declaration_member_property_signature_abstract_public
-					})
+			property: Object.assign(
+				declaration_member_property as StatedBuild<
+					typeof declaration_member_property,
+					TypeScriptMap,
+					'declaration.member.property'
+				>,
+				{
+					definite: Object.assign(
+						declaration_member_property_definite as StatedBuild<
+							typeof declaration_member_property_definite,
+							TypeScriptMap,
+							'declaration.member.property.definite'
+						>,
+						{
+							private: declaration_member_property_definite_private as StatedBuild<
+								typeof declaration_member_property_definite_private,
+								TypeScriptMap,
+								'declaration.member.property.definite.private'
+							>,
+							private_name: declaration_member_property_definite_private_name as StatedBuild<
+								typeof declaration_member_property_definite_private_name,
+								TypeScriptMap,
+								'declaration.member.property.definite.private_name'
+							>,
+							protected: declaration_member_property_definite_protected as StatedBuild<
+								typeof declaration_member_property_definite_protected,
+								TypeScriptMap,
+								'declaration.member.property.definite.protected'
+							>,
+							public: declaration_member_property_definite_public as StatedBuild<
+								typeof declaration_member_property_definite_public,
+								TypeScriptMap,
+								'declaration.member.property.definite.public'
+							>
+						}
+					),
+					private: declaration_member_property_private as StatedBuild<
+						typeof declaration_member_property_private,
+						TypeScriptMap,
+						'declaration.member.property.private'
+					>,
+					private_name: declaration_member_property_private_name as StatedBuild<
+						typeof declaration_member_property_private_name,
+						TypeScriptMap,
+						'declaration.member.property.private_name'
+					>,
+					protected: declaration_member_property_protected as StatedBuild<
+						typeof declaration_member_property_protected,
+						TypeScriptMap,
+						'declaration.member.property.protected'
+					>,
+					public: declaration_member_property_public as StatedBuild<
+						typeof declaration_member_property_public,
+						TypeScriptMap,
+						'declaration.member.property.public'
+					>,
+					signature: {
+						abstract: Object.assign(
+							declaration_member_property_signature_abstract as StatedBuild<
+								typeof declaration_member_property_signature_abstract,
+								TypeScriptMap,
+								'declaration.member.property.signature.abstract'
+							>,
+							{
+								private: declaration_member_property_signature_abstract_private as StatedBuild<
+									typeof declaration_member_property_signature_abstract_private,
+									TypeScriptMap,
+									'declaration.member.property.signature.abstract.private'
+								>,
+								protected: declaration_member_property_signature_abstract_protected as StatedBuild<
+									typeof declaration_member_property_signature_abstract_protected,
+									TypeScriptMap,
+									'declaration.member.property.signature.abstract.protected'
+								>,
+								public: declaration_member_property_signature_abstract_public as StatedBuild<
+									typeof declaration_member_property_signature_abstract_public,
+									TypeScriptMap,
+									'declaration.member.property.signature.abstract.public'
+								>
+							}
+						)
+					}
 				}
-			}),
+			),
 			signature: {
-				call: declaration_member_signature_call,
-				construct: declaration_member_signature_construct,
-				index: declaration_member_signature_index
+				call: declaration_member_signature_call as StatedBuild<
+					typeof declaration_member_signature_call,
+					TypeScriptMap,
+					'declaration.member.signature.call'
+				>,
+				construct: declaration_member_signature_construct as StatedBuild<
+					typeof declaration_member_signature_construct,
+					TypeScriptMap,
+					'declaration.member.signature.construct'
+				>,
+				index: declaration_member_signature_index as StatedBuild<
+					typeof declaration_member_signature_index,
+					TypeScriptMap,
+					'declaration.member.signature.index'
+				>
 			},
-			static_block: declaration_member_static_block
+			static_block: declaration_member_static_block as StatedBuild<
+				typeof declaration_member_static_block,
+				TypeScriptMap,
+				'declaration.member.static_block'
+			>
 		},
 		module: Object.assign(declaration_module, {
 			external: declaration_module_external,
 			global: declaration_module_global
 		}),
-		parameter: { receiver: declaration_parameter_receiver },
+		parameter: {
+			receiver: declaration_parameter_receiver as StatedBuild<
+				typeof declaration_parameter_receiver,
+				TypeScriptMap,
+				'declaration.parameter.receiver'
+			>
+		},
 		type: {
 			class: declaration_type_class,
 			enum: declaration_type_enum,
 			interface: declaration_type_interface,
 			type_alias: declaration_type_type_alias
 		},
-		type_parameter: declaration_type_parameter,
+		type_parameter: declaration_type_parameter as StatedBuild<
+			typeof declaration_type_parameter,
+			TypeScriptMap,
+			'declaration.type_parameter'
+		>,
 		variable: {
 			constant: declaration_variable_constant,
-			pattern: declaration_variable_pattern,
+			pattern: declaration_variable_pattern as StatedBuild<
+				typeof declaration_variable_pattern,
+				TypeScriptMap,
+				'declaration.variable.pattern'
+			>,
 			reassignable: Object.assign(declaration_variable_reassignable, {
 				function_scoped: declaration_variable_reassignable_function_scoped
 			})
 		}
 	},
-	element: { pair: element_pair, spread: element_spread, template: { substitution: element_template_substitution } },
+	element: {
+		pair: element_pair as StatedBuild<typeof element_pair, TypeScriptMap, 'element.pair'>,
+		spread: element_spread as StatedBuild<typeof element_spread, TypeScriptMap, 'element.spread'>,
+		template: {
+			substitution: element_template_substitution as StatedBuild<
+				typeof element_template_substitution,
+				TypeScriptMap,
+				'element.template.substitution'
+			>
+		}
+	},
 	expression: {
-		assignment: Object.assign(expression_assignment, {
-			compound: {
-				add: expression_assignment_compound_add,
-				and: expression_assignment_compound_and,
-				bitwise_and: expression_assignment_compound_bitwise_and,
-				bitwise_or: expression_assignment_compound_bitwise_or,
-				bitwise_xor: expression_assignment_compound_bitwise_xor,
-				coalesce: expression_assignment_compound_coalesce,
-				divide: expression_assignment_compound_divide,
-				exponent: expression_assignment_compound_exponent,
-				modulo: expression_assignment_compound_modulo,
-				multiply: expression_assignment_compound_multiply,
-				or: expression_assignment_compound_or,
-				shift_left: expression_assignment_compound_shift_left,
-				shift_right: expression_assignment_compound_shift_right,
-				shift_right_unsigned: expression_assignment_compound_shift_right_unsigned,
-				subtract: expression_assignment_compound_subtract
+		assignment: Object.assign(
+			expression_assignment as StatedBuild<typeof expression_assignment, TypeScriptMap, 'expression.assignment'>,
+			{
+				compound: {
+					add: expression_assignment_compound_add as StatedBuild<
+						typeof expression_assignment_compound_add,
+						TypeScriptMap,
+						'expression.assignment.compound.add'
+					>,
+					and: expression_assignment_compound_and as StatedBuild<
+						typeof expression_assignment_compound_and,
+						TypeScriptMap,
+						'expression.assignment.compound.and'
+					>,
+					bitwise_and: expression_assignment_compound_bitwise_and as StatedBuild<
+						typeof expression_assignment_compound_bitwise_and,
+						TypeScriptMap,
+						'expression.assignment.compound.bitwise_and'
+					>,
+					bitwise_or: expression_assignment_compound_bitwise_or as StatedBuild<
+						typeof expression_assignment_compound_bitwise_or,
+						TypeScriptMap,
+						'expression.assignment.compound.bitwise_or'
+					>,
+					bitwise_xor: expression_assignment_compound_bitwise_xor as StatedBuild<
+						typeof expression_assignment_compound_bitwise_xor,
+						TypeScriptMap,
+						'expression.assignment.compound.bitwise_xor'
+					>,
+					coalesce: expression_assignment_compound_coalesce as StatedBuild<
+						typeof expression_assignment_compound_coalesce,
+						TypeScriptMap,
+						'expression.assignment.compound.coalesce'
+					>,
+					divide: expression_assignment_compound_divide as StatedBuild<
+						typeof expression_assignment_compound_divide,
+						TypeScriptMap,
+						'expression.assignment.compound.divide'
+					>,
+					exponent: expression_assignment_compound_exponent as StatedBuild<
+						typeof expression_assignment_compound_exponent,
+						TypeScriptMap,
+						'expression.assignment.compound.exponent'
+					>,
+					modulo: expression_assignment_compound_modulo as StatedBuild<
+						typeof expression_assignment_compound_modulo,
+						TypeScriptMap,
+						'expression.assignment.compound.modulo'
+					>,
+					multiply: expression_assignment_compound_multiply as StatedBuild<
+						typeof expression_assignment_compound_multiply,
+						TypeScriptMap,
+						'expression.assignment.compound.multiply'
+					>,
+					or: expression_assignment_compound_or as StatedBuild<
+						typeof expression_assignment_compound_or,
+						TypeScriptMap,
+						'expression.assignment.compound.or'
+					>,
+					shift_left: expression_assignment_compound_shift_left as StatedBuild<
+						typeof expression_assignment_compound_shift_left,
+						TypeScriptMap,
+						'expression.assignment.compound.shift_left'
+					>,
+					shift_right: expression_assignment_compound_shift_right as StatedBuild<
+						typeof expression_assignment_compound_shift_right,
+						TypeScriptMap,
+						'expression.assignment.compound.shift_right'
+					>,
+					shift_right_unsigned: expression_assignment_compound_shift_right_unsigned as StatedBuild<
+						typeof expression_assignment_compound_shift_right_unsigned,
+						TypeScriptMap,
+						'expression.assignment.compound.shift_right_unsigned'
+					>,
+					subtract: expression_assignment_compound_subtract as StatedBuild<
+						typeof expression_assignment_compound_subtract,
+						TypeScriptMap,
+						'expression.assignment.compound.subtract'
+					>
+				}
 			}
-		}),
-		await: expression_await,
+		),
+		await: expression_await as StatedBuild<typeof expression_await, TypeScriptMap, 'expression.await'>,
 		binary: {
 			arithmetic: {
-				add: expression_binary_arithmetic_add,
-				divide: expression_binary_arithmetic_divide,
-				exponent: expression_binary_arithmetic_exponent,
-				modulo: expression_binary_arithmetic_modulo,
-				multiply: expression_binary_arithmetic_multiply,
-				subtract: expression_binary_arithmetic_subtract
+				add: expression_binary_arithmetic_add as StatedBuild<
+					typeof expression_binary_arithmetic_add,
+					TypeScriptMap,
+					'expression.binary.arithmetic.add'
+				>,
+				divide: expression_binary_arithmetic_divide as StatedBuild<
+					typeof expression_binary_arithmetic_divide,
+					TypeScriptMap,
+					'expression.binary.arithmetic.divide'
+				>,
+				exponent: expression_binary_arithmetic_exponent as StatedBuild<
+					typeof expression_binary_arithmetic_exponent,
+					TypeScriptMap,
+					'expression.binary.arithmetic.exponent'
+				>,
+				modulo: expression_binary_arithmetic_modulo as StatedBuild<
+					typeof expression_binary_arithmetic_modulo,
+					TypeScriptMap,
+					'expression.binary.arithmetic.modulo'
+				>,
+				multiply: expression_binary_arithmetic_multiply as StatedBuild<
+					typeof expression_binary_arithmetic_multiply,
+					TypeScriptMap,
+					'expression.binary.arithmetic.multiply'
+				>,
+				subtract: expression_binary_arithmetic_subtract as StatedBuild<
+					typeof expression_binary_arithmetic_subtract,
+					TypeScriptMap,
+					'expression.binary.arithmetic.subtract'
+				>
 			},
 			bitwise: {
-				and: expression_binary_bitwise_and,
-				or: expression_binary_bitwise_or,
-				xor: expression_binary_bitwise_xor
+				and: expression_binary_bitwise_and as StatedBuild<
+					typeof expression_binary_bitwise_and,
+					TypeScriptMap,
+					'expression.binary.bitwise.and'
+				>,
+				or: expression_binary_bitwise_or as StatedBuild<
+					typeof expression_binary_bitwise_or,
+					TypeScriptMap,
+					'expression.binary.bitwise.or'
+				>,
+				xor: expression_binary_bitwise_xor as StatedBuild<
+					typeof expression_binary_bitwise_xor,
+					TypeScriptMap,
+					'expression.binary.bitwise.xor'
+				>
 			},
-			coalesce: expression_binary_coalesce,
+			coalesce: expression_binary_coalesce as StatedBuild<
+				typeof expression_binary_coalesce,
+				TypeScriptMap,
+				'expression.binary.coalesce'
+			>,
 			comparison: {
-				equal: expression_binary_comparison_equal,
-				greater: expression_binary_comparison_greater,
-				greater_equal: expression_binary_comparison_greater_equal,
-				less: expression_binary_comparison_less,
-				less_equal: expression_binary_comparison_less_equal,
-				loose_equal: expression_binary_comparison_loose_equal,
-				loose_not_equal: expression_binary_comparison_loose_not_equal,
-				not_equal: expression_binary_comparison_not_equal
+				equal: expression_binary_comparison_equal as StatedBuild<
+					typeof expression_binary_comparison_equal,
+					TypeScriptMap,
+					'expression.binary.comparison.equal'
+				>,
+				greater: expression_binary_comparison_greater as StatedBuild<
+					typeof expression_binary_comparison_greater,
+					TypeScriptMap,
+					'expression.binary.comparison.greater'
+				>,
+				greater_equal: expression_binary_comparison_greater_equal as StatedBuild<
+					typeof expression_binary_comparison_greater_equal,
+					TypeScriptMap,
+					'expression.binary.comparison.greater_equal'
+				>,
+				less: expression_binary_comparison_less as StatedBuild<
+					typeof expression_binary_comparison_less,
+					TypeScriptMap,
+					'expression.binary.comparison.less'
+				>,
+				less_equal: expression_binary_comparison_less_equal as StatedBuild<
+					typeof expression_binary_comparison_less_equal,
+					TypeScriptMap,
+					'expression.binary.comparison.less_equal'
+				>,
+				loose_equal: expression_binary_comparison_loose_equal as StatedBuild<
+					typeof expression_binary_comparison_loose_equal,
+					TypeScriptMap,
+					'expression.binary.comparison.loose_equal'
+				>,
+				loose_not_equal: expression_binary_comparison_loose_not_equal as StatedBuild<
+					typeof expression_binary_comparison_loose_not_equal,
+					TypeScriptMap,
+					'expression.binary.comparison.loose_not_equal'
+				>,
+				not_equal: expression_binary_comparison_not_equal as StatedBuild<
+					typeof expression_binary_comparison_not_equal,
+					TypeScriptMap,
+					'expression.binary.comparison.not_equal'
+				>
 			},
-			logical: { and: expression_binary_logical_and, or: expression_binary_logical_or },
-			membership: { in: expression_binary_membership_in, instanceof: expression_binary_membership_instanceof },
+			logical: {
+				and: expression_binary_logical_and as StatedBuild<
+					typeof expression_binary_logical_and,
+					TypeScriptMap,
+					'expression.binary.logical.and'
+				>,
+				or: expression_binary_logical_or as StatedBuild<
+					typeof expression_binary_logical_or,
+					TypeScriptMap,
+					'expression.binary.logical.or'
+				>
+			},
+			membership: {
+				in: expression_binary_membership_in as StatedBuild<
+					typeof expression_binary_membership_in,
+					TypeScriptMap,
+					'expression.binary.membership.in'
+				>,
+				instanceof: expression_binary_membership_instanceof as StatedBuild<
+					typeof expression_binary_membership_instanceof,
+					TypeScriptMap,
+					'expression.binary.membership.instanceof'
+				>
+			},
 			shift: {
-				left: expression_binary_shift_left,
-				right: expression_binary_shift_right,
-				right_unsigned: expression_binary_shift_right_unsigned
+				left: expression_binary_shift_left as StatedBuild<
+					typeof expression_binary_shift_left,
+					TypeScriptMap,
+					'expression.binary.shift.left'
+				>,
+				right: expression_binary_shift_right as StatedBuild<
+					typeof expression_binary_shift_right,
+					TypeScriptMap,
+					'expression.binary.shift.right'
+				>,
+				right_unsigned: expression_binary_shift_right_unsigned as StatedBuild<
+					typeof expression_binary_shift_right_unsigned,
+					TypeScriptMap,
+					'expression.binary.shift.right_unsigned'
+				>
 			}
 		},
-		call: Object.assign(expression_call, {
-			construct: Object.assign(expression_call_construct, { bare: expression_call_construct_bare }),
+		call: Object.assign(expression_call as StatedBuild<typeof expression_call, TypeScriptMap, 'expression.call'>, {
+			construct: Object.assign(
+				expression_call_construct as StatedBuild<
+					typeof expression_call_construct,
+					TypeScriptMap,
+					'expression.call.construct'
+				>,
+				{
+					bare: expression_call_construct_bare as StatedBuild<
+						typeof expression_call_construct_bare,
+						TypeScriptMap,
+						'expression.call.construct.bare'
+					>
+				}
+			),
 			import: expression_call_import,
-			member: expression_call_member,
-			template: expression_call_template
+			member: expression_call_member as StatedBuild<
+				typeof expression_call_member,
+				TypeScriptMap,
+				'expression.call.member'
+			>,
+			template: expression_call_template as StatedBuild<
+				typeof expression_call_template,
+				TypeScriptMap,
+				'expression.call.template'
+			>
 		}),
 		cast: {
-			assertion: Object.assign(expression_cast_assertion, { angle_bracket: expression_cast_assertion_angle_bracket }),
-			non_null: expression_cast_non_null,
-			satisfies: expression_cast_satisfies
+			assertion: Object.assign(
+				expression_cast_assertion as StatedBuild<
+					typeof expression_cast_assertion,
+					TypeScriptMap,
+					'expression.cast.assertion'
+				>,
+				{
+					angle_bracket: expression_cast_assertion_angle_bracket as StatedBuild<
+						typeof expression_cast_assertion_angle_bracket,
+						TypeScriptMap,
+						'expression.cast.assertion.angle_bracket'
+					>
+				}
+			),
+			non_null: expression_cast_non_null as StatedBuild<
+				typeof expression_cast_non_null,
+				TypeScriptMap,
+				'expression.cast.non_null'
+			>,
+			satisfies: expression_cast_satisfies as StatedBuild<
+				typeof expression_cast_satisfies,
+				TypeScriptMap,
+				'expression.cast.satisfies'
+			>
 		},
-		class: expression_class,
-		collection: { list: expression_collection_list, object: expression_collection_object },
-		conditional: expression_conditional,
-		function: expression_function,
-		instantiation: expression_instantiation,
-		interpolation: expression_interpolation,
-		lambda: expression_lambda,
-		member: expression_member,
+		class: expression_class as StatedBuild<typeof expression_class, TypeScriptMap, 'expression.class'>,
+		collection: {
+			list: expression_collection_list as StatedBuild<
+				typeof expression_collection_list,
+				TypeScriptMap,
+				'expression.collection.list'
+			>,
+			object: expression_collection_object as StatedBuild<
+				typeof expression_collection_object,
+				TypeScriptMap,
+				'expression.collection.object'
+			>
+		},
+		conditional: expression_conditional as StatedBuild<
+			typeof expression_conditional,
+			TypeScriptMap,
+			'expression.conditional'
+		>,
+		function: expression_function as StatedBuild<typeof expression_function, TypeScriptMap, 'expression.function'>,
+		instantiation: expression_instantiation as StatedBuild<
+			typeof expression_instantiation,
+			TypeScriptMap,
+			'expression.instantiation'
+		>,
+		interpolation: expression_interpolation as StatedBuild<
+			typeof expression_interpolation,
+			TypeScriptMap,
+			'expression.interpolation'
+		>,
+		lambda: expression_lambda as StatedBuild<typeof expression_lambda, TypeScriptMap, 'expression.lambda'>,
+		member: expression_member as StatedBuild<typeof expression_member, TypeScriptMap, 'expression.member'>,
 		meta: expression_meta,
-		parenthesized: expression_parenthesized,
-		sequence: expression_sequence,
-		subscript: expression_subscript,
+		parenthesized: expression_parenthesized as StatedBuild<
+			typeof expression_parenthesized,
+			TypeScriptMap,
+			'expression.parenthesized'
+		>,
+		sequence: expression_sequence as StatedBuild<typeof expression_sequence, TypeScriptMap, 'expression.sequence'>,
+		subscript: expression_subscript as StatedBuild<typeof expression_subscript, TypeScriptMap, 'expression.subscript'>,
 		unary: {
-			bitwise_not: expression_unary_bitwise_not,
-			delete: expression_unary_delete,
-			negation: expression_unary_negation,
-			not: expression_unary_not,
-			plus: expression_unary_plus,
-			typeof: expression_unary_typeof,
-			void: expression_unary_void
+			bitwise_not: expression_unary_bitwise_not as StatedBuild<
+				typeof expression_unary_bitwise_not,
+				TypeScriptMap,
+				'expression.unary.bitwise_not'
+			>,
+			delete: expression_unary_delete as StatedBuild<
+				typeof expression_unary_delete,
+				TypeScriptMap,
+				'expression.unary.delete'
+			>,
+			negation: expression_unary_negation as StatedBuild<
+				typeof expression_unary_negation,
+				TypeScriptMap,
+				'expression.unary.negation'
+			>,
+			not: expression_unary_not as StatedBuild<typeof expression_unary_not, TypeScriptMap, 'expression.unary.not'>,
+			plus: expression_unary_plus as StatedBuild<typeof expression_unary_plus, TypeScriptMap, 'expression.unary.plus'>,
+			typeof: expression_unary_typeof as StatedBuild<
+				typeof expression_unary_typeof,
+				TypeScriptMap,
+				'expression.unary.typeof'
+			>,
+			void: expression_unary_void as StatedBuild<typeof expression_unary_void, TypeScriptMap, 'expression.unary.void'>
 		},
-		update: { decrement: expression_update_decrement, increment: expression_update_increment },
-		yield: Object.assign(expression_yield, { delegate: expression_yield_delegate })
+		update: {
+			decrement: expression_update_decrement as StatedBuild<
+				typeof expression_update_decrement,
+				TypeScriptMap,
+				'expression.update.decrement'
+			>,
+			increment: expression_update_increment as StatedBuild<
+				typeof expression_update_increment,
+				TypeScriptMap,
+				'expression.update.increment'
+			>
+		},
+		yield: Object.assign(expression_yield as StatedBuild<typeof expression_yield, TypeScriptMap, 'expression.yield'>, {
+			delegate: expression_yield_delegate as StatedBuild<
+				typeof expression_yield_delegate,
+				TypeScriptMap,
+				'expression.yield.delegate'
+			>
+		})
 	},
-	file: file,
+	file: file as StatedBuild<typeof file, TypeScriptMap, 'file'>,
 	identifier: Object.assign(identifier, {
-		computed: identifier_computed,
+		computed: identifier_computed as StatedBuild<typeof identifier_computed, TypeScriptMap, 'identifier.computed'>,
 		qualified: identifier_qualified,
 		receiver: identifier_receiver,
 		simple: identifier_simple,
@@ -180274,87 +181112,262 @@ export const portableBuild = {
 				hex: literal_number_integer_hex,
 				octal: literal_number_integer_octal
 			}),
-			negative: literal_number_negative
+			negative: literal_number_negative as StatedBuild<
+				typeof literal_number_negative,
+				TypeScriptMap,
+				'literal.number.negative'
+			>
 		}),
-		regex: Object.assign(literal_regex, { flags: literal_regex_flags, pattern: literal_regex_pattern }),
-		string: Object.assign(literal_string, {
+		regex: Object.assign(literal_regex as StatedBuild<typeof literal_regex, TypeScriptMap, 'literal.regex'>, {
+			flags: literal_regex_flags,
+			pattern: literal_regex_pattern
+		}),
+		string: Object.assign(literal_string as StatedBuild<typeof literal_string, TypeScriptMap, 'literal.string'>, {
 			escape: literal_string_escape,
-			interpolated: literal_string_interpolated,
+			interpolated: literal_string_interpolated as StatedBuild<
+				typeof literal_string_interpolated,
+				TypeScriptMap,
+				'literal.string.interpolated'
+			>,
 			text: literal_string_text
 		})
 	},
 	pattern: {
-		element: { pair: pattern_element_pair, spread: pattern_element_spread },
+		element: {
+			pair: pattern_element_pair as StatedBuild<typeof pattern_element_pair, TypeScriptMap, 'pattern.element.pair'>,
+			spread: pattern_element_spread as StatedBuild<
+				typeof pattern_element_spread,
+				TypeScriptMap,
+				'pattern.element.spread'
+			>
+		},
 		expression: {
-			collection: { list: pattern_expression_collection_list, object: pattern_expression_collection_object }
+			collection: {
+				list: pattern_expression_collection_list as StatedBuild<
+					typeof pattern_expression_collection_list,
+					TypeScriptMap,
+					'pattern.expression.collection.list'
+				>,
+				object: pattern_expression_collection_object as StatedBuild<
+					typeof pattern_expression_collection_object,
+					TypeScriptMap,
+					'pattern.expression.collection.object'
+				>
+			}
 		}
 	},
 	statement: {
 		block: statement_block,
-		break: statement_break,
-		continue: statement_continue,
+		break: statement_break as StatedBuild<typeof statement_break, TypeScriptMap, 'statement.break'>,
+		continue: statement_continue as StatedBuild<typeof statement_continue, TypeScriptMap, 'statement.continue'>,
 		debugger: statement_debugger,
 		empty: statement_empty,
-		export: Object.assign(statement_export, {
-			assignment: statement_export_assignment,
-			default: statement_export_default
+		export: Object.assign(statement_export as StatedBuild<typeof statement_export, TypeScriptMap, 'statement.export'>, {
+			assignment: statement_export_assignment as StatedBuild<
+				typeof statement_export_assignment,
+				TypeScriptMap,
+				'statement.export.assignment'
+			>,
+			default: statement_export_default as StatedBuild<
+				typeof statement_export_default,
+				TypeScriptMap,
+				'statement.export.default'
+			>
 		}),
-		if: statement_if,
-		import: statement_import,
-		labeled: statement_labeled,
+		if: statement_if as StatedBuild<typeof statement_if, TypeScriptMap, 'statement.if'>,
+		import: statement_import as StatedBuild<typeof statement_import, TypeScriptMap, 'statement.import'>,
+		labeled: statement_labeled as StatedBuild<typeof statement_labeled, TypeScriptMap, 'statement.labeled'>,
 		loop: {
 			counted: statement_loop_counted,
 			do_while: statement_loop_do_while,
 			for_each: Object.assign(statement_loop_for_each, { enumerate: statement_loop_for_each_enumerate }),
 			while: statement_loop_while
 		},
-		return: statement_return,
-		scope: statement_scope,
-		switch: statement_switch,
-		throw: statement_throw,
-		try: statement_try
+		return: statement_return as StatedBuild<typeof statement_return, TypeScriptMap, 'statement.return'>,
+		scope: statement_scope as StatedBuild<typeof statement_scope, TypeScriptMap, 'statement.scope'>,
+		switch: statement_switch as StatedBuild<typeof statement_switch, TypeScriptMap, 'statement.switch'>,
+		throw: statement_throw as StatedBuild<typeof statement_throw, TypeScriptMap, 'statement.throw'>,
+		try: statement_try as StatedBuild<typeof statement_try, TypeScriptMap, 'statement.try'>
 	},
 	type: {
-		declaration: { type_parameter: type_declaration_type_parameter },
+		declaration: {
+			type_parameter: type_declaration_type_parameter as StatedBuild<
+				typeof type_declaration_type_parameter,
+				TypeScriptMap,
+				'type.declaration.type_parameter'
+			>
+		},
 		element: {
-			spread: type_element_spread,
-			tuple: { member: Object.assign(type_element_tuple_member, { optional: type_element_tuple_member_optional }) }
+			spread: type_element_spread as StatedBuild<typeof type_element_spread, TypeScriptMap, 'type.element.spread'>,
+			tuple: {
+				member: Object.assign(
+					type_element_tuple_member as StatedBuild<
+						typeof type_element_tuple_member,
+						TypeScriptMap,
+						'type.element.tuple.member'
+					>,
+					{
+						optional: type_element_tuple_member_optional as StatedBuild<
+							typeof type_element_tuple_member_optional,
+							TypeScriptMap,
+							'type.element.tuple.member.optional'
+						>
+					}
+				)
+			}
 		},
 		expression: {
-			binary: { logical: { and: type_expression_binary_logical_and, or: type_expression_binary_logical_or } },
-			call: { import: type_expression_call_import },
+			binary: {
+				logical: {
+					and: type_expression_binary_logical_and as StatedBuild<
+						typeof type_expression_binary_logical_and,
+						TypeScriptMap,
+						'type.expression.binary.logical.and'
+					>,
+					or: type_expression_binary_logical_or as StatedBuild<
+						typeof type_expression_binary_logical_or,
+						TypeScriptMap,
+						'type.expression.binary.logical.or'
+					>
+				}
+			},
+			call: {
+				import: type_expression_call_import as StatedBuild<
+					typeof type_expression_call_import,
+					TypeScriptMap,
+					'type.expression.call.import'
+				>
+			},
 			collection: {
-				list: type_expression_collection_list,
-				object: type_expression_collection_object,
-				tuple: type_expression_collection_tuple
+				list: type_expression_collection_list as StatedBuild<
+					typeof type_expression_collection_list,
+					TypeScriptMap,
+					'type.expression.collection.list'
+				>,
+				object: type_expression_collection_object as StatedBuild<
+					typeof type_expression_collection_object,
+					TypeScriptMap,
+					'type.expression.collection.object'
+				>,
+				tuple: type_expression_collection_tuple as StatedBuild<
+					typeof type_expression_collection_tuple,
+					TypeScriptMap,
+					'type.expression.collection.tuple'
+				>
 			},
 			comprehension: {
-				map: Object.assign(type_expression_comprehension_map, {
-					mutable: Object.assign(type_expression_comprehension_map_mutable, {
-						optional: type_expression_comprehension_map_mutable_optional,
-						required: type_expression_comprehension_map_mutable_required
-					}),
-					optional: type_expression_comprehension_map_optional,
-					readonly: Object.assign(type_expression_comprehension_map_readonly, {
-						optional: type_expression_comprehension_map_readonly_optional,
-						required: type_expression_comprehension_map_readonly_required
-					}),
-					required: type_expression_comprehension_map_required
-				})
+				map: Object.assign(
+					type_expression_comprehension_map as StatedBuild<
+						typeof type_expression_comprehension_map,
+						TypeScriptMap,
+						'type.expression.comprehension.map'
+					>,
+					{
+						mutable: Object.assign(
+							type_expression_comprehension_map_mutable as StatedBuild<
+								typeof type_expression_comprehension_map_mutable,
+								TypeScriptMap,
+								'type.expression.comprehension.map.mutable'
+							>,
+							{
+								optional: type_expression_comprehension_map_mutable_optional as StatedBuild<
+									typeof type_expression_comprehension_map_mutable_optional,
+									TypeScriptMap,
+									'type.expression.comprehension.map.mutable.optional'
+								>,
+								required: type_expression_comprehension_map_mutable_required as StatedBuild<
+									typeof type_expression_comprehension_map_mutable_required,
+									TypeScriptMap,
+									'type.expression.comprehension.map.mutable.required'
+								>
+							}
+						),
+						optional: type_expression_comprehension_map_optional as StatedBuild<
+							typeof type_expression_comprehension_map_optional,
+							TypeScriptMap,
+							'type.expression.comprehension.map.optional'
+						>,
+						readonly: Object.assign(
+							type_expression_comprehension_map_readonly as StatedBuild<
+								typeof type_expression_comprehension_map_readonly,
+								TypeScriptMap,
+								'type.expression.comprehension.map.readonly'
+							>,
+							{
+								optional: type_expression_comprehension_map_readonly_optional as StatedBuild<
+									typeof type_expression_comprehension_map_readonly_optional,
+									TypeScriptMap,
+									'type.expression.comprehension.map.readonly.optional'
+								>,
+								required: type_expression_comprehension_map_readonly_required as StatedBuild<
+									typeof type_expression_comprehension_map_readonly_required,
+									TypeScriptMap,
+									'type.expression.comprehension.map.readonly.required'
+								>
+							}
+						),
+						required: type_expression_comprehension_map_required as StatedBuild<
+							typeof type_expression_comprehension_map_required,
+							TypeScriptMap,
+							'type.expression.comprehension.map.required'
+						>
+					}
+				)
 			},
-			conditional: type_expression_conditional,
-			function: Object.assign(type_expression_function, { constructor: type_expression_function_constructor }),
-			instantiation: type_expression_instantiation,
-			parenthesized: type_expression_parenthesized,
-			subscript: type_expression_subscript,
+			conditional: type_expression_conditional as StatedBuild<
+				typeof type_expression_conditional,
+				TypeScriptMap,
+				'type.expression.conditional'
+			>,
+			function: Object.assign(
+				type_expression_function as StatedBuild<
+					typeof type_expression_function,
+					TypeScriptMap,
+					'type.expression.function'
+				>,
+				{
+					constructor: type_expression_function_constructor as StatedBuild<
+						typeof type_expression_function_constructor,
+						TypeScriptMap,
+						'type.expression.function.constructor'
+					>
+				}
+			),
+			instantiation: type_expression_instantiation as StatedBuild<
+				typeof type_expression_instantiation,
+				TypeScriptMap,
+				'type.expression.instantiation'
+			>,
+			parenthesized: type_expression_parenthesized as StatedBuild<
+				typeof type_expression_parenthesized,
+				TypeScriptMap,
+				'type.expression.parenthesized'
+			>,
+			subscript: type_expression_subscript as StatedBuild<
+				typeof type_expression_subscript,
+				TypeScriptMap,
+				'type.expression.subscript'
+			>,
 			unary: {
-				keyof: type_expression_unary_keyof,
-				readonly: type_expression_unary_readonly,
-				typeof: type_expression_unary_typeof,
+				keyof: type_expression_unary_keyof as StatedBuild<
+					typeof type_expression_unary_keyof,
+					TypeScriptMap,
+					'type.expression.unary.keyof'
+				>,
+				readonly: type_expression_unary_readonly as StatedBuild<
+					typeof type_expression_unary_readonly,
+					TypeScriptMap,
+					'type.expression.unary.readonly'
+				>,
+				typeof: type_expression_unary_typeof as StatedBuild<
+					typeof type_expression_unary_typeof,
+					TypeScriptMap,
+					'type.expression.unary.typeof'
+				>,
 				unique: type_expression_unary_unique
 			}
 		},
-		predicate: type_predicate,
+		predicate: type_predicate as StatedBuild<typeof type_predicate, TypeScriptMap, 'type.predicate'>,
 		primitive: Object.assign(type_primitive, {
 			boolean: type_primitive_boolean,
 			floating: { float64: type_primitive_floating_float64 },
@@ -180368,6 +181381,6 @@ export const portableBuild = {
 			void: type_primitive_void
 		}),
 		receiver: type_receiver,
-		template: type_template
+		template: type_template as StatedBuild<typeof type_template, TypeScriptMap, 'type.template'>
 	}
 };

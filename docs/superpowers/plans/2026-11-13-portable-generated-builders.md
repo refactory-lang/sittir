@@ -493,12 +493,12 @@ The same check, a read printed as a literal and judged by the compiler, found th
 
 ### Task 14: Python's `x = a` is an assignment
 
-**Status:** not started. Executor: smtree-vocab, in the grammar bundle. It waits for the mark `(#set! default)` in the bindings, which smtree-engine-api builds for [a name from its parts](../specs/2026-12-25-builders-design.md#a-name-from-its-parts). Reviewer: smtree-brainstorm. It answers [issue 1928](https://github.com/refactory-lang/sittir/issues/1928).
+**Status:** not started. Executor: smtree-vocab, in the grammar bundle. It waits for the default form by name, `DefaultForm` in the vocabulary, which smtree-engine-api builds ([bindings spec, section 3.2](../specs/2026-09-13-bindings-and-vocabulary-design.md#32-path-and-kind-set)). Reviewer: smtree-brainstorm. It answers [issue 1928](https://github.com/refactory-lang/sittir/issues/1928).
 
 **Why.** TypeScript's `x = a;` becomes `x := a` in Python, which Python refuses as a statement, and Python's `x = a` becomes `let x = a;` in Rust, a new variable each time. The rule is in the [bindings spec](../specs/2026-09-13-bindings-and-vocabulary-design.md#41-features), "Python's `x = a` is an assignment", and in the [portable spec](../specs/2026-12-25-portable-api-design.md#7-how-a-build-finds-its-form), rule 7. The [trial](../probes/2026-12-31-python-assignments/README.md) has the claims and the grammar that worked.
 
 **Files:**
-- Modify: `packages/python/bindings.scm`, `packages/python/grammar.smtree.ts`. The generator stays as it is.
+- Modify: `packages/python/bindings.scm`, `packages/python/grammar.smtree.ts`, `packages/types/src/vocabulary/expression.ts`. The generator stays as it is.
 - Test: `packages/python/tests/assignment.test.ts` (new), the cross-language tests of the portable build
 
 - [ ] **Step 1: The failing tests in python.** Each source is parsed in its language and its structure built in python:
@@ -532,11 +532,11 @@ expect(() => python.build.expression.assignment({ left: 'MAX', right: 1 })).toTh
 
 ```scheme
 ((assignment_untyped left: (identifier) @name right: (_) @value) @declaration.constant (#match? @name "^[A-Z][A-Z_0-9]*$"))
-((assignment_untyped left: (_) @left right: (_) @right) @expression.assignment (#set! default))
+(assignment_untyped left: (_) @left right: (_) @right) @expression.assignment.Statement
 (assignment_untyped left: (_) @name right: (_) @value) @declaration.variable
 ```
 
-	The mark says what `build.expression.assignment(…)` writes by itself: `x = a`, and not the `x := a` of `named_expression`. `assignment` gets no `{ default: true }` in the grammar. That would only make the direct API's `assignment(…)` a function beside `assignment.untyped(…)`, and it adds tests to every build of a `declaration.variable`.
+	`named_expression` gets the name `.Named` on the same path, and the vocabulary gets `export namespace Assignment { export type DefaultForm = 'Statement' }` beside `Expression.Assignment`. That says what `build.expression.assignment(…)` writes by itself: `x = a`, and not the `x := a` of `named_expression`. The other languages have one kind on the path and need no name. `assignment` gets no `{ default: true }` in the grammar. That would only make the direct API's `assignment(…)` a function beside `assignment.untyped(…)`, and it adds tests to every build of a `declaration.variable`.
 - [ ] **Step 4:** Python's corpus and the validation counts. If an upstream example has a `:=` that CPython refuses, it is listed as a local exception. The trial didn't run the corpus.
 - [ ] **Step 5:** The API rows of the pull request: `assignment.untyped({ name, value })` becomes `({ left, right })`; python's `x = a`, `self.x = a`, `a[i] = b` and `x = y = a` change their path; `ofType` on `declaration.variable` finds only the typed ones; `MAX = 1;` from another language is refused in python; a node that `build.expression.assignment(…)` built by itself is a statement's, so a call refuses it as an argument, while the structure gives `f(x := a)`.
 

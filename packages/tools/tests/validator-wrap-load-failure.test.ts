@@ -13,10 +13,10 @@ afterEach(async () => {
 });
 
 async function withoutWrapNode(): Promise<void> {
-	const path = grammarModulePath('regex', 'wrap.ts');
-	if (path === undefined) throw new Error('regex has no wrap.ts');
+	const path = grammarModulePath('regex', 'records/views.ts');
+	if (path === undefined) throw new Error('regex has no records/views.ts');
 	mocked.push(path);
-	vi.doMock(path, async (importOriginal) => ({ ...(await importOriginal<Record<string, unknown>>()), wrapNode: undefined }));
+	vi.doMock(path, async (importOriginal) => ({ ...(await importOriginal<Record<string, unknown>>()), viewNode: undefined }));
 	vi.resetModules();
 }
 
@@ -26,7 +26,7 @@ describe('a validator whose wrap module cannot load reports the run failed', () 
 		const { validateReadRenderParse } = await import('../src/validate/read-render-parse.ts');
 		const result = await validateReadRenderParse('regex', { backend: 'native' });
 		expect(result.fail).toBeGreaterThan(0);
-		expect(result.errors.some((error) => error.message.includes("no export 'wrapNode'"))).toBe(true);
+		expect(result.errors.some((error) => error.message.includes("no export 'viewNode'"))).toBe(true);
 	}, 60000);
 
 	it('factory storage', async () => {
@@ -34,7 +34,7 @@ describe('a validator whose wrap module cannot load reports the run failed', () 
 		const { validateFactoryStorage } = await import('../src/validate/factory-storage.ts');
 		const result = await validateFactoryStorage('regex');
 		expect(result.fail).toBeGreaterThan(0);
-		expect(result.errors.some((error) => error.message.includes("no export 'wrapNode'"))).toBe(true);
+		expect(result.errors.some((error) => error.message.includes("no export 'viewNode'"))).toBe(true);
 	}, 60000);
 
 	it('from', async () => {
@@ -42,6 +42,6 @@ describe('a validator whose wrap module cannot load reports the run failed', () 
 		const { validateFrom } = await import('../src/validate/from.ts');
 		const result = await validateFrom('regex');
 		expect(result.fail).toBeGreaterThan(0);
-		expect(result.errors.some((error) => error.message.includes("no export 'wrapNode'"))).toBe(true);
+		expect(result.errors.some((error) => error.message.includes("no export 'viewNode'"))).toBe(true);
 	}, 60000);
 });

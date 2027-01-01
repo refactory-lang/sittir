@@ -13,6 +13,7 @@ import type {
 	LayoutNs,
 	LeafNs,
 	NameArgs,
+	NameWordsAt,
 	Terminal,
 	NonEmptyArray,
 	BooleanKeyword as BaseBooleanKeyword,
@@ -27190,7 +27191,13 @@ export interface IdentifierNs extends LeafNs<
 	string,
 	Identifier.Bound,
 	TSKindId.Identifier,
-	NameArgs<Identifier | string>
+	NameArgs<
+		Identifier | string,
+		number,
+		never,
+		NameWordsAt<QualifiedIdentifier, 'qualifier'>,
+		NameWordsAt<QualifiedIdentifier, 'name'>
+	>
 > {}
 
 export interface NumberDecimalNs extends LeafNs<

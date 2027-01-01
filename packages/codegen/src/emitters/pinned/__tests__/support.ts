@@ -70,7 +70,7 @@ export const projectThroughPin = (input: Pick<ProjectionInput, 'root' | 'arms' |
 	emitThroughPin('src/portable/project.ts', {
 		grammar: 'python',
 		kindNames: {},
-		imports: { values: '@semmetree/common/portable/utils', natives: '../wrap.js', paths: './paths.js' },
+		imports: { values: '@semmetree/common/portable/utils', paths: './paths.js' },
 		containers: [],
 		hoisted: {},
 		fixedText: {},

@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import type { ModelSlot } from '@semmetree/model/node-model-portable';
-import { type GrammarInput, type ModelNode, type Vocabulary, type VocabularySlot, canonicalFacts, derive, envelopeTargets, formsOf, readBindings, resolveModifiers, resolveRoutes, uncapturedKinds, unreadTokens, unenteredForms, unreadClaims, vocabularyDiagnostics } from '../index.ts';
+import { type GrammarInput, type ModelNode, placeDiagnostics, type Vocabulary, type VocabularySlot, canonicalFacts, derive, envelopeTargets, formsOf, readBindings, resolveModifiers, resolveRoutes, uncapturedKinds, unreadTokens, unenteredForms, unreadClaims, vocabularyDiagnostics } from '../index.ts';
 import { type ReadEntry, guardedOf, guaranteedBy } from '../routes.ts';
 import { isNamedSlot } from '../facts.ts';
 import { modifierSegment } from '../vocabulary.ts';
-import { declaredVocabulary, EMPTY_VOCABULARY, modifierVocabulary } from '../../__tests__/helpers/vocabulary.ts';
+import { declaredVocabulary, EMPTY_VOCABULARY, modifierVocabulary, vocabularyWithDefault } from '../../__tests__/helpers/vocabulary.ts';
 
 const slot = (name: string, kinds: readonly string[], extra: Partial<ModelSlot> = {}): ModelSlot => ({
 	name,
@@ -3213,5 +3213,35 @@ describe('vocabularyDiagnostics', () => {
 
 	it('raises nothing for a declared path and slot', async () => {
 		expect(await diagnosticsOf('(call function: (_) @callee) @expression.call')).toEqual([]);
+	});
+});
+
+describe('the names of a path\'s forms', () => {
+	const refusals = async (bindings: string, vocabulary: Vocabulary = EMPTY_VOCABULARY) => placeDiagnostics({ grammar: 'g', bindings: await readBindings(bindings), vocabulary }).map(({ code, canProceed, message }) => [code, canProceed, message]);
+	const qualified = vocabularyWithDefault('identifier.qualified', { place: 'Path' });
+
+	it('are taken on any of several kinds, with a default form or without one', async () => {
+		expect(await refusals('(a) @identifier.qualified.Path\n(b) @identifier.qualified.TypePath\n(c) @identifier.qualified', qualified)).toEqual([]);
+		expect(await refusals('(a) @expression.assignment.Statement\n(b) @expression.assignment')).toEqual([]);
+		expect(await refusals('(a) @identifier.qualified.Path\n((a) @identifier.qualified.Path (#eq? @identifier.qualified.Path "x"))\n(b) @identifier.qualified', qualified)).toEqual([]);
+	});
+
+	it.each(['(_) @identifier.qualified.Path', '(call (_) @identifier.qualified.Path)', '(call (a) @identifier.qualified.Path)', '"a" @identifier.qualified.Path'])('are refused on a claim that is not at the top, or names no kind: %s', async (bindings) => {
+		await expect(readBindings(`(b) @identifier.qualified\n${bindings}`)).rejects.toThrow('bindings.scm line 2: a narrowing names a top-level claim of a kind');
+	});
+
+	it('are refused on the only kind of a path', async () => {
+		expect(await refusals('(a) @identifier.qualified.Path', qualified)).toEqual([['place-alone', false, 'bindings.scm line 1: a names its form Path, and no other kind claims identifier.qualified; a name tells the kinds of one path apart']]);
+	});
+
+	it('are refused twice on one path', async () => {
+		expect(await refusals('(a) @identifier.qualified.Path\n(b) @identifier.qualified.Path', qualified)).toEqual([['place-repeated', false, 'bindings.scm line 2: b names its form of identifier.qualified Path, which line 1 names a']]);
+	});
+
+	it("have to include the default form's, where several kinds claim a path that has one", async () => {
+		expect(await refusals('(a) @identifier.qualified\n(b) @identifier.qualified.TypePath', qualified)).toEqual([
+			['default-form-unclaimed', false, 'bindings.scm: a and b claim identifier.qualified, which builds its form Path on its own, and neither has that name; end the claim of one in .Path']
+		]);
+		expect(await refusals('(a) @identifier.qualified', qualified)).toEqual([]);
 	});
 });

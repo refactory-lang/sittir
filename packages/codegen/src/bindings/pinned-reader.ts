@@ -18,7 +18,7 @@ import type {
 } from '@semmetree/scm';
 import type { LeadMatch } from '@semmetree/model/effects';
 import { loadPinnedBuild, type PinnedBuild } from '../bootstrap/pinned.ts';
-import { type Anchor, type BindingFacts, type BindingPattern, type BindingsRoundTrip, type PatternReference, type ChildFact, type ClaimFact, type ContainerFact, type EmptySlotFact, type LeadLeadMatch, type MatchRead, type SlotFact, type PatternOrigin, type PredicateArgument, type CaptureSite, type PredicateFact, type TemplateFact, type UnclaimedFact, BindingsSyntaxError, WILDCARD, SUB_GRAMMARS } from './facts.ts';
+import { type Anchor, type BindingFacts, type BindingPattern, type BindingsRoundTrip, type PatternReference, type ChildFact, type ClaimFact, type ContainerFact, type EmptySlotFact, type LeadLeadMatch, type MatchRead, type SlotFact, type PatternOrigin, type PredicateArgument, type CaptureSite, type PredicateFact, type TemplateFact, type UnclaimedFact, BindingsSyntaxError, isPlaceName, WILDCARD, SUB_GRAMMARS } from './facts.ts';
 import { type SlotSelector } from '@semmetree/model/node-model-portable';
 
 type Kinds = LanguageEngine<ScmAPI>['kinds'];
@@ -680,8 +680,8 @@ function containerFact(
 	};
 }
 
-const DIRECTIVES: ReadonlySet<string> = new Set(['claim', 'default', 'empty', 'part', 'reason', 'value']);
-const CLAIM_DIRECTIVES = ['default', 'part', 'value'] as const;
+const DIRECTIVES: ReadonlySet<string> = new Set(['claim', 'empty', 'part', 'reason', 'value']);
+const CLAIM_DIRECTIVES = ['part', 'value'] as const;
 
 function directivesOf(predicates: readonly Predicate.Parsed[]): ReadonlyMap<string, string | true> {
 	const out = new Map<string, string | true>();
@@ -711,16 +711,10 @@ function partOf(declared: string | true | undefined, origin: PatternOrigin): str
 	return declared === true ? refuse(origin, '#set! part names the path whose part the capture reads as') : declared;
 }
 
-function defaultOf(declared: string | true | undefined, marksKind: boolean, origin: PatternOrigin): boolean {
-	if (declared === undefined) return false;
-	if (declared !== true) refuse(origin, `#set! default takes no value, not ${declared}`);
-	return marksKind || refuse(origin, '#set! default stands on a top-level claim of a kind');
-}
-
 function claimName(capture: string): Pick<ClaimFact, 'vocab' | 'place'> {
 	const dot = capture.lastIndexOf('.');
 	const suffix = capture.slice(dot + 1);
-	return dot > 0 && /^[A-Z][A-Za-z0-9]*$/.test(suffix) ? { vocab: capture.slice(0, dot), place: suffix } : { vocab: capture };
+	return dot > 0 && isPlaceName(suffix) ? { vocab: capture.slice(0, dot), place: suffix } : { vocab: capture };
 }
 
 function bareKindOf(top: PatternNode, origin: PatternOrigin): NamedNodePlain.Parsed | undefined {
@@ -804,15 +798,13 @@ function patternFacts(pattern: Pattern, whole: PatternNode | undefined, facts: F
 			(claimed.get(v) ?? claimed.set(v, []).get(v))?.push(facts.claims.length);
 			const { vocab, place } = claimName(name);
 			const claim = claimFact(v, vocab, top, nodes, carried, claimPredicates, origin);
-			if (place !== undefined && (claim.kind === null || !claim.toplevel)) refuse(origin, 'a narrowing names a top-level claim of a kind');
+			if (place !== undefined && (claim.kind === null || claim.kind === WILDCARD || !claim.toplevel)) refuse(origin, 'a narrowing names a top-level claim of a kind');
 			const value = atTop(v, top) ? valueOf(directivesOf(predicates).get('value'), origin) : undefined;
-			const isDefault = defaultOf(directivesOf(predicates).get('default'), claim.kind !== null && claim.kind !== WILDCARD && claim.toplevel, origin);
 			const part = atTop(v, top) ? partOf(directivesOf(predicates).get('part'), origin) : undefined;
 			facts.claims.push({
 				...claim,
 				...(value === undefined ? {} : value === EXACT_VALUE ? { exact: true as const } : { value }),
 				...(part === undefined ? {} : { part }),
-				...(isDefault ? { default: true as const } : {}),
 				...(place === undefined ? {} : { place }),
 				...(templates[0] === undefined ? {} : { template: templates[0] })
 			});

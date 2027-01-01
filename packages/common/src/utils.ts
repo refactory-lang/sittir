@@ -923,7 +923,7 @@ export {
 	type TreeHandle,
 	type TriviaSideName
 } from './read.ts';
-export { admitChildren, counted, countedLike, namedRoot, engineArenaOf, currentHandle, dispatched, inEngine, hydrateStored, recordBuilders, renderText, type EngineHandle, type ViewNode } from './engine-scope.ts';
+export { admitChildren, counted, countedLike, namedRoot, engineArenaOf, currentHandle, dispatched, inEngine, hydrateStored, engineBuilders, renderText, viewInScope, type EngineHandle, type ViewNode } from './engine-scope.ts';
 export { checkDelimited, type DelimitedSpec } from './delimited-check.ts';
 export { nameOfParts } from './name-parts.ts';
 export { inTreeEngine } from './engine-scope.ts';

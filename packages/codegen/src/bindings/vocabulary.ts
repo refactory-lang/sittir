@@ -24,6 +24,7 @@ export const REFINED_BY = 'RefinedBy';
 export const PATH_FACTS = 'PathFacts';
 export const SUB_KIND_OF = 'SubKindOf';
 export const SYNONYMS = 'Synonyms';
+export const DEFAULT_FORM = 'DefaultForm';
 export const ANY_WITH = 'AnyWith';
 export const NEVER = 'never';
 export const EXCLUDE = 'Exclude';
@@ -56,7 +57,10 @@ export interface Declared {
 	readonly within?: readonly string[];
 	readonly without?: readonly string[];
 	readonly facts?: readonly string[];
+	readonly defaultForm?: { readonly name: string } | { readonly place: string };
 }
+
+export type DefaultForm = { readonly path: string } | { readonly place: string };
 
 export interface DeclaredKind extends Declared {
 	readonly path: string;
@@ -103,6 +107,7 @@ export interface VocabularySource {
 	readonly synonyms: Synonyms;
 	readonly features: readonly Feature[];
 	readonly facts: PathFacts;
+	readonly defaultForms: ReadonlyMap<string, DefaultForm>;
 	readonly compositions: ReadonlyMap<string, readonly string[]>;
 	readonly texts: readonly string[];
 }
@@ -141,7 +146,7 @@ export interface VocabularyKind {
 	readonly own: ReadonlyMap<string, VocabularySlot>;
 	readonly parent: string | undefined;
 	readonly text?: true;
-	readonly defaultForm?: true;
+	readonly defaultForm?: DefaultForm;
 	readonly feature?: string;
 	readonly owner?: string;
 }
@@ -232,9 +237,29 @@ export async function readVocabularySource(dir: string): Promise<VocabularySourc
 		synonyms: { levels, modifiers: modifiers[0] === undefined ? new Map() : synonymTable(modifiers[0]) },
 		features: features.map((feature) => ({ ...feature, stubs: withoutFacts(feature.stubs, order) })),
 		facts: pathFacts(order, declared.flat(), features),
+		defaultForms: defaultFormsOf([...declared.flat(), ...features.flatMap(({ stubs }) => stubs)]),
 		compositions,
 		texts: texts.sort(byCodepoint)
 	};
+}
+
+function defaultFormsOf(declared: readonly Declared[]): ReadonlyMap<string, DefaultForm> {
+	const pathOf = new Map(declared.filter(isKind).map(({ qname, path }) => [qname, path]));
+	const out = new Map<string, DefaultForm>();
+	for (const { qname, defaultForm } of declared) {
+		if (defaultForm === undefined) continue;
+		const path = pathOf.get(qname);
+		if (path === undefined) throw new Error(`vocabulary: ${qname} has a ${DEFAULT_FORM} and is no kind`);
+		if (out.has(path)) throw new Error(`vocabulary: ${qname} has two ${DEFAULT_FORM}s`);
+		if ('place' in defaultForm) {
+			out.set(path, defaultForm);
+			continue;
+		}
+		const form = pathOf.get(defaultForm.name);
+		if (form === undefined || pathAbove(form) !== path) throw new Error(`vocabulary: the ${DEFAULT_FORM} of ${qname} is V.${defaultForm.name}, which is no kind right beneath it`);
+		out.set(path, { path: form });
+	}
+	return out;
 }
 
 async function readFeatures(dir: string, sources: readonly string[]): Promise<Feature[]> {
@@ -297,13 +322,24 @@ export function pathChildren(paths: Iterable<string>): ReadonlyMap<string, Reado
 
 export const takesLists = (slot: Pick<VocabularySlot, 'arity'> | undefined): boolean => slot?.arity === 'list' || slot?.arity === 'either';
 
-const DEFAULT_FORM = 'DefaultForm';
-
 const TEXT_VALUE: VocabularySlot = { optional: false, modifier: false, text: true };
 
-export const declaresDefaultForm = ({ heritage }: Pick<DeclaredKind, 'heritage'>): boolean => heritage.includes(DEFAULT_FORM);
+type DefaultFormsOf = { readonly kinds: ReadonlyMap<string, Pick<VocabularyKind, 'defaultForm'>> };
 
-export const headOf = (vocabulary: { readonly kinds: ReadonlyMap<string, Pick<VocabularyKind, 'defaultForm'>> }, path: string): string | undefined => (vocabulary.kinds.get(path)?.defaultForm === true ? path.slice(0, path.lastIndexOf('.')) : undefined);
+const pathAbove = (path: string): string => path.slice(0, Math.max(path.lastIndexOf('.'), 0));
+
+export function headOf({ kinds }: DefaultFormsOf, path: string): string | undefined {
+	const head = pathAbove(path);
+	const form = kinds.get(head)?.defaultForm;
+	return form !== undefined && 'path' in form && form.path === path ? head : undefined;
+}
+
+export function defaultPlaceOf({ kinds }: DefaultFormsOf, path: string): string | undefined {
+	const form = kinds.get(path)?.defaultForm;
+	return form !== undefined && 'place' in form ? form.place : undefined;
+}
+
+export const isDefaultForm = (vocabulary: DefaultFormsOf, { vocab, place }: Pick<ClaimFact, 'vocab' | 'place'>): boolean => place !== undefined && place === defaultPlaceOf(vocabulary, vocab);
 
 export const textKind = (vocabulary: Vocabulary, path: string): boolean => vocabulary.kinds.get(path)?.text === true;
 
@@ -470,7 +506,8 @@ export async function readVocabulary(dir: string): Promise<Vocabulary> {
 	for (const d of declared) {
 		const feature = featureOf.get(d.qname);
 		const owner = ownerOf.get(d.path);
-		kinds.set(d.path, { name: d.qname, own: own.get(d.qname) ?? new Map(), parent: pathOf(d.parent), ...(d.text === true ? { text: true as const } : {}), ...(declaresDefaultForm(d) ? { defaultForm: true as const } : {}), ...(feature === undefined ? {} : { feature }), ...(owner === undefined ? {} : { owner }) });
+		const defaultForm = source.defaultForms.get(d.path);
+		kinds.set(d.path, { name: d.qname, own: own.get(d.qname) ?? new Map(), parent: pathOf(d.parent), ...(d.text === true ? { text: true as const } : {}), ...(defaultForm === undefined ? {} : { defaultForm }), ...(feature === undefined ? {} : { feature }), ...(owner === undefined ? {} : { owner }) });
 	}
 	const textFamilies = new Set([...kinds].flatMap(([path, kind]) => (kind.own.get('$value')?.text === true ? (headOf({ kinds }, path) ?? []) : [])));
 	const slotsWithin = (composed: ReadonlySet<string> | undefined) => (path: string): ReadonlyMap<string, VocabularySlot> => {

@@ -66,7 +66,7 @@ function fakeLanguage(name = 'fake', loaders: { readonly default?: NamespaceLoad
 			natives.push(native);
 			return native;
 		},
-		view: (data: object, handle: { readonly current: object }) => ({ ...data, shownIn: handle.current })
+		objects: async () => ({ view: (data: object, handle: { readonly current: object }) => ({ ...data, shownIn: handle.current }), viewRead: (data: object) => data, nativeSlot: () => undefined })
 	};
 	return {
 		language: {

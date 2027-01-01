@@ -166,6 +166,8 @@ const RENDERS_AS_READ = {
 } as const;
 
 const RENDERS_WITH_OPTIONS: Readonly<Record<string, string>> = {
+	'f(\n    $\n)\n': 'f(\n$\n)\n',
+	'x = [\n    $\n]\n': 'x = [\n$\n]\n',
 'x = [1 \\\n \\\n]\n': 'x = [1 \\\n\\\n]\n',
 	'x = [1 \\\n    \\\n]\n': 'x = [1 \\\n\\\n]\n',
 	'x = [1\n    # c\n]\n': 'x = [1\n# c\n]\n',
