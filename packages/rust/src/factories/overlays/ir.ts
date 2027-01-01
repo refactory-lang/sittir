@@ -261,7 +261,7 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly escapeSequenceHex: typeof F.buildEscapeSequenceHex;
 	readonly tokenRepetitionPatternText: typeof F.buildTokenRepetitionPatternText;
 	readonly stringOpen: typeof F.buildStringOpen;
-	readonly identifier: typeof F.buildIdentifier;
+	readonly identifier: Builders['buildIdentifier'];
 	readonly lineCommentExtraSlashes: typeof F.buildLineCommentExtraSlashes;
 	readonly lineCommentRegular: typeof F.buildLineCommentRegular;
 	readonly blockCommentRegular: typeof F.buildBlockCommentRegular;
@@ -1292,7 +1292,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		escapeSequenceHex: F.buildEscapeSequenceHex,
 		tokenRepetitionPatternText: F.buildTokenRepetitionPatternText,
 		stringOpen: F.buildStringOpen,
-		identifier: F.buildIdentifier,
+		identifier: $at('buildIdentifier'),
 		lineCommentExtraSlashes: F.buildLineCommentExtraSlashes,
 		lineCommentRegular: F.buildLineCommentRegular,
 		blockCommentRegular: F.buildBlockCommentRegular,
@@ -1338,7 +1338,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 				unit: F.buildUnitType,
 				array: $at('buildArrayType'),
 				function: functionType,
-				identifier: F.buildIdentifier,
+				identifier: $at('buildIdentifier'),
 				macro: $at('buildMacroType'),
 				never: F.buildNeverType,
 				dynamic: dynamicType,
@@ -1360,7 +1360,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 				call: $at('buildCallExpression'),
 				return: $at('buildReturnExpression'),
 				yield: $at('buildYieldExpression'),
-				identifier: F.buildIdentifier,
+				identifier: $at('buildIdentifier'),
 				self: F.buildSelf,
 				qualifiedIdentifier: $at('buildQualifiedIdentifier'),
 				genericFunction: $at('buildGenericFunction'),

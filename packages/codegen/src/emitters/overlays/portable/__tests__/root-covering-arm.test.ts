@@ -91,6 +91,23 @@ describe('a path two of whose arms state the same slots, each taken by several s
 		expect(binding?.holders?.length).toBe(2);
 	});
 
+	it('builds at the root through the kind the bindings mark as the default, and keeps the other to its holders', async () => {
+		const { root, declarator, binding } = await pathOf(NAME_AND_VALUE, ['((binding) @declaration.variable (#set! default))', ...SLOTS.slice(1)]);
+		expect(root).toBe(true);
+		expect(binding?.holders).toBeUndefined();
+		expect(declarator?.holders?.length).toBe(2);
+	});
+
+	it('refuses two defaults on it, and a default on a path one kind claims, naming the line', async () => {
+		const marked = '((binding) @declaration.variable (#set! default))';
+		await expect(pathOf(NAME_AND_VALUE, [marked, ...SLOTS.slice(1), '((declarator) @declaration.variable (#set! default))'])).rejects.toThrow(
+			'bindings.scm line 15: #set! default marks declarator, but line 12 marks binding as the default of declaration.variable already'
+		);
+		await expect(pathOf(NAME_AND_VALUE, ['((binding) @declaration.constant (#set! default))', '(binding name: (_) @name)', '(binding value: (_) @value)'])).rejects.toThrow(
+			'bindings.scm line 12: #set! default marks binding, the only kind that claims declaration.constant'
+		);
+	});
+
 	it('has no root build when they are two kinds', async () => {
 		const { root, declarator, binding } = await pathOf(NAME_AND_VALUE, SLOTS);
 		expect(root).toBe(false);

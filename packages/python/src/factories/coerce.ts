@@ -19,7 +19,12 @@ import type {
 	FoldItems,
 	FoldGiven,
 	FoldBuilt,
-	NameGiven
+	NameGiven,
+	LeafLiteral,
+	NamesFromText,
+	NoMoreNames,
+	SeveralNames,
+	SpreadNames
 } from '@sittir/types';
 import {
 	configArguments,
@@ -31,6 +36,7 @@ import {
 	isNodeValue,
 	isWrapperConfig,
 	listStorage,
+	nameOfParts,
 	numberRefusal,
 	restItems,
 	withOptions
@@ -9876,6 +9882,28 @@ export function coerceToIdentifier(input: T.Identifier.Loose): ReturnType<typeof
 		return input as unknown as ReturnType<typeof F.buildIdentifier>;
 	}
 	return F.buildIdentifier(input as Parameters<typeof F.buildIdentifier>[0]);
+}
+
+export function coerceNamesToIdentifier(...names: SeveralNames<T.Identifier.Loose>): T.DottedName.Bound;
+
+export function coerceNamesToIdentifier<A extends NamesFromText<T.Identifier.Loose>>(
+	...names: A & SpreadNames<A>
+): ReturnType<typeof F.buildIdentifier> | T.DottedName.Bound;
+
+export function coerceNamesToIdentifier<const W extends string>(
+	text: Exclude<W, F._ReservedWord_buildIdentifier>,
+	...none: NoMoreNames<F._ReservedWord_buildIdentifier>[]
+): LeafLiteral<T.Identifier.Bound['$type'], W>;
+
+export function coerceNamesToIdentifier(
+	text: T.Identifier.Loose,
+	...more: unknown[]
+): ReturnType<typeof F.buildIdentifier> | T.DottedName.Bound {
+	if (more.length > 0)
+		return nameOfParts('Identifier', [text, ...more], [TSKindId.Identifier], (qualifier, name) =>
+			coerceToDottedName({ qualifier: qualifier, name: name } as never)
+		);
+	return F.buildIdentifier(text as string);
 }
 
 export function coerceToTrue(_input?: T.True.Loose): typeof F.buildTrue {

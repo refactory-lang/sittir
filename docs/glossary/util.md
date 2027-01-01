@@ -276,6 +276,18 @@ A string as a Rust string literal: quoted, with backslash, double quote and cont
 
 Splits a pattern into literal runs and named groups. Escapes of punctuation and the control escapes `\n \r \t \f \v \0` are literal text; any class escape, class, quantifier, alternation or unnamed group at the top level means the pattern is not literal text around named groups, and nothing is returned. The token-interior pass reads a named-group pattern through it (`compiler/token-interior.ts::namedGroupParts`), and `patternLiteral` reads a pattern's one string through it.
 
+### `packages/codegen/src/util/pattern-pieces.ts::FollowedText`
+
+A token whose text is fixed but counts only before certain text: `text`, and `followedBy`, the pattern source of what has to come next. The next text is not part of the token.
+
+### `packages/codegen/src/util/pattern-pieces.ts::followedText`
+
+`source` as a `FollowedText`, when it is a fixed text with one `(?=…)` at its end; nothing for any other pattern.
+
+### `packages/codegen/src/util/pattern-pieces.ts::looksAround`
+
+Whether `source` has a lookahead or a lookbehind. The pattern automaton reads neither, so such a pattern has to be taken apart (`followedText`) before anything asks what it matches.
+
 ### `packages/codegen/src/util/pattern-pieces.ts::patternLiteral`
 
 The one string a pattern's language holds, when `patternParts` reads it as a single literal run (`\n` is a newline, `\/\/` is `//`); nothing for any other pattern. A rule whose body is such a pattern is a literal kind with that text (`dsl/symbol-table.ts::literalRuleValue`).

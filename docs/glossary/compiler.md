@@ -6083,6 +6083,14 @@ It applies only the lifts `validateGroupsConfig` keeps and returns the issues of
  *  or the field and its content around one). */
 ```
 
+### `packages/codegen/src/compiler/link.ts::followedByOf`
+
+What has to follow a literal, bare or in a token; nothing for any other rule.
+
+### `packages/codegen/src/compiler/link.ts::requiredBehindText`
+
+A sequence that ends in an optional member right behind a literal that needs a following text, with that member required: the parser gives no such literal without one. Where more members follow, one of them can be the text, so the optional stays. So rust's outer block doc comment always has its text, although the upstream rule leaves it out.
+
 ### `packages/codegen/src/compiler/link.ts::rewriteRuleForStamp`
 
 ```text
@@ -7542,7 +7550,7 @@ The symbols whose render-as body is a literal string, each with its literal text
 
 ### `packages/codegen/src/compiler/link.ts::renderAsStampsOf`
 
-Builds the render-as stamps from the grammar's render-as bodies. A string body, or a token wrapping one, becomes a literal entry, and a blank body is recorded as blank.
+Builds the render-as stamps from the grammar's render-as bodies. A string body, or a token wrapping one, becomes a literal entry with what has to follow it (`StringRule`), and a blank body is recorded as blank.
 
 ### `packages/codegen/src/compiler/link.ts::classifyHiddenChoiceRule`
 

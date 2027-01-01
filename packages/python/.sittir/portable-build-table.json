@@ -31623,7 +31623,7 @@
 			]
 		},
 		"identifier.qualified": {
-			"root": false,
+			"root": true,
 			"arms": [
 				{
 					"kind": 190,
@@ -31697,56 +31697,6 @@
 								"name"
 							]
 						}
-					],
-					"holders": [
-						[
-							141,
-							"module"
-						],
-						[
-							143,
-							"module"
-						],
-						[
-							144,
-							"names"
-						],
-						[
-							145,
-							"export"
-						],
-						[
-							190,
-							"qualifier"
-						],
-						[
-							192,
-							"content"
-						],
-						[
-							194,
-							"patterns"
-						],
-						[
-							197,
-							"pattern"
-						],
-						[
-							198,
-							"type"
-						],
-						[
-							313,
-							"module"
-						],
-						[
-							327,
-							"qualifier"
-						],
-						[
-							331,
-							"names"
-						]
 					],
 					"valueless": true
 				},
@@ -47013,7 +46963,16 @@
 	},
 	"values": {
 		"identifier": {
-			"text": "identifier.simple"
+			"text": "identifier.simple",
+			"names": {
+				"path": "identifier.qualified",
+				"qualifier": "qualifier",
+				"name": "name",
+				"plain": "identifier.simple",
+				"kinds": [
+					1
+				]
+			}
 		},
 		"literal": {
 			"integer": "literal.number.integer",

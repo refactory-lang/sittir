@@ -282,6 +282,7 @@ export type StringRule<T extends PhaseName = 'normalize'> = RuleBase<T> & {
 	readonly singleLine?: true;
 	readonly interpolating?: true;
 	readonly escape?: string;
+	readonly followedBy?: string;
 	readonly resolvedKindId?: number;
 	readonly aliasedTo?: string;
 	readonly aliasedToId?: number;

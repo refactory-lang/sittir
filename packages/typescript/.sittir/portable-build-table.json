@@ -76449,7 +76449,7 @@
 			]
 		},
 		"identifier.qualified": {
-			"root": false,
+			"root": true,
 			"arms": [
 				{
 					"kind": 351,
@@ -76637,28 +76637,6 @@
 								"qualifier"
 							]
 						}
-					],
-					"holders": [
-						[
-							249,
-							"qualifier"
-						],
-						[
-							290,
-							"expression"
-						],
-						[
-							291,
-							"function"
-						],
-						[
-							317,
-							"name"
-						],
-						[
-							318,
-							"name"
-						]
 					],
 					"valueless": true
 				},
@@ -94149,7 +94127,16 @@
 	},
 	"values": {
 		"identifier": {
-			"text": "identifier.simple"
+			"text": "identifier.simple",
+			"names": {
+				"path": "identifier.qualified",
+				"qualifier": "qualifier",
+				"name": "name",
+				"plain": "identifier.simple",
+				"kinds": [
+					1
+				]
+			}
 		},
 		"literal": {
 			"integer": "literal.number",
