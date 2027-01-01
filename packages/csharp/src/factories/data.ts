@@ -302,6 +302,58 @@ export const _delimited_buildVerbatimStringLiteralText: DelimitedSpec = {
 	host: 'class _H { object _r = $r; }'
 };
 
+export const buildConstructorConstraint: TSKindId.ConstructorConstraint = TSKindId.ConstructorConstraint;
+
+export const buildImplicitType: TSKindId.ImplicitType = TSKindId.ImplicitType;
+
+export const buildBreakStatement: TSKindId.BreakStatement = TSKindId.BreakStatement;
+
+export const buildContinueStatement: TSKindId.ContinueStatement = TSKindId.ContinueStatement;
+
+export const buildEmptyStatement: TSKindId.EmptyStatement = TSKindId.EmptyStatement;
+
+export const buildDiscard: TSKindId.Discard = TSKindId.Discard;
+
+export const buildNullLiteral: TSKindId.NullLiteral = TSKindId.NullLiteral;
+
+export const buildDefaultSwitchLabel: TSKindId.DefaultSwitchLabel = TSKindId.DefaultSwitchLabel;
+
+export const buildRefReadonly: TSKindId.RefReadonly = TSKindId.RefReadonly;
+
+export const buildTypeParameterConstraintStruct: TSKindId.TypeParameterConstraintStruct =
+	TSKindId.TypeParameterConstraintStruct;
+
+export const buildTypeParameterConstraintNotnull: TSKindId.TypeParameterConstraintNotnull =
+	TSKindId.TypeParameterConstraintNotnull;
+
+export const buildTypeParameterConstraintUnmanaged: TSKindId.TypeParameterConstraintUnmanaged =
+	TSKindId.TypeParameterConstraintUnmanaged;
+
+export const buildYieldStatementBreak: TSKindId.YieldStatementBreak = TSKindId.YieldStatementBreak;
+
+export const buildDeclarationListBodyWithoutBody: TSKindId.DeclarationListBodyWithoutBody =
+	TSKindId.DeclarationListBodyWithoutBody;
+
+export const buildGotoStatementDefault: TSKindId.GotoStatementDefault = TSKindId.GotoStatementDefault;
+
+export const buildInterpolationRegularStart: TSKindId.InterpolationRegularStart = TSKindId.InterpolationRegularStart;
+
+export const buildTight: TSKindId.Tight = TSKindId.Tight;
+
+export const buildSpace: TSKindId.Space = TSKindId.Space;
+
+export const buildTab: TSKindId.Tab = TSKindId.Tab;
+
+export const buildNewline: TSKindId.Newline = TSKindId.Newline;
+
+export const buildBlankline: TSKindId.Blankline = TSKindId.Blankline;
+
+export const buildDoubleBlankline: TSKindId.DoubleBlankline = TSKindId.DoubleBlankline;
+
+export const buildIndent: TSKindId.Indent = TSKindId.Indent;
+
+export const buildDedent: TSKindId.Dedent = TSKindId.Dedent;
+
 export function buildCompilationUnit$data(
 	config: Partial<T.CompilationUnit.Config>
 ): Pick<T.CompilationUnit, '_shebang' | '_statements'> {

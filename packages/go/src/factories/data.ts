@@ -160,6 +160,42 @@ export const _delimited_buildCommentBlock: DelimitedSpec = {
 	host: '$r'
 };
 
+export const buildDot: TSKindId.Dot = TSKindId.Dot;
+
+export const buildBlankIdentifier: TSKindId.BlankIdentifier = TSKindId.BlankIdentifier;
+
+export const buildEmptyStatement: TSKindId.EmptyStatement = TSKindId.EmptyStatement;
+
+export const buildFallthroughStatement: TSKindId.FallthroughStatement = TSKindId.FallthroughStatement;
+
+export const buildNil: TSKindId.Nil = TSKindId.Nil;
+
+export const buildTrue: TSKindId.True = TSKindId.True;
+
+export const buildFalse: TSKindId.False = TSKindId.False;
+
+export const buildIota: TSKindId.Iota = TSKindId.Iota;
+
+export const buildLineBreak: TSKindId.LineBreak = TSKindId.LineBreak;
+
+export const buildDefaultCaseLabel: TSKindId.DefaultCaseLabel = TSKindId.DefaultCaseLabel;
+
+export const buildTight: TSKindId.Tight = TSKindId.Tight;
+
+export const buildSpace: TSKindId.Space = TSKindId.Space;
+
+export const buildTab: TSKindId.Tab = TSKindId.Tab;
+
+export const buildNewline: TSKindId.Newline = TSKindId.Newline;
+
+export const buildBlankline: TSKindId.Blankline = TSKindId.Blankline;
+
+export const buildDoubleBlankline: TSKindId.DoubleBlankline = TSKindId.DoubleBlankline;
+
+export const buildIndent: TSKindId.Indent = TSKindId.Indent;
+
+export const buildDedent: TSKindId.Dedent = TSKindId.Dedent;
+
 export function buildSourceFile$data(
 	config: Partial<T.SourceFile.Config>,
 	buildSourceFileStatements: (...args: any[]) => T.SourceFileStatements.Bound

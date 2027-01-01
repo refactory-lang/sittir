@@ -48,6 +48,50 @@ import {
 import type { BuiltText, BuiltViews, LeafSite, Link, TreeHandle } from '@sittir/common/utils';
 import * as D from '../factories/data.js';
 
+import {
+	buildWildcardImport,
+	buildPassStatement,
+	buildBreakStatement,
+	buildContinueStatement,
+	buildEllipsis,
+	buildNotEscapeSequence,
+	buildTrue,
+	buildFalse,
+	buildNone,
+	buildPositionalSeparator,
+	buildKeywordSeparator,
+	buildWildcardPattern,
+	buildIndent,
+	buildDedent,
+	buildTight,
+	buildSpace,
+	buildTab,
+	buildNewline,
+	buildBlankline,
+	buildDoubleBlankline
+} from '../factories/data.js';
+export {
+	buildWildcardImport,
+	buildPassStatement,
+	buildBreakStatement,
+	buildContinueStatement,
+	buildEllipsis,
+	buildNotEscapeSequence,
+	buildTrue,
+	buildFalse,
+	buildNone,
+	buildPositionalSeparator,
+	buildKeywordSeparator,
+	buildWildcardPattern,
+	buildIndent,
+	buildDedent,
+	buildTight,
+	buildSpace,
+	buildTab,
+	buildNewline,
+	buildBlankline,
+	buildDoubleBlankline
+};
 import { type _ReservedWord_buildIdentifier } from '../factories/data.js';
 
 export function buildModule(): T.EmptyModule;
@@ -296,8 +340,6 @@ export function buildAliasedImport(config: T.AliasedImport.Config): T.AliasedImp
 	});
 }
 
-export const buildWildcardImport: TSKindId.WildcardImport = TSKindId.WildcardImport;
-
 export function buildPrintStatement<V extends Admit<T.PrintStatementChevron | T.PrintStatementPlain>>(
 	value: V & RefuseUndeclared<V>
 ): T.PrintStatement.Bound;
@@ -478,12 +520,6 @@ export function buildRaiseStatement(config: Partial<T.RaiseStatement.Config> = {
 		return node as unknown as T.RaiseStatement.Bound;
 	});
 }
-
-export const buildPassStatement: TSKindId.PassStatement = TSKindId.PassStatement;
-
-export const buildBreakStatement: TSKindId.BreakStatement = TSKindId.BreakStatement;
-
-export const buildContinueStatement: TSKindId.ContinueStatement = TSKindId.ContinueStatement;
 
 export function buildIfStatement<
 	ConditionSlot extends T.IfStatement.Config['condition'],
@@ -2414,8 +2450,6 @@ export function buildSlice(config: Partial<T.Slice.Config> = {}): T.Slice.Bound 
 	});
 }
 
-export const buildEllipsis: TSKindId.Ellipsis = TSKindId.Ellipsis;
-
 export function buildCall<CalleeSlot extends T.Call.Config['callee'], ArgumentsSlot extends T.Call.Config['arguments']>(
 	config: RefusingConfig<T.Call.Config, { callee: CalleeSlot; arguments: ArgumentsSlot }, T.Call>
 ): T.Call.Bound;
@@ -3259,8 +3293,6 @@ export function buildInterpolation(config: T.Interpolation.Config): T.Interpolat
 	});
 }
 
-export const buildNotEscapeSequence: TSKindId.NotEscapeSequence = TSKindId.NotEscapeSequence;
-
 export function buildFormatSpecifier<A extends Admit<(T.FormatSpecifierText | T.FormatExpression)[]>>(
 	...children: A & RefuseUndeclared<A>
 ): T.FormatSpecifier.Bound;
@@ -3404,12 +3436,6 @@ export function buildIdentifier_unguarded(text: string): LeafLiteral<T.Identifie
 	>;
 }
 
-export const buildTrue: TSKindId.True = TSKindId.True;
-
-export const buildFalse: TSKindId.False = TSKindId.False;
-
-export const buildNone: TSKindId.None = TSKindId.None;
-
 export function buildAwait<V extends Admit<T.PrimaryExpression>>(
 	value: V & RefuseUndeclared<V, RefusedWordsAt<T.Await, 'expression'>>
 ): T.Await.Bound;
@@ -3442,10 +3468,6 @@ export function buildComment(input: string, affix: boolean = true): T.Comment.Bo
 		return node as unknown as T.Comment.Bound;
 	});
 }
-
-export const buildPositionalSeparator: TSKindId.PositionalSeparator = TSKindId.PositionalSeparator;
-
-export const buildKeywordSeparator: TSKindId.KeywordSeparator = TSKindId.KeywordSeparator;
 
 export function buildSimpleStatementsElements<A extends NonEmptyArgs<Admit<T.SimpleStatement>>>(
 	...elements: A & RefuseUndeclared<A>
@@ -4310,8 +4332,6 @@ function _buildPrintStatementPlain(value: Admit<T.PrintArguments>): T.PrintState
 		return node as unknown as T.PrintStatementPlain.Bound;
 	});
 }
-
-export const buildWildcardPattern: TSKindId.WildcardPattern = TSKindId.WildcardPattern;
 
 export function buildClassPatternArguments<A extends NonEmptyArgs<Admit<T.CasePattern>>>(
 	...elements: A & RefuseUndeclared<A>
@@ -6159,22 +6179,6 @@ export function buildStringEnd(
 		return node as unknown as T.StringEnd.Bound;
 	});
 }
-
-export const buildIndent: TSKindId.Indent = TSKindId.Indent;
-
-export const buildDedent: TSKindId.Dedent = TSKindId.Dedent;
-
-export const buildTight: TSKindId.Tight = TSKindId.Tight;
-
-export const buildSpace: TSKindId.Space = TSKindId.Space;
-
-export const buildTab: TSKindId.Tab = TSKindId.Tab;
-
-export const buildNewline: TSKindId.Newline = TSKindId.Newline;
-
-export const buildBlankline: TSKindId.Blankline = TSKindId.Blankline;
-
-export const buildDoubleBlankline: TSKindId.DoubleBlankline = TSKindId.DoubleBlankline;
 
 export function buildConstructorDeclaration<
 	TypeParametersSlot extends T.ConstructorDeclaration.Config['typeParameters'],

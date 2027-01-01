@@ -49,10 +49,6 @@ export function buildImportSpec(config: T.ImportSpec.Config): T.ImportSpec.Bound
 	return stageNode(TSKindId.ImportSpec as const, { _name, _module }) as unknown as T.ImportSpec.Bound;
 }
 
-export const buildDot: TSKindId.Dot = TSKindId.Dot;
-
-export const buildBlankIdentifier: TSKindId.BlankIdentifier = TSKindId.BlankIdentifier;
-
 export function buildImportSpecList(): T.EmptyImportSpecList;
 export function buildImportSpecList(...args: unknown[]) {
 	if (
@@ -563,8 +559,6 @@ function _buildStatementList(
 	}) as unknown as T.StatementList.Bound;
 }
 
-export const buildEmptyStatement: TSKindId.EmptyStatement = TSKindId.EmptyStatement;
-
 export function buildExpressionStatement(value: Admit<T.Expression>): T.ExpressionStatement.Bound {
 	const { _expression } = D.buildExpressionStatement$data(value);
 	return stageNode(TSKindId.ExpressionStatement as const, { _expression }) as unknown as T.ExpressionStatement.Bound;
@@ -609,8 +603,6 @@ export function buildEmptyLabeledStatement(value: Admit<T.Identifier>): T.EmptyL
 	const { _label } = D.buildEmptyLabeledStatement$data(value);
 	return stageNode(TSKindId.EmptyLabeledStatement as const, { _label }) as unknown as T.EmptyLabeledStatement.Bound;
 }
-
-export const buildFallthroughStatement: TSKindId.FallthroughStatement = TSKindId.FallthroughStatement;
 
 export function buildBreakStatement(value?: Admit<T.Identifier>): T.BreakStatement.Bound {
 	const { _label } = D.buildBreakStatement$data(value);
@@ -982,14 +974,6 @@ export function buildInterpretedStringLiteral(...args: unknown[]): T.Interpreted
 	}) as unknown as T.InterpretedStringLiteral.Bound;
 }
 
-export const buildNil: TSKindId.Nil = TSKindId.Nil;
-
-export const buildTrue: TSKindId.True = TSKindId.True;
-
-export const buildFalse: TSKindId.False = TSKindId.False;
-
-export const buildIota: TSKindId.Iota = TSKindId.Iota;
-
 export function buildRawStringLiteralContent(text: string): LeafLiteral<T.RawStringLiteralContent.Bound['$type']> {
 	return stageLeaf(
 		TSKindId.RawStringLiteralContent as const,
@@ -1296,8 +1280,6 @@ function _buildSourceFileStatements(
 	}) as unknown as T.SourceFileStatements.Bound;
 }
 
-export const buildLineBreak: TSKindId.LineBreak = TSKindId.LineBreak;
-
 export function buildConstSpecList(): T.EmptyConstSpecList;
 export function buildConstSpecList(...args: unknown[]) {
 	if (
@@ -1542,8 +1524,6 @@ export function buildConstSpecExplicit(config: T.ConstSpecExplicit.Config): T.Co
 		_values
 	}) as unknown as T.ConstSpecExplicit.Bound;
 }
-
-export const buildDefaultCaseLabel: TSKindId.DefaultCaseLabel = TSKindId.DefaultCaseLabel;
 
 export function buildEscapeSequenceSimple(input: string, affix: boolean = true): T.EscapeSequenceSimple.Bound {
 	const { _content } = D.buildEscapeSequenceSimple$data(input, affix);
@@ -2074,22 +2054,6 @@ export function buildTypeElemUnion(...args: unknown[]): T.TypeElemUnion.Bound {
 	const { _types } = D.buildTypeElemUnion$data(children);
 	return stageNode(TSKindId.TypeElemUnion as const, { _types }) as unknown as T.TypeElemUnion.Bound;
 }
-
-export const buildTight: TSKindId.Tight = TSKindId.Tight;
-
-export const buildSpace: TSKindId.Space = TSKindId.Space;
-
-export const buildTab: TSKindId.Tab = TSKindId.Tab;
-
-export const buildNewline: TSKindId.Newline = TSKindId.Newline;
-
-export const buildBlankline: TSKindId.Blankline = TSKindId.Blankline;
-
-export const buildDoubleBlankline: TSKindId.DoubleBlankline = TSKindId.DoubleBlankline;
-
-export const buildIndent: TSKindId.Indent = TSKindId.Indent;
-
-export const buildDedent: TSKindId.Dedent = TSKindId.Dedent;
 
 export function buildTypeConstraint(value: Admit<T.TypeElemUnion | T.Type>): T.TypeConstraint.Bound {
 	const { _content } = D.buildTypeConstraint$data(value);

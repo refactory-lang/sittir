@@ -48,6 +48,46 @@ import type { BuiltText, BuiltViews, LeafSite, Link, TreeHandle } from '@sittir/
 import * as D from '../factories/data.js';
 
 import {
+	buildTrue,
+	buildFalse,
+	buildNullLiteral,
+	buildUnderscorePattern,
+	buildBooleanType,
+	buildVoidType,
+	buildThis,
+	buildSuper,
+	buildEmptyStatement,
+	buildDefaultCaseLabel,
+	buildTight,
+	buildSpace,
+	buildTab,
+	buildNewline,
+	buildBlankline,
+	buildDoubleBlankline,
+	buildIndent,
+	buildDedent
+} from '../factories/data.js';
+export {
+	buildTrue,
+	buildFalse,
+	buildNullLiteral,
+	buildUnderscorePattern,
+	buildBooleanType,
+	buildVoidType,
+	buildThis,
+	buildSuper,
+	buildEmptyStatement,
+	buildDefaultCaseLabel,
+	buildTight,
+	buildSpace,
+	buildTab,
+	buildNewline,
+	buildBlankline,
+	buildDoubleBlankline,
+	buildIndent,
+	buildDedent
+};
+import {
 	type _ReservedWord_buildIdentifier,
 	_delimited_buildBlockComment,
 	_delimited_buildCharacterLiteralEscapedSimple,
@@ -240,10 +280,6 @@ export function buildHexFloatingPointLiteral(
 	});
 }
 
-export const buildTrue: TSKindId.True = TSKindId.True;
-
-export const buildFalse: TSKindId.False = TSKindId.False;
-
 export function buildStringFragment(text: string): LeafLiteral<T.StringFragment.Bound['$type']> {
 	return leafLiteral(TSKindId.StringFragment as const, D.buildStringFragment$text(text)) as unknown as LeafLiteral<
 		T.StringFragment.Bound['$type']
@@ -335,8 +371,6 @@ export function buildStringInterpolation(value: Admit<T.Expression>): T.StringIn
 		return node as unknown as T.StringInterpolation.Bound;
 	});
 }
-
-export const buildNullLiteral: TSKindId.NullLiteral = TSKindId.NullLiteral;
 
 export function buildCastExpression<
 	TypeSlot extends T.CastExpression.Config['type'],
@@ -1026,8 +1060,6 @@ export function buildRecordPatternComponent(
 		return node as unknown as T.RecordPatternComponent.Bound;
 	});
 }
-
-export const buildUnderscorePattern: TSKindId.UnderscorePattern = TSKindId.UnderscorePattern;
 
 export function buildGuard<V extends Admit<T.Expression>>(
 	value: V & RefuseUndeclared<V, RefusedWordsAt<T.Guard, 'expression'>>
@@ -3434,10 +3466,6 @@ export function buildArrayType(config: T.ArrayType.Config): T.ArrayType.Bound {
 	});
 }
 
-export const buildBooleanType: TSKindId.BooleanType = TSKindId.BooleanType;
-
-export const buildVoidType: TSKindId.VoidType = TSKindId.VoidType;
-
 export function buildFormalParameters(): T.EmptyFormalParameters;
 export function buildFormalParameters<V extends Admit<T.FormalParametersElements | T.FormalParametersElementsReceiver>>(
 	...value: [value?: V] & RefuseUndeclared<V>
@@ -3719,10 +3747,6 @@ export function buildCompactConstructorDeclaration(
 	});
 }
 
-export const buildThis: TSKindId.This = TSKindId.This;
-
-export const buildSuper: TSKindId.Super = TSKindId.Super;
-
 export function buildIdentifier<const W extends string>(
 	text: W extends _ReservedWord_buildIdentifier ? never : W
 ): LeafLiteral<T.Identifier.Bound['$type'], W> {
@@ -4002,8 +4026,6 @@ function _buildVariableInitializers(
 	});
 }
 
-export const buildEmptyStatement: TSKindId.EmptyStatement = TSKindId.EmptyStatement;
-
 export function buildSwitchExpressionRule<
 	SwitchLabelSlot extends T.SwitchExpressionRule.Config['switchLabel'],
 	BodySlot extends T.SwitchExpressionRule.Config['body']
@@ -4052,8 +4074,6 @@ export function buildSwitchStatementRule(config: T.SwitchStatementRule.Config): 
 		return node as unknown as T.SwitchStatementRule.Bound;
 	});
 }
-
-export const buildDefaultCaseLabel: TSKindId.DefaultCaseLabel = TSKindId.DefaultCaseLabel;
 
 export function buildModuleImportDeclaration<V extends Admit<T.Identifier | T.ScopedIdentifier>>(
 	value: V & RefuseUndeclared<V, RefusedWordsAt<T.ModuleImportDeclaration, 'argument'>>
@@ -5352,22 +5372,6 @@ export function buildSwitchStatementBlock(...args: unknown[]): T.SwitchStatement
 		return node as unknown as T.SwitchStatementBlock.Bound;
 	});
 }
-
-export const buildTight: TSKindId.Tight = TSKindId.Tight;
-
-export const buildSpace: TSKindId.Space = TSKindId.Space;
-
-export const buildTab: TSKindId.Tab = TSKindId.Tab;
-
-export const buildNewline: TSKindId.Newline = TSKindId.Newline;
-
-export const buildBlankline: TSKindId.Blankline = TSKindId.Blankline;
-
-export const buildDoubleBlankline: TSKindId.DoubleBlankline = TSKindId.DoubleBlankline;
-
-export const buildIndent: TSKindId.Indent = TSKindId.Indent;
-
-export const buildDedent: TSKindId.Dedent = TSKindId.Dedent;
 
 export function buildFormalParametersElementsReceiver<
 	ReceiverSlot extends T.FormalParametersElementsReceiver.Config['receiver'],

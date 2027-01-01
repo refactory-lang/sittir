@@ -299,6 +299,58 @@ import {
 } from './views.js';
 
 import {
+	buildConstructorConstraint,
+	buildImplicitType,
+	buildBreakStatement,
+	buildContinueStatement,
+	buildEmptyStatement,
+	buildDiscard,
+	buildNullLiteral,
+	buildDefaultSwitchLabel,
+	buildRefReadonly,
+	buildTypeParameterConstraintStruct,
+	buildTypeParameterConstraintNotnull,
+	buildTypeParameterConstraintUnmanaged,
+	buildYieldStatementBreak,
+	buildDeclarationListBodyWithoutBody,
+	buildGotoStatementDefault,
+	buildInterpolationRegularStart,
+	buildTight,
+	buildSpace,
+	buildTab,
+	buildNewline,
+	buildBlankline,
+	buildDoubleBlankline,
+	buildIndent,
+	buildDedent
+} from '../factories/data.js';
+export {
+	buildConstructorConstraint,
+	buildImplicitType,
+	buildBreakStatement,
+	buildContinueStatement,
+	buildEmptyStatement,
+	buildDiscard,
+	buildNullLiteral,
+	buildDefaultSwitchLabel,
+	buildRefReadonly,
+	buildTypeParameterConstraintStruct,
+	buildTypeParameterConstraintNotnull,
+	buildTypeParameterConstraintUnmanaged,
+	buildYieldStatementBreak,
+	buildDeclarationListBodyWithoutBody,
+	buildGotoStatementDefault,
+	buildInterpolationRegularStart,
+	buildTight,
+	buildSpace,
+	buildTab,
+	buildNewline,
+	buildBlankline,
+	buildDoubleBlankline,
+	buildIndent,
+	buildDedent
+};
+import {
 	type _ReservedWord_buildIdentifier,
 	_isReserved_buildIdentifier,
 	_leafRe_buildInterpolationFormatClauseText,
@@ -1111,8 +1163,6 @@ export function buildTypeParameterConstraintsClause(
 		start
 	) as unknown as T.TypeParameterConstraintsClause.Bound;
 }
-
-export const buildConstructorConstraint: TSKindId.ConstructorConstraint = TSKindId.ConstructorConstraint;
 
 export function buildOperatorDeclaration<
 	AttributesSlot extends T.OperatorDeclaration.Config['attributes'],
@@ -2279,8 +2329,6 @@ export function buildTypeArgumentList(...args: unknown[]): T.TypeArgumentList.Bo
 	) as unknown as T.TypeArgumentList.Bound;
 }
 
-export const buildImplicitType: TSKindId.ImplicitType = TSKindId.ImplicitType;
-
 export function buildArrayType<
 	ElementSlot extends T.ArrayType.Config['element'],
 	RankSlot extends T.ArrayType.Config['rank'],
@@ -2642,8 +2690,6 @@ export function buildTupleElement(config: T.TupleElement.Config): T.TupleElement
 	) as unknown as T.TupleElement.Bound;
 }
 
-export const buildBreakStatement: TSKindId.BreakStatement = TSKindId.BreakStatement;
-
 export function buildCheckedStatement<BlockSlot extends T.CheckedStatement.Config['block']>(
 	config: RefusingConfig<T.CheckedStatement.Config, { block: BlockSlot }>
 ): T.CheckedStatement.Bound;
@@ -2663,8 +2709,6 @@ export function buildCheckedStatement(config: T.CheckedStatement.Config): T.Chec
 		start
 	) as unknown as T.CheckedStatement.Bound;
 }
-
-export const buildContinueStatement: TSKindId.ContinueStatement = TSKindId.ContinueStatement;
 
 export function buildDoStatement<
 	BodySlot extends T.DoStatement.Config['body'],
@@ -2688,8 +2732,6 @@ export function buildDoStatement(config: T.DoStatement.Config): T.DoStatement.Bo
 		start
 	) as unknown as T.DoStatement.Bound;
 }
-
-export const buildEmptyStatement: TSKindId.EmptyStatement = TSKindId.EmptyStatement;
 
 export function buildExpressionStatement<
 	V extends Admit<
@@ -3366,8 +3408,6 @@ export function buildConstantPattern(value: Admit<T.Expression>): T.ConstantPatt
 		start
 	) as unknown as T.ConstantPattern.Bound;
 }
-
-export const buildDiscard: TSKindId.Discard = TSKindId.Discard;
 
 export function buildParenthesizedPattern<V extends Admit<T.Pattern>>(
 	value: V & RefuseUndeclared<V>
@@ -5566,8 +5606,6 @@ export function buildTupleExpression(...args: unknown[]): T.TupleExpression.Boun
 	) as unknown as T.TupleExpression.Bound;
 }
 
-export const buildNullLiteral: TSKindId.NullLiteral = TSKindId.NullLiteral;
-
 export function buildStringLiteral<
 	ElementsSlot extends T.StringLiteral.Config['elements'],
 	StringLiteralEncodingSlot extends T.StringLiteral.Config['stringLiteralEncoding']
@@ -7599,8 +7637,6 @@ export function buildAnonymousObjectMemberDeclaratorArm(
 	) as unknown as T.AnonymousObjectMemberDeclaratorArm.Bound;
 }
 
-export const buildDefaultSwitchLabel: TSKindId.DefaultSwitchLabel = TSKindId.DefaultSwitchLabel;
-
 export function buildSlicePattern<V extends Admit<T.Pattern>>(value: V & RefuseUndeclared<V>): T.SlicePattern.Bound;
 export function buildSlicePattern(value: Admit<T.Pattern>): T.SlicePattern.Bound {
 	const { _pattern } = D.buildSlicePattern$data(value);
@@ -7907,8 +7943,6 @@ export function buildUsingDirectiveNamespace(
 	) as unknown as T.UsingDirectiveNamespace.Bound;
 }
 
-export const buildRefReadonly: TSKindId.RefReadonly = TSKindId.RefReadonly;
-
 export function buildOrdering<ExpressionSlot extends ConfigOf<T.Ordering>['expression']>(
 	config: RefusingConfig<ConfigOf<T.Ordering>, { expression: ExpressionSlot }, T.Ordering>
 ): T.Ordering.Bound;
@@ -7994,15 +8028,6 @@ export function buildTypeParameterConstraintClass(
 		start
 	) as unknown as T.TypeParameterConstraintClass.Bound;
 }
-
-export const buildTypeParameterConstraintStruct: TSKindId.TypeParameterConstraintStruct =
-	TSKindId.TypeParameterConstraintStruct;
-
-export const buildTypeParameterConstraintNotnull: TSKindId.TypeParameterConstraintNotnull =
-	TSKindId.TypeParameterConstraintNotnull;
-
-export const buildTypeParameterConstraintUnmanaged: TSKindId.TypeParameterConstraintUnmanaged =
-	TSKindId.TypeParameterConstraintUnmanaged;
 
 export function buildTypeParameterConstraintDefault<V extends Admit<TSKindId.ConstructorConstraint | T.Type>>(
 	value: V & RefuseUndeclared<V, RefusedWordsAt<T.TypeParameterConstraintDefault, 'content'>>
@@ -8760,8 +8785,6 @@ export function buildYieldStatementReturn(value: Admit<T.Expression>): T.YieldSt
 	) as unknown as T.YieldStatementReturn.Bound;
 }
 
-export const buildYieldStatementBreak: TSKindId.YieldStatementBreak = TSKindId.YieldStatementBreak;
-
 export function buildCharacterLiteralPlain(content: string, affix?: true): T.CharacterLiteralPlain.Bound;
 export function buildCharacterLiteralPlain(text: `'${string}'`, affix: false): T.CharacterLiteralPlain.Bound;
 export function buildCharacterLiteralPlain(input: string, affix: boolean = true): T.CharacterLiteralPlain.Bound {
@@ -9145,9 +9168,6 @@ function _buildDeclarationListBodyWithBody(
 	) as unknown as T.DeclarationListBodyWithBody.Bound;
 }
 
-export const buildDeclarationListBodyWithoutBody: TSKindId.DeclarationListBodyWithoutBody =
-	TSKindId.DeclarationListBodyWithoutBody;
-
 export function buildRecordDeclarationClass<
 	AttributesSlot extends T.RecordDeclarationClass.Config['attributes'],
 	ModifiersSlot extends T.RecordDeclarationClass.Config['modifiers'],
@@ -9429,10 +9449,6 @@ export function buildGotoStatementCase(value: Admit<T.Expression>): T.GotoStatem
 	) as unknown as T.GotoStatementCase.Bound;
 }
 
-export const buildGotoStatementDefault: TSKindId.GotoStatementDefault = TSKindId.GotoStatementDefault;
-
-export const buildInterpolationRegularStart: TSKindId.InterpolationRegularStart = TSKindId.InterpolationRegularStart;
-
 export function buildInterpolationVerbatimStart(
 	config: Partial<T.InterpolationVerbatimStart.Config> = {},
 	options?: T.InterpolationVerbatimStart.Options
@@ -9596,22 +9612,6 @@ export function buildRawStringContent(text: string): LeafLiteral<T.RawStringCont
 		T.RawStringContent.Bound['$type']
 	>;
 }
-
-export const buildTight: TSKindId.Tight = TSKindId.Tight;
-
-export const buildSpace: TSKindId.Space = TSKindId.Space;
-
-export const buildTab: TSKindId.Tab = TSKindId.Tab;
-
-export const buildNewline: TSKindId.Newline = TSKindId.Newline;
-
-export const buildBlankline: TSKindId.Blankline = TSKindId.Blankline;
-
-export const buildDoubleBlankline: TSKindId.DoubleBlankline = TSKindId.DoubleBlankline;
-
-export const buildIndent: TSKindId.Indent = TSKindId.Indent;
-
-export const buildDedent: TSKindId.Dedent = TSKindId.Dedent;
 
 export function buildListAttribute<
 	TargetSlot extends T.ListAttribute.Config['target'] = T.ListAttribute.Config['target'],

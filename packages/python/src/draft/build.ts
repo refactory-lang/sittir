@@ -119,8 +119,6 @@ export function buildAliasedImport(config: T.AliasedImport.Config): T.AliasedImp
 	return stageNode(TSKindId.AliasedImport as const, { _export, _name }) as unknown as T.AliasedImport.Bound;
 }
 
-export const buildWildcardImport: TSKindId.WildcardImport = TSKindId.WildcardImport;
-
 export function buildPrintStatement(
 	value: Admit<T.PrintStatementChevron | T.PrintStatementPlain>
 ): T.PrintStatement.Bound {
@@ -169,12 +167,6 @@ export function buildRaiseStatement(config: Partial<T.RaiseStatement.Config> = {
 	const { _expressions, _cause } = D.buildRaiseStatement$data(config);
 	return stageNode(TSKindId.RaiseStatement as const, { _expressions, _cause }) as unknown as T.RaiseStatement.Bound;
 }
-
-export const buildPassStatement: TSKindId.PassStatement = TSKindId.PassStatement;
-
-export const buildBreakStatement: TSKindId.BreakStatement = TSKindId.BreakStatement;
-
-export const buildContinueStatement: TSKindId.ContinueStatement = TSKindId.ContinueStatement;
 
 export function buildIfStatement(config: T.IfStatement.Config): T.IfStatement.Bound {
 	const { _condition, _consequence, _alternative } = D.buildIfStatement$data(config);
@@ -879,8 +871,6 @@ export function buildSlice(config: Partial<T.Slice.Config> = {}): T.Slice.Bound 
 	return stageNode(TSKindId.Slice as const, { _start, _stop, _step }) as unknown as T.Slice.Bound;
 }
 
-export const buildEllipsis: TSKindId.Ellipsis = TSKindId.Ellipsis;
-
 export function buildCall(config: T.Call.Config): T.Call.Bound {
 	const { _callee, _arguments } = D.buildCall$data(config);
 	return stageNode(TSKindId.Call as const, { _callee, _arguments }) as unknown as T.Call.Bound;
@@ -1186,8 +1176,6 @@ export function buildInterpolation(config: T.Interpolation.Config): T.Interpolat
 	}) as unknown as T.Interpolation.Bound;
 }
 
-export const buildNotEscapeSequence: TSKindId.NotEscapeSequence = TSKindId.NotEscapeSequence;
-
 export function buildFormatSpecifier(...args: unknown[]): T.FormatSpecifier.Bound {
 	const children = (isNodeValue(args[0]) ? args : restItems(args)) as unknown as Admit<
 		(T.FormatSpecifierText | T.FormatExpression)[]
@@ -1224,12 +1212,6 @@ export function buildIdentifier_unguarded(text: string): LeafLiteral<T.Identifie
 	>;
 }
 
-export const buildTrue: TSKindId.True = TSKindId.True;
-
-export const buildFalse: TSKindId.False = TSKindId.False;
-
-export const buildNone: TSKindId.None = TSKindId.None;
-
 export function buildAwait(value: Admit<T.PrimaryExpression>): T.Await.Bound {
 	const { _expression } = D.buildAwait$data(value);
 	return stageNode(TSKindId.Await as const, { _expression }) as unknown as T.Await.Bound;
@@ -1239,10 +1221,6 @@ export function buildComment(input: string, affix: boolean = true): T.Comment.Bo
 	const { _content } = D.buildComment$data(input, affix);
 	return stageNode(TSKindId.Comment as const, { _content }) as unknown as T.Comment.Bound;
 }
-
-export const buildPositionalSeparator: TSKindId.PositionalSeparator = TSKindId.PositionalSeparator;
-
-export const buildKeywordSeparator: TSKindId.KeywordSeparator = TSKindId.KeywordSeparator;
 
 export function buildSimpleStatementsElements(...args: unknown[]) {
 	const _optsFirst =
@@ -1675,8 +1653,6 @@ function _buildPrintStatementPlain(value: Admit<T.PrintArguments>): T.PrintState
 	const { _arguments } = D.buildPrintStatementPlain$data(value);
 	return stageNode(TSKindId.PrintStatementPlain as const, { _arguments }) as unknown as T.PrintStatementPlain.Bound;
 }
-
-export const buildWildcardPattern: TSKindId.WildcardPattern = TSKindId.WildcardPattern;
 
 export function buildClassPatternArguments(...args: unknown[]) {
 	const _optsFirst =
@@ -2435,22 +2411,6 @@ export function buildStringEnd(
 	const { _content, _quote } = D.buildStringEnd$data(options);
 	return stageNode(TSKindId.StringEnd as const, { _content, _quote }) as unknown as T.StringEnd.Bound;
 }
-
-export const buildIndent: TSKindId.Indent = TSKindId.Indent;
-
-export const buildDedent: TSKindId.Dedent = TSKindId.Dedent;
-
-export const buildTight: TSKindId.Tight = TSKindId.Tight;
-
-export const buildSpace: TSKindId.Space = TSKindId.Space;
-
-export const buildTab: TSKindId.Tab = TSKindId.Tab;
-
-export const buildNewline: TSKindId.Newline = TSKindId.Newline;
-
-export const buildBlankline: TSKindId.Blankline = TSKindId.Blankline;
-
-export const buildDoubleBlankline: TSKindId.DoubleBlankline = TSKindId.DoubleBlankline;
 
 export function buildConstructorDeclaration(config: T.ConstructorDeclaration.Config): T.ConstructorDeclaration.Bound {
 	const { _async, _type_parameters, _parameters, _return_type, _body } = D.buildConstructorDeclaration$data(

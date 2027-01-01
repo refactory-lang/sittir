@@ -244,8 +244,6 @@ export function buildTypeParameterConstraintsClause(
 	}) as unknown as T.TypeParameterConstraintsClause.Bound;
 }
 
-export const buildConstructorConstraint: TSKindId.ConstructorConstraint = TSKindId.ConstructorConstraint;
-
 export function buildOperatorDeclaration(config: T.OperatorDeclaration.Config): T.OperatorDeclaration.Bound {
 	const {
 		_attributes,
@@ -618,8 +616,6 @@ export function buildTypeArgumentList(...args: unknown[]): T.TypeArgumentList.Bo
 	return stageNode(TSKindId.TypeArgumentList as const, { _types }) as unknown as T.TypeArgumentList.Bound;
 }
 
-export const buildImplicitType: TSKindId.ImplicitType = TSKindId.ImplicitType;
-
 export function buildArrayType(config: T.ArrayType.Config): T.ArrayType.Bound {
 	const { _element, _rank, _dimensions } = D.buildArrayType$data(config, buildArrayRankSpecifier);
 	return stageNode(TSKindId.ArrayType as const, { _element, _rank, _dimensions }) as unknown as T.ArrayType.Bound;
@@ -746,21 +742,15 @@ export function buildTupleElement(config: T.TupleElement.Config): T.TupleElement
 	return stageNode(TSKindId.TupleElement as const, { _type, _name }) as unknown as T.TupleElement.Bound;
 }
 
-export const buildBreakStatement: TSKindId.BreakStatement = TSKindId.BreakStatement;
-
 export function buildCheckedStatement(config: T.CheckedStatement.Config): T.CheckedStatement.Bound {
 	const { _operator, _block } = D.buildCheckedStatement$data(config, buildBlock);
 	return stageNode(TSKindId.CheckedStatement as const, { _operator, _block }) as unknown as T.CheckedStatement.Bound;
 }
 
-export const buildContinueStatement: TSKindId.ContinueStatement = TSKindId.ContinueStatement;
-
 export function buildDoStatement(config: T.DoStatement.Config): T.DoStatement.Bound {
 	const { _body, _condition } = D.buildDoStatement$data(config);
 	return stageNode(TSKindId.DoStatement as const, { _body, _condition }) as unknown as T.DoStatement.Bound;
 }
-
-export const buildEmptyStatement: TSKindId.EmptyStatement = TSKindId.EmptyStatement;
 
 export function buildExpressionStatement(
 	value: Admit<
@@ -993,8 +983,6 @@ export function buildConstantPattern(value: Admit<T.Expression>): T.ConstantPatt
 	const { _expression } = D.buildConstantPattern$data(value);
 	return stageNode(TSKindId.ConstantPattern as const, { _expression }) as unknown as T.ConstantPattern.Bound;
 }
-
-export const buildDiscard: TSKindId.Discard = TSKindId.Discard;
 
 export function buildParenthesizedPattern(value: Admit<T.Pattern>): T.ParenthesizedPattern.Bound {
 	const { _pattern } = D.buildParenthesizedPattern$data(value);
@@ -1752,8 +1740,6 @@ export function buildTupleExpression(...args: unknown[]): T.TupleExpression.Boun
 	return stageNode(TSKindId.TupleExpression as const, { _elements }) as unknown as T.TupleExpression.Bound;
 }
 
-export const buildNullLiteral: TSKindId.NullLiteral = TSKindId.NullLiteral;
-
 export function buildStringLiteral(config: Partial<T.StringLiteral.Config> = {}): T.StringLiteral.Bound {
 	const { _elements, _string_literal_encoding } = D.buildStringLiteral$data(config);
 	return stageNode(TSKindId.StringLiteral as const, {
@@ -2443,8 +2429,6 @@ export function buildAnonymousObjectMemberDeclaratorArm(
 	}) as unknown as T.AnonymousObjectMemberDeclaratorArm.Bound;
 }
 
-export const buildDefaultSwitchLabel: TSKindId.DefaultSwitchLabel = TSKindId.DefaultSwitchLabel;
-
 export function buildSlicePattern(value: Admit<T.Pattern>): T.SlicePattern.Bound {
 	const { _pattern } = D.buildSlicePattern$data(value);
 	return stageNode(TSKindId.SlicePattern as const, { _pattern }) as unknown as T.SlicePattern.Bound;
@@ -2538,8 +2522,6 @@ export function buildUsingDirectiveNamespace(
 	return stageNode(TSKindId.UsingDirectiveNamespace as const, { _path }) as unknown as T.UsingDirectiveNamespace.Bound;
 }
 
-export const buildRefReadonly: TSKindId.RefReadonly = TSKindId.RefReadonly;
-
 export function buildOrdering(config: ConfigOf<T.Ordering>): T.Ordering.Bound {
 	const { _expression, _direction } = D.buildOrdering$data(config);
 	return stageNode(TSKindId.Ordering as const, { _expression, _direction }) as unknown as T.Ordering.Bound;
@@ -2571,15 +2553,6 @@ export function buildTypeParameterConstraintClass(
 		_nullable
 	}) as unknown as T.TypeParameterConstraintClass.Bound;
 }
-
-export const buildTypeParameterConstraintStruct: TSKindId.TypeParameterConstraintStruct =
-	TSKindId.TypeParameterConstraintStruct;
-
-export const buildTypeParameterConstraintNotnull: TSKindId.TypeParameterConstraintNotnull =
-	TSKindId.TypeParameterConstraintNotnull;
-
-export const buildTypeParameterConstraintUnmanaged: TSKindId.TypeParameterConstraintUnmanaged =
-	TSKindId.TypeParameterConstraintUnmanaged;
 
 export function buildTypeParameterConstraintDefault(
 	value: Admit<TSKindId.ConstructorConstraint | T.Type>
@@ -2829,8 +2802,6 @@ export function buildYieldStatementReturn(value: Admit<T.Expression>): T.YieldSt
 	return stageNode(TSKindId.YieldStatementReturn as const, { _expression }) as unknown as T.YieldStatementReturn.Bound;
 }
 
-export const buildYieldStatementBreak: TSKindId.YieldStatementBreak = TSKindId.YieldStatementBreak;
-
 export function buildCharacterLiteralPlain(input: string, affix: boolean = true): T.CharacterLiteralPlain.Bound {
 	const { _content } = D.buildCharacterLiteralPlain$data(input, affix);
 	return stageNode(TSKindId.CharacterLiteralPlain as const, { _content }) as unknown as T.CharacterLiteralPlain.Bound;
@@ -3007,9 +2978,6 @@ function _buildDeclarationListBodyWithBody(
 	}) as unknown as T.DeclarationListBodyWithBody.Bound;
 }
 
-export const buildDeclarationListBodyWithoutBody: TSKindId.DeclarationListBodyWithoutBody =
-	TSKindId.DeclarationListBodyWithoutBody;
-
 export function buildRecordDeclarationClass(config: T.RecordDeclarationClass.Config): T.RecordDeclarationClass.Bound {
 	const { _attributes, _modifiers, _class, _name, _type_parameters, _parameters, _base_list, _bounds, _members } =
 		D.buildRecordDeclarationClass$data(config, buildTypeParameterList, buildBaseList);
@@ -3095,10 +3063,6 @@ export function buildGotoStatementCase(value: Admit<T.Expression>): T.GotoStatem
 	return stageNode(TSKindId.GotoStatementCase as const, { _expression }) as unknown as T.GotoStatementCase.Bound;
 }
 
-export const buildGotoStatementDefault: TSKindId.GotoStatementDefault = TSKindId.GotoStatementDefault;
-
-export const buildInterpolationRegularStart: TSKindId.InterpolationRegularStart = TSKindId.InterpolationRegularStart;
-
 export function buildInterpolationVerbatimStart(
 	_config: Partial<T.InterpolationVerbatimStart.Config> = {},
 	options?: T.InterpolationVerbatimStart.Options
@@ -3178,22 +3142,6 @@ export function buildRawStringContent(text: string): LeafLiteral<T.RawStringCont
 		T.RawStringContent.Bound['$type']
 	>;
 }
-
-export const buildTight: TSKindId.Tight = TSKindId.Tight;
-
-export const buildSpace: TSKindId.Space = TSKindId.Space;
-
-export const buildTab: TSKindId.Tab = TSKindId.Tab;
-
-export const buildNewline: TSKindId.Newline = TSKindId.Newline;
-
-export const buildBlankline: TSKindId.Blankline = TSKindId.Blankline;
-
-export const buildDoubleBlankline: TSKindId.DoubleBlankline = TSKindId.DoubleBlankline;
-
-export const buildIndent: TSKindId.Indent = TSKindId.Indent;
-
-export const buildDedent: TSKindId.Dedent = TSKindId.Dedent;
 
 export function buildListAttribute(config: T.ListAttribute.Config): T.ListAttribute.Bound {
 	const { _target, _attributes, _trailing_comma } = D.buildListAttribute$data(config);

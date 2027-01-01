@@ -207,8 +207,8 @@ export function useValidationRenderOptions(render: ValidationRenderOptions | und
 	validationRender = render;
 }
 
-async function createNativeEngine(grammar: string): Promise<NativeEngine> {
-	return releaseEngine(grammar, await createEngine(await languageByName(grammar), { verifyStructure: 'runtime', nodeStorage: validationNodeStorage, render: validationRender }));
+async function createNativeEngine(grammar: string, nodeStorage: NodeStorage): Promise<NativeEngine> {
+	return releaseEngine(grammar, await createEngine(await languageByName(grammar), { verifyStructure: 'runtime', nodeStorage, render: validationRender }));
 }
 
 export async function storageEngineOf(grammar: string, nodeStorage: NodeStorage): Promise<NativeEngine> {
@@ -239,7 +239,11 @@ export function loadAdoptingEngine(grammar: string): Promise<NativeEngine> {
 	return cachedNativeEngine(grammar, `${grammar} adopting`);
 }
 
-function cachedNativeEngine(grammar: string, key: string): Promise<NativeEngine> {
+export function loadObjectEngine(grammar: string): Promise<NativeEngine> {
+	return cachedNativeEngine(grammar, `${grammar} object`, 'object');
+}
+
+function cachedNativeEngine(grammar: string, key: string, nodeStorage = validationNodeStorage): Promise<NativeEngine> {
 	const binaries = hostBinaryFreshnessFor(REPO_ROOT, grammar);
 	const binaryMtimeMs = binaries.length > 0 ? Math.max(...binaries.map((b) => b.binaryMtimeMs)) : 0;
 
@@ -258,7 +262,7 @@ function cachedNativeEngine(grammar: string, key: string): Promise<NativeEngine>
 
 	assertNativeBinaryFresh(REPO_ROOT, grammar);
 
-	const engine = createNativeEngine(grammar);
+	const engine = createNativeEngine(grammar, nodeStorage);
 	const entry: NonNullable<ReturnType<typeof cachedNativeEngines.get>> = { engine, binaryMtimeMs };
 	cachedNativeEngines.set(key, entry);
 	engine.then(

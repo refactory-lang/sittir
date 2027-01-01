@@ -342,7 +342,7 @@ export function nativeSlotReader(node: object, accessor: string): NativeSlotRead
 	const handle = node[HANDLE] as TreeEngineHandle | undefined;
 	const kind = (node as { readonly $type: number }).$type;
 	const reader = handle?.nativeSlot(kind, accessor);
-	if (reader === undefined || handle!.records === undefined) return reader;
+	if (reader === undefined || handle!.arena === undefined) return reader;
 	const row = handle!.querySlots[kind]?.find(([name]) => name === accessor);
 	return row && (() => storedSlotRead(node, accessor, row[3]));
 }

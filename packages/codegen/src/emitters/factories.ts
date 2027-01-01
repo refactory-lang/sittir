@@ -492,18 +492,12 @@ export namespace factory {
 				...textFactoryFunction(backend, leaf, unguardedFactoryName(leaf.rawFactoryName!), '', 'text: string', 'string', guards.join(' '), kindEntries, ctx)
 			].join('\n');
 		};
-		const textLeaf = (leaf: AssembledKeyword | AssembledPunctuation | AssembledAlias<AssembledKeyword | AssembledPunctuation>): string | undefined =>
-			isBuilderTextLeaf(leaf) ? emitKindIdFactory(leaf, kindEntries, nodeMap) : undefined;
 		let result: string | undefined;
 		switch (node.modelType) {
 			case 'alias':
 				switch (node.storageNode.modelType) {
 					case 'pattern':
 						result = patternLeaf(node as AssembledAlias<AssembledPattern>);
-						break;
-					case 'keyword':
-					case 'punctuation':
-						result = textLeaf(node as AssembledAlias<AssembledKeyword | AssembledPunctuation>);
 						break;
 					default:
 						break;
@@ -512,15 +506,18 @@ export namespace factory {
 			case 'pattern':
 				result = patternLeaf(node);
 				break;
-			case 'keyword':
-			case 'punctuation':
-				result = textLeaf(node);
-				break;
 			default:
 				break;
 		}
 		if (result) output.push(result);
 
+	}
+
+	export function constant(node: AssembledNode, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): string | undefined {
+		const stored = node.modelType === 'alias' ? node.storageNode.modelType : node.modelType;
+		if (stored !== 'keyword' && stored !== 'punctuation') return undefined;
+		const leaf = node as AssembledKeyword | AssembledPunctuation | AssembledAlias<AssembledKeyword | AssembledPunctuation>;
+		return leaf.rawFactoryName && isBuilderTextLeaf(leaf) ? emitKindIdFactory(leaf, kindEntries, nodeMap) : undefined;
 	}
 
 	export function branch(
@@ -4192,6 +4189,7 @@ export class FactoryEmitter implements CodegenEmitter<string> {
 	readonly #draftKinds = new DraftKindTable();
 	readonly #backends: readonly { readonly backend: Backend; readonly output: string[] }[];
 	readonly #structure = new Map<number, StructureRow>();
+	readonly #constants = new Map<string, string>();
 
 	constructor(config: EmitFactoriesConfig) {
 		const { nodeMap, generatedIdTables, inlineKinds, synthesizedKinds } = config;
@@ -4242,6 +4240,11 @@ export class FactoryEmitter implements CodegenEmitter<string> {
 	}
 
 	emitLeaf(node: AssembledPattern | AssembledKeyword | AssembledPunctuation | AssembledEnum | AssembledAlias<AssembledPattern | AssembledKeyword | AssembledPunctuation | AssembledEnum>): void {
+		const constant = factory.constant(node, this.#ctx.nodeMap, this.#kindEntries);
+		if (constant !== undefined) {
+			this.#constants.set(node.rawFactoryName!, constant);
+			return;
+		}
 		for (const { backend, output } of this.#backends) factory.leaf(backend, output, node, this.#ctx, this.#leafReConsts, this.#kindEntries);
 	}
 
@@ -4353,7 +4356,7 @@ export class FactoryEmitter implements CodegenEmitter<string> {
 	}
 
 	finalizeData(): string {
-		return this.#module('data', this.#data.lines());
+		return this.#module('data', [...this.#constants.values(), ...this.#data.lines()]);
 	}
 
 	finalizeWith(): string {
@@ -4362,23 +4365,26 @@ export class FactoryEmitter implements CodegenEmitter<string> {
 
 	finalizeDispatch(objects: string): string {
 		const builders = [...objects.matchAll(/^export (function|const) (build\w+)/gm)];
-		const dispatched = new Map(builders.map(([, form, name]) => [name!, form === 'function']));
+		const stray = builders.filter(([, form]) => form === 'const').map(([, , name]) => name!);
+		if (stray.length > 0) throw new Error(`objects/build.ts declares ${stray.join(', ')}, a builder constant factories/data.ts does not hold`);
+		const dispatched = [...new Set(builders.map(([, , name]) => name!))];
 		const recorded = new Set([...this.#records.join('\n').matchAll(/^export function (build\w+)/gm)].map(([, name]) => name!));
-		const unrecorded = [...dispatched].filter(([name, isFunction]) => isFunction && !recorded.has(name)).map(([name]) => name);
+		const unrecorded = dispatched.filter((name) => !recorded.has(name));
 		if (unrecorded.length > 0) throw new Error(`arena storage has no builder for ${unrecorded.join(', ')}`);
 		const placers = [...this.#placers().values()];
 		const lines = [
 			GENERATED_HEADER,
 			'',
-			"import * as O from '../objects/build.js';",
-			`import { ${['dispatched', 'recordBuilders', ...(placers.some((placer) => placer.includes('hasLeading(')) ? ['hasLeading'] : [])].join(', ')} } from '@sittir/common/utils';`,
+			"import type * as O from '../objects/build.js';",
+			`import { ${['dispatched', 'engineBuilders', ...(placers.some((placer) => placer.includes('hasLeading(')) ? ['hasLeading'] : [])].join(', ')} } from '@sittir/common/utils';`,
 			...(placers.length === 0 ? [] : ["import { TSKindId } from '../kinds.js';"]),
 			'',
-			"export * from '../objects/build.js';",
+			"export type * from '../objects/build.js';",
+			`export { ${[...this.#shared.names, ...this.#constants.keys()].join(', ')} } from './data.js';`,
 			'',
-			'const records = recordBuilders<typeof O>;',
+			'const builders = engineBuilders<typeof O>;',
 			'',
-			...[...dispatched].map(([name, isFunction]) => (isFunction ? `export const ${name} = /* @__PURE__ */ dispatched(() => records()?.${name} ?? O.${name});` : `export const ${name} = O.${name};`)),
+			...dispatched.map((name) => `export const ${name} = /* @__PURE__ */ dispatched(() => builders().${name});`),
 			'',
 			...placers.flatMap((placer) => [placer, ''])
 		];
@@ -4406,9 +4412,13 @@ export class FactoryEmitter implements CodegenEmitter<string> {
 	}
 
 	#sharedImportLines(module: Exclude<BuilderModule, 'data'>): string[] {
-		if (this.#shared.names.length === 0) return [];
+		const data = `'${FACTORIES_FROM[module]}/data.js'`;
+		const constants = module === 'objects' || module === 'records' ? [...this.#constants.keys()] : [];
 		const names = `{ ${this.#shared.names.join(', ')} }`;
-		return [`import ${names} from '${FACTORIES_FROM[module]}/data.js';`, ...(module === 'objects' ? [`export ${names};`] : [])];
+		return [
+			...(constants.length === 0 ? [] : [`import { ${constants.join(', ')} } from ${data};`, `export { ${constants.join(', ')} };`]),
+			...(this.#shared.names.length === 0 ? [] : [`import ${names} from ${data};`, ...(module === 'objects' ? [`export ${names};`] : [])])
+		];
 	}
 
 	#module(module: BuilderModule, output: readonly string[]): string {

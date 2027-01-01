@@ -659,6 +659,7 @@ export class WrapEmitter implements CodegenEmitter<string> {
 			"import type { NodeData, TreeHandle } from '@sittir/common/utils';",
 			"import type { NativeSlotReader } from '@sittir/types';",
 			'',
+			"export * from './build.js';",
 			"export { viewNode as view } from './views.js';",
 			'',
 			'export function viewRead(data: object, tree: TreeHandle): unknown {',

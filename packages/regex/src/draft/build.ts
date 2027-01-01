@@ -26,16 +26,6 @@ export function buildTerm(...args: unknown[]): T.Term.Bound {
 	return stageNode(TSKindId.Term as const, { _term_group }) as unknown as T.Term.Bound;
 }
 
-export const buildAnyCharacter: TSKindId.AnyCharacter = TSKindId.AnyCharacter;
-
-export const buildStartAssertion: TSKindId.StartAssertion = TSKindId.StartAssertion;
-
-export const buildEndAssertion: TSKindId.EndAssertion = TSKindId.EndAssertion;
-
-export const buildBoundaryAssertion: TSKindId.BoundaryAssertion = TSKindId.BoundaryAssertion;
-
-export const buildNonBoundaryAssertion: TSKindId.NonBoundaryAssertion = TSKindId.NonBoundaryAssertion;
-
 export function buildLookaroundAssertion(
 	value: Admit<T.LookaheadAssertion | T.LookbehindAssertion>
 ): T.LookaroundAssertion.Bound {
@@ -294,8 +284,6 @@ export function buildDecimalDigits(
 	>;
 }
 
-export const buildLazy: TSKindId.Lazy = TSKindId.Lazy;
-
 export function buildTermGroup(config: T.TermGroup.Config): T.TermGroup.Bound {
 	const { _content, _quantifier } = D.buildTermGroup$data(config);
 	return stageNode(TSKindId.TermGroup as const, { _content, _quantifier }) as unknown as T.TermGroup.Bound;
@@ -336,8 +324,6 @@ export function buildUnicodePropertyValueExpressionGroup(
 	}) as unknown as T.UnicodePropertyValueExpressionGroup.Bound;
 }
 
-export const buildNegation: TSKindId.Negation = TSKindId.Negation;
-
 export function buildInlineFlagsGroupEnable(config: T.InlineFlagsGroupEnable.Config): T.InlineFlagsGroupEnable.Bound {
 	const { _enabled, _pattern } = D.buildInlineFlagsGroupEnable$data(config, buildPattern);
 	return stageNode(TSKindId.InlineFlagsGroupEnable as const, {
@@ -364,14 +350,6 @@ export function buildInlineFlagsGroupDisable(
 		_pattern
 	}) as unknown as T.InlineFlagsGroupDisable.Bound;
 }
-
-export const buildTight: TSKindId.Tight = TSKindId.Tight;
-
-export const buildNewline: TSKindId.Newline = TSKindId.Newline;
-
-export const buildBlankline: TSKindId.Blankline = TSKindId.Blankline;
-
-export const buildDoubleBlankline: TSKindId.DoubleBlankline = TSKindId.DoubleBlankline;
 
 export function buildUnicodePropertyName(text: string): LeafLiteral<T.UnicodePropertyName.Bound['$type']> {
 	return stageLeaf(

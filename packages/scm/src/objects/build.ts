@@ -32,6 +32,28 @@ import {
 } from './views.js';
 
 import {
+	buildAnchor,
+	buildTight,
+	buildSpace,
+	buildTab,
+	buildNewline,
+	buildBlankline,
+	buildDoubleBlankline,
+	buildIndent,
+	buildDedent
+} from '../factories/data.js';
+export {
+	buildAnchor,
+	buildTight,
+	buildSpace,
+	buildTab,
+	buildNewline,
+	buildBlankline,
+	buildDoubleBlankline,
+	buildIndent,
+	buildDedent
+};
+import {
 	_leafRe_buildIdentifier,
 	_leafRe_buildImmediateIdentifier,
 	_leafRe_buildStringContentText,
@@ -547,8 +569,6 @@ export function buildGroupingGroup(config: T.GroupingGroup.Config): T.GroupingGr
 	) as unknown as T.GroupingGroup.Bound;
 }
 
-export const buildAnchor: TSKindId.Anchor = TSKindId.Anchor;
-
 export function buildNamedNodePlain<
 	NameSlot extends T.NamedNodePlain.Config['name'],
 	NamedNodeGroupSlot extends T.NamedNodePlain.Config['namedNodeGroup'],
@@ -685,22 +705,6 @@ export function buildNamedNodeGroupAnchoredLast(
 		start
 	) as unknown as T.NamedNodeGroupAnchoredLast.Bound;
 }
-
-export const buildTight: TSKindId.Tight = TSKindId.Tight;
-
-export const buildSpace: TSKindId.Space = TSKindId.Space;
-
-export const buildTab: TSKindId.Tab = TSKindId.Tab;
-
-export const buildNewline: TSKindId.Newline = TSKindId.Newline;
-
-export const buildBlankline: TSKindId.Blankline = TSKindId.Blankline;
-
-export const buildDoubleBlankline: TSKindId.DoubleBlankline = TSKindId.DoubleBlankline;
-
-export const buildIndent: TSKindId.Indent = TSKindId.Indent;
-
-export const buildDedent: TSKindId.Dedent = TSKindId.Dedent;
 
 export type FluentKindMap = {
 	program: T.Program.Bound;

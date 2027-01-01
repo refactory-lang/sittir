@@ -38,6 +38,33 @@ import {
 import type { BuiltText, BuiltViews, LeafSite, Link, TreeHandle } from '@sittir/common/utils';
 import * as D from '../factories/data.js';
 
+import {
+	buildAnyCharacter,
+	buildStartAssertion,
+	buildEndAssertion,
+	buildBoundaryAssertion,
+	buildNonBoundaryAssertion,
+	buildLazy,
+	buildNegation,
+	buildTight,
+	buildNewline,
+	buildBlankline,
+	buildDoubleBlankline
+} from '../factories/data.js';
+export {
+	buildAnyCharacter,
+	buildStartAssertion,
+	buildEndAssertion,
+	buildBoundaryAssertion,
+	buildNonBoundaryAssertion,
+	buildLazy,
+	buildNegation,
+	buildTight,
+	buildNewline,
+	buildBlankline,
+	buildDoubleBlankline
+};
+
 export function buildPattern<V extends Admit<T.Alternation | T.Term>>(value: V & RefuseUndeclared<V>): T.Pattern.Bound;
 export function buildPattern(value: Admit<T.Alternation | T.Term>): T.Pattern.Bound {
 	const { _content } = D.buildPattern$data(value);
@@ -96,16 +123,6 @@ export function buildTerm(...args: unknown[]): T.Term.Bound {
 		return node as unknown as T.Term.Bound;
 	});
 }
-
-export const buildAnyCharacter: TSKindId.AnyCharacter = TSKindId.AnyCharacter;
-
-export const buildStartAssertion: TSKindId.StartAssertion = TSKindId.StartAssertion;
-
-export const buildEndAssertion: TSKindId.EndAssertion = TSKindId.EndAssertion;
-
-export const buildBoundaryAssertion: TSKindId.BoundaryAssertion = TSKindId.BoundaryAssertion;
-
-export const buildNonBoundaryAssertion: TSKindId.NonBoundaryAssertion = TSKindId.NonBoundaryAssertion;
 
 export function buildLookaroundAssertion<V extends Admit<T.LookaheadAssertion | T.LookbehindAssertion>>(
 	value: V & RefuseUndeclared<V>
@@ -1009,8 +1026,6 @@ function leafDecimalDigits(
 	return node;
 }
 
-export const buildLazy: TSKindId.Lazy = TSKindId.Lazy;
-
 export function buildTermGroup<
 	ContentSlot extends T.TermGroup.Config['content'],
 	QuantifierSlot extends T.TermGroup.Config['quantifier']
@@ -1135,8 +1150,6 @@ export function buildUnicodePropertyValueExpressionGroup(
 	});
 }
 
-export const buildNegation: TSKindId.Negation = TSKindId.Negation;
-
 export function buildInlineFlagsGroupEnable<
 	EnabledSlot extends T.InlineFlagsGroupEnable.Config['enabled'],
 	PatternSlot extends T.InlineFlagsGroupEnable.Config['pattern']
@@ -1212,14 +1225,6 @@ export function buildInlineFlagsGroupDisable(
 		return node as unknown as T.InlineFlagsGroupDisable.Bound;
 	});
 }
-
-export const buildTight: TSKindId.Tight = TSKindId.Tight;
-
-export const buildNewline: TSKindId.Newline = TSKindId.Newline;
-
-export const buildBlankline: TSKindId.Blankline = TSKindId.Blankline;
-
-export const buildDoubleBlankline: TSKindId.DoubleBlankline = TSKindId.DoubleBlankline;
 
 export function buildUnicodePropertyName(text: string): LeafLiteral<T.UnicodePropertyName.Bound['$type']> {
 	return leafLiteral(

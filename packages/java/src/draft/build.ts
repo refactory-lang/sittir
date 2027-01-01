@@ -84,10 +84,6 @@ export function buildHexFloatingPointLiteral(
 	}) as unknown as T.HexFloatingPointLiteral.Bound;
 }
 
-export const buildTrue: TSKindId.True = TSKindId.True;
-
-export const buildFalse: TSKindId.False = TSKindId.False;
-
 export function buildStringFragment(text: string): LeafLiteral<T.StringFragment.Bound['$type']> {
 	return stageLeaf(TSKindId.StringFragment as const, D.buildStringFragment$text(text)) as unknown as LeafLiteral<
 		T.StringFragment.Bound['$type']
@@ -105,8 +101,6 @@ export function buildStringInterpolation(value: Admit<T.Expression>): T.StringIn
 	const { _expression } = D.buildStringInterpolation$data(value);
 	return stageNode(TSKindId.StringInterpolation as const, { _expression }) as unknown as T.StringInterpolation.Bound;
 }
-
-export const buildNullLiteral: TSKindId.NullLiteral = TSKindId.NullLiteral;
 
 export function buildCastExpression(config: T.CastExpression.Config): T.CastExpression.Bound {
 	const { _type, _expression } = D.buildCastExpression$data(config);
@@ -309,8 +303,6 @@ export function buildRecordPatternComponent(
 	const { _content } = D.buildRecordPatternComponent$data(value);
 	return stageNode(TSKindId.RecordPatternComponent as const, { _content }) as unknown as T.RecordPatternComponent.Bound;
 }
-
-export const buildUnderscorePattern: TSKindId.UnderscorePattern = TSKindId.UnderscorePattern;
 
 export function buildGuard(value: Admit<T.Expression>): T.Guard.Bound {
 	const { _expression } = D.buildGuard$data(value);
@@ -1158,10 +1150,6 @@ export function buildArrayType(config: T.ArrayType.Config): T.ArrayType.Bound {
 	return stageNode(TSKindId.ArrayType as const, { _element, _attributes }) as unknown as T.ArrayType.Bound;
 }
 
-export const buildBooleanType: TSKindId.BooleanType = TSKindId.BooleanType;
-
-export const buildVoidType: TSKindId.VoidType = TSKindId.VoidType;
-
 export function buildFormalParameters(
 	value?: Admit<T.FormalParametersElements | T.FormalParametersElementsReceiver>
 ): T.FormalParameters.Bound {
@@ -1241,10 +1229,6 @@ export function buildCompactConstructorDeclaration(
 		_body
 	}) as unknown as T.CompactConstructorDeclaration.Bound;
 }
-
-export const buildThis: TSKindId.This = TSKindId.This;
-
-export const buildSuper: TSKindId.Super = TSKindId.Super;
 
 export function buildIdentifier<const W extends string>(
 	text: W extends _ReservedWord_buildIdentifier ? never : W
@@ -1368,8 +1352,6 @@ function _buildVariableInitializers(
 	}) as unknown as T.VariableInitializers.Bound;
 }
 
-export const buildEmptyStatement: TSKindId.EmptyStatement = TSKindId.EmptyStatement;
-
 export function buildSwitchExpressionRule(config: T.SwitchExpressionRule.Config): T.SwitchExpressionRule.Bound {
 	const { _switch_label, _body } = D.buildSwitchExpressionRule$data(config);
 	return stageNode(TSKindId.SwitchExpressionRule as const, {
@@ -1385,8 +1367,6 @@ export function buildSwitchStatementRule(config: T.SwitchStatementRule.Config): 
 		_body
 	}) as unknown as T.SwitchStatementRule.Bound;
 }
-
-export const buildDefaultCaseLabel: TSKindId.DefaultCaseLabel = TSKindId.DefaultCaseLabel;
 
 export function buildModuleImportDeclaration(
 	value: Admit<T.Identifier | T.ScopedIdentifier>
@@ -1802,22 +1782,6 @@ export function buildSwitchStatementBlock(...args: unknown[]): T.SwitchStatement
 	const { _content } = D.buildSwitchStatementBlock$data(children);
 	return stageNode(TSKindId.SwitchStatementBlock as const, { _content }) as unknown as T.SwitchStatementBlock.Bound;
 }
-
-export const buildTight: TSKindId.Tight = TSKindId.Tight;
-
-export const buildSpace: TSKindId.Space = TSKindId.Space;
-
-export const buildTab: TSKindId.Tab = TSKindId.Tab;
-
-export const buildNewline: TSKindId.Newline = TSKindId.Newline;
-
-export const buildBlankline: TSKindId.Blankline = TSKindId.Blankline;
-
-export const buildDoubleBlankline: TSKindId.DoubleBlankline = TSKindId.DoubleBlankline;
-
-export const buildIndent: TSKindId.Indent = TSKindId.Indent;
-
-export const buildDedent: TSKindId.Dedent = TSKindId.Dedent;
 
 export function buildFormalParametersElementsReceiver(
 	config: T.FormalParametersElementsReceiver.Config

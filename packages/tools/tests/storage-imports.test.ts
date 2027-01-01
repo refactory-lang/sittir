@@ -22,6 +22,10 @@ describe.each(allGrammars())('the storage modules of %s', (grammar) => {
 		expect(loaded.filter((file) => file.startsWith('records/'))).toEqual([]);
 	});
 
+	it.each(['factories/raw.ts', 'factories/setters.ts', 'factories/coerce.ts', 'draft/build.ts', 'ir.ts', 'ir-strict.ts'])('%s, which either storage loads, loads neither', async (entry) => {
+		expect((await loadedBy(grammar, entry)).filter((file) => file.startsWith('objects/') || file.startsWith('records/'))).toEqual([]);
+	});
+
 	it.each(['records/views.ts', 'records/build.ts', 'objects/views.ts', 'objects/build.ts'])('%s loads no read module', async (entry) => {
 		expect((await loadedBy(grammar, entry)).filter((file) => file === 'objects/read.ts' || file === 'records/read.ts')).toEqual([]);
 	});

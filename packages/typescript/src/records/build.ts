@@ -49,6 +49,64 @@ import {
 import type { BuiltText, BuiltViews, LeafSite, Link, TreeHandle } from '@sittir/common/utils';
 import * as D from '../factories/data.js';
 
+import {
+	buildImport,
+	buildEmptyStatement,
+	buildOptionalChain,
+	buildThis,
+	buildSuper,
+	buildTrue,
+	buildFalse,
+	buildNull,
+	buildUndefined,
+	buildOverrideModifier,
+	buildDefaultCaseLabel,
+	buildEmptyMember,
+	buildOptionalChainMarker,
+	buildMetaPropertyNewTarget,
+	buildMetaPropertyImportMeta,
+	buildAutomaticSemicolon,
+	buildOutModifier,
+	buildFunctionSignatureAutomaticSemicolon,
+	buildTight,
+	buildSpace,
+	buildTab,
+	buildNewline,
+	buildBlankline,
+	buildDoubleBlankline,
+	buildIndent,
+	buildDedent,
+	buildThisType
+} from '../factories/data.js';
+export {
+	buildImport,
+	buildEmptyStatement,
+	buildOptionalChain,
+	buildThis,
+	buildSuper,
+	buildTrue,
+	buildFalse,
+	buildNull,
+	buildUndefined,
+	buildOverrideModifier,
+	buildDefaultCaseLabel,
+	buildEmptyMember,
+	buildOptionalChainMarker,
+	buildMetaPropertyNewTarget,
+	buildMetaPropertyImportMeta,
+	buildAutomaticSemicolon,
+	buildOutModifier,
+	buildFunctionSignatureAutomaticSemicolon,
+	buildTight,
+	buildSpace,
+	buildTab,
+	buildNewline,
+	buildBlankline,
+	buildDoubleBlankline,
+	buildIndent,
+	buildDedent,
+	buildThisType
+};
 import { _delimited_buildCommentBlock } from '../factories/data.js';
 
 export function buildProgram(): T.EmptyProgram;
@@ -203,8 +261,6 @@ export function buildExportSpecifier(config: T.ExportSpecifier.Config): T.Export
 		return node as unknown as T.ExportSpecifier.Bound;
 	});
 }
-
-export const buildImport: TSKindId.Import = TSKindId.Import;
 
 export function buildImportStatement<
 	ModuleSpecifierSlot extends T.ImportStatement.Config['moduleSpecifier'],
@@ -926,8 +982,6 @@ export function buildThrowStatement(
 		return node as unknown as T.ThrowStatement.Bound;
 	});
 }
-
-export const buildEmptyStatement: TSKindId.EmptyStatement = TSKindId.EmptyStatement;
 
 export function buildLabeledStatement<
 	LabelSlot extends T.LabeledStatement.Config['label'],
@@ -1811,8 +1865,6 @@ export function buildArrowFunction(config: T.ArrowFunction.Config): T.ArrowFunct
 	});
 }
 
-export const buildOptionalChain: TSKindId.OptionalChain = TSKindId.OptionalChain;
-
 export function buildNewExpression<
 	CalleeSlot extends T.NewExpression.Config['callee'],
 	TypeArgumentsSlot extends T.NewExpression.Config['typeArguments'],
@@ -2385,18 +2437,6 @@ export function buildPrivatePropertyIdentifier(
 		return node as unknown as T.PrivatePropertyIdentifier.Bound;
 	});
 }
-
-export const buildThis: TSKindId.This = TSKindId.This;
-
-export const buildSuper: TSKindId.Super = TSKindId.Super;
-
-export const buildTrue: TSKindId.True = TSKindId.True;
-
-export const buildFalse: TSKindId.False = TSKindId.False;
-
-export const buildNull: TSKindId.Null = TSKindId.Null;
-
-export const buildUndefined: TSKindId.Undefined = TSKindId.Undefined;
 
 export function buildArguments(): T.EmptyArguments;
 export function buildArguments<A extends Admit<((T.Expression | T.SpreadElement) | null)[]>>(
@@ -3269,8 +3309,6 @@ export function buildTypeAliasDeclaration(
 		return node as unknown as T.TypeAliasDeclaration.Bound;
 	});
 }
-
-export const buildOverrideModifier: TSKindId.OverrideModifier = TSKindId.OverrideModifier;
 
 export function buildRequiredParameter<
 	AttributesSlot extends T.RequiredParameter.Config['attributes'] = undefined,
@@ -6278,10 +6316,6 @@ export function buildBinaryExpressionDefault(
 	});
 }
 
-export const buildDefaultCaseLabel: TSKindId.DefaultCaseLabel = TSKindId.DefaultCaseLabel;
-
-export const buildEmptyMember: TSKindId.EmptyMember = TSKindId.EmptyMember;
-
 export function buildClassBodyMemberMethod<
 	DecoratorsSlot extends T.ClassBodyMemberMethod.Config['decorators'],
 	MethodDefinitionSlot extends T.ClassBodyMemberMethod.Config['methodDefinition']
@@ -6408,8 +6442,6 @@ export function buildYieldExpressionDelegate(value: Admit<T.Expression>): T.Yiel
 		return node as unknown as T.YieldExpressionDelegate.Bound;
 	});
 }
-
-export const buildOptionalChainMarker: TSKindId.OptionalChainMarker = TSKindId.OptionalChainMarker;
 
 export function buildExportStatementNamespaceExport<V extends Admit<T.Identifier>>(
 	value: V & RefuseUndeclared<V, RefusedWordsAt<T.ExportStatementNamespaceExport, 'name'>>,
@@ -6767,10 +6799,6 @@ export function buildVariableDeclaratorDefinite(
 		return node as unknown as T.VariableDeclaratorDefinite.Bound;
 	});
 }
-
-export const buildMetaPropertyNewTarget: TSKindId.MetaPropertyNewTarget = TSKindId.MetaPropertyNewTarget;
-
-export const buildMetaPropertyImportMeta: TSKindId.MetaPropertyImportMeta = TSKindId.MetaPropertyImportMeta;
 
 export function buildForDeclarationFunctionScoped<V extends Admit<T.ForBinding>>(
 	value: V & RefuseUndeclared<V>
@@ -8260,29 +8288,6 @@ function leafTemplateChars(
 	return node;
 }
 
-export const buildAutomaticSemicolon: TSKindId.AutomaticSemicolon = TSKindId.AutomaticSemicolon;
-
-export const buildOutModifier: TSKindId.OutModifier = TSKindId.OutModifier;
-
-export const buildFunctionSignatureAutomaticSemicolon: TSKindId.FunctionSignatureAutomaticSemicolon =
-	TSKindId.FunctionSignatureAutomaticSemicolon;
-
-export const buildTight: TSKindId.Tight = TSKindId.Tight;
-
-export const buildSpace: TSKindId.Space = TSKindId.Space;
-
-export const buildTab: TSKindId.Tab = TSKindId.Tab;
-
-export const buildNewline: TSKindId.Newline = TSKindId.Newline;
-
-export const buildBlankline: TSKindId.Blankline = TSKindId.Blankline;
-
-export const buildDoubleBlankline: TSKindId.DoubleBlankline = TSKindId.DoubleBlankline;
-
-export const buildIndent: TSKindId.Indent = TSKindId.Indent;
-
-export const buildDedent: TSKindId.Dedent = TSKindId.Dedent;
-
 export function buildReceiverParameterDeclaration<
 	AttributesSlot extends T.ReceiverParameterDeclaration.Config['attributes'],
 	TypeSlot extends T.ReceiverParameterDeclaration.Config['type'],
@@ -8640,8 +8645,6 @@ function _buildInterfaceBody(value?: Admit<T.ObjectTypeContent>): T.InterfaceBod
 		return node as unknown as T.InterfaceBody.Bound;
 	});
 }
-
-export const buildThisType: TSKindId.ThisType = TSKindId.ThisType;
 
 export function buildOrTypeExpression<
 	A extends NonEmptyArgs<Admit<T.IntersectionType | T.PrimaryType | T.ReadonlyType | T.InferType>>

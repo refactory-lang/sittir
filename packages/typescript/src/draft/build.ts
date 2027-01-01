@@ -82,8 +82,6 @@ export function buildExportSpecifier(config: T.ExportSpecifier.Config): T.Export
 	}) as unknown as T.ExportSpecifier.Bound;
 }
 
-export const buildImport: TSKindId.Import = TSKindId.Import;
-
 export function buildImportStatement(
 	config: T.ImportStatement.Config,
 	options?: T.ImportStatement.Options
@@ -351,8 +349,6 @@ export function buildThrowStatement(
 	const { _expression, _terminator } = D.buildThrowStatement$data(value, options);
 	return stageNode(TSKindId.ThrowStatement as const, { _expression, _terminator }) as unknown as T.ThrowStatement.Bound;
 }
-
-export const buildEmptyStatement: TSKindId.EmptyStatement = TSKindId.EmptyStatement;
 
 export function buildLabeledStatement(config: T.LabeledStatement.Config): T.LabeledStatement.Bound {
 	const { _label, _body } = D.buildLabeledStatement$data(config);
@@ -677,8 +673,6 @@ export function buildArrowFunction(config: T.ArrowFunction.Config): T.ArrowFunct
 	return stageNode(TSKindId.ArrowFunction as const, { _async, _content, _body }) as unknown as T.ArrowFunction.Bound;
 }
 
-export const buildOptionalChain: TSKindId.OptionalChain = TSKindId.OptionalChain;
-
 export function buildNewExpression(config: T.NewExpression.Config): T.NewExpression.Bound {
 	const { _callee, _type_arguments, _arguments } = D.buildNewExpression$data(config, buildTypeArguments, buildTypes);
 	return stageNode(TSKindId.NewExpression as const, {
@@ -848,18 +842,6 @@ export function buildPrivatePropertyIdentifier(
 		_content
 	}) as unknown as T.PrivatePropertyIdentifier.Bound;
 }
-
-export const buildThis: TSKindId.This = TSKindId.This;
-
-export const buildSuper: TSKindId.Super = TSKindId.Super;
-
-export const buildTrue: TSKindId.True = TSKindId.True;
-
-export const buildFalse: TSKindId.False = TSKindId.False;
-
-export const buildNull: TSKindId.Null = TSKindId.Null;
-
-export const buildUndefined: TSKindId.Undefined = TSKindId.Undefined;
 
 export function buildArguments(...args: unknown[]): T.Arguments.Bound {
 	const children = (isNodeValue(args[0]) ? args : restItems(args)) as unknown as Admit<
@@ -1180,8 +1162,6 @@ export function buildTypeAliasDeclaration(
 		_terminator
 	}) as unknown as T.TypeAliasDeclaration.Bound;
 }
-
-export const buildOverrideModifier: TSKindId.OverrideModifier = TSKindId.OverrideModifier;
 
 export function buildRequiredParameter(config: T.RequiredParameter.Config): T.RequiredParameter.Bound {
 	const { _attributes, _accessibility_modifier, _override, _readonly, _name, _type, _value } =
@@ -2358,10 +2338,6 @@ export function buildBinaryExpressionDefault(
 	}) as unknown as T.BinaryExpressionDefault.Bound;
 }
 
-export const buildDefaultCaseLabel: TSKindId.DefaultCaseLabel = TSKindId.DefaultCaseLabel;
-
-export const buildEmptyMember: TSKindId.EmptyMember = TSKindId.EmptyMember;
-
 export function buildClassBodyMemberMethod(
 	config: T.ClassBodyMemberMethod.Config,
 	options?: T.ClassBodyMemberMethod.Options
@@ -2414,8 +2390,6 @@ export function buildYieldExpressionDelegate(value: Admit<T.Expression>): T.Yiel
 		_expression
 	}) as unknown as T.YieldExpressionDelegate.Bound;
 }
-
-export const buildOptionalChainMarker: TSKindId.OptionalChainMarker = TSKindId.OptionalChainMarker;
 
 export function buildExportStatementNamespaceExport(
 	value: Admit<T.Identifier>,
@@ -2551,10 +2525,6 @@ export function buildVariableDeclaratorDefinite(
 		_type
 	}) as unknown as T.VariableDeclaratorDefinite.Bound;
 }
-
-export const buildMetaPropertyNewTarget: TSKindId.MetaPropertyNewTarget = TSKindId.MetaPropertyNewTarget;
-
-export const buildMetaPropertyImportMeta: TSKindId.MetaPropertyImportMeta = TSKindId.MetaPropertyImportMeta;
 
 export function buildForDeclarationFunctionScoped(...args: unknown[]) {
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
@@ -3138,29 +3108,6 @@ export function buildTemplateChars(text: string): LeafLiteral<T.TemplateChars.Bo
 	>;
 }
 
-export const buildAutomaticSemicolon: TSKindId.AutomaticSemicolon = TSKindId.AutomaticSemicolon;
-
-export const buildOutModifier: TSKindId.OutModifier = TSKindId.OutModifier;
-
-export const buildFunctionSignatureAutomaticSemicolon: TSKindId.FunctionSignatureAutomaticSemicolon =
-	TSKindId.FunctionSignatureAutomaticSemicolon;
-
-export const buildTight: TSKindId.Tight = TSKindId.Tight;
-
-export const buildSpace: TSKindId.Space = TSKindId.Space;
-
-export const buildTab: TSKindId.Tab = TSKindId.Tab;
-
-export const buildNewline: TSKindId.Newline = TSKindId.Newline;
-
-export const buildBlankline: TSKindId.Blankline = TSKindId.Blankline;
-
-export const buildDoubleBlankline: TSKindId.DoubleBlankline = TSKindId.DoubleBlankline;
-
-export const buildIndent: TSKindId.Indent = TSKindId.Indent;
-
-export const buildDedent: TSKindId.Dedent = TSKindId.Dedent;
-
 export function buildReceiverParameterDeclaration(
 	config: Partial<T.ReceiverParameterDeclaration.Config> = {}
 ): T.ReceiverParameterDeclaration.Bound {
@@ -3289,8 +3236,6 @@ function _buildInterfaceBody(value?: Admit<T.ObjectTypeContent>): T.InterfaceBod
 	const { _members } = D.buildInterfaceBody$data(value);
 	return stageNode(TSKindId.InterfaceBody as const, { _members }) as unknown as T.InterfaceBody.Bound;
 }
-
-export const buildThisType: TSKindId.ThisType = TSKindId.ThisType;
 
 export function buildOrTypeExpression(...args: unknown[]) {
 	const _optsFirst =

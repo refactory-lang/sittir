@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
+import { scopeBuilders } from '@sittir/common/engine';
 import { sharedEngine } from '@sittir/common/testing';
 import java from '../src/index.ts';
 import * as raw from '../src/factories/raw.ts';
@@ -29,7 +30,7 @@ const FIELDS = ['radixPrefix', 'content', 'integer', 'fraction', 'marker', 'expo
 
 const kindIds = java.kinds as unknown as Record<string, number>;
 
-const builders = raw as unknown as Record<string, (config: Fields) => Literal>;
+const builders = scopeBuilders(e, { ...raw }) as unknown as Record<string, (config: Fields) => Literal>;
 
 function literalOf(text: string, kind: string): Literal {
 	const tree = e.parse(`class A { double x = ${text}; }`);

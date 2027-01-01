@@ -31,7 +31,7 @@ import type {
 } from '@sittir/types';
 import { engineClosed, engineOpened } from './engine-census.ts';
 import { ParseErrors } from './parse-errors.ts';
-import { bindTree, builderCountOf, rootKindOf, engineOf, foreignEngine, hydrateStored, inEngine, nodeStorageOf, stampEngineStorage, type EngineHandle, type OpenDraft, type TreeEngineHandle, type ViewNode } from './engine-scope.ts';
+import { currentHandle, bindTree, builderCountOf, rootKindOf, engineOf, foreignEngine, hydrateStored, inEngine, nodeStorageOf, stampEngineStorage, type EngineHandle, type OpenDraft, type TreeEngineHandle, type ViewNode } from './engine-scope.ts';
 import { DraftSession, type TextCheck } from './draft.ts';
 import { draftCopy, draftUpdate } from './with-draft.ts';
 import { keepLayout, layoutShell } from './exemplars.ts';
@@ -192,6 +192,18 @@ function countingTrivia<T extends LanguageHooks<LanguageAPI>['trivia']>(trivia: 
 		...trivia,
 		...(comment === undefined ? {} : { comment: oneText('trivia.comment', comment) }),
 		...(spelled === undefined ? {} : { spelled: Object.freeze(spelled.map((form) => Object.freeze({ ...form, build: oneText('trivia.spelled', form.build) }))) })
+	});
+}
+
+function scopedTrivia<T extends LanguageHooks<LanguageAPI>['trivia']>(trivia: T, own: EngineHandle, call: BuilderCall): T {
+	const inScope =
+		<F extends (...args: never[]) => unknown>(build: F): F =>
+		((...args: unknown[]) => (currentHandle()?.current === own.current ? Reflect.apply(build, undefined, args) : call(build as unknown as Builder, undefined, args, ''))) as unknown as F;
+	const { comment, spelled } = trivia;
+	return Object.freeze({
+		...trivia,
+		...(comment === undefined ? {} : { comment: inScope(comment) }),
+		...(spelled === undefined ? {} : { spelled: Object.freeze(spelled.map((form) => Object.freeze({ ...form, build: inScope(form.build) }))) })
 	});
 }
 
@@ -569,6 +581,7 @@ function assembleEngine<API extends LanguageAPI, M extends BuilderMode>(
 	};
 	const engine: Engine<API, M> = {
 		...identity,
+		trivia: scopedTrivia(identity.trivia, handle, call),
 		build,
 		is: guardsOf(language),
 		kinds: language.kinds,
@@ -675,8 +688,8 @@ function assembleEngine<API extends LanguageAPI, M extends BuilderMode>(
 		const views = (records as { readonly builtViews?: BuiltViews }).builtViews;
 		if (views === undefined) throw new Error(`the record builders of language "${language.name}" export no builtViews`);
 		handle.arena = new Arena(built, viewingErrors(nodes.viewRead), handle, views);
-		handle.records = records;
 	} else handle.objects = new ObjectStorage(handle);
+	handle.builders = stored;
 	engineOpened();
 	return frozen;
 }

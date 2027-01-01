@@ -28,6 +28,29 @@ import {
 import type { BuiltText, BuiltViews, LeafSite, Link, TreeHandle } from '@sittir/common/utils';
 import * as D from '../factories/data.js';
 
+import {
+	buildAnchor,
+	buildTight,
+	buildSpace,
+	buildTab,
+	buildNewline,
+	buildBlankline,
+	buildDoubleBlankline,
+	buildIndent,
+	buildDedent
+} from '../factories/data.js';
+export {
+	buildAnchor,
+	buildTight,
+	buildSpace,
+	buildTab,
+	buildNewline,
+	buildBlankline,
+	buildDoubleBlankline,
+	buildIndent,
+	buildDedent
+};
+
 export function buildProgram(): T.EmptyProgram;
 export function buildProgram<A extends Admit<T.Definition[]>>(...children: A & RefuseUndeclared<A>): T.Program.Bound;
 export function buildProgram<V extends ListItems<Admit<T.Definition[]>>>(
@@ -595,8 +618,6 @@ export function buildGroupingGroup(config: T.GroupingGroup.Config): T.GroupingGr
 	});
 }
 
-export const buildAnchor: TSKindId.Anchor = TSKindId.Anchor;
-
 export function buildNamedNodePlain<
 	NameSlot extends T.NamedNodePlain.Config['name'],
 	NamedNodeGroupSlot extends T.NamedNodePlain.Config['namedNodeGroup'],
@@ -717,22 +738,6 @@ export function buildNamedNodeGroupAnchoredLast(
 		return node as unknown as T.NamedNodeGroupAnchoredLast.Bound;
 	});
 }
-
-export const buildTight: TSKindId.Tight = TSKindId.Tight;
-
-export const buildSpace: TSKindId.Space = TSKindId.Space;
-
-export const buildTab: TSKindId.Tab = TSKindId.Tab;
-
-export const buildNewline: TSKindId.Newline = TSKindId.Newline;
-
-export const buildBlankline: TSKindId.Blankline = TSKindId.Blankline;
-
-export const buildDoubleBlankline: TSKindId.DoubleBlankline = TSKindId.DoubleBlankline;
-
-export const buildIndent: TSKindId.Indent = TSKindId.Indent;
-
-export const buildDedent: TSKindId.Dedent = TSKindId.Dedent;
 
 export type FluentKindMap = {
 	program: T.Program.Bound;

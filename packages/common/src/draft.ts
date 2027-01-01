@@ -106,7 +106,7 @@ export class DraftSession {
 		const live = (): EngineHandle => this.#live();
 		this.#handle = {
 			session: this,
-			records: builders,
+			builders,
 			settle: (node) => node,
 			admitText: engine.admitText,
 			admitGroup: engine.admitGroup,

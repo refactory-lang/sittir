@@ -177,6 +177,46 @@ import {
 } from './views.js';
 
 import {
+	buildDot,
+	buildBlankIdentifier,
+	buildEmptyStatement,
+	buildFallthroughStatement,
+	buildNil,
+	buildTrue,
+	buildFalse,
+	buildIota,
+	buildLineBreak,
+	buildDefaultCaseLabel,
+	buildTight,
+	buildSpace,
+	buildTab,
+	buildNewline,
+	buildBlankline,
+	buildDoubleBlankline,
+	buildIndent,
+	buildDedent
+} from '../factories/data.js';
+export {
+	buildDot,
+	buildBlankIdentifier,
+	buildEmptyStatement,
+	buildFallthroughStatement,
+	buildNil,
+	buildTrue,
+	buildFalse,
+	buildIota,
+	buildLineBreak,
+	buildDefaultCaseLabel,
+	buildTight,
+	buildSpace,
+	buildTab,
+	buildNewline,
+	buildBlankline,
+	buildDoubleBlankline,
+	buildIndent,
+	buildDedent
+};
+import {
 	type _ReservedWord_buildIdentifier,
 	_isReserved_buildIdentifier,
 	_leafRe_buildSourceFileText,
@@ -408,10 +448,6 @@ export function buildImportSpec(config: T.ImportSpec.Config): T.ImportSpec.Bound
 		start
 	) as unknown as T.ImportSpec.Bound;
 }
-
-export const buildDot: TSKindId.Dot = TSKindId.Dot;
-
-export const buildBlankIdentifier: TSKindId.BlankIdentifier = TSKindId.BlankIdentifier;
 
 export function buildImportSpecList(): T.EmptyImportSpecList;
 export function buildImportSpecList<V extends Admit<T.ImportSpecs>>(
@@ -1763,8 +1799,6 @@ function _buildStatementList(
 	) as unknown as T.StatementList.Bound;
 }
 
-export const buildEmptyStatement: TSKindId.EmptyStatement = TSKindId.EmptyStatement;
-
 export function buildExpressionStatement<V extends Admit<T.Expression>>(
 	value: V & RefuseUndeclared<V, RefusedWordsAt<T.ExpressionStatement, 'expression'>>
 ): T.ExpressionStatement.Bound;
@@ -1925,8 +1959,6 @@ export function buildEmptyLabeledStatement(value: Admit<T.Identifier>): T.EmptyL
 		start
 	) as unknown as T.EmptyLabeledStatement.Bound;
 }
-
-export const buildFallthroughStatement: TSKindId.FallthroughStatement = TSKindId.FallthroughStatement;
 
 export function buildBreakStatement<V extends Admit<T.Identifier>>(
 	...value: [value?: V] & RefuseUndeclared<V, RefusedWordsAt<T.BreakStatement, 'label'>>
@@ -2978,14 +3010,6 @@ export function buildInterpretedStringLiteral(...args: unknown[]): T.Interpreted
 	) as unknown as T.InterpretedStringLiteral.Bound;
 }
 
-export const buildNil: TSKindId.Nil = TSKindId.Nil;
-
-export const buildTrue: TSKindId.True = TSKindId.True;
-
-export const buildFalse: TSKindId.False = TSKindId.False;
-
-export const buildIota: TSKindId.Iota = TSKindId.Iota;
-
 export function buildRawStringLiteralContent(text: string): LeafLiteral<T.RawStringLiteralContent.Bound['$type']> {
 	return leafLiteral(
 		TSKindId.RawStringLiteralContent as const,
@@ -3601,8 +3625,6 @@ function _buildSourceFileStatements(
 		_item
 	) as unknown as T.SourceFileStatements.Bound;
 }
-
-export const buildLineBreak: TSKindId.LineBreak = TSKindId.LineBreak;
 
 export function buildConstSpecList(): T.EmptyConstSpecList;
 export function buildConstSpecList<V extends Admit<T.ConstSpecs>>(
@@ -4225,8 +4247,6 @@ export function buildConstSpecExplicit(config: T.ConstSpecExplicit.Config): T.Co
 		start
 	) as unknown as T.ConstSpecExplicit.Bound;
 }
-
-export const buildDefaultCaseLabel: TSKindId.DefaultCaseLabel = TSKindId.DefaultCaseLabel;
 
 export function buildEscapeSequenceSimple(content: string, affix?: true): T.EscapeSequenceSimple.Bound;
 export function buildEscapeSequenceSimple(text: `\\${string}`, affix: false): T.EscapeSequenceSimple.Bound;
@@ -5751,22 +5771,6 @@ export function buildTypeElemUnion(...args: unknown[]): T.TypeElemUnion.Bound {
 		start
 	) as unknown as T.TypeElemUnion.Bound;
 }
-
-export const buildTight: TSKindId.Tight = TSKindId.Tight;
-
-export const buildSpace: TSKindId.Space = TSKindId.Space;
-
-export const buildTab: TSKindId.Tab = TSKindId.Tab;
-
-export const buildNewline: TSKindId.Newline = TSKindId.Newline;
-
-export const buildBlankline: TSKindId.Blankline = TSKindId.Blankline;
-
-export const buildDoubleBlankline: TSKindId.DoubleBlankline = TSKindId.DoubleBlankline;
-
-export const buildIndent: TSKindId.Indent = TSKindId.Indent;
-
-export const buildDedent: TSKindId.Dedent = TSKindId.Dedent;
 
 export function buildTypeConstraint<V extends Admit<T.TypeElemUnion | T.Type>>(
 	value: V & RefuseUndeclared<V, RefusedWordsAt<T.TypeConstraint, 'content'>>

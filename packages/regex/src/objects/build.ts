@@ -48,6 +48,32 @@ import {
 } from './views.js';
 
 import {
+	buildAnyCharacter,
+	buildStartAssertion,
+	buildEndAssertion,
+	buildBoundaryAssertion,
+	buildNonBoundaryAssertion,
+	buildLazy,
+	buildNegation,
+	buildTight,
+	buildNewline,
+	buildBlankline,
+	buildDoubleBlankline
+} from '../factories/data.js';
+export {
+	buildAnyCharacter,
+	buildStartAssertion,
+	buildEndAssertion,
+	buildBoundaryAssertion,
+	buildNonBoundaryAssertion,
+	buildLazy,
+	buildNegation,
+	buildTight,
+	buildNewline,
+	buildBlankline,
+	buildDoubleBlankline
+};
+import {
 	_leafRe_buildPatternCharacter,
 	_leafRe_buildPosixClassName,
 	_leafRe_buildClassCharacter,
@@ -143,16 +169,6 @@ export function buildTerm(...args: unknown[]): T.Term.Bound {
 		start
 	) as unknown as T.Term.Bound;
 }
-
-export const buildAnyCharacter: TSKindId.AnyCharacter = TSKindId.AnyCharacter;
-
-export const buildStartAssertion: TSKindId.StartAssertion = TSKindId.StartAssertion;
-
-export const buildEndAssertion: TSKindId.EndAssertion = TSKindId.EndAssertion;
-
-export const buildBoundaryAssertion: TSKindId.BoundaryAssertion = TSKindId.BoundaryAssertion;
-
-export const buildNonBoundaryAssertion: TSKindId.NonBoundaryAssertion = TSKindId.NonBoundaryAssertion;
 
 export function buildLookaroundAssertion<V extends Admit<T.LookaheadAssertion | T.LookbehindAssertion>>(
 	value: V & RefuseUndeclared<V>
@@ -666,8 +682,6 @@ export function buildDecimalDigits(
 	>;
 }
 
-export const buildLazy: TSKindId.Lazy = TSKindId.Lazy;
-
 export function buildTermGroup<
 	ContentSlot extends T.TermGroup.Config['content'],
 	QuantifierSlot extends T.TermGroup.Config['quantifier']
@@ -827,8 +841,6 @@ export function buildUnicodePropertyValueExpressionGroup(
 	) as unknown as T.UnicodePropertyValueExpressionGroup.Bound;
 }
 
-export const buildNegation: TSKindId.Negation = TSKindId.Negation;
-
 export function buildInlineFlagsGroupEnable<
 	EnabledSlot extends T.InlineFlagsGroupEnable.Config['enabled'],
 	PatternSlot extends T.InlineFlagsGroupEnable.Config['pattern']
@@ -904,14 +916,6 @@ export function buildInlineFlagsGroupDisable(
 		start
 	) as unknown as T.InlineFlagsGroupDisable.Bound;
 }
-
-export const buildTight: TSKindId.Tight = TSKindId.Tight;
-
-export const buildNewline: TSKindId.Newline = TSKindId.Newline;
-
-export const buildBlankline: TSKindId.Blankline = TSKindId.Blankline;
-
-export const buildDoubleBlankline: TSKindId.DoubleBlankline = TSKindId.DoubleBlankline;
 
 export function buildUnicodePropertyName(text: string): LeafLiteral<T.UnicodePropertyName.Bound['$type']> {
 	return leafLiteral(

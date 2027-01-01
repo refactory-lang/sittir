@@ -27,8 +27,6 @@ export function buildSourceFile(config: Partial<T.SourceFile.Config> = {}): T.So
 	return stageNode(TSKindId.SourceFile as const, { _shebang, _statements }) as unknown as T.SourceFile.Bound;
 }
 
-export const buildEmptyStatement: TSKindId.EmptyStatement = TSKindId.EmptyStatement;
-
 export function buildExpressionStatement(
 	value: Admit<
 		| T.ExpressionStatementTerminated
@@ -922,8 +920,6 @@ function _buildTupleType(value: Admit<T.TupleTypeElements>): T.TupleType.Bound {
 	return stageNode(TSKindId.TupleType as const, { _elements }) as unknown as T.TupleType.Bound;
 }
 
-export const buildUnitType: TSKindId.UnitType = TSKindId.UnitType;
-
 export function buildGenericFunction(config: T.GenericFunction.Config): T.GenericFunction.Bound {
 	const { _function, _type_arguments } = D.buildGenericFunction$data(
 		config,
@@ -1076,8 +1072,6 @@ export function buildReferenceType(config: T.ReferenceType.Config): T.ReferenceT
 	}) as unknown as T.ReferenceType.Bound;
 }
 
-export const buildNeverType: TSKindId.NeverType = TSKindId.NeverType;
-
 export function buildAbstractType(...args: unknown[]) {
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
 		return _buildAbstractType(undefined as unknown as Parameters<typeof _buildAbstractType>[0]);
@@ -1139,8 +1133,6 @@ function _buildDynamicType(value: Admit<T.DynamicTypeElements>): T.DynamicType.B
 	const { _elements } = D.buildDynamicType$data(value);
 	return stageNode(TSKindId.DynamicType as const, { _elements }) as unknown as T.DynamicType.Bound;
 }
-
-export const buildMutableSpecifier: TSKindId.MutableSpecifier = TSKindId.MutableSpecifier;
 
 export function buildMacroInvocation(config: T.MacroInvocation.Config): T.MacroInvocation.Bound {
 	const { _callee, _arguments } = D.buildMacroInvocation$data(config);
@@ -1280,8 +1272,6 @@ function _buildTupleExpression(value: Admit<T.TupleExpressionElements>): T.Tuple
 	const { _elements } = D.buildTupleExpression$data(value);
 	return stageNode(TSKindId.TupleExpression as const, { _elements }) as unknown as T.TupleExpression.Bound;
 }
-
-export const buildUnitExpression: TSKindId.UnitExpression = TSKindId.UnitExpression;
 
 export function buildStructExpression(config: T.StructExpression.Config): T.StructExpression.Bound {
 	const { _type, _body } = D.buildStructExpression$data(
@@ -1729,8 +1719,6 @@ export function buildStructPattern(config: T.StructPattern.Config): T.StructPatt
 	return stageNode(TSKindId.StructPattern as const, { _type, _fields }) as unknown as T.StructPattern.Bound;
 }
 
-export const buildRemainingFieldPattern: TSKindId.RemainingFieldPattern = TSKindId.RemainingFieldPattern;
-
 export function buildMutPattern(config: T.MutPattern.Config): T.MutPattern.Bound {
 	const { _name, _pattern } = D.buildMutPattern$data(config);
 	return stageNode(TSKindId.MutPattern as const, { _name, _pattern }) as unknown as T.MutPattern.Bound;
@@ -1786,10 +1774,6 @@ export function buildLineComment(
 	return stageNode(TSKindId.LineComment as const, { _content }) as unknown as T.LineComment.Bound;
 }
 
-export const buildInnerLineDocCommentMarker: TSKindId.InnerLineDocCommentMarker = TSKindId.InnerLineDocCommentMarker;
-
-export const buildOuterLineDocCommentMarker: TSKindId.OuterLineDocCommentMarker = TSKindId.OuterLineDocCommentMarker;
-
 export function buildBlockComment(
 	value?: Admit<T.BlockCommentDocOuter | T.BlockCommentDocInner | T.BlockCommentRegular>
 ): T.BlockComment.Bound {
@@ -1808,12 +1792,6 @@ export function buildShebang(input: string, affix: boolean = true): T.Shebang.Bo
 	const { _content } = D.buildShebang$data(input, affix);
 	return stageNode(TSKindId.Shebang as const, { _content }) as unknown as T.Shebang.Bound;
 }
-
-export const buildSelf: TSKindId.Self = TSKindId.Self;
-
-export const buildSuper: TSKindId.Super = TSKindId.Super;
-
-export const buildCrate: TSKindId.Crate = TSKindId.Crate;
 
 export function buildMetavariable(input: string, affix: boolean = true): T.Metavariable.Bound {
 	const { _name } = D.buildMetavariable$data(input, affix);
@@ -3013,8 +2991,6 @@ export function buildParenthesizedTraitBound(
 	return stageNode(TSKindId.ParenthesizedTraitBound as const, { _type }) as unknown as T.ParenthesizedTraitBound.Bound;
 }
 
-export const buildWildcardPattern: TSKindId.WildcardPattern = TSKindId.WildcardPattern;
-
 export function buildParenthesizedPattern(
 	value: Admit<Exclude<T.Pattern, T.RemainingFieldPattern> | T.RangePattern | T.OrPattern>
 ): T.ParenthesizedPattern.Bound {
@@ -3209,10 +3185,6 @@ export function buildRawStringLiteralContent(text: string): LeafLiteral<T.RawStr
 	) as unknown as LeafLiteral<T.RawStringLiteralContent.Bound['$type']>;
 }
 
-export const buildOuterDocCommentMarker: TSKindId.OuterDocCommentMarker = TSKindId.OuterDocCommentMarker;
-
-export const buildInnerDocCommentMarker: TSKindId.InnerDocCommentMarker = TSKindId.InnerDocCommentMarker;
-
 export function buildRawStringLiteralStart(
 	value: Admit<'r' | 'br' | 'cr'>,
 	options?: T.RawStringLiteralStart.Options
@@ -3244,22 +3216,6 @@ export function buildBlockCommentContent(text: string): LeafLiteral<T.BlockComme
 		D.buildBlockCommentContent$text(text)
 	) as unknown as LeafLiteral<T.BlockCommentContent.Bound['$type']>;
 }
-
-export const buildTight: TSKindId.Tight = TSKindId.Tight;
-
-export const buildSpace: TSKindId.Space = TSKindId.Space;
-
-export const buildTab: TSKindId.Tab = TSKindId.Tab;
-
-export const buildNewline: TSKindId.Newline = TSKindId.Newline;
-
-export const buildBlankline: TSKindId.Blankline = TSKindId.Blankline;
-
-export const buildDoubleBlankline: TSKindId.DoubleBlankline = TSKindId.DoubleBlankline;
-
-export const buildIndent: TSKindId.Indent = TSKindId.Indent;
-
-export const buildDedent: TSKindId.Dedent = TSKindId.Dedent;
 
 export function buildTraitInterfaceDeclarationBody(...args: unknown[]): T.TraitInterfaceDeclarationBody.Bound {
 	const children = (isNodeValue(args[0]) ? args : restItems(args)) as unknown as Admit<
@@ -3413,8 +3369,6 @@ export function buildBraceTokenTreeMacro(...args: unknown[]): T.BraceTokenTreeMa
 	return stageNode(TSKindId.BraceTokenTreeMacro as const, { _tokens }) as unknown as T.BraceTokenTreeMacro.Bound;
 }
 
-export const buildSelfModule: TSKindId.SelfModule = TSKindId.SelfModule;
-
 export function buildQualifiedIdentifier(config: T.QualifiedIdentifier.Config): T.QualifiedIdentifier.Bound {
 	const { _qualifier, _name } = D.buildQualifiedIdentifier$data(config);
 	return stageNode(TSKindId.QualifiedIdentifier as const, {
@@ -3422,8 +3376,6 @@ export function buildQualifiedIdentifier(config: T.QualifiedIdentifier.Config): 
 		_name
 	}) as unknown as T.QualifiedIdentifier.Bound;
 }
-
-export const buildCrateVisibilityModifier: TSKindId.CrateVisibilityModifier = TSKindId.CrateVisibilityModifier;
 
 export function buildMacroType(config: T.MacroType.Config): T.MacroType.Bound {
 	const { _callee, _arguments } = D.buildMacroType$data(config);

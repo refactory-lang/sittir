@@ -31,8 +31,7 @@ export interface EngineHandle {
 	objects?: ObjectStorage;
 	withNode?: (node: object, setter: string, args: readonly unknown[]) => unknown;
 	editors?: DraftEditors;
-	/** The record builder module the engine's builders dispatch to; without one they build objects. */
-	records?: object;
+	builders?: object;
 	readonly settle: <T>(node: T) => T;
 	readonly admit?: (kindId: unknown, args: readonly unknown[], declared?: readonly string[], keysOnly?: boolean) => void;
 	readonly admitText?: (kind: number, pattern: RegExp, text: string) => void;
@@ -235,9 +234,12 @@ export function dispatched<F extends (...args: never[]) => unknown>(pick: () => 
 	} as unknown as F;
 }
 
-/** The record builder module of the engine in scope, `undefined` when it builds objects. */
-export function recordBuilders<T extends object>(): T | undefined {
-	return currentHandle()?.records as T | undefined;
+const NO_BUILDERS = 'a builder runs only inside an engine: build through engine.build';
+
+export function engineBuilders<T extends object>(): T {
+	const builders = currentHandle()?.builders;
+	if (builders === undefined) throw new Error(NO_BUILDERS);
+	return builders as T;
 }
 
 /**

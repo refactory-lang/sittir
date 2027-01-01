@@ -193,8 +193,6 @@ export function buildGroupingGroup(config: T.GroupingGroup.Config): T.GroupingGr
 	return stageNode(TSKindId.GroupingGroup as const, { _group_expression, _anchor }) as unknown as T.GroupingGroup.Bound;
 }
 
-export const buildAnchor: TSKindId.Anchor = TSKindId.Anchor;
-
 export function buildNamedNodePlain(config: T.NamedNodePlain.Config): T.NamedNodePlain.Bound {
 	const { _name, _named_node_group, _elements } = D.buildNamedNodePlain$data(config);
 	return stageNode(TSKindId.NamedNodePlain as const, {
@@ -232,22 +230,6 @@ export function buildNamedNodeGroupAnchoredLast(
 		_last
 	}) as unknown as T.NamedNodeGroupAnchoredLast.Bound;
 }
-
-export const buildTight: TSKindId.Tight = TSKindId.Tight;
-
-export const buildSpace: TSKindId.Space = TSKindId.Space;
-
-export const buildTab: TSKindId.Tab = TSKindId.Tab;
-
-export const buildNewline: TSKindId.Newline = TSKindId.Newline;
-
-export const buildBlankline: TSKindId.Blankline = TSKindId.Blankline;
-
-export const buildDoubleBlankline: TSKindId.DoubleBlankline = TSKindId.DoubleBlankline;
-
-export const buildIndent: TSKindId.Indent = TSKindId.Indent;
-
-export const buildDedent: TSKindId.Dedent = TSKindId.Dedent;
 
 export function fromSlots(kind: number, slots: Readonly<Record<string, unknown>>, _options: object): unknown {
 	switch (kind) {

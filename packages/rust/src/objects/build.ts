@@ -266,6 +266,58 @@ import {
 } from './views.js';
 
 import {
+	buildEmptyStatement,
+	buildUnitType,
+	buildNeverType,
+	buildMutableSpecifier,
+	buildUnitExpression,
+	buildRemainingFieldPattern,
+	buildInnerLineDocCommentMarker,
+	buildOuterLineDocCommentMarker,
+	buildSelf,
+	buildSuper,
+	buildCrate,
+	buildWildcardPattern,
+	buildOuterDocCommentMarker,
+	buildInnerDocCommentMarker,
+	buildTight,
+	buildSpace,
+	buildTab,
+	buildNewline,
+	buildBlankline,
+	buildDoubleBlankline,
+	buildIndent,
+	buildDedent,
+	buildSelfModule,
+	buildCrateVisibilityModifier
+} from '../factories/data.js';
+export {
+	buildEmptyStatement,
+	buildUnitType,
+	buildNeverType,
+	buildMutableSpecifier,
+	buildUnitExpression,
+	buildRemainingFieldPattern,
+	buildInnerLineDocCommentMarker,
+	buildOuterLineDocCommentMarker,
+	buildSelf,
+	buildSuper,
+	buildCrate,
+	buildWildcardPattern,
+	buildOuterDocCommentMarker,
+	buildInnerDocCommentMarker,
+	buildTight,
+	buildSpace,
+	buildTab,
+	buildNewline,
+	buildBlankline,
+	buildDoubleBlankline,
+	buildIndent,
+	buildDedent,
+	buildSelfModule,
+	buildCrateVisibilityModifier
+};
+import {
 	_leafRe_buildTokenRepetitionPatternText,
 	_leafRe_buildStringOpen,
 	_leafRe_buildIdentifier,
@@ -365,8 +417,6 @@ export function buildSourceFile(config: Partial<T.SourceFile.Config> = {}): T.So
 		start
 	) as unknown as T.SourceFile.Bound;
 }
-
-export const buildEmptyStatement: TSKindId.EmptyStatement = TSKindId.EmptyStatement;
 
 export function buildExpressionStatement<
 	V extends Admit<
@@ -2679,8 +2729,6 @@ function _buildTupleType(value: Admit<T.TupleTypeElements>): T.TupleType.Bound {
 	) as unknown as T.TupleType.Bound;
 }
 
-export const buildUnitType: TSKindId.UnitType = TSKindId.UnitType;
-
 export function buildGenericFunction<
 	FunctionSlot extends T.GenericFunction.Config['function'],
 	TypeArgumentsSlot extends T.GenericFunction.Config['typeArguments']
@@ -3066,8 +3114,6 @@ export function buildReferenceType(config: T.ReferenceType.Config): T.ReferenceT
 	) as unknown as T.ReferenceType.Bound;
 }
 
-export const buildNeverType: TSKindId.NeverType = TSKindId.NeverType;
-
 export function buildAbstractType<V extends Admit<T.AbstractTypeElements>>(
 	value: V & RefuseUndeclared<V>
 ): ReturnType<typeof _buildAbstractType>;
@@ -3227,8 +3273,6 @@ function _buildDynamicType(value: Admit<T.DynamicTypeElements>): T.DynamicType.B
 		start
 	) as unknown as T.DynamicType.Bound;
 }
-
-export const buildMutableSpecifier: TSKindId.MutableSpecifier = TSKindId.MutableSpecifier;
 
 export function buildMacroInvocation<
 	CalleeSlot extends T.MacroInvocation.Config['callee'],
@@ -3603,8 +3647,6 @@ function _buildTupleExpression(value: Admit<T.TupleExpressionElements>): T.Tuple
 		_elements
 	) as unknown as T.TupleExpression.Bound;
 }
-
-export const buildUnitExpression: TSKindId.UnitExpression = TSKindId.UnitExpression;
 
 export function buildStructExpression<
 	TypeSlot extends T.StructExpression.Config['type'],
@@ -4764,8 +4806,6 @@ export function buildStructPattern(config: T.StructPattern.Config): T.StructPatt
 	) as unknown as T.StructPattern.Bound;
 }
 
-export const buildRemainingFieldPattern: TSKindId.RemainingFieldPattern = TSKindId.RemainingFieldPattern;
-
 export function buildMutPattern<
 	NameSlot extends T.MutPattern.Config['name'],
 	PatternSlot extends T.MutPattern.Config['pattern']
@@ -4979,10 +5019,6 @@ export function buildLineComment(
 	) as unknown as T.LineComment.Bound;
 }
 
-export const buildInnerLineDocCommentMarker: TSKindId.InnerLineDocCommentMarker = TSKindId.InnerLineDocCommentMarker;
-
-export const buildOuterLineDocCommentMarker: TSKindId.OuterLineDocCommentMarker = TSKindId.OuterLineDocCommentMarker;
-
 export function buildBlockComment<
 	V extends Admit<T.BlockCommentDocOuter | T.BlockCommentDocInner | T.BlockCommentRegular>
 >(...value: [value?: V] & RefuseUndeclared<V>): T.BlockComment.Bound;
@@ -5028,12 +5064,6 @@ export function buildShebang(input: string, affix: boolean = true): T.Shebang.Bo
 		start
 	) as unknown as T.Shebang.Bound;
 }
-
-export const buildSelf: TSKindId.Self = TSKindId.Self;
-
-export const buildSuper: TSKindId.Super = TSKindId.Super;
-
-export const buildCrate: TSKindId.Crate = TSKindId.Crate;
 
 export function buildMetavariable(content: string, affix?: true): T.Metavariable.Bound;
 export function buildMetavariable(text: `$${string}`, affix: false): T.Metavariable.Bound;
@@ -8108,8 +8138,6 @@ export function buildParenthesizedTraitBound(
 	) as unknown as T.ParenthesizedTraitBound.Bound;
 }
 
-export const buildWildcardPattern: TSKindId.WildcardPattern = TSKindId.WildcardPattern;
-
 export function buildParenthesizedPattern<
 	V extends Admit<Exclude<T.Pattern, T.RemainingFieldPattern> | T.RangePattern | T.OrPattern>
 >(value: V & RefuseUndeclared<V, RefusedWordsAt<T.ParenthesizedPattern, 'pattern'>>): T.ParenthesizedPattern.Bound;
@@ -8593,10 +8621,6 @@ export function buildRawStringLiteralContent(text: string): LeafLiteral<T.RawStr
 	) as unknown as LeafLiteral<T.RawStringLiteralContent.Bound['$type']>;
 }
 
-export const buildOuterDocCommentMarker: TSKindId.OuterDocCommentMarker = TSKindId.OuterDocCommentMarker;
-
-export const buildInnerDocCommentMarker: TSKindId.InnerDocCommentMarker = TSKindId.InnerDocCommentMarker;
-
 export function buildRawStringLiteralStart<V extends Admit<'r' | 'br' | 'cr'>>(
 	value: V & RefuseUndeclared<V>,
 	options?: T.RawStringLiteralStart.Options
@@ -8651,22 +8675,6 @@ export function buildBlockCommentContent(text: string): LeafLiteral<T.BlockComme
 		D.buildBlockCommentContent$text(text)
 	) as unknown as LeafLiteral<T.BlockCommentContent.Bound['$type']>;
 }
-
-export const buildTight: TSKindId.Tight = TSKindId.Tight;
-
-export const buildSpace: TSKindId.Space = TSKindId.Space;
-
-export const buildTab: TSKindId.Tab = TSKindId.Tab;
-
-export const buildNewline: TSKindId.Newline = TSKindId.Newline;
-
-export const buildBlankline: TSKindId.Blankline = TSKindId.Blankline;
-
-export const buildDoubleBlankline: TSKindId.DoubleBlankline = TSKindId.DoubleBlankline;
-
-export const buildIndent: TSKindId.Indent = TSKindId.Indent;
-
-export const buildDedent: TSKindId.Dedent = TSKindId.Dedent;
 
 export function buildTraitInterfaceDeclarationBody(): T.EmptyTraitInterfaceDeclarationBody;
 export function buildTraitInterfaceDeclarationBody<
@@ -9096,8 +9104,6 @@ export function buildBraceTokenTreeMacro(...args: unknown[]): T.BraceTokenTreeMa
 	) as unknown as T.BraceTokenTreeMacro.Bound;
 }
 
-export const buildSelfModule: TSKindId.SelfModule = TSKindId.SelfModule;
-
 export function buildQualifiedIdentifier<
 	QualifierSlot extends T.QualifiedIdentifier.Config['qualifier'] = undefined,
 	NameSlot extends T.QualifiedIdentifier.Config['name'] = T.QualifiedIdentifier.Config['name']
@@ -9124,8 +9130,6 @@ export function buildQualifiedIdentifier(config: T.QualifiedIdentifier.Config): 
 		start
 	) as unknown as T.QualifiedIdentifier.Bound;
 }
-
-export const buildCrateVisibilityModifier: TSKindId.CrateVisibilityModifier = TSKindId.CrateVisibilityModifier;
 
 export function buildMacroType<
 	CalleeSlot extends T.MacroType.Config['callee'],
