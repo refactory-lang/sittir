@@ -39,8 +39,9 @@ describe.each(['object', 'arena'] as const)('build.identifier with several names
 
 	it('builds the plain name from one, as text and as node', () => {
 		type Names = { identifier(...names: unknown[]): { $render(): unknown } };
-		for (const engine of [ts, jv, cs, py, rs, g]) {
-			const build = engine.build as unknown as Names;
+		const engines: readonly { readonly build: unknown }[] = [ts, jv, cs, py, rs, g];
+		for (const engine of engines) {
+			const build = engine.build as Names;
 			expect(textOf(build.identifier('a'))).toBe('a');
 			expect(textOf(build.identifier(build.identifier('a'), 'b'))).toMatch(/^a(\.|::)b$/);
 			expect(textOf(build.identifier('a', build.identifier('b')))).toMatch(/^a(\.|::)b$/);
@@ -118,6 +119,14 @@ describe.each([
 		const query = ts.build.typeQuery(ts.build.identifier('a', 'b', 'c'));
 		expect(textOf(query)).toBe('typeof a.b.c');
 		expect((query.expression() as { readonly $type: number }).$type).toBe(ts.kinds.TypeQueryMemberExpression);
+	});
+
+	it('becomes that kind in a setter, and inside what the slot puts around it', () => {
+		const field = jv.build.fieldDeclaration({ type: 'A', declarators: ['x'] });
+		expect(textOf(field.$with.type(jv.build.identifier('java', 'util', 'List')))).toBe('java.util.List x;');
+		expect(textOf(jv.build.classDeclaration({ name: 'A', extends: jv.build.identifier('b', 'C'), body: [] }))).toMatch(/^class A extends b\.C/);
+		const query = ts.build.typeQuery(ts.build.identifier('a'));
+		expect(textOf(query.$with.expression(ts.build.identifier('b', 'c')))).toBe('typeof b.c');
 	});
 
 	it('becomes that kind in the portable API', () => {

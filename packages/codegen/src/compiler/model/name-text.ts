@@ -78,7 +78,7 @@ function defaultNameOf(nodeMap: NodeMap): AssembledNode | undefined {
 	return known.node;
 }
 
-export function plainNameTakenBy(node: AssembledNode, nodeMap: NodeMap): AssembledNode | undefined {
+function plainNameTakenBy(node: AssembledNode, nodeMap: NodeMap): AssembledNode | undefined {
 	const from = defaultNameOf(nodeMap);
 	const takes = from !== undefined && from !== surfaceNodeOf(node) && node.claims.some(({ path }) => path === QUALIFIED) && nameTextOf(node, nodeMap) !== undefined;
 	return takes ? from : undefined;

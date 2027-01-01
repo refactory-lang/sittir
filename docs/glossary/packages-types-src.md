@@ -4840,6 +4840,10 @@ A leaf's builder as a callback's `build` offers it. Reading a generic builder's 
 
 One builder as a callback's `build` offers it. A builder of a text keeps its own refusals (`TextSeat`). The builder of names has overloads, which no single signature stands for, so it gets its own pair (`NamesSeat`); it is told by what may follow its one name (`NoMoreNames`). Any other builder takes what it takes, with drafts in the place of nodes.
 
+### `packages/types/src/draft-surface.ts::NamesSeat`
+
+The builder of names as an edit offers it: several names, each a text or a draft node of a plain name, or one text that is no reserved word.
+
 ### `packages/types/src/draft-surface.ts::DraftBuilders`
 
 A callback's builder namespace, derived from the engine's own rather than generated, so its paths, aliases and argument forms cannot differ from the engine's. Each builder is read as its arguments and its result (`ArgsOf`, `Seat`). A builder of a text alone keeps what it refuses of a literal text: the engine's own builder is tried on the literal arguments (`TextSeat`), so a reserved word is refused by the compiler as it is outside a callback.

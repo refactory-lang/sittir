@@ -48,6 +48,7 @@ export interface EmitInputs {
 	'src/factories/overlays/groups.ts': TypesEmitInput;
 	'src/factories/overlays/ir.ts': TypesEmitInput;
 	'src/factories/coerce.ts': CoerceEmitInput;
+	'src/factories/comments.ts': CoerceEmitInput;
 	'src/factories/option-slots.ts': CoerceEmitInput;
 	'src/factories/loose.ts': TypesEmitInput;
 	'src/factories/strict.ts': TypesEmitInput;

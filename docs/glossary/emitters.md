@@ -5608,6 +5608,10 @@ The expression that places one value at a slot, or the value itself where the sl
 
 The expression that places each item of an array at a slot, or the array itself where the slot has no placement function.
 
+### `packages/codegen/src/emitters/place.ts::renamerText`
+
+The generated function that turns a node of the default qualified name into another kind of name (`NodePlacement.renames`), such as java's `nameScopedIdentifierAsScopedTypeIdentifier`. It builds the other kind from the node's own parts and keeps the comments beside the name (`withSidesOf`). The left end goes through the placement function of its slot, so a name of several parts changes at each level. Every placement function of the grammar with such a case calls the same one.
+
 ### `packages/codegen/src/emitters/place.ts::placedInText`
 
 The builder call in one `case`: the kind that takes the node (`taker`) around the value. Where the taker's own slot doesn't hold the node either, that slot's placement function runs first.
@@ -8634,10 +8638,6 @@ Every function asked for so far, in the order the module declares them. A tagged
 
 The kinds a slot takes as a tagged config although they have no public loose builder, each with the name of the internal one the module has to declare.
 
-### `packages/codegen/src/emitters/from.ts::renamedFrom`
-
-The lines a coercer of another qualified name starts with (`name-text.ts::plainNameTakenBy`): a node of the default kind is built again from its parts as this kind, by the coercer itself, so a left end of the default kind changes too. The comments of the name stay (`withSidesOf`). The coercer of the default kind has no such lines.
-
 ### `packages/codegen/src/emitters/from.ts::emitNamesFrom`
 
 The function `namesFunctionOf` names. The signature for one name stands last, because `ReturnType` and `ArgsOf` read the last one, and its type is the raw builder's. For one text the function adds one check, of the number of arguments.
@@ -8840,11 +8840,17 @@ The place of the word lists' import among the declarations.
 
 What `FromEmitter` hands over before the word lists have names: the module's declarations and the lists themselves. The names come from `nameRefusedWords`, because the portable table shares equal lists.
 
+### `packages/codegen/src/emitters/from.ts::CoerceEmitDraft::comments`
+
+A second module, `factories/comments.ts`, holding the coercers a comment string is built by: `ir.comment`'s, each spelled form that has no strict builder of its own, and every coercer those name. Every engine needs them at its start, to take a comment given as text, and none of the other loose builders: the engine's hooks import them from here, and `factories/coerce.ts` re-exports them and imports the ones its own code names, so each is declared once. A draft's slots of a comment kind are resolved there too, by `resolveCommentSlot`, which `resolveSlot` hands every kind it has no case for, so no module builds a slot function its own builders don't call. A slot function or helper both modules need is written in both, private to each. Absent where the grammar has no comment coercer.
+
 ### `packages/codegen/src/emitters/shared.ts::slotStoredIds`
 
 The kind ids a slot can store: its members' in the slot's order, those of the kinds it holds that are stored by id, and those of its fixed tokens. The types and the loose builders both read it, so a kind constant the types take is one the builder takes.
 
 ### `packages/codegen/src/emitters/from.ts::FromEmitter::finalize`
+
+Where the grammar has comment coercers, two modules are assembled, each from a new emitter asked only for the emissions of the coercers it keeps, so that it holds what they call and nothing else: a coercer filtered out of an assembled module would leave behind what it had already asked `SlotFunctions` for. Each emission is therefore recorded as it is asked for. The comment module takes the coercers a comment string is built by and every coercer they name, found by walking the items for words, since a slot function names a coercer in its own structured fields, which `referencesOf` does not read. Each module resolves the slots of its own kinds.
 
 #### body
 

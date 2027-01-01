@@ -9,8 +9,8 @@ A query finds nodes in code: in a file, below a node, or in a whole project. It 
 | [1. At a glance](#1-at-a-glance) | |
 | [2. Where a query starts](#2-where-a-query-starts) | built, except `$query(K)`, the verbs on `$query()` itself, and projects. Not built: `$query()` on a leaf, and [upward navigation](#upward-navigation) |
 | [3. The views](#3-the-views) | built, except `count()` and `some()` without a condition, and the upward steps |
-| [4. Conditions](#4-conditions) | texts of slots, keywords, flags, patterns, `at`, `count` and `some` are built, each on what the slot's getter gives; the node's own text isn't, nor the 2026-12-28 rule for `not` |
-| [5. Portable paths](#5-portable-paths) | built, partly in JavaScript |
+| [4. Conditions](#4-conditions) | texts of slots, keywords, flags, patterns, `at`, `count` and `some` are built, each on what the slot's getter gives; the node's own text isn't, nor the 2026-12-28 rule for `not`, nor the refusal of a test that was made and not returned |
+| [5. Portable paths](#5-portable-paths) | built, partly in JavaScript, except [conditions by the vocabulary's names](#conditions-on-a-portable-path) |
 | [6. In a project](#6-in-a-project) | not built |
 | [7. Edits at a hit](#7-edits-at-a-hit) | not built |
 | [8. Edits in a loop](#8-edits-in-a-loop) | not built |
@@ -154,8 +154,10 @@ A condition is recorded: the function gets a stand-in for the node, calls its te
 - **`where` over several kinds takes the slots they all have.** A form without a slot fails every test on it and `not` around it holds, as [below](#keywords-and-slots-a-form-doesnt-have), which is the rule `some` now shares. Whether `where` may name a slot only some of its kinds have, and narrow its nodes by it, is a step of its own, because it would also narrow their type.
 - **A place and a count are whole numbers,** and a count is never negative. Anything else is refused when the view is made.
 - **The whole text** can be asked of a kind that has `$text()`. A text made of parts is asked by its parts, and the refusal names them: typescript's `#p` by `n.content.eq('p')`, rust's `'a` by `n.name.eq('a')`.
-- **Texts are compared as they are written.** Nothing is cut off, decoded or folded.
-- **What the function may return:** a recorded condition, and nothing else. `n => n.name === 'x'` gives a plain `false` and is refused. JavaScript's `&&`, `||` and `? :` can't be recorded: `a && b` quietly returns `b`. Write `a.and(b)`.
+- **Texts are compared as they are written.** Nothing is cut off, decoded or folded. After a portable path a test compares [what the portable read gives](#conditions-on-a-portable-path).
+- **What the function may return:** a recorded condition, and nothing else. `n => n.name === 'x'` gives a plain `false` and is refused.
+- **Every test it makes has to be part of what it returns** (the user, 2026-12-31: "Refuse && and ?: (Recommended)"). JavaScript's own operators can't join tests: `a && b` returns `b` and drops `a`, and `a ? b : c` drops `a`. `where` sees a test that was made and isn't in the condition, inside `some` as well, and refuses it with what to write: `a.and(b)`, `a.or(b)`, `a.not()`. Two tests made first, of which a flag picks one, are refused too, so each is made in the branch that returns it. *Not built: today the other test is dropped without a word.*
+- **`||` can't be seen.** `a || b` returns `a` and never makes `b`, so only `a` is tested. The lint rule `@typescript-eslint/no-unnecessary-condition` reports all three operators here, and the JSDoc of `where` names it.
 - **A value from outside** is written in as it is: `where(needle)`, `n.name.eq(needle)`.
 
 ### Keywords, and slots a form doesn't have
@@ -187,6 +189,45 @@ A pattern means what JavaScript means by it with the flag `u`, whether or not th
 
 - **Some paths are decided by the kind alone.** Others need a look at the node: `declaration.member.method.public` is a method with the modifier. *Today those run in JavaScript after the kinds are found; they are to run in Rust with the rest.*
 - **A node is judged by itself.** A python method under `@staticmethod` reads as a function, because the decorator stands around the `def`. That stays until the walk can ask the enclosing node (the user, 2026-12-23: "Accept for now"). Then `ofType`, the guard and the portable read have to agree.
+
+### Conditions on a portable path
+
+```ts
+const P = engine.kinds.portable, nodes = root.$query().$descendants;
+const calls = nodes.ofType(P.expression.call);
+
+calls.where(c => c.callee.some(t => t.name.eq('f')));             // f(), o.f(), rust's a::f() and f::<T>()
+calls.where(c => c.callee.some(t => t.name.eq('f')).and(c.arguments.count().eq(1)));
+nodes.ofType(P.declaration.function).where(f => f.result.eq('T'));
+```
+
+*Not built.* Today a condition after a portable path still has the grammar's slots, so it works in one language: rust has `function` where python has `callee`, and typescript and c# refuse `callee` because a form of theirs has none.
+
+- **After a portable path a condition has the vocabulary's names:** the slots, the modifiers and the [fields](2026-09-13-bindings-and-vocabulary-design.md#37-fields-only-a-condition-has) such as `name` and `result`. The grammar's own names are refused there, and the message gives the vocabulary's: rust's `c.function` is `c.callee`.
+- **It takes what the path declares** (*proposed*), also where a form beneath the path lacks it. That form fails the test, and `not` turns it round, as for [any slot a form doesn't have](#keywords-and-slots-a-form-doesnt-have). `expression.call` declares `callee` and `arguments`. C#'s `new() { … }` has no callee and typescript's `new Foo` no arguments, so with only what every form has, the second condition above would be refused in both languages. After a namespace it is what every kind has that the language reads there: python's getter and setter both have a `result`, the one from its `type` and the other from its `returnType`.
+- **The `ofType` before it decides** (*proposed*): after a portable path the vocabulary's names, after a grammar's own kind (`rs.kinds.CallExpression`) the grammar's.
+- **A test compares what the portable read gives** (the user, 2026-12-31: "As the read gives it (Recommended)"): a text as it is, and everything that has a path by its code as it is written. So a condition never contradicts the structure, and one condition fits every language:
+
+  | source | the grammar's text | after a portable path |
+  | --- | --- | --- |
+  | typescript `o.#f`, python `o.__f` | `#f`, `__f` | `f`, and `is('privateName')` tells it from `o.f` |
+  | typescript `function g(): T` | `: T` | `T` |
+  | java `C::new`, go `import _ "m"` | `new`, `_` | the same |
+  | rust `a::f()` | `a::f` | the same |
+
+  `name.eq('#f')` finds nothing then, and is no error.
+- **`name` compares a name,** whatever the source spells it with (the user, 2026-12-29: "As written"). Where a form's `name` holds no text:
+
+  | in the slot | source | compared |
+  | --- | --- | --- |
+  | a string without an escape | `"f"() {}` | `f` |
+  | a number | `0() {}`, `0x10() {}` | `0`, `0x10` |
+  | `identifier.computed` around one of these | `["f"]() {}`, `[0]() {}` | `f`, `0` |
+  | a qualified name | c# `namespace A.B { }` | `A.B` |
+  | anything else | `"\u0066"() {}`, `[f]() {}`, `[Symbol.iterator]() {}`, `const { a } = o` | no name: `eq` and `match` fail |
+
+  Nothing is decoded, in neither evaluator. What stands in the slot can still be asked: `m.name.some(k => k.expression.eq('Symbol.iterator'))`. *Open:* whether the `key` of a pair and the `export` of a specifier, which can be strings too, compare the same way. Until then they compare like every other slot, quotes included.
+- **A hit is a node of the path for which the condition holds.** `not` turns the condition round and never the path.
 
 ## 6. In a project
 
@@ -341,6 +382,7 @@ Where the two still differ, each stated in `query-open-differences.test.ts`:
 
 - `x.slot()` and `[...x.$query().slot]` have the same items. Only for a repeated keyword the accessor gives their number instead.
 - A condition selects the same nodes in Rust and in JavaScript.
+- After a portable path a condition agrees with the portable read: where the structure has the text `t` in a slot, `eq(t)` holds for that slot.
 - A hit is the same node, at the same place, as one reached by hand, whatever the batch size. Neither has `$parent` as a member, and their two `$query()` facets give the same parent, the same ancestors in the same order, and the same place for an edit of each.
 - A function of the caller sees the items and numbers of the view as written. No step is moved past it.
 - A rejected node is never read: `where('x').count()` makes no node in JavaScript, and `where('x').find()` at most one.

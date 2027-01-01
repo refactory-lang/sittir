@@ -12,7 +12,7 @@ import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
 import { assertNever } from '../polymorph-variant.ts';
 import { NUMBER_BESIDE_KINDS, numberInputTypeOf, numericLeaves } from './interior.ts';
 import { bareInteriorText, kindNumberShape, leafNumberShape, takesNumber } from '../compiler/model/interior.ts';
-import { nameChangeAt, namePartsAt, nameTextOf, plainNameTakenBy } from '../compiler/model/name-text.ts';
+import { namePartsAt, nameTextOf } from '../compiler/model/name-text.ts';
 import { kindDiscriminantExpr, kindDiscriminantType, kindRefOf, errorKindEntry, findKindEntryForLiteral, fixedTextKinds, hasKindId, kindIdRef, kindIdType } from './kind-discriminant.ts';
 import { aliasIdsOf, collectKindEntries, findKindEntry, kindNamesById, isUncarriedCopyEntry, type KindEnumEntry } from '../compiler/model/kind-discriminant.ts';
 import { kindTypeName } from '../compiler/model/casing.ts';
@@ -58,7 +58,7 @@ import {
 } from '../compiler/model/node-map.ts';
 import { LIST_ROW_TYPES, possiblyEmptyListTypes, bareNodesType, catalogRowOfId, kindIdsType, slotStoredIds, soleWrappedKindOf, optionsTypeOf, shadowedSlotTexts, isRequired, isMultiple, slotListType, finalSeatOf, referencedKinds, fieldTypeComponents, nodeType, typeNamed, namedMemberType, subtypesThroughCopies, emitsBuildArgsAlias, emitsPlainBuiltAlias, scalarLeafKinds, canonicalSeparatedListField, enumMemberDiscriminantType, needsNonEmptyHoist, spelledReadTypeExpression, kindEnumTextEntries, storedLeafTextEntries, type KindEnumTextEntry } from './shared.ts';
 import { placedIdsAt } from './place.ts';
-import { arrayFormAt, arrayKindAt, bareContentSlot, defaultArrayKind, directSlotOf, heldContentSlot, slotResolverKinds } from '../compiler/model/from.ts';
+import { arrayFormAt, arrayKindAt, bareContentSlot, defaultArrayKind, directSlotOf, heldContentSlot, nodePlacementsAt, slotResolverKinds } from '../compiler/model/from.ts';
 import { bareTextSlot, fromBareInput, bareValueSlot, lexedContentSlot, soleSlotFacts } from '../compiler/model/shared.ts';
 import { isAffixedLeaf, rankedTextChecks, slotTextKinds, stringConstructibleTexts } from '../compiler/model/bare-text.ts';
 import { slotLiteralValues, isSlotBearingCompound, isListStorage, classifyFromEmission } from '../compiler/model/shared.ts';
@@ -1625,9 +1625,8 @@ function fieldLooseHintType(
 	if (wrappers.length > 0) arms.push(unionType([fieldType(f, nodeMap, narrowing, kindEntries), ...wrappers]));
 	const listHint = wrapChildrenListHint(f, nodeMap, kindEntries, narrowing);
 	if (listHint !== undefined) arms.push(listHint);
-	const { leafKinds, branchKinds } = slotResolverKinds(f, nodeMap);
-	const named = nameChangeAt([...leafKinds, ...branchKinds], nodeMap);
-	const arrays = [...bareArrayArms(f, nodeMap, kindEntries, narrowing), ...(named === undefined ? [] : [typeIdentifier(named.from.typeName)])];
+	const names = nodePlacementsAt(f, nodeMap).flatMap(({ kind, renames }) => (renames === true ? [typeIdentifier(nodeMap.nodes.get(kind)!.typeName)] : []));
+	const arrays = [...bareArrayArms(f, nodeMap, kindEntries, narrowing), ...names];
 	if (arrays.length > 0 && isListStorage(f, nodeMap))
 		arms.push(slotListType(f, (slot) => unionType([storageElementType(slot), ...arrays]), 'readonly'));
 	else arms.push(...arrays);
@@ -1729,7 +1728,6 @@ function namespaceSugarOf(
 	const bareShape = takesNumber(node) && lexedContentSlot(node) === bareTextSlot(node) ? kindNumberShape(kind, node) : undefined;
 	const bareSlot = fromBareInput(node, nodeMap) === 'value' ? bareValueSlot(node, nodeMap) : undefined;
 	const directSlot = directSlotOf(node, nodeMap);
-	const plainName = plainNameTakenBy(node, nodeMap);
 	const bareEnvelope = bareSlot === undefined ? undefined : splicedEnvelopeTypeExpression(bareSlot, nodeMap, kindEntries);
 	members.push(
 		alias(
@@ -1738,7 +1736,6 @@ function namespaceSugarOf(
 				genericType('LooseFor', nsKey),
 				...(widenedLooseConfig === heldConfig ? [] : [widenedLooseConfig]),
 				...(bareInteriorText(kind, node) !== undefined || (directSlot === undefined && nameTextOf(node, nodeMap) !== undefined) ? [predefinedType('string')] : []),
-				...(plainName === undefined ? [] : [typeIdentifier(plainName.typeName)]),
 				...(bareShape === undefined ? [] : [numberInputTypeOf(bareShape)]),
 				...(bareEnvelope === undefined ? [] : [bareEnvelope]),
 				...(directSlot === undefined ? [] : [genericType('DirectValue', lookupType(typeIdentifier('LooseConfig'), literalType(directSlot.propertyName)))])

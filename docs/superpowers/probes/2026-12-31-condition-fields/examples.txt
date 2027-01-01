@@ -1,0 +1,69 @@
+language | source (⏎ is a line end) | the form asked: the first of this path, >callee is what it calls | field | the text it compares, empty for none
+typescript | f(1); | expression.call>callee | name | f
+typescript | o.f(1); | expression.call>callee | name | f
+typescript | get().f(1); | expression.call>callee | name | f
+typescript | o["f"](1); | expression.call>callee | name |
+typescript | f()(); | expression.call>callee | name |
+typescript | o.#f(1); | expression.call>callee | name | f
+typescript | const p = o.f<T>; | expression.instantiation | name | f
+typescript | const p = o.f<T>; | expression.instantiation | genericTarget | o.f
+typescript | type A = Ns.Box<T>; | type.expression.instantiation | name | Box
+typescript | type A = Ns.Box<T>; | type.expression.instantiation | genericTarget | Ns.Box
+python | o.__f(1)⏎ | expression.call>callee | name | f
+python | x: Box[T] = 1⏎ | type.expression.instantiation | name | Box
+python | x: Optional[T] = 1⏎ | type.expression.instantiation | name |
+python | f = lambda x: x⏎ | expression.lambda | name |
+python | a.b.c(1)⏎ | expression.call>callee | name | c
+rust | fn m() { f::<T>(6); } | expression.call>callee | name | f
+rust | fn m() { a::f::<T>(7); } | expression.call>callee | name | f
+rust | fn m() { let g = a::f::<T>; } | expression.instantiation | name | f
+rust | fn m() { let g = a::f::<T>; } | expression.instantiation | genericTarget | a.f
+rust | fn m() { o.0(5); } | expression.call>callee | name |
+rust | fn m() { a::b!(1); } | expression.call>callee | name | b
+rust | fn m() { let a::None::<T> = x; } | pattern.expression.instantiation | name | None
+rust | impl A { fn f(&self) -> T { } } | declaration.parameter.receiver | name |
+go | package p⏎func f() int { return pkg.F(1) }⏎ | expression.call>callee | name | F
+go | package p⏎func f() int { return pkg.F(1) }⏎ | declaration.function | result |
+java | class X { Object a = C::f; } | expression.member_reference | name | f
+java | class X { Object a = C::new; } | expression.member_reference | name | new
+java | class X { Outer.@A Inner x; } | identifier.qualified | name | Inner
+java | class X { Ns.Box<T> y; } | type.expression.instantiation | name | Box
+java | class X { Ns.Box<T> y; } | type.expression.instantiation | genericTarget | Ns.Box
+csharp | class X { Ns.Box<T> x; } | identifier.qualified | name | Box
+csharp | class X { Ns.Box<T> x; } | type.expression.instantiation | genericTarget | Box
+csharp | class X { void M() { o.F<T>(1); } } | expression.call>callee | name | F
+csharp | namespace A.B { } | declaration.module | name | A.B
+typescript | function f(): T {} | declaration.function | result | T
+typescript | class C { get x(): T { return 1 } } | declaration.member.accessor.getter | result | T
+typescript | interface I { new (): T } | declaration.member.signature.construct | result | T
+typescript | type F = new () => T; | type.expression.function.constructor | result | T
+typescript | type F = () => T; | type.expression.function | result | T
+typescript | interface I { [k: string]: T } | declaration.member.signature.index | result |
+python | def f() -> T: pass⏎ | declaration.function | result | T
+python | class C:⏎    @property⏎    def x(self) -> T: pass⏎ | declaration.member.accessor | result | T
+python | class C:⏎    @x.setter⏎    def x(self, v) -> T: pass⏎ | declaration.member.accessor | result | T
+rust | fn f() -> T {} | declaration.function | result | T
+csharp | delegate T D(); | declaration.type.delegate | result | T
+csharp | class X { T F() { } } | declaration.member.method | result | T
+java | class X { T f() { } } | declaration.member.method | result | T
+typescript | x << n; | expression.binary.shift.left | left | x
+python | x << n⏎ | expression.binary.shift.left | left | x
+rust | fn m() { x << n; } | expression.binary.shift.left | left | x
+csharp | class X { int f = x >> n; } | expression.binary.shift.right | right | n
+java | class X { int f = x >>> n; } | expression.binary.shift.right_unsigned | left | x
+typescript | x + n; | expression.binary | left | x
+typescript | class C { f() {} } | declaration.member.method | name | f
+typescript | class C { "f"() {} } | declaration.member.method | name | f
+typescript | class C { "\u0066"() {} } | declaration.member.method | name |
+typescript | class C { ["f"]() {} } | declaration.member.method | name | f
+typescript | class C { 0() {} } | declaration.member.method | name | 0
+typescript | class C { "0"() {} } | declaration.member.method | name | 0
+typescript | class C { [0]() {} } | declaration.member.method | name | 0
+typescript | class C { [f]() {} } | declaration.member.method | name |
+typescript | class C { [Symbol.iterator]() {} } | declaration.member.method | name |
+typescript | class C { ["f" + ""]() {} } | declaration.member.method | name |
+typescript | class C { #f() {} } | declaration.member.method | name | f
+typescript | const { a } = o; | declaration.variable.pattern | name |
+typescript | import { B as C } from "m"; | declaration.import.specifier | name | C
+go | package p⏎import _ "m"⏎ | declaration.import.namespace | name | _
+go | package p⏎import "fmt"⏎ | declaration.import.namespace | name |

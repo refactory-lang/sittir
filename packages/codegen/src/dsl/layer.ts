@@ -18,7 +18,7 @@ import {
 import type { TransformPatchMap } from '../grammar-shapes/path-type.ts';
 import type { ExternalRole } from '../types/ir.ts';
 import { layerRecordOf, mergedRecords, synthesizedOf, withLayerRecord, type LayerFixpoint, type LayerRecord, type LayerRecords, type StageBases } from './layer-record.ts';
-import { zeroWidthNamesOf, withRoleScope } from './primitives/role.ts';
+import { sentinelNamesOf, withRoleScope } from './primitives/role.ts';
 import { ruleCauseOf, withRuleCause, type RuleCauseDeclaration } from './primitives/rule-cause.ts';
 import { isTokenWrapperType } from '../types/runtime-shapes.ts';
 import { type RuntimeRule } from '@sittir/model/runtime-shapes';
@@ -327,11 +327,14 @@ function layerResult(ctx: LayerCtx, bodies: ReadonlyMap<string, unknown>, lists:
 	});
 }
 
-function enrichFixpoint(result: GrammarResult, ctx: LayerCtx, effects: readonly Effect[], roles: ReadonlyMap<string, ExternalRole>): LayerFixpoint {
+function externalRolesOf(ctx: LayerCtx, roles: ReadonlyMap<string, ExternalRole>): ReadonlyMap<string, ExternalRole> {
+	return new Map([...(ctx.inherited?.records.externalRoles ?? []), ...roles]);
+}
+
+function enrichFixpoint(result: GrammarResult, ctx: LayerCtx, effects: readonly Effect[], externalRoles: ReadonlyMap<string, ExternalRole>): LayerFixpoint {
 	const before = baseRulesOf<unknown>(result) ?? {};
 	const displayFamilies = displayFamiliesOf(effects, shownDisplaysOf(before as Record<string, AnyRule>));
-	const sentinels = zeroWidthNamesOf(new Map([...(ctx.inherited?.records.externalRoles ?? []), ...roles]));
-	const checked = enrich(withEnrichSidecarsOf(result, ctx.base, ctx.wire.liftCopies), { displayFamilies, sentinels }) as unknown as GrammarResult;
+	const checked = enrich(withEnrichSidecarsOf(result, ctx.base, ctx.wire.liftCopies), { displayFamilies, externalRoles }) as unknown as GrammarResult;
 	const after = baseRulesOf<unknown>(checked) ?? {};
 	const changed = [...new Set([...Object.keys(before), ...Object.keys(after)])]
 		.filter((name) => JSON.stringify(before[name]) !== JSON.stringify(after[name]))
@@ -595,7 +598,8 @@ function completeLayer(evaluated: Omit<LayerLists, 'conflicts'>, ctx: LayerCtx, 
 		ctx.inherited === undefined
 			? { splitFrom: provenanceHere.splitFrom, ...(provenanceHere.clones === undefined ? {} : { clones: provenanceHere.clones }), bindingEffects: [] }
 			: withoutDeadSources(appendProvenance(ctx.inherited.projections, provenanceHere), rules, reachable);
-	stampWiredVariants(view, ctx.base, wire.automaticVariants, new Set(wire.elementSupertypes.keys()), copyBaseOf(projections.splitFrom));
+	const externalRoles = externalRolesOf(ctx, roles);
+	stampWiredVariants(view, ctx.base, wire.automaticVariants, new Set(wire.elementSupertypes.keys()), sentinelNamesOf(externalRoles), copyBaseOf(projections.splitFrom));
 	const dead = deadEnrichMints(view.grammar, getEnrichMints(ctx.base), reachable);
 	const blank = nativeRuleFn<() => Rule<'evaluate'>>('blank');
 	const erased = blankedEmptyChoices(rules, dead);
@@ -619,7 +623,7 @@ function completeLayer(evaluated: Omit<LayerLists, 'conflicts'>, ctx: LayerCtx, 
 	const effects = [...(ctx.inherited?.effects ?? []), ...ctx.effects];
 	const result = layerResult(ctx, bodies, lists);
 	let fixpointResult: LayerFixpoint | undefined;
-	const fixpoint = (): LayerFixpoint => (fixpointResult ??= enrichFixpoint(result, ctx, effects, roles));
+	const fixpoint = (): LayerFixpoint => (fixpointResult ??= enrichFixpoint(result, ctx, effects, externalRoles));
 	const generated = ctx.config.generated === true;
 	if (!generated) ctx.diagnostics.push(...fixpoint().diagnostics);
 	const own = ownRecordsOf(wire, { supertypes: [...symbolNamesOf(supertypes)], roles, unmatchedGroups: unmatchedGroupPatterns(rules, baseRules, wire, effects) });

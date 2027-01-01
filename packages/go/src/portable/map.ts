@@ -6,13 +6,13 @@ import type * as T from '../types.js';
 import type { TSKindId } from '../kinds.js';
 import type { PortableTexts } from './index.js';
 
-export type ParameterDeclaration$297 = {
+export type ParameterDeclaration$299 = {
 	readonly $type: TSKindId.ParameterDeclaration;
 	readonly names: () => readonly [];
 	readonly type: () => T.SimpleType;
 };
 
-export type PointerType$303 = {
+export type PointerType$305 = {
 	readonly $type: TSKindId.PointerType;
 	readonly type: () =>
 		| T.Identifier
@@ -973,7 +973,7 @@ export interface GoMap extends V.GrammarMap {
 			readonly parameters:
 				| V.Read<GoMap, 'declaration.parameter', 'parameter_declaration'>
 				| V.Read<GoMap, 'declaration.parameter.variadic'>;
-			readonly results: V.Read<GoMap, 'declaration.parameter', 'parameter_declaration$297' | 'parameter_declaration'>;
+			readonly results: V.Read<GoMap, 'declaration.parameter', 'parameter_declaration$299' | 'parameter_declaration'>;
 			readonly statements:
 				| V.Read<GoMap, 'declaration.constant', 'const_declaration'>
 				| V.Read<GoMap, 'declaration.type.list'>
@@ -1090,7 +1090,7 @@ export interface GoMap extends V.GrammarMap {
 			readonly parameters:
 				| V.Read<GoMap, 'declaration.parameter', 'parameter_declaration'>
 				| V.Read<GoMap, 'declaration.parameter.variadic'>;
-			readonly results: V.Read<GoMap, 'declaration.parameter', 'parameter_declaration$297' | 'parameter_declaration'>;
+			readonly results: V.Read<GoMap, 'declaration.parameter', 'parameter_declaration$299' | 'parameter_declaration'>;
 			readonly statements:
 				| V.Read<GoMap, 'declaration.constant', 'const_declaration'>
 				| V.Read<GoMap, 'declaration.type.list'>
@@ -1207,7 +1207,7 @@ export interface GoMap extends V.GrammarMap {
 			readonly parameters:
 				| V.Read<GoMap, 'declaration.parameter', 'parameter_declaration'>
 				| V.Read<GoMap, 'declaration.parameter.variadic'>;
-			readonly results: V.Read<GoMap, 'declaration.parameter', 'parameter_declaration$297' | 'parameter_declaration'>;
+			readonly results: V.Read<GoMap, 'declaration.parameter', 'parameter_declaration$299' | 'parameter_declaration'>;
 			readonly statements:
 				| V.Read<GoMap, 'declaration.constant', 'const_declaration'>
 				| V.Read<GoMap, 'declaration.type.list'>
@@ -1324,7 +1324,7 @@ export interface GoMap extends V.GrammarMap {
 			readonly parameters:
 				| V.Read<GoMap, 'declaration.parameter', 'parameter_declaration'>
 				| V.Read<GoMap, 'declaration.parameter.variadic'>;
-			readonly results: V.Read<GoMap, 'declaration.parameter', 'parameter_declaration$297' | 'parameter_declaration'>;
+			readonly results: V.Read<GoMap, 'declaration.parameter', 'parameter_declaration$299' | 'parameter_declaration'>;
 			readonly statements:
 				| V.Read<GoMap, 'declaration.constant', 'const_declaration'>
 				| V.Read<GoMap, 'declaration.type.list'>
@@ -1441,7 +1441,7 @@ export interface GoMap extends V.GrammarMap {
 			readonly parameters:
 				| V.Read<GoMap, 'declaration.parameter', 'parameter_declaration'>
 				| V.Read<GoMap, 'declaration.parameter.variadic'>;
-			readonly results: V.Read<GoMap, 'declaration.parameter', 'parameter_declaration$297' | 'parameter_declaration'>;
+			readonly results: V.Read<GoMap, 'declaration.parameter', 'parameter_declaration$299' | 'parameter_declaration'>;
 			readonly statements:
 				| V.Read<GoMap, 'declaration.constant', 'const_declaration'>
 				| V.Read<GoMap, 'declaration.type.list'>
@@ -1558,7 +1558,7 @@ export interface GoMap extends V.GrammarMap {
 			readonly parameters:
 				| V.Read<GoMap, 'declaration.parameter', 'parameter_declaration'>
 				| V.Read<GoMap, 'declaration.parameter.variadic'>;
-			readonly results: V.Read<GoMap, 'declaration.parameter', 'parameter_declaration$297' | 'parameter_declaration'>;
+			readonly results: V.Read<GoMap, 'declaration.parameter', 'parameter_declaration$299' | 'parameter_declaration'>;
 			readonly statements:
 				| V.Read<GoMap, 'declaration.constant', 'const_declaration'>
 				| V.Read<GoMap, 'declaration.type.list'>
@@ -1697,7 +1697,7 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.expression.function'>
 				| V.Read<GoMap, 'type.expression.instantiation'>
 				| V.Read<GoMap, 'type.expression.parenthesized'>
-				| V.Read<GoMap, 'type.expression.reference', 'pointer_type$303' | 'pointer_type'>
+				| V.Read<GoMap, 'type.expression.reference', 'pointer_type$305' | 'pointer_type'>
 				| V.Read<GoMap, 'type.expression.unary.underlying'>
 				| V.Text<GoMap, 'type.primitive.boolean'>
 				| V.Text<GoMap, 'type.primitive.character'>
@@ -1888,7 +1888,7 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'declaration.parameter', 'parameter_declaration'>
 				| V.Read<GoMap, 'declaration.parameter.variadic'>;
 			readonly receiver: V.Read<GoMap, 'declaration.parameter', 'parameter_declaration'>;
-			readonly results: V.Read<GoMap, 'declaration.parameter', 'parameter_declaration$297' | 'parameter_declaration'>;
+			readonly results: V.Read<GoMap, 'declaration.parameter', 'parameter_declaration$299' | 'parameter_declaration'>;
 			readonly statements:
 				| V.Read<GoMap, 'declaration.constant', 'const_declaration'>
 				| V.Read<GoMap, 'declaration.type.list'>
@@ -2006,7 +2006,7 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'declaration.parameter', 'parameter_declaration'>
 				| V.Read<GoMap, 'declaration.parameter.variadic'>;
 			readonly receiver: V.Read<GoMap, 'declaration.parameter', 'parameter_declaration'>;
-			readonly results: V.Read<GoMap, 'declaration.parameter', 'parameter_declaration$297' | 'parameter_declaration'>;
+			readonly results: V.Read<GoMap, 'declaration.parameter', 'parameter_declaration$299' | 'parameter_declaration'>;
 			readonly statements:
 				| V.Read<GoMap, 'declaration.constant', 'const_declaration'>
 				| V.Read<GoMap, 'declaration.type.list'>
@@ -2124,7 +2124,7 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'declaration.parameter', 'parameter_declaration'>
 				| V.Read<GoMap, 'declaration.parameter.variadic'>;
 			readonly receiver: V.Read<GoMap, 'declaration.parameter', 'parameter_declaration'>;
-			readonly results: V.Read<GoMap, 'declaration.parameter', 'parameter_declaration$297' | 'parameter_declaration'>;
+			readonly results: V.Read<GoMap, 'declaration.parameter', 'parameter_declaration$299' | 'parameter_declaration'>;
 			readonly statements:
 				| V.Read<GoMap, 'declaration.constant', 'const_declaration'>
 				| V.Read<GoMap, 'declaration.type.list'>
@@ -2242,7 +2242,7 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'declaration.parameter', 'parameter_declaration'>
 				| V.Read<GoMap, 'declaration.parameter.variadic'>;
 			readonly receiver: V.Read<GoMap, 'declaration.parameter', 'parameter_declaration'>;
-			readonly results: V.Read<GoMap, 'declaration.parameter', 'parameter_declaration$297' | 'parameter_declaration'>;
+			readonly results: V.Read<GoMap, 'declaration.parameter', 'parameter_declaration$299' | 'parameter_declaration'>;
 			readonly statements:
 				| V.Read<GoMap, 'declaration.constant', 'const_declaration'>
 				| V.Read<GoMap, 'declaration.type.list'>
@@ -2361,7 +2361,7 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'declaration.parameter', 'parameter_declaration'>
 				| V.Read<GoMap, 'declaration.parameter.variadic'>;
 			readonly receiver: V.Read<GoMap, 'declaration.parameter', 'parameter_declaration'>;
-			readonly results: V.Read<GoMap, 'declaration.parameter', 'parameter_declaration$297' | 'parameter_declaration'>;
+			readonly results: V.Read<GoMap, 'declaration.parameter', 'parameter_declaration$299' | 'parameter_declaration'>;
 			readonly statements:
 				| V.Read<GoMap, 'declaration.constant', 'const_declaration'>
 				| V.Read<GoMap, 'declaration.type.list'>
@@ -2480,7 +2480,7 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'declaration.parameter', 'parameter_declaration'>
 				| V.Read<GoMap, 'declaration.parameter.variadic'>;
 			readonly receiver: V.Read<GoMap, 'declaration.parameter', 'parameter_declaration'>;
-			readonly results: V.Read<GoMap, 'declaration.parameter', 'parameter_declaration$297' | 'parameter_declaration'>;
+			readonly results: V.Read<GoMap, 'declaration.parameter', 'parameter_declaration$299' | 'parameter_declaration'>;
 			readonly statements:
 				| V.Read<GoMap, 'declaration.constant', 'const_declaration'>
 				| V.Read<GoMap, 'declaration.type.list'>
@@ -2743,7 +2743,7 @@ export interface GoMap extends V.GrammarMap {
 						}
 				  >;
 			readonly $arms: {
-				readonly parameter_declaration$297: V.Form<
+				readonly parameter_declaration$299: V.Form<
 					never,
 					'names',
 					{
@@ -9674,7 +9674,7 @@ export interface GoMap extends V.GrammarMap {
 			readonly parameters:
 				| V.Read<GoMap, 'declaration.parameter', 'parameter_declaration'>
 				| V.Read<GoMap, 'declaration.parameter.variadic'>;
-			readonly results: V.Read<GoMap, 'declaration.parameter', 'parameter_declaration$297' | 'parameter_declaration'>;
+			readonly results: V.Read<GoMap, 'declaration.parameter', 'parameter_declaration$299' | 'parameter_declaration'>;
 			readonly statements:
 				| V.Read<GoMap, 'declaration.constant', 'const_declaration'>
 				| V.Read<GoMap, 'declaration.type.list'>
@@ -14163,7 +14163,7 @@ export interface GoMap extends V.GrammarMap {
 			readonly parameters:
 				| V.Read<GoMap, 'declaration.parameter', 'parameter_declaration'>
 				| V.Read<GoMap, 'declaration.parameter.variadic'>;
-			readonly results: V.Read<GoMap, 'declaration.parameter', 'parameter_declaration$297' | 'parameter_declaration'>;
+			readonly results: V.Read<GoMap, 'declaration.parameter', 'parameter_declaration$299' | 'parameter_declaration'>;
 		};
 		readonly 'type.expression.instantiation': {
 			readonly type:
@@ -14403,7 +14403,7 @@ export interface GoMap extends V.GrammarMap {
 						}
 				  >;
 			readonly $arms: {
-				readonly pointer_type$303: V.Form<
+				readonly pointer_type$305: V.Form<
 					never,
 					never,
 					{
@@ -15055,121 +15055,121 @@ export interface GoMap extends V.GrammarMap {
 		readonly 'declaration.function': {
 			readonly results: {
 				readonly 'declaration.parameter':
-					| Exclude<GoMap['nodes']['declaration.parameter'], { readonly $type: ParameterDeclaration$297['$type'] }>
-					| SupertypeSurface<ParameterDeclaration$297, T.BoundByKindId>
-					| SupertypeSurface<ParameterDeclaration$297, T.ParsedByKindId>;
+					| Exclude<GoMap['nodes']['declaration.parameter'], { readonly $type: ParameterDeclaration$299['$type'] }>
+					| SupertypeSurface<ParameterDeclaration$299, T.BoundByKindId>
+					| SupertypeSurface<ParameterDeclaration$299, T.ParsedByKindId>;
 			};
 		};
 		readonly 'declaration.function.private': {
 			readonly results: {
 				readonly 'declaration.parameter':
-					| Exclude<GoMap['nodes']['declaration.parameter'], { readonly $type: ParameterDeclaration$297['$type'] }>
-					| SupertypeSurface<ParameterDeclaration$297, T.BoundByKindId>
-					| SupertypeSurface<ParameterDeclaration$297, T.ParsedByKindId>;
+					| Exclude<GoMap['nodes']['declaration.parameter'], { readonly $type: ParameterDeclaration$299['$type'] }>
+					| SupertypeSurface<ParameterDeclaration$299, T.BoundByKindId>
+					| SupertypeSurface<ParameterDeclaration$299, T.ParsedByKindId>;
 			};
 		};
 		readonly 'declaration.function.public': {
 			readonly results: {
 				readonly 'declaration.parameter':
-					| Exclude<GoMap['nodes']['declaration.parameter'], { readonly $type: ParameterDeclaration$297['$type'] }>
-					| SupertypeSurface<ParameterDeclaration$297, T.BoundByKindId>
-					| SupertypeSurface<ParameterDeclaration$297, T.ParsedByKindId>;
+					| Exclude<GoMap['nodes']['declaration.parameter'], { readonly $type: ParameterDeclaration$299['$type'] }>
+					| SupertypeSurface<ParameterDeclaration$299, T.BoundByKindId>
+					| SupertypeSurface<ParameterDeclaration$299, T.ParsedByKindId>;
 			};
 		};
 		readonly 'declaration.function.signature': {
 			readonly results: {
 				readonly 'declaration.parameter':
-					| Exclude<GoMap['nodes']['declaration.parameter'], { readonly $type: ParameterDeclaration$297['$type'] }>
-					| SupertypeSurface<ParameterDeclaration$297, T.BoundByKindId>
-					| SupertypeSurface<ParameterDeclaration$297, T.ParsedByKindId>;
+					| Exclude<GoMap['nodes']['declaration.parameter'], { readonly $type: ParameterDeclaration$299['$type'] }>
+					| SupertypeSurface<ParameterDeclaration$299, T.BoundByKindId>
+					| SupertypeSurface<ParameterDeclaration$299, T.ParsedByKindId>;
 			};
 		};
 		readonly 'declaration.function.signature.private': {
 			readonly results: {
 				readonly 'declaration.parameter':
-					| Exclude<GoMap['nodes']['declaration.parameter'], { readonly $type: ParameterDeclaration$297['$type'] }>
-					| SupertypeSurface<ParameterDeclaration$297, T.BoundByKindId>
-					| SupertypeSurface<ParameterDeclaration$297, T.ParsedByKindId>;
+					| Exclude<GoMap['nodes']['declaration.parameter'], { readonly $type: ParameterDeclaration$299['$type'] }>
+					| SupertypeSurface<ParameterDeclaration$299, T.BoundByKindId>
+					| SupertypeSurface<ParameterDeclaration$299, T.ParsedByKindId>;
 			};
 		};
 		readonly 'declaration.function.signature.public': {
 			readonly results: {
 				readonly 'declaration.parameter':
-					| Exclude<GoMap['nodes']['declaration.parameter'], { readonly $type: ParameterDeclaration$297['$type'] }>
-					| SupertypeSurface<ParameterDeclaration$297, T.BoundByKindId>
-					| SupertypeSurface<ParameterDeclaration$297, T.ParsedByKindId>;
+					| Exclude<GoMap['nodes']['declaration.parameter'], { readonly $type: ParameterDeclaration$299['$type'] }>
+					| SupertypeSurface<ParameterDeclaration$299, T.BoundByKindId>
+					| SupertypeSurface<ParameterDeclaration$299, T.ParsedByKindId>;
 			};
 		};
 		readonly 'declaration.member.field': {
 			readonly type: {
 				readonly 'type.expression.reference':
-					| Exclude<GoMap['nodes']['type.expression.reference'], { readonly $type: PointerType$303['$type'] }>
-					| SupertypeSurface<PointerType$303, T.BoundByKindId>
-					| SupertypeSurface<PointerType$303, T.ParsedByKindId>;
+					| Exclude<GoMap['nodes']['type.expression.reference'], { readonly $type: PointerType$305['$type'] }>
+					| SupertypeSurface<PointerType$305, T.BoundByKindId>
+					| SupertypeSurface<PointerType$305, T.ParsedByKindId>;
 			};
 		};
 		readonly 'declaration.member.method': {
 			readonly results: {
 				readonly 'declaration.parameter':
-					| Exclude<GoMap['nodes']['declaration.parameter'], { readonly $type: ParameterDeclaration$297['$type'] }>
-					| SupertypeSurface<ParameterDeclaration$297, T.BoundByKindId>
-					| SupertypeSurface<ParameterDeclaration$297, T.ParsedByKindId>;
+					| Exclude<GoMap['nodes']['declaration.parameter'], { readonly $type: ParameterDeclaration$299['$type'] }>
+					| SupertypeSurface<ParameterDeclaration$299, T.BoundByKindId>
+					| SupertypeSurface<ParameterDeclaration$299, T.ParsedByKindId>;
 			};
 		};
 		readonly 'declaration.member.method.private': {
 			readonly results: {
 				readonly 'declaration.parameter':
-					| Exclude<GoMap['nodes']['declaration.parameter'], { readonly $type: ParameterDeclaration$297['$type'] }>
-					| SupertypeSurface<ParameterDeclaration$297, T.BoundByKindId>
-					| SupertypeSurface<ParameterDeclaration$297, T.ParsedByKindId>;
+					| Exclude<GoMap['nodes']['declaration.parameter'], { readonly $type: ParameterDeclaration$299['$type'] }>
+					| SupertypeSurface<ParameterDeclaration$299, T.BoundByKindId>
+					| SupertypeSurface<ParameterDeclaration$299, T.ParsedByKindId>;
 			};
 		};
 		readonly 'declaration.member.method.public': {
 			readonly results: {
 				readonly 'declaration.parameter':
-					| Exclude<GoMap['nodes']['declaration.parameter'], { readonly $type: ParameterDeclaration$297['$type'] }>
-					| SupertypeSurface<ParameterDeclaration$297, T.BoundByKindId>
-					| SupertypeSurface<ParameterDeclaration$297, T.ParsedByKindId>;
+					| Exclude<GoMap['nodes']['declaration.parameter'], { readonly $type: ParameterDeclaration$299['$type'] }>
+					| SupertypeSurface<ParameterDeclaration$299, T.BoundByKindId>
+					| SupertypeSurface<ParameterDeclaration$299, T.ParsedByKindId>;
 			};
 		};
 		readonly 'declaration.member.method.signature': {
 			readonly results: {
 				readonly 'declaration.parameter':
-					| Exclude<GoMap['nodes']['declaration.parameter'], { readonly $type: ParameterDeclaration$297['$type'] }>
-					| SupertypeSurface<ParameterDeclaration$297, T.BoundByKindId>
-					| SupertypeSurface<ParameterDeclaration$297, T.ParsedByKindId>;
+					| Exclude<GoMap['nodes']['declaration.parameter'], { readonly $type: ParameterDeclaration$299['$type'] }>
+					| SupertypeSurface<ParameterDeclaration$299, T.BoundByKindId>
+					| SupertypeSurface<ParameterDeclaration$299, T.ParsedByKindId>;
 			};
 		};
 		readonly 'declaration.member.method.signature.private': {
 			readonly results: {
 				readonly 'declaration.parameter':
-					| Exclude<GoMap['nodes']['declaration.parameter'], { readonly $type: ParameterDeclaration$297['$type'] }>
-					| SupertypeSurface<ParameterDeclaration$297, T.BoundByKindId>
-					| SupertypeSurface<ParameterDeclaration$297, T.ParsedByKindId>;
+					| Exclude<GoMap['nodes']['declaration.parameter'], { readonly $type: ParameterDeclaration$299['$type'] }>
+					| SupertypeSurface<ParameterDeclaration$299, T.BoundByKindId>
+					| SupertypeSurface<ParameterDeclaration$299, T.ParsedByKindId>;
 			};
 		};
 		readonly 'declaration.member.method.signature.public': {
 			readonly results: {
 				readonly 'declaration.parameter':
-					| Exclude<GoMap['nodes']['declaration.parameter'], { readonly $type: ParameterDeclaration$297['$type'] }>
-					| SupertypeSurface<ParameterDeclaration$297, T.BoundByKindId>
-					| SupertypeSurface<ParameterDeclaration$297, T.ParsedByKindId>;
+					| Exclude<GoMap['nodes']['declaration.parameter'], { readonly $type: ParameterDeclaration$299['$type'] }>
+					| SupertypeSurface<ParameterDeclaration$299, T.BoundByKindId>
+					| SupertypeSurface<ParameterDeclaration$299, T.ParsedByKindId>;
 			};
 		};
 		readonly 'expression.function': {
 			readonly results: {
 				readonly 'declaration.parameter':
-					| Exclude<GoMap['nodes']['declaration.parameter'], { readonly $type: ParameterDeclaration$297['$type'] }>
-					| SupertypeSurface<ParameterDeclaration$297, T.BoundByKindId>
-					| SupertypeSurface<ParameterDeclaration$297, T.ParsedByKindId>;
+					| Exclude<GoMap['nodes']['declaration.parameter'], { readonly $type: ParameterDeclaration$299['$type'] }>
+					| SupertypeSurface<ParameterDeclaration$299, T.BoundByKindId>
+					| SupertypeSurface<ParameterDeclaration$299, T.ParsedByKindId>;
 			};
 		};
 		readonly 'type.expression.function': {
 			readonly results: {
 				readonly 'declaration.parameter':
-					| Exclude<GoMap['nodes']['declaration.parameter'], { readonly $type: ParameterDeclaration$297['$type'] }>
-					| SupertypeSurface<ParameterDeclaration$297, T.BoundByKindId>
-					| SupertypeSurface<ParameterDeclaration$297, T.ParsedByKindId>;
+					| Exclude<GoMap['nodes']['declaration.parameter'], { readonly $type: ParameterDeclaration$299['$type'] }>
+					| SupertypeSurface<ParameterDeclaration$299, T.BoundByKindId>
+					| SupertypeSurface<ParameterDeclaration$299, T.ParsedByKindId>;
 			};
 		};
 	};

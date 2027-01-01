@@ -35,7 +35,7 @@ export type PatternText = { readonly lexed: string } | { readonly pattern: { rea
 export type ScalarResult = 'literal' | 'kindId' | 'given' | 'refused' | CoercerCall;
 
 export type TaggedResult =
-	| { readonly result: 'coerced'; readonly coercer: string; readonly renames?: string }
+	| { readonly result: 'coerced'; readonly coercer: string }
 	| { readonly result: 'text'; readonly builder: string; readonly words?: number }
 	| { readonly result: 'constant'; readonly member: KindRefInput; readonly text: string }
 	| { readonly result: 'textOrConfig'; readonly text: { readonly lexed: string } | CoercerCall; readonly coercer: string };
@@ -55,7 +55,6 @@ export interface SlotFunctionInput {
 	readonly emptyIsAbsent: boolean;
 	readonly nodes: boolean;
 	readonly place?: string;
-	readonly renames?: { readonly member: KindRefInput; readonly coercer: string };
 	readonly lone?: { readonly member: KindRefInput; readonly coercer: string };
 	readonly ids: readonly KindRefInput[];
 	readonly idsPlaced: boolean;

@@ -28,7 +28,7 @@ import {
 	triviaFacts
 } from './utils.js';
 import { buildCommentArm1, buildCommentArm2 } from './factories/raw.js';
-import { coerceToCommentArm1 } from './factories/coerce.js';
+import { coerceToCommentArm1 } from './factories/comments.js';
 import { viewNode } from './factories/objects.js';
 import { RENDER_MODULE_HASH } from './hash.js';
 import { createRenderEngine, type CompilationUnitRoot } from './render-engine.js';

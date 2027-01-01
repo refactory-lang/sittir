@@ -1,3 +1,4 @@
+import { nameChangeAt } from './name-text.ts';
 import type { NodeMap } from '../types.ts';
 import { guaranteesOne } from '@sittir/model/multiplicity';
 import { CHOICE, SEQ, STRING, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
@@ -158,10 +159,17 @@ export interface NodePlacement {
 	readonly kind: string;
 	readonly taker: string;
 	readonly takerWithLeading?: string;
+	readonly renames?: true;
 }
 
 export function nodePlacementsAt(slot: AssembledNonterminal, nodeMap: NodeMap, entered: ReadonlySet<string> = new Set()): readonly NodePlacement[] {
 	const arms = armsOf(slot, nodeMap);
+	const placed = nodesPlacedAt(slot, arms, nodeMap, entered);
+	const change = nameChangeAt([...arms.leafKinds, ...arms.branchKinds], nodeMap);
+	return change === undefined || placed.some(({ kind }) => kind === change.from.kind) ? placed : [...placed, { kind: change.from.kind, taker: change.to.kind, renames: true }];
+}
+
+function nodesPlacedAt(slot: AssembledNonterminal, arms: ResolvedArms, nodeMap: NodeMap, entered: ReadonlySet<string>): readonly NodePlacement[] {
 	const own = new Set([...arms.leafKinds, ...arms.branchKinds]);
 	const sole = own.size === 1 ? arms.branchKinds[0] : undefined;
 	const alone = kindsTakenAlone(nodeMap);
@@ -251,7 +259,7 @@ function soleFormsAt(slot: AssembledNonterminal, nodeMap: NodeMap): readonly str
 
 export function bareNodeKindsOf(slot: AssembledNonterminal, nodeMap: NodeMap): readonly string[] | undefined {
 	const { leafKinds, branchKinds } = slotResolverKinds(slot, nodeMap);
-	return new Set([...leafKinds, ...branchKinds]).size < 2 ? undefined : nodePlacementsAt(slot, nodeMap).map(({ kind }) => kind);
+	return new Set([...leafKinds, ...branchKinds]).size < 2 ? undefined : nodePlacementsAt(slot, nodeMap).flatMap(({ kind, renames }) => (renames === true ? [] : [kind]));
 }
 
 export function placedSlotOf(kind: string, nodeMap: NodeMap): AssembledNonterminal | undefined {

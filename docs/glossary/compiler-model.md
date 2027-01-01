@@ -5919,6 +5919,14 @@ One evidence gap: a seam and a joined character pair (`pair`, the previous token
 
 What a token's pattern says about a space at a seam (`GrammarView.readsSpace`): `space`, the pattern accepts some text that goes on with the space after the given prefix; `other`, it accepts none, or the symbol is a nonterminal, the end of input or an external with a layout role; `unknown`, the token comes from the external scanner and has no pattern to ask. One predicate serves both sides of a seam: the next token with an empty prefix, the previous token with its own text as the prefix.
 
+### `packages/codegen/src/compiler/model/join-seams/grammar-view.ts::GrammarView::literalIds`
+
+The parser's token ids for a literal text in a rule. Another token can have the same name in the parser: typescript's conditional has a `?` of its own, the external `_ternary_qmark`, which the grammar shows as `?`. A literal is never that token, so an id that belongs to a rule's token (`tokenRules`) is left out wherever the literal has one of its own. Otherwise a check of the conditional's `?` would count for every optional mark whose state takes both.
+
+### `packages/codegen/src/compiler/model/join-seams/grammar-view.ts::GrammarView::tokenIdsOf`
+
+The parser's token ids for a grammar rule: those under the rule's name, and those `tokenRules` stamps for it where the parser names the token by its alias.
+
 ### `packages/codegen/src/compiler/model/join-seams/grammar-view.ts::GrammarView::nodeTypesOf`
 
 The names a parse tree can give a token of grammar rule `name`: the rule name, then the parser's node type for each token id the generated kind entries stamp for that rule (`tokenRules`). tree-sitter renames a token that is aliased the same way at every use, so the tree shows the alias where the rule is named: C#'s `interpolation_start_quote` is `"`, typescript's `_template_chars` is `string_fragment`. The corpus witnesses index seams by these names; matching on the rule name alone never reaches such a token's seams.
@@ -7899,11 +7907,11 @@ The kind that claims the qualified name's path as its default (`VocabularyClaim.
 
 ### `packages/codegen/src/compiler/model/name-text.ts::plainNameTakenBy`
 
-The default qualified name, where `node` is another kind of the same path whose parts can be the same plain names; its coercer takes a node of the default kind and builds its own from the parts. Python's `member_type` takes none, since its left end has type arguments.
+The default qualified name, where `node` is another kind of the same path whose parts can be the same plain names, so a name of the default kind can become one (`nameChangeAt`). Python's `member_type` takes none, since its left end has type arguments.
 
 ### `packages/codegen/src/compiler/model/name-text.ts::nameChangeAt`
 
-Which kind a name of plain parts becomes at a slot: `from` is the default qualified name, which the slot doesn't hold, and `to` the one kind of the path it does hold. `undefined` where the slot holds the default kind, holds no name, or holds two kinds that could take it. Kinds that share a builder count as one, since they share their stored form (`node-map.ts::surfaceNodeOf`).
+Which kind a name of plain parts becomes at a slot: `from` is the default qualified name, which the slot doesn't hold, and `to` the one kind of the path it does hold. `undefined` where the slot holds the default kind, holds no name, or holds two kinds that could take it. Kinds that share a builder count as one, since they share their stored form (`node-map.ts::surfaceNodeOf`). The slot's placements carry the change (`from.ts::nodePlacementsAt`).
 
 ### `packages/codegen/src/compiler/model/name-text.ts::namesHeldLeft`
 
@@ -8267,6 +8275,8 @@ The chosen kind's own slot places the node again, so both steps are asked here: 
 
 A word that a kind's slot holds as fixed text has no node, only a kind id (C#'s `cdecl` in `unmanaged [Cdecl]`, java's `default` label). At a slot that holds one kind, the words that kind takes (`wordsTakenBy`) are listed too, less the words the slot holds itself. A slot of several kinds takes no such word, as its builder doesn't.
 
+Where the slot holds another kind of qualified name and none of its kinds takes the default one, a last placement turns the name into the slot's kind (`NodePlacement.renames`). It chooses no kind among several, so `bareNodeKindsOf`, which that choice reads, leaves it out.
+
 ### `packages/codegen/src/compiler/model/from.ts::takersAt`
 
 `nodePlacementsAt` by kind: for each kind of node the slot takes without holding it, the slot's own kind it is put into.
@@ -8301,7 +8311,7 @@ The only kind a slot holds, as the forms of it the slot takes, or the kind itsel
 
 ### `packages/codegen/src/compiler/model/from.ts::NodePlacement`
 
-One kind of node a slot takes though it doesn't hold it (`kind`), and the slot's own kind it is put into (`taker`). `takerWithLeading` is the list the node goes into instead when it has leading trivia: it is set where the list opens on a new line and its items take the node, while `taker` keeps the node on the line it opens on. Python's `while a: foo` is such a slot: a comment before `foo` ends that line, so `foo` would stand outside the loop. `nodePlacementsAt` lists the placements.
+One kind of node a slot takes though it doesn't hold it (`kind`), and the slot's own kind it is put into (`taker`). `takerWithLeading` is the list the node goes into instead when it has leading trivia: it is set where the list opens on a new line and its items take the node, while `taker` keeps the node on the line it opens on. Python's `while a: foo` is such a slot: a comment before `foo` ends that line, so `foo` would stand outside the loop. `renames` marks the one placement that puts nothing around the node: a qualified name of the grammar's default kind, which the taker, another kind of qualified name, is built from again (`name-text.ts::nameChangeAt`). `nodePlacementsAt` lists the placements.
 
 ### `packages/codegen/src/compiler/model/from.ts::opensAndCloses`
 
