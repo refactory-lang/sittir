@@ -1,0 +1,35 @@
+name: Relative text placement probe
+
+on:
+  push:
+    branches: ['probe/relative-textref-1948']
+    paths:
+      - 'docs/superpowers/probes/2027-01-01-relative-textref/*.mjs'
+      - 'docs/superpowers/probes/2027-01-01-relative-textref/*.rs'
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Check layout, lifetime and byte positions
+        working-directory: docs/superpowers/probes/2027-01-01-relative-textref
+        run: |
+          node --version
+          uname -m
+          node relative-textref.mjs
+      - name: Compare the two placement models
+        working-directory: docs/superpowers/probes/2027-01-01-relative-textref
+        run: |
+          if test -f paired.mjs; then node paired.mjs; fi
+          if test -f paired.rs; then
+            rustc +stable --version
+            rustc +stable --edition=2021 -O paired.rs -o "$RUNNER_TEMP/relative-bench"
+            "$RUNNER_TEMP/relative-bench"
+          fi
