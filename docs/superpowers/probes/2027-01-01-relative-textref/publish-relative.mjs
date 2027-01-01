@@ -14,7 +14,25 @@ const moduleURL = name => pathToFileURL(resolve('packages', name)).href;
 const target = moduleURL('common/dist/built-arena.js');
 let state;
 let applied = 0;
-const timing = { get current() { return state; }, clock };
+// Count scheduling by phase without suppressing any arena or runtime work.
+// The observer's own tick() calls are outside the synchronous phases.
+let phase;
+const savedImmediate=globalThis.setImmediate, savedMicrotask=globalThis.queueMicrotask;
+function observe(kind) {
+  const row=state?.row;
+  if (!row || !phase) return;
+  const name=phase+kind;
+  row[name]=(row[name]??0)+1;
+}
+globalThis.setImmediate=function(fn,...args) {
+  observe('Immediate');
+  return savedImmediate(fn,...args);
+};
+globalThis.queueMicrotask=function(fn) {
+  observe('Microtask');
+  return savedMicrotask(fn);
+};
+const timing = { get current() { return state; }, set phase(v) { phase = v; }, clock };
 globalThis.__relative1948 = timing;
 
 // Only touch the string publication boundary in the loaded module. The
@@ -47,18 +65,16 @@ const hook = registerHooks({
     `);
     once(/this\.#publishOutput\(at, words, slots, this\.#isFile\(at\) \? undefined : text\);/g, `
       if (p?.relative) {
+        probe.phase='handoff';
         const t2 = probe.clock();
         if (!p.commit(this, node, at, stamp, words)) {
           if (words[0] !== undefined) this.#dropText(words[0]);
           throw Error('cancelled relative publication');
         }
-        const t3 = probe.clock();
+        // No pending subtree, so no publication-specific cleanup turn.
         this.#publications++;
-        this.#drainLater();
-        const t4 = probe.clock();
-        p.row.commit = t4 - t2;
-        p.row.switchAndDrop = t3 - t2;
-        p.row.schedule = t4 - t3;
+        p.row.commit = probe.clock() - t2;
+        probe.phase='first';
       } else {
         const t2 = probe.clock();
         $&
@@ -84,7 +100,7 @@ for (const method of ['arenaPublish','arenaMoveToOutput','arenaFinishMoves','are
   const fn = native[method];
   assert.equal(typeof fn,'function');
   native[method] = function(...args) {
-    const p = state;
+    const p = phase==='edit' ? undefined : state;
     const start = clock();
     const ret = fn(...args);
     if (p) {
@@ -258,6 +274,9 @@ async function trial(n,mode,round,cancel=false) {
       row.build=clock()-t;
       assert.equal(p.owner.layout.size,source.length);
     }
+    p.row=row;
+    state=p;
+    phase='edit';
     const begin=clock();
     held.$update(d=>void(d.name='x'));
     if(relative) {
@@ -286,6 +305,7 @@ async function trial(n,mode,round,cancel=false) {
       assert.equal(engine.diagnostics.arenaMemory().live,0);
       return;
     }
+    phase='first';
     const t=clock();
     const output=print(engine,root);
     row.first=clock()-t;
@@ -297,16 +317,23 @@ async function trial(n,mode,round,cancel=false) {
       assert.notEqual(p.owner.entry,old);
       assert.equal(row.arenaMoveToOutputCalls??0,0);
     }
+    phase='repeat';
     const r=clock();
     const repeat=print(engine,root);
     row.repeat=clock()-r;
     assert.equal(repeat,expected);
     assert.equal(row.arenaPublishCalls??0,+publication.on);
     assert.equal(row.arenaMoveToOutputCalls??0,+(mode==='current'));
+    phase=undefined;
     await drain(row);
     row.idle=row.arenaDrain??0;
     row.turns=row.arenaDrainCalls??0;
     assert.equal(row.arenaFinishMovesCalls??0,0);
+    if (relative) {
+      row.handoffImmediate ??= 0;
+      row.handoffMicrotask ??= 0;
+      assert.equal(row.handoffImmediate,0);
+    }
     state=undefined;
     const start=clock();
     engine.release(root);
@@ -322,6 +349,7 @@ async function trial(n,mode,round,cancel=false) {
     assert.equal(engine.diagnostics.arenaMemory().live,0);
     if(round>=0) console.log('ROOT '+JSON.stringify(row));
   } finally {
+    phase=undefined;
     state=undefined;
     engine[Symbol.dispose]();
   }
@@ -348,5 +376,7 @@ try {
   console.log('ROOT_OK');
 } finally {
   publication.on=false;
+  globalThis.setImmediate=savedImmediate;
+  globalThis.queueMicrotask=savedMicrotask;
   delete globalThis.__relative1948;
 }
