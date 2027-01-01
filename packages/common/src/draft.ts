@@ -12,17 +12,15 @@ type Stored = Readonly<Record<string, unknown>>;
 type Member = (...args: unknown[]) => unknown;
 export type TextCheck = (kind: number, slots: Stored) => void;
 
-export type CommentOnceMade = (made: unknown, settled: (entry: unknown) => unknown) => void;
-
 export interface DraftLeafData {
-	readonly commented?: CommentOnceMade;
+	readonly sides?: TriviaSides<unknown>;
 	readonly form: 'leaf';
 	readonly kind: number;
 	readonly text: string;
 }
 
 export interface DraftSlotsData {
-	readonly commented?: CommentOnceMade;
+	readonly sides?: TriviaSides<unknown>;
 	readonly form: 'slots';
 	readonly kind: number;
 	readonly slots: Stored;
@@ -30,7 +28,7 @@ export interface DraftSlotsData {
 }
 
 export interface DraftOptionsData {
-	readonly commented?: CommentOnceMade;
+	readonly sides?: TriviaSides<unknown>;
 	readonly form: 'options';
 	readonly kind: number;
 	readonly node: AnyUntypedNode;
@@ -159,7 +157,7 @@ export class DraftSession {
 	sidesOf(value: object): TriviaSides<unknown> | undefined {
 		const part = this.partOf(value);
 		const from = part?.base ?? (value instanceof DraftNode ? this.dataOf(value) : undefined);
-		const stored: TriviaSides<unknown> | undefined = from === undefined ? sidesOf(value) : from.form === 'node' ? sidesOf(from.stored.node) : from.form === 'options' ? this.sidesOf(from.node) : undefined;
+		const stored: TriviaSides<unknown> | undefined = from === undefined ? sidesOf(value) : 'sides' in from && from.sides !== undefined ? from.sides : from.form === 'node' ? sidesOf(from.stored.node) : from.form === 'options' ? this.sidesOf(from.node) : undefined;
 		if (part?.sides === undefined) return stored;
 		const held = TRIVIA_SIDES.map((side) => [side, part.sides![side]?.items() ?? stored?.[side] ?? []] as const).filter(([, entries]) => entries.length > 0);
 		return held.length === 0 ? undefined : Object.fromEntries(held);
@@ -200,19 +198,14 @@ export class DraftSession {
 		return this.#keep({ form: 'options', kind: node.$type as number, node, options: Object.freeze({ ...staged?.options, ...given }), calls: Object.freeze({ ...staged?.calls, ...calls }), given: staged?.given ?? changeCount() });
 	}
 
-	commentOnceMade(node: DraftNode, commented: CommentOnceMade): void {
+	sided(node: DraftNode, sides: TriviaSides<unknown>): void {
 		const data = this.dataOf(node);
-		const held = data.commented;
-		this.#nodes!.set(node, {
-			...data,
-			commented:
-				held === undefined
-					? commented
-					: (made, settled) => {
-							held(made, settled);
-							commented(made, settled);
-						}
-		});
+		this.#nodes!.set(node, { ...data, sides: { ...data.sides, ...sides } });
+	}
+
+	childrenOf(node: DraftNode): readonly DraftNode[] {
+		const data = this.dataOf(node);
+		return data.form === 'slots' ? Object.values(data.slots).flat().filter((child) => child instanceof DraftNode) : [];
 	}
 
 	dataOf(value: DraftNode): DraftData {
