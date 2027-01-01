@@ -1,5 +1,5 @@
 import type { GrammarMap, Slot } from '../../map.ts';
-import type { SubKindOf, Under } from '../../utils.ts';
+import type { ModifierOf, SubKindOf, Under } from '../../utils.ts';
 import type * as gate from '../../utils.ts';
 import type * as features from '../index.ts';
 import type * as V from '../../index.ts';
@@ -18,7 +18,7 @@ export namespace Declaration {
 			readonly doc?: Slot<G, K, 'doc', V.Literal.String.Any<G>>;
 		}
 		export namespace Method {
-			export interface Class<G extends GrammarMap, K extends Under<'declaration.member.method.class'> = 'declaration.member.method.class'> extends SubKindOf<V.Declaration.Member.Method<G, K>, 'name'> {
+			export interface Class<G extends GrammarMap, K extends Under<'declaration.member.method.class'> = 'declaration.member.method.class'> extends SubKindOf<V.Declaration.Member.Method<G, K>, 'name'>, ModifierOf<'receiver'> {
 				readonly $path: K;
 				readonly name: Slot<G, K, 'name', V.Expression.Any<G> | string>;
 			}

@@ -27,6 +27,12 @@ declare const modifier: unique symbol;
  */
 export type Modifier<Values = true> = { readonly [modifier]: Values };
 
+/**
+ * Marks a kind beneath another as a value of the fact `Fact`, which its path keeps: a static method is a method whose receiver is none. Values of
+ * one fact exclude each other, and values of two facts stand together in any order.
+ */
+export type ModifierOf<Fact extends string> = [Fact] extends [never] ? {} : {};
+
 /** The facts a path keeps, in the order it writes them. */
 export type PathFacts = readonly ['extern', 'accessLevel'];
 

@@ -2869,6 +2869,10 @@ For each kind, the lists (`readsList`) a container holds for a node of that kind
 
 The modifiers a container sets on the node it holds, by the node's kind: rust's `pub` is written by the item, but python's `static` by the decorator around a method. A build gives such a modifier to the seat, and the arm it places is built without it.
 
+### `packages/model/src/portable-table.ts::modifiersByPath`
+
+The modifiers each path's build takes in `$modifiers`: those its arms write, and those the containers around its kinds set. They are what the grammar map lists for the path, and fewer than the vocabulary declares for it, since a language may have no form for one. Paths and names are sorted, so the output is stable across runs.
+
 ### `packages/model/src/portable-table.ts::containerSlots`
 
 The slots whose seats place a node of a kind inside a container, by that kind.

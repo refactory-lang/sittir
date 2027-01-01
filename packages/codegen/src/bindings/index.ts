@@ -4,6 +4,7 @@ export * from './names.ts';
 export * from './path-facts.ts';
 export * from './routes.ts';
 export * from './input.ts';
+export * from './kind-modifiers.ts';
 export * from './hash.ts';
 export * from './grammar-bindings.ts';
 export * from './leads.ts';

@@ -266,6 +266,7 @@ One interface as declared, plain JSON so it crosses the pinned child:
 - its parent, the qualified name its `extends` clause names through `V.`;
 - the paths the constraint of its `K` names (`within`) and leaves out with `Exclude` (`without`), which for a value of a fact are the kinds it applies to;
 - the names in its tuple of strings, when it is one (`facts`), as `PathFacts` is;
+- the fact it is a value of, which its `extends` clause names with `ModifierOf` (`fact`);
 - its own property members (`DeclaredSlot`).
 
 A declaration with a `$kind` is a kind (`DeclaredKind`, `isKind`). In a feature folder, a declaration without one adds members to the kind with the same qualified name.
@@ -281,6 +282,10 @@ A property member, with facts stamped from its parse tree: its name; whether it 
 ### `packages/codegen/src/bindings/vocabulary.ts::MODIFIER`
 
 The marker type a modifier is declared with (`utils.ts::Modifier`).
+
+### `packages/codegen/src/bindings/vocabulary.ts::MODIFIER_OF`
+
+The marker type that names the fact a kind is a value of (`utils.ts::ModifierOf`).
 
 ### `packages/codegen/src/bindings/vocabulary.ts::REFINED_BY`
 
@@ -2131,7 +2136,27 @@ The vocabulary file that states `Vocabulary::emptyListsKeptApart`. `tool vocabul
 
 ### `packages/codegen/src/bindings/vocabulary.ts::VocabularyKind`
 
-The kind of a vocabulary entry.
+The kind of a vocabulary entry. `fact` names the fact its last segment is a value of: the fact a derived path was made by, or the one its declaration marks (`ModifierOf`).
+
+### `packages/codegen/src/bindings/vocabulary.ts::pathAbove`
+
+A path without its last segment, or the empty text for a top path.
+
+### `packages/codegen/src/bindings/kind-modifiers.ts::kindModifiersOf`
+
+The modifiers of each kind that has some, from the paths a language builds: what its paths keep and what they list in `$modifiers`. A path belongs to the nearest kind above it that is no value of a fact, so `declaration.member.method.static.private` belongs to `declaration.member.method` and `…signature.private` to `…signature`. A name that a kind both keeps and lists is refused, since a step has one name.
+
+### `packages/codegen/src/bindings/kind-modifiers.ts::KindModifiers`
+
+A kind's modifiers: the values its paths keep, sorted; the paths, each with the values it holds (`cases`); and the names any of them lists in `$modifiers` (`listed`).
+
+### `packages/codegen/src/bindings/kind-modifiers.ts::PathValue`
+
+A value a path keeps: its segment, its fact, and the wider value of that fact it stands beneath, as `restricted` beneath `public`.
+
+### `packages/codegen/src/bindings/kind-modifiers.ts::PathCase`
+
+One path of a kind with the values it holds, in the path's order.
 
 ### `packages/codegen/src/bindings/vocabulary.ts::VocabularySlot`
 

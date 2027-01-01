@@ -372,10 +372,6 @@ The one derivation of a grammar's exact sets and of the map written from them: `
 
 The source of the map's fit assertion, written to `PORTABLE_FITS_TEST`. The map module carries no assertion of its own, so it type-checks while it still has misfits.
 
-### `packages/codegen/src/emitters/overlays/portable/grammar-map.ts::mapModifiersOf`
-
-Per path in the portable map, the sorted unique flags of its build arms, in codepoint order. Paths are listed in codepoint order, so the output is stable across runs.
-
 ### `packages/codegen/src/emitters/overlays/portable/grammar-map.ts::mapInputsOf`
 
 Per path in the portable map, the input shapes that path accepts, sorted by codepoint. A text-built path always accepts a bare `string`, and a number or boolean path accepts its scalars (`scalarInputsOf`), so a slot whose type holds it admits a bare number or that bare boolean. A path whose scalar build is shared with another path's build also accepts `{ readonly $path; readonly $value }` for the owning path.

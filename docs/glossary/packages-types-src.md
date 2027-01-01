@@ -558,6 +558,12 @@ Marks a modifier. `readonly async?: Modifier` declares one that a node's `$modif
 
 No value satisfies the marker, so a structure can only leave the member out.
 
+### `packages/types/src/vocabulary/utils.ts::ModifierOf`
+
+Marks a kind beneath another as a value of a fact that its path keeps, by the fact's name: a static method and python's class method are values of `receiver`, a field's `?` and `!` of `presence`. Values of one fact exclude each other, and a value of one stands with a value of another in any order of steps. A kind without the mark keeps its place in the path, as `signature` does. Access levels and `extern` need no mark, since their paths are derived from the fact itself (`PathFacts`).
+
+The mark adds nothing to the kind's type. The reader takes it from the declaration (`bindings/vocabulary.ts::VocabularyKind`), and only from the one that has the `$path`.
+
 ### `packages/types/src/vocabulary/utils.ts::PathFacts`
 
 The facts a path keeps rather than a slot or a modifier, in the order the path writes them: `declaration.function.extern.public`. A value of a fact is declared once, in a namespace with the fact's name (`AccessLevel.Public`), and the paths are derived from the kinds that take it (`bindings/path-facts.ts::pathFacts`).

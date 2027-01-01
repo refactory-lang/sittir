@@ -4,7 +4,7 @@ import { posix } from 'node:path';
 import { PORTABLE_FITS_TEST, PORTABLE_SURFACE_FILE, grammarDisplayName, moduleSpecifier } from '../../../grammars.ts';
 import { PORTABLE_MAP_FILE, type GrammarName } from '@semmetree/model/grammars';
 import { stringLiteral as q } from '../../../util/string-literal.ts';
-import { type PortableBuildArm, type PortableBuildTable, type PortablePickTest, type PortableSlotRoute, builtModifiers, containerLists, containerSetModifiers, textBuilt } from '@semmetree/model/portable-table';
+import { type PortableBuildArm, type PortableBuildTable, type PortablePickTest, type PortableSlotRoute, containerLists, modifiersByPath, textBuilt } from '@semmetree/model/portable-table';
 import { holdsList, kindsWithWrappers } from '@semmetree/model/portable-seats';
 import type { NodeMap } from '../../../compiler/types.ts';
 import type { AssembledNode } from '../../../compiler/model/node-map.ts';
@@ -445,13 +445,6 @@ export const textBuiltPaths = ({ table }: PortableMapInput): readonly string[] =
 		.map(([path]) => path)
 		.sort(byCodepoint);
 
-export const mapModifiersOf = ({ table }: PortableMapInput): readonly (readonly [path: string, flags: readonly string[]])[] => {
-	const set = containerSetModifiers(table);
-	return Object.keys(table.paths)
-		.sort(byCodepoint)
-		.map((path) => [path, [...new Set(table.paths[path]!.arms.flatMap((arm) => [...builtModifiers(arm), ...(set.get(arm.kind) ?? [])]))].sort(byCodepoint)]);
-};
-
 export type MapFacts = readonly (readonly [path: string, facts: readonly (readonly [fact: string, texts: readonly (readonly string[])[]])[]])[];
 
 export const mapFactsOf = ({ table }: PortableMapInput): MapFacts =>
@@ -612,7 +605,7 @@ export interface GrammarMapOutput {
 	readonly slots: ReadonlyMap<string, ReadonlyMap<string, ExactSet>>;
 	readonly textInputs: readonly string[];
 	readonly textValues: readonly string[];
-	readonly modifiers: readonly (readonly [path: string, flags: readonly string[]])[];
+	readonly modifiers: ReadonlyMap<string, readonly string[]>;
 	readonly facts: readonly (readonly [path: string, facts: readonly string[]])[];
 	readonly decided: MapDecided;
 	readonly tails: MapTails;
@@ -638,7 +631,7 @@ export function emitGrammarMap(mapInput: PortableMapInput, exact: ExactSets): Gr
 		formed = formsWith(stated);
 	}
 	const { forms, arms: statedArms, unformed, neededLists, armsOf, namesOf, held } = formed;
-	const flags = mapModifiersOf(mapInput);
+	const flags = modifiersByPath(mapInput.table);
 	const facts = mapFactsOf(mapInput);
 	const refused = refusedTextsOf(mapInput.table, nodeMap);
 	const wordLists: (readonly string[])[] = [];
@@ -704,7 +697,7 @@ export function emitGrammarMap(mapInput: PortableMapInput, exact: ExactSets): Gr
 		...mapNodesOf(mapInput, reads).map(([path, ids]) => `\t\treadonly ${q(path)}: ${ids.join(' | ')};`),
 		'\t}, T.BoundByKindId, T.ParsedByKindId>;',
 		'\treadonly modifiers: {',
-		...flags.map(([path, named]) => `\t\treadonly ${q(path)}: ${unionOf(named.map(q))};`),
+		...[...flags].map(([path, named]) => `\t\treadonly ${q(path)}: ${unionOf(named.map(q))};`),
 		'\t};',
 		'\treadonly facts: {',
 		...facts.map(([path, named]) => `\t\treadonly ${q(path)}: { ${named.map(([fact, texts]) => `readonly ${fact}: ${unionOf(texts.map(spellingType))};`).join(' ')} };`),

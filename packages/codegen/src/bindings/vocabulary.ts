@@ -15,6 +15,7 @@ export const compositionOf = (grammar: string): string => `${grammarDisplayName(
 export const FEATURES = 'features';
 export const MODIFIED = 'Modified';
 export const MODIFIER = 'Modifier';
+export const MODIFIER_OF = 'ModifierOf';
 export const TEXT = 'Text';
 export const TEXTS = 'texts';
 export const TEXT_PATHS = 'TextPaths';
@@ -57,6 +58,7 @@ export interface Declared {
 	readonly within?: readonly string[];
 	readonly without?: readonly string[];
 	readonly facts?: readonly string[];
+	readonly fact?: string;
 	readonly defaultForm?: { readonly name: string } | { readonly place: string };
 }
 
@@ -149,6 +151,7 @@ export interface VocabularyKind {
 	readonly defaultForm?: DefaultForm;
 	readonly feature?: string;
 	readonly owner?: string;
+	readonly fact?: string;
 }
 
 export interface Vocabulary {
@@ -326,7 +329,7 @@ const TEXT_VALUE: VocabularySlot = { optional: false, modifier: false, text: tru
 
 type DefaultFormsOf = { readonly kinds: ReadonlyMap<string, Pick<VocabularyKind, 'defaultForm'>> };
 
-const pathAbove = (path: string): string => path.slice(0, Math.max(path.lastIndexOf('.'), 0));
+export const pathAbove = (path: string): string => path.slice(0, Math.max(path.lastIndexOf('.'), 0));
 
 export function headOf({ kinds }: DefaultFormsOf, path: string): string | undefined {
 	const head = pathAbove(path);
@@ -491,6 +494,7 @@ export async function readVocabulary(dir: string): Promise<Vocabulary> {
 		for (const stub of feature.stubs) {
 			const slots = own.get(stub.qname);
 			if (isKind(stub) || slots === undefined) continue;
+			if (stub.fact !== undefined) throw new Error(`vocabulary: ${feature.name} names ${stub.qname} a value of ${stub.fact}; the declaration with its $path says so`);
 			for (const m of stub.slots) {
 				const held = slots.get(m.name);
 				const features = held === undefined ? [feature.name] : held.features === undefined ? undefined : [...held.features, feature.name];
@@ -502,12 +506,13 @@ export async function readVocabulary(dir: string): Promise<Vocabulary> {
 			if (own.get(d.qname)?.has(name) !== true) throw new Error(`vocabulary: ${d.qname} restates ${name}, which it does not declare`);
 	const kinds = new Map<string, VocabularyKind>();
 	const pathOf = (qname: string | undefined): string | undefined => (qname === undefined ? undefined : pathByName.get(qname));
-	const ownerOf = new Map(source.facts.derived.map(({ path, owner }) => [path, owner]));
+	const derivedAt = new Map(source.facts.derived.map((derived) => [derived.path, derived]));
 	for (const d of declared) {
 		const feature = featureOf.get(d.qname);
-		const owner = ownerOf.get(d.path);
+		const owner = derivedAt.get(d.path)?.owner;
+		const fact = derivedAt.get(d.path)?.line.fact ?? d.fact;
 		const defaultForm = source.defaultForms.get(d.path);
-		kinds.set(d.path, { name: d.qname, own: own.get(d.qname) ?? new Map(), parent: pathOf(d.parent), ...(d.text === true ? { text: true as const } : {}), ...(defaultForm === undefined ? {} : { defaultForm }), ...(feature === undefined ? {} : { feature }), ...(owner === undefined ? {} : { owner }) });
+		kinds.set(d.path, { name: d.qname, own: own.get(d.qname) ?? new Map(), parent: pathOf(d.parent), ...(d.text === true ? { text: true as const } : {}), ...(defaultForm === undefined ? {} : { defaultForm }), ...(feature === undefined ? {} : { feature }), ...(owner === undefined ? {} : { owner }), ...(fact === undefined ? {} : { fact }) });
 	}
 	const textFamilies = new Set([...kinds].flatMap(([path, kind]) => (kind.own.get('$value')?.text === true ? (headOf({ kinds }, path) ?? []) : [])));
 	const slotsWithin = (composed: ReadonlySet<string> | undefined) => (path: string): ReadonlyMap<string, VocabularySlot> => {
