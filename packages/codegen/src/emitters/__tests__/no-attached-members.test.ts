@@ -20,7 +20,7 @@ describe('no node has a member attached after it is built', () => {
 			expect(source).not.toMatch(PER_NODE_DEFINITIONS);
 		});
 
-		for (const file of ['objects/views.ts', 'wrap.ts']) {
+		for (const file of ['objects/views.ts', 'records/views.ts']) {
 			it(`${grammar}/${file}: every member is written in the node's literal`, () => {
 				const source = read(grammar, file);
 				expect(source).not.toMatch(ATTACHERS);

@@ -4,9 +4,7 @@ import type {
 	AnyUntypedNode,
 	EngineIdentity,
 	KindMembership,
-	LanguageAPI,
-	LanguageHooks,
-	NativeSlots,
+	NativeSlot,
 	NodeCoordinate,
 	NodeStorage,
 	NodeStorageOptions,
@@ -62,10 +60,10 @@ export interface DraftEditors {
 export type ViewNode = (data: NodeData, handle: EngineHandle | undefined, route: ObjectLink | null, given?: unknown, contents?: unknown) => object;
 
 export interface TreeEngineHandle extends EngineHandle {
-	hydrate: LanguageHooks<LanguageAPI>['hydrate'];
+	hydrate: (value: unknown, tree: object) => unknown;
 	readonly view: ViewNode;
 	readonly querySlots: QuerySlots;
-	readonly nativeSlots?: NativeSlots;
+	readonly nativeSlot: NativeSlot;
 	readonly structure: StructureTable;
 	readonly membership: KindMembership;
 }
@@ -308,10 +306,6 @@ export function hydrateStored(value: unknown): unknown {
 
 export function treeSlotTable(tree: object): QuerySlots | undefined {
 	return treeHandles.get(tree)?.querySlots;
-}
-
-export function treeNativeSlots(tree: object): NativeSlots | undefined {
-	return treeHandles.get(tree)?.nativeSlots;
 }
 
 /** `value` as an accessor of a node of `tree` returns it, through the engine `tree` is bound to; `value` as it is when none is. */

@@ -48,27 +48,27 @@ import {
 } from '@sittir/common/utils';
 import type { NodeData, RecordHandle, RecordPosition, TreeHandle } from '@sittir/common/utils';
 import type { ParsedRoot } from '@sittir/common/engine';
-import type { AnyUntypedNode as _UntypedNode, NativeSlots } from '@sittir/types';
-import { TSKindId } from './kinds.js';
-import type { EmptyModule } from './types.js';
-import type * as T from './types-internal.js';
-import * as W from './factories/with.js';
+import type { AnyUntypedNode as _UntypedNode } from '@sittir/types';
+import { TSKindId } from '../kinds.js';
+import type { EmptyModule } from '../types.js';
+import type * as T from '../types-internal.js';
+import * as W from '../factories/with.js';
 
 export type ParsedOfData<D> = D extends { readonly $type: infer Id }
 	? Id extends keyof T.ParsedByKindId
 		? T.ParsedByKindId[Id]
 		: D
 	: D;
-const _wrap = (data: object, tree: TreeHandle): unknown => wrapNode(data as _UntypedNode, tree);
-/** A stored value as an accessor returns it: a coordinate read `depth` levels down and wrapped, a node wrapped, anything else as it is. */
+const viewStored = (data: object, tree: TreeHandle): unknown => viewNode(data as _UntypedNode, tree);
+/** A stored value as an accessor returns it: a coordinate read `depth` levels down and viewed, a node viewed, anything else as it is. */
 export function hydrate<T>(value: T, tree: TreeHandle, depth?: number): ParsedOfData<T> {
-	return hydrateWith(value, tree, _wrap, depth) as ParsedOfData<T>;
+	return hydrateWith(value, tree, viewStored, depth) as ParsedOfData<T>;
 }
 function viewSlot<T>(view: RecordHandle, word: number, spellings?: Readonly<Record<string, string>>): ParsedOfData<T> {
-	return childSlot(view, word, _wrap, spellings) as ParsedOfData<T>;
+	return childSlot(view, word, viewStored, spellings) as ParsedOfData<T>;
 }
 function viewSlots<T>(view: RecordHandle, word: number, run: boolean): readonly ParsedOfData<T>[] {
-	return childItems(view, word, run, _wrap) as readonly ParsedOfData<T>[];
+	return childItems(view, word, run, viewStored) as readonly ParsedOfData<T>[];
 }
 
 function viewModule$statements(this: RecordHandle) {
@@ -177,7 +177,7 @@ function viewSimpleStatements(data: RecordPosition, tree: TreeHandle): T.SimpleS
 	};
 	node.$with = { statements: W.$with$statements, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
-	const listView = ownerView(childSlot(node, 2, _wrap), '_item', (list) => hydrate(list, tree));
+	const listView = ownerView(childSlot(node, 2, viewStored), '_item', (list) => hydrate(list, tree));
 	node.length = listView.length ?? 0;
 	node.delimiter = listOption(listView.list, 'delimiter', undefined) ?? undefined;
 	holdReadItems(node, viewSimpleStatements$listRead);
@@ -196,7 +196,7 @@ function viewImportStatement$names(this: RecordHandle) {
 		true
 	);
 }
-function viewImportStatement$names$native(this: RecordHandle) {
+export function viewImportStatement$names$native(this: RecordHandle) {
 	return viewSlot<T.Names>(this, 3);
 }
 function viewImportStatement(data: RecordPosition, tree: TreeHandle): T.ImportStatement.Parsed {
@@ -928,7 +928,7 @@ function viewMatchStatement$body(this: RecordHandle) {
 		true
 	);
 }
-function viewMatchStatement$body$native(this: RecordHandle) {
+export function viewMatchStatement$body$native(this: RecordHandle) {
 	return viewSlot<T.MatchBlock>(this, 3);
 }
 function viewMatchStatement(data: RecordPosition, tree: TreeHandle): T.MatchStatement.Parsed {
@@ -1016,7 +1016,7 @@ function viewCaseClause$guard(this: RecordHandle) {
 function viewCaseClause$body(this: RecordHandle) {
 	return viewSlot<T.Suite>(this, 4);
 }
-function viewCaseClause$guard$native(this: RecordHandle) {
+export function viewCaseClause$guard$native(this: RecordHandle) {
 	return viewSlot<T.IfClause | undefined>(this, 3);
 }
 function viewCaseClause(data: RecordPosition, tree: TreeHandle): T.CaseClause.Parsed {
@@ -1072,7 +1072,7 @@ function viewForStatement$alternative(this: RecordHandle) {
 		false
 	);
 }
-function viewForStatement$alternative$native(this: RecordHandle) {
+export function viewForStatement$alternative$native(this: RecordHandle) {
 	return viewSlot<T.ElseClause | undefined>(this, 6);
 }
 function viewForStatement(data: RecordPosition, tree: TreeHandle): T.ForStatement.Parsed {
@@ -1131,7 +1131,7 @@ function viewWhileStatement$alternative(this: RecordHandle) {
 		false
 	);
 }
-function viewWhileStatement$alternative$native(this: RecordHandle) {
+export function viewWhileStatement$alternative$native(this: RecordHandle) {
 	return viewSlot<T.ElseClause | undefined>(this, 4);
 }
 function viewWhileStatement(data: RecordPosition, tree: TreeHandle): T.WhileStatement.Parsed {
@@ -1190,10 +1190,10 @@ function viewTryStatement$finallyClause(this: RecordHandle) {
 		false
 	);
 }
-function viewTryStatement$elseClause$native(this: RecordHandle) {
+export function viewTryStatement$elseClause$native(this: RecordHandle) {
 	return viewSlot<T.ElseClause | undefined>(this, 4);
 }
-function viewTryStatement$finallyClause$native(this: RecordHandle) {
+export function viewTryStatement$finallyClause$native(this: RecordHandle) {
 	return viewSlot<T.FinallyClause | undefined>(this, 5);
 }
 function viewTryStatement(data: RecordPosition, tree: TreeHandle): T.TryStatement.Parsed {
@@ -1250,7 +1250,7 @@ function viewExceptClause$exception(this: RecordHandle) {
 function viewExceptClause$body(this: RecordHandle) {
 	return viewSlot<T.Suite>(this, 4);
 }
-function viewExceptClause$exception$native(this: RecordHandle) {
+export function viewExceptClause$exception$native(this: RecordHandle) {
 	return viewSlot<T.ExceptClauseException | undefined>(this, 3);
 }
 function viewExceptClause(data: RecordPosition, tree: TreeHandle): T.ExceptClause.Parsed {
@@ -1431,13 +1431,13 @@ function viewFunctionDefinition$returnType(this: RecordHandle) {
 function viewFunctionDefinition$body(this: RecordHandle) {
 	return viewSlot<T.Suite>(this, 7);
 }
-function viewFunctionDefinition$typeParameters$native(this: RecordHandle) {
+export function viewFunctionDefinition$typeParameters$native(this: RecordHandle) {
 	return viewSlot<T.TypeParams | undefined>(this, 4);
 }
-function viewFunctionDefinition$parameters$native(this: RecordHandle) {
+export function viewFunctionDefinition$parameters$native(this: RecordHandle) {
 	return viewSlot<T.Parameters>(this, 5);
 }
-function viewFunctionDefinition$returnType$native(this: RecordHandle) {
+export function viewFunctionDefinition$returnType$native(this: RecordHandle) {
 	return viewSlot<T.Type | undefined>(this, 6);
 }
 function viewFunctionDefinition(data: RecordPosition, tree: TreeHandle): T.FunctionDefinition.Parsed {
@@ -1492,7 +1492,7 @@ function viewParameters$elements(this: RecordHandle) {
 		true
 	);
 }
-function viewParameters$elements$native(this: RecordHandle) {
+export function viewParameters$elements$native(this: RecordHandle) {
 	return viewSlot<T.ParametersElements | undefined>(this, 2);
 }
 function viewParameters$listRead(this: { readonly elements: () => unknown }): readonly unknown[] {
@@ -1563,7 +1563,7 @@ function viewParameters(data: RecordPosition, tree: TreeHandle): T.Parameters.Pa
 		with: triviaWith,
 		[RECEIVER]: node
 	};
-	const listView = ownerView(childSlot(node, 2, _wrap), '_item', (list) => hydrate(list, tree));
+	const listView = ownerView(childSlot(node, 2, viewStored), '_item', (list) => hydrate(list, tree));
 	node.length = listView.length ?? 0;
 	node.delimiter = listOption(listView.list, 'delimiter', undefined) ?? undefined;
 	holdReadItems(node, viewParameters$listRead);
@@ -1579,7 +1579,7 @@ function viewLambdaParameters$parametersElements(this: RecordHandle) {
 		true
 	);
 }
-function viewLambdaParameters$parametersElements$native(this: RecordHandle) {
+export function viewLambdaParameters$parametersElements$native(this: RecordHandle) {
 	return viewSlot<T.ParametersElements>(this, 2);
 }
 function viewLambdaParameters$listRead(this: { readonly parametersElements: () => unknown }): readonly unknown[] {
@@ -1644,7 +1644,7 @@ function viewLambdaParameters(data: RecordPosition, tree: TreeHandle): T.LambdaP
 	};
 	node.$with = { parametersElements: W.$with$parametersElements, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
-	const listView = ownerView(childSlot(node, 2, _wrap), '_item', (list) => hydrate(list, tree));
+	const listView = ownerView(childSlot(node, 2, viewStored), '_item', (list) => hydrate(list, tree));
 	node.length = listView.length ?? 0;
 	node.delimiter = listOption(listView.list, 'delimiter', undefined) ?? undefined;
 	holdReadItems(node, viewLambdaParameters$listRead);
@@ -1849,10 +1849,10 @@ function viewTypeAliasStatement$value(this: RecordHandle) {
 		false
 	);
 }
-function viewTypeAliasStatement$typeParameters$native(this: RecordHandle) {
+export function viewTypeAliasStatement$typeParameters$native(this: RecordHandle) {
 	return viewSlot<T.TypeParams | undefined>(this, 3);
 }
-function viewTypeAliasStatement$value$native(this: RecordHandle) {
+export function viewTypeAliasStatement$value$native(this: RecordHandle) {
 	return viewSlot<T.Type>(this, 4);
 }
 function viewTypeAliasStatement(data: RecordPosition, tree: TreeHandle): T.TypeAliasStatement.Parsed {
@@ -1905,7 +1905,7 @@ function viewClassDefinition$bases(this: RecordHandle) {
 function viewClassDefinition$body(this: RecordHandle) {
 	return viewSlot<Exclude<T.Suite, T.SuiteBlock> | T.SuiteBlockClassDeclaration>(this, 5);
 }
-function viewClassDefinition$typeParameters$native(this: RecordHandle) {
+export function viewClassDefinition$typeParameters$native(this: RecordHandle) {
 	return viewSlot<T.TypeParams | undefined>(this, 3);
 }
 function viewClassDefinition(data: RecordPosition, tree: TreeHandle): T.ClassDefinition.Parsed {
@@ -1961,7 +1961,7 @@ function viewTypeParameter$types(this: RecordHandle) {
 		true
 	);
 }
-function viewTypeParameter$types$native(this: RecordHandle) {
+export function viewTypeParameter$types$native(this: RecordHandle) {
 	return viewSlot<T.Types>(this, 2);
 }
 function viewTypeParameter$listRead(this: { readonly types: () => unknown }): readonly unknown[] {
@@ -2026,7 +2026,7 @@ function viewTypeParameter(data: RecordPosition, tree: TreeHandle): T.TypeParame
 	};
 	node.$with = { types: W.$with$types, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
-	const listView = ownerView(childSlot(node, 2, _wrap), '_item', (list) => hydrate(list, tree));
+	const listView = ownerView(childSlot(node, 2, viewStored), '_item', (list) => hydrate(list, tree));
 	node.length = listView.length ?? 0;
 	node.delimiter = listOption(listView.list, 'delimiter', undefined) ?? undefined;
 	holdReadItems(node, viewTypeParameter$listRead);
@@ -2075,7 +2075,7 @@ function viewArgumentList$arguments(this: RecordHandle) {
 		true
 	);
 }
-function viewArgumentList$arguments$native(this: RecordHandle) {
+export function viewArgumentList$arguments$native(this: RecordHandle) {
 	return viewSlot<T.ArgumentListElements | undefined>(this, 2);
 }
 function viewArgumentList$listRead(this: { readonly arguments: () => unknown }): readonly unknown[] {
@@ -2146,7 +2146,7 @@ function viewArgumentList(data: RecordPosition, tree: TreeHandle): T.ArgumentLis
 		with: triviaWith,
 		[RECEIVER]: node
 	};
-	const listView = ownerView(childSlot(node, 2, _wrap), '_item', (list) => hydrate(list, tree));
+	const listView = ownerView(childSlot(node, 2, viewStored), '_item', (list) => hydrate(list, tree));
 	node.length = listView.length ?? 0;
 	node.delimiter = listOption(listView.list, 'delimiter', undefined) ?? undefined;
 	holdReadItems(node, viewArgumentList$listRead);
@@ -2427,7 +2427,7 @@ function viewCaseAsPattern$casePattern(this: RecordHandle) {
 function viewCaseAsPattern$identifier(this: RecordHandle) {
 	return viewSlot<T.Identifier>(this, 3);
 }
-function viewCaseAsPattern$casePattern$native(this: RecordHandle) {
+export function viewCaseAsPattern$casePattern$native(this: RecordHandle) {
 	return viewSlot<T.CasePattern>(this, 2);
 }
 function viewCaseAsPattern(data: RecordPosition, tree: TreeHandle): T.CaseAsPattern.Parsed {
@@ -2521,7 +2521,7 @@ function viewDictPattern$elements(this: RecordHandle) {
 		true
 	);
 }
-function viewDictPattern$elements$native(this: RecordHandle) {
+export function viewDictPattern$elements$native(this: RecordHandle) {
 	return viewSlot<T.DictPatternElements | undefined>(this, 2);
 }
 function viewDictPattern$listRead(this: { readonly elements: () => unknown }): readonly unknown[] {
@@ -2592,7 +2592,7 @@ function viewDictPattern(data: RecordPosition, tree: TreeHandle): T.DictPattern.
 		with: triviaWith,
 		[RECEIVER]: node
 	};
-	const listView = ownerView(childSlot(node, 2, _wrap), '_item', (list) => hydrate(list, tree));
+	const listView = ownerView(childSlot(node, 2, viewStored), '_item', (list) => hydrate(list, tree));
 	node.length = listView.length ?? 0;
 	node.delimiter = listOption(listView.list, 'delimiter', undefined) ?? undefined;
 	holdReadItems(node, viewDictPattern$listRead);
@@ -2622,7 +2622,7 @@ function viewKeyValuePattern$value(this: RecordHandle) {
 		false
 	);
 }
-function viewKeyValuePattern$value$native(this: RecordHandle) {
+export function viewKeyValuePattern$value$native(this: RecordHandle) {
 	return viewSlot<T.CasePattern>(this, 3);
 }
 function viewKeyValuePattern(data: RecordPosition, tree: TreeHandle): T.KeyValuePattern.Parsed {
@@ -2725,7 +2725,7 @@ function viewClassPattern$arguments(this: RecordHandle) {
 		true
 	);
 }
-function viewClassPattern$arguments$native(this: RecordHandle) {
+export function viewClassPattern$arguments$native(this: RecordHandle) {
 	return viewSlot<T.ClassPatternArguments | undefined>(this, 3);
 }
 function viewClassPattern(data: RecordPosition, tree: TreeHandle): T.ClassPattern.Parsed {
@@ -2961,7 +2961,7 @@ function viewTuplePattern$elements(this: RecordHandle) {
 		true
 	);
 }
-function viewTuplePattern$elements$native(this: RecordHandle) {
+export function viewTuplePattern$elements$native(this: RecordHandle) {
 	return viewSlot<T.TuplePatternElements | undefined>(this, 2);
 }
 function viewTuplePattern$listRead(this: { readonly elements: () => unknown }): readonly unknown[] {
@@ -3032,7 +3032,7 @@ function viewTuplePattern(data: RecordPosition, tree: TreeHandle): T.TuplePatter
 		with: triviaWith,
 		[RECEIVER]: node
 	};
-	const listView = ownerView(childSlot(node, 2, _wrap), '_item', (list) => hydrate(list, tree));
+	const listView = ownerView(childSlot(node, 2, viewStored), '_item', (list) => hydrate(list, tree));
 	node.length = listView.length ?? 0;
 	node.delimiter = listOption(listView.list, 'delimiter', undefined) ?? undefined;
 	holdReadItems(node, viewTuplePattern$listRead);
@@ -3048,7 +3048,7 @@ function viewListPattern$elements(this: RecordHandle) {
 		true
 	);
 }
-function viewListPattern$elements$native(this: RecordHandle) {
+export function viewListPattern$elements$native(this: RecordHandle) {
 	return viewSlot<T.Patterns | undefined>(this, 2);
 }
 function viewListPattern$listRead(this: { readonly elements: () => unknown }): readonly unknown[] {
@@ -3119,7 +3119,7 @@ function viewListPattern(data: RecordPosition, tree: TreeHandle): T.ListPattern.
 		with: triviaWith,
 		[RECEIVER]: node
 	};
-	const listView = ownerView(childSlot(node, 2, _wrap), '_item', (list) => hydrate(list, tree));
+	const listView = ownerView(childSlot(node, 2, viewStored), '_item', (list) => hydrate(list, tree));
 	node.length = listView.length ?? 0;
 	node.delimiter = listOption(listView.list, 'delimiter', undefined) ?? undefined;
 	holdReadItems(node, viewListPattern$listRead);
@@ -3181,7 +3181,7 @@ function viewTypedDefaultParameter$type(this: RecordHandle) {
 function viewTypedDefaultParameter$default(this: RecordHandle) {
 	return viewSlot<T.Expression>(this, 4);
 }
-function viewTypedDefaultParameter$type$native(this: RecordHandle) {
+export function viewTypedDefaultParameter$type$native(this: RecordHandle) {
 	return viewSlot<T.Type>(this, 3);
 }
 function viewTypedDefaultParameter(data: RecordPosition, tree: TreeHandle): T.TypedDefaultParameter.Parsed {
@@ -3456,7 +3456,7 @@ function viewLambda$parameters(this: RecordHandle) {
 function viewLambda$body(this: RecordHandle) {
 	return viewSlot<T.Expression>(this, 3);
 }
-function viewLambda$parameters$native(this: RecordHandle) {
+export function viewLambda$parameters$native(this: RecordHandle) {
 	return viewSlot<T.LambdaParameters | undefined>(this, 2);
 }
 function viewLambda(data: RecordPosition, tree: TreeHandle): T.Lambda.Parsed {
@@ -3613,7 +3613,7 @@ function viewSubscript$index(this: RecordHandle) {
 		true
 	);
 }
-function viewSubscript$index$native(this: RecordHandle) {
+export function viewSubscript$index$native(this: RecordHandle) {
 	return viewSlot<T.Subscripts>(this, 3);
 }
 function viewSubscript(data: RecordPosition, tree: TreeHandle): T.Subscript.Parsed {
@@ -3752,7 +3752,7 @@ function viewTypedParameter$type(this: RecordHandle) {
 		false
 	);
 }
-function viewTypedParameter$type$native(this: RecordHandle) {
+export function viewTypedParameter$type$native(this: RecordHandle) {
 	return viewSlot<T.Type>(this, 3);
 }
 function viewTypedParameter(data: RecordPosition, tree: TreeHandle): T.TypedParameter.Parsed {
@@ -3871,7 +3871,7 @@ function viewGenericType$typeParameter(this: RecordHandle) {
 		true
 	);
 }
-function viewGenericType$typeParameter$native(this: RecordHandle) {
+export function viewGenericType$typeParameter$native(this: RecordHandle) {
 	return viewSlot<T.TypeParameter>(this, 3);
 }
 function viewGenericType(data: RecordPosition, tree: TreeHandle): T.GenericType.Parsed {
@@ -3920,7 +3920,7 @@ function viewUnionType$types(this: RecordHandle) {
 		true
 	);
 }
-function viewUnionType$types$native(this: RecordHandle) {
+export function viewUnionType$types$native(this: RecordHandle) {
 	return viewSlots<{
 		readonly $type: TSKindId.Type;
 		readonly content: () => T.PrimaryExpression | T.GenericType | T.MemberType;
@@ -3980,10 +3980,10 @@ function viewConstrainedType$constraint(this: RecordHandle) {
 		false
 	);
 }
-function viewConstrainedType$baseType$native(this: RecordHandle) {
+export function viewConstrainedType$baseType$native(this: RecordHandle) {
 	return viewSlot<T.Type>(this, 2);
 }
-function viewConstrainedType$constraint$native(this: RecordHandle) {
+export function viewConstrainedType$constraint$native(this: RecordHandle) {
 	return viewSlot<T.Type>(this, 3);
 }
 function viewConstrainedType(data: RecordPosition, tree: TreeHandle): T.ConstrainedType.Parsed {
@@ -4100,7 +4100,7 @@ function viewList$elements(this: RecordHandle) {
 		true
 	);
 }
-function viewList$elements$native(this: RecordHandle) {
+export function viewList$elements$native(this: RecordHandle) {
 	return viewSlot<T.CollectionElements | undefined>(this, 2);
 }
 function viewList$listRead(this: { readonly elements: () => unknown }): readonly unknown[] {
@@ -4171,7 +4171,7 @@ function viewList(data: RecordPosition, tree: TreeHandle): T.List.Parsed {
 		with: triviaWith,
 		[RECEIVER]: node
 	};
-	const listView = ownerView(childSlot(node, 2, _wrap), '_item', (list) => hydrate(list, tree));
+	const listView = ownerView(childSlot(node, 2, viewStored), '_item', (list) => hydrate(list, tree));
 	node.length = listView.length ?? 0;
 	node.delimiter = listOption(listView.list, 'delimiter', undefined) ?? undefined;
 	holdReadItems(node, viewList$listRead);
@@ -4187,7 +4187,7 @@ function viewSet$elements(this: RecordHandle) {
 		true
 	);
 }
-function viewSet$elements$native(this: RecordHandle) {
+export function viewSet$elements$native(this: RecordHandle) {
 	return viewSlot<T.CollectionElements>(this, 2);
 }
 function viewSet$listRead(this: { readonly elements: () => unknown }): readonly unknown[] {
@@ -4252,7 +4252,7 @@ function viewSet(data: RecordPosition, tree: TreeHandle): T.Set.Parsed {
 	};
 	node.$with = { elements: W.$with$elements, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
-	const listView = ownerView(childSlot(node, 2, _wrap), '_item', (list) => hydrate(list, tree));
+	const listView = ownerView(childSlot(node, 2, viewStored), '_item', (list) => hydrate(list, tree));
 	node.length = listView.length ?? 0;
 	node.delimiter = listOption(listView.list, 'delimiter', undefined) ?? undefined;
 	holdReadItems(node, viewSet$listRead);
@@ -4268,7 +4268,7 @@ function viewTuple$elements(this: RecordHandle) {
 		true
 	);
 }
-function viewTuple$elements$native(this: RecordHandle) {
+export function viewTuple$elements$native(this: RecordHandle) {
 	return viewSlot<T.TupleElements | undefined>(this, 2);
 }
 function viewTuple$listRead(this: { readonly elements: () => unknown }): readonly unknown[] {
@@ -4339,7 +4339,7 @@ function viewTuple(data: RecordPosition, tree: TreeHandle): T.Tuple.Parsed {
 		with: triviaWith,
 		[RECEIVER]: node
 	};
-	const listView = ownerView(childSlot(node, 2, _wrap), '_item', (list) => hydrate(list, tree));
+	const listView = ownerView(childSlot(node, 2, viewStored), '_item', (list) => hydrate(list, tree));
 	node.length = listView.length ?? 0;
 	node.delimiter = listOption(listView.list, 'delimiter', undefined) ?? undefined;
 	holdReadItems(node, viewTuple$listRead);
@@ -4355,7 +4355,7 @@ function viewDictionary$elements(this: RecordHandle) {
 		true
 	);
 }
-function viewDictionary$elements$native(this: RecordHandle) {
+export function viewDictionary$elements$native(this: RecordHandle) {
 	return viewSlot<T.DictionaryElements | undefined>(this, 2);
 }
 function viewDictionary$listRead(this: { readonly elements: () => unknown }): readonly unknown[] {
@@ -4426,7 +4426,7 @@ function viewDictionary(data: RecordPosition, tree: TreeHandle): T.Dictionary.Pa
 		with: triviaWith,
 		[RECEIVER]: node
 	};
-	const listView = ownerView(childSlot(node, 2, _wrap), '_item', (list) => hydrate(list, tree));
+	const listView = ownerView(childSlot(node, 2, viewStored), '_item', (list) => hydrate(list, tree));
 	node.length = listView.length ?? 0;
 	node.delimiter = listOption(listView.list, 'delimiter', undefined) ?? undefined;
 	holdReadItems(node, viewDictionary$listRead);
@@ -4482,7 +4482,7 @@ function viewListComprehension$clauses(this: RecordHandle) {
 		true
 	);
 }
-function viewListComprehension$clauses$native(this: RecordHandle) {
+export function viewListComprehension$clauses$native(this: RecordHandle) {
 	return viewSlot<T.ComprehensionClauses>(this, 3);
 }
 function viewListComprehension(data: RecordPosition, tree: TreeHandle): T.ListComprehension.Parsed {
@@ -4528,7 +4528,7 @@ function viewDictionaryComprehension$clauses(this: RecordHandle) {
 		true
 	);
 }
-function viewDictionaryComprehension$clauses$native(this: RecordHandle) {
+export function viewDictionaryComprehension$clauses$native(this: RecordHandle) {
 	return viewSlot<T.ComprehensionClauses>(this, 3);
 }
 function viewDictionaryComprehension(data: RecordPosition, tree: TreeHandle): T.DictionaryComprehension.Parsed {
@@ -4574,7 +4574,7 @@ function viewSetComprehension$clauses(this: RecordHandle) {
 		true
 	);
 }
-function viewSetComprehension$clauses$native(this: RecordHandle) {
+export function viewSetComprehension$clauses$native(this: RecordHandle) {
 	return viewSlot<T.ComprehensionClauses>(this, 3);
 }
 function viewSetComprehension(data: RecordPosition, tree: TreeHandle): T.SetComprehension.Parsed {
@@ -4620,7 +4620,7 @@ function viewGeneratorExpression$clauses(this: RecordHandle) {
 		true
 	);
 }
-function viewGeneratorExpression$clauses$native(this: RecordHandle) {
+export function viewGeneratorExpression$clauses$native(this: RecordHandle) {
 	return viewSlot<T.ComprehensionClauses>(this, 3);
 }
 function viewGeneratorExpression(data: RecordPosition, tree: TreeHandle): T.GeneratorExpression.Parsed {
@@ -5232,7 +5232,7 @@ function viewWithClauseWithItems$items(this: RecordHandle) {
 		true
 	);
 }
-function viewWithClauseWithItems$items$native(this: RecordHandle) {
+export function viewWithClauseWithItems$items$native(this: RecordHandle) {
 	return viewSlots<T.WithItem>(this, 2, true);
 }
 function viewWithClauseWithItems$listRead(this: object): readonly unknown[] {
@@ -5315,7 +5315,7 @@ function viewTypes$items(this: RecordHandle) {
 		true
 	);
 }
-function viewTypes$items$native(this: RecordHandle) {
+export function viewTypes$items$native(this: RecordHandle) {
 	return viewSlots<T.Type>(this, 2, true);
 }
 function viewTypes$listRead(this: object): readonly unknown[] {
@@ -5787,7 +5787,7 @@ function viewTypeParams$items(this: RecordHandle) {
 		true
 	);
 }
-function viewTypeParams$items$native(this: RecordHandle) {
+export function viewTypeParams$items$native(this: RecordHandle) {
 	return viewSlot<T.TypeParamsItems>(this, 2);
 }
 function viewTypeParams$listRead(this: { readonly items: () => unknown }): readonly unknown[] {
@@ -5852,7 +5852,7 @@ function viewTypeParams(data: RecordPosition, tree: TreeHandle): T.TypeParams.Pa
 	};
 	node.$with = { items: W.$with$items, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
-	const listView = ownerView(childSlot(node, 2, _wrap), '_item', (list) => hydrate(list, tree));
+	const listView = ownerView(childSlot(node, 2, viewStored), '_item', (list) => hydrate(list, tree));
 	node.length = listView.length ?? 0;
 	node.delimiter = listOption(listView.list, 'delimiter', undefined) ?? undefined;
 	holdReadItems(node, viewTypeParams$listRead);
@@ -6303,10 +6303,10 @@ function viewPrintStatementChevron$arguments(this: RecordHandle) {
 		true
 	);
 }
-function viewPrintStatementChevron$chevron$native(this: RecordHandle) {
+export function viewPrintStatementChevron$chevron$native(this: RecordHandle) {
 	return viewSlot<T.Chevron>(this, 2);
 }
-function viewPrintStatementChevron$arguments$native(this: RecordHandle) {
+export function viewPrintStatementChevron$arguments$native(this: RecordHandle) {
 	return viewSlot<T.PrintChevronArguments | undefined>(this, 3);
 }
 function viewPrintStatementChevron(data: RecordPosition, tree: TreeHandle): T.PrintStatementChevron.Parsed {
@@ -6349,7 +6349,7 @@ function viewPrintStatementPlain$arguments(this: RecordHandle) {
 		true
 	);
 }
-function viewPrintStatementPlain$arguments$native(this: RecordHandle) {
+export function viewPrintStatementPlain$arguments$native(this: RecordHandle) {
 	return viewSlot<T.PrintArguments>(this, 2);
 }
 function viewPrintStatementPlain$listRead(this: { readonly arguments: () => unknown }): readonly unknown[] {
@@ -6414,7 +6414,7 @@ function viewPrintStatementPlain(data: RecordPosition, tree: TreeHandle): T.Prin
 	};
 	node.$with = { arguments: W.$with$arguments, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
-	const listView = ownerView(childSlot(node, 2, _wrap), '_item', (list) => hydrate(list, tree));
+	const listView = ownerView(childSlot(node, 2, viewStored), '_item', (list) => hydrate(list, tree));
 	node.length = listView.length ?? 0;
 	node.delimiter = listOption(listView.list, 'delimiter', undefined) ?? undefined;
 	holdReadItems(node, viewPrintStatementPlain$listRead);
@@ -6430,7 +6430,7 @@ function viewClassPatternArguments$items(this: RecordHandle) {
 		true
 	);
 }
-function viewClassPatternArguments$items$native(this: RecordHandle) {
+export function viewClassPatternArguments$items$native(this: RecordHandle) {
 	return viewSlots<T.CasePattern>(this, 2, true);
 }
 function viewClassPatternArguments$listRead(this: object): readonly unknown[] {
@@ -7508,7 +7508,7 @@ function viewParenthesizedImportList$importList(this: RecordHandle) {
 		true
 	);
 }
-function viewParenthesizedImportList$importList$native(this: RecordHandle) {
+export function viewParenthesizedImportList$importList$native(this: RecordHandle) {
 	return viewSlot<T.ImportList>(this, 2);
 }
 function viewParenthesizedImportList$listRead(this: { readonly importList: () => unknown }): readonly unknown[] {
@@ -7573,7 +7573,7 @@ function viewParenthesizedImportList(data: RecordPosition, tree: TreeHandle): T.
 	};
 	node.$with = { importList: W.$with$importList, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
-	const listView = ownerView(childSlot(node, 2, _wrap), '_name', (list) => hydrate(list, tree));
+	const listView = ownerView(childSlot(node, 2, viewStored), '_name', (list) => hydrate(list, tree));
 	node.length = listView.length ?? 0;
 	node.delimiter = listOption(listView.list, 'delimiter', undefined) ?? undefined;
 	holdReadItems(node, viewParenthesizedImportList$listRead);
@@ -7635,7 +7635,7 @@ function viewAssignmentUninitialized$type(this: RecordHandle) {
 		false
 	);
 }
-function viewAssignmentUninitialized$type$native(this: RecordHandle) {
+export function viewAssignmentUninitialized$type$native(this: RecordHandle) {
 	return viewSlot<T.Type>(this, 3);
 }
 function viewAssignmentUninitialized(data: RecordPosition, tree: TreeHandle): T.AssignmentUninitialized.Parsed {
@@ -7687,7 +7687,7 @@ function viewAssignmentTyped$type(this: RecordHandle) {
 function viewAssignmentTyped$value(this: RecordHandle) {
 	return viewSlot<T.Expression | T.ExpressionList | T.BareTuplePattern.PatternElements | T.Yield>(this, 4);
 }
-function viewAssignmentTyped$type$native(this: RecordHandle) {
+export function viewAssignmentTyped$type$native(this: RecordHandle) {
 	return viewSlot<T.Type>(this, 3);
 }
 function viewAssignmentTyped(data: RecordPosition, tree: TreeHandle): T.AssignmentTyped.Parsed {
@@ -7802,7 +7802,7 @@ function viewWithClauseBare$items(this: RecordHandle) {
 		true
 	);
 }
-function viewWithClauseBare$items$native(this: RecordHandle) {
+export function viewWithClauseBare$items$native(this: RecordHandle) {
 	return viewSlots<T.WithItem>(this, 2, true);
 }
 function viewWithClauseBare$listRead(this: object): readonly unknown[] {
@@ -7884,7 +7884,7 @@ function viewWithClauseParenthesized$withItems(this: RecordHandle) {
 		true
 	);
 }
-function viewWithClauseParenthesized$withItems$native(this: RecordHandle) {
+export function viewWithClauseParenthesized$withItems$native(this: RecordHandle) {
 	return viewSlot<T.WithClauseWithItems>(this, 2);
 }
 function viewWithClauseParenthesized$listRead(this: { readonly withItems: () => unknown }): readonly unknown[] {
@@ -7949,7 +7949,7 @@ function viewWithClauseParenthesized(data: RecordPosition, tree: TreeHandle): T.
 	};
 	node.$with = { withItems: W.$with$withItems, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
-	const listView = ownerView(childSlot(node, 2, _wrap), '_item', (list) => hydrate(list, tree));
+	const listView = ownerView(childSlot(node, 2, viewStored), '_item', (list) => hydrate(list, tree));
 	node.length = listView.length ?? 0;
 	node.delimiter = listOption(listView.list, 'delimiter', undefined) ?? undefined;
 	holdReadItems(node, viewWithClauseParenthesized$listRead);
@@ -7965,7 +7965,7 @@ function viewSuiteInline$statements(this: RecordHandle) {
 		true
 	);
 }
-function viewSuiteInline$statements$native(this: RecordHandle) {
+export function viewSuiteInline$statements$native(this: RecordHandle) {
 	return viewSlot<T.SimpleStatementsElements>(this, 2);
 }
 function viewSuiteInline$listRead(this: { readonly statements: () => unknown }): readonly unknown[] {
@@ -8030,7 +8030,7 @@ function viewSuiteInline(data: RecordPosition, tree: TreeHandle): T.SuiteInline.
 	};
 	node.$with = { statements: W.$with$statements, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
-	const listView = ownerView(childSlot(node, 2, _wrap), '_item', (list) => hydrate(list, tree));
+	const listView = ownerView(childSlot(node, 2, viewStored), '_item', (list) => hydrate(list, tree));
 	node.length = listView.length ?? 0;
 	node.delimiter = listOption(listView.list, 'delimiter', undefined) ?? undefined;
 	holdReadItems(node, viewSuiteInline$listRead);
@@ -8046,7 +8046,7 @@ function viewSuiteBlock$block(this: RecordHandle) {
 		true
 	);
 }
-function viewSuiteBlock$block$native(this: RecordHandle) {
+export function viewSuiteBlock$block$native(this: RecordHandle) {
 	return viewSlot<T.Block>(this, 2);
 }
 function viewSuiteBlock(data: RecordPosition, tree: TreeHandle): T.SuiteBlock.Parsed {
@@ -8227,7 +8227,7 @@ function viewCaseListPattern$elements(this: RecordHandle) {
 		true
 	);
 }
-function viewCaseListPattern$elements$native(this: RecordHandle) {
+export function viewCaseListPattern$elements$native(this: RecordHandle) {
 	return viewSlot<T.ListPatternCasePatterns | undefined>(this, 2);
 }
 function viewCaseListPattern$listRead(this: { readonly elements: () => unknown }): readonly unknown[] {
@@ -8298,7 +8298,7 @@ function viewCaseListPattern(data: RecordPosition, tree: TreeHandle): T.CaseList
 		with: triviaWith,
 		[RECEIVER]: node
 	};
-	const listView = ownerView(childSlot(node, 2, _wrap), '_item', (list) => hydrate(list, tree));
+	const listView = ownerView(childSlot(node, 2, viewStored), '_item', (list) => hydrate(list, tree));
 	node.length = listView.length ?? 0;
 	node.delimiter = listOption(listView.list, 'delimiter', undefined) ?? undefined;
 	holdReadItems(node, viewCaseListPattern$listRead);
@@ -8314,7 +8314,7 @@ function viewCaseTuplePattern$elements(this: RecordHandle) {
 		true
 	);
 }
-function viewCaseTuplePattern$elements$native(this: RecordHandle) {
+export function viewCaseTuplePattern$elements$native(this: RecordHandle) {
 	return viewSlot<T.CaseTuplePatternElements | undefined>(this, 2);
 }
 function viewCaseTuplePattern$listRead(this: { readonly elements: () => unknown }): readonly unknown[] {
@@ -8385,7 +8385,7 @@ function viewCaseTuplePattern(data: RecordPosition, tree: TreeHandle): T.CaseTup
 		with: triviaWith,
 		[RECEIVER]: node
 	};
-	const listView = ownerView(childSlot(node, 2, _wrap), '_item', (list) => hydrate(list, tree));
+	const listView = ownerView(childSlot(node, 2, viewStored), '_item', (list) => hydrate(list, tree));
 	node.length = listView.length ?? 0;
 	node.delimiter = listOption(listView.list, 'delimiter', undefined) ?? undefined;
 	holdReadItems(node, viewCaseTuplePattern$listRead);
@@ -8401,7 +8401,7 @@ function viewCaseParenthesizedPattern$pattern(this: RecordHandle) {
 		false
 	);
 }
-function viewCaseParenthesizedPattern$pattern$native(this: RecordHandle) {
+export function viewCaseParenthesizedPattern$pattern$native(this: RecordHandle) {
 	return viewSlot<T.CasePattern>(this, 2);
 }
 function viewCaseParenthesizedPattern(data: RecordPosition, tree: TreeHandle): T.CaseParenthesizedPattern.Parsed {
@@ -8485,7 +8485,7 @@ function viewDecoratorCall$arguments(this: RecordHandle) {
 		true
 	);
 }
-function viewDecoratorCall$arguments$native(this: RecordHandle) {
+export function viewDecoratorCall$arguments$native(this: RecordHandle) {
 	return viewSlot<T.ArgumentList>(this, 3);
 }
 function viewDecoratorCall(data: RecordPosition, tree: TreeHandle): T.DecoratorCall.Parsed {
@@ -8650,10 +8650,10 @@ function viewTypeParamTypeVar$default(this: RecordHandle) {
 		false
 	);
 }
-function viewTypeParamTypeVar$bounds$native(this: RecordHandle) {
+export function viewTypeParamTypeVar$bounds$native(this: RecordHandle) {
 	return viewSlot<T.Type | undefined>(this, 3);
 }
-function viewTypeParamTypeVar$default$native(this: RecordHandle) {
+export function viewTypeParamTypeVar$default$native(this: RecordHandle) {
 	return viewSlot<T.Type | undefined>(this, 4);
 }
 function viewTypeParamTypeVar(data: RecordPosition, tree: TreeHandle): T.TypeParamTypeVar.Parsed {
@@ -8703,7 +8703,7 @@ function viewTypeParamTypeVarTuple$default(this: RecordHandle) {
 		false
 	);
 }
-function viewTypeParamTypeVarTuple$default$native(this: RecordHandle) {
+export function viewTypeParamTypeVarTuple$default$native(this: RecordHandle) {
 	return viewSlot<T.Type | undefined>(this, 3);
 }
 function viewTypeParamTypeVarTuple(data: RecordPosition, tree: TreeHandle): T.TypeParamTypeVarTuple.Parsed {
@@ -8752,7 +8752,7 @@ function viewTypeParamParamSpec$default(this: RecordHandle) {
 		false
 	);
 }
-function viewTypeParamParamSpec$default$native(this: RecordHandle) {
+export function viewTypeParamParamSpec$default$native(this: RecordHandle) {
 	return viewSlot<T.Type | undefined>(this, 3);
 }
 function viewTypeParamParamSpec(data: RecordPosition, tree: TreeHandle): T.TypeParamParamSpec.Parsed {
@@ -9003,13 +9003,13 @@ function viewConstructorDeclaration$returnType(this: RecordHandle) {
 function viewConstructorDeclaration$body(this: RecordHandle) {
 	return viewSlot<T.Suite>(this, 6);
 }
-function viewConstructorDeclaration$typeParameters$native(this: RecordHandle) {
+export function viewConstructorDeclaration$typeParameters$native(this: RecordHandle) {
 	return viewSlot<T.TypeParams | undefined>(this, 3);
 }
-function viewConstructorDeclaration$parameters$native(this: RecordHandle) {
+export function viewConstructorDeclaration$parameters$native(this: RecordHandle) {
 	return viewSlot<T.Parameters>(this, 4);
 }
-function viewConstructorDeclaration$returnType$native(this: RecordHandle) {
+export function viewConstructorDeclaration$returnType$native(this: RecordHandle) {
 	return viewSlot<T.Type | undefined>(this, 5);
 }
 function viewConstructorDeclaration(data: RecordPosition, tree: TreeHandle): T.ConstructorDeclaration.Parsed {
@@ -9105,7 +9105,7 @@ function viewSuiteBlockClassDeclaration$blockClassDeclaration(this: RecordHandle
 		true
 	);
 }
-function viewSuiteBlockClassDeclaration$blockClassDeclaration$native(this: RecordHandle) {
+export function viewSuiteBlockClassDeclaration$blockClassDeclaration$native(this: RecordHandle) {
 	return viewSlot<T.BlockClassDeclaration>(this, 2);
 }
 function viewSuiteBlockClassDeclaration(data: RecordPosition, tree: TreeHandle): T.SuiteBlockClassDeclaration.Parsed {
@@ -9438,13 +9438,13 @@ function viewMethodDeclaration$returnType(this: RecordHandle) {
 function viewMethodDeclaration$body(this: RecordHandle) {
 	return viewSlot<T.Suite>(this, 7);
 }
-function viewMethodDeclaration$typeParameters$native(this: RecordHandle) {
+export function viewMethodDeclaration$typeParameters$native(this: RecordHandle) {
 	return viewSlot<T.TypeParams | undefined>(this, 4);
 }
-function viewMethodDeclaration$parameters$native(this: RecordHandle) {
+export function viewMethodDeclaration$parameters$native(this: RecordHandle) {
 	return viewSlot<T.Parameters>(this, 5);
 }
-function viewMethodDeclaration$returnType$native(this: RecordHandle) {
+export function viewMethodDeclaration$returnType$native(this: RecordHandle) {
 	return viewSlot<T.Type | undefined>(this, 6);
 }
 function viewMethodDeclaration(data: RecordPosition, tree: TreeHandle): T.MethodDeclaration.Parsed {
@@ -9884,349 +9884,23 @@ function viewRecord(data: RecordPosition, tree: TreeHandle): object | undefined 
 	return undefined;
 }
 
-export const nativeSlots: NativeSlots = Object.freeze({
-	[TSKindId.ImportStatement]: Object.freeze({
-		names(this: object) {
-			return viewImportStatement$names$native.call(this as RecordHandle);
-		}
-	}),
-	[TSKindId.MatchStatement]: Object.freeze({
-		body(this: object) {
-			return viewMatchStatement$body$native.call(this as RecordHandle);
-		}
-	}),
-	[TSKindId.CaseClause]: Object.freeze({
-		guard(this: object) {
-			return viewCaseClause$guard$native.call(this as RecordHandle);
-		}
-	}),
-	[TSKindId.ForStatement]: Object.freeze({
-		alternative(this: object) {
-			return viewForStatement$alternative$native.call(this as RecordHandle);
-		}
-	}),
-	[TSKindId.WhileStatement]: Object.freeze({
-		alternative(this: object) {
-			return viewWhileStatement$alternative$native.call(this as RecordHandle);
-		}
-	}),
-	[TSKindId.TryStatement]: Object.freeze({
-		elseClause(this: object) {
-			return viewTryStatement$elseClause$native.call(this as RecordHandle);
-		},
-		finallyClause(this: object) {
-			return viewTryStatement$finallyClause$native.call(this as RecordHandle);
-		}
-	}),
-	[TSKindId.ExceptClause]: Object.freeze({
-		exception(this: object) {
-			return viewExceptClause$exception$native.call(this as RecordHandle);
-		}
-	}),
-	[TSKindId.FunctionDefinition]: Object.freeze({
-		typeParameters(this: object) {
-			return viewFunctionDefinition$typeParameters$native.call(this as RecordHandle);
-		},
-		parameters(this: object) {
-			return viewFunctionDefinition$parameters$native.call(this as RecordHandle);
-		},
-		returnType(this: object) {
-			return viewFunctionDefinition$returnType$native.call(this as RecordHandle);
-		}
-	}),
-	[TSKindId.Parameters]: Object.freeze({
-		elements(this: object) {
-			return viewParameters$elements$native.call(this as RecordHandle);
-		}
-	}),
-	[TSKindId.LambdaParameters]: Object.freeze({
-		parametersElements(this: object) {
-			return viewLambdaParameters$parametersElements$native.call(this as RecordHandle);
-		}
-	}),
-	[TSKindId.TypeAliasStatement]: Object.freeze({
-		typeParameters(this: object) {
-			return viewTypeAliasStatement$typeParameters$native.call(this as RecordHandle);
-		},
-		value(this: object) {
-			return viewTypeAliasStatement$value$native.call(this as RecordHandle);
-		}
-	}),
-	[TSKindId.ClassDefinition]: Object.freeze({
-		typeParameters(this: object) {
-			return viewClassDefinition$typeParameters$native.call(this as RecordHandle);
-		}
-	}),
-	[TSKindId.TypeParameter]: Object.freeze({
-		types(this: object) {
-			return viewTypeParameter$types$native.call(this as RecordHandle);
-		}
-	}),
-	[TSKindId.ArgumentList]: Object.freeze({
-		arguments(this: object) {
-			return viewArgumentList$arguments$native.call(this as RecordHandle);
-		}
-	}),
-	[TSKindId.CaseAsPattern]: Object.freeze({
-		casePattern(this: object) {
-			return viewCaseAsPattern$casePattern$native.call(this as RecordHandle);
-		}
-	}),
-	[TSKindId.DictPattern]: Object.freeze({
-		elements(this: object) {
-			return viewDictPattern$elements$native.call(this as RecordHandle);
-		}
-	}),
-	[TSKindId.KeyValuePattern]: Object.freeze({
-		value(this: object) {
-			return viewKeyValuePattern$value$native.call(this as RecordHandle);
-		}
-	}),
-	[TSKindId.ClassPattern]: Object.freeze({
-		arguments(this: object) {
-			return viewClassPattern$arguments$native.call(this as RecordHandle);
-		}
-	}),
-	[TSKindId.TuplePattern]: Object.freeze({
-		elements(this: object) {
-			return viewTuplePattern$elements$native.call(this as RecordHandle);
-		}
-	}),
-	[TSKindId.ListPattern]: Object.freeze({
-		elements(this: object) {
-			return viewListPattern$elements$native.call(this as RecordHandle);
-		}
-	}),
-	[TSKindId.TypedDefaultParameter]: Object.freeze({
-		type(this: object) {
-			return viewTypedDefaultParameter$type$native.call(this as RecordHandle);
-		}
-	}),
-	[TSKindId.Lambda]: Object.freeze({
-		parameters(this: object) {
-			return viewLambda$parameters$native.call(this as RecordHandle);
-		}
-	}),
-	[TSKindId.Subscript]: Object.freeze({
-		index(this: object) {
-			return viewSubscript$index$native.call(this as RecordHandle);
-		}
-	}),
-	[TSKindId.TypedParameter]: Object.freeze({
-		type(this: object) {
-			return viewTypedParameter$type$native.call(this as RecordHandle);
-		}
-	}),
-	[TSKindId.GenericType]: Object.freeze({
-		typeParameter(this: object) {
-			return viewGenericType$typeParameter$native.call(this as RecordHandle);
-		}
-	}),
-	[TSKindId.UnionType]: Object.freeze({
-		types(this: object) {
-			return viewUnionType$types$native.call(this as RecordHandle);
-		}
-	}),
-	[TSKindId.ConstrainedType]: Object.freeze({
-		baseType(this: object) {
-			return viewConstrainedType$baseType$native.call(this as RecordHandle);
-		},
-		constraint(this: object) {
-			return viewConstrainedType$constraint$native.call(this as RecordHandle);
-		}
-	}),
-	[TSKindId.List]: Object.freeze({
-		elements(this: object) {
-			return viewList$elements$native.call(this as RecordHandle);
-		}
-	}),
-	[TSKindId.Set]: Object.freeze({
-		elements(this: object) {
-			return viewSet$elements$native.call(this as RecordHandle);
-		}
-	}),
-	[TSKindId.Tuple]: Object.freeze({
-		elements(this: object) {
-			return viewTuple$elements$native.call(this as RecordHandle);
-		}
-	}),
-	[TSKindId.Dictionary]: Object.freeze({
-		elements(this: object) {
-			return viewDictionary$elements$native.call(this as RecordHandle);
-		}
-	}),
-	[TSKindId.ListComprehension]: Object.freeze({
-		clauses(this: object) {
-			return viewListComprehension$clauses$native.call(this as RecordHandle);
-		}
-	}),
-	[TSKindId.DictionaryComprehension]: Object.freeze({
-		clauses(this: object) {
-			return viewDictionaryComprehension$clauses$native.call(this as RecordHandle);
-		}
-	}),
-	[TSKindId.SetComprehension]: Object.freeze({
-		clauses(this: object) {
-			return viewSetComprehension$clauses$native.call(this as RecordHandle);
-		}
-	}),
-	[TSKindId.GeneratorExpression]: Object.freeze({
-		clauses(this: object) {
-			return viewGeneratorExpression$clauses$native.call(this as RecordHandle);
-		}
-	}),
-	[TSKindId.WithClauseWithItems]: Object.freeze({
-		items(this: object) {
-			return viewWithClauseWithItems$items$native.call(this as RecordHandle);
-		}
-	}),
-	[TSKindId.Types]: Object.freeze({
-		items(this: object) {
-			return viewTypes$items$native.call(this as RecordHandle);
-		}
-	}),
-	[TSKindId.TypeParams]: Object.freeze({
-		items(this: object) {
-			return viewTypeParams$items$native.call(this as RecordHandle);
-		}
-	}),
-	[TSKindId.PrintStatementChevron]: Object.freeze({
-		chevron(this: object) {
-			return viewPrintStatementChevron$chevron$native.call(this as RecordHandle);
-		},
-		arguments(this: object) {
-			return viewPrintStatementChevron$arguments$native.call(this as RecordHandle);
-		}
-	}),
-	[TSKindId.PrintStatementPlain]: Object.freeze({
-		arguments(this: object) {
-			return viewPrintStatementPlain$arguments$native.call(this as RecordHandle);
-		}
-	}),
-	[TSKindId.ClassPatternArguments]: Object.freeze({
-		items(this: object) {
-			return viewClassPatternArguments$items$native.call(this as RecordHandle);
-		}
-	}),
-	[TSKindId.ParenthesizedImportList]: Object.freeze({
-		importList(this: object) {
-			return viewParenthesizedImportList$importList$native.call(this as RecordHandle);
-		}
-	}),
-	[TSKindId.AssignmentUninitialized]: Object.freeze({
-		type(this: object) {
-			return viewAssignmentUninitialized$type$native.call(this as RecordHandle);
-		}
-	}),
-	[TSKindId.AssignmentTyped]: Object.freeze({
-		type(this: object) {
-			return viewAssignmentTyped$type$native.call(this as RecordHandle);
-		}
-	}),
-	[TSKindId.WithClauseBare]: Object.freeze({
-		items(this: object) {
-			return viewWithClauseBare$items$native.call(this as RecordHandle);
-		}
-	}),
-	[TSKindId.WithClauseParenthesized]: Object.freeze({
-		withItems(this: object) {
-			return viewWithClauseParenthesized$withItems$native.call(this as RecordHandle);
-		}
-	}),
-	[TSKindId.SuiteInline]: Object.freeze({
-		statements(this: object) {
-			return viewSuiteInline$statements$native.call(this as RecordHandle);
-		}
-	}),
-	[TSKindId.SuiteBlock]: Object.freeze({
-		block(this: object) {
-			return viewSuiteBlock$block$native.call(this as RecordHandle);
-		}
-	}),
-	[TSKindId.CaseListPattern]: Object.freeze({
-		elements(this: object) {
-			return viewCaseListPattern$elements$native.call(this as RecordHandle);
-		}
-	}),
-	[TSKindId.CaseTuplePattern]: Object.freeze({
-		elements(this: object) {
-			return viewCaseTuplePattern$elements$native.call(this as RecordHandle);
-		}
-	}),
-	[TSKindId.CaseParenthesizedPattern]: Object.freeze({
-		pattern(this: object) {
-			return viewCaseParenthesizedPattern$pattern$native.call(this as RecordHandle);
-		}
-	}),
-	[TSKindId.DecoratorCall]: Object.freeze({
-		arguments(this: object) {
-			return viewDecoratorCall$arguments$native.call(this as RecordHandle);
-		}
-	}),
-	[TSKindId.TypeParamTypeVar]: Object.freeze({
-		bounds(this: object) {
-			return viewTypeParamTypeVar$bounds$native.call(this as RecordHandle);
-		},
-		default(this: object) {
-			return viewTypeParamTypeVar$default$native.call(this as RecordHandle);
-		}
-	}),
-	[TSKindId.TypeParamTypeVarTuple]: Object.freeze({
-		default(this: object) {
-			return viewTypeParamTypeVarTuple$default$native.call(this as RecordHandle);
-		}
-	}),
-	[TSKindId.TypeParamParamSpec]: Object.freeze({
-		default(this: object) {
-			return viewTypeParamParamSpec$default$native.call(this as RecordHandle);
-		}
-	}),
-	[TSKindId.ConstructorDeclaration]: Object.freeze({
-		typeParameters(this: object) {
-			return viewConstructorDeclaration$typeParameters$native.call(this as RecordHandle);
-		},
-		parameters(this: object) {
-			return viewConstructorDeclaration$parameters$native.call(this as RecordHandle);
-		},
-		returnType(this: object) {
-			return viewConstructorDeclaration$returnType$native.call(this as RecordHandle);
-		}
-	}),
-	[TSKindId.SuiteBlockClassDeclaration]: Object.freeze({
-		blockClassDeclaration(this: object) {
-			return viewSuiteBlockClassDeclaration$blockClassDeclaration$native.call(this as RecordHandle);
-		}
-	}),
-	[TSKindId.MethodDeclaration]: Object.freeze({
-		typeParameters(this: object) {
-			return viewMethodDeclaration$typeParameters$native.call(this as RecordHandle);
-		},
-		parameters(this: object) {
-			return viewMethodDeclaration$parameters$native.call(this as RecordHandle);
-		},
-		returnType(this: object) {
-			return viewMethodDeclaration$returnType$native.call(this as RecordHandle);
-		}
-	})
-});
-
-/** The wrapped root of a whole-source parse: what `engine.parse()` returns. */
+/** The root of a whole-source parse: what `engine.parse()` returns. */
 export type ModuleTree = EmptyModule.Parsed & ParsedRoot;
 
-/** The node `data` is shown as: a record's handle, or the view of data an object engine stores. */
-export function wrapNode(
+/** The node `data` is shown as: a record's view, or the view of a leaf's data. */
+export function viewNode(
 	data: _UntypedNode & { readonly $type: TSKindId.Module } & ParsedRoot,
 	tree: TreeHandle
 ): ModuleTree;
-export function wrapNode<D extends _UntypedNode & { readonly $type: keyof T.ParsedByKindId }>(
+export function viewNode<D extends _UntypedNode & { readonly $type: keyof T.ParsedByKindId }>(
 	data: D,
 	tree: TreeHandle
 ): T.ParsedByKindId[D['$type'] & keyof T.ParsedByKindId] & Pick<D, Extract<keyof D, keyof ParsedRoot>>;
-export function wrapNode(data: _UntypedNode, tree: TreeHandle): unknown;
-export function wrapNode(data: _UntypedNode, tree: TreeHandle): unknown {
+export function viewNode(data: _UntypedNode, tree: TreeHandle): unknown;
+export function viewNode(data: _UntypedNode, tree: TreeHandle): unknown {
 	return inTreeEngine(tree, () =>
 		isRecordPosition(data)
-			? (viewRecord(data, tree) ?? wrapNode(rowData(data) as _UntypedNode, tree))
+			? (viewRecord(data, tree) ?? viewNode(rowData(data) as _UntypedNode, tree))
 			: viewInScope(data as NodeData)
 	);
 }

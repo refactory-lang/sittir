@@ -45,14 +45,14 @@ import {
 	handleDispose
 } from '@sittir/common/utils';
 import type { BuiltText, BuiltViews, LeafSite, Link, TreeHandle } from '@sittir/common/utils';
-import * as D from './data.js';
+import * as D from '../factories/data.js';
 
 import {
 	type _ReservedWord_buildIdentifier,
 	_delimited_buildBlockComment,
 	_delimited_buildCharacterLiteralEscapedSimple,
 	_delimited_buildStringLiteralTextBlock
-} from './data.js';
+} from '../factories/data.js';
 
 export function buildProgram(): T.EmptyProgram;
 export function buildProgram<

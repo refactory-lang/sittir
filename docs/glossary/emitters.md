@@ -8908,11 +8908,39 @@ The `: T.<Kind>.Parsed` annotation on a wrap's signature, or an empty string whe
 
 ### `packages/codegen/src/emitters/wrap.ts::WrapEmitter::finalize`
 
-Assembles the wrap module: the imports `pruneUnusedImports` leaves, `ParsedOfData` (a node's `$type` mapped to its wrapped surface through `T.ParsedByKindId`, the data type itself for a kind that map does not have), every kind's record view, `viewSlot` and `viewSlots` (`childSlot` and `childItems` over a cell, with this module's `wrapNode`), `viewRecord`, `nativeSlots` and `wrapNode`.
+`records/views.ts`, the views of arena storage's records: the imports `pruneUnusedImports` leaves, `ParsedOfData` (a node's `$type` mapped to its viewed surface through `T.ParsedByKindId`, the data type itself for a kind that map does not have), every kind's record view with its native slot readers, `viewSlot` and `viewSlots` (`childSlot` and `childItems` over a cell), `viewRecord` and `viewNode`. It imports nothing from `records/read.ts`.
 
-`hydrate` binds `@sittir/common`'s `hydrateWith` to `wrapNode`: a stored coordinate is read through `readNode` on the holder's tree and wrapped, a native node is wrapped, anything else (a kind id) is returned as it is. It is exported, so a tool that hydrates read data takes the same path as the accessors.
+`hydrate` binds `@sittir/common`'s `hydrateWith` to `viewNode`: a stored coordinate is read through `readNode` on the holder's tree and viewed, a native node is viewed, anything else (a kind id) is returned as it is. It is exported, so a tool that hydrates read data takes the same path as the accessors.
 
-`wrapNode` runs inside `inTreeEngine`, so a node is made under the engine that read its tree however long after the parse it is first reached. A record goes to its kind's view through `viewRecord`, a `switch` over the kind ids of `viewedKinds`. A record of a kind with no view (`recordStorageOf`) is read as its row's data (`rowData`). All data is shown by `viewNode`, a leaf's and an `ERROR`'s too. `wrapNode` has a narrowing overload: a `$type`-narrowed input (an `is.*` guard) resolves to that kind's wrapped surface, read through an indexed `D['$type']` so a guard-narrowed intersection reduces instead of unioning every constituent's discriminant.
+`viewNode` runs inside `inTreeEngine`, so a node is made under the engine that read its tree however long after the parse it is first reached. A record goes to its kind's view through `viewRecord`, a `switch` over the kind ids of `viewedKinds`. A record of a kind with no view (`recordStorageOf`) is read as its row's data (`rowData`). Data is shown by the view of the engine in scope (`viewInScope`). `viewNode` has a narrowing overload: a `$type`-narrowed input (an `is.*` guard) resolves to that kind's viewed surface, read through an indexed `D['$type']` so a guard-narrowed intersection reduces instead of unioning every constituent's discriminant.
+
+### `packages/codegen/src/emitters/wrap.ts::WrapEmitter::finalizeRead`
+
+`records/read.ts`, the module an arena engine loads: the record builders (`records/build.ts`), `viewRead` (`viewNode` of `records/views.ts`), `view` and `nativeSlot`. `view` shows data, which in arena storage is a leaf's: every kind with no record view is a leaf, so it is a `switch` over the leaf kinds alone, and an `ERROR`'s view.
+
+### `packages/codegen/src/emitters/wrap.ts::WrapEmitter::finalizeObjectRead`
+
+`objects/read.ts`, the module an object engine loads: `view` (`viewNode` of `objects/views.ts`), `viewRead`, which shows what a read of an object engine's tree gives (plain data, never a record) by the view of the engine in scope, and `nativeSlot`, whose readers take the stored wrapper (`storedSlotRead`) with the storage key written in.
+
+### `packages/codegen/src/emitters/wrap.ts::HoistedKind`
+
+A viewed kind that has slots whose accessors go on through a wrapper, with those slots and every kind id its view is reached by: both `nativeSlot` switches are written from these.
+
+### `packages/codegen/src/emitters/wrap.ts::viewPrefix`
+
+The name a kind's record view functions start with.
+
+### `packages/codegen/src/emitters/wrap.ts::objectPrefix`
+
+The name a kind's object storage functions start with.
+
+### `packages/codegen/src/emitters/wrap.ts::nativeReaderName`
+
+The name of the function that reads a slot as the tree stores it.
+
+### `packages/codegen/src/emitters/wrap.ts::nativeSlotLines`
+
+A storage's `nativeSlot(kind, accessor)`: a `switch` on the kind id and then the accessor that returns the reader, `undefined` for a slot whose accessor returns what is stored. It is code rather than a table, so it is looked through only when a slot is asked for.
 
 ### `packages/codegen/src/emitters/wrap.ts::cellArgs`
 
@@ -13535,6 +13563,18 @@ The names of a kind's setters, in the order its `$with` lists them.
 ### `packages/codegen/src/emitters/node-members.ts::ObjectViewTable::lines`
 
 `objects/views.ts`'s declarations: each kind's view, in the order they were added, then `viewNode`, which shows data as its kind's view. `viewNode` is a `switch` over the kind ids of `viewedKinds`, with a comment naming each kind. The parser's error kind is tested after it, since its id lies far from the others and would keep V8 from a jump table. Data of a kind with no view is refused.
+
+### `packages/codegen/src/emitters/node-members.ts::ViewCall`
+
+One kind of a view `switch`: the call that shows it, its kind id entry and the name written beside the case.
+
+### `packages/codegen/src/emitters/node-members.ts::leafViewCalls`
+
+The view calls of the leaf kinds, which both storages' switches over data use.
+
+### `packages/codegen/src/emitters/node-members.ts::viewSwitchLines`
+
+A function that shows data as the node its `$type` says: a `switch` with the cases of one call together, then an `ERROR`'s view, then a refusal. Arena storage words its refusal for unwrapped read data, which is what reaches it: a compound there has a record view and no data view.
 
 ### `packages/codegen/src/emitters/viewed-kinds.ts::viewedKinds`
 

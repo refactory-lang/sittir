@@ -3190,9 +3190,9 @@ Variables take every access level: rust's `pub static A`, and a Go variable whos
 
 A native slot read: called on the node, returns the slot as the tree stores it.
 
-### `packages/types/src/query.ts::NativeSlots`
+### `packages/types/src/query.ts::NativeSlot`
 
-A tree's native slot reads, by kind id and accessor name.
+A storage's answer to which reader takes a slot as the tree stores it, by kind id and accessor name.
 
 ### `packages/types/src/query.ts::QueryModifiers::planOf`
 

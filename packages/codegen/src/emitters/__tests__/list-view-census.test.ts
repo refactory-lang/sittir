@@ -79,7 +79,7 @@ describe('every kind that reads as a list is stamped, wired and typed from one f
 			}
 			const named = views.map((node) => node.typeName).sort();
 			expect(listViewsIn(read(grammar, 'objects/views.ts'), /^(?:export )?function object(\w+)\$view\(/), 'objects/views.ts').toEqual(named);
-			expect(listViewsIn(read(grammar, 'wrap.ts'), /^function view(\w+)\(/), 'wrap.ts').toEqual(named);
+			expect(listViewsIn(read(grammar, 'records/views.ts'), /^function view(\w+)\(/), 'records/views.ts').toEqual(named);
 		});
 
 		it(`${grammar}: every slot that holds a list is stamped with its held kind's builder arguments and wired to its builder`, () => {

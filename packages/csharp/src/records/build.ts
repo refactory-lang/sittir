@@ -46,7 +46,7 @@ import {
 	handleDispose
 } from '@sittir/common/utils';
 import type { BuiltText, BuiltViews, LeafSite, Link, TreeHandle } from '@sittir/common/utils';
-import * as D from './data.js';
+import * as D from '../factories/data.js';
 
 import {
 	type _ReservedWord_buildIdentifier,
@@ -55,7 +55,7 @@ import {
 	_delimited_buildInterpolatedStringExpressionVerbatim,
 	_delimited_buildCharacterLiteralEscapedSimple,
 	_delimited_buildVerbatimStringLiteralText
-} from './data.js';
+} from '../factories/data.js';
 
 export function buildCompilationUnit(): T.EmptyCompilationUnit;
 export function buildCompilationUnit<

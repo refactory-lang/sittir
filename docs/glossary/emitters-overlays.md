@@ -718,7 +718,7 @@ A slot only a native reader reaches is read through `nativeSlots` where the modu
 
 ### `packages/codegen/src/emitters/pinned/portable-read-kit.ts::ReadImports`
 
-The modules an emitted read module imports from: the value helpers, and, where it uses them, the native slot readers and the path module.
+The modules an emitted read module imports from: the value helpers, and, where it uses it, the path module.
 
 ### `packages/codegen/src/emitters/pinned/portable-read-kit.ts::Reached`
 

@@ -18,7 +18,6 @@ describe('apiEmitInput', () => {
 			api: 'PythonAPI',
 			nodeType: 'PythonNode',
 			typeMap: 'PythonTypeMap',
-			rootTypeName: 'Module',
 			rootTreeTypeName: 'ModuleTree',
 			rootKinds: [108],
 			builderModes: [

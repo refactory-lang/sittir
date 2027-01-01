@@ -4135,7 +4135,7 @@ function foreignValue(value: unknown): string {
 	if (typeof value !== 'object' || value === null) return `a ${typeof value}`;
 	const kind = (value as { readonly $type?: unknown }).$type;
 	if (typeof kind !== 'number') return `an object with keys ${Object.keys(value).slice(0, 6).join(', ')}`;
-	if (coordinateOf(value) !== undefined) return `a node of kind ${kind} read from a tree`;
+	if (coordinateOf(value) !== undefined) return `a node of kind ${kind} read from a tree: parse the source with engine.parse`;
 	return `an object node of kind ${kind}`;
 }
 

@@ -198,7 +198,7 @@ export interface ObjectView {
 	readonly verbatim: boolean;
 }
 
-const VIEW_PARAMETERS = ['data: NodeData', 'handle: EngineHandle | undefined', 'route: ObjectLink | null'];
+export const VIEW_PARAMETERS = ['data: NodeData', 'handle: EngineHandle | undefined', 'route: ObjectLink | null'];
 const VIEW_ARGUMENTS = ['data', 'handle', 'route'];
 
 const givenParameters = (given: readonly string[]): string[] => given.map((name) => `${name}?: unknown`);
@@ -290,28 +290,41 @@ export class ObjectViewTable {
 	}
 
 	lines({ nodes, leaves }: ViewedKinds): string[] {
-		const labels = new Map<string, string[]>();
-		const label = (call: string, { id }: KindEnumEntry, name: string): void => {
-			labels.set(call, [...(labels.get(call) ?? []), `    case ${id} /* ${name} */:`]);
-		};
-		for (const { entry, node } of nodes) {
+		const calls = nodes.map(({ entry, node }): ViewCall => {
 			const { members, list } = this.#views.get(node.kind)!;
-			label(`${viewName(members)}(${[...VIEW_ARGUMENTS, ...(list?.given ?? [])].join(', ')})`, entry, node.typeName);
-		}
-		for (const { entry, interior } of leaves) label(`${interior ? 'interiorLeafView' : 'leafView'}(${VIEW_ARGUMENTS.join(', ')})`, entry, entry.member);
+			return { call: `${viewName(members)}(${[...VIEW_ARGUMENTS, ...(list?.given ?? [])].join(', ')})`, entry, name: node.typeName };
+		});
 		const views = [...this.#views.values()];
 		const given = [...new Set(views.flatMap((view) => view.list?.given ?? []))];
 		return [
 			...views.flatMap((view) => objectViewLines(view, this.#built.has(view.members))),
-			`export function viewNode(${[...VIEW_PARAMETERS, ...givenParameters(given)].join(', ')}): object {`,
-			'  switch (data.$type) {',
-			...[...labels].flatMap(([call, cases]) => [...cases, `      return ${call};`]),
-			'  }',
-			`  if (data.$type === ERROR_KIND_ID) return errorView(${VIEW_ARGUMENTS.join(', ')});`,
-			'  throw new Error(`no view shows a node of kind ${data.$type}`);',
-			'}'
+			...viewSwitchLines('viewNode', [...VIEW_PARAMETERS, ...givenParameters(given)], [...calls, ...leafViewCalls(leaves)])
 		];
 	}
+}
+
+export interface ViewCall {
+	readonly call: string;
+	readonly entry: KindEnumEntry;
+	readonly name: string;
+}
+
+export function leafViewCalls(leaves: ViewedKinds['leaves']): ViewCall[] {
+	return leaves.map(({ entry, interior }) => ({ call: `${interior ? 'interiorLeafView' : 'leafView'}(${VIEW_ARGUMENTS.join(', ')})`, entry, name: entry.member }));
+}
+
+export function viewSwitchLines(name: string, parameters: readonly string[], calls: readonly ViewCall[], refusal = 'no view shows a node of kind ${data.$type}'): string[] {
+	const labels = new Map<string, string[]>();
+	for (const { call, entry, name: kind } of calls) labels.set(call, [...(labels.get(call) ?? []), `    case ${entry.id} /* ${kind} */:`]);
+	return [
+		`export function ${name}(${parameters.join(', ')}): object {`,
+		'  switch (data.$type) {',
+		...[...labels].flatMap(([call, cases]) => [...cases, `      return ${call};`]),
+		'  }',
+		`  if (data.$type === ERROR_KIND_ID) return errorView(${VIEW_ARGUMENTS.join(', ')});`,
+		`  throw new Error(\`${refusal}\`);`,
+		'}'
+	];
 }
 
 const readGroupName = (slot: string): string => `readGroup_${slot}`;

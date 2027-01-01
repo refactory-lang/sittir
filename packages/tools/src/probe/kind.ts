@@ -34,7 +34,7 @@
  *
  * With `--baseline <dir>`:
  *   - `baseline`: same shape as the top-level report, computed via the
- *                 baseline dir's `src/wrap.ts` + `templates/` (and optionally
+ *                 baseline dir's `src/records/views.ts` + `templates/` (and optionally
  *                 `.sittir/parser.wasm` with `--baseline-parser`).
  *   - `compare`:  `{ renderedEqual, renderedLenDelta, astShapeEqual,
  *                   inputAstShapeEqual, summary }` — quick verdict on
@@ -87,7 +87,7 @@ import {
 	materializeDetached,
 	loadSlotAccessorOf,
 	type SlotAccessorOf,
-	readNodeOf,
+	readNodeOf, readersOver,
 	findWrappedNode,
 	walkWrappedTree,
 	type TypedNode,
@@ -489,7 +489,7 @@ export async function probe(
 		 *  diff. See `computeValidatorWrapDiag`. */
 		validatorReparse?: boolean;
 		/** Absolute or repo-relative path to a baseline package dir
-		 *  (e.g. `packages/rust-baseline`). When set, swaps wrap.ts
+		 *  (e.g. `packages/rust-baseline`). When set, swaps records/views.ts
 		 *  + templates/ resolution to that dir for this probe pass.
 		 *  See `--baseline` CLI flag. */
 		baselineDir?: string;
@@ -500,7 +500,7 @@ export async function probe(
 		logParse?: boolean;
 		/** Which render engine renders the UntypedNode:
 		 *    - `js`: parse via web-tree-sitter wasm, read via
-		 *                    `<lang>/src/wrap.ts:readNode`, render
+		 *                    `<lang>/src/records/views.ts:readNode`, render
 		 *                    rendered through the native engine.
 		 *    - `native`:     parse via `@sittir/<lang>-native`'s
 		 *                    embedded `tree_sitter` Rust crate (no
@@ -554,7 +554,7 @@ export async function probe(
 	const readNode = opts.noWrap
 		? null
 		: opts.baselineDir
-			? await readNodeOfPath(resolveBaselinePath(opts.baselineDir, 'src/wrap.ts'))
+			? await readNodeOfPath(resolveBaselinePath(opts.baselineDir, 'src/records/views.ts'), resolveBaselinePath(opts.baselineDir, 'src/objects/views.ts'))
 			: await readNodeOf(grammar);
 	const root = readNode ? readNode(handle, undefined, Infinity) : handle.read?.(0, Infinity);
 	let untypedNode: unknown = root;
@@ -938,23 +938,19 @@ async function renderUntypedNodeNative(grammar: string, untypedNode: unknown): P
 	return engine.render(plainCopy(untypedNode) as AnyUntypedNode).toString();
 }
 
-/** @internal — load `readNode` from an explicit `src/wrap.ts`
- *  path. Mirrors `readNodeOf` in `validate/common.ts` but
- *  without the kind-name registry — caller passes the absolute path. */
+/** @internal — load `readNode` from an explicit baseline's view modules.
+ *  Mirrors `readNodeOf` in `validate/common.ts` but without the kind-name
+ *  registry — caller passes the absolute paths. */
 async function readNodeOfPath(
-	wrapTsPath: string
+	recordsPath: string,
+	objectsPath: string
 ): Promise<((tree: TreeHandle, coordinate?: NodeCoordinate, depth?: number) => unknown) | null> {
 	try {
-		const mod = (await import(wrapTsPath)) as {
-			wrapNode?: (data: unknown, tree: TreeHandle) => unknown;
-			hydrate?: (value: unknown, tree: TreeHandle, depth?: number) => unknown;
-		};
-		const { wrapNode, hydrate } = mod;
-		if (wrapNode === undefined || hydrate === undefined) return null;
-		return (tree, coordinate, depth) =>
-			coordinate === undefined ? wrapNode(tree.read!(0, depth), tree) : hydrate(coordinate, tree, depth);
+		const [records, objects] = (await Promise.all([import(recordsPath), import(objectsPath)])) as Parameters<typeof readersOver>;
+		if (records.viewNode === undefined || objects.viewNode === undefined) return null;
+		return readersOver(records, objects).read;
 	} catch (e) {
-		process.stderr.write(`probe-kind: failed to load baseline wrap module at ${wrapTsPath}: ${(e as Error).message}\n`);
+		process.stderr.write(`probe-kind: failed to load the baseline views at ${recordsPath}: ${(e as Error).message}\n`);
 		return null;
 	}
 }

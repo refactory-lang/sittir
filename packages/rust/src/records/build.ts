@@ -47,9 +47,9 @@ import {
 	handleDispose
 } from '@sittir/common/utils';
 import type { BuiltText, BuiltViews, LeafSite, Link, TreeHandle } from '@sittir/common/utils';
-import * as D from './data.js';
+import * as D from '../factories/data.js';
 
-import { _delimited_buildBlockComment } from './data.js';
+import { _delimited_buildBlockComment } from '../factories/data.js';
 
 export function buildSourceFile(): T.EmptySourceFile;
 export function buildSourceFile<

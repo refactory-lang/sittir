@@ -119,7 +119,7 @@ export interface QueryHooks {
 	readonly membership: KindMembership;
 	readonly kindTest: KindTest;
 	readonly kindName: (kind: number) => string | undefined;
-	readonly wrap: (data: unknown, tree: unknown) => unknown;
+	readonly viewRead: (data: object, tree: TreeHandle) => unknown;
 	readonly view: ViewNode;
 }
 
@@ -961,7 +961,7 @@ function recordEntries({ items, prefixes, routes }: Pick<DescendantBatch, 'items
 		if (named.$site !== undefined) {
 			const kind = '$textRef' in named ? arena.textRefFields(named.$textRef).kind : named.$type;
 			const link = linkOf(route);
-			if (isRead) return { kind, address, node: undefined, hydrate: () => inTreeEngine(tree, () => hydrateWith(arena.named(named, link), tree, hooks.wrap)) };
+			if (isRead) return { kind, address, node: undefined, hydrate: () => inTreeEngine(tree, () => hydrateWith(arena.named(named, link), tree, hooks.viewRead)) };
 			if (!('$textRef' in named)) throw new Error(`a part of a changed tree names the node of kind ${kind} at ${node} with no text`);
 			const stored = leafIn(arena, named.$textRef, kind, node, link, ...named.$site);
 			return { kind, address: undefined, node: undefined, stored, hydrate: () => inTreeEngine(tree, stored.view) };

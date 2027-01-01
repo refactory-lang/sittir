@@ -46,9 +46,9 @@ import {
 	handleDispose
 } from '@sittir/common/utils';
 import type { BuiltText, BuiltViews, LeafSite, Link, TreeHandle } from '@sittir/common/utils';
-import * as D from './data.js';
+import * as D from '../factories/data.js';
 
-import { type _ReservedWord_buildIdentifier } from './data.js';
+import { type _ReservedWord_buildIdentifier } from '../factories/data.js';
 
 export function buildModule(): T.EmptyModule;
 export function buildModule<A extends Admit<T.Statement[]>>(...children: A & RefuseUndeclared<A>): T.Module.Bound;

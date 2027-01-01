@@ -34,7 +34,7 @@ const LISTS = {
 };
 
 describe('the strict builders, the setters and the readers walk no list', () => {
-	it.each(allGrammars().flatMap((grammar) => ['objects/build.ts', 'objects/views.ts', 'factories/records.ts', 'factories/overlays/routes.ts', 'wrap.ts'].map((file) => [grammar, file] as const)))('%s: %s', async (grammar, file) => {
+	it.each(allGrammars().flatMap((grammar) => ['objects/build.ts', 'objects/views.ts', 'objects/read.ts', 'records/build.ts', 'records/views.ts', 'records/read.ts', 'factories/overlays/routes.ts'].map((file) => [grammar, file] as const)))('%s: %s', async (grammar, file) => {
 		const source = readFileSync(join(grammarPackageDir(grammar), 'src', file), 'utf8');
 		const { code } = await transform(source, { loader: 'ts', target: 'esnext', minifySyntax: false });
 		const flat = code.replace(/\s+/g, ' ').replace(/\[ /g, '[').replace(/ \]/g, ']');

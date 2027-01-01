@@ -10,7 +10,7 @@ const Q11 = [
 	{ lang: 'rust', names: ['buildConstBlock', 'buildUnsafeBlock', 'buildTryBlock'] }
 ] as const;
 
-const STORAGES = { objects: 'objects/build.ts', records: 'factories/records.ts' } as const;
+const STORAGES = { objects: 'objects/build.ts', records: 'records/build.ts' } as const;
 
 const OPTIONS = { marker: 'kept' };
 

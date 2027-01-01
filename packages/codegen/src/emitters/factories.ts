@@ -97,12 +97,12 @@ function utilsImportLine(names: readonly string[]): string {
 
 type BuilderModule = Backend['name'] | 'objectViews' | 'data' | 'setters';
 
-const FACTORIES_FROM: Readonly<Record<BuilderModule, string>> = { objects: '../factories', objectViews: '../factories', records: '.', setters: '.', drafts: '../factories', data: '.' };
+const FACTORIES_FROM: Readonly<Record<BuilderModule, string>> = { objects: '../factories', objectViews: '../factories', records: '../factories', setters: '.', drafts: '../factories', data: '.' };
 
 const MODULE_IMPORTS: Readonly<Record<BuilderModule, readonly string[]>> = {
 	objects: ["import * as D from '../factories/data.js';"],
 	objectViews: [],
-	records: [`import type { ${RECORD_VIEW_TYPES.join(', ')} } from '@sittir/common/utils';`, "import * as D from './data.js';"],
+	records: [`import type { ${RECORD_VIEW_TYPES.join(', ')} } from '@sittir/common/utils';`, "import * as D from '../factories/data.js';"],
 	setters: ["import type { RecordHandle } from '@sittir/common/utils';", "import * as D from './data.js';"],
 	drafts: ["import { stageLeaf, stageNode } from '@sittir/common/utils';", "import * as D from '../factories/data.js';", "import * as R from '../factories/raw.js';"],
 	data: []

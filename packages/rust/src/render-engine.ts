@@ -3,7 +3,7 @@
  * Render-only engine for @sittir/rust.
  *
  * Renders and edits node DATA. It imports no
- * wrapper: a `parse()` surface here would pull `wrap.js` into every render.
+ * wrapper: a `parse()` surface here would pull node views into every render.
  * Parsing lives in `api.ts` (the `wrap` hook) because parsing is the half that
  * needs the wrapper.
  *

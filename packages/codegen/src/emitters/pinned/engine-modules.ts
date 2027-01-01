@@ -87,7 +87,7 @@ export function emitRenderEngine(builders: B, input: RenderEngineEmitInput, pin:
 					`Render-only engine for @sittir/${grammar}.`,
 					'',
 					'Renders and edits node DATA. It imports no',
-					'wrapper: a `parse()` surface here would pull `wrap.js` into every render.',
+					'wrapper: a `parse()` surface here would pull node views into every render.',
 					'Parsing lives in `api.ts` (the `wrap` hook) because parsing is the half that',
 					'needs the wrapper.',
 					'',
@@ -622,7 +622,6 @@ export function emitApi(builders: B, input: ApiEmitInput, pin: string, kinds: Pi
 		api,
 		nodeType,
 		typeMap,
-		rootTypeName,
 		rootTreeTypeName,
 		builderModes,
 		commentCoercer,
@@ -737,7 +736,8 @@ export function emitApi(builders: B, input: ApiEmitInput, pin: string, kinds: Pi
 				)
 			)
 		),
-		pair('records', lambda([], call(t.import, str('./factories/records.js')))),
+		pair('records', lambda([], call(t.import, str('./records/read.js')))),
+		pair('objects', lambda([], call(t.import, str('./objects/read.js')))),
 		pair('draftBuilders', lambda([], call(t.import, str('./draft/build.js')))),
 		pair('setters', lambda([], call(t.import, str('./factories/setters.js')))),
 			pair('counts', lambda([], call(t.import, str('./factories/counts.js')))),
@@ -749,7 +749,6 @@ export function emitApi(builders: B, input: ApiEmitInput, pin: string, kinds: Pi
 		'querySlotKinds',
 		'visitStored',
 		'visitPlaces',
-		'nativeSlots',
 		'structure',
 		pair('membership', freeze(t.object('isMember', 'membersOf'))),
 		pair(
@@ -763,28 +762,6 @@ export function emitApi(builders: B, input: ApiEmitInput, pin: string, kinds: Pi
 				})
 			)
 		),
-		pair(
-			'wrap',
-			lambda(
-				['root', 'tree'],
-				call(
-					id('wrapNode'),
-					t.asExpression({
-						expression: id('root'),
-						type: t.andTypeExpression(`${rootTypeName}Root`, 'ParsedRoot')
-					}),
-					t.asExpression({ expression: id('tree'), type: 'TreeHandle' })
-				)
-			)
-		),
-		pair(
-			'hydrate',
-			lambda(
-				['node', 'tree'],
-				call(id('hydrate'), id('node'), t.asExpression({ expression: id('tree'), type: 'TreeHandle' }))
-			)
-		),
-		pair('view', id('viewNode')),
 		...bound.flatMap(({ build, project, structures }) => [
 			pair(
 				'portableModules',
@@ -804,8 +781,7 @@ export function emitApi(builders: B, input: ApiEmitInput, pin: string, kinds: Pi
 	const root = t.program({
 		statements: [
 			types('@sittir/types', 'IndentOption', 'KindTypes', 'LanguageAPI', 'LanguageHooks', ...bound.map(() => 'PortableSurfaceGuards')).$trivia.leading(header()),
-			types('@sittir/common/utils', 'TreeHandle'),
-			imported('@sittir/common/engine', specifier('nativeLanguageEngine'), typeSpecifier('ParsedRoot')),
+			imported('@sittir/common/engine', specifier('nativeLanguageEngine')),
 			...modeImports,
 			imported('./is.js', specifier('isMember'), specifier('membersOf'), typeSpecifier('is')),
 			...bound.flatMap(({ surface, query, build, map }) => [
@@ -819,16 +795,9 @@ export function emitApi(builders: B, input: ApiEmitInput, pin: string, kinds: Pi
 			types('./options.js', 'IndentChar', 'Options'),
 			values('./utils.js', 'querySlots', 'querySlotPaths', 'querySlotKinds', 'visitStored', 'visitPlaces', 'structure', 'triviaFacts'),
 			...factoryImports,
-			values('./objects/views.js', 'viewNode'),
 			values('./hash.js', 'RENDER_MODULE_HASH'),
-			imported('./render-engine.js', specifier('createRenderEngine'), typeSpecifier(`${rootTypeName}Root`)),
-			imported(
-				'./wrap.js',
-				specifier('wrapNode'),
-				specifier('hydrate'),
-				specifier('nativeSlots'),
-				typeSpecifier(rootTreeTypeName)
-			),
+			imported('./render-engine.js', specifier('createRenderEngine')),
+			types('./records/views.js', rootTreeTypeName),
 			t.exportStatementDefaultDeclaration({ content: apiType }),
 			t.exportStatementDefaultDeclaration({
 				content: t.lexicalDeclaration({

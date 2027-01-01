@@ -67,14 +67,14 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the engine modules through the
 			'\treadonly kindId: TSKindId;',
 			"import { RENDER_MODULE_HASH } from './hash.js';",
 			'renderModuleHash: RENDER_MODULE_HASH,',
-			'createNative: (options) => nativeLanguageEngine<RegexAPI, IndentChar>(createRenderEngine(options)),',
-			'wrap: (root, tree) => wrapNode(root as PatternRoot & ParsedRoot, tree as TreeHandle),',
+			'createNative: (options) => nativeLanguageEngine<RegexAPI, IndentChar>(createRenderEngine(options))',
+			"records: () => import('./records/read.js'),",
+			"objects: () => import('./objects/read.js'),",
 			'export const hooks: LanguageHooks<RegexAPI> = Object.freeze<LanguageHooks<RegexAPI>>({\n',
 			"setters: () => import('./factories/setters.js'),",
 			"resolveSlot: () => import('./factories/coerce.js').then((m) => m.resolveSlot),",
 			'trivia: triviaFacts,',
-			'rootKinds: Object.freeze([]),',
-			'hydrate: (node, tree) => hydrate(node, tree as TreeHandle),\n\tview: viewNode\n});\n'
+			'rootKinds: Object.freeze([]),'
 		])
 			expect(text).toContain(line);
 		expect(text).not.toContain('portable');

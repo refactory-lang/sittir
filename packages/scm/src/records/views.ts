@@ -33,27 +33,27 @@ import {
 } from '@sittir/common/utils';
 import type { NodeData, RecordHandle, RecordPosition, TreeHandle } from '@sittir/common/utils';
 import type { ParsedRoot } from '@sittir/common/engine';
-import type { AnyUntypedNode as _UntypedNode, NativeSlots } from '@sittir/types';
-import { TSKindId } from './kinds.js';
-import type { EmptyProgram } from './types.js';
-import type * as T from './types-internal.js';
-import * as W from './factories/with.js';
+import type { AnyUntypedNode as _UntypedNode } from '@sittir/types';
+import { TSKindId } from '../kinds.js';
+import type { EmptyProgram } from '../types.js';
+import type * as T from '../types-internal.js';
+import * as W from '../factories/with.js';
 
 export type ParsedOfData<D> = D extends { readonly $type: infer Id }
 	? Id extends keyof T.ParsedByKindId
 		? T.ParsedByKindId[Id]
 		: D
 	: D;
-const _wrap = (data: object, tree: TreeHandle): unknown => wrapNode(data as _UntypedNode, tree);
-/** A stored value as an accessor returns it: a coordinate read `depth` levels down and wrapped, a node wrapped, anything else as it is. */
+const viewStored = (data: object, tree: TreeHandle): unknown => viewNode(data as _UntypedNode, tree);
+/** A stored value as an accessor returns it: a coordinate read `depth` levels down and viewed, a node viewed, anything else as it is. */
 export function hydrate<T>(value: T, tree: TreeHandle, depth?: number): ParsedOfData<T> {
-	return hydrateWith(value, tree, _wrap, depth) as ParsedOfData<T>;
+	return hydrateWith(value, tree, viewStored, depth) as ParsedOfData<T>;
 }
 function viewSlot<T>(view: RecordHandle, word: number, spellings?: Readonly<Record<string, string>>): ParsedOfData<T> {
-	return childSlot(view, word, _wrap, spellings) as ParsedOfData<T>;
+	return childSlot(view, word, viewStored, spellings) as ParsedOfData<T>;
 }
 function viewSlots<T>(view: RecordHandle, word: number, run: boolean): readonly ParsedOfData<T>[] {
-	return childItems(view, word, run, _wrap) as readonly ParsedOfData<T>[];
+	return childItems(view, word, run, viewStored) as readonly ParsedOfData<T>[];
 }
 
 function viewProgram$definitions(this: RecordHandle) {
@@ -174,7 +174,7 @@ function viewString$stringContent(this: RecordHandle) {
 		true
 	);
 }
-function viewString$stringContent$native(this: RecordHandle) {
+export function viewString$stringContent$native(this: RecordHandle) {
 	return viewSlot<T.StringContent | undefined>(this, 2);
 }
 function viewString(data: RecordPosition, tree: TreeHandle): T.String.Parsed {
@@ -216,7 +216,7 @@ function viewImmediateString$stringContent(this: RecordHandle) {
 		true
 	);
 }
-function viewImmediateString$stringContent$native(this: RecordHandle) {
+export function viewImmediateString$stringContent$native(this: RecordHandle) {
 	return viewSlot<T.StringContent | undefined>(this, 2);
 }
 function viewImmediateString(data: RecordPosition, tree: TreeHandle): T.ImmediateString.Parsed {
@@ -591,7 +591,7 @@ function viewPredicate$parameters(this: RecordHandle) {
 		true
 	);
 }
-function viewPredicate$parameters$native(this: RecordHandle) {
+export function viewPredicate$parameters$native(this: RecordHandle) {
 	return viewSlot<T.Parameters | undefined>(this, 5);
 }
 function viewPredicate(data: RecordPosition, tree: TreeHandle): T.Predicate.Parsed {
@@ -1009,41 +1009,23 @@ function viewRecord(data: RecordPosition, tree: TreeHandle): object | undefined 
 	return undefined;
 }
 
-export const nativeSlots: NativeSlots = Object.freeze({
-	[TSKindId.String]: Object.freeze({
-		stringContent(this: object) {
-			return viewString$stringContent$native.call(this as RecordHandle);
-		}
-	}),
-	[TSKindId.ImmediateString]: Object.freeze({
-		stringContent(this: object) {
-			return viewImmediateString$stringContent$native.call(this as RecordHandle);
-		}
-	}),
-	[TSKindId.Predicate]: Object.freeze({
-		parameters(this: object) {
-			return viewPredicate$parameters$native.call(this as RecordHandle);
-		}
-	})
-});
-
-/** The wrapped root of a whole-source parse: what `engine.parse()` returns. */
+/** The root of a whole-source parse: what `engine.parse()` returns. */
 export type ProgramTree = EmptyProgram.Parsed & ParsedRoot;
 
-/** The node `data` is shown as: a record's handle, or the view of data an object engine stores. */
-export function wrapNode(
+/** The node `data` is shown as: a record's view, or the view of a leaf's data. */
+export function viewNode(
 	data: _UntypedNode & { readonly $type: TSKindId.Program } & ParsedRoot,
 	tree: TreeHandle
 ): ProgramTree;
-export function wrapNode<D extends _UntypedNode & { readonly $type: keyof T.ParsedByKindId }>(
+export function viewNode<D extends _UntypedNode & { readonly $type: keyof T.ParsedByKindId }>(
 	data: D,
 	tree: TreeHandle
 ): T.ParsedByKindId[D['$type'] & keyof T.ParsedByKindId] & Pick<D, Extract<keyof D, keyof ParsedRoot>>;
-export function wrapNode(data: _UntypedNode, tree: TreeHandle): unknown;
-export function wrapNode(data: _UntypedNode, tree: TreeHandle): unknown {
+export function viewNode(data: _UntypedNode, tree: TreeHandle): unknown;
+export function viewNode(data: _UntypedNode, tree: TreeHandle): unknown {
 	return inTreeEngine(tree, () =>
 		isRecordPosition(data)
-			? (viewRecord(data, tree) ?? wrapNode(rowData(data) as _UntypedNode, tree))
+			? (viewRecord(data, tree) ?? viewNode(rowData(data) as _UntypedNode, tree))
 			: viewInScope(data as NodeData)
 	);
 }

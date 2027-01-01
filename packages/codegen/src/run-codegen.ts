@@ -320,14 +320,21 @@ async function runCodegenInternal(opts: CodegenOptions, read: SourceFingerprint 
 	rmSync(join(factoriesDir, 'index.ts'), { force: true });
 	rmSync(join(factoriesDir, 'objects.ts'), { force: true });
 	rmSync(join(factoriesDir, 'draft.ts'), { force: true });
+	rmSync(join(factoriesDir, 'records.ts'), { force: true });
+	rmSync(join(outDir, 'wrap.ts'), { force: true });
 	const objectsDir = join(outDir, 'objects');
+	const recordsDir = join(outDir, 'records');
 	const draftDir = join(outDir, 'draft');
 	mkdirSync(objectsDir, { recursive: true });
+	mkdirSync(recordsDir, { recursive: true });
 	mkdirSync(draftDir, { recursive: true });
 	await writeFile(join(factoriesDir, 'raw.ts'), result.factoriesDispatch);
 	await writeFile(join(objectsDir, 'build.ts'), result.factories);
 	await writeFile(join(objectsDir, 'views.ts'), result.objectViews);
-	await writeFile(join(factoriesDir, 'records.ts'), result.factoriesRecords);
+	await writeFile(join(objectsDir, 'read.ts'), result.objectRead);
+	await writeFile(join(recordsDir, 'build.ts'), result.recordBuilders);
+	await writeFile(join(recordsDir, 'views.ts'), result.recordViews);
+	await writeFile(join(recordsDir, 'read.ts'), result.recordRead);
 	await writeFile(join(factoriesDir, 'setters.ts'), result.factoriesSetters);
 	await writeFile(join(factoriesDir, 'data.ts'), result.factoriesData);
 	await writeFile(join(factoriesDir, 'with.ts'), result.factoriesWith);
@@ -337,7 +344,6 @@ async function runCodegenInternal(opts: CodegenOptions, read: SourceFingerprint 
 	else await writeFile(join(factoriesDir, 'comments.ts'), result.comments);
 	await writeFile(join(factoriesDir, 'counts.ts'), result.factoriesCounts);
 	for (const [path, text] of Object.entries(result.builderNamespaceFiles)) await writeFile(join(outDir, path), text);
-	await writeFile(join(outDir, 'wrap.ts'), result.wrap);
 	await writeFile(join(outDir, 'utils.ts'), result.utils);
 	await writeFile(join(outDir, 'consts.ts'), result.consts);
 	await writeFile(join(outDir, 'options.ts'), result.options);
@@ -410,7 +416,6 @@ async function runCodegenInternal(opts: CodegenOptions, read: SourceFingerprint 
 	else await writeFile(join(outDir, OPTION_SLOTS_FILE), result.optionSlots);
 	if (result.portableTables !== undefined) {
 		const inputs = await portableModuleInputsOf(grammar, outDir, sittirDir, result.portableTables, {
-			natives: moduleSpecifier(PORTABLE_PROJECT_FILE, 'wrap.ts'),
 			paths: moduleSpecifier(PORTABLE_PROJECT_FILE, PORTABLE_PATHS_FILE),
 			is: moduleSpecifier(PORTABLE_QUERY_FILE, PORTABLE_IS_FILE)
 		});

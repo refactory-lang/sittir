@@ -64,7 +64,7 @@ function fakeLanguage(name: string) {
 				dispose: () => undefined
 			};
 		},
-		view: (data: object, handle: EngineHandle) => inEngine(handle, () => asRead(node({ ...data })))
+		objects: async () => ({ view: (data: object, handle: EngineHandle) => inEngine(handle, () => asRead(node({ ...data }))), viewRead: (data: object) => data, nativeSlot: () => undefined })
 	};
 	const language = { name, kinds: {}, load: async () => hooks, get is() { return is; } };
 	const is = languageGuards(

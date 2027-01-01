@@ -31,26 +31,26 @@ import {
 } from '@sittir/common/utils';
 import type { NodeData, RecordHandle, RecordPosition, TreeHandle } from '@sittir/common/utils';
 import type { ParsedRoot } from '@sittir/common/engine';
-import type { AnyUntypedNode as _UntypedNode, NativeSlots } from '@sittir/types';
-import { TSKindId } from './kinds.js';
-import type * as T from './types-internal.js';
-import * as W from './factories/with.js';
+import type { AnyUntypedNode as _UntypedNode } from '@sittir/types';
+import { TSKindId } from '../kinds.js';
+import type * as T from '../types-internal.js';
+import * as W from '../factories/with.js';
 
 export type ParsedOfData<D> = D extends { readonly $type: infer Id }
 	? Id extends keyof T.ParsedByKindId
 		? T.ParsedByKindId[Id]
 		: D
 	: D;
-const _wrap = (data: object, tree: TreeHandle): unknown => wrapNode(data as _UntypedNode, tree);
-/** A stored value as an accessor returns it: a coordinate read `depth` levels down and wrapped, a node wrapped, anything else as it is. */
+const viewStored = (data: object, tree: TreeHandle): unknown => viewNode(data as _UntypedNode, tree);
+/** A stored value as an accessor returns it: a coordinate read `depth` levels down and viewed, a node viewed, anything else as it is. */
 export function hydrate<T>(value: T, tree: TreeHandle, depth?: number): ParsedOfData<T> {
-	return hydrateWith(value, tree, _wrap, depth) as ParsedOfData<T>;
+	return hydrateWith(value, tree, viewStored, depth) as ParsedOfData<T>;
 }
 function viewSlot<T>(view: RecordHandle, word: number, spellings?: Readonly<Record<string, string>>): ParsedOfData<T> {
-	return childSlot(view, word, _wrap, spellings) as ParsedOfData<T>;
+	return childSlot(view, word, viewStored, spellings) as ParsedOfData<T>;
 }
 function viewSlots<T>(view: RecordHandle, word: number, run: boolean): readonly ParsedOfData<T>[] {
-	return childItems(view, word, run, _wrap) as readonly ParsedOfData<T>[];
+	return childItems(view, word, run, viewStored) as readonly ParsedOfData<T>[];
 }
 
 function viewPattern$content(this: RecordHandle) {
@@ -199,7 +199,7 @@ function viewLookaheadAssertion$pattern(this: RecordHandle) {
 		false
 	);
 }
-function viewLookaheadAssertion$pattern$native(this: RecordHandle) {
+export function viewLookaheadAssertion$pattern$native(this: RecordHandle) {
 	return viewSlot<T.Pattern>(this, 3);
 }
 function viewLookaheadAssertion(data: RecordPosition, tree: TreeHandle): T.LookaheadAssertion.Parsed {
@@ -245,7 +245,7 @@ function viewLookbehindAssertion$pattern(this: RecordHandle) {
 		false
 	);
 }
-function viewLookbehindAssertion$pattern$native(this: RecordHandle) {
+export function viewLookbehindAssertion$pattern$native(this: RecordHandle) {
 	return viewSlot<T.Pattern>(this, 3);
 }
 function viewLookbehindAssertion(data: RecordPosition, tree: TreeHandle): T.LookbehindAssertion.Parsed {
@@ -417,7 +417,7 @@ function viewAnonymousCapturingGroup$pattern(this: RecordHandle) {
 		false
 	);
 }
-function viewAnonymousCapturingGroup$pattern$native(this: RecordHandle) {
+export function viewAnonymousCapturingGroup$pattern$native(this: RecordHandle) {
 	return viewSlot<T.Pattern>(this, 2);
 }
 function viewAnonymousCapturingGroup(data: RecordPosition, tree: TreeHandle): T.AnonymousCapturingGroup.Parsed {
@@ -465,7 +465,7 @@ function viewNamedCapturingGroup$pattern(this: RecordHandle) {
 		false
 	);
 }
-function viewNamedCapturingGroup$pattern$native(this: RecordHandle) {
+export function viewNamedCapturingGroup$pattern$native(this: RecordHandle) {
 	return viewSlot<T.Pattern>(this, 4);
 }
 function viewNamedCapturingGroup(data: RecordPosition, tree: TreeHandle): T.NamedCapturingGroup.Parsed {
@@ -509,7 +509,7 @@ function viewNonCapturingGroup$pattern(this: RecordHandle) {
 		false
 	);
 }
-function viewNonCapturingGroup$pattern$native(this: RecordHandle) {
+export function viewNonCapturingGroup$pattern$native(this: RecordHandle) {
 	return viewSlot<T.Pattern>(this, 2);
 }
 function viewNonCapturingGroup(data: RecordPosition, tree: TreeHandle): T.NonCapturingGroup.Parsed {
@@ -1077,7 +1077,7 @@ function viewInlineFlagsGroupEnable$pattern(this: RecordHandle) {
 		false
 	);
 }
-function viewInlineFlagsGroupEnable$pattern$native(this: RecordHandle) {
+export function viewInlineFlagsGroupEnable$pattern$native(this: RecordHandle) {
 	return viewSlot<T.Pattern | undefined>(this, 3);
 }
 function viewInlineFlagsGroupEnable(data: RecordPosition, tree: TreeHandle): T.InlineFlagsGroupEnable.Parsed {
@@ -1126,7 +1126,7 @@ function viewInlineFlagsGroupToggle$pattern(this: RecordHandle) {
 		false
 	);
 }
-function viewInlineFlagsGroupToggle$pattern$native(this: RecordHandle) {
+export function viewInlineFlagsGroupToggle$pattern$native(this: RecordHandle) {
 	return viewSlot<T.Pattern | undefined>(this, 4);
 }
 function viewInlineFlagsGroupToggle(data: RecordPosition, tree: TreeHandle): T.InlineFlagsGroupToggle.Parsed {
@@ -1173,7 +1173,7 @@ function viewInlineFlagsGroupDisable$pattern(this: RecordHandle) {
 		false
 	);
 }
-function viewInlineFlagsGroupDisable$pattern$native(this: RecordHandle) {
+export function viewInlineFlagsGroupDisable$pattern$native(this: RecordHandle) {
 	return viewSlot<T.Pattern | undefined>(this, 3);
 }
 function viewInlineFlagsGroupDisable(data: RecordPosition, tree: TreeHandle): T.InlineFlagsGroupDisable.Parsed {
@@ -1271,66 +1271,23 @@ function viewRecord(data: RecordPosition, tree: TreeHandle): object | undefined 
 	return undefined;
 }
 
-export const nativeSlots: NativeSlots = Object.freeze({
-	[TSKindId.LookaheadAssertion]: Object.freeze({
-		pattern(this: object) {
-			return viewLookaheadAssertion$pattern$native.call(this as RecordHandle);
-		}
-	}),
-	[TSKindId.LookbehindAssertion]: Object.freeze({
-		pattern(this: object) {
-			return viewLookbehindAssertion$pattern$native.call(this as RecordHandle);
-		}
-	}),
-	[TSKindId.AnonymousCapturingGroup]: Object.freeze({
-		pattern(this: object) {
-			return viewAnonymousCapturingGroup$pattern$native.call(this as RecordHandle);
-		}
-	}),
-	[TSKindId.NamedCapturingGroup]: Object.freeze({
-		pattern(this: object) {
-			return viewNamedCapturingGroup$pattern$native.call(this as RecordHandle);
-		}
-	}),
-	[TSKindId.NonCapturingGroup]: Object.freeze({
-		pattern(this: object) {
-			return viewNonCapturingGroup$pattern$native.call(this as RecordHandle);
-		}
-	}),
-	[TSKindId.InlineFlagsGroupEnable]: Object.freeze({
-		pattern(this: object) {
-			return viewInlineFlagsGroupEnable$pattern$native.call(this as RecordHandle);
-		}
-	}),
-	[TSKindId.InlineFlagsGroupToggle]: Object.freeze({
-		pattern(this: object) {
-			return viewInlineFlagsGroupToggle$pattern$native.call(this as RecordHandle);
-		}
-	}),
-	[TSKindId.InlineFlagsGroupDisable]: Object.freeze({
-		pattern(this: object) {
-			return viewInlineFlagsGroupDisable$pattern$native.call(this as RecordHandle);
-		}
-	})
-});
-
-/** The wrapped root of a whole-source parse: what `engine.parse()` returns. */
+/** The root of a whole-source parse: what `engine.parse()` returns. */
 export type PatternTree = T.ParsedByKindId[TSKindId.Pattern] & ParsedRoot;
 
-/** The node `data` is shown as: a record's handle, or the view of data an object engine stores. */
-export function wrapNode(
+/** The node `data` is shown as: a record's view, or the view of a leaf's data. */
+export function viewNode(
 	data: _UntypedNode & { readonly $type: TSKindId.Pattern } & ParsedRoot,
 	tree: TreeHandle
 ): PatternTree;
-export function wrapNode<D extends _UntypedNode & { readonly $type: keyof T.ParsedByKindId }>(
+export function viewNode<D extends _UntypedNode & { readonly $type: keyof T.ParsedByKindId }>(
 	data: D,
 	tree: TreeHandle
 ): T.ParsedByKindId[D['$type'] & keyof T.ParsedByKindId] & Pick<D, Extract<keyof D, keyof ParsedRoot>>;
-export function wrapNode(data: _UntypedNode, tree: TreeHandle): unknown;
-export function wrapNode(data: _UntypedNode, tree: TreeHandle): unknown {
+export function viewNode(data: _UntypedNode, tree: TreeHandle): unknown;
+export function viewNode(data: _UntypedNode, tree: TreeHandle): unknown {
 	return inTreeEngine(tree, () =>
 		isRecordPosition(data)
-			? (viewRecord(data, tree) ?? wrapNode(rowData(data) as _UntypedNode, tree))
+			? (viewRecord(data, tree) ?? viewNode(rowData(data) as _UntypedNode, tree))
 			: viewInScope(data as NodeData)
 	);
 }

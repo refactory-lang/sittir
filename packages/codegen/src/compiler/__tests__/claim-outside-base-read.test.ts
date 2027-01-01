@@ -53,7 +53,7 @@ async function readsOf(language: Language, grammar: GrammarName, kindName: strin
 	const kind = nodes[0]!.$type;
 	const at = join(REPO_ROOT, 'packages', grammar);
 	const changed = { ...own, entries: { ...own.entries, [kind]: read.entries[kind]! } };
-	const { paths } = await portableModuleInputsOf(grammar, join(at, 'src'), join(at, '.sittir'), { read: changed, build }, { natives: join(at, 'src/wrap.ts'), paths: './paths.js', is: './is.js' });
+	const { paths } = await portableModuleInputsOf(grammar, join(at, 'src'), join(at, '.sittir'), { read: changed, build }, { paths: './paths.js', is: './is.js' });
 	return nodes.map(await emittedPathReader(paths));
 }
 
