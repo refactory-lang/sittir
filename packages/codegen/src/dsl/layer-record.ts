@@ -1,10 +1,10 @@
 import type { EvaluatedGrammar } from '../compiler/types.ts';
-import type { GrammarJson } from '@sittir/model/grammar-json';
-import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
+import type { GrammarJson } from '@semmetree/model/grammar-json';
+import type { GrammarDiagnostic } from '@semmetree/model/diagnostics';
 import type { AutomaticVariants } from './automatic-variants.ts';
 import type { ConflictResolutionsInput } from './conflict-resolutions.ts';
 import type { GrammarResult } from './enrich.ts';
-import { isRecord } from '@sittir/model/rule-patterns';
+import { isRecord } from '@semmetree/model/rule-patterns';
 import type { Effect, Provenance } from './verbs/effects.ts';
 import type { DerivationRecords } from './wire/derivation-records.ts';
 import type { LiftName } from './wire/lift-names.ts';
@@ -74,7 +74,7 @@ export interface LayerRecord {
 	readonly diagnostics: readonly GrammarDiagnostic[];
 }
 
-export const LAYER_RECORD_KEY: unique symbol = Symbol.for('sittir.layerRecord');
+export const LAYER_RECORD_KEY: unique symbol = Symbol.for('semmetree.layerRecord');
 
 export function layerRecordOf(result: unknown): LayerRecord | undefined {
 	const grammar = isRecord(result) ? result.grammar : undefined;

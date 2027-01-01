@@ -1,5 +1,5 @@
 import { listedNames } from '../rule-patterns.ts';
-import { isParserHiddenName } from '@sittir/model/rule-patterns';
+import { isParserHiddenName } from '@semmetree/model/rule-patterns';
 import { applyEntry, VerbRefusal, type VerbCtx } from './copy.ts';
 import { renameMapOf, renameRefs, renameValue, type Effect } from './effects.ts';
 

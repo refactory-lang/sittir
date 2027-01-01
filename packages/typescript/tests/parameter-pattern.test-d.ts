@@ -1,4 +1,4 @@
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 import typescript from '../src/index.ts';
 
 const { build: t } = await createEngine(typescript);

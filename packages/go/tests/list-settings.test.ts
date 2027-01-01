@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
-import { Delimiter } from '@sittir/common/utils';
+import { createEngine } from '@semmetree/common';
+import { Delimiter } from '@semmetree/common/utils';
 import go from '../src/index.ts';
 
 type Settings = { readonly separator?: unknown; readonly delimiter?: unknown };

@@ -2,7 +2,7 @@
  * Type-level pins for a slot that holds a kind whose builder takes items: its setter takes what that builder takes,
  * the items or one array of them, beside the node itself.
  *
- * Compile-time only: `pnpm --filter @sittir/java type-check`.
+ * Compile-time only: `pnpm --filter @semmetree/java type-check`.
  */
 
 import type * as T from '../src/types.ts';

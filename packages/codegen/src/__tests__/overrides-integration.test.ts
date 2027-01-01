@@ -1,18 +1,18 @@
-import { SEQ } from '@sittir/model/rule-types'; // @rule-type-consts
+import { SEQ } from '@semmetree/model/rule-types'; // @rule-type-consts
 import { describe, it, expect } from 'vitest';
 import { existsSync } from 'node:fs';
 import { evaluatePackage } from '../dsl/evaluate-package.ts';
 import { grammarPackage, layerPath } from '../grammars.ts';
-import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
+import { FULL_PIPELINE_TIMEOUT } from '@semmetree/model/timeouts';
 
 describe('Overrides integration', () => {
-	it('evaluates Python with grammar.sittir.ts', async () => {
-		const overridesPath = layerPath(grammarPackage('python'), 'sittir');
+	it('evaluates Python with grammar.smtree.ts', async () => {
+		const overridesPath = layerPath(grammarPackage('python'), 'semmetree');
 		console.log('Overrides path:', overridesPath);
 		console.log('Exists:', existsSync(overridesPath));
 
 		if (!existsSync(overridesPath)) {
-			console.log('SKIP: no grammar.sittir.ts');
+			console.log('SKIP: no grammar.smtree.ts');
 			return;
 		}
 

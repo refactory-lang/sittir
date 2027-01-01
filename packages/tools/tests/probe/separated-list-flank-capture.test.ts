@@ -17,7 +17,7 @@
  *   through as a factory option, rather than the factory's default.
  */
 import { afterAll, describe, expect, it } from 'vitest';
-import type { AnyUntypedNode } from '@sittir/types';
+import type { AnyUntypedNode } from '@semmetree/types';
 import { probeTrace } from '../../src/probe/kind.ts';
 import { disposeNativeEngines, loadCoercers, loadNativeEngine } from '../../src/validate/common.ts';
 

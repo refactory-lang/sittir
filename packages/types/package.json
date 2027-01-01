@@ -1,5 +1,5 @@
 {
-	"name": "@sittir/types",
+	"name": "@semmetree/types",
 	"version": "0.1.0",
 	"description": "Language-agnostic type projection from tree-sitter grammars to typed IR builders",
 	"keywords": [

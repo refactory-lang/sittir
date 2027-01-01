@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Installs every tracked hook into the repository's hooks directory. A hook
-# already there that sittir does not manage is moved aside to
-# <name>.pre-sittir rather than overwritten. It also defines the
+# already there that semmetree does not manage is moved aside to
+# <name>.pre-semmetree rather than overwritten. It also defines the
 # `regenerated` merge driver that .gitattributes names for outputs a merge
 # must regenerate rather than resolve: it keeps the current branch's copy.
 set -euo pipefail
@@ -14,9 +14,9 @@ for hook in "$src"/*; do
 	name="$(basename "$hook")"
 	[ "$name" = install ] && continue
 	target="$dest/$name"
-	if [ -e "$target" ] && ! grep -q '^# sittir-managed-hook$' "$target"; then
-		mv "$target" "$target.pre-sittir"
-		echo "hooks: kept your existing $name as $name.pre-sittir" >&2
+	if [ -e "$target" ] && ! grep -qE '^# (semmetree|sittir)-managed-hook$' "$target"; then
+		mv "$target" "$target.pre-semmetree"
+		echo "hooks: kept your existing $name as $name.pre-semmetree" >&2
 	fi
 	cp "$hook" "$target"
 	chmod +x "$target"

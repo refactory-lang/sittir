@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { grammarPackage, sittirDirOf } from '../grammars.ts';
+import { grammarPackage, semmetreeDirOf } from '../grammars.ts';
 
 const CEILINGS: Record<string, number> = {
 	rust: 0,
@@ -12,7 +12,7 @@ const CEILINGS: Record<string, number> = {
 };
 
 function clashesOf(grammar: string): string[] {
-	const path = join(sittirDirOf(grammarPackage(grammar)), 'grammar-diagnostics.json');
+	const path = join(semmetreeDirOf(grammarPackage(grammar)), 'grammar-diagnostics.json');
 	if (!existsSync(path)) return [];
 	const diagnostics = JSON.parse(readFileSync(path, 'utf8')) as { readonly code: string; readonly message: string }[];
 	return diagnostics.filter((d) => d.code === 'accessor-class-clash').map((d) => d.message);

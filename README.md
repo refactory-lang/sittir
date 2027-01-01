@@ -1,4 +1,4 @@
-# sittir
+# semmetree
 
 Take a [tree-sitter](https://tree-sitter.github.io/) grammar and get a typed
 API for its language: builders that only accept trees the grammar allows, a
@@ -17,19 +17,19 @@ Each language is one package. Install the one you need with any package
 manager:
 
 ```sh
-npm install @sittir/rust
+npm install @semmetree/rust
 ```
 
 | Package              | Language                                   |
 | -------------------- | ------------------------------------------ |
-| `@sittir/rust`       | Rust                                       |
-| `@sittir/typescript` | TypeScript                                 |
-| `@sittir/python`     | Python                                     |
-| `@sittir/regex`      | Regular expressions                        |
-| `@sittir/scm`        | tree-sitter queries (`.scm`)               |
+| `@semmetree/rust`       | Rust                                       |
+| `@semmetree/typescript` | TypeScript                                 |
+| `@semmetree/python`     | Python                                     |
+| `@semmetree/regex`      | Regular expressions                        |
+| `@semmetree/scm`        | tree-sitter queries (`.scm`)               |
 
 A TypeScript project that writes declaration files (`declaration: true`) also lists
-`@sittir/types` as a dependency: the type of a read or a built node can name types from it.
+`@semmetree/types` as a dependency: the type of a read or a built node can name types from it.
 
 Each package's own README covers its full surface:
 [rust](packages/rust/README.md), [typescript](packages/typescript/README.md),
@@ -50,7 +50,7 @@ An engine created with `api: 'strict'` builds with the strict builders, which
 take every slot as a node.
 
 ```ts
-import rust from '@sittir/rust';
+import rust from '@semmetree/rust';
 
 using rs = await rust.createEngine();
 using strict = await rust.createEngine({ api: 'strict' });
@@ -84,7 +84,7 @@ copy. Rendering it writes the edit, and every child the edit didn't touch
 renders the bytes it was read from, comments and spacing included.
 
 ```ts
-import rust from '@sittir/rust';
+import rust from '@semmetree/rust';
 
 using rs = await rust.createEngine();
 
@@ -107,7 +107,7 @@ renamed.$render(); // "fn handle( x: u8 ) {\n    // keep me\n    run(x);\n}"
 only the nodes that match are read into typed nodes.
 
 ```ts
-import rust from '@sittir/rust';
+import rust from '@semmetree/rust';
 
 using rs = await rust.createEngine();
 
@@ -147,8 +147,8 @@ that don't compose:
 tree-sitter is the one parsing layer with grammars for essentially every
 mainstream language, error-recovering parses (a codemod meets broken source),
 and a uniform tree with field labels. Building on it inherits that grammar
-ecosystem instead of rewriting it per language. sittir complements ast-grep
-rather than replacing it: a pattern engine finds the nodes, and sittir gives
+ecosystem instead of rewriting it per language. semmetree complements ast-grep
+rather than replacing it: a pattern engine finds the nodes, and semmetree gives
 them types, builds their replacements and renders the result.
 
 Validity holds by construction. A built tree type-checks only if every
@@ -158,7 +158,7 @@ renderer never re-parses its output to know it's well formed.
 
 ## Architecture
 
-sittir has two halves. The **compiler** reads a grammar and generates a
+semmetree has two halves. The **compiler** reads a grammar and generates a
 language package. The **runtime** is the engine those packages run on.
 
 ### The compiler
@@ -166,8 +166,8 @@ language package. The **runtime** is the engine those packages run on.
 #### Authoring
 
 A language starts from its upstream tree-sitter grammar. Everything
-sittir-specific about it lives in one authored overlay,
-`packages/<lang>/grammar.sittir.ts`:
+semmetree-specific about it lives in one authored overlay,
+`packages/<lang>/grammar.smtree.ts`:
 
 <!-- snippet: illustrative -->
 ```ts
@@ -182,7 +182,7 @@ the language's kinds onto a cross-language vocabulary for the portable
 surface.
 
 The overlay runs twice. tree-sitter's CLI runs it to generate the parser
-(`grammar.json`, `node-types.json`, `parser.c`, the wasm), and sittir's own
+(`grammar.json`, `node-types.json`, `parser.c`, the wasm), and semmetree's own
 implementation of the tree-sitter DSL runs it to build its rule model. Both
 runs go through the same enrich and wire code, so the parser and the
 generated API see the same grammar. The parser's `grammar.json` is the
@@ -193,7 +193,7 @@ ground truth for what tree-sitter saw.
 | Phase         | Responsibility                                                                                                                                                                         |
 | ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Enrich**    | Mechanical passes over the upstream grammar, run inside the overlay so both runs see them.                                                                                             |
-| **Evaluate**  | Runs the overlay with sittir's DSL and wire's overrides, producing the raw rule tree.                                                                                                  |
+| **Evaluate**  | Runs the overlay with semmetree's DSL and wire's overrides, producing the raw rule tree.                                                                                                  |
 | **Link**      | Resolves what each rule is: classifies hidden rules (enum, supertype, group), lifts separated lists, infers field names, and stamps each name with the parser's kind id. A name the parser never issued is a diagnostic. |
 | **Normalize** | Lossless structural cleanup, then pushes `optional`, `field` and `repeat` wrappers down to the leaves, giving the wrapper-free rule that render bodies are generated from.             |
 | **Simplify**  | A derivation-only view that drops anonymous delimiters, used to derive each kind's slots.                                                                                              |
@@ -210,12 +210,12 @@ narrative of each phase lives in
   descriptor (`index.ts`), the node types, builders with their coercion,
   typed node wrappers, kind guards, kind constants, the render options and
   the portable vocabulary surface.
-- **`rust/crates/sittir-<lang>`**: the Rust crate. It holds one node
+- **`rust/crates/semmetree-<lang>`**: the Rust crate. It holds one node
   struct per kind (what a node is across the native boundary, with its typed
   reader), one render body per kind, kind and field ids, and the language's
-  layout options. With `sittir-core` it builds the N-API addon each package
+  layout options. With `semmetree-core` it builds the N-API addon each package
   ships in `native/`.
-- **`.sittir/grammar-diagnostics.json`**: everything the compiler couldn't
+- **`.smtree/grammar-diagnostics.json`**: everything the compiler couldn't
   resolve, per grammar.
 
 Three properties hold throughout:
@@ -236,13 +236,13 @@ Three properties hold throughout:
 your code
    │  rust.createEngine()
    ▼
-@sittir/<lang>      descriptor, node types, builders, guards, kind constants
+@semmetree/<lang>      descriptor, node types, builders, guards, kind constants
    │
    ▼
-@sittir/common      the engine: build, parse, query, render, edit
+@semmetree/common      the engine: build, parse, query, render, edit
    │  N-API, no JSON round-trip
    ▼
-native addon        sittir-core + the generated sittir-<lang> crate:
+native addon        semmetree-core + the generated semmetree-<lang> crate:
                     tree-sitter parse, typed reads, query walk,
                     trivia assignment, render
 ```
@@ -297,7 +297,7 @@ of their paths so far.
 ## Development
 
 Contributor setup, regeneration, validation, native builds and the
-diagnostic tools are in [DEVELOPMENT.md](DEVELOPMENT.md). The `sittir`
+diagnostic tools are in [DEVELOPMENT.md](DEVELOPMENT.md). The `semmetree`
 command reference is [docs/cli-command-glossary.md](docs/cli-command-glossary.md).
 
 ## License

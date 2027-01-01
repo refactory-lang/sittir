@@ -352,6 +352,177 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "6b1e7f9a428571be2dc5bc0505c13fb6bf936822b894ec87abf8a08a4e51742d"
 
 [[package]]
+name = "semmetree-core"
+version = "0.0.0"
+dependencies = [
+ "hashbrown",
+ "napi",
+ "napi-derive",
+ "regex",
+ "semmetree-engine",
+ "semmetree-node-macros",
+ "serde",
+ "serde_json",
+ "stacker",
+ "tree-sitter-python",
+ "tree-sitter-rust",
+]
+
+[[package]]
+name = "semmetree-csharp"
+version = "0.0.0"
+dependencies = [
+ "cc",
+ "napi",
+ "napi-build",
+ "napi-derive",
+ "semmetree-core",
+ "semmetree-engine",
+ "serde",
+ "serde_json",
+ "tree-sitter-language",
+]
+
+[[package]]
+name = "semmetree-engine"
+version = "0.0.0"
+dependencies = [
+ "tree-sitter",
+]
+
+[[package]]
+name = "semmetree-go"
+version = "0.0.0"
+dependencies = [
+ "cc",
+ "napi",
+ "napi-build",
+ "napi-derive",
+ "semmetree-core",
+ "semmetree-engine",
+ "serde",
+ "serde_json",
+ "tree-sitter-language",
+]
+
+[[package]]
+name = "semmetree-java"
+version = "0.0.0"
+dependencies = [
+ "cc",
+ "napi",
+ "napi-build",
+ "napi-derive",
+ "semmetree-core",
+ "semmetree-engine",
+ "serde",
+ "serde_json",
+ "tree-sitter-language",
+]
+
+[[package]]
+name = "semmetree-node-macros"
+version = "0.0.0"
+dependencies = [
+ "proc-macro2",
+ "quote",
+ "regex",
+ "syn",
+]
+
+[[package]]
+name = "semmetree-parity-tests"
+version = "0.0.0"
+dependencies = [
+ "semmetree-core",
+ "semmetree-csharp",
+ "semmetree-go",
+ "semmetree-java",
+ "semmetree-python",
+ "semmetree-regex",
+ "semmetree-rust",
+ "semmetree-scm",
+ "semmetree-typescript",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "semmetree-python"
+version = "0.0.0"
+dependencies = [
+ "cc",
+ "napi",
+ "napi-build",
+ "napi-derive",
+ "semmetree-core",
+ "semmetree-engine",
+ "serde",
+ "serde_json",
+ "tree-sitter-language",
+]
+
+[[package]]
+name = "semmetree-regex"
+version = "0.0.0"
+dependencies = [
+ "cc",
+ "napi",
+ "napi-build",
+ "napi-derive",
+ "semmetree-core",
+ "semmetree-engine",
+ "serde",
+ "serde_json",
+ "tree-sitter-language",
+]
+
+[[package]]
+name = "semmetree-rust"
+version = "0.0.0"
+dependencies = [
+ "cc",
+ "napi",
+ "napi-build",
+ "napi-derive",
+ "semmetree-core",
+ "semmetree-engine",
+ "serde",
+ "serde_json",
+ "tree-sitter-language",
+]
+
+[[package]]
+name = "semmetree-scm"
+version = "0.0.0"
+dependencies = [
+ "cc",
+ "napi",
+ "napi-build",
+ "napi-derive",
+ "semmetree-core",
+ "semmetree-engine",
+ "serde",
+ "serde_json",
+ "tree-sitter-language",
+]
+
+[[package]]
+name = "semmetree-typescript"
+version = "0.0.0"
+dependencies = [
+ "cc",
+ "napi",
+ "napi-build",
+ "napi-derive",
+ "semmetree-core",
+ "semmetree-engine",
+ "serde",
+ "serde_json",
+ "tree-sitter-language",
+]
+
+[[package]]
 name = "semver"
 version = "1.0.28"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -407,177 +578,6 @@ name = "shlex"
 version = "2.0.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f8fadd59c855ef2080decdef8ff161eb6661b86933c9d82e5ba29dc602a55aba"
-
-[[package]]
-name = "sittir-core"
-version = "0.0.0"
-dependencies = [
- "hashbrown",
- "napi",
- "napi-derive",
- "regex",
- "serde",
- "serde_json",
- "sittir-engine",
- "sittir-node-macros",
- "stacker",
- "tree-sitter-python",
- "tree-sitter-rust",
-]
-
-[[package]]
-name = "sittir-csharp"
-version = "0.0.0"
-dependencies = [
- "cc",
- "napi",
- "napi-build",
- "napi-derive",
- "serde",
- "serde_json",
- "sittir-core",
- "sittir-engine",
- "tree-sitter-language",
-]
-
-[[package]]
-name = "sittir-engine"
-version = "0.0.0"
-dependencies = [
- "tree-sitter",
-]
-
-[[package]]
-name = "sittir-go"
-version = "0.0.0"
-dependencies = [
- "cc",
- "napi",
- "napi-build",
- "napi-derive",
- "serde",
- "serde_json",
- "sittir-core",
- "sittir-engine",
- "tree-sitter-language",
-]
-
-[[package]]
-name = "sittir-java"
-version = "0.0.0"
-dependencies = [
- "cc",
- "napi",
- "napi-build",
- "napi-derive",
- "serde",
- "serde_json",
- "sittir-core",
- "sittir-engine",
- "tree-sitter-language",
-]
-
-[[package]]
-name = "sittir-node-macros"
-version = "0.0.0"
-dependencies = [
- "proc-macro2",
- "quote",
- "regex",
- "syn",
-]
-
-[[package]]
-name = "sittir-parity-tests"
-version = "0.0.0"
-dependencies = [
- "serde",
- "serde_json",
- "sittir-core",
- "sittir-csharp",
- "sittir-go",
- "sittir-java",
- "sittir-python",
- "sittir-regex",
- "sittir-rust",
- "sittir-scm",
- "sittir-typescript",
-]
-
-[[package]]
-name = "sittir-python"
-version = "0.0.0"
-dependencies = [
- "cc",
- "napi",
- "napi-build",
- "napi-derive",
- "serde",
- "serde_json",
- "sittir-core",
- "sittir-engine",
- "tree-sitter-language",
-]
-
-[[package]]
-name = "sittir-regex"
-version = "0.0.0"
-dependencies = [
- "cc",
- "napi",
- "napi-build",
- "napi-derive",
- "serde",
- "serde_json",
- "sittir-core",
- "sittir-engine",
- "tree-sitter-language",
-]
-
-[[package]]
-name = "sittir-rust"
-version = "0.0.0"
-dependencies = [
- "cc",
- "napi",
- "napi-build",
- "napi-derive",
- "serde",
- "serde_json",
- "sittir-core",
- "sittir-engine",
- "tree-sitter-language",
-]
-
-[[package]]
-name = "sittir-scm"
-version = "0.0.0"
-dependencies = [
- "cc",
- "napi",
- "napi-build",
- "napi-derive",
- "serde",
- "serde_json",
- "sittir-core",
- "sittir-engine",
- "tree-sitter-language",
-]
-
-[[package]]
-name = "sittir-typescript"
-version = "0.0.0"
-dependencies = [
- "cc",
- "napi",
- "napi-build",
- "napi-derive",
- "serde",
- "serde_json",
- "sittir-core",
- "sittir-engine",
- "tree-sitter-language",
-]
 
 [[package]]
 name = "slab"

@@ -2,16 +2,16 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { dirname, join, normalize, posix, relative, resolve, sep } from 'node:path';
-import { addonFileName, hostPlatform, platformSuffix } from '@sittir/common/native-binding';
+import { addonFileName, hostPlatform, platformSuffix } from '@semmetree/common/native-binding';
 import { moduleClosure } from './module-closure.ts';
 import { sha256File } from '../util/content-hash.ts';
 import { writeFileAtomic } from '../util/write-file-atomic.ts';
 import { filesUnder, posixRelative } from '../util/files.ts';
 import { parserSourceFiles } from '../transpile/parser-sources.ts';
 
-import { REPO_ROOT, grammarPackageDir, sittirDirOf } from '../grammars.ts';
-import { NATIVE_NAPI_CONFIG, nativeBinaryName, nativeBindingRelDir, nativeCrateRelDir, type GrammarName } from '@sittir/model/grammars';
-import type { NativeProfile } from '@sittir/model/native-binary-freshness';
+import { REPO_ROOT, grammarPackageDir, semmetreeDirOf } from '../grammars.ts';
+import { NATIVE_NAPI_CONFIG, nativeBinaryName, nativeBindingRelDir, nativeCrateRelDir, type GrammarName } from '@semmetree/model/grammars';
+import type { NativeProfile } from '@semmetree/model/native-binary-freshness';
 
 export interface NativeBuildStamp {
 	readonly profile: NativeProfile;
@@ -42,7 +42,7 @@ export interface BuildSetting {
 	readonly env?: NodeJS.ProcessEnv;
 }
 
-const STAMP_DIR = 'node_modules/.cache/sittir/native-build';
+const STAMP_DIR = 'node_modules/.cache/semmetree/native-build';
 const PATH_DEPENDENCY = /\bpath\s*=\s*"([^"]+)"/g;
 const WORKSPACE_INPUTS = ['Cargo.toml', 'Cargo.lock', 'rust-toolchain.toml', 'pnpm-lock.yaml'];
 const BUILD_DRIVER = 'scripts/build-native.mts';
@@ -112,7 +112,7 @@ export function hostBinaryName(grammar: string): string {
 }
 
 export function nativeInputs(repoRoot: string, grammar: string): Record<string, string> {
-	const parserSources = join(sittirDirOf({ dir: join(repoRoot, relative(REPO_ROOT, grammarPackageDir(grammar))) }), 'src');
+	const parserSources = join(semmetreeDirOf({ dir: join(repoRoot, relative(REPO_ROOT, grammarPackageDir(grammar))) }), 'src');
 	const roots = [
 		...WORKSPACE_INPUTS,
 		...crateClosure(repoRoot, nativeCrateRelDir(grammar)).flatMap(crateInputs),

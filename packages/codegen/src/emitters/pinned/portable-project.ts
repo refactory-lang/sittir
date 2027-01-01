@@ -1,8 +1,8 @@
-import { foldedKindsOf, keptApart, leftOutWhenEmpty, readsList, type PortableSlotRoute, type PortableTemplate } from '@sittir/model/portable-table';
-import { armReadsSlots, containerSeatsOf, directSeatsOf, onlyPathOf, pendingSeatsOf, seatKeysOf, seatReadsOf, type PendingSeat, type UnreadCase, type UnreadCheck } from '@sittir/model/portable-unread';
-import type { PortableDecimalParts, QueryPlan, QuerySubject } from '@sittir/types/query-plan';
+import { foldedKindsOf, keptApart, leftOutWhenEmpty, readsList, type PortableSlotRoute, type PortableTemplate } from '@semmetree/model/portable-table';
+import { armReadsSlots, containerSeatsOf, directSeatsOf, onlyPathOf, pendingSeatsOf, seatKeysOf, seatReadsOf, type PendingSeat, type UnreadCase, type UnreadCheck } from '@semmetree/model/portable-unread';
+import type { PortableDecimalParts, QueryPlan, QuerySubject } from '@semmetree/types/query-plan';
 import type { ProjectionArm, ProjectionEmitInput } from '../inputs/portable-project.ts';
-import { holdsList, reachApart } from '@sittir/model/portable-seats';
+import { holdsList, reachApart } from '@semmetree/model/portable-seats';
 import type { EmitBuilt } from './index.ts';
 import type { EmitDiagnostic } from '../inputs/index.ts';
 import { regexOf, type B, type Expression, type Operand, type Primary, type Statement } from './code.ts';

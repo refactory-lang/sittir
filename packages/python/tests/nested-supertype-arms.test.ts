@@ -3,7 +3,7 @@
 // arm, and every nested arm is reachable by name under each mount path.
 import { describe, expect, it } from 'vitest';
 import python from '../src/index.ts';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 
 const py = await createEngine(python);
 const pyNative = (await python.load()).createNative({ nodeStorage: 'object' });

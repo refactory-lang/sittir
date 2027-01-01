@@ -1,6 +1,6 @@
 // regex's whitespace admits neither a space nor a tab, so it has no indent unit.
 import { expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 import regex from '../src/index.ts';
 
 it('has no indent option', async () => {

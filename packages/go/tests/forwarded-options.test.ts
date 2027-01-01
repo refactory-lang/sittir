@@ -3,7 +3,7 @@
 // from its bag or from the group's nested config, refuses it in both, and refuses it
 // beside a group that is already built.
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 import go from '../src/index.ts';
 import { coerceToSpecialArgumentList, coerceToSpecialArgumentListGroup } from '../src/factories/coerce.ts';
 

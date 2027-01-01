@@ -1,10 +1,10 @@
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { basename, join } from 'node:path';
-import { PACKAGES_DIR, assertGrammar, grammarPackageDir, nativeBindingDir, stableGrammars } from '@sittir/codegen/grammars';
-import { NATIVE_LOADER, NATIVE_TYPINGS, nativeBinaryName, nativePlatformPackage, PORTABLE_MAP_FILE, type GrammarName } from '@sittir/model/grammars';
-import { grammarMapName } from '@sittir/codegen';
-import { hostPlatform, platformPackageName, platformSuffix } from '@sittir/common/engine';
+import { PACKAGES_DIR, assertGrammar, grammarPackageDir, nativeBindingDir, stableGrammars } from '@semmetree/codegen/grammars';
+import { NATIVE_LOADER, NATIVE_TYPINGS, nativeBinaryName, nativePlatformPackage, PORTABLE_MAP_FILE, type GrammarName } from '@semmetree/model/grammars';
+import { grammarMapName } from '@semmetree/codegen';
+import { hostPlatform, platformPackageName, platformSuffix } from '@semmetree/common/engine';
 import {
 	NATIVE_PACKAGES_DIR,
 	assembleNativePackages,
@@ -32,17 +32,17 @@ import {
 import { packageBin, run } from '../spawn.ts';
 import { SAMPLE_SOURCE } from '../sample-source.ts';
 
-const SMOKE = `import { createEngine } from '@sittir/common';
+const SMOKE = `import { createEngine } from '@semmetree/common';
 const [name, source] = process.argv.slice(2);
-const { default: language } = await import('@sittir/' + name);
+const { default: language } = await import('@semmetree/' + name);
 const engine = await createEngine(language);
 const rendered = engine.parse(source).$render();
 if (rendered !== source) throw new Error(name + ': rendered ' + JSON.stringify(rendered) + ', expected ' + JSON.stringify(source));
-console.log('@sittir/' + name + ': createEngine, parse and render from the installed package');
+console.log('@semmetree/' + name + ': createEngine, parse and render from the installed package');
 `;
 
 const LIBRARIES = ['types', 'model', 'common'] as const;
-const MODEL_FORWARDS = forwardedSubpaths('@sittir/model', join(PACKAGES_DIR, 'common', 'src'));
+const MODEL_FORWARDS = forwardedSubpaths('@semmetree/model', join(PACKAGES_DIR, 'common', 'src'));
 const WORKSPACE_ONLY_EXPORTS: Partial<Record<(typeof LIBRARIES)[number], readonly string[]>> = {
 	common: ['./testing'],
 	model: Object.keys(readManifest<{ exports: ExportMap }>(join(PACKAGES_DIR, 'model')).exports).filter((subpath) => !MODEL_FORWARDS.includes(subpath))
@@ -54,15 +54,15 @@ console.log('every exported subpath imports from the installed packages');
 
 const mapCheck = (grammar: GrammarName): string => {
 	const map = grammarMapName(grammar);
-	return `import type { ${map} } from '@sittir/${grammar}';
+	return `import type { ${map} } from '@semmetree/${grammar}';
 export type ${map}Call = V.Read<${map}, 'expression.call'>;
 // @ts-expect-error a call reads as a structure
 export const ${grammar}Call: ${map}Call = 0;
 `;
 };
 
-const TYPES_CHECK = `import type { SlotKey } from '@sittir/types';
-import type * as V from '@sittir/types/vocabulary';
+const TYPES_CHECK = `import type { SlotKey } from '@semmetree/types';
+import type * as V from '@semmetree/types/vocabulary';
 interface Node { readonly _argument: readonly string[]; readonly __slotNames__?: { readonly _argument: 'arguments' } }
 export const plural: SlotKey<Node, 'argument'> = 'arguments';
 // @ts-expect-error a slot key is the model's slot name, not the storage name
@@ -86,7 +86,7 @@ const named = args.filter((arg) => arg !== '--release');
 const grammars = named.length === 0 ? stableGrammars() : named.map(assertGrammar);
 const host = platformSuffix(hostPlatform());
 
-const root = mkdtempSync(join(tmpdir(), 'sittir-published-'));
+const root = mkdtempSync(join(tmpdir(), 'semmetree-published-'));
 const assembled: string[] = [];
 try {
 	const tarballs = join(root, 'tarballs');
@@ -102,7 +102,7 @@ try {
 	gaps.push(...privateDependencyGaps(workspacePackages.map((dir) => readManifest<WorkspaceManifest>(dir))));
 	const specifiers: string[] = [];
 	for (const name of LIBRARIES) {
-		const label = `@sittir/${name}`;
+		const label = `@semmetree/${name}`;
 		const dir = join(PACKAGES_DIR, name);
 		const tarball = packWorkspacePackage(dir, tarballs);
 		const entries = run('tar', ['-tzf', tarball], root).split('\n');
@@ -114,7 +114,7 @@ try {
 		dependencies[label] = `file:${tarball}`;
 	}
 	for (const grammar of grammars) {
-		const label = `@sittir/${grammar}`;
+		const label = `@semmetree/${grammar}`;
 		const tarball = packWorkspacePackage(grammarPackageDir(grammar), tarballs);
 		const entries = run('tar', ['-tzf', tarball], root).split('\n');
 		const binding = { binaryName: nativeBinaryName(grammar), loader: NATIVE_LOADER, typings: NATIVE_TYPINGS };
@@ -150,7 +150,7 @@ try {
 	writeFileSync(join(consumer, 'types.ts'), TYPES_CHECK + grammars.filter((grammar) => existsSync(join(grammarPackageDir(grammar), 'src', PORTABLE_MAP_FILE))).map(mapCheck).join(''));
 	writeFileSync(join(consumer, 'tsconfig.json'), JSON.stringify(TYPES_CHECK_CONFIG));
 	run(process.execPath, [packageBin('tsrs', 'tsrs'), '-p', consumer], consumer);
-	console.log('@sittir/types and the portable maps: type-check from the installed packages, without their devDependencies');
+	console.log('@semmetree/types and the portable maps: type-check from the installed packages, without their devDependencies');
 	writeFileSync(join(consumer, 'imports.mjs'), IMPORT_CHECK);
 	process.stdout.write(run('node', ['imports.mjs', ...specifiers], consumer));
 	for (const grammar of grammars) {

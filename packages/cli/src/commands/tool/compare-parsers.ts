@@ -16,7 +16,7 @@ export const compareParsers: CommandModule = {
 			.option('--limit <rows>', 'Rows shown per section', '40')
 			.option('--json <path>', 'Also write the whole comparison as JSON')
 			.action(async (directories: string[], opts: { grammar?: string; base: string; head?: string; ext?: string; timeout: string; maxBytes: string; every: string; limit: string; json?: string }) => {
-				const { runCompareParsers } = await import('@sittir/tools');
+				const { runCompareParsers } = await import('@semmetree/tools');
 				const count = (name: string, value: string, least: number): number => {
 					const number = Number(value);
 					if (!Number.isFinite(number) || number < least) throw new Error(`--${name} takes a number of at least ${least}, not ${value}`);

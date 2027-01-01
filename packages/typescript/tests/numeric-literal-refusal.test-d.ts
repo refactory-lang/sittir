@@ -3,7 +3,7 @@
  * literals its runtime guard refuses: a negative one, a non-integer for an
  * integer leaf, an integer past MAX_SAFE_INTEGER.
  *
- * Compile-time only: `pnpm --filter @sittir/typescript type-check`.
+ * Compile-time only: `pnpm --filter @semmetree/typescript type-check`.
  */
 
 import { ir } from '../src/ir.ts';

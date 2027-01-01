@@ -1,10 +1,10 @@
 import { afterAll, describe, expect, it } from 'vitest';
-import type { QueryPlan } from '@sittir/types';
-import python from '@sittir/python';
-import regex from '@sittir/regex';
-import rust from '@sittir/rust';
-import scm from '@sittir/scm';
-import typescript from '@sittir/typescript';
+import type { QueryPlan } from '@semmetree/types';
+import python from '@semmetree/python';
+import regex from '@semmetree/regex';
+import rust from '@semmetree/rust';
+import scm from '@semmetree/scm';
+import typescript from '@semmetree/typescript';
 import csharp from '../../csharp/src/index.ts';
 import go from '../../go/src/index.ts';
 import java from '../../java/src/index.ts';

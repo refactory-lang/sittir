@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
-import { portableOn } from '@sittir/common/testing';
+import { createEngine } from '@semmetree/common';
+import { portableOn } from '@semmetree/common/testing';
 import python from '../src/index.ts';
 
 describe.each(['arena', 'object'] as const)('a private name under a path that declares no private names, %s storage', (nodeStorage) => {

@@ -2,11 +2,11 @@
  * Type-level pins for a number and a boolean given to a loose slot of several kinds. The slot takes one where it can
  * hold the literal itself, or a kind that takes the literal alone; a class body holds neither.
  *
- * Compile-time only: `pnpm --filter @sittir/typescript type-check`.
+ * Compile-time only: `pnpm --filter @semmetree/typescript type-check`.
  */
 
 import typescript from '../src/index.ts';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 
 const { build } = await createEngine(typescript);
 

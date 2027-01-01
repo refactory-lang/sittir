@@ -91,7 +91,7 @@ impl crate::prepare::Prepare for TriviaText {
     }
 }
 
-/// The trivia one transport owns. Mirrors `NodeTrivia` in `@sittir/types`.
+/// The trivia one transport owns. Mirrors `NodeTrivia` in `@semmetree/types`.
 #[derive(Debug, Clone)]
 pub struct TransportTrivia<T> {
     pub leading: Option<Vec<TriviaEntry<T>>>,

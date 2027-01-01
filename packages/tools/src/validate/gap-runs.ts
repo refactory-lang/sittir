@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { grammarPackage } from '@sittir/codegen/grammars';
+import { grammarPackage } from '@semmetree/codegen/grammars';
 import { loadCorpusEntries, loadLanguageForGrammar, loadNodeModel, treeParser, type CorpusEntry, type TSNode } from './common.ts';
 
 export type Grouping = 'kind' | 'supertype' | 'role';

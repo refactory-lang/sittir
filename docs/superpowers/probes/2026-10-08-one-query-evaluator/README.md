@@ -26,11 +26,11 @@ It also measures:
 | --- | --- |
 | python | the 3.14 standard library's `argparse.py` and `json/decoder.py` |
 | typescript | `packages/codegen/src/emitters/wrap.ts` and `packages/common/src/engine.ts` |
-| rust | `rust/crates/sittir-core/src/read_untyped_node.rs` and `render.rs` |
+| rust | `rust/crates/semmetree-core/src/read_untyped_node.rs` and `render.rs` |
 
 The python conditions are the six from the [measurements of the query API](../2026-10-02-node-query/README.md#a-condition-in-rust-against-a-filter-in-javascript).
 
-**Run** from the root of a checkout whose release addons are built. Apply `prototype-spans.patch` first (`git apply`), then rebuild each grammar's addon (`pnpm run build` in `rust/crates/sittir-<grammar>`, or `gen --all`):
+**Run** from the root of a checkout whose release addons are built. Apply `prototype-spans.patch` first (`git apply`), then rebuild each grammar's addon (`pnpm run build` in `rust/crates/semmetree-<grammar>`, or `gen --all`):
 
 ```
 ./node_modules/.bin/tsx docs/superpowers/probes/2026-10-08-one-query-evaluator/probes/where-cost.mts [runs]
@@ -42,7 +42,7 @@ The default is 7 runs. The output is one markdown table per file, then the diale
 
 The patch against master (d6ecac5a6) that adds the walk's optional `subjects` argument:
 
-- `query::Subject` and `subject_spans` in `sittir-core`;
+- `query::Subject` and `subject_spans` in `semmetree-core`;
 - `ParsedTree::descendants_with`, with the batch's `spans` field;
 - the napi `descendants` parameter;
 - the JavaScript wrapper's pass-through.
@@ -58,7 +58,7 @@ A run on master at d6ecac5a6 with `prototype-spans.patch` applied, 7 runs each, 
 
 ## The two evaluators in October 2026
 
-| | native `Plan::holds` (`sittir-core/src/query.rs`) | JavaScript `holds` (`common/src/query.ts`) |
+| | native `Plan::holds` (`semmetree-core/src/query.rs`) | JavaScript `holds` (`common/src/query.ts`) |
 | --- | --- | --- |
 | Caller | the descendant walk, and `planHolds` over addresses: the facet's `where` | the portable `is` guards |
 | Nodes it reaches | parsed nodes in a live tree, by handle or address | any node: parsed or built, and context nodes the caller passes |

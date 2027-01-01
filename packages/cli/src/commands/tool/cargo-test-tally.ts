@@ -9,7 +9,7 @@ export const cargoTestTally: CommandModule = {
 			.requiredOption('--storage <label>', 'The storage the run used, such as object or arena (labels the output only)')
 			.option('--json', 'Machine-readable JSON output')
 			.action(async (opts: { log: string; storage: string; json?: boolean }) => {
-				const { cargoTestTally: runCargoTestTally } = await import('@sittir/tools');
+				const { cargoTestTally: runCargoTestTally } = await import('@semmetree/tools');
 				const code = await runCargoTestTally({ log: opts.log, storage: opts.storage, json: opts.json ?? false });
 				if (code !== 0) process.exitCode = code;
 			});

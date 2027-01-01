@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 import { is } from '../src/is.ts';
-import { isNode } from '@sittir/common/utils';
+import { isNode } from '@semmetree/common/utils';
 import rust from '../src/index.ts';
 
 const rs = await createEngine(rust);

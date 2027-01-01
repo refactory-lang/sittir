@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
+import { FULL_PIPELINE_TIMEOUT } from '@semmetree/model/timeouts';
 import { allGrammars, grammarPackage } from '../../grammars.ts';
 import { evaluatePackage } from '../../dsl/evaluate-package.ts';
 import { droppedFieldsOf } from '../../__tests__/helpers/reauthored-fields.ts';

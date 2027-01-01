@@ -1,4 +1,4 @@
-import type { PortableBuildTable, PortableSlotStep, PortableSlotLayouts } from '@sittir/model/portable-table';
+import type { PortableBuildTable, PortableSlotStep, PortableSlotLayouts } from '@semmetree/model/portable-table';
 import { AbstractAssembledCompound, AssembledList, isMultiple, separatorCandidateTexts, storageNodeOf, valueParseKindsOf, type AssembledNode } from '../../../compiler/model/node-map.ts';
 import type { SitePreference } from '../../../compiler/model/site-preferences.ts';
 import { expandToConcreteParseKinds } from '../../shared.ts';

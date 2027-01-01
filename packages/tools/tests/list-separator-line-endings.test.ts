@@ -4,11 +4,11 @@
 // inside a token, so what is written under one line ending is what is written
 // under the other with each break spelled anew.
 import { afterAll, describe, expect, it, vi } from 'vitest';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 import { languageByName } from '../src/languages.ts';
 import { releaseTrackedEngines } from './helpers/track-engines.ts';
 
-vi.mock('@sittir/common', async (importOriginal) => (await import('./helpers/track-engines.ts')).trackingEngines(await importOriginal<typeof import('@sittir/common')>()));
+vi.mock('@semmetree/common', async (importOriginal) => (await import('./helpers/track-engines.ts')).trackingEngines(await importOriginal<typeof import('@semmetree/common')>()));
 afterAll(releaseTrackedEngines);
 
 const NEWLINES = ['\n', '\r\n'] as const;

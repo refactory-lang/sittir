@@ -1,8 +1,8 @@
-import { vocabularyNamespaces } from '@sittir/common/portable';
-import { kindOfPath, pathHasFacts } from '@sittir/model/path-facts';
-import type { PortableCondition, PortableReadEntry } from '@sittir/model/portable-read-table';
-import type { PortableStep, QueryPlan, QuerySubject } from '@sittir/types/query-plan';
-import { anchoredValues, holds, planSubjects, type PlanItems } from '@sittir/model/plan-holds';
+import { vocabularyNamespaces } from '@semmetree/common/portable';
+import { kindOfPath, pathHasFacts } from '@semmetree/model/path-facts';
+import type { PortableCondition, PortableReadEntry } from '@semmetree/model/portable-read-table';
+import type { PortableStep, QueryPlan, QuerySubject } from '@semmetree/types/query-plan';
+import { anchoredValues, holds, planSubjects, type PlanItems } from '@semmetree/model/plan-holds';
 import { vocabularyNestedValues } from './vocabulary-nested-values.ts';
 
 const namespaces: ReadonlySet<string> = new Set(vocabularyNamespaces);

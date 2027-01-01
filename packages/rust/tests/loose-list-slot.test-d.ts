@@ -3,12 +3,12 @@
  * takes one element bare, an array of elements, or the built envelope, and
  * a list wrapper takes its options object first and only first.
  *
- * Compile-time only: `pnpm --filter @sittir/rust type-check`.
+ * Compile-time only: `pnpm --filter @semmetree/rust type-check`.
  */
 
-import { Delimiter } from '@sittir/common/utils';
-import rust from '@sittir/rust';
-import { createEngine } from '@sittir/common';
+import { Delimiter } from '@semmetree/common/utils';
+import rust from '@semmetree/rust';
+import { createEngine } from '@semmetree/common';
 
 const rs = await createEngine(rust);
 const rsStrict = await createEngine(rust, { api: 'strict' });

@@ -1,6 +1,6 @@
 import { createRequire } from 'node:module';
 import { afterAll, describe, expect, it, vi } from 'vitest';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 import rust from '../src/index.ts';
 
 const native = createRequire(import.meta.url)('../native/index.cjs') as { read: (...args: unknown[]) => unknown };

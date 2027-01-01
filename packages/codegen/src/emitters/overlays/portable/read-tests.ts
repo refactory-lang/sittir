@@ -1,11 +1,11 @@
 import { asciiJson } from '../../../util/generated-source.ts';
-import { patternRefusal } from '@sittir/common/engine';
-import type { PortableCondition } from '@sittir/model/portable-read-table';
-import type { PortableFact, PortableStep, QueryPlan, QuerySubject, SlotSubject } from '@sittir/types/query-plan';
+import { patternRefusal } from '@semmetree/common/engine';
+import type { PortableCondition } from '@semmetree/model/portable-read-table';
+import type { PortableFact, PortableStep, QueryPlan, QuerySubject, SlotSubject } from '@semmetree/types/query-plan';
 import { emitShapeFailure } from '../../../compiler/diagnostics/emit-diagnostics.ts';
 import { WILDCARD, type CaptureSite, type ClaimFact, type PredicateFact, type SlotModel } from '../../../bindings/facts.ts';
 import { openingOfPattern, plainDocStartsOf } from '../../../bindings/doc-openings.ts';
-import { Delimiter } from '@sittir/model/delimiter';
+import { Delimiter } from '@semmetree/model/delimiter';
 import { aliasContentSlot, guardedOf, heldSteps, heldStepsDown, listItems, slotAnchor, testedFactsOf, type ChildTest, type HeldStep, type ReadEntry } from '../../../bindings/routes.ts';
 import { camel } from '../../../bindings/names.ts';
 import type { NodeMap } from '../../../compiler/types.ts';
@@ -15,7 +15,7 @@ import { nodeSlotNumbers } from '../../render-module.ts';
 
 import { interiorTextForm } from '../../interior.ts';
 import type { PortableOwnTextClaim } from '../../inputs/portable-build.ts';
-import type { PortableCommentText } from '@sittir/model/portable-table';
+import type { PortableCommentText } from '@semmetree/model/portable-table';
 import { lineTerminated } from '../../../compiler/model/trivia.ts';
 import { keywordPresenceValue } from '../../../compiler/model/field-storage.ts';
 

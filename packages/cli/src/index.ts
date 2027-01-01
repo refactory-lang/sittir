@@ -1,7 +1,7 @@
 /**
- * @sittir/cli — library surface.
+ * @semmetree/cli — library surface.
  *
- * The executable lives in `cli.ts` (the `sittir` bin); this module exposes the
+ * The executable lives in `cli.ts` (the `semmetree` bin); this module exposes the
  * program builder and framework primitives for programmatic use and tooling
  * (e.g. the command glossary generator).
  */

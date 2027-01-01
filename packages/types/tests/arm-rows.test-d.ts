@@ -4,7 +4,7 @@
  * holds; a key every arm holds is in each tuple; an arm that requires nothing
  * takes an absent config when the row leads with an optional one.
  *
- * Compile-time only: `pnpm --filter @sittir/types type-check`.
+ * Compile-time only: `pnpm --filter @semmetree/types type-check`.
  */
 
 import type { ArmRows } from '../src/index.ts';

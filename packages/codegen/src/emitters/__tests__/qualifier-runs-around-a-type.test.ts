@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { assemblePredicted, rawIdTablesOf, withFixtureLexicalRanks } from '../../__tests__/helpers/linked.ts';
 import { evaluateTempGrammar } from '../../__tests__/helpers/temp-grammar.ts';
-import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
-import { NO_JOINS } from '@sittir/model/join-seams';
+import { FULL_PIPELINE_TIMEOUT } from '@semmetree/model/timeouts';
+import { NO_JOINS } from '@semmetree/model/join-seams';
 import { storageNodeOf } from '../../compiler/model/node-map.ts';
 import { resolveRenderRules, whitespaceTextOf } from '../../compiler/model/render-rules.ts';
 import { computeNodeSCC } from '../../compiler/scc.ts';
 import { collectKindEntries } from '../../compiler/model/kind-discriminant.ts';
-import type { Body } from '@sittir/model/render-body';
+import type { Body } from '@semmetree/model/render-body';
 import { runTemplateEmitter, stampStaticSpacing } from '../templates.ts';
 
 const upstream = {

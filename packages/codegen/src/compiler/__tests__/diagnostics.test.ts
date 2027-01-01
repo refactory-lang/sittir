@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import type { Diagnostic, GrammarDiagnostic, Severity } from '@sittir/model/diagnostics';
+import type { Diagnostic, GrammarDiagnostic, Severity } from '@semmetree/model/diagnostics';
 import type { CompilerDiagnostic, RuntimeDiagnostic } from '../../types/diagnostics.ts';
 import { DiagnosticSink, EmitHaltedError } from '../../types/diagnostics.ts';
 

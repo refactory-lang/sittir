@@ -8,16 +8,16 @@ regex: labels 55; group 1 (supertype members) 0, live 0, member has its own flat
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | pattern | alternation | symbol alternation | no | node arm | alternation | no | upstream rule (needs a patches: entry) |
 | pattern | term | symbol term | no | node arm | term | no | upstream rule (needs a patches: entry) |
-| term | group | symbol term_group | yes | no arm route | — | no | grammar.sittir.ts (rule has an entry) |
+| term | group | symbol term_group | yes | no arm route | — | no | grammar.smtree.ts (rule has an entry) |
 | lookaround_assertion | lookahead_assertion | alias lookahead_assertion | no | node arm | lookaheadAssertion | no | upstream rule (needs a patches: entry) |
 | lookaround_assertion | lookbehind_assertion | alias lookbehind_assertion | no | node arm | lookbehindAssertion | no | upstream rule (needs a patches: entry) |
 | lookahead_assertion | (none) | literal "=" | no | no arm route | — | no | upstream rule (needs a patches: entry) |
 | lookahead_assertion | (none) | literal "!" | no | no arm route | — | no | upstream rule (needs a patches: entry) |
 | lookbehind_assertion | (none) | literal "=" | no | no arm route | — | no | upstream rule (needs a patches: entry) |
 | lookbehind_assertion | (none) | literal "!" | no | no arm route | — | no | upstream rule (needs a patches: entry) |
-| class_range | class_character | symbol class_character | no | no arm route | classCharacter | no | grammar.sittir.ts (rule has an entry) |
-| class_range | character_class_escape | symbol character_class_escape | no | no arm route | characterClassEscape | no | grammar.sittir.ts (rule has an entry) |
-| class_range | control_escape | symbol control_escape | no | no arm route | controlEscape | no | grammar.sittir.ts (rule has an entry) |
+| class_range | class_character | symbol class_character | no | no arm route | classCharacter | no | grammar.smtree.ts (rule has an entry) |
+| class_range | character_class_escape | symbol character_class_escape | no | no arm route | characterClassEscape | no | grammar.smtree.ts (rule has an entry) |
+| class_range | control_escape | symbol control_escape | no | no arm route | controlEscape | no | grammar.smtree.ts (rule has an entry) |
 | _class_atom | class_character | symbol class_character | no | no arm route | classCharacter | no | upstream rule (needs a patches: entry) |
 | _class_atom | character_class_escape | symbol character_class_escape | no | no arm route | characterClassEscape | no | upstream rule (needs a patches: entry) |
 | _class_atom | character_escape | symbol _character_escape | no | no arm route | — | no | upstream rule (needs a patches: entry) |
@@ -25,8 +25,8 @@ regex: labels 55; group 1 (supertype members) 0, live 0, member has its own flat
 | _class_atom | class_range | symbol class_range | no | no arm route | classRange | no | upstream rule (needs a patches: entry) |
 | named_capturing_group | (none) | literal "(?<" | no | no arm route | — | no | upstream rule (needs a patches: entry) |
 | named_capturing_group | (none) | literal "(?P<" | no | no arm route | — | no | upstream rule (needs a patches: entry) |
-| inline_flags_group | flags | symbol flags | no | no arm route | flags | no | grammar.sittir.ts (rule has an entry) |
-| inline_flags_group | (none) | symbol undefined | no | no arm route | — | no | grammar.sittir.ts (rule has an entry) |
+| inline_flags_group | flags | symbol flags | no | no arm route | flags | no | grammar.smtree.ts (rule has an entry) |
+| inline_flags_group | (none) | symbol undefined | no | no arm route | — | no | grammar.smtree.ts (rule has an entry) |
 | count_quantifier | arm | symbol count_quantifier_arm | yes | node arm | — | yes | upstream rule (needs a patches: entry) |
 | count_quantifier | (none) | symbol undefined | no | no arm route | — | no | upstream rule (needs a patches: entry) |
 | character_class_escape | (none) | literal "\\\\[dDsSwW]" | no | no arm route | — | no | upstream rule (needs a patches: entry) |

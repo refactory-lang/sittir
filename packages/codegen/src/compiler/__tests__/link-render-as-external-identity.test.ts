@@ -1,7 +1,7 @@
-import { FIELD, OPTIONAL, SEQ, STRING, SYMBOL, TOKEN } from '@sittir/model/rule-types'; // @rule-type-consts
+import { FIELD, OPTIONAL, SEQ, STRING, SYMBOL, TOKEN } from '@semmetree/model/rule-types'; // @rule-type-consts
 import { describe, expect, it } from 'vitest';
 import { canonicalizeRuleLiterals, renderAsStampsOf, stampStaticRenderAs } from '../link.ts';
-import type { Rule } from '@sittir/model/rule';
+import type { Rule } from '@semmetree/model/rule';
 
 /**
  * A `renderAs` body gives an external token the text it renders as; the

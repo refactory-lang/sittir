@@ -1,5 +1,5 @@
 /** Does a parsed node that a built node holds keep its tree alive across a collection? */
-const WT = process.env.SITTIR_ROOT ?? process.cwd();
+const WT = process.env.SMTREE_ROOT ?? process.cwd();
 process.env.NODE_ENV ??= 'production';
 const { createEngine } = await import(`${WT}/packages/common/src/index.ts`);
 const rust = (await import(`${WT}/packages/rust/src/index.ts`)).default;

@@ -1,7 +1,7 @@
 import { beforeAll, describe, expect, it } from 'vitest';
-import { readVocabulary, readVocabularySource, VOCABULARY_DIR, type Vocabulary } from '@sittir/codegen/bindings';
+import { readVocabulary, readVocabularySource, VOCABULARY_DIR, type Vocabulary } from '@semmetree/codegen/bindings';
 import { featureGuard, guardRows, heldBy, holdsSlot, UNHELD_SLOTS } from '../src/portable/feature-guard.ts';
-import type { GrammarName } from '@sittir/model/grammars';
+import type { GrammarName } from '@semmetree/model/grammars';
 import { plan, type Plan } from '../src/vocabulary/plan.ts';
 
 const CEILINGS: Readonly<Record<string, number>> = { go: 0, java: 0, python: 0, rust: 0, typescript: 0 };

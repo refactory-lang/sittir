@@ -8,7 +8,7 @@
 # each frame's self samples (its count less its callees'), summed by symbol,
 # and by phase: the first PHASES pattern the frame's name matches, or, for a
 # frame CALLERS names (memset, a stub), its nearest other caller's; and
-# tree-sitter's own samples by the nearest sittir frame above them. Writes
+# tree-sitter's own samples by the nearest semmetree frame above them. Writes
 # <out-dir>/profile.json and profile.md. Set NAPI_RS_NATIVE_LIBRARY_PATH to the
 # build's unstripped copy so the addon's symbols are named.
 import json, os, re, signal, subprocess, sys, time
@@ -92,7 +92,7 @@ def fold(frames, pattern):
     return total, selfBySymbol, phases, treeSitterBySite
 
 
-short = lambda symbol: re.sub(r'\b(sittir_typescript::render::node|sittir_core::arena::hydrate|sittir_core::arena|sittir_core|alloc::vec|alloc::boxed|core::option)::', '', symbol)
+short = lambda symbol: re.sub(r'\b(semmetree_typescript::render::node|semmetree_core::arena::hydrate|semmetree_core::arena|semmetree_core|alloc::vec|alloc::boxed|core::option)::', '', symbol)
 manifest = json.loads(admitted.read_text())
 files = [f for f in manifest['files'] if f['path'] in wanted]
 assert len(files) == len(wanted), f"not admitted: {sorted(set(wanted) - {f['path'] for f in files})}"
@@ -136,7 +136,7 @@ lines = [f"## Deep read profile: {', '.join(report['files'])}", '',
 lines += [f"| {phase} | {count} | {count / read['samples']:.1%} |" for phase, count in read['phases'].items()]
 lines += ['', '| # | symbol (self) | samples | share | phase |', '|---|---|---|---|---|']
 lines += [f"| {i} | `{short(t['symbol'])[:140]}` | {t['samples']} | {t['samples'] / read['samples']:.1%} | {t['phase']} |" for i, t in enumerate(read['top'][:20], 1)]
-lines += ['', "tree-sitter's own samples in the deep read, by the nearest sittir frame above them:", '', '| sittir frame | samples | share of the deep read |', '|---|---|---|']
+lines += ['', "tree-sitter's own samples in the deep read, by the nearest semmetree frame above them:", '', '| semmetree frame | samples | share of the deep read |', '|---|---|---|']
 lines += [f"| `{short(site)[:140]}` | {count} | {count / read['samples']:.1%} |" for site, count in list(read['treeSitterBySite'].items())[:12]]
 markdown = '\n'.join(lines) + '\n'
 (out / 'profile.md').write_text(markdown)

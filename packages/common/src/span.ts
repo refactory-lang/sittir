@@ -1,5 +1,5 @@
-export type { ByteSpan } from '@sittir/types';
-import type { ByteSpan } from '@sittir/types';
+export type { ByteSpan } from '@semmetree/types';
+import type { ByteSpan } from '@semmetree/types';
 
 /** A range of string indices (UTF-16 code units), as `String.prototype.slice` and a tree-sitter node's `startIndex` / `endIndex` count them. */
 export interface IndexRange {

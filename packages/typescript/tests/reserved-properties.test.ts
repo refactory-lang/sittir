@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import typescript from '../src/index.ts';
-import { createEngine } from '@sittir/common';
-import grammar from '../.sittir/src/grammar.json' with { type: 'json' };
+import { createEngine } from '@semmetree/common';
+import grammar from '../.smtree/src/grammar.json' with { type: 'json' };
 
 const { reserved } = grammar;
 

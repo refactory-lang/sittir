@@ -1,9 +1,9 @@
 import { describe, it, expect, vi } from 'vitest';
 import { Command } from 'commander';
 
-vi.mock('@sittir/tools', () => ({ probeKind: vi.fn().mockResolvedValue(0) }));
+vi.mock('@semmetree/tools', () => ({ probeKind: vi.fn().mockResolvedValue(0) }));
 import { probeKind as probeKindCmd } from '../../../src/commands/tool/probe-kind.ts';
-import { probeKind as runProbeKind } from '@sittir/tools';
+import { probeKind as runProbeKind } from '@semmetree/tools';
 
 describe('tool probe-kind command', () => {
 	it('registers command named probe-kind', () => {

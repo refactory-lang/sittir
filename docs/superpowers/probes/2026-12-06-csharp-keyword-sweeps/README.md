@@ -14,8 +14,8 @@ out=$(mktemp -d)
 probe=docs/superpowers/probes/2026-12-06-csharp-keyword-sweeps
 upstream=packages/csharp/node_modules/tree-sitter-csharp
 corpus=packages/codegen/fixtures/csharp/upstream
-pnpm exec tsx $probe/sweep.mts $corpus $out/contextual.json accept "$upstream/src/grammar.json#rules._reserved_identifier" $upstream/tree-sitter-c_sharp.wasm packages/csharp/.sittir/parser.wasm
-pnpm exec tsx $probe/sweep.mts $corpus $out/reserved.json refuse "packages/csharp/.sittir/src/grammar.json#reserved.global" $upstream/tree-sitter-c_sharp.wasm packages/csharp/.sittir/parser.wasm
+pnpm exec tsx $probe/sweep.mts $corpus $out/contextual.json accept "$upstream/src/grammar.json#rules._reserved_identifier" $upstream/tree-sitter-c_sharp.wasm packages/csharp/.smtree/parser.wasm
+pnpm exec tsx $probe/sweep.mts $corpus $out/reserved.json refuse "packages/csharp/.smtree/src/grammar.json#reserved.global" $upstream/tree-sitter-c_sharp.wasm packages/csharp/.smtree/parser.wasm
 ```
 
 The arguments are the corpus folder, the report to write, the mode, the keywords as `<grammar.json>#<path>` (a choice of strings, or a list of them), upstream's parser, and one or more parsers to check. The contextual keywords come from upstream's `_reserved_identifier`, and the reserved ones from the generated grammar's `global` reserved set, so neither list is written here.

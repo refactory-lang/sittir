@@ -1,8 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { afterAll, describe, expect, it, vi } from 'vitest';
-import { sharedEngine } from '@sittir/common/testing';
-import { LINK, readStored, sideOf, snapshotOf, type Link } from '@sittir/common/utils';
+import { sharedEngine } from '@semmetree/common/testing';
+import { LINK, readStored, sideOf, snapshotOf, type Link } from '@semmetree/common/utils';
 import { BUILT_OWNER, dataOf, INPUT } from '../../common/src/handle.ts';
 import type { ReadIdentity } from '../../common/src/read.ts';
 import { chunkOf, type CellFormat } from '../../common/src/record-cell.ts';

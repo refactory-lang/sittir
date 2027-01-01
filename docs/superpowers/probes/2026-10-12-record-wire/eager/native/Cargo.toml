@@ -12,8 +12,8 @@ crate-type = ["cdylib"]
 [dependencies]
 napi = { version = "3.15", default-features = false, features = ["napi10"] }
 napi-derive = "3.6"
-sittir-core = { path = "../../../../../../rust/crates/sittir-core", features = ["arena", "napi-bindings"] }
-sittir-rust = { path = "../../../../../../rust/crates/sittir-rust", features = ["arena"], default-features = false }
+semmetree-core = { path = "../../../../../../rust/crates/semmetree-core", features = ["arena", "napi-bindings"] }
+semmetree-rust = { path = "../../../../../../rust/crates/semmetree-rust", features = ["arena"], default-features = false }
 
 [build-dependencies]
 napi-build = "2"

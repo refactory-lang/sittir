@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { assemblePredicted, predictedRawGrammarOf } from '../../__tests__/helpers/linked.ts';
-import { slot } from '@sittir/model/render-body';
+import { slot } from '@semmetree/model/render-body';
 import { nodeTestsEmitInput } from '../test.ts';
 import { printValueExpression } from '../value-expression.ts';
 

@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import type { SectionDraft } from '../../dsl/conflict-resolutions.ts';
-import type { DerivedResolution } from '@sittir/model/conflict-resolutions';
+import type { DerivedResolution } from '@semmetree/model/conflict-resolutions';
 import { parseGenerateOutcome, type GenerateOutcome } from '../conflict-summary.ts';
 import { deriveConflictResolutions, pruneUnnecessary, reuseOrDeriveConflictResolutions } from '../derive-conflicts.ts';
 import { runTreeSitterCliCapturing } from '../tree-sitter-cli.ts';
@@ -35,7 +35,7 @@ const STATE_GRAMMAR = `module.exports = grammar({
 describe('deriving conflicts against the tree-sitter CLI', () => {
 	let dir: string;
 	beforeEach(() => {
-		dir = mkdtempSync(join(tmpdir(), 'sittir-conflict-fixture-'));
+		dir = mkdtempSync(join(tmpdir(), 'semmetree-conflict-fixture-'));
 		writeFileSync(join(dir, 'package.json'), JSON.stringify({ name: 'tree-sitter-fixture', type: 'commonjs' }));
 		writeFileSync(join(dir, 'grammar.js'), GRAMMAR);
 	});

@@ -1,20 +1,20 @@
 // Is the tree-id counter per JavaScript realm (globalThis) while the addon image is shared by the thread?
 const vm = require('node:vm');
 const { Worker, isMainThread, threadId } = require('node:worker_threads');
-const addonPath = `${process.env.SITTIR_ROOT ?? process.cwd()}/rust/crates/sittir-rust/sittir-rust.darwin-arm64.node`;
+const addonPath = `${process.env.SMTREE_ROOT ?? process.cwd()}/rust/crates/semmetree-rust/semmetree-rust.darwin-arm64.node`;
 const idOf = (json) => JSON.parse(json).treeId;
 if (isMainThread) {
   const first = { exports: {} };
   process.dlopen(first, addonPath);
-  const a = new first.exports.SittirEngine();
-  console.log('main realm ids:', idOf(a.parseAndRead('fn a() {}')), idOf(a.parseAndRead('fn b() {}')), '| counter:', globalThis.__sittirNextTreeId);
+  const a = new first.exports.SemmetreeEngine();
+  console.log('main realm ids:', idOf(a.parseAndRead('fn a() {}')), idOf(a.parseAndRead('fn b() {}')), '| counter:', globalThis.__semmetreeNextTreeId);
   const context = vm.createContext({});
   const second = vm.runInContext('({ exports: {} })', context);
   try {
     process.dlopen(second, addonPath);
-    const b = new second.exports.SittirEngine();
-    console.log('second realm, same thread, ids:', idOf(b.parseAndRead('fn c() {}')), idOf(b.parseAndRead('fn d() {}')), '| its counter:', vm.runInContext('globalThis.__sittirNextTreeId', context), '| main counter:', globalThis.__sittirNextTreeId);
-    console.log('same addon class object in both realms:', first.exports.SittirEngine === second.exports.SittirEngine);
+    const b = new second.exports.SemmetreeEngine();
+    console.log('second realm, same thread, ids:', idOf(b.parseAndRead('fn c() {}')), idOf(b.parseAndRead('fn d() {}')), '| its counter:', vm.runInContext('globalThis.__semmetreeNextTreeId', context), '| main counter:', globalThis.__semmetreeNextTreeId);
+    console.log('same addon class object in both realms:', first.exports.SemmetreeEngine === second.exports.SemmetreeEngine);
   } catch (error) { console.log('second load failed:', error.message); }
   // thread ids across workers that exit
   (async () => {

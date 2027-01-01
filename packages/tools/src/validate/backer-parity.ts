@@ -1,6 +1,6 @@
 import { readFileSync, realpathSync } from 'node:fs';
 import { isAbsolute, relative, resolve } from 'node:path';
-import type { BackerParity } from '@sittir/common/engine';
+import type { BackerParity } from '@semmetree/common/engine';
 import { nativeBackendOf, withFreshEngine } from './stored-layout.ts';
 
 export interface BackerParityOptions {

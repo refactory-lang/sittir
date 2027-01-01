@@ -6,7 +6,7 @@ it('what an edited file holds grows with the file, in either storage', () => {
 	const out = execFileSync(process.execPath, ['--expose-gc', '--import', 'tsx', fileURLToPath(new URL('./fixtures/edited-file-growth.mts', import.meta.url))], {
 		cwd: fileURLToPath(new URL('..', import.meta.url)),
 		encoding: 'utf8',
-		env: { ...process.env, SITTIR_BACKEND: 'native' }
+		env: { ...process.env, SMTREE_BACKEND: 'native' }
 	});
 	const report = JSON.parse(out.trim().split('\n').at(-1) ?? '') as Readonly<Record<string, Readonly<Record<string, readonly [number, number]>>>>;
 	expect(Object.keys(report)).toEqual(['object', 'arena']);

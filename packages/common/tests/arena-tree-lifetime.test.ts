@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
-import { coordinateOf, treeOf } from '@sittir/common/utils';
+import { createEngine } from '@semmetree/common';
+import { coordinateOf, treeOf } from '@semmetree/common/utils';
 import { getActiveBackend as pythonBackend } from '../../python/src/backend.ts';
 import { getActiveBackend as rustBackend } from '../../rust/src/backend.ts';
 import { getActiveBackend as typescriptBackend } from '../../typescript/src/backend.ts';

@@ -1,7 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it, vi } from 'vitest';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 import { dataOf } from '../../common/src/handle.ts';
 import { isCoordinate } from '../../common/src/read.ts';
 import { treeOf } from '../../common/src/tree-token.ts';
@@ -464,7 +464,7 @@ describe('a view only a query reached', () => {
 		const out = execFileSync(process.execPath, ['--expose-gc', '--import', 'tsx', fixture], {
 			cwd: fileURLToPath(new URL('..', import.meta.url)),
 			encoding: 'utf8',
-			env: { ...process.env, SITTIR_BACKEND: 'native' }
+			env: { ...process.env, SMTREE_BACKEND: 'native' }
 		});
 		const each = { queryViewCollected: true, equalAfter: true, droppedTreeViewsCollected: true };
 		expect(JSON.parse(out.trim().split('\n').at(-1) ?? '')).toEqual({ object: each, arena: { ...each, releasedRootKeepsNoChild: true } });

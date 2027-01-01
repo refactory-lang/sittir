@@ -1,4 +1,4 @@
-import type { AnyUntypedNode, NodeTrivia, TriviaEntry, TriviaFacts, UnitSidesWire, WireNode } from '@sittir/types';
+import type { AnyUntypedNode, NodeTrivia, TriviaEntry, TriviaFacts, UnitSidesWire, WireNode } from '@semmetree/types';
 import { builtLeafOf, arenaRefOf, refuseReleasedLeaf, siteOf } from './built-ref.ts';
 import { refuseArenaEntries, sideEntryOf, type Arena } from './built-arena.ts';
 import { engineOf, handleOf, hydrateOn, hydrateStored, inEngine, NO_ENGINE, type EngineHandle, type TreeEngineHandle } from './engine-scope.ts';

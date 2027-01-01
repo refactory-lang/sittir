@@ -1,10 +1,10 @@
 /**
  * Type-level pins: a slot of several kinds takes a text that the slot's default kind builds from, as it takes that kind's items.
  *
- * Compile-time only: `pnpm --filter @sittir/typescript type-check`.
+ * Compile-time only: `pnpm --filter @semmetree/typescript type-check`.
  */
 
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 import typescript from '../src/index.ts';
 
 const { build } = await createEngine(typescript);

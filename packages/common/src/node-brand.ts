@@ -1,3 +1,3 @@
-import type { NodeBrand } from '@sittir/types';
+import type { NodeBrand } from '@semmetree/types';
 
-export const NODE_BRAND: typeof NodeBrand = Symbol('sittir.node') as typeof NodeBrand;
+export const NODE_BRAND: typeof NodeBrand = Symbol('semmetree.node') as typeof NodeBrand;

@@ -1,10 +1,10 @@
 /**
  * Type-level pins: the map entries these reads fixed fit the vocabulary's contract.
  *
- * Compile-time only: `pnpm --filter @sittir/java type-check`.
+ * Compile-time only: `pnpm --filter @semmetree/java type-check`.
  */
 
-import type * as V from '@sittir/types/vocabulary';
+import type * as V from '@semmetree/types/vocabulary';
 import type { JavaMap } from '../src/portable/map.ts';
 
 type MisfitAt<K extends string> = Extract<V.Fits<JavaMap>, { readonly fitsNoDefault: K }>;

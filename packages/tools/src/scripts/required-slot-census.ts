@@ -1,7 +1,7 @@
 import { basename, dirname, resolve } from 'node:path';
 import ts from 'typescript6';
-import { probeDiagnostics } from '@sittir/codegen';
-import { allGrammars } from '@sittir/codegen/grammars';
+import { probeDiagnostics } from '@semmetree/codegen';
+import { allGrammars } from '@semmetree/codegen/grammars';
 import { compileNodeMap, load } from '../codegen-surface.ts';
 import { grammarModulePath } from '../grammar-internals.ts';
 

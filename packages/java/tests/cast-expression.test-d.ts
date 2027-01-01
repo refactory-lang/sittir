@@ -2,7 +2,7 @@
  * Type-level pins: a cast needs a type, so its setter takes one, and an intersection
  * of types takes at least two.
  *
- * Compile-time only: `pnpm --filter @sittir/java type-check`.
+ * Compile-time only: `pnpm --filter @semmetree/java type-check`.
  */
 
 import type * as T from '../src/types.ts';

@@ -1,12 +1,12 @@
 import { existsSync, readFileSync } from 'node:fs';
-import type { PortableNodeModel } from '@sittir/model/node-model-portable';
+import type { PortableNodeModel } from '@semmetree/model/node-model-portable';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { grammarPackage, grammarPackages, sittirDirOf } from '../grammars.ts';
-import { PORTABLE_NODE_MODEL_FILE } from '@sittir/model/grammars';
+import { grammarPackage, grammarPackages, semmetreeDirOf } from '../grammars.ts';
+import { PORTABLE_NODE_MODEL_FILE } from '@semmetree/model/grammars';
 
 function repeatedReads(grammar: string): string[] {
-	const path = join(sittirDirOf(grammarPackage(grammar)), PORTABLE_NODE_MODEL_FILE);
+	const path = join(semmetreeDirOf(grammarPackage(grammar)), PORTABLE_NODE_MODEL_FILE);
 	if (!existsSync(path)) return [];
 	const model = JSON.parse(readFileSync(path, 'utf8')) as PortableNodeModel;
 	return Object.entries(model.kinds).flatMap(([kind, { read = [] }]) => {

@@ -1,6 +1,6 @@
 # `packages/tools/src/compile` — Function Glossary
 
-`sittir compile`: one executable from a codemod and the grammars it imports. Bun builds it and is inside it, so it runs where neither Node nor Bun is installed.
+`semmetree compile`: one executable from a codemod and the grammars it imports. Bun builds it and is inside it, so it runs where neither Node nor Bun is installed.
 
 A grammar package's native addon cannot be reached the way it is on disk. The bundler puts every module at one `import.meta.url`, does not follow the `createRequire` call the generated backend loads its addon with, and unpacks an embedded `.node` file alone, without the engine and std libraries it links from its own directory. So the bundler plugin gives each backend another `createRequire`, whose loader writes the addon and its libraries side by side and opens the addon there.
 
@@ -36,7 +36,7 @@ The part of the `Bun` global this uses, and the seam a test replaces.
 
 ### `packages/tools/src/compile/compile.ts::nativeFiles`
 
-The files a grammar package's addon needs for a platform, the addon first and then the libraries it links (`native-pack.ts::linkedCopies`), from wherever the package's own loader would find them (`@sittir/common/engine::nativeBinaryHome`): a workspace build's `native/`, or the per-platform package an install adds. Throws naming the file and both places when neither holds it, so a compile fails and not the executable it would have written.
+The files a grammar package's addon needs for a platform, the addon first and then the libraries it links (`native-pack.ts::linkedCopies`), from wherever the package's own loader would find them (`@semmetree/common/engine::nativeBinaryHome`): a workspace build's `native/`, or the per-platform package an install adds. Throws naming the file and both places when neither holds it, so a compile fails and not the executable it would have written.
 
 ### `packages/tools/src/compile/compile.ts::nativeModule`
 
@@ -56,7 +56,7 @@ The `Bun` global of the process, refused when there is none or it is below the f
 
 ### `packages/tools/src/compile/compile.ts::run`
 
-Compiles the entry and returns the absolute path of the executable, as Bun reports it (Bun adds `.exe` on Windows), with the warnings. One is its own: a build that embedded no grammar (`embedNative`) succeeds, but the executable can't parse or build. That happens when every grammar is imported by a computed name, and when the codemod carries sittir already bundled, whose loader the plugin can't find. The others are Bun's. Those about files of sittir's own packages are left out: Bun can't see that the plugin replaces the native loader, and nobody compiling a codemod can act on them. An executable that would replace its own entry is refused, since Bun would overwrite the source without asking. It reads no `.env` or `bunfig.toml` when it runs, because it runs in other people's directories. Bun reports a failed build as one error holding many, so the message lists each. On Node it throws; the command starts `bun` instead of calling it.
+Compiles the entry and returns the absolute path of the executable, as Bun reports it (Bun adds `.exe` on Windows), with the warnings. One is its own: a build that embedded no grammar (`embedNative`) succeeds, but the executable can't parse or build. That happens when every grammar is imported by a computed name, and when the codemod carries semmetree already bundled, whose loader the plugin can't find. The others are Bun's. Those about files of semmetree's own packages are left out: Bun can't see that the plugin replaces the native loader, and nobody compiling a codemod can act on them. An executable that would replace its own entry is refused, since Bun would overwrite the source without asking. It reads no `.env` or `bunfig.toml` when it runs, because it runs in other people's directories. Bun reports a failed build as one error holding many, so the message lists each. On Node it throws; the command starts `bun` instead of calling it.
 
 ### `packages/tools/src/compile/unpacked-addon.ts::EmbeddedFile`
 
@@ -64,11 +64,11 @@ One native file inside the executable: the name it must have on disk, its size, 
 
 ### `packages/tools/src/compile/unpacked-addon.ts::EmbeddedAddon`
 
-A grammar's native files, the one to open, the digest naming where they go, and the prefix of a message sittir writes itself. The prefix is passed in because this module is bundled into the executable and imports nothing from the workspace: importing `@sittir/common` here could embed a second copy of it beside the codemod's.
+A grammar's native files, the one to open, the digest naming where they go, and the prefix of a message semmetree writes itself. The prefix is passed in because this module is bundled into the executable and imports nothing from the workspace: importing `@semmetree/common` here could embed a second copy of it beside the codemod's.
 
 ### `packages/tools/src/compile/unpacked-addon.ts::unpackDir`
 
-Where an addon is unpacked: `sittir-<user id>-<digest>` in the temporary directory, which `TMPDIR` moves when the default one forbids loading libraries. The user id keeps two users of one machine from meeting in the same directory.
+Where an addon is unpacked: `semmetree-<user id>-<digest>` in the temporary directory, which `TMPDIR` moves when the default one forbids loading libraries. The user id keeps two users of one machine from meeting in the same directory.
 
 ### `packages/tools/src/compile/unpacked-addon.ts::claimDir`
 
@@ -80,4 +80,4 @@ Writes each file that is missing or has the wrong size. A file is written under 
 
 ### `packages/tools/src/compile/unpacked-addon.ts::loadEmbedded`
 
-Unpacks an addon and opens it. A failure is reported as sittir's own message, with the directory and the reason, because the loader failure report (`nativeLoadFailure`) looks for binaries on disk and would otherwise say only that there are none.
+Unpacks an addon and opens it. A failure is reported as semmetree's own message, with the directory and the reason, because the loader failure report (`nativeLoadFailure`) looks for binaries on disk and would otherwise say only that there are none.

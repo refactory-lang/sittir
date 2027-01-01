@@ -1,6 +1,6 @@
 # Paired benchmark runner: one runner over built trees, locally and in CI
 
-**Status:** Approved by the user, 2026-12-04 (§ Decided). Written by sittir-brainstorm. The requirements are the user's (§ Requirements).
+**Status:** Approved by the user, 2026-12-04 (§ Decided). Written by smtree-brainstorm. The requirements are the user's (§ Requirements).
 
 ## Why
 
@@ -59,10 +59,10 @@ Iterating on performance needs answers in minutes. They should come from builds 
 
 | need | existing piece | gap |
 |---|---|---|
-| measure built trees by path | `scripts/ci/paired-refs/run.py` takes `name=<tree>[@storage]`. `sittir tool bench-storage --baseline <tree>` compares the running tree with another built tree | two harnesses with two protocols |
+| measure built trees by path | `scripts/ci/paired-refs/run.py` takes `name=<tree>[@storage]`. `semmetree tool bench-storage --baseline <tree>` compares the running tree with another built tree | two harnesses with two protocols |
 | refuse stale TypeScript output | `packages/tools/src/built.ts::staleBuilds` (`tsrs --build --dry`), and `measureBuilt` | reads only the runner's own tree; needs a tree argument |
 | refuse a stale or mismatched addon | `native-binary-freshness.ts::nativeBuildFreshness`: binary against native inputs, toolchain, build configuration (RUSTFLAGS among it), profile | none |
-| one build path for every version | `scripts/ci/paired-refs/build-path.mjs check` over the stamps in `node_modules/.cache/sittir/native-build` | none |
+| one build path for every version | `scripts/ci/paired-refs/build-path.mjs check` over the stamps in `node_modules/.cache/semmetree/native-build` | none |
 | source fingerprint, uncommitted changes included | `scripts/ci/arena-benchmark-report.mjs::capture`: content digests of tracked source, compiled output, addons and wasm, plus `workingTreeDiffSha256`. `verify` compares before and after | tracked files only; an untracked source file is missed |
 | reference builds cached by commit, toolchain and configuration | `scripts/ci/paired-refs/build-store.mts`: addons labelled by platform, native fingerprint, toolchain and configuration; compiled packages by content hash. `benchmark-builds.yml` stores master's on every master push, on `ubuntu-24.04-arm` | no darwin bundles; a pull request's own builds aren't stored |
 | idle gate | `scripts/ci/arena-benchmark-idle.mjs::waitForIdle` (at least 75% idle, no live Infigraph watcher on the tree) | none |
@@ -75,7 +75,7 @@ Iterating on performance needs answers in minutes. They should come from builds 
 ## Approaches
 
 1. **One runner in `packages/tools`, grown from `bench-storage` (recommended).**
-   - `sittir tool paired-refs` owns versions, pairs, gates and the summary. The paired workers move beside `bench-storage`'s, and `bench-storage`'s and `bench`'s workloads become rows of the same runner.
+   - `semmetree tool paired-refs` owns versions, pairs, gates and the summary. The paired workers move beside `bench-storage`'s, and `bench-storage`'s and `bench`'s workloads become rows of the same runner.
    - It already has the built-code refusal, the peer hold and the TypeScript statistics.
    - Cost: every exported declaration gets a glossary entry, and the code carries no explanatory comments.
 2. **Port in place under `scripts/ci/paired-refs`.** `run.py` and `summarize.py` become `.mjs`, with a local entry script beside them.
@@ -247,7 +247,7 @@ One statistics module serves the paired summary and the reference summary.
 ## Decided (the user, 2026-12-04)
 
 1. **The protocol's numbers:** W = 2 s windows, δ = 2% declared for every row, three pairs to start, nine at most, and an A/A pair at each end of a run. A different δ for a row comes back to the user.
-2. **Placement:** one runner, `sittir tool paired-refs` in `packages/tools`, grown from `bench-storage` (approach 1). The master reference is `scratchpad/wt-bench-master`, locked.
+2. **Placement:** one runner, `semmetree tool paired-refs` in `packages/tools`, grown from `bench-storage` (approach 1). The master reference is `scratchpad/wt-bench-master`, locked.
 3. **No stability study** (the user, later the same day: "no need to overthink no study just implement"). The runner is implemented through local A/B, the CI switch and the rest of Python without a study stop. The A/A control stays in every run, and its pairs build the noise-floor history that widens δ. That replaces § Order's first stage.
 
 ## Decided (the user, 2026-12-10)

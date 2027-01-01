@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 import rust from '../src/index.ts';
 
 const SOURCE = 'use x;\n\nfn process(input: &str) {\n    // keep me\n    println!("{}",   input);\n}\n';

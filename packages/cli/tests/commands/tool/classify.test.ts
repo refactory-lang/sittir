@@ -1,9 +1,9 @@
 import { describe, it, expect, vi } from 'vitest';
 import { Command } from 'commander';
 
-vi.mock('@sittir/tools', () => ({ classify: vi.fn().mockResolvedValue(0) }));
+vi.mock('@semmetree/tools', () => ({ classify: vi.fn().mockResolvedValue(0) }));
 import { classify as classifyCmd } from '../../../src/commands/tool/classify.ts';
-import { classify as runClassify } from '@sittir/tools';
+import { classify as runClassify } from '@semmetree/tools';
 
 describe('tool classify command', () => {
 	it('registers with expected options', () => {

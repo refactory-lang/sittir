@@ -47,7 +47,7 @@ elsewhere. It is what a literal segment matches against.
  * reconstruct the wrapper on the way back.
  *
  * @remarks
- * Precedence wrappers are transparent to path addressing. Sittir's pipeline
+ * Precedence wrappers are transparent to path addressing. Semmetree's pipeline
  * strips them; tree-sitter's CLI preserves them. Path segments target the
  * underlying structure, not the wrapper. Accumulated prec wrappers are passed
  * to the patch callback so alias/variant hidden rules can inherit context.
@@ -276,7 +276,7 @@ whether a group seats on its parent.
  *
  * A field rebuilt around content that is itself a field yields to the inner
  * one. Tree-sitter keeps only the innermost field name, so the outer field
- * would be dead in the parser while sittir's model would still read its
+ * would be dead in the parser while semmetree's model would still read its
  * name — the nested-field collision an override's `field(name)` lands in
  * when the path descends through a field enrich minted over the same span
  * (`_: field('modifier')` on `field('elements', repeat1(...))`). The inner
@@ -505,7 +505,7 @@ arm, give an unnamed arm's inner variants that arm's sequence
 (`hoistWithinArms`), then register the parent for flattening when it ended as a pure choice of
 its own variants. An absent variant only exists in the hoisted form, so when
 the set declares one (`variant(name, { absent: true })`) and the hoist does
-not happen, this throws rather than drop the declaration; `SITTIR_DEBUG=1`
+not happen, this throws rather than drop the declaration; `SMTREE_DEBUG=1`
 prints why the hoist bailed. The hoist runs with every variant entry as the active patch sites, since it
 applies them together; each remaining entry runs as its own site, through `appliedAtSite`. After the
 parent is registered, the sibling defaults of every `default: true` entry are cleared, in the set's
@@ -593,7 +593,7 @@ The hoisted rule carries the plan's `erased` entries as its `emptyChoices` annot
  * The same prec is reapplied to each hoisted variant's body so the extracted
  * rules inherit the parent's conflict-resolution context; otherwise
  * tree-sitter's LR table sees unresolvable ambiguities at the
- * extracted-variant sites. When SITTIR_DEBUG is set, the bail helper logs
+ * extracted-variant sites. When SMTREE_DEBUG is set, the bail helper logs
  * which guard failed so authors can diagnose why a hoist didn't take effect —
  * "rule looks right but only one form was split" is otherwise impossible to
  * diagnose without stepping into transform.ts.
@@ -793,7 +793,7 @@ Inside a copy (`GroupLift.copy`) the name is not recorded on the lift. The sourc
  */
 ```
 
-A field arm keeps its field: the variant annotation lands on the field itself, so the parser field survives in `grammar.json` and `node-types.json`. Only a non-field branch is reduced to its bare content (`deField` strips the `fieldName` sittir propagated onto it).
+A field arm keeps its field: the variant annotation lands on the field itself, so the parser field survives in `grammar.json` and `node-types.json`. Only a non-field branch is reduced to its bare content (`deField` strips the `fieldName` semmetree propagated onto it).
 
 ### `packages/codegen/src/dsl/transform/transform.ts::deField`
 
@@ -801,7 +801,7 @@ A field arm keeps its field: the variant annotation lands on the field itself, s
 /**
  * Strip field association from a rule so its position reads as an unnamed
  * body slot. Removes a leading `field(name, X)` wrapper AND the
- * `fieldName` annotation sittir propagates down through single-content
+ * `fieldName` annotation semmetree propagates down through single-content
  * wrappers (prec/optional in either spelling/repeat) to the leaf — both must go or the slot
  * collector re-creates the named slot from the surviving `fieldName`.
  */
@@ -845,7 +845,7 @@ A field arm keeps its field: the variant annotation lands on the field itself, s
  *
  * Out-of-bounds indices throw to match path mode's behavior at
  * applyToMembers. Silently skipping was a footgun where a typo looked
- * like a no-op in sittir runtime.
+ * like a no-op in semmetree runtime.
  *
  * @param original - The seq rule to patch.
  * @param patches - Map of non-negative integer key strings to replacement rules.
@@ -921,7 +921,7 @@ built from the name-neutral `$` and compared as `canonicalRuleText`
  * @remarks
  * alias('variant_name'): registers a hidden rule with the original
  * content and returns `alias($._hidden, $.visible)`. The hidden rule is
- * picked up by evaluate.ts (sittir) or the grammar wrapper (tree-sitter
+ * picked up by evaluate.ts (semmetree) or the grammar wrapper (tree-sitter
  * CLI) after all callbacks run.
  *
  * @param patch - The AliasPlaceholder with the desired alias name.
@@ -1108,7 +1108,7 @@ A skip that reaches an entry's application (`transform.ts::appliedAtSite`) is th
  * 2. **Path-addressed** — at least one key contains `/` or `*`. Each
  *    key is parsed as a path and applied to exactly the position(s) it
  *    addresses. Precedence wrappers (prec/PREC_LEFT/...) are
- *    transparent so the same paths work in both sittir and tree-sitter
+ *    transparent so the same paths work in both semmetree and tree-sitter
  *    runtimes.
  *
  * Field patches are marked `metadata.fieldSource: 'override'` (debt) for
@@ -1183,7 +1183,7 @@ Each arm it relabels is recorded on the active patch sites (`wire.ts::wireRecord
  * docs/KNOWN_ISSUES.md).
  *
  * Relabel every enrich-shaped fielded arm to the override's chosen name so
- * every arm converges on ONE field — matching sittir's own IR-side
+ * every arm converges on ONE field — matching semmetree's own IR-side
  * precedence (`flatten.ts` stamps the OUTER field name) instead of
  * diverging from it. A no-op for choices whose arms are all bare (pure
  * kindEnum literal choices already get the outer name correctly with no
@@ -1209,22 +1209,22 @@ Each arm it relabels is recorded on the active patch sites (`wire.ts::wireRecord
 
 ```text
 /**
- * dsl/transform.ts — sittir override primitives for rule patching.
+ * dsl/transform.ts — semmetree override primitives for rule patching.
  *
- * These are NOT tree-sitter baseline DSL. They are sittir-specific
+ * These are NOT tree-sitter baseline DSL. They are semmetree-specific
  * extensions that operate on the `original` rule passed by tree-sitter's
  * `grammar(base)` mechanism to each rule callback.
  *
  * Override files import these explicitly:
  *
- *     import { edit } from '@sittir/codegen/dsl'
+ *     import { edit } from '@semmetree/codegen/dsl'
  *
  * The baseline shadow functions (`grammar`, `seq`, `choice`, `field`, ...)
  * are still injected as globals by `evaluate.ts` — don't import those.
  *
- * Types are deliberately `RuntimeRule` (not sittir's `Rule` union).
+ * Types are deliberately `RuntimeRule` (not semmetree's `Rule` union).
  * The `original` argument comes from tree-sitter's extension mechanism
- * at runtime — that's sittir-shaped under sittir's pipeline but
+ * at runtime — that's semmetree-shaped under semmetree's pipeline but
  * tree-sitter-native (uppercase types) under the CLI runtime. Typing
  * as `RuntimeRule` is honest in both directions and forces callers
  * that inspect the result to narrow via guards in `runtime-shapes.ts`.
@@ -1421,7 +1421,7 @@ rule (`withAnnotations`), the declaration link collects `hoistedKinds` from.
 
 #### flatten
 
-A `flatten()` patch stamps `annotations.flattened` on the member at its path, the way `group()` stamps `annotations.hoisted`. The two differ in what they seat: `hoisted` makes a sittir-minted hidden group spliceable wherever it is referenced, `spliced` makes one visible reference spliceable without hiding its kind.
+A `flatten()` patch stamps `annotations.flattened` on the member at its path, the way `group()` stamps `annotations.hoisted`. The two differ in what they seat: `hoisted` makes a semmetree-minted hidden group spliceable wherever it is referenced, `spliced` makes one visible reference spliceable without hiding its kind.
 
 #### token interior
 
@@ -1632,7 +1632,7 @@ stripped.
 ```text
 // ---------------------------------------------------------------------------
 // Native DSL accessors — we call the runtime-injected DSL functions
-// (sittir's grammarFn-injected globals OR tree-sitter CLI's native
+// (semmetree's grammarFn-injected globals OR tree-sitter CLI's native
 // globals) instead of reconstructing rule objects directly. This keeps
 // the rule shape consistent with whichever runtime is processing the
 // transform call, and runs whatever normalization the runtime does.
@@ -1693,7 +1693,7 @@ stripped.
 
 ```text
 // Containers we can descend into — predicates in runtime-shapes.ts
-// work across both the sittir and tree-sitter-CLI runtimes.
+// work across both the semmetree and tree-sitter-CLI runtimes.
 ```
 
 #### body
@@ -1739,7 +1739,7 @@ Removes `annotations.default` from a member, looking through an `ALIAS` to the a
 
 ### `packages/codegen/src/dsl/transform/token-forms.ts::distributeTokenForms`
 
-The rule algebra behind the token-form hoist. For a rule whose prec-peeled core is a `TOKEN` or `IMMEDIATE_TOKEN`, finds the outermost form alternation on any path from the token root (`findOutermostForms`) and distributes the whole token body over the arms: each arm becomes its own token of the same wrapper kind with the surrounding structure kept, and the result is a `CHOICE` of those tokens under the original prec stack. An arm that is itself an alternation is not descended into here; it stays one lexeme until the enrich hoist recurses into the minted arm. Two hazards are diagnostics: an arm that matches the empty string (a pattern is tested as an anchored regex against the empty string), and two arms with identical bodies. No token is minted for an arm the lexer never produces: a fixed-text arm (one string, or a seq of strings) whose whole text another arm also matches, where tree-sitter's lexer prefers that other arm on an equal-length match. It prefers the higher lexical precedence, then a token that is a single string, then the rule that comes first, and the arms are minted in arm order. An arm with a precedence below its root, or with a pattern that does not compile as a JavaScript RegExp, is left out of the comparison, which can only keep an arm. When fewer than two arms are left, the rule is returned whole. The drop is a second copy of a rule tree-sitter owns, its lexer's preference, applied before tree-sitter has run: enrich runs before any lexer exists, so there is nothing to ask, and the copy only ever keeps an arm when it is unsure. If it ever drops an arm wrongly, no validation row shows it: the dropped text still parses, as the sibling, so a read, render and re-parse of it agree, and the dropped kind no longer exists to be built. It shows only in what a read of that text gives, its kind and its portable path and value, which a test that reads the text pins, as Go's numeric literal test does for `0` and `0i`. A presence choice is recognised in both spellings the two pipelines produce: a `CHOICE` with a blank arm (tree-sitter's) and an `OPTIONAL` node (sittir's evaluate), so both mint the same arms. Any other rule shape is returned as is.
+The rule algebra behind the token-form hoist. For a rule whose prec-peeled core is a `TOKEN` or `IMMEDIATE_TOKEN`, finds the outermost form alternation on any path from the token root (`findOutermostForms`) and distributes the whole token body over the arms: each arm becomes its own token of the same wrapper kind with the surrounding structure kept, and the result is a `CHOICE` of those tokens under the original prec stack. An arm that is itself an alternation is not descended into here; it stays one lexeme until the enrich hoist recurses into the minted arm. Two hazards are diagnostics: an arm that matches the empty string (a pattern is tested as an anchored regex against the empty string), and two arms with identical bodies. No token is minted for an arm the lexer never produces: a fixed-text arm (one string, or a seq of strings) whose whole text another arm also matches, where tree-sitter's lexer prefers that other arm on an equal-length match. It prefers the higher lexical precedence, then a token that is a single string, then the rule that comes first, and the arms are minted in arm order. An arm with a precedence below its root, or with a pattern that does not compile as a JavaScript RegExp, is left out of the comparison, which can only keep an arm. When fewer than two arms are left, the rule is returned whole. The drop is a second copy of a rule tree-sitter owns, its lexer's preference, applied before tree-sitter has run: enrich runs before any lexer exists, so there is nothing to ask, and the copy only ever keeps an arm when it is unsure. If it ever drops an arm wrongly, no validation row shows it: the dropped text still parses, as the sibling, so a read, render and re-parse of it agree, and the dropped kind no longer exists to be built. It shows only in what a read of that text gives, its kind and its portable path and value, which a test that reads the text pins, as Go's numeric literal test does for `0` and `0i`. A presence choice is recognised in both spellings the two pipelines produce: a `CHOICE` with a blank arm (tree-sitter's) and an `OPTIONAL` node (semmetree's evaluate), so both mint the same arms. Any other rule shape is returned as is.
 
 `fielded` holds the field sites as edit paths from the rule root, as `applyPath` reads an edit key: a prec wrapper consumes no segment and the token wrapper consumes one (`underWrapper`), so the sites handed to `outermostChoices` are relative to the token body. The walk carries two paths: the index path through every node, where a site's arms replace or drop the choice, and the edit path, which skips each prec wrapper, where it compares against the field sites. When it splits a site, the choice of tokens it returns carries the empty choices the split erases (`outermostChoices`) as its `emptyChoices` annotation, since that choice is built in the token's place.
 
@@ -1882,7 +1882,7 @@ What `planSiblingVariantHoist` hands `buildHoistedVariants`: the prec stack, the
 
 ### `packages/codegen/src/dsl/transform/transform.ts::PATH_MODE_PLACEHOLDERS`
 
-The placeholder forms (`__sittirPlaceholder`) whose value puts a patch set in path mode (`applyPatchSet`), with a function value. `field` and `preference` are not among them, so a set of index keys whose values are fields, preferences, rules or literals runs flat. The edits type check reads the same list (`dsl/wire/wire.ts::RunsFlat`), so the type knows which sets run flat.
+The placeholder forms (`__semmetreePlaceholder`) whose value puts a patch set in path mode (`applyPatchSet`), with a function value. `field` and `preference` are not among them, so a set of index keys whose values are fields, preferences, rules or literals runs flat. The edits type check reads the same list (`dsl/wire/wire.ts::RunsFlat`), so the type knows which sets run flat.
 
 ### `packages/codegen/src/dsl/transform/transform.ts::isPathModePlaceholder`
 

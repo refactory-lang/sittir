@@ -26,7 +26,7 @@ import type {
 	RenderArgument,
 	CreateEngineOptions,
 	StructureTable
-} from '@sittir/types';
+} from '@semmetree/types';
 import { engineClosed, engineOpened } from './engine-census.ts';
 import { ParseErrors } from './parse-errors.ts';
 import { bindTree, builderCountOf, rootKindOf, engineOf, foreignEngine, hydrateStored, inEngine, nodeStorageOf, pendingLeaves, takePendingLeaves, takePlacing, isPlacingBuilds, restorePlacing, stampEngineStorage, type EngineHandle, type OpenDraft, type TreeEngineHandle, type ViewNode } from './engine-scope.ts';

@@ -3,7 +3,7 @@
 // is, though the slots the kind requires are left out. Without the text those
 // slots are still required.
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 import { languageByName } from '../src/languages.ts';
 import { loadNodeModel } from '../src/validate/common.ts';
 

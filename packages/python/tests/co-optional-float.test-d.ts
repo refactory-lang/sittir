@@ -4,7 +4,7 @@
  * marker belong to the branch and are refused without it, in the strict
  * and the loose input.
  *
- * Compile-time only: `pnpm --filter @sittir/python type-check`.
+ * Compile-time only: `pnpm --filter @semmetree/python type-check`.
  */
 
 import type * as T from '../src/types.ts';

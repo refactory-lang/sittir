@@ -28,7 +28,7 @@ What the identity registry and the fold by range guarantee, and what they cost, 
 
 1. **One object through every route; a write through each renders the same.** The identity half is tested: `packages/rust/tests/identity.test.ts` "one wrapper per node, on a shallow read / a deep read" (a query returns the object the accessors return, either order, across two queries, `includes` is identity), "a collected wrapper" (wrapped again, one object on every route), "an alias envelope and its content", and `packages/python/tests/identity.test.ts` "an alias whose content is its own parser node". The write half is met in part, by the maintainer's ruling that the identity registry is a cache the render never consults: a write through a node a query reached is refused rather than rendered (`packages/rust/tests/fold-in-place-trivia.test.ts` "refuses a comment on a node a query reached, and renders it written through the accessors"), until edits are kept as data the render reads, keyed by where they sit in the tree.
 2. **A `$descendants` query reads its unregistered matches and no ancestor.** `packages/rust/tests/identity.test.ts` "a descendants query over a let declaration / a variant arm": the first query's native reads equal its matches, the second reads nothing.
-3. **Every node's index from any start node is its root index.** `rust/crates/sittir-parity-tests/tests/descendant_index.rs`: `rust_`, `typescript_` and `python_offsets_from_every_start_node_are_root_indexes`.
+3. **Every node's index from any start node is its root index.** `rust/crates/semmetree-parity-tests/tests/descendant_index.rs`: `rust_`, `typescript_` and `python_offsets_from_every_start_node_are_root_indexes`.
 4. **A deep write unfolds its ancestors; untouched siblings and cousins stay bytes.** `packages/rust/tests/identity.test.ts` "the fold by range" (a deep write, nested writes, a built holder of an edited parsed child, an untouched node after a write elsewhere) and `packages/python/tests/fold-outside-trivia.test.ts` (an outside write keeps the span folded; the whole tree pinned and reparsed; a comment between root statements survives a write below the root).
 5. **The fold's render time** (`fold-timing.mts`):
 
@@ -52,9 +52,9 @@ What the identity registry and the fold by range guarantee, and what they cost, 
    **Setup:**
    - Commits: base `12644d5df`, head `4b27b0238` (the branch merged with master).
    - Each commit's tree was rsynced to a scratch directory with its native addon built.
-   - Machine: Apple M4 Pro, 48 GB; Node v26.10.0; `NODE_ENV=production`; `SITTIR_BACKEND=native`.
+   - Machine: Apple M4 Pro, 48 GB; Node v26.10.0; `NODE_ENV=production`; `SMTREE_BACKEND=native`.
    - Each run waited for a 1-minute load average under 10. The machine is shared, so a lower gate never opened.
-   - Commands, run in each tree with `SITTIR_ROOT` set to it:
+   - Commands, run in each tree with `SMTREE_ROOT` set to it:
      - `tsx fold-timing.mts <inputs>/engine.rs <inputs>/spacing.rs <inputs>/create-engine.ts`
      - `tsx --expose-gc registry-heap.mts <grammar> <input>`
    - The inputs are the shared-arena probe's `transport/inputs/`.

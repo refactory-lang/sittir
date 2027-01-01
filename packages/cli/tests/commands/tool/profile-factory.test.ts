@@ -1,9 +1,9 @@
 import { describe, it, expect, vi } from 'vitest';
 import { Command } from 'commander';
 
-vi.mock('@sittir/tools', () => ({ profileFactory: vi.fn().mockResolvedValue(0) }));
+vi.mock('@semmetree/tools', () => ({ profileFactory: vi.fn().mockResolvedValue(0) }));
 import { profileFactory as profileFactoryCmd } from '../../../src/commands/tool/profile-factory.ts';
-import { profileFactory as runProfileFactory } from '@sittir/tools';
+import { profileFactory as runProfileFactory } from '@semmetree/tools';
 
 describe('tool profile-factory command', () => {
 	it('registers with --grammar/--ast', () => {

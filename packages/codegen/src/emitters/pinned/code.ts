@@ -1,5 +1,5 @@
 import { GENERATED_HEADER_TEXT, isAscii, unicodeEscape } from '../../util/generated-source.ts';
-import type * as T from '@sittir/typescript';
+import type * as T from '@semmetree/typescript';
 import type { PinnedBuilders, PinnedKinds } from './engine.ts';
 
 export type B = PinnedBuilders;

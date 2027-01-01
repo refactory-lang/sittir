@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { emitReadyModel } from '../../__tests__/helpers/emit-ready-model.ts';
-import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
+import { FULL_PIPELINE_TIMEOUT } from '@semmetree/model/timeouts';
 import { storageNodeOf } from '../../compiler/model/node-map.ts';
 import { EmitHaltedError } from '../../types/diagnostics.ts';
-import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
+import type { GrammarDiagnostic } from '@semmetree/model/diagnostics';
 import { queryRoutesOf } from '../client-utils.ts';
 import { emitRenderModule, grammarRenderInputs } from '../render-module.ts';
 import { runTemplateEmitter } from '../templates.ts';

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { createEngine, snapshotOf } from '@sittir/common';
+import { createEngine, snapshotOf } from '@semmetree/common';
 import { languageByName } from '../languages.ts';
 import { loadLanguageForGrammar, treeParser } from '../validate/common.ts';
 

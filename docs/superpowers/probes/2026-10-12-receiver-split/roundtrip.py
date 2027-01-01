@@ -1,6 +1,6 @@
-"""Round-trip the receiver cases through sittir: python3 roundtrip.py <worktree> <grammar> > out.txt
+"""Round-trip the receiver cases through semmetree: python3 roundtrip.py <worktree> <grammar> > out.txt
 
-For each case, the worktree's `sittir tool probe-kind` parses the source with the generated parser,
+For each case, the worktree's `semmetree tool probe-kind` parses the source with the generated parser,
 reads the case's parameter list (rust `parameters`, typescript `formal_parameters`) and renders it
 with the native engine. The rendered list replaces the original in the source, which is parsed
 again. Prints the source, the list as rendered, whether the text came back unchanged, and whether

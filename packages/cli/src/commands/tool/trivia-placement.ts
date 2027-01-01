@@ -9,7 +9,7 @@ export const triviaPlacement: CommandModule = {
 			.option('--all-grammars', 'Run every stable grammar')
 			.option('--json', 'Print rows and summary as JSON')
 			.action(async (opts: { grammar?: string; allGrammars?: boolean; json?: boolean }) => {
-				const { triviaPlacement: runTriviaPlacement } = await import('@sittir/tools');
+				const { triviaPlacement: runTriviaPlacement } = await import('@semmetree/tools');
 				const code = await runTriviaPlacement({
 					grammar: opts.grammar ?? 'rust',
 					allGrammars: opts.allGrammars ?? false,

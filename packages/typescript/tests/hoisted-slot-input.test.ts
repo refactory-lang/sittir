@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 import typescript from '../src/index.ts';
 
 describe.each(['arena', 'object'] as const)('a hoisted slot admits its items, its hoisted kind and its wrapper, %s storage', (nodeStorage) => {

@@ -23,7 +23,7 @@ for line in section.splitlines()[1:]:
     if lib.startswith('libnode'):
         group = 'node: napi_* calls' if sym.startswith(('napi_', 'node_napi_env', 'v8impl')) else 'node: V8'
     elif addon in lib:
-        group = 'addon (sittir + napi-rs)'
+        group = 'addon (semmetree + napi-rs)'
     elif 'malloc' in lib:
         group = 'malloc/free'
     elif 'platform' in lib:

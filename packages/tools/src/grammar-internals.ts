@@ -1,10 +1,10 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { grammarPackageDir, isGrammar } from '@sittir/codegen/grammars';
-import type { BackendStatusLike } from '@sittir/common/engine';
-import type { TreeHandle } from '@sittir/common/utils';
-import type { QuerySlots, TriviaFacts } from '@sittir/types';
+import { grammarPackageDir, isGrammar } from '@semmetree/codegen/grammars';
+import type { BackendStatusLike } from '@semmetree/common/engine';
+import type { TreeHandle } from '@semmetree/common/utils';
+import type { QuerySlots, TriviaFacts } from '@semmetree/types';
 import { runsBuilt } from './built.ts';
 
 export type FactoryEntry = ((...args: any[]) => unknown) | number | object;

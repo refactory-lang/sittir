@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import typescript from '../src/index.ts';
-import { createEngine } from '@sittir/common';
-import { dataOf } from '@sittir/common/utils';
+import { createEngine } from '@semmetree/common';
+import { dataOf } from '@semmetree/common/utils';
 
 const ts = await createEngine(typescript, { nodeStorage: 'object' });
 const tsStrict = await createEngine(typescript, { api: 'strict', nodeStorage: 'object' });

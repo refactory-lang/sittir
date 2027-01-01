@@ -1,7 +1,7 @@
-import { NO_JOINS } from '@sittir/model/join-seams';
-import { CHOICE, FIELD, OPTIONAL, PATTERN, REPEAT, REPEAT1, SEQ, STRING, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
+import { NO_JOINS } from '@semmetree/model/join-seams';
+import { CHOICE, FIELD, OPTIONAL, PATTERN, REPEAT, REPEAT1, SEQ, STRING, SYMBOL } from '@semmetree/model/rule-types'; // @rule-type-consts
 import { emittedTemplates } from './support/emitted-templates.ts';
-import { EMPTY, slot } from '@sittir/model/render-body';
+import { EMPTY, slot } from '@semmetree/model/render-body';
 import { describe, expect, it } from 'vitest';
 
 import {
@@ -13,7 +13,7 @@ import {
 } from '../../compiler/model/node-map.ts';
 import type { GeneratedKindEntry } from '../../dsl/symbol-table.ts';
 import type { AssembledNode } from '../../compiler/model/node-map.ts';
-import type { ChoiceRule, SeqRule } from '@sittir/model/rule';
+import type { ChoiceRule, SeqRule } from '@semmetree/model/rule';
 import type { NodeMap } from '../../compiler/types.ts';
 import { emitRenderModule } from '../render-module.ts';
 import { PAYLOAD_CEILING_BYTES } from '../boxed-payloads.ts';
@@ -395,7 +395,7 @@ describe('native node emission', () => {
 	it('boxes a payload a choice reaches again through what it holds by value, and asserts it over the ceiling', async () => {
 		const { nodeMap, generatedIdTables } = withGeneratedIdTables(makeMinimalNodeMap, MINIMAL_TOKENS);
 		const emitted = await nodeRsText(emitRenderModule('rust', emittedTemplates({ call_expression: slot('callee') }), nodeMap, generatedIdTables, { joins: NO_JOINS }));
-		expect(emitted).toContain('pub callee: ::sittir_core::SlotValue<ExpressionNode>,');
+		expect(emitted).toContain('pub callee: ::semmetree_core::SlotValue<ExpressionNode>,');
 		expect(emitted).toContain('    CallExpression(Box<CallExpressionNode>),');
 		expect(emitted).toMatch(new RegExp(`^const _: \\(\\) = assert!\\(::core::mem::size_of::<CallExpressionNode>\\(\\) ?> ${PAYLOAD_CEILING_BYTES}, "`, 'm'));
 	});
@@ -415,7 +415,7 @@ describe('native node emission', () => {
 		expect(nodeRs).toContain('#[node(choice, stamp = kind::decided_kind, view = AnyNodeRecord)]\npub enum AnyNode {');
 		expect(nodeRs).toContain('CallExpression(Box<CallExpressionNode>),');
 		expect(nodeRs).toContain('pub struct CallExpressionNode');
-		expect(nodeRs).toContain('pub callee: ::sittir_core::SlotValue<ExpressionNode>,');
+		expect(nodeRs).toContain('pub callee: ::semmetree_core::SlotValue<ExpressionNode>,');
 		expect(nodeRs).toMatch(/pub enum AnyNode \{[^}]*\n    #\[kind\(kind::SEMI\)\]\n    Semi,/);
 		expect(nodeRs).not.toContain('pub struct LiteralNode');
 		// The render entry points are `render_node_dispatch` and
@@ -449,7 +449,7 @@ describe('native node emission', () => {
 		));
 
 		expect(rust).toContain(
-			'#[wire(key = "_identifier")]\n    #[slot(number = 0, word = 2)]\n    pub identifier: Option<::sittir_core::SlotValue<IdentifierNode>>,'
+			'#[wire(key = "_identifier")]\n    #[slot(number = 0, word = 2)]\n    pub identifier: Option<::semmetree_core::SlotValue<IdentifierNode>>,'
 		);
 		expect(rust).not.toContain('pub identifier: Option<Vec<');
 		expect(rust).not.toContain('pub identifier: OneOrMany<');
@@ -470,7 +470,7 @@ describe('native node emission', () => {
 		const structBody = nodeRs.slice(start, end);
 
 		expect(structBody).toContain(
-			'#[wire(key = "_identifier")]\n    #[slot(number = 0, word = 2)]\n    pub identifier: ::sittir_core::SlotValue<IdentifierNode>,'
+			'#[wire(key = "_identifier")]\n    #[slot(number = 0, word = 2)]\n    pub identifier: ::semmetree_core::SlotValue<IdentifierNode>,'
 		);
 		expect(structBody).not.toContain('pub identifier: Option<');
 		expect(structBody).not.toContain('pub identifier: Vec<');
@@ -503,7 +503,7 @@ describe('native node emission', () => {
 		const structBody = nodeRs.slice(start, end);
 
 		expect(structBody).toContain(
-			'#[wire(key = "_content")]\n    #[slot(number = 0, word = 2)]\n    pub content: ::sittir_core::SlotValue<SupertypeAliasParentContentNodeSlot>,'
+			'#[wire(key = "_content")]\n    #[slot(number = 0, word = 2)]\n    pub content: ::semmetree_core::SlotValue<SupertypeAliasParentContentNodeSlot>,'
 		);
 		expect(nodeRs).toContain('pub enum SupertypeAliasParentContentNodeSlot {');
 		expect(nodeRs).toContain('Identifier(IdentifierNode),');
@@ -525,7 +525,7 @@ describe('native node emission', () => {
 		const structBody = nodeRs.slice(start, end);
 
 		expect(structBody).toContain(
-			'#[wire(key = "_identifier")]\n    #[slot(number = 0, word = 2, run)]\n    pub identifier: ::sittir_core::NonEmptyVec<::sittir_core::SlotValue<IdentifierNode>>,'
+			'#[wire(key = "_identifier")]\n    #[slot(number = 0, word = 2, run)]\n    pub identifier: ::semmetree_core::NonEmptyVec<::semmetree_core::SlotValue<IdentifierNode>>,'
 		);
 		expect(structBody).not.toContain('OneOrMany<');
 	});
@@ -549,7 +549,7 @@ describe('native node emission', () => {
 		const structBody = nodeRs.slice(start, end);
 
 		expect(structBody).toContain(
-			'#[wire(key = "_identifier")]\n    #[slot(number = 0, word = 2, run)]\n    pub identifier: Vec<::sittir_core::SlotValue<IdentifierNode>>,'
+			'#[wire(key = "_identifier")]\n    #[slot(number = 0, word = 2, run)]\n    pub identifier: Vec<::semmetree_core::SlotValue<IdentifierNode>>,'
 		);
 	});
 
@@ -632,7 +632,7 @@ describe('native node emission', () => {
 		expect(emitted).toContain('IntegerLiteral(IntegerLiteralNode),');
 		expect(emitted).not.toContain('_node_slot_to_any');
 		// Per-slot enum is now load-bearing — struct field type IS the enum.
-		expect(emitted).toContain('pub field: ::sittir_core::SlotValue<FieldExpressionFieldNodeSlot>');
+		expect(emitted).toContain('pub field: ::semmetree_core::SlotValue<FieldExpressionFieldNodeSlot>');
 		expect(emitted).not.toContain('Box<AnyNode>>');
 	});
 
@@ -651,7 +651,7 @@ describe('native node emission', () => {
 		const structBody = nodeRs.slice(start, end);
 
 		expect(structBody).toContain(
-			'#[wire(key = "_items")]\n    #[slot(number = 0, field = field::ITEMS, word = 2, run)]\n    pub items: ::sittir_core::NonEmptyVec<::sittir_core::SlotValue<IdentifierNode>>,'
+			'#[wire(key = "_items")]\n    #[slot(number = 0, field = field::ITEMS, word = 2, run)]\n    pub items: ::semmetree_core::NonEmptyVec<::semmetree_core::SlotValue<IdentifierNode>>,'
 		);
 		expect(structBody).not.toContain('OneOrMany<');
 	});
@@ -671,7 +671,7 @@ describe('native node emission', () => {
 		const structBody = nodeRs.slice(start, end);
 
 		expect(structBody).toContain(
-			'#[wire(key = "_items")]\n    #[slot(number = 0, field = field::ITEMS, word = 2, run)]\n    pub items: Vec<::sittir_core::SlotValue<IdentifierNode>>,'
+			'#[wire(key = "_items")]\n    #[slot(number = 0, field = field::ITEMS, word = 2, run)]\n    pub items: Vec<::semmetree_core::SlotValue<IdentifierNode>>,'
 		);
 		expect(structBody).not.toContain('OneOrMany<');
 	});

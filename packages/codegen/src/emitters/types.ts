@@ -2,13 +2,13 @@ import { asciiJson } from '../util/generated-source.ts';
 import { formTypeName, pinnedReads, seatedRowsOf } from './overlays/polymorphs.ts';
 import { collectPolymorphWires, type PolymorphWires } from '../compiler/model/polymorphs.ts';
 import { emitShapeFailure } from '../compiler/diagnostics/emit-diagnostics.ts';
-import { findOwnKindEntry, modelKindOfEntry, treeNameOf } from '@sittir/model/symbol-table';
+import { findOwnKindEntry, modelKindOfEntry, treeNameOf } from '@semmetree/model/symbol-table';
 import type { AssembledAlias, SlotBearingCompound } from '../compiler/model/node-map.ts';
 import type { NodeMap } from '../compiler/types.ts';
 import { AssembledSupertype, foldedKindOf, isBuilderlessPunctuationLeaf, isDeclaredSupertype, isFoldedCopy, isNamelessCopy, isNodeRef, isWordOrBuilderTextLeaf, nodeOfRef, slotMinimum, surfaceNodeOf, withoutMinimum, type NodeOrTerminal, type NodesCtx } from '../compiler/model/node-map.ts';
 import { AbstractAssembledCompound, delimiterPreferenceOf, isFixedTextLeaf, isKindIdStored, separatorCandidateTexts, storageNodeOf } from '../compiler/model/node-map.ts';
 import type { GeneratedIdTables } from '../dsl/symbol-table.ts';
-import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
+import type { GrammarDiagnostic } from '@semmetree/model/diagnostics';
 import { assertNever } from '../polymorph-variant.ts';
 import { NUMBER_BESIDE_KINDS, numberInputTypeOf, numericLeaves } from './interior.ts';
 import { bareInteriorText, kindNumberShape, leafNumberShape, takesNumber } from '../compiler/model/interior.ts';
@@ -67,7 +67,7 @@ import { alwaysHeld, chainHeldBy, heldListItems, heldSlotsOf, wrapperChainFor, t
 import { armClearsOfNode, builtTypeSurfaceOf, heldArgumentsType, listViewHint, elementConfigsOf, hoistedItemRead, listSlotHints, type ListSlotHintFacts, groupSeatHints, omitRegisteredType, spellingTypeExpression, widenSlotInputsType, splicedEnvelopeTypeExpression, separatedListSurface, listOptionStorageSignatures, slotSetter, holedType, type BuiltTypeSurface, wordSiteOf, foldKeywordEntries, foldSlotsOf, reservedWordTypeOf } from './factories.ts';
 import { coOptionalBranchOfNode } from '../compiler/model/factories.ts';
 import { hasBlankArm } from '../compiler/model/site-preferences.ts';
-import { BLANK_KIND_ID } from '@sittir/model/blank-arm';
+import { BLANK_KIND_ID } from '@semmetree/model/blank-arm';
 import { declaredFormsOf, defaultFormOf, pinnedPropertiesOf, type BuilderForm } from '../compiler/model/refine-forms.ts';
 import { omittableWithDefaultType } from './refine-emit.ts';
 import { layoutKindAliasesOf, hintEmitterOf, hintType, optionArmsType, type AddressTables, type HintEmitter, type HintRoot } from './options.ts';
@@ -353,12 +353,12 @@ export function emitTypesModules(config: EmitTypesConfig): TypesModules {
 	const internalNames = [...new Set([...emittedSupertypes.filter((st) => st.internal && used.names.has(st.typeName)).map((st) => st.typeName), ...narrowingNames])];
 	const imports = usedImports(
 		[
-			{ kind: 'import', source: '@sittir/types', typeOnly: true, specifiers: vocabularySpecifiers },
-			{ kind: 'import', source: '@sittir/common/utils', typeOnly: false, specifiers: [{ name: 'Delimiter' }] },
+			{ kind: 'import', source: '@semmetree/types', typeOnly: true, specifiers: vocabularySpecifiers },
+			{ kind: 'import', source: '@semmetree/common/utils', typeOnly: false, specifiers: [{ name: 'Delimiter' }] },
 			{ kind: 'import', source: './kinds.js', typeOnly: false, specifiers: [{ name: 'TSKindId' }], reexport: true },
 			...(internalNames.length > 0 ? [{ kind: 'import' as const, source: './types-internal.js', typeOnly: true, specifiers: internalNames.map((name) => ({ name })) as [ImportSpecifierInput, ...ImportSpecifierInput[]] }] : []),
 			{ kind: 'namespaceImport', source: './types-internal.js', name: 'T', typeOnly: true },
-			{ kind: 'import', source: '@sittir/common/error-kind', typeOnly: true, specifiers: [{ name: 'ERROR_KIND_ID' }] },
+			{ kind: 'import', source: '@semmetree/common/error-kind', typeOnly: true, specifiers: [{ name: 'ERROR_KIND_ID' }] },
 			{ kind: 'import', source: './is.js', typeOnly: true, specifiers: [{ name: 'KindMembers' }] },
 			{ kind: 'import', source: './ir.js', typeOnly: true, specifiers: [{ name: 'ir' }] },
 			{ kind: 'namespaceImport', source: './factories/raw.js', name: 'F$', typeOnly: true }
@@ -377,7 +377,7 @@ function internalModule(items: readonly DeclaredItem[], publicTypeNames: readonl
 	const used = referencesOf(items);
 	const imports = usedImports(
 		[
-			{ kind: 'import', source: '@sittir/types', typeOnly: true, specifiers: vocabularySpecifiers },
+			{ kind: 'import', source: '@semmetree/types', typeOnly: true, specifiers: vocabularySpecifiers },
 			{ kind: 'import', source: './types.js', typeOnly: true, specifiers: [...publicTypeNames, 'BoundByKindId', 'LeafScalarMap', 'TSKindId'].map((name) => ({ name })) as [ImportSpecifierInput, ...ImportSpecifierInput[]] },
 			{ kind: 'exportStar', source: './types.js' }
 		],

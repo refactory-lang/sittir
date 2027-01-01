@@ -1,0 +1,25 @@
+{
+    "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/config.schema.json",
+    "grammars": [
+        {
+            "name": "scm",
+            "camelcase": "Scm",
+            "scope": "source.scm",
+            "path": ".",
+            "file-types": [
+                "scm"
+            ]
+        }
+    ],
+    "metadata": {
+        "version": "0.0.1",
+        "license": "MIT",
+        "description": "Semmetree-bundled scm grammar",
+        "authors": [
+            {
+                "name": "semmetree",
+                "email": "noreply@example.com"
+            }
+        ]
+    }
+}

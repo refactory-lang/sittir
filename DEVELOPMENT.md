@@ -1,6 +1,6 @@
 # Development
 
-Contributor workflow for the sittir monorepo. This file is the single
+Contributor workflow for the semmetree monorepo. This file is the single
 source for dev commands; other docs link here instead of restating them.
 
 ## Setup
@@ -23,9 +23,9 @@ a fresh clone runs it once by hand; after that, every new worktree sets
 itself up on checkout when its commit is already on a local or origin branch. A
 worktree of anything else, such as a fork's pull request, skips it until you
 have reviewed the code and run `pnpm run setup` yourself. Set
-`SITTIR_NO_SETUP=1` to skip it for a throwaway checkout, and re-run
+`SMTREE_NO_SETUP=1` to skip it for a throwaway checkout, and re-run
 `pnpm run setup` by hand after pulling a lockfile or native crate change.
-An existing hook sittir does not manage is kept as `<name>.pre-sittir`.
+An existing hook semmetree does not manage is kept as `<name>.pre-semmetree`.
 
 `pnpm exec tsx packages/cli/src/cli.ts tool sync-base [--base origin/master]` brings a branch up to date with its base: it merges, and when the only conflicts are generated files it takes the base's side; after any merge it verifies every grammar and regenerates the grammars whose files conflicted or went stale, then commits the merge. Any other conflict, or a regeneration that changes a file outside the generated roots, stops it for review.
 
@@ -82,16 +82,16 @@ pnpm exec tsx packages/cli/src/cli.ts compile codemod.ts --outfile codemod   # n
 
 writes one executable holding Bun, the codemod and the grammars it imports. It
 runs on this platform with neither Node nor Bun installed. The first run writes
-the native libraries to `sittir-<uid>-<digest>` in the temporary directory, and
+the native libraries to `semmetree-<uid>-<digest>` in the temporary directory, and
 later runs reuse them; set `TMPDIR` where that directory forbids loading
 libraries. `--aot` uses Bun's ahead-of-time compiler instead of bytecode. It
 starts faster and is smaller, but Bun marks it experimental.
 
 Import each grammar by a literal name, with one `import()` for each if the
 codemod chooses among them. By default a grammar behind a computed name, such as
-`import('@sittir/' + lang)`, is left out, and the command warns only when that
+`import('@semmetree/' + lang)`, is left out, and the command warns only when that
 leaves the executable with no grammar at all. The same warning means the codemod
-carries sittir already bundled, which can't be embedded. Bun's warnings about
+carries semmetree already bundled, which can't be embedded. Bun's warnings about
 the codemod go to standard error; only `--aot` warns of a file it reads that the
 executable does not hold.
 
@@ -102,21 +102,21 @@ Two acceptance tests keep the documentation honest, and both run under `pnpm tes
 - `tests/acceptance/examples-run.test.ts` calls every function the compile-checked `examples/` export and renders every node they return. A function that takes an argument needs a sample input in that test.
 - `tests/acceptance/readme-snippets.test.ts` runs and type-checks every `ts` snippet in the root README and the four package READMEs. A statement `expr; // "text"` (or `// true`, `// false`) is asserted to equal that value. A snippet that shows a shape rather than a program is marked with `<!-- snippet: illustrative -->` on the line above its fence and is skipped; nothing else is.
 
-The snippet type-check resolves `@sittir/*` through `node_modules`, so a git worktree needs its own `pnpm install`. A `node_modules` symlinked to another checkout resolves the packages to that checkout's sources and reports unrelated type errors.
+The snippet type-check resolves `@semmetree/*` through `node_modules`, so a git worktree needs its own `pnpm install`. A `node_modules` symlinked to another checkout resolves the packages to that checkout's sources and reports unrelated type errors.
 
 ## Regenerating grammar packages
 
 Generated packages (`packages/<lang>/src` for every grammar, and its
-`.sittir/`) are derived outputs — never hand-edit them; fix
-`packages/codegen/src/` or `packages/<lang>/grammar.sittir.ts` and
+`.smtree/`) are derived outputs — never hand-edit them; fix
+`packages/codegen/src/` or `packages/<lang>/grammar.smtree.ts` and
 regenerate.
 
 ```bash
 pnpm run regen:all            # regenerate every stale grammar, skipping the fresh ones
-pnpm run regen:all --force    # regenerate every grammar (also SITTIR_REGEN_FORCE=1)
-pnpm run regen:all --verbose  # stream every child's full output (also SITTIR_REGEN_VERBOSE=1)
+pnpm run regen:all --force    # regenerate every grammar (also SMTREE_REGEN_FORCE=1)
+pnpm run regen:all --verbose  # stream every child's full output (also SMTREE_REGEN_VERBOSE=1)
 
-# One grammar via the unified sittir CLI
+# One grammar via the unified semmetree CLI
 pnpm exec tsx packages/cli/src/cli.ts gen --grammar rust --all --output packages/rust/src
 ```
 
@@ -140,10 +140,10 @@ only if that child fails, its stderr (warnings and errors) passes through
 prefixed with the grammar, and cargo runs with `CARGO_TERM_QUIET`. The run
 ends with one line per grammar: what it did and why (regenerated, fixtures
 re-extracted, or skipped), and its diagnostic counts by severity from
-`.sittir/grammar-diagnostics.json`. `--verbose` streams everything, as each
+`.smtree/grammar-diagnostics.json`. `--verbose` streams everything, as each
 child prints it.
 Anything that gates a pull request runs with `--force`
-(`SITTIR_REGEN_FORCE=1 pnpm run validate:native`), so a skip never stands in
+(`SMTREE_REGEN_FORCE=1 pnpm run validate:native`), so a skip never stands in
 for the gate's own regeneration.
 
 ### The local generated-output check
@@ -151,7 +151,7 @@ for the gate's own regeneration.
 Validators, probes and the pre-commit hook refuse to run on generated files
 that did not come from the current source. Nothing about this is committed.
 `gen` records what it produced in
-`node_modules/.cache/sittir/generated-manifest/<grammar>.json`: a hash per
+`node_modules/.cache/semmetree/generated-manifest/<grammar>.json`: a hash per
 generated file and the last eight (source, output) pairs it has seen. The
 check passes when the tree is one of those pairs, or when its source inputs
 and generated files equal HEAD (or, during a merge, the commit being merged;
@@ -166,7 +166,7 @@ toolchain is identified by the version tree-sitter records in its cache
 `TREE_SITTER_BINARYEN_PATH` names, by what its `clang` or `wasm-opt` prints
 for `--version`. Generation installs a missing cached toolchain itself; a
 check without one reports the grammar stale. Each grammar's committed
-`.sittir/upstream.json` names the toolchain its parsers were built with, so a
+`.smtree/upstream.json` names the toolchain its parsers were built with, so a
 fresh clone with another toolchain installed is told the toolchain moved
 and to regenerate; one with none installed is trusted, since nothing there
 can have built its parsers.
@@ -196,8 +196,8 @@ pnpm run validate:history     # compare recorded validation runs (objective befo
 cargo test --workspace --no-default-features   # every crate's tests, grammar crates included
 ```
 
-`cargo test -p sittir-core` alone misses the grammar crates' own tests
-(`rust/crates/sittir-<lang>/tests/`), which build against the generated
+`cargo test -p semmetree-core` alone misses the grammar crates' own tests
+(`rust/crates/semmetree-<lang>/tests/`), which build against the generated
 nodes; `--no-default-features` is what lets their test binaries link
 without a Node runtime.
 
@@ -214,17 +214,17 @@ there a validation run appends its rows to
 `test-history.jsonl`, and commits them. On any other branch a run writes
 nothing, so a pull request's tree stays clean for merges from the
 integration branch; the pull request reports its rows in its body instead.
-`SITTIR_HISTORY_COMMIT=1` records and commits on any branch;
-`SITTIR_HISTORY_NO_COMMIT=1` appends without committing on a recording branch.
+`SMTREE_HISTORY_COMMIT=1` records and commits on any branch;
+`SMTREE_HISTORY_NO_COMMIT=1` appends without committing on a recording branch.
 
 Two committed ratchets back the run (both only ever tighten):
 
 - `packages/tools/baselines/native.json` — exact per-grammar validator
   floors (pass counts, AST-match counts, parity fixtures, per-validator
   `failingKinds` = the documented exclusions). Refresh with
-  `sittir tool check-baseline --collect --backend native`; CI diffs a fresh
+  `semmetree tool check-baseline --collect --backend native`; CI diffs a fresh
   head collection against the base commit's copy via
-  `sittir tool check-baseline --base <base.json> --head <head.json>`.
+  `semmetree tool check-baseline --base <base.json> --head <head.json>`.
 - `packages/tools/diagnostic-ceilings.json` — per grammar, the most
   fail-, error- and warning-severity rows each diagnostic code may have in
   `validation-report.json`, counting validator rows and the grammar rows
@@ -252,7 +252,7 @@ Two committed ratchets back the run (both only ever tighten):
   as any change to `diagnostic-ceilings.json` or to the validated rows;
   otherwise leave it out, since every run rewrites it. Compare two reports,
   such as the committed one and a fresh run's, with
-  `sittir validate history --diff <base.json> <head.json>`: it prints
+  `semmetree validate history --diff <base.json> <head.json>`: it prints
   per-grammar row and per-code count deltas, each grammar whose diagnostics
   moved (read its `grammar-diagnostics.json` `git diff` for the rows), then
   every row only one side has. It reads the older flat-array format too, and
@@ -263,10 +263,10 @@ Two committed ratchets back the run (both only ever tighten):
 ## Native engine build
 
 Each grammar's render engine is a Rust N-API crate under
-`rust/crates/sittir-<lang>/` (shared core in `rust/crates/sittir-core/`).
+`rust/crates/semmetree-<lang>/` (shared core in `rust/crates/semmetree-core/`).
 
 ```bash
-cd rust/crates/sittir-rust
+cd rust/crates/semmetree-rust
 pnpm run build                # release binding (fat LTO), written into packages/rust/native
 pnpm run build:gate           # gate binding (optimized, no LTO): what gen and validation build
 pnpm run build:debug          # debug binding (dev only)
@@ -275,14 +275,14 @@ pnpm run build:debug          # debug binding (dev only)
 Both go through `scripts/build-native.mts <lang>`, which writes the loader
 (`index.cjs`), its typings (`index.d.ts`) and the host's `.node`, with the
 engine and std copies it loads, into `packages/<lang>/native/`. napi reads the
-crate's settings from `rust/crates/sittir-<lang>/napi.json`, which codegen
+crate's settings from `rust/crates/semmetree-<lang>/napi.json`, which codegen
 writes. The grammar package ships the loader and typings; the binaries ship in
 the platform packages (see [Published shape](#published-shape)). The loader and
 typings are committed; the binaries are git-ignored.
 
 Run the validators on an optimized binding (`gate` or `release`); the
 validation load is sized for it. Each build records its profile, its native
-inputs and its binary's hash under `node_modules/.cache/sittir/native-build/`,
+inputs and its binary's hash under `node_modules/.cache/semmetree/native-build/`,
 and validation refuses a binding that is not what a build from the current
 inputs wrote.
 
@@ -303,7 +303,7 @@ checks leftover children against the generated `layout` token list and
 reports `ReadError::Unrouted` for an unlisted child.
 
 ```bash
-cargo test -p sittir-parity-tests --no-default-features --test typed_read --features sittir-core/read-debug-checks
+cargo test -p semmetree-parity-tests --no-default-features --test typed_read --features semmetree-core/read-debug-checks
 ```
 
 This feature is independent of Rust's debug/release profile. Generated
@@ -311,13 +311,13 @@ language crates share the core switch; they need no matching feature flag.
 
 ### Published shape
 
-`@sittir/<lang>` ships its JavaScript, the native loader and its typings. Each
-platform's binary ships in its own package, `sittir-<lang>-<platform>`
+`@semmetree/<lang>` ships its JavaScript, the native loader and its typings. Each
+platform's binary ships in its own package, `semmetree-<lang>-<platform>`
 (napi-rs's per-platform packages), with the engine and std copies it loads.
-`@sittir/<lang>` lists every platform package as an optional dependency at its
+`@semmetree/<lang>` lists every platform package as an optional dependency at its
 own version, and npm installs only the one that matches the consumer's
 platform. The grammar package's version is the one version: napi reads
-`@sittir/<lang>`'s `package.json` for it when it makes the platform packages,
+`@semmetree/<lang>`'s `package.json` for it when it makes the platform packages,
 and writes the optional dependencies into it at release time. Neither is
 committed.
 
@@ -325,7 +325,7 @@ Check what would be published with:
 
 ```bash
 pnpm run build
-pnpm run check:published                 # pack, install outside the workspace, type-check @sittir/types, createEngine + parse + render
+pnpm run check:published                 # pack, install outside the workspace, type-check @semmetree/types, createEngine + parse + render
 ```
 
 It packs each grammar package and the host's platform package, which it makes
@@ -340,10 +340,10 @@ The release (`.github/workflows/release.yml`) builds every target in
 `NATIVE_TARGETS` (`packages/codegen/src/grammars.ts`), then runs:
 
 ```bash
-pnpm exec tsx packages/tools/src/scripts/native-packages.ts assemble <binaries>  # napi makes packages/<lang>/npm/<platform>; fill each; declare them on @sittir/<lang>
+pnpm exec tsx packages/tools/src/scripts/native-packages.ts assemble <binaries>  # napi makes packages/<lang>/npm/<platform>; fill each; declare them on @semmetree/<lang>
 pnpm run check:published --release       # every platform pack, and one optional dependency per platform at the grammar's version
 pnpm exec tsx packages/tools/src/scripts/native-packages.ts publish             # the platform packages first
-pnpm run changeset:publish               # then the @sittir packages
+pnpm run changeset:publish               # then the @semmetree packages
 ```
 
 A release run dispatched with `dry-run` runs every step with a dry-run publish
@@ -367,13 +367,13 @@ pnpm exec tsx packages/tools/src/scripts/native-layouts.ts check <packs> <target
 
 `pack` needs a binary for every target in `NATIVE_TARGETS`, as napi does.
 `check` fails unless, in each layout, loading python then rust maps one engine
-and one std image, both from python's platform package (`sittir tool
+and one std image, both from python's platform package (`semmetree tool
 native-images --mapped <script>` lists what a process mapped); no addon defines
 a `ts_` symbol; tree ids come from one counter, with none kept on `globalThis`;
 and rust built from another commit is refused beside python's engine, naming
 both stamps.
 
-`@sittir/types` publishes one declaration file, bundled by tsdown
+`@semmetree/types` publishes one declaration file, bundled by tsdown
 (`packages/types/tsdown.config.ts`), with the `type-fest` types it uses
 inlined, so `type-fest` stays a devDependency. The bundle may take nothing
 else from `node_modules` and may import no package. The package's own
@@ -384,7 +384,7 @@ consumer that has no `type-fest`.
 
 ## Diagnostic tooling
 
-Developer diagnostics live behind the unified `sittir` CLI:
+Developer diagnostics live behind the unified `semmetree` CLI:
 
 ```bash
 pnpm exec tsx packages/cli/src/cli.ts tool <tool> [flags]   # tool --help lists all

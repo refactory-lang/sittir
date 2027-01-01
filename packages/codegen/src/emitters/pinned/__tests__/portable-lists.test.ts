@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { containerLists, readsList, type PortableBuildTable, type PortableSlotRoute } from '@sittir/model/portable-table';
+import { containerLists, readsList, type PortableBuildTable, type PortableSlotRoute } from '@semmetree/model/portable-table';
 
 const route = (facts: Partial<PortableSlotRoute>): PortableSlotRoute => ({ name: 'held', steps: [], seats: [], multiple: false, ...facts }) as unknown as PortableSlotRoute;
 

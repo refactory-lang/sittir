@@ -1,13 +1,13 @@
-import { NO_JOINS } from '@sittir/model/join-seams';
-import { CHOICE, FIELD, PATTERN, SEQ, STRING, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
+import { NO_JOINS } from '@semmetree/model/join-seams';
+import { CHOICE, FIELD, PATTERN, SEQ, STRING, SYMBOL } from '@semmetree/model/rule-types'; // @rule-type-consts
 import { describe, expect, it } from 'vitest';
 import { AssembledBranch, AssembledEnum, AssembledPattern, AssembledSupertype } from '../../compiler/model/node-map.ts';
 import type { AssembledNode } from '../../compiler/model/node-map.ts';
 import type { GeneratedIdTables } from '../../dsl/symbol-table.ts';
-import type { ChoiceRule, SeqRule } from '@sittir/model/rule';
+import type { ChoiceRule, SeqRule } from '@semmetree/model/rule';
 import { emitRenderModule } from '../render-module.ts';
 import { emittedTemplates } from './support/emitted-templates.ts';
-import { slot } from '@sittir/model/render-body';
+import { slot } from '@semmetree/model/render-body';
 import { makeNodeMapWith } from '../../__tests__/helpers/node-map-fixtures.ts';
 import { flatten } from '../../compiler/flatten.ts';
 import { nodeRsText } from './node-rs-text.ts';

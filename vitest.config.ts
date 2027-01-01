@@ -15,7 +15,7 @@ import { sharedTest } from './vitest.base.config.ts';
 export default defineConfig({
 	resolve: {
 		// Root-level tests (tests/format-roundtrip/*, tests/acceptance/*) have
-		// no per-package tsconfig `paths` mapping to fall back on, so `@sittir/*`
+		// no per-package tsconfig `paths` mapping to fall back on, so `@semmetree/*`
 		// imports there resolve via real Node/Vite package resolution — which
 		// requires `dist/` to already be built (package.json's `exports`).
 		// Package-scoped tests avoid this via tsconfig paths (`tsx` honors them
@@ -27,7 +27,7 @@ export default defineConfig({
 	},
 	test: {
 		exclude: ['**/node_modules/**', '**/dist/**', '**/.worktrees/**', '**/.claude/worktrees/**', 'scratchpad/**', 'scratch/**','docs/superpowers/probes/**', 'scripts/ci/**', '.specify/**', '.agents/**'],
-		// Build any grammar's missing `.sittir/parser.wasm` before tests run;
+		// Build any grammar's missing `.smtree/parser.wasm` before tests run;
 		// a present (committed) wasm is left as is.
 		globalSetup: ['./vitest.setup.ts'],
 		...sharedTest,

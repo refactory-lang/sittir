@@ -1,10 +1,10 @@
 /**
- * Type-level tests for the node-type projections in @sittir/types.
+ * Type-level tests for the node-type projections in @semmetree/types.
  *
  * These are compile-time tests: if any assertion fails, the file won't
  * compile.
  *
- * Run with: pnpm --filter @sittir/types type-check
+ * Run with: pnpm --filter @semmetree/types type-check
  */
 
 import type { KindOf, SlotKey, ConfigOf } from '../src/index.ts';

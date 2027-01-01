@@ -6,7 +6,7 @@ import { setTimeout as sleep } from 'node:timers/promises';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
 import { deserialize, serialize } from 'node:v8';
-import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
+import { FULL_PIPELINE_TIMEOUT } from '@semmetree/model/timeouts';
 import { generate } from '../../../../generate.ts';
 import { SHARED_GENERATED_ENV, SHARED_WAIT_MS } from './shared-generated.ts';
 import type { PortableMapOutput } from '../portable-map.ts';

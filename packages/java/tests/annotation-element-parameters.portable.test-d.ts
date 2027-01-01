@@ -1,4 +1,4 @@
-import type * as V from '@sittir/types/vocabulary';
+import type * as V from '@semmetree/types/vocabulary';
 import type { JavaMap } from '../src/portable/map.ts';
 
 type Signature = V.Read<JavaMap, 'declaration.member.method.signature'>;

@@ -18,16 +18,16 @@ import { keywordPresenceKind } from './field-storage.ts';
 import { breaksStandAlone, carriageReturnsOf, edgeChars, endsWithLineBreak, opensLineEnd, patternDfa, requiresNonSpace } from './pattern-automaton.ts';
 import { lineEndingsOf } from './line-endings.ts';
 import { declaresWhitespace, depthMembersOf, layoutSymbolsOf } from './layout-kinds.ts';
-import { SUPERTYPE, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
+import { SUPERTYPE, SYMBOL } from '@semmetree/model/rule-types'; // @rule-type-consts
 import { resolveFieldStorageInfo } from './field-storage.ts';
 import { extrasClosure } from '../../dsl/extras.ts';
 import { isDepthText } from '../../dsl/primitives/spacing.ts';
-import { DEDENT_TEXT } from '@sittir/model/spacing';
+import { DEDENT_TEXT } from '@semmetree/model/spacing';
 import { admitsWhitespaceMember } from '../../dsl/whitespace.ts';
 import { ruleListParts } from '../../dsl/rule-patterns.ts';
 import { RuleWalker } from '../../dsl/rule-walker.ts';
-import type { RenderRule } from '@sittir/model/rule';
-import { CharSet, type PatternDfa } from '@sittir/model/pattern-automaton';
+import type { RenderRule } from '@semmetree/model/rule';
+import { CharSet, type PatternDfa } from '@semmetree/model/pattern-automaton';
 
 const triviaKindsByNodeMap = new WeakMap<NodeMap, ReadonlySet<string>>();
 const lineTerminatedByNodeMap = new WeakMap<NodeMap, Map<string, boolean | undefined>>();

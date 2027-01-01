@@ -1,7 +1,7 @@
 import { createRequire } from 'node:module';
 import { describe, expect, it, vi } from 'vitest';
 import { grammarPackage } from '../../grammars.ts';
-import { evaluateSittirGrammar } from '../../__tests__/helpers/sittir-grammar.ts';
+import { evaluateSemmetreeGrammar } from '../../__tests__/helpers/semmetree-grammar.ts';
 import { baseRulesOf } from '../shared.ts';
 import { getEnrichMints } from '../enrich.ts';
 import { evaluatePackage } from '../evaluate-package.ts';
@@ -54,7 +54,7 @@ describe('the enrich mint list retains prior mints and records every new rule', 
 			`tree-sitter-${grammar}`,
 			() =>
 				expectEveryAddedRuleRecorded(() =>
-					evaluateSittirGrammar(require.resolve(`tree-sitter-${grammar}/grammar.js`), grammar)
+					evaluateSemmetreeGrammar(require.resolve(`tree-sitter-${grammar}/grammar.js`), grammar)
 				),
 			120_000
 		);

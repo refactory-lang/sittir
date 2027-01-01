@@ -273,7 +273,10 @@ const spansLines = (entry: unknown, node: unknown): boolean => {
 
 export const commentedBuild = <N>(node: N, input: unknown, comment: CommentNodes, isStructure: StructureKinds, path?: string): N => {
 	const given = typeof input === 'object' && input !== null ? (input as { readonly $trivia?: unknown }).$trivia : undefined;
-	if (given === undefined) return node;
+	return given === undefined ? node : attachGiven(node, input as object, given, comment, isStructure, path);
+};
+
+const attachGiven = <N>(node: N, input: object, given: unknown, comment: CommentNodes, isStructure: StructureKinds, path: string | undefined): N => {
 	const trivia = sidesGiven(given);
 	if (typeof node === 'number') {
 		if (Object.values(trivia).every((entries) => entries === undefined || entries.length === 0)) return node;

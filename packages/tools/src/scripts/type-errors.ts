@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { posix, resolve } from 'node:path';
 
-import { parseTypeCheckDiagnostics } from '@sittir/codegen';
+import { parseTypeCheckDiagnostics } from '@semmetree/codegen';
 
 export interface TypeErrorsOptions {
 	log: string;

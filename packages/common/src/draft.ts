@@ -1,4 +1,4 @@
-import type { AnyUntypedNode, QuerySlots } from '@sittir/types';
+import type { AnyUntypedNode, QuerySlots } from '@semmetree/types';
 import { admitEngines, currentHandle, inEngine, isLive, type EngineHandle } from './engine-scope.ts';
 import type { DraftFunctions } from './draft-kinds.ts';
 import { leafLiteral, type LeafLiteral } from './leaf-literal.ts';

@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 import go from '../src/index.ts';
 
 it("takes a list's separator as a key of its config when inputs are checked", async () => {

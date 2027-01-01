@@ -11,7 +11,7 @@ trap 'rm -rf "$WORK"' EXIT
 mkdir -p "$WORK/census" "$WORK/tree" "$HERE/results"
 paths=(packages/types/src/vocabulary)
 for g in python rust typescript; do
-	paths+=("packages/$g/bindings.scm" "packages/$g/.sittir/src/node-types.json" "packages/$g/.sittir/src/grammar.json")
+	paths+=("packages/$g/bindings.scm" "packages/$g/.smtree/src/node-types.json" "packages/$g/.smtree/src/grammar.json")
 done
 git -C "$ROOT" archive "$COMMIT" "${paths[@]}" | tar -x -C "$WORK/census"
 git -C "$ROOT" archive "$COMMIT" packages tests rust/crates | tar -x -C "$WORK/tree"

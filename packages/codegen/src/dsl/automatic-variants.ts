@@ -1,12 +1,12 @@
 import { annotationsOf, withAnnotations, withoutDefinedBy } from './annotations.ts';
-import type { Rule } from '@sittir/model/rule';
-import type { RuleAnnotationsShape } from '@sittir/model/annotations';
+import type { Rule } from '@semmetree/model/rule';
+import type { RuleAnnotationsShape } from '@semmetree/model/annotations';
 import { armNameOf, undisplayedKindAddress } from './arm-names.ts';
 import { collectSymbolRefs } from '../util/reachable-rules.ts';
 import { isChoiceType } from '../types/runtime-shapes.ts';
 import { choicesAreListPositions, hiddenChoiceClass, isArmChoice, isBlank, isNamedArmChoice, optionalContentOf, separatedListBodyInfo, throughPrec, unwrapPrec, type SymbolSource } from './rule-patterns.ts';
 import { needsSentinel } from './primitives/role.ts';
-import { isParserHiddenName } from '@sittir/model/rule-patterns';
+import { isParserHiddenName } from '@semmetree/model/rule-patterns';
 
 export const ENRICH_AUTOMATIC_VARIANTS_KEY = '__enrichedAutomaticVariants__' as const;
 

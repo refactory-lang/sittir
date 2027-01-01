@@ -8,7 +8,7 @@ Measured at master `40b211bce` (2026-10-06) and re-run at `992c9b4c6` with the s
 
 ## Tool
 
-`size-census.py` writes a temporary integration test into each grammar crate (`rust/crates/sittir-<grammar>/tests/zz_size_census.rs`). The test prints `size_of` for every struct and enum the grammar's `transport.rs` declares. The script runs it with `--no-default-features` and deletes it.
+`size-census.py` writes a temporary integration test into each grammar crate (`rust/crates/semmetree-<grammar>/tests/zz_size_census.rs`). The test prints `size_of` for every struct and enum the grammar's `transport.rs` declares. The script runs it with `--no-default-features` and deletes it.
 
 It reads each choice the reader reads (`#[transport(choice)]`, not `codec_only`) for its variants' payloads. A payload written `Box<T>` counts as boxed.
 

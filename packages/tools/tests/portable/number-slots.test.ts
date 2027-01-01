@@ -1,4 +1,4 @@
-import { resolveRoutes } from '@sittir/codegen/bindings';
+import { resolveRoutes } from '@semmetree/codegen/bindings';
 import { describe, expect, it } from 'vitest';
 import { loadInputs } from '../../src/inventory/index.ts';
 

@@ -21,14 +21,14 @@ const FIXTURE = fileURLToPath(new URL('../../common/tests/fixtures/arena-buffer-
 const SOURCE = '// c\nfn a(x: u32) -> u32 { x + 1 }\n\nfn b() {}\n';
 const RELEASED = "throws: a record writer does not write the arena that built a side's record was released";
 const GONE = "throws: the buffer over an arena chunk is detached or not over the chunk's memory";
-const failed = (step: string): string => `throws: SITTIR_ARENA_FAULT failed ${step}`;
+const failed = (step: string): string => `throws: SMTREE_ARENA_FAULT failed ${step}`;
 
 function run(scenario: string, fault?: string): Report {
-	const { SITTIR_ARENA_FAULT: _, ...env } = process.env;
+	const { SMTREE_ARENA_FAULT: _, ...env } = process.env;
 	const child = spawnSync(process.execPath, ['--import', 'tsx', FIXTURE, scenario], {
 		cwd: fileURLToPath(new URL('..', import.meta.url)),
 		encoding: 'utf8',
-		env: { ...env, SITTIR_BACKEND: 'native', ...(fault === undefined ? {} : { SITTIR_ARENA_FAULT: fault }) }
+		env: { ...env, SMTREE_BACKEND: 'native', ...(fault === undefined ? {} : { SMTREE_ARENA_FAULT: fault }) }
 	});
 	expect([child.status, child.signal, child.status === 0 ? '' : child.stderr.slice(-400)], `${scenario} ${fault ?? ''}`).toEqual([0, null, '']);
 	return JSON.parse(child.stdout.trim().split('\n').at(-1) ?? '') as Report;
@@ -104,7 +104,7 @@ describe('the buffers over an arena chunk', { timeout: 120_000 }, () => {
 		expect(plain.detached).toBe(plain.emptied);
 		const report = faulted('spare', 'detach');
 		expect([report.opened, report.emptied, report.detached]).toEqual([279, plain.emptied, plain.detached]);
-		expect(report.refused).toEqual([expect.stringContaining('SITTIR_ARENA_FAULT failed Detach')]);
+		expect(report.refused).toEqual([expect.stringContaining('SMTREE_ARENA_FAULT failed Detach')]);
 		expect([settled(plain), settled(report)]).toEqual([
 			[true, true],
 			[true, true]

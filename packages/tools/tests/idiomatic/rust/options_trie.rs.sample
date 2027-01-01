@@ -1,8 +1,8 @@
-use sittir_core::options::{
+use semmetree_core::options::{
     AddressNode, OptionSites, OptionTables, Options, ResolvedOptions, SiteRef, SiteSpec,
 };
-use sittir_core::slot::SeamArm;
-use sittir_core::spacing::SEAM_DECLARED;
+use semmetree_core::slot::SeamArm;
+use semmetree_core::spacing::SEAM_DECLARED;
 
 static ADDRESSES: &[AddressNode] = &[AddressNode::Branch {
     key: "a",

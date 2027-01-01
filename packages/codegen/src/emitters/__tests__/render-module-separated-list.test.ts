@@ -14,10 +14,10 @@
 import type { GeneratedKindEntry } from '../../dsl/symbol-table.ts';
 import { collectGeneratedKindEntries } from '../../dsl/symbol-table.ts';
 import { emittedTemplates } from './support/emitted-templates.ts';
-import { slot } from '@sittir/model/render-body';
-import { NO_JOINS } from '@sittir/model/join-seams';
-import { findEntryForKindName, findEntryForLiteralText } from '@sittir/model/symbol-table';
-import { CHOICE, FIELD, PATTERN, REPEAT1, SEQ, STRING, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
+import { slot } from '@semmetree/model/render-body';
+import { NO_JOINS } from '@semmetree/model/join-seams';
+import { findEntryForKindName, findEntryForLiteralText } from '@semmetree/model/symbol-table';
+import { CHOICE, FIELD, PATTERN, REPEAT1, SEQ, STRING, SYMBOL } from '@semmetree/model/rule-types'; // @rule-type-consts
 import { describe, expect, it } from 'vitest';
 import { preference } from '../../dsl/primitives/preference.ts';
 import { registerOptions } from '../../compiler/model/site-preferences.ts';
@@ -28,7 +28,7 @@ import {
 	type AssembledNode,
 	type SeparatedListElementRule
 } from '../../compiler/model/node-map.ts';
-import type { SeqRule, RenderRule } from '@sittir/model/rule';
+import type { SeqRule, RenderRule } from '@semmetree/model/rule';
 import type { GeneratedIdTables } from '../../dsl/symbol-table.ts';
 import { layoutNodes, makeNodeMapWith, withGeneratedIdTables } from '../../__tests__/helpers/node-map-fixtures.ts';
 import { assemblePredicted, rawIdTablesOf, withFixtureLexicalRanks } from '../../__tests__/helpers/linked.ts';
@@ -139,7 +139,7 @@ describe('renderNodeDataStruct — separatedList sibling fields', () => {
 		const nodeMap = withGeneratedIdTables((kindEntries) => makeMemberNodeMap(rule, { separatorRule: sepChoice }, kindEntries)).nodeMap;
 		const emitted = await nodeRsText(emitRenderModule('rust', emittedTemplates({}), nodeMap, GENERATED_ID_TABLES, { joins: NO_JOINS }));
 
-		expect(emitted).toContain('pub delimiter: Option<::sittir_core::types::Delimiter>,');
+		expect(emitted).toContain('pub delimiter: Option<::semmetree_core::types::Delimiter>,');
 		expect(emitted).toContain('pub separator_kind: Option<KindId>,');
 		expect(emitted).toContain('wire(key = "_delimiter")');
 		expect(emitted).toContain('wire(key = "_separator")');
@@ -156,7 +156,7 @@ describe('renderNodeDataStruct — separatedList sibling fields', () => {
 		const emitted = await nodeRsText(emitRenderModule('rust', emittedTemplates({}), nodeMap, GENERATED_ID_TABLES, { joins: NO_JOINS }));
 
 		expect(emitted).not.toContain('pub separator_kind:');
-		expect(emitted).toContain('pub delimiter: Option<::sittir_core::types::Delimiter>,');
+		expect(emitted).toContain('pub delimiter: Option<::semmetree_core::types::Delimiter>,');
 	});
 
 	it('emits no sibling fields at all for a mandatory (non-optional) literal separator', async () => {
@@ -223,7 +223,7 @@ describe('the list view of a separated list', () => {
 		});
 		const emitted = await nodeRsText(parts);
 
-		expect(emitted).toContain('::sittir_core::prepare::Setting::fill(&mut parts.separator_kind, overlay, ctx.options.site_arm(options::SITE_MEMBER_LIST_MEMBER_SEPARATOR).arm);');
+		expect(emitted).toContain('::semmetree_core::prepare::Setting::fill(&mut parts.separator_kind, overlay, ctx.options.site_arm(options::SITE_MEMBER_LIST_MEMBER_SEPARATOR).arm);');
 		expect(emitted).not.toContain('SlotTarget::separators');
 		expect(emitted).not.toContain('set_slot_tokens');
 		expect(listViewOf(parts, 'render_member_list').separator).toBe(';');
@@ -241,7 +241,7 @@ describe('the list view of a separated list', () => {
 
 		expect(listViewOf(parts, 'render_member_list')).toMatchObject({ leading: { mode: 'mandatory' }, trailing: { mode: 'optional' } });
 		// A 'mandatory' flank has no per-instance capture — no leading_sep field.
-		expect(await nodeRsText(parts)).toContain('pub delimiter: Option<::sittir_core::types::Delimiter>,');
+		expect(await nodeRsText(parts)).toContain('pub delimiter: Option<::semmetree_core::types::Delimiter>,');
 	});
 
 	it('emits literal false/false and the plain literal separator for a mandatory literal separator (no capture fields)', async () => {

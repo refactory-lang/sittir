@@ -11,7 +11,7 @@ export async function run(opts: CheckBaselineOptions): Promise<number> {
 		const baseline = await collectBaseline();
 		process.stdout.write(serialiseBaseline(baseline));
 		if (opts.metrics) {
-			const { dumpMetrics } = await import('@sittir/common');
+			const { dumpMetrics } = await import('@semmetree/common');
 			dumpMetrics('native');
 		}
 		return 0;

@@ -1,4 +1,4 @@
-import type { PhaseName } from '@sittir/model/rule';
+import type { PhaseName } from '@semmetree/model/rule';
 import type { Grammar, PhaseRuleOf } from './types.ts';
 import type { DiagnosticSink } from '../types/diagnostics.ts';
 import { RuleWalker } from '../dsl/rule-walker.ts';

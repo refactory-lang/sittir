@@ -3,7 +3,7 @@
  * in the public `ir` namespace. What is compared, and what is not, is
  * declared once in the shared support file.
  *
- * Compile-time only: `pnpm --filter @sittir/regex type-check`.
+ * Compile-time only: `pnpm --filter @semmetree/regex type-check`.
  */
 
 import type { Expect, IsNever, RowDiffersFromCall } from '../../types/tests/support/row-is-the-call.ts';

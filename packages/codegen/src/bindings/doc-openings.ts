@@ -1,4 +1,4 @@
-import type { DocOpening } from '@sittir/model/portable-table';
+import type { DocOpening } from '@semmetree/model/portable-table';
 import type { ClaimFact } from './facts.ts';
 import { emitShapeFailure } from '../compiler/diagnostics/emit-diagnostics.ts';
 import type { NodeMap } from '../compiler/types.ts';
@@ -80,6 +80,5 @@ export function plainDocStartsOf(claims: readonly ClaimFact[], nodeMap: NodeMap,
 	if (mark === undefined || others.length > 0) {
 		throw emitShapeFailure({ code: 'trivia-doc-comment-untestable', message: `trivia: how ${kind} opens is not one fixed text, so a plain comment of it cannot be told from a doc comment` });
 	}
-	const stated = openings.filter(({ opens, unless }) => unless.length > 0 || opens.at(-1) !== opens.at(-2));
-	return stated.filter(({ opens }) => opens.startsWith(mark.opens)).map(({ opens, unless }) => ({ opens: opens.slice(mark.opens.length), unless: unless.filter((text) => text.startsWith(mark.opens)).map((text) => text.slice(mark.opens.length)) }));
+	return openings.filter(({ opens }) => opens.startsWith(mark.opens)).map(({ opens, unless }) => ({ opens: opens.slice(mark.opens.length), unless: unless.filter((text) => text.startsWith(mark.opens)).map((text) => text.slice(mark.opens.length)) }));
 }

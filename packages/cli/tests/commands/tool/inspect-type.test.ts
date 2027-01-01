@@ -1,12 +1,12 @@
 import { describe, it, expect, vi } from 'vitest';
 import { Command } from 'commander';
 
-vi.mock('@sittir/tools', () => ({
+vi.mock('@semmetree/tools', () => ({
 	inspectType: vi.fn().mockResolvedValue(0),
 	DEFAULT_NAMESPACES: { rust: ['FieldDeclarationNs'] }
 }));
 import { inspectType as inspectTypeCmd } from '../../../src/commands/tool/inspect-type.ts';
-import { inspectType as runInspectType } from '@sittir/tools';
+import { inspectType as runInspectType } from '@semmetree/tools';
 
 describe('tool inspect-type command', () => {
 	it('registers with expected options', () => {

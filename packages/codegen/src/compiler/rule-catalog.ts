@@ -16,14 +16,14 @@ import {
 	SUPERTYPE,
 	SYMBOL,
 	TOKEN,
-} from '@sittir/model/rule-types'; // @rule-type-consts
-import type { Rule, RuleId, SymbolRef } from '@sittir/model/rule';
+} from '@semmetree/model/rule-types'; // @rule-type-consts
+import type { Rule, RuleId, SymbolRef } from '@semmetree/model/rule';
 import { classifyByType } from '../dsl/rule-patterns.ts';
 import { assertNever } from '../polymorph-variant.ts';
 import { collectOrphanedRules } from '../util/reachable-rules.ts';
 import { RuleWalker } from '../dsl/rule-walker.ts';
 import type { RuleCatalog, RuleCatalogEntry, RuleClassification, RulePathSegment } from './types.ts';
-import { RULE_ID_SCHEME } from '@sittir/model/rule-catalog';
+import { RULE_ID_SCHEME } from '@semmetree/model/rule-catalog';
 
 interface BuildResult {
 	readonly rule: Rule<'evaluate'>;

@@ -1,6 +1,6 @@
 import { buildNodeMap, invoke, load, storageNodeOf } from '../codegen-surface.ts';
 import { loadCorpusEntries, loadLanguageForGrammar, treeParser, type TSNode } from '../validate/common.ts';
-import { textCheckAccepts } from '@sittir/model/from';
+import { textCheckAccepts } from '@semmetree/model/from';
 
 export interface TextKindOverlap {
 	readonly winner: string;

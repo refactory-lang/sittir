@@ -1,0 +1,4 @@
+{
+	"extends": "../../../../../../tsconfig.grammar-smtree.json",
+	"include": ["grammar.smtree.ts"]
+}

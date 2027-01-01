@@ -1,4 +1,4 @@
-import type { ItemPlace, QueryPlan, QuerySubject, SlotSubject, StepAnchor } from '@sittir/types/query-plan';
+import type { ItemPlace, QueryPlan, QuerySubject, SlotSubject, StepAnchor } from '@semmetree/types/query-plan';
 
 function fail(message: string): never {
 	throw new TypeError(message);

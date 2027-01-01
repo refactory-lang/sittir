@@ -1,5 +1,5 @@
 import { describe, expect, expectTypeOf, it } from 'vitest';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 import python from '../src/index.ts';
 import type { ComprehensionClauses, StringContent } from '../src/types.ts';
 

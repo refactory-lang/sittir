@@ -10,7 +10,7 @@ export const listKinds: CommandModule = {
 			.option('--unaliased', 'List groups with no visible non-group twin')
 			.option('--phantom', 'List phantom kinds (nodeMap without a parser symbol)')
 			.action(async (opts: { grammar?: string; groups?: boolean; unaliased?: boolean; phantom?: boolean }) => {
-				const { listKinds: runListKinds } = await import('@sittir/tools');
+				const { listKinds: runListKinds } = await import('@semmetree/tools');
 				const code = await runListKinds({
 					grammar: opts.grammar ?? 'rust',
 					groups: opts.groups ?? false,

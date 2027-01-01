@@ -1,9 +1,9 @@
-import { CHOICE, FIELD, OPTIONAL, REPEAT, SEQ, STRING, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
+import { CHOICE, FIELD, OPTIONAL, REPEAT, SEQ, STRING, SYMBOL } from '@semmetree/model/rule-types'; // @rule-type-consts
 import { describe, it, expect, vi, afterEach, beforeAll, afterAll } from 'vitest';
 import { enrich } from '../enrich.ts';
-import type { Rule } from '@sittir/model/rule';
+import type { Rule } from '@semmetree/model/rule';
 import { installFakeDsl, restoreFakeDsl } from './_test-helpers.ts';
-import { readAnnotations } from '@sittir/model/annotations';
+import { readAnnotations } from '@semmetree/model/annotations';
 
 // Minimal helper: build a tree-sitter grammar result in the shape our
 // grammarFn produces — `{ grammar: { name, rules } }`.
@@ -98,8 +98,8 @@ describe('enrich()', () => {
 		});
 
 		it('skips when a field with the same name already exists', () => {
-			const savedQuiet = process.env.SITTIR_QUIET;
-			delete process.env.SITTIR_QUIET;
+			const savedQuiet = process.env.SMTREE_QUIET;
+			delete process.env.SMTREE_QUIET;
 			try {
 				const stdoutSpy = vi.spyOn(process.stdout, 'write').mockImplementation(() => true);
 				const input = mkGrammar({
@@ -127,7 +127,7 @@ describe('enrich()', () => {
 				// (passes 1+3 merged into one symbol-to-field pass + fixed-point loop).
 				expect(calls.some((c) => c.includes('skipped symbol-to-field on foo'))).toBe(true);
 			} finally {
-				if (savedQuiet !== undefined) process.env.SITTIR_QUIET = savedQuiet;
+				if (savedQuiet !== undefined) process.env.SMTREE_QUIET = savedQuiet;
 			}
 		});
 
@@ -334,7 +334,7 @@ describe('enrich()', () => {
 			});
 			const out = runEnrich(input);
 			const rule = out.grammar.rules.foo as { type: 'SEQ'; members: Rule[] };
-			// Hidden kind stays bare — sittir Link handles alias resolution
+			// Hidden kind stays bare — semmetree Link handles alias resolution
 			expect(rule.members[0]).toMatchObject({
 				type: 'SYMBOL',
 				name: '_statement'
@@ -431,8 +431,8 @@ describe('enrich()', () => {
 		});
 
 		it('skips when a field with the same name already exists, and notes it on stdout', () => {
-			const savedQuiet = process.env.SITTIR_QUIET;
-			delete process.env.SITTIR_QUIET;
+			const savedQuiet = process.env.SMTREE_QUIET;
+			delete process.env.SMTREE_QUIET;
 			try {
 				const stdoutSpy = vi.spyOn(process.stdout, 'write').mockImplementation(() => true);
 				const input = mkGrammar({
@@ -462,7 +462,7 @@ describe('enrich()', () => {
 				const calls = stdoutSpy.mock.calls.map((c) => String(c[0]));
 				expect(calls.some((c) => c.includes('skipped optional-keyword-prefix on decorated_fn'))).toBe(true);
 			} finally {
-				if (savedQuiet !== undefined) process.env.SITTIR_QUIET = savedQuiet;
+				if (savedQuiet !== undefined) process.env.SMTREE_QUIET = savedQuiet;
 			}
 		});
 
@@ -494,8 +494,8 @@ describe('enrich()', () => {
 		});
 
 		it('declines the promotion when an existing `_kw_<x>` rule has different content, and notes it on stdout', () => {
-			const savedQuiet = process.env.SITTIR_QUIET;
-			delete process.env.SITTIR_QUIET;
+			const savedQuiet = process.env.SMTREE_QUIET;
+			delete process.env.SMTREE_QUIET;
 			try {
 				const stdoutSpy = vi.spyOn(process.stdout, 'write').mockImplementation(() => true);
 				const input = mkGrammar({
@@ -527,7 +527,7 @@ describe('enrich()', () => {
 					)
 				).toBe(true);
 			} finally {
-				if (savedQuiet !== undefined) process.env.SITTIR_QUIET = savedQuiet;
+				if (savedQuiet !== undefined) process.env.SMTREE_QUIET = savedQuiet;
 			}
 		});
 
@@ -901,8 +901,8 @@ describe('enrich()', () => {
 			// prec-wrapped seq with an existing `field('async', ...)`
 			// on a sibling position — the optional('async') below MUST be
 			// skipped (collision) instead of silently double-binding the name.
-			const savedQuiet = process.env.SITTIR_QUIET;
-			delete process.env.SITTIR_QUIET;
+			const savedQuiet = process.env.SMTREE_QUIET;
+			delete process.env.SMTREE_QUIET;
 			try {
 				const stdoutSpy = vi.spyOn(process.stdout, 'write').mockImplementation(() => true);
 				const input = mkGrammar({
@@ -935,7 +935,7 @@ describe('enrich()', () => {
 				const calls = stdoutSpy.mock.calls.map((c) => String(c[0]));
 				expect(calls.some((c) => c.includes('skipped optional-keyword-prefix on wrapped'))).toBe(true);
 			} finally {
-				if (savedQuiet !== undefined) process.env.SITTIR_QUIET = savedQuiet;
+				if (savedQuiet !== undefined) process.env.SMTREE_QUIET = savedQuiet;
 			}
 		});
 	});

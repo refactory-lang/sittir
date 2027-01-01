@@ -184,7 +184,7 @@ typescript.build.declaration.function(one);   // function one() {‚èé  return 1;‚
 | per slot, its exact kinds where they are fewer than the vocabulary's | a rust `static` is named by an identifier only |
 | per path: its forms, the texts it takes, its modifiers, its facts, the nodes that read as it | |
 
-A language's package exports its map under its name (the user, 2026-12-26), for lines such as `V.BuildInput<PythonMap, 'clause.catch'>`: `import type { PythonMap } from '@sittir/python'`.
+A language's package exports its map under its name (the user, 2026-12-26), for lines such as `V.BuildInput<PythonMap, 'clause.catch'>`: `import type { PythonMap } from '@semmetree/python'`.
 
 - **A read type and an input type.** Only the read type is written. The input type is derived from it, so everything that can be read can be built.
 - **A map may narrow, never widen, and never take away.** One that is wider than the vocabulary doesn't compile. What a language lacks is a feature it doesn't have, and the error names that feature.
@@ -247,7 +247,7 @@ Rust's grammar has three rules for `a::b`: in an expression, in a type, and in a
 | `map.ts` | the types' map `G` |
 | `index.ts` | the types of the language's guards and kinds |
 
-- **Nothing reads a table at run time.** What the generator knows of forms, routes and reads stays beside the grammar in `.sittir/`, as a record that isn't shipped.
+- **Nothing reads a table at run time.** What the generator knows of forms, routes and reads stays beside the grammar in `.smtree/`, as a record that isn't shipped.
 - **Each function and each type is written once.** *Not built ([plan](../plans/2026-11-13-portable-generated-builders.md), Task 13).* Today every path and form has its own function for each of its slots, and each writes out all that the slot can hold: 134 of typescript's are the same `switch` over all expressions. Two slots share a function when the generator's answer for them is the same, as in the loose builders (`SlotFunctions`). The slot's name, which only an error needs, is an argument:
 
 	```ts
@@ -260,9 +260,9 @@ Rust's grammar has three rules for `a::b`: in an expression, in a type, and in a
 	The same holds for the reader's functions and for the types of the map. A type that several places share is a member of an interface that the module doesn't export, never a `type` alias: a hover and a compile error show the name of an alias (`callee: _M70`) instead of what the slot holds. A [trial](../probes/2026-12-31-portable-shared-functions/README.md) took typescript's `build.js` from 7.7 to 1.2 MB and c#'s from 15.4 to 2.3.
 - **A build function works in the engine it is called through:** in its storage, under its `verifyStructure`. Called without one it builds plain objects.
 - **The modules may be large as long as they can be left out** (the user, 2026-12-15: "I don't mind as long as we can tree shake"). Importing one does nothing. A program that never makes a portable engine loads none of them, and one that only builds, through `language.load()`, carries no reader. A bundle test holds both.
-- **The generator writes them with sittir's own typescript builders,** from the pinned release and never as text. What those can't express stops the generation (`portable-emit-pinned-gap`) and is repaired in `@sittir/typescript`.
+- **The generator writes them with semmetree's own typescript builders,** from the pinned release and never as text. What those can't express stops the generation (`portable-emit-pinned-gap`) and is repaired in `@semmetree/typescript`.
 
-- **What this code imports is its own:** `@sittir/common/portable/utils` and `@sittir/common/portable/guards` are for generated code alone. `@sittir/common/portable` lists the vocabulary's paths.
+- **What this code imports is its own:** `@semmetree/common/portable/utils` and `@semmetree/common/portable/guards` are for generated code alone. `@semmetree/common/portable` lists the vocabulary's paths.
 
 **What stops the generation or is counted:**
 
@@ -280,7 +280,7 @@ A test counts them per grammar, and the counts only fall. There is no list of pa
 
 - **Round trip:** over the corpora, a parse's structure is built and read again, and equals the first. The nodes that stay in a structure are counted, and the count only falls. One that stays because of a syntax error doesn't count (the user, 2026-11-08).
 - **Types against run time:** what a read returns fits its type, and fits the build's input.
-- **Exactness:** no slot's type admits a kind that no read of the grammar gives (`sittir tool portable-admission`). The count is held at 0.
+- **Exactness:** no slot's type admits a kind that no read of the grammar gives (`semmetree tool portable-admission`). The count is held at 0.
 - **Both storages** give the same.
 - **`tsrs` alone checks the types** (the user, 2026-11-18); there is no second compiler version.
 - **The modules compile** in each package's own type-check, with the tests of what must not compile. *TypeScript 7 lets some of those through, because it takes two deeply nested types as equal ([issue 1276](https://github.com/refactory-lang/sittir/issues/1276)). The build still refuses them.*

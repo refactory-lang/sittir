@@ -1,6 +1,6 @@
-# @sittir/csharp
+# @semmetree/csharp
 
-Typed Csharp IR builders generated from the `tree-sitter-csharp` grammar by `@sittir/codegen`.
+Typed Csharp IR builders generated from the `tree-sitter-csharp` grammar by `@semmetree/codegen`.
 
 Regenerate:
 
@@ -9,4 +9,4 @@ pnpm exec tsx packages/cli/src/cli.ts gen --grammar csharp --all --output packag
 ```
 
 This grammar is not yet part of the default validation gates. Once it matures, add
-`"sittir": { "stable": true }` to `package.json`.
+`"semmetree": { "stable": true }` to `package.json`.

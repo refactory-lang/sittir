@@ -1,10 +1,10 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { grammarPackageDir, hasGrammarBindings, type GrammarPackage } from '../grammars.ts';
-import { BINDINGS_MODULE, GRAMMAR_ENTRY, type GrammarName } from '@sittir/model/grammars';
+import { BINDINGS_MODULE, GRAMMAR_ENTRY, type GrammarName } from '@semmetree/model/grammars';
 import { bindingGrammars, bindingsPathIn, claimsRoot } from './facts.ts';
 import { assertBindingsFresh, StaleBindingsError } from './hash.ts';
-import { REGENERATE_BINDINGS_COMMAND } from '@sittir/model/hash';
+import { REGENERATE_BINDINGS_COMMAND } from '@semmetree/model/hash';
 import type { AbsentField, Split, SplitStep } from '../dsl/bind.ts';
 import type { GrammarBindings, GrammarBindingsEdit, GrammarBindingsPatch } from './grammar-bindings.ts';
 import { readBindings, runPinned } from './read.ts';

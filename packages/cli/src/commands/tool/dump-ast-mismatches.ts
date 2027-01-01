@@ -22,7 +22,7 @@ export const dumpAstMismatches: CommandModule = {
 					format?: string;
 					verbose?: boolean;
 				}) => {
-					const { dumpAstMismatches: runDumpAstMismatches } = await import('@sittir/tools');
+					const { dumpAstMismatches: runDumpAstMismatches } = await import('@semmetree/tools');
 					const code = await runDumpAstMismatches({
 						grammar: opts.grammar ?? 'rust',
 						allGrammars: opts.allGrammars ?? false,

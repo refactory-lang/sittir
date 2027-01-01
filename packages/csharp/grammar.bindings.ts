@@ -1,8 +1,8 @@
 // Generated from bindings.scm and the vocabulary by `pnpm exec tsx packages/cli/src/cli.ts tool bindings-inventory --write`. Do not edit.
 /// <reference path="../codegen/src/dsl/authoring-globals.d.ts" />
-import sittir from './grammar.sittir.ts';
+import semmetree from './grammar.smtree.ts';
 import { enrich, field, merge, wire } from '../codegen/src/dsl/dsl-authoring.ts';
-export const hash = '174ef38d6eb513f977be4e9054203d119114f74ac5d49ab5059c7663b60986fc';
+export const hash = '6afef92070f0fb34000e140b6de4e89133a4901da7ed1a1b9b98db39a8571ecb';
 
 export const renames = {
 	compilation_unit: 'file',
@@ -106,7 +106,7 @@ export const renames = {
 };
 
 export default grammar(
-	enrich(sittir),
+	enrich(semmetree),
 	wire({
 		generated: true,
 		edits: {

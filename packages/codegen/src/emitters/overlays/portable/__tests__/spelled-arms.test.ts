@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { CHOICE, FIELD, PATTERN, REPEAT, SEQ, STRING, SYMBOL } from '@sittir/model/rule-types';
+import { CHOICE, FIELD, PATTERN, REPEAT, SEQ, STRING, SYMBOL } from '@semmetree/model/rule-types';
 import { bootstrapDir, isBootstrapped } from '../../../../bootstrap/bootstrap.ts';
 import { buildNodeMap } from '../../../../__tests__/helpers/synth-node-map.ts';
 import { declaredVocabulary } from '../../../../__tests__/helpers/vocabulary.ts';

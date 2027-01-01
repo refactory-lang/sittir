@@ -30,7 +30,7 @@ class Sites:
     """A grammar's spacing sites, as the generated options module of a checkout lists them."""
 
     def __init__(self, root, grammar):
-        with open(os.path.join(root, f'rust/crates/sittir-{grammar}/src/render/options.rs')) as f:
+        with open(os.path.join(root, f'rust/crates/semmetree-{grammar}/src/render/options.rs')) as f:
             src = f.read()
 
         def block(header):

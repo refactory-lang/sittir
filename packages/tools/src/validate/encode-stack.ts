@@ -3,11 +3,11 @@ import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSy
 import { tmpdir } from 'node:os';
 import { basename, join } from 'node:path';
 import { createInterface } from 'node:readline';
-import { REPO_ROOT, assertGrammar, nativeBindingDir, nativeCrateDir, stableGrammars } from '@sittir/codegen/grammars';
-import { nativeBinaryName, type GrammarName } from '@sittir/model/grammars';
+import { REPO_ROOT, assertGrammar, nativeBindingDir, nativeCrateDir, stableGrammars } from '@semmetree/codegen/grammars';
+import { nativeBinaryName, type GrammarName } from '@semmetree/model/grammars';
 import { load, type CodegenSurface } from '../codegen-surface.ts';
 import { readRust } from '../rust-source.ts';
-import { linkerMapOf } from '@sittir/model/native-binary-freshness';
+import { linkerMapOf } from '@semmetree/model/native-binary-freshness';
 
 export interface EncodeStackOptions {
 	readonly grammars?: readonly string[];
@@ -118,16 +118,16 @@ export interface AddonStack {
 	readonly fits: boolean;
 }
 
-const CODEC = join(REPO_ROOT, 'rust/crates/sittir-core/src/codec.rs');
+const CODEC = join(REPO_ROOT, 'rust/crates/semmetree-core/src/codec.rs');
 const PROLOGUE_LENGTH = 40;
 const HASH = String.raw`(?:::h[0-9a-f]{16})?$`;
 const WHOLE = new RegExp(
-	String.raw`^<(?:\w+::)*render::node::(\w+) as sittir_core::codec::\w+::Codec<.*>>::encode_whole${HASH}`
+	String.raw`^<(?:\w+::)*render::node::(\w+) as semmetree_core::codec::\w+::Codec<.*>>::encode_whole${HASH}`
 );
 const LOOP = new RegExp(String.raw`::codec::wire::run_encode(?:::<.*>)?${HASH}`);
 const CALLBACK = new RegExp(String.raw`::\w+_c_callback${HASH}`);
 const TRIVIA = new RegExp(
-	String.raw`^<(?:\w+::)*Vec<sittir_core::trivia::TriviaEntry<.*> as napi::bindgen_runtime::js_values::ToNapiValue>::to_napi_value${HASH}`
+	String.raw`^<(?:\w+::)*Vec<semmetree_core::trivia::TriviaEntry<.*> as napi::bindgen_runtime::js_values::ToNapiValue>::to_napi_value${HASH}`
 );
 const PROBE = /chkstk|probestack/;
 const CALL_OPS = new Set(['bl', 'call', 'callq']);
@@ -1425,7 +1425,7 @@ async function disassembleAddon(objdump: string, addon: string, map: string): Pr
 function grammarOfAddon(addon: string): GrammarName {
 	const name = basename(addon);
 	const grammar = stableGrammars().find((candidate) => name.startsWith(`${nativeBinaryName(candidate)}.`));
-	if (!grammar) throw new Error(`${addon} is no grammar's addon (sittir-<grammar>.<platform>.node)`);
+	if (!grammar) throw new Error(`${addon} is no grammar's addon (semmetree-<grammar>.<platform>.node)`);
 	return grammar;
 }
 
@@ -1438,7 +1438,7 @@ function builtAddons(native: CodegenSurface['nativeBinaryFreshness'], grammar: G
 }
 
 const SHORT =
-	/sittir_\w+::render::node::|sittir_core::(?:codec::|slot::|non_empty::)?|alloc::(?:vec|boxed)::|core::option::|napi::bindgen_runtime::js_values::|::h[0-9a-f]{16}$/g;
+	/semmetree_\w+::render::node::|semmetree_core::(?:codec::|slot::|non_empty::)?|alloc::(?:vec|boxed)::|core::option::|napi::bindgen_runtime::js_values::|::h[0-9a-f]{16}$/g;
 const short = (fn: string): string => fn.replace(SHORT, '');
 
 function describe(label: string, path: StackPath): string[] {

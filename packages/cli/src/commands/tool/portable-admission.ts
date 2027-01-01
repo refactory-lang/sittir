@@ -8,7 +8,7 @@ export const portableAdmission: CommandModule = {
 		defineCommand(program, portableAdmission)
 			.option('--grammar <grammar...>', 'The grammars to read (default: every stable grammar with bindings)')
 			.action(async (opts: { grammar?: string[] }) => {
-				const { portableAdmission: runPortableAdmission } = await import('@sittir/tools');
+				const { portableAdmission: runPortableAdmission } = await import('@semmetree/tools');
 				const code = await runPortableAdmission(opts.grammar === undefined ? {} : { grammars: opts.grammar });
 				if (code !== 0) process.exitCode = code;
 			});

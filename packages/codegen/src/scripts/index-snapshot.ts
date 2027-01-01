@@ -16,7 +16,7 @@ export async function withIndexSnapshot<T>(
 	pathspecs: readonly string[],
 	use: (snapshot: IndexSnapshot) => T | Promise<T>
 ): Promise<T> {
-	const scratch = mkdtempSync(join(tmpdir(), 'sittir-index-'));
+	const scratch = mkdtempSync(join(tmpdir(), 'semmetree-index-'));
 	try {
 		const listed = git(repoRoot, ['ls-files', '-z', '--cached', '--', ...pathspecs]);
 		git(repoRoot, ['checkout-index', '-z', '--stdin', `--prefix=${scratch}/`], listed);

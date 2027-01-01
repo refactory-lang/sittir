@@ -1,5 +1,5 @@
 {
-	"name": "@sittir/tools",
+	"name": "@semmetree/tools",
 	"version": "0.0.1",
 	"private": true,
 	"type": "module",
@@ -30,18 +30,18 @@
 	},
 	"dependencies": {
 		"@ast-grep/wasm": "^0.42.1",
-		"@sittir/codegen": "workspace:*",
-		"@sittir/common": "workspace:*",
-		"@sittir/csharp": "workspace:*",
-		"@sittir/go": "workspace:*",
-		"@sittir/java": "workspace:*",
-		"@sittir/model": "workspace:*",
-		"@sittir/python": "workspace:*",
-		"@sittir/regex": "workspace:*",
-		"@sittir/rust": "workspace:*",
-		"@sittir/scm": "workspace:*",
-		"@sittir/types": "workspace:*",
-		"@sittir/typescript": "workspace:*"
+		"@semmetree/codegen": "workspace:*",
+		"@semmetree/common": "workspace:*",
+		"@semmetree/csharp": "workspace:*",
+		"@semmetree/go": "workspace:*",
+		"@semmetree/java": "workspace:*",
+		"@semmetree/model": "workspace:*",
+		"@semmetree/python": "workspace:*",
+		"@semmetree/regex": "workspace:*",
+		"@semmetree/rust": "workspace:*",
+		"@semmetree/scm": "workspace:*",
+		"@semmetree/types": "workspace:*",
+		"@semmetree/typescript": "workspace:*"
 	},
 	"devDependencies": {
 		"@types/node": "^25.6.0",

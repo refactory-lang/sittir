@@ -1,7 +1,7 @@
 import { RuleWalker } from '../../dsl/rule-walker.ts';
 import { needsSentinel, zeroWidthNamesOf } from '../../dsl/primitives/role.ts';
 import type { RenderAsAliasProblemKind } from '../../dsl/wire/render-as-visibility.ts';
-import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
+import type { GrammarDiagnostic } from '@semmetree/model/diagnostics';
 import {
 	WITNESSED_CAUSES,
 	type DeclaredCause,
@@ -13,7 +13,7 @@ import {
 	type WitnessFormItem,
 	type Witnesses
 } from '../../dsl/primitives/rule-cause.ts';
-import type { Rule } from '@sittir/model/rule';
+import type { Rule } from '@semmetree/model/rule';
 import { copyBaseOf } from '../../dsl/automatic-variants.ts';
 import { nodelessNamesOf, ruleChildren, ruleListParts } from '../../dsl/rule-patterns.ts';
 import {
@@ -34,7 +34,7 @@ import {
 	SUPERTYPE,
 	SYMBOL,
 	TOKEN
-} from '@sittir/model/rule-types';
+} from '@semmetree/model/rule-types';
 import { assertNever } from '../../polymorph-variant.ts';
 import { patternAccepts } from '../../types/runtime-shapes.ts';
 import { matchesWordShape } from '../../util/word-matcher.ts';
@@ -275,7 +275,7 @@ export function diagnoseRuleCauses(input: RuleCausesInput): GrammarDiagnostic[] 
 				grammar,
 				'rule-cause-missing',
 				name,
-				`rules: '${name}' has a bare body. Declare it with reauthored(cause, body) when it replaces the upstream rule of that name, or vocabulary(body) when sittir adds it`
+				`rules: '${name}' has a bare body. Declare it with reauthored(cause, body) when it replaces the upstream rule of that name, or vocabulary(body) when semmetree adds it`
 			)
 		)
 	];

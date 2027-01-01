@@ -1,5 +1,5 @@
 import { join } from 'node:path';
-import { NO_JOINS } from '@sittir/model/join-seams';
+import { NO_JOINS } from '@semmetree/model/join-seams';
 import { resolveRenderRules, whitespaceTextOf } from '../../compiler/model/render-rules.ts';
 import { collectKindEntries } from '../../compiler/model/kind-discriminant.ts';
 import { collectSitePreferences } from '../../compiler/model/site-preferences.ts';

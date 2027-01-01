@@ -1,4 +1,4 @@
-import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
+import type { GrammarDiagnostic } from '@semmetree/model/diagnostics';
 import { SITE_EDITS_KEY, type PatchForm, type PatchSite } from '../../dsl/wire/wire.ts';
 import type { DiagnosticRecord } from './diagnostic-records.ts';
 

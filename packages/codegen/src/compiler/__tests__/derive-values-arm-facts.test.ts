@@ -1,8 +1,8 @@
-import { CHOICE, STRING } from '@sittir/model/rule-types'; // @rule-type-consts
+import { CHOICE, STRING } from '@semmetree/model/rule-types'; // @rule-type-consts
 import { makeAnnotations } from '../../dsl/annotations.ts';
 import { describe, it, expect } from 'vitest';
 import { deriveValuesForRule } from '../model/node-map.ts';
-import type { Rule } from '@sittir/model/rule';
+import type { Rule } from '@semmetree/model/rule';
 
 describe('deriveValuesForRule — arm facts on STRING/PATTERN arms', () => {
 	it('a STRING arm annotated { default: true } yields a value with default: true', () => {

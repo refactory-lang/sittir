@@ -1,8 +1,8 @@
 import { describe, expectTypeOf, it } from 'vitest';
-import { createEngine } from '@sittir/common';
-import type { ParseOptions, PortableCarry, Rendered, WithFeatures } from '@sittir/types';
-import type { CommentStructure, Read, ReadOf } from '@sittir/types/vocabulary';
-import typescript from '@sittir/typescript';
+import { createEngine } from '@semmetree/common';
+import type { ParseOptions, PortableCarry, Rendered, WithFeatures } from '@semmetree/types';
+import type { CommentStructure, Read, ReadOf } from '@semmetree/types/vocabulary';
+import typescript from '@semmetree/typescript';
 import python from '../src/index.ts';
 import type { PortableIs, PortableKinds } from '../src/portable/index.ts';
 import type { PythonMap } from '../src/portable/map.ts';

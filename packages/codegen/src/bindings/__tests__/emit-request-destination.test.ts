@@ -24,8 +24,8 @@ const sentBy = async (outputDir: string): Promise<Map<EmitModule, string>> => {
 
 describe('the emit requests of a generation', () => {
 	it('are the same whichever folder it writes to, so one stored emit serves every folder', async () => {
-		const first = await sentBy(`${tmpdir()}/sittir-emit-destination-a/src`);
-		const second = await sentBy(`${tmpdir()}/sittir-emit-destination-b/src`);
+		const first = await sentBy(`${tmpdir()}/semmetree-emit-destination-a/src`);
+		const second = await sentBy(`${tmpdir()}/semmetree-emit-destination-b/src`);
 		expect(first.size).toBeGreaterThan(0);
 		expect(second).toEqual(first);
 	}, 120_000);

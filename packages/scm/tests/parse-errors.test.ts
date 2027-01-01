@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { ParseErrors } from '@sittir/common';
-import { ERROR_KIND_ID } from '@sittir/common/utils';
+import { ParseErrors } from '@semmetree/common';
+import { ERROR_KIND_ID } from '@semmetree/common/utils';
 import scm from '../src/index.ts';
 import { TSKindId } from '../src/kinds.ts';
-import { sharedEngine } from '@sittir/common/testing';
+import { sharedEngine } from '@semmetree/common/testing';
 
 const engine = await sharedEngine(() => scm.createEngine());
 

@@ -7,8 +7,8 @@ storage:
 ```sh
 cargo clippy --workspace --all-targets --no-default-features -- -D warnings
 cargo clippy --workspace --all-targets -- -D warnings
-cargo clippy --workspace --all-targets --no-default-features --features sittir-parity-tests/arena -- -D warnings
-cargo clippy --workspace --all-targets --features sittir-parity-tests/arena -- -D warnings
+cargo clippy --workspace --all-targets --no-default-features --features semmetree-parity-tests/arena -- -D warnings
+cargo clippy --workspace --all-targets --features semmetree-parity-tests/arena -- -D warnings
 ```
 
 Every workspace package and target, including tests, must pass all four.
@@ -49,7 +49,7 @@ from outside:
 
 - `types::narrow` turns a `usize` that tree-sitter produced (a byte
   offset, descendant index or count), or that lies within a source it
-  parsed, into the `u32` sittir stores. tree-sitter keeps all of them as
+  parsed, into the `u32` semmetree stores. tree-sitter keeps all of them as
   `uint32_t`, so nothing is lost.
 - `types::exact_whole` reads a JavaScript number as the whole number it
   holds, refusing a non-finite, negative, fractional or inexact one. Every
@@ -70,7 +70,7 @@ decisions:
   below that ceiling and pinned payloads to remain above it. The module
   allowance leaves those checks intact and adds no new boxing.
 - `__Whole`, which core's `grammar_nodes!` makes for each grammar
-  (`sittir-core/src/codec.rs`), holds a node whole only while the driver
+  (`semmetree-core/src/codec.rs`), holds a node whole only while the driver
   hands it down or takes it apart. Boxing it for this lint would add a
   temporary allocation. This exception stays on that enum alone.
 
@@ -82,7 +82,7 @@ concurrent uniqueness tests guard the allocation contract.
 ## tree-sitter crossings
 
 `clippy.toml` disallows the tree-sitter methods whose values cross into
-sittir's types, and each has one sanctioned wrapper in `sittir_core`
+semmetree's types, and each has one sanctioned wrapper in `semmetree_core`
 carrying the only `#[allow(clippy::disallowed_methods)]` for it:
 
 - kinds cross as `KindId`: `read::grammar_id`, `read::display_id`,

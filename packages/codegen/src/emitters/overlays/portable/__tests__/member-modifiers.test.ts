@@ -1,4 +1,4 @@
-import type { PortableReadTable } from '@sittir/model/portable-read-table';
+import type { PortableReadTable } from '@semmetree/model/portable-read-table';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { assemblePredicted } from '../../../../__tests__/helpers/linked.ts';
 import { evaluateTempGrammar } from '../../../../__tests__/helpers/temp-grammar.ts';

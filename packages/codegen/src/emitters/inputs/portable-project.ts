@@ -1,7 +1,7 @@
-import type { PortableBuildArm, PortableBuildTable, PortableSeat, PortableSlotRoute } from '@sittir/model/portable-table';
-import type { SlotClaim } from '@sittir/model/portable-unread';
-import type { PortableFact, QueryPlan, QuerySlotEntry, QuerySubject } from '@sittir/types/query-plan';
-import type { PortableCommentText } from '@sittir/model/portable-table';
+import type { PortableBuildArm, PortableBuildTable, PortableSeat, PortableSlotRoute } from '@semmetree/model/portable-table';
+import type { SlotClaim } from '@semmetree/model/portable-unread';
+import type { PortableFact, QueryPlan, QuerySlotEntry, QuerySubject } from '@semmetree/types/query-plan';
+import type { PortableCommentText } from '@semmetree/model/portable-table';
 
 export interface ProjectionArm {
 	readonly path: string;

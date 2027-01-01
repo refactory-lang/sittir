@@ -6,17 +6,17 @@
 - an arena link record carries its tree in one word, so the maintainer chose an arena-held slot over a pointer per link;
 - the maintainer then ruled that each storage holds its trees the way it holds its nodes. Object storage uses a `Tree` object the garbage collector tracks. Arena storage uses counted native slots, released with the parse root, and makes no `Tree` object.
 - the arena half is held (the maintainer, 2026-11-06). Arena storage is moving to hydrate a tree whole at parse and drop tree-sitter's tree, so what an arena parse keeps is its source buffer, not a tree. The maintainer then settled arena tree lifetime on 2026-11-12 (`2026-11-06-arena-trees-from-records-design.md`, Decided and Tree lifetime): no tree outlives the read call, and there are no counted slots. Until that work lands, arena storage keeps the interim `Tree` object. The object-storage half and the render that takes no tree go ahead.
-**Scope**: the native crates (`sittir-engine`, `sittir-core`, the grammar crates), the native crate emitter, the grammar packages' build and packaging, and the JavaScript loader.
+**Scope**: the native crates (`semmetree-engine`, `semmetree-core`, the grammar crates), the native crate emitter, the grammar packages' build and packaging, and the JavaScript loader.
 **Evidence**: the probe report on `probe/engine-dylib` at 3923f9de6, `docs/superpowers/probes/2026-10-23-engine-dylib/README.md`. That branch does not merge; it is the record.
 
 ## Decision
 
-Every grammar addon links one Rust `dylib`, `sittir-engine`, at run time.
+Every grammar addon links one Rust `dylib`, `semmetree-engine`, at run time.
 
 - **The engine holds** the tree-sitter runtime (the Rust crate and its C code) and the statics a process must hold once: the tree-id counter, the build stamp and the runtime's allocator slots. The Rust std library is a dynamic library beside it.
-- **Each addon keeps** sittir-core, napi and its generated code, as today.
+- **Each addon keeps** semmetree-core, napi and its generated code, as today.
 - **Each grammar package ships its own copies** of the engine and std beside its `.node`. The OS loader maps the first copies a process loads and never opens the others.
-- **napi is never in the engine.** napi-rs keeps its export and class registries in process-global statics and defines `napi_register_module_v1` in its own crate. With napi in a shared library, two addons share one registry, and one addon's Rust struct ends up wrapped in the other's class. On Windows neither addon loads. So sittir-core, whose bindings call napi, stays per addon.
+- **napi is never in the engine.** napi-rs keeps its export and class registries in process-global statics and defines `napi_register_module_v1` in its own crate. With napi in a shared library, two addons share one registry, and one addon's Rust struct ends up wrapped in the other's class. On Windows neither addon loads. So semmetree-core, whose bindings call napi, stays per addon.
 
 What the library buys is one runtime and one set of process statics, not size. Against today's static addons:
 - parse, read and render throughput is unchanged (within ±3%);
@@ -34,7 +34,7 @@ The list reaches each linker in its own form: an `exported_symbols_list` (macOS)
 
 ### What crosses is typed as what it is
 
-The addon's generated typings and common's declared surface state the same type for every member, and a test checks each return exactly, naming its deliberate exceptions (the maintainer, 2026-11-12, "Approve all"). The wire types live in `@sittir/types` and are internal to the boundary:
+The addon's generated typings and common's declared surface state the same type for every member, and a test checks each return exactly, naming its deliberate exceptions (the maintainer, 2026-11-12, "Approve all"). The wire types live in `@semmetree/types` and are internal to the boundary:
 
 - `WireNode<Node extends object = object> = Node | number`: a node as it crosses, its data or a bare kind id for a fixed token. Trivia entries, `read` and `readMany` (`WireNode[] | Uint32Array`) use it. `snapshotLayouts` returns `[row, layout]` pairs, not nodes.
 - `UnitSidesWire<Node>`: `{ slot, item }` and the sides, with `WireNode` entries, for `unitSides`, `builtUnitSides`, `writeUnitSides` and `writeBuiltUnitSides`.
@@ -42,8 +42,8 @@ The addon's generated typings and common's declared surface state the same type 
 
 ## Build
 
-- **`-C prefer-dynamic` for the engine and every addon.** It is the switch between the shapes: `sittir-engine` is `crate-type = ["dylib", "rlib"]`, so without the flag everything links statically. The flag comes from a tracked `[target.*] rustflags` entry or the build's environment. A build script cannot set it.
-- **No fat LTO.** rustc refuses fat LTO with `prefer-dynamic`, so release builds lose LTO across the sittir-core and grammar boundary. Thin-local LTO inside each crate stays. The measurements show no cost.
+- **`-C prefer-dynamic` for the engine and every addon.** It is the switch between the shapes: `semmetree-engine` is `crate-type = ["dylib", "rlib"]`, so without the flag everything links statically. The flag comes from a tracked `[target.*] rustflags` entry or the build's environment. A build script cannot set it.
+- **No fat LTO.** rustc refuses fat LTO with `prefer-dynamic`, so release builds lose LTO across the semmetree-core and grammar boundary. Thin-local LTO inside each crate stays. The measurements show no cost.
 - **Linux links the engine with lld.** rustc already passes a dylib an anonymous version script, and GNU ld refuses a second one. rust-lld is the default on x86_64-linux-gnu. The other Linux targets pass `-C link-arg=-fuse-ld=lld` and need lld installed. musl also needs `-C target-feature=-crt-static`, as any musl `.node` does.
 - **The release matrix's cross-compilation is unproven.** Today's matrix builds musl and arm64 with zig and napi-rs's cross toolchain, which the probe did not try with lld. It is the migration's first build check.
 - **Windows scanners reach the allocator slots through `__imp_`.** MSVC reaches data in a DLL only through its import slot. The grammar crate's build script passes a define per slot (`ts_current_malloc=(*__imp_ts_current_malloc)`). No Rust code reads a slot directly: rustc marks an item dllimport only when it knows a DLL provides it, so a plain `extern` read fails to link.
@@ -57,22 +57,22 @@ The grammar packages are one `fixed` Changesets group, so a release that bumps o
 ## The build stamp
 
 - The engine stamps itself with the release's identity: its version and commit.
-  - A stamp is text in an image's read-only data: `sittir-engine-stamp:<version>@<commit>`, ending in a NUL. A reader finds it in the image's bytes without loading the image, so the build, the release check and the JavaScript loader all read it there, and no stamp file ships. The commit takes letters, digits, `.`, `_` and `-` only.
+  - A stamp is text in an image's read-only data: `semmetree-engine-stamp:<version>@<commit>`, ending in a NUL. A reader finds it in the image's bytes without loading the image, so the build, the release check and the JavaScript loader all read it there, and no stamp file ships. The commit takes letters, digits, `.`, `_` and `-` only.
   - `BUILT` is a `const` compiled into each addon, so each addon's image holds the stamp it was built against.
   - `LOADED` is a `static` in the engine. An addon reads it as data, never through a call: the loader binds a data reference when it maps the addon, to the engine image the process mapped first.
 - Each addon compares `BUILT` with `LOADED` in its `#[napi(module_exports)]` hook, before any call into the engine, so `require` fails with one message naming both stamps and the path the loaded engine came from. Only once they differ does the hook call the engine, for that message. A call may be bound lazily, and a lazily bound call into an engine that lacks it crashes the process instead of failing the load.
 - The stamp is not a hash of source bytes. That hash differed between a Unix checkout and a Windows one with CRLF line endings.
 - A release stamp carries the commit. A dev build stamps `<version>@local`, so two dev builds under different profiles carry the same stamp and the check cannot tell them apart. A dev workspace relies on regen's freshness check of each binary's profile and inputs instead.
-- **A binary reports the profile it was built with** (the maintainer, 2026-11-12: "The built profile name"). build-native passes the profile it builds into the build, and `engine.diagnostics.buildProfile` reads it back. It reports `'release'`, `'gate'` or `'dev'`, or `undefined` for a binary build-native didn't build. Its value never comes from the debug-assertions flag, which a gate build shares with release. Any other name fails the build: `sittir_core::boundary::build_profile`, a public `const fn` the generated napi macro calls, panics on it in a `const` (the maintainer, 2026-11-12, "Approve both"). The validators refuse `'dev'` and unstamped binaries unless `SITTIR_ALLOW_DEBUG_VALIDATE=1` is set.
+- **A binary reports the profile it was built with** (the maintainer, 2026-11-12: "The built profile name"). build-native passes the profile it builds into the build, and `engine.diagnostics.buildProfile` reads it back. It reports `'release'`, `'gate'` or `'dev'`, or `undefined` for a binary build-native didn't build. Its value never comes from the debug-assertions flag, which a gate build shares with release. Any other name fails the build: `semmetree_core::boundary::build_profile`, a public `const fn` the generated napi macro calls, panics on it in a `const` (the maintainer, 2026-11-12, "Approve both"). The validators refuse `'dev'` and unstamped binaries unless `SMTREE_ALLOW_DEBUG_VALIDATE=1` is set.
 - A newer engine version changes every mangled symbol, `LOADED` among them, so the OS loader fails the addon at load, with "symbol not found" or its platform's equivalent. The JavaScript loader maps that failure to the same mismatch message, reading the addon's stamp from its bytes.
 - A build reads the stamps of the `.node` and the engine copy it ships, stripped and signed, and fails by name unless they match each other and the workspace's engine version. Cargo gives every build of the engine one file name, so after a version change it can keep a build of the other version that it judges fresh.
 
 ## Process statics
 
-Under shape A, anything in sittir-core is one per addon, so a fact the process must hold once lives in the engine.
+Under shape A, anything in semmetree-core is one per addon, so a fact the process must hold once lives in the engine.
 
-- **The tree-id counter.** `sittir_engine::claim_tree_id` holds it, atomically, one per process. sittir-core's `claim_tree_id` calls it.
-  - `feat/records` adds `NEXT_TREE_ID` and `claim_tree_id` to sittir-core's `engine.rs`, beside `TreeClaim`. The migration moves the counter into the engine.
+- **The tree-id counter.** `semmetree_engine::claim_tree_id` holds it, atomically, one per process. semmetree-core's `claim_tree_id` calls it.
+  - `feat/records` adds `NEXT_TREE_ID` and `claim_tree_id` to semmetree-core's `engine.rs`, beside `TreeClaim`. The migration moves the counter into the engine.
   - The `globalThis` claim in `napi_engine.rs` and `claim_tree_id_from` are deleted.
   - `TreeClaim`, from `feat/records`, stays as it is: ids are minted only natively, and `Engine::parse` consumes the claim.
   - A handle packs its tree id in 21 bits beside a 32-bit node index, so it stays an exact double, and `MAX_TREE_ID` is 2^21 − 1. With one counter, that is a budget for the whole process, shared by every thread, and ids are never reused. Once it is spent, `parse` refuses with "this process exhausted its 2097151 tree ids".
@@ -123,12 +123,12 @@ A parsed node's coordinate reaches its tree through the tree's holder, never by 
 
 ## Packaging
 
-- **Packages.** `@sittir/<g>` ships its JavaScript, the loader and its typings. Each platform's binaries ship in napi-rs's per-platform package, `sittir-<g>-<platform>`, which `@sittir/<g>` lists as an optional dependency at its own version; npm installs the one that matches the platform. napi reads the crate's `napi.json` and `@sittir/<g>`'s manifest, so a platform package takes the grammar package's version, and the release writes the optional dependencies. The platform packages publish before the grammar package.
+- **Packages.** `@semmetree/<g>` ships its JavaScript, the loader and its typings. Each platform's binaries ship in napi-rs's per-platform package, `semmetree-<g>-<platform>`, which `@semmetree/<g>` lists as an optional dependency at its own version; npm installs the one that matches the platform. napi reads the crate's `napi.json` and `@semmetree/<g>`'s manifest, so a platform package takes the grammar package's version, and the release writes the optional dependencies. The platform packages publish before the grammar package.
 - **Files.** Each platform package ships the engine and std copies beside its `.node`, and its npm `files` lists them.
 - **Load paths.** The loader reuses an image by the name each addon records:
-  - macOS: the engine's install name is `@rpath/libsittir_engine.dylib`, set by its build script (rustc's default is the bare file name). Each addon carries `LC_RPATH @loader_path`. Packaging rewrites every std reference, and the std copy's own id, to `@rpath/libstd-<hash>.dylib`, then re-signs the images.
-  - Linux: `DT_NEEDED libsittir_engine.so` (the engine's soname) and `libstd-<hash>.so`, found through `RUNPATH $ORIGIN` on the addon and on the engine. The engine needs its own, since `RUNPATH` is not inherited.
-  - Windows: the addon imports `sittir_engine.dll` and `std-<hash>.dll` by module name, found in its own folder.
+  - macOS: the engine's install name is `@rpath/libsemmetree_engine.dylib`, set by its build script (rustc's default is the bare file name). Each addon carries `LC_RPATH @loader_path`. Packaging rewrites every std reference, and the std copy's own id, to `@rpath/libstd-<hash>.dylib`, then re-signs the images.
+  - Linux: `DT_NEEDED libsemmetree_engine.so` (the engine's soname) and `libstd-<hash>.so`, found through `RUNPATH $ORIGIN` on the addon and on the engine. The engine needs its own, since `RUNPATH` is not inherited.
+  - Windows: the addon imports `semmetree_engine.dll` and `std-<hash>.dll` by module name, found in its own folder.
 - **Install cost.** Each package grows by 1.5–1.7 MiB: its `.node` sheds 1.4–1.8 MiB and gains the engine (1.6–2.1 MiB) and std (1.2–1.4 MiB). All five packages go from 33.2 to 41.5 MiB on Linux and from 27.7 to 35.1 MiB on macOS.
 
 ## The emitter and the manifests
@@ -138,7 +138,7 @@ A parsed node's coordinate reaches its tree through the tree's holder, never by 
 
 ## Review
 
-engine-api reviews the sittir-core parts:
+engine-api reviews the semmetree-core parts:
 - the counter's move and `TreeClaim`;
 - the tree cell, its per-tree borrow, and the `Send + Sync` assertion;
 - object storage's `Tree` class in `napi_engine!`;
@@ -169,4 +169,4 @@ On every platform of the release matrix, with real grammar packages laid out as 
 
 ## Out of scope
 
-- **The JavaScript engine package.** A JavaScript-only `@sittir/engine` package taking `createEngine` and the engine surface over from `@sittir/common` is its own later change. This migration decides only the native library.
+- **The JavaScript engine package.** A JavaScript-only `@semmetree/engine` package taking `createEngine` and the engine surface over from `@semmetree/common` is its own later change. This migration decides only the native library.

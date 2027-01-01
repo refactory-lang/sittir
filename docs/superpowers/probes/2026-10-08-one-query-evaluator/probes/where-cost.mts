@@ -112,7 +112,7 @@ const CASES: readonly Case[] = [
 	},
 	{
 		grammar: 'rust',
-		files: [`${ROOT}rust/crates/sittir-core/src/read_untyped_node.rs`, `${ROOT}rust/crates/sittir-core/src/render.rs`],
+		files: [`${ROOT}rust/crates/semmetree-core/src/read_untyped_node.rs`, `${ROOT}rust/crates/semmetree-core/src/render.rs`],
 		queries: [
 			{ label: 'fn: name match ^read', kind: 'function_item', cond: ['match', 'name', '^read'] },
 			{ label: 'field: field eq kind', kind: 'field_expression', cond: ['eq', 'field', 'kind'] }

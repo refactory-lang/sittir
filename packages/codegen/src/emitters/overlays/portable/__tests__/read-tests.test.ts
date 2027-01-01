@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { SlotSubject } from '@sittir/types';
+import type { SlotSubject } from '@semmetree/types';
 import { type GrammarInput, readBindings, resolveRoutes } from '../../../../bindings/index.ts';
 import { distinctReadEntries, portableFactOf, readTestOf, tableReadEntries } from '../read-tests.ts';
 import { testedFormsOf } from '../tested-forms.ts';

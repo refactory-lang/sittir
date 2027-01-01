@@ -4,15 +4,15 @@
  * exact type of its input. `parameter_declaration`, a list beside another slot:
  * each slot reads as what it was given, and a setter leaves the other's read.
  *
- * Compile-time only: `pnpm --filter @sittir/go type-check`.
+ * Compile-time only: `pnpm --filter @semmetree/go type-check`.
  */
 
 import go from '../src/index.ts';
 import type { FieldDeclarationEmbedded, Identifier, ParameterDeclaration, PointerType, SliceType as SliceTypeNode } from '../src/types.ts';
 import type { FoldFacts } from '../src/types-internal.ts';
 import type { TSKindId } from '../src/kinds.ts';
-import type { FoldBuilt } from '@sittir/types';
-import { createEngine } from '@sittir/common';
+import type { FoldBuilt } from '@semmetree/types';
+import { createEngine } from '@semmetree/common';
 
 const engine = await createEngine(go);
 const strict = await createEngine(go, { api: 'strict' });

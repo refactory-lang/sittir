@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { Delimiter } from '@sittir/common/utils';
+import { Delimiter } from '@semmetree/common/utils';
 import rust from '../src/index.ts';
 
 describe.each(['arena', 'object'] as const)('a list built with TrailingIfBroken, in %s storage', (nodeStorage) => {

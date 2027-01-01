@@ -4,7 +4,7 @@ import { literalType, objectType, qualifiedIdentifier, typeIdentifier, unionType
 import type { OptionArm } from '../inputs/consts-options.ts';
 import type { PreferenceArm, SitePreference } from '../../compiler/model/site-preferences.ts';
 import { parseSpacingAddress, siteKey, spacingLabelOf } from '../../dsl/primitives/spacing.ts';
-import type { SpacingAddress } from '@sittir/model/spacing';
+import type { SpacingAddress } from '@semmetree/model/spacing';
 import { makeSiteKindsNodeMap } from '../../__tests__/helpers/node-map-fixtures.ts';
 
 const armType: ArmResolver = (arm) => (arm.kind === undefined ? { form: 'delimiter', text: arm.value } : { form: 'kind', member: arm.kind });

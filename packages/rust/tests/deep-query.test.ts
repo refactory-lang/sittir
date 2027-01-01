@@ -2,7 +2,7 @@
 // coordinate: its matches hydrate through the tree's read and render as the
 // nodes the accessors reach.
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 import rust from '../src/index.ts';
 
 const rs = await createEngine(rust);

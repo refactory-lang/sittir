@@ -16,7 +16,7 @@ import { withOwnAnnotations, withAnnotations, withHoistedAnnotation } from './an
 import { EnrichCtx, enrichSymbolSource, isMintOrigin, recordMintOwner, withLiftCopies, type EnrichRuleOrigin, type LiftCopy } from './enrich-ctx.ts';
 import { ENRICH_SHAPES_KEY } from './enrich-shapes.ts';
 import { keywordRuleName } from './wire/keyword-names.ts';
-import type { Rule, AnyRule } from '@sittir/model/rule';
+import type { Rule, AnyRule } from '@semmetree/model/rule';
 import {
 	distributeInlineAliasChoices,
 	unaliasWordDisplays,
@@ -40,7 +40,7 @@ import {
 	typeEq
 } from '../types/runtime-shapes.ts';
 import type { PrecWrapperLike } from '../types/runtime-shapes.ts';
-import type { RuntimeRule } from '@sittir/model/runtime-shapes';
+import type { RuntimeRule } from '@semmetree/model/runtime-shapes';
 import {
 	ALIAS,
 	CHOICE,
@@ -59,7 +59,7 @@ import {
 	SUPERTYPE,
 	SYMBOL,
 	TOKEN
-} from '@sittir/model/rule-types'; // @rule-type-consts
+} from '@semmetree/model/rule-types'; // @rule-type-consts
 import { assertNever } from '../polymorph-variant.ts';
 import { armTopologies, degenerateArmFieldName, dslArmStage, isTopologyMixed, partitionChoiceArms } from './choice-arm-partition.ts';
 
@@ -512,7 +512,7 @@ function applyFieldWrapPasses(ruleName: string, rule: Rule, ctx: EnrichCtx): Rul
 			break;
 		}
 	}
-	if (!converged && !process.env.SITTIR_QUIET) {
+	if (!converged && !process.env.SMTREE_QUIET) {
 		process.stderr.write(`enrich: fixed-point did not converge for '${ruleName}' after ${MAX_ITERATIONS} iterations\n`);
 	}
 	return r;
@@ -1202,7 +1202,7 @@ export function nativeRuleFn<F>(...names: string[]): F {
 	}
 	throw new Error(
 		`no global ${names.join('()/')}() — a DSL function runs only inside a DSL runtime ` +
-			`(sittir evaluate.ts or tree-sitter CLI; tests inject via _test-helpers.ts)`
+			`(semmetree evaluate.ts or tree-sitter CLI; tests inject via _test-helpers.ts)`
 	);
 }
 
@@ -1405,7 +1405,7 @@ function collectFieldNamesRuntime(rule: Rule): Set<string> {
 }
 
 function reportSkip(pass: string, ruleName: string, reason: string): void {
-	if (process.env.SITTIR_QUIET) return;
+	if (process.env.SMTREE_QUIET) return;
 	process.stdout.write(`enrich: skipped ${pass} on ${ruleName} (${reason})\n`);
 }
 
@@ -2826,7 +2826,7 @@ function deriveCandidateName(
 ): { name: string; priority: number } {
 	const existingName = existingRuleNameByMemberKey.get(first.memberKey);
 	if (existingName !== undefined) {
-		if (existingName !== first.fieldName && !process.env.SITTIR_QUIET) {
+		if (existingName !== first.fieldName && !process.env.SMTREE_QUIET) {
 			process.stdout.write(
 				`enrich: field '${first.fieldName}' on '${first.parentKind}' reuses existing rule '${existingName}' (identical member set) instead of minting a new one\n`
 			);

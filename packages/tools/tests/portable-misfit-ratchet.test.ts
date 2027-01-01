@@ -1,9 +1,9 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { allGrammars, grammarPackageDir } from '@sittir/codegen/grammars';
-import { PORTABLE_MAP_FILE } from '@sittir/model/grammars';
-import { VOCABULARY_DIR } from '@sittir/codegen/bindings';
+import { allGrammars, grammarPackageDir } from '@semmetree/codegen/grammars';
+import { PORTABLE_MAP_FILE } from '@semmetree/model/grammars';
+import { VOCABULARY_DIR } from '@semmetree/codegen/bindings';
 import { misfitsOf, portableMisfits } from '../src/portable/misfits.ts';
 
 const CEILING: Readonly<Record<string, number>> = JSON.parse(readFileSync(new URL('./portable-misfits.ceiling.json', import.meta.url), 'utf8'));

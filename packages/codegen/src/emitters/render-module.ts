@@ -25,13 +25,13 @@ import type { RenderOptionsEmitInput } from './inputs/render-options.ts';
 import type { AssembledAlias } from '../compiler/model/node-map.ts';
 import { shownFolds, decidedKindOf, foldedTokens, type DecidedKinds } from './kind-id-rust.ts';
 import { EmitCollector, emitShapeFailure } from '../compiler/diagnostics/emit-diagnostics.ts';
-import { BLANK_KIND_ID } from '@sittir/model/blank-arm';
-import { ERROR_KIND_ID } from '@sittir/model/error-kind';
+import { BLANK_KIND_ID } from '@semmetree/model/blank-arm';
+import { ERROR_KIND_ID } from '@semmetree/model/error-kind';
 import { depthMembersOf } from '../compiler/model/layout-kinds.ts';
 import type { SlotBearingCompound } from '../compiler/model/node-map.ts';
 import { isDepthText, DEPTH_BREAK } from '../dsl/primitives/spacing.ts';
-import { INDENT_TEXT } from '@sittir/model/spacing';
-import type { SpacingAddress } from '@sittir/model/spacing';
+import { INDENT_TEXT } from '@semmetree/model/spacing';
+import type { SpacingAddress } from '@semmetree/model/spacing';
 import {
 	admittedIdsOf, displayIdsOf, isFixedTextLeaf, isLexicalToken, isTerminalNode, layoutNodeOf, separatorCandidateTexts, storageNodeOf } from '../compiler/model/node-map.ts';
 import { PREFERRED_NEWLINE, breakingKindsRefOfText, layoutKindsRefOfText, rustLayoutKinds, leafEdgesOf, type LayoutKindsRef } from '../compiler/model/layout-kinds.ts';
@@ -39,7 +39,7 @@ import { wordCharAsciiTable } from '../util/word-matcher.ts';
 import type { NodeMap } from '../compiler/types.ts';
 import { isAsciiIdentifier } from '../util/identifier-shape.ts';
 import type { AssembledNode, RenderTemplateSurface, AssembledNonterminal, StorageNode } from '../compiler/model/node-map.ts';
-import type { DelimiterFacets, ModelType } from '@sittir/model/node-model-members';
+import type { DelimiterFacets, ModelType } from '@semmetree/model/node-model-members';
 import {
 	AbstractAssembledCompound,
 	AssembledPolymorph,
@@ -147,15 +147,15 @@ import {
 	type RenderRules
 } from '../compiler/model/render-rules.ts';
 import { escapeBraces, doubledFlanks, joinArmInput, liftGates, mentions, references, renderStatements, isWhitespaceOnly, templateOf, bodyEdgeParts, bodySlotOrder, slotsPickingTokens, writesDepth, type ArmSeams, type EdgePartSpec, type Flanks, type KindEdge, type ViewKind } from './render-body.ts';
-import { type Body } from '@sittir/model/render-body';
+import { type Body } from '@semmetree/model/render-body';
 import { generatedFieldIds, type GeneratedIdTables } from '../dsl/symbol-table.ts';
-import { findEntryForLiteralText } from '@sittir/model/symbol-table';
+import { findEntryForLiteralText } from '@semmetree/model/symbol-table';
 import { joinArmOf } from '../compiler/model/join-seams/index.ts';
-import type { JoinFacts } from '@sittir/model/join-seams';
+import type { JoinFacts } from '@semmetree/model/join-seams';
 import type { CodegenEmitter } from './emitter.ts';
-import type { Rule } from '@sittir/model/rule';
-import type { KindEntryLike } from '@sittir/model/symbol-table';
-import type { GrammarName } from '@sittir/model/grammars';
+import type { Rule } from '@semmetree/model/rule';
+import type { KindEntryLike } from '@semmetree/model/symbol-table';
+import type { GrammarName } from '@semmetree/model/grammars';
 import type { HelperSlotRead } from '../compiler/diagnostics/grammar-diagnostics.ts';
 import { continuationTriviaKinds, renderedInnerGap, triviaKinds, whitespaceTriviaKinds } from '../compiler/model/trivia.ts';
 import { RESERVED_SUPERTYPE_ENUM_NAMES, classifySlotForEmit, supertypeNodeKinds } from '../compiler/model/slot-kinds.ts';
@@ -1168,7 +1168,7 @@ function readPrintOf(
 
 const nodeDerive = (...traits: readonly string[]): RustAttributeInput => ({
 	name: 'derive',
-	args: [...['Debug', 'Clone', ...traits].map((name) => rustArg.path(name)), rustArg.absolute('sittir_core', 'Node')]
+	args: [...['Debug', 'Clone', ...traits].map((name) => rustArg.path(name)), rustArg.absolute('semmetree_core', 'Node')]
 });
 const NODE_DERIVE = nodeDerive('PartialEq');
 const NODE_DERIVE_UNIT = nodeDerive('Copy', 'PartialEq');
@@ -2344,8 +2344,8 @@ function renderTriviaNodeSupport(
 			}),
 			depths: depthVariants.map(({ variant, delta }) => ({ variant, delta }))
 		},
-		{ kind: 'alias', name: 'NodeLayout', type: { path: ['sittir_core', 'layout'], name: 'NodeLayout', args: [rustType(TRIVIA_NODE)] } },
-		{ kind: 'alias', name: 'VerbatimNode', type: { path: ['sittir_core'], name: 'VerbatimNode', args: [rustType(TRIVIA_NODE)] } }
+		{ kind: 'alias', name: 'NodeLayout', type: { path: ['semmetree_core', 'layout'], name: 'NodeLayout', args: [rustType(TRIVIA_NODE)] } },
+		{ kind: 'alias', name: 'VerbatimNode', type: { path: ['semmetree_core'], name: 'VerbatimNode', args: [rustType(TRIVIA_NODE)] } }
 	];
 	return { declaration, support: () => support };
 }

@@ -6,7 +6,7 @@
 
 **Architecture:** This is the foundational, behavior-preserving first step of the compiler-simplification strangler (spec `docs/archive/superpowers/specs/2026-05-22-compiler-simplification-design.md`, PR-A row + §2 + §7.7). **No emitter changes** — no emitter reads the `_new` fields yet (verified: only `collect-slots.ts` writes them and `node-map.ts` declares them; `simplify.ts` does not compute them). We add a `tools`-CLI diagnostic (`reconcile-naming`) that builds the full NodeMap via the standard `evaluate → link → optimize → assemble` pipeline, walks every `AssembledNonterminal`, and reports each slot where ANY projected name diverges between the legacy stored value and the value recomputed from `storageNameNew` (per spec finding H1: compare `storageName`, `name→storageName`, the camelCase projections `configKey`/`propertyName`/`paramName`, AND the parse-name set — not just `name`/`storageName`). Then we fix the `_new` derivation in `collect-slots.ts` (driven by probe output) until divergence = 0.
 
-**Tech Stack:** TypeScript (ESM, `.ts` local imports), `tsx` (no build — tsconfig paths resolve `@sittir/*` to source), Vitest, the existing `packages/tools/src/cli.ts` tool registry + codegen `scripts/` delegate pattern, `pnpm validate:native` for the count gate.
+**Tech Stack:** TypeScript (ESM, `.ts` local imports), `tsx` (no build — tsconfig paths resolve `@semmetree/*` to source), Vitest, the existing `packages/tools/src/cli.ts` tool registry + codegen `scripts/` delegate pattern, `pnpm validate:native` for the count gate.
 
 ---
 
@@ -48,7 +48,7 @@
 - [ ] **Step 1: Confirm branch + stash unrelated dirty fixtures**
 
 Run: `git -C /Users/pmouli/GitHub.nosync/refactory-lang/sittir status --short`
-Expected: shows the branch is `029-slot-grouping-diagnostic`. The known-dirty files (`validator/validation-history.jsonl`, the three `rust/crates/sittir-*/test-fixtures.json`) are measurement byproducts — leave them; do not let them mask the baseline. If anything ELSE is dirty in `packages/codegen/src`, stop and ask the user before proceeding.
+Expected: shows the branch is `029-slot-grouping-diagnostic`. The known-dirty files (`validator/validation-history.jsonl`, the three `rust/crates/semmetree-*/test-fixtures.json`) are measurement byproducts — leave them; do not let them mask the baseline. If anything ELSE is dirty in `packages/codegen/src`, stop and ask the user before proceeding.
 
 - [ ] **Step 2: Re-measure the native baseline fresh**
 
@@ -423,7 +423,7 @@ Co-Authored-By: Claude Opus 4.7 <noreply@anthropic.com>"
 ```typescript
 // packages/tools/src/validate/reconcile-naming.ts
 /**
- * validate/reconcile-naming — thin wrapper delegating to @sittir/codegen's
+ * validate/reconcile-naming — thin wrapper delegating to @semmetree/codegen's
  * reconcile-naming script (the PR-A wide _new-vs-legacy divergence probe).
  * Actual logic lives in packages/codegen/src/scripts/reconcile-naming.ts.
  */

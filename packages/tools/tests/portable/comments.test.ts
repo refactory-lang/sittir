@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 import { getActiveBackend } from '../../../typescript/src/backend.ts';
 import { sideOwnersOf } from '../../../common/src/node-data.ts';
 import { languageByName } from '../../src/languages.ts';

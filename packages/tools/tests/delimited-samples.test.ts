@@ -1,15 +1,15 @@
 import { afterAll, describe, expect, it, vi } from 'vitest';
-import { createEngine, hostTemplateFor, applyHost } from '@sittir/common';
-import { spanOf } from '@sittir/common/utils';
+import { createEngine, hostTemplateFor, applyHost } from '@semmetree/common';
+import { spanOf } from '@semmetree/common/utils';
 import { loadNodeModel } from '../src/validate/common.ts';
 import { compileGrammar } from '../../codegen/src/compiler/compile.ts';
-import { grammarPackage } from '@sittir/codegen/grammars';
+import { grammarPackage } from '@semmetree/codegen/grammars';
 import { AbstractAssembledCompound, AssembledPattern, AssembledSupertype, storageNodeOf } from '../../codegen/src/compiler/model/node-map.ts';
 import { patternDfa } from '../../codegen/src/compiler/model/pattern-automaton.ts';
-import { shortestAccepted } from '@sittir/model/pattern-automaton';
+import { shortestAccepted } from '@semmetree/model/pattern-automaton';
 import { releaseTrackedEngines } from './helpers/track-engines.ts';
 
-vi.mock('@sittir/common', async (importOriginal) => (await import('./helpers/track-engines.ts')).trackingEngines(await importOriginal<typeof import('@sittir/common')>()));
+vi.mock('@semmetree/common', async (importOriginal) => (await import('./helpers/track-engines.ts')).trackingEngines(await importOriginal<typeof import('@semmetree/common')>()));
 afterAll(releaseTrackedEngines);
 
 const pascal = (kind: string) => kind.replace(/(^|_)([a-z])/g, (_m, _s, c: string) => c.toUpperCase());
@@ -17,7 +17,7 @@ const pascal = (kind: string) => kind.replace(/(^|_)([a-z])/g, (_m, _s, c: strin
 describe.each(['rust', 'typescript'])('%s: every delimited kind, written with its sample delimiters, parses in its host', (grammar) => {
 	it('shows the kind spanning the whole sample', async () => {
 		const { nodeMap } = await compileGrammar({ package: grammarPackage(grammar) });
-		const engine: any = await createEngine((await import(`@sittir/${grammar}`)).default);
+		const engine: any = await createEngine((await import(`@semmetree/${grammar}`)).default);
 		const { reparseHosts } = await loadNodeModel(grammar);
 		const supertypes = new Map<string, string[]>();
 		for (const node of nodeMap.nodes.values()) {

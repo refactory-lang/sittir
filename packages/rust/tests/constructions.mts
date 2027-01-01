@@ -1,8 +1,8 @@
 // The engines the side tests render through, one per construction.
 import { expect } from 'vitest';
-import { createEngine } from '@sittir/common';
-import type { NodeMethods } from '@sittir/types';
-import { coordinateOf, isLeafLiteral } from '@sittir/common/utils';
+import { createEngine } from '@semmetree/common';
+import type { NodeMethods } from '@semmetree/types';
+import { coordinateOf, isLeafLiteral } from '@semmetree/common/utils';
 import { carryTree } from '../../common/src/tree-token.ts';
 import rust from '../src/index.ts';
 

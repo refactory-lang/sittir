@@ -1,6 +1,6 @@
-import { createEngine } from '@sittir/common';
-import { allGrammars, readPortableTable } from '@sittir/codegen/grammars';
-import { portableOn } from '@sittir/common/testing';
+import { createEngine } from '@semmetree/common';
+import { allGrammars, readPortableTable } from '@semmetree/codegen/grammars';
+import { portableOn } from '@semmetree/common/testing';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { isPlacingBuilds } from '../../../common/src/engine-scope.ts';
 import { languageByName } from '../../src/languages.ts';

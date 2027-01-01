@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import type { PortableBuildArm } from '@sittir/model/portable-table';
-import type { QueryPlan, QuerySubject } from '@sittir/types/query-plan';
+import type { PortableBuildArm } from '@semmetree/model/portable-table';
+import type { QueryPlan, QuerySubject } from '@semmetree/types/query-plan';
 import { bootstrapDir, isBootstrapped } from '../../../bootstrap/bootstrap.ts';
 import { emitThroughPin, projectThroughPin, readArm } from './support.ts';
 
@@ -45,7 +45,7 @@ const emitted = (flagged: boolean, written?: Written) => {
 		grammar: 'python',
 		node: 'PythonNode',
 		map: 'PythonMap',
-		imports: { vocabulary: '@sittir/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: '@sittir/common/utils', types: '../types.js', internal: '../types-internal.js', surface: '@sittir/types', words: '../refused-words.js' },
+		imports: { vocabulary: '@semmetree/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@semmetree/common/portable/utils', nodes: '@semmetree/common/utils', types: '../types.js', internal: '../types-internal.js', surface: '@semmetree/types', words: '../refused-words.js' },
 		table: {
 			builders: { holder: 'config', point: written === undefined ? 'text' : 'config', imaginary: 'text' },
 			paths: {

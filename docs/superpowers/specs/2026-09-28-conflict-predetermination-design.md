@@ -7,7 +7,7 @@
 enrich and wire reshape upstream rules (lifts, groups, variants, fields,
 renames). A reshaped rule can meet an LR conflict that the upstream grammar
 never had, and `tree-sitter generate` then fails. Today such conflicts are
-written by hand in `grammar.sittir.ts` (for example python's `conflicts:` list).
+written by hand in `grammar.smtree.ts` (for example python's `conflicts:` list).
 Every reshaping change risks a new one, and nothing checks that a hand-written
 entry is still needed.
 
@@ -64,15 +64,15 @@ The loop terminates with a blocking diagnostic, `conflict-unresolvable`, when:
 
 ### Resolutions reach both runtimes through one generated file
 
-The loop writes `packages/<grammar>/.sittir/resolutions.json` beside the other
+The loop writes `packages/<grammar>/.smtree/resolutions.json` beside the other
 generated outputs (`parser.c`, `grammar.json`). It is generated, never
 hand-edited, and it is regenerated whenever the grammar is regenerated.
 
-Each `grammar.sittir.ts` imports the file and hands it to `wire()`, which merges
+Each `grammar.smtree.ts` imports the file and hands it to `wire()`, which merges
 its entries into the grammar options. The file has a section for the grammar and
 one for its bound layer. Both runtimes, tree-sitter's CLI through the
-`.sittir/grammar.js` re-export and sittir's evaluate, run that module, so both see
-the same conflicts and precedences. `parser.c` and sittir's model cannot disagree.
+`.smtree/grammar.js` re-export and semmetree's evaluate, run that module, so both see
+the same conflicts and precedences. `parser.c` and semmetree's model cannot disagree.
 
 `resolutions.json` records the hash of the evaluated grammar it was derived
 from, without the resolutions themselves. When the hash matches, generation uses
@@ -85,8 +85,8 @@ The final `conflicts` array does not include `previous`. Upstream's declared
 conflicts are dropped, the same way an extension may filter `previous`, and
 every conflict the final grammar needs is re-derived by the loop.
 
-Hand-written entries in `grammar.sittir.ts` are retired. After migration, any
-`conflicts:` entry written in a `grammar.sittir.ts` is a blocking diagnostic,
+Hand-written entries in `grammar.smtree.ts` are retired. After migration, any
+`conflicts:` entry written in a `grammar.smtree.ts` is a blocking diagnostic,
 `conflict-authored`, since the loop owns the set.
 
 ### Policy: which resolution the loop applies
@@ -119,7 +119,7 @@ name matching:
 - the variant annotation (`variantOf`), which wins over a rename on the same rule.
 
 A name upstream defines, as a rule or an external, is its own source. A promoted group
-keeps its upstream name (its visible name is an alias, never a rule). Any other sittir
+keeps its upstream name (its visible name is an alias, never a rule). Any other semmetree
 mint has no upstream source, so there is no dynamic precedence to compare.
 
 ### Diagnostics
@@ -129,7 +129,7 @@ mint has no upstream source, so there is no dynamic precedence to compare.
   informational.
 - `conflict-unresolvable` (blocking, not floorable): the termination cases above.
 - `conflict-authored` (blocking, not floorable): a `conflicts:` entry written in
-  `grammar.sittir.ts`.
+  `grammar.smtree.ts`.
 - `conflict-dynamic-precedence-lost` (blocking, not floorable): a rule in a derived
   conflict lacks the dynamic precedence its upstream source carries.
 - An upstream conflict the loop never re-derives is recorded as unnecessary in

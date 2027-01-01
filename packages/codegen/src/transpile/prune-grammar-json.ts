@@ -37,8 +37,8 @@ export function treeSitterPruned<G extends TreeSitterGrammarDoc>(doc: G): TreeSi
 	};
 }
 
-export function pruneOrphanedPlaceholderRules(sittirDir: string): void {
-	const grammarJsonPath = join(sittirDir, 'src', 'grammar.json');
+export function pruneOrphanedPlaceholderRules(semmetreeDir: string): void {
+	const grammarJsonPath = join(semmetreeDir, 'src', 'grammar.json');
 	if (!existsSync(grammarJsonPath)) return;
 	const { grammar, pruned } = treeSitterPruned(JSON.parse(readFileSync(grammarJsonPath, 'utf8')) as TreeSitterGrammarDoc);
 	if (pruned.length === 0) return;

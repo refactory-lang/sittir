@@ -1,10 +1,10 @@
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { BINDINGS_MODULE } from '@sittir/model/grammars';
-import { NO_FILE_TYPES } from '@sittir/model/upstream-file-types';
+import { BINDINGS_MODULE } from '@semmetree/model/grammars';
+import { NO_FILE_TYPES } from '@semmetree/model/upstream-file-types';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { evaluateSittirGrammar, writeSittirGrammarPackage } from '../../__tests__/helpers/sittir-grammar.ts';
+import { evaluateSemmetreeGrammar, writeSemmetreeGrammarPackage } from '../../__tests__/helpers/semmetree-grammar.ts';
 import type { RawGrammar } from '../../compiler/types.ts';
 import { fieldRenameIssue, fieldWrapIssue, type FieldRename, type FieldWrap } from '../../dsl/bind.ts';
 import { evaluate } from '../../dsl/evaluate.ts';
@@ -88,7 +88,7 @@ describe('the bindings of a rule whose two fields are renamed together', () => {
 });
 `
 		);
-		base = await evaluateSittirGrammar(baseModule, 'bindtest');
+		base = await evaluateSemmetreeGrammar(baseModule, 'bindtest');
 	}, 120_000);
 	afterAll(() => rmSync(dir, { recursive: true, force: true }));
 
@@ -114,7 +114,7 @@ describe('the bindings of a rule whose two fields are renamed together', () => {
 		const { bindings, report } = derive(owner, swapped(owner), ['export', 'name']);
 		expect(report.residue).toEqual([]);
 		const pkg = mkdtempSync(join(dir, 'pkg-'));
-		writeSittirGrammarPackage(pkg, baseModule, 'bindtest');
+		writeSemmetreeGrammarPackage(pkg, baseModule, 'bindtest');
 		writeFileSync(
 			join(pkg, BINDINGS_MODULE),
 			(await printBindingsModule('probe', { ...bindings, renames: {} }, 'h'))

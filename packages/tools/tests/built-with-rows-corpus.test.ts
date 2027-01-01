@@ -4,9 +4,9 @@
 // of a builder's input from a record's slots feeds every builder the corpus
 // reaches as its signature takes it.
 import { afterAll, describe, expect, it } from 'vitest';
-import { isNode, snapshotOf, storedSlotValues } from '@sittir/common/utils';
+import { isNode, snapshotOf, storedSlotValues } from '@semmetree/common/utils';
 import { arenaRefOf } from '../../common/src/built-ref.ts';
-import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
+import { FULL_PIPELINE_TIMEOUT } from '@semmetree/model/timeouts';
 import { useValidationNodeStorage, disposeNativeEngines } from '../src/validate/common.ts';
 import { validateFactoryStorage } from '../src/validate/factory-storage.ts';
 import { structureOf } from '../../../examples/helpers.ts';

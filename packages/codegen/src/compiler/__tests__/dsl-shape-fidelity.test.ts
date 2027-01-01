@@ -2,12 +2,12 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { writeSittirGrammarPackage } from '../../__tests__/helpers/sittir-grammar.ts';
+import { writeSemmetreeGrammarPackage } from '../../__tests__/helpers/semmetree-grammar.ts';
 import { evaluateDsl } from '../../dsl/evaluate.ts';
 import { resolveGrammarJsPath } from '../../dsl/resolve-grammar.ts';
 import { rulesEqual } from '../../dsl/rule-patterns.ts';
 import { runTreeSitterCliCapturing } from '../../transpile/tree-sitter-cli.ts';
-import type { RuntimeRule } from '@sittir/model/runtime-shapes';
+import type { RuntimeRule } from '@semmetree/model/runtime-shapes';
 
 describe('the DSL builds the rule shapes tree-sitter builds', () => {
 	it.each(['python', 'rust', 'typescript', 'scm', 'regex'])('%s matches the grammar.json tree-sitter generates from its entry', async (grammar) => {
@@ -36,15 +36,15 @@ describe('the DSL builds the rule shapes tree-sitter builds', () => {
 				join(dir, 'base.js'),
 				"module.exports = grammar({ name: 'demo', precedences: ($) => [['object', 'other'], [$.object, $.word]], rules: { source: ($) => repeat(choice($.object, $.word)), object: ($) => prec('object', seq('{', optional($.word), '}')), word: () => /[a-z]+/ } });\n"
 			);
-			writeSittirGrammarPackage(dir, join(dir, 'base.js'), 'demo', "edits: { object: { '1/0': variant('full'), '1/1': variant('empty') } }");
-			const entry = join(dir, '.sittir', 'grammar.js');
-			writeFileSync(entry, "export { default } from '../grammar.sittir.ts';\n");
+			writeSemmetreeGrammarPackage(dir, join(dir, 'base.js'), 'demo', "edits: { object: { '1/0': variant('full'), '1/1': variant('empty') } }");
+			const entry = join(dir, '.smtree', 'grammar.js');
+			writeFileSync(entry, "export { default } from '../grammar.smtree.ts';\n");
 			const out = join(dir, 'out');
 			mkdirSync(out);
 			const run = runTreeSitterCliCapturing(['generate', '--no-parser', '-o', out, entry], dirname(entry));
 			if (run.status !== 0) throw new Error(`tree-sitter generate failed: ${run.stderr}`);
 			const shipped = JSON.parse(readFileSync(join(out, 'grammar.json'), 'utf8')) as { rules: Record<string, RuntimeRule>; precedences: unknown[][] };
-			const evaluated = await evaluateDsl(join(dir, 'grammar.sittir.ts'));
+			const evaluated = await evaluateDsl(join(dir, 'grammar.smtree.ts'));
 			expect((shipped.rules.object as { members?: { name?: string }[] }).members?.map((member) => member.name)).toEqual(['object_full', 'object_empty']);
 			expect(['object', 'object_full', 'object_empty'].filter((name) => !rulesEqual(evaluated.rules[name] as RuntimeRule, shipped.rules[name]!))).toEqual([]);
 			const symbol = (name: string) => ({ type: 'SYMBOL', name });

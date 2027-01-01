@@ -79,7 +79,7 @@ rules: {
 - `reauthored(cause, body)`: replaces an upstream rule of the same name.
   `cause` is `'alias-shape'` or one of the witnessed causes, as the
   authoring DSL spec lists them (§3.4).
-- `vocabulary(body)`: a rule sittir adds (the `_whitespace` vocabulary and
+- `vocabulary(body)`: a rule semmetree adds (the `_whitespace` vocabulary and
   every helper rule a re-authoring introduces); never replaces an upstream
   rule. `vocabulary-replaces-upstream`, blocking, otherwise.
 - a bare body is a compile-time error: `rule-cause-missing`, blocking.
@@ -89,7 +89,7 @@ in `rules:`; its reason is the patch's claim (§2).
 
 ### 1.2 External bodies and their visibility live on `renderAs:`
 
-An external token's sittir-side body (the text it renders and reads as: a
+An external token's semmetree-side body (the text it renders and reads as: a
 literal, a pattern, `spellings(...)`) is declared on the grammar's
 `renderAs:` block, the one surface for external bodies. A body never reaches
 tree-sitter as a rule body and never appears in `rules:`. Every authored
@@ -107,7 +107,7 @@ external listed in `renderAs:` is visible:
   upstream's names, and its bare uses stay bare. Examples: typescript
   `_template_chars` (`string_fragment`), rust's doc-comment markers and
   contents (`outer_doc_comment_marker`, `doc_comment`). Rust's plain block
-  comment keeps `_block_comment_content` bare, since sittir builds that
+  comment keeps `_block_comment_content` bare, since semmetree builds that
   comment from its text.
 - **Upstream never aliases it:** `renderAs:` aliases every use visible, in
   both runtimes. The name is the external's name without its leading
@@ -132,7 +132,7 @@ An entry's own alias must be named, and must name something: a string alias,
 and an alias on an external upstream already aliases, are
 `render-as-alias-invalid`. Wire derives the record once (`visibleAs`: hidden
 external → node name, from the authored entries and enrich's whitespace members;
-never authored), and every consumer reads it. Every consumer of "sittir made
+never authored), and every consumer reads it. Every consumer of "semmetree made
 this external visible" (the catalog's visible-external stamp, the whitespace
 text the render options read, the diagnostics) reads it from this record.
 `hidden-terminal-nonliteral`'s proposal, when its target is an external,
@@ -150,7 +150,7 @@ name, like any hidden rule the parser always shows under one name (python's
 predicate (`isWhitespaceBody`) serves both consumers.
 
 Decided by the maintainer: one block, and a hidden external with a body is
-a node wherever sittir renders it, named by its name without the
+a node wherever semmetree renders it, named by its name without the
 underscores unless the entry names it. Calls made in this design: an
 external upstream aliases anywhere keeps upstream's sites (this keeps the
 plain block comment bare); the naming form is tree-sitter's own `alias`;
@@ -291,7 +291,7 @@ gate, per code and per owner, and only shrink.
 | list separators and flanks | `separator-pattern` (new), `separator-default-undeclared` (new), `field-optional-delimiter` (new) | assemble's list separator arms (`separatorArmsOf`, stamped on the list as its token arms); the option sites site-preferences resolves against `options:`, one resolution shared with emit; an authored compound's slot flanks |
 | literal sets | `single-literal-choice` (new) | a choice whose literal arms reduce to one value, which assemble today rejects by throwing (typescript `meta_property` upstream) |
 | inline list | `inline-array-visible-name` | the `inline:` list and predicted visibility |
-| symbol table | `dangling-internal-ref` (a reference that names no rule and no external), `unpredictable-symbol-table` (new), `kind-key-collision` (new; two parser symbols derive one kind key) | the catalog prediction (§4.3); tree-sitter rejects the first two grammars and sittir cannot name a kind for the third, so none is expectable |
+| symbol table | `dangling-internal-ref` (a reference that names no rule and no external), `unpredictable-symbol-table` (new), `kind-key-collision` (new; two parser symbols derive one kind key) | the catalog prediction (§4.3); tree-sitter rejects the first two grammars and semmetree cannot name a kind for the third, so none is expectable |
 
 Detection moves to the rule checks, and classification stays in one place:
 the member-shape classifier and the storage-name derivation are single
@@ -325,7 +325,7 @@ not thrown.
 
 ### 4.4 What is not a grammar diagnostic
 
-- **Kind-id ratchet** (`kindid-*`): these compare sittir's kinds with the
+- **Kind-id ratchet** (`kindid-*`): these compare semmetree's kinds with the
   parser's ids, so they are answerable only after tree-sitter generates the
   parser. They stay the post-generate phantom-kind ratchet: ceilings that
   only shrink, outside the gate.
@@ -394,7 +394,7 @@ type ResolvedBy = { rule: string } | { patch: { ownerKind: string; path: string;
 - `visibleExternals:` is gone from the config surface, and no authored alias
   of an external remains: python's alias inside `string_content` and rust's
   raw-string alias patch are gone (rust's field patch stays). Every generated
-  `.sittir/src/grammar.json` and every generated output is byte-identical
+  `.smtree/src/grammar.json` and every generated output is byte-identical
   across the change, and validation history moves +0 −0.
 - Unit fixtures: a hidden external with a body and no upstream alias is
   aliased at every use; one upstream aliases keeps upstream's sites and its

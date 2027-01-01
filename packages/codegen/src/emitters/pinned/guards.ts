@@ -255,10 +255,10 @@ export function emitIs(builders: B, input: IsEmitInput, pin: string, kinds: Pinn
 	);
 	const imports = [
 		imported('./kinds.js', specifier('TSKindId')),
-		imported('@sittir/common/language', specifier('holdsKinds'), typeSpecifier('KindTest')),
-		...(input.seats ? [values('@sittir/common/language', 'slotHolds')] : []),
+		imported('@semmetree/common/language', specifier('holdsKinds'), typeSpecifier('KindTest')),
+		...(input.seats ? [values('@semmetree/common/language', 'slotHolds')] : []),
 		types('./types.js', 'NamespaceMap'),
-		...(input.narrowImport ? [types('@sittir/types', 'NarrowTo')] : [])
+		...(input.narrowImport ? [types('@semmetree/types', 'NarrowTo')] : [])
 	];
 	const [firstImport, ...otherImports] = imports;
 	const root = t.program({

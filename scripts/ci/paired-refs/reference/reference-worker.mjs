@@ -1,13 +1,13 @@
 // Usage: node --expose-gc reference-worker.mjs <tree> <admitted.json> <out.json> <tool> <batches>
 // One fresh process timing one tool over every admitted file of one corpus:
-// <tool> is object or arena (sittir's corpus phases, corpus-batch.mjs, in that
+// <tool> is object or arena (semmetree's corpus phases, corpus-batch.mjs, in that
 // node storage), deep-read (the arena whole read's native call alone, on the
 // addon: per file one parseRecords, which parses and reads the tree whole and
 // keeps no tree, with the bytes the engine's arena holds after each chunk's
 // reads, arenaMemory's count, and the tree's visible nodes, backerParity's
 // count, both taken outside the timed call) or oxfmt
 // (format() in process, one file at a time, each call awaited before the next
-// starts, so one file is formatted at a time). sittir runs the corpus in
+// starts, so one file is formatted at a time). semmetree runs the corpus in
 // path-order chunks of about CHUNK_BYTES of source; after each chunk what its
 // parses hold natively is freed within the timed call, as treeReleaseMs: in
 // object storage the addon's disposeTree on every parse root's and whole
@@ -28,7 +28,7 @@ import { cpuModel } from '../../arena-benchmark-cpu.mjs';
 import path from 'node:path';
 import { performance } from 'node:perf_hooks';
 import { corpusBatch, hash } from '../corpus-batch.mjs';
-import { loadCorpus, loadNative, loadOxfmt, loadSittir, loadTreeIdOf } from './corpus.mjs';
+import { loadCorpus, loadNative, loadOxfmt, loadSemmetree, loadTreeIdOf } from './corpus.mjs';
 import { nativeEngine } from '../native-engine.mjs';
 
 const CHUNK_BYTES = 2e6;
@@ -91,8 +91,8 @@ if (tool === 'oxfmt') {
   };
 } else {
   assert(tool === 'object' || tool === 'arena', `tool: ${tool}`);
-  const first = await loadSittir(path.resolve(tree), grammar, tool);
-  describe = { tool: 'sittir', nodeStorage: tool, buildProfile: first.diagnostics.buildProfile };
+  const first = await loadSemmetree(path.resolve(tree), grammar, tool);
+  describe = { tool: 'semmetree', nodeStorage: tool, buildProfile: first.diagnostics.buildProfile };
   const shared = tool === 'object' ? first : undefined;
   if (shared === undefined) first.dispose();
   dispose = () => shared?.dispose();
@@ -103,7 +103,7 @@ if (tool === 'oxfmt') {
     const renders = [];
     const editedRenders = [];
     for (const chunk of chunks) {
-      const engine = shared ?? await loadSittir(path.resolve(tree), grammar, tool);
+      const engine = shared ?? await loadSemmetree(path.resolve(tree), grammar, tool);
       const pass = corpusBatch(engine, chunk);
       const start = performance.now();
       if (shared === undefined) engine.dispose();
@@ -142,7 +142,7 @@ try {
   writeFileSync(out, JSON.stringify({
     at: new Date().toISOString(), tree, ...describe, corpus: manifest.name, commit: manifest.commit, files: sources.length, bytes,
     node: process.version, v8: process.versions.v8, cpu: cpuModel(), loadAverage: os.loadavg(),
-    protocol: `Every admitted file of one corpus per batch (sittir in path-order chunks of about ${CHUNK_BYTES / 1e6} MB, each phase summed over the chunks, every parse root's and whole tree's native memory freed after its chunk (treeReleaseMs: the addon's disposeTree per tree in object storage; in arena storage each chunk on an engine of its own, disposed after it), a yield between chunks; deep-read the addon's parseRecords per file, each chunk on an engine of its own, disposed after it (releaseMs); oxfmt one awaited format() per file); at least two seconds and one batch of warmup, then the timed batches, an event-loop yield between batches, no forced GC; output hashes equal across batches.`,
+    protocol: `Every admitted file of one corpus per batch (semmetree in path-order chunks of about ${CHUNK_BYTES / 1e6} MB, each phase summed over the chunks, every parse root's and whole tree's native memory freed after its chunk (treeReleaseMs: the addon's disposeTree per tree in object storage; in arena storage each chunk on an engine of its own, disposed after it), a yield between chunks; deep-read the addon's parseRecords per file, each chunk on an engine of its own, disposed after it (releaseMs); oxfmt one awaited format() per file); at least two seconds and one batch of warmup, then the timed batches, an event-loop yield between batches, no forced GC; output hashes equal across batches.`,
     warmupBatches, signature, rendersDifferingFromSource, samples, peakRssMB: peakRss / 2 ** 20,
   }, null, 1) + '\n');
   console.log(JSON.stringify({ tool, corpus: manifest.name, signature, samples: samples.length }));

@@ -15,7 +15,7 @@ Generating python IR...
   'tuple_pattern': node-types=container, grammar=leaf
   'union_pattern': node-types=container, grammar=leaf
 
-@sittir/python: 101 kinds
+@semmetree/python: 101 kinds
   v 101/101 variable resolution
   v 101/101 field coverage
   v 26/26 override consistency (26 nodes with overrides)

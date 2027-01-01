@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { NO_JOINS } from '@sittir/model/join-seams';
+import { NO_JOINS } from '@semmetree/model/join-seams';
 import { linkPredicted, predictedRawGrammarOf, rawIdTablesOf, withFixtureLexicalRanks } from '../../../__tests__/helpers/linked.ts';
 import { runTemplateEmitter } from '../../../emitters/templates.ts';
 import { assemble, AssembleCtx, hydrateSlotRefs } from '../../assemble.ts';

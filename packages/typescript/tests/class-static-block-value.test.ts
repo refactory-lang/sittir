@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import typescript from '../src/index.ts';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 
 describe('a class static block takes its statement block as an optional value', () => {
 	it('keeps its options when the value is undefined', async () => {

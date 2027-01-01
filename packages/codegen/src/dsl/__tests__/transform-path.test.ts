@@ -2,9 +2,9 @@ import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import { parsePath, applyPath } from '../transform/transform-path.ts';
 import { transform as transformRule } from '../transform/transform.ts';
 import { withWireContext } from '../wire/wire.ts';
-import type { Rule } from '@sittir/model/rule';
+import type { Rule } from '@semmetree/model/rule';
 import { installFakeDsl, restoreFakeDsl } from './_test-helpers.ts';
-import { readAnnotations } from '@sittir/model/annotations';
+import { readAnnotations } from '@semmetree/model/annotations';
 import { field } from '../primitives/field.ts';
 import { evaluateTempGrammar } from '../../__tests__/helpers/temp-grammar.ts';
 
@@ -12,7 +12,7 @@ const transform: typeof transformRule = (rule, patches) => withWireContext(null,
 
 // Helpers return `any` so tests can mix them freely with the
 // transform path-helpers, which operate on the `RuntimeRule` supertype
-// (narrower than sittir's `Rule`). Casting here avoids `as any`
+// (narrower than semmetree's `Rule`). Casting here avoids `as any`
 // boilerplate at every call site.
 const sym = (name: string): any => ({ type: 'SYMBOL', name });
 const str = (value: string): any => ({ type: 'STRING', value });

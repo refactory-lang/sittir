@@ -1,8 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { performance } from 'node:perf_hooks';
-import { createEngine } from '@sittir/common';
-import { assertGrammar } from '@sittir/codegen/grammars';
+import { createEngine } from '@semmetree/common';
+import { assertGrammar } from '@semmetree/codegen/grammars';
 import { measureBuilt } from '../built.ts';
 import { languageByName } from '../languages.ts';
 import { loadSlotAccessorOf, wrappedNodesOf, type TypedNode } from '../validate/common.ts';

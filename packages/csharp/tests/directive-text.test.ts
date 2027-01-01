@@ -3,8 +3,8 @@
 // prints that text wherever it stands, until one of its slots changes. So
 // does a part of it that is several tokens.
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
-import { coordinateOf } from '@sittir/common/utils';
+import { createEngine } from '@semmetree/common';
+import { coordinateOf } from '@semmetree/common/utils';
 import language from '../src/index.ts';
 
 const DIRECTIVES = [

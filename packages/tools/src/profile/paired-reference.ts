@@ -1,9 +1,9 @@
 import { execFileSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { mainCheckout, type BootstrapStep } from '@sittir/codegen/bootstrap';
+import { mainCheckout, type BootstrapStep } from '@semmetree/codegen/bootstrap';
 import { HARNESS_ROOT, type NativeProfile, type ReferenceTree } from './paired-gate.ts';
-import { NATIVE_PROFILE_FLAGS } from '@sittir/model/native-binary-freshness';
+import { NATIVE_PROFILE_FLAGS } from '@semmetree/model/native-binary-freshness';
 
 export const REFERENCE_LOCK = 'paired-refs master reference';
 
@@ -85,7 +85,7 @@ const profileFlags = async (profile: NativeProfile): Promise<readonly string[]> 
 
 export function resolveReference(main?: string): ReferenceTree {
 	const tree = referenceDir(main);
-	if (!existsSync(join(tree, '.git'))) throw new Error(`no master reference at ${tree}: run \`sittir tool paired-reference\``);
+	if (!existsSync(join(tree, '.git'))) throw new Error(`no master reference at ${tree}: run \`semmetree tool paired-reference\``);
 	return { tree, commit: git(tree, 'rev-parse', 'HEAD') };
 }
 

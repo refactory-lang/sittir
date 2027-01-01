@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { AnyUntypedNode } from '@sittir/types';
+import type { AnyUntypedNode } from '@semmetree/types';
 import rust from '../../rust/src/index.ts';
 import { engineOf, inEngine, type EngineHandle } from '../src/engine-scope.ts';
 import { rebuilt as rebuiltIn } from '../src/utils.ts';
