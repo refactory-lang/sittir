@@ -1,0 +1,45 @@
+diff --git a/packages/typescript/tests/__snapshots__/options.test.ts.snap b/packages/typescript/tests/__snapshots__/options.test.ts.snap
+index 4c600ddf7..b8a3e4572 100644
+--- a/packages/typescript/tests/__snapshots__/options.test.ts.snap
++++ b/packages/typescript/tests/__snapshots__/options.test.ts.snap
+@@ -27 +27 @@ export interface LabelOptions {
+-		readonly style?: TSKindId.StringDouble | TSKindId.StringSingle;
++		readonly style?: TSKindId.Dquote | TSKindId.Squote;
+diff --git a/packages/typescript/tests/builder-admission.test-d.ts b/packages/typescript/tests/builder-admission.test-d.ts
+index 9d926c172..3212fb5bd 100644
+--- a/packages/typescript/tests/builder-admission.test-d.ts
++++ b/packages/typescript/tests/builder-admission.test-d.ts
+@@ -46 +46 @@ export function wordsRefusedWhereNoKindTakesThem(): void {
+-	ts.build.importStatement({ moduleSpecifier: ts.build.stringDouble('a') });
++	ts.build.importStatement({ moduleSpecifier: ts.build.string('a') });
+@@ -48 +48 @@ export function wordsRefusedWhereNoKindTakesThem(): void {
+-	ts.build.importStatement({ moduleSpecifier: ts.build.stringDouble('a'), attributes: ts.kinds.WithKeyword });
++	ts.build.importStatement({ moduleSpecifier: ts.build.string('a'), attributes: ts.kinds.WithKeyword });
+diff --git a/packages/typescript/tests/export-forms.test.ts b/packages/typescript/tests/export-forms.test.ts
+index 66457ca40..05521e8ae 100644
+--- a/packages/typescript/tests/export-forms.test.ts
++++ b/packages/typescript/tests/export-forms.test.ts
+@@ -41 +41 @@ describe('the low-level export builders', async () => {
+-	const module = build.string.double('m');
++	const module = build.string('m');
+diff --git a/packages/typescript/tests/import-attributes.test-d.ts b/packages/typescript/tests/import-attributes.test-d.ts
+index e42fed136..64d5e57c4 100644
+--- a/packages/typescript/tests/import-attributes.test-d.ts
++++ b/packages/typescript/tests/import-attributes.test-d.ts
+@@ -3 +3 @@ import { ir } from '../src/ir.ts';
+-const value = ir.string.double('"json"');
++const value = ir.string('json');
+diff --git a/packages/typescript/tests/opaque-arms.portable.test-d.ts b/packages/typescript/tests/opaque-arms.portable.test-d.ts
+index bbe59ee9b..63c0a027c 100644
+--- a/packages/typescript/tests/opaque-arms.portable.test-d.ts
++++ b/packages/typescript/tests/opaque-arms.portable.test-d.ts
+@@ -15 +15 @@ export const memberExpression: Holds<Slot, T.MemberExpression.Parsed> = false;
+-export const doubleQuoted: Holds<Slot, T.StringDouble.Parsed> = false;
++export const ordinaryString: Holds<Slot, T.String.Parsed> = false;
+diff --git a/packages/typescript/tests/options.test.ts b/packages/typescript/tests/options.test.ts
+index 848deb31d..2a00cab89 100644
+--- a/packages/typescript/tests/options.test.ts
++++ b/packages/typescript/tests/options.test.ts
+@@ -26 +26 @@ it('types every site by kind id at its address and rejects a wrong member at com
+-		quotes: { style: ts.kinds.StringSingle },
++		quotes: { style: ts.kinds.Squote },
