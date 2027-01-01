@@ -1,6 +1,6 @@
-import { BLANK_KIND_ID } from '@sittir/model/blank-arm';
-import type { KindEntryLike } from '@sittir/model/symbol-table';
-import { findEntryForKindName } from '@sittir/model/symbol-table';
+import { BLANK_KIND_ID } from '@semmetree/model/blank-arm';
+import type { KindEntryLike } from '@semmetree/model/symbol-table';
+import { findEntryForKindName } from '@semmetree/model/symbol-table';
 import { BLANK_ARM, type PreferenceArm } from './site-preferences.ts';
 
 export type IdEntry = KindEntryLike & { readonly id?: number };

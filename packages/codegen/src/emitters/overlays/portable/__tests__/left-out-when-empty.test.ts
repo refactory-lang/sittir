@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { leftOutWhenEmpty } from '@sittir/model/portable-table';
+import { leftOutWhenEmpty } from '@semmetree/model/portable-table';
 
 const step = (key: string, optional = false) => ({ key, ...(optional ? { optional: true as const } : {}) });
 

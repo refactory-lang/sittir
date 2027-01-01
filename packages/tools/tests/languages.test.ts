@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { allGrammars } from '@sittir/codegen/grammars';
+import { allGrammars } from '@semmetree/codegen/grammars';
 import { languageByName, type LanguageApis } from '../src/languages.ts';
 
 describe('languageByName', () => {

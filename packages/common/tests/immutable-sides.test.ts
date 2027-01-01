@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import type { Engine } from '@sittir/types';
+import type { Engine } from '@semmetree/types';
 import csharp from '../../csharp/src/index.ts';
 import go from '../../go/src/index.ts';
 import java from '../../java/src/index.ts';

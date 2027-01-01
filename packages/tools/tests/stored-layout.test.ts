@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { nativeEngineOf } from '@sittir/common/engine';
+import { nativeEngineOf } from '@semmetree/common/engine';
 import { loadCorpusEntries } from '../src/validate/common.ts';
 import { nativeBackendOf, runStoredLayout, storedLayoutOf } from '../src/validate/stored-layout.ts';
 

@@ -3,7 +3,7 @@ diff --git a/packages/codegen/src/bindings/pinned-vocabulary.ts b/packages/codeg
 +++ b/packages/codegen/src/bindings/pinned-vocabulary.ts
 @@ -14,7 +14,7 @@
  	OrTypeExpression
- } from '@sittir/typescript';
+ } from '@semmetree/typescript';
  import { isNode, parsedTypescript, type Kinds, type Span, type Statement, type TypescriptSource } from './pinned-typescript.ts';
 -import { ANY_WITH, type Declared, EXCLUDE, type FeatureIndex, MODIFIED, MODIFIER, GATED, type DeclaredSlot, type SlotArity, PATH_FACTS, SLOT, SUB_KIND_OF, TEXT } from './vocabulary.ts';
 +import { ANY_WITH, BOUND_TO, type Declared, NAMELESS, EXCLUDE, type FeatureIndex, MODIFIED, MODIFIER, GATED, type DeclaredSlot, type SlotArity, PATH_FACTS, SLOT, SUB_KIND_OF, TEXT } from './vocabulary.ts';

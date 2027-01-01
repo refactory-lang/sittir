@@ -1,4 +1,4 @@
-import type { EngineDiagnostics } from '@sittir/types';
+import type { EngineDiagnostics } from '@semmetree/types';
 
 export type NativeProfile = NonNullable<EngineDiagnostics['buildProfile']>;
 

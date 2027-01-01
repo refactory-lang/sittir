@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { grammarPackageDir, sittirDirOf } from '@sittir/codegen/grammars';
+import { grammarPackageDir, semmetreeDirOf } from '@semmetree/codegen/grammars';
 
 type Json = { readonly type: string; readonly name?: string; readonly value?: unknown; readonly content?: Json; readonly members?: readonly Json[]; readonly named?: boolean };
 type Precedence = number | string | undefined;
@@ -132,7 +132,7 @@ function productionsOf(rule: Json, isInlined: (name: string) => Json | undefined
 }
 
 function grammarJsonOf(grammar: string): GrammarJson {
-	return JSON.parse(readFileSync(join(sittirDirOf({ dir: grammarPackageDir(grammar) }), 'src', 'grammar.json'), 'utf8')) as GrammarJson;
+	return JSON.parse(readFileSync(join(semmetreeDirOf({ dir: grammarPackageDir(grammar) }), 'src', 'grammar.json'), 'utf8')) as GrammarJson;
 }
 
 export function rulesOf(grammar: string): ReadonlySet<string> {

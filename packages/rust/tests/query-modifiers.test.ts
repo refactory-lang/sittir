@@ -4,7 +4,7 @@ import { TSKindId } from '../src/types.ts';
 import { hooks } from '../src/api.ts';
 import { slotItems } from '../../common/src/record-view.ts';
 import { slotSubjects } from '../../common/tests/support/slot-subjects.ts';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 import rust from '../src/index.ts';
 
 /** Every kind-id leaf the reader gives a slot of a node the walk reaches: the stamped id an enum kind's member is read as. */

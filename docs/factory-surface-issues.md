@@ -184,7 +184,7 @@ Each open row below names the rule it falls under.
 
 ### The loose rebuild is the loose gate
 
-`sittir tool emit-factory-source --surface loose` prints the same file the
+`semmetree tool emit-factory-source --surface loose` prints the same file the
 strict emitter prints, through the default engine's builders (`ir.<key>(…)`),
 with every coercion the contract admits spelled bare: a text
 leaf as its string where the slot admits one pattern kind (rule 1), a list
@@ -289,7 +289,7 @@ is an element of `field_declaration_list` even though the list's own content is
 
 Affected rust (`enum_variant.body`: `field_declaration_list |
 ordered_field_declaration_list`). `arm.default` is now declared on the
-braced, named-field form (`packages/rust/grammar.sittir.ts`, position
+braced, named-field form (`packages/rust/grammar.smtree.ts`, position
 `2/0/0/0`) — the shape a bare array of field configs means; the
 parenthesized, ordered-tuple form stays reachable by building it explicitly.
 Combined with L6's array-to-envelope fix, `ir.enumVariant({ name, body: [...] })`
@@ -310,7 +310,7 @@ ir.matchArm.withComma({ pattern: { pattern: { $type: kinds.StructPattern, … } 
 Affects rust (`match_arm.pattern` → `match_pattern`).
 
 **Resolved.** `splice()` at the `pattern` field of `match_arm` and `last_match_arm`
-(`packages/rust/grammar.sittir.ts`) declares `match_pattern` spliced onto its parent:
+(`packages/rust/grammar.smtree.ts`) declares `match_pattern` spliced onto its parent:
 the reference carries `annotations.spliced`, the seat is recorded as `splice` in
 `node-model.json5` on `last_match_arm`, `match_arm_with_comma` and
 `match_arm_block_ending`, and the seated overlay passes a value that is already the
@@ -582,7 +582,7 @@ second derivation.
 target table in `packages/tools/src/emit/dogfood-targets.ts`) prints a strict
 and a loose rebuild of each dogfood target, `examples/<n>-dogfood-<g>.generated.ts`
 and `examples/<n>-dogfood-<g>-loose.generated.ts`, plus the strict keyword-opener
-fixtures, with `sittir tool emit-factory-source`; their type errors are counted
+fixtures, with `semmetree tool emit-factory-source`; their type errors are counted
 under `examples/generated-typecheck-ceiling.json` (a ceiling that only shrinks
 for a given emitter; when the emitter reaches more of a target, as the slot-key
 fix did, the count is re-baselined and the commit says so), and the package

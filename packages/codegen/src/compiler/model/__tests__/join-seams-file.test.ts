@@ -2,7 +2,7 @@ import { mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import type { GrammarRule } from '@sittir/model/grammar-json';
+import type { GrammarRule } from '@semmetree/model/grammar-json';
 import type { ExternalRole } from '../../../types/ir.ts';
 import {
 	JOIN_SEAMS_FILE,
@@ -15,7 +15,7 @@ import {
 	type JoinStamp
 } from '../join-seams/file.ts';
 import { joinInputsHash } from '../join-seams/index.ts';
-import { CharSet } from '@sittir/model/pattern-automaton';
+import { CharSet } from '@semmetree/model/pattern-automaton';
 
 const stamp: JoinStamp = { parser: { source: 's1', wasm: 'w1' }, inputs: 'i1' };
 
@@ -104,7 +104,7 @@ describe('the join seams file', () => {
 	});
 
 	it('reads back what it prints, and nothing where there is no file', () => {
-		const dir = mkdtempSync(join(tmpdir(), 'sittir-join-seams-'));
+		const dir = mkdtempSync(join(tmpdir(), 'semmetree-join-seams-'));
 		expect(readJoinSeams(dir)).toBeUndefined();
 		writeFileSync(join(dir, JOIN_SEAMS_FILE), printJoinSeams(file));
 		expect(readJoinSeams(dir)).toEqual(file);

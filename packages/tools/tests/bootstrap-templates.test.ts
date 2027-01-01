@@ -4,12 +4,12 @@ import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { formattablePaths } from '../src/bootstrap/grammar.ts';
-import { allGrammars, grammarPackage, grammarPackageDir, grammarRequire, REPO_ROOT, topLayerPath } from '@sittir/codegen/grammars';
-import { BINDINGS_MODULE, GRAMMAR_ENTRY } from '@sittir/model/grammars';
+import { allGrammars, grammarPackage, grammarPackageDir, grammarRequire, REPO_ROOT, topLayerPath } from '@semmetree/codegen/grammars';
+import { BINDINGS_MODULE, GRAMMAR_ENTRY } from '@semmetree/model/grammars';
 import { evaluate } from '../../codegen/src/dsl/evaluate.ts';
-import { NO_FILE_TYPES } from '@sittir/model/upstream-file-types';
-import { BOOTSTRAP_INDENT_UNIT } from '@sittir/model/grammars';
-import { indentProblemOf } from '@sittir/model/layout-kinds';
+import { NO_FILE_TYPES } from '@semmetree/model/upstream-file-types';
+import { BOOTSTRAP_INDENT_UNIT } from '@semmetree/model/grammars';
+import { indentProblemOf } from '@semmetree/model/layout-kinds';
 import { grammarPackageFiles } from '../src/bootstrap/templates.ts';
 import { ensureConflictResolutions } from '../../codegen/src/transpile/conflict-resolutions-file.ts';
 
@@ -37,7 +37,7 @@ describe('bootstrap templates reproduce an existing grammar package', () => {
 });
 
 const STOCK_SHAPE = /export default grammar\(enrich\(base\), wire\(\{[\s\S]*\}\)\);\s*$/;
-const GENERATED_SHAPE = /^import sittir from '\.\/grammar\.sittir\.ts';$[\s\S]*export default grammar\(\s*enrich\(sittir\),\s*wire\(\{[\s\S]*\}\)\s*\);\s*$/m;
+const GENERATED_SHAPE = /^import semmetree from '\.\/grammar\.smtree\.ts';$[\s\S]*export default grammar\(\s*enrich\(semmetree\),\s*wire\(\{[\s\S]*\}\)\s*\);\s*$/m;
 const LAYER_HALVES = /\b(enrich|wire)\(/g;
 
 function expectStockShape(source: string, shape: RegExp = STOCK_SHAPE): void {
@@ -54,40 +54,40 @@ describe('the bootstrap template writes what the pipeline reads', () => {
 	});
 
 	it('leaves the tree-sitter grammar name to the upstream grammar, since the package name is a different fact', () => {
-		expect(file('grammar.sittir.ts')).not.toMatch(/\bname:/);
+		expect(file('grammar.smtree.ts')).not.toMatch(/\bname:/);
 	});
 
 	it('imports base.ts from the grammar entry, not the upstream package', () => {
-		expect(file('grammar.sittir.ts')).toContain("import base from './base.ts';");
-		expect(file('grammar.sittir.ts')).not.toContain('tree-sitter-python/grammar.js');
+		expect(file('grammar.smtree.ts')).toContain("import base from './base.ts';");
+		expect(file('grammar.smtree.ts')).not.toContain('tree-sitter-python/grammar.js');
 	});
 
 	it('declares an indent default that passes the check the emitter runs for space and tab indentation', () => {
-		expect(file('grammar.sittir.ts')).toContain(`indent: preference(${JSON.stringify(BOOTSTRAP_INDENT_UNIT).replace(/"/g, "'")})`);
+		expect(file('grammar.smtree.ts')).toContain(`indent: preference(${JSON.stringify(BOOTSTRAP_INDENT_UNIT).replace(/"/g, "'")})`);
 		expect(indentProblemOf([' ', '\t'], BOOTSTRAP_INDENT_UNIT, 'python')).toBeUndefined();
 	});
 });
 
 describe('grammar composition is one entry, whose base enrich() and wire() complete together', () => {
 	it('the bootstrap template is in the stock shape', () => {
-		expectStockShape(python.find((f) => f.path === 'grammar.sittir.ts')!.contents);
+		expectStockShape(python.find((f) => f.path === 'grammar.smtree.ts')!.contents);
 	});
 	for (const grammar of allGrammars()) {
 		it(grammar, () => {
-			expectStockShape(readFileSync(join(grammarPackageDir(grammar), 'grammar.sittir.ts'), 'utf8'));
+			expectStockShape(readFileSync(join(grammarPackageDir(grammar), 'grammar.smtree.ts'), 'utf8'));
 		});
 	}
 
 	for (const grammar of allGrammars().filter((name) => topLayerPath(grammarPackage(name)).endsWith(BINDINGS_MODULE))) {
-		it(`${grammar}'s generated layer extends grammar.sittir.ts`, () => {
+		it(`${grammar}'s generated layer extends grammar.smtree.ts`, () => {
 			expectStockShape(readFileSync(topLayerPath(grammarPackage(grammar)), 'utf8'), GENERATED_SHAPE);
 		});
 	}
 });
 
 describe('bootstrap formatting leaves the grammar entry in the stock shape', () => {
-	it('a bootstrapped grammar.sittir.ts passes the stock shape after the formatting step', () => {
-		const dir = mkdtempSync(join(tmpdir(), 'sittir-bootstrap-format-'));
+	it('a bootstrapped grammar.smtree.ts passes the stock shape after the formatting step', () => {
+		const dir = mkdtempSync(join(tmpdir(), 'semmetree-bootstrap-format-'));
 		try {
 			const written = python.map((file) => {
 				const path = join(dir, file.path);
@@ -112,10 +112,10 @@ describe('a bootstrapped grammar hand-writes no rule', () => {
 			upstreamRange: '^0.25.0'
 		});
 		const contentsOf = (path: string) => files.find((f) => f.path === path)!.contents;
-		const source = contentsOf('grammar.sittir.ts').replace("'../codegen/src/dsl/index.ts'", JSON.stringify(resolve(__dirname, '../../codegen/src/dsl/index.ts')));
+		const source = contentsOf('grammar.smtree.ts').replace("'../codegen/src/dsl/index.ts'", JSON.stringify(resolve(__dirname, '../../codegen/src/dsl/index.ts')));
 		const base = contentsOf('base.ts').replace("'tree-sitter-regex/grammar.js'", JSON.stringify(grammarRequire('regex').resolve('tree-sitter-regex/grammar.js')));
-		const dir = mkdtempSync(join(tmpdir(), 'sittir-bootstrap-template-'));
-		const entry = join(dir, 'grammar.sittir.ts');
+		const dir = mkdtempSync(join(tmpdir(), 'semmetree-bootstrap-template-'));
+		const entry = join(dir, 'grammar.smtree.ts');
 		writeFileSync(entry, source, 'utf8');
 		writeFileSync(join(dir, 'base.ts'), base, 'utf8');
 		ensureConflictResolutions({ dir });

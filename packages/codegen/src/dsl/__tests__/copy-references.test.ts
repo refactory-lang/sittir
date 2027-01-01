@@ -2,7 +2,7 @@ import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { evaluateSittirGrammar } from '../../__tests__/helpers/sittir-grammar.ts';
+import { evaluateSemmetreeGrammar } from '../../__tests__/helpers/semmetree-grammar.ts';
 import { evaluateTempGrammar } from '../../__tests__/helpers/temp-grammar.ts';
 
 const RULES = "src: ($) => seq('(', $.word, ')'), owner: ($) => seq('a', $.word), other: ($) => seq('b', $.word)";
@@ -26,7 +26,7 @@ describe('a copy reference is bare or aliased by what it copies', () => {
 				base,
 				"module.exports = grammar({ name: 'demo', supertypes: ($) => [$.expr], rules: { source: ($) => repeat($.expr), expr: ($) => choice($.a, $.b), a: () => 'a', b: () => 'b' } });\n"
 			);
-			const raw = await evaluateSittirGrammar(base, 'demo', '', undefined, { bindings: "rules: { cp: ($) => copy('expr') }" });
+			const raw = await evaluateSemmetreeGrammar(base, 'demo', '', undefined, { bindings: "rules: { cp: ($) => copy('expr') }" });
 			expect(raw.rules.cp).toMatchObject({ type: 'SYMBOL', name: '_expr_cp' });
 			expect(JSON.stringify(raw.rules.cp)).not.toContain('"ALIAS"');
 		} finally {

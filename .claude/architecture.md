@@ -1,25 +1,25 @@
 # Architecture and data model
 
-Read this when a task touches generated packages, node data or the public API. What a user of sittir sees is in the [README](../README.md), under Architecture. The compiler's phases are in the [codegen glossary](../docs/compiler-phase-glossary.md).
+Read this when a task touches generated packages, node data or the public API. What a user of semmetree sees is in the [README](../README.md), under Architecture. The compiler's phases are in the [codegen glossary](../docs/compiler-phase-glossary.md).
 
 ## Packages
 
 | Package | What it holds |
 |---|---|
-| `@sittir/types` | types only: a node's surface, the engine's API, and the shared vocabulary |
-| `@sittir/model` | the facts the generator, the runtime and the tools share: grammar names and paths, rule types, render bodies |
-| `@sittir/common` | the runtime: engines, queries, both node storages, the portable surface, and the loading of a native addon |
-| `@sittir/<lang>` | one package per grammar. The hand-written parts are `grammar.sittir.ts` and `bindings.scm`; everything under `src/` is generated |
-| `@sittir/codegen` | the compiler and the emitters (private) |
-| `@sittir/tools`, `@sittir/cli` | validators, diagnostics and benchmarks, and the `sittir` command that runs them (private) |
+| `@semmetree/types` | types only: a node's surface, the engine's API, and the shared vocabulary |
+| `@semmetree/model` | the facts the generator, the runtime and the tools share: grammar names and paths, rule types, render bodies |
+| `@semmetree/common` | the runtime: engines, queries, both node storages, the portable surface, and the loading of a native addon |
+| `@semmetree/<lang>` | one package per grammar. The hand-written parts are `grammar.smtree.ts` and `bindings.scm`; everything under `src/` is generated |
+| `@semmetree/codegen` | the compiler and the emitters (private) |
+| `@semmetree/tools`, `@semmetree/cli` | validators, diagnostics and benchmarks, and the `semmetree` command that runs them (private) |
 
 | Crate | What it holds |
 |---|---|
-| `sittir-core` | parsing, typed reads, the query walk, trivia and rendering, for every grammar |
-| `sittir-<lang>` | one addon per grammar, generated whole. `src/render/` holds the node types with their render functions (`node.rs`), the render options, kind and field ids, and the hash |
-| `sittir-engine` | the library all addons of a process share: one tree-sitter runtime, and what a process holds once |
-| `sittir-node-macros` | the derive that turns a generated node declaration into its reader and its codec |
-| `sittir-parity-tests` | fixtures read and rendered in Rust alone |
+| `semmetree-core` | parsing, typed reads, the query walk, trivia and rendering, for every grammar |
+| `semmetree-<lang>` | one addon per grammar, generated whole. `src/render/` holds the node types with their render functions (`node.rs`), the render options, kind and field ids, and the hash |
+| `semmetree-engine` | the library all addons of a process share: one tree-sitter runtime, and what a process holds once |
+| `semmetree-node-macros` | the derive that turns a generated node declaration into its reader and its codec |
+| `semmetree-parity-tests` | fixtures read and rendered in Rust alone |
 
 ## Files of a generated package
 
@@ -38,7 +38,7 @@ Read this when a task touches generated packages, node data or the public API. W
 | `portable/` | for a grammar with bindings: a build function per vocabulary path, the projection of a parsed node, and the types of both |
 | `backend.ts`, `render-engine.ts`, `hash.ts` | the addon's loading, and the check that it was built from the same generation |
 
-`.sittir/` beside `src/` holds what the generator and the validators read: the parser, the compiled grammar (`src/grammar.json`), the assembled model (`node-model.json5`) and one render body per kind (`render-bodies.json`). Nothing in it is read at run time.
+`.smtree/` beside `src/` holds what the generator and the validators read: the parser, the compiled grammar (`src/grammar.json`), the assembled model (`node-model.json5`) and one render body per kind (`render-bodies.json`). Nothing in it is read at run time.
 
 ## A node
 
@@ -67,6 +67,6 @@ flowchart LR
 - **Native only.** There is no JavaScript renderer. An engine refuses an addon built from another generation.
 - **An untouched node renders the bytes it was read from.** Only what an edit rebuilds is written anew, with the engine's render options.
 - **Generated code writes the answer as code:** a switch on the kind id, and direct calls to the builders. It reads no generated table and looks up no kind name at run time. The loose builders still read tables until they are generated this way; add no new one.
-- **Vocabulary-driven coercion.** A kind's path in `bindings.scm` decides which JavaScript value its loose builder takes, and the grammar decides how the value is written: a kind that claims `identifier.qualified` takes `'A.B.C'`. The generator stamps the paths on the model before it writes the direct API (`bindings/stamp-claims.ts`), so no emitter guesses from a kind's name or pattern. [Builders spec](../docs/superpowers/specs/2026-12-25-builders-design.md#vocabulary-driven-coercion).
+- **Vocabulary-driven coercion.** A kind's path in `bindings.scm` decides which JavaScript value its loose builder takes, and the grammar decides how the value is written: a kind that claims `identifier.qualified` takes `'A.B.C'`, and the plain name's default builder takes several names, `identifier('A', 'B', 'C')`, and builds the kind whose claim has the name of the path's default form (`DefaultForm` in the vocabulary). The generator stamps the paths on the model before it writes the direct API (`bindings/stamp-claims.ts`), so no emitter guesses from a kind's name or pattern. [Builders spec](../docs/superpowers/specs/2026-12-25-builders-design.md#vocabulary-driven-coercion).
 - **One fact, one source.** What two generated files need is worked out once in the compiler and written into both.
 - **Generated files are never edited by hand.** The grammar, the bindings or the generator changes, and the output follows.

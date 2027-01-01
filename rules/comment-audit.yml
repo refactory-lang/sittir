@@ -15,9 +15,9 @@ message: >
 files:
   - packages/codegen/src/**
   - packages/model/src/**
-  - packages/rust/grammar.sittir.ts
-  - packages/typescript/grammar.sittir.ts
-  - packages/python/grammar.sittir.ts
+  - packages/rust/grammar.smtree.ts
+  - packages/typescript/grammar.smtree.ts
+  - packages/python/grammar.smtree.ts
   - packages/rust/base.ts
 ignores:
   - '**/__tests__/**'

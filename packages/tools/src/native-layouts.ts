@@ -1,9 +1,9 @@
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { basename, dirname, join, relative } from 'node:path';
-import { PACKAGES_DIR, REPO_ROOT, grammarPackageDir } from '@sittir/codegen/grammars';
-import { nativeBinaryName, nativePlatformPackage, type GrammarName } from '@sittir/model/grammars';
-import { addonFileName, engineStampOf, platformPackageName, targetSuffix } from '@sittir/common/engine';
+import { PACKAGES_DIR, REPO_ROOT, grammarPackageDir } from '@semmetree/codegen/grammars';
+import { nativeBinaryName, nativePlatformPackage, type GrammarName } from '@semmetree/model/grammars';
+import { addonFileName, engineStampOf, platformPackageName, targetSuffix } from '@semmetree/common/engine';
 import { imageSymbols, mappedImages, type MappedImage, type NodeRunner } from './native-images.ts';
 import {
 	NATIVE_PACKAGES_DIR,
@@ -54,7 +54,7 @@ const SKEW = 'skew';
 const REFUSAL = 'refusal.json';
 
 const [FIRST, SECOND] = LAYOUT_GRAMMARS as readonly [GrammarName, GrammarName];
-const grammarPackage = (grammar: GrammarName): string => `@sittir/${grammar}`;
+const grammarPackage = (grammar: GrammarName): string => `@semmetree/${grammar}`;
 const realFolder = (image: string): string => realpathSync.native(dirname(image));
 const lastLine = (output: string): string => output.trim().split('\n').at(-1)!;
 
@@ -77,7 +77,7 @@ export function packLayouts(bindings: string, out: string): LayoutPacks {
 		for (const grammar of LAYOUT_GRAMMARS) declareNativePackages(grammarNapiPackage(grammar));
 		const platforms = packPlatforms(shipped, join(out, SHIP));
 		const packages = Object.fromEntries(
-			['types', 'model', 'common', ...LAYOUT_GRAMMARS].map((name) => [`@sittir/${name}`, relative(out, packWorkspacePackage(join(PACKAGES_DIR, name), join(out, SHIP)))])
+			['types', 'model', 'common', ...LAYOUT_GRAMMARS].map((name) => [`@semmetree/${name}`, relative(out, packWorkspacePackage(join(PACKAGES_DIR, name), join(out, SHIP)))])
 		);
 		const skewed = packPlatforms(assembleNativePackages(grammarNapiPackage(SECOND), join(bindings, SKEW)), join(out, SKEW));
 		const packs: LayoutPacks = { packages, platforms, skewed, stamps };
@@ -96,7 +96,7 @@ export function layoutFiles(packsDir: string, packs: LayoutPacks, skewed: boolea
 	const dependencies = Object.fromEntries(resolved.filter(([name]) => grammars.has(name)).map(([name, tarball]) => [name, file(tarball)]));
 	const overrides = Object.fromEntries(resolved.filter(([name]) => !grammars.has(name)).map(([name, tarball]) => [name, file(tarball)]));
 	return {
-		'package.json': `${JSON.stringify({ name: 'sittir-layout', private: true, type: 'module', dependencies, overrides }, null, 2)}\n`,
+		'package.json': `${JSON.stringify({ name: 'semmetree-layout', private: true, type: 'module', dependencies, overrides }, null, 2)}\n`,
 		'pnpm-workspace.yaml': `${JSON.stringify({ overrides }, null, 2)}\n`
 	};
 }
@@ -126,7 +126,7 @@ export function engineRefusalGap(refusal: string | undefined, expected: Expected
 	if (refusal === undefined) return `${expected.packageName} loaded beside an engine of another stamp`;
 	const prefix =
 		`${expected.packageName}: ${expected.home}${expected.file} is present and failed to load: ` +
-		`sittir: ${expected.binaryName} was built against engine ${expected.built} but loaded engine ${expected.loaded} from `;
+		`semmetree: ${expected.binaryName} was built against engine ${expected.built} but loaded engine ${expected.loaded} from `;
 	const at = refusal.indexOf(prefix);
 	if (at < 0) return `expected a refusal containing\n  ${prefix}\ngot\n  ${refusal}`;
 	const named = refusal.slice(at + prefix.length).split('\n')[0]!.trim();
@@ -165,12 +165,12 @@ function targetShell(container: string | undefined, mounts: readonly string[]): 
 	};
 }
 
-const LOAD_PROBE = `for (const grammar of ${JSON.stringify(LAYOUT_GRAMMARS)}) await (await import(\`@sittir/\${grammar}\`)).default.createEngine();\n`;
+const LOAD_PROBE = `for (const grammar of ${JSON.stringify(LAYOUT_GRAMMARS)}) await (await import(\`@semmetree/\${grammar}\`)).default.createEngine();\n`;
 
 const COUNTER_PROBE = `const { treeIdCounter } = await import(${JSON.stringify(new URL('./tree-id-counter.ts', import.meta.url).href)});
 const samples = [];
 for (const [grammar, source] of ${JSON.stringify(LAYOUT_GRAMMARS.map((grammar) => [grammar, SAMPLE_SOURCE[grammar]]))}) {
-	samples.push({ language: (await import(\`@sittir/\${grammar}\`)).default, source });
+	samples.push({ language: (await import(\`@semmetree/\${grammar}\`)).default, source });
 }
 console.log(JSON.stringify(await treeIdCounter(samples)));
 `;
@@ -202,7 +202,7 @@ async function shippedGaps(dir: string, shell: TargetShell, suffix: string): Pro
 	}
 	const counter = JSON.parse(lastLine(shell.node(dir)(['counter.mjs']))) as TreeIdCounterReport;
 	if (counter.outOfOrder.length > 0) gaps.push(`tree ids not above the one before them: ${counter.outOfOrder.join(', ')}`);
-	if ('onGlobalThis' in counter) gaps.push(`globalThis.__sittirNextTreeId is ${JSON.stringify(counter.onGlobalThis)}`);
+	if ('onGlobalThis' in counter) gaps.push(`globalThis.__semmetreeNextTreeId is ${JSON.stringify(counter.onGlobalThis)}`);
 	return gaps;
 }
 
@@ -231,7 +231,7 @@ export async function checkLayouts(packsPath: string, target: string, container?
 	const suffix = targetSuffix(target);
 	const packsDir = realpathSync.native(packsPath);
 	const packs = JSON.parse(readFileSync(join(packsDir, PACKS_INDEX), 'utf8')) as LayoutPacks;
-	const work = realpathSync.native(mkdtempSync(join(tmpdir(), 'sittir-layouts-')));
+	const work = realpathSync.native(mkdtempSync(join(tmpdir(), 'semmetree-layouts-')));
 	const shell = targetShell(container, [REPO_ROOT, packsDir, work]);
 	try {
 		const results: LayoutResult[] = [];

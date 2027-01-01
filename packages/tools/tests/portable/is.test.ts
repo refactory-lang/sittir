@@ -1,7 +1,7 @@
 import { afterAll, describe, expect, it, vi } from 'vitest';
-import { createEngine } from '@sittir/common';
-import { portableRowHasFacts } from '@sittir/codegen/bindings';
-import { readPortableReadTable } from '@sittir/codegen/grammars';
+import { createEngine } from '@semmetree/common';
+import { portableRowHasFacts } from '@semmetree/codegen/bindings';
+import { readPortableReadTable } from '@semmetree/codegen/grammars';
 import python from '../../../python/src/index.ts';
 import rust from '../../../rust/src/index.ts';
 import typescript from '../../../typescript/src/index.ts';
@@ -9,7 +9,7 @@ import { idPathOf } from '../../../codegen/src/emitters/overlays/portable/id-pat
 import { loadPathReader } from '../../src/validate/common.ts';
 import { releaseTrackedEngines } from '../helpers/track-engines.ts';
 
-vi.mock('@sittir/common', async (importOriginal) => (await import('../helpers/track-engines.ts')).trackingEngines(await importOriginal<typeof import('@sittir/common')>()));
+vi.mock('@semmetree/common', async (importOriginal) => (await import('../helpers/track-engines.ts')).trackingEngines(await importOriginal<typeof import('@semmetree/common')>()));
 afterAll(releaseTrackedEngines);
 
 type Node = { readonly $type: number; readonly $text?: () => string; readonly $render?: () => string };

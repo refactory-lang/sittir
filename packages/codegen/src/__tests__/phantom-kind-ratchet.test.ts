@@ -4,13 +4,13 @@ import { loadPackageIdTables } from '../compiler/generated-metadata.ts';
 import { AssembledSupertype, storageNodeOf } from '../compiler/model/node-map.ts';
 import type { AssembledNodeMap } from '../compiler/assemble.ts';
 import { grammarPackage } from '../grammars.ts';
-import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
+import { FULL_PIPELINE_TIMEOUT } from '@semmetree/model/timeouts';
 
 /**
  * Phantom-kind ratchet — every non-supertype kind in the compiled model
  * should carry a parser-issued kindId stamp. Kinds without one ("phantom
  * kinds") break id-keyed resolution and violate the every-kind-has-a-kindId
- * invariant. Supertypes are excluded: the inlined ones and the sittir-side
+ * invariant. Supertypes are excluded: the inlined ones and the semmetree-side
  * trivia supertypes have no parser symbol.
  *
  * Each ceiling is a shrink-only upper bound. A count above the ceiling means

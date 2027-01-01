@@ -7,10 +7,10 @@
  * Compile-time only: `pnpm run type-check:cross-language`.
  */
 
-import type { Draft, DraftArray, DraftBuilders, DraftCallback, DraftNode, Engine } from '@sittir/types';
-import python, { type Call, type FunctionDefinition, type PythonAPI, type ReturnStatement } from '@sittir/python';
-import rust, { type Block, type CallExpression, type FunctionItem, type Identifier, type LetDeclaration, type MacroInvocation, type Parameter, type RustAPI, type SourceFile } from '@sittir/rust';
-import typescript, { type Array as ArrayLiteral, type FormalParametersElements, type FunctionDeclaration, type Program, type TypescriptAPI } from '@sittir/typescript';
+import type { Draft, DraftArray, DraftBuilders, DraftCallback, DraftNode, Engine } from '@semmetree/types';
+import python, { type Call, type FunctionDefinition, type PythonAPI, type ReturnStatement } from '@semmetree/python';
+import rust, { type Block, type CallExpression, type FunctionItem, type Identifier, type LetDeclaration, type MacroInvocation, type Parameter, type RustAPI, type SourceFile } from '@semmetree/rust';
+import typescript, { type Array as ArrayLiteral, type FormalParametersElements, type FunctionDeclaration, type Program, type TypescriptAPI } from '@semmetree/typescript';
 
 declare function editRust<N>(edit: DraftCallback<N, DraftBuilders<Engine<RustAPI>['build']>>): void;
 declare function editTypescript<N>(edit: DraftCallback<N, DraftBuilders<Engine<TypescriptAPI>['build']>>): void;

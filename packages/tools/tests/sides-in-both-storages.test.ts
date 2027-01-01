@@ -4,8 +4,8 @@
 // corpus files end a block with a comment, so each is read a second time with one
 // on a line of its own before every line that closes a bracket, and at the end.
 import { expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
-import { allGrammars } from '@sittir/codegen/grammars';
+import { createEngine } from '@semmetree/common';
+import { allGrammars } from '@semmetree/codegen/grammars';
 import { languageByName } from '../src/languages.ts';
 import { loadCorpusEntries } from '../src/validate/common.ts';
 

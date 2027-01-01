@@ -4,8 +4,8 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { transpileOverrides } from '../transpile-overrides.ts';
 import { runTreeSitterCliCapturing } from '../tree-sitter-cli.ts';
-import { type GrammarPackage, grammarPackage, layerPath, packageRequire, sittirDirOf } from '../../grammars.ts';
-import { type GrammarName, upstreamPackage } from '@sittir/model/grammars';
+import { type GrammarPackage, grammarPackage, layerPath, packageRequire, semmetreeDirOf } from '../../grammars.ts';
+import { type GrammarName, upstreamPackage } from '@semmetree/model/grammars';
 import { evaluateDsl } from '../../dsl/evaluate.ts';
 
 const copies: string[] = [];
@@ -15,9 +15,9 @@ afterAll(() => {
 });
 
 function packageCopy(name: GrammarName, generatedLayer: boolean): GrammarPackage {
-	const dir = mkdtempSync(join(tmpdir(), `sittir-${name}-`));
+	const dir = mkdtempSync(join(tmpdir(), `semmetree-${name}-`));
 	copies.push(dir);
-	writeFileSync(join(dir, 'grammar.sittir.ts'), '');
+	writeFileSync(join(dir, 'grammar.smtree.ts'), '');
 	if (generatedLayer) writeFileSync(join(dir, 'grammar.bindings.ts'), '');
 	const upstream = dirname(packageRequire(grammarPackage(name)).resolve(`${upstreamPackage(name)}/package.json`));
 	mkdirSync(join(dir, 'node_modules'), { recursive: true });
@@ -32,7 +32,7 @@ describe('transpileOverrides', () => {
 
 	beforeAll(() => {
 		pkg = packageCopy(GRAMMAR, true);
-		outputDir = sittirDirOf(pkg);
+		outputDir = semmetreeDirOf(pkg);
 	});
 
 	it('writes grammar.js as a re-export of the top layer: the generated layer where the package has one', () => {
@@ -41,9 +41,9 @@ describe('transpileOverrides', () => {
 		expect(readFileSync(result.outputPath, 'utf8')).toBe("export { default } from '../grammar.bindings.ts';\n");
 	});
 
-	it('writes grammar.js as a re-export of grammar.sittir.ts where the package has no generated layer', () => {
+	it('writes grammar.js as a re-export of grammar.smtree.ts where the package has no generated layer', () => {
 		const scm = packageCopy('scm', false);
-		expect(readFileSync(transpileOverrides({ package: scm }).outputPath, 'utf8')).toBe("export { default } from '../grammar.sittir.ts';\n");
+		expect(readFileSync(transpileOverrides({ package: scm }).outputPath, 'utf8')).toBe("export { default } from '../grammar.smtree.ts';\n");
 	});
 
 	it('writes package.json as an ES module with tree-sitter metadata', () => {
@@ -71,16 +71,16 @@ describe('transpileOverrides', () => {
 	it("brings a scanner.c that is there up to upstream's, in a package of several grammars too", () => {
 		const typescript = packageCopy('typescript', false);
 		const upstream = dirname(packageRequire(grammarPackage('typescript')).resolve(`${upstreamPackage('typescript')}/package.json`));
-		const scanner = join(sittirDirOf(typescript), 'src', 'scanner.c');
+		const scanner = join(semmetreeDirOf(typescript), 'src', 'scanner.c');
 		mkdirSync(dirname(scanner), { recursive: true });
 		writeFileSync(scanner, '// an older wrapper\n');
 		transpileOverrides({ package: typescript });
 		expect(readFileSync(scanner, 'utf8')).toBe(readFileSync(join(upstream, 'typescript', 'src', 'scanner.c'), 'utf8'));
 	});
 
-	it('throws when grammar.sittir.ts does not exist', () => {
+	it('throws when grammar.smtree.ts does not exist', () => {
 		expect(() => transpileOverrides({ package: grammarPackage('nonexistent-grammar-xyz') })).toThrow(
-			/no grammar\.sittir\.ts/
+			/no grammar\.smtree\.ts/
 		);
 	});
 });
@@ -100,7 +100,7 @@ describe("a package's tracked copy of an upstream scanner", () => {
 	it("is taken in place of upstream's scanner", () => {
 		const { pkg, copy } = withCopy('python', 'scanner.c', `${upstreamPackage('python')} ${installed('python')} src/scanner.c`);
 		transpileOverrides({ package: pkg });
-		expect(readFileSync(join(sittirDirOf(pkg), 'src', 'scanner.c'), 'utf8')).toBe(copy);
+		expect(readFileSync(join(semmetreeDirOf(pkg), 'src', 'scanner.c'), 'utf8')).toBe(copy);
 	});
 
 	it.each([
@@ -120,7 +120,7 @@ describe("a package's tracked copy of an upstream scanner", () => {
 describe('a package whose upstream has no scanner', () => {
 	it('takes its own scanner, which names no upstream version, and the stub where it has none', () => {
 		const pkg = packageCopy('go', false);
-		const written = join(sittirDirOf(pkg), 'src', 'scanner.c');
+		const written = join(semmetreeDirOf(pkg), 'src', 'scanner.c');
 		transpileOverrides({ package: pkg });
 		expect(readFileSync(written, 'utf8')).toContain('tree_sitter_go_external_scanner_scan');
 		writeFileSync(join(pkg.dir, 'scanner.c'), '/* the package\'s own */\n');
@@ -134,23 +134,23 @@ describe('tree-sitter generate runs the grammar entry itself', () => {
 		`const source = (_$: unknown): string => '${literal}';\nexport default grammar({ name: 'probe', rules: { source_file: source } });\n`;
 
 	it('reflects an edit to the entry with no step between the edit and generate', () => {
-		const dir = mkdtempSync(join(tmpdir(), 'sittir-native-esm-'));
+		const dir = mkdtempSync(join(tmpdir(), 'semmetree-native-esm-'));
 		try {
 			const upstream = join(dir, 'node_modules', 'tree-sitter-probe');
 			mkdirSync(upstream, { recursive: true });
 			writeFileSync(join(upstream, 'package.json'), '{"name":"tree-sitter-probe","version":"0.0.0"}');
 			writeFileSync(join(upstream, 'tree-sitter.json'), '{"grammars":[{"name":"probe","file-types":["probe"]}]}');
 			const pkg = grammarPackage('probe', dir);
-			writeFileSync(layerPath(pkg, 'sittir'), entryOf('first'));
+			writeFileSync(layerPath(pkg, 'semmetree'), entryOf('first'));
 			transpileOverrides({ package: pkg });
-			expect(JSON.parse(readFileSync(join(sittirDirOf(pkg), 'tree-sitter.json'), 'utf8')).grammars[0]['file-types']).toEqual(['probe']);
+			expect(JSON.parse(readFileSync(join(semmetreeDirOf(pkg), 'tree-sitter.json'), 'utf8')).grammars[0]['file-types']).toEqual(['probe']);
 			const generatedRule = (): unknown => {
-				const run = runTreeSitterCliCapturing(['generate', '--no-parser'], sittirDirOf(pkg));
+				const run = runTreeSitterCliCapturing(['generate', '--no-parser'], semmetreeDirOf(pkg));
 				expect(run.status, run.stderr).toBe(0);
-				return JSON.parse(readFileSync(join(sittirDirOf(pkg), 'src', 'grammar.json'), 'utf8')).rules.source_file;
+				return JSON.parse(readFileSync(join(semmetreeDirOf(pkg), 'src', 'grammar.json'), 'utf8')).rules.source_file;
 			};
 			expect(generatedRule()).toEqual({ type: 'STRING', value: 'first' });
-			writeFileSync(layerPath(pkg, 'sittir'), entryOf('second'));
+			writeFileSync(layerPath(pkg, 'semmetree'), entryOf('second'));
 			expect(generatedRule()).toEqual({ type: 'STRING', value: 'second' });
 		} finally {
 			rmSync(dir, { recursive: true, force: true });
@@ -199,20 +199,20 @@ export default grammar({
 		expect(names(g.reserved)).toContain('extra_after');
 	}
 
-	it('holds for tree-sitter and for sittir', async () => {
-		const dir = mkdtempSync(join(tmpdir(), 'sittir-list-order-'));
+	it('holds for tree-sitter and for semmetree', async () => {
+		const dir = mkdtempSync(join(tmpdir(), 'semmetree-list-order-'));
 		try {
 			const upstream = join(dir, 'node_modules', 'tree-sitter-probe');
 			mkdirSync(upstream, { recursive: true });
 			writeFileSync(join(upstream, 'package.json'), '{"name":"tree-sitter-probe","version":"0.0.0"}');
 			writeFileSync(join(upstream, 'tree-sitter.json'), '{"grammars":[{"name":"probe","file-types":["probe"]}]}');
 			const pkg = grammarPackage('probe', dir);
-			writeFileSync(layerPath(pkg, 'sittir'), entry);
+			writeFileSync(layerPath(pkg, 'semmetree'), entry);
 			transpileOverrides({ package: pkg });
-			const run = runTreeSitterCliCapturing(['generate', '--no-parser'], sittirDirOf(pkg));
+			const run = runTreeSitterCliCapturing(['generate', '--no-parser'], semmetreeDirOf(pkg));
 			expect(run.status, run.stderr).toBe(0);
-			const ts: Record<string, unknown> = JSON.parse(readFileSync(join(sittirDirOf(pkg), 'src', 'grammar.json'), 'utf8'));
-			const st = (await evaluateDsl(layerPath(pkg, 'sittir'))) as unknown as Record<string, unknown>;
+			const ts: Record<string, unknown> = JSON.parse(readFileSync(join(semmetreeDirOf(pkg), 'src', 'grammar.json'), 'utf8'));
+			const st = (await evaluateDsl(layerPath(pkg, 'semmetree'))) as unknown as Record<string, unknown>;
 			expectOrder(ts);
 			expectOrder(st);
 			expect(names(ts.externals)).toContain('ext_before');
@@ -225,16 +225,16 @@ export default grammar({
 
 describe('a grammar whose upstream tree-sitter name differs from its package name', () => {
 	it('names the grammar upstream’s in tree-sitter.json, package.json, the stub scanner and parser.c, and the package stays its own', () => {
-		const dir = mkdtempSync(join(tmpdir(), 'sittir-parser-name-'));
+		const dir = mkdtempSync(join(tmpdir(), 'semmetree-parser-name-'));
 		try {
 			const upstream = join(dir, 'node_modules', 'tree-sitter-csharp');
 			mkdirSync(upstream, { recursive: true });
 			writeFileSync(join(upstream, 'package.json'), '{"name":"tree-sitter-c-sharp","version":"0.0.0"}');
 			writeFileSync(join(upstream, 'tree-sitter.json'), '{"grammars":[{"name":"c_sharp","file-types":["cs"]}]}');
 			const pkg = grammarPackage('csharp', dir);
-			writeFileSync(layerPath(pkg, 'sittir'), "const source = (_$: unknown): string => 'x';\nexport default grammar({ name: 'c_sharp', rules: { source_file: source } });\n");
+			writeFileSync(layerPath(pkg, 'semmetree'), "const source = (_$: unknown): string => 'x';\nexport default grammar({ name: 'c_sharp', rules: { source_file: source } });\n");
 			transpileOverrides({ package: pkg });
-			const out = sittirDirOf(pkg);
+			const out = semmetreeDirOf(pkg);
 			expect(pkg.name).toBe('csharp');
 			expect(JSON.parse(readFileSync(join(out, 'tree-sitter.json'), 'utf8')).grammars[0]).toMatchObject({ name: 'c_sharp', scope: 'source.c_sharp' });
 			expect(JSON.parse(readFileSync(join(out, 'package.json'), 'utf8'))).toMatchObject({ name: 'tree-sitter-c_sharp', 'tree-sitter': [{ scope: 'source.c_sharp' }] });

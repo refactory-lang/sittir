@@ -3,11 +3,11 @@
  * `rt`, in any spelling on the loose surface) admits them; any other prefix, or none, admits text only. The loose prefix is one of
  * the prefix's spellings, never any string.
  *
- * Compile-time only: `pnpm --filter @sittir/python type-check`.
+ * Compile-time only: `pnpm --filter @semmetree/python type-check`.
  */
 
 import python from '../src/index.ts';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 import type * as T from '../src/types.ts';
 
 const strict = await createEngine(python, { api: 'strict' });

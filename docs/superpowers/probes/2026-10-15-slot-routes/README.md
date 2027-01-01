@@ -29,6 +29,6 @@ release build. The query's walk ("router walk") routes each child on the stack
 through the kind's router, within 10% of the old string compare, while
 `routes_at`, which allocates a `Routed` per node, costs about 25% more.
 
-Run: copy `routes_cost.rs` to `rust/crates/sittir-rust/examples/`, then
-`cargo build --release -p sittir-rust --no-default-features --example routes_cost`
+Run: copy `routes_cost.rs` to `rust/crates/semmetree-rust/examples/`, then
+`cargo build --release -p semmetree-rust --no-default-features --example routes_cost`
 and `target/release/examples/routes_cost <file.rs> 7`.

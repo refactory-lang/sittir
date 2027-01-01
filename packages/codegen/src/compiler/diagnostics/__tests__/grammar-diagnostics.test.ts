@@ -6,7 +6,7 @@ import { join } from 'node:path';
 
 describe('writeGrammarDiagnosticsJson', () => {
 	it('writes an array of diagnostics as JSON with code/severity/location/message/proposal fields', () => {
-		const dir = mkdtempSync(join(tmpdir(), 'sittir-diag-test-'));
+		const dir = mkdtempSync(join(tmpdir(), 'semmetree-diag-test-'));
 		const outPath = join(dir, 'grammar-diagnostics.json');
 		const diagnostics = [
 			{
@@ -28,7 +28,7 @@ describe('writeGrammarDiagnosticsJson', () => {
 	});
 
 	it('writes an empty array when there are no diagnostics', () => {
-		const dir = mkdtempSync(join(tmpdir(), 'sittir-diag-test-'));
+		const dir = mkdtempSync(join(tmpdir(), 'semmetree-diag-test-'));
 		const outPath = join(dir, 'grammar-diagnostics.json');
 		writeGrammarDiagnosticsJson([], outPath);
 		expect(JSON.parse(readFileSync(outPath, 'utf8'))).toEqual([]);

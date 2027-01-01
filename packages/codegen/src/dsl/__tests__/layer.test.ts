@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { describe, expect, it, vi } from 'vitest';
-import { evaluateSittirGrammar, writeSittirGrammarPackage } from '../../__tests__/helpers/sittir-grammar.ts';
+import { evaluateSemmetreeGrammar, writeSemmetreeGrammarPackage } from '../../__tests__/helpers/semmetree-grammar.ts';
 import { evaluateTempGrammar } from '../../__tests__/helpers/temp-grammar.ts';
 import { canonicalGrammar, parserRulesOf } from '../../compiler/canonical-rules.ts';
 import { evaluateRecords } from '../../compiler/diagnostics/grammar-diagnostics.ts';
@@ -13,14 +13,14 @@ import { evaluate, evaluateDsl, evaluatedGrammarOf, generatedLayerDiagnostics, w
 import { evaluatePackage } from '../evaluate-package.ts';
 import type { EvaluatedGrammar } from '../../compiler/types.ts';
 import { grammarPackage, layerPath } from '../../grammars.ts';
-import { BINDINGS_MODULE } from '@sittir/model/grammars';
+import { BINDINGS_MODULE } from '@semmetree/model/grammars';
 import { loadBindingsHash } from '../../bindings/module.ts';
-import { NO_FILE_TYPES } from '@sittir/model/upstream-file-types';
-import { canonical } from '@sittir/model/evaluate-for-derivation';
+import { NO_FILE_TYPES } from '@semmetree/model/upstream-file-types';
+import { canonical } from '@semmetree/model/evaluate-for-derivation';
 import { runTreeSitterCliCapturing, treeSitterCliVersion } from '../../transpile/tree-sitter-cli.ts';
 import { alias, field, match, narrow, preference, rename } from '../dsl-authoring.ts';
 import type { GrammarResult } from '../enrich.ts';
-import type { SymbolRule } from '@sittir/model/grammar-json';
+import type { SymbolRule } from '@semmetree/model/grammar-json';
 import { layerOptions, pendingBase } from '../layer.ts';
 import { layerRecordOf } from '../layer-record.ts';
 import { predictedIdTablesOf } from '../symbol-table.ts';
@@ -104,7 +104,7 @@ export default (await import(${JSON.stringify(layerUrl)})).default;
 `;
 
 function generateWithCli(layerFile: string): { readonly grammarJson: string; readonly events: readonly string[] } {
-	const dir = mkdtempSync(join(tmpdir(), 'sittir-layer-chain-'));
+	const dir = mkdtempSync(join(tmpdir(), 'semmetree-layer-chain-'));
 	try {
 		const log = join(dir, 'events.log');
 		writeFileSync(log, '');
@@ -412,7 +412,7 @@ describe('a config key wire does not know', () => {
 
 describe('a top layer rewritten in the same process', () => {
 	it('evaluates from its current bytes, the bytes the freshness check reads', async () => {
-		const dir = mkdtempSync(join(tmpdir(), 'sittir-rewritten-layer-'));
+		const dir = mkdtempSync(join(tmpdir(), 'semmetree-rewritten-layer-'));
 		try {
 			const base = join(dir, 'base.js');
 			writeFileSync(
@@ -420,7 +420,7 @@ describe('a top layer rewritten in the same process', () => {
 				"module.exports = grammar({ name: 'demo', rules: { source: ($) => repeat($.pair), pair: ($) => seq($.word, ',', $.number), word: () => /[a-z]+/, number: () => /[0-9]+/ } });\n"
 			);
 			const write = (name: string, hash: string): void => {
-				writeSittirGrammarPackage(dir, base, 'demo', '', undefined, { bindings: `generated: true, edits: { pair: { 0: field('${name}') } }` });
+				writeSemmetreeGrammarPackage(dir, base, 'demo', '', undefined, { bindings: `generated: true, edits: { pair: { 0: field('${name}') } }` });
 				appendFileSync(join(dir, BINDINGS_MODULE), `export const hash = ${JSON.stringify(hash)};\n`);
 			};
 			const pairOfTop = async (): Promise<unknown> => (await evaluate(layerPath({ dir }, 'top'), NO_FILE_TYPES)).rules.pair;
@@ -834,7 +834,7 @@ describe('the grammar bindings layer', () => {
 	it.each(['regex', 'scm'])(
 		"completes %s's layer as a base enrich leaves unchanged",
 		async (grammar) => {
-			const evaluated = await evaluateDsl(join(packages, grammar, 'grammar.sittir.ts'));
+			const evaluated = await evaluateDsl(join(packages, grammar, 'grammar.smtree.ts'));
 			const record = layerRecordOf({ grammar: evaluated });
 			expect(record?.depth).toBe(1);
 			expect(record?.diagnostics).not.toContainEqual(expect.objectContaining({ code: 'layer-not-enrich-fixpoint' }));
@@ -844,7 +844,7 @@ describe('the grammar bindings layer', () => {
 
 	it("tree-sitter-c's depth-1 layer is a fixpoint of enrich", async () => {
 		checks.count = 0;
-		const raw = await evaluateSittirGrammar(require.resolve('tree-sitter-c/grammar.js'), 'c', '', undefined, { bindings: '' });
+		const raw = await evaluateSemmetreeGrammar(require.resolve('tree-sitter-c/grammar.js'), 'c', '', undefined, { bindings: '' });
 		expect(raw.layerDiagnostics ?? []).not.toContainEqual(expect.objectContaining({ code: 'layer-not-enrich-fixpoint' }));
 		expect(checks.count).toBeGreaterThan(0);
 	}, 120_000);
@@ -883,7 +883,7 @@ describe('a generated layer checks its fixpoint where it is produced', () => {
 		const dir = mkdtempSync(join(tmpdir(), 'generated-fixpoint-'));
 		try {
 			writeFileSync(join(dir, 'base.js'), "module.exports = grammar({ name: 'demo', extras: ($) => [], rules: { source: ($) => repeat($.word), word: () => /[a-z]+/, program: ($) => repeat(choice($.item, $.a, $.b)), a: ($) => seq('(', $.item), b: ($) => seq('[', $.item), item: ($) => $.word } });\n");
-			writeSittirGrammarPackage(dir, join(dir, 'base.js'), 'demo', '', undefined, { bindings: "generated: true, rules: { pair: ($) => seq(alias($.a, $.shown), alias($.b, $.shown)) }" } as never);
+			writeSemmetreeGrammarPackage(dir, join(dir, 'base.js'), 'demo', '', undefined, { bindings: "generated: true, rules: { pair: ($) => seq(alias($.a, $.shown), alias($.b, $.shown)) }" } as never);
 			const bindings = join(dir, 'grammar.bindings.ts');
 			const evaluated = await evaluateDsl(bindings);
 			expect(evaluated.layerDiagnostics ?? []).not.toContainEqual(expect.objectContaining({ code: 'layer-not-enrich-fixpoint' }));
@@ -897,7 +897,7 @@ describe('a generated layer checks its fixpoint where it is produced', () => {
 		const dir = mkdtempSync(join(tmpdir(), 'generated-shape-'));
 		try {
 			writeFileSync(join(dir, 'base.js'), "module.exports = grammar({ name: 'demo', extras: ($) => [], rules: { source: ($) => repeat($.word), word: () => /[a-z]+/, program: ($) => repeat(choice($.item, $.a, $.b)), a: ($) => seq('(', $.item), b: ($) => seq('[', $.item), item: ($) => $.word } });\n");
-			writeSittirGrammarPackage(dir, join(dir, 'base.js'), 'demo', '', undefined, { bindings: "generated: true, rules: { wrap: ($) => alias(choice($.a, $.b), $.shown) }" } as never);
+			writeSemmetreeGrammarPackage(dir, join(dir, 'base.js'), 'demo', '', undefined, { bindings: "generated: true, rules: { wrap: ($) => alias(choice($.a, $.b), $.shown) }" } as never);
 			const bindings = join(dir, 'grammar.bindings.ts');
 			const evaluated = await evaluateDsl(bindings);
 			expect(evaluated.layerDiagnostics ?? []).not.toContainEqual(expect.objectContaining({ code: 'alias-over-choice' }));
@@ -911,7 +911,7 @@ describe('a generated layer checks its fixpoint where it is produced', () => {
 		const dir = mkdtempSync(join(tmpdir(), 'authored-shape-'));
 		try {
 			writeFileSync(join(dir, 'base.js'), "module.exports = grammar({ name: 'demo', extras: ($) => [], rules: { source: ($) => repeat($.word), word: () => /[a-z]+/, program: ($) => repeat(choice($.item, $.a, $.b)), a: ($) => seq('(', $.item), b: ($) => seq('[', $.item), item: ($) => $.word } });\n");
-			writeSittirGrammarPackage(dir, join(dir, 'base.js'), 'demo', '', undefined, { bindings: "rules: { wrap: ($) => alias(choice($.a, $.b), $.shown) }" } as never);
+			writeSemmetreeGrammarPackage(dir, join(dir, 'base.js'), 'demo', '', undefined, { bindings: "rules: { wrap: ($) => alias(choice($.a, $.b), $.shown) }" } as never);
 			const bindings = join(dir, 'grammar.bindings.ts');
 			const evaluated = await evaluateDsl(bindings);
 			expect((evaluated.layerDiagnostics ?? []).filter((d) => d.code === 'alias-over-choice')).toHaveLength(1);
@@ -925,7 +925,7 @@ describe('a generated layer checks its fixpoint where it is produced', () => {
 		const dir = mkdtempSync(join(tmpdir(), 'authored-fixpoint-'));
 		try {
 			writeFileSync(join(dir, 'base.js'), "module.exports = grammar({ name: 'demo', extras: ($) => [], rules: { source: ($) => repeat($.word), word: () => /[a-z]+/, program: ($) => repeat(choice($.item, $.a, $.b)), a: ($) => seq('(', $.item), b: ($) => seq('[', $.item), item: ($) => $.word } });\n");
-			writeSittirGrammarPackage(dir, join(dir, 'base.js'), 'demo', '', undefined, { bindings: "rules: { pair: ($) => seq(alias($.a, $.shown), alias($.b, $.shown)) }" } as never);
+			writeSemmetreeGrammarPackage(dir, join(dir, 'base.js'), 'demo', '', undefined, { bindings: "rules: { pair: ($) => seq(alias($.a, $.shown), alias($.b, $.shown)) }" } as never);
 			const bindings = join(dir, 'grammar.bindings.ts');
 			const evaluated = await evaluateDsl(bindings);
 			expect((evaluated.layerDiagnostics ?? []).filter((d) => d.code === 'layer-not-enrich-fixpoint')).toHaveLength(1);

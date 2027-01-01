@@ -2,7 +2,7 @@ import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { evaluateSittirGrammar } from '../../__tests__/helpers/sittir-grammar.ts';
+import { evaluateSemmetreeGrammar } from '../../__tests__/helpers/semmetree-grammar.ts';
 import type { RawGrammar } from '../../compiler/types.ts';
 import { lead } from '../../dsl/bind.ts';
 import { match } from '../../dsl/primitives/narrow.ts';
@@ -39,7 +39,7 @@ beforeAll(async () => {
 });
 `
 	);
-	base = await evaluateSittirGrammar(baseModule, 'leadtest');
+	base = await evaluateSemmetreeGrammar(baseModule, 'leadtest');
 	const editsModule = join(dir, 'edits.mjs');
 	writeFileSync(
 		editsModule,
@@ -73,7 +73,7 @@ beforeAll(async () => {
 });
 `
 	);
-	edits = await evaluateSittirGrammar(editsModule, 'leadedits');
+	edits = await evaluateSemmetreeGrammar(editsModule, 'leadedits');
 }, 120_000);
 
 afterAll(() => rmSync(dir, { recursive: true, force: true }));

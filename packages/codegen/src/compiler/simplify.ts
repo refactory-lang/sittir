@@ -1,6 +1,6 @@
-import { NO_FILE_TYPES } from '@sittir/model/upstream-file-types';
-import { CHOICE, DEDENT, INDENT, NEWLINE, PATTERN, SEQ, STRING, SUPERTYPE, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
-import type { AnyRule, RenderRule, SimplifiedRule, ChoiceRule, SeqRule } from '@sittir/model/rule';
+import { NO_FILE_TYPES } from '@semmetree/model/upstream-file-types';
+import { CHOICE, DEDENT, INDENT, NEWLINE, PATTERN, SEQ, STRING, SUPERTYPE, SYMBOL } from '@semmetree/model/rule-types'; // @rule-type-consts
+import type { AnyRule, RenderRule, SimplifiedRule, ChoiceRule, SeqRule } from '@semmetree/model/rule';
 import { isBlank, isSpliceableBareMember, collectFixedLiteral } from '../dsl/rule-patterns.ts';
 import { DiagnosticSink } from '../types/diagnostics.ts';
 import { flatten } from './flatten.ts';
@@ -261,7 +261,7 @@ export function computeSimplifiedRules(ctx: SimplifyCtx): Record<string, Simplif
 		const canonical = fuseHeadRepeatLists(flatten(canonicalizeSeqOfLeaves(rule)));
 		canonicalized[kind] = source === undefined ? canonical : withKindFacts(canonical, source);
 	}
-	if (codegenSwitch('SITTIR_ASSERT_UNIVERSAL_SHAPE') === '1') {
+	if (codegenSwitch('SMTREE_ASSERT_UNIVERSAL_SHAPE') === '1') {
 		for (const [kind, rule] of Object.entries(canonicalized)) {
 			assertUniversalShapeRule(rule, kind);
 		}

@@ -2,16 +2,16 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSyn
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
-import { allGrammars, REPO_ROOT } from '@sittir/codegen/grammars';
+import { allGrammars, REPO_ROOT } from '@semmetree/codegen/grammars';
 import { parseTypeCheckDiagnostics, tsrsOutput } from '../../codegen/src/typecheck.ts';
 import { loadNodeModel } from '../src/validate/common.ts';
 
 const project = mkdtempSync(join(tmpdir(), 'declaration-names-'));
 afterAll(() => rmSync(project, { recursive: true, force: true }));
-mkdirSync(join(project, 'node_modules/@sittir'), { recursive: true });
+mkdirSync(join(project, 'node_modules/@semmetree'), { recursive: true });
 const packages = ['common', 'types', ...allGrammars()];
-for (const name of packages) symlinkSync(join(REPO_ROOT, 'packages', name), join(project, 'node_modules/@sittir', name));
-const dependencies = Object.fromEntries(packages.map((name) => [`@sittir/${name}`, '*']));
+for (const name of packages) symlinkSync(join(REPO_ROOT, 'packages', name), join(project, 'node_modules/@semmetree', name));
+const dependencies = Object.fromEntries(packages.map((name) => [`@semmetree/${name}`, '*']));
 writeFileSync(join(project, 'package.json'), JSON.stringify({ type: 'module', dependencies }));
 
 /** One exported function per slot of every kind, built and parsed, each returning what the slot reads as. */
@@ -36,7 +36,7 @@ function compile(name: string, skipLibCheck: boolean) {
 describe.each(allGrammars())('a project that exports a read of every slot of %s', (grammar) => {
 	it('writes declarations for all of them, each type by a name its packages export', async () => {
 		const reads = await readsOf(grammar);
-		writeFileSync(join(project, `${grammar}.ts`), [`import ${grammar} from '@sittir/${grammar}';`, ...reads, ''].join('\n'));
+		writeFileSync(join(project, `${grammar}.ts`), [`import ${grammar} from '@semmetree/${grammar}';`, ...reads, ''].join('\n'));
 		const diagnostics = compile(grammar, true);
 		const unnamed = diagnostics.map(({ head, message }) => /(?:reference to|using name) '(\w+)'/.exec(message)?.[1] ?? head);
 		expect([...new Set(unnamed)].sort()).toEqual([]);
@@ -47,9 +47,9 @@ describe.each(allGrammars())('a project that exports a read of every slot of %s'
 
 it('names recursive narrowings through the grammar namespace in inferred declarations', () => {
 	const source = [
-		"import rust from '@sittir/rust';",
-		"import python from '@sittir/python';",
-		"import { createEngine } from '@sittir/common';",
+		"import rust from '@semmetree/rust';",
+		"import python from '@semmetree/python';",
+		"import { createEngine } from '@semmetree/common';",
 		'const ir = (await createEngine(rust)).build;',
 		"export const path = ir.useDeclaration({ argument: 'x' }).argument();",
 		'export function expression(call: rust.CallExpression.Parsed) { return call.function(); }',

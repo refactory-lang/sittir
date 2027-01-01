@@ -6,13 +6,13 @@
 // breaks, each spelled the other way round, and are the same text otherwise;
 // and where the source's line ends are the render's, each break is spelled so.
 import { afterAll, describe, expect, it, vi } from 'vitest';
-import { createEngine } from '@sittir/common';
-import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
+import { createEngine } from '@semmetree/common';
+import { FULL_PIPELINE_TIMEOUT } from '@semmetree/model/timeouts';
 import { languageByName } from '../src/languages.ts';
 import { loadCorpusEntries } from '../src/validate/common.ts';
 import { releaseTrackedEngines } from './helpers/track-engines.ts';
 
-vi.mock('@sittir/common', async (importOriginal) => (await import('./helpers/track-engines.ts')).trackingEngines(await importOriginal<typeof import('@sittir/common')>()));
+vi.mock('@semmetree/common', async (importOriginal) => (await import('./helpers/track-engines.ts')).trackingEngines(await importOriginal<typeof import('@semmetree/common')>()));
 afterAll(releaseTrackedEngines);
 
 const GRAMMARS = ['rust', 'typescript', 'python', 'java', 'csharp', 'go', 'scm', 'regex'] as const;

@@ -1,4 +1,4 @@
-import type { NodeModelRecord, NodeModelSlot } from '@sittir/model/node-model';
+import type { NodeModelRecord, NodeModelSlot } from '@semmetree/model/node-model';
 
 interface ValueSketch {
 	readonly kind: 'node-ref' | 'terminal';

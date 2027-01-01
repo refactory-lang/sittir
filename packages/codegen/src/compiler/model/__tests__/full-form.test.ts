@@ -1,10 +1,10 @@
 import { diagnosePredicted } from '../../../__tests__/helpers/linked.ts';
 import { createRequire } from 'node:module';
 import { describe, expect, it } from 'vitest';
-import { evaluateSittirGrammar } from '../../../__tests__/helpers/sittir-grammar.ts';
+import { evaluateSemmetreeGrammar } from '../../../__tests__/helpers/semmetree-grammar.ts';
 import { compileGrammar } from '../../compile.ts';
 import { grammarPackage } from '../../../grammars.ts';
-import { SEQ } from '@sittir/model/rule-types'; // @rule-type-consts
+import { SEQ } from '@semmetree/model/rule-types'; // @rule-type-consts
 import { stampFullForms } from '../full-form.ts';
 import { AbstractAssembledCompound, storageNodeOf } from '../node-map.ts';
 import type { NodeMap } from '../../types.ts';
@@ -70,7 +70,7 @@ describe('full form stamp', () => {
 	}, COMPILE_TIMEOUT);
 
 	it('takes the literal runs around an enum that is the whole content', async () => {
-		const raw = await evaluateSittirGrammar(require.resolve('tree-sitter-go/grammar.js'), 'go');
+		const raw = await evaluateSemmetreeGrammar(require.resolve('tree-sitter-go/grammar.js'), 'go');
 		const { nodeMap } = diagnosePredicted(raw);
 		expect(fullFormOf(nodeMap, 'rune_literal_arm2_arm5')).toEqual({ open: { texts: ["'\\"] }, close: { texts: ["'"] } });
 		const runeNode = nodeMap.nodes.get('rune_literal_arm2_arm5');

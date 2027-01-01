@@ -1,6 +1,6 @@
 # `packages/model/src` — Glossary
 
-The facts codegen shares with the runtime. `@sittir/common` forwards each one from the subpath the runtime and generated code import it from.
+The facts codegen shares with the runtime. `@semmetree/common` forwards each one from the subpath the runtime and generated code import it from.
 
 ### `packages/model/src/arms.ts::armsDiffer`
 
@@ -24,7 +24,7 @@ The id the blank arm stores and crosses as: 0, which no parser kind holds. The b
 
 ### `packages/model/src/delimiter.ts::Delimiter`
 
-The bitflag encoding of a separated list's optional flanks: the wire's `_delimiter` key and a list factory's `delimiter` option. `Leading` and `Trailing` are one bit each, `Both` is their union and `None` is zero. Mandatory flanks are template text and never encoded, so a list slot admits exactly the members for the flanks its grammar makes optional. The values are the same for every grammar, so this is the only declaration: generated code, the codegen render-options emitter and tools all import it from `@sittir/common/utils`. It is written as a `const` object with a type and a type-only namespace of the same name, so `Delimiter.None` works as a value and as a type without a TypeScript `enum`.
+The bitflag encoding of a separated list's optional flanks: the wire's `_delimiter` key and a list factory's `delimiter` option. `Leading` and `Trailing` are one bit each, `Both` is their union and `None` is zero. Mandatory flanks are template text and never encoded, so a list slot admits exactly the members for the flanks its grammar makes optional. The values are the same for every grammar, so this is the only declaration: generated code, the codegen render-options emitter and tools all import it from `@semmetree/common/utils`. It is written as a `const` object with a type and a type-only namespace of the same name, so `Delimiter.None` works as a value and as a type without a TypeScript `enum`.
 
 ### `packages/model/src/error-kind.ts::ERROR_KIND_ID`
 
@@ -107,7 +107,7 @@ One entry of `resolutions.json` as the derivation writes it: the AddConflict set
 
 ### `packages/model/src/conflict-resolutions.ts::ConflictResolutionsFile`
 
-The shape of `.sittir/resolutions.json`: two `ResolutionSection`s. The top-level one holds the base sets, derived against the grammar without its bindings and named in base names. `bound` holds the sets only the bound grammar needs, derived against the bound grammar and named in bound names. One store keeps both, so a grammar imports one file and the driver writes through one writer.
+The shape of `.smtree/resolutions.json`: two `ResolutionSection`s. The top-level one holds the base sets, derived against the grammar without its bindings and named in base names. `bound` holds the sets only the bound grammar needs, derived against the bound grammar and named in bound names. One store keeps both, so a grammar imports one file and the driver writes through one writer.
 
 ### `packages/model/src/conflict-resolutions.ts::ResolutionSection`
 
@@ -610,7 +610,7 @@ The modifiers a container sets on an element of `kind`: its `sets.modifiers`, un
 
 ### `packages/model/src/portable-seats.ts::modifierSeatsOf`
 
-The seats that wrap a node of `kind` given on its own, so that it carries the modifiers its seats' containers set on it. For each seat that holds `kind`, the chain of containers runs from the outermost one that sets a modifier on `kind` (`setsOn`) inward, and each distinct chain (`containersKey`) is kept once, in the seat it was found in, narrowed to `kind`. The seat's own place (`at`) is kept because an arm may build its container itself (`mountHolderOf`). A chain whose outermost container is built only inside its holder is left out: one with no builder of its own, one mounted on the holder, or one flattened into it. A modifier only such a chain sets is therefore refused at the root, never built as something other than a node. The build takes its root placings from it (`emitPortableModule`), so a structure whose modifier the read lifted from a container builds back in that container: rust's `a!();` reads `expression.call.macro` with `terminated` and builds back as the statement that holds the call. It and `setsOn` import nothing: each parameter is typed by the members the function reads, and the seats it returns are the caller's own. The pinned emitter types its table input from the checkout's build table while a model module it imports resolves `@sittir/types` to the pinned build, so a model function typed by `PortableSeat` would read the pin's older seat there and hand the emitter seats of the wrong type.
+The seats that wrap a node of `kind` given on its own, so that it carries the modifiers its seats' containers set on it. For each seat that holds `kind`, the chain of containers runs from the outermost one that sets a modifier on `kind` (`setsOn`) inward, and each distinct chain (`containersKey`) is kept once, in the seat it was found in, narrowed to `kind`. The seat's own place (`at`) is kept because an arm may build its container itself (`mountHolderOf`). A chain whose outermost container is built only inside its holder is left out: one with no builder of its own, one mounted on the holder, or one flattened into it. A modifier only such a chain sets is therefore refused at the root, never built as something other than a node. The build takes its root placings from it (`emitPortableModule`), so a structure whose modifier the read lifted from a container builds back in that container: rust's `a!();` reads `expression.call.macro` with `terminated` and builds back as the statement that holds the call. It and `setsOn` import nothing: each parameter is typed by the members the function reads, and the seats it returns are the caller's own. The pinned emitter types its table input from the checkout's build table while a model module it imports resolves `@semmetree/types` to the pinned build, so a model function typed by `PortableSeat` would read the pin's older seat there and hand the emitter seats of the wrong type.
 
 ### `packages/model/src/portable-seats.ts::mountHolderOf`
 
@@ -706,16 +706,16 @@ A claim's own test narrows what its slots hold, and so does the failure of a cla
 
 The flag that picks the form a route's steps build through, and the state the route needs it in. A flag's preset whose every step names a builder places that form, as rust's kind-tested `negative` places `impl_item_negative_clause` at an impl's `trait`; the last step's builder may stand on the preset itself, as go's `define` places `range_clause_define` at a `for`'s `clause`. A route whose steps start at the same keys through the same builders needs the flag `set`; one whose steps reach those keys through another builder needs it unset, since one step holds one form. A preset with a step that names no builder places a keyword, not a form, and decides nothing. It imports nothing: each parameter is typed by the members it reads, so each caller passes its own steps. The table emitter does not report two owners as undecided when a flag tells them apart (`portable-owner-undecided`).
 
-### `packages/model/src/wire.ts::SittirRuleFn`
+### `packages/model/src/wire.ts::SemmetreeRuleFn`
 
 ```text
 // LOOSE-INTERNAL / NARROW-PUBLIC split (Phase-4 resolution to the
 // contravariance wall):
 //
-// `SittirRuleFn` is the INTERNAL rules-map element type. wire's own builder
+// `SemmetreeRuleFn` is the INTERNAL rules-map element type. wire's own builder
 // fns — `makeDeferredContentFn`, `buildPatchedParentFn`, `wiredPatchedParent`,
 // `patternReplacingRuleFn`, and auto-groups' `makeStaticRuleFn` — return
-// sittir's dual-runtime raw rule shapes (lowercase + sittir-only variants,
+// semmetree's dual-runtime raw rule shapes (lowercase + semmetree-only variants,
 // heterogeneous literals, typed `unknown`/`RuntimeRule`), BROADER than
 // tree-sitter's `RuleOrLiteral`, so the return MUST stay `unknown`.
 //
@@ -726,7 +726,7 @@ The flag that picks the form a route's steps build through, and the state the ro
 // to `$: unknown` (function params are contravariant — `unknown` demands the
 // fn accept anything, which a `GrammarSymbols`-typed `$` does not). With
 // `$: unknown` the narrow public fns wouldn't flow into
-// `WireContext.rules: Record<string, SittirRuleFn>` without a cast; `$: any`
+// `WireContext.rules: Record<string, SemmetreeRuleFn>` without a cast; `$: any`
 // lets them flow with zero cast. The internal machinery still consumes this
 // loose type unchanged.
 ```
@@ -739,7 +739,7 @@ A replacing entry's function form, `($, member) => rule`: it receives the layer'
 
 ```text
 /** SYMBOL leaf — structurally mirrors tree-sitter's ambient `SymbolRule<Name>`
- *  (`{ type: 'SYMBOL'; name: Name }`). Defined as sittir's OWN interface,
+ *  (`{ type: 'SYMBOL'; name: Name }`). Defined as semmetree's OWN interface,
  *  not an alias of the ambient type: this module names its shapes
  *  `<X>Rule`, so a local alias called `SymbolRule` would shadow the ambient
  *  one and refer to itself. */
@@ -833,7 +833,7 @@ The `EOF` node tree-sitter's grammar.json holds for `eof()`.
 
 A rule's cardinality and optionality: `optional` (from `optional(X)`, `T | undefined`), `single` (no wrapper, `T`; a rule that carries no multiplicity is single), `array` (from `repeat(X)`, `readonly T[]`) and `nonEmptyArray` (from `repeat1(X)`, `NonEmptyArray<T>`). A slot value's multiplicity (codegen's `NodeRef.multiplicity`) takes the same values with the same meaning. When a wrapper is pushed down onto a rule, the rule's multiplicity records what the wrapper meant. Codegen re-exports it from `types/rule.ts`.
 
-The module imports nothing. Codegen's pinned readers reach it through `types/rule.ts`, and the pinned-types guard (`check-pinned-types`) admits a workspace `@sittir` file into their program only while it imports nothing. Tree-sitter's run of a grammar loads it too, through `types/rule.ts`, so `@sittir/common/multiplicity` resolves to the source file, not `dist`.
+The module imports nothing. Codegen's pinned readers reach it through `types/rule.ts`, and the pinned-types guard (`check-pinned-types`) admits a workspace `@semmetree` file into their program only while it imports nothing. Tree-sitter's run of a grammar loads it too, through `types/rule.ts`, so `@semmetree/common/multiplicity` resolves to the source file, not `dist`.
 
 ### `packages/model/src/multiplicity.ts::isRepeatedMultiplicity`
 
@@ -1453,7 +1453,7 @@ emitter produces it today; the `'error'` / `'warning'` vocabulary plus the
  *
  * Each constant is exactly its tag value (`SEQ === 'SEQ'`). The `Rule`
  * union in `rule.ts` derives its `type` fields from these via `typeof SEQ`.
- * (UPPERCASE: sittir's IR uses tree-sitter's discriminant case.)
+ * (UPPERCASE: semmetree's IR uses tree-sitter's discriminant case.)
  *
  * DEPRECATED: this const-string layer violates `AGENTS.md` §"Rule type
  * discrimination" — the `Rule` union is meant to be the single source of truth,
@@ -1586,7 +1586,7 @@ The fewest items a repeated position takes when its rule needs two: 2 on a list 
 ### `packages/model/src/rule.ts::SupertypeRule::declared`
 
 `true` when the grammar's `supertypes` names this kind: upstream,
-enrich-minted, or added in `grammar.sittir.ts`. Link stamps it where it
+enrich-minted, or added in `grammar.smtree.ts`. Link stamps it where it
 builds the rule (`classifyHiddenChoiceRule`); a hidden choice that is a
 supertype only by shape has none.
 
@@ -1670,7 +1670,7 @@ A literal aliased to a named symbol carries `aliasedTo` and `aliasedToId`, the p
 // `TokenRule`'s `immediate: true` — so a dedup/equality check running during
 // enrich (e.g. dsl/rule-patterns.ts's `rulesEqual`, which dispatches purely on
 // `type`) sees the SAME distinct tag under both runtimes, matching tree-sitter's
-// CLI-runtime `token.immediate()` which was never foldable to sittir's shape in
+// CLI-runtime `token.immediate()` which was never foldable to semmetree's shape in
 // the first place. The compile boundary (`canonicalRuleTree`) folds every
 // IMMEDIATE_TOKEN into `TokenRule` + `immediate: true`, matching what the
 // compiler pipeline (Link onward) already expects — see docs/glossary/compiler-model.md's `NodeRef.immediate`.
@@ -1687,7 +1687,7 @@ A literal aliased to a named symbol carries `aliasedTo` and `aliasedToId`, the p
 // precedence wrapping is visible to enrich's minting decisions under BOTH
 // runtimes identically. `enrich`'s existing `applyClauseHoist` already
 // descends through this exact shape and threads `ambientPrec` — that path
-// was previously dead on sittir's own runtime because sittir's `prec` never
+// was previously dead on semmetree's own runtime because semmetree's `prec` never
 // produced a shape it could match. Downstream phases (Link onward) never see
 // these — every remaining Prec*Rule collapses back to its content once
 // enrich's minting pass completes.
@@ -2140,16 +2140,16 @@ Every key in the `reparseHosts` block's `hosts`, `priority` and `gated` must nam
  * catalog exists yet (grammar.js runs before parser.c is generated):
  * `selfReferentialFoldOf` reads it on a self-reference's name, and
  * `parserHiddenOf` falls back to it for a name with no catalog row. Distinct from
- * `RuleBase.hidden` (sittir's own PUBLISHED visibility fact, stamped by
+ * `RuleBase.hidden` (semmetree's own PUBLISHED visibility fact, stamped by
  * link from the parser catalog): a
  * symbol occurrence is parser-hidden purely by its name, independent of
- * whatever visibility sittir later publishes the rule under.
+ * whatever visibility semmetree later publishes the rule under.
  */
 ```
 
 ### `packages/model/src/rule-patterns.ts::GrammarRecord`
 
-A grammar, a rule or any grammar sub-record as untyped JSON-like data. The bind functions and the effect table take the evaluated grammar this way, since they run on what `grammar()` returned, before sittir types any of it. The grammar bindings walk the base grammar as the same type.
+A grammar, a rule or any grammar sub-record as untyped JSON-like data. The bind functions and the effect table take the evaluated grammar this way, since they run on what `grammar()` returned, before semmetree types any of it. The grammar bindings walk the base grammar as the same type.
 
 ### `packages/model/src/rule-patterns.ts::isRecord`
 
@@ -2267,7 +2267,7 @@ The model kind a catalog row names: an alias row's display name, a renamed row's
 
 ### `packages/model/src/symbol-table.ts::findOwnKindEntry`
 
-The catalog row whose model kind is exactly `kind` (`findEntryForKindName`, then `modelKindOfEntry` must agree), or `undefined` for a name with no row. Whether any row owns `kind` is one lookup in a per-catalog `modelKind → row` index (`modelKindOwner`), so a rowless name returns without scanning the catalog. A kind that some row names as its model kind but that the resolution chain misses throws: a rowless fallback (the leading-underscore name rule) is only for synthetic grammars and sittir mints, never for a kind the catalog owns.
+The catalog row whose model kind is exactly `kind` (`findEntryForKindName`, then `modelKindOfEntry` must agree), or `undefined` for a name with no row. Whether any row owns `kind` is one lookup in a per-catalog `modelKind → row` index (`modelKindOwner`), so a rowless name returns without scanning the catalog. A kind that some row names as its model kind but that the resolution chain misses throws: a rowless fallback (the leading-underscore name rule) is only for synthetic grammars and semmetree mints, never for a kind the catalog owns.
 
 ### `packages/model/src/symbol-table.ts::modelKindOwner`
 
@@ -2314,7 +2314,7 @@ The kinds a slot holds: the distinct names (`valueNameOf`) of its node-reference
 ### `packages/model/src/grammars.ts::BASE_ENTRY`
 
 The per-package file that names the upstream grammar (`base.ts`). It is the
-one place a grammar's upstream package is written down: `grammar.sittir.ts`
+one place a grammar's upstream package is written down: `grammar.smtree.ts`
 imports the base from it, and the shape emitter reads its `import raw from
 '<upstream grammar.js>'` line to find the matching `src/grammar.json`, so a
 grammar's runtime base and its type-level shape cannot name different sources.
@@ -2340,7 +2340,7 @@ The dependency name a grammar package declares for its upstream tree-sitter gram
 
 ### `packages/model/src/grammars.ts::UPSTREAM_WASM`
 
-The upstream judge's file name in a grammar's `.sittir` directory, shared by the regen that writes it and the validators that read it.
+The upstream judge's file name in a grammar's `.smtree` directory, shared by the regen that writes it and the validators that read it.
 
 ### `packages/model/src/grammars.ts::GRAMMAR_ENTRY`
 
@@ -2348,11 +2348,11 @@ The file name of a package's authored layer, layer 1, and the marker that makes 
 
 ### `packages/model/src/grammars.ts::BINDINGS_MODULE`
 
-The file name of a package's generated layer, beside its `grammar.sittir.ts`. `bindings-inventory --write` writes it from `bindings.scm` and the vocabulary (`bindings/module.ts::printBindingsModule`); where it exists it is the package's top layer.
+The file name of a package's generated layer, beside its `grammar.smtree.ts`. `bindings-inventory --write` writes it from `bindings.scm` and the vocabulary (`bindings/module.ts::printBindingsModule`); where it exists it is the package's top layer.
 
 ### `packages/model/src/grammars.ts::GRAMMAR_LAYERS`
 
-The layers a package's grammar is evaluated at: `sittir`, the authored layer 1, and `top`, the layer tree-sitter and codegen build from. Each names one file (`layerPath`), so choosing a layer is choosing the file to import; nothing in the environment changes what a file evaluates to.
+The layers a package's grammar is evaluated at: `semmetree`, the authored layer 1, and `top`, the layer tree-sitter and codegen build from. Each names one file (`layerPath`), so choosing a layer is choosing the file to import; nothing in the environment changes what a file evaluates to.
 
 ### `packages/model/src/grammars.ts::NATIVE_LOADER`
 
@@ -2368,7 +2368,7 @@ The oldest Node every package declares in `engines.node`, the generated and boot
 
 ### `packages/model/src/grammars.ts::BUN_ENGINES`
 
-The oldest Bun every package declares in `engines.bun`, beside `NODE_ENGINES`: the oldest version sittir is tested on.
+The oldest Bun every package declares in `engines.bun`, beside `NODE_ENGINES`: the oldest version semmetree is tested on.
 
 ### `packages/model/src/grammars.ts::grammarTypePrefix`
 
@@ -2388,7 +2388,7 @@ Where a grammar package keeps its generated portable reader, beside the build mo
 
 ### `packages/model/src/portable-read-table.ts::PortableReadTable`
 
-How a grammar's nodes read as vocabulary paths: the kinds of each path, each kind's read entries in read order, the facts its container spells, the text of each fixed kind, the literal kinds (whose text is a value and not a word of the language), and the modifier plans of each kind and slot. Codegen writes it to `.sittir/portable-read-table.json` beside the build table, emits the path, guard, query and reader modules from it, and tools and tests read it. Nothing a package ships reads it.
+How a grammar's nodes read as vocabulary paths: the kinds of each path, each kind's read entries in read order, the facts its container spells, the text of each fixed kind, the literal kinds (whose text is a value and not a word of the language), and the modifier plans of each kind and slot. Codegen writes it to `.smtree/portable-read-table.json` beside the build table, emits the path, guard, query and reader modules from it, and tools and tests read it. Nothing a package ships reads it.
 
 ### `packages/model/src/portable-read-table.ts::PortablePath`
 
@@ -2424,7 +2424,7 @@ Where a grammar package keeps what its queries ask of the vocabulary: `portable/
 
 ### `packages/model/src/grammars.ts::PORTABLE_READ_TABLE_FILE`
 
-The file in `.sittir` that holds a grammar's read table (`PortableReadTable`).
+The file in `.smtree` that holds a grammar's read table (`PortableReadTable`).
 
 ### `packages/model/src/grammars.ts::PORTABLE_PATHS_FILE`
 
@@ -2531,7 +2531,7 @@ Names word lists. A list equal to a known one gets that one's name, a new one th
 
 ### `packages/model/src/portable-table.ts::builtSteps`
 
-The steps of a route or a preset that a build fills: every step but a `flatten` one. A flattened step's kind has no builder, so its holder takes the next step's key in its own input. The build's frames descend through these steps, and the build table's route-conflict check compares them. The generated build's emitter keeps the same one-line filter for a preset's steps, since the pinned emitter imports nothing from `@sittir/common`; the generated-build parity test holds the two equal.
+The steps of a route or a preset that a build fills: every step but a `flatten` one. A flattened step's kind has no builder, so its holder takes the next step's key in its own input. The build's frames descend through these steps, and the build table's route-conflict check compares them. The generated build's emitter keeps the same one-line filter for a preset's steps, since the pinned emitter imports nothing from `@semmetree/common`; the generated-build parity test holds the two equal.
 
 ### `packages/model/src/portable-table.ts::TextPick`
 
@@ -2951,7 +2951,7 @@ The text of `false`.
 
 ### `packages/model/src/portable-table.ts::PortableValueBuild::text`
 
-The path that builds a text: the default form the vocabulary declares directly under this one (`VocabularyKind::defaultForm`), where it builds at the root. `identifier` builds `'x'` as `identifier.simple`. Two default forms under one path fail generation with `portable-default-form-twice`.
+The path that builds a text: the default form the vocabulary names right under this one (`vocabulary.ts::headOf`), where it builds at the root. `identifier` builds `'x'` as `identifier.simple`.
 
 ### `packages/model/src/portable-table.ts::FoldedKinds`
 
@@ -3040,6 +3040,10 @@ By delimiter token kind id, the facets of each delimiter token that carry meanin
 ### `packages/model/src/portable-table.ts::PortableBuildTable::tokens`
 
 By kind id, the kinds whose read can be kept whole as `opaque`. A lexed token the external scanner makes from no rule of the grammar's own, its interior authored under `renderAs` (`AssembledLexedPattern::renderOnly`), is listed with no accessors: its text can fail that interior, and then it reads verbatim. Each holder of such a token that never reads by itself is listed with the accessors of the slots that can hold one: python's `string`, whose `string_start` the scanner reads with a prefix like `bf` outside the prefix enum, and rust's `raw_string_literal`. A token with a claim of its own, as rust's float literal, lists no holder: it is kept whole by itself, and the node around it still reads. A token the grammar writes as its own rule is never listed, even when the externals list holds it, as typescript's `escape_sequence` is: no scanner emits one, so its rule is its interior and its text cannot fail it. The portable reader keeps a listed kind's node raw when it, or an item at one of its accessors, reads verbatim, and throws on a verbatim token of a kind not listed (`emitPortableProjection`); a kind listed here gains the `opaque` raw arm in its read type.
+
+### `packages/model/src/portable-table.ts::PortableNameParts`
+
+How `build.identifier` builds a qualified name from several names: the `path` it builds and that path's two members, the path of a plain name and its kinds, and `most` where only that many names fit. The slots read it too, to turn a name of plain parts into the kind they hold.
 
 ### `packages/model/src/portable-table.ts::PortableDelimiterToken`
 

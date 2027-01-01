@@ -1,8 +1,8 @@
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
-import { allGrammars, grammarPackage, grammarPackageDir, topLayerPath } from '@sittir/codegen/grammars';
-import { BINDINGS_MODULE } from '@sittir/model/grammars';
+import { createEngine } from '@semmetree/common';
+import { allGrammars, grammarPackage, grammarPackageDir, topLayerPath } from '@semmetree/codegen/grammars';
+import { BINDINGS_MODULE } from '@semmetree/model/grammars';
 
 // No slot and no option takes a symbol, so a call that returns has ignored it.
 const extra = Symbol('extra');

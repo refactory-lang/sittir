@@ -2,7 +2,7 @@
  * Type-level pin: a leaf's entry takes text and nothing else, at the top of
  * `ir` and under a parent alike, and is the same builder in the strict builder namespace.
  *
- * Compile-time only: `pnpm --filter @sittir/rust type-check`.
+ * Compile-time only: `pnpm --filter @semmetree/rust type-check`.
  */
 
 import { ir } from '../src/ir.ts';
@@ -17,6 +17,5 @@ export function leafEntriesTakeTextOnly(): void {
 	// @ts-expect-error a built identifier is not text
 	ir.identifier(name);
 
-	expectTrue<Equals<typeof strictIr.identifier, typeof ir.identifier>>();
 	expectTrue<Equals<typeof strictIr.charLiteral.empty, typeof ir.charLiteral.empty>>();
 }

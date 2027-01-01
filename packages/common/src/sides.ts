@@ -1,9 +1,9 @@
-import type { AnyUntypedNode, NodeTrivia, TriviaEntry, TriviaFacts, UnitSidesWire, WireNode } from '@sittir/types';
+import type { AnyUntypedNode, NodeTrivia, TriviaEntry, TriviaFacts, UnitSidesWire, WireNode } from '@semmetree/types';
 import { builtLeafOf, arenaRefOf, refuseReleasedLeaf, siteOf } from './built-ref.ts';
 import { refuseArenaEntries, sideEntryOf, type Arena } from './built-arena.ts';
-import { engineOf, hydrateOn, hydrateStored, inEngine, NO_ENGINE, type EngineHandle, type TreeEngineHandle } from './engine-scope.ts';
+import { engineOf, handleOf, hydrateOn, hydrateStored, inEngine, NO_ENGINE, type EngineHandle, type TreeEngineHandle } from './engine-scope.ts';
 import { HANDLE, isObjectNode, type ObjectLink } from './handle.ts';
-import { PLAIN_KINDS, refuseErrorEntry, setTriviaOf, setUnitSides, sideEntries, sitedLeaf, toNodeData, triviaOf, unitSideEntries, writtenSides, type SideEntries } from './node-data.ts';
+import { PLAIN_KINDS, refuseErrorEntry, setTriviaOf, setUnitSides, sideEntries, sidesOf, sitedLeaf, toNodeData, triviaOf, unitSideEntries, writtenSides, type SideEntries } from './node-data.ts';
 import { objectsOf } from './object-storage.ts';
 import { isCoordinate, type TreeHandle, type TriviaSideName } from './read.ts';
 import { snapshotOf } from './snapshot.ts';
@@ -83,6 +83,11 @@ export function sideRead(node: object, handle: EngineHandle | undefined, side: T
 	if (handle === undefined) throw new Error(NO_ENGINE);
 	if (side === 'inner') refuseInner(node, handle.current.trivia);
 	return entryViews(node, handle, sideEntries(node, side), side);
+}
+
+export function sidesRead(node: object): TriviaSides<TriviaEntry> | undefined {
+	const held = sidesOf(node);
+	return held === undefined ? undefined : mapTriviaEntries(held as TriviaSides<TriviaEntry>, (_entries, side) => sideRead(node, handleOf(node), side));
 }
 
 export function unitSideRead(node: object, handle: EngineHandle, slot: string, item: number, side: TriviaSideName): readonly TriviaEntry[] {

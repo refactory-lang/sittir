@@ -1,6 +1,6 @@
 # `packages/tools/src/inventory` — Function Glossary
 
-The bindings inventory: `sittir tool bindings-inventory`. It reads each grammar's `packages/<grammar>/bindings.scm` through `@sittir/scm` and each grammar's slot model, checks that the bindings compile against the grammar's parser, and derives the vocabulary the bindings imply through codegen's derivation (`packages/codegen/src/bindings/`): its kinds, members, refinements and the members the language context types. The vocabulary under `packages/types/src/vocabulary/` is authored, but for its flags module, which the inventory writes from the vocabulary's `Flag` declarations; `--check` reports where the vocabulary and the derivation disagree, and each disagreement is fixed on the side that is wrong, a feature extending the vocabulary or a binding dropping a claim.
+The bindings inventory: `semmetree tool bindings-inventory`. It reads each grammar's `packages/<grammar>/bindings.scm` through `@semmetree/scm` and each grammar's slot model, checks that the bindings compile against the grammar's parser, and derives the vocabulary the bindings imply through codegen's derivation (`packages/codegen/src/bindings/`): its kinds, members, refinements and the members the language context types. The vocabulary under `packages/types/src/vocabulary/` is authored, but for its flags module, which the inventory writes from the vocabulary's `Flag` declarations; `--check` reports where the vocabulary and the derivation disagree, and each disagreement is fixed on the side that is wrong, a feature extending the vocabulary or a binding dropping a claim.
 
 ---
 
@@ -42,7 +42,7 @@ Each vocabulary path's members as the grammar-bindings derivation reads them: ev
 
 ### `packages/tools/src/inventory/index.ts::bindingsModule`
 
-The one writer of a grammar's `grammar.bindings.ts`: its binding facts read from `bindings.scm` by the pinned reader (`@sittir/codegen/bindings::readBindings`), the grammar bindings derived from them against layer 1 (`evaluateGrammar` with `unbound`) and placed in layer 1's own rules (`evaluatePackageLayer` with `unbound`), each vocabulary path's members (`vocabularySlots`) and each claimed kind's member routes over layer 1's model (`compileNodeMap` with `unbound`, `buildNodeModel`, `resolveRoutes`; `deriveGrammarBindings`), printed with the hash of the sources it was derived from (`printBindingsModule`, `grammarBindingsHash`). A blocking derivation record (`lead-refused`) stops it through the diagnostics gate (`assertGatePasses`) before anything is printed, and the record names the `bindings.scm` path relative to the repository. A test holds every committed module equal to what this writes.
+The one writer of a grammar's `grammar.bindings.ts`: its binding facts read from `bindings.scm` by the pinned reader (`@semmetree/codegen/bindings::readBindings`), the grammar bindings derived from them against layer 1 (`evaluateGrammar` with `unbound`) and placed in layer 1's own rules (`evaluatePackageLayer` with `unbound`), each vocabulary path's members (`vocabularySlots`) and each claimed kind's member routes over layer 1's model (`compileNodeMap` with `unbound`, `buildNodeModel`, `resolveRoutes`; `deriveGrammarBindings`), printed with the hash of the sources it was derived from (`printBindingsModule`, `grammarBindingsHash`). A blocking derivation record (`lead-refused`) stops it through the diagnostics gate (`assertGatePasses`) before anything is printed, and the record names the `bindings.scm` path relative to the repository. A test holds every committed module equal to what this writes.
 
 ### `packages/tools/src/inventory/index.ts::grammarBindingsSummary`
 
@@ -58,13 +58,13 @@ unmapped references, cycles, container captures with no direct target,
 container slots left uncaptured, and any form left with no entry for its
 supertype's claim);
 `--members` prints member names and kinds per shared kind. `--write` first
-writes the vocabulary's flags module (`printFlagsModule`, built as nodes with `@sittir/typescript`'s factories and rendered by its engine), which the bindings
+writes the vocabulary's flags module (`printFlagsModule`, built as nodes with `@semmetree/typescript`'s factories and rendered by its engine), which the bindings
 hash covers, then each grammar's `grammar.bindings.ts` (`bindingsModule`), and
 prints its convergence (`grammarBindingsSummary`). `--check` also
 reports where the bindings and the authored vocabulary disagree
 (`vocabularyDisagreements`), whether the flags module is current
 (`flagsCurrent`), and whether each grammar.bindings.ts is current and enrich's fixpoint over
-grammar.sittir.ts (`generatedLayerReport`). `--write` refuses a layer it wrote that
+grammar.smtree.ts (`generatedLayerReport`). `--write` refuses a layer it wrote that
 is not (`generatedLayerFixpoint`). A cycle, a container capture with no direct
 target, a container slot left uncaptured, a form with no entry for its supertype's
 claim, a failed compile, a disagreement, a stale flags module, a stale layer or a layer that is not enrich's
@@ -81,11 +81,11 @@ What `generatedLayerReport` prints, a line per grammar with any diagnostic under
 
 ### `packages/tools/src/inventory/index.ts::generatedLayerReport`
 
-`--check`'s layer report: for each grammar, whether its `grammar.bindings.ts` is current against `bindings.scm` and the vocabulary (`bindingsStaleness`, the test the compile throws on), and then whether it is enrich's fixpoint over `grammar.sittir.ts` (`generatedLayerFixpoint`), with the diagnostics formatted under the ones that are not (`formatGrammarDiagnostics`). A stale layer is reported by its message and not checked further. Any such grammar fails the check.
+`--check`'s layer report: for each grammar, whether its `grammar.bindings.ts` is current against `bindings.scm` and the vocabulary (`bindingsStaleness`, the test the compile throws on), and then whether it is enrich's fixpoint over `grammar.smtree.ts` (`generatedLayerFixpoint`), with the diagnostics formatted under the ones that are not (`formatGrammarDiagnostics`). A stale layer is reported by its message and not checked further. Any such grammar fails the check.
 
 ### `packages/tools/src/inventory/bindings.ts::sourceLanguage`
 
-Caches the loaded completed grammar.sittir parser per grammar for authored query
+Caches the loaded completed grammar.smtree parser per grammar for authored query
 compilation and reference checks. A failed load is evicted so a retry can recover.
 `loadSourceLanguage` loads the temporary source parser's bytes through the canonical
 web-tree-sitter initializer. Both inventory checks use this source stage because

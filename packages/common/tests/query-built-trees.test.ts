@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
-import python from '@sittir/python';
-import typescript from '@sittir/typescript';
-import { sharedEngine } from '@sittir/common/testing';
+import python from '@semmetree/python';
+import typescript from '@semmetree/typescript';
+import { sharedEngine } from '@semmetree/common/testing';
 import { createEngine } from '../src/create-engine.ts';
 import { treeOf } from '../src/tree-token.ts';
 import { handleOf } from '../src/engine-scope.ts';

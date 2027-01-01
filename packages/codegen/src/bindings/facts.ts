@@ -1,21 +1,24 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
-import type { ErrorRegion } from '@sittir/types';
-import type { StepAnchor } from '@sittir/types/query-plan';
+import type { ErrorRegion } from '@semmetree/types';
+import type { StepAnchor } from '@semmetree/types/query-plan';
 import { bindMatch } from '../dsl/verbs/effects.ts';
-import { type LeadMatch } from '@sittir/model/effects';
+import { type LeadMatch } from '@semmetree/model/effects';
 import type { LiteralSplit, SitedName } from '../dsl/bind.ts';
-import { isParserHiddenName } from '@sittir/model/rule-patterns';
-import { pathHasFacts } from '@sittir/model/path-facts';
+import { isParserHiddenName } from '@semmetree/model/rule-patterns';
+import { pathHasFacts } from '@semmetree/model/path-facts';
 import { boundKindName } from './names.ts';
 import type { BoundNaming } from './vocabulary.ts';
 import { grammarPackageDir, PACKAGES_DIR, stableGrammars } from '../grammars.ts';
-import type { GrammarName } from '@sittir/model/grammars';
-import type { ListDelimiter } from '@sittir/model/node-model-members';
-import type { EnumMember } from '@sittir/model/node-model-members';
-import type { SlotSelector, ModelSlot } from '@sittir/model/node-model-portable';
+import type { GrammarName } from '@semmetree/model/grammars';
+import type { ListDelimiter } from '@semmetree/model/node-model-members';
+import type { EnumMember } from '@semmetree/model/node-model-members';
+import type { SlotSelector, ModelSlot } from '@semmetree/model/node-model-portable';
 
 export const WILDCARD = '_';
+
+export const isPlaceName = (segment: string): boolean => /^[A-Z][A-Za-z0-9]*$/.test(segment);
+
 export const SUB_GRAMMARS: ReadonlySet<string> = new Set(['macro', 'pattern', 'type']);
 
 export type Anchor = StepAnchor;

@@ -1,5 +1,5 @@
 ; bindings.scm — python: which python node is which vocabulary kind, and which slot is which member.
-; How `sittir tool bindings-inventory` reads a pattern: docs/glossary/packages-tools-src-inventory.md
+; How `semmetree tool bindings-inventory` reads a pattern: docs/glossary/packages-tools-src-inventory.md
 ; (`readBindings` for the captures, `derive` for the members a claim takes from its slots).
 
 ; ── file ───────────────────────────────────────────────────────────────────────
@@ -337,7 +337,7 @@
 (union_type) @type.expression.binary.logical.or
 (union_type (_) @types)
 (constrained_type) @type.constrained
-(member_type) @identifier.qualified
+(member_type) @identifier.qualified.TypePath
 (member_type base_type: (_) @qualifier)
 (splat_type) @type.element.splat
 (splat_type type: (_) @type)
@@ -385,7 +385,7 @@
 
 ; ── identifier ─────────────────────────────────────────────────────────────────
 (identifier) @identifier.simple
-(dotted_name) @identifier.dotted
+(dotted_name) @identifier.dotted.Path
 
 ; none: Python's modifiers are `async` and `lazy` (members) and decorators (attributes)
 

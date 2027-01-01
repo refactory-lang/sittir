@@ -87,23 +87,23 @@ function requireNative() {
   } else if (process.platform === 'android') {
     if (process.arch === 'arm64') {
       try {
-        return require('./sittir-scm.android-arm64.node')
+        return require('./semmetree-scm.android-arm64.node')
       } catch (e) {
         loadErrors.push(e)
       }
       try {
-        return require('sittir-scm-android-arm64')
+        return require('semmetree-scm-android-arm64')
       } catch (e) {
         loadErrors.push(e)
       }
     } else if (process.arch === 'arm') {
       try {
-        return require('./sittir-scm.android-arm-eabi.node')
+        return require('./semmetree-scm.android-arm-eabi.node')
       } catch (e) {
         loadErrors.push(e)
       }
       try {
-        return require('sittir-scm-android-arm-eabi')
+        return require('semmetree-scm-android-arm-eabi')
       } catch (e) {
         loadErrors.push(e)
       }
@@ -114,46 +114,46 @@ function requireNative() {
     if (process.arch === 'x64') {
       if ((process.config && process.config.variables && process.config.variables.shlib_suffix === 'dll.a') || (process.config && process.config.variables && process.config.variables.node_target_type === 'shared_library')) {
         try {
-          return require('./sittir-scm.win32-x64-gnu.node')
+          return require('./semmetree-scm.win32-x64-gnu.node')
         } catch (e) {
           loadErrors.push(e)
         }
         try {
-          return require('sittir-scm-win32-x64-gnu')
+          return require('semmetree-scm-win32-x64-gnu')
         } catch (e) {
           loadErrors.push(e)
         }
       } else {
         try {
-          return require('./sittir-scm.win32-x64-msvc.node')
+          return require('./semmetree-scm.win32-x64-msvc.node')
         } catch (e) {
           loadErrors.push(e)
         }
         try {
-          return require('sittir-scm-win32-x64-msvc')
+          return require('semmetree-scm-win32-x64-msvc')
         } catch (e) {
           loadErrors.push(e)
         }
       }
     } else if (process.arch === 'ia32') {
       try {
-        return require('./sittir-scm.win32-ia32-msvc.node')
+        return require('./semmetree-scm.win32-ia32-msvc.node')
       } catch (e) {
         loadErrors.push(e)
       }
       try {
-        return require('sittir-scm-win32-ia32-msvc')
+        return require('semmetree-scm-win32-ia32-msvc')
       } catch (e) {
         loadErrors.push(e)
       }
     } else if (process.arch === 'arm64') {
       try {
-        return require('./sittir-scm.win32-arm64-msvc.node')
+        return require('./semmetree-scm.win32-arm64-msvc.node')
       } catch (e) {
         loadErrors.push(e)
       }
       try {
-        return require('sittir-scm-win32-arm64-msvc')
+        return require('semmetree-scm-win32-arm64-msvc')
       } catch (e) {
         loadErrors.push(e)
       }
@@ -162,34 +162,34 @@ function requireNative() {
     }
   } else if (process.platform === 'darwin') {
     try {
-      return require('./sittir-scm.darwin-universal.node')
+      return require('./semmetree-scm.darwin-universal.node')
     } catch (e) {
       loadErrors.push(e)
     }
     try {
-      return require('sittir-scm-darwin-universal')
+      return require('semmetree-scm-darwin-universal')
     } catch (e) {
       loadErrors.push(e)
     }
     if (process.arch === 'x64') {
       try {
-        return require('./sittir-scm.darwin-x64.node')
+        return require('./semmetree-scm.darwin-x64.node')
       } catch (e) {
         loadErrors.push(e)
       }
       try {
-        return require('sittir-scm-darwin-x64')
+        return require('semmetree-scm-darwin-x64')
       } catch (e) {
         loadErrors.push(e)
       }
     } else if (process.arch === 'arm64') {
       try {
-        return require('./sittir-scm.darwin-arm64.node')
+        return require('./semmetree-scm.darwin-arm64.node')
       } catch (e) {
         loadErrors.push(e)
       }
       try {
-        return require('sittir-scm-darwin-arm64')
+        return require('semmetree-scm-darwin-arm64')
       } catch (e) {
         loadErrors.push(e)
       }
@@ -199,34 +199,34 @@ function requireNative() {
   } else if (process.platform === 'freebsd') {
     if (process.arch === 'x64') {
       try {
-        return require('./sittir-scm.freebsd-x64.node')
+        return require('./semmetree-scm.freebsd-x64.node')
       } catch (e) {
         loadErrors.push(e)
       }
       try {
-        return require('sittir-scm-freebsd-x64')
+        return require('semmetree-scm-freebsd-x64')
       } catch (e) {
         loadErrors.push(e)
       }
     } else if (process.arch === 'arm64') {
       try {
-        return require('./sittir-scm.freebsd-arm64.node')
+        return require('./semmetree-scm.freebsd-arm64.node')
       } catch (e) {
         loadErrors.push(e)
       }
       try {
-        return require('sittir-scm-freebsd-arm64')
+        return require('semmetree-scm-freebsd-arm64')
       } catch (e) {
         loadErrors.push(e)
       }
     } else if (process.arch === 'ppc64') {
       try {
-        return require('./sittir-scm.freebsd-ppc64.node')
+        return require('./semmetree-scm.freebsd-ppc64.node')
       } catch (e) {
         loadErrors.push(e)
       }
       try {
-        return require('sittir-scm-freebsd-ppc64')
+        return require('semmetree-scm-freebsd-ppc64')
       } catch (e) {
         loadErrors.push(e)
       }
@@ -237,23 +237,23 @@ function requireNative() {
     if (process.arch === 'x64') {
       if (isMusl()) {
         try {
-          return require('./sittir-scm.linux-x64-musl.node')
+          return require('./semmetree-scm.linux-x64-musl.node')
         } catch (e) {
           loadErrors.push(e)
         }
         try {
-          return require('sittir-scm-linux-x64-musl')
+          return require('semmetree-scm-linux-x64-musl')
         } catch (e) {
           loadErrors.push(e)
         }
       } else {
         try {
-          return require('./sittir-scm.linux-x64-gnu.node')
+          return require('./semmetree-scm.linux-x64-gnu.node')
         } catch (e) {
           loadErrors.push(e)
         }
         try {
-          return require('sittir-scm-linux-x64-gnu')
+          return require('semmetree-scm-linux-x64-gnu')
         } catch (e) {
           loadErrors.push(e)
         }
@@ -261,23 +261,23 @@ function requireNative() {
     } else if (process.arch === 'arm64') {
       if (isMusl()) {
         try {
-          return require('./sittir-scm.linux-arm64-musl.node')
+          return require('./semmetree-scm.linux-arm64-musl.node')
         } catch (e) {
           loadErrors.push(e)
         }
         try {
-          return require('sittir-scm-linux-arm64-musl')
+          return require('semmetree-scm-linux-arm64-musl')
         } catch (e) {
           loadErrors.push(e)
         }
       } else {
         try {
-          return require('./sittir-scm.linux-arm64-gnu.node')
+          return require('./semmetree-scm.linux-arm64-gnu.node')
         } catch (e) {
           loadErrors.push(e)
         }
         try {
-          return require('sittir-scm-linux-arm64-gnu')
+          return require('semmetree-scm-linux-arm64-gnu')
         } catch (e) {
           loadErrors.push(e)
         }
@@ -285,23 +285,23 @@ function requireNative() {
     } else if (process.arch === 'arm') {
       if (isMusl()) {
         try {
-          return require('./sittir-scm.linux-arm-musleabihf.node')
+          return require('./semmetree-scm.linux-arm-musleabihf.node')
         } catch (e) {
           loadErrors.push(e)
         }
         try {
-          return require('sittir-scm-linux-arm-musleabihf')
+          return require('semmetree-scm-linux-arm-musleabihf')
         } catch (e) {
           loadErrors.push(e)
         }
       } else {
         try {
-          return require('./sittir-scm.linux-arm-gnueabihf.node')
+          return require('./semmetree-scm.linux-arm-gnueabihf.node')
         } catch (e) {
           loadErrors.push(e)
         }
         try {
-          return require('sittir-scm-linux-arm-gnueabihf')
+          return require('semmetree-scm-linux-arm-gnueabihf')
         } catch (e) {
           loadErrors.push(e)
         }
@@ -309,23 +309,23 @@ function requireNative() {
     } else if (process.arch === 'loong64') {
       if (isMusl()) {
         try {
-          return require('./sittir-scm.linux-loong64-musl.node')
+          return require('./semmetree-scm.linux-loong64-musl.node')
         } catch (e) {
           loadErrors.push(e)
         }
         try {
-          return require('sittir-scm-linux-loong64-musl')
+          return require('semmetree-scm-linux-loong64-musl')
         } catch (e) {
           loadErrors.push(e)
         }
       } else {
         try {
-          return require('./sittir-scm.linux-loong64-gnu.node')
+          return require('./semmetree-scm.linux-loong64-gnu.node')
         } catch (e) {
           loadErrors.push(e)
         }
         try {
-          return require('sittir-scm-linux-loong64-gnu')
+          return require('semmetree-scm-linux-loong64-gnu')
         } catch (e) {
           loadErrors.push(e)
         }
@@ -333,46 +333,46 @@ function requireNative() {
     } else if (process.arch === 'riscv64') {
       if (isMusl()) {
         try {
-          return require('./sittir-scm.linux-riscv64-musl.node')
+          return require('./semmetree-scm.linux-riscv64-musl.node')
         } catch (e) {
           loadErrors.push(e)
         }
         try {
-          return require('sittir-scm-linux-riscv64-musl')
+          return require('semmetree-scm-linux-riscv64-musl')
         } catch (e) {
           loadErrors.push(e)
         }
       } else {
         try {
-          return require('./sittir-scm.linux-riscv64-gnu.node')
+          return require('./semmetree-scm.linux-riscv64-gnu.node')
         } catch (e) {
           loadErrors.push(e)
         }
         try {
-          return require('sittir-scm-linux-riscv64-gnu')
+          return require('semmetree-scm-linux-riscv64-gnu')
         } catch (e) {
           loadErrors.push(e)
         }
       }
     } else if (process.arch === 'ppc64') {
       try {
-        return require('./sittir-scm.linux-ppc64-gnu.node')
+        return require('./semmetree-scm.linux-ppc64-gnu.node')
       } catch (e) {
         loadErrors.push(e)
       }
       try {
-        return require('sittir-scm-linux-ppc64-gnu')
+        return require('semmetree-scm-linux-ppc64-gnu')
       } catch (e) {
         loadErrors.push(e)
       }
     } else if (process.arch === 's390x') {
       try {
-        return require('./sittir-scm.linux-s390x-gnu.node')
+        return require('./semmetree-scm.linux-s390x-gnu.node')
       } catch (e) {
         loadErrors.push(e)
       }
       try {
-        return require('sittir-scm-linux-s390x-gnu')
+        return require('semmetree-scm-linux-s390x-gnu')
       } catch (e) {
         loadErrors.push(e)
       }
@@ -382,34 +382,34 @@ function requireNative() {
   } else if (process.platform === 'openharmony') {
     if (process.arch === 'arm64') {
       try {
-        return require('./sittir-scm.openharmony-arm64.node')
+        return require('./semmetree-scm.openharmony-arm64.node')
       } catch (e) {
         loadErrors.push(e)
       }
       try {
-        return require('sittir-scm-openharmony-arm64')
+        return require('semmetree-scm-openharmony-arm64')
       } catch (e) {
         loadErrors.push(e)
       }
     } else if (process.arch === 'x64') {
       try {
-        return require('./sittir-scm.openharmony-x64.node')
+        return require('./semmetree-scm.openharmony-x64.node')
       } catch (e) {
         loadErrors.push(e)
       }
       try {
-        return require('sittir-scm-openharmony-x64')
+        return require('semmetree-scm-openharmony-x64')
       } catch (e) {
         loadErrors.push(e)
       }
     } else if (process.arch === 'arm') {
       try {
-        return require('./sittir-scm.openharmony-arm.node')
+        return require('./semmetree-scm.openharmony-arm.node')
       } catch (e) {
         loadErrors.push(e)
       }
       try {
-        return require('sittir-scm-openharmony-arm')
+        return require('semmetree-scm-openharmony-arm')
       } catch (e) {
         loadErrors.push(e)
       }
@@ -522,10 +522,10 @@ if (!nativeBinding || forceWasi) {
     let candidateError = null
     let candidateFailed = false
     try {
-      candidateError = __napiWasiResolveCandidate('./sittir-scm.wasi.cjs', false, ['./sittir-scm.wasm32-wasi.debug.wasm', './sittir-scm.wasm32-wasi.wasm'])
+      candidateError = __napiWasiResolveCandidate('./semmetree-scm.wasi.cjs', false, ['./semmetree-scm.wasm32-wasi.debug.wasm', './semmetree-scm.wasm32-wasi.wasm'])
       candidateFailed = candidateError !== null
       if (!candidateFailed) {
-        wasiBinding = require('./sittir-scm.wasi.cjs')
+        wasiBinding = require('./semmetree-scm.wasi.cjs')
         nativeBinding = wasiBinding
         __napiLoadedBindingTarget = 'wasm32-wasi'
         wasiBindingLoaded = true
@@ -543,10 +543,10 @@ if (!nativeBinding || forceWasi) {
     let candidateError = null
     let candidateFailed = false
     try {
-      candidateError = __napiWasiResolveCandidate('sittir-scm-wasm32-wasi', true, undefined)
+      candidateError = __napiWasiResolveCandidate('semmetree-scm-wasm32-wasi', true, undefined)
       candidateFailed = candidateError !== null
       if (!candidateFailed) {
-        wasiBinding = require('sittir-scm-wasm32-wasi')
+        wasiBinding = require('semmetree-scm-wasm32-wasi')
         nativeBinding = wasiBinding
         __napiLoadedBindingTarget = 'wasm32-wasi'
         wasiBindingLoaded = true

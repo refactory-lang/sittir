@@ -1,13 +1,13 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { enrich, type EnrichAuthoredConfig } from '../enrich.ts';
-import { readAnnotations } from '@sittir/model/annotations';
+import { readAnnotations } from '@semmetree/model/annotations';
 import { installFakeDsl, restoreFakeDsl } from './_test-helpers.ts';
 import { grammarPackage } from '../../grammars.ts';
 import { evaluatePackage } from '../evaluate-package.ts';
 import { loadGeneratedIdTables } from '../../compiler/generated-metadata.ts';
 import { collectCatalogKinds } from '../../emitters/kind-discriminant.ts';
 import { readFileSync } from 'node:fs';
-import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
+import { FULL_PIPELINE_TIMEOUT } from '@semmetree/model/timeouts';
 
 beforeAll(() => installFakeDsl());
 afterAll(() => restoreFakeDsl());
@@ -137,7 +137,7 @@ describe('a variant() name declared under both the owner and its element superty
 		const unused = ['class_body_method', 'class_body_method_sig', 'class_body_declaration'];
 		const resolved = ['class_body_member_method', 'class_body_member_method_sig', 'class_body_member_declaration'];
 		const parserRules = Object.keys(
-			(JSON.parse(readFileSync(new URL('../../../../typescript/.sittir/src/grammar.json', import.meta.url), 'utf8')) as { rules: object }).rules
+			(JSON.parse(readFileSync(new URL('../../../../typescript/.smtree/src/grammar.json', import.meta.url), 'utf8')) as { rules: object }).rules
 		);
 		const { rules } = typescript;
 		const tables = await loadGeneratedIdTables('typescript');
@@ -160,7 +160,7 @@ describe('scm variant names declared under the shared element supertype', () => 
 	it('reach neither pipeline: the named_node variants resolve under their owner', async () => {
 		const unused = ['list_element_plain', 'list_element_supertyped'];
 		const parserRules = Object.keys(
-			(JSON.parse(readFileSync(new URL('../../../../scm/.sittir/src/grammar.json', import.meta.url), 'utf8')) as { rules: object }).rules
+			(JSON.parse(readFileSync(new URL('../../../../scm/.smtree/src/grammar.json', import.meta.url), 'utf8')) as { rules: object }).rules
 		);
 		const { rules } = scm;
 		const tables = await loadGeneratedIdTables('scm');

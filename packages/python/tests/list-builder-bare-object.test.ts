@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import python from '../src/index.ts';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 
 describe('a strict builder of positional items given an object with no $type', () => {
 	for (const nodeStorage of ['object', 'arena'] as const) {

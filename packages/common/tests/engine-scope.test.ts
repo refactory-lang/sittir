@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { EngineIdentity } from '@sittir/types';
+import type { EngineIdentity } from '@semmetree/types';
 import {
 	currentHandle,
 	inEngine,

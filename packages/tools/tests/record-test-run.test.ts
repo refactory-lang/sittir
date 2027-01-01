@@ -33,7 +33,7 @@ import { recordTestRun } from '../src/scripts/record-test-run.ts';
 // location (fileURLToPath(new URL('../../../..', import.meta.url)) from
 // packages/tools/src/scripts/), not process.cwd() — so it stays correct
 // regardless of the invoking shell's working directory (e.g. a
-// package-scoped `pnpm -F @sittir/tools test`). Mirror that here rather
+// package-scoped `pnpm -F @semmetree/tools test`). Mirror that here rather
 // than using process.cwd(), which would only match when vitest happens to
 // be invoked from the repo root.
 const REPO_ROOT = fileURLToPath(new URL('../../..', import.meta.url));

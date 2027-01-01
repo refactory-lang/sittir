@@ -1,7 +1,7 @@
-import type { Engine } from '@sittir/types';
-import type { RustAPI, RustNode } from '@sittir/rust';
-import type { PythonAPI, PythonNode } from '@sittir/python';
-import type { TypescriptAPI, TypescriptNode } from '@sittir/typescript';
+import type { Engine } from '@semmetree/types';
+import type { RustAPI, RustNode } from '@semmetree/rust';
+import type { PythonAPI, PythonNode } from '@semmetree/python';
+import type { TypescriptAPI, TypescriptNode } from '@semmetree/typescript';
 import type { TypeKeyOf as RustTypeKeyOf, NamespaceMap as RustNamespaceMap } from '../../packages/rust/src/types.ts';
 import type { TypeKeyOf as PythonTypeKeyOf, NamespaceMap as PythonNamespaceMap } from '../../packages/python/src/types.ts';
 import type {

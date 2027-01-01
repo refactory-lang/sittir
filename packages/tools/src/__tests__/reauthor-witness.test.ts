@@ -36,12 +36,12 @@ for (const grammar of await invoke('grammars', 'allGrammars')) {
 }
 
 const SENTINELS: Readonly<Record<string, readonly [string, string]>> = {
-	typescript: ['let sittirBefore = 0;\n', 'let sittirAfter = 0;\n'],
-	python: ['sittir_before = 0\n', 'sittir_after = 0\n'],
-	rust: ['fn sittir_before() {}\n', 'fn sittir_after() {}\n'],
-	go: ['func sittirBefore() {}\n', 'func sittirAfter() {}\n'],
-	java: ['class SittirBefore {}\n', 'class SittirAfter {}\n'],
-	csharp: ['class SittirBefore {}\n', 'class SittirAfter {}\n']
+	typescript: ['let semmetreeBefore = 0;\n', 'let semmetreeAfter = 0;\n'],
+	python: ['semmetree_before = 0\n', 'semmetree_after = 0\n'],
+	rust: ['fn semmetree_before() {}\n', 'fn semmetree_after() {}\n'],
+	go: ['func semmetreeBefore() {}\n', 'func semmetreeAfter() {}\n'],
+	java: ['class SemmetreeBefore {}\n', 'class SemmetreeAfter {}\n'],
+	csharp: ['class SemmetreeBefore {}\n', 'class SemmetreeAfter {}\n']
 };
 
 function nodesOf(root: TSNode): TSNode[] {
@@ -130,7 +130,7 @@ async function regroupedFacts(grammar: string, text: string, kind: string, nodeT
 	return { hasError: upstream.hasError, branchHasError: branch.hasError, upstream: upstream.holds, branch: branch.holds };
 }
 
-const REJECTION_HOLDS = { sittirClean: true, claimed: true, onClaimed: true } as const;
+const REJECTION_HOLDS = { semmetreeClean: true, claimed: true, onClaimed: true } as const;
 
 async function rejectionFacts(grammar: string, text: string, kind: string) {
 	const ours = await ourLanguageOf(grammar);
@@ -144,14 +144,14 @@ async function rejectionFacts(grammar: string, text: string, kind: string) {
 	const errors = errorNodesOf(upstreamTree.root);
 	const end = (node: TSNode): number => Math.max(node.endIndex, node.startIndex + 1);
 	const onClaimed = claimed.some((node) => errors.some((error) => error.startIndex < end(node) && node.startIndex < end(error)));
-	return { sittirClean: !ourTree.root.hasError, claimed: claimed.length > 0, onClaimed };
+	return { semmetreeClean: !ourTree.root.hasError, claimed: claimed.length > 0, onClaimed };
 }
 
-async function sittirRejection(grammar: string, text: string): Promise<{ hasError: boolean; confined: boolean }> {
+async function semmetreeRejection(grammar: string, text: string): Promise<{ hasError: boolean; confined: boolean }> {
 	const sentinels = SENTINELS[grammar];
 	if (sentinels === undefined) throw new Error(`no sentinel statements for ${grammar}: add a valid statement pair to SENTINELS`);
 	const language = await loadLanguageForGrammar(grammar);
-	if (!language.isOverride) throw new Error(`${grammar} has no .sittir/parser.wasm to judge its authored rules`);
+	if (!language.isOverride) throw new Error(`${grammar} has no .smtree/parser.wasm to judge its authored rules`);
 	const [before, after] = sentinels;
 	const witness = text.endsWith('\n') ? text : `${text}\n`;
 	using parser = treeParser(language);
@@ -224,7 +224,7 @@ describe('reauthoring grammar witnesses', () => {
 		}
 		if (cause === 'rejects-valid-syntax') {
 			const facts = await rejectionFacts(grammar, text, kind);
-			expect(facts.claimed, `sittir's tree holds no '${kind}': a hidden kind must be named by a visible one`).toBe(true);
+			expect(facts.claimed, `semmetree's tree holds no '${kind}': a hidden kind must be named by a visible one`).toBe(true);
 			expect(facts).toEqual(REJECTION_HOLDS);
 			return;
 		}
@@ -232,6 +232,6 @@ describe('reauthoring grammar witnesses', () => {
 		expect(hasError).toBe(false);
 		expect(holds(kind)).toBe(true);
 		if (cause === 'accepts-other-kind') expect(kinds.has(rule)).toBe(false);
-		if (cause === 'accepts-invalid-syntax') expect(await sittirRejection(grammar, text)).toEqual({ hasError: true, confined: true });
+		if (cause === 'accepts-invalid-syntax') expect(await semmetreeRejection(grammar, text)).toEqual({ hasError: true, confined: true });
 	});
 });

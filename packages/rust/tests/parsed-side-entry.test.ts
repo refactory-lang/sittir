@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { snapshotOf } from '@sittir/common/utils';
+import { snapshotOf } from '@semmetree/common/utils';
 import { structureOf } from '../../../examples/helpers.ts';
 import { asNode, constructions } from './constructions.mts';
 

@@ -1,7 +1,7 @@
 import { compileAnchoredPattern, isChoiceType, isPrecWrapper, isRepeatType, isSeqType, isTokenWrapperType } from '../../types/runtime-shapes.ts';
-import { isPrecWrapperType } from '@sittir/model/runtime-shapes';
-import { type RuntimeRule } from '@sittir/model/runtime-shapes';
-import type { RuleAnnotations } from '@sittir/model/rule-annotations-brand';
+import { isPrecWrapperType } from '@semmetree/model/runtime-shapes';
+import { type RuntimeRule } from '@semmetree/model/runtime-shapes';
+import type { RuleAnnotations } from '@semmetree/model/rule-annotations-brand';
 import { ruleToRegexSource } from '../../util/word-matcher.ts';
 import { emptyChoicesAt, emptyChoicesWithin, withEmptyChoices, withoutEmptyChoices, withoutSourceKeys } from '../annotations.ts';
 import { droppedEmptyChoices, isBlank, isBlankArm, isEmptyChoice, matchesEmpty, optionalContentOf, peelPrecs } from '../rule-patterns.ts';

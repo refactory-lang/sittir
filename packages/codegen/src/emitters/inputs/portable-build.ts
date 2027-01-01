@@ -1,3 +1,5 @@
+import type { PortableValueBuild } from '@semmetree/model/portable-table';
+
 export interface PortableEmitSlot {
 	readonly paths: readonly string[];
 	readonly texts: readonly string[];
@@ -38,7 +40,7 @@ export interface PortableEmitInput<Table> {
 	readonly readsEmptyWhenAbsent?: Readonly<Record<string, readonly string[]>>;
 	readonly lackedLists?: Readonly<Record<string, Readonly<Record<string, string | null>>>>;
 	readonly textChoices?: Readonly<Record<string, readonly string[]>>;
-	readonly valueBuilds?: Readonly<Record<string, Readonly<Partial<Record<'integer' | 'float' | 'true' | 'false' | 'text', string>>>>>;
+	readonly valueBuilds?: Readonly<Record<string, PortableValueBuild>>;
 	readonly ownTextClaims?: Readonly<Record<string, Readonly<Record<number, PortableOwnTextClaim>>>>;
 	readonly decided: Readonly<Record<string, Readonly<Record<string, string>>>>;
 	readonly narrowings: Readonly<Record<number, string>>;

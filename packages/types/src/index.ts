@@ -1,5 +1,5 @@
 /**
- * Language-agnostic types for sittir nodes, their namespaces and the
+ * Language-agnostic types for semmetree nodes, their namespaces and the
  * language engine. Pure type-level module — zero runtime code.
  *
  * @module index
@@ -1640,13 +1640,14 @@ export interface LeafNs<
 	Node extends { readonly $type: number; $text(): string },
 	Text extends string | number | bigint,
 	Bound = Node,
-	Kind extends number = number
+	Kind extends number = number,
+	Args extends readonly unknown[] = [text: Text]
 > {
 	readonly Node: Node;
 	readonly Config: Text;
 	readonly Bound: Bound;
 	readonly BuildArgs: [text: Text];
-	readonly LooseArgs: [text: Text];
+	readonly LooseArgs: Args;
 	readonly Loose: Node | Text;
 	readonly LooseConfig: Text;
 	readonly Kind: Kind;

@@ -1,4 +1,4 @@
-import type { QuerySlotEntry, StructureRow } from '@sittir/types';
+import type { QuerySlotEntry, StructureRow } from '@semmetree/types';
 
 export interface BuilderInputs {
 	readonly config: Readonly<Record<string, unknown>>;

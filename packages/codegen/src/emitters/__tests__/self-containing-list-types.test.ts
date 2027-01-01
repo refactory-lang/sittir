@@ -1,4 +1,4 @@
-import { ERROR_KIND_NAME } from '@sittir/model/error-kind';
+import { ERROR_KIND_NAME } from '@semmetree/model/error-kind';
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -7,8 +7,8 @@ import { makeNodeMapWith, withGeneratedIdTables } from '../../__tests__/helpers/
 import { configErrorLines } from '../../__tests__/helpers/typecheck-ceiling.ts';
 import { AssembledList, AssembledPattern, type AssembledNode } from '../../compiler/model/node-map.ts';
 import { ERROR_KIND_ROW, type GeneratedKindEntry } from '../../dsl/symbol-table.ts';
-import type { RenderRule, SimplifiedRule } from '@sittir/model/rule';
-import { CHOICE, PATTERN, STRING, SYMBOL } from '@sittir/model/rule-types';
+import type { RenderRule, SimplifiedRule } from '@semmetree/model/rule';
+import { CHOICE, PATTERN, STRING, SYMBOL } from '@semmetree/model/rule-types';
 import { bootstrapDir, isBootstrapped } from '../../bootstrap/bootstrap.ts';
 import { emitThroughPin } from '../pinned/__tests__/support.ts';
 import { emitTypesModules, printTypesInput } from '../types.ts';

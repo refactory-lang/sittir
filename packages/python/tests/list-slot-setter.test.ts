@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
-import { Delimiter } from '@sittir/common/utils';
+import { createEngine } from '@semmetree/common';
+import { Delimiter } from '@semmetree/common/utils';
 import python from '../src/index.ts';
 import type * as T from '../src/types.ts';
 

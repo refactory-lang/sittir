@@ -3,7 +3,7 @@
  * pattern (a tuple or a slice), whose bound form is array-shaped, as the
  * node it is.
  *
- * Compile-time only: `pnpm --filter @sittir/rust type-check`.
+ * Compile-time only: `pnpm --filter @semmetree/rust type-check`.
  */
 
 import type * as T from '../src/types.ts';

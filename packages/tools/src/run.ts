@@ -16,10 +16,10 @@ import { validateReadRenderParse, formatReadRenderParseReport } from './validate
 import type { ValidateReadRenderParseOptions } from './validate/read-render-parse.ts';
 import { validateTemplateCoverage } from './validate/template-coverage.ts';
 
-import type { GrammarName } from '@sittir/model/grammars';
+import type { GrammarName } from '@semmetree/model/grammars';
 export type Backend = 'native';
 
-// Re-export result types so callers only need @sittir/tools.
+// Re-export result types so callers only need @semmetree/tools.
 export type { FromValidationResult, FromValidationError } from './validate/from.ts';
 export type { FactoryStorageResult, FactorySurface } from './validate/factory-storage.ts';
 export type { ReadRenderParseResult, ValidateReadRenderParseOptions } from './validate/read-render-parse.ts';

@@ -14,7 +14,7 @@
 // and indentation sit outside it), and a root with no structural children at
 // all still has to count as untouched.
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 import rust from '../src/index.ts';
 
 /** A statement's rendered text — undefined for a keyword statement stored as

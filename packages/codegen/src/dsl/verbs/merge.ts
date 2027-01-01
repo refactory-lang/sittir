@@ -1,7 +1,7 @@
 import { alias } from '../primitives/alias.ts';
 import type { MergeEntry } from '../primitives/merge.ts';
 import { nativeRuleFn } from '../enrich.ts';
-import { isParserHiddenName, isRecord } from '@sittir/model/rule-patterns';
+import { isParserHiddenName, isRecord } from '@semmetree/model/rule-patterns';
 import { copyBaseOf, type CopyBase } from '../automatic-variants.ts';
 import { applyEntry, VerbRefusal, type VerbCtx } from './copy.ts';
 

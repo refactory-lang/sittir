@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 
 const REFUSED = "arena node storage needs external array buffers, which this runtime does not allow; use nodeStorage: 'object'";
 

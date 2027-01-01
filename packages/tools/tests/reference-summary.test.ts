@@ -25,7 +25,7 @@ function resultOf(tool: (typeof TOOLS)[number], copy: Copy): object {
 	if (tool === 'object' || tool === 'arena')
 		return {
 			...common,
-			tool: 'sittir',
+			tool: 'semmetree',
 			nodeStorage: tool,
 			buildProfile: 'release',
 			signature: { rendered: tool === 'arena' ? (copy.arenaRendered ?? 'r') : 'r', edits: 'e', entries: 2 },
@@ -84,7 +84,7 @@ function writeCopy(copy: Copy, corpus: Corpus = TS, tools: readonly (typeof TOOL
 }
 
 describe('the oxc speed reference summary', () => {
-	it("pairs sittir's process medians with each tool's by round, over every copy", () => {
+	it("pairs semmetree's process medians with each tool's by round, over every copy", () => {
 		const summary = referenceSummary([writeCopy({ rounds: 2 }), writeCopy({ rounds: 2 })]);
 		expect(summary.mismatches).toEqual([]);
 		const [row] = summary.rows;
@@ -95,7 +95,7 @@ describe('the oxc speed reference summary', () => {
 		expect(row!.treeSitter?.['walk / parse']?.ratio).toBe(0.5);
 		expect(row!.deepRead?.readBytesPerNode).toBe(50);
 		expect(summary.versions).toMatchObject({ oxfmt: '0.9.0', oxlint: '1.2.0', object: 'release', walk: '0.25.0', node: 'v26' });
-		expect(summary.sittir).toEqual(['f'.repeat(40)]);
+		expect(summary.semmetree).toEqual(['f'.repeat(40)]);
 		const markdown = referenceMarkdown(summary);
 		expect(markdown).toContain('| ts | parse | 200.0 | 100.0 | 0.50 [0.50, 0.50] | 1.00 [1.00, 1.00] | 0.20 [0.20, 0.20] | 0.40 [0.40, 0.40] |');
 		expect(markdown).toContain('Output differences: none.');

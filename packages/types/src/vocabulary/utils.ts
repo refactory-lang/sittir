@@ -18,12 +18,6 @@ export type Modified<T, F extends string> = [F] extends [never] ? T : T;
  */
 export type RefinedBy<Owner extends { readonly $path: string }, Value> = SubKindOf<Owner, Extract<keyof Owner, keyof Value>> & Value;
 
-/**
- * Marks the default form of a family: the path that `build.<head>('x')` and `{ $path: '<head>', $value: 'x' }` build, where the head is the path above
- * it. `Identifier.Simple` is the default form of `identifier`.
- */
-export interface DefaultForm {}
-
 declare const modifier: unique symbol;
 
 /**

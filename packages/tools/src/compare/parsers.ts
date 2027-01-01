@@ -1,8 +1,8 @@
 import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { extname, join, relative } from 'node:path';
 import type { Node as TSNode } from 'web-tree-sitter';
-import { sourceSpans, type ByteSpan, type SourceSpans } from '@sittir/common';
-import { REPO_ROOT, assertGrammar, grammarPackageDir, sittirDirOf } from '@sittir/codegen/grammars';
+import { sourceSpans, type ByteSpan, type SourceSpans } from '@semmetree/common';
+import { REPO_ROOT, assertGrammar, grammarPackageDir, semmetreeDirOf } from '@semmetree/codegen/grammars';
 import { load } from '../codegen-surface.ts';
 import { repoTreeNamed, type RepoTree } from './repo-tree.ts';
 
@@ -252,7 +252,7 @@ export interface CompareParsersOptions {
 
 function parserDir(grammar: string): string {
 	assertGrammar(grammar);
-	return sittirDirOf({ dir: grammarPackageDir(grammar) });
+	return semmetreeDirOf({ dir: grammarPackageDir(grammar) });
 }
 
 const parserBytes = (grammar: string, tree: RepoTree): Uint8Array => tree.read(relative(REPO_ROOT, join(parserDir(grammar), 'parser.wasm')));

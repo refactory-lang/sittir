@@ -14,8 +14,8 @@ See [AGENTS.md § Wave-style decomposition before commits](../../AGENTS.md).
 
 ```text
 /**
- * Authoring-surface input: what the sittir-owned DSL primitives (`seq`/`choice`/
- * `field`/…) accept and compose in `grammar.sittir.ts`. A superset of the recursive
+ * Authoring-surface input: what the semmetree-owned DSL primitives (`seq`/`choice`/
+ * `field`/…) accept and compose in `grammar.smtree.ts`. A superset of the recursive
  * grammar-shape rules plus the bare literals tree-sitter allows. Deliberately
  * NOT tree-sitter's `RuleOrLiteral` (whose `Rule` members are MUTABLE, so our
  * readonly-tuple rule shapes aren't assignable to it — that mismatch is what
@@ -34,7 +34,7 @@ admits — enumeration multiplies the alternative spellings of each node (`_`,
 one segment step per written key and needs no depth cap.
 
 The shape it walks is the enriched base the first layer edits, which gen emits
-into the grammar's `.sittir/enriched-shape.ts`
+into the grammar's `.smtree/enriched-shape.ts`
 (`emit-grammar-shape.ts::emitEnrichedShapeSource`) and `dsl/enrich.ts::EnrichedGrammar`
 reads. It keeps the scalar annotations the walker branches on (`symbolSource`,
 `aliasSource`, `fieldSource`), and a rule a path enters is looked up in the same
@@ -198,7 +198,7 @@ The grammars one run of the emit script writes: the ones named on its command li
 
 ### `packages/codegen/src/grammar-shapes/emit-grammar-shape.ts::enrichedShapeFile`
 
-Where a grammar's enriched shape lives: `ENRICHED_SHAPE_FILE` under the package's `.sittir/`. `run-codegen` writes it when the evaluated grammar carries a first-layer base and removes it otherwise; `.gitignore` keeps it tracked, since the upstream declaration imports it.
+Where a grammar's enriched shape lives: `ENRICHED_SHAPE_FILE` under the package's `.smtree/`. `run-codegen` writes it when the evaluated grammar carries a first-layer base and removes it otherwise; `.gitignore` keeps it tracked, since the upstream declaration imports it.
 
 ### `packages/codegen/src/grammar-shapes/emit-grammar-shape.ts::emitEnrichedShapeSource`
 
@@ -206,4 +206,4 @@ The enriched shape's text for one grammar: the rules of the base the first layer
 
 ### `packages/codegen/src/grammar-shapes/emit-grammar-shape.ts::ENRICHED_SHAPE_FILE`
 
-The file name of a grammar's enriched shape under its `.sittir/`: `enriched-shape.ts`.
+The file name of a grammar's enriched shape under its `.smtree/`: `enriched-shape.ts`.

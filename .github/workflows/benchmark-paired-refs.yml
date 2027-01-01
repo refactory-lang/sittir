@@ -1,7 +1,7 @@
 name: Paired refs benchmark
 
 # Feature, master, the merge base and any candidates, timed by the paired
-# runner (`sittir tool paired-refs`). A job per tree restores its compiled
+# runner (`semmetree tool paired-refs`). A job per tree restores its compiled
 # packages and release addons from the build store, or builds them and packs
 # them under the tree's ref- labels for the store job, the one job that holds
 # the store's write token and runs no tree's code (benchmark-store.yml). The

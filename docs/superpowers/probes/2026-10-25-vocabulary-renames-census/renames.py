@@ -12,12 +12,12 @@ import sys
 ROOT, CENSUS, PROPOSAL, OUT = sys.argv[1:5]
 GENERATED = (
     re.compile(r'^packages/(python|rust|typescript|regex|scm)/src/'),
-    re.compile(r'^packages/(python|rust|typescript|regex|scm)/\.sittir/'),
+    re.compile(r'^packages/(python|rust|typescript|regex|scm)/\.smtree/'),
     re.compile(r'^packages/(python|rust|typescript)/grammar\.bindings\.ts$'),
     re.compile(r'^packages/types/src/vocabulary/(augment|flags)\.ts$'),
     re.compile(r'^packages/types/src/vocabulary/features/index\.ts$'),
     re.compile(r'^packages/common/src/portable/vocabulary-paths\.ts$'),
-    re.compile(r'^rust/crates/sittir-[a-z]+/src/'),
+    re.compile(r'^rust/crates/semmetree-[a-z]+/src/'),
 )
 TEXT = ('.ts', '.mts', '.json', '.json5', '.scm', '.rs')
 

@@ -60,7 +60,7 @@ Reads a command-line exception: `path` for a whole file, or `path:key,key` for t
 
 ### `packages/tools/src/output-gate/index.ts::evaluatedGrammarOf`
 
-A grammar's evaluated grammar at one layer, as sittir's `evaluateDsl` returns it for the layer's file (`@sittir/codegen/grammars`' `layerPath`). For a grammar with no generated layer, both layers are its `grammar.sittir.ts`.
+A grammar's evaluated grammar at one layer, as semmetree's `evaluateDsl` returns it for the layer's file (`@semmetree/codegen/grammars`' `layerPath`). For a grammar with no generated layer, both layers are its `grammar.smtree.ts`.
 
 ### `packages/tools/src/output-gate/index.ts::snapshotOf`
 

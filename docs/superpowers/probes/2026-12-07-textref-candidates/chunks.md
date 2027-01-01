@@ -62,7 +62,7 @@ Measured: 282 read word chunks (6,339,811 words written of 6,763,200), 336 strin
 | K, b′: TextRef alone, in sized chunks of each read's own | 5,747,603 | 0.907 | 218 | 1,842 | 336 | 2,396 | 0.99 | 65,918 | 5,763,545 | 0.907 |
 | K, entry chunks shared by reads | 5,747,603 | 0.907 | 218 | 3 | 336 | 557 | 0.23 | 283,554 | 5,763,776 | 0.907 |
 
-## sittir-ts: 2,763 reads, one engine, every read live
+## semmetree-ts: 2,763 reads, one engine, every read live
 
 Measured: 6,403 read word chunks (104,852,594 words written of 104,906,752), 743 string chunks, 7,146 chunk numbers.
 
@@ -78,7 +78,7 @@ Measured: 6,403 read word chunks (104,852,594 words written of 104,906,752), 743
 | K, b′: TextRef alone, in sized chunks of each read's own | 63,495,636 | 0.606 | 3,651 | 2,901 | 743 | 7,295 | 2.64 | 24,822 | 63,501,051 | 0.606 |
 | K, entry chunks shared by reads | 63,495,636 | 0.606 | 3,651 | 225 | 743 | 4,619 | 1.67 | 39,202 | 63,504,384 | 0.606 |
 
-## sittir-rust: 178 reads, one engine, every read live
+## semmetree-rust: 178 reads, one engine, every read live
 
 Measured: 2,723 read word chunks (44,549,639 words written of 44,613,632), 109 string chunks, 2,832 chunk numbers.
 

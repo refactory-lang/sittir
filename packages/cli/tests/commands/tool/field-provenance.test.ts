@@ -1,9 +1,9 @@
 import { describe, it, expect, vi } from 'vitest';
 import { Command } from 'commander';
 
-vi.mock('@sittir/tools', () => ({ fieldProvenance: vi.fn().mockResolvedValue(0) }));
+vi.mock('@semmetree/tools', () => ({ fieldProvenance: vi.fn().mockResolvedValue(0) }));
 import { fieldProvenance as fieldProvenanceCmd } from '../../../src/commands/tool/field-provenance.ts';
-import { fieldProvenance as runFieldProvenance } from '@sittir/tools';
+import { fieldProvenance as runFieldProvenance } from '@semmetree/tools';
 
 describe('tool field-provenance command', () => {
 	it('registers the field-provenance command', () => {

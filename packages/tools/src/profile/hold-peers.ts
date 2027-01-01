@@ -71,7 +71,7 @@ const SESSION = 'claude';
 const LOCK_WAIT_MS = 5000;
 const LOCK_POLL_MS = 10;
 const HOLD_WAIT_MS = 30 * 60 * 1000;
-export const MAC_STATE_DIR = join(homedir(), 'Library', 'Caches', 'sittir');
+export const MAC_STATE_DIR = join(homedir(), 'Library', 'Caches', 'semmetree');
 const DEFAULT_STATE = join(MAC_STATE_DIR, 'hold-peers-ledger.json');
 
 const isSession = (command: string, name: string) => command === name || command.endsWith(`/${name}`);

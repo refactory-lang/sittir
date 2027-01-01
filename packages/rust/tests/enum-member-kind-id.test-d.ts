@@ -1,11 +1,11 @@
 /**
  * Type-level pins: an enum member is given by its kind id, so its spelling is no type.
  *
- * Compile-time only: `pnpm --filter @sittir/rust type-check`.
+ * Compile-time only: `pnpm --filter @semmetree/rust type-check`.
  */
 
 import rust from '../src/index.ts';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 
 const e = await createEngine(rust);
 const base = { name: { $type: rust.kinds.Metavariable, name: 'test' } as never };

@@ -3,7 +3,7 @@
 // of the kind before it, or the render option.
 import { describe, expect, it } from 'vitest';
 import typescript from '../src/index.ts';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 
 const ts = await createEngine(typescript);
 const tsStrict = await createEngine(typescript, { api: 'strict' });

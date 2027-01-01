@@ -1,6 +1,6 @@
-# A published Rust API for sittir's grammars
+# A published Rust API for semmetree's grammars
 
-**Status:** approved by the user, 2026-12-10 ("Approve"), with the six calls below. Written by sittir-brainstorm. The user's picks the same day:
+**Status:** approved by the user, 2026-12-10 ("Approve"), with the six calls below. Written by smtree-brainstorm. The user's picks the same day:
 - "Rust tool authors": who the API is for;
 - "Trees as data": what serde serializes;
 - "The data is enough": what loading a tree back gives;
@@ -12,22 +12,22 @@ The user, 2026-12-09:
 - "native api... something lightweight, and uses compile time mapping to project the node structs down to the arena records... so that the api user doesn't need to think about it";
 - "serde serialization instead of js-side".
 
-The API is for Rust developers who build linters, codemods and formatters on sittir's grammars. They need:
+The API is for Rust developers who build linters, codemods and formatters on semmetree's grammars. They need:
 - a crate per grammar, documented and versioned;
 - reads that copy nothing;
-- builds, edits and renders without touching sittir's storage;
+- builds, edits and renders without touching semmetree's storage;
 - trees that serialize as data.
 
 ## Today
 
 - **The crates are the addon's internals.**
-  - Each grammar crate is a `cdylib` and `rlib` whose default features are `napi-bindings`. Its description reads "napi-rs binding for the sittir Rust engine, TypeScript grammar."
-  - Records, `sittir-core`'s "record codec and its entry points", sit behind its `arena` feature, which no default turns on.
-  - `sittir-core` has 32 `pub mod`s, written for the addon.
-  - `sittir-engine` holds the one tree-sitter runtime every addon shares (`links = "sittir_engine"`), and `sittir-node-macros` holds the derive.
+  - Each grammar crate is a `cdylib` and `rlib` whose default features are `napi-bindings`. Its description reads "napi-rs binding for the semmetree Rust engine, TypeScript grammar."
+  - Records, `semmetree-core`'s "record codec and its entry points", sit behind its `arena` feature, which no default turns on.
+  - `semmetree-core` has 32 `pub mod`s, written for the addon.
+  - `semmetree-engine` holds the one tree-sitter runtime every addon shares (`links = "semmetree_engine"`), and `semmetree-node-macros` holds the derive.
   - None of them has a public surface designed for callers.
 - **The native shape is settled.** The shared-arena spec rules that the node is "the single typed projection, on the native side". Each kind has a generated node struct (`GeneratorFunctionNode`).
-  - Its derive (`::sittir_core::Node`) reads the struct's attributes. They map each field onto a record word at compile time (`#[slot(field = field::NAME, word = 3, width = 1, …)]`).
+  - Its derive (`::semmetree_core::Node`) reads the struct's attributes. They map each field onto a record word at compile time (`#[slot(field = field::NAME, word = 3, width = 1, …)]`).
   - From them the derive emits:
     - the kind's record view (`GeneratorFunctionNodeRecord<'_>`);
     - a `…Fields` trait that the struct and the view both implement;
@@ -37,14 +37,14 @@ The API is for Rust developers who build linters, codemods and formatters on sit
 - **Parsing.**
   - `Engine::parse` keeps the tree-sitter tree (`ParsedTree`).
   - `Engine::parse_records` reads the whole tree into the engine's arena in one walk and keeps no tree.
-- **serde** is already a dependency of `sittir-core` and every grammar crate.
+- **serde** is already a dependency of `semmetree-core` and every grammar crate.
 - **The JSON form was built once and then turned off.**
   - The maintainer ruled its shape on 2026-10-16 and 10-17 (`docs/archive/superpowers/plans/2026-10-17-leaf-render-and-node-json.md`), and JavaScript wrote and revived it.
   - On 2026-10-26 the public record builders plan set the boundary "No JSON". Since then every node's `toJSON` and `engine.reviver` refuse by name (`common/src/json-refusal.ts`).
 
 ## Goals
 
-- **One published crate per grammar**, `sittir-<grammar>`, with `sittir-core`, `sittir-engine` and `sittir-node-macros` beneath it. Each crate:
+- **One published crate per grammar**, `semmetree-<grammar>`, with `semmetree-core`, `semmetree-engine` and `semmetree-node-macros` beneath it. Each crate:
   - builds with records and without napi by default;
   - documents every public item;
   - publishes from CI at the workspace's version.
@@ -106,9 +106,9 @@ flowchart LR
 
 ### Crates
 
-- `sittir-<grammar>` is the crate a tool depends on. Its public items are the parse entry, the tree, the view and data types per kind, and render.
+- `semmetree-<grammar>` is the crate a tool depends on. Its public items are the parse entry, the tree, the view and data types per kind, and render.
 - Its default features turn on `arena` and leave out `napi-bindings`. The addon build turns `napi-bindings` on.
-- `sittir-core`'s modules that the public types need are public. The rest become crate-private where no grammar crate reads them. Which is which is the plan's census.
+- `semmetree-core`'s modules that the public types need are public. The rest become crate-private where no grammar crate reads them. Which is which is the plan's census.
 
 ### Views
 
@@ -153,7 +153,7 @@ So rust's `fn f(a: u8) {}` writes `{ "$type": "function_item", "name": { "$type"
   - the reparsed tree serializes to the form the first parse did.
 - **The October cases.** The JSON plan's checks hold against the native form: the `fn f(a: u8) {}` shape above, a leading `// x` as `leadingComments: [{ "$type": "line_comment", "$text": "// x" }]`, and `ERROR` refused by path.
 - **Edit.** Replacing one slot of a parsed node and rendering changes only that slot's bytes.
-- **Default build.** A tool crate depending on `sittir-typescript` with default features builds with no napi crate in `cargo tree`.
+- **Default build.** A tool crate depending on `semmetree-typescript` with default features builds with no napi crate in `cargo tree`.
 - **Documentation.** Every public item is documented (`#![deny(missing_docs)]` on the public modules).
 - **JavaScript.** `JSON.stringify(node)` equals the Rust serializer's output for the same tree, in both storages, and `JSON.parse(text, engine.reviver)` rebuilds a node that serializes to the same text.
 
@@ -168,7 +168,7 @@ So rust's `fn f(a: u8) {}` writes `{ "$type": "function_item", "name": { "$type"
 
 ## Left to the builder
 
-- Which `sittir-core` modules the public types need, and the visibility of the rest.
+- Which `semmetree-core` modules the public types need, and the visibility of the rest.
 - The derive's expansion of view methods, and whether the renderer's record view and the public view become one type.
 - Whether a tree owns its records or borrows a parser object's arena. Either way a view borrows the tree.
 - Which of the two guards keeps a coordinate on its own tree (§ Data).

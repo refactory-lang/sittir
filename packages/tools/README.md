@@ -1,6 +1,6 @@
-# @sittir/tools
+# @semmetree/tools
 
-Diagnostics, corpus validation, example emission, and regression tooling for the Sittir workspace. Use these through the unified CLI rather than adding independent command parsers.
+Diagnostics, corpus validation, example emission, and regression tooling for the Semmetree workspace. Use these through the unified CLI rather than adding independent command parsers.
 
 ```sh
 pnpm exec tsx packages/cli/src/cli.ts tool --help
@@ -11,7 +11,7 @@ This package is contributor tooling, not the public syntax-construction API. See
 
 ## The encode stack guard
 
-`tool encode-stack` holds each release addon to `ENCODE_STACK_BUDGET` (`rust/crates/sittir-core/src/codec.rs`). It reads the disassembly of the unstripped copy that `build-native` keeps, and requires
+`tool encode-stack` holds each release addon to `ENCODE_STACK_BUDGET` (`rust/crates/semmetree-core/src/codec.rs`). It reads the disassembly of the unstripped copy that `build-native` keeps, and requires
 
     RECURSION_LIMIT × level + one-time ≤ ENCODE_STACK_BUDGET
 
@@ -21,4 +21,4 @@ Every indirect call or tail call on those paths must resolve: through a slot the
 
 A Windows build is read from what the MSVC linker leaves. `build-native` has it write a map (`/MAP`) beside the unstripped copy, and the guard names the copy's functions from that map. Each frame comes from the image's unwind codes, an import slot holds the function it imports, and any other relocated slot holds the pointer its base relocation sets. On Windows napi-rs reaches Node-API through a table it fills from the host at load time; a call through that table is a call to the host function its stub is named after, so it runs past the budget like every napi call.
 
-The budget covers sittir's own frames. The calls below the deepest level whose stack doesn't grow with depth run past it: napi into V8 (a garbage collection included), the allocator, `memcpy`, std's panic and formatting code, a custom `io::Error`'s payload drop, and the unwinder. Node's default V8 stack limit on the main thread is 984 KiB, which leaves them about 888 KiB.
+The budget covers semmetree's own frames. The calls below the deepest level whose stack doesn't grow with depth run past it: napi into V8 (a garbage collection included), the allocator, `memcpy`, std's panic and formatting code, a custom `io::Error`'s payload drop, and the unwinder. Node's default V8 stack limit on the main thread is 984 KiB, which leaves them about 888 KiB.

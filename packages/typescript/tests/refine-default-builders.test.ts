@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
-import { sharedEngine } from '@sittir/common/testing';
-import type { NodeStorageOptions } from '@sittir/types';
+import { createEngine } from '@semmetree/common';
+import { sharedEngine } from '@semmetree/common/testing';
+import type { NodeStorageOptions } from '@semmetree/types';
 import typescript from '../src/index.ts';
 
 const STORAGES: readonly (readonly [string, NodeStorageOptions])[] = [

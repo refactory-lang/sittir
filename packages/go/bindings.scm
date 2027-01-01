@@ -1,5 +1,5 @@
 ; bindings.scm — go: which go node is which vocabulary kind, and which slot is which member.
-; How `sittir tool bindings-inventory` reads a pattern: docs/glossary/packages-tools-src-inventory.md
+; How `semmetree tool bindings-inventory` reads a pattern: docs/glossary/packages-tools-src-inventory.md
 ; (`readBindings` for the captures, `derive` for the members a claim takes from its slots).
 ; Names and nesting follow go/ast and the Go spec. Exported names are go's visibility: the compiler
 ; enforces that an identifier starting with an upper-case letter is visible outside its package.

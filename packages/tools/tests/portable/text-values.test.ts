@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { readVocabulary, textValued, VOCABULARY_DIR } from '@sittir/codegen/bindings';
-import { type PortableBuildTable, takesTextValue } from '@sittir/model/portable-table';
-import { readPortableTable } from '@sittir/codegen/grammars';
+import { readVocabulary, textValued, VOCABULARY_DIR } from '@semmetree/codegen/bindings';
+import { type PortableBuildTable, takesTextValue } from '@semmetree/model/portable-table';
+import { readPortableTable } from '@semmetree/codegen/grammars';
 
 const python = readPortableTable('python')!;
 const rust = readPortableTable('rust')!;

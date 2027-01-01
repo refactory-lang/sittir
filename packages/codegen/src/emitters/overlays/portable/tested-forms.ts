@@ -1,4 +1,4 @@
-import type { SlotStep } from '@sittir/model/node-model-portable';
+import type { SlotStep } from '@semmetree/model/node-model-portable';
 import type { SlotModel } from '../../../bindings/facts.ts';
 import { concreteKinds, heldPath, heldSteps, modelNode, reachedBy, slotAnchor, type ChildTest, type Guaranteed, type ReadEntry } from '../../../bindings/routes.ts';
 import type { NodeMap } from '../../../compiler/types.ts';

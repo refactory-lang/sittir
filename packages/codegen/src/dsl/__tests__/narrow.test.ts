@@ -3,7 +3,7 @@ import { match, narrow } from '../primitives/narrow.ts';
 import { transform } from '../transform/transform.ts';
 import { refusalOf, verbCtxOf, type VerbCtx } from '../verbs/copy.ts';
 import type { NarrowingOrigin } from '../verbs/effects.ts';
-import type { LeadMatch } from '@sittir/model/effects';
+import type { LeadMatch } from '@semmetree/model/effects';
 import { applyNarrow, applyNarrows, NO_POSITIONS, type NarrowDirection, type NarrowEntry } from '../verbs/narrow.ts';
 import { installFakeDsl, restoreFakeDsl } from './_test-helpers.ts';
 

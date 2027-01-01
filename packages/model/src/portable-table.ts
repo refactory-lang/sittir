@@ -1,4 +1,4 @@
-import type { PortableDecimalParts, StepAnchor } from '@sittir/types/query-plan';
+import type { PortableDecimalParts, StepAnchor } from '@semmetree/types/query-plan';
 import { setsOn } from './portable-seats.ts';
 
 export type PortableCallShape = 'config' | 'spread' | 'text' | 'constant' | 'nullary' | 'direct' | 'elements' | 'forwarded';
@@ -207,6 +207,16 @@ export interface PortableValueBuild {
 	readonly true?: string;
 	readonly false?: string;
 	readonly text?: string;
+	readonly names?: PortableNameParts;
+}
+
+export interface PortableNameParts {
+	readonly path: string;
+	readonly qualifier: string;
+	readonly name: string;
+	readonly plain: string;
+	readonly kinds: readonly number[];
+	readonly most?: number;
 }
 
 export interface PortableDelimiterToken {

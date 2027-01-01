@@ -13,13 +13,13 @@ import {
 } from './node-map.ts';
 import { displayNameOf } from './display-name.ts';
 import { DEPTH_KINDS, LAYOUT_SUPERTYPE, type Layout } from '../../dsl/primitives/spacing.ts';
-import { DEDENT_TEXT, INDENT_TEXT } from '@sittir/model/spacing';
+import { DEDENT_TEXT, INDENT_TEXT } from '@semmetree/model/spacing';
 import { leadingChars, patternDfa, trailingChars } from './pattern-automaton.ts';
-import { CharSet } from '@sittir/model/pattern-automaton';
+import { CharSet } from '@semmetree/model/pattern-automaton';
 import { lineEndingsOf } from './line-endings.ts';
-import { isRepeatedMultiplicity } from '@sittir/model/multiplicity';
+import { isRepeatedMultiplicity } from '@semmetree/model/multiplicity';
 import { INDENT_MEMBERS, NEWLINE_MEMBER, SPACE_MEMBER, TIGHT_MEMBER, canonicalText } from '../../dsl/whitespace.ts';
-import { indentProblemOf } from '@sittir/model/layout-kinds';
+import { indentProblemOf } from '@semmetree/model/layout-kinds';
 import { ruleListParts } from '../../dsl/rule-patterns.ts';
 
 export function declaresWhitespace(nodeMap: Pick<NodeMap, 'nodes'>): boolean {
@@ -181,7 +181,7 @@ export function leafEdgesOf(node: Extract<StorageNode, AssembledLeaf>, nodeMap: 
 	return !node.immediate && leading === all && trailing === all ? undefined : { leading, trailing };
 }
 
-const LAYOUT_KINDS_PATH = '::sittir_core::layout_kinds::LayoutKinds';
+const LAYOUT_KINDS_PATH = '::semmetree_core::layout_kinds::LayoutKinds';
 
 export type LayoutKindsMember = 'TIGHT' | 'NEWLINE' | 'SEPARATING' | 'NONE' | 'SPACE' | 'TAB' | 'BLANKLINE' | 'DOUBLE_BLANKLINE';
 

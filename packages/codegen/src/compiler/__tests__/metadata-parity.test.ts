@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { beforeAll, describe, it, expect } from 'vitest';
-import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
+import { FULL_PIPELINE_TIMEOUT } from '@semmetree/model/timeouts';
 import { evaluatePackage } from '../../dsl/evaluate-package.ts';
 import { allGrammars, grammarPackage } from '../../grammars.ts';
 import { canonicalGrammar } from '../canonical-rules.ts';
@@ -17,7 +17,7 @@ interface CompiledGrammarJson {
 }
 
 function compiledGrammarJson(grammar: string): CompiledGrammarJson {
-	const path = join(import.meta.dirname, '../../../../', grammar, '.sittir/src/grammar.json');
+	const path = join(import.meta.dirname, '../../../../', grammar, '.smtree/src/grammar.json');
 	return JSON.parse(readFileSync(path, 'utf8')) as CompiledGrammarJson;
 }
 

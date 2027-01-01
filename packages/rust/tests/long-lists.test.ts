@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
-import { createEngine } from '@sittir/common';
-import { cellFormatOf, wordOf } from '@sittir/common/engine';
-import { builtRecordOf } from '@sittir/common/utils';
+import { createEngine } from '@semmetree/common';
+import { cellFormatOf, wordOf } from '@semmetree/common/engine';
+import { builtRecordOf } from '@semmetree/common/utils';
 import { Arena } from '../../common/src/built-arena.ts';
 import { arenaRefOf } from '../../common/src/built-ref.ts';
 import { getActiveBackend } from '../src/backend.ts';

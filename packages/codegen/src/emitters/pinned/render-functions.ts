@@ -1,5 +1,5 @@
-import { Delimiter } from '@sittir/model/delimiter';
-import type * as Rust from '@sittir/rust';
+import { Delimiter } from '@semmetree/model/delimiter';
+import type * as Rust from '@semmetree/rust';
 import type {
 	FixedLiteralFunctionInput,
 	JoinArmInput,

@@ -97,7 +97,7 @@ with open(os.path.join(out, 'kinds.txt'), 'w') as f:
 LIKE = re.compile(r'identifier|_name$|^(self|super|crate|this|metavariable|lifetime|label|primitive_type|predefined_type|dotted_name)$')
 with open(os.path.join(out, 'identifiers.txt'), 'w') as f:
     for g in GRAMMARS:
-        src = os.path.join(root, f'packages/{g}/.sittir/src')
+        src = os.path.join(root, f'packages/{g}/.smtree/src')
         nodes = json.load(open(os.path.join(src, 'node-types.json')))
         rules = json.load(open(os.path.join(src, 'grammar.json')))['rules']
         lines = open(os.path.join(root, f'packages/{g}/bindings.scm')).read().splitlines()

@@ -1,4 +1,4 @@
-import type * as Rust from '@sittir/rust';
+import type * as Rust from '@semmetree/rust';
 import type { LayoutKindsRef } from '../../compiler/model/layout-kinds.ts';
 import { rustCharLiteral, rustStringLiteral } from '../../util/string-literal.ts';
 import type { PinnedRustBuilders, PinnedRustKinds } from './engine.ts';
@@ -34,7 +34,7 @@ export const rustKit = (t: PinnedRustBuilders) => {
 		if (code !== undefined) return t.charLiteral.escaped.unicodeBraced({ content: `u{${code}}` });
 		return escaped !== undefined ? t.charLiteral.escaped.simple({ content: escaped }) : t.charLiteral.plain({ content: plain! });
 	};
-	const core = t.qualifiedIdentifier({ name: 'sittir_core' });
+	const core = t.qualifiedIdentifier({ name: 'semmetree_core' });
 	const inCore = (module: string, name: string) =>
 		t.qualifiedIdentifier({ qualifier: t.qualifiedIdentifier({ qualifier: core, name: module }), name });
 	const coreMember = (module: string, type: string, name: string) =>

@@ -25,10 +25,10 @@
 // the build's stamp.
 //
 // A release stamps the engine with the commit it is built from
-// (`SITTIR_ENGINE_COMMIT`, from `git rev-parse HEAD`). Every other build
+// (`SMTREE_ENGINE_COMMIT`, from `git rev-parse HEAD`). Every other build
 // leaves the variable as the environment has it, so the engine reads `local`
 // and a new commit doesn't rebuild every crate above the engine. Every build
-// passes the profile it builds as `SITTIR_BUILD_PROFILE`, which the binary
+// passes the profile it builds as `SMTREE_BUILD_PROFILE`, which the binary
 // reports as its build profile; each profile builds into its own directory,
 // so the value never changes under a crate already built. The `.node`
 // and the engine copy each hold their stamp in their bytes; the build reads
@@ -56,10 +56,10 @@ import { spawnSync } from 'node:child_process';
 import { chmodSync, copyFileSync, existsSync, mkdirSync, readdirSync, rmSync } from 'node:fs';
 import { basename, dirname, join, resolve } from 'node:path';
 import { REPO_ROOT, assertGrammar, nativeBindingDir, nativeBuildEnv, nativeCrateDir } from '../packages/codegen/src/grammars.ts';
-import { NATIVE_LOADER, NATIVE_NAPI_CONFIG, NATIVE_TYPINGS, nativeBinaryName } from '@sittir/model/grammars';
+import { NATIVE_LOADER, NATIVE_NAPI_CONFIG, NATIVE_TYPINGS, nativeBinaryName } from '@semmetree/model/grammars';
 import { CARGO_MESSAGE_FORMAT, artifactFile, linkerMapFile, parseCargoArtifacts } from '../packages/codegen/src/scripts/native-artifacts.ts';
 import { llvmTool, nativeBuildFingerprint, rustHost, unstrippedBinaryPath, writeNativeBuildStamp } from '../packages/codegen/src/scripts/native-binary-freshness.ts';
-import { type NativeProfile, linkerMapOf } from '@sittir/model/native-binary-freshness';
+import { type NativeProfile, linkerMapOf } from '@semmetree/model/native-binary-freshness';
 import { addonFileName, engineLibraryName, engineStampOf, hostPlatform, isStdLibrary, platformSuffix, targetSuffix } from '../packages/common/src/native-binding.ts';
 
 const [name, ...flags] = process.argv.slice(2);
@@ -114,13 +114,13 @@ function assertOneEngine(addon: string, engine: string, source: string, version:
 	const copied = engineStampOf(engine);
 	const problems = [
 		...(built === copied ? [] : [`the engine copied from ${source} is ${copied}`]),
-		...(built.startsWith(`${version}@`) ? [] : [`the workspace's sittir-engine is ${version}`])
+		...(built.startsWith(`${version}@`) ? [] : [`the workspace's semmetree-engine is ${version}`])
 	];
 	if (problems.length === 0) return;
 	throw new Error(
 		`${basename(addon)} was built against engine ${built}, but ${problems.join(' and ')}. ` +
 			'Cargo gives every build of the engine one file name and keeps a build it judges fresh, so after an engine version change it can hold another build: ' +
-			'touch rust/crates/sittir-engine/src/lib.rs and build again.'
+			'touch rust/crates/semmetree-engine/src/lib.rs and build again.'
 	);
 }
 
@@ -183,11 +183,11 @@ const output = runCapturing(
 	['exec', 'napi', 'build', '--config-path', NATIVE_NAPI_CONFIG, '--platform', '--features', 'arena', ...flags, '--output-dir', outDir, '--js', NATIVE_LOADER, '--dts', NATIVE_TYPINGS, '--', CARGO_MESSAGE_FORMAT],
 	crateDir,
 	process.platform === 'win32',
-	nativeBuildEnv(triple, { ...process.env, SITTIR_BUILD_PROFILE: profile, ...(release ? { SITTIR_ENGINE_COMMIT: gitHead() } : {}) }, linkerMap === undefined ? [] : ['-C link-arg=/MAP'])
+	nativeBuildEnv(triple, { ...process.env, SMTREE_BUILD_PROFILE: profile, ...(release ? { SMTREE_ENGINE_COMMIT: gitHead() } : {}) }, linkerMap === undefined ? [] : ['-C link-arg=/MAP'])
 );
 for (const line of output.split('\n')) if (line !== '' && !line.startsWith('{')) console.log(line);
 const artifacts = parseCargoArtifacts(output);
-const engineBuilt = artifactFile(artifacts, packageOf('sittir-engine').manifest_path, engineLibrary);
+const engineBuilt = artifactFile(artifacts, packageOf('semmetree-engine').manifest_path, engineLibrary);
 if (linkerMap !== undefined) {
 	const crate = packageAt(crateDir);
 	const written = linkerMapFile(artifacts, crate.manifest_path, crate.name);
@@ -213,5 +213,5 @@ if (release) {
 	}
 }
 if (signs) for (const image of images) run('codesign', ['--force', '--sign', '-', image], outDir);
-assertOneEngine(shipped, libraries[0]!, engineBuilt, packageOf('sittir-engine').version);
+assertOneEngine(shipped, libraries[0]!, engineBuilt, packageOf('semmetree-engine').version);
 writeNativeBuildStamp(REPO_ROOT, grammar, profile, binary, built, unstripped, linkerMap);

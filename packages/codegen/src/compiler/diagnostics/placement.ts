@@ -1,6 +1,6 @@
 import { placementOf } from '../../dsl/annotations.ts';
-import type { Placement } from '@sittir/model/rule';
-import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
+import type { Placement } from '@semmetree/model/rule';
+import type { GrammarDiagnostic } from '@semmetree/model/diagnostics';
 import type { RawGrammar } from '../types.ts';
 import { childPositionsOf, isRuleNode, positionsWithin, rulePositionsOf, type RuleNode } from './rule-positions.ts';
 

@@ -4,9 +4,9 @@ import { tmpdir } from 'node:os';
 import { basename, join, relative, resolve, dirname } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { ensureWasmToolchain, runTreeSitterCli, treeSitterToolchain } from './tree-sitter-cli.ts';
-import { type GrammarPackage, REPO_ROOT, UPSTREAM_GENERATION_CONFLICTS, sittirDirOf, upstreamScannerDirOf, upstreamWasmOf } from '../grammars.ts';
+import { type GrammarPackage, REPO_ROOT, UPSTREAM_GENERATION_CONFLICTS, semmetreeDirOf, upstreamScannerDirOf, upstreamWasmOf } from '../grammars.ts';
 import { transpileOverrides } from './transpile-overrides.ts';
-import { BASE_ENTRY, upstreamPackage, type GrammarName } from '@sittir/model/grammars';
+import { BASE_ENTRY, upstreamPackage, type GrammarName } from '@semmetree/model/grammars';
 import { sha256 } from '../util/content-hash.ts';
 import { filesUnder, namedFrom, type PathFlavor } from '../util/files.ts';
 import { writeFileAtomic } from '../util/write-file-atomic.ts';
@@ -36,26 +36,26 @@ function readRecord<R>(path: string): Partial<R> | undefined {
 
 const writeRecord = <R>(path: string, record: Partial<R>): void => writeFileAtomic(path, `${JSON.stringify(record, null, '\t')}\n`);
 
-export function readUpstreamRecord(sittirDir: string): Partial<UpstreamRecord> | undefined {
-	return readRecord<UpstreamRecord>(join(sittirDir, UPSTREAM_RECORD));
+export function readUpstreamRecord(semmetreeDir: string): Partial<UpstreamRecord> | undefined {
+	return readRecord<UpstreamRecord>(join(semmetreeDir, UPSTREAM_RECORD));
 }
 
-export function writeUpstreamRecord(sittirDir: string, record: UpstreamRecord): void {
-	writeRecord<UpstreamRecord>(join(sittirDir, UPSTREAM_RECORD), record);
+export function writeUpstreamRecord(semmetreeDir: string, record: UpstreamRecord): void {
+	writeRecord<UpstreamRecord>(join(semmetreeDir, UPSTREAM_RECORD), record);
 }
 
 export function buildParserWasm(grammarDir: string): string {
-	const sittirDir = sittirDirOf({ dir: grammarDir });
-	const wasmPath = join(sittirDir, PARSER_WASM);
-	syncExternalScanner(grammarDir, sittirDir);
-	const source = parserSourceKey(sittirDir);
-	const generated = generatedParserKey(sittirDir);
-	if (generated === null || readParserRecord(sittirDir).generated !== generated) {
+	const semmetreeDir = semmetreeDirOf({ dir: grammarDir });
+	const wasmPath = join(semmetreeDir, PARSER_WASM);
+	syncExternalScanner(grammarDir, semmetreeDir);
+	const source = parserSourceKey(semmetreeDir);
+	const generated = generatedParserKey(semmetreeDir);
+	if (generated === null || readParserRecord(semmetreeDir).generated !== generated) {
 		const stale = fromStaleParser(basename(grammarDir), relative(REPO_ROOT, wasmPath), 'parser.c was not generated from the grammar.json beside it');
 		throw new GrammarDiagnosticError([stale], [stale]);
 	}
-	runTreeSitterCli(['build', '--wasm', '-o', PARSER_WASM], sittirDir, 'pipe');
-	writeParserRecord(sittirDir, { generated, source, wasm: sha256(readFileSync(wasmPath)) });
+	runTreeSitterCli(['build', '--wasm', '-o', PARSER_WASM], semmetreeDir, 'pipe');
+	writeParserRecord(semmetreeDir, { generated, source, wasm: sha256(readFileSync(wasmPath)) });
 	return wasmPath;
 }
 
@@ -63,24 +63,24 @@ interface ParserRecordFile extends ParserRecord {
 	readonly generated: string;
 }
 
-function readParserRecord(sittirDir: string): Partial<ParserRecordFile> {
-	return readRecord<ParserRecordFile>(join(sittirDir, PARSER_RECORD)) ?? {};
+function readParserRecord(semmetreeDir: string): Partial<ParserRecordFile> {
+	return readRecord<ParserRecordFile>(join(semmetreeDir, PARSER_RECORD)) ?? {};
 }
 
-function writeParserRecord(sittirDir: string, record: Partial<ParserRecordFile>): void {
-	writeRecord<ParserRecordFile>(join(sittirDir, PARSER_RECORD), record);
+function writeParserRecord(semmetreeDir: string, record: Partial<ParserRecordFile>): void {
+	writeRecord<ParserRecordFile>(join(semmetreeDir, PARSER_RECORD), record);
 }
 
-function generatedParserKey(sittirDir: string): string | null {
-	const files = ['grammar.json', 'parser.c'].map((file) => join(sittirDir, 'src', file));
+function generatedParserKey(semmetreeDir: string): string | null {
+	const files = ['grammar.json', 'parser.c'].map((file) => join(semmetreeDir, 'src', file));
 	return files.every((file) => existsSync(file)) ? sha256(files.map((file) => sha256(readFileSync(file))).join('\0')) : null;
 }
 
-export function recordGeneratedParser(sittirDir: string): void {
-	const generated = generatedParserKey(sittirDir);
-	if (generated === null) throw new Error(`recordGeneratedParser: ${sittirDir} holds no generated parser`);
-	const { source, wasm, generated: recorded } = readParserRecord(sittirDir);
-	if (recorded !== generated) writeParserRecord(sittirDir, { generated, source, wasm });
+export function recordGeneratedParser(semmetreeDir: string): void {
+	const generated = generatedParserKey(semmetreeDir);
+	if (generated === null) throw new Error(`recordGeneratedParser: ${semmetreeDir} holds no generated parser`);
+	const { source, wasm, generated: recorded } = readParserRecord(semmetreeDir);
+	if (recorded !== generated) writeParserRecord(semmetreeDir, { generated, source, wasm });
 }
 
 export interface ParserRecord {
@@ -113,9 +113,9 @@ function recordedWasm<R extends { readonly wasm: string }>(wasmPath: string, rec
 }
 
 export function builtParserWasm(grammarDir: string): ParserWasm {
-	const sittirDir = sittirDirOf({ dir: grammarDir });
-	return recordedWasm<ParserRecord>(join(sittirDir, PARSER_WASM), PARSER_RECORD, ({ source, wasm = '' }) =>
-		source === parserSourceKey(sittirDir) ? { source, wasm } : 'it was built from other sources than it reads now'
+	const semmetreeDir = semmetreeDirOf({ dir: grammarDir });
+	return recordedWasm<ParserRecord>(join(semmetreeDir, PARSER_WASM), PARSER_RECORD, ({ source, wasm = '' }) =>
+		source === parserSourceKey(semmetreeDir) ? { source, wasm } : 'it was built from other sources than it reads now'
 	);
 }
 
@@ -124,11 +124,11 @@ export function builtUpstreamWasm(grammarDir: string): BuiltWasm<UpstreamRecord>
 }
 
 export function generatedFromCurrentGrammar(pkg: GrammarPackage): boolean {
-	const sittirDir = sittirDirOf(pkg);
-	if (readParserRecord(sittirDir).generated !== generatedParserKey(sittirDir)) return false;
-	const work = mkdtempSync(join(tmpdir(), 'sittir-grammar-'));
+	const semmetreeDir = semmetreeDirOf(pkg);
+	if (readParserRecord(semmetreeDir).generated !== generatedParserKey(semmetreeDir)) return false;
+	const work = mkdtempSync(join(tmpdir(), 'semmetree-grammar-'));
 	const isCommitted = (path: string): boolean => {
-		const committed = join(sittirDir, relative(work, path));
+		const committed = join(semmetreeDir, relative(work, path));
 		return existsSync(committed) && readFileSync(path).equals(readFileSync(committed));
 	};
 	try {
@@ -136,7 +136,7 @@ export function generatedFromCurrentGrammar(pkg: GrammarPackage): boolean {
 		if (!filesUnder(work).every(isCommitted)) return false;
 		const src = join(work, 'src');
 		mkdirSync(src, { recursive: true });
-		runTreeSitterCli(['generate', '--no-parser', '-o', src], sittirDir, 'pipe');
+		runTreeSitterCli(['generate', '--no-parser', '-o', src], semmetreeDir, 'pipe');
 		pruneOrphanedPlaceholderRules(work);
 		return isCommitted(join(src, 'grammar.json'));
 	} finally {
@@ -144,19 +144,19 @@ export function generatedFromCurrentGrammar(pkg: GrammarPackage): boolean {
 	}
 }
 
-export function parserSourceKey(sittirDir: string, flavor?: PathFlavor): string {
+export function parserSourceKey(semmetreeDir: string, flavor?: PathFlavor): string {
 	const hash = createHash('sha256');
-	for (const { name, file } of namedFrom(sittirDir, parserSourceFiles(join(sittirDir, 'src')), flavor)) hash.update(name).update('\0').update(readFileSync(file));
+	for (const { name, file } of namedFrom(semmetreeDir, parserSourceFiles(join(semmetreeDir, 'src')), flavor)) hash.update(name).update('\0').update(readFileSync(file));
 	return hash.digest('hex');
 }
 
 export function withUpstreamGrammar<T>(grammarDir: string, use: (dir: string, scannerFiles: readonly string[]) => T): T {
-	const work = mkdtempSync(join(tmpdir(), 'sittir-upstream-'));
+	const work = mkdtempSync(join(tmpdir(), 'semmetree-upstream-'));
 	try {
 		const dir = join(work, 'upstream', 'grammar');
 		mkdirSync(dir, { recursive: true });
 		writeFileSync(join(dir, 'grammar.js'), upstreamEntryOf(grammarDir));
-		for (const file of ['package.json', 'tree-sitter.json']) copyFileSync(join(sittirDirOf({ dir: grammarDir }), file), join(dir, file));
+		for (const file of ['package.json', 'tree-sitter.json']) copyFileSync(join(semmetreeDirOf({ dir: grammarDir }), file), join(dir, file));
 		return use(dir, syncExternalScanner(grammarDir, dir));
 	} finally {
 		rmSync(work, { recursive: true, force: true });
@@ -188,7 +188,7 @@ export function buildUpstreamWasm(grammarDir: string, out: string): string {
 }
 
 export function ensureUpstreamWasm(grammarDir: string): { readonly wasmPath: string; readonly built: boolean } {
-	const sittirDir = sittirDirOf({ dir: grammarDir });
+	const semmetreeDir = semmetreeDirOf({ dir: grammarDir });
 	const current = builtUpstreamWasm(grammarDir);
 	const { wasmPath } = current;
 	ensureWasmToolchain();
@@ -200,7 +200,7 @@ export function ensureUpstreamWasm(grammarDir: string): { readonly wasmPath: str
 			runTreeSitterCli(['generate'], dir, 'pipe');
 			runTreeSitterCli(['build', '--wasm', '-o', wasmPath], dir, 'pipe');
 		}
-		writeUpstreamRecord(sittirDir, { key, toolchain, wasm: current.fresh && !built ? current.record.wasm : sha256(readFileSync(wasmPath)) });
+		writeUpstreamRecord(semmetreeDir, { key, toolchain, wasm: current.fresh && !built ? current.record.wasm : sha256(readFileSync(wasmPath)) });
 		return { wasmPath, built };
 	});
 }
@@ -222,17 +222,17 @@ function syncExternalScanner(grammarDir: string, targetDir: string): readonly st
 	return present ? includes : [targetScanner, ...includes];
 }
 
-export function copyRelativeScannerIncludes(baseScanner: string, sittirScanner: string, copied: string[] = []): readonly string[] {
+export function copyRelativeScannerIncludes(baseScanner: string, semmetreeScanner: string, copied: string[] = []): readonly string[] {
 	for (const incPath of quotedIncludesOf(readFileSync(baseScanner, 'utf8'))) {
 		if (!incPath.includes('/') || incPath.startsWith('tree_sitter/')) continue;
 		const baseInc = resolve(dirname(baseScanner), incPath);
 		if (!existsSync(baseInc)) continue;
-		const sittirInc = resolve(dirname(sittirScanner), incPath);
-		if (copied.includes(sittirInc)) continue;
-		mkdirSync(dirname(sittirInc), { recursive: true });
-		if (!existsSync(sittirInc)) copyFileSync(baseInc, sittirInc);
-		copied.push(sittirInc);
-		copyRelativeScannerIncludes(baseInc, sittirInc, copied);
+		const semmetreeInc = resolve(dirname(semmetreeScanner), incPath);
+		if (copied.includes(semmetreeInc)) continue;
+		mkdirSync(dirname(semmetreeInc), { recursive: true });
+		if (!existsSync(semmetreeInc)) copyFileSync(baseInc, semmetreeInc);
+		copied.push(semmetreeInc);
+		copyRelativeScannerIncludes(baseInc, semmetreeInc, copied);
 	}
 	return copied;
 }

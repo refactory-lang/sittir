@@ -2,11 +2,11 @@
  * Type-level pins for a slot that splices a hidden rule: it admits that
  * rule's envelope beside the rule's arms, and no other envelope or kind.
  *
- * Compile-time only: `pnpm --filter @sittir/python type-check`.
+ * Compile-time only: `pnpm --filter @semmetree/python type-check`.
  */
 
 import python from '../src/index.ts';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 
 const py = await createEngine(python);
 const pyStrict = await createEngine(python, { api: 'strict' });

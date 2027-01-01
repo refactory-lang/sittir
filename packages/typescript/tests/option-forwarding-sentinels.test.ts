@@ -6,7 +6,7 @@
 // accepted and dropped shows up as a render that lacks the sentinel's token.
 import { describe, expect, it } from 'vitest';
 import typescript from '../src/index.ts';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 
 describe('options given to a forwarding or own-options factory reach the built node', () => {
 	it('break: an undefined value keeps the terminator option', async () => {

@@ -3,7 +3,7 @@ import type { NodeMapWithIdTables } from '../../__tests__/helpers/node-map-fixtu
 import type { GeneratedIdTables } from '../../dsl/symbol-table.ts';
 import { collectKindEntries } from '../model/kind-discriminant.ts';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
+import { FULL_PIPELINE_TIMEOUT } from '@semmetree/model/timeouts';
 import { emitFactories } from '../../__tests__/helpers/emit-factories.ts';
 import type { NodeMap } from '../types.ts';
 import { AssembledList, type AssembledNode, storageNodeOf } from '../model/node-map.ts';
@@ -21,7 +21,7 @@ let typescriptNodeMap: NodeMap;
 let pythonNodeMap: NodeMap;
 
 // Same entry-path resolution the real pipeline uses (see
-// regen-templates-rs.ts): the grammar.sittir.ts overrides entry when it
+// regen-templates-rs.ts): the grammar.smtree.ts overrides entry when it
 // exists, raw grammar.js otherwise. The factory surface under test is the
 // override-resolved one — the raw grammar lacks override-declared fields
 // (e.g. rust self_parameter's `reference`), which changes shape

@@ -12,7 +12,7 @@ import {
 	type ValidationReportEntry
 } from '../validation-report.ts';
 import { readGrammarDiagnostics } from '../grammar-diagnostics-file.ts';
-import { stableGrammars } from '@sittir/codegen/grammars';
+import { stableGrammars } from '@semmetree/codegen/grammars';
 import { readFileSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -191,7 +191,7 @@ describe('committed diagnostic ratchet', () => {
 
 describe('readCodeCeilings', () => {
 	it('reads a missing file as every ceiling 0, and refuses an unparseable one naming the path', () => {
-		const dir = mkdtempSync(join(tmpdir(), 'sittir-ceilings-test-'));
+		const dir = mkdtempSync(join(tmpdir(), 'semmetree-ceilings-test-'));
 		expect(readCodeCeilings(join(dir, 'absent.json'))).toEqual({});
 		const bad = join(dir, 'bad.json');
 		writeFileSync(bad, '{');
@@ -210,7 +210,7 @@ function report(rows: readonly ValidationReportEntry[], grammars: ValidationRepo
 
 describe('writeValidationReport', () => {
 	it('writes the grammar records and the validator rows, overwriting any previous report', () => {
-		const dir = mkdtempSync(join(tmpdir(), 'sittir-report-test-'));
+		const dir = mkdtempSync(join(tmpdir(), 'semmetree-report-test-'));
 		const outPath = join(dir, 'validation-report.json');
 		const written = report([entry('rust', 'x')], { rust: { digest: 'd', counts: { y: { info: 1 } }, blocking: { z: { error: 1 } } } });
 		writeValidationReport(written, outPath);
@@ -221,7 +221,7 @@ describe('writeValidationReport', () => {
 	});
 
 	it('writes each grammar record and each row on its own line, rows sorted by grammar, backend and code', () => {
-		const dir = mkdtempSync(join(tmpdir(), 'sittir-report-test-'));
+		const dir = mkdtempSync(join(tmpdir(), 'semmetree-report-test-'));
 		const outPath = join(dir, 'validation-report.json');
 		writeValidationReport(report([entry('rust', 'b'), entry('python', 'a'), entry('rust', 'a')], { rust: { digest: 'd', counts: {}, blocking: {} }, python: { digest: 'e', counts: {}, blocking: {} } }), outPath);
 		const lines = readFileSync(outPath, 'utf8').split('\n').map((line) => line.trim().replace(/,$/, ''));

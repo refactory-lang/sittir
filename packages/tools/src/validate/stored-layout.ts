@@ -1,7 +1,7 @@
-import { nativeEngineOf, type LayoutWork, type NativeEngineLike, type NativeModuleLike, type StoredLayout } from '@sittir/common/engine';
-import { treeOf } from '@sittir/common/utils';
+import { nativeEngineOf, type LayoutWork, type NativeEngineLike, type NativeModuleLike, type StoredLayout } from '@semmetree/common/engine';
+import { treeOf } from '@semmetree/common/utils';
 import { requireGrammarModule } from '../grammar-internals.ts';
-import type { NodeStorage } from '@sittir/types';
+import type { NodeStorage } from '@semmetree/types';
 import { loadCorpusEntries, validationStorage } from './common.ts';
 
 /** A corpus entry whose stored layout was refused. */

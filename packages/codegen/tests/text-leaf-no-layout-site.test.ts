@@ -12,7 +12,7 @@ interface ModelNode {
 const TEXT_LEAF_MODELS: ReadonlySet<string> = new Set(['pattern', 'lexedPattern']);
 
 function textLeafKeysOf(grammar: string): string[] {
-	return readFileSync(join(PACKAGES_DIR, grammar, '.sittir', 'node-model.json5'), 'utf8')
+	return readFileSync(join(PACKAGES_DIR, grammar, '.smtree', 'node-model.json5'), 'utf8')
 		.split('\n')
 		.filter((line) => line.startsWith('\t\t{"kind"'))
 		.map((line) => JSON.parse(line.trim().replace(/,$/, '')) as ModelNode)

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import python from '../src/index.ts';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 
 describe('a kind id after a built list is an element, not options (strict)', () => {
 	it('builds a list whose element is a kind id after a built list', async () => {

@@ -8,7 +8,7 @@ import { hydrateSlotRefs } from '../../../../compiler/assemble.ts';
 import { collectKindEntries } from '../../../../compiler/model/kind-discriminant.ts';
 import { buildNodeModel } from '../../../node-model.ts';
 import { emitThroughPin } from '../../../pinned/__tests__/support.ts';
-import { modifierFormOf } from '@sittir/model/portable-forms';
+import { modifierFormOf } from '@semmetree/model/portable-forms';
 import { emitPortable } from '../index.ts';
 
 const PATH = 'statement.loop.for_each';

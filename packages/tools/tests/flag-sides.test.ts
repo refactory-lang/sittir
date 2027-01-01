@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { createEngine, snapshotOf } from '@sittir/common';
-import { sharedEngine } from '@sittir/common/testing';
+import { createEngine, snapshotOf } from '@semmetree/common';
+import { sharedEngine } from '@semmetree/common/testing';
 import { languageByName } from '../src/languages.ts';
 import { loadSlotAccessorOf, slotValuesOf, walkWrappedTree, type TypedNode } from '../src/validate/common.ts';
 

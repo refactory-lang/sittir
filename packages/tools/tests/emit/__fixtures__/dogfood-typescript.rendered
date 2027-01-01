@@ -1,4 +1,4 @@
-import type { FormatRecord, FormatTrivia } from '@sittir/types';
+import type { FormatRecord, FormatTrivia } from '@semmetree/types';
 /**
  * Apply a {@link FormatRecord} to a canonical render string.
  *

@@ -1,4 +1,4 @@
-import { derive } from '@sittir/codegen/bindings';
+import { derive } from '@semmetree/codegen/bindings';
 import { describe, expect, it } from 'vitest';
 import { loadInputs } from '../../src/inventory/index.ts';
 

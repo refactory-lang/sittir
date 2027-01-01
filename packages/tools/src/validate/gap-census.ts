@@ -1,7 +1,7 @@
-import { assertGrammar, stableGrammars } from '@sittir/codegen/grammars';
+import { assertGrammar, stableGrammars } from '@semmetree/codegen/grammars';
 import { readFileSync } from 'node:fs';
-import { sourceSpans, spanSlicer } from '@sittir/common';
-import { spanOf } from '@sittir/common/utils';
+import { sourceSpans, spanSlicer } from '@semmetree/common';
+import { spanOf } from '@semmetree/common/utils';
 import { computeRunCensus, renderRunCensus } from './gap-runs.ts';
 import { gapClassOf, type GapClass } from '../exercise/default-diff.ts';
 import {

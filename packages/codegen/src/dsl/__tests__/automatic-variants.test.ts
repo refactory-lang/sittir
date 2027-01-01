@@ -1,4 +1,4 @@
-import { ALIAS, CHOICE, FIELD, OPTIONAL, PATTERN, SEQ, STRING, SUPERTYPE, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
+import { ALIAS, CHOICE, FIELD, OPTIONAL, PATTERN, SEQ, STRING, SUPERTYPE, SYMBOL } from '@semmetree/model/rule-types'; // @rule-type-consts
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import { enrich } from '../enrich.ts';
 import { transform } from '../transform/transform.ts';
@@ -10,11 +10,11 @@ import { linkPredicted } from '../../__tests__/helpers/linked.ts';
 import type { RawGrammar } from '../../compiler/types.ts';
 import { variantChildrenOf } from '../../compiler/model/variant-children.ts';
 import { readBag, makeAnnotations, withoutSourceKeys } from '../annotations.ts';
-import type { RuleAnnotationsShape } from '@sittir/model/annotations';
+import type { RuleAnnotationsShape } from '@semmetree/model/annotations';
 import { armOf } from '../../compiler/model/node-map.ts';
-import type { Rule } from '@sittir/model/rule';
-import type { RuleAnnotations } from '@sittir/model/rule-annotations-brand';
-import type { RuntimeRule } from '@sittir/model/runtime-shapes';
+import type { Rule } from '@semmetree/model/rule';
+import type { RuleAnnotations } from '@semmetree/model/rule-annotations-brand';
+import type { RuntimeRule } from '@semmetree/model/runtime-shapes';
 import { installFakeDsl, restoreFakeDsl } from './_test-helpers.ts';
 
 type Arm = { readonly type?: string; readonly annotations?: RuleAnnotations; readonly content?: Arm; readonly members?: readonly Arm[] };
@@ -90,13 +90,13 @@ describe('automatic variants', () => {
 		};
 		const blank = { type: 'BLANK' };
 		const treeSitterOptional = (content: unknown) => ({ type: CHOICE, members: [content, blank] });
-		const sittirOptional = (content: unknown) => ({ type: OPTIONAL, content });
+		const semmetreeOptional = (content: unknown) => ({ type: OPTIONAL, content });
 		const one = labels(treeSitterOptional(treeSitterOptional(fruits[0])));
 		expect(one).toHaveLength(1);
-		expect(one).toEqual(labels(sittirOptional(sittirOptional(fruits[0]))));
+		expect(one).toEqual(labels(semmetreeOptional(semmetreeOptional(fruits[0]))));
 		const several = labels(treeSitterOptional(treeSitterOptional({ type: CHOICE, members: fruits })));
 		expect(several).toEqual(['banana', 'cherry'].map((name) => ({ variant: name, variantOf: 'pick' })));
-		expect(several).toEqual(labels(sittirOptional(sittirOptional({ type: CHOICE, members: fruits }))));
+		expect(several).toEqual(labels(semmetreeOptional(semmetreeOptional({ type: CHOICE, members: fruits }))));
 	});
 
 	it('labels the members of an optional arm of several members in either representation', () => {

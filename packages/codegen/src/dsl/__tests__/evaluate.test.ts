@@ -1,4 +1,4 @@
-import { CHOICE, OPTIONAL, REPEAT, REPEAT1, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
+import { CHOICE, OPTIONAL, REPEAT, REPEAT1, SYMBOL } from '@semmetree/model/rule-types'; // @rule-type-consts
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import { mkdtempSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -15,15 +15,15 @@ import { normalizeGrammar } from '../../compiler/normalize.ts';
 import { assemble, AssembleCtx } from '../../compiler/assemble.ts';
 import { transform } from '../transform/transform.ts';
 import { expectCompleteCatalog, serializeCatalog, walkRule } from '../../__tests__/helpers/rule-catalog.ts';
-import { readAnnotations } from '@sittir/model/annotations';
-import { NO_FILE_TYPES } from '@sittir/model/upstream-file-types';
+import { readAnnotations } from '@semmetree/model/annotations';
+import { NO_FILE_TYPES } from '@semmetree/model/upstream-file-types';
 import { emptyChoiceRecords } from '../../compiler/diagnostics/empty-choice.ts';
 import { flaggedPatternRecords } from '../../compiler/diagnostics/flagged-pattern.ts';
 import { diagnoseStage, unexpectableExpectEntries } from '../../compiler/diagnostics/grammar-diagnostics.ts';
 import { diagnoseGrammar } from '../../compiler/compile.ts';
 import { predictedIdTablesOf } from '../symbol-table.ts';
-import { evaluateSittirGrammar } from '../../__tests__/helpers/sittir-grammar.ts';
-import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
+import { evaluateSemmetreeGrammar } from '../../__tests__/helpers/semmetree-grammar.ts';
+import type { GrammarDiagnostic } from '@semmetree/model/diagnostics';
 
 beforeAll(() => installFakeDsl());
 afterAll(() => restoreFakeDsl());
@@ -287,7 +287,7 @@ describe('Evaluate — edge cases', () => {
 
 	describe('an empty choice', () => {
 		const evaluated = async (name: string, rules: string) => {
-			const dir = mkdtempSync(resolve(tmpdir(), 'sittir-evaluate-'));
+			const dir = mkdtempSync(resolve(tmpdir(), 'semmetree-evaluate-'));
 			const entry = resolve(dir, 'grammar.js');
 			writeFileSync(entry, `module.exports = grammar({ name: "${name}", rules: { ${rules} } });\n`, 'utf8');
 			try {
@@ -313,7 +313,7 @@ describe('Evaluate — edge cases', () => {
 			]);
 		});
 
-		it('is refused inside a choice, which tree-sitter keeps whole, though sittir would read the empty arm as blank and fold the choice into an optional', async () => {
+		it('is refused inside a choice, which tree-sitter keeps whole, though semmetree would read the empty arm as blank and fold the choice into an optional', async () => {
 			const raw = await evaluated('nested_empty_choice', `
     source_file: ($) => repeat($.body),
     body: ($) => seq('@', choice(choice(), 'b'), $.w, ';'),
@@ -337,11 +337,11 @@ describe('Evaluate — edge cases', () => {
 		['a choice of its content and a blank', "choice(choice(field('x', $.a), $.b), blank())"],
 		['a choice of its arms and a blank', "choice(field('x', $.a), $.b, blank())"]
 	])('refuses a field edit naming the element choice of a repeat by another slot, through an optional written as %s', async (_, optional) => {
-		const dir = mkdtempSync(resolve(tmpdir(), 'sittir-evaluate-'));
+		const dir = mkdtempSync(resolve(tmpdir(), 'semmetree-evaluate-'));
 		const base = resolve(dir, 'base.js');
 		writeFileSync(base, `module.exports = grammar({ name: "element_slot", rules: { root: ($) => repeat(seq('!', ${optional})), a: () => seq('a', '!'), b: () => seq('b', '!') } });\n`, 'utf8');
 		try {
-			await expect(evaluateSittirGrammar(base, 'element_slot', "edits: { root: { '0/1': field('authored') } }")).rejects.toThrow(/'_root_element', minted for the slot 'element'/);
+			await expect(evaluateSemmetreeGrammar(base, 'element_slot', "edits: { root: { '0/1': field('authored') } }")).rejects.toThrow(/'_root_element', minted for the slot 'element'/);
 		} finally {
 			rmSync(dir, { recursive: true, force: true });
 		}
@@ -352,11 +352,11 @@ describe('Evaluate — edge cases', () => {
 		['the blank first', 'choice(blank(), seq($.item, repeat($.item)))'],
 		['under a precedence', 'prec(1, optional(seq($.item, repeat($.item))))']
 	])('fields no arm of an optional list with %s, as it fielded none of an OPTIONAL, so the list keeps one slot', async (_, body) => {
-		const dir = mkdtempSync(resolve(tmpdir(), 'sittir-evaluate-'));
+		const dir = mkdtempSync(resolve(tmpdir(), 'semmetree-evaluate-'));
 		const base = resolve(dir, 'base.js');
 		writeFileSync(base, `module.exports = grammar({ name: "optional_list", rules: { source_file: ($) => ${body}, item: () => /[a-z]+/ } });\n`, 'utf8');
 		try {
-			const raw = await evaluateSittirGrammar(base, 'optional_list');
+			const raw = await evaluateSemmetreeGrammar(base, 'optional_list');
 			expect(JSON.stringify(raw.rules.source_file)).not.toContain('"FIELD"');
 			expect(diagnoseGrammar({ grammar: raw.name, evaluated: raw, generatedIdTables: predictedIdTablesOf(raw) }).passed).toBe(true);
 		} finally {
@@ -366,7 +366,7 @@ describe('Evaluate — edge cases', () => {
 
 	describe('a flagged pattern', () => {
 		const evaluated = async (name: string, rules: string) => {
-			const dir = mkdtempSync(resolve(tmpdir(), 'sittir-evaluate-'));
+			const dir = mkdtempSync(resolve(tmpdir(), 'semmetree-evaluate-'));
 			const entry = resolve(dir, 'grammar.js');
 			writeFileSync(entry, `module.exports = grammar({ name: "${name}", rules: { ${rules} } });\n`, 'utf8');
 			try {
@@ -396,7 +396,7 @@ describe('Evaluate — edge cases', () => {
 		});
 
 		it('is refused in the extras too, which tree-sitter writes with their flags', async () => {
-			const dir = mkdtempSync(resolve(tmpdir(), 'sittir-evaluate-'));
+			const dir = mkdtempSync(resolve(tmpdir(), 'semmetree-evaluate-'));
 			const entry = resolve(dir, 'grammar.js');
 			writeFileSync(entry, `module.exports = grammar({ name: "flagged_extra", extras: ($) => [/\\s/, /x/i], rules: { ${flagged} } });\n`, 'utf8');
 			try {
@@ -415,7 +415,7 @@ describe('Evaluate — edge cases', () => {
 			['after', '[/x/, /x/i]'],
 			['before', '[/x/i, /x/]']
 		])('is refused in the extras whether its unflagged twin comes %s it, since flags make a different pattern', async (_, extras) => {
-			const dir = mkdtempSync(resolve(tmpdir(), 'sittir-evaluate-'));
+			const dir = mkdtempSync(resolve(tmpdir(), 'semmetree-evaluate-'));
 			const entry = resolve(dir, 'grammar.js');
 			writeFileSync(entry, `module.exports = grammar({ name: "flagged_twin", extras: ($) => ${extras}, rules: { ${flagged} } });\n`, 'utf8');
 			try {
@@ -434,7 +434,7 @@ describe('Evaluate — edge cases', () => {
 
 	describe('ruleOf — invalid input, exercised through evaluate()', () => {
 		it('rejects a grammar body that resolves to an undefined rule', async () => {
-			const dir = mkdtempSync(resolve(tmpdir(), 'sittir-evaluate-'));
+			const dir = mkdtempSync(resolve(tmpdir(), 'semmetree-evaluate-'));
 			const entry = resolve(dir, 'grammar.js');
 			writeFileSync(
 				entry,
@@ -470,7 +470,7 @@ describe('Evaluate — edge cases', () => {
 		});
 
 		it('enriches references with optional=true when the ref is wrapped in optional()', async () => {
-			const dir = mkdtempSync(resolve(tmpdir(), 'sittir-evaluate-'));
+			const dir = mkdtempSync(resolve(tmpdir(), 'semmetree-evaluate-'));
 			const entry = resolve(dir, 'grammar.js');
 			writeFileSync(
 				entry,
@@ -527,7 +527,7 @@ describe('Evaluate — evaluate()', () => {
 	});
 
 	it('keeps conflicting same-parent field literal sets inline so simplify can merge them later', async () => {
-		const dir = mkdtempSync(resolve(tmpdir(), 'sittir-evaluate-'));
+		const dir = mkdtempSync(resolve(tmpdir(), 'semmetree-evaluate-'));
 		const entry = resolve(dir, 'grammar.js');
 		writeFileSync(
 			entry,
@@ -607,7 +607,7 @@ describe('Evaluate — evaluate()', () => {
 	});
 
 	it('does not synthesize hidden sources for bare-symbol aliases to existing rules', async () => {
-		const dir = mkdtempSync(resolve(tmpdir(), 'sittir-evaluate-'));
+		const dir = mkdtempSync(resolve(tmpdir(), 'semmetree-evaluate-'));
 		const entry = resolve(dir, 'grammar.js');
 		writeFileSync(
 			entry,
@@ -669,8 +669,8 @@ describe('Evaluate — evaluate()', () => {
 
 	it('records no synthesized rule for a grammar with no wire config, and synthesizes none for inline alias content', async () => {
 		// Inline alias content is left to enrich, which both executions run;
-		// evaluate synthesizing a hidden rule for it would be a sittir-only kind.
-		const dir = mkdtempSync(resolve(tmpdir(), 'sittir-provenance-'));
+		// evaluate synthesizing a hidden rule for it would be a semmetree-only kind.
+		const dir = mkdtempSync(resolve(tmpdir(), 'semmetree-provenance-'));
 		const baseEntry = resolve(dir, 'base.js');
 		const overrideEntry = resolve(dir, 'override.js');
 		writeFileSync(
@@ -715,7 +715,7 @@ module.exports = grammar(base, {
 		// normalizes to a SYMBOL. `[...previous, $.bar]` is exactly the mixed
 		// shape appendCallbackMetadataNames (evaluate.ts) must handle without
 		// dropping the inherited string.
-		const dir = mkdtempSync(resolve(tmpdir(), 'sittir-inline-inherit-'));
+		const dir = mkdtempSync(resolve(tmpdir(), 'semmetree-inline-inherit-'));
 		const baseEntry = resolve(dir, 'base.js');
 		const overrideEntry = resolve(dir, 'override.js');
 		writeFileSync(

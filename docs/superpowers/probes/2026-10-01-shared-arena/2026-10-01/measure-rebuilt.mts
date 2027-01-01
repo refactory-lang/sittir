@@ -3,16 +3,16 @@ import { createRequire } from 'node:module';
 import { readFileSync } from 'node:fs';
 import { performance } from 'node:perf_hooks';
 
-const REPO = process.env.SITTIR_ROOT ?? process.cwd();
+const REPO = process.env.SMTREE_ROOT ?? process.cwd();
 const [grammar = 'rust'] = process.argv.slice(2);
 process.env.NODE_ENV ??= 'production';
 const req = createRequire(import.meta.url);
-const native = req(`${REPO}/rust/crates/sittir-${grammar}/index.js`);
-const raw = new native.SittirEngine();
+const native = req(`${REPO}/rust/crates/semmetree-${grammar}/index.js`);
+const raw = new native.SemmetreeEngine();
 const { toTransportData } = await import(`${REPO}/packages/common/src/transport-data.ts`);
 
 const fixtures = (
-	JSON.parse(readFileSync(`${REPO}/rust/crates/sittir-${grammar}/test-fixtures.json`, 'utf8')) as {
+	JSON.parse(readFileSync(`${REPO}/rust/crates/semmetree-${grammar}/test-fixtures.json`, 'utf8')) as {
 		kind: string;
 		input: unknown;
 	}[]

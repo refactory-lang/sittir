@@ -1,8 +1,8 @@
 // Generated from bindings.scm and the vocabulary by `pnpm exec tsx packages/cli/src/cli.ts tool bindings-inventory --write`. Do not edit.
 /// <reference path="../codegen/src/dsl/authoring-globals.d.ts" />
-import sittir from './grammar.sittir.ts';
+import semmetree from './grammar.smtree.ts';
 import { enrich, field, merge, lead, match, wire } from '../codegen/src/dsl/dsl-authoring.ts';
-export const hash = '836d836c0779b42144b069656c2a663f71d942a2f39a259bc9863e700a7805f1';
+export const hash = 'b9e1f433766944af82dd0f0da99ec81bdfea0f93ddbfd7febc40aca85eb6bb34';
 
 export const renames = {
 	program: 'file',
@@ -120,7 +120,7 @@ export const renames = {
 };
 
 export default grammar(
-	enrich(sittir),
+	enrich(semmetree),
 	wire({
 		generated: true,
 		edits: {
@@ -187,7 +187,12 @@ export default grammar(
 			method_signature_plain: { '5/0': field('generator') },
 			nested_identifier: [
 				{ '0': field('qualifier'), '2': field('name') },
-				{ '.': merge('qualified_identifier', ['nested_identifier', 'nested_type_identifier']) }
+				{
+					'.': merge('qualified_identifier', ['nested_identifier', 'nested_type_identifier'], {
+						nested_identifier: 'Path',
+						nested_type_identifier: 'TypePath'
+					})
+				}
 			],
 			nested_type_identifier: { '0': field('qualifier') },
 			new_expression: { '1/0': field('callee') },

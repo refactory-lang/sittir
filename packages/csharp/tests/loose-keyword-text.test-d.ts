@@ -2,11 +2,11 @@
  * Type-level pins: a slot that holds a list of keywords admits each keyword's
  * kind id and its word, and refuses any other word.
  *
- * Compile-time only: `pnpm --filter @sittir/csharp type-check`.
+ * Compile-time only: `pnpm --filter @semmetree/csharp type-check`.
  */
 
 import csharp from '../src/index.ts';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 
 const cs = await createEngine(csharp);
 

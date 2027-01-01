@@ -4,11 +4,11 @@
 // expression, and the render body writes each `;` under a gate on the
 // kind the slot holds — an expression takes one, an `empty_statement`
 // already is one.
-import { sliceSpan } from '@sittir/common';
-import { spanOf } from '@sittir/common/utils';
+import { sliceSpan } from '@semmetree/common';
+import { spanOf } from '@semmetree/common/utils';
 import { describe, expect, it } from 'vitest';
 import typescript from '../src/index.ts';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 
 const ts = await createEngine(typescript);
 const tsStrict = await createEngine(typescript, { api: 'strict' });

@@ -2,7 +2,7 @@
  * Type-level pin: a leaf's entry takes text and nothing else, at the top of
  * `ir` and under a parent alike, and is the same builder in the strict builder namespace.
  *
- * Compile-time only: `pnpm --filter @sittir/python type-check`.
+ * Compile-time only: `pnpm --filter @semmetree/python type-check`.
  */
 
 import { ir } from '../src/ir.ts';
@@ -27,6 +27,6 @@ export function leafEntriesTakeTextOnly(): void {
 	// @ts-expect-error a built integer is not text
 	ir.integer.decimal(three);
 
-	expectTrue<Equals<typeof strictIr.parameter.identifier, typeof ir.parameter.identifier>>();
+	expectTrue<Equals<typeof ir.parameter.identifier, typeof ir.identifier>>();
 	expectTrue<Equals<typeof strictIr.integer.decimal.plain, typeof ir.integer.decimal.plain>>();
 }

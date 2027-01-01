@@ -1,4 +1,4 @@
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 import { describe, expect, it } from 'vitest';
 import python from '../src/index.ts';
 

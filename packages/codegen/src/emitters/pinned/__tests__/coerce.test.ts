@@ -10,7 +10,7 @@ const imports = (source: string, ...names: string[]): CoerceEmitInput['items'][n
 const HEAD: CoerceEmitInput['items'] = [
 	{ kind: 'namespaceImport', source: './raw.js', name: 'F', typeOnly: false },
 	imports('../kinds.js', 'TSKindId'),
-	imports('@sittir/common/utils', 'describeValue', 'isNodeValue', 'numberRefusal')
+	imports('@semmetree/common/utils', 'describeValue', 'isNodeValue', 'numberRefusal')
 ];
 
 const slot = (input: Partial<SlotFunctionInput>): SlotFunctionInput => ({

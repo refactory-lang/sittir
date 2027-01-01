@@ -25,10 +25,10 @@ for round in $(seq 1 "$ROUNDS"); do
 			root=${pair#*=}
 			echo "round $round $grammar $tag" >&2
 			if [ "${REBUILT:-}" = 1 ] || [ "$LAYOUT" = 0 ]; then
-				SITTIR_ROOT=$root pnpm exec tsx "$HERE/measure-rebuilt.mts" "$grammar" > "$OUT/rebuilt-$round-$grammar-$tag.txt"
+				SMTREE_ROOT=$root pnpm exec tsx "$HERE/measure-rebuilt.mts" "$grammar" > "$OUT/rebuilt-$round-$grammar-$tag.txt"
 			fi
 			if [ "$LAYOUT" != 0 ]; then
-				SITTIR_ROOT=$root BASE_ROOT=$BASE pnpm exec tsx "$HERE/measure-layout.mts" "$grammar" > "$OUT/layout-$round-$grammar-$tag.json"
+				SMTREE_ROOT=$root BASE_ROOT=$BASE pnpm exec tsx "$HERE/measure-layout.mts" "$grammar" > "$OUT/layout-$round-$grammar-$tag.json"
 			fi
 		done
 	done

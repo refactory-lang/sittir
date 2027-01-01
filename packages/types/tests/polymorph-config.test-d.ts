@@ -5,7 +5,7 @@
  * These are compile-time tests: if any assertion fails, the file won't
  * compile.
  *
- * Run with: pnpm --filter @sittir/types type-check
+ * Run with: pnpm --filter @semmetree/types type-check
  */
 
 import type { ChildOf, ConfigOf } from '../src/index.ts';

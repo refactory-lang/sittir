@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
-import { portableOn, sharedEngine } from '@sittir/common/testing';
-import { recordOf } from '@sittir/common/utils';
+import { createEngine } from '@semmetree/common';
+import { portableOn, sharedEngine } from '@semmetree/common/testing';
+import { recordOf } from '@semmetree/common/utils';
 import typescript from '../src/index.ts';
 
 type Structure = { readonly $path: string; readonly $modifiers?: readonly string[] } & Readonly<Record<string, unknown>>;

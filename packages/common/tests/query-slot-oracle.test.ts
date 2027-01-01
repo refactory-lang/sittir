@@ -1,9 +1,9 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import type { QuerySlots } from '@sittir/types';
-import rust from '@sittir/rust';
-import python from '@sittir/python';
-import typescript from '@sittir/typescript';
+import type { QuerySlots } from '@semmetree/types';
+import rust from '@semmetree/rust';
+import python from '@semmetree/python';
+import typescript from '@semmetree/typescript';
 import { createEngine } from '../src/create-engine.ts';
 import { spanSlicer } from '../src/span.ts';
 import { spanOf } from '../src/utils.ts';
@@ -20,7 +20,7 @@ const ORACLE_TIMEOUT = 60_000;
 const source = (path: string): string => readFileSync(new URL(`../../../${path}`, import.meta.url), 'utf8');
 
 const GRAMMARS = [
-	['rust', () => createEngine(rust), rustHooks.querySlots, source('rust/crates/sittir-core/src/query.rs')],
+	['rust', () => createEngine(rust), rustHooks.querySlots, source('rust/crates/semmetree-core/src/query.rs')],
 	['python', () => createEngine(python), pythonHooks.querySlots, `${source('docs/superpowers/probes/2026-10-13-node-flags/census.py')}\nfrom ..flags import census\n`],
 	['typescript', () => createEngine(typescript), typescriptHooks.querySlots, source('packages/common/src/query.ts')]
 ] as const;

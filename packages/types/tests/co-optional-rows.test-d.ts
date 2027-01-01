@@ -5,7 +5,7 @@
  * A seat that refuses numeric literals leaves a row without literals alone,
  * and takes a zero-argument row.
  *
- * Compile-time only: `pnpm --filter @sittir/types type-check`.
+ * Compile-time only: `pnpm --filter @semmetree/types type-check`.
  */
 
 import type { ArgsOf, CoOptionalRows, Seat } from '../src/index.ts';

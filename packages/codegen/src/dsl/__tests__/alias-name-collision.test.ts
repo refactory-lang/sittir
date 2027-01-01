@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { evaluateTempGrammar } from '../../__tests__/helpers/temp-grammar.ts';
 import { withWireContext, wireDepositTextToken, wireRegisterMintedRule } from '../wire/wire.ts';
 import { emptyChoicesAt, emptyChoicesWithin } from '../annotations.ts';
-import type { RuntimeRule } from '@sittir/model/runtime-shapes';
+import type { RuntimeRule } from '@semmetree/model/runtime-shapes';
 import { emptyChoiceRecords } from '../../compiler/diagnostics/empty-choice.ts';
 
 type Rule = { readonly type?: string; readonly name?: string; readonly value?: string; readonly content?: Rule; readonly members?: readonly Rule[] };

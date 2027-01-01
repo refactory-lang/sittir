@@ -1,6 +1,6 @@
 // A list's config takes the list's settings beside its items, and only the
 // separators and delimiters the list itself can have.
-import { Delimiter } from '@sittir/common/utils';
+import { Delimiter } from '@semmetree/common/utils';
 import { TSKindId, type VarSpec, type VarSpecs } from '../../packages/go/src/types.ts';
 
 declare const spec: VarSpec.Bound;

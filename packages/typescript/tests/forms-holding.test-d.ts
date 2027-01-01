@@ -1,4 +1,4 @@
-import type { FormsHolding } from '@sittir/types';
+import type { FormsHolding } from '@semmetree/types';
 import { is } from '../src/is.ts';
 import type { TSKindId } from '../src/kinds.ts';
 import type * as T from '../src/types.ts';

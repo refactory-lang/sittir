@@ -10,15 +10,15 @@ use std::time::Instant;
 use napi::bindgen_prelude::{External, FromNapiValue, ObjectFinalize};
 use napi::{Env, Error, JsValue, Result, Status, Unknown, UnknownRef};
 use napi_derive::napi;
-use sittir_core::arena::{admit, Address, ArenaRead, BorrowedArena, Cell, CellAt, CellWord, HeldArenas, RecordGrammar};
-use sittir_core::options::ResolvedOptions;
-use sittir_core::prepare::RenderContext;
-use sittir_core::render::SourceTable;
-use sittir_core::trivia_store::TriviaStore;
-use sittir_core::types::{KindId, TreeId};
-use sittir_rust::render::node::{self, RenderRoot, TriviaNode};
-use sittir_rust::render::KIND_BITS;
-use sittir_rust::RustGrammar;
+use semmetree_core::arena::{admit, Address, ArenaRead, BorrowedArena, Cell, CellAt, CellWord, HeldArenas, RecordGrammar};
+use semmetree_core::options::ResolvedOptions;
+use semmetree_core::prepare::RenderContext;
+use semmetree_core::render::SourceTable;
+use semmetree_core::trivia_store::TriviaStore;
+use semmetree_core::types::{KindId, TreeId};
+use semmetree_rust::render::node::{self, RenderRoot, TriviaNode};
+use semmetree_rust::render::KIND_BITS;
+use semmetree_rust::RustGrammar;
 
 static ALLOCS: AtomicU64 = AtomicU64::new(0);
 static ALLOCATED: AtomicU64 = AtomicU64::new(0);
@@ -75,7 +75,7 @@ unsafe impl GlobalAlloc for Counted {
 
 #[global_allocator]
 static ALLOCATOR: Counted = Counted;
-static OPTIONS: LazyLock<ResolvedOptions> = LazyLock::new(sittir_rust::render::options::defaults);
+static OPTIONS: LazyLock<ResolvedOptions> = LazyLock::new(semmetree_rust::render::options::defaults);
 
 thread_local! {
     // The engine renders a built record against its long-lived store; a

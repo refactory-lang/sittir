@@ -5,7 +5,7 @@
 // the call site. A list that cannot contain itself has no such ambiguity
 // and still takes its own node as its elements.
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 import python from '../src/index.ts';
 
 const py = await createEngine(python);

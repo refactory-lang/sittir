@@ -5,7 +5,7 @@
  */
 import { describe, it, expectTypeOf } from 'vitest';
 import type { RustGrammarShape } from '../grammar-shape.rust.ts';
-import type { GrammarJson, MutableDeep, SymbolRule as AuthoringSymbolRule } from '@sittir/model/grammar-json';
+import type { GrammarJson, MutableDeep, SymbolRule as AuthoringSymbolRule } from '@semmetree/model/grammar-json';
 
 type NormalizedGrammar = GrammarSchema<string>['grammar'];
 type NormalizedGrammarSubset = Pick<NormalizedGrammar, 'name' | 'rules'> & Partial<Pick<NormalizedGrammar, 'supertypes'>>;
@@ -52,7 +52,7 @@ describe('grammar-shape emit literal/tuple preservation', () => {
 	it('SYMBOL leaf mirrors tree-sitter SymbolRule structurally (single vocabulary)', () => {
 		// reference_type member 3 = field('type', $._type); its content is a
 		// SYMBOL that IS STRUCTURALLY tree-sitter's SymbolRule<'_type'>
-		// (composes in seq()). Since decision 5's trio collapse, sittir's
+		// (composes in seq()). Since decision 5's trio collapse, semmetree's
 		// authoring `SymbolRule` (grammar-json.ts) is its own interface
 		// literal rather than an alias of the ambient type (aliasing would
 		// self-shadow — see grammar-json.ts's file-scoped doc comment), so

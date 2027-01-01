@@ -6,11 +6,11 @@ scm: labels 26; group 1 (supertype members) 9, live 9, member has its own flat k
 
 | owner | label | arm | names a kind | route | own flat key | only through the label | where a `variant()` would go |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| _group_expression | definition | symbol definition | no | no arm route | definition | no | grammar.sittir.ts (rule has an entry) |
-| _group_expression | arm | symbol group_expression_arm | yes | no arm route | groupExpressionArm | no | grammar.sittir.ts (rule has an entry) |
-| _named_node_expression | definition | symbol definition | no | no arm route | definition | no | grammar.sittir.ts (rule has an entry) |
-| _named_node_expression | negated_field | symbol negated_field | no | no arm route | negatedField | no | grammar.sittir.ts (rule has an entry) |
-| _named_node_expression | arm | symbol named_node_expression_arm | yes | no arm route | namedNodeExpressionArm | no | grammar.sittir.ts (rule has an entry) |
+| _group_expression | definition | symbol definition | no | no arm route | definition | no | grammar.smtree.ts (rule has an entry) |
+| _group_expression | arm | symbol group_expression_arm | yes | no arm route | groupExpressionArm | no | grammar.smtree.ts (rule has an entry) |
+| _named_node_expression | definition | symbol definition | no | no arm route | definition | no | grammar.smtree.ts (rule has an entry) |
+| _named_node_expression | negated_field | symbol negated_field | no | no arm route | negatedField | no | grammar.smtree.ts (rule has an entry) |
+| _named_node_expression | arm | symbol named_node_expression_arm | yes | no arm route | namedNodeExpressionArm | no | grammar.smtree.ts (rule has an entry) |
 | quantifier | (none) | literal "*" | no | no arm route | — | no | upstream rule (needs a patches: entry) |
 | quantifier | (none) | literal "+" | no | no arm route | — | no | upstream rule (needs a patches: entry) |
 | quantifier | (none) | literal "?" | no | no arm route | — | no | upstream rule (needs a patches: entry) |
@@ -18,11 +18,11 @@ scm: labels 26; group 1 (supertype members) 9, live 9, member has its own flat k
 | _node_identifier | (none) | literal "_" | no | no arm route | — | no | upstream rule (needs a patches: entry) |
 | string_content | (none) | symbol undefined | no | no arm route | — | no | upstream rule (needs a patches: entry) |
 | string_content | escape_sequence | symbol escape_sequence | no | no arm route | escapeSequence | no | upstream rule (needs a patches: entry) |
-| named_node | (none) | symbol undefined | no | no arm route | — | no | grammar.sittir.ts (rule has an entry) |
-| named_node | arm | symbol named_node_arm | yes | no arm route | — | no | grammar.sittir.ts (rule has an entry) |
-| named_node | group | symbol named_node_group | yes | no arm route | namedNodeGroup | no | grammar.sittir.ts (rule has an entry) |
+| named_node | (none) | symbol undefined | no | no arm route | — | no | grammar.smtree.ts (rule has an entry) |
+| named_node | arm | symbol named_node_arm | yes | no arm route | — | no | grammar.smtree.ts (rule has an entry) |
+| named_node | group | symbol named_node_group | yes | no arm route | namedNodeGroup | no | grammar.smtree.ts (rule has an entry) |
 | predicate_type | (none) | symbol undefined | no | no arm route | — | no | upstream rule (needs a patches: entry) |
-| named_node_group | (none) | symbol undefined | no | no arm route | — | no | grammar.sittir.ts (rule has an entry) |
+| named_node_group | (none) | symbol undefined | no | no arm route | — | no | grammar.smtree.ts (rule has an entry) |
 
 ## Flattened routes: link provenance (definedBy) vs the minted split
 

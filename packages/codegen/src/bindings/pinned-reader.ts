@@ -1,5 +1,5 @@
-import type { SourceSpans } from '@sittir/common';
-import type { Engine as LanguageEngine } from '@sittir/types';
+import type { SourceSpans } from '@semmetree/common';
+import type { Engine as LanguageEngine } from '@semmetree/types';
 import type {
 	AnonymousNode,
 	Definition,
@@ -15,11 +15,11 @@ import type {
 	Predicate,
 	ScmAPI,
 	String as QueryString
-} from '@sittir/scm';
-import type { LeadMatch } from '@sittir/model/effects';
+} from '@semmetree/scm';
+import type { LeadMatch } from '@semmetree/model/effects';
 import { loadPinnedBuild, type PinnedBuild } from '../bootstrap/pinned.ts';
-import { type Anchor, type BindingFacts, type BindingPattern, type BindingsRoundTrip, type PatternReference, type ChildFact, type ClaimFact, type ContainerFact, type EmptySlotFact, type LeadLeadMatch, type MatchRead, type SlotFact, type PatternOrigin, type PredicateArgument, type CaptureSite, type PredicateFact, type TemplateFact, type UnclaimedFact, BindingsSyntaxError, WILDCARD, SUB_GRAMMARS } from './facts.ts';
-import { type SlotSelector } from '@sittir/model/node-model-portable';
+import { type Anchor, type BindingFacts, type BindingPattern, type BindingsRoundTrip, type PatternReference, type ChildFact, type ClaimFact, type ContainerFact, type EmptySlotFact, type LeadLeadMatch, type MatchRead, type SlotFact, type PatternOrigin, type PredicateArgument, type CaptureSite, type PredicateFact, type TemplateFact, type UnclaimedFact, BindingsSyntaxError, isPlaceName, WILDCARD, SUB_GRAMMARS } from './facts.ts';
+import { type SlotSelector } from '@semmetree/model/node-model-portable';
 
 type Kinds = LanguageEngine<ScmAPI>['kinds'];
 
@@ -681,6 +681,7 @@ function containerFact(
 }
 
 const DIRECTIVES: ReadonlySet<string> = new Set(['claim', 'empty', 'part', 'reason', 'value']);
+const CLAIM_DIRECTIVES = ['part', 'value'] as const;
 
 function directivesOf(predicates: readonly Predicate.Parsed[]): ReadonlyMap<string, string | true> {
 	const out = new Map<string, string | true>();
@@ -713,7 +714,7 @@ function partOf(declared: string | true | undefined, origin: PatternOrigin): str
 function claimName(capture: string): Pick<ClaimFact, 'vocab' | 'place'> {
 	const dot = capture.lastIndexOf('.');
 	const suffix = capture.slice(dot + 1);
-	return dot > 0 && /^[A-Z][A-Za-z0-9]*$/.test(suffix) ? { vocab: capture.slice(0, dot), place: suffix } : { vocab: capture };
+	return dot > 0 && isPlaceName(suffix) ? { vocab: capture.slice(0, dot), place: suffix } : { vocab: capture };
 }
 
 function bareKindOf(top: PatternNode, origin: PatternOrigin): NamedNodePlain.Parsed | undefined {
@@ -736,6 +737,13 @@ function emptySlotOf({ nodes, predicates }: Pattern, whole: PatternNode | undefi
 function reasonOf(predicates: readonly Predicate.Parsed[]): string | null {
 	const reason = directivesOf(predicates).get('reason');
 	return typeof reason === 'string' ? reason : null;
+}
+
+function refuseUncarried({ predicates }: Pattern, claims: readonly ClaimFact[], origin: PatternOrigin): void {
+	if (claims.some((claim) => claim.toplevel)) return;
+	const directives = directivesOf(predicates);
+	const uncarried = CLAIM_DIRECTIVES.find((directive) => directives.has(directive));
+	if (uncarried !== undefined) refuse(origin, `#set! ${uncarried} stands on a top-level claim, and this pattern has none`);
 }
 
 function patternFacts(pattern: Pattern, whole: PatternNode | undefined, facts: Facts, origin: PatternOrigin): void {
@@ -863,8 +871,12 @@ function patternsOf(
 export async function readBindingsInProcess(text: string): Promise<BindingFacts> {
 	const facts: Facts = { claims: [], slots: [], containers: [], templates: [], unclaimed: [], emptySlots: [] };
 	for (const { definition, ...origin } of await parsedPatterns(text)) {
-		for (const [top, inherited] of patternsOf(definition, []))
-			patternFacts(readPattern(top, inherited, origin), top === definition ? top : undefined, facts, origin);
+		for (const [top, inherited] of patternsOf(definition, [])) {
+			const pattern = readPattern(top, inherited, origin);
+			const before = facts.claims.length;
+			patternFacts(pattern, top === definition ? top : undefined, facts, origin);
+			refuseUncarried(pattern, facts.claims.slice(before), origin);
+		}
 	}
 	return facts;
 }

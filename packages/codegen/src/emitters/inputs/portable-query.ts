@@ -1,4 +1,4 @@
-import type { ModifierPlans, SlotModifierTests } from '@sittir/model/portable-read-table';
+import type { ModifierPlans, SlotModifierTests } from '@semmetree/model/portable-read-table';
 import type { GuardedPath } from './portable-is.ts';
 
 export interface PortableQueryEmitInput {

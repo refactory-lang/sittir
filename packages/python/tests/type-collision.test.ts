@@ -10,8 +10,8 @@
 
 import { describe, it, expect } from 'vitest';
 import python from '../src/index.ts';
-import { createEngine } from '@sittir/common';
-import { dataOf } from '@sittir/common/utils';
+import { createEngine } from '@semmetree/common';
+import { dataOf } from '@semmetree/common/utils';
 
 const py = await createEngine(python, { nodeStorage: 'object' });
 

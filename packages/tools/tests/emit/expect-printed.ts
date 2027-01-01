@@ -1,4 +1,4 @@
-import { printValueExpression, verbatimValue } from '@sittir/codegen/value-expression';
+import { printValueExpression, verbatimValue } from '@semmetree/codegen/value-expression';
 import { Printed, rebuildValue, type PrintContext } from '../../src/emit/factory-source.ts';
 
 export function expectPrinted(value: Printed | string): Printed {

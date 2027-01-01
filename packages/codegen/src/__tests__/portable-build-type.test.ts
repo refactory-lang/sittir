@@ -13,14 +13,14 @@ interface Probe {
 const probe = async (module: string, { at = (path) => path, output = 'src', others = {} }: Probe = {}) => {
 	const dir = mkdtempSync(join(REPO_ROOT, '.type-probe-'));
 	try {
-		const sittirDir = join(dir, '.sittir');
-		mkdirSync(sittirDir, { recursive: true });
+		const semmetreeDir = join(dir, '.smtree');
+		mkdirSync(semmetreeDir, { recursive: true });
 		const files: readonly (readonly [outDir: string, text: string])[] = [...Object.entries(others), [output, module]];
 		for (const [outDir, text] of files) {
 			mkdirSync(join(dir, outDir, 'portable'), { recursive: true });
 			writeFileSync(join(dir, outDir, 'portable', 'build.ts'), text);
 		}
-		return await portableBuildTypeDiagnostics('probe', at(sittirDir), at(join(dir, output, 'portable', 'build.ts')));
+		return await portableBuildTypeDiagnostics('probe', at(semmetreeDir), at(join(dir, output, 'portable', 'build.ts')));
 	} finally {
 		rmSync(dir, { recursive: true, force: true });
 	}
@@ -39,7 +39,7 @@ describe("the generated portable build module's type-check", () => {
 		expect(rows.map((row) => row.message)).toEqual([expect.stringMatching(/^portable\/build\.ts:1: TS2322 /)]);
 	});
 
-	it('checks the module written to the output directory, not the one beside the .sittir directory', async () => {
+	it('checks the module written to the output directory, not the one beside the .smtree directory', async () => {
 		const rows = await probe("export const two: number = 'two';\n", { output: 'out', others: { src: "export const one: string = 1;\nexport const two: string = 2;\n" } });
 		expect(rows.map((row) => row.message)).toEqual([expect.stringMatching(/^portable\/build\.ts:1: TS2322 /)]);
 	});

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { AnyUntypedNode } from '@sittir/types';
+import type { AnyUntypedNode } from '@semmetree/types';
 import { assertRenderableUntypedNode } from '../src/native-boundary.ts';
 
 describe('native boundary', () => {

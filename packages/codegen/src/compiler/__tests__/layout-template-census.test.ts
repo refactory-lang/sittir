@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import { emitReadyModel } from '../../__tests__/helpers/emit-ready-model.ts';
-import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
+import { FULL_PIPELINE_TIMEOUT } from '@semmetree/model/timeouts';
 import { RuleWalker } from '../../dsl/rule-walker.ts';
-import type { Body, BodyNode, IfNode } from '@sittir/model/render-body';
+import type { Body, BodyNode, IfNode } from '@semmetree/model/render-body';
 import { runTemplateEmitter } from '../../emitters/templates.ts';
 import { allGrammars } from '../../grammars.ts';
-import type { RenderRule } from '@sittir/model/rule';
-import { CHOICE, STRING, SYMBOL } from '@sittir/model/rule-types';
+import type { RenderRule } from '@semmetree/model/rule';
+import { CHOICE, STRING, SYMBOL } from '@semmetree/model/rule-types';
 import { AbstractAssembledCompound, isMergeDisplay, isNodeRef, isUnresolvedRef, storageKindOfRef, storageNodeOf } from '../model/node-map.ts';
 import { shapeOf } from '../alias-envelopes.ts';
 import { mergeDifference, withoutLeading } from '../merge-shape.ts';

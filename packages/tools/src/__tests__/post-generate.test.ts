@@ -16,7 +16,7 @@ vi.mock('../validate/parity-fixtures.ts', () => ({
 import { emitParityFixtures } from '../post-generate.ts';
 
 function makeTmp(): string {
-	return mkdtempSync(join(tmpdir(), 'sittir-post-generate-'));
+	return mkdtempSync(join(tmpdir(), 'semmetree-post-generate-'));
 }
 
 let tmp: string;

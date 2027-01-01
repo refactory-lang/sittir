@@ -6,8 +6,8 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { Worker } from 'node:worker_threads';
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
-import { nativeEngineOf } from '@sittir/common/engine';
+import { createEngine } from '@semmetree/common';
+import { nativeEngineOf } from '@semmetree/common/engine';
 import { HANDLE_FIELDS } from '../../common/src/handle.ts';
 import { leafReadData } from '../../common/tests/fixtures/leaf-read-data.ts';
 import { getActiveBackend } from '../src/backend.js';
@@ -70,7 +70,7 @@ describe('the live tree table of a language', () => {
 		const out = execFileSync(process.execPath, ['--expose-gc', '--import', 'tsx', fixture], {
 			cwd: fileURLToPath(new URL('..', import.meta.url)),
 			encoding: 'utf8',
-			env: { ...process.env, SITTIR_BACKEND: 'native' }
+			env: { ...process.env, SMTREE_BACKEND: 'native' }
 		});
 		expect(JSON.parse(out.trim().split('\n').at(-1) ?? '')).toEqual({
 			before: 'g + y',
@@ -100,7 +100,7 @@ describe('the native memory the live trees report to V8', () => {
 		const out = execFileSync(process.execPath, ['--expose-gc', '--import', 'tsx', fixture], {
 			cwd: fileURLToPath(new URL('..', import.meta.url)),
 			encoding: 'utf8',
-			env: { ...process.env, SITTIR_BACKEND: 'native' }
+			env: { ...process.env, SMTREE_BACKEND: 'native' }
 		});
 		const balanced = { grew: true, agrees: true, disposeTree: true, engineDispose: true, back: true };
 		expect(JSON.parse(out.trim().split('\n').at(-1) ?? '')).toEqual({ object: balanced, final: { trees: 0, counted: 0, reported: 0 } });
@@ -231,7 +231,7 @@ describe('the tree table across threads and processes', () => {
 			execFileSync(process.execPath, ['--import', 'tsx', fixture(name), ...args], {
 				cwd: fileURLToPath(new URL('..', import.meta.url)),
 				encoding: 'utf8',
-				env: { ...process.env, SITTIR_BACKEND: 'native' }
+				env: { ...process.env, SMTREE_BACKEND: 'native' }
 			})
 				.trim()
 				.split('\n')

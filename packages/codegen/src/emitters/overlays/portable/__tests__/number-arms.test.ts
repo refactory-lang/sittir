@@ -1,5 +1,5 @@
 import { beforeAll, describe, expect, it } from 'vitest';
-import type { PortableBuildTable } from '@sittir/model/portable-table';
+import type { PortableBuildTable } from '@semmetree/model/portable-table';
 import { bootstrapDir, isBootstrapped } from '../../../../bootstrap/bootstrap.ts';
 import { assemblePredicted } from '../../../../__tests__/helpers/linked.ts';
 import { evaluateTempGrammar } from '../../../../__tests__/helpers/temp-grammar.ts';

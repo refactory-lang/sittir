@@ -1,12 +1,12 @@
-import { CHOICE, FIELD, OPTIONAL, PATTERN, SEQ, STRING, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
+import { CHOICE, FIELD, OPTIONAL, PATTERN, SEQ, STRING, SYMBOL } from '@semmetree/model/rule-types'; // @rule-type-consts
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { enrich } from '../enrich.ts';
-import type { AnyRule } from '@sittir/model/rule';
+import type { AnyRule } from '@semmetree/model/rule';
 import { installFakeDsl, restoreFakeDsl } from './_test-helpers.ts';
 
 type Optional = (content: AnyRule) => AnyRule;
 
-const sittirOptional: Optional = (content) => ({ type: OPTIONAL, content }) as AnyRule;
+const semmetreeOptional: Optional = (content) => ({ type: OPTIONAL, content }) as AnyRule;
 const treeSitterOptional: Optional = (content) => ({ type: CHOICE, members: [content, { type: 'BLANK' }] }) as AnyRule;
 
 const expression = (): AnyRule => ({ type: SYMBOL, name: '_expression' }) as AnyRule;
@@ -50,9 +50,9 @@ describe('enrich reads optional(x) the same in both spellings', () => {
 	afterAll(() => restoreFakeDsl());
 
 	it('declines the same slice arms whether optional() is OPTIONAL or CHOICE(x, BLANK)', () => {
-		const fromSittir = enrichedRuleNames(sliceGrammar(sittirOptional));
+		const fromSemmetree = enrichedRuleNames(sliceGrammar(semmetreeOptional));
 		const fromTreeSitter = enrichedRuleNames(sliceGrammar(treeSitterOptional));
-		expect(fromTreeSitter).toEqual(fromSittir);
-		expect(fromSittir.filter((name) => name.startsWith('slice_expression_'))).toEqual([]);
+		expect(fromTreeSitter).toEqual(fromSemmetree);
+		expect(fromSemmetree.filter((name) => name.startsWith('slice_expression_'))).toEqual([]);
 	});
 });

@@ -62,9 +62,9 @@ export async function measureCalls(request: CallsRequest): Promise<CallsResult> 
 			}
 		};
 	};
-	const native = addonOf<Record<string, unknown> & { readonly SittirEngine?: { readonly prototype: Record<string, unknown> } }>(request);
-	for (const name of Object.keys(native)) if (name !== 'SittirEngine') wrap(native, name, name);
-	const prototype = native.SittirEngine?.prototype;
+	const native = addonOf<Record<string, unknown> & { readonly SemmetreeEngine?: { readonly prototype: Record<string, unknown> } }>(request);
+	for (const name of Object.keys(native)) if (name !== 'SemmetreeEngine') wrap(native, name, name);
+	const prototype = native.SemmetreeEngine?.prototype;
 	if (prototype !== undefined) for (const name of Object.getOwnPropertyNames(prototype)) if (name !== 'constructor' && typeof Object.getOwnPropertyDescriptor(prototype, name)?.value === 'function') wrap(prototype, name, `engine.${name}`);
 	const engine = await engineOf(request);
 	const batches = await batchModule();

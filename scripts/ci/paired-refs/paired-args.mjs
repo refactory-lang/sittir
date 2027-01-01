@@ -3,7 +3,7 @@
 // The second form prints true when the run measures the library kind, which
 // loads every grammar's addon into one process and so needs every addon of a
 // tree built in that tree's own job (measuresLibrary).
-// Prints the arguments of `sittir tool paired-refs` for a paired-refs run, one
+// Prints the arguments of `semmetree tool paired-refs` for a paired-refs run, one
 // per line: every tree refs.json names (resolve-refs.sh: the merge base unless
 // its code equals master's, master, feature and the candidates) as a version
 // of <trees-dir>/<tree>, in object storage and, with ARENA, as <tree>-arena in

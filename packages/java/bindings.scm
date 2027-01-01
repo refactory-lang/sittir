@@ -1,5 +1,5 @@
 ; bindings.scm — java: which java node is which vocabulary kind, and which slot is which member.
-; How `sittir tool bindings-inventory` reads a pattern: docs/glossary/packages-tools-src-inventory.md
+; How `semmetree tool bindings-inventory` reads a pattern: docs/glossary/packages-tools-src-inventory.md
 ; (`readBindings` for the captures, `derive` for the members a claim takes from its slots).
 ; Names and nesting follow javac's trees and the JLS.
 
@@ -482,9 +482,9 @@
 
 ; ── identifier ─────────────────────────────────────────────────────────────────
 (identifier) @identifier.simple
-(scoped_identifier) @identifier.qualified
+(scoped_identifier) @identifier.qualified.Path
 (scoped_identifier scope: (_) @qualifier)
-(scoped_type_identifier) @identifier.qualified
+(scoped_type_identifier) @identifier.qualified.TypePath
 (this) @identifier.receiver
 (super) @identifier.super
 

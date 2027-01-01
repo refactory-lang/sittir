@@ -40,7 +40,7 @@ describe('the names a types module refers to', () => {
 
 	it('keeps the imports whose names are used, and every re-export and export star', () => {
 		const candidates: ModuleImport[] = [
-			{ kind: 'import', source: '@sittir/types', typeOnly: true, specifiers: [{ name: 'Used' }, { name: 'Unused' }] },
+			{ kind: 'import', source: '@semmetree/types', typeOnly: true, specifiers: [{ name: 'Used' }, { name: 'Unused' }] },
 			{ kind: 'import', source: './other.js', typeOnly: true, specifiers: [{ name: 'Gone' }] },
 			{ kind: 'import', source: './kinds.js', typeOnly: false, specifiers: [{ name: 'TSKindId' }], reexport: true },
 			{ kind: 'namespaceImport', source: './a.js', name: 'T', typeOnly: true },
@@ -49,7 +49,7 @@ describe('the names a types module refers to', () => {
 		];
 		const kept = usedImports(candidates, { names: new Set(['Used', 'T']), qualifiers: new Set(['T']) });
 		expect(kept).toEqual([
-			{ kind: 'import', source: '@sittir/types', typeOnly: true, specifiers: [{ name: 'Used' }] },
+			{ kind: 'import', source: '@semmetree/types', typeOnly: true, specifiers: [{ name: 'Used' }] },
 			candidates[2],
 			candidates[3],
 			candidates[5]

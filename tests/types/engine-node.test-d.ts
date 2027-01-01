@@ -1,7 +1,7 @@
-import type { Engine } from '@sittir/types';
-import type { RustAPI } from '@sittir/rust';
-import type { PythonAPI } from '@sittir/python';
-import type { TypescriptAPI } from '@sittir/typescript';
+import type { Engine } from '@semmetree/types';
+import type { RustAPI } from '@semmetree/rust';
+import type { PythonAPI } from '@semmetree/python';
+import type { TypescriptAPI } from '@semmetree/typescript';
 
 declare const rust: Engine<RustAPI>;
 declare const python: Engine<PythonAPI>;

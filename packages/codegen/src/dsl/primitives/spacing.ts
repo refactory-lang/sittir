@@ -1,5 +1,5 @@
-import type { FlankSide, SeparatorSide, SpacingAddress } from '@sittir/model/spacing';
-import { DEDENT_TEXT, INDENT_TEXT } from '@sittir/model/spacing';
+import type { FlankSide, SeparatorSide, SpacingAddress } from '@semmetree/model/spacing';
+import { DEDENT_TEXT, INDENT_TEXT } from '@semmetree/model/spacing';
 
 export const LAYOUT_SUPERTYPE = '_layout';
 export const DEPTH_KINDS = ['indent', 'dedent'] as const;

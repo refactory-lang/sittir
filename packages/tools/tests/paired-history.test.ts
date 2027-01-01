@@ -7,9 +7,9 @@ import { appendNoiseHistory, noiseHistoryPath, readNoiseHistory, rowFloor, type 
 const entry = (ratio: number, row = 'corpus.parseMs', grammar = 'regex'): NoiseEntry => ({ at: '2000-01-01T00:00:00.000Z', cpu: 'test cpu', grammar, row, ratio });
 
 describe('the noise-floor history', () => {
-	it("lives beside the peer hold's ledger on macOS, in ~/.cache/sittir on Linux, and in the run's output in CI", () => {
-		expect(noiseHistoryPath('/o', 'darwin', {})).toBe(join(homedir(), 'Library', 'Caches', 'sittir', 'paired-noise-history.jsonl'));
-		expect(noiseHistoryPath('/o', 'linux', {})).toBe(join(homedir(), '.cache', 'sittir', 'paired-noise-history.jsonl'));
+	it("lives beside the peer hold's ledger on macOS, in ~/.cache/semmetree on Linux, and in the run's output in CI", () => {
+		expect(noiseHistoryPath('/o', 'darwin', {})).toBe(join(homedir(), 'Library', 'Caches', 'semmetree', 'paired-noise-history.jsonl'));
+		expect(noiseHistoryPath('/o', 'linux', {})).toBe(join(homedir(), '.cache', 'semmetree', 'paired-noise-history.jsonl'));
 		expect(noiseHistoryPath('/o', 'linux', { CI: 'true' })).toBe('/o/noise-history.jsonl');
 	});
 

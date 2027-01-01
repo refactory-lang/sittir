@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import rust from '@sittir/rust';
-import { createEngine } from '@sittir/common';
+import rust from '@semmetree/rust';
+import { createEngine } from '@semmetree/common';
 import { decodeIndex, decodeTree, isCoordinate, readNode } from '../src/read.ts';
 
 const rs = await createEngine(rust, { nodeStorage: 'object' });

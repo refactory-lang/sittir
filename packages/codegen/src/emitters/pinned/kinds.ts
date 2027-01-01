@@ -1,4 +1,4 @@
-import { Delimiter } from '@sittir/model/delimiter';
+import { Delimiter } from '@semmetree/model/delimiter';
 import type { KindsEmitInput } from '../inputs/kinds.ts';
 import { codeKit, pinnedGapsOf, type B } from './code.ts';
 import type { PinnedKinds } from './engine.ts';
@@ -12,7 +12,7 @@ export function emitKinds(builders: B, input: KindsEmitInput, pin: string, kinds
 	const enumeration = t.enumDeclaration({ name: 'TSKindId', body: first === undefined ? t.enumBody() : t.enumBody(t.enumBodyElements({ delimiter: Delimiter.None }, first, ...rest)) });
 	const root = t.program({
 		statements: [
-			typeImported('@sittir/common/error-kind', specifier('ERROR_KIND_ID')).$trivia.leading(header()),
+			typeImported('@semmetree/common/error-kind', specifier('ERROR_KIND_ID')).$trivia.leading(header()),
 			t.exportStatementDefaultDeclaration({ content: enumeration }),
 			t.expressionStatement(call(dot(id('Object'), 'freeze'), id('TSKindId'))),
 			t.expressionStatement(

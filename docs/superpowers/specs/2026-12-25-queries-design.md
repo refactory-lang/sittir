@@ -288,7 +288,7 @@ root.$query(ts.kinds.Identifier).where('x').forEach(id => {
 - **The selection stands before the first edit.** Nothing removed shifts a later hit, nothing inserted becomes one.
 - **Each `$update` gets a draft of its own,** from the code as it was. Draft and builders are over when its function ends.
 - **A loop inside a loop** belongs to the outer one. A project's edits go to the [project](2026-12-25-projects-design.md#11-edits-staged-changes-and-saving), which can group several loops with `transaction`.
-- **It is all or nothing.** An error, a conflict or a result the grammar refuses undoes the loop, also when the error came from an inner loop and was caught. What the function did outside sittir isn't undone. Then the nodes read before still work. So they do when nothing was changed.
+- **It is all or nothing.** An error, a conflict or a result the grammar refuses undoes the loop, also when the error came from an inner loop and was caught. What the function did outside semmetree isn't undone. Then the nodes read before still work. So they do when nothing was changed.
 - **It is synchronous.** An async function, a generator and a returned promise are refused. Other results are ignored.
 
 ### How the edits come together
@@ -371,14 +371,14 @@ Where the two still differ, each stated in `query-open-differences.test.ts`:
 - **Siblings, `within` and `containing`.** Parents and ancestors are in [upward navigation](#upward-navigation).
 - **Removing or replacing by value** instead of by place.
 - **A shorter way to write a condition,** `n => n == needle`. A function's source doesn't show the values it captured, so nothing reads it at run time. A step before the type check could rewrite such a line. That is an experiment of its own, and `where(needle)` stays.
-- **A condition as a tree-sitter query,** for tools that run queries themselves. It is exported only if it finds exactly the same in every supported binding, and otherwise refused by name. sittir itself never runs an exported one.
+- **A condition as a tree-sitter query,** for tools that run queries themselves. It is exported only if it finds exactly the same in every supported binding, and otherwise refused by name. semmetree itself never runs an exported one.
 
 ### What an exported query can hold
 
 - **Not:** a negated text test on a slot with several values, two texts at one such slot, a test for an item by its place, the absence of a slot without a field, anything inside a token, a hidden kind or a node that forwards to its content, the steps of a view, and an upward step unless the whole condition can be said exactly.
 - **Patterns** only where Rust's `regex` and JavaScript with and without `u` agree: ASCII characters and classes that aren't negated, `^`, `$`, groups, alternatives and the usual repeats. Not `.`, `\w`, `\d`, `\s`, `\b`, `\p{…}` or characters outside ASCII. `#eq?` is always exact.
 - **How it is built.** Each alternative of the condition becomes a pattern of its own. All tests on a slot share one capture, a test stands inside the pattern it belongs to, and it sits only on a capture that is never empty, since the bindings disagree about an empty one.
-- **Before it ships:** a test for each refusal, and both bindings compared with sittir's own answer on the measured files.
+- **Before it ships:** a test for each refusal, and both bindings compared with semmetree's own answer on the measured files.
 
 ## 12. What must hold
 

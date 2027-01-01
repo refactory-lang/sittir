@@ -1,6 +1,6 @@
-import { createEngine } from '@sittir/common';
-import { portableOn } from '@sittir/common/testing';
-import type { PortableStructure } from '@sittir/model/portable-table';
+import { createEngine } from '@semmetree/common';
+import { portableOn } from '@semmetree/common/testing';
+import type { PortableStructure } from '@semmetree/model/portable-table';
 import { describe, expect, it } from 'vitest';
 import { languageByName } from '../../src/languages.ts';
 

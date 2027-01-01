@@ -1,12 +1,13 @@
-import { STRING } from '@sittir/model/rule-types'; // @rule-type-consts
+import { STRING } from '@semmetree/model/rule-types'; // @rule-type-consts
 import { emitShapeFailure } from '../diagnostics/emit-diagnostics.ts';
 import type { NodeMap } from '../types.ts';
-import { AbstractAssembledCompound, isRequired, storageNodeOf, type AssembledNode, type AssembledNonterminal } from './node-map.ts';
+import { AbstractAssembledCompound, AssembledPattern, isRequired, storageNodeOf, surfaceNodeOf, type AssembledNode, type AssembledNonterminal } from './node-map.ts';
 import { slotKindNames } from './slot-kinds.ts';
 import { slotLiteralValues } from './shared.ts';
 
-const QUALIFIED = 'identifier.qualified';
-const SIMPLE = 'identifier.simple';
+export const QUALIFIED = 'identifier.qualified';
+export const SIMPLE = 'identifier.simple';
+export const QUALIFIED_SLOTS = { qualifier: 'qualifier', name: 'name' } as const;
 
 export interface NameText {
 	readonly name: AssembledNonterminal;
@@ -34,8 +35,8 @@ export function nameTextOf(node: AssembledNode, nodeMap: NodeMap): NameText | un
 	if (!(storage instanceof AbstractAssembledCompound)) return unwritten(node, 'it has no slots');
 	const slotAt = (member: string): AssembledNonterminal =>
 		storage.slots.find((slot) => slot.name === (claim.slots?.[member] ?? member)) ?? unwritten(node, `no slot of it is its ${member}`);
-	const name = slotAt('name');
-	const qualifier = slotAt('qualifier');
+	const name = slotAt(QUALIFIED_SLOTS.name);
+	const qualifier = slotAt(QUALIFIED_SLOTS.qualifier);
 	const marks = storage.templateTokens.flatMap((token) =>
 		token.type === STRING && (claim.tokens === undefined || claim.tokens.includes(token.value)) && token.within.every((field) => field === qualifier.name) ? [{ text: token.value, optional: token.optional === true }] : []
 	);
@@ -61,4 +62,46 @@ export function namesHeldLeft({ qualifier }: NameText, node: AssembledNode, node
 	const repeated = ordered.find(({ mark }, i) => ordered.findIndex((other) => other.mark === mark) !== i);
 	if (repeated !== undefined) return unwritten(node, `'${repeated.mark}' in its ${qualifier.name} is the mark of more than one kind`);
 	return ordered;
+}
+
+export interface NameParts extends NameText {
+	readonly node: AssembledNode;
+	readonly plain: readonly AssembledNode[];
+	readonly most?: number;
+}
+
+const defaultNames = new WeakMap<NodeMap, { readonly node: AssembledNode | undefined }>();
+
+function defaultNameOf(nodeMap: NodeMap): AssembledNode | undefined {
+	const known = defaultNames.get(nodeMap) ?? { node: surfaceNodeOf([...nodeMap.nodes.values()].find((node) => node.claims.some((claim) => claim.path === QUALIFIED && claim.default === true))) };
+	defaultNames.set(nodeMap, known);
+	return known.node;
+}
+
+function plainNameTakenBy(node: AssembledNode, nodeMap: NodeMap): AssembledNode | undefined {
+	const from = defaultNameOf(nodeMap);
+	const takes = from !== undefined && from !== surfaceNodeOf(node) && node.claims.some(({ path }) => path === QUALIFIED) && nameTextOf(node, nodeMap) !== undefined;
+	return takes ? from : undefined;
+}
+
+export function nameChangeAt(kinds: readonly string[], nodeMap: NodeMap): { readonly from: AssembledNode; readonly to: AssembledNode } | undefined {
+	const held = [...new Set(kinds.flatMap((kind) => surfaceNodeOf(nodeMap.nodes.get(kind)) ?? []))];
+	const from = defaultNameOf(nodeMap);
+	if (from === undefined || held.includes(from)) return undefined;
+	const [to, ...others] = held.filter((node) => plainNameTakenBy(node, nodeMap) !== undefined);
+	return to === undefined || others.length > 0 ? undefined : { from, to };
+}
+
+export function defaultNameParts(nodeMap: NodeMap): NameParts | undefined {
+	const node = defaultNameOf(nodeMap);
+	const text = node === undefined ? undefined : nameTextOf(node, nodeMap);
+	if (node === undefined || text === undefined) return undefined;
+	const plain = [...new Set([text.qualifier, text.name].flatMap(slotKindNames))].flatMap((kind) => nodeMap.nodes.get(kind) ?? []).filter((other) => other.claims.some(({ path }) => path === SIMPLE));
+	return { ...text, node, plain, ...(slotKindNames(text.qualifier).includes(node.kind) ? {} : { most: 2 }) };
+}
+
+export function namePartsAt({ kind }: Pick<AssembledNode, 'kind'>, nodeMap: NodeMap): NameParts | undefined {
+	const parts = defaultNameParts(nodeMap);
+	const node = parts?.plain.find((other) => other.kind === kind);
+	return node !== undefined && storageNodeOf(node) instanceof AssembledPattern && slotKindNames(parts!.name).includes(kind) ? parts : undefined;
 }

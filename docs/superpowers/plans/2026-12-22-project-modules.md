@@ -6,7 +6,7 @@
 
 **Architecture.** Extend the [in-memory project](2026-12-22-project-context.md) with engine reads and the [resolver’s module adapters](../specs/2026-12-25-projects-design.md#module-adapters). Adapters supply relationships to the existing native tables. The [project](../specs/2026-12-25-projects-design.md) owns the admitted roots, baseline bytes and private edits. The [TextRef owner protocol](../specs/2026-12-16-textref-rendered-text-design.md#owner-edits) governs concrete edits. The [transforms plan](2026-12-22-portable-transforms.md) consumes the same transactions and adds source interval checks.
 
-**Stack.** TypeScript ESM with local `.ts` imports, Rust in `sittir-core`, napi, Vitest and Cargo. Proposed file paths and API rows below use the first plan’s names. Reconcile them with the implementation revision before coding.
+**Stack.** TypeScript ESM with local `.ts` imports, Rust in `semmetree-core`, napi, Vitest and Cargo. Proposed file paths and API rows below use the first plan’s names. Reconcile them with the implementation revision before coding.
 
 ## Global constraints
 
@@ -43,7 +43,7 @@ Before implementation, present these rows against the existing engine types. Kee
 
 ### Task 1 · Read and admit a disk batch
 
-**Status** — Planned. Work in `packages/types/src/engine-api.ts`, `packages/common/src/create-engine.ts`, `packages/common/src/project.ts` and `packages/common/src/project-read.ts`. Reuse `rust/crates/sittir-core/src/file_io.rs` where native reads are needed.
+**Status** — Planned. Work in `packages/types/src/engine-api.ts`, `packages/common/src/create-engine.ts`, `packages/common/src/project.ts` and `packages/common/src/project-read.ts`. Reuse `rust/crates/semmetree-core/src/file_io.rs` where native reads are needed.
 
 - [ ] In `packages/tools/src/__tests__/project-read.test.ts` create a temporary directory with a nested source, wrong extension, ignored subtree, nested ignore exception and a source containing a recoverable parse error. Assert exact relative origins, original bytes, diagnostic sites and absence of declarations under opaque errors. Inject a failed last read. No new root, registered name or baseline may survive.
 - [ ] Run `pnpm exec vitest run packages/tools/src/__tests__/project-read.test.ts`. Confirm the path overload cannot yet produce the expected roots. Check the implementation base for `engine.read(path)`. If unavailable, implement and test the existing engine contract first, including read failure and disposal, in a separate commit.
@@ -53,13 +53,13 @@ Before implementation, present these rows against the existing engine types. Kee
 
 ### Task 2 · Link modules inside the native project
 
-**Status** — Planned. Extend `rust/crates/sittir-core/src/names.rs`, `rust/crates/sittir-core/src/napi_engine.rs` and the shared adapter contract. Keep the published Rust project surface aligned.
+**Status** — Planned. Extend `rust/crates/semmetree-core/src/names.rs`, `rust/crates/semmetree-core/src/napi_engine.rs` and the shared adapter contract. Keep the published Rust project surface aligned.
 
-- [ ] Add synthetic module fixtures to `rust/crates/sittir-parity-tests/tests/project_modules.rs`. Let A export a binding, B and C re-export it and D import it by an alias. Assert the alias identity, the ultimate declaration, each intermediate export site, visibility, direct references and stable contribution order. In a separate admission let C expose an independent homonym and require the configured ambiguity rule.
-- [ ] Run `cargo test -p sittir-parity-tests --features arena --test project_modules`. Confirm the absent cross-module link. Add a named cycle with a reachable declaration and an empty re-export cycle. Neither may loop or invent a binding.
+- [ ] Add synthetic module fixtures to `rust/crates/semmetree-parity-tests/tests/project_modules.rs`. Let A export a binding, B and C re-export it and D import it by an alias. Assert the alias identity, the ultimate declaration, each intermediate export site, visibility, direct references and stable contribution order. In a separate admission let C expose an independent homonym and require the configured ambiguity rule.
+- [ ] Run `cargo test -p semmetree-parity-tests --features arena --test project_modules`. Confirm the absent cross-module link. Add a named cycle with a reachable declaration and an empty re-export cycle. Neither may loop or invent a binding.
 - [ ] Collect all declarations before following edges. Propagate candidates until stable, distinguishing namespace, binding identity, access and the routes to each candidate. Preserve alias sites separately. Test explicit imports beside wildcards, private exports, shadowed predeclared names, missing configuration, a registered external target and a project promise. Verify registrations preserve input order within each namespace. External targets and predeclared names without declaration nodes must contribute no entries to declaration queries or diagnostic candidates. A short list supplies values. Keep alias restrictions and report ambiguous routes. A disk path can never turn a trusted external registration into a project promise.
 - [ ] Read the alias usage’s `$reference` in D. Check that its address is defined, equals the alias declaration’s by `===` and differs from A’s. Test `isDeclarationFor` from the alias usage and declaration. Require the same local declaration. Verify both re-export routes lead to the same ultimate target in the module adapter. Keep local and ultimate reference sets separate. Admit the provider late and check that completing a previously missing link keeps the local alias address. Test a replacement provider with an identical spelling. A retired target must never silently relink.
-- [ ] Rerun parity and `cargo test -p sittir-core names` with and without `--features arena`. Compare native and JavaScript answers through the same fixtures and commit the shared link implementation.
+- [ ] Rerun parity and `cargo test -p semmetree-core names` with and without `--features arena`. Compare native and JavaScript answers through the same fixtures and commit the shared link implementation.
 
 ## Supply each adapter and check the reverse path
 

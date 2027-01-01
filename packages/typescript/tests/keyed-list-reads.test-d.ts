@@ -1,11 +1,11 @@
 /**
  * Type-level pins: a list builder given its items under the list's own key reads them back, as it does given them one by one.
  *
- * Compile-time only: `pnpm --filter @sittir/typescript type-check`.
+ * Compile-time only: `pnpm --filter @semmetree/typescript type-check`.
  */
 
 import typescript from '../src/index.ts';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 
 const { build } = await createEngine(typescript);
 const a = build.identifier('a');

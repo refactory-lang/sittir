@@ -24,11 +24,11 @@ Every recursion cycle through node data passes through a slot (`SlotValue`), a `
 
 | step | site | grows? |
 | --- | --- | --- |
-| render | `NodeLayout::render` (`rust/crates/sittir-core/src/layout.rs:325`), which every generated node's `Render` impl wraps its body in; children through `Render for Box` (`render.rs:463`) and the slot | yes |
+| render | `NodeLayout::render` (`rust/crates/semmetree-core/src/layout.rs:325`), which every generated node's `Render` impl wraps its body in; children through `Render for Box` (`render.rs:463`) and the slot | yes |
 | prepare | `Prepare for SlotValue` (`prepare.rs:417`), `Prepare for Box` (`prepare.rs:533`), and each generated node's prepare | yes |
 | typed read | `ReadNode for Box` (`read.rs:783`) and the generated readers: a snapshot (`ParsedTree::snapshot`, `engine.rs:587`) and an edited coordinate read during prepare (`read_edited`) | yes |
 | drop | owned node data's default `Drop`: recursive through each `Box`, with no `Drop` impl of ours | yes, if the drop runs inside the grown segment; otherwise an iterative drop |
-| decode (objects) | the derive's `FromNapiValue` (`rust/crates/sittir-node-macros/src/codec.rs:66, 146, 215`), which turns an objects render's data into owned node data | **no**: it calls napi on every node |
+| decode (objects) | the derive's `FromNapiValue` (`rust/crates/semmetree-node-macros/src/codec.rs:66, 146, 215`), which turns an objects render's data into owned node data | **no**: it calls napi on every node |
 | encode | the derive's `ToNapiValue` (`codec.rs:71, 125`), which returns a snapshot's owned data to JavaScript | **no**: napi on every node |
 | JavaScript (objects) | `toNodeValue` (`packages/common/src/node-data.ts`), `snapshotIn`/`copyOf` (`snapshot.ts`), and `entryData` over a side entry's own nodes | n/a: made iterative |
 
@@ -36,8 +36,8 @@ Every recursion cycle through node data passes through a slot (`SlotValue`), a `
 
 | step | site | grows? |
 | --- | --- | --- |
-| render | `RecordLayout::render` (`arena/view.rs:359`) and the record views' `Render` impls (`arena/view.rs:505, 579, 698`), over the views `sittir-node-macros/src/views.rs` generates | yes |
-| prepare | `PrepareRecord::prepare_record` (`arena/prep.rs:148`, impls at 174 and 214), generated through `sittir-node-macros/src/prepare_record.rs`; roots at `prepare_root` and `prepare_entry_root` | yes |
+| render | `RecordLayout::render` (`arena/view.rs:359`) and the record views' `Render` impls (`arena/view.rs:505, 579, 698`), over the views `semmetree-node-macros/src/views.rs` generates | yes |
+| prepare | `PrepareRecord::prepare_record` (`arena/prep.rs:148`, impls at 174 and 214), generated through `semmetree-node-macros/src/prepare_record.rs`; roots at `prepare_root` and `prepare_entry_root` | yes |
 | record render roots | `render_record` (`arena/parsed.rs:29, 234`) | yes |
 | JavaScript | the record views' slot reads (`storedSlotValues`, `packages/common/src/record-view.ts:349`) when a caller walks a deep view | n/a: iterative where it recurses |
 

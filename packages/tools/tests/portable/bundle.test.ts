@@ -45,7 +45,7 @@ describe('what a bundle carries of the portable modules', () => {
 
 	it('an ordinary engine that builds through the portable builders carries them, its guards and no projection', async () => {
 		const { upFront } = await bundled(
-			"import python from './src/index.ts';\nimport { scopeBuilders } from '@sittir/common/engine';\nimport { portableBuild } from './src/portable/build.ts';\nusing engine = await python.createEngine();\nconsole.log(String(engine.render(scopeBuilders(engine, portableBuild).statement.empty())));\n"
+			"import python from './src/index.ts';\nimport { scopeBuilders } from '@semmetree/common/engine';\nimport { portableBuild } from './src/portable/build.ts';\nusing engine = await python.createEngine();\nconsole.log(String(engine.render(scopeBuilders(engine, portableBuild).statement.empty())));\n"
 		);
 		expect(upFront).toEqual(['build.ts', 'is.ts', 'paths.ts']);
 	});

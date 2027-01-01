@@ -1,12 +1,12 @@
 # Grammar over-acceptance: where each grammar disagrees with its language
 
-A census of three gaps between sittir's parsers and the languages they parse:
+A census of three gaps between semmetree's parsers and the languages they parse:
 
 - **over-acceptance:** input the language rejects as a syntax error parses without ERROR;
 - **under-acceptance:** valid input fails to parse;
 - **mis-parse:** valid input parses clean into the wrong tree, which breaks a read's meaning and the claims that classify it.
 
-Two sources feed it. The first is a set of witnesses, each run against three judges: sittir's parser (`packages/<g>/.sittir/parser.wasm`), the upstream parser it is built from, and the language's own compiler. The second is the four upstream trackers, `tree-sitter-{typescript,javascript,rust,python}`, with their issues (open and closed) and their open PRs. TypeScript's grammar extends JavaScript's, so the JavaScript tracker counts for TypeScript.
+Two sources feed it. The first is a set of witnesses, each run against three judges: semmetree's parser (`packages/<g>/.smtree/parser.wasm`), the upstream parser it is built from, and the language's own compiler. The second is the four upstream trackers, `tree-sitter-{typescript,javascript,rust,python}`, with their issues (open and closed) and their open PRs. TypeScript's grammar extends JavaScript's, so the JavaScript tracker counts for TypeScript.
 
 TypeScript is covered exhaustively over the classes below. Rust and python are a sample of their likeliest classes, to test the suspicion that the gaps are mostly TypeScript's.
 
@@ -20,12 +20,12 @@ pnpm exec tsx docs/superpowers/probes/2026-10-15-grammar-over-acceptance/census.
 - `witnesses.json`: the witnesses, as `[class, name, source]` per grammar. Each grammar has one valid control, which every judge accepts.
 - `upstream-rows.json`: the tracker rows, each with its references, class, fix route and, where one can be written, a witness.
 - `upstream/`: the trackers as downloaded: `<repo>-issues.json` (every issue), `<repo>-prs-open.json`, and `bodies.txt` (the first code block of each syntax issue listed in `bodies-cmd.txt`).
-- `results/<grammar>.tsv`: each witness with sittir's parse, the upstream parse and the compiler's verdict.
-- `results/upstream.tsv`: each tracker row with sittir's parse, the upstream parse, the compiler's syntax verdict and what the run observed.
+- `results/<grammar>.tsv`: each witness with semmetree's parse, the upstream parse and the compiler's verdict.
+- `results/upstream.tsv`: each tracker row with semmetree's parse, the upstream parse, the compiler's syntax verdict and what the run observed.
 
 The judges:
 
-| grammar | sittir and upstream parser | compiler |
+| grammar | semmetree and upstream parser | compiler |
 | --- | --- | --- |
 | typescript | `tree-sitter-typescript` 0.23.2, on `tree-sitter-javascript` 0.23.1 | `tsc` 7.0.2, one program per witness. tsc reports no checker grammar errors (TS1054 and its kin) for a program with any syntax error, so witnesses never share a program. |
 | python | `tree-sitter-python` 0.25.0 | CPython 3.14 `compile()` |
@@ -50,11 +50,11 @@ For a tracker row, only the compiler's syntax errors count: TS1xxx, TS17xxx and 
    - rust: all nine under-acceptance witnesses from the tracker fail to parse: two attributes on a parameter, `safe` items in an `unsafe extern` block, a trailing comma in closure parameters, a `where` clause on a unit struct, attributes on struct pattern fields, `~` in a macro, a multibyte block comment, `as T <=`, and `&raw[..]`.
    - typescript: variance annotations, members of an `import()` type, call signatures split by line breaks, ASI before a member named `in…`, a class member named `accessor`, and `type` as an exported name.
    - python: PEP 696 type-parameter defaults.
-4. **sittir's grammar already differs from upstream** on two under-acceptances: `export type * as Ns from …` and `f<typeof import('m')>()` parse clean in sittir's parser and error upstream. On every over-acceptance witness the two parsers agree, so no override tightens what upstream accepts.
+4. **semmetree's grammar already differs from upstream** on two under-acceptances: `export type * as Ns from …` and `f<typeof import('m')>()` parse clean in semmetree's parser and error upstream. On every over-acceptance witness the two parsers agree, so no override tightens what upstream accepts.
 
 ## Over-acceptance by class
 
-Columns: over-accepted out of the witnessed, then the reach. Reach is whether a `grammar.sittir.ts` authoring can express the rule:
+Columns: over-accepted out of the witnessed, then the reach. Reach is whether a `grammar.smtree.ts` authoring can express the rule:
 - **authoring:** an ordering, arity or placement a context-free rule states directly;
 - **cloning:** context-free only by cloning rules per context, as ECMAScript's parameterized productions do (`[Await]`, `[Yield]`, `[Return]`);
 - **out of reach:** it needs name equality, strict-mode state, or a whitespace fact the parser never sees.
@@ -99,14 +99,14 @@ Columns: over-accepted out of the witnessed, then the reach. Reach is whether a 
 From `results/upstream.tsv`. Observed: what the run saw at our pin. Route is the cheapest fix:
 1. a newer upstream release;
 2. an open upstream PR, pinned or ported as authored structure;
-3. our own `grammar.sittir.ts` authoring;
+3. our own `grammar.smtree.ts` authoring;
 4. out of reach.
 
 | grammar | class | refs | title | observed at our pin | route |
 | --- | --- | --- | --- | --- | --- |
 | typescript | under | ts#370, PRs ts#364 and ts#361 | variance annotations (TS 4.7) | fails to parse | 2 |
-| typescript | under | ts#348, PRs ts#358 and ts#360 | `export type *` (TS 5.0) | **parses clean in sittir**, errors upstream | already authored |
-| typescript | under | ts#367, PR ts#375 | `typeof import()` as a call's type argument | **parses clean in sittir**, errors upstream | already authored |
+| typescript | under | ts#348, PRs ts#358 and ts#360 | `export type *` (TS 5.0) | **parses clean in semmetree**, errors upstream | already authored |
+| typescript | under | ts#367, PR ts#375 | `typeof import()` as a call's type argument | **parses clean in semmetree**, errors upstream | already authored |
 | typescript | under | ts#352, ts#322, PR ts#365 | members of an `import()` type, with type arguments | fails to parse | 2 |
 | typescript | under | ts#369 | a class member named `accessor` | fails to parse | 3 |
 | typescript | under | ts#335 | call signatures split by line breaks | fails to parse | 3 |
@@ -190,7 +190,7 @@ The authoring work is [the acceptance authoring plan](../../plans/2026-10-15-gra
 2. **Rust's open PRs cover most of its confirmed under-acceptance:** seven of its nine rows have an open PR, all stable syntax that fails to parse today. They port as authored structure if upstream does not release.
 3. **About half of the over-acceptance is a grammar production, and that half is plain authoring.** Arity, order, placement and module items are stated as rules. The other half is early errors, the bound. Authoring those would need cloned rules (async, generator, function body, loop, trait body), name equality, labels or strict-mode state.
 4. **A clean parse is not evidence of a right tree.** Of the rows that parse clean at our pin, seven TypeScript, one rust and four python rows are known mis-parses. The witnesses check only for ERROR, so every mis-parse here comes from a tracker; none was found by the probe.
-5. **"Valid by construction" is bounded by the grammar Sittir generates.** A node sittir builds or parses conforms to the grammar Sittir generates. Rules the language enforces after parsing are outside it: early errors, symbol tables, AST validation. That covers context (`break` outside a loop, `await` outside an async function), labels in scope, strict-mode restrictions, duplicate names, and TypeScript checker rules on syntax newer than its 1.8 spec. The production rows above are the distance between the grammar Sittir generates and the language's own productions, and the authoring plan closes it.
+5. **"Valid by construction" is bounded by the grammar Semmetree generates.** A node semmetree builds or parses conforms to the grammar Semmetree generates. Rules the language enforces after parsing are outside it: early errors, symbol tables, AST validation. That covers context (`break` outside a loop, `await` outside an async function), labels in scope, strict-mode restrictions, duplicate names, and TypeScript checker rules on syntax newer than its 1.8 spec. The production rows above are the distance between the grammar Semmetree generates and the language's own productions, and the authoring plan closes it.
 
 ## Rulings
 

@@ -16,7 +16,7 @@ brainstorm owns the spec text. If this plan and the spec disagree, stop and ask.
 
 **Base:** master after the grammar rule library merges. It adds go, java and csharp, which hold most of the affected kinds. The implementer is named by brainstorm after that merge. If the alias identity change is also on the base, read an alias kind's shape through its storage, as that spec says; a census difference it causes is Stop rule 1.
 
-**Status:** Written 2026-12-02 by sittir-design. Not started.
+**Status:** Written 2026-12-02 by smtree-design. Not started.
 
 **Architecture:**
 - **One source.** Codegen computes each kind's per-arm fact once, from `exclusiveArmsOf` and the new `armSettersOf`, and emits it as one hint, `$arms`, on the kind's slot hints. Three readers take it:
@@ -40,22 +40,22 @@ flowchart LR
   B --> W[hasShapes: $has member]
 ```
 
-**Tech Stack:** TypeScript (ESM, `.ts` imports), `tsrs`, vitest with `.test-d.ts` type tests, the codegen emitters, `pnpm run regen:all`, `sittir validate`.
+**Tech Stack:** TypeScript (ESM, `.ts` imports), `tsrs`, vitest with `.test-d.ts` type tests, the codegen emitters, `pnpm run regen:all`, `semmetree validate`.
 
 ## Global Constraints
 
-- **Generated outputs are never hand-edited:** `packages/*/src/*`, `packages/*/.sittir/*`, `rust/crates/sittir-*/src/*`. Change the emitter, then run `pnpm run regen:all`.
+- **Generated outputs are never hand-edited:** `packages/*/src/*`, `packages/*/.smtree/*`, `rust/crates/semmetree-*/src/*`. Change the emitter, then run `pnpm run regen:all`.
 - **History and commits.** No stash, amend, rebase, revert or force-push. Never `--no-verify`. Commit by pathspec, and check in one call, then commit in a separate call.
 - **Glossary, not comments.** No explanatory comments in `packages/{codegen,common,tools,types}/src`. Each new exported declaration gets a glossary entry in the same PR, through `mcp__infigraph__doc_entry` (op, target, `path` = the worktree, `apply=true`).
 - **The public API carries JSDoc.** `ArmShapesOf` and `$has`'s arm form are reachable through the engine, so they carry JSDoc in source, as `BranchHas` does.
 - **Naming.** No spec, plan, PR or task numbers in code, comments or docs, and no new jargon. The words here are the spec's: arm, shape, slot, needed, crossing, narrow.
 - **Tooling.** Use `tsrs` for type-checks. grep inside a Bash command is blocked: use Infigraph `search` (`regex=true`).
-- **A failed gate stops the work.** Keep the failing state, with no revert, and report to sittir-design and sittir-brainstorm.
+- **A failed gate stops the work.** Keep the failing state, with no revert, and report to smtree-design and smtree-brainstorm.
 - **The PR.** No merge and no arming without the user's word. The body starts `Owner: <the implementer>`.
 
 ## Stop rules
 
-Stop, keep the tree as it is, and send sittir-design (copy sittir-brainstorm) the file, the step and the output, when any of these happens:
+Stop, keep the tree as it is, and send smtree-design (copy smtree-brainstorm) the file, the step and the output, when any of these happens:
 
 1. Step 1's census at the merged head differs from § The census below: a kind added or gone, a dropped setter added or gone, or an arm union added or gone. Report the difference; don't adjust the plan's tables yourself.
 2. The `$has` type test (Task 3 Step 1) shows that a generic `this is` predicate doesn't narrow, both sides, in `tsrs`.
@@ -126,7 +126,7 @@ export function armSettersOf(node: FieldCarryingNode, slots: readonly AssembledN
 
 The `ArmHint` parameters are: keys, needed, the offered setters with their result arms, and the clearings with their result arms. The second `ArmsHint` parameter maps each narrowing name to the arms holding it.
 
-### `@sittir/types`
+### `@semmetree/types`
 
 **In `packages/types/src/node-surface.ts`:**
 - `ArmHint`, `ArmsHint`, `ArmsOf<Self>` (read from `HintsOf<Self>['$arms']`, `never` when absent);
@@ -244,7 +244,7 @@ The user sees these with the PR.
   - The other arm's getter reads `undefined`.
   - Both setters stay offered on both arms, since each crossing completes.
   - At run time, `attribute_input` nodes gain the `$has` member.
-- **`@sittir/types`:**
+- **`@semmetree/types`:**
   - new exported types: `ArmHint`, `ArmsHint`, `ArmsOf`, `ArmShapesOf`;
   - `ArmRows`' parameters change to `<Row, As extends ArmsHint>`;
   - the `$clears` slot hint is replaced by `$arms`.
@@ -261,7 +261,7 @@ The user sees these with the PR.
 - **Native:** byte-identical everywhere. No crate file changes.
 
 ```bash
-git diff --stat <base> -- packages/{rust,typescript,python,regex,scm,go,java,csharp}/src rust/crates packages/*/.sittir
+git diff --stat <base> -- packages/{rust,typescript,python,regex,scm,go,java,csharp}/src rust/crates packages/*/.smtree
 ```
 
 ## Expected validation rows
@@ -276,11 +276,11 @@ None move. The change is to types and to one member that answers a read. A moved
 
 ### Task 1: Each arm's own values, and the census tool
 
-**Files:** `compiler/model/node-map.ts`, `compiler/collect-slots.ts`, `compiler/__tests__/exclusive-arms-stamp.test.ts`, a new tool in `packages/tools/src/` registered under `sittir tool`, and its test.
+**Files:** `compiler/model/node-map.ts`, `compiler/collect-slots.ts`, `compiler/__tests__/exclusive-arms-stamp.test.ts`, a new tool in `packages/tools/src/` registered under `semmetree tool`, and its test.
 
 - [ ] **Step 1: Failing test.** In `exclusive-arms-stamp.test.ts`, use a synthetic grammar: `choice(seq(field('type', $.name), field('value', $.digits)), seq(field('type', $.word), field('extra', $.digits)))`. `held` for `type` carries arm 0's values (`name`) and arm 1's (`word`) apart, while the merged slot's `values` stay both. It fails today: `held` has no `values`.
 - [ ] **Step 2: Stamp them** (§ The model). The test passes; `pnpm exec vitest run packages/codegen/src/compiler` passes.
-- [ ] **Step 3: The census tool,** `sittir tool arm-shapes [--grammar <g>]`. It is the promoted scratch census (`arm-census.mts` and `arm-reach.mts`, kept in design's scratchpad).
+- [ ] **Step 3: The census tool,** `semmetree tool arm-shapes [--grammar <g>]`. It is the promoted scratch census (`arm-census.mts` and `arm-reach.mts`, kept in design's scratchpad).
   - For each kind with arms it prints the arms (keys, needed), the narrowing names, the unions no guard splits, each absent setter with its rule (set or admitted) and what it needs or doesn't admit, and any setter offered on one member of a union and not another.
   - It reads `armSettersOf` (Task 2), so it lands with Task 2. Write its test with Task 2's synthetic cases.
 - [ ] **Step 4: Run it on all eight grammars at the merged head.** Expected: § The census, plus the admission drops, which are now visible. Any other difference is Stop rule 1. Put the output in the PR body.
@@ -310,7 +310,7 @@ None move. The change is to types and to one member that answers a read. A moved
   - `ArmRows<Row, As>` equals today's `ArmRows<Row, All, Arms>` for the same arms (`Equals` from the test helpers).
 
   If the generic `this is` predicate doesn't narrow both sides, that is Stop rule 2.
-- [ ] **Step 2: Implement** § `@sittir/types`. The test passes. `pnpm exec tsrs -p packages/types` is clean.
+- [ ] **Step 2: Implement** § `@semmetree/types`. The test passes. `pnpm exec tsrs -p packages/types` is clean.
 
 ### Task 4: Emission and regen
 
@@ -356,7 +356,7 @@ None move. The change is to types and to one member that answers a read. A moved
   - `pnpm test`;
   - `pnpm run type-check` (`tsrs`) and the type tests;
   - `pnpm run lint`;
-  - `sittir tool arm-shapes`, whose output equals Task 1 Step 4's.
+  - `semmetree tool arm-shapes`, whose output equals Task 1 Step 4's.
 - [ ] **Step 3: Codex once,** with `--base <base>`. Focus:
   - a setter offered on an arm whose crossing leaves a needed slot unset or keeps an unadmitted kind;
   - a `$has` that narrows for a slot some holding arm holds optionally;
@@ -370,4 +370,4 @@ None move. The change is to types and to one member that answers a read. A moved
   - the reachability table;
   - the DRY gain (one `$arms` hint for rows, shapes and `$clears`; `armClearsOfNode` gone);
   - each type test's case as source → call → result.
-- [ ] **Step 5:** Report to sittir-brainstorm with the PR link, the head sha and the API rows.
+- [ ] **Step 5:** Report to smtree-brainstorm with the PR link, the head sha and the API rows.

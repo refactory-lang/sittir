@@ -34,7 +34,7 @@ describe('the paired worker', { timeout: 120_000 }, () => {
 	});
 
 	it('calibrates its count to the window when none is given', () => {
-		const result = run({ kind: 'corpus', grammar: 'regex', storage: 'object', warmupMs: 200, count: null }, { SITTIR_PAIRED_WINDOW_MS: '300' });
+		const result = run({ kind: 'corpus', grammar: 'regex', storage: 'object', warmupMs: 200, count: null }, { SMTREE_PAIRED_WINDOW_MS: '300' });
 		expect(result.count).toBeGreaterThanOrEqual(1);
 		expect(result.wallMs).toBeGreaterThanOrEqual(300);
 		expect(result.wallMs).toBeLessThan(900);
@@ -99,6 +99,14 @@ describe('the paired worker', { timeout: 120_000 }, () => {
 		expect(Object.keys(arena.rows).sort()).toEqual([800, 6400].flatMap((n) => steps.map((step) => `update.${n} updated items.${step}`)).sort());
 		for (const times of Object.values(arena.rows)) expect(times).toHaveLength(2);
 		expect(arena.byEntry?.map((entry) => entry.name)).toEqual(['800 updated items', '6400 updated items']);
+		expect(arena.signature).toBe(object.signature);
+	});
+
+	it('times the plain names of each builder, the same texts in both node storages', () => {
+		const object = run({ kind: 'names', grammar: 'rust', storage: 'object', warmupMs: 0, count: 1 });
+		const arena = run({ kind: 'names', grammar: 'rust', storage: 'arena', warmupMs: 0, count: 2 });
+		expect(Object.keys(arena.rows).sort()).toEqual(['names.20000 plain names.directMs', 'names.20000 plain names.portableMs']);
+		for (const times of Object.values(arena.rows)) expect(times).toHaveLength(2);
 		expect(arena.signature).toBe(object.signature);
 	});
 

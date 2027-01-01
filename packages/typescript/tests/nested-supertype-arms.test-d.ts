@@ -3,11 +3,11 @@
  * call HEAD accepted still type-checks, the nested arms are reachable under
  * each mount path, and each namespace is callable through its default.
  *
- * Compile-time only: `pnpm --filter @sittir/typescript type-check`.
+ * Compile-time only: `pnpm --filter @semmetree/typescript type-check`.
  */
 
-import typescript from '@sittir/typescript';
-import { createEngine } from '@sittir/common';
+import typescript from '@semmetree/typescript';
+import { createEngine } from '@semmetree/common';
 
 const ts = await createEngine(typescript);
 

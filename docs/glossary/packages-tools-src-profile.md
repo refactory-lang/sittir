@@ -2,7 +2,7 @@
 
 ### `packages/tools/src/profile/trivia-timing.ts::run`
 
-`sittir tool trivia-timing`: parses one file deep with the grammar's engine, then times reading every node's leading trivia, best of `rounds`. Each read asks the native engine for the node's line gaps once, addressing the node by its tree and its descendant index. Per-node cost that grows with the file means the lookup scales with the file's width rather than its depth. Prints one line, or the timing as JSON.
+`semmetree tool trivia-timing`: parses one file deep with the grammar's engine, then times reading every node's leading trivia, best of `rounds`. Each read asks the native engine for the node's line gaps once, addressing the node by its tree and its descendant index. Per-node cost that grows with the file means the lookup scales with the file's width rather than its depth. Prints one line, or the timing as JSON.
 
 ### `packages/tools/src/profile/trivia-timing.ts::measureTriviaTiming`
 
@@ -232,7 +232,7 @@ Throws when two fingerprints of a tree differ (`arena-benchmark-report.mjs verif
 
 ### `packages/tools/src/profile/paired-worker.ts::WINDOW_MS`
 
-The time a calibration fills, two seconds: a calibrating worker counts the batches that fit, and every later worker of that kind and grammar runs that count. A test may shorten it with `SITTIR_PAIRED_WINDOW_MS`.
+The time a calibration fills, two seconds: a calibrating worker counts the batches that fit, and every later worker of that kind and grammar runs that count. A test may shorten it with `SMTREE_PAIRED_WINDOW_MS`.
 
 ### `packages/tools/src/profile/paired-worker.ts::WARMUP_MS`
 
@@ -452,7 +452,7 @@ The reference as a version reads it: its tree and checked-out commit. Throws whe
 
 ### `packages/tools/src/profile/paired-reference.ts::updateReference`
 
-`sittir tool paired-reference`: runs the steps that prepare the reference, then builds the addons of the stable grammars the tree itself lists. It refuses a profile the native profile flags do not name before any step, so a mistyped profile never moves the reference tree. It is the one place the runner builds anything, and never during a run.
+`semmetree tool paired-reference`: runs the steps that prepare the reference, then builds the addons of the stable grammars the tree itself lists. It refuses a profile the native profile flags do not name before any step, so a mistyped profile never moves the reference tree. It is the one place the runner builds anything, and never during a run.
 
 ### `packages/tools/src/profile/paired.ts::RowDecision`
 
@@ -564,7 +564,11 @@ The worker kinds a run's rows need, in `KINDS` order: a step row's kind (`stepKi
 
 ### `packages/tools/src/profile/paired-workloads.ts::workload`
 
-The workload of a request's kind, over the batch modules (`corpus-batch.mjs`, `built-text.mjs`, `construction-cases.mjs`, `commented-list.mjs`, `update-in-place.mjs`, `held-trees.mjs`, `list-rebuild.mjs`). The commented-list kind builds and renders each of its lists once a batch, each list's rendered digest among the facts versions must agree on. The update kind edits each of its lists once a batch, a row for each step of each list, the digest of the two prints its edits leave among those facts; it runs only when named. The corpus kind skips the renders and edits no named row times (`corpusPhasesOf`). The corpus kind with forced collection, when it renders, times the pipeline again, count batches after two settled GCs (`matchedPipelineMs`), so every version starts that window just after its dead trees are reclaimed. The construction kind times every case once a batch, in an order rotated by batch, then the long list after the cases (`longList.`) unless rows are named; its entries are the cases and that list. The render kind renders every parity render fixture's input with the version's engine, the inputs' digest among the facts versions must agree on. The hydration kind parses each corpus entry into arena records through the version's addon, on a fresh native engine each batch, and renders its root; the entries that refuse are left out once, before the window. The validation kind runs the version's own validation sampler from its `dist`, one pass of each bucket a batch, each bucket's `bucketFingerprint` as its entry and the corpus digest among the facts. The library kind reads the resident set after a collection, first with its grammar's engine loaded and a sample parsed and rendered, then with every stable grammar's. Memory, held and rebuilt kinds report heap used, external and resident-set deltas in bytes, heap and external apart. A rebuilt kind, under arena storage, also reports the bytes of arena chunks its rebuilds added, and its facts hold the render of the last root, so two versions must rebuild the same list. The engine is created on first use, so a kind that needs none creates none.
+The workload of a request's kind, over the batch modules (`corpus-batch.mjs`, `built-text.mjs`, `construction-cases.mjs`, `commented-list.mjs`, `update-in-place.mjs`, `held-trees.mjs`, `list-rebuild.mjs`). The commented-list kind builds and renders each of its lists once a batch, each list's rendered digest among the facts versions must agree on. The update kind edits each of its lists once a batch, a row for each step of each list, the digest of the two prints its edits leave among those facts; it runs only when named. So does the names kind (`plain-names.mjs`), which builds plain names alone with the direct and the portable builder, a row for each. The corpus kind skips the renders and edits no named row times (`corpusPhasesOf`). The corpus kind with forced collection, when it renders, times the pipeline again, count batches after two settled GCs (`matchedPipelineMs`), so every version starts that window just after its dead trees are reclaimed. The construction kind times every case once a batch, in an order rotated by batch, then the long list after the cases (`longList.`) unless rows are named; its entries are the cases and that list. The render kind renders every parity render fixture's input with the version's engine, the inputs' digest among the facts versions must agree on. The hydration kind parses each corpus entry into arena records through the version's addon, on a fresh native engine each batch, and renders its root; the entries that refuse are left out once, before the window. The validation kind runs the version's own validation sampler from its `dist`, one pass of each bucket a batch, each bucket's `bucketFingerprint` as its entry and the corpus digest among the facts. The library kind reads the resident set after a collection, first with its grammar's engine loaded and a sample parsed and rendered, then with every stable grammar's. Memory, held and rebuilt kinds report heap used, external and resident-set deltas in bytes, heap and external apart. A rebuilt kind, under arena storage, also reports the bytes of arena chunks its rebuilds added, and its facts hold the render of the last root, so two versions must rebuild the same list. The engine is created on first use, so a kind that needs none creates none.
+
+### `packages/tools/src/profile/paired-workloads.ts::PlainNamesModule`
+
+What the names kind reads of its batch module, `plain-names.mjs`.
 
 ### `packages/tools/src/profile/paired-workloads.ts::TreeRequest`
 
@@ -688,7 +692,7 @@ One trajectory run in the summary: the version, kind and grammar, the file holdi
 
 ### `packages/tools/src/profile/hold-peers.ts::MAC_STATE_DIR`
 
-The tool's state directory on macOS, `~/Library/Caches/sittir`: the peer hold's ledger and the paired runner's noise-floor history live in it.
+The tool's state directory on macOS, `~/Library/Caches/semmetree`: the peer hold's ledger and the paired runner's noise-floor history live in it.
 
 ### `packages/tools/src/profile/paired-history.ts::NoiseEntry`
 
@@ -700,7 +704,7 @@ How many of a row's latest A/A ratios its noise floor is taken over, twenty.
 
 ### `packages/tools/src/profile/paired-history.ts::noiseHistoryPath`
 
-The machine's noise-floor history, one JSON entry a line: beside the peer hold's ledger on macOS, in `~/.cache/sittir` elsewhere, and in the run's output directory in CI (`CI` set), where a host changes from job to job and only the run's own ratios mean anything.
+The machine's noise-floor history, one JSON entry a line: beside the peer hold's ledger on macOS, in `~/.cache/semmetree` elsewhere, and in the run's output directory in CI (`CI` set), where a host changes from job to job and only the run's own ratios mean anything.
 
 ### `packages/tools/src/profile/paired-history.ts::readNoiseHistory`
 
@@ -716,11 +720,11 @@ A row's noise floor over its last `HISTORY_PAIRS` ratios for a grammar, or `null
 
 ### `packages/tools/src/profile/reference-summary.ts::ReferenceSummary`
 
-The corpus reference over one or more copies: the sittir commits measured, each tool's version or build profile and node's, the output differences found, each corpus's grammar and fidelity, a row per CPU and corpus, and tree-sitter's tree memory per corpus. A corpus's fidelity is the files and bytes its parser admitted out of those fetched, and the admitted files whose unedited render differs from their source (the most any sittir process found). A row holds the corpus's grammar, fidelity, commit, files, bytes and copies; each sittir phase's median process milliseconds (keyed `<storage> <row>`), including query, text read and text reread, which carry no rate; MB/s for parse, render, edit and whole read, and each tool's, oxlint's net of its startup; where oxfmt and oxlint ran, each of those four phases over each tool as the median of the per-round ratios with its bootstrap range (`<storage> <row> / <tool>`) and oxlint's startup and own reported time; each process kind's peak resident set; and, when they ran, the walk and deep-read figures per visible node with their ratios.
+The corpus reference over one or more copies: the semmetree commits measured, each tool's version or build profile and node's, the output differences found, each corpus's grammar and fidelity, a row per CPU and corpus, and tree-sitter's tree memory per corpus. A corpus's fidelity is the files and bytes its parser admitted out of those fetched, and the admitted files whose unedited render differs from their source (the most any semmetree process found). A row holds the corpus's grammar, fidelity, commit, files, bytes and copies; each semmetree phase's median process milliseconds (keyed `<storage> <row>`), including query, text read and text reread, which carry no rate; MB/s for parse, render, edit and whole read, and each tool's, oxlint's net of its startup; where oxfmt and oxlint ran, each of those four phases over each tool as the median of the per-round ratios with its bootstrap range (`<storage> <row> / <tool>`) and oxlint's startup and own reported time; each process kind's peak resident set; and, when they ran, the walk and deep-read figures per visible node with their ratios.
 
 ### `packages/tools/src/profile/reference-summary.ts::referenceSummary`
 
-Reads each copy's run directory (`runs/receipts.json` and the results it names, `runs/*.admitted.json`, `refs.json`, `runs/*-walk-memory.json`) and groups every process by CPU model and corpus, keyed by copy and round, so a ratio pairs a sittir process with the tool's of the same round in the same copy (`bootstrapMedianRange`, a fixed seed). A corpus's grammar and admission come from its admitted manifest, so a corpus with no admitted file has its fidelity and no row. An output difference is a process whose output signature differs from the first of its family (sittir's object and arena storage are one family, each other tool its own) across rounds and copies, deep-read and walk counting different visible nodes, or tree-sitter's memory differing between copies; a render that differs from its source is fidelity, not a difference. Throws when a corpus's files, bytes, commit or admission differ between copies, or a result's corpus has no admitted manifest.
+Reads each copy's run directory (`runs/receipts.json` and the results it names, `runs/*.admitted.json`, `refs.json`, `runs/*-walk-memory.json`) and groups every process by CPU model and corpus, keyed by copy and round, so a ratio pairs a semmetree process with the tool's of the same round in the same copy (`bootstrapMedianRange`, a fixed seed). A corpus's grammar and admission come from its admitted manifest, so a corpus with no admitted file has its fidelity and no row. An output difference is a process whose output signature differs from the first of its family (semmetree's object and arena storage are one family, each other tool its own) across rounds and copies, deep-read and walk counting different visible nodes, or tree-sitter's memory differing between copies; a render that differs from its source is fidelity, not a difference. Throws when a corpus's files, bytes, commit or admission differ between copies, or a result's corpus has no admitted manifest.
 
 ### `packages/tools/src/profile/reference-summary.ts::referenceMarkdown`
 

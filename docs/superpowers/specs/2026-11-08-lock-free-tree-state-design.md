@@ -2,7 +2,7 @@
 
 **Status:** approved by the maintainer, 2026-11-08. Amended the same day to rule out shared ownership ("And Rc and Arc") and to scope the work to arena storage ("Arena only").
 **Scope:**
-- the state arena storage uses on the parse, read, render and edit paths in `sittir-core`: what outlives an arena parse call (its nodes and its source text), the tree arena, the built arena's chunks and the engine cell;
+- the state arena storage uses on the parse, read, render and edit paths in `semmetree-core`: what outlives an arena parse call (its nodes and its source text), the tree arena, the built arena's chunks and the engine cell;
 - the types both storages share: the trivia placement, the trivia store, the layout work counters and the `Nodes` interface.
 
 ## Why
@@ -81,7 +81,7 @@
 
 ## Guard
 
-- `sittir-core` denies these types through clippy's `disallowed_types`: `std::sync::{Mutex, RwLock, OnceLock, LazyLock, Arc, Weak}`, `std::sync::atomic::*`, `std::rc::{Rc, Weak}` and `std::cell::RefCell`.
+- `semmetree-core` denies these types through clippy's `disallowed_types`: `std::sync::{Mutex, RwLock, OnceLock, LazyLock, Arc, Weak}`, `std::sync::atomic::*`, `std::rc::{Rc, Weak}` and `std::cell::RefCell`.
 - An allowlist names three kinds of site:
   - the process-wide init-once sites;
   - the engine cell's flag;

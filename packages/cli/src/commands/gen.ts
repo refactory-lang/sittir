@@ -2,7 +2,7 @@ import { spawnSync } from 'node:child_process';
 import { Option } from 'commander';
 import { type CommandModule, defineCommand } from '../framework/command-module.ts';
 import { withGrammar, withOutput } from '../framework/options.ts';
-import type { CodegenOptions } from '@sittir/codegen/run-codegen';
+import type { CodegenOptions } from '@semmetree/codegen/run-codegen';
 
 interface GenCliOptions {
 	grammar?: string;
@@ -28,7 +28,7 @@ function collectRepeatable(value: string, previous: string[]): string[] {
 }
 
 async function runPostGenerate(opts: GenCliOptions & { grammar: string }): Promise<void> {
-	const { emitParityFixtures, runRoundtripProbes } = await import('@sittir/tools/post-generate');
+	const { emitParityFixtures, runRoundtripProbes } = await import('@semmetree/tools/post-generate');
 	if (opts.all === true) {
 		if (opts.buildNative !== false) {
 			await emitParityFixtures(opts.grammar);
@@ -72,9 +72,9 @@ export const gen: CommandModule = {
 		withOutput(withGrammar(defineCommand(program, gen)))
 			.option('-a, --all', 'Generate TS + native render-module artifacts (full chain)')
 			.option('--tests-dir <dir>', 'Output directory for test files')
-			.option('--transpile', 'Transpile grammar.sittir.ts → .sittir/grammar.js')
-			.option('--compile-parser', 'Compile override grammar to .sittir/parser.wasm')
-			.option('--ts-generate', "Transpile, then run 'tree-sitter generate' in .sittir/")
+			.option('--transpile', 'Transpile grammar.smtree.ts → .smtree/grammar.js')
+			.option('--compile-parser', 'Compile override grammar to .smtree/parser.wasm')
+			.option('--ts-generate', "Transpile, then run 'tree-sitter generate' in .smtree/")
 			.option('--skip-ts-chain', 'Skip the auto transpile + tree-sitter generate chain; refused where the grammar has changed since the parser was generated')
 			.option('--roundtrip', 'Run validator probes after generation')
 			.addOption(
@@ -103,7 +103,7 @@ export const gen: CommandModule = {
 					await runPostGenerate(grammarOpts);
 					return;
 				}
-				const { runCodegen, runFullRegen, runNativeOnly, runStandaloneSteps } = await import('@sittir/codegen/run-codegen');
+				const { runCodegen, runFullRegen, runNativeOnly, runStandaloneSteps } = await import('@semmetree/codegen/run-codegen');
 				const codegenOpts: CodegenOptions = {
 					grammar: opts.grammar,
 					outputDir: opts.output ?? '',

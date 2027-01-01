@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
-import type { NodeMethods } from '@sittir/types';
+import { createEngine } from '@semmetree/common';
+import type { NodeMethods } from '@semmetree/types';
 import { treeOf } from '../../common/src/tree-token.ts';
 import rust from '../src/index.ts';
 

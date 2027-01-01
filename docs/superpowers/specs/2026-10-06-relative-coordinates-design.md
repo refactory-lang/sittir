@@ -82,7 +82,7 @@ every visible node, named or anonymous.
 
 ### Edits and folding
 
-- **Written sides are kept natively,** by place (`sittir-core/src/trivia_store.rs`). A draft is a new
+- **Written sides are kept natively,** by place (`semmetree-core/src/trivia_store.rs`). A draft is a new
   node and adds nothing there.
 - **The fold check.** A tree-backed node renders as its source bytes when no side within
   `[index, end)` was written.
@@ -156,7 +156,7 @@ assigned once at read and kept natively, by node, with the table's rule in place
 A gap's entries go to its owner's two children beside it, split at the left token's line.
 
 A comment's owner decides which side of the surrounding tokens it renders on, so no count of tokens
-is recorded. The reader applies the rule in its placement (`sittir_core::read::place`):
+is recorded. The reader applies the rule in its placement (`semmetree_core::read::place`):
 
 - **Trailing the previous sibling** when no token lies between that sibling and the extra:
   `a /* x */, b` trails `a` and renders before the `,`.
@@ -219,7 +219,7 @@ the comment.
 from: its kind name, byte range, start and end points, and text. One native call seeks the index and
 reads `start_byte`, `end_byte`, `start_position`, `end_position` and the kind; the text is a slice
 of the source. Nothing is cached and no tree-sitter object crosses the boundary. An edited parsed
-node's `$cst()` describes the node as parsed, since its tree version is unchanged. sittir's own
+node's `$cst()` describes the node as parsed, since its tree version is unchanged. semmetree's own
 diagnostics read a parsed node's location the same way. Snapshots and built nodes have no `$cst()`,
 and their types do not declare it.
 

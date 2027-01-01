@@ -1,4 +1,4 @@
-import type { QuerySlots, SlotSubject } from '@sittir/types';
+import type { QuerySlots, SlotSubject } from '@semmetree/types';
 
 /** Names a slot of a kind by its accessor as a plan does, by its number, for one grammar's slots. */
 export const slotSubjects =

@@ -1,5 +1,5 @@
 {
-	"name": "@sittir/scm",
+	"name": "@semmetree/scm",
 	"version": "0.1.0",
 	"description": "Typed Scm IR builder — node kinds from the tree-sitter-scm grammar",
 	"keywords": [
@@ -41,14 +41,14 @@
 		"test": "vitest run",
 		"test:coverage": "vitest run --coverage",
 		"type-check": "tsrs --noEmit",
-		"type-check:grammar": "tsrs -p tsconfig.grammar-sittir.json"
+		"type-check:grammar": "tsrs -p tsconfig.grammar-smtree.json"
 	},
 	"dependencies": {
-		"@sittir/types": "workspace:*",
-		"@sittir/common": "workspace:*"
+		"@semmetree/types": "workspace:*",
+		"@semmetree/common": "workspace:*"
 	},
 	"devDependencies": {
-		"@sittir/model": "workspace:*",
+		"@semmetree/model": "workspace:*",
 		"@types/node": "^25.6.0",
 		"tree-sitter-scm": "github:tree-sitter-grammars/tree-sitter-query#v0.8.0"
 	},
@@ -56,8 +56,8 @@
 		"bun": ">=1.5.0",
 		"node": ">=26.0.0"
 	},
-	"//native": "Native artifacts are grammar-local implementation details for @sittir/scm, built from rust/crates/sittir-scm: native/ holds the loader and its typings, and each platform's binary ships in its own sittir-scm-<platform> package with the engine and std it links.",
-	"sittir": {
+	"//native": "Native artifacts are grammar-local implementation details for @semmetree/scm, built from rust/crates/semmetree-scm: native/ holds the loader and its typings, and each platform's binary ships in its own semmetree-scm-<platform> package with the engine and std it links.",
+	"semmetree": {
 		"stable": true
 	}
 }

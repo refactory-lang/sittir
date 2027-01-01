@@ -1,10 +1,10 @@
-import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
-import type { RuleId } from '@sittir/model/rule';
+import type { GrammarDiagnostic } from '@semmetree/model/diagnostics';
+import type { RuleId } from '@semmetree/model/rule';
 import type { PatchSite } from '../../dsl/wire/wire.ts';
 import type { RuleCatalog } from '../types.ts';
 import type { StageDiagnoses } from '../stage.ts';
 import { createRuleId } from '../rule-catalog.ts';
-import { ruleIdOwner } from '@sittir/model/rule-catalog';
+import { ruleIdOwner } from '@semmetree/model/rule-catalog';
 
 export type RuleProvenanceStage = 'upstream' | 'enrich' | 'wire';
 

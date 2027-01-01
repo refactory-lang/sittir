@@ -12,13 +12,13 @@ import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 import rust from '../src/index.ts';
 
 const NEWLINES = ['\n', '\r\n'] as const;
 const TOKEN = 'r"a\rb\nc\r\nd"';
 const lines = (newline: string, ...parts: string[]): string => parts.join(newline);
-const directory = mkdtempSync(join(tmpdir(), 'sittir-token-bytes-'));
+const directory = mkdtempSync(join(tmpdir(), 'semmetree-token-bytes-'));
 
 afterAll(() => rmSync(directory, { recursive: true, force: true }));
 

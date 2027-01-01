@@ -2,8 +2,8 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import type { QuerySlots, StructureTable } from '@sittir/types';
-import { allGrammars, grammarPackageDir } from '@sittir/codegen/grammars';
+import type { QuerySlots, StructureTable } from '@semmetree/types';
+import { allGrammars, grammarPackageDir } from '@semmetree/codegen/grammars';
 
 interface Draft {
 	hasDraft(kind: number): boolean;

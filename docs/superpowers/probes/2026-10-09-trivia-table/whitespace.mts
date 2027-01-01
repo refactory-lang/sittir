@@ -23,7 +23,7 @@
  * Sources: every corpus entry of the five grammars, and the shared-arena inputs
  * (`docs/superpowers/probes/2026-10-01-shared-arena/transport/inputs/`).
  * Run (from the root of a checkout with its natives built):
- *   SITTIR_BACKEND=native ./node_modules/.bin/tsx docs/superpowers/probes/2026-10-09-trivia-table/whitespace.mts [out.json]
+ *   SMTREE_BACKEND=native ./node_modules/.bin/tsx docs/superpowers/probes/2026-10-09-trivia-table/whitespace.mts [out.json]
  * Prints: per source set, the gaps of each class, entries and entry bytes stored under the rule and
  *   with every whitespace run stored, and the empty gaps under each; and the same with the source's
  *   line layout stored (every run that holds a break, whatever its default), as an earlier ruling
@@ -139,7 +139,7 @@ async function setup(grammar: string): Promise<void> {
 	if (engines.has(grammar)) return;
 	engines.set(grammar, await createEngine(await languageByName(grammar)));
 	const parser = new Parser();
-	parser.setLanguage(await Language.load(`${ROOT}packages/${grammar}/.sittir/parser.wasm`));
+	parser.setLanguage(await Language.load(`${ROOT}packages/${grammar}/.smtree/parser.wasm`));
 	parsers.set(grammar, parser);
 }
 

@@ -1,4 +1,4 @@
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 import { describe, expect, it } from 'vitest';
 import { emitReadyModel } from '../../../codegen/src/__tests__/helpers/emit-ready-model.ts';
 import { isMultiple, storageNodeOf } from '../../../codegen/src/compiler/model/node-map.ts';

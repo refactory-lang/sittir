@@ -1,9 +1,9 @@
 import { describe, it, expect, vi } from 'vitest';
 import { Command } from 'commander';
 
-vi.mock('@sittir/tools', () => ({ profile: vi.fn().mockResolvedValue(0) }));
+vi.mock('@semmetree/tools', () => ({ profile: vi.fn().mockResolvedValue(0) }));
 import { profile as profileCmd } from '../../../src/commands/tool/profile.ts';
-import { profile as runProfile } from '@sittir/tools';
+import { profile as runProfile } from '@semmetree/tools';
 
 describe('tool profile command', () => {
 	it('registers with --grammar/--top', () => {

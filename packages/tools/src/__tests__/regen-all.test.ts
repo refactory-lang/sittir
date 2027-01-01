@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 const { spawn, spawnSync } = vi.hoisted(() => ({ spawn: vi.fn(), spawnSync: vi.fn() }));
 vi.mock('node:child_process', () => ({ spawn, spawnSync }));
-vi.mock('@sittir/codegen/grammars', () => ({
+vi.mock('@semmetree/codegen/grammars', () => ({
 	REPO_ROOT: '/repo',
 	allGrammars: () => ['rust', 'typescript', 'python']
 }));
@@ -102,8 +102,8 @@ beforeEach(() => {
 	clearRegenRecord.mockClear();
 	runWorkspaceCheck.mockReset().mockReturnValue(0);
 	surfaceCalls.length = 0;
-	delete process.env.SITTIR_REGEN_FORCE;
-	delete process.env.SITTIR_REGEN_VERBOSE;
+	delete process.env.SMTREE_REGEN_FORCE;
+	delete process.env.SMTREE_REGEN_VERBOSE;
 	diagnosticsOf.clear();
 	spawn.mockReset().mockImplementation(fakeChild);
 	spawnSync.mockReset().mockReturnValue(built(0));
@@ -112,7 +112,7 @@ afterEach(() => vi.restoreAllMocks());
 
 describe('regen:all sequencing', () => {
 	it('generates every grammar at once, then builds each native binding without generating again', async () => {
-		process.env.SITTIR_REGEN_VERBOSE = '1';
+		process.env.SMTREE_REGEN_VERBOSE = '1';
 		const run = import('../scripts/regen-all.ts');
 		await generationsStarted(3);
 		expect(spawn).toHaveBeenCalledTimes(3);
@@ -136,7 +136,7 @@ describe('regen:all sequencing', () => {
 	});
 
 	it("prefixes each generation's output with its grammar under --verbose", async () => {
-		process.env.SITTIR_REGEN_VERBOSE = '1';
+		process.env.SMTREE_REGEN_VERBOSE = '1';
 		const write = vi.spyOn(process.stdout, 'write').mockImplementation(() => true);
 		const run = import('../scripts/regen-all.ts');
 		await generationsStarted(3);
@@ -161,7 +161,7 @@ describe('regen:all sequencing', () => {
 	});
 
 	it('skips a grammar whose generated files and native binary are fresh, and says so', async () => {
-		process.env.SITTIR_REGEN_VERBOSE = '1';
+		process.env.SMTREE_REGEN_VERBOSE = '1';
 		finished('typescript');
 		const write = vi.spyOn(process.stdout, 'write').mockImplementation(() => true);
 		const run = import('../scripts/regen-all.ts');
@@ -209,9 +209,9 @@ describe('regen:all sequencing', () => {
 	});
 
 	for (const force of [false, true]) {
-		it(`installs a missing wasm toolchain once, before any grammar's sources are fingerprinted${force ? ', under SITTIR_REGEN_FORCE' : ''}`, async () => {
+		it(`installs a missing wasm toolchain once, before any grammar's sources are fingerprinted${force ? ', under SMTREE_REGEN_FORCE' : ''}`, async () => {
 			finished('rust', 'typescript', 'python');
-			if (force) process.env.SITTIR_REGEN_FORCE = '1';
+			if (force) process.env.SMTREE_REGEN_FORCE = '1';
 			vi.spyOn(process.stdout, 'write').mockImplementation(() => true);
 			const run = import('../scripts/regen-all.ts');
 			if (force) {
@@ -239,9 +239,9 @@ describe('regen:all sequencing', () => {
 		});
 	}
 
-	it('regenerates every grammar under SITTIR_REGEN_FORCE, fresh or not', async () => {
+	it('regenerates every grammar under SMTREE_REGEN_FORCE, fresh or not', async () => {
 		finished('rust', 'typescript', 'python');
-		process.env.SITTIR_REGEN_FORCE = '1';
+		process.env.SMTREE_REGEN_FORCE = '1';
 		const run = import('../scripts/regen-all.ts');
 		await generationsStarted(3);
 		expect(spawn).toHaveBeenCalledTimes(3);
@@ -251,7 +251,7 @@ describe('regen:all sequencing', () => {
 	});
 
 	it('regenerates a grammar whose last regeneration did not finish, however fresh its files are', async () => {
-		process.env.SITTIR_REGEN_VERBOSE = '1';
+		process.env.SMTREE_REGEN_VERBOSE = '1';
 		finished('rust', 'python');
 		fresh.add('typescript');
 		const write = vi.spyOn(process.stdout, 'write').mockImplementation(() => true);
@@ -293,7 +293,7 @@ describe('regen:all sequencing', () => {
 			throw new Error('exit');
 		});
 		for (const grammar of ['rust', 'typescript', 'python']) fresh.add(grammar);
-		process.env.SITTIR_REGEN_FORCE = '1';
+		process.env.SMTREE_REGEN_FORCE = '1';
 		const run = import('../scripts/regen-all.ts');
 		await generationsStarted(3);
 		for (const child of children) child.finish(0);
@@ -386,7 +386,7 @@ describe('regen:all console, quiet by default', () => {
 
 describe('regen:all when only what the fixtures come from changed', () => {
 	it('re-extracts only the fixtures of that grammar, and says why', async () => {
-		process.env.SITTIR_REGEN_VERBOSE = '1';
+		process.env.SMTREE_REGEN_VERBOSE = '1';
 		finished('rust', 'typescript', 'python');
 		inputs.set('typescript', { 'corpus of typescript': 'v2' });
 		const write = vi.spyOn(process.stdout, 'write').mockImplementation(() => true);

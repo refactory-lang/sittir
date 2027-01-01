@@ -1,7 +1,7 @@
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { REPO_ROOT } from '@sittir/codegen/grammars';
+import { REPO_ROOT } from '@semmetree/codegen/grammars';
 import { parseTypeCheckDiagnostics, tsrsOutput } from '../../../codegen/src/typecheck.ts';
 
 export const GRAMMARS = ['python', 'rust', 'typescript', 'go', 'java', 'csharp', 'scm'] as const;
@@ -69,7 +69,7 @@ export interface Call {
 const HEAD = [
 	"import type * as T from '@grammar';",
 	"import lang from '@grammar/index';",
-	"import { createEngine } from '@sittir/common';",
+	"import { createEngine } from '@semmetree/common';",
 	'type Item<V> = V extends readonly unknown[] ? { [I in keyof V]: NonNullable<V[I]> } : NonNullable<V>;',
 	'type Slot<N, K extends keyof N> = N[K] extends (...args: never[]) => infer R ? Item<NonNullable<R>> : never;',
 	'type Taken<V, S> = V extends S ? V : never;',
@@ -78,7 +78,7 @@ const HEAD = [
 ];
 
 export function refusals(grammar: string, calls: readonly Call[]): ReadonlySet<Call> {
-	const dir = mkdtempSync(join(tmpdir(), 'sittir-typed-calls-'));
+	const dir = mkdtempSync(join(tmpdir(), 'semmetree-typed-calls-'));
 	try {
 		const at = (path: string): string[] => [join(REPO_ROOT, 'packages', path)];
 		const compilerOptions = {
@@ -90,7 +90,7 @@ export function refusals(grammar: string, calls: readonly Call[]): ReadonlySet<C
 			moduleResolution: 'bundler',
 			skipLibCheck: true,
 			types: [],
-			paths: { '@grammar': at(`${grammar}/src/types.ts`), '@grammar/index': at(`${grammar}/src/index.ts`), '@sittir/types': at('types/src/index.ts'), '@sittir/common': at('common/src/index.ts') }
+			paths: { '@grammar': at(`${grammar}/src/types.ts`), '@grammar/index': at(`${grammar}/src/index.ts`), '@semmetree/types': at('types/src/index.ts'), '@semmetree/common': at('common/src/index.ts') }
 		};
 		writeFileSync(join(dir, 'tsconfig.json'), JSON.stringify({ compilerOptions, files: ['calls.ts'] }));
 		writeFileSync(join(dir, 'package.json'), '{"type":"module"}');

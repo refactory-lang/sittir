@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
-import type { AnyUntypedNode, Language, PortableLanguageAPI } from '@sittir/types';
-import { aliasTargets, portableKindOfPath, readVocabularySource, VOCABULARY_DIR } from '@sittir/codegen/bindings';
+import { createEngine } from '@semmetree/common';
+import type { AnyUntypedNode, Language, PortableLanguageAPI } from '@semmetree/types';
+import { aliasTargets, portableKindOfPath, readVocabularySource, VOCABULARY_DIR } from '@semmetree/codegen/bindings';
 import { loadCorpusEntries } from '../../src/validate/common.ts';
 import { plan } from '../../src/vocabulary/plan.ts';
 import csharp from '../../../csharp/src/index.ts';

@@ -1,15 +1,15 @@
 import { describe, it, expect, vi } from 'vitest';
 import { Language, Parser, Tree } from 'web-tree-sitter';
-import { ERROR_KIND_NAME } from '@sittir/model/error-kind';
+import { ERROR_KIND_NAME } from '@semmetree/model/error-kind';
 import { ERROR_KIND_ROW } from '../../dsl/symbol-table.ts';
 import { cpSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { grammarPackage, sittirDirOf } from '../../grammars.ts';
+import { grammarPackage, semmetreeDirOf } from '../../grammars.ts';
 import { deriveGeneratedIdTablesFromParserCSource, loadPackageIdTables } from '../generated-metadata.ts';
 import { treeShapeOf } from '../../engine-loader.ts';
 import { collectGeneratedKindEntries, reservedWordset } from '../../dsl/symbol-table.ts';
-import { findEntryForLiteralText } from '@sittir/model/symbol-table';
+import { findEntryForLiteralText } from '@semmetree/model/symbol-table';
 
 describe('generated metadata', () => {
 	it.skip('derives generated IDs and C names from generated parser.c', async () => {
@@ -665,11 +665,11 @@ static const char * const ts_field_names[] = {
 
 describe('loadPackageIdTables', () => {
 	it('refuses a parser it cannot tell was built from the grammar, naming the command that builds it', async () => {
-		const dir = mkdtempSync(join(tmpdir(), 'sittir-stale-parser-'));
+		const dir = mkdtempSync(join(tmpdir(), 'semmetree-stale-parser-'));
 		try {
 			const copy = grammarPackage('scm', dir);
-			cpSync(sittirDirOf(grammarPackage('scm')), sittirDirOf(copy), { recursive: true });
-			rmSync(join(sittirDirOf(copy), 'parser.json'), { force: true });
+			cpSync(semmetreeDirOf(grammarPackage('scm')), semmetreeDirOf(copy), { recursive: true });
+			rmSync(join(semmetreeDirOf(copy), 'parser.json'), { force: true });
 			await expect(loadPackageIdTables(copy)).rejects.toThrow(/stale-parser[\s\S]*parser\.json[\s\S]*--all/);
 		} finally {
 			rmSync(dir, { recursive: true, force: true });

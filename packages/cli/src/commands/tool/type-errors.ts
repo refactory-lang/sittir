@@ -8,7 +8,7 @@ export const typeErrors: CommandModule = {
 			.requiredOption('--log <path>', 'Type-check log (tsrs or tsc output)')
 			.option('--json', 'Machine-readable JSON output')
 			.action(async (opts: { log: string; json?: boolean }) => {
-				const { typeErrors: runTypeErrors } = await import('@sittir/tools');
+				const { typeErrors: runTypeErrors } = await import('@semmetree/tools');
 				const code = await runTypeErrors({ log: opts.log, json: opts.json ?? false });
 				if (code !== 0) process.exitCode = code;
 			});

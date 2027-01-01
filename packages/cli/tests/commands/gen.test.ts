@@ -5,27 +5,27 @@ vi.mock('node:child_process', () => ({
 	spawnSync: vi.fn().mockReturnValue({ status: 0 })
 }));
 
-vi.mock('@sittir/codegen/run-codegen', () => ({
+vi.mock('@semmetree/codegen/run-codegen', () => ({
 	runCodegen: vi.fn().mockResolvedValue(undefined),
 	runFullRegen: vi.fn().mockResolvedValue(undefined),
 	runStandaloneSteps: vi.fn().mockResolvedValue(undefined),
 	runNativeOnly: vi.fn()
 }));
 
-// The gen action's post-generate half is real code from @sittir/tools: an
+// The gen action's post-generate half is real code from @semmetree/tools: an
 // unmocked emitParityFixtures runs a genuine native-engine fixture
-// extraction and rewrites the committed rust/crates/sittir-<g>/
+// extraction and rewrites the committed rust/crates/semmetree-<g>/
 // test-fixtures.json (with run-to-run reparse-wrapper variance) every time
 // the `--all` routing tests below parse. These tests verify routing only —
 // stub the whole post-generate surface.
-vi.mock('@sittir/tools/post-generate', () => ({
+vi.mock('@semmetree/tools/post-generate', () => ({
 	emitParityFixtures: vi.fn().mockResolvedValue(undefined),
 	runRoundtripProbes: vi.fn().mockResolvedValue(0)
 }));
 
 import { gen } from '../../src/commands/gen.ts';
-import { runFullRegen, runCodegen, runNativeOnly, runStandaloneSteps } from '@sittir/codegen/run-codegen';
-import { emitParityFixtures } from '@sittir/tools/post-generate';
+import { runFullRegen, runCodegen, runNativeOnly, runStandaloneSteps } from '@semmetree/codegen/run-codegen';
+import { emitParityFixtures } from '@semmetree/tools/post-generate';
 import { spawnSync } from 'node:child_process';
 
 function spawnedArgs(): readonly string[] {

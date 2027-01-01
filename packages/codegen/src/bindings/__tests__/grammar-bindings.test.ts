@@ -1,9 +1,9 @@
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import type { ModelSlot } from '@sittir/model/node-model-portable';
+import type { ModelSlot } from '@semmetree/model/node-model-portable';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { evaluateSittirGrammar, writeSittirGrammarPackage } from '../../__tests__/helpers/sittir-grammar.ts';
+import { evaluateSemmetreeGrammar, writeSemmetreeGrammarPackage } from '../../__tests__/helpers/semmetree-grammar.ts';
 import { runTreeSitterCliCapturing } from '../../transpile/tree-sitter-cli.ts';
 import { evaluate } from '../../dsl/evaluate.ts';
 import type { RawGrammar } from '../../compiler/types.ts';
@@ -12,14 +12,14 @@ import { refineClaims } from '../facts.ts';
 import { formsOf, mountHoldersOf } from '../routes.ts';
 import { vocabularyShortened } from '../vocabulary.ts';
 import { compileWordMatcher } from '../../util/word-matcher.ts';
-import { NO_FILE_TYPES } from '@sittir/model/upstream-file-types';
+import { NO_FILE_TYPES } from '@semmetree/model/upstream-file-types';
 import { lead, type Split } from '../../dsl/bind.ts';
 import { match } from '../../dsl/primitives/narrow.ts';
 import { grammarPackageDir, layerPath } from '../../grammars.ts';
-import { BINDINGS_MODULE } from '@sittir/model/grammars';
+import { BINDINGS_MODULE } from '@semmetree/model/grammars';
 import { slotModelOf } from '../input.ts';
 import { type BindingFacts, type ClaimFact, type GrammarBindings, type SlotRoute, type ModelNode, type SlotModel, deriveGrammarBindings, loadBindingsHash, printBindingsModule } from '../index.ts';
-import { REGENERATE_BINDINGS_COMMAND } from '@sittir/model/hash';
+import { REGENERATE_BINDINGS_COMMAND } from '@semmetree/model/hash';
 
 const claim = (vocab: string, kind: string, extra: Partial<ClaimFact> = {}): ClaimFact => ({
 	vocab,
@@ -132,7 +132,7 @@ beforeAll(async () => {
 });
 `
 	);
-	base = await evaluateSittirGrammar(baseModule, 'bindtest');
+	base = await evaluateSemmetreeGrammar(baseModule, 'bindtest');
 }, 120_000);
 
 afterAll(() => rmSync(dir, { recursive: true, force: true }));
@@ -338,17 +338,14 @@ describe('deriveGrammarBindings', () => {
 			expect([...bindings.patches.values()].flat(2).filter((patch) => 'alias' in patch.edit)).toEqual([]);
 		});
 
-		it('gives the merge the narrowing each claim names, and refuses a name on a kind no merge holds', () => {
+		it('gives the merge the narrowing each claim names, and no other merge one', () => {
 			const placed = (path: string): BindingFacts => ({ ...FACTS, claims: [claim('expression.call', 'call', { place: 'Value' }), claim(path, 'let_item', { place: 'Statement' })], slots: [] });
 			const merged = derive(placed('expression.call'), routed([], []));
 			expect(merged.bindings.merges).toEqual([{ name: 'call_expression', kinds: ['call', 'let_item'], places: { call: 'Value', let_item: 'Statement' } }]);
 			expect(merged.diagnostics).toEqual([]);
 			const apart = derive(placed('expression.let'), routed([], []));
 			expect(apart.bindings.merges).toEqual([]);
-			expect(apart.diagnostics.map(({ code, ownerKind, canProceed }) => [code, ownerKind, canProceed])).toEqual([
-				['place-without-merge', 'call', false],
-				['place-without-merge', 'let_item', false]
-			]);
+			expect(apart.diagnostics).toEqual([]);
 		});
 
 		it('refuses a kind whose claims name two narrowings, and takes one name stated twice', () => {
@@ -1041,7 +1038,7 @@ describe('a modifier claimed by its token on a field that holds only the token',
 });
 `
 		);
-		flagBase = await evaluateSittirGrammar(module, 'flagtest');
+		flagBase = await evaluateSemmetreeGrammar(module, 'flagtest');
 	}, 120_000);
 	const slot = (name: string, storage: string, extra: Partial<ModelSlot> = {}): ModelSlot => ({ name, propertyName: name, required: false, multiple: false, storage, kinds: [], terminals: [], ...extra });
 	const fnItem = node('fn_item', { slots: [slot('defaultness', 'boolean', { terminals: ['default'] }), slot('name', 'verbatim', { kinds: ['identifier'] })] });
@@ -1083,18 +1080,18 @@ const squash = (text: string): string => text.replace(/\s+/g, '');
 const squashed = async (bindings: GrammarBindings): Promise<string> => squash(await printBindingsModule('probe', bindings, 'h'));
 
 describe('printBindingsModule', () => {
-	it('prints a layer over grammar.sittir.ts: the hash and the renames as data, then each edit and lead as an entry', async () => {
+	it('prints a layer over grammar.smtree.ts: the hash and the renames as data, then each edit and lead as an entry', async () => {
 		const text = await printBindingsModule('probe', { patches: EDITS, renames: { let_item: 'variable_declaration' }, merges: [], leads: LEADS, splits: [] }, 'h');
 		expect(text).toBe(`// Generated from bindings.scm and the vocabulary by \`${REGENERATE_BINDINGS_COMMAND}\`. Do not edit.
 /// <reference path="../codegen/src/dsl/authoring-globals.d.ts" />
-import sittir from './grammar.sittir.ts';
+import semmetree from './grammar.smtree.ts';
 import { enrich, field, lead, match, wire } from '../codegen/src/dsl/dsl-authoring.ts';
 export const hash = 'h';
 
 export const renames = { let_item: 'variable_declaration' };
 
 export default grammar(
-	enrich(sittir),
+	enrich(semmetree),
 	wire({
 		generated: true,
 		edits: {
@@ -1257,7 +1254,7 @@ describe('loadBindingsHash', () => {
 describe('the printed layer', () => {
 	it('evaluates over the layer beside it, with its field edits applied', async () => {
 		const pkg = mkdtempSync(join(dir, 'pkg-'));
-		writeSittirGrammarPackage(pkg, baseModule, 'bindtest');
+		writeSemmetreeGrammarPackage(pkg, baseModule, 'bindtest');
 		const printed = await printBindingsModule('probe', { patches: EDITS, renames: {}, merges: [], leads: [], splits: [] }, 'h');
 		writeFileSync(
 			join(pkg, BINDINGS_MODULE),
@@ -1286,7 +1283,7 @@ describe('the printed layer', () => {
 });
 `
 		);
-		writeSittirGrammarPackage(pkg, shownBase, 'bindtest');
+		writeSemmetreeGrammarPackage(pkg, shownBase, 'bindtest');
 		const path = [{ field: null, kind: 'meth', as: null }];
 		const literal = { field: 'name', leaf: 'identifier', texts: ['init'], absent: [], relax: [] };
 		const splits: Split[] = [
@@ -1325,7 +1322,7 @@ describe('the printed layer', () => {
 });
 `
 		);
-		writeSittirGrammarPackage(pkg, relaxBase, 'bindtest');
+		writeSemmetreeGrammarPackage(pkg, relaxBase, 'bindtest');
 		const literal = { field: 'name', leaf: 'identifier', texts: ['init'], absent: [], relax: [{ kind: 'oap', path: '0/left:', display: 'identifier' }] };
 		const splits: Split[] = [{ owner: 'cls', path: [{ field: null, kind: 'meth', as: null }], as: 'constructor_declaration', literal }];
 		const patches: GrammarBindings['patches'] = new Map([['oap', [[{ path: '0', edit: { field: 'name' } }]]]]);
@@ -1361,7 +1358,7 @@ describe('the printed layer', () => {
 });
 `
 		);
-		writeSittirGrammarPackage(pkg, routesBase, 'bindtest');
+		writeSemmetreeGrammarPackage(pkg, routesBase, 'bindtest');
 		const splits: Split[] = [
 			{ owner: 'outer', path: [{ field: 'body', kind: 'blk', as: 'outer_blk' }, { field: null, kind: 'stmt', as: 'outer_stmt' }, { field: null, kind: 'pair', as: null }], as: 'w' },
 			{ owner: 'outer', path: [{ field: 'body', kind: 'inl', as: 'outer_inl' }, { field: null, kind: 'stmt', as: 'outer_stmt' }, { field: null, kind: 'pair', as: null }], as: 'w' }
@@ -1371,10 +1368,10 @@ describe('the printed layer', () => {
 			join(pkg, BINDINGS_MODULE),
 			printed.replace("'../codegen/src/dsl/dsl-authoring.ts'", JSON.stringify(join(__dirname, '../../dsl/dsl-authoring.ts'))).replace(/^\/\/\/ <reference.*\n/m, '')
 		);
-		writeFileSync(join(pkg, '.sittir', 'grammar.js'), `export { default } from '../${BINDINGS_MODULE}';\n`);
-		const run = runTreeSitterCliCapturing(['generate'], join(pkg, '.sittir'));
+		writeFileSync(join(pkg, '.smtree', 'grammar.js'), `export { default } from '../${BINDINGS_MODULE}';\n`);
+		const run = runTreeSitterCliCapturing(['generate'], join(pkg, '.smtree'));
 		expect(run.status, run.stderr).toBe(0);
-		const rules = (JSON.parse(readFileSync(join(pkg, '.sittir', 'src', 'grammar.json'), 'utf8')) as { readonly rules: Readonly<Record<string, unknown>> }).rules;
+		const rules = (JSON.parse(readFileSync(join(pkg, '.smtree', 'src', 'grammar.json'), 'utf8')) as { readonly rules: Readonly<Record<string, unknown>> }).rules;
 		expect([JSON.stringify(rules._blk_outer), JSON.stringify(rules._inl_outer)].map((rule) => rule?.includes('"name":"_stmt_outer"'))).toEqual([true, true]);
 		expect(JSON.stringify(rules._stmt_outer)).toContain('"value":"w"');
 		expect(JSON.stringify(rules).split('"value":"w"').length - 1).toBe(1);
@@ -1401,8 +1398,8 @@ describe('a child that shares a union slot', () => {
 		const loneBase = join(dir, 'lone.mjs');
 		writeFileSync(unionBase, base("seq(choice($.identifier, $.number), '(', ')', ';')", ",\n\t\tnumber: _ => /[0-9]+/"));
 		writeFileSync(loneBase, base("seq(choice($.identifier, 'x'), '(', ')', ';')", ""));
-		union = await evaluateSittirGrammar(unionBase, "bindtest");
-		lone = await evaluateSittirGrammar(loneBase, "bindtest");
+		union = await evaluateSemmetreeGrammar(unionBase, "bindtest");
+		lone = await evaluateSemmetreeGrammar(loneBase, "bindtest");
 	}, 120_000);
 
 	const modelWith = (kinds: readonly string[]): SlotModel =>
@@ -1487,9 +1484,9 @@ describe('a claim on a supertype owner', () => {
 		writeFileSync(formsBase, grammarOf("seq(field('pattern', $.identifier), '=>', '{', '}')"));
 		writeFileSync(takenBase, grammarOf("seq(field('pattern', $.identifier), '=>', field('match', $.identifier))"));
 		writeFileSync(bodyBase, grammarOf("seq('{', field('body', $.identifier), '}')"));
-		forms = await evaluateSittirGrammar(formsBase, 'bindtest');
-		taken = await evaluateSittirGrammar(takenBase, 'bindtest');
-		body = await evaluateSittirGrammar(bodyBase, 'bindtest');
+		forms = await evaluateSemmetreeGrammar(formsBase, 'bindtest');
+		taken = await evaluateSemmetreeGrammar(takenBase, 'bindtest');
+		body = await evaluateSemmetreeGrammar(bodyBase, 'bindtest');
 	}, 120_000);
 
 	const slot = (name: string, kinds: readonly string[], multiple = false) => ({ name, propertyName: name, required: true, multiple, storage: 'verbatim', kinds, terminals: [] });

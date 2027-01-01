@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { checkRule } from '../template-coverage.ts';
 import type { RawNodeEntry } from '../../codegen-surface.ts';
-import type { TemplateRule } from '@sittir/types';
+import type { TemplateRule } from '@semmetree/types';
 
 // checkRule's union-slot-routing exemption (see the `unionSlotRoutedByKind`
 // comment in checkRule) only skips a `missing-field` issue when BOTH:

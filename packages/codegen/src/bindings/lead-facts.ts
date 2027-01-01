@@ -1,7 +1,7 @@
 import type { LeadEffect } from '../dsl/verbs/effects.ts';
-import type { LeadMatch } from '@sittir/model/effects';
+import type { LeadMatch } from '@semmetree/model/effects';
 import { bindFacts, KIND_PREDICATE_OPERATORS, type BindingFacts, type CaptureSite, type ChildFact, type ClaimFact, type SlotFact, type SlotModel } from './facts.ts';
-import { type SlotSelector } from '@sittir/model/node-model-portable';
+import { type SlotSelector } from '@semmetree/model/node-model-portable';
 import { concreteKinds, formsOf, heldInto, heldSteps, holdsCapture, holdsClaim, holdsContainer, reachedBy, shownSlots } from './routes.ts';
 import type { BoundNaming } from './vocabulary.ts';
 

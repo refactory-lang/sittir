@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Cross-tree probe-kind sweep for regression diffing.
 
-Runs identical `sittir tool probe-kind` invocations in two checkouts of this
+Runs identical `semmetree tool probe-kind` invocations in two checkouts of this
 repo (e.g. a current tree and a baseline worktree), saves both raw JSON
 outputs per fixture, diffs the rendered text, and labels each fixture
 mechanically. Used to attribute validator regressions to render vs
@@ -16,7 +16,7 @@ render.diff, plus a per-grammar manifest.tsv at <root>/<grammar>/.
 Example:
   python3 packages/tools/scripts/probe-sweep.py \
     --root /tmp/regression-probes \
-    --baseline ../sittir-worktrees/pr2-reconcile \
+    --baseline ../semmetree-worktrees/pr2-reconcile \
     rust typescript python
 """
 import argparse
@@ -29,7 +29,7 @@ import sys
 
 FALLBACK_KIND = {"rust": "source_file", "typescript": "program", "python": "module"}
 
-env = {k: v for k, v in os.environ.items() if k != "SITTIR_NATIVE_DEBUG"}
+env = {k: v for k, v in os.environ.items() if k != "SMTREE_NATIVE_DEBUG"}
 
 
 def probe(tree, grammar, kind, srcfile):

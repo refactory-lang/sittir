@@ -1,8 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { allGrammars, assertGrammar, grammarPackage, sittirDirOf } from '@sittir/codegen/grammars';
+import { allGrammars, assertGrammar, grammarPackage, semmetreeDirOf } from '@semmetree/codegen/grammars';
 import { invoke } from '../codegen-surface.ts';
-import { spanOf } from '@sittir/common/utils';
+import { spanOf } from '@semmetree/common/utils';
 import { loadCorpusEntries, loadKindNameFromId, loadNativeEngine, readNativeTree } from './common.ts';
 
 interface Rule {
@@ -144,7 +144,7 @@ function uncoveredRuns(source: Buffer, node: ReadNode, descendants: readonly Rea
 
 export async function computeUncoveredContentCensus(name: string): Promise<UncoveredContentCensus> {
 	const grammar = assertGrammar(name);
-	const rules = JSON.parse(readFileSync(join(sittirDirOf(grammarPackage(grammar)), 'src', 'grammar.json'), 'utf8')) as GrammarRules;
+	const rules = JSON.parse(readFileSync(join(semmetreeDirOf(grammarPackage(grammar)), 'src', 'grammar.json'), 'utf8')) as GrammarRules;
 	const producersOf = hiddenProducers(rules);
 	const kindName = await loadKindNameFromId(grammar);
 	const tables = (await invoke('generatedMetadata', 'loadGeneratedIdTables', grammar)) as {

@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { buildUnsurfacedNodeMap } from '../../__tests__/helpers/synth-node-map.ts';
 import { EmitHaltedError } from '../../types/diagnostics.ts';
-import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
-import { FIELD, OPTIONAL, PATTERN, SEQ, STRING, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
+import type { GrammarDiagnostic } from '@semmetree/model/diagnostics';
+import { FIELD, OPTIONAL, PATTERN, SEQ, STRING, SYMBOL } from '@semmetree/model/rule-types'; // @rule-type-consts
 import { deriveSurface } from '../model/surface.ts';
 import { carryingRecords } from '../compile.ts';
 
