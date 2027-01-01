@@ -24,10 +24,10 @@ jobs:
           node --version
           uname -m
           node relative-textref.mjs
-      - name: Compare the two placement models
+          node base-rows.mjs
+      - name: Compare the four placement models
         working-directory: docs/superpowers/probes/2027-01-01-relative-textref
         run: |
-          if test -f paired.mjs; then node paired.mjs; fi
           if test -f paired.rs; then
             rustc +stable --version
             rustc +stable --edition=2021 -O paired.rs -o "$RUNNER_TEMP/relative-bench"
