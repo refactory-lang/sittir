@@ -372,7 +372,7 @@ export default grammar(
   - The hash covers bindings.scm and the vocabulary, not grammar.smtree.ts. A layer-1 change that moves a site is caught when the layer evaluates (`edit-site-missing`, and the alias check in §3.2) and by the regeneration drift check.
 - **The derived kind renames are `rename` entries** (§3.3): each kind the bindings claim takes its bound name in the parser, as field names do ("Kind renames reach the parser", 2026-11-20). The layer exports no `renames` map. Not built: the generated layers still export `renames`, and rust's parser still says `function_item`; the rule-library plan changes it.
   - A rename the derivation refuses is reported by the inventory with its reason: a merge (onto an existing kind, or one another rename already gives), the start rule, a `factoryInline` kind, or a change of hiddenness.
-  - A variant the bindings claim takes its claim's name. A kind they don't claim keeps its base name, except a variant of a renamed kind, which follows its parent (§3.3).
+  - A variant the bindings claim takes its claim's name. A kind they don't claim keeps its base name, except a variant of a renamed kind, which follows its parent (§3.3). Kinds of different shape on one path are no merge: each keeps its rule, and its name says its form (bindings spec, §4.5).
 - **Paths are derived against layer 1's result.** The inventory derives every path there, and the existence and alias checks run when the layer evaluates, as today.
 - **The printer prints entries, never a record.**
 - **Splits stay off until the wiring plan's contextual-alias stage turns them on.** Until then the generator computes and reports split entries but does not print them. Today this switch is grammar.smtree.ts passing `splits: []`.

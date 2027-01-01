@@ -12102,7 +12102,7 @@ Declares a named narrowing under its kind, together with its bound and parsed su
 
 ### `packages/codegen/src/emitters/types.ts::foldPlaceDiagnostics`
 
-Generation fails when a merge member with narrower reads lacks a name (`fold-place-missing`) or a member with no narrower reads has one (`fold-place-unused`). Folded copies have no name and read inline.
+Generation fails when a merge member with narrower reads lacks a name (`fold-place-missing`). A member that reads as the fold does may have one, which names its form and gives no type. Folded copies have no name and read inline.
 
 ### `packages/codegen/src/emitters/types.ts::fieldInputHintMembers`
 

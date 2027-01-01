@@ -2951,7 +2951,7 @@ The text of `false`.
 
 ### `packages/model/src/portable-table.ts::PortableValueBuild::text`
 
-The path that builds a text: the default form the vocabulary declares directly under this one (`VocabularyKind::defaultForm`), where it builds at the root. `identifier` builds `'x'` as `identifier.simple`. Two default forms under one path fail generation with `portable-default-form-twice`.
+The path that builds a text: the default form the vocabulary names right under this one (`vocabulary.ts::headOf`), where it builds at the root. `identifier` builds `'x'` as `identifier.simple`.
 
 ### `packages/model/src/portable-table.ts::FoldedKinds`
 

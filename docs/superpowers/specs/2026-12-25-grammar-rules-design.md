@@ -51,8 +51,10 @@ A grammar's layer names the library rule in place of the rule it replaces, one r
 
 A kind has one name at every level (the user, 2026-11-20: "Kind renames reach the parser", confirmed 2026-12-25). Every kind that the bindings claim takes the name of its path in the parser, as field names do today. Only then can a library rule name another kind and be understood by every grammar.
 
-- The generated bindings write each kind's rename as a `rename` entry of the layer. `GrammarBindings.renames` stays the derivation's output.
-- A rename onto a kind that exists is a merge, and is refused. When two kinds may share a name is the [bindings spec's](2026-09-13-bindings-and-vocabulary-design.md) to say.
+- The generated bindings write each kind's rename as a `rename` entry of the layer, and export no list of renames beside it. What the derivation gives is applied, whoever made the kind, upstream or the grammar's own layer (the user, 2026-12-31: "it should be applied regardless of provenance.... if we don't want to rename a name, don't include it in bindings.ts..."). `GrammarBindings.renames` stays the derivation's output.
+- A renamed rule keeps its place in the grammar. Between two tokens that match the same text tree-sitter takes the one that stands first, so a rule moved to the end could change what is parsed. The start rule keeps the first place and is renamed like every other: `program`, `source_file`, `module` and `compilation_unit` are `file`.
+- A rename onto a kind that exists is a merge, and is refused. A name the tree shows only through an alias exists too: c#'s `unary_expression` is such a name. All renames of a grammar are applied together, so a name that another rename frees is free.
+- Which of several kinds on one path has the path's name is the [bindings spec's](2026-09-13-bindings-and-vocabulary-design.md#45-slots-are-typed-by-kind-sets) to say.
 - A rename carries down to the kind's variants, at every level; a variant that has a claim of its own keeps the claim's name (the user, 2026-12-15: "Cascade; a claim wins").
 - `renamedFrom`, `boundNameOf` and `baseNamesOf` keep the way back to upstream's names, for the conflict derivation and the corpus trees.
 - The inventory checks captures against what the derivation gives, not against the last generated grammar, so a capture that renames a field passes at once.

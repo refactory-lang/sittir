@@ -14,7 +14,7 @@ const stampedModel = async (grammar: string) => {
 	const pkg = grammarPackage(grammar);
 	const { raw, nodeMap, generatedIdTables } = await compileGrammar({ package: pkg, generatedIdTables: await loadPackageIdTables(pkg) });
 	const input = await grammarInput(grammar, raw, buildNodeModel(nodeMap, generatedIdTables));
-	if (input !== undefined) stampClaims(nodeMap, input.bindings);
+	if (input !== undefined) stampClaims(nodeMap, input);
 	return nodeMap;
 };
 
@@ -60,15 +60,32 @@ it.each(allGrammars())("the qualified names %s's bindings claim are taken as one
 	expect(taking.sort()).toEqual(NAME_BUILDERS[grammar] ?? []);
 });
 
+/** The kind each language builds a qualified name as where no slot decides, and the forms of its bindings that other kinds of the path are. */
+const QUALIFIED_KINDS: Readonly<Record<string, readonly string[]>> = {
+	typescript: ['nested_identifier'],
+	java: ['scoped_identifier'],
+	csharp: ['qualified_name'],
+	python: ['dotted_name'],
+	rust: ['scoped_identifier'],
+	go: ['qualified_type']
+};
+
+it.each(allGrammars())("the kind %s builds a qualified name as on its own is the one whose claim has the default form's name, or the only one", async (grammar) => {
+	const nodeMap = await stampedModel(grammar);
+	expect([...nodeMap.nodes.values()].flatMap(({ kind, claims }) => (claims.some((claim) => claim.path === 'identifier.qualified' && claim.default === true) ? [kind] : []))).toEqual(QUALIFIED_KINDS[grammar] ?? []);
+});
+
+const NO_BINDINGS = { bindings: { claims: [], slots: [] }, vocabulary: { kinds: new Map() } };
+
 it('are one run\'s: a second run of one compilation gets a model of its own, and reads its own bindings from it', async () => {
 	const pkg = grammarPackage('regex');
 	const compilation = await compileGrammar({ package: pkg, generatedIdTables: await loadPackageIdTables(pkg) });
 	const input = await grammarInput('regex', compilation.raw, buildNodeModel(compilation.nodeMap, compilation.generatedIdTables));
-	stampClaims(compilation.nodeMap, input!.bindings);
-	expect(() => stampClaims(compilation.nodeMap, { claims: [], slots: [] })).toThrow('a run with other bindings needs a model of its own');
+	stampClaims(compilation.nodeMap, input!);
+	expect(() => stampClaims(compilation.nodeMap, NO_BINDINGS)).toThrow('a run with other bindings needs a model of its own');
 	const { nodeMap } = withOwnModel(compilation);
 	expect([...nodeMap.nodes.keys()]).toEqual([...compilation.nodeMap.nodes.keys()]);
-	stampClaims(nodeMap, { claims: [], slots: [] });
+	stampClaims(nodeMap, NO_BINDINGS);
 	expect(takesNumber(compilation.nodeMap.nodes.get('decimal_digits')!)).toBe(true);
 	expect(takesNumber(nodeMap.nodes.get('decimal_digits')!)).toBe(false);
 });

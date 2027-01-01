@@ -2,7 +2,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { type BindingFacts, type ClaimFact, type SlotFact, type ModelNode, type Vocabulary, canonicalFacts, canonicalPaths, modifierSegment, readVocabulary, resolveModifiers } from '../index.ts';
+import { type BindingFacts, type ClaimFact, type SlotFact, type ModelNode, type Vocabulary, canonicalFacts, canonicalPaths, headOf, modifierSegment, readVocabulary, resolveModifiers } from '../index.ts';
 
 const vocabularyIn = async (...lines: readonly string[]) => {
 	const dir = mkdtempSync(join(tmpdir(), 'vocabulary-'));
@@ -35,6 +35,32 @@ describe('readVocabulary', () => {
 			expect(vocabulary.kinds.get(path)?.parent, path).toBe('declaration');
 			expect([...vocabulary.slots(path).keys()], path).toEqual(['name']);
 		}
+	});
+
+	describe('the default form of a path', () => {
+		const KIND = (name: string, path: string, indent = '\t'): string => `${indent}export interface ${name}<G, K = "${path}"> { readonly $path: K; }`;
+		const withForms = (...lines: readonly string[]) =>
+			vocabularyIn(KIND('Declaration', 'declaration', ''), 'export namespace Declaration {', KIND('Simple', 'declaration.simple'), KIND('Other', 'declaration.other'), ...lines, '}');
+
+		it('is a kind right beneath it or a form of the bindings, and is no path of its own', async () => {
+			const vocabulary = await withForms('\texport type DefaultForm<G> = V.Declaration.Simple<G>;', '\texport namespace Other {', "\t\texport type DefaultForm = 'Path';", '\t}');
+			expect(vocabulary.kinds.get('declaration')?.defaultForm).toEqual({ path: 'declaration.simple' });
+			expect(vocabulary.kinds.get('declaration.other')?.defaultForm).toEqual({ place: 'Path' });
+			expect(headOf(vocabulary, 'declaration.simple')).toBe('declaration');
+			expect(['declaration', 'declaration.other'].map((path) => headOf(vocabulary, path))).toEqual([undefined, undefined]);
+			expect([...vocabulary.kinds.keys()].sort()).toEqual(['declaration', 'declaration.other', 'declaration.simple']);
+			expect(vocabulary.aliases).toEqual([]);
+			expect([...vocabulary.namespaces].filter((path) => path.includes('default'))).toEqual([]);
+		});
+
+		it.each([
+			['a kind elsewhere', ['\texport type DefaultForm<G> = V.Declaration<G>;'], 'the DefaultForm of Declaration is V.Declaration, which is no kind right beneath it'],
+			['two of them', ['\texport type DefaultForm<G> = V.Declaration.Simple<G>;', "\texport type DefaultForm = 'Path';"], 'Declaration has two DefaultForms'],
+			['a namespace that is no kind', ['\texport namespace Nowhere {', "\t\texport type DefaultForm = 'Path';", '\t}'], 'Declaration.Nowhere has a DefaultForm and is no kind'],
+			['a text that names no form', ["\texport type DefaultForm = 'simple';"], "the DefaultForm of Declaration is 'simple'; write a kind beneath it as V.…<G>, or a form of the bindings as a text like 'Path'"]
+		])('is refused for %s', async (_what, lines, message) => {
+			await expect(withForms(...lines)).rejects.toThrow(`vocabulary: ${message}`);
+		});
 	});
 
 	it('marks the slots whose declared type admits null: by name, behind a feature, or as unknown', async () => {
