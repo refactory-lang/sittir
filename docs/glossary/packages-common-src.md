@@ -124,6 +124,8 @@ An engine's identity plus its `render` and `query`: what a node's `$render` and 
 
 The one object an engine shares with every node it stamps. `current` is the live engine, or its identity once the engine is disposed, so swapping it detaches every node of that engine at once with no registry of nodes and no walk over them. A node holds the handle strongly, so `$render` never depends on when the collector runs. `lineGapsOf` is the engine's line-gap query while it lives, the one `readTrivia` derives a read node's whitespace from; dispose removes it, so a detached node reads only the trivia it stores. `settle` is what a build or rebuild hands its result through before returning it (`settlerOf`). `admit(kindId, args, declared?, keysOnly?)`, present only when the engine verifies structure at run time, is what a call's input is handed to before the build is trusted (`admitterOf`); `keysOnly` checks the config keys and not the membership of unresolved values; `declared` is the key list a refine form passes, since the parent kind's row would refuse its valid keys: each generated raw builder and loose coercer of a kind whose row has `config` or `lists` calls it first, through `currentHandle()`, with its own kind id and the arguments it was given (`admitStatement`). `admitOwn(kindId, input)`, present only when the engine verifies structure at run time, is what a loose builder hands a node it is given in place of its input: such a node is the builder's result, so one of another kind would be a wrong result. By default the builder gives the node back and asks nothing. Only the branch that returns a node calls it, so a build from a config or a text pays nothing in either mode.
 
+`trivia` is the language's trivia facts with builders that run in whatever scope calls them, where the engine's own `trivia` builders enter the engine. A draft makes its comment texts through these, so a comment is staged with the rest of the edit instead of becoming a record of its own.
+
 `builders` is the builder module the engine's builders dispatch to (`engineBuilders`): the storage module the engine loaded, or a draft session's builders. `arena`, when present, is what the record builders write into; `objects` is there instead for an engine that keeps its nodes as objects (`ObjectStorage`). `withNode` is the language's setters, which every `$with` runs through in either storage (`setterOf`); `verifyStored` is the writer check a record builder runs on the values it stores (`storedVerifierOf`). `editors` is what the engine edits a node with (`DraftEditors`): the members `$update`, `$withEdits` and `$trivia.with` reach the editor through it (`editorOf`).
 
 ### `packages/common/src/engine-scope.ts::inEngine`
@@ -1089,7 +1091,7 @@ Refuses inner entries for a kind with no inner site. A node's `$trivia` and a dr
 
 ### `packages/common/src/trivia-entry.ts::triviaEntryOf`
 
-What a caller gives as a comment, as the entry a side stores: a trivia node, a parsed ERROR node or a whitespace kind id as it is, and a string by `textEntryOf`. A node of another language or storage is refused, and so is anything else.
+What a caller gives as a comment, as the entry a side stores: a trivia node, a parsed ERROR node or a whitespace kind id as it is, and a string by `textEntryOf`, built by the handle's `trivia` facts so that it is made in the scope of the call. A node of another language or storage is refused, and so is anything else.
 
 ### `packages/common/src/trivia-entry.ts::refuseNoExtra`
 

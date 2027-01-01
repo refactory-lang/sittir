@@ -426,6 +426,7 @@ function assembleEngine<API extends LanguageAPI, M extends BuilderMode>(
 	const setterModule = setters as { readonly withNode?: EngineHandle['withNode']; readonly setterTakes?: SetterCounts };
 	const handle: TreeEngineHandle = {
 		current: identity,
+		trivia: identity.trivia,
 		hydrate: (value, tree) => hydrateWith(value, tree as TreeHandle, nodes.viewRead),
 		view,
 		withNode: countingSetters(setterModule.withNode, setterModule.setterTakes, kindName),

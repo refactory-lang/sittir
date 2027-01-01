@@ -11,7 +11,8 @@ import type {
 	Pending,
 	QuerySlots,
 	Rendered,
-	StructureTable
+	StructureTable,
+	TriviaFacts
 } from '@semmetree/types';
 import { HANDLE, isLeafLiteral, isObjectNode, NOT_EDITABLE, type ObjectLink } from './handle.ts';
 import type { NodeData, ObjectStorage } from './object-storage.ts';
@@ -26,6 +27,7 @@ export interface LiveEngine extends EngineIdentity {
 
 export interface EngineHandle {
 	current: LiveEngine | EngineIdentity;
+	readonly trivia?: TriviaFacts;
 	/** The arena an engine's record builders write into. */
 	arena?: Arena;
 	objects?: ObjectStorage;
