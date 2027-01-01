@@ -549,6 +549,9 @@ struct DeferredRun<'a> {
     /// The records written as entries into `text`, each with the bytes of it
     /// that are its own.
     entries: Vec<WrittenNode>,
+    /// Its place in `SpacingWriter::run_ends`, while the writer records
+    /// copies.
+    place: Option<usize>,
 }
 
 /// How a write reaches the output (`SpacingWriter::write_as`): layout, its
@@ -1228,7 +1231,7 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
     /// here holds the value whose side it is, as any text written after that
     /// one would have been written after the run.
     fn run_held(&self) -> Option<usize> {
-        self.run_ends.len().checked_sub(1).filter(|_| !self.deferred.is_empty())
+        self.deferred.last()?.place
     }
 
     /// Records that `node` lies at `out` of the output, and, with `run`, that
@@ -1868,9 +1871,8 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
         let mut last = None;
         self.sides += 1;
         let runs = std::mem::take(&mut self.deferred);
-        let first = self.run_ends.len() - runs.len();
-        for (at, run) in runs.into_iter().enumerate() {
-            self.writing_run = Some(first + at);
+        for run in runs {
+            self.writing_run = run.place;
             let mut text = run.text.as_slice();
             let mut from = 0;
             if run.glued.0 {
@@ -1883,7 +1885,9 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
                 self.write_text(self.payload_text(Payload { set: LayoutKinds::SPACE, pick: LayoutKinds::SPACE }).as_bytes());
             }
             self.write_as(text, Write::Spans(&run.exact, from));
-            self.run_ends[first + at] = self.last_own.map(|(end, ..)| end);
+            if let Some(place) = run.place {
+                self.run_ends[place] = self.last_own.map(|(end, ..)| end);
+            }
             self.place_entries(&run.entries, from, text);
             self.tail.clone_from(&run.tail);
             last = Some(run);
@@ -3110,8 +3114,9 @@ impl<O: Output + ?Sized> crate::render::RenderSink for SpacingWriter<'_, O> {
         self.restore_context(held);
         result?;
         if !run.is_empty() {
-            self.run_ends.push(None);
-            self.deferred.push(DeferredRun { text: run, end, line_end, glued, open_before, tail, exact, entries });
+            let place = self.copies.is_some().then_some(self.run_ends.len());
+            self.run_ends.extend(place.map(|_| None));
+            self.deferred.push(DeferredRun { text: run, end, line_end, glued, open_before, tail, exact, entries, place });
         }
         Ok(())
     }
@@ -4832,6 +4837,35 @@ mod strength_tests {
         assert_eq!(deferred(LayoutKinds::NEWLINE), "// c\nb");
         assert_eq!(deferred(LayoutKinds::BLANKLINE), "// c\n\nb");
         assert_eq!(deferred(LayoutKinds::DOUBLE_BLANKLINE), "// c\n\n\nb");
+    }
+
+    #[test]
+    fn where_a_deferred_run_ends_is_kept_only_while_the_writer_records_copies() {
+        let run = |w: &mut SpacingWriter<'_>| w.defer_trailing(&mut |w| w.text("(c)")).unwrap();
+        let ends = |records: bool, lost: bool| {
+            let mut s = Vec::new();
+            let mut w = SpacingWriter::new(&mut s, WordMatcher::default_ident()).with_table(&TABLE);
+            if records {
+                w = w.with_copies();
+            }
+            for _ in 0..3 {
+                w.text("a").unwrap();
+                run(&mut w);
+                if lost {
+                    w.copies = None;
+                    run(&mut w);
+                }
+                w.seat_trailing().unwrap();
+            }
+            let ends = (w.run_ends.len(), w.run_ends.iter().all(Option::is_some));
+            w.finish().unwrap();
+            (ends, String::from_utf8(s).unwrap())
+        };
+        let text = "a (c)a (c)a (c)";
+        assert_eq!(ends(true, false), ((3, true), text.to_owned()));
+        assert_eq!(ends(false, false), ((0, true), text.to_owned()));
+        let ((kept, _), written) = ends(true, true);
+        assert_eq!((kept, written.as_str()), (1, "a (c) (c)a (c) (c)a (c) (c)"), "only the run deferred before the copies were lost");
     }
 
     #[test]

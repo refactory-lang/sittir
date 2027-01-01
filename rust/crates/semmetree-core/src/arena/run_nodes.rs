@@ -312,22 +312,12 @@ enum Held<'a> {
     Hole,
 }
 
-impl<'a> Held<'a> {
+impl Held<'_> {
     /// The node the value is; none for a text and a hole.
     fn node(self) -> Option<SlotNode> {
         match self {
             Held::Cell { node, .. } | Held::Keyword { node, .. } => Some(node),
             Held::Text(_) | Held::Hole => None,
-        }
-    }
-
-    /// The value as the decoder's test entry visits it (`slot_values_into`).
-    #[cfg(any(test, feature = "read-counts"))]
-    fn hit(self) -> SlotHit<'a> {
-        match self {
-            Held::Cell { node, .. } | Held::Keyword { node, .. } => SlotHit::Node(node),
-            Held::Text(text) => SlotHit::Text(text),
-            Held::Hole => SlotHit::Hole,
         }
     }
 
@@ -343,6 +333,18 @@ impl<'a> Held<'a> {
             Held::Keyword { node: SlotNode { site, kind, field, .. }, token } => Listed::Unit { site, kind: token, alias: (token != kind).then_some(kind), field, listed: false },
             Held::Text(_) | Held::Hole => return Ok(None),
         }))
+    }
+}
+
+#[cfg(any(test, feature = "read-counts"))]
+impl<'a> Held<'a> {
+    /// The value as the decoder's test entry visits it (`slot_values_into`).
+    fn hit(self) -> SlotHit<'a> {
+        match self {
+            Held::Cell { node, .. } | Held::Keyword { node, .. } => SlotHit::Node(node),
+            Held::Text(text) => SlotHit::Text(text),
+            Held::Hole => SlotHit::Hole,
+        }
     }
 }
 

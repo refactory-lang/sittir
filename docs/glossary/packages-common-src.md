@@ -4865,7 +4865,7 @@ What a published tree is to move onto its output, by address. `records` and `lea
 
 ### `packages/common/src/engine.ts::NativeEngineLike::arenaPublish`
 
-`arenaRender` for a record of the engine's own arena under the engine's options, which also keeps the output as a text of the pool: `[text, words, slots]`. `words` is empty when nothing is kept, as for a print with a width set or one that wrote a line break inside a token it copied from no source. Else it holds the output's entry, of which one hold is the caller's to give back, how many records follow and the output's length in bytes; then three words for each record the print wrote through a frame of its own (its address, and where its own bytes start and end); then five for each value of a changed holder written anew (the holder's address, its slot as an index into `slots`, its item, and where its bytes start and end).
+`arenaRender` for a record of the engine's own arena under the engine's options, which also keeps the output as a text of the pool: `[text, words, slots]`. `words` is empty when nothing is kept, as for a print with a width set or one that wrote a line break inside a token it copied from no source. Else it holds the output's entry, of which one hold is the caller's to give back, how many records follow, the output's length in bytes and the flanks of a file printed there (`Flanks::word`, 0 for none); then three words for each record the print wrote through a frame of its own (its address, and where its own bytes start and end); then five for each value of a changed holder written anew (the holder's address, its slot as an index into `slots`, its item, and where its bytes start and end).
 
 ### `packages/common/src/engine.ts::NativeEngineLike::arenaPublishToFile`
 
