@@ -12,7 +12,7 @@ Infigraph MCP is indexed. Use Infigraph tools FIRST for all code tasks. Read non
 
 ### Rules
 1. **`search`** for ALL code search — ranked symbols plus every line containing the text, in one call; **`regex=true`** lists every occurrence (e.g. all call sites) rather than the top `limit`. Constants: `get_symbols_in_file`.
-2. **`get_doc_context`** before editing any function; **`find_all_references`** / **`transitive_impact`** before refactoring. Never grep for callers or trace call chains by hand.
+2. **`get_doc_context`** before editing any function; **`trace_callers`** for who calls something; **`find_all_references`** and **`transitive_impact`** before refactoring. Never grep for callers or trace call chains by hand. In a linked worktree pass `path` (its root) on every call, or the answer comes from the main checkout.
 3. Read files directly only for non-code files (configs, docs, manifests) or Edit tool line-number context.
 4. Which tool answers which question, every tool's parameters, subagent and verbose-tool rules: the `infigraph-tool-routing` skill (inlined below where skills aren't supported).
 
@@ -36,7 +36,11 @@ Infigraph MCP is indexed. Use Infigraph tools FIRST for all code tasks. Read non
 | Code related to a name or an idea | `search` |
 | Every occurrence of a string or pattern (e.g. all call sites before a rename) | `search` with `regex=true` |
 | Constants, statics or fields defined in a file | `get_symbols_in_file` |
-| A symbol's source, callers or callees | `get_code_snippet` / `get_doc_context` / `find_all_references` |
+| A symbol's source; before editing it, its source, callers and callees together | `get_code_snippet` / `get_doc_context` |
+| Who calls a function (direct callers) | `trace_callers` (`depth` follows further) |
+| What a function calls | `trace_callees` (`depth` follows further) |
+| Everything a change could affect, through indirect callers | `transitive_impact` |
+| Every reference to a symbol, not only calls (before a rename) | `find_all_references` |
 | Glossary entries that drifted from their code, and what changed | `stale_docs` (read-only) |
 | Symbols this work adds that no glossary entry describes | `missing_docs` (read-only; before you commit) |
 | Change a glossary entry | `doc_entry` |
@@ -45,6 +49,8 @@ Infigraph MCP is indexed. Use Infigraph tools FIRST for all code tasks. Read non
 | A file that is not source code (docs, config, lockfile, log, markup) | `Read` it directly. To find text across many docs, `search` with `scope="docs"` |
 
 **Text.** `search` returns ranked symbols *and* every line containing the query under "Text matches", each naming the symbol it sits in; symbols holding a match rank first. With `regex=true` the query is a regex and every matching line is listed, not just the top `limit` — that is how to enumerate. `search` does not surface constants; `get_symbols_in_file` lists them with line numbers.
+
+**Linked worktrees.** A linked git worktree (`scratchpad/wt-<name>`) is its own project with its own index, and the server cannot see which directory a session works in. Pass `path` = the worktree's root on every call made about it; a call with no `path` answers from the project the server started in (usually the main checkout), whose files differ, and says so in a footer. Before you edit code by script (`sed -i`, perl, python) or rename a symbol, ask `find_all_references` / `trace_callers` for what uses it, not `grep -n <name>`.
 
 ## Infigraph CLI — project lifecycle (run with Bash)
 
@@ -64,6 +70,6 @@ MCP tools answer questions about code; these commands manage the index and its p
 
 Everything else: `infigraph --help`, `infigraph <command> --help`. Most analysis commands (`callers`, `impact`, `search`, …) duplicate MCP tools; prefer the tools.
 
-**When a tool is unavailable or errors,** tell the user — for example, to reconnect the infigraph MCP server (`/mcp` in Claude Code). Do not work around the enforcement hook: it blocks raw grep/find/Read on indexed code on purpose, and each block message names the tool to use instead.
+**When a tool is unavailable or errors,** tell the user — for example, to reconnect the infigraph MCP server (`/mcp` in Claude Code). Do not work around the enforcement hook: it blocks the Grep tool, `find` and Read on indexed code on purpose, and each block message names the tool to use instead. A `grep` or `rg` you run in Bash is not blocked: over the tree it is answered by the text search `search` runs, over named files it runs as written.
 
 <!-- infigraph-instructions -->
