@@ -43,7 +43,7 @@
 
 ### Task 1: Python's half of the writer
 
-**Status:** not started. It starts from `feat/comment-ends-line`, which is parked.
+**Status:** started, on `feat/python-comment-line-end`: the parked `feat/comment-ends-line` converted to the new names. PR 1824's writer is merged in next, then steps 1 to 5; step 6 follows the PR that carries comments through the portable API.
 
 **Files:**
 - Modify: `rust/crates/semmetree-core/src/spacing.rs`, `rust/crates/semmetree-core/src/spacing/splice.rs`, `rust/crates/semmetree-core/src/options.rs`
