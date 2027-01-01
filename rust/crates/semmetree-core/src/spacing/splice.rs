@@ -261,10 +261,11 @@ pub(super) struct Splice<'s, 'a, O: Output + ?Sized> {
     /// whether a level is open in the node at one that items are added to.
     asked: Option<bool>,
     /// Which of the writer's copies (`Placed::copies`) hold the bytes of the
-    /// slice copied so far, in their order, while a render asks for where
-    /// nodes land; none once some were written otherwise than they stand in
-    /// the source.
-    copied: Option<Vec<usize>>,
+    /// slice copied so far, in their order, and how many bytes each starts
+    /// with that are none of them, those of another node copied before them;
+    /// while a render asks for where nodes land, and none once some were
+    /// written otherwise than they stand in the source.
+    copied: Option<Vec<(usize, usize)>>,
     /// The changed nodes the slice went on through, each with its bytes in
     /// the source and where what its template wrote itself lies.
     joined: Vec<(NodeId, Span, Fills)>,
@@ -343,7 +344,7 @@ impl<'s, 'a, O: Output + ?Sized> Splice<'s, 'a, O> {
         if self.joined.is_empty() {
             return;
         }
-        let copied: Vec<_> = copied.iter().map(|&copy| placed.copies[copy]).collect();
+        let copied: Vec<_> = copied.iter().map(|&(copy, before)| placed.copies[copy].after(before)).collect();
         for (node, span, fills) in self.joined.drain(..) {
             let run = fills.run;
             if let Some(out) = place_of(&copied, self.source, span, fills) {
@@ -363,8 +364,10 @@ impl<'s, 'a, O: Output + ?Sized> Splice<'s, 'a, O> {
         if first == placed.copies.len() {
             self.copied.take_if(|_| self.w.last_own != before);
         } else if let Some(copied) = &mut self.copied {
-            copied.pop_if(|copy| *copy == first);
-            copied.extend(first..placed.copies.len());
+            if copied.last().is_none_or(|&(copy, _)| copy != first) {
+                copied.push((first, held.filter(|&(copies, _)| first < copies).map_or(0, |(_, last)| last)));
+            }
+            copied.extend((first + 1..placed.copies.len()).map(|copy| (copy, 0)));
         }
     }
 

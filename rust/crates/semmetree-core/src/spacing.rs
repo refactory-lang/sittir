@@ -767,6 +767,11 @@ impl Pieces {
 }
 
 impl Copied {
+    /// What of it comes after its first `before` bytes.
+    fn after(&self, before: usize) -> Self {
+        Self { from: self.from + before, out: self.out + before, len: self.len - before }
+    }
+
     /// The part of it that lies in the bytes `out` of the output, which it
     /// reaches into.
     #[must_use]
@@ -4560,6 +4565,44 @@ mod sink_tests {
         let kept: &[u32] = if [LINE_BREAK, BLOCK].contains(&kind) { &[2] } else { &[2, 3] };
         let facts = crate::byte_facts::ByteFacts::holding(crate::line_endings::BreakSpelling::Crlf, kept);
         written_as(None, Some(&Beside { source, kind, last, facts }), &options, &mut |w| w.slice((&coord).into()).unwrap())
+    }
+
+    #[test]
+    fn a_changed_node_lies_where_it_was_written_when_its_former_bytes_are_copied_after_it() {
+        use crate::layout::{BaseSlice, ReplacedPart, ReplacedRow, ReplacedRows};
+        use crate::slot::NodeIdOrCoordinate;
+        use crate::types::{ItemIndex, NodeIndex, Span, TreeId};
+        let tokens = Tokens { source: "<C>", facts: crate::byte_facts::ByteFacts::holding(crate::line_endings::BreakSpelling::Lf, &[]) };
+        let node = |index: u32, start, end| crate::slot::NodeCoordinate::new(TreeId(1), NodeIndex(index), NodeIndex(index + 1), Span { start, end });
+        let row = |slot: &'static str, item, part, start, end| ReplacedRow { slot: slot.into(), item: ItemIndex(item), part, span: Span { start, end } };
+        let (list, item) = (node(1, 0, 3), node(2, 1, 2));
+        let twice = ReplacedRows { slots: vec![row("items", 1, ReplacedPart::Added, 1, 2), row("items", 2, ReplacedPart::Kept, 2, 2)], ..ReplacedRows::default() };
+        let renamed = ReplacedRows { slots: vec![row("name", 0, ReplacedPart::All, 1, 2)], ..ReplacedRows::default() };
+        let named = crate::types::NodeId::record(8);
+        let of_list = BaseSlice { at: (&list).into(), span: list.span, rows: &twice, flanks: crate::layout_kinds::Flanks::default() };
+        let of_item = BaseSlice { at: NodeIdOrCoordinate::NodeId { id: named, edges: None, changed: crate::slot::ChangedEdges::default(), facet: None }, span: item.span, rows: &renamed, flanks: crate::layout_kinds::Flanks::default() };
+        let mut out = Vec::new();
+        let mut w = SpacingWriter::new(&mut out, WordMatcher::default_ident()).with_table(&TABLE).with_sources(&tokens).with_copies();
+        w.splice(of_list, &mut |w| {
+            w.text_bytes(b"<")?;
+            w.splice_slot(of_list, "items", ItemIndex(0), &mut |w| {
+                w.splice_sides(of_item);
+                w.open_frame(Some(of_item.at));
+                w.name_frame(named);
+                w.splice(of_item, &mut |w| w.splice_slot(of_item, "name", ItemIndex(0), &mut |w| w.text_bytes(b"X")))?;
+                w.close_frame();
+                Ok(())
+            })?;
+            w.text_bytes(b",")?;
+            w.splice_slot(of_list, "items", ItemIndex(1), &mut |w| w.slice((&node(2, 1, 2)).into()))?;
+            w.text_bytes(b">")
+        })
+        .unwrap();
+        w.finish().unwrap();
+        let placed = w.take_copies().expect("what it copied");
+        assert_eq!(String::from_utf8(out).unwrap(), "<X,C>");
+        assert_eq!(placed.copies.len(), 2, "the second of them the item's former bytes with the list's last");
+        assert_eq!(placed.frames, [WrittenNode { node: named, out: 1..2 }]);
     }
 
     #[test]
