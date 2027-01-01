@@ -39,7 +39,7 @@ describe.each(['object', 'arena'] as const)('build.identifier with several names
 			expect(dotted.$type).toBe(py.build.identifier('A', 'B').$type);
 			expect(dotted.qualifier()?.$type).toBe(dotted.$type);
 		}
-		expect(() => py.build.identifier.qualified({ qualifier: 'class', name: 'B' })).toThrow("'class' is a reserved word");
+		expect(() => py.build.identifier.qualified({ qualifier: 'class' as string, name: 'B' })).toThrow("'class' is a reserved word");
 	});
 
 	it('builds the plain name from one, as text and as node', () => {

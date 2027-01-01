@@ -1,4 +1,5 @@
 import type { AtMostOneArray } from '../index.ts';
+import type { RefusedWord, RefusesWords, ShadowsTexts } from '../node-surface.ts';
 import type { DefaultForms } from './contract.ts';
 import type { Formed, FormsRead, GrammarMap, NodesAt, OnlyText, Paths, Read, Valued } from './map.ts';
 import type { Missing, NamedModifiers } from './utils.ts';
@@ -85,7 +86,89 @@ type TextReads<G extends GrammarMap> = { readonly [P in keyof G['overrides']]: T
 
 export type ReadOf<G extends GrammarMap> = Exclude<{ readonly [P in keyof Paths<G>]: Read<G, P> }[keyof Paths<G>], Missing<unknown>> | TextReads<G>;
 
-export type StatedInput<I, T> = [I] extends [never] ? I : T;
+type WordsIn<Table, P, M> = P extends keyof Table ? (M extends keyof Table[P] ? Table[P][M] : never) : never;
+
+type WordsAt<G extends GrammarMap, P, M> = WordsIn<G['refusedWords'], P, M>;
+
+type RootWordsAt<G extends GrammarMap, P, M> = [WordsIn<G['rootRefusedWords'], P, M>] extends [never] ? WordsAt<G, P, M> : WordsIn<G['rootRefusedWords'], P, M>;
+
+type MarkedWords<Words> = [Words] extends [never] ? never : RefusesWords<Words & string> | ShadowsTexts<Words & string>;
+
+/**
+ * The words a slot of a path refuses of a name that a build of the path itself is given, for a builder that takes the slot's name as an argument.
+ *
+ * @typeParam G - the language's map.
+ * @typeParam P - the path.
+ * @typeParam M - its slot.
+ */
+export type PathWords<G extends GrammarMap, P extends keyof Paths<G>, M extends string> = MarkedWords<RootWordsAt<G, P, M>>;
+
+type IsUnion<T, Each = T> = [T] extends [never] ? false : Each extends unknown ? ([T] extends [Each] ? false : true) : never;
+
+type PlainName = DefaultForms[keyof DefaultForms];
+
+type TailedPath<Tails, S> = { readonly [Q in keyof Tails]: S extends Tails[Q] ? Q : never }[keyof Tails];
+
+type StatedPath<G extends GrammarMap, P, M, S> = IsUnion<S> extends true ? never : S extends keyof DefaultForms ? DefaultForms[S] : S extends keyof Paths<G> ? S : TailedPath<WordsIn<G['tails'], P, M>, S>;
+
+type PathGiven<G extends GrammarMap, P, M, V> = [V] extends [{ readonly $path: infer S }] ? StatedPath<G, P, M, S> : WordsIn<G['decided'], P, M>;
+
+type WordsUnless<Words, V> = Words extends { readonly words: infer W; readonly unless: infer Flag }
+	? V extends { readonly $modifiers: readonly (infer Set)[] }
+		? Flag extends Set
+			? never
+			: W
+		: W
+	: Words;
+
+type RefusedText<V, Words> = V extends string ? (string extends V ? never : V extends Words ? RefusedWord<V, ''> : never) : never;
+
+type Refusing<V, G extends GrammarMap, Words, Path, Root extends boolean = false> = 0 extends 1 & V
+	? unknown
+	: [RefusedText<V, Words>] extends [never]
+		? [V] extends [{ readonly $type: unknown }]
+			? unknown
+			: [V] extends [object]
+				? RefusingWithin<V, G, Path, Words, Root>
+				: unknown
+		: RefusedText<V, Words>;
+
+type RefusingAt<V, G extends GrammarMap, P, M, Words> = [V] extends [readonly unknown[]] ? { readonly [I in keyof V]: RefusingAt<V[I], G, P, M, Words> } : Refusing<V, G, Words, PathGiven<G, P, M, V>>;
+
+type RefusingWithin<V, G extends GrammarMap, P, Words, Root extends boolean> = [P] extends [never]
+	? unknown
+	: {
+			readonly [M in keyof V]: M extends '$value'
+				? P extends PlainName
+					? Refusing<V[M], G, Words, never>
+					: unknown
+				: M extends `$${string}`
+					? unknown
+					: RefusingAt<Exclude<V[M], undefined>, G, P, M, WordsUnless<Root extends true ? RootWordsAt<G, P, M> : WordsAt<G, P, M>, V>> | Extract<V[M], undefined>;
+		};
+
+type RefusingBuild<I, G extends GrammarMap, P> = P extends keyof DefaultForms ? RefusingBuild<I, G, DefaultForms[P]> : Refusing<I, G, RootWordsAt<G, P, '$value'>, P, true>;
+
+/**
+ * A build's parameter: `T`, for an input `I` that is inferred as it is written. A reserved word in it, as the text of a name at any depth, is
+ * refused where it stands if the language's builder refuses it when it is called. A text whose type doesn't say what it is passes, and is
+ * checked then. So is a structure that may be one of several.
+ *
+ * @typeParam I - the input as inferred.
+ * @typeParam T - what the path's build takes.
+ * @typeParam G - the language's map.
+ * @typeParam P - the path.
+ */
+export type StatedInput<I, T, G extends GrammarMap, P> = [I] extends [never] ? I : NoInfer<[I] extends [RefusingBuild<I, G, P>] ? T : RefusingBuild<I, G, P>>;
+
+/**
+ * A build function `F` of the path `P` as its callers see it: the same function, with {@link StatedInput} as its parameter.
+ *
+ * @typeParam F - the function.
+ * @typeParam G - the language's map.
+ * @typeParam P - the path.
+ */
+export type StatedBuild<F, G extends GrammarMap, P> = F extends (input: infer T) => infer R ? <const I>(input: StatedInput<I, T, G, P>) => R : F;
 
 type FillsSlot<V> = 0 extends 1 & V
 	? boolean

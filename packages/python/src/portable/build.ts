@@ -4,6 +4,8 @@ import type {
 	ArmInput,
 	BuildInput,
 	PathInput,
+	PathWords,
+	StatedBuild,
 	StatedInput,
 	StructureInput,
 	TailInput,
@@ -11,9 +13,19 @@ import type {
 	WrappedBuild
 } from '@semmetree/types/vocabulary';
 import type { PythonMap, DottedName$314, DottedName$316, DottedName$325 } from './map.js';
-import type { NarrowingMember, NamesFromText, SeveralNames, SpreadNames, SupertypeSurface } from '@semmetree/types';
+import type {
+	NarrowingMember,
+	NamesBuilt,
+	NamesFromText,
+	NamesStated,
+	RefuseNames,
+	SeveralNames,
+	SpreadNames,
+	SupertypeSurface
+} from '@semmetree/types';
 import type { BoundByKindId } from '../types.js';
 import type {
+	FoldFacts,
 	CasePatternList,
 	ListSplatPattern,
 	PatternList,
@@ -95167,7 +95179,12 @@ const declaration_constant = (
 };
 counted(declaration_constant, 1);
 function declaration_function<const I>(
-	input: StatedInput<I, ArmInput<PathInput<PythonMap, 'declaration.function'>, declaration_function$Slots>>
+	input: StatedInput<
+		I,
+		ArmInput<PathInput<PythonMap, 'declaration.function'>, declaration_function$Slots>,
+		PythonMap,
+		'declaration.function'
+	>
 ): WrappedBuild<
 	I,
 	'attributes',
@@ -95333,7 +95350,9 @@ counted(declaration_member_accessor_setter, 1);
 function declaration_member_constructor<const I>(
 	input: StatedInput<
 		I,
-		ArmInput<PathInput<PythonMap, 'declaration.member.constructor'>, declaration_member_constructor$Slots>
+		ArmInput<PathInput<PythonMap, 'declaration.member.constructor'>, declaration_member_constructor$Slots>,
+		PythonMap,
+		'declaration.member.constructor'
 	>
 ): WrappedBuild<
 	I,
@@ -95360,7 +95379,12 @@ function declaration_member_constructor(
 
 counted(declaration_member_constructor, 1);
 function declaration_member_method<const I>(
-	input: StatedInput<I, ArmInput<PathInput<PythonMap, 'declaration.member.method'>, declaration_member_method$Slots>>
+	input: StatedInput<
+		I,
+		ArmInput<PathInput<PythonMap, 'declaration.member.method'>, declaration_member_method$Slots>,
+		PythonMap,
+		'declaration.member.method'
+	>
 ): WrappedBuild<
 	I,
 	'attributes',
@@ -95521,7 +95545,9 @@ function declaration_member_method_private_name<const I>(
 		ArmInput<
 			PathInput<PythonMap, 'declaration.member.method.private_name'>,
 			declaration_member_method_private_name$Slots
-		>
+		>,
+		PythonMap,
+		'declaration.member.method.private_name'
 	>
 ): WrappedBuild<
 	I,
@@ -95581,7 +95607,9 @@ counted(declaration_member_method_private_name, 1);
 function declaration_member_method_special<const I>(
 	input: StatedInput<
 		I,
-		ArmInput<PathInput<PythonMap, 'declaration.member.method.special'>, declaration_member_method_special$Slots>
+		ArmInput<PathInput<PythonMap, 'declaration.member.method.special'>, declaration_member_method_special$Slots>,
+		PythonMap,
+		'declaration.member.method.special'
 	>
 ):
 	| WrappedBuild<
@@ -95800,7 +95828,12 @@ const declaration_parameter = (
 };
 counted(declaration_parameter, 1);
 function declaration_type_class<const I>(
-	input: StatedInput<I, ArmInput<PathInput<PythonMap, 'declaration.type.class'>, declaration_type_class$Slots>>
+	input: StatedInput<
+		I,
+		ArmInput<PathInput<PythonMap, 'declaration.type.class'>, declaration_type_class$Slots>,
+		PythonMap,
+		'declaration.type.class'
+	>
 ): WrappedBuild<I, 'attributes', never, ReturnType<typeof b.classDefinition>, ReturnType<typeof b.decoratedDefinition>>;
 function declaration_type_class(
 	input: ArmInput<PathInput<PythonMap, 'declaration.type.class'>, declaration_type_class$Slots>
@@ -96448,12 +96481,29 @@ const file = (input: ArmInput<PathInput<PythonMap, 'file'>, file$Slots>): Return
 	return file$134(input);
 };
 counted(file, 1);
-const identifier_qualified = (
+function identifier_qualified<const I>(
+	input: StatedInput<
+		I,
+		ArmInput<PathInput<PythonMap, 'identifier.qualified'>, identifier_qualified$Slots>,
+		PythonMap,
+		'identifier.qualified'
+	>
+): NamesBuilt<
+	NamesStated<I, 'qualifier', 'name'>,
+	Built$DottedName.Bound,
+	'qualifier',
+	'name',
+	Built$DottedName.Bound['$type'],
+	FoldFacts,
+	true
+>;
+function identifier_qualified(
 	input: ArmInput<PathInput<PythonMap, 'identifier.qualified'>, identifier_qualified$Slots>
-): Built$DottedName.Bound => {
+) {
 	refuseOtherPath('identifier.qualified', input);
 	return identifier_qualified$188(input);
-};
+}
+
 counted(identifier_qualified, 1);
 const identifier_simple = (input: PathInput<PythonMap, 'identifier.simple'>): ReturnType<typeof b.identifier> => {
 	refuseOtherPath('identifier.simple', input, true);
@@ -97066,11 +97116,35 @@ type identifier$Name =
 			}
 	  >
 	| ReturnType<typeof identifier_simple>;
-function identifier(...names: SeveralNames<identifier$Name>): ReturnType<typeof identifier_qualified>;
+function identifier<A extends SeveralNames<identifier$Name>>(
+	...names: A &
+		RefuseNames<
+			A,
+			PathWords<PythonMap, 'identifier.qualified', 'qualifier'>,
+			PathWords<PythonMap, 'identifier.qualified', 'name'>
+		>
+): NamesBuilt<
+	A,
+	ReturnType<typeof identifier_qualified>,
+	'qualifier',
+	'name',
+	ReturnType<typeof identifier_qualified>['$type'],
+	FoldFacts,
+	true
+>;
 function identifier<A extends NamesFromText<identifier$Name>>(
-	...names: A & SpreadNames<A>
+	...names: A &
+		SpreadNames<A> &
+		RefuseNames<
+			A,
+			PathWords<PythonMap, 'identifier.qualified', 'qualifier'>,
+			PathWords<PythonMap, 'identifier.qualified', 'name'>
+		>
 ): ReturnType<typeof identifier_simple> | ReturnType<typeof identifier_qualified>;
-function identifier(input: PathInput<PythonMap, 'identifier'>, ...none: never[]): ReturnType<typeof identifier_simple>;
+function identifier<const I>(
+	input: StatedInput<I, PathInput<PythonMap, 'identifier'>, PythonMap, 'identifier'>,
+	...none: never[]
+): ReturnType<typeof identifier_simple>;
 function identifier(input: PathInput<PythonMap, 'identifier'> | identifier$Name, ...more: any[]) {
 	if (more.length > 0)
 		return nameOfParts('identifier', [input, ...more], [1], (qualifier, name) =>
@@ -97103,127 +97177,467 @@ const literal_number = (input: PathInput<PythonMap, 'literal.number'>) => {
 };
 counted(literal_number, 1);
 export const portableBuild = {
-	argument: { named: argument_named },
-	attribute: attribute,
+	argument: { named: argument_named as StatedBuild<typeof argument_named, PythonMap, 'argument.named'> },
+	attribute: attribute as StatedBuild<typeof attribute, PythonMap, 'attribute'>,
 	clause: {
-		case: { match: clause_case_match },
-		catch: clause_catch,
-		comprehension: { for: clause_comprehension_for, if: clause_comprehension_if },
-		import: { relative: clause_import_relative, wildcard: clause_import_wildcard }
+		case: { match: clause_case_match as StatedBuild<typeof clause_case_match, PythonMap, 'clause.case.match'> },
+		catch: clause_catch as StatedBuild<typeof clause_catch, PythonMap, 'clause.catch'>,
+		comprehension: {
+			for: clause_comprehension_for as StatedBuild<
+				typeof clause_comprehension_for,
+				PythonMap,
+				'clause.comprehension.for'
+			>,
+			if: clause_comprehension_if as StatedBuild<typeof clause_comprehension_if, PythonMap, 'clause.comprehension.if'>
+		},
+		import: {
+			relative: clause_import_relative as StatedBuild<
+				typeof clause_import_relative,
+				PythonMap,
+				'clause.import.relative'
+			>,
+			wildcard: clause_import_wildcard
+		}
 	},
 	comment: { line: comment_line },
 	declaration: {
-		constant: declaration_constant,
+		constant: declaration_constant as StatedBuild<typeof declaration_constant, PythonMap, 'declaration.constant'>,
 		function: declaration_function,
-		import: { namespace: declaration_import_namespace, specifier: declaration_import_specifier },
+		import: {
+			namespace: declaration_import_namespace as StatedBuild<
+				typeof declaration_import_namespace,
+				PythonMap,
+				'declaration.import.namespace'
+			>,
+			specifier: declaration_import_specifier as StatedBuild<
+				typeof declaration_import_specifier,
+				PythonMap,
+				'declaration.import.specifier'
+			>
+		},
 		member: {
-			accessor: { getter: declaration_member_accessor_getter, setter: declaration_member_accessor_setter },
+			accessor: {
+				getter: declaration_member_accessor_getter as StatedBuild<
+					typeof declaration_member_accessor_getter,
+					PythonMap,
+					'declaration.member.accessor.getter'
+				>,
+				setter: declaration_member_accessor_setter as StatedBuild<
+					typeof declaration_member_accessor_setter,
+					PythonMap,
+					'declaration.member.accessor.setter'
+				>
+			},
 			constructor: declaration_member_constructor,
 			method: Object.assign(declaration_member_method, {
-				class: Object.assign(declaration_member_method_class, {
-					private_name: declaration_member_method_class_private_name
-				}),
+				class: Object.assign(
+					declaration_member_method_class as StatedBuild<
+						typeof declaration_member_method_class,
+						PythonMap,
+						'declaration.member.method.class'
+					>,
+					{
+						private_name: declaration_member_method_class_private_name as StatedBuild<
+							typeof declaration_member_method_class_private_name,
+							PythonMap,
+							'declaration.member.method.class.private_name'
+						>
+					}
+				),
 				private_name: declaration_member_method_private_name,
 				special: declaration_member_method_special,
-				static: Object.assign(declaration_member_method_static, {
-					private_name: declaration_member_method_static_private_name
-				})
+				static: Object.assign(
+					declaration_member_method_static as StatedBuild<
+						typeof declaration_member_method_static,
+						PythonMap,
+						'declaration.member.method.static'
+					>,
+					{
+						private_name: declaration_member_method_static_private_name as StatedBuild<
+							typeof declaration_member_method_static_private_name,
+							PythonMap,
+							'declaration.member.method.static.private_name'
+						>
+					}
+				)
 			})
 		},
-		parameter: declaration_parameter,
-		type: { class: declaration_type_class, type_alias: declaration_type_type_alias },
-		type_parameter: Object.assign(declaration_type_parameter, {
-			parameters: declaration_type_parameter_parameters,
-			variadic: declaration_type_parameter_variadic
-		}),
-		variable: declaration_variable
+		parameter: declaration_parameter as StatedBuild<typeof declaration_parameter, PythonMap, 'declaration.parameter'>,
+		type: {
+			class: declaration_type_class,
+			type_alias: declaration_type_type_alias as StatedBuild<
+				typeof declaration_type_type_alias,
+				PythonMap,
+				'declaration.type.type_alias'
+			>
+		},
+		type_parameter: Object.assign(
+			declaration_type_parameter as StatedBuild<
+				typeof declaration_type_parameter,
+				PythonMap,
+				'declaration.type_parameter'
+			>,
+			{
+				parameters: declaration_type_parameter_parameters as StatedBuild<
+					typeof declaration_type_parameter_parameters,
+					PythonMap,
+					'declaration.type_parameter.parameters'
+				>,
+				variadic: declaration_type_parameter_variadic as StatedBuild<
+					typeof declaration_type_parameter_variadic,
+					PythonMap,
+					'declaration.type_parameter.variadic'
+				>
+			}
+		),
+		variable: declaration_variable as StatedBuild<typeof declaration_variable, PythonMap, 'declaration.variable'>
 	},
 	element: {
-		pair: element_pair,
-		resource: element_resource,
-		spread: Object.assign(element_spread, { map: element_spread_map, parenthesized: element_spread_parenthesized })
+		pair: element_pair as StatedBuild<typeof element_pair, PythonMap, 'element.pair'>,
+		resource: element_resource as StatedBuild<typeof element_resource, PythonMap, 'element.resource'>,
+		spread: Object.assign(element_spread as StatedBuild<typeof element_spread, PythonMap, 'element.spread'>, {
+			map: element_spread_map as StatedBuild<typeof element_spread_map, PythonMap, 'element.spread.map'>,
+			parenthesized: element_spread_parenthesized as StatedBuild<
+				typeof element_spread_parenthesized,
+				PythonMap,
+				'element.spread.parenthesized'
+			>
+		})
 	},
 	expression: {
-		assignment: Object.assign(expression_assignment, {
-			compound: {
-				add: expression_assignment_compound_add,
-				bitwise_and: expression_assignment_compound_bitwise_and,
-				bitwise_or: expression_assignment_compound_bitwise_or,
-				bitwise_xor: expression_assignment_compound_bitwise_xor,
-				divide: expression_assignment_compound_divide,
-				exponent: expression_assignment_compound_exponent,
-				floor_divide: expression_assignment_compound_floor_divide,
-				matrix_multiply: expression_assignment_compound_matrix_multiply,
-				modulo: expression_assignment_compound_modulo,
-				multiply: expression_assignment_compound_multiply,
-				shift_left: expression_assignment_compound_shift_left,
-				shift_right: expression_assignment_compound_shift_right,
-				subtract: expression_assignment_compound_subtract
+		assignment: Object.assign(
+			expression_assignment as StatedBuild<typeof expression_assignment, PythonMap, 'expression.assignment'>,
+			{
+				compound: {
+					add: expression_assignment_compound_add as StatedBuild<
+						typeof expression_assignment_compound_add,
+						PythonMap,
+						'expression.assignment.compound.add'
+					>,
+					bitwise_and: expression_assignment_compound_bitwise_and as StatedBuild<
+						typeof expression_assignment_compound_bitwise_and,
+						PythonMap,
+						'expression.assignment.compound.bitwise_and'
+					>,
+					bitwise_or: expression_assignment_compound_bitwise_or as StatedBuild<
+						typeof expression_assignment_compound_bitwise_or,
+						PythonMap,
+						'expression.assignment.compound.bitwise_or'
+					>,
+					bitwise_xor: expression_assignment_compound_bitwise_xor as StatedBuild<
+						typeof expression_assignment_compound_bitwise_xor,
+						PythonMap,
+						'expression.assignment.compound.bitwise_xor'
+					>,
+					divide: expression_assignment_compound_divide as StatedBuild<
+						typeof expression_assignment_compound_divide,
+						PythonMap,
+						'expression.assignment.compound.divide'
+					>,
+					exponent: expression_assignment_compound_exponent as StatedBuild<
+						typeof expression_assignment_compound_exponent,
+						PythonMap,
+						'expression.assignment.compound.exponent'
+					>,
+					floor_divide: expression_assignment_compound_floor_divide as StatedBuild<
+						typeof expression_assignment_compound_floor_divide,
+						PythonMap,
+						'expression.assignment.compound.floor_divide'
+					>,
+					matrix_multiply: expression_assignment_compound_matrix_multiply as StatedBuild<
+						typeof expression_assignment_compound_matrix_multiply,
+						PythonMap,
+						'expression.assignment.compound.matrix_multiply'
+					>,
+					modulo: expression_assignment_compound_modulo as StatedBuild<
+						typeof expression_assignment_compound_modulo,
+						PythonMap,
+						'expression.assignment.compound.modulo'
+					>,
+					multiply: expression_assignment_compound_multiply as StatedBuild<
+						typeof expression_assignment_compound_multiply,
+						PythonMap,
+						'expression.assignment.compound.multiply'
+					>,
+					shift_left: expression_assignment_compound_shift_left as StatedBuild<
+						typeof expression_assignment_compound_shift_left,
+						PythonMap,
+						'expression.assignment.compound.shift_left'
+					>,
+					shift_right: expression_assignment_compound_shift_right as StatedBuild<
+						typeof expression_assignment_compound_shift_right,
+						PythonMap,
+						'expression.assignment.compound.shift_right'
+					>,
+					subtract: expression_assignment_compound_subtract as StatedBuild<
+						typeof expression_assignment_compound_subtract,
+						PythonMap,
+						'expression.assignment.compound.subtract'
+					>
+				}
 			}
-		}),
-		await: expression_await,
+		),
+		await: expression_await as StatedBuild<typeof expression_await, PythonMap, 'expression.await'>,
 		binary: {
 			arithmetic: {
-				add: expression_binary_arithmetic_add,
-				divide: expression_binary_arithmetic_divide,
-				exponent: expression_binary_arithmetic_exponent,
-				floor_divide: expression_binary_arithmetic_floor_divide,
-				modulo: expression_binary_arithmetic_modulo,
-				multiply: expression_binary_arithmetic_multiply,
-				subtract: expression_binary_arithmetic_subtract
+				add: expression_binary_arithmetic_add as StatedBuild<
+					typeof expression_binary_arithmetic_add,
+					PythonMap,
+					'expression.binary.arithmetic.add'
+				>,
+				divide: expression_binary_arithmetic_divide as StatedBuild<
+					typeof expression_binary_arithmetic_divide,
+					PythonMap,
+					'expression.binary.arithmetic.divide'
+				>,
+				exponent: expression_binary_arithmetic_exponent as StatedBuild<
+					typeof expression_binary_arithmetic_exponent,
+					PythonMap,
+					'expression.binary.arithmetic.exponent'
+				>,
+				floor_divide: expression_binary_arithmetic_floor_divide as StatedBuild<
+					typeof expression_binary_arithmetic_floor_divide,
+					PythonMap,
+					'expression.binary.arithmetic.floor_divide'
+				>,
+				modulo: expression_binary_arithmetic_modulo as StatedBuild<
+					typeof expression_binary_arithmetic_modulo,
+					PythonMap,
+					'expression.binary.arithmetic.modulo'
+				>,
+				multiply: expression_binary_arithmetic_multiply as StatedBuild<
+					typeof expression_binary_arithmetic_multiply,
+					PythonMap,
+					'expression.binary.arithmetic.multiply'
+				>,
+				subtract: expression_binary_arithmetic_subtract as StatedBuild<
+					typeof expression_binary_arithmetic_subtract,
+					PythonMap,
+					'expression.binary.arithmetic.subtract'
+				>
 			},
 			bitwise: {
-				and: expression_binary_bitwise_and,
-				or: expression_binary_bitwise_or,
-				xor: expression_binary_bitwise_xor
+				and: expression_binary_bitwise_and as StatedBuild<
+					typeof expression_binary_bitwise_and,
+					PythonMap,
+					'expression.binary.bitwise.and'
+				>,
+				or: expression_binary_bitwise_or as StatedBuild<
+					typeof expression_binary_bitwise_or,
+					PythonMap,
+					'expression.binary.bitwise.or'
+				>,
+				xor: expression_binary_bitwise_xor as StatedBuild<
+					typeof expression_binary_bitwise_xor,
+					PythonMap,
+					'expression.binary.bitwise.xor'
+				>
 			},
 			comparison: {
-				chain: expression_binary_comparison_chain,
-				equal: expression_binary_comparison_equal,
-				greater: expression_binary_comparison_greater,
-				greater_equal: expression_binary_comparison_greater_equal,
-				less: expression_binary_comparison_less,
-				less_equal: expression_binary_comparison_less_equal,
-				not_equal: Object.assign(expression_binary_comparison_not_equal, {
-					legacy: expression_binary_comparison_not_equal_legacy
-				})
+				chain: expression_binary_comparison_chain as StatedBuild<
+					typeof expression_binary_comparison_chain,
+					PythonMap,
+					'expression.binary.comparison.chain'
+				>,
+				equal: expression_binary_comparison_equal as StatedBuild<
+					typeof expression_binary_comparison_equal,
+					PythonMap,
+					'expression.binary.comparison.equal'
+				>,
+				greater: expression_binary_comparison_greater as StatedBuild<
+					typeof expression_binary_comparison_greater,
+					PythonMap,
+					'expression.binary.comparison.greater'
+				>,
+				greater_equal: expression_binary_comparison_greater_equal as StatedBuild<
+					typeof expression_binary_comparison_greater_equal,
+					PythonMap,
+					'expression.binary.comparison.greater_equal'
+				>,
+				less: expression_binary_comparison_less as StatedBuild<
+					typeof expression_binary_comparison_less,
+					PythonMap,
+					'expression.binary.comparison.less'
+				>,
+				less_equal: expression_binary_comparison_less_equal as StatedBuild<
+					typeof expression_binary_comparison_less_equal,
+					PythonMap,
+					'expression.binary.comparison.less_equal'
+				>,
+				not_equal: Object.assign(
+					expression_binary_comparison_not_equal as StatedBuild<
+						typeof expression_binary_comparison_not_equal,
+						PythonMap,
+						'expression.binary.comparison.not_equal'
+					>,
+					{
+						legacy: expression_binary_comparison_not_equal_legacy as StatedBuild<
+							typeof expression_binary_comparison_not_equal_legacy,
+							PythonMap,
+							'expression.binary.comparison.not_equal.legacy'
+						>
+					}
+				)
 			},
-			identity: { is: expression_binary_identity_is, is_not: expression_binary_identity_is_not },
-			logical: { and: expression_binary_logical_and, or: expression_binary_logical_or },
-			matrix_multiply: expression_binary_matrix_multiply,
-			membership: { in: expression_binary_membership_in, not_in: expression_binary_membership_not_in },
-			shift: { left: expression_binary_shift_left, right: expression_binary_shift_right }
+			identity: {
+				is: expression_binary_identity_is as StatedBuild<
+					typeof expression_binary_identity_is,
+					PythonMap,
+					'expression.binary.identity.is'
+				>,
+				is_not: expression_binary_identity_is_not as StatedBuild<
+					typeof expression_binary_identity_is_not,
+					PythonMap,
+					'expression.binary.identity.is_not'
+				>
+			},
+			logical: {
+				and: expression_binary_logical_and as StatedBuild<
+					typeof expression_binary_logical_and,
+					PythonMap,
+					'expression.binary.logical.and'
+				>,
+				or: expression_binary_logical_or as StatedBuild<
+					typeof expression_binary_logical_or,
+					PythonMap,
+					'expression.binary.logical.or'
+				>
+			},
+			matrix_multiply: expression_binary_matrix_multiply as StatedBuild<
+				typeof expression_binary_matrix_multiply,
+				PythonMap,
+				'expression.binary.matrix_multiply'
+			>,
+			membership: {
+				in: expression_binary_membership_in as StatedBuild<
+					typeof expression_binary_membership_in,
+					PythonMap,
+					'expression.binary.membership.in'
+				>,
+				not_in: expression_binary_membership_not_in as StatedBuild<
+					typeof expression_binary_membership_not_in,
+					PythonMap,
+					'expression.binary.membership.not_in'
+				>
+			},
+			shift: {
+				left: expression_binary_shift_left as StatedBuild<
+					typeof expression_binary_shift_left,
+					PythonMap,
+					'expression.binary.shift.left'
+				>,
+				right: expression_binary_shift_right as StatedBuild<
+					typeof expression_binary_shift_right,
+					PythonMap,
+					'expression.binary.shift.right'
+				>
+			}
 		},
-		call: Object.assign(expression_call, { member: expression_call_member }),
+		call: Object.assign(expression_call as StatedBuild<typeof expression_call, PythonMap, 'expression.call'>, {
+			member: expression_call_member as StatedBuild<typeof expression_call_member, PythonMap, 'expression.call.member'>
+		}),
 		collection: {
-			list: expression_collection_list,
-			map: expression_collection_map,
-			set: expression_collection_set,
-			tuple: Object.assign(expression_collection_tuple, { bare: expression_collection_tuple_bare })
+			list: expression_collection_list as StatedBuild<
+				typeof expression_collection_list,
+				PythonMap,
+				'expression.collection.list'
+			>,
+			map: expression_collection_map as StatedBuild<
+				typeof expression_collection_map,
+				PythonMap,
+				'expression.collection.map'
+			>,
+			set: expression_collection_set as StatedBuild<
+				typeof expression_collection_set,
+				PythonMap,
+				'expression.collection.set'
+			>,
+			tuple: Object.assign(
+				expression_collection_tuple as StatedBuild<
+					typeof expression_collection_tuple,
+					PythonMap,
+					'expression.collection.tuple'
+				>,
+				{
+					bare: expression_collection_tuple_bare as StatedBuild<
+						typeof expression_collection_tuple_bare,
+						PythonMap,
+						'expression.collection.tuple.bare'
+					>
+				}
+			)
 		},
 		comprehension: {
-			generator: expression_comprehension_generator,
-			list: expression_comprehension_list,
-			map: expression_comprehension_map,
-			set: expression_comprehension_set
+			generator: expression_comprehension_generator as StatedBuild<
+				typeof expression_comprehension_generator,
+				PythonMap,
+				'expression.comprehension.generator'
+			>,
+			list: expression_comprehension_list as StatedBuild<
+				typeof expression_comprehension_list,
+				PythonMap,
+				'expression.comprehension.list'
+			>,
+			map: expression_comprehension_map as StatedBuild<
+				typeof expression_comprehension_map,
+				PythonMap,
+				'expression.comprehension.map'
+			>,
+			set: expression_comprehension_set as StatedBuild<
+				typeof expression_comprehension_set,
+				PythonMap,
+				'expression.comprehension.set'
+			>
 		},
-		conditional: expression_conditional,
-		interpolation: { conversion: expression_interpolation_conversion, format: expression_interpolation_format },
-		lambda: expression_lambda,
-		member: expression_member,
-		parenthesized: expression_parenthesized,
-		slice: expression_slice,
-		subscript: expression_subscript,
+		conditional: expression_conditional as StatedBuild<
+			typeof expression_conditional,
+			PythonMap,
+			'expression.conditional'
+		>,
+		interpolation: {
+			conversion: expression_interpolation_conversion,
+			format: expression_interpolation_format as StatedBuild<
+				typeof expression_interpolation_format,
+				PythonMap,
+				'expression.interpolation.format'
+			>
+		},
+		lambda: expression_lambda as StatedBuild<typeof expression_lambda, PythonMap, 'expression.lambda'>,
+		member: expression_member as StatedBuild<typeof expression_member, PythonMap, 'expression.member'>,
+		parenthesized: expression_parenthesized as StatedBuild<
+			typeof expression_parenthesized,
+			PythonMap,
+			'expression.parenthesized'
+		>,
+		slice: expression_slice as StatedBuild<typeof expression_slice, PythonMap, 'expression.slice'>,
+		subscript: expression_subscript as StatedBuild<typeof expression_subscript, PythonMap, 'expression.subscript'>,
 		unary: {
-			bitwise_not: expression_unary_bitwise_not,
-			negation: expression_unary_negation,
-			not: expression_unary_not,
-			plus: expression_unary_plus
+			bitwise_not: expression_unary_bitwise_not as StatedBuild<
+				typeof expression_unary_bitwise_not,
+				PythonMap,
+				'expression.unary.bitwise_not'
+			>,
+			negation: expression_unary_negation as StatedBuild<
+				typeof expression_unary_negation,
+				PythonMap,
+				'expression.unary.negation'
+			>,
+			not: expression_unary_not as StatedBuild<typeof expression_unary_not, PythonMap, 'expression.unary.not'>,
+			plus: expression_unary_plus as StatedBuild<typeof expression_unary_plus, PythonMap, 'expression.unary.plus'>
 		},
-		yield: Object.assign(expression_yield, { delegate: expression_yield_delegate })
+		yield: Object.assign(expression_yield as StatedBuild<typeof expression_yield, PythonMap, 'expression.yield'>, {
+			delegate: expression_yield_delegate as StatedBuild<
+				typeof expression_yield_delegate,
+				PythonMap,
+				'expression.yield.delegate'
+			>
+		})
 	},
-	file: file,
-	identifier: Object.assign(identifier, { qualified: identifier_qualified, simple: identifier_simple }),
+	file: file as StatedBuild<typeof file, PythonMap, 'file'>,
+	identifier: Object.assign(identifier, {
+		qualified: identifier_qualified,
+		simple: identifier_simple as StatedBuild<typeof identifier_simple, PythonMap, 'identifier.simple'>
+	}),
 	literal: {
 		boolean: Object.assign(literal_boolean, { false: literal_boolean_false, true: literal_boolean_true }),
 		ellipsis: literal_ellipsis,
@@ -97245,75 +97659,228 @@ export const portableBuild = {
 				octal: literal_number_integer_octal
 			})
 		}),
-		string: Object.assign(literal_string, {
-			bytes: Object.assign(literal_string_bytes, {
-				multiline: literal_string_bytes_multiline,
-				raw: Object.assign(literal_string_bytes_raw, { multiline: literal_string_bytes_raw_multiline })
-			}),
-			concatenated: literal_string_concatenated,
+		string: Object.assign(literal_string as StatedBuild<typeof literal_string, PythonMap, 'literal.string'>, {
+			bytes: Object.assign(
+				literal_string_bytes as StatedBuild<typeof literal_string_bytes, PythonMap, 'literal.string.bytes'>,
+				{
+					multiline: literal_string_bytes_multiline as StatedBuild<
+						typeof literal_string_bytes_multiline,
+						PythonMap,
+						'literal.string.bytes.multiline'
+					>,
+					raw: Object.assign(literal_string_bytes_raw, { multiline: literal_string_bytes_raw_multiline })
+				}
+			),
+			concatenated: literal_string_concatenated as StatedBuild<
+				typeof literal_string_concatenated,
+				PythonMap,
+				'literal.string.concatenated'
+			>,
 			escape: literal_string_escape,
-			interpolated: Object.assign(literal_string_interpolated, {
-				deferred: Object.assign(literal_string_interpolated_deferred, {
-					multiline: literal_string_interpolated_deferred_multiline,
-					raw: Object.assign(literal_string_interpolated_deferred_raw, {
-						multiline: literal_string_interpolated_deferred_raw_multiline
-					})
-				}),
-				multiline: literal_string_interpolated_multiline,
-				raw: Object.assign(literal_string_interpolated_raw, { multiline: literal_string_interpolated_raw_multiline })
-			}),
-			multiline: literal_string_multiline,
+			interpolated: Object.assign(
+				literal_string_interpolated as StatedBuild<
+					typeof literal_string_interpolated,
+					PythonMap,
+					'literal.string.interpolated'
+				>,
+				{
+					deferred: Object.assign(
+						literal_string_interpolated_deferred as StatedBuild<
+							typeof literal_string_interpolated_deferred,
+							PythonMap,
+							'literal.string.interpolated.deferred'
+						>,
+						{
+							multiline: literal_string_interpolated_deferred_multiline as StatedBuild<
+								typeof literal_string_interpolated_deferred_multiline,
+								PythonMap,
+								'literal.string.interpolated.deferred.multiline'
+							>,
+							raw: Object.assign(
+								literal_string_interpolated_deferred_raw as StatedBuild<
+									typeof literal_string_interpolated_deferred_raw,
+									PythonMap,
+									'literal.string.interpolated.deferred.raw'
+								>,
+								{
+									multiline: literal_string_interpolated_deferred_raw_multiline as StatedBuild<
+										typeof literal_string_interpolated_deferred_raw_multiline,
+										PythonMap,
+										'literal.string.interpolated.deferred.raw.multiline'
+									>
+								}
+							)
+						}
+					),
+					multiline: literal_string_interpolated_multiline as StatedBuild<
+						typeof literal_string_interpolated_multiline,
+						PythonMap,
+						'literal.string.interpolated.multiline'
+					>,
+					raw: Object.assign(
+						literal_string_interpolated_raw as StatedBuild<
+							typeof literal_string_interpolated_raw,
+							PythonMap,
+							'literal.string.interpolated.raw'
+						>,
+						{
+							multiline: literal_string_interpolated_raw_multiline as StatedBuild<
+								typeof literal_string_interpolated_raw_multiline,
+								PythonMap,
+								'literal.string.interpolated.raw.multiline'
+							>
+						}
+					)
+				}
+			),
+			multiline: literal_string_multiline as StatedBuild<
+				typeof literal_string_multiline,
+				PythonMap,
+				'literal.string.multiline'
+			>,
 			raw: Object.assign(literal_string_raw, { multiline: literal_string_raw_multiline }),
 			text: literal_string_text,
-			unicode: literal_string_unicode
+			unicode: literal_string_unicode as StatedBuild<typeof literal_string_unicode, PythonMap, 'literal.string.unicode'>
 		})
 	},
 	pattern: {
-		declaration: { variable: pattern_declaration_variable },
+		declaration: {
+			variable: pattern_declaration_variable as StatedBuild<
+				typeof pattern_declaration_variable,
+				PythonMap,
+				'pattern.declaration.variable'
+			>
+		},
 		element: {
-			pair: pattern_element_pair,
-			spread: { map: pattern_element_spread_map },
-			struct: { field: pattern_element_struct_field }
+			pair: pattern_element_pair as StatedBuild<typeof pattern_element_pair, PythonMap, 'pattern.element.pair'>,
+			spread: {
+				map: pattern_element_spread_map as StatedBuild<
+					typeof pattern_element_spread_map,
+					PythonMap,
+					'pattern.element.spread.map'
+				>
+			},
+			struct: {
+				field: pattern_element_struct_field as StatedBuild<
+					typeof pattern_element_struct_field,
+					PythonMap,
+					'pattern.element.struct.field'
+				>
+			}
 		},
 		expression: {
 			binary: {
 				arithmetic: {
-					add: pattern_expression_binary_arithmetic_add,
-					subtract: pattern_expression_binary_arithmetic_subtract
+					add: pattern_expression_binary_arithmetic_add as StatedBuild<
+						typeof pattern_expression_binary_arithmetic_add,
+						PythonMap,
+						'pattern.expression.binary.arithmetic.add'
+					>,
+					subtract: pattern_expression_binary_arithmetic_subtract as StatedBuild<
+						typeof pattern_expression_binary_arithmetic_subtract,
+						PythonMap,
+						'pattern.expression.binary.arithmetic.subtract'
+					>
 				},
-				logical: { or: pattern_expression_binary_logical_or }
+				logical: {
+					or: pattern_expression_binary_logical_or as StatedBuild<
+						typeof pattern_expression_binary_logical_or,
+						PythonMap,
+						'pattern.expression.binary.logical.or'
+					>
+				}
 			},
-			call: { construct: pattern_expression_call_construct },
-			collection: { map: pattern_expression_collection_map, tuple: { bare: pattern_expression_collection_tuple_bare } },
-			parenthesized: pattern_expression_parenthesized
+			call: {
+				construct: pattern_expression_call_construct as StatedBuild<
+					typeof pattern_expression_call_construct,
+					PythonMap,
+					'pattern.expression.call.construct'
+				>
+			},
+			collection: {
+				map: pattern_expression_collection_map as StatedBuild<
+					typeof pattern_expression_collection_map,
+					PythonMap,
+					'pattern.expression.collection.map'
+				>,
+				tuple: {
+					bare: pattern_expression_collection_tuple_bare as StatedBuild<
+						typeof pattern_expression_collection_tuple_bare,
+						PythonMap,
+						'pattern.expression.collection.tuple.bare'
+					>
+				}
+			},
+			parenthesized: pattern_expression_parenthesized as StatedBuild<
+				typeof pattern_expression_parenthesized,
+				PythonMap,
+				'pattern.expression.parenthesized'
+			>
 		},
 		wildcard: pattern_wildcard
 	},
 	statement: {
-		assert: statement_assert,
+		assert: statement_assert as StatedBuild<typeof statement_assert, PythonMap, 'statement.assert'>,
 		break: statement_break,
 		continue: statement_continue,
-		delete: statement_delete,
+		delete: statement_delete as StatedBuild<typeof statement_delete, PythonMap, 'statement.delete'>,
 		empty: statement_empty,
-		exec: statement_exec,
-		global: statement_global,
-		if: statement_if,
-		import: Object.assign(statement_import, { from: statement_import_from, future: statement_import_future }),
-		loop: { for_each: statement_loop_for_each, while: statement_loop_while },
-		match: statement_match,
-		nonlocal: statement_nonlocal,
-		print: statement_print,
-		resource: statement_resource,
-		return: statement_return,
-		throw: statement_throw,
-		try: statement_try
+		exec: statement_exec as StatedBuild<typeof statement_exec, PythonMap, 'statement.exec'>,
+		global: statement_global as StatedBuild<typeof statement_global, PythonMap, 'statement.global'>,
+		if: statement_if as StatedBuild<typeof statement_if, PythonMap, 'statement.if'>,
+		import: Object.assign(statement_import as StatedBuild<typeof statement_import, PythonMap, 'statement.import'>, {
+			from: statement_import_from as StatedBuild<typeof statement_import_from, PythonMap, 'statement.import.from'>,
+			future: statement_import_future as StatedBuild<
+				typeof statement_import_future,
+				PythonMap,
+				'statement.import.future'
+			>
+		}),
+		loop: {
+			for_each: statement_loop_for_each as StatedBuild<
+				typeof statement_loop_for_each,
+				PythonMap,
+				'statement.loop.for_each'
+			>,
+			while: statement_loop_while as StatedBuild<typeof statement_loop_while, PythonMap, 'statement.loop.while'>
+		},
+		match: statement_match as StatedBuild<typeof statement_match, PythonMap, 'statement.match'>,
+		nonlocal: statement_nonlocal as StatedBuild<typeof statement_nonlocal, PythonMap, 'statement.nonlocal'>,
+		print: statement_print as StatedBuild<typeof statement_print, PythonMap, 'statement.print'>,
+		resource: statement_resource as StatedBuild<typeof statement_resource, PythonMap, 'statement.resource'>,
+		return: statement_return as StatedBuild<typeof statement_return, PythonMap, 'statement.return'>,
+		throw: statement_throw as StatedBuild<typeof statement_throw, PythonMap, 'statement.throw'>,
+		try: statement_try as StatedBuild<typeof statement_try, PythonMap, 'statement.try'>
 	},
 	type: {
-		constrained: type_constrained,
-		element: { spread: type_element_spread },
+		constrained: type_constrained as StatedBuild<typeof type_constrained, PythonMap, 'type.constrained'>,
+		element: {
+			spread: type_element_spread as StatedBuild<typeof type_element_spread, PythonMap, 'type.element.spread'>
+		},
 		expression: {
-			binary: { logical: { or: type_expression_binary_logical_or } },
-			instantiation: Object.assign(type_expression_instantiation, { nullable: type_expression_instantiation_nullable })
+			binary: {
+				logical: {
+					or: type_expression_binary_logical_or as StatedBuild<
+						typeof type_expression_binary_logical_or,
+						PythonMap,
+						'type.expression.binary.logical.or'
+					>
+				}
+			},
+			instantiation: Object.assign(
+				type_expression_instantiation as StatedBuild<
+					typeof type_expression_instantiation,
+					PythonMap,
+					'type.expression.instantiation'
+				>,
+				{
+					nullable: type_expression_instantiation_nullable as StatedBuild<
+						typeof type_expression_instantiation_nullable,
+						PythonMap,
+						'type.expression.instantiation.nullable'
+					>
+				}
+			)
 		},
 		primitive: {
 			boolean: type_primitive_boolean,

@@ -233,6 +233,10 @@ The members a kind restates, which become its `Kind::restated`: those declared a
 
 Lists what crosses a sub-grammar boundary in the vocabulary plan: an alias whose target lies at another level than its own path, and a slot whose type spells kinds of two levels outside an `AnyWith` type. Declaration, expression and statement make up the host level; macro, pattern and type are each a level of their own. The plan carries the list as `crossings`, which `vocabulary-features --check` prints without failing, since a crossing is a finding to weigh rather than a drift.
 
+### `packages/tools/src/vocabulary/builds.ts::generatedTable`
+
+One of a grammar's generated tables (`portable-build-table.json`, `portable-read-table.json`), parsed from its committed file.
+
 ### `packages/tools/src/vocabulary/builds.ts::LanguagePaths`
 
 What one language with a portable surface does at the vocabulary's paths: the features it composes, the paths its `portableBuild` has a function at (`built`), and the paths whose guard answers true for some bare text (`takingText`).

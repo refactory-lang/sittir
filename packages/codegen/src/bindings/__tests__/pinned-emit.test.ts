@@ -568,7 +568,7 @@ describe('the pinned child emits a portable build module', () => {
 		expect(diagnostics).toEqual([]);
 		expect(aliasIn(text, 'macro_group$3_fragment$Item')).toBe("'block' | 'expr' | Text<RustMap, 'identifier'>");
 		expect(text).toContain('const macro_group$3_fragment = (value: macro_group$3_fragment$Item) =>');
-		expect(text).toContain("import type { PathInput, Text } from '@semmetree/types/vocabulary';");
+		expect(text).toContain("import type { PathInput, StatedBuild, Text } from '@semmetree/types/vocabulary';");
 	}, 60_000);
 
 	it('picks a value-built path\'s arm by its scalar, and passes the scalar to the arm\'s builder', async () => {

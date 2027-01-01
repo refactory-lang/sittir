@@ -8660,7 +8660,7 @@ The call of `nameOfParts` in the builder of names, with the coercer of the quali
 
 ### `packages/codegen/src/emitters/types.ts::nameArgsOf`
 
-The argument list of a grammar's plain name in its `LooseArgs` row (`NameArgs`), and nothing for any other leaf, whose row is its text.
+The argument list of a grammar's plain name in its `LooseArgs` row (`NameArgs`), with the words its builder refuses, and nothing for any other leaf, whose row is its text.
 
 ### `packages/codegen/src/emitters/overlays/portable/build.ts::namePartsOf`
 
@@ -8673,6 +8673,10 @@ The name of the default builder of a grammar's plain name, `coerceNamesToIdentif
 ### `packages/codegen/src/emitters/factories.ts::reservedWordTypeOf`
 
 The name of the type that lists the words a grammar's plain name refuses, for a kind whose raw builder refuses them, and `undefined` for any other kind. `raw.ts` exports the type, so the builder of names refuses the same words.
+
+### `packages/codegen/src/emitters/factories.ts::nameWordTypesOf`
+
+The types of the words that refuse the first and a later one of several names (`NameWordsAt`). The builder of names and its `LooseArgs` row write the same two, each with its own name for the node types.
 
 ### `packages/codegen/src/emitters/overlays/polymorphs.ts::leafRefOf`
 

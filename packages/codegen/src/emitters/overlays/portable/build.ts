@@ -36,7 +36,7 @@ import type { PatternDfa } from '@semmetree/model/pattern-automaton';
 import { addsNoText, slotResolverKinds } from '../../../compiler/model/from.ts';
 import { interiorSlotGuards, collidesWithEarlier, interiorTextForm, type RoutedTextForm, numberSlotsSpellValue, readsEveryInteger, wholeTextPattern } from '../../interior.ts';
 import { DECIMAL_PARTS, kindNumberShape, numberSpelling, numericSlotShape, slotPattern, spelledNumberShape, wholeTextShape, type NumberShape } from '../../../compiler/model/interior.ts';
-import { leafReDeclaration, takenKeywordEntries, wordSiteOf } from '../../factories.ts';
+import { foldSlotsOf, leafReDeclaration, takenKeywordEntries, wordSiteOf } from '../../factories.ts';
 import { wordLeafKinds } from '../../../compiler/model/reserved-wordsets.ts';
 import { fixedTextKinds, kindDiscriminantExprForId } from '../../kind-discriminant.ts';
 import { findKindEntry, type KindEnumEntry } from '../../../compiler/model/kind-discriminant.ts';
@@ -2324,7 +2324,8 @@ function namePartsOf(paths: Readonly<Record<string, PortableBuildPath>>, nodeMap
 		...QUALIFIED_SLOTS,
 		plain: SIMPLE,
 		kinds: sortedIds(parts.plain.flatMap(({ kind }) => typeOf(kind) ?? [])),
-		...(parts.most === undefined ? {} : { most: parts.most })
+		...(parts.most === undefined ? {} : { most: parts.most }),
+		...(foldSlotsOf(parts.node, nodeMap).length === 0 ? {} : { fold: { qualifier: parts.qualifier.propertyName, name: parts.name.propertyName, ...(parts.alone === 'the name' ? { alone: true as const } : {}) } })
 	};
 }
 

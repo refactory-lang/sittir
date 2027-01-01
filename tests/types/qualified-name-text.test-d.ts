@@ -43,9 +43,9 @@ py.build.importStatement('os.path');
 py.build.memberType('a.b');
 
 // A node built from a text whose parts the types don't read is any node of its kind; one plain name reads as before.
-expectTypeOf(py.build.dottedName('a.b')).toEqualTypeOf<DottedName.Bound>();
 expectTypeOf(py.build.dottedName(text)).toEqualTypeOf<DottedName.Bound>();
 expectTypeOf(py.build.dottedName('a').qualifier()).toEqualTypeOf<undefined>();
+expectTypeOf(py.build.dottedName('a.b').qualifier().qualifier()).toEqualTypeOf<undefined>();
 expectTypeOf(rs.build.qualifiedIdentifier(text)).toEqualTypeOf<QualifiedIdentifier.Bound>();
 expectTypeOf(rs.build.qualifiedIdentifier('::a::b')).toEqualTypeOf<QualifiedIdentifier.Bound>();
 

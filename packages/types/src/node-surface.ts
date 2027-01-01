@@ -586,16 +586,38 @@ export type NamesFromText<Name, Most extends number = number> = number extends M
  */
 export type SpreadNames<A extends readonly unknown[]> = [A['length']] extends [1] ? never : unknown;
 
+/**
+ * The words a name's slot refuses, of a name given as text or as a node ({@link ShadowedTextsAt}, {@link RefusedWordsAt}).
+ *
+ * @typeParam N - the qualified name's node type.
+ * @typeParam Key - its slot that holds the name.
+ */
+export type NameWordsAt<N, Key> = ShadowedTextsAt<N, Key> | RefusedWordsAt<N, Key>;
+
+type NameSlots<A, First, Rest> = { readonly [I in keyof A]: I extends '0' ? First : Rest };
+
+/**
+ * What a call of a builder of names intersects its arguments `A` with to refuse a reserved word in any place: `unknown` where no name is one,
+ * and a text that isn't known is none. The first name stands in the qualified name's left slot, and each later one in its right slot.
+ *
+ * @typeParam A - the arguments as inferred.
+ * @typeParam First - the words the first name's slot refuses.
+ * @typeParam Rest - the words the later names' slot refuses.
+ */
+export type RefuseNames<A extends readonly unknown[], First, Rest> = RefuseUndeclared<A, NameSlots<A, First, Rest>>;
+
 declare const reservedNames: unique symbol;
 
 /**
  * What a builder of names takes after a single name: nothing, since no value has this type. So `names.map(build.identifier)`, which would
- * pass an index, is refused.
+ * pass an index, is refused. It carries the words the builder refuses, for the same builder in an edit.
  *
  * @typeParam Words - the language's reserved words, which are no name on their own.
+ * @typeParam First - the words the first of several names refuses.
+ * @typeParam Rest - the words the later names refuse.
  */
-export interface NoMoreNames<Words extends string = never> {
-	readonly [reservedNames]: Words;
+export interface NoMoreNames<Words extends string = never, First = never, Rest = never> {
+	readonly [reservedNames]: [Words, First, Rest];
 }
 
 /**
@@ -604,17 +626,10 @@ export interface NoMoreNames<Words extends string = never> {
  * @typeParam Name - one name: its text, or a node of a plain name.
  * @typeParam Most - how many names the language's qualified name has at most, `2` or any number.
  * @typeParam Words - the language's reserved words.
+ * @typeParam First - the words the first of several names refuses.
+ * @typeParam Rest - the words each later name refuses.
  */
-export type NameArgs<Name, Most extends number = number, Words extends string = never> = [text: string, ...none: NoMoreNames<Words>[]] | SeveralNames<Name, Most> | NamesFromText<Name, Most>;
-
-/**
- * What a fold builder that takes a qualified name as one text knows of its input `I`: `I` itself, or `never` where `I`
- * holds a text with the mark in it, or one that may have it, whose parts the types don't read.
- *
- * @typeParam I - the input as inferred.
- * @typeParam Mark - what stands between two names.
- */
-export type NameGiven<I, Mark extends string> = [I extends string ? (IsPattern<I> extends true ? I : I extends `${string}${Mark}${string}` ? I : never) : never] extends [never] ? I : never;
+export type NameArgs<Name, Most extends number = number, Words extends string = never, First = never, Rest = never> = [text: string, ...none: NoMoreNames<Words, First, Rest>[]] | SeveralNames<Name, Most> | NamesFromText<Name, Most>;
 
 type NamesIn<Text extends string, Mark extends string> = Text extends `${infer First}${Mark}${infer Rest}` ? [First, ...NamesIn<Rest, Mark>] : [Text];
 
@@ -630,39 +645,70 @@ type UnreadName<I, Mark extends string> = I extends string ? (IsPattern<I> exten
  * @typeParam Name - the slot that holds the last name.
  * @typeParam Id - the qualified name's kind id.
  * @typeParam Facts - the language's fold facts.
+ * @typeParam Alone - whether the qualified name without a qualifier stands for a plain name, as in python.
  */
-export type NameTextHeld<I, Mark extends string, Qualifier extends PropertyKey, Name extends PropertyKey, Id, Facts extends FoldFacts> = [UnreadName<I, Mark>] extends [never]
+export type NameTextHeld<I, Mark extends string, Qualifier extends PropertyKey, Name extends PropertyKey, Id, Facts extends FoldFacts, Alone extends boolean = false> = [UnreadName<I, Mark>] extends [never]
 	? I extends `${string}${Mark}${string}`
-		? NamesHeld<NamesIn<I, Mark>, Qualifier, Name, Id, Facts>
+		? NamesHeld<NamesIn<I, Mark>, Qualifier, Name, Id, Facts, Alone>
 		: I
 	: never;
 
+type NamesHeld<Names extends readonly unknown[], Qualifier extends PropertyKey, Name extends PropertyKey, Id, Facts extends FoldFacts, Alone extends boolean> = number extends Names['length']
+	? never
+	: Names extends readonly [...infer Left, infer Last]
+		? { readonly [P in Qualifier]: LeftHeld<Left, Qualifier, Name, Id, Facts, Alone> } & { readonly [P in Name]: Last }
+		: never;
+
+type LeftHeld<Left extends readonly unknown[], Qualifier extends PropertyKey, Name extends PropertyKey, Id, Facts extends FoldFacts, Alone extends boolean> = Left extends readonly [infer One]
+	? Alone extends true
+		? One extends FoldedNode<Id>
+			? One
+			: FoldBuilt<{ readonly [P in Name]: One }, Id, Facts>
+		: One
+	: FoldBuilt<NamesHeld<Left, Qualifier, Name, Id, Facts, Alone>, Id, Facts>;
+
 /**
- * Two or more names as the config of the qualified name they build, or `never` where their number isn't known.
+ * The two names a structure `I` of a qualified name states, each as a text or a built node, for {@link NamesBuilt}. A structure that states
+ * them in another way, or may leave one out, gives a list of unknown length.
+ *
+ * @typeParam I - the structure as inferred.
+ * @typeParam Qualifier - its slot that holds all names but the last.
+ * @typeParam Name - its slot that holds the last name.
+ */
+export type NamesStated<I, Qualifier extends PropertyKey, Name extends PropertyKey> = I extends { readonly [P in Qualifier | Name]: string | { readonly $type: unknown } } ? [I[Qualifier], I[Name]] : readonly unknown[];
+
+/**
+ * What two or more names build: the qualified name with each slot read as the name it holds, or `Whole` where their number isn't known.
  *
  * @typeParam Names - the names, the left end first.
+ * @typeParam Whole - any qualified name the builder returns.
  * @typeParam Qualifier - the slot of the qualified name that holds all names but the last.
  * @typeParam Name - the slot that holds the last name.
  * @typeParam Id - the qualified name's kind id.
  * @typeParam Facts - the language's fold facts.
+ * @typeParam Alone - whether the qualified name without a qualifier stands for a plain name, as in python.
  */
-export type NamesHeld<Names extends readonly unknown[], Qualifier extends PropertyKey, Name extends PropertyKey, Id, Facts extends FoldFacts> = number extends Names['length']
-	? never
-	: Names extends readonly [...infer Left, infer Last]
-		? { readonly [P in Qualifier]: Left extends readonly [infer One] ? One : FoldBuilt<NamesHeld<Left, Qualifier, Name, Id, Facts>, Id, Facts> } & { readonly [P in Name]: Last }
-		: never;
+export type NamesBuilt<Names extends readonly unknown[], Whole, Qualifier extends PropertyKey, Name extends PropertyKey, Id, Facts extends FoldFacts, Alone extends boolean = false> = number extends Names['length']
+	? Whole
+	: FoldBuilt<NamesHeld<Names, Qualifier, Name, Id, Facts, Alone>, Id, Facts>;
 
 type ShadowedAt<Declared> = Declared extends unknown ? (typeof shadowedTexts extends keyof Declared ? NonNullable<Declared[typeof shadowedTexts]> : never) : never;
 
 type WordsAt<Declared> = Declared extends unknown ? (typeof refusedWords extends keyof Declared ? NonNullable<Declared[typeof refusedWords]> : never) : never;
 
+/**
+ * How a slot names a word it refuses.
+ *
+ * @typeParam Text - the word.
+ * @typeParam Path - where it stands in the input, or `''` for the whole input.
+ */
+export type RefusedWord<Text extends string, Path extends string> = Path extends '' ? `'${Text}' is a word this slot refuses` : `'${Text}' is a word this slot refuses: ${Path}`;
+
 type WordRefusals<V, Declared, Path extends string> = V extends LeafLiteral<number, infer Text>
 	? string extends Text
 		? never
 		: Text extends WordsAt<Declared>
-			? Path extends ''
-				? `'${Text}' is a word this slot refuses`
-				: `'${Text}' is a word this slot refuses: ${Path}`
+			? RefusedWord<Text, Path>
 			: never
 	: never;
 
@@ -670,9 +716,7 @@ type TextRefusals<V, Declared, Path extends string> = V extends string
 	? string extends V
 		? never
 		: V extends ShadowedAt<Declared>
-			? Path extends ''
-				? `'${V}' is a word this slot refuses`
-				: `'${V}' is a word this slot refuses: ${Path}`
+			? RefusedWord<V, Path>
 			: never
 	: never;
 

@@ -4,6 +4,8 @@ import type {
 	ArmInput,
 	BuildInput,
 	PathInput,
+	PathWords,
+	StatedBuild,
 	StatedInput,
 	StructureInput,
 	TailInput,
@@ -12,8 +14,18 @@ import type {
 	WrappedBuild
 } from '@semmetree/types/vocabulary';
 import type { TypeScriptMap, Pair$476 } from './map.js';
-import type { NarrowingMember, NamesFromText, SeveralNames, SpreadNames, SupertypeSurface } from '@semmetree/types';
+import type {
+	NarrowingMember,
+	NamesBuilt,
+	NamesFromText,
+	NamesStated,
+	RefuseNames,
+	SeveralNames,
+	SpreadNames,
+	SupertypeSurface
+} from '@semmetree/types';
 import type { BoundByKindId } from '../types.js';
+import type { FoldFacts } from '../types-internal.js';
 import type {
 	AndTypeExpression as Built$AndTypeExpression,
 	CallSignature as Built$CallSignature,
@@ -176752,7 +176764,12 @@ const declaration_export_namespace = (
 };
 counted(declaration_export_namespace, 1);
 function declaration_function<const I>(
-	input: StatedInput<I, ArmInput<PathInput<TypeScriptMap, 'declaration.function'>, declaration_function$Slots>>
+	input: StatedInput<
+		I,
+		ArmInput<PathInput<TypeScriptMap, 'declaration.function'>, declaration_function$Slots>,
+		TypeScriptMap,
+		'declaration.function'
+	>
 ):
 	| WrappedBuild<
 			I,
@@ -176788,7 +176805,9 @@ counted(declaration_function, 1);
 function declaration_function_signature<const I>(
 	input: StatedInput<
 		I,
-		ArmInput<PathInput<TypeScriptMap, 'declaration.function.signature'>, declaration_function_signature$Slots>
+		ArmInput<PathInput<TypeScriptMap, 'declaration.function.signature'>, declaration_function_signature$Slots>,
+		TypeScriptMap,
+		'declaration.function.signature'
 	>
 ): WrappedBuild<I, never, 'ambient', ReturnType<typeof b.functionSignature>, ReturnType<typeof b.ambientDeclaration>>;
 function declaration_function_signature(
@@ -176803,7 +176822,7 @@ function declaration_function_signature(
 
 counted(declaration_function_signature, 1);
 function declaration_import_alias<const I>(
-	input: StatedInput<I, PathInput<TypeScriptMap, 'declaration.import.alias'>>
+	input: StatedInput<I, PathInput<TypeScriptMap, 'declaration.import.alias'>, TypeScriptMap, 'declaration.import.alias'>
 ):
 	| WrappedBuild<
 			I,
@@ -176858,7 +176877,9 @@ counted(declaration_import_specifier, 1);
 function declaration_member_accessor_getter<const I>(
 	input: StatedInput<
 		I,
-		ArmInput<PathInput<TypeScriptMap, 'declaration.member.accessor.getter'>, declaration_member_accessor_getter$Slots>
+		ArmInput<PathInput<TypeScriptMap, 'declaration.member.accessor.getter'>, declaration_member_accessor_getter$Slots>,
+		TypeScriptMap,
+		'declaration.member.accessor.getter'
 	>
 ): WrappedBuild<
 	I,
@@ -176889,7 +176910,9 @@ function declaration_member_accessor_getter_private<const I>(
 		ArmInput<
 			PathInput<TypeScriptMap, 'declaration.member.accessor.getter.private'>,
 			declaration_member_accessor_getter_private$Slots
-		>
+		>,
+		TypeScriptMap,
+		'declaration.member.accessor.getter.private'
 	>
 ): WrappedBuild<
 	I,
@@ -176920,7 +176943,9 @@ function declaration_member_accessor_getter_private_name<const I>(
 		ArmInput<
 			PathInput<TypeScriptMap, 'declaration.member.accessor.getter.private_name'>,
 			declaration_member_accessor_getter_private_name$Slots
-		>
+		>,
+		TypeScriptMap,
+		'declaration.member.accessor.getter.private_name'
 	>
 ): WrappedBuild<
 	I,
@@ -176951,7 +176976,9 @@ function declaration_member_accessor_getter_protected<const I>(
 		ArmInput<
 			PathInput<TypeScriptMap, 'declaration.member.accessor.getter.protected'>,
 			declaration_member_accessor_getter_protected$Slots
-		>
+		>,
+		TypeScriptMap,
+		'declaration.member.accessor.getter.protected'
 	>
 ): WrappedBuild<
 	I,
@@ -176982,7 +177009,9 @@ function declaration_member_accessor_getter_public<const I>(
 		ArmInput<
 			PathInput<TypeScriptMap, 'declaration.member.accessor.getter.public'>,
 			declaration_member_accessor_getter_public$Slots
-		>
+		>,
+		TypeScriptMap,
+		'declaration.member.accessor.getter.public'
 	>
 ): WrappedBuild<
 	I,
@@ -177100,7 +177129,9 @@ counted(declaration_member_accessor_getter_signature_public, 1);
 function declaration_member_accessor_setter<const I>(
 	input: StatedInput<
 		I,
-		ArmInput<PathInput<TypeScriptMap, 'declaration.member.accessor.setter'>, declaration_member_accessor_setter$Slots>
+		ArmInput<PathInput<TypeScriptMap, 'declaration.member.accessor.setter'>, declaration_member_accessor_setter$Slots>,
+		TypeScriptMap,
+		'declaration.member.accessor.setter'
 	>
 ): WrappedBuild<
 	I,
@@ -177131,7 +177162,9 @@ function declaration_member_accessor_setter_private<const I>(
 		ArmInput<
 			PathInput<TypeScriptMap, 'declaration.member.accessor.setter.private'>,
 			declaration_member_accessor_setter_private$Slots
-		>
+		>,
+		TypeScriptMap,
+		'declaration.member.accessor.setter.private'
 	>
 ): WrappedBuild<
 	I,
@@ -177162,7 +177195,9 @@ function declaration_member_accessor_setter_private_name<const I>(
 		ArmInput<
 			PathInput<TypeScriptMap, 'declaration.member.accessor.setter.private_name'>,
 			declaration_member_accessor_setter_private_name$Slots
-		>
+		>,
+		TypeScriptMap,
+		'declaration.member.accessor.setter.private_name'
 	>
 ): WrappedBuild<
 	I,
@@ -177193,7 +177228,9 @@ function declaration_member_accessor_setter_protected<const I>(
 		ArmInput<
 			PathInput<TypeScriptMap, 'declaration.member.accessor.setter.protected'>,
 			declaration_member_accessor_setter_protected$Slots
-		>
+		>,
+		TypeScriptMap,
+		'declaration.member.accessor.setter.protected'
 	>
 ): WrappedBuild<
 	I,
@@ -177224,7 +177261,9 @@ function declaration_member_accessor_setter_public<const I>(
 		ArmInput<
 			PathInput<TypeScriptMap, 'declaration.member.accessor.setter.public'>,
 			declaration_member_accessor_setter_public$Slots
-		>
+		>,
+		TypeScriptMap,
+		'declaration.member.accessor.setter.public'
 	>
 ): WrappedBuild<
 	I,
@@ -177618,7 +177657,9 @@ counted(declaration_member_field_signature_public, 1);
 function declaration_member_method<const I>(
 	input: StatedInput<
 		I,
-		ArmInput<PathInput<TypeScriptMap, 'declaration.member.method'>, declaration_member_method$Slots>
+		ArmInput<PathInput<TypeScriptMap, 'declaration.member.method'>, declaration_member_method$Slots>,
+		TypeScriptMap,
+		'declaration.member.method'
 	>
 ): WrappedBuild<
 	I,
@@ -177643,7 +177684,9 @@ counted(declaration_member_method, 1);
 function declaration_member_method_private<const I>(
 	input: StatedInput<
 		I,
-		ArmInput<PathInput<TypeScriptMap, 'declaration.member.method.private'>, declaration_member_method_private$Slots>
+		ArmInput<PathInput<TypeScriptMap, 'declaration.member.method.private'>, declaration_member_method_private$Slots>,
+		TypeScriptMap,
+		'declaration.member.method.private'
 	>
 ): WrappedBuild<
 	I,
@@ -177674,7 +177717,9 @@ function declaration_member_method_private_name<const I>(
 		ArmInput<
 			PathInput<TypeScriptMap, 'declaration.member.method.private_name'>,
 			declaration_member_method_private_name$Slots
-		>
+		>,
+		TypeScriptMap,
+		'declaration.member.method.private_name'
 	>
 ): WrappedBuild<
 	I,
@@ -177702,7 +177747,12 @@ counted(declaration_member_method_private_name, 1);
 function declaration_member_method_protected<const I>(
 	input: StatedInput<
 		I,
-		ArmInput<PathInput<TypeScriptMap, 'declaration.member.method.protected'>, declaration_member_method_protected$Slots>
+		ArmInput<
+			PathInput<TypeScriptMap, 'declaration.member.method.protected'>,
+			declaration_member_method_protected$Slots
+		>,
+		TypeScriptMap,
+		'declaration.member.method.protected'
 	>
 ): WrappedBuild<
 	I,
@@ -177730,7 +177780,9 @@ counted(declaration_member_method_protected, 1);
 function declaration_member_method_public<const I>(
 	input: StatedInput<
 		I,
-		ArmInput<PathInput<TypeScriptMap, 'declaration.member.method.public'>, declaration_member_method_public$Slots>
+		ArmInput<PathInput<TypeScriptMap, 'declaration.member.method.public'>, declaration_member_method_public$Slots>,
+		TypeScriptMap,
+		'declaration.member.method.public'
 	>
 ): WrappedBuild<
 	I,
@@ -177895,7 +177947,9 @@ counted(declaration_member_method_signature_static_public, 1);
 function declaration_member_method_static<const I>(
 	input: StatedInput<
 		I,
-		ArmInput<PathInput<TypeScriptMap, 'declaration.member.method.static'>, declaration_member_method_static$Slots>
+		ArmInput<PathInput<TypeScriptMap, 'declaration.member.method.static'>, declaration_member_method_static$Slots>,
+		TypeScriptMap,
+		'declaration.member.method.static'
 	>
 ): WrappedBuild<
 	I,
@@ -177923,7 +177977,9 @@ function declaration_member_method_static_private<const I>(
 		ArmInput<
 			PathInput<TypeScriptMap, 'declaration.member.method.static.private'>,
 			declaration_member_method_static_private$Slots
-		>
+		>,
+		TypeScriptMap,
+		'declaration.member.method.static.private'
 	>
 ): WrappedBuild<
 	I,
@@ -177954,7 +178010,9 @@ function declaration_member_method_static_private_name<const I>(
 		ArmInput<
 			PathInput<TypeScriptMap, 'declaration.member.method.static.private_name'>,
 			declaration_member_method_static_private_name$Slots
-		>
+		>,
+		TypeScriptMap,
+		'declaration.member.method.static.private_name'
 	>
 ): WrappedBuild<
 	I,
@@ -177985,7 +178043,9 @@ function declaration_member_method_static_protected<const I>(
 		ArmInput<
 			PathInput<TypeScriptMap, 'declaration.member.method.static.protected'>,
 			declaration_member_method_static_protected$Slots
-		>
+		>,
+		TypeScriptMap,
+		'declaration.member.method.static.protected'
 	>
 ): WrappedBuild<
 	I,
@@ -178016,7 +178076,9 @@ function declaration_member_method_static_public<const I>(
 		ArmInput<
 			PathInput<TypeScriptMap, 'declaration.member.method.static.public'>,
 			declaration_member_method_static_public$Slots
-		>
+		>,
+		TypeScriptMap,
+		'declaration.member.method.static.public'
 	>
 ): WrappedBuild<
 	I,
@@ -178216,7 +178278,12 @@ const declaration_member_static_block = (
 };
 counted(declaration_member_static_block, 1);
 function declaration_module<const I>(
-	input: StatedInput<I, ArmInput<PathInput<TypeScriptMap, 'declaration.module'>, declaration_module$Slots>>
+	input: StatedInput<
+		I,
+		ArmInput<PathInput<TypeScriptMap, 'declaration.module'>, declaration_module$Slots>,
+		TypeScriptMap,
+		'declaration.module'
+	>
 ): WrappedBuild<I, never, 'ambient', ReturnType<typeof b.internalModule>, ReturnType<typeof b.ambientDeclaration>>;
 function declaration_module(input: ArmInput<PathInput<TypeScriptMap, 'declaration.module'>, declaration_module$Slots>) {
 	refuseOtherPath('declaration.module', input);
@@ -178230,7 +178297,9 @@ counted(declaration_module, 1);
 function declaration_module_external<const I>(
 	input: StatedInput<
 		I,
-		ArmInput<PathInput<TypeScriptMap, 'declaration.module.external'>, declaration_module_external$Slots>
+		ArmInput<PathInput<TypeScriptMap, 'declaration.module.external'>, declaration_module_external$Slots>,
+		TypeScriptMap,
+		'declaration.module.external'
 	>
 ): WrappedBuild<I, never, 'ambient', ReturnType<typeof b.module>, ReturnType<typeof b.ambientDeclaration>>;
 function declaration_module_external(
@@ -178247,7 +178316,9 @@ counted(declaration_module_external, 1);
 function declaration_module_global<const I>(
 	input: StatedInput<
 		I,
-		ArmInput<PathInput<TypeScriptMap, 'declaration.module.global'>, declaration_module_global$Slots>
+		ArmInput<PathInput<TypeScriptMap, 'declaration.module.global'>, declaration_module_global$Slots>,
+		TypeScriptMap,
+		'declaration.module.global'
 	>
 ): WrappedBuild<
 	I,
@@ -178275,7 +178346,12 @@ const declaration_parameter_receiver = (
 };
 counted(declaration_parameter_receiver, 1);
 function declaration_type_class<const I>(
-	input: StatedInput<I, ArmInput<PathInput<TypeScriptMap, 'declaration.type.class'>, declaration_type_class$Slots>>
+	input: StatedInput<
+		I,
+		ArmInput<PathInput<TypeScriptMap, 'declaration.type.class'>, declaration_type_class$Slots>,
+		TypeScriptMap,
+		'declaration.type.class'
+	>
 ):
 	| WrappedBuild<
 			I,
@@ -178303,7 +178379,12 @@ function declaration_type_class(
 
 counted(declaration_type_class, 1);
 function declaration_type_enum<const I>(
-	input: StatedInput<I, ArmInput<PathInput<TypeScriptMap, 'declaration.type.enum'>, declaration_type_enum$Slots>>
+	input: StatedInput<
+		I,
+		ArmInput<PathInput<TypeScriptMap, 'declaration.type.enum'>, declaration_type_enum$Slots>,
+		TypeScriptMap,
+		'declaration.type.enum'
+	>
 ): WrappedBuild<I, never, 'ambient', ReturnType<typeof b.enumDeclaration>, ReturnType<typeof b.ambientDeclaration>>;
 function declaration_type_enum(
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.type.enum'>, declaration_type_enum$Slots>
@@ -178319,7 +178400,9 @@ counted(declaration_type_enum, 1);
 function declaration_type_interface<const I>(
 	input: StatedInput<
 		I,
-		ArmInput<PathInput<TypeScriptMap, 'declaration.type.interface'>, declaration_type_interface$Slots>
+		ArmInput<PathInput<TypeScriptMap, 'declaration.type.interface'>, declaration_type_interface$Slots>,
+		TypeScriptMap,
+		'declaration.type.interface'
 	>
 ): WrappedBuild<
 	I,
@@ -178342,7 +178425,9 @@ counted(declaration_type_interface, 1);
 function declaration_type_type_alias<const I>(
 	input: StatedInput<
 		I,
-		ArmInput<PathInput<TypeScriptMap, 'declaration.type.type_alias'>, declaration_type_type_alias$Slots>
+		ArmInput<PathInput<TypeScriptMap, 'declaration.type.type_alias'>, declaration_type_type_alias$Slots>,
+		TypeScriptMap,
+		'declaration.type.type_alias'
 	>
 ): WrappedBuild<
 	I,
@@ -178372,7 +178457,9 @@ counted(declaration_type_parameter, 1);
 function declaration_variable_constant<const I>(
 	input: StatedInput<
 		I,
-		ArmInput<PathInput<TypeScriptMap, 'declaration.variable.constant'>, declaration_variable_constant$Slots>
+		ArmInput<PathInput<TypeScriptMap, 'declaration.variable.constant'>, declaration_variable_constant$Slots>,
+		TypeScriptMap,
+		'declaration.variable.constant'
 	>
 ): WrappedBuild<I, never, 'ambient', ReturnType<typeof b.lexicalDeclaration>, ReturnType<typeof b.ambientDeclaration>>;
 function declaration_variable_constant(
@@ -178396,7 +178483,9 @@ counted(declaration_variable_pattern, 1);
 function declaration_variable_reassignable<const I>(
 	input: StatedInput<
 		I,
-		ArmInput<PathInput<TypeScriptMap, 'declaration.variable.reassignable'>, declaration_variable_reassignable$Slots>
+		ArmInput<PathInput<TypeScriptMap, 'declaration.variable.reassignable'>, declaration_variable_reassignable$Slots>,
+		TypeScriptMap,
+		'declaration.variable.reassignable'
 	>
 ): WrappedBuild<I, never, 'ambient', ReturnType<typeof b.lexicalDeclaration>, ReturnType<typeof b.ambientDeclaration>>;
 function declaration_variable_reassignable(
@@ -178419,7 +178508,9 @@ function declaration_variable_reassignable_function_scoped<const I>(
 		ArmInput<
 			PathInput<TypeScriptMap, 'declaration.variable.reassignable.function_scoped'>,
 			declaration_variable_reassignable_function_scoped$Slots
-		>
+		>,
+		TypeScriptMap,
+		'declaration.variable.reassignable.function_scoped'
 	>
 ): WrappedBuild<I, never, 'ambient', ReturnType<typeof b.variableDeclaration>, ReturnType<typeof b.ambientDeclaration>>;
 function declaration_variable_reassignable_function_scoped(
@@ -179107,12 +179198,21 @@ const identifier_computed = (
 	return identifier_computed$301(input);
 };
 counted(identifier_computed, 1);
-const identifier_qualified = (
-	input: PathInput<TypeScriptMap, 'identifier.qualified'>
-): Built$QualifiedIdentifier.Bound => {
+function identifier_qualified<const I>(
+	input: StatedInput<I, PathInput<TypeScriptMap, 'identifier.qualified'>, TypeScriptMap, 'identifier.qualified'>
+): NamesBuilt<
+	NamesStated<I, 'qualifier', 'name'>,
+	Built$QualifiedIdentifier.Bound,
+	'qualifier',
+	'name',
+	Built$QualifiedIdentifier.Bound['$type'],
+	FoldFacts
+>;
+function identifier_qualified(input: PathInput<TypeScriptMap, 'identifier.qualified'>) {
 	refuseOtherPath('identifier.qualified', input);
 	return identifier_qualified$249(input);
-};
+}
+
 counted(identifier_qualified, 1);
 const identifier_receiver = (input: PathInput<TypeScriptMap, 'identifier.receiver'>) => {
 	refuseOtherPath('identifier.receiver', input, ['this']);
@@ -179354,7 +179454,12 @@ const pattern_expression_collection_object = (
 };
 counted(pattern_expression_collection_object, 1);
 function statement_block<const I>(
-	input: StatedInput<I, ArmInput<PathInput<TypeScriptMap, 'statement.block'>, statement_block$Slots>>
+	input: StatedInput<
+		I,
+		ArmInput<PathInput<TypeScriptMap, 'statement.block'>, statement_block$Slots>,
+		TypeScriptMap,
+		'statement.block'
+	>
 ): WrappedBuild<I, 'label', never, ReturnType<typeof b.statementBlock>, ReturnType<typeof b.labeledStatement>>;
 function statement_block(input: ArmInput<PathInput<TypeScriptMap, 'statement.block'>, statement_block$Slots>) {
 	refuseOtherPath('statement.block', input);
@@ -179484,7 +179589,12 @@ const statement_labeled = (
 };
 counted(statement_labeled, 1);
 function statement_loop_counted<const I>(
-	input: StatedInput<I, ArmInput<PathInput<TypeScriptMap, 'statement.loop.counted'>, statement_loop_counted$Slots>>
+	input: StatedInput<
+		I,
+		ArmInput<PathInput<TypeScriptMap, 'statement.loop.counted'>, statement_loop_counted$Slots>,
+		TypeScriptMap,
+		'statement.loop.counted'
+	>
 ): WrappedBuild<I, 'label', never, ReturnType<typeof b.forStatement>, ReturnType<typeof b.labeledStatement>>;
 function statement_loop_counted(
 	input: ArmInput<PathInput<TypeScriptMap, 'statement.loop.counted'>, statement_loop_counted$Slots>
@@ -179502,7 +179612,12 @@ function statement_loop_counted(
 
 counted(statement_loop_counted, 1);
 function statement_loop_do_while<const I>(
-	input: StatedInput<I, ArmInput<PathInput<TypeScriptMap, 'statement.loop.do_while'>, statement_loop_do_while$Slots>>
+	input: StatedInput<
+		I,
+		ArmInput<PathInput<TypeScriptMap, 'statement.loop.do_while'>, statement_loop_do_while$Slots>,
+		TypeScriptMap,
+		'statement.loop.do_while'
+	>
 ): WrappedBuild<I, 'label', never, ReturnType<typeof b.doStatement>, ReturnType<typeof b.labeledStatement>>;
 function statement_loop_do_while(
 	input: ArmInput<PathInput<TypeScriptMap, 'statement.loop.do_while'>, statement_loop_do_while$Slots>
@@ -179520,7 +179635,12 @@ function statement_loop_do_while(
 
 counted(statement_loop_do_while, 1);
 function statement_loop_for_each<const I>(
-	input: StatedInput<I, ArmInput<PathInput<TypeScriptMap, 'statement.loop.for_each'>, statement_loop_for_each$Slots>>
+	input: StatedInput<
+		I,
+		ArmInput<PathInput<TypeScriptMap, 'statement.loop.for_each'>, statement_loop_for_each$Slots>,
+		TypeScriptMap,
+		'statement.loop.for_each'
+	>
 ): WrappedBuild<I, 'label', never, ReturnType<typeof b.forInStatement>, ReturnType<typeof b.labeledStatement>>;
 function statement_loop_for_each(
 	input: ArmInput<PathInput<TypeScriptMap, 'statement.loop.for_each'>, statement_loop_for_each$Slots>
@@ -179540,7 +179660,9 @@ counted(statement_loop_for_each, 1);
 function statement_loop_for_each_enumerate<const I>(
 	input: StatedInput<
 		I,
-		ArmInput<PathInput<TypeScriptMap, 'statement.loop.for_each.enumerate'>, statement_loop_for_each_enumerate$Slots>
+		ArmInput<PathInput<TypeScriptMap, 'statement.loop.for_each.enumerate'>, statement_loop_for_each_enumerate$Slots>,
+		TypeScriptMap,
+		'statement.loop.for_each.enumerate'
 	>
 ): WrappedBuild<I, 'label', never, ReturnType<typeof b.forInStatement>, ReturnType<typeof b.labeledStatement>>;
 function statement_loop_for_each_enumerate(
@@ -179562,7 +179684,12 @@ function statement_loop_for_each_enumerate(
 
 counted(statement_loop_for_each_enumerate, 1);
 function statement_loop_while<const I>(
-	input: StatedInput<I, ArmInput<PathInput<TypeScriptMap, 'statement.loop.while'>, statement_loop_while$Slots>>
+	input: StatedInput<
+		I,
+		ArmInput<PathInput<TypeScriptMap, 'statement.loop.while'>, statement_loop_while$Slots>,
+		TypeScriptMap,
+		'statement.loop.while'
+	>
 ): WrappedBuild<I, 'label', never, ReturnType<typeof b.whileStatement>, ReturnType<typeof b.labeledStatement>>;
 function statement_loop_while(
 	input: ArmInput<PathInput<TypeScriptMap, 'statement.loop.while'>, statement_loop_while$Slots>
@@ -179963,12 +180090,32 @@ type identifier$Name =
 			}
 	  >
 	| ReturnType<typeof identifier_simple>;
-function identifier(...names: SeveralNames<identifier$Name>): ReturnType<typeof identifier_qualified>;
+function identifier<A extends SeveralNames<identifier$Name>>(
+	...names: A &
+		RefuseNames<
+			A,
+			PathWords<TypeScriptMap, 'identifier.qualified', 'qualifier'>,
+			PathWords<TypeScriptMap, 'identifier.qualified', 'name'>
+		>
+): NamesBuilt<
+	A,
+	ReturnType<typeof identifier_qualified>,
+	'qualifier',
+	'name',
+	ReturnType<typeof identifier_qualified>['$type'],
+	FoldFacts
+>;
 function identifier<A extends NamesFromText<identifier$Name>>(
-	...names: A & SpreadNames<A>
+	...names: A &
+		SpreadNames<A> &
+		RefuseNames<
+			A,
+			PathWords<TypeScriptMap, 'identifier.qualified', 'qualifier'>,
+			PathWords<TypeScriptMap, 'identifier.qualified', 'name'>
+		>
 ): ReturnType<typeof identifier_simple> | ReturnType<typeof identifier_qualified>;
-function identifier(
-	input: PathInput<TypeScriptMap, 'identifier'>,
+function identifier<const I>(
+	input: StatedInput<I, PathInput<TypeScriptMap, 'identifier'>, TypeScriptMap, 'identifier'>,
 	...none: never[]
 ): ReturnType<typeof identifier_simple>;
 function identifier(input: PathInput<TypeScriptMap, 'identifier'> | identifier$Name, ...more: any[]) {
@@ -179993,23 +180140,54 @@ const literal_boolean = (input: PathInput<TypeScriptMap, 'literal.boolean'>) => 
 };
 counted(literal_boolean, 1);
 export const portableBuild = {
-	attribute: attribute,
+	attribute: attribute as StatedBuild<typeof attribute, TypeScriptMap, 'attribute'>,
 	clause: {
-		case: { label: { default: clause_case_label_default }, switch: clause_case_switch },
-		catch: clause_catch,
-		extends: Object.assign(clause_extends, { type: clause_extends_type }),
-		implements: clause_implements,
-		import: { attributes: { legacy: clause_import_attributes_legacy } }
+		case: {
+			label: { default: clause_case_label_default },
+			switch: clause_case_switch as StatedBuild<typeof clause_case_switch, TypeScriptMap, 'clause.case.switch'>
+		},
+		catch: clause_catch as StatedBuild<typeof clause_catch, TypeScriptMap, 'clause.catch'>,
+		extends: Object.assign(clause_extends as StatedBuild<typeof clause_extends, TypeScriptMap, 'clause.extends'>, {
+			type: clause_extends_type as StatedBuild<typeof clause_extends_type, TypeScriptMap, 'clause.extends.type'>
+		}),
+		implements: clause_implements as StatedBuild<typeof clause_implements, TypeScriptMap, 'clause.implements'>,
+		import: {
+			attributes: {
+				legacy: clause_import_attributes_legacy as StatedBuild<
+					typeof clause_import_attributes_legacy,
+					TypeScriptMap,
+					'clause.import.attributes.legacy'
+				>
+			}
+		}
 	},
 	comment: { block: Object.assign(comment_block, { doc: comment_block_doc }), html: comment_html, line: comment_line },
 	declaration: {
-		export: { namespace: declaration_export_namespace },
+		export: {
+			namespace: declaration_export_namespace as StatedBuild<
+				typeof declaration_export_namespace,
+				TypeScriptMap,
+				'declaration.export.namespace'
+			>
+		},
 		function: Object.assign(declaration_function, { signature: declaration_function_signature }),
 		import: {
 			alias: declaration_import_alias,
-			clause: declaration_import_clause,
-			namespace: declaration_import_namespace,
-			specifier: declaration_import_specifier
+			clause: declaration_import_clause as StatedBuild<
+				typeof declaration_import_clause,
+				TypeScriptMap,
+				'declaration.import.clause'
+			>,
+			namespace: declaration_import_namespace as StatedBuild<
+				typeof declaration_import_namespace,
+				TypeScriptMap,
+				'declaration.import.namespace'
+			>,
+			specifier: declaration_import_specifier as StatedBuild<
+				typeof declaration_import_specifier,
+				TypeScriptMap,
+				'declaration.import.specifier'
+			>
 		},
 		member: {
 			accessor: {
@@ -180018,93 +180196,376 @@ export const portableBuild = {
 					private_name: declaration_member_accessor_getter_private_name,
 					protected: declaration_member_accessor_getter_protected,
 					public: declaration_member_accessor_getter_public,
-					signature: Object.assign(declaration_member_accessor_getter_signature, {
-						abstract: Object.assign(declaration_member_accessor_getter_signature_abstract, {
-							private: declaration_member_accessor_getter_signature_abstract_private,
-							protected: declaration_member_accessor_getter_signature_abstract_protected,
-							public: declaration_member_accessor_getter_signature_abstract_public
-						}),
-						private: declaration_member_accessor_getter_signature_private,
-						private_name: declaration_member_accessor_getter_signature_private_name,
-						protected: declaration_member_accessor_getter_signature_protected,
-						public: declaration_member_accessor_getter_signature_public
-					})
+					signature: Object.assign(
+						declaration_member_accessor_getter_signature as StatedBuild<
+							typeof declaration_member_accessor_getter_signature,
+							TypeScriptMap,
+							'declaration.member.accessor.getter.signature'
+						>,
+						{
+							abstract: Object.assign(
+								declaration_member_accessor_getter_signature_abstract as StatedBuild<
+									typeof declaration_member_accessor_getter_signature_abstract,
+									TypeScriptMap,
+									'declaration.member.accessor.getter.signature.abstract'
+								>,
+								{
+									private: declaration_member_accessor_getter_signature_abstract_private as StatedBuild<
+										typeof declaration_member_accessor_getter_signature_abstract_private,
+										TypeScriptMap,
+										'declaration.member.accessor.getter.signature.abstract.private'
+									>,
+									protected: declaration_member_accessor_getter_signature_abstract_protected as StatedBuild<
+										typeof declaration_member_accessor_getter_signature_abstract_protected,
+										TypeScriptMap,
+										'declaration.member.accessor.getter.signature.abstract.protected'
+									>,
+									public: declaration_member_accessor_getter_signature_abstract_public as StatedBuild<
+										typeof declaration_member_accessor_getter_signature_abstract_public,
+										TypeScriptMap,
+										'declaration.member.accessor.getter.signature.abstract.public'
+									>
+								}
+							),
+							private: declaration_member_accessor_getter_signature_private as StatedBuild<
+								typeof declaration_member_accessor_getter_signature_private,
+								TypeScriptMap,
+								'declaration.member.accessor.getter.signature.private'
+							>,
+							private_name: declaration_member_accessor_getter_signature_private_name as StatedBuild<
+								typeof declaration_member_accessor_getter_signature_private_name,
+								TypeScriptMap,
+								'declaration.member.accessor.getter.signature.private_name'
+							>,
+							protected: declaration_member_accessor_getter_signature_protected as StatedBuild<
+								typeof declaration_member_accessor_getter_signature_protected,
+								TypeScriptMap,
+								'declaration.member.accessor.getter.signature.protected'
+							>,
+							public: declaration_member_accessor_getter_signature_public as StatedBuild<
+								typeof declaration_member_accessor_getter_signature_public,
+								TypeScriptMap,
+								'declaration.member.accessor.getter.signature.public'
+							>
+						}
+					)
 				}),
 				setter: Object.assign(declaration_member_accessor_setter, {
 					private: declaration_member_accessor_setter_private,
 					private_name: declaration_member_accessor_setter_private_name,
 					protected: declaration_member_accessor_setter_protected,
 					public: declaration_member_accessor_setter_public,
-					signature: Object.assign(declaration_member_accessor_setter_signature, {
-						abstract: Object.assign(declaration_member_accessor_setter_signature_abstract, {
-							private: declaration_member_accessor_setter_signature_abstract_private,
-							protected: declaration_member_accessor_setter_signature_abstract_protected,
-							public: declaration_member_accessor_setter_signature_abstract_public
-						}),
-						private: declaration_member_accessor_setter_signature_private,
-						private_name: declaration_member_accessor_setter_signature_private_name,
-						protected: declaration_member_accessor_setter_signature_protected,
-						public: declaration_member_accessor_setter_signature_public
-					})
+					signature: Object.assign(
+						declaration_member_accessor_setter_signature as StatedBuild<
+							typeof declaration_member_accessor_setter_signature,
+							TypeScriptMap,
+							'declaration.member.accessor.setter.signature'
+						>,
+						{
+							abstract: Object.assign(
+								declaration_member_accessor_setter_signature_abstract as StatedBuild<
+									typeof declaration_member_accessor_setter_signature_abstract,
+									TypeScriptMap,
+									'declaration.member.accessor.setter.signature.abstract'
+								>,
+								{
+									private: declaration_member_accessor_setter_signature_abstract_private as StatedBuild<
+										typeof declaration_member_accessor_setter_signature_abstract_private,
+										TypeScriptMap,
+										'declaration.member.accessor.setter.signature.abstract.private'
+									>,
+									protected: declaration_member_accessor_setter_signature_abstract_protected as StatedBuild<
+										typeof declaration_member_accessor_setter_signature_abstract_protected,
+										TypeScriptMap,
+										'declaration.member.accessor.setter.signature.abstract.protected'
+									>,
+									public: declaration_member_accessor_setter_signature_abstract_public as StatedBuild<
+										typeof declaration_member_accessor_setter_signature_abstract_public,
+										TypeScriptMap,
+										'declaration.member.accessor.setter.signature.abstract.public'
+									>
+								}
+							),
+							private: declaration_member_accessor_setter_signature_private as StatedBuild<
+								typeof declaration_member_accessor_setter_signature_private,
+								TypeScriptMap,
+								'declaration.member.accessor.setter.signature.private'
+							>,
+							private_name: declaration_member_accessor_setter_signature_private_name as StatedBuild<
+								typeof declaration_member_accessor_setter_signature_private_name,
+								TypeScriptMap,
+								'declaration.member.accessor.setter.signature.private_name'
+							>,
+							protected: declaration_member_accessor_setter_signature_protected as StatedBuild<
+								typeof declaration_member_accessor_setter_signature_protected,
+								TypeScriptMap,
+								'declaration.member.accessor.setter.signature.protected'
+							>,
+							public: declaration_member_accessor_setter_signature_public as StatedBuild<
+								typeof declaration_member_accessor_setter_signature_public,
+								TypeScriptMap,
+								'declaration.member.accessor.setter.signature.public'
+							>
+						}
+					)
 				})
 			},
-			constructor: Object.assign(declaration_member_constructor, {
-				private: declaration_member_constructor_private,
-				protected: declaration_member_constructor_protected,
-				public: declaration_member_constructor_public,
-				signature: Object.assign(declaration_member_constructor_signature, {
-					private: declaration_member_constructor_signature_private,
-					protected: declaration_member_constructor_signature_protected,
-					public: declaration_member_constructor_signature_public
-				})
-			}),
-			enum_member: declaration_member_enum_member,
-			field: Object.assign(declaration_member_field, {
-				definite: Object.assign(declaration_member_field_definite, {
-					private: declaration_member_field_definite_private,
-					private_name: declaration_member_field_definite_private_name,
-					protected: declaration_member_field_definite_protected,
-					public: declaration_member_field_definite_public
-				}),
-				optional: Object.assign(declaration_member_field_optional, {
-					private: declaration_member_field_optional_private,
-					private_name: declaration_member_field_optional_private_name,
-					protected: declaration_member_field_optional_protected,
-					public: declaration_member_field_optional_public
-				}),
-				private: declaration_member_field_private,
-				private_name: declaration_member_field_private_name,
-				protected: declaration_member_field_protected,
-				public: declaration_member_field_public,
-				signature: Object.assign(declaration_member_field_signature, {
-					private: declaration_member_field_signature_private,
-					private_name: declaration_member_field_signature_private_name,
-					protected: declaration_member_field_signature_protected,
-					public: declaration_member_field_signature_public
-				})
-			}),
+			constructor: Object.assign(
+				declaration_member_constructor as StatedBuild<
+					typeof declaration_member_constructor,
+					TypeScriptMap,
+					'declaration.member.constructor'
+				>,
+				{
+					private: declaration_member_constructor_private as StatedBuild<
+						typeof declaration_member_constructor_private,
+						TypeScriptMap,
+						'declaration.member.constructor.private'
+					>,
+					protected: declaration_member_constructor_protected as StatedBuild<
+						typeof declaration_member_constructor_protected,
+						TypeScriptMap,
+						'declaration.member.constructor.protected'
+					>,
+					public: declaration_member_constructor_public as StatedBuild<
+						typeof declaration_member_constructor_public,
+						TypeScriptMap,
+						'declaration.member.constructor.public'
+					>,
+					signature: Object.assign(
+						declaration_member_constructor_signature as StatedBuild<
+							typeof declaration_member_constructor_signature,
+							TypeScriptMap,
+							'declaration.member.constructor.signature'
+						>,
+						{
+							private: declaration_member_constructor_signature_private as StatedBuild<
+								typeof declaration_member_constructor_signature_private,
+								TypeScriptMap,
+								'declaration.member.constructor.signature.private'
+							>,
+							protected: declaration_member_constructor_signature_protected as StatedBuild<
+								typeof declaration_member_constructor_signature_protected,
+								TypeScriptMap,
+								'declaration.member.constructor.signature.protected'
+							>,
+							public: declaration_member_constructor_signature_public as StatedBuild<
+								typeof declaration_member_constructor_signature_public,
+								TypeScriptMap,
+								'declaration.member.constructor.signature.public'
+							>
+						}
+					)
+				}
+			),
+			enum_member: declaration_member_enum_member as StatedBuild<
+				typeof declaration_member_enum_member,
+				TypeScriptMap,
+				'declaration.member.enum_member'
+			>,
+			field: Object.assign(
+				declaration_member_field as StatedBuild<
+					typeof declaration_member_field,
+					TypeScriptMap,
+					'declaration.member.field'
+				>,
+				{
+					definite: Object.assign(
+						declaration_member_field_definite as StatedBuild<
+							typeof declaration_member_field_definite,
+							TypeScriptMap,
+							'declaration.member.field.definite'
+						>,
+						{
+							private: declaration_member_field_definite_private as StatedBuild<
+								typeof declaration_member_field_definite_private,
+								TypeScriptMap,
+								'declaration.member.field.definite.private'
+							>,
+							private_name: declaration_member_field_definite_private_name as StatedBuild<
+								typeof declaration_member_field_definite_private_name,
+								TypeScriptMap,
+								'declaration.member.field.definite.private_name'
+							>,
+							protected: declaration_member_field_definite_protected as StatedBuild<
+								typeof declaration_member_field_definite_protected,
+								TypeScriptMap,
+								'declaration.member.field.definite.protected'
+							>,
+							public: declaration_member_field_definite_public as StatedBuild<
+								typeof declaration_member_field_definite_public,
+								TypeScriptMap,
+								'declaration.member.field.definite.public'
+							>
+						}
+					),
+					optional: Object.assign(
+						declaration_member_field_optional as StatedBuild<
+							typeof declaration_member_field_optional,
+							TypeScriptMap,
+							'declaration.member.field.optional'
+						>,
+						{
+							private: declaration_member_field_optional_private as StatedBuild<
+								typeof declaration_member_field_optional_private,
+								TypeScriptMap,
+								'declaration.member.field.optional.private'
+							>,
+							private_name: declaration_member_field_optional_private_name as StatedBuild<
+								typeof declaration_member_field_optional_private_name,
+								TypeScriptMap,
+								'declaration.member.field.optional.private_name'
+							>,
+							protected: declaration_member_field_optional_protected as StatedBuild<
+								typeof declaration_member_field_optional_protected,
+								TypeScriptMap,
+								'declaration.member.field.optional.protected'
+							>,
+							public: declaration_member_field_optional_public as StatedBuild<
+								typeof declaration_member_field_optional_public,
+								TypeScriptMap,
+								'declaration.member.field.optional.public'
+							>
+						}
+					),
+					private: declaration_member_field_private as StatedBuild<
+						typeof declaration_member_field_private,
+						TypeScriptMap,
+						'declaration.member.field.private'
+					>,
+					private_name: declaration_member_field_private_name as StatedBuild<
+						typeof declaration_member_field_private_name,
+						TypeScriptMap,
+						'declaration.member.field.private_name'
+					>,
+					protected: declaration_member_field_protected as StatedBuild<
+						typeof declaration_member_field_protected,
+						TypeScriptMap,
+						'declaration.member.field.protected'
+					>,
+					public: declaration_member_field_public as StatedBuild<
+						typeof declaration_member_field_public,
+						TypeScriptMap,
+						'declaration.member.field.public'
+					>,
+					signature: Object.assign(
+						declaration_member_field_signature as StatedBuild<
+							typeof declaration_member_field_signature,
+							TypeScriptMap,
+							'declaration.member.field.signature'
+						>,
+						{
+							private: declaration_member_field_signature_private as StatedBuild<
+								typeof declaration_member_field_signature_private,
+								TypeScriptMap,
+								'declaration.member.field.signature.private'
+							>,
+							private_name: declaration_member_field_signature_private_name as StatedBuild<
+								typeof declaration_member_field_signature_private_name,
+								TypeScriptMap,
+								'declaration.member.field.signature.private_name'
+							>,
+							protected: declaration_member_field_signature_protected as StatedBuild<
+								typeof declaration_member_field_signature_protected,
+								TypeScriptMap,
+								'declaration.member.field.signature.protected'
+							>,
+							public: declaration_member_field_signature_public as StatedBuild<
+								typeof declaration_member_field_signature_public,
+								TypeScriptMap,
+								'declaration.member.field.signature.public'
+							>
+						}
+					)
+				}
+			),
 			method: Object.assign(declaration_member_method, {
 				private: declaration_member_method_private,
 				private_name: declaration_member_method_private_name,
 				protected: declaration_member_method_protected,
 				public: declaration_member_method_public,
-				signature: Object.assign(declaration_member_method_signature, {
-					abstract: Object.assign(declaration_member_method_signature_abstract, {
-						private: declaration_member_method_signature_abstract_private,
-						protected: declaration_member_method_signature_abstract_protected,
-						public: declaration_member_method_signature_abstract_public
-					}),
-					private: declaration_member_method_signature_private,
-					private_name: declaration_member_method_signature_private_name,
-					protected: declaration_member_method_signature_protected,
-					public: declaration_member_method_signature_public,
-					static: Object.assign(declaration_member_method_signature_static, {
-						private: declaration_member_method_signature_static_private,
-						private_name: declaration_member_method_signature_static_private_name,
-						protected: declaration_member_method_signature_static_protected,
-						public: declaration_member_method_signature_static_public
-					})
-				}),
+				signature: Object.assign(
+					declaration_member_method_signature as StatedBuild<
+						typeof declaration_member_method_signature,
+						TypeScriptMap,
+						'declaration.member.method.signature'
+					>,
+					{
+						abstract: Object.assign(
+							declaration_member_method_signature_abstract as StatedBuild<
+								typeof declaration_member_method_signature_abstract,
+								TypeScriptMap,
+								'declaration.member.method.signature.abstract'
+							>,
+							{
+								private: declaration_member_method_signature_abstract_private as StatedBuild<
+									typeof declaration_member_method_signature_abstract_private,
+									TypeScriptMap,
+									'declaration.member.method.signature.abstract.private'
+								>,
+								protected: declaration_member_method_signature_abstract_protected as StatedBuild<
+									typeof declaration_member_method_signature_abstract_protected,
+									TypeScriptMap,
+									'declaration.member.method.signature.abstract.protected'
+								>,
+								public: declaration_member_method_signature_abstract_public as StatedBuild<
+									typeof declaration_member_method_signature_abstract_public,
+									TypeScriptMap,
+									'declaration.member.method.signature.abstract.public'
+								>
+							}
+						),
+						private: declaration_member_method_signature_private as StatedBuild<
+							typeof declaration_member_method_signature_private,
+							TypeScriptMap,
+							'declaration.member.method.signature.private'
+						>,
+						private_name: declaration_member_method_signature_private_name as StatedBuild<
+							typeof declaration_member_method_signature_private_name,
+							TypeScriptMap,
+							'declaration.member.method.signature.private_name'
+						>,
+						protected: declaration_member_method_signature_protected as StatedBuild<
+							typeof declaration_member_method_signature_protected,
+							TypeScriptMap,
+							'declaration.member.method.signature.protected'
+						>,
+						public: declaration_member_method_signature_public as StatedBuild<
+							typeof declaration_member_method_signature_public,
+							TypeScriptMap,
+							'declaration.member.method.signature.public'
+						>,
+						static: Object.assign(
+							declaration_member_method_signature_static as StatedBuild<
+								typeof declaration_member_method_signature_static,
+								TypeScriptMap,
+								'declaration.member.method.signature.static'
+							>,
+							{
+								private: declaration_member_method_signature_static_private as StatedBuild<
+									typeof declaration_member_method_signature_static_private,
+									TypeScriptMap,
+									'declaration.member.method.signature.static.private'
+								>,
+								private_name: declaration_member_method_signature_static_private_name as StatedBuild<
+									typeof declaration_member_method_signature_static_private_name,
+									TypeScriptMap,
+									'declaration.member.method.signature.static.private_name'
+								>,
+								protected: declaration_member_method_signature_static_protected as StatedBuild<
+									typeof declaration_member_method_signature_static_protected,
+									TypeScriptMap,
+									'declaration.member.method.signature.static.protected'
+								>,
+								public: declaration_member_method_signature_static_public as StatedBuild<
+									typeof declaration_member_method_signature_static_public,
+									TypeScriptMap,
+									'declaration.member.method.signature.static.public'
+								>
+							}
+						)
+					}
+				),
 				static: Object.assign(declaration_member_method_static, {
 					private: declaration_member_method_static_private,
 					private_name: declaration_member_method_static_private_name,
@@ -180112,148 +180573,524 @@ export const portableBuild = {
 					public: declaration_member_method_static_public
 				})
 			}),
-			property: Object.assign(declaration_member_property, {
-				definite: Object.assign(declaration_member_property_definite, {
-					private: declaration_member_property_definite_private,
-					private_name: declaration_member_property_definite_private_name,
-					protected: declaration_member_property_definite_protected,
-					public: declaration_member_property_definite_public
-				}),
-				private: declaration_member_property_private,
-				private_name: declaration_member_property_private_name,
-				protected: declaration_member_property_protected,
-				public: declaration_member_property_public,
-				signature: {
-					abstract: Object.assign(declaration_member_property_signature_abstract, {
-						private: declaration_member_property_signature_abstract_private,
-						protected: declaration_member_property_signature_abstract_protected,
-						public: declaration_member_property_signature_abstract_public
-					})
+			property: Object.assign(
+				declaration_member_property as StatedBuild<
+					typeof declaration_member_property,
+					TypeScriptMap,
+					'declaration.member.property'
+				>,
+				{
+					definite: Object.assign(
+						declaration_member_property_definite as StatedBuild<
+							typeof declaration_member_property_definite,
+							TypeScriptMap,
+							'declaration.member.property.definite'
+						>,
+						{
+							private: declaration_member_property_definite_private as StatedBuild<
+								typeof declaration_member_property_definite_private,
+								TypeScriptMap,
+								'declaration.member.property.definite.private'
+							>,
+							private_name: declaration_member_property_definite_private_name as StatedBuild<
+								typeof declaration_member_property_definite_private_name,
+								TypeScriptMap,
+								'declaration.member.property.definite.private_name'
+							>,
+							protected: declaration_member_property_definite_protected as StatedBuild<
+								typeof declaration_member_property_definite_protected,
+								TypeScriptMap,
+								'declaration.member.property.definite.protected'
+							>,
+							public: declaration_member_property_definite_public as StatedBuild<
+								typeof declaration_member_property_definite_public,
+								TypeScriptMap,
+								'declaration.member.property.definite.public'
+							>
+						}
+					),
+					private: declaration_member_property_private as StatedBuild<
+						typeof declaration_member_property_private,
+						TypeScriptMap,
+						'declaration.member.property.private'
+					>,
+					private_name: declaration_member_property_private_name as StatedBuild<
+						typeof declaration_member_property_private_name,
+						TypeScriptMap,
+						'declaration.member.property.private_name'
+					>,
+					protected: declaration_member_property_protected as StatedBuild<
+						typeof declaration_member_property_protected,
+						TypeScriptMap,
+						'declaration.member.property.protected'
+					>,
+					public: declaration_member_property_public as StatedBuild<
+						typeof declaration_member_property_public,
+						TypeScriptMap,
+						'declaration.member.property.public'
+					>,
+					signature: {
+						abstract: Object.assign(
+							declaration_member_property_signature_abstract as StatedBuild<
+								typeof declaration_member_property_signature_abstract,
+								TypeScriptMap,
+								'declaration.member.property.signature.abstract'
+							>,
+							{
+								private: declaration_member_property_signature_abstract_private as StatedBuild<
+									typeof declaration_member_property_signature_abstract_private,
+									TypeScriptMap,
+									'declaration.member.property.signature.abstract.private'
+								>,
+								protected: declaration_member_property_signature_abstract_protected as StatedBuild<
+									typeof declaration_member_property_signature_abstract_protected,
+									TypeScriptMap,
+									'declaration.member.property.signature.abstract.protected'
+								>,
+								public: declaration_member_property_signature_abstract_public as StatedBuild<
+									typeof declaration_member_property_signature_abstract_public,
+									TypeScriptMap,
+									'declaration.member.property.signature.abstract.public'
+								>
+							}
+						)
+					}
 				}
-			}),
+			),
 			signature: {
-				call: declaration_member_signature_call,
-				construct: declaration_member_signature_construct,
-				index: declaration_member_signature_index
+				call: declaration_member_signature_call as StatedBuild<
+					typeof declaration_member_signature_call,
+					TypeScriptMap,
+					'declaration.member.signature.call'
+				>,
+				construct: declaration_member_signature_construct as StatedBuild<
+					typeof declaration_member_signature_construct,
+					TypeScriptMap,
+					'declaration.member.signature.construct'
+				>,
+				index: declaration_member_signature_index as StatedBuild<
+					typeof declaration_member_signature_index,
+					TypeScriptMap,
+					'declaration.member.signature.index'
+				>
 			},
-			static_block: declaration_member_static_block
+			static_block: declaration_member_static_block as StatedBuild<
+				typeof declaration_member_static_block,
+				TypeScriptMap,
+				'declaration.member.static_block'
+			>
 		},
 		module: Object.assign(declaration_module, {
 			external: declaration_module_external,
 			global: declaration_module_global
 		}),
-		parameter: { receiver: declaration_parameter_receiver },
+		parameter: {
+			receiver: declaration_parameter_receiver as StatedBuild<
+				typeof declaration_parameter_receiver,
+				TypeScriptMap,
+				'declaration.parameter.receiver'
+			>
+		},
 		type: {
 			class: declaration_type_class,
 			enum: declaration_type_enum,
 			interface: declaration_type_interface,
 			type_alias: declaration_type_type_alias
 		},
-		type_parameter: declaration_type_parameter,
+		type_parameter: declaration_type_parameter as StatedBuild<
+			typeof declaration_type_parameter,
+			TypeScriptMap,
+			'declaration.type_parameter'
+		>,
 		variable: {
 			constant: declaration_variable_constant,
-			pattern: declaration_variable_pattern,
+			pattern: declaration_variable_pattern as StatedBuild<
+				typeof declaration_variable_pattern,
+				TypeScriptMap,
+				'declaration.variable.pattern'
+			>,
 			reassignable: Object.assign(declaration_variable_reassignable, {
 				function_scoped: declaration_variable_reassignable_function_scoped
 			})
 		}
 	},
-	element: { pair: element_pair, spread: element_spread, template: { substitution: element_template_substitution } },
+	element: {
+		pair: element_pair as StatedBuild<typeof element_pair, TypeScriptMap, 'element.pair'>,
+		spread: element_spread as StatedBuild<typeof element_spread, TypeScriptMap, 'element.spread'>,
+		template: {
+			substitution: element_template_substitution as StatedBuild<
+				typeof element_template_substitution,
+				TypeScriptMap,
+				'element.template.substitution'
+			>
+		}
+	},
 	expression: {
-		assignment: Object.assign(expression_assignment, {
-			compound: {
-				add: expression_assignment_compound_add,
-				and: expression_assignment_compound_and,
-				bitwise_and: expression_assignment_compound_bitwise_and,
-				bitwise_or: expression_assignment_compound_bitwise_or,
-				bitwise_xor: expression_assignment_compound_bitwise_xor,
-				coalesce: expression_assignment_compound_coalesce,
-				divide: expression_assignment_compound_divide,
-				exponent: expression_assignment_compound_exponent,
-				modulo: expression_assignment_compound_modulo,
-				multiply: expression_assignment_compound_multiply,
-				or: expression_assignment_compound_or,
-				shift_left: expression_assignment_compound_shift_left,
-				shift_right: expression_assignment_compound_shift_right,
-				shift_right_unsigned: expression_assignment_compound_shift_right_unsigned,
-				subtract: expression_assignment_compound_subtract
+		assignment: Object.assign(
+			expression_assignment as StatedBuild<typeof expression_assignment, TypeScriptMap, 'expression.assignment'>,
+			{
+				compound: {
+					add: expression_assignment_compound_add as StatedBuild<
+						typeof expression_assignment_compound_add,
+						TypeScriptMap,
+						'expression.assignment.compound.add'
+					>,
+					and: expression_assignment_compound_and as StatedBuild<
+						typeof expression_assignment_compound_and,
+						TypeScriptMap,
+						'expression.assignment.compound.and'
+					>,
+					bitwise_and: expression_assignment_compound_bitwise_and as StatedBuild<
+						typeof expression_assignment_compound_bitwise_and,
+						TypeScriptMap,
+						'expression.assignment.compound.bitwise_and'
+					>,
+					bitwise_or: expression_assignment_compound_bitwise_or as StatedBuild<
+						typeof expression_assignment_compound_bitwise_or,
+						TypeScriptMap,
+						'expression.assignment.compound.bitwise_or'
+					>,
+					bitwise_xor: expression_assignment_compound_bitwise_xor as StatedBuild<
+						typeof expression_assignment_compound_bitwise_xor,
+						TypeScriptMap,
+						'expression.assignment.compound.bitwise_xor'
+					>,
+					coalesce: expression_assignment_compound_coalesce as StatedBuild<
+						typeof expression_assignment_compound_coalesce,
+						TypeScriptMap,
+						'expression.assignment.compound.coalesce'
+					>,
+					divide: expression_assignment_compound_divide as StatedBuild<
+						typeof expression_assignment_compound_divide,
+						TypeScriptMap,
+						'expression.assignment.compound.divide'
+					>,
+					exponent: expression_assignment_compound_exponent as StatedBuild<
+						typeof expression_assignment_compound_exponent,
+						TypeScriptMap,
+						'expression.assignment.compound.exponent'
+					>,
+					modulo: expression_assignment_compound_modulo as StatedBuild<
+						typeof expression_assignment_compound_modulo,
+						TypeScriptMap,
+						'expression.assignment.compound.modulo'
+					>,
+					multiply: expression_assignment_compound_multiply as StatedBuild<
+						typeof expression_assignment_compound_multiply,
+						TypeScriptMap,
+						'expression.assignment.compound.multiply'
+					>,
+					or: expression_assignment_compound_or as StatedBuild<
+						typeof expression_assignment_compound_or,
+						TypeScriptMap,
+						'expression.assignment.compound.or'
+					>,
+					shift_left: expression_assignment_compound_shift_left as StatedBuild<
+						typeof expression_assignment_compound_shift_left,
+						TypeScriptMap,
+						'expression.assignment.compound.shift_left'
+					>,
+					shift_right: expression_assignment_compound_shift_right as StatedBuild<
+						typeof expression_assignment_compound_shift_right,
+						TypeScriptMap,
+						'expression.assignment.compound.shift_right'
+					>,
+					shift_right_unsigned: expression_assignment_compound_shift_right_unsigned as StatedBuild<
+						typeof expression_assignment_compound_shift_right_unsigned,
+						TypeScriptMap,
+						'expression.assignment.compound.shift_right_unsigned'
+					>,
+					subtract: expression_assignment_compound_subtract as StatedBuild<
+						typeof expression_assignment_compound_subtract,
+						TypeScriptMap,
+						'expression.assignment.compound.subtract'
+					>
+				}
 			}
-		}),
-		await: expression_await,
+		),
+		await: expression_await as StatedBuild<typeof expression_await, TypeScriptMap, 'expression.await'>,
 		binary: {
 			arithmetic: {
-				add: expression_binary_arithmetic_add,
-				divide: expression_binary_arithmetic_divide,
-				exponent: expression_binary_arithmetic_exponent,
-				modulo: expression_binary_arithmetic_modulo,
-				multiply: expression_binary_arithmetic_multiply,
-				subtract: expression_binary_arithmetic_subtract
+				add: expression_binary_arithmetic_add as StatedBuild<
+					typeof expression_binary_arithmetic_add,
+					TypeScriptMap,
+					'expression.binary.arithmetic.add'
+				>,
+				divide: expression_binary_arithmetic_divide as StatedBuild<
+					typeof expression_binary_arithmetic_divide,
+					TypeScriptMap,
+					'expression.binary.arithmetic.divide'
+				>,
+				exponent: expression_binary_arithmetic_exponent as StatedBuild<
+					typeof expression_binary_arithmetic_exponent,
+					TypeScriptMap,
+					'expression.binary.arithmetic.exponent'
+				>,
+				modulo: expression_binary_arithmetic_modulo as StatedBuild<
+					typeof expression_binary_arithmetic_modulo,
+					TypeScriptMap,
+					'expression.binary.arithmetic.modulo'
+				>,
+				multiply: expression_binary_arithmetic_multiply as StatedBuild<
+					typeof expression_binary_arithmetic_multiply,
+					TypeScriptMap,
+					'expression.binary.arithmetic.multiply'
+				>,
+				subtract: expression_binary_arithmetic_subtract as StatedBuild<
+					typeof expression_binary_arithmetic_subtract,
+					TypeScriptMap,
+					'expression.binary.arithmetic.subtract'
+				>
 			},
 			bitwise: {
-				and: expression_binary_bitwise_and,
-				or: expression_binary_bitwise_or,
-				xor: expression_binary_bitwise_xor
+				and: expression_binary_bitwise_and as StatedBuild<
+					typeof expression_binary_bitwise_and,
+					TypeScriptMap,
+					'expression.binary.bitwise.and'
+				>,
+				or: expression_binary_bitwise_or as StatedBuild<
+					typeof expression_binary_bitwise_or,
+					TypeScriptMap,
+					'expression.binary.bitwise.or'
+				>,
+				xor: expression_binary_bitwise_xor as StatedBuild<
+					typeof expression_binary_bitwise_xor,
+					TypeScriptMap,
+					'expression.binary.bitwise.xor'
+				>
 			},
-			coalesce: expression_binary_coalesce,
+			coalesce: expression_binary_coalesce as StatedBuild<
+				typeof expression_binary_coalesce,
+				TypeScriptMap,
+				'expression.binary.coalesce'
+			>,
 			comparison: {
-				equal: expression_binary_comparison_equal,
-				greater: expression_binary_comparison_greater,
-				greater_equal: expression_binary_comparison_greater_equal,
-				less: expression_binary_comparison_less,
-				less_equal: expression_binary_comparison_less_equal,
-				loose_equal: expression_binary_comparison_loose_equal,
-				loose_not_equal: expression_binary_comparison_loose_not_equal,
-				not_equal: expression_binary_comparison_not_equal
+				equal: expression_binary_comparison_equal as StatedBuild<
+					typeof expression_binary_comparison_equal,
+					TypeScriptMap,
+					'expression.binary.comparison.equal'
+				>,
+				greater: expression_binary_comparison_greater as StatedBuild<
+					typeof expression_binary_comparison_greater,
+					TypeScriptMap,
+					'expression.binary.comparison.greater'
+				>,
+				greater_equal: expression_binary_comparison_greater_equal as StatedBuild<
+					typeof expression_binary_comparison_greater_equal,
+					TypeScriptMap,
+					'expression.binary.comparison.greater_equal'
+				>,
+				less: expression_binary_comparison_less as StatedBuild<
+					typeof expression_binary_comparison_less,
+					TypeScriptMap,
+					'expression.binary.comparison.less'
+				>,
+				less_equal: expression_binary_comparison_less_equal as StatedBuild<
+					typeof expression_binary_comparison_less_equal,
+					TypeScriptMap,
+					'expression.binary.comparison.less_equal'
+				>,
+				loose_equal: expression_binary_comparison_loose_equal as StatedBuild<
+					typeof expression_binary_comparison_loose_equal,
+					TypeScriptMap,
+					'expression.binary.comparison.loose_equal'
+				>,
+				loose_not_equal: expression_binary_comparison_loose_not_equal as StatedBuild<
+					typeof expression_binary_comparison_loose_not_equal,
+					TypeScriptMap,
+					'expression.binary.comparison.loose_not_equal'
+				>,
+				not_equal: expression_binary_comparison_not_equal as StatedBuild<
+					typeof expression_binary_comparison_not_equal,
+					TypeScriptMap,
+					'expression.binary.comparison.not_equal'
+				>
 			},
-			logical: { and: expression_binary_logical_and, or: expression_binary_logical_or },
-			membership: { in: expression_binary_membership_in, instanceof: expression_binary_membership_instanceof },
+			logical: {
+				and: expression_binary_logical_and as StatedBuild<
+					typeof expression_binary_logical_and,
+					TypeScriptMap,
+					'expression.binary.logical.and'
+				>,
+				or: expression_binary_logical_or as StatedBuild<
+					typeof expression_binary_logical_or,
+					TypeScriptMap,
+					'expression.binary.logical.or'
+				>
+			},
+			membership: {
+				in: expression_binary_membership_in as StatedBuild<
+					typeof expression_binary_membership_in,
+					TypeScriptMap,
+					'expression.binary.membership.in'
+				>,
+				instanceof: expression_binary_membership_instanceof as StatedBuild<
+					typeof expression_binary_membership_instanceof,
+					TypeScriptMap,
+					'expression.binary.membership.instanceof'
+				>
+			},
 			shift: {
-				left: expression_binary_shift_left,
-				right: expression_binary_shift_right,
-				right_unsigned: expression_binary_shift_right_unsigned
+				left: expression_binary_shift_left as StatedBuild<
+					typeof expression_binary_shift_left,
+					TypeScriptMap,
+					'expression.binary.shift.left'
+				>,
+				right: expression_binary_shift_right as StatedBuild<
+					typeof expression_binary_shift_right,
+					TypeScriptMap,
+					'expression.binary.shift.right'
+				>,
+				right_unsigned: expression_binary_shift_right_unsigned as StatedBuild<
+					typeof expression_binary_shift_right_unsigned,
+					TypeScriptMap,
+					'expression.binary.shift.right_unsigned'
+				>
 			}
 		},
-		call: Object.assign(expression_call, {
-			construct: Object.assign(expression_call_construct, { bare: expression_call_construct_bare }),
+		call: Object.assign(expression_call as StatedBuild<typeof expression_call, TypeScriptMap, 'expression.call'>, {
+			construct: Object.assign(
+				expression_call_construct as StatedBuild<
+					typeof expression_call_construct,
+					TypeScriptMap,
+					'expression.call.construct'
+				>,
+				{
+					bare: expression_call_construct_bare as StatedBuild<
+						typeof expression_call_construct_bare,
+						TypeScriptMap,
+						'expression.call.construct.bare'
+					>
+				}
+			),
 			import: expression_call_import,
-			member: expression_call_member,
-			template: expression_call_template
+			member: expression_call_member as StatedBuild<
+				typeof expression_call_member,
+				TypeScriptMap,
+				'expression.call.member'
+			>,
+			template: expression_call_template as StatedBuild<
+				typeof expression_call_template,
+				TypeScriptMap,
+				'expression.call.template'
+			>
 		}),
 		cast: {
-			assertion: Object.assign(expression_cast_assertion, { angle_bracket: expression_cast_assertion_angle_bracket }),
-			non_null: expression_cast_non_null,
-			satisfies: expression_cast_satisfies
+			assertion: Object.assign(
+				expression_cast_assertion as StatedBuild<
+					typeof expression_cast_assertion,
+					TypeScriptMap,
+					'expression.cast.assertion'
+				>,
+				{
+					angle_bracket: expression_cast_assertion_angle_bracket as StatedBuild<
+						typeof expression_cast_assertion_angle_bracket,
+						TypeScriptMap,
+						'expression.cast.assertion.angle_bracket'
+					>
+				}
+			),
+			non_null: expression_cast_non_null as StatedBuild<
+				typeof expression_cast_non_null,
+				TypeScriptMap,
+				'expression.cast.non_null'
+			>,
+			satisfies: expression_cast_satisfies as StatedBuild<
+				typeof expression_cast_satisfies,
+				TypeScriptMap,
+				'expression.cast.satisfies'
+			>
 		},
-		class: expression_class,
-		collection: { list: expression_collection_list, object: expression_collection_object },
-		conditional: expression_conditional,
-		function: expression_function,
-		instantiation: expression_instantiation,
-		interpolation: expression_interpolation,
-		lambda: expression_lambda,
-		member: expression_member,
+		class: expression_class as StatedBuild<typeof expression_class, TypeScriptMap, 'expression.class'>,
+		collection: {
+			list: expression_collection_list as StatedBuild<
+				typeof expression_collection_list,
+				TypeScriptMap,
+				'expression.collection.list'
+			>,
+			object: expression_collection_object as StatedBuild<
+				typeof expression_collection_object,
+				TypeScriptMap,
+				'expression.collection.object'
+			>
+		},
+		conditional: expression_conditional as StatedBuild<
+			typeof expression_conditional,
+			TypeScriptMap,
+			'expression.conditional'
+		>,
+		function: expression_function as StatedBuild<typeof expression_function, TypeScriptMap, 'expression.function'>,
+		instantiation: expression_instantiation as StatedBuild<
+			typeof expression_instantiation,
+			TypeScriptMap,
+			'expression.instantiation'
+		>,
+		interpolation: expression_interpolation as StatedBuild<
+			typeof expression_interpolation,
+			TypeScriptMap,
+			'expression.interpolation'
+		>,
+		lambda: expression_lambda as StatedBuild<typeof expression_lambda, TypeScriptMap, 'expression.lambda'>,
+		member: expression_member as StatedBuild<typeof expression_member, TypeScriptMap, 'expression.member'>,
 		meta: expression_meta,
-		parenthesized: expression_parenthesized,
-		sequence: expression_sequence,
-		subscript: expression_subscript,
+		parenthesized: expression_parenthesized as StatedBuild<
+			typeof expression_parenthesized,
+			TypeScriptMap,
+			'expression.parenthesized'
+		>,
+		sequence: expression_sequence as StatedBuild<typeof expression_sequence, TypeScriptMap, 'expression.sequence'>,
+		subscript: expression_subscript as StatedBuild<typeof expression_subscript, TypeScriptMap, 'expression.subscript'>,
 		unary: {
-			bitwise_not: expression_unary_bitwise_not,
-			delete: expression_unary_delete,
-			negation: expression_unary_negation,
-			not: expression_unary_not,
-			plus: expression_unary_plus,
-			typeof: expression_unary_typeof,
-			void: expression_unary_void
+			bitwise_not: expression_unary_bitwise_not as StatedBuild<
+				typeof expression_unary_bitwise_not,
+				TypeScriptMap,
+				'expression.unary.bitwise_not'
+			>,
+			delete: expression_unary_delete as StatedBuild<
+				typeof expression_unary_delete,
+				TypeScriptMap,
+				'expression.unary.delete'
+			>,
+			negation: expression_unary_negation as StatedBuild<
+				typeof expression_unary_negation,
+				TypeScriptMap,
+				'expression.unary.negation'
+			>,
+			not: expression_unary_not as StatedBuild<typeof expression_unary_not, TypeScriptMap, 'expression.unary.not'>,
+			plus: expression_unary_plus as StatedBuild<typeof expression_unary_plus, TypeScriptMap, 'expression.unary.plus'>,
+			typeof: expression_unary_typeof as StatedBuild<
+				typeof expression_unary_typeof,
+				TypeScriptMap,
+				'expression.unary.typeof'
+			>,
+			void: expression_unary_void as StatedBuild<typeof expression_unary_void, TypeScriptMap, 'expression.unary.void'>
 		},
-		update: { decrement: expression_update_decrement, increment: expression_update_increment },
-		yield: Object.assign(expression_yield, { delegate: expression_yield_delegate })
+		update: {
+			decrement: expression_update_decrement as StatedBuild<
+				typeof expression_update_decrement,
+				TypeScriptMap,
+				'expression.update.decrement'
+			>,
+			increment: expression_update_increment as StatedBuild<
+				typeof expression_update_increment,
+				TypeScriptMap,
+				'expression.update.increment'
+			>
+		},
+		yield: Object.assign(expression_yield as StatedBuild<typeof expression_yield, TypeScriptMap, 'expression.yield'>, {
+			delegate: expression_yield_delegate as StatedBuild<
+				typeof expression_yield_delegate,
+				TypeScriptMap,
+				'expression.yield.delegate'
+			>
+		})
 	},
-	file: file,
+	file: file as StatedBuild<typeof file, TypeScriptMap, 'file'>,
 	identifier: Object.assign(identifier, {
-		computed: identifier_computed,
+		computed: identifier_computed as StatedBuild<typeof identifier_computed, TypeScriptMap, 'identifier.computed'>,
 		qualified: identifier_qualified,
 		receiver: identifier_receiver,
-		simple: identifier_simple,
+		simple: identifier_simple as StatedBuild<typeof identifier_simple, TypeScriptMap, 'identifier.simple'>,
 		super: identifier_super
 	}),
 	literal: {
@@ -180274,87 +181111,262 @@ export const portableBuild = {
 				hex: literal_number_integer_hex,
 				octal: literal_number_integer_octal
 			}),
-			negative: literal_number_negative
+			negative: literal_number_negative as StatedBuild<
+				typeof literal_number_negative,
+				TypeScriptMap,
+				'literal.number.negative'
+			>
 		}),
-		regex: Object.assign(literal_regex, { flags: literal_regex_flags, pattern: literal_regex_pattern }),
-		string: Object.assign(literal_string, {
+		regex: Object.assign(literal_regex as StatedBuild<typeof literal_regex, TypeScriptMap, 'literal.regex'>, {
+			flags: literal_regex_flags,
+			pattern: literal_regex_pattern
+		}),
+		string: Object.assign(literal_string as StatedBuild<typeof literal_string, TypeScriptMap, 'literal.string'>, {
 			escape: literal_string_escape,
-			interpolated: literal_string_interpolated,
+			interpolated: literal_string_interpolated as StatedBuild<
+				typeof literal_string_interpolated,
+				TypeScriptMap,
+				'literal.string.interpolated'
+			>,
 			text: literal_string_text
 		})
 	},
 	pattern: {
-		element: { pair: pattern_element_pair, spread: pattern_element_spread },
+		element: {
+			pair: pattern_element_pair as StatedBuild<typeof pattern_element_pair, TypeScriptMap, 'pattern.element.pair'>,
+			spread: pattern_element_spread as StatedBuild<
+				typeof pattern_element_spread,
+				TypeScriptMap,
+				'pattern.element.spread'
+			>
+		},
 		expression: {
-			collection: { list: pattern_expression_collection_list, object: pattern_expression_collection_object }
+			collection: {
+				list: pattern_expression_collection_list as StatedBuild<
+					typeof pattern_expression_collection_list,
+					TypeScriptMap,
+					'pattern.expression.collection.list'
+				>,
+				object: pattern_expression_collection_object as StatedBuild<
+					typeof pattern_expression_collection_object,
+					TypeScriptMap,
+					'pattern.expression.collection.object'
+				>
+			}
 		}
 	},
 	statement: {
 		block: statement_block,
-		break: statement_break,
-		continue: statement_continue,
+		break: statement_break as StatedBuild<typeof statement_break, TypeScriptMap, 'statement.break'>,
+		continue: statement_continue as StatedBuild<typeof statement_continue, TypeScriptMap, 'statement.continue'>,
 		debugger: statement_debugger,
 		empty: statement_empty,
-		export: Object.assign(statement_export, {
-			assignment: statement_export_assignment,
-			default: statement_export_default
+		export: Object.assign(statement_export as StatedBuild<typeof statement_export, TypeScriptMap, 'statement.export'>, {
+			assignment: statement_export_assignment as StatedBuild<
+				typeof statement_export_assignment,
+				TypeScriptMap,
+				'statement.export.assignment'
+			>,
+			default: statement_export_default as StatedBuild<
+				typeof statement_export_default,
+				TypeScriptMap,
+				'statement.export.default'
+			>
 		}),
-		if: statement_if,
-		import: statement_import,
-		labeled: statement_labeled,
+		if: statement_if as StatedBuild<typeof statement_if, TypeScriptMap, 'statement.if'>,
+		import: statement_import as StatedBuild<typeof statement_import, TypeScriptMap, 'statement.import'>,
+		labeled: statement_labeled as StatedBuild<typeof statement_labeled, TypeScriptMap, 'statement.labeled'>,
 		loop: {
 			counted: statement_loop_counted,
 			do_while: statement_loop_do_while,
 			for_each: Object.assign(statement_loop_for_each, { enumerate: statement_loop_for_each_enumerate }),
 			while: statement_loop_while
 		},
-		return: statement_return,
-		scope: statement_scope,
-		switch: statement_switch,
-		throw: statement_throw,
-		try: statement_try
+		return: statement_return as StatedBuild<typeof statement_return, TypeScriptMap, 'statement.return'>,
+		scope: statement_scope as StatedBuild<typeof statement_scope, TypeScriptMap, 'statement.scope'>,
+		switch: statement_switch as StatedBuild<typeof statement_switch, TypeScriptMap, 'statement.switch'>,
+		throw: statement_throw as StatedBuild<typeof statement_throw, TypeScriptMap, 'statement.throw'>,
+		try: statement_try as StatedBuild<typeof statement_try, TypeScriptMap, 'statement.try'>
 	},
 	type: {
-		declaration: { type_parameter: type_declaration_type_parameter },
+		declaration: {
+			type_parameter: type_declaration_type_parameter as StatedBuild<
+				typeof type_declaration_type_parameter,
+				TypeScriptMap,
+				'type.declaration.type_parameter'
+			>
+		},
 		element: {
-			spread: type_element_spread,
-			tuple: { member: Object.assign(type_element_tuple_member, { optional: type_element_tuple_member_optional }) }
+			spread: type_element_spread as StatedBuild<typeof type_element_spread, TypeScriptMap, 'type.element.spread'>,
+			tuple: {
+				member: Object.assign(
+					type_element_tuple_member as StatedBuild<
+						typeof type_element_tuple_member,
+						TypeScriptMap,
+						'type.element.tuple.member'
+					>,
+					{
+						optional: type_element_tuple_member_optional as StatedBuild<
+							typeof type_element_tuple_member_optional,
+							TypeScriptMap,
+							'type.element.tuple.member.optional'
+						>
+					}
+				)
+			}
 		},
 		expression: {
-			binary: { logical: { and: type_expression_binary_logical_and, or: type_expression_binary_logical_or } },
-			call: { import: type_expression_call_import },
+			binary: {
+				logical: {
+					and: type_expression_binary_logical_and as StatedBuild<
+						typeof type_expression_binary_logical_and,
+						TypeScriptMap,
+						'type.expression.binary.logical.and'
+					>,
+					or: type_expression_binary_logical_or as StatedBuild<
+						typeof type_expression_binary_logical_or,
+						TypeScriptMap,
+						'type.expression.binary.logical.or'
+					>
+				}
+			},
+			call: {
+				import: type_expression_call_import as StatedBuild<
+					typeof type_expression_call_import,
+					TypeScriptMap,
+					'type.expression.call.import'
+				>
+			},
 			collection: {
-				list: type_expression_collection_list,
-				object: type_expression_collection_object,
-				tuple: type_expression_collection_tuple
+				list: type_expression_collection_list as StatedBuild<
+					typeof type_expression_collection_list,
+					TypeScriptMap,
+					'type.expression.collection.list'
+				>,
+				object: type_expression_collection_object as StatedBuild<
+					typeof type_expression_collection_object,
+					TypeScriptMap,
+					'type.expression.collection.object'
+				>,
+				tuple: type_expression_collection_tuple as StatedBuild<
+					typeof type_expression_collection_tuple,
+					TypeScriptMap,
+					'type.expression.collection.tuple'
+				>
 			},
 			comprehension: {
-				map: Object.assign(type_expression_comprehension_map, {
-					mutable: Object.assign(type_expression_comprehension_map_mutable, {
-						optional: type_expression_comprehension_map_mutable_optional,
-						required: type_expression_comprehension_map_mutable_required
-					}),
-					optional: type_expression_comprehension_map_optional,
-					readonly: Object.assign(type_expression_comprehension_map_readonly, {
-						optional: type_expression_comprehension_map_readonly_optional,
-						required: type_expression_comprehension_map_readonly_required
-					}),
-					required: type_expression_comprehension_map_required
-				})
+				map: Object.assign(
+					type_expression_comprehension_map as StatedBuild<
+						typeof type_expression_comprehension_map,
+						TypeScriptMap,
+						'type.expression.comprehension.map'
+					>,
+					{
+						mutable: Object.assign(
+							type_expression_comprehension_map_mutable as StatedBuild<
+								typeof type_expression_comprehension_map_mutable,
+								TypeScriptMap,
+								'type.expression.comprehension.map.mutable'
+							>,
+							{
+								optional: type_expression_comprehension_map_mutable_optional as StatedBuild<
+									typeof type_expression_comprehension_map_mutable_optional,
+									TypeScriptMap,
+									'type.expression.comprehension.map.mutable.optional'
+								>,
+								required: type_expression_comprehension_map_mutable_required as StatedBuild<
+									typeof type_expression_comprehension_map_mutable_required,
+									TypeScriptMap,
+									'type.expression.comprehension.map.mutable.required'
+								>
+							}
+						),
+						optional: type_expression_comprehension_map_optional as StatedBuild<
+							typeof type_expression_comprehension_map_optional,
+							TypeScriptMap,
+							'type.expression.comprehension.map.optional'
+						>,
+						readonly: Object.assign(
+							type_expression_comprehension_map_readonly as StatedBuild<
+								typeof type_expression_comprehension_map_readonly,
+								TypeScriptMap,
+								'type.expression.comprehension.map.readonly'
+							>,
+							{
+								optional: type_expression_comprehension_map_readonly_optional as StatedBuild<
+									typeof type_expression_comprehension_map_readonly_optional,
+									TypeScriptMap,
+									'type.expression.comprehension.map.readonly.optional'
+								>,
+								required: type_expression_comprehension_map_readonly_required as StatedBuild<
+									typeof type_expression_comprehension_map_readonly_required,
+									TypeScriptMap,
+									'type.expression.comprehension.map.readonly.required'
+								>
+							}
+						),
+						required: type_expression_comprehension_map_required as StatedBuild<
+							typeof type_expression_comprehension_map_required,
+							TypeScriptMap,
+							'type.expression.comprehension.map.required'
+						>
+					}
+				)
 			},
-			conditional: type_expression_conditional,
-			function: Object.assign(type_expression_function, { constructor: type_expression_function_constructor }),
-			instantiation: type_expression_instantiation,
-			parenthesized: type_expression_parenthesized,
-			subscript: type_expression_subscript,
+			conditional: type_expression_conditional as StatedBuild<
+				typeof type_expression_conditional,
+				TypeScriptMap,
+				'type.expression.conditional'
+			>,
+			function: Object.assign(
+				type_expression_function as StatedBuild<
+					typeof type_expression_function,
+					TypeScriptMap,
+					'type.expression.function'
+				>,
+				{
+					constructor: type_expression_function_constructor as StatedBuild<
+						typeof type_expression_function_constructor,
+						TypeScriptMap,
+						'type.expression.function.constructor'
+					>
+				}
+			),
+			instantiation: type_expression_instantiation as StatedBuild<
+				typeof type_expression_instantiation,
+				TypeScriptMap,
+				'type.expression.instantiation'
+			>,
+			parenthesized: type_expression_parenthesized as StatedBuild<
+				typeof type_expression_parenthesized,
+				TypeScriptMap,
+				'type.expression.parenthesized'
+			>,
+			subscript: type_expression_subscript as StatedBuild<
+				typeof type_expression_subscript,
+				TypeScriptMap,
+				'type.expression.subscript'
+			>,
 			unary: {
-				keyof: type_expression_unary_keyof,
-				readonly: type_expression_unary_readonly,
-				typeof: type_expression_unary_typeof,
+				keyof: type_expression_unary_keyof as StatedBuild<
+					typeof type_expression_unary_keyof,
+					TypeScriptMap,
+					'type.expression.unary.keyof'
+				>,
+				readonly: type_expression_unary_readonly as StatedBuild<
+					typeof type_expression_unary_readonly,
+					TypeScriptMap,
+					'type.expression.unary.readonly'
+				>,
+				typeof: type_expression_unary_typeof as StatedBuild<
+					typeof type_expression_unary_typeof,
+					TypeScriptMap,
+					'type.expression.unary.typeof'
+				>,
 				unique: type_expression_unary_unique
 			}
 		},
-		predicate: type_predicate,
+		predicate: type_predicate as StatedBuild<typeof type_predicate, TypeScriptMap, 'type.predicate'>,
 		primitive: Object.assign(type_primitive, {
 			boolean: type_primitive_boolean,
 			floating: { float64: type_primitive_floating_float64 },
@@ -180368,6 +181380,6 @@ export const portableBuild = {
 			void: type_primitive_void
 		}),
 		receiver: type_receiver,
-		template: type_template
+		template: type_template as StatedBuild<typeof type_template, TypeScriptMap, 'type.template'>
 	}
 };

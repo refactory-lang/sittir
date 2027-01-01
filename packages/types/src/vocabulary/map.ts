@@ -13,6 +13,8 @@ export interface GrammarMap {
 	readonly tails: object;
 	readonly bareTexts: object;
 	readonly onlyTexts: object;
+	readonly refusedWords: object;
+	readonly rootRefusedWords: object;
 }
 
 export interface Contract<F extends object> extends GrammarMap {
@@ -29,6 +31,8 @@ export interface Contract<F extends object> extends GrammarMap {
 	readonly tails: {};
 	readonly bareTexts: {};
 	readonly onlyTexts: {};
+	readonly refusedWords: {};
+	readonly rootRefusedWords: {};
 }
 
 export interface Paths<G extends GrammarMap> {}

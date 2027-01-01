@@ -31,7 +31,7 @@ import { soleSlotFacts, type SoleSlotFacts } from '../compiler/model/shared.ts';
 import { fromBareInput, transparentWrapperContentSlot } from '../compiler/model/shared.ts';
 import { registeredSlots } from '../compiler/model/shared.ts';
 import { classifyFactoryShape, resolveSingleFieldFactorySlot, bareTextSlot, classifyFromEmission } from '../compiler/model/shared.ts';
-import { admitStatement, heldArgumentsType, heldNodeCast, childElementType, foldBuiltType, foldItemsBuiltType, separatedListSurface, spellingTypeOf, listOptionKeys, reservedWordTypeOf, spellingKeysOf, storedSlotType } from './factories.ts';
+import { admitStatement, heldArgumentsType, heldNodeCast, childElementType, foldBuiltType, foldItemsBuiltType, foldSlotsOf, separatedListSurface, spellingTypeOf, listOptionKeys, nameWordTypesOf, reservedWordTypeOf, spellingKeysOf, storedSlotType } from './factories.ts';
 import { hoistedListKind, holdsOwnKind, nestsInArray } from '../compiler/model/held-lists.ts';
 import { listSpreadTarget } from '../compiler/model/factories.ts';
 import { defaultFormOf, pinnedPropertiesOf } from '../compiler/model/refine-forms.ts';
@@ -98,7 +98,7 @@ const ARGS_HELPER = [
 ].join('\n');
 
 const TYPES_IMPORT_ALWAYS = 'AnyUntypedNode';
-const TYPES_IMPORT_OPTIONAL = ['Admit', 'BareArray', 'BareNodesAt', 'LooseValue', ...LIST_ROW_TYPES, 'RefusedWordsAt', 'ShadowedTextsAt', 'NonEmptyArray', 'NumberBeside', 'NumericInput', 'PlainBuilders', 'RefuseUndeclared', 'RefusingArgument', 'RefusingInput', 'WidenSlots', 'SiblingLeadRefusal', 'ShadowsTexts', 'StartingWith', 'CoercedSpelling', 'WithSpelling', 'SupertypeSurface', 'FoldItems', 'FoldGiven', 'FoldBuilt', 'NameGiven', 'NameTextHeld', 'NamesHeld', 'NamesInParts', 'LeafLiteral', 'NamesFromText', 'NoMoreNames', 'SeveralNames', 'SpreadNames'] as const;
+const TYPES_IMPORT_OPTIONAL = ['Admit', 'BareArray', 'BareNodesAt', 'LooseValue', ...LIST_ROW_TYPES, 'RefusedWordsAt', 'ShadowedTextsAt', 'NonEmptyArray', 'NumberBeside', 'NumericInput', 'PlainBuilders', 'RefuseUndeclared', 'RefusingArgument', 'RefusingInput', 'WidenSlots', 'SiblingLeadRefusal', 'ShadowsTexts', 'StartingWith', 'CoercedSpelling', 'WithSpelling', 'SupertypeSurface', 'FoldItems', 'FoldGiven', 'FoldBuilt', 'NameTextHeld', 'NamesBuilt', 'NamesInParts', 'LeafLiteral', 'NamesFromText', 'NameWordsAt', 'NoMoreNames', 'RefuseNames', 'SeveralNames', 'SpreadNames'] as const;
 
 export function importsOf(source: string, typeOnly: boolean, names: readonly [string, ...string[]]): ModuleImport {
 	const [first, ...rest] = names;
@@ -308,7 +308,7 @@ function namePartsType({ mark, alone }: NameText, longer: boolean): TypeExpressi
 	return least === 1 && longer ? undefined : genericType('NamesInParts', literalType(mark), literalType(least), longer ? predefinedType('number') : literalType(2));
 }
 
-const nameSlotsType = ({ qualifier, name }: NameText, id: string): string => `${asciiJson(qualifier.propertyName)}, ${asciiJson(name.propertyName)}, ${id}, T.FoldFacts`;
+const nameSlotsType = ({ qualifier, name, alone }: NameText, id: string): string => `${asciiJson(qualifier.propertyName)}, ${asciiJson(name.propertyName)}, ${id}, T.FoldFacts${alone === 'the name' ? ', true' : ''}`;
 
 function nameTextReads(node: AssembledNode, text: NameText, nodeMap: NodeMap): string[] {
 	const { name, qualifier, mark, markSlot, alone } = text;
@@ -421,7 +421,7 @@ function emitBranchFrom(
 			: refusal !== undefined
 				? { typeParams: [inputGeneric], params: [inputParam(refused(refusal, numericRefusal)), ...optionsParams], returnType: widest }
 				: { typeParams: [], params: [inputParam(looseType(node.typeName)), ...optionsParams], returnType: widest };
-	const foldBuilt = spelledType === undefined ? foldBuiltType(node, canDirectFactoryCall ? { shape: 'value', param: 'I' } : { shape: 'config', param: nameText === undefined ? 'I' : nameText.alone === 'the name' ? `NameGiven<I, ${asciiJson(nameText.mark)}>` : `NameTextHeld<I, ${asciiJson(nameText.mark)}, ${nameSlotsType(nameText, kindDiscriminantExpr(node.kind, nodeMap, kindEntries))}>`, direct: directSlot }, nodeMap, kindEntries) : undefined;
+	const foldBuilt = spelledType === undefined ? foldBuiltType(node, canDirectFactoryCall ? { shape: 'value', param: 'I' } : { shape: 'config', param: nameText === undefined ? 'I' : `NameTextHeld<I, ${asciiJson(nameText.mark)}, ${nameSlotsType(nameText, kindDiscriminantExpr(node.kind, nodeMap, kindEntries))}>`, direct: directSlot }, nodeMap, kindEntries) : undefined;
 	const spreadTarget = canDirectFactoryCall ? listSpreadTarget(node, nodeMap, kindEntries) : null;
 	const bound = printTypeExpression(qualifiedIdentifier(`T.${typeName}`, 'Bound'));
 	const asBound = foldBuilt === undefined || spreadTarget === null ? '' : ` as unknown as ${bound}`;
@@ -981,22 +981,21 @@ function emitNamesFrom(node: LeafFromNode, ctx: CoercerCtx): FunctionItem | unde
 	const namesType = (type: string): TypeExpression => genericType(type, given, ...(names.most === undefined ? [] : [literalType(names.most)]));
 	const reserved = reservedWordTypeOf(node, ctx.nodeMap);
 	const id = kindDiscriminantExpr(names.node.kind, ctx.nodeMap, ctx.kindEntries);
-	const folded = names.alone === 'the name' ? undefined : foldBuiltType(names.node, { shape: 'config', param: `NamesHeld<A, ${nameSlotsType(names, id)}>` }, ctx.nodeMap, ctx.kindEntries);
-	const narrowed = folded === undefined ? undefined : verbatimType(folded);
+	const several = foldSlotsOf(names.node, ctx.nodeMap).length === 0 ? built : verbatimType(`NamesBuilt<A, ${printTypeExpression(built)}, ${nameSlotsType(names, id)}>`);
 	const refusedWords = reserved === undefined ? undefined : qualifiedIdentifier('F', reserved);
+	const [firstWords, laterWords] = nameWordTypesOf(names, (typeName) => qualifiedIdentifier('T', typeName));
+	const refusal = genericType('RefuseNames', typeIdentifier('A'), firstWords, laterWords);
 	countCoercer(ctx, name, node.kind, Infinity);
 	return functionItem('leaf text', {
 		name,
 		overloads: [
-			narrowed === undefined
-				? { typeParams: [], params: [{ label: 'names', rest: true, type: namesType('SeveralNames') }], returnType: built }
-				: { typeParams: [{ name: 'A', constraint: namesType('SeveralNames') }], params: [{ label: 'names', rest: true, type: typeIdentifier('A') }], returnType: narrowed },
-			{ typeParams: [{ name: 'A', constraint: namesType('NamesFromText') }], params: [{ label: 'names', rest: true, type: typeIdentifier('A'), refusal: genericType('SpreadNames', typeIdentifier('A')) }], returnType: either },
+			{ typeParams: [{ name: 'A', constraint: namesType('SeveralNames') }], params: [{ label: 'names', rest: true, type: typeIdentifier('A'), refusal }], returnType: several },
+			{ typeParams: [{ name: 'A', constraint: namesType('NamesFromText') }], params: [{ label: 'names', rest: true, type: typeIdentifier('A'), refusal: intersectionType(genericType('SpreadNames', typeIdentifier('A')), refusal) }], returnType: either },
 			{
 				typeParams: [{ name: 'W', const: true, constraint: predefinedType('string') }],
 				params: [
 					{ label: 'text', type: refusedWords === undefined ? typeIdentifier('W') : genericType('Exclude', typeIdentifier('W'), refusedWords) },
-					{ label: 'none', rest: true, type: arrayType(genericType('NoMoreNames', refusedWords ?? predefinedType('never'))) }
+					{ label: 'none', rest: true, type: arrayType(genericType('NoMoreNames', refusedWords ?? predefinedType('never'), firstWords, laterWords)) }
 				],
 				returnType: genericType('LeafLiteral', lookupType(qualifiedIdentifier(`T.${node.typeName}`, 'Bound'), literalType('$type')), typeIdentifier('W'))
 			}

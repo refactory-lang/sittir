@@ -4,15 +4,27 @@ import type {
 	ArmInput,
 	BuildInput,
 	PathInput,
+	PathWords,
+	StatedBuild,
 	StatedInput,
 	TailInput,
 	Text,
 	WrappedBuild
 } from '@semmetree/types/vocabulary';
 import type { RustMap } from './map.js';
-import type { NarrowingMember, NamesFromText, SeveralNames, SpreadNames, SupertypeSurface } from '@semmetree/types';
+import type {
+	NarrowingMember,
+	NamesBuilt,
+	NamesFromText,
+	NamesStated,
+	RefuseNames,
+	SeveralNames,
+	SpreadNames,
+	SupertypeSurface
+} from '@semmetree/types';
 import type { BoundByKindId } from '../types.js';
 import type {
+	FoldFacts,
 	ScopedIdentifier,
 	ScopedTypeIdentifier,
 	ScopedTypeIdentifierInExpressionPosition,
@@ -211489,7 +211501,7 @@ const type_primitive_string$76 = (input: PathInput<RustMap, 'type.primitive.stri
 	return 76;
 };
 function attribute<const I>(
-	input: StatedInput<I, ArmInput<PathInput<RustMap, 'attribute'>, attribute$Slots>>
+	input: StatedInput<I, ArmInput<PathInput<RustMap, 'attribute'>, attribute$Slots>, RustMap, 'attribute'>
 ): WrappedBuild<I, never, 'inner', ReturnType<typeof b.attribute>, ReturnType<typeof b.innerAttributeItem>>;
 function attribute(input: ArmInput<PathInput<RustMap, 'attribute'>, attribute$Slots>) {
 	refuseOtherPath('attribute', input);
@@ -213291,7 +213303,12 @@ const expression_call = (
 };
 counted(expression_call, 1);
 function expression_call_macro<const I>(
-	input: StatedInput<I, ArmInput<PathInput<RustMap, 'expression.call.macro'>, expression_call_macro$Slots>>
+	input: StatedInput<
+		I,
+		ArmInput<PathInput<RustMap, 'expression.call.macro'>, expression_call_macro$Slots>,
+		RustMap,
+		'expression.call.macro'
+	>
 ): WrappedBuild<
 	I,
 	never,
@@ -213536,12 +213553,26 @@ const identifier_lifetime = (input: PathInput<RustMap, 'identifier.lifetime'>): 
 	return identifier_lifetime$240(input);
 };
 counted(identifier_lifetime, 1);
-const identifier_qualified = (
-	input: ArmInput<PathInput<RustMap, 'identifier.qualified'>, identifier_qualified$Slots>
-): SupertypeSurface<ScopedIdentifier, BoundByKindId> => {
+function identifier_qualified<const I>(
+	input: StatedInput<
+		I,
+		ArmInput<PathInput<RustMap, 'identifier.qualified'>, identifier_qualified$Slots>,
+		RustMap,
+		'identifier.qualified'
+	>
+): NamesBuilt<
+	NamesStated<I, 'qualifier', 'name'>,
+	SupertypeSurface<ScopedIdentifier, BoundByKindId>,
+	'qualifier',
+	'name',
+	SupertypeSurface<ScopedIdentifier, BoundByKindId>['$type'],
+	FoldFacts
+>;
+function identifier_qualified(input: ArmInput<PathInput<RustMap, 'identifier.qualified'>, identifier_qualified$Slots>) {
 	refuseOtherPath('identifier.qualified', input);
 	return identifier_qualified$263(input);
-};
+}
+
 counted(identifier_qualified, 1);
 const identifier_receiver = (input: PathInput<RustMap, 'identifier.receiver'>) => {
 	refuseOtherPath('identifier.receiver', input, ['self']);
@@ -214562,11 +214593,34 @@ type identifier$Name =
 			}
 	  >
 	| ReturnType<typeof identifier_simple>;
-function identifier(...names: SeveralNames<identifier$Name>): ReturnType<typeof identifier_qualified>;
+function identifier<A extends SeveralNames<identifier$Name>>(
+	...names: A &
+		RefuseNames<
+			A,
+			PathWords<RustMap, 'identifier.qualified', 'qualifier'>,
+			PathWords<RustMap, 'identifier.qualified', 'name'>
+		>
+): NamesBuilt<
+	A,
+	ReturnType<typeof identifier_qualified>,
+	'qualifier',
+	'name',
+	ReturnType<typeof identifier_qualified>['$type'],
+	FoldFacts
+>;
 function identifier<A extends NamesFromText<identifier$Name>>(
-	...names: A & SpreadNames<A>
+	...names: A &
+		SpreadNames<A> &
+		RefuseNames<
+			A,
+			PathWords<RustMap, 'identifier.qualified', 'qualifier'>,
+			PathWords<RustMap, 'identifier.qualified', 'name'>
+		>
 ): ReturnType<typeof identifier_simple> | ReturnType<typeof identifier_qualified>;
-function identifier(input: PathInput<RustMap, 'identifier'>, ...none: never[]): ReturnType<typeof identifier_simple>;
+function identifier<const I>(
+	input: StatedInput<I, PathInput<RustMap, 'identifier'>, RustMap, 'identifier'>,
+	...none: never[]
+): ReturnType<typeof identifier_simple>;
 function identifier(input: PathInput<RustMap, 'identifier'> | identifier$Name, ...more: any[]) {
 	if (more.length > 0)
 		return nameOfParts('identifier', [input, ...more], [1, 129, 130, 504], (qualifier, name) =>
@@ -214593,411 +214647,1574 @@ counted(literal_number, 1);
 export const portableBuild = {
 	attribute: attribute,
 	clause: {
-		bounds: { higher_ranked: clause_bounds_higher_ranked, removed: clause_bounds_removed, use: clause_bounds_use },
-		case: { match: clause_case_match },
-		import: {
-			list: Object.assign(clause_import_list, { scoped: clause_import_list_scoped }),
-			wildcard: clause_import_wildcard
+		bounds: {
+			higher_ranked: clause_bounds_higher_ranked as StatedBuild<
+				typeof clause_bounds_higher_ranked,
+				RustMap,
+				'clause.bounds.higher_ranked'
+			>,
+			removed: clause_bounds_removed as StatedBuild<typeof clause_bounds_removed, RustMap, 'clause.bounds.removed'>,
+			use: clause_bounds_use as StatedBuild<typeof clause_bounds_use, RustMap, 'clause.bounds.use'>
 		},
-		let: Object.assign(clause_let, { chain: clause_let_chain })
+		case: { match: clause_case_match as StatedBuild<typeof clause_case_match, RustMap, 'clause.case.match'> },
+		import: {
+			list: Object.assign(clause_import_list as StatedBuild<typeof clause_import_list, RustMap, 'clause.import.list'>, {
+				scoped: clause_import_list_scoped as StatedBuild<
+					typeof clause_import_list_scoped,
+					RustMap,
+					'clause.import.list.scoped'
+				>
+			}),
+			wildcard: clause_import_wildcard as StatedBuild<typeof clause_import_wildcard, RustMap, 'clause.import.wildcard'>
+		},
+		let: Object.assign(clause_let as StatedBuild<typeof clause_let, RustMap, 'clause.let'>, {
+			chain: clause_let_chain as StatedBuild<typeof clause_let_chain, RustMap, 'clause.let.chain'>
+		})
 	},
 	comment: {
 		block: Object.assign(comment_block, { doc: Object.assign(comment_block_doc, { inner: comment_block_doc_inner }) }),
 		line: Object.assign(comment_line, { doc: Object.assign(comment_line_doc, { inner: comment_line_doc_inner }) })
 	},
 	declaration: {
-		constant: Object.assign(declaration_constant, {
-			private: declaration_constant_private,
-			public: Object.assign(declaration_constant_public, {
-				internal: declaration_constant_public_internal,
-				restricted: declaration_constant_public_restricted
-			})
-		}),
-		extension: declaration_extension,
-		function: Object.assign(declaration_function, {
-			extern: Object.assign(declaration_function_extern, {
-				private: declaration_function_extern_private,
-				public: Object.assign(declaration_function_extern_public, {
-					internal: declaration_function_extern_public_internal,
-					restricted: declaration_function_extern_public_restricted
-				})
-			}),
-			private: declaration_function_private,
-			public: Object.assign(declaration_function_public, {
-				internal: declaration_function_public_internal,
-				restricted: declaration_function_public_restricted
-			}),
-			signature: Object.assign(declaration_function_signature, {
-				extern: Object.assign(declaration_function_signature_extern, {
-					private: declaration_function_signature_extern_private,
-					public: Object.assign(declaration_function_signature_extern_public, {
-						internal: declaration_function_signature_extern_public_internal,
-						restricted: declaration_function_signature_extern_public_restricted
-					})
-				}),
-				private: declaration_function_signature_private,
-				public: Object.assign(declaration_function_signature_public, {
-					internal: declaration_function_signature_public_internal,
-					restricted: declaration_function_signature_public_restricted
-				})
-			})
-		}),
+		constant: Object.assign(
+			declaration_constant as StatedBuild<typeof declaration_constant, RustMap, 'declaration.constant'>,
+			{
+				private: declaration_constant_private as StatedBuild<
+					typeof declaration_constant_private,
+					RustMap,
+					'declaration.constant.private'
+				>,
+				public: Object.assign(
+					declaration_constant_public as StatedBuild<
+						typeof declaration_constant_public,
+						RustMap,
+						'declaration.constant.public'
+					>,
+					{
+						internal: declaration_constant_public_internal as StatedBuild<
+							typeof declaration_constant_public_internal,
+							RustMap,
+							'declaration.constant.public.internal'
+						>,
+						restricted: declaration_constant_public_restricted as StatedBuild<
+							typeof declaration_constant_public_restricted,
+							RustMap,
+							'declaration.constant.public.restricted'
+						>
+					}
+				)
+			}
+		),
+		extension: declaration_extension as StatedBuild<typeof declaration_extension, RustMap, 'declaration.extension'>,
+		function: Object.assign(
+			declaration_function as StatedBuild<typeof declaration_function, RustMap, 'declaration.function'>,
+			{
+				extern: Object.assign(
+					declaration_function_extern as StatedBuild<
+						typeof declaration_function_extern,
+						RustMap,
+						'declaration.function.extern'
+					>,
+					{
+						private: declaration_function_extern_private as StatedBuild<
+							typeof declaration_function_extern_private,
+							RustMap,
+							'declaration.function.extern.private'
+						>,
+						public: Object.assign(
+							declaration_function_extern_public as StatedBuild<
+								typeof declaration_function_extern_public,
+								RustMap,
+								'declaration.function.extern.public'
+							>,
+							{
+								internal: declaration_function_extern_public_internal as StatedBuild<
+									typeof declaration_function_extern_public_internal,
+									RustMap,
+									'declaration.function.extern.public.internal'
+								>,
+								restricted: declaration_function_extern_public_restricted as StatedBuild<
+									typeof declaration_function_extern_public_restricted,
+									RustMap,
+									'declaration.function.extern.public.restricted'
+								>
+							}
+						)
+					}
+				),
+				private: declaration_function_private as StatedBuild<
+					typeof declaration_function_private,
+					RustMap,
+					'declaration.function.private'
+				>,
+				public: Object.assign(
+					declaration_function_public as StatedBuild<
+						typeof declaration_function_public,
+						RustMap,
+						'declaration.function.public'
+					>,
+					{
+						internal: declaration_function_public_internal as StatedBuild<
+							typeof declaration_function_public_internal,
+							RustMap,
+							'declaration.function.public.internal'
+						>,
+						restricted: declaration_function_public_restricted as StatedBuild<
+							typeof declaration_function_public_restricted,
+							RustMap,
+							'declaration.function.public.restricted'
+						>
+					}
+				),
+				signature: Object.assign(
+					declaration_function_signature as StatedBuild<
+						typeof declaration_function_signature,
+						RustMap,
+						'declaration.function.signature'
+					>,
+					{
+						extern: Object.assign(
+							declaration_function_signature_extern as StatedBuild<
+								typeof declaration_function_signature_extern,
+								RustMap,
+								'declaration.function.signature.extern'
+							>,
+							{
+								private: declaration_function_signature_extern_private as StatedBuild<
+									typeof declaration_function_signature_extern_private,
+									RustMap,
+									'declaration.function.signature.extern.private'
+								>,
+								public: Object.assign(
+									declaration_function_signature_extern_public as StatedBuild<
+										typeof declaration_function_signature_extern_public,
+										RustMap,
+										'declaration.function.signature.extern.public'
+									>,
+									{
+										internal: declaration_function_signature_extern_public_internal as StatedBuild<
+											typeof declaration_function_signature_extern_public_internal,
+											RustMap,
+											'declaration.function.signature.extern.public.internal'
+										>,
+										restricted: declaration_function_signature_extern_public_restricted as StatedBuild<
+											typeof declaration_function_signature_extern_public_restricted,
+											RustMap,
+											'declaration.function.signature.extern.public.restricted'
+										>
+									}
+								)
+							}
+						),
+						private: declaration_function_signature_private as StatedBuild<
+							typeof declaration_function_signature_private,
+							RustMap,
+							'declaration.function.signature.private'
+						>,
+						public: Object.assign(
+							declaration_function_signature_public as StatedBuild<
+								typeof declaration_function_signature_public,
+								RustMap,
+								'declaration.function.signature.public'
+							>,
+							{
+								internal: declaration_function_signature_public_internal as StatedBuild<
+									typeof declaration_function_signature_public_internal,
+									RustMap,
+									'declaration.function.signature.public.internal'
+								>,
+								restricted: declaration_function_signature_public_restricted as StatedBuild<
+									typeof declaration_function_signature_public_restricted,
+									RustMap,
+									'declaration.function.signature.public.restricted'
+								>
+							}
+						)
+					}
+				)
+			}
+		),
 		import: {
-			package: Object.assign(declaration_import_package, {
-				private: declaration_import_package_private,
-				public: Object.assign(declaration_import_package_public, {
-					internal: declaration_import_package_public_internal,
-					restricted: declaration_import_package_public_restricted
-				})
-			}),
-			specifier: declaration_import_specifier
+			package: Object.assign(
+				declaration_import_package as StatedBuild<
+					typeof declaration_import_package,
+					RustMap,
+					'declaration.import.package'
+				>,
+				{
+					private: declaration_import_package_private as StatedBuild<
+						typeof declaration_import_package_private,
+						RustMap,
+						'declaration.import.package.private'
+					>,
+					public: Object.assign(
+						declaration_import_package_public as StatedBuild<
+							typeof declaration_import_package_public,
+							RustMap,
+							'declaration.import.package.public'
+						>,
+						{
+							internal: declaration_import_package_public_internal as StatedBuild<
+								typeof declaration_import_package_public_internal,
+								RustMap,
+								'declaration.import.package.public.internal'
+							>,
+							restricted: declaration_import_package_public_restricted as StatedBuild<
+								typeof declaration_import_package_public_restricted,
+								RustMap,
+								'declaration.import.package.public.restricted'
+							>
+						}
+					)
+				}
+			),
+			specifier: declaration_import_specifier as StatedBuild<
+				typeof declaration_import_specifier,
+				RustMap,
+				'declaration.import.specifier'
+			>
 		},
-		macro: Object.assign(declaration_macro, {
-			brace: declaration_macro_brace,
-			bracket: declaration_macro_bracket,
-			paren: declaration_macro_paren
+		macro: Object.assign(declaration_macro as StatedBuild<typeof declaration_macro, RustMap, 'declaration.macro'>, {
+			brace: declaration_macro_brace as StatedBuild<typeof declaration_macro_brace, RustMap, 'declaration.macro.brace'>,
+			bracket: declaration_macro_bracket as StatedBuild<
+				typeof declaration_macro_bracket,
+				RustMap,
+				'declaration.macro.bracket'
+			>,
+			paren: declaration_macro_paren as StatedBuild<typeof declaration_macro_paren, RustMap, 'declaration.macro.paren'>
 		}),
 		member: {
-			enum_member: Object.assign(declaration_member_enum_member, {
-				private: declaration_member_enum_member_private,
-				public: Object.assign(declaration_member_enum_member_public, {
-					internal: declaration_member_enum_member_public_internal,
-					restricted: declaration_member_enum_member_public_restricted
-				}),
-				struct: Object.assign(declaration_member_enum_member_struct, {
-					private: declaration_member_enum_member_struct_private,
-					public: Object.assign(declaration_member_enum_member_struct_public, {
-						internal: declaration_member_enum_member_struct_public_internal,
-						restricted: declaration_member_enum_member_struct_public_restricted
-					})
-				}),
-				tuple: Object.assign(declaration_member_enum_member_tuple, {
-					private: declaration_member_enum_member_tuple_private,
-					public: Object.assign(declaration_member_enum_member_tuple_public, {
-						internal: declaration_member_enum_member_tuple_public_internal,
-						restricted: declaration_member_enum_member_tuple_public_restricted
-					})
-				})
-			}),
-			method: Object.assign(declaration_member_method, {
-				extern: Object.assign(declaration_member_method_extern, {
-					private: declaration_member_method_extern_private,
-					public: Object.assign(declaration_member_method_extern_public, {
-						internal: declaration_member_method_extern_public_internal,
-						restricted: declaration_member_method_extern_public_restricted
-					})
-				}),
-				private: declaration_member_method_private,
-				public: Object.assign(declaration_member_method_public, {
-					internal: declaration_member_method_public_internal,
-					restricted: declaration_member_method_public_restricted
-				}),
-				signature: Object.assign(declaration_member_method_signature, {
-					extern: Object.assign(declaration_member_method_signature_extern, {
-						private: declaration_member_method_signature_extern_private,
-						public: Object.assign(declaration_member_method_signature_extern_public, {
-							internal: declaration_member_method_signature_extern_public_internal,
-							restricted: declaration_member_method_signature_extern_public_restricted
-						})
-					}),
-					private: declaration_member_method_signature_private,
-					public: Object.assign(declaration_member_method_signature_public, {
-						internal: declaration_member_method_signature_public_internal,
-						restricted: declaration_member_method_signature_public_restricted
-					}),
-					static: Object.assign(declaration_member_method_signature_static, {
-						extern: Object.assign(declaration_member_method_signature_static_extern, {
-							private: declaration_member_method_signature_static_extern_private,
-							public: Object.assign(declaration_member_method_signature_static_extern_public, {
-								internal: declaration_member_method_signature_static_extern_public_internal,
-								restricted: declaration_member_method_signature_static_extern_public_restricted
-							})
-						}),
-						private: declaration_member_method_signature_static_private,
-						public: Object.assign(declaration_member_method_signature_static_public, {
-							internal: declaration_member_method_signature_static_public_internal,
-							restricted: declaration_member_method_signature_static_public_restricted
-						})
-					})
-				}),
-				static: Object.assign(declaration_member_method_static, {
-					extern: Object.assign(declaration_member_method_static_extern, {
-						private: declaration_member_method_static_extern_private,
-						public: Object.assign(declaration_member_method_static_extern_public, {
-							internal: declaration_member_method_static_extern_public_internal,
-							restricted: declaration_member_method_static_extern_public_restricted
-						})
-					}),
-					private: declaration_member_method_static_private,
-					public: Object.assign(declaration_member_method_static_public, {
-						internal: declaration_member_method_static_public_internal,
-						restricted: declaration_member_method_static_public_restricted
-					})
-				})
-			})
+			enum_member: Object.assign(
+				declaration_member_enum_member as StatedBuild<
+					typeof declaration_member_enum_member,
+					RustMap,
+					'declaration.member.enum_member'
+				>,
+				{
+					private: declaration_member_enum_member_private as StatedBuild<
+						typeof declaration_member_enum_member_private,
+						RustMap,
+						'declaration.member.enum_member.private'
+					>,
+					public: Object.assign(
+						declaration_member_enum_member_public as StatedBuild<
+							typeof declaration_member_enum_member_public,
+							RustMap,
+							'declaration.member.enum_member.public'
+						>,
+						{
+							internal: declaration_member_enum_member_public_internal as StatedBuild<
+								typeof declaration_member_enum_member_public_internal,
+								RustMap,
+								'declaration.member.enum_member.public.internal'
+							>,
+							restricted: declaration_member_enum_member_public_restricted as StatedBuild<
+								typeof declaration_member_enum_member_public_restricted,
+								RustMap,
+								'declaration.member.enum_member.public.restricted'
+							>
+						}
+					),
+					struct: Object.assign(
+						declaration_member_enum_member_struct as StatedBuild<
+							typeof declaration_member_enum_member_struct,
+							RustMap,
+							'declaration.member.enum_member.struct'
+						>,
+						{
+							private: declaration_member_enum_member_struct_private as StatedBuild<
+								typeof declaration_member_enum_member_struct_private,
+								RustMap,
+								'declaration.member.enum_member.struct.private'
+							>,
+							public: Object.assign(
+								declaration_member_enum_member_struct_public as StatedBuild<
+									typeof declaration_member_enum_member_struct_public,
+									RustMap,
+									'declaration.member.enum_member.struct.public'
+								>,
+								{
+									internal: declaration_member_enum_member_struct_public_internal as StatedBuild<
+										typeof declaration_member_enum_member_struct_public_internal,
+										RustMap,
+										'declaration.member.enum_member.struct.public.internal'
+									>,
+									restricted: declaration_member_enum_member_struct_public_restricted as StatedBuild<
+										typeof declaration_member_enum_member_struct_public_restricted,
+										RustMap,
+										'declaration.member.enum_member.struct.public.restricted'
+									>
+								}
+							)
+						}
+					),
+					tuple: Object.assign(
+						declaration_member_enum_member_tuple as StatedBuild<
+							typeof declaration_member_enum_member_tuple,
+							RustMap,
+							'declaration.member.enum_member.tuple'
+						>,
+						{
+							private: declaration_member_enum_member_tuple_private as StatedBuild<
+								typeof declaration_member_enum_member_tuple_private,
+								RustMap,
+								'declaration.member.enum_member.tuple.private'
+							>,
+							public: Object.assign(
+								declaration_member_enum_member_tuple_public as StatedBuild<
+									typeof declaration_member_enum_member_tuple_public,
+									RustMap,
+									'declaration.member.enum_member.tuple.public'
+								>,
+								{
+									internal: declaration_member_enum_member_tuple_public_internal as StatedBuild<
+										typeof declaration_member_enum_member_tuple_public_internal,
+										RustMap,
+										'declaration.member.enum_member.tuple.public.internal'
+									>,
+									restricted: declaration_member_enum_member_tuple_public_restricted as StatedBuild<
+										typeof declaration_member_enum_member_tuple_public_restricted,
+										RustMap,
+										'declaration.member.enum_member.tuple.public.restricted'
+									>
+								}
+							)
+						}
+					)
+				}
+			),
+			method: Object.assign(
+				declaration_member_method as StatedBuild<
+					typeof declaration_member_method,
+					RustMap,
+					'declaration.member.method'
+				>,
+				{
+					extern: Object.assign(
+						declaration_member_method_extern as StatedBuild<
+							typeof declaration_member_method_extern,
+							RustMap,
+							'declaration.member.method.extern'
+						>,
+						{
+							private: declaration_member_method_extern_private as StatedBuild<
+								typeof declaration_member_method_extern_private,
+								RustMap,
+								'declaration.member.method.extern.private'
+							>,
+							public: Object.assign(
+								declaration_member_method_extern_public as StatedBuild<
+									typeof declaration_member_method_extern_public,
+									RustMap,
+									'declaration.member.method.extern.public'
+								>,
+								{
+									internal: declaration_member_method_extern_public_internal as StatedBuild<
+										typeof declaration_member_method_extern_public_internal,
+										RustMap,
+										'declaration.member.method.extern.public.internal'
+									>,
+									restricted: declaration_member_method_extern_public_restricted as StatedBuild<
+										typeof declaration_member_method_extern_public_restricted,
+										RustMap,
+										'declaration.member.method.extern.public.restricted'
+									>
+								}
+							)
+						}
+					),
+					private: declaration_member_method_private as StatedBuild<
+						typeof declaration_member_method_private,
+						RustMap,
+						'declaration.member.method.private'
+					>,
+					public: Object.assign(
+						declaration_member_method_public as StatedBuild<
+							typeof declaration_member_method_public,
+							RustMap,
+							'declaration.member.method.public'
+						>,
+						{
+							internal: declaration_member_method_public_internal as StatedBuild<
+								typeof declaration_member_method_public_internal,
+								RustMap,
+								'declaration.member.method.public.internal'
+							>,
+							restricted: declaration_member_method_public_restricted as StatedBuild<
+								typeof declaration_member_method_public_restricted,
+								RustMap,
+								'declaration.member.method.public.restricted'
+							>
+						}
+					),
+					signature: Object.assign(
+						declaration_member_method_signature as StatedBuild<
+							typeof declaration_member_method_signature,
+							RustMap,
+							'declaration.member.method.signature'
+						>,
+						{
+							extern: Object.assign(
+								declaration_member_method_signature_extern as StatedBuild<
+									typeof declaration_member_method_signature_extern,
+									RustMap,
+									'declaration.member.method.signature.extern'
+								>,
+								{
+									private: declaration_member_method_signature_extern_private as StatedBuild<
+										typeof declaration_member_method_signature_extern_private,
+										RustMap,
+										'declaration.member.method.signature.extern.private'
+									>,
+									public: Object.assign(
+										declaration_member_method_signature_extern_public as StatedBuild<
+											typeof declaration_member_method_signature_extern_public,
+											RustMap,
+											'declaration.member.method.signature.extern.public'
+										>,
+										{
+											internal: declaration_member_method_signature_extern_public_internal as StatedBuild<
+												typeof declaration_member_method_signature_extern_public_internal,
+												RustMap,
+												'declaration.member.method.signature.extern.public.internal'
+											>,
+											restricted: declaration_member_method_signature_extern_public_restricted as StatedBuild<
+												typeof declaration_member_method_signature_extern_public_restricted,
+												RustMap,
+												'declaration.member.method.signature.extern.public.restricted'
+											>
+										}
+									)
+								}
+							),
+							private: declaration_member_method_signature_private as StatedBuild<
+								typeof declaration_member_method_signature_private,
+								RustMap,
+								'declaration.member.method.signature.private'
+							>,
+							public: Object.assign(
+								declaration_member_method_signature_public as StatedBuild<
+									typeof declaration_member_method_signature_public,
+									RustMap,
+									'declaration.member.method.signature.public'
+								>,
+								{
+									internal: declaration_member_method_signature_public_internal as StatedBuild<
+										typeof declaration_member_method_signature_public_internal,
+										RustMap,
+										'declaration.member.method.signature.public.internal'
+									>,
+									restricted: declaration_member_method_signature_public_restricted as StatedBuild<
+										typeof declaration_member_method_signature_public_restricted,
+										RustMap,
+										'declaration.member.method.signature.public.restricted'
+									>
+								}
+							),
+							static: Object.assign(
+								declaration_member_method_signature_static as StatedBuild<
+									typeof declaration_member_method_signature_static,
+									RustMap,
+									'declaration.member.method.signature.static'
+								>,
+								{
+									extern: Object.assign(
+										declaration_member_method_signature_static_extern as StatedBuild<
+											typeof declaration_member_method_signature_static_extern,
+											RustMap,
+											'declaration.member.method.signature.static.extern'
+										>,
+										{
+											private: declaration_member_method_signature_static_extern_private as StatedBuild<
+												typeof declaration_member_method_signature_static_extern_private,
+												RustMap,
+												'declaration.member.method.signature.static.extern.private'
+											>,
+											public: Object.assign(
+												declaration_member_method_signature_static_extern_public as StatedBuild<
+													typeof declaration_member_method_signature_static_extern_public,
+													RustMap,
+													'declaration.member.method.signature.static.extern.public'
+												>,
+												{
+													internal: declaration_member_method_signature_static_extern_public_internal as StatedBuild<
+														typeof declaration_member_method_signature_static_extern_public_internal,
+														RustMap,
+														'declaration.member.method.signature.static.extern.public.internal'
+													>,
+													restricted:
+														declaration_member_method_signature_static_extern_public_restricted as StatedBuild<
+															typeof declaration_member_method_signature_static_extern_public_restricted,
+															RustMap,
+															'declaration.member.method.signature.static.extern.public.restricted'
+														>
+												}
+											)
+										}
+									),
+									private: declaration_member_method_signature_static_private as StatedBuild<
+										typeof declaration_member_method_signature_static_private,
+										RustMap,
+										'declaration.member.method.signature.static.private'
+									>,
+									public: Object.assign(
+										declaration_member_method_signature_static_public as StatedBuild<
+											typeof declaration_member_method_signature_static_public,
+											RustMap,
+											'declaration.member.method.signature.static.public'
+										>,
+										{
+											internal: declaration_member_method_signature_static_public_internal as StatedBuild<
+												typeof declaration_member_method_signature_static_public_internal,
+												RustMap,
+												'declaration.member.method.signature.static.public.internal'
+											>,
+											restricted: declaration_member_method_signature_static_public_restricted as StatedBuild<
+												typeof declaration_member_method_signature_static_public_restricted,
+												RustMap,
+												'declaration.member.method.signature.static.public.restricted'
+											>
+										}
+									)
+								}
+							)
+						}
+					),
+					static: Object.assign(
+						declaration_member_method_static as StatedBuild<
+							typeof declaration_member_method_static,
+							RustMap,
+							'declaration.member.method.static'
+						>,
+						{
+							extern: Object.assign(
+								declaration_member_method_static_extern as StatedBuild<
+									typeof declaration_member_method_static_extern,
+									RustMap,
+									'declaration.member.method.static.extern'
+								>,
+								{
+									private: declaration_member_method_static_extern_private as StatedBuild<
+										typeof declaration_member_method_static_extern_private,
+										RustMap,
+										'declaration.member.method.static.extern.private'
+									>,
+									public: Object.assign(
+										declaration_member_method_static_extern_public as StatedBuild<
+											typeof declaration_member_method_static_extern_public,
+											RustMap,
+											'declaration.member.method.static.extern.public'
+										>,
+										{
+											internal: declaration_member_method_static_extern_public_internal as StatedBuild<
+												typeof declaration_member_method_static_extern_public_internal,
+												RustMap,
+												'declaration.member.method.static.extern.public.internal'
+											>,
+											restricted: declaration_member_method_static_extern_public_restricted as StatedBuild<
+												typeof declaration_member_method_static_extern_public_restricted,
+												RustMap,
+												'declaration.member.method.static.extern.public.restricted'
+											>
+										}
+									)
+								}
+							),
+							private: declaration_member_method_static_private as StatedBuild<
+								typeof declaration_member_method_static_private,
+								RustMap,
+								'declaration.member.method.static.private'
+							>,
+							public: Object.assign(
+								declaration_member_method_static_public as StatedBuild<
+									typeof declaration_member_method_static_public,
+									RustMap,
+									'declaration.member.method.static.public'
+								>,
+								{
+									internal: declaration_member_method_static_public_internal as StatedBuild<
+										typeof declaration_member_method_static_public_internal,
+										RustMap,
+										'declaration.member.method.static.public.internal'
+									>,
+									restricted: declaration_member_method_static_public_restricted as StatedBuild<
+										typeof declaration_member_method_static_public_restricted,
+										RustMap,
+										'declaration.member.method.static.public.restricted'
+									>
+								}
+							)
+						}
+					)
+				}
+			)
 		},
-		module: Object.assign(declaration_module, {
-			foreign: declaration_module_foreign,
-			private: declaration_module_private,
-			public: Object.assign(declaration_module_public, {
-				internal: declaration_module_public_internal,
-				restricted: declaration_module_public_restricted
-			})
+		module: Object.assign(declaration_module as StatedBuild<typeof declaration_module, RustMap, 'declaration.module'>, {
+			foreign: declaration_module_foreign as StatedBuild<
+				typeof declaration_module_foreign,
+				RustMap,
+				'declaration.module.foreign'
+			>,
+			private: declaration_module_private as StatedBuild<
+				typeof declaration_module_private,
+				RustMap,
+				'declaration.module.private'
+			>,
+			public: Object.assign(
+				declaration_module_public as StatedBuild<
+					typeof declaration_module_public,
+					RustMap,
+					'declaration.module.public'
+				>,
+				{
+					internal: declaration_module_public_internal as StatedBuild<
+						typeof declaration_module_public_internal,
+						RustMap,
+						'declaration.module.public.internal'
+					>,
+					restricted: declaration_module_public_restricted as StatedBuild<
+						typeof declaration_module_public_restricted,
+						RustMap,
+						'declaration.module.public.restricted'
+					>
+				}
+			)
 		}),
-		parameter: { receiver: declaration_parameter_receiver, variadic: declaration_parameter_variadic },
+		parameter: {
+			receiver: declaration_parameter_receiver as StatedBuild<
+				typeof declaration_parameter_receiver,
+				RustMap,
+				'declaration.parameter.receiver'
+			>,
+			variadic: declaration_parameter_variadic as StatedBuild<
+				typeof declaration_parameter_variadic,
+				RustMap,
+				'declaration.parameter.variadic'
+			>
+		},
 		type: {
-			enum: Object.assign(declaration_type_enum, {
-				private: declaration_type_enum_private,
-				public: Object.assign(declaration_type_enum_public, {
-					internal: declaration_type_enum_public_internal,
-					restricted: declaration_type_enum_public_restricted
-				})
-			}),
+			enum: Object.assign(
+				declaration_type_enum as StatedBuild<typeof declaration_type_enum, RustMap, 'declaration.type.enum'>,
+				{
+					private: declaration_type_enum_private as StatedBuild<
+						typeof declaration_type_enum_private,
+						RustMap,
+						'declaration.type.enum.private'
+					>,
+					public: Object.assign(
+						declaration_type_enum_public as StatedBuild<
+							typeof declaration_type_enum_public,
+							RustMap,
+							'declaration.type.enum.public'
+						>,
+						{
+							internal: declaration_type_enum_public_internal as StatedBuild<
+								typeof declaration_type_enum_public_internal,
+								RustMap,
+								'declaration.type.enum.public.internal'
+							>,
+							restricted: declaration_type_enum_public_restricted as StatedBuild<
+								typeof declaration_type_enum_public_restricted,
+								RustMap,
+								'declaration.type.enum.public.restricted'
+							>
+						}
+					)
+				}
+			),
 			interface: {
-				trait: Object.assign(declaration_type_interface_trait, {
-					private: declaration_type_interface_trait_private,
-					public: Object.assign(declaration_type_interface_trait_public, {
-						internal: declaration_type_interface_trait_public_internal,
-						restricted: declaration_type_interface_trait_public_restricted
-					})
-				})
+				trait: Object.assign(
+					declaration_type_interface_trait as StatedBuild<
+						typeof declaration_type_interface_trait,
+						RustMap,
+						'declaration.type.interface.trait'
+					>,
+					{
+						private: declaration_type_interface_trait_private as StatedBuild<
+							typeof declaration_type_interface_trait_private,
+							RustMap,
+							'declaration.type.interface.trait.private'
+						>,
+						public: Object.assign(
+							declaration_type_interface_trait_public as StatedBuild<
+								typeof declaration_type_interface_trait_public,
+								RustMap,
+								'declaration.type.interface.trait.public'
+							>,
+							{
+								internal: declaration_type_interface_trait_public_internal as StatedBuild<
+									typeof declaration_type_interface_trait_public_internal,
+									RustMap,
+									'declaration.type.interface.trait.public.internal'
+								>,
+								restricted: declaration_type_interface_trait_public_restricted as StatedBuild<
+									typeof declaration_type_interface_trait_public_restricted,
+									RustMap,
+									'declaration.type.interface.trait.public.restricted'
+								>
+							}
+						)
+					}
+				)
 			},
-			struct: Object.assign(declaration_type_struct, {
-				private: declaration_type_struct_private,
-				public: Object.assign(declaration_type_struct_public, {
-					internal: declaration_type_struct_public_internal,
-					restricted: declaration_type_struct_public_restricted
-				}),
-				tuple: Object.assign(declaration_type_struct_tuple, {
-					private: declaration_type_struct_tuple_private,
-					public: Object.assign(declaration_type_struct_tuple_public, {
-						internal: declaration_type_struct_tuple_public_internal,
-						restricted: declaration_type_struct_tuple_public_restricted
-					})
-				}),
-				unit: Object.assign(declaration_type_struct_unit, {
-					private: declaration_type_struct_unit_private,
-					public: Object.assign(declaration_type_struct_unit_public, {
-						internal: declaration_type_struct_unit_public_internal,
-						restricted: declaration_type_struct_unit_public_restricted
-					})
-				})
-			}),
-			type_alias: Object.assign(declaration_type_type_alias, {
-				associated: declaration_type_type_alias_associated,
-				private: declaration_type_type_alias_private,
-				public: Object.assign(declaration_type_type_alias_public, {
-					internal: declaration_type_type_alias_public_internal,
-					restricted: declaration_type_type_alias_public_restricted
-				})
-			}),
-			union: Object.assign(declaration_type_union, {
-				private: declaration_type_union_private,
-				public: Object.assign(declaration_type_union_public, {
-					internal: declaration_type_union_public_internal,
-					restricted: declaration_type_union_public_restricted
-				})
-			})
+			struct: Object.assign(
+				declaration_type_struct as StatedBuild<typeof declaration_type_struct, RustMap, 'declaration.type.struct'>,
+				{
+					private: declaration_type_struct_private as StatedBuild<
+						typeof declaration_type_struct_private,
+						RustMap,
+						'declaration.type.struct.private'
+					>,
+					public: Object.assign(
+						declaration_type_struct_public as StatedBuild<
+							typeof declaration_type_struct_public,
+							RustMap,
+							'declaration.type.struct.public'
+						>,
+						{
+							internal: declaration_type_struct_public_internal as StatedBuild<
+								typeof declaration_type_struct_public_internal,
+								RustMap,
+								'declaration.type.struct.public.internal'
+							>,
+							restricted: declaration_type_struct_public_restricted as StatedBuild<
+								typeof declaration_type_struct_public_restricted,
+								RustMap,
+								'declaration.type.struct.public.restricted'
+							>
+						}
+					),
+					tuple: Object.assign(
+						declaration_type_struct_tuple as StatedBuild<
+							typeof declaration_type_struct_tuple,
+							RustMap,
+							'declaration.type.struct.tuple'
+						>,
+						{
+							private: declaration_type_struct_tuple_private as StatedBuild<
+								typeof declaration_type_struct_tuple_private,
+								RustMap,
+								'declaration.type.struct.tuple.private'
+							>,
+							public: Object.assign(
+								declaration_type_struct_tuple_public as StatedBuild<
+									typeof declaration_type_struct_tuple_public,
+									RustMap,
+									'declaration.type.struct.tuple.public'
+								>,
+								{
+									internal: declaration_type_struct_tuple_public_internal as StatedBuild<
+										typeof declaration_type_struct_tuple_public_internal,
+										RustMap,
+										'declaration.type.struct.tuple.public.internal'
+									>,
+									restricted: declaration_type_struct_tuple_public_restricted as StatedBuild<
+										typeof declaration_type_struct_tuple_public_restricted,
+										RustMap,
+										'declaration.type.struct.tuple.public.restricted'
+									>
+								}
+							)
+						}
+					),
+					unit: Object.assign(
+						declaration_type_struct_unit as StatedBuild<
+							typeof declaration_type_struct_unit,
+							RustMap,
+							'declaration.type.struct.unit'
+						>,
+						{
+							private: declaration_type_struct_unit_private as StatedBuild<
+								typeof declaration_type_struct_unit_private,
+								RustMap,
+								'declaration.type.struct.unit.private'
+							>,
+							public: Object.assign(
+								declaration_type_struct_unit_public as StatedBuild<
+									typeof declaration_type_struct_unit_public,
+									RustMap,
+									'declaration.type.struct.unit.public'
+								>,
+								{
+									internal: declaration_type_struct_unit_public_internal as StatedBuild<
+										typeof declaration_type_struct_unit_public_internal,
+										RustMap,
+										'declaration.type.struct.unit.public.internal'
+									>,
+									restricted: declaration_type_struct_unit_public_restricted as StatedBuild<
+										typeof declaration_type_struct_unit_public_restricted,
+										RustMap,
+										'declaration.type.struct.unit.public.restricted'
+									>
+								}
+							)
+						}
+					)
+				}
+			),
+			type_alias: Object.assign(
+				declaration_type_type_alias as StatedBuild<
+					typeof declaration_type_type_alias,
+					RustMap,
+					'declaration.type.type_alias'
+				>,
+				{
+					associated: declaration_type_type_alias_associated as StatedBuild<
+						typeof declaration_type_type_alias_associated,
+						RustMap,
+						'declaration.type.type_alias.associated'
+					>,
+					private: declaration_type_type_alias_private as StatedBuild<
+						typeof declaration_type_type_alias_private,
+						RustMap,
+						'declaration.type.type_alias.private'
+					>,
+					public: Object.assign(
+						declaration_type_type_alias_public as StatedBuild<
+							typeof declaration_type_type_alias_public,
+							RustMap,
+							'declaration.type.type_alias.public'
+						>,
+						{
+							internal: declaration_type_type_alias_public_internal as StatedBuild<
+								typeof declaration_type_type_alias_public_internal,
+								RustMap,
+								'declaration.type.type_alias.public.internal'
+							>,
+							restricted: declaration_type_type_alias_public_restricted as StatedBuild<
+								typeof declaration_type_type_alias_public_restricted,
+								RustMap,
+								'declaration.type.type_alias.public.restricted'
+							>
+						}
+					)
+				}
+			),
+			union: Object.assign(
+				declaration_type_union as StatedBuild<typeof declaration_type_union, RustMap, 'declaration.type.union'>,
+				{
+					private: declaration_type_union_private as StatedBuild<
+						typeof declaration_type_union_private,
+						RustMap,
+						'declaration.type.union.private'
+					>,
+					public: Object.assign(
+						declaration_type_union_public as StatedBuild<
+							typeof declaration_type_union_public,
+							RustMap,
+							'declaration.type.union.public'
+						>,
+						{
+							internal: declaration_type_union_public_internal as StatedBuild<
+								typeof declaration_type_union_public_internal,
+								RustMap,
+								'declaration.type.union.public.internal'
+							>,
+							restricted: declaration_type_union_public_restricted as StatedBuild<
+								typeof declaration_type_union_public_restricted,
+								RustMap,
+								'declaration.type.union.public.restricted'
+							>
+						}
+					)
+				}
+			)
 		},
-		type_parameter: Object.assign(declaration_type_parameter, {
-			lifetime: declaration_type_parameter_lifetime,
-			value: declaration_type_parameter_value
-		}),
-		variable: Object.assign(declaration_variable, {
-			private: declaration_variable_private,
-			public: Object.assign(declaration_variable_public, {
-				internal: declaration_variable_public_internal,
-				restricted: declaration_variable_public_restricted
-			})
-		})
+		type_parameter: Object.assign(
+			declaration_type_parameter as StatedBuild<
+				typeof declaration_type_parameter,
+				RustMap,
+				'declaration.type_parameter'
+			>,
+			{
+				lifetime: declaration_type_parameter_lifetime as StatedBuild<
+					typeof declaration_type_parameter_lifetime,
+					RustMap,
+					'declaration.type_parameter.lifetime'
+				>,
+				value: declaration_type_parameter_value as StatedBuild<
+					typeof declaration_type_parameter_value,
+					RustMap,
+					'declaration.type_parameter.value'
+				>
+			}
+		),
+		variable: Object.assign(
+			declaration_variable as StatedBuild<typeof declaration_variable, RustMap, 'declaration.variable'>,
+			{
+				private: declaration_variable_private as StatedBuild<
+					typeof declaration_variable_private,
+					RustMap,
+					'declaration.variable.private'
+				>,
+				public: Object.assign(
+					declaration_variable_public as StatedBuild<
+						typeof declaration_variable_public,
+						RustMap,
+						'declaration.variable.public'
+					>,
+					{
+						internal: declaration_variable_public_internal as StatedBuild<
+							typeof declaration_variable_public_internal,
+							RustMap,
+							'declaration.variable.public.internal'
+						>,
+						restricted: declaration_variable_public_restricted as StatedBuild<
+							typeof declaration_variable_public_restricted,
+							RustMap,
+							'declaration.variable.public.restricted'
+						>
+					}
+				)
+			}
+		)
 	},
 	element: {
-		attributed: element_attributed,
-		predicate: Object.assign(element_predicate, { lifetime: element_predicate_lifetime }),
-		struct: { base: element_struct_base, field: element_struct_field },
-		type_binding: element_type_binding
+		attributed: element_attributed as StatedBuild<typeof element_attributed, RustMap, 'element.attributed'>,
+		predicate: Object.assign(element_predicate as StatedBuild<typeof element_predicate, RustMap, 'element.predicate'>, {
+			lifetime: element_predicate_lifetime as StatedBuild<
+				typeof element_predicate_lifetime,
+				RustMap,
+				'element.predicate.lifetime'
+			>
+		}),
+		struct: {
+			base: element_struct_base as StatedBuild<typeof element_struct_base, RustMap, 'element.struct.base'>,
+			field: element_struct_field as StatedBuild<typeof element_struct_field, RustMap, 'element.struct.field'>
+		},
+		type_binding: element_type_binding as StatedBuild<typeof element_type_binding, RustMap, 'element.type_binding'>
 	},
 	expression: {
-		assignment: Object.assign(expression_assignment, {
-			compound: {
-				add: expression_assignment_compound_add,
-				bitwise_and: expression_assignment_compound_bitwise_and,
-				bitwise_or: expression_assignment_compound_bitwise_or,
-				bitwise_xor: expression_assignment_compound_bitwise_xor,
-				divide: expression_assignment_compound_divide,
-				modulo: expression_assignment_compound_modulo,
-				multiply: expression_assignment_compound_multiply,
-				shift_left: expression_assignment_compound_shift_left,
-				shift_right: expression_assignment_compound_shift_right,
-				subtract: expression_assignment_compound_subtract
+		assignment: Object.assign(
+			expression_assignment as StatedBuild<typeof expression_assignment, RustMap, 'expression.assignment'>,
+			{
+				compound: {
+					add: expression_assignment_compound_add as StatedBuild<
+						typeof expression_assignment_compound_add,
+						RustMap,
+						'expression.assignment.compound.add'
+					>,
+					bitwise_and: expression_assignment_compound_bitwise_and as StatedBuild<
+						typeof expression_assignment_compound_bitwise_and,
+						RustMap,
+						'expression.assignment.compound.bitwise_and'
+					>,
+					bitwise_or: expression_assignment_compound_bitwise_or as StatedBuild<
+						typeof expression_assignment_compound_bitwise_or,
+						RustMap,
+						'expression.assignment.compound.bitwise_or'
+					>,
+					bitwise_xor: expression_assignment_compound_bitwise_xor as StatedBuild<
+						typeof expression_assignment_compound_bitwise_xor,
+						RustMap,
+						'expression.assignment.compound.bitwise_xor'
+					>,
+					divide: expression_assignment_compound_divide as StatedBuild<
+						typeof expression_assignment_compound_divide,
+						RustMap,
+						'expression.assignment.compound.divide'
+					>,
+					modulo: expression_assignment_compound_modulo as StatedBuild<
+						typeof expression_assignment_compound_modulo,
+						RustMap,
+						'expression.assignment.compound.modulo'
+					>,
+					multiply: expression_assignment_compound_multiply as StatedBuild<
+						typeof expression_assignment_compound_multiply,
+						RustMap,
+						'expression.assignment.compound.multiply'
+					>,
+					shift_left: expression_assignment_compound_shift_left as StatedBuild<
+						typeof expression_assignment_compound_shift_left,
+						RustMap,
+						'expression.assignment.compound.shift_left'
+					>,
+					shift_right: expression_assignment_compound_shift_right as StatedBuild<
+						typeof expression_assignment_compound_shift_right,
+						RustMap,
+						'expression.assignment.compound.shift_right'
+					>,
+					subtract: expression_assignment_compound_subtract as StatedBuild<
+						typeof expression_assignment_compound_subtract,
+						RustMap,
+						'expression.assignment.compound.subtract'
+					>
+				}
 			}
-		}),
-		await: expression_await,
+		),
+		await: expression_await as StatedBuild<typeof expression_await, RustMap, 'expression.await'>,
 		binary: {
 			arithmetic: {
-				add: expression_binary_arithmetic_add,
-				divide: expression_binary_arithmetic_divide,
-				modulo: expression_binary_arithmetic_modulo,
-				multiply: expression_binary_arithmetic_multiply,
-				subtract: expression_binary_arithmetic_subtract
+				add: expression_binary_arithmetic_add as StatedBuild<
+					typeof expression_binary_arithmetic_add,
+					RustMap,
+					'expression.binary.arithmetic.add'
+				>,
+				divide: expression_binary_arithmetic_divide as StatedBuild<
+					typeof expression_binary_arithmetic_divide,
+					RustMap,
+					'expression.binary.arithmetic.divide'
+				>,
+				modulo: expression_binary_arithmetic_modulo as StatedBuild<
+					typeof expression_binary_arithmetic_modulo,
+					RustMap,
+					'expression.binary.arithmetic.modulo'
+				>,
+				multiply: expression_binary_arithmetic_multiply as StatedBuild<
+					typeof expression_binary_arithmetic_multiply,
+					RustMap,
+					'expression.binary.arithmetic.multiply'
+				>,
+				subtract: expression_binary_arithmetic_subtract as StatedBuild<
+					typeof expression_binary_arithmetic_subtract,
+					RustMap,
+					'expression.binary.arithmetic.subtract'
+				>
 			},
 			bitwise: {
-				and: expression_binary_bitwise_and,
-				or: expression_binary_bitwise_or,
-				xor: expression_binary_bitwise_xor
+				and: expression_binary_bitwise_and as StatedBuild<
+					typeof expression_binary_bitwise_and,
+					RustMap,
+					'expression.binary.bitwise.and'
+				>,
+				or: expression_binary_bitwise_or as StatedBuild<
+					typeof expression_binary_bitwise_or,
+					RustMap,
+					'expression.binary.bitwise.or'
+				>,
+				xor: expression_binary_bitwise_xor as StatedBuild<
+					typeof expression_binary_bitwise_xor,
+					RustMap,
+					'expression.binary.bitwise.xor'
+				>
 			},
 			comparison: {
-				equal: expression_binary_comparison_equal,
-				greater: expression_binary_comparison_greater,
-				greater_equal: expression_binary_comparison_greater_equal,
-				less: expression_binary_comparison_less,
-				less_equal: expression_binary_comparison_less_equal,
-				not_equal: expression_binary_comparison_not_equal
+				equal: expression_binary_comparison_equal as StatedBuild<
+					typeof expression_binary_comparison_equal,
+					RustMap,
+					'expression.binary.comparison.equal'
+				>,
+				greater: expression_binary_comparison_greater as StatedBuild<
+					typeof expression_binary_comparison_greater,
+					RustMap,
+					'expression.binary.comparison.greater'
+				>,
+				greater_equal: expression_binary_comparison_greater_equal as StatedBuild<
+					typeof expression_binary_comparison_greater_equal,
+					RustMap,
+					'expression.binary.comparison.greater_equal'
+				>,
+				less: expression_binary_comparison_less as StatedBuild<
+					typeof expression_binary_comparison_less,
+					RustMap,
+					'expression.binary.comparison.less'
+				>,
+				less_equal: expression_binary_comparison_less_equal as StatedBuild<
+					typeof expression_binary_comparison_less_equal,
+					RustMap,
+					'expression.binary.comparison.less_equal'
+				>,
+				not_equal: expression_binary_comparison_not_equal as StatedBuild<
+					typeof expression_binary_comparison_not_equal,
+					RustMap,
+					'expression.binary.comparison.not_equal'
+				>
 			},
-			logical: { and: expression_binary_logical_and, or: expression_binary_logical_or },
-			shift: { left: expression_binary_shift_left, right: expression_binary_shift_right }
+			logical: {
+				and: expression_binary_logical_and as StatedBuild<
+					typeof expression_binary_logical_and,
+					RustMap,
+					'expression.binary.logical.and'
+				>,
+				or: expression_binary_logical_or as StatedBuild<
+					typeof expression_binary_logical_or,
+					RustMap,
+					'expression.binary.logical.or'
+				>
+			},
+			shift: {
+				left: expression_binary_shift_left as StatedBuild<
+					typeof expression_binary_shift_left,
+					RustMap,
+					'expression.binary.shift.left'
+				>,
+				right: expression_binary_shift_right as StatedBuild<
+					typeof expression_binary_shift_right,
+					RustMap,
+					'expression.binary.shift.right'
+				>
+			}
 		},
-		call: Object.assign(expression_call, {
+		call: Object.assign(expression_call as StatedBuild<typeof expression_call, RustMap, 'expression.call'>, {
 			macro: expression_call_macro,
-			member: expression_call_member,
-			qualified: expression_call_qualified
+			member: expression_call_member as StatedBuild<typeof expression_call_member, RustMap, 'expression.call.member'>,
+			qualified: expression_call_qualified as StatedBuild<
+				typeof expression_call_qualified,
+				RustMap,
+				'expression.call.qualified'
+			>
 		}),
-		cast: { conversion: expression_cast_conversion },
-		collection: {
-			list: Object.assign(expression_collection_list, { repeat: expression_collection_list_repeat }),
-			struct: expression_collection_struct,
-			tuple: expression_collection_tuple
+		cast: {
+			conversion: expression_cast_conversion as StatedBuild<
+				typeof expression_cast_conversion,
+				RustMap,
+				'expression.cast.conversion'
+			>
 		},
-		instantiation: expression_instantiation,
-		lambda: expression_lambda,
-		member: expression_member,
-		parenthesized: expression_parenthesized,
-		propagate: expression_propagate,
-		range: Object.assign(expression_range, {
-			exclusive: expression_range_exclusive,
-			inclusive: Object.assign(expression_range_inclusive, { legacy: expression_range_inclusive_legacy })
+		collection: {
+			list: Object.assign(
+				expression_collection_list as StatedBuild<
+					typeof expression_collection_list,
+					RustMap,
+					'expression.collection.list'
+				>,
+				{
+					repeat: expression_collection_list_repeat as StatedBuild<
+						typeof expression_collection_list_repeat,
+						RustMap,
+						'expression.collection.list.repeat'
+					>
+				}
+			),
+			struct: expression_collection_struct as StatedBuild<
+				typeof expression_collection_struct,
+				RustMap,
+				'expression.collection.struct'
+			>,
+			tuple: expression_collection_tuple as StatedBuild<
+				typeof expression_collection_tuple,
+				RustMap,
+				'expression.collection.tuple'
+			>
+		},
+		instantiation: expression_instantiation as StatedBuild<
+			typeof expression_instantiation,
+			RustMap,
+			'expression.instantiation'
+		>,
+		lambda: expression_lambda as StatedBuild<typeof expression_lambda, RustMap, 'expression.lambda'>,
+		member: expression_member as StatedBuild<typeof expression_member, RustMap, 'expression.member'>,
+		parenthesized: expression_parenthesized as StatedBuild<
+			typeof expression_parenthesized,
+			RustMap,
+			'expression.parenthesized'
+		>,
+		propagate: expression_propagate as StatedBuild<typeof expression_propagate, RustMap, 'expression.propagate'>,
+		range: Object.assign(expression_range as StatedBuild<typeof expression_range, RustMap, 'expression.range'>, {
+			exclusive: expression_range_exclusive as StatedBuild<
+				typeof expression_range_exclusive,
+				RustMap,
+				'expression.range.exclusive'
+			>,
+			inclusive: Object.assign(
+				expression_range_inclusive as StatedBuild<
+					typeof expression_range_inclusive,
+					RustMap,
+					'expression.range.inclusive'
+				>,
+				{
+					legacy: expression_range_inclusive_legacy as StatedBuild<
+						typeof expression_range_inclusive_legacy,
+						RustMap,
+						'expression.range.inclusive.legacy'
+					>
+				}
+			)
 		}),
-		reference: expression_reference,
-		subscript: expression_subscript,
-		unary: { deref: expression_unary_deref, negation: expression_unary_negation, not: expression_unary_not },
+		reference: expression_reference as StatedBuild<typeof expression_reference, RustMap, 'expression.reference'>,
+		subscript: expression_subscript as StatedBuild<typeof expression_subscript, RustMap, 'expression.subscript'>,
+		unary: {
+			deref: expression_unary_deref as StatedBuild<typeof expression_unary_deref, RustMap, 'expression.unary.deref'>,
+			negation: expression_unary_negation as StatedBuild<
+				typeof expression_unary_negation,
+				RustMap,
+				'expression.unary.negation'
+			>,
+			not: expression_unary_not as StatedBuild<typeof expression_unary_not, RustMap, 'expression.unary.not'>
+		},
 		unit: expression_unit,
-		yield: expression_yield
+		yield: expression_yield as StatedBuild<typeof expression_yield, RustMap, 'expression.yield'>
 	},
-	file: file,
+	file: file as StatedBuild<typeof file, RustMap, 'file'>,
 	identifier: Object.assign(identifier, {
-		label: identifier_label,
-		lifetime: identifier_lifetime,
+		label: identifier_label as StatedBuild<typeof identifier_label, RustMap, 'identifier.label'>,
+		lifetime: identifier_lifetime as StatedBuild<typeof identifier_lifetime, RustMap, 'identifier.lifetime'>,
 		qualified: identifier_qualified,
 		receiver: identifier_receiver,
-		simple: identifier_simple
+		simple: identifier_simple as StatedBuild<typeof identifier_simple, RustMap, 'identifier.simple'>
 	}),
 	literal: {
 		boolean: Object.assign(literal_boolean, { false: literal_boolean_false, true: literal_boolean_true }),
-		character: literal_character,
+		character: literal_character as StatedBuild<typeof literal_character, RustMap, 'literal.character'>,
 		number: Object.assign(literal_number, {
-			float: literal_number_float,
-			integer: Object.assign(literal_number_integer, {
-				binary: literal_number_integer_binary,
-				hex: literal_number_integer_hex,
-				octal: literal_number_integer_octal
-			}),
-			negative: literal_number_negative
+			float: literal_number_float as StatedBuild<typeof literal_number_float, RustMap, 'literal.number.float'>,
+			integer: Object.assign(
+				literal_number_integer as StatedBuild<typeof literal_number_integer, RustMap, 'literal.number.integer'>,
+				{
+					binary: literal_number_integer_binary as StatedBuild<
+						typeof literal_number_integer_binary,
+						RustMap,
+						'literal.number.integer.binary'
+					>,
+					hex: literal_number_integer_hex as StatedBuild<
+						typeof literal_number_integer_hex,
+						RustMap,
+						'literal.number.integer.hex'
+					>,
+					octal: literal_number_integer_octal as StatedBuild<
+						typeof literal_number_integer_octal,
+						RustMap,
+						'literal.number.integer.octal'
+					>
+				}
+			),
+			negative: literal_number_negative as StatedBuild<
+				typeof literal_number_negative,
+				RustMap,
+				'literal.number.negative'
+			>
 		}),
-		string: Object.assign(literal_string, {
-			bytes: Object.assign(literal_string_bytes, { raw: literal_string_bytes_raw }),
-			c: Object.assign(literal_string_c, { raw: literal_string_c_raw }),
+		string: Object.assign(literal_string as StatedBuild<typeof literal_string, RustMap, 'literal.string'>, {
+			bytes: Object.assign(
+				literal_string_bytes as StatedBuild<typeof literal_string_bytes, RustMap, 'literal.string.bytes'>,
+				{ raw: literal_string_bytes_raw }
+			),
+			c: Object.assign(literal_string_c as StatedBuild<typeof literal_string_c, RustMap, 'literal.string.c'>, {
+				raw: literal_string_c_raw
+			}),
 			escape: literal_string_escape,
 			raw: literal_string_raw,
 			text: literal_string_text
 		})
 	},
 	macro: {
-		clause: { case: { match: macro_clause_case_match } },
-		group: Object.assign(macro_group, {
-			brace: macro_group_brace,
-			bracket: macro_group_bracket,
-			paren: macro_group_paren
+		clause: {
+			case: {
+				match: macro_clause_case_match as StatedBuild<
+					typeof macro_clause_case_match,
+					RustMap,
+					'macro.clause.case.match'
+				>
+			}
+		},
+		group: Object.assign(macro_group as StatedBuild<typeof macro_group, RustMap, 'macro.group'>, {
+			brace: macro_group_brace as StatedBuild<typeof macro_group_brace, RustMap, 'macro.group.brace'>,
+			bracket: macro_group_bracket as StatedBuild<typeof macro_group_bracket, RustMap, 'macro.group.bracket'>,
+			paren: macro_group_paren as StatedBuild<typeof macro_group_paren, RustMap, 'macro.group.paren'>
 		}),
 		identifier: {
 			metavariable: Object.assign(macro_identifier_metavariable, {
-				block: macro_identifier_metavariable_block,
-				expression: Object.assign(macro_identifier_metavariable_expression, {
-					edition_2021: macro_identifier_metavariable_expression_edition_2021
-				}),
-				identifier: macro_identifier_metavariable_identifier,
-				item: macro_identifier_metavariable_item,
-				lifetime: macro_identifier_metavariable_lifetime,
-				literal: macro_identifier_metavariable_literal,
-				meta: macro_identifier_metavariable_meta,
-				path: macro_identifier_metavariable_path,
-				pattern: Object.assign(macro_identifier_metavariable_pattern, {
-					parameter: macro_identifier_metavariable_pattern_parameter
-				}),
-				statement: macro_identifier_metavariable_statement,
-				token_tree: macro_identifier_metavariable_token_tree,
-				type: macro_identifier_metavariable_type,
-				visibility: macro_identifier_metavariable_visibility
+				block: macro_identifier_metavariable_block as StatedBuild<
+					typeof macro_identifier_metavariable_block,
+					RustMap,
+					'macro.identifier.metavariable.block'
+				>,
+				expression: Object.assign(
+					macro_identifier_metavariable_expression as StatedBuild<
+						typeof macro_identifier_metavariable_expression,
+						RustMap,
+						'macro.identifier.metavariable.expression'
+					>,
+					{
+						edition_2021: macro_identifier_metavariable_expression_edition_2021 as StatedBuild<
+							typeof macro_identifier_metavariable_expression_edition_2021,
+							RustMap,
+							'macro.identifier.metavariable.expression.edition_2021'
+						>
+					}
+				),
+				identifier: macro_identifier_metavariable_identifier as StatedBuild<
+					typeof macro_identifier_metavariable_identifier,
+					RustMap,
+					'macro.identifier.metavariable.identifier'
+				>,
+				item: macro_identifier_metavariable_item as StatedBuild<
+					typeof macro_identifier_metavariable_item,
+					RustMap,
+					'macro.identifier.metavariable.item'
+				>,
+				lifetime: macro_identifier_metavariable_lifetime as StatedBuild<
+					typeof macro_identifier_metavariable_lifetime,
+					RustMap,
+					'macro.identifier.metavariable.lifetime'
+				>,
+				literal: macro_identifier_metavariable_literal as StatedBuild<
+					typeof macro_identifier_metavariable_literal,
+					RustMap,
+					'macro.identifier.metavariable.literal'
+				>,
+				meta: macro_identifier_metavariable_meta as StatedBuild<
+					typeof macro_identifier_metavariable_meta,
+					RustMap,
+					'macro.identifier.metavariable.meta'
+				>,
+				path: macro_identifier_metavariable_path as StatedBuild<
+					typeof macro_identifier_metavariable_path,
+					RustMap,
+					'macro.identifier.metavariable.path'
+				>,
+				pattern: Object.assign(
+					macro_identifier_metavariable_pattern as StatedBuild<
+						typeof macro_identifier_metavariable_pattern,
+						RustMap,
+						'macro.identifier.metavariable.pattern'
+					>,
+					{
+						parameter: macro_identifier_metavariable_pattern_parameter as StatedBuild<
+							typeof macro_identifier_metavariable_pattern_parameter,
+							RustMap,
+							'macro.identifier.metavariable.pattern.parameter'
+						>
+					}
+				),
+				statement: macro_identifier_metavariable_statement as StatedBuild<
+					typeof macro_identifier_metavariable_statement,
+					RustMap,
+					'macro.identifier.metavariable.statement'
+				>,
+				token_tree: macro_identifier_metavariable_token_tree as StatedBuild<
+					typeof macro_identifier_metavariable_token_tree,
+					RustMap,
+					'macro.identifier.metavariable.token_tree'
+				>,
+				type: macro_identifier_metavariable_type as StatedBuild<
+					typeof macro_identifier_metavariable_type,
+					RustMap,
+					'macro.identifier.metavariable.type'
+				>,
+				visibility: macro_identifier_metavariable_visibility as StatedBuild<
+					typeof macro_identifier_metavariable_visibility,
+					RustMap,
+					'macro.identifier.metavariable.visibility'
+				>
 			})
 		}
 	},
 	pattern: {
-		declaration: { variable: pattern_declaration_variable },
-		element: { struct: { base: pattern_element_struct_base, field: pattern_element_struct_field } },
-		expression: {
-			binary: { logical: { or: pattern_expression_binary_logical_or } },
-			call: { construct: pattern_expression_call_construct, macro: pattern_expression_call_macro },
-			collection: { list: pattern_expression_collection_list, tuple: pattern_expression_collection_tuple },
-			instantiation: pattern_expression_instantiation,
-			parenthesized: pattern_expression_parenthesized,
-			range: Object.assign(pattern_expression_range, {
-				exclusive: pattern_expression_range_exclusive,
-				inclusive: Object.assign(pattern_expression_range_inclusive, {
-					legacy: pattern_expression_range_inclusive_legacy
-				})
-			}),
-			reference: pattern_expression_reference
+		declaration: {
+			variable: pattern_declaration_variable as StatedBuild<
+				typeof pattern_declaration_variable,
+				RustMap,
+				'pattern.declaration.variable'
+			>
 		},
-		statement: { block: { const: pattern_statement_block_const } },
+		element: {
+			struct: {
+				base: pattern_element_struct_base,
+				field: pattern_element_struct_field as StatedBuild<
+					typeof pattern_element_struct_field,
+					RustMap,
+					'pattern.element.struct.field'
+				>
+			}
+		},
+		expression: {
+			binary: {
+				logical: {
+					or: pattern_expression_binary_logical_or as StatedBuild<
+						typeof pattern_expression_binary_logical_or,
+						RustMap,
+						'pattern.expression.binary.logical.or'
+					>
+				}
+			},
+			call: {
+				construct: pattern_expression_call_construct as StatedBuild<
+					typeof pattern_expression_call_construct,
+					RustMap,
+					'pattern.expression.call.construct'
+				>,
+				macro: pattern_expression_call_macro as StatedBuild<
+					typeof pattern_expression_call_macro,
+					RustMap,
+					'pattern.expression.call.macro'
+				>
+			},
+			collection: {
+				list: pattern_expression_collection_list as StatedBuild<
+					typeof pattern_expression_collection_list,
+					RustMap,
+					'pattern.expression.collection.list'
+				>,
+				tuple: pattern_expression_collection_tuple as StatedBuild<
+					typeof pattern_expression_collection_tuple,
+					RustMap,
+					'pattern.expression.collection.tuple'
+				>
+			},
+			instantiation: pattern_expression_instantiation as StatedBuild<
+				typeof pattern_expression_instantiation,
+				RustMap,
+				'pattern.expression.instantiation'
+			>,
+			parenthesized: pattern_expression_parenthesized as StatedBuild<
+				typeof pattern_expression_parenthesized,
+				RustMap,
+				'pattern.expression.parenthesized'
+			>,
+			range: Object.assign(
+				pattern_expression_range as StatedBuild<typeof pattern_expression_range, RustMap, 'pattern.expression.range'>,
+				{
+					exclusive: pattern_expression_range_exclusive as StatedBuild<
+						typeof pattern_expression_range_exclusive,
+						RustMap,
+						'pattern.expression.range.exclusive'
+					>,
+					inclusive: Object.assign(
+						pattern_expression_range_inclusive as StatedBuild<
+							typeof pattern_expression_range_inclusive,
+							RustMap,
+							'pattern.expression.range.inclusive'
+						>,
+						{
+							legacy: pattern_expression_range_inclusive_legacy as StatedBuild<
+								typeof pattern_expression_range_inclusive_legacy,
+								RustMap,
+								'pattern.expression.range.inclusive.legacy'
+							>
+						}
+					)
+				}
+			),
+			reference: pattern_expression_reference as StatedBuild<
+				typeof pattern_expression_reference,
+				RustMap,
+				'pattern.expression.reference'
+			>
+		},
+		statement: {
+			block: {
+				const: pattern_statement_block_const as StatedBuild<
+					typeof pattern_statement_block_const,
+					RustMap,
+					'pattern.statement.block.const'
+				>
+			}
+		},
 		wildcard: pattern_wildcard
 	},
 	statement: {
-		block: Object.assign(statement_block, {
-			async: statement_block_async,
-			const: statement_block_const,
-			generator: statement_block_generator,
-			try: statement_block_try,
-			unsafe: statement_block_unsafe
+		block: Object.assign(statement_block as StatedBuild<typeof statement_block, RustMap, 'statement.block'>, {
+			async: statement_block_async as StatedBuild<typeof statement_block_async, RustMap, 'statement.block.async'>,
+			const: statement_block_const as StatedBuild<typeof statement_block_const, RustMap, 'statement.block.const'>,
+			generator: statement_block_generator as StatedBuild<
+				typeof statement_block_generator,
+				RustMap,
+				'statement.block.generator'
+			>,
+			try: statement_block_try as StatedBuild<typeof statement_block_try, RustMap, 'statement.block.try'>,
+			unsafe: statement_block_unsafe as StatedBuild<typeof statement_block_unsafe, RustMap, 'statement.block.unsafe'>
 		}),
-		break: statement_break,
-		continue: statement_continue,
+		break: statement_break as StatedBuild<typeof statement_break, RustMap, 'statement.break'>,
+		continue: statement_continue as StatedBuild<typeof statement_continue, RustMap, 'statement.continue'>,
 		empty: statement_empty,
-		if: statement_if,
-		import: Object.assign(statement_import, {
-			private: statement_import_private,
-			public: Object.assign(statement_import_public, {
-				internal: statement_import_public_internal,
-				restricted: statement_import_public_restricted
-			})
+		if: statement_if as StatedBuild<typeof statement_if, RustMap, 'statement.if'>,
+		import: Object.assign(statement_import as StatedBuild<typeof statement_import, RustMap, 'statement.import'>, {
+			private: statement_import_private as StatedBuild<
+				typeof statement_import_private,
+				RustMap,
+				'statement.import.private'
+			>,
+			public: Object.assign(
+				statement_import_public as StatedBuild<typeof statement_import_public, RustMap, 'statement.import.public'>,
+				{
+					internal: statement_import_public_internal as StatedBuild<
+						typeof statement_import_public_internal,
+						RustMap,
+						'statement.import.public.internal'
+					>,
+					restricted: statement_import_public_restricted as StatedBuild<
+						typeof statement_import_public_restricted,
+						RustMap,
+						'statement.import.public.restricted'
+					>
+				}
+			)
 		}),
-		loop: Object.assign(statement_loop, { for_each: statement_loop_for_each, while: statement_loop_while }),
-		match: statement_match,
-		return: statement_return
+		loop: Object.assign(statement_loop as StatedBuild<typeof statement_loop, RustMap, 'statement.loop'>, {
+			for_each: statement_loop_for_each as StatedBuild<
+				typeof statement_loop_for_each,
+				RustMap,
+				'statement.loop.for_each'
+			>,
+			while: statement_loop_while as StatedBuild<typeof statement_loop_while, RustMap, 'statement.loop.while'>
+		}),
+		match: statement_match as StatedBuild<typeof statement_match, RustMap, 'statement.match'>,
+		return: statement_return as StatedBuild<typeof statement_return, RustMap, 'statement.return'>
 	},
 	type: {
-		abstract: type_abstract,
-		dynamic: Object.assign(type_dynamic, { bare: type_dynamic_bare }),
+		abstract: type_abstract as StatedBuild<typeof type_abstract, RustMap, 'type.abstract'>,
+		dynamic: Object.assign(type_dynamic as StatedBuild<typeof type_dynamic, RustMap, 'type.dynamic'>, {
+			bare: type_dynamic_bare as StatedBuild<typeof type_dynamic_bare, RustMap, 'type.dynamic.bare'>
+		}),
 		expression: {
-			call: { macro: type_expression_call_macro },
-			collection: {
-				list: Object.assign(type_expression_collection_list, { sized: type_expression_collection_list_sized }),
-				tuple: type_expression_collection_tuple
+			call: {
+				macro: type_expression_call_macro as StatedBuild<
+					typeof type_expression_call_macro,
+					RustMap,
+					'type.expression.call.macro'
+				>
 			},
-			function: Object.assign(type_expression_function, { extern: type_expression_function_extern }),
-			instantiation: Object.assign(type_expression_instantiation, {
-				turbofish: type_expression_instantiation_turbofish
-			}),
-			member: type_expression_member,
-			reference: Object.assign(type_expression_reference, { raw: type_expression_reference_raw }),
+			collection: {
+				list: Object.assign(
+					type_expression_collection_list as StatedBuild<
+						typeof type_expression_collection_list,
+						RustMap,
+						'type.expression.collection.list'
+					>,
+					{
+						sized: type_expression_collection_list_sized as StatedBuild<
+							typeof type_expression_collection_list_sized,
+							RustMap,
+							'type.expression.collection.list.sized'
+						>
+					}
+				),
+				tuple: type_expression_collection_tuple as StatedBuild<
+					typeof type_expression_collection_tuple,
+					RustMap,
+					'type.expression.collection.tuple'
+				>
+			},
+			function: Object.assign(
+				type_expression_function as StatedBuild<typeof type_expression_function, RustMap, 'type.expression.function'>,
+				{
+					extern: type_expression_function_extern as StatedBuild<
+						typeof type_expression_function_extern,
+						RustMap,
+						'type.expression.function.extern'
+					>
+				}
+			),
+			instantiation: Object.assign(
+				type_expression_instantiation as StatedBuild<
+					typeof type_expression_instantiation,
+					RustMap,
+					'type.expression.instantiation'
+				>,
+				{
+					turbofish: type_expression_instantiation_turbofish as StatedBuild<
+						typeof type_expression_instantiation_turbofish,
+						RustMap,
+						'type.expression.instantiation.turbofish'
+					>
+				}
+			),
+			member: type_expression_member as StatedBuild<typeof type_expression_member, RustMap, 'type.expression.member'>,
+			reference: Object.assign(
+				type_expression_reference as StatedBuild<
+					typeof type_expression_reference,
+					RustMap,
+					'type.expression.reference'
+				>,
+				{
+					raw: type_expression_reference_raw as StatedBuild<
+						typeof type_expression_reference_raw,
+						RustMap,
+						'type.expression.reference.raw'
+					>
+				}
+			),
 			unit: type_expression_unit
 		},
 		primitive: Object.assign(type_primitive, {

@@ -1,4 +1,5 @@
 import { GENERATED_HEADER, asciiJson } from '../util/generated-source.ts';
+import type { NameParts } from '../compiler/model/name-text.ts';
 import { isListKind, itemsSlotOf, listViewTarget } from '../compiler/model/bare-text.ts';
 import type { StructureRow } from '@semmetree/types';
 import { emitShapeFailure } from '../compiler/diagnostics/emit-diagnostics.ts';
@@ -584,6 +585,11 @@ function buildLeafGuards(node: { kind: string; textPattern?: string }, leafReCon
 }
 
 const reservedWordTypeName = (wordFactory: string): string => `_ReservedWord_${wordFactory}`;
+
+export function nameWordTypesOf({ node, qualifier, name }: NameParts, typeOf: (typeName: string) => TypeExpression): readonly [first: TypeExpression, later: TypeExpression] {
+	const at = (slot: AssembledNonterminal): TypeExpression => genericType('NameWordsAt', typeOf(node.typeName), literalType(slot.propertyName));
+	return [at(qualifier), at(name)];
+}
 
 export function reservedWordTypeOf(node: { readonly kind: string }, nodeMap: NodeMap): string | undefined {
 	const word = nodeMap.word ? nodeMap.nodes.get(nodeMap.word)?.rawFactoryName : undefined;

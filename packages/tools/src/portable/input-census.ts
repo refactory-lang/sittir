@@ -4,9 +4,11 @@ import { createEngine } from '@semmetree/common';
 import { probeDiagnostics } from '@semmetree/codegen';
 import { PACKAGES_DIR, REPO_ROOT, grammarPackageDir } from '@semmetree/codegen/grammars';
 import { loadCorpusEntries } from '@semmetree/codegen/corpus';
-import type { GrammarName } from '@semmetree/model/grammars';
+import { type GrammarName, PORTABLE_TABLE_FILE } from '@semmetree/model/grammars';
+import type { PortableBuildTable } from '@semmetree/model/portable-table';
 import type { Language, PortableLanguageAPI } from '@semmetree/types';
 import { languageByName } from '../languages.ts';
+import { generatedTable } from '../vocabulary/builds.ts';
 
 const EXCEPTIONS_FILE = join(PACKAGES_DIR, 'tools', 'portable-input-exceptions.json');
 const PROBE = 'inputs.ts';
@@ -15,9 +17,11 @@ const LONGEST_INPUT = 1_500;
 const LONGEST_SWAPPED = 260;
 const READS_PER_PATH = 12;
 const SCALARS = ['a', 1, 2n, true] as const;
+const NAME = 'aName';
 const SIDES = ['onlyType', 'onlyBuild'] as const;
 
 type Side = (typeof SIDES)[number];
+type Given = 'everyRead' | 'everyWord';
 type Structure = { readonly $path: string; readonly [key: string]: unknown };
 type BuildFunction = (input: unknown) => unknown;
 type QueriedNode = { readonly $query: () => { readonly $descendants: Iterable<QueriedNode> } };
@@ -40,8 +44,7 @@ export interface InputCensus extends Readonly<Record<Side, readonly InputRow[]>>
 
 type Listed = Readonly<Record<Side, Readonly<Record<string, Readonly<Record<string, readonly string[]>>>>>>;
 
-export interface InputExceptions extends Listed {
-	readonly everyRead: Listed;
+export interface InputExceptions extends Listed, Readonly<Record<Given, Listed>> {
 	readonly unread: readonly string[];
 }
 
@@ -161,6 +164,35 @@ function* swappedCases(path: string, reads: readonly Structure[], pool: readonly
 		for (const value of pool) yield { path, at: `${path}.${slot}`, how: nameOf(value), input: { ...read, [slot]: Array.isArray(read[slot]) ? [value] : value } };
 }
 
+interface TextPlace {
+	readonly at: string;
+	readonly put: (text: string) => Structure;
+}
+
+function* textPlaces(structure: Structure, path: string): Iterable<TextPlace> {
+	for (const [slot, value] of Object.entries(structure)) {
+		if (slot.startsWith('$')) continue;
+		const list = Array.isArray(value);
+		for (const [i, held] of (list ? value : [value]).entries()) {
+			const putting = (item: unknown): Structure => ({ ...structure, [slot]: list ? value.with(i, item) : item });
+			if (typeof held === 'string') yield { at: `${path}.${slot}`, put: putting };
+			else if (isStructure(held)) for (const { at, put } of textPlaces(held, held.$path)) yield { at, put: (text) => putting(put(text)) };
+		}
+	}
+}
+
+function* wordCases(path: string, built: readonly Structure[], build: BuildFunction, words: readonly string[], everyWord: boolean, tried: Set<string>): Iterable<InputCase> {
+	for (const read of built)
+		for (const { at, put } of textPlaces(read, path)) {
+			const place = at.startsWith(`${path}.`) ? at : `a structure's ${at}`;
+			if (tried.has(place) || !('node' in builtFrom(build, put(NAME)))) continue;
+			tried.add(place);
+			const refused = words.filter((word) => !('node' in builtFrom(build, put(word))));
+			const [first] = refused;
+			for (const word of everyWord ? words : words.filter((word) => word === first || !refused.includes(word))) yield { path, at: place, how: 'a word', input: put(word) };
+		}
+}
+
 function typeRefusals(grammar: string, cases: readonly InputCase[]): ReadonlyMap<number, string> {
 	const dir = grammarPackageDir(grammar as GrammarName);
 	const refusals = new Map<number, string>();
@@ -185,7 +217,9 @@ const builtFrom = (build: BuildFunction, input: unknown): Built => {
 	}
 };
 
-export async function inputCensus(grammar: string, everyRead = false): Promise<InputCensus> {
+const wordsOf = (grammar: string): readonly string[] => [...new Set((generatedTable<PortableBuildTable>(grammar as GrammarName, PORTABLE_TABLE_FILE).slotWords ?? []).flatMap((list) => Object.keys(list)))].sort();
+
+export async function inputCensus(grammar: string, given: readonly Given[] = []): Promise<InputCensus> {
 	const language = (await languageByName(grammar)) as Language<PortableLanguageAPI>;
 	using strict = await createEngine(language, { api: 'strict' });
 	using portable = await createEngine(language, { api: 'portable' });
@@ -198,10 +232,12 @@ export async function inputCensus(grammar: string, everyRead = false): Promise<I
 	const functions = functionsByPath(portable.build);
 	const buildable = new Map([...functions].map(([path, build]) => [path, (reads.get(path) ?? []).filter((read) => 'node' in builtFrom(build, read))] as const));
 	const smallest = [...reads].map(([path, own]) => (buildable.get(path) ?? own)[0]);
-	const pool = everyRead ? [...SCALARS, ...smallest.filter((read) => read !== undefined && sourceOf(read).length < LONGEST_SWAPPED)] : [];
+	const pool = given.includes('everyRead') ? [...SCALARS, ...smallest.filter((read) => read !== undefined && sourceOf(read).length < LONGEST_SWAPPED)] : [];
 	const cases = new Map<string, InputCase>();
+	const words = wordsOf(grammar);
+	const tried = new Set<string>();
 	for (const [path, built] of buildable)
-		for (const made of [...ownCases(path, reads.get(path) ?? [], built), ...swappedCases(path, built, pool)]) {
+		for (const made of [...ownCases(path, reads.get(path) ?? [], built), ...swappedCases(path, built, pool), ...wordCases(path, built, functions.get(path)!, words, given.includes('everyWord'), tried)]) {
 			const text = `${path} ${sourceOf(made.input)}`;
 			if (text.length <= LONGEST_INPUT && !cases.has(text)) cases.set(text, made);
 		}
@@ -224,11 +260,11 @@ export const inputExceptions = (): Readonly<Record<string, InputExceptions>> => 
 
 const TAKEN_BY: Readonly<Record<Side, string>> = { onlyType: 'only the type takes', onlyBuild: 'only the build takes' };
 
-export function censusChanges(census: InputCensus, exceptions: InputExceptions, everyRead = false): readonly string[] {
+export function censusChanges(census: InputCensus, exceptions: InputExceptions, given: readonly Given[] = []): readonly string[] {
 	const changes = SIDES.flatMap((side) => {
 		const found = new Map(census[side].map((row) => [`${row.at}, ${row.how}: ${row.outcome}`, row]));
 		const listed = new Set(
-			[exceptions[side], ...(everyRead ? [exceptions.everyRead[side]] : [])].flatMap((reasons) => Object.values(reasons).flatMap((places) => Object.entries(places).flatMap(([place, outcomes]) => outcomes.map((outcome) => `${place}: ${outcome}`))))
+			[exceptions[side], ...given.map((cases) => exceptions[cases][side])].flatMap((reasons) => Object.values(reasons).flatMap((places) => Object.entries(places).flatMap(([place, outcomes]) => outcomes.map((outcome) => `${place}: ${outcome}`))))
 		);
 		return [
 			...[...found].flatMap(([key, { input, refusal }]) => (listed.has(key) ? [] : [`${TAKEN_BY[side]} ${key}\n    ${input}\n    ${refusal}`])),
@@ -246,17 +282,21 @@ export function censusChanges(census: InputCensus, exceptions: InputExceptions, 
 export interface PortableInputCensusOptions {
 	readonly grammars?: readonly string[];
 	readonly everyRead?: boolean;
+	readonly everyWord?: boolean;
 	readonly rows?: boolean;
 }
 
-export async function run({ grammars, everyRead = false, rows = false }: PortableInputCensusOptions = {}): Promise<number> {
+const NONE: Listed = { onlyType: {}, onlyBuild: {} };
+
+export async function run({ grammars, everyRead = false, everyWord = false, rows = false }: PortableInputCensusOptions = {}): Promise<number> {
 	const exceptions = inputExceptions();
+	const given: readonly Given[] = [...(everyRead ? (['everyRead'] as const) : []), ...(everyWord ? (['everyWord'] as const) : [])];
 	let code = 0;
 	for (const grammar of grammars ?? Object.keys(exceptions)) {
-		const census = await inputCensus(grammar, everyRead);
+		const census = await inputCensus(grammar, given);
 		const { paths, unread, taken, refused } = census;
 		const [onlyType, onlyBuild] = SIDES.map((side) => census[side].length) as [number, number];
-		const changes = censusChanges(census, exceptions[grammar] ?? { onlyType: {}, onlyBuild: {}, everyRead: { onlyType: {}, onlyBuild: {} }, unread: [] }, everyRead);
+		const changes = censusChanges(census, exceptions[grammar] ?? { ...NONE, everyRead: NONE, everyWord: NONE, unread: [] }, given);
 		process.stdout.write(
 			`${grammar}: ${paths} build functions, ${unread.length} with no corpus read; ${taken + refused + onlyType + onlyBuild} inputs: ${taken} both take, ${refused} both refuse, ${onlyType} only the type takes, ${onlyBuild} only the build takes; ${changes.length} not as listed\n${changes.map((change) => `  ${change}\n`).join('')}`
 		);
