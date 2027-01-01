@@ -16,7 +16,11 @@ const TAKEN = [
 	'if c:\n    x = (a +  # c\nb)\n',
 	'def f(\na,\nb\n):\n    return (\na\n)\n',
 	'@d(\na)\n\n# c\n\n@e\nclass C:\n    pass\n',
-	'x = 1 + \\\n2\n'
+	'x = 1 + \\\n2\n',
+	'x = f"{1:\\\n}"\n',
+	'x = f"""{1:\n}"""\n',
+	'x = f"{1:{2\n}}"\n',
+	'x = f"{1\n:5}"\n'
 ];
 const REFUSED = [
 	'x = 1 +\n2\n',
@@ -26,6 +30,13 @@ const REFUSED = [
 	'if c:\n    x = (a) +\nb\n',
 	"x = 'a\nb'\n",
 	"x = '\n'\n",
+	'x = " # c\nb"\n',
+	'x = f"{a}\nb"\n',
+	'x = f"{a}\n{b}"\n',
+	'x = f"{{ # c\n{b}"\n',
+	'x = f"{1:\n}"\n',
+	'x = f"{1:{2}\n}"\n',
+	'x = t"{1:>\n5}"\n',
 	'import\na\n',
 	'x = (a\n'
 ];
@@ -45,8 +56,8 @@ describe.each(['arena', 'object'] as const)('a line break in python, in %s stora
 		expect(py.isErrorNode(tree) || tree.$errors.length > 0).toBe(true);
 	});
 
-	it('ends the block where a statement breaks off, so the next statement is read', () => {
-		const tree = py.parse('def f():\n    x =\ny = 1\n');
+	it.each(['def f():\n    x =\ny = 1\n', 'x = "a\ny = 1\n', 'x = f"a\ny = 1\n', 'x = ["a, b]\ny = 1\n', 'if a:\n    x = "b\n    y = 1\n'])('reads the next statement where one breaks off: %j', (source) => {
+		const tree = py.parse(source);
 		expect(tree.$errors.length).toBeGreaterThan(0);
 		const names = Array.from(tree.$query().$descendants.ofType(py.kinds.Assignment)).map(String);
 		expect(names).toContain('y = 1');

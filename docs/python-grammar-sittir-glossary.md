@@ -38,10 +38,11 @@ The three roles are recorded beside the list and not added to it:
 tree-sitter's `grammar()` does not dedupe the externals, so a token listed
 twice would keep the generated `parser.c` from compiling.
 
-The list gains the three opening brackets and two tokens the scanner never
-gives, `_line_start` and `_refused`. `packages/python/scanner.c` is upstream's
-scanner with the changes its header names: it gives all six brackets and counts
-how many are open. Inside them a line break is white space, wherever the next
+The list gains the three opening brackets and two tokens no text completes,
+`_line_start`, which the scanner never gives, and `_refused`, which it gives
+where a string in single quotes isn't closed on its line.
+`packages/python/scanner.c` is upstream's scanner with the changes its header
+names: it gives all six brackets and counts how many are open. Inside them a line break is white space, wherever the next
 line starts; outside them it ends the line. Upstream asks the parser whether a
 closing bracket could follow, and after an operator, a dot or `=` none can, so
 it took `x = (a +⏎b)` for the end of the block when `b` stood further left. The
@@ -760,9 +761,9 @@ read from the wildcard's token.
 
 ### `decorated_definition` (`packages/python/grammar.sittir.ts`, `rules`)
 
-The list of decorators gets a second arm, `_line_start` and then `_refused`,
-two externals the scanner never gives, so no text completes it. It only tells
-the scanner where a line may start: a decorated definition is a statement, so
+The list of decorators gets a second arm, `_line_start` and then `_refused`. The
+scanner never gives the first, so no text completes the arm. It only tells the
+scanner where a line may start: a decorated definition is a statement, so
 the marker is valid wherever a statement may start, and behind a decorator.
 There the scanner passes over empty lines. Everywhere else, outside brackets, a
 line break ends the line, and a statement that isn't complete is refused:

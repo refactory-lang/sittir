@@ -11,13 +11,16 @@
  *    bracket could follow. Python goes by the brackets that are open. The
  *    scanner gives all six brackets and counts them: inside them a line break
  *    is white space, outside them it ends the line, and the text is refused
- *    where no line may end. The grammar places the never-emitted externals
- *    `_line_start` where a statement may start and `_refused` in the arms that
- *    no text completes. While the parser recovers from an error, a line that
+ *    where no line may end. The grammar places `_line_start`, which is never
+ *    given, where a statement may start, and `_refused` behind it, so no text
+ *    completes that arm. While the parser recovers from an error, a line that
  *    starts no further right than its block leaves the brackets.
  *
- * 2. accepts-invalid-syntax, `x = 'a\nb'` (a string): upstream goes on with a
- *    string in single quotes on the next line. It ends on its line here.
+ * 2. accepts-invalid-syntax, `x = '\na'` and `x = f"{1:\n}"` (a string):
+ *    upstream goes on with a string in single quotes on the next line where the
+ *    line ends right behind the opening quote or an interpolation, or in a
+ *    format. It ends on its line here: where it isn't closed by then, the
+ *    scanner gives `_refused` in front of the text it stopped in.
  *
  * 3. The saved state holds only the indents that fit whole in its buffer.
  */
@@ -191,6 +194,7 @@ bool tree_sitter_python_external_scanner_scan(void *payload, TSLexer *lexer, con
         Delimiter *delimiter = array_back(&scanner->delimiters);
         int32_t end_char = end_character(delimiter);
         bool has_content = advanced_once;
+        lexer->mark_end(lexer);
         while (lexer->lookahead) {
             if ((advanced_once || lexer->lookahead == '{' || lexer->lookahead == '}') && is_format(delimiter)) {
                 lexer->mark_end(lexer);
@@ -271,8 +275,7 @@ bool tree_sitter_python_external_scanner_scan(void *payload, TSLexer *lexer, con
                 return true;
 
             } else if (lexer->lookahead == '\n' && !is_triple(delimiter)) {
-                // A string in single quotes ends on its line, so the text is refused.
-                lexer->result_symbol = NEWLINE;
+                lexer->result_symbol = REFUSED;
                 return true;
             }
             advance(lexer);
@@ -285,7 +288,21 @@ bool tree_sitter_python_external_scanner_scan(void *payload, TSLexer *lexer, con
     // In a format (`{x: >5}`) a space is text, and only a brace may follow it.
     if (valid_symbols[OPEN_BRACE] && valid_symbols[CLOSE_BRACE] && !valid_symbols[OPEN_PAREN] &&
         bracket_of(lexer->lookahead) == REFUSED) {
-        return false;
+        if (scanner->delimiters.size == 0 || is_triple(array_back(&scanner->delimiters))) {
+            return false;
+        }
+        while (!lexer->eof(lexer) && lexer->lookahead != '{' && lexer->lookahead != '}' && lexer->lookahead != '\n') {
+            bool joins = lexer->lookahead == '\\';
+            advance(lexer);
+            if (joins && lexer->lookahead == '\r') {
+                advance(lexer);
+            }
+            if (joins && lexer->lookahead == '\n') {
+                advance(lexer);
+            }
+        }
+        lexer->result_symbol = REFUSED;
+        return lexer->lookahead == '\n';
     }
 
     bool found_end_of_line = false;
