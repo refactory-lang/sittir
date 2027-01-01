@@ -743,6 +743,14 @@ CPython refuses.
 				// named tokens (`unescaped_double_string_fragment`).
 ```
 
+### `escape_sequence` (`packages/python/grammar.sittir.ts`, `rules`)
+
+An octal escape holds one to three of the digits 0 to 7. Upstream takes any
+decimal digit there, so it read `"\189"` as one escape, where CPython reads
+`\1` and the text `89`, and `"\8"` as an escape, where CPython keeps the
+backslash as text. The digits also give the base in which the builder writes a
+number: 12 is `\14`.
+
 ### `format_specifier` (`packages/python/grammar.sittir.ts:295`)
 
 ```text

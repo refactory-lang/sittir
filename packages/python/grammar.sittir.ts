@@ -253,6 +253,11 @@ const LEGACY_OCTAL_WITNESSES = [
 
 const LEGACY_OCTAL_DIGITS = /0*[1-7][0-7]*/;
 
+const OCTAL_ESCAPE_MISREAD = [
+	{ text: 'x = "\\189"\n', form: ['\\', '189'], kind: 'escape_sequence', nodeText: '\\189' },
+	{ text: 'x = "\\8"\n', form: ['\\', '8'], kind: 'escape_sequence', nodeText: '\\8' }
+] as const;
+
 const DECIMAL_INTEGER_PRODUCTION =
 	'Python 3 decinteger: nonzerodigit (["_"] digit)* | "0"+ (["_"] "0")*; Python 2 decimalinteger: nonzerodigit digit* | "0": a decimal integer that starts with a zero holds only zeros, and an underscore stands between two digits';
 const DECIMAL_INTEGER_WITNESSES = [
@@ -695,6 +700,7 @@ export default grammar(enrich(base), wire({
 				);
 			}
 		),
+		escape_sequence: reauthored('misreads-valid-syntax', OCTAL_ESCAPE_MISREAD, (_$, original) => edit(original, { '0/1/3': /[0-7]{1,3}/ })),
 		_exec_statement_optional1: reauthored('accepts-invalid-syntax', EXEC_WITNESSES, ($) => seq('in', field('globals', $.expression), optional($.__exec_statement_optional1_optional1))),
 		__exec_statement_optional1_optional1: vocabulary(($) => seq(',', field('locals', $.expression))),
 		assert_statement: reauthored('accepts-invalid-syntax', ASSERT_WITNESSES, ($) =>

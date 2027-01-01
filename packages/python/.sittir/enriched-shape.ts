@@ -6558,7 +6558,7 @@ export const pythonEnrichedShape = {
 						},
 						{
 							type: 'PATTERN',
-							value: '\\d{1,3}'
+							value: '[0-7]{1,3}'
 						}
 					]
 				},

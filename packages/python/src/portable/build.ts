@@ -72302,7 +72302,7 @@ const literal_string$251_elements = (value: literal_string$251_elements$Item) =>
 			)
 				return b.stringContent(literal_string_escape$111(value));
 			if (
-				(typeof value.$value !== 'string' || /^(?:(?:[0-9]{1,3}))$/u.test(value.$value)) &&
+				(typeof value.$value !== 'string' || /^(?:(?:[0-7]{1,3}))$/u.test(value.$value)) &&
 				value.$value !== undefined
 			)
 				return b.stringContent(literal_string_escape$108(value));
@@ -72364,7 +72364,7 @@ const literal_string_bytes$251_elements = (value: literal_string_bytes$251_eleme
 			)
 				return b.stringContent(literal_string_escape$111(value));
 			if (
-				(typeof value.$value !== 'string' || /^(?:(?:[0-9]{1,3}))$/u.test(value.$value)) &&
+				(typeof value.$value !== 'string' || /^(?:(?:[0-7]{1,3}))$/u.test(value.$value)) &&
 				value.$value !== undefined
 			)
 				return b.stringContent(literal_string_escape$108(value));
@@ -72426,7 +72426,7 @@ const literal_string_bytes_multiline$251_elements = (value: literal_string_bytes
 			)
 				return b.stringContent(literal_string_escape$111(value));
 			if (
-				(typeof value.$value !== 'string' || /^(?:(?:[0-9]{1,3}))$/u.test(value.$value)) &&
+				(typeof value.$value !== 'string' || /^(?:(?:[0-7]{1,3}))$/u.test(value.$value)) &&
 				value.$value !== undefined
 			)
 				return b.stringContent(literal_string_escape$108(value));
@@ -72562,7 +72562,7 @@ const literal_string_interpolated$251_elements = (value: literal_string_interpol
 			)
 				return b.stringContent(literal_string_escape$111(value));
 			if (
-				(typeof value.$value !== 'string' || /^(?:(?:[0-9]{1,3}))$/u.test(value.$value)) &&
+				(typeof value.$value !== 'string' || /^(?:(?:[0-7]{1,3}))$/u.test(value.$value)) &&
 				value.$value !== undefined
 			)
 				return b.stringContent(literal_string_escape$108(value));
@@ -72635,7 +72635,7 @@ const literal_string_interpolated_deferred$251_elements = (
 			)
 				return b.stringContent(literal_string_escape$111(value));
 			if (
-				(typeof value.$value !== 'string' || /^(?:(?:[0-9]{1,3}))$/u.test(value.$value)) &&
+				(typeof value.$value !== 'string' || /^(?:(?:[0-7]{1,3}))$/u.test(value.$value)) &&
 				value.$value !== undefined
 			)
 				return b.stringContent(literal_string_escape$108(value));
@@ -72708,7 +72708,7 @@ const literal_string_interpolated_deferred_multiline$251_elements = (
 			)
 				return b.stringContent(literal_string_escape$111(value));
 			if (
-				(typeof value.$value !== 'string' || /^(?:(?:[0-9]{1,3}))$/u.test(value.$value)) &&
+				(typeof value.$value !== 'string' || /^(?:(?:[0-7]{1,3}))$/u.test(value.$value)) &&
 				value.$value !== undefined
 			)
 				return b.stringContent(literal_string_escape$108(value));
@@ -72781,7 +72781,7 @@ const literal_string_interpolated_deferred_raw$251_elements = (
 			)
 				return b.stringContent(literal_string_escape$111(value));
 			if (
-				(typeof value.$value !== 'string' || /^(?:(?:[0-9]{1,3}))$/u.test(value.$value)) &&
+				(typeof value.$value !== 'string' || /^(?:(?:[0-7]{1,3}))$/u.test(value.$value)) &&
 				value.$value !== undefined
 			)
 				return b.stringContent(literal_string_escape$108(value));
@@ -72854,7 +72854,7 @@ const literal_string_interpolated_deferred_raw_multiline$251_elements = (
 			)
 				return b.stringContent(literal_string_escape$111(value));
 			if (
-				(typeof value.$value !== 'string' || /^(?:(?:[0-9]{1,3}))$/u.test(value.$value)) &&
+				(typeof value.$value !== 'string' || /^(?:(?:[0-7]{1,3}))$/u.test(value.$value)) &&
 				value.$value !== undefined
 			)
 				return b.stringContent(literal_string_escape$108(value));
@@ -72927,7 +72927,7 @@ const literal_string_interpolated_multiline$251_elements = (
 			)
 				return b.stringContent(literal_string_escape$111(value));
 			if (
-				(typeof value.$value !== 'string' || /^(?:(?:[0-9]{1,3}))$/u.test(value.$value)) &&
+				(typeof value.$value !== 'string' || /^(?:(?:[0-7]{1,3}))$/u.test(value.$value)) &&
 				value.$value !== undefined
 			)
 				return b.stringContent(literal_string_escape$108(value));
@@ -72994,7 +72994,7 @@ const literal_string_interpolated_raw$251_elements = (value: literal_string_inte
 			)
 				return b.stringContent(literal_string_escape$111(value));
 			if (
-				(typeof value.$value !== 'string' || /^(?:(?:[0-9]{1,3}))$/u.test(value.$value)) &&
+				(typeof value.$value !== 'string' || /^(?:(?:[0-7]{1,3}))$/u.test(value.$value)) &&
 				value.$value !== undefined
 			)
 				return b.stringContent(literal_string_escape$108(value));
@@ -73067,7 +73067,7 @@ const literal_string_interpolated_raw_multiline$251_elements = (
 			)
 				return b.stringContent(literal_string_escape$111(value));
 			if (
-				(typeof value.$value !== 'string' || /^(?:(?:[0-9]{1,3}))$/u.test(value.$value)) &&
+				(typeof value.$value !== 'string' || /^(?:(?:[0-7]{1,3}))$/u.test(value.$value)) &&
 				value.$value !== undefined
 			)
 				return b.stringContent(literal_string_escape$108(value));
@@ -73129,7 +73129,7 @@ const literal_string_multiline$251_elements = (value: literal_string_multiline$2
 			)
 				return b.stringContent(literal_string_escape$111(value));
 			if (
-				(typeof value.$value !== 'string' || /^(?:(?:[0-9]{1,3}))$/u.test(value.$value)) &&
+				(typeof value.$value !== 'string' || /^(?:(?:[0-7]{1,3}))$/u.test(value.$value)) &&
 				value.$value !== undefined
 			)
 				return b.stringContent(literal_string_escape$108(value));
@@ -73191,7 +73191,7 @@ const literal_string_unicode$251_elements = (value: literal_string_unicode$251_e
 			)
 				return b.stringContent(literal_string_escape$111(value));
 			if (
-				(typeof value.$value !== 'string' || /^(?:(?:[0-9]{1,3}))$/u.test(value.$value)) &&
+				(typeof value.$value !== 'string' || /^(?:(?:[0-7]{1,3}))$/u.test(value.$value)) &&
 				value.$value !== undefined
 			)
 				return b.stringContent(literal_string_escape$108(value));
@@ -96593,7 +96593,7 @@ const literal_string_escape = (
 		return literal_string_escape$111(input);
 	if (
 		(typeof (typeof input === 'string' ? input : input.$value) !== 'string' ||
-			/^(?:(?:[0-9]{1,3}))$/u.test(typeof input === 'string' ? input : input.$value)) &&
+			/^(?:(?:[0-7]{1,3}))$/u.test(typeof input === 'string' ? input : input.$value)) &&
 		(typeof input === 'string' ? input : input.$value) !== undefined
 	)
 		return literal_string_escape$108(input);

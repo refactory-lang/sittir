@@ -156,7 +156,7 @@ export const _slotRe_buildFloatScientific_imaginary = _slotRe_buildIntegerDecima
 export const _slotRe_buildEscapeSequenceUnicodeFixed_content = /^(?:(?:u[a-fA-F0-9]{4}))$/u;
 export const _slotRe_buildEscapeSequenceUnicodeWide_content = /^(?:(?:U[a-fA-F0-9]{8}))$/u;
 export const _slotRe_buildEscapeSequenceHex_content = /^(?:(?:x[a-fA-F0-9]{2}))$/u;
-export const _slotRe_buildEscapeSequenceOctal_content = /^(?:(?:[0-9]{1,3}))$/u;
+export const _slotRe_buildEscapeSequenceOctal_content = /^(?:(?:[0-7]{1,3}))$/u;
 export const _slotRe_buildEscapeSequenceLineBreak_content = /^(?:(?:\r?\n))$/u;
 export const _slotRe_buildEscapeSequenceSimple_content = /^(?:(?:['"abfrntv\\]))$/u;
 export const _slotRe_buildEscapeSequenceNamed_content = /^(?:(?:N\{[^}]+\}))$/u;
@@ -2130,7 +2130,7 @@ export function buildEscapeSequenceOctal$data(
 			throw new Error(`escape_sequence_octal.content: text must be a string: ${describeValue(input)}`);
 		value = unaffixed(input, '\\', '', 'escape_sequence_octal');
 	}
-	const _content = numberText(10, '', value);
+	const _content = numberText(8, '', value);
 	if (typeof _content !== 'string')
 		throw new Error(`escape_sequence_octal.content: text must be a string: ${describeValue(_content)}`);
 	if (!_slotRe_buildEscapeSequenceOctal_content.test(_content))

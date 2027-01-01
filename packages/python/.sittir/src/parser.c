@@ -6490,6 +6490,11 @@ static const TSCharacterRange sym_identifier_character_set_2[] = {
   {0x2b740, 0x2b81d}, {0x2b820, 0x2cea1}, {0x2ceb0, 0x2ebe0}, {0x2ebf0, 0x2ee5d}, {0x2f800, 0x2fa1d}, {0x30000, 0x3134a}, {0x31350, 0x323af}, {0xe0100, 0xe01ef},
 };
 
+static const TSCharacterRange sym_escape_sequence_simple_character_set_1[] = {
+  {'"', '"'}, {'\'', '\''}, {'\\', '\\'}, {'a', 'b'}, {'f', 'f'}, {'n', 'n'}, {'r', 'r'}, {'t', 't'},
+  {'v', 'v'},
+};
+
 static bool ts_lex(TSLexer *lexer, TSStateId state) {
   START_LEXER();
   eof = lexer->eof(lexer);
@@ -7094,26 +7099,15 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
       END_STATE();
     case 91:
       ACCEPT_TOKEN(anon_sym_BSLASH);
-      ADVANCE_MAP(
-        0, 152,
-        '\n', 148,
-        '\r', 2,
-        'N', 29,
-        'U', 53,
-        'u', 48,
-        'x', 43,
-        '"', 149,
-        '\'', 149,
-        '\\', 149,
-        'a', 149,
-        'b', 149,
-        'f', 149,
-        'n', 149,
-        'r', 149,
-        't', 149,
-        'v', 149,
-      );
-      if (('0' <= lookahead && lookahead <= '9')) ADVANCE(147);
+      if ((!eof && lookahead == 00)) ADVANCE(152);
+      if (lookahead == '\n') ADVANCE(148);
+      if (lookahead == '\r') ADVANCE(2);
+      if (lookahead == 'N') ADVANCE(29);
+      if (lookahead == 'U') ADVANCE(53);
+      if (lookahead == 'u') ADVANCE(48);
+      if (lookahead == 'x') ADVANCE(43);
+      if (('0' <= lookahead && lookahead <= '7')) ADVANCE(147);
+      if (set_contains(sym_escape_sequence_simple_character_set_1, 9, lookahead)) ADVANCE(149);
       END_STATE();
     case 92:
       ACCEPT_TOKEN(sym_format_specifier_text);
@@ -7438,11 +7432,11 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
       END_STATE();
     case 146:
       ACCEPT_TOKEN(sym_escape_sequence_octal);
-      if (('0' <= lookahead && lookahead <= '9')) ADVANCE(145);
+      if (('0' <= lookahead && lookahead <= '7')) ADVANCE(145);
       END_STATE();
     case 147:
       ACCEPT_TOKEN(sym_escape_sequence_octal);
-      if (('0' <= lookahead && lookahead <= '9')) ADVANCE(146);
+      if (('0' <= lookahead && lookahead <= '7')) ADVANCE(146);
       END_STATE();
     case 148:
       ACCEPT_TOKEN(sym_escape_sequence_line_break);
