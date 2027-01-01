@@ -22,7 +22,7 @@ const RULES = {
 	identifier: { type: PATTERN, value: '[a-z]+' }
 } as never;
 
-const CLAIMS = ['(alias name: (_) @name) @declaration.type.type_alias', '(alias value: (_) @value)'];
+const CLAIMS = ['(alias name: (_) @name) @declaration.type.alias', '(alias value: (_) @value)'];
 
 const unclaimedOf = async (claims: readonly string[]) => {
 	const { nodeMap, generatedIdTables } = buildNodeMap(RULES);
@@ -35,8 +35,8 @@ const unclaimedOf = async (claims: readonly string[]) => {
 describe('a seat kind no claim or container reads', () => {
 	it('is named with every route that seats it, a visible alias of a hidden rule included', async () => {
 		expect(await unclaimedOf([])).toEqual([
-			{ code: 'portable-kind-unclaimed', path: 'declaration.type.type_alias', kinds: ['entry'], holder: 'entry', slot: 'value', slots: ['declaration.type.type_alias.value'] },
-			{ code: 'portable-kind-unclaimed', path: 'declaration.type.type_alias', kinds: ['pair'], holder: 'pair', slot: 'value', slots: ['declaration.type.type_alias.value'] }
+			{ code: 'portable-kind-unclaimed', path: 'declaration.type.alias', kinds: ['entry'], holder: 'entry', slot: 'value', slots: ['declaration.type.alias.value'] },
+			{ code: 'portable-kind-unclaimed', path: 'declaration.type.alias', kinds: ['pair'], holder: 'pair', slot: 'value', slots: ['declaration.type.alias.value'] }
 		]);
 	});
 

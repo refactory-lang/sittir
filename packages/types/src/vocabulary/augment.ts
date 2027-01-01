@@ -312,6 +312,7 @@ import type * as staticTypes from './features/type-annotations/static-types/inde
 import type * as stringInterpolation from './features/string-interpolation/index.ts';
 import type * as structAttributes from './features/attributes/struct-attributes/index.ts';
 import type * as structConformance from './features/struct-conformance/index.ts';
+import type * as structEmbedding from './features/structs/struct-embedding/index.ts';
 import type * as structFieldInitializers from './features/structs/struct-field-initializers/index.ts';
 import type * as structLiterals from './features/structs/struct-literals/index.ts';
 import type * as structMembers from './features/structs/struct-members/index.ts';
@@ -603,7 +604,7 @@ declare module './clause.ts' {
 				| V.Clause.Case.Select<G>
 				| V.Clause.Case.Switch<G>
 				| V.Clause.Case.Switch.Rule<G>
-				| Text<G, 'clause.case.label.default'>;
+				| gate.In<G, features.MultiwayBranch, Text<G, 'clause.case.label.default'>>;
 		}
 		interface Catch<G extends GrammarMap, K extends gate.Under<'clause.catch'> = 'clause.catch'> extends exceptions
 			.Clause.Catch<G, K> {
@@ -672,52 +673,6 @@ declare module './clause.ts' {
 			G extends GrammarMap,
 			K extends gate.Under<'clause.implements'> = 'clause.implements'
 		> extends typescriptDeclarations.Clause.Implements<G, K> {}
-		interface Import<G extends GrammarMap, K extends gate.Under<'clause.import'> = 'clause.import'> extends modules
-			.Clause.Import<G, K> {}
-		namespace Import {
-			interface Attributes<
-				G extends GrammarMap,
-				K extends gate.Under<'clause.import.attributes'> = 'clause.import.attributes'
-			> extends javascriptModules.Clause.Import.Attributes<G, K> {}
-			namespace Attributes {
-				interface Legacy<
-					G extends GrammarMap,
-					K extends gate.Under<'clause.import.attributes.legacy'> = 'clause.import.attributes.legacy'
-				> extends javascriptModules.Clause.Import.Attributes.Legacy<G, K> {}
-				type Any<G extends GrammarMap> = V.Clause.Import.Attributes<G> | V.Clause.Import.Attributes.Legacy<G>;
-			}
-			interface List<
-				G extends GrammarMap,
-				K extends gate.Under<'clause.import.list'> = 'clause.import.list'
-			> extends importTrees.Clause.Import.List<G, K> {}
-			namespace List {
-				interface Scoped<
-					G extends GrammarMap,
-					K extends gate.Under<'clause.import.list.scoped'> = 'clause.import.list.scoped'
-				> extends importTrees.Clause.Import.List.Scoped<G, K> {}
-				type Any<G extends GrammarMap> = V.Clause.Import.List<G> | V.Clause.Import.List.Scoped<G>;
-			}
-			interface Relative<
-				G extends GrammarMap,
-				K extends gate.Under<'clause.import.relative'> = 'clause.import.relative'
-			> extends fromImports.Clause.Import.Relative<G, K> {}
-			interface Wildcard<
-				G extends GrammarMap,
-				K extends gate.Under<'clause.import.wildcard'> = 'clause.import.wildcard'
-			> extends wildcardImports.Clause.Import.Wildcard<G, K> {
-				readonly module?: gate.In<G, features.GoDeclarations, goDeclarations.Clause.Import.Wildcard<G, K>['module']>;
-				readonly path?: gate.In<G, features.ImportPaths, importPaths.Clause.Import.Wildcard<G, K>['path']>;
-			}
-			type Any<G extends GrammarMap> =
-				| V.Clause.Import<G>
-				| V.Clause.Import.Attributes<G>
-				| V.Clause.Import.Attributes.Legacy<G>
-				| V.Clause.Import.List<G>
-				| V.Clause.Import.List.Scoped<G>
-				| V.Clause.Import.Relative<G>
-				| V.Clause.Import.Wildcard<G>
-				| Text<G, 'clause.import.wildcard'>;
-		}
 		interface Let<G extends GrammarMap, K extends gate.Under<'clause.let'> = 'clause.let'> extends letPatterns.Clause
 			.Let<G, K> {}
 		namespace Let {
@@ -784,13 +739,6 @@ declare module './clause.ts' {
 			| V.Clause.Extends<G>
 			| V.Clause.Extends.Type<G>
 			| V.Clause.Implements<G>
-			| V.Clause.Import<G>
-			| V.Clause.Import.Attributes<G>
-			| V.Clause.Import.Attributes.Legacy<G>
-			| V.Clause.Import.List<G>
-			| V.Clause.Import.List.Scoped<G>
-			| V.Clause.Import.Relative<G>
-			| V.Clause.Import.Wildcard<G>
 			| V.Clause.Let<G>
 			| V.Clause.Let.Chain<G>
 			| V.Clause.Module.Exports<G>
@@ -798,8 +746,7 @@ declare module './clause.ts' {
 			| V.Clause.Module.Provides<G>
 			| V.Clause.Module.Requires<G>
 			| V.Clause.Module.Uses<G>
-			| Text<G, 'clause.case.label.default'>
-			| Text<G, 'clause.import.wildcard'>;
+			| gate.In<G, features.MultiwayBranch, Text<G, 'clause.case.label.default'>>;
 	}
 }
 
@@ -1302,6 +1249,17 @@ declare module './declaration.ts' {
 				G extends GrammarMap,
 				K extends gate.Under<'declaration.import.clause'> = 'declaration.import.clause'
 			> extends javascriptModules.Declaration.Import.Clause<G, K> {}
+			interface List<
+				G extends GrammarMap,
+				K extends gate.Under<'declaration.import.list'> = 'declaration.import.list'
+			> extends importTrees.Declaration.Import.List<G, K> {}
+			namespace List {
+				interface Scoped<
+					G extends GrammarMap,
+					K extends gate.Under<'declaration.import.list.scoped'> = 'declaration.import.list.scoped'
+				> extends importTrees.Declaration.Import.List.Scoped<G, K> {}
+				type Any<G extends GrammarMap> = V.Declaration.Import.List<G> | V.Declaration.Import.List.Scoped<G>;
+			}
 			interface Namespace<
 				G extends GrammarMap,
 				K extends gate.Under<'declaration.import.namespace'> = 'declaration.import.namespace'
@@ -1364,17 +1322,32 @@ declare module './declaration.ts' {
 					typeOnlyImports.Declaration.Import.Specifier<G, K>['typeOnly']
 				>;
 			}
+			interface Wildcard<
+				G extends GrammarMap,
+				K extends gate.Under<'declaration.import.wildcard'> = 'declaration.import.wildcard'
+			> extends wildcardImports.Declaration.Import.Wildcard<G, K> {
+				readonly module?: gate.In<
+					G,
+					features.GoDeclarations,
+					goDeclarations.Declaration.Import.Wildcard<G, K>['module']
+				>;
+				readonly path?: gate.In<G, features.ImportPaths, importPaths.Declaration.Import.Wildcard<G, K>['path']>;
+			}
 			type Any<G extends GrammarMap> =
 				| V.Declaration.Import<G>
 				| V.Declaration.Import.Alias<G>
 				| V.Declaration.Import.Clause<G>
+				| V.Declaration.Import.List<G>
+				| V.Declaration.Import.List.Scoped<G>
 				| V.Declaration.Import.Namespace<G>
 				| V.Declaration.Import.Package<G>
 				| V.Declaration.Import.Package.Private<G>
 				| V.Declaration.Import.Package.Public<G>
 				| V.Declaration.Import.Package.Public.Internal<G>
 				| V.Declaration.Import.Package.Public.Restricted<G>
-				| V.Declaration.Import.Specifier<G>;
+				| V.Declaration.Import.Specifier<G>
+				| V.Declaration.Import.Wildcard<G>
+				| gate.In<G, features.WildcardImports, Text<G, 'declaration.import.wildcard'>>;
 		}
 		interface Macro<
 			G extends GrammarMap,
@@ -2955,6 +2928,7 @@ declare module './declaration.ts' {
 					| V.Declaration.Member.Accessor.Setter.Signature.Public.Internal<G>
 					| V.Declaration.Member.Accessor.Setter.Signature.Public.Restricted<G>;
 			}
+			type Alias<G extends GrammarMap> = gate.In<G, features.AssociatedTypes, V.Declaration.Type.Alias.Any<G>>;
 			type AnyWithStatement<G extends GrammarMap> = executableClassBodies.Declaration.Member.AnyWithStatement<G>;
 			type Attribute<G extends GrammarMap> = gate.In<G, features.RustDeclarations, V.Attribute.Any<G>>;
 			type Constant<G extends GrammarMap> = gate.In<G, features.Constants, V.Declaration.Constant.Any<G>>;
@@ -4479,6 +4453,10 @@ declare module './declaration.ts' {
 						| V.Declaration.Member.Field.Definite.Public.Internal<G>
 						| V.Declaration.Member.Field.Definite.Public.Restricted<G>;
 				}
+				interface Embedded<
+					G extends GrammarMap,
+					K extends gate.Under<'declaration.member.field.embedded'> = 'declaration.member.field.embedded'
+				> extends structEmbedding.Declaration.Member.Field.Embedded<G, K> {}
 				interface Event<
 					G extends GrammarMap,
 					K extends gate.Under<'declaration.member.field.event'> = 'declaration.member.field.event'
@@ -5009,6 +4987,7 @@ declare module './declaration.ts' {
 					| V.Declaration.Member.Field.Definite.Public<G>
 					| V.Declaration.Member.Field.Definite.Public.Internal<G>
 					| V.Declaration.Member.Field.Definite.Public.Restricted<G>
+					| V.Declaration.Member.Field.Embedded<G>
 					| V.Declaration.Member.Field.Event<G>
 					| V.Declaration.Member.Field.Event.Extern<G>
 					| V.Declaration.Member.Field.Event.Extern.Private<G>
@@ -9723,7 +9702,6 @@ declare module './declaration.ts' {
 				K extends gate.Under<'declaration.member.static_block'> = 'declaration.member.static_block'
 			> extends staticInitializers.Declaration.Member.StaticBlock<G, K> {}
 			type Type<G extends GrammarMap> = gate.In<G, features.NestedTypes, V.Declaration.Type.Any<G>>;
-			type TypeAlias<G extends GrammarMap> = gate.In<G, features.AssociatedTypes, V.Declaration.Type.TypeAlias.Any<G>>;
 			type Any<G extends GrammarMap> =
 				| V.Declaration.Member.Accessor.Adder<G>
 				| V.Declaration.Member.Accessor.Adder.Private<G>
@@ -9831,6 +9809,7 @@ declare module './declaration.ts' {
 				| V.Declaration.Member.Accessor.Setter.Signature.Public<G>
 				| V.Declaration.Member.Accessor.Setter.Signature.Public.Internal<G>
 				| V.Declaration.Member.Accessor.Setter.Signature.Public.Restricted<G>
+				| V.Declaration.Member.Alias<G>
 				| V.Declaration.Member.Attribute<G>
 				| V.Declaration.Member.Constant<G>
 				| V.Declaration.Member.Constructor<G>
@@ -9940,6 +9919,7 @@ declare module './declaration.ts' {
 				| V.Declaration.Member.Field.Definite.Public<G>
 				| V.Declaration.Member.Field.Definite.Public.Internal<G>
 				| V.Declaration.Member.Field.Definite.Public.Restricted<G>
+				| V.Declaration.Member.Field.Embedded<G>
 				| V.Declaration.Member.Field.Event<G>
 				| V.Declaration.Member.Field.Event.Extern<G>
 				| V.Declaration.Member.Field.Event.Extern.Private<G>
@@ -10317,8 +10297,7 @@ declare module './declaration.ts' {
 				| V.Declaration.Member.Signature.Construct<G>
 				| V.Declaration.Member.Signature.Index<G>
 				| V.Declaration.Member.StaticBlock<G>
-				| V.Declaration.Member.Type<G>
-				| V.Declaration.Member.TypeAlias<G>;
+				| V.Declaration.Member.Type<G>;
 		}
 		interface Module<
 			G extends GrammarMap,
@@ -10999,6 +10978,77 @@ declare module './declaration.ts' {
 				| V.Declaration.Parameter.Variadic.Constant<G>;
 		}
 		namespace Type {
+			interface Alias<
+				G extends GrammarMap,
+				K extends gate.Under<'declaration.type.alias'> = 'declaration.type.alias'
+			> extends typeAliases.Declaration.Type.Alias<G, K> {
+				readonly ambient?: gate.In<
+					G,
+					features.AmbientDeclarations,
+					ambientDeclarations.Declaration.Type.Alias<G, K>['ambient']
+				>;
+				readonly bounds?: gate.In<
+					G,
+					features.ItemWhereClauses,
+					itemWhereClauses.Declaration.Type.Alias<G, K>['bounds']
+				>;
+				readonly split?: gate.In<G, features.RustDeclarations, rustDeclarations.Declaration.Type.Alias<G, K>['split']>;
+				readonly typeParameters?: gate.In<
+					G,
+					features.GenericTypeAliases,
+					genericTypeAliases.Declaration.Type.Alias<G, K>['typeParameters']
+				>;
+			}
+			namespace Alias {
+				interface Associated<
+					G extends GrammarMap,
+					K extends gate.Under<'declaration.type.alias.associated'> = 'declaration.type.alias.associated'
+				> extends associatedTypes.Declaration.Type.Alias.Associated<G, K> {
+					readonly typeParameters?: gate.In<
+						G,
+						features.GenericItems,
+						genericItems.Declaration.Type.Alias.Associated<G, K>['typeParameters']
+					>;
+				}
+				interface Private<
+					G extends GrammarMap,
+					K extends gate.Under<'declaration.type.alias.private'> = 'declaration.type.alias.private'
+				> extends gate.RefinedBy<V.Declaration.Type.Alias<G, K>, V.AccessLevel.Private<G, K>> {
+					readonly $path: K;
+				}
+				interface Public<
+					G extends GrammarMap,
+					K extends gate.Under<'declaration.type.alias.public'> = 'declaration.type.alias.public'
+				> extends gate.RefinedBy<V.Declaration.Type.Alias<G, K>, V.AccessLevel.Public<G, K>> {
+					readonly $path: K;
+				}
+				namespace Public {
+					interface Internal<
+						G extends GrammarMap,
+						K extends gate.Under<'declaration.type.alias.public.internal'> = 'declaration.type.alias.public.internal'
+					> extends gate.RefinedBy<V.Declaration.Type.Alias.Public<G, K>, V.AccessLevel.Public.Internal<G, K>> {
+						readonly $path: K;
+					}
+					interface Restricted<
+						G extends GrammarMap,
+						K extends gate.Under<'declaration.type.alias.public.restricted'> =
+							'declaration.type.alias.public.restricted'
+					> extends gate.RefinedBy<V.Declaration.Type.Alias.Public<G, K>, V.AccessLevel.Public.Restricted<G, K>> {
+						readonly $path: K;
+					}
+					type Any<G extends GrammarMap> =
+						| V.Declaration.Type.Alias.Public<G>
+						| V.Declaration.Type.Alias.Public.Internal<G>
+						| V.Declaration.Type.Alias.Public.Restricted<G>;
+				}
+				type Any<G extends GrammarMap> =
+					| V.Declaration.Type.Alias<G>
+					| V.Declaration.Type.Alias.Associated<G>
+					| V.Declaration.Type.Alias.Private<G>
+					| V.Declaration.Type.Alias.Public<G>
+					| V.Declaration.Type.Alias.Public.Internal<G>
+					| V.Declaration.Type.Alias.Public.Restricted<G>;
+			}
 			interface Class<
 				G extends GrammarMap,
 				K extends gate.Under<'declaration.type.class'> = 'declaration.type.class'
@@ -12338,82 +12388,6 @@ declare module './declaration.ts' {
 					| V.Declaration.Type.Struct.Unit.Public.Internal<G>
 					| V.Declaration.Type.Struct.Unit.Public.Restricted<G>;
 			}
-			interface TypeAlias<
-				G extends GrammarMap,
-				K extends gate.Under<'declaration.type.type_alias'> = 'declaration.type.type_alias'
-			> extends typeAliases.Declaration.Type.TypeAlias<G, K> {
-				readonly ambient?: gate.In<
-					G,
-					features.AmbientDeclarations,
-					ambientDeclarations.Declaration.Type.TypeAlias<G, K>['ambient']
-				>;
-				readonly bounds?: gate.In<
-					G,
-					features.ItemWhereClauses,
-					itemWhereClauses.Declaration.Type.TypeAlias<G, K>['bounds']
-				>;
-				readonly split?: gate.In<
-					G,
-					features.RustDeclarations,
-					rustDeclarations.Declaration.Type.TypeAlias<G, K>['split']
-				>;
-				readonly typeParameters?: gate.In<
-					G,
-					features.GenericTypeAliases,
-					genericTypeAliases.Declaration.Type.TypeAlias<G, K>['typeParameters']
-				>;
-			}
-			namespace TypeAlias {
-				interface Associated<
-					G extends GrammarMap,
-					K extends gate.Under<'declaration.type.type_alias.associated'> = 'declaration.type.type_alias.associated'
-				> extends associatedTypes.Declaration.Type.TypeAlias.Associated<G, K> {
-					readonly typeParameters?: gate.In<
-						G,
-						features.GenericItems,
-						genericItems.Declaration.Type.TypeAlias.Associated<G, K>['typeParameters']
-					>;
-				}
-				interface Private<
-					G extends GrammarMap,
-					K extends gate.Under<'declaration.type.type_alias.private'> = 'declaration.type.type_alias.private'
-				> extends gate.RefinedBy<V.Declaration.Type.TypeAlias<G, K>, V.AccessLevel.Private<G, K>> {
-					readonly $path: K;
-				}
-				interface Public<
-					G extends GrammarMap,
-					K extends gate.Under<'declaration.type.type_alias.public'> = 'declaration.type.type_alias.public'
-				> extends gate.RefinedBy<V.Declaration.Type.TypeAlias<G, K>, V.AccessLevel.Public<G, K>> {
-					readonly $path: K;
-				}
-				namespace Public {
-					interface Internal<
-						G extends GrammarMap,
-						K extends gate.Under<'declaration.type.type_alias.public.internal'> =
-							'declaration.type.type_alias.public.internal'
-					> extends gate.RefinedBy<V.Declaration.Type.TypeAlias.Public<G, K>, V.AccessLevel.Public.Internal<G, K>> {
-						readonly $path: K;
-					}
-					interface Restricted<
-						G extends GrammarMap,
-						K extends gate.Under<'declaration.type.type_alias.public.restricted'> =
-							'declaration.type.type_alias.public.restricted'
-					> extends gate.RefinedBy<V.Declaration.Type.TypeAlias.Public<G, K>, V.AccessLevel.Public.Restricted<G, K>> {
-						readonly $path: K;
-					}
-					type Any<G extends GrammarMap> =
-						| V.Declaration.Type.TypeAlias.Public<G>
-						| V.Declaration.Type.TypeAlias.Public.Internal<G>
-						| V.Declaration.Type.TypeAlias.Public.Restricted<G>;
-				}
-				type Any<G extends GrammarMap> =
-					| V.Declaration.Type.TypeAlias<G>
-					| V.Declaration.Type.TypeAlias.Associated<G>
-					| V.Declaration.Type.TypeAlias.Private<G>
-					| V.Declaration.Type.TypeAlias.Public<G>
-					| V.Declaration.Type.TypeAlias.Public.Internal<G>
-					| V.Declaration.Type.TypeAlias.Public.Restricted<G>;
-			}
 			interface Union<
 				G extends GrammarMap,
 				K extends gate.Under<'declaration.type.union'> = 'declaration.type.union'
@@ -12469,6 +12443,12 @@ declare module './declaration.ts' {
 					| V.Declaration.Type.Union.Public.Restricted<G>;
 			}
 			type Any<G extends GrammarMap> =
+				| V.Declaration.Type.Alias<G>
+				| V.Declaration.Type.Alias.Associated<G>
+				| V.Declaration.Type.Alias.Private<G>
+				| V.Declaration.Type.Alias.Public<G>
+				| V.Declaration.Type.Alias.Public.Internal<G>
+				| V.Declaration.Type.Alias.Public.Restricted<G>
 				| V.Declaration.Type.Class<G>
 				| V.Declaration.Type.Class.Private<G>
 				| V.Declaration.Type.Class.Private.File<G>
@@ -12574,12 +12554,6 @@ declare module './declaration.ts' {
 				| V.Declaration.Type.Struct.Unit.Public<G>
 				| V.Declaration.Type.Struct.Unit.Public.Internal<G>
 				| V.Declaration.Type.Struct.Unit.Public.Restricted<G>
-				| V.Declaration.Type.TypeAlias<G>
-				| V.Declaration.Type.TypeAlias.Associated<G>
-				| V.Declaration.Type.TypeAlias.Private<G>
-				| V.Declaration.Type.TypeAlias.Public<G>
-				| V.Declaration.Type.TypeAlias.Public.Internal<G>
-				| V.Declaration.Type.TypeAlias.Public.Restricted<G>
 				| V.Declaration.Type.Union<G>
 				| V.Declaration.Type.Union.Private<G>
 				| V.Declaration.Type.Union.Public<G>
@@ -12819,6 +12793,8 @@ declare module './declaration.ts' {
 			| V.Declaration.Import<G>
 			| V.Declaration.Import.Alias<G>
 			| V.Declaration.Import.Clause<G>
+			| V.Declaration.Import.List<G>
+			| V.Declaration.Import.List.Scoped<G>
 			| V.Declaration.Import.Namespace<G>
 			| V.Declaration.Import.Package<G>
 			| V.Declaration.Import.Package.Private<G>
@@ -12826,6 +12802,7 @@ declare module './declaration.ts' {
 			| V.Declaration.Import.Package.Public.Internal<G>
 			| V.Declaration.Import.Package.Public.Restricted<G>
 			| V.Declaration.Import.Specifier<G>
+			| V.Declaration.Import.Wildcard<G>
 			| V.Declaration.Macro<G>
 			| V.Declaration.Macro.Brace<G>
 			| V.Declaration.Macro.Bracket<G>
@@ -12936,6 +12913,7 @@ declare module './declaration.ts' {
 			| V.Declaration.Member.Accessor.Setter.Signature.Public<G>
 			| V.Declaration.Member.Accessor.Setter.Signature.Public.Internal<G>
 			| V.Declaration.Member.Accessor.Setter.Signature.Public.Restricted<G>
+			| V.Declaration.Member.Alias<G>
 			| V.Declaration.Member.Attribute<G>
 			| V.Declaration.Member.Constant<G>
 			| V.Declaration.Member.Constructor<G>
@@ -13045,6 +13023,7 @@ declare module './declaration.ts' {
 			| V.Declaration.Member.Field.Definite.Public<G>
 			| V.Declaration.Member.Field.Definite.Public.Internal<G>
 			| V.Declaration.Member.Field.Definite.Public.Restricted<G>
+			| V.Declaration.Member.Field.Embedded<G>
 			| V.Declaration.Member.Field.Event<G>
 			| V.Declaration.Member.Field.Event.Extern<G>
 			| V.Declaration.Member.Field.Event.Extern.Private<G>
@@ -13423,7 +13402,6 @@ declare module './declaration.ts' {
 			| V.Declaration.Member.Signature.Index<G>
 			| V.Declaration.Member.StaticBlock<G>
 			| V.Declaration.Member.Type<G>
-			| V.Declaration.Member.TypeAlias<G>
 			| V.Declaration.Module<G>
 			| V.Declaration.Module.External<G>
 			| V.Declaration.Module.FileScoped<G>
@@ -13483,6 +13461,12 @@ declare module './declaration.ts' {
 			| V.Declaration.Parameter.Spread<G>
 			| V.Declaration.Parameter.Variadic<G>
 			| V.Declaration.Parameter.Variadic.Constant<G>
+			| V.Declaration.Type.Alias<G>
+			| V.Declaration.Type.Alias.Associated<G>
+			| V.Declaration.Type.Alias.Private<G>
+			| V.Declaration.Type.Alias.Public<G>
+			| V.Declaration.Type.Alias.Public.Internal<G>
+			| V.Declaration.Type.Alias.Public.Restricted<G>
 			| V.Declaration.Type.Class<G>
 			| V.Declaration.Type.Class.Private<G>
 			| V.Declaration.Type.Class.Private.File<G>
@@ -13588,12 +13572,6 @@ declare module './declaration.ts' {
 			| V.Declaration.Type.Struct.Unit.Public<G>
 			| V.Declaration.Type.Struct.Unit.Public.Internal<G>
 			| V.Declaration.Type.Struct.Unit.Public.Restricted<G>
-			| V.Declaration.Type.TypeAlias<G>
-			| V.Declaration.Type.TypeAlias.Associated<G>
-			| V.Declaration.Type.TypeAlias.Private<G>
-			| V.Declaration.Type.TypeAlias.Public<G>
-			| V.Declaration.Type.TypeAlias.Public.Internal<G>
-			| V.Declaration.Type.TypeAlias.Public.Restricted<G>
 			| V.Declaration.Type.Union<G>
 			| V.Declaration.Type.Union.Private<G>
 			| V.Declaration.Type.Union.Public<G>
@@ -13613,7 +13591,8 @@ declare module './declaration.ts' {
 			| V.Declaration.Variable.Public.Internal<G>
 			| V.Declaration.Variable.Public.Restricted<G>
 			| V.Declaration.Variable.Reassignable<G>
-			| V.Declaration.Variable.Reassignable.FunctionScoped<G>;
+			| V.Declaration.Variable.Reassignable.FunctionScoped<G>
+			| gate.In<G, features.WildcardImports, Text<G, 'declaration.import.wildcard'>>;
 	}
 }
 
@@ -14110,7 +14089,7 @@ declare module './expression.ts' {
 				| V.Expression.Binary.Shift.RightUnsigned<G>;
 		}
 		type Block<G extends GrammarMap> = gate.In<G, features.RustExpressions, V.Statement.Block.Any<G>>;
-		type Break<G extends GrammarMap> = gate.In<G, features.RustExpressions, V.Statement.Break<G>>;
+		type Break<G extends GrammarMap> = gate.In<G, features.RustExpressions, V.Statement.Break.Any<G>>;
 		interface Call<G extends GrammarMap, K extends gate.Under<'expression.call'> = 'expression.call'> {
 			readonly optionalChain?: gate.In<G, features.OptionalCalls, optionalCalls.Expression.Call<G, K>['optionalChain']>;
 			readonly typeArguments?: gate.In<G, features.GenericCalls, genericCalls.Expression.Call<G, K>['typeArguments']>;
@@ -14155,7 +14134,10 @@ declare module './expression.ts' {
 					| V.Expression.Call.Construct.Bare<G>
 					| V.Expression.Call.Construct.Inferred<G>;
 			}
-			type Import<G extends GrammarMap> = javascriptModules.Expression.Call.Import<G>;
+			interface Import<
+				G extends GrammarMap,
+				K extends gate.Under<'expression.call.import'> = 'expression.call.import'
+			> extends javascriptModules.Expression.Call.Import<G, K> {}
 			interface Macro<
 				G extends GrammarMap,
 				K extends gate.Under<'expression.call.macro'> = 'expression.call.macro'
@@ -14830,7 +14812,7 @@ declare module './expression.ts' {
 			| V.Expression.With<G>
 			| V.Expression.Yield<G>
 			| V.Expression.Yield.Delegate<G>
-			| Text<G, 'expression.meta'>;
+			| gate.In<G, features.JavaScriptExpressions, Text<G, 'expression.meta'>>;
 	}
 }
 
@@ -15962,6 +15944,13 @@ declare module './statement.ts' {
 			readonly expression?: gate.In<G, features.ValuedBreaks, valuedBreaks.Statement.Break<G, K>['expression']>;
 			readonly label?: gate.In<G, features.LabeledControlFlow, labeledControlFlow.Statement.Break<G, K>['label']>;
 		}
+		namespace Break {
+			interface Yield<
+				G extends GrammarMap,
+				K extends gate.Under<'statement.break.yield'> = 'statement.break.yield'
+			> extends javaStatements.Statement.Break.Yield<G, K> {}
+			type Any<G extends GrammarMap> = V.Statement.Break<G> | V.Statement.Break.Yield<G> | Text<G, 'statement.break'>;
+		}
 		interface Continue<G extends GrammarMap, K extends gate.Under<'statement.continue'> = 'statement.continue'> {
 			readonly label?: gate.In<G, features.LabeledControlFlow, labeledControlFlow.Statement.Continue<G, K>['label']>;
 		}
@@ -16261,6 +16250,7 @@ declare module './statement.ts' {
 			| V.Statement.Block.Unchecked<G>
 			| V.Statement.Block.Unsafe<G>
 			| V.Statement.Break<G>
+			| V.Statement.Break.Yield<G>
 			| V.Statement.Continue<G>
 			| V.Statement.Debugger<G>
 			| V.Statement.Declaration<G>
@@ -17000,17 +16990,6 @@ declare module './map.ts' {
 			V.Clause.Extends.Type<G>
 		>;
 		readonly 'clause.implements': gate.In<G, features.TypeScriptDeclarations, V.Clause.Implements<G>>;
-		readonly 'clause.import': gate.In<G, features.Modules, V.Clause.Import<G>>;
-		readonly 'clause.import.attributes': gate.In<G, features.JavaScriptModules, V.Clause.Import.Attributes<G>>;
-		readonly 'clause.import.attributes.legacy': gate.In<
-			G,
-			features.JavaScriptModules,
-			V.Clause.Import.Attributes.Legacy<G>
-		>;
-		readonly 'clause.import.list': gate.In<G, features.ImportTrees, V.Clause.Import.List<G>>;
-		readonly 'clause.import.list.scoped': gate.In<G, features.ImportTrees, V.Clause.Import.List.Scoped<G>>;
-		readonly 'clause.import.relative': gate.In<G, features.FromImports, V.Clause.Import.Relative<G>>;
-		readonly 'clause.import.wildcard': gate.In<G, features.WildcardImports, V.Clause.Import.Wildcard<G>>;
 		readonly 'clause.let': gate.In<G, features.LetPatterns, V.Clause.Let<G>>;
 		readonly 'clause.let.chain': gate.In<G, features.LetPatterns, V.Clause.Let.Chain<G>>;
 		readonly 'clause.module.exports': gate.In<G, features.JavaModules, V.Clause.Module.Exports<G>>;
@@ -17166,6 +17145,8 @@ declare module './map.ts' {
 			features.ImportBindings & features.JavaScriptModules,
 			V.Declaration.Import.Clause<G>
 		>;
+		readonly 'declaration.import.list': gate.In<G, features.ImportTrees, V.Declaration.Import.List<G>>;
+		readonly 'declaration.import.list.scoped': gate.In<G, features.ImportTrees, V.Declaration.Import.List.Scoped<G>>;
 		readonly 'declaration.import.namespace': gate.In<
 			G,
 			features.ImportBindings & features.NamespaceImports,
@@ -17201,6 +17182,7 @@ declare module './map.ts' {
 			features.ImportAliases & features.ImportBindings,
 			V.Declaration.Import.Specifier<G>
 		>;
+		readonly 'declaration.import.wildcard': gate.In<G, features.WildcardImports, V.Declaration.Import.Wildcard<G>>;
 		readonly 'declaration.macro': gate.In<G, features.SyntacticMetaprogramming, V.Declaration.Macro<G>>;
 		readonly 'declaration.macro.brace': gate.In<G, features.SyntacticMetaprogramming, V.Declaration.Macro.Brace<G>>;
 		readonly 'declaration.macro.bracket': gate.In<G, features.SyntacticMetaprogramming, V.Declaration.Macro.Bracket<G>>;
@@ -18233,6 +18215,11 @@ declare module './map.ts' {
 			G,
 			features.DefiniteAssignments & features.FieldsAndModifiers & features.ScopedVisibility,
 			V.Declaration.Member.Field.Definite.Public.Restricted<G>
+		>;
+		readonly 'declaration.member.field.embedded': gate.In<
+			G,
+			features.FieldsAndModifiers & features.StructEmbedding,
+			V.Declaration.Member.Field.Embedded<G>
 		>;
 		readonly 'declaration.member.field.event': gate.In<G, features.Events, V.Declaration.Member.Field.Event<G>>;
 		readonly 'declaration.member.field.event.extern': gate.In<
@@ -20360,6 +20347,32 @@ declare module './map.ts' {
 			features.ConstantParameters & features.VariadicParameters,
 			V.Declaration.Parameter.Variadic.Constant<G>
 		>;
+		readonly 'declaration.type.alias': gate.In<G, features.TypeAliases, V.Declaration.Type.Alias<G>>;
+		readonly 'declaration.type.alias.associated': gate.In<
+			G,
+			features.AssociatedTypes,
+			V.Declaration.Type.Alias.Associated<G>
+		>;
+		readonly 'declaration.type.alias.private': gate.In<
+			G,
+			features.TopLevelVisibility & features.TypeAliases,
+			V.Declaration.Type.Alias.Private<G>
+		>;
+		readonly 'declaration.type.alias.public': gate.In<
+			G,
+			features.TopLevelVisibility & features.TypeAliases,
+			V.Declaration.Type.Alias.Public<G>
+		>;
+		readonly 'declaration.type.alias.public.internal': gate.In<
+			G,
+			features.InternalVisibility & features.TopLevelVisibility & features.TypeAliases,
+			V.Declaration.Type.Alias.Public.Internal<G>
+		>;
+		readonly 'declaration.type.alias.public.restricted': gate.In<
+			G,
+			features.ScopedVisibility & features.TopLevelVisibility & features.TypeAliases,
+			V.Declaration.Type.Alias.Public.Restricted<G>
+		>;
 		readonly 'declaration.type.class': gate.In<G, features.Classes, V.Declaration.Type.Class<G>>;
 		readonly 'declaration.type.class.private': gate.In<G, features.TypeVisibility, V.Declaration.Type.Class.Private<G>>;
 		readonly 'declaration.type.class.private.file': gate.In<
@@ -20832,32 +20845,6 @@ declare module './map.ts' {
 			G,
 			features.ScopedVisibility & features.StructVisibility & features.TupleStructs,
 			V.Declaration.Type.Struct.Unit.Public.Restricted<G>
-		>;
-		readonly 'declaration.type.type_alias': gate.In<G, features.TypeAliases, V.Declaration.Type.TypeAlias<G>>;
-		readonly 'declaration.type.type_alias.associated': gate.In<
-			G,
-			features.AssociatedTypes,
-			V.Declaration.Type.TypeAlias.Associated<G>
-		>;
-		readonly 'declaration.type.type_alias.private': gate.In<
-			G,
-			features.TopLevelVisibility & features.TypeAliases,
-			V.Declaration.Type.TypeAlias.Private<G>
-		>;
-		readonly 'declaration.type.type_alias.public': gate.In<
-			G,
-			features.TopLevelVisibility & features.TypeAliases,
-			V.Declaration.Type.TypeAlias.Public<G>
-		>;
-		readonly 'declaration.type.type_alias.public.internal': gate.In<
-			G,
-			features.InternalVisibility & features.TopLevelVisibility & features.TypeAliases,
-			V.Declaration.Type.TypeAlias.Public.Internal<G>
-		>;
-		readonly 'declaration.type.type_alias.public.restricted': gate.In<
-			G,
-			features.ScopedVisibility & features.TopLevelVisibility & features.TypeAliases,
-			V.Declaration.Type.TypeAlias.Public.Restricted<G>
 		>;
 		readonly 'declaration.type.union': gate.In<G, features.UntaggedUnions, V.Declaration.Type.Union<G>>;
 		readonly 'declaration.type.union.private': gate.In<
@@ -21728,6 +21715,7 @@ declare module './map.ts' {
 		readonly 'statement.block.unchecked': gate.In<G, features.CheckedArithmetic, V.Statement.Block.Unchecked<G>>;
 		readonly 'statement.block.unsafe': gate.In<G, features.UnsafeCode, V.Statement.Block.Unsafe<G>>;
 		readonly 'statement.break': V.Statement.Break<G>;
+		readonly 'statement.break.yield': gate.In<G, features.JavaStatements, V.Statement.Break.Yield<G>>;
 		readonly 'statement.continue': V.Statement.Continue<G>;
 		readonly 'statement.debugger': gate.In<G, features.DebuggerStatements, V.Statement.Debugger<G>>;
 		readonly 'statement.defer': gate.In<G, features.DeferredExecution, V.Statement.Defer<G>>;
@@ -23239,6 +23227,19 @@ declare module './utils.ts' {
 			readonly volatile: features.VolatileFields;
 		};
 		readonly 'declaration.member.field.definite.public.restricted': {
+			readonly abstract: features.AbstractFields;
+			readonly ambient: features.AmbientDeclarations;
+			readonly fixed: features.CsharpDeclarations;
+			readonly hiding: features.CsharpDeclarations;
+			readonly override: features.MemberOverrides;
+			readonly readonly: features.ReadonlyMembers;
+			readonly required: features.CsharpDeclarations;
+			readonly static: features.StaticMembers;
+			readonly transient: features.JavaDeclarations;
+			readonly unsafe: features.CsharpDeclarations;
+			readonly volatile: features.VolatileFields;
+		};
+		readonly 'declaration.member.field.embedded': {
 			readonly abstract: features.AbstractFields;
 			readonly ambient: features.AmbientDeclarations;
 			readonly fixed: features.CsharpDeclarations;
@@ -28041,6 +28042,12 @@ declare module './utils.ts' {
 			readonly readonly: features.TypeScriptDeclarations;
 			readonly scoped: features.CsharpDeclarations;
 		};
+		readonly 'declaration.type.alias': { readonly ambient: features.AmbientDeclarations };
+		readonly 'declaration.type.alias.associated': { readonly ambient: features.AmbientDeclarations };
+		readonly 'declaration.type.alias.private': { readonly ambient: features.AmbientDeclarations };
+		readonly 'declaration.type.alias.public': { readonly ambient: features.AmbientDeclarations };
+		readonly 'declaration.type.alias.public.internal': { readonly ambient: features.AmbientDeclarations };
+		readonly 'declaration.type.alias.public.restricted': { readonly ambient: features.AmbientDeclarations };
 		readonly 'declaration.type.class': {
 			readonly abstract: features.AbstractClasses;
 			readonly ambient: features.AmbientDeclarations;
@@ -28815,12 +28822,6 @@ declare module './utils.ts' {
 			readonly readonly: features.CsharpDeclarations;
 			readonly unsafe: features.CsharpDeclarations;
 		};
-		readonly 'declaration.type.type_alias': { readonly ambient: features.AmbientDeclarations };
-		readonly 'declaration.type.type_alias.associated': { readonly ambient: features.AmbientDeclarations };
-		readonly 'declaration.type.type_alias.private': { readonly ambient: features.AmbientDeclarations };
-		readonly 'declaration.type.type_alias.public': { readonly ambient: features.AmbientDeclarations };
-		readonly 'declaration.type.type_alias.public.internal': { readonly ambient: features.AmbientDeclarations };
-		readonly 'declaration.type.type_alias.public.restricted': { readonly ambient: features.AmbientDeclarations };
 		readonly 'declaration.type_parameter': {
 			readonly const: object;
 			readonly contravariant: features.VarianceAnnotations;
@@ -29422,6 +29423,7 @@ declare module './contract.ts' {
 		readonly 'string-interpolation': features.StringInterpolation;
 		readonly 'struct-attributes': features.StructAttributes;
 		readonly 'struct-conformance': features.StructConformance;
+		readonly 'struct-embedding': features.StructEmbedding;
 		readonly 'struct-field-initializers': features.StructFieldInitializers;
 		readonly 'struct-literals': features.StructLiterals;
 		readonly 'struct-members': features.StructMembers;
@@ -29751,6 +29753,7 @@ declare module './contract.ts' {
 			| 'slice-expressions'
 			| 'spreads'
 			| 'static-types'
+			| 'struct-embedding'
 			| 'struct-literals'
 			| 'struct-visibility'
 			| 'structs'
@@ -29814,6 +29817,7 @@ declare module './contract.ts' {
 			| 'generic-signatures'
 			| 'hexadecimal-floats'
 			| 'if-alternative'
+			| 'import-bindings'
 			| 'import-paths'
 			| 'increment-decrement'
 			| 'interface-conformance'
@@ -30325,8 +30329,6 @@ declare module './contract.ts' {
 		readonly 'clause.case': 'csharp' | 'go' | 'java' | 'python' | 'rust' | 'typescript';
 		readonly 'clause.case.switch.rule': 'java';
 		readonly 'clause.comprehension': 'csharp' | 'python';
-		readonly 'clause.import': 'csharp' | 'go' | 'java' | 'python' | 'rust' | 'typescript';
-		readonly 'clause.import.attributes': 'typescript';
 		readonly comment: 'csharp' | 'go' | 'java' | 'python' | 'rust' | 'typescript';
 		readonly 'comment.text': 'rust';
 		readonly declaration: 'csharp' | 'go' | 'java' | 'python' | 'rust' | 'typescript';
@@ -30337,7 +30339,7 @@ declare module './contract.ts' {
 		readonly 'declaration.export.specifier': 'typescript';
 		readonly 'declaration.function': 'java';
 		readonly 'declaration.function.extern': 'csharp';
-		readonly 'declaration.import': 'csharp' | 'go' | 'python' | 'rust' | 'typescript';
+		readonly 'declaration.import': 'csharp' | 'go' | 'java' | 'python' | 'rust' | 'typescript';
 		readonly 'declaration.member.accessor.adder.public': 'csharp';
 		readonly 'declaration.member.accessor.adder.signature.public': 'csharp';
 		readonly 'declaration.member.accessor.getter.public': 'csharp';
@@ -30569,7 +30571,7 @@ declare module './contract.ts' {
 		readonly 'type.primitive.integral': 'csharp' | 'rust';
 	}
 	interface TakesText {
-		readonly clause: 'csharp' | 'go' | 'java' | 'python' | 'typescript';
+		readonly clause: 'csharp' | 'go' | 'java' | 'typescript';
 		readonly 'clause.bounds': 'csharp';
 		readonly 'clause.bounds.constructor': 'csharp';
 		readonly 'clause.bounds.non_null': 'csharp';
@@ -30578,11 +30580,10 @@ declare module './contract.ts' {
 		readonly 'clause.case': 'csharp' | 'go' | 'java' | 'typescript';
 		readonly 'clause.case.label': 'csharp' | 'go' | 'java' | 'typescript';
 		readonly 'clause.case.label.default': 'csharp' | 'go' | 'java' | 'typescript';
-		readonly 'clause.import': 'python';
-		readonly 'clause.import.wildcard': 'python';
+		readonly declaration: 'python';
+		readonly 'declaration.import': 'python';
+		readonly 'declaration.import.wildcard': 'python';
 		readonly expression: 'csharp' | 'go' | 'java' | 'rust' | 'typescript';
-		readonly 'expression.call': 'typescript';
-		readonly 'expression.call.import': 'typescript';
 		readonly 'expression.identifier': 'csharp' | 'go' | 'java' | 'rust' | 'typescript';
 		readonly 'expression.meta': 'typescript';
 		readonly 'expression.unit': 'rust';
@@ -30600,6 +30601,7 @@ declare module './contract.ts' {
 		readonly statement: 'csharp' | 'go' | 'java' | 'python' | 'rust' | 'typescript';
 		readonly 'statement.break': 'csharp' | 'python';
 		readonly 'statement.continue': 'csharp' | 'python';
+		readonly 'statement.declaration': 'python';
 		readonly 'statement.empty': 'csharp' | 'go' | 'java' | 'python' | 'rust' | 'typescript';
 		readonly 'statement.expression': 'csharp' | 'go' | 'java' | 'rust' | 'typescript';
 		readonly 'statement.fallthrough': 'go';
@@ -30697,16 +30699,6 @@ declare module './contract.ts' {
 				readonly type: PathAt<G, 'clause.extends.type', M, `clause.extends.${string}`>;
 			};
 			readonly implements: PathAt<G, 'clause.implements', M, 'clause.implements' | `clause.implements.${string}`>;
-			readonly import: PathAt<G, 'clause.import', M, 'clause.import' | `clause.import.${string}`> & {
-				readonly attributes: PathAt<G, 'clause.import.attributes', M, `clause.import.${string}`> & {
-					readonly legacy: PathAt<G, 'clause.import.attributes.legacy', M, `clause.import.${string}`>;
-				};
-				readonly list: PathAt<G, 'clause.import.list', M, `clause.import.${string}`> & {
-					readonly scoped: PathAt<G, 'clause.import.list.scoped', M, `clause.import.${string}`>;
-				};
-				readonly relative: PathAt<G, 'clause.import.relative', M, `clause.import.${string}`>;
-				readonly wildcard: PathAt<G, 'clause.import.wildcard', M, `clause.import.${string}`>;
-			};
 			readonly let: PathAt<G, 'clause.let', M, 'clause.let' | `clause.let.${string}`> & {
 				readonly chain: PathAt<G, 'clause.let.chain', M, `clause.let.${string}`>;
 			};
@@ -30759,8 +30751,8 @@ declare module './contract.ts' {
 			| `declaration.constant.${string}`
 			| 'declaration.type'
 			| `declaration.type.${string}`
-			| 'declaration.type.type_alias'
-			| `declaration.type.type_alias.${string}`
+			| 'declaration.type.alias'
+			| `declaration.type.alias.${string}`
 			| `expression.call.${string}`
 			| 'expression.class'
 			| `expression.class.${string}`
@@ -30904,6 +30896,9 @@ declare module './contract.ts' {
 			readonly import: PathAt<G, 'declaration.import', M, 'declaration.import' | `declaration.import.${string}`> & {
 				readonly alias: PathAt<G, 'declaration.import.alias', M, `declaration.import.${string}`>;
 				readonly clause: PathAt<G, 'declaration.import.clause', M, `declaration.import.${string}`>;
+				readonly list: PathAt<G, 'declaration.import.list', M, `declaration.import.${string}`> & {
+					readonly scoped: PathAt<G, 'declaration.import.list.scoped', M, `declaration.import.${string}`>;
+				};
 				readonly namespace: PathAt<G, 'declaration.import.namespace', M, `declaration.import.${string}`>;
 				readonly package: PathAt<G, 'declaration.import.package', M, `declaration.import.${string}`> & {
 					readonly private: PathAt<G, 'declaration.import.package.private', M, `declaration.import.${string}`>;
@@ -30923,6 +30918,7 @@ declare module './contract.ts' {
 					};
 				};
 				readonly specifier: PathAt<G, 'declaration.import.specifier', M, `declaration.import.${string}`>;
+				readonly wildcard: PathAt<G, 'declaration.import.wildcard', M, `declaration.import.${string}`>;
 			};
 			readonly macro: PathAt<G, 'declaration.macro', M, 'declaration.macro' | `declaration.macro.${string}`> & {
 				readonly brace: PathAt<G, 'declaration.macro.brace', M, `declaration.macro.${string}`>;
@@ -30940,8 +30936,8 @@ declare module './contract.ts' {
 				| `declaration.constant.${string}`
 				| 'declaration.type'
 				| `declaration.type.${string}`
-				| 'declaration.type.type_alias'
-				| `declaration.type.type_alias.${string}`
+				| 'declaration.type.alias'
+				| `declaration.type.alias.${string}`
 				| `expression.call.${string}`
 			> & {
 				readonly accessor: SpaceAt<G, 'declaration.member.accessor', M, `declaration.member.accessor.${string}`> & {
@@ -31630,6 +31626,20 @@ declare module './contract.ts' {
 						};
 					};
 				};
+				readonly alias: gate.In<
+					G,
+					features.AssociatedTypes,
+					AliasAt<
+						'declaration.member.alias',
+						M,
+						PathAt<
+							G,
+							'declaration.type.alias',
+							M,
+							`declaration.member.alias.${string}` | 'declaration.type.alias' | `declaration.type.alias.${string}`
+						>
+					>
+				>;
 				readonly attribute: gate.In<
 					G,
 					features.RustDeclarations,
@@ -32333,6 +32343,7 @@ declare module './contract.ts' {
 							>;
 						};
 					};
+					readonly embedded: PathAt<G, 'declaration.member.field.embedded', M, `declaration.member.field.${string}`>;
 					readonly event: PathAt<G, 'declaration.member.field.event', M, `declaration.member.field.${string}`> & {
 						readonly extern: PathAt<
 							G,
@@ -34756,22 +34767,6 @@ declare module './contract.ts' {
 						>
 					>
 				>;
-				readonly type_alias: gate.In<
-					G,
-					features.AssociatedTypes,
-					AliasAt<
-						'declaration.member.type_alias',
-						M,
-						PathAt<
-							G,
-							'declaration.type.type_alias',
-							M,
-							| `declaration.member.type_alias.${string}`
-							| 'declaration.type.type_alias'
-							| `declaration.type.type_alias.${string}`
-						>
-					>
-				>;
 			};
 			readonly module: PathAt<G, 'declaration.module', M, 'declaration.module' | `declaration.module.${string}`> & {
 				readonly external: PathAt<G, 'declaration.module.external', M, `declaration.module.${string}`>;
@@ -35040,6 +35035,29 @@ declare module './contract.ts' {
 				};
 			};
 			readonly type: SpaceAt<G, 'declaration.type', M, `declaration.type.${string}`> & {
+				readonly alias: PathAt<
+					G,
+					'declaration.type.alias',
+					M,
+					'declaration.type.alias' | `declaration.type.alias.${string}`
+				> & {
+					readonly associated: PathAt<G, 'declaration.type.alias.associated', M, `declaration.type.alias.${string}`>;
+					readonly private: PathAt<G, 'declaration.type.alias.private', M, `declaration.type.alias.${string}`>;
+					readonly public: PathAt<G, 'declaration.type.alias.public', M, `declaration.type.alias.${string}`> & {
+						readonly internal: PathAt<
+							G,
+							'declaration.type.alias.public.internal',
+							M,
+							`declaration.type.alias.${string}`
+						>;
+						readonly restricted: PathAt<
+							G,
+							'declaration.type.alias.public.restricted',
+							M,
+							`declaration.type.alias.${string}`
+						>;
+					};
+				};
 				readonly class: PathAt<
 					G,
 					'declaration.type.class',
@@ -35609,44 +35627,6 @@ declare module './contract.ts' {
 								`declaration.type.struct.${string}`
 							>;
 						};
-					};
-				};
-				readonly type_alias: PathAt<
-					G,
-					'declaration.type.type_alias',
-					M,
-					'declaration.type.type_alias' | `declaration.type.type_alias.${string}`
-				> & {
-					readonly associated: PathAt<
-						G,
-						'declaration.type.type_alias.associated',
-						M,
-						`declaration.type.type_alias.${string}`
-					>;
-					readonly private: PathAt<
-						G,
-						'declaration.type.type_alias.private',
-						M,
-						`declaration.type.type_alias.${string}`
-					>;
-					readonly public: PathAt<
-						G,
-						'declaration.type.type_alias.public',
-						M,
-						`declaration.type.type_alias.${string}`
-					> & {
-						readonly internal: PathAt<
-							G,
-							'declaration.type.type_alias.public.internal',
-							M,
-							`declaration.type.type_alias.${string}`
-						>;
-						readonly restricted: PathAt<
-							G,
-							'declaration.type.type_alias.public.restricted',
-							M,
-							`declaration.type.type_alias.${string}`
-						>;
 					};
 				};
 				readonly union: PathAt<
@@ -36872,8 +36852,8 @@ declare module './contract.ts' {
 			| `declaration.constant.${string}`
 			| 'declaration.type'
 			| `declaration.type.${string}`
-			| 'declaration.type.type_alias'
-			| `declaration.type.type_alias.${string}`
+			| 'declaration.type.alias'
+			| `declaration.type.alias.${string}`
 			| 'expression'
 			| `expression.${string}`
 			| `expression.call.${string}`
@@ -36924,7 +36904,9 @@ declare module './contract.ts' {
 				readonly unchecked: PathAt<G, 'statement.block.unchecked', M, `statement.block.${string}`>;
 				readonly unsafe: PathAt<G, 'statement.block.unsafe', M, `statement.block.${string}`>;
 			};
-			readonly break: PathAt<G, 'statement.break', M, 'statement.break' | `statement.break.${string}`>;
+			readonly break: PathAt<G, 'statement.break', M, 'statement.break' | `statement.break.${string}`> & {
+				readonly yield: PathAt<G, 'statement.break.yield', M, `statement.break.${string}`>;
+			};
 			readonly continue: PathAt<G, 'statement.continue', M, 'statement.continue' | `statement.continue.${string}`>;
 			readonly debugger: PathAt<G, 'statement.debugger', M, 'statement.debugger' | `statement.debugger.${string}`>;
 			readonly declaration: AliasAt<
@@ -36943,8 +36925,8 @@ declare module './contract.ts' {
 					| `declaration.constant.${string}`
 					| 'declaration.type'
 					| `declaration.type.${string}`
-					| 'declaration.type.type_alias'
-					| `declaration.type.type_alias.${string}`
+					| 'declaration.type.alias'
+					| `declaration.type.alias.${string}`
 					| `expression.call.${string}`
 					| 'expression.class'
 					| `expression.class.${string}`

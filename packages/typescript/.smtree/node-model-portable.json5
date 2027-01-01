@@ -3148,6 +3148,27 @@
           ]
         },
         {
+          "vocab": "expression.call.import",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": [
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "is",
+                "types": [
+                  202
+                ],
+                "slots": {
+                  "436": 0
+                }
+              }
+            }
+          ]
+        },
+        {
           "vocab": "expression.call",
           "toplevel": true,
           "within": [],
@@ -5211,6 +5232,41 @@
             }
           ],
           "modifier": true
+        },
+        {
+          "name": "attributes",
+          "route": "nested",
+          "via": [
+            {
+              "field": null,
+              "kind": "import_attribute_elements",
+              "after": null,
+              "anchor": null
+            },
+            {
+              "field": "attributes",
+              "kind": "import_attribute",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "parent": "import_attribute_elements",
+          "slot": "item",
+          "multiple": true,
+          "path": [
+            {
+              "owner": "export_declaration_all",
+              "slot": "attributes"
+            },
+            {
+              "owner": "import_attribute",
+              "slot": "elements"
+            },
+            {
+              "owner": "import_attribute_elements",
+              "slot": "item"
+            }
+          ]
         }
       ]
     },
@@ -5281,6 +5337,41 @@
             },
             {
               "owner": "reexport_specifiers",
+              "slot": "item"
+            }
+          ]
+        },
+        {
+          "name": "attributes",
+          "route": "nested",
+          "via": [
+            {
+              "field": null,
+              "kind": "import_attribute_elements",
+              "after": null,
+              "anchor": null
+            },
+            {
+              "field": "attributes",
+              "kind": "import_attribute",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "parent": "import_attribute_elements",
+          "slot": "item",
+          "multiple": true,
+          "path": [
+            {
+              "owner": "export_declaration_from",
+              "slot": "attributes"
+            },
+            {
+              "owner": "import_attribute",
+              "slot": "elements"
+            },
+            {
+              "owner": "import_attribute_elements",
               "slot": "item"
             }
           ]
@@ -5395,6 +5486,41 @@
             }
           ],
           "modifier": true
+        },
+        {
+          "name": "attributes",
+          "route": "nested",
+          "via": [
+            {
+              "field": null,
+              "kind": "import_attribute_elements",
+              "after": null,
+              "anchor": null
+            },
+            {
+              "field": "attributes",
+              "kind": "import_attribute",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "parent": "import_attribute_elements",
+          "slot": "item",
+          "multiple": true,
+          "path": [
+            {
+              "owner": "export_declaration_namespace",
+              "slot": "attributes"
+            },
+            {
+              "owner": "import_attribute",
+              "slot": "elements"
+            },
+            {
+              "owner": "import_attribute_elements",
+              "slot": "item"
+            }
+          ]
         }
       ]
     },
@@ -7768,19 +7894,6 @@
         "list": true
       }
     },
-    "import": {
-      "vocab": "expression.call.import",
-      "read": [
-        {
-          "vocab": "expression.call.import",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
-        }
-      ],
-      "slots": []
-    },
     "import_alias_entity_name": {
       "vocab": "declaration.import.alias",
       "read": [
@@ -7863,88 +7976,6 @@
             }
           ],
           "modifier": true
-        }
-      ]
-    },
-    "import_attribute": {
-      "vocab": "clause.import.attributes",
-      "read": [
-        {
-          "vocab": "clause.import.attributes",
-          "toplevel": true,
-          "within": [],
-          "pins": [
-            {
-              "name": "operator",
-              "slot": "operator",
-              "text": "with"
-            }
-          ],
-          "test": [
-            {
-              "up": 0,
-              "via": [],
-              "plan": {
-                "op": "eq",
-                "text": "with",
-                "slots": {
-                  "209": 0
-                }
-              }
-            }
-          ]
-        },
-        {
-          "vocab": "clause.import.attributes.legacy",
-          "toplevel": true,
-          "within": [],
-          "pins": [
-            {
-              "name": "operator",
-              "slot": "operator",
-              "text": "assert"
-            }
-          ],
-          "test": [
-            {
-              "up": 0,
-              "via": [],
-              "plan": {
-                "op": "eq",
-                "text": "assert",
-                "slots": {
-                  "209": 0
-                }
-              }
-            }
-          ]
-        }
-      ],
-      "slots": [
-        {
-          "name": "elements",
-          "route": "nested",
-          "via": [
-            {
-              "field": null,
-              "kind": "import_attribute_elements",
-              "after": null,
-              "anchor": null
-            }
-          ],
-          "parent": "import_attribute_elements",
-          "slot": "item",
-          "multiple": false,
-          "path": [
-            {
-              "owner": "import_attribute",
-              "slot": "elements"
-            },
-            {
-              "owner": "import_attribute_elements",
-              "slot": "item"
-            }
-          ]
         }
       ]
     },
@@ -8153,17 +8184,6 @@
           ]
         },
         {
-          "name": "attributes",
-          "route": "slot",
-          "slot": "attributes",
-          "path": [
-            {
-              "owner": "import_statement",
-              "slot": "attributes"
-            }
-          ]
-        },
-        {
           "name": "typeOnly",
           "route": "presence",
           "via": [],
@@ -8175,6 +8195,41 @@
             }
           ],
           "modifier": true
+        },
+        {
+          "name": "attributes",
+          "route": "nested",
+          "via": [
+            {
+              "field": null,
+              "kind": "import_attribute_elements",
+              "after": null,
+              "anchor": null
+            },
+            {
+              "field": "attributes",
+              "kind": "import_attribute",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "parent": "import_attribute_elements",
+          "slot": "item",
+          "multiple": true,
+          "path": [
+            {
+              "owner": "import_statement",
+              "slot": "attributes"
+            },
+            {
+              "owner": "import_attribute",
+              "slot": "elements"
+            },
+            {
+              "owner": "import_attribute_elements",
+              "slot": "item"
+            }
+          ]
         },
         {
           "name": "module",
@@ -8252,17 +8307,6 @@
           ]
         },
         {
-          "name": "attributes",
-          "route": "slot",
-          "slot": "attributes",
-          "path": [
-            {
-              "owner": "import_type",
-              "slot": "attributes"
-            }
-          ]
-        },
-        {
           "name": "qualifier",
           "route": "slot",
           "slot": "qualifier",
@@ -8283,23 +8327,9 @@
               "slot": "type_arguments"
             }
           ]
-        }
-      ]
-    },
-    "import_type_attributes": {
-      "vocab": "clause.import.attributes",
-      "read": [
+        },
         {
-          "vocab": "clause.import.attributes",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
-        }
-      ],
-      "slots": [
-        {
-          "name": "elements",
+          "name": "attributes",
           "route": "nested",
           "via": [
             {
@@ -8307,12 +8337,22 @@
               "kind": "import_attribute_elements",
               "after": null,
               "anchor": null
+            },
+            {
+              "field": null,
+              "kind": "import_type_attributes",
+              "after": null,
+              "anchor": null
             }
           ],
           "parent": "import_attribute_elements",
           "slot": "item",
-          "multiple": false,
+          "multiple": true,
           "path": [
+            {
+              "owner": "import_type",
+              "slot": "attributes"
+            },
             {
               "owner": "import_type_attributes",
               "slot": "elements"
@@ -16131,10 +16171,10 @@
       }
     },
     "type_alias_declaration": {
-      "vocab": "declaration.type.type_alias",
+      "vocab": "declaration.type.alias",
       "read": [
         {
-          "vocab": "declaration.type.type_alias",
+          "vocab": "declaration.type.alias",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -17469,21 +17509,21 @@
       },
       {
         "depth": 2,
-        "paths": 74,
+        "paths": 73,
         "kinds": 113,
         "refinements": 0
       },
       {
         "depth": 3,
-        "paths": 105,
-        "kinds": 95,
+        "paths": 104,
+        "kinds": 92,
         "refinements": 55
       },
       {
         "depth": 4,
-        "paths": 95,
-        "kinds": 47,
-        "refinements": 50
+        "paths": 94,
+        "kinds": 46,
+        "refinements": 49
       },
       {
         "depth": 5,

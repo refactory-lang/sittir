@@ -22,7 +22,7 @@ const readsAt = (value: unknown, path: string, found: Read[] = []): Read[] => {
 const rows: ReadonlyArray<readonly [row: string, source: string, path: string, read: Record<string, unknown>, gone: readonly string[]]> = [
 	['N1', 'type A = <T as Iterator>::Item;\n', 'type.expression.member', { type: 'T', trait: 'Iterator' }, ['alias']],
 	['N10', "type F = for<'a> fn(&'a u8);\n", 'type.expression.function', { typeParameters: [{ $path: 'declaration.type_parameter.lifetime', name: { $path: 'identifier.lifetime', name: 'a' } }] }, ['forLifetimes']],
-	['N14', 'use a::{b, c};\n', 'clause.import.list', { items: ['b', 'c'] }, ['useClauses']],
+	['N14', 'use a::{b, c};\n', 'declaration.import.list', { items: ['b', 'c'] }, ['useClauses']],
 	['N15', 'union U {\n    a: u8,\n}\n', 'declaration.type.union', { fields: [{ $path: 'declaration.member.field', name: 'a', type: 'u8' }] }, ['body']],
 	['U2', 'type A = Vec<u8>;\n', 'type.expression.instantiation', { type: 'Vec' }, ['name']],
 	['U3', 'type A = (u8, i32);\n', 'type.expression.collection.tuple', { elements: ['u8', 'i32'] }, ['types']],
@@ -85,7 +85,7 @@ const rows: ReadonlyArray<readonly [row: string, source: string, path: string, r
 	['Y18', 'fn f<F>(x: F) where F: Fn(X) -> B + Send {}\n', 'element.predicate', { bounded: 'F', bounds: [{ $path: 'type.expression.function', trait: 'Fn', returnType: 'B' }, 'Send'] }, []],
 	['Y18', "fn f<F>(x: F) where F: for<'b> Fn(&'b X) -> B + Send {}\n", 'element.predicate', { bounded: 'F', bounds: [{ $path: 'clause.bounds.higher_ranked', type: { $path: 'type.expression.function', trait: 'Fn', returnType: 'B' } }, 'Send'] }, []],
 	['Y18', 'trait T: Fn(X) -> B + Send {}\n', 'declaration.type.interface.trait', { extends: [{ $path: 'type.expression.function', trait: 'Fn', returnType: 'B' }, 'Send'] }, []],
-	['Y18', 'trait T {\n    type F: Fn(X) -> B + Send;\n}\n', 'declaration.type.type_alias.associated', { bounds: [{ $path: 'type.expression.function', trait: 'Fn', returnType: 'B' }, 'Send'] }, []],
+	['Y18', 'trait T {\n    type F: Fn(X) -> B + Send;\n}\n', 'declaration.type.alias.associated', { bounds: [{ $path: 'type.expression.function', trait: 'Fn', returnType: 'B' }, 'Send'] }, []],
 	['Y18', 'fn f() {\n    x as A + y;\n}\n', 'expression.binary.arithmetic.add', { left: { $path: 'expression.cast.conversion', expression: 'x', type: 'A' }, right: 'y' }, []],
 	['Y18', 'fn f() {\n    x as a::B + y;\n}\n', 'expression.binary.arithmetic.add', { left: { $path: 'expression.cast.conversion', expression: 'x', type: { $path: 'identifier.qualified', name: 'B' } }, right: 'y' }, []],
 	['Y18', 'fn f() {\n    x as A<B> + y;\n}\n', 'expression.binary.arithmetic.add', { left: { $path: 'expression.cast.conversion', expression: 'x', type: { $path: 'type.expression.instantiation', type: 'A' } }, right: 'y' }, []],
@@ -151,12 +151,12 @@ const rows: ReadonlyArray<readonly [row: string, source: string, path: string, r
 	],
 	['W6', 'impl<T> X<T> where T: C {\n    fn m(&self) where T: D {}\n}\n', 'declaration.extension', { bounds: [{ bounded: 'T', bounds: ['C'] }] }, ['whereClause']],
 	['W6', 'impl<T> X<T> where T: C {\n    fn m(&self) where T: D {}\n}\n', 'declaration.member.method', { bounds: [{ bounded: 'T', bounds: ['D'] }] }, ['whereClause']],
-	['W8', 'type A<T> where T: C = B<T>;\n', 'declaration.type.type_alias', { bounds: [{ bounded: 'T', bounds: ['C'] }] }, ['whereClause', 'trailingWhereClause']],
-	['W8', 'impl T for S {\n    type A<U> where U: C = B<U> where U: D;\n}\n', 'declaration.type.type_alias', { bounds: [{ bounded: 'U', bounds: ['C'] }, { bounded: 'U', bounds: ['D'] }], split: 1 }, ['whereClause', 'trailingWhereClause']],
-	['W8', 'impl T for S {\n    type A<U> = B<U> where U: C;\n}\n', 'declaration.type.type_alias', { bounds: [{ bounded: 'U', bounds: ['C'] }], split: 0 }, ['whereClause', 'trailingWhereClause']],
+	['W8', 'type A<T> where T: C = B<T>;\n', 'declaration.type.alias', { bounds: [{ bounded: 'T', bounds: ['C'] }] }, ['whereClause', 'trailingWhereClause']],
+	['W8', 'impl T for S {\n    type A<U> where U: C = B<U> where U: D;\n}\n', 'declaration.type.alias', { bounds: [{ bounded: 'U', bounds: ['C'] }, { bounded: 'U', bounds: ['D'] }], split: 1 }, ['whereClause', 'trailingWhereClause']],
+	['W8', 'impl T for S {\n    type A<U> = B<U> where U: C;\n}\n', 'declaration.type.alias', { bounds: [{ bounded: 'U', bounds: ['C'] }], split: 0 }, ['whereClause', 'trailingWhereClause']],
 	['W9', 'trait A where Self: B {}\n', 'declaration.type.interface.trait', { bounds: [{ bounded: 'Self', bounds: ['B'] }] }, ['whereClause']],
 	['W9', 'struct S<T> where T: C {\n    x: T,\n}\n', 'declaration.type.struct', { bounds: [{ bounded: 'T', bounds: ['C'] }] }, ['whereClause']],
-	['W14', 'trait T {\n    type Item: Debug where Self: Sized;\n}\n', 'declaration.type.type_alias.associated', { bounds: ['Debug', { $path: 'element.predicate', bounded: 'Self', bounds: ['Sized'] }] }, ['whereClause']]
+	['W14', 'trait T {\n    type Item: Debug where Self: Sized;\n}\n', 'declaration.type.alias.associated', { bounds: ['Debug', { $path: 'element.predicate', bounded: 'Self', bounds: ['Sized'] }] }, ['whereClause']]
 ];
 
 const refused: ReadonlyArray<readonly [row: string, source: string]> = [

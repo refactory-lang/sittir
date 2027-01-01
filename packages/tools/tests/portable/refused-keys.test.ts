@@ -78,7 +78,7 @@ describe.each(['off', 'runtime'] as const)('a slot refuses what it does not take
 		['typescript', { $path: 'statement.import', module: true }, 'statement.import.module takes no boolean'],
 		['typescript', { $path: 'statement.import', module: 2n }, 'statement.import.module takes no bigint'],
 		['rust', { $path: 'statement.break', label: { $path: 'declaration.module', name: 'm' } }, 'statement.break.label takes no declaration.module'],
-		['go', { $path: 'clause.import.wildcard', module: true }, 'clause.import.wildcard.module takes no boolean'],
+		['go', { $path: 'declaration.import.wildcard', module: true }, 'declaration.import.wildcard.module takes no boolean'],
 		['typescript', { $path: 'statement.import', module: [] }, 'statement.import.module takes no list'],
 		['rust', { $path: 'declaration.function.extern', name: 'f', parameters: [], statements: [], abi: [] }, 'declaration.function.extern.abi takes no list'],
 		['rust', { $path: 'declaration.member.method', name: 'walk', receiver: 'a', parameters: [], statements: [] }, 'declaration.member.method.receiver has no route that seats the text "a"'],

@@ -2,7 +2,7 @@
 /// <reference path="../codegen/src/dsl/authoring-globals.d.ts" />
 import semmetree from './grammar.smtree.ts';
 import { enrich, field, lead, match, wire } from '../codegen/src/dsl/dsl-authoring.ts';
-export const hash = 'a47f083ed505f0b1b6332ad0cf27b74e912a216d3d2812cf5ef6c4f12677f2ff';
+export const hash = 'eafff071aaa6f6093807ab46b5fad4388278261b81e0f74e63177f91577d04fa';
 
 export const renames = {
 	program: 'file',
@@ -26,12 +26,13 @@ export const renames = {
 	switch_statement_rule: 'rule_switch_case_clause',
 	import_declaration: 'import_statement',
 	module_import_declaration: 'module_import_statement',
-	asterisk: 'wildcard_import_clause',
+	asterisk: 'wildcard_import_declaration',
 	block: 'block_statement',
 	while_statement: 'while_loop_statement',
 	do_statement: 'do_while_loop_statement',
 	for_statement: 'counted_loop_statement',
 	enhanced_for_statement: 'for_each_loop_statement',
+	yield_statement: 'yield_break_statement',
 	try_with_resources_statement: 'resource_statement',
 	synchronized_statement: 'lock_statement',
 	field_access: 'member_expression',

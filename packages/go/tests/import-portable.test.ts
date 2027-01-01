@@ -17,7 +17,7 @@ describe.each(Object.entries(engines))('a Go import, in %s storage', (_, engine)
 		['"fmt"', { $path: 'declaration.import.namespace', module }, ['name', 'path']],
 		['f "fmt"', { $path: 'declaration.import.namespace', module, name: 'f' }, ['path']],
 		['_ "fmt"', { $path: 'declaration.import.namespace', module, name: '_' }, ['path']],
-		['. "fmt"', { $path: 'clause.import.wildcard', module }, ['name', 'path']]
+		['. "fmt"', { $path: 'declaration.import.wildcard', module }, ['name', 'path']]
 	])('import %s reads its form, and builds back', async (spec, expected, gone) => {
 		const runtime = await portableOn(engine);
 		const parsed = engine.parse(`package p\n\nimport ${spec}\n`);

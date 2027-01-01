@@ -11525,8 +11525,11 @@ function viewExportDeclarationFrom$exportClause(this: RecordHandle) {
 function viewExportDeclarationFrom$source(this: RecordHandle) {
 	return viewSlot<T.String>(this, 4);
 }
+function viewExportDeclarationFrom$attributes(this: RecordHandle) {
+	return viewSlot<T.ImportAttribute | undefined>(this, 5);
+}
 function viewExportDeclarationFrom$terminator(this: RecordHandle) {
-	return childSlot(this, 5);
+	return childSlot(this, 6);
 }
 function viewExportDeclarationFrom$exportClause$native(this: RecordHandle) {
 	return viewSlot<T.ReexportClause>(this, 3);
@@ -11545,6 +11548,7 @@ function viewExportDeclarationFrom(data: RecordPosition, tree: TreeHandle): T.Ex
 		typeOnly: viewExportDeclarationFrom$typeOnly,
 		exportClause: viewExportDeclarationFrom$exportClause,
 		source: viewExportDeclarationFrom$source,
+		attributes: viewExportDeclarationFrom$attributes,
 		terminator: viewExportDeclarationFrom$terminator,
 		$with: undefined as unknown as object,
 		$render: handleRender,
@@ -11563,6 +11567,7 @@ function viewExportDeclarationFrom(data: RecordPosition, tree: TreeHandle): T.Ex
 		typeOnly: O.$with$typeOnly,
 		exportClause: O.$with$exportClause,
 		source: O.$with$source,
+		attributes: O.$with$attributes,
 		terminator: O.$with$terminator,
 		[RECEIVER]: node
 	};
@@ -11579,8 +11584,11 @@ function viewExportDeclarationNamespace$names(this: RecordHandle) {
 function viewExportDeclarationNamespace$source(this: RecordHandle) {
 	return viewSlot<T.String>(this, 4);
 }
+function viewExportDeclarationNamespace$attributes(this: RecordHandle) {
+	return viewSlot<T.ImportAttribute | undefined>(this, 5);
+}
 function viewExportDeclarationNamespace$terminator(this: RecordHandle) {
-	return childSlot(this, 5);
+	return childSlot(this, 6);
 }
 function viewExportDeclarationNamespace(data: RecordPosition, tree: TreeHandle): T.ExportDeclarationNamespace.Parsed {
 	const node = {
@@ -11596,6 +11604,7 @@ function viewExportDeclarationNamespace(data: RecordPosition, tree: TreeHandle):
 		typeOnly: viewExportDeclarationNamespace$typeOnly,
 		names: viewExportDeclarationNamespace$names,
 		source: viewExportDeclarationNamespace$source,
+		attributes: viewExportDeclarationNamespace$attributes,
 		terminator: viewExportDeclarationNamespace$terminator,
 		$with: undefined as unknown as object,
 		$render: handleRender,
@@ -11614,6 +11623,7 @@ function viewExportDeclarationNamespace(data: RecordPosition, tree: TreeHandle):
 		typeOnly: O.$with$typeOnly,
 		names: O.$with$names,
 		source: O.$with$source,
+		attributes: O.$with$attributes,
 		terminator: O.$with$terminator,
 		[RECEIVER]: node
 	};
@@ -11627,8 +11637,11 @@ function viewExportDeclarationAll$typeOnly(this: RecordHandle) {
 function viewExportDeclarationAll$source(this: RecordHandle) {
 	return viewSlot<T.String>(this, 3);
 }
+function viewExportDeclarationAll$attributes(this: RecordHandle) {
+	return viewSlot<T.ImportAttribute | undefined>(this, 4);
+}
 function viewExportDeclarationAll$terminator(this: RecordHandle) {
-	return childSlot(this, 4);
+	return childSlot(this, 5);
 }
 function viewExportDeclarationAll(data: RecordPosition, tree: TreeHandle): T.ExportDeclarationAll.Parsed {
 	const node = {
@@ -11643,6 +11656,7 @@ function viewExportDeclarationAll(data: RecordPosition, tree: TreeHandle): T.Exp
 		$_layout: data.$_layout,
 		typeOnly: viewExportDeclarationAll$typeOnly,
 		source: viewExportDeclarationAll$source,
+		attributes: viewExportDeclarationAll$attributes,
 		terminator: viewExportDeclarationAll$terminator,
 		$with: undefined as unknown as object,
 		$render: handleRender,
@@ -11657,7 +11671,13 @@ function viewExportDeclarationAll(data: RecordPosition, tree: TreeHandle): T.Exp
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { typeOnly: O.$with$typeOnly, source: O.$with$source, terminator: O.$with$terminator, [RECEIVER]: node };
+	node.$with = {
+		typeOnly: O.$with$typeOnly,
+		source: O.$with$source,
+		attributes: O.$with$attributes,
+		terminator: O.$with$terminator,
+		[RECEIVER]: node
+	};
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.ExportDeclarationAll.Parsed;
 }

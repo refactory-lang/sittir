@@ -23335,7 +23335,7 @@ function buildExportDeclarationFrom$patch(
 	options?: T.ExportDeclarationFrom.Options
 ): T.ExportDeclarationFrom.Bound {
 	currentHandle()?.admit?.(TSKindId.ExportDeclarationFrom, [config]);
-	const { _type_only, _export_clause, _source, _terminator } = D.buildExportDeclarationFrom$data(
+	const { _type_only, _export_clause, _source, _attributes, _terminator } = D.buildExportDeclarationFrom$data(
 		config,
 		options,
 		buildReexportClause,
@@ -23347,14 +23347,22 @@ function buildExportDeclarationFrom$patch(
 			typeOnly: _type_only,
 			exportClause: _export_clause,
 			source: _source,
+			attributes: _attributes,
 			terminator: _terminator
 		});
-	handle?.verifyStored?.(TSKindId.ExportDeclarationFrom as const, { _type_only, _export_clause, _source, _terminator });
+	handle?.verifyStored?.(TSKindId.ExportDeclarationFrom as const, {
+		_type_only,
+		_export_clause,
+		_source,
+		_attributes,
+		_terminator
+	});
 	const node = setSlots(source, TSKindId.ExportDeclarationFrom as const, [
 		{ at: 0, key: '_type_only', value: _type_only },
 		{ at: 1, key: '_export_clause', value: _export_clause },
 		{ at: 2, key: '_source', value: _source },
-		{ at: 3, key: '_terminator', value: _terminator }
+		{ at: 3, key: '_attributes', value: _attributes },
+		{ at: 4, key: '_terminator', value: _terminator }
 	]);
 	return node as unknown as T.ExportDeclarationFrom.Bound;
 }
@@ -23364,6 +23372,7 @@ function buildExportDeclarationFrom$set(
 		| ['typeOnly', Partial<T.ExportDeclarationFrom.Config>]
 		| ['exportClause', Partial<T.ExportDeclarationFrom.Config>]
 		| ['source', Partial<T.ExportDeclarationFrom.Config>]
+		| ['attributes', Partial<T.ExportDeclarationFrom.Config>]
 		| ['terminator', T.ExportDeclarationFrom.Options]
 ): T.ExportDeclarationFrom.Bound {
 	if (!patchesByCopy(source)) {
@@ -23372,6 +23381,7 @@ function buildExportDeclarationFrom$set(
 			case 'typeOnly':
 			case 'exportClause':
 			case 'source':
+			case 'attributes':
 				return buildExportDeclarationFrom$patch(
 					source,
 					{ ...(inputs.config as T.ExportDeclarationFrom.Config), ...input },
@@ -23438,6 +23448,19 @@ function buildExportDeclarationFrom$set(
 				_source
 			) as unknown as T.ExportDeclarationFrom.Bound;
 		}
+		case 'attributes': {
+			const config = input;
+			const _attributes = config.attributes;
+			return setSlot(
+				source,
+				TSKindId.ExportDeclarationFrom as const,
+				'export_declaration_from',
+				3,
+				'attributes',
+				'_attributes',
+				_attributes
+			) as unknown as T.ExportDeclarationFrom.Bound;
+		}
 		case 'terminator': {
 			const options = input;
 			const _terminator = _resolve0(options?.terminator, 'ExportDeclarationFrom.terminator') as NonNullable<
@@ -23447,7 +23470,7 @@ function buildExportDeclarationFrom$set(
 				source,
 				TSKindId.ExportDeclarationFrom as const,
 				'export_declaration_from',
-				3,
+				4,
 				'terminator',
 				'_terminator',
 				_terminator
@@ -23532,6 +23555,29 @@ function withExportDeclarationFrom(node: object, setter: string, args: readonly 
 					)
 				)
 			);
+		case 'attributes':
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'attributes',
+							kind: TSKindId.ImportAttribute as const,
+							items: 'elements',
+							optional: true,
+							make: (...items: never[]) =>
+								buildImportAttribute(
+									(buildImportAttributeElements as unknown as (...items: never[]) => never)(...items)
+								),
+							arrays: true,
+							alone: (kind) => kind === TSKindId.ImportAttributeElements
+						},
+						(value?: Admit<T.ImportAttribute>) =>
+							buildExportDeclarationFrom$set(node, 'attributes', { attributes: place3(value) })
+					)
+				)
+			);
 		case 'terminator':
 			return applySetter(args, (spelling: TSKindId.AutomaticSemicolon | TSKindId.Semi) =>
 				rebuilt(node, handle, () => buildExportDeclarationFrom$set(node, 'terminator', { terminator: spelling }))
@@ -23546,21 +23592,32 @@ function buildExportDeclarationNamespace$patch(
 	options?: T.ExportDeclarationNamespace.Options
 ): T.ExportDeclarationNamespace.Bound {
 	currentHandle()?.admit?.(TSKindId.ExportDeclarationNamespace, [config]);
-	const { _type_only, _names, _source, _terminator } = D.buildExportDeclarationNamespace$data(config, options);
+	const { _type_only, _names, _source, _attributes, _terminator } = D.buildExportDeclarationNamespace$data(
+		config,
+		options
+	);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'export_declaration_namespace', {
 			typeOnly: _type_only,
 			names: _names,
 			source: _source,
+			attributes: _attributes,
 			terminator: _terminator
 		});
-	handle?.verifyStored?.(TSKindId.ExportDeclarationNamespace as const, { _type_only, _names, _source, _terminator });
+	handle?.verifyStored?.(TSKindId.ExportDeclarationNamespace as const, {
+		_type_only,
+		_names,
+		_source,
+		_attributes,
+		_terminator
+	});
 	const node = setSlots(source, TSKindId.ExportDeclarationNamespace as const, [
 		{ at: 0, key: '_type_only', value: _type_only },
 		{ at: 1, key: '_names', value: _names },
 		{ at: 2, key: '_source', value: _source },
-		{ at: 3, key: '_terminator', value: _terminator }
+		{ at: 3, key: '_attributes', value: _attributes },
+		{ at: 4, key: '_terminator', value: _terminator }
 	]);
 	return node as unknown as T.ExportDeclarationNamespace.Bound;
 }
@@ -23570,6 +23627,7 @@ function buildExportDeclarationNamespace$set(
 		| ['typeOnly', Partial<T.ExportDeclarationNamespace.Config>]
 		| ['names', Partial<T.ExportDeclarationNamespace.Config>]
 		| ['source', Partial<T.ExportDeclarationNamespace.Config>]
+		| ['attributes', Partial<T.ExportDeclarationNamespace.Config>]
 		| ['terminator', T.ExportDeclarationNamespace.Options]
 ): T.ExportDeclarationNamespace.Bound {
 	if (!patchesByCopy(source)) {
@@ -23578,6 +23636,7 @@ function buildExportDeclarationNamespace$set(
 			case 'typeOnly':
 			case 'names':
 			case 'source':
+			case 'attributes':
 				return buildExportDeclarationNamespace$patch(
 					source,
 					{ ...(inputs.config as T.ExportDeclarationNamespace.Config), ...input },
@@ -23630,6 +23689,19 @@ function buildExportDeclarationNamespace$set(
 				_source
 			) as unknown as T.ExportDeclarationNamespace.Bound;
 		}
+		case 'attributes': {
+			const config = input;
+			const _attributes = config.attributes;
+			return setSlot(
+				source,
+				TSKindId.ExportDeclarationNamespace as const,
+				'export_declaration_namespace',
+				3,
+				'attributes',
+				'_attributes',
+				_attributes
+			) as unknown as T.ExportDeclarationNamespace.Bound;
+		}
 		case 'terminator': {
 			const options = input;
 			const _terminator = _resolve0(options?.terminator, 'ExportDeclarationNamespace.terminator') as NonNullable<
@@ -23639,7 +23711,7 @@ function buildExportDeclarationNamespace$set(
 				source,
 				TSKindId.ExportDeclarationNamespace as const,
 				'export_declaration_namespace',
-				3,
+				4,
 				'terminator',
 				'_terminator',
 				_terminator
@@ -23695,6 +23767,29 @@ function withExportDeclarationNamespace(node: object, setter: string, args: read
 					)
 				)
 			);
+		case 'attributes':
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'attributes',
+							kind: TSKindId.ImportAttribute as const,
+							items: 'elements',
+							optional: true,
+							make: (...items: never[]) =>
+								buildImportAttribute(
+									(buildImportAttributeElements as unknown as (...items: never[]) => never)(...items)
+								),
+							arrays: true,
+							alone: (kind) => kind === TSKindId.ImportAttributeElements
+						},
+						(value?: Admit<T.ImportAttribute>) =>
+							buildExportDeclarationNamespace$set(node, 'attributes', { attributes: place3(value) })
+					)
+				)
+			);
 		case 'terminator':
 			return applySetter(args, (spelling: TSKindId.AutomaticSemicolon | TSKindId.Semi) =>
 				rebuilt(node, handle, () => buildExportDeclarationNamespace$set(node, 'terminator', { terminator: spelling }))
@@ -23709,15 +23804,21 @@ function buildExportDeclarationAll$patch(
 	options?: T.ExportDeclarationAll.Options
 ): T.ExportDeclarationAll.Bound {
 	currentHandle()?.admit?.(TSKindId.ExportDeclarationAll, [config]);
-	const { _type_only, _source, _terminator } = D.buildExportDeclarationAll$data(config, options);
+	const { _type_only, _source, _attributes, _terminator } = D.buildExportDeclarationAll$data(config, options);
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'export_declaration_all', { typeOnly: _type_only, source: _source, terminator: _terminator });
-	handle?.verifyStored?.(TSKindId.ExportDeclarationAll as const, { _type_only, _source, _terminator });
+		admitChildren(handle, 'export_declaration_all', {
+			typeOnly: _type_only,
+			source: _source,
+			attributes: _attributes,
+			terminator: _terminator
+		});
+	handle?.verifyStored?.(TSKindId.ExportDeclarationAll as const, { _type_only, _source, _attributes, _terminator });
 	const node = setSlots(source, TSKindId.ExportDeclarationAll as const, [
 		{ at: 0, key: '_type_only', value: _type_only },
 		{ at: 1, key: '_source', value: _source },
-		{ at: 2, key: '_terminator', value: _terminator }
+		{ at: 2, key: '_attributes', value: _attributes },
+		{ at: 3, key: '_terminator', value: _terminator }
 	]);
 	return node as unknown as T.ExportDeclarationAll.Bound;
 }
@@ -23726,6 +23827,7 @@ function buildExportDeclarationAll$set(
 	...[slot, input]:
 		| ['typeOnly', Partial<T.ExportDeclarationAll.Config>]
 		| ['source', Partial<T.ExportDeclarationAll.Config>]
+		| ['attributes', Partial<T.ExportDeclarationAll.Config>]
 		| ['terminator', T.ExportDeclarationAll.Options]
 ): T.ExportDeclarationAll.Bound {
 	if (!patchesByCopy(source)) {
@@ -23733,6 +23835,7 @@ function buildExportDeclarationAll$set(
 		switch (slot) {
 			case 'typeOnly':
 			case 'source':
+			case 'attributes':
 				return buildExportDeclarationAll$patch(
 					source,
 					{ ...(inputs.config as T.ExportDeclarationAll.Config), ...input },
@@ -23772,6 +23875,19 @@ function buildExportDeclarationAll$set(
 				_source
 			) as unknown as T.ExportDeclarationAll.Bound;
 		}
+		case 'attributes': {
+			const config = input;
+			const _attributes = config.attributes;
+			return setSlot(
+				source,
+				TSKindId.ExportDeclarationAll as const,
+				'export_declaration_all',
+				2,
+				'attributes',
+				'_attributes',
+				_attributes
+			) as unknown as T.ExportDeclarationAll.Bound;
+		}
 		case 'terminator': {
 			const options = input;
 			const _terminator = _resolve0(options?.terminator, 'ExportDeclarationAll.terminator') as NonNullable<
@@ -23781,7 +23897,7 @@ function buildExportDeclarationAll$set(
 				source,
 				TSKindId.ExportDeclarationAll as const,
 				'export_declaration_all',
-				2,
+				3,
 				'terminator',
 				'_terminator',
 				_terminator
@@ -23812,6 +23928,29 @@ function withExportDeclarationAll(node: object, setter: string, args: readonly u
 							alone: (kind) => kind === TSKindId.StringDouble
 						},
 						(value: Admit<T.String>) => buildExportDeclarationAll$set(node, 'source', { source: placeString(value) })
+					)
+				)
+			);
+		case 'attributes':
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'attributes',
+							kind: TSKindId.ImportAttribute as const,
+							items: 'elements',
+							optional: true,
+							make: (...items: never[]) =>
+								buildImportAttribute(
+									(buildImportAttributeElements as unknown as (...items: never[]) => never)(...items)
+								),
+							arrays: true,
+							alone: (kind) => kind === TSKindId.ImportAttributeElements
+						},
+						(value?: Admit<T.ImportAttribute>) =>
+							buildExportDeclarationAll$set(node, 'attributes', { attributes: place3(value) })
 					)
 				)
 			);

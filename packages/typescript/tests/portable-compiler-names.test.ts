@@ -35,9 +35,7 @@ const rows: ReadonlyArray<readonly [row: string, source: string, path: string, r
 	['N21', 'export * as ns from "m";\n', 'declaration.export.namespace', { name: 'ns' }, ['moduleExportName']],
 	['N22', 'let [a = 1] = x;\n', 'pattern.expression.assignment', { name: 'a', default: integer }, ['left', 'right']],
 	['N22', 'let { a = 1 } = x;\n', 'pattern.expression.assignment', { name: 'a', default: integer }, ['left', 'right']],
-	['N24', 'import j from "a" assert { type: "json" };\n', 'clause.import.attributes.legacy', { elements: [{ $path: 'element.pair' }] }, ['attributeKind', 'operator']],
-	['N24', 'import j from "a" with { type: "json" };\n', 'clause.import.attributes', { elements: [{ $path: 'element.pair' }] }, ['attributeKind', 'operator']],
-	['N25', 'import j from "a" with { type: "json" };\n', 'statement.import', { attributes: { $path: 'clause.import.attributes' } }, ['importAttribute']],
+	['N25', 'import j from "a" with { type: "json" };\n', 'statement.import', { attributes: [{ $path: 'element.pair', key: 'type' }] }, ['importAttribute', 'attributeKind', 'operator', 'object']],
 	['N29', 'class C {\n  accessor x = 1;\n}\n', 'declaration.member.property', { name: 'x', value: integer }, ['accessor']],
 	['N29', 'class C {\n  x = 1;\n}\n', 'declaration.member.field', { name: 'x', value: integer }, ['accessor']],
 	['U1', 'type A = string[];\n', 'type.expression.collection.list', { element: 'string' }, ['type']],
@@ -68,7 +66,6 @@ const rows: ReadonlyArray<readonly [row: string, source: string, path: string, r
 	['C6', 'type M = {\n  readonly [P in B as F]: E;\n};\n', 'type.expression.comprehension.map.readonly', { typeParameter: { name: 'P', bounds: 'B' }, nameType: 'F', type: 'E' }, []],
 	['C6', 'type M = {\n  readonly [K in keyof T]?: T[K];\n};\n', 'type.expression.comprehension.map.readonly.optional', { typeParameter: mappedK, type: { $path: 'type.expression.subscript' } }, ['mappedTypeClause', '$flags']],
 	['C8', 'import "y";\n', 'statement.import', { module: { $path: 'literal.string' } }, ['moduleSpecifier', 'source']],
-	['C9', 'import j from "a" with { type: "json" };\n', 'clause.import.attributes', { elements: [{ $path: 'element.pair', key: 'type' }] }, ['object']],
 	['C12', 'function f(x): asserts x is string {}\n', 'type.predicate', { parameter: 'x', type: 'string', $modifiers: ['asserts'] }, ['content', '$flags', 'name']],
 	['C12', 'function f(x): asserts x {}\n', 'type.predicate', { parameter: 'x', $modifiers: ['asserts'] }, ['content', 'type', '$flags', 'name']],
 	['C12', 'function f(x): x is string {}\n', 'type.predicate', { parameter: 'x', type: 'string' }, ['$modifiers', '$flags', 'name']],
@@ -99,7 +96,7 @@ const rows: ReadonlyArray<readonly [row: string, source: string, path: string, r
 	['Y12', 'let a: import("m").X<string>;\n', 'type.expression.call.import', { qualifier: 'X', typeArguments: ['string'] }, []],
 	['Y12', 'let a: import("m").x[];\n', 'type.expression.collection.list', { element: { $path: 'type.expression.call.import', qualifier: 'x' } }, []],
 	['Y12', 'let a: import("m").default;\n', 'type.expression.call.import', { qualifier: 'default' }, []],
-	['Y12', 'let a: import("m", { with: { "resolution-mode": "import" } }).x;\n', 'type.expression.call.import', { attributes: { $path: 'clause.import.attributes', elements: [{ $path: 'element.pair', key: { $path: 'literal.string' } }] }, qualifier: 'x' }, []],
+	['Y12', 'let a: import("m", { with: { "resolution-mode": "import" } }).x;\n', 'type.expression.call.import', { attributes: [{ $path: 'element.pair', key: { $path: 'literal.string' } }], qualifier: 'x' }, []],
 	['Y12', 'type T = typeof import("m").x;\n', 'type.expression.unary.typeof', { expression: { $path: 'type.expression.call.import', qualifier: 'x' } }, []],
 	['Y12', 'type T = typeof import("m").f<string>;\n', 'type.expression.unary.typeof', { expression: { $path: 'type.expression.call.import', qualifier: 'f', typeArguments: ['string'] } }, []],
 	['Y12', 'type T = typeof import("m").x["k"];\n', 'type.expression.subscript', { objectType: { $path: 'type.expression.unary.typeof', expression: { $path: 'type.expression.call.import', qualifier: 'x' } } }, []],
@@ -247,7 +244,8 @@ const accepted: ReadonlyArray<readonly [row: string, source: string, path: strin
 ];
 
 const normalized: ReadonlyArray<readonly [row: string, source: string, path: string, read: Record<string, unknown>, built: string, list: string]> = [
-	['C9', 'import j from "a" with { "type": "json", };\n', 'clause.import.attributes', { elements: [{ $path: 'element.pair', key: { $path: 'literal.string' } }] }, 'import j from "a" with { "type": "json" };\n', 'elements'],
+	['C9', 'import j from "a" with { "type": "json", };\n', 'statement.import', { attributes: [{ $path: 'element.pair', key: { $path: 'literal.string' } }] }, 'import j from "a" with { "type": "json" };\n', 'attributes'],
+	['N24', 'import j from "a" assert { type: "json" };\n', 'statement.import', { attributes: [{ $path: 'element.pair', key: 'type' }] }, 'import j from "a" with { type: "json" };\n', 'attributes'],
 	['Y26', 'x = { a, };\n', 'expression.collection.object', { properties: ['a'] }, 'x = { a };\n', 'properties'],
 	['Y26', 'const { a, } = o;\n', 'pattern.expression.collection.object', { properties: ['a'] }, 'const { a } = o;\n', 'properties'],
 	['Y15', 'type A = | B | C;\n', 'type.expression.binary.logical.or', { types: ['B', 'C'] }, 'type A = B | C;\n', 'types'],

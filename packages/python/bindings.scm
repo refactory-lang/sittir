@@ -59,7 +59,7 @@
 ((assignment_untyped left: (identifier) @name) @declaration.constant (#match? @name "^[A-Z][A-Z_0-9]*$"))
 ((assignment_typed left: (identifier) @name) @declaration.constant (#match? @name "^[A-Z][A-Z_0-9]*$"))
 ((assignment_uninitialized left: (identifier) @name) @declaration.constant (#match? @name "^[A-Z][A-Z_0-9]*$"))
-(type_alias_statement) @declaration.type.type_alias
+(type_alias_statement) @declaration.type.alias
 (type_alias_statement type_parameters: (type_params (_) @typeParameters))
 
 ; ── statement ──────────────────────────────────────────────────────────────────
@@ -104,7 +104,9 @@
 (import_statement lazy: _ @lazy)
 (import_from_statement) @statement.import.from
 (import_from_statement lazy: _ @lazy)
-(import_from_statement module_name: (_) @module)
+(import_from_statement module: (dotted_name) @module)
+(import_from_statement module: (relative_import module: (_) @module))
+(import_from_statement module: (relative_import level: (import_prefix "." @level)))
 (import_from_statement [(wildcard_import) (import_list) (parenthesized_import_list)] @names)
 (match_statement subject: (_) @subject) @statement.match
 (match_statement body: (match_block alternative: (_) @arms))
@@ -162,14 +164,11 @@
 (with_item value: (as_pattern alias: (_) @target))
 (for_in_clause left: (_) @target right: (_) @iterable) @clause.comprehension.for
 (if_clause) @clause.comprehension.if
-(relative_import) @clause.import.relative
-(relative_import name: (_) @module)
-(relative_import level: (import_prefix "." @level))
 (aliased_import) @declaration.import.specifier
 (aliased_import name: (_) @export)
 (aliased_import alias: (_) @name)
 (namespace_import_declaration) @declaration.import.namespace
-(wildcard_import) @clause.import.wildcard
+(wildcard_import) @declaration.import.wildcard
 (comprehension_clauses content: (_) @element)
 
 ; ── argument (pieces of a call that are not expressions) ───────────────────────

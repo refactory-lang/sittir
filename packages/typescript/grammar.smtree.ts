@@ -327,6 +327,11 @@ const EXPORTED_IMPORT_REQUIRE_WITNESSES = [
 	{ text: 'export import x = require("m");\n', form: ['import', { symbol: 'identifier' }, '=', 'require', '(', { symbol: 'string' }, ')', { symbol: '_semicolon' }], kind: 'import_alias', production: IMPORT_EQUALS },
 	{ text: 'export import type x = require("m");\n', form: ['import', 'type', { symbol: 'identifier' }, '=', 'require', '(', { symbol: 'string' }, ')', { symbol: '_semicolon' }], kind: 'import_alias', production: IMPORT_EQUALS }
 ] as const;
+const REEXPORT_ATTRIBUTES_WITNESSES = [
+	{ text: 'export { a } from "m" with { type: "json" };\n', form: ['export', { symbol: 'export_clause' }, { symbol: '_from_clause' }, { symbol: 'import_attribute' }, { symbol: '_semicolon' }], kind: 'export_statement' },
+	{ text: 'export * as ns from "m" with { type: "json" };\n', form: ['export', { symbol: 'namespace_export' }, { symbol: '_from_clause' }, { symbol: 'import_attribute' }, { symbol: '_semicolon' }], kind: 'export_statement' },
+	{ text: 'export * from "m" with { type: "json" };\n', form: ['export', '*', { symbol: '_from_clause' }, { symbol: 'import_attribute' }, { symbol: '_semicolon' }], kind: 'export_statement' }
+] as const;
 const FLOW_TYPEOF_IMPORT_SPECIFIER_WITNESSES = [
 	{ text: "import { typeof X } from 'y';\n", form: ['typeof', { symbol: '_import_identifier' }], kind: 'import_specifier', production: FLOW_TYPEOF_MODIFIER }
 ] as const;
@@ -953,6 +958,7 @@ export default grammar(enrich(base), wire({
 			{
 				1: field('type_keyword'),
 				2: field('module_specifier'),
+				'3/0': field('attributes'),
 				4: field('terminator')
 			}
 		],
@@ -1622,7 +1628,8 @@ export default grammar(enrich(base), wire({
 							text: "export type * from './x.ts';",
 							form: ['export', 'type', '*', 'from', { symbol: 'string' }, ';'],
 							kind: 'export_statement'
-						}
+						},
+						...REEXPORT_ATTRIBUTES_WITNESSES
 					]
 				],
 				['accepts-invalid-syntax', [...EXPORTED_USING_WITNESSES, ...EXPORTED_DEFAULT_DECLARATION_WITNESSES]]
@@ -1635,9 +1642,9 @@ export default grammar(enrich(base), wire({
 				optional(field('type', 'type')),
 				choice(
 					variant('named', field('export_clause', $.export_clause)),
-					variant('from', seq(field('export_clause', $.reexport_clause), $._from_clause)),
-					variant('namespace', seq($.namespace_export, $._from_clause)),
-					variant('all', seq('*', $._from_clause))
+					variant('from', seq(field('export_clause', $.reexport_clause), $._from_clause, optional(field('attributes', $.import_attribute)))),
+					variant('namespace', seq($.namespace_export, $._from_clause, optional(field('attributes', $.import_attribute)))),
+					variant('all', seq('*', $._from_clause, optional(field('attributes', $.import_attribute))))
 				),
 				field('terminator', $._semicolon)
 			)

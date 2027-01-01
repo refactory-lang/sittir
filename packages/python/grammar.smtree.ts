@@ -614,7 +614,7 @@ export default grammar(enrich(base), wire({
 		_aliased_import_import_statement: { 0: field('module'), 2: field('name') },
 		// See docs/python-grammar-semmetree-glossary.md::import_from_statement
 		import_from_statement: [
-			{ '4/2': alias('parenthesized_import_list') }
+			{ 2: field('module'), '4/2': alias('parenthesized_import_list') }
 		],
 		future_import_statement: { '3/1': alias('parenthesized_import_list') },
 		// See docs/python-grammar-semmetree-glossary.md::_parenthesized_import_list
@@ -643,7 +643,7 @@ export default grammar(enrich(base), wire({
 			3: field('except_clauses')
 		},
 
-		relative_import: { 0: field('level'), '1/0': field('name') },
+		relative_import: { 0: field('level'), '1/0': field('module') },
 		global_statement: { 1: field('names') },
 		nonlocal_statement: { 1: field('names') },
 		dotted_name: {

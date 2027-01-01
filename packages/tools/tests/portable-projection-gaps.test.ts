@@ -66,7 +66,7 @@ const PARAMETER = 'declaration.parameter';
 const RESOURCE = 'element.resource';
 const FUNCTION = 'declaration.function';
 const METHOD = 'declaration.member.method';
-const ASSOCIATED = 'declaration.type.type_alias.associated';
+const ASSOCIATED = 'declaration.type.alias.associated';
 
 const ownArmMissing = onArms(PARAMETER, (arm, table) =>
 	table.folds?.[arm.kind] === undefined ? arm : { ...arm, slots: arm.slots.map((slot) => (slot.name === 'type' ? { ...slot, seats: slot.seats.map((seat) => ({ ...seat, kinds: [] })) } : slot)) }

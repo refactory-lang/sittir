@@ -250,7 +250,7 @@ describe.each(Object.entries(engines))('an import on demand reads as a wildcard 
 		expect(parsed.$errors).toHaveLength(0);
 		const node = [...parsed.$query().$descendants.ofType((engine.kinds as unknown as Record<string, number>).ImportDeclaration as never)][0];
 		const read = runtime.read(node as never) as Record<string, unknown>;
-		expect(read).toMatchObject({ $path: 'statement.import', argument: { $path: 'clause.import.wildcard', path } });
+		expect(read).toMatchObject({ $path: 'statement.import', argument: { $path: 'declaration.import.wildcard', path } });
 		expect(withoutSpace(runtime.rebuilt(read))).toBe(withoutSpace(source));
 	});
 });

@@ -83,7 +83,7 @@ export namespace Declaration {
 		readonly unsafe?: Modifier;
 	}
 	export namespace Type {
-		export interface TypeAlias<G extends GrammarMap, K extends Under<'declaration.type.type_alias'> = 'declaration.type.type_alias'> {
+		export interface Alias<G extends GrammarMap, K extends Under<'declaration.type.alias'> = 'declaration.type.alias'> {
 			readonly split?: number;
 		}
 		export interface Union<G extends GrammarMap, K extends Under<'declaration.type.union'> = 'declaration.type.union'> {

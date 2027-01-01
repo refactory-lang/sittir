@@ -61,10 +61,10 @@ describe('feature guard', () => {
 
 	it("holds the split count a path's reads divide a list by, and not where no read counts one", async () => {
 		const splits = async (grammar: 'python' | 'rust') => [...(await heldBy(grammar)).slots].filter((key) => key.endsWith('.split')).sort();
-		expect(await splits('rust')).toContain('declaration.type.type_alias.split');
+		expect(await splits('rust')).toContain('declaration.type.alias.split');
 		expect(await splits('python')).toEqual([]);
-		const missing = guardRows(p, vocabulary, rust, { paths: new Set(['declaration.type.type_alias']), slots: new Set(['declaration.type.type_alias.bounds']) });
-		expect(missing.filter(({ path, slot }) => path === 'declaration.type.type_alias' && slot === 'split')).toHaveLength(1);
+		const missing = guardRows(p, vocabulary, rust, { paths: new Set(['declaration.type.alias']), slots: new Set(['declaration.type.alias.bounds']) });
+		expect(missing.filter(({ path, slot }) => path === 'declaration.type.alias' && slot === 'split')).toHaveLength(1);
 	}, 600_000);
 
 	it('asks for a path that each line gave, not for any path with a value of its fact', async () => {

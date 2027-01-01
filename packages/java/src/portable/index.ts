@@ -9,7 +9,6 @@ export interface PortableIds {
 	'argument.named': TSKindId.ElementValuePair;
 	attribute: TSKindId.Annotation | TSKindId.MarkerAnnotation;
 	clause:
-		| TSKindId.Asterisk
 		| TSKindId.CatchClause
 		| TSKindId.DefaultCaseLabel
 		| TSKindId.ExportsModuleDirective
@@ -33,8 +32,6 @@ export interface PortableIds {
 		| TSKindId.SwitchStatementRule;
 	'clause.case.switch.rule': TSKindId.SwitchExpressionRule | TSKindId.SwitchStatementRule;
 	'clause.catch': TSKindId.CatchClause;
-	'clause.import': TSKindId.Asterisk;
-	'clause.import.wildcard': TSKindId.Asterisk;
 	'clause.module':
 		| TSKindId.ExportsModuleDirective
 		| TSKindId.OpensModuleDirective
@@ -53,6 +50,7 @@ export interface PortableIds {
 	declaration:
 		| TSKindId.AnnotationTypeDeclaration
 		| TSKindId.AnnotationTypeElementDeclaration
+		| TSKindId.Asterisk
 		| TSKindId.ClassDeclaration
 		| TSKindId.CompactConstructorDeclaration
 		| TSKindId.ConstantDeclaration
@@ -76,6 +74,8 @@ export interface PortableIds {
 	'declaration.constant': TSKindId.ConstantDeclaration;
 	'declaration.constant.private': TSKindId.ConstantDeclaration;
 	'declaration.constant.public': TSKindId.ConstantDeclaration;
+	'declaration.import': TSKindId.Asterisk;
+	'declaration.import.wildcard': TSKindId.Asterisk;
 	'declaration.member':
 		| TSKindId.AnnotationTypeElementDeclaration
 		| TSKindId.CompactConstructorDeclaration
@@ -539,6 +539,7 @@ export interface PortableIds {
 		| TSKindId.ArrayInitializer
 		| TSKindId.AssertStatement
 		| TSKindId.AssignmentExpression
+		| TSKindId.Asterisk
 		| TSKindId.BinaryExpression
 		| TSKindId.BinaryIntegerLiteral
 		| TSKindId.Block
@@ -635,10 +636,12 @@ export interface PortableIds {
 	'statement.assert': TSKindId.AssertStatement;
 	'statement.block': TSKindId.Block;
 	'statement.break': TSKindId.BreakStatement | TSKindId.YieldStatement;
+	'statement.break.yield': TSKindId.YieldStatement;
 	'statement.continue': TSKindId.ContinueStatement;
 	'statement.declaration':
 		| TSKindId.AnnotationTypeDeclaration
 		| TSKindId.AnnotationTypeElementDeclaration
+		| TSKindId.Asterisk
 		| TSKindId.ClassDeclaration
 		| TSKindId.CompactConstructorDeclaration
 		| TSKindId.ConstantDeclaration
@@ -873,8 +876,6 @@ export interface PortableTexts {
 	'clause.case.switch': never;
 	'clause.case.switch.rule': never;
 	'clause.catch': never;
-	'clause.import': never;
-	'clause.import.wildcard': never;
 	'clause.module': never;
 	'clause.module.exports': never;
 	'clause.module.opens': never;
@@ -889,6 +890,8 @@ export interface PortableTexts {
 	'declaration.constant': never;
 	'declaration.constant.private': never;
 	'declaration.constant.public': never;
+	'declaration.import': never;
+	'declaration.import.wildcard': never;
 	'declaration.member': never;
 	'declaration.member.constant': never;
 	'declaration.member.constructor': never;
@@ -1083,6 +1086,7 @@ export interface PortableTexts {
 	'statement.assert': never;
 	'statement.block': never;
 	'statement.break': never;
+	'statement.break.yield': never;
 	'statement.continue': never;
 	'statement.declaration': never;
 	'statement.empty': ';';
@@ -1144,8 +1148,6 @@ export interface PortableStructurePaths {
 	'clause.case.switch': 'clause.case.switch' | `clause.case.switch.${string}`;
 	'clause.case.switch.rule': 'clause.case.switch.rule' | `clause.case.switch.rule.${string}`;
 	'clause.catch': 'clause.catch' | `clause.catch.${string}`;
-	'clause.import': 'clause.import' | `clause.import.${string}`;
-	'clause.import.wildcard': 'clause.import.wildcard' | `clause.import.wildcard.${string}`;
 	'clause.module': 'clause.module' | `clause.module.${string}`;
 	'clause.module.exports': 'clause.module.exports' | `clause.module.exports.${string}`;
 	'clause.module.opens': 'clause.module.opens' | `clause.module.opens.${string}`;
@@ -1160,6 +1162,8 @@ export interface PortableStructurePaths {
 	'declaration.constant': 'declaration.constant' | `declaration.constant.${string}`;
 	'declaration.constant.private': 'declaration.constant.private' | `declaration.constant.private.${string}`;
 	'declaration.constant.public': 'declaration.constant.public' | `declaration.constant.public.${string}`;
+	'declaration.import': 'declaration.import' | `declaration.import.${string}`;
+	'declaration.import.wildcard': 'declaration.import.wildcard' | `declaration.import.wildcard.${string}`;
 	'declaration.member':
 		| 'declaration.constant'
 		| `declaration.constant.${string}`
@@ -1874,6 +1878,7 @@ export interface PortableStructurePaths {
 	'statement.assert': 'statement.assert' | `statement.assert.${string}`;
 	'statement.block': 'statement.block' | `statement.block.${string}`;
 	'statement.break': 'statement.break' | `statement.break.${string}`;
+	'statement.break.yield': 'statement.break.yield' | `statement.break.yield.${string}`;
 	'statement.continue': 'statement.continue' | `statement.continue.${string}`;
 	'statement.declaration':
 		| 'declaration'
@@ -1956,7 +1961,6 @@ export interface PortableKindsAt {
 		readonly $path: 'clause';
 		readonly case: PortableKindsAt['clause.case'];
 		readonly catch: PortableKindsAt['clause.catch'];
-		readonly import: PortableKindsAt['clause.import'];
 		readonly module: PortableKindsAt['clause.module'];
 	};
 	'clause.case': {
@@ -1975,8 +1979,6 @@ export interface PortableKindsAt {
 	};
 	'clause.case.switch.rule': { readonly $path: 'clause.case.switch.rule' };
 	'clause.catch': { readonly $path: 'clause.catch' };
-	'clause.import': { readonly $path: 'clause.import'; readonly wildcard: PortableKindsAt['clause.import.wildcard'] };
-	'clause.import.wildcard': { readonly $path: 'clause.import.wildcard' };
 	'clause.module': {
 		readonly $namespace: 'clause.module';
 		readonly exports: PortableKindsAt['clause.module.exports'];
@@ -2001,6 +2003,7 @@ export interface PortableKindsAt {
 	declaration: {
 		readonly $path: 'declaration';
 		readonly constant: PortableKindsAt['declaration.constant'];
+		readonly import: PortableKindsAt['declaration.import'];
 		readonly member: PortableKindsAt['declaration.member'];
 		readonly module: PortableKindsAt['declaration.module'];
 		readonly parameter: PortableKindsAt['declaration.parameter'];
@@ -2015,6 +2018,11 @@ export interface PortableKindsAt {
 	};
 	'declaration.constant.private': { readonly $path: 'declaration.constant.private' };
 	'declaration.constant.public': { readonly $path: 'declaration.constant.public' };
+	'declaration.import': {
+		readonly $path: 'declaration.import';
+		readonly wildcard: PortableKindsAt['declaration.import.wildcard'];
+	};
+	'declaration.import.wildcard': { readonly $path: 'declaration.import.wildcard' };
 	'declaration.member': {
 		readonly $namespace: 'declaration.member';
 		readonly constant: PortableKindsAt['declaration.member.constant'];
@@ -2566,7 +2574,8 @@ export interface PortableKindsAt {
 	};
 	'statement.assert': { readonly $path: 'statement.assert' };
 	'statement.block': { readonly $path: 'statement.block' };
-	'statement.break': { readonly $path: 'statement.break' };
+	'statement.break': { readonly $path: 'statement.break'; readonly yield: PortableKindsAt['statement.break.yield'] };
+	'statement.break.yield': { readonly $path: 'statement.break.yield' };
 	'statement.continue': { readonly $path: 'statement.continue' };
 	'statement.declaration': { readonly $namespace: 'statement.declaration' };
 	'statement.empty': { readonly $path: 'statement.empty' };
@@ -2686,7 +2695,6 @@ export interface PortableIsAt {
 	clause: PortableGuard<PortableIds['clause'], JavaNode, TSKindId, PortableTexts['clause']> & {
 		readonly case: PortableIsAt['clause.case'];
 		readonly catch: PortableIsAt['clause.catch'];
-		readonly import: PortableIsAt['clause.import'];
 		readonly module: PortableIsAt['clause.module'];
 	};
 	'clause.case': PortableGuard<PortableIds['clause.case'], JavaNode, TSKindId, PortableTexts['clause.case']> & {
@@ -2718,15 +2726,6 @@ export interface PortableIsAt {
 		PortableTexts['clause.case.switch.rule']
 	> & {};
 	'clause.catch': PortableGuard<PortableIds['clause.catch'], JavaNode, TSKindId, PortableTexts['clause.catch']> & {};
-	'clause.import': PortableGuard<PortableIds['clause.import'], JavaNode, TSKindId, PortableTexts['clause.import']> & {
-		readonly wildcard: PortableIsAt['clause.import.wildcard'];
-	};
-	'clause.import.wildcard': PortableGuard<
-		PortableIds['clause.import.wildcard'],
-		JavaNode,
-		TSKindId,
-		PortableTexts['clause.import.wildcard']
-	> & {};
 	'clause.module': PortableGuard<PortableIds['clause.module'], JavaNode, TSKindId, PortableTexts['clause.module']> & {
 		readonly exports: PortableIsAt['clause.module.exports'];
 		readonly opens: PortableIsAt['clause.module.opens'];
@@ -2780,6 +2779,7 @@ export interface PortableIsAt {
 	'comment.line': PortableGuard<PortableIds['comment.line'], JavaNode, TSKindId, PortableTexts['comment.line']> & {};
 	declaration: PortableGuard<PortableIds['declaration'], JavaNode, TSKindId, PortableTexts['declaration']> & {
 		readonly constant: PortableIsAt['declaration.constant'];
+		readonly import: PortableIsAt['declaration.import'];
 		readonly member: PortableIsAt['declaration.member'];
 		readonly module: PortableIsAt['declaration.module'];
 		readonly parameter: PortableIsAt['declaration.parameter'];
@@ -2807,6 +2807,18 @@ export interface PortableIsAt {
 		JavaNode,
 		TSKindId,
 		PortableTexts['declaration.constant.public']
+	> & {};
+	'declaration.import': PortableGuard<
+		PortableIds['declaration.import'],
+		JavaNode,
+		TSKindId,
+		PortableTexts['declaration.import']
+	> & { readonly wildcard: PortableIsAt['declaration.import.wildcard'] };
+	'declaration.import.wildcard': PortableGuard<
+		PortableIds['declaration.import.wildcard'],
+		JavaNode,
+		TSKindId,
+		PortableTexts['declaration.import.wildcard']
 	> & {};
 	'declaration.member': PortableGuard<
 		PortableIds['declaration.member'],
@@ -4138,6 +4150,12 @@ export interface PortableIsAt {
 		JavaNode,
 		TSKindId,
 		PortableTexts['statement.break']
+	> & { readonly yield: PortableIsAt['statement.break.yield'] };
+	'statement.break.yield': PortableGuard<
+		PortableIds['statement.break.yield'],
+		JavaNode,
+		TSKindId,
+		PortableTexts['statement.break.yield']
 	> & {};
 	'statement.continue': PortableGuard<
 		PortableIds['statement.continue'],

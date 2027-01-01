@@ -1358,10 +1358,10 @@
       ]
     },
     "asterisk": {
-      "vocab": "clause.import.wildcard",
+      "vocab": "declaration.import.wildcard",
       "read": [
         {
-          "vocab": "clause.import.wildcard",
+          "vocab": "declaration.import.wildcard",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -11899,10 +11899,10 @@
       ]
     },
     "yield_statement": {
-      "vocab": "statement.break",
+      "vocab": "statement.break.yield",
       "read": [
         {
-          "vocab": "statement.break",
+          "vocab": "statement.break.yield",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -11943,14 +11943,14 @@
       {
         "depth": 2,
         "paths": 61,
-        "kinds": 63,
+        "kinds": 62,
         "refinements": 0
       },
       {
         "depth": 3,
-        "paths": 64,
-        "kinds": 67,
-        "refinements": 27
+        "paths": 65,
+        "kinds": 68,
+        "refinements": 28
       },
       {
         "depth": 4,

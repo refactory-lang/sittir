@@ -777,7 +777,7 @@
 (using_directive static: "static" @static)
 (using_directive unsafe: "unsafe" @unsafe)
 (using_directive argument: (_) @argument)
-(using_directive_namespace) @clause.import.wildcard
+(using_directive_namespace) @declaration.import.wildcard
 (using_directive_namespace name: (_) @path)
 (using_directive_alias) @declaration.import.specifier
 (using_directive_alias type: (_) @path)

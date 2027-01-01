@@ -3,7 +3,7 @@ import type { Modifier, SubKindOf, Under } from '../../utils.ts';
 import type * as V from '../../index.ts';
 export namespace Expression {
 	export type Block<G extends GrammarMap> = V.Statement.Block.Any<G>;
-	export type Break<G extends GrammarMap> = V.Statement.Break<G>;
+	export type Break<G extends GrammarMap> = V.Statement.Break.Any<G>;
 	export type Continue<G extends GrammarMap> = V.Statement.Continue<G>;
 	export type If<G extends GrammarMap> = V.Statement.If<G>;
 	export interface Lambda<G extends GrammarMap, K extends Under<'expression.lambda'> = 'expression.lambda'> {

@@ -457,6 +457,9 @@ type _I0 =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.construct.bare'>, expression_call_construct_bare$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call.construct.bare', 'bare'>, expression_call_construct_bare$Slots>
 	| TypeScriptMap['nodes']['expression.call.construct.bare']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.import'>, expression_call_import$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.call.import', 'import'>, expression_call_import$Slots>
+	| TypeScriptMap['nodes']['expression.call.import']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.member'>, expression_call_member$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call.member', 'call.member'>, expression_call_member$Slots>
 	| TypeScriptMap['nodes']['expression.call.member']
@@ -939,6 +942,9 @@ type _I1 =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.construct.bare'>, expression_call_construct_bare$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call.construct.bare', 'bare'>, expression_call_construct_bare$Slots>
 	| TypeScriptMap['nodes']['expression.call.construct.bare']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.import'>, expression_call_import$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.call.import', 'import'>, expression_call_import$Slots>
+	| TypeScriptMap['nodes']['expression.call.import']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.member'>, expression_call_member$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call.member', 'call.member'>, expression_call_member$Slots>
 	| TypeScriptMap['nodes']['expression.call.member']
@@ -1686,6 +1692,9 @@ type _I4 =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.construct.bare'>, expression_call_construct_bare$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call.construct.bare', 'bare'>, expression_call_construct_bare$Slots>
 	| TypeScriptMap['nodes']['expression.call.construct.bare']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.import'>, expression_call_import$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.call.import', 'import'>, expression_call_import$Slots>
+	| TypeScriptMap['nodes']['expression.call.import']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.member'>, expression_call_member$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call.member', 'call.member'>, expression_call_member$Slots>
 	| TypeScriptMap['nodes']['expression.call.member']
@@ -1870,7 +1879,7 @@ type _I5 =
 	  >
 	| TypeScriptMap['nodes']['declaration.function.signature']
 	| BuildInput<TypeScriptMap, 'declaration.import.alias'>
-	| TailInput<TypeScriptMap, 'declaration.import.alias', 'alias'>
+	| TailInput<TypeScriptMap, 'declaration.import.alias', 'import.alias'>
 	| TypeScriptMap['nodes']['declaration.import.alias']
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.module'>, declaration_module$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.module', 'module'>, declaration_module$Slots>
@@ -1881,6 +1890,9 @@ type _I5 =
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.module.global'>, declaration_module_global$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.module.global', 'global'>, declaration_module_global$Slots>
 	| TypeScriptMap['nodes']['declaration.module.global']
+	| ArmInput<BuildInput<TypeScriptMap, 'declaration.type.alias'>, declaration_type_alias$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'declaration.type.alias', 'type.alias'>, declaration_type_alias$Slots>
+	| TypeScriptMap['nodes']['declaration.type.alias']
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.type.class'>, declaration_type_class$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.type.class', 'type.class'>, declaration_type_class$Slots>
 	| TypeScriptMap['nodes']['declaration.type.class']
@@ -1890,9 +1902,6 @@ type _I5 =
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.type.interface'>, declaration_type_interface$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.type.interface', 'interface'>, declaration_type_interface$Slots>
 	| TypeScriptMap['nodes']['declaration.type.interface']
-	| ArmInput<BuildInput<TypeScriptMap, 'declaration.type.type_alias'>, declaration_type_type_alias$Slots>
-	| ArmInput<TailInput<TypeScriptMap, 'declaration.type.type_alias', 'type_alias'>, declaration_type_type_alias$Slots>
-	| TypeScriptMap['nodes']['declaration.type.type_alias']
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.variable.constant', 'lexical_declaration'>,
 			declaration_variable_constant$Slots
@@ -2237,6 +2246,9 @@ type _I5 =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.construct.bare'>, expression_call_construct_bare$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call.construct.bare', 'bare'>, expression_call_construct_bare$Slots>
 	| TypeScriptMap['nodes']['expression.call.construct.bare']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.import'>, expression_call_import$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.call.import', 'import'>, expression_call_import$Slots>
+	| TypeScriptMap['nodes']['expression.call.import']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.member'>, expression_call_member$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call.member', 'call.member'>, expression_call_member$Slots>
 	| TypeScriptMap['nodes']['expression.call.member']
@@ -2490,7 +2502,7 @@ type _I7 =
 	  >
 	| TypeScriptMap['nodes']['declaration.function.signature']
 	| BuildInput<TypeScriptMap, 'declaration.import.alias'>
-	| TailInput<TypeScriptMap, 'declaration.import.alias', 'alias'>
+	| TailInput<TypeScriptMap, 'declaration.import.alias', 'import.alias'>
 	| TypeScriptMap['nodes']['declaration.import.alias']
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.module'>, declaration_module$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.module', 'module'>, declaration_module$Slots>
@@ -2501,6 +2513,9 @@ type _I7 =
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.module.global'>, declaration_module_global$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.module.global', 'global'>, declaration_module_global$Slots>
 	| TypeScriptMap['nodes']['declaration.module.global']
+	| ArmInput<BuildInput<TypeScriptMap, 'declaration.type.alias'>, declaration_type_alias$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'declaration.type.alias', 'type.alias'>, declaration_type_alias$Slots>
+	| TypeScriptMap['nodes']['declaration.type.alias']
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.type.class'>, declaration_type_class$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.type.class', 'type.class'>, declaration_type_class$Slots>
 	| TypeScriptMap['nodes']['declaration.type.class']
@@ -2510,9 +2525,6 @@ type _I7 =
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.type.interface'>, declaration_type_interface$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.type.interface', 'interface'>, declaration_type_interface$Slots>
 	| TypeScriptMap['nodes']['declaration.type.interface']
-	| ArmInput<BuildInput<TypeScriptMap, 'declaration.type.type_alias'>, declaration_type_type_alias$Slots>
-	| ArmInput<TailInput<TypeScriptMap, 'declaration.type.type_alias', 'type_alias'>, declaration_type_type_alias$Slots>
-	| TypeScriptMap['nodes']['declaration.type.type_alias']
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.variable', 'using_declaration'>, declaration_variable$214$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'declaration.variable', 'variable', 'using_declaration'>,
@@ -2862,6 +2874,9 @@ type _I7 =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.construct.bare'>, expression_call_construct_bare$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call.construct.bare', 'bare'>, expression_call_construct_bare$Slots>
 	| TypeScriptMap['nodes']['expression.call.construct.bare']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.import'>, expression_call_import$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.call.import', 'call.import'>, expression_call_import$Slots>
+	| TypeScriptMap['nodes']['expression.call.import']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.member'>, expression_call_member$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call.member', 'call.member'>, expression_call_member$Slots>
 	| TypeScriptMap['nodes']['expression.call.member']
@@ -3043,7 +3058,6 @@ type _I7 =
 	| ArmInput<TailInput<TypeScriptMap, 'statement.if', 'if'>, statement_if$Slots>
 	| TypeScriptMap['nodes']['statement.if']
 	| ArmInput<BuildInput<TypeScriptMap, 'statement.import'>, statement_import$Slots>
-	| ArmInput<TailInput<TypeScriptMap, 'statement.import', 'import'>, statement_import$Slots>
 	| TypeScriptMap['nodes']['statement.import']
 	| ArmInput<BuildInput<TypeScriptMap, 'statement.labeled'>, statement_labeled$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'statement.labeled', 'labeled'>, statement_labeled$Slots>
@@ -4032,6 +4046,9 @@ type _I23 =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.construct.bare'>, expression_call_construct_bare$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call.construct.bare', 'bare'>, expression_call_construct_bare$Slots>
 	| TypeScriptMap['nodes']['expression.call.construct.bare']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.import'>, expression_call_import$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.call.import', 'import'>, expression_call_import$Slots>
+	| TypeScriptMap['nodes']['expression.call.import']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.member'>, expression_call_member$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call.member', 'call.member'>, expression_call_member$Slots>
 	| TypeScriptMap['nodes']['expression.call.member']
@@ -5965,6 +5982,9 @@ type _I38 =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.construct.bare'>, expression_call_construct_bare$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call.construct.bare', 'bare'>, expression_call_construct_bare$Slots>
 	| TypeScriptMap['nodes']['expression.call.construct.bare']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.import'>, expression_call_import$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.call.import', 'import'>, expression_call_import$Slots>
+	| TypeScriptMap['nodes']['expression.call.import']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.member'>, expression_call_member$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call.member', 'call.member'>, expression_call_member$Slots>
 	| TypeScriptMap['nodes']['expression.call.member']
@@ -6123,12 +6143,10 @@ type _I38 =
 	  }
 	| Unmapped<'typescript:private_property_identifier'>;
 type _I39 =
-	| 'import'
 	| 'import.meta'
 	| 'new.target'
 	| 'super'
 	| 'this'
-	| Text<TypeScriptMap, 'expression.call.import'>
 	| Text<TypeScriptMap, 'expression.meta'>
 	| Text<TypeScriptMap, 'identifier.receiver'>
 	| Text<TypeScriptMap, 'identifier.simple'>
@@ -6147,6 +6165,9 @@ type _I39 =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.construct.bare'>, expression_call_construct_bare$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call.construct.bare', 'bare'>, expression_call_construct_bare$Slots>
 	| TypeScriptMap['nodes']['expression.call.construct.bare']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.import'>, expression_call_import$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.call.import', 'import'>, expression_call_import$Slots>
+	| TypeScriptMap['nodes']['expression.call.import']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.member'>, expression_call_member$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call.member', 'call.member'>, expression_call_member$Slots>
 	| TypeScriptMap['nodes']['expression.call.member']
@@ -6236,12 +6257,10 @@ type _I39 =
 			readonly $value: number | bigint;
 	  };
 type _I40 =
-	| 'import'
 	| 'import.meta'
 	| 'new.target'
 	| 'super'
 	| 'this'
-	| Text<TypeScriptMap, 'expression.call.import'>
 	| Text<TypeScriptMap, 'expression.meta'>
 	| Text<TypeScriptMap, 'identifier.receiver'>
 	| Text<TypeScriptMap, 'identifier.simple'>
@@ -6254,6 +6273,9 @@ type _I40 =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call'>, expression_call$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call', 'call'>, expression_call$Slots>
 	| TypeScriptMap['nodes']['expression.call']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.import'>, expression_call_import$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.call.import', 'import'>, expression_call_import$Slots>
+	| TypeScriptMap['nodes']['expression.call.import']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.member'>, expression_call_member$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call.member', 'call.member'>, expression_call_member$Slots>
 	| TypeScriptMap['nodes']['expression.call.member']
@@ -6367,6 +6389,9 @@ type _I41 =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.construct.bare'>, expression_call_construct_bare$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call.construct.bare', 'bare'>, expression_call_construct_bare$Slots>
 	| TypeScriptMap['nodes']['expression.call.construct.bare']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.import'>, expression_call_import$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.call.import', 'import'>, expression_call_import$Slots>
+	| TypeScriptMap['nodes']['expression.call.import']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.member'>, expression_call_member$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call.member', 'call.member'>, expression_call_member$Slots>
 	| TypeScriptMap['nodes']['expression.call.member']
@@ -6486,6 +6511,9 @@ type _I44 =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.construct.bare'>, expression_call_construct_bare$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call.construct.bare', 'bare'>, expression_call_construct_bare$Slots>
 	| TypeScriptMap['nodes']['expression.call.construct.bare']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.import'>, expression_call_import$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.call.import', 'import'>, expression_call_import$Slots>
+	| TypeScriptMap['nodes']['expression.call.import']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.member'>, expression_call_member$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call.member', 'call.member'>, expression_call_member$Slots>
 	| TypeScriptMap['nodes']['expression.call.member']
@@ -6915,6 +6943,9 @@ type _I45 =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.construct.bare'>, expression_call_construct_bare$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call.construct.bare', 'bare'>, expression_call_construct_bare$Slots>
 	| TypeScriptMap['nodes']['expression.call.construct.bare']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.import'>, expression_call_import$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.call.import', 'import'>, expression_call_import$Slots>
+	| TypeScriptMap['nodes']['expression.call.import']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.member'>, expression_call_member$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call.member', 'call.member'>, expression_call_member$Slots>
 	| TypeScriptMap['nodes']['expression.call.member']
@@ -7264,6 +7295,9 @@ type _I47 =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.construct.bare'>, expression_call_construct_bare$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call.construct.bare', 'bare'>, expression_call_construct_bare$Slots>
 	| TypeScriptMap['nodes']['expression.call.construct.bare']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.import'>, expression_call_import$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.call.import', 'import'>, expression_call_import$Slots>
+	| TypeScriptMap['nodes']['expression.call.import']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.member'>, expression_call_member$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call.member', 'call.member'>, expression_call_member$Slots>
 	| TypeScriptMap['nodes']['expression.call.member']
@@ -7505,7 +7539,6 @@ type _I50 =
 	| 'new.target'
 	| 'super'
 	| 'this'
-	| Text<TypeScriptMap, 'expression.call.import'>
 	| Text<TypeScriptMap, 'expression.meta'>
 	| Text<TypeScriptMap, 'identifier.receiver'>
 	| Text<TypeScriptMap, 'identifier.simple'>
@@ -7524,6 +7557,9 @@ type _I50 =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.construct.bare'>, expression_call_construct_bare$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call.construct.bare', 'bare'>, expression_call_construct_bare$Slots>
 	| TypeScriptMap['nodes']['expression.call.construct.bare']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.import'>, expression_call_import$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.call.import', 'import'>, expression_call_import$Slots>
+	| TypeScriptMap['nodes']['expression.call.import']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.member'>, expression_call_member$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call.member', 'call.member'>, expression_call_member$Slots>
 	| TypeScriptMap['nodes']['expression.call.member']
@@ -7891,6 +7927,10 @@ type _I63 =
 	| TailInput<TypeScriptMap, 'declaration.export.specifier', 'specifier', 'export_specifier' | 'reexport_specifier'>
 	| TypeScriptMap['nodes']['declaration.export.specifier'];
 type _I64 =
+	| ArmInput<BuildInput<TypeScriptMap, 'element.pair', 'pair$476'>, element_pair$476$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'element.pair', 'pair', 'pair$476'>, element_pair$476$Slots>;
+type _I65 = ArmInput<BuildInput<TypeScriptMap, 'attribute'>, attribute$Slots> | TypeScriptMap['nodes']['attribute'];
+type _I66 =
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.function'>, declaration_function$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.function', 'function'>, declaration_function$Slots>
 	| TypeScriptMap['nodes']['declaration.function']
@@ -7901,7 +7941,7 @@ type _I64 =
 	  >
 	| TypeScriptMap['nodes']['declaration.function.signature']
 	| BuildInput<TypeScriptMap, 'declaration.import.alias'>
-	| TailInput<TypeScriptMap, 'declaration.import.alias', 'alias'>
+	| TailInput<TypeScriptMap, 'declaration.import.alias', 'import.alias'>
 	| TypeScriptMap['nodes']['declaration.import.alias']
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.module'>, declaration_module$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.module', 'module'>, declaration_module$Slots>
@@ -7912,6 +7952,9 @@ type _I64 =
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.module.global'>, declaration_module_global$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.module.global', 'global'>, declaration_module_global$Slots>
 	| TypeScriptMap['nodes']['declaration.module.global']
+	| ArmInput<BuildInput<TypeScriptMap, 'declaration.type.alias'>, declaration_type_alias$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'declaration.type.alias', 'type.alias'>, declaration_type_alias$Slots>
+	| TypeScriptMap['nodes']['declaration.type.alias']
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.type.class'>, declaration_type_class$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.type.class', 'class'>, declaration_type_class$Slots>
 	| TypeScriptMap['nodes']['declaration.type.class']
@@ -7921,9 +7964,6 @@ type _I64 =
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.type.interface'>, declaration_type_interface$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.type.interface', 'interface'>, declaration_type_interface$Slots>
 	| TypeScriptMap['nodes']['declaration.type.interface']
-	| ArmInput<BuildInput<TypeScriptMap, 'declaration.type.type_alias'>, declaration_type_type_alias$Slots>
-	| ArmInput<TailInput<TypeScriptMap, 'declaration.type.type_alias', 'type_alias'>, declaration_type_type_alias$Slots>
-	| TypeScriptMap['nodes']['declaration.type.type_alias']
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.variable.constant', 'lexical_declaration'>,
 			declaration_variable_constant$Slots
@@ -7956,7 +7996,7 @@ type _I64 =
 			declaration_variable_reassignable_function_scoped$Slots
 	  >
 	| TypeScriptMap['nodes']['declaration.variable.reassignable.function_scoped'];
-type _I65 =
+type _I67 =
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.function'>, declaration_function$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.function', 'function'>, declaration_function$Slots>
 	| TypeScriptMap['nodes']['declaration.function']
@@ -7972,558 +8012,10 @@ type _I65 =
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.type.interface'>, declaration_type_interface$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.type.interface', 'interface'>, declaration_type_interface$Slots>
 	| TypeScriptMap['nodes']['declaration.type.interface'];
-type _I66 =
+type _I68 =
 	| ArmInput<PathInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| TypeScriptMap['nodes']['expression.parenthesized'];
-type _I67 =
-	| ArmInput<BuildInput<TypeScriptMap, 'clause.import.attributes'>, clause_import_attributes$209$Slots>
-	| ArmInput<TailInput<TypeScriptMap, 'clause.import.attributes', 'attributes'>, clause_import_attributes$209$Slots>
-	| TypeScriptMap['nodes']['clause.import.attributes']
-	| ArmInput<BuildInput<TypeScriptMap, 'clause.import.attributes.legacy'>, clause_import_attributes_legacy$Slots>
-	| ArmInput<
-			TailInput<TypeScriptMap, 'clause.import.attributes.legacy', 'legacy'>,
-			clause_import_attributes_legacy$Slots
-	  >
-	| TypeScriptMap['nodes']['clause.import.attributes.legacy'];
-type _I68 = PathInput<TypeScriptMap, 'declaration.import.clause'> | TypeScriptMap['nodes']['declaration.import.clause'];
-type _I69 =
-	| ';'
-	| 'import.meta'
-	| 'new.target'
-	| 'super'
-	| 'this'
-	| Text<TypeScriptMap, 'expression.meta'>
-	| Text<TypeScriptMap, 'identifier.receiver'>
-	| Text<TypeScriptMap, 'identifier.simple'>
-	| Text<TypeScriptMap, 'identifier.super'>
-	| Text<TypeScriptMap, 'literal.number.integer'>
-	| Text<TypeScriptMap, 'statement.empty'>
-	| bigint
-	| false
-	| number
-	| true
-	| ArmInput<BuildInput<TypeScriptMap, 'expression.assignment'>, expression_assignment$Slots>
-	| ArmInput<TailInput<TypeScriptMap, 'expression.assignment', 'assignment'>, expression_assignment$Slots>
-	| TypeScriptMap['nodes']['expression.assignment']
-	| ArmInput<BuildInput<TypeScriptMap, 'expression.assignment.compound.add'>, expression_assignment_compound_add$Slots>
-	| ArmInput<
-			TailInput<TypeScriptMap, 'expression.assignment.compound.add', 'compound.add'>,
-			expression_assignment_compound_add$Slots
-	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.add']
-	| ArmInput<BuildInput<TypeScriptMap, 'expression.assignment.compound.and'>, expression_assignment_compound_and$Slots>
-	| ArmInput<
-			TailInput<TypeScriptMap, 'expression.assignment.compound.and', 'compound.and'>,
-			expression_assignment_compound_and$Slots
-	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.and']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'expression.assignment.compound.bitwise_and'>,
-			expression_assignment_compound_bitwise_and$Slots
-	  >
-	| ArmInput<
-			TailInput<TypeScriptMap, 'expression.assignment.compound.bitwise_and', 'bitwise_and'>,
-			expression_assignment_compound_bitwise_and$Slots
-	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.bitwise_and']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'expression.assignment.compound.bitwise_or'>,
-			expression_assignment_compound_bitwise_or$Slots
-	  >
-	| ArmInput<
-			TailInput<TypeScriptMap, 'expression.assignment.compound.bitwise_or', 'bitwise_or'>,
-			expression_assignment_compound_bitwise_or$Slots
-	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.bitwise_or']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'expression.assignment.compound.bitwise_xor'>,
-			expression_assignment_compound_bitwise_xor$Slots
-	  >
-	| ArmInput<
-			TailInput<TypeScriptMap, 'expression.assignment.compound.bitwise_xor', 'bitwise_xor'>,
-			expression_assignment_compound_bitwise_xor$Slots
-	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.bitwise_xor']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'expression.assignment.compound.coalesce'>,
-			expression_assignment_compound_coalesce$Slots
-	  >
-	| ArmInput<
-			TailInput<TypeScriptMap, 'expression.assignment.compound.coalesce', 'compound.coalesce'>,
-			expression_assignment_compound_coalesce$Slots
-	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.coalesce']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'expression.assignment.compound.divide'>,
-			expression_assignment_compound_divide$Slots
-	  >
-	| ArmInput<
-			TailInput<TypeScriptMap, 'expression.assignment.compound.divide', 'compound.divide'>,
-			expression_assignment_compound_divide$Slots
-	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.divide']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'expression.assignment.compound.exponent'>,
-			expression_assignment_compound_exponent$Slots
-	  >
-	| ArmInput<
-			TailInput<TypeScriptMap, 'expression.assignment.compound.exponent', 'compound.exponent'>,
-			expression_assignment_compound_exponent$Slots
-	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.exponent']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'expression.assignment.compound.modulo'>,
-			expression_assignment_compound_modulo$Slots
-	  >
-	| ArmInput<
-			TailInput<TypeScriptMap, 'expression.assignment.compound.modulo', 'compound.modulo'>,
-			expression_assignment_compound_modulo$Slots
-	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.modulo']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'expression.assignment.compound.multiply'>,
-			expression_assignment_compound_multiply$Slots
-	  >
-	| ArmInput<
-			TailInput<TypeScriptMap, 'expression.assignment.compound.multiply', 'compound.multiply'>,
-			expression_assignment_compound_multiply$Slots
-	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.multiply']
-	| ArmInput<BuildInput<TypeScriptMap, 'expression.assignment.compound.or'>, expression_assignment_compound_or$Slots>
-	| ArmInput<
-			TailInput<TypeScriptMap, 'expression.assignment.compound.or', 'compound.or'>,
-			expression_assignment_compound_or$Slots
-	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.or']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'expression.assignment.compound.shift_left'>,
-			expression_assignment_compound_shift_left$Slots
-	  >
-	| ArmInput<
-			TailInput<TypeScriptMap, 'expression.assignment.compound.shift_left', 'shift_left'>,
-			expression_assignment_compound_shift_left$Slots
-	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.shift_left']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'expression.assignment.compound.shift_right'>,
-			expression_assignment_compound_shift_right$Slots
-	  >
-	| ArmInput<
-			TailInput<TypeScriptMap, 'expression.assignment.compound.shift_right', 'shift_right'>,
-			expression_assignment_compound_shift_right$Slots
-	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.shift_right']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'expression.assignment.compound.shift_right_unsigned'>,
-			expression_assignment_compound_shift_right_unsigned$Slots
-	  >
-	| ArmInput<
-			TailInput<TypeScriptMap, 'expression.assignment.compound.shift_right_unsigned', 'shift_right_unsigned'>,
-			expression_assignment_compound_shift_right_unsigned$Slots
-	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.shift_right_unsigned']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'expression.assignment.compound.subtract'>,
-			expression_assignment_compound_subtract$Slots
-	  >
-	| ArmInput<
-			TailInput<TypeScriptMap, 'expression.assignment.compound.subtract', 'compound.subtract'>,
-			expression_assignment_compound_subtract$Slots
-	  >
-	| TypeScriptMap['nodes']['expression.assignment.compound.subtract']
-	| ArmInput<BuildInput<TypeScriptMap, 'expression.await'>, expression_await$Slots>
-	| ArmInput<TailInput<TypeScriptMap, 'expression.await', 'await'>, expression_await$Slots>
-	| TypeScriptMap['nodes']['expression.await']
-	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.arithmetic.add'>, expression_binary_arithmetic_add$Slots>
-	| ArmInput<
-			TailInput<TypeScriptMap, 'expression.binary.arithmetic.add', 'arithmetic.add'>,
-			expression_binary_arithmetic_add$Slots
-	  >
-	| TypeScriptMap['nodes']['expression.binary.arithmetic.add']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'expression.binary.arithmetic.divide'>,
-			expression_binary_arithmetic_divide$Slots
-	  >
-	| ArmInput<
-			TailInput<TypeScriptMap, 'expression.binary.arithmetic.divide', 'arithmetic.divide'>,
-			expression_binary_arithmetic_divide$Slots
-	  >
-	| TypeScriptMap['nodes']['expression.binary.arithmetic.divide']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'expression.binary.arithmetic.exponent'>,
-			expression_binary_arithmetic_exponent$Slots
-	  >
-	| ArmInput<
-			TailInput<TypeScriptMap, 'expression.binary.arithmetic.exponent', 'arithmetic.exponent'>,
-			expression_binary_arithmetic_exponent$Slots
-	  >
-	| TypeScriptMap['nodes']['expression.binary.arithmetic.exponent']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'expression.binary.arithmetic.modulo'>,
-			expression_binary_arithmetic_modulo$Slots
-	  >
-	| ArmInput<
-			TailInput<TypeScriptMap, 'expression.binary.arithmetic.modulo', 'arithmetic.modulo'>,
-			expression_binary_arithmetic_modulo$Slots
-	  >
-	| TypeScriptMap['nodes']['expression.binary.arithmetic.modulo']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'expression.binary.arithmetic.multiply'>,
-			expression_binary_arithmetic_multiply$Slots
-	  >
-	| ArmInput<
-			TailInput<TypeScriptMap, 'expression.binary.arithmetic.multiply', 'arithmetic.multiply'>,
-			expression_binary_arithmetic_multiply$Slots
-	  >
-	| TypeScriptMap['nodes']['expression.binary.arithmetic.multiply']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'expression.binary.arithmetic.subtract'>,
-			expression_binary_arithmetic_subtract$Slots
-	  >
-	| ArmInput<
-			TailInput<TypeScriptMap, 'expression.binary.arithmetic.subtract', 'arithmetic.subtract'>,
-			expression_binary_arithmetic_subtract$Slots
-	  >
-	| TypeScriptMap['nodes']['expression.binary.arithmetic.subtract']
-	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.bitwise.and'>, expression_binary_bitwise_and$Slots>
-	| ArmInput<
-			TailInput<TypeScriptMap, 'expression.binary.bitwise.and', 'bitwise.and'>,
-			expression_binary_bitwise_and$Slots
-	  >
-	| TypeScriptMap['nodes']['expression.binary.bitwise.and']
-	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.bitwise.or'>, expression_binary_bitwise_or$Slots>
-	| ArmInput<TailInput<TypeScriptMap, 'expression.binary.bitwise.or', 'bitwise.or'>, expression_binary_bitwise_or$Slots>
-	| TypeScriptMap['nodes']['expression.binary.bitwise.or']
-	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.bitwise.xor'>, expression_binary_bitwise_xor$Slots>
-	| ArmInput<TailInput<TypeScriptMap, 'expression.binary.bitwise.xor', 'xor'>, expression_binary_bitwise_xor$Slots>
-	| TypeScriptMap['nodes']['expression.binary.bitwise.xor']
-	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.coalesce'>, expression_binary_coalesce$Slots>
-	| ArmInput<
-			TailInput<TypeScriptMap, 'expression.binary.coalesce', 'binary.coalesce'>,
-			expression_binary_coalesce$Slots
-	  >
-	| TypeScriptMap['nodes']['expression.binary.coalesce']
-	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.comparison.equal'>, expression_binary_comparison_equal$Slots>
-	| ArmInput<
-			TailInput<TypeScriptMap, 'expression.binary.comparison.equal', 'equal'>,
-			expression_binary_comparison_equal$Slots
-	  >
-	| TypeScriptMap['nodes']['expression.binary.comparison.equal']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'expression.binary.comparison.greater'>,
-			expression_binary_comparison_greater$Slots
-	  >
-	| ArmInput<
-			TailInput<TypeScriptMap, 'expression.binary.comparison.greater', 'greater'>,
-			expression_binary_comparison_greater$Slots
-	  >
-	| TypeScriptMap['nodes']['expression.binary.comparison.greater']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'expression.binary.comparison.greater_equal'>,
-			expression_binary_comparison_greater_equal$Slots
-	  >
-	| ArmInput<
-			TailInput<TypeScriptMap, 'expression.binary.comparison.greater_equal', 'greater_equal'>,
-			expression_binary_comparison_greater_equal$Slots
-	  >
-	| TypeScriptMap['nodes']['expression.binary.comparison.greater_equal']
-	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.comparison.less'>, expression_binary_comparison_less$Slots>
-	| ArmInput<
-			TailInput<TypeScriptMap, 'expression.binary.comparison.less', 'less'>,
-			expression_binary_comparison_less$Slots
-	  >
-	| TypeScriptMap['nodes']['expression.binary.comparison.less']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'expression.binary.comparison.less_equal'>,
-			expression_binary_comparison_less_equal$Slots
-	  >
-	| ArmInput<
-			TailInput<TypeScriptMap, 'expression.binary.comparison.less_equal', 'less_equal'>,
-			expression_binary_comparison_less_equal$Slots
-	  >
-	| TypeScriptMap['nodes']['expression.binary.comparison.less_equal']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'expression.binary.comparison.loose_equal'>,
-			expression_binary_comparison_loose_equal$Slots
-	  >
-	| ArmInput<
-			TailInput<TypeScriptMap, 'expression.binary.comparison.loose_equal', 'loose_equal'>,
-			expression_binary_comparison_loose_equal$Slots
-	  >
-	| TypeScriptMap['nodes']['expression.binary.comparison.loose_equal']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'expression.binary.comparison.loose_not_equal'>,
-			expression_binary_comparison_loose_not_equal$Slots
-	  >
-	| ArmInput<
-			TailInput<TypeScriptMap, 'expression.binary.comparison.loose_not_equal', 'loose_not_equal'>,
-			expression_binary_comparison_loose_not_equal$Slots
-	  >
-	| TypeScriptMap['nodes']['expression.binary.comparison.loose_not_equal']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'expression.binary.comparison.not_equal'>,
-			expression_binary_comparison_not_equal$Slots
-	  >
-	| ArmInput<
-			TailInput<TypeScriptMap, 'expression.binary.comparison.not_equal', 'not_equal'>,
-			expression_binary_comparison_not_equal$Slots
-	  >
-	| TypeScriptMap['nodes']['expression.binary.comparison.not_equal']
-	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.logical.and'>, expression_binary_logical_and$Slots>
-	| ArmInput<
-			TailInput<TypeScriptMap, 'expression.binary.logical.and', 'logical.and'>,
-			expression_binary_logical_and$Slots
-	  >
-	| TypeScriptMap['nodes']['expression.binary.logical.and']
-	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.logical.or'>, expression_binary_logical_or$Slots>
-	| ArmInput<TailInput<TypeScriptMap, 'expression.binary.logical.or', 'logical.or'>, expression_binary_logical_or$Slots>
-	| TypeScriptMap['nodes']['expression.binary.logical.or']
-	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.membership.in'>, expression_binary_membership_in$Slots>
-	| ArmInput<TailInput<TypeScriptMap, 'expression.binary.membership.in', 'in'>, expression_binary_membership_in$Slots>
-	| TypeScriptMap['nodes']['expression.binary.membership.in']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'expression.binary.membership.instanceof'>,
-			expression_binary_membership_instanceof$Slots
-	  >
-	| ArmInput<
-			TailInput<TypeScriptMap, 'expression.binary.membership.instanceof', 'instanceof'>,
-			expression_binary_membership_instanceof$Slots
-	  >
-	| TypeScriptMap['nodes']['expression.binary.membership.instanceof']
-	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.shift.left'>, expression_binary_shift_left$Slots>
-	| ArmInput<TailInput<TypeScriptMap, 'expression.binary.shift.left', 'left'>, expression_binary_shift_left$Slots>
-	| TypeScriptMap['nodes']['expression.binary.shift.left']
-	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.shift.right'>, expression_binary_shift_right$Slots>
-	| ArmInput<TailInput<TypeScriptMap, 'expression.binary.shift.right', 'right'>, expression_binary_shift_right$Slots>
-	| TypeScriptMap['nodes']['expression.binary.shift.right']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'expression.binary.shift.right_unsigned'>,
-			expression_binary_shift_right_unsigned$Slots
-	  >
-	| ArmInput<
-			TailInput<TypeScriptMap, 'expression.binary.shift.right_unsigned', 'right_unsigned'>,
-			expression_binary_shift_right_unsigned$Slots
-	  >
-	| TypeScriptMap['nodes']['expression.binary.shift.right_unsigned']
-	| ArmInput<BuildInput<TypeScriptMap, 'expression.call'>, expression_call$Slots>
-	| ArmInput<TailInput<TypeScriptMap, 'expression.call', 'call'>, expression_call$Slots>
-	| TypeScriptMap['nodes']['expression.call']
-	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.construct'>, expression_call_construct$Slots>
-	| ArmInput<TailInput<TypeScriptMap, 'expression.call.construct', 'construct'>, expression_call_construct$Slots>
-	| TypeScriptMap['nodes']['expression.call.construct']
-	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.construct.bare'>, expression_call_construct_bare$Slots>
-	| ArmInput<TailInput<TypeScriptMap, 'expression.call.construct.bare', 'bare'>, expression_call_construct_bare$Slots>
-	| TypeScriptMap['nodes']['expression.call.construct.bare']
-	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.member'>, expression_call_member$Slots>
-	| ArmInput<TailInput<TypeScriptMap, 'expression.call.member', 'call.member'>, expression_call_member$Slots>
-	| TypeScriptMap['nodes']['expression.call.member']
-	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.template'>, expression_call_template$Slots>
-	| ArmInput<TailInput<TypeScriptMap, 'expression.call.template', 'template'>, expression_call_template$Slots>
-	| TypeScriptMap['nodes']['expression.call.template']
-	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.assertion'>, expression_cast_assertion$Slots>
-	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.assertion', 'assertion'>, expression_cast_assertion$Slots>
-	| TypeScriptMap['nodes']['expression.cast.assertion']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'expression.cast.assertion.angle_bracket'>,
-			expression_cast_assertion_angle_bracket$Slots
-	  >
-	| ArmInput<
-			TailInput<TypeScriptMap, 'expression.cast.assertion.angle_bracket', 'angle_bracket'>,
-			expression_cast_assertion_angle_bracket$Slots
-	  >
-	| TypeScriptMap['nodes']['expression.cast.assertion.angle_bracket']
-	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.non_null'>, expression_cast_non_null$Slots>
-	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.non_null', 'non_null'>, expression_cast_non_null$Slots>
-	| TypeScriptMap['nodes']['expression.cast.non_null']
-	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.satisfies'>, expression_cast_satisfies$Slots>
-	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.satisfies', 'satisfies'>, expression_cast_satisfies$Slots>
-	| TypeScriptMap['nodes']['expression.cast.satisfies']
-	| ArmInput<BuildInput<TypeScriptMap, 'expression.class'>, expression_class$Slots>
-	| ArmInput<TailInput<TypeScriptMap, 'expression.class', 'class'>, expression_class$Slots>
-	| TypeScriptMap['nodes']['expression.class']
-	| ArmInput<BuildInput<TypeScriptMap, 'expression.collection.list'>, expression_collection_list$Slots>
-	| ArmInput<TailInput<TypeScriptMap, 'expression.collection.list', 'list'>, expression_collection_list$Slots>
-	| TypeScriptMap['nodes']['expression.collection.list']
-	| ArmInput<BuildInput<TypeScriptMap, 'expression.collection.object'>, expression_collection_object$Slots>
-	| ArmInput<TailInput<TypeScriptMap, 'expression.collection.object', 'object'>, expression_collection_object$Slots>
-	| TypeScriptMap['nodes']['expression.collection.object']
-	| ArmInput<BuildInput<TypeScriptMap, 'expression.conditional'>, expression_conditional$Slots>
-	| ArmInput<TailInput<TypeScriptMap, 'expression.conditional', 'conditional'>, expression_conditional$Slots>
-	| TypeScriptMap['nodes']['expression.conditional']
-	| ArmInput<BuildInput<TypeScriptMap, 'expression.function'>, expression_function$Slots>
-	| ArmInput<TailInput<TypeScriptMap, 'expression.function', 'function'>, expression_function$Slots>
-	| TypeScriptMap['nodes']['expression.function']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>,
-			expression_instantiation$Slots
-	  >
-	| ArmInput<
-			TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation', 'instantiation_expression'>,
-			expression_instantiation$Slots
-	  >
-	| TypeScriptMap['nodes']['expression.instantiation']
-	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
-	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
-	| TypeScriptMap['nodes']['expression.lambda']
-	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
-	| TypeScriptMap['nodes']['expression.member']
-	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
-	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
-	| TypeScriptMap['nodes']['expression.parenthesized']
-	| ArmInput<BuildInput<TypeScriptMap, 'expression.sequence'>, expression_sequence$Slots>
-	| ArmInput<TailInput<TypeScriptMap, 'expression.sequence', 'sequence'>, expression_sequence$Slots>
-	| TypeScriptMap['nodes']['expression.sequence']
-	| ArmInput<BuildInput<TypeScriptMap, 'expression.subscript'>, expression_subscript$Slots>
-	| ArmInput<TailInput<TypeScriptMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
-	| TypeScriptMap['nodes']['expression.subscript']
-	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.bitwise_not'>, expression_unary_bitwise_not$Slots>
-	| ArmInput<
-			TailInput<TypeScriptMap, 'expression.unary.bitwise_not', 'bitwise_not'>,
-			expression_unary_bitwise_not$Slots
-	  >
-	| TypeScriptMap['nodes']['expression.unary.bitwise_not']
-	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.delete'>, expression_unary_delete$Slots>
-	| ArmInput<TailInput<TypeScriptMap, 'expression.unary.delete', 'delete'>, expression_unary_delete$Slots>
-	| TypeScriptMap['nodes']['expression.unary.delete']
-	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.negation'>, expression_unary_negation$Slots>
-	| ArmInput<TailInput<TypeScriptMap, 'expression.unary.negation', 'negation'>, expression_unary_negation$Slots>
-	| TypeScriptMap['nodes']['expression.unary.negation']
-	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.not'>, expression_unary_not$Slots>
-	| ArmInput<TailInput<TypeScriptMap, 'expression.unary.not', 'not'>, expression_unary_not$Slots>
-	| TypeScriptMap['nodes']['expression.unary.not']
-	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.plus'>, expression_unary_plus$Slots>
-	| ArmInput<TailInput<TypeScriptMap, 'expression.unary.plus', 'plus'>, expression_unary_plus$Slots>
-	| TypeScriptMap['nodes']['expression.unary.plus']
-	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.typeof'>, expression_unary_typeof$Slots>
-	| ArmInput<TailInput<TypeScriptMap, 'expression.unary.typeof', 'typeof'>, expression_unary_typeof$Slots>
-	| TypeScriptMap['nodes']['expression.unary.typeof']
-	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.void'>, expression_unary_void$Slots>
-	| ArmInput<TailInput<TypeScriptMap, 'expression.unary.void', 'void'>, expression_unary_void$Slots>
-	| TypeScriptMap['nodes']['expression.unary.void']
-	| ArmInput<BuildInput<TypeScriptMap, 'expression.update.decrement'>, expression_update_decrement$Slots>
-	| ArmInput<TailInput<TypeScriptMap, 'expression.update.decrement', 'decrement'>, expression_update_decrement$Slots>
-	| TypeScriptMap['nodes']['expression.update.decrement']
-	| ArmInput<BuildInput<TypeScriptMap, 'expression.update.increment'>, expression_update_increment$Slots>
-	| ArmInput<TailInput<TypeScriptMap, 'expression.update.increment', 'increment'>, expression_update_increment$Slots>
-	| TypeScriptMap['nodes']['expression.update.increment']
-	| ArmInput<BuildInput<TypeScriptMap, 'expression.yield'>, expression_yield$Slots>
-	| ArmInput<TailInput<TypeScriptMap, 'expression.yield', 'yield'>, expression_yield$Slots>
-	| TypeScriptMap['nodes']['expression.yield']
-	| ArmInput<BuildInput<TypeScriptMap, 'expression.yield.delegate'>, expression_yield_delegate$Slots>
-	| ArmInput<TailInput<TypeScriptMap, 'expression.yield.delegate', 'delegate'>, expression_yield_delegate$Slots>
-	| TypeScriptMap['nodes']['expression.yield.delegate']
-	| BuildInput<TypeScriptMap, 'identifier.simple'>
-	| TailInput<TypeScriptMap, 'identifier.simple', 'simple' | 'identifier'>
-	| TypeScriptMap['nodes']['identifier.simple']
-	| BuildInput<TypeScriptMap, 'literal.boolean.false'>
-	| TailInput<TypeScriptMap, 'literal.boolean.false', 'false'>
-	| TypeScriptMap['nodes']['literal.boolean.false']
-	| BuildInput<TypeScriptMap, 'literal.boolean.true'>
-	| TailInput<TypeScriptMap, 'literal.boolean.true', 'true'>
-	| TypeScriptMap['nodes']['literal.boolean.true']
-	| BuildInput<TypeScriptMap, 'literal.null'>
-	| TailInput<TypeScriptMap, 'literal.null', 'null'>
-	| TypeScriptMap['nodes']['literal.null']
-	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
-	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
-	| TypeScriptMap['nodes']['literal.null.undefined']
-	| BuildInput<TypeScriptMap, 'literal.number.float'>
-	| TailInput<TypeScriptMap, 'literal.number.float', 'float'>
-	| TypeScriptMap['nodes']['literal.number.float']
-	| BuildInput<TypeScriptMap, 'literal.number.float.leading_point'>
-	| TailInput<TypeScriptMap, 'literal.number.float.leading_point', 'leading_point'>
-	| TypeScriptMap['nodes']['literal.number.float.leading_point']
-	| BuildInput<TypeScriptMap, 'literal.number.float.scientific'>
-	| TailInput<TypeScriptMap, 'literal.number.float.scientific', 'scientific'>
-	| TypeScriptMap['nodes']['literal.number.float.scientific']
-	| BuildInput<TypeScriptMap, 'literal.number.integer'>
-	| TailInput<TypeScriptMap, 'literal.number.integer', 'integer'>
-	| TypeScriptMap['nodes']['literal.number.integer']
-	| BuildInput<TypeScriptMap, 'literal.number.integer.big'>
-	| TailInput<TypeScriptMap, 'literal.number.integer.big', 'big'>
-	| TypeScriptMap['nodes']['literal.number.integer.big']
-	| BuildInput<TypeScriptMap, 'literal.number.integer.big.binary'>
-	| TailInput<TypeScriptMap, 'literal.number.integer.big.binary', 'big.binary'>
-	| TypeScriptMap['nodes']['literal.number.integer.big.binary']
-	| BuildInput<TypeScriptMap, 'literal.number.integer.big.hex'>
-	| TailInput<TypeScriptMap, 'literal.number.integer.big.hex', 'big.hex'>
-	| TypeScriptMap['nodes']['literal.number.integer.big.hex']
-	| BuildInput<TypeScriptMap, 'literal.number.integer.big.octal'>
-	| TailInput<TypeScriptMap, 'literal.number.integer.big.octal', 'big.octal'>
-	| TypeScriptMap['nodes']['literal.number.integer.big.octal']
-	| BuildInput<TypeScriptMap, 'literal.number.integer.binary'>
-	| TailInput<TypeScriptMap, 'literal.number.integer.binary', 'integer.binary'>
-	| TypeScriptMap['nodes']['literal.number.integer.binary']
-	| BuildInput<TypeScriptMap, 'literal.number.integer.hex'>
-	| TailInput<TypeScriptMap, 'literal.number.integer.hex', 'integer.hex'>
-	| TypeScriptMap['nodes']['literal.number.integer.hex']
-	| BuildInput<TypeScriptMap, 'literal.number.integer.octal'>
-	| TailInput<TypeScriptMap, 'literal.number.integer.octal', 'integer.octal'>
-	| TypeScriptMap['nodes']['literal.number.integer.octal']
-	| BuildInput<TypeScriptMap, 'literal.regex'>
-	| TailInput<TypeScriptMap, 'literal.regex', 'regex'>
-	| TypeScriptMap['nodes']['literal.regex']
-	| BuildInput<TypeScriptMap, 'literal.string'>
-	| TailInput<TypeScriptMap, 'literal.string', 'string'>
-	| TypeScriptMap['nodes']['literal.string']
-	| ArmInput<BuildInput<TypeScriptMap, 'literal.string.interpolated'>, literal_string_interpolated$Slots>
-	| ArmInput<TailInput<TypeScriptMap, 'literal.string.interpolated', 'interpolated'>, literal_string_interpolated$Slots>
-	| TypeScriptMap['nodes']['literal.string.interpolated']
-	| ArmInput<BuildInput<TypeScriptMap, 'statement.block'>, statement_block$Slots>
-	| ArmInput<TailInput<TypeScriptMap, 'statement.block', 'block'>, statement_block$Slots>
-	| TypeScriptMap['nodes']['statement.block']
-	| BuildInput<TypeScriptMap, 'statement.break'>
-	| TailInput<TypeScriptMap, 'statement.break', 'break'>
-	| TypeScriptMap['nodes']['statement.break']
-	| BuildInput<TypeScriptMap, 'statement.continue'>
-	| TailInput<TypeScriptMap, 'statement.continue', 'continue'>
-	| TypeScriptMap['nodes']['statement.continue']
-	| BuildInput<TypeScriptMap, 'statement.debugger'>
-	| TailInput<TypeScriptMap, 'statement.debugger', 'debugger'>
-	| TypeScriptMap['nodes']['statement.debugger']
-	| ArmInput<BuildInput<TypeScriptMap, 'statement.if'>, statement_if$Slots>
-	| ArmInput<TailInput<TypeScriptMap, 'statement.if', 'if'>, statement_if$Slots>
-	| TypeScriptMap['nodes']['statement.if']
-	| ArmInput<BuildInput<TypeScriptMap, 'statement.labeled'>, statement_labeled$Slots>
-	| ArmInput<TailInput<TypeScriptMap, 'statement.labeled', 'labeled'>, statement_labeled$Slots>
-	| TypeScriptMap['nodes']['statement.labeled']
-	| ArmInput<BuildInput<TypeScriptMap, 'statement.loop.counted'>, statement_loop_counted$Slots>
-	| ArmInput<TailInput<TypeScriptMap, 'statement.loop.counted', 'counted'>, statement_loop_counted$Slots>
-	| TypeScriptMap['nodes']['statement.loop.counted']
-	| ArmInput<BuildInput<TypeScriptMap, 'statement.loop.do_while'>, statement_loop_do_while$Slots>
-	| ArmInput<TailInput<TypeScriptMap, 'statement.loop.do_while', 'do_while'>, statement_loop_do_while$Slots>
-	| TypeScriptMap['nodes']['statement.loop.do_while']
-	| ArmInput<BuildInput<TypeScriptMap, 'statement.loop.for_each'>, statement_loop_for_each$Slots>
-	| ArmInput<TailInput<TypeScriptMap, 'statement.loop.for_each', 'for_each'>, statement_loop_for_each$Slots>
-	| TypeScriptMap['nodes']['statement.loop.for_each']
-	| ArmInput<BuildInput<TypeScriptMap, 'statement.loop.for_each.enumerate'>, statement_loop_for_each_enumerate$Slots>
-	| ArmInput<
-			TailInput<TypeScriptMap, 'statement.loop.for_each.enumerate', 'enumerate'>,
-			statement_loop_for_each_enumerate$Slots
-	  >
-	| TypeScriptMap['nodes']['statement.loop.for_each.enumerate']
-	| ArmInput<BuildInput<TypeScriptMap, 'statement.loop.while'>, statement_loop_while$Slots>
-	| ArmInput<TailInput<TypeScriptMap, 'statement.loop.while', 'while'>, statement_loop_while$Slots>
-	| TypeScriptMap['nodes']['statement.loop.while']
-	| ArmInput<BuildInput<TypeScriptMap, 'statement.return'>, statement_return$Slots>
-	| ArmInput<TailInput<TypeScriptMap, 'statement.return', 'return'>, statement_return$Slots>
-	| TypeScriptMap['nodes']['statement.return']
-	| ArmInput<BuildInput<TypeScriptMap, 'statement.scope'>, statement_scope$Slots>
-	| ArmInput<TailInput<TypeScriptMap, 'statement.scope', 'scope'>, statement_scope$Slots>
-	| TypeScriptMap['nodes']['statement.scope']
-	| ArmInput<BuildInput<TypeScriptMap, 'statement.switch'>, statement_switch$Slots>
-	| ArmInput<TailInput<TypeScriptMap, 'statement.switch', 'switch'>, statement_switch$Slots>
-	| TypeScriptMap['nodes']['statement.switch']
-	| ArmInput<BuildInput<TypeScriptMap, 'statement.throw'>, statement_throw$Slots>
-	| ArmInput<TailInput<TypeScriptMap, 'statement.throw', 'throw'>, statement_throw$Slots>
-	| TypeScriptMap['nodes']['statement.throw']
-	| ArmInput<BuildInput<TypeScriptMap, 'statement.try'>, statement_try$Slots>
-	| ArmInput<TailInput<TypeScriptMap, 'statement.try', 'try'>, statement_try$Slots>
-	| TypeScriptMap['nodes']['statement.try']
-	| {
-			readonly $path: 'literal.number';
-			readonly $value: number | bigint;
-	  };
+type _I69 = PathInput<TypeScriptMap, 'declaration.import.clause'> | TypeScriptMap['nodes']['declaration.import.clause'];
 type _I70 =
 	| ';'
 	| 'import.meta'
@@ -8852,6 +8344,550 @@ type _I70 =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.construct.bare'>, expression_call_construct_bare$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call.construct.bare', 'bare'>, expression_call_construct_bare$Slots>
 	| TypeScriptMap['nodes']['expression.call.construct.bare']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.import'>, expression_call_import$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.call.import', 'import'>, expression_call_import$Slots>
+	| TypeScriptMap['nodes']['expression.call.import']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.member'>, expression_call_member$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.call.member', 'call.member'>, expression_call_member$Slots>
+	| TypeScriptMap['nodes']['expression.call.member']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.template'>, expression_call_template$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.call.template', 'template'>, expression_call_template$Slots>
+	| TypeScriptMap['nodes']['expression.call.template']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.assertion'>, expression_cast_assertion$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.assertion', 'assertion'>, expression_cast_assertion$Slots>
+	| TypeScriptMap['nodes']['expression.cast.assertion']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.cast.assertion.angle_bracket'>,
+			expression_cast_assertion_angle_bracket$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.cast.assertion.angle_bracket', 'angle_bracket'>,
+			expression_cast_assertion_angle_bracket$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.cast.assertion.angle_bracket']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.non_null'>, expression_cast_non_null$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.non_null', 'non_null'>, expression_cast_non_null$Slots>
+	| TypeScriptMap['nodes']['expression.cast.non_null']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.satisfies'>, expression_cast_satisfies$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.satisfies', 'satisfies'>, expression_cast_satisfies$Slots>
+	| TypeScriptMap['nodes']['expression.cast.satisfies']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.class'>, expression_class$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.class', 'class'>, expression_class$Slots>
+	| TypeScriptMap['nodes']['expression.class']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.collection.list'>, expression_collection_list$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.collection.list', 'list'>, expression_collection_list$Slots>
+	| TypeScriptMap['nodes']['expression.collection.list']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.collection.object'>, expression_collection_object$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.collection.object', 'object'>, expression_collection_object$Slots>
+	| TypeScriptMap['nodes']['expression.collection.object']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.conditional'>, expression_conditional$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.conditional', 'conditional'>, expression_conditional$Slots>
+	| TypeScriptMap['nodes']['expression.conditional']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.function'>, expression_function$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.function', 'function'>, expression_function$Slots>
+	| TypeScriptMap['nodes']['expression.function']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.instantiation', 'instantiation_expression'>,
+			expression_instantiation$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.instantiation', 'instantiation', 'instantiation_expression'>,
+			expression_instantiation$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.instantiation']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
+	| TypeScriptMap['nodes']['expression.lambda']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
+	| TypeScriptMap['nodes']['expression.member']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
+	| TypeScriptMap['nodes']['expression.parenthesized']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.sequence'>, expression_sequence$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.sequence', 'sequence'>, expression_sequence$Slots>
+	| TypeScriptMap['nodes']['expression.sequence']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.subscript'>, expression_subscript$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
+	| TypeScriptMap['nodes']['expression.subscript']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.bitwise_not'>, expression_unary_bitwise_not$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.unary.bitwise_not', 'bitwise_not'>,
+			expression_unary_bitwise_not$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.unary.bitwise_not']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.delete'>, expression_unary_delete$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.unary.delete', 'delete'>, expression_unary_delete$Slots>
+	| TypeScriptMap['nodes']['expression.unary.delete']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.negation'>, expression_unary_negation$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.unary.negation', 'negation'>, expression_unary_negation$Slots>
+	| TypeScriptMap['nodes']['expression.unary.negation']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.not'>, expression_unary_not$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.unary.not', 'not'>, expression_unary_not$Slots>
+	| TypeScriptMap['nodes']['expression.unary.not']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.plus'>, expression_unary_plus$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.unary.plus', 'plus'>, expression_unary_plus$Slots>
+	| TypeScriptMap['nodes']['expression.unary.plus']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.typeof'>, expression_unary_typeof$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.unary.typeof', 'typeof'>, expression_unary_typeof$Slots>
+	| TypeScriptMap['nodes']['expression.unary.typeof']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.unary.void'>, expression_unary_void$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.unary.void', 'void'>, expression_unary_void$Slots>
+	| TypeScriptMap['nodes']['expression.unary.void']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.update.decrement'>, expression_update_decrement$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.update.decrement', 'decrement'>, expression_update_decrement$Slots>
+	| TypeScriptMap['nodes']['expression.update.decrement']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.update.increment'>, expression_update_increment$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.update.increment', 'increment'>, expression_update_increment$Slots>
+	| TypeScriptMap['nodes']['expression.update.increment']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.yield'>, expression_yield$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.yield', 'yield'>, expression_yield$Slots>
+	| TypeScriptMap['nodes']['expression.yield']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.yield.delegate'>, expression_yield_delegate$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.yield.delegate', 'delegate'>, expression_yield_delegate$Slots>
+	| TypeScriptMap['nodes']['expression.yield.delegate']
+	| BuildInput<TypeScriptMap, 'identifier.simple'>
+	| TailInput<TypeScriptMap, 'identifier.simple', 'simple' | 'identifier'>
+	| TypeScriptMap['nodes']['identifier.simple']
+	| BuildInput<TypeScriptMap, 'literal.boolean.false'>
+	| TailInput<TypeScriptMap, 'literal.boolean.false', 'false'>
+	| TypeScriptMap['nodes']['literal.boolean.false']
+	| BuildInput<TypeScriptMap, 'literal.boolean.true'>
+	| TailInput<TypeScriptMap, 'literal.boolean.true', 'true'>
+	| TypeScriptMap['nodes']['literal.boolean.true']
+	| BuildInput<TypeScriptMap, 'literal.null'>
+	| TailInput<TypeScriptMap, 'literal.null', 'null'>
+	| TypeScriptMap['nodes']['literal.null']
+	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
+	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
+	| TypeScriptMap['nodes']['literal.null.undefined']
+	| BuildInput<TypeScriptMap, 'literal.number.float'>
+	| TailInput<TypeScriptMap, 'literal.number.float', 'float'>
+	| TypeScriptMap['nodes']['literal.number.float']
+	| BuildInput<TypeScriptMap, 'literal.number.float.leading_point'>
+	| TailInput<TypeScriptMap, 'literal.number.float.leading_point', 'leading_point'>
+	| TypeScriptMap['nodes']['literal.number.float.leading_point']
+	| BuildInput<TypeScriptMap, 'literal.number.float.scientific'>
+	| TailInput<TypeScriptMap, 'literal.number.float.scientific', 'scientific'>
+	| TypeScriptMap['nodes']['literal.number.float.scientific']
+	| BuildInput<TypeScriptMap, 'literal.number.integer'>
+	| TailInput<TypeScriptMap, 'literal.number.integer', 'integer'>
+	| TypeScriptMap['nodes']['literal.number.integer']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big', 'big'>
+	| TypeScriptMap['nodes']['literal.number.integer.big']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.binary', 'big.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.hex', 'big.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.octal', 'big.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.binary', 'integer.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.hex', 'integer.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.octal', 'integer.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.octal']
+	| BuildInput<TypeScriptMap, 'literal.regex'>
+	| TailInput<TypeScriptMap, 'literal.regex', 'regex'>
+	| TypeScriptMap['nodes']['literal.regex']
+	| BuildInput<TypeScriptMap, 'literal.string'>
+	| TailInput<TypeScriptMap, 'literal.string', 'string'>
+	| TypeScriptMap['nodes']['literal.string']
+	| ArmInput<BuildInput<TypeScriptMap, 'literal.string.interpolated'>, literal_string_interpolated$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'literal.string.interpolated', 'interpolated'>, literal_string_interpolated$Slots>
+	| TypeScriptMap['nodes']['literal.string.interpolated']
+	| ArmInput<BuildInput<TypeScriptMap, 'statement.block'>, statement_block$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'statement.block', 'block'>, statement_block$Slots>
+	| TypeScriptMap['nodes']['statement.block']
+	| BuildInput<TypeScriptMap, 'statement.break'>
+	| TailInput<TypeScriptMap, 'statement.break', 'break'>
+	| TypeScriptMap['nodes']['statement.break']
+	| BuildInput<TypeScriptMap, 'statement.continue'>
+	| TailInput<TypeScriptMap, 'statement.continue', 'continue'>
+	| TypeScriptMap['nodes']['statement.continue']
+	| BuildInput<TypeScriptMap, 'statement.debugger'>
+	| TailInput<TypeScriptMap, 'statement.debugger', 'debugger'>
+	| TypeScriptMap['nodes']['statement.debugger']
+	| ArmInput<BuildInput<TypeScriptMap, 'statement.if'>, statement_if$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'statement.if', 'if'>, statement_if$Slots>
+	| TypeScriptMap['nodes']['statement.if']
+	| ArmInput<BuildInput<TypeScriptMap, 'statement.labeled'>, statement_labeled$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'statement.labeled', 'labeled'>, statement_labeled$Slots>
+	| TypeScriptMap['nodes']['statement.labeled']
+	| ArmInput<BuildInput<TypeScriptMap, 'statement.loop.counted'>, statement_loop_counted$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'statement.loop.counted', 'counted'>, statement_loop_counted$Slots>
+	| TypeScriptMap['nodes']['statement.loop.counted']
+	| ArmInput<BuildInput<TypeScriptMap, 'statement.loop.do_while'>, statement_loop_do_while$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'statement.loop.do_while', 'do_while'>, statement_loop_do_while$Slots>
+	| TypeScriptMap['nodes']['statement.loop.do_while']
+	| ArmInput<BuildInput<TypeScriptMap, 'statement.loop.for_each'>, statement_loop_for_each$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'statement.loop.for_each', 'for_each'>, statement_loop_for_each$Slots>
+	| TypeScriptMap['nodes']['statement.loop.for_each']
+	| ArmInput<BuildInput<TypeScriptMap, 'statement.loop.for_each.enumerate'>, statement_loop_for_each_enumerate$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'statement.loop.for_each.enumerate', 'enumerate'>,
+			statement_loop_for_each_enumerate$Slots
+	  >
+	| TypeScriptMap['nodes']['statement.loop.for_each.enumerate']
+	| ArmInput<BuildInput<TypeScriptMap, 'statement.loop.while'>, statement_loop_while$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'statement.loop.while', 'while'>, statement_loop_while$Slots>
+	| TypeScriptMap['nodes']['statement.loop.while']
+	| ArmInput<BuildInput<TypeScriptMap, 'statement.return'>, statement_return$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'statement.return', 'return'>, statement_return$Slots>
+	| TypeScriptMap['nodes']['statement.return']
+	| ArmInput<BuildInput<TypeScriptMap, 'statement.scope'>, statement_scope$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'statement.scope', 'scope'>, statement_scope$Slots>
+	| TypeScriptMap['nodes']['statement.scope']
+	| ArmInput<BuildInput<TypeScriptMap, 'statement.switch'>, statement_switch$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'statement.switch', 'switch'>, statement_switch$Slots>
+	| TypeScriptMap['nodes']['statement.switch']
+	| ArmInput<BuildInput<TypeScriptMap, 'statement.throw'>, statement_throw$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'statement.throw', 'throw'>, statement_throw$Slots>
+	| TypeScriptMap['nodes']['statement.throw']
+	| ArmInput<BuildInput<TypeScriptMap, 'statement.try'>, statement_try$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'statement.try', 'try'>, statement_try$Slots>
+	| TypeScriptMap['nodes']['statement.try']
+	| {
+			readonly $path: 'literal.number';
+			readonly $value: number | bigint;
+	  };
+type _I71 =
+	| ';'
+	| 'import.meta'
+	| 'new.target'
+	| 'super'
+	| 'this'
+	| Text<TypeScriptMap, 'expression.meta'>
+	| Text<TypeScriptMap, 'identifier.receiver'>
+	| Text<TypeScriptMap, 'identifier.simple'>
+	| Text<TypeScriptMap, 'identifier.super'>
+	| Text<TypeScriptMap, 'literal.number.integer'>
+	| Text<TypeScriptMap, 'statement.empty'>
+	| bigint
+	| false
+	| number
+	| true
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.assignment'>, expression_assignment$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.assignment', 'assignment'>, expression_assignment$Slots>
+	| TypeScriptMap['nodes']['expression.assignment']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.assignment.compound.add'>, expression_assignment_compound_add$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.assignment.compound.add', 'compound.add'>,
+			expression_assignment_compound_add$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.assignment.compound.add']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.assignment.compound.and'>, expression_assignment_compound_and$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.assignment.compound.and', 'compound.and'>,
+			expression_assignment_compound_and$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.assignment.compound.and']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.assignment.compound.bitwise_and'>,
+			expression_assignment_compound_bitwise_and$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.assignment.compound.bitwise_and', 'bitwise_and'>,
+			expression_assignment_compound_bitwise_and$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.assignment.compound.bitwise_and']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.assignment.compound.bitwise_or'>,
+			expression_assignment_compound_bitwise_or$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.assignment.compound.bitwise_or', 'bitwise_or'>,
+			expression_assignment_compound_bitwise_or$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.assignment.compound.bitwise_or']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.assignment.compound.bitwise_xor'>,
+			expression_assignment_compound_bitwise_xor$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.assignment.compound.bitwise_xor', 'bitwise_xor'>,
+			expression_assignment_compound_bitwise_xor$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.assignment.compound.bitwise_xor']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.assignment.compound.coalesce'>,
+			expression_assignment_compound_coalesce$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.assignment.compound.coalesce', 'compound.coalesce'>,
+			expression_assignment_compound_coalesce$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.assignment.compound.coalesce']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.assignment.compound.divide'>,
+			expression_assignment_compound_divide$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.assignment.compound.divide', 'compound.divide'>,
+			expression_assignment_compound_divide$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.assignment.compound.divide']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.assignment.compound.exponent'>,
+			expression_assignment_compound_exponent$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.assignment.compound.exponent', 'compound.exponent'>,
+			expression_assignment_compound_exponent$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.assignment.compound.exponent']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.assignment.compound.modulo'>,
+			expression_assignment_compound_modulo$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.assignment.compound.modulo', 'compound.modulo'>,
+			expression_assignment_compound_modulo$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.assignment.compound.modulo']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.assignment.compound.multiply'>,
+			expression_assignment_compound_multiply$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.assignment.compound.multiply', 'compound.multiply'>,
+			expression_assignment_compound_multiply$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.assignment.compound.multiply']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.assignment.compound.or'>, expression_assignment_compound_or$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.assignment.compound.or', 'compound.or'>,
+			expression_assignment_compound_or$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.assignment.compound.or']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.assignment.compound.shift_left'>,
+			expression_assignment_compound_shift_left$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.assignment.compound.shift_left', 'shift_left'>,
+			expression_assignment_compound_shift_left$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.assignment.compound.shift_left']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.assignment.compound.shift_right'>,
+			expression_assignment_compound_shift_right$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.assignment.compound.shift_right', 'shift_right'>,
+			expression_assignment_compound_shift_right$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.assignment.compound.shift_right']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.assignment.compound.shift_right_unsigned'>,
+			expression_assignment_compound_shift_right_unsigned$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.assignment.compound.shift_right_unsigned', 'shift_right_unsigned'>,
+			expression_assignment_compound_shift_right_unsigned$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.assignment.compound.shift_right_unsigned']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.assignment.compound.subtract'>,
+			expression_assignment_compound_subtract$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.assignment.compound.subtract', 'compound.subtract'>,
+			expression_assignment_compound_subtract$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.assignment.compound.subtract']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.await'>, expression_await$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.await', 'await'>, expression_await$Slots>
+	| TypeScriptMap['nodes']['expression.await']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.arithmetic.add'>, expression_binary_arithmetic_add$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.binary.arithmetic.add', 'arithmetic.add'>,
+			expression_binary_arithmetic_add$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.binary.arithmetic.add']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.binary.arithmetic.divide'>,
+			expression_binary_arithmetic_divide$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.binary.arithmetic.divide', 'arithmetic.divide'>,
+			expression_binary_arithmetic_divide$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.binary.arithmetic.divide']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.binary.arithmetic.exponent'>,
+			expression_binary_arithmetic_exponent$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.binary.arithmetic.exponent', 'arithmetic.exponent'>,
+			expression_binary_arithmetic_exponent$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.binary.arithmetic.exponent']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.binary.arithmetic.modulo'>,
+			expression_binary_arithmetic_modulo$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.binary.arithmetic.modulo', 'arithmetic.modulo'>,
+			expression_binary_arithmetic_modulo$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.binary.arithmetic.modulo']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.binary.arithmetic.multiply'>,
+			expression_binary_arithmetic_multiply$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.binary.arithmetic.multiply', 'arithmetic.multiply'>,
+			expression_binary_arithmetic_multiply$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.binary.arithmetic.multiply']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.binary.arithmetic.subtract'>,
+			expression_binary_arithmetic_subtract$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.binary.arithmetic.subtract', 'arithmetic.subtract'>,
+			expression_binary_arithmetic_subtract$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.binary.arithmetic.subtract']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.bitwise.and'>, expression_binary_bitwise_and$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.binary.bitwise.and', 'bitwise.and'>,
+			expression_binary_bitwise_and$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.binary.bitwise.and']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.bitwise.or'>, expression_binary_bitwise_or$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.binary.bitwise.or', 'bitwise.or'>, expression_binary_bitwise_or$Slots>
+	| TypeScriptMap['nodes']['expression.binary.bitwise.or']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.bitwise.xor'>, expression_binary_bitwise_xor$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.binary.bitwise.xor', 'xor'>, expression_binary_bitwise_xor$Slots>
+	| TypeScriptMap['nodes']['expression.binary.bitwise.xor']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.coalesce'>, expression_binary_coalesce$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.binary.coalesce', 'binary.coalesce'>,
+			expression_binary_coalesce$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.binary.coalesce']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.comparison.equal'>, expression_binary_comparison_equal$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.binary.comparison.equal', 'equal'>,
+			expression_binary_comparison_equal$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.binary.comparison.equal']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.binary.comparison.greater'>,
+			expression_binary_comparison_greater$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.binary.comparison.greater', 'greater'>,
+			expression_binary_comparison_greater$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.binary.comparison.greater']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.binary.comparison.greater_equal'>,
+			expression_binary_comparison_greater_equal$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.binary.comparison.greater_equal', 'greater_equal'>,
+			expression_binary_comparison_greater_equal$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.binary.comparison.greater_equal']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.comparison.less'>, expression_binary_comparison_less$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.binary.comparison.less', 'less'>,
+			expression_binary_comparison_less$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.binary.comparison.less']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.binary.comparison.less_equal'>,
+			expression_binary_comparison_less_equal$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.binary.comparison.less_equal', 'less_equal'>,
+			expression_binary_comparison_less_equal$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.binary.comparison.less_equal']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.binary.comparison.loose_equal'>,
+			expression_binary_comparison_loose_equal$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.binary.comparison.loose_equal', 'loose_equal'>,
+			expression_binary_comparison_loose_equal$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.binary.comparison.loose_equal']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.binary.comparison.loose_not_equal'>,
+			expression_binary_comparison_loose_not_equal$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.binary.comparison.loose_not_equal', 'loose_not_equal'>,
+			expression_binary_comparison_loose_not_equal$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.binary.comparison.loose_not_equal']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.binary.comparison.not_equal'>,
+			expression_binary_comparison_not_equal$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.binary.comparison.not_equal', 'not_equal'>,
+			expression_binary_comparison_not_equal$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.binary.comparison.not_equal']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.logical.and'>, expression_binary_logical_and$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.binary.logical.and', 'logical.and'>,
+			expression_binary_logical_and$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.binary.logical.and']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.logical.or'>, expression_binary_logical_or$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.binary.logical.or', 'logical.or'>, expression_binary_logical_or$Slots>
+	| TypeScriptMap['nodes']['expression.binary.logical.or']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.membership.in'>, expression_binary_membership_in$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.binary.membership.in', 'in'>, expression_binary_membership_in$Slots>
+	| TypeScriptMap['nodes']['expression.binary.membership.in']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.binary.membership.instanceof'>,
+			expression_binary_membership_instanceof$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.binary.membership.instanceof', 'instanceof'>,
+			expression_binary_membership_instanceof$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.binary.membership.instanceof']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.shift.left'>, expression_binary_shift_left$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.binary.shift.left', 'left'>, expression_binary_shift_left$Slots>
+	| TypeScriptMap['nodes']['expression.binary.shift.left']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.binary.shift.right'>, expression_binary_shift_right$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.binary.shift.right', 'right'>, expression_binary_shift_right$Slots>
+	| TypeScriptMap['nodes']['expression.binary.shift.right']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'expression.binary.shift.right_unsigned'>,
+			expression_binary_shift_right_unsigned$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'expression.binary.shift.right_unsigned', 'right_unsigned'>,
+			expression_binary_shift_right_unsigned$Slots
+	  >
+	| TypeScriptMap['nodes']['expression.binary.shift.right_unsigned']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.call'>, expression_call$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.call', 'call'>, expression_call$Slots>
+	| TypeScriptMap['nodes']['expression.call']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.construct'>, expression_call_construct$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.call.construct', 'construct'>, expression_call_construct$Slots>
+	| TypeScriptMap['nodes']['expression.call.construct']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.construct.bare'>, expression_call_construct_bare$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.call.construct.bare', 'bare'>, expression_call_construct_bare$Slots>
+	| TypeScriptMap['nodes']['expression.call.construct.bare']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.import'>, expression_call_import$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.call.import', 'import'>, expression_call_import$Slots>
+	| TypeScriptMap['nodes']['expression.call.import']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.member'>, expression_call_member$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call.member', 'call.member'>, expression_call_member$Slots>
 	| TypeScriptMap['nodes']['expression.call.member']
@@ -9011,7 +9047,7 @@ type _I70 =
 			readonly $path: 'literal.number';
 			readonly $value: number | bigint;
 	  };
-type _I71 =
+type _I72 =
 	| ';'
 	| 'import.meta'
 	| 'new.target'
@@ -9380,6 +9416,9 @@ type _I71 =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.construct.bare'>, expression_call_construct_bare$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call.construct.bare', 'bare'>, expression_call_construct_bare$Slots>
 	| TypeScriptMap['nodes']['expression.call.construct.bare']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.import'>, expression_call_import$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.call.import', 'import'>, expression_call_import$Slots>
+	| TypeScriptMap['nodes']['expression.call.import']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.member'>, expression_call_member$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call.member', 'call.member'>, expression_call_member$Slots>
 	| TypeScriptMap['nodes']['expression.call.member']
@@ -9539,7 +9578,7 @@ type _I71 =
 			readonly $path: 'literal.number';
 			readonly $value: number | bigint;
 	  };
-type _I72 =
+type _I73 =
 	| Text<TypeScriptMap, 'identifier.simple'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.variable', 'for_declaration_disposable'>,
@@ -9615,7 +9654,7 @@ type _I72 =
 			pattern_expression_collection_object$Slots
 	  >
 	| TypeScriptMap['nodes']['pattern.expression.collection.object'];
-type _I73 =
+type _I74 =
 	| ';'
 	| 'import.meta'
 	| 'new.target'
@@ -9971,6 +10010,9 @@ type _I73 =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.construct.bare'>, expression_call_construct_bare$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call.construct.bare', 'bare'>, expression_call_construct_bare$Slots>
 	| TypeScriptMap['nodes']['expression.call.construct.bare']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.import'>, expression_call_import$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.call.import', 'import'>, expression_call_import$Slots>
+	| TypeScriptMap['nodes']['expression.call.import']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.member'>, expression_call_member$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call.member', 'call.member'>, expression_call_member$Slots>
 	| TypeScriptMap['nodes']['expression.call.member']
@@ -10179,13 +10221,13 @@ type _I73 =
 			readonly $path: 'literal.number';
 			readonly $value: number | bigint;
 	  };
-type _I74 =
+type _I75 =
 	| ArmInput<PathInput<TypeScriptMap, 'clause.case.switch'>, clause_case_switch$Slots>
 	| TypeScriptMap['nodes']['clause.case.switch'];
-type _I75 =
+type _I76 =
 	| ArmInput<PathInput<TypeScriptMap, 'clause.catch'>, clause_catch$Slots>
 	| TypeScriptMap['nodes']['clause.catch'];
-type _I76 =
+type _I77 =
 	| Text<TypeScriptMap, 'identifier.simple'>
 	| BuildInput<TypeScriptMap, 'identifier.simple'>
 	| TailInput<TypeScriptMap, 'identifier.simple', 'simple' | 'identifier'>
@@ -10193,7 +10235,7 @@ type _I76 =
 	| ArmInput<PathInput<TypeScriptMap, 'pattern.element.spread'>, pattern_element_spread$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'pattern.element.spread', 'spread'>, pattern_element_spread$Slots>
 	| TypeScriptMap['nodes']['pattern.element.spread'];
-type _I77 =
+type _I78 =
 	| 'any'
 	| 'bigint'
 	| 'boolean'
@@ -10418,7 +10460,7 @@ type _I77 =
 			readonly $path: 'literal.number';
 			readonly $value: number | bigint;
 	  };
-type _I78 =
+type _I79 =
 	| 'any'
 	| 'bigint'
 	| 'boolean'
@@ -10649,9 +10691,6 @@ type _I78 =
 			readonly $path: 'literal.number';
 			readonly $value: number | bigint;
 	  };
-type _I79 =
-	| ArmInput<PathInput<TypeScriptMap, 'clause.import.attributes'>, clause_import_attributes$402$Slots>
-	| TypeScriptMap['nodes']['clause.import.attributes'];
 type _I80 =
 	| Text<TypeScriptMap, 'identifier.simple'>
 	| PathInput<TypeScriptMap, 'identifier.qualified', never, 'qualified_identifier$478'>
@@ -11236,15 +11275,6 @@ type clause_extends_type$Slots = {
 };
 type clause_implements$Slots = {
 	readonly types: clause_implements$314_types$Item;
-};
-type clause_import_attributes$209$Slots = {
-	readonly elements: clause_import_attributes$209_elements$Item;
-};
-type clause_import_attributes$402$Slots = {
-	readonly elements: clause_import_attributes$402_elements$Item;
-};
-type clause_import_attributes_legacy$Slots = {
-	readonly elements: clause_import_attributes_legacy$209_elements$Item;
 };
 type declaration_function$Slots = {
 	readonly parameters:
@@ -12046,6 +12076,10 @@ type declaration_parameter_receiver$Slots = {
 	readonly default: declaration_parameter_receiver$517_default$Item;
 	readonly type: declaration_parameter_receiver$517_type$Item;
 };
+type declaration_type_alias$Slots = {
+	readonly typeParameters: declaration_type_alias$327_typeParameters$item$Item;
+	readonly value: declaration_type_alias$327_value$Item;
+};
 type declaration_type_class$Slots = {
 	readonly attributes: declaration_type_class$251_attributes$Item | declaration_type_class$316_attributes$Item;
 	readonly implements:
@@ -12069,10 +12103,6 @@ type declaration_type_interface$Slots = {
 type declaration_type_parameter$Slots = {
 	readonly bounds: declaration_type_parameter$366_bounds$Item;
 	readonly default: declaration_type_parameter$366_default$Item;
-};
-type declaration_type_type_alias$Slots = {
-	readonly typeParameters: declaration_type_type_alias$327_typeParameters$item$Item;
-	readonly value: declaration_type_type_alias$327_value$Item;
 };
 type declaration_variable$214$Slots = {
 	readonly declarators: declaration_variable$214_declarators$Item | declaration_variable$214_declarators$kind$Item;
@@ -12329,6 +12359,10 @@ type expression_call_construct_bare$Slots = {
 	readonly callee: expression_call_construct_bare$262_callee$Item;
 	readonly typeArguments: expression_call_construct_bare$262_typeArguments$item$Item;
 };
+type expression_call_import$Slots = {
+	readonly arguments: expression_call_import$436_arguments$Item | expression_call_import$436_arguments$item$Item;
+	readonly typeArguments: expression_call_import$436_typeArguments$item$Item;
+};
 type expression_call_member$Slots = {
 	readonly arguments: expression_call_member$436_arguments$Item | expression_call_member$436_arguments$item$Item;
 	readonly callee: expression_call_member$436_callee$Item;
@@ -12481,7 +12515,11 @@ type statement_block$Slots = {
 	readonly statements: statement_block$216_statements$Item;
 };
 type statement_export$Slots = {
-	readonly attributes: statement_export$510_attributes$Item;
+	readonly attributes:
+		| statement_export$505_attributes$Item
+		| statement_export$506_attributes$Item
+		| statement_export$507_attributes$Item
+		| statement_export$510_attributes$Item;
 	readonly declaration: statement_export$510_declaration$Item;
 };
 type statement_export_assignment$Slots = {
@@ -12865,6 +12903,9 @@ const attribute$290_arguments = (value: attribute$Slots['arguments']) => {
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -13218,6 +13259,9 @@ const attribute$290_expression = (value: attribute$Slots['expression']) => {
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -13871,6 +13915,9 @@ const clause_case_switch$235_labels = (value: clause_case_switch$Slots['labels']
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -14132,7 +14179,7 @@ const clause_case_switch$235_statements = (value: clause_case_switch$Slots['stat
 				return b.ambientDeclaration(declaration_function_signature$307(withoutFlags(value, ['ambient'])));
 			throw new Error("declaration.function.signature: no seat of statements's seats sets the modifiers it states");
 		}
-		case 'alias':
+		case 'import.alias':
 		case 'declaration.import.alias':
 			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
 				if (!(value.$modifiers ?? []).includes('ambient'))
@@ -14164,6 +14211,13 @@ const clause_case_switch$235_statements = (value: clause_case_switch$Slots['stat
 				throw new Error('portable build: declaration.module.global needs ambient in its $modifiers');
 			return b.ambientDeclaration(declaration_module_global$391(withoutFlags(value, ['ambient'])));
 		}
+		case 'type.alias':
+		case 'declaration.type.alias': {
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_alias$327(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
+				return b.ambientDeclaration(declaration_type_alias$327(withoutFlags(value, ['ambient'])));
+			throw new Error("declaration.type.alias: no seat of statements's seats sets the modifiers it states");
+		}
 		case 'type.class':
 		case 'declaration.type.class':
 			if ((value.$modifiers ?? []).includes('abstract') && value.name !== undefined) {
@@ -14191,13 +14245,6 @@ const clause_case_switch$235_statements = (value: clause_case_switch$Slots['stat
 			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_type_interface$322(withoutFlags(value, ['ambient'])));
 			throw new Error("declaration.type.interface: no seat of statements's seats sets the modifiers it states");
-		}
-		case 'type_alias':
-		case 'declaration.type.type_alias': {
-			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_type_alias$327(value);
-			if ((value.$modifiers ?? []).includes('ambient'))
-				return b.ambientDeclaration(declaration_type_type_alias$327(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.type.type_alias: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'constant':
 		case 'declaration.variable.constant': {
@@ -14368,6 +14415,9 @@ const clause_case_switch$235_statements = (value: clause_case_switch$Slots['stat
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return b.expressionStatement(expression_call_construct_bare$262(value));
+		case 'import':
+		case 'expression.call.import':
+			return b.expressionStatement(expression_call_import$436(value));
 		case 'call.member':
 		case 'expression.call.member':
 			return b.expressionStatement(expression_call_member$436(value));
@@ -14714,7 +14764,7 @@ const clause_case_switch$236_statements = (value: clause_case_switch$Slots['stat
 				return b.ambientDeclaration(declaration_function_signature$307(withoutFlags(value, ['ambient'])));
 			throw new Error("declaration.function.signature: no seat of statements's seats sets the modifiers it states");
 		}
-		case 'alias':
+		case 'import.alias':
 		case 'declaration.import.alias':
 			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
 				if (!(value.$modifiers ?? []).includes('ambient'))
@@ -14746,6 +14796,13 @@ const clause_case_switch$236_statements = (value: clause_case_switch$Slots['stat
 				throw new Error('portable build: declaration.module.global needs ambient in its $modifiers');
 			return b.ambientDeclaration(declaration_module_global$391(withoutFlags(value, ['ambient'])));
 		}
+		case 'type.alias':
+		case 'declaration.type.alias': {
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_alias$327(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
+				return b.ambientDeclaration(declaration_type_alias$327(withoutFlags(value, ['ambient'])));
+			throw new Error("declaration.type.alias: no seat of statements's seats sets the modifiers it states");
+		}
 		case 'type.class':
 		case 'declaration.type.class':
 			if ((value.$modifiers ?? []).includes('abstract') && value.name !== undefined) {
@@ -14773,13 +14830,6 @@ const clause_case_switch$236_statements = (value: clause_case_switch$Slots['stat
 			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_type_interface$322(withoutFlags(value, ['ambient'])));
 			throw new Error("declaration.type.interface: no seat of statements's seats sets the modifiers it states");
-		}
-		case 'type_alias':
-		case 'declaration.type.type_alias': {
-			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_type_alias$327(value);
-			if ((value.$modifiers ?? []).includes('ambient'))
-				return b.ambientDeclaration(declaration_type_type_alias$327(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.type.type_alias: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'constant':
 		case 'declaration.variable.constant': {
@@ -14950,6 +15000,9 @@ const clause_case_switch$236_statements = (value: clause_case_switch$Slots['stat
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return b.expressionStatement(expression_call_construct_bare$262(value));
+		case 'import':
+		case 'expression.call.import':
+			return b.expressionStatement(expression_call_import$436(value));
 		case 'call.member':
 		case 'expression.call.member':
 			return b.expressionStatement(expression_call_member$436(value));
@@ -15331,7 +15384,7 @@ const clause_catch$237_statements = (value: clause_catch$Slots['statements']) =>
 				return b.ambientDeclaration(declaration_function_signature$307(withoutFlags(value, ['ambient'])));
 			throw new Error("declaration.function.signature: no seat of statements's seats sets the modifiers it states");
 		}
-		case 'alias':
+		case 'import.alias':
 		case 'declaration.import.alias':
 			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
 				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$494(value);
@@ -15365,6 +15418,13 @@ const clause_catch$237_statements = (value: clause_catch$Slots['statements']) =>
 				throw new Error('portable build: declaration.module.global needs ambient in its $modifiers');
 			return b.ambientDeclaration(declaration_module_global$391(withoutFlags(value, ['ambient'])));
 		}
+		case 'type.alias':
+		case 'declaration.type.alias': {
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_alias$327(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
+				return b.ambientDeclaration(declaration_type_alias$327(withoutFlags(value, ['ambient'])));
+			throw new Error("declaration.type.alias: no seat of statements's seats sets the modifiers it states");
+		}
 		case 'type.class':
 		case 'declaration.type.class':
 			if ((value.$modifiers ?? []).includes('abstract') && value.name !== undefined) {
@@ -15392,13 +15452,6 @@ const clause_catch$237_statements = (value: clause_catch$Slots['statements']) =>
 			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_type_interface$322(withoutFlags(value, ['ambient'])));
 			throw new Error("declaration.type.interface: no seat of statements's seats sets the modifiers it states");
-		}
-		case 'type_alias':
-		case 'declaration.type.type_alias': {
-			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_type_alias$327(value);
-			if ((value.$modifiers ?? []).includes('ambient'))
-				return b.ambientDeclaration(declaration_type_type_alias$327(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.type.type_alias: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'variable':
 		case 'declaration.variable':
@@ -15583,6 +15636,9 @@ const clause_catch$237_statements = (value: clause_catch$Slots['statements']) =>
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return b.expressionStatement(expression_call_construct_bare$262(value));
+		case 'call.import':
+		case 'expression.call.import':
+			return b.expressionStatement(expression_call_import$436(value));
 		case 'call.member':
 		case 'expression.call.member':
 			return b.expressionStatement(expression_call_member$436(value));
@@ -15751,14 +15807,6 @@ const clause_catch$237_statements = (value: clause_catch$Slots['statements']) =>
 		case 'export':
 		case 'statement.export':
 			if (
-				value.module !== undefined &&
-				value.attributes === undefined &&
-				value.declaration === undefined &&
-				value.name === undefined &&
-				value.names === undefined
-			)
-				return statement_export$507(value);
-			if (
 				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
@@ -15775,10 +15823,23 @@ const clause_catch$237_statements = (value: clause_catch$Slots['statements']) =>
 			)
 				return statement_export$435(value);
 			if (
+				value.module !== undefined &&
+				value.declaration === undefined &&
+				value.name === undefined &&
+				value.names === undefined
+			)
+				return statement_export$507(value);
+			if (
+				value.declaration !== undefined &&
+				value.module === undefined &&
+				value.name === undefined &&
+				value.names === undefined
+			)
+				return statement_export$510(value);
+			if (
 				(value.names ?? []).every((item) => [395].includes(statement_export$505_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
-				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
@@ -15788,12 +15849,11 @@ const clause_catch$237_statements = (value: clause_catch$Slots['statements']) =>
 				(value.names ?? []).every((item) => [197].includes(statement_export$506_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
-				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$506(value);
-			return statement_export$510(value);
+			return unbuilt('clause.catch.statements', value);
 		case 'export.assignment':
 		case 'statement.export.assignment':
 			if ((value.$modifiers ?? []).includes('equals') && value.value !== undefined && value.attributes === undefined)
@@ -15805,7 +15865,6 @@ const clause_catch$237_statements = (value: clause_catch$Slots['statements']) =>
 		case 'if':
 		case 'statement.if':
 			return statement_if$218(value);
-		case 'import':
 		case 'statement.import':
 			return statement_import$203(value);
 		case 'labeled':
@@ -16410,78 +16469,6 @@ const clause_implements$314_types = (value: clause_implements$Slots['types']) =>
 			return unbuilt('clause.implements.types', value);
 		default:
 			return unbuilt('clause.implements.types', value);
-	}
-};
-type clause_import_attributes$209_elements$Item =
-	| ArmInput<PathInput<TypeScriptMap, 'element.pair', never, 'pair$476'>, element_pair$476$Slots>
-	| TypeScriptMap['narrowings']['clause.import.attributes']['elements']['element.pair'];
-const clause_import_attributes$209_elements = (value: clause_import_attributes$209$Slots['elements']) => {
-	if (typeof value === 'string') {
-		return untexted('clause.import.attributes.elements', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered('clause.import.attributes.elements', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [476])) return value;
-		return unseated('clause.import.attributes.elements', value);
-	}
-	if (value === null || typeof value !== 'object') return unbuilt('clause.import.attributes.elements', value);
-	switch (value.$path) {
-		case undefined:
-			if (Array.isArray(value)) return unbuilt('clause.import.attributes.elements', value);
-		case 'element.pair':
-			return element_pair$476(value);
-		default:
-			return unbuilt('clause.import.attributes.elements', value);
-	}
-};
-type clause_import_attributes$402_elements$Item =
-	| ArmInput<PathInput<TypeScriptMap, 'element.pair', never, 'pair$476'>, element_pair$476$Slots>
-	| TypeScriptMap['narrowings']['clause.import.attributes']['elements']['element.pair'];
-const clause_import_attributes$402_elements = (value: clause_import_attributes$402$Slots['elements']) => {
-	if (typeof value === 'string') {
-		return untexted('clause.import.attributes.elements', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered('clause.import.attributes.elements', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [476])) return value;
-		return unseated('clause.import.attributes.elements', value);
-	}
-	if (value === null || typeof value !== 'object') return unbuilt('clause.import.attributes.elements', value);
-	switch (value.$path) {
-		case undefined:
-			if (Array.isArray(value)) return unbuilt('clause.import.attributes.elements', value);
-		case 'element.pair':
-			return element_pair$476(value);
-		default:
-			return unbuilt('clause.import.attributes.elements', value);
-	}
-};
-type clause_import_attributes_legacy$209_elements$Item =
-	| ArmInput<PathInput<TypeScriptMap, 'element.pair', never, 'pair$476'>, element_pair$476$Slots>
-	| TypeScriptMap['narrowings']['clause.import.attributes.legacy']['elements']['element.pair'];
-const clause_import_attributes_legacy$209_elements = (value: clause_import_attributes_legacy$Slots['elements']) => {
-	if (typeof value === 'string') {
-		return untexted('clause.import.attributes.legacy.elements', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered('clause.import.attributes.legacy.elements', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [476])) return value;
-		return unseated('clause.import.attributes.legacy.elements', value);
-	}
-	if (value === null || typeof value !== 'object') return unbuilt('clause.import.attributes.legacy.elements', value);
-	switch (value.$path) {
-		case undefined:
-			if (Array.isArray(value)) return unbuilt('clause.import.attributes.legacy.elements', value);
-		case 'element.pair':
-			return element_pair$476(value);
-		default:
-			return unbuilt('clause.import.attributes.legacy.elements', value);
 	}
 };
 type declaration_export_namespace$197_name$Item = _I9;
@@ -17194,7 +17181,7 @@ const declaration_function$254_statements = (value: declaration_function$Slots['
 				return b.ambientDeclaration(declaration_function_signature$307(withoutFlags(value, ['ambient'])));
 			throw new Error("declaration.function.signature: no seat of statements's seats sets the modifiers it states");
 		}
-		case 'alias':
+		case 'import.alias':
 		case 'declaration.import.alias':
 			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
 				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$494(value);
@@ -17228,6 +17215,13 @@ const declaration_function$254_statements = (value: declaration_function$Slots['
 				throw new Error('portable build: declaration.module.global needs ambient in its $modifiers');
 			return b.ambientDeclaration(declaration_module_global$391(withoutFlags(value, ['ambient'])));
 		}
+		case 'type.alias':
+		case 'declaration.type.alias': {
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_alias$327(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
+				return b.ambientDeclaration(declaration_type_alias$327(withoutFlags(value, ['ambient'])));
+			throw new Error("declaration.type.alias: no seat of statements's seats sets the modifiers it states");
+		}
 		case 'type.class':
 		case 'declaration.type.class':
 			if ((value.$modifiers ?? []).includes('abstract') && value.name !== undefined) {
@@ -17255,13 +17249,6 @@ const declaration_function$254_statements = (value: declaration_function$Slots['
 			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_type_interface$322(withoutFlags(value, ['ambient'])));
 			throw new Error("declaration.type.interface: no seat of statements's seats sets the modifiers it states");
-		}
-		case 'type_alias':
-		case 'declaration.type.type_alias': {
-			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_type_alias$327(value);
-			if ((value.$modifiers ?? []).includes('ambient'))
-				return b.ambientDeclaration(declaration_type_type_alias$327(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.type.type_alias: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'variable':
 		case 'declaration.variable':
@@ -17446,6 +17433,9 @@ const declaration_function$254_statements = (value: declaration_function$Slots['
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return b.expressionStatement(expression_call_construct_bare$262(value));
+		case 'call.import':
+		case 'expression.call.import':
+			return b.expressionStatement(expression_call_import$436(value));
 		case 'call.member':
 		case 'expression.call.member':
 			return b.expressionStatement(expression_call_member$436(value));
@@ -17614,14 +17604,6 @@ const declaration_function$254_statements = (value: declaration_function$Slots['
 		case 'export':
 		case 'statement.export':
 			if (
-				value.module !== undefined &&
-				value.attributes === undefined &&
-				value.declaration === undefined &&
-				value.name === undefined &&
-				value.names === undefined
-			)
-				return statement_export$507(value);
-			if (
 				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
@@ -17638,10 +17620,23 @@ const declaration_function$254_statements = (value: declaration_function$Slots['
 			)
 				return statement_export$435(value);
 			if (
+				value.module !== undefined &&
+				value.declaration === undefined &&
+				value.name === undefined &&
+				value.names === undefined
+			)
+				return statement_export$507(value);
+			if (
+				value.declaration !== undefined &&
+				value.module === undefined &&
+				value.name === undefined &&
+				value.names === undefined
+			)
+				return statement_export$510(value);
+			if (
 				(value.names ?? []).every((item) => [395].includes(statement_export$505_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
-				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
@@ -17651,12 +17646,11 @@ const declaration_function$254_statements = (value: declaration_function$Slots['
 				(value.names ?? []).every((item) => [197].includes(statement_export$506_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
-				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$506(value);
-			return statement_export$510(value);
+			return unbuilt('declaration.function.statements', value);
 		case 'export.assignment':
 		case 'statement.export.assignment':
 			if ((value.$modifiers ?? []).includes('equals') && value.value !== undefined && value.attributes === undefined)
@@ -17668,7 +17662,6 @@ const declaration_function$254_statements = (value: declaration_function$Slots['
 		case 'if':
 		case 'statement.if':
 			return statement_if$218(value);
-		case 'import':
 		case 'statement.import':
 			return statement_import$203(value);
 		case 'labeled':
@@ -18271,7 +18264,7 @@ const declaration_function$256_statements = (value: declaration_function$Slots['
 				return b.ambientDeclaration(declaration_function_signature$307(withoutFlags(value, ['ambient'])));
 			throw new Error("declaration.function.signature: no seat of statements's seats sets the modifiers it states");
 		}
-		case 'alias':
+		case 'import.alias':
 		case 'declaration.import.alias':
 			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
 				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$494(value);
@@ -18305,6 +18298,13 @@ const declaration_function$256_statements = (value: declaration_function$Slots['
 				throw new Error('portable build: declaration.module.global needs ambient in its $modifiers');
 			return b.ambientDeclaration(declaration_module_global$391(withoutFlags(value, ['ambient'])));
 		}
+		case 'type.alias':
+		case 'declaration.type.alias': {
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_alias$327(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
+				return b.ambientDeclaration(declaration_type_alias$327(withoutFlags(value, ['ambient'])));
+			throw new Error("declaration.type.alias: no seat of statements's seats sets the modifiers it states");
+		}
 		case 'type.class':
 		case 'declaration.type.class':
 			if ((value.$modifiers ?? []).includes('abstract') && value.name !== undefined) {
@@ -18332,13 +18332,6 @@ const declaration_function$256_statements = (value: declaration_function$Slots['
 			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_type_interface$322(withoutFlags(value, ['ambient'])));
 			throw new Error("declaration.type.interface: no seat of statements's seats sets the modifiers it states");
-		}
-		case 'type_alias':
-		case 'declaration.type.type_alias': {
-			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_type_alias$327(value);
-			if ((value.$modifiers ?? []).includes('ambient'))
-				return b.ambientDeclaration(declaration_type_type_alias$327(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.type.type_alias: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'variable':
 		case 'declaration.variable':
@@ -18523,6 +18516,9 @@ const declaration_function$256_statements = (value: declaration_function$Slots['
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return b.expressionStatement(expression_call_construct_bare$262(value));
+		case 'call.import':
+		case 'expression.call.import':
+			return b.expressionStatement(expression_call_import$436(value));
 		case 'call.member':
 		case 'expression.call.member':
 			return b.expressionStatement(expression_call_member$436(value));
@@ -18691,14 +18687,6 @@ const declaration_function$256_statements = (value: declaration_function$Slots['
 		case 'export':
 		case 'statement.export':
 			if (
-				value.module !== undefined &&
-				value.attributes === undefined &&
-				value.declaration === undefined &&
-				value.name === undefined &&
-				value.names === undefined
-			)
-				return statement_export$507(value);
-			if (
 				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
@@ -18715,10 +18703,23 @@ const declaration_function$256_statements = (value: declaration_function$Slots['
 			)
 				return statement_export$435(value);
 			if (
+				value.module !== undefined &&
+				value.declaration === undefined &&
+				value.name === undefined &&
+				value.names === undefined
+			)
+				return statement_export$507(value);
+			if (
+				value.declaration !== undefined &&
+				value.module === undefined &&
+				value.name === undefined &&
+				value.names === undefined
+			)
+				return statement_export$510(value);
+			if (
 				(value.names ?? []).every((item) => [395].includes(statement_export$505_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
-				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
@@ -18728,12 +18729,11 @@ const declaration_function$256_statements = (value: declaration_function$Slots['
 				(value.names ?? []).every((item) => [197].includes(statement_export$506_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
-				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$506(value);
-			return statement_export$510(value);
+			return unbuilt('declaration.function.statements', value);
 		case 'export.assignment':
 		case 'statement.export.assignment':
 			if ((value.$modifiers ?? []).includes('equals') && value.value !== undefined && value.attributes === undefined)
@@ -18745,7 +18745,6 @@ const declaration_function$256_statements = (value: declaration_function$Slots['
 		case 'if':
 		case 'statement.if':
 			return statement_if$218(value);
-		case 'import':
 		case 'statement.import':
 			return statement_import$203(value);
 		case 'labeled':
@@ -19831,7 +19830,7 @@ const declaration_member_accessor_getter$488_statements = (
 				return b.ambientDeclaration(declaration_function_signature$307(withoutFlags(value, ['ambient'])));
 			throw new Error("declaration.function.signature: no seat of statements's seats sets the modifiers it states");
 		}
-		case 'alias':
+		case 'import.alias':
 		case 'declaration.import.alias':
 			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
 				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$494(value);
@@ -19865,6 +19864,13 @@ const declaration_member_accessor_getter$488_statements = (
 				throw new Error('portable build: declaration.module.global needs ambient in its $modifiers');
 			return b.ambientDeclaration(declaration_module_global$391(withoutFlags(value, ['ambient'])));
 		}
+		case 'type.alias':
+		case 'declaration.type.alias': {
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_alias$327(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
+				return b.ambientDeclaration(declaration_type_alias$327(withoutFlags(value, ['ambient'])));
+			throw new Error("declaration.type.alias: no seat of statements's seats sets the modifiers it states");
+		}
 		case 'type.class':
 		case 'declaration.type.class':
 			if ((value.$modifiers ?? []).includes('abstract') && value.name !== undefined) {
@@ -19892,13 +19898,6 @@ const declaration_member_accessor_getter$488_statements = (
 			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_type_interface$322(withoutFlags(value, ['ambient'])));
 			throw new Error("declaration.type.interface: no seat of statements's seats sets the modifiers it states");
-		}
-		case 'type_alias':
-		case 'declaration.type.type_alias': {
-			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_type_alias$327(value);
-			if ((value.$modifiers ?? []).includes('ambient'))
-				return b.ambientDeclaration(declaration_type_type_alias$327(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.type.type_alias: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'variable':
 		case 'declaration.variable':
@@ -20083,6 +20082,9 @@ const declaration_member_accessor_getter$488_statements = (
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return b.expressionStatement(expression_call_construct_bare$262(value));
+		case 'call.import':
+		case 'expression.call.import':
+			return b.expressionStatement(expression_call_import$436(value));
 		case 'call.member':
 		case 'expression.call.member':
 			return b.expressionStatement(expression_call_member$436(value));
@@ -20251,14 +20253,6 @@ const declaration_member_accessor_getter$488_statements = (
 		case 'export':
 		case 'statement.export':
 			if (
-				value.module !== undefined &&
-				value.attributes === undefined &&
-				value.declaration === undefined &&
-				value.name === undefined &&
-				value.names === undefined
-			)
-				return statement_export$507(value);
-			if (
 				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
@@ -20275,10 +20269,23 @@ const declaration_member_accessor_getter$488_statements = (
 			)
 				return statement_export$435(value);
 			if (
+				value.module !== undefined &&
+				value.declaration === undefined &&
+				value.name === undefined &&
+				value.names === undefined
+			)
+				return statement_export$507(value);
+			if (
+				value.declaration !== undefined &&
+				value.module === undefined &&
+				value.name === undefined &&
+				value.names === undefined
+			)
+				return statement_export$510(value);
+			if (
 				(value.names ?? []).every((item) => [395].includes(statement_export$505_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
-				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
@@ -20288,12 +20295,11 @@ const declaration_member_accessor_getter$488_statements = (
 				(value.names ?? []).every((item) => [197].includes(statement_export$506_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
-				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$506(value);
-			return statement_export$510(value);
+			return unbuilt('declaration.member.accessor.getter.statements', value);
 		case 'export.assignment':
 		case 'statement.export.assignment':
 			if ((value.$modifiers ?? []).includes('equals') && value.value !== undefined && value.attributes === undefined)
@@ -20305,7 +20311,6 @@ const declaration_member_accessor_getter$488_statements = (
 		case 'if':
 		case 'statement.if':
 			return statement_if$218(value);
-		case 'import':
 		case 'statement.import':
 			return statement_import$203(value);
 		case 'labeled':
@@ -20854,7 +20859,7 @@ const declaration_member_accessor_getter_private$488_statements = (
 				return b.ambientDeclaration(declaration_function_signature$307(withoutFlags(value, ['ambient'])));
 			throw new Error("declaration.function.signature: no seat of statements's seats sets the modifiers it states");
 		}
-		case 'alias':
+		case 'import.alias':
 		case 'declaration.import.alias':
 			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
 				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$494(value);
@@ -20888,6 +20893,13 @@ const declaration_member_accessor_getter_private$488_statements = (
 				throw new Error('portable build: declaration.module.global needs ambient in its $modifiers');
 			return b.ambientDeclaration(declaration_module_global$391(withoutFlags(value, ['ambient'])));
 		}
+		case 'type.alias':
+		case 'declaration.type.alias': {
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_alias$327(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
+				return b.ambientDeclaration(declaration_type_alias$327(withoutFlags(value, ['ambient'])));
+			throw new Error("declaration.type.alias: no seat of statements's seats sets the modifiers it states");
+		}
 		case 'type.class':
 		case 'declaration.type.class':
 			if ((value.$modifiers ?? []).includes('abstract') && value.name !== undefined) {
@@ -20915,13 +20927,6 @@ const declaration_member_accessor_getter_private$488_statements = (
 			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_type_interface$322(withoutFlags(value, ['ambient'])));
 			throw new Error("declaration.type.interface: no seat of statements's seats sets the modifiers it states");
-		}
-		case 'type_alias':
-		case 'declaration.type.type_alias': {
-			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_type_alias$327(value);
-			if ((value.$modifiers ?? []).includes('ambient'))
-				return b.ambientDeclaration(declaration_type_type_alias$327(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.type.type_alias: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'variable':
 		case 'declaration.variable':
@@ -21106,6 +21111,9 @@ const declaration_member_accessor_getter_private$488_statements = (
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return b.expressionStatement(expression_call_construct_bare$262(value));
+		case 'call.import':
+		case 'expression.call.import':
+			return b.expressionStatement(expression_call_import$436(value));
 		case 'call.member':
 		case 'expression.call.member':
 			return b.expressionStatement(expression_call_member$436(value));
@@ -21274,14 +21282,6 @@ const declaration_member_accessor_getter_private$488_statements = (
 		case 'export':
 		case 'statement.export':
 			if (
-				value.module !== undefined &&
-				value.attributes === undefined &&
-				value.declaration === undefined &&
-				value.name === undefined &&
-				value.names === undefined
-			)
-				return statement_export$507(value);
-			if (
 				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
@@ -21298,10 +21298,23 @@ const declaration_member_accessor_getter_private$488_statements = (
 			)
 				return statement_export$435(value);
 			if (
+				value.module !== undefined &&
+				value.declaration === undefined &&
+				value.name === undefined &&
+				value.names === undefined
+			)
+				return statement_export$507(value);
+			if (
+				value.declaration !== undefined &&
+				value.module === undefined &&
+				value.name === undefined &&
+				value.names === undefined
+			)
+				return statement_export$510(value);
+			if (
 				(value.names ?? []).every((item) => [395].includes(statement_export$505_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
-				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
@@ -21311,12 +21324,11 @@ const declaration_member_accessor_getter_private$488_statements = (
 				(value.names ?? []).every((item) => [197].includes(statement_export$506_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
-				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$506(value);
-			return statement_export$510(value);
+			return unbuilt('declaration.member.accessor.getter.private.statements', value);
 		case 'export.assignment':
 		case 'statement.export.assignment':
 			if ((value.$modifiers ?? []).includes('equals') && value.value !== undefined && value.attributes === undefined)
@@ -21328,7 +21340,6 @@ const declaration_member_accessor_getter_private$488_statements = (
 		case 'if':
 		case 'statement.if':
 			return statement_if$218(value);
-		case 'import':
 		case 'statement.import':
 			return statement_import$203(value);
 		case 'labeled':
@@ -21808,7 +21819,7 @@ const declaration_member_accessor_getter_private_name$488_statements = (
 				return b.ambientDeclaration(declaration_function_signature$307(withoutFlags(value, ['ambient'])));
 			throw new Error("declaration.function.signature: no seat of statements's seats sets the modifiers it states");
 		}
-		case 'alias':
+		case 'import.alias':
 		case 'declaration.import.alias':
 			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
 				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$494(value);
@@ -21842,6 +21853,13 @@ const declaration_member_accessor_getter_private_name$488_statements = (
 				throw new Error('portable build: declaration.module.global needs ambient in its $modifiers');
 			return b.ambientDeclaration(declaration_module_global$391(withoutFlags(value, ['ambient'])));
 		}
+		case 'type.alias':
+		case 'declaration.type.alias': {
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_alias$327(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
+				return b.ambientDeclaration(declaration_type_alias$327(withoutFlags(value, ['ambient'])));
+			throw new Error("declaration.type.alias: no seat of statements's seats sets the modifiers it states");
+		}
 		case 'type.class':
 		case 'declaration.type.class':
 			if ((value.$modifiers ?? []).includes('abstract') && value.name !== undefined) {
@@ -21869,13 +21887,6 @@ const declaration_member_accessor_getter_private_name$488_statements = (
 			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_type_interface$322(withoutFlags(value, ['ambient'])));
 			throw new Error("declaration.type.interface: no seat of statements's seats sets the modifiers it states");
-		}
-		case 'type_alias':
-		case 'declaration.type.type_alias': {
-			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_type_alias$327(value);
-			if ((value.$modifiers ?? []).includes('ambient'))
-				return b.ambientDeclaration(declaration_type_type_alias$327(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.type.type_alias: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'variable':
 		case 'declaration.variable':
@@ -22060,6 +22071,9 @@ const declaration_member_accessor_getter_private_name$488_statements = (
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return b.expressionStatement(expression_call_construct_bare$262(value));
+		case 'call.import':
+		case 'expression.call.import':
+			return b.expressionStatement(expression_call_import$436(value));
 		case 'call.member':
 		case 'expression.call.member':
 			return b.expressionStatement(expression_call_member$436(value));
@@ -22228,14 +22242,6 @@ const declaration_member_accessor_getter_private_name$488_statements = (
 		case 'export':
 		case 'statement.export':
 			if (
-				value.module !== undefined &&
-				value.attributes === undefined &&
-				value.declaration === undefined &&
-				value.name === undefined &&
-				value.names === undefined
-			)
-				return statement_export$507(value);
-			if (
 				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
@@ -22252,10 +22258,23 @@ const declaration_member_accessor_getter_private_name$488_statements = (
 			)
 				return statement_export$435(value);
 			if (
+				value.module !== undefined &&
+				value.declaration === undefined &&
+				value.name === undefined &&
+				value.names === undefined
+			)
+				return statement_export$507(value);
+			if (
+				value.declaration !== undefined &&
+				value.module === undefined &&
+				value.name === undefined &&
+				value.names === undefined
+			)
+				return statement_export$510(value);
+			if (
 				(value.names ?? []).every((item) => [395].includes(statement_export$505_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
-				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
@@ -22265,12 +22284,11 @@ const declaration_member_accessor_getter_private_name$488_statements = (
 				(value.names ?? []).every((item) => [197].includes(statement_export$506_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
-				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$506(value);
-			return statement_export$510(value);
+			return unbuilt('declaration.member.accessor.getter.private_name.statements', value);
 		case 'export.assignment':
 		case 'statement.export.assignment':
 			if ((value.$modifiers ?? []).includes('equals') && value.value !== undefined && value.attributes === undefined)
@@ -22282,7 +22300,6 @@ const declaration_member_accessor_getter_private_name$488_statements = (
 		case 'if':
 		case 'statement.if':
 			return statement_if$218(value);
-		case 'import':
 		case 'statement.import':
 			return statement_import$203(value);
 		case 'labeled':
@@ -22834,7 +22851,7 @@ const declaration_member_accessor_getter_protected$488_statements = (
 				return b.ambientDeclaration(declaration_function_signature$307(withoutFlags(value, ['ambient'])));
 			throw new Error("declaration.function.signature: no seat of statements's seats sets the modifiers it states");
 		}
-		case 'alias':
+		case 'import.alias':
 		case 'declaration.import.alias':
 			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
 				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$494(value);
@@ -22868,6 +22885,13 @@ const declaration_member_accessor_getter_protected$488_statements = (
 				throw new Error('portable build: declaration.module.global needs ambient in its $modifiers');
 			return b.ambientDeclaration(declaration_module_global$391(withoutFlags(value, ['ambient'])));
 		}
+		case 'type.alias':
+		case 'declaration.type.alias': {
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_alias$327(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
+				return b.ambientDeclaration(declaration_type_alias$327(withoutFlags(value, ['ambient'])));
+			throw new Error("declaration.type.alias: no seat of statements's seats sets the modifiers it states");
+		}
 		case 'type.class':
 		case 'declaration.type.class':
 			if ((value.$modifiers ?? []).includes('abstract') && value.name !== undefined) {
@@ -22895,13 +22919,6 @@ const declaration_member_accessor_getter_protected$488_statements = (
 			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_type_interface$322(withoutFlags(value, ['ambient'])));
 			throw new Error("declaration.type.interface: no seat of statements's seats sets the modifiers it states");
-		}
-		case 'type_alias':
-		case 'declaration.type.type_alias': {
-			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_type_alias$327(value);
-			if ((value.$modifiers ?? []).includes('ambient'))
-				return b.ambientDeclaration(declaration_type_type_alias$327(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.type.type_alias: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'variable':
 		case 'declaration.variable':
@@ -23086,6 +23103,9 @@ const declaration_member_accessor_getter_protected$488_statements = (
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return b.expressionStatement(expression_call_construct_bare$262(value));
+		case 'call.import':
+		case 'expression.call.import':
+			return b.expressionStatement(expression_call_import$436(value));
 		case 'call.member':
 		case 'expression.call.member':
 			return b.expressionStatement(expression_call_member$436(value));
@@ -23254,14 +23274,6 @@ const declaration_member_accessor_getter_protected$488_statements = (
 		case 'export':
 		case 'statement.export':
 			if (
-				value.module !== undefined &&
-				value.attributes === undefined &&
-				value.declaration === undefined &&
-				value.name === undefined &&
-				value.names === undefined
-			)
-				return statement_export$507(value);
-			if (
 				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
@@ -23278,10 +23290,23 @@ const declaration_member_accessor_getter_protected$488_statements = (
 			)
 				return statement_export$435(value);
 			if (
+				value.module !== undefined &&
+				value.declaration === undefined &&
+				value.name === undefined &&
+				value.names === undefined
+			)
+				return statement_export$507(value);
+			if (
+				value.declaration !== undefined &&
+				value.module === undefined &&
+				value.name === undefined &&
+				value.names === undefined
+			)
+				return statement_export$510(value);
+			if (
 				(value.names ?? []).every((item) => [395].includes(statement_export$505_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
-				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
@@ -23291,12 +23316,11 @@ const declaration_member_accessor_getter_protected$488_statements = (
 				(value.names ?? []).every((item) => [197].includes(statement_export$506_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
-				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$506(value);
-			return statement_export$510(value);
+			return unbuilt('declaration.member.accessor.getter.protected.statements', value);
 		case 'export.assignment':
 		case 'statement.export.assignment':
 			if ((value.$modifiers ?? []).includes('equals') && value.value !== undefined && value.attributes === undefined)
@@ -23308,7 +23332,6 @@ const declaration_member_accessor_getter_protected$488_statements = (
 		case 'if':
 		case 'statement.if':
 			return statement_if$218(value);
-		case 'import':
 		case 'statement.import':
 			return statement_import$203(value);
 		case 'labeled':
@@ -23860,7 +23883,7 @@ const declaration_member_accessor_getter_public$488_statements = (
 				return b.ambientDeclaration(declaration_function_signature$307(withoutFlags(value, ['ambient'])));
 			throw new Error("declaration.function.signature: no seat of statements's seats sets the modifiers it states");
 		}
-		case 'alias':
+		case 'import.alias':
 		case 'declaration.import.alias':
 			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
 				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$494(value);
@@ -23894,6 +23917,13 @@ const declaration_member_accessor_getter_public$488_statements = (
 				throw new Error('portable build: declaration.module.global needs ambient in its $modifiers');
 			return b.ambientDeclaration(declaration_module_global$391(withoutFlags(value, ['ambient'])));
 		}
+		case 'type.alias':
+		case 'declaration.type.alias': {
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_alias$327(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
+				return b.ambientDeclaration(declaration_type_alias$327(withoutFlags(value, ['ambient'])));
+			throw new Error("declaration.type.alias: no seat of statements's seats sets the modifiers it states");
+		}
 		case 'type.class':
 		case 'declaration.type.class':
 			if ((value.$modifiers ?? []).includes('abstract') && value.name !== undefined) {
@@ -23921,13 +23951,6 @@ const declaration_member_accessor_getter_public$488_statements = (
 			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_type_interface$322(withoutFlags(value, ['ambient'])));
 			throw new Error("declaration.type.interface: no seat of statements's seats sets the modifiers it states");
-		}
-		case 'type_alias':
-		case 'declaration.type.type_alias': {
-			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_type_alias$327(value);
-			if ((value.$modifiers ?? []).includes('ambient'))
-				return b.ambientDeclaration(declaration_type_type_alias$327(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.type.type_alias: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'variable':
 		case 'declaration.variable':
@@ -24112,6 +24135,9 @@ const declaration_member_accessor_getter_public$488_statements = (
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return b.expressionStatement(expression_call_construct_bare$262(value));
+		case 'call.import':
+		case 'expression.call.import':
+			return b.expressionStatement(expression_call_import$436(value));
 		case 'call.member':
 		case 'expression.call.member':
 			return b.expressionStatement(expression_call_member$436(value));
@@ -24280,14 +24306,6 @@ const declaration_member_accessor_getter_public$488_statements = (
 		case 'export':
 		case 'statement.export':
 			if (
-				value.module !== undefined &&
-				value.attributes === undefined &&
-				value.declaration === undefined &&
-				value.name === undefined &&
-				value.names === undefined
-			)
-				return statement_export$507(value);
-			if (
 				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
@@ -24304,10 +24322,23 @@ const declaration_member_accessor_getter_public$488_statements = (
 			)
 				return statement_export$435(value);
 			if (
+				value.module !== undefined &&
+				value.declaration === undefined &&
+				value.name === undefined &&
+				value.names === undefined
+			)
+				return statement_export$507(value);
+			if (
+				value.declaration !== undefined &&
+				value.module === undefined &&
+				value.name === undefined &&
+				value.names === undefined
+			)
+				return statement_export$510(value);
+			if (
 				(value.names ?? []).every((item) => [395].includes(statement_export$505_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
-				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
@@ -24317,12 +24348,11 @@ const declaration_member_accessor_getter_public$488_statements = (
 				(value.names ?? []).every((item) => [197].includes(statement_export$506_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
-				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$506(value);
-			return statement_export$510(value);
+			return unbuilt('declaration.member.accessor.getter.public.statements', value);
 		case 'export.assignment':
 		case 'statement.export.assignment':
 			if ((value.$modifiers ?? []).includes('equals') && value.value !== undefined && value.attributes === undefined)
@@ -24334,7 +24364,6 @@ const declaration_member_accessor_getter_public$488_statements = (
 		case 'if':
 		case 'statement.if':
 			return statement_if$218(value);
-		case 'import':
 		case 'statement.import':
 			return statement_import$203(value);
 		case 'labeled':
@@ -27884,7 +27913,7 @@ const declaration_member_accessor_setter$489_statements = (
 				return b.ambientDeclaration(declaration_function_signature$307(withoutFlags(value, ['ambient'])));
 			throw new Error("declaration.function.signature: no seat of statements's seats sets the modifiers it states");
 		}
-		case 'alias':
+		case 'import.alias':
 		case 'declaration.import.alias':
 			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
 				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$494(value);
@@ -27918,6 +27947,13 @@ const declaration_member_accessor_setter$489_statements = (
 				throw new Error('portable build: declaration.module.global needs ambient in its $modifiers');
 			return b.ambientDeclaration(declaration_module_global$391(withoutFlags(value, ['ambient'])));
 		}
+		case 'type.alias':
+		case 'declaration.type.alias': {
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_alias$327(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
+				return b.ambientDeclaration(declaration_type_alias$327(withoutFlags(value, ['ambient'])));
+			throw new Error("declaration.type.alias: no seat of statements's seats sets the modifiers it states");
+		}
 		case 'type.class':
 		case 'declaration.type.class':
 			if ((value.$modifiers ?? []).includes('abstract') && value.name !== undefined) {
@@ -27945,13 +27981,6 @@ const declaration_member_accessor_setter$489_statements = (
 			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_type_interface$322(withoutFlags(value, ['ambient'])));
 			throw new Error("declaration.type.interface: no seat of statements's seats sets the modifiers it states");
-		}
-		case 'type_alias':
-		case 'declaration.type.type_alias': {
-			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_type_alias$327(value);
-			if ((value.$modifiers ?? []).includes('ambient'))
-				return b.ambientDeclaration(declaration_type_type_alias$327(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.type.type_alias: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'variable':
 		case 'declaration.variable':
@@ -28136,6 +28165,9 @@ const declaration_member_accessor_setter$489_statements = (
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return b.expressionStatement(expression_call_construct_bare$262(value));
+		case 'call.import':
+		case 'expression.call.import':
+			return b.expressionStatement(expression_call_import$436(value));
 		case 'call.member':
 		case 'expression.call.member':
 			return b.expressionStatement(expression_call_member$436(value));
@@ -28304,14 +28336,6 @@ const declaration_member_accessor_setter$489_statements = (
 		case 'export':
 		case 'statement.export':
 			if (
-				value.module !== undefined &&
-				value.attributes === undefined &&
-				value.declaration === undefined &&
-				value.name === undefined &&
-				value.names === undefined
-			)
-				return statement_export$507(value);
-			if (
 				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
@@ -28328,10 +28352,23 @@ const declaration_member_accessor_setter$489_statements = (
 			)
 				return statement_export$435(value);
 			if (
+				value.module !== undefined &&
+				value.declaration === undefined &&
+				value.name === undefined &&
+				value.names === undefined
+			)
+				return statement_export$507(value);
+			if (
+				value.declaration !== undefined &&
+				value.module === undefined &&
+				value.name === undefined &&
+				value.names === undefined
+			)
+				return statement_export$510(value);
+			if (
 				(value.names ?? []).every((item) => [395].includes(statement_export$505_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
-				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
@@ -28341,12 +28378,11 @@ const declaration_member_accessor_setter$489_statements = (
 				(value.names ?? []).every((item) => [197].includes(statement_export$506_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
-				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$506(value);
-			return statement_export$510(value);
+			return unbuilt('declaration.member.accessor.setter.statements', value);
 		case 'export.assignment':
 		case 'statement.export.assignment':
 			if ((value.$modifiers ?? []).includes('equals') && value.value !== undefined && value.attributes === undefined)
@@ -28358,7 +28394,6 @@ const declaration_member_accessor_setter$489_statements = (
 		case 'if':
 		case 'statement.if':
 			return statement_if$218(value);
-		case 'import':
 		case 'statement.import':
 			return statement_import$203(value);
 		case 'labeled':
@@ -28717,7 +28752,7 @@ const declaration_member_accessor_setter_private$489_statements = (
 				return b.ambientDeclaration(declaration_function_signature$307(withoutFlags(value, ['ambient'])));
 			throw new Error("declaration.function.signature: no seat of statements's seats sets the modifiers it states");
 		}
-		case 'alias':
+		case 'import.alias':
 		case 'declaration.import.alias':
 			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
 				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$494(value);
@@ -28751,6 +28786,13 @@ const declaration_member_accessor_setter_private$489_statements = (
 				throw new Error('portable build: declaration.module.global needs ambient in its $modifiers');
 			return b.ambientDeclaration(declaration_module_global$391(withoutFlags(value, ['ambient'])));
 		}
+		case 'type.alias':
+		case 'declaration.type.alias': {
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_alias$327(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
+				return b.ambientDeclaration(declaration_type_alias$327(withoutFlags(value, ['ambient'])));
+			throw new Error("declaration.type.alias: no seat of statements's seats sets the modifiers it states");
+		}
 		case 'type.class':
 		case 'declaration.type.class':
 			if ((value.$modifiers ?? []).includes('abstract') && value.name !== undefined) {
@@ -28778,13 +28820,6 @@ const declaration_member_accessor_setter_private$489_statements = (
 			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_type_interface$322(withoutFlags(value, ['ambient'])));
 			throw new Error("declaration.type.interface: no seat of statements's seats sets the modifiers it states");
-		}
-		case 'type_alias':
-		case 'declaration.type.type_alias': {
-			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_type_alias$327(value);
-			if ((value.$modifiers ?? []).includes('ambient'))
-				return b.ambientDeclaration(declaration_type_type_alias$327(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.type.type_alias: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'variable':
 		case 'declaration.variable':
@@ -28969,6 +29004,9 @@ const declaration_member_accessor_setter_private$489_statements = (
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return b.expressionStatement(expression_call_construct_bare$262(value));
+		case 'call.import':
+		case 'expression.call.import':
+			return b.expressionStatement(expression_call_import$436(value));
 		case 'call.member':
 		case 'expression.call.member':
 			return b.expressionStatement(expression_call_member$436(value));
@@ -29137,14 +29175,6 @@ const declaration_member_accessor_setter_private$489_statements = (
 		case 'export':
 		case 'statement.export':
 			if (
-				value.module !== undefined &&
-				value.attributes === undefined &&
-				value.declaration === undefined &&
-				value.name === undefined &&
-				value.names === undefined
-			)
-				return statement_export$507(value);
-			if (
 				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
@@ -29161,10 +29191,23 @@ const declaration_member_accessor_setter_private$489_statements = (
 			)
 				return statement_export$435(value);
 			if (
+				value.module !== undefined &&
+				value.declaration === undefined &&
+				value.name === undefined &&
+				value.names === undefined
+			)
+				return statement_export$507(value);
+			if (
+				value.declaration !== undefined &&
+				value.module === undefined &&
+				value.name === undefined &&
+				value.names === undefined
+			)
+				return statement_export$510(value);
+			if (
 				(value.names ?? []).every((item) => [395].includes(statement_export$505_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
-				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
@@ -29174,12 +29217,11 @@ const declaration_member_accessor_setter_private$489_statements = (
 				(value.names ?? []).every((item) => [197].includes(statement_export$506_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
-				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$506(value);
-			return statement_export$510(value);
+			return unbuilt('declaration.member.accessor.setter.private.statements', value);
 		case 'export.assignment':
 		case 'statement.export.assignment':
 			if ((value.$modifiers ?? []).includes('equals') && value.value !== undefined && value.attributes === undefined)
@@ -29191,7 +29233,6 @@ const declaration_member_accessor_setter_private$489_statements = (
 		case 'if':
 		case 'statement.if':
 			return statement_if$218(value);
-		case 'import':
 		case 'statement.import':
 			return statement_import$203(value);
 		case 'labeled':
@@ -29478,7 +29519,7 @@ const declaration_member_accessor_setter_private_name$489_statements = (
 				return b.ambientDeclaration(declaration_function_signature$307(withoutFlags(value, ['ambient'])));
 			throw new Error("declaration.function.signature: no seat of statements's seats sets the modifiers it states");
 		}
-		case 'alias':
+		case 'import.alias':
 		case 'declaration.import.alias':
 			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
 				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$494(value);
@@ -29512,6 +29553,13 @@ const declaration_member_accessor_setter_private_name$489_statements = (
 				throw new Error('portable build: declaration.module.global needs ambient in its $modifiers');
 			return b.ambientDeclaration(declaration_module_global$391(withoutFlags(value, ['ambient'])));
 		}
+		case 'type.alias':
+		case 'declaration.type.alias': {
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_alias$327(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
+				return b.ambientDeclaration(declaration_type_alias$327(withoutFlags(value, ['ambient'])));
+			throw new Error("declaration.type.alias: no seat of statements's seats sets the modifiers it states");
+		}
 		case 'type.class':
 		case 'declaration.type.class':
 			if ((value.$modifiers ?? []).includes('abstract') && value.name !== undefined) {
@@ -29539,13 +29587,6 @@ const declaration_member_accessor_setter_private_name$489_statements = (
 			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_type_interface$322(withoutFlags(value, ['ambient'])));
 			throw new Error("declaration.type.interface: no seat of statements's seats sets the modifiers it states");
-		}
-		case 'type_alias':
-		case 'declaration.type.type_alias': {
-			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_type_alias$327(value);
-			if ((value.$modifiers ?? []).includes('ambient'))
-				return b.ambientDeclaration(declaration_type_type_alias$327(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.type.type_alias: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'variable':
 		case 'declaration.variable':
@@ -29730,6 +29771,9 @@ const declaration_member_accessor_setter_private_name$489_statements = (
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return b.expressionStatement(expression_call_construct_bare$262(value));
+		case 'call.import':
+		case 'expression.call.import':
+			return b.expressionStatement(expression_call_import$436(value));
 		case 'call.member':
 		case 'expression.call.member':
 			return b.expressionStatement(expression_call_member$436(value));
@@ -29898,14 +29942,6 @@ const declaration_member_accessor_setter_private_name$489_statements = (
 		case 'export':
 		case 'statement.export':
 			if (
-				value.module !== undefined &&
-				value.attributes === undefined &&
-				value.declaration === undefined &&
-				value.name === undefined &&
-				value.names === undefined
-			)
-				return statement_export$507(value);
-			if (
 				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
@@ -29922,10 +29958,23 @@ const declaration_member_accessor_setter_private_name$489_statements = (
 			)
 				return statement_export$435(value);
 			if (
+				value.module !== undefined &&
+				value.declaration === undefined &&
+				value.name === undefined &&
+				value.names === undefined
+			)
+				return statement_export$507(value);
+			if (
+				value.declaration !== undefined &&
+				value.module === undefined &&
+				value.name === undefined &&
+				value.names === undefined
+			)
+				return statement_export$510(value);
+			if (
 				(value.names ?? []).every((item) => [395].includes(statement_export$505_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
-				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
@@ -29935,12 +29984,11 @@ const declaration_member_accessor_setter_private_name$489_statements = (
 				(value.names ?? []).every((item) => [197].includes(statement_export$506_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
-				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$506(value);
-			return statement_export$510(value);
+			return unbuilt('declaration.member.accessor.setter.private_name.statements', value);
 		case 'export.assignment':
 		case 'statement.export.assignment':
 			if ((value.$modifiers ?? []).includes('equals') && value.value !== undefined && value.attributes === undefined)
@@ -29952,7 +30000,6 @@ const declaration_member_accessor_setter_private_name$489_statements = (
 		case 'if':
 		case 'statement.if':
 			return statement_if$218(value);
-		case 'import':
 		case 'statement.import':
 			return statement_import$203(value);
 		case 'labeled':
@@ -30311,7 +30358,7 @@ const declaration_member_accessor_setter_protected$489_statements = (
 				return b.ambientDeclaration(declaration_function_signature$307(withoutFlags(value, ['ambient'])));
 			throw new Error("declaration.function.signature: no seat of statements's seats sets the modifiers it states");
 		}
-		case 'alias':
+		case 'import.alias':
 		case 'declaration.import.alias':
 			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
 				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$494(value);
@@ -30345,6 +30392,13 @@ const declaration_member_accessor_setter_protected$489_statements = (
 				throw new Error('portable build: declaration.module.global needs ambient in its $modifiers');
 			return b.ambientDeclaration(declaration_module_global$391(withoutFlags(value, ['ambient'])));
 		}
+		case 'type.alias':
+		case 'declaration.type.alias': {
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_alias$327(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
+				return b.ambientDeclaration(declaration_type_alias$327(withoutFlags(value, ['ambient'])));
+			throw new Error("declaration.type.alias: no seat of statements's seats sets the modifiers it states");
+		}
 		case 'type.class':
 		case 'declaration.type.class':
 			if ((value.$modifiers ?? []).includes('abstract') && value.name !== undefined) {
@@ -30372,13 +30426,6 @@ const declaration_member_accessor_setter_protected$489_statements = (
 			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_type_interface$322(withoutFlags(value, ['ambient'])));
 			throw new Error("declaration.type.interface: no seat of statements's seats sets the modifiers it states");
-		}
-		case 'type_alias':
-		case 'declaration.type.type_alias': {
-			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_type_alias$327(value);
-			if ((value.$modifiers ?? []).includes('ambient'))
-				return b.ambientDeclaration(declaration_type_type_alias$327(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.type.type_alias: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'variable':
 		case 'declaration.variable':
@@ -30563,6 +30610,9 @@ const declaration_member_accessor_setter_protected$489_statements = (
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return b.expressionStatement(expression_call_construct_bare$262(value));
+		case 'call.import':
+		case 'expression.call.import':
+			return b.expressionStatement(expression_call_import$436(value));
 		case 'call.member':
 		case 'expression.call.member':
 			return b.expressionStatement(expression_call_member$436(value));
@@ -30731,14 +30781,6 @@ const declaration_member_accessor_setter_protected$489_statements = (
 		case 'export':
 		case 'statement.export':
 			if (
-				value.module !== undefined &&
-				value.attributes === undefined &&
-				value.declaration === undefined &&
-				value.name === undefined &&
-				value.names === undefined
-			)
-				return statement_export$507(value);
-			if (
 				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
@@ -30755,10 +30797,23 @@ const declaration_member_accessor_setter_protected$489_statements = (
 			)
 				return statement_export$435(value);
 			if (
+				value.module !== undefined &&
+				value.declaration === undefined &&
+				value.name === undefined &&
+				value.names === undefined
+			)
+				return statement_export$507(value);
+			if (
+				value.declaration !== undefined &&
+				value.module === undefined &&
+				value.name === undefined &&
+				value.names === undefined
+			)
+				return statement_export$510(value);
+			if (
 				(value.names ?? []).every((item) => [395].includes(statement_export$505_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
-				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
@@ -30768,12 +30823,11 @@ const declaration_member_accessor_setter_protected$489_statements = (
 				(value.names ?? []).every((item) => [197].includes(statement_export$506_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
-				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$506(value);
-			return statement_export$510(value);
+			return unbuilt('declaration.member.accessor.setter.protected.statements', value);
 		case 'export.assignment':
 		case 'statement.export.assignment':
 			if ((value.$modifiers ?? []).includes('equals') && value.value !== undefined && value.attributes === undefined)
@@ -30785,7 +30839,6 @@ const declaration_member_accessor_setter_protected$489_statements = (
 		case 'if':
 		case 'statement.if':
 			return statement_if$218(value);
-		case 'import':
 		case 'statement.import':
 			return statement_import$203(value);
 		case 'labeled':
@@ -31144,7 +31197,7 @@ const declaration_member_accessor_setter_public$489_statements = (
 				return b.ambientDeclaration(declaration_function_signature$307(withoutFlags(value, ['ambient'])));
 			throw new Error("declaration.function.signature: no seat of statements's seats sets the modifiers it states");
 		}
-		case 'alias':
+		case 'import.alias':
 		case 'declaration.import.alias':
 			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
 				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$494(value);
@@ -31178,6 +31231,13 @@ const declaration_member_accessor_setter_public$489_statements = (
 				throw new Error('portable build: declaration.module.global needs ambient in its $modifiers');
 			return b.ambientDeclaration(declaration_module_global$391(withoutFlags(value, ['ambient'])));
 		}
+		case 'type.alias':
+		case 'declaration.type.alias': {
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_alias$327(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
+				return b.ambientDeclaration(declaration_type_alias$327(withoutFlags(value, ['ambient'])));
+			throw new Error("declaration.type.alias: no seat of statements's seats sets the modifiers it states");
+		}
 		case 'type.class':
 		case 'declaration.type.class':
 			if ((value.$modifiers ?? []).includes('abstract') && value.name !== undefined) {
@@ -31205,13 +31265,6 @@ const declaration_member_accessor_setter_public$489_statements = (
 			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_type_interface$322(withoutFlags(value, ['ambient'])));
 			throw new Error("declaration.type.interface: no seat of statements's seats sets the modifiers it states");
-		}
-		case 'type_alias':
-		case 'declaration.type.type_alias': {
-			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_type_alias$327(value);
-			if ((value.$modifiers ?? []).includes('ambient'))
-				return b.ambientDeclaration(declaration_type_type_alias$327(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.type.type_alias: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'variable':
 		case 'declaration.variable':
@@ -31396,6 +31449,9 @@ const declaration_member_accessor_setter_public$489_statements = (
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return b.expressionStatement(expression_call_construct_bare$262(value));
+		case 'call.import':
+		case 'expression.call.import':
+			return b.expressionStatement(expression_call_import$436(value));
 		case 'call.member':
 		case 'expression.call.member':
 			return b.expressionStatement(expression_call_member$436(value));
@@ -31564,14 +31620,6 @@ const declaration_member_accessor_setter_public$489_statements = (
 		case 'export':
 		case 'statement.export':
 			if (
-				value.module !== undefined &&
-				value.attributes === undefined &&
-				value.declaration === undefined &&
-				value.name === undefined &&
-				value.names === undefined
-			)
-				return statement_export$507(value);
-			if (
 				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
@@ -31588,10 +31636,23 @@ const declaration_member_accessor_setter_public$489_statements = (
 			)
 				return statement_export$435(value);
 			if (
+				value.module !== undefined &&
+				value.declaration === undefined &&
+				value.name === undefined &&
+				value.names === undefined
+			)
+				return statement_export$507(value);
+			if (
+				value.declaration !== undefined &&
+				value.module === undefined &&
+				value.name === undefined &&
+				value.names === undefined
+			)
+				return statement_export$510(value);
+			if (
 				(value.names ?? []).every((item) => [395].includes(statement_export$505_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
-				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
@@ -31601,12 +31662,11 @@ const declaration_member_accessor_setter_public$489_statements = (
 				(value.names ?? []).every((item) => [197].includes(statement_export$506_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
-				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$506(value);
-			return statement_export$510(value);
+			return unbuilt('declaration.member.accessor.setter.public.statements', value);
 		case 'export.assignment':
 		case 'statement.export.assignment':
 			if ((value.$modifiers ?? []).includes('equals') && value.value !== undefined && value.attributes === undefined)
@@ -31618,7 +31678,6 @@ const declaration_member_accessor_setter_public$489_statements = (
 		case 'if':
 		case 'statement.if':
 			return statement_if$218(value);
-		case 'import':
 		case 'statement.import':
 			return statement_import$203(value);
 		case 'labeled':
@@ -33092,7 +33151,7 @@ const declaration_member_constructor$411_statements = (value: declaration_member
 				return b.ambientDeclaration(declaration_function_signature$307(withoutFlags(value, ['ambient'])));
 			throw new Error("declaration.function.signature: no seat of statements's seats sets the modifiers it states");
 		}
-		case 'alias':
+		case 'import.alias':
 		case 'declaration.import.alias':
 			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
 				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$494(value);
@@ -33126,6 +33185,13 @@ const declaration_member_constructor$411_statements = (value: declaration_member
 				throw new Error('portable build: declaration.module.global needs ambient in its $modifiers');
 			return b.ambientDeclaration(declaration_module_global$391(withoutFlags(value, ['ambient'])));
 		}
+		case 'type.alias':
+		case 'declaration.type.alias': {
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_alias$327(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
+				return b.ambientDeclaration(declaration_type_alias$327(withoutFlags(value, ['ambient'])));
+			throw new Error("declaration.type.alias: no seat of statements's seats sets the modifiers it states");
+		}
 		case 'type.class':
 		case 'declaration.type.class':
 			if ((value.$modifiers ?? []).includes('abstract') && value.name !== undefined) {
@@ -33153,13 +33219,6 @@ const declaration_member_constructor$411_statements = (value: declaration_member
 			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_type_interface$322(withoutFlags(value, ['ambient'])));
 			throw new Error("declaration.type.interface: no seat of statements's seats sets the modifiers it states");
-		}
-		case 'type_alias':
-		case 'declaration.type.type_alias': {
-			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_type_alias$327(value);
-			if ((value.$modifiers ?? []).includes('ambient'))
-				return b.ambientDeclaration(declaration_type_type_alias$327(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.type.type_alias: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'variable':
 		case 'declaration.variable':
@@ -33344,6 +33403,9 @@ const declaration_member_constructor$411_statements = (value: declaration_member
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return b.expressionStatement(expression_call_construct_bare$262(value));
+		case 'call.import':
+		case 'expression.call.import':
+			return b.expressionStatement(expression_call_import$436(value));
 		case 'call.member':
 		case 'expression.call.member':
 			return b.expressionStatement(expression_call_member$436(value));
@@ -33512,14 +33574,6 @@ const declaration_member_constructor$411_statements = (value: declaration_member
 		case 'export':
 		case 'statement.export':
 			if (
-				value.module !== undefined &&
-				value.attributes === undefined &&
-				value.declaration === undefined &&
-				value.name === undefined &&
-				value.names === undefined
-			)
-				return statement_export$507(value);
-			if (
 				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
@@ -33536,10 +33590,23 @@ const declaration_member_constructor$411_statements = (value: declaration_member
 			)
 				return statement_export$435(value);
 			if (
+				value.module !== undefined &&
+				value.declaration === undefined &&
+				value.name === undefined &&
+				value.names === undefined
+			)
+				return statement_export$507(value);
+			if (
+				value.declaration !== undefined &&
+				value.module === undefined &&
+				value.name === undefined &&
+				value.names === undefined
+			)
+				return statement_export$510(value);
+			if (
 				(value.names ?? []).every((item) => [395].includes(statement_export$505_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
-				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
@@ -33549,12 +33616,11 @@ const declaration_member_constructor$411_statements = (value: declaration_member
 				(value.names ?? []).every((item) => [197].includes(statement_export$506_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
-				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$506(value);
-			return statement_export$510(value);
+			return unbuilt('declaration.member.constructor.statements', value);
 		case 'export.assignment':
 		case 'statement.export.assignment':
 			if ((value.$modifiers ?? []).includes('equals') && value.value !== undefined && value.attributes === undefined)
@@ -33566,7 +33632,6 @@ const declaration_member_constructor$411_statements = (value: declaration_member
 		case 'if':
 		case 'statement.if':
 			return statement_if$218(value);
-		case 'import':
 		case 'statement.import':
 			return statement_import$203(value);
 		case 'labeled':
@@ -33841,7 +33906,7 @@ const declaration_member_constructor_private$411_statements = (
 				return b.ambientDeclaration(declaration_function_signature$307(withoutFlags(value, ['ambient'])));
 			throw new Error("declaration.function.signature: no seat of statements's seats sets the modifiers it states");
 		}
-		case 'alias':
+		case 'import.alias':
 		case 'declaration.import.alias':
 			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
 				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$494(value);
@@ -33875,6 +33940,13 @@ const declaration_member_constructor_private$411_statements = (
 				throw new Error('portable build: declaration.module.global needs ambient in its $modifiers');
 			return b.ambientDeclaration(declaration_module_global$391(withoutFlags(value, ['ambient'])));
 		}
+		case 'type.alias':
+		case 'declaration.type.alias': {
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_alias$327(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
+				return b.ambientDeclaration(declaration_type_alias$327(withoutFlags(value, ['ambient'])));
+			throw new Error("declaration.type.alias: no seat of statements's seats sets the modifiers it states");
+		}
 		case 'type.class':
 		case 'declaration.type.class':
 			if ((value.$modifiers ?? []).includes('abstract') && value.name !== undefined) {
@@ -33902,13 +33974,6 @@ const declaration_member_constructor_private$411_statements = (
 			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_type_interface$322(withoutFlags(value, ['ambient'])));
 			throw new Error("declaration.type.interface: no seat of statements's seats sets the modifiers it states");
-		}
-		case 'type_alias':
-		case 'declaration.type.type_alias': {
-			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_type_alias$327(value);
-			if ((value.$modifiers ?? []).includes('ambient'))
-				return b.ambientDeclaration(declaration_type_type_alias$327(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.type.type_alias: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'variable':
 		case 'declaration.variable':
@@ -34093,6 +34158,9 @@ const declaration_member_constructor_private$411_statements = (
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return b.expressionStatement(expression_call_construct_bare$262(value));
+		case 'call.import':
+		case 'expression.call.import':
+			return b.expressionStatement(expression_call_import$436(value));
 		case 'call.member':
 		case 'expression.call.member':
 			return b.expressionStatement(expression_call_member$436(value));
@@ -34261,14 +34329,6 @@ const declaration_member_constructor_private$411_statements = (
 		case 'export':
 		case 'statement.export':
 			if (
-				value.module !== undefined &&
-				value.attributes === undefined &&
-				value.declaration === undefined &&
-				value.name === undefined &&
-				value.names === undefined
-			)
-				return statement_export$507(value);
-			if (
 				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
@@ -34285,10 +34345,23 @@ const declaration_member_constructor_private$411_statements = (
 			)
 				return statement_export$435(value);
 			if (
+				value.module !== undefined &&
+				value.declaration === undefined &&
+				value.name === undefined &&
+				value.names === undefined
+			)
+				return statement_export$507(value);
+			if (
+				value.declaration !== undefined &&
+				value.module === undefined &&
+				value.name === undefined &&
+				value.names === undefined
+			)
+				return statement_export$510(value);
+			if (
 				(value.names ?? []).every((item) => [395].includes(statement_export$505_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
-				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
@@ -34298,12 +34371,11 @@ const declaration_member_constructor_private$411_statements = (
 				(value.names ?? []).every((item) => [197].includes(statement_export$506_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
-				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$506(value);
-			return statement_export$510(value);
+			return unbuilt('declaration.member.constructor.private.statements', value);
 		case 'export.assignment':
 		case 'statement.export.assignment':
 			if ((value.$modifiers ?? []).includes('equals') && value.value !== undefined && value.attributes === undefined)
@@ -34315,7 +34387,6 @@ const declaration_member_constructor_private$411_statements = (
 		case 'if':
 		case 'statement.if':
 			return statement_if$218(value);
-		case 'import':
 		case 'statement.import':
 			return statement_import$203(value);
 		case 'labeled':
@@ -34590,7 +34661,7 @@ const declaration_member_constructor_protected$411_statements = (
 				return b.ambientDeclaration(declaration_function_signature$307(withoutFlags(value, ['ambient'])));
 			throw new Error("declaration.function.signature: no seat of statements's seats sets the modifiers it states");
 		}
-		case 'alias':
+		case 'import.alias':
 		case 'declaration.import.alias':
 			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
 				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$494(value);
@@ -34624,6 +34695,13 @@ const declaration_member_constructor_protected$411_statements = (
 				throw new Error('portable build: declaration.module.global needs ambient in its $modifiers');
 			return b.ambientDeclaration(declaration_module_global$391(withoutFlags(value, ['ambient'])));
 		}
+		case 'type.alias':
+		case 'declaration.type.alias': {
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_alias$327(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
+				return b.ambientDeclaration(declaration_type_alias$327(withoutFlags(value, ['ambient'])));
+			throw new Error("declaration.type.alias: no seat of statements's seats sets the modifiers it states");
+		}
 		case 'type.class':
 		case 'declaration.type.class':
 			if ((value.$modifiers ?? []).includes('abstract') && value.name !== undefined) {
@@ -34651,13 +34729,6 @@ const declaration_member_constructor_protected$411_statements = (
 			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_type_interface$322(withoutFlags(value, ['ambient'])));
 			throw new Error("declaration.type.interface: no seat of statements's seats sets the modifiers it states");
-		}
-		case 'type_alias':
-		case 'declaration.type.type_alias': {
-			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_type_alias$327(value);
-			if ((value.$modifiers ?? []).includes('ambient'))
-				return b.ambientDeclaration(declaration_type_type_alias$327(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.type.type_alias: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'variable':
 		case 'declaration.variable':
@@ -34842,6 +34913,9 @@ const declaration_member_constructor_protected$411_statements = (
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return b.expressionStatement(expression_call_construct_bare$262(value));
+		case 'call.import':
+		case 'expression.call.import':
+			return b.expressionStatement(expression_call_import$436(value));
 		case 'call.member':
 		case 'expression.call.member':
 			return b.expressionStatement(expression_call_member$436(value));
@@ -35010,14 +35084,6 @@ const declaration_member_constructor_protected$411_statements = (
 		case 'export':
 		case 'statement.export':
 			if (
-				value.module !== undefined &&
-				value.attributes === undefined &&
-				value.declaration === undefined &&
-				value.name === undefined &&
-				value.names === undefined
-			)
-				return statement_export$507(value);
-			if (
 				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
@@ -35034,10 +35100,23 @@ const declaration_member_constructor_protected$411_statements = (
 			)
 				return statement_export$435(value);
 			if (
+				value.module !== undefined &&
+				value.declaration === undefined &&
+				value.name === undefined &&
+				value.names === undefined
+			)
+				return statement_export$507(value);
+			if (
+				value.declaration !== undefined &&
+				value.module === undefined &&
+				value.name === undefined &&
+				value.names === undefined
+			)
+				return statement_export$510(value);
+			if (
 				(value.names ?? []).every((item) => [395].includes(statement_export$505_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
-				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
@@ -35047,12 +35126,11 @@ const declaration_member_constructor_protected$411_statements = (
 				(value.names ?? []).every((item) => [197].includes(statement_export$506_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
-				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$506(value);
-			return statement_export$510(value);
+			return unbuilt('declaration.member.constructor.protected.statements', value);
 		case 'export.assignment':
 		case 'statement.export.assignment':
 			if ((value.$modifiers ?? []).includes('equals') && value.value !== undefined && value.attributes === undefined)
@@ -35064,7 +35142,6 @@ const declaration_member_constructor_protected$411_statements = (
 		case 'if':
 		case 'statement.if':
 			return statement_if$218(value);
-		case 'import':
 		case 'statement.import':
 			return statement_import$203(value);
 		case 'labeled':
@@ -35339,7 +35416,7 @@ const declaration_member_constructor_public$411_statements = (
 				return b.ambientDeclaration(declaration_function_signature$307(withoutFlags(value, ['ambient'])));
 			throw new Error("declaration.function.signature: no seat of statements's seats sets the modifiers it states");
 		}
-		case 'alias':
+		case 'import.alias':
 		case 'declaration.import.alias':
 			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
 				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$494(value);
@@ -35373,6 +35450,13 @@ const declaration_member_constructor_public$411_statements = (
 				throw new Error('portable build: declaration.module.global needs ambient in its $modifiers');
 			return b.ambientDeclaration(declaration_module_global$391(withoutFlags(value, ['ambient'])));
 		}
+		case 'type.alias':
+		case 'declaration.type.alias': {
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_alias$327(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
+				return b.ambientDeclaration(declaration_type_alias$327(withoutFlags(value, ['ambient'])));
+			throw new Error("declaration.type.alias: no seat of statements's seats sets the modifiers it states");
+		}
 		case 'type.class':
 		case 'declaration.type.class':
 			if ((value.$modifiers ?? []).includes('abstract') && value.name !== undefined) {
@@ -35400,13 +35484,6 @@ const declaration_member_constructor_public$411_statements = (
 			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_type_interface$322(withoutFlags(value, ['ambient'])));
 			throw new Error("declaration.type.interface: no seat of statements's seats sets the modifiers it states");
-		}
-		case 'type_alias':
-		case 'declaration.type.type_alias': {
-			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_type_alias$327(value);
-			if ((value.$modifiers ?? []).includes('ambient'))
-				return b.ambientDeclaration(declaration_type_type_alias$327(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.type.type_alias: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'variable':
 		case 'declaration.variable':
@@ -35591,6 +35668,9 @@ const declaration_member_constructor_public$411_statements = (
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return b.expressionStatement(expression_call_construct_bare$262(value));
+		case 'call.import':
+		case 'expression.call.import':
+			return b.expressionStatement(expression_call_import$436(value));
 		case 'call.member':
 		case 'expression.call.member':
 			return b.expressionStatement(expression_call_member$436(value));
@@ -35759,14 +35839,6 @@ const declaration_member_constructor_public$411_statements = (
 		case 'export':
 		case 'statement.export':
 			if (
-				value.module !== undefined &&
-				value.attributes === undefined &&
-				value.declaration === undefined &&
-				value.name === undefined &&
-				value.names === undefined
-			)
-				return statement_export$507(value);
-			if (
 				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
@@ -35783,10 +35855,23 @@ const declaration_member_constructor_public$411_statements = (
 			)
 				return statement_export$435(value);
 			if (
+				value.module !== undefined &&
+				value.declaration === undefined &&
+				value.name === undefined &&
+				value.names === undefined
+			)
+				return statement_export$507(value);
+			if (
+				value.declaration !== undefined &&
+				value.module === undefined &&
+				value.name === undefined &&
+				value.names === undefined
+			)
+				return statement_export$510(value);
+			if (
 				(value.names ?? []).every((item) => [395].includes(statement_export$505_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
-				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
@@ -35796,12 +35881,11 @@ const declaration_member_constructor_public$411_statements = (
 				(value.names ?? []).every((item) => [197].includes(statement_export$506_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
-				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$506(value);
-			return statement_export$510(value);
+			return unbuilt('declaration.member.constructor.public.statements', value);
 		case 'export.assignment':
 		case 'statement.export.assignment':
 			if ((value.$modifiers ?? []).includes('equals') && value.value !== undefined && value.attributes === undefined)
@@ -35813,7 +35897,6 @@ const declaration_member_constructor_public$411_statements = (
 		case 'if':
 		case 'statement.if':
 			return statement_if$218(value);
-		case 'import':
 		case 'statement.import':
 			return statement_import$203(value);
 		case 'labeled':
@@ -36538,6 +36621,9 @@ const declaration_member_enum_member$326_value = (value: declaration_member_enum
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -37324,6 +37410,9 @@ const declaration_member_field$499_value = (value: declaration_member_field$Slot
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -38029,6 +38118,9 @@ const declaration_member_field_definite$499_value = (value: declaration_member_f
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -38743,6 +38835,9 @@ const declaration_member_field_definite_private$499_value = (
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -39385,6 +39480,9 @@ const declaration_member_field_definite_private_name$499_value = (
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -40099,6 +40197,9 @@ const declaration_member_field_definite_protected$499_value = (
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -40813,6 +40914,9 @@ const declaration_member_field_definite_public$499_value = (
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -41518,6 +41622,9 @@ const declaration_member_field_optional$499_value = (value: declaration_member_f
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -42232,6 +42339,9 @@ const declaration_member_field_optional_private$499_value = (
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -42874,6 +42984,9 @@ const declaration_member_field_optional_private_name$499_value = (
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -43588,6 +43701,9 @@ const declaration_member_field_optional_protected$499_value = (
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -44302,6 +44418,9 @@ const declaration_member_field_optional_public$499_value = (
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -45003,6 +45122,9 @@ const declaration_member_field_private$499_value = (value: declaration_member_fi
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -45635,6 +45757,9 @@ const declaration_member_field_private_name$499_value = (
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -46340,6 +46465,9 @@ const declaration_member_field_protected$499_value = (value: declaration_member_
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -47039,6 +47167,9 @@ const declaration_member_field_public$499_value = (value: declaration_member_fie
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -49343,7 +49474,7 @@ const declaration_member_method$487_statements = (value: declaration_member_meth
 				return b.ambientDeclaration(declaration_function_signature$307(withoutFlags(value, ['ambient'])));
 			throw new Error("declaration.function.signature: no seat of statements's seats sets the modifiers it states");
 		}
-		case 'alias':
+		case 'import.alias':
 		case 'declaration.import.alias':
 			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
 				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$494(value);
@@ -49377,6 +49508,13 @@ const declaration_member_method$487_statements = (value: declaration_member_meth
 				throw new Error('portable build: declaration.module.global needs ambient in its $modifiers');
 			return b.ambientDeclaration(declaration_module_global$391(withoutFlags(value, ['ambient'])));
 		}
+		case 'type.alias':
+		case 'declaration.type.alias': {
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_alias$327(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
+				return b.ambientDeclaration(declaration_type_alias$327(withoutFlags(value, ['ambient'])));
+			throw new Error("declaration.type.alias: no seat of statements's seats sets the modifiers it states");
+		}
 		case 'type.class':
 		case 'declaration.type.class':
 			if ((value.$modifiers ?? []).includes('abstract') && value.name !== undefined) {
@@ -49404,13 +49542,6 @@ const declaration_member_method$487_statements = (value: declaration_member_meth
 			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_type_interface$322(withoutFlags(value, ['ambient'])));
 			throw new Error("declaration.type.interface: no seat of statements's seats sets the modifiers it states");
-		}
-		case 'type_alias':
-		case 'declaration.type.type_alias': {
-			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_type_alias$327(value);
-			if ((value.$modifiers ?? []).includes('ambient'))
-				return b.ambientDeclaration(declaration_type_type_alias$327(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.type.type_alias: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'variable':
 		case 'declaration.variable':
@@ -49595,6 +49726,9 @@ const declaration_member_method$487_statements = (value: declaration_member_meth
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return b.expressionStatement(expression_call_construct_bare$262(value));
+		case 'call.import':
+		case 'expression.call.import':
+			return b.expressionStatement(expression_call_import$436(value));
 		case 'call.member':
 		case 'expression.call.member':
 			return b.expressionStatement(expression_call_member$436(value));
@@ -49763,14 +49897,6 @@ const declaration_member_method$487_statements = (value: declaration_member_meth
 		case 'export':
 		case 'statement.export':
 			if (
-				value.module !== undefined &&
-				value.attributes === undefined &&
-				value.declaration === undefined &&
-				value.name === undefined &&
-				value.names === undefined
-			)
-				return statement_export$507(value);
-			if (
 				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
@@ -49787,10 +49913,23 @@ const declaration_member_method$487_statements = (value: declaration_member_meth
 			)
 				return statement_export$435(value);
 			if (
+				value.module !== undefined &&
+				value.declaration === undefined &&
+				value.name === undefined &&
+				value.names === undefined
+			)
+				return statement_export$507(value);
+			if (
+				value.declaration !== undefined &&
+				value.module === undefined &&
+				value.name === undefined &&
+				value.names === undefined
+			)
+				return statement_export$510(value);
+			if (
 				(value.names ?? []).every((item) => [395].includes(statement_export$505_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
-				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
@@ -49800,12 +49939,11 @@ const declaration_member_method$487_statements = (value: declaration_member_meth
 				(value.names ?? []).every((item) => [197].includes(statement_export$506_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
-				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$506(value);
-			return statement_export$510(value);
+			return unbuilt('declaration.member.method.statements', value);
 		case 'export.assignment':
 		case 'statement.export.assignment':
 			if ((value.$modifiers ?? []).includes('equals') && value.value !== undefined && value.attributes === undefined)
@@ -49817,7 +49955,6 @@ const declaration_member_method$487_statements = (value: declaration_member_meth
 		case 'if':
 		case 'statement.if':
 			return statement_if$218(value);
-		case 'import':
 		case 'statement.import':
 			return statement_import$203(value);
 		case 'labeled':
@@ -50532,7 +50669,7 @@ const declaration_member_method_private$487_statements = (
 				return b.ambientDeclaration(declaration_function_signature$307(withoutFlags(value, ['ambient'])));
 			throw new Error("declaration.function.signature: no seat of statements's seats sets the modifiers it states");
 		}
-		case 'alias':
+		case 'import.alias':
 		case 'declaration.import.alias':
 			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
 				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$494(value);
@@ -50566,6 +50703,13 @@ const declaration_member_method_private$487_statements = (
 				throw new Error('portable build: declaration.module.global needs ambient in its $modifiers');
 			return b.ambientDeclaration(declaration_module_global$391(withoutFlags(value, ['ambient'])));
 		}
+		case 'type.alias':
+		case 'declaration.type.alias': {
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_alias$327(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
+				return b.ambientDeclaration(declaration_type_alias$327(withoutFlags(value, ['ambient'])));
+			throw new Error("declaration.type.alias: no seat of statements's seats sets the modifiers it states");
+		}
 		case 'type.class':
 		case 'declaration.type.class':
 			if ((value.$modifiers ?? []).includes('abstract') && value.name !== undefined) {
@@ -50593,13 +50737,6 @@ const declaration_member_method_private$487_statements = (
 			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_type_interface$322(withoutFlags(value, ['ambient'])));
 			throw new Error("declaration.type.interface: no seat of statements's seats sets the modifiers it states");
-		}
-		case 'type_alias':
-		case 'declaration.type.type_alias': {
-			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_type_alias$327(value);
-			if ((value.$modifiers ?? []).includes('ambient'))
-				return b.ambientDeclaration(declaration_type_type_alias$327(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.type.type_alias: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'variable':
 		case 'declaration.variable':
@@ -50784,6 +50921,9 @@ const declaration_member_method_private$487_statements = (
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return b.expressionStatement(expression_call_construct_bare$262(value));
+		case 'call.import':
+		case 'expression.call.import':
+			return b.expressionStatement(expression_call_import$436(value));
 		case 'call.member':
 		case 'expression.call.member':
 			return b.expressionStatement(expression_call_member$436(value));
@@ -50952,14 +51092,6 @@ const declaration_member_method_private$487_statements = (
 		case 'export':
 		case 'statement.export':
 			if (
-				value.module !== undefined &&
-				value.attributes === undefined &&
-				value.declaration === undefined &&
-				value.name === undefined &&
-				value.names === undefined
-			)
-				return statement_export$507(value);
-			if (
 				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
@@ -50976,10 +51108,23 @@ const declaration_member_method_private$487_statements = (
 			)
 				return statement_export$435(value);
 			if (
+				value.module !== undefined &&
+				value.declaration === undefined &&
+				value.name === undefined &&
+				value.names === undefined
+			)
+				return statement_export$507(value);
+			if (
+				value.declaration !== undefined &&
+				value.module === undefined &&
+				value.name === undefined &&
+				value.names === undefined
+			)
+				return statement_export$510(value);
+			if (
 				(value.names ?? []).every((item) => [395].includes(statement_export$505_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
-				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
@@ -50989,12 +51134,11 @@ const declaration_member_method_private$487_statements = (
 				(value.names ?? []).every((item) => [197].includes(statement_export$506_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
-				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$506(value);
-			return statement_export$510(value);
+			return unbuilt('declaration.member.method.private.statements', value);
 		case 'export.assignment':
 		case 'statement.export.assignment':
 			if ((value.$modifiers ?? []).includes('equals') && value.value !== undefined && value.attributes === undefined)
@@ -51006,7 +51150,6 @@ const declaration_member_method_private$487_statements = (
 		case 'if':
 		case 'statement.if':
 			return statement_if$218(value);
-		case 'import':
 		case 'statement.import':
 			return statement_import$203(value);
 		case 'labeled':
@@ -51658,7 +51801,7 @@ const declaration_member_method_private_name$487_statements = (
 				return b.ambientDeclaration(declaration_function_signature$307(withoutFlags(value, ['ambient'])));
 			throw new Error("declaration.function.signature: no seat of statements's seats sets the modifiers it states");
 		}
-		case 'alias':
+		case 'import.alias':
 		case 'declaration.import.alias':
 			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
 				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$494(value);
@@ -51692,6 +51835,13 @@ const declaration_member_method_private_name$487_statements = (
 				throw new Error('portable build: declaration.module.global needs ambient in its $modifiers');
 			return b.ambientDeclaration(declaration_module_global$391(withoutFlags(value, ['ambient'])));
 		}
+		case 'type.alias':
+		case 'declaration.type.alias': {
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_alias$327(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
+				return b.ambientDeclaration(declaration_type_alias$327(withoutFlags(value, ['ambient'])));
+			throw new Error("declaration.type.alias: no seat of statements's seats sets the modifiers it states");
+		}
 		case 'type.class':
 		case 'declaration.type.class':
 			if ((value.$modifiers ?? []).includes('abstract') && value.name !== undefined) {
@@ -51719,13 +51869,6 @@ const declaration_member_method_private_name$487_statements = (
 			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_type_interface$322(withoutFlags(value, ['ambient'])));
 			throw new Error("declaration.type.interface: no seat of statements's seats sets the modifiers it states");
-		}
-		case 'type_alias':
-		case 'declaration.type.type_alias': {
-			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_type_alias$327(value);
-			if ((value.$modifiers ?? []).includes('ambient'))
-				return b.ambientDeclaration(declaration_type_type_alias$327(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.type.type_alias: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'variable':
 		case 'declaration.variable':
@@ -51910,6 +52053,9 @@ const declaration_member_method_private_name$487_statements = (
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return b.expressionStatement(expression_call_construct_bare$262(value));
+		case 'call.import':
+		case 'expression.call.import':
+			return b.expressionStatement(expression_call_import$436(value));
 		case 'call.member':
 		case 'expression.call.member':
 			return b.expressionStatement(expression_call_member$436(value));
@@ -52078,14 +52224,6 @@ const declaration_member_method_private_name$487_statements = (
 		case 'export':
 		case 'statement.export':
 			if (
-				value.module !== undefined &&
-				value.attributes === undefined &&
-				value.declaration === undefined &&
-				value.name === undefined &&
-				value.names === undefined
-			)
-				return statement_export$507(value);
-			if (
 				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
@@ -52102,10 +52240,23 @@ const declaration_member_method_private_name$487_statements = (
 			)
 				return statement_export$435(value);
 			if (
+				value.module !== undefined &&
+				value.declaration === undefined &&
+				value.name === undefined &&
+				value.names === undefined
+			)
+				return statement_export$507(value);
+			if (
+				value.declaration !== undefined &&
+				value.module === undefined &&
+				value.name === undefined &&
+				value.names === undefined
+			)
+				return statement_export$510(value);
+			if (
 				(value.names ?? []).every((item) => [395].includes(statement_export$505_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
-				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
@@ -52115,12 +52266,11 @@ const declaration_member_method_private_name$487_statements = (
 				(value.names ?? []).every((item) => [197].includes(statement_export$506_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
-				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$506(value);
-			return statement_export$510(value);
+			return unbuilt('declaration.member.method.private_name.statements', value);
 		case 'export.assignment':
 		case 'statement.export.assignment':
 			if ((value.$modifiers ?? []).includes('equals') && value.value !== undefined && value.attributes === undefined)
@@ -52132,7 +52282,6 @@ const declaration_member_method_private_name$487_statements = (
 		case 'if':
 		case 'statement.if':
 			return statement_if$218(value);
-		case 'import':
 		case 'statement.import':
 			return statement_import$203(value);
 		case 'labeled':
@@ -52857,7 +53006,7 @@ const declaration_member_method_protected$487_statements = (
 				return b.ambientDeclaration(declaration_function_signature$307(withoutFlags(value, ['ambient'])));
 			throw new Error("declaration.function.signature: no seat of statements's seats sets the modifiers it states");
 		}
-		case 'alias':
+		case 'import.alias':
 		case 'declaration.import.alias':
 			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
 				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$494(value);
@@ -52891,6 +53040,13 @@ const declaration_member_method_protected$487_statements = (
 				throw new Error('portable build: declaration.module.global needs ambient in its $modifiers');
 			return b.ambientDeclaration(declaration_module_global$391(withoutFlags(value, ['ambient'])));
 		}
+		case 'type.alias':
+		case 'declaration.type.alias': {
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_alias$327(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
+				return b.ambientDeclaration(declaration_type_alias$327(withoutFlags(value, ['ambient'])));
+			throw new Error("declaration.type.alias: no seat of statements's seats sets the modifiers it states");
+		}
 		case 'type.class':
 		case 'declaration.type.class':
 			if ((value.$modifiers ?? []).includes('abstract') && value.name !== undefined) {
@@ -52918,13 +53074,6 @@ const declaration_member_method_protected$487_statements = (
 			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_type_interface$322(withoutFlags(value, ['ambient'])));
 			throw new Error("declaration.type.interface: no seat of statements's seats sets the modifiers it states");
-		}
-		case 'type_alias':
-		case 'declaration.type.type_alias': {
-			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_type_alias$327(value);
-			if ((value.$modifiers ?? []).includes('ambient'))
-				return b.ambientDeclaration(declaration_type_type_alias$327(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.type.type_alias: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'variable':
 		case 'declaration.variable':
@@ -53109,6 +53258,9 @@ const declaration_member_method_protected$487_statements = (
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return b.expressionStatement(expression_call_construct_bare$262(value));
+		case 'call.import':
+		case 'expression.call.import':
+			return b.expressionStatement(expression_call_import$436(value));
 		case 'call.member':
 		case 'expression.call.member':
 			return b.expressionStatement(expression_call_member$436(value));
@@ -53277,14 +53429,6 @@ const declaration_member_method_protected$487_statements = (
 		case 'export':
 		case 'statement.export':
 			if (
-				value.module !== undefined &&
-				value.attributes === undefined &&
-				value.declaration === undefined &&
-				value.name === undefined &&
-				value.names === undefined
-			)
-				return statement_export$507(value);
-			if (
 				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
@@ -53301,10 +53445,23 @@ const declaration_member_method_protected$487_statements = (
 			)
 				return statement_export$435(value);
 			if (
+				value.module !== undefined &&
+				value.declaration === undefined &&
+				value.name === undefined &&
+				value.names === undefined
+			)
+				return statement_export$507(value);
+			if (
+				value.declaration !== undefined &&
+				value.module === undefined &&
+				value.name === undefined &&
+				value.names === undefined
+			)
+				return statement_export$510(value);
+			if (
 				(value.names ?? []).every((item) => [395].includes(statement_export$505_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
-				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
@@ -53314,12 +53471,11 @@ const declaration_member_method_protected$487_statements = (
 				(value.names ?? []).every((item) => [197].includes(statement_export$506_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
-				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$506(value);
-			return statement_export$510(value);
+			return unbuilt('declaration.member.method.protected.statements', value);
 		case 'export.assignment':
 		case 'statement.export.assignment':
 			if ((value.$modifiers ?? []).includes('equals') && value.value !== undefined && value.attributes === undefined)
@@ -53331,7 +53487,6 @@ const declaration_member_method_protected$487_statements = (
 		case 'if':
 		case 'statement.if':
 			return statement_if$218(value);
-		case 'import':
 		case 'statement.import':
 			return statement_import$203(value);
 		case 'labeled':
@@ -54036,7 +54191,7 @@ const declaration_member_method_public$487_statements = (
 				return b.ambientDeclaration(declaration_function_signature$307(withoutFlags(value, ['ambient'])));
 			throw new Error("declaration.function.signature: no seat of statements's seats sets the modifiers it states");
 		}
-		case 'alias':
+		case 'import.alias':
 		case 'declaration.import.alias':
 			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
 				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$494(value);
@@ -54070,6 +54225,13 @@ const declaration_member_method_public$487_statements = (
 				throw new Error('portable build: declaration.module.global needs ambient in its $modifiers');
 			return b.ambientDeclaration(declaration_module_global$391(withoutFlags(value, ['ambient'])));
 		}
+		case 'type.alias':
+		case 'declaration.type.alias': {
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_alias$327(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
+				return b.ambientDeclaration(declaration_type_alias$327(withoutFlags(value, ['ambient'])));
+			throw new Error("declaration.type.alias: no seat of statements's seats sets the modifiers it states");
+		}
 		case 'type.class':
 		case 'declaration.type.class':
 			if ((value.$modifiers ?? []).includes('abstract') && value.name !== undefined) {
@@ -54097,13 +54259,6 @@ const declaration_member_method_public$487_statements = (
 			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_type_interface$322(withoutFlags(value, ['ambient'])));
 			throw new Error("declaration.type.interface: no seat of statements's seats sets the modifiers it states");
-		}
-		case 'type_alias':
-		case 'declaration.type.type_alias': {
-			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_type_alias$327(value);
-			if ((value.$modifiers ?? []).includes('ambient'))
-				return b.ambientDeclaration(declaration_type_type_alias$327(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.type.type_alias: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'variable':
 		case 'declaration.variable':
@@ -54288,6 +54443,9 @@ const declaration_member_method_public$487_statements = (
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return b.expressionStatement(expression_call_construct_bare$262(value));
+		case 'call.import':
+		case 'expression.call.import':
+			return b.expressionStatement(expression_call_import$436(value));
 		case 'call.member':
 		case 'expression.call.member':
 			return b.expressionStatement(expression_call_member$436(value));
@@ -54456,14 +54614,6 @@ const declaration_member_method_public$487_statements = (
 		case 'export':
 		case 'statement.export':
 			if (
-				value.module !== undefined &&
-				value.attributes === undefined &&
-				value.declaration === undefined &&
-				value.name === undefined &&
-				value.names === undefined
-			)
-				return statement_export$507(value);
-			if (
 				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
@@ -54480,10 +54630,23 @@ const declaration_member_method_public$487_statements = (
 			)
 				return statement_export$435(value);
 			if (
+				value.module !== undefined &&
+				value.declaration === undefined &&
+				value.name === undefined &&
+				value.names === undefined
+			)
+				return statement_export$507(value);
+			if (
+				value.declaration !== undefined &&
+				value.module === undefined &&
+				value.name === undefined &&
+				value.names === undefined
+			)
+				return statement_export$510(value);
+			if (
 				(value.names ?? []).every((item) => [395].includes(statement_export$505_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
-				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
@@ -54493,12 +54656,11 @@ const declaration_member_method_public$487_statements = (
 				(value.names ?? []).every((item) => [197].includes(statement_export$506_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
-				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$506(value);
-			return statement_export$510(value);
+			return unbuilt('declaration.member.method.public.statements', value);
 		case 'export.assignment':
 		case 'statement.export.assignment':
 			if ((value.$modifiers ?? []).includes('equals') && value.value !== undefined && value.attributes === undefined)
@@ -54510,7 +54672,6 @@ const declaration_member_method_public$487_statements = (
 		case 'if':
 		case 'statement.if':
 			return statement_if$218(value);
-		case 'import':
 		case 'statement.import':
 			return statement_import$203(value);
 		case 'labeled':
@@ -62246,7 +62407,7 @@ const declaration_member_method_static$487_statements = (
 				return b.ambientDeclaration(declaration_function_signature$307(withoutFlags(value, ['ambient'])));
 			throw new Error("declaration.function.signature: no seat of statements's seats sets the modifiers it states");
 		}
-		case 'alias':
+		case 'import.alias':
 		case 'declaration.import.alias':
 			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
 				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$494(value);
@@ -62280,6 +62441,13 @@ const declaration_member_method_static$487_statements = (
 				throw new Error('portable build: declaration.module.global needs ambient in its $modifiers');
 			return b.ambientDeclaration(declaration_module_global$391(withoutFlags(value, ['ambient'])));
 		}
+		case 'type.alias':
+		case 'declaration.type.alias': {
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_alias$327(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
+				return b.ambientDeclaration(declaration_type_alias$327(withoutFlags(value, ['ambient'])));
+			throw new Error("declaration.type.alias: no seat of statements's seats sets the modifiers it states");
+		}
 		case 'type.class':
 		case 'declaration.type.class':
 			if ((value.$modifiers ?? []).includes('abstract') && value.name !== undefined) {
@@ -62307,13 +62475,6 @@ const declaration_member_method_static$487_statements = (
 			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_type_interface$322(withoutFlags(value, ['ambient'])));
 			throw new Error("declaration.type.interface: no seat of statements's seats sets the modifiers it states");
-		}
-		case 'type_alias':
-		case 'declaration.type.type_alias': {
-			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_type_alias$327(value);
-			if ((value.$modifiers ?? []).includes('ambient'))
-				return b.ambientDeclaration(declaration_type_type_alias$327(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.type.type_alias: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'variable':
 		case 'declaration.variable':
@@ -62498,6 +62659,9 @@ const declaration_member_method_static$487_statements = (
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return b.expressionStatement(expression_call_construct_bare$262(value));
+		case 'call.import':
+		case 'expression.call.import':
+			return b.expressionStatement(expression_call_import$436(value));
 		case 'call.member':
 		case 'expression.call.member':
 			return b.expressionStatement(expression_call_member$436(value));
@@ -62666,14 +62830,6 @@ const declaration_member_method_static$487_statements = (
 		case 'export':
 		case 'statement.export':
 			if (
-				value.module !== undefined &&
-				value.attributes === undefined &&
-				value.declaration === undefined &&
-				value.name === undefined &&
-				value.names === undefined
-			)
-				return statement_export$507(value);
-			if (
 				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
@@ -62690,10 +62846,23 @@ const declaration_member_method_static$487_statements = (
 			)
 				return statement_export$435(value);
 			if (
+				value.module !== undefined &&
+				value.declaration === undefined &&
+				value.name === undefined &&
+				value.names === undefined
+			)
+				return statement_export$507(value);
+			if (
+				value.declaration !== undefined &&
+				value.module === undefined &&
+				value.name === undefined &&
+				value.names === undefined
+			)
+				return statement_export$510(value);
+			if (
 				(value.names ?? []).every((item) => [395].includes(statement_export$505_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
-				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
@@ -62703,12 +62872,11 @@ const declaration_member_method_static$487_statements = (
 				(value.names ?? []).every((item) => [197].includes(statement_export$506_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
-				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$506(value);
-			return statement_export$510(value);
+			return unbuilt('declaration.member.method.static.statements', value);
 		case 'export.assignment':
 		case 'statement.export.assignment':
 			if ((value.$modifiers ?? []).includes('equals') && value.value !== undefined && value.attributes === undefined)
@@ -62720,7 +62888,6 @@ const declaration_member_method_static$487_statements = (
 		case 'if':
 		case 'statement.if':
 			return statement_if$218(value);
-		case 'import':
 		case 'statement.import':
 			return statement_import$203(value);
 		case 'labeled':
@@ -63448,7 +63615,7 @@ const declaration_member_method_static_private$487_statements = (
 				return b.ambientDeclaration(declaration_function_signature$307(withoutFlags(value, ['ambient'])));
 			throw new Error("declaration.function.signature: no seat of statements's seats sets the modifiers it states");
 		}
-		case 'alias':
+		case 'import.alias':
 		case 'declaration.import.alias':
 			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
 				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$494(value);
@@ -63482,6 +63649,13 @@ const declaration_member_method_static_private$487_statements = (
 				throw new Error('portable build: declaration.module.global needs ambient in its $modifiers');
 			return b.ambientDeclaration(declaration_module_global$391(withoutFlags(value, ['ambient'])));
 		}
+		case 'type.alias':
+		case 'declaration.type.alias': {
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_alias$327(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
+				return b.ambientDeclaration(declaration_type_alias$327(withoutFlags(value, ['ambient'])));
+			throw new Error("declaration.type.alias: no seat of statements's seats sets the modifiers it states");
+		}
 		case 'type.class':
 		case 'declaration.type.class':
 			if ((value.$modifiers ?? []).includes('abstract') && value.name !== undefined) {
@@ -63509,13 +63683,6 @@ const declaration_member_method_static_private$487_statements = (
 			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_type_interface$322(withoutFlags(value, ['ambient'])));
 			throw new Error("declaration.type.interface: no seat of statements's seats sets the modifiers it states");
-		}
-		case 'type_alias':
-		case 'declaration.type.type_alias': {
-			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_type_alias$327(value);
-			if ((value.$modifiers ?? []).includes('ambient'))
-				return b.ambientDeclaration(declaration_type_type_alias$327(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.type.type_alias: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'variable':
 		case 'declaration.variable':
@@ -63700,6 +63867,9 @@ const declaration_member_method_static_private$487_statements = (
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return b.expressionStatement(expression_call_construct_bare$262(value));
+		case 'call.import':
+		case 'expression.call.import':
+			return b.expressionStatement(expression_call_import$436(value));
 		case 'call.member':
 		case 'expression.call.member':
 			return b.expressionStatement(expression_call_member$436(value));
@@ -63868,14 +64038,6 @@ const declaration_member_method_static_private$487_statements = (
 		case 'export':
 		case 'statement.export':
 			if (
-				value.module !== undefined &&
-				value.attributes === undefined &&
-				value.declaration === undefined &&
-				value.name === undefined &&
-				value.names === undefined
-			)
-				return statement_export$507(value);
-			if (
 				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
@@ -63892,10 +64054,23 @@ const declaration_member_method_static_private$487_statements = (
 			)
 				return statement_export$435(value);
 			if (
+				value.module !== undefined &&
+				value.declaration === undefined &&
+				value.name === undefined &&
+				value.names === undefined
+			)
+				return statement_export$507(value);
+			if (
+				value.declaration !== undefined &&
+				value.module === undefined &&
+				value.name === undefined &&
+				value.names === undefined
+			)
+				return statement_export$510(value);
+			if (
 				(value.names ?? []).every((item) => [395].includes(statement_export$505_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
-				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
@@ -63905,12 +64080,11 @@ const declaration_member_method_static_private$487_statements = (
 				(value.names ?? []).every((item) => [197].includes(statement_export$506_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
-				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$506(value);
-			return statement_export$510(value);
+			return unbuilt('declaration.member.method.static.private.statements', value);
 		case 'export.assignment':
 		case 'statement.export.assignment':
 			if ((value.$modifiers ?? []).includes('equals') && value.value !== undefined && value.attributes === undefined)
@@ -63922,7 +64096,6 @@ const declaration_member_method_static_private$487_statements = (
 		case 'if':
 		case 'statement.if':
 			return statement_if$218(value);
-		case 'import':
 		case 'statement.import':
 			return statement_import$203(value);
 		case 'labeled':
@@ -64578,7 +64751,7 @@ const declaration_member_method_static_private_name$487_statements = (
 				return b.ambientDeclaration(declaration_function_signature$307(withoutFlags(value, ['ambient'])));
 			throw new Error("declaration.function.signature: no seat of statements's seats sets the modifiers it states");
 		}
-		case 'alias':
+		case 'import.alias':
 		case 'declaration.import.alias':
 			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
 				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$494(value);
@@ -64612,6 +64785,13 @@ const declaration_member_method_static_private_name$487_statements = (
 				throw new Error('portable build: declaration.module.global needs ambient in its $modifiers');
 			return b.ambientDeclaration(declaration_module_global$391(withoutFlags(value, ['ambient'])));
 		}
+		case 'type.alias':
+		case 'declaration.type.alias': {
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_alias$327(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
+				return b.ambientDeclaration(declaration_type_alias$327(withoutFlags(value, ['ambient'])));
+			throw new Error("declaration.type.alias: no seat of statements's seats sets the modifiers it states");
+		}
 		case 'type.class':
 		case 'declaration.type.class':
 			if ((value.$modifiers ?? []).includes('abstract') && value.name !== undefined) {
@@ -64639,13 +64819,6 @@ const declaration_member_method_static_private_name$487_statements = (
 			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_type_interface$322(withoutFlags(value, ['ambient'])));
 			throw new Error("declaration.type.interface: no seat of statements's seats sets the modifiers it states");
-		}
-		case 'type_alias':
-		case 'declaration.type.type_alias': {
-			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_type_alias$327(value);
-			if ((value.$modifiers ?? []).includes('ambient'))
-				return b.ambientDeclaration(declaration_type_type_alias$327(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.type.type_alias: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'variable':
 		case 'declaration.variable':
@@ -64830,6 +65003,9 @@ const declaration_member_method_static_private_name$487_statements = (
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return b.expressionStatement(expression_call_construct_bare$262(value));
+		case 'call.import':
+		case 'expression.call.import':
+			return b.expressionStatement(expression_call_import$436(value));
 		case 'call.member':
 		case 'expression.call.member':
 			return b.expressionStatement(expression_call_member$436(value));
@@ -64998,14 +65174,6 @@ const declaration_member_method_static_private_name$487_statements = (
 		case 'export':
 		case 'statement.export':
 			if (
-				value.module !== undefined &&
-				value.attributes === undefined &&
-				value.declaration === undefined &&
-				value.name === undefined &&
-				value.names === undefined
-			)
-				return statement_export$507(value);
-			if (
 				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
@@ -65022,10 +65190,23 @@ const declaration_member_method_static_private_name$487_statements = (
 			)
 				return statement_export$435(value);
 			if (
+				value.module !== undefined &&
+				value.declaration === undefined &&
+				value.name === undefined &&
+				value.names === undefined
+			)
+				return statement_export$507(value);
+			if (
+				value.declaration !== undefined &&
+				value.module === undefined &&
+				value.name === undefined &&
+				value.names === undefined
+			)
+				return statement_export$510(value);
+			if (
 				(value.names ?? []).every((item) => [395].includes(statement_export$505_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
-				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
@@ -65035,12 +65216,11 @@ const declaration_member_method_static_private_name$487_statements = (
 				(value.names ?? []).every((item) => [197].includes(statement_export$506_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
-				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$506(value);
-			return statement_export$510(value);
+			return unbuilt('declaration.member.method.static.private_name.statements', value);
 		case 'export.assignment':
 		case 'statement.export.assignment':
 			if ((value.$modifiers ?? []).includes('equals') && value.value !== undefined && value.attributes === undefined)
@@ -65052,7 +65232,6 @@ const declaration_member_method_static_private_name$487_statements = (
 		case 'if':
 		case 'statement.if':
 			return statement_if$218(value);
-		case 'import':
 		case 'statement.import':
 			return statement_import$203(value);
 		case 'labeled':
@@ -65780,7 +65959,7 @@ const declaration_member_method_static_protected$487_statements = (
 				return b.ambientDeclaration(declaration_function_signature$307(withoutFlags(value, ['ambient'])));
 			throw new Error("declaration.function.signature: no seat of statements's seats sets the modifiers it states");
 		}
-		case 'alias':
+		case 'import.alias':
 		case 'declaration.import.alias':
 			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
 				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$494(value);
@@ -65814,6 +65993,13 @@ const declaration_member_method_static_protected$487_statements = (
 				throw new Error('portable build: declaration.module.global needs ambient in its $modifiers');
 			return b.ambientDeclaration(declaration_module_global$391(withoutFlags(value, ['ambient'])));
 		}
+		case 'type.alias':
+		case 'declaration.type.alias': {
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_alias$327(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
+				return b.ambientDeclaration(declaration_type_alias$327(withoutFlags(value, ['ambient'])));
+			throw new Error("declaration.type.alias: no seat of statements's seats sets the modifiers it states");
+		}
 		case 'type.class':
 		case 'declaration.type.class':
 			if ((value.$modifiers ?? []).includes('abstract') && value.name !== undefined) {
@@ -65841,13 +66027,6 @@ const declaration_member_method_static_protected$487_statements = (
 			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_type_interface$322(withoutFlags(value, ['ambient'])));
 			throw new Error("declaration.type.interface: no seat of statements's seats sets the modifiers it states");
-		}
-		case 'type_alias':
-		case 'declaration.type.type_alias': {
-			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_type_alias$327(value);
-			if ((value.$modifiers ?? []).includes('ambient'))
-				return b.ambientDeclaration(declaration_type_type_alias$327(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.type.type_alias: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'variable':
 		case 'declaration.variable':
@@ -66032,6 +66211,9 @@ const declaration_member_method_static_protected$487_statements = (
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return b.expressionStatement(expression_call_construct_bare$262(value));
+		case 'call.import':
+		case 'expression.call.import':
+			return b.expressionStatement(expression_call_import$436(value));
 		case 'call.member':
 		case 'expression.call.member':
 			return b.expressionStatement(expression_call_member$436(value));
@@ -66200,14 +66382,6 @@ const declaration_member_method_static_protected$487_statements = (
 		case 'export':
 		case 'statement.export':
 			if (
-				value.module !== undefined &&
-				value.attributes === undefined &&
-				value.declaration === undefined &&
-				value.name === undefined &&
-				value.names === undefined
-			)
-				return statement_export$507(value);
-			if (
 				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
@@ -66224,10 +66398,23 @@ const declaration_member_method_static_protected$487_statements = (
 			)
 				return statement_export$435(value);
 			if (
+				value.module !== undefined &&
+				value.declaration === undefined &&
+				value.name === undefined &&
+				value.names === undefined
+			)
+				return statement_export$507(value);
+			if (
+				value.declaration !== undefined &&
+				value.module === undefined &&
+				value.name === undefined &&
+				value.names === undefined
+			)
+				return statement_export$510(value);
+			if (
 				(value.names ?? []).every((item) => [395].includes(statement_export$505_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
-				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
@@ -66237,12 +66424,11 @@ const declaration_member_method_static_protected$487_statements = (
 				(value.names ?? []).every((item) => [197].includes(statement_export$506_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
-				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$506(value);
-			return statement_export$510(value);
+			return unbuilt('declaration.member.method.static.protected.statements', value);
 		case 'export.assignment':
 		case 'statement.export.assignment':
 			if ((value.$modifiers ?? []).includes('equals') && value.value !== undefined && value.attributes === undefined)
@@ -66254,7 +66440,6 @@ const declaration_member_method_static_protected$487_statements = (
 		case 'if':
 		case 'statement.if':
 			return statement_if$218(value);
-		case 'import':
 		case 'statement.import':
 			return statement_import$203(value);
 		case 'labeled':
@@ -66982,7 +67167,7 @@ const declaration_member_method_static_public$487_statements = (
 				return b.ambientDeclaration(declaration_function_signature$307(withoutFlags(value, ['ambient'])));
 			throw new Error("declaration.function.signature: no seat of statements's seats sets the modifiers it states");
 		}
-		case 'alias':
+		case 'import.alias':
 		case 'declaration.import.alias':
 			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
 				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$494(value);
@@ -67016,6 +67201,13 @@ const declaration_member_method_static_public$487_statements = (
 				throw new Error('portable build: declaration.module.global needs ambient in its $modifiers');
 			return b.ambientDeclaration(declaration_module_global$391(withoutFlags(value, ['ambient'])));
 		}
+		case 'type.alias':
+		case 'declaration.type.alias': {
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_alias$327(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
+				return b.ambientDeclaration(declaration_type_alias$327(withoutFlags(value, ['ambient'])));
+			throw new Error("declaration.type.alias: no seat of statements's seats sets the modifiers it states");
+		}
 		case 'type.class':
 		case 'declaration.type.class':
 			if ((value.$modifiers ?? []).includes('abstract') && value.name !== undefined) {
@@ -67043,13 +67235,6 @@ const declaration_member_method_static_public$487_statements = (
 			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_type_interface$322(withoutFlags(value, ['ambient'])));
 			throw new Error("declaration.type.interface: no seat of statements's seats sets the modifiers it states");
-		}
-		case 'type_alias':
-		case 'declaration.type.type_alias': {
-			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_type_alias$327(value);
-			if ((value.$modifiers ?? []).includes('ambient'))
-				return b.ambientDeclaration(declaration_type_type_alias$327(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.type.type_alias: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'variable':
 		case 'declaration.variable':
@@ -67234,6 +67419,9 @@ const declaration_member_method_static_public$487_statements = (
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return b.expressionStatement(expression_call_construct_bare$262(value));
+		case 'call.import':
+		case 'expression.call.import':
+			return b.expressionStatement(expression_call_import$436(value));
 		case 'call.member':
 		case 'expression.call.member':
 			return b.expressionStatement(expression_call_member$436(value));
@@ -67402,14 +67590,6 @@ const declaration_member_method_static_public$487_statements = (
 		case 'export':
 		case 'statement.export':
 			if (
-				value.module !== undefined &&
-				value.attributes === undefined &&
-				value.declaration === undefined &&
-				value.name === undefined &&
-				value.names === undefined
-			)
-				return statement_export$507(value);
-			if (
 				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
@@ -67426,10 +67606,23 @@ const declaration_member_method_static_public$487_statements = (
 			)
 				return statement_export$435(value);
 			if (
+				value.module !== undefined &&
+				value.declaration === undefined &&
+				value.name === undefined &&
+				value.names === undefined
+			)
+				return statement_export$507(value);
+			if (
+				value.declaration !== undefined &&
+				value.module === undefined &&
+				value.name === undefined &&
+				value.names === undefined
+			)
+				return statement_export$510(value);
+			if (
 				(value.names ?? []).every((item) => [395].includes(statement_export$505_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
-				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
@@ -67439,12 +67632,11 @@ const declaration_member_method_static_public$487_statements = (
 				(value.names ?? []).every((item) => [197].includes(statement_export$506_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
-				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$506(value);
-			return statement_export$510(value);
+			return unbuilt('declaration.member.method.static.public.statements', value);
 		case 'export.assignment':
 		case 'statement.export.assignment':
 			if ((value.$modifiers ?? []).includes('equals') && value.value !== undefined && value.attributes === undefined)
@@ -67456,7 +67648,6 @@ const declaration_member_method_static_public$487_statements = (
 		case 'if':
 		case 'statement.if':
 			return statement_if$218(value);
-		case 'import':
 		case 'statement.import':
 			return statement_import$203(value);
 		case 'labeled':
@@ -68112,6 +68303,9 @@ const declaration_member_property$500_value = (value: declaration_member_propert
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -70527,6 +70721,9 @@ const declaration_member_property_private$500_value = (value: declaration_member
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -71169,6 +71366,9 @@ const declaration_member_property_private_name$500_value = (
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -71876,6 +72076,9 @@ const declaration_member_property_protected$500_value = (
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -72581,6 +72784,9 @@ const declaration_member_property_public$500_value = (value: declaration_member_
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -73295,6 +73501,9 @@ const declaration_member_property_signature_abstract$500_value = (
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -74010,6 +74219,9 @@ const declaration_member_property_signature_abstract_private$500_value = (
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -74725,6 +74937,9 @@ const declaration_member_property_signature_abstract_protected$500_value = (
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -75440,6 +75655,9 @@ const declaration_member_property_signature_abstract_public$500_value = (
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -76929,7 +77147,7 @@ const declaration_member_static_block$294_statements = (value: declaration_membe
 				return b.ambientDeclaration(declaration_function_signature$307(withoutFlags(value, ['ambient'])));
 			throw new Error("declaration.function.signature: no seat of statements's seats sets the modifiers it states");
 		}
-		case 'alias':
+		case 'import.alias':
 		case 'declaration.import.alias':
 			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
 				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$494(value);
@@ -76963,6 +77181,13 @@ const declaration_member_static_block$294_statements = (value: declaration_membe
 				throw new Error('portable build: declaration.module.global needs ambient in its $modifiers');
 			return b.ambientDeclaration(declaration_module_global$391(withoutFlags(value, ['ambient'])));
 		}
+		case 'type.alias':
+		case 'declaration.type.alias': {
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_alias$327(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
+				return b.ambientDeclaration(declaration_type_alias$327(withoutFlags(value, ['ambient'])));
+			throw new Error("declaration.type.alias: no seat of statements's seats sets the modifiers it states");
+		}
 		case 'type.class':
 		case 'declaration.type.class':
 			if ((value.$modifiers ?? []).includes('abstract') && value.name !== undefined) {
@@ -76990,13 +77215,6 @@ const declaration_member_static_block$294_statements = (value: declaration_membe
 			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_type_interface$322(withoutFlags(value, ['ambient'])));
 			throw new Error("declaration.type.interface: no seat of statements's seats sets the modifiers it states");
-		}
-		case 'type_alias':
-		case 'declaration.type.type_alias': {
-			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_type_alias$327(value);
-			if ((value.$modifiers ?? []).includes('ambient'))
-				return b.ambientDeclaration(declaration_type_type_alias$327(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.type.type_alias: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'variable':
 		case 'declaration.variable':
@@ -77181,6 +77399,9 @@ const declaration_member_static_block$294_statements = (value: declaration_membe
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return b.expressionStatement(expression_call_construct_bare$262(value));
+		case 'call.import':
+		case 'expression.call.import':
+			return b.expressionStatement(expression_call_import$436(value));
 		case 'call.member':
 		case 'expression.call.member':
 			return b.expressionStatement(expression_call_member$436(value));
@@ -77349,14 +77570,6 @@ const declaration_member_static_block$294_statements = (value: declaration_membe
 		case 'export':
 		case 'statement.export':
 			if (
-				value.module !== undefined &&
-				value.attributes === undefined &&
-				value.declaration === undefined &&
-				value.name === undefined &&
-				value.names === undefined
-			)
-				return statement_export$507(value);
-			if (
 				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
@@ -77373,10 +77586,23 @@ const declaration_member_static_block$294_statements = (value: declaration_membe
 			)
 				return statement_export$435(value);
 			if (
+				value.module !== undefined &&
+				value.declaration === undefined &&
+				value.name === undefined &&
+				value.names === undefined
+			)
+				return statement_export$507(value);
+			if (
+				value.declaration !== undefined &&
+				value.module === undefined &&
+				value.name === undefined &&
+				value.names === undefined
+			)
+				return statement_export$510(value);
+			if (
 				(value.names ?? []).every((item) => [395].includes(statement_export$505_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
-				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
@@ -77386,12 +77612,11 @@ const declaration_member_static_block$294_statements = (value: declaration_membe
 				(value.names ?? []).every((item) => [197].includes(statement_export$506_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
-				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$506(value);
-			return statement_export$510(value);
+			return unbuilt('declaration.member.static_block.statements', value);
 		case 'export.assignment':
 		case 'statement.export.assignment':
 			if ((value.$modifiers ?? []).includes('equals') && value.value !== undefined && value.attributes === undefined)
@@ -77403,7 +77628,6 @@ const declaration_member_static_block$294_statements = (value: declaration_membe
 		case 'if':
 		case 'statement.if':
 			return statement_if$218(value);
-		case 'import':
 		case 'statement.import':
 			return statement_import$203(value);
 		case 'labeled':
@@ -77621,7 +77845,7 @@ const declaration_module$318_statements = (value: declaration_module$Slots['stat
 				return b.ambientDeclaration(declaration_function_signature$307(withoutFlags(value, ['ambient'])));
 			throw new Error("declaration.function.signature: no seat of statements's seats sets the modifiers it states");
 		}
-		case 'alias':
+		case 'import.alias':
 		case 'declaration.import.alias':
 			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
 				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$494(value);
@@ -77655,6 +77879,13 @@ const declaration_module$318_statements = (value: declaration_module$Slots['stat
 				throw new Error('portable build: declaration.module.global needs ambient in its $modifiers');
 			return b.ambientDeclaration(declaration_module_global$391(withoutFlags(value, ['ambient'])));
 		}
+		case 'type.alias':
+		case 'declaration.type.alias': {
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_alias$327(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
+				return b.ambientDeclaration(declaration_type_alias$327(withoutFlags(value, ['ambient'])));
+			throw new Error("declaration.type.alias: no seat of statements's seats sets the modifiers it states");
+		}
 		case 'type.class':
 		case 'declaration.type.class':
 			if ((value.$modifiers ?? []).includes('abstract') && value.name !== undefined) {
@@ -77682,13 +77913,6 @@ const declaration_module$318_statements = (value: declaration_module$Slots['stat
 			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_type_interface$322(withoutFlags(value, ['ambient'])));
 			throw new Error("declaration.type.interface: no seat of statements's seats sets the modifiers it states");
-		}
-		case 'type_alias':
-		case 'declaration.type.type_alias': {
-			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_type_alias$327(value);
-			if ((value.$modifiers ?? []).includes('ambient'))
-				return b.ambientDeclaration(declaration_type_type_alias$327(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.type.type_alias: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'variable':
 		case 'declaration.variable':
@@ -77873,6 +78097,9 @@ const declaration_module$318_statements = (value: declaration_module$Slots['stat
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return b.expressionStatement(expression_call_construct_bare$262(value));
+		case 'call.import':
+		case 'expression.call.import':
+			return b.expressionStatement(expression_call_import$436(value));
 		case 'call.member':
 		case 'expression.call.member':
 			return b.expressionStatement(expression_call_member$436(value));
@@ -78041,14 +78268,6 @@ const declaration_module$318_statements = (value: declaration_module$Slots['stat
 		case 'export':
 		case 'statement.export':
 			if (
-				value.module !== undefined &&
-				value.attributes === undefined &&
-				value.declaration === undefined &&
-				value.name === undefined &&
-				value.names === undefined
-			)
-				return statement_export$507(value);
-			if (
 				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
@@ -78065,10 +78284,23 @@ const declaration_module$318_statements = (value: declaration_module$Slots['stat
 			)
 				return statement_export$435(value);
 			if (
+				value.module !== undefined &&
+				value.declaration === undefined &&
+				value.name === undefined &&
+				value.names === undefined
+			)
+				return statement_export$507(value);
+			if (
+				value.declaration !== undefined &&
+				value.module === undefined &&
+				value.name === undefined &&
+				value.names === undefined
+			)
+				return statement_export$510(value);
+			if (
 				(value.names ?? []).every((item) => [395].includes(statement_export$505_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
-				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
@@ -78078,12 +78310,11 @@ const declaration_module$318_statements = (value: declaration_module$Slots['stat
 				(value.names ?? []).every((item) => [197].includes(statement_export$506_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
-				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$506(value);
-			return statement_export$510(value);
+			return unbuilt('declaration.module.statements', value);
 		case 'export.assignment':
 		case 'statement.export.assignment':
 			if ((value.$modifiers ?? []).includes('equals') && value.value !== undefined && value.attributes === undefined)
@@ -78095,7 +78326,6 @@ const declaration_module$318_statements = (value: declaration_module$Slots['stat
 		case 'if':
 		case 'statement.if':
 			return statement_if$218(value);
-		case 'import':
 		case 'statement.import':
 			return statement_import$203(value);
 		case 'labeled':
@@ -78314,7 +78544,7 @@ const declaration_module_external$317_statements = (value: declaration_module_ex
 				return b.ambientDeclaration(declaration_function_signature$307(withoutFlags(value, ['ambient'])));
 			throw new Error("declaration.function.signature: no seat of statements's seats sets the modifiers it states");
 		}
-		case 'alias':
+		case 'import.alias':
 		case 'declaration.import.alias':
 			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
 				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$494(value);
@@ -78349,6 +78579,13 @@ const declaration_module_external$317_statements = (value: declaration_module_ex
 				return b.ambientDeclaration(declaration_module_global$391(withoutFlags(value, ['ambient'])));
 			throw new Error("declaration.module.global: no seat of statements's seats sets the modifiers it states");
 		}
+		case 'type.alias':
+		case 'declaration.type.alias': {
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_alias$327(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
+				return b.ambientDeclaration(declaration_type_alias$327(withoutFlags(value, ['ambient'])));
+			throw new Error("declaration.type.alias: no seat of statements's seats sets the modifiers it states");
+		}
 		case 'type.class':
 		case 'declaration.type.class':
 			if ((value.$modifiers ?? []).includes('abstract') && value.name !== undefined) {
@@ -78376,13 +78613,6 @@ const declaration_module_external$317_statements = (value: declaration_module_ex
 			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_type_interface$322(withoutFlags(value, ['ambient'])));
 			throw new Error("declaration.type.interface: no seat of statements's seats sets the modifiers it states");
-		}
-		case 'type_alias':
-		case 'declaration.type.type_alias': {
-			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_type_alias$327(value);
-			if ((value.$modifiers ?? []).includes('ambient'))
-				return b.ambientDeclaration(declaration_type_type_alias$327(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.type.type_alias: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'variable':
 		case 'declaration.variable':
@@ -78567,6 +78797,9 @@ const declaration_module_external$317_statements = (value: declaration_module_ex
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return b.expressionStatement(expression_call_construct_bare$262(value));
+		case 'call.import':
+		case 'expression.call.import':
+			return b.expressionStatement(expression_call_import$436(value));
 		case 'call.member':
 		case 'expression.call.member':
 			return b.expressionStatement(expression_call_member$436(value));
@@ -78735,14 +78968,6 @@ const declaration_module_external$317_statements = (value: declaration_module_ex
 		case 'export':
 		case 'statement.export':
 			if (
-				value.module !== undefined &&
-				value.attributes === undefined &&
-				value.declaration === undefined &&
-				value.name === undefined &&
-				value.names === undefined
-			)
-				return statement_export$507(value);
-			if (
 				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
@@ -78759,10 +78984,23 @@ const declaration_module_external$317_statements = (value: declaration_module_ex
 			)
 				return statement_export$435(value);
 			if (
+				value.module !== undefined &&
+				value.declaration === undefined &&
+				value.name === undefined &&
+				value.names === undefined
+			)
+				return statement_export$507(value);
+			if (
+				value.declaration !== undefined &&
+				value.module === undefined &&
+				value.name === undefined &&
+				value.names === undefined
+			)
+				return statement_export$510(value);
+			if (
 				(value.names ?? []).every((item) => [395].includes(statement_export$505_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
-				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
@@ -78772,12 +79010,11 @@ const declaration_module_external$317_statements = (value: declaration_module_ex
 				(value.names ?? []).every((item) => [197].includes(statement_export$506_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
-				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$506(value);
-			return statement_export$510(value);
+			return unbuilt('declaration.module.external.statements', value);
 		case 'export.assignment':
 		case 'statement.export.assignment':
 			if ((value.$modifiers ?? []).includes('equals') && value.value !== undefined && value.attributes === undefined)
@@ -78789,7 +79026,6 @@ const declaration_module_external$317_statements = (value: declaration_module_ex
 		case 'if':
 		case 'statement.if':
 			return statement_if$218(value);
-		case 'import':
 		case 'statement.import':
 			return statement_import$203(value);
 		case 'labeled':
@@ -78973,7 +79209,7 @@ const declaration_module_global$391_statements = (value: declaration_module_glob
 				return b.ambientDeclaration(declaration_function_signature$307(withoutFlags(value, ['ambient'])));
 			throw new Error("declaration.function.signature: no seat of statements's seats sets the modifiers it states");
 		}
-		case 'alias':
+		case 'import.alias':
 		case 'declaration.import.alias':
 			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
 				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$494(value);
@@ -79007,6 +79243,13 @@ const declaration_module_global$391_statements = (value: declaration_module_glob
 				throw new Error('portable build: declaration.module.global needs ambient in its $modifiers');
 			return b.ambientDeclaration(declaration_module_global$391(withoutFlags(value, ['ambient'])));
 		}
+		case 'type.alias':
+		case 'declaration.type.alias': {
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_alias$327(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
+				return b.ambientDeclaration(declaration_type_alias$327(withoutFlags(value, ['ambient'])));
+			throw new Error("declaration.type.alias: no seat of statements's seats sets the modifiers it states");
+		}
 		case 'type.class':
 		case 'declaration.type.class':
 			if ((value.$modifiers ?? []).includes('abstract') && value.name !== undefined) {
@@ -79034,13 +79277,6 @@ const declaration_module_global$391_statements = (value: declaration_module_glob
 			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_type_interface$322(withoutFlags(value, ['ambient'])));
 			throw new Error("declaration.type.interface: no seat of statements's seats sets the modifiers it states");
-		}
-		case 'type_alias':
-		case 'declaration.type.type_alias': {
-			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_type_alias$327(value);
-			if ((value.$modifiers ?? []).includes('ambient'))
-				return b.ambientDeclaration(declaration_type_type_alias$327(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.type.type_alias: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'variable':
 		case 'declaration.variable':
@@ -79225,6 +79461,9 @@ const declaration_module_global$391_statements = (value: declaration_module_glob
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return b.expressionStatement(expression_call_construct_bare$262(value));
+		case 'call.import':
+		case 'expression.call.import':
+			return b.expressionStatement(expression_call_import$436(value));
 		case 'call.member':
 		case 'expression.call.member':
 			return b.expressionStatement(expression_call_member$436(value));
@@ -79393,14 +79632,6 @@ const declaration_module_global$391_statements = (value: declaration_module_glob
 		case 'export':
 		case 'statement.export':
 			if (
-				value.module !== undefined &&
-				value.attributes === undefined &&
-				value.declaration === undefined &&
-				value.name === undefined &&
-				value.names === undefined
-			)
-				return statement_export$507(value);
-			if (
 				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
@@ -79417,10 +79648,23 @@ const declaration_module_global$391_statements = (value: declaration_module_glob
 			)
 				return statement_export$435(value);
 			if (
+				value.module !== undefined &&
+				value.declaration === undefined &&
+				value.name === undefined &&
+				value.names === undefined
+			)
+				return statement_export$507(value);
+			if (
+				value.declaration !== undefined &&
+				value.module === undefined &&
+				value.name === undefined &&
+				value.names === undefined
+			)
+				return statement_export$510(value);
+			if (
 				(value.names ?? []).every((item) => [395].includes(statement_export$505_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
-				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
@@ -79430,12 +79674,11 @@ const declaration_module_global$391_statements = (value: declaration_module_glob
 				(value.names ?? []).every((item) => [197].includes(statement_export$506_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
-				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$506(value);
-			return statement_export$510(value);
+			return unbuilt('declaration.module.global.statements', value);
 		case 'export.assignment':
 		case 'statement.export.assignment':
 			if ((value.$modifiers ?? []).includes('equals') && value.value !== undefined && value.attributes === undefined)
@@ -79447,7 +79690,6 @@ const declaration_module_global$391_statements = (value: declaration_module_glob
 		case 'if':
 		case 'statement.if':
 			return statement_if$218(value);
-		case 'import':
 		case 'statement.import':
 			return statement_import$203(value);
 		case 'labeled':
@@ -79753,6 +79995,9 @@ const declaration_parameter$330_default = (value: declaration_parameter$331_330_
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -80420,6 +80665,9 @@ const declaration_parameter$331_default = (value: declaration_parameter$331_330_
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -81403,6 +81651,9 @@ const declaration_parameter$481_default = (value: declaration_parameter$331_330_
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -82074,6 +82325,9 @@ const declaration_parameter_private$330_default = (
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -82745,6 +82999,9 @@ const declaration_parameter_private$331_default = (
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -83732,6 +83989,9 @@ const declaration_parameter_private$481_default = (
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -84403,6 +84663,9 @@ const declaration_parameter_protected$330_default = (
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -85074,6 +85337,9 @@ const declaration_parameter_protected$331_default = (
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -86063,6 +86329,9 @@ const declaration_parameter_protected$481_default = (
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -86732,6 +87001,9 @@ const declaration_parameter_public$330_default = (value: declaration_parameter_p
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -87401,6 +87673,9 @@ const declaration_parameter_public$331_default = (value: declaration_parameter_p
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -88386,6 +88661,9 @@ const declaration_parameter_public$481_default = (value: declaration_parameter_p
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -89053,6 +89331,9 @@ const declaration_parameter_receiver$517_default = (value: declaration_parameter
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -89446,6 +89727,286 @@ const declaration_parameter_receiver$517_type = (value: declaration_parameter_re
 			return unbuilt('declaration.parameter.receiver.type', value);
 		default:
 			return unbuilt('declaration.parameter.receiver.type', value);
+	}
+};
+type declaration_type_alias$327_name$Item = _I10;
+const declaration_type_alias$327_name = (value: declaration_type_alias$327_name$Item) => {
+	if (typeof value === 'string') {
+		if (
+			/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+				value
+			)
+		)
+			return b.identifier(admittedWord(value, refusedWords0, 'TypeAliasDeclaration.name'));
+		return b.identifier(admittedWord(value, refusedWords0, 'TypeAliasDeclaration.name'));
+	}
+	if (typeof value === 'number') {
+		return unnumbered('declaration.type.alias.name', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [1])) return value;
+		return unseated('declaration.type.alias.name', value);
+	}
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.alias.name', value);
+	switch (value.$path) {
+		case 'identifier':
+		case 'identifier.simple':
+			return identifier_simple$1(admittedStructure(value, refusedWords0, 'TypeAliasDeclaration.name'));
+		default:
+			return unbuilt('declaration.type.alias.name', value);
+	}
+};
+type declaration_type_alias$327_typeParameters$item$Item = _I14;
+const declaration_type_alias$327_typeParameters$item = (value: declaration_type_alias$Slots['typeParameters']) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.type.alias.typeParameters', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered('declaration.type.alias.typeParameters', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [366])) return value;
+		return unseated('declaration.type.alias.typeParameters', value);
+	}
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.alias.typeParameters', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.type.alias.typeParameters', value);
+		case 'declaration.type_parameter':
+			return declaration_type_parameter$366(value);
+		default:
+			return unbuilt('declaration.type.alias.typeParameters', value);
+	}
+};
+type declaration_type_alias$327_value$Item = _I3;
+const declaration_type_alias$327_value = (value: declaration_type_alias$Slots['value']) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case 'any':
+				return 58;
+			case 'bigint':
+				return 72;
+			case 'boolean':
+				return 60;
+			case 'const':
+				return 12;
+			case 'never':
+				return 129;
+			case 'number':
+				return 59;
+			case 'object':
+				return 63;
+			case 'string':
+				return 61;
+			case 'symbol':
+				return 62;
+			case 'this':
+				return 555;
+			case 'unique symbol':
+				return 127;
+			case 'unknown':
+				return 128;
+			case 'void':
+				return 39;
+			default:
+				if (
+					/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+						value
+					)
+				)
+					return b.identifier(admittedWord(value, refusedWords0, 'TypeAliasDeclaration.value'));
+				return b.identifier(admittedWord(value, refusedWords0, 'TypeAliasDeclaration.value'));
+		}
+	}
+	if (typeof value === 'bigint') {
+		return b.literalType(literal_number$146({ $path: 'literal.number', $value: value }));
+	}
+	if (typeof value === 'number') {
+		if (Number.isSafeInteger(value)) {
+			return b.literalType(literal_number$140({ $path: 'literal.number', $value: value }));
+		}
+		return b.literalType(literal_number$136({ $path: 'literal.number', $value: value }));
+	}
+	if (typeof value === 'boolean') {
+		if (value === true)
+			return b.literalType(literal_boolean_true$286({ $path: 'literal.boolean.true', $value: value }));
+		if (value === false)
+			return b.literalType(literal_boolean_false$287({ $path: 'literal.boolean.false', $value: value }));
+	}
+	if (isNode(value)) {
+		if (
+			seated(
+				value,
+				[
+					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 321, 336, 342, 343, 345, 346, 347, 348, 354, 355, 356,
+					359, 360, 362, 371, 372, 373, 374, 375, 376, 405, 410, 456, 458, 555
+				]
+			)
+		)
+			return value;
+		if (
+			seated(
+				value,
+				[117, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 278, 282, 286, 287, 288, 423, 424, 439, 440]
+			)
+		)
+			return b.literalType(value);
+		if (seated(value, [249])) return value;
+		return unseated('declaration.type.alias.value', value);
+	}
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.alias.value', value);
+	switch (value.$path) {
+		case 'qualified':
+		case 'identifier.qualified':
+			return identifier_qualified$321(value);
+		case 'simple':
+		case 'identifier':
+		case 'identifier.simple':
+			return identifier_simple$1(admittedStructure(value, refusedWords0, 'TypeAliasDeclaration.value'));
+		case 'false':
+		case 'literal.boolean.false':
+			return b.literalType(literal_boolean_false$287(value));
+		case 'true':
+		case 'literal.boolean.true':
+			return b.literalType(literal_boolean_true$286(value));
+		case 'null':
+		case 'literal.null':
+			return b.literalType(literal_null$288(value));
+		case 'undefined':
+		case 'literal.null.undefined':
+			return b.literalType(literal_null_undefined$117(value));
+		case 'float':
+		case 'literal.number.float':
+			return b.literalType(literal_number_float$136(value));
+		case 'leading_point':
+		case 'literal.number.float.leading_point':
+			return b.literalType(literal_number_float_leading_point$137(value));
+		case 'scientific':
+		case 'literal.number.float.scientific':
+			return b.literalType(literal_number_float_scientific$138(value));
+		case 'integer':
+		case 'literal.number.integer':
+			return b.literalType(literal_number_integer$140(value));
+		case 'big':
+		case 'literal.number.integer.big':
+			return b.literalType(literal_number_integer_big$146(value));
+		case 'big.binary':
+		case 'literal.number.integer.big.binary':
+			return b.literalType(literal_number_integer_big_binary$144(value));
+		case 'big.hex':
+		case 'literal.number.integer.big.hex':
+			return b.literalType(literal_number_integer_big_hex$143(value));
+		case 'big.octal':
+		case 'literal.number.integer.big.octal':
+			return b.literalType(literal_number_integer_big_octal$145(value));
+		case 'integer.binary':
+		case 'literal.number.integer.binary':
+			return b.literalType(literal_number_integer_binary$141(value));
+		case 'integer.hex':
+		case 'literal.number.integer.hex':
+			return b.literalType(literal_number_integer_hex$135(value));
+		case 'integer.octal':
+		case 'literal.number.integer.octal':
+			return b.literalType(literal_number_integer_octal$142(value));
+		case 'negative':
+		case 'literal.number.negative':
+			return literal_number_negative$423$357(value);
+		case 'string':
+		case 'literal.string':
+			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
+				return b.literalType(literal_string$439(value));
+			return b.literalType(literal_string$440(value));
+		case 'type_parameter':
+		case 'type.declaration.type_parameter':
+			return type_declaration_type_parameter$346(value);
+		case 'and':
+		case 'type.expression.binary.logical.and':
+			return type_expression_binary_logical_and$458(value);
+		case 'or':
+		case 'type.expression.binary.logical.or':
+			return type_expression_binary_logical_or$456(value);
+		case 'import':
+		case 'type.expression.call.import':
+			return type_expression_call_import$405(value);
+		case 'list':
+		case 'type.expression.collection.list':
+			return type_expression_collection_list$371(value);
+		case 'object':
+		case 'type.expression.collection.object':
+			return type_expression_collection_object$362(value);
+		case 'tuple':
+		case 'type.expression.collection.tuple':
+			return type_expression_collection_tuple$372(value);
+		case 'map':
+		case 'type.expression.comprehension.map':
+			return type_expression_comprehension_map$410(value);
+		case 'mutable':
+		case 'type.expression.comprehension.map.mutable':
+			return type_expression_comprehension_map_mutable$410(value);
+		case 'mutable.optional':
+		case 'type.expression.comprehension.map.mutable.optional':
+			return type_expression_comprehension_map_mutable_optional$410(value);
+		case 'mutable.required':
+		case 'type.expression.comprehension.map.mutable.required':
+			return type_expression_comprehension_map_mutable_required$410(value);
+		case 'map.optional':
+		case 'type.expression.comprehension.map.optional':
+			return type_expression_comprehension_map_optional$410(value);
+		case 'map.readonly':
+		case 'type.expression.comprehension.map.readonly':
+			return type_expression_comprehension_map_readonly$410(value);
+		case 'readonly.optional':
+		case 'type.expression.comprehension.map.readonly.optional':
+			return type_expression_comprehension_map_readonly_optional$410(value);
+		case 'readonly.required':
+		case 'type.expression.comprehension.map.readonly.required':
+			return type_expression_comprehension_map_readonly_required$410(value);
+		case 'map.required':
+		case 'type.expression.comprehension.map.required':
+			return type_expression_comprehension_map_required$410(value);
+		case 'conditional':
+		case 'type.expression.conditional':
+			return type_expression_conditional$347(value);
+		case 'function':
+		case 'type.expression.function':
+			return type_expression_function$376(value);
+		case 'constructor':
+		case 'type.expression.function.constructor':
+			return type_expression_function_constructor$342(value);
+		case 'instantiation':
+		case 'type.expression.instantiation':
+			return type_expression_instantiation$348(value);
+		case 'parenthesized':
+		case 'type.expression.parenthesized':
+			return type_expression_parenthesized$359(value);
+		case 'subscript':
+		case 'type.expression.subscript':
+			return type_expression_subscript$356(value);
+		case 'keyof':
+		case 'type.expression.unary.keyof':
+			return type_expression_unary_keyof$355(value);
+		case 'unary.readonly':
+		case 'type.expression.unary.readonly':
+			return type_expression_unary_readonly$373(value);
+		case 'typeof':
+		case 'type.expression.unary.typeof':
+			return type_expression_unary_typeof$354(value);
+		case 'template':
+		case 'type.template':
+			return type_template$345(value);
+		case 'literal.number':
+			if (typeof value.$value === 'bigint') {
+				return b.literalType(literal_number$146({ $path: 'literal.number', $value: value.$value }));
+			}
+			if (typeof value.$value === 'number') {
+				if (Number.isSafeInteger(value.$value)) {
+					return b.literalType(literal_number$140({ $path: 'literal.number', $value: value.$value }));
+				}
+				return b.literalType(literal_number$136({ $path: 'literal.number', $value: value.$value }));
+			}
+			return unbuilt('declaration.type.alias.value', value);
+		default:
+			return unbuilt('declaration.type.alias.value', value);
 	}
 };
 type declaration_type_class$251_attributes$Item = _I18;
@@ -92015,288 +92576,6 @@ const declaration_type_parameter$366_name = (value: declaration_type_parameter$3
 			return unbuilt('declaration.type_parameter.name', value);
 	}
 };
-type declaration_type_type_alias$327_name$Item = _I10;
-const declaration_type_type_alias$327_name = (value: declaration_type_type_alias$327_name$Item) => {
-	if (typeof value === 'string') {
-		if (
-			/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-				value
-			)
-		)
-			return b.identifier(admittedWord(value, refusedWords0, 'TypeAliasDeclaration.name'));
-		return b.identifier(admittedWord(value, refusedWords0, 'TypeAliasDeclaration.name'));
-	}
-	if (typeof value === 'number') {
-		return unnumbered('declaration.type.type_alias.name', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [1])) return value;
-		return unseated('declaration.type.type_alias.name', value);
-	}
-	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.type_alias.name', value);
-	switch (value.$path) {
-		case 'identifier':
-		case 'identifier.simple':
-			return identifier_simple$1(admittedStructure(value, refusedWords0, 'TypeAliasDeclaration.name'));
-		default:
-			return unbuilt('declaration.type.type_alias.name', value);
-	}
-};
-type declaration_type_type_alias$327_typeParameters$item$Item = _I14;
-const declaration_type_type_alias$327_typeParameters$item = (
-	value: declaration_type_type_alias$Slots['typeParameters']
-) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.type.type_alias.typeParameters', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered('declaration.type.type_alias.typeParameters', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [366])) return value;
-		return unseated('declaration.type.type_alias.typeParameters', value);
-	}
-	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.type_alias.typeParameters', value);
-	switch (value.$path) {
-		case undefined:
-			if (Array.isArray(value)) return unbuilt('declaration.type.type_alias.typeParameters', value);
-		case 'declaration.type_parameter':
-			return declaration_type_parameter$366(value);
-		default:
-			return unbuilt('declaration.type.type_alias.typeParameters', value);
-	}
-};
-type declaration_type_type_alias$327_value$Item = _I3;
-const declaration_type_type_alias$327_value = (value: declaration_type_type_alias$Slots['value']) => {
-	if (typeof value === 'string') {
-		switch (value) {
-			case 'any':
-				return 58;
-			case 'bigint':
-				return 72;
-			case 'boolean':
-				return 60;
-			case 'const':
-				return 12;
-			case 'never':
-				return 129;
-			case 'number':
-				return 59;
-			case 'object':
-				return 63;
-			case 'string':
-				return 61;
-			case 'symbol':
-				return 62;
-			case 'this':
-				return 555;
-			case 'unique symbol':
-				return 127;
-			case 'unknown':
-				return 128;
-			case 'void':
-				return 39;
-			default:
-				if (
-					/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
-						value
-					)
-				)
-					return b.identifier(admittedWord(value, refusedWords0, 'TypeAliasDeclaration.value'));
-				return b.identifier(admittedWord(value, refusedWords0, 'TypeAliasDeclaration.value'));
-		}
-	}
-	if (typeof value === 'bigint') {
-		return b.literalType(literal_number$146({ $path: 'literal.number', $value: value }));
-	}
-	if (typeof value === 'number') {
-		if (Number.isSafeInteger(value)) {
-			return b.literalType(literal_number$140({ $path: 'literal.number', $value: value }));
-		}
-		return b.literalType(literal_number$136({ $path: 'literal.number', $value: value }));
-	}
-	if (typeof value === 'boolean') {
-		if (value === true)
-			return b.literalType(literal_boolean_true$286({ $path: 'literal.boolean.true', $value: value }));
-		if (value === false)
-			return b.literalType(literal_boolean_false$287({ $path: 'literal.boolean.false', $value: value }));
-	}
-	if (isNode(value)) {
-		if (
-			seated(
-				value,
-				[
-					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 321, 336, 342, 343, 345, 346, 347, 348, 354, 355, 356,
-					359, 360, 362, 371, 372, 373, 374, 375, 376, 405, 410, 456, 458, 555
-				]
-			)
-		)
-			return value;
-		if (
-			seated(
-				value,
-				[117, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 278, 282, 286, 287, 288, 423, 424, 439, 440]
-			)
-		)
-			return b.literalType(value);
-		if (seated(value, [249])) return value;
-		return unseated('declaration.type.type_alias.value', value);
-	}
-	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.type_alias.value', value);
-	switch (value.$path) {
-		case 'qualified':
-		case 'identifier.qualified':
-			return identifier_qualified$321(value);
-		case 'simple':
-		case 'identifier':
-		case 'identifier.simple':
-			return identifier_simple$1(admittedStructure(value, refusedWords0, 'TypeAliasDeclaration.value'));
-		case 'false':
-		case 'literal.boolean.false':
-			return b.literalType(literal_boolean_false$287(value));
-		case 'true':
-		case 'literal.boolean.true':
-			return b.literalType(literal_boolean_true$286(value));
-		case 'null':
-		case 'literal.null':
-			return b.literalType(literal_null$288(value));
-		case 'undefined':
-		case 'literal.null.undefined':
-			return b.literalType(literal_null_undefined$117(value));
-		case 'float':
-		case 'literal.number.float':
-			return b.literalType(literal_number_float$136(value));
-		case 'leading_point':
-		case 'literal.number.float.leading_point':
-			return b.literalType(literal_number_float_leading_point$137(value));
-		case 'scientific':
-		case 'literal.number.float.scientific':
-			return b.literalType(literal_number_float_scientific$138(value));
-		case 'integer':
-		case 'literal.number.integer':
-			return b.literalType(literal_number_integer$140(value));
-		case 'big':
-		case 'literal.number.integer.big':
-			return b.literalType(literal_number_integer_big$146(value));
-		case 'big.binary':
-		case 'literal.number.integer.big.binary':
-			return b.literalType(literal_number_integer_big_binary$144(value));
-		case 'big.hex':
-		case 'literal.number.integer.big.hex':
-			return b.literalType(literal_number_integer_big_hex$143(value));
-		case 'big.octal':
-		case 'literal.number.integer.big.octal':
-			return b.literalType(literal_number_integer_big_octal$145(value));
-		case 'integer.binary':
-		case 'literal.number.integer.binary':
-			return b.literalType(literal_number_integer_binary$141(value));
-		case 'integer.hex':
-		case 'literal.number.integer.hex':
-			return b.literalType(literal_number_integer_hex$135(value));
-		case 'integer.octal':
-		case 'literal.number.integer.octal':
-			return b.literalType(literal_number_integer_octal$142(value));
-		case 'negative':
-		case 'literal.number.negative':
-			return literal_number_negative$423$357(value);
-		case 'string':
-		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
-				return b.literalType(literal_string$439(value));
-			return b.literalType(literal_string$440(value));
-		case 'type_parameter':
-		case 'type.declaration.type_parameter':
-			return type_declaration_type_parameter$346(value);
-		case 'and':
-		case 'type.expression.binary.logical.and':
-			return type_expression_binary_logical_and$458(value);
-		case 'or':
-		case 'type.expression.binary.logical.or':
-			return type_expression_binary_logical_or$456(value);
-		case 'import':
-		case 'type.expression.call.import':
-			return type_expression_call_import$405(value);
-		case 'list':
-		case 'type.expression.collection.list':
-			return type_expression_collection_list$371(value);
-		case 'object':
-		case 'type.expression.collection.object':
-			return type_expression_collection_object$362(value);
-		case 'tuple':
-		case 'type.expression.collection.tuple':
-			return type_expression_collection_tuple$372(value);
-		case 'map':
-		case 'type.expression.comprehension.map':
-			return type_expression_comprehension_map$410(value);
-		case 'mutable':
-		case 'type.expression.comprehension.map.mutable':
-			return type_expression_comprehension_map_mutable$410(value);
-		case 'mutable.optional':
-		case 'type.expression.comprehension.map.mutable.optional':
-			return type_expression_comprehension_map_mutable_optional$410(value);
-		case 'mutable.required':
-		case 'type.expression.comprehension.map.mutable.required':
-			return type_expression_comprehension_map_mutable_required$410(value);
-		case 'map.optional':
-		case 'type.expression.comprehension.map.optional':
-			return type_expression_comprehension_map_optional$410(value);
-		case 'map.readonly':
-		case 'type.expression.comprehension.map.readonly':
-			return type_expression_comprehension_map_readonly$410(value);
-		case 'readonly.optional':
-		case 'type.expression.comprehension.map.readonly.optional':
-			return type_expression_comprehension_map_readonly_optional$410(value);
-		case 'readonly.required':
-		case 'type.expression.comprehension.map.readonly.required':
-			return type_expression_comprehension_map_readonly_required$410(value);
-		case 'map.required':
-		case 'type.expression.comprehension.map.required':
-			return type_expression_comprehension_map_required$410(value);
-		case 'conditional':
-		case 'type.expression.conditional':
-			return type_expression_conditional$347(value);
-		case 'function':
-		case 'type.expression.function':
-			return type_expression_function$376(value);
-		case 'constructor':
-		case 'type.expression.function.constructor':
-			return type_expression_function_constructor$342(value);
-		case 'instantiation':
-		case 'type.expression.instantiation':
-			return type_expression_instantiation$348(value);
-		case 'parenthesized':
-		case 'type.expression.parenthesized':
-			return type_expression_parenthesized$359(value);
-		case 'subscript':
-		case 'type.expression.subscript':
-			return type_expression_subscript$356(value);
-		case 'keyof':
-		case 'type.expression.unary.keyof':
-			return type_expression_unary_keyof$355(value);
-		case 'unary.readonly':
-		case 'type.expression.unary.readonly':
-			return type_expression_unary_readonly$373(value);
-		case 'typeof':
-		case 'type.expression.unary.typeof':
-			return type_expression_unary_typeof$354(value);
-		case 'template':
-		case 'type.template':
-			return type_template$345(value);
-		case 'literal.number':
-			if (typeof value.$value === 'bigint') {
-				return b.literalType(literal_number$146({ $path: 'literal.number', $value: value.$value }));
-			}
-			if (typeof value.$value === 'number') {
-				if (Number.isSafeInteger(value.$value)) {
-					return b.literalType(literal_number$140({ $path: 'literal.number', $value: value.$value }));
-				}
-				return b.literalType(literal_number$136({ $path: 'literal.number', $value: value.$value }));
-			}
-			return unbuilt('declaration.type.type_alias.value', value);
-		default:
-			return unbuilt('declaration.type.type_alias.value', value);
-	}
-};
 type declaration_variable$214_declarators$Item = _I32;
 const declaration_variable$214_declarators = (value: declaration_variable$214$Slots['declarators']) => {
 	if (typeof value === 'string') {
@@ -92839,6 +93118,9 @@ const declaration_variable$446_value = (value: declaration_variable$447_446$Slot
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -93955,6 +94237,9 @@ const declaration_variable_pattern$446_value = (value: declaration_variable_patt
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -94631,6 +94916,9 @@ const element_pair$298_value = (value: element_pair$Slots['value']) => {
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -95020,6 +95308,9 @@ const element_pair$476_value = (value: element_pair$476$Slots['value']) => {
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -95373,6 +95664,9 @@ const element_spread$272_expression = (value: element_spread$Slots['expression']
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -96014,6 +96308,9 @@ const expression_assignment$267_right = (value: expression_assignment$Slots['rig
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -96407,6 +96704,9 @@ const expression_assignment_compound_add$269_right = (value: expression_assignme
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -96800,6 +97100,9 @@ const expression_assignment_compound_and$269_right = (value: expression_assignme
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -97202,6 +97505,9 @@ const expression_assignment_compound_bitwise_and$269_right = (
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -97604,6 +97910,9 @@ const expression_assignment_compound_bitwise_or$269_right = (
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -98006,6 +98315,9 @@ const expression_assignment_compound_bitwise_xor$269_right = (
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -98408,6 +98720,9 @@ const expression_assignment_compound_coalesce$269_right = (
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -98803,6 +99118,9 @@ const expression_assignment_compound_divide$269_right = (
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -99205,6 +99523,9 @@ const expression_assignment_compound_exponent$269_right = (
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -99600,6 +99921,9 @@ const expression_assignment_compound_modulo$269_right = (
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -100002,6 +100326,9 @@ const expression_assignment_compound_multiply$269_right = (
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -100395,6 +100722,9 @@ const expression_assignment_compound_or$269_right = (value: expression_assignmen
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -100797,6 +101127,9 @@ const expression_assignment_compound_shift_left$269_right = (
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -101199,6 +101532,9 @@ const expression_assignment_compound_shift_right$269_right = (
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -101601,6 +101937,9 @@ const expression_assignment_compound_shift_right_unsigned$269_right = (
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -102003,6 +102342,9 @@ const expression_assignment_compound_subtract$269_right = (
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -102356,6 +102698,9 @@ const expression_await$263_expression = (value: expression_await$Slots['expressi
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -102709,6 +103054,9 @@ const expression_binary_arithmetic_add$426_left = (value: expression_binary_arit
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -103062,6 +103410,9 @@ const expression_binary_arithmetic_add$426_right = (value: expression_binary_ari
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -103415,6 +103766,9 @@ const expression_binary_arithmetic_divide$426_left = (value: expression_binary_a
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -103768,6 +104122,9 @@ const expression_binary_arithmetic_divide$426_right = (value: expression_binary_
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -104121,6 +104478,9 @@ const expression_binary_arithmetic_exponent$426_left = (value: expression_binary
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -104476,6 +104836,9 @@ const expression_binary_arithmetic_exponent$426_right = (
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -104829,6 +105192,9 @@ const expression_binary_arithmetic_modulo$426_left = (value: expression_binary_a
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -105182,6 +105548,9 @@ const expression_binary_arithmetic_modulo$426_right = (value: expression_binary_
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -105535,6 +105904,9 @@ const expression_binary_arithmetic_multiply$426_left = (value: expression_binary
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -105890,6 +106262,9 @@ const expression_binary_arithmetic_multiply$426_right = (
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -106243,6 +106618,9 @@ const expression_binary_arithmetic_subtract$426_left = (value: expression_binary
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -106598,6 +106976,9 @@ const expression_binary_arithmetic_subtract$426_right = (
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -106951,6 +107332,9 @@ const expression_binary_bitwise_and$426_left = (value: expression_binary_bitwise
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -107304,6 +107688,9 @@ const expression_binary_bitwise_and$426_right = (value: expression_binary_bitwis
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -107657,6 +108044,9 @@ const expression_binary_bitwise_or$426_left = (value: expression_binary_bitwise_
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -108010,6 +108400,9 @@ const expression_binary_bitwise_or$426_right = (value: expression_binary_bitwise
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -108363,6 +108756,9 @@ const expression_binary_bitwise_xor$426_left = (value: expression_binary_bitwise
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -108716,6 +109112,9 @@ const expression_binary_bitwise_xor$426_right = (value: expression_binary_bitwis
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -109069,6 +109468,9 @@ const expression_binary_coalesce$426_left = (value: expression_binary_coalesce$S
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -109422,6 +109824,9 @@ const expression_binary_coalesce$426_right = (value: expression_binary_coalesce$
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -109775,6 +110180,9 @@ const expression_binary_comparison_equal$426_left = (value: expression_binary_co
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -110128,6 +110536,9 @@ const expression_binary_comparison_equal$426_right = (value: expression_binary_c
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -110481,6 +110892,9 @@ const expression_binary_comparison_greater$426_left = (value: expression_binary_
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -110834,6 +111248,9 @@ const expression_binary_comparison_greater$426_right = (value: expression_binary
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -111190,6 +111607,9 @@ const expression_binary_comparison_greater_equal$426_left = (
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -111546,6 +111966,9 @@ const expression_binary_comparison_greater_equal$426_right = (
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -111899,6 +112322,9 @@ const expression_binary_comparison_less$426_left = (value: expression_binary_com
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -112252,6 +112678,9 @@ const expression_binary_comparison_less$426_right = (value: expression_binary_co
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -112608,6 +113037,9 @@ const expression_binary_comparison_less_equal$426_left = (
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -112964,6 +113396,9 @@ const expression_binary_comparison_less_equal$426_right = (
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -113320,6 +113755,9 @@ const expression_binary_comparison_loose_equal$426_left = (
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -113676,6 +114114,9 @@ const expression_binary_comparison_loose_equal$426_right = (
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -114032,6 +114473,9 @@ const expression_binary_comparison_loose_not_equal$426_left = (
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -114388,6 +114832,9 @@ const expression_binary_comparison_loose_not_equal$426_right = (
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -114743,6 +115190,9 @@ const expression_binary_comparison_not_equal$426_left = (
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -115099,6 +115549,9 @@ const expression_binary_comparison_not_equal$426_right = (
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -115452,6 +115905,9 @@ const expression_binary_logical_and$426_left = (value: expression_binary_logical
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -115805,6 +116261,9 @@ const expression_binary_logical_and$426_right = (value: expression_binary_logica
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -116158,6 +116617,9 @@ const expression_binary_logical_or$426_left = (value: expression_binary_logical_
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -116511,6 +116973,9 @@ const expression_binary_logical_or$426_right = (value: expression_binary_logical
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -116864,6 +117329,9 @@ const expression_binary_membership_in$425_left = (value: expression_binary_membe
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -117217,6 +117685,9 @@ const expression_binary_membership_in$425_right = (value: expression_binary_memb
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -117573,6 +118044,9 @@ const expression_binary_membership_instanceof$426_left = (
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -117929,6 +118403,9 @@ const expression_binary_membership_instanceof$426_right = (
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -118282,6 +118759,9 @@ const expression_binary_shift_left$426_count = (value: expression_binary_shift_l
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -118635,6 +119115,9 @@ const expression_binary_shift_left$426_operand = (value: expression_binary_shift
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -118988,6 +119471,9 @@ const expression_binary_shift_right$426_count = (value: expression_binary_shift_
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -119341,6 +119827,9 @@ const expression_binary_shift_right$426_operand = (value: expression_binary_shif
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -119697,6 +120186,9 @@ const expression_binary_shift_right_unsigned$426_count = (
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -120053,6 +120545,9 @@ const expression_binary_shift_right_unsigned$426_operand = (
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -120411,6 +120906,9 @@ const expression_call$436_arguments = (value: expression_call$Slots['arguments']
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return b.arguments(expression_call_construct_bare$262(value));
+		case 'import':
+		case 'expression.call.import':
+			return b.arguments(expression_call_import$436(value));
 		case 'call.member':
 		case 'expression.call.member':
 			return b.arguments(expression_call_member$436(value));
@@ -120768,6 +121266,9 @@ const expression_call$436_arguments$item = (value: expression_call$Slots['argume
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -120932,8 +121433,6 @@ type expression_call$436_callee$Item = _I39;
 const expression_call$436_callee = (value: expression_call$Slots['callee']) => {
 	if (typeof value === 'string') {
 		switch (value) {
-			case 'import':
-				return 202;
 			case 'import.meta':
 				return 449;
 			case 'new.target':
@@ -120973,8 +121472,8 @@ const expression_call$436_callee = (value: expression_call$Slots['callee']) => {
 			seated(
 				value,
 				[
-					1, 117, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 202, 239, 243, 247, 250, 253, 255, 261,
-					262, 265, 278, 279, 281, 282, 283, 284, 285, 286, 287, 288, 304, 424, 436, 437, 438, 439, 440, 448, 449
+					1, 117, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 239, 243, 247, 250, 253, 255, 261, 262,
+					265, 278, 279, 281, 282, 283, 284, 285, 286, 287, 288, 304, 424, 436, 437, 438, 439, 440, 448, 449
 				]
 			)
 		)
@@ -120999,6 +121498,9 @@ const expression_call$436_callee = (value: expression_call$Slots['callee']) => {
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -121533,6 +122035,9 @@ const expression_call$438_arguments = (value: expression_call$Slots['arguments']
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return b.arguments(expression_call_construct_bare$262(value));
+		case 'import':
+		case 'expression.call.import':
+			return b.arguments(expression_call_import$436(value));
 		case 'call.member':
 		case 'expression.call.member':
 			return b.arguments(expression_call_member$436(value));
@@ -121890,6 +122395,9 @@ const expression_call$438_arguments$item = (value: expression_call$Slots['argume
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -122109,6 +122617,9 @@ const expression_call$438_callee = (value: expression_call$Slots['callee']) => {
 			)
 				return expression_call$438(value);
 			return expression_call$436(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -122642,6 +123153,9 @@ const expression_call_construct$262_arguments$item = (value: expression_call_con
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -122868,6 +123382,9 @@ const expression_call_construct$262_callee = (value: expression_call_construct$S
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -123270,6 +123787,9 @@ const expression_call_construct_bare$262_callee = (value: expression_call_constr
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -123609,6 +124129,958 @@ const expression_call_construct_bare$262_typeArguments$item = (
 			return unbuilt('expression.call.construct.bare.typeArguments', value);
 	}
 };
+type expression_call_import$436_arguments$Item = _I0;
+const expression_call_import$436_arguments = (value: expression_call_import$Slots['arguments']) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case 'import.meta':
+				return b.arguments(449);
+			case 'new.target':
+				return b.arguments(448);
+			case 'super':
+				return b.arguments(285);
+			case 'this':
+				return b.arguments(284);
+			default:
+				if (
+					/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+						value
+					)
+				)
+					return b.arguments(b.identifier(admittedWord(value, refusedWords0, 'Arguments.elements')));
+				return b.arguments(b.identifier(admittedWord(value, refusedWords0, 'Arguments.elements')));
+		}
+	}
+	if (typeof value === 'bigint') {
+		return b.arguments(literal_number$146({ $path: 'literal.number', $value: value }));
+	}
+	if (typeof value === 'number') {
+		if (Number.isSafeInteger(value)) {
+			return b.arguments(literal_number$140({ $path: 'literal.number', $value: value }));
+		}
+		return b.arguments(literal_number$136({ $path: 'literal.number', $value: value }));
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return b.arguments(literal_boolean_true$286({ $path: 'literal.boolean.true', $value: value }));
+		if (value === false)
+			return b.arguments(literal_boolean_false$287({ $path: 'literal.boolean.false', $value: value }));
+	}
+	if (isNode(value)) {
+		if (
+			seated(
+				value,
+				[
+					1, 117, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 239, 240, 241, 242, 243, 247, 250, 253,
+					255, 257, 261, 262, 263, 264, 265, 267, 269, 272, 273, 274, 275, 276, 278, 279, 281, 282, 283, 284, 285, 286,
+					287, 288, 304, 308, 309, 310, 311, 424, 425, 426, 436, 437, 438, 439, 440, 441, 442, 448, 449
+				]
+			)
+		)
+			return b.arguments(value);
+		return unseated('expression.call.import.arguments', value);
+	}
+	if (value === null || typeof value !== 'object') return unbuilt('expression.call.import.arguments', value);
+	switch (value.$path) {
+		case 'spread':
+		case 'element.spread':
+			return b.arguments(element_spread$272(value));
+		case 'assignment':
+		case 'expression.assignment':
+			return b.arguments(expression_assignment$267(value));
+		case 'compound.add':
+		case 'expression.assignment.compound.add':
+			return b.arguments(expression_assignment_compound_add$269(value));
+		case 'compound.and':
+		case 'expression.assignment.compound.and':
+			return b.arguments(expression_assignment_compound_and$269(value));
+		case 'bitwise_and':
+		case 'expression.assignment.compound.bitwise_and':
+			return b.arguments(expression_assignment_compound_bitwise_and$269(value));
+		case 'bitwise_or':
+		case 'expression.assignment.compound.bitwise_or':
+			return b.arguments(expression_assignment_compound_bitwise_or$269(value));
+		case 'bitwise_xor':
+		case 'expression.assignment.compound.bitwise_xor':
+			return b.arguments(expression_assignment_compound_bitwise_xor$269(value));
+		case 'compound.coalesce':
+		case 'expression.assignment.compound.coalesce':
+			return b.arguments(expression_assignment_compound_coalesce$269(value));
+		case 'compound.divide':
+		case 'expression.assignment.compound.divide':
+			return b.arguments(expression_assignment_compound_divide$269(value));
+		case 'compound.exponent':
+		case 'expression.assignment.compound.exponent':
+			return b.arguments(expression_assignment_compound_exponent$269(value));
+		case 'compound.modulo':
+		case 'expression.assignment.compound.modulo':
+			return b.arguments(expression_assignment_compound_modulo$269(value));
+		case 'compound.multiply':
+		case 'expression.assignment.compound.multiply':
+			return b.arguments(expression_assignment_compound_multiply$269(value));
+		case 'compound.or':
+		case 'expression.assignment.compound.or':
+			return b.arguments(expression_assignment_compound_or$269(value));
+		case 'shift_left':
+		case 'expression.assignment.compound.shift_left':
+			return b.arguments(expression_assignment_compound_shift_left$269(value));
+		case 'shift_right':
+		case 'expression.assignment.compound.shift_right':
+			return b.arguments(expression_assignment_compound_shift_right$269(value));
+		case 'shift_right_unsigned':
+		case 'expression.assignment.compound.shift_right_unsigned':
+			return b.arguments(expression_assignment_compound_shift_right_unsigned$269(value));
+		case 'compound.subtract':
+		case 'expression.assignment.compound.subtract':
+			return b.arguments(expression_assignment_compound_subtract$269(value));
+		case 'await':
+		case 'expression.await':
+			return b.arguments(expression_await$263(value));
+		case 'arithmetic.add':
+		case 'expression.binary.arithmetic.add':
+			return b.arguments(expression_binary_arithmetic_add$426(value));
+		case 'arithmetic.divide':
+		case 'expression.binary.arithmetic.divide':
+			return b.arguments(expression_binary_arithmetic_divide$426(value));
+		case 'arithmetic.exponent':
+		case 'expression.binary.arithmetic.exponent':
+			return b.arguments(expression_binary_arithmetic_exponent$426(value));
+		case 'arithmetic.modulo':
+		case 'expression.binary.arithmetic.modulo':
+			return b.arguments(expression_binary_arithmetic_modulo$426(value));
+		case 'arithmetic.multiply':
+		case 'expression.binary.arithmetic.multiply':
+			return b.arguments(expression_binary_arithmetic_multiply$426(value));
+		case 'arithmetic.subtract':
+		case 'expression.binary.arithmetic.subtract':
+			return b.arguments(expression_binary_arithmetic_subtract$426(value));
+		case 'bitwise.and':
+		case 'expression.binary.bitwise.and':
+			return b.arguments(expression_binary_bitwise_and$426(value));
+		case 'bitwise.or':
+		case 'expression.binary.bitwise.or':
+			return b.arguments(expression_binary_bitwise_or$426(value));
+		case 'xor':
+		case 'expression.binary.bitwise.xor':
+			return b.arguments(expression_binary_bitwise_xor$426(value));
+		case 'binary.coalesce':
+		case 'expression.binary.coalesce':
+			return b.arguments(expression_binary_coalesce$426(value));
+		case 'equal':
+		case 'expression.binary.comparison.equal':
+			return b.arguments(expression_binary_comparison_equal$426(value));
+		case 'greater':
+		case 'expression.binary.comparison.greater':
+			return b.arguments(expression_binary_comparison_greater$426(value));
+		case 'greater_equal':
+		case 'expression.binary.comparison.greater_equal':
+			return b.arguments(expression_binary_comparison_greater_equal$426(value));
+		case 'less':
+		case 'expression.binary.comparison.less':
+			return b.arguments(expression_binary_comparison_less$426(value));
+		case 'less_equal':
+		case 'expression.binary.comparison.less_equal':
+			return b.arguments(expression_binary_comparison_less_equal$426(value));
+		case 'loose_equal':
+		case 'expression.binary.comparison.loose_equal':
+			return b.arguments(expression_binary_comparison_loose_equal$426(value));
+		case 'loose_not_equal':
+		case 'expression.binary.comparison.loose_not_equal':
+			return b.arguments(expression_binary_comparison_loose_not_equal$426(value));
+		case 'not_equal':
+		case 'expression.binary.comparison.not_equal':
+			return b.arguments(expression_binary_comparison_not_equal$426(value));
+		case 'logical.and':
+		case 'expression.binary.logical.and':
+			return b.arguments(expression_binary_logical_and$426(value));
+		case 'logical.or':
+		case 'expression.binary.logical.or':
+			return b.arguments(expression_binary_logical_or$426(value));
+		case 'in':
+		case 'expression.binary.membership.in':
+			return b.arguments(expression_binary_membership_in$425(value));
+		case 'instanceof':
+		case 'expression.binary.membership.instanceof':
+			return b.arguments(expression_binary_membership_instanceof$426(value));
+		case 'left':
+		case 'expression.binary.shift.left':
+			return b.arguments(expression_binary_shift_left$426(value));
+		case 'right':
+		case 'expression.binary.shift.right':
+			return b.arguments(expression_binary_shift_right$426(value));
+		case 'right_unsigned':
+		case 'expression.binary.shift.right_unsigned':
+			return b.arguments(expression_binary_shift_right_unsigned$426(value));
+		case 'call':
+		case 'expression.call':
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
+				return b.arguments(expression_call$438(value));
+			return b.arguments(expression_call$436(value));
+		case 'construct':
+		case 'expression.call.construct':
+			if (value.arguments !== undefined && value.callee !== undefined)
+				return b.arguments(expression_call_construct$262(value));
+			return unbuilt('expression.call.import.arguments', value);
+		case 'bare':
+		case 'expression.call.construct.bare':
+			return b.arguments(expression_call_construct_bare$262(value));
+		case 'import':
+		case 'expression.call.import':
+			return b.arguments(expression_call_import$436(value));
+		case 'call.member':
+		case 'expression.call.member':
+			return b.arguments(expression_call_member$436(value));
+		case 'template':
+		case 'expression.call.template':
+			return b.arguments(expression_call_template$437(value));
+		case 'assertion':
+		case 'expression.cast.assertion':
+			return b.arguments(expression_cast_assertion$309(value));
+		case 'angle_bracket':
+		case 'expression.cast.assertion.angle_bracket':
+			return b.arguments(expression_cast_assertion_angle_bracket$308(value));
+		case 'non_null':
+		case 'expression.cast.non_null':
+			return b.arguments(expression_cast_non_null$304(value));
+		case 'satisfies':
+		case 'expression.cast.satisfies':
+			return b.arguments(expression_cast_satisfies$310(value));
+		case 'class':
+		case 'expression.class':
+			return b.arguments(expression_class$250(value));
+		case 'list':
+		case 'expression.collection.list':
+			return b.arguments(expression_collection_list$247(value));
+		case 'object':
+		case 'expression.collection.object':
+			return b.arguments(expression_collection_object$243(value));
+		case 'conditional':
+		case 'expression.conditional':
+			return b.arguments(expression_conditional$273(value));
+		case 'function':
+		case 'expression.function':
+			if ((value.$modifiers ?? []).includes('generator')) return b.arguments(expression_function$255(value));
+			return b.arguments(expression_function$253(value));
+		case 'instantiation':
+		case 'expression.instantiation':
+			return b.arguments(expression_instantiation$311(value));
+		case 'lambda':
+		case 'expression.lambda':
+			return b.arguments(expression_lambda$257(value));
+		case 'expression.member':
+			return b.arguments(expression_member$264(value));
+		case 'parenthesized':
+		case 'expression.parenthesized':
+			return b.arguments(expression_parenthesized$239(value));
+		case 'subscript':
+		case 'expression.subscript':
+			return b.arguments(expression_subscript$265(value));
+		case 'bitwise_not':
+		case 'expression.unary.bitwise_not':
+			return b.arguments(expression_unary_bitwise_not$275(value));
+		case 'delete':
+		case 'expression.unary.delete':
+			return b.arguments(expression_unary_delete$275(value));
+		case 'negation':
+		case 'expression.unary.negation':
+			return b.arguments(expression_unary_negation$275(value));
+		case 'not':
+		case 'expression.unary.not':
+			return b.arguments(expression_unary_not$275(value));
+		case 'plus':
+		case 'expression.unary.plus':
+			return b.arguments(expression_unary_plus$275(value));
+		case 'typeof':
+		case 'expression.unary.typeof':
+			return b.arguments(expression_unary_typeof$275(value));
+		case 'void':
+		case 'expression.unary.void':
+			return b.arguments(expression_unary_void$275(value));
+		case 'decrement':
+		case 'expression.update.decrement':
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
+				return b.arguments(expression_update_decrement$442(value));
+			return b.arguments(expression_update_decrement$441(value));
+		case 'increment':
+		case 'expression.update.increment':
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
+				return b.arguments(expression_update_increment$442(value));
+			return b.arguments(expression_update_increment$441(value));
+		case 'yield':
+		case 'expression.yield':
+			return b.arguments(expression_yield$242(value));
+		case 'delegate':
+		case 'expression.yield.delegate':
+			return b.arguments(expression_yield_delegate$242(value));
+		case 'simple':
+		case 'identifier':
+		case 'identifier.simple':
+			return b.arguments(identifier_simple$1(admittedStructure(value, refusedWords0, 'Arguments.elements')));
+		case 'false':
+		case 'literal.boolean.false':
+			return b.arguments(literal_boolean_false$287(value));
+		case 'true':
+		case 'literal.boolean.true':
+			return b.arguments(literal_boolean_true$286(value));
+		case 'null':
+		case 'literal.null':
+			return b.arguments(literal_null$288(value));
+		case 'undefined':
+		case 'literal.null.undefined':
+			return b.arguments(literal_null_undefined$117(value));
+		case 'float':
+		case 'literal.number.float':
+			return b.arguments(literal_number_float$136(value));
+		case 'leading_point':
+		case 'literal.number.float.leading_point':
+			return b.arguments(literal_number_float_leading_point$137(value));
+		case 'scientific':
+		case 'literal.number.float.scientific':
+			return b.arguments(literal_number_float_scientific$138(value));
+		case 'integer':
+		case 'literal.number.integer':
+			return b.arguments(literal_number_integer$140(value));
+		case 'big':
+		case 'literal.number.integer.big':
+			return b.arguments(literal_number_integer_big$146(value));
+		case 'big.binary':
+		case 'literal.number.integer.big.binary':
+			return b.arguments(literal_number_integer_big_binary$144(value));
+		case 'big.hex':
+		case 'literal.number.integer.big.hex':
+			return b.arguments(literal_number_integer_big_hex$143(value));
+		case 'big.octal':
+		case 'literal.number.integer.big.octal':
+			return b.arguments(literal_number_integer_big_octal$145(value));
+		case 'integer.binary':
+		case 'literal.number.integer.binary':
+			return b.arguments(literal_number_integer_binary$141(value));
+		case 'integer.hex':
+		case 'literal.number.integer.hex':
+			return b.arguments(literal_number_integer_hex$135(value));
+		case 'integer.octal':
+		case 'literal.number.integer.octal':
+			return b.arguments(literal_number_integer_octal$142(value));
+		case 'regex':
+		case 'literal.regex':
+			return b.arguments(literal_regex$281(value));
+		case 'string':
+		case 'literal.string':
+			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
+				return b.arguments(literal_string$439(value));
+			return b.arguments(literal_string$440(value));
+		case 'interpolated':
+		case 'literal.string.interpolated':
+			return b.arguments(literal_string_interpolated$279(value));
+		case 'literal.number':
+			if (typeof value.$value === 'bigint') {
+				return b.arguments(literal_number$146({ $path: 'literal.number', $value: value.$value }));
+			}
+			if (typeof value.$value === 'number') {
+				if (Number.isSafeInteger(value.$value)) {
+					return b.arguments(literal_number$140({ $path: 'literal.number', $value: value.$value }));
+				}
+				return b.arguments(literal_number$136({ $path: 'literal.number', $value: value.$value }));
+			}
+			return unbuilt('expression.call.import.arguments', value);
+		default:
+			return unbuilt('expression.call.import.arguments', value);
+	}
+};
+type expression_call_import$436_arguments$item$Item = _I0;
+const expression_call_import$436_arguments$item = (value: expression_call_import$Slots['arguments']) => {
+	if (value === null) return null;
+	if (typeof value === 'string') {
+		switch (value) {
+			case 'import.meta':
+				return 449;
+			case 'new.target':
+				return 448;
+			case 'super':
+				return 285;
+			case 'this':
+				return 284;
+			default:
+				if (
+					/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+						value
+					)
+				)
+					return b.identifier(admittedWord(value, refusedWords0, 'Arguments.elements'));
+				return b.identifier(admittedWord(value, refusedWords0, 'Arguments.elements'));
+		}
+	}
+	if (typeof value === 'bigint') {
+		return literal_number$146({ $path: 'literal.number', $value: value });
+	}
+	if (typeof value === 'number') {
+		if (Number.isSafeInteger(value)) {
+			return literal_number$140({ $path: 'literal.number', $value: value });
+		}
+		return literal_number$136({ $path: 'literal.number', $value: value });
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$286({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$287({ $path: 'literal.boolean.false', $value: value });
+	}
+	if (isNode(value)) {
+		if (
+			seated(
+				value,
+				[
+					1, 117, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 239, 240, 241, 242, 243, 247, 250, 253,
+					255, 257, 261, 262, 263, 264, 265, 267, 269, 272, 273, 274, 275, 276, 278, 279, 281, 282, 283, 284, 285, 286,
+					287, 288, 304, 308, 309, 310, 311, 424, 425, 426, 436, 437, 438, 439, 440, 441, 442, 448, 449
+				]
+			)
+		)
+			return value;
+		return unseated('expression.call.import.arguments', value);
+	}
+	if (value === null || typeof value !== 'object') return unbuilt('expression.call.import.arguments', value);
+	switch (value.$path) {
+		case 'spread':
+		case 'element.spread':
+			return element_spread$272(value);
+		case 'assignment':
+		case 'expression.assignment':
+			return expression_assignment$267(value);
+		case 'compound.add':
+		case 'expression.assignment.compound.add':
+			return expression_assignment_compound_add$269(value);
+		case 'compound.and':
+		case 'expression.assignment.compound.and':
+			return expression_assignment_compound_and$269(value);
+		case 'bitwise_and':
+		case 'expression.assignment.compound.bitwise_and':
+			return expression_assignment_compound_bitwise_and$269(value);
+		case 'bitwise_or':
+		case 'expression.assignment.compound.bitwise_or':
+			return expression_assignment_compound_bitwise_or$269(value);
+		case 'bitwise_xor':
+		case 'expression.assignment.compound.bitwise_xor':
+			return expression_assignment_compound_bitwise_xor$269(value);
+		case 'compound.coalesce':
+		case 'expression.assignment.compound.coalesce':
+			return expression_assignment_compound_coalesce$269(value);
+		case 'compound.divide':
+		case 'expression.assignment.compound.divide':
+			return expression_assignment_compound_divide$269(value);
+		case 'compound.exponent':
+		case 'expression.assignment.compound.exponent':
+			return expression_assignment_compound_exponent$269(value);
+		case 'compound.modulo':
+		case 'expression.assignment.compound.modulo':
+			return expression_assignment_compound_modulo$269(value);
+		case 'compound.multiply':
+		case 'expression.assignment.compound.multiply':
+			return expression_assignment_compound_multiply$269(value);
+		case 'compound.or':
+		case 'expression.assignment.compound.or':
+			return expression_assignment_compound_or$269(value);
+		case 'shift_left':
+		case 'expression.assignment.compound.shift_left':
+			return expression_assignment_compound_shift_left$269(value);
+		case 'shift_right':
+		case 'expression.assignment.compound.shift_right':
+			return expression_assignment_compound_shift_right$269(value);
+		case 'shift_right_unsigned':
+		case 'expression.assignment.compound.shift_right_unsigned':
+			return expression_assignment_compound_shift_right_unsigned$269(value);
+		case 'compound.subtract':
+		case 'expression.assignment.compound.subtract':
+			return expression_assignment_compound_subtract$269(value);
+		case 'await':
+		case 'expression.await':
+			return expression_await$263(value);
+		case 'arithmetic.add':
+		case 'expression.binary.arithmetic.add':
+			return expression_binary_arithmetic_add$426(value);
+		case 'arithmetic.divide':
+		case 'expression.binary.arithmetic.divide':
+			return expression_binary_arithmetic_divide$426(value);
+		case 'arithmetic.exponent':
+		case 'expression.binary.arithmetic.exponent':
+			return expression_binary_arithmetic_exponent$426(value);
+		case 'arithmetic.modulo':
+		case 'expression.binary.arithmetic.modulo':
+			return expression_binary_arithmetic_modulo$426(value);
+		case 'arithmetic.multiply':
+		case 'expression.binary.arithmetic.multiply':
+			return expression_binary_arithmetic_multiply$426(value);
+		case 'arithmetic.subtract':
+		case 'expression.binary.arithmetic.subtract':
+			return expression_binary_arithmetic_subtract$426(value);
+		case 'bitwise.and':
+		case 'expression.binary.bitwise.and':
+			return expression_binary_bitwise_and$426(value);
+		case 'bitwise.or':
+		case 'expression.binary.bitwise.or':
+			return expression_binary_bitwise_or$426(value);
+		case 'xor':
+		case 'expression.binary.bitwise.xor':
+			return expression_binary_bitwise_xor$426(value);
+		case 'binary.coalesce':
+		case 'expression.binary.coalesce':
+			return expression_binary_coalesce$426(value);
+		case 'equal':
+		case 'expression.binary.comparison.equal':
+			return expression_binary_comparison_equal$426(value);
+		case 'greater':
+		case 'expression.binary.comparison.greater':
+			return expression_binary_comparison_greater$426(value);
+		case 'greater_equal':
+		case 'expression.binary.comparison.greater_equal':
+			return expression_binary_comparison_greater_equal$426(value);
+		case 'less':
+		case 'expression.binary.comparison.less':
+			return expression_binary_comparison_less$426(value);
+		case 'less_equal':
+		case 'expression.binary.comparison.less_equal':
+			return expression_binary_comparison_less_equal$426(value);
+		case 'loose_equal':
+		case 'expression.binary.comparison.loose_equal':
+			return expression_binary_comparison_loose_equal$426(value);
+		case 'loose_not_equal':
+		case 'expression.binary.comparison.loose_not_equal':
+			return expression_binary_comparison_loose_not_equal$426(value);
+		case 'not_equal':
+		case 'expression.binary.comparison.not_equal':
+			return expression_binary_comparison_not_equal$426(value);
+		case 'logical.and':
+		case 'expression.binary.logical.and':
+			return expression_binary_logical_and$426(value);
+		case 'logical.or':
+		case 'expression.binary.logical.or':
+			return expression_binary_logical_or$426(value);
+		case 'in':
+		case 'expression.binary.membership.in':
+			return expression_binary_membership_in$425(value);
+		case 'instanceof':
+		case 'expression.binary.membership.instanceof':
+			return expression_binary_membership_instanceof$426(value);
+		case 'left':
+		case 'expression.binary.shift.left':
+			return expression_binary_shift_left$426(value);
+		case 'right':
+		case 'expression.binary.shift.right':
+			return expression_binary_shift_right$426(value);
+		case 'right_unsigned':
+		case 'expression.binary.shift.right_unsigned':
+			return expression_binary_shift_right_unsigned$426(value);
+		case 'call':
+		case 'expression.call':
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
+				return expression_call$438(value);
+			return expression_call$436(value);
+		case 'construct':
+		case 'expression.call.construct':
+			if (value.arguments !== undefined && value.callee !== undefined) return expression_call_construct$262(value);
+			return unbuilt('expression.call.import.arguments', value);
+		case 'bare':
+		case 'expression.call.construct.bare':
+			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
+		case 'call.member':
+		case 'expression.call.member':
+			return expression_call_member$436(value);
+		case 'template':
+		case 'expression.call.template':
+			return expression_call_template$437(value);
+		case 'assertion':
+		case 'expression.cast.assertion':
+			return expression_cast_assertion$309(value);
+		case 'angle_bracket':
+		case 'expression.cast.assertion.angle_bracket':
+			return expression_cast_assertion_angle_bracket$308(value);
+		case 'non_null':
+		case 'expression.cast.non_null':
+			return expression_cast_non_null$304(value);
+		case 'satisfies':
+		case 'expression.cast.satisfies':
+			return expression_cast_satisfies$310(value);
+		case 'class':
+		case 'expression.class':
+			return expression_class$250(value);
+		case 'list':
+		case 'expression.collection.list':
+			return expression_collection_list$247(value);
+		case 'object':
+		case 'expression.collection.object':
+			return expression_collection_object$243(value);
+		case 'conditional':
+		case 'expression.conditional':
+			return expression_conditional$273(value);
+		case 'function':
+		case 'expression.function':
+			if ((value.$modifiers ?? []).includes('generator')) return expression_function$255(value);
+			return expression_function$253(value);
+		case 'instantiation':
+		case 'expression.instantiation':
+			return expression_instantiation$311(value);
+		case 'lambda':
+		case 'expression.lambda':
+			return expression_lambda$257(value);
+		case 'expression.member':
+			return expression_member$264(value);
+		case 'parenthesized':
+		case 'expression.parenthesized':
+			return expression_parenthesized$239(value);
+		case 'subscript':
+		case 'expression.subscript':
+			return expression_subscript$265(value);
+		case 'bitwise_not':
+		case 'expression.unary.bitwise_not':
+			return expression_unary_bitwise_not$275(value);
+		case 'delete':
+		case 'expression.unary.delete':
+			return expression_unary_delete$275(value);
+		case 'negation':
+		case 'expression.unary.negation':
+			return expression_unary_negation$275(value);
+		case 'not':
+		case 'expression.unary.not':
+			return expression_unary_not$275(value);
+		case 'plus':
+		case 'expression.unary.plus':
+			return expression_unary_plus$275(value);
+		case 'typeof':
+		case 'expression.unary.typeof':
+			return expression_unary_typeof$275(value);
+		case 'void':
+		case 'expression.unary.void':
+			return expression_unary_void$275(value);
+		case 'decrement':
+		case 'expression.update.decrement':
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
+				return expression_update_decrement$442(value);
+			return expression_update_decrement$441(value);
+		case 'increment':
+		case 'expression.update.increment':
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
+				return expression_update_increment$442(value);
+			return expression_update_increment$441(value);
+		case 'yield':
+		case 'expression.yield':
+			return expression_yield$242(value);
+		case 'delegate':
+		case 'expression.yield.delegate':
+			return expression_yield_delegate$242(value);
+		case 'simple':
+		case 'identifier':
+		case 'identifier.simple':
+			return identifier_simple$1(admittedStructure(value, refusedWords0, 'Arguments.elements'));
+		case 'false':
+		case 'literal.boolean.false':
+			return literal_boolean_false$287(value);
+		case 'true':
+		case 'literal.boolean.true':
+			return literal_boolean_true$286(value);
+		case 'null':
+		case 'literal.null':
+			return literal_null$288(value);
+		case 'undefined':
+		case 'literal.null.undefined':
+			return literal_null_undefined$117(value);
+		case 'float':
+		case 'literal.number.float':
+			return literal_number_float$136(value);
+		case 'leading_point':
+		case 'literal.number.float.leading_point':
+			return literal_number_float_leading_point$137(value);
+		case 'scientific':
+		case 'literal.number.float.scientific':
+			return literal_number_float_scientific$138(value);
+		case 'integer':
+		case 'literal.number.integer':
+			return literal_number_integer$140(value);
+		case 'big':
+		case 'literal.number.integer.big':
+			return literal_number_integer_big$146(value);
+		case 'big.binary':
+		case 'literal.number.integer.big.binary':
+			return literal_number_integer_big_binary$144(value);
+		case 'big.hex':
+		case 'literal.number.integer.big.hex':
+			return literal_number_integer_big_hex$143(value);
+		case 'big.octal':
+		case 'literal.number.integer.big.octal':
+			return literal_number_integer_big_octal$145(value);
+		case 'integer.binary':
+		case 'literal.number.integer.binary':
+			return literal_number_integer_binary$141(value);
+		case 'integer.hex':
+		case 'literal.number.integer.hex':
+			return literal_number_integer_hex$135(value);
+		case 'integer.octal':
+		case 'literal.number.integer.octal':
+			return literal_number_integer_octal$142(value);
+		case 'regex':
+		case 'literal.regex':
+			return literal_regex$281(value);
+		case 'string':
+		case 'literal.string':
+			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
+				return literal_string$439(value);
+			return literal_string$440(value);
+		case 'interpolated':
+		case 'literal.string.interpolated':
+			return literal_string_interpolated$279(value);
+		case 'literal.number':
+			if (typeof value.$value === 'bigint') {
+				return literal_number$146({ $path: 'literal.number', $value: value.$value });
+			}
+			if (typeof value.$value === 'number') {
+				if (Number.isSafeInteger(value.$value)) {
+					return literal_number$140({ $path: 'literal.number', $value: value.$value });
+				}
+				return literal_number$136({ $path: 'literal.number', $value: value.$value });
+			}
+			return unbuilt('expression.call.import.arguments', value);
+		default:
+			return unbuilt('expression.call.import.arguments', value);
+	}
+};
+type expression_call_import$436_typeArguments$item$Item = _I3;
+const expression_call_import$436_typeArguments$item = (value: expression_call_import$Slots['typeArguments']) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case 'any':
+				return 58;
+			case 'bigint':
+				return 72;
+			case 'boolean':
+				return 60;
+			case 'const':
+				return 12;
+			case 'never':
+				return 129;
+			case 'number':
+				return 59;
+			case 'object':
+				return 63;
+			case 'string':
+				return 61;
+			case 'symbol':
+				return 62;
+			case 'this':
+				return 555;
+			case 'unique symbol':
+				return 127;
+			case 'unknown':
+				return 128;
+			case 'void':
+				return 39;
+			default:
+				if (
+					/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+						value
+					)
+				)
+					return b.identifier(admittedWord(value, refusedWords0, 'Types.items'));
+				return b.identifier(admittedWord(value, refusedWords0, 'Types.items'));
+		}
+	}
+	if (typeof value === 'bigint') {
+		return b.literalType(literal_number$146({ $path: 'literal.number', $value: value }));
+	}
+	if (typeof value === 'number') {
+		if (Number.isSafeInteger(value)) {
+			return b.literalType(literal_number$140({ $path: 'literal.number', $value: value }));
+		}
+		return b.literalType(literal_number$136({ $path: 'literal.number', $value: value }));
+	}
+	if (typeof value === 'boolean') {
+		if (value === true)
+			return b.literalType(literal_boolean_true$286({ $path: 'literal.boolean.true', $value: value }));
+		if (value === false)
+			return b.literalType(literal_boolean_false$287({ $path: 'literal.boolean.false', $value: value }));
+	}
+	if (isNode(value)) {
+		if (
+			seated(
+				value,
+				[
+					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 127, 128, 129, 321, 336, 342, 343, 345, 346, 347, 348, 354, 355, 356,
+					359, 360, 362, 371, 372, 373, 374, 375, 376, 405, 410, 456, 458, 555
+				]
+			)
+		)
+			return value;
+		if (
+			seated(
+				value,
+				[117, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 278, 282, 286, 287, 288, 423, 424, 439, 440]
+			)
+		)
+			return b.literalType(value);
+		if (seated(value, [249])) return value;
+		return unseated('expression.call.import.typeArguments', value);
+	}
+	if (value === null || typeof value !== 'object') return unbuilt('expression.call.import.typeArguments', value);
+	switch (value.$path) {
+		case 'qualified':
+		case 'identifier.qualified':
+			return identifier_qualified$321(value);
+		case 'simple':
+		case 'identifier':
+		case 'identifier.simple':
+			return identifier_simple$1(admittedStructure(value, refusedWords0, 'Types.items'));
+		case 'false':
+		case 'literal.boolean.false':
+			return b.literalType(literal_boolean_false$287(value));
+		case 'true':
+		case 'literal.boolean.true':
+			return b.literalType(literal_boolean_true$286(value));
+		case 'null':
+		case 'literal.null':
+			return b.literalType(literal_null$288(value));
+		case 'undefined':
+		case 'literal.null.undefined':
+			return b.literalType(literal_null_undefined$117(value));
+		case 'float':
+		case 'literal.number.float':
+			return b.literalType(literal_number_float$136(value));
+		case 'leading_point':
+		case 'literal.number.float.leading_point':
+			return b.literalType(literal_number_float_leading_point$137(value));
+		case 'scientific':
+		case 'literal.number.float.scientific':
+			return b.literalType(literal_number_float_scientific$138(value));
+		case 'integer':
+		case 'literal.number.integer':
+			return b.literalType(literal_number_integer$140(value));
+		case 'big':
+		case 'literal.number.integer.big':
+			return b.literalType(literal_number_integer_big$146(value));
+		case 'big.binary':
+		case 'literal.number.integer.big.binary':
+			return b.literalType(literal_number_integer_big_binary$144(value));
+		case 'big.hex':
+		case 'literal.number.integer.big.hex':
+			return b.literalType(literal_number_integer_big_hex$143(value));
+		case 'big.octal':
+		case 'literal.number.integer.big.octal':
+			return b.literalType(literal_number_integer_big_octal$145(value));
+		case 'integer.binary':
+		case 'literal.number.integer.binary':
+			return b.literalType(literal_number_integer_binary$141(value));
+		case 'integer.hex':
+		case 'literal.number.integer.hex':
+			return b.literalType(literal_number_integer_hex$135(value));
+		case 'integer.octal':
+		case 'literal.number.integer.octal':
+			return b.literalType(literal_number_integer_octal$142(value));
+		case 'negative':
+		case 'literal.number.negative':
+			return literal_number_negative$423$357(value);
+		case 'string':
+		case 'literal.string':
+			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
+				return b.literalType(literal_string$439(value));
+			return b.literalType(literal_string$440(value));
+		case 'type_parameter':
+		case 'type.declaration.type_parameter':
+			return type_declaration_type_parameter$346(value);
+		case 'and':
+		case 'type.expression.binary.logical.and':
+			return type_expression_binary_logical_and$458(value);
+		case 'or':
+		case 'type.expression.binary.logical.or':
+			return type_expression_binary_logical_or$456(value);
+		case 'import':
+		case 'type.expression.call.import':
+			return type_expression_call_import$405(value);
+		case 'list':
+		case 'type.expression.collection.list':
+			return type_expression_collection_list$371(value);
+		case 'object':
+		case 'type.expression.collection.object':
+			return type_expression_collection_object$362(value);
+		case 'tuple':
+		case 'type.expression.collection.tuple':
+			return type_expression_collection_tuple$372(value);
+		case 'map':
+		case 'type.expression.comprehension.map':
+			return type_expression_comprehension_map$410(value);
+		case 'mutable':
+		case 'type.expression.comprehension.map.mutable':
+			return type_expression_comprehension_map_mutable$410(value);
+		case 'mutable.optional':
+		case 'type.expression.comprehension.map.mutable.optional':
+			return type_expression_comprehension_map_mutable_optional$410(value);
+		case 'mutable.required':
+		case 'type.expression.comprehension.map.mutable.required':
+			return type_expression_comprehension_map_mutable_required$410(value);
+		case 'map.optional':
+		case 'type.expression.comprehension.map.optional':
+			return type_expression_comprehension_map_optional$410(value);
+		case 'map.readonly':
+		case 'type.expression.comprehension.map.readonly':
+			return type_expression_comprehension_map_readonly$410(value);
+		case 'readonly.optional':
+		case 'type.expression.comprehension.map.readonly.optional':
+			return type_expression_comprehension_map_readonly_optional$410(value);
+		case 'readonly.required':
+		case 'type.expression.comprehension.map.readonly.required':
+			return type_expression_comprehension_map_readonly_required$410(value);
+		case 'map.required':
+		case 'type.expression.comprehension.map.required':
+			return type_expression_comprehension_map_required$410(value);
+		case 'conditional':
+		case 'type.expression.conditional':
+			return type_expression_conditional$347(value);
+		case 'function':
+		case 'type.expression.function':
+			return type_expression_function$376(value);
+		case 'constructor':
+		case 'type.expression.function.constructor':
+			return type_expression_function_constructor$342(value);
+		case 'instantiation':
+		case 'type.expression.instantiation':
+			return type_expression_instantiation$348(value);
+		case 'parenthesized':
+		case 'type.expression.parenthesized':
+			return type_expression_parenthesized$359(value);
+		case 'subscript':
+		case 'type.expression.subscript':
+			return type_expression_subscript$356(value);
+		case 'keyof':
+		case 'type.expression.unary.keyof':
+			return type_expression_unary_keyof$355(value);
+		case 'unary.readonly':
+		case 'type.expression.unary.readonly':
+			return type_expression_unary_readonly$373(value);
+		case 'typeof':
+		case 'type.expression.unary.typeof':
+			return type_expression_unary_typeof$354(value);
+		case 'template':
+		case 'type.template':
+			return type_template$345(value);
+		case 'literal.number':
+			if (typeof value.$value === 'bigint') {
+				return b.literalType(literal_number$146({ $path: 'literal.number', $value: value.$value }));
+			}
+			if (typeof value.$value === 'number') {
+				if (Number.isSafeInteger(value.$value)) {
+					return b.literalType(literal_number$140({ $path: 'literal.number', $value: value.$value }));
+				}
+				return b.literalType(literal_number$136({ $path: 'literal.number', $value: value.$value }));
+			}
+			return unbuilt('expression.call.import.typeArguments', value);
+		default:
+			return unbuilt('expression.call.import.typeArguments', value);
+	}
+};
 type expression_call_member$436_arguments$Item = _I0;
 const expression_call_member$436_arguments = (value: expression_call_member$Slots['arguments']) => {
 	if (typeof value === 'string') {
@@ -123807,6 +125279,9 @@ const expression_call_member$436_arguments = (value: expression_call_member$Slot
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return b.arguments(expression_call_construct_bare$262(value));
+		case 'import':
+		case 'expression.call.import':
+			return b.arguments(expression_call_import$436(value));
 		case 'call.member':
 		case 'expression.call.member':
 			return b.arguments(expression_call_member$436(value));
@@ -124164,6 +125639,9 @@ const expression_call_member$436_arguments$item = (value: expression_call_member
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -124665,6 +126143,9 @@ const expression_call_template$437_callee = (value: expression_call_template$Slo
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -124963,6 +126444,9 @@ const expression_cast_assertion$309_expression = (value: expression_cast_asserti
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -125555,6 +127039,9 @@ const expression_cast_assertion_angle_bracket$308_expression = (
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -126016,6 +127503,9 @@ const expression_cast_non_null$304_expression = (value: expression_cast_non_null
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -126317,6 +127807,9 @@ const expression_cast_satisfies$310_expression = (value: expression_cast_satisfi
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -127819,6 +129312,9 @@ const expression_collection_list$247_elements = (value: expression_collection_li
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -128326,6 +129822,9 @@ const expression_conditional$273_alternative = (value: expression_conditional$Sl
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -128679,6 +130178,9 @@ const expression_conditional$273_condition = (value: expression_conditional$Slot
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -129032,6 +130534,9 @@ const expression_conditional$273_consequence = (value: expression_conditional$Sl
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -129682,7 +131187,7 @@ const expression_function$253_statements = (value: expression_function$Slots['st
 				return b.ambientDeclaration(declaration_function_signature$307(withoutFlags(value, ['ambient'])));
 			throw new Error("declaration.function.signature: no seat of statements's seats sets the modifiers it states");
 		}
-		case 'alias':
+		case 'import.alias':
 		case 'declaration.import.alias':
 			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
 				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$494(value);
@@ -129716,6 +131221,13 @@ const expression_function$253_statements = (value: expression_function$Slots['st
 				throw new Error('portable build: declaration.module.global needs ambient in its $modifiers');
 			return b.ambientDeclaration(declaration_module_global$391(withoutFlags(value, ['ambient'])));
 		}
+		case 'type.alias':
+		case 'declaration.type.alias': {
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_alias$327(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
+				return b.ambientDeclaration(declaration_type_alias$327(withoutFlags(value, ['ambient'])));
+			throw new Error("declaration.type.alias: no seat of statements's seats sets the modifiers it states");
+		}
 		case 'type.class':
 		case 'declaration.type.class':
 			if ((value.$modifiers ?? []).includes('abstract') && value.name !== undefined) {
@@ -129743,13 +131255,6 @@ const expression_function$253_statements = (value: expression_function$Slots['st
 			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_type_interface$322(withoutFlags(value, ['ambient'])));
 			throw new Error("declaration.type.interface: no seat of statements's seats sets the modifiers it states");
-		}
-		case 'type_alias':
-		case 'declaration.type.type_alias': {
-			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_type_alias$327(value);
-			if ((value.$modifiers ?? []).includes('ambient'))
-				return b.ambientDeclaration(declaration_type_type_alias$327(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.type.type_alias: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'variable':
 		case 'declaration.variable':
@@ -129934,6 +131439,9 @@ const expression_function$253_statements = (value: expression_function$Slots['st
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return b.expressionStatement(expression_call_construct_bare$262(value));
+		case 'call.import':
+		case 'expression.call.import':
+			return b.expressionStatement(expression_call_import$436(value));
 		case 'call.member':
 		case 'expression.call.member':
 			return b.expressionStatement(expression_call_member$436(value));
@@ -130102,14 +131610,6 @@ const expression_function$253_statements = (value: expression_function$Slots['st
 		case 'export':
 		case 'statement.export':
 			if (
-				value.module !== undefined &&
-				value.attributes === undefined &&
-				value.declaration === undefined &&
-				value.name === undefined &&
-				value.names === undefined
-			)
-				return statement_export$507(value);
-			if (
 				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
@@ -130126,10 +131626,23 @@ const expression_function$253_statements = (value: expression_function$Slots['st
 			)
 				return statement_export$435(value);
 			if (
+				value.module !== undefined &&
+				value.declaration === undefined &&
+				value.name === undefined &&
+				value.names === undefined
+			)
+				return statement_export$507(value);
+			if (
+				value.declaration !== undefined &&
+				value.module === undefined &&
+				value.name === undefined &&
+				value.names === undefined
+			)
+				return statement_export$510(value);
+			if (
 				(value.names ?? []).every((item) => [395].includes(statement_export$505_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
-				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
@@ -130139,12 +131652,11 @@ const expression_function$253_statements = (value: expression_function$Slots['st
 				(value.names ?? []).every((item) => [197].includes(statement_export$506_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
-				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$506(value);
-			return statement_export$510(value);
+			return unbuilt('expression.function.statements', value);
 		case 'export.assignment':
 		case 'statement.export.assignment':
 			if ((value.$modifiers ?? []).includes('equals') && value.value !== undefined && value.attributes === undefined)
@@ -130156,7 +131668,6 @@ const expression_function$253_statements = (value: expression_function$Slots['st
 		case 'if':
 		case 'statement.if':
 			return statement_if$218(value);
-		case 'import':
 		case 'statement.import':
 			return statement_import$203(value);
 		case 'labeled':
@@ -130759,7 +132270,7 @@ const expression_function$255_statements = (value: expression_function$Slots['st
 				return b.ambientDeclaration(declaration_function_signature$307(withoutFlags(value, ['ambient'])));
 			throw new Error("declaration.function.signature: no seat of statements's seats sets the modifiers it states");
 		}
-		case 'alias':
+		case 'import.alias':
 		case 'declaration.import.alias':
 			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
 				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$494(value);
@@ -130793,6 +132304,13 @@ const expression_function$255_statements = (value: expression_function$Slots['st
 				throw new Error('portable build: declaration.module.global needs ambient in its $modifiers');
 			return b.ambientDeclaration(declaration_module_global$391(withoutFlags(value, ['ambient'])));
 		}
+		case 'type.alias':
+		case 'declaration.type.alias': {
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_alias$327(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
+				return b.ambientDeclaration(declaration_type_alias$327(withoutFlags(value, ['ambient'])));
+			throw new Error("declaration.type.alias: no seat of statements's seats sets the modifiers it states");
+		}
 		case 'type.class':
 		case 'declaration.type.class':
 			if ((value.$modifiers ?? []).includes('abstract') && value.name !== undefined) {
@@ -130820,13 +132338,6 @@ const expression_function$255_statements = (value: expression_function$Slots['st
 			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_type_interface$322(withoutFlags(value, ['ambient'])));
 			throw new Error("declaration.type.interface: no seat of statements's seats sets the modifiers it states");
-		}
-		case 'type_alias':
-		case 'declaration.type.type_alias': {
-			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_type_alias$327(value);
-			if ((value.$modifiers ?? []).includes('ambient'))
-				return b.ambientDeclaration(declaration_type_type_alias$327(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.type.type_alias: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'variable':
 		case 'declaration.variable':
@@ -131011,6 +132522,9 @@ const expression_function$255_statements = (value: expression_function$Slots['st
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return b.expressionStatement(expression_call_construct_bare$262(value));
+		case 'call.import':
+		case 'expression.call.import':
+			return b.expressionStatement(expression_call_import$436(value));
 		case 'call.member':
 		case 'expression.call.member':
 			return b.expressionStatement(expression_call_member$436(value));
@@ -131179,14 +132693,6 @@ const expression_function$255_statements = (value: expression_function$Slots['st
 		case 'export':
 		case 'statement.export':
 			if (
-				value.module !== undefined &&
-				value.attributes === undefined &&
-				value.declaration === undefined &&
-				value.name === undefined &&
-				value.names === undefined
-			)
-				return statement_export$507(value);
-			if (
 				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
@@ -131203,10 +132709,23 @@ const expression_function$255_statements = (value: expression_function$Slots['st
 			)
 				return statement_export$435(value);
 			if (
+				value.module !== undefined &&
+				value.declaration === undefined &&
+				value.name === undefined &&
+				value.names === undefined
+			)
+				return statement_export$507(value);
+			if (
+				value.declaration !== undefined &&
+				value.module === undefined &&
+				value.name === undefined &&
+				value.names === undefined
+			)
+				return statement_export$510(value);
+			if (
 				(value.names ?? []).every((item) => [395].includes(statement_export$505_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
-				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
@@ -131216,12 +132735,11 @@ const expression_function$255_statements = (value: expression_function$Slots['st
 				(value.names ?? []).every((item) => [197].includes(statement_export$506_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
-				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$506(value);
-			return statement_export$510(value);
+			return unbuilt('expression.function.statements', value);
 		case 'export.assignment':
 		case 'statement.export.assignment':
 			if ((value.$modifiers ?? []).includes('equals') && value.value !== undefined && value.attributes === undefined)
@@ -131233,7 +132751,6 @@ const expression_function$255_statements = (value: expression_function$Slots['st
 		case 'if':
 		case 'statement.if':
 			return statement_if$218(value);
-		case 'import':
 		case 'statement.import':
 			return statement_import$203(value);
 		case 'labeled':
@@ -131412,6 +132929,9 @@ const expression_instantiation$311_function = (value: expression_instantiation$S
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -132213,6 +133733,9 @@ const expression_interpolation$280_expression = (value: expression_interpolation
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -132569,6 +134092,9 @@ const expression_lambda$257_body = (value: expression_lambda$Slots['body']) => {
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -133160,7 +134686,7 @@ const expression_lambda$257_statements = (value: expression_lambda$Slots['statem
 				return b.ambientDeclaration(declaration_function_signature$307(withoutFlags(value, ['ambient'])));
 			throw new Error("declaration.function.signature: no seat of statements's seats sets the modifiers it states");
 		}
-		case 'alias':
+		case 'import.alias':
 		case 'declaration.import.alias':
 			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
 				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$494(value);
@@ -133194,6 +134720,13 @@ const expression_lambda$257_statements = (value: expression_lambda$Slots['statem
 				throw new Error('portable build: declaration.module.global needs ambient in its $modifiers');
 			return b.ambientDeclaration(declaration_module_global$391(withoutFlags(value, ['ambient'])));
 		}
+		case 'type.alias':
+		case 'declaration.type.alias': {
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_alias$327(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
+				return b.ambientDeclaration(declaration_type_alias$327(withoutFlags(value, ['ambient'])));
+			throw new Error("declaration.type.alias: no seat of statements's seats sets the modifiers it states");
+		}
 		case 'type.class':
 		case 'declaration.type.class':
 			if ((value.$modifiers ?? []).includes('abstract') && value.name !== undefined) {
@@ -133221,13 +134754,6 @@ const expression_lambda$257_statements = (value: expression_lambda$Slots['statem
 			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_type_interface$322(withoutFlags(value, ['ambient'])));
 			throw new Error("declaration.type.interface: no seat of statements's seats sets the modifiers it states");
-		}
-		case 'type_alias':
-		case 'declaration.type.type_alias': {
-			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_type_alias$327(value);
-			if ((value.$modifiers ?? []).includes('ambient'))
-				return b.ambientDeclaration(declaration_type_type_alias$327(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.type.type_alias: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'variable':
 		case 'declaration.variable':
@@ -133412,6 +134938,9 @@ const expression_lambda$257_statements = (value: expression_lambda$Slots['statem
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return b.expressionStatement(expression_call_construct_bare$262(value));
+		case 'call.import':
+		case 'expression.call.import':
+			return b.expressionStatement(expression_call_import$436(value));
 		case 'call.member':
 		case 'expression.call.member':
 			return b.expressionStatement(expression_call_member$436(value));
@@ -133580,14 +135109,6 @@ const expression_lambda$257_statements = (value: expression_lambda$Slots['statem
 		case 'export':
 		case 'statement.export':
 			if (
-				value.module !== undefined &&
-				value.attributes === undefined &&
-				value.declaration === undefined &&
-				value.name === undefined &&
-				value.names === undefined
-			)
-				return statement_export$507(value);
-			if (
 				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
@@ -133604,10 +135125,23 @@ const expression_lambda$257_statements = (value: expression_lambda$Slots['statem
 			)
 				return statement_export$435(value);
 			if (
+				value.module !== undefined &&
+				value.declaration === undefined &&
+				value.name === undefined &&
+				value.names === undefined
+			)
+				return statement_export$507(value);
+			if (
+				value.declaration !== undefined &&
+				value.module === undefined &&
+				value.name === undefined &&
+				value.names === undefined
+			)
+				return statement_export$510(value);
+			if (
 				(value.names ?? []).every((item) => [395].includes(statement_export$505_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
-				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
@@ -133617,12 +135151,11 @@ const expression_lambda$257_statements = (value: expression_lambda$Slots['statem
 				(value.names ?? []).every((item) => [197].includes(statement_export$506_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
-				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$506(value);
-			return statement_export$510(value);
+			return unbuilt('expression.lambda.statements', value);
 		case 'export.assignment':
 		case 'statement.export.assignment':
 			if ((value.$modifiers ?? []).includes('equals') && value.value !== undefined && value.attributes === undefined)
@@ -133634,7 +135167,6 @@ const expression_lambda$257_statements = (value: expression_lambda$Slots['statem
 		case 'if':
 		case 'statement.if':
 			return statement_if$218(value);
-		case 'import':
 		case 'statement.import':
 			return statement_import$203(value);
 		case 'labeled':
@@ -133819,6 +135351,9 @@ const expression_member$264_object = (value: expression_member$Slots['object']) 
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -134146,6 +135681,9 @@ const expression_parenthesized$239_expression = (value: expression_parenthesized
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -134502,6 +136040,9 @@ const expression_sequence$277_expressions = (value: expression_sequence$Slots['e
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -134855,6 +136396,9 @@ const expression_subscript$265_index = (value: expression_subscript$Slots['index
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -135084,6 +136628,9 @@ const expression_subscript$265_object = (value: expression_subscript$Slots['obje
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -135382,6 +136929,9 @@ const expression_unary_bitwise_not$275_argument = (value: expression_unary_bitwi
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -135735,6 +137285,9 @@ const expression_unary_delete$275_argument = (value: expression_unary_delete$Slo
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -136088,6 +137641,9 @@ const expression_unary_negation$275_argument = (value: expression_unary_negation
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -136441,6 +137997,9 @@ const expression_unary_not$275_argument = (value: expression_unary_not$Slots['ar
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -136794,6 +138353,9 @@ const expression_unary_plus$275_argument = (value: expression_unary_plus$Slots['
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -137147,6 +138709,9 @@ const expression_unary_typeof$275_argument = (value: expression_unary_typeof$Slo
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -137500,6 +139065,9 @@ const expression_unary_void$275_argument = (value: expression_unary_void$Slots['
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -137853,6 +139421,9 @@ const expression_update_decrement$441_argument = (value: expression_update_decre
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -138206,6 +139777,9 @@ const expression_update_decrement$442_argument = (value: expression_update_decre
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -138559,6 +140133,9 @@ const expression_update_increment$441_argument = (value: expression_update_incre
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -138912,6 +140489,9 @@ const expression_update_increment$442_argument = (value: expression_update_incre
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -139265,6 +140845,9 @@ const expression_yield$242_expression = (value: expression_yield$Slots['expressi
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -139618,6 +141201,9 @@ const expression_yield_delegate$242_expression = (value: expression_yield_delega
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -139883,7 +141469,7 @@ const file$195_statements = (value: file$Slots['statements']) => {
 				return b.ambientDeclaration(declaration_function_signature$307(withoutFlags(value, ['ambient'])));
 			throw new Error("declaration.function.signature: no seat of statements's seats sets the modifiers it states");
 		}
-		case 'alias':
+		case 'import.alias':
 		case 'declaration.import.alias':
 			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
 				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$494(value);
@@ -139917,6 +141503,13 @@ const file$195_statements = (value: file$Slots['statements']) => {
 				throw new Error('portable build: declaration.module.global needs ambient in its $modifiers');
 			return b.ambientDeclaration(declaration_module_global$391(withoutFlags(value, ['ambient'])));
 		}
+		case 'type.alias':
+		case 'declaration.type.alias': {
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_alias$327(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
+				return b.ambientDeclaration(declaration_type_alias$327(withoutFlags(value, ['ambient'])));
+			throw new Error("declaration.type.alias: no seat of statements's seats sets the modifiers it states");
+		}
 		case 'type.class':
 		case 'declaration.type.class':
 			if ((value.$modifiers ?? []).includes('abstract') && value.name !== undefined) {
@@ -139944,13 +141537,6 @@ const file$195_statements = (value: file$Slots['statements']) => {
 			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_type_interface$322(withoutFlags(value, ['ambient'])));
 			throw new Error("declaration.type.interface: no seat of statements's seats sets the modifiers it states");
-		}
-		case 'type_alias':
-		case 'declaration.type.type_alias': {
-			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_type_alias$327(value);
-			if ((value.$modifiers ?? []).includes('ambient'))
-				return b.ambientDeclaration(declaration_type_type_alias$327(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.type.type_alias: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'variable':
 		case 'declaration.variable':
@@ -140135,6 +141721,9 @@ const file$195_statements = (value: file$Slots['statements']) => {
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return b.expressionStatement(expression_call_construct_bare$262(value));
+		case 'call.import':
+		case 'expression.call.import':
+			return b.expressionStatement(expression_call_import$436(value));
 		case 'call.member':
 		case 'expression.call.member':
 			return b.expressionStatement(expression_call_member$436(value));
@@ -140303,14 +141892,6 @@ const file$195_statements = (value: file$Slots['statements']) => {
 		case 'export':
 		case 'statement.export':
 			if (
-				value.module !== undefined &&
-				value.attributes === undefined &&
-				value.declaration === undefined &&
-				value.name === undefined &&
-				value.names === undefined
-			)
-				return statement_export$507(value);
-			if (
 				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
@@ -140327,10 +141908,23 @@ const file$195_statements = (value: file$Slots['statements']) => {
 			)
 				return statement_export$435(value);
 			if (
+				value.module !== undefined &&
+				value.declaration === undefined &&
+				value.name === undefined &&
+				value.names === undefined
+			)
+				return statement_export$507(value);
+			if (
+				value.declaration !== undefined &&
+				value.module === undefined &&
+				value.name === undefined &&
+				value.names === undefined
+			)
+				return statement_export$510(value);
+			if (
 				(value.names ?? []).every((item) => [395].includes(statement_export$505_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
-				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
@@ -140340,12 +141934,11 @@ const file$195_statements = (value: file$Slots['statements']) => {
 				(value.names ?? []).every((item) => [197].includes(statement_export$506_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
-				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$506(value);
-			return statement_export$510(value);
+			return unbuilt('file.statements', value);
 		case 'export.assignment':
 		case 'statement.export.assignment':
 			if ((value.$modifiers ?? []).includes('equals') && value.value !== undefined && value.attributes === undefined)
@@ -140357,7 +141950,6 @@ const file$195_statements = (value: file$Slots['statements']) => {
 		case 'if':
 		case 'statement.if':
 			return statement_if$218(value);
-		case 'import':
 		case 'statement.import':
 			return statement_import$203(value);
 		case 'labeled':
@@ -140641,6 +142233,9 @@ const identifier_computed$301_expression = (value: identifier_computed$Slots['ex
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -141761,6 +143356,9 @@ const pattern_expression_assignment$245_default = (value: pattern_expression_ass
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -142171,6 +143769,9 @@ const pattern_expression_assignment$246_default = (value: pattern_expression_ass
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -142589,7 +144190,7 @@ const statement_block$216_statements = (value: statement_block$Slots['statements
 				return b.ambientDeclaration(declaration_function_signature$307(withoutFlags(value, ['ambient'])));
 			throw new Error("declaration.function.signature: no seat of statements's seats sets the modifiers it states");
 		}
-		case 'alias':
+		case 'import.alias':
 		case 'declaration.import.alias':
 			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
 				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$494(value);
@@ -142623,6 +144224,13 @@ const statement_block$216_statements = (value: statement_block$Slots['statements
 				throw new Error('portable build: declaration.module.global needs ambient in its $modifiers');
 			return b.ambientDeclaration(declaration_module_global$391(withoutFlags(value, ['ambient'])));
 		}
+		case 'type.alias':
+		case 'declaration.type.alias': {
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_alias$327(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
+				return b.ambientDeclaration(declaration_type_alias$327(withoutFlags(value, ['ambient'])));
+			throw new Error("declaration.type.alias: no seat of statements's seats sets the modifiers it states");
+		}
 		case 'type.class':
 		case 'declaration.type.class':
 			if ((value.$modifiers ?? []).includes('abstract') && value.name !== undefined) {
@@ -142650,13 +144258,6 @@ const statement_block$216_statements = (value: statement_block$Slots['statements
 			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_type_interface$322(withoutFlags(value, ['ambient'])));
 			throw new Error("declaration.type.interface: no seat of statements's seats sets the modifiers it states");
-		}
-		case 'type_alias':
-		case 'declaration.type.type_alias': {
-			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_type_alias$327(value);
-			if ((value.$modifiers ?? []).includes('ambient'))
-				return b.ambientDeclaration(declaration_type_type_alias$327(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.type.type_alias: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'variable':
 		case 'declaration.variable':
@@ -142841,6 +144442,9 @@ const statement_block$216_statements = (value: statement_block$Slots['statements
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return b.expressionStatement(expression_call_construct_bare$262(value));
+		case 'call.import':
+		case 'expression.call.import':
+			return b.expressionStatement(expression_call_import$436(value));
 		case 'call.member':
 		case 'expression.call.member':
 			return b.expressionStatement(expression_call_member$436(value));
@@ -143009,14 +144613,6 @@ const statement_block$216_statements = (value: statement_block$Slots['statements
 		case 'export':
 		case 'statement.export':
 			if (
-				value.module !== undefined &&
-				value.attributes === undefined &&
-				value.declaration === undefined &&
-				value.name === undefined &&
-				value.names === undefined
-			)
-				return statement_export$507(value);
-			if (
 				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
@@ -143033,10 +144629,23 @@ const statement_block$216_statements = (value: statement_block$Slots['statements
 			)
 				return statement_export$435(value);
 			if (
+				value.module !== undefined &&
+				value.declaration === undefined &&
+				value.name === undefined &&
+				value.names === undefined
+			)
+				return statement_export$507(value);
+			if (
+				value.declaration !== undefined &&
+				value.module === undefined &&
+				value.name === undefined &&
+				value.names === undefined
+			)
+				return statement_export$510(value);
+			if (
 				(value.names ?? []).every((item) => [395].includes(statement_export$505_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
-				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
@@ -143046,12 +144655,11 @@ const statement_block$216_statements = (value: statement_block$Slots['statements
 				(value.names ?? []).every((item) => [197].includes(statement_export$506_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
-				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$506(value);
-			return statement_export$510(value);
+			return unbuilt('statement.block.statements', value);
 		case 'export.assignment':
 		case 'statement.export.assignment':
 			if ((value.$modifiers ?? []).includes('equals') && value.value !== undefined && value.attributes === undefined)
@@ -143063,7 +144671,6 @@ const statement_block$216_statements = (value: statement_block$Slots['statements
 		case 'if':
 		case 'statement.if':
 			return statement_if$218(value);
-		case 'import':
 		case 'statement.import':
 			return statement_import$203(value);
 		case 'labeled':
@@ -143259,6 +144866,29 @@ const statement_export$504_names = (value: statement_export$504_names$Item) => {
 			return unbuilt('statement.export.names', value);
 	}
 };
+type statement_export$505_attributes$Item =
+	| _I64
+	| TypeScriptMap['narrowings']['statement.export']['attributes']['element.pair'];
+const statement_export$505_attributes = (value: statement_export$Slots['attributes']) => {
+	if (typeof value === 'string') {
+		return untexted('statement.export.attributes', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered('statement.export.attributes', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [476])) return value;
+		return unseated('statement.export.attributes', value);
+	}
+	if (value === null || typeof value !== 'object') return unbuilt('statement.export.attributes', value);
+	switch (value.$path) {
+		case 'pair':
+		case 'element.pair':
+			return element_pair$476(value);
+		default:
+			return unbuilt('statement.export.attributes', value);
+	}
+};
 type statement_export$505_module$Item = _I16;
 const statement_export$505_module = (value: statement_export$505_module$Item) => {
 	if (typeof value === 'string') {
@@ -143320,6 +144950,29 @@ const statement_export$505_names$kind = (value: statement_export$505_names$kind$
 			return 395;
 		default:
 			return undefined;
+	}
+};
+type statement_export$506_attributes$Item =
+	| _I64
+	| TypeScriptMap['narrowings']['statement.export']['attributes']['element.pair'];
+const statement_export$506_attributes = (value: statement_export$Slots['attributes']) => {
+	if (typeof value === 'string') {
+		return untexted('statement.export.attributes', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered('statement.export.attributes', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [476])) return value;
+		return unseated('statement.export.attributes', value);
+	}
+	if (value === null || typeof value !== 'object') return unbuilt('statement.export.attributes', value);
+	switch (value.$path) {
+		case 'pair':
+		case 'element.pair':
+			return element_pair$476(value);
+		default:
+			return unbuilt('statement.export.attributes', value);
 	}
 };
 type statement_export$506_module$Item = _I16;
@@ -143393,6 +145046,29 @@ const statement_export$506_names$only = (
 	if (item === undefined) return undefined;
 	return statement_export$506_names(item);
 };
+type statement_export$507_attributes$Item =
+	| _I64
+	| TypeScriptMap['narrowings']['statement.export']['attributes']['element.pair'];
+const statement_export$507_attributes = (value: statement_export$Slots['attributes']) => {
+	if (typeof value === 'string') {
+		return untexted('statement.export.attributes', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered('statement.export.attributes', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [476])) return value;
+		return unseated('statement.export.attributes', value);
+	}
+	if (value === null || typeof value !== 'object') return unbuilt('statement.export.attributes', value);
+	switch (value.$path) {
+		case 'pair':
+		case 'element.pair':
+			return element_pair$476(value);
+		default:
+			return unbuilt('statement.export.attributes', value);
+	}
+};
 type statement_export$507_module$Item = _I16;
 const statement_export$507_module = (value: statement_export$507_module$Item) => {
 	if (typeof value === 'string') {
@@ -143417,7 +145093,7 @@ const statement_export$507_module = (value: statement_export$507_module$Item) =>
 			return unbuilt('statement.export.module', value);
 	}
 };
-type statement_export$510_attributes$Item = _I18;
+type statement_export$510_attributes$Item = _I65;
 const statement_export$510_attributes = (value: statement_export$Slots['attributes']) => {
 	if (typeof value === 'string') {
 		return untexted('statement.export.attributes', value);
@@ -143431,15 +145107,13 @@ const statement_export$510_attributes = (value: statement_export$Slots['attribut
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('statement.export.attributes', value);
 	switch (value.$path) {
-		case undefined:
-			if (Array.isArray(value)) return unbuilt('statement.export.attributes', value);
 		case 'attribute':
 			return attribute$290(value);
 		default:
 			return unbuilt('statement.export.attributes', value);
 	}
 };
-type statement_export$510_declaration$Item = _I64 | TypeScriptMap['wrappers']['statement.export']['declaration'];
+type statement_export$510_declaration$Item = _I66 | TypeScriptMap['wrappers']['statement.export']['declaration'];
 const statement_export$510_declaration = (value: statement_export$Slots['declaration']) => {
 	if (typeof value === 'string') {
 		return untexted('statement.export.declaration', value);
@@ -143475,7 +145149,7 @@ const statement_export$510_declaration = (value: statement_export$Slots['declara
 				return b.ambientDeclaration(declaration_function_signature$307(withoutFlags(value, ['ambient'])));
 			throw new Error("declaration.function.signature: no seat of declaration's seats sets the modifiers it states");
 		}
-		case 'alias':
+		case 'import.alias':
 		case 'declaration.import.alias':
 			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
 				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$494(value);
@@ -143509,6 +145183,13 @@ const statement_export$510_declaration = (value: statement_export$Slots['declara
 				throw new Error('portable build: declaration.module.global needs ambient in its $modifiers');
 			return b.ambientDeclaration(declaration_module_global$391(withoutFlags(value, ['ambient'])));
 		}
+		case 'type.alias':
+		case 'declaration.type.alias': {
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_alias$327(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
+				return b.ambientDeclaration(declaration_type_alias$327(withoutFlags(value, ['ambient'])));
+			throw new Error("declaration.type.alias: no seat of declaration's seats sets the modifiers it states");
+		}
 		case 'class':
 		case 'declaration.type.class':
 			if ((value.$modifiers ?? []).includes('abstract') && value.name !== undefined) {
@@ -143536,13 +145217,6 @@ const statement_export$510_declaration = (value: statement_export$Slots['declara
 			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_type_interface$322(withoutFlags(value, ['ambient'])));
 			throw new Error("declaration.type.interface: no seat of declaration's seats sets the modifiers it states");
-		}
-		case 'type_alias':
-		case 'declaration.type.type_alias': {
-			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_type_alias$327(value);
-			if ((value.$modifiers ?? []).includes('ambient'))
-				return b.ambientDeclaration(declaration_type_type_alias$327(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.type.type_alias: no seat of declaration's seats sets the modifiers it states");
 		}
 		case 'constant':
 		case 'declaration.variable.constant': {
@@ -143789,6 +145463,9 @@ const statement_export_assignment$508_value = (value: statement_export_assignmen
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -144142,6 +145819,9 @@ const statement_export_assignment$509_value = (value: statement_export_assignmen
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -144324,7 +146004,7 @@ const statement_export_default$511_attributes = (value: statement_export_default
 			return unbuilt('statement.export.default.attributes', value);
 	}
 };
-type statement_export_default$511_declaration$Item = _I65;
+type statement_export_default$511_declaration$Item = _I67;
 const statement_export_default$511_declaration = (value: statement_export_default$Slots['declaration']) => {
 	if (typeof value === 'string') {
 		return untexted('statement.export.default.declaration', value);
@@ -144449,7 +146129,7 @@ const statement_if$218_alternative = (value: statement_if$Slots['alternative']) 
 				return b.ambientDeclaration(declaration_function_signature$307(withoutFlags(value, ['ambient'])));
 			throw new Error("declaration.function.signature: no seat of alternative's seats sets the modifiers it states");
 		}
-		case 'alias':
+		case 'import.alias':
 		case 'declaration.import.alias':
 			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
 				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$494(value);
@@ -144483,6 +146163,13 @@ const statement_if$218_alternative = (value: statement_if$Slots['alternative']) 
 				throw new Error('portable build: declaration.module.global needs ambient in its $modifiers');
 			return b.ambientDeclaration(declaration_module_global$391(withoutFlags(value, ['ambient'])));
 		}
+		case 'type.alias':
+		case 'declaration.type.alias': {
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_alias$327(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
+				return b.ambientDeclaration(declaration_type_alias$327(withoutFlags(value, ['ambient'])));
+			throw new Error("declaration.type.alias: no seat of alternative's seats sets the modifiers it states");
+		}
 		case 'type.class':
 		case 'declaration.type.class':
 			if ((value.$modifiers ?? []).includes('abstract') && value.name !== undefined) {
@@ -144510,13 +146197,6 @@ const statement_if$218_alternative = (value: statement_if$Slots['alternative']) 
 			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_type_interface$322(withoutFlags(value, ['ambient'])));
 			throw new Error("declaration.type.interface: no seat of alternative's seats sets the modifiers it states");
-		}
-		case 'type_alias':
-		case 'declaration.type.type_alias': {
-			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_type_alias$327(value);
-			if ((value.$modifiers ?? []).includes('ambient'))
-				return b.ambientDeclaration(declaration_type_type_alias$327(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.type.type_alias: no seat of alternative's seats sets the modifiers it states");
 		}
 		case 'variable':
 		case 'declaration.variable':
@@ -144701,6 +146381,9 @@ const statement_if$218_alternative = (value: statement_if$Slots['alternative']) 
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return b.expressionStatement(expression_call_construct_bare$262(value));
+		case 'call.import':
+		case 'expression.call.import':
+			return b.expressionStatement(expression_call_import$436(value));
 		case 'call.member':
 		case 'expression.call.member':
 			return b.expressionStatement(expression_call_member$436(value));
@@ -144869,14 +146552,6 @@ const statement_if$218_alternative = (value: statement_if$Slots['alternative']) 
 		case 'export':
 		case 'statement.export':
 			if (
-				value.module !== undefined &&
-				value.attributes === undefined &&
-				value.declaration === undefined &&
-				value.name === undefined &&
-				value.names === undefined
-			)
-				return statement_export$507(value);
-			if (
 				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
@@ -144893,10 +146568,23 @@ const statement_if$218_alternative = (value: statement_if$Slots['alternative']) 
 			)
 				return statement_export$435(value);
 			if (
+				value.module !== undefined &&
+				value.declaration === undefined &&
+				value.name === undefined &&
+				value.names === undefined
+			)
+				return statement_export$507(value);
+			if (
+				value.declaration !== undefined &&
+				value.module === undefined &&
+				value.name === undefined &&
+				value.names === undefined
+			)
+				return statement_export$510(value);
+			if (
 				(value.names ?? []).every((item) => [395].includes(statement_export$505_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
-				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
@@ -144906,12 +146594,11 @@ const statement_if$218_alternative = (value: statement_if$Slots['alternative']) 
 				(value.names ?? []).every((item) => [197].includes(statement_export$506_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
-				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$506(value);
-			return statement_export$510(value);
+			return unbuilt('statement.if.alternative', value);
 		case 'export.assignment':
 		case 'statement.export.assignment':
 			if ((value.$modifiers ?? []).includes('equals') && value.value !== undefined && value.attributes === undefined)
@@ -144923,7 +146610,6 @@ const statement_if$218_alternative = (value: statement_if$Slots['alternative']) 
 		case 'if':
 		case 'statement.if':
 			return statement_if$218(value);
-		case 'import':
 		case 'statement.import':
 			return statement_import$203(value);
 		case 'labeled':
@@ -145032,7 +146718,7 @@ const statement_if$218_alternative$1$only = (
 			return undefined;
 	}
 };
-type statement_if$218_condition$Item = _I66;
+type statement_if$218_condition$Item = _I68;
 const statement_if$218_condition = (value: statement_if$Slots['condition']) => {
 	if (typeof value === 'string') {
 		return untexted('statement.if.condition', value);
@@ -145145,7 +146831,7 @@ const statement_if$218_statements = (value: statement_if$Slots['statements']) =>
 				return b.ambientDeclaration(declaration_function_signature$307(withoutFlags(value, ['ambient'])));
 			throw new Error("declaration.function.signature: no seat of statements's seats sets the modifiers it states");
 		}
-		case 'alias':
+		case 'import.alias':
 		case 'declaration.import.alias':
 			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
 				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$494(value);
@@ -145179,6 +146865,13 @@ const statement_if$218_statements = (value: statement_if$Slots['statements']) =>
 				throw new Error('portable build: declaration.module.global needs ambient in its $modifiers');
 			return b.ambientDeclaration(declaration_module_global$391(withoutFlags(value, ['ambient'])));
 		}
+		case 'type.alias':
+		case 'declaration.type.alias': {
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_alias$327(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
+				return b.ambientDeclaration(declaration_type_alias$327(withoutFlags(value, ['ambient'])));
+			throw new Error("declaration.type.alias: no seat of statements's seats sets the modifiers it states");
+		}
 		case 'type.class':
 		case 'declaration.type.class':
 			if ((value.$modifiers ?? []).includes('abstract') && value.name !== undefined) {
@@ -145206,13 +146899,6 @@ const statement_if$218_statements = (value: statement_if$Slots['statements']) =>
 			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_type_interface$322(withoutFlags(value, ['ambient'])));
 			throw new Error("declaration.type.interface: no seat of statements's seats sets the modifiers it states");
-		}
-		case 'type_alias':
-		case 'declaration.type.type_alias': {
-			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_type_alias$327(value);
-			if ((value.$modifiers ?? []).includes('ambient'))
-				return b.ambientDeclaration(declaration_type_type_alias$327(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.type.type_alias: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'variable':
 		case 'declaration.variable':
@@ -145397,6 +147083,9 @@ const statement_if$218_statements = (value: statement_if$Slots['statements']) =>
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return b.expressionStatement(expression_call_construct_bare$262(value));
+		case 'call.import':
+		case 'expression.call.import':
+			return b.expressionStatement(expression_call_import$436(value));
 		case 'call.member':
 		case 'expression.call.member':
 			return b.expressionStatement(expression_call_member$436(value));
@@ -145565,14 +147254,6 @@ const statement_if$218_statements = (value: statement_if$Slots['statements']) =>
 		case 'export':
 		case 'statement.export':
 			if (
-				value.module !== undefined &&
-				value.attributes === undefined &&
-				value.declaration === undefined &&
-				value.name === undefined &&
-				value.names === undefined
-			)
-				return statement_export$507(value);
-			if (
 				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
@@ -145589,10 +147270,23 @@ const statement_if$218_statements = (value: statement_if$Slots['statements']) =>
 			)
 				return statement_export$435(value);
 			if (
+				value.module !== undefined &&
+				value.declaration === undefined &&
+				value.name === undefined &&
+				value.names === undefined
+			)
+				return statement_export$507(value);
+			if (
+				value.declaration !== undefined &&
+				value.module === undefined &&
+				value.name === undefined &&
+				value.names === undefined
+			)
+				return statement_export$510(value);
+			if (
 				(value.names ?? []).every((item) => [395].includes(statement_export$505_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
-				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
@@ -145602,12 +147296,11 @@ const statement_if$218_statements = (value: statement_if$Slots['statements']) =>
 				(value.names ?? []).every((item) => [197].includes(statement_export$506_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
-				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$506(value);
-			return statement_export$510(value);
+			return unbuilt('statement.if.statements', value);
 		case 'export.assignment':
 		case 'statement.export.assignment':
 			if ((value.$modifiers ?? []).includes('equals') && value.value !== undefined && value.attributes === undefined)
@@ -145619,7 +147312,6 @@ const statement_if$218_statements = (value: statement_if$Slots['statements']) =>
 		case 'if':
 		case 'statement.if':
 			return statement_if$218(value);
-		case 'import':
 		case 'statement.import':
 			return statement_import$203(value);
 		case 'labeled':
@@ -145710,7 +147402,9 @@ const statement_if$218_statements = (value: statement_if$Slots['statements']) =>
 			return unbuilt('statement.if.statements', value);
 	}
 };
-type statement_import$203_attributes$Item = _I67;
+type statement_import$203_attributes$Item =
+	| ArmInput<PathInput<TypeScriptMap, 'element.pair', never, 'pair$476'>, element_pair$476$Slots>
+	| TypeScriptMap['narrowings']['statement.import']['attributes']['element.pair'];
 const statement_import$203_attributes = (value: statement_import$Slots['attributes']) => {
 	if (typeof value === 'string') {
 		return untexted('statement.import.attributes', value);
@@ -145719,22 +147413,20 @@ const statement_import$203_attributes = (value: statement_import$Slots['attribut
 		return unnumbered('statement.import.attributes', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [209])) return value;
+		if (seated(value, [476])) return value;
 		return unseated('statement.import.attributes', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('statement.import.attributes', value);
 	switch (value.$path) {
-		case 'attributes':
-		case 'clause.import.attributes':
-			return clause_import_attributes$209(value);
-		case 'legacy':
-		case 'clause.import.attributes.legacy':
-			return clause_import_attributes_legacy$209(value);
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('statement.import.attributes', value);
+		case 'element.pair':
+			return element_pair$476(value);
 		default:
 			return unbuilt('statement.import.attributes', value);
 	}
 };
-type statement_import$203_importClause$Item = _I68;
+type statement_import$203_importClause$Item = _I69;
 const statement_import$203_importClause = (value: statement_import$203_importClause$Item) => {
 	if (typeof value === 'string') {
 		return untexted('statement.import.importClause', value);
@@ -145804,7 +147496,7 @@ const statement_import$203_module$1 = (value: statement_import$203_module$1$Item
 			return unbuilt('statement.import.module', value);
 	}
 };
-type statement_labeled$233_body$Item = _I69;
+type statement_labeled$233_body$Item = _I70;
 const statement_labeled$233_body = (value: statement_labeled$Slots['body']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -146007,6 +147699,9 @@ const statement_labeled$233_body = (value: statement_labeled$Slots['body']) => {
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return b.expressionStatement(expression_call_construct_bare$262(value));
+		case 'import':
+		case 'expression.call.import':
+			return b.expressionStatement(expression_call_import$436(value));
 		case 'call.member':
 		case 'expression.call.member':
 			return b.expressionStatement(expression_call_member$436(value));
@@ -146292,7 +147987,7 @@ const statement_labeled$233_label = (value: statement_labeled$233_label$Item) =>
 			return unbuilt('statement.labeled.label', value);
 	}
 };
-type statement_loop_counted$220_condition$Item = _I70;
+type statement_loop_counted$220_condition$Item = _I71;
 const statement_loop_counted$220_condition = (value: statement_loop_counted$Slots['condition']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -146487,6 +148182,9 @@ const statement_loop_counted$220_condition = (value: statement_loop_counted$Slot
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -146843,6 +148541,9 @@ const statement_loop_counted$220_increment = (value: statement_loop_counted$Slot
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -147006,7 +148707,7 @@ const statement_loop_counted$220_increment = (value: statement_loop_counted$Slot
 			return unbuilt('statement.loop.counted.increment', value);
 	}
 };
-type statement_loop_counted$220_initializer$Item = _I71;
+type statement_loop_counted$220_initializer$Item = _I72;
 const statement_loop_counted$220_initializer = (value: statement_loop_counted$Slots['initializer']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -147226,6 +148927,9 @@ const statement_loop_counted$220_initializer = (value: statement_loop_counted$Sl
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -147509,7 +149213,7 @@ const statement_loop_counted$220_statements = (value: statement_loop_counted$Slo
 				return b.ambientDeclaration(declaration_function_signature$307(withoutFlags(value, ['ambient'])));
 			throw new Error("declaration.function.signature: no seat of statements's seats sets the modifiers it states");
 		}
-		case 'alias':
+		case 'import.alias':
 		case 'declaration.import.alias':
 			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
 				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$494(value);
@@ -147543,6 +149247,13 @@ const statement_loop_counted$220_statements = (value: statement_loop_counted$Slo
 				throw new Error('portable build: declaration.module.global needs ambient in its $modifiers');
 			return b.ambientDeclaration(declaration_module_global$391(withoutFlags(value, ['ambient'])));
 		}
+		case 'type.alias':
+		case 'declaration.type.alias': {
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_alias$327(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
+				return b.ambientDeclaration(declaration_type_alias$327(withoutFlags(value, ['ambient'])));
+			throw new Error("declaration.type.alias: no seat of statements's seats sets the modifiers it states");
+		}
 		case 'type.class':
 		case 'declaration.type.class':
 			if ((value.$modifiers ?? []).includes('abstract') && value.name !== undefined) {
@@ -147570,13 +149281,6 @@ const statement_loop_counted$220_statements = (value: statement_loop_counted$Slo
 			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_type_interface$322(withoutFlags(value, ['ambient'])));
 			throw new Error("declaration.type.interface: no seat of statements's seats sets the modifiers it states");
-		}
-		case 'type_alias':
-		case 'declaration.type.type_alias': {
-			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_type_alias$327(value);
-			if ((value.$modifiers ?? []).includes('ambient'))
-				return b.ambientDeclaration(declaration_type_type_alias$327(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.type.type_alias: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'variable':
 		case 'declaration.variable':
@@ -147761,6 +149465,9 @@ const statement_loop_counted$220_statements = (value: statement_loop_counted$Slo
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return b.expressionStatement(expression_call_construct_bare$262(value));
+		case 'call.import':
+		case 'expression.call.import':
+			return b.expressionStatement(expression_call_import$436(value));
 		case 'call.member':
 		case 'expression.call.member':
 			return b.expressionStatement(expression_call_member$436(value));
@@ -147929,14 +149636,6 @@ const statement_loop_counted$220_statements = (value: statement_loop_counted$Slo
 		case 'export':
 		case 'statement.export':
 			if (
-				value.module !== undefined &&
-				value.attributes === undefined &&
-				value.declaration === undefined &&
-				value.name === undefined &&
-				value.names === undefined
-			)
-				return statement_export$507(value);
-			if (
 				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
@@ -147953,10 +149652,23 @@ const statement_loop_counted$220_statements = (value: statement_loop_counted$Slo
 			)
 				return statement_export$435(value);
 			if (
+				value.module !== undefined &&
+				value.declaration === undefined &&
+				value.name === undefined &&
+				value.names === undefined
+			)
+				return statement_export$507(value);
+			if (
+				value.declaration !== undefined &&
+				value.module === undefined &&
+				value.name === undefined &&
+				value.names === undefined
+			)
+				return statement_export$510(value);
+			if (
 				(value.names ?? []).every((item) => [395].includes(statement_export$505_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
-				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
@@ -147966,12 +149678,11 @@ const statement_loop_counted$220_statements = (value: statement_loop_counted$Slo
 				(value.names ?? []).every((item) => [197].includes(statement_export$506_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
-				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$506(value);
-			return statement_export$510(value);
+			return unbuilt('statement.loop.counted.statements', value);
 		case 'export.assignment':
 		case 'statement.export.assignment':
 			if ((value.$modifiers ?? []).includes('equals') && value.value !== undefined && value.attributes === undefined)
@@ -147983,7 +149694,6 @@ const statement_loop_counted$220_statements = (value: statement_loop_counted$Slo
 		case 'if':
 		case 'statement.if':
 			return statement_if$218(value);
-		case 'import':
 		case 'statement.import':
 			return statement_import$203(value);
 		case 'labeled':
@@ -148074,7 +149784,7 @@ const statement_loop_counted$220_statements = (value: statement_loop_counted$Slo
 			return unbuilt('statement.loop.counted.statements', value);
 	}
 };
-type statement_loop_do_while$224_condition$Item = _I66;
+type statement_loop_do_while$224_condition$Item = _I68;
 const statement_loop_do_while$224_condition = (value: statement_loop_do_while$Slots['condition']) => {
 	if (typeof value === 'string') {
 		return untexted('statement.loop.do_while.condition', value);
@@ -148216,7 +149926,7 @@ const statement_loop_do_while$224_statements = (value: statement_loop_do_while$S
 				return b.ambientDeclaration(declaration_function_signature$307(withoutFlags(value, ['ambient'])));
 			throw new Error("declaration.function.signature: no seat of statements's seats sets the modifiers it states");
 		}
-		case 'alias':
+		case 'import.alias':
 		case 'declaration.import.alias':
 			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
 				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$494(value);
@@ -148250,6 +149960,13 @@ const statement_loop_do_while$224_statements = (value: statement_loop_do_while$S
 				throw new Error('portable build: declaration.module.global needs ambient in its $modifiers');
 			return b.ambientDeclaration(declaration_module_global$391(withoutFlags(value, ['ambient'])));
 		}
+		case 'type.alias':
+		case 'declaration.type.alias': {
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_alias$327(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
+				return b.ambientDeclaration(declaration_type_alias$327(withoutFlags(value, ['ambient'])));
+			throw new Error("declaration.type.alias: no seat of statements's seats sets the modifiers it states");
+		}
 		case 'type.class':
 		case 'declaration.type.class':
 			if ((value.$modifiers ?? []).includes('abstract') && value.name !== undefined) {
@@ -148277,13 +149994,6 @@ const statement_loop_do_while$224_statements = (value: statement_loop_do_while$S
 			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_type_interface$322(withoutFlags(value, ['ambient'])));
 			throw new Error("declaration.type.interface: no seat of statements's seats sets the modifiers it states");
-		}
-		case 'type_alias':
-		case 'declaration.type.type_alias': {
-			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_type_alias$327(value);
-			if ((value.$modifiers ?? []).includes('ambient'))
-				return b.ambientDeclaration(declaration_type_type_alias$327(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.type.type_alias: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'variable':
 		case 'declaration.variable':
@@ -148468,6 +150178,9 @@ const statement_loop_do_while$224_statements = (value: statement_loop_do_while$S
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return b.expressionStatement(expression_call_construct_bare$262(value));
+		case 'call.import':
+		case 'expression.call.import':
+			return b.expressionStatement(expression_call_import$436(value));
 		case 'call.member':
 		case 'expression.call.member':
 			return b.expressionStatement(expression_call_member$436(value));
@@ -148636,14 +150349,6 @@ const statement_loop_do_while$224_statements = (value: statement_loop_do_while$S
 		case 'export':
 		case 'statement.export':
 			if (
-				value.module !== undefined &&
-				value.attributes === undefined &&
-				value.declaration === undefined &&
-				value.name === undefined &&
-				value.names === undefined
-			)
-				return statement_export$507(value);
-			if (
 				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
@@ -148660,10 +150365,23 @@ const statement_loop_do_while$224_statements = (value: statement_loop_do_while$S
 			)
 				return statement_export$435(value);
 			if (
+				value.module !== undefined &&
+				value.declaration === undefined &&
+				value.name === undefined &&
+				value.names === undefined
+			)
+				return statement_export$507(value);
+			if (
+				value.declaration !== undefined &&
+				value.module === undefined &&
+				value.name === undefined &&
+				value.names === undefined
+			)
+				return statement_export$510(value);
+			if (
 				(value.names ?? []).every((item) => [395].includes(statement_export$505_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
-				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
@@ -148673,12 +150391,11 @@ const statement_loop_do_while$224_statements = (value: statement_loop_do_while$S
 				(value.names ?? []).every((item) => [197].includes(statement_export$506_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
-				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$506(value);
-			return statement_export$510(value);
+			return unbuilt('statement.loop.do_while.statements', value);
 		case 'export.assignment':
 		case 'statement.export.assignment':
 			if ((value.$modifiers ?? []).includes('equals') && value.value !== undefined && value.attributes === undefined)
@@ -148690,7 +150407,6 @@ const statement_loop_do_while$224_statements = (value: statement_loop_do_while$S
 		case 'if':
 		case 'statement.if':
 			return statement_if$218(value);
-		case 'import':
 		case 'statement.import':
 			return statement_import$203(value);
 		case 'labeled':
@@ -148974,6 +150690,9 @@ const statement_loop_for_each$221_iterable = (value: statement_loop_for_each$Slo
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -149257,7 +150976,7 @@ const statement_loop_for_each$221_statements = (value: statement_loop_for_each$S
 				return b.ambientDeclaration(declaration_function_signature$307(withoutFlags(value, ['ambient'])));
 			throw new Error("declaration.function.signature: no seat of statements's seats sets the modifiers it states");
 		}
-		case 'alias':
+		case 'import.alias':
 		case 'declaration.import.alias':
 			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
 				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$494(value);
@@ -149291,6 +151010,13 @@ const statement_loop_for_each$221_statements = (value: statement_loop_for_each$S
 				throw new Error('portable build: declaration.module.global needs ambient in its $modifiers');
 			return b.ambientDeclaration(declaration_module_global$391(withoutFlags(value, ['ambient'])));
 		}
+		case 'type.alias':
+		case 'declaration.type.alias': {
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_alias$327(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
+				return b.ambientDeclaration(declaration_type_alias$327(withoutFlags(value, ['ambient'])));
+			throw new Error("declaration.type.alias: no seat of statements's seats sets the modifiers it states");
+		}
 		case 'type.class':
 		case 'declaration.type.class':
 			if ((value.$modifiers ?? []).includes('abstract') && value.name !== undefined) {
@@ -149318,13 +151044,6 @@ const statement_loop_for_each$221_statements = (value: statement_loop_for_each$S
 			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_type_interface$322(withoutFlags(value, ['ambient'])));
 			throw new Error("declaration.type.interface: no seat of statements's seats sets the modifiers it states");
-		}
-		case 'type_alias':
-		case 'declaration.type.type_alias': {
-			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_type_alias$327(value);
-			if ((value.$modifiers ?? []).includes('ambient'))
-				return b.ambientDeclaration(declaration_type_type_alias$327(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.type.type_alias: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'variable':
 		case 'declaration.variable':
@@ -149509,6 +151228,9 @@ const statement_loop_for_each$221_statements = (value: statement_loop_for_each$S
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return b.expressionStatement(expression_call_construct_bare$262(value));
+		case 'call.import':
+		case 'expression.call.import':
+			return b.expressionStatement(expression_call_import$436(value));
 		case 'call.member':
 		case 'expression.call.member':
 			return b.expressionStatement(expression_call_member$436(value));
@@ -149677,14 +151399,6 @@ const statement_loop_for_each$221_statements = (value: statement_loop_for_each$S
 		case 'export':
 		case 'statement.export':
 			if (
-				value.module !== undefined &&
-				value.attributes === undefined &&
-				value.declaration === undefined &&
-				value.name === undefined &&
-				value.names === undefined
-			)
-				return statement_export$507(value);
-			if (
 				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
@@ -149701,10 +151415,23 @@ const statement_loop_for_each$221_statements = (value: statement_loop_for_each$S
 			)
 				return statement_export$435(value);
 			if (
+				value.module !== undefined &&
+				value.declaration === undefined &&
+				value.name === undefined &&
+				value.names === undefined
+			)
+				return statement_export$507(value);
+			if (
+				value.declaration !== undefined &&
+				value.module === undefined &&
+				value.name === undefined &&
+				value.names === undefined
+			)
+				return statement_export$510(value);
+			if (
 				(value.names ?? []).every((item) => [395].includes(statement_export$505_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
-				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
@@ -149714,12 +151441,11 @@ const statement_loop_for_each$221_statements = (value: statement_loop_for_each$S
 				(value.names ?? []).every((item) => [197].includes(statement_export$506_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
-				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$506(value);
-			return statement_export$510(value);
+			return unbuilt('statement.loop.for_each.statements', value);
 		case 'export.assignment':
 		case 'statement.export.assignment':
 			if ((value.$modifiers ?? []).includes('equals') && value.value !== undefined && value.attributes === undefined)
@@ -149731,7 +151457,6 @@ const statement_loop_for_each$221_statements = (value: statement_loop_for_each$S
 		case 'if':
 		case 'statement.if':
 			return statement_if$218(value);
-		case 'import':
 		case 'statement.import':
 			return statement_import$203(value);
 		case 'labeled':
@@ -149822,7 +151547,7 @@ const statement_loop_for_each$221_statements = (value: statement_loop_for_each$S
 			return unbuilt('statement.loop.for_each.statements', value);
 	}
 };
-type statement_loop_for_each$221_target$Item = _I72;
+type statement_loop_for_each$221_target$Item = _I73;
 const statement_loop_for_each$221_target = (value: statement_loop_for_each$Slots['target']) => {
 	if (typeof value === 'string') {
 		if (
@@ -150096,6 +151821,9 @@ const statement_loop_for_each_enumerate$221_iterable = (value: statement_loop_fo
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -150382,7 +152110,7 @@ const statement_loop_for_each_enumerate$221_statements = (
 				return b.ambientDeclaration(declaration_function_signature$307(withoutFlags(value, ['ambient'])));
 			throw new Error("declaration.function.signature: no seat of statements's seats sets the modifiers it states");
 		}
-		case 'alias':
+		case 'import.alias':
 		case 'declaration.import.alias':
 			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
 				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$494(value);
@@ -150416,6 +152144,13 @@ const statement_loop_for_each_enumerate$221_statements = (
 				throw new Error('portable build: declaration.module.global needs ambient in its $modifiers');
 			return b.ambientDeclaration(declaration_module_global$391(withoutFlags(value, ['ambient'])));
 		}
+		case 'type.alias':
+		case 'declaration.type.alias': {
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_alias$327(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
+				return b.ambientDeclaration(declaration_type_alias$327(withoutFlags(value, ['ambient'])));
+			throw new Error("declaration.type.alias: no seat of statements's seats sets the modifiers it states");
+		}
 		case 'type.class':
 		case 'declaration.type.class':
 			if ((value.$modifiers ?? []).includes('abstract') && value.name !== undefined) {
@@ -150443,13 +152178,6 @@ const statement_loop_for_each_enumerate$221_statements = (
 			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_type_interface$322(withoutFlags(value, ['ambient'])));
 			throw new Error("declaration.type.interface: no seat of statements's seats sets the modifiers it states");
-		}
-		case 'type_alias':
-		case 'declaration.type.type_alias': {
-			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_type_alias$327(value);
-			if ((value.$modifiers ?? []).includes('ambient'))
-				return b.ambientDeclaration(declaration_type_type_alias$327(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.type.type_alias: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'variable':
 		case 'declaration.variable':
@@ -150634,6 +152362,9 @@ const statement_loop_for_each_enumerate$221_statements = (
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return b.expressionStatement(expression_call_construct_bare$262(value));
+		case 'call.import':
+		case 'expression.call.import':
+			return b.expressionStatement(expression_call_import$436(value));
 		case 'call.member':
 		case 'expression.call.member':
 			return b.expressionStatement(expression_call_member$436(value));
@@ -150802,14 +152533,6 @@ const statement_loop_for_each_enumerate$221_statements = (
 		case 'export':
 		case 'statement.export':
 			if (
-				value.module !== undefined &&
-				value.attributes === undefined &&
-				value.declaration === undefined &&
-				value.name === undefined &&
-				value.names === undefined
-			)
-				return statement_export$507(value);
-			if (
 				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
@@ -150826,10 +152549,23 @@ const statement_loop_for_each_enumerate$221_statements = (
 			)
 				return statement_export$435(value);
 			if (
+				value.module !== undefined &&
+				value.declaration === undefined &&
+				value.name === undefined &&
+				value.names === undefined
+			)
+				return statement_export$507(value);
+			if (
+				value.declaration !== undefined &&
+				value.module === undefined &&
+				value.name === undefined &&
+				value.names === undefined
+			)
+				return statement_export$510(value);
+			if (
 				(value.names ?? []).every((item) => [395].includes(statement_export$505_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
-				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
@@ -150839,12 +152575,11 @@ const statement_loop_for_each_enumerate$221_statements = (
 				(value.names ?? []).every((item) => [197].includes(statement_export$506_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
-				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$506(value);
-			return statement_export$510(value);
+			return unbuilt('statement.loop.for_each.enumerate.statements', value);
 		case 'export.assignment':
 		case 'statement.export.assignment':
 			if ((value.$modifiers ?? []).includes('equals') && value.value !== undefined && value.attributes === undefined)
@@ -150856,7 +152591,6 @@ const statement_loop_for_each_enumerate$221_statements = (
 		case 'if':
 		case 'statement.if':
 			return statement_if$218(value);
-		case 'import':
 		case 'statement.import':
 			return statement_import$203(value);
 		case 'labeled':
@@ -150947,7 +152681,7 @@ const statement_loop_for_each_enumerate$221_statements = (
 			return unbuilt('statement.loop.for_each.enumerate.statements', value);
 	}
 };
-type statement_loop_for_each_enumerate$221_target$Item = _I72;
+type statement_loop_for_each_enumerate$221_target$Item = _I73;
 const statement_loop_for_each_enumerate$221_target = (value: statement_loop_for_each_enumerate$Slots['target']) => {
 	if (typeof value === 'string') {
 		if (
@@ -151028,7 +152762,7 @@ const statement_loop_for_each_enumerate$221_target = (value: statement_loop_for_
 			return unbuilt('statement.loop.for_each.enumerate.target', value);
 	}
 };
-type statement_loop_while$223_condition$Item = _I66;
+type statement_loop_while$223_condition$Item = _I68;
 const statement_loop_while$223_condition = (value: statement_loop_while$Slots['condition']) => {
 	if (typeof value === 'string') {
 		return untexted('statement.loop.while.condition', value);
@@ -151168,7 +152902,7 @@ const statement_loop_while$223_statements = (value: statement_loop_while$Slots['
 				return b.ambientDeclaration(declaration_function_signature$307(withoutFlags(value, ['ambient'])));
 			throw new Error("declaration.function.signature: no seat of statements's seats sets the modifiers it states");
 		}
-		case 'alias':
+		case 'import.alias':
 		case 'declaration.import.alias':
 			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
 				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$494(value);
@@ -151202,6 +152936,13 @@ const statement_loop_while$223_statements = (value: statement_loop_while$Slots['
 				throw new Error('portable build: declaration.module.global needs ambient in its $modifiers');
 			return b.ambientDeclaration(declaration_module_global$391(withoutFlags(value, ['ambient'])));
 		}
+		case 'type.alias':
+		case 'declaration.type.alias': {
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_alias$327(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
+				return b.ambientDeclaration(declaration_type_alias$327(withoutFlags(value, ['ambient'])));
+			throw new Error("declaration.type.alias: no seat of statements's seats sets the modifiers it states");
+		}
 		case 'type.class':
 		case 'declaration.type.class':
 			if ((value.$modifiers ?? []).includes('abstract') && value.name !== undefined) {
@@ -151229,13 +152970,6 @@ const statement_loop_while$223_statements = (value: statement_loop_while$Slots['
 			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_type_interface$322(withoutFlags(value, ['ambient'])));
 			throw new Error("declaration.type.interface: no seat of statements's seats sets the modifiers it states");
-		}
-		case 'type_alias':
-		case 'declaration.type.type_alias': {
-			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_type_alias$327(value);
-			if ((value.$modifiers ?? []).includes('ambient'))
-				return b.ambientDeclaration(declaration_type_type_alias$327(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.type.type_alias: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'variable':
 		case 'declaration.variable':
@@ -151420,6 +153154,9 @@ const statement_loop_while$223_statements = (value: statement_loop_while$Slots['
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return b.expressionStatement(expression_call_construct_bare$262(value));
+		case 'call.import':
+		case 'expression.call.import':
+			return b.expressionStatement(expression_call_import$436(value));
 		case 'call.member':
 		case 'expression.call.member':
 			return b.expressionStatement(expression_call_member$436(value));
@@ -151588,14 +153325,6 @@ const statement_loop_while$223_statements = (value: statement_loop_while$Slots['
 		case 'export':
 		case 'statement.export':
 			if (
-				value.module !== undefined &&
-				value.attributes === undefined &&
-				value.declaration === undefined &&
-				value.name === undefined &&
-				value.names === undefined
-			)
-				return statement_export$507(value);
-			if (
 				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
@@ -151612,10 +153341,23 @@ const statement_loop_while$223_statements = (value: statement_loop_while$Slots['
 			)
 				return statement_export$435(value);
 			if (
+				value.module !== undefined &&
+				value.declaration === undefined &&
+				value.name === undefined &&
+				value.names === undefined
+			)
+				return statement_export$507(value);
+			if (
+				value.declaration !== undefined &&
+				value.module === undefined &&
+				value.name === undefined &&
+				value.names === undefined
+			)
+				return statement_export$510(value);
+			if (
 				(value.names ?? []).every((item) => [395].includes(statement_export$505_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
-				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
@@ -151625,12 +153367,11 @@ const statement_loop_while$223_statements = (value: statement_loop_while$Slots['
 				(value.names ?? []).every((item) => [197].includes(statement_export$506_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
-				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$506(value);
-			return statement_export$510(value);
+			return unbuilt('statement.loop.while.statements', value);
 		case 'export.assignment':
 		case 'statement.export.assignment':
 			if ((value.$modifiers ?? []).includes('equals') && value.value !== undefined && value.attributes === undefined)
@@ -151642,7 +153383,6 @@ const statement_loop_while$223_statements = (value: statement_loop_while$Slots['
 		case 'if':
 		case 'statement.if':
 			return statement_if$218(value);
-		case 'import':
 		case 'statement.import':
 			return statement_import$203(value);
 		case 'labeled':
@@ -151926,6 +153666,9 @@ const statement_return$230_expression = (value: statement_return$Slots['expressi
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -152089,7 +153832,7 @@ const statement_return$230_expression = (value: statement_return$Slots['expressi
 			return unbuilt('statement.return.expression', value);
 	}
 };
-type statement_scope$226_body$Item = _I73;
+type statement_scope$226_body$Item = _I74;
 const statement_scope$226_body = (value: statement_scope$Slots['body']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -152319,6 +154062,9 @@ const statement_scope$226_body = (value: statement_scope$Slots['body']) => {
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return b.expressionStatement(expression_call_construct_bare$262(value));
+		case 'import':
+		case 'expression.call.import':
+			return b.expressionStatement(expression_call_import$436(value));
 		case 'call.member':
 		case 'expression.call.member':
 			return b.expressionStatement(expression_call_member$436(value));
@@ -152575,7 +154321,7 @@ const statement_scope$226_body = (value: statement_scope$Slots['body']) => {
 			return unbuilt('statement.scope.body', value);
 	}
 };
-type statement_scope$226_object$Item = _I66;
+type statement_scope$226_object$Item = _I68;
 const statement_scope$226_object = (value: statement_scope$Slots['object']) => {
 	if (typeof value === 'string') {
 		return untexted('statement.scope.object', value);
@@ -152597,7 +154343,7 @@ const statement_scope$226_object = (value: statement_scope$Slots['object']) => {
 			return unbuilt('statement.scope.object', value);
 	}
 };
-type statement_switch$219_cases$item$Item = _I74;
+type statement_switch$219_cases$item$Item = _I75;
 const statement_switch$219_cases$item = (value: statement_switch$Slots['cases']) => {
 	if (typeof value === 'string') {
 		return untexted('statement.switch.cases', value);
@@ -152620,7 +154366,7 @@ const statement_switch$219_cases$item = (value: statement_switch$Slots['cases'])
 			return unbuilt('statement.switch.cases', value);
 	}
 };
-type statement_switch$219_value$Item = _I66;
+type statement_switch$219_value$Item = _I68;
 const statement_switch$219_value = (value: statement_switch$Slots['value']) => {
 	if (typeof value === 'string') {
 		return untexted('statement.switch.value', value);
@@ -152835,6 +154581,9 @@ const statement_throw$231_expression = (value: statement_throw$Slots['expression
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return expression_call_construct_bare$262(value);
+		case 'import':
+		case 'expression.call.import':
+			return expression_call_import$436(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return expression_call_member$436(value);
@@ -153089,7 +154838,7 @@ const statement_try$225_finalizer = (value: statement_try$Slots['finalizer']) =>
 				return b.ambientDeclaration(declaration_function_signature$307(withoutFlags(value, ['ambient'])));
 			throw new Error("declaration.function.signature: no seat of finalizer's seats sets the modifiers it states");
 		}
-		case 'alias':
+		case 'import.alias':
 		case 'declaration.import.alias':
 			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
 				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$494(value);
@@ -153123,6 +154872,13 @@ const statement_try$225_finalizer = (value: statement_try$Slots['finalizer']) =>
 				throw new Error('portable build: declaration.module.global needs ambient in its $modifiers');
 			return b.ambientDeclaration(declaration_module_global$391(withoutFlags(value, ['ambient'])));
 		}
+		case 'type.alias':
+		case 'declaration.type.alias': {
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_alias$327(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
+				return b.ambientDeclaration(declaration_type_alias$327(withoutFlags(value, ['ambient'])));
+			throw new Error("declaration.type.alias: no seat of finalizer's seats sets the modifiers it states");
+		}
 		case 'type.class':
 		case 'declaration.type.class':
 			if ((value.$modifiers ?? []).includes('abstract') && value.name !== undefined) {
@@ -153150,13 +154906,6 @@ const statement_try$225_finalizer = (value: statement_try$Slots['finalizer']) =>
 			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_type_interface$322(withoutFlags(value, ['ambient'])));
 			throw new Error("declaration.type.interface: no seat of finalizer's seats sets the modifiers it states");
-		}
-		case 'type_alias':
-		case 'declaration.type.type_alias': {
-			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_type_alias$327(value);
-			if ((value.$modifiers ?? []).includes('ambient'))
-				return b.ambientDeclaration(declaration_type_type_alias$327(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.type.type_alias: no seat of finalizer's seats sets the modifiers it states");
 		}
 		case 'variable':
 		case 'declaration.variable':
@@ -153341,6 +155090,9 @@ const statement_try$225_finalizer = (value: statement_try$Slots['finalizer']) =>
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return b.expressionStatement(expression_call_construct_bare$262(value));
+		case 'call.import':
+		case 'expression.call.import':
+			return b.expressionStatement(expression_call_import$436(value));
 		case 'call.member':
 		case 'expression.call.member':
 			return b.expressionStatement(expression_call_member$436(value));
@@ -153509,14 +155261,6 @@ const statement_try$225_finalizer = (value: statement_try$Slots['finalizer']) =>
 		case 'export':
 		case 'statement.export':
 			if (
-				value.module !== undefined &&
-				value.attributes === undefined &&
-				value.declaration === undefined &&
-				value.name === undefined &&
-				value.names === undefined
-			)
-				return statement_export$507(value);
-			if (
 				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
@@ -153533,10 +155277,23 @@ const statement_try$225_finalizer = (value: statement_try$Slots['finalizer']) =>
 			)
 				return statement_export$435(value);
 			if (
+				value.module !== undefined &&
+				value.declaration === undefined &&
+				value.name === undefined &&
+				value.names === undefined
+			)
+				return statement_export$507(value);
+			if (
+				value.declaration !== undefined &&
+				value.module === undefined &&
+				value.name === undefined &&
+				value.names === undefined
+			)
+				return statement_export$510(value);
+			if (
 				(value.names ?? []).every((item) => [395].includes(statement_export$505_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
-				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
@@ -153546,12 +155303,11 @@ const statement_try$225_finalizer = (value: statement_try$Slots['finalizer']) =>
 				(value.names ?? []).every((item) => [197].includes(statement_export$506_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
-				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$506(value);
-			return statement_export$510(value);
+			return unbuilt('statement.try.finalizer', value);
 		case 'export.assignment':
 		case 'statement.export.assignment':
 			if ((value.$modifiers ?? []).includes('equals') && value.value !== undefined && value.attributes === undefined)
@@ -153563,7 +155319,6 @@ const statement_try$225_finalizer = (value: statement_try$Slots['finalizer']) =>
 		case 'if':
 		case 'statement.if':
 			return statement_if$218(value);
-		case 'import':
 		case 'statement.import':
 			return statement_import$203(value);
 		case 'labeled':
@@ -153654,7 +155409,7 @@ const statement_try$225_finalizer = (value: statement_try$Slots['finalizer']) =>
 			return unbuilt('statement.try.finalizer', value);
 	}
 };
-type statement_try$225_handlers$Item = _I75;
+type statement_try$225_handlers$Item = _I76;
 const statement_try$225_handlers = (value: statement_try$Slots['handlers']) => {
 	if (typeof value === 'string') {
 		return untexted('statement.try.handlers', value);
@@ -153775,7 +155530,7 @@ const statement_try$225_statements = (value: statement_try$Slots['statements']) 
 				return b.ambientDeclaration(declaration_function_signature$307(withoutFlags(value, ['ambient'])));
 			throw new Error("declaration.function.signature: no seat of statements's seats sets the modifiers it states");
 		}
-		case 'alias':
+		case 'import.alias':
 		case 'declaration.import.alias':
 			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
 				if (!(value.$modifiers ?? []).includes('ambient')) return declaration_import_alias$494(value);
@@ -153809,6 +155564,13 @@ const statement_try$225_statements = (value: statement_try$Slots['statements']) 
 				throw new Error('portable build: declaration.module.global needs ambient in its $modifiers');
 			return b.ambientDeclaration(declaration_module_global$391(withoutFlags(value, ['ambient'])));
 		}
+		case 'type.alias':
+		case 'declaration.type.alias': {
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_alias$327(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
+				return b.ambientDeclaration(declaration_type_alias$327(withoutFlags(value, ['ambient'])));
+			throw new Error("declaration.type.alias: no seat of statements's seats sets the modifiers it states");
+		}
 		case 'type.class':
 		case 'declaration.type.class':
 			if ((value.$modifiers ?? []).includes('abstract') && value.name !== undefined) {
@@ -153836,13 +155598,6 @@ const statement_try$225_statements = (value: statement_try$Slots['statements']) 
 			if ((value.$modifiers ?? []).includes('ambient'))
 				return b.ambientDeclaration(declaration_type_interface$322(withoutFlags(value, ['ambient'])));
 			throw new Error("declaration.type.interface: no seat of statements's seats sets the modifiers it states");
-		}
-		case 'type_alias':
-		case 'declaration.type.type_alias': {
-			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_type_alias$327(value);
-			if ((value.$modifiers ?? []).includes('ambient'))
-				return b.ambientDeclaration(declaration_type_type_alias$327(withoutFlags(value, ['ambient'])));
-			throw new Error("declaration.type.type_alias: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'variable':
 		case 'declaration.variable':
@@ -154027,6 +155782,9 @@ const statement_try$225_statements = (value: statement_try$Slots['statements']) 
 		case 'bare':
 		case 'expression.call.construct.bare':
 			return b.expressionStatement(expression_call_construct_bare$262(value));
+		case 'call.import':
+		case 'expression.call.import':
+			return b.expressionStatement(expression_call_import$436(value));
 		case 'call.member':
 		case 'expression.call.member':
 			return b.expressionStatement(expression_call_member$436(value));
@@ -154195,14 +155953,6 @@ const statement_try$225_statements = (value: statement_try$Slots['statements']) 
 		case 'export':
 		case 'statement.export':
 			if (
-				value.module !== undefined &&
-				value.attributes === undefined &&
-				value.declaration === undefined &&
-				value.name === undefined &&
-				value.names === undefined
-			)
-				return statement_export$507(value);
-			if (
 				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
@@ -154219,10 +155969,23 @@ const statement_try$225_statements = (value: statement_try$Slots['statements']) 
 			)
 				return statement_export$435(value);
 			if (
+				value.module !== undefined &&
+				value.declaration === undefined &&
+				value.name === undefined &&
+				value.names === undefined
+			)
+				return statement_export$507(value);
+			if (
+				value.declaration !== undefined &&
+				value.module === undefined &&
+				value.name === undefined &&
+				value.names === undefined
+			)
+				return statement_export$510(value);
+			if (
 				(value.names ?? []).every((item) => [395].includes(statement_export$505_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
-				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
@@ -154232,12 +155995,11 @@ const statement_try$225_statements = (value: statement_try$Slots['statements']) 
 				(value.names ?? []).every((item) => [197].includes(statement_export$506_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
 				value.names !== undefined &&
-				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$506(value);
-			return statement_export$510(value);
+			return unbuilt('statement.try.statements', value);
 		case 'export.assignment':
 		case 'statement.export.assignment':
 			if ((value.$modifiers ?? []).includes('equals') && value.value !== undefined && value.attributes === undefined)
@@ -154249,7 +156011,6 @@ const statement_try$225_statements = (value: statement_try$Slots['statements']) 
 		case 'if':
 		case 'statement.if':
 			return statement_if$218(value);
-		case 'import':
 		case 'statement.import':
 			return statement_import$203(value);
 		case 'labeled':
@@ -155087,7 +156848,7 @@ const type_element_spread$340_type = (value: type_element_spread$Slots['type']) 
 			return unbuilt('type.element.spread.type', value);
 	}
 };
-type type_element_tuple_member$337_name$Item = _I76;
+type type_element_tuple_member$337_name$Item = _I77;
 const type_element_tuple_member$337_name = (value: type_element_tuple_member$Slots['name']) => {
 	if (typeof value === 'string') {
 		if (
@@ -155848,7 +157609,7 @@ const type_element_tuple_member_optional$339_type = (value: type_element_tuple_m
 			return unbuilt('type.element.tuple.member.optional.type', value);
 	}
 };
-type type_expression_binary_logical_and$458_types$Item = _I77;
+type type_expression_binary_logical_and$458_types$Item = _I78;
 const type_expression_binary_logical_and$458_types = (value: type_expression_binary_logical_and$Slots['types']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -156064,7 +157825,7 @@ const type_expression_binary_logical_and$458_types = (value: type_expression_bin
 			return unbuilt('type.expression.binary.logical.and.types', value);
 	}
 };
-type type_expression_binary_logical_or$456_types$Item = _I78;
+type type_expression_binary_logical_or$456_types$Item = _I79;
 const type_expression_binary_logical_or$456_types = (value: type_expression_binary_logical_or$Slots['types']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -156283,7 +158044,9 @@ const type_expression_binary_logical_or$456_types = (value: type_expression_bina
 			return unbuilt('type.expression.binary.logical.or.types', value);
 	}
 };
-type type_expression_call_import$405_attributes$Item = _I79;
+type type_expression_call_import$405_attributes$Item =
+	| ArmInput<PathInput<TypeScriptMap, 'element.pair', never, 'pair$476'>, element_pair$476$Slots>
+	| TypeScriptMap['narrowings']['type.expression.call.import']['attributes']['element.pair'];
 const type_expression_call_import$405_attributes = (value: type_expression_call_import$Slots['attributes']) => {
 	if (typeof value === 'string') {
 		return untexted('type.expression.call.import.attributes', value);
@@ -156292,15 +158055,15 @@ const type_expression_call_import$405_attributes = (value: type_expression_call_
 		return unnumbered('type.expression.call.import.attributes', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [402])) return value;
+		if (seated(value, [476])) return value;
 		return unseated('type.expression.call.import.attributes', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('type.expression.call.import.attributes', value);
 	switch (value.$path) {
 		case undefined:
 			if (Array.isArray(value)) return unbuilt('type.expression.call.import.attributes', value);
-		case 'clause.import.attributes':
-			return clause_import_attributes$402(value);
+		case 'element.pair':
+			return element_pair$476(value);
 		default:
 			return unbuilt('type.expression.call.import.attributes', value);
 	}
@@ -164183,7 +165946,7 @@ const type_expression_subscript$356_objectType = (value: type_expression_subscri
 			return unbuilt('type.expression.subscript.objectType', value);
 	}
 };
-type type_expression_unary_keyof$355_type$Item = _I77;
+type type_expression_unary_keyof$355_type$Item = _I78;
 const type_expression_unary_keyof$355_type = (value: type_expression_unary_keyof$Slots['type']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -164399,7 +166162,7 @@ const type_expression_unary_keyof$355_type = (value: type_expression_unary_keyof
 			return unbuilt('type.expression.unary.keyof.type', value);
 	}
 };
-type type_expression_unary_readonly$373_type$Item = _I77;
+type type_expression_unary_readonly$373_type$Item = _I78;
 const type_expression_unary_readonly$373_type = (value: type_expression_unary_readonly$Slots['type']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -166554,6 +168317,14 @@ const declaration_parameter_receiver$lacked = (slot: string) => {
 			return undefined;
 	}
 };
+const declaration_type_alias$lacked = (slot: string) => {
+	switch (slot) {
+		case 'bounds':
+			return 'typescript lacks the feature ItemWhereClauses';
+		default:
+			return undefined;
+	}
+};
 const declaration_type_class$lacked = (slot: string) => {
 	switch (slot) {
 		case 'bases':
@@ -166598,14 +168369,6 @@ const declaration_type_parameter$lacked = (slot: string) => {
 			return 'typescript lacks the feature EnumMemberAttributes';
 		case 'names':
 			return 'typescript lacks the feature GoDeclarations';
-		default:
-			return undefined;
-	}
-};
-const declaration_type_type_alias$lacked = (slot: string) => {
-	switch (slot) {
-		case 'bounds':
-			return 'typescript lacks the feature ItemWhereClauses';
 		default:
 			return undefined;
 	}
@@ -166836,15 +168599,6 @@ const expression_call_construct_bare$lacked = (slot: string) => {
 			return 'typescript lacks the feature JavaExpressions';
 		case 'initializers':
 			return 'typescript lacks the feature ObjectInitializers';
-		default:
-			return undefined;
-	}
-};
-const expression_call_import$lacked = (slot: string) => {
-	switch (slot) {
-		case 'arguments':
-		case 'typeArguments':
-			return null;
 		default:
 			return undefined;
 	}
@@ -167114,62 +168868,6 @@ const clause_implements$314 = (
 	if (input.types === undefined) return missing('clause.implements.types');
 	return b.implementsClause(
 		...atLeast('clause.implements.types', 1, (input.types ?? []).map(clause_implements$314_types))
-	);
-};
-const clause_import_attributes$209 = (
-	input: ArmInput<
-		PathInput<TypeScriptMap, 'clause.import.attributes', 'attributes'>,
-		clause_import_attributes$209$Slots
-	>
-): ReturnType<typeof b.importAttribute> => {
-	refuseUnheld('clause.import.attributes', input, ['elements']);
-	const elements$first = (input.elements ?? [])[0];
-	const elements$rest = (input.elements ?? []).slice(1);
-	return b.importAttribute(
-		holdsNone('clause.import.attributes.elements', elements$first, input.elements ?? [])
-			? undefined
-			: b.importAttributeElements(
-					clause_import_attributes$209_elements(elements$first),
-					...elements$rest.map(clause_import_attributes$209_elements)
-				),
-		{ operator: 41 }
-	);
-};
-const clause_import_attributes$402 = (
-	input: ArmInput<
-		PathInput<TypeScriptMap, 'clause.import.attributes', 'attributes'>,
-		clause_import_attributes$402$Slots
-	>
-): ReturnType<typeof b.importTypeAttributes> => {
-	refuseUnheld('clause.import.attributes', input, ['elements']);
-	const elements$first = (input.elements ?? [])[0];
-	const elements$rest = (input.elements ?? []).slice(1);
-	return b.importTypeAttributes(
-		holdsNone('clause.import.attributes.elements', elements$first, input.elements ?? [])
-			? undefined
-			: b.importAttributeElements(
-					clause_import_attributes$402_elements(elements$first),
-					...elements$rest.map(clause_import_attributes$402_elements)
-				)
-	);
-};
-const clause_import_attributes_legacy$209 = (
-	input: ArmInput<
-		PathInput<TypeScriptMap, 'clause.import.attributes.legacy', 'legacy'>,
-		clause_import_attributes_legacy$Slots
-	>
-): ReturnType<typeof b.importAttribute> => {
-	refuseUnheld('clause.import.attributes.legacy', input, ['elements']);
-	const elements$first = (input.elements ?? [])[0];
-	const elements$rest = (input.elements ?? []).slice(1);
-	return b.importAttribute(
-		holdsNone('clause.import.attributes.legacy.elements', elements$first, input.elements ?? [])
-			? undefined
-			: b.importAttributeElements(
-					clause_import_attributes_legacy$209_elements(elements$first),
-					...elements$rest.map(clause_import_attributes_legacy$209_elements)
-				),
-		{ operator: 45 }
 	);
 };
 const comment_block$134 = (input: PathInput<TypeScriptMap, 'comment.block'>): ReturnType<typeof b.commentBlock> => {
@@ -167482,7 +169180,7 @@ const declaration_function_signature$307 = (
 	throw noFormBuildsError('typescript', 'declaration.function.signature', input, []);
 };
 const declaration_import_alias$494 = (
-	input: PathInput<TypeScriptMap, 'declaration.import.alias', 'alias'>
+	input: PathInput<TypeScriptMap, 'declaration.import.alias', 'import.alias'>
 ): ReturnType<typeof b.importAliasEntityName> => {
 	refuseUnheld('declaration.import.alias', input, ['name', 'path']);
 	return b.importAliasEntityName({
@@ -167494,7 +169192,7 @@ const declaration_import_alias$494 = (
 	});
 };
 const declaration_import_alias$495 = (
-	input: PathInput<TypeScriptMap, 'declaration.import.alias', 'alias'>
+	input: PathInput<TypeScriptMap, 'declaration.import.alias', 'import.alias'>
 ): ReturnType<typeof b.importAliasExternalModuleReference> => {
 	refuseUnheld('declaration.import.alias', input, ['module', 'name'], ['typeOnly']);
 	return b.importAliasExternalModuleReference({
@@ -172875,6 +174573,36 @@ const declaration_parameter_receiver$517 = (
 		readonly: (input.$modifiers ?? []).includes('readonly')
 	});
 };
+const declaration_type_alias$327 = (
+	input: ArmInput<PathInput<TypeScriptMap, 'declaration.type.alias', 'type.alias'>, declaration_type_alias$Slots>
+): ReturnType<typeof b.typeAliasDeclaration> => {
+	refuseUnheld(
+		'declaration.type.alias',
+		input,
+		['name', 'typeParameters', 'value'],
+		[],
+		[],
+		declaration_type_alias$lacked
+	);
+	const typeParameters$first = (input.typeParameters ?? [])[0];
+	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
+	return b.typeAliasDeclaration({
+		name:
+			input.name === undefined ? missing('declaration.type.alias.name') : declaration_type_alias$327_name(input.name),
+		typeParameters: holdsNone('declaration.type.alias.typeParameters', typeParameters$first, input.typeParameters ?? [])
+			? undefined
+			: b.typeParameters(
+					b.typeParametersElements(
+						declaration_type_alias$327_typeParameters$item(typeParameters$first),
+						...typeParameters$rest.map(declaration_type_alias$327_typeParameters$item)
+					)
+				),
+		value:
+			input.value === undefined
+				? missing('declaration.type.alias.value')
+				: declaration_type_alias$327_value(input.value)
+	});
+};
 const declaration_type_class$251 = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.type.class', 'class' | 'type.class'>,
@@ -173149,45 +174877,6 @@ const declaration_type_parameter$366 = (
 	if ((input.bounds ?? []).length > 1)
 		throw new Error('declaration.type_parameter.bounds holds one value, not ' + (input.bounds ?? []).length);
 	throw noFormBuildsError('typescript', 'declaration.type_parameter', input, []);
-};
-const declaration_type_type_alias$327 = (
-	input: ArmInput<
-		PathInput<TypeScriptMap, 'declaration.type.type_alias', 'type_alias'>,
-		declaration_type_type_alias$Slots
-	>
-): ReturnType<typeof b.typeAliasDeclaration> => {
-	refuseUnheld(
-		'declaration.type.type_alias',
-		input,
-		['name', 'typeParameters', 'value'],
-		[],
-		[],
-		declaration_type_type_alias$lacked
-	);
-	const typeParameters$first = (input.typeParameters ?? [])[0];
-	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
-	return b.typeAliasDeclaration({
-		name:
-			input.name === undefined
-				? missing('declaration.type.type_alias.name')
-				: declaration_type_type_alias$327_name(input.name),
-		typeParameters: holdsNone(
-			'declaration.type.type_alias.typeParameters',
-			typeParameters$first,
-			input.typeParameters ?? []
-		)
-			? undefined
-			: b.typeParameters(
-					b.typeParametersElements(
-						declaration_type_type_alias$327_typeParameters$item(typeParameters$first),
-						...typeParameters$rest.map(declaration_type_type_alias$327_typeParameters$item)
-					)
-				),
-		value:
-			input.value === undefined
-				? missing('declaration.type.type_alias.value')
-				: declaration_type_type_alias$327_value(input.value)
-	});
 };
 const declaration_variable$214 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.variable', 'variable'>, declaration_variable$214$Slots>
@@ -174445,9 +176134,39 @@ const expression_call_construct_bare$262 = (
 				)
 	});
 };
-const expression_call_import$202 = (input: PathInput<TypeScriptMap, 'expression.call.import'>) => {
-	refuseUnheld('expression.call.import', input, [], [], [], expression_call_import$lacked);
-	return 202;
+const expression_call_import$436 = (
+	input: ArmInput<
+		PathInput<TypeScriptMap, 'expression.call.import', 'call.import' | 'import'>,
+		expression_call_import$Slots
+	>
+): ReturnType<typeof b.callExpressionCall> => {
+	refuseUnheld('expression.call.import', input, ['arguments', 'typeArguments']);
+	if (input.arguments === undefined) return missing('expression.call.import.arguments');
+	const typeArguments$first = (input.typeArguments ?? [])[0];
+	const typeArguments$rest = (input.typeArguments ?? []).slice(1);
+	const arguments$first = (listed(input.arguments) ? input.arguments : [])[0];
+	const arguments$rest = (listed(input.arguments) ? input.arguments : []).slice(1);
+	return b.callExpressionCall({
+		typeArguments: holdsNone('expression.call.import.typeArguments', typeArguments$first, input.typeArguments ?? [])
+			? undefined
+			: b.typeArguments(
+					b.types(
+						expression_call_import$436_typeArguments$item(typeArguments$first),
+						...typeArguments$rest.map(expression_call_import$436_typeArguments$item)
+					)
+				),
+		arguments: listed(input.arguments)
+			? holdsNone('expression.call.import.arguments', arguments$first, listed(input.arguments) ? input.arguments : [])
+				? b.arguments()
+				: b.arguments(
+						expression_call_import$436_arguments$item(arguments$first),
+						...arguments$rest.map(expression_call_import$436_arguments$item)
+					)
+			: input.arguments === undefined
+				? missing('expression.call.import.arguments')
+				: expression_call_import$436_arguments(input.arguments),
+		callee: 202
+	});
 };
 const expression_call_member$436 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.call.member', 'call.member'>, expression_call_member$Slots>
@@ -175600,10 +177319,12 @@ const statement_export$504 = (
 const statement_export$505 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'statement.export', 'export'>, statement_export$Slots>
 ): ReturnType<typeof b.exportDeclarationFrom> => {
-	refuseUnheld('statement.export', input, ['module', 'names'], ['typeOnly']);
+	refuseUnheld('statement.export', input, ['attributes', 'module', 'names'], ['typeOnly']);
 	if (input.names === undefined) return missing('statement.export.names');
 	const names$first = (input.names ?? [])[0];
 	const names$rest = (input.names ?? []).slice(1);
+	const attributes$first = (input.attributes ?? [])[0];
+	const attributes$rest = (input.attributes ?? []).slice(1);
 	return b.exportDeclarationFrom({
 		source: input.module === undefined ? missing('statement.export.module') : statement_export$505_module(input.module),
 		exportClause: b.reexportClause(
@@ -175611,20 +177332,38 @@ const statement_export$505 = (
 				? undefined
 				: b.reexportSpecifiers(statement_export$505_names(names$first), ...names$rest.map(statement_export$505_names))
 		),
+		attributes: holdsNone('statement.export.attributes', attributes$first, input.attributes ?? [])
+			? undefined
+			: b.importAttribute(
+					b.importAttributeElements(
+						statement_export$505_attributes(attributes$first),
+						...attributes$rest.map(statement_export$505_attributes)
+					)
+				),
 		typeOnly: (input.$modifiers ?? []).includes('typeOnly')
 	});
 };
 const statement_export$506 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'statement.export', 'export'>, statement_export$Slots>
 ): ReturnType<typeof b.exportDeclarationNamespace> => {
-	refuseUnheld('statement.export', input, ['module', 'names'], ['typeOnly']);
+	refuseUnheld('statement.export', input, ['attributes', 'module', 'names'], ['typeOnly']);
 	if (input.names === undefined) return missing('statement.export.names');
+	const attributes$first = (input.attributes ?? [])[0];
+	const attributes$rest = (input.attributes ?? []).slice(1);
 	const names$only = statement_export$506_names$only(input.names);
 	if (names$only !== undefined)
 		return b.exportDeclarationNamespace({
 			names: names$only,
 			source:
 				input.module === undefined ? missing('statement.export.module') : statement_export$506_module(input.module),
+			attributes: holdsNone('statement.export.attributes', attributes$first, input.attributes ?? [])
+				? undefined
+				: b.importAttribute(
+						b.importAttributeElements(
+							statement_export$506_attributes(attributes$first),
+							...attributes$rest.map(statement_export$506_attributes)
+						)
+					),
 			typeOnly: (input.$modifiers ?? []).includes('typeOnly')
 		});
 	if ((input.names ?? []).length > 1)
@@ -175634,9 +177373,19 @@ const statement_export$506 = (
 const statement_export$507 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'statement.export', 'export'>, statement_export$Slots>
 ): ReturnType<typeof b.exportDeclarationAll> => {
-	refuseUnheld('statement.export', input, ['module'], ['typeOnly']);
+	refuseUnheld('statement.export', input, ['attributes', 'module'], ['typeOnly']);
+	const attributes$first = (input.attributes ?? [])[0];
+	const attributes$rest = (input.attributes ?? []).slice(1);
 	return b.exportDeclarationAll({
 		source: input.module === undefined ? missing('statement.export.module') : statement_export$507_module(input.module),
+		attributes: holdsNone('statement.export.attributes', attributes$first, input.attributes ?? [])
+			? undefined
+			: b.importAttribute(
+					b.importAttributeElements(
+						statement_export$507_attributes(attributes$first),
+						...attributes$rest.map(statement_export$507_attributes)
+					)
+				),
 		typeOnly: (input.$modifiers ?? []).includes('typeOnly')
 	});
 };
@@ -175728,7 +177477,7 @@ const statement_if$218 = (
 	});
 };
 const statement_import$203 = (
-	input: ArmInput<PathInput<TypeScriptMap, 'statement.import', 'import'>, statement_import$Slots>
+	input: ArmInput<PathInput<TypeScriptMap, 'statement.import'>, statement_import$Slots>
 ): ReturnType<typeof b.importStatement> => {
 	refuseUnheld(
 		'statement.import',
@@ -175738,11 +177487,20 @@ const statement_import$203 = (
 		[],
 		statement_import$lacked
 	);
+	const attributes$first = (input.attributes ?? [])[0];
+	const attributes$rest = (input.attributes ?? []).slice(1);
 	if (input.importClause === undefined)
 		return b.importStatement({
 			moduleSpecifier:
 				input.module === undefined ? missing('statement.import.module') : statement_import$203_module(input.module),
-			attributes: input.attributes === undefined ? undefined : statement_import$203_attributes(input.attributes),
+			attributes: holdsNone('statement.import.attributes', attributes$first, input.attributes ?? [])
+				? undefined
+				: b.importAttribute(
+						b.importAttributeElements(
+							statement_import$203_attributes(attributes$first),
+							...attributes$rest.map(statement_import$203_attributes)
+						)
+					),
 			typeOnly: (input.$modifiers ?? []).includes('typeOnly')
 		});
 	if (
@@ -175750,7 +177508,14 @@ const statement_import$203 = (
 		(input.importClause === undefined || input.module !== undefined)
 	)
 		return b.importStatement.clause({
-			attributes: input.attributes === undefined ? undefined : statement_import$203_attributes(input.attributes),
+			attributes: holdsNone('statement.import.attributes', attributes$first, input.attributes ?? [])
+				? undefined
+				: b.importAttribute(
+						b.importAttributeElements(
+							statement_import$203_attributes(attributes$first),
+							...attributes$rest.map(statement_import$203_attributes)
+						)
+					),
 			source:
 				input.module === undefined ? missing('statement.import.module') : statement_import$203_module$1(input.module),
 			importClause:
@@ -176085,10 +177850,10 @@ const type_expression_call_import$405 = (
 	refuseUnheld('type.expression.call.import', input, ['attributes', 'module', 'qualifier', 'typeArguments']);
 	const typeArguments$first = (input.typeArguments ?? [])[0];
 	const typeArguments$rest = (input.typeArguments ?? []).slice(1);
+	const attributes$first = (input.attributes ?? [])[0];
+	const attributes$rest = (input.attributes ?? []).slice(1);
 	return b.importType({
 		module: type_expression_call_import$405_module(input.module),
-		attributes:
-			input.attributes === undefined ? undefined : type_expression_call_import$405_attributes(input.attributes),
 		qualifier: input.qualifier === undefined ? undefined : type_expression_call_import$405_qualifier(input.qualifier),
 		typeArguments: holdsNone(
 			'type.expression.call.import.typeArguments',
@@ -176100,6 +177865,14 @@ const type_expression_call_import$405 = (
 					b.types(
 						type_expression_call_import$405_typeArguments$item(typeArguments$first),
 						...typeArguments$rest.map(type_expression_call_import$405_typeArguments$item)
+					)
+				),
+		attributes: holdsNone('type.expression.call.import.attributes', attributes$first, input.attributes ?? [])
+			? undefined
+			: b.importTypeAttributes(
+					b.importAttributeElements(
+						type_expression_call_import$405_attributes(attributes$first),
+						...attributes$rest.map(type_expression_call_import$405_attributes)
 					)
 				)
 	});
@@ -176717,13 +178490,6 @@ const clause_implements = (
 	return clause_implements$314(input);
 };
 counted(clause_implements, 1);
-const clause_import_attributes_legacy = (
-	input: ArmInput<PathInput<TypeScriptMap, 'clause.import.attributes.legacy'>, clause_import_attributes_legacy$Slots>
-): ReturnType<typeof b.importAttribute> => {
-	refuseOtherPath('clause.import.attributes.legacy', input);
-	return clause_import_attributes_legacy$209(input);
-};
-counted(clause_import_attributes_legacy, 1);
 const comment_block = (input: PathInput<TypeScriptMap, 'comment.block'>): ReturnType<typeof b.commentBlock> => {
 	refuseOtherPath('comment.block', input);
 	return comment_block$134(input);
@@ -178274,6 +180040,26 @@ const declaration_parameter_receiver = (
 	return declaration_parameter_receiver$517(input);
 };
 counted(declaration_parameter_receiver, 1);
+function declaration_type_alias<const I>(
+	input: StatedInput<I, ArmInput<PathInput<TypeScriptMap, 'declaration.type.alias'>, declaration_type_alias$Slots>>
+): WrappedBuild<
+	I,
+	never,
+	'ambient',
+	ReturnType<typeof b.typeAliasDeclaration>,
+	ReturnType<typeof b.ambientDeclaration>
+>;
+function declaration_type_alias(
+	input: ArmInput<PathInput<TypeScriptMap, 'declaration.type.alias'>, declaration_type_alias$Slots>
+) {
+	refuseOtherPath('declaration.type.alias', input);
+	if (!(input.$modifiers ?? []).includes('ambient')) return declaration_type_alias$327(input);
+	if ((input.$modifiers ?? []).includes('ambient'))
+		return b.ambientDeclaration(declaration_type_alias$327(withoutFlags(input, ['ambient'])));
+	throw new Error('declaration.type.alias: no seat of the root sets the modifiers it states');
+}
+
+counted(declaration_type_alias, 1);
 function declaration_type_class<const I>(
 	input: StatedInput<I, ArmInput<PathInput<TypeScriptMap, 'declaration.type.class'>, declaration_type_class$Slots>>
 ):
@@ -178339,29 +180125,6 @@ function declaration_type_interface(
 }
 
 counted(declaration_type_interface, 1);
-function declaration_type_type_alias<const I>(
-	input: StatedInput<
-		I,
-		ArmInput<PathInput<TypeScriptMap, 'declaration.type.type_alias'>, declaration_type_type_alias$Slots>
-	>
-): WrappedBuild<
-	I,
-	never,
-	'ambient',
-	ReturnType<typeof b.typeAliasDeclaration>,
-	ReturnType<typeof b.ambientDeclaration>
->;
-function declaration_type_type_alias(
-	input: ArmInput<PathInput<TypeScriptMap, 'declaration.type.type_alias'>, declaration_type_type_alias$Slots>
-) {
-	refuseOtherPath('declaration.type.type_alias', input);
-	if (!(input.$modifiers ?? []).includes('ambient')) return declaration_type_type_alias$327(input);
-	if ((input.$modifiers ?? []).includes('ambient'))
-		return b.ambientDeclaration(declaration_type_type_alias$327(withoutFlags(input, ['ambient'])));
-	throw new Error('declaration.type.type_alias: no seat of the root sets the modifiers it states');
-}
-
-counted(declaration_type_type_alias, 1);
 const declaration_type_parameter = (
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.type_parameter'>, declaration_type_parameter$Slots>
 ): ReturnType<typeof b.typeParameter> => {
@@ -178872,9 +180635,11 @@ const expression_call_construct_bare = (
 	return expression_call_construct_bare$262(input);
 };
 counted(expression_call_construct_bare, 1);
-const expression_call_import = (input: PathInput<TypeScriptMap, 'expression.call.import'>) => {
-	refuseOtherPath('expression.call.import', input, ['import']);
-	return expression_call_import$202(input);
+const expression_call_import = (
+	input: ArmInput<PathInput<TypeScriptMap, 'expression.call.import'>, expression_call_import$Slots>
+): ReturnType<typeof b.callExpressionCall> => {
+	refuseOtherPath('expression.call.import', input);
+	return expression_call_import$436(input);
 };
 counted(expression_call_import, 1);
 const expression_call_member = (
@@ -179393,21 +181158,13 @@ counted(statement_empty, 1);
 const statement_export = (
 	input: ArmInput<PathInput<TypeScriptMap, 'statement.export'>, statement_export$Slots>
 ):
-	| ReturnType<typeof b.exportDeclarationAll>
 	| ReturnType<typeof b.exportDeclarationNamed>
 	| ReturnType<typeof b.exportStatementNamespaceExport>
+	| ReturnType<typeof b.exportDeclarationAll>
+	| ReturnType<typeof b.exportedDeclarationPlain>
 	| ReturnType<typeof b.exportDeclarationFrom>
-	| ReturnType<typeof b.exportDeclarationNamespace>
-	| ReturnType<typeof b.exportedDeclarationPlain> => {
+	| ReturnType<typeof b.exportDeclarationNamespace> => {
 	refuseOtherPath('statement.export', input);
-	if (
-		input.module !== undefined &&
-		input.attributes === undefined &&
-		input.declaration === undefined &&
-		input.name === undefined &&
-		input.names === undefined
-	)
-		return statement_export$507(input);
 	if (
 		input.names !== undefined &&
 		input.attributes === undefined &&
@@ -179425,10 +181182,23 @@ const statement_export = (
 	)
 		return statement_export$435(input);
 	if (
+		input.module !== undefined &&
+		input.declaration === undefined &&
+		input.name === undefined &&
+		input.names === undefined
+	)
+		return statement_export$507(input);
+	if (
+		input.declaration !== undefined &&
+		input.module === undefined &&
+		input.name === undefined &&
+		input.names === undefined
+	)
+		return statement_export$510(input);
+	if (
 		(input.names ?? []).every((item) => [395].includes(statement_export$505_names$kind(item) ?? -1)) &&
 		input.module !== undefined &&
 		input.names !== undefined &&
-		input.attributes === undefined &&
 		input.declaration === undefined &&
 		input.name === undefined
 	)
@@ -179438,12 +181208,23 @@ const statement_export = (
 		(input.names ?? []).every((item) => [197].includes(statement_export$506_names$kind(item) ?? -1)) &&
 		input.module !== undefined &&
 		input.names !== undefined &&
-		input.attributes === undefined &&
 		input.declaration === undefined &&
 		input.name === undefined
 	)
 		return statement_export$506(input);
-	return statement_export$510(input);
+	throw noFormBuildsError('typescript', 'statement.export', input, [
+		{ absent: ['attributes', 'declaration', 'module', 'name'], required: ['names'] },
+		{ absent: ['attributes', 'declaration', 'module', 'names'], required: ['name'] },
+		{ absent: ['declaration', 'name', 'names'], required: ['module'] },
+		{ absent: ['module', 'name', 'names'], required: ['declaration'] },
+		...((input.names ?? []).every((item) => [395].includes(statement_export$505_names$kind(item) ?? -1))
+			? [{ absent: ['declaration', 'name'], required: ['module', 'names'] }]
+			: []),
+		...((input.names ?? []).length > 0 &&
+		(input.names ?? []).every((item) => [197].includes(statement_export$506_names$kind(item) ?? -1))
+			? [{ absent: ['declaration', 'name'], required: ['module', 'names'] }]
+			: [])
+	]);
 };
 counted(statement_export, 1);
 const statement_export_assignment = (
@@ -179998,8 +181779,7 @@ export const portableBuild = {
 		case: { label: { default: clause_case_label_default }, switch: clause_case_switch },
 		catch: clause_catch,
 		extends: Object.assign(clause_extends, { type: clause_extends_type }),
-		implements: clause_implements,
-		import: { attributes: { legacy: clause_import_attributes_legacy } }
+		implements: clause_implements
 	},
 	comment: { block: Object.assign(comment_block, { doc: comment_block_doc }), html: comment_html, line: comment_line },
 	declaration: {
@@ -180144,10 +181924,10 @@ export const portableBuild = {
 		}),
 		parameter: { receiver: declaration_parameter_receiver },
 		type: {
+			alias: declaration_type_alias,
 			class: declaration_type_class,
 			enum: declaration_type_enum,
-			interface: declaration_type_interface,
-			type_alias: declaration_type_type_alias
+			interface: declaration_type_interface
 		},
 		type_parameter: declaration_type_parameter,
 		variable: {

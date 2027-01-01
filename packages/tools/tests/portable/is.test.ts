@@ -195,7 +195,7 @@ describe('portable is: python', async () => {
 		expect(at('type.element.spread')(restType)).toBe(true);
 	});
 
-	it('reads a renamed import as a namespace import in an import statement and as a specifier in a from-import, and each as an import binding, which a wildcard is not', () => {
+	it('reads a renamed import as a namespace import in an import statement and as a specifier in a from-import, and each as an import binding, as a wildcard is', () => {
 		const SOURCE = 'import a.b as c\nfrom m import x as y\nfrom n import *\n';
 		const namespace = find(SOURCE, 'namespace_import_declaration');
 		const specifier = find(SOURCE, 'aliased_import');
@@ -203,7 +203,7 @@ describe('portable is: python', async () => {
 		expect(at('declaration.import.specifier')(namespace)).toBe(false);
 		expect(at('declaration.import.specifier')(specifier)).toBe(true);
 		expect([namespace, specifier].map((node) => at('declaration.import')(node))).toEqual([true, true]);
-		expect(at('declaration.import')(find(SOURCE, 'wildcard_import'))).toBe(false);
+		expect(at('declaration.import')(find(SOURCE, 'wildcard_import'))).toBe(true);
 	});
 
 	it('reads a case as-pattern as the as-pattern, and a with item\'s as as no pattern', () => {

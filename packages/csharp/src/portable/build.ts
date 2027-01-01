@@ -14036,12 +14036,12 @@ type _I68 =
 	  >
 	| CsharpMap['nodes']['declaration.variable'];
 type _I69 =
-	| ArmInput<BuildInput<CsharpMap, 'clause.import.wildcard'>, clause_import_wildcard$Slots>
-	| ArmInput<TailInput<CsharpMap, 'clause.import.wildcard', 'wildcard'>, clause_import_wildcard$Slots>
-	| CsharpMap['nodes']['clause.import.wildcard']
 	| ArmInput<BuildInput<CsharpMap, 'declaration.import.specifier'>, declaration_import_specifier$Slots>
 	| ArmInput<TailInput<CsharpMap, 'declaration.import.specifier', 'specifier'>, declaration_import_specifier$Slots>
-	| CsharpMap['nodes']['declaration.import.specifier'];
+	| CsharpMap['nodes']['declaration.import.specifier']
+	| ArmInput<BuildInput<CsharpMap, 'declaration.import.wildcard'>, declaration_import_wildcard$Slots>
+	| ArmInput<TailInput<CsharpMap, 'declaration.import.wildcard', 'wildcard'>, declaration_import_wildcard$Slots>
+	| CsharpMap['nodes']['declaration.import.wildcard'];
 type _I70 =
 	| 'base'
 	| 'false'
@@ -15842,9 +15842,6 @@ type clause_comprehension_let$Slots = {
 type clause_comprehension_sort$Slots = {
 	readonly orderings: clause_comprehension_sort$416_orderings$Item;
 };
-type clause_import_wildcard$Slots = {
-	readonly path: clause_import_wildcard$549_path$Item;
-};
 type declaration_constant$Slots = {
 	readonly attributes: declaration_constant$296_attributes$Item;
 	readonly declarators: declaration_constant$296_declarators$Item;
@@ -15905,6 +15902,9 @@ type declaration_function_signature_extern$Slots = {
 };
 type declaration_import_specifier$Slots = {
 	readonly path: declaration_import_specifier$548_path$Item;
+};
+type declaration_import_wildcard$Slots = {
+	readonly path: declaration_import_wildcard$549_path$Item;
 };
 type declaration_member_accessor_adder$Slots = {
 	readonly attributes: declaration_member_accessor_adder$304_attributes$Item;
@@ -29228,43 +29228,6 @@ const clause_comprehension_sort$416_orderings = (value: clause_comprehension_sor
 			return unbuilt('clause.comprehension.sort.orderings', value);
 	}
 };
-type clause_import_wildcard$549_path$Item = _I5;
-const clause_import_wildcard$549_path = (value: clause_import_wildcard$Slots['path']) => {
-	if (typeof value === 'string') {
-		if (
-			/^(?:(?:@)?(?:(\p{XID_Start}|_|\\u[0-9A-Fa-f]{4}|\\U[0-9A-Fa-f]{8})(\p{XID_Continue}|\\u[0-9A-Fa-f]{4}|\\U[0-9A-Fa-f]{8})*))$/u.test(
-				value
-			)
-		)
-			return b.identifier(admittedWord(value, refusedWords0, 'UsingDirectiveNamespace.path'));
-		return b.identifier(admittedWord(value, refusedWords0, 'UsingDirectiveNamespace.path'));
-	}
-	if (typeof value === 'number') {
-		return unnumbered('clause.import.wildcard.path', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [1, 325, 327, 328])) return value;
-		return unseated('clause.import.wildcard.path', value);
-	}
-	if (value === null || typeof value !== 'object') return unbuilt('clause.import.wildcard.path', value);
-	switch (value.$path) {
-		case 'qualified':
-		case 'identifier.qualified':
-			return identifier_qualified$327(value);
-		case 'alias':
-		case 'identifier.qualified.alias':
-			return identifier_qualified_alias$325(value);
-		case 'simple':
-		case 'identifier':
-		case 'identifier.simple':
-			return identifier_simple$1(admittedStructure(value, refusedWords0, 'UsingDirectiveNamespace.path'));
-		case 'instantiation':
-		case 'type.expression.instantiation':
-			return type_expression_instantiation$328(value);
-		default:
-			return unbuilt('clause.import.wildcard.path', value);
-	}
-};
 type declaration_constant$296_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.constant']['attributes']['attribute.list'];
@@ -31939,6 +31902,43 @@ const declaration_import_specifier$548_path = (value: declaration_import_specifi
 			return type_scoped$344(value);
 		default:
 			return unbuilt('declaration.import.specifier.path', value);
+	}
+};
+type declaration_import_wildcard$549_path$Item = _I5;
+const declaration_import_wildcard$549_path = (value: declaration_import_wildcard$Slots['path']) => {
+	if (typeof value === 'string') {
+		if (
+			/^(?:(?:@)?(?:(\p{XID_Start}|_|\\u[0-9A-Fa-f]{4}|\\U[0-9A-Fa-f]{8})(\p{XID_Continue}|\\u[0-9A-Fa-f]{4}|\\U[0-9A-Fa-f]{8})*))$/u.test(
+				value
+			)
+		)
+			return b.identifier(admittedWord(value, refusedWords0, 'UsingDirectiveNamespace.path'));
+		return b.identifier(admittedWord(value, refusedWords0, 'UsingDirectiveNamespace.path'));
+	}
+	if (typeof value === 'number') {
+		return unnumbered('declaration.import.wildcard.path', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [1, 325, 327, 328])) return value;
+		return unseated('declaration.import.wildcard.path', value);
+	}
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.import.wildcard.path', value);
+	switch (value.$path) {
+		case 'qualified':
+		case 'identifier.qualified':
+			return identifier_qualified$327(value);
+		case 'alias':
+		case 'identifier.qualified.alias':
+			return identifier_qualified_alias$325(value);
+		case 'simple':
+		case 'identifier':
+		case 'identifier.simple':
+			return identifier_simple$1(admittedStructure(value, refusedWords0, 'UsingDirectiveNamespace.path'));
+		case 'instantiation':
+		case 'type.expression.instantiation':
+			return type_expression_instantiation$328(value);
+		default:
+			return unbuilt('declaration.import.wildcard.path', value);
 	}
 };
 type declaration_member_accessor_adder$304_attributes$Item =
@@ -318207,12 +318207,12 @@ const statement_import$260_argument = (value: statement_import$Slots['argument']
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('statement.import.argument', value);
 	switch (value.$path) {
-		case 'wildcard':
-		case 'clause.import.wildcard':
-			return clause_import_wildcard$549(value);
 		case 'specifier':
 		case 'declaration.import.specifier':
 			return declaration_import_specifier$548(value);
+		case 'wildcard':
+		case 'declaration.import.wildcard':
+			return declaration_import_wildcard$549(value);
 		default:
 			return unbuilt('statement.import.argument', value);
 	}
@@ -329764,6 +329764,8 @@ const pattern_element_struct_field$lacked = (slot: string) => {
 };
 const statement_import$lacked = (slot: string) => {
 	switch (slot) {
+		case 'attributes':
+			return 'csharp lacks the feature JavaScriptModules';
 		case 'names':
 			return 'csharp lacks the feature ImportLists';
 		default:
@@ -330062,14 +330064,6 @@ const clause_comprehension_sort$416 = (
 			1,
 			(input.orderings ?? []).map(clause_comprehension_sort$416_orderings)
 		)
-	);
-};
-const clause_import_wildcard$549 = (
-	input: ArmInput<PathInput<CsharpMap, 'clause.import.wildcard', 'wildcard'>, clause_import_wildcard$Slots>
-): ReturnType<typeof b.usingDirectiveNamespace> => {
-	refuseUnheld('clause.import.wildcard', input, ['path']);
-	return b.usingDirectiveNamespace(
-		input.path === undefined ? missing('clause.import.wildcard.path') : clause_import_wildcard$549_path(input.path)
 	);
 };
 const comment_block$168 = (input: PathInput<CsharpMap, 'comment.block'>): ReturnType<typeof b.commentArm2> => {
@@ -330651,6 +330645,16 @@ const declaration_import_specifier$548 = (
 				? missing('declaration.import.specifier.path')
 				: declaration_import_specifier$548_path(input.path)
 	});
+};
+const declaration_import_wildcard$549 = (
+	input: ArmInput<PathInput<CsharpMap, 'declaration.import.wildcard', 'wildcard'>, declaration_import_wildcard$Slots>
+): ReturnType<typeof b.usingDirectiveNamespace> => {
+	refuseUnheld('declaration.import.wildcard', input, ['path']);
+	return b.usingDirectiveNamespace(
+		input.path === undefined
+			? missing('declaration.import.wildcard.path')
+			: declaration_import_wildcard$549_path(input.path)
+	);
 };
 const declaration_member_accessor_adder$304 = (
 	input: ArmInput<
@@ -355811,13 +355815,6 @@ const clause_comprehension_sort = (
 	return clause_comprehension_sort$416(input);
 };
 counted(clause_comprehension_sort, 1);
-const clause_import_wildcard = (
-	input: ArmInput<PathInput<CsharpMap, 'clause.import.wildcard'>, clause_import_wildcard$Slots>
-): ReturnType<typeof b.usingDirectiveNamespace> => {
-	refuseOtherPath('clause.import.wildcard', input);
-	return clause_import_wildcard$549(input);
-};
-counted(clause_import_wildcard, 1);
 const comment_block = (input: PathInput<CsharpMap, 'comment.block'>): ReturnType<typeof b.commentArm2> => {
 	refuseOtherPath('comment.block', input);
 	return comment_block$168(input);
@@ -355934,6 +355931,13 @@ const declaration_import_specifier = (
 	return declaration_import_specifier$548(input);
 };
 counted(declaration_import_specifier, 1);
+const declaration_import_wildcard = (
+	input: ArmInput<PathInput<CsharpMap, 'declaration.import.wildcard'>, declaration_import_wildcard$Slots>
+): ReturnType<typeof b.usingDirectiveNamespace> => {
+	refuseOtherPath('declaration.import.wildcard', input);
+	return declaration_import_wildcard$549(input);
+};
+counted(declaration_import_wildcard, 1);
 const declaration_member_accessor_adder = (
 	input: ArmInput<PathInput<CsharpMap, 'declaration.member.accessor.adder'>, declaration_member_accessor_adder$Slots>
 ): ReturnType<typeof b.accessorDeclaration> => {
@@ -360658,8 +360662,7 @@ export const portableBuild = {
 			join: clause_comprehension_join,
 			let: clause_comprehension_let,
 			sort: clause_comprehension_sort
-		},
-		import: { wildcard: clause_import_wildcard }
+		}
 	},
 	comment: {
 		block: Object.assign(comment_block, { doc: comment_block_doc }),
@@ -360674,7 +360677,11 @@ export const portableBuild = {
 		function: Object.assign(declaration_function, {
 			signature: Object.assign(declaration_function_signature, { extern: declaration_function_signature_extern })
 		}),
-		import: { package: declaration_import_package, specifier: declaration_import_specifier },
+		import: {
+			package: declaration_import_package,
+			specifier: declaration_import_specifier,
+			wildcard: declaration_import_wildcard
+		},
 		member: {
 			accessor: {
 				adder: Object.assign(declaration_member_accessor_adder, {

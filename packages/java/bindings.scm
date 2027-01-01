@@ -243,7 +243,7 @@
 (import_declaration) @statement.import
 (import_declaration static: "static" @static)
 (module_import_declaration) @statement.import.module
-(asterisk) @clause.import.wildcard
+(asterisk) @declaration.import.wildcard
 (block) @statement.block
 (expression_statement expression: (_) @element)
 (empty_statement) @statement.empty
@@ -276,7 +276,7 @@
 (return_statement) @statement.return
 (break_statement) @statement.break
 (break_statement identifier: (_) @label)
-(yield_statement) @statement.break
+(yield_statement) @statement.break.yield
 (yield_statement expression: (_) @expression)
 (continue_statement) @statement.continue
 (continue_statement identifier: (_) @label)

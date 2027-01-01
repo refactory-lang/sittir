@@ -37,7 +37,7 @@ const parameter = (type: unknown, ...names: readonly string[]) => ({ $path: 'dec
 
 const rows: [source: string, path: string, read: Record<string, unknown>, gone?: string[]][] = [
 	['package main\n\nimport "fmt"\n\nfunc main() {}\n', 'file', { package: 'main', statements: [{ $path: 'statement.import', names: [{ $path: 'declaration.import.namespace', module: string('fmt') }] }, { $path: 'declaration.function.private', name: 'main' }] }, ['elements']],
-	[inFile('import (\n\t"a"\n\tb "c"\n\t. "d"\n)'), 'statement.import', { names: [{ $path: 'declaration.import.namespace', module: string('a') }, { $path: 'declaration.import.namespace', name: 'b' }, { $path: 'clause.import.wildcard' }] }, ['content']],
+	[inFile('import (\n\t"a"\n\tb "c"\n\t. "d"\n)'), 'statement.import', { names: [{ $path: 'declaration.import.namespace', module: string('a') }, { $path: 'declaration.import.namespace', name: 'b' }, { $path: 'declaration.import.wildcard' }] }, ['content']],
 
 	[inFile('func F(a, b int, c string) {\n\tg(a)\n}'), 'declaration.function.public', { name: 'F', parameters: [parameter('int', 'a', 'b'), parameter('string', 'c')], results: [], statements: [call('g', 'a')] }, ['body', 'returnType']],
 	[inFile('func f() int {\n\treturn 1\n}'), 'declaration.function.private', { results: [parameter('int')], statements: [{ $path: 'statement.return', values: [integer(1)] }] }],
@@ -57,9 +57,9 @@ const rows: [source: string, path: string, read: Record<string, unknown>, gone?:
 	[inFunction('a, b := 1, g()'), 'declaration.variable', { names: ['a', 'b'], values: [integer(1), call('g')] }, ['left', 'right']],
 
 	[inFile('type A int'), 'declaration.type.list', { declarators: [{ $path: 'declaration.type.definition.public', name: 'A', value: 'int' }] }],
-	[inFile('type (\n\tA int\n\tB = C\n)'), 'declaration.type.list', { declarators: [{ $path: 'declaration.type.definition.public', name: 'A', value: 'int' }, { $path: 'declaration.type.type_alias.public', name: 'B', value: 'C' }] }],
+	[inFile('type (\n\tA int\n\tB = C\n)'), 'declaration.type.list', { declarators: [{ $path: 'declaration.type.definition.public', name: 'A', value: 'int' }, { $path: 'declaration.type.alias.public', name: 'B', value: 'C' }] }],
 	[inFile('type L[T any] []T'), 'declaration.type.definition.public', { name: 'L', typeParameters: [{ names: ['T'], bounds: ['any'] }], value: { $path: 'type.expression.collection.list', element: 'T' } }],
-	[inFile('type P struct {\n\tX, Y int `json:"x"`\n\t*T\n\tpkg.Q\n}'), 'declaration.type.struct.public', { name: 'P', fields: [{ $path: 'declaration.member.field.public', names: ['X', 'Y'], type: 'int', tag: { $path: 'literal.string.raw' } }, { $path: 'declaration.member.field', type: { $path: 'type.expression.reference', type: 'T' } }, { $path: 'declaration.member.field', type: { $path: 'identifier.qualified', qualifier: 'pkg', name: 'Q' } }] }, ['type', 'value']],
+	[inFile('type P struct {\n\tX, Y int `json:"x"`\n\t*T\n\tpkg.Q\n}'), 'declaration.type.struct.public', { name: 'P', fields: [{ $path: 'declaration.member.field.public', names: ['X', 'Y'], type: 'int', tag: { $path: 'literal.string.raw' } }, { $path: 'declaration.member.field.embedded', type: { $path: 'type.expression.reference', type: 'T' } }, { $path: 'declaration.member.field.embedded', type: { $path: 'identifier.qualified', qualifier: 'pkg', name: 'Q' } }] }, ['type', 'value']],
 	[inFile('type d int'), 'declaration.type.definition.private', { name: 'd', value: 'int' }],
 	[inFile('type i interface{}'), 'declaration.type.interface.private', { name: 'i', extends: [], members: [] }],
 	[inFile('type e struct{}'), 'declaration.type.struct.private', { name: 'e', fields: [] }],

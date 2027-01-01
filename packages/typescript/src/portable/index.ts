@@ -12,8 +12,6 @@ export interface PortableIds {
 		| TSKindId.ExtendsClause
 		| TSKindId.ExtendsTypeClause
 		| TSKindId.ImplementsClause
-		| TSKindId.ImportAttribute
-		| TSKindId.ImportTypeAttributes
 		| TSKindId.SwitchCase
 		| TSKindId.SwitchDefault;
 	'clause.case': TSKindId.DefaultCaseLabel | TSKindId.SwitchCase | TSKindId.SwitchDefault;
@@ -24,9 +22,6 @@ export interface PortableIds {
 	'clause.extends': TSKindId.ExtendsClause | TSKindId.ExtendsTypeClause;
 	'clause.extends.type': TSKindId.ExtendsTypeClause;
 	'clause.implements': TSKindId.ImplementsClause;
-	'clause.import': TSKindId.ImportAttribute | TSKindId.ImportTypeAttributes;
-	'clause.import.attributes': TSKindId.ImportAttribute | TSKindId.ImportTypeAttributes;
-	'clause.import.attributes.legacy': TSKindId.ImportAttribute;
 	comment: TSKindId.CommentBlock | TSKindId.CommentLine | TSKindId.HtmlComment;
 	'comment.block': TSKindId.CommentBlock;
 	'comment.block.doc': TSKindId.CommentBlock;
@@ -344,10 +339,10 @@ export interface PortableIds {
 		| TSKindId.EnumDeclaration
 		| TSKindId.InterfaceDeclaration
 		| TSKindId.TypeAliasDeclaration;
+	'declaration.type.alias': TSKindId.TypeAliasDeclaration;
 	'declaration.type.class': TSKindId.AbstractClassDeclaration | TSKindId.ClassDeclaration;
 	'declaration.type.enum': TSKindId.EnumDeclaration;
 	'declaration.type.interface': TSKindId.InterfaceDeclaration;
-	'declaration.type.type_alias': TSKindId.TypeAliasDeclaration;
 	'declaration.type_parameter': TSKindId.TypeParameter;
 	'declaration.variable':
 		| TSKindId.ForBinding
@@ -407,7 +402,6 @@ export interface PortableIds {
 		| TSKindId.FunctionExpression
 		| TSKindId.GeneratorFunction
 		| TSKindId.Identifier
-		| TSKindId.Import
 		| TSKindId.InstantiationExpression
 		| TSKindId.LiteralTypeNegativeNumber
 		| TSKindId.MemberExpression
@@ -511,11 +505,10 @@ export interface PortableIds {
 		| TSKindId.CallExpressionCall
 		| TSKindId.CallExpressionMember
 		| TSKindId.CallExpressionTemplateCall
-		| TSKindId.Import
 		| TSKindId.NewExpression;
 	'expression.call.construct': TSKindId.NewExpression;
 	'expression.call.construct.bare': TSKindId.NewExpression;
-	'expression.call.import': TSKindId.Import;
+	'expression.call.import': TSKindId.CallExpressionCall;
 	'expression.call.member': TSKindId.CallExpressionCall;
 	'expression.call.template': TSKindId.CallExpressionTemplateCall;
 	'expression.cast':
@@ -876,7 +869,6 @@ export interface PortableIds {
 		| TSKindId.GlobalModuleDeclaration
 		| TSKindId.Identifier
 		| TSKindId.IfStatement
-		| TSKindId.Import
 		| TSKindId.ImportAliasEntityName
 		| TSKindId.ImportAliasExternalModuleReference
 		| TSKindId.ImportClause
@@ -1071,7 +1063,6 @@ export interface PortableIds {
 		| TSKindId.FunctionExpression
 		| TSKindId.GeneratorFunction
 		| TSKindId.Identifier
-		| TSKindId.Import
 		| TSKindId.InstantiationExpression
 		| TSKindId.LiteralTypeNegativeNumber
 		| TSKindId.MemberExpression
@@ -1364,9 +1355,6 @@ export interface PortableTexts {
 	'clause.extends': never;
 	'clause.extends.type': never;
 	'clause.implements': never;
-	'clause.import': never;
-	'clause.import.attributes': never;
-	'clause.import.attributes.legacy': never;
 	comment: never;
 	'comment.block': never;
 	'comment.block.doc': never;
@@ -1497,10 +1485,10 @@ export interface PortableTexts {
 	'declaration.parameter.public': never;
 	'declaration.parameter.receiver': never;
 	'declaration.type': never;
+	'declaration.type.alias': never;
 	'declaration.type.class': never;
 	'declaration.type.enum': never;
 	'declaration.type.interface': never;
-	'declaration.type.type_alias': never;
 	'declaration.type_parameter': never;
 	'declaration.variable': never;
 	'declaration.variable.constant': never;
@@ -1512,7 +1500,7 @@ export interface PortableTexts {
 	'element.spread': never;
 	'element.template': never;
 	'element.template.substitution': never;
-	expression: 'default' | 'import' | 'import.meta' | 'new.target' | 'super' | 'this';
+	expression: 'default' | 'import.meta' | 'new.target' | 'super' | 'this';
 	'expression.assignment': never;
 	'expression.assignment.compound': never;
 	'expression.assignment.compound.add': never;
@@ -1563,10 +1551,10 @@ export interface PortableTexts {
 	'expression.binary.shift.left': never;
 	'expression.binary.shift.right': never;
 	'expression.binary.shift.right_unsigned': never;
-	'expression.call': 'import';
+	'expression.call': never;
 	'expression.call.construct': never;
 	'expression.call.construct.bare': never;
-	'expression.call.import': 'import';
+	'expression.call.import': never;
 	'expression.call.member': never;
 	'expression.call.template': never;
 	'expression.cast': never;
@@ -1647,7 +1635,7 @@ export interface PortableTexts {
 	'pattern.expression.collection.object': never;
 	'pattern.identifier': 'default' | 'super' | 'this';
 	'pattern.literal': never;
-	statement: ';' | 'default' | 'import' | 'import.meta' | 'new.target' | 'super' | 'this';
+	statement: ';' | 'default' | 'import.meta' | 'new.target' | 'super' | 'this';
 	'statement.block': never;
 	'statement.break': never;
 	'statement.continue': never;
@@ -1657,7 +1645,7 @@ export interface PortableTexts {
 	'statement.export': never;
 	'statement.export.assignment': never;
 	'statement.export.default': never;
-	'statement.expression': 'default' | 'import' | 'import.meta' | 'new.target' | 'super' | 'this';
+	'statement.expression': 'default' | 'import.meta' | 'new.target' | 'super' | 'this';
 	'statement.if': never;
 	'statement.import': never;
 	'statement.labeled': never;
@@ -1771,9 +1759,6 @@ export interface PortableStructurePaths {
 	'clause.extends': 'clause.extends' | `clause.extends.${string}`;
 	'clause.extends.type': 'clause.extends.type' | `clause.extends.type.${string}`;
 	'clause.implements': 'clause.implements' | `clause.implements.${string}`;
-	'clause.import': 'clause.import' | `clause.import.${string}`;
-	'clause.import.attributes': 'clause.import.attributes' | `clause.import.attributes.${string}`;
-	'clause.import.attributes.legacy': 'clause.import.attributes.legacy' | `clause.import.attributes.legacy.${string}`;
 	comment: 'comment' | `comment.${string}`;
 	'comment.block': 'comment.block' | `comment.block.${string}`;
 	'comment.block.doc': 'comment.block.doc' | `comment.block.doc.${string}`;
@@ -2520,10 +2505,10 @@ export interface PortableStructurePaths {
 		| 'declaration.parameter.output.public.restricted';
 	'declaration.parameter.receiver': 'declaration.parameter.receiver' | `declaration.parameter.receiver.${string}`;
 	'declaration.type': 'declaration.type' | `declaration.type.${string}`;
+	'declaration.type.alias': 'declaration.type.alias' | `declaration.type.alias.${string}`;
 	'declaration.type.class': 'declaration.type.class' | `declaration.type.class.${string}`;
 	'declaration.type.enum': 'declaration.type.enum' | `declaration.type.enum.${string}`;
 	'declaration.type.interface': 'declaration.type.interface' | `declaration.type.interface.${string}`;
-	'declaration.type.type_alias': 'declaration.type.type_alias' | `declaration.type.type_alias.${string}`;
 	'declaration.type_parameter': 'declaration.type_parameter' | `declaration.type_parameter.${string}`;
 	'declaration.variable': 'declaration.variable' | `declaration.variable.${string}`;
 	'declaration.variable.constant': 'declaration.variable.constant' | `declaration.variable.constant.${string}`;
@@ -2934,7 +2919,6 @@ export interface PortableKindsAt {
 		readonly catch: PortableKindsAt['clause.catch'];
 		readonly extends: PortableKindsAt['clause.extends'];
 		readonly implements: PortableKindsAt['clause.implements'];
-		readonly import: PortableKindsAt['clause.import'];
 	};
 	'clause.case': {
 		readonly $path: 'clause.case';
@@ -2951,15 +2935,6 @@ export interface PortableKindsAt {
 	'clause.extends': { readonly $path: 'clause.extends'; readonly type: PortableKindsAt['clause.extends.type'] };
 	'clause.extends.type': { readonly $path: 'clause.extends.type' };
 	'clause.implements': { readonly $path: 'clause.implements' };
-	'clause.import': {
-		readonly $path: 'clause.import';
-		readonly attributes: PortableKindsAt['clause.import.attributes'];
-	};
-	'clause.import.attributes': {
-		readonly $path: 'clause.import.attributes';
-		readonly legacy: PortableKindsAt['clause.import.attributes.legacy'];
-	};
-	'clause.import.attributes.legacy': { readonly $path: 'clause.import.attributes.legacy' };
 	comment: {
 		readonly $path: 'comment';
 		readonly block: PortableKindsAt['comment.block'];
@@ -3352,15 +3327,15 @@ export interface PortableKindsAt {
 	'declaration.parameter.receiver': { readonly $path: 'declaration.parameter.receiver' };
 	'declaration.type': {
 		readonly $namespace: 'declaration.type';
+		readonly alias: PortableKindsAt['declaration.type.alias'];
 		readonly class: PortableKindsAt['declaration.type.class'];
 		readonly enum: PortableKindsAt['declaration.type.enum'];
 		readonly interface: PortableKindsAt['declaration.type.interface'];
-		readonly type_alias: PortableKindsAt['declaration.type.type_alias'];
 	};
+	'declaration.type.alias': { readonly $path: 'declaration.type.alias' };
 	'declaration.type.class': { readonly $path: 'declaration.type.class' };
 	'declaration.type.enum': { readonly $path: 'declaration.type.enum' };
 	'declaration.type.interface': { readonly $path: 'declaration.type.interface' };
-	'declaration.type.type_alias': { readonly $path: 'declaration.type.type_alias' };
 	'declaration.type_parameter': { readonly $path: 'declaration.type_parameter' };
 	'declaration.variable': {
 		readonly $path: 'declaration.variable';
@@ -3951,7 +3926,6 @@ export interface PortableIsAt {
 		readonly catch: PortableIsAt['clause.catch'];
 		readonly extends: PortableIsAt['clause.extends'];
 		readonly implements: PortableIsAt['clause.implements'];
-		readonly import: PortableIsAt['clause.import'];
 	};
 	'clause.case': PortableGuard<PortableIds['clause.case'], TypescriptNode, TSKindId, PortableTexts['clause.case']> & {
 		readonly label: PortableIsAt['clause.case.label'];
@@ -3998,24 +3972,6 @@ export interface PortableIsAt {
 		TypescriptNode,
 		TSKindId,
 		PortableTexts['clause.implements']
-	> & {};
-	'clause.import': PortableGuard<
-		PortableIds['clause.import'],
-		TypescriptNode,
-		TSKindId,
-		PortableTexts['clause.import']
-	> & { readonly attributes: PortableIsAt['clause.import.attributes'] };
-	'clause.import.attributes': PortableGuard<
-		PortableIds['clause.import.attributes'],
-		TypescriptNode,
-		TSKindId,
-		PortableTexts['clause.import.attributes']
-	> & { readonly legacy: PortableIsAt['clause.import.attributes.legacy'] };
-	'clause.import.attributes.legacy': PortableGuard<
-		PortableIds['clause.import.attributes.legacy'],
-		TypescriptNode,
-		TSKindId,
-		PortableTexts['clause.import.attributes.legacy']
 	> & {};
 	comment: PortableGuard<PortableIds['comment'], TypescriptNode, TSKindId, PortableTexts['comment']> & {
 		readonly block: PortableIsAt['comment.block'];
@@ -4943,11 +4899,17 @@ export interface PortableIsAt {
 		TSKindId,
 		PortableTexts['declaration.type']
 	> & {
+		readonly alias: PortableIsAt['declaration.type.alias'];
 		readonly class: PortableIsAt['declaration.type.class'];
 		readonly enum: PortableIsAt['declaration.type.enum'];
 		readonly interface: PortableIsAt['declaration.type.interface'];
-		readonly type_alias: PortableIsAt['declaration.type.type_alias'];
 	};
+	'declaration.type.alias': PortableGuard<
+		PortableIds['declaration.type.alias'],
+		TypescriptNode,
+		TSKindId,
+		PortableTexts['declaration.type.alias']
+	> & {};
 	'declaration.type.class': PortableGuard<
 		PortableIds['declaration.type.class'],
 		TypescriptNode,
@@ -4965,12 +4927,6 @@ export interface PortableIsAt {
 		TypescriptNode,
 		TSKindId,
 		PortableTexts['declaration.type.interface']
-	> & {};
-	'declaration.type.type_alias': PortableGuard<
-		PortableIds['declaration.type.type_alias'],
-		TypescriptNode,
-		TSKindId,
-		PortableTexts['declaration.type.type_alias']
 	> & {};
 	'declaration.type_parameter': PortableGuard<
 		PortableIds['declaration.type_parameter'],

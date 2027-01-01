@@ -2895,3 +2895,48 @@ class C {
                 (identifier)))
             (identifier)))))
     (automatic_semicolon)))
+
+================================================================================
+Re-exports with import attributes
+================================================================================
+
+export * from "./a.json" with { type: "json" };
+export * as b from "./b.json" with { type: "json" };
+export { default as c } from "./c.json" with { type: "json" };
+
+--------------------------------------------------------------------------------
+
+(program
+  (export_declaration_all
+    (string_double
+      (string_fragment))
+    (import_attribute
+      (import_attribute_elements
+        (pair
+          (identifier)
+          (string_double
+            (string_fragment))))))
+  (export_declaration_namespace
+    (namespace_export
+      (identifier))
+    (string_double
+      (string_fragment))
+    (import_attribute
+      (import_attribute_elements
+        (pair
+          (identifier)
+          (string_double
+            (string_fragment))))))
+  (export_declaration_from
+    (reexport_clause
+      (reexport_specifiers
+        (reexport_specifier
+          (identifier))))
+    (string_double
+      (string_fragment))
+    (import_attribute
+      (import_attribute_elements
+        (pair
+          (identifier)
+          (string_double
+            (string_fragment)))))))

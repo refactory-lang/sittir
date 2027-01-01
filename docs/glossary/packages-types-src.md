@@ -802,7 +802,7 @@ The synonym that stands for the canonical `catch` in this vocabulary: 'except' |
 
 The synonym that stands for the canonical `resource` in this vocabulary: 'using'.
 
-### `packages/types/src/vocabulary/clause.ts::ClauseSynonyms::wildcard`
+### `packages/types/src/vocabulary/declaration.ts::DeclarationSynonyms::wildcard`
 
 The synonym that stands for the canonical `wildcard` in this vocabulary: 'glob'.
 
@@ -845,10 +845,6 @@ The synonym that stands for the canonical `special` in this vocabulary: 'dunder'
 ### `packages/types/src/vocabulary/declaration.ts::DeclarationSynonyms::struct`
 
 The synonym that stands for the canonical `struct` in this vocabulary: 'record'.
-
-### `packages/types/src/vocabulary/declaration.ts::DeclarationSynonyms::type_alias`
-
-The synonym that stands for the canonical `type_alias` in this vocabulary: 'typedef' | 'typealias'.
 
 ### `packages/types/src/vocabulary/element.ts::ElementSynonyms::map`
 
@@ -1073,6 +1069,10 @@ The base vocabulary type of clauses. Each feature adds its clause variants.
 ### `packages/types/src/vocabulary/declaration.ts::DeclarationSynonyms`
 
 The synonyms the `Declaration` vocabulary resolves: each canonical kind mapped to the spellings that stand for it.
+
+### `packages/types/src/vocabulary/statement.ts::StatementShortened`
+
+The paths beneath `statement` whose kinds leave out the word of the kind above them: `statement.break.yield` is `yield_statement`, not `yield_break_statement`.
 
 ### `packages/types/src/vocabulary/declaration.ts::DeclarationSynonyms::parameters`
 
@@ -1770,7 +1770,7 @@ The generic-type-aliases declaration of the vocabulary.
 
 ### `packages/types/src/vocabulary/features/parametric-polymorphism/generic-type-aliases/declaration.ts::Declaration::Type`
 
-The `Type` namespace of generic type aliases: `declaration.type.type_alias` gains the slot `typeParameters`.
+The `Type` namespace of generic type aliases: `declaration.type.alias` gains the slot `typeParameters`.
 
 ### `packages/types/src/vocabulary/features/parametric-polymorphism/generic-type-aliases/index.ts::GenericTypeAliases`
 
@@ -2100,9 +2100,9 @@ The `declaration.function` arm under bounded quantification. It declares no slot
 
 The `declaration.member.method` arm under bounded quantification. It declares no slots of its own; its bounds come from the base declaration family.
 
-### `packages/types/src/vocabulary/features/parametric-polymorphism/bounded-quantification/declaration.ts::Declaration::Type::TypeAlias`
+### `packages/types/src/vocabulary/features/parametric-polymorphism/bounded-quantification/declaration.ts::Declaration::Type::Alias`
 
-The `declaration.type.type_alias` arm under bounded quantification. It declares no slots of its own; its bounds come from the base declaration family.
+The `declaration.type.alias` arm under bounded quantification. It declares no slots of its own; its bounds come from the base declaration family.
 
 ### `packages/types/src/vocabulary/features/parametric-polymorphism/bounded-quantification/declaration.ts::Declaration::TypeParameter`
 
@@ -2150,7 +2150,7 @@ An extension declaration whose where predicates sit in its `bounds`, each an `El
 
 ### `packages/types/src/vocabulary/features/parametric-polymorphism/where-clauses/item-where-clauses/declaration.ts::Declaration::Type`
 
-The `Type` namespace of item where clauses: `declaration.type.enum` gains the slot `bounds`; `declaration.type.type_alias` gains the slot `bounds`.
+The `Type` namespace of item where clauses: `declaration.type.enum` gains the slot `bounds`; `declaration.type.alias` gains the slot `bounds`.
 
 ### `packages/types/src/vocabulary/features/parametric-polymorphism/where-clauses/declaration.ts::Declaration::Function`
 
@@ -2172,7 +2172,7 @@ The `Type` namespace of where clauses: `declaration.type.interface` gains the sl
 
 The where-clauses element of the vocabulary.
 
-### `packages/types/src/vocabulary/features/parametric-polymorphism/where-clauses/item-where-clauses/declaration.ts::Declaration::Type::TypeAlias`
+### `packages/types/src/vocabulary/features/parametric-polymorphism/where-clauses/item-where-clauses/declaration.ts::Declaration::Type::Alias`
 
 A type alias declaration whose where predicates sit in its `bounds`, from both of its places: before the `=` and after the aliased type. `split` counts those before the second place, as rustc_ast's `TyAliasWhereClauses` does; a read writes it when the trailing place holds a predicate. With no count a build writes every predicate at the leading place, the one place a free alias, an impl item and a trait item with a default all accept.
 
@@ -3210,7 +3210,7 @@ Struct declarations take every access level, the tuple and unit ones included.
 
 The struct-visibility feature: an access level on a struct. C#, Go and Rust compose it.
 
-### `packages/types/src/vocabulary/features/visibility/top-level-visibility/declaration.ts::Declaration::Type::TypeAlias`
+### `packages/types/src/vocabulary/features/visibility/top-level-visibility/declaration.ts::Declaration::Type::Alias`
 
 Type aliases take every access level. An associated type takes none, since the trait's level decides.
 
@@ -4008,11 +4008,15 @@ The `Declaration` namespace of Java's patterns, beneath `pattern.declaration`. I
 
 ### `packages/types/src/vocabulary/features/java-statements/index.ts::JavaStatements`
 
-The java-statements feature: what Java's statements hold that no other language in the feature matrix does. It adds a try-with-resources' `handlers` and `finalizer`; C#'s `using` takes no catch.
+The java-statements feature: what Java's statements hold that no other language in the feature matrix does. It adds a try-with-resources' `handlers` and `finalizer`; C#'s `using` takes no catch. It also adds `statement.break.yield`.
 
 ### `packages/types/src/vocabulary/features/java-statements/statement.ts::Statement`
 
 The java-statements statement of the vocabulary.
+
+### `packages/types/src/vocabulary/features/java-statements/statement.ts::Statement::Break::Yield`
+
+Java's `yield v;`, which gives the `switch` expression around it a value. It is a break, so a guard for `statement.break` holds for it. It always has an `expression` and never a `label`, where Java's `break` may have a label and never a value.
 
 ### `packages/types/src/vocabulary/features/java-statements/statement.ts::Statement::Resource`
 
@@ -4152,7 +4156,7 @@ The switch-expressions feature: a switch that stands where an expression stands 
 
 ### `packages/types/src/vocabulary/features/valued-breaks/index.ts::ValuedBreaks`
 
-The valued-breaks feature: a `break` that carries a value out of the construct it leaves (rust's `break 'a v`, Java's `yield v`). It adds the `expression` member of `statement.break`. Valued blocks extends it.
+The valued-breaks feature: a `break` that carries a value out of the construct it leaves (rust's `break 'a v`, Java's `yield v`). It adds the `expression` member of `statement.break`. Valued blocks and Java's statements extend it.
 
 ### `packages/types/src/vocabulary/features/valued-breaks/statement.ts::Statement`
 
@@ -4366,10 +4370,6 @@ The labeled-statements statement of the vocabulary.
 
 The `statement.labeled` kind under labeled statements: `statement.labeled` is a kind of its own, with the slots `body` and `label`. It is `done: f();`, a statement a jump may name.
 
-### `packages/types/src/vocabulary/features/modules/javascript-modules/clause.ts::Clause::Import::Attributes::Legacy`
-
-The `clause.import.attributes.legacy` node: an import attribute clause written with `assert` where the current form writes `with`, as in `import j from './a.json' assert { type: 'json' };`. It holds the same `elements` as `clause.import.attributes`. tsc still parses the older keyword, keeps which one was written, and reports that `with` replaced it (TS2880), so a reread source keeps its keyword.
-
 ### `packages/types/src/vocabulary/features/modules/javascript-modules/declaration.ts::Declaration::Export`
 
 The `declaration.export` node: a name a module exports. It is a kind of its own, so the generated names of its two refinements keep the word: a specifier of an export is `specifier_export_declaration`, one of an import `specifier_import_declaration`.
@@ -4392,7 +4392,7 @@ The `declaration.import.clause` node: what a typescript import statement declare
 
 ### `packages/types/src/vocabulary/features/modules/import-bindings/declaration.ts::Declaration::Import`
 
-The `declaration.import` kind: a name an import declares in its file. Every form refines it (a specifier, a namespace, typescript's clause and alias, rust's `extern crate`), so one guard tells an imported name from any other declaration. It holds nothing of its own. A wildcard declares no name, so it is `clause.import.wildcard`, outside this kind.
+The `declaration.import` kind: a name an import declares in its file. Every form refines it (a specifier, a namespace, a wildcard, typescript's clause and alias, rust's `extern crate` and its lists), so one guard holds for everything an import statement brings in. It holds nothing of its own.
 
 ### `packages/types/src/vocabulary/features/modules/import-aliases/declaration.ts::Declaration::Import::Specifier`
 
@@ -4456,7 +4456,15 @@ The `statement.export.assignment` node: a statement that exports a value, `expor
 
 ### `packages/types/src/vocabulary/features/modules/javascript-modules/statement.ts::Statement::Import`
 
-The import statement's slots under javascript modules: `importClause`, the names it declares, and `attributes`, the import attributes after its module.
+The import statement's slots under javascript modules: `importClause`, the names it declares, and `attributes`, the entries of `with { type: 'json' }` after its module. The older `assert { … }` reads as the same list, and a rebuild writes `with`. An empty `with {}` means the same as none and reads the same.
+
+### `packages/types/src/vocabulary/features/modules/from-imports/statement.ts::Statement::Import::From`
+
+Python's `from m import x`. `level` counts the dots before the module, as `level` of `ast`'s `ImportFrom`: `from ..m import x` has the level 2 and the module `m`, and `from . import x` has a level and no module. Without a `level` the import isn't relative.
+
+### `packages/types/src/vocabulary/features/modules/javascript-modules/expression.ts::Expression::Call::Import`
+
+The call `import('m')`, which loads a module, as tsc's `ImportCall`. The word `import` is no value and stands nowhere else, so the path says it and `callee` is absent.
 
 ### `packages/types/src/vocabulary/features/modules/lazy-imports/statement.ts::Statement::Import`
 
@@ -4470,7 +4478,7 @@ The `lazy` mark on python's `lazy import json` and `lazy from json import dumps`
 
 The `typeOnly` mark on typescript's `import type x = require('m')`. tsc refuses it on `import type x = A.B` (TS1392), and so does the grammar.
 
-### `packages/types/src/vocabulary/features/go-declarations/clause.ts::Clause::Import::Wildcard`
+### `packages/types/src/vocabulary/features/go-declarations/declaration.ts::Declaration::Import::Wildcard`
 
 The wildcard's `module` under go declarations: go's `import . "fmt"` names the module in the binding itself, where python's statement names it and rust's wildcard holds a `path`.
 
@@ -4502,7 +4510,7 @@ Enum declarations under ambient declarations: the `ambient` flag says an enum wa
 
 Interface declarations under ambient declarations: the `ambient` flag says an interface was written with `declare`, as in typescript's `declare interface I {}`. An interface emits nothing either way, so the flag records only what the source wrote.
 
-### `packages/types/src/vocabulary/features/type-annotations/ambient-declarations/declaration.ts::Declaration::Type::TypeAlias`
+### `packages/types/src/vocabulary/features/type-annotations/ambient-declarations/declaration.ts::Declaration::Type::Alias`
 
 Type alias declarations under ambient declarations: the `ambient` flag says an alias was written with `declare`, as in typescript's `declare type T = number;`. An alias emits nothing either way, so the flag records only what the source wrote.
 
@@ -5184,7 +5192,7 @@ Import bindings: an import declares names, each a declaration of its own. It add
 
 ### `packages/types/src/vocabulary/features/modules/import-paths/index.ts::ImportPaths`
 
-Import paths: an import names what it brings by the path to it, `a.b.C` and `a.b.*`. It adds `clause.import.wildcard.path` and `statement.import.argument`.
+Import paths: an import names what it brings by the path to it, `a.b.C` and `a.b.*`. It adds `declaration.import.wildcard.path` and `statement.import.argument`.
 
 ### `packages/types/src/vocabulary/features/increment-decrement/index.ts::IncrementDecrement`
 
@@ -5466,6 +5474,14 @@ The `Type` namespace of struct members: `declaration.type.struct` gains the slot
 
 The struct-members feature: a struct holds members of every kind a class does. C# composes it.
 
+### `packages/types/src/vocabulary/features/structs/struct-embedding/index.ts::StructEmbedding`
+
+The struct-embedding feature: a struct holds a type without a name for the field, and takes in that type's fields and methods. It adds `declaration.member.field.embedded`. Go composes it.
+
+### `packages/types/src/vocabulary/features/structs/struct-embedding/declaration.ts::Declaration::Member::Field::Embedded`
+
+An embedded field, such as `Base` or `*pkg.Other` in a Go struct. It has a `type` and may have a `tag`, and never `names`. It takes no access level: Go takes the level from the type's name, which can lie behind a pointer, a package and type arguments.
+
 ### `packages/types/src/vocabulary/features/methods/classes/superclass-references/index.ts::SuperclassReferences`
 
 Superclass references: an expression that names the superclass's part of the current instance. It adds `identifier.super`.
@@ -5512,7 +5528,7 @@ The expression-bodied-members feature: a member's body is one expression, whose 
 
 ### `packages/types/src/vocabulary/features/visibility/top-level-visibility/index.ts::TopLevelVisibility`
 
-Top-level visibility: functions, variables, structs and type aliases of a module state who may use them. It adds `declaration.function.accessLevel`, `declaration.variable.accessLevel`, `declaration.variable.constant.accessLevel`, `declaration.variable.pattern.accessLevel`, `declaration.variable.reassignable.accessLevel`, `declaration.type.struct.accessLevel`, `declaration.type.type_alias.accessLevel` and `declaration.type.type_alias.associated.accessLevel`.
+Top-level visibility: functions, variables, structs and type aliases of a module state who may use them. It adds `declaration.function.accessLevel`, `declaration.variable.accessLevel`, `declaration.variable.constant.accessLevel`, `declaration.variable.pattern.accessLevel`, `declaration.variable.reassignable.accessLevel`, `declaration.type.struct.accessLevel`, `declaration.type.alias.accessLevel` and `declaration.type.alias.associated.accessLevel`.
 
 ### `packages/types/src/vocabulary/features/type-annotations/tuple-types/index.ts::TupleTypes`
 

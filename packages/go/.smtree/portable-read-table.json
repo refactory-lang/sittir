@@ -7,7 +7,6 @@
 				281,
 				303,
 				214,
-				150,
 				218
 			],
 			"structurePaths": {
@@ -77,28 +76,6 @@
 			"structurePaths": {
 				"under": [
 					"clause.case.switch"
-				],
-				"also": []
-			}
-		},
-		"clause.import": {
-			"ids": [
-				150
-			],
-			"structurePaths": {
-				"under": [
-					"clause.import"
-				],
-				"also": []
-			}
-		},
-		"clause.import.wildcard": {
-			"ids": [
-				150
-			],
-			"structurePaths": {
-				"under": [
-					"clause.import.wildcard"
 				],
 				"also": []
 			}
@@ -338,6 +315,17 @@
 				"also": []
 			}
 		},
+		"declaration.import.wildcard": {
+			"ids": [
+				150
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.import.wildcard"
+				],
+				"also": []
+			}
+		},
 		"declaration.member": {
 			"ids": [
 				154,
@@ -386,6 +374,17 @@
 			"structurePaths": {
 				"under": [
 					"declaration.member.field"
+				],
+				"also": []
+			}
+		},
+		"declaration.member.field.embedded": {
+			"ids": [
+				283
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.member.field.embedded"
 				],
 				"also": []
 			}
@@ -618,6 +617,39 @@
 			},
 			"namespace": true
 		},
+		"declaration.type.alias": {
+			"ids": [
+				166
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.type.alias"
+				],
+				"also": []
+			}
+		},
+		"declaration.type.alias.private": {
+			"ids": [
+				166
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.type.alias.private"
+				],
+				"also": []
+			}
+		},
+		"declaration.type.alias.public": {
+			"ids": [
+				166
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.type.alias.public"
+				],
+				"also": []
+			}
+		},
 		"declaration.type.definition": {
 			"ids": [
 				168
@@ -760,39 +792,6 @@
 					"declaration.type.struct.unit.public.internal",
 					"declaration.type.struct.unit.public.restricted"
 				]
-			}
-		},
-		"declaration.type.type_alias": {
-			"ids": [
-				166
-			],
-			"structurePaths": {
-				"under": [
-					"declaration.type.type_alias"
-				],
-				"also": []
-			}
-		},
-		"declaration.type.type_alias.private": {
-			"ids": [
-				166
-			],
-			"structurePaths": {
-				"under": [
-					"declaration.type.type_alias.private"
-				],
-				"also": []
-			}
-		},
-		"declaration.type.type_alias.public": {
-			"ids": [
-				166
-			],
-			"structurePaths": {
-				"under": [
-					"declaration.type.type_alias.public"
-				],
-				"also": []
 			}
 		},
 		"declaration.type_parameter": {
@@ -3862,7 +3861,7 @@
 		],
 		"150": [
 			{
-				"path": "clause.import.wildcard",
+				"path": "declaration.import.wildcard",
 				"within": [],
 				"test": [
 					{
@@ -4186,7 +4185,7 @@
 		],
 		"166": [
 			{
-				"path": "declaration.type.type_alias.public",
+				"path": "declaration.type.alias.public",
 				"within": [],
 				"test": [
 					{
@@ -4202,11 +4201,11 @@
 					}
 				],
 				"refines": [
-					"declaration.type.type_alias"
+					"declaration.type.alias"
 				]
 			},
 			{
-				"path": "declaration.type.type_alias.private",
+				"path": "declaration.type.alias.private",
 				"within": [],
 				"test": [
 					{
@@ -4222,11 +4221,11 @@
 					}
 				],
 				"refines": [
-					"declaration.type.type_alias"
+					"declaration.type.alias"
 				]
 			},
 			{
-				"path": "declaration.type.type_alias",
+				"path": "declaration.type.alias",
 				"within": [],
 				"test": []
 			}
@@ -5953,7 +5952,7 @@
 		],
 		"283": [
 			{
-				"path": "declaration.member.field",
+				"path": "declaration.member.field.embedded",
 				"within": [],
 				"test": []
 			}

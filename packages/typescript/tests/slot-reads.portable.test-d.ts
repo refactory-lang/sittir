@@ -12,7 +12,7 @@ export const receiverHoldsIt: [InReceiver] extends [never] ? true : false = fals
 type ReadAt<T, P> = Extract<T, { readonly $path: P }>;
 type Holds<T, P> = [ReadAt<T, P>] extends [never] ? false : true;
 type Item<T> = NonNullable<T> extends readonly (infer I)[] ? I : NonNullable<T>;
-type InImport = ReadAt<Item<V.Read<TypeScriptMap, 'clause.import.attributes'>['elements']>, 'element.pair'>;
+type InImport = ReadAt<Item<V.Read<TypeScriptMap, 'statement.import'>['attributes']>, 'element.pair'>;
 type InObject = ReadAt<Item<V.Read<TypeScriptMap, 'expression.collection.object'>['properties']>, 'element.pair'>;
 
 export const importKeyIsNeverComputed: Holds<InImport['key'], 'identifier.computed'> = false;

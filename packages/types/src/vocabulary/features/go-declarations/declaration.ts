@@ -19,6 +19,11 @@ export namespace Declaration {
 		readonly names?: Slot<G, K, 'names', V.Identifier.Any<G>>[];
 		readonly values?: Slot<G, K, 'values', V.Expression.Any<G>>[];
 	}
+	export namespace Import {
+		export interface Wildcard<G extends GrammarMap, K extends Under<'declaration.import.wildcard'> = 'declaration.import.wildcard'> {
+			readonly module?: Slot<G, K, 'module', V.Literal.String<G> | V.Literal.String.Raw<G>>;
+		}
+	}
 	export namespace Member {
 		export interface Method<G extends GrammarMap, K extends Under<'declaration.member.method'> = 'declaration.member.method'> {
 			readonly results?: Slot<G, K, 'results', V.Declaration.Parameter.Any<G>>[];
@@ -42,7 +47,7 @@ export namespace Declaration {
 				G,
 				K,
 				'declarators',
-				V.Declaration.Type.Definition.Any<G> | V.Declaration.Type.TypeAlias.Any<G> | V.Declaration.Type.Struct.Any<G> | V.Declaration.Type.Interface.Any<G>
+				V.Declaration.Type.Definition.Any<G> | V.Declaration.Type.Alias.Any<G> | V.Declaration.Type.Struct.Any<G> | V.Declaration.Type.Interface.Any<G>
 			>[];
 		}
 	}

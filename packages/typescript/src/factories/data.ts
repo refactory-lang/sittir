@@ -3649,7 +3649,7 @@ export function buildExportDeclarationFrom$data(
 	options: T.ExportDeclarationFrom.Options | undefined,
 	buildReexportClause: (...args: any[]) => T.ReexportClause.Bound,
 	buildReexportSpecifiers: (...args: any[]) => T.ReexportSpecifiers.Bound
-): Pick<T.ExportDeclarationFrom, '_type_only' | '_export_clause' | '_source' | '_terminator'> {
+): Pick<T.ExportDeclarationFrom, '_type_only' | '_export_clause' | '_source' | '_attributes' | '_terminator'> {
 	const _type_only = strictBooleanStorage(config.typeOnly);
 	const _export_clause = orDefault(
 		wrapHoisted(
@@ -3667,43 +3667,46 @@ export function buildExportDeclarationFrom$data(
 		() => buildReexportClause()
 	);
 	const _source = config.source;
+	const _attributes = config.attributes;
 	const _terminator = _resolve0(options?.terminator, 'ExportDeclarationFrom.terminator') as NonNullable<
 		T.ExportDeclarationFrom['_terminator']
 	>;
-	return { _type_only, _export_clause, _source, _terminator } as unknown as Pick<
+	return { _type_only, _export_clause, _source, _attributes, _terminator } as unknown as Pick<
 		T.ExportDeclarationFrom,
-		'_type_only' | '_export_clause' | '_source' | '_terminator'
+		'_type_only' | '_export_clause' | '_source' | '_attributes' | '_terminator'
 	>;
 }
 
 export function buildExportDeclarationNamespace$data(
 	config: T.ExportDeclarationNamespace.Config,
 	options: T.ExportDeclarationNamespace.Options | undefined
-): Pick<T.ExportDeclarationNamespace, '_type_only' | '_names' | '_source' | '_terminator'> {
+): Pick<T.ExportDeclarationNamespace, '_type_only' | '_names' | '_source' | '_attributes' | '_terminator'> {
 	const _type_only = strictBooleanStorage(config.typeOnly);
 	const _names = config.names;
 	const _source = config.source;
+	const _attributes = config.attributes;
 	const _terminator = _resolve0(options?.terminator, 'ExportDeclarationNamespace.terminator') as NonNullable<
 		T.ExportDeclarationNamespace['_terminator']
 	>;
-	return { _type_only, _names, _source, _terminator } as unknown as Pick<
+	return { _type_only, _names, _source, _attributes, _terminator } as unknown as Pick<
 		T.ExportDeclarationNamespace,
-		'_type_only' | '_names' | '_source' | '_terminator'
+		'_type_only' | '_names' | '_source' | '_attributes' | '_terminator'
 	>;
 }
 
 export function buildExportDeclarationAll$data(
 	config: T.ExportDeclarationAll.Config,
 	options: T.ExportDeclarationAll.Options | undefined
-): Pick<T.ExportDeclarationAll, '_type_only' | '_source' | '_terminator'> {
+): Pick<T.ExportDeclarationAll, '_type_only' | '_source' | '_attributes' | '_terminator'> {
 	const _type_only = strictBooleanStorage(config.typeOnly);
 	const _source = config.source;
+	const _attributes = config.attributes;
 	const _terminator = _resolve0(options?.terminator, 'ExportDeclarationAll.terminator') as NonNullable<
 		T.ExportDeclarationAll['_terminator']
 	>;
-	return { _type_only, _source, _terminator } as unknown as Pick<
+	return { _type_only, _source, _attributes, _terminator } as unknown as Pick<
 		T.ExportDeclarationAll,
-		'_type_only' | '_source' | '_terminator'
+		'_type_only' | '_source' | '_attributes' | '_terminator'
 	>;
 }
 

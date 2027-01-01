@@ -308,8 +308,8 @@ describe('the portable read', () => {
 
 describe('a wildcard import', () => {
 	it.each([
-		['use a::b::*;\n', { $path: 'clause.import.wildcard', path: { $path: 'identifier.qualified', qualifier: 'a', name: 'b' } }],
-		['use *;\n', { $path: 'clause.import.wildcard' }]
+		['use a::b::*;\n', { $path: 'declaration.import.wildcard', path: { $path: 'identifier.qualified', qualifier: 'a', name: 'b' } }],
+		['use *;\n', { $path: 'declaration.import.wildcard' }]
 	] as const)('reads %j as a wildcard clause holding its path, and builds it back', (source, argument) => {
 		expect(readFirst(source)).toMatchObject({ $path: 'statement.import', argument });
 		expect(roundTrip(source)).toBe(source);

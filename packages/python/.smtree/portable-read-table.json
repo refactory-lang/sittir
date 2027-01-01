@@ -40,9 +40,7 @@
 				164,
 				168,
 				249,
-				250,
-				141,
-				146
+				250
 			],
 			"structurePaths": {
 				"under": [
@@ -118,40 +116,6 @@
 				"also": []
 			}
 		},
-		"clause.import": {
-			"ids": [
-				141,
-				146
-			],
-			"structurePaths": {
-				"under": [
-					"clause.import"
-				],
-				"also": []
-			}
-		},
-		"clause.import.relative": {
-			"ids": [
-				141
-			],
-			"structurePaths": {
-				"under": [
-					"clause.import.relative"
-				],
-				"also": []
-			}
-		},
-		"clause.import.wildcard": {
-			"ids": [
-				146
-			],
-			"structurePaths": {
-				"under": [
-					"clause.import.wildcard"
-				],
-				"also": []
-			}
-		},
 		"comment": {
 			"ids": [
 				74
@@ -202,7 +166,8 @@
 				333,
 				334,
 				207,
-				230
+				230,
+				146
 			],
 			"structurePaths": {
 				"under": [
@@ -248,7 +213,8 @@
 		"declaration.import": {
 			"ids": [
 				145,
-				313
+				313,
+				146
 			],
 			"structurePaths": {
 				"under": [
@@ -275,6 +241,17 @@
 			"structurePaths": {
 				"under": [
 					"declaration.import.specifier"
+				],
+				"also": []
+			}
+		},
+		"declaration.import.wildcard": {
+			"ids": [
+				146
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.import.wildcard"
 				],
 				"also": []
 			}
@@ -577,6 +554,17 @@
 			},
 			"namespace": true
 		},
+		"declaration.type.alias": {
+			"ids": [
+				181
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.type.alias"
+				],
+				"also": []
+			}
+		},
 		"declaration.type.class": {
 			"ids": [
 				182
@@ -584,17 +572,6 @@
 			"structurePaths": {
 				"under": [
 					"declaration.type.class"
-				],
-				"also": []
-			}
-		},
-		"declaration.type.type_alias": {
-			"ids": [
-				181
-			],
-			"structurePaths": {
-				"under": [
-					"declaration.type.type_alias"
 				],
 				"also": []
 			}
@@ -3140,6 +3117,7 @@
 				230,
 				216,
 				166,
+				146,
 				170,
 				225
 			],
@@ -3239,7 +3217,8 @@
 				333,
 				334,
 				207,
-				230
+				230,
+				146
 			],
 			"structurePaths": {
 				"under": [
@@ -4093,13 +4072,6 @@
 				"test": []
 			}
 		],
-		"141": [
-			{
-				"path": "clause.import.relative",
-				"within": [],
-				"test": []
-			}
-		],
 		"142": [
 			{
 				"path": "statement.import.future",
@@ -4123,7 +4095,7 @@
 		],
 		"146": [
 			{
-				"path": "clause.import.wildcard",
+				"path": "declaration.import.wildcard",
 				"within": [],
 				"test": []
 			}
@@ -4298,7 +4270,7 @@
 		],
 		"181": [
 			{
-				"path": "declaration.type.type_alias",
+				"path": "declaration.type.alias",
 				"within": [],
 				"test": []
 			}

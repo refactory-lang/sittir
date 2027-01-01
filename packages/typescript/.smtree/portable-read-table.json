@@ -18,8 +18,6 @@
 				312,
 				323,
 				314,
-				209,
-				402,
 				235,
 				236
 			],
@@ -119,41 +117,6 @@
 			"structurePaths": {
 				"under": [
 					"clause.implements"
-				],
-				"also": []
-			}
-		},
-		"clause.import": {
-			"ids": [
-				209,
-				402
-			],
-			"structurePaths": {
-				"under": [
-					"clause.import"
-				],
-				"also": []
-			}
-		},
-		"clause.import.attributes": {
-			"ids": [
-				209,
-				402
-			],
-			"structurePaths": {
-				"under": [
-					"clause.import.attributes"
-				],
-				"also": []
-			}
-		},
-		"clause.import.attributes.legacy": {
-			"ids": [
-				209
-			],
-			"structurePaths": {
-				"under": [
-					"clause.import.attributes.legacy"
 				],
 				"also": []
 			}
@@ -2259,6 +2222,17 @@
 			},
 			"namespace": true
 		},
+		"declaration.type.alias": {
+			"ids": [
+				327
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.type.alias"
+				],
+				"also": []
+			}
+		},
 		"declaration.type.class": {
 			"ids": [
 				316,
@@ -2289,17 +2263,6 @@
 			"structurePaths": {
 				"under": [
 					"declaration.type.interface"
-				],
-				"also": []
-			}
-		},
-		"declaration.type.type_alias": {
-			"ids": [
-				327
-			],
-			"structurePaths": {
-				"under": [
-					"declaration.type.type_alias"
 				],
 				"also": []
 			}
@@ -2475,7 +2438,6 @@
 				253,
 				255,
 				1,
-				202,
 				311,
 				423,
 				264,
@@ -3101,7 +3063,6 @@
 				436,
 				438,
 				437,
-				202,
 				262
 			],
 			"structurePaths": {
@@ -3135,7 +3096,7 @@
 		},
 		"expression.call.import": {
 			"ids": [
-				202
+				436
 			],
 			"structurePaths": {
 				"under": [
@@ -4352,7 +4313,6 @@
 				391,
 				1,
 				218,
-				202,
 				494,
 				495,
 				204,
@@ -4666,7 +4626,6 @@
 				253,
 				255,
 				1,
-				202,
 				311,
 				423,
 				264,
@@ -6253,13 +6212,6 @@
 				"test": []
 			}
 		],
-		"202": [
-			{
-				"path": "expression.call.import",
-				"within": [],
-				"test": []
-			}
-		],
 		"203": [
 			{
 				"path": "statement.import",
@@ -6286,45 +6238,6 @@
 				"path": "declaration.import.specifier",
 				"within": [],
 				"test": []
-			}
-		],
-		"209": [
-			{
-				"path": "clause.import.attributes",
-				"within": [],
-				"test": [
-					{
-						"up": 0,
-						"via": [],
-						"plan": {
-							"op": "eq",
-							"text": "with",
-							"slots": {
-								"209": 0
-							}
-						}
-					}
-				]
-			},
-			{
-				"path": "clause.import.attributes.legacy",
-				"within": [],
-				"test": [
-					{
-						"up": 0,
-						"via": [],
-						"plan": {
-							"op": "eq",
-							"text": "assert",
-							"slots": {
-								"209": 0
-							}
-						}
-					}
-				],
-				"refines": [
-					"clause.import.attributes"
-				]
 			}
 		],
 		"212": [
@@ -7454,7 +7367,7 @@
 		],
 		"327": [
 			{
-				"path": "declaration.type.type_alias",
+				"path": "declaration.type.alias",
 				"within": [],
 				"test": []
 			}
@@ -8066,13 +7979,6 @@
 		"395": [
 			{
 				"path": "declaration.export.specifier",
-				"within": [],
-				"test": []
-			}
-		],
-		"402": [
-			{
-				"path": "clause.import.attributes",
 				"within": [],
 				"test": []
 			}
@@ -9322,6 +9228,28 @@
 							"op": "is",
 							"types": [
 								264
+							],
+							"slots": {
+								"436": 0
+							}
+						}
+					}
+				],
+				"refines": [
+					"expression.call"
+				]
+			},
+			{
+				"path": "expression.call.import",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "is",
+							"types": [
+								202
 							],
 							"slots": {
 								"436": 0

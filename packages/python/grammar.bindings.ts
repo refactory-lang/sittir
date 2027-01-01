@@ -2,7 +2,7 @@
 /// <reference path="../codegen/src/dsl/authoring-globals.d.ts" />
 import semmetree from './grammar.smtree.ts';
 import { alias, copy, edit, enrich, field, merge, wire } from '../codegen/src/dsl/dsl-authoring.ts';
-export const hash = 'af80df156d0575f8e76f8253a7dcc760bb99f805ef2b83a6bcfc9bdb49c601cf';
+export const hash = 'c96a824b6b789d19191c640251f31984e804c58a256244acf762c9ec2e41a983';
 
 export const renames = {
 	module: 'file',
@@ -13,7 +13,7 @@ export const renames = {
 	type_param_type_var_tuple: 'variadic_type_parameter_declaration',
 	type_param_param_spec: 'parameters_type_parameter_declaration',
 	assignment_untyped: 'variable_declaration',
-	type_alias_statement: 'type_alias_declaration',
+	type_alias_statement: 'alias_declaration',
 	for_statement: 'for_each_loop_statement',
 	while_statement: 'while_loop_statement',
 	raise_statement: 'throw_statement',
@@ -25,9 +25,8 @@ export const renames = {
 	with_item: 'resource_element',
 	for_in_clause: 'for_comprehension_clause',
 	if_clause: 'if_comprehension_clause',
-	relative_import: 'relative_import_clause',
 	aliased_import: 'specifier_import_declaration',
-	wildcard_import: 'wildcard_import_clause',
+	wildcard_import: 'wildcard_import_declaration',
 	keyword_argument: 'named_argument',
 	pair: 'pair_element',
 	list_splat: 'spread_element',
@@ -144,7 +143,6 @@ export default grammar(
 			for_in_clause: { '2': field('target'), '4': field('iterable') },
 			for_statement: { '2': field('target'), '4': field('iterable') },
 			generic_type: { '0': field('type') },
-			import_from_statement: { '2': field('module') },
 			interpolation: { '3/0': field('conversion'), '4/0': field('format_spec') },
 			keyword_argument: { '0': field('parameter') },
 			keyword_pattern: { '0': field('member'), '2': field('pattern') },
@@ -173,7 +171,6 @@ export default grammar(
 			],
 			print_statement_chevron: { '2/0': field('arguments') },
 			print_statement_plain: { '1': field('arguments') },
-			relative_import: { '1/0': field('module') },
 			set: { '1': field('elements') },
 			splat_pattern_dictionary: { '1': field('pattern') },
 			splat_pattern_list: { '1': field('pattern') },

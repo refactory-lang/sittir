@@ -163,9 +163,7 @@ import {
 	reads159,
 	reads160,
 	reads161,
-	reads162,
-	reads163,
-	reads164
+	reads162
 } from './is.js';
 const plan0: QueryPlan = { op: 'present', slots: { '199': 0 } };
 const plan1: QueryPlan = { op: 'present', slots: { '203': 0 } };
@@ -600,7 +598,7 @@ export const queryPaths: QueryPaths = (path: string) => {
 		case 'attribute':
 			return { kinds: [290] };
 		case 'clause':
-			return { kinds: [209, 235, 236, 237, 312, 314, 323, 402, 427], reads: reads0 };
+			return { kinds: [235, 236, 237, 312, 314, 323, 427] };
 		case 'clause.case':
 			return { kinds: [235, 236, 427] };
 		case 'clause.case.label':
@@ -617,18 +615,12 @@ export const queryPaths: QueryPaths = (path: string) => {
 			return { kinds: [323] };
 		case 'clause.implements':
 			return { kinds: [314] };
-		case 'clause.import':
-			return { kinds: [209, 402], reads: reads1 };
-		case 'clause.import.attributes':
-			return { kinds: [209, 402], reads: reads1 };
-		case 'clause.import.attributes.legacy':
-			return { kinds: [209], reads: reads2 };
 		case 'comment':
 			return { kinds: [133, 134, 173] };
 		case 'comment.block':
 			return { kinds: [134] };
 		case 'comment.block.doc':
-			return { kinds: [134], reads: reads3 };
+			return { kinds: [134], reads: reads0 };
 		case 'comment.html':
 			return { kinds: [173] };
 		case 'comment.line':
@@ -676,195 +668,195 @@ export const queryPaths: QueryPaths = (path: string) => {
 		case 'declaration.member.accessor.getter':
 			return { kinds: [488, 491, 497] };
 		case 'declaration.member.accessor.getter.private':
-			return { kinds: [488, 491, 497], reads: reads4 };
+			return { kinds: [488, 491, 497], reads: reads1 };
 		case 'declaration.member.accessor.getter.private_name':
-			return { kinds: [488, 491], reads: reads5 };
+			return { kinds: [488, 491], reads: reads2 };
 		case 'declaration.member.accessor.getter.protected':
-			return { kinds: [488, 491, 497], reads: reads6 };
+			return { kinds: [488, 491, 497], reads: reads3 };
 		case 'declaration.member.accessor.getter.public':
-			return { kinds: [488, 491, 497], reads: reads7 };
+			return { kinds: [488, 491, 497], reads: reads4 };
 		case 'declaration.member.accessor.getter.signature':
 			return { kinds: [491, 497] };
 		case 'declaration.member.accessor.getter.signature.abstract':
 			return { kinds: [497] };
 		case 'declaration.member.accessor.getter.signature.abstract.private':
-			return { kinds: [497], reads: reads8 };
+			return { kinds: [497], reads: reads5 };
 		case 'declaration.member.accessor.getter.signature.abstract.protected':
-			return { kinds: [497], reads: reads9 };
+			return { kinds: [497], reads: reads6 };
 		case 'declaration.member.accessor.getter.signature.abstract.public':
-			return { kinds: [497], reads: reads10 };
+			return { kinds: [497], reads: reads7 };
 		case 'declaration.member.accessor.getter.signature.private':
-			return { kinds: [491, 497], reads: reads11 };
+			return { kinds: [491, 497], reads: reads8 };
 		case 'declaration.member.accessor.getter.signature.private_name':
-			return { kinds: [491], reads: reads12 };
+			return { kinds: [491], reads: reads9 };
 		case 'declaration.member.accessor.getter.signature.protected':
-			return { kinds: [491, 497], reads: reads13 };
+			return { kinds: [491, 497], reads: reads10 };
 		case 'declaration.member.accessor.getter.signature.public':
-			return { kinds: [491, 497], reads: reads14 };
+			return { kinds: [491, 497], reads: reads11 };
 		case 'declaration.member.accessor.setter':
 			return { kinds: [489, 492, 498] };
 		case 'declaration.member.accessor.setter.private':
-			return { kinds: [489, 492, 498], reads: reads15 };
+			return { kinds: [489, 492, 498], reads: reads12 };
 		case 'declaration.member.accessor.setter.private_name':
-			return { kinds: [489, 492], reads: reads16 };
+			return { kinds: [489, 492], reads: reads13 };
 		case 'declaration.member.accessor.setter.protected':
-			return { kinds: [489, 492, 498], reads: reads17 };
+			return { kinds: [489, 492, 498], reads: reads14 };
 		case 'declaration.member.accessor.setter.public':
-			return { kinds: [489, 492, 498], reads: reads18 };
+			return { kinds: [489, 492, 498], reads: reads15 };
 		case 'declaration.member.accessor.setter.signature':
 			return { kinds: [492, 498] };
 		case 'declaration.member.accessor.setter.signature.abstract':
 			return { kinds: [498] };
 		case 'declaration.member.accessor.setter.signature.abstract.private':
-			return { kinds: [498], reads: reads19 };
+			return { kinds: [498], reads: reads16 };
 		case 'declaration.member.accessor.setter.signature.abstract.protected':
-			return { kinds: [498], reads: reads20 };
+			return { kinds: [498], reads: reads17 };
 		case 'declaration.member.accessor.setter.signature.abstract.public':
-			return { kinds: [498], reads: reads21 };
+			return { kinds: [498], reads: reads18 };
 		case 'declaration.member.accessor.setter.signature.private':
-			return { kinds: [492, 498], reads: reads22 };
+			return { kinds: [492, 498], reads: reads19 };
 		case 'declaration.member.accessor.setter.signature.private_name':
-			return { kinds: [492], reads: reads23 };
+			return { kinds: [492], reads: reads20 };
 		case 'declaration.member.accessor.setter.signature.protected':
-			return { kinds: [492, 498], reads: reads24 };
+			return { kinds: [492, 498], reads: reads21 };
 		case 'declaration.member.accessor.setter.signature.public':
-			return { kinds: [492, 498], reads: reads25 };
+			return { kinds: [492, 498], reads: reads22 };
 		case 'declaration.member.constructor':
 			return { kinds: [411, 412] };
 		case 'declaration.member.constructor.private':
-			return { kinds: [411, 412], reads: reads26 };
+			return { kinds: [411, 412], reads: reads23 };
 		case 'declaration.member.constructor.protected':
-			return { kinds: [411, 412], reads: reads27 };
+			return { kinds: [411, 412], reads: reads24 };
 		case 'declaration.member.constructor.public':
-			return { kinds: [411, 412], reads: reads28 };
+			return { kinds: [411, 412], reads: reads25 };
 		case 'declaration.member.constructor.signature':
 			return { kinds: [412] };
 		case 'declaration.member.constructor.signature.private':
-			return { kinds: [412], reads: reads29 };
+			return { kinds: [412], reads: reads26 };
 		case 'declaration.member.constructor.signature.protected':
-			return { kinds: [412], reads: reads30 };
+			return { kinds: [412], reads: reads27 };
 		case 'declaration.member.constructor.signature.public':
-			return { kinds: [412], reads: reads31 };
+			return { kinds: [412], reads: reads28 };
 		case 'declaration.member.enum_member':
 			return { kinds: [326, 381] };
 		case 'declaration.member.field':
 			return { kinds: [364, 499] };
 		case 'declaration.member.field.definite':
-			return { kinds: [499], reads: reads32 };
+			return { kinds: [499], reads: reads29 };
 		case 'declaration.member.field.definite.private':
-			return { kinds: [499], reads: reads33 };
+			return { kinds: [499], reads: reads30 };
 		case 'declaration.member.field.definite.private_name':
-			return { kinds: [499], reads: reads34 };
+			return { kinds: [499], reads: reads31 };
 		case 'declaration.member.field.definite.protected':
-			return { kinds: [499], reads: reads35 };
+			return { kinds: [499], reads: reads32 };
 		case 'declaration.member.field.definite.public':
-			return { kinds: [499], reads: reads36 };
+			return { kinds: [499], reads: reads33 };
 		case 'declaration.member.field.optional':
-			return { kinds: [499], reads: reads37 };
+			return { kinds: [499], reads: reads34 };
 		case 'declaration.member.field.optional.private':
-			return { kinds: [499], reads: reads38 };
+			return { kinds: [499], reads: reads35 };
 		case 'declaration.member.field.optional.private_name':
-			return { kinds: [499], reads: reads39 };
+			return { kinds: [499], reads: reads36 };
 		case 'declaration.member.field.optional.protected':
-			return { kinds: [499], reads: reads40 };
+			return { kinds: [499], reads: reads37 };
 		case 'declaration.member.field.optional.public':
-			return { kinds: [499], reads: reads41 };
+			return { kinds: [499], reads: reads38 };
 		case 'declaration.member.field.private':
-			return { kinds: [364, 499], reads: reads42 };
+			return { kinds: [364, 499], reads: reads39 };
 		case 'declaration.member.field.private_name':
-			return { kinds: [364, 499], reads: reads43 };
+			return { kinds: [364, 499], reads: reads40 };
 		case 'declaration.member.field.protected':
-			return { kinds: [364, 499], reads: reads44 };
+			return { kinds: [364, 499], reads: reads41 };
 		case 'declaration.member.field.public':
-			return { kinds: [364, 499], reads: reads45 };
+			return { kinds: [364, 499], reads: reads42 };
 		case 'declaration.member.field.signature':
 			return { kinds: [364] };
 		case 'declaration.member.field.signature.private':
-			return { kinds: [364], reads: reads46 };
+			return { kinds: [364], reads: reads43 };
 		case 'declaration.member.field.signature.private_name':
-			return { kinds: [364], reads: reads47 };
+			return { kinds: [364], reads: reads44 };
 		case 'declaration.member.field.signature.protected':
-			return { kinds: [364], reads: reads48 };
+			return { kinds: [364], reads: reads45 };
 		case 'declaration.member.field.signature.public':
-			return { kinds: [364], reads: reads49 };
+			return { kinds: [364], reads: reads46 };
 		case 'declaration.member.method':
 			return { kinds: [487, 490, 496] };
 		case 'declaration.member.method.private':
-			return { kinds: [487, 490, 496], reads: reads50 };
+			return { kinds: [487, 490, 496], reads: reads47 };
 		case 'declaration.member.method.private_name':
-			return { kinds: [487, 490], reads: reads51 };
+			return { kinds: [487, 490], reads: reads48 };
 		case 'declaration.member.method.protected':
-			return { kinds: [487, 490, 496], reads: reads52 };
+			return { kinds: [487, 490, 496], reads: reads49 };
 		case 'declaration.member.method.public':
-			return { kinds: [487, 490, 496], reads: reads53 };
+			return { kinds: [487, 490, 496], reads: reads50 };
 		case 'declaration.member.method.signature':
 			return { kinds: [490, 496] };
 		case 'declaration.member.method.signature.abstract':
 			return { kinds: [496] };
 		case 'declaration.member.method.signature.abstract.private':
-			return { kinds: [496], reads: reads54 };
+			return { kinds: [496], reads: reads51 };
 		case 'declaration.member.method.signature.abstract.protected':
-			return { kinds: [496], reads: reads55 };
+			return { kinds: [496], reads: reads52 };
 		case 'declaration.member.method.signature.abstract.public':
-			return { kinds: [496], reads: reads56 };
+			return { kinds: [496], reads: reads53 };
 		case 'declaration.member.method.signature.private':
-			return { kinds: [490, 496], reads: reads57 };
+			return { kinds: [490, 496], reads: reads54 };
 		case 'declaration.member.method.signature.private_name':
-			return { kinds: [490], reads: reads58 };
+			return { kinds: [490], reads: reads55 };
 		case 'declaration.member.method.signature.protected':
-			return { kinds: [490, 496], reads: reads59 };
+			return { kinds: [490, 496], reads: reads56 };
 		case 'declaration.member.method.signature.public':
-			return { kinds: [490, 496], reads: reads60 };
+			return { kinds: [490, 496], reads: reads57 };
 		case 'declaration.member.method.signature.static':
-			return { kinds: [490], reads: reads61 };
+			return { kinds: [490], reads: reads58 };
 		case 'declaration.member.method.signature.static.private':
-			return { kinds: [490], reads: reads62 };
+			return { kinds: [490], reads: reads59 };
 		case 'declaration.member.method.signature.static.private_name':
-			return { kinds: [490], reads: reads63 };
+			return { kinds: [490], reads: reads60 };
 		case 'declaration.member.method.signature.static.protected':
-			return { kinds: [490], reads: reads64 };
+			return { kinds: [490], reads: reads61 };
 		case 'declaration.member.method.signature.static.public':
-			return { kinds: [490], reads: reads65 };
+			return { kinds: [490], reads: reads62 };
 		case 'declaration.member.method.static':
-			return { kinds: [487, 490], reads: reads66 };
+			return { kinds: [487, 490], reads: reads63 };
 		case 'declaration.member.method.static.private':
-			return { kinds: [487, 490], reads: reads67 };
+			return { kinds: [487, 490], reads: reads64 };
 		case 'declaration.member.method.static.private_name':
-			return { kinds: [487, 490], reads: reads68 };
+			return { kinds: [487, 490], reads: reads65 };
 		case 'declaration.member.method.static.protected':
-			return { kinds: [487, 490], reads: reads69 };
+			return { kinds: [487, 490], reads: reads66 };
 		case 'declaration.member.method.static.public':
-			return { kinds: [487, 490], reads: reads70 };
+			return { kinds: [487, 490], reads: reads67 };
 		case 'declaration.member.property':
 			return { kinds: [500, 501] };
 		case 'declaration.member.property.definite':
 			return { kinds: [501] };
 		case 'declaration.member.property.definite.private':
-			return { kinds: [501], reads: reads71 };
+			return { kinds: [501], reads: reads68 };
 		case 'declaration.member.property.definite.private_name':
-			return { kinds: [501], reads: reads72 };
+			return { kinds: [501], reads: reads69 };
 		case 'declaration.member.property.definite.protected':
-			return { kinds: [501], reads: reads73 };
+			return { kinds: [501], reads: reads70 };
 		case 'declaration.member.property.definite.public':
-			return { kinds: [501], reads: reads74 };
+			return { kinds: [501], reads: reads71 };
 		case 'declaration.member.property.private':
-			return { kinds: [500, 501], reads: reads75 };
+			return { kinds: [500, 501], reads: reads72 };
 		case 'declaration.member.property.private_name':
-			return { kinds: [500, 501], reads: reads76 };
+			return { kinds: [500, 501], reads: reads73 };
 		case 'declaration.member.property.protected':
-			return { kinds: [500, 501], reads: reads77 };
+			return { kinds: [500, 501], reads: reads74 };
 		case 'declaration.member.property.public':
-			return { kinds: [500, 501], reads: reads78 };
+			return { kinds: [500, 501], reads: reads75 };
 		case 'declaration.member.property.signature':
-			return { kinds: [500], reads: reads79 };
+			return { kinds: [500], reads: reads76 };
 		case 'declaration.member.property.signature.abstract':
-			return { kinds: [500], reads: reads79 };
+			return { kinds: [500], reads: reads76 };
 		case 'declaration.member.property.signature.abstract.private':
-			return { kinds: [500], reads: reads80 };
+			return { kinds: [500], reads: reads77 };
 		case 'declaration.member.property.signature.abstract.protected':
-			return { kinds: [500], reads: reads81 };
+			return { kinds: [500], reads: reads78 };
 		case 'declaration.member.property.signature.abstract.public':
-			return { kinds: [500], reads: reads82 };
+			return { kinds: [500], reads: reads79 };
 		case 'declaration.member.signature':
 			return { kinds: [363, 369, 370, 483] };
 		case 'declaration.member.signature.call':
@@ -884,33 +876,33 @@ export const queryPaths: QueryPaths = (path: string) => {
 		case 'declaration.parameter':
 			return { kinds: [330, 331, 464, 481, 517] };
 		case 'declaration.parameter.private':
-			return { kinds: [330, 331, 464, 481], reads: reads83 };
+			return { kinds: [330, 331, 464, 481], reads: reads80 };
 		case 'declaration.parameter.protected':
-			return { kinds: [330, 331, 464, 481], reads: reads84 };
+			return { kinds: [330, 331, 464, 481], reads: reads81 };
 		case 'declaration.parameter.public':
-			return { kinds: [330, 331, 464, 481], reads: reads85 };
+			return { kinds: [330, 331, 464, 481], reads: reads82 };
 		case 'declaration.parameter.receiver':
-			return { kinds: [330, 481, 517], reads: reads86 };
+			return { kinds: [330, 481, 517], reads: reads83 };
 		case 'declaration.type':
 			return { kinds: [251, 316, 322, 324, 327] };
+		case 'declaration.type.alias':
+			return { kinds: [327] };
 		case 'declaration.type.class':
 			return { kinds: [251, 316] };
 		case 'declaration.type.enum':
 			return { kinds: [324] };
 		case 'declaration.type.interface':
 			return { kinds: [322] };
-		case 'declaration.type.type_alias':
-			return { kinds: [327] };
 		case 'declaration.type_parameter':
 			return { kinds: [366] };
 		case 'declaration.variable':
 			return { kinds: [212, 213, 214, 421, 446, 447, 450, 451, 452, 453, 454, 455] };
 		case 'declaration.variable.constant':
-			return { kinds: [213, 451, 453], reads: reads87 };
+			return { kinds: [213, 451, 453], reads: reads84 };
 		case 'declaration.variable.pattern':
-			return { kinds: [421, 446], reads: reads88 };
+			return { kinds: [421, 446], reads: reads85 };
 		case 'declaration.variable.reassignable':
-			return { kinds: [212, 213, 450, 451, 453, 454], reads: reads89 };
+			return { kinds: [212, 213, 450, 451, 453, 454], reads: reads86 };
 		case 'declaration.variable.reassignable.function_scoped':
 			return { kinds: [212, 450, 454] };
 		case 'element':
@@ -926,123 +918,123 @@ export const queryPaths: QueryPaths = (path: string) => {
 		case 'expression':
 			return {
 				kinds: [
-					1, 7, 107, 108, 109, 114, 115, 116, 117, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 171, 202,
-					239, 242, 243, 247, 249, 250, 253, 255, 257, 262, 263, 264, 265, 267, 269, 273, 275, 277, 279, 280, 281, 284,
-					285, 286, 287, 288, 301, 304, 308, 309, 310, 311, 321, 351, 353, 423, 425, 426, 436, 437, 438, 439, 440, 441,
-					442, 448, 449, 478, 485, 486
+					1, 7, 107, 108, 109, 114, 115, 116, 117, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 171, 239,
+					242, 243, 247, 249, 250, 253, 255, 257, 262, 263, 264, 265, 267, 269, 273, 275, 277, 279, 280, 281, 284, 285,
+					286, 287, 288, 301, 304, 308, 309, 310, 311, 321, 351, 353, 423, 425, 426, 436, 437, 438, 439, 440, 441, 442,
+					448, 449, 478, 485, 486
 				],
-				reads: reads90
+				reads: reads87
 			};
 		case 'expression.assignment':
 			return { kinds: [267, 269] };
 		case 'expression.assignment.compound':
 			return { kinds: [269] };
 		case 'expression.assignment.compound.add':
-			return { kinds: [269], reads: reads91 };
+			return { kinds: [269], reads: reads88 };
 		case 'expression.assignment.compound.and':
-			return { kinds: [269], reads: reads92 };
+			return { kinds: [269], reads: reads89 };
 		case 'expression.assignment.compound.bitwise_and':
-			return { kinds: [269], reads: reads93 };
+			return { kinds: [269], reads: reads90 };
 		case 'expression.assignment.compound.bitwise_or':
-			return { kinds: [269], reads: reads94 };
+			return { kinds: [269], reads: reads91 };
 		case 'expression.assignment.compound.bitwise_xor':
-			return { kinds: [269], reads: reads95 };
+			return { kinds: [269], reads: reads92 };
 		case 'expression.assignment.compound.coalesce':
-			return { kinds: [269], reads: reads96 };
+			return { kinds: [269], reads: reads93 };
 		case 'expression.assignment.compound.divide':
-			return { kinds: [269], reads: reads97 };
+			return { kinds: [269], reads: reads94 };
 		case 'expression.assignment.compound.exponent':
-			return { kinds: [269], reads: reads98 };
+			return { kinds: [269], reads: reads95 };
 		case 'expression.assignment.compound.modulo':
-			return { kinds: [269], reads: reads99 };
+			return { kinds: [269], reads: reads96 };
 		case 'expression.assignment.compound.multiply':
-			return { kinds: [269], reads: reads100 };
+			return { kinds: [269], reads: reads97 };
 		case 'expression.assignment.compound.or':
-			return { kinds: [269], reads: reads101 };
+			return { kinds: [269], reads: reads98 };
 		case 'expression.assignment.compound.shift_left':
-			return { kinds: [269], reads: reads102 };
+			return { kinds: [269], reads: reads99 };
 		case 'expression.assignment.compound.shift_right':
-			return { kinds: [269], reads: reads103 };
+			return { kinds: [269], reads: reads100 };
 		case 'expression.assignment.compound.shift_right_unsigned':
-			return { kinds: [269], reads: reads104 };
+			return { kinds: [269], reads: reads101 };
 		case 'expression.assignment.compound.subtract':
-			return { kinds: [269], reads: reads105 };
+			return { kinds: [269], reads: reads102 };
 		case 'expression.await':
 			return { kinds: [263] };
 		case 'expression.binary':
 			return { kinds: [425, 426] };
 		case 'expression.binary.arithmetic':
-			return { kinds: [426], reads: reads106 };
+			return { kinds: [426], reads: reads103 };
 		case 'expression.binary.arithmetic.add':
-			return { kinds: [426], reads: reads107 };
+			return { kinds: [426], reads: reads104 };
 		case 'expression.binary.arithmetic.divide':
-			return { kinds: [426], reads: reads108 };
+			return { kinds: [426], reads: reads105 };
 		case 'expression.binary.arithmetic.exponent':
-			return { kinds: [426], reads: reads109 };
+			return { kinds: [426], reads: reads106 };
 		case 'expression.binary.arithmetic.modulo':
-			return { kinds: [426], reads: reads110 };
+			return { kinds: [426], reads: reads107 };
 		case 'expression.binary.arithmetic.multiply':
-			return { kinds: [426], reads: reads111 };
+			return { kinds: [426], reads: reads108 };
 		case 'expression.binary.arithmetic.subtract':
-			return { kinds: [426], reads: reads112 };
+			return { kinds: [426], reads: reads109 };
 		case 'expression.binary.bitwise':
-			return { kinds: [426], reads: reads113 };
+			return { kinds: [426], reads: reads110 };
 		case 'expression.binary.bitwise.and':
-			return { kinds: [426], reads: reads114 };
+			return { kinds: [426], reads: reads111 };
 		case 'expression.binary.bitwise.or':
-			return { kinds: [426], reads: reads115 };
+			return { kinds: [426], reads: reads112 };
 		case 'expression.binary.bitwise.xor':
-			return { kinds: [426], reads: reads116 };
+			return { kinds: [426], reads: reads113 };
 		case 'expression.binary.coalesce':
-			return { kinds: [426], reads: reads117 };
+			return { kinds: [426], reads: reads114 };
 		case 'expression.binary.comparison':
-			return { kinds: [426], reads: reads118 };
+			return { kinds: [426], reads: reads115 };
 		case 'expression.binary.comparison.equal':
-			return { kinds: [426], reads: reads119 };
+			return { kinds: [426], reads: reads116 };
 		case 'expression.binary.comparison.greater':
-			return { kinds: [426], reads: reads120 };
+			return { kinds: [426], reads: reads117 };
 		case 'expression.binary.comparison.greater_equal':
-			return { kinds: [426], reads: reads121 };
+			return { kinds: [426], reads: reads118 };
 		case 'expression.binary.comparison.less':
-			return { kinds: [426], reads: reads122 };
+			return { kinds: [426], reads: reads119 };
 		case 'expression.binary.comparison.less_equal':
-			return { kinds: [426], reads: reads123 };
+			return { kinds: [426], reads: reads120 };
 		case 'expression.binary.comparison.loose_equal':
-			return { kinds: [426], reads: reads124 };
+			return { kinds: [426], reads: reads121 };
 		case 'expression.binary.comparison.loose_not_equal':
-			return { kinds: [426], reads: reads125 };
+			return { kinds: [426], reads: reads122 };
 		case 'expression.binary.comparison.not_equal':
-			return { kinds: [426], reads: reads126 };
+			return { kinds: [426], reads: reads123 };
 		case 'expression.binary.logical':
-			return { kinds: [426], reads: reads127 };
+			return { kinds: [426], reads: reads124 };
 		case 'expression.binary.logical.and':
-			return { kinds: [426], reads: reads128 };
+			return { kinds: [426], reads: reads125 };
 		case 'expression.binary.logical.or':
-			return { kinds: [426], reads: reads129 };
+			return { kinds: [426], reads: reads126 };
 		case 'expression.binary.membership':
-			return { kinds: [425, 426], reads: reads130 };
+			return { kinds: [425, 426], reads: reads127 };
 		case 'expression.binary.membership.in':
 			return { kinds: [425] };
 		case 'expression.binary.membership.instanceof':
-			return { kinds: [426], reads: reads131 };
+			return { kinds: [426], reads: reads128 };
 		case 'expression.binary.shift':
-			return { kinds: [426], reads: reads132 };
+			return { kinds: [426], reads: reads129 };
 		case 'expression.binary.shift.left':
-			return { kinds: [426], reads: reads133 };
+			return { kinds: [426], reads: reads130 };
 		case 'expression.binary.shift.right':
-			return { kinds: [426], reads: reads134 };
+			return { kinds: [426], reads: reads131 };
 		case 'expression.binary.shift.right_unsigned':
-			return { kinds: [426], reads: reads135 };
+			return { kinds: [426], reads: reads132 };
 		case 'expression.call':
-			return { kinds: [202, 262, 436, 437, 438] };
+			return { kinds: [262, 436, 437, 438] };
 		case 'expression.call.construct':
 			return { kinds: [262] };
 		case 'expression.call.construct.bare':
-			return { kinds: [262], reads: reads136 };
+			return { kinds: [262], reads: reads133 };
 		case 'expression.call.import':
-			return { kinds: [202] };
+			return { kinds: [436], reads: reads134 };
 		case 'expression.call.member':
-			return { kinds: [436], reads: reads137 };
+			return { kinds: [436], reads: reads135 };
 		case 'expression.call.template':
 			return { kinds: [437] };
 		case 'expression.cast':
@@ -1068,7 +1060,7 @@ export const queryPaths: QueryPaths = (path: string) => {
 		case 'expression.function':
 			return { kinds: [253, 255] };
 		case 'expression.identifier':
-			return { kinds: [1, 7, 116, 249, 284, 285, 301, 321, 351, 478, 485, 486], reads: reads138 };
+			return { kinds: [1, 7, 116, 249, 284, 285, 301, 321, 351, 478, 485, 486], reads: reads136 };
 		case 'expression.instantiation':
 			return { kinds: [311, 353] };
 		case 'expression.interpolation':
@@ -1095,37 +1087,37 @@ export const queryPaths: QueryPaths = (path: string) => {
 		case 'expression.unary':
 			return { kinds: [275] };
 		case 'expression.unary.bitwise_not':
-			return { kinds: [275], reads: reads139 };
+			return { kinds: [275], reads: reads137 };
 		case 'expression.unary.delete':
-			return { kinds: [275], reads: reads140 };
+			return { kinds: [275], reads: reads138 };
 		case 'expression.unary.negation':
-			return { kinds: [275], reads: reads141 };
+			return { kinds: [275], reads: reads139 };
 		case 'expression.unary.not':
-			return { kinds: [275], reads: reads142 };
+			return { kinds: [275], reads: reads140 };
 		case 'expression.unary.plus':
-			return { kinds: [275], reads: reads143 };
+			return { kinds: [275], reads: reads141 };
 		case 'expression.unary.typeof':
-			return { kinds: [275], reads: reads144 };
+			return { kinds: [275], reads: reads142 };
 		case 'expression.unary.void':
-			return { kinds: [275], reads: reads145 };
+			return { kinds: [275], reads: reads143 };
 		case 'expression.update':
 			return { kinds: [441, 442] };
 		case 'expression.update.decrement':
-			return { kinds: [441, 442], reads: reads146 };
+			return { kinds: [441, 442], reads: reads144 };
 		case 'expression.update.increment':
-			return { kinds: [441, 442], reads: reads147 };
+			return { kinds: [441, 442], reads: reads145 };
 		case 'expression.yield':
 			return { kinds: [242] };
 		case 'expression.yield.delegate':
-			return { kinds: [242], reads: reads148 };
+			return { kinds: [242], reads: reads146 };
 		case 'file':
 			return { kinds: [195] };
 		case 'identifier':
-			return { kinds: [1, 7, 116, 249, 284, 285, 301, 321, 351, 478, 485, 486], reads: reads138 };
+			return { kinds: [1, 7, 116, 249, 284, 285, 301, 321, 351, 478, 485, 486], reads: reads136 };
 		case 'identifier.computed':
 			return { kinds: [301] };
 		case 'identifier.qualified':
-			return { kinds: [249, 321, 351, 478, 485, 486], reads: reads149 };
+			return { kinds: [249, 321, 351, 478, 485, 486], reads: reads147 };
 		case 'identifier.receiver':
 			return { kinds: [284] };
 		case 'identifier.simple':
@@ -1195,7 +1187,7 @@ export const queryPaths: QueryPaths = (path: string) => {
 					1, 7, 107, 108, 109, 114, 115, 116, 117, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 171, 244,
 					245, 246, 248, 249, 279, 281, 284, 285, 286, 287, 288, 296, 299, 301, 321, 351, 423, 439, 440, 478, 485, 486
 				],
-				reads: reads150
+				reads: reads148
 			};
 		case 'pattern.element':
 			return { kinds: [296, 299] };
@@ -1214,7 +1206,7 @@ export const queryPaths: QueryPaths = (path: string) => {
 		case 'pattern.expression.collection.object':
 			return { kinds: [244] };
 		case 'pattern.identifier':
-			return { kinds: [1, 7, 116, 249, 284, 285, 301, 321, 351, 478, 485, 486], reads: reads138 };
+			return { kinds: [1, 7, 116, 249, 284, 285, 301, 321, 351, 478, 485, 486], reads: reads136 };
 		case 'pattern.literal':
 			return {
 				kinds: [
@@ -1226,15 +1218,15 @@ export const queryPaths: QueryPaths = (path: string) => {
 			return {
 				kinds: [
 					1, 7, 107, 108, 109, 114, 115, 116, 117, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 171, 197,
-					199, 202, 203, 204, 206, 208, 212, 213, 214, 216, 218, 219, 220, 221, 223, 224, 225, 226, 227, 228, 229, 230,
-					231, 232, 233, 239, 242, 243, 247, 249, 250, 251, 253, 254, 255, 256, 257, 262, 263, 264, 265, 267, 269, 273,
-					275, 277, 279, 280, 281, 284, 285, 286, 287, 288, 294, 301, 304, 307, 308, 309, 310, 311, 316, 317, 318, 321,
-					322, 324, 326, 327, 330, 331, 351, 353, 363, 364, 366, 369, 370, 381, 391, 395, 411, 412, 421, 423, 425, 426,
-					435, 436, 437, 438, 439, 440, 441, 442, 446, 447, 448, 449, 450, 451, 452, 453, 454, 455, 464, 478, 481, 483,
-					485, 486, 487, 488, 489, 490, 491, 492, 494, 495, 496, 497, 498, 499, 500, 501, 504, 505, 506, 507, 508, 509,
-					510, 511, 517
+					199, 203, 204, 206, 208, 212, 213, 214, 216, 218, 219, 220, 221, 223, 224, 225, 226, 227, 228, 229, 230, 231,
+					232, 233, 239, 242, 243, 247, 249, 250, 251, 253, 254, 255, 256, 257, 262, 263, 264, 265, 267, 269, 273, 275,
+					277, 279, 280, 281, 284, 285, 286, 287, 288, 294, 301, 304, 307, 308, 309, 310, 311, 316, 317, 318, 321, 322,
+					324, 326, 327, 330, 331, 351, 353, 363, 364, 366, 369, 370, 381, 391, 395, 411, 412, 421, 423, 425, 426, 435,
+					436, 437, 438, 439, 440, 441, 442, 446, 447, 448, 449, 450, 451, 452, 453, 454, 455, 464, 478, 481, 483, 485,
+					486, 487, 488, 489, 490, 491, 492, 494, 495, 496, 497, 498, 499, 500, 501, 504, 505, 506, 507, 508, 509, 510,
+					511, 517
 				],
-				reads: reads151
+				reads: reads149
 			};
 		case 'statement.block':
 			return { kinds: [216] };
@@ -1263,19 +1255,19 @@ export const queryPaths: QueryPaths = (path: string) => {
 		case 'statement.expression':
 			return {
 				kinds: [
-					1, 7, 107, 108, 109, 114, 115, 116, 117, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 171, 202,
-					239, 242, 243, 247, 249, 250, 253, 255, 257, 262, 263, 264, 265, 267, 269, 273, 275, 277, 279, 280, 281, 284,
-					285, 286, 287, 288, 301, 304, 308, 309, 310, 311, 321, 351, 353, 423, 425, 426, 436, 437, 438, 439, 440, 441,
-					442, 448, 449, 478, 485, 486
+					1, 7, 107, 108, 109, 114, 115, 116, 117, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 171, 239,
+					242, 243, 247, 249, 250, 253, 255, 257, 262, 263, 264, 265, 267, 269, 273, 275, 277, 279, 280, 281, 284, 285,
+					286, 287, 288, 301, 304, 308, 309, 310, 311, 321, 351, 353, 423, 425, 426, 436, 437, 438, 439, 440, 441, 442,
+					448, 449, 478, 485, 486
 				],
-				reads: reads90
+				reads: reads87
 			};
 		case 'statement.if':
 			return { kinds: [218] };
 		case 'statement.import':
 			return { kinds: [203] };
 		case 'statement.labeled':
-			return { kinds: [233], reads: reads152 };
+			return { kinds: [233], reads: reads150 };
 		case 'statement.loop':
 			return { kinds: [220, 221, 223, 224] };
 		case 'statement.loop.counted':
@@ -1285,7 +1277,7 @@ export const queryPaths: QueryPaths = (path: string) => {
 		case 'statement.loop.for_each':
 			return { kinds: [221] };
 		case 'statement.loop.for_each.enumerate':
-			return { kinds: [221], reads: reads153 };
+			return { kinds: [221], reads: reads151 };
 		case 'statement.loop.while':
 			return { kinds: [223] };
 		case 'statement.return':
@@ -1306,7 +1298,7 @@ export const queryPaths: QueryPaths = (path: string) => {
 					339, 340, 342, 345, 346, 347, 348, 349, 351, 354, 355, 356, 359, 362, 371, 372, 373, 376, 405, 406, 410, 423,
 					439, 440, 456, 457, 458, 459, 478, 485, 486, 555
 				],
-				reads: reads154
+				reads: reads152
 			};
 		case 'type.declaration':
 			return { kinds: [346, 406] };
@@ -1325,7 +1317,7 @@ export const queryPaths: QueryPaths = (path: string) => {
 		case 'type.expression':
 			return {
 				kinds: [127, 342, 347, 348, 354, 355, 356, 359, 362, 371, 372, 373, 376, 405, 410, 456, 457, 458, 459],
-				reads: reads155
+				reads: reads153
 			};
 		case 'type.expression.binary':
 			return { kinds: [456, 457, 458, 459] };
@@ -1348,25 +1340,25 @@ export const queryPaths: QueryPaths = (path: string) => {
 		case 'type.expression.collection.tuple':
 			return { kinds: [372] };
 		case 'type.expression.comprehension':
-			return { kinds: [410], reads: reads156 };
+			return { kinds: [410], reads: reads154 };
 		case 'type.expression.comprehension.map':
-			return { kinds: [410], reads: reads156 };
+			return { kinds: [410], reads: reads154 };
 		case 'type.expression.comprehension.map.mutable':
-			return { kinds: [410], reads: reads157 };
+			return { kinds: [410], reads: reads155 };
 		case 'type.expression.comprehension.map.mutable.optional':
-			return { kinds: [410], reads: reads158 };
+			return { kinds: [410], reads: reads156 };
 		case 'type.expression.comprehension.map.mutable.required':
-			return { kinds: [410], reads: reads159 };
+			return { kinds: [410], reads: reads157 };
 		case 'type.expression.comprehension.map.optional':
-			return { kinds: [410], reads: reads160 };
+			return { kinds: [410], reads: reads158 };
 		case 'type.expression.comprehension.map.readonly':
-			return { kinds: [410], reads: reads161 };
+			return { kinds: [410], reads: reads159 };
 		case 'type.expression.comprehension.map.readonly.optional':
-			return { kinds: [410], reads: reads162 };
+			return { kinds: [410], reads: reads160 };
 		case 'type.expression.comprehension.map.readonly.required':
-			return { kinds: [410], reads: reads163 };
+			return { kinds: [410], reads: reads161 };
 		case 'type.expression.comprehension.map.required':
-			return { kinds: [410], reads: reads164 };
+			return { kinds: [410], reads: reads162 };
 		case 'type.expression.conditional':
 			return { kinds: [347] };
 		case 'type.expression.function':
@@ -1390,7 +1382,7 @@ export const queryPaths: QueryPaths = (path: string) => {
 		case 'type.expression.unary.unique':
 			return { kinds: [127] };
 		case 'type.identifier':
-			return { kinds: [1, 7, 116, 249, 284, 285, 301, 321, 351, 478, 485, 486], reads: reads138 };
+			return { kinds: [1, 7, 116, 249, 284, 285, 301, 321, 351, 478, 485, 486], reads: reads136 };
 		case 'type.intersection':
 			return { kinds: [458, 459] };
 		case 'type.literal':
@@ -1401,7 +1393,7 @@ export const queryPaths: QueryPaths = (path: string) => {
 				]
 			};
 		case 'type.mapped':
-			return { kinds: [410], reads: reads156 };
+			return { kinds: [410], reads: reads154 };
 		case 'type.predicate':
 			return { kinds: [334, 349] };
 		case 'type.primitive':

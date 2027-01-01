@@ -78,7 +78,7 @@ describe('the portable build through the strict table', () => {
 		const module = { $path: 'literal.string', elements: ['m'] };
 		const namespace = { $path: 'declaration.export.namespace', name: 'ns' };
 		expect(render(runtime.build({ $path: 'statement.export', names: [namespace], module }))).toBe('export * as ns from "m";');
-		expect(() => runtime.build({ $path: 'statement.export', names: [namespace, { $path: 'declaration.export.specifier', name: 'a' }], module })).toThrow('statement.export has no slot names');
+		expect(() => runtime.build({ $path: 'statement.export', names: [namespace, { $path: 'declaration.export.specifier', name: 'a' }], module })).toThrow('no typescript form of statement.export builds this structure (slots names, module)');
 	});
 
 	it('builds an export from a module through the form that takes the names and the module together, in either order, and everything where the module stands alone', () => {
@@ -87,7 +87,7 @@ describe('the portable build through the strict table', () => {
 		for (const structure of [{ $path: 'statement.export', module, names }, { $path: 'statement.export', names, module }]) {
 			const built = runtime.build(structure);
 			expect(render(built)).toBe('export { a } from "m";');
-			expect(runtime.read(built as never)).toEqual({ $path: 'statement.export', names, module });
+			expect(runtime.read(built as never)).toEqual({ $path: 'statement.export', names, module, attributes: [] });
 		}
 		expect(render(runtime.build({ $path: 'statement.export', module }))).toBe('export * from "m";');
 	});
@@ -96,7 +96,7 @@ describe('the portable build through the strict table', () => {
 		const module = { $path: 'literal.string', elements: ['m'] };
 		expect(render(runtime.build({ $path: 'statement.export', names: [] }))).toBe('export {};');
 		expect(render(runtime.build({ $path: 'statement.export', names: [], module }))).toBe('export {} from "m";');
-		expect(() => runtime.build({ $path: 'statement.export' })).toThrow('statement.export.declaration is required');
+		expect(() => runtime.build({ $path: 'statement.export' })).toThrow('no typescript form of statement.export builds this structure (no slots); it needs names, or name, or module, or declaration');
 	});
 
 	it.each([

@@ -2511,6 +2511,20 @@
 			"name": "source"
 		},
 		{
+			"kind": "if",
+			"arms": [
+				{
+					"test": "attributes",
+					"body": [
+						{
+							"kind": "slot",
+							"name": "attributes"
+						}
+					]
+				}
+			]
+		},
+		{
 			"kind": "slot",
 			"name": "terminator"
 		},
@@ -2573,6 +2587,20 @@
 		{
 			"kind": "slot",
 			"name": "source"
+		},
+		{
+			"kind": "if",
+			"arms": [
+				{
+					"test": "attributes",
+					"body": [
+						{
+							"kind": "slot",
+							"name": "attributes"
+						}
+					]
+				}
+			]
 		},
 		{
 			"kind": "slot",
@@ -2685,6 +2713,20 @@
 		{
 			"kind": "slot",
 			"name": "source"
+		},
+		{
+			"kind": "if",
+			"arms": [
+				{
+					"test": "attributes",
+					"body": [
+						{
+							"kind": "slot",
+							"name": "attributes"
+						}
+					]
+				}
+			]
 		},
 		{
 			"kind": "slot",

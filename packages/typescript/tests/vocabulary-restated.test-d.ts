@@ -394,6 +394,14 @@ export declare namespace Expression.Call.Construct.Bare {
 	}
 }
 
+export declare namespace Expression.Call.Import {
+	type Child = V.Expression.Call.Import<TypeScriptMap>;
+	type Parent = V.Expression.Call<TypeScriptMap, 'expression.call.import'>;
+	interface Restated {
+		readonly callee: Fit<Child['callee'], Parent['callee']>;
+	}
+}
+
 export declare namespace Expression.Call.Member {
 	type Child = V.Expression.Call.Member<TypeScriptMap>;
 	type Parent = V.Expression.Call<TypeScriptMap, 'expression.call.member'>;

@@ -87,20 +87,22 @@
 (type_spec value: (interface_type (interface_elems item: (type_elem)* @extends item: (method_elem)* @members)?)) @declaration.type.interface
 ((type_spec name: (identifier) @_n value: (interface_type (interface_elems item: (type_elem)* @extends item: (method_elem)* @members)?)) @declaration.type.interface.public (#match? @_n "^[A-Z]"))
 ((type_spec name: (identifier) @_n value: (interface_type (interface_elems item: (type_elem)* @extends item: (method_elem)* @members)?)) @declaration.type.interface.private (#match? @_n "^[a-z_]"))
-(type_alias) @declaration.type.type_alias
-((type_alias name: (identifier) @_n) @declaration.type.type_alias.public (#match? @_n "^[A-Z]"))
-((type_alias name: (identifier) @_n) @declaration.type.type_alias.private (#match? @_n "^[a-z_]"))
+(type_alias) @declaration.type.alias
+((type_alias name: (identifier) @_n) @declaration.type.alias.public (#match? @_n "^[A-Z]"))
+((type_alias name: (identifier) @_n) @declaration.type.alias.private (#match? @_n "^[a-z_]"))
 (type_alias type_parameters: (_) @typeParameters)
 (type_alias type: (_) @value)
-(field_declaration) @declaration.member.field
-((field_declaration name: (identifier) @_n) @declaration.member.field.public (#match? @_n "^[A-Z]"))
-((field_declaration name: (identifier) @_n) @declaration.member.field.private (#match? @_n "^[a-z_]"))
-(field_declaration type: (_) @type)
+(field_declaration_named) @declaration.member.field
+((field_declaration_named name: (identifier) @_n) @declaration.member.field.public (#match? @_n "^[A-Z]"))
+((field_declaration_named name: (identifier) @_n) @declaration.member.field.private (#match? @_n "^[a-z_]"))
+(field_declaration_named type: (_) @type)
+(field_declaration_embedded) @declaration.member.field.embedded
+(field_declaration_embedded type: (_) @type)
 
 ; ── declaration: imports ───────────────────────────────────────────────────────
 (import_spec) @declaration.import.namespace
 (import_spec path: (_) @module)
-(import_spec name: (dot)) @clause.import.wildcard
+(import_spec name: (dot)) @declaration.import.wildcard
 
 ; ── clause ─────────────────────────────────────────────────────────────────────
 (expression_case) @clause.case.switch

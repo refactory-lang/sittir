@@ -3681,6 +3681,16 @@
     "type": "export_declaration_all",
     "named": true,
     "fields": {
+      "attributes": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "import_attribute",
+            "named": true
+          }
+        ]
+      },
       "source": {
         "multiple": false,
         "required": true,
@@ -3721,6 +3731,16 @@
     "type": "export_declaration_from",
     "named": true,
     "fields": {
+      "attributes": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "import_attribute",
+            "named": true
+          }
+        ]
+      },
       "export_clause": {
         "multiple": false,
         "required": true,
@@ -3811,6 +3831,16 @@
     "type": "export_declaration_namespace",
     "named": true,
     "fields": {
+      "attributes": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "import_attribute",
+            "named": true
+          }
+        ]
+      },
       "names": {
         "multiple": false,
         "required": true,

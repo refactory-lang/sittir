@@ -474,10 +474,10 @@
       ]
     },
     "associated_type": {
-      "vocab": "declaration.type.type_alias.associated",
+      "vocab": "declaration.type.alias.associated",
       "read": [
         {
-          "vocab": "declaration.type.type_alias.associated",
+          "vocab": "declaration.type.alias.associated",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -25287,10 +25287,10 @@
       ]
     },
     "scoped_use_list": {
-      "vocab": "clause.import.list.scoped",
+      "vocab": "declaration.import.list.scoped",
       "read": [
         {
-          "vocab": "clause.import.list.scoped",
+          "vocab": "declaration.import.list.scoped",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -35995,10 +35995,10 @@
       ]
     },
     "type_item": {
-      "vocab": "declaration.type.type_alias",
+      "vocab": "declaration.type.alias",
       "read": [
         {
-          "vocab": "declaration.type.type_alias.private",
+          "vocab": "declaration.type.alias.private",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -36123,7 +36123,7 @@
           ]
         },
         {
-          "vocab": "declaration.type.type_alias.public.internal",
+          "vocab": "declaration.type.alias.public.internal",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -36248,7 +36248,7 @@
           ]
         },
         {
-          "vocab": "declaration.type.type_alias.private",
+          "vocab": "declaration.type.alias.private",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -36341,7 +36341,7 @@
           ]
         },
         {
-          "vocab": "declaration.type.type_alias.public.internal",
+          "vocab": "declaration.type.alias.public.internal",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -36434,7 +36434,7 @@
           ]
         },
         {
-          "vocab": "declaration.type.type_alias.public.restricted",
+          "vocab": "declaration.type.alias.public.restricted",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -36527,7 +36527,7 @@
           ]
         },
         {
-          "vocab": "declaration.type.type_alias.public.restricted",
+          "vocab": "declaration.type.alias.public.restricted",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -36620,7 +36620,7 @@
           ]
         },
         {
-          "vocab": "declaration.type.type_alias.public",
+          "vocab": "declaration.type.alias.public",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -36660,7 +36660,7 @@
           ]
         },
         {
-          "vocab": "declaration.type.type_alias.public.internal",
+          "vocab": "declaration.type.alias.public.internal",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -36700,7 +36700,7 @@
           ]
         },
         {
-          "vocab": "declaration.type.type_alias",
+          "vocab": "declaration.type.alias",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -39429,10 +39429,10 @@
       ]
     },
     "use_list": {
-      "vocab": "clause.import.list",
+      "vocab": "declaration.import.list",
       "read": [
         {
-          "vocab": "clause.import.list",
+          "vocab": "declaration.import.list",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -39476,10 +39476,10 @@
       }
     },
     "use_wildcard": {
-      "vocab": "clause.import.wildcard",
+      "vocab": "declaration.import.wildcard",
       "read": [
         {
-          "vocab": "clause.import.wildcard",
+          "vocab": "declaration.import.wildcard",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -39873,7 +39873,7 @@
       },
       {
         "depth": 2,
-        "paths": 72,
+        "paths": 71,
         "kinds": 108,
         "refinements": 0
       },

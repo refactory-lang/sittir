@@ -9,8 +9,8 @@ export namespace Statement {
 			'argument',
 			| V.Identifier.Any<G>
 			| V.Declaration.Import.Specifier<G>
-			| V.Clause.Import.List.Any<G>
-			| V.Clause.Import.Wildcard<G>
+			| V.Declaration.Import.List.Any<G>
+			| V.Declaration.Import.Wildcard<G>
 			| string
 		>;
 	}

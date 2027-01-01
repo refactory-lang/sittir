@@ -6,8 +6,6 @@
 			"clause.bounds",
 			"clause.case",
 			"clause.comprehension",
-			"clause.import",
-			"clause.import.attributes",
 			"comment",
 			"declaration",
 			"declaration.export",

@@ -2712,59 +2712,6 @@
 				"final"
 			]
 		},
-		"clause.import.wildcard": {
-			"root": true,
-			"arms": [
-				{
-					"kind": 245,
-					"builder": "asterisk",
-					"slots": [
-						{
-							"name": "path",
-							"steps": [
-								{
-									"key": "path"
-								}
-							],
-							"multiple": false,
-							"list": false,
-							"seats": [
-								{
-									"at": [
-										245,
-										"path"
-									],
-									"kinds": [
-										1,
-										265
-									],
-									"leaf": "identifier",
-									"texts": [
-										1
-									],
-									"wordSite": 52,
-									"pattern": {
-										"source": "^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$",
-										"flags": "u"
-									}
-								}
-							]
-						}
-					],
-					"presets": [],
-					"modifiers": {},
-					"when": [
-						{
-							"absent": [],
-							"required": [
-								"path"
-							]
-						}
-					],
-					"valueless": true
-				}
-			]
-		},
 		"clause.module.exports": {
 			"root": true,
 			"arms": [
@@ -3808,6 +3755,59 @@
 							]
 						}
 					]
+				}
+			]
+		},
+		"declaration.import.wildcard": {
+			"root": true,
+			"arms": [
+				{
+					"kind": 245,
+					"builder": "asterisk",
+					"slots": [
+						{
+							"name": "path",
+							"steps": [
+								{
+									"key": "path"
+								}
+							],
+							"multiple": false,
+							"list": false,
+							"seats": [
+								{
+									"at": [
+										245,
+										"path"
+									],
+									"kinds": [
+										1,
+										265
+									],
+									"leaf": "identifier",
+									"texts": [
+										1
+									],
+									"wordSite": 52,
+									"pattern": {
+										"source": "^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$",
+										"flags": "u"
+									}
+								}
+							]
+						}
+					],
+					"presets": [],
+					"modifiers": {},
+					"when": [
+						{
+							"absent": [],
+							"required": [
+								"path"
+							]
+						}
+					],
+					"valueless": true
 				}
 			]
 		},
@@ -52447,16 +52447,14 @@
 					],
 					"presets": [],
 					"modifiers": {},
-					"when": [
-						{
-							"absent": [
-								"expression"
-							],
-							"required": []
-						}
-					],
+					"when": [],
 					"valueless": true
-				},
+				}
+			]
+		},
+		"statement.break.yield": {
+			"root": true,
+			"arms": [
 				{
 					"kind": 211,
 					"builder": "yieldStatement",
@@ -52569,9 +52567,7 @@
 					"modifiers": {},
 					"when": [
 						{
-							"absent": [
-								"label"
-							],
+							"absent": [],
 							"required": [
 								"expression"
 							]
@@ -57913,6 +57909,7 @@
 		"GenericSignatures",
 		"HexadecimalFloats",
 		"IfAlternative",
+		"ImportBindings",
 		"ImportPaths",
 		"IncrementDecrement",
 		"InterfaceConformance",

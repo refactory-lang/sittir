@@ -2149,60 +2149,6 @@
 				}
 			]
 		},
-		"clause.import.wildcard": {
-			"root": true,
-			"arms": [
-				{
-					"kind": 150,
-					"builder": "importSpec",
-					"slots": [
-						{
-							"name": "module",
-							"steps": [
-								{
-									"key": "module"
-								}
-							],
-							"multiple": false,
-							"list": false,
-							"seats": [
-								{
-									"at": [
-										150,
-										"module"
-									],
-									"kinds": [
-										241,
-										242
-									]
-								}
-							]
-						}
-					],
-					"presets": [
-						{
-							"steps": [
-								{
-									"key": "name",
-									"optional": true
-								}
-							],
-							"kind": 151
-						}
-					],
-					"modifiers": {},
-					"when": [
-						{
-							"absent": [],
-							"required": [
-								"module"
-							]
-						}
-					],
-					"valueless": true
-				}
-			]
-		},
 		"comment.block": {
 			"root": true,
 			"arms": [
@@ -5625,6 +5571,60 @@
 				}
 			]
 		},
+		"declaration.import.wildcard": {
+			"root": true,
+			"arms": [
+				{
+					"kind": 150,
+					"builder": "importSpec",
+					"slots": [
+						{
+							"name": "module",
+							"steps": [
+								{
+									"key": "module"
+								}
+							],
+							"multiple": false,
+							"list": false,
+							"seats": [
+								{
+									"at": [
+										150,
+										"module"
+									],
+									"kinds": [
+										241,
+										242
+									]
+								}
+							]
+						}
+					],
+					"presets": [
+						{
+							"steps": [
+								{
+									"key": "name",
+									"optional": true
+								}
+							],
+							"kind": 151
+						}
+					],
+					"modifiers": {},
+					"when": [
+						{
+							"absent": [],
+							"required": [
+								"module"
+							]
+						}
+					],
+					"valueless": true
+				}
+			]
+		},
 		"declaration.member.field": {
 			"root": true,
 			"arms": [
@@ -5655,7 +5655,7 @@
 									"texts": [
 										1
 									],
-									"wordSite": 25,
+									"wordSite": 24,
 									"pattern": {
 										"source": "^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$",
 										"flags": "u"
@@ -5719,7 +5719,7 @@
 									"texts": [
 										1
 									],
-									"wordSite": 26,
+									"wordSite": 25,
 									"tokens": {
 										"bool": 15,
 										"float32": 28,
@@ -5773,50 +5773,6 @@
 					"modifiers": {},
 					"when": [
 						{
-							"variant": "field_declaration",
-							"value": 282,
-							"default": true
-						},
-						{
-							"slot": "type",
-							"kinds": [
-								1,
-								15,
-								16,
-								17,
-								18,
-								19,
-								20,
-								21,
-								22,
-								23,
-								24,
-								25,
-								26,
-								27,
-								28,
-								29,
-								30,
-								170,
-								171,
-								172,
-								174,
-								175,
-								177,
-								178,
-								179,
-								182,
-								185,
-								186,
-								187,
-								240,
-								271,
-								276,
-								277,
-								278
-							]
-						},
-						{
 							"absent": [],
 							"required": [
 								"names",
@@ -5825,7 +5781,12 @@
 						}
 					],
 					"valueless": true
-				},
+				}
+			]
+		},
+		"declaration.member.field.embedded": {
+			"root": true,
+			"arms": [
 				{
 					"kind": 283,
 					"builder": "fieldDeclarationEmbedded",
@@ -5872,7 +5833,7 @@
 									"texts": [
 										1
 									],
-									"wordSite": 24,
+									"wordSite": 26,
 									"tokens": {
 										"bool": 15,
 										"float32": 28,
@@ -5926,13 +5887,7 @@
 					"modifiers": {},
 					"when": [
 						{
-							"variant": "field_declaration",
-							"value": 283
-						},
-						{
-							"absent": [
-								"names"
-							],
+							"absent": [],
 							"required": [
 								"type"
 							]
@@ -5972,7 +5927,7 @@
 									"texts": [
 										1
 									],
-									"wordSite": 25,
+									"wordSite": 24,
 									"pattern": {
 										"source": "^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$",
 										"flags": "u"
@@ -6036,7 +5991,7 @@
 									"texts": [
 										1
 									],
-									"wordSite": 26,
+									"wordSite": 25,
 									"tokens": {
 										"bool": 15,
 										"float32": 28,
@@ -6147,7 +6102,7 @@
 									"texts": [
 										1
 									],
-									"wordSite": 25,
+									"wordSite": 24,
 									"pattern": {
 										"source": "^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$",
 										"flags": "u"
@@ -6211,7 +6166,7 @@
 									"texts": [
 										1
 									],
-									"wordSite": 26,
+									"wordSite": 25,
 									"tokens": {
 										"bool": 15,
 										"float32": 28,
@@ -9733,6 +9688,556 @@
 				}
 			]
 		},
+		"declaration.type.alias": {
+			"root": true,
+			"arms": [
+				{
+					"kind": 166,
+					"builder": "typeAlias",
+					"slots": [
+						{
+							"name": "name",
+							"steps": [
+								{
+									"key": "name"
+								}
+							],
+							"multiple": false,
+							"list": false,
+							"seats": [
+								{
+									"at": [
+										166,
+										"name"
+									],
+									"kinds": [
+										1
+									],
+									"leaf": "identifier",
+									"texts": [
+										1
+									],
+									"wordSite": 22,
+									"pattern": {
+										"source": "^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$",
+										"flags": "u"
+									}
+								}
+							]
+						},
+						{
+							"name": "typeParameters",
+							"steps": [
+								{
+									"key": "typeParameters",
+									"stored": "_type_parameters",
+									"optional": true
+								}
+							],
+							"multiple": false,
+							"list": true,
+							"seats": [
+								{
+									"at": [
+										166,
+										"typeParameters"
+									],
+									"kinds": []
+								},
+								{
+									"at": [
+										253,
+										"items"
+									],
+									"kinds": [
+										162
+									],
+									"within": [
+										{
+											"builder": "typeParameterList",
+											"key": "typeParameterDeclarations"
+										},
+										{
+											"builder": "typeParameterDeclarations",
+											"key": "items"
+										}
+									],
+									"many": true
+								}
+							]
+						},
+						{
+							"name": "value",
+							"steps": [
+								{
+									"key": "value"
+								}
+							],
+							"multiple": false,
+							"list": false,
+							"seats": [
+								{
+									"at": [
+										166,
+										"value"
+									],
+									"kinds": [
+										1,
+										15,
+										16,
+										17,
+										18,
+										19,
+										20,
+										21,
+										22,
+										23,
+										24,
+										25,
+										26,
+										27,
+										28,
+										29,
+										30,
+										170,
+										171,
+										172,
+										174,
+										175,
+										177,
+										178,
+										179,
+										182,
+										185,
+										186,
+										187,
+										240,
+										271,
+										276,
+										277,
+										278
+									],
+									"leaf": "identifier",
+									"texts": [
+										1
+									],
+									"wordSite": 23,
+									"tokens": {
+										"bool": 15,
+										"float32": 28,
+										"float64": 29,
+										"int": 17,
+										"int16": 19,
+										"int32": 20,
+										"int64": 21,
+										"int8": 18,
+										"rune": 30,
+										"string": 16,
+										"uint": 22,
+										"uint16": 24,
+										"uint32": 25,
+										"uint64": 26,
+										"uint8": 23,
+										"uintptr": 27
+									},
+									"pattern": {
+										"source": "^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$",
+										"flags": "u"
+									}
+								}
+							]
+						}
+					],
+					"presets": [],
+					"modifiers": {},
+					"when": [
+						{
+							"absent": [],
+							"required": [
+								"name",
+								"value"
+							]
+						}
+					],
+					"valueless": true
+				}
+			]
+		},
+		"declaration.type.alias.private": {
+			"root": true,
+			"arms": [
+				{
+					"kind": 166,
+					"builder": "typeAlias",
+					"slots": [
+						{
+							"name": "name",
+							"steps": [
+								{
+									"key": "name"
+								}
+							],
+							"multiple": false,
+							"list": false,
+							"seats": [
+								{
+									"at": [
+										166,
+										"name"
+									],
+									"kinds": [
+										1
+									],
+									"leaf": "identifier",
+									"texts": [
+										1
+									],
+									"wordSite": 22,
+									"pattern": {
+										"source": "^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$",
+										"flags": "u"
+									}
+								}
+							]
+						},
+						{
+							"name": "typeParameters",
+							"steps": [
+								{
+									"key": "typeParameters",
+									"stored": "_type_parameters",
+									"optional": true
+								}
+							],
+							"multiple": false,
+							"list": true,
+							"seats": [
+								{
+									"at": [
+										166,
+										"typeParameters"
+									],
+									"kinds": []
+								},
+								{
+									"at": [
+										253,
+										"items"
+									],
+									"kinds": [
+										162
+									],
+									"within": [
+										{
+											"builder": "typeParameterList",
+											"key": "typeParameterDeclarations"
+										},
+										{
+											"builder": "typeParameterDeclarations",
+											"key": "items"
+										}
+									],
+									"many": true
+								}
+							]
+						},
+						{
+							"name": "value",
+							"steps": [
+								{
+									"key": "value"
+								}
+							],
+							"multiple": false,
+							"list": false,
+							"seats": [
+								{
+									"at": [
+										166,
+										"value"
+									],
+									"kinds": [
+										1,
+										15,
+										16,
+										17,
+										18,
+										19,
+										20,
+										21,
+										22,
+										23,
+										24,
+										25,
+										26,
+										27,
+										28,
+										29,
+										30,
+										170,
+										171,
+										172,
+										174,
+										175,
+										177,
+										178,
+										179,
+										182,
+										185,
+										186,
+										187,
+										240,
+										271,
+										276,
+										277,
+										278
+									],
+									"leaf": "identifier",
+									"texts": [
+										1
+									],
+									"wordSite": 23,
+									"tokens": {
+										"bool": 15,
+										"float32": 28,
+										"float64": 29,
+										"int": 17,
+										"int16": 19,
+										"int32": 20,
+										"int64": 21,
+										"int8": 18,
+										"rune": 30,
+										"string": 16,
+										"uint": 22,
+										"uint16": 24,
+										"uint32": 25,
+										"uint64": 26,
+										"uint8": 23,
+										"uintptr": 27
+									},
+									"pattern": {
+										"source": "^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$",
+										"flags": "u"
+									}
+								}
+							]
+						}
+					],
+					"presets": [],
+					"modifiers": {},
+					"readTexts": {
+						"own": [
+							{
+								"slot": "name",
+								"pattern": "^[a-z_]"
+							}
+						],
+						"others": [
+							[
+								{
+									"slot": "name",
+									"pattern": "^[A-Z]"
+								}
+							]
+						]
+					},
+					"when": [
+						{
+							"absent": [],
+							"required": [
+								"name",
+								"value"
+							]
+						}
+					],
+					"valueless": true
+				}
+			]
+		},
+		"declaration.type.alias.public": {
+			"root": true,
+			"arms": [
+				{
+					"kind": 166,
+					"builder": "typeAlias",
+					"slots": [
+						{
+							"name": "name",
+							"steps": [
+								{
+									"key": "name"
+								}
+							],
+							"multiple": false,
+							"list": false,
+							"seats": [
+								{
+									"at": [
+										166,
+										"name"
+									],
+									"kinds": [
+										1
+									],
+									"leaf": "identifier",
+									"texts": [
+										1
+									],
+									"wordSite": 22,
+									"pattern": {
+										"source": "^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$",
+										"flags": "u"
+									}
+								}
+							]
+						},
+						{
+							"name": "typeParameters",
+							"steps": [
+								{
+									"key": "typeParameters",
+									"stored": "_type_parameters",
+									"optional": true
+								}
+							],
+							"multiple": false,
+							"list": true,
+							"seats": [
+								{
+									"at": [
+										166,
+										"typeParameters"
+									],
+									"kinds": []
+								},
+								{
+									"at": [
+										253,
+										"items"
+									],
+									"kinds": [
+										162
+									],
+									"within": [
+										{
+											"builder": "typeParameterList",
+											"key": "typeParameterDeclarations"
+										},
+										{
+											"builder": "typeParameterDeclarations",
+											"key": "items"
+										}
+									],
+									"many": true
+								}
+							]
+						},
+						{
+							"name": "value",
+							"steps": [
+								{
+									"key": "value"
+								}
+							],
+							"multiple": false,
+							"list": false,
+							"seats": [
+								{
+									"at": [
+										166,
+										"value"
+									],
+									"kinds": [
+										1,
+										15,
+										16,
+										17,
+										18,
+										19,
+										20,
+										21,
+										22,
+										23,
+										24,
+										25,
+										26,
+										27,
+										28,
+										29,
+										30,
+										170,
+										171,
+										172,
+										174,
+										175,
+										177,
+										178,
+										179,
+										182,
+										185,
+										186,
+										187,
+										240,
+										271,
+										276,
+										277,
+										278
+									],
+									"leaf": "identifier",
+									"texts": [
+										1
+									],
+									"wordSite": 23,
+									"tokens": {
+										"bool": 15,
+										"float32": 28,
+										"float64": 29,
+										"int": 17,
+										"int16": 19,
+										"int32": 20,
+										"int64": 21,
+										"int8": 18,
+										"rune": 30,
+										"string": 16,
+										"uint": 22,
+										"uint16": 24,
+										"uint32": 25,
+										"uint64": 26,
+										"uint8": 23,
+										"uintptr": 27
+									},
+									"pattern": {
+										"source": "^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$",
+										"flags": "u"
+									}
+								}
+							]
+						}
+					],
+					"presets": [],
+					"modifiers": {},
+					"readTexts": {
+						"own": [
+							{
+								"slot": "name",
+								"pattern": "^[A-Z]"
+							}
+						],
+						"others": []
+					},
+					"when": [
+						{
+							"absent": [],
+							"required": [
+								"name",
+								"value"
+							]
+						}
+					],
+					"valueless": true
+				}
+			]
+		},
 		"declaration.type.definition": {
 			"root": true,
 			"arms": [
@@ -11687,556 +12192,6 @@
 							"absent": [],
 							"required": [
 								"name"
-							]
-						}
-					],
-					"valueless": true
-				}
-			]
-		},
-		"declaration.type.type_alias": {
-			"root": true,
-			"arms": [
-				{
-					"kind": 166,
-					"builder": "typeAlias",
-					"slots": [
-						{
-							"name": "name",
-							"steps": [
-								{
-									"key": "name"
-								}
-							],
-							"multiple": false,
-							"list": false,
-							"seats": [
-								{
-									"at": [
-										166,
-										"name"
-									],
-									"kinds": [
-										1
-									],
-									"leaf": "identifier",
-									"texts": [
-										1
-									],
-									"wordSite": 22,
-									"pattern": {
-										"source": "^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$",
-										"flags": "u"
-									}
-								}
-							]
-						},
-						{
-							"name": "typeParameters",
-							"steps": [
-								{
-									"key": "typeParameters",
-									"stored": "_type_parameters",
-									"optional": true
-								}
-							],
-							"multiple": false,
-							"list": true,
-							"seats": [
-								{
-									"at": [
-										166,
-										"typeParameters"
-									],
-									"kinds": []
-								},
-								{
-									"at": [
-										253,
-										"items"
-									],
-									"kinds": [
-										162
-									],
-									"within": [
-										{
-											"builder": "typeParameterList",
-											"key": "typeParameterDeclarations"
-										},
-										{
-											"builder": "typeParameterDeclarations",
-											"key": "items"
-										}
-									],
-									"many": true
-								}
-							]
-						},
-						{
-							"name": "value",
-							"steps": [
-								{
-									"key": "value"
-								}
-							],
-							"multiple": false,
-							"list": false,
-							"seats": [
-								{
-									"at": [
-										166,
-										"value"
-									],
-									"kinds": [
-										1,
-										15,
-										16,
-										17,
-										18,
-										19,
-										20,
-										21,
-										22,
-										23,
-										24,
-										25,
-										26,
-										27,
-										28,
-										29,
-										30,
-										170,
-										171,
-										172,
-										174,
-										175,
-										177,
-										178,
-										179,
-										182,
-										185,
-										186,
-										187,
-										240,
-										271,
-										276,
-										277,
-										278
-									],
-									"leaf": "identifier",
-									"texts": [
-										1
-									],
-									"wordSite": 23,
-									"tokens": {
-										"bool": 15,
-										"float32": 28,
-										"float64": 29,
-										"int": 17,
-										"int16": 19,
-										"int32": 20,
-										"int64": 21,
-										"int8": 18,
-										"rune": 30,
-										"string": 16,
-										"uint": 22,
-										"uint16": 24,
-										"uint32": 25,
-										"uint64": 26,
-										"uint8": 23,
-										"uintptr": 27
-									},
-									"pattern": {
-										"source": "^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$",
-										"flags": "u"
-									}
-								}
-							]
-						}
-					],
-					"presets": [],
-					"modifiers": {},
-					"when": [
-						{
-							"absent": [],
-							"required": [
-								"name",
-								"value"
-							]
-						}
-					],
-					"valueless": true
-				}
-			]
-		},
-		"declaration.type.type_alias.private": {
-			"root": true,
-			"arms": [
-				{
-					"kind": 166,
-					"builder": "typeAlias",
-					"slots": [
-						{
-							"name": "name",
-							"steps": [
-								{
-									"key": "name"
-								}
-							],
-							"multiple": false,
-							"list": false,
-							"seats": [
-								{
-									"at": [
-										166,
-										"name"
-									],
-									"kinds": [
-										1
-									],
-									"leaf": "identifier",
-									"texts": [
-										1
-									],
-									"wordSite": 22,
-									"pattern": {
-										"source": "^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$",
-										"flags": "u"
-									}
-								}
-							]
-						},
-						{
-							"name": "typeParameters",
-							"steps": [
-								{
-									"key": "typeParameters",
-									"stored": "_type_parameters",
-									"optional": true
-								}
-							],
-							"multiple": false,
-							"list": true,
-							"seats": [
-								{
-									"at": [
-										166,
-										"typeParameters"
-									],
-									"kinds": []
-								},
-								{
-									"at": [
-										253,
-										"items"
-									],
-									"kinds": [
-										162
-									],
-									"within": [
-										{
-											"builder": "typeParameterList",
-											"key": "typeParameterDeclarations"
-										},
-										{
-											"builder": "typeParameterDeclarations",
-											"key": "items"
-										}
-									],
-									"many": true
-								}
-							]
-						},
-						{
-							"name": "value",
-							"steps": [
-								{
-									"key": "value"
-								}
-							],
-							"multiple": false,
-							"list": false,
-							"seats": [
-								{
-									"at": [
-										166,
-										"value"
-									],
-									"kinds": [
-										1,
-										15,
-										16,
-										17,
-										18,
-										19,
-										20,
-										21,
-										22,
-										23,
-										24,
-										25,
-										26,
-										27,
-										28,
-										29,
-										30,
-										170,
-										171,
-										172,
-										174,
-										175,
-										177,
-										178,
-										179,
-										182,
-										185,
-										186,
-										187,
-										240,
-										271,
-										276,
-										277,
-										278
-									],
-									"leaf": "identifier",
-									"texts": [
-										1
-									],
-									"wordSite": 23,
-									"tokens": {
-										"bool": 15,
-										"float32": 28,
-										"float64": 29,
-										"int": 17,
-										"int16": 19,
-										"int32": 20,
-										"int64": 21,
-										"int8": 18,
-										"rune": 30,
-										"string": 16,
-										"uint": 22,
-										"uint16": 24,
-										"uint32": 25,
-										"uint64": 26,
-										"uint8": 23,
-										"uintptr": 27
-									},
-									"pattern": {
-										"source": "^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$",
-										"flags": "u"
-									}
-								}
-							]
-						}
-					],
-					"presets": [],
-					"modifiers": {},
-					"readTexts": {
-						"own": [
-							{
-								"slot": "name",
-								"pattern": "^[a-z_]"
-							}
-						],
-						"others": [
-							[
-								{
-									"slot": "name",
-									"pattern": "^[A-Z]"
-								}
-							]
-						]
-					},
-					"when": [
-						{
-							"absent": [],
-							"required": [
-								"name",
-								"value"
-							]
-						}
-					],
-					"valueless": true
-				}
-			]
-		},
-		"declaration.type.type_alias.public": {
-			"root": true,
-			"arms": [
-				{
-					"kind": 166,
-					"builder": "typeAlias",
-					"slots": [
-						{
-							"name": "name",
-							"steps": [
-								{
-									"key": "name"
-								}
-							],
-							"multiple": false,
-							"list": false,
-							"seats": [
-								{
-									"at": [
-										166,
-										"name"
-									],
-									"kinds": [
-										1
-									],
-									"leaf": "identifier",
-									"texts": [
-										1
-									],
-									"wordSite": 22,
-									"pattern": {
-										"source": "^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$",
-										"flags": "u"
-									}
-								}
-							]
-						},
-						{
-							"name": "typeParameters",
-							"steps": [
-								{
-									"key": "typeParameters",
-									"stored": "_type_parameters",
-									"optional": true
-								}
-							],
-							"multiple": false,
-							"list": true,
-							"seats": [
-								{
-									"at": [
-										166,
-										"typeParameters"
-									],
-									"kinds": []
-								},
-								{
-									"at": [
-										253,
-										"items"
-									],
-									"kinds": [
-										162
-									],
-									"within": [
-										{
-											"builder": "typeParameterList",
-											"key": "typeParameterDeclarations"
-										},
-										{
-											"builder": "typeParameterDeclarations",
-											"key": "items"
-										}
-									],
-									"many": true
-								}
-							]
-						},
-						{
-							"name": "value",
-							"steps": [
-								{
-									"key": "value"
-								}
-							],
-							"multiple": false,
-							"list": false,
-							"seats": [
-								{
-									"at": [
-										166,
-										"value"
-									],
-									"kinds": [
-										1,
-										15,
-										16,
-										17,
-										18,
-										19,
-										20,
-										21,
-										22,
-										23,
-										24,
-										25,
-										26,
-										27,
-										28,
-										29,
-										30,
-										170,
-										171,
-										172,
-										174,
-										175,
-										177,
-										178,
-										179,
-										182,
-										185,
-										186,
-										187,
-										240,
-										271,
-										276,
-										277,
-										278
-									],
-									"leaf": "identifier",
-									"texts": [
-										1
-									],
-									"wordSite": 23,
-									"tokens": {
-										"bool": 15,
-										"float32": 28,
-										"float64": 29,
-										"int": 17,
-										"int16": 19,
-										"int32": 20,
-										"int64": 21,
-										"int8": 18,
-										"rune": 30,
-										"string": 16,
-										"uint": 22,
-										"uint16": 24,
-										"uint32": 25,
-										"uint64": 26,
-										"uint8": 23,
-										"uintptr": 27
-									},
-									"pattern": {
-										"source": "^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$",
-										"flags": "u"
-									}
-								}
-							]
-						}
-					],
-					"presets": [],
-					"modifiers": {},
-					"readTexts": {
-						"own": [
-							{
-								"slot": "name",
-								"pattern": "^[A-Z]"
-							}
-						],
-						"others": []
-					},
-					"when": [
-						{
-							"absent": [],
-							"required": [
-								"name",
-								"value"
 							]
 						}
 					],
@@ -35589,6 +35544,7 @@
 		"SliceExpressions",
 		"Spreads",
 		"StaticTypes",
+		"StructEmbedding",
 		"StructLiterals",
 		"StructVisibility",
 		"Structs",
@@ -40722,16 +40678,16 @@
 			"words": 0
 		},
 		{
-			"site": "FieldDeclarationEmbedded.type",
-			"words": 1
-		},
-		{
 			"site": "FieldDeclarationNamed.names",
 			"words": 0
 		},
 		{
 			"site": "FieldDeclarationNamed.type",
 			"words": 0
+		},
+		{
+			"site": "FieldDeclarationEmbedded.type",
+			"words": 1
 		},
 		{
 			"site": "ImportSpec.name",

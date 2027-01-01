@@ -152,6 +152,7 @@ const kinds1 = (kind: number): any => {
 		case 232:
 		case 234:
 		case 244:
+		case 245:
 		case 246:
 		case 249:
 		case 250:
@@ -286,7 +287,6 @@ const kinds5 = (kind: number): any => {
 		case 240:
 		case 241:
 		case 242:
-		case 245:
 		case 306:
 		case 307:
 		case 310:
@@ -336,6 +336,7 @@ const kinds8 = (kind: number): any => {
 const kinds9 = (kind: number): any => {
 	switch (kind) {
 		case 234:
+		case 245:
 		case 246:
 		case 249:
 		case 250:
@@ -1366,9 +1367,6 @@ const tree = (path: any, namespace: any) => ({
 			})
 		}),
 		catch: path('clause.catch', (kind: number) => kind === 215),
-		import: path('clause.import', (kind: number) => kind === 245, {
-			wildcard: path('clause.import.wildcard', (kind: number) => kind === 245)
-		}),
 		module: namespace('clause.module', kinds4, {
 			exports: path('clause.module.exports', (kind: number) => kind === 239),
 			opens: path('clause.module.opens', (kind: number) => kind === 240),
@@ -1385,6 +1383,9 @@ const tree = (path: any, namespace: any) => ({
 		constant: path('declaration.constant', (kind: number) => kind === 275, {
 			private: path('declaration.constant.private', reads1),
 			public: path('declaration.constant.public', reads2)
+		}),
+		import: path('declaration.import', (kind: number) => kind === 245, {
+			wildcard: path('declaration.import.wildcard', (kind: number) => kind === 245)
 		}),
 		member: namespace('declaration.member', kinds6, {
 			constant: namespace('declaration.member.constant', (kind: number) => kind === 275),
@@ -1637,7 +1638,9 @@ const tree = (path: any, namespace: any) => ({
 	statement: path('statement', reads102, {
 		assert: path('statement.assert', (kind: number) => kind === 206),
 		block: path('statement.block', (kind: number) => kind === 203),
-		break: path('statement.break', (kind: number) => kind === 208 || kind === 211),
+		break: path('statement.break', (kind: number) => kind === 208 || kind === 211, {
+			yield: path('statement.break.yield', (kind: number) => kind === 211)
+		}),
 		continue: path('statement.continue', (kind: number) => kind === 209),
 		declaration: namespace('statement.declaration', kinds9),
 		empty: path('statement.empty', (kind: number) => kind === 305),

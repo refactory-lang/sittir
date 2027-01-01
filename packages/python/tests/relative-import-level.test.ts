@@ -20,16 +20,22 @@ describe("a relative import's level is the count of its prefix's dots", () => {
 	])('%j reads level %i, as the portable level and through the low-level prefix', (source, level) => {
 		const node = relativeIn(source) as { readonly level: () => { readonly dots: () => number } };
 		expect(node.level().dots()).toBe(level);
-		expect(runtime.read(node as never)).toMatchObject({ $path: 'clause.import.relative', level });
+		const [statement] = (runtime.read(engine.parse(source) as never) as { readonly statements: readonly unknown[] }).statements;
+		expect(statement).toMatchObject({ $path: 'statement.import.from', level });
 	});
 
 	it('builds a low-level relative import from a prefix holding the count', () => {
 		expect(String(engine.render(build.relativeImport!({ level: build.importPrefix!({ dots: 2 }) }) as never))).toBe('..');
 	});
 
-	it('builds a portable level from a number and refuses zero or text', () => {
-		expect(String(engine.render(runtime.build({ $path: 'clause.import.relative', level: 3 }) as never))).toBe('...');
-		expect(() => runtime.build({ $path: 'clause.import.relative', level: 0 })).toThrow();
-		expect(() => runtime.build({ $path: 'clause.import.relative', level: '..' })).toThrow();
+	it("builds a portable import's level from a number, with a module and without, and refuses zero or text", () => {
+		const from = (rest: object) => String(engine.render(runtime.build({ $path: 'statement.import.from', names: [{ $path: 'identifier.qualified', name: 'x' }], ...rest } as never) as never)).trimEnd();
+		expect(from({ level: 3 })).toBe('from ... import x');
+		const module = { $path: 'identifier.qualified', name: 'm' };
+		expect(from({ level: 2, module })).toBe('from .. m import x');
+		expect(from({ module })).toBe('from m import x');
+		expect(() => from({ level: 0 })).toThrow();
+		expect(() => from({ level: '..' })).toThrow();
+		expect(() => from({})).toThrow();
 	});
 });

@@ -13,6 +13,8 @@ export interface StatementSynonyms {
 	readonly throw: 'raise';
 }
 
+export type StatementShortened = 'break.yield';
+
 export namespace Statement {
 	export type Declaration<G extends GrammarMap> = V.Declaration.Any<G>;
 	export type Expression<G extends GrammarMap> = V.Expression.Any<G>;

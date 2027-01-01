@@ -25,7 +25,7 @@ const RULES = {
 	identifier: { type: PATTERN, value: '[A-Z]+' }
 } as never;
 
-const PATH = 'declaration.type.type_alias';
+const PATH = 'declaration.type.alias';
 const CLAIMS = [
 	`(alias name: (_) @name) @${PATH}`,
 	'(alias value: (_) @value)',
@@ -67,6 +67,6 @@ describe("a list slot whose routes reach two places that hold one kind", () => {
 	});
 
 	it('is refused on a path whose vocabulary declares no split', async () => {
-		await expect(boundsOf(EMPTY_VOCABULARY)).rejects.toThrow(/declaration\.type\.type_alias's bounds reaches two places that hold one kind.*declares no split/);
+		await expect(boundsOf(EMPTY_VOCABULARY)).rejects.toThrow(/declaration\.type\.alias's bounds reaches two places that hold one kind.*declares no split/);
 	});
 });

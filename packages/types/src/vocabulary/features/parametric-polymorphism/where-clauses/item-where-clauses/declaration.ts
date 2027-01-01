@@ -6,7 +6,7 @@ export namespace Declaration {
 		export interface Enum<G extends GrammarMap, K extends Under<'declaration.type.enum'> = 'declaration.type.enum'> {
 			readonly bounds?: Slot<G, K, 'bounds', V.Element.Predicate.Any<G>>[];
 		}
-		export interface TypeAlias<G extends GrammarMap, K extends Under<'declaration.type.type_alias'> = 'declaration.type.type_alias'> {
+		export interface Alias<G extends GrammarMap, K extends Under<'declaration.type.alias'> = 'declaration.type.alias'> {
 			readonly bounds?: Slot<G, K, 'bounds', V.Element.Predicate.Any<G>>[];
 		}
 	}

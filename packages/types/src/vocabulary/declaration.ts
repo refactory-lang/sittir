@@ -19,7 +19,7 @@ export interface DeclarationSynonyms {
 	readonly receiver: 'self' | 'this';
 	readonly special: 'dunder' | 'magic';
 	readonly struct: 'record';
-	readonly type_alias: 'typedef' | 'typealias';
+	readonly wildcard: 'glob';
 }
 
 export namespace Declaration {
