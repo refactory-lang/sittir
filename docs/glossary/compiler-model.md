@@ -8417,6 +8417,10 @@ The form the slot holds its array kind in, when that form takes fewer items than
 
 What placing a value at a slot goes by: the kinds the slot holds, sorted into leaves and kinds with a structure, the declared default, the kind an array builds there (`list`), and the narrower forms the slot holds some kinds in (`forms`). `armsOf` reads it off a slot.
 
+### `packages/codegen/src/compiler/model/from.ts::heldOrFound`
+
+An answer about a slot or a kind, worked out the first time it is asked for a node map and kept for it (`HeldPerNodeMap`). Every kept answer is a question with nothing else in it. Where a walk down has already entered some kinds, the answer depends on them, so it is worked out and not kept (`placementsWithin`). The node map must be complete by the first question, as it is when the node model is written and in every emitter.
+
 ### `packages/codegen/src/compiler/model/from.ts::armsOf`
 
 The facts a slot places a value by (`ResolvedArms`). The slot of a list's items is read the same way as any other, so a node is placed by one rule at every level.
