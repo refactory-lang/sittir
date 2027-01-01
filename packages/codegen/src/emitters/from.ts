@@ -1,7 +1,7 @@
 import { referencesOf, usedImports } from './type-references.ts';
 import type { TypeParameter, FunctionItem, ModuleImport, TextBlockItem } from './inputs/types.ts';
 import type { TypeExpression } from './inputs/type-expression.ts';
-import { arrayType, genericType, intersectionType, predefinedType, printTypeExpression, literalType, qualifiedIdentifier, stringUnionType, tupleType, typeIdentifier, typeofType, unionType, verbatimType, wordsOf } from './type-expression.ts';
+import { arrayType, genericType, intersectionType, predefinedType, printTypeExpression, literalType, lookupType, qualifiedIdentifier, stringUnionType, tupleType, typeIdentifier, typeofType, unionType, verbatimType, wordsOf } from './type-expression.ts';
 import { spelledTriviaBuilders } from './engine.ts';
 import { defaultTriviaForm } from '../compiler/model/spelled-trivia.ts';
 import { asciiJson } from '../util/generated-source.ts';
@@ -13,7 +13,7 @@ import type { FullForm } from '@sittir/model/node-model-members';
 import type { NodeMap } from '../compiler/types.ts';
 import { isNonEmpty, isBuilderTextLeaf } from '../compiler/model/node-map.ts';
 import { bareNumberShape, interiorSlotGuards, numberInputTest, numberInputType, numberTextArgs, looseRefusal, numericInputRefusal } from './interior.ts';
-import { bareInteriorText, numericLeafShape, numericSlotShape, type NumberShape } from '../compiler/model/interior.ts';
+import { bareInteriorText, bareNumberText, leafNumberShape, slotNumberShape, type NumberShape } from '../compiler/model/interior.ts';
 import type { GeneratedIdTables } from '../dsl/symbol-table.ts';
 import { kindDiscriminantExpr } from './kind-discriminant.ts';
 import { collectKindEntries, hasCatalogEntry, type KindEnumEntry } from '../compiler/model/kind-discriminant.ts';
@@ -31,7 +31,7 @@ import { soleSlotFacts, type SoleSlotFacts } from '../compiler/model/shared.ts';
 import { fromBareInput, transparentWrapperContentSlot } from '../compiler/model/shared.ts';
 import { registeredSlots } from '../compiler/model/shared.ts';
 import { classifyFactoryShape, resolveSingleFieldFactorySlot, bareTextSlot, classifyFromEmission } from '../compiler/model/shared.ts';
-import { admitStatement, heldArgumentsType, heldNodeCast, childElementType, foldBuiltType, foldItemsBuiltType, separatedListSurface, spellingTypeOf, listOptionKeys, spellingKeysOf, storedSlotType } from './factories.ts';
+import { admitStatement, heldArgumentsType, heldNodeCast, childElementType, foldBuiltType, foldItemsBuiltType, separatedListSurface, spellingTypeOf, listOptionKeys, reservedWordTypeOf, spellingKeysOf, storedSlotType } from './factories.ts';
 import { hoistedListKind, holdsOwnKind, nestsInArray } from '../compiler/model/held-lists.ts';
 import { listSpreadTarget } from '../compiler/model/factories.ts';
 import { defaultFormOf, pinnedPropertiesOf } from '../compiler/model/refine-forms.ts';
@@ -43,6 +43,7 @@ import { keywordPresenceKind } from '../compiler/model/field-storage.ts';
 import { siblingLeads } from '../compiler/model/spelled-trivia.ts';
 import type { TriviaSibling } from '../compiler/model/spelled-trivia.ts';
 import { directSlotOf, slotResolverKinds } from '../compiler/model/from.ts';
+import { namePartsAt, nameTextOf, namesHeldLeft, type NameParts, type NameText } from '../compiler/model/name-text.ts';
 import { SlotFunctions, storedSlotOf, type Words } from './slot-functions.ts';
 import { quoteKey } from '../util/identifier-shape.ts';
 import type { CoerceEmitInput } from './inputs/coerce.ts';
@@ -97,7 +98,7 @@ const ARGS_HELPER = [
 ].join('\n');
 
 const TYPES_IMPORT_ALWAYS = 'AnyUntypedNode';
-const TYPES_IMPORT_OPTIONAL = ['Admit', 'BareArray', 'BareNodesAt', 'LooseValue', ...LIST_ROW_TYPES, 'RefusedWordsAt', 'ShadowedTextsAt', 'NonEmptyArray', 'NumberBeside', 'NumericInput', 'PlainBuilders', 'RefuseUndeclared', 'RefusingArgument', 'RefusingInput', 'WidenSlots', 'SiblingLeadRefusal', 'CoercedSpelling', 'WithSpelling', 'SupertypeSurface', 'FoldItems', 'FoldGiven', 'FoldBuilt'] as const;
+const TYPES_IMPORT_OPTIONAL = ['Admit', 'BareArray', 'BareNodesAt', 'LooseValue', ...LIST_ROW_TYPES, 'RefusedWordsAt', 'ShadowedTextsAt', 'NonEmptyArray', 'NumberBeside', 'NumericInput', 'PlainBuilders', 'RefuseUndeclared', 'RefusingArgument', 'RefusingInput', 'WidenSlots', 'SiblingLeadRefusal', 'ShadowsTexts', 'StartingWith', 'CoercedSpelling', 'WithSpelling', 'SupertypeSurface', 'FoldItems', 'FoldGiven', 'FoldBuilt', 'NameGiven', 'NameTextHeld', 'NamesHeld', 'NamesInParts', 'LeafLiteral', 'NamesFromText', 'NoMoreNames', 'SeveralNames', 'SpreadNames'] as const;
 
 export function importsOf(source: string, typeOnly: boolean, names: readonly [string, ...string[]]): ModuleImport {
 	const [first, ...rest] = names;
@@ -121,6 +122,7 @@ const IMPORT_CANDIDATES: readonly ModuleImport[] = [
 		'isNodeValue',
 		'isWrapperConfig',
 		'listStorage',
+		'nameOfParts',
 		'numberRefusal',
 		'restItems',
 		'taggedContent',
@@ -171,7 +173,7 @@ export namespace from {
 	): void {
 		if (!node.rawFactoryName || !node.fromFunctionName) return;
 		const form = leafFromForm(node);
-		if (form === 'string') output.push(emitStringLikeFrom(node, numericLeafShape(node.kind, node), ctx, kindEntries));
+		if (form === 'string') output.push(emitStringLikeFrom(node, leafNumberShape(node), ctx, kindEntries), ...[emitNamesFrom(node, ctx) ?? []].flat());
 		else if (form === 'keyword') output.push(emitKeywordFrom(node, ctx));
 	}
 
@@ -285,7 +287,7 @@ function siblingLeadRefusalType(fullForm: FullForm, siblings: readonly TriviaSib
 	const textless = siblings.findIndex((sibling) => sibling.texts === undefined);
 	const typed = textless === -1 ? siblings : siblings.slice(0, textless);
 	const leads = typed.flatMap((sibling) =>
-		(sibling.texts ?? []).map((text) => tupleType([literalType(text), literalType(sibling.builder)]))
+		(sibling.texts ?? []).map(({ text, unless }) => tupleType([literalType(text), literalType(sibling.builder), ...(unless === undefined ? [] : [stringUnionType(unless)])]))
 	);
 	if (leads.length === 0) return undefined;
 	const [open] = fullForm.open.texts;
@@ -299,6 +301,33 @@ function hoistedSlotDefault(slot: AssembledNonterminal, nodeMap: NodeMap, kindEn
 
 function hoistedListAt(owner: FormChildForFrom | AssembledAlias<FormChildForFrom>, slot: AssembledNonterminal, nodeMap: NodeMap): ReturnType<typeof hoistedListKind> {
 	return wrapperChainOfSlot(nodeMap, slot) === undefined ? undefined : hoistedListKind(owner, slot, nodeMap);
+}
+
+function namePartsType({ mark, alone }: NameText, longer: boolean): TypeExpression | undefined {
+	const least = alone === 'the name' ? 1 : 2;
+	return least === 1 && longer ? undefined : genericType('NamesInParts', literalType(mark), literalType(least), longer ? predefinedType('number') : literalType(2));
+}
+
+const nameSlotsType = ({ qualifier, name }: NameText, id: string): string => `${asciiJson(qualifier.propertyName)}, ${asciiJson(name.propertyName)}, ${id}, T.FoldFacts`;
+
+function nameTextReads(node: AssembledNode, text: NameText, nodeMap: NodeMap): string[] {
+	const { name, qualifier, mark, markSlot, alone } = text;
+	const given = asciiJson(mark);
+	const left = namesHeldLeft(text, node, nodeMap).reduceRight((otherwise, held) => `_left.includes(${asciiJson(held.mark)}) ? ${held.node.fromFunctionName!}(_left) : ${otherwise}`, '_left');
+	const parts = [
+		`${quoteKey(qualifier.propertyName)}: ${alone === 'behind the mark' ? `_at === 0 ? undefined : ${left}` : left}`,
+		...(markSlot === undefined ? [] : [`${quoteKey(markSlot.propertyName)}: ${given}`]),
+		`${quoteKey(name.propertyName)}: input.slice(_at + ${mark.length})`
+	];
+	const read = [`const _left = input.slice(0, _at);`, `input = { ${parts.join(', ')} } as never;`];
+	return [
+		"  if (typeof input === 'string') {",
+		`    const _at = input.lastIndexOf(${given});`,
+		...(alone === 'the name'
+			? ['    if (_at !== -1) {', ...read.map((line) => `      ${line}`), '    }']
+			: [`    if (_at === -1) return _refuse(input, ${asciiJson(node.typeName)}, ${asciiJson(`a name with '${mark}' in it`)});`, ...read.map((line) => `    ${line}`)]),
+		'  }'
+	];
 }
 
 function givenWhereOnlyTheListStands(value: string, listed: ReturnType<typeof hoistedListKind>, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): string {
@@ -356,6 +385,7 @@ function emitBranchFrom(
 	const soleField = soleInputSlot(node, nodeMap);
 	const canDirectFactoryCall = soleField !== undefined;
 	const directSlot = directSlotOf(node, nodeMap);
+	const nameText = nameTextOf(node, nodeMap);
 	const { inputType, inputOptional } = buildBranchSignatureParts(node, factory, opt);
 	const fullForm = canDirectFactoryCall ? nodeStorage.fullForm : undefined;
 	const spelled = fullForm === undefined ? [] : spelledOptionSlots(node, fullForm);
@@ -391,13 +421,16 @@ function emitBranchFrom(
 			: refusal !== undefined
 				? { typeParams: [inputGeneric], params: [inputParam(refused(refusal, numericRefusal)), ...optionsParams], returnType: widest }
 				: { typeParams: [], params: [inputParam(looseType(node.typeName)), ...optionsParams], returnType: widest };
-	const foldBuilt = spelledType === undefined ? foldBuiltType(node, canDirectFactoryCall ? { shape: 'value', param: 'I' } : { shape: 'config', param: 'I', direct: directSlot }, nodeMap, kindEntries) : undefined;
+	const foldBuilt = spelledType === undefined ? foldBuiltType(node, canDirectFactoryCall ? { shape: 'value', param: 'I' } : { shape: 'config', param: nameText === undefined ? 'I' : nameText.alone === 'the name' ? `NameGiven<I, ${asciiJson(nameText.mark)}>` : `NameTextHeld<I, ${asciiJson(nameText.mark)}, ${nameSlotsType(nameText, kindDiscriminantExpr(node.kind, nodeMap, kindEntries))}>`, direct: directSlot }, nodeMap, kindEntries) : undefined;
 	const spreadTarget = canDirectFactoryCall ? listSpreadTarget(node, nodeMap, kindEntries) : null;
 	const bound = printTypeExpression(qualifiedIdentifier(`T.${typeName}`, 'Bound'));
 	const asBound = foldBuilt === undefined || spreadTarget === null ? '' : ` as unknown as ${bound}`;
 	const spreadShadow = spreadTarget === null ? undefined : coercerShadow(nodeMap.nodes.get(spreadTarget)!, nodeMap, kindEntries, false);
-	const shadowed = coercerShadow(node, nodeMap, kindEntries, true);
-	const shadowOnly = coercerShadow(node, nodeMap, kindEntries, false);
+	const nameParts = nameText === undefined ? undefined : namePartsType(nameText, namesHeldLeft(nameText, node, nodeMap).length > 0);
+	const withNameParts = (shadow: TypeExpression | undefined): TypeExpression | undefined =>
+		nameParts === undefined ? shadow : shadow === undefined ? nameParts : unionType([shadow, nameParts]);
+	const shadowed = withNameParts(coercerShadow(node, nodeMap, kindEntries, true));
+	const shadowOnly = withNameParts(coercerShadow(node, nodeMap, kindEntries, false));
 	const declaredInput = shadowOnly === undefined ? looseType(node.typeName) : unionType([looseType(node.typeName), shadowOnly]);
 	const undeclared = refuseUndeclared('I', declaredInput, loose);
 	const inputParams = (input: TypeExpression, options: readonly Parameter[]): readonly Parameter[] =>
@@ -465,7 +498,7 @@ function emitBranchFrom(
 							body: [...prelude, ...body]
 						}));
 	}
-	const body: string[] = [];
+	const body: string[] = nameText === undefined ? [] : nameTextReads(node, nameText, nodeMap);
 	const ownKeys = spellingKeysOf(nodeStorage);
 	const own = kindDiscriminantCheck(node.kind, kindEntries, nodeMap);
 	const readsOwnKeys = canDirectFactoryCall && spellingType !== undefined && ownKeys.length > 0;
@@ -506,11 +539,11 @@ function emitBranchFrom(
 					? (bareInterior.number ?? 'text')
 					: bareContent === undefined
 						? false
-						: (numericSlotShape(bareContent) ?? 'text');
+						: (slotNumberShape(bareContent) ?? 'text');
 			emitBranchUntypedNodePassthrough(body, inputOptional, typeName, returnOwnNode(node, returnType, kindEntries, nodeMap), bareKind);
 		}
 		if (bareInterior !== undefined) {
-			const shape = bareInterior.number;
+			const shape = bareNumberText(node);
 			const text = shape === undefined ? 'input' : `numberText(${numberTextArgs(shape)}, input)`;
 			body.push(
 				`  if (typeof input === 'string'${shape === undefined ? '' : ` || ${numberInputTest('input')}`}) return ${functions.lexed(node.kind)}(${text}${optionsArg}) ?? _refuse(input, ${asciiJson(typeName)}, 'the text of its kind');`,
@@ -518,7 +551,7 @@ function emitBranchFrom(
 			);
 		}
 		if (bareContent !== undefined) {
-			const bareShape = numericSlotShape(bareContent);
+			const bareShape = slotNumberShape(bareContent);
 			body.push(
 				`  const _cfg = (typeof input === 'string'${bareShape === undefined ? '' : ` || ${numberInputTest('input')}`} ? { ${bareContent.propertyName}: input } : input) as T.${typeName}.LooseConfig;`
 			);
@@ -527,13 +560,12 @@ function emitBranchFrom(
 		if (canDirectFactoryCall) {
 			const soleGuard = interiorSlotGuards(node.kind, node).find((guard) => guard.slot === soleField.name);
 			if (fullForm !== undefined && spelled.length > 0) body.push(`  const _spelled = typeof input === 'string' ? ${functions.spelling(node.kind, fullForm.open.texts, fullForm.close.texts)}.exec(input)?.groups : undefined;`);
-			const led = (interior: string) => (siblings.length === 0 ? interior : `${functions.leads(node.kind, siblings)}(${interior})`);
 			const bare =
 				fullForm === undefined
 					? 'input'
 					: spelled.length > 0
 						? `(_spelled === undefined ? input : _spelled.interior${isRequired(soleField) ? '' : ' || undefined'})`
-						: `(typeof input === 'string' ? ${led(`spelledInterior(input, ${asciiJson(fullForm.open.texts[0])}, ${asciiJson(fullForm.close.texts[0])}${soleGuard === undefined ? '' : `, F.${soleGuard.constName}`})`)} : input)`;
+						: `(typeof input === 'string' ? spelledInterior(input, ${asciiJson(fullForm.open.texts[0])}, ${asciiJson(fullForm.close.texts[0])}${soleGuard === undefined ? '' : `, F.${soleGuard.constName}`}) : input)`;
 			const callOptions =
 				spelled.length === 0
 					? optionsArg
@@ -541,7 +573,7 @@ function emitBranchFrom(
 			const wrapperGuard = readsOwnKeys ? '_wraps' : `isWrapperConfig(input, ${asciiJson(soleField.propertyName)}, ${own})`;
 			body.push(...admitStatement(node.kind, nodeMap, kindEntries, '[input]', 'wrapper').map((line) => `  if (currentHandle()?.admit !== undefined && ${wrapperGuard}) ${line.trimStart()}`));
 			const inputExpr = readsOwnKeys ? `(_wraps ? _content : ${bare})` : `configFieldOr(input, ${asciiJson(soleField.propertyName)}, () => ${bare}, ${own})`;
-			const soleShape = numericSlotShape(soleField);
+			const soleShape = slotNumberShape(soleField);
 			const numeric = soleShape !== undefined;
 			if (numeric) body.push(`  const _value = ${inputExpr};`);
 			if (forwardedTarget !== undefined) {
@@ -935,6 +967,51 @@ function emitStringLikeFrom(node: LeafFromNode, shape: NumberShape | undefined, 
 	}), node.kind));
 }
 
+export const namesFunctionOf = (node: Pick<AssembledNode, 'typeName'>): string => `coerceNamesTo${node.typeName}`;
+
+function emitNamesFrom(node: LeafFromNode, ctx: CoercerCtx): FunctionItem | undefined {
+	const names = namePartsAt(node, ctx.nodeMap);
+	if (names === undefined) return undefined;
+	const name = namesFunctionOf(node);
+	const factory = `F.${node.rawFactoryName!}`;
+	const given = looseType(node.typeName);
+	const built = qualifiedIdentifier(`T.${names.node.typeName}`, 'Bound');
+	const alone = factoryReturnType(factory);
+	const either = unionType([alone, built]);
+	const namesType = (type: string): TypeExpression => genericType(type, given, ...(names.most === undefined ? [] : [literalType(names.most)]));
+	const reserved = reservedWordTypeOf(node, ctx.nodeMap);
+	const id = kindDiscriminantExpr(names.node.kind, ctx.nodeMap, ctx.kindEntries);
+	const folded = names.alone === 'the name' ? undefined : foldBuiltType(names.node, { shape: 'config', param: `NamesHeld<A, ${nameSlotsType(names, id)}>` }, ctx.nodeMap, ctx.kindEntries);
+	const narrowed = folded === undefined ? undefined : verbatimType(folded);
+	const refusedWords = reserved === undefined ? undefined : qualifiedIdentifier('F', reserved);
+	countCoercer(ctx, name, node.kind, Infinity);
+	return functionItem('leaf text', {
+		name,
+		overloads: [
+			narrowed === undefined
+				? { typeParams: [], params: [{ label: 'names', rest: true, type: namesType('SeveralNames') }], returnType: built }
+				: { typeParams: [{ name: 'A', constraint: namesType('SeveralNames') }], params: [{ label: 'names', rest: true, type: typeIdentifier('A') }], returnType: narrowed },
+			{ typeParams: [{ name: 'A', constraint: namesType('NamesFromText') }], params: [{ label: 'names', rest: true, type: typeIdentifier('A'), refusal: genericType('SpreadNames', typeIdentifier('A')) }], returnType: either },
+			{
+				typeParams: [{ name: 'W', const: true, constraint: predefinedType('string') }],
+				params: [
+					{ label: 'text', type: refusedWords === undefined ? typeIdentifier('W') : genericType('Exclude', typeIdentifier('W'), refusedWords) },
+					{ label: 'none', rest: true, type: arrayType(genericType('NoMoreNames', refusedWords ?? predefinedType('never'))) }
+				],
+				returnType: genericType('LeafLiteral', lookupType(qualifiedIdentifier(`T.${node.typeName}`, 'Bound'), literalType('$type')), typeIdentifier('W'))
+			}
+		],
+		implementation: { typeParams: [], params: [{ label: 'text', type: given }, { label: 'more', rest: true, type: arrayType(predefinedType('unknown')) }], returnType: either },
+		body: [`  if (more.length > 0) return ${nameOfPartsCall(node, names, ctx)};`, `  return ${factory}(text as string);`]
+	});
+}
+
+function nameOfPartsCall(node: LeafFromNode, { node: qualified, name, qualifier, markSlot, mark, plain, most }: NameParts, { nodeMap, kindEntries }: CoercerCtx): string {
+	const parts = [`${quoteKey(qualifier.propertyName)}: qualifier`, ...(markSlot === undefined ? [] : [`${quoteKey(markSlot.propertyName)}: ${asciiJson(mark)}`]), `${quoteKey(name.propertyName)}: name`];
+	const kinds = plain.map(({ kind }) => kindDiscriminantExpr(kind, nodeMap, kindEntries));
+	return `nameOfParts(${[asciiJson(node.typeName), '[text, ...more]', `[${kinds.join(', ')}]`, `(qualifier, name) => ${qualified.fromFunctionName!}({ ${parts.join(', ')} } as never)`, ...(most === undefined ? [] : [String(most)])].join(', ')})`;
+}
+
 function emitKeywordFrom(node: LeafFromNode, ctx: CoercerCtx): FunctionItem {
 	const factory = `F.${node.rawFactoryName!}`;
 	countCoercer(ctx, node.fromFunctionName!, node.kind, 1);
@@ -1001,7 +1078,7 @@ export function slotFromInput(owner: FormChildForFrom | AssembledAlias<FormChild
 		const stored = !asserts || functions.storedText(slot) === (listed.wrappers[0] ?? listed.kind).typeName ? items : `(${items} as Admit<${storedSlotType(slot, owner.typeName)}>)`;
 		return orDefault(`(_hasItems(${value}) ? ${stored} : ${body})`);
 	}
-	const shape = needsNonEmptyHoist(slot, nodeMap) ? undefined : numericSlotShape(slot);
+	const shape = needsNonEmptyHoist(slot, nodeMap) ? undefined : slotNumberShape(slot);
 	return orDefault(shape === undefined ? body : `(${numberInputTest(value)} ? numberText(${numberTextArgs(shape)}, ${value}) : ${body})`);
 }
 

@@ -975,18 +975,8 @@
 			"text": "*"
 		},
 		{
-			"kind": "if",
-			"arms": [
-				{
-					"test": "doc",
-					"body": [
-						{
-							"kind": "slot",
-							"name": "doc"
-						}
-					]
-				}
-			]
+			"kind": "slot",
+			"name": "doc"
 		}
 	],
 	"bounded_type": [

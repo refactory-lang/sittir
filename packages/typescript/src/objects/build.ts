@@ -756,12 +756,47 @@ export function buildImportSpecifier(config: T.ImportSpecifier.Config): T.Import
 	) as unknown as T.ImportSpecifier.Bound;
 }
 
-export function buildImportAttribute<ElementsSlot extends T.ImportAttribute.Config['elements']>(
-	config: RefusingConfig<T.ImportAttribute.Config, { elements: ElementsSlot }>
-): T.ImportAttribute.Bound;
-export function buildImportAttribute(config: T.ImportAttribute.Config): T.ImportAttribute.Bound {
-	currentHandle()?.admit?.(TSKindId.ImportAttribute, [config]);
-	const { _operator, _elements } = D.buildImportAttribute$data(config, buildImportAttributeElements);
+export function buildImportAttribute<V extends Admit<T.ImportAttributeElements>>(
+	...value: [value?: V, options?: T.ImportAttribute.Options] & RefuseUndeclared<V>
+): ReturnType<typeof _buildImportAttribute>;
+export function buildImportAttribute<
+	V extends ListItems<
+		NonEmptyArgs<Admit<{ readonly $type: TSKindId.Pair; readonly key: () => T.Identifier | T.String }>>
+	>
+>(elements: V & RefuseUndeclared<V>, options?: T.ImportAttribute.Options): ReturnType<typeof _buildImportAttribute>;
+export function buildImportAttribute<
+	V extends ListItems<Admit<{ readonly $type: TSKindId.Pair; readonly key: () => T.Identifier | T.String }>[]>
+>(elements: V & RefuseUndeclared<V>, options?: T.ImportAttribute.Options): ReturnType<typeof _buildImportAttribute>;
+export function buildImportAttribute(...args: unknown[]) {
+	if (args[0] === undefined || (Array.isArray(args[0]) && args[0].length === 0)) {
+		return _buildImportAttribute(undefined as unknown as Parameters<typeof _buildImportAttribute>[0], args[1] as never);
+	}
+	const prebuilt =
+		typeof args[0] === 'object' &&
+		args[0] !== null &&
+		(args[0] as { $type?: unknown }).$type === (TSKindId.ImportAttributeElements as const);
+	if (
+		args.slice(1).some((arg) => arg !== undefined) &&
+		typeof args[0] === 'object' &&
+		args[0] !== null &&
+		(args[0] as { $type?: unknown }).$type === (TSKindId.ImportAttribute as const)
+	) {
+		throw new TypeError('ImportAttribute: a built node carries its own options; pass them when the node is built');
+	}
+	return prebuilt
+		? _buildImportAttribute(args[0] as Parameters<typeof _buildImportAttribute>[0], args[1] as never)
+		: _buildImportAttribute(
+				(buildImportAttributeElements as (...a: unknown[]) => unknown)(args[0]) as Parameters<
+					typeof _buildImportAttribute
+				>[0],
+				args[1] as never
+			);
+}
+function _buildImportAttribute(
+	value?: Admit<T.ImportAttributeElements>,
+	options?: T.ImportAttribute.Options
+): T.ImportAttribute.Bound {
+	const { _operator, _elements } = D.buildImportAttribute$data(value, options);
 	const handle = currentHandle();
 	const start = startOf(handle);
 	return objectImportAttribute$view(
@@ -772,7 +807,8 @@ export function buildImportAttribute(config: T.ImportAttribute.Config): T.Import
 			$_layout: undefined
 		},
 		handle,
-		start
+		start,
+		_elements
 	) as unknown as T.ImportAttribute.Bound;
 }
 

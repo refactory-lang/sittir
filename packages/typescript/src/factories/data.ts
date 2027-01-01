@@ -5,12 +5,13 @@ import { Delimiter } from '@sittir/common/utils';
 import { TSKindId } from '../kinds.js';
 import {
 	_resolve0,
-	_resolve_automatic_semicolon,
 	_resolve1,
+	_resolve_automatic_semicolon,
 	_resolve2,
 	_resolve3,
 	_resolve4,
-	_resolve5
+	_resolve5,
+	_resolve6
 } from './option-slots.js';
 import type { Admit, NonEmptyArgs, ConfigOf, NonEmptyArray, NumberBeside, OmitEach, WidenSlots } from '@sittir/types';
 import type { DelimitedSpec } from '@sittir/common/utils';
@@ -235,18 +236,13 @@ export function buildImportSpecifier$data(
 }
 
 export function buildImportAttribute$data(
-	config: T.ImportAttribute.Config,
-	buildImportAttributeElements: (...args: any[]) => T.ImportAttributeElements.Bound
+	value: Admit<T.ImportAttributeElements> | undefined,
+	options: T.ImportAttribute.Options | undefined
 ): Pick<T.ImportAttribute, '_operator' | '_elements'> {
-	const _operator = kindIdStorage<NonNullable<T.ImportAttribute['_operator']>>(config.operator);
-	const _elements = wrapHoisted(
-		config.elements,
-		(v: readonly never[]) =>
-			v.length === 0
-				? undefined
-				: (buildImportAttributeElements as unknown as (...items: never[]) => never)(...(v as never[])),
-		TSKindId.ImportAttributeElements
-	);
+	const _operator = _resolve1(options?.operator, 'ImportAttribute.operator') as NonNullable<
+		T.ImportAttribute['_operator']
+	>;
+	const _elements = hydrateStored(value);
 	return { _operator, _elements } as unknown as Pick<T.ImportAttribute, '_operator' | '_elements'>;
 }
 
@@ -1248,7 +1244,7 @@ export function buildFunctionSignature$data(
 		() => buildFormalParameters()
 	);
 	const _return_type = config.returnType;
-	const _terminator = _resolve1(options?.terminator, 'FunctionSignature.terminator') as NonNullable<
+	const _terminator = _resolve2(options?.terminator, 'FunctionSignature.terminator') as NonNullable<
 		T.FunctionSignature['_terminator']
 	>;
 	return { _async, _name, _type_parameters, _parameters, _return_type, _terminator } as unknown as Pick<
@@ -1886,7 +1882,7 @@ export function buildConstraint$data(
 	value: Admit<T.Type>,
 	options: T.Constraint.Options | undefined
 ): Pick<T.Constraint, '_operator' | '_type'> {
-	const _operator = _resolve2(options?.operator, 'Constraint.operator') as NonNullable<T.Constraint['_operator']>;
+	const _operator = _resolve3(options?.operator, 'Constraint.operator') as NonNullable<T.Constraint['_operator']>;
 	const _type = kindIdStorage<NonNullable<T.Constraint['_type']>>(value);
 	return { _operator, _type } as unknown as Pick<T.Constraint, '_operator' | '_type'>;
 }
@@ -2270,7 +2266,7 @@ export function buildImportTypeAttributes$data(
 	options: T.ImportTypeAttributes.Options | undefined
 ): Pick<T.ImportTypeAttributes, '_elements' | '_trailing_comma'> {
 	const _elements = hydrateStored(value);
-	const _trailing_comma = _resolve3(
+	const _trailing_comma = _resolve4(
 		blankArmStored(options?.trailingComma),
 		'ImportTypeAttributes.trailingComma'
 	) as NonNullable<T.ImportTypeAttributes['_trailing_comma']>;
@@ -2403,7 +2399,7 @@ export function buildConstructorSignature$data(
 		wrapHoisted(config.parameters, (v: never) => buildFormalParameters(v), TSKindId.FormalParameters),
 		() => buildFormalParameters()
 	);
-	const _terminator = _resolve1(options?.terminator, 'ConstructorSignature.terminator') as NonNullable<
+	const _terminator = _resolve2(options?.terminator, 'ConstructorSignature.terminator') as NonNullable<
 		T.ConstructorSignature['_terminator']
 	>;
 	return { _attributes, _accessibility_modifier, _parameters, _terminator } as unknown as Pick<
@@ -2820,7 +2816,7 @@ export function buildClassBodyMemberMethodSig$data(
 	options: T.ClassBodyMemberMethodSig.Options | undefined
 ): Pick<T.ClassBodyMemberMethodSig, '_method_signature' | '_terminator'> {
 	const _method_signature = value;
-	const _terminator = _resolve4(options?.terminator, 'ClassBodyMemberMethodSig.terminator') as NonNullable<
+	const _terminator = _resolve5(options?.terminator, 'ClassBodyMemberMethodSig.terminator') as NonNullable<
 		T.ClassBodyMemberMethodSig['_terminator']
 	>;
 	return { _method_signature, _terminator } as unknown as Pick<
@@ -2834,7 +2830,7 @@ export function buildClassBodyMemberDeclaration$data(
 	options: T.ClassBodyMemberDeclaration.Options | undefined
 ): Pick<T.ClassBodyMemberDeclaration, '_member' | '_terminator'> {
 	const _member = value;
-	const _terminator = _resolve5(options?.terminator, 'ClassBodyMemberDeclaration.terminator') as NonNullable<
+	const _terminator = _resolve6(options?.terminator, 'ClassBodyMemberDeclaration.terminator') as NonNullable<
 		T.ClassBodyMemberDeclaration['_terminator']
 	>;
 	return { _member, _terminator } as unknown as Pick<T.ClassBodyMemberDeclaration, '_member' | '_terminator'>;
@@ -3127,7 +3123,7 @@ export function buildSetterParameters$data(
 	options: T.SetterParameters.Options | undefined
 ): Pick<T.SetterParameters, '_parameter' | '_trailing_comma'> {
 	const _parameter = value;
-	const _trailing_comma = _resolve3(
+	const _trailing_comma = _resolve4(
 		blankArmStored(options?.trailingComma),
 		'SetterParameters.trailingComma'
 	) as NonNullable<T.SetterParameters['_trailing_comma']>;

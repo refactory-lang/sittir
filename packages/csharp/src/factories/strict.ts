@@ -369,7 +369,7 @@ export const realLiteralPoint$seated: Seat<
 	false,
 	undefined,
 	{ integer: true; fraction: true; exponent: true },
-	'marker' | 'exponent'
+	'exponent'
 > = K.realLiteralPoint$branch(F.buildRealLiteralPoint);
 
 export const realLiteralLeadingPoint$seated: Seat<
@@ -378,7 +378,7 @@ export const realLiteralLeadingPoint$seated: Seat<
 	false,
 	undefined,
 	{ fraction: true; exponent: true },
-	'marker' | 'exponent'
+	'exponent'
 > = K.realLiteralLeadingPoint$branch(F.buildRealLiteralLeadingPoint);
 
 export const interpolatedStringExpressionRaw$seated: Seat<

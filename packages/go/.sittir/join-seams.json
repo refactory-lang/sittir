@@ -1,9 +1,9 @@
 {
 	"parser": {
-		"source": "4473f5c2b9700a27e6838b161df39bdd69f40d8c24a8aaaf20d58f1b9b5661a3",
-		"wasm": "51627b88723d79c563b16efb986a842e5cd0d5bdaa549e97052e69581464e0cb"
+		"source": "9e5e8b3acb76eec11a0badcceff4d501653464fde46209ed8f4a6ecdee5c2136",
+		"wasm": "fa86985812115ac001491bd52b236bedb0a1718767752d3f2ec84c9b60b715e5"
 	},
-	"inputs": "62496d435b3058e30865691c417bab7061ae78dc8e20c55d350344a65d8d0b9b",
+	"inputs": "ef774486803ca1d86570a6389c2b56f0922b9ad104175f0466862569e0a53f03",
 	"seams": [
 		{"seam":"_default_case_select_statement:members.2","next":"proven","ends":"&+-"},
 		{"seam":"_default_case_select_statement:members.2/members.0","next":"proven","ends":"&+-"},
@@ -109,7 +109,7 @@
 		{"seam":"type_case:members.3","next":"proven","ends":"&+-"},
 		{"seam":"type_case:members.3/members.0","next":"proven","ends":"&+-"},
 		{"seam":"type_conversion_expression:members.2","next":"proven","ends":"&+-"},
-		{"seam":"type_switch_statement:members.1","next":"proven","ends":"&+-"},
+		{"seam":"type_switch_statement:members.0/members.1","next":"proven","ends":"&+-"},
 		{"seam":"unary_expression:members.0","next":"proven","ends":"&+-"},
 		{"seam":"unary_expression:members.0/members.0","next":"proven","ends":"&+-"},
 		{"seam":"unary_expression:members.0/members.0/members.0","next":"proven","ends":"+"},

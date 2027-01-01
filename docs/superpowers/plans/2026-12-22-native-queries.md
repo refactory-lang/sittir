@@ -45,6 +45,7 @@ Expect all seven occurrences of `x` in structural order, including the three dec
 | Traversal | Native transport and live routes | One call per batch with a continuation by value |
 | [Built and changed trees](#built-and-changed-trees) | The queries spec's sections 2, 9 and 10; timings on ARM64 | The same queries on code that was built or edited |
 | Typed selection | Traversal | Whole-text shorthand, portable refinements and compound conditions |
+| [Portable conditions](#portable-conditions) | Nothing of the above | One condition for every language, by the vocabulary's names |
 | Windows and terminals | Typed selection | Only requested items or aggregates cross |
 | [Batched iteration](#batching-node-edits) | Query terminals and existing routed drafts | Synchronous per-hit callbacks and one ordinary root update for a changed tree |
 | Project queries and edits | Project register for predicates and private candidate for writes | Shared selection and atomic multi-root publication |
@@ -197,14 +198,51 @@ Each step starts with a failing test, in both storages.
 
 - [ ] Write positive and negative type tests before adding overloads. Require the exact narrowed type from `node.$query(K)`, `engine.query(node, K)` and the explicit `$descendants.ofType(K)`. Add bare descendant verbs and iteration to the no-argument facet. Preserve slot priority over a colliding verb, explicit `$descendants` access, slot views, `$children`, detached view verbs, portable namespaces, union narrowing and project placement. Test a leaf through both entry points, a draft, a lost read, an unknown argument, an unsupported portable path and the JSX `children` slot.
 - [ ] Delegate shorthand to the existing traversal source and kind logic. Replace `ofTypeSteps`' implicit refinement callback with generated plans preserving `readsAs` row precedence and facts. Check exact, nonexact, nested, namespace, no-path, hidden capture, pinned operator and context-dependent cases against the guards. A required context that cannot be supplied must produce a documented refusal. An unavailable portable path remains empty. Keep every previously valid path working through migration.
-  - **Add `Name.Receiver` and `Name.Anonymous` to the vocabulary with the condition compiler** (the user, 2026-12-29: "Yes, add the markers"). They are decided, only their time is open: a receiver's `name` is typed `Name.Receiver`, as java's `this` and rust's `self`, and a function's that has none `Name.Anonymous`, as python's lambda. A condition on `name` is their one reader, so they land in the change that compiles it, with a test that asks for the name of each.
-  - **Rename a qualified name's last part from `name` to `segment` in the same change** (approved by the user, 2026-12-29), in C#, Go, Java, Python, Rust and TypeScript. `name` then stays as a condition field, read through `segment`, so a condition on `name` keeps working and callers change once. The slot is claimed in the bindings, so the direct API's `name()` becomes `segment()` too: list the languages and kinds as an API row.
+  - Conditions after such a selection are [portable conditions](#portable-conditions), with tasks of their own.
 - [ ] Decide a claim that depends on the enclosing node with that node: in `ofType` the walk passes it, and in a guard the view's route finds it. Start with python, where the `decorated_definition` around a `def` decides `declaration.member.method.static` and `.class` by `@staticmethod` and `@classmethod`, and the accessors by `@property` and `@x.setter`. Until then `is` and `ofType` answer from the `def` alone, so a static or class method answers as `declaration.function` (the user, 2026-12-23: "Accept for now"), and a test pins the rows. Require a guard to agree with `read` for a node reached through its decorated definition and for one a query returned.
 - [ ] Lower `where('x')` and `where(p => p.$text.eq('x'))` identically, and likewise `where(/^get/)` and `where(p => p.$text.match(/^get/))`. Exercise a Rust match arm's `match` slot. Restrict self tests to kinds exposing `$text()`. Verify both TypeScript errors and JavaScript refusals on an incompatible union, primitive items, a TypeScript private name `#p` and a Rust lifetime `'a`. Diagnostics for the last two name `content` and `name` respectively. Verify the explicit slot tests pass. Reject numeric and boolean shorthand, a plain boolean return, mutation and arbitrary recorder calls.
 - [ ] Lower `slot.some(cond)`, `slot.at(i)` and `slot.count()` comparisons. On two parameters with facts `(x, required)` and `(y, optional)`, require “some x” and “some optional” to hold independently while “some optional x” fails. Include a nested child, negated existential, empty reach, first, last, only, rest, out-of-range index, delimiter flags and count thresholds around zero. Test boolean accessor values separately from keyword hits.
 - [ ] Extend `compileFor`, `sharedPlan` and `pushdown` for per-kind dispatch. Keep differently numbered fields and genuinely different predicates in one ordered scan. Exercise two colliding grammar ids, an empty intersection and a later condition after a type guard. Count zero hydrations for rejected entries even when their kinds take different branches.
 
 **Exit** — Type errors are matched by runtime diagnostics where observable. Every supported refinement and recorded condition stays native until a user callback. The older explicit traversal remains equivalent.
+
+### Portable conditions
+
+Target [conditions on a portable path](../specs/2026-12-25-queries-design.md#conditions-on-a-portable-path) and the [fields only a condition has](../specs/2026-09-13-bindings-and-vocabulary-design.md#37-fields-only-a-condition-has). The [trial](../probes/2026-12-31-condition-fields/README.md) has the declarations, a reader that finds them, the checks, 68 examples and what wasn't tried. Three pull requests. The third stands alone and can go first.
+
+**First: the fields in the vocabulary.** Owner `sittir-vocab`, [issue 1829](https://github.com/refactory-lang/sittir/issues/1829). No read and no build changes.
+
+**Files** — types `vocabulary/utils.ts` and the vocabulary files of the trial's `declarations.diff`, codegen `bindings/pinned-vocabulary.ts` and `bindings/vocabulary.ts`, tools `vocabulary/plan.ts`, `packages/tools/tests/feature-guard.test.ts` and `packages/types/tests/vocabulary-consumers.test-d.ts`.
+
+- [ ] Start with the failing tests: each mistake of the trial's `mistakes.mts` with its message, and a fixture vocabulary with a field of one step and one of two.
+- [ ] Add `BoundTo`, `Name.Receiver` and `Name.Anonymous` to `utils.ts`. The reader keeps fields apart from slots: `Vocabulary.slots(path)` never lists one, and `Vocabulary.fields(path)` lists nothing else. Whoever reads slots today, the inventory, the map and the generated packages, sees no difference.
+- [ ] Put the checks into the plan of `vocabulary-features`, beside its other issues, for each language's composition.
+- [ ] Declare the fields of the spec's table and the two markers, each as an optional member. `identifier.qualified` keeps its slot `name` for now, so `BoundTo<'property.name'>` already finds it. Its own field comes with the rename below.
+- [ ] Leave the fields out of the types of structures (`NamedModifiers`), so that `V.Structure` of `expression.member` has no `name`. Pin it with a type test, together with a structure that gives one and is refused.
+- [ ] Regenerate all languages. Expect the fingerprint of the vocabulary to change and nothing else. Anything more is a finding, and the work stops there.
+
+**Second: conditions by the vocabulary's names.** Owner `sittir-engine-api`, [issue 1840](https://github.com/refactory-lang/sittir/issues/1840).
+
+**Files** — types `query.ts`, common `query.ts` (`ofTypeSteps`, `whereStep`, `knownKinds`, `recorder`), emitters `overlays/portable/read-tests.ts` and the portable module it writes, core `query.rs` where a plan needs a step it lacks, `packages/common/tests/query-portable.test.ts` and a corpus test in `packages/tools/tests/`.
+
+- [ ] Start with the failing tests, in both storages: every row of the trial's `examples.txt` as a condition and turned round with `not`, the two tables of the spec, and the spec's first example in all six languages. `nodes.ofType(P.expression.call).where(c => c.callee.some(t => t.name.eq('f')))` has to run unchanged in each of them. So has `c.arguments.count().eq(0)`, which finds `g()` in each. Python's `Call`, typescript's `NewExpression` and c#'s `ObjectCreationExpression` hold the argument list as one node, and a count by the grammar's slot gives 1 there.
+- [ ] Generate for each path and each grammar kind how every name of the path is reached, from the claims the portable read is made from, so that the two can't differ. It is generated code: no table is read at run time. A field is followed at generation, through the kinds its slot can hold, and ends in one test for each of them.
+- [ ] Record with the names of the last `ofType`: the path's after a portable path, the grammar's after one of its kinds. Pin both orders on typescript's `function g(): T`, with `'T'` and with `': T'`. After a portable path, a name the path doesn't declare is refused, and the message names the vocabulary's word where the grammar has the slot under another (`function` is `callee`). A name that a form lacks gives that form a test that fails.
+- [ ] Compare what the portable read gives: the text it gives, or the code of a value with a path. For `name`, follow the spec's table, without decoding anything.
+- [ ] Type it. After a portable path `where` gets the path's names from the vocabulary's map, and a node that is returned keeps its grammar type. Pin a name the path doesn't have, a grammar's slot name and a field as errors.
+- [ ] Rename a qualified name's last part from `name` to `segment` in the same change (the user, 2026-12-29), and declare `name?: BoundTo<'segment.name'>` there. A condition on `name` then works before and after, and callers change once. The claim names the slot for both APIs, so the direct API's `name()` becomes `segment()`: list the languages and kinds as an API row.
+- [ ] Give the two name markers their reader: a condition on `name` of a receiver or a lambda fails, and one that could hold for nothing else is refused with the reason.
+- [ ] Over the corpora of all languages, take every text a portable read gives in a slot, ask for it with `eq`, and find the node it was read from.
+- [ ] Measure on ARM64: building a view, and a condition over a large file against the same condition on the grammar's kind. For a path that the kind alone decides, a node that fails is never made in JavaScript.
+
+**Third: a test that isn't returned is refused.** Owner `sittir-engine-api`, [issue 1942](https://github.com/refactory-lang/sittir/issues/1942).
+
+**Files** — common `query.ts` (`cond`, `whereStep`, `itemsMeeting`, `shapeSome`), the JSDoc of `where` and `some` in types `query.ts`, `packages/common/tests/query-conformance.test.ts`.
+
+- [ ] Start with the failing tests, in both storages and inside `some` too: `a && b`, `a ? b : c` and a first test that is made and not used are refused, and the message names `.and()`, `.or()` and `.not()`. Two tests made first, one of them picked by a flag, are refused, and the same with each made in its own branch works. `a || b` is accepted and tests `a` alone.
+- [ ] While the function runs, every test it makes goes on a list, and `and`, `or` and `not` take those they join off it. If another than the returned one is left, refuse. A `where` inside the function keeps a list of its own, and a function that throws leaves none behind.
+- [ ] Name the lint rule `@typescript-eslint/no-unnecessary-condition` in the JSDoc, since `||` can't be seen.
+- [ ] Measure a view with one test and with three. On a laptop the trial went from 1.3 to at most 2.0 µs and from 2.8 to at most 4.4 µs, and nothing is added for a node.
 
 ## 6. Windows and terminals
 

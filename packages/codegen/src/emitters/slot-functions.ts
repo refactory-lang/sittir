@@ -4,7 +4,7 @@ import type { NodeMap } from '../compiler/types.ts';
 import type { InnerSideCtx } from '../compiler/model/trivia.ts';
 import type { KindRefInput } from './inputs/guards.ts';
 import type { CoerceHelper, CoerceHelperItem, CoerceItem, CoercerCall, FixedText, ItemFunctionInput, LeadFunctionInput, LexedFunctionInput, ListCall, ListTestInput, NumberFunctionInput, PatternText, RefusedText, ScalarResult, SlotFunctionInput, SpellingPattern, StoredSlot, TaggedCall, TaggedFunctionInput, TaggedResult, TextResult } from './inputs/coerce.ts';
-import { AssembledList, hasOptionalElements, isFoldedCopy, isMultiple, isNamelessCopy, storageNodeOf, type AssembledNonterminal } from '../compiler/model/node-map.ts';
+import { AbstractAssembledCompound, AssembledList, hasOptionalElements, isFoldedCopy, isMultiple, isNamelessCopy, storageNodeOf, type AssembledNonterminal } from '../compiler/model/node-map.ts';
 import { armsOf, heldContentSlot, nodePlacementsAt, slotResolverKinds, type ResolvedArms } from '../compiler/model/from.ts';
 import { bareTextTables, keywordAliasContent, listViewTarget, rankedTextChecks, textTakersAt } from '../compiler/model/bare-text.ts';
 import { resolveFieldStorageInfo } from '../compiler/model/field-storage.ts';
@@ -12,6 +12,8 @@ import { classifyFactoryShape, registeredSlots, soleSlotFacts } from '../compile
 import { findKindEntry, hasCatalogEntry, kindNamesById, type KindEnumEntry } from '../compiler/model/kind-discriminant.ts';
 import { onlyNodeKind } from '../compiler/model/wrapper-chain.ts';
 import { slotKindNames } from '../compiler/model/slot-kinds.ts';
+import { siblingLeads, type TriviaSibling } from '../compiler/model/spelled-trivia.ts';
+import { nameTextOf } from '../compiler/model/name-text.ts';
 import { builtFromText, type BuiltFromText } from './built-from-text.ts';
 import { kindIdRef, kindRefOf } from './kind-discriminant.ts';
 import { groupedTextGuard, numericLeafFacts } from './interior.ts';
@@ -58,6 +60,8 @@ export class SlotFunctions {
 	readonly #lexed = new Map<string, LexedFunctionInput>();
 	readonly #spellings: SpellingPattern[] = [];
 	readonly #leads: LeadFunctionInput[] = [];
+	readonly #leadNames = new Map<string, string>();
+	readonly #leading: ReadonlyMap<AssembledNonterminal, { readonly kind: string; readonly siblings: readonly TriviaSibling[] }>;
 	readonly #words = new Map<string, Words>();
 	readonly #names = new Set<string>();
 	readonly #withoutCoercer = new Map<string, string>();
@@ -78,6 +82,15 @@ export class SlotFunctions {
 		this.#entryById = new Map(kindEntries.map((entry) => [entry.id, entry]));
 		this.#entryByRef = new Map(kindEntries.map((entry) => [kindIdRef(entry), entry]));
 		this.#numbers = numericLeafFacts(nodeMap);
+		this.#leading = new Map(
+			[...nodeMap.nodes.values()].flatMap((node) => {
+				const nodeStorage = storageNodeOf(node);
+				if (node.fromFunctionName === undefined || !(nodeStorage instanceof AbstractAssembledCompound) || nodeStorage.fullForm === undefined) return [];
+				const slot = soleSlotFacts(node, nodeMap)?.slot;
+				const siblings = slot === undefined ? [] : siblingLeads(nodeMap, node);
+				return siblings.length === 0 ? [] : [[slot!, { kind: node.kind, siblings }] as const];
+			})
+		);
 		const scalars = scalarLeafKinds(nodeMap).boolean;
 		const [whenTrue, whenFalse] = scalars === undefined ? [] : [findKindEntry(kindEntries, scalars.trueKind), findKindEntry(kindEntries, scalars.falseKind)];
 		this.#booleanIds = [whenTrue, whenFalse].flatMap((entry) => entry?.id ?? []);
@@ -138,6 +151,7 @@ export class SlotFunctions {
 		const taken = this.#takenAt(slot);
 		const number: ScalarResult = branch !== undefined || this.#numbers.length === 0 ? elsewhere : this.#numbers.some(([kind]) => taken.has(kind)) ? 'literal' : 'refused';
 		const boolean: ScalarResult = branch !== undefined || this.#booleans === undefined ? elsewhere : this.#booleanIds.some((id) => ids.includes(id)) ? 'kindId' : 'refused';
+		const leads = this.#leadsAt(slot);
 		const { fixed, patterns, text } = this.#textsOf(slot, arms, { spelled, refusedMembers, words, enumOnly });
 		return this.#shared(slot, owner, {
 			absent: enumerated === undefined || (isMultiple(slot) && hasOptionalElements(slot)) ? 'given' : 'undefined',
@@ -151,6 +165,7 @@ export class SlotFunctions {
 			bigint: enumOnly ? 'refused' : number,
 			boolean,
 			...(boolean === 'kindId' ? { booleans: this.#booleans! } : {}),
+			...(leads === undefined ? {} : { leads }),
 			fixed,
 			patterns,
 			text,
@@ -267,8 +282,14 @@ export class SlotFunctions {
 		return name;
 	}
 
-	leads(kind: string, siblings: readonly { readonly lead: RegExp; readonly builder: string }[]): string {
+	#leadsAt(slot: AssembledNonterminal): string | undefined {
+		const owner = this.#leading.get(slot);
+		if (owner === undefined) return undefined;
+		const { kind, siblings } = owner;
+		const held = this.#leadNames.get(kind);
+		if (held !== undefined) return held;
 		const name = this.#name(`_lead_${inFront(kind)}`);
+		this.#leadNames.set(kind, name);
 		this.#leads.push({ kind: 'leadFunction', name, leads: siblings.map(({ lead, builder }) => ({ pattern: { name: this.#name(`_pattern_${inFront(kind)}_lead`), source: lead.source, flags: lead.flags }, builder })) });
 		return name;
 	}
@@ -342,7 +363,7 @@ export class SlotFunctions {
 		const coercer = kind === undefined ? undefined : this.#coercerOf(kind);
 		if (coercer === undefined) return undefined;
 		const node = this.#nodeMap.nodes.get(kind!)!;
-		const content = !this.#hasCoercer(kind!) || isFoldedCopy(node) ? undefined : heldContentSlot(node, this.#nodeMap);
+		const content = !this.#hasCoercer(kind!) || isFoldedCopy(node) || nameTextOf(node, this.#nodeMap) !== undefined ? undefined : heldContentSlot(node, this.#nodeMap);
 		return content === undefined ? { coercer } : { coercer, key: content.propertyName };
 	}
 
@@ -442,7 +463,11 @@ export class SlotFunctions {
 			const target = capable.length === 1 && branchKinds.length === 1 ? capable[0] : defaultArm !== undefined && capable.includes(defaultArm) ? defaultArm : undefined;
 			const call = this.#callOf(target);
 			if (call !== undefined) text = { result: 'coerced', call };
-			else if (target === undefined) later.push(...this.#rulesByTaker(slot));
+			else if (target === undefined) {
+				const taker = rules.length === 0 && keywordTexts.length === 0 ? this.#wholeNameTaker(slot) : undefined;
+				if (taker === undefined) later.push(...this.#rulesByTaker(slot));
+				else text = { result: 'coerced', call: taker };
+			}
 		}
 		const outcomeOf = (candidate: string): { readonly rule?: TextRule; readonly becomes: TextRule['becomes'] } => {
 			const spelling = spelled.find((entry) => entry.text === candidate);
@@ -478,8 +503,18 @@ export class SlotFunctions {
 		return { fixed, patterns, text };
 	}
 
+	#textTakers(slot: AssembledNonterminal): ReturnType<typeof textTakersAt> {
+		return textTakersAt(slot, this.#ranked.map(({ kind }) => kind), this.#nodeMap);
+	}
+
+	#wholeNameTaker(slot: AssembledNonterminal): CoercerCall | undefined {
+		const [only, ...others] = this.#textTakers(slot);
+		const taker = only?.taker === undefined || others.length > 0 ? undefined : this.#nodeMap.nodes.get(only.taker);
+		return taker !== undefined && nameTextOf(taker, this.#nodeMap)?.alone === 'the name' ? this.#callOf(taker.kind) : undefined;
+	}
+
 	#rulesByTaker(slot: AssembledNonterminal): readonly TextRule[] {
-		const takers = new Map(textTakersAt(slot, this.#ranked.map(({ kind }) => kind), this.#nodeMap).map(({ leaf, taker }) => [leaf, taker]));
+		const takers = new Map(this.#textTakers(slot).map(({ leaf, taker }) => [leaf, taker]));
 		return this.#ranked.flatMap((check): readonly TextRule[] => {
 			if (!takers.has(check.kind)) return [];
 			const call = this.#callOf(takers.get(check.kind));

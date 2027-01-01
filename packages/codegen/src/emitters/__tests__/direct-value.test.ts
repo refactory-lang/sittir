@@ -42,6 +42,9 @@ function loaded(grammar: string): Promise<{ readonly model: Model; readonly modu
 	return known;
 }
 
+/** Builders whose bare text is a whole name with a mark in it, never the text of the one slot they need. */
+const TAKES_WHOLE_NAME: ReadonlySet<string> = new Set(['rust qualifiedIdentifier']);
+
 const shown = (value: unknown): string => (Array.isArray(value) ? `[${value.map(shown).join(', ')}]` : typeof value === 'object' ? 'a node of another kind' : String(value));
 
 describe.each(GRAMMARS)('%s: a builder given one slot\'s value', (grammar) => {
@@ -82,6 +85,10 @@ describe.each(GRAMMARS)("%s: a builder of the engine given one slot's value", (g
 			const builder = build[name];
 			if (typeof builder !== 'function') continue;
 			for (const value of ['work', '1', ['work'], 1]) {
+				if (typeof value === 'string' && TAKES_WHOLE_NAME.has(`${grammar} ${name}`)) {
+					expect(() => builder(value), `${name}(${JSON.stringify(value)})`).toThrow('takes a name with');
+					continue;
+				}
 				expect(rendered(() => builder(value)), `${name}(${JSON.stringify(value)})`).toEqual(rendered(() => builder({ [key]: value })));
 				const built = outcomeOf(() => builder({ [key]: value })) as { readonly built?: ReturnType<typeof builder> };
 				if (built.built === undefined || 'refused' in (rendered(() => built.built) as object)) continue;

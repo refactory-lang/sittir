@@ -377,25 +377,25 @@ function objectInterfaceBody$members$native(this: object) {
 
 export function nativeSlot(kind: number, accessor: string): NativeSlotReader | undefined {
 	switch (kind) {
-		case 195 /* ExportClause */:
+		case 198 /* ExportClause */:
 			switch (accessor) {
 				case 'exportSpecifiers':
 					return objectExportClause$exportSpecifiers$native;
 			}
 			return undefined;
-		case 204 /* NamedImports */:
+		case 207 /* NamedImports */:
 			switch (accessor) {
 				case 'importSpecifiers':
 					return objectNamedImports$importSpecifiers$native;
 			}
 			return undefined;
-		case 206 /* ImportAttribute */:
+		case 209 /* ImportAttribute */:
 			switch (accessor) {
 				case 'elements':
 					return objectImportAttribute$elements$native;
 			}
 			return undefined;
-		case 215 /* IfStatement */:
+		case 218 /* IfStatement */:
 			switch (accessor) {
 				case 'condition':
 					return objectIfStatement$condition$native;
@@ -403,7 +403,7 @@ export function nativeSlot(kind: number, accessor: string): NativeSlotReader | u
 					return objectIfStatement$alternative$native;
 			}
 			return undefined;
-		case 216 /* SwitchStatement */:
+		case 219 /* SwitchStatement */:
 			switch (accessor) {
 				case 'value':
 					return objectSwitchStatement$value$native;
@@ -411,43 +411,43 @@ export function nativeSlot(kind: number, accessor: string): NativeSlotReader | u
 					return objectSwitchStatement$body$native;
 			}
 			return undefined;
-		case 220 /* WhileStatement */:
+		case 223 /* WhileStatement */:
 			switch (accessor) {
 				case 'condition':
 					return objectWhileStatement$condition$native;
 			}
 			return undefined;
-		case 221 /* DoStatement */:
+		case 224 /* DoStatement */:
 			switch (accessor) {
 				case 'condition':
 					return objectDoStatement$condition$native;
 			}
 			return undefined;
-		case 222 /* TryStatement */:
+		case 225 /* TryStatement */:
 			switch (accessor) {
 				case 'finalizer':
 					return objectTryStatement$finalizer$native;
 			}
 			return undefined;
-		case 223 /* WithStatement */:
+		case 226 /* WithStatement */:
 			switch (accessor) {
 				case 'object':
 					return objectWithStatement$object$native;
 			}
 			return undefined;
-		case 240 /* Object */:
+		case 243 /* Object */:
 			switch (accessor) {
 				case 'properties':
 					return objectObject$properties$native;
 			}
 			return undefined;
-		case 241 /* ObjectPattern */:
+		case 244 /* ObjectPattern */:
 			switch (accessor) {
 				case 'properties':
 					return objectObjectPattern$properties$native;
 			}
 			return undefined;
-		case 247 /* Class */:
+		case 250 /* Class */:
 			switch (accessor) {
 				case 'attributes':
 					return objectClass$attributes$native;
@@ -459,7 +459,7 @@ export function nativeSlot(kind: number, accessor: string): NativeSlotReader | u
 					return objectClass$body$native;
 			}
 			return undefined;
-		case 248 /* ClassDeclaration */:
+		case 251 /* ClassDeclaration */:
 			switch (accessor) {
 				case 'attributes':
 					return objectClassDeclaration$attributes$native;
@@ -471,7 +471,7 @@ export function nativeSlot(kind: number, accessor: string): NativeSlotReader | u
 					return objectClassDeclaration$body$native;
 			}
 			return undefined;
-		case 250 /* FunctionExpression */:
+		case 253 /* FunctionExpression */:
 			switch (accessor) {
 				case 'typeParameters':
 					return objectFunctionExpression$typeParameters$native;
@@ -479,7 +479,7 @@ export function nativeSlot(kind: number, accessor: string): NativeSlotReader | u
 					return objectFunctionExpression$parameters$native;
 			}
 			return undefined;
-		case 251 /* FunctionDeclaration */:
+		case 254 /* FunctionDeclaration */:
 			switch (accessor) {
 				case 'typeParameters':
 					return objectFunctionDeclaration$typeParameters$native;
@@ -487,7 +487,7 @@ export function nativeSlot(kind: number, accessor: string): NativeSlotReader | u
 					return objectFunctionDeclaration$parameters$native;
 			}
 			return undefined;
-		case 252 /* GeneratorFunction */:
+		case 255 /* GeneratorFunction */:
 			switch (accessor) {
 				case 'typeParameters':
 					return objectGeneratorFunction$typeParameters$native;
@@ -495,7 +495,7 @@ export function nativeSlot(kind: number, accessor: string): NativeSlotReader | u
 					return objectGeneratorFunction$parameters$native;
 			}
 			return undefined;
-		case 253 /* GeneratorFunctionDeclaration */:
+		case 256 /* GeneratorFunctionDeclaration */:
 			switch (accessor) {
 				case 'typeParameters':
 					return objectGeneratorFunctionDeclaration$typeParameters$native;
@@ -503,13 +503,13 @@ export function nativeSlot(kind: number, accessor: string): NativeSlotReader | u
 					return objectGeneratorFunctionDeclaration$parameters$native;
 			}
 			return undefined;
-		case 259 /* NewExpression */:
+		case 262 /* NewExpression */:
 			switch (accessor) {
 				case 'typeArguments':
 					return objectNewExpression$typeArguments$native;
 			}
 			return undefined;
-		case 288 /* DecoratorCallExpression */:
+		case 291 /* DecoratorCallExpression */:
 			switch (accessor) {
 				case 'typeArguments':
 					return objectDecoratorCallExpression$typeArguments$native;
@@ -517,7 +517,7 @@ export function nativeSlot(kind: number, accessor: string): NativeSlotReader | u
 					return objectDecoratorCallExpression$arguments$native;
 			}
 			return undefined;
-		case 304 /* FunctionSignature */:
+		case 307 /* FunctionSignature */:
 			switch (accessor) {
 				case 'typeParameters':
 					return objectFunctionSignature$typeParameters$native;
@@ -525,19 +525,19 @@ export function nativeSlot(kind: number, accessor: string): NativeSlotReader | u
 					return objectFunctionSignature$parameters$native;
 			}
 			return undefined;
-		case 308 /* InstantiationExpression */:
+		case 311 /* InstantiationExpression */:
 			switch (accessor) {
 				case 'typeArguments':
 					return objectInstantiationExpression$typeArguments$native;
 			}
 			return undefined;
-		case 310 /* ExtendsClauseSingle */:
+		case 313 /* ExtendsClauseSingle */:
 			switch (accessor) {
 				case 'typeArguments':
 					return objectExtendsClauseSingle$typeArguments$native;
 			}
 			return undefined;
-		case 313 /* AbstractClassDeclaration */:
+		case 316 /* AbstractClassDeclaration */:
 			switch (accessor) {
 				case 'attributes':
 					return objectAbstractClassDeclaration$attributes$native;
@@ -549,7 +549,7 @@ export function nativeSlot(kind: number, accessor: string): NativeSlotReader | u
 					return objectAbstractClassDeclaration$body$native;
 			}
 			return undefined;
-		case 319 /* InterfaceDeclaration */:
+		case 322 /* InterfaceDeclaration */:
 			switch (accessor) {
 				case 'typeParameters':
 					return objectInterfaceDeclaration$typeParameters$native;
@@ -559,26 +559,26 @@ export function nativeSlot(kind: number, accessor: string): NativeSlotReader | u
 					return objectInterfaceDeclaration$body$native;
 			}
 			return undefined;
-		case 321 /* EnumDeclaration */:
+		case 324 /* EnumDeclaration */:
 			switch (accessor) {
 				case 'body':
 					return objectEnumDeclaration$body$native;
 			}
 			return undefined;
-		case 322 /* EnumBody */:
+		case 325 /* EnumBody */:
 			switch (accessor) {
 				case 'elements':
 					return objectEnumBody$elements$native;
 			}
 			return undefined;
-		case 324 /* TypeAliasDeclaration */:
+		case 327 /* TypeAliasDeclaration */:
 			switch (accessor) {
 				case 'typeParameters':
 					return objectTypeAliasDeclaration$typeParameters$native;
 			}
 			return undefined;
-		case 327 /* RequiredParameter */:
-		case 478 /* RequiredParameter */:
+		case 330 /* RequiredParameter */:
+		case 481 /* RequiredParameter */:
 			switch (accessor) {
 				case 'attributes':
 					return objectRequiredParameter$attributes$native;
@@ -586,7 +586,7 @@ export function nativeSlot(kind: number, accessor: string): NativeSlotReader | u
 					return objectRequiredParameter$type$native;
 			}
 			return undefined;
-		case 328 /* OptionalParameter */:
+		case 331 /* OptionalParameter */:
 			switch (accessor) {
 				case 'attributes':
 					return objectOptionalParameter$attributes$native;
@@ -594,19 +594,19 @@ export function nativeSlot(kind: number, accessor: string): NativeSlotReader | u
 					return objectOptionalParameter$type$native;
 			}
 			return undefined;
-		case 334 /* TupleParameter */:
+		case 337 /* TupleParameter */:
 			switch (accessor) {
 				case 'type':
 					return objectTupleParameter$type$native;
 			}
 			return undefined;
-		case 335 /* OptionalTupleParameter */:
+		case 338 /* OptionalTupleParameter */:
 			switch (accessor) {
 				case 'type':
 					return objectOptionalTupleParameter$type$native;
 			}
 			return undefined;
-		case 339 /* ConstructorType */:
+		case 342 /* ConstructorType */:
 			switch (accessor) {
 				case 'typeParameters':
 					return objectConstructorType$typeParameters$native;
@@ -614,32 +614,32 @@ export function nativeSlot(kind: number, accessor: string): NativeSlotReader | u
 					return objectConstructorType$parameters$native;
 			}
 			return undefined;
-		case 345 /* GenericType */:
+		case 348 /* GenericType */:
 			switch (accessor) {
 				case 'typeArguments':
 					return objectGenericType$typeArguments$native;
 			}
 			return undefined;
-		case 350 /* TypeQueryInstantiationExpression */:
+		case 353 /* TypeQueryInstantiationExpression */:
 			switch (accessor) {
 				case 'typeArguments':
 					return objectTypeQueryInstantiationExpression$typeArguments$native;
 			}
 			return undefined;
-		case 358 /* TypeArguments */:
+		case 361 /* TypeArguments */:
 			switch (accessor) {
 				case 'types':
 					return objectTypeArguments$types$native;
 			}
 			return undefined;
-		case 359 /* ObjectType */:
+		case 362 /* ObjectType */:
 			switch (accessor) {
 				case 'members':
 					return objectObjectType$members$native;
 			}
 			return undefined;
-		case 360 /* CallSignature */:
-		case 480 /* CallSignature */:
+		case 363 /* CallSignature */:
+		case 483 /* CallSignature */:
 			switch (accessor) {
 				case 'typeParameters':
 					return objectCallSignature$typeParameters$native;
@@ -647,25 +647,25 @@ export function nativeSlot(kind: number, accessor: string): NativeSlotReader | u
 					return objectCallSignature$parameters$native;
 			}
 			return undefined;
-		case 361 /* PropertySignature */:
+		case 364 /* PropertySignature */:
 			switch (accessor) {
 				case 'type':
 					return objectPropertySignature$type$native;
 			}
 			return undefined;
-		case 362 /* TypeParameters */:
+		case 365 /* TypeParameters */:
 			switch (accessor) {
 				case 'elements':
 					return objectTypeParameters$elements$native;
 			}
 			return undefined;
-		case 363 /* TypeParameter */:
+		case 366 /* TypeParameter */:
 			switch (accessor) {
 				case 'default':
 					return objectTypeParameter$default$native;
 			}
 			return undefined;
-		case 366 /* ConstructSignature */:
+		case 369 /* ConstructSignature */:
 			switch (accessor) {
 				case 'typeParameters':
 					return objectConstructSignature$typeParameters$native;
@@ -675,19 +675,19 @@ export function nativeSlot(kind: number, accessor: string): NativeSlotReader | u
 					return objectConstructSignature$type$native;
 			}
 			return undefined;
-		case 367 /* IndexSignature */:
+		case 370 /* IndexSignature */:
 			switch (accessor) {
 				case 'type':
 					return objectIndexSignature$type$native;
 			}
 			return undefined;
-		case 369 /* TupleType */:
+		case 372 /* TupleType */:
 			switch (accessor) {
 				case 'tupleTypeMembers':
 					return objectTupleType$tupleTypeMembers$native;
 			}
 			return undefined;
-		case 373 /* FunctionType */:
+		case 376 /* FunctionType */:
 			switch (accessor) {
 				case 'typeParameters':
 					return objectFunctionType$typeParameters$native;
@@ -695,31 +695,31 @@ export function nativeSlot(kind: number, accessor: string): NativeSlotReader | u
 					return objectFunctionType$parameters$native;
 			}
 			return undefined;
-		case 385 /* CatchClauseGroup */:
+		case 388 /* CatchClauseGroup */:
 			switch (accessor) {
 				case 'type':
 					return objectCatchClauseGroup$type$native;
 			}
 			return undefined;
-		case 396 /* ReexportClause */:
+		case 399 /* ReexportClause */:
 			switch (accessor) {
 				case 'specifiers':
 					return objectReexportClause$specifiers$native;
 			}
 			return undefined;
-		case 399 /* ImportTypeAttributes */:
+		case 402 /* ImportTypeAttributes */:
 			switch (accessor) {
 				case 'elements':
 					return objectImportTypeAttributes$elements$native;
 			}
 			return undefined;
-		case 402 /* ImportType */:
+		case 405 /* ImportType */:
 			switch (accessor) {
 				case 'typeArguments':
 					return objectImportType$typeArguments$native;
 			}
 			return undefined;
-		case 407 /* MappedType */:
+		case 410 /* MappedType */:
 			switch (accessor) {
 				case 'type':
 					return objectMappedType$type$native;
@@ -727,7 +727,7 @@ export function nativeSlot(kind: number, accessor: string): NativeSlotReader | u
 					return objectMappedType$members$native;
 			}
 			return undefined;
-		case 408 /* ConstructorDeclaration */:
+		case 411 /* ConstructorDeclaration */:
 			switch (accessor) {
 				case 'attributes':
 					return objectConstructorDeclaration$attributes$native;
@@ -735,7 +735,7 @@ export function nativeSlot(kind: number, accessor: string): NativeSlotReader | u
 					return objectConstructorDeclaration$parameters$native;
 			}
 			return undefined;
-		case 409 /* ConstructorSignature */:
+		case 412 /* ConstructorSignature */:
 			switch (accessor) {
 				case 'attributes':
 					return objectConstructorSignature$attributes$native;
@@ -743,19 +743,19 @@ export function nativeSlot(kind: number, accessor: string): NativeSlotReader | u
 					return objectConstructorSignature$parameters$native;
 			}
 			return undefined;
-		case 426 /* ClassBodyMemberMethod */:
+		case 429 /* ClassBodyMemberMethod */:
 			switch (accessor) {
 				case 'decorators':
 					return objectClassBodyMemberMethod$decorators$native;
 			}
 			return undefined;
-		case 429 /* ImportStatementClause */:
+		case 432 /* ImportStatementClause */:
 			switch (accessor) {
 				case 'importClause':
 					return objectImportStatementClause$importClause$native;
 			}
 			return undefined;
-		case 433 /* CallExpressionCall */:
+		case 436 /* CallExpressionCall */:
 			switch (accessor) {
 				case 'typeArguments':
 					return objectCallExpressionCall$typeArguments$native;
@@ -763,13 +763,13 @@ export function nativeSlot(kind: number, accessor: string): NativeSlotReader | u
 					return objectCallExpressionCall$arguments$native;
 			}
 			return undefined;
-		case 434 /* CallExpressionTemplateCall */:
+		case 437 /* CallExpressionTemplateCall */:
 			switch (accessor) {
 				case 'arguments':
 					return objectCallExpressionTemplateCall$arguments$native;
 			}
 			return undefined;
-		case 435 /* CallExpressionMember */:
+		case 438 /* CallExpressionMember */:
 			switch (accessor) {
 				case 'typeArguments':
 					return objectCallExpressionMember$typeArguments$native;
@@ -777,7 +777,7 @@ export function nativeSlot(kind: number, accessor: string): NativeSlotReader | u
 					return objectCallExpressionMember$arguments$native;
 			}
 			return undefined;
-		case 441 /* ClassHeritageExtendsClause */:
+		case 444 /* ClassHeritageExtendsClause */:
 			switch (accessor) {
 				case 'extendsClause':
 					return objectClassHeritageExtendsClause$extendsClause$native;
@@ -785,43 +785,43 @@ export function nativeSlot(kind: number, accessor: string): NativeSlotReader | u
 					return objectClassHeritageExtendsClause$implementsClause$native;
 			}
 			return undefined;
-		case 442 /* ImportClauseDefaultImport */:
+		case 445 /* ImportClauseDefaultImport */:
 			switch (accessor) {
 				case 'importClauseGroup':
 					return objectImportClauseDefaultImport$importClauseGroup$native;
 			}
 			return undefined;
-		case 443 /* VariableDeclaratorPlain */:
+		case 446 /* VariableDeclaratorPlain */:
 			switch (accessor) {
 				case 'type':
 					return objectVariableDeclaratorPlain$type$native;
 			}
 			return undefined;
-		case 444 /* VariableDeclaratorDefinite */:
+		case 447 /* VariableDeclaratorDefinite */:
 			switch (accessor) {
 				case 'type':
 					return objectVariableDeclaratorDefinite$type$native;
 			}
 			return undefined;
-		case 447 /* ForDeclarationFunctionScoped */:
+		case 450 /* ForDeclarationFunctionScoped */:
 			switch (accessor) {
 				case 'declarators':
 					return objectForDeclarationFunctionScoped$declarators$native;
 			}
 			return undefined;
-		case 448 /* ForDeclarationBlockScoped */:
+		case 451 /* ForDeclarationBlockScoped */:
 			switch (accessor) {
 				case 'declarators':
 					return objectForDeclarationBlockScoped$declarators$native;
 			}
 			return undefined;
-		case 449 /* ForDeclarationDisposable */:
+		case 452 /* ForDeclarationDisposable */:
 			switch (accessor) {
 				case 'declarators':
 					return objectForDeclarationDisposable$declarators$native;
 			}
 			return undefined;
-		case 461 /* SetterParameter */:
+		case 464 /* SetterParameter */:
 			switch (accessor) {
 				case 'decorators':
 					return objectSetterParameter$decorators$native;
@@ -829,7 +829,7 @@ export function nativeSlot(kind: number, accessor: string): NativeSlotReader | u
 					return objectSetterParameter$type$native;
 			}
 			return undefined;
-		case 484 /* MethodDefinitionPlain */:
+		case 487 /* MethodDefinitionPlain */:
 			switch (accessor) {
 				case 'typeParameters':
 					return objectMethodDefinitionPlain$typeParameters$native;
@@ -837,13 +837,13 @@ export function nativeSlot(kind: number, accessor: string): NativeSlotReader | u
 					return objectMethodDefinitionPlain$parameters$native;
 			}
 			return undefined;
-		case 486 /* MethodDefinitionSetter */:
+		case 489 /* MethodDefinitionSetter */:
 			switch (accessor) {
 				case 'parameter':
 					return objectMethodDefinitionSetter$parameter$native;
 			}
 			return undefined;
-		case 487 /* MethodSignaturePlain */:
+		case 490 /* MethodSignaturePlain */:
 			switch (accessor) {
 				case 'typeParameters':
 					return objectMethodSignaturePlain$typeParameters$native;
@@ -851,13 +851,13 @@ export function nativeSlot(kind: number, accessor: string): NativeSlotReader | u
 					return objectMethodSignaturePlain$parameters$native;
 			}
 			return undefined;
-		case 489 /* MethodSignatureSetter */:
+		case 492 /* MethodSignatureSetter */:
 			switch (accessor) {
 				case 'parameter':
 					return objectMethodSignatureSetter$parameter$native;
 			}
 			return undefined;
-		case 493 /* AbstractMethodSignaturePlain */:
+		case 496 /* AbstractMethodSignaturePlain */:
 			switch (accessor) {
 				case 'typeParameters':
 					return objectAbstractMethodSignaturePlain$typeParameters$native;
@@ -865,13 +865,13 @@ export function nativeSlot(kind: number, accessor: string): NativeSlotReader | u
 					return objectAbstractMethodSignaturePlain$parameters$native;
 			}
 			return undefined;
-		case 495 /* AbstractMethodSignatureSetter */:
+		case 498 /* AbstractMethodSignatureSetter */:
 			switch (accessor) {
 				case 'parameter':
 					return objectAbstractMethodSignatureSetter$parameter$native;
 			}
 			return undefined;
-		case 496 /* PublicFieldDefinitionPlain */:
+		case 499 /* PublicFieldDefinitionPlain */:
 			switch (accessor) {
 				case 'attributes':
 					return objectPublicFieldDefinitionPlain$attributes$native;
@@ -879,7 +879,7 @@ export function nativeSlot(kind: number, accessor: string): NativeSlotReader | u
 					return objectPublicFieldDefinitionPlain$type$native;
 			}
 			return undefined;
-		case 497 /* PublicFieldDefinitionAccessor */:
+		case 500 /* PublicFieldDefinitionAccessor */:
 			switch (accessor) {
 				case 'attributes':
 					return objectPublicFieldDefinitionAccessor$attributes$native;
@@ -887,7 +887,7 @@ export function nativeSlot(kind: number, accessor: string): NativeSlotReader | u
 					return objectPublicFieldDefinitionAccessor$type$native;
 			}
 			return undefined;
-		case 498 /* PublicFieldDefinitionAccessorDefinite */:
+		case 501 /* PublicFieldDefinitionAccessorDefinite */:
 			switch (accessor) {
 				case 'attributes':
 					return objectPublicFieldDefinitionAccessorDefinite$attributes$native;
@@ -895,37 +895,37 @@ export function nativeSlot(kind: number, accessor: string): NativeSlotReader | u
 					return objectPublicFieldDefinitionAccessorDefinite$type$native;
 			}
 			return undefined;
-		case 501 /* ExportDeclarationNamed */:
+		case 504 /* ExportDeclarationNamed */:
 			switch (accessor) {
 				case 'exportClause':
 					return objectExportDeclarationNamed$exportClause$native;
 			}
 			return undefined;
-		case 502 /* ExportDeclarationFrom */:
+		case 505 /* ExportDeclarationFrom */:
 			switch (accessor) {
 				case 'exportClause':
 					return objectExportDeclarationFrom$exportClause$native;
 			}
 			return undefined;
-		case 505 /* ExportAssignmentDefault */:
+		case 508 /* ExportAssignmentDefault */:
 			switch (accessor) {
 				case 'attributes':
 					return objectExportAssignmentDefault$attributes$native;
 			}
 			return undefined;
-		case 507 /* ExportedDeclarationPlain */:
+		case 510 /* ExportedDeclarationPlain */:
 			switch (accessor) {
 				case 'attributes':
 					return objectExportedDeclarationPlain$attributes$native;
 			}
 			return undefined;
-		case 508 /* ExportedDeclarationDefault */:
+		case 511 /* ExportedDeclarationDefault */:
 			switch (accessor) {
 				case 'attributes':
 					return objectExportedDeclarationDefault$attributes$native;
 			}
 			return undefined;
-		case 514 /* ReceiverParameterDeclaration */:
+		case 517 /* ReceiverParameterDeclaration */:
 			switch (accessor) {
 				case 'attributes':
 					return objectReceiverParameterDeclaration$attributes$native;
@@ -933,13 +933,13 @@ export function nativeSlot(kind: number, accessor: string): NativeSlotReader | u
 					return objectReceiverParameterDeclaration$type$native;
 			}
 			return undefined;
-		case 516 /* FormalParametersElementsReceiverGroup */:
+		case 519 /* FormalParametersElementsReceiverGroup */:
 			switch (accessor) {
 				case 'elements':
 					return objectFormalParametersElementsReceiverGroup$elements$native;
 			}
 			return undefined;
-		case 550 /* InterfaceBody */:
+		case 553 /* InterfaceBody */:
 			switch (accessor) {
 				case 'members':
 					return objectInterfaceBody$members$native;

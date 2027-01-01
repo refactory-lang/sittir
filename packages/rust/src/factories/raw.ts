@@ -41,6 +41,7 @@ export {
 	_slotRe_buildRawStringLiteralStart_prefix,
 	_slotRe_buildRawStringLiteralStart_hashes,
 	_slotRe_buildRawStringLiteralEnd_hashes,
+	_followingRe_buildBlockCommentDocOuter,
 	_delimited_buildBlockComment,
 	buildEmptyStatement,
 	buildUnitType,

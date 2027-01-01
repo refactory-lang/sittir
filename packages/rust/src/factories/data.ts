@@ -16,6 +16,7 @@ import type {
 } from '@sittir/types';
 import type { DelimitedSpec } from '@sittir/common/utils';
 import {
+	nodeText,
 	wrapHoisted,
 	wrapHoistedEach,
 	isNodeOfKind,
@@ -72,10 +73,11 @@ export const _slotRe_buildFloatLiteral_suffix = /^(?:(?:[uif][0-9]+))$/u;
 export const _slotRe_buildRawStringLiteralStart_prefix = /^(?:br|cr|r)$/u;
 export const _slotRe_buildRawStringLiteralStart_hashes = /^(?:(?:#{0,255}))$/u;
 export const _slotRe_buildRawStringLiteralEnd_hashes = _slotRe_buildRawStringLiteralStart_hashes;
+export const _followingRe_buildBlockCommentDocOuter = /^(?:[^*/])/u;
 export const _delimited_buildBlockComment: DelimitedSpec = {
 	kind: 'block_comment',
 	id: TSKindId.BlockComment as const,
-	excluded: /[\u{a}\u{d}\u{21}\u{2a}]/u,
+	excluded: /[\u{a}\u{d}\u{21}\u{2a}]|\/$/u,
 	open: '/*',
 	close: '*/',
 	host: '$r'
@@ -2941,9 +2943,11 @@ export function buildLineCommentRegular$text(text: string): string {
 }
 
 export function buildBlockCommentDocOuter$data(
-	value: Admit<T.BlockCommentContent> | undefined
+	value: Admit<T.BlockCommentContent>
 ): Pick<T.BlockCommentDocOuter, '_doc'> {
 	const _doc = value;
+	if (!_followingRe_buildBlockCommentDocOuter.test(nodeText(_doc) ?? ''))
+		throw new Error(`block_comment_doc_outer: ${JSON.stringify(nodeText(_doc) ?? '')} cannot follow "*"`);
 	return { _doc } as unknown as Pick<T.BlockCommentDocOuter, '_doc'>;
 }
 

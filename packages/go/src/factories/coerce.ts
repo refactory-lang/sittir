@@ -18,7 +18,13 @@ import type {
 	WithSpelling,
 	FoldItems,
 	FoldGiven,
-	FoldBuilt
+	FoldBuilt,
+	NamesInParts,
+	LeafLiteral,
+	NamesFromText,
+	NoMoreNames,
+	SeveralNames,
+	SpreadNames
 } from '@sittir/types';
 import {
 	configArguments,
@@ -30,6 +36,7 @@ import {
 	isNodeValue,
 	isWrapperConfig,
 	listStorage,
+	nameOfParts,
 	numberRefusal,
 	restItems,
 	withOptions
@@ -7395,10 +7402,16 @@ export function coerceToBinaryExpression(input: T.BinaryExpression.Loose): Retur
 }
 
 export function coerceToQualifiedType<const A extends [input: T.QualifiedType.Loose]>(
-	...input: A & RefusingArgument<A, T.QualifiedType.Loose>
+	...input: A & RefusingArgument<A, T.QualifiedType.Loose | NamesInParts<'.', 2, 2>>
 ): ReturnType<typeof F.buildQualifiedType>;
 
 export function coerceToQualifiedType(input: T.QualifiedType.Loose): ReturnType<typeof F.buildQualifiedType> {
+	if (typeof input === 'string') {
+		const _at = input.lastIndexOf('.');
+		if (_at === -1) return _refuse(input, 'QualifiedType', "a name with '.' in it");
+		const _left = input.slice(0, _at);
+		input = { qualifier: _left, name: input.slice(_at + 1) } as never;
+	}
 	if (!_isLooseConfig<T.QualifiedType.LooseConfig>(input)) {
 		currentHandle()?.admitOwn?.(TSKindId.QualifiedType, input);
 		return input as unknown as ReturnType<typeof F.buildQualifiedType>;
@@ -7420,6 +7433,32 @@ export function coerceToIdentifier(input: T.Identifier.Loose): ReturnType<typeof
 		return input as unknown as ReturnType<typeof F.buildIdentifier>;
 	}
 	return F.buildIdentifier(input as Parameters<typeof F.buildIdentifier>[0]);
+}
+
+export function coerceNamesToIdentifier(...names: SeveralNames<T.Identifier.Loose, 2>): T.QualifiedType.Bound;
+
+export function coerceNamesToIdentifier<A extends NamesFromText<T.Identifier.Loose, 2>>(
+	...names: A & SpreadNames<A>
+): ReturnType<typeof F.buildIdentifier> | T.QualifiedType.Bound;
+
+export function coerceNamesToIdentifier<const W extends string>(
+	text: Exclude<W, F._ReservedWord_buildIdentifier>,
+	...none: NoMoreNames<F._ReservedWord_buildIdentifier>[]
+): LeafLiteral<T.Identifier.Bound['$type'], W>;
+
+export function coerceNamesToIdentifier(
+	text: T.Identifier.Loose,
+	...more: unknown[]
+): ReturnType<typeof F.buildIdentifier> | T.QualifiedType.Bound {
+	if (more.length > 0)
+		return nameOfParts(
+			'Identifier',
+			[text, ...more],
+			[TSKindId.Identifier],
+			(qualifier, name) => coerceToQualifiedType({ qualifier: qualifier, name: name } as never),
+			2
+		);
+	return F.buildIdentifier(text as string);
 }
 
 export function coerceToRawStringLiteral<const A extends [input: T.RawStringLiteral.Loose]>(

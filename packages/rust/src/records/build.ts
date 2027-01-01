@@ -7273,9 +7273,9 @@ function leafLineCommentRegular(
 }
 
 export function buildBlockCommentDocOuter<V extends Admit<T.BlockCommentContent>>(
-	...value: [value?: V] & RefuseUndeclared<V>
+	value: V & RefuseUndeclared<V>
 ): T.BlockCommentDocOuter.Bound;
-export function buildBlockCommentDocOuter(value?: Admit<T.BlockCommentContent>): T.BlockCommentDocOuter.Bound {
+export function buildBlockCommentDocOuter(value: Admit<T.BlockCommentContent>): T.BlockCommentDocOuter.Bound {
 	const { _doc } = D.buildBlockCommentDocOuter$data(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'block_comment_doc_outer', { doc: _doc });

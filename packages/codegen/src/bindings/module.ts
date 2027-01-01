@@ -1,13 +1,13 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { grammarPackageDir, type GrammarPackage } from '../grammars.ts';
+import { grammarPackageDir, hasGrammarBindings, type GrammarPackage } from '../grammars.ts';
 import { BINDINGS_MODULE, GRAMMAR_ENTRY, type GrammarName } from '@sittir/model/grammars';
-import { bindingsPathIn } from './facts.ts';
-import { assertBindingsFresh } from './hash.ts';
+import { bindingGrammars, bindingsPathIn, claimsRoot } from './facts.ts';
+import { assertBindingsFresh, StaleBindingsError } from './hash.ts';
 import { REGENERATE_BINDINGS_COMMAND } from '@sittir/model/hash';
 import type { AbsentField, Split, SplitStep } from '../dsl/bind.ts';
 import type { GrammarBindings, GrammarBindingsEdit, GrammarBindingsPatch } from './grammar-bindings.ts';
-import { runPinned } from './read.ts';
+import { readBindings, runPinned } from './read.ts';
 import { emitFormatted } from '../emit-generated.ts';
 import type { BindingsEditInput, BindingsEditSetInput, BindingsRuleEditsInput, BindingsRuleInput, GrammarBindingsEmitInput } from '../emitters/inputs/grammar-bindings.ts';
 
@@ -20,8 +20,25 @@ export async function loadBindingsHash(dir: string): Promise<string | undefined>
 }
 
 export async function assertPackageBindingsFresh(pkg: GrammarPackage): Promise<void> {
-	assertBindingsFresh(pkg.name, await loadBindingsHash(pkg.dir), bindingsPathIn(pkg.dir));
+	const scmPath = bindingsPathIn(pkg.dir);
+	if (existsSync(scmPath) && !(await hasPortableApi(pkg))) {
+		if (hasGrammarBindings(pkg)) throw new StaleBindingsError(`${pkg.name}: ${BINDINGS_MODULE} is left over: bindings.scm doesn't claim the root as @file, so the grammar has no generated layer; claim the root or delete the file`);
+		return;
+	}
+	assertBindingsFresh(pkg.name, await loadBindingsHash(pkg.dir), scmPath);
 }
+
+export async function hasPortableApi(pkg: Pick<GrammarPackage, 'dir'>): Promise<boolean> {
+	const scmPath = bindingsPathIn(pkg.dir);
+	return existsSync(scmPath) && claimsRoot(await readBindings(readFileSync(scmPath, 'utf8')));
+}
+
+export async function portableAmong(grammars: readonly GrammarName[]): Promise<readonly GrammarName[]> {
+	const portable = await Promise.all(grammars.map((grammar) => hasPortableApi({ dir: grammarPackageDir(grammar) })));
+	return grammars.filter((_, at) => portable[at]);
+}
+
+export const portableGrammars = (): Promise<readonly GrammarName[]> => portableAmong(bindingGrammars());
 
 const fieldOf = ({ field: name }: GrammarBindingsEdit): BindingsEditInput => ({ form: 'field', name });
 

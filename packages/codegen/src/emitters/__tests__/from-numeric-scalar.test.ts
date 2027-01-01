@@ -5,7 +5,7 @@ import { AssembledBranch, AssembledPattern, AssembledSupertype } from '../../com
 import type { AssembledNode } from '../../compiler/model/node-map.ts';
 import type { SeqRule } from '@sittir/model/rule';
 import { flatten } from '../../compiler/flatten.ts';
-import { kindIdTablesOf, makeNodeMapWith, withIdTables } from '../../__tests__/helpers/node-map-fixtures.ts';
+import { claiming, kindIdTablesOf, makeNodeMapWith, withIdTables } from '../../__tests__/helpers/node-map-fixtures.ts';
 import type { KindEnumEntry } from '../../compiler/model/kind-discriminant.ts';
 
 const slotRule: SeqRule<'link'> = {
@@ -29,7 +29,7 @@ function valueOf(numberPattern: string): NumberBuilder {
 			new AssembledSupertype('_expression', { type: CHOICE, members: [{ type: SYMBOL, name: 'number' }] }, [{ name: 'number' }], { kindEntries })
 		);
 		nodes.set('let_declaration', new AssembledBranch('let_declaration', flatten(slotRule), flatten(slotRule), { kindEntries }));
-		return makeNodeMapWith(nodes);
+		return claiming(makeNodeMapWith(nodes), [['number', 'literal.number']]);
 	}, kindIdTablesOf(entries));
 	const { loose } = looseModule({ grammar: 'synth', nodeMap, generatedIdTables });
 	return (value) => (loose.coerceToLetDeclaration!({ value }) as BuilderCall).args[0];

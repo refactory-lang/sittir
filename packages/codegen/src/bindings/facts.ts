@@ -68,6 +68,7 @@ export interface ClaimFact {
 	readonly value?: boolean | number;
 	readonly exact?: true;
 	readonly part?: string;
+	readonly default?: true;
 	readonly place?: string;
 	readonly token?: string;
 }
@@ -245,6 +246,10 @@ export interface BindingsRoundTrip {
 }
 
 export const bindingGrammars = (): readonly GrammarName[] => stableGrammars().filter((grammar) => existsSync(bindingsPath(grammar)));
+
+const ROOT_PATH = 'file';
+
+export const claimsRoot = ({ claims }: Pick<BindingFacts, 'claims'>): boolean => claims.some(({ vocab }) => vocab === ROOT_PATH);
 
 export const VOCABULARY_DIR = join(PACKAGES_DIR, 'types', 'src', 'vocabulary');
 

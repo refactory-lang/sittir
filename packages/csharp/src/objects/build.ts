@@ -8083,7 +8083,6 @@ export function buildIntegerLiteralDecimal(
 
 export function buildIntegerLiteralHex<
 	const C extends WidenSlots<T.IntegerLiteralHex.Config, { content: NumberBeside<TSKindId> | bigint }>,
-	RadixPrefixSlot extends T.IntegerLiteralHex.Config['radixPrefix'],
 	ContentSlot extends T.IntegerLiteralHex.Config['content'],
 	SuffixSlot extends T.IntegerLiteralHex.Config['suffix']
 >(
@@ -8092,14 +8091,16 @@ export function buildIntegerLiteralHex<
 		RefuseUndeclared<C, WidenSlots<T.IntegerLiteralHex.Config, { content: NumberBeside<TSKindId> | bigint }>> &
 		RefusingConfig<
 			WidenSlots<T.IntegerLiteralHex.Config, { content: NumberBeside<TSKindId> | bigint }>,
-			{ radixPrefix: RadixPrefixSlot; content: ContentSlot; suffix: SuffixSlot }
-		>
+			{ content: ContentSlot; suffix: SuffixSlot }
+		>,
+	options?: T.IntegerLiteralHex.Options
 ): T.IntegerLiteralHex.Bound;
 export function buildIntegerLiteralHex(
-	config: WidenSlots<T.IntegerLiteralHex.Config, { content: NumberBeside<TSKindId> | bigint }>
+	config: WidenSlots<T.IntegerLiteralHex.Config, { content: NumberBeside<TSKindId> | bigint }>,
+	options?: T.IntegerLiteralHex.Options
 ): T.IntegerLiteralHex.Bound {
 	currentHandle()?.admit?.(TSKindId.IntegerLiteralHex, [config]);
-	const { _radix_prefix, _content, _suffix } = D.buildIntegerLiteralHex$data(config);
+	const { _radix_prefix, _content, _suffix } = D.buildIntegerLiteralHex$data(config, options);
 	const handle = currentHandle();
 	const start = startOf(handle);
 	return objectIntegerLiteralHex$view(
@@ -8117,7 +8118,6 @@ export function buildIntegerLiteralHex(
 
 export function buildIntegerLiteralBinary<
 	const C extends WidenSlots<T.IntegerLiteralBinary.Config, { content: NumberBeside<TSKindId> | bigint }>,
-	RadixPrefixSlot extends T.IntegerLiteralBinary.Config['radixPrefix'],
 	ContentSlot extends T.IntegerLiteralBinary.Config['content'],
 	SuffixSlot extends T.IntegerLiteralBinary.Config['suffix']
 >(
@@ -8126,14 +8126,16 @@ export function buildIntegerLiteralBinary<
 		RefuseUndeclared<C, WidenSlots<T.IntegerLiteralBinary.Config, { content: NumberBeside<TSKindId> | bigint }>> &
 		RefusingConfig<
 			WidenSlots<T.IntegerLiteralBinary.Config, { content: NumberBeside<TSKindId> | bigint }>,
-			{ radixPrefix: RadixPrefixSlot; content: ContentSlot; suffix: SuffixSlot }
-		>
+			{ content: ContentSlot; suffix: SuffixSlot }
+		>,
+	options?: T.IntegerLiteralBinary.Options
 ): T.IntegerLiteralBinary.Bound;
 export function buildIntegerLiteralBinary(
-	config: WidenSlots<T.IntegerLiteralBinary.Config, { content: NumberBeside<TSKindId> | bigint }>
+	config: WidenSlots<T.IntegerLiteralBinary.Config, { content: NumberBeside<TSKindId> | bigint }>,
+	options?: T.IntegerLiteralBinary.Options
 ): T.IntegerLiteralBinary.Bound {
 	currentHandle()?.admit?.(TSKindId.IntegerLiteralBinary, [config]);
-	const { _radix_prefix, _content, _suffix } = D.buildIntegerLiteralBinary$data(config);
+	const { _radix_prefix, _content, _suffix } = D.buildIntegerLiteralBinary$data(config, options);
 	const handle = currentHandle();
 	const start = startOf(handle);
 	return objectIntegerLiteralBinary$view(
@@ -8160,7 +8162,6 @@ export function buildRealLiteralPoint<
 	>,
 	IntegerSlot extends T.RealLiteralPoint.Config['integer'],
 	FractionSlot extends T.RealLiteralPoint.Config['fraction'],
-	MarkerSlot extends T.RealLiteralPoint.Config['marker'],
 	ExponentSignSlot extends T.RealLiteralPoint.Config['exponentSign'],
 	ExponentSlot extends T.RealLiteralPoint.Config['exponent'],
 	SuffixSlot extends T.RealLiteralPoint.Config['suffix']
@@ -8190,12 +8191,12 @@ export function buildRealLiteralPoint<
 			{
 				integer: IntegerSlot;
 				fraction: FractionSlot;
-				marker: MarkerSlot;
 				exponentSign: ExponentSignSlot;
 				exponent: ExponentSlot;
 				suffix: SuffixSlot;
 			}
-		>
+		>,
+	options?: T.RealLiteralPoint.Options
 ): T.RealLiteralPoint.Bound;
 export function buildRealLiteralPoint(
 	config: WidenSlots<
@@ -8205,10 +8206,14 @@ export function buildRealLiteralPoint(
 			fraction: NumberBeside<TSKindId> | bigint;
 			exponent: NumberBeside<TSKindId> | bigint;
 		}
-	>
+	>,
+	options?: T.RealLiteralPoint.Options
 ): T.RealLiteralPoint.Bound {
 	currentHandle()?.admit?.(TSKindId.RealLiteralPoint, [config]);
-	const { _integer, _fraction, _marker, _exponent_sign, _exponent, _suffix } = D.buildRealLiteralPoint$data(config);
+	const { _integer, _fraction, _marker, _exponent_sign, _exponent, _suffix } = D.buildRealLiteralPoint$data(
+		config,
+		options
+	);
 	const handle = currentHandle();
 	const start = startOf(handle);
 	return objectRealLiteralPoint$view(
@@ -8233,7 +8238,6 @@ export function buildRealLiteralLeadingPoint<
 		{ fraction: NumberBeside<TSKindId> | bigint; exponent: NumberBeside<TSKindId> | bigint }
 	>,
 	FractionSlot extends T.RealLiteralLeadingPoint.Config['fraction'],
-	MarkerSlot extends T.RealLiteralLeadingPoint.Config['marker'],
 	ExponentSignSlot extends T.RealLiteralLeadingPoint.Config['exponentSign'],
 	ExponentSlot extends T.RealLiteralLeadingPoint.Config['exponent'],
 	SuffixSlot extends T.RealLiteralLeadingPoint.Config['suffix']
@@ -8252,23 +8256,22 @@ export function buildRealLiteralLeadingPoint<
 				T.RealLiteralLeadingPoint.Config,
 				{ fraction: NumberBeside<TSKindId> | bigint; exponent: NumberBeside<TSKindId> | bigint }
 			>,
-			{
-				fraction: FractionSlot;
-				marker: MarkerSlot;
-				exponentSign: ExponentSignSlot;
-				exponent: ExponentSlot;
-				suffix: SuffixSlot;
-			}
-		>
+			{ fraction: FractionSlot; exponentSign: ExponentSignSlot; exponent: ExponentSlot; suffix: SuffixSlot }
+		>,
+	options?: T.RealLiteralLeadingPoint.Options
 ): T.RealLiteralLeadingPoint.Bound;
 export function buildRealLiteralLeadingPoint(
 	config: WidenSlots<
 		T.RealLiteralLeadingPoint.Config,
 		{ fraction: NumberBeside<TSKindId> | bigint; exponent: NumberBeside<TSKindId> | bigint }
-	>
+	>,
+	options?: T.RealLiteralLeadingPoint.Options
 ): T.RealLiteralLeadingPoint.Bound {
 	currentHandle()?.admit?.(TSKindId.RealLiteralLeadingPoint, [config]);
-	const { _fraction, _marker, _exponent_sign, _exponent, _suffix } = D.buildRealLiteralLeadingPoint$data(config);
+	const { _fraction, _marker, _exponent_sign, _exponent, _suffix } = D.buildRealLiteralLeadingPoint$data(
+		config,
+		options
+	);
 	const handle = currentHandle();
 	const start = startOf(handle);
 	return objectRealLiteralLeadingPoint$view(
@@ -8299,7 +8302,6 @@ export function buildRealLiteralScientific<
 		{ integer: NumberBeside<TSKindId> | bigint; exponent: NumberBeside<TSKindId> | bigint }
 	>,
 	IntegerSlot extends T.RealLiteralScientific.Config['integer'],
-	MarkerSlot extends T.RealLiteralScientific.Config['marker'],
 	ExponentSignSlot extends T.RealLiteralScientific.Config['exponentSign'],
 	ExponentSlot extends T.RealLiteralScientific.Config['exponent'],
 	SuffixSlot extends T.RealLiteralScientific.Config['suffix']
@@ -8318,23 +8320,19 @@ export function buildRealLiteralScientific<
 				T.RealLiteralScientific.Config,
 				{ integer: NumberBeside<TSKindId> | bigint; exponent: NumberBeside<TSKindId> | bigint }
 			>,
-			{
-				integer: IntegerSlot;
-				marker: MarkerSlot;
-				exponentSign: ExponentSignSlot;
-				exponent: ExponentSlot;
-				suffix: SuffixSlot;
-			}
-		>
+			{ integer: IntegerSlot; exponentSign: ExponentSignSlot; exponent: ExponentSlot; suffix: SuffixSlot }
+		>,
+	options?: T.RealLiteralScientific.Options
 ): T.RealLiteralScientific.Bound;
 export function buildRealLiteralScientific(
 	config: WidenSlots<
 		T.RealLiteralScientific.Config,
 		{ integer: NumberBeside<TSKindId> | bigint; exponent: NumberBeside<TSKindId> | bigint }
-	>
+	>,
+	options?: T.RealLiteralScientific.Options
 ): T.RealLiteralScientific.Bound {
 	currentHandle()?.admit?.(TSKindId.RealLiteralScientific, [config]);
-	const { _integer, _marker, _exponent_sign, _exponent, _suffix } = D.buildRealLiteralScientific$data(config);
+	const { _integer, _marker, _exponent_sign, _exponent, _suffix } = D.buildRealLiteralScientific$data(config, options);
 	const handle = currentHandle();
 	const start = startOf(handle);
 	return objectRealLiteralScientific$view(

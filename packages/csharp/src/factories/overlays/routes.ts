@@ -1686,7 +1686,7 @@ export interface Routes<Builders extends AnyBuilders> {
 		readonly arm2: typeof F.buildCommentArm2;
 	};
 	readonly tuplePatternElement: {
-		readonly identifier: typeof F.buildIdentifier;
+		readonly identifier: Builders['buildIdentifier'];
 		readonly discard: typeof F.buildDiscard;
 		readonly tuplePattern: Builders['buildTuplePattern'];
 	};

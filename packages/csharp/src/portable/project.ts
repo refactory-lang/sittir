@@ -48069,6 +48069,9 @@ const literal_number_float$213 = (
 		$value: scalar,
 		...(suffix_seated === undefined ? {} : { suffix: read(suffix_seated, carried, 2) })
 	};
+	const node_marker = node.marker();
+	const unread = lostIn(node_marker, false, meaning0) ? 'marker' : undefined;
+	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
 const literal_number_float$216 = (
@@ -48122,6 +48125,9 @@ const literal_number_float_leading_point$214 = (
 		$value: scalar,
 		...(suffix_seated === undefined ? {} : { suffix: read(suffix_seated, carried, 2) })
 	};
+	const node_marker = node.marker();
+	const unread = lostIn(node_marker, false, meaning0) ? 'marker' : undefined;
+	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
 const literal_number_float_scientific$215 = (
@@ -48152,6 +48158,9 @@ const literal_number_float_scientific$215 = (
 		$value: scalar,
 		...(suffix_seated === undefined ? {} : { suffix: read(suffix_seated, carried, 2) })
 	};
+	const node_marker = node.marker();
+	const unread = lostIn(node_marker, false, meaning0) ? 'marker' : undefined;
+	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
 const literal_number_integer$210 = (
@@ -48189,14 +48198,8 @@ const literal_number_integer_binary$212 = (
 	const suffix0_0 = node_suffix;
 	const suffix_value = presentValue(suffix0_0);
 	const suffix_seated = suffix_value === undefined ? undefined : slotValue(suffix_value, seat256, false, false, false);
-	const node_radixPrefix = node.radixPrefix();
 	const node_content = node.content();
-	const scalar = integerFrom(
-		joinedText([valueText(node_radixPrefix, fixedText), valueText(node_content, fixedText)]),
-		2,
-		'0b',
-		false
-	);
+	const scalar = integerFrom(joinedText([valueText(node_content, fixedText)]), 2, '', false);
 	if (scalar === undefined) return kept(node, { reason: 'scalar' }, carried);
 	if (suffix_value === undefined) return { $path: 'literal.number.integer.binary', $value: scalar };
 	const structure0 = {
@@ -48204,6 +48207,9 @@ const literal_number_integer_binary$212 = (
 		$value: scalar,
 		...(suffix_seated === undefined ? {} : { suffix: read(suffix_seated, carried, 2) })
 	};
+	const node_radixPrefix = node.radixPrefix();
+	const unread = lostIn(node_radixPrefix, false, meaning0) ? 'radixPrefix' : undefined;
+	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
 const literal_number_integer_hex$211 = (
@@ -48218,14 +48224,8 @@ const literal_number_integer_hex$211 = (
 	const suffix0_0 = node_suffix;
 	const suffix_value = presentValue(suffix0_0);
 	const suffix_seated = suffix_value === undefined ? undefined : slotValue(suffix_value, seat257, false, false, false);
-	const node_radixPrefix = node.radixPrefix();
 	const node_content = node.content();
-	const scalar = integerFrom(
-		joinedText([valueText(node_radixPrefix, fixedText), valueText(node_content, fixedText)]),
-		16,
-		'0x',
-		false
-	);
+	const scalar = integerFrom(joinedText([valueText(node_content, fixedText)]), 16, '', false);
 	if (scalar === undefined) return kept(node, { reason: 'scalar' }, carried);
 	if (suffix_value === undefined) return { $path: 'literal.number.integer.hex', $value: scalar };
 	const structure0 = {
@@ -48233,6 +48233,9 @@ const literal_number_integer_hex$211 = (
 		$value: scalar,
 		...(suffix_seated === undefined ? {} : { suffix: read(suffix_seated, carried, 2) })
 	};
+	const node_radixPrefix = node.radixPrefix();
+	const unread = lostIn(node_radixPrefix, false, meaning0) ? 'radixPrefix' : undefined;
+	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
 const literal_string$480 = (

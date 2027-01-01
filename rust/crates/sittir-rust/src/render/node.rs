@@ -33675,7 +33675,7 @@ fn prepare_line_comment_regular<N: LineCommentRegularPrepare + ?Sized>(node: &mu
 }
 
 #[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
-#[node(kind = kind::BLOCK_COMMENT_DOC_OUTER, layout = [kind::_OUTER_DOC_COMMENT_MARKER], words = 3, order = [doc], edges =([token(kind::_OUTER_DOC_COMMENT_MARKER)], [slot(doc), token(kind::_OUTER_DOC_COMMENT_MARKER)]), fields = BlockCommentDocOuterFields, prepare = BlockCommentDocOuterPrepare, view = BlockCommentDocOuterNodeRecord, prepare_fn = prepare_block_comment_doc_outer)]
+#[node(kind = kind::BLOCK_COMMENT_DOC_OUTER, layout = [kind::_OUTER_DOC_COMMENT_MARKER], words = 3, order = [doc], edges =([token(kind::_OUTER_DOC_COMMENT_MARKER)], [slot(doc)]), fields = BlockCommentDocOuterFields, prepare = BlockCommentDocOuterPrepare, view = BlockCommentDocOuterNodeRecord, prepare_fn = prepare_block_comment_doc_outer)]
 pub struct BlockCommentDocOuterNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -33684,7 +33684,7 @@ pub struct BlockCommentDocOuterNode {
     height: u16,
     #[wire(key = "_doc")]
     #[slot(number = 0, field = field::DOC, word = 2)]
-    pub doc: Option<::sittir_core::SlotValue<BlockCommentContentNode, true>>,
+    pub doc: ::sittir_core::SlotValue<BlockCommentContentNode, true>,
 }
 
 impl ::sittir_core::view::KindOf for BlockCommentDocOuterNode {
@@ -48848,7 +48848,7 @@ fn render_line_comment_regular<N: LineCommentRegularFields + ?Sized>(t: &N, w: &
 }
 
 fn render_block_comment_doc_outer<N: BlockCommentDocOuterFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-    let doc = View::new(node.doc(), "{}");
+    let doc = node.doc();
     w.text("*")?;
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_doc", ::sittir_core::types::ItemIndex(0), w, |w| doc.render(w))?;
     Ok(())

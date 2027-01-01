@@ -163,3 +163,105 @@ describe('a `?` before a number that starts with its point', () => {
 		expect(branch.tree.includes('(ternary_expression')).toBe(read(upstream, text).tree.includes('(ternary_expression'));
 	});
 });
+
+const BREAKS = ['\n', ' // c\n', ' /* a\nb */ '];
+const broken = (places: readonly (readonly [string, string])[]): string[] => places.flatMap(([before, after]) => BREAKS.map((lineBreak) => `${before}${lineBreak}${after}`));
+
+describe('a line break before a name that belongs to the word before it', () => {
+	it.each(
+		broken([
+			['export type', 'T = U;'],
+			['export interface', 'I {}'],
+			['export namespace', 'N {}'],
+			['export module', 'N {}'],
+			['function f(x): asserts', 'x {}'],
+			['class C { constructor(private', 'a) {} }'],
+			['class C { constructor(override', 'a) {} }'],
+			['class C { constructor(readonly', 'a) {} }'],
+			['@d abstract', 'class C {}'],
+			['export async', 'function f(): T;'],
+			['interface I<in', 'T> {}'],
+			['interface I<out', 'T> {}'],
+			['class C<const', 'T> {}']
+		])
+	)('refuses %j, as tsc does', (text) => {
+		expect(read(ours, text).hasError).toBe(true);
+	});
+
+	it.each(
+		broken([
+			['type', '= 1;'],
+			['type', '(x);'],
+			['module', '.exports = 1;'],
+			['function f(readonly', ') {}'],
+			['type A<out', '> = B;'],
+			['export default interface', 'I {}'],
+			['const', 'enum E {}'],
+			['type T = (readonly', 'a[])[];']
+		])
+	)('takes %j', (text) => {
+		expect(read(ours, text).hasError).toBe(false);
+	});
+});
+
+describe('a line break before a token that goes on with a type or an expression', () => {
+	it.each(
+		broken([
+			['function f(a: T', '[]) {}'],
+			['function f(a: T', '[0]) {}'],
+			['function f(a: T', '<U>) {}'],
+			['type A = [T', '<U>];'],
+			['type A = [B', 'extends C ? D : E];'],
+			['function f(a: B', 'extends C ? D : E) {}'],
+			['f(i', '++);'],
+			['f(i', '--);'],
+			['f(a', 'as T);'],
+			['f(a', 'satisfies T);'],
+			['f(a', '!);']
+		])
+	)('refuses %j, as tsc does', (text) => {
+		expect(read(ours, text).hasError).toBe(true);
+	});
+
+	it.each(broken([['type A = [T', '?];']]))('still takes %j, which tsc refuses', (text) => {
+		expect(read(ours, text).hasError).toBe(false);
+	});
+
+	it.each(
+		broken([
+			['type A = B extends C', '? D : E;'],
+			['type A = [B extends C', '? D : E];'],
+			['type A = B extends infer U', 'extends D ? E : F;'],
+			['type T = [a: A, b', '?: B];'],
+			['class C implements A', '<B> {}'],
+			['interface I extends A', '<B> {}'],
+			['class C<T', 'extends B> {}'],
+			['function f(a: T', '| U) {}'],
+			['f(a < b', '[0]);'],
+			['f(a < b', '< c);'],
+			['f(a', '!= b);'],
+			['f(a', '- -b);'],
+			['f(a', '? b : c);'],
+			['x = (readonly', '? .5 : b);'],
+			['f(a', ', assign);']
+		])
+	)('takes %j', (text) => {
+		expect(read(ours, text).hasError).toBe(false);
+	});
+});
+
+describe.each([
+	['LF', '\n'],
+	['CRLF', '\r\n'],
+	['CR', '\r'],
+	['a line separator', '\u2028'],
+	['a paragraph separator', '\u2029']
+])('%s is a line break', (_, end) => {
+	it.each(['function f(a: number|[]) {}', 'const f = (a: number)|=> a;', 'export type |T = U;', 'f(i|++);'])('that %j refuses, in a comment too', (marked) => {
+		expect(['', end, ` // c${end}`, `/* c${end} */`].map((text) => read(ours, marked.replace('|', text)).hasError)).toEqual([false, true, true, true]);
+	});
+
+	it('that ends a statement', () => {
+		expect([`a${end}b`, `a // c${end}b`, `a /* c${end} */ b`].map((text) => read(ours, text).hasError)).toEqual([false, false, false]);
+	});
+});

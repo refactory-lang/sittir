@@ -67,19 +67,23 @@ export type Interior<I extends string, Open extends string, Close extends string
 	: I;
 
 export type LeadCheck<Inner extends string, Leads> = Leads extends readonly [
-	readonly [infer L extends string, infer B extends string],
+	readonly [infer L extends string, infer B extends string, ...infer Unless],
 	...infer Rest
 ]
-	? Inner extends `${L}${string}`
-		? { readonly [K in `starts the way ${B} does; build it with ${B}`]: never }
+	? Inner extends `${L}${infer After}`
+		? After extends NoLead<Unless>
+			? LeadCheck<Inner, Rest>
+			: { readonly [K in `starts the way ${B} does; build it with ${B}`]: never }
 		: LeadCheck<Inner, Rest>
 	: unknown;
+
+type NoLead<Unless> = Unless extends readonly [infer U extends string] ? '' | `${U}${string}` : never;
 
 export type SiblingLeadRefusal<
 	I,
 	Open extends string,
 	Close extends string,
-	Leads extends readonly (readonly [string, string])[]
+	Leads extends readonly (readonly [text: string, builder: string, unless?: string])[]
 > = string extends I ? unknown : I extends string ? LeadCheck<Interior<I, Open, Close>, Leads> : unknown;
 
 type AllOf<S extends string, C extends string> = S extends ''

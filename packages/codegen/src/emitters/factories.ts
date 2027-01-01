@@ -19,7 +19,7 @@ import { depthTriviaKinds, whitespaceTriviaKinds, type InnerSideCtx } from '../c
 import { relaxedKeywordsOf, wordLeafKinds } from '../compiler/model/reserved-wordsets.ts';
 import { bareArrayType, foldMemberType, foldMemberTypeText, foldNarrowingsOf, foldPositionsOf, foldPositionTypes, type FoldNarrowing } from './types.ts';
 import { interiorSlotGuards, numberInputType, numberTextArgs, numericLiteralArgument, numericLiteralSignature, numericConfigSlots, numericSlotKeys, optionalGroupPeers, numericSlotInputs, groupedTextGuard, storedTextExpression } from './interior.ts';
-import { interiorOf, numericLeafShape, numericSlotShape } from '../compiler/model/interior.ts';
+import { interiorOf, leafNumberShape, slotNumberShape } from '../compiler/model/interior.ts';
 import type { GeneratedIdTables, GeneratedKindEntry } from '../dsl/symbol-table.ts';
 import type { PropertySignature, TypeExpression } from './inputs/type-expression.ts';
 import { genericType, literalType, objectType, predefinedType, printTypeExpression, propertyName, qualifiedIdentifier, stringPropertyName, unionType, verbatimType } from './type-expression.ts';
@@ -50,10 +50,11 @@ import {
 	textStoragesOf,
 	delimiterMembersFor
 } from '../compiler/model/node-map.ts';
-import { anchoredLeafRegex, regexLiteral } from '../compiler/model/leaf-pattern.ts';
+import { anchoredLeafRegex, leadingRegex, regexLiteral } from '../compiler/model/leaf-pattern.ts';
 import type { BuilderSurface } from './overlays/module.ts';
 import { keyTest, oneOfTest, storedIdsOf, arrayTypeOf, openItemsOver, type OpenItems, bareNodesType, DELIMITER_IMPORT, finalSeatOf, itemsTypeOf, slotItemsTypeOf, slotListTypeOf, isRequired, isMultiple, isNonEmpty, standsEmpty, narrowedTypeText, nodeTypeText, forwardedOptionsTarget, reportSkippedParserSymbol, needsNonEmptyHoist, emptyDefaultOf, assertOmittedSlotsFilled, kindEnumTextEntries, kindEnumSpelledEntries, type KindEnumTextEntry, canonicalSeparatedListField, escForSource, emitsPlainBuiltAlias, isAuthoredCompound, enumMemberDiscriminant, optionKeysOf, emptyOverloads, listOptionsParam, listRestParamType, resolvesLooseInput, looseElementType, pruneUnusedImports, blankFromInput, blankArmImports, blankForRead, leadingOptionsOf, slotAliases, type LeadingOptions, declaredOverload, signatureText, type Signature, optionalRefusing, plainParams, refuseUndeclared, typeText, refusingParam, refusingTypeParam, declaredParameters, arityOf, type BuilderStamp, parameterListText, type Parameter, withTrailingParam, type RefusingParams, spelledReadImports, importLocalName, optionsTypeOf, LIST_ROW_TYPES, slotMaximum } from './shared.ts';
 import { quoteKey } from '../util/identifier-shape.ts';
+import { escapeRegexLiteral } from '../util/word-matcher.ts';
 import { parenthesizeUnion } from './type-expression.ts';
 import type { TypeParameter } from './inputs/types.ts';
 import { soleSlotFacts, type SoleSlotFacts } from '../compiler/model/shared.ts';
@@ -150,8 +151,8 @@ function collectStorageCoercionImports(nodeMap: NodeMap, kindEntries: readonly K
 		if (positional !== undefined && strictNodeExpectation(positional, nodeMap) !== undefined) imports.add('rejectBareText');
 		if (delimiterPreferenceOf(node) !== undefined) imports.add('preferredFacet');
 	}
-	for (const [kind, node] of nodeMap.nodes) {
-		if (numericSlotKeys(node).length > 0 || numericLeafShape(kind, node) !== undefined) imports.add('numberText');
+	for (const node of nodeMap.nodes.values()) {
+		if (numericSlotKeys(node).length > 0 || leafNumberShape(node) !== undefined) imports.add('numberText');
 		if (ownTextLeaf(node) !== undefined) imports.add('unaffixed');
 	}
 	return [...imports].sort();
@@ -159,6 +160,15 @@ function collectStorageCoercionImports(nodeMap: NodeMap, kindEntries: readonly K
 
 function emitFluentSetterHelpers(): string[] {
 	return [];
+}
+
+function followedBy(node: AssembledNode): string | undefined {
+	const nodeStorage = storageNodeOf(node);
+	return nodeStorage instanceof AbstractAssembledCompound ? nodeStorage.fullForm?.open.followedBy : undefined;
+}
+
+function followedByKey(kind: string): string {
+	return `${kind} followedBy`;
 }
 
 function slotGuardKey(kind: string, slot: string): string {
@@ -223,13 +233,13 @@ function buildDelimitedConsts(
 	for (const [kind, node] of nodeMap.nodes) {
 		const nodeStorage = storageNodeOf(node);
 		if (!(nodeStorage instanceof AbstractAssembledCompound) || nodeStorage.delimited === undefined || node.rawFactoryName === undefined) continue;
-		const { open, close, excluded, nodeKinds } = nodeStorage.delimited;
+		const { open, close, excluded, excludedEnds, nodeKinds } = nodeStorage.delimited;
 		const constName = delimitedSpecName(node.rawFactoryName);
 		leafReConsts.set(delimitedKey(kind), constName);
 		const fields = [
 			`kind: ${asciiJson(kind)}`,
 			`id: ${factoryTypeDiscriminant(kind, nodeMap, kindEntries)}`,
-			`excluded: /[${charClassSource(excluded)}]/u`,
+			`excluded: ${regexLiteral(new RegExp([`[${charClassSource(excluded)}]`, ...excludedEnds.map((end) => `${escapeRegexLiteral(end)}$`)].join('|'), 'u'))}`,
 			...(open.text === undefined ? [] : [`open: ${asciiJson(open.text)}`]),
 			...(close.text === undefined ? [] : [`close: ${asciiJson(close.text)}`]),
 			`host: ${asciiJson(delimitedHost(kind, nodeMap, triviaKinds))}`,
@@ -285,7 +295,7 @@ function buildLeafReConsts(
 	const reserved = (nodeMap.reservedWordsets.global ?? []).filter((text) => !relaxed.has(text));
 	const leafReserved = nodeMap.wordLeafReserved ?? [];
 	if (word?.rawFactoryName) {
-		const typeName = `_ReservedWord_${word.rawFactoryName}`;
+		const typeName = reservedWordTypeName(word.rawFactoryName);
 		const sameAsGlobal = leafReserved.length === reserved.length && leafReserved.every((text) => reserved.includes(text));
 		const emitGuard = (testName: string, words: readonly string[]): void => {
 			for (const kind of wordLeafKinds(nodeMap)) {
@@ -321,6 +331,13 @@ function buildLeafReConsts(
 			leafReConsts.set(slotGuardKey(kind, slot), constName);
 			declare(constName, literal);
 		}
+	}
+	for (const [kind, node] of nodeMap.nodes) {
+		const pattern = node.rawFactoryName === undefined ? undefined : followedBy(node);
+		if (pattern === undefined) continue;
+		const constName = `_followingRe_${node.rawFactoryName!}`;
+		leafReConsts.set(followedByKey(kind), constName);
+		declare(constName, regexLiteral(leadingRegex(kind, pattern)));
 	}
 	return leafReConsts;
 }
@@ -468,7 +485,7 @@ export namespace factory {
 		const { nodeMap } = ctx;
 		const patternLeaf = (leaf: AssembledPattern | AssembledAlias<AssembledPattern>): string | undefined => {
 			const guards = buildLeafGuards(leaf, leafReConsts);
-			const shape = numericLeafShape(leaf.kind, leaf);
+			const shape = leafNumberShape(leaf);
 			if (shape !== undefined) guards.unshift(`text = numberText(${numberTextArgs(shape)}, text);`);
 			const reservedType = leafReConsts.get(reservedTypeKey(leaf.kind));
 			const reservedGuard = leafReConsts.get(reservedGuardKey(leaf.kind));
@@ -548,7 +565,7 @@ function leafTextParams(node: AssembledNode): Parameter[] {
 }
 
 function leafTextType(node: AssembledNode): string {
-	const shape = numericLeafShape(node.kind, node);
+	const shape = leafNumberShape(node);
 	return shape === undefined ? 'string' : `string | ${numberInputType(shape)}`;
 }
 
@@ -568,6 +585,13 @@ function buildLeafGuards(node: { kind: string; textPattern?: string }, leafReCon
 	}
 	if (reConst) guards.push(`if (!${reConst}.test(text)) ${patternMismatchThrow(node.kind, 'text')}`);
 	return guards;
+}
+
+const reservedWordTypeName = (wordFactory: string): string => `_ReservedWord_${wordFactory}`;
+
+export function reservedWordTypeOf(node: { readonly kind: string }, nodeMap: NodeMap): string | undefined {
+	const word = nodeMap.word ? nodeMap.nodes.get(nodeMap.word)?.rawFactoryName : undefined;
+	return word === undefined || !wordLeafGuarded(nodeMap) || !wordLeafKinds(nodeMap).includes(node.kind) ? undefined : reservedWordTypeName(word);
 }
 
 function wordLeafGuarded(nodeMap: NodeMap): boolean {
@@ -1129,7 +1153,7 @@ function fieldCarryingBuiltTypeSurface(
 }
 
 function ownTextContentType(leaf: OwnTextLeaf): string {
-	const shape = numericSlotShape(leaf.slot);
+	const shape = slotNumberShape(leaf.slot);
 	return shape === undefined ? 'string' : `string | ${numberInputType(shape)}`;
 }
 
@@ -1219,7 +1243,7 @@ export function constructionFieldElementType(
 	const spelled = buildableSpellingType(f);
 	if (spelled !== undefined) return spelled;
 	const type = withAdmittedTypes(fieldElementType(f, nodeMap, kindEntries, narrowing), f, nodeMap, kindEntries);
-	const shape = numericSlotShape(f);
+	const shape = slotNumberShape(f);
 	return shape === undefined ? type : `${type} | ${numberInputType(shape)}`;
 }
 
@@ -1690,7 +1714,7 @@ function resolveConfigFactorySurface(
 	}
 	if (singleField) {
 		const baseType = constructionChildElementType({ children: [singleField] }, nodeMap, kindEntries);
-		const singleShape = numericSlotShape(singleField);
+		const singleShape = slotNumberShape(singleField);
 		const withNumber = (type: string): string => (singleShape === undefined ? type : `${type} | ${numberInputType(singleShape)}`);
 		const elemType = withNumber(baseType);
 		const directOptional = !isRequired(singleField) || holdsFixedText(singleField);
@@ -2717,9 +2741,9 @@ function fieldCarryingFactoryText(
 		ownText === undefined
 			? [signature]
 			: [
-					numericSlotShape(ownText.slot) === undefined
+					slotNumberShape(ownText.slot) === undefined
 						? `${exportKw}function ${fn}(content: ${ownTextContentType(ownText)}, affix?: true): ${builtName};`
-						: numericLiteralSignature(fn, numericSlotShape(ownText.slot)!, 'content', builtName).replace(/\): /, ', affix?: true): '),
+						: numericLiteralSignature(fn, slotNumberShape(ownText.slot)!, 'content', builtName).replace(/\): /, ', affix?: true): '),
 					`${exportKw}function ${fn}(text: ${ownText.spelledType}, affix: false): ${builtName};`,
 					`${exportKw}function ${fn}(input: ${ownTextContentType(ownText)}, affix: boolean = true): ${builtName} {`
 				];
@@ -2767,7 +2791,7 @@ function fieldCarryingFactoryText(
 	}
 	const slotHeads = new Map<string, readonly string[]>();
 	for (const f of slotsToEmit) {
-		const shape = numericSlotShape(f);
+		const shape = slotNumberShape(f);
 		const source =
 			registeredSet.has(f)
 				? registeredSlotSource(node, f, singleField === undefined && spreadFacts === null, nodeMap, kindEntries)
@@ -2785,6 +2809,11 @@ function fieldCarryingFactoryText(
 				`  if (${present}typeof ${f.storageKey} !== 'string') ${textTypeMismatchThrow(label, f.storageKey)}`,
 				`  if (${present}!${guard}.test(${f.storageKey})) ${patternMismatchThrow(label, f.storageKey)}`
 			);
+		}
+		const following = leafReConsts.get(followedByKey(node.kind));
+		if (following !== undefined) {
+			const [opening] = (nodeStorage as AbstractAssembledCompound).fullForm!.open.texts;
+			head.push(`  if (!${following}.test(nodeText(${f.storageKey}) ?? '')) throw new Error(\`${node.kind}: \${JSON.stringify(nodeText(${f.storageKey}) ?? '')} cannot follow ${asciiJson(opening!)}\`);`);
 		}
 		dataHead.push(...head);
 		slotHeads.set(f.storageKey, head);
@@ -4208,7 +4237,7 @@ export class FactoryEmitter implements CodegenEmitter<string> {
 		lines.push(`import type { ${SITTIR_TYPES_IMPORT_CANDIDATES.join(', ')} } from '@sittir/types';`);
 		if (hasDelimited(nodeMap)) lines.push(`import type { DelimitedSpec } from '@sittir/common/utils';`);
 		lines.push(`import type { ${OBJECT_MEMBER_TYPES.join(', ')} } from '@sittir/common/utils';`);
-		const utilsImports = ['currentHandle', 'admitChildren', ...(hasDelimited(nodeMap) ? ['checkDelimited'] : []), ...(anyShapes(nodeMap, kindEntries) ? ['hasSlot'] : []), ...(anyOptionsOnlyRoutes(nodeMap, kindEntries) ? ['isNodeValue'] : []),...seatedSetterImports(config, kindEntries), 'rebuilt', 'refuseJSON', 'nodeEquals', 'RECEIVER', ...OBJECT_MEMBER_VALUES, ...triviaInnerImports(config), 'describeValue', 'restItems', ...blankArmImports(nodeMap), ...spelledReadImports(nodeMap), ...(usesElementWrap ? ['toElement'] : []), ...storageCoercionImports];
+		const utilsImports = ['currentHandle', 'admitChildren', ...(hasDelimited(nodeMap) ? ['checkDelimited'] : []), ...([...nodeMap.nodes.values()].some((node) => followedBy(node) !== undefined) ? ['nodeText'] : []), ...(anyShapes(nodeMap, kindEntries) ? ['hasSlot'] : []), ...(anyOptionsOnlyRoutes(nodeMap, kindEntries) ? ['isNodeValue'] : []),...seatedSetterImports(config, kindEntries), 'rebuilt', 'refuseJSON', 'nodeEquals', 'RECEIVER', ...OBJECT_MEMBER_VALUES, ...triviaInnerImports(config), 'describeValue', 'restItems', ...blankArmImports(nodeMap), ...spelledReadImports(nodeMap), ...(usesElementWrap ? ['toElement'] : []), ...storageCoercionImports];
 		const utilsImportAt = lines.length;
 		lines.push(utilsImportLine(utilsImports));
 		lines.push('');
@@ -4376,7 +4405,7 @@ export class FactoryEmitter implements CodegenEmitter<string> {
 			GENERATED_HEADER,
 			'',
 			"import type * as O from '../objects/build.js';",
-			`import { ${['dispatched', 'engineBuilders', ...(placers.some((placer) => placer.includes('hasLeading(')) ? ['hasLeading'] : [])].join(', ')} } from '@sittir/common/utils';`,
+			`import { ${['dispatched', 'engineBuilders', ...['hasLeading', 'withSidesOf'].filter((helper) => placers.some((placer) => placer.includes(`${helper}(`)))].join(', ')} } from '@sittir/common/utils';`,
 			...(placers.length === 0 ? [] : ["import { TSKindId } from '../kinds.js';"]),
 			'',
 			"export type * from '../objects/build.js';",

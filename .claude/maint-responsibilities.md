@@ -4,7 +4,7 @@ sittir-maint watches CI, the open PRs, the disk, memory and the worktrees, and r
 
 ## 1. What others do
 
-- **Merging** is sittir-brainstorm's, on the user's word.
+- **Merging** is sittir-brainstorm's, on the user's word; sittir-design coordinates the merges of the PRs Codex works on (peers rule 25), and gets the CI reports on them.
 - **A plan's ticks and Status line** are kept by the session that carries the plan (peers rule 4).
 - **The backlog board** is kept by the owners of its entries and sittir-brainstorm.
 - **Rulings** are written into the specs by sittir-brainstorm.

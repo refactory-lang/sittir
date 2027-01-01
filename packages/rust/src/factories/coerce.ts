@@ -16,7 +16,15 @@ import type {
 	RefusingInput,
 	FoldItems,
 	FoldGiven,
-	FoldBuilt
+	FoldBuilt,
+	NameTextHeld,
+	NamesHeld,
+	NamesInParts,
+	LeafLiteral,
+	NamesFromText,
+	NoMoreNames,
+	SeveralNames,
+	SpreadNames
 } from '@sittir/types';
 import {
 	configArguments,
@@ -28,6 +36,7 @@ import {
 	isNodeValue,
 	isWrapperConfig,
 	listStorage,
+	nameOfParts,
 	numberRefusal,
 	restItems,
 	taggedContent,
@@ -12941,6 +12950,37 @@ export function coerceToIdentifier(input: T.Identifier.Loose): ReturnType<typeof
 	return F.buildIdentifier(input as Parameters<typeof F.buildIdentifier>[0]);
 }
 
+export function coerceNamesToIdentifier<A extends SeveralNames<T.Identifier.Loose>>(
+	...names: A
+): FoldBuilt<
+	NamesHeld<A, 'qualifier', 'name', TSKindId.QualifiedIdentifier, T.FoldFacts>,
+	TSKindId.QualifiedIdentifier,
+	T.FoldFacts
+>;
+
+export function coerceNamesToIdentifier<A extends NamesFromText<T.Identifier.Loose>>(
+	...names: A & SpreadNames<A>
+): ReturnType<typeof F.buildIdentifier> | T.QualifiedIdentifier.Bound;
+
+export function coerceNamesToIdentifier<const W extends string>(
+	text: W,
+	...none: NoMoreNames<never>[]
+): LeafLiteral<T.Identifier.Bound['$type'], W>;
+
+export function coerceNamesToIdentifier(
+	text: T.Identifier.Loose,
+	...more: unknown[]
+): ReturnType<typeof F.buildIdentifier> | T.QualifiedIdentifier.Bound {
+	if (more.length > 0)
+		return nameOfParts(
+			'Identifier',
+			[text, ...more],
+			[TSKindId.SelfModule, TSKindId.Super, TSKindId.Crate, TSKindId.Identifier],
+			(qualifier, name) => coerceToQualifiedIdentifier({ qualifier: qualifier, name: name } as never)
+		);
+	return F.buildIdentifier(text as string);
+}
+
 export function coerceToShebang<const A extends [input: T.Shebang.Loose]>(
 	...input: A & RefusingArgument<A, T.Shebang.Loose>
 ): ReturnType<typeof F.buildShebang>;
@@ -16089,10 +16129,27 @@ export function coerceToSelfModule(_input?: T.SelfModule.Loose): typeof F.buildS
 }
 
 export function coerceToQualifiedIdentifier<const I extends T.QualifiedIdentifier.Loose>(
-	input: I & RefuseUndeclared<I, T.QualifiedIdentifier.Loose>
-): FoldBuilt<FoldGiven<I, TSKindId.QualifiedIdentifier, 'name'>, TSKindId.QualifiedIdentifier, T.FoldFacts>;
+	input: I & RefuseUndeclared<I, T.QualifiedIdentifier.Loose | NamesInParts<'::', 2, number>>
+): FoldBuilt<
+	FoldGiven<
+		NameTextHeld<I, '::', 'qualifier', 'name', TSKindId.QualifiedIdentifier, T.FoldFacts>,
+		TSKindId.QualifiedIdentifier,
+		'name'
+	>,
+	TSKindId.QualifiedIdentifier,
+	T.FoldFacts
+>;
 
 export function coerceToQualifiedIdentifier(input: T.QualifiedIdentifier.Loose): T.QualifiedIdentifier.Bound {
+	if (typeof input === 'string') {
+		const _at = input.lastIndexOf('::');
+		if (_at === -1) return _refuse(input, 'QualifiedIdentifier', "a name with '::' in it");
+		const _left = input.slice(0, _at);
+		input = {
+			qualifier: _at === 0 ? undefined : _left.includes('::') ? coerceToQualifiedIdentifier(_left) : _left,
+			name: input.slice(_at + 2)
+		} as never;
+	}
 	let _cfg = input as T.QualifiedIdentifier.LooseConfig;
 	if (!_isConfig(input)) {
 		if (isNodeOfKind(input, TSKindId.QualifiedIdentifier))

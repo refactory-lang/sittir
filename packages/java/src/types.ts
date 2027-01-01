@@ -12,6 +12,7 @@ import type {
 	KeywordNs,
 	LayoutNs,
 	LeafNs,
+	NameArgs,
 	Terminal,
 	NonEmptyArray,
 	TwoOrMoreArray,
@@ -61,6 +62,7 @@ export { TSKindId } from './kinds.js';
 import type * as T from './types-internal.js';
 import type { KindMembers } from './is.js';
 import type { ir } from './ir.js';
+import type * as F$ from './factories/raw.js';
 export type LeafScalarMap = {
 	[TSKindId.True]: true;
 	[TSKindId.False]: false;
@@ -2442,6 +2444,9 @@ export interface CastExpression {
 			| SwitchExpression
 			| LambdaExpression;
 	};
+	readonly __looseHints__?: {
+		readonly type: ScopedIdentifier;
+	};
 	readonly __bareNodes__?: {
 		readonly type: never;
 		readonly expression: _N3;
@@ -2458,6 +2463,7 @@ export interface CastExpression {
 		readonly type: SlotHint<NonNullable<T.CastExpression.Config>['type']>;
 		readonly expression: SlotHint<NonNullable<T.CastExpression.Config>['expression']>;
 		readonly $placed: {
+			readonly type: PlacedHint<T.CastExpression.LooseConfig['type'], never, never>;
 			readonly expression: PlacedHint<T.CastExpression.LooseConfig['expression'], never, never>;
 		};
 	};
@@ -2719,6 +2725,9 @@ export interface InstanceofExpression {
 			| TypePattern
 			| RecordPattern;
 	};
+	readonly __looseHints__?: {
+		readonly right: ScopedIdentifier;
+	};
 	readonly __bareNodes__?: {
 		readonly left: _N2;
 		readonly right: never;
@@ -2736,6 +2745,7 @@ export interface InstanceofExpression {
 		readonly right: SlotHint<NonNullable<T.InstanceofExpression.Config>['right']>;
 		readonly $placed: {
 			readonly left: PlacedHint<T.InstanceofExpression.LooseConfig['left'], never, never>;
+			readonly right: PlacedHint<T.InstanceofExpression.LooseConfig['right'], never, never>;
 		};
 	};
 	readonly __draftSlots__?: DraftSlots<InstanceofExpression>;
@@ -3018,6 +3028,9 @@ export interface ClassLiteral {
 			  >
 			| UnannotatedType;
 	};
+	readonly __looseHints__?: {
+		readonly type: ScopedIdentifier;
+	};
 	readonly __bareNodes__?: {
 		readonly type: never;
 	};
@@ -3029,6 +3042,9 @@ export interface ClassLiteral {
 	};
 	readonly __slotHints__?: {
 		readonly type: SlotHint<NonNullable<T.UnannotatedType | TSKindId.VoidType>>;
+		readonly $placed: {
+			readonly type: PlacedHint<T.ClassLiteral.LooseConfig['type'], never, never>;
+		};
 	};
 	readonly __draftSlots__?: DraftSlots<ClassLiteral>;
 	readonly type: () => UnannotatedType | TSKindId.VoidType;
@@ -3100,6 +3116,7 @@ export interface UnqualifiedObjectCreationExpression {
 			| Type
 			| Wildcard
 		>;
+		readonly callee: ScopedIdentifier;
 		readonly arguments: readonly (
 			| KindEnum<
 					'true' | 'false' | 'null' | 'this',
@@ -3159,6 +3176,7 @@ export interface UnqualifiedObjectCreationExpression {
 				never
 			>;
 			readonly attributes: PlacedHint<T.UnqualifiedObjectCreationExpression.LooseConfig['attributes'], never, never>;
+			readonly callee: PlacedHint<T.UnqualifiedObjectCreationExpression.LooseConfig['callee'], never, never>;
 			readonly arguments: PlacedHint<T.UnqualifiedObjectCreationExpression.LooseConfig['arguments'], _N5, never>;
 			readonly body: PlacedHint<T.UnqualifiedObjectCreationExpression.LooseConfig['body'], _N11, never>;
 		};
@@ -3458,6 +3476,7 @@ export interface MethodReference {
 		readonly method: KindEnum<'new', TSKindId.NewKeyword> | Identifier;
 	};
 	readonly __looseHints__?: {
+		readonly object: ScopedIdentifier;
 		readonly type_arguments?: NonEmptyArray<
 			| KindEnum<
 					'byte' | 'short' | 'int' | 'long' | 'char' | 'float' | 'double' | 'boolean',
@@ -3544,6 +3563,9 @@ export interface TypeArguments {
 			| Wildcard
 		)[];
 	};
+	readonly __looseHints__?: {
+		readonly element?: readonly (Type | Wildcard | ScopedIdentifier)[];
+	};
 	readonly __bareNodes__?: {
 		readonly element: never;
 	};
@@ -3555,6 +3577,9 @@ export interface TypeArguments {
 	};
 	readonly __slotHints__?: {
 		readonly elements: SlotHint<(T.Type | T.Wildcard)[], false, true>;
+		readonly $placed: {
+			readonly elements: PlacedHint<T.TypeArguments.LooseConfig['elements'], never, never>;
+		};
 	};
 	readonly __draftSlots__?: DraftSlots<TypeArguments>;
 	readonly elements: () => readonly (Type | Wildcard)[];
@@ -3724,6 +3749,9 @@ export interface TypePattern {
 			  >
 			| Type;
 	};
+	readonly __looseHints__?: {
+		readonly type: ScopedIdentifier;
+	};
 	readonly __bareNodes__?: {
 		readonly type: never;
 	};
@@ -3739,6 +3767,9 @@ export interface TypePattern {
 		readonly final: SlotHint<NonNullable<T.TypePattern.Config>['final'], true>;
 		readonly type: SlotHint<NonNullable<T.TypePattern.Config>['type']>;
 		readonly name: SlotHint<T.Identifier>;
+		readonly $placed: {
+			readonly type: PlacedHint<T.TypePattern.LooseConfig['type'], never, never>;
+		};
 	};
 	readonly __draftSlots__?: DraftSlots<TypePattern>;
 	readonly final: () => boolean;
@@ -4311,6 +4342,7 @@ export interface CatchFormalParameter {
 			| MarkerAnnotation
 			| Annotation
 		>;
+		readonly type: ScopedIdentifier;
 		readonly dimensions?: NonEmptyArray<Dimension>;
 	};
 	readonly __bareNodes__?: {
@@ -4338,6 +4370,7 @@ export interface CatchFormalParameter {
 		readonly dimensions: SlotHint<NonNullable<T.CatchFormalParameter.Config>['dimensions'], true>;
 		readonly $placed: {
 			readonly modifiers: PlacedHint<T.CatchFormalParameter.LooseConfig['modifiers'], _N21, never>;
+			readonly type: PlacedHint<T.CatchFormalParameter.LooseConfig['type'], never, never>;
 			readonly dimensions: PlacedHint<T.CatchFormalParameter.LooseConfig['dimensions'], never, never>;
 		};
 		readonly $listSlots: {
@@ -6002,6 +6035,9 @@ export interface TypeBound {
 			| Type
 		>;
 	};
+	readonly __looseHints__?: {
+		readonly type: NonEmptyArray<Type | ScopedIdentifier>;
+	};
 	readonly __bareNodes__?: {
 		readonly type: never;
 	};
@@ -6013,6 +6049,9 @@ export interface TypeBound {
 	};
 	readonly __slotHints__?: {
 		readonly types: SlotHint<NonEmptyArray<T.Type>, false, true>;
+		readonly $placed: {
+			readonly types: PlacedHint<T.TypeBound.LooseConfig['types'], never, never>;
+		};
 	};
 	readonly __draftSlots__?: DraftSlots<TypeBound>;
 	readonly types: () => NonEmptyArray<Type>;
@@ -6039,6 +6078,9 @@ export interface Superclass {
 			  >
 			| Type;
 	};
+	readonly __looseHints__?: {
+		readonly type: ScopedIdentifier;
+	};
 	readonly __bareNodes__?: {
 		readonly type: never;
 	};
@@ -6050,6 +6092,9 @@ export interface Superclass {
 	};
 	readonly __slotHints__?: {
 		readonly type: SlotHint<NonNullable<T.Type>>;
+		readonly $placed: {
+			readonly type: PlacedHint<T.Superclass.LooseConfig['type'], never, never>;
+		};
 	};
 	readonly __draftSlots__?: DraftSlots<Superclass>;
 	readonly type: () => Type;
@@ -6127,6 +6172,9 @@ export interface TypeList {
 			| Type
 		>;
 	};
+	readonly __looseHints__?: {
+		readonly type: NonEmptyArray<Type | ScopedIdentifier>;
+	};
 	readonly __bareNodes__?: {
 		readonly type: never;
 	};
@@ -6138,6 +6186,9 @@ export interface TypeList {
 	};
 	readonly __slotHints__?: {
 		readonly types: SlotHint<NonEmptyArray<T.Type>, false, true>;
+		readonly $placed: {
+			readonly types: PlacedHint<T.TypeList.LooseConfig['types'], never, never>;
+		};
 	};
 	readonly __draftSlots__?: DraftSlots<TypeList>;
 	readonly types: () => NonEmptyArray<Type>;
@@ -6548,6 +6599,7 @@ export interface FieldDeclaration {
 			| MarkerAnnotation
 			| Annotation
 		>;
+		readonly type: ScopedIdentifier;
 	};
 	readonly __bareNodes__?: {
 		readonly modifiers: _N20;
@@ -6572,6 +6624,7 @@ export interface FieldDeclaration {
 		readonly declarators: SlotHint<NonEmptyArray<T.VariableDeclarator>, false, true>;
 		readonly $placed: {
 			readonly modifiers: PlacedHint<T.FieldDeclaration.LooseConfig['modifiers'], _N21, never>;
+			readonly type: PlacedHint<T.FieldDeclaration.LooseConfig['type'], never, never>;
 			readonly declarators: PlacedHint<T.FieldDeclaration.LooseConfig['declarators'], _N17, _N17>;
 		};
 		readonly $listSlots: {
@@ -7008,6 +7061,7 @@ export interface AnnotationTypeElementDeclaration {
 			| MarkerAnnotation
 			| Annotation
 		>;
+		readonly return_type: ScopedIdentifier;
 		readonly dimensions?: NonEmptyArray<Dimension>;
 		readonly default_value?: BareArray<ElementValueArrayInitializer, 'element_values'> | readonly [];
 	};
@@ -7039,6 +7093,7 @@ export interface AnnotationTypeElementDeclaration {
 		readonly defaultValue: SlotHint<NonNullable<T.AnnotationTypeElementDeclaration.Config>['defaultValue'], true>;
 		readonly $placed: {
 			readonly modifiers: PlacedHint<T.AnnotationTypeElementDeclaration.LooseConfig['modifiers'], _N21, never>;
+			readonly returnType: PlacedHint<T.AnnotationTypeElementDeclaration.LooseConfig['returnType'], never, never>;
 			readonly dimensions: PlacedHint<T.AnnotationTypeElementDeclaration.LooseConfig['dimensions'], never, never>;
 			readonly defaultValue: PlacedHint<T.AnnotationTypeElementDeclaration.LooseConfig['defaultValue'], never, never>;
 		};
@@ -7399,6 +7454,7 @@ export interface ConstantDeclaration {
 			| MarkerAnnotation
 			| Annotation
 		>;
+		readonly type: ScopedIdentifier;
 	};
 	readonly __bareNodes__?: {
 		readonly modifiers: _N20;
@@ -7423,6 +7479,7 @@ export interface ConstantDeclaration {
 		readonly declarators: SlotHint<NonEmptyArray<T.VariableDeclarator>, false, true>;
 		readonly $placed: {
 			readonly modifiers: PlacedHint<T.ConstantDeclaration.LooseConfig['modifiers'], _N21, never>;
+			readonly type: PlacedHint<T.ConstantDeclaration.LooseConfig['type'], never, never>;
 			readonly declarators: PlacedHint<T.ConstantDeclaration.LooseConfig['declarators'], _N17, _N17>;
 		};
 		readonly $listSlots: {
@@ -7571,6 +7628,9 @@ export interface AnnotatedType {
 			  >
 			| UnannotatedType;
 	};
+	readonly __looseHints__?: {
+		readonly type: ScopedIdentifier;
+	};
 	readonly __bareNodes__?: {
 		readonly attributes: _N0;
 		readonly type: never;
@@ -7587,6 +7647,7 @@ export interface AnnotatedType {
 		readonly type: SlotHint<NonNullable<T.AnnotatedType.Config>['type']>;
 		readonly $placed: {
 			readonly attributes: PlacedHint<T.AnnotatedType.LooseConfig['attributes'], never, never>;
+			readonly type: PlacedHint<T.AnnotatedType.LooseConfig['type'], never, never>;
 		};
 	};
 	readonly __draftSlots__?: DraftSlots<AnnotatedType>;
@@ -7609,6 +7670,9 @@ export interface ScopedTypeIdentifier {
 		readonly _qualifier: 'qualifier';
 		readonly _name: 'name';
 	};
+	readonly __looseHints__?: {
+		readonly qualifier: ScopedIdentifier;
+	};
 	readonly __bareNodes__?: {
 		readonly qualifier: never;
 		readonly name: never;
@@ -7626,6 +7690,9 @@ export interface ScopedTypeIdentifier {
 		readonly name: SlotHint<
 			T.Identifier | { readonly $type: TSKindId.AnnotatedType; readonly type: () => T.Identifier }
 		>;
+		readonly $placed: {
+			readonly qualifier: PlacedHint<T.ScopedTypeIdentifier.LooseConfig['qualifier'], never, never>;
+		};
 	};
 	readonly __draftSlots__?: DraftSlots<ScopedTypeIdentifier>;
 	readonly qualifier: () => Identifier | ScopedTypeIdentifier | GenericType;
@@ -7654,6 +7721,7 @@ export interface GenericType {
 		readonly type_arguments: TypeArguments;
 	};
 	readonly __looseHints__?: {
+		readonly type: ScopedIdentifier;
 		readonly type_arguments: readonly (
 			| KindEnum<
 					'byte' | 'short' | 'int' | 'long' | 'char' | 'float' | 'double' | 'boolean',
@@ -7688,6 +7756,7 @@ export interface GenericType {
 		readonly type: SlotHint<T.Identifier | T.ScopedTypeIdentifier>;
 		readonly typeArguments: SlotHint<NonNullable<T.GenericType.Config>['typeArguments']>;
 		readonly $placed: {
+			readonly type: PlacedHint<T.GenericType.LooseConfig['type'], never, never>;
 			readonly typeArguments: PlacedHint<T.GenericType.LooseConfig['typeArguments'], _N10, _N10>;
 		};
 		readonly $listSlots: {
@@ -7722,6 +7791,9 @@ export interface ArrayType {
 			  >
 			| UnannotatedType;
 	};
+	readonly __looseHints__?: {
+		readonly element: ScopedIdentifier;
+	};
 	readonly __bareNodes__?: {
 		readonly element: never;
 		readonly attributes: _N0;
@@ -7737,6 +7809,7 @@ export interface ArrayType {
 		readonly element: SlotHint<NonNullable<T.ArrayType.Config>['element']>;
 		readonly attributes: SlotHint<(T.MarkerAnnotation | T.Annotation)[], true, true>;
 		readonly $placed: {
+			readonly element: PlacedHint<T.ArrayType.LooseConfig['element'], never, never>;
 			readonly attributes: PlacedHint<T.ArrayType.LooseConfig['attributes'], never, never>;
 		};
 	};
@@ -7837,6 +7910,7 @@ export interface FormalParameter {
 			| MarkerAnnotation
 			| Annotation
 		>;
+		readonly type: ScopedIdentifier;
 		readonly dimensions?: NonEmptyArray<Dimension>;
 	};
 	readonly __bareNodes__?: {
@@ -7864,6 +7938,7 @@ export interface FormalParameter {
 		readonly dimensions: SlotHint<NonNullable<T.FormalParameter.Config>['dimensions'], true>;
 		readonly $placed: {
 			readonly modifiers: PlacedHint<T.FormalParameter.LooseConfig['modifiers'], _N21, never>;
+			readonly type: PlacedHint<T.FormalParameter.LooseConfig['type'], never, never>;
 			readonly dimensions: PlacedHint<T.FormalParameter.LooseConfig['dimensions'], never, never>;
 		};
 		readonly $listSlots: {
@@ -7903,6 +7978,9 @@ export interface ReceiverParameter {
 			  >
 			| UnannotatedType;
 	};
+	readonly __looseHints__?: {
+		readonly type: ScopedIdentifier;
+	};
 	readonly __bareNodes__?: {
 		readonly attributes: _N0;
 		readonly type: never;
@@ -7923,6 +8001,7 @@ export interface ReceiverParameter {
 		readonly qualifier: SlotHint<T.Identifier | T.ScopedIdentifier, true>;
 		readonly $placed: {
 			readonly attributes: PlacedHint<T.ReceiverParameter.LooseConfig['attributes'], never, never>;
+			readonly type: PlacedHint<T.ReceiverParameter.LooseConfig['type'], never, never>;
 		};
 	};
 	readonly __draftSlots__?: DraftSlots<ReceiverParameter>;
@@ -7993,6 +8072,7 @@ export interface SpreadParameter {
 			| MarkerAnnotation
 			| Annotation
 		>;
+		readonly type: ScopedIdentifier;
 	};
 	readonly __bareNodes__?: {
 		readonly modifiers: _N20;
@@ -8019,6 +8099,7 @@ export interface SpreadParameter {
 		readonly name: SlotHint<T.Identifier>;
 		readonly $placed: {
 			readonly modifiers: PlacedHint<T.SpreadParameter.LooseConfig['modifiers'], _N21, never>;
+			readonly type: PlacedHint<T.SpreadParameter.LooseConfig['type'], never, never>;
 			readonly attributes: PlacedHint<T.SpreadParameter.LooseConfig['attributes'], never, never>;
 		};
 		readonly $listSlots: {
@@ -8054,6 +8135,9 @@ export interface Throws {
 			| Type
 		>;
 	};
+	readonly __looseHints__?: {
+		readonly type: NonEmptyArray<Type | ScopedIdentifier>;
+	};
 	readonly __bareNodes__?: {
 		readonly type: never;
 	};
@@ -8065,6 +8149,9 @@ export interface Throws {
 	};
 	readonly __slotHints__?: {
 		readonly types: SlotHint<NonEmptyArray<T.Type>, false, true>;
+		readonly $placed: {
+			readonly types: PlacedHint<T.Throws.LooseConfig['types'], never, never>;
+		};
 	};
 	readonly __draftSlots__?: DraftSlots<Throws>;
 	readonly types: () => NonEmptyArray<Type>;
@@ -8130,6 +8217,7 @@ export interface LocalVariableDeclaration {
 			| MarkerAnnotation
 			| Annotation
 		>;
+		readonly type: ScopedIdentifier;
 	};
 	readonly __bareNodes__?: {
 		readonly modifiers: _N20;
@@ -8154,6 +8242,7 @@ export interface LocalVariableDeclaration {
 		readonly declarators: SlotHint<NonEmptyArray<T.VariableDeclarator>, false, true>;
 		readonly $placed: {
 			readonly modifiers: PlacedHint<T.LocalVariableDeclaration.LooseConfig['modifiers'], _N21, never>;
+			readonly type: PlacedHint<T.LocalVariableDeclaration.LooseConfig['type'], never, never>;
 			readonly declarators: PlacedHint<T.LocalVariableDeclaration.LooseConfig['declarators'], _N17, _N17>;
 		};
 		readonly $listSlots: {
@@ -8250,6 +8339,7 @@ export interface MethodDeclaration {
 			| Annotation
 		>;
 		readonly type_parameters?: NonEmptyArray<TypeParameter>;
+		readonly return_type: ScopedIdentifier;
 		readonly parameters: BareArray<FormalParametersElements, 'item'> | readonly [];
 		readonly dimensions?: NonEmptyArray<Dimension>;
 		readonly thrown?: NonEmptyArray<
@@ -8308,6 +8398,7 @@ export interface MethodDeclaration {
 			readonly modifiers: PlacedHint<T.MethodDeclaration.LooseConfig['modifiers'], _N21, never>;
 			readonly typeParameters: PlacedHint<T.MethodDeclaration.LooseConfig['typeParameters'], never, never>;
 			readonly attributes: PlacedHint<T.MethodDeclaration.LooseConfig['attributes'], never, never>;
+			readonly returnType: PlacedHint<T.MethodDeclaration.LooseConfig['returnType'], never, never>;
 			readonly parameters: PlacedHint<T.MethodDeclaration.LooseConfig['parameters'], never, never>;
 			readonly dimensions: PlacedHint<T.MethodDeclaration.LooseConfig['dimensions'], never, never>;
 			readonly thrown: PlacedHint<T.MethodDeclaration.LooseConfig['thrown'], _N10, _N10>;
@@ -8724,6 +8815,10 @@ export interface WildcardBound {
 			  >
 			| Type;
 	};
+	readonly __looseHints__?: {
+		readonly upper_bound?: ScopedIdentifier;
+		readonly lower_bound?: ScopedIdentifier;
+	};
 	readonly __bareNodes__?: {
 		readonly upper_bound: never;
 		readonly lower_bound: never;
@@ -8739,6 +8834,10 @@ export interface WildcardBound {
 	readonly __slotHints__?: {
 		readonly upperBound: SlotHint<NonNullable<NonNullable<T.WildcardBound.Config>['upperBound']>>;
 		readonly lowerBound: SlotHint<NonNullable<NonNullable<T.WildcardBound.Config>['lowerBound']>>;
+		readonly $placed: {
+			readonly upperBound: PlacedHint<T.WildcardBound.LooseConfig['upperBound'], never, never>;
+			readonly lowerBound: PlacedHint<T.WildcardBound.LooseConfig['lowerBound'], never, never>;
+		};
 		readonly $clears: {
 			readonly upperBound: 'lowerBound';
 			readonly lowerBound: 'upperBound';
@@ -8935,6 +9034,7 @@ export interface EnhancedForVariable {
 			| MarkerAnnotation
 			| Annotation
 		>;
+		readonly type: ScopedIdentifier;
 		readonly dimensions?: NonEmptyArray<Dimension>;
 	};
 	readonly __bareNodes__?: {
@@ -8962,6 +9062,7 @@ export interface EnhancedForVariable {
 		readonly dimensions: SlotHint<NonNullable<T.EnhancedForVariable.Config>['dimensions'], true>;
 		readonly $placed: {
 			readonly modifiers: PlacedHint<T.EnhancedForVariable.LooseConfig['modifiers'], _N21, never>;
+			readonly type: PlacedHint<T.EnhancedForVariable.LooseConfig['type'], never, never>;
 			readonly dimensions: PlacedHint<T.EnhancedForVariable.LooseConfig['dimensions'], never, never>;
 		};
 		readonly $listSlots: {
@@ -8998,6 +9099,9 @@ export interface IntersectionType {
 			| Type
 		>;
 	};
+	readonly __looseHints__?: {
+		readonly types: TwoOrMoreArray<Type | ScopedIdentifier>;
+	};
 	readonly __bareNodes__?: {
 		readonly types: never;
 	};
@@ -9009,6 +9113,9 @@ export interface IntersectionType {
 	};
 	readonly __slotHints__?: {
 		readonly types: SlotHint<TwoOrMoreArray<T.Type>, false, true>;
+		readonly $placed: {
+			readonly types: PlacedHint<T.IntersectionType.LooseConfig['types'], never, never>;
+		};
 	};
 	readonly __draftSlots__?: DraftSlots<IntersectionType>;
 	readonly types: () => TwoOrMoreArray<Type>;
@@ -9036,6 +9143,9 @@ export interface UnionType {
 			| UnannotatedType
 		>;
 	};
+	readonly __looseHints__?: {
+		readonly types: TwoOrMoreArray<UnannotatedType | ScopedIdentifier>;
+	};
 	readonly __bareNodes__?: {
 		readonly types: never;
 	};
@@ -9047,6 +9157,9 @@ export interface UnionType {
 	};
 	readonly __slotHints__?: {
 		readonly types: SlotHint<TwoOrMoreArray<T.UnannotatedType>, false, true>;
+		readonly $placed: {
+			readonly types: PlacedHint<T.UnionType.LooseConfig['types'], never, never>;
+		};
 	};
 	readonly __draftSlots__?: DraftSlots<UnionType>;
 	readonly types: () => TwoOrMoreArray<UnannotatedType>;
@@ -9128,6 +9241,7 @@ export interface ArrayCreationExpressionSized {
 		readonly dimensions: Dimensions;
 	};
 	readonly __looseHints__?: {
+		readonly type: ScopedIdentifier;
 		readonly dimensions?: NonEmptyArray<Dimension>;
 	};
 	readonly __bareNodes__?: {
@@ -9151,6 +9265,7 @@ export interface ArrayCreationExpressionSized {
 		readonly dimensions: SlotHint<NonNullable<T.ArrayCreationExpressionSized.Config>['dimensions'], true>;
 		readonly $placed: {
 			readonly attributes: PlacedHint<T.ArrayCreationExpressionSized.LooseConfig['attributes'], never, never>;
+			readonly type: PlacedHint<T.ArrayCreationExpressionSized.LooseConfig['type'], never, never>;
 			readonly dimensions: PlacedHint<T.ArrayCreationExpressionSized.LooseConfig['dimensions'], never, never>;
 		};
 		readonly $listSlots: {
@@ -9198,6 +9313,7 @@ export interface ArrayCreationExpressionInitialized {
 		readonly value: ArrayInitializer;
 	};
 	readonly __looseHints__?: {
+		readonly type: ScopedIdentifier;
 		readonly dimensions: NonEmptyArray<Dimension>;
 		readonly value:
 			| NonEmptyArray<
@@ -9235,6 +9351,7 @@ export interface ArrayCreationExpressionInitialized {
 		readonly value: SlotHint<NonNullable<T.ArrayCreationExpressionInitialized.Config>['value']>;
 		readonly $placed: {
 			readonly attributes: PlacedHint<T.ArrayCreationExpressionInitialized.LooseConfig['attributes'], never, never>;
+			readonly type: PlacedHint<T.ArrayCreationExpressionInitialized.LooseConfig['type'], never, never>;
 			readonly dimensions: PlacedHint<T.ArrayCreationExpressionInitialized.LooseConfig['dimensions'], never, never>;
 			readonly value: PlacedHint<T.ArrayCreationExpressionInitialized.LooseConfig['value'], _N5, _N5>;
 		};
@@ -9880,6 +9997,7 @@ export interface ObjectCreationExpressionQualified {
 			| Type
 			| Wildcard
 		>;
+		readonly callee: ScopedIdentifier;
 		readonly arguments: readonly (
 			| KindEnum<
 					'true' | 'false' | 'null' | 'this',
@@ -9940,6 +10058,7 @@ export interface ObjectCreationExpressionQualified {
 			readonly object: PlacedHint<T.ObjectCreationExpressionQualified.LooseConfig['object'], never, never>;
 			readonly typeArguments: PlacedHint<T.ObjectCreationExpressionQualified.LooseConfig['typeArguments'], _N10, never>;
 			readonly attributes: PlacedHint<T.ObjectCreationExpressionQualified.LooseConfig['attributes'], never, never>;
+			readonly callee: PlacedHint<T.ObjectCreationExpressionQualified.LooseConfig['callee'], never, never>;
 			readonly arguments: PlacedHint<T.ObjectCreationExpressionQualified.LooseConfig['arguments'], _N5, _N5>;
 			readonly body: PlacedHint<T.ObjectCreationExpressionQualified.LooseConfig['body'], _N11, never>;
 		};
@@ -10043,6 +10162,7 @@ export interface ResourceDeclaration {
 			| MarkerAnnotation
 			| Annotation
 		>;
+		readonly type: ScopedIdentifier;
 		readonly dimensions?: NonEmptyArray<Dimension>;
 	};
 	readonly __bareNodes__?: {
@@ -10074,6 +10194,7 @@ export interface ResourceDeclaration {
 		readonly value: SlotHint<NonNullable<T.ResourceDeclaration.Config>['value']>;
 		readonly $placed: {
 			readonly modifiers: PlacedHint<T.ResourceDeclaration.LooseConfig['modifiers'], _N21, never>;
+			readonly type: PlacedHint<T.ResourceDeclaration.LooseConfig['type'], never, never>;
 			readonly dimensions: PlacedHint<T.ResourceDeclaration.LooseConfig['dimensions'], never, never>;
 			readonly value: PlacedHint<T.ResourceDeclaration.LooseConfig['value'], never, never>;
 		};
@@ -18053,7 +18174,13 @@ export interface MultilineStringFragmentNs extends LeafNs<
 	TSKindId.MultilineStringFragment
 > {}
 
-export interface IdentifierNs extends LeafNs<Identifier, string, Identifier.Bound, TSKindId.Identifier> {}
+export interface IdentifierNs extends LeafNs<
+	Identifier,
+	string,
+	Identifier.Bound,
+	TSKindId.Identifier,
+	NameArgs<Identifier | string, number, F$._ReservedWord_buildIdentifier>
+> {}
 
 export interface TextBlockWhiteSpaceNs extends LeafNs<
 	TextBlockWhiteSpace,
@@ -21466,7 +21593,7 @@ export namespace ScopedIdentifier {
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.ScopedIdentifier['$type']>;
 	}
-	export type Loose = LooseFor<TSKindId.ScopedIdentifier>;
+	export type Loose = LooseFor<TSKindId.ScopedIdentifier> | string;
 	export type LooseConfig = LooseConfigFor<TSKindId.ScopedIdentifier>;
 	export type BuildArgs = [config: ConfigOf<T.ScopedIdentifier>];
 	export type LooseArgs = [config: T.ScopedIdentifier.Loose];
@@ -21884,7 +22011,7 @@ export namespace ScopedTypeIdentifier {
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.ScopedTypeIdentifier['$type']>;
 	}
-	export type Loose = LooseFor<TSKindId.ScopedTypeIdentifier>;
+	export type Loose = LooseFor<TSKindId.ScopedTypeIdentifier> | string;
 	export type LooseConfig = LooseConfigFor<TSKindId.ScopedTypeIdentifier>;
 	export type BuildArgs = [config: ConfigOf<T.ScopedTypeIdentifier>];
 	export type LooseArgs = [config: T.ScopedTypeIdentifier.Loose];

@@ -12,6 +12,7 @@ import type {
 	KeywordNs,
 	LayoutNs,
 	LeafNs,
+	NameArgs,
 	Terminal,
 	NonEmptyArray,
 	TwoOrMoreArray,
@@ -63,6 +64,7 @@ export { TSKindId } from './kinds.js';
 import type * as T from './types-internal.js';
 import type { KindMembers } from './is.js';
 import type { ir } from './ir.js';
+import type * as F$ from './factories/raw.js';
 export type LeafScalarMap = {
 	[TSKindId.TrueKeyword]: true;
 	[TSKindId.FalseKeyword]: false;
@@ -17527,10 +17529,13 @@ export interface IntegerLiteralHex {
 		readonly _content: 'content';
 		readonly _suffix: 'suffix';
 	};
+	readonly __looseHints__?: {
+		readonly radix_prefix?: '0x' | '0X';
+	};
 	readonly __slotHints__?: {
-		readonly radixPrefix: SlotHint<'0x' | '0X'>;
 		readonly content: SlotHint<string | NumberBeside<TSKindId> | bigint>;
 		readonly suffix: SlotHint<'u' | 'U' | 'l' | 'L' | 'ul' | 'uL' | 'Ul' | 'UL' | 'lu' | 'lU' | 'Lu' | 'LU', true>;
+		readonly radixPrefix: SlotHint<'0x' | '0X'>;
 	};
 	readonly __draftSlots__?: DraftSlots<IntegerLiteralHex>;
 	readonly radixPrefix: () => '0x' | '0X';
@@ -17548,10 +17553,13 @@ export interface IntegerLiteralBinary {
 		readonly _content: 'content';
 		readonly _suffix: 'suffix';
 	};
+	readonly __looseHints__?: {
+		readonly radix_prefix?: '0b' | '0B';
+	};
 	readonly __slotHints__?: {
-		readonly radixPrefix: SlotHint<'0b' | '0B'>;
 		readonly content: SlotHint<string | NumberBeside<TSKindId> | bigint>;
 		readonly suffix: SlotHint<'u' | 'U' | 'l' | 'L' | 'ul' | 'uL' | 'Ul' | 'UL' | 'lu' | 'lU' | 'Lu' | 'LU', true>;
+		readonly radixPrefix: SlotHint<'0b' | '0B'>;
 	};
 	readonly __draftSlots__?: DraftSlots<IntegerLiteralBinary>;
 	readonly radixPrefix: () => '0b' | '0B';
@@ -17575,14 +17583,17 @@ export interface RealLiteralPoint {
 		readonly _exponent: 'exponent';
 		readonly _suffix: 'suffix';
 	};
+	readonly __looseHints__?: {
+		readonly marker?: 'e' | 'E';
+	};
 	readonly __slotHints__?: {
 		readonly integer: SlotHint<string | NumberBeside<TSKindId> | bigint>;
 		readonly fraction: SlotHint<string | NumberBeside<TSKindId> | bigint>;
-		readonly marker: SlotHint<'e' | 'E', true>;
 		readonly exponentSign: SlotHint<'-' | '+', true>;
 		readonly exponent: SlotHint<string | NumberBeside<TSKindId> | bigint, true>;
 		readonly suffix: SlotHint<'f' | 'F' | 'd' | 'D' | 'm' | 'M', true>;
-		readonly $branch: BranchHint<'marker' | 'exponentSign' | 'exponent', 'marker' | 'exponent', 'marker' | 'exponent'>;
+		readonly marker: SlotHint<'e' | 'E', true>;
+		readonly $branch: BranchHint<'exponentSign' | 'exponent' | 'marker', 'marker' | 'exponent', 'exponent'>;
 	};
 	readonly __draftSlots__?: DraftSlots<RealLiteralPoint>;
 	readonly integer: () => string;
@@ -17607,13 +17618,16 @@ export interface RealLiteralLeadingPoint {
 		readonly _exponent: 'exponent';
 		readonly _suffix: 'suffix';
 	};
+	readonly __looseHints__?: {
+		readonly marker?: 'e' | 'E';
+	};
 	readonly __slotHints__?: {
 		readonly fraction: SlotHint<string | NumberBeside<TSKindId> | bigint>;
-		readonly marker: SlotHint<'e' | 'E', true>;
 		readonly exponentSign: SlotHint<'-' | '+', true>;
 		readonly exponent: SlotHint<string | NumberBeside<TSKindId> | bigint, true>;
 		readonly suffix: SlotHint<'f' | 'F' | 'd' | 'D' | 'm' | 'M', true>;
-		readonly $branch: BranchHint<'marker' | 'exponentSign' | 'exponent', 'marker' | 'exponent', 'marker' | 'exponent'>;
+		readonly marker: SlotHint<'e' | 'E', true>;
+		readonly $branch: BranchHint<'exponentSign' | 'exponent' | 'marker', 'marker' | 'exponent', 'exponent'>;
 	};
 	readonly __draftSlots__?: DraftSlots<RealLiteralLeadingPoint>;
 	readonly fraction: () => string;
@@ -17637,12 +17651,15 @@ export interface RealLiteralScientific {
 		readonly _exponent: 'exponent';
 		readonly _suffix: 'suffix';
 	};
+	readonly __looseHints__?: {
+		readonly marker?: 'e' | 'E';
+	};
 	readonly __slotHints__?: {
 		readonly integer: SlotHint<string | NumberBeside<TSKindId> | bigint>;
-		readonly marker: SlotHint<'e' | 'E'>;
 		readonly exponentSign: SlotHint<'-' | '+', true>;
 		readonly exponent: SlotHint<string | NumberBeside<TSKindId> | bigint>;
 		readonly suffix: SlotHint<'f' | 'F' | 'd' | 'D' | 'm' | 'M', true>;
+		readonly marker: SlotHint<'e' | 'E'>;
 	};
 	readonly __draftSlots__?: DraftSlots<RealLiteralScientific>;
 	readonly integer: () => string;
@@ -33178,7 +33195,7 @@ export interface IntegerLiteralHexNs extends NodeNs<
 	LeafStringMap,
 	NamespaceMap,
 	IntegerLiteralHex.Bound,
-	never,
+	'content',
 	TSKindId.IntegerLiteralHex,
 	IntegerLiteralHex.Parsed,
 	never
@@ -33193,7 +33210,7 @@ export interface IntegerLiteralBinaryNs extends NodeNs<
 	LeafStringMap,
 	NamespaceMap,
 	IntegerLiteralBinary.Bound,
-	never,
+	'content',
 	TSKindId.IntegerLiteralBinary,
 	IntegerLiteralBinary.Parsed,
 	never
@@ -34022,7 +34039,13 @@ export interface StringLiteralContentNs extends LeafNs<
 	TSKindId.StringLiteralContent
 > {}
 
-export interface IdentifierNs extends LeafNs<Identifier, string, Identifier.Bound, TSKindId.Identifier> {}
+export interface IdentifierNs extends LeafNs<
+	Identifier,
+	string,
+	Identifier.Bound,
+	TSKindId.Identifier,
+	NameArgs<Identifier | string, number, F$._ReservedWord_buildIdentifier>
+> {}
 
 export interface PreprocIfText2Ns extends LeafNs<
 	PreprocIfText2,
@@ -36710,7 +36733,7 @@ export namespace AliasQualifiedName {
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.AliasQualifiedName['$type']>;
 	}
-	export type Loose = LooseFor<TSKindId.AliasQualifiedName>;
+	export type Loose = LooseFor<TSKindId.AliasQualifiedName> | string;
 	export type LooseConfig = LooseConfigFor<TSKindId.AliasQualifiedName>;
 	export type BuildArgs = [config: ConfigOf<T.AliasQualifiedName>];
 	export type LooseArgs = [config: T.AliasQualifiedName.Loose];
@@ -36730,7 +36753,7 @@ export namespace QualifiedName {
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.QualifiedName['$type']>;
 	}
-	export type Loose = LooseFor<TSKindId.QualifiedName>;
+	export type Loose = LooseFor<TSKindId.QualifiedName> | string;
 	export type LooseConfig = LooseConfigFor<TSKindId.QualifiedName>;
 	export type BuildArgs = [config: ConfigOf<T.QualifiedName>];
 	export type LooseArgs = [config: T.QualifiedName.Loose];
@@ -41974,11 +41997,14 @@ export namespace IntegerLiteralDecimal {
 
 export namespace IntegerLiteralHex {
 	export type Config = WidenSlots<
-		ConfigFor<TSKindId.IntegerLiteralHex>,
+		OmitEach<ConfigFor<TSKindId.IntegerLiteralHex>, 'radixPrefix'>,
 		{
 			content: NumberBeside<TSKindId> | bigint;
 		}
 	>;
+	export type Options = {
+		readonly radixPrefix?: '0x' | '0X';
+	};
 	export interface Bound extends BoundOf<T.IntegerLiteralHex, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.IntegerLiteralHex['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
@@ -41997,7 +42023,9 @@ export namespace IntegerLiteralHex {
 				{
 					content: NumberBeside<TSKindId> | bigint;
 				}
-		  >;
+		  >
+		| NumberBeside<TSKindId>
+		| bigint;
 	export type LooseConfig = WidenSlots<
 		LooseConfigFor<TSKindId.IntegerLiteralHex>,
 		{
@@ -42005,19 +42033,26 @@ export namespace IntegerLiteralHex {
 		}
 	>;
 	export type BuildArgs = [
-		config: WidenSlots<ConfigOf<T.IntegerLiteralHex>, { content: NumberBeside<TSKindId> | bigint }>
+		config: WidenSlots<
+			OmitRegistered<ConfigOf<T.IntegerLiteralHex>, 'radixPrefix'>,
+			{ content: NumberBeside<TSKindId> | bigint }
+		>,
+		options?: T.IntegerLiteralHex.Options
 	];
-	export type LooseArgs = [config: T.IntegerLiteralHex.Loose];
+	export type LooseArgs = [config: T.IntegerLiteralHex.Loose, options?: T.IntegerLiteralHex.Options];
 	export type Kind = TSKindId.IntegerLiteralHex;
 }
 
 export namespace IntegerLiteralBinary {
 	export type Config = WidenSlots<
-		ConfigFor<TSKindId.IntegerLiteralBinary>,
+		OmitEach<ConfigFor<TSKindId.IntegerLiteralBinary>, 'radixPrefix'>,
 		{
 			content: NumberBeside<TSKindId> | bigint;
 		}
 	>;
+	export type Options = {
+		readonly radixPrefix?: '0b' | '0B';
+	};
 	export interface Bound extends BoundOf<T.IntegerLiteralBinary, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.IntegerLiteralBinary['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
@@ -42037,7 +42072,9 @@ export namespace IntegerLiteralBinary {
 				{
 					content: NumberBeside<TSKindId> | bigint;
 				}
-		  >;
+		  >
+		| NumberBeside<TSKindId>
+		| bigint;
 	export type LooseConfig = WidenSlots<
 		LooseConfigFor<TSKindId.IntegerLiteralBinary>,
 		{
@@ -42045,21 +42082,28 @@ export namespace IntegerLiteralBinary {
 		}
 	>;
 	export type BuildArgs = [
-		config: WidenSlots<ConfigOf<T.IntegerLiteralBinary>, { content: NumberBeside<TSKindId> | bigint }>
+		config: WidenSlots<
+			OmitRegistered<ConfigOf<T.IntegerLiteralBinary>, 'radixPrefix'>,
+			{ content: NumberBeside<TSKindId> | bigint }
+		>,
+		options?: T.IntegerLiteralBinary.Options
 	];
-	export type LooseArgs = [config: T.IntegerLiteralBinary.Loose];
+	export type LooseArgs = [config: T.IntegerLiteralBinary.Loose, options?: T.IntegerLiteralBinary.Options];
 	export type Kind = TSKindId.IntegerLiteralBinary;
 }
 
 export namespace RealLiteralPoint {
 	export type Config = WidenSlots<
-		ConfigFor<TSKindId.RealLiteralPoint>,
+		OmitEach<ConfigFor<TSKindId.RealLiteralPoint>, 'marker'>,
 		{
 			integer: NumberBeside<TSKindId> | bigint;
 			fraction: NumberBeside<TSKindId> | bigint;
 			exponent: NumberBeside<TSKindId> | bigint;
 		}
 	>;
+	export type Options = {
+		readonly marker?: 'e' | 'E';
+	};
 	interface BoundSurface extends BoundOf<T.RealLiteralPoint, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.RealLiteralPoint['$type'];
 		readonly $with: BoundWithNode<Bound, BoundByKindId, BoundSurface>;
@@ -42096,35 +42140,39 @@ export namespace RealLiteralPoint {
 	export type BuildArgs = CoOptionalRows<
 		[
 			config: WidenSlots<
-				ConfigOf<T.RealLiteralPoint>,
+				OmitRegistered<ConfigOf<T.RealLiteralPoint>, 'marker'>,
 				{
 					integer: NumberBeside<TSKindId> | bigint;
 					fraction: NumberBeside<TSKindId> | bigint;
 					exponent: NumberBeside<TSKindId> | bigint;
 				}
-			>
+			>,
+			options?: T.RealLiteralPoint.Options
 		],
-		'marker' | 'exponentSign' | 'exponent',
-		'marker' | 'exponent',
-		never
+		'exponentSign' | 'exponent',
+		'exponent',
+		'marker'
 	>;
 	export type LooseArgs = CoOptionalRows<
-		[config: T.RealLiteralPoint.Loose],
-		'marker' | 'exponentSign' | 'exponent',
-		'marker' | 'exponent',
-		never
+		[config: T.RealLiteralPoint.Loose, options?: T.RealLiteralPoint.Options],
+		'exponentSign' | 'exponent',
+		'exponent',
+		'marker'
 	>;
 	export type Kind = TSKindId.RealLiteralPoint;
 }
 
 export namespace RealLiteralLeadingPoint {
 	export type Config = WidenSlots<
-		ConfigFor<TSKindId.RealLiteralLeadingPoint>,
+		OmitEach<ConfigFor<TSKindId.RealLiteralLeadingPoint>, 'marker'>,
 		{
 			fraction: NumberBeside<TSKindId> | bigint;
 			exponent: NumberBeside<TSKindId> | bigint;
 		}
 	>;
+	export type Options = {
+		readonly marker?: 'e' | 'E';
+	};
 	interface BoundSurface extends BoundOf<T.RealLiteralLeadingPoint, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.RealLiteralLeadingPoint['$type'];
 		readonly $with: BoundWithNode<Bound, BoundByKindId, BoundSurface>;
@@ -42160,31 +42208,35 @@ export namespace RealLiteralLeadingPoint {
 	export type BuildArgs = CoOptionalRows<
 		[
 			config: WidenSlots<
-				ConfigOf<T.RealLiteralLeadingPoint>,
+				OmitRegistered<ConfigOf<T.RealLiteralLeadingPoint>, 'marker'>,
 				{ fraction: NumberBeside<TSKindId> | bigint; exponent: NumberBeside<TSKindId> | bigint }
-			>
+			>,
+			options?: T.RealLiteralLeadingPoint.Options
 		],
-		'marker' | 'exponentSign' | 'exponent',
-		'marker' | 'exponent',
-		never
+		'exponentSign' | 'exponent',
+		'exponent',
+		'marker'
 	>;
 	export type LooseArgs = CoOptionalRows<
-		[config: T.RealLiteralLeadingPoint.Loose],
-		'marker' | 'exponentSign' | 'exponent',
-		'marker' | 'exponent',
-		never
+		[config: T.RealLiteralLeadingPoint.Loose, options?: T.RealLiteralLeadingPoint.Options],
+		'exponentSign' | 'exponent',
+		'exponent',
+		'marker'
 	>;
 	export type Kind = TSKindId.RealLiteralLeadingPoint;
 }
 
 export namespace RealLiteralScientific {
 	export type Config = WidenSlots<
-		ConfigFor<TSKindId.RealLiteralScientific>,
+		OmitEach<ConfigFor<TSKindId.RealLiteralScientific>, 'marker'>,
 		{
 			integer: NumberBeside<TSKindId> | bigint;
 			exponent: NumberBeside<TSKindId> | bigint;
 		}
 	>;
+	export type Options = {
+		readonly marker?: 'e' | 'E';
+	};
 	export interface Bound extends BoundOf<T.RealLiteralScientific, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.RealLiteralScientific['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
@@ -42217,11 +42269,12 @@ export namespace RealLiteralScientific {
 	>;
 	export type BuildArgs = [
 		config: WidenSlots<
-			ConfigOf<T.RealLiteralScientific>,
+			OmitRegistered<ConfigOf<T.RealLiteralScientific>, 'marker'>,
 			{ integer: NumberBeside<TSKindId> | bigint; exponent: NumberBeside<TSKindId> | bigint }
-		>
+		>,
+		options?: T.RealLiteralScientific.Options
 	];
-	export type LooseArgs = [config: T.RealLiteralScientific.Loose];
+	export type LooseArgs = [config: T.RealLiteralScientific.Loose, options?: T.RealLiteralScientific.Options];
 	export type Kind = TSKindId.RealLiteralScientific;
 }
 

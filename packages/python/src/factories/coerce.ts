@@ -18,7 +18,13 @@ import type {
 	WithSpelling,
 	FoldItems,
 	FoldGiven,
-	FoldBuilt
+	FoldBuilt,
+	NameGiven,
+	LeafLiteral,
+	NamesFromText,
+	NoMoreNames,
+	SeveralNames,
+	SpreadNames
 } from '@sittir/types';
 import {
 	configArguments,
@@ -30,6 +36,7 @@ import {
 	isNodeValue,
 	isWrapperConfig,
 	listStorage,
+	nameOfParts,
 	numberRefusal,
 	restItems,
 	withOptions
@@ -829,7 +836,7 @@ function _resolve_dotted_name(v: unknown, where: string): any {
 		case 'bigint':
 		case 'boolean':
 		case 'string':
-			return coerceToDottedName({ name: v } as never);
+			return coerceToDottedName(v as never);
 		case 'object':
 			if (Array.isArray(v) && v.length === 0) return undefined;
 			if (Array.isArray(v)) break;
@@ -868,8 +875,7 @@ function _resolve1(v: unknown, where: string): any {
 	if (isNodeValue(v)) return F.place4(v);
 	switch (typeof v) {
 		case 'string':
-			if (F._leafRe_buildIdentifier.test(v)) return coerceToDottedName({ name: v } as never);
-			break;
+			return coerceToDottedName(v as never);
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
@@ -916,8 +922,7 @@ function _resolve3(v: unknown, where: string): any {
 	if (isNodeValue(v)) return F.place6(v);
 	switch (typeof v) {
 		case 'string':
-			if (F._leafRe_buildIdentifier.test(v)) return coerceToDottedName({ name: v } as never);
-			break;
+			return coerceToDottedName(v as never);
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
@@ -938,7 +943,7 @@ function _resolve_dotted_name1(v: unknown, where: string): any {
 		case 'bigint':
 		case 'boolean':
 		case 'string':
-			return coerceToDottedName({ name: v } as never);
+			return coerceToDottedName(v as never);
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
@@ -2380,7 +2385,7 @@ function _resolve17(v: unknown, where: string): any {
 			if (F._leafRe_buildIntegerDecimalPlain.test(v)) return F.buildIntegerDecimalPlain(v as never);
 			const lexed2 = _lexed_float_point(v) ?? _lexed_float_leading_point(v) ?? _lexed_float_scientific(v);
 			if (lexed2 !== undefined) return lexed2;
-			if (F._leafRe_buildIdentifier.test(v)) return coerceToDottedName({ name: v } as never);
+			if (F._leafRe_buildIdentifier.test(v)) return coerceToDottedName(v as never);
 			break;
 		case 'object':
 			if (Array.isArray(v)) break;
@@ -2495,7 +2500,7 @@ function _resolve18(v: unknown, where: string): any {
 			if (F._leafRe_buildIntegerDecimalPlain.test(v)) return F.buildIntegerDecimalPlain(v as never);
 			const lexed2 = _lexed_float_point(v) ?? _lexed_float_leading_point(v) ?? _lexed_float_scientific(v);
 			if (lexed2 !== undefined) return lexed2;
-			if (F._leafRe_buildIdentifier.test(v)) return coerceToDottedName({ name: v } as never);
+			if (F._leafRe_buildIdentifier.test(v)) return coerceToDottedName(v as never);
 			break;
 		case 'object':
 			if (Array.isArray(v)) break;
@@ -4797,8 +4802,7 @@ function _resolve50(v: unknown, where: string): any {
 	if (isNodeValue(v)) return F.place59(v);
 	switch (typeof v) {
 		case 'string':
-			if (F._leafRe_buildIdentifier.test(v)) return coerceToDottedName({ name: v } as never);
-			break;
+			return coerceToDottedName(v as never);
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
@@ -8691,9 +8695,19 @@ export function coerceToExpressionList(...input: T.ExpressionList.LooseArgs): Re
 
 export function coerceToDottedName<const I extends T.DottedName.Loose>(
 	input: I & RefuseUndeclared<I, T.DottedName.Loose>
-): FoldBuilt<FoldGiven<I, TSKindId.DottedName, 'name'>, TSKindId.DottedName, T.FoldFacts>;
+): FoldBuilt<FoldGiven<NameGiven<I, '.'>, TSKindId.DottedName, 'name'>, TSKindId.DottedName, T.FoldFacts>;
 
 export function coerceToDottedName(input: T.DottedName.Loose): T.DottedName.Bound {
+	if (typeof input === 'string') {
+		const _at = input.lastIndexOf('.');
+		if (_at !== -1) {
+			const _left = input.slice(0, _at);
+			input = {
+				qualifier: _left.includes('.') ? coerceToDottedName(_left) : _left,
+				name: input.slice(_at + 1)
+			} as never;
+		}
+	}
 	let _cfg = input as T.DottedName.LooseConfig;
 	if (!_isConfig(input)) {
 		if (isNodeOfKind(input, TSKindId.DottedName)) return input as unknown as ReturnType<typeof F.buildDottedName>;
@@ -9868,6 +9882,28 @@ export function coerceToIdentifier(input: T.Identifier.Loose): ReturnType<typeof
 		return input as unknown as ReturnType<typeof F.buildIdentifier>;
 	}
 	return F.buildIdentifier(input as Parameters<typeof F.buildIdentifier>[0]);
+}
+
+export function coerceNamesToIdentifier(...names: SeveralNames<T.Identifier.Loose>): T.DottedName.Bound;
+
+export function coerceNamesToIdentifier<A extends NamesFromText<T.Identifier.Loose>>(
+	...names: A & SpreadNames<A>
+): ReturnType<typeof F.buildIdentifier> | T.DottedName.Bound;
+
+export function coerceNamesToIdentifier<const W extends string>(
+	text: Exclude<W, F._ReservedWord_buildIdentifier>,
+	...none: NoMoreNames<F._ReservedWord_buildIdentifier>[]
+): LeafLiteral<T.Identifier.Bound['$type'], W>;
+
+export function coerceNamesToIdentifier(
+	text: T.Identifier.Loose,
+	...more: unknown[]
+): ReturnType<typeof F.buildIdentifier> | T.DottedName.Bound {
+	if (more.length > 0)
+		return nameOfParts('Identifier', [text, ...more], [TSKindId.Identifier], (qualifier, name) =>
+			coerceToDottedName({ qualifier: qualifier, name: name } as never)
+		);
+	return F.buildIdentifier(text as string);
 }
 
 export function coerceToTrue(_input?: T.True.Loose): typeof F.buildTrue {
