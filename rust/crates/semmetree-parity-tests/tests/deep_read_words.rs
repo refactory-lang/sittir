@@ -131,7 +131,7 @@ fn the_typescript_fixture_tree_reads_to_the_same_words() {
 #[test]
 fn the_python_fixture_tree_reads_to_the_same_words() {
     let words = deep_read::<_, semmetree_python::render::AnyNode>(semmetree_python::PythonGrammar, semmetree_python::render::options::defaults(), PYTHON);
-    assert_eq!(words, ArenaWords { chunks: 3, words: 2566, hash: 1_902_327_365_556_692_726 });
+    assert_eq!(words, ArenaWords { chunks: 3, words: 2566, hash: 7_469_836_434_155_782_793 });
 }
 
 #[test]
