@@ -2525,7 +2525,7 @@ Where the language moves carried comments, each comment written beside the node 
 
 ### `packages/common/src/portable/structures.ts::commentLines`
 
-The lines of a comment's text, each as it stands: a line doc comment lowered to line comments keeps its text.
+The lines of a comment's text, split at every line end a language knows (LF, CR LF, CR, U+2028 and U+2029) so that no line comment made of one holds another, each as it stands: a line doc comment lowered to line comments keeps its text.
 
 ### `packages/common/src/portable/structures.ts::blockLines`
 

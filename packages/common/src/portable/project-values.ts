@@ -375,7 +375,7 @@ const takeConsumed = (node: { readonly $type: number }, holder: Structured, isCo
 const unlent = (node: object, comments: Comments | undefined): Comments | undefined => {
 	const taken = lent.get(node);
 	if (taken === undefined || comments === undefined) return comments;
-	return Object.fromEntries(Object.entries(comments).filter(([side]) => side !== 'inner' && !taken.has(side as Side)));
+	return Object.fromEntries(Object.entries(comments).filter(([side]) => !taken.has(side as Side)));
 };
 
 export const commented = <T>(node: { readonly $type: number }, result: T, isComment: (kind: number) => boolean, read: CommentReader, carried: PortableCarried | undefined): T => {

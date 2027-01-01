@@ -155,7 +155,9 @@ const innerHolder = (node: Built, takes: (kind: number) => boolean, isStructure:
 
 export const marked = <T>(text: T, mark: string): T => (typeof text === 'string' ? ((mark + text) as T) : text);
 
-export const commentLines = (text: string | undefined): readonly string[] => (text ?? '').split(/\r?\n/);
+const LINE_END = /\r\n|[\n\r\u2028\u2029]/;
+
+export const commentLines = (text: string | undefined): readonly string[] => (text ?? '').split(LINE_END);
 
 const STARRED = /^[ \t]*(?=\*)/;
 
@@ -264,8 +266,6 @@ const runsOf = (entries: readonly unknown[], joins: CommentNodes['joins']): read
 	}
 	return runs;
 };
-
-const LINE_END = /[\n\r\u2028\u2029]/;
 
 const spansLines = (entry: unknown, node: unknown): boolean => {
 	const { $path, $value = '' } = entry as { readonly $path?: string; readonly $value?: string };
