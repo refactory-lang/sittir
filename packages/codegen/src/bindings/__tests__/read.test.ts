@@ -586,7 +586,7 @@ describe('bindingPatterns', () => {
 
 describe('a directive the bindings do not read', () => {
 	it('refuses it by name', async () => {
-		await expect(readBindings('((token_tree_paren) @macro.token_tree (#set! default))')).rejects.toThrow(/#set! default is not a bindings directive; the bindings read claim, empty, part, reason and value/);
+		await expect(readBindings('((token_tree_paren) @macro.token_tree (#set! fallback))')).rejects.toThrow(/#set! fallback is not a bindings directive; the bindings read claim, default, empty, part, reason and value/);
 	});
 });
 
@@ -597,6 +597,30 @@ describe('the part directive', () => {
 	});
 	it('refuses a part that names no path', async () => {
 		await expect(readBindings('((char_literal) @literal.character (#set! part))')).rejects.toThrow(/#set! part names the path whose part the capture reads as/);
+	});
+});
+
+describe('the default directive', () => {
+	it("marks a claim at the pattern's top as its path's default kind", async () => {
+		const facts = await readBindings('((scoped_identifier) @identifier.scoped.Path (#set! default))\n(other) @identifier.scoped');
+		expect(facts.claims.map((c) => [c.vocab, c.default])).toEqual([['identifier.scoped', true], ['identifier.scoped', undefined]]);
+	});
+	it('refuses a value, a claim below the top, and a claim that names no kind', async () => {
+		await expect(readBindings('((scoped_identifier) @identifier.scoped (#set! default yes))')).rejects.toThrow(/line 1: #set! default takes no value/);
+		await expect(readBindings('((owner (child) @identifier.scoped) (#set! default))')).rejects.toThrow(/line 1: #set! default stands on a top-level claim of a kind/);
+		await expect(readBindings('((_) @identifier.scoped (#set! default))')).rejects.toThrow(/line 1: #set! default stands on a top-level claim of a kind/);
+	});
+});
+
+describe.each(['default', 'part "literal.string.escape"', 'value true'])('#set! %s, which a claim carries', (directive) => {
+	const mark = directive.split(' ')[0];
+	it.each([
+		['a pattern that claims nothing', '(scoped_identifier path: (_) @qualifier)'],
+		['a kind marked as unclaimed', '(scoped_identifier) @unclaimed'],
+		["a container's elements", '(block (_)* @element)'],
+		['a claim below the top', '(owner (child) @identifier.scoped)']
+	])('is refused on %s', async (_what, pattern) => {
+		await expect(readBindings(`(other) @identifier.scoped\n(${pattern} (#set! ${directive}))`)).rejects.toThrow(new RegExp(`line 2: #set! ${mark} stands on a top-level claim`));
 	});
 });
 

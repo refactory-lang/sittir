@@ -17,6 +17,5 @@ export function leafEntriesTakeTextOnly(): void {
 	// @ts-expect-error a built identifier is not text
 	ir.identifier(name);
 
-	expectTrue<Equals<typeof strictIr.identifier, typeof ir.identifier>>();
 	expectTrue<Equals<typeof strictIr.charLiteral.empty, typeof ir.charLiteral.empty>>();
 }

@@ -110,6 +110,14 @@ describe('the paired worker', { timeout: 120_000 }, () => {
 		expect(arena.signature).toBe(object.signature);
 	});
 
+	it('times the plain names of each builder, the same texts in both node storages', () => {
+		const object = run({ kind: 'names', grammar: 'rust', storage: 'object', warmupMs: 0, count: 1 });
+		const arena = run({ kind: 'names', grammar: 'rust', storage: 'arena', warmupMs: 0, count: 2 });
+		expect(Object.keys(arena.rows).sort()).toEqual(['names.20000 plain names.directMs', 'names.20000 plain names.portableMs']);
+		for (const times of Object.values(arena.rows)) expect(times).toHaveLength(2);
+		expect(arena.signature).toBe(object.signature);
+	});
+
 	it('measures retained and held memory once, in bytes, with heap and external apart', () => {
 		const retained = run({ kind: 'memory', grammar: 'rust', storage: 'object', warmupMs: 0, count: 1 });
 		expect(retained.rows['memory.heapUsedBytes']![0]).toBeGreaterThan(0);

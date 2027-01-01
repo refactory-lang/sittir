@@ -571,6 +571,12 @@ The externals of a layer with a zero-width role (`isZeroWidthRole`). Enrich, lin
 
 Whether no parse can reach this content, because it needs a token the scanner never emits. By structure: a symbol needs one when it is a sentinel, a sequence when one member does, a choice when every arm does; an optional or repeat never does; any other wrapper does what its content does. Enrich leaves such content as written, link drops it whole, and the walk that finds the join seams passes by a choice's arm that needs one beside other content, so all three read this one answer.
 
+### `packages/codegen/src/dsl/primitives/role.ts::inOnlyReachableArm`
+
+A rewrite of a choice whose arms all need a sentinel (`needsSentinel`) but one. Such a choice offers nothing to choose: the other arms only tell the scanner which place the parser is in. So the one arm is rewritten as if it were the whole rule, and the others stay as written. It returns the rule itself where the rewrite changes nothing, and `undefined` for any other rule. A precedence around the choice is looked through. The two enrich passes that shape a rule by its position (`enrich.ts::applyFieldWrapPasses`, `enrich.ts::applyClauseHoist`) start with it, so a rule with such an arm beside it is enriched as the rule alone.
+
+A marker is written as an arm of this kind, the start of the rule and then the marker: `choice(original, seq('return', $._no_line_break, $._refused))`. The second sentinel is there for text with errors: error recovery inserts one missing token and never two, so an arm that lacks two tokens is never completed into a node without its content. An optional marker inside the rule makes it valid in the same places, but gives the parser two productions, and with them a second set of states for everything after the marker.
+
 ### `packages/codegen/src/dsl/primitives/arm.ts::arm`
 
 The `arm` namespace exists so the placeholder can be spelled `default`, which

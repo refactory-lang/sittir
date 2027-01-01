@@ -3885,7 +3885,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('arm1.hex builds the parent', () => {
 			const node = ir.preprocLine.arm1.hex({
 				preprocIfText2: { $type: TSKindId.PreprocIfText2, text: '\n' } as never,
-				content: [{ radixPrefix: '0x', content: 'a' }]
+				content: [{ content: 'a' }]
 			});
 			expect(node.$type).toBe(TSKindId.PreprocLine);
 			expect((node as any).content()).toBeDefined();
@@ -3894,7 +3894,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('arm1.binary builds the parent', () => {
 			const node = ir.preprocLine.arm1.binary({
 				preprocIfText2: { $type: TSKindId.PreprocIfText2, text: '\n' } as never,
-				content: [{ radixPrefix: '0b', content: '1' }]
+				content: [{ content: '1' }]
 			});
 			expect(node.$type).toBe(TSKindId.PreprocLine);
 			expect((node as any).content()).toBeDefined();
@@ -4611,12 +4611,12 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 
 	describe('integer_literal_hex', () => {
 		it('factory produces correct type', () => {
-			const node = ir.integerLiteralHex({ radixPrefix: '0x', content: 'a' });
+			const node = ir.integerLiteralHex({ content: 'a' }, { radixPrefix: '0x' });
 			expect(node.$type).toBe(TSKindId.IntegerLiteralHex);
 			expectBuiltNode(node);
 		});
 		it('render produces non-empty string', () => {
-			const node = ir.integerLiteralHex({ radixPrefix: '0x', content: 'a' });
+			const node = ir.integerLiteralHex({ content: 'a' }, { radixPrefix: '0x' });
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
 		});
@@ -4624,12 +4624,12 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 
 	describe('integer_literal_binary', () => {
 		it('factory produces correct type', () => {
-			const node = ir.integerLiteralBinary({ radixPrefix: '0b', content: '1' });
+			const node = ir.integerLiteralBinary({ content: '1' }, { radixPrefix: '0b' });
 			expect(node.$type).toBe(TSKindId.IntegerLiteralBinary);
 			expectBuiltNode(node);
 		});
 		it('render produces non-empty string', () => {
-			const node = ir.integerLiteralBinary({ radixPrefix: '0b', content: '1' });
+			const node = ir.integerLiteralBinary({ content: '1' }, { radixPrefix: '0b' });
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
 		});
@@ -4663,12 +4663,12 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 
 	describe('real_literal_scientific', () => {
 		it('factory produces correct type', () => {
-			const node = ir.realLiteralScientific({ integer: '1', marker: 'e', exponent: '1' });
+			const node = ir.realLiteralScientific({ integer: '1', exponent: '1' }, { marker: 'e' });
 			expect(node.$type).toBe(TSKindId.RealLiteralScientific);
 			expectBuiltNode(node);
 		});
 		it('render produces non-empty string', () => {
-			const node = ir.realLiteralScientific({ integer: '1', marker: 'e', exponent: '1' });
+			const node = ir.realLiteralScientific({ integer: '1', exponent: '1' }, { marker: 'e' });
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
 		});

@@ -132,9 +132,18 @@ interface UpdatedListModule {
 	updatedLists(engine: Engine): { timed(n: number): { steps: Readonly<Record<string, number>>; sha256: string } };
 }
 
+interface TimedSteps {
+	timed(): { readonly steps: Readonly<Record<string, number>>; readonly sha256: string };
+}
+
 interface LastSlotModule {
 	readonly writtenMethodsName: string;
-	writtenBodies(engine: Engine): { timed(): { steps: Readonly<Record<string, number>>; sha256: string } };
+	writtenBodies(engine: Engine): TimedSteps;
+}
+
+interface PlainNamesModule {
+	readonly PLAIN_NAMES: number;
+	plainNames(direct: Engine, portable: Engine): TimedSteps;
 }
 
 interface HeldModule {
@@ -169,9 +178,10 @@ export interface TreeRequest {
 	readonly storage: NodeStorage;
 }
 
-export const engineOf = async (request: TreeRequest): Promise<Engine> =>
-	((await import(pathToFileURL(`${request.tree}/packages/${request.grammar}/dist/index.js`).href)).default as { createEngine(options: { nodeStorage: NodeStorage }): Promise<Engine> }).createEngine({
-		nodeStorage: request.storage
+export const engineOf = async (request: TreeRequest, api?: 'portable'): Promise<Engine> =>
+	((await import(pathToFileURL(`${request.tree}/packages/${request.grammar}/dist/index.js`).href)).default as { createEngine(options: { nodeStorage: NodeStorage; api?: 'portable' }): Promise<Engine> }).createEngine({
+		nodeStorage: request.storage,
+		...(api === undefined ? {} : { api })
 	});
 
 export const addonOf = <T>(request: TreeRequest): T => createRequire(import.meta.url)(`${request.tree}/packages/${request.grammar}/native/index.cjs`) as T;
@@ -305,6 +315,19 @@ function listSample(list: ListSample, prefix: string, name: string): Sample {
 	};
 }
 
+const stepsWorkload = (name: string, batch: TimedSteps): Workload => ({
+	calibrated: true,
+	warmup: () => void batch.timed(),
+	sample: () => {
+		const { steps, sha256 } = batch.timed();
+		return {
+			values: Object.fromEntries(Object.entries(steps).map(([step, ms]) => [`${name}.${step}`, ms])),
+			identity: { name, rendered: sha256 },
+			entries: () => [{ name, rendered: sha256, edits: {} }]
+		};
+	}
+});
+
 async function rustWorkload(request: WorkloadRequest, engine: Engine): Promise<Workload> {
 	const construction = await scriptModule<ConstructionModule>('scripts/ci/paired-refs/construction-cases.mjs');
 	const cases = construction.constructionCases(engine);
@@ -355,20 +378,12 @@ async function rustWorkload(request: WorkloadRequest, engine: Engine): Promise<W
 		};
 	}
 	if (request.kind === 'last-slot') {
-		const { writtenMethodsName: name, writtenBodies } = await scriptModule<LastSlotModule>('scripts/ci/paired-refs/last-slot.mjs');
-		const bodies = writtenBodies(engine);
-		return {
-			calibrated: true,
-			warmup: () => void bodies.timed(),
-			sample: () => {
-				const { steps, sha256 } = bodies.timed();
-				return {
-					values: Object.fromEntries(Object.entries(steps).map(([step, ms]) => [`${name}.${step}`, ms])),
-					identity: { name, rendered: sha256 },
-					entries: () => [{ name, rendered: sha256, edits: {} }]
-				};
-			}
-		};
+		const { writtenMethodsName, writtenBodies } = await scriptModule<LastSlotModule>('scripts/ci/paired-refs/last-slot.mjs');
+		return stepsWorkload(writtenMethodsName, writtenBodies(engine));
+	}
+	if (request.kind === 'names') {
+		const { PLAIN_NAMES, plainNames } = await scriptModule<PlainNamesModule>('scripts/ci/paired-refs/plain-names.mjs');
+		return stepsWorkload(`${PLAIN_NAMES} plain names`, plainNames(engine, await engineOf(request, 'portable')));
 	}
 	const edit = construction.parsedList(cases);
 	if (request.kind === 'list') {

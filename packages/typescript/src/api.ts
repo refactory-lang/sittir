@@ -21,7 +21,7 @@ import type { IndentChar, Options } from './options.js';
 import * as slots from './slots.js';
 import { querySlotPaths, querySlotKinds, visitStored, visitPlaces, structure, triviaFacts } from './utils.js';
 import { buildCommentBlock, buildCommentLine } from './factories/raw.js';
-import { coerceToCommentLine } from './factories/coerce.js';
+import { coerceToCommentLine } from './factories/comments.js';
 import { viewNode } from './factories/objects.js';
 import { RENDER_MODULE_HASH } from './hash.js';
 import { createRenderEngine, type ProgramRoot } from './render-engine.js';
@@ -85,7 +85,7 @@ export const hooks: LanguageHooks<TypescriptAPI> = Object.freeze<LanguageHooks<T
 			{ open: '//', close: '', build: (text: string) => buildCommentLine(text as `//${string}`, false) }
 		])
 	}),
-	rootKinds: Object.freeze([192]),
+	rootKinds: Object.freeze([195]),
 	slots,
 	querySlotPaths,
 	querySlotKinds,

@@ -21,10 +21,10 @@ export function visitSlots(
 		case 132 /* RuneLiteralEscapedUnicodeFixed */:
 		case 133 /* RuneLiteralEscapedUnicodeWide */:
 		case 134 /* RuneLiteralEscapedSimple */:
-		case 182 /* TypeElem */:
-		case 193 /* ReceiveStatement */:
-		case 233 /* LiteralElement */:
-		case 331 /* TypeConstraint */:
+		case 184 /* TypeElem */:
+		case 195 /* ReceiveStatement */:
+		case 235 /* LiteralElement */:
+		case 333 /* TypeConstraint */:
 			return visit('content', '_content', 0, false);
 		case 110 /* FloatLiteralPoint */:
 		case 119 /* ImaginaryLiteralFloatPoint */:
@@ -58,23 +58,23 @@ export function visitSlots(
 		case 125 /* IntLiteralHex */:
 		case 126 /* IntLiteralOctalPrefixed */:
 			return visit('radixPrefix', '_radix_prefix', 0, false) && visit('content', '_content', 1, false);
-		case 145 /* SourceFile */:
+		case 147 /* SourceFile */:
 			return visit('package', '_package', 0, false) && visit('statements', '_statements', 1, false);
-		case 146 /* PackageClause */:
+		case 148 /* PackageClause */:
 			return visit('name', '_name', 0, false) && visit('terminator', '_terminator', 1, true);
-		case 147 /* ImportDeclaration */:
+		case 149 /* ImportDeclaration */:
 			return visit('names', '_names', 0, false);
-		case 148 /* ImportSpec */:
+		case 150 /* ImportSpec */:
 			return visit('name', '_name', 0, false) && visit('module', '_module', 1, false);
-		case 150 /* ImportSpecList */:
+		case 152 /* ImportSpecList */:
 			return visit('importSpecs', '_import_specs', 0, false);
-		case 152 /* ConstDeclaration */:
-		case 154 /* VarDeclaration */:
-		case 165 /* TypeDeclaration */:
+		case 154 /* ConstDeclaration */:
+		case 156 /* VarDeclaration */:
+		case 167 /* TypeDeclaration */:
 			return visit('declarators', '_declarators', 0, false);
-		case 156 /* VarSpecList */:
+		case 158 /* VarSpecList */:
 			return visit('varSpecs', '_var_specs', 0, false);
-		case 157 /* FunctionDeclaration */:
+		case 159 /* FunctionDeclaration */:
 			return (
 				visit('name', '_name', 0, false) &&
 				visit('typeParameters', '_type_parameters', 1, false) &&
@@ -82,7 +82,7 @@ export function visitSlots(
 				visit('results', '_results', 3, false) &&
 				visit('body', '_body', 4, false)
 			);
-		case 158 /* MethodDeclaration */:
+		case 160 /* MethodDeclaration */:
 			return (
 				visit('receiver', '_receiver', 0, false) &&
 				visit('name', '_name', 1, false) &&
@@ -91,241 +91,241 @@ export function visitSlots(
 				visit('results', '_results', 4, false) &&
 				visit('body', '_body', 5, false)
 			);
-		case 159 /* TypeParameterList */:
+		case 161 /* TypeParameterList */:
 			return visit('typeParameterDeclarations', '_type_parameter_declarations', 0, false);
-		case 160 /* TypeParameterDeclaration */:
+		case 162 /* TypeParameterDeclaration */:
 			return visit('names', '_name', 0, false) && visit('bounds', '_bounds', 1, false);
-		case 161 /* ParameterList */:
-		case 224 /* ArgumentList */:
-		case 232 /* LiteralValue */:
-		case 240 /* InterpretedStringLiteral */:
-		case 295 /* ParameterListWithoutVariadic */:
-		case 298 /* ElidedLiteralValue */:
+		case 163 /* ParameterList */:
+		case 226 /* ArgumentList */:
+		case 234 /* LiteralValue */:
+		case 242 /* InterpretedStringLiteral */:
+		case 297 /* ParameterListWithoutVariadic */:
+		case 300 /* ElidedLiteralValue */:
 			return visit('elements', '_elements', 0, false);
-		case 162 /* ParameterDeclaration */:
+		case 164 /* ParameterDeclaration */:
 			return visit('names', '_name', 0, false) && visit('type', '_type', 1, false);
-		case 163 /* VariadicParameterDeclaration */:
+		case 165 /* VariadicParameterDeclaration */:
 			return visit('name', '_name', 0, false) && visit('type', '_type', 1, false);
-		case 164 /* TypeAlias */:
-		case 166 /* TypeSpec */:
+		case 166 /* TypeAlias */:
+		case 168 /* TypeSpec */:
 			return (
 				visit('name', '_name', 0, false) &&
 				visit('typeParameters', '_type_parameters', 1, false) &&
 				visit('value', '_value', 2, false)
 			);
-		case 167 /* ExpressionList */:
+		case 169 /* ExpressionList */:
 			return visit('expressions', '_expression', 0, false);
-		case 168 /* ParenthesizedType */:
-		case 172 /* PointerType */:
-		case 177 /* NegatedType */:
-		case 297 /* ResultTypeParameter */:
-		case 303 /* PointerTypeFieldDeclarationEmbedded */:
+		case 170 /* ParenthesizedType */:
+		case 174 /* PointerType */:
+		case 179 /* NegatedType */:
+		case 299 /* ResultTypeParameter */:
+		case 305 /* PointerTypeFieldDeclarationEmbedded */:
 			return visit('type', '_type', 0, false);
-		case 170 /* GenericType */:
+		case 172 /* GenericType */:
 			return visit('type', '_type', 0, false) && visit('typeArguments', '_type_arguments', 1, false);
-		case 171 /* TypeArguments */:
+		case 173 /* TypeArguments */:
 			return visit('typeElems', '_type_elems', 0, false);
-		case 173 /* ArrayType */:
+		case 175 /* ArrayType */:
 			return visit('length', '_length', 0, false) && visit('element', '_element', 1, false);
-		case 174 /* ImplicitLengthArrayType */:
-		case 175 /* SliceType */:
-		case 274 /* ChannelTypeBidirectional */:
-		case 275 /* ChannelTypeSendOnly */:
-		case 276 /* ChannelTypeReceiveOnly */:
+		case 176 /* ImplicitLengthArrayType */:
+		case 177 /* SliceType */:
+		case 276 /* ChannelTypeBidirectional */:
+		case 277 /* ChannelTypeSendOnly */:
+		case 278 /* ChannelTypeReceiveOnly */:
 			return visit('element', '_element', 0, false);
-		case 176 /* StructType */:
+		case 178 /* StructType */:
 			return visit('members', '_members', 0, false);
-		case 178 /* FieldDeclarationList */:
+		case 180 /* FieldDeclarationList */:
 			return visit('fieldDeclarations', '_field_declarations', 0, false);
-		case 180 /* InterfaceType */:
+		case 182 /* InterfaceType */:
 			return visit('interfaceElems', '_interface_elems', 0, false);
-		case 181 /* MethodElem */:
+		case 183 /* MethodElem */:
 			return (
 				visit('name', '_name', 0, false) &&
 				visit('parameters', '_parameters', 1, false) &&
 				visit('results', '_results', 2, false)
 			);
-		case 183 /* MapType */:
-		case 234 /* KeyedElement */:
+		case 185 /* MapType */:
+		case 236 /* KeyedElement */:
 			return visit('key', '_key', 0, false) && visit('value', '_value', 1, false);
-		case 185 /* FunctionType */:
+		case 187 /* FunctionType */:
 			return visit('parameters', '_parameters', 0, false) && visit('results', '_results', 1, false);
-		case 186 /* Block */:
-		case 213 /* DefaultCase */:
-		case 301 /* DefaultCommunicationCase */:
+		case 188 /* Block */:
+		case 215 /* DefaultCase */:
+		case 303 /* DefaultCommunicationCase */:
 			return visit('statements', '_statements', 0, false);
-		case 187 /* StatementList */:
-		case 250 /* ImportSpecs */:
-		case 251 /* TypeParameterDeclarations */:
-		case 252 /* ParameterListElements */:
-		case 253 /* TypeElems */:
-		case 254 /* FieldDeclarations */:
-		case 255 /* InterfaceElems */:
-		case 256 /* ArgumentListElements */:
-		case 257 /* Types */:
-		case 258 /* LiteralValueElements */:
-		case 260 /* SourceFileStatements */:
-		case 262 /* ConstSpecs */:
-		case 263 /* VarSpecs */:
-		case 265 /* TypeSpecs */:
-		case 296 /* ParameterListElementsWithoutVariadic */:
+		case 189 /* StatementList */:
+		case 252 /* ImportSpecs */:
+		case 253 /* TypeParameterDeclarations */:
+		case 254 /* ParameterListElements */:
+		case 255 /* TypeElems */:
+		case 256 /* FieldDeclarations */:
+		case 257 /* InterfaceElems */:
+		case 258 /* ArgumentListElements */:
+		case 259 /* Types */:
+		case 260 /* LiteralValueElements */:
+		case 262 /* SourceFileStatements */:
+		case 264 /* ConstSpecs */:
+		case 265 /* VarSpecs */:
+		case 267 /* TypeSpecs */:
+		case 298 /* ParameterListElementsWithoutVariadic */:
 			return visit('items', '_item', 0, false);
-		case 191 /* ExpressionStatement */:
-		case 220 /* ParenthesizedExpression */:
-		case 222 /* VariadicArgument */:
+		case 193 /* ExpressionStatement */:
+		case 222 /* ParenthesizedExpression */:
+		case 224 /* VariadicArgument */:
 			return visit('expression', '_expression', 0, false);
-		case 192 /* SendStatement */:
+		case 194 /* SendStatement */:
 			return visit('channel', '_channel', 0, false) && visit('value', '_value', 1, false);
-		case 194 /* IncStatement */:
-		case 195 /* DecStatement */:
+		case 196 /* IncStatement */:
+		case 197 /* DecStatement */:
 			return visit('argument', '_argument', 0, false);
-		case 197 /* ShortVarDeclaration */:
-		case 300 /* ReceiveStatementDefine */:
+		case 199 /* ShortVarDeclaration */:
+		case 302 /* ReceiveStatementDefine */:
 			return visit('names', '_names', 0, false) && visit('values', '_values', 1, false);
-		case 198 /* LabeledStatement */:
+		case 200 /* LabeledStatement */:
 			return visit('label', '_label', 0, false) && visit('body', '_body', 1, false);
-		case 199 /* EmptyLabeledStatement */:
-		case 201 /* BreakStatement */:
-		case 202 /* ContinueStatement */:
-		case 203 /* GotoStatement */:
+		case 201 /* EmptyLabeledStatement */:
+		case 203 /* BreakStatement */:
+		case 204 /* ContinueStatement */:
+		case 205 /* GotoStatement */:
 			return visit('label', '_label', 0, false);
-		case 204 /* ReturnStatement */:
+		case 206 /* ReturnStatement */:
 			return visit('values', '_values', 0, false);
-		case 205 /* GoStatement */:
-		case 206 /* DeferStatement */:
+		case 207 /* GoStatement */:
+		case 208 /* DeferStatement */:
 			return visit('call', '_call', 0, false);
-		case 207 /* IfStatement */:
+		case 209 /* IfStatement */:
 			return (
 				visit('initializer', '_initializer', 0, false) &&
 				visit('condition', '_condition', 1, false) &&
 				visit('consequence', '_consequence', 2, false) &&
 				visit('alternative', '_alternative', 3, false)
 			);
-		case 209 /* ForClause */:
+		case 211 /* ForClause */:
 			return (
 				visit('initializer', '_initializer', 0, false) &&
 				visit('condition', '_condition', 1, false) &&
 				visit('update', '_update', 2, false)
 			);
-		case 211 /* ExpressionSwitchStatement */:
+		case 213 /* ExpressionSwitchStatement */:
 			return (
 				visit('initializer', '_initializer', 0, false) &&
 				visit('value', '_value', 1, false) &&
 				visit('cases', '_cases', 2, false)
 			);
-		case 212 /* ExpressionCase */:
-		case 216 /* TypeCase */:
+		case 214 /* ExpressionCase */:
+		case 218 /* TypeCase */:
 			return visit('labels', '_labels', 0, false) && visit('statements', '_statements', 1, false);
-		case 214 /* TypeSwitchStatement */:
+		case 216 /* TypeSwitchStatement */:
 			return (
 				visit('initializer', '_initializer', 0, false) &&
 				visit('name', '_name', 1, false) &&
 				visit('value', '_value', 2, false) &&
 				visit('cases', '_cases', 3, false)
 			);
-		case 217 /* SelectStatement */:
+		case 219 /* SelectStatement */:
 			return visit('cases', '_cases', 0, false);
-		case 218 /* CommunicationCase */:
+		case 220 /* CommunicationCase */:
 			return visit('communication', '_communication', 0, false) && visit('statements', '_statements', 1, false);
-		case 223 /* SpecialArgumentList */:
+		case 225 /* SpecialArgumentList */:
 			return visit('specialArgumentListGroup', '_special_argument_list_group', 0, false);
-		case 225 /* SelectorExpression */:
+		case 227 /* SelectorExpression */:
 			return visit('object', '_object', 0, false) && visit('property', '_property', 1, false);
-		case 226 /* IndexExpression */:
+		case 228 /* IndexExpression */:
 			return visit('object', '_object', 0, false) && visit('index', '_index', 1, false);
-		case 228 /* TypeAssertionExpression */:
+		case 230 /* TypeAssertionExpression */:
 			return visit('expression', '_expression', 0, false) && visit('type', '_type', 1, false);
-		case 229 /* TypeConversionExpression */:
+		case 231 /* TypeConversionExpression */:
 			return (
 				visit('type', '_type', 0, false) &&
 				visit('expression', '_expression', 1, false) &&
 				visit('trailingComma', '_trailing_comma', 2, true)
 			);
-		case 230 /* TypeInstantiationExpression */:
+		case 232 /* TypeInstantiationExpression */:
 			return visit('function', '_function', 0, false) && visit('typeArguments', '_type_arguments', 1, false);
-		case 231 /* CompositeLiteral */:
+		case 233 /* CompositeLiteral */:
 			return visit('type', '_type', 0, false) && visit('body', '_body', 1, false);
-		case 235 /* FuncLiteral */:
+		case 237 /* FuncLiteral */:
 			return (
 				visit('parameters', '_parameters', 0, false) &&
 				visit('results', '_results', 1, false) &&
 				visit('body', '_body', 2, false)
 			);
-		case 236 /* UnaryExpression */:
+		case 238 /* UnaryExpression */:
 			return visit('operator', '_operator', 0, false) && visit('argument', '_argument', 1, false);
-		case 237 /* BinaryExpression */:
-		case 271 /* AssignmentStatementCompound */:
+		case 239 /* BinaryExpression */:
+		case 273 /* AssignmentStatementCompound */:
 			return (
 				visit('left', '_left', 0, false) &&
 				visit('operator', '_operator', 1, false) &&
 				visit('right', '_right', 2, false)
 			);
-		case 238 /* QualifiedType */:
+		case 240 /* QualifiedType */:
 			return visit('qualifier', '_qualifier', 0, false) && visit('name', '_name', 1, false);
-		case 239 /* RawStringLiteral */:
+		case 241 /* RawStringLiteral */:
 			return visit('rawStringLiteralContent', '_raw_string_literal_content', 0, false);
-		case 259 /* SpecialArgumentListGroup */:
+		case 261 /* SpecialArgumentListGroup */:
 			return (
 				visit('type', '_type', 0, false) &&
 				visit('sizes', '_sizes', 1, false) &&
 				visit('trailingComma', '_trailing_comma', 2, true)
 			);
-		case 261 /* ConstSpecList */:
+		case 263 /* ConstSpecList */:
 			return visit('constSpecs', '_const_specs', 0, false);
-		case 264 /* TypeSpecList */:
+		case 266 /* TypeSpecList */:
 			return visit('typeSpecs', '_type_specs', 0, false);
-		case 266 /* IdentifierList */:
+		case 268 /* IdentifierList */:
 			return visit('identifiers', '_identifier', 0, false);
-		case 270 /* AssignmentStatementPlain */:
-		case 299 /* ReceiveStatementAssign */:
+		case 272 /* AssignmentStatementPlain */:
+		case 301 /* ReceiveStatementAssign */:
 			return visit('targets', '_targets', 0, false) && visit('values', '_values', 1, false);
-		case 272 /* CallExpressionAllocation */:
+		case 274 /* CallExpressionAllocation */:
 			return visit('callee', '_callee', 0, false) && visit('arguments', '_arguments', 1, false);
-		case 273 /* CallExpressionCall */:
+		case 275 /* CallExpressionCall */:
 			return (
 				visit('callee', '_callee', 0, false) &&
 				visit('typeArguments', '_type_arguments', 1, false) &&
 				visit('arguments', '_arguments', 2, false)
 			);
-		case 277 /* ConstSpecImplicit */:
+		case 279 /* ConstSpecImplicit */:
 			return visit('names', '_name', 0, false);
-		case 278 /* ConstSpecExplicit */:
-		case 293 /* VarSpecTyped */:
+		case 280 /* ConstSpecExplicit */:
+		case 295 /* VarSpecTyped */:
 			return (
 				visit('names', '_name', 0, false) && visit('type', '_type', 1, false) && visit('values', '_values', 2, false)
 			);
-		case 280 /* FieldDeclarationNamed */:
+		case 282 /* FieldDeclarationNamed */:
 			return visit('names', '_name', 0, false) && visit('type', '_type', 1, false) && visit('tag', '_tag', 2, false);
-		case 281 /* FieldDeclarationEmbedded */:
+		case 283 /* FieldDeclarationEmbedded */:
 			return visit('type', '_type', 0, false) && visit('tag', '_tag', 1, false);
-		case 282 /* ForStatementBare */:
+		case 284 /* ForStatementBare */:
 			return visit('body', '_body', 0, false);
-		case 283 /* ForStatementCondition */:
+		case 285 /* ForStatementCondition */:
 			return visit('condition', '_condition', 0, false) && visit('body', '_body', 1, false);
-		case 284 /* ForStatementClause */:
-		case 285 /* ForStatementRange */:
+		case 286 /* ForStatementClause */:
+		case 287 /* ForStatementRange */:
 			return visit('clause', '_clause', 0, false) && visit('body', '_body', 1, false);
-		case 287 /* RangeClauseBare */:
+		case 289 /* RangeClauseBare */:
 			return visit('iterable', '_iterable', 0, false);
-		case 288 /* RangeClauseAssign */:
-		case 289 /* RangeClauseDefine */:
+		case 290 /* RangeClauseAssign */:
+		case 291 /* RangeClauseDefine */:
 			return (
 				visit('key', '_key', 0, false) && visit('value', '_value', 1, false) && visit('iterable', '_iterable', 2, false)
 			);
-		case 291 /* SliceExpressionSimple */:
+		case 293 /* SliceExpressionSimple */:
 			return (
 				visit('object', '_object', 0, false) && visit('start', '_start', 1, false) && visit('stop', '_stop', 2, false)
 			);
-		case 292 /* SliceExpressionFull */:
+		case 294 /* SliceExpressionFull */:
 			return (
 				visit('object', '_object', 0, false) &&
 				visit('start', '_start', 1, false) &&
 				visit('stop', '_stop', 2, false) &&
 				visit('capacity', '_capacity', 3, false)
 			);
-		case 294 /* VarSpecInferred */:
+		case 296 /* VarSpecInferred */:
 			return visit('names', '_name', 0, false) && visit('values', '_values', 1, false);
-		case 302 /* TypeElemUnion */:
+		case 304 /* TypeElemUnion */:
 			return visit('types', '_types', 0, false);
 	}
 	return true;
@@ -349,10 +349,10 @@ export function slotNamed(kind: number, accessor: string): number | undefined {
 		case 132 /* RuneLiteralEscapedUnicodeFixed */:
 		case 133 /* RuneLiteralEscapedUnicodeWide */:
 		case 134 /* RuneLiteralEscapedSimple */:
-		case 182 /* TypeElem */:
-		case 193 /* ReceiveStatement */:
-		case 233 /* LiteralElement */:
-		case 331 /* TypeConstraint */:
+		case 184 /* TypeElem */:
+		case 195 /* ReceiveStatement */:
+		case 235 /* LiteralElement */:
+		case 333 /* TypeConstraint */:
 			return accessor === 'content' ? 0 : undefined;
 		case 110 /* FloatLiteralPoint */:
 		case 119 /* ImaginaryLiteralFloatPoint */:
@@ -396,24 +396,24 @@ export function slotNamed(kind: number, accessor: string): number | undefined {
 		case 125 /* IntLiteralHex */:
 		case 126 /* IntLiteralOctalPrefixed */:
 			return accessor === 'radixPrefix' ? 0 : accessor === 'content' ? 1 : undefined;
-		case 145 /* SourceFile */:
+		case 147 /* SourceFile */:
 			return accessor === 'package' ? 0 : accessor === 'statements' ? 1 : undefined;
-		case 146 /* PackageClause */:
+		case 148 /* PackageClause */:
 			return accessor === 'name' ? 0 : accessor === 'terminator' ? 1 : undefined;
-		case 147 /* ImportDeclaration */:
-		case 277 /* ConstSpecImplicit */:
+		case 149 /* ImportDeclaration */:
+		case 279 /* ConstSpecImplicit */:
 			return accessor === 'names' ? 0 : undefined;
-		case 148 /* ImportSpec */:
+		case 150 /* ImportSpec */:
 			return accessor === 'name' ? 0 : accessor === 'module' ? 1 : undefined;
-		case 150 /* ImportSpecList */:
+		case 152 /* ImportSpecList */:
 			return accessor === 'importSpecs' ? 0 : undefined;
-		case 152 /* ConstDeclaration */:
-		case 154 /* VarDeclaration */:
-		case 165 /* TypeDeclaration */:
+		case 154 /* ConstDeclaration */:
+		case 156 /* VarDeclaration */:
+		case 167 /* TypeDeclaration */:
 			return accessor === 'declarators' ? 0 : undefined;
-		case 156 /* VarSpecList */:
+		case 158 /* VarSpecList */:
 			return accessor === 'varSpecs' ? 0 : undefined;
-		case 157 /* FunctionDeclaration */:
+		case 159 /* FunctionDeclaration */:
 			return accessor === 'name'
 				? 0
 				: accessor === 'typeParameters'
@@ -425,7 +425,7 @@ export function slotNamed(kind: number, accessor: string): number | undefined {
 							: accessor === 'body'
 								? 4
 								: undefined;
-		case 158 /* MethodDeclaration */:
+		case 160 /* MethodDeclaration */:
 			return accessor === 'receiver'
 				? 0
 				: accessor === 'name'
@@ -439,103 +439,103 @@ export function slotNamed(kind: number, accessor: string): number | undefined {
 								: accessor === 'body'
 									? 5
 									: undefined;
-		case 159 /* TypeParameterList */:
+		case 161 /* TypeParameterList */:
 			return accessor === 'typeParameterDeclarations' ? 0 : undefined;
-		case 160 /* TypeParameterDeclaration */:
+		case 162 /* TypeParameterDeclaration */:
 			return accessor === 'names' ? 0 : accessor === 'bounds' ? 1 : undefined;
-		case 161 /* ParameterList */:
-		case 224 /* ArgumentList */:
-		case 232 /* LiteralValue */:
-		case 240 /* InterpretedStringLiteral */:
-		case 295 /* ParameterListWithoutVariadic */:
-		case 298 /* ElidedLiteralValue */:
+		case 163 /* ParameterList */:
+		case 226 /* ArgumentList */:
+		case 234 /* LiteralValue */:
+		case 242 /* InterpretedStringLiteral */:
+		case 297 /* ParameterListWithoutVariadic */:
+		case 300 /* ElidedLiteralValue */:
 			return accessor === 'elements' ? 0 : undefined;
-		case 162 /* ParameterDeclaration */:
+		case 164 /* ParameterDeclaration */:
 			return accessor === 'names' ? 0 : accessor === 'type' ? 1 : undefined;
-		case 163 /* VariadicParameterDeclaration */:
+		case 165 /* VariadicParameterDeclaration */:
 			return accessor === 'name' ? 0 : accessor === 'type' ? 1 : undefined;
-		case 164 /* TypeAlias */:
-		case 166 /* TypeSpec */:
+		case 166 /* TypeAlias */:
+		case 168 /* TypeSpec */:
 			return accessor === 'name' ? 0 : accessor === 'typeParameters' ? 1 : accessor === 'value' ? 2 : undefined;
-		case 167 /* ExpressionList */:
+		case 169 /* ExpressionList */:
 			return accessor === 'expressions' ? 0 : undefined;
-		case 168 /* ParenthesizedType */:
-		case 172 /* PointerType */:
-		case 177 /* NegatedType */:
-		case 297 /* ResultTypeParameter */:
-		case 303 /* PointerTypeFieldDeclarationEmbedded */:
+		case 170 /* ParenthesizedType */:
+		case 174 /* PointerType */:
+		case 179 /* NegatedType */:
+		case 299 /* ResultTypeParameter */:
+		case 305 /* PointerTypeFieldDeclarationEmbedded */:
 			return accessor === 'type' ? 0 : undefined;
-		case 170 /* GenericType */:
+		case 172 /* GenericType */:
 			return accessor === 'type' ? 0 : accessor === 'typeArguments' ? 1 : undefined;
-		case 171 /* TypeArguments */:
+		case 173 /* TypeArguments */:
 			return accessor === 'typeElems' ? 0 : undefined;
-		case 173 /* ArrayType */:
+		case 175 /* ArrayType */:
 			return accessor === 'length' ? 0 : accessor === 'element' ? 1 : undefined;
-		case 174 /* ImplicitLengthArrayType */:
-		case 175 /* SliceType */:
-		case 274 /* ChannelTypeBidirectional */:
-		case 275 /* ChannelTypeSendOnly */:
-		case 276 /* ChannelTypeReceiveOnly */:
+		case 176 /* ImplicitLengthArrayType */:
+		case 177 /* SliceType */:
+		case 276 /* ChannelTypeBidirectional */:
+		case 277 /* ChannelTypeSendOnly */:
+		case 278 /* ChannelTypeReceiveOnly */:
 			return accessor === 'element' ? 0 : undefined;
-		case 176 /* StructType */:
+		case 178 /* StructType */:
 			return accessor === 'members' ? 0 : undefined;
-		case 178 /* FieldDeclarationList */:
+		case 180 /* FieldDeclarationList */:
 			return accessor === 'fieldDeclarations' ? 0 : undefined;
-		case 180 /* InterfaceType */:
+		case 182 /* InterfaceType */:
 			return accessor === 'interfaceElems' ? 0 : undefined;
-		case 181 /* MethodElem */:
+		case 183 /* MethodElem */:
 			return accessor === 'name' ? 0 : accessor === 'parameters' ? 1 : accessor === 'results' ? 2 : undefined;
-		case 183 /* MapType */:
-		case 234 /* KeyedElement */:
+		case 185 /* MapType */:
+		case 236 /* KeyedElement */:
 			return accessor === 'key' ? 0 : accessor === 'value' ? 1 : undefined;
-		case 185 /* FunctionType */:
+		case 187 /* FunctionType */:
 			return accessor === 'parameters' ? 0 : accessor === 'results' ? 1 : undefined;
-		case 186 /* Block */:
-		case 213 /* DefaultCase */:
-		case 301 /* DefaultCommunicationCase */:
+		case 188 /* Block */:
+		case 215 /* DefaultCase */:
+		case 303 /* DefaultCommunicationCase */:
 			return accessor === 'statements' ? 0 : undefined;
-		case 187 /* StatementList */:
-		case 250 /* ImportSpecs */:
-		case 251 /* TypeParameterDeclarations */:
-		case 252 /* ParameterListElements */:
-		case 253 /* TypeElems */:
-		case 254 /* FieldDeclarations */:
-		case 255 /* InterfaceElems */:
-		case 256 /* ArgumentListElements */:
-		case 257 /* Types */:
-		case 258 /* LiteralValueElements */:
-		case 260 /* SourceFileStatements */:
-		case 262 /* ConstSpecs */:
-		case 263 /* VarSpecs */:
-		case 265 /* TypeSpecs */:
-		case 296 /* ParameterListElementsWithoutVariadic */:
+		case 189 /* StatementList */:
+		case 252 /* ImportSpecs */:
+		case 253 /* TypeParameterDeclarations */:
+		case 254 /* ParameterListElements */:
+		case 255 /* TypeElems */:
+		case 256 /* FieldDeclarations */:
+		case 257 /* InterfaceElems */:
+		case 258 /* ArgumentListElements */:
+		case 259 /* Types */:
+		case 260 /* LiteralValueElements */:
+		case 262 /* SourceFileStatements */:
+		case 264 /* ConstSpecs */:
+		case 265 /* VarSpecs */:
+		case 267 /* TypeSpecs */:
+		case 298 /* ParameterListElementsWithoutVariadic */:
 			return accessor === 'items' ? 0 : undefined;
-		case 191 /* ExpressionStatement */:
-		case 220 /* ParenthesizedExpression */:
-		case 222 /* VariadicArgument */:
+		case 193 /* ExpressionStatement */:
+		case 222 /* ParenthesizedExpression */:
+		case 224 /* VariadicArgument */:
 			return accessor === 'expression' ? 0 : undefined;
-		case 192 /* SendStatement */:
+		case 194 /* SendStatement */:
 			return accessor === 'channel' ? 0 : accessor === 'value' ? 1 : undefined;
-		case 194 /* IncStatement */:
-		case 195 /* DecStatement */:
+		case 196 /* IncStatement */:
+		case 197 /* DecStatement */:
 			return accessor === 'argument' ? 0 : undefined;
-		case 197 /* ShortVarDeclaration */:
-		case 294 /* VarSpecInferred */:
-		case 300 /* ReceiveStatementDefine */:
+		case 199 /* ShortVarDeclaration */:
+		case 296 /* VarSpecInferred */:
+		case 302 /* ReceiveStatementDefine */:
 			return accessor === 'names' ? 0 : accessor === 'values' ? 1 : undefined;
-		case 198 /* LabeledStatement */:
+		case 200 /* LabeledStatement */:
 			return accessor === 'label' ? 0 : accessor === 'body' ? 1 : undefined;
-		case 199 /* EmptyLabeledStatement */:
-		case 201 /* BreakStatement */:
-		case 202 /* ContinueStatement */:
-		case 203 /* GotoStatement */:
+		case 201 /* EmptyLabeledStatement */:
+		case 203 /* BreakStatement */:
+		case 204 /* ContinueStatement */:
+		case 205 /* GotoStatement */:
 			return accessor === 'label' ? 0 : undefined;
-		case 204 /* ReturnStatement */:
+		case 206 /* ReturnStatement */:
 			return accessor === 'values' ? 0 : undefined;
-		case 205 /* GoStatement */:
-		case 206 /* DeferStatement */:
+		case 207 /* GoStatement */:
+		case 208 /* DeferStatement */:
 			return accessor === 'call' ? 0 : undefined;
-		case 207 /* IfStatement */:
+		case 209 /* IfStatement */:
 			return accessor === 'initializer'
 				? 0
 				: accessor === 'condition'
@@ -545,14 +545,14 @@ export function slotNamed(kind: number, accessor: string): number | undefined {
 						: accessor === 'alternative'
 							? 3
 							: undefined;
-		case 209 /* ForClause */:
+		case 211 /* ForClause */:
 			return accessor === 'initializer' ? 0 : accessor === 'condition' ? 1 : accessor === 'update' ? 2 : undefined;
-		case 211 /* ExpressionSwitchStatement */:
+		case 213 /* ExpressionSwitchStatement */:
 			return accessor === 'initializer' ? 0 : accessor === 'value' ? 1 : accessor === 'cases' ? 2 : undefined;
-		case 212 /* ExpressionCase */:
-		case 216 /* TypeCase */:
+		case 214 /* ExpressionCase */:
+		case 218 /* TypeCase */:
 			return accessor === 'labels' ? 0 : accessor === 'statements' ? 1 : undefined;
-		case 214 /* TypeSwitchStatement */:
+		case 216 /* TypeSwitchStatement */:
 			return accessor === 'initializer'
 				? 0
 				: accessor === 'name'
@@ -562,72 +562,72 @@ export function slotNamed(kind: number, accessor: string): number | undefined {
 						: accessor === 'cases'
 							? 3
 							: undefined;
-		case 217 /* SelectStatement */:
+		case 219 /* SelectStatement */:
 			return accessor === 'cases' ? 0 : undefined;
-		case 218 /* CommunicationCase */:
+		case 220 /* CommunicationCase */:
 			return accessor === 'communication' ? 0 : accessor === 'statements' ? 1 : undefined;
-		case 223 /* SpecialArgumentList */:
+		case 225 /* SpecialArgumentList */:
 			return accessor === 'specialArgumentListGroup' ? 0 : undefined;
-		case 225 /* SelectorExpression */:
+		case 227 /* SelectorExpression */:
 			return accessor === 'object' ? 0 : accessor === 'property' ? 1 : undefined;
-		case 226 /* IndexExpression */:
+		case 228 /* IndexExpression */:
 			return accessor === 'object' ? 0 : accessor === 'index' ? 1 : undefined;
-		case 228 /* TypeAssertionExpression */:
+		case 230 /* TypeAssertionExpression */:
 			return accessor === 'expression' ? 0 : accessor === 'type' ? 1 : undefined;
-		case 229 /* TypeConversionExpression */:
+		case 231 /* TypeConversionExpression */:
 			return accessor === 'type' ? 0 : accessor === 'expression' ? 1 : accessor === 'trailingComma' ? 2 : undefined;
-		case 230 /* TypeInstantiationExpression */:
+		case 232 /* TypeInstantiationExpression */:
 			return accessor === 'function' ? 0 : accessor === 'typeArguments' ? 1 : undefined;
-		case 231 /* CompositeLiteral */:
+		case 233 /* CompositeLiteral */:
 			return accessor === 'type' ? 0 : accessor === 'body' ? 1 : undefined;
-		case 235 /* FuncLiteral */:
+		case 237 /* FuncLiteral */:
 			return accessor === 'parameters' ? 0 : accessor === 'results' ? 1 : accessor === 'body' ? 2 : undefined;
-		case 236 /* UnaryExpression */:
+		case 238 /* UnaryExpression */:
 			return accessor === 'operator' ? 0 : accessor === 'argument' ? 1 : undefined;
-		case 237 /* BinaryExpression */:
-		case 271 /* AssignmentStatementCompound */:
+		case 239 /* BinaryExpression */:
+		case 273 /* AssignmentStatementCompound */:
 			return accessor === 'left' ? 0 : accessor === 'operator' ? 1 : accessor === 'right' ? 2 : undefined;
-		case 238 /* QualifiedType */:
+		case 240 /* QualifiedType */:
 			return accessor === 'qualifier' ? 0 : accessor === 'name' ? 1 : undefined;
-		case 239 /* RawStringLiteral */:
+		case 241 /* RawStringLiteral */:
 			return accessor === 'rawStringLiteralContent' ? 0 : undefined;
-		case 259 /* SpecialArgumentListGroup */:
+		case 261 /* SpecialArgumentListGroup */:
 			return accessor === 'type' ? 0 : accessor === 'sizes' ? 1 : accessor === 'trailingComma' ? 2 : undefined;
-		case 261 /* ConstSpecList */:
+		case 263 /* ConstSpecList */:
 			return accessor === 'constSpecs' ? 0 : undefined;
-		case 264 /* TypeSpecList */:
+		case 266 /* TypeSpecList */:
 			return accessor === 'typeSpecs' ? 0 : undefined;
-		case 266 /* IdentifierList */:
+		case 268 /* IdentifierList */:
 			return accessor === 'identifiers' ? 0 : undefined;
-		case 270 /* AssignmentStatementPlain */:
-		case 299 /* ReceiveStatementAssign */:
+		case 272 /* AssignmentStatementPlain */:
+		case 301 /* ReceiveStatementAssign */:
 			return accessor === 'targets' ? 0 : accessor === 'values' ? 1 : undefined;
-		case 272 /* CallExpressionAllocation */:
+		case 274 /* CallExpressionAllocation */:
 			return accessor === 'callee' ? 0 : accessor === 'arguments' ? 1 : undefined;
-		case 273 /* CallExpressionCall */:
+		case 275 /* CallExpressionCall */:
 			return accessor === 'callee' ? 0 : accessor === 'typeArguments' ? 1 : accessor === 'arguments' ? 2 : undefined;
-		case 278 /* ConstSpecExplicit */:
-		case 293 /* VarSpecTyped */:
+		case 280 /* ConstSpecExplicit */:
+		case 295 /* VarSpecTyped */:
 			return accessor === 'names' ? 0 : accessor === 'type' ? 1 : accessor === 'values' ? 2 : undefined;
-		case 280 /* FieldDeclarationNamed */:
+		case 282 /* FieldDeclarationNamed */:
 			return accessor === 'names' ? 0 : accessor === 'type' ? 1 : accessor === 'tag' ? 2 : undefined;
-		case 281 /* FieldDeclarationEmbedded */:
+		case 283 /* FieldDeclarationEmbedded */:
 			return accessor === 'type' ? 0 : accessor === 'tag' ? 1 : undefined;
-		case 282 /* ForStatementBare */:
+		case 284 /* ForStatementBare */:
 			return accessor === 'body' ? 0 : undefined;
-		case 283 /* ForStatementCondition */:
+		case 285 /* ForStatementCondition */:
 			return accessor === 'condition' ? 0 : accessor === 'body' ? 1 : undefined;
-		case 284 /* ForStatementClause */:
-		case 285 /* ForStatementRange */:
+		case 286 /* ForStatementClause */:
+		case 287 /* ForStatementRange */:
 			return accessor === 'clause' ? 0 : accessor === 'body' ? 1 : undefined;
-		case 287 /* RangeClauseBare */:
+		case 289 /* RangeClauseBare */:
 			return accessor === 'iterable' ? 0 : undefined;
-		case 288 /* RangeClauseAssign */:
-		case 289 /* RangeClauseDefine */:
+		case 290 /* RangeClauseAssign */:
+		case 291 /* RangeClauseDefine */:
 			return accessor === 'key' ? 0 : accessor === 'value' ? 1 : accessor === 'iterable' ? 2 : undefined;
-		case 291 /* SliceExpressionSimple */:
+		case 293 /* SliceExpressionSimple */:
 			return accessor === 'object' ? 0 : accessor === 'start' ? 1 : accessor === 'stop' ? 2 : undefined;
-		case 292 /* SliceExpressionFull */:
+		case 294 /* SliceExpressionFull */:
 			return accessor === 'object'
 				? 0
 				: accessor === 'start'
@@ -637,7 +637,7 @@ export function slotNamed(kind: number, accessor: string): number | undefined {
 						: accessor === 'capacity'
 							? 3
 							: undefined;
-		case 302 /* TypeElemUnion */:
+		case 304 /* TypeElemUnion */:
 			return accessor === 'types' ? 0 : undefined;
 	}
 	return undefined;
@@ -661,10 +661,10 @@ export function slotKey(kind: number, slot: number): string | undefined {
 		case 132 /* RuneLiteralEscapedUnicodeFixed */:
 		case 133 /* RuneLiteralEscapedUnicodeWide */:
 		case 134 /* RuneLiteralEscapedSimple */:
-		case 182 /* TypeElem */:
-		case 193 /* ReceiveStatement */:
-		case 233 /* LiteralElement */:
-		case 331 /* TypeConstraint */:
+		case 184 /* TypeElem */:
+		case 195 /* ReceiveStatement */:
+		case 235 /* LiteralElement */:
+		case 333 /* TypeConstraint */:
 			return slot === 0 ? '_content' : undefined;
 		case 110 /* FloatLiteralPoint */:
 		case 119 /* ImaginaryLiteralFloatPoint */:
@@ -708,23 +708,23 @@ export function slotKey(kind: number, slot: number): string | undefined {
 		case 125 /* IntLiteralHex */:
 		case 126 /* IntLiteralOctalPrefixed */:
 			return slot === 0 ? '_radix_prefix' : slot === 1 ? '_content' : undefined;
-		case 145 /* SourceFile */:
+		case 147 /* SourceFile */:
 			return slot === 0 ? '_package' : slot === 1 ? '_statements' : undefined;
-		case 146 /* PackageClause */:
+		case 148 /* PackageClause */:
 			return slot === 0 ? '_name' : slot === 1 ? '_terminator' : undefined;
-		case 147 /* ImportDeclaration */:
+		case 149 /* ImportDeclaration */:
 			return slot === 0 ? '_names' : undefined;
-		case 148 /* ImportSpec */:
+		case 150 /* ImportSpec */:
 			return slot === 0 ? '_name' : slot === 1 ? '_module' : undefined;
-		case 150 /* ImportSpecList */:
+		case 152 /* ImportSpecList */:
 			return slot === 0 ? '_import_specs' : undefined;
-		case 152 /* ConstDeclaration */:
-		case 154 /* VarDeclaration */:
-		case 165 /* TypeDeclaration */:
+		case 154 /* ConstDeclaration */:
+		case 156 /* VarDeclaration */:
+		case 167 /* TypeDeclaration */:
 			return slot === 0 ? '_declarators' : undefined;
-		case 156 /* VarSpecList */:
+		case 158 /* VarSpecList */:
 			return slot === 0 ? '_var_specs' : undefined;
-		case 157 /* FunctionDeclaration */:
+		case 159 /* FunctionDeclaration */:
 			return slot === 0
 				? '_name'
 				: slot === 1
@@ -736,7 +736,7 @@ export function slotKey(kind: number, slot: number): string | undefined {
 							: slot === 4
 								? '_body'
 								: undefined;
-		case 158 /* MethodDeclaration */:
+		case 160 /* MethodDeclaration */:
 			return slot === 0
 				? '_receiver'
 				: slot === 1
@@ -750,100 +750,100 @@ export function slotKey(kind: number, slot: number): string | undefined {
 								: slot === 5
 									? '_body'
 									: undefined;
-		case 159 /* TypeParameterList */:
+		case 161 /* TypeParameterList */:
 			return slot === 0 ? '_type_parameter_declarations' : undefined;
-		case 160 /* TypeParameterDeclaration */:
+		case 162 /* TypeParameterDeclaration */:
 			return slot === 0 ? '_name' : slot === 1 ? '_bounds' : undefined;
-		case 161 /* ParameterList */:
-		case 224 /* ArgumentList */:
-		case 232 /* LiteralValue */:
-		case 240 /* InterpretedStringLiteral */:
-		case 295 /* ParameterListWithoutVariadic */:
-		case 298 /* ElidedLiteralValue */:
+		case 163 /* ParameterList */:
+		case 226 /* ArgumentList */:
+		case 234 /* LiteralValue */:
+		case 242 /* InterpretedStringLiteral */:
+		case 297 /* ParameterListWithoutVariadic */:
+		case 300 /* ElidedLiteralValue */:
 			return slot === 0 ? '_elements' : undefined;
-		case 162 /* ParameterDeclaration */:
-		case 163 /* VariadicParameterDeclaration */:
+		case 164 /* ParameterDeclaration */:
+		case 165 /* VariadicParameterDeclaration */:
 			return slot === 0 ? '_name' : slot === 1 ? '_type' : undefined;
-		case 164 /* TypeAlias */:
-		case 166 /* TypeSpec */:
+		case 166 /* TypeAlias */:
+		case 168 /* TypeSpec */:
 			return slot === 0 ? '_name' : slot === 1 ? '_type_parameters' : slot === 2 ? '_value' : undefined;
-		case 167 /* ExpressionList */:
-		case 191 /* ExpressionStatement */:
-		case 220 /* ParenthesizedExpression */:
-		case 222 /* VariadicArgument */:
+		case 169 /* ExpressionList */:
+		case 193 /* ExpressionStatement */:
+		case 222 /* ParenthesizedExpression */:
+		case 224 /* VariadicArgument */:
 			return slot === 0 ? '_expression' : undefined;
-		case 168 /* ParenthesizedType */:
-		case 172 /* PointerType */:
-		case 177 /* NegatedType */:
-		case 297 /* ResultTypeParameter */:
-		case 303 /* PointerTypeFieldDeclarationEmbedded */:
+		case 170 /* ParenthesizedType */:
+		case 174 /* PointerType */:
+		case 179 /* NegatedType */:
+		case 299 /* ResultTypeParameter */:
+		case 305 /* PointerTypeFieldDeclarationEmbedded */:
 			return slot === 0 ? '_type' : undefined;
-		case 170 /* GenericType */:
+		case 172 /* GenericType */:
 			return slot === 0 ? '_type' : slot === 1 ? '_type_arguments' : undefined;
-		case 171 /* TypeArguments */:
+		case 173 /* TypeArguments */:
 			return slot === 0 ? '_type_elems' : undefined;
-		case 173 /* ArrayType */:
+		case 175 /* ArrayType */:
 			return slot === 0 ? '_length' : slot === 1 ? '_element' : undefined;
-		case 174 /* ImplicitLengthArrayType */:
-		case 175 /* SliceType */:
-		case 274 /* ChannelTypeBidirectional */:
-		case 275 /* ChannelTypeSendOnly */:
-		case 276 /* ChannelTypeReceiveOnly */:
+		case 176 /* ImplicitLengthArrayType */:
+		case 177 /* SliceType */:
+		case 276 /* ChannelTypeBidirectional */:
+		case 277 /* ChannelTypeSendOnly */:
+		case 278 /* ChannelTypeReceiveOnly */:
 			return slot === 0 ? '_element' : undefined;
-		case 176 /* StructType */:
+		case 178 /* StructType */:
 			return slot === 0 ? '_members' : undefined;
-		case 178 /* FieldDeclarationList */:
+		case 180 /* FieldDeclarationList */:
 			return slot === 0 ? '_field_declarations' : undefined;
-		case 180 /* InterfaceType */:
+		case 182 /* InterfaceType */:
 			return slot === 0 ? '_interface_elems' : undefined;
-		case 181 /* MethodElem */:
+		case 183 /* MethodElem */:
 			return slot === 0 ? '_name' : slot === 1 ? '_parameters' : slot === 2 ? '_results' : undefined;
-		case 183 /* MapType */:
-		case 234 /* KeyedElement */:
+		case 185 /* MapType */:
+		case 236 /* KeyedElement */:
 			return slot === 0 ? '_key' : slot === 1 ? '_value' : undefined;
-		case 185 /* FunctionType */:
+		case 187 /* FunctionType */:
 			return slot === 0 ? '_parameters' : slot === 1 ? '_results' : undefined;
-		case 186 /* Block */:
-		case 213 /* DefaultCase */:
-		case 301 /* DefaultCommunicationCase */:
+		case 188 /* Block */:
+		case 215 /* DefaultCase */:
+		case 303 /* DefaultCommunicationCase */:
 			return slot === 0 ? '_statements' : undefined;
-		case 187 /* StatementList */:
-		case 250 /* ImportSpecs */:
-		case 251 /* TypeParameterDeclarations */:
-		case 252 /* ParameterListElements */:
-		case 253 /* TypeElems */:
-		case 254 /* FieldDeclarations */:
-		case 255 /* InterfaceElems */:
-		case 256 /* ArgumentListElements */:
-		case 257 /* Types */:
-		case 258 /* LiteralValueElements */:
-		case 260 /* SourceFileStatements */:
-		case 262 /* ConstSpecs */:
-		case 263 /* VarSpecs */:
-		case 265 /* TypeSpecs */:
-		case 296 /* ParameterListElementsWithoutVariadic */:
+		case 189 /* StatementList */:
+		case 252 /* ImportSpecs */:
+		case 253 /* TypeParameterDeclarations */:
+		case 254 /* ParameterListElements */:
+		case 255 /* TypeElems */:
+		case 256 /* FieldDeclarations */:
+		case 257 /* InterfaceElems */:
+		case 258 /* ArgumentListElements */:
+		case 259 /* Types */:
+		case 260 /* LiteralValueElements */:
+		case 262 /* SourceFileStatements */:
+		case 264 /* ConstSpecs */:
+		case 265 /* VarSpecs */:
+		case 267 /* TypeSpecs */:
+		case 298 /* ParameterListElementsWithoutVariadic */:
 			return slot === 0 ? '_item' : undefined;
-		case 192 /* SendStatement */:
+		case 194 /* SendStatement */:
 			return slot === 0 ? '_channel' : slot === 1 ? '_value' : undefined;
-		case 194 /* IncStatement */:
-		case 195 /* DecStatement */:
+		case 196 /* IncStatement */:
+		case 197 /* DecStatement */:
 			return slot === 0 ? '_argument' : undefined;
-		case 197 /* ShortVarDeclaration */:
-		case 300 /* ReceiveStatementDefine */:
+		case 199 /* ShortVarDeclaration */:
+		case 302 /* ReceiveStatementDefine */:
 			return slot === 0 ? '_names' : slot === 1 ? '_values' : undefined;
-		case 198 /* LabeledStatement */:
+		case 200 /* LabeledStatement */:
 			return slot === 0 ? '_label' : slot === 1 ? '_body' : undefined;
-		case 199 /* EmptyLabeledStatement */:
-		case 201 /* BreakStatement */:
-		case 202 /* ContinueStatement */:
-		case 203 /* GotoStatement */:
+		case 201 /* EmptyLabeledStatement */:
+		case 203 /* BreakStatement */:
+		case 204 /* ContinueStatement */:
+		case 205 /* GotoStatement */:
 			return slot === 0 ? '_label' : undefined;
-		case 204 /* ReturnStatement */:
+		case 206 /* ReturnStatement */:
 			return slot === 0 ? '_values' : undefined;
-		case 205 /* GoStatement */:
-		case 206 /* DeferStatement */:
+		case 207 /* GoStatement */:
+		case 208 /* DeferStatement */:
 			return slot === 0 ? '_call' : undefined;
-		case 207 /* IfStatement */:
+		case 209 /* IfStatement */:
 			return slot === 0
 				? '_initializer'
 				: slot === 1
@@ -853,14 +853,14 @@ export function slotKey(kind: number, slot: number): string | undefined {
 						: slot === 3
 							? '_alternative'
 							: undefined;
-		case 209 /* ForClause */:
+		case 211 /* ForClause */:
 			return slot === 0 ? '_initializer' : slot === 1 ? '_condition' : slot === 2 ? '_update' : undefined;
-		case 211 /* ExpressionSwitchStatement */:
+		case 213 /* ExpressionSwitchStatement */:
 			return slot === 0 ? '_initializer' : slot === 1 ? '_value' : slot === 2 ? '_cases' : undefined;
-		case 212 /* ExpressionCase */:
-		case 216 /* TypeCase */:
+		case 214 /* ExpressionCase */:
+		case 218 /* TypeCase */:
 			return slot === 0 ? '_labels' : slot === 1 ? '_statements' : undefined;
-		case 214 /* TypeSwitchStatement */:
+		case 216 /* TypeSwitchStatement */:
 			return slot === 0
 				? '_initializer'
 				: slot === 1
@@ -870,74 +870,74 @@ export function slotKey(kind: number, slot: number): string | undefined {
 						: slot === 3
 							? '_cases'
 							: undefined;
-		case 217 /* SelectStatement */:
+		case 219 /* SelectStatement */:
 			return slot === 0 ? '_cases' : undefined;
-		case 218 /* CommunicationCase */:
+		case 220 /* CommunicationCase */:
 			return slot === 0 ? '_communication' : slot === 1 ? '_statements' : undefined;
-		case 223 /* SpecialArgumentList */:
+		case 225 /* SpecialArgumentList */:
 			return slot === 0 ? '_special_argument_list_group' : undefined;
-		case 225 /* SelectorExpression */:
+		case 227 /* SelectorExpression */:
 			return slot === 0 ? '_object' : slot === 1 ? '_property' : undefined;
-		case 226 /* IndexExpression */:
+		case 228 /* IndexExpression */:
 			return slot === 0 ? '_object' : slot === 1 ? '_index' : undefined;
-		case 228 /* TypeAssertionExpression */:
+		case 230 /* TypeAssertionExpression */:
 			return slot === 0 ? '_expression' : slot === 1 ? '_type' : undefined;
-		case 229 /* TypeConversionExpression */:
+		case 231 /* TypeConversionExpression */:
 			return slot === 0 ? '_type' : slot === 1 ? '_expression' : slot === 2 ? '_trailing_comma' : undefined;
-		case 230 /* TypeInstantiationExpression */:
+		case 232 /* TypeInstantiationExpression */:
 			return slot === 0 ? '_function' : slot === 1 ? '_type_arguments' : undefined;
-		case 231 /* CompositeLiteral */:
+		case 233 /* CompositeLiteral */:
 			return slot === 0 ? '_type' : slot === 1 ? '_body' : undefined;
-		case 235 /* FuncLiteral */:
+		case 237 /* FuncLiteral */:
 			return slot === 0 ? '_parameters' : slot === 1 ? '_results' : slot === 2 ? '_body' : undefined;
-		case 236 /* UnaryExpression */:
+		case 238 /* UnaryExpression */:
 			return slot === 0 ? '_operator' : slot === 1 ? '_argument' : undefined;
-		case 237 /* BinaryExpression */:
-		case 271 /* AssignmentStatementCompound */:
+		case 239 /* BinaryExpression */:
+		case 273 /* AssignmentStatementCompound */:
 			return slot === 0 ? '_left' : slot === 1 ? '_operator' : slot === 2 ? '_right' : undefined;
-		case 238 /* QualifiedType */:
+		case 240 /* QualifiedType */:
 			return slot === 0 ? '_qualifier' : slot === 1 ? '_name' : undefined;
-		case 239 /* RawStringLiteral */:
+		case 241 /* RawStringLiteral */:
 			return slot === 0 ? '_raw_string_literal_content' : undefined;
-		case 259 /* SpecialArgumentListGroup */:
+		case 261 /* SpecialArgumentListGroup */:
 			return slot === 0 ? '_type' : slot === 1 ? '_sizes' : slot === 2 ? '_trailing_comma' : undefined;
-		case 261 /* ConstSpecList */:
+		case 263 /* ConstSpecList */:
 			return slot === 0 ? '_const_specs' : undefined;
-		case 264 /* TypeSpecList */:
+		case 266 /* TypeSpecList */:
 			return slot === 0 ? '_type_specs' : undefined;
-		case 266 /* IdentifierList */:
+		case 268 /* IdentifierList */:
 			return slot === 0 ? '_identifier' : undefined;
-		case 270 /* AssignmentStatementPlain */:
-		case 299 /* ReceiveStatementAssign */:
+		case 272 /* AssignmentStatementPlain */:
+		case 301 /* ReceiveStatementAssign */:
 			return slot === 0 ? '_targets' : slot === 1 ? '_values' : undefined;
-		case 272 /* CallExpressionAllocation */:
+		case 274 /* CallExpressionAllocation */:
 			return slot === 0 ? '_callee' : slot === 1 ? '_arguments' : undefined;
-		case 273 /* CallExpressionCall */:
+		case 275 /* CallExpressionCall */:
 			return slot === 0 ? '_callee' : slot === 1 ? '_type_arguments' : slot === 2 ? '_arguments' : undefined;
-		case 277 /* ConstSpecImplicit */:
+		case 279 /* ConstSpecImplicit */:
 			return slot === 0 ? '_name' : undefined;
-		case 278 /* ConstSpecExplicit */:
-		case 293 /* VarSpecTyped */:
+		case 280 /* ConstSpecExplicit */:
+		case 295 /* VarSpecTyped */:
 			return slot === 0 ? '_name' : slot === 1 ? '_type' : slot === 2 ? '_values' : undefined;
-		case 280 /* FieldDeclarationNamed */:
+		case 282 /* FieldDeclarationNamed */:
 			return slot === 0 ? '_name' : slot === 1 ? '_type' : slot === 2 ? '_tag' : undefined;
-		case 281 /* FieldDeclarationEmbedded */:
+		case 283 /* FieldDeclarationEmbedded */:
 			return slot === 0 ? '_type' : slot === 1 ? '_tag' : undefined;
-		case 282 /* ForStatementBare */:
+		case 284 /* ForStatementBare */:
 			return slot === 0 ? '_body' : undefined;
-		case 283 /* ForStatementCondition */:
+		case 285 /* ForStatementCondition */:
 			return slot === 0 ? '_condition' : slot === 1 ? '_body' : undefined;
-		case 284 /* ForStatementClause */:
-		case 285 /* ForStatementRange */:
+		case 286 /* ForStatementClause */:
+		case 287 /* ForStatementRange */:
 			return slot === 0 ? '_clause' : slot === 1 ? '_body' : undefined;
-		case 287 /* RangeClauseBare */:
+		case 289 /* RangeClauseBare */:
 			return slot === 0 ? '_iterable' : undefined;
-		case 288 /* RangeClauseAssign */:
-		case 289 /* RangeClauseDefine */:
+		case 290 /* RangeClauseAssign */:
+		case 291 /* RangeClauseDefine */:
 			return slot === 0 ? '_key' : slot === 1 ? '_value' : slot === 2 ? '_iterable' : undefined;
-		case 291 /* SliceExpressionSimple */:
+		case 293 /* SliceExpressionSimple */:
 			return slot === 0 ? '_object' : slot === 1 ? '_start' : slot === 2 ? '_stop' : undefined;
-		case 292 /* SliceExpressionFull */:
+		case 294 /* SliceExpressionFull */:
 			return slot === 0
 				? '_object'
 				: slot === 1
@@ -947,9 +947,9 @@ export function slotKey(kind: number, slot: number): string | undefined {
 						: slot === 3
 							? '_capacity'
 							: undefined;
-		case 294 /* VarSpecInferred */:
+		case 296 /* VarSpecInferred */:
 			return slot === 0 ? '_name' : slot === 1 ? '_values' : undefined;
-		case 302 /* TypeElemUnion */:
+		case 304 /* TypeElemUnion */:
 			return slot === 0 ? '_types' : undefined;
 	}
 	return undefined;
@@ -965,10 +965,10 @@ export function slotKeywordKind(_kind: number, _slot: number): number | undefine
 
 export function slotHasBlank(kind: number, slot: number): boolean {
 	switch (kind) {
-		case 146 /* PackageClause */:
+		case 148 /* PackageClause */:
 			return slot === 1;
-		case 229 /* TypeConversionExpression */:
-		case 259 /* SpecialArgumentListGroup */:
+		case 231 /* TypeConversionExpression */:
+		case 261 /* SpecialArgumentListGroup */:
 			return slot === 2;
 	}
 	return false;

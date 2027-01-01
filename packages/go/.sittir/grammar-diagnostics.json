@@ -843,7 +843,47 @@
         "lookahead": "','",
         "interpretations": [
           "parameter_declaration",
+          "parameter_declaration",
           "_simple_type"
+        ]
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-resolution",
+    "severity": "info",
+    "grammar": "go",
+    "message": "conflict between parameter_declaration, parenthesized_type on ')' resolved by AddConflict (default)",
+    "canProceed": true,
+    "details": {
+      "resolution": {
+        "kind": "AddConflict",
+        "symbols": [
+          "parameter_declaration",
+          "parenthesized_type"
+        ]
+      },
+      "step": "default",
+      "sourceChains": [
+        [
+          "parameter_declaration"
+        ],
+        [
+          "parenthesized_type"
+        ]
+      ],
+      "conflict": {
+        "symbolSequence": [
+          "'func'",
+          "parameter_list",
+          "'('",
+          "parenthesized_type"
+        ],
+        "lookahead": "')'",
+        "interpretations": [
+          "parameter_declaration",
+          "parenthesized_type"
         ]
       }
     }
@@ -881,6 +921,7 @@
         ],
         "lookahead": "','",
         "interpretations": [
+          "parameter_declaration",
           "parameter_declaration",
           "primitive_type"
         ]
@@ -961,6 +1002,45 @@
         "interpretations": [
           "parameter_list_elements",
           "_parameter_list_elements_without_variadic"
+        ]
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-resolution",
+    "severity": "info",
+    "grammar": "go",
+    "message": "conflict between slice_type, _result_type_parameter on _ends_line resolved by AddConflict (default)",
+    "canProceed": true,
+    "details": {
+      "resolution": {
+        "kind": "AddConflict",
+        "symbols": [
+          "slice_type",
+          "_result_type_parameter"
+        ]
+      },
+      "step": "default",
+      "sourceChains": [
+        [
+          "slice_type"
+        ],
+        [
+          "_result_type_parameter",
+          "parameter_declaration"
+        ]
+      ],
+      "conflict": {
+        "symbolSequence": [
+          "'func'",
+          "parameter_list",
+          "_simple_type"
+        ],
+        "lookahead": "_ends_line",
+        "interpretations": [
+          "slice_type",
+          "_result_type_parameter"
         ]
       }
     }
@@ -1218,6 +1298,85 @@
           "_simple_type",
           "generic_type",
           "_expression"
+        ]
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-resolution",
+    "severity": "info",
+    "grammar": "go",
+    "message": "conflict between type_parameter_declaration, _simple_type on _ends_line resolved by AddConflict (default)",
+    "canProceed": true,
+    "details": {
+      "resolution": {
+        "kind": "AddConflict",
+        "symbols": [
+          "type_parameter_declaration",
+          "_simple_type"
+        ]
+      },
+      "step": "default",
+      "sourceChains": [
+        [
+          "type_parameter_declaration"
+        ],
+        [
+          "_simple_type"
+        ]
+      ],
+      "conflict": {
+        "symbolSequence": [
+          "'type'",
+          "identifier",
+          "'['",
+          "identifier"
+        ],
+        "lookahead": "_ends_line",
+        "interpretations": [
+          "type_parameter_declaration",
+          "_simple_type"
+        ]
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-resolution",
+    "severity": "info",
+    "grammar": "go",
+    "message": "conflict between type_parameter_declaration, primitive_type on _ends_line resolved by AddConflict (default)",
+    "canProceed": true,
+    "details": {
+      "resolution": {
+        "kind": "AddConflict",
+        "symbols": [
+          "type_parameter_declaration",
+          "primitive_type"
+        ]
+      },
+      "step": "default",
+      "sourceChains": [
+        [
+          "type_parameter_declaration"
+        ],
+        [
+          "primitive_type",
+          "_simple_type"
+        ]
+      ],
+      "conflict": {
+        "symbolSequence": [
+          "'type'",
+          "identifier",
+          "'['",
+          "'bool'"
+        ],
+        "lookahead": "_ends_line",
+        "interpretations": [
+          "type_parameter_declaration",
+          "primitive_type"
         ]
       }
     }

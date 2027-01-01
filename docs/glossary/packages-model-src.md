@@ -190,7 +190,7 @@ The literal delimiters a kind's text carries around its one text content: `open`
 
 ### `packages/model/src/node-model-members.ts::FullFormAffix`
 
-One side of a full form: the `texts` it may be spelled with (one for a fixed delimiter, several for a spelling choice), and the `slot` (a field name) that records which was typed, when there is a choice.
+One side of a full form: the `texts` it may be spelled with (one for a fixed delimiter, several for a spelling choice), the `slot` (a field name) that records which was typed, when there is a choice, and `followedBy`, the pattern source of what has to come behind an opening for it to count (`StringRule`).
 
 ### `packages/model/src/node-model-members.ts::DelimiterFacetRole`
 
@@ -1644,7 +1644,7 @@ supertype only by shape has none.
 
 ### `packages/model/src/rule.ts::StringRule`
 
-A literal aliased to a named symbol carries `aliasedTo` and `aliasedToId`, the parser's name and kind id for the node it reads as.
+A literal aliased to a named symbol carries `aliasedTo` and `aliasedToId`, the parser's name and kind id for the node it reads as. `followedBy` is the pattern source of the text that has to come next for the parser to give this token; it is no part of the token's text.
 
 ```text
 // ---------------------------------------------------------------------------
@@ -3040,6 +3040,10 @@ By delimiter token kind id, the facets of each delimiter token that carry meanin
 ### `packages/model/src/portable-table.ts::PortableBuildTable::tokens`
 
 By kind id, the kinds whose read can be kept whole as `opaque`. A lexed token the external scanner makes from no rule of the grammar's own, its interior authored under `renderAs` (`AssembledLexedPattern::renderOnly`), is listed with no accessors: its text can fail that interior, and then it reads verbatim. Each holder of such a token that never reads by itself is listed with the accessors of the slots that can hold one: python's `string`, whose `string_start` the scanner reads with a prefix like `bf` outside the prefix enum, and rust's `raw_string_literal`. A token with a claim of its own, as rust's float literal, lists no holder: it is kept whole by itself, and the node around it still reads. A token the grammar writes as its own rule is never listed, even when the externals list holds it, as typescript's `escape_sequence` is: no scanner emits one, so its rule is its interior and its text cannot fail it. The portable reader keeps a listed kind's node raw when it, or an item at one of its accessors, reads verbatim, and throws on a verbatim token of a kind not listed (`emitPortableProjection`); a kind listed here gains the `opaque` raw arm in its read type.
+
+### `packages/model/src/portable-table.ts::PortableNameParts`
+
+How `build.identifier` builds a qualified name from several names: the `path` it builds and that path's two members, the path of a plain name and its kinds, and `most` where only that many names fit. The slots read it too, to turn a name of plain parts into the kind they hold.
 
 ### `packages/model/src/portable-table.ts::PortableDelimiterToken`
 

@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { describe, expect, it } from 'vitest';
@@ -12,10 +12,18 @@ interface Draft {
 	settingKey(kind: number, slot: string): string | undefined;
 }
 
-function casesOf(coerce: string): ReadonlyMap<string, ReadonlySet<string>> {
+/** The loose builders of a grammar, each module split at its slot resolver: `coerce.ts`, and `comments.ts` where the grammar has one. */
+function looseModules(src: string): readonly (readonly [builders: string, resolver: string])[] {
+	return (['coerce', 'comments'] as const).map((name) => join(src, 'factories', `${name}.ts`)).filter((path) => existsSync(path)).map((path) => {
+		const [builders, resolver] = readFileSync(path, 'utf8').split(/export function resolve(?:Comment)?Slot\(/);
+		return [builders!, resolver!];
+	});
+}
+
+function casesOf(resolvers: readonly string[]): ReadonlyMap<string, ReadonlySet<string>> {
 	const cases = new Map<string, Set<string>>();
 	let slots = new Set<string>();
-	for (const [, kind, slot] of coerce.slice(coerce.indexOf('export function resolveSlot(')).matchAll(/^\t+case (?:TSKindId\.(\w+)|'([^']+)'):$/gm)) {
+	for (const [, kind, slot] of resolvers.join('\n').matchAll(/^\t+case (?:TSKindId\.(\w+)|'([^']+)'):$/gm)) {
 		if (kind === undefined) slots.add(slot!);
 		else cases.set(kind, (slots = new Set()));
 	}
@@ -32,7 +40,7 @@ describe.each(allGrammars())("what a slot of %s's drafts takes", (grammar) => {
 		const slots = await load<LanguageSlots>('slots.ts');
 		const { structure } = await load<{ readonly structure: StructureTable }>('utils.ts');
 		const { resolveSlot, ...builders } = await load<Record<string, unknown> & { resolveSlot(kind: number, slot: string, value: unknown): unknown }>('factories/coerce.ts');
-		const cases = casesOf(readFileSync(at('factories/coerce.ts'), 'utf8'));
+		const cases = casesOf(looseModules(at('.')).map(([, resolver]) => resolver));
 		const reason = (kind: number, slot: string): string | undefined => {
 			if (draft.settingKey(kind, slot) !== undefined || structure[kind]?.options?.includes(slot) === true) return 'an option';
 			if (draft.holdsText(kind, slot)) return 'a stored text';
@@ -47,10 +55,10 @@ describe.each(allGrammars())("what a slot of %s's drafts takes", (grammar) => {
 	});
 
 	it('calls no function that no loose builder calls', () => {
-		const text = readFileSync(at('factories/coerce.ts'), 'utf8');
-		const [builders, resolver] = text.split('export function resolveSlot(');
 		const called = (code: string): ReadonlySet<string> => new Set([...code.matchAll(/(?<!function )\b([\w.]+)(?=\(|,|\))/g)].map(([, name]) => name!).filter((name) => /^_|^F\.|^coerceTo/.test(name)));
-		const known = called(builders!);
-		expect([...called(resolver!)].filter((name) => !known.has(name))).toEqual([]);
+		for (const [builders, resolver] of looseModules(at('.'))) {
+			const known = called(builders);
+			expect([...called(resolver)].filter((name) => !known.has(name))).toEqual([]);
+		}
 	});
 });

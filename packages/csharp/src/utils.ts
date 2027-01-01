@@ -3962,10 +3962,7 @@ export const structure: StructureTable = Object.freeze({
 	},
 	211: {
 		kind: 'integer_literal_hex',
-		required: [
-			['_radix_prefix', 'radixPrefix'],
-			['_content', 'content']
-		],
+		required: [['_content', 'content']],
 		single: [
 			['_radix_prefix', 'IntegerLiteralHex.radixPrefix'],
 			['_content', 'IntegerLiteralHex.content'],
@@ -3975,14 +3972,12 @@ export const structure: StructureTable = Object.freeze({
 			['_radix_prefix', 'IntegerLiteralHex.radixPrefix', ['0x', '0X']],
 			['_suffix', 'IntegerLiteralHex.suffix', ['u', 'U', 'l', 'L', 'ul', 'uL', 'Ul', 'UL', 'lu', 'lU', 'Lu', 'LU']]
 		],
-		config: ['radixPrefix', 'content', 'suffix']
+		config: ['radixPrefix', 'content', 'suffix'],
+		options: ['radixPrefix']
 	},
 	212: {
 		kind: 'integer_literal_binary',
-		required: [
-			['_radix_prefix', 'radixPrefix'],
-			['_content', 'content']
-		],
+		required: [['_content', 'content']],
 		single: [
 			['_radix_prefix', 'IntegerLiteralBinary.radixPrefix'],
 			['_content', 'IntegerLiteralBinary.content'],
@@ -3992,7 +3987,8 @@ export const structure: StructureTable = Object.freeze({
 			['_radix_prefix', 'IntegerLiteralBinary.radixPrefix', ['0b', '0B']],
 			['_suffix', 'IntegerLiteralBinary.suffix', ['u', 'U', 'l', 'L', 'ul', 'uL', 'Ul', 'UL', 'lu', 'lU', 'Lu', 'LU']]
 		],
-		config: ['radixPrefix', 'content', 'suffix']
+		config: ['radixPrefix', 'content', 'suffix'],
+		options: ['radixPrefix']
 	},
 	213: {
 		kind: 'real_literal_point',
@@ -4013,7 +4009,8 @@ export const structure: StructureTable = Object.freeze({
 			['_exponent_sign', 'RealLiteralPoint.exponentSign', ['-', '+']],
 			['_suffix', 'RealLiteralPoint.suffix', ['f', 'F', 'd', 'D', 'm', 'M']]
 		],
-		config: ['integer', 'fraction', 'marker', 'exponentSign', 'exponent', 'suffix']
+		config: ['integer', 'fraction', 'marker', 'exponentSign', 'exponent', 'suffix'],
+		options: ['marker']
 	},
 	214: {
 		kind: 'real_literal_leading_point',
@@ -4030,13 +4027,13 @@ export const structure: StructureTable = Object.freeze({
 			['_exponent_sign', 'RealLiteralLeadingPoint.exponentSign', ['-', '+']],
 			['_suffix', 'RealLiteralLeadingPoint.suffix', ['f', 'F', 'd', 'D', 'm', 'M']]
 		],
-		config: ['fraction', 'marker', 'exponentSign', 'exponent', 'suffix']
+		config: ['fraction', 'marker', 'exponentSign', 'exponent', 'suffix'],
+		options: ['marker']
 	},
 	215: {
 		kind: 'real_literal_scientific',
 		required: [
 			['_integer', 'integer'],
-			['_marker', 'marker'],
 			['_exponent', 'exponent']
 		],
 		single: [
@@ -4051,7 +4048,8 @@ export const structure: StructureTable = Object.freeze({
 			['_exponent_sign', 'RealLiteralScientific.exponentSign', ['-', '+']],
 			['_suffix', 'RealLiteralScientific.suffix', ['f', 'F', 'd', 'D', 'm', 'M']]
 		],
-		config: ['integer', 'marker', 'exponentSign', 'exponent', 'suffix']
+		config: ['integer', 'marker', 'exponentSign', 'exponent', 'suffix'],
+		options: ['marker']
 	},
 	216: {
 		kind: 'real_literal_suffixed',

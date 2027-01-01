@@ -78,6 +78,7 @@ export interface GeneratedFiles {
 	utils: string;
 	slots: string;
 	from: string;
+	comments: string | undefined;
 	consts: string;
 	options: string;
 	index: string;
@@ -216,7 +217,7 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 			portable === undefined
 				? undefined
 				: await emitGenerated(cfg.grammar, { module: 'src/portable/build.ts', input: portable.emit });
-		const refusedWords = nameRefusedWords(emitted.from.words, portable === undefined ? [] : refusedWordsOf(portable.emit.table).flatMap((list) => list ?? []));
+		const refusedWords = nameRefusedWords([...emitted.from.words, ...(emitted.from.comments?.words ?? [])], portable === undefined ? [] : refusedWordsOf(portable.emit.table).flatMap((list) => list ?? []));
 		const moduleText = async <M extends EmitModule>(module: M, path: string, input: EmitInputs[M]): Promise<string> =>
 			(await emitGenerated(cfg.grammar, { module, input })).text;
 		const [descriptor, index, config, tests] = await Promise.all([
@@ -348,7 +349,8 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 			wrap: emitted.wrap,
 			utils,
 			slots: emitted.slots,
-			from: await moduleText('src/factories/coerce.ts', 'factories/coerce.ts', { ...emitted.from, words: refusedWords.named }),
+			from: await moduleText('src/factories/coerce.ts', 'factories/coerce.ts', { items: emitted.from.items, words: refusedWords.named.slice(0, emitted.from.words.length) }),
+			comments: emitted.from.comments === undefined ? undefined : await moduleText('src/factories/comments.ts', 'factories/comments.ts', { items: emitted.from.comments.items, words: refusedWords.named.slice(emitted.from.words.length) }),
 			consts,
 			options,
 			index,

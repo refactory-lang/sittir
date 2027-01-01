@@ -284,12 +284,12 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 
 	describe('import_attribute', () => {
 		it('factory produces correct type', () => {
-			const node = ir.importAttribute({ operator: 'with' });
+			const node = ir.importAttribute(undefined, { operator: TSKindId.WithKeyword });
 			expect(node.$type).toBe(TSKindId.ImportAttribute);
 			expectBuiltNode(node);
 		});
 		it('render produces non-empty string', () => {
-			const node = ir.importAttribute({ operator: 'with' });
+			const node = ir.importAttribute(undefined, { operator: TSKindId.WithKeyword });
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
 		});

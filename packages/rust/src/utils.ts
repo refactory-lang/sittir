@@ -6333,6 +6333,7 @@ export const structure: StructureTable = Object.freeze({
 	},
 	411: {
 		kind: 'block_comment_doc_outer',
+		required: [['_doc', 'doc']],
 		single: [['_doc', 'BlockCommentDocOuter.doc']],
 		nodeOnly: [['_doc', 'BlockCommentDocOuter.doc', 'buildBlockCommentContent(\u2026)', [167]]],
 		config: ['doc']

@@ -19,7 +19,12 @@ import type {
 	FoldItems,
 	FoldGiven,
 	FoldBuilt,
-	NamesInParts
+	NamesInParts,
+	LeafLiteral,
+	NamesFromText,
+	NoMoreNames,
+	SeveralNames,
+	SpreadNames
 } from '@sittir/types';
 import {
 	configArguments,
@@ -31,10 +36,13 @@ import {
 	isNodeValue,
 	isWrapperConfig,
 	listStorage,
+	nameOfParts,
 	numberRefusal,
 	restItems,
 	withOptions
 } from '@sittir/common/utils';
+import { resolveCommentSlot } from './comments.js';
+export { coerceToCommentLine } from './comments.js';
 import { refusedWords0, refusedWords1, refusedWords2 } from '../refused-words.js';
 function _refuse(v: unknown, where: string, takes: string): never {
 	throw new Error(`${where}: takes ${takes}, not ${typeof v === 'string' ? JSON.stringify(v) : describeValue(v)}`);
@@ -3301,7 +3309,7 @@ function _resolve_argument_list(v: unknown, where: string): any {
 	return _refuse(v, where, 'argument_list');
 }
 
-function _resolve29(v: unknown, where: string): Admit<NonNullable<T.CommentLine['_content']>>;
+function _resolve29(v: unknown, where: string): Admit<NonNullable<T.CommentBlock['_content']>>;
 function _resolve29(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
@@ -7427,6 +7435,32 @@ export function coerceToIdentifier(input: T.Identifier.Loose): ReturnType<typeof
 	return F.buildIdentifier(input as Parameters<typeof F.buildIdentifier>[0]);
 }
 
+export function coerceNamesToIdentifier(...names: SeveralNames<T.Identifier.Loose, 2>): T.QualifiedType.Bound;
+
+export function coerceNamesToIdentifier<A extends NamesFromText<T.Identifier.Loose, 2>>(
+	...names: A & SpreadNames<A>
+): ReturnType<typeof F.buildIdentifier> | T.QualifiedType.Bound;
+
+export function coerceNamesToIdentifier<const W extends string>(
+	text: Exclude<W, F._ReservedWord_buildIdentifier>,
+	...none: NoMoreNames<F._ReservedWord_buildIdentifier>[]
+): LeafLiteral<T.Identifier.Bound['$type'], W>;
+
+export function coerceNamesToIdentifier(
+	text: T.Identifier.Loose,
+	...more: unknown[]
+): ReturnType<typeof F.buildIdentifier> | T.QualifiedType.Bound {
+	if (more.length > 0)
+		return nameOfParts(
+			'Identifier',
+			[text, ...more],
+			[TSKindId.Identifier],
+			(qualifier, name) => coerceToQualifiedType({ qualifier: qualifier, name: name } as never),
+			2
+		);
+	return F.buildIdentifier(text as string);
+}
+
 export function coerceToRawStringLiteral<const A extends [input: T.RawStringLiteral.Loose]>(
 	...input: A & RefusingArgument<A, T.RawStringLiteral.Loose>
 ): ReturnType<typeof F.buildRawStringLiteral>;
@@ -8380,31 +8414,6 @@ export function coerceToChannelTypeReceiveOnly(
 		_resolve_type(
 			configFieldOr(input, 'element', () => input, TSKindId.ChannelTypeReceiveOnly),
 			'ChannelTypeReceiveOnly.element'
-		)
-	);
-}
-
-export function coerceToCommentLine<const A extends [input: T.CommentLine.Loose]>(
-	...input: A & RefusingArgument<A, T.CommentLine.Loose>
-): ReturnType<typeof F.buildCommentLine>;
-
-export function coerceToCommentLine(input: T.CommentLine.Loose): ReturnType<typeof F.buildCommentLine> {
-	if (isNodeValue(input)) {
-		currentHandle()?.admitOwn?.(TSKindId.CommentLine, input);
-		return input as unknown as ReturnType<typeof F.buildCommentLine>;
-	}
-	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.CommentLine))
-		currentHandle()?.admit?.(TSKindId.CommentLine, [input], undefined, true);
-	return F.buildCommentLine(
-		_resolve29(
-			configFieldOr(
-				input,
-				'content',
-				() =>
-					typeof input === 'string' ? spelledInterior(input, '//', '', F._slotRe_buildCommentLine_content) : input,
-				TSKindId.CommentLine
-			),
-			'CommentLine.content'
 		)
 	);
 }
@@ -11361,13 +11370,6 @@ export function resolveSlot(kind: number, slot: string, value: unknown): unknown
 					return _resolve_type(value, where);
 			}
 			break;
-		case TSKindId.CommentLine:
-			where = 'CommentLine.' + slot;
-			switch (slot) {
-				case 'content':
-					return _resolve29(value, where);
-			}
-			break;
 		case TSKindId.CommentBlock:
 			where = 'CommentBlock.' + slot;
 			switch (slot) {
@@ -11809,5 +11811,5 @@ export function resolveSlot(kind: number, slot: string, value: unknown): unknown
 			}
 			break;
 	}
-	return value;
+	return resolveCommentSlot(kind, slot, value);
 }

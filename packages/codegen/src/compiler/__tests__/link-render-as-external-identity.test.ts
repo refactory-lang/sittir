@@ -1,4 +1,4 @@
-import { FIELD, SEQ, STRING, SYMBOL, TOKEN } from '@sittir/model/rule-types'; // @rule-type-consts
+import { FIELD, OPTIONAL, SEQ, STRING, SYMBOL, TOKEN } from '@sittir/model/rule-types'; // @rule-type-consts
 import { describe, expect, it } from 'vitest';
 import { canonicalizeRuleLiterals, renderAsStampsOf, stampStaticRenderAs } from '../link.ts';
 import type { Rule } from '@sittir/model/rule';
@@ -34,5 +34,22 @@ describe('a renderAs literal standing in for an external token', () => {
 		const rule = { type: FIELD, name: 'marker', content: { type: STRING, value: '*', resolvedKindId: 163 } } as Rule<'link'>;
 		const out = canonicalizeRuleLiterals(rule, entries, false, misses());
 		expect(out).toMatchObject({ type: FIELD, content: { type: SYMBOL, name: '_marker', literal: '*', kindId: 163 } });
+	});
+});
+
+describe('an optional member behind a literal that needs a following text', () => {
+	const following: Record<string, Rule<'evaluate'>> = { _marker: { type: TOKEN, immediate: true, content: { type: STRING, value: '*', followedBy: 'b' } } as Rule<'evaluate'> };
+	const optional = { type: OPTIONAL, content: { type: STRING, value: 'bx' } };
+	const membersOf = (...members: object[]) => {
+		const rules: Record<string, Rule<'link'>> = { doc: { type: SEQ, members: [{ type: SYMBOL, name: '_marker' }, ...members] } as Rule<'link'> };
+		return (stampStaticRenderAs(rules, renderAsStampsOf(following), entries)['doc'] as { readonly members: readonly { readonly type: string }[] }).members.map(({ type }) => type);
+	};
+
+	it('is required where nothing else can follow', () => {
+		expect(membersOf(optional)).toEqual([TOKEN, STRING]);
+	});
+
+	it('stays optional where a later member can follow', () => {
+		expect(membersOf(optional, { type: STRING, value: 'by' })).toEqual([TOKEN, OPTIONAL, STRING]);
 	});
 });

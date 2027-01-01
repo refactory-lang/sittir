@@ -1,7 +1,7 @@
 import type { CellSite } from './record-cell.ts';
 import type { AnyUntypedNode, ErrorNode, NodeMarker, NodeCoordinate, Pending, TriviaEntry } from '@sittir/types';
 import { mapTriviaEntries } from './trivia.ts';
-import { arenaOf, coordinateOf, couldHold, inOwnWrappers, isSameItem, nameEdit, nodeText, PLAIN_KINDS, refuseReleasedCoordinate, sideOf, slotOf, slotSeparatorOf, textOf, toDetachedNodeData, toNodeData, treeHandleOf, writtenSides } from './node-data.ts';
+import { arenaOf, coordinateOf, couldHold, inOwnWrappers, isSameItem, nameEdit, nodeText, refuseReleasedCoordinate, sideOf, sidesOf, slotOf, slotSeparatorOf, textOf } from './node-data.ts';
 import { ERROR_KIND_ID } from './error-kind.ts';
 import { engineArenaOf as handleArena, currentHandle, editorOf, engineOf, handleOf, hydrateStored, inEngine, isLive, NO_ENGINE, renderText, type EngineHandle, type Part, type ViewNode, admitEngines } from './engine-scope.ts';
 import { Delimiter } from './delimiter.ts';
@@ -13,7 +13,7 @@ import { objectDispose, objectsOf, type NodeData, type SlotChange } from './obje
 import { TREE, treeOf, treeStandsAsRead, treeTokenOf } from './tree-token.ts';
 import { NODE_BRAND } from './node-brand.ts';
 import { spelledForm } from './interior.ts';
-import { hydrateTriviaEntry, sideRead, writeTrivia } from './sides.ts';
+import { hydrateTriviaEntry, sideRead, sidesRead, writeTrivia } from './sides.ts';
 import { readingStored, spelledMember } from './spelled.ts';
 import { snapshotOf } from './snapshot.ts';
 import { refuseJSON } from './json-refusal.ts';
@@ -104,6 +104,13 @@ export function handleWithEdits(this: object | undefined, callback: unknown): ob
 export function triviaWith(this: Received<object> | undefined, sides: unknown): object {
 	const node = receiverOf(this, '$trivia.with');
 	return editorOf(node).withDraft(node, (draft: Part) => draft.$engine().setSides(draft, sides));
+}
+
+export function withSidesOf<T extends object>(built: T, from: object): T {
+	const draft = draftInScope();
+	if (draft !== undefined) return draft.withSidesOf(built, from) as T;
+	const sides = sidesRead(from);
+	return sides === undefined ? built : editorOf(built).withDraft(built, (draft: Part) => draft.$engine().setSides(draft, sides)) as T;
 }
 
 function readerOf(side: TriviaSideName): (this: Received<object> | undefined, ...given: unknown[]) => readonly TriviaEntry[] {
@@ -918,6 +925,7 @@ export {
 } from './read.ts';
 export { admitChildren, counted, countedLike, namedRoot, engineArenaOf, currentHandle, dispatched, inEngine, hydrateStored, recordBuilders, renderText, type EngineHandle, type ViewNode } from './engine-scope.ts';
 export { checkDelimited, type DelimitedSpec } from './delimited-check.ts';
+export { nameOfParts } from './name-parts.ts';
 export { inTreeEngine } from './engine-scope.ts';
 export { metricsEnabled, recordFfi } from './metrics.ts';
 export { toNodeData, toDetachedNodeData, PLAIN_KINDS, coordinateOf, indexOf, spanOf, sourceTextOf, nodeText, hasNodeText, textOf, sideOf, sidesOf, hasLeading, layoutOf, writtenSides, type NodeDataLayout, type KindView, markEdited, detachCoordinate, treeHandleOf, isStorageKey, isDataKey, holdsSlots, holdTree } from './node-data.ts';

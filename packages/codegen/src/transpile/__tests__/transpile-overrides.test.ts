@@ -117,6 +117,18 @@ describe("a package's tracked copy of an upstream scanner", () => {
 	});
 });
 
+describe('a package whose upstream has no scanner', () => {
+	it('takes its own scanner, which names no upstream version, and the stub where it has none', () => {
+		const pkg = packageCopy('go', false);
+		const written = join(sittirDirOf(pkg), 'src', 'scanner.c');
+		transpileOverrides({ package: pkg });
+		expect(readFileSync(written, 'utf8')).toContain('tree_sitter_go_external_scanner_scan');
+		writeFileSync(join(pkg.dir, 'scanner.c'), '/* the package\'s own */\n');
+		transpileOverrides({ package: pkg });
+		expect(readFileSync(written, 'utf8')).toBe("/* the package's own */\n");
+	});
+});
+
 describe('tree-sitter generate runs the grammar entry itself', () => {
 	const entryOf = (literal: string): string =>
 		`const source = (_$: unknown): string => '${literal}';\nexport default grammar({ name: 'probe', rules: { source_file: source } });\n`;

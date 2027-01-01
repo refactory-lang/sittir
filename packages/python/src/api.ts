@@ -20,7 +20,7 @@ import type { FixedTextKindId, TypeKeyOf, NamespaceMap, PythonNode, PythonTypeMa
 import type { IndentChar, Options } from './options.js';
 import * as slots from './slots.js';
 import { querySlotPaths, querySlotKinds, visitStored, visitPlaces, structure, triviaFacts } from './utils.js';
-import { coerceToComment } from './factories/coerce.js';
+import { coerceToComment } from './factories/comments.js';
 import { viewNode } from './factories/objects.js';
 import { RENDER_MODULE_HASH } from './hash.js';
 import { createRenderEngine, type ModuleRoot } from './render-engine.js';

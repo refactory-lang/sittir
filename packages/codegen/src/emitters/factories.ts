@@ -50,10 +50,11 @@ import {
 	textStoragesOf,
 	delimiterMembersFor
 } from '../compiler/model/node-map.ts';
-import { anchoredLeafRegex, regexLiteral } from '../compiler/model/leaf-pattern.ts';
+import { anchoredLeafRegex, leadingRegex, regexLiteral } from '../compiler/model/leaf-pattern.ts';
 import type { BuilderSurface } from './overlays/module.ts';
 import { keyTest, oneOfTest, storedIdsOf, arrayTypeOf, openItemsOver, type OpenItems, bareNodesType, DELIMITER_IMPORT, finalSeatOf, itemsTypeOf, slotItemsTypeOf, slotListTypeOf, isRequired, isMultiple, isNonEmpty, standsEmpty, narrowedTypeText, nodeTypeText, forwardedOptionsTarget, reportSkippedParserSymbol, needsNonEmptyHoist, emptyDefaultOf, assertOmittedSlotsFilled, kindEnumTextEntries, kindEnumSpelledEntries, type KindEnumTextEntry, canonicalSeparatedListField, escForSource, emitsPlainBuiltAlias, isAuthoredCompound, enumMemberDiscriminant, optionKeysOf, emptyOverloads, listOptionsParam, listRestParamType, resolvesLooseInput, looseElementType, pruneUnusedImports, blankFromInput, blankArmImports, blankForRead, leadingOptionsOf, slotAliases, type LeadingOptions, declaredOverload, signatureText, type Signature, optionalRefusing, plainParams, refuseUndeclared, typeText, refusingParam, refusingTypeParam, declaredParameters, arityOf, type BuilderStamp, parameterListText, type Parameter, withTrailingParam, type RefusingParams, spelledReadImports, importLocalName, optionsTypeOf, LIST_ROW_TYPES, slotMaximum } from './shared.ts';
 import { quoteKey } from '../util/identifier-shape.ts';
+import { escapeRegexLiteral } from '../util/word-matcher.ts';
 import { parenthesizeUnion } from './type-expression.ts';
 import type { TypeParameter } from './inputs/types.ts';
 import { soleSlotFacts, type SoleSlotFacts } from '../compiler/model/shared.ts';
@@ -154,6 +155,15 @@ function emitFluentSetterHelpers(): string[] {
 	return [];
 }
 
+function followedBy(node: AssembledNode): string | undefined {
+	const nodeStorage = storageNodeOf(node);
+	return nodeStorage instanceof AbstractAssembledCompound ? nodeStorage.fullForm?.open.followedBy : undefined;
+}
+
+function followedByKey(kind: string): string {
+	return `${kind} followedBy`;
+}
+
 function slotGuardKey(kind: string, slot: string): string {
 	return `${kind}\0${slot}`;
 }
@@ -216,13 +226,13 @@ function buildDelimitedConsts(
 	for (const [kind, node] of nodeMap.nodes) {
 		const nodeStorage = storageNodeOf(node);
 		if (!(nodeStorage instanceof AbstractAssembledCompound) || nodeStorage.delimited === undefined || node.rawFactoryName === undefined) continue;
-		const { open, close, excluded, nodeKinds } = nodeStorage.delimited;
+		const { open, close, excluded, excludedEnds, nodeKinds } = nodeStorage.delimited;
 		const constName = delimitedSpecName(node.rawFactoryName);
 		leafReConsts.set(delimitedKey(kind), constName);
 		const fields = [
 			`kind: ${asciiJson(kind)}`,
 			`id: ${factoryTypeDiscriminant(kind, nodeMap, kindEntries)}`,
-			`excluded: /[${charClassSource(excluded)}]/u`,
+			`excluded: ${regexLiteral(new RegExp([`[${charClassSource(excluded)}]`, ...excludedEnds.map((end) => `${escapeRegexLiteral(end)}$`)].join('|'), 'u'))}`,
 			...(open.text === undefined ? [] : [`open: ${asciiJson(open.text)}`]),
 			...(close.text === undefined ? [] : [`close: ${asciiJson(close.text)}`]),
 			`host: ${asciiJson(delimitedHost(kind, nodeMap, triviaKinds))}`,
@@ -278,7 +288,7 @@ function buildLeafReConsts(
 	const reserved = (nodeMap.reservedWordsets.global ?? []).filter((text) => !relaxed.has(text));
 	const leafReserved = nodeMap.wordLeafReserved ?? [];
 	if (word?.rawFactoryName) {
-		const typeName = `_ReservedWord_${word.rawFactoryName}`;
+		const typeName = reservedWordTypeName(word.rawFactoryName);
 		const sameAsGlobal = leafReserved.length === reserved.length && leafReserved.every((text) => reserved.includes(text));
 		const emitGuard = (testName: string, words: readonly string[]): void => {
 			for (const kind of wordLeafKinds(nodeMap)) {
@@ -314,6 +324,13 @@ function buildLeafReConsts(
 			leafReConsts.set(slotGuardKey(kind, slot), constName);
 			declare(constName, literal);
 		}
+	}
+	for (const [kind, node] of nodeMap.nodes) {
+		const pattern = node.rawFactoryName === undefined ? undefined : followedBy(node);
+		if (pattern === undefined) continue;
+		const constName = `_followingRe_${node.rawFactoryName!}`;
+		leafReConsts.set(followedByKey(kind), constName);
+		declare(constName, regexLiteral(leadingRegex(kind, pattern)));
 	}
 	return leafReConsts;
 }
@@ -564,6 +581,13 @@ function buildLeafGuards(node: { kind: string; textPattern?: string }, leafReCon
 	}
 	if (reConst) guards.push(`if (!${reConst}.test(text)) ${patternMismatchThrow(node.kind, 'text')}`);
 	return guards;
+}
+
+const reservedWordTypeName = (wordFactory: string): string => `_ReservedWord_${wordFactory}`;
+
+export function reservedWordTypeOf(node: { readonly kind: string }, nodeMap: NodeMap): string | undefined {
+	const word = nodeMap.word ? nodeMap.nodes.get(nodeMap.word)?.rawFactoryName : undefined;
+	return word === undefined || !wordLeafGuarded(nodeMap) || !wordLeafKinds(nodeMap).includes(node.kind) ? undefined : reservedWordTypeName(word);
 }
 
 function wordLeafGuarded(nodeMap: NodeMap): boolean {
@@ -2782,6 +2806,11 @@ function fieldCarryingFactoryText(
 				`  if (${present}!${guard}.test(${f.storageKey})) ${patternMismatchThrow(label, f.storageKey)}`
 			);
 		}
+		const following = leafReConsts.get(followedByKey(node.kind));
+		if (following !== undefined) {
+			const [opening] = (nodeStorage as AbstractAssembledCompound).fullForm!.open.texts;
+			head.push(`  if (!${following}.test(nodeText(${f.storageKey}) ?? '')) throw new Error(\`${node.kind}: \${JSON.stringify(nodeText(${f.storageKey}) ?? '')} cannot follow ${asciiJson(opening!)}\`);`);
+		}
 		dataHead.push(...head);
 		slotHeads.set(f.storageKey, head);
 	}
@@ -4205,7 +4234,7 @@ export class FactoryEmitter implements CodegenEmitter<string> {
 		lines.push(`import type { ${SITTIR_TYPES_IMPORT_CANDIDATES.join(', ')} } from '@sittir/types';`);
 		if (hasDelimited(nodeMap)) lines.push(`import type { DelimitedSpec } from '@sittir/common/utils';`);
 		lines.push(`import type { ${OBJECT_MEMBER_TYPES.join(', ')} } from '@sittir/common/utils';`);
-		const utilsImports = ['currentHandle', 'admitChildren', ...(hasDelimited(nodeMap) ? ['checkDelimited'] : []), ...(anyShapes(nodeMap, kindEntries) ? ['hasSlot'] : []), ...(anyOptionsOnlyRoutes(nodeMap, kindEntries) ? ['isNodeValue'] : []),...seatedSetterImports(config, kindEntries), 'rebuilt', 'refuseJSON', 'nodeEquals', 'RECEIVER', ...OBJECT_MEMBER_VALUES, ...triviaInnerImports(config), 'describeValue', 'restItems', ...blankArmImports(nodeMap), ...spelledReadImports(nodeMap), ...(usesElementWrap ? ['toElement'] : []), ...storageCoercionImports];
+		const utilsImports = ['currentHandle', 'admitChildren', ...(hasDelimited(nodeMap) ? ['checkDelimited'] : []), ...([...nodeMap.nodes.values()].some((node) => followedBy(node) !== undefined) ? ['nodeText'] : []), ...(anyShapes(nodeMap, kindEntries) ? ['hasSlot'] : []), ...(anyOptionsOnlyRoutes(nodeMap, kindEntries) ? ['isNodeValue'] : []),...seatedSetterImports(config, kindEntries), 'rebuilt', 'refuseJSON', 'nodeEquals', 'RECEIVER', ...OBJECT_MEMBER_VALUES, ...triviaInnerImports(config), 'describeValue', 'restItems', ...blankArmImports(nodeMap), ...spelledReadImports(nodeMap), ...(usesElementWrap ? ['toElement'] : []), ...storageCoercionImports];
 		const utilsImportAt = lines.length;
 		lines.push(utilsImportLine(utilsImports));
 		lines.push('');
@@ -4357,7 +4386,7 @@ export class FactoryEmitter implements CodegenEmitter<string> {
 			GENERATED_HEADER,
 			'',
 			"import * as O from './objects.js';",
-			`import { ${['dispatched', 'recordBuilders', ...(placers.some((placer) => placer.includes('hasLeading(')) ? ['hasLeading'] : [])].join(', ')} } from '@sittir/common/utils';`,
+			`import { ${['dispatched', 'recordBuilders', ...['hasLeading', 'withSidesOf'].filter((helper) => placers.some((placer) => placer.includes(`${helper}(`)))].join(', ')} } from '@sittir/common/utils';`,
 			...(placers.length === 0 ? [] : ["import { TSKindId } from '../kinds.js';"]),
 			'',
 			"export * from './objects.js';",

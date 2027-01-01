@@ -20,4 +20,13 @@ describe('a registered spelling site leaves the config and takes an option', () 
 	it('a prefix of another base is not admitted', () => {
 		expect(() => ts.build.number.hex('ff', { radixPrefix: '0o' as never })).toThrow(/does not match/);
 	});
+
+	it('an import attribute is written with `with` unless its option or its route says `assert`', () => {
+		const elements = ts.build.importAttributeElements(ts.build.pair({ key: ts.build.identifier('type'), value: ts.build.string.double('json') }));
+		expect(ts.build.importAttribute(elements).$render()).toBe('with { type: "json" }');
+		expect(ts.build.importAttribute.with(elements).$render()).toBe('with { type: "json" }');
+		expect(ts.build.importAttribute(elements, { operator: typescript.kinds.AssertKeyword }).$render()).toBe('assert { type: "json" }');
+		expect(ts.build.importAttribute.assert(elements).$render()).toBe('assert { type: "json" }');
+		expect(ts.build.importAttribute.assert().$render()).toBe('assert {}');
+	});
 });

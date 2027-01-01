@@ -215,7 +215,7 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly escapeSequenceNamed: typeof F.buildEscapeSequenceNamed;
 	readonly formatSpecifierText: typeof F.buildFormatSpecifierText;
 	readonly typeConversion: typeof F.buildTypeConversion;
-	readonly identifier: typeof F.buildIdentifier;
+	readonly identifier: Builders['buildIdentifier'];
 	readonly stringFragment: typeof F.buildStringFragment;
 	readonly escapeInterpolation: typeof F.buildEscapeInterpolation;
 	readonly statement: Overlay.Group<Builders, 'statement'>;
@@ -362,7 +362,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		dictionary: $at('buildMapSpreadPattern')
 	} as const);
 	const parameter: Overlay.Routes<Builders>['parameter'] = Object.freeze({
-		identifier: F.buildIdentifier,
+		identifier: $at('buildIdentifier'),
 		typed: $at('buildTypedParameter'),
 		default: $at('buildDefaultParameter'),
 		typedDefault: $at('buildTypedDefaultParameter'),
@@ -373,7 +373,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		dictionarySplat: $at('buildMapSpreadPattern')
 	} as const);
 	const pattern: Overlay.Routes<Builders>['pattern'] = Object.freeze({
-		identifier: F.buildIdentifier,
+		identifier: $at('buildIdentifier'),
 		subscript: subscript,
 		attribute: $at('buildAttribute'),
 		listSplat: $at('buildSpreadPattern'),
@@ -1243,7 +1243,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 	const primaryExpression: Overlay.Routes<Builders>['primaryExpression'] = Object.freeze({
 		await: $at('buildAwait'),
 		binary: $at('buildBinaryOperator'),
-		identifier: F.buildIdentifier,
+		identifier: $at('buildIdentifier'),
 		string: string,
 		concatenatedString: $at('buildConcatenatedString'),
 		integer: integer,
@@ -2628,7 +2628,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		escapeSequenceNamed: F.buildEscapeSequenceNamed,
 		formatSpecifierText: F.buildFormatSpecifierText,
 		typeConversion: F.buildTypeConversion,
-		identifier: F.buildIdentifier,
+		identifier: $at('buildIdentifier'),
 		stringFragment: F.buildStringFragment,
 		escapeInterpolation: F.buildEscapeInterpolation,
 		statement: namedRoot(
