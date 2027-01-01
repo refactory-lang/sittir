@@ -2,7 +2,7 @@
 /// <reference path="../codegen/src/dsl/authoring-globals.d.ts" />
 import semmetree from './grammar.smtree.ts';
 import { enrich, field, merge, lead, match, wire } from '../codegen/src/dsl/dsl-authoring.ts';
-export const hash = '4b5364b8acee8946bf1c70c7fc06a65ec548ce6ff5d84daea6a0d251168e29c7';
+export const hash = '776c4ec3d2bcff792ce2b4db4be1adcd79520dae5ae92185c5a35d5720caed31';
 
 export const renames = {
 	program: 'file',
@@ -187,7 +187,12 @@ export default grammar(
 			method_signature_plain: { '5/0': field('generator') },
 			nested_identifier: [
 				{ '0': field('qualifier'), '2': field('name') },
-				{ '.': merge('qualified_identifier', ['nested_identifier', 'nested_type_identifier']) }
+				{
+					'.': merge('qualified_identifier', ['nested_identifier', 'nested_type_identifier'], {
+						nested_identifier: 'Path',
+						nested_type_identifier: 'TypePath'
+					})
+				}
 			],
 			nested_type_identifier: { '0': field('qualifier') },
 			new_expression: { '1/0': field('callee') },

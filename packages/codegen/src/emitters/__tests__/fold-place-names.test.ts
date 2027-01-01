@@ -49,8 +49,10 @@ describe('the type of a kind that reads narrower than the kind it shows as', () 
 		expect(kinds).toContain('ScopedType');
 	});
 
-	it('is a failure without a place, and so is a place on a kind that reads no narrower', async () => {
+	it('is a failure without a place, and a place on a kind that reads no narrower adds no type', async () => {
 		expect((await emitted('')).diagnostics).toEqual([['fold-place-missing', 'scoped_type', false]]);
-		expect((await emitted(", { scoped: 'Call', scoped_type: 'TypePath' }")).diagnostics).toEqual([['fold-place-unused', 'scoped', false]]);
+		const both = await emitted(", { scoped: 'Call', scoped_type: 'TypePath' }");
+		expect(both.diagnostics).toEqual([]);
+		expect(both.types).toBe((await emitted(", { scoped_type: 'TypePath' }")).types);
 	});
 });

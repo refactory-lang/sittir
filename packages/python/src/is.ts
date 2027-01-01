@@ -150,7 +150,7 @@ export interface KindMembers {
 		| TSKindId.IntegerDecimalLong
 		| TSKindId.IntegerDecimalImaginary
 		| TSKindId.IntegerDecimalPlain;
-	[317]:
+	[319]:
 		| TSKindId.ComparisonOperator
 		| TSKindId.NotOperator
 		| TSKindId.BooleanOperator
@@ -190,7 +190,7 @@ export interface KindMembers {
 		| TSKindId.ParenthesizedExpression
 		| TSKindId.GeneratorExpression
 		| TSKindId.Ellipsis;
-	[318]:
+	[320]:
 		| TSKindId.ComparisonOperator
 		| TSKindId.NotOperator
 		| TSKindId.BooleanOperator
@@ -233,14 +233,14 @@ export interface KindMembers {
 		| TSKindId.Ellipsis
 		| TSKindId.ConditionalExpression
 		| TSKindId.NamedExpression;
-	[320]:
+	[322]:
 		| TSKindId.Identifier
 		| TSKindId.Subscript
 		| TSKindId.Attribute
 		| TSKindId.TuplePattern
 		| TSKindId.ListPattern
 		| TSKindId.ParenthesizedPattern;
-	[330]:
+	[332]:
 		| TSKindId.ComparisonOperator
 		| TSKindId.NotOperator
 		| TSKindId.BooleanOperator
@@ -283,7 +283,7 @@ export interface KindMembers {
 		| TSKindId.Ellipsis
 		| TSKindId.ConditionalExpression
 		| TSKindId.AsPattern;
-	[336]:
+	[338]:
 		| TSKindId.SimpleStatements
 		| TSKindId.MethodDeclaration
 		| TSKindId.IfStatement
@@ -6099,81 +6099,81 @@ export interface IsGuards {
 }
 
 function _holds_statement(kind: number): boolean {
-	return kind < 168
-		? kind < 160
-			? kind === 136 || kind === 157
-			: kind === 160 || (kind >= 163 && kind <= 165)
-		: kind < 180
-			? kind === 168 || kind === 171
-			: kind === 180 || kind === 184;
+	return kind < 170
+		? kind < 162
+			? kind === 138 || kind === 159
+			: kind === 162 || (kind >= 165 && kind <= 167)
+		: kind < 182
+			? kind === 170 || kind === 173
+			: kind === 182 || kind === 186;
 }
 
 function _holds_simpleStatement(kind: number): boolean {
-	return kind < 147
-		? kind === 137 || kind === 140 || kind === 141 || kind === 145
-		: kind === 147 || kind === 148 || (kind >= 151 && kind <= 156) || (kind >= 176 && kind <= 179);
+	return kind < 149
+		? kind === 139 || kind === 142 || kind === 143 || kind === 147
+		: kind === 149 || kind === 150 || (kind >= 153 && kind <= 158) || (kind >= 178 && kind <= 181);
 }
 
 function _holds_compoundStatement(kind: number): boolean {
-	return kind < 168
-		? kind === 157 || kind === 160 || (kind >= 163 && kind <= 165)
-		: kind < 180
-			? kind === 168 || kind === 171
-			: kind === 180 || kind === 184;
+	return kind < 170
+		? kind === 159 || kind === 162 || (kind >= 165 && kind <= 167)
+		: kind < 182
+			? kind === 170 || kind === 173
+			: kind === 182 || kind === 186;
 }
 
 function _holds_withClause(kind: number): boolean {
-	return kind === 306 || kind === 307;
+	return kind === 308 || kind === 309;
 }
 
 function _holds_decorator(kind: number): boolean {
-	return kind >= 326 && kind <= 328;
+	return kind >= 328 && kind <= 330;
 }
 
 function _holds_suite(kind: number): boolean {
-	return kind >= 308 && kind <= 310;
+	return kind >= 310 && kind <= 312;
 }
 
 function _holds_splatPattern(kind: number): boolean {
-	return kind === 206 || kind === 207;
+	return kind === 208 || kind === 209;
 }
 
 function _holds_parameter(kind: number): boolean {
-	return kind < 204
-		? kind === 1 || kind === 202
-		: (kind >= 204 && kind <= 207) || kind === 228 || kind === 261 || kind === 262;
+	return kind < 206
+		? kind === 1 || kind === 204
+		: (kind >= 206 && kind <= 209) || kind === 230 || kind === 263 || kind === 264;
 }
 
 function _holds_pattern(kind: number): boolean {
-	return kind < 206
-		? kind === 1 || kind === 202 || kind === 203
-		: kind === 206 || kind === 224 || kind === 225 || kind === 334;
+	return kind < 208
+		? kind === 1 || kind === 204 || kind === 205
+		: kind === 208 || kind === 226 || kind === 227 || kind === 336;
 }
 
 function _holds_expression(kind: number): boolean {
-	return kind < 217
+	return kind < 219
 		? kind < 91
-			? kind === 1 || kind === 63 || (kind >= 69 && kind <= 71)
-			: (kind >= 91 && kind <= 104) || kind === 149 || (kind >= 211 && kind <= 214)
-		: kind < 236
-			? kind === 217 || kind === 218 || kind === 224 || kind === 225 || kind === 227
-			: kind < 249
-				? (kind >= 236 && kind <= 239) || (kind >= 241 && kind <= 245)
-				: (kind >= 249 && kind <= 251) || kind === 260;
+			? kind === 1 || kind === 64 || (kind >= 70 && kind <= 72)
+			: (kind >= 91 && kind <= 104) || kind === 151 || (kind >= 213 && kind <= 216)
+		: kind < 238
+			? kind === 219 || kind === 220 || kind === 226 || kind === 227 || kind === 229
+			: kind < 251
+				? (kind >= 238 && kind <= 241) || (kind >= 243 && kind <= 247)
+				: (kind >= 251 && kind <= 253) || kind === 262;
 }
 
 function _holds_primaryExpression(kind: number): boolean {
-	return kind < 224
-		? kind < 69
-			? kind === 1 || kind === 63
-			: (kind >= 69 && kind <= 71) || (kind >= 91 && kind <= 104) || kind === 213 || kind === 214
-		: kind < 241
-			? kind === 224 || kind === 225 || kind === 227 || (kind >= 236 && kind <= 239)
-			: (kind >= 241 && kind <= 245) || kind === 250 || kind === 251 || kind === 260;
+	return kind < 226
+		? kind < 70
+			? kind === 1 || kind === 64
+			: (kind >= 70 && kind <= 72) || (kind >= 91 && kind <= 104) || kind === 215 || kind === 216
+		: kind < 243
+			? kind === 226 || kind === 227 || kind === 229 || (kind >= 238 && kind <= 241)
+			: (kind >= 243 && kind <= 247) || kind === 252 || kind === 253 || kind === 262;
 }
 
 function _holds_assignment(kind: number): boolean {
-	return kind >= 302 && kind <= 304;
+	return kind >= 304 && kind <= 306;
 }
 
 function _holds_escapeSequence(kind: number): boolean {
@@ -6193,7 +6193,7 @@ function _holds_lineContinuation(kind: number): boolean {
 }
 
 function _holds_typeParam(kind: number): boolean {
-	return kind >= 331 && kind <= 333;
+	return kind >= 333 && kind <= 335;
 }
 
 function _holds_integerHex(kind: number): boolean {
@@ -6216,56 +6216,56 @@ function _holds_integerDecimal(kind: number): boolean {
 	return kind >= 99 && kind <= 101;
 }
 
-function _holds_317(kind: number): boolean {
-	return kind < 224
+function _holds_319(kind: number): boolean {
+	return kind < 226
 		? kind < 91
-			? kind === 1 || kind === 63 || (kind >= 69 && kind <= 71)
-			: (kind >= 91 && kind <= 104) || (kind >= 211 && kind <= 214) || kind === 217
-		: kind < 241
-			? kind === 224 || kind === 225 || kind === 227 || (kind >= 236 && kind <= 239)
-			: (kind >= 241 && kind <= 245) || kind === 250 || kind === 251 || kind === 260;
-}
-
-function _holds_318(kind: number): boolean {
-	return kind < 217
-		? kind < 91
-			? kind === 1 || kind === 63 || (kind >= 69 && kind <= 71)
-			: (kind >= 91 && kind <= 104) || kind === 149 || (kind >= 211 && kind <= 214)
-		: kind < 236
-			? kind === 217 || kind === 218 || kind === 224 || kind === 225 || kind === 227
-			: kind < 249
-				? (kind >= 236 && kind <= 239) || (kind >= 241 && kind <= 245)
-				: (kind >= 249 && kind <= 251) || kind === 260;
+			? kind === 1 || kind === 64 || (kind >= 70 && kind <= 72)
+			: (kind >= 91 && kind <= 104) || (kind >= 213 && kind <= 216) || kind === 219
+		: kind < 243
+			? kind === 226 || kind === 227 || kind === 229 || (kind >= 238 && kind <= 241)
+			: (kind >= 243 && kind <= 247) || kind === 252 || kind === 253 || kind === 262;
 }
 
 function _holds_320(kind: number): boolean {
-	return kind < 224 ? kind === 1 || kind === 202 || kind === 203 : kind === 224 || kind === 225 || kind === 334;
+	return kind < 219
+		? kind < 91
+			? kind === 1 || kind === 64 || (kind >= 70 && kind <= 72)
+			: (kind >= 91 && kind <= 104) || kind === 151 || (kind >= 213 && kind <= 216)
+		: kind < 238
+			? kind === 219 || kind === 220 || kind === 226 || kind === 227 || kind === 229
+			: kind < 251
+				? (kind >= 238 && kind <= 241) || (kind >= 243 && kind <= 247)
+				: (kind >= 251 && kind <= 253) || kind === 262;
 }
 
-function _holds_330(kind: number): boolean {
-	return kind < 217
+function _holds_322(kind: number): boolean {
+	return kind < 226 ? kind === 1 || kind === 204 || kind === 205 : kind === 226 || kind === 227 || kind === 336;
+}
+
+function _holds_332(kind: number): boolean {
+	return kind < 219
 		? kind < 91
-			? kind === 1 || kind === 63 || (kind >= 69 && kind <= 71)
-			: (kind >= 91 && kind <= 104) || kind === 208 || (kind >= 211 && kind <= 214)
-		: kind < 236
-			? kind === 217 || kind === 218 || kind === 224 || kind === 225 || kind === 227
-			: kind < 249
-				? (kind >= 236 && kind <= 239) || (kind >= 241 && kind <= 245)
-				: (kind >= 249 && kind <= 251) || kind === 260;
+			? kind === 1 || kind === 64 || (kind >= 70 && kind <= 72)
+			: (kind >= 91 && kind <= 104) || kind === 210 || (kind >= 213 && kind <= 216)
+		: kind < 238
+			? kind === 219 || kind === 220 || kind === 226 || kind === 227 || kind === 229
+			: kind < 251
+				? (kind >= 238 && kind <= 241) || (kind >= 243 && kind <= 247)
+				: (kind >= 251 && kind <= 253) || kind === 262;
 }
 
 function _holds_layout(kind: number): boolean {
 	return kind === 122 || (kind >= 129 && kind <= 133);
 }
 
-function _holds_336(kind: number): boolean {
-	return kind < 168
-		? kind < 160
-			? kind === 136 || kind === 157
-			: kind === 160 || (kind >= 163 && kind <= 165)
-		: kind < 335
-			? kind === 168 || kind === 180
-			: kind === 335 || kind === 339 || kind === 380;
+function _holds_338(kind: number): boolean {
+	return kind < 170
+		? kind < 162
+			? kind === 138 || kind === 159
+			: kind === 162 || (kind >= 165 && kind <= 167)
+		: kind < 337
+			? kind === 170 || kind === 182
+			: kind === 337 || kind === 341 || kind === 382;
 }
 
 export function isMember(kind: number, type: number): boolean {
@@ -6305,16 +6305,16 @@ export function isMember(kind: number, type: number): boolean {
 			return _holds_integerLegacyOctal(type);
 		case TSKindId.IntegerDecimal:
 			return _holds_integerDecimal(type);
-		case 317:
-			return _holds_317(type);
-		case 318:
-			return _holds_318(type);
+		case 319:
+			return _holds_319(type);
 		case 320:
 			return _holds_320(type);
-		case 330:
-			return _holds_330(type);
-		case 336:
-			return _holds_336(type);
+		case 322:
+			return _holds_322(type);
+		case 332:
+			return _holds_332(type);
+		case 338:
+			return _holds_338(type);
 		default:
 			return kind === type;
 	}
@@ -6323,27 +6323,27 @@ export function isMember(kind: number, type: number): boolean {
 export function membersOf(kind: number): readonly number[] {
 	switch (kind) {
 		case TSKindId.Statement:
-			return [136, 157, 163, 164, 165, 168, 171, 180, 184, 160];
+			return [138, 159, 165, 166, 167, 170, 173, 182, 186, 162];
 		case TSKindId.WithClause:
-			return [306, 307];
+			return [308, 309];
 		case TSKindId.Decorator:
-			return [326, 327, 328];
+			return [328, 329, 330];
 		case TSKindId.Parameter:
-			return [206, 207, 1, 228, 204, 205, 202, 262, 261];
+			return [208, 209, 1, 230, 206, 207, 204, 264, 263];
 		case TSKindId.Pattern:
-			return [206, 1, 225, 224, 202, 203, 334];
+			return [208, 1, 227, 226, 204, 205, 336];
 		case TSKindId.Expression:
 			return [
-				217, 211, 212, 218, 260, 213, 1, 251, 250, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 69, 70,
-				71, 214, 224, 225, 227, 236, 241, 239, 242, 237, 243, 238, 245, 244, 63, 249, 149
+				219, 213, 214, 220, 262, 215, 1, 253, 252, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 70, 71,
+				72, 216, 226, 227, 229, 238, 243, 241, 244, 239, 245, 240, 247, 246, 64, 251, 151
 			];
 		case TSKindId.PrimaryExpression:
 			return [
-				260, 213, 1, 251, 250, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 69, 70, 71, 214, 224, 225,
-				227, 236, 241, 239, 242, 237, 243, 238, 245, 244, 63
+				262, 215, 1, 253, 252, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 70, 71, 72, 216, 226, 227,
+				229, 238, 243, 241, 244, 239, 245, 240, 247, 246, 64
 			];
 		case TSKindId.Assignment:
-			return [302, 303, 304];
+			return [304, 305, 306];
 		case TSKindId.EscapeSequence:
 			return [105, 106, 107, 108, 109, 110, 111];
 		case TSKindId.Integer:
@@ -6351,7 +6351,7 @@ export function membersOf(kind: number): readonly number[] {
 		case TSKindId.Float:
 			return [102, 103, 104];
 		case TSKindId.TypeParam:
-			return [331, 332, 333];
+			return [333, 334, 335];
 		case TSKindId.IntegerHex:
 			return [91, 92];
 		case TSKindId.IntegerOctal:
@@ -6362,25 +6362,25 @@ export function membersOf(kind: number): readonly number[] {
 			return [97, 98];
 		case TSKindId.IntegerDecimal:
 			return [99, 100, 101];
-		case 317:
+		case 319:
 			return [
-				217, 211, 212, 260, 213, 1, 251, 250, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 69, 70, 71,
-				214, 224, 225, 227, 236, 241, 239, 242, 237, 243, 238, 245, 244, 63
-			];
-		case 318:
-			return [
-				217, 211, 212, 218, 260, 213, 1, 251, 250, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 69, 70,
-				71, 214, 224, 225, 227, 236, 241, 239, 242, 237, 243, 238, 245, 244, 63, 249, 149
+				219, 213, 214, 262, 215, 1, 253, 252, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 70, 71, 72,
+				216, 226, 227, 229, 238, 243, 241, 244, 239, 245, 240, 247, 246, 64
 			];
 		case 320:
-			return [1, 225, 224, 202, 203, 334];
-		case 330:
 			return [
-				217, 211, 212, 218, 260, 213, 1, 251, 250, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 69, 70,
-				71, 214, 224, 225, 227, 236, 241, 239, 242, 237, 243, 238, 245, 244, 63, 249, 208
+				219, 213, 214, 220, 262, 215, 1, 253, 252, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 70, 71,
+				72, 216, 226, 227, 229, 238, 243, 241, 244, 239, 245, 240, 247, 246, 64, 251, 151
 			];
-		case 336:
-			return [136, 380, 157, 163, 164, 165, 168, 335, 180, 339, 160];
+		case 322:
+			return [1, 227, 226, 204, 205, 336];
+		case 332:
+			return [
+				219, 213, 214, 220, 262, 215, 1, 253, 252, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 70, 71,
+				72, 216, 226, 227, 229, 238, 243, 241, 244, 239, 245, 240, 247, 246, 64, 251, 210
+			];
+		case 338:
+			return [138, 382, 159, 165, 166, 167, 170, 337, 182, 341, 162];
 		default:
 			return [kind];
 	}

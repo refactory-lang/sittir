@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { createEngine } from '@semmetree/common';
+import { scopeBuilders } from '@semmetree/common/engine';
 import { isNode } from '@semmetree/common/utils';
 import { allGrammars } from '@semmetree/codegen/grammars';
 import { compileNodeMap, load } from '../src/codegen-surface.ts';
@@ -30,7 +31,7 @@ const unbuildable = async (grammar: string): Promise<{ covered: number; failures
 			continue;
 		}
 		try {
-			const built: unknown = build();
+			const built: unknown = scopeBuilders(engine, { build: build as () => unknown }).build();
 			if (!isNode(built)) throw new Error(`Invalid raw factory node for ${node.kind}`);
 			const text = engine.render(built).toString();
 			if (engine.render(engine.parse(text)).toString() !== text)

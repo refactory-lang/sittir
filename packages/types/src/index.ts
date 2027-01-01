@@ -30,7 +30,7 @@ export type {
 	QuerySlotEntry,
 	QuerySlotPath,
 	NativeSlotReader,
-	NativeSlots,
+	NativeSlot,
 	QuerySlots,
 	QuerySubject,
 	ItemRecorder,

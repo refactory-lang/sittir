@@ -61,15 +61,19 @@ export interface EmitAllConfig {
 
 export interface EmitAllResult {
 	factories: string;
-	factoriesRecords: string;
+	objectViews: string;
+	recordBuilders: string;
+	recordViews: string;
+	recordRead: string;
+	objectRead: string;
 	factoriesSetters: string;
 	factoriesData: string;
+	factoriesWith: string;
 	factoriesDrafts: string;
 	factoriesDispatch: string;
 	factoriesCounts: string;
 	overlayModules: Readonly<Record<OverlayModulePath, TypesEmitInput>>;
 	from: CoerceEmitDraft;
-	wrap: string;
 	types: TypesEmitInput;
 	typesInternal: TypesEmitInput;
 	kinds: KindsEmitInput;
@@ -196,14 +200,18 @@ function emitStages(config: EmitAllConfig, collector: EmitCollector): EmitAllRes
 	);
 
 	const factories = collector.guard(() => factoryEmitter.finalize());
-	const factoriesRecords = collector.guard(() => factoryEmitter.finalizeRecords());
+	const objectViews = collector.guard(() => factoryEmitter.finalizeViews());
+	const recordBuilders = collector.guard(() => factoryEmitter.finalizeRecords());
 	const factoriesSetters = collector.guard(() => factoryEmitter.finalizeSetters());
 	const factoriesData = collector.guard(() => factoryEmitter.finalizeData());
+	const factoriesWith = collector.guard(() => factoryEmitter.finalizeWith());
 	const factoriesDrafts = collector.guard(() => factoryEmitter.finalizeDrafts());
 	const factoriesDispatch = factories === undefined ? undefined : collector.guard(() => factoryEmitter.finalizeDispatch(factories));
 	const from = collector.guard(() => fromEmitter.finalize());
 	const factoriesCounts = collector.guard(() => factoryEmitter.finalizeCounts(fromEmitter.counted));
-	const wrap = collector.guard(() => wrapEmitter.finalize());
+	const recordViews = collector.guard(() => wrapEmitter.finalize());
+	const recordRead = collector.guard(() => wrapEmitter.finalizeRead());
+	const objectRead = collector.guard(() => wrapEmitter.finalizeObjectRead());
 	const templates = collector.guard(() => templateEmitter.finalize());
 	const renderModule = templates === undefined ? undefined : collector.guard(() => renderModuleEmitterInst?.finalize(templates));
 
@@ -234,14 +242,18 @@ function emitStages(config: EmitAllConfig, collector: EmitCollector): EmitAllRes
 	collector.assertClear();
 	if (
 		factories === undefined ||
-		factoriesRecords === undefined ||
+		objectViews === undefined ||
+		recordBuilders === undefined ||
 		factoriesSetters === undefined ||
 		factoriesData === undefined ||
+		factoriesWith === undefined ||
 		factoriesDrafts === undefined ||
 		factoriesDispatch === undefined ||
 		from === undefined ||
 		factoriesCounts === undefined ||
-		wrap === undefined ||
+		recordViews === undefined ||
+		recordRead === undefined ||
+		objectRead === undefined ||
 		templates === undefined ||
 		namespaceFiles === undefined ||
 		typeModules === undefined ||
@@ -257,15 +269,19 @@ function emitStages(config: EmitAllConfig, collector: EmitCollector): EmitAllRes
 
 	return {
 		factories,
-		factoriesRecords,
+		objectViews,
+		recordBuilders,
+		recordViews,
+		recordRead,
+		objectRead,
 		factoriesSetters,
 		factoriesData,
+		factoriesWith,
 		factoriesDrafts,
 		factoriesDispatch,
 		factoriesCounts,
 		overlayModules: namespaceFiles.modules,
 		from,
-		wrap,
 		types,
 		typesInternal,
 		kinds,

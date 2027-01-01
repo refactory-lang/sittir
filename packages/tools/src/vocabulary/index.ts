@@ -7,12 +7,17 @@ import { PORTABLE_MAP_FILE, type GrammarName } from '@semmetree/model/grammars';
 import { type Plan, plan } from './plan.ts';
 import {
 	AUGMENTATION,
+	bindingsPath,
+	canonicalPaths,
+	type DefaultForm,
 	EMPTY_LISTS_KEPT_APART,
 	VOCABULARY_DIR,
 	type VocabularySource,
 	portableGrammars,
 	compositionOf,
 	composedFeatures,
+	readBindings,
+	readVocabulary,
 	readVocabularySource,
 	vocabularySources
 } from '@semmetree/codegen/bindings';
@@ -28,7 +33,7 @@ import {
 	type UnfitRestated,
 	WITHHELD_BUILDS
 } from './write.ts';
-import { keptApartReport, languagePaths, withheldBuilds, withheldReport } from './builds.ts';
+import { keptApartReport, languagePaths, portableIn, withheldBuilds, withheldReport } from './builds.ts';
 
 export interface VocabularyFeaturesOptions {
 	readonly write?: boolean;
@@ -46,6 +51,8 @@ export async function generate(dir: string = VOCABULARY_DIR): Promise<Generated>
 	const p = plan(source);
 	const files = new Map<string, string>();
 	if (p.issues.length > 0) return { plan: p, files };
+	const unclaimed = (await portableIn(source)).length === 0 ? [] : await unclaimedDefaultForms(source.defaultForms, dir);
+	if (unclaimed.length > 0) return { plan: { ...p, issues: unclaimed }, files };
 	const languages = await languagePaths(source);
 	files.set(AUGMENTATION, await formatSource(join(dir, AUGMENTATION), augmentation(source, p, unfitRestated(dir), languages)));
 	if (languages.length > 0) {
@@ -56,6 +63,15 @@ export async function generate(dir: string = VOCABULARY_DIR): Promise<Generated>
 	for (const [file, text] of restatedSources(dir, p)) files.set(file, text);
 	for (const [file, text] of await restatedTests(dir, source, p)) files.set(file, await formatSource(join(dir, file), text));
 	return { plan: p, files };
+}
+
+export async function unclaimedDefaultForms(defaultForms: ReadonlyMap<string, DefaultForm>, dir: string = VOCABULARY_DIR): Promise<string[]> {
+	const places = [...defaultForms].flatMap(([path, form]) => ('place' in form ? [{ path, place: form.place }] : []));
+	if (places.length === 0) return [];
+	const canonical = canonicalPaths(await readVocabulary(dir));
+	const facts = await Promise.all((await portableGrammars()).map((grammar) => readBindings(readFileSync(bindingsPath(grammar), 'utf8'))));
+	const named = new Set(facts.flatMap(({ claims }) => claims.flatMap(({ vocab, place }) => (place === undefined ? [] : [`${canonical(vocab)}.${place}`]))));
+	return places.filter(({ path, place }) => !named.has(`${path}.${place}`)).map(({ path, place }) => `${path}: its default form ${place} is the name of a form in no language's bindings`);
 }
 
 function restatedSources(dir: string, p: Plan): Map<string, string> {

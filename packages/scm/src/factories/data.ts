@@ -19,6 +19,24 @@ export const _leafRe_buildStringContentText = /^(?:(?:[^"\\\n]+))$/u;
 export const _slotRe_buildEscapeSequence_content = /^(?:(?:[^\x0A]))$/u;
 export const _slotRe_buildComment_content = /^(?:(?:[^\x0A]*))$/u;
 
+export const buildAnchor: TSKindId.Anchor = TSKindId.Anchor;
+
+export const buildTight: TSKindId.Tight = TSKindId.Tight;
+
+export const buildSpace: TSKindId.Space = TSKindId.Space;
+
+export const buildTab: TSKindId.Tab = TSKindId.Tab;
+
+export const buildNewline: TSKindId.Newline = TSKindId.Newline;
+
+export const buildBlankline: TSKindId.Blankline = TSKindId.Blankline;
+
+export const buildDoubleBlankline: TSKindId.DoubleBlankline = TSKindId.DoubleBlankline;
+
+export const buildIndent: TSKindId.Indent = TSKindId.Indent;
+
+export const buildDedent: TSKindId.Dedent = TSKindId.Dedent;
+
 export function buildProgram$data(children: Admit<T.Definition[]>): Pick<T.Program, '_definitions'> {
 	const _definitions = rejectBareText(children, 'Program.definitions', 'a built Definition');
 	return { _definitions } as unknown as Pick<T.Program, '_definitions'>;

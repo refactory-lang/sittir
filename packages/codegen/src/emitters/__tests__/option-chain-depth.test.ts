@@ -222,7 +222,7 @@ describe('a forwarder whose option bag is one hop away is supported', () => {
 describe('an omitted outer input still forwards the inner options, in both storage emitters', () => {
 	it('passes the inner options to the outer builder when the inner target takes no arguments', async () => {
 		const { pkg } = await emitted(emptyInner);
-		for (const text of [pkg.factories, pkg.factoriesRecords]) {
+		for (const text of [pkg.factories, pkg.recordBuilders]) {
 			const recorded: Recorded[] = [];
 			const stub = (builder: string) => (...args: unknown[]) => {
 				recorded.push({ builder, args });
@@ -308,7 +308,7 @@ describe('an options-only call on a zero-argument target routes its bag to the o
 	it('passes a bag in the first position to the outer builder as its options', async () => {
 		const { pkg } = await emitted(optionsOnlyOuter);
 		const bag = { outerEnd: ';' };
-		for (const text of [pkg.factories, pkg.factoriesRecords]) {
+		for (const text of [pkg.factories, pkg.recordBuilders]) {
 			const body = emittedFunction(text, 'buildOuter');
 			const referenced = [...new Set(body.match(/\b_?build[A-Z]\w*/g) ?? [])].filter((n) => n !== 'buildOuter');
 			const recorded: Recorded[] = [];

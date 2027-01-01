@@ -858,6 +858,7 @@ Compare what each portable build function's type takes with what the function bu
 
 - `--grammar <grammar...>` — The grammars to compare (default: every grammar with a portable build)
 - `--every-read` — Also put one read of every path in every slot, which takes up to a minute and 2 GB a grammar
+- `--every-word` — Also put every word the language refuses somewhere where the corpus has a name
 - `--rows` — Print every input the two judge differently, one JSON record a line
 
 **Example**

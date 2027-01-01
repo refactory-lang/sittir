@@ -338,17 +338,14 @@ describe('deriveGrammarBindings', () => {
 			expect([...bindings.patches.values()].flat(2).filter((patch) => 'alias' in patch.edit)).toEqual([]);
 		});
 
-		it('gives the merge the narrowing each claim names, and refuses a name on a kind no merge holds', () => {
+		it('gives the merge the narrowing each claim names, and no other merge one', () => {
 			const placed = (path: string): BindingFacts => ({ ...FACTS, claims: [claim('expression.call', 'call', { place: 'Value' }), claim(path, 'let_item', { place: 'Statement' })], slots: [] });
 			const merged = derive(placed('expression.call'), routed([], []));
 			expect(merged.bindings.merges).toEqual([{ name: 'call_expression', kinds: ['call', 'let_item'], places: { call: 'Value', let_item: 'Statement' } }]);
 			expect(merged.diagnostics).toEqual([]);
 			const apart = derive(placed('expression.let'), routed([], []));
 			expect(apart.bindings.merges).toEqual([]);
-			expect(apart.diagnostics.map(({ code, ownerKind, canProceed }) => [code, ownerKind, canProceed])).toEqual([
-				['place-without-merge', 'call', false],
-				['place-without-merge', 'let_item', false]
-			]);
+			expect(apart.diagnostics).toEqual([]);
 		});
 
 		it('refuses a kind whose claims name two narrowings, and takes one name stated twice', () => {

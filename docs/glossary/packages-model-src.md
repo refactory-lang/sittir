@@ -2951,7 +2951,7 @@ The text of `false`.
 
 ### `packages/model/src/portable-table.ts::PortableValueBuild::text`
 
-The path that builds a text: the default form the vocabulary declares directly under this one (`VocabularyKind::defaultForm`), where it builds at the root. `identifier` builds `'x'` as `identifier.simple`. Two default forms under one path fail generation with `portable-default-form-twice`.
+The path that builds a text: the default form the vocabulary names right under this one (`vocabulary.ts::headOf`), where it builds at the root. `identifier` builds `'x'` as `identifier.simple`.
 
 ### `packages/model/src/portable-table.ts::FoldedKinds`
 
@@ -3043,7 +3043,19 @@ By kind id, the kinds whose read can be kept whole as `opaque`. A lexed token th
 
 ### `packages/model/src/portable-table.ts::PortableNameParts`
 
-How `build.identifier` builds a qualified name from several names: the `path` it builds and that path's two members, the path of a plain name and its kinds, and `most` where only that many names fit. The slots read it too, to turn a name of plain parts into the kind they hold.
+How `build.identifier` builds a qualified name from several names: the `path` it builds and that path's two members, the path of a plain name and its kinds, and `most` where only that many names fit. The slots read it too, to turn a name of plain parts into the kind they hold. `fold` is there where one builder builds several kinds of the grammar: its own names of the two slots, from which the return type is worked out, and `alone` where a plain name on the left is a qualified name of one part.
+
+### `packages/model/src/portable-table.ts::takingLoneNames`
+
+The build table with one more seat where a qualifier holds a qualified name but no plain one, which is python's `dotted_name`. A text or a plain name given there is put into a qualified name of one part, so `{ qualifier: 'A', name: 'B' }` builds in python as in the other languages. The form that stands for the name alone is one whose only needed slot is the name. Only the build gets the seat: the table that a read is generated from stays as it is, and a read still returns the qualifier as the tree has it. `taking` lists the forms that got it, whose input types then name the plain path too.
+
+### `packages/model/src/portable-table.ts::fillsWithout`
+
+Whether a seat can be filled by one value on its own: none of the containers past `skip` has a slot that needs a value.
+
+### `packages/model/src/portable-table.ts::leafChoicesOf`
+
+The leaves a text may become at a slot, in the order the build tries them: each one with a pattern before the first without, and that one last. Without one, a text that no pattern matches becomes the first leaf, whose builder then refuses it. The build functions and the types' refused words (`refused-texts.ts::refusedTextsOf`) read the same order.
 
 ### `packages/model/src/portable-table.ts::PortableDelimiterToken`
 

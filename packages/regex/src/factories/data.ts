@@ -31,6 +31,28 @@ export const _leafRe_buildDecimalDigits = /^(?:(?:[0-9]+))$/u;
 export const _leafRe_buildUnicodePropertyName = _leafRe_buildUnicodePropertyValue;
 export const _slotRe_buildIdentityEscape_content = /^(?:(?:[^kdDsSpPwWbfnrtv0-9]))$/u;
 
+export const buildAnyCharacter: TSKindId.AnyCharacter = TSKindId.AnyCharacter;
+
+export const buildStartAssertion: TSKindId.StartAssertion = TSKindId.StartAssertion;
+
+export const buildEndAssertion: TSKindId.EndAssertion = TSKindId.EndAssertion;
+
+export const buildBoundaryAssertion: TSKindId.BoundaryAssertion = TSKindId.BoundaryAssertion;
+
+export const buildNonBoundaryAssertion: TSKindId.NonBoundaryAssertion = TSKindId.NonBoundaryAssertion;
+
+export const buildLazy: TSKindId.Lazy = TSKindId.Lazy;
+
+export const buildNegation: TSKindId.Negation = TSKindId.Negation;
+
+export const buildTight: TSKindId.Tight = TSKindId.Tight;
+
+export const buildNewline: TSKindId.Newline = TSKindId.Newline;
+
+export const buildBlankline: TSKindId.Blankline = TSKindId.Blankline;
+
+export const buildDoubleBlankline: TSKindId.DoubleBlankline = TSKindId.DoubleBlankline;
+
 export function buildPattern$data(value: Admit<T.Alternation | T.Term>): Pick<T.Pattern, '_content'> {
 	const _content = value;
 	return { _content } as unknown as Pick<T.Pattern, '_content'>;

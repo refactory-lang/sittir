@@ -109,6 +109,7 @@ describe('engine', () => {
 			})
 		}));
 
+		const { createEngine } = await import('@semmetree/common');
 		const engine = await createEngine(await descriptor(), { nodeStorage: 'object' });
 		const rendered = engine.render(engine.build.identifier('x'));
 
