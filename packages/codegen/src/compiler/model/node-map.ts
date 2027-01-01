@@ -1748,20 +1748,30 @@ export class AssembledNonterminal implements SlotShape {
 	reservedWords?: readonly string[];
 	foldedSlots?: readonly (readonly AssembledNonterminal[])[];
 
+	private finalNames: SlotNames | undefined;
+
+	stampNames(): void {
+		this.finalNames = projectSlotNaming(this);
+	}
+
+	private get names(): SlotNames {
+		return this.finalNames ?? projectSlotNaming(this);
+	}
+
 	get storageName(): string {
-		return projectSlotNaming(this).storageName;
+		return this.names.storageName;
 	}
 	get name(): string {
-		return projectSlotNaming(this).name;
+		return this.names.name;
 	}
 	get propertyName(): string {
-		return projectSlotNaming(this).propertyName;
+		return this.names.propertyName;
 	}
 	get paramName(): string {
-		return projectSlotNaming(this).paramName;
+		return this.names.paramName;
 	}
 	get parseNames(): readonly string[] {
-		return projectSlotNaming(this).parseNames;
+		return this.names.parseNames;
 	}
 	get isUnnamed(): boolean {
 		return this.fieldName === undefined;
@@ -1990,13 +2000,15 @@ export interface SlotNamingInputs {
 	readonly values: readonly NodeOrTerminal[];
 }
 
-export function projectSlotNaming(slot: SlotNamingInputs): {
-	storageName: string;
-	name: string;
-	propertyName: string;
-	paramName: string;
-	parseNames: readonly string[];
-} {
+export interface SlotNames {
+	readonly storageName: string;
+	readonly name: string;
+	readonly propertyName: string;
+	readonly paramName: string;
+	readonly parseNames: readonly string[];
+}
+
+export function projectSlotNaming(slot: SlotNamingInputs): SlotNames {
 	const parseNames = slot.fieldName !== undefined ? [slot.fieldName] : valueParseNamesOf(slot);
 	const nodeRefStorageKinds = [...new Set(slot.values.filter(isNodeRef).map(sourceKindOfRef))];
 	const literalStorageKinds = [

@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import type { ModelSlot } from '@semmetree/model/node-model-portable';
 import { type GrammarInput, type ModelNode, placeDiagnostics, type Vocabulary, type VocabularySlot, canonicalFacts, derive, envelopeTargets, formsOf, readBindings, resolveModifiers, resolveRoutes, uncapturedKinds, unreadTokens, unenteredForms, unreadClaims, vocabularyDiagnostics } from '../index.ts';
 import { type ReadEntry, guardedOf, guaranteedBy } from '../routes.ts';
@@ -430,6 +430,14 @@ describe('resolveRoutes', () => {
 		expect(formsOf(model, '_meth_copy')).toEqual(['_meth_copy', 'meth', 'constructor_declaration']);
 		expect(formsOf(model, 'meth')).toEqual(['meth', '_meth_copy', 'constructor_declaration']);
 		expect(formsOf(model, 'constructor_declaration')).toEqual(['constructor_declaration']);
+	});
+
+	it('goes through the model once for the forms of all its kinds, however often they are asked for', () => {
+		const copies = MODEL.map((n) => node(`${n.kind}_copy`, n.slots, { splitFrom: n.kind, hidden: true }));
+		const model = new Map([...MODEL, ...copies].map((n) => [n.kind, n]));
+		const walks = vi.spyOn(model, 'values');
+		for (let round = 0; round < 3; round++) for (const { kind } of MODEL) expect(formsOf(model, kind)).toContain(`${kind}_copy`);
+		expect(walks).toHaveBeenCalledTimes(1);
 	});
 
 	describe('a copy of a variant that a supertype lists among its subtypes', () => {
