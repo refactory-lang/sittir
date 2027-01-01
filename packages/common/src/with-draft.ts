@@ -8,7 +8,7 @@ import type { DraftFunctions, DraftStep } from './draft-kinds.ts';
 import { draftArray, DraftList, isDraftArray, isKeptRun, ListChange, UNREAD, type DraftArrayFace, type DraftItems, type DraftPlace, type ListPiece } from './draft-list.ts';
 import { ERROR_KIND_ID } from './error-kind.ts';
 import { flanksBeside, flanksOf, setFlanks } from './flanks.ts';
-import { admitEngines, editorOf, hydrateStored, inEngine, Part, type EngineHandle, type OpenDraft, type PartEdit, type TreeEngineHandle } from './engine-scope.ts';
+import { admitEngines, commentOncePlaced, editorOf, hydrateStored, inEngine, Part, type EngineHandle, type OpenDraft, type PartEdit, type TreeEngineHandle } from './engine-scope.ts';
 import { changeCount, currentStartOf, isBeingEdited, isChangedSince, isExpiredView, isLeafLiteral, LEAF_TEXT, noteChange, PLACED_WHILE_UPDATED, refuseExpired, resolveRoot, whileEditing, type RouteStep } from './handle.ts';
 import { isPlaced, notePlace, placeOf, type LeafLiteral, type LeafPlace } from './leaf-literal.ts';
 import { holdsDecoration, type HoldsSlot, type ListViewWrapper } from './list-fills.ts';
@@ -918,7 +918,14 @@ export class DraftEdit implements PartEdit {
 		if (value instanceof DraftNode) {
 			const data = this.#session.dataOf(value);
 			const wrapper = this.#wrapped(value)?.envelope;
-			return wrapper?.kind === data.kind ? wrapper : new DraftItem(data.kind, data);
+			const { sides } = data;
+			if (sides === undefined) return wrapper?.kind === data.kind ? wrapper : new DraftItem(data.kind, data);
+			const item = new DraftItem(data.kind, data);
+			for (const side of TRIVIA_SIDES) {
+				const entries = sides[side];
+				if (entries !== undefined) this.#assignSide(item, side, entries, (entry) => this.#entryTaken(item, side, entry));
+			}
+			return item;
 		}
 		const stored = value instanceof StoredNode ? value : isNodeValue(value) ? storedNodeOf(hydrateStored(value) as object, this.#handle) : undefined;
 		return stored === undefined ? value : new DraftItem(stored.kind, { form: 'node', stored, given });
@@ -1215,7 +1222,12 @@ export class DraftEdit implements PartEdit {
 	#written(item: DraftItem, changes: ReadonlyMap<string, unknown>, copies: CopyTokens | undefined): unknown {
 		const { base, kind } = item;
 		if (base.form === 'unit') return kind;
-		if (base.form === 'leaf') return this.#session.literal(item.text === undefined ? base : { ...base, text: item.text }, this.#handle);
+		if (base.form === 'leaf') {
+			const leaf = this.#session.literal(item.text === undefined ? base : { ...base, text: item.text }, this.#handle);
+			const sides = this.#sidesMade(item);
+			if (sides !== undefined) inEngine(this.#handle, () => commentOncePlaced(leaf, sides));
+			return leaf;
+		}
 		if (base.form !== 'slots') {
 			const sided = this.#changesSides(item);
 			if (base.form === 'node' && base.given === undefined && item !== this.#root && !sided && item.text === undefined && changes.size === 0) return base.stored.kept(copies);

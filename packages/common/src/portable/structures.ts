@@ -2,7 +2,8 @@ import { setSides } from '../sides.ts';
 import { TRIVIA_SIDES } from '../trivia.ts';
 import type { TriviaSideName } from '../read.ts';
 import { isLeafLiteral } from '../handle.ts';
-import { commentOncePlaced, placeOnceBuilt, type Placing } from '../engine-scope.ts';
+import { commentOncePlaced, currentHandle, placeOnceBuilt, type Placing } from '../engine-scope.ts';
+import { DraftNode, draftInScope, type DraftSession } from '../draft.ts';
 import { sidesOf } from '../node-data.ts';
 import { handleOf } from '../utils.ts';
 import { literalValueIs, statedTextOf } from './facts.ts';
@@ -133,16 +134,16 @@ type StructureKinds = (kind: number) => boolean;
 
 const childrenOf = (node: Built): readonly Built[] => rowsOf(node).flatMap((row) => itemsAt(node, row).filter(hasKind));
 
-const innerHolder = (node: Built, takes: (kind: number) => boolean, isStructure: StructureKinds): Built | undefined => {
+const innerHolder = (node: Built, takes: (kind: number) => boolean, isStructure: StructureKinds, draft: DraftSession | undefined): Built | undefined => {
 	if (takes(node.$type)) return node;
 	let level: readonly Built[] = [node];
 	while (level.length > 0) {
 		const below: Built[] = [];
 		let holder: Built | undefined;
 		for (const each of level) {
-			const children = childrenOf(each);
+			const children = draft === undefined ? childrenOf(each) : (draft.childrenOf(each as unknown as DraftNode) as unknown as readonly Built[]);
 			if (takes(each.$type)) {
-				if (children.length === 0 && sidesOf(each)?.inner === undefined) holder = each;
+				if (children.length === 0 && (draft === undefined ? sidesOf(each) : draft.sidesOf(each))?.inner === undefined) holder = each;
 			} else if (each === node || !isStructure(each.$type)) below.push(...children);
 		}
 		if (holder !== undefined) return holder;
@@ -277,14 +278,16 @@ export const commentedBuild = <N>(node: N, input: unknown, comment: CommentNodes
 		return node;
 	}
 	const built = node as N & Built;
-	const handle = handleOf(built)!;
+	const draft = built instanceof DraftNode ? draftInScope()! : undefined;
+	const handle = handleOf(built) ?? currentHandle()!;
 	const { innerKinds, kindName } = handle.current.trivia;
 	const inner = nodesOf('inner');
-	const holder = inner.length === 0 ? undefined : innerHolder(built, (kind) => innerKinds.has(kindName(kind)!), isStructure);
+	const holder = inner.length === 0 ? undefined : innerHolder(built, (kind) => innerKinds.has(kindName(kind)!), isStructure, draft);
 	const leading = [...nodesOf('leading'), ...(holder === undefined ? inner : [])];
 	const trailing = nodesOf('trailing');
-	if (holder !== undefined) setSides(holder, handle, { inner });
-	setSides(built, handle, { ...(leading.length > 0 && { leading }), ...(trailing.length > 0 && { trailing }) });
+	const put = (target: Built, sides: Sides): void => (draft === undefined ? setSides(target, handle, sides) : draft.sided(target as unknown as DraftNode, sides));
+	if (holder !== undefined) put(holder, { inner });
+	put(built, { ...(leading.length > 0 && { leading }), ...(trailing.length > 0 && { trailing }) });
 	return node;
 };
 

@@ -610,3 +610,112 @@ describe.each(['arena', 'object'] as const)('a parsed tree names its commented n
 		expect(listed).toHaveBeenCalledTimes(1);
 	});
 });
+
+describe.each(['arena', 'object'] as const)('a commented structure built in an edit callback, in %s storage', (nodeStorage) => {
+	type Builders = {
+		statement: { return(structure: object): unknown };
+		identifier: { simple(structure: object): unknown };
+		declaration: { function(structure: object): { $update(edit: (draft: { name: unknown; body: { statements: unknown[] } }, build: Builders) => void): void } };
+		comment: { line(structure: object): unknown };
+	};
+	const named = (name: string, trivia?: object) => ({ $path: 'identifier.simple', $value: name, ...(trivia && { $trivia: trivia }) });
+	const returning = (expression: unknown, trivia?: object) => ({ $path: 'statement.return', expression, ...(trivia && { $trivia: trivia }) });
+
+	it.each([
+		['above a statement', () => returning(named('a'), { leading: [line(' n')] })],
+		['behind a statement', () => returning(named('a'), { trailing: [line(' n')] })],
+		['before a name', () => returning(named('a', { leading: [{ $path: 'comment.block', $value: ' n ' }] }))],
+		['behind a name', () => returning(named('a', { trailing: [{ $path: 'comment.block', $value: ' n ' }] }))],
+		['given as a built node', (build: Builders) => returning(named('a'), { leading: [build.comment.line(line(' n'))] })]
+	] as const)('is the one built outside it: a comment %s', async (_, commented) => {
+		using engine = (await createEngine(await languageByName('typescript'), { api: 'portable' as 'strict', nodeStorage })) as unknown as Engine;
+		const build = engine.build as unknown as Builders;
+		const edited = build.declaration.function({ name: 'f', parameters: [], statements: [] });
+		edited.$update((draft, drafting) => {
+			draft.body.statements.push(drafting.statement.return(commented(build)));
+		});
+		const direct = build.declaration.function({ name: 'f', parameters: [], statements: [returning(named('a'))] });
+		const given = build.declaration.function({ name: 'f', parameters: [], statements: [commented(build)] });
+		expect(String(edited)).toBe(String(given));
+		expect(String(edited)).not.toBe(String(direct));
+	});
+
+	it('is the one built outside it: a value set into a single slot', async () => {
+		using engine = (await createEngine(await languageByName('typescript'), { api: 'portable' as 'strict', nodeStorage })) as unknown as Engine;
+		const build = engine.build as unknown as Builders;
+		const name = named('h', { leading: [{ $path: 'comment.block', $value: ' n ' }] });
+		const edited = build.declaration.function({ name: 'f', parameters: [], statements: [] });
+		edited.$update((draft, drafting) => {
+			draft.name = drafting.identifier.simple(name);
+		});
+		expect(String(edited)).toBe(String(build.declaration.function({ name, parameters: [], statements: [] })));
+		expect(String(edited)).toContain('/* n */');
+	});
+
+	it('takes a comment built in the same callback', async () => {
+		using engine = (await createEngine(await languageByName('typescript'), { api: 'portable' as 'strict', nodeStorage })) as unknown as Engine;
+		const build = engine.build as unknown as Builders;
+		const edited = build.declaration.function({ name: 'f', parameters: [], statements: [] });
+		edited.$update((draft, drafting) => {
+			draft.body.statements.push(drafting.statement.return(returning(named('a'), { leading: [drafting.comment.line(line(' n'))] })));
+		});
+		expect(String(edited)).toBe(String(build.declaration.function({ name: 'f', parameters: [], statements: [returning(named('a'), { leading: [line(' n')] })] })));
+	});
+
+	type Sided = { $trivia: { leading: unknown[] }; expression: { $trivia: { leading: unknown[] } } };
+	const note = { $path: 'comment.block', $value: ' n ' };
+	it.each([
+		['pushed onto the node', (last: Sided): void => void last.$trivia.leading.push('// x'), (): object => returning(named('a'), { leading: [line(' n'), line(' x')] }), { leading: [line(' n')] }],
+		['assigned over the node', (last: Sided): void => void (last.$trivia.leading = ['// x']), (): object => returning(named('a'), { leading: [line(' x')] }), { leading: [line(' n')] }],
+		['pushed onto a value inside it', (last: Sided): void => void last.expression.$trivia.leading.push('/* x */'), (): object => returning(named('a', { leading: [note, { $path: 'comment.block', $value: ' x ' }] })), undefined]
+	] as const)('keeps both when the callback has a comment %s', async (_, edit, expected, onStatement) => {
+		using engine = (await createEngine(await languageByName('typescript'), { api: 'portable' as 'strict', nodeStorage })) as unknown as Engine;
+		const build = engine.build as unknown as Builders;
+		const edited = build.declaration.function({ name: 'f', parameters: [], statements: [] });
+		edited.$update((draft, drafting) => {
+			draft.body.statements.push(drafting.statement.return(returning(onStatement === undefined ? named('a', { leading: [note] }) : named('a'), onStatement)));
+			edit(draft.body.statements.at(-1) as Sided);
+		});
+		expect(String(edited)).toBe(String(build.declaration.function({ name: 'f', parameters: [], statements: [expected()] })));
+	});
+
+	it('shows the callback the comments of a node it has just built', async () => {
+		using engine = (await createEngine(await languageByName('typescript'), { api: 'portable' as 'strict', nodeStorage })) as unknown as Engine;
+		const build = engine.build as unknown as Builders;
+		const edited = build.declaration.function({ name: 'f', parameters: [], statements: [] });
+		let seen = 0;
+		edited.$update((draft, drafting) => {
+			draft.body.statements.push(drafting.statement.return(returning(named('a'), { leading: [line(' n')] })));
+			seen = (draft.body.statements.at(-1) as Sided).$trivia.leading.length;
+		});
+		expect(seen).toBe(1);
+	});
+
+	it('leaves the tree as it was when the callback throws after building, and no comment behind', async () => {
+		using engine = (await createEngine(await languageByName('typescript'), { api: 'portable' as 'strict', nodeStorage })) as unknown as Engine;
+		const build = engine.build as unknown as Builders;
+		const edited = build.declaration.function({ name: 'f', parameters: [], statements: [] });
+		const before = String(edited);
+		expect(() =>
+			edited.$update((draft, drafting) => {
+				draft.body.statements.push(drafting.statement.return(returning(named('a', { leading: [{ $path: 'comment.block', $value: ' n ' }] }), { leading: [line(' n')] })));
+				throw new Error('stop');
+			})
+		).toThrow('stop');
+		expect(String(edited)).toBe(before);
+		expect(String(build.statement.return(returning(named('a'))))).toBe('return a;');
+	});
+
+	it('is the one built outside it: a comment inside an empty body', async () => {
+		using engine = (await createEngine(await languageByName('typescript'), { api: 'portable' as 'strict', nodeStorage })) as unknown as Engine;
+		const build = engine.build as unknown as Builders;
+		const empty = { $path: 'declaration.function', name: 'g', parameters: [], statements: [], $trivia: { inner: [line(' n')] } };
+		const edited = build.declaration.function({ name: 'f', parameters: [], statements: [] });
+		edited.$update((draft, drafting) => {
+			draft.body.statements.push(drafting.declaration.function(empty));
+		});
+		const given = build.declaration.function({ name: 'f', parameters: [], statements: [empty] });
+		expect(String(edited)).toBe(String(given));
+		expect(String(edited)).toContain('// n');
+	});
+});
