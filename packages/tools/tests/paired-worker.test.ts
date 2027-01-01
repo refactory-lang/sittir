@@ -1,12 +1,13 @@
 import { execFileSync } from 'node:child_process';
 import { arenaReadings } from '../src/profile/paired-memory.ts';
-import { mkdtempSync, readFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import type { CallsResult } from '../src/profile/paired-calls.ts';
-import type { WorkerRequest, WorkerResult } from '../src/profile/paired-worker.ts';
+import { measure, type WorkerRequest, type WorkerResult } from '../src/profile/paired-worker.ts';
+import { workload } from '../src/profile/paired-workloads.ts';
 
 const ROOT = fileURLToPath(new URL('../../../', import.meta.url));
 const WORKER = join(ROOT, 'packages/tools/dist/profile/paired-worker.js');
@@ -18,6 +19,34 @@ function run(request: Omit<WorkerRequest, 'out' | 'tree' | 'gc'> & { readonly gc
 		stdio: ['ignore', 'ignore', 'inherit']
 	});
 	return JSON.parse(readFileSync(out, 'utf8')) as WorkerResult;
+}
+
+interface RecordedEngine {
+	readonly api: string | undefined;
+	readonly disposed: number;
+}
+
+/** A version's tree whose engine only builds names, by the `portable` source given for the portable one, and records how often it is disposed. */
+function recordingTree(portable: string): { readonly tree: string; readonly engines: () => Promise<readonly RecordedEngine[]> } {
+	const tree = mkdtempSync(join(tmpdir(), 'paired-engines-'));
+	const dist = join(tree, 'packages/rust/dist');
+	mkdirSync(dist, { recursive: true });
+	writeFileSync(join(tree, 'package.json'), JSON.stringify({ type: 'module' }));
+	writeFileSync(
+		join(dist, 'index.js'),
+		`export const engines = [];
+const direct = (text) => ({ $text: () => text });
+const portable = ${portable};
+const createEngine = async ({ api }) => {
+	const engine = { api, disposed: 0, build: { identifier: api === undefined ? direct : portable }, diagnostics: {}, dispose: () => void engine.disposed++ };
+	engines.push(engine);
+	return engine;
+};
+export default { createEngine };
+`
+	);
+	const engines = async () => ((await import(pathToFileURL(join(dist, 'index.js')).href)) as { readonly engines: readonly RecordedEngine[] }).engines;
+	return { tree, engines };
 }
 
 describe('the paired worker', { timeout: 120_000 }, () => {
@@ -95,7 +124,7 @@ describe('the paired worker', { timeout: 120_000 }, () => {
 	it('times each edit in place of each updated list, the same prints in both node storages', () => {
 		const object = run({ kind: 'update', grammar: 'rust', storage: 'object', warmupMs: 0, count: 1 });
 		const arena = run({ kind: 'update', grammar: 'rust', storage: 'arena', warmupMs: 0, count: 2 });
-		const steps = ['firstRenameMs', 'secondRenameMs', 'repeatRenameMs', 'reverseMs', 'printMs', 'renameAfterPrintMs', 'reverseAfterPrintMs', 'firstReverseMs'];
+		const steps = ['firstRenameMs', 'secondRenameMs', 'repeatRenameMs', 'reverseMs', 'printMs', 'printAgainMs', 'renameAfterPrintMs', 'printAfterRenameMs', 'reverseAfterPrintMs', 'firstReverseMs', 'onlyRenameMs', 'printOnlyRenameMs', 'printOnlyRenameAgainMs', 'copyAfterPrintMs', 'copyChangedAfterPrintMs', 'roundsMs', 'settledRoundsMs', 'settlingTurnsMs', 'fileRoundsMs', 'sameItemRoundsMs', 'oneBlockRoundsMs', 'twoBlocksRoundsMs', 'threeBlocksRoundsMs', 'eightBlocksRoundsMs'];
 		expect(Object.keys(arena.rows).sort()).toEqual([800, 6400].flatMap((n) => steps.map((step) => `update.${n} updated items.${step}`)).sort());
 		for (const times of Object.values(arena.rows)) expect(times).toHaveLength(2);
 		expect(arena.byEntry?.map((entry) => entry.name)).toEqual(['800 updated items', '6400 updated items']);
@@ -108,6 +137,32 @@ describe('the paired worker', { timeout: 120_000 }, () => {
 		expect(Object.keys(arena.rows).sort()).toEqual(['names.20000 plain names.directMs', 'names.20000 plain names.portableMs']);
 		for (const times of Object.values(arena.rows)) expect(times).toHaveLength(2);
 		expect(arena.signature).toBe(object.signature);
+	});
+
+	it('takes both engines of the plain names from its caller, which disposes them', async () => {
+		const request = { kind: 'names', grammar: 'rust', storage: 'object', tree: ROOT, gc: false } as const;
+		const asked: (string | undefined)[] = [];
+		const nameAt = (text: string) => ({ $text: () => text });
+		const load = await workload(request, async (api) => {
+			asked.push(api);
+			return { build: { identifier: nameAt } } as never;
+		});
+		expect(asked).toEqual([undefined, 'portable']);
+		expect(load.calibrated && (await load.sample(0)).identity).toMatchObject({ name: '20000 plain names' });
+	});
+
+	it.each([
+		['after the run', 'direct', undefined],
+		['when the run fails', "(text) => ({ $text: () => 'other' })", /name 0 reads as "other"/]
+	])('disposes each engine it opened once, %s', async (_, portable, failure) => {
+		const { tree, engines } = recordingTree(portable);
+		const ran = measure({ kind: 'names', grammar: 'rust', storage: 'object', tree, gc: false, warmupMs: 0, count: 1, out: '' });
+		if (failure === undefined) expect((await ran).count).toBe(1);
+		else await expect(ran).rejects.toThrow(failure);
+		expect((await engines()).map(({ api, disposed }) => [api, disposed])).toEqual([
+			[undefined, 1],
+			['portable', 1]
+		]);
 	});
 
 	it('measures retained and held memory once, in bytes, with heap and external apart', () => {

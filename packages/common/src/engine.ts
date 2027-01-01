@@ -21,7 +21,7 @@ import { mintTreeToken, registerTree, treeStandsAsRead, type TreeToken } from '.
 import type { DescendantBatch, StartsBatch, TreeQuery } from './query.ts';
 import { ParseErrors } from './parse-errors.ts';
 import { cellFormatOf, type CellFormat } from './record-cell.ts';
-import { grantBuilderBytes, type ArenaChunk, type ArenaRecords, type ParsedChunk, type ParsedRecords, type WritableWords } from './built-arena.ts';
+import { grantBuilderBytes, publication, type ArenaChunk, type ArenaRecords, type Published, type ParsedChunk, type ParsedRecords, type WritableWords } from './built-arena.ts';
 import { mapTriviaEntries, type TriviaSides } from './trivia.ts';
 import { arenaRefOf, handleArenaOf, refuseReleasedLeaf } from './built-ref.ts';
 import type { LeafHandle } from './handle.ts';
@@ -210,8 +210,10 @@ export interface NativeEngineLike<TNode = unknown> {
 	arenaCopy?(batch: WritableWords): number;
 	/** The changed records the last {@link arenaCopy} copied, each one's address and then its copy's. Present when the addon carries the record codec. */
 	arenaCopiedChanged?(): number[];
-	/** Where what the sides of the record at `at` hold stands in the text its own bytes are of: the first and last byte its template writes, then for each part the word and item of its site, both 0 for the record's own side, 0 for its leading side, 1 for a value and 2 for its trailing side, and its first and last byte. A side that a token of the value's holder divides is one part for each stretch of it, in the order they stand in. A value is there with `values` alone, one that has a text of its own. Present when the addon carries the record codec. */
+	/** Where what the sides of the record at `at` hold stands in the text its own bytes are of: the first and last byte its template writes, then for each part the word and item of its site, both 0 for the record's own side, 0 for its leading side, 1 for a value and 2 for its trailing side, and its first and last byte. A side that a token of the value's holder divides is one part for each stretch of it, in the order they stand in. A value is there with `values` alone, one that has a text of its own. Last, only where there is such a side, one word for the sides on which a read leaves out of the record's bytes what its first or last value holds there: 1 for the leading and 2 for the trailing side. Present when the addon carries the record codec. */
 	arenaStanding?(at: number, values: boolean): number[];
+	/** The bytes of the record at `at` from where its first value starts to where its last one ends, in the text its own bytes are of: on a side where a token of the record's own stands past that value, the record's own edge. */
+	arenaReach?(at: number): number[];
 	/** One more count of the built entry at `address`, whose count saturated, told to native before the next engine function runs. Present when the addon carries the record codec. */
 	holdSaturated?(address: number): void;
 	/** Releases a count of the entry at `address` of form `held`, a builder's or a read's, whose count the caller already dropped to zero when `held` carries the format's `dropped` tag. The releases cross to native in one call before the next engine function runs, at the end of the microtask, or when the engine is disposed, whichever comes first, and a refusal surfaces on that engine function or on dispose. Present when the addon carries the record codec. */
@@ -247,6 +249,10 @@ export interface NativeEngineLike<TNode = unknown> {
 	arenaMemory?(builders: Float64Array): { chunks: number; counts: number; live: number };
 	/** Refuses, by name, a runtime that does not allow external array buffers. Present when the addon carries the record codec. */
 	externalBuffers?(): void;
+	arenaPublish?(address: number, leading: boolean, trailing: boolean): Published<string>;
+	arenaPublishToFile?(address: number, leading: boolean, trailing: boolean, path: string, create: boolean): Published<boolean>;
+	arenaMoveToOutput?(owner: number, to: number, holders: number[], records: number[], leaves: number[], beside: number[], builtRecords: number[], builtLeaves: number[], written: number[]): number[] | null;
+	arenaFinishMoves?(owner: number, parts?: number[], holders?: number[]): boolean;
 	/** Renders the record at `address` of the arena `owner` holds, a built one or, with `read`, the read its route starts at, one that read left. Present when the addon carries the record codec. */
 	arenaRender?(owner: object, address: number, leading: boolean, trailing: boolean, options: object | undefined, read: ReadIdentity | undefined): string;
 	renderBuiltLeaf?(
@@ -364,6 +370,10 @@ const ENGINE_FUNCTIONS = [
 	'renderAt',
 	'renderToFile',
 	'arenaRender',
+	'arenaPublish',
+	'arenaPublishToFile',
+	'arenaMoveToOutput',
+	'arenaFinishMoves',
 	'arenaRenderToFile',
 	'renderBuiltLeaf',
 	'renderBuiltLeafToFile',
@@ -371,6 +381,7 @@ const ENGINE_FUNCTIONS = [
 	'arenaCopy',
 	'arenaCopiedChanged',
 	'arenaStanding',
+	'arenaReach',
 	'parseRecords',
 	'readWords',
 	'readEntryText',
@@ -415,11 +426,11 @@ export type NativeModuleLike<TNode = unknown> = {
 	readonly arenaTextRefs?: (handle: EngineHandle, least: number, told?: number) => ReturnType<NonNullable<NativeEngineLike<TNode>['arenaTextRefs']>>;
 	/** The chunk of the built arena's strings that builders append text to, with at least `least` bytes of room, writable over its native memory, its number, and its meta, its cell count then the bytes written. Lent to the engine's arena alone, whose writes are the only ones. Present when the addon carries the record codec. */
 	readonly arenaBytes?: (handle: EngineHandle, least: number, told?: number) => Omit<ArenaChunk<Uint8Array>, 'sealed'>;
-	/** One turn of the engine's cleanup: gives up the memory of freed chunks no chunk took since, at most `budget` buffers. `told` is as `arenaRelease` takes it. Answers whether another turn has work, and the freed chunks not told of yet. */
-	readonly arenaDrain?: (handle: EngineHandle, budget: number, told?: number) => { more: boolean; freed: number[] };
+	/** One turn of the engine's cleanup: moves on what published trees left unchanged, visiting at most `budget` of its cells, and with what is left of it gives up the memory of freed chunks no chunk took since, a buffer counting as 256 cells. `told` is as `arenaRelease` takes it. Answers whether another turn has work, the freed chunks not told of yet, and why moves of a published tree were refused, if any were: those wait, and the rest of the turn was done. */
+	readonly arenaDrain?: (handle: EngineHandle, budget: number, told?: number) => { more: boolean; freed: number[]; refused?: string };
 };
 
-const DRAIN_BUDGET = 64;
+const DRAIN_BUDGET = 16_384;
 const DRAIN_RETRIES = 8;
 
 interface DrainState {
@@ -441,17 +452,16 @@ function drainTurn(owner: WeakRef<EngineHandle>, drain: Drain, state: DrainState
 	state.waits = false;
 	const handle = owner.deref();
 	if (handle === undefined || state.disposed) return;
-	let more: boolean;
+	let more: boolean | undefined;
 	try {
-		const drained = drain(handle, DRAIN_BUDGET, state.told);
-		if (drained.freed.length !== 0) heardFreed(state, drained.freed);
-		more = drained.more;
-		state.failed = 0;
+		const { freed, refused, more: left } = drain(handle, DRAIN_BUDGET, state.told);
+		if (freed.length !== 0) heardFreed(state, freed);
+		if (refused === undefined) more = left;
 	} catch {
-		more = ++state.failed < DRAIN_RETRIES;
-		if (!more) state.failed = 0;
+		more = undefined;
 	}
-	if (more) drainLater(owner, drain, state);
+	state.failed = more === undefined ? (state.failed + 1) % DRAIN_RETRIES : 0;
+	if (more ?? state.failed !== 0) drainLater(owner, drain, state);
 }
 
 function drainLater(owner: WeakRef<EngineHandle>, drain: Drain, state: DrainState): void {
@@ -670,10 +680,9 @@ export interface RenderEngine<O extends object = RenderOptionValues, IndentChar 
 }
 
 /**
- * The parse half of the public surface: source in, a WRAPPED tree out.
+ * The parse half of the public surface: source in, the root node out.
  * `TTree` is the grammar's own root surface, so this is implemented per
- * grammar rather than by the shared native binding — the wrapping is what
- * makes it public, and what makes it need `wrap.ts`.
+ * grammar rather than by the shared native binding.
  */
 export interface ParseEngine<TTree> {
 	parse(source: string | Uint8Array, options?: ParseOptions): TTree;
@@ -854,15 +863,26 @@ export function createNativeEngine<
 					throw new Error(ARENA_FEATURE_REFUSED);
 				const at = built.at;
 				if (at !== undefined) {
+					const ours = built.arena.owner === engine.handle;
 					const live = (): number => {
 						const record = built.arena.liveAt(node as object);
+						if (perCall !== undefined || !ours) built.arena.finishMoves(node as object);
 						built.arena.writeReplacements();
 						return record;
 					};
-					const text = (): string => arenaRender.call(engine, built.arena.owner, live(), changed.leading, changed.trailing, perCall, built.arena.readOfView(node as object));
+					const read = (): ReturnType<typeof built.arena.readOfView> => built.arena.readOfView(node as object);
+					const publishes = (): boolean => publication.on && perCall === undefined && ours && read() === undefined;
 					return createRenderHandle(
-						text,
-						(path, create) => arenaRenderToFile.call(engine, built.arena.owner, live(), changed.leading, changed.trailing, path, create, perCall, built.arena.readOfView(node as object)),
+						() => {
+							const record = live();
+							const published = publishes() ? built.arena.publish(node as object, record, changed.leading, changed.trailing) : undefined;
+							return published ?? arenaRender.call(engine, built.arena.owner, record, changed.leading, changed.trailing, perCall, read());
+						},
+						(path, create) => {
+							const record = live();
+							const published = publishes() ? built.arena.publishToFile(node as object, record, changed.leading, changed.trailing, path, create) : undefined;
+							return published ?? arenaRenderToFile.call(engine, built.arena.owner, record, changed.leading, changed.trailing, path, create, perCall, read());
+						},
 						writeText
 					);
 				}
@@ -982,6 +1002,7 @@ export function nativeArenaRecords(native: object): ArenaRecords | undefined {
 }
 
 function arenaRecordsOf(engine: NativeEngineLike, format: CellFormat, kinds: KindView): ArenaRecords {
+	const { arenaPublish, arenaPublishToFile, arenaMoveToOutput, arenaFinishMoves, arenaReach } = engine;
 	const { arenaWords, arenaTextRefs, arenaCopy, arenaCopiedChanged, arenaStanding, holdSaturated, arenaRelease, crossReleases, crossKeepingFailure, onFreed, drainLater: drain, parseRecords, readWords, readEntryText, arenaDescendants, arenaDescendantsOfEach, arenaPlanHolds, arenaSnapshotLayouts, arenaSlotLayouts, arenaSlotSeparator } = engine;
 	const arenaBytes = builderBytes.get(engine);
 	const reserve = releaseRoom.get(engine);
@@ -1024,7 +1045,12 @@ function arenaRecordsOf(engine: NativeEngineLike, format: CellFormat, kinds: Kin
 			textRefs: (least) => arenaTextRefs.call(engine, least),
 			copy: (batch) => arenaCopy.call(engine, batch),
 			copiedChanged: () => arenaCopiedChanged.call(engine),
+			publish: arenaPublish && ((at, leading, trailing) => arenaPublish.call(engine, at, leading, trailing)),
+			publishToFile: arenaPublishToFile && ((at, leading, trailing, path, create) => arenaPublishToFile.call(engine, at, leading, trailing, path, create)),
+			moveToOutput: arenaMoveToOutput && ((owner, to, { holders, records, leaves, beside, builtRecords, builtLeaves }, written) => arenaMoveToOutput.call(engine, owner, to, holders, records, leaves, beside, builtRecords, builtLeaves, written)),
+			finishMoves: arenaFinishMoves && ((owner, parts, holders) => arenaFinishMoves.call(engine, owner, parts, holders)),
 			standing: (at, values) => arenaStanding.call(engine, at, values),
+			reach: arenaReach && ((at) => arenaReach.call(engine, at)),
 			bump: (at) => holdSaturated.call(engine, at),
 			release: (at, held) => arenaRelease.call(engine, at, held),
 			reserve,

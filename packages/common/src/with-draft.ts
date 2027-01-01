@@ -362,7 +362,7 @@ export class DraftEdit implements PartEdit {
 		if (!given.every((entry) => typeof entry === 'string' || this.#isOutside(entry))) return undefined;
 		this.#refuseSides(item);
 		if (side === 'inner') refuseInnerSide(this.#handle.current.trivia, this.#kindName(item.kind));
-		for (const entry of given) if (typeof entry !== 'string') triviaEntryOf(entry, this.#handle.current);
+		for (const entry of given) if (typeof entry !== 'string') triviaEntryOf(entry, this.#handle);
 		return given;
 	}
 
@@ -451,7 +451,7 @@ export class DraftEdit implements PartEdit {
 		this.#refuseSides(item);
 		const { current } = this.#handle;
 		if (typeof value === 'string') {
-			const staged = this.#session.build(triviaEntryOf, undefined, [value, current]);
+			const staged = this.#session.build(triviaEntryOf, undefined, [value, this.#handle]);
 			this.#refuseBeside(item, side, staged);
 			return typeof staged === 'number' ? staged : new SideEntry(value, undefined, staged);
 		}
@@ -463,7 +463,7 @@ export class DraftEdit implements PartEdit {
 			return own instanceof DraftNode ? new SideEntry(own) : own;
 		}
 		if (value instanceof DraftView) throw new TypeError(`${this.#kindName(item.kind)}: a side takes no part of another draft`);
-		const entry = triviaEntryOf(value, current);
+		const entry = triviaEntryOf(value, this.#handle);
 		this.#refuseBeside(item, side, entry);
 		return sideEntryOf(entry, changeCount());
 	}
@@ -1375,8 +1375,7 @@ export class DraftEdit implements PartEdit {
 	}
 
 	#unitEntries(sides: TriviaSides<unknown>): Partial<UnitSidesWire> {
-		const { current } = this.#handle;
-		return inEngine(this.#handle, () => mapTriviaEntries(sides, (entries) => entries.map((entry) => triviaEntryOf(entry, current)))) as Partial<UnitSidesWire>;
+		return inEngine(this.#handle, () => mapTriviaEntries(sides, (entries) => entries.map((entry) => triviaEntryOf(entry, this.#handle)))) as Partial<UnitSidesWire>;
 	}
 
 	#keyed(kind: number, changes: Iterable<readonly [slot: string, value: unknown]>): Slots {

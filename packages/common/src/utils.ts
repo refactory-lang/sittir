@@ -3,7 +3,7 @@ import type { AnyUntypedNode, ErrorNode, NodeMarker, NodeCoordinate, Pending, Tr
 import { mapTriviaEntries } from './trivia.ts';
 import { arenaOf, coordinateOf, couldHold, inOwnWrappers, isSameItem, nameEdit, nodeText, PLAIN_KINDS, refuseReleasedCoordinate, sideOf, sidesOf, slotOf, slotSeparatorOf, textOf, toDetachedNodeData, toNodeData, treeHandleOf, writtenSides } from './node-data.ts';
 import { ERROR_KIND_ID } from './error-kind.ts';
-import { engineArenaOf as handleArena, currentHandle, editorOf, engineOf, handleOf, hydrateStored, inEngine, isLive, NO_ENGINE, renderText, type EngineHandle, type Part, type ViewNode, admitEngines } from './engine-scope.ts';
+import { engineArenaOf as handleArena, currentHandle, editorOf, engineOf, handleOf, inEngine, isLive, NO_ENGINE, renderText, type EngineHandle, type Part, type ViewNode, admitEngines } from './engine-scope.ts';
 import { Delimiter } from './delimiter.ts';
 import { isCoordinate, readNode, type TreeHandle, type TriviaSideName } from './read.ts';
 import { undoIfFillFails } from './list-fills.ts';
@@ -262,7 +262,7 @@ export function setSlots(source: object, kind: number, changes: readonly SlotCha
 	if (isObjectNode(source)) return handle?.arena === undefined ? objectsOf(handle).setSlots(source, kind, changes, listOptions, shown?.value) : source;
 	const arena = handleArena(handle);
 	return arena.scope(() => {
-		const record = arena.copy(source, kind, false, changes.length > 0);
+		const record = arena.copy(source, kind, false, changes.length > 0 || listOptions !== undefined);
 		const flanks = changes.length === 0 ? undefined : arena.flanksAt(record.at);
 		const left = flanks === undefined ? undefined : flanksLeft(flanks, source, changes);
 		if (left !== flanks) arena.setFlanks(record.at, left);
@@ -923,7 +923,7 @@ export {
 	type TreeHandle,
 	type TriviaSideName
 } from './read.ts';
-export { admitChildren, counted, countedLike, namedRoot, engineArenaOf, currentHandle, dispatched, inEngine, hydrateStored, recordBuilders, renderText, type EngineHandle, type ViewNode } from './engine-scope.ts';
+export { admitChildren, counted, countedLike, namedRoot, engineArenaOf, currentHandle, dispatched, inEngine, hydrateStored, engineBuilders, renderText, viewInScope, type EngineHandle, type ViewNode } from './engine-scope.ts';
 export { checkDelimited, type DelimitedSpec } from './delimited-check.ts';
 export { nameOfParts } from './name-parts.ts';
 export { inTreeEngine } from './engine-scope.ts';

@@ -55,6 +55,7 @@ export interface RecordCodecConstants {
 	readonly SIDE_FIELD_OPAQUE_TOKEN: number;
 	readonly SIDE_FIELD_KEEPS_TEXT: number;
 	readonly SIDE_FIELD_HOLDS_MISSING: number;
+	readonly SIDE_FIELD_HOLDS_BUILT: number;
 	readonly SIDE_FIELD_TABLE: number;
 	readonly TABLE_WORDS: number;
 	readonly TABLE_ROW_WORDS: number;
@@ -160,6 +161,7 @@ export interface CellFormat {
 	readonly sideOpaqueToken: number;
 	readonly sideKeepsText: number;
 	readonly sideHoldsMissing: number;
+	readonly sideHoldsBuilt: number;
 	readonly sideTable: number;
 	/** A replacement table: the words of its entry, of one of its rows, and the bits a row's key gives its part (`tableRowWords`). */
 	readonly table: { readonly words: number; readonly rowWords: number; readonly partBits: number };
@@ -224,7 +226,7 @@ export interface RecordListCell {
 	readonly len: number;
 }
 
-const RECORD_CODEC_VERSION = 17;
+const RECORD_CODEC_VERSION = 18;
 
 const CODEC_KEYS = [
 	'RECORD_CODEC_VERSION',
@@ -273,6 +275,7 @@ const CODEC_KEYS = [
 	'SIDE_FIELD_OPAQUE_TOKEN',
 	'SIDE_FIELD_KEEPS_TEXT',
 	'SIDE_FIELD_HOLDS_MISSING',
+	'SIDE_FIELD_HOLDS_BUILT',
 	'SIDE_FIELD_TABLE',
 	'TABLE_WORDS',
 	'TABLE_ROW_WORDS',
@@ -349,6 +352,7 @@ export function cellFormatOf(native: object): CellFormat | undefined {
 		sideOpaqueToken: codec.SIDE_FIELD_OPAQUE_TOKEN,
 		sideKeepsText: codec.SIDE_FIELD_KEEPS_TEXT,
 		sideHoldsMissing: codec.SIDE_FIELD_HOLDS_MISSING,
+		sideHoldsBuilt: codec.SIDE_FIELD_HOLDS_BUILT,
 		sideTable: codec.SIDE_FIELD_TABLE,
 		table: { words: codec.TABLE_WORDS, rowWords: codec.TABLE_ROW_WORDS, partBits: codec.TABLE_ROW_PART_BITS },
 		sideBeforeDelimiter,
@@ -635,7 +639,9 @@ export interface BuiltSide {
 	readonly slots: readonly number[] | undefined;
 	readonly text?: SideSpan | undefined;
 	readonly opaqueToken?: boolean;
+	readonly holdsBuilt?: boolean;
 	readonly base?: BaseSlice | undefined;
+	readonly at?: SideSpan | undefined;
 }
 
 /** A changed record's base slice, the bytes the record it was changed from had, and the address of the table that holds the ranges of them its edits replaced. */
@@ -684,17 +690,17 @@ export function storedSeparatorIn({ slots }: BuiltSide, { sideSlots }: CellForma
 	return undefined;
 }
 
-export function builtSideWords({ delimiter, separator, trailingChoice, flanks, slots, text, opaqueToken, base }: BuiltSide, format: CellFormat): number[] {
+export function builtSideWords({ delimiter, separator, trailingChoice, flanks, slots, text, opaqueToken, holdsBuilt, base, at: read }: BuiltSide, format: CellFormat): number[] {
 	const words = [0];
 	const put = (bit: number, field: readonly number[]): void => {
 		words[0] = (words[0]! | bit) >>> 0;
 		words.push(...field);
 	};
-	const at = text ?? base;
+	const at = text ?? base ?? read;
 	if (at !== undefined) {
 		const span: number[] = [];
 		writeTextRef(span, 0, { kind: BLANK_KIND_ID, entry: at.entry, offset: at.span.start, length: at.span.end - at.span.start }, format);
-		put(format.sideAt | (text === undefined ? 0 : format.sideKeepsText) | (opaqueToken === true ? format.sideOpaqueToken : 0), span);
+		put(format.sideAt | (text === undefined ? 0 : format.sideKeepsText) | (opaqueToken === true ? format.sideOpaqueToken : 0) | (holdsBuilt === true ? format.sideHoldsBuilt : 0), span);
 	}
 	if (base !== undefined) put(format.sideTable, [base.table]);
 	if (delimiter !== undefined) put(format.sideDelimiter, [delimiter]);

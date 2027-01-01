@@ -798,7 +798,7 @@ function patternFacts(pattern: Pattern, whole: PatternNode | undefined, facts: F
 			(claimed.get(v) ?? claimed.set(v, []).get(v))?.push(facts.claims.length);
 			const { vocab, place } = claimName(name);
 			const claim = claimFact(v, vocab, top, nodes, carried, claimPredicates, origin);
-			if (place !== undefined && (claim.kind === null || !claim.toplevel)) refuse(origin, 'a narrowing names a top-level claim of a kind');
+			if (place !== undefined && (claim.kind === null || claim.kind === WILDCARD || !claim.toplevel)) refuse(origin, 'a narrowing names a top-level claim of a kind');
 			const value = atTop(v, top) ? valueOf(directivesOf(predicates).get('value'), origin) : undefined;
 			const part = atTop(v, top) ? partOf(directivesOf(predicates).get('part'), origin) : undefined;
 			facts.claims.push({

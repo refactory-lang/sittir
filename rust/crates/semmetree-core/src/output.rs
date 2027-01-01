@@ -44,10 +44,19 @@ pub trait Output {
     /// takes a line break when `tail_admits_break`.
     fn trailing_if_broken(&mut self, token: &str, tail_admits_break: bool);
     fn finish(&mut self);
+    /// The bytes of the render written so far, where what is appended next
+    /// stands; none for an output that still arranges what it took.
+    fn written(&self) -> Option<usize> {
+        None
+    }
 }
 
 impl Output for Vec<u8> {
     const LAYS_OUT: bool = false;
+
+    fn written(&self) -> Option<usize> {
+        Some(self.len())
+    }
 
     fn text(&mut self, s: &[u8]) {
         self.extend_from_slice(s);
@@ -88,6 +97,10 @@ pub(crate) struct Spelled<'o> {
 
 impl Output for Spelled<'_> {
     const LAYS_OUT: bool = false;
+
+    fn written(&self) -> Option<usize> {
+        Some(self.out.len())
+    }
 
     fn text(&mut self, s: &[u8]) {
         crate::line_endings::spell_into(self.out, s, self.newline);

@@ -136,7 +136,7 @@ describe.each(['object', 'arena'] as const)('a copy of a parsed node, in %s stor
 			const fn = reader('fn k(/* a */ a: T) {}\n');
 			const given = fn().parameters()[0];
 			lead(given, ...given.$trivia.leading(), ...added.map(comment));
-			const printed = (node: any): string[] => [{}, { blockComment: { after: engine.kinds.Newline } }].map((options) => print(engine.render(node, options)));
+			const printed = (node: any): string[] => [{ blockComment: { after: engine.kinds.Newline } }, {}].map((options) => print(engine.render(node, options)));
 			expect(printed(copy(fn())())).toEqual(printed(fn()).map((text) => named(way, text)));
 			expect(new Set(printed(fn())).size).toBe(2);
 		});

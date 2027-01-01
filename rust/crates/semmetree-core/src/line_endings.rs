@@ -201,6 +201,26 @@ pub fn without_swallowed_cr(text: &[u8]) -> &[u8] {
     text.strip_suffix(b"\r").unwrap_or(text)
 }
 
+/// How many bytes at the start of `bytes` spell `text`, a break of either
+/// matching any break of the other; none where they differ.
+#[cfg(feature = "arena")]
+pub(crate) fn spelled_at_start(bytes: &[u8], text: &[u8]) -> Option<usize> {
+    let break_len = |text: &[u8]| match text {
+        [b'\r', b'\n', ..] => 2,
+        [b'\r' | b'\n', ..] => 1,
+        _ => 0,
+    };
+    let (mut at, mut read) = (0, 0);
+    while let Some(byte) = text.get(read) {
+        match (break_len(&text[read..]), break_len(bytes.get(at..)?)) {
+            (0, 0) if bytes.get(at) == Some(byte) => (at, read) = (at + 1, read + 1),
+            (0, _) | (_, 0) => return None,
+            (len, there) => (at, read) = (at + there, read + len),
+        }
+    }
+    Some(at)
+}
+
 /// The byte range of the line of `text` that byte `at` sits on: from after the
 /// break before it to the break that ends it, whichever way breaks are spelled.
 #[must_use]
@@ -259,6 +279,19 @@ mod tests {
         assert_eq!(ending_breaks(b"a\r\n\r\n"), (2, false));
         assert_eq!(ending_breaks(b"\n\r\n"), (2, true));
         assert_eq!(ending_breaks(b"\r"), (0, false));
+    }
+
+    #[cfg(feature = "arena")]
+    #[test]
+    fn a_text_is_found_spelled_with_other_breaks() {
+        assert_eq!(spelled_at_start(b"/// c\nfn", b"/// c\r\n"), Some(6));
+        assert_eq!(spelled_at_start(b"/// c\r\nfn", b"/// c\n"), Some(7));
+        assert_eq!(spelled_at_start(b"a\n\nb", b"a\r\n\r\nb"), Some(4));
+        assert_eq!(spelled_at_start(b"ab", b"a"), Some(1));
+        assert_eq!(spelled_at_start(b"a", b"ab"), None);
+        assert_eq!(spelled_at_start(b"a\nb", b"a\n\nb"), None);
+        assert_eq!(spelled_at_start(b"a b", b"a\nb"), None);
+        assert_eq!(spelled_at_start(b"", b""), Some(0));
     }
 
     #[test]

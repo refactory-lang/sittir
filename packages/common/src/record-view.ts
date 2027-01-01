@@ -1,11 +1,11 @@
-import type { ByteSpan, NodeCoordinate, QuerySlotEntry } from '@semmetree/types';
+import type { ByteSpan, NativeSlotReader, NodeCoordinate, QuerySlotEntry } from '@semmetree/types';
 import { type ChunkWords, type ReadIdentity, type RecordWords, type TreeHandle } from './read.ts';
 import { blankArmStored } from './blank-arm.ts';
 import { spelledMember } from './spelled.ts';
 import { arenaRefOf } from './built-ref.ts';
 import type { TextRefFields } from './text-ref.ts';
 import { treeOf } from './tree-token.ts';
-import { treeNativeSlots, treeSlotTable, type TreeEngineHandle } from './engine-scope.ts';
+import { treeEngineHandle, treeSlotTable, type TreeEngineHandle } from './engine-scope.ts';
 import { recordWordsOf, standingWordsOf, type Arena } from './built-arena.ts';
 import { builderInputs, type BuilderInputs } from './builder-inputs.ts';
 import {
@@ -336,12 +336,14 @@ export function treeOfNode(node: object): TreeHandle | undefined {
 	return isRecordPosition(node) ? node.$tree : (arenaRefOf(node)?.arena.tree ?? treeOf(node));
 }
 
-export function nativeSlotReader(node: object, accessor: string): ((this: object) => unknown) | undefined {
-	if (isRecordPosition(node)) return treeNativeSlots(node.$tree)?.[node.$type]?.[accessor];
-	const tables = isObjectNode(node) ? (node[HANDLE] as TreeEngineHandle | undefined) : undefined;
+export function nativeSlotReader(node: object, accessor: string): NativeSlotReader | undefined {
+	if (isRecordPosition(node)) return treeEngineHandle(node.$tree)?.nativeSlot(node.$type, accessor);
+	if (!isObjectNode(node)) return undefined;
+	const handle = node[HANDLE] as TreeEngineHandle | undefined;
 	const kind = (node as { readonly $type: number }).$type;
-	if (tables?.nativeSlots?.[kind]?.[accessor] === undefined) return undefined;
-	const row = tables.querySlots[kind]?.find(([name]) => name === accessor);
+	const reader = handle?.nativeSlot(kind, accessor);
+	if (reader === undefined || handle!.arena === undefined) return reader;
+	const row = handle!.querySlots[kind]?.find(([name]) => name === accessor);
 	return row && (() => storedSlotRead(node, accessor, row[3]));
 }
 

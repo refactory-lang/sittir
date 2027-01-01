@@ -6,6 +6,7 @@ export const REPLACED_PARTS = { all: 0, leading: 1, node: 2, trailing: 3, otherK
 export const STANDING_PARTS = { leading: 8, node: 9, trailing: 10 } as const;
 
 export const OUTER_SIDES = ['leading', 'trailing'] as const;
+const NO_SIDES: readonly OuterSide[] = [];
 
 export type OuterSide = (typeof OUTER_SIDES)[number];
 
@@ -87,6 +88,11 @@ export class BaseRows {
 	#under: BaseRows | undefined;
 	#spans = new Map<number, SideStands | undefined>();
 	#lists = new Map<number, KeptList | undefined>();
+	readonly valueEnds: readonly OuterSide[];
+
+	constructor(valueEnds: readonly OuterSide[] = NO_SIDES) {
+		this.valueEnds = valueEnds;
+	}
 
 	#at(key: number): SideStands | undefined {
 		if (this.#under === undefined || this.#spans.has(key)) return this.#spans.get(key);
@@ -159,14 +165,14 @@ export class BaseRows {
 	}
 
 	copy(): BaseRows {
-		const copy = new BaseRows();
+		const copy = new BaseRows(this.valueEnds);
 		for (const [key, span] of this.#held()) copy.#spans.set(key, span);
 		for (const [word, list] of this.#heldLists()) copy.#lists.set(word, list);
 		return copy;
 	}
 
 	staged(): BaseRows {
-		const staged = new BaseRows();
+		const staged = new BaseRows(this.valueEnds);
 		staged.#under = this;
 		return staged;
 	}

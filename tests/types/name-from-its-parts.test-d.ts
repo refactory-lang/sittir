@@ -16,10 +16,11 @@ declare const go: PortableSurface<GoAPI>;
 const plain = ts.build.identifier('a');
 const qualified = ts.build.identifier('A', 'B', 'C');
 expectTypeOf(plain.$type).toEqualTypeOf<Identifier.Bound['$type']>();
+expectTypeOf(plain.$text()).toEqualTypeOf<'a'>();
 expectTypeOf(qualified.$type).toEqualTypeOf<QualifiedIdentifier.Bound['$type']>();
 expectTypeOf(rs.build.identifier('crate', 'a').$type).toEqualTypeOf<RustQualifiedIdentifier.Bound['$type']>();
 expectTypeOf(go.build.identifier('a', 'B').$type).toEqualTypeOf<QualifiedType.Bound['$type']>();
-expectTypeOf(ts.build.identifier(...parts)).toEqualTypeOf<typeof plain | typeof qualified>();
+expectTypeOf(ts.build.identifier(...parts)).toEqualTypeOf<ReturnType<typeof ts.build.identifier.simple> | QualifiedIdentifier.Bound>();
 ts.build.identifier(plain, 'b');
 names.map((name) => ts.build.identifier(name));
 // @ts-expect-error a list that may be empty names nothing
@@ -111,3 +112,56 @@ declare const r: Engine<RustAPI>;
 r.build.typeItem({ name: 'T', value: r.build.identifier('a', 'B') });
 r.build.typeItem({ name: 'T', value: r.build.identifier('a', 'b', 'c', 'D') });
 r.build.typeItem({ name: 'T', value: r.build.qualifiedIdentifier('a::b::C') });
+
+// A reserved word is no name, in any place of the list. Each place refuses what the structure's slot refuses.
+declare const pyOwn: Engine<PythonAPI>;
+declare const reservedLast: readonly ['a', 'class'];
+declare const reservedFirst: readonly ['class', 'a'];
+declare const someText: string;
+// @ts-expect-error a reserved word is no first name
+j.build.identifier('class', 'Name');
+// @ts-expect-error a reserved word is no last name
+j.build.identifier('a', 'class');
+// @ts-expect-error a reserved word is no name between two
+j.build.identifier('a', 'class', 'B');
+// @ts-expect-error one of the two texts is a reserved word
+j.build.identifier('a', maybeReserved);
+// @ts-expect-error a spread whose type names its texts is checked as the names are
+j.build.identifier(...reservedLast);
+// @ts-expect-error
+j.build.identifier(...reservedFirst);
+j.build.identifier(someText, 'B');
+j.build.identifier('a', someText, 'C');
+// @ts-expect-error a reserved word is no first name in an edit
+javaEdit.identifier('class', 'Name');
+// @ts-expect-error a reserved word is no last name in an edit
+javaEdit.identifier('a', 'class');
+// @ts-expect-error
+javaEdit.identifier(...reservedLast);
+javaEdit.identifier('a', someText);
+// A list that may be one name alone is checked for that length as a name on its own.
+declare const aloneOrTwo: readonly ['class'] | readonly ['a', 'b'];
+declare const oneOrReserved: readonly ['a'] | readonly ['class', 'b'];
+t.build.identifier(...aloneOrTwo);
+edit.identifier(...aloneOrTwo);
+// @ts-expect-error
+t.build.identifier(...oneOrReserved);
+// @ts-expect-error
+edit.identifier(...oneOrReserved);
+// @ts-expect-error
+j.build.identifier(...aloneOrTwo);
+// @ts-expect-error
+javaEdit.identifier(...aloneOrTwo);
+// The words a language takes as a part stay parts, and typescript's last name may be any word.
+r.build.identifier('crate', 'a');
+r.build.identifier('super', 'super', 'a');
+t.build.identifier('a', 'class');
+edit.identifier('a', 'class');
+// @ts-expect-error
+r.build.identifier('a', 'fn');
+// @ts-expect-error
+g.build.identifier('a', 'func');
+// @ts-expect-error
+pyOwn.build.identifier('a', 'def');
+// @ts-expect-error
+t.build.identifier('class', 'a');

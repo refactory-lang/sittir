@@ -70,7 +70,7 @@ export function setSides(node: object, handle: EngineHandle, sides: TriviaSides<
 		const items = sides[side];
 		if (items === undefined) continue;
 		if (side === 'inner') refuseInner(node, facts);
-		writeTrivia(node, { [side]: inEngine(handle, () => items.map((item) => triviaEntryOf(item, handle.current))) });
+		writeTrivia(node, { [side]: inEngine(handle, () => items.map((item) => triviaEntryOf(item, handle))) });
 	}
 }
 

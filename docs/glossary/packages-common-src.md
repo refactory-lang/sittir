@@ -124,7 +124,9 @@ An engine's identity plus its `render` and `query`: what a node's `$render` and 
 
 The one object an engine shares with every node it stamps. `current` is the live engine, or its identity once the engine is disposed, so swapping it detaches every node of that engine at once with no registry of nodes and no walk over them. A node holds the handle strongly, so `$render` never depends on when the collector runs. `lineGapsOf` is the engine's line-gap query while it lives, the one `readTrivia` derives a read node's whitespace from; dispose removes it, so a detached node reads only the trivia it stores. `settle` is what a build or rebuild hands its result through before returning it (`settlerOf`). `admit(kindId, args, declared?, keysOnly?)`, present only when the engine verifies structure at run time, is what a call's input is handed to before the build is trusted (`admitterOf`); `keysOnly` checks the config keys and not the membership of unresolved values; `declared` is the key list a refine form passes, since the parent kind's row would refuse its valid keys: each generated raw builder and loose coercer of a kind whose row has `config` or `lists` calls it first, through `currentHandle()`, with its own kind id and the arguments it was given (`admitStatement`). `admitOwn(kindId, input)`, present only when the engine verifies structure at run time, is what a loose builder hands a node it is given in place of its input: such a node is the builder's result, so one of another kind would be a wrong result. By default the builder gives the node back and asks nothing. Only the branch that returns a node calls it, so a build from a config or a text pays nothing in either mode.
 
-`records` and `arena`, when present, are the record builder module the engine's builders dispatch to and the arena those builders write into (`useRecordConstruction`); `objects` is there instead for an engine that keeps its nodes as objects (`ObjectStorage`). `withNode` is the language's setters, which every `$with` runs through in either storage (`setterOf`); `verifyStored` is the writer check a record builder runs on the values it stores (`storedVerifierOf`). `editors` is what the engine edits a node with (`DraftEditors`): the members `$update`, `$withEdits` and `$trivia.with` reach the editor through it (`editorOf`).
+`trivia` is the language's trivia facts with builders that run in whatever scope calls them, where the engine's own `trivia` builders enter the engine. A draft makes its comment texts through these, so a comment is staged with the rest of the edit instead of becoming a record of its own.
+
+`builders` is the builder module the engine's builders dispatch to (`engineBuilders`): the storage module the engine loaded, or a draft session's builders. `arena`, when present, is what the record builders write into; `objects` is there instead for an engine that keeps its nodes as objects (`ObjectStorage`). `withNode` is the language's setters, which every `$with` runs through in either storage (`setterOf`); `verifyStored` is the writer check a record builder runs on the values it stores (`storedVerifierOf`). `editors` is what the engine edits a node with (`DraftEditors`): the members `$update`, `$withEdits` and `$trivia.with` reach the editor through it (`editorOf`).
 
 ### `packages/common/src/engine-scope.ts::inEngine`
 
@@ -180,7 +182,7 @@ The handle a parsed tree is bound to: an `EngineHandle` that also carries the en
 
 ### `packages/common/src/engine-scope.ts::ViewNode`
 
-The language's function that shows stored data as a node (`viewNode`, which `factories/objects.ts` generates). `data` is what a tree stores and `route` the view's place in its tree (`ObjectLink`), `null` for a node no route reaches. `given` and `contents` are what a builder or an edit was given for the items of a list it shows, so that items the caller holds already stay the list's members (`holdBuiltItems`, `holdOwnedItems`).
+The language's function that shows stored data as a node (`viewNode`, which `objects/views.ts` generates). `data` is what a tree stores and `route` the view's place in its tree (`ObjectLink`), `null` for a node no route reaches. `given` and `contents` are what a builder or an edit was given for the items of a list it shows, so that items the caller holds already stay the list's members (`holdBuiltItems`, `holdOwnedItems`).
 
 ### `packages/common/src/engine-scope.ts::hydrateStored`
 
@@ -536,6 +538,10 @@ The spellings `unmatchedNatively` tells apart, one named group a construct. An e
 
 Runs a call inside the handle of the engine that read a tree, or plainly when the tree is bound to none. Every wrap of a read node goes through it, so a child hydrated long after the parse returned, outside any engine call, is stamped with the reading engine.
 
+### `packages/common/src/engine-scope.ts::viewInScope`
+
+The view of a read node's unwrapped data, made by the engine in scope: its handle's `view`, which its storage chose. A generated read module calls it for data that no record view shows, so it names no storage's views itself. Throws outside an engine, where no storage is known.
+
 ### `packages/common/src/engine-scope.ts::currentHandle`
 
 The handle in scope, or `undefined` outside any engine call. A node built with none has no engine.
@@ -582,7 +588,7 @@ Frees the chunks of the engine a handle owns and detaches every buffer over them
 
 ### `packages/common/src/engine.ts::NativeModuleLike::arenaDrain`
 
-One cleanup turn over the engine a handle owns: gives up the memory of at most `budget` freed chunks that no chunk took, detaches their buffers, and tries again each buffer an earlier call could not detach. `told` is the count `arenaRelease` takes. It answers `more`, whether work is left, and `freed`, the freed chunks JavaScript was not told of yet, so a chunk freed in a call that told nothing (a refused release, a read, a copy) reaches the arena's sweep within a turn. It throws the first refusal once every buffer was tried.
+One cleanup turn over the engine a handle owns: moves on what published trees left unchanged, visiting at most `budget` cells, and with what is left of the budget gives up the memory of freed chunks that no chunk took, each buffer counting as 256 cells, detaches their buffers, and tries again each buffer an earlier call could not detach. `told` is the count `arenaRelease` takes. It answers `more`, whether work is left, and `freed`, the freed chunks JavaScript was not told of yet, so a chunk freed in a call that told nothing (a refused release, a read, a copy) reaches the arena's sweep within a turn. Moves that are refused wait, the rest of the turn is done all the same, and `refused` says why. It throws the first refusal of a buffer once every buffer was tried.
 
 ### `packages/common/src/engine.ts::NativeModuleLike::arenaRelease`
 
@@ -1085,7 +1091,7 @@ Refuses inner entries for a kind with no inner site. A node's `$trivia` and a dr
 
 ### `packages/common/src/trivia-entry.ts::triviaEntryOf`
 
-What a caller gives as a comment, as the entry a side stores: a trivia node, a parsed ERROR node or a whitespace kind id as it is, and a string by `textEntryOf`. A node of another language or storage is refused, and so is anything else.
+What a caller gives as a comment, as the entry a side stores: a trivia node, a parsed ERROR node or a whitespace kind id as it is, and a string by `textEntryOf`, built by the handle's `trivia` facts so that it is made in the scope of the call. A node of another language or storage is refused, and so is anything else.
 
 ### `packages/common/src/trivia-entry.ts::refuseNoExtra`
 
@@ -1626,7 +1632,7 @@ Names the function each crossing of releases hands the chunks it freed to. The b
 
 ### `packages/common/src/engine.ts::NativeEngineLike::drainLater`
 
-Asks for one cleanup turn of the event loop, after the call that asked has left the engine: the turn enters the engine once (`NativeModuleLike.arenaDrain`) and gives up freed chunk memory no chunk took, under one budget a turn. A turn names the freed chunks the arena was not told of, which it sweeps, and carries back how many it was told of, which lets native code reuse their memory. A turn that leaves work asks for the next. A turn the engine refuses, such as one in which a buffer would not detach, asks for the next too, eight times in a row at most, so what failed is tried again with no further call; past that it waits for the next freed chunk, the next call that settles the engine, or disposal. One turn waits at a time, it does not keep the process alive, and it holds the engine's handle weakly, so a collected or disposed engine has none. Absent when the addon has no `arenaDrain` and where the runtime has no `setImmediate`.
+Asks for one cleanup turn of the event loop, after the call that asked has left the engine: the turn enters the engine once (`NativeModuleLike.arenaDrain`), moves on the subtrees that published trees left unchanged (`Arena.publish`), each tree in turn, and gives up freed chunk memory no chunk took, under one budget a turn. A turn names the freed chunks the arena was not told of, which it sweeps, and carries back how many it was told of, which lets native code reuse their memory. A turn that leaves work asks for the next. A turn the engine refuses, such as one in which a buffer would not detach, or in which it refuses the moves of a tree (`refused`), asks for the next too, eight times in a row at most, so what failed is tried again with no further call; past that it waits for the next freed chunk, the next call that settles the engine, or disposal. One turn waits at a time, it does not keep the process alive, and it holds the engine's handle weakly, so a collected or disposed engine has none. Absent when the addon has no `arenaDrain` and where the runtime has no `setImmediate`.
 
 ### `packages/common/src/engine.ts::NativeEngineLike::readEntryText`
 
@@ -1659,6 +1665,10 @@ Whether each node addressed satisfies a `where` plan, all of them nodes of the o
 ### `packages/common/src/engine.ts::NativeEngineLike::nodeLayout`
 
 Bound as `TreeHandle.nodeLayout` of a tree in object storage, which gives each entry it answers the tree it is read through (`readOwnEntries`, `readOwnUnits`). Native only puts together what `triviaSide`, `unitSides` and `slotLayouts` answer, through one set of lookups, so the four can't differ.
+
+### `packages/common/src/engine.ts::NativeEngineLike::arenaReach`
+
+Bound as `ArenaRecords.reach`. A print knows where all that a record's template wrote starts and ends, the comments of its first and last value among it. A read ends a list or a wrapper before those, unless a token of the grammar that takes no bytes, such as python's newline or dedent, stands behind them. This tells where that is; whether it holds for a record is what its read showed (`BaseRows.valueEnds`).
 
 ### `packages/common/src/engine.ts::NativeEngineLike::arenaStanding`
 
@@ -1736,6 +1746,10 @@ The text of the record at `at` as its read left it (`standsAsRead`); `undefined`
 
 Whether a record stands as its read left it, itself or in a copy native made: its side record names the bytes it was read from and no table of ranges replaced in them, and those bytes are not a text the record keeps in place of its slots. It is Rust's `stands_as_read`, read from the mask of the side record alone. No edit writes over such a record: it is changed in a copy, a side is never written on it, and where its comments and values stand is asked of native (`ArenaRecords::standing`), while a changed record keeps ranges of its own. A record that keeps its text, a directive's or an opaque token's, is not told apart by its mask, so what decides whether an `$update` may write over a record in place asks its route too: under a route that names a read, no record is.
 
+### `packages/common/src/built-arena.ts::Arena::readsInOneText`
+
+Whether the record at `at` stands as its read left it (`standsAsRead`) and all that its slots hold, however deep, is read in the text its own bytes lie in, so that native code can search it whole. It is Rust's `reads_in_one_text`. A changed record whose tree was published stands as read too, but a built one under it has texts of its own, and those of the records and leaves in it are nowhere in the output. The publication marks each changed record from the one that holds the built record up to the root of its part (`BuiltSide.holdsBuilt`), and `RecordWalk` enters a marked one in place of handing it over. An edit writes the record's side anew, without the mark.
+
 ### `packages/common/src/built-arena.ts::ArenaRecords::parse`
 
 The native parse that leaves a source's records in the built arena and keeps no tree (`NativeEngineLike.parseRecords`), its JSON answer decoded as `ParsedRecords`. `Arena.parse` is its caller.
@@ -1779,7 +1793,7 @@ Notes the cell a leaf literal of this engine is written to as the leaf's first p
 
 ### `packages/common/src/built-arena.ts::Arena::placeCopy`
 
-The address of a copy of the record at `at`, parsed or built, made with everything below it, for a cell or a root that is to own it: the next of those `copyingAhead` made, if it is that record's and nothing was released since, else one made now.
+The address of a copy of the record at `at`, parsed or built, made with everything below it, for a cell or a root that is to own it: the next of those `copyingAhead` made, if it is that record's and nothing was released since, else one made now, after the moves that `node`, the view of the record, waits for (`finishMoves`).
 
 ### `packages/common/src/built-arena.ts::Arena::copyingAhead`
 
@@ -1959,7 +1973,7 @@ Names the arena's sweep as the function the engine hands each chunk a crossing o
 
 ### `packages/common/src/built-arena.ts::ArenaRecords::drainLater`
 
-Asks the engine for a cleanup turn (`NativeEngineLike.drainLater`). The arena's sweep calls it whenever a crossing freed a chunk, since that chunk's memory may wait for a chunk of its length that never comes.
+Asks the engine for a cleanup turn (`NativeEngineLike.drainLater`). The arena's sweep calls it whenever a crossing freed a chunk, since that chunk's memory may wait for a chunk of its length that never comes, and so does each print that was published.
 
 ### `packages/common/src/built-arena.ts::Arena::refuseOtherLanguage`
 
@@ -2175,9 +2189,9 @@ The part of `checkRow` that asks only whether a text stands where a slot takes a
 
 A builder that calls, on each call, the builder `pick` returns, with the same `this` and arguments. A language's `raw.ts` exports one per builder, picking the backend of the engine in scope, so every module that imports builders reaches the right one without knowing there are two.
 
-### `packages/common/src/engine-scope.ts::recordBuilders`
+### `packages/common/src/engine-scope.ts::engineBuilders`
 
-The record builder module of the engine in scope (`EngineHandle.records`), `undefined` outside an engine or in one that builds objects. The cast to the caller's module type is the one place a backend's type is asserted: both backends are generated from the same signatures.
+The builder module of the engine in scope (`EngineHandle.builders`): its storage's, or a draft session's. With no engine in scope it throws, naming `engine.build` as the way to build: a builder has no storage of its own, so a node it made outside an engine could be neither rendered, edited nor given comments. The cast to the caller's module type is the one place a storage's type is asserted: every builder module is generated from the same signatures.
 
 ### `packages/common/src/engine-scope.ts::engineArenaOf`
 
@@ -2705,7 +2719,7 @@ The value of a hoisted slot: `first`, the stored wrapper, read by `through` (`ho
 
 ### `packages/common/src/record-view.ts::nativeSlotReader`
 
-The read of a node's slot as the tree stores it, for a slot whose accessor goes on through a wrapper: the engine's native read for a record, parsed or built, and for a node of object storage the wrapper it stores (`storedSlotRead`). `undefined` for a slot whose accessor returns what is stored.
+The read of a node's slot as the tree stores it, for a slot whose accessor goes on through a wrapper: the reader the node's storage gives for the kind and accessor (`nativeSlot`), from the engine the node's tree is bound to for a record and from the node's own engine otherwise. The reader is called on the node. `undefined` for a slot whose accessor returns what is stored.
 
 ### `packages/common/src/record-view.ts::slotReader`
 
@@ -2727,9 +2741,9 @@ A slot's value as an array, from its reader or its stored value: a single item w
 
 How many times a count slot's keyword occurs: the word at the generated offset of the record, read after checking the word slice, as `recordFlag` reads a presence bit.
 
-### `packages/common/src/engine-scope.ts::treeNativeSlots`
+### `packages/common/src/create-engine.ts::NodeStorageModule`
 
-The native slot reads a tree registered, by kind id and accessor.
+What an engine loads of its node storage, beyond builders: `view` shows data as a node, `viewRead` shows what a read of the engine's tree gives, and `nativeSlot` gives the reader of a hoisted slot. `records/read.ts` and `objects/read.ts` each export the three, and an engine loads one of them.
 
 ### `packages/common/src/engine-scope.ts::admitEngines`
 
@@ -3237,9 +3251,6 @@ The texts of the values that have one.
 
 Whether two text lists each hold one text and it is the same.
 
-### `packages/common/src/portable/project-values.ts::storedRead`
-
-A hoisted slot as the tree stores it, through the read the grammar generated for it, which the caller names by kind and accessor. That read takes a record for granted, so a node of object storage is read as a stored-slot read reads it (`storedSlotRead`).
 
 ### `packages/common/src/portable/slot-values.ts::presentItems`
 
@@ -3315,7 +3326,7 @@ Gives `to` the route `from` holds, and returns it: for a tool that copies read d
 
 ### `packages/common/src/stored-slot.ts::WrapNode`
 
-How a hydrate turns a native node into its kind's node: the grammar's `wrapNode`.
+How a hydrate turns a native node into its kind's node: the storage's `viewNode`.
 
 ### `packages/common/src/stored-slot.ts::isTypedNode`
 
@@ -3647,7 +3658,7 @@ One wrapper a stored slot goes through: the wrapper's kind and the slot in it th
 
 ### `packages/common/src/draft-kinds.ts::DraftFunctions`
 
-What a grammar's draft module (`factories/draft.ts`) answers about its kinds. Each function is generated as a `switch` on the kind id (`DraftKindTable`), and a kind it has no case for gets the answer of a kind without that fact. A slot goes by its accessor's name.
+What a grammar's draft module (`draft/build.ts`) answers about its kinds. Each function is generated as a `switch` on the kind id (`DraftKindTable`), and a kind it has no case for gets the answer of a kind without that fact. A slot goes by its accessor's name.
 
 ### `packages/common/src/draft-kinds.ts::DraftFunctions::fromSlots`
 
@@ -4262,7 +4273,7 @@ Copies records and runs with everything under them (`NativeEngineLike.arenaCopy`
 
 ### `packages/common/src/built-arena.ts::ArenaRecords::standing`
 
-Where the comments a record's sides hold stand in the bytes the record was read with, and the bytes its template writes (`NativeEngineLike.arenaStanding`). A comment has a text of its own and its record says nothing of the place, so native code finds it by its text, going out from the value the comment belongs to. The arena asks once in an edit for each record the edit changes, when it makes the changed record's base slice. With `values` it asks again, for the place of a value that has a text of its own itself.
+Where the comments a record's sides hold stand in the bytes the record was read with, the bytes its template writes, and how far its values reach in them (`NativeEngineLike.arenaStanding`). A comment has a text of its own and its record says nothing of the place, so native code finds it by its text, going out from the value the comment belongs to. The arena asks once in an edit for each record the edit changes, when it makes the changed record's base slice. With `values` it asks again, for the place of a value that has a text of its own itself.
 
 One case is found wrong. A comment inside a token that is held as its kind alone, as in `(/*x*/) /*x*/`, is held nowhere, so a comment of the same spelling right after that token is found at the one inside it.
 
@@ -4538,6 +4549,10 @@ An open edit doesn't write to the ranges of the node it changes. It gets a layer
 
 The ranges a render writes, in no order. A value that had comments and was replaced with them gives three, one for each side and one for itself. That tells the writer which of the two gaps beside a comment that is gone is the one to keep. Leading comments that a token of the node divides give one more for each stretch before that token. A list whose items changed in number gives at most two for each place where they did (`added` and `kept` of `REPLACED_PARTS`).
 
+### `packages/common/src/base-slice.ts::BaseRows::valueEnds`
+
+The sides on which the record's read ended its bytes at its first or last value, whatever that value holds there. Only a list or a wrapper has any: a read gives a comment at its edge to its item there, and prints the node with it. A comment at the edge of any other node is the node's own, so one an edit gave to such a node's first value has to stay in the node's bytes, or its next print would lose it. They stay with the record's rows through each edit, since the record's base slice, which is all its template writes, no longer tells.
+
 ### `packages/common/src/base-slice.ts::BaseRows::staged`
 
 A layer over these ranges for an edit that is open. It reads through to them and writes only to itself.
@@ -4786,6 +4801,92 @@ The words a side record's link and its leading, trailing and inner row take, one
 
 A copy of `length` words from word `at`, which a later write to the chunk does not change.
 
+### `packages/common/src/built-arena.ts::publication`
+
+Whether a print publishes (`Arena.publish`, `Arena.publishToFile`), and whether an `$update` writes over a record of a parsed tree that stands as its read left it and has one holder; off, an edit gives such a record a copy. The two go together: writing over it is allowed only with publication. Off by default; its own tests turn it on.
+
+### `packages/common/src/built-arena.ts::Arena::publish`
+
+Prints the root `node`, whose record is at `at`, through the native call that also keeps the output as a text of the pool, and has the tree stand in that text, so that it no longer needs the text it was read from: the text printed, or `undefined` where nothing is published and the caller prints as before. That is so while an edit or a build is under way, which also prints a string it wrote to read it back while the records it changes still share their side records with the tree, for a node that is not the root of its tree, for a root no edit changed, and for a file that holds a comment of its own, whose output holds more than the file's own bytes.
+
+A publication is all or nothing. What it needs is made first: the new side record of each changed record and of each built one a changed one holds, then, in the native call, the TextRefs of the leaves written anew. A failure up to there gives back what was made and leaves the tree as it was. After it only words are written and nothing is allocated, so the whole tree is published. Each changed record, one a built node holds too, then stands as a read left it, over its own bytes in the output (each of those is told by its own place there; one that holds something the output gives no place, or two within its bytes, is left out with what lies under it and keeps its text, and the rest is published); a list or a wrapper that a read ends at its last value, or starts at its first, does so there too, and leaves out the comments that value holds past it (`BaseRows.valueEnds`). Where its values end can be asked only once the tree has moved, so its span is then written over the one in its new side record; where the span may need the shorter form of a slice, a record of that form was made with the others, and the one not used is dropped. Should native code refuse to say where the values end, which it does for no record a writer writes, the node ends where the print ended it, its comments in its text; a built record one of them holds keeps its bytes there as the text it keeps, so its holder finds it and it is still written from its slots, and each record above it is marked (`readsInOneText`), also where an earlier print published it and the later one left its holder unchanged. The views that share a leaf the print wrote anew name its new TextRef, so a leaf held over the print still takes an edit.
+
+The root of each subtree no edit touched moves here too, by the displacement of the copy that holds it, with the entries of the same text on its sides. So a changed record and all it holds directly stand in one text, and an edit finds each child's place there. What lies inside such a subtree moves in later turns of the engine's cleanup (`drainLater`) and reads the same bytes where it was until then. An edit or a copy that goes into the subtree moves the inside first (`finishMoves`), and the next print has what still waits move from where it stands straight to its own output. However many edits and prints one turn makes, what waits stands on one text more than after the first of them at most, not counting the texts of parts put in from other trees. The caller asks `publication` before anything else, so a print costs nothing more while it is off.
+
+The tree stays as it is when the print can't say where one of its parts stands: a changed record written through its holder's slice whose first or last byte was replaced, a leaf with a text of its own that the print did not write as a value, a record written twice, a subtree whose lines the print indented anew, bytes that stand twice within those of the record that holds them, or a value that does not lie within them (`Unchanged`). So does a tree that is no file and whose print has blanks alone before or after the tree's own bytes, as that of a piece of a string or of a block out of its place can: those are the piece's own in one and layout in the other, and the next print of a tree that stands as read would leave both out. Blanks here are the four characters a print's layout is made of, a space, a tab and those of a line break: any other white space, such as a form feed or a no-break space, belongs to a token.
+
+### `packages/common/src/built-arena.ts::Arena::publishToFile`
+
+`publish` for a print written to the file at `path`: whether it wrote, or `undefined` where nothing is published and the caller writes the file as before. The tree is published only once the write succeeded, and a publication that fails then is dropped: the file stands, so the print succeeded, the tree is as it was, and its next print publishes. `create` refuses a file at that path.
+
+### `packages/common/src/built-arena.ts::Arena::finishMoves`
+
+Finishes the moves that `node` waits for since the print of its tree was published: those of what it holds and of the unchanged subtree it lies in. The rest of the tree goes on waiting, a subtree some of whose cells were visited too. The records that hold `node`, along its route, tell the subtree it lies in; its bytes would not, since an equal node can stand beside it. Native code walks what `node` holds. Called before a copy of `node` (`placeCopy`) and a print of it with options of its own; `copyingAhead` asks for all the nodes of a list at once; the placement of a tree in a holder finishes those of the whole tree. An edit that writes over a tree's records finishes those of the unchanged subtrees it goes into, once in an edit each, and leaves the others to wait; one that puts another record in the place of the root finishes them all. Each of them finds a part by the bytes its holder names, so without this what they give would depend on whether the event loop had turned. A failure is thrown before the caller changes anything, and the moves left wait for the next call or turn. Costs a look-up when no tree waits.
+
+### `packages/common/src/built-arena.ts::Arena::finishMovesAround`
+
+`finishMoves` for a leaf, whose route `link` ends at the record that holds it: finishes the unchanged subtree that record lies in. Called before a leaf is placed in another record, whose cell names the text the leaf stands in; the bytes of a leaf that still waits would keep the old text for good. Asked once for all the leaves of one holder.
+
+### `packages/common/src/built-arena.ts::Arena::finishMovesUnder`
+
+`finishMoves` for `parts`, the addresses of records that a query met under the one the route `link` ends at. A native search reads a part in the text its own bytes lie in, so what is still to move, or has moved ahead of its holder, would have no text there: a condition on it would hold for none.
+
+### `packages/common/src/built-arena.ts::Arena::publications`
+
+How many trees of the arena were published so far. A query finishes the moves of its parts once and again only after this has changed, since a print between two of its batches can publish the tree anew.
+
+### `packages/common/src/built-arena.ts::ArenaRecords::publish`
+
+Bound to `NativeEngineLike.arenaPublish`. `undefined` on an addon without it, and then nothing is published.
+
+### `packages/common/src/built-arena.ts::ArenaRecords::moveToOutput`
+
+Bound to `NativeEngineLike.arenaMoveToOutput`.
+
+### `packages/common/src/built-arena.ts::ArenaRecords::publishToFile`
+
+Bound to `NativeEngineLike.arenaPublishToFile`. `undefined` on an addon without it, and then a print to a file publishes nothing.
+
+### `packages/common/src/built-arena.ts::ArenaRecords::reach`
+
+Bound to `NativeEngineLike.arenaReach`. `undefined` on an addon without it, and then a published record's bytes hold the comments at its edges.
+
+### `packages/common/src/built-arena.ts::ArenaRecords::finishMoves`
+
+Bound to `NativeEngineLike.arenaFinishMoves`.
+
+### `packages/common/src/built-arena.ts::Published`
+
+What a native call that publishes answers: what it made, the text or whether the file was written, then `words` and `slots`, as `NativeEngineLike.arenaPublish` describes them.
+
+### `packages/common/src/built-arena.ts::Unchanged`
+
+What a published tree is to move onto its output, by address. `records` and `leaves` are the subtrees and the TextRefs of the leaves its changed records hold, `beside` the records their sides hold. `holders` says of each changed record where its bytes in the output start and end, how many of `records`, of `leaves` and of `beside` are its, and how many of its leaves, the first ones, its sides hold, six words each. The print must have copied each of these three in one piece, whose place is the only one of these bytes in the output or within the record's own; a record with one it did not is refused. So is one that holds a value which does not lie within its bytes: a print takes the blanks a run of source bytes starts or ends with for layout, so a record that starts or ends with blanks of a token of its own, as a piece of a string can, gets a place without them. `builtRecords` and `builtLeaves` are what its built records hold of other texts; one of them that the print did not copy in one piece gets a text of its own, since nothing asks for its place in its holder's text. Only `records` and `builtRecords` move later.
+
+### `packages/common/src/engine.ts::NativeEngineLike::arenaPublish`
+
+`arenaRender` for a record of the engine's own arena under the engine's options, which also keeps the output as a text of the pool: `[text, words, slots]`. `words` is empty when nothing is kept, as for a print with a width set or one that wrote a line break inside a token it copied from no source. Else it holds the output's entry, of which one hold is the caller's to give back, how many records follow, the output's length in bytes and the flanks of a file printed there (`Flanks::word`, 0 for none); then three words for each record the print wrote through a frame of its own (its address, and where its own bytes start and end); then five for each value of a changed holder written anew (the holder's address, its slot as an index into `slots`, its item, and where its bytes start and end).
+
+### `packages/common/src/engine.ts::NativeEngineLike::arenaPublishToFile`
+
+`arenaPublish` for an output written to the file at `path`: whether it wrote, in place of the text. The output is kept once the write succeeded; one the arena then refuses to keep leaves `words` empty.
+
+### `packages/common/src/engine.ts::NativeEngineLike::arenaMoveToOutput`
+
+Has the tree whose root is at `owner` stand in the output `to`, the one the last `arenaPublish` kept: `records`, `leaves`, `beside`, `builtRecords` and `builtLeaves` as `Unchanged` describes them, each moving by the displacement of the copy that holds its bytes, `holders` saying which record holds them; and `written`, four words for each leaf the print wrote anew (the address of the record or the run its cell is in, how many words past that address the cell is, and where its bytes start and end), whose cell gets a TextRef of those bytes. What lies inside the subtrees of `records` and `builtRecords` waits for `arenaDrain`, `arenaFinishMoves` or the next output; their roots and the rest move now. Answers which changed records can't stand there, by their places among `holders`: none when the tree moved. With any, and after an error, everything is as it was, and another call without them can follow. `null` for an output that is not the last one kept, or a word of `written` that names no leaf of it. Native code lets go of what the print copied when the tree moves, at the next print that keeps its output and at the next cleanup turn.
+
+### `packages/common/src/engine.ts::NativeEngineLike::arenaFinishMoves`
+
+Finishes the moves the tree whose root is at `owner` waits for since `arenaMoveToOutput`, or with `parts`, the addresses of records of the tree, and `holders`, those of the records that hold them, up to its root, those of what lies in `parts` and of the subtrees `parts` lie in. With `holders` and no `parts`, those of the subtrees among `holders` alone. A part costs a search among the subtrees that wait, not a walk of them all. Answers whether the tree waits for none any more. The release of the tree drops them.
+
+### `packages/common/src/record-cell.ts::BuiltSide::at`
+
+The bytes of a record that stands as a read left it: a span with neither a table nor the mark of a text the record keeps. Only publication writes one; a builder's copy of a read's record is written natively.
+
+### `packages/common/src/built-arena.ts::Publication`
+
+What a publication changes, found before any word is written (`Arena.publish`): `sides`, each changed record with its bytes in the output, and each built record one of them holds, in a slot or as a comment, with the built comments beside that one (`kept`), and the flanks its side is to hold, and whether a built record lies under it (`holdsBuilt`), which is noted on every changed record above the built one; `unchanged`, what no edit touched (`Unchanged`); `written`, four words for each leaf written anew: the record or the run its cell is in, how many words past that one's first the cell is, and where its bytes start and end; `former`, for each of those the TextRef its cell named before; `changed`, the changed records still to be planned, each with its part and what is planned for the changed record that holds it; `parts`, the part of each record of `Unchanged.holders`. A part is the tree's root, or a changed record that a built one holds, with the changed records that lie under it but in no other part: one that can't stand in the output joins `staying`, and the tree is planned again without it. `frames` and `values` are the places the print named, of the records it wrote through a frame of their own and of the values it wrote anew.
+
 ### `packages/common/src/query.ts::StartsWalk`
 
 One call of the native walk under several nodes of one tree, the parts an edit left standing as read: the starts, the kinds and the plan every hit must meet, and where the call before stopped. Each start is a hit itself where it passes.
@@ -4828,11 +4929,11 @@ What a slot of a record holds, by the slot's number, as `storedItems` gives it i
 
 ### `packages/common/src/record-walk.ts::RecordHit`
 
-A node the walk met, by numbers: the address of its record, of its `TextRef` or, for a word held as its kind, that kind, with the cell that holds it and the link of the holder. A `part` stands as it was read, and is searched by Rust in place of being entered.
+A node the walk met, by numbers: the address of its record, of its `TextRef` or, for a word held as its kind, that kind, with the cell that holds it and the link of the holder. A `part` stands as it was read, all of it in one text (`Arena::readsInOneText`), and is searched by Rust in place of being entered.
 
 ### `packages/common/src/record-walk.ts::RecordWalkOver`
 
-What a walk over records returns: the kinds wanted, whether it goes deeper than the children, and whether a part that stands as it was read is returned whole (`parts`).
+What a walk over records returns: the kinds wanted, whether it goes deeper than the children, and whether a part that is read in one text is returned whole (`parts`).
 
 ### `packages/common/src/record-walk.ts::RecordWalk`
 

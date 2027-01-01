@@ -46971,7 +46971,12 @@
 				"plain": "identifier.simple",
 				"kinds": [
 					1
-				]
+				],
+				"fold": {
+					"qualifier": "qualifier",
+					"name": "name",
+					"alone": true
+				}
 			}
 		},
 		"literal": {

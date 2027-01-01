@@ -7,7 +7,7 @@ import { readVocabulary } from '@semmetree/codegen/bindings';
 import { parseTypeCheckDiagnostics, tsrsOutput } from '../../../codegen/src/typecheck.ts';
 
 const VOCABULARY = join(REPO_ROOT, 'packages/types/src/vocabulary');
-const TYPES_PER_KIND = 400;
+const TYPES_PER_KIND = 1_000;
 
 function typesOf(file: string): number {
 	const dir = mkdtempSync(join(tmpdir(), 'semmetree-type-count-'));

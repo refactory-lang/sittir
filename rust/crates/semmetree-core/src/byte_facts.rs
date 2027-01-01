@@ -70,6 +70,24 @@ impl ByteFacts {
         ByteFacts { inside: kept.iter().map(|&at| TokenBreak { at, kept: true, line: false }).collect(), spelling, owes: Vec::new() }
     }
 
+    /// The facts of an output whose breaks outside tokens are spelled
+    /// `spelling`: for each of `parts`, a source's facts, bytes of that
+    /// source and where the output holds a copy of them, what the source
+    /// says of those bytes.
+    #[cfg(feature = "arena")]
+    pub(crate) fn of_copies<'f>(spelling: BreakSpelling, parts: impl Iterator<Item = (&'f ByteFacts, Span, u32)>) -> Self {
+        let (mut inside, mut owes) = (Vec::new(), Vec::new());
+        for (facts, span, out) in parts {
+            inside.extend(facts.within(span).iter().map(|found| TokenBreak { at: found.at - span.start + out, ..*found }));
+            owes.extend(facts.owes.iter().filter(|&&end| span.start < end && end <= span.end).map(|&end| end - span.start + out));
+        }
+        inside.sort_unstable_by_key(|found| found.at);
+        inside.dedup_by_key(|found| found.at);
+        owes.sort_unstable();
+        owes.dedup();
+        ByteFacts { inside, spelling, owes }
+    }
+
     /// Whether they say no more than `PLAIN` does.
     #[must_use]
     pub fn is_plain(&self) -> bool {

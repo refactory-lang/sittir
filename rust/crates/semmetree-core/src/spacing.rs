@@ -22,6 +22,7 @@
 //! infinitely growing wrapper type (E0275) — don't.
 use crate::output::{GapFacts, Output};
 use crate::layout_kinds::LayoutKinds;
+use std::borrow::Cow;
 
 mod depth;
 mod splice;
@@ -206,6 +207,61 @@ struct Frame {
     origin: Option<Result<crate::types::NodeId, crate::types::TreeHandle>>,
     kind: Option<crate::types::KindId>,
     excess: i32,
+    /// Where its first byte stands in the output, once it is written, for a
+    /// render that asks where nodes land (`Placed::frames`).
+    start: Option<usize>,
+    /// Whether what it writes reaches the output.
+    live: bool,
+    /// The record it is the frame of (`RenderSink::name_frame`).
+    named: Option<crate::types::NodeId>,
+    /// The changed nodes that were being written over their base slices
+    /// when it opened (`SpacingWriter::over`): a run of one of these lies
+    /// around the frame, a run of one that began later in it.
+    around: usize,
+    /// Where what its template writes itself lies, for a changed node the
+    /// base slice around it goes on through (`SpacingWriter::join_frame`).
+    fills: Option<Fills>,
+    /// How many runs were deferred before it opened
+    /// (`SpacingWriter::run_ends`): none of those lies in it.
+    runs: usize,
+}
+
+impl Frame {
+    /// Whether the run `run`, being written, was deferred inside it; with
+    /// none, what is written is no deferred run's.
+    fn holds_run(&self, run: Option<usize>) -> bool {
+        run.is_none_or(|run| run >= self.runs)
+    }
+}
+
+/// Where the bytes a changed node's template writes lie in the output, beside
+/// those copied from the base slice that goes on through the node, its outer
+/// sides left out: each range from the first that is not blank to the end of
+/// the last.
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+struct Fills {
+    /// Those of the values it holds and of its own tokens.
+    own: Option<std::ops::Range<usize>>,
+    /// Those of the entries the sides of what it holds have.
+    sides: Option<std::ops::Range<usize>>,
+    /// Whether one of its own had not reached the output when it was written.
+    unknown: bool,
+    /// The run deferred last when the node ended, a side's of the last value
+    /// in it, whose end is then the node's (`SpacingWriter::run_ends`).
+    run: Option<usize>,
+}
+
+impl Fills {
+    /// A byte of them, an entry's where `side` says so, starts or ends at
+    /// `at` of the output; nowhere, for one that does not reach it yet.
+    fn reach(&mut self, at: Option<usize>, side: bool) {
+        let Some(at) = at else {
+            self.unknown |= !side;
+            return;
+        };
+        let bytes = if side { &mut self.sides } else { &mut self.own };
+        *bytes = Some(bytes.take().map_or(at..at, |bytes| bytes.start.min(at)..bytes.end.max(at)));
+    }
 }
 
 /// A list the writer is inside.
@@ -273,11 +329,54 @@ pub struct SpacingWriter<'a, O: Output + ?Sized = Vec<u8>> {
     /// already take where they reach the output as layout would.
     newline: &'a str,
     deferring: Option<Vec<u8>>,
+    /// The bytes of a source the writer copied into the output as they are,
+    /// while a render asks for them (`with_copies`); none once one could not
+    /// be placed, the output still arranging what it took.
+    copies: Option<Placed>,
+    /// The values whose templates run, innermost last, while a render asks
+    /// for where they land.
+    items: Vec<OpenItem>,
+    /// Whether an open value waits for its first byte (`OpenItem::start`).
+    marks: bool,
+    /// How many changed nodes are being written over their base slices,
+    /// while a render asks for where values and records land.
+    over: usize,
+    /// The sides whose entries are being written, while a render asks for
+    /// where values and changed nodes land: a first or last byte that is a
+    /// side's does not say whose value it lies in.
+    sides: usize,
+    /// Whether an open frame waits for its first byte (`Frame::start`).
+    frame_marks: bool,
+    /// How many of the open frames are of a changed node the base slice
+    /// around it goes on through (`Frame::fills`).
+    joined: usize,
+    /// Where the last byte that is not blank ends in the output, written
+    /// while a value or a changed node was followed, and whether it is a
+    /// side's, and how many of the open frames, from the outermost, it lies
+    /// in (`Frame::around`); none for one that did not reach the output.
+    last_own: Option<(usize, bool, usize)>,
+    /// While a trailing run defers, the records written into its buffer as
+    /// entries (`DeferredRun::entries`).
+    deferring_entries: Vec<WrittenNode>,
+    /// Where each run deferred so far ends in the output, once it is written
+    /// there, while a render asks for where changed nodes land.
+    run_ends: Vec<Option<usize>>,
+    /// The run being written to the output (`run_ends`).
+    writing_run: Option<usize>,
+    /// The nodes of `Placed::frames` that end where a run does, each with
+    /// that run: one still deferred when the node ended.
+    ends_with: Vec<(usize, usize)>,
+    /// Whether the text being written is a run of a base slice's bytes,
+    /// which may start before an open value does.
+    in_run: bool,
+    /// The bytes a run is about to write as they stand in its source: where
+    /// they stand there, and the address and length of the text to write.
+    copying: Option<(usize, usize, usize)>,
     /// While a trailing run defers, the ranges of its buffer that hold a
     /// token's bytes the output must take as they are (`DeferredRun::exact`).
     deferring_exact: Vec<std::ops::Range<usize>>,
     swallow_cr: bool,
-    deferred: Vec<DeferredRun>,
+    deferred: Vec<DeferredRun<'a>>,
     line_end_held: Option<crate::render::LineHold>,
     leaf_trailing: Option<LayoutKinds>,
     leaf_lexed: bool,
@@ -315,8 +414,9 @@ pub struct SpacingWriter<'a, O: Output + ?Sized = Vec<u8>> {
     joins_next: crate::render::TokenEnds,
     /// The in-line run after the last verbatim text, written ahead of the
     /// next text unless that text breaks the line. It is layout: its breaks
-    /// are spelled `\n` as it enters.
-    tail: Option<Vec<u8>>,
+    /// are spelled `\n` as it enters. One that borrows its bytes is a gap of
+    /// a base slice as it stands in the source (`Run::gap`).
+    tail: Option<Cow<'a, [u8]>>,
     /// While a trailing run defers, the length of the in-line run its
     /// opening verbatim text carries before it.
     open_before: usize,
@@ -426,7 +526,7 @@ struct Payload {
     pick: LayoutKinds,
 }
 
-struct DeferredRun {
+struct DeferredRun<'a> {
     text: Vec<u8>,
     /// The seam the run ends with, and whether it is a whitespace entry's
     /// (`holds_entry`), which the run's seating holds again as one. A run
@@ -441,11 +541,17 @@ struct DeferredRun {
     /// carries before it, dropped where the run lands at a line start.
     open_before: usize,
     /// The in-line run after the run's closing verbatim text.
-    tail: Option<Vec<u8>>,
+    tail: Option<Cow<'a, [u8]>>,
     /// The ranges of `text` that hold a token's bytes, each reaching the
     /// output as it is (`Write::Spans`): kept only where the output spells
     /// layout otherwise than a token's bytes may be spelled.
     exact: Vec<std::ops::Range<usize>>,
+    /// The records written as entries into `text`, each with the bytes of it
+    /// that are its own.
+    entries: Vec<WrittenNode>,
+    /// Its place in `SpacingWriter::run_ends`, while the writer records
+    /// copies.
+    place: Option<usize>,
 }
 
 /// How a write reaches the output (`SpacingWriter::write_as`): layout, its
@@ -478,7 +584,7 @@ fn starts_with_break(s: &[u8]) -> bool {
 
 /// The writer's spacing state, set aside while a deferred run renders on its
 /// own and put back after.
-struct HeldContext {
+struct HeldContext<'a> {
     last: Option<char>,
     join_pending: crate::render::JoinArm,
     joins_next: crate::render::TokenEnds,
@@ -496,7 +602,7 @@ struct HeldContext {
     seam_template: bool,
     seam_is_join: bool,
     line_end_held: Option<crate::render::LineHold>,
-    tail: Option<Vec<u8>>,
+    tail: Option<Cow<'a, [u8]>>,
 }
 
 /// How a slice moves a node's lines (`SpacingWriter::shift_of`): a line
@@ -577,6 +683,136 @@ fn split_into(source: &[u8], span: crate::types::Span, range: std::ops::Range<us
     }
 }
 
+/// A value a holder's template wrote anew: the item `item` of the slot
+/// `slot` of the node `holder`, and the bytes of the output that are its
+/// own, between its outer sides.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct WrittenValue {
+    pub holder: crate::types::NodeId,
+    pub slot: Box<str>,
+    pub item: crate::types::ItemIndex,
+    pub out: std::ops::Range<usize>,
+}
+
+/// A record written through a frame of its own: the record, and the bytes
+/// of the output that are its own, from the first that is not blank to the
+/// end of the last, between its outer sides.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct WrittenNode {
+    pub node: crate::types::NodeId,
+    pub out: std::ops::Range<usize>,
+}
+
+/// What a render that asks for it leaves beside its output
+/// (`SpacingWriter::with_copies`): the bytes copied from a source as they
+/// are, in the order written, the values of changed holders written anew,
+/// and each record written through a frame of its own
+/// (`RenderSink::name_frame`), a changed one over its base slice or a built
+/// one from its slots, when its frame closes.
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct Placed {
+    pub copies: Vec<Copied>,
+    pub values: Vec<WrittenValue>,
+    pub frames: Vec<WrittenNode>,
+    /// Where the last token or entry ends: after it the output holds no more
+    /// than the blank space a file ends in.
+    pub end: usize,
+    /// Whether the print wrote a line break inside a token whose bytes it
+    /// copied from no source: the facts of those bytes are nowhere kept.
+    pub token_breaks: bool,
+}
+
+/// Copies of a print in the order of their source addresses, no two of which
+/// share a source byte: each such byte went to one place of the output.
+#[derive(Debug, Clone, Default)]
+pub struct Pieces(Vec<Copied>);
+
+impl Pieces {
+    /// Those of `copies` that share no source byte with another, and the
+    /// others in the order they stand in the output: bytes written to two
+    /// places, as those of a node that stands twice, do not say which place
+    /// is whose.
+    #[must_use]
+    pub fn of(mut copies: Vec<Copied>) -> (Self, Vec<Copied>) {
+        copies.sort_unstable_by_key(|copy| (copy.from, copy.len));
+        let mut reached = 0;
+        let mut shares = Vec::with_capacity(copies.len());
+        for (at, copy) in copies.iter().enumerate() {
+            let end = copy.from + copy.len;
+            shares.push(copy.from < reached || copies.get(at + 1).is_some_and(|next| next.from < end));
+            reached = reached.max(end);
+        }
+        let mut shares = shares.into_iter();
+        let (mut shared, alone): (Vec<_>, Vec<_>) = copies.into_iter().partition(|_| shares.next().unwrap_or(false));
+        shared.sort_unstable_by_key(|copy| copy.out);
+        (Self(alone), shared)
+    }
+
+    /// The copy that holds the source byte at `at`: the one that starts last
+    /// at or before it, when it reaches that far.
+    fn holding(&self, at: usize) -> Option<&Copied> {
+        let after = self.0.partition_point(|copy| copy.from <= at);
+        self.0[..after].last().filter(|copy| at < copy.from + copy.len)
+    }
+
+    /// The copy that holds the `len` source bytes at `from`, all of which
+    /// moved by its displacement; for no bytes, the one that holds the byte
+    /// there or else the one before it. None for bytes no copy holds whole.
+    #[must_use]
+    pub fn piece(&self, from: usize, len: usize) -> Option<&Copied> {
+        let Some(more) = len.checked_sub(1) else { return self.holding(from).or_else(|| self.holding(from.checked_sub(1)?)) };
+        let last = from.checked_add(more)?;
+        self.holding(from).filter(|copy| last < copy.from + copy.len)
+    }
+}
+
+impl Copied {
+    /// The part of it that lies in the bytes `out` of the output, which it
+    /// reaches into.
+    #[must_use]
+    pub fn within(&self, out: &std::ops::Range<usize>) -> Self {
+        let start = self.out.max(out.start);
+        Self { from: self.from + (start - self.out), out: start, len: (self.out + self.len).min(out.end) - start }
+    }
+}
+
+/// A value of a holder's slot while its template runs (`WrittenValue`).
+struct OpenItem {
+    holder: crate::types::NodeId,
+    slot: Box<str>,
+    item: crate::types::ItemIndex,
+    /// The frames open in it that are its own.
+    frames: usize,
+    /// Whether the entries of one of its outer sides are being written.
+    in_side: bool,
+    /// Whether what it writes reaches the output.
+    live: bool,
+    /// Whether it is a changed node, written over a base slice of its own:
+    /// its bytes are those of the slice around what fills it, so no write
+    /// tells where it starts.
+    spliced: bool,
+    /// Where its first byte stands, once it is written.
+    start: Option<usize>,
+    /// Where the last byte written for it so far ends, and whether that
+    /// byte is a side's (`SpacingWriter::sides`).
+    end: Option<usize>,
+    ends_in_side: bool,
+    /// The changed nodes that were being written over their base slices
+    /// when its template began (`SpacingWriter::over`): a run of one that
+    /// began later lies in the value, a run of one of these around it.
+    around: usize,
+}
+
+/// Bytes of a source the writer copied into the output as they are: the
+/// address of the first in its source, where they start in the output, and
+/// how many they are.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Copied {
+    pub from: usize,
+    pub out: usize,
+    pub len: usize,
+}
+
 /// The bytes of a node, over `span` of `source`, as a writer copies them
 /// around the ranges it fills in place of theirs: `at` is where the copy
 /// stands, and `end` where it ends. Its lines move as a whole slice's do
@@ -598,10 +834,19 @@ struct Run<'t> {
     filled: Option<crate::layout::ReplacedPart>,
     /// The gap the copy stopped at, before the range that is filled next, and
     /// whether no token stands between it and the range filled before it.
-    gap: Option<(Vec<u8>, bool)>,
+    gap: Option<(Cow<'t, [u8]>, bool)>,
 }
 
-impl Run<'_> {
+impl<'t> Run<'t> {
+    /// `gap`, the blank bytes at `at` of the source as the run writes them,
+    /// as layout: borrowed where they are the source's as they stand there.
+    fn gap_text(&self, at: usize, gap: &[u8]) -> Cow<'t, [u8]> {
+        if self.split || self.shift.is_some() || gap.contains(&b'\r') {
+            return Cow::Owned(crate::line_endings::to_internal(gap).into_owned());
+        }
+        Cow::Borrowed(&self.source[at..at + gap.len()])
+    }
+
     /// Where a range that starts or ends at `at` meets the run: before the
     /// line break `at` lies inside of.
     fn edge(&self, at: u32) -> usize {
@@ -624,6 +869,15 @@ impl Run<'_> {
             }
         }
         (out, exact)
+    }
+
+    /// What announces `text`, the run's bytes from `at` of its source, as a
+    /// copy of them (`SpacingWriter::copying`): none for a run whose breaks
+    /// are spelled anew, or whose lines move so that it writes other bytes.
+    /// One that starts no line writes the source's wherever it lands.
+    fn copies_from(&self, at: usize, text: &[u8]) -> Option<(usize, usize, usize)> {
+        let source = self.source.get(at..).filter(|source| !self.split && !text.is_empty() && (self.shift.is_none() || source.starts_with(text)))?;
+        Some((source.as_ptr() as usize, text.as_ptr() as usize, text.len()))
     }
 
     /// The range filled last ends at `end`, filled with `part`.
@@ -689,6 +943,20 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
             options: None,
             newline: "\n",
             deferring: None,
+            copies: None,
+            items: Vec::new(),
+            marks: false,
+            over: 0,
+            sides: 0,
+            frame_marks: false,
+            joined: 0,
+            last_own: None,
+            deferring_entries: Vec::new(),
+            run_ends: Vec::new(),
+            writing_run: None,
+            ends_with: Vec::new(),
+            in_run: false,
+            copying: None,
             deferring_exact: Vec::new(),
             swallow_cr: false,
             deferred: Vec::new(),
@@ -810,6 +1078,226 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
     pub fn with_sources(mut self, sources: &'a dyn crate::render::SourceTable) -> Self {
         self.sources = Some(sources);
         self
+    }
+
+    /// Has the writer record the bytes it copies from a source as they are
+    /// (`take_copies`).
+    #[must_use]
+    pub fn with_copies(mut self) -> Self {
+        self.copies = Some(Placed::default());
+        self
+    }
+
+    /// The bytes copied from a source as they are and the values written
+    /// anew, each where it lies in the output; none for a writer that was
+    /// not asked, or whose output could not tell where one landed.
+    pub fn take_copies(&mut self) -> Option<Placed> {
+        let mut placed = self.copies.take()?;
+        for (node, run) in std::mem::take(&mut self.ends_with) {
+            let out = &mut placed.frames[node].out;
+            out.end = self.run_ends[run].unwrap_or(out.start);
+        }
+        placed.frames.retain(|node| node.out.start < node.out.end);
+        Some(placed)
+    }
+
+    /// The template of the item `item` of the slot `slot` of `holder` runs
+    /// until `item_end`: the frame it opens first, past its outer sides, is
+    /// the value's. Answers whether the writer follows it.
+    pub(crate) fn item_begin(&mut self, holder: crate::slot::NodeIdOrCoordinate<'_>, slot: &str, item: crate::types::ItemIndex) -> bool {
+        let (Some(_), Ok(holder)) = (&self.copies, holder.key()) else { return false };
+        self.items.push(OpenItem { holder, slot: slot.into(), item, frames: 0, in_side: false, live: false, spliced: false, start: None, end: None, ends_in_side: false, around: self.over });
+        true
+    }
+
+    /// The template `item_begin` announced has run.
+    pub(crate) fn item_end(&mut self, followed: bool) {
+        if followed {
+            self.items.pop();
+        }
+    }
+
+    /// Whether what the value whose frame opened last, or closes next,
+    /// writes reaches the output; a sink that drops or copies in its place
+    /// says no, and the value is then not recorded.
+    pub(crate) fn item_live(&mut self, live: bool) {
+        if let Some(frame) = self.frames.last_mut().filter(|_| !live) {
+            frame.live = false;
+        }
+        if let Some(item) = self.items.last_mut().filter(|item| item.frames == 1 && !item.in_side) {
+            item.live = live;
+            self.marks |= live && item.start.is_none();
+        }
+    }
+
+    /// The innermost open value is written over a base slice, when its own
+    /// frame is the one open (`OpenItem::spliced`).
+    pub(crate) fn item_spliced(&mut self) {
+        if let Some(item) = self.items.last_mut().filter(|item| item.frames == 1) {
+            item.spliced = true;
+        }
+    }
+
+    /// A frame opens (`open_frame`): the first of the innermost open value
+    /// is the value's own.
+    fn item_frame_opened(&mut self) {
+        let Some(item) = self.items.last_mut().filter(|item| !item.in_side) else { return };
+        item.frames += 1;
+        if item.frames == 1 {
+            item.live = true;
+            item.start = None;
+            item.end = None;
+            self.marks = true;
+        }
+    }
+
+    /// A frame closes (`close_frame`): with the value's own, the value is
+    /// recorded when all it wrote reached the output.
+    fn item_frame_closed(&mut self) {
+        let Some(item) = self.items.last_mut().filter(|item| !item.in_side && item.frames > 0) else { return };
+        item.frames -= 1;
+        if item.frames > 0 {
+            return;
+        }
+        let (live, start, end) = (std::mem::take(&mut item.live), item.start.take(), item.end.take());
+        let (Some(placed), true, Some(start), Some(end)) = (self.copies.as_mut(), live && !item.spliced && !item.ends_in_side, start, end) else { return };
+        if start < end {
+            placed.values.push(WrittenValue { holder: item.holder, slot: item.slot.clone(), item: item.item, out: start..end });
+        }
+    }
+
+    /// A changed node starts to be written over its base slice, until
+    /// `node_end`. Answers whether the writer follows it.
+    fn node_begin(&mut self) -> bool {
+        if self.copies.is_some() {
+            self.over += 1;
+        }
+        self.copies.is_some()
+    }
+
+    /// The node `node_begin` announced is written.
+    fn node_end(&mut self, followed: bool) {
+        if followed {
+            self.over = self.over.saturating_sub(1);
+        }
+    }
+
+    /// The first byte of each open value and named frame that waits for it
+    /// stands at `at` of the output; nowhere, for text that does not reach
+    /// it yet.
+    fn mark_first(&mut self, at: Option<usize>) {
+        self.note_fill(at);
+        if self.marks {
+            self.mark_items(at);
+        }
+        if self.frame_marks {
+            let (written, run) = (self.frames_written(), self.writing_run);
+            for frame in self.frames[..written].iter_mut().filter(|frame| frame.named.is_some() && frame.start.is_none() && frame.holds_run(run)) {
+                frame.start = at.or(Some(usize::MAX));
+            }
+            self.frame_marks = self.frames.iter().any(|frame| frame.named.is_some() && frame.start.is_none());
+        }
+    }
+
+    /// The text being written starts or ends at `at` of the output, as each
+    /// changed node it lies in takes it (`Frame::fills`).
+    fn note_fill(&mut self, at: Option<usize>) {
+        if self.joined == 0 {
+            return;
+        }
+        let (written, side, run) = (self.frames_written(), self.sides > 0, self.writing_run);
+        self.frames[..written].iter_mut().filter(|frame| frame.holds_run(run)).filter_map(|frame| frame.fills.as_mut()).for_each(|fills| fills.reach(at, side));
+    }
+
+    /// The base slice being written goes on through the changed node `at`
+    /// names, whose frame opened last, until `leave_joined`. Answers the
+    /// node, when a render asks for where it lands.
+    fn join_frame(&mut self, at: crate::slot::NodeIdOrCoordinate<'_>) -> Option<crate::types::NodeId> {
+        let frame = self.frames.last_mut().filter(|frame| self.copies.is_some() && frame.named.is_some() && frame.named == at.key().ok())?;
+        frame.fills = Some(Fills::default());
+        self.joined += 1;
+        frame.named
+    }
+
+    /// Where what the template of the node `join_frame` answered wrote lies:
+    /// the slice has gone on through it.
+    fn leave_joined(&mut self) -> Fills {
+        self.joined = self.joined.saturating_sub(1);
+        let fills = self.frames.last_mut().and_then(|frame| frame.fills.take()).unwrap_or(Fills { unknown: true, ..Fills::default() });
+        Fills { run: self.run_held(), ..fills }
+    }
+
+    /// The run deferred last, while it is not written yet: a node that ends
+    /// here holds the value whose side it is, as any text written after that
+    /// one would have been written after the run.
+    fn run_held(&self) -> Option<usize> {
+        self.deferred.last()?.place
+    }
+
+    /// Records that `node` lies at `out` of the output, and, with `run`, that
+    /// it ends where that run does.
+    fn place_node(&mut self, node: crate::types::NodeId, out: std::ops::Range<usize>, run: Option<usize>) {
+        let Some(placed) = self.copies.as_mut() else { return };
+        self.ends_with.extend(run.map(|run| (placed.frames.len(), run)));
+        placed.frames.push(WrittenNode { node, out });
+    }
+
+    /// How many of the open frames, from the outermost, the text being
+    /// written lies in: all of them, but for a run of a base slice's bytes,
+    /// which lies around each frame that opened after its node began.
+    fn frames_written(&self) -> usize {
+        if !self.in_run {
+            return self.frames.len();
+        }
+        let over = self.over;
+        self.frames.partition_point(|frame| frame.around < over)
+    }
+
+    /// The first byte of the open values that wait for it is about to be
+    /// appended (`marks`).
+    fn mark_items(&mut self, at: Option<usize>) {
+        let (run, over) = (self.in_run, self.over);
+        let mut waits = false;
+        for item in self.items.iter_mut().filter(|item| item.frames > 0 && item.live && item.start.is_none()) {
+            if run && over <= item.around {
+                waits = true;
+                continue;
+            }
+            match at.filter(|_| self.sides == 0) {
+                Some(at) => item.start = Some(at),
+                None => item.live = false,
+            }
+        }
+        self.marks = waits;
+    }
+
+    /// The last byte written so far of each open value the text just
+    /// written lies in ends at `at` of the output; nowhere, for text that
+    /// does not reach it yet.
+    fn note_end(&mut self, at: Option<usize>) {
+        self.note_fill(at);
+        self.last_own = at.map(|at| (at, self.sides > 0, self.frames_written()));
+        let (run, over) = (self.in_run, self.over);
+        for item in self.items.iter_mut().filter(|item| item.frames > 0 && item.live && !(run && over <= item.around)) {
+            match at {
+                Some(at) => (item.end, item.ends_in_side) = (Some(at), self.sides > 0),
+                None => item.live = false,
+            }
+        }
+    }
+
+    /// Where the bytes of `s` that are not layout start and end, for a
+    /// writer that follows an open value or a changed node; none for one
+    /// that follows neither, and for layout alone. A token's bytes, `exact`,
+    /// are its own to the last blank; in layout and in a run of a base
+    /// slice a blank at either end lies between two values.
+    fn followed(&self, s: &[u8], exact: bool) -> Option<(usize, usize)> {
+        self.copies.as_ref()?;
+        if exact && !self.in_run {
+            return (!s.is_empty()).then_some((0, s.len()));
+        }
+        let first = s.iter().position(|&byte| !is_blank(byte))?;
+        Some((first, s.len() - s.iter().rev().take_while(|&&byte| is_blank(byte)).count()))
     }
 
     #[must_use]
@@ -1025,18 +1513,22 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
     /// it is not known, so any may stand there. `glue` holds an empty gap as
     /// one too, for a range that starts where the token before it ends: what
     /// fills it touches that token as well.
-    fn copy_run(&mut self, run: &mut Run<'_>, until: u32, glue: bool) {
+    fn copy_run(&mut self, run: &mut Run<'a>, until: u32, glue: bool) {
+        let start = run.at;
         let (text, exact) = run.text(run.edge(until).max(run.at));
         let from = self.enter_run(run, &text);
         let text = &text[from..];
         let body = &text[..text.len() - text.iter().rev().take_while(|&&byte| is_blank(byte)).count()];
+        self.copying = self.copies.as_ref().and_then(|_| run.copies_from(start + from, body));
+        self.in_run = true;
         self.write_chunk(body, run_write(run.split, &exact, from));
+        self.in_run = false;
+        self.copying = None;
         if !body.is_empty() {
             self.trailing_accepts = LayoutKinds::ALL;
         }
         if body.len() < text.len() || (glue && !text.is_empty()) {
-            let gap = crate::line_endings::to_internal(&text[body.len()..]).into_owned();
-            run.gap = Some((gap, body.is_empty()));
+            run.gap = Some((run.gap_text(start + from + body.len(), &text[body.len()..]), body.is_empty()));
         }
     }
 
@@ -1055,7 +1547,7 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
     /// it is written before the first text, no seam is written there unless
     /// a whitespace entry writes it (`Glued`), and a whitespace entry takes
     /// its place (`tail`).
-    fn meet_run_gap(&mut self, run: &mut Run<'_>) {
+    fn meet_run_gap(&mut self, run: &mut Run<'a>) {
         let Some((gap, alone)) = run.gap.take() else { return };
         if alone {
             self.meet_text_break(&gap);
@@ -1090,9 +1582,14 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
     /// Writes what is left of `run`, as a source token's bytes end
     /// (`close_leaf`).
     fn close_run(&mut self, mut run: Run<'_>) {
+        let start = run.at;
         let (text, exact) = run.text(run.end.max(run.at));
         let from = self.enter_run(&mut run, &text);
+        self.copying = self.copies.as_ref().and_then(|_| run.copies_from(start + from, &text[from..]));
+        self.in_run = true;
         self.close_leaf(run.kind, &text[from..], run_write(run.split, &exact, from));
+        self.in_run = false;
+        self.copying = None;
         self.fill_indent = None;
     }
 
@@ -1156,9 +1653,27 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
 
     /// Where written text goes: the output, or the buffer of a deferred run.
     fn emit(&mut self, s: &[u8]) {
-        match self.deferring.as_mut() {
-            Some(buffer) => buffer.extend_from_slice(s),
-            None => self.inner.text(s),
+        let own = self.followed(s, false);
+        let Some(buffer) = self.deferring.as_mut() else {
+            let Some((first, end)) = own else {
+                self.note_copy(s);
+                return self.inner.text(s);
+            };
+            if first > 0 {
+                self.inner.text(&s[..first]);
+            }
+            self.mark_first(self.inner.written());
+            self.inner.text(&s[first..end]);
+            self.note_end(self.inner.written());
+            if end < s.len() {
+                self.inner.text(&s[end..]);
+            }
+            return;
+        };
+        buffer.extend_from_slice(s);
+        if own.is_some() {
+            self.mark_first(None);
+            self.note_end(None);
         }
     }
 
@@ -1174,14 +1689,61 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
     /// deferred run's buffer, its range kept where it holds a `\n` the
     /// render's newline spells otherwise (`DeferredRun::exact`).
     fn emit_exact(&mut self, s: &[u8]) {
-        match self.deferring.as_mut() {
-            Some(buffer) => {
-                if self.newline != "\n" && s.contains(&b'\n') {
-                    self.deferring_exact.push(buffer.len()..buffer.len() + s.len());
-                }
-                buffer.extend_from_slice(s);
+        let own = self.followed(s, true);
+        if let Some(buffer) = self.deferring.as_mut() {
+            if self.newline != "\n" && s.contains(&b'\n') {
+                self.deferring_exact.push(buffer.len()..buffer.len() + s.len());
             }
-            None => self.inner.exact(s),
+            buffer.extend_from_slice(s);
+            if own.is_some() {
+                self.mark_first(None);
+                self.note_end(None);
+            }
+            if let Some(placed) = self.copies.as_mut() {
+                placed.token_breaks |= s.iter().any(|&byte| matches!(byte, b'\n' | b'\r'));
+            }
+        } else {
+            if let Some(placed) = self.copies.as_mut() {
+                let copied = self.copying.is_some_and(|(_, at, len)| at == s.as_ptr() as usize && len == s.len());
+                placed.token_breaks |= !copied && s.iter().any(|&byte| matches!(byte, b'\n' | b'\r'));
+            }
+            let at = self.inner.written();
+            if let Some((first, _)) = own {
+                self.mark_first(at.map(|at| at + first));
+            }
+            self.note_copy(s);
+            self.inner.exact(s);
+            if let Some((_, end)) = own {
+                self.note_end(at.map(|at| at + end));
+            }
+        }
+    }
+
+    /// What announces `gap`, blank bytes of a source as they stand there, as
+    /// a copy of them (`SpacingWriter::copying`): none for one whose line
+    /// breaks the output spells otherwise.
+    fn gap_copy(&self, gap: &[u8]) -> Option<(usize, usize, usize)> {
+        let at = gap.as_ptr() as usize;
+        (!gap.is_empty() && (self.newline == "\n" || !gap.contains(&b'\n'))).then_some((at, at, gap.len()))
+    }
+
+    /// Records `s`, about to be appended, as bytes copied from a source
+    /// when it is the text a run announced (`copying`): with the copy before
+    /// it, where it follows that in the source and in the output.
+    fn note_copy(&mut self, s: &[u8]) {
+        let Some((from, at, len)) = self.copying else { return };
+        if at != s.as_ptr() as usize || len != s.len() {
+            return;
+        }
+        self.copying = None;
+        let out = self.inner.written();
+        if let (Some(placed), Some(out)) = (self.copies.as_mut(), out) {
+            match placed.copies.last_mut().filter(|copy| copy.from + copy.len == from && copy.out + copy.len == out) {
+                Some(copy) => copy.len += len,
+                None => placed.copies.push(Copied { from, out, len }),
+            }
+        } else {
+            self.copies = None;
         }
     }
 
@@ -1241,7 +1803,7 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
         starts_with_break(s) || self.held_breaks()
     }
 
-    fn hold_context(&mut self) -> HeldContext {
+    fn hold_context(&mut self) -> HeldContext<'a> {
         HeldContext {
             last: self.last.take(),
             join_pending: std::mem::take(&mut self.join_pending),
@@ -1264,7 +1826,7 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
         }
     }
 
-    fn restore_context(&mut self, held: HeldContext) {
+    fn restore_context(&mut self, held: HeldContext<'a>) {
         self.last = held.last;
         self.join_pending = held.join_pending;
         self.joins_next = held.joins_next;
@@ -1307,7 +1869,10 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
             crate::render::RenderSink::hold_line_end(self, crate::render::LineHold::Break);
         }
         let mut last = None;
-        for run in std::mem::take(&mut self.deferred) {
+        self.sides += 1;
+        let runs = std::mem::take(&mut self.deferred);
+        for run in runs {
+            self.writing_run = run.place;
             let mut text = run.text.as_slice();
             let mut from = 0;
             if run.glued.0 {
@@ -1320,9 +1885,15 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
                 self.write_text(self.payload_text(Payload { set: LayoutKinds::SPACE, pick: LayoutKinds::SPACE }).as_bytes());
             }
             self.write_as(text, Write::Spans(&run.exact, from));
+            if let Some(place) = run.place {
+                self.run_ends[place] = self.last_own.map(|(end, ..)| end);
+            }
+            self.place_entries(&run.entries, from, text);
             self.tail.clone_from(&run.tail);
             last = Some(run);
         }
+        self.sides -= 1;
+        self.writing_run = None;
         if let Some(glued) = last.as_ref().and_then(|run| run.glued.1) {
             if glued.refuses(self.holds_entry(), self.held_breaks()) {
                 self.clear_payload();
@@ -1357,6 +1928,19 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
         self.write_as(s, Write::Layout);
     }
 
+    /// Records where each of `entries`, the records written into the buffer
+    /// of a deferred run, stands in the output, which `text`, that buffer
+    /// from its byte `from` on, now ends with. None where the output spells a
+    /// line break of it otherwise.
+    fn place_entries(&mut self, entries: &[WrittenNode], from: usize, text: &[u8]) {
+        if entries.is_empty() || (self.newline != "\n" && text.contains(&b'\n')) {
+            return;
+        }
+        let Some(start) = self.inner.written().and_then(|end| end.checked_sub(text.len())) else { return };
+        let Some(placed) = self.copies.as_mut() else { return };
+        placed.frames.extend(entries.iter().filter(|entry| entry.out.start >= from).map(|entry| WrittenNode { node: entry.node, out: start + entry.out.start - from..start + entry.out.end - from }));
+    }
+
     /// Records what the text just written ends with: its last character, and
     /// the line breaks in a row, those before it included where it is all
     /// line breaks.
@@ -1382,7 +1966,10 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
         let mut indented = false;
         if let Some(tail) = self.tail.take().filter(|_| first != '\n') {
             indented = self.indent_pending && matches!(tail.first(), Some(b' ' | b'\t'));
+            let gap = if let Cow::Borrowed(gap) = tail { self.gap_copy(gap) } else { None };
+            let text = std::mem::replace(&mut self.copying, gap);
             self.emit(&tail);
+            self.copying = text;
             self.last = crate::utf8::last_char(&tail).map(|(char, _)| char);
         }
         let adjacent = std::mem::take(&mut self.tight) || !self.word_space_allowed();
@@ -1927,6 +2514,9 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
     /// The root render calls this once, after the last `write_str`.
     pub fn finish(&mut self) -> std::fmt::Result {
         self.write_deferred(false);
+        if let Some(placed) = self.copies.as_mut() {
+            placed.end = self.inner.written().unwrap_or(usize::MAX);
+        }
         let held_terminated = self.line_end_held == Some(crate::render::LineHold::Terminated) && self.held_breaks();
         if self.seam_token.is_some() || self.seam_is_root || (held_terminated && !self.document) {
             self.flush_seam();
@@ -2002,7 +2592,7 @@ impl<O: Output + ?Sized> crate::render::RenderSink for SpacingWriter<'_, O> {
             self.joins_next = crate::render::TokenEnds::ALL;
         }
         self.glued = (!s.is_empty()).then_some(Glued::of(after));
-        self.tail = after.filter(|run| !run.is_empty()).map(|run| crate::line_endings::to_internal(run).into_owned());
+        self.tail = after.filter(|run| !run.is_empty()).map(|run| Cow::Owned(crate::line_endings::to_internal(run).into_owned()));
         Ok(())
     }
 
@@ -2247,7 +2837,15 @@ impl<O: Output + ?Sized> crate::render::RenderSink for SpacingWriter<'_, O> {
     fn render_record_entry(&mut self, record: crate::trivia::RecordRef) -> crate::render::RenderResult {
         let unreachable = || crate::render::RenderError::Record(crate::render::NO_ARENA);
         let (sources, options) = (self.sources.ok_or_else(unreachable)?, self.options.ok_or_else(unreachable)?);
-        sources.render_record_entry(record, options, self)
+        let from = self.deferring.as_ref().filter(|_| self.copies.is_some()).map(Vec::len);
+        let written = sources.render_record_entry(record, options, self);
+        if let (Some(from), Some(buffer)) = (from, &self.deferring) {
+            let start = from + buffer[from..].iter().take_while(|&&byte| is_blank(byte)).count();
+            if start < buffer.len() {
+                self.deferring_entries.push(WrittenNode { node: crate::types::NodeId::record(record.at.0), out: start..buffer.len() });
+            }
+        }
+        written
     }
 
     fn render_through_template(&mut self, at: crate::slot::NodeIdOrCoordinate<'_>) -> crate::render::RenderResult {
@@ -2316,7 +2914,11 @@ impl<O: Output + ?Sized> crate::render::RenderSink for SpacingWriter<'_, O> {
         let kind = crate::render::RenderSink::kind_of(self, coord);
         self.open_leaf(kind);
         self.probe_slice(coord);
+        if let (std::borrow::Cow::Borrowed(as_is), None) = (&text, &exact) {
+            self.copying = (!as_is.is_empty()).then_some((as_is.as_ptr() as usize, as_is.as_ptr() as usize, as_is.len()));
+        }
         self.close_leaf(kind, &text, Write::of(exact.as_deref()));
+        self.copying = None;
         self.moved_depth(coord, sources, !text.is_empty());
         Ok(())
     }
@@ -2340,12 +2942,36 @@ impl<O: Output + ?Sized> crate::render::RenderSink for SpacingWriter<'_, O> {
     }
 
     fn open_frame(&mut self, origin: Option<crate::slot::NodeIdOrCoordinate<'_>>) {
-        self.frames.push(Frame { origin: origin.map(crate::slot::NodeIdOrCoordinate::key), kind: origin.and_then(crate::slot::NodeIdOrCoordinate::own_kind), excess: self.excess });
+        self.frames.push(Frame { origin: origin.map(crate::slot::NodeIdOrCoordinate::key), kind: origin.and_then(crate::slot::NodeIdOrCoordinate::own_kind), excess: self.excess, start: None, live: true, named: None, around: self.over, fills: None, runs: self.run_ends.len() });
+        self.item_frame_opened();
     }
 
     fn close_frame(&mut self) {
+        self.item_frame_closed();
         if let Some(frame) = self.frames.pop() {
             self.excess = frame.excess;
+            let run = self.run_held().filter(|&run| run >= frame.runs);
+            let end = self.last_own.and_then(|(end, _, frames)| (frames > self.frames.len()).then_some(end)).or(run.and(frame.start));
+            if let (Some(node), true, Some(start), Some(end)) = (frame.named, frame.live, frame.start.filter(|&start| start != usize::MAX), end) {
+                self.place_node(node, start..end, run);
+            }
+        }
+    }
+
+    fn name_frame(&mut self, node: crate::types::NodeId) {
+        if let Some(frame) = self.frames.last_mut().filter(|_| self.copies.is_some()) {
+            frame.named = Some(node);
+            frame.start = None;
+            self.frame_marks = true;
+        }
+    }
+
+    fn within_side(&mut self, begins: bool) {
+        if self.copies.is_some() {
+            self.sides = if begins { self.sides + 1 } else { self.sides.saturating_sub(1) };
+        }
+        if let Some(item) = self.items.last_mut().filter(|item| item.frames == 0) {
+            item.in_side = begins;
         }
     }
 
@@ -2479,6 +3105,7 @@ impl<O: Output + ?Sized> crate::render::RenderSink for SpacingWriter<'_, O> {
         let result = render(self);
         let run = self.deferring.take().unwrap_or_default();
         let exact = std::mem::take(&mut self.deferring_exact);
+        let entries = std::mem::take(&mut self.deferring_entries);
         let end = self.seam.map(|_| (self.seam_strength, self.held_payload(), self.holds_entry() && !self.held_breaks()));
         let line_end = self.line_end_held.filter(|_| end.is_some());
         let glued = (self.glued_open.take() == Some(true), std::mem::take(&mut self.glued));
@@ -2487,7 +3114,9 @@ impl<O: Output + ?Sized> crate::render::RenderSink for SpacingWriter<'_, O> {
         self.restore_context(held);
         result?;
         if !run.is_empty() {
-            self.deferred.push(DeferredRun { text: run, end, line_end, glued, open_before, tail, exact });
+            let place = self.copies.is_some().then_some(self.run_ends.len());
+            self.run_ends.extend(place.map(|_| None));
+            self.deferred.push(DeferredRun { text: run, end, line_end, glued, open_before, tail, exact, entries, place });
         }
         Ok(())
     }
@@ -2498,17 +3127,31 @@ impl<O: Output + ?Sized> crate::render::RenderSink for SpacingWriter<'_, O> {
     }
 
     fn splice(&mut self, base: crate::layout::BaseSlice<'_>, body: &mut dyn FnMut(&mut dyn crate::render::RenderSink) -> crate::render::RenderResult) -> crate::render::RenderResult {
+        if let Some(frame) = self.frames.last_mut().filter(|frame| frame.named.is_some() && frame.named == base.at.key().ok()) {
+            frame.start = None;
+            self.frame_marks = true;
+        }
         let Some(sources) = self.sources.filter(|sources| !sources.reads_templates()) else { return body(self) };
         let slice = self.base_slice(base, sources)?;
         let anew = base.rows.whole || splice::adds_to_line(base.rows, slice.1, slice.2) && {
             let opened = self.depth.levels(self.sources).armed();
             self.adds_lines(sources, opened, (base.at, slice.1, slice.2), body)?
         };
-        if anew { body(self) } else { splice::Splice::write(self, sources, slice, base.rows, body) }
+        if anew {
+            return body(self);
+        }
+        self.item_spliced();
+        let followed = self.node_begin();
+        let written = splice::Splice::write(self, sources, slice, base.rows, body);
+        self.node_end(followed);
+        written
     }
 
-    fn splice_slot(&mut self, _: crate::layout::BaseSlice<'_>, _: &str, _: crate::types::ItemIndex, body: &mut dyn FnMut(&mut dyn crate::render::RenderSink) -> crate::render::RenderResult) -> crate::render::RenderResult {
-        body(self)
+    fn splice_slot(&mut self, base: crate::layout::BaseSlice<'_>, slot: &str, item: crate::types::ItemIndex, body: &mut dyn FnMut(&mut dyn crate::render::RenderSink) -> crate::render::RenderResult) -> crate::render::RenderResult {
+        let followed = self.item_begin(base.at, slot, item);
+        let written = body(self);
+        self.item_end(followed);
+        written
     }
 }
 
@@ -4197,6 +4840,35 @@ mod strength_tests {
     }
 
     #[test]
+    fn where_a_deferred_run_ends_is_kept_only_while_the_writer_records_copies() {
+        let run = |w: &mut SpacingWriter<'_>| w.defer_trailing(&mut |w| w.text("(c)")).unwrap();
+        let ends = |records: bool, lost: bool| {
+            let mut s = Vec::new();
+            let mut w = SpacingWriter::new(&mut s, WordMatcher::default_ident()).with_table(&TABLE);
+            if records {
+                w = w.with_copies();
+            }
+            for _ in 0..3 {
+                w.text("a").unwrap();
+                run(&mut w);
+                if lost {
+                    w.copies = None;
+                    run(&mut w);
+                }
+                w.seat_trailing().unwrap();
+            }
+            let ends = (w.run_ends.len(), w.run_ends.iter().all(Option::is_some));
+            w.finish().unwrap();
+            (ends, String::from_utf8(s).unwrap())
+        };
+        let text = "a (c)a (c)a (c)";
+        assert_eq!(ends(true, false), ((3, true), text.to_owned()));
+        assert_eq!(ends(false, false), ((0, true), text.to_owned()));
+        let ((kept, _), written) = ends(true, true);
+        assert_eq!((kept, written.as_str()), (1, "a (c) (c)a (c) (c)a (c) (c)"), "only the run deferred before the copies were lost");
+    }
+
+    #[test]
     fn a_blank_line_taken_past_a_token_leaves_the_line_end_a_comment_needs() {
         let list = |comment: &str, hold: Option<crate::render::LineHold>, item_follows: bool| {
             render(|w| {
@@ -4418,5 +5090,81 @@ mod strength_tests {
             w.text("}").unwrap();
         });
         assert_eq!(out, "a }");
+    }
+}
+
+#[cfg(test)]
+mod placed_tests {
+    use super::{Copied, Pieces};
+
+    fn placed(copies: &[(usize, usize, usize)]) -> Pieces {
+        Pieces::of(copies.iter().map(|&(from, out, len)| Copied { from, out, len }).collect()).0
+    }
+
+    fn moved(placed: &Pieces, from: usize, len: usize) -> Option<std::ops::Range<usize>> {
+        placed.piece(from, len).map(|copy| copy.out + (from - copy.from)).map(|out| out..out + len)
+    }
+
+    #[test]
+    fn bytes_one_copy_holds_move_by_its_displacement() {
+        let placed = placed(&[(1000, 0, 10), (1020, 14, 6), (5000, 30, 4)]);
+        assert_eq!(moved(&placed, 1000, 10), Some(0..10));
+        assert_eq!(moved(&placed, 1003, 4), Some(3..7));
+        assert_eq!(moved(&placed, 1022, 4), Some(16..20));
+        assert_eq!(moved(&placed, 5001, 2), Some(31..33), "bytes of another source");
+    }
+
+    #[test]
+    fn bytes_no_copy_holds_whole_do_not_move_as_one() {
+        let placed = placed(&[(1000, 0, 10), (1010, 10, 6)]);
+        assert_eq!(moved(&placed, 1008, 4), None, "they span two copies");
+        assert_eq!(moved(&placed, 1016, 1), None, "past the last copy");
+        assert_eq!(moved(&placed, 990, 5), None, "before the first copy");
+        assert_eq!((moved(&placed, 1000, 0), moved(&placed, 1016, 0)), (Some(0..0), Some(16..16)), "no bytes, at a copy's start and past one's end");
+    }
+
+    #[test]
+    fn bytes_written_to_two_places_move_with_neither() {
+        let placed = placed(&[(1000, 0, 10), (1004, 40, 3), (2000, 50, 8), (2000, 70, 8), (3000, 90, 5)]);
+        assert_eq!(moved(&placed, 1005, 2), None);
+        assert_eq!(moved(&placed, 1008, 2), None, "the copy that shares bytes is left out whole");
+        assert_eq!(moved(&placed, 2001, 3), None, "a node that stands twice");
+        assert_eq!(moved(&placed, 3001, 3), Some(91..94), "a copy that shares none stays");
+        assert_eq!(placed.0.len(), 1);
+    }
+
+    #[test]
+    fn the_copies_that_share_a_byte_with_any_other_are_told_from_those_that_share_none() {
+        let mut state = 7_usize;
+        let mut below = |most: usize| {
+            state = state.wrapping_mul(6_364_136_223_846_793_005).wrapping_add(1_442_695_040_888_963_407);
+            (state >> 33) % most
+        };
+        for _ in 0..2_000 {
+            let copies: Vec<Copied> = (0..below(9)).map(|n| Copied { from: below(40), out: 100 * n, len: below(12) }).collect();
+            let mut apart: Vec<usize> = copies.iter().filter(|one| copies.iter().all(|other| one.out == other.out || one.from + one.len <= other.from || other.from + other.len <= one.from)).map(|copy| copy.out).collect();
+            let (pieces, shared) = Pieces::of(copies.clone());
+            let mut alone: Vec<usize> = pieces.0.iter().map(|copy| copy.out).collect();
+            alone.sort_unstable();
+            apart.sort_unstable();
+            assert_eq!((alone, pieces.0.len() + shared.len()), (apart, copies.len()), "{copies:?}");
+        }
+    }
+
+    #[test]
+    fn many_copies_inside_a_long_one_are_told_in_one_pass() {
+        let inside = 50_000;
+        let copies: Vec<Copied> = std::iter::once(Copied { from: 0, out: 0, len: 2 * inside }).chain((0..inside).map(|n| Copied { from: 2 * n, out: 2 * inside + n, len: 1 })).collect();
+        let (pieces, shared) = Pieces::of(copies);
+        assert_eq!((pieces.0.len(), shared.len()), (0, inside + 1));
+    }
+
+    #[test]
+    fn copies_that_share_bytes_are_told_by_their_place_and_cut_to_a_part_of_it() {
+        let copies = [(2000, 70, 8), (3000, 90, 5), (2000, 50, 8), (2006, 20, 4)].map(|(from, out, len)| Copied { from, out, len });
+        let (_, shared) = Pieces::of(copies.to_vec());
+        assert_eq!(shared.iter().map(|copy| copy.out).collect::<Vec<_>>(), [20, 50, 70]);
+        assert_eq!(shared[1].within(&(52..55)), Copied { from: 2002, out: 52, len: 3 });
+        assert_eq!(shared[1].within(&(40..100)), shared[1]);
     }
 }

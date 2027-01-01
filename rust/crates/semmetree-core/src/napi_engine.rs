@@ -902,6 +902,10 @@ macro_rules! napi_engine {
             /// mask that takes no words (`arena::side::field::HOLDS_MISSING`).
             #[::napi_derive::napi]
             pub const SIDE_FIELD_HOLDS_MISSING: u32 = $crate::arena::side::field::HOLDS_MISSING;
+            /// Whether a built record lies under a record, a bit of the mask
+            /// that takes no words (`arena::side::field::HOLDS_BUILT`).
+            #[::napi_derive::napi]
+            pub const SIDE_FIELD_HOLDS_BUILT: u32 = $crate::arena::side::field::HOLDS_BUILT;
             /// The replacement table a changed record's side record names
             /// (`arena::side::field::TABLE`), in one word.
             #[::napi_derive::napi]
@@ -1013,6 +1017,104 @@ macro_rules! napi_engine {
                     .map_err(|payload| ::napi::Error::from_reason($crate::panic_msg(&*payload, "arena_render panicked")))?
                     .map_err(|e| ::napi::Error::from_reason(format!("arena_render failed: {e}")))?;
                 Ok($crate::boundary::RenderedText(canonical))
+            }
+
+            /// `arenaRender` for the record at `address` of this engine's
+            /// own arena, under the engine's options and with no read, whose
+            /// output is also kept as a text of the arena's pool
+            /// (`ArenaChunks::keep_output`): `[text, words, slots]`. `words`
+            /// is empty for a print that keeps nothing. Else it starts with
+            /// the output's entry, one hold of which is the caller's, how
+            /// many records follow, the output's length in bytes and the
+            /// flanks a read of it as a file would stamp (`Flanks::word`):
+            /// then three words for each record the print wrote through a
+            /// frame of its own, its address and where its own bytes start
+            /// and end in the output; then five for each
+            /// value of a changed holder written anew, its holder's address,
+            /// its slot as an index into `slots`, its item, and where its
+            /// bytes start and end. Refuses as `arenaRender`.
+            #[cfg(feature = "arena")]
+            #[::napi_derive::napi(ts_args_type = "engine: object, address: number, leading: boolean, trailing: boolean", ts_return_type = "[text: string, words: number[], slots: string[]]")]
+            pub fn arena_publish(engine: &::napi::bindgen_prelude::External<EngineHandle>, env: ::napi::Env, address: f64, leading: bool, trailing: bool) -> ::napi::Result<($crate::boundary::RenderedText, Vec<u32>, Vec<String>)> {
+                let mut engine = engine.enter("arenaPublish")?;
+                let (canonical, placed) = print_placed(&engine, address, leading, trailing)?;
+                let (words, slots) = $crate::napi_engine::keep_published(&env, &mut engine, &canonical, placed)?;
+                Ok(($crate::boundary::RenderedText(canonical), words, slots))
+            }
+
+            /// `arenaPublish` whose output is written to `path`
+            /// (`save_rendered`) in place of its text, and kept once that
+            /// succeeded: `[wrote, words, slots]`. An output the arena then
+            /// refuses to keep is not kept, and the call answers that it
+            /// wrote, since the file stands.
+            #[cfg(feature = "arena")]
+            #[::napi_derive::napi(ts_args_type = "engine: object, address: number, leading: boolean, trailing: boolean, path: string, create: boolean", ts_return_type = "[wrote: boolean, words: number[], slots: string[]]")]
+            pub fn arena_publish_to_file(engine: &::napi::bindgen_prelude::External<EngineHandle>, env: ::napi::Env, address: f64, leading: bool, trailing: bool, path: String, create: bool) -> ::napi::Result<(bool, Vec<u32>, Vec<String>)> {
+                let mut engine = engine.enter("arenaPublishToFile")?;
+                let (canonical, placed) = print_placed(&engine, address, leading, trailing)?;
+                let wrote = $crate::napi_engine::save_rendered(&path, &canonical, create)?;
+                let (words, slots) = $crate::napi_engine::keep_published(&env, &mut engine, &canonical, placed).unwrap_or_default();
+                Ok((wrote, words, slots))
+            }
+
+            /// The print of the record at `address` of `engine`'s own arena,
+            /// under the engine's options and with no read, and where it
+            /// landed (`Engine::render_placed`).
+            #[cfg(feature = "arena")]
+            fn print_placed(engine: &$crate::engine::Engine<$grammar>, address: f64, leading: bool, trailing: bool) -> ::napi::Result<(Vec<u8>, Option<$crate::spacing::Placed>)> {
+                let at = $crate::arena::Address($crate::napi_engine::checked_whole(address, "address")?);
+                let changed = $crate::slot::ChangedEdges { leading, trailing };
+                let built = engine.built().readable().map_err(|e| ::napi::Error::from_reason(e.to_string()))?;
+                ::std::panic::catch_unwind(::std::panic::AssertUnwindSafe(|| engine.render_placed(built, at, changed, $crate::napi_engine::admit_entry::<$grammar>)))
+                    .map_err(|payload| ::napi::Error::from_reason($crate::panic_msg(&*payload, "arena_publish panicked")))?
+                    .map_err(|e| ::napi::Error::from_reason(format!("arena_render failed: {e}")))
+            }
+
+            /// Has the subtrees the records of `records` root and the leaves
+            /// of the `TextRef`s of `leaves`, what changed records of the
+            /// tree whose root is at `owner` hold, the records of `beside`,
+            /// what their sides hold (six words of `holders` say of each
+            /// changed record where its bytes in the output start and end,
+            /// how many of the three are its, and how many of its leaves, the
+            /// first ones, its sides hold), and those of `builtRecords` and
+            /// `builtLeaves`, what its built records hold, move onto the
+            /// output at `to`, the one the last `arenaPublish` kept: what
+            /// lies inside the subtrees a part each turn of `arenaDrain`, or
+            /// when `arenaFinishMoves` asks, the rest now. Gives each leaf that
+            /// print wrote anew a `TextRef` of its bytes there:
+            /// `written` holds four words for each, the address of the record
+            /// or the run its cell is in, how many words past that address
+            /// the cell is, and where its bytes start and end. All or none:
+            /// it answers the places among the changed records of those that
+            /// can't stand there, none when all moved, after which another
+            /// call without them can follow, and `null` where no call can
+            /// (`ArenaChunks::move_to_output`).
+            #[cfg(feature = "arena")]
+            #[::napi_derive::napi(ts_args_type = "engine: object, owner: number, to: number, holders: number[], records: number[], leaves: number[], beside: number[], builtRecords: number[], builtLeaves: number[], written: number[]")]
+            #[allow(clippy::too_many_arguments, reason = "each parameter is one of the JavaScript call's arguments")]
+            pub fn arena_move_to_output(engine: &::napi::bindgen_prelude::External<EngineHandle>, env: ::napi::Env, owner: f64, to: f64, holders: Vec<u32>, records: Vec<u32>, leaves: Vec<u32>, beside: Vec<u32>, built_records: Vec<u32>, built_leaves: Vec<u32>, written: Vec<u32>) -> ::napi::Result<Option<Vec<u32>>> {
+                let mut engine = engine.enter("arenaMoveToOutput")?;
+                let owner = $crate::arena::Address($crate::napi_engine::checked_whole(owner, "owner")?);
+                let to = $crate::arena::Address($crate::napi_engine::checked_whole(to, "to")?);
+                $crate::napi_engine::move_to_output(&env, engine.arena_mut(), <$grammar as $crate::engine::EngineGrammar>::read_shape(), owner, to, [&holders, &records, &leaves, &beside, &built_records, &built_leaves], &written)
+            }
+
+            /// Finishes the moves the tree whose root is at `owner` waits
+            /// for since `arenaMoveToOutput`, or with `parts`, the addresses
+            /// of records of it, and `holders`, those of the records that
+            /// hold them, up to its root, those of what the first hold and of
+            /// the subtrees they lie in, and no other, with no `parts` those
+            /// of the subtrees among `holders`, and answers whether
+            /// the tree waits for none any more
+            /// (`ArenaChunks::finish_moves`).
+            #[cfg(feature = "arena")]
+            #[::napi_derive::napi(ts_args_type = "engine: object, owner: number, parts?: number[], holders?: number[]")]
+            pub fn arena_finish_moves(engine: &::napi::bindgen_prelude::External<EngineHandle>, env: ::napi::Env, owner: f64, parts: Option<Vec<u32>>, holders: Option<Vec<u32>>) -> ::napi::Result<bool> {
+                let mut engine = engine.enter("arenaFinishMoves")?;
+                let owner = $crate::arena::Address($crate::napi_engine::checked_whole(owner, "owner")?);
+                let [parts, holders] = [parts, holders].map(|at| at.map(|at| at.into_iter().map($crate::arena::Address).collect::<Vec<_>>()));
+                let parts = (parts.is_some() || holders.is_some()).then(|| $crate::arena::Parts { records: parts.as_deref().unwrap_or_default(), holders: holders.as_deref().unwrap_or_default() });
+                $crate::napi_engine::finish_moves(&env, engine.arena_mut(), owner, parts)
             }
 
             /// Runs `f` on the node the key `node` names (`NodeId::key`) in
@@ -1458,12 +1560,27 @@ macro_rules! napi_engine {
             /// first and last byte. A side that a token of the value's holder
             /// divides is one part for each stretch of it, in the order they
             /// stand in. A value is there with `values` alone, one
-            /// that has a text of its own. Refuses an engine already disposed,
-            /// and a record that names no bytes.
+            /// that has a text of its own. Last, only where there is such a
+            /// side, one word for the sides on which a read leaves out of the
+            /// record's bytes what its first or last value holds there: 1 for
+            /// the leading and 2 for the trailing side. Refuses an engine
+            /// already disposed, and a record that names no bytes.
             #[::napi_derive::napi]
             pub fn arena_standing(#[napi(ts_arg_type = "object")] engine: &::napi::bindgen_prelude::External<EngineHandle>, at: f64, values: bool) -> ::napi::Result<Vec<u32>> {
                 let at = $crate::arena::Address($crate::napi_engine::checked_whole(at, "record")?);
-                engine.enter("arenaStanding")?.standing_words(at, values).map_err(|e| ::napi::Error::from_reason(e.to_string()))
+                let mut engine = engine.enter("arenaStanding")?;
+                engine.standing_words(at, values).map_err(|e| ::napi::Error::from_reason(e.to_string()))
+            }
+
+            /// The bytes of the record at `at` from where its first value
+            /// starts to where its last one ends, in the text its own bytes
+            /// are of: on a side where a token of the record's own stands past
+            /// that value, the record's own edge. Refuses an engine already
+            /// disposed, and a record that names no bytes.
+            #[::napi_derive::napi]
+            pub fn arena_reach(#[napi(ts_arg_type = "object")] engine: &::napi::bindgen_prelude::External<EngineHandle>, at: f64) -> ::napi::Result<Vec<u32>> {
+                let at = $crate::arena::Address($crate::napi_engine::checked_whole(at, "record")?);
+                engine.enter("arenaReach")?.reach_words(at).map_err(|e| ::napi::Error::from_reason(e.to_string()))
             }
 
             /// The bytes the built arena's chunks take, of them the bytes
@@ -1486,10 +1603,11 @@ macro_rules! napi_engine {
             }
 
             /// One turn of the engine's cleanup, which the binding runs
-            /// from the event loop once chunks were freed: the memory of
-            /// freed chunks no chunk took since is given up, at most
-            /// `budget` buffers, each detached and then left to its
-            /// finalizer. `told` is as `arenaRelease` takes it. Answers
+            /// from the event loop once chunks were freed or a print was
+            /// published: published trees move on (`arenaMoveToOutput`), and
+            /// the memory of freed chunks no chunk took since is given up,
+            /// each buffer detached and then left to its finalizer, within
+            /// `budget` (`drain`). `told` is as `arenaRelease` takes it. Answers
             /// `{ more, freed }`: whether another turn has work, and the
             /// freed chunks JavaScript was not told of.
             #[cfg(feature = "arena")]
@@ -2418,31 +2536,52 @@ fn settle_buffers(env: napi::Env, chunks: &mut crate::arena::ArenaChunks, buffer
     retired
 }
 
-/// One turn of `arena`'s cleanup: gives up spare memory no chunk took, at
-/// most `budget` buffers, each detached and then let go of, and tries again
-/// those an earlier call could not detach. Answers whether work is left
-/// for another turn.
+/// `settle` after work that stands: a buffer it could not detach waits for
+/// the next call that settles or the next turn of the cleanup, and the
+/// memory is reported again then, so the caller's work is not refused for
+/// it.
+#[cfg(feature = "arena")]
+fn settle_done(env: napi::Env, arena: &mut crate::engine::BuiltArena) {
+    drop(settle_buffers(env, &mut arena.chunks, &mut arena.buffers));
+}
+
+/// How many cells of a published tree one buffer given up counts as in a
+/// turn's budget.
+#[cfg(feature = "arena")]
+const BUFFER_COST: usize = 256;
+
+/// One turn of `arena`'s cleanup: moves on what published trees kept
+/// unchanged (`ArenaChunks::move_on`), then gives up spare memory no chunk
+/// took, each buffer detached and then let go of, and tries again those an
+/// earlier call could not detach. `budget` is how many cells the first may
+/// visit, each buffer counting as `BUFFER_COST` of them. Moves that are
+/// refused wait, and the rest of the turn goes on with what is left of
+/// `budget`. Answers whether work is left for another turn.
 ///
 /// # Errors
 ///
 /// A status napi refuses with; the buffers that failed wait for the next
 /// turn.
 #[cfg(feature = "arena")]
-pub fn drain(env: &napi::Env, arena: &mut crate::engine::BuiltArena, budget: usize) -> napi::Result<Drained> {
-    let given = arena.chunks.drain_spares(budget);
+pub fn drain(env: &napi::Env, arena: &mut crate::engine::BuiltArena, mut budget: usize) -> napi::Result<Drained> {
+    arena.chunks.forget_output();
+    let refused = arena.chunks.move_on(&mut budget).err().map(|refused| refused.to_string());
+    let given = arena.chunks.drain_spares(budget.div_ceil(BUFFER_COST));
     arena.buffers.retire_given(env, given)?;
     arena.buffers.report(env, arena.chunks.kept_bytes())?;
     let freed = arena.chunks.untold();
-    Ok(Drained { more: !freed.is_empty() || arena.chunks.spares_wait() || !arena.buffers.retiring.is_empty(), freed })
+    Ok(Drained { more: !freed.is_empty() || arena.chunks.moves_wait() || arena.chunks.spares_wait() || !arena.buffers.retiring.is_empty(), freed, refused })
 }
 
-/// What `arenaDrain` answers: whether another turn has work, and the freed
-/// chunks JavaScript was not told of (`ArenaChunks::untold`).
+/// What `arenaDrain` answers: whether another turn has work, the freed
+/// chunks JavaScript was not told of (`ArenaChunks::untold`), and why moves
+/// of a published tree were refused in the turn, if any were.
 #[cfg(feature = "arena")]
 #[napi_derive::napi(object)]
 pub struct Drained {
     pub more: bool,
     pub freed: Vec<u32>,
+    pub refused: Option<String>,
 }
 
 /// How many freed chunks a caller says JavaScript was told of: none for a
@@ -2517,6 +2656,74 @@ pub fn released_entries(batch: &[f64]) -> napi::Result<Vec<(crate::arena::count:
             Ok((entry, form & held::DROPPED != 0))
         })
         .collect()
+}
+
+/// Keeps `out`, a print of `engine`'s own arena that left `placed`, as a
+/// text of that arena's pool (`ArenaChunks::keep_output`), and answers what
+/// `arenaPublish` does beside the text; nothing for a print that left
+/// nothing or keeps nothing.
+///
+/// # Errors
+///
+/// What the pool refuses a text.
+#[cfg(feature = "arena")]
+pub fn keep_published<G: crate::arena::RecordGrammar>(env: &napi::Env, engine: &mut crate::engine::Engine<G>, out: &[u8], placed: Option<crate::spacing::Placed>) -> napi::Result<(Vec<u32>, Vec<String>)> {
+    use crate::line_endings::BreakSpelling;
+    let Some(placed) = placed else { return Ok((Vec::new(), Vec::new())) };
+    let whole = |at: usize| u32::try_from(at).ok();
+    let length = u32::try_from(out.len()).map_err(|_| napi::Error::from_reason("an output past what an entry holds"))?;
+    let frames: Vec<[u32; 3]> = placed.frames.iter().filter_map(|frame| Some([frame.node.as_record()?, whole(frame.out.start)?, whole(frame.out.end)?])).collect();
+    let mut values = Vec::new();
+    let mut slots: Vec<String> = Vec::new();
+    for value in &placed.values {
+        let slot = slots.iter().position(|slot| **slot == *value.slot).unwrap_or_else(|| {
+            slots.push(value.slot.to_string());
+            slots.len() - 1
+        });
+        if let (Some(slot), Some(start), Some(end)) = (whole(slot), whole(value.out.start), whole(value.out.end)) {
+            values.extend([value.holder.address(), slot, u32::from(value.item), start, end]);
+        }
+    }
+    let spelling = match engine.options().newline.as_str() {
+        "\n" => BreakSpelling::Lf,
+        "\r\n" => BreakSpelling::Crlf,
+        _ => BreakSpelling::Other,
+    };
+    let flanks = match crate::utf8::trim_start(out).len() {
+        0 => crate::layout_kinds::Flanks::default(),
+        left => crate::layout_kinds::Flanks::beside(out, crate::types::narrow(out.len() - left), crate::types::narrow(placed.end.min(out.len()))),
+    };
+    let records = whole(frames.len()).ok_or_else(|| napi::Error::from_reason("more records than a word counts"))?;
+    let kept = engine.built_mut().keep_output(out, placed, spelling).map_err(|e| napi::Error::from_reason(e.to_string()))?;
+    settle_done(*env, engine.arena_mut());
+    let Some(entry) = kept else { return Ok((Vec::new(), Vec::new())) };
+    let answer = [entry.0, records, length, flanks.word()];
+    Ok((answer.into_iter().chain(frames.into_iter().flatten()).chain(values).collect(), slots))
+}
+
+/// `arenaMoveToOutput` on `arena`.
+///
+/// # Errors
+///
+/// What `ArenaChunks::move_to_output` refuses.
+#[cfg(feature = "arena")]
+pub fn move_to_output(env: &napi::Env, arena: &mut crate::engine::BuiltArena, shape: crate::arena::ReadShape, owner: crate::arena::Address, to: crate::arena::Address, [holders, unchanged @ ..]: [&[u32]; 6], written: &[u32]) -> napi::Result<Option<Vec<u32>>> {
+    let [records, leaves, beside, built_records, built_leaves] = &unchanged.map(|words| words.iter().map(|&word| crate::arena::Address(word)).collect::<Vec<_>>());
+    let moved = arena.chunks.move_to_output(shape, owner, to, crate::arena::Unchanged { holders: holders.as_chunks().0, records, leaves, beside, built_records, built_leaves }, written.as_chunks().0);
+    settle_done(*env, arena);
+    moved.map_err(|e| napi::Error::from_reason(e.to_string()))
+}
+
+/// `arenaFinishMoves` on `arena`.
+///
+/// # Errors
+///
+/// What `ArenaChunks::finish_moves` refuses.
+#[cfg(feature = "arena")]
+pub fn finish_moves(env: &napi::Env, arena: &mut crate::engine::BuiltArena, owner: crate::arena::Address, parts: Option<crate::arena::Parts<'_>>) -> napi::Result<bool> {
+    let finished = arena.chunks.finish_moves(owner, parts);
+    settle_done(*env, arena);
+    finished.map_err(|e| napi::Error::from_reason(e.to_string()))
 }
 
 /// The changed records the last batch of copies copied, each one's address

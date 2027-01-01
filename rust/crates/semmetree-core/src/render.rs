@@ -1071,6 +1071,11 @@ pub trait RenderSink {
     fn within_side(&mut self, begins: bool) {
         let _ = begins;
     }
+    /// The frame opened last is the one of the record `node` names, for a
+    /// sink that tells where records land in its output.
+    fn name_frame(&mut self, node: crate::types::NodeId) {
+        let _ = node;
+    }
     /// Render trailing trivia that shares its owner's row, held until the
     /// anonymous tokens after the owner are written: the sink seats it before
     /// the next owner, coordinate or line break, or at the end of the render.
@@ -1240,10 +1245,14 @@ fn write_to<O: crate::output::Output + ?Sized>(
         .with_indent(&ctx.options.indent)
         .with_sources(ctx.sources)
         .with_options(ctx.options);
+    let w = if ctx.copies.is_some() { w.with_copies() } else { w };
     let document = document(&w);
     let mut w = w.with_document(document);
     root(&mut w)?;
     w.finish()?;
+    if let Some(copies) = ctx.copies {
+        copies.set(w.take_copies());
+    }
     Ok(())
 }
 

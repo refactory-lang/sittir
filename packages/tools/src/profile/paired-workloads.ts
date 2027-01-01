@@ -129,7 +129,7 @@ interface CommentedListModule {
 interface UpdatedListModule {
 	readonly UPDATED_LIST_ITEMS: readonly number[];
 	updatedListName(n: number): string;
-	updatedLists(engine: Engine): { timed(n: number): { steps: Readonly<Record<string, number>>; sha256: string } };
+	updatedLists(engine: Engine): { timed(n: number): Promise<{ steps: Readonly<Record<string, number>>; sha256: string }> };
 }
 
 interface PlainNamesModule {
@@ -306,7 +306,7 @@ function listSample(list: ListSample, prefix: string, name: string): Sample {
 	};
 }
 
-async function rustWorkload(request: WorkloadRequest, engine: Engine): Promise<Workload> {
+async function rustWorkload(request: WorkloadRequest, engine: Engine, other: (api: 'portable') => Promise<Engine>): Promise<Workload> {
 	const construction = await scriptModule<ConstructionModule>('scripts/ci/paired-refs/construction-cases.mjs');
 	const cases = construction.constructionCases(engine);
 	const warmup = (batch: number): void => void cases.warmup(batch);
@@ -343,21 +343,22 @@ async function rustWorkload(request: WorkloadRequest, engine: Engine): Promise<W
 		const lists = updatedLists(engine);
 		return {
 			calibrated: true,
-			warmup: () => void lists.timed(UPDATED_LIST_ITEMS[0]!),
-			sample: () => {
+			warmup: async () => void (await lists.timed(UPDATED_LIST_ITEMS[0]!)),
+			sample: async () => {
 				const values: Record<string, number> = {};
-				const identity = UPDATED_LIST_ITEMS.map((n) => {
-					const { steps, sha256 } = lists.timed(n);
+				const identity: { readonly name: string; readonly rendered: string }[] = [];
+				for (const n of UPDATED_LIST_ITEMS) {
+					const { steps, sha256 } = await lists.timed(n);
 					for (const [step, ms] of Object.entries(steps)) values[`${updatedListName(n)}.${step}`] = ms;
-					return { name: updatedListName(n), rendered: sha256 };
-				});
+					identity.push({ name: updatedListName(n), rendered: sha256 });
+				}
 				return { values, identity, entries: () => identity.map(({ name, rendered }) => ({ name, rendered, edits: {} })) };
 			}
 		};
 	}
 	if (request.kind === 'names') {
 		const { PLAIN_NAMES, plainNames } = await scriptModule<PlainNamesModule>('scripts/ci/paired-refs/plain-names.mjs');
-		const names = plainNames(engine, await engineOf(request, 'portable'));
+		const names = plainNames(engine, await other('portable'));
 		const name = `${PLAIN_NAMES} plain names`;
 		return {
 			calibrated: true,
@@ -597,11 +598,11 @@ async function libraryWorkload(request: WorkloadRequest): Promise<Workload> {
 	};
 }
 
-export async function workload(request: WorkloadRequest, engine: () => Promise<Engine>): Promise<Workload> {
+export async function workload(request: WorkloadRequest, engine: (api?: 'portable') => Promise<Engine>): Promise<Workload> {
 	const { held, rebuilt, grammar } = KINDS[request.kind];
 	if (held !== undefined) return heldWorkload(request, await engine(), held);
 	if (rebuilt !== undefined) return rebuiltWorkload(await engine(), rebuilt);
-	if (grammar === 'rust') return rustWorkload(request, await engine());
+	if (grammar === 'rust') return rustWorkload(request, await engine(), engine);
 	switch (request.kind) {
 		case 'built':
 			return builtWorkload(request, await engine());

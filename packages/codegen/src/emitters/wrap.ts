@@ -8,7 +8,7 @@ import { AbstractAssembledCompound, AssembledEnum, AssembledList, AssembledNonte
 import { envelopeListOf, envelopesOverList } from './node-projection.ts';
 import type { AssembledNode } from '../compiler/model/node-map.ts';
 import type { GeneratedIdTables } from '../dsl/symbol-table.ts';
-import { hoistReader, interiorReadExpr, LIST_SURFACE_LINES, LIST_SYMBOL_LINES, ROOT_ERRORS_LINE, ROOT_SAVE_LINE, triviaPositionsOf, listReadLines, listReadPostlude, receivedMembers, separatorLines, setterMember, triviaMembers, UPDATE_MEMBER_LINE, WITH_EDITS_MEMBER_LINE } from './node-members.ts';
+import { hoistReader, interiorReadExpr, LIST_SURFACE_LINES, LIST_SYMBOL_LINES, ROOT_ERRORS_LINE, ROOT_SAVE_LINE, triviaPositionsOf, listReadLines, listReadPostlude, receivedMembers, separatorLines, setterMember, triviaMembers, UPDATE_MEMBER_LINE, WITH_EDITS_MEMBER_LINE, leafViewCalls, viewSwitchLines, VIEW_PARAMETERS } from './node-members.ts';
 import { viewedKinds, type ViewedNode } from './viewed-kinds.ts';
 import { DELIMITER_IMPORT, isMultiple, isRequired, classifyWrapEmission, canonicalSeparatedListField, reportSkippedParserSymbol, aliasEnvelopesOf, aliasEnvelopeIds, pruneUnusedImports, blankArmImports, blankForRead, spelledReadImports } from './shared.ts';
 import { chainReadsAsList } from '../compiler/model/held-lists.ts';
@@ -345,7 +345,7 @@ function ownerListParts(view: ListViewPlan, owner: NonNullable<ListViewPlan['own
 		listReadLines(prefix, owner.accessor, view.elements, listWrapperOf(view, prefix)),
 		(key) => `listOption(listView.list, ${asciiJson(key)}, undefined)`,
 		[
-			`  const listView = ownerView(childSlot(node, ${cellArgs(placeIn(places, owner.storage))}, _wrap), ${asciiJson(view.count)}, (list) => hydrate(list, tree));`,
+			`  const listView = ownerView(childSlot(node, ${cellArgs(placeIn(places, owner.storage))}, viewStored), ${asciiJson(view.count)}, (list) => hydrate(list, tree));`,
 			'  node.length = listView.length ?? 0;'
 		],
 		{
@@ -370,17 +370,17 @@ function emitRecordHandle(node: AuthoredCompound | AssembledList | AssembledAlia
 	const { nodeMap } = ctx;
 	const parsedType = declaredParsedType(node);
 	const plan = seatPlanOf(node, ctx, kindEntries);
-	const prefix = `view${node.typeName}`;
+	const prefix = viewPrefix(node.typeName);
 	const functions: string[] = [];
-	const member = (name: string, body: string): string => {
+	const member = (name: string, body: string, exported = ''): string => {
 		const fn = `${prefix}$${name}`;
-		functions.push(`function ${fn}(this: RecordHandle) {`, `  ${body};`, '}');
+		functions.push(`${exported}function ${fn}(this: RecordHandle) {`, `  ${body};`, '}');
 		return fn;
 	};
 	const isInterior = interiorOf(node) !== undefined;
 	const accessors = accessorSlotsOf(node, kindEntries, nodeMap);
 	const fields = accessors.map((accessor) => `    ${accessor.slot.propertyName}: ${member(accessor.slot.propertyName, handleAccessorBody(accessor, places, nodeMap, isInterior))},`);
-	for (const accessor of accessors.filter(({ hoist }) => hoist !== undefined)) member(`${accessor.slot.propertyName}$native`, `return ${handleReadExpr(accessor, places)}`);
+	for (const accessor of accessors.filter(({ hoist }) => hoist !== undefined)) member(`${accessor.slot.propertyName}$native`, `return ${handleReadExpr(accessor, places)}`, 'export ');
 	const presence: string[] = [];
 	for (const { hint } of plan.groups) {
 		const args = cellArgs(placeIn(places, hint.stored));
@@ -426,7 +426,7 @@ function emitRecordHandle(node: AuthoredCompound | AssembledList | AssembledAlia
 		...list.tail,
 		'    [Symbol.dispose]: handleDispose',
 		'  };',
-		receivedMembers('$with', ctx.settersOf(node.kind).map((name) => `${name}: O.${setterMember(name)}`)),
+		receivedMembers('$with', ctx.settersOf(node.kind).map((name) => `${name}: W.${setterMember(name)}`)),
 		triviaMembers(trivia),
 		...(isInterior ? [`  node.$verbatim = opaqueTextOf(${['node', ...requiredTextWord(accessors, places)].join(', ')});`] : []),
 		...presence,
@@ -523,11 +523,18 @@ export class WrapEmitter implements CodegenEmitter<string> {
 		}
 	}
 
-	#nativeRow({ entry, node }: ViewedNode): string[] {
-		const hoisted = accessorSlotsOf(node, this.#kindEntries, this.#ctx.nodeMap).filter(({ hoist }) => hoist !== undefined);
-		if (hoisted.length === 0) return [];
-		const entries = hoisted.map(({ slot }) => `${slot.propertyName}(this: object) { return view${node.typeName}$${slot.propertyName}$native.call(this as RecordHandle); }`);
-		return [`  [${kindIdRef(entry)}]: Object.freeze({ ${entries.join(', ')} }),`];
+	#hoistedKinds(nodes: readonly ViewedNode[]): HoistedKind[] {
+		const kinds = new Map<string, HoistedKind>();
+		for (const { entry, node } of nodes) {
+			const known = kinds.get(node.typeName);
+			if (known !== undefined) {
+				known.entries.push(entry);
+				continue;
+			}
+			const accessors = accessorSlotsOf(node, this.#kindEntries, this.#ctx.nodeMap).filter(({ hoist }) => hoist !== undefined);
+			if (accessors.length > 0) kinds.set(node.typeName, { entries: [entry], typeName: node.typeName, accessors });
+		}
+		return [...kinds.values()];
 	}
 
 	#rootTreeLines(nodes: readonly ViewedNode[]): string[] {
@@ -541,7 +548,7 @@ export class WrapEmitter implements CodegenEmitter<string> {
 		this.#rootMember = rootEntry.member;
 		const empty = this.#rootEmptyForm();
 		return [
-			'/** The wrapped root of a whole-source parse: what `engine.parse()` returns. */',
+			'/** The root of a whole-source parse: what `engine.parse()` returns. */',
 			`export type ${this.#rootTreeTypeName} = ${empty === undefined ? `T.ParsedByKindId[TSKindId.${rootEntry.member}]` : `${empty}.Parsed`} & ParsedRoot;`,
 			''
 		];
@@ -560,28 +567,28 @@ export class WrapEmitter implements CodegenEmitter<string> {
 			`import { ${utils.join(', ')} } from '@semmetree/common/utils';`,
 			`import type { ${WRAP_TYPES.join(', ')} } from '@semmetree/common/utils';`,
 			"import type { ParsedRoot } from '@semmetree/common/engine';",
-			"import type { AnyUntypedNode as _UntypedNode, NativeSlots, NonEmptyArray, TwoOrMoreArray } from '@semmetree/types';",
-			"import { TSKindId } from './kinds.js';",
-			...(this.#rootEmptyForm() !== undefined ? [`import type { ${this.#rootEmptyForm()} } from './types.js';`] : []),
+			"import type { AnyUntypedNode as _UntypedNode, NonEmptyArray, TwoOrMoreArray } from '@semmetree/types';",
+			"import { TSKindId } from '../kinds.js';",
+			...(this.#rootEmptyForm() !== undefined ? [`import type { ${this.#rootEmptyForm()} } from '../types.js';`] : []),
 			DELIMITER_IMPORT,
-			"import type * as T from './types-internal.js';",
-			"import * as O from './factories/objects.js';",
+			"import type * as T from '../types-internal.js';",
+			"import * as W from '../factories/with.js';",
 			'',
 			'export type ParsedOfData<D> = D extends { readonly $type: infer Id }',
 			'  ? Id extends keyof T.ParsedByKindId',
 			'    ? T.ParsedByKindId[Id]',
 			'    : D',
 			'  : D;',
-			'const _wrap = (data: object, tree: TreeHandle): unknown => wrapNode(data as _UntypedNode, tree);',
-			'/** A stored value as an accessor returns it: a coordinate read `depth` levels down and wrapped, a node wrapped, anything else as it is. */',
+			'const viewStored = (data: object, tree: TreeHandle): unknown => viewNode(data as _UntypedNode, tree);',
+			'/** A stored value as an accessor returns it: a coordinate read `depth` levels down and viewed, a node viewed, anything else as it is. */',
 			'export function hydrate<T>(value: T, tree: TreeHandle, depth?: number): ParsedOfData<T> {',
-			'  return hydrateWith(value, tree, _wrap, depth) as ParsedOfData<T>;',
+			'  return hydrateWith(value, tree, viewStored, depth) as ParsedOfData<T>;',
 			'}',
 			'function viewSlot<T>(view: RecordHandle, word: number, spellings?: Readonly<Record<string, string>>): ParsedOfData<T> {',
-			'  return childSlot(view, word, _wrap, spellings) as ParsedOfData<T>;',
+			'  return childSlot(view, word, viewStored, spellings) as ParsedOfData<T>;',
 			'}',
 			'function viewSlots<T>(view: RecordHandle, word: number, run: boolean): readonly ParsedOfData<T>[] {',
-			'  return childItems(view, word, run, _wrap) as readonly ParsedOfData<T>[];',
+			'  return childItems(view, word, run, viewStored) as readonly ParsedOfData<T>[];',
 			'}',
 			''
 		];
@@ -589,36 +596,119 @@ export class WrapEmitter implements CodegenEmitter<string> {
 		lines.push(
 			'function viewRecord(data: RecordPosition, tree: TreeHandle): object | undefined {',
 			'  switch (data.$type) {',
-			...nodes.flatMap(({ entry, node }) => [`    case ${entry.id} /* ${node.typeName} */:`, `      return view${node.typeName}(data, tree);`]),
+			...nodes.flatMap(({ entry, node }) => [`    case ${entry.id} /* ${node.typeName} */:`, `      return ${viewPrefix(node.typeName)}(data, tree);`]),
 			'  }',
 			'  return undefined;',
 			'}',
 			'',
-			'export const nativeSlots: NativeSlots = Object.freeze({',
-			...nodes.flatMap((viewed) => this.#nativeRow(viewed)),
-			'});',
-			'',
 			...this.#rootTreeLines(nodes),
-			"/** The node `data` is shown as: a record's handle, or the view of data an object engine stores. */"
+			"/** The node `data` is shown as: a record's view, or the view of a leaf's data. */"
 		);
 		if (this.#rootTreeTypeName !== undefined) {
 			lines.push(
-				`export function wrapNode(data: _UntypedNode & { readonly $type: TSKindId.${this.#rootMember} } & ParsedRoot, tree: TreeHandle): ${this.#rootTreeTypeName};`
+				`export function viewNode(data: _UntypedNode & { readonly $type: TSKindId.${this.#rootMember} } & ParsedRoot, tree: TreeHandle): ${this.#rootTreeTypeName};`
 			);
 		}
 		lines.push(
-			'export function wrapNode<D extends _UntypedNode & { readonly $type: keyof T.ParsedByKindId }>(',
+			'export function viewNode<D extends _UntypedNode & { readonly $type: keyof T.ParsedByKindId }>(',
 			'  data: D,',
 			'  tree: TreeHandle',
 			"): T.ParsedByKindId[D['$type'] & keyof T.ParsedByKindId] & Pick<D, Extract<keyof D, keyof ParsedRoot>>;",
-			'export function wrapNode(data: _UntypedNode, tree: TreeHandle): unknown;',
-			'export function wrapNode(data: _UntypedNode, tree: TreeHandle): unknown {',
-			'  return inTreeEngine(tree, () => (isRecordPosition(data) ? (viewRecord(data, tree) ?? wrapNode(rowData(data) as _UntypedNode, tree)) : O.viewNode(data as NodeData, currentHandle(), null)));',
+			'export function viewNode(data: _UntypedNode, tree: TreeHandle): unknown;',
+			'export function viewNode(data: _UntypedNode, tree: TreeHandle): unknown {',
+			'  return inTreeEngine(tree, () => (isRecordPosition(data) ? (viewRecord(data, tree) ?? viewNode(rowData(data) as _UntypedNode, tree)) : viewInScope(data as NodeData)));',
 			'}',
 			''
 		);
-		return pruneUnusedImports(lines, ['Delimiter', 'NonEmptyArray', 'O', 'ParsedRoot', 'TwoOrMoreArray', ...WRAP_TYPES, ...utils]).join('\n');
+		return pruneUnusedImports(lines, ['Delimiter', 'NonEmptyArray', 'W', 'ParsedRoot', 'TwoOrMoreArray', ...WRAP_TYPES, ...utils]).join('\n');
 	}
+
+	finalizeRead(): string {
+		const { nodes, leaves } = viewedKinds(this.#ctx, this.#kindEntries, this.#viewKinds);
+		const hoisted = this.#hoistedKinds(nodes);
+		const natives = hoisted.flatMap(({ typeName, accessors }) => accessors.map(({ slot }) => nativeReaderName(viewPrefix(typeName), slot.propertyName)));
+		const values = ['ERROR_KIND_ID', 'errorView', 'interiorLeafView', 'leafView'];
+		const lines = [
+			GENERATED_HEADER,
+			'',
+			`import { ${values.join(', ')} } from '@semmetree/common/utils';`,
+			"import type { EngineHandle, NodeData, ObjectLink } from '@semmetree/common/utils';",
+			"import type { NativeSlotReader } from '@semmetree/types';",
+			...(natives.length === 0 ? [] : [`import { ${natives.join(', ')} } from './views.js';`]),
+			"import { KIND_NAMES } from '../types.js';",
+			'',
+			"export * from './build.js';",
+			"export { viewNode as viewRead } from './views.js';",
+			'',
+			...viewSwitchLines('view', VIEW_PARAMETERS, leafViewCalls(leaves), 'an arena engine cannot view or build from read data, here a node of kind ${KIND_NAMES.get(data.$type) ?? data.$type}: parse the source with engine.parse'),
+			'',
+			...nativeSlotLines(hoisted, (typeName, { slot }) => `${nativeReaderName(viewPrefix(typeName), slot.propertyName)} as NativeSlotReader`),
+			''
+		];
+		return pruneUnusedImports(lines, values).join('\n');
+	}
+
+	finalizeObjectRead(): string {
+		const { nodes } = viewedKinds(this.#ctx, this.#kindEntries, this.#viewKinds);
+		const hoisted = this.#hoistedKinds(nodes);
+		const values = ['inTreeEngine', 'storedSlotRead', 'viewInScope'];
+		const lines = [
+			GENERATED_HEADER,
+			'',
+			`import { ${values.join(', ')} } from '@semmetree/common/utils';`,
+			"import type { NodeData, TreeHandle } from '@semmetree/common/utils';",
+			"import type { NativeSlotReader } from '@semmetree/types';",
+			'',
+			"export * from './build.js';",
+			"export { viewNode as view } from './views.js';",
+			'',
+			'export function viewRead(data: object, tree: TreeHandle): unknown {',
+			'  return inTreeEngine(tree, () => viewInScope(data as NodeData));',
+			'}',
+			'',
+			...hoisted.flatMap(({ typeName, accessors }) =>
+				accessors.flatMap(({ slot }) => [
+					`function ${nativeReaderName(objectPrefix(typeName), slot.propertyName)}(this: object) {`,
+					`  return storedSlotRead(this, ${asciiJson(slot.propertyName)}, ${asciiJson(slot.storageKey)});`,
+					'}'
+				])
+			),
+			'',
+			...nativeSlotLines(hoisted, (typeName, { slot }) => nativeReaderName(objectPrefix(typeName), slot.propertyName)),
+			''
+		];
+		return pruneUnusedImports(lines, values).join('\n');
+	}
+}
+
+interface HoistedKind {
+	readonly entries: KindEnumEntry[];
+	readonly typeName: string;
+	readonly accessors: readonly AccessorSlot[];
+}
+
+const viewPrefix = (typeName: string): string => `view${typeName}`;
+
+const objectPrefix = (typeName: string): string => `object${typeName}`;
+
+const nativeReaderName = (prefix: string, accessor: string): string => `${prefix}$${accessor}$native`;
+
+function nativeSlotLines(kinds: readonly HoistedKind[], reader: (typeName: string, accessor: AccessorSlot) => string): string[] {
+	if (kinds.length === 0) return ['export function nativeSlot(_kind: number, _accessor: string): NativeSlotReader | undefined {', '  return undefined;', '}'];
+	return [
+		'export function nativeSlot(kind: number, accessor: string): NativeSlotReader | undefined {',
+		'  switch (kind) {',
+		...kinds.flatMap(({ entries, typeName, accessors }) => [
+			...entries.map(({ id }) => `    case ${id} /* ${typeName} */:`),
+			'      switch (accessor) {',
+			...accessors.flatMap((accessor) => [`        case ${asciiJson(accessor.slot.propertyName)}:`, `          return ${reader(typeName, accessor)};`]),
+			'      }',
+			'      return undefined;'
+		]),
+		'  }',
+		'  return undefined;',
+		'}'
+	];
 }
 
 const WRAP_TYPES = ['ListViewWrapper', 'NodeData', 'Received', 'RecordHandle', 'RecordPosition', 'TreeHandle'];
@@ -630,6 +720,7 @@ const WRAP_UTILS = [
 	'childItems',
 	'childSlot',
 	'currentHandle',
+	'viewInScope',
 	'groupField',
 	'handleDispose',
 	'handleEngine',

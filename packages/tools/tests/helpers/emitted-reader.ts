@@ -9,7 +9,7 @@ import { portableModuleInputsOf } from '../../../codegen/src/emitters/projection
 
 export const projectionInputFor = async (grammar: string, change: (table: PortableBuildTable) => PortableBuildTable = (table) => table): Promise<ProjectionEmitInput> => {
 	const at = join(REPO_ROOT, 'packages', grammar);
-	return (await portableModuleInputsOf(grammar, join(at, 'src'), join(at, '.smtree'), { read: readPortableReadTable(grammar)!, build: change(readPortableTable(grammar)!) }, { natives: join(at, 'src/wrap.ts'), paths: './paths.js', is: './is.js' })).project;
+	return (await portableModuleInputsOf(grammar, join(at, 'src'), join(at, '.smtree'), { read: readPortableReadTable(grammar)!, build: change(readPortableTable(grammar)!) }, { paths: './paths.js', is: './is.js' })).project;
 };
 
 export function emittedPaths(dir: string, name: string, { hoisted, querySlots, slots, fixedText, entries, imports: { values } }: PathsEmitInput): string {

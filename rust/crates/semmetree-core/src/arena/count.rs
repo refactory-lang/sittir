@@ -606,7 +606,7 @@ impl ArenaChunks {
     ///
     /// What `entry_slot` refuses, and `ArenaError::Malformed` for more holds
     /// than the entry has.
-    fn give_back_text(&mut self, at: Address, holds: u32) -> Result<(), ArenaError> {
+    pub(super) fn give_back_text(&mut self, at: Address, holds: u32) -> Result<(), ArenaError> {
         let (meta, at_slot, slot) = entry_slot(&mut self.chunks, at)?;
         let mut from_slot = holds;
         if slot & SLOT_SATURATED == SLOT_SATURATED {
@@ -890,6 +890,11 @@ impl ArenaChunks {
         } else {
             self.drop_count(held, walk)?;
         }
+        if self.moves_wait() && !walk.stack.is_empty() {
+            for to in self.forget_moves(held.at()) {
+                walk.give_back(to);
+            }
+        }
         self.release_dead(walk)
     }
 
@@ -906,6 +911,9 @@ impl ArenaChunks {
     fn dies(&mut self, held: Held, walk: &mut Releasing) -> Result<(), ArenaError> {
         if let Held::Record(at) = held {
             self.words_mut(at, 1)?[0] |= RELEASED;
+            if self.moves_wait() {
+                self.forget_subtree(at);
+            }
         }
         walk.stack.push(held);
         Ok(())

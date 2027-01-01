@@ -3226,6 +3226,10 @@ describe('the names of a path\'s forms', () => {
 		expect(await refusals('(a) @identifier.qualified.Path\n((a) @identifier.qualified.Path (#eq? @identifier.qualified.Path "x"))\n(b) @identifier.qualified', qualified)).toEqual([]);
 	});
 
+	it.each(['(_) @identifier.qualified.Path', '(call (_) @identifier.qualified.Path)', '(call (a) @identifier.qualified.Path)', '"a" @identifier.qualified.Path'])('are refused on a claim that is not at the top, or names no kind: %s', async (bindings) => {
+		await expect(readBindings(`(b) @identifier.qualified\n${bindings}`)).rejects.toThrow('bindings.scm line 2: a narrowing names a top-level claim of a kind');
+	});
+
 	it('are refused on the only kind of a path', async () => {
 		expect(await refusals('(a) @identifier.qualified.Path', qualified)).toEqual([['place-alone', false, 'bindings.scm line 1: a names its form Path, and no other kind claims identifier.qualified; a name tells the kinds of one path apart']]);
 	});

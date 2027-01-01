@@ -60,7 +60,6 @@ export function apiEmitInput(config: EmitApiConfig): ApiEmitInput {
 		api: languageApiName(grammar),
 		nodeType: grammarNodeTypeName(grammar),
 		typeMap: grammarTypeMapName(grammar),
-		rootTypeName: config.rootTypeName,
 		rootTreeTypeName: config.rootTreeTypeName,
 		rootKinds: config.rootKinds,
 		builderModes: BUILDER_MODES.map(({ mode, surface, alias }) => ({ mode, module: irModuleOf(surface), alias })),

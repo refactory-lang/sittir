@@ -3,7 +3,7 @@
 //! parsed trees its cells link are held for the render.
 
 
-use super::standing::{standing, Stands};
+use super::standing::Stands;
 use super::{admit, Address, ArenaError, ArenaRead, Cell, CellAt, CellWord, RecordGrammar};
 use crate::engine::{Engine, ReadSources};
 use crate::prepare::RenderContext;
@@ -16,24 +16,49 @@ use crate::types::{KindId, NodeIndex};
 impl<G: RecordGrammar> Engine<G> {
     /// Where what the sides of the record at `at` hold stands in its text,
     /// and with `values` each value with a text of its own (`standing`), as
-    /// one array: the first and last byte its template writes, then for each
-    /// part the word and item of its site, both 0 for the record's own side,
-    /// the part's code (`Part`), and its first and last byte.
+    /// one array: the first and last byte its template writes; for each part
+    /// the word and item of its site, both 0 for the record's own side, the
+    /// part's code (`Part`), and its first and last byte; and last, only where
+    /// there is such a side, one word for the sides on which a read leaves out
+    /// of the record's bytes what its first or last value holds there, 1 for
+    /// the leading side and 2 for the trailing one. A read gives an extra at
+    /// the edge of a node the surface exposes in its place
+    /// (`SurfaceKinds::exposes_in_place`) to the node's item, and prints the
+    /// node with it; at the edge of any other, to the node itself.
     ///
     /// # Errors
     ///
-    /// What `standing` refuses.
-    pub fn standing_words(&self, at: Address, values: bool) -> Result<Vec<u32>, ArenaError> {
-        let built = self.built();
+    /// What `settled_standing` refuses.
+    pub fn standing_words(&mut self, at: Address, values: bool) -> Result<Vec<u32>, ArenaError> {
+        let surface = self.grammar().surface_kinds();
+        let built = self.built_mut();
         built.readable()?;
-        let found = standing(built, G::read_shape(), at, values)?;
-        let mut words = Vec::with_capacity(2 + 5 * found.parts.len());
+        let found = built.settled_standing(G::read_shape(), at, values)?;
+        let mut leaves_out = 0;
+        if surface.exposes_in_place(built.header_kind(at)?) {
+            let (own, reach) = (super::side::record_bytes(built, at)?.span, built.settled_reach(G::read_shape(), at)?);
+            leaves_out = u32::from(reach.start == own.start) | u32::from(reach.end == own.end) << 1;
+        }
+        let mut words = Vec::with_capacity(3 + 5 * found.parts.len());
         words.extend([found.written.start, found.written.end]);
         for Stands { site, part, span } in found.parts {
             let (word, item) = site.map_or((0, 0), |site| (site.word, site.item));
             words.extend([word, item, part as u32, span.start, span.end]);
         }
+        words.extend((leaves_out != 0).then_some(leaves_out));
         Ok(words)
+    }
+
+    /// How far the values of the record at `at` reach in its text
+    /// (`ArenaChunks::settled_reach`): the first and the last byte.
+    ///
+    /// # Errors
+    ///
+    /// What `settled_reach` refuses.
+    pub fn reach_words(&mut self, at: Address) -> Result<Vec<u32>, ArenaError> {
+        let built = self.built_mut();
+        built.readable()?;
+        built.settled_reach(G::read_shape(), at).map(|reach| vec![reach.start, reach.end])
     }
 
     /// What `f` answers of the node the read `read` left a record of at
@@ -211,12 +236,44 @@ impl<G: RecordGrammar> Engine<G> {
     /// `admit` refuses, a side's built record `entries` refuses, else what
     /// the record's render refuses.
     pub fn render_at(&self, built: &super::ArenaChunks, at: Address, changed: ChangedEdges, options: &crate::options::ResolvedOptions, templates: bool, entries: crate::engine::AdmitEntry) -> Result<Vec<u8>, RenderError> {
+        self.render_with(built, at, changed, options, templates, entries, None)
+    }
+
+    /// `render_at` under the engine's own options, with what the print says
+    /// of where its text landed (`spacing::Placed`); none from a print whose
+    /// output could not tell.
+    ///
+    /// # Errors
+    ///
+    /// As `render_at`.
+    pub fn render_placed(&self, built: &super::ArenaChunks, at: Address, changed: ChangedEdges, entries: crate::engine::AdmitEntry) -> Result<(Vec<u8>, Option<crate::spacing::Placed>), RenderError> {
+        let placed = std::cell::Cell::new(None);
+        let out = self.render_with(built, at, changed, self.options(), false, entries, Some(&placed))?;
+        Ok((out, placed.take()))
+    }
+
+    #[allow(clippy::too_many_arguments, reason = "`render_at`'s, and where the print leaves what it placed")]
+    fn render_with(
+        &self,
+        built: &super::ArenaChunks,
+        at: Address,
+        changed: ChangedEdges,
+        options: &crate::options::ResolvedOptions,
+        templates: bool,
+        entries: crate::engine::AdmitEntry,
+        placed: Option<&std::cell::Cell<Option<crate::spacing::Placed>>>,
+    ) -> Result<Vec<u8>, RenderError> {
         let root = root_at::<G>(built, at, changed)?;
         let trees = crate::engine::SourceRecords::new(self, built, entries);
         let read = ReadSources::over(&trees);
         let through = crate::render::ThroughTemplates(&read);
         let sources: &dyn crate::render::SourceTable = if templates { &through } else { &read };
-        G::render_record(self.grammar(), root, Some(built), built, self.written(), &RenderContext::new(options, sources))
+        let ctx = RenderContext::new(options, sources);
+        let ctx = match placed {
+            Some(placed) => ctx.with_copies(placed),
+            None => ctx,
+        };
+        G::render_record(self.grammar(), root, Some(built), built, self.written(), &ctx)
     }
 
     /// The lone built leaf of `kind` whose `TextRef` is at `text` in the

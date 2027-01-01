@@ -13,6 +13,7 @@ import type {
 	LayoutNs,
 	LeafNs,
 	NameArgs,
+	NameWordsAt,
 	Terminal,
 	TriviaFlanks,
 	NonEmptyArray,
@@ -17559,7 +17560,13 @@ export interface IdentifierNs extends LeafNs<
 	string,
 	Identifier.Bound,
 	TSKindId.Identifier,
-	NameArgs<Identifier | string, number, F$._ReservedWord_buildIdentifier>
+	NameArgs<
+		Identifier | string,
+		number,
+		F$._ReservedWord_buildIdentifier,
+		NameWordsAt<DottedName, 'qualifier'>,
+		NameWordsAt<DottedName, 'name'>
+	>
 > {}
 
 export interface IntegerDecimalPlainNs extends LeafNs<
