@@ -31,7 +31,7 @@ function report(data) {
     const count=modes.length===4?16:12;
     const off=byMode('off'),current=byMode('current');
     for(const x of samples) {
-      if((x.arenaPublishCalls??0)!==Number(x.mode!=='off') ||
+      if((x.handoffImmediate??0)!==0 || (x.arenaPublishCalls??0)!==Number(x.mode!=='off') ||
          (x.arenaMoveToOutputCalls??0)!==Number(x.mode==='current') ||
          (x.arenaFinishMovesCalls??0)!==0 ||
          (x.mode==='packed' && x.runs!==3)) throw Error('wrong path');
@@ -42,13 +42,13 @@ function report(data) {
     for(const mode of modes) {
       const lane=byMode(mode);
       if(lane.length!==count||lane.some((x,i)=>x.round!==i))throw Error('missing or duplicate round');
-      for(const metric of ['build','edit','first','writer','switchAndDrop','schedule','commit','repeat','idle','turns','astDrop','lastDrop','drop','withIndex','total']) {
+      for(const metric of ['build','edit','first','writer','switchAndDrop','schedule','commit','handoffImmediate','handoffMicrotask','repeat','idle','turns','astDrop','lastDrop','drop','withIndex','total']) {
         if(lane.every(x=>x[metric]===undefined))continue;
         if(lane.some(x=>!Number.isFinite(x[metric])))throw Error('incomplete metric '+metric);
         const times=lane.map(x=>x[metric]);
         const diff=control=>control.every(r=>Number.isFinite(r[metric]))
           ? median(times.map((v,i)=>v-control[i][metric])) : null;
-        result.push({run,n,mode,metric,unit:metric==='turns'?'count':'ms',count,median:median(times),
+        result.push({run,n,mode,metric,unit:/^(turns|handoffImmediate|handoffMicrotask)$/.test(metric)?'count':'ms',count,median:median(times),
           min:Math.min(...times),max:Math.max(...times),deltaOff:diff(off),deltaCurrent:diff(current)});
       }
     }
