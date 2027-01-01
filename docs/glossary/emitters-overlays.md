@@ -140,7 +140,7 @@ A child test as the predicate that compiles it: a text test is `eq`, an excludin
 
 ### `packages/codegen/src/emitters/overlays/portable/read-tests.ts::slotSubjectOf`
 
-`SlotSubjectOf` over an assembled node map: a kind's slot, found by its model name, by its number among the kind's native node slots (`render-module.ts::nodeSlotNumbers`), keyed by the kind's stamped id, the numbering the query slot table carries too (`client-utils.ts::querySlotRows`).
+`SlotSubjectOf` over an assembled node map: a kind's slot, found by its model name, by its number among the kind's native node slots (`render-module.ts::nodeSlotNumbers`), keyed by the kind's stamped id, the numbering the language's slot functions answer with too (`client-utils.ts::querySlotRows`).
 
 ### `packages/codegen/src/emitters/overlays/portable/read-tests.ts::SlotSubjectOf`
 
@@ -184,7 +184,7 @@ The keyword a slot of a kind holds the presence of, or nothing for any other slo
 
 ### `packages/codegen/src/emitters/overlays/portable/read-tests.ts::presenceKeywordOf`
 
-`PresenceKeywordOf` over an assembled node map: a kind's slot, found by its model name, read by `shared.ts::keywordPresenceValue`, the fact the query slot table stamps too (`client-utils.ts::querySlotRows`).
+`PresenceKeywordOf` over an assembled node map: a kind's slot, found by its model name, read by `shared.ts::keywordPresenceValue`, the fact the language's slot functions answer with too (`client-utils.ts::querySlotRows`).
 
 ### `packages/codegen/src/emitters/overlays/portable/read-tests.ts::TypeOf`
 

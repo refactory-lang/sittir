@@ -840,7 +840,7 @@ export class ObjectStorage {
 	}
 
 	rootOf({ start, data }: ObjectRoute): ObjectNode {
-		return new ObjectNode(data, this.#handle, start);
+		return new ObjectNode(data, this.#handle!.slots, this.#handle, start);
 	}
 
 	replaceRoot({ start, data }: ObjectRoute, made: object): void {

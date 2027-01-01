@@ -1,7 +1,8 @@
-import type { LanguageSlots, QuerySlots } from '@sittir/types';
+import type { SlotTable } from '@sittir/model/slot-rows';
+import type { LanguageSlots } from '@sittir/types';
 
 /** The slot functions of a language with these rows, as `slots.ts` answers for a generated one. */
-export function languageSlotsOf(rows: QuerySlots): LanguageSlots {
+export function languageSlotsOf(rows: SlotTable): LanguageSlots {
 	const row = (kind: number, slot: number) => rows[kind]?.find(([, number]) => number === slot);
 	const names = [...new Set(Object.values(rows).flatMap((held) => held.map(([accessor]) => accessor)))];
 	return {
@@ -11,7 +12,7 @@ export function languageSlotsOf(rows: QuerySlots): LanguageSlots {
 		slotKeyword: (kind, slot) => row(kind, slot)?.[2],
 		slotKeywordKind: (kind, slot) => row(kind, slot)?.[4],
 		slotHasBlank: (kind, slot) => row(kind, slot)?.[5] === true,
-		slotMember: (kind, slot, text) => row(kind, slot)?.[6]?.[text] ?? text,
+		slotMember: (_kind, _slot, text) => text,
 		isSlotName: (name) => names.includes(name),
 		slotNames: () => names
 	};

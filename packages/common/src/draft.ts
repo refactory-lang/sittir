@@ -1,6 +1,7 @@
-import type { AnyUntypedNode, QuerySlots } from '@sittir/types';
+import type { AnyUntypedNode, LanguageSlots } from '@sittir/types';
 import { admitEngines, currentHandle, inEngine, isLive, type EngineHandle } from './engine-scope.ts';
 import type { DraftFunctions } from './draft-kinds.ts';
+import { accessorStoredAs } from './language-slots.ts';
 import { leafLiteral, type LeafLiteral } from './leaf-literal.ts';
 import { changeCount, optionSetter } from './handle.ts';
 import { nodeText, sidesOf, slotOf } from './node-data.ts';
@@ -88,7 +89,7 @@ type SlotResolver = (kind: number, slot: string, value: unknown) => unknown;
 
 export class DraftSession {
 	readonly kinds: DraftFunctions;
-	readonly #querySlots: QuerySlots;
+	readonly #slots: LanguageSlots;
 	readonly #resolveSlot: SlotResolver | undefined;
 	readonly #handle: DraftHandle;
 	readonly #refuseTexts: TextCheck | undefined;
@@ -97,10 +98,10 @@ export class DraftSession {
 	#parts: WeakMap<object, DraftItem> | undefined;
 	#call = 'build';
 
-	constructor(engine: EngineHandle & { readonly querySlots: QuerySlots }, builders: object, refuseTexts?: TextCheck, resolveSlot?: SlotResolver) {
+	constructor(engine: EngineHandle & { readonly slots: LanguageSlots }, builders: object, refuseTexts?: TextCheck, resolveSlot?: SlotResolver) {
 		this.#engine = engine;
 		this.#refuseTexts = refuseTexts;
-		this.#querySlots = engine.querySlots;
+		this.#slots = engine.slots;
 		this.#resolveSlot = resolveSlot;
 		this.kinds = builders as DraftFunctions;
 		const live = (): EngineHandle => this.#live();
@@ -218,8 +219,9 @@ export class DraftSession {
 			const { node, options } = data;
 			return name in options ? () => options[name] : name in node ? () => slotOf(node, name) : undefined;
 		}
-		const slot = this.#querySlots[data.kind]?.find(([accessor]) => accessor === name);
-		return slot === undefined ? undefined : () => data.slots[slot[3]];
+		const slot = this.#slots.slotNamed(data.kind, name);
+		const key = slot === undefined ? undefined : this.#slots.slotKey(data.kind, slot);
+		return key === undefined ? undefined : () => data.slots[key];
 	}
 
 	#live(): EngineHandle {
@@ -235,11 +237,10 @@ export class DraftSession {
 
 	#admitted(kind: number, slots: Stored): Stored {
 		const engine = this.#live();
-		const rows = this.#querySlots[kind];
 		return Object.freeze(
 			Object.fromEntries(
 				Object.entries(slots).map(([key, stored]) => {
-					const accessor = rows?.find((row) => row[3] === key)?.[0] ?? key;
+					const accessor = accessorStoredAs(this.#slots, kind, key) ?? key;
 					if (!Array.isArray(stored) || this.partOf(stored) !== undefined) {
 						this.#admitChild(engine, kind, accessor, stored);
 						return [key, stored];

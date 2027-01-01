@@ -1,11 +1,10 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { allGrammars } from '@sittir/codegen/grammars';
-import type { QuerySlotEntry, QuerySlots } from '@sittir/types';
 import { requireGrammarModule } from '../src/grammar-internals.ts';
 import { readRust } from '../src/rust-source.ts';
 import { readNodeModelFile } from '../src/validate/common.ts';
-import { slotTableOf } from '@sittir/model/slot-rows';
+import { slotTableOf, type SlotRow, type SlotTable } from '@sittir/model/slot-rows';
 
 type Cardinality = 'one' | 'optional' | 'list' | 'list of one or more' | 'keyword' | 'counted keyword';
 
@@ -136,7 +135,7 @@ async function rustSlotsOf(source: string, kindIds: string): Promise<RustSlots> 
 }
 
 /** Each fact on which a provider and the model disagree, by kind, slot and fact. */
-function disagreements({ slots, textOf }: Model, javascript: QuerySlots, rust: RustSlots, nameOf: (kind: number) => string): readonly string[] {
+function disagreements({ slots, textOf }: Model, javascript: SlotTable, rust: RustSlots, nameOf: (kind: number) => string): readonly string[] {
 	const found: string[] = [];
 	for (const kind of new Set([...slots.keys(), ...Object.keys(javascript).map(Number), ...rust.slots.keys()])) {
 		const compare = (provider: string, slot: string, fact: string, expected: unknown, actual: unknown): void => {
@@ -146,7 +145,7 @@ function disagreements({ slots, textOf }: Model, javascript: QuerySlots, rust: R
 		const holder = rust.shownBy.get(kind) ?? kind;
 		const facts = slots.get(kind) ?? slots.get(holder) ?? [];
 		const numbered = facts.map(({ storageKey }, number) => `${number} ${storageKey}`);
-		const rows: readonly QuerySlotEntry[] = javascript[kind] ?? [];
+		const rows: readonly SlotRow[] = javascript[kind] ?? [];
 		const fields = rust.slots.get(holder);
 		compare('JavaScript', '', 'the number of each slot', numbered, [...rows].sort(([, a], [, b]) => a - b).map(([, number, , storageKey]) => `${number} ${storageKey}`));
 		if (fields !== undefined) compare('Rust', '', 'the number of each slot', numbered, [...fields].sort((a, b) => a.number - b.number).map(({ storageKey, number }) => `${number} ${storageKey}`));
@@ -208,13 +207,13 @@ describe('a slot fact that no longer matches the model', async () => {
 	const only = <T>(from: ReadonlyMap<number, T>): ReadonlyMap<number, T> => new Map([FUNCTION, PREFIX, DECORATED].map((kind) => [kind, from.get(kind)!]));
 	const held: Model = { ...model, slots: only(model.slots) };
 	const rows = Object.fromEntries(only(new Map(Object.entries(javascript).map(([kind, row]) => [Number(kind), row]))));
-	const found = async (table: QuerySlots, rust: string): Promise<readonly string[]> => {
+	const found = async (table: SlotTable, rust: string): Promise<readonly string[]> => {
 		const read = await rustSlotsOf(rust, kindIds);
 		return disagreements(held, table, { ...read, shownBy: new Map() }, nameOf);
 	};
-	const changing = (kind: number, accessor: string, place: number, value: unknown): QuerySlots => ({
+	const changing = (kind: number, accessor: string, place: number, value: unknown): SlotTable => ({
 		...rows,
-		[kind]: rows[kind]!.map((row) => (row[0] === accessor ? (row.with(place, value as never) as unknown as QuerySlotEntry) : row))
+		[kind]: rows[kind]!.map((row) => (row[0] === accessor ? (row.with(place, value as never) as unknown as SlotRow) : row))
 	});
 
 	it('is not reported while nothing is changed', async () => {

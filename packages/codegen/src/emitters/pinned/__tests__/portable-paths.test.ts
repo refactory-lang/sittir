@@ -1,6 +1,6 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import type { PortableCondition, PortableReadTable } from '@sittir/model/portable-read-table';
-import type { QuerySlots } from '@sittir/types';
+import type { SlotTable } from '@sittir/model/slot-rows';
 import { bootstrapDir, isBootstrapped } from '../../../bootstrap/bootstrap.ts';
 import { idPathOf } from '../../overlays/portable/id-paths.ts';
 import { pathReader, type PathReader } from './support.ts';
@@ -18,7 +18,7 @@ const TRUE = 10;
 const FALSE = 11;
 const FIELD = 12;
 
-const SLOTS: QuerySlots = {
+const SLOTS: SlotTable = {
 	[FUNCTION]: [['name', 0, undefined, '_name']],
 	[DECORATED]: [
 		['decorators', 0, undefined, '_decorator'],
@@ -127,7 +127,7 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the path functions', () => {
 
 describe.skipIf(!isBootstrapped(bootstrapDir()))('the path functions over a slot that must hold nothing', () => {
 	const [HOLDER, FLAGGED, PLAIN, OWNER] = [30, 31, 32, 33];
-	const SLOTS: QuerySlots = {
+	const SLOTS: SlotTable = {
 		[HOLDER]: [['items', 0, undefined, '_items']],
 		[FLAGGED]: [['flag', 0, 'flag', '_flag']],
 		[PLAIN]: [['name', 0, undefined, '_name']],
@@ -164,7 +164,7 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the path functions over a slot
 
 describe.skipIf(!isBootstrapped(bootstrapDir()))('the path functions over a slot that must hold at least none', () => {
 	const [HOLDER, LISTED, PLAIN, BARE] = [30, 31, 32, 33];
-	const SLOTS: QuerySlots = {
+	const SLOTS: SlotTable = {
 		[HOLDER]: [['items', 0, undefined, '_items']],
 		[LISTED]: [['values', 0, undefined, '_values']],
 		[PLAIN]: [['name', 0, undefined, '_name']]
@@ -201,7 +201,7 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the path functions through a l
 	const PLAIN = 24;
 	const ITEMS = { slots: { [PARAMS]: 0 } };
 	const ELEMENT = { slots: { [PARAM]: 0 } };
-	const SLOTS: QuerySlots = {
+	const SLOTS: SlotTable = {
 		[METHOD]: [['params', 0, undefined, '_params']],
 		[PARAMS]: [['items', 0, undefined, '_items']],
 		[PARAM]: [['element', 0, undefined, '_element']]

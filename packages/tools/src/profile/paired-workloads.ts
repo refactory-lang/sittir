@@ -132,6 +132,11 @@ interface UpdatedListModule {
 	updatedLists(engine: Engine): { timed(n: number): { steps: Readonly<Record<string, number>>; sha256: string } };
 }
 
+interface LastSlotModule {
+	readonly writtenMethodsName: string;
+	writtenBodies(engine: Engine): { timed(): { steps: Readonly<Record<string, number>>; sha256: string } };
+}
+
 interface HeldModule {
 	settle(): Promise<void>;
 	heldTrees(
@@ -346,6 +351,22 @@ async function rustWorkload(request: WorkloadRequest, engine: Engine): Promise<W
 					return { name: updatedListName(n), rendered: sha256 };
 				});
 				return { values, identity, entries: () => identity.map(({ name, rendered }) => ({ name, rendered, edits: {} })) };
+			}
+		};
+	}
+	if (request.kind === 'last-slot') {
+		const { writtenMethodsName: name, writtenBodies } = await scriptModule<LastSlotModule>('scripts/ci/paired-refs/last-slot.mjs');
+		const bodies = writtenBodies(engine);
+		return {
+			calibrated: true,
+			warmup: () => void bodies.timed(),
+			sample: () => {
+				const { steps, sha256 } = bodies.timed();
+				return {
+					values: Object.fromEntries(Object.entries(steps).map(([step, ms]) => [`${name}.${step}`, ms])),
+					identity: { name, rendered: sha256 },
+					entries: () => [{ name, rendered: sha256, edits: {} }]
+				};
 			}
 		};
 	}

@@ -1572,10 +1572,6 @@ The marker part.
 
 The exponent's sign.
 
-### `packages/types/src/query-plan.ts::QuerySlotEntry`
-
-The row a node read and a query share for one slot, so the two number a kind's slots the same way.
-
 ### `packages/types/src/query-plan.ts::QuerySlotPath`
 
 What lets a condition on a slot mean what the slot's accessor returns. The generator writes it from the model's chain, as a constant `QuerySlotPaths` returns, so the recorder steps through the same nodes the accessor does and neither works them out.

@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
-import type { Cond, QuerySlots, SlotRef } from '@sittir/types';
+import type { SlotTable } from '@sittir/model/slot-rows';
+import type { Cond, SlotRef } from '@sittir/types';
 import type { QueryHooks } from '../src/query.ts';
 import { queryContext as contextOf } from './support/query-context.ts';
 
@@ -12,9 +13,9 @@ interface QueryTestView extends Iterable<unknown> {
 	where(condition: (slots: NameRecorder) => Cond): QueryTestView;
 }
 
-const queryContext = (querySlots: QuerySlots, membership?: QueryHooks['membership']) => contextOf<QueryTestView>(querySlots, membership);
+const queryContext = (rows: SlotTable, membership?: QueryHooks['membership']) => contextOf<QueryTestView>(rows, membership);
 
-function nameSlots(slot: number, kind = 42): QuerySlots {
+function nameSlots(slot: number, kind = 42): SlotTable {
 	return Object.freeze({ [kind]: [['name', slot, undefined, '_name']] });
 }
 
@@ -67,7 +68,7 @@ describe('the plans of a where', () => {
 			isMember: (kind, type) => kind === type || (kind === 40 && (type === 41 || type === 42)),
 			membersOf: (kind) => (kind === 40 ? [41, 42] : [kind])
 		};
-		const context = queryContext(Object.freeze({ 41: [['name', 0, undefined, '_name']], 42: [['other', 0, undefined, '_other'], ['name', 1, undefined, '_name']] }) as QuerySlots, members);
+		const context = queryContext(Object.freeze({ 41: [['name', 0, undefined, '_name']], 42: [['other', 0, undefined, '_other'], ['name', 1, undefined, '_name']] }) as SlotTable, members);
 		expect([...context.view.ofType(40).where((slots) => slots.name.eq('target'))]).toEqual([]);
 		expect(context.walks[0]).toMatchObject({ kinds: [41, 42], plan: { op: 'eq', text: 'target', slots: { 41: 0, 42: 1 } } });
 	});

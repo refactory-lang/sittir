@@ -12,7 +12,6 @@ import type {
 	NodeStorage,
 	NodeStorageOptions,
 	Pending,
-	QuerySlots,
 	Rendered,
 	StructureTable
 } from '@sittir/types';
@@ -65,7 +64,6 @@ export type ViewNode = (data: NodeData, handle: EngineHandle | undefined, route:
 export interface TreeEngineHandle extends EngineHandle {
 	hydrate: LanguageHooks<LanguageAPI>['hydrate'];
 	readonly view: ViewNode;
-	readonly querySlots: QuerySlots;
 	readonly slots: LanguageSlots;
 	readonly nativeSlots?: NativeSlots;
 	readonly structure: StructureTable;

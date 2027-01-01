@@ -71,7 +71,7 @@ const arenaOf = (): Arena =>
 			never
 		),
 		(data) => data,
-		{ current: {}, settle: <T>(node: T): T => node, hydrate: () => undefined, querySlots: {}, slots: languageSlotsOf({}), structure: {} } as never,
+		{ current: {}, settle: <T>(node: T): T => node, hydrate: () => undefined, slots: languageSlotsOf({}), structure: {} } as never,
 		{ words: {}, places: {}, leaves: {} }
 	);
 

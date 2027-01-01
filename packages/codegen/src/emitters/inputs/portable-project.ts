@@ -1,6 +1,7 @@
 import type { PortableBuildArm, PortableBuildTable, PortableSeat, PortableSlotRoute } from '@sittir/model/portable-table';
 import type { SlotClaim } from '@sittir/model/portable-unread';
-import type { PortableFact, QueryPlan, QuerySlotEntry, QuerySubject } from '@sittir/types/query-plan';
+import type { SlotTable } from '@sittir/model/slot-rows';
+import type { PortableFact, QueryPlan, QuerySubject } from '@sittir/types/query-plan';
 
 export interface ProjectionArm {
 	readonly path: string;
@@ -26,7 +27,7 @@ export interface ProjectionContainer {
 
 export interface PortableReadInput {
 	readonly hoisted: Readonly<Record<number, readonly string[]>>;
-	readonly querySlots: Readonly<Record<number, readonly QuerySlotEntry[]>>;
+	readonly querySlots: SlotTable;
 	readonly slots: NonNullable<PortableBuildTable['slots']>;
 }
 

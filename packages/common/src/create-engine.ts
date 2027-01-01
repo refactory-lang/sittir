@@ -401,14 +401,13 @@ function assembleEngine<API extends LanguageAPI, M extends BuilderMode>(
 	stampEngineStorage(identity, storage);
 	const view = hooks.view as ViewNode;
 	const viewed = (data: object): object => view(data as NodeData, handle, null);
-	const named: NamedMembership = { ...hooks.membership, nameOf: (kind) => hooks.trivia.kindName(kind as API['kindId']), view: (stored) => storedNodeOf(hydrateStored(stored) as object, handle).node };
+	const named: NamedMembership = { ...hooks.membership, nameOf: (kind) => hooks.trivia.kindName(kind as API['kindId']), view: (stored) => storedNodeOf(hydrateStored(stored) as object, hooks.slots, handle).node };
 	const setterModule = setters as { readonly withNode?: EngineHandle['withNode']; readonly setterTakes?: SetterCounts };
 	const handle: TreeEngineHandle = {
 		current: identity,
 		hydrate: hooks.hydrate,
 		view,
 		withNode: countingSetters(setterModule.withNode, setterModule.setterTakes, kindName),
-		querySlots: hooks.querySlots,
 		slots: hooks.slots,
 		nativeSlots: hooks.nativeSlots,
 		structure: hooks.structure,

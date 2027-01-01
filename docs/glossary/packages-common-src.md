@@ -176,7 +176,7 @@ Records the engine handle that read a tree (`TreeEngineHandle`), so the wrap lay
 
 ### `packages/common/src/engine-scope.ts::TreeEngineHandle`
 
-The handle a parsed tree is bound to: an `EngineHandle` that also carries the engine's generated `hydrate`. Only `createEngine` binds trees, so only its handle needs it; a handle that only scopes factory calls (a validator's, a test's) has none. `hydrateStored` reads it, so a stored coordinate always hydrates and never falls back to the raw value. `view` shows stored data as a node (`ViewNode`). An edit reads the slot tables from it, and which kinds a slot takes (`structure`, `membership`).
+The handle a parsed tree is bound to: an `EngineHandle` that also carries the engine's generated `hydrate`. Only `createEngine` binds trees, so only its handle needs it; a handle that only scopes factory calls (a validator's, a test's) has none. `hydrateStored` reads it, so a stored coordinate always hydrates and never falls back to the raw value. `view` shows stored data as a node (`ViewNode`). An edit asks it for the language's slot functions (`slots`), and for which kinds a slot takes (`structure`, `membership`).
 
 ### `packages/common/src/engine-scope.ts::ViewNode`
 
@@ -276,7 +276,7 @@ The tree handle a token stands for. A copy's is made when it is first asked for 
 
 ### `packages/common/src/query.ts::queryFacet`
 
-Makes a parsed node's query facet, for a node with structure and for a leaf alike (a leaf's kind has no slots, and nothing lies below it): a Proxy over the node, its address, its kind and its tree, with one handler shared by every facet (`FACET`). It refuses a node that holds no tree or has no address, and says how to get a tree: render the node, parse the text, and query the root that parse returns. The facet answers `$children`, `$descendants` and the accessor names in the kind's `querySlots` row, each with a new lazy view, and refuses any other string key except `then`. `then` and a symbol key read as `undefined`: an async function that returns a facet resolves its value by reading `then`, so refusing it would make that return reject. A slot named `then` would still read as its view. The facet cannot be written. It keeps the link the queried node had when the query was made (`startAt`): a root's handle comes to stand for the tree an `$update` made, and a hit of the tree before it must never be routed into that one.
+Makes a parsed node's query facet, for a node with structure and for a leaf alike (a leaf's kind has no slots, and nothing lies below it): a Proxy over the node, its address, its kind and its tree, with one handler shared by every facet (`FACET`). It refuses a node that holds no tree or has no address, and says how to get a tree: render the node, parse the text, and query the root that parse returns. The facet answers `$children`, `$descendants` and the accessors of the kind's slots, each with a new lazy view, and refuses any other string key except `then`. `then` and a symbol key read as `undefined`: an async function that returns a facet resolves its value by reading `then`, so refusing it would make that return reject. A slot named `then` would still read as its view. The facet cannot be written. It keeps the link the queried node had when the query was made (`startAt`): a root's handle comes to stand for the tree an `$update` made, and a hit of the tree before it must never be routed into that one.
 
 ### `packages/common/src/query.ts::TreeQuery`
 
@@ -2293,7 +2293,7 @@ A root holds items or inner comments, never both, so a caller gives it one of th
 
 ### `packages/common/src/flanks.ts::flanksLeft`
 
-`flanksBeside` for a write to a root's slots, whose ends it finds itself. The slots come in the order the root prints them (`querySlots`), so the first item of the first slot that holds any stands first in the file, and what stands last is found from the other end. It reads the two items that stood there and the two that take their places, so its cost does not grow with the file. A draft says which original stands at each end of a slot (`SlotChange.ends`), and an original that stays where it was is not read at all, whether or not the draft changed it.
+`flanksBeside` for a write to a root's slots, whose ends it finds itself. The slots come in the order the root prints them (`slotsOf`), so the first item of the first slot that holds any stands first in the file, and what stands last is found from the other end. It reads the two items that stood there and the two that take their places, so its cost does not grow with the file. A draft says which original stands at each end of a slot (`SlotChange.ends`), and an original that stays where it was is not read at all, whether or not the draft changed it.
 
 ### `packages/common/src/flanks.ts::lostFlanks`
 
@@ -2604,6 +2604,14 @@ The text in its spelled form: the spelling the text is declared under, or the te
 ### `packages/common/src/language-slots.ts::slotStoredAs`
 
 The number of the slot of `kind` stored under a key, found by visiting the kind's slots. Generated code has no function of its own for it: it would write every kind's keys a second time, and only a write to a slot asks, once for each slot it changes.
+
+### `packages/common/src/language-slots.ts::accessorStoredAs`
+
+The accessor of the slot of `kind` stored under a key, found as `slotStoredAs` finds its number. A draft asks when it goes down a route, whose steps name the keys a holder stores its slots under, and when it checks what a builder stored.
+
+### `packages/common/src/language-slots.ts::slotsOf`
+
+The slots of a kind in their order, each with its accessor and the key it is stored under.
 
 ### `packages/common/src/spelled.ts::memberOf`
 
@@ -3533,7 +3541,7 @@ The data of a draft node this session made. It throws for one of another session
 
 ### `packages/common/src/draft.ts::DraftSession::memberOf`
 
-The accessor `name` of a draft node, by the kind's slot table, or `undefined` when the kind has no such slot. For a node with options set, the option, else what the node itself holds under that name (`slotOf`). A coercer that reads a child's slot reads a draft node's stored one through it. The function it returns looks the member up again when it is called, so one taken out of the callback is refused after it, and holds none of the construction's values.
+The accessor `name` of a draft node, if the kind has a slot of that name, or `undefined` when the kind has no such slot. For a node with options set, the option, else what the node itself holds under that name (`slotOf`). A coercer that reads a child's slot reads a draft node's stored one through it. The function it returns looks the member up again when it is called, so one taken out of the callback is refused after it, and holds none of the construction's values.
 
 ### `packages/common/src/draft.ts::DraftSession::end`
 
@@ -4056,7 +4064,7 @@ A list as an array the caller can use, and the function that ends it. It is a pr
 
 ### `packages/common/src/stored-node.ts::StoredNode`
 
-A stored node read slot by slot without making views of its children, which an edit of a long list depends on. Slots are read by their `querySlots` row.
+A stored node read slot by slot without making views of its children, which an edit of a long list depends on. A slot is named by its accessor, and each storage finds its own place for it through the language's slot functions: the key of an object's data, the cell of a record or the accessor of a view.
 
 ### `packages/common/src/stored-node.ts::StoredNode::kept`
 

@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { onlyPathOf, slotClaimsOf } from '@sittir/model/portable-unread';
 import type { PortableReadTable } from '@sittir/model/portable-read-table';
-import type { QuerySlots } from '@sittir/types';
+import type { SlotTable } from '@sittir/model/slot-rows';
 import { readableEntries } from '../../../bindings/read-entries.ts';
 import { REPO_ROOT } from '../../../grammars.ts';
 import type { PortableSlotRoute } from '@sittir/model/portable-table';
@@ -107,7 +107,7 @@ export async function emittedPathReader(input: PathsEmitInput): Promise<PathRead
 	return (node) => (paths[`pathOf${node.$type}`] ?? (() => onlyPathOf(input.entries[node.$type] ?? [])))(node);
 }
 
-export const pathReader = ({ entries, fixedText }: Pick<PortableReadTable, 'entries' | 'fixedText'>, querySlots: QuerySlots): Promise<PathReader> =>
+export const pathReader = ({ entries, fixedText }: Pick<PortableReadTable, 'entries' | 'fixedText'>, querySlots: SlotTable): Promise<PathReader> =>
 	emittedPathReader({
 		hoisted: {},
 		querySlots,

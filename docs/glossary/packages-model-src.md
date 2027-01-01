@@ -3243,9 +3243,17 @@ The `PlanSubjects` of reached items, read through `PlanItems`: a subject reads t
 
 A query over a built or changed node reads the stored data through it (`query.ts::storedItems`), and the portable tools read a node through its rows.
 
+### `packages/model/src/slot-rows.ts::SlotRow`
+
+One slot of a kind with its facts together: its accessor, its number, its keyword where it holds that keyword's presence, the key a node stores it under, the keyword's kind id where its storage stamps one, and `true` where it is an optional preference whose blank arm its accessor reads as `null`.
+
+### `packages/model/src/slot-rows.ts::SlotTable`
+
+Every kind's slots as rows, by kind id. Only the generator, the tools and the tests hold one; an engine asks the language's slot functions.
+
 ### `packages/model/src/slot-rows.ts::slotRowsOf`
 
-The slots of a kind as rows (`QuerySlotEntry`), collected from the language's slot functions (`LanguageSlots`), for the generator, the tools and the tests, which want all facts of a slot together. An engine asks the functions themselves.
+The slots of a kind as rows (`SlotRow`), collected from the language's slot functions (`LanguageSlots`), for the generator, the tools and the tests, which want all facts of a slot together. An engine asks the functions themselves.
 
 ### `packages/model/src/slot-rows.ts::slotTableOf`
 

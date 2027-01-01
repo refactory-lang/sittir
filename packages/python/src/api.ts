@@ -19,15 +19,7 @@ import type { TSKindId } from './kinds.js';
 import type { FixedTextKindId, TypeKeyOf, NamespaceMap, PythonNode, PythonTypeMap } from './types.js';
 import type { IndentChar, Options } from './options.js';
 import * as slots from './slots.js';
-import {
-	querySlots,
-	querySlotPaths,
-	querySlotKinds,
-	visitStored,
-	visitPlaces,
-	structure,
-	triviaFacts
-} from './utils.js';
+import { querySlotPaths, querySlotKinds, visitStored, visitPlaces, structure, triviaFacts } from './utils.js';
 import { coerceToComment } from './factories/coerce.js';
 import { viewNode } from './factories/objects.js';
 import { RENDER_MODULE_HASH } from './hash.js';
@@ -86,7 +78,6 @@ export const hooks: LanguageHooks<PythonAPI> = Object.freeze<LanguageHooks<Pytho
 	resolveSlot: () => import('./factories/coerce.js').then((m) => m.resolveSlot),
 	trivia: Object.freeze({ ...triviaFacts, comment: coerceToComment }),
 	rootKinds: Object.freeze([134]),
-	querySlots,
 	slots,
 	querySlotPaths,
 	querySlotKinds,
