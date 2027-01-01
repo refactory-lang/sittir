@@ -47,281 +47,6 @@ import {
 } from '@sittir/common/utils';
 import type { BuiltText, BuiltViews, LeafSite, Link, TreeHandle } from '@sittir/common/utils';
 import * as D from '../factories/data.js';
-import {
-	viewAccessorDeclaration,
-	viewAccessorList,
-	viewAliasQualifiedName,
-	viewAndPattern,
-	viewAnonymousMethodExpression,
-	viewAnonymousObjectCreationExpression,
-	viewAnonymousObjectMemberDeclaratorArm,
-	viewAnonymousObjectMemberDeclarators,
-	viewArgumentList,
-	viewArguments,
-	viewArrayCreationExpression,
-	viewArrayRankSpecifier,
-	viewArrayType,
-	viewArrowExpressionClause,
-	viewAsExpression,
-	viewAssignmentExpression,
-	viewAttribute,
-	viewAttributeArgumentList,
-	viewAttributeListPlain,
-	viewAwaitExpression,
-	viewBaseList,
-	viewBinaryExpression,
-	viewBlock,
-	viewBracketedArgumentList,
-	viewBracketedParameterList,
-	viewCallingConvention,
-	viewCallingConventionArm,
-	viewCastExpression,
-	viewCatchClause,
-	viewCatchDeclaration,
-	viewCatchFilterClause,
-	viewCharacterLiteralEscapedHex,
-	viewCharacterLiteralEscapedSimple,
-	viewCharacterLiteralEscapedUnicodeFixed,
-	viewCharacterLiteralEscapedUnicodeWide,
-	viewCharacterLiteralPlain,
-	viewCheckedExpression,
-	viewCheckedStatement,
-	viewClassDeclaration,
-	viewCollectionElement,
-	viewCollectionElements,
-	viewCollectionExpression,
-	viewCommentArm1,
-	viewCommentArm2,
-	viewCompilationUnit,
-	viewConditionalAccessExpressionMember,
-	viewConditionalAccessExpressionSubscript,
-	viewConditionalExpression,
-	viewConstantPattern,
-	viewConstructorDeclaration,
-	viewConstructorInitializer,
-	viewConversionOperatorDeclaration,
-	viewDeclarationExpression,
-	viewDeclarationList,
-	viewDeclarationListBodyWithBody,
-	viewDeclarationPattern,
-	viewDefaultExpression,
-	viewDelegateDeclaration,
-	viewDestructorDeclaration,
-	viewDoStatement,
-	viewElementAccessExpression,
-	viewElementBindingExpression,
-	viewEnumDeclarationWithBody,
-	viewEnumDeclarationWithoutBody,
-	viewEnumMemberDeclaration,
-	viewEnumMemberDeclarationList,
-	viewEnumMemberDeclarationListElements,
-	viewEscapeSequenceHex,
-	viewEscapeSequenceSimple,
-	viewEscapeSequenceUnicodeFixed,
-	viewEscapeSequenceUnicodeWide,
-	viewEventDeclaration,
-	viewEventFieldDeclaration,
-	viewExplicitInterfaceSpecifier,
-	viewExpressionElement,
-	viewExpressionStatement,
-	viewExpressions,
-	viewExternAliasDirective,
-	viewFieldDeclaration,
-	viewFileScopedNamespaceDeclaration,
-	viewFinallyClause,
-	viewFixedStatement,
-	viewForStatement,
-	viewForeachStatement,
-	viewForeachVariableDeclaration,
-	viewFromClause,
-	viewFunctionPointerParameter,
-	viewFunctionPointerType,
-	viewGenericName,
-	viewGlobalStatement,
-	viewGotoStatementCase,
-	viewGotoStatementLabel,
-	viewGroupClause,
-	viewIfStatement,
-	viewImplicitArrayCreationExpression,
-	viewImplicitObjectCreationExpression,
-	viewImplicitStackallocExpression,
-	viewIndexerDeclaration,
-	viewInitializerExpression,
-	viewIntegerLiteralBinary,
-	viewIntegerLiteralDecimal,
-	viewIntegerLiteralHex,
-	viewInterfaceDeclaration,
-	viewInterpolatedStringExpressionRaw,
-	viewInterpolatedStringExpressionRegular,
-	viewInterpolatedStringExpressionVerbatim,
-	viewInterpolation,
-	viewInterpolationAlignmentClause,
-	viewInterpolationCloseBrace,
-	viewInterpolationEndQuote,
-	viewInterpolationFormatClause,
-	viewInterpolationOpenBrace,
-	viewInterpolationQuote,
-	viewInterpolationRawStart,
-	viewInterpolationStartQuote,
-	viewInterpolationVerbatimStart,
-	viewInvocationExpression,
-	viewIsExpression,
-	viewJoinClause,
-	viewJoinIntoClause,
-	viewLabeledStatement,
-	viewLambdaExpression,
-	viewLetClause,
-	viewListAttribute,
-	viewListPattern,
-	viewListPatternElements,
-	viewLocalDeclarationStatement,
-	viewLocalFunctionStatement,
-	viewLockStatement,
-	viewMakerefExpression,
-	viewMemberAccessExpression,
-	viewMemberBindingExpression,
-	viewMethodDeclaration,
-	viewModifiers,
-	viewNamedArgument,
-	viewNamedAttributeArgument,
-	viewNamespaceDeclaration,
-	viewNegatedPattern,
-	viewNullableType,
-	viewObjectCreationExpression,
-	viewOperatorDeclaration,
-	viewOrPattern,
-	viewOrderByClause,
-	viewOrdering,
-	viewParameter,
-	viewParameterArray,
-	viewParameterList,
-	viewParenthesizedExpression,
-	viewParenthesizedLvalueExpression,
-	viewParenthesizedPattern,
-	viewParenthesizedPatternWithDesignation,
-	viewParenthesizedVariableDesignation,
-	viewPointerIndirectionExpression,
-	viewPointerType,
-	viewPositionalAttributeArgument,
-	viewPositionalPatternClause,
-	viewPostfixUnaryExpressionNonNull,
-	viewPostfixUnaryExpressionUpdate,
-	viewPrefixUnaryExpressionOperator,
-	viewPrefixUnaryExpressionReference,
-	viewPrefixUnaryExpressionUpdate,
-	viewPreprocBinaryExpression,
-	viewPreprocDefine,
-	viewPreprocElif,
-	viewPreprocElifInAttributeList,
-	viewPreprocElifInEnumMemberDeclaration,
-	viewPreprocElifInExpression,
-	viewPreprocElifInTopLevel,
-	viewPreprocElse,
-	viewPreprocElseInAttributeList,
-	viewPreprocElseInEnumMemberDeclaration,
-	viewPreprocElseInExpression,
-	viewPreprocElseInTopLevel,
-	viewPreprocEndregion,
-	viewPreprocError,
-	viewPreprocIf,
-	viewPreprocIfInAttributeList,
-	viewPreprocIfInEnumMemberDeclaration,
-	viewPreprocIfInExpression,
-	viewPreprocIfInTopLevel,
-	viewPreprocLine,
-	viewPreprocLineArm1,
-	viewPreprocLineArm2,
-	viewPreprocNullable,
-	viewPreprocParenthesizedExpression,
-	viewPreprocPragma,
-	viewPreprocPragmaArm1,
-	viewPreprocPragmaArm2,
-	viewPreprocRegion,
-	viewPreprocUndef,
-	viewPreprocWarning,
-	viewPrimaryConstructorBaseType,
-	viewPropertyDeclaration,
-	viewPropertyDeclarationArm,
-	viewPropertyPatternClause,
-	viewQualifiedName,
-	viewQueryContinuation,
-	viewQueryExpression,
-	viewRangeExpression,
-	viewRawStringEnd,
-	viewRawStringLiteral,
-	viewRawStringLiteralText,
-	viewRawStringStart,
-	viewRealLiteralLeadingPoint,
-	viewRealLiteralPoint,
-	viewRealLiteralScientific,
-	viewRealLiteralSuffixed,
-	viewRecordDeclarationClass,
-	viewRecordDeclarationStruct,
-	viewRecursivePattern,
-	viewRefExpression,
-	viewRefType,
-	viewReferenceArgument,
-	viewReftypeExpression,
-	viewRefvalueExpression,
-	viewRelationalPattern,
-	viewReturnStatement,
-	viewScopedType,
-	viewSelectClause,
-	viewShebangDirective,
-	viewSizeofExpression,
-	viewSlicePattern,
-	viewSpreadElement,
-	viewStackallocExpression,
-	viewStringLiteral,
-	viewStringLiteralEncoding,
-	viewStructDeclaration,
-	viewSubpattern,
-	viewSubpatterns,
-	viewSwitchBody,
-	viewSwitchExpression,
-	viewSwitchExpressionArm,
-	viewSwitchExpressionArms,
-	viewSwitchSectionCase,
-	viewSwitchSectionDefault,
-	viewSwitchStatementParenthesized,
-	viewSwitchStatementTuple,
-	viewThrowExpression,
-	viewThrowStatement,
-	viewTryStatement,
-	viewTupleElement,
-	viewTupleExpression,
-	viewTuplePattern,
-	viewTupleType,
-	viewTypeArgumentList,
-	viewTypeParameter,
-	viewTypeParameterConstraintClass,
-	viewTypeParameterConstraintDefault,
-	viewTypeParameterConstraintsClause,
-	viewTypeParameterList,
-	viewTypePattern,
-	viewTypeofExpression,
-	viewUnaryExpression,
-	viewUnsafeStatement,
-	viewUsingDirective,
-	viewUsingDirectiveAlias,
-	viewUsingDirectiveNamespace,
-	viewUsingStatement,
-	viewUsingVariableDeclaration,
-	viewUsingVariableDeclarator,
-	viewVarPattern,
-	viewVariableDeclaration,
-	viewVariableDeclarator,
-	viewVariableDesignation,
-	viewVerbatimStringLiteralBytes,
-	viewVerbatimStringLiteralText,
-	viewWhenClause,
-	viewWhereClause,
-	viewWhileStatement,
-	viewWithExpression,
-	viewWithInitializer,
-	viewWithInitializers,
-	viewYieldStatementReturn
-} from './views.js';
 
 import {
 	buildConstructorConstraint,
@@ -402,7 +127,7 @@ export function buildCompilationUnit(config: Partial<T.CompilationUnit.Config> =
 		const record = arena.record(TSKindId.CompilationUnit as const);
 		storeCell(arena, record, 2, _shebang);
 		storeList(arena, record, 3, _statements);
-		const node = arena.viewAs(record, viewCompilationUnit);
+		const node = arena.view(record);
 		return node as unknown as T.CompilationUnit.Bound;
 	});
 }
@@ -419,7 +144,7 @@ export function buildGlobalStatement(value: Admit<T.Statement>): T.GlobalStateme
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.GlobalStatement as const);
 		storeCell(arena, record, 2, _statement);
-		const node = arena.viewAs(record, viewGlobalStatement);
+		const node = arena.view(record);
 		return node as unknown as T.GlobalStatement.Bound;
 	});
 }
@@ -436,7 +161,7 @@ export function buildExternAliasDirective(value: Admit<T.Identifier>): T.ExternA
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ExternAliasDirective as const);
 		storeCell(arena, record, 2, _module);
-		const node = arena.viewAs(record, viewExternAliasDirective);
+		const node = arena.view(record);
 		return node as unknown as T.ExternAliasDirective.Bound;
 	});
 }
@@ -463,7 +188,7 @@ export function buildUsingDirective(config: T.UsingDirective.Config): T.UsingDir
 		if (_static) storeFlag(record.data, record.base + 2, 2);
 		if (_unsafe) storeFlag(record.data, record.base + 2, 4);
 		storeCell(arena, record, 3, _argument);
-		const node = arena.viewAs(record, viewUsingDirective);
+		const node = arena.view(record);
 		return node as unknown as T.UsingDirective.Bound;
 	});
 }
@@ -490,7 +215,7 @@ export function buildAttribute(config: T.Attribute.Config): T.Attribute.Bound {
 		const record = arena.record(TSKindId.Attribute as const);
 		storeCell(arena, record, 2, _path);
 		storeCell(arena, record, 3, _attribute_argument_list);
-		const node = arena.viewAs(record, viewAttribute);
+		const node = arena.view(record);
 		return node as unknown as T.Attribute.Bound;
 	});
 }
@@ -514,7 +239,7 @@ export function buildAttributeArgumentList(...args: unknown[]): T.AttributeArgum
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.AttributeArgumentList as const);
 		storeList(arena, record, 2, _attribute_argument);
-		const node = arena.viewAs(record, viewAttributeArgumentList);
+		const node = arena.view(record);
 		return node as unknown as T.AttributeArgumentList.Bound;
 	});
 }
@@ -546,7 +271,7 @@ export function buildNamespaceDeclaration(
 		storeCell(arena, record, 2, _name);
 		storeCell(arena, record, 3, _statements);
 		storeCell(arena, record, 4, _terminator);
-		const node = arena.viewAs(record, viewNamespaceDeclaration);
+		const node = arena.view(record);
 		return node as unknown as T.NamespaceDeclaration.Bound;
 	});
 }
@@ -567,7 +292,7 @@ export function buildFileScopedNamespaceDeclaration(
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.FileScopedNamespaceDeclaration as const);
 		storeCell(arena, record, 2, _name);
-		const node = arena.viewAs(record, viewFileScopedNamespaceDeclaration);
+		const node = arena.view(record);
 		return node as unknown as T.FileScopedNamespaceDeclaration.Bound;
 	});
 }
@@ -634,7 +359,7 @@ export function buildClassDeclaration(config: T.ClassDeclaration.Config): T.Clas
 		storeCell(arena, record, 7, _base_list);
 		storeList(arena, record, 8, _bounds);
 		storeCell(arena, record, 9, _members);
-		const node = arena.viewAs(record, viewClassDeclaration);
+		const node = arena.view(record);
 		return node as unknown as T.ClassDeclaration.Bound;
 	});
 }
@@ -704,7 +429,7 @@ export function buildStructDeclaration(config: T.StructDeclaration.Config): T.St
 		storeCell(arena, record, 8, _base_list);
 		storeList(arena, record, 9, _bounds);
 		storeCell(arena, record, 10, _members);
-		const node = arena.viewAs(record, viewStructDeclaration);
+		const node = arena.view(record);
 		return node as unknown as T.StructDeclaration.Bound;
 	});
 }
@@ -783,7 +508,7 @@ function _buildEnumMemberDeclarationList(
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.EnumMemberDeclarationList as const);
 		storeCell(arena, record, 2, _elements);
-		const node = arena.viewAs(record, viewEnumMemberDeclarationList, 2, _elements);
+		const node = arena.view(record, 2, _elements);
 		return node as unknown as T.EnumMemberDeclarationList.Bound;
 	});
 }
@@ -812,7 +537,7 @@ export function buildEnumMemberDeclaration(config: T.EnumMemberDeclaration.Confi
 		storeList(arena, record, 2, _attributes);
 		storeCell(arena, record, 3, _name);
 		storeCell(arena, record, 4, _value);
-		const node = arena.viewAs(record, viewEnumMemberDeclaration);
+		const node = arena.view(record);
 		return node as unknown as T.EnumMemberDeclaration.Bound;
 	});
 }
@@ -874,7 +599,7 @@ export function buildInterfaceDeclaration(config: T.InterfaceDeclaration.Config)
 		storeCell(arena, record, 6, _base_list);
 		storeList(arena, record, 7, _bounds);
 		storeCell(arena, record, 8, _members);
-		const node = arena.viewAs(record, viewInterfaceDeclaration);
+		const node = arena.view(record);
 		return node as unknown as T.InterfaceDeclaration.Bound;
 	});
 }
@@ -936,7 +661,7 @@ export function buildDelegateDeclaration(config: T.DelegateDeclaration.Config): 
 		storeCell(arena, record, 6, _type_parameters);
 		storeCell(arena, record, 7, _parameters);
 		storeList(arena, record, 8, _bounds);
-		const node = arena.viewAs(record, viewDelegateDeclaration);
+		const node = arena.view(record);
 		return node as unknown as T.DelegateDeclaration.Bound;
 	});
 }
@@ -965,7 +690,7 @@ export function buildPrimaryConstructorBaseType(
 		const record = arena.record(TSKindId.PrimaryConstructorBaseType as const);
 		storeCell(arena, record, 2, _callee);
 		storeCell(arena, record, 3, _argument_list);
-		const node = arena.viewAs(record, viewPrimaryConstructorBaseType);
+		const node = arena.view(record);
 		return node as unknown as T.PrimaryConstructorBaseType.Bound;
 	});
 }
@@ -987,7 +712,7 @@ export function buildTypeParameterList(...args: unknown[]): T.TypeParameterList.
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.TypeParameterList as const);
 		storeList(arena, record, 2, _type_parameter);
-		const node = arena.viewAs(record, viewTypeParameterList);
+		const node = arena.view(record);
 		return node as unknown as T.TypeParameterList.Bound;
 	});
 }
@@ -1017,7 +742,7 @@ export function buildTypeParameter(config: T.TypeParameter.Config): T.TypeParame
 		if (_contravariant) storeFlag(record.data, record.base + 2, 1);
 		if (_covariant) storeFlag(record.data, record.base + 2, 2);
 		storeCell(arena, record, 4, _name);
-		const node = arena.viewAs(record, viewTypeParameter);
+		const node = arena.view(record);
 		return node as unknown as T.TypeParameter.Bound;
 	});
 }
@@ -1039,7 +764,7 @@ export function buildBaseList(...args: unknown[]): T.BaseList.Bound {
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.BaseList as const);
 		storeList(arena, record, 2, _type);
-		const node = arena.viewAs(record, viewBaseList);
+		const node = arena.view(record);
 		return node as unknown as T.BaseList.Bound;
 	});
 }
@@ -1068,7 +793,7 @@ export function buildTypeParameterConstraintsClause(
 		const record = arena.record(TSKindId.TypeParameterConstraintsClause as const);
 		storeCell(arena, record, 2, _bounded);
 		storeList(arena, record, 3, _bounds);
-		const node = arena.viewAs(record, viewTypeParameterConstraintsClause);
+		const node = arena.view(record);
 		return node as unknown as T.TypeParameterConstraintsClause.Bound;
 	});
 }
@@ -1139,7 +864,7 @@ export function buildOperatorDeclaration(config: T.OperatorDeclaration.Config): 
 		storeCell(arena, record, 7, _operator);
 		storeCell(arena, record, 8, _parameters);
 		storeCell(arena, record, 9, _body);
-		const node = arena.viewAs(record, viewOperatorDeclaration);
+		const node = arena.view(record);
 		return node as unknown as T.OperatorDeclaration.Bound;
 	});
 }
@@ -1212,7 +937,7 @@ export function buildConversionOperatorDeclaration(
 		storeCell(arena, record, 7, _return_type);
 		storeCell(arena, record, 8, _parameters);
 		storeCell(arena, record, 9, _body);
-		const node = arena.viewAs(record, viewConversionOperatorDeclaration);
+		const node = arena.view(record);
 		return node as unknown as T.ConversionOperatorDeclaration.Bound;
 	});
 }
@@ -1235,7 +960,7 @@ export function buildDeclarationList(...args: unknown[]): T.DeclarationList.Boun
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.DeclarationList as const);
 		storeList(arena, record, 2, _declarations);
-		const node = arena.viewAs(record, viewDeclarationList);
+		const node = arena.view(record);
 		return node as unknown as T.DeclarationList.Bound;
 	});
 }
@@ -1267,7 +992,7 @@ export function buildFieldDeclaration(config: T.FieldDeclaration.Config): T.Fiel
 		storeList(arena, record, 2, _attributes);
 		storeCell(arena, record, 3, _modifiers);
 		storeCell(arena, record, 4, _variable_declaration);
-		const node = arena.viewAs(record, viewFieldDeclaration);
+		const node = arena.view(record);
 		return node as unknown as T.FieldDeclaration.Bound;
 	});
 }
@@ -1326,7 +1051,7 @@ export function buildConstructorDeclaration(config: T.ConstructorDeclaration.Con
 		storeCell(arena, record, 5, _parameters);
 		storeCell(arena, record, 6, _initializer);
 		storeCell(arena, record, 7, _body);
-		const node = arena.viewAs(record, viewConstructorDeclaration);
+		const node = arena.view(record);
 		return node as unknown as T.ConstructorDeclaration.Bound;
 	});
 }
@@ -1367,7 +1092,7 @@ export function buildDestructorDeclaration(config: T.DestructorDeclaration.Confi
 		storeCell(arena, record, 4, _name);
 		storeCell(arena, record, 5, _parameters);
 		storeCell(arena, record, 6, _body);
-		const node = arena.viewAs(record, viewDestructorDeclaration);
+		const node = arena.view(record);
 		return node as unknown as T.DestructorDeclaration.Bound;
 	});
 }
@@ -1453,7 +1178,7 @@ export function buildMethodDeclaration(config: T.MethodDeclaration.Config): T.Me
 		storeCell(arena, record, 8, _parameters);
 		storeList(arena, record, 9, _bounds);
 		storeCell(arena, record, 10, _body);
-		const node = arena.viewAs(record, viewMethodDeclaration);
+		const node = arena.view(record);
 		return node as unknown as T.MethodDeclaration.Bound;
 	});
 }
@@ -1510,7 +1235,7 @@ export function buildEventDeclaration(config: T.EventDeclaration.Config): T.Even
 		storeCell(arena, record, 5, _explicit_interface_specifier);
 		storeCell(arena, record, 6, _name);
 		storeCell(arena, record, 7, _accessors);
-		const node = arena.viewAs(record, viewEventDeclaration);
+		const node = arena.view(record);
 		return node as unknown as T.EventDeclaration.Bound;
 	});
 }
@@ -1542,7 +1267,7 @@ export function buildEventFieldDeclaration(config: T.EventFieldDeclaration.Confi
 		storeList(arena, record, 2, _attributes);
 		storeCell(arena, record, 3, _modifiers);
 		storeCell(arena, record, 4, _variable_declaration);
-		const node = arena.viewAs(record, viewEventFieldDeclaration);
+		const node = arena.view(record);
 		return node as unknown as T.EventFieldDeclaration.Bound;
 	});
 }
@@ -1565,7 +1290,7 @@ export function buildAccessorList(...args: unknown[]): T.AccessorList.Bound {
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.AccessorList as const);
 		storeList(arena, record, 2, _accessor_declaration);
-		const node = arena.viewAs(record, viewAccessorList);
+		const node = arena.view(record);
 		return node as unknown as T.AccessorList.Bound;
 	});
 }
@@ -1599,7 +1324,7 @@ export function buildAccessorDeclaration(config: T.AccessorDeclaration.Config): 
 		storeCell(arena, record, 3, _modifiers);
 		storeCell(arena, record, 4, _name);
 		storeCell(arena, record, 5, _body);
-		const node = arena.viewAs(record, viewAccessorDeclaration);
+		const node = arena.view(record);
 		return node as unknown as T.AccessorDeclaration.Bound;
 	});
 }
@@ -1666,7 +1391,7 @@ export function buildIndexerDeclaration(config: T.IndexerDeclaration.Config): T.
 		storeCell(arena, record, 6, _parameters);
 		storeCell(arena, record, 7, _accessors);
 		storeCell(arena, record, 8, _value);
-		const node = arena.viewAs(record, viewIndexerDeclaration);
+		const node = arena.view(record);
 		return node as unknown as T.IndexerDeclaration.Bound;
 	});
 }
@@ -1689,7 +1414,7 @@ export function buildBracketedParameterList(...args: unknown[]): T.BracketedPara
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.BracketedParameterList as const);
 		storeList(arena, record, 2, _element);
-		const node = arena.viewAs(record, viewBracketedParameterList);
+		const node = arena.view(record);
 		return node as unknown as T.BracketedParameterList.Bound;
 	});
 }
@@ -1746,7 +1471,7 @@ export function buildPropertyDeclaration(config: T.PropertyDeclaration.Config): 
 		storeCell(arena, record, 5, _explicit_interface_specifier);
 		storeCell(arena, record, 6, _name);
 		storeCell(arena, record, 7, _content);
-		const node = arena.viewAs(record, viewPropertyDeclaration);
+		const node = arena.view(record);
 		return node as unknown as T.PropertyDeclaration.Bound;
 	});
 }
@@ -1767,7 +1492,7 @@ export function buildExplicitInterfaceSpecifier(
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ExplicitInterfaceSpecifier as const);
 		storeCell(arena, record, 2, _name);
-		const node = arena.viewAs(record, viewExplicitInterfaceSpecifier);
+		const node = arena.view(record);
 		return node as unknown as T.ExplicitInterfaceSpecifier.Bound;
 	});
 }
@@ -1790,7 +1515,7 @@ export function buildParameterList(...args: unknown[]): T.ParameterList.Bound {
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ParameterList as const);
 		storeList(arena, record, 2, _element);
-		const node = arena.viewAs(record, viewParameterList);
+		const node = arena.view(record);
 		return node as unknown as T.ParameterList.Bound;
 	});
 }
@@ -1840,7 +1565,7 @@ export function buildParameter(config: T.Parameter.Config): T.Parameter.Bound {
 		storeCell(arena, record, 5, _type);
 		storeCell(arena, record, 6, _name);
 		storeCell(arena, record, 7, _expression);
-		const node = arena.viewAs(record, viewParameter);
+		const node = arena.view(record);
 		return node as unknown as T.Parameter.Bound;
 	});
 }
@@ -1869,7 +1594,7 @@ export function buildParameterArray(config: T.ParameterArray.Config): T.Paramete
 		storeList(arena, record, 2, _attribute_lists);
 		storeCell(arena, record, 3, _type);
 		storeCell(arena, record, 4, _name);
-		const node = arena.viewAs(record, viewParameterArray);
+		const node = arena.view(record);
 		return node as unknown as T.ParameterArray.Bound;
 	});
 }
@@ -1889,7 +1614,7 @@ export function buildConstructorInitializer(config: T.ConstructorInitializer.Con
 		const record = arena.record(TSKindId.ConstructorInitializer as const);
 		storeCell(arena, record, 2, _operator);
 		storeCell(arena, record, 3, _argument_list);
-		const node = arena.viewAs(record, viewConstructorInitializer);
+		const node = arena.view(record);
 		return node as unknown as T.ConstructorInitializer.Bound;
 	});
 }
@@ -1912,7 +1637,7 @@ export function buildArgumentList(...args: unknown[]): T.ArgumentList.Bound {
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ArgumentList as const);
 		storeList(arena, record, 2, _argument);
-		const node = arena.viewAs(record, viewArgumentList);
+		const node = arena.view(record);
 		return node as unknown as T.ArgumentList.Bound;
 	});
 }
@@ -1934,7 +1659,7 @@ export function buildTuplePattern(...args: unknown[]): T.TuplePattern.Bound {
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.TuplePattern as const);
 		storeList(arena, record, 2, _elements);
-		const node = arena.viewAs(record, viewTuplePattern);
+		const node = arena.view(record);
 		return node as unknown as T.TuplePattern.Bound;
 	});
 }
@@ -1953,7 +1678,7 @@ export function buildBlock(...args: unknown[]): T.Block.Bound {
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.Block as const);
 		storeList(arena, record, 2, _statements);
-		const node = arena.viewAs(record, viewBlock);
+		const node = arena.view(record);
 		return node as unknown as T.Block.Bound;
 	});
 }
@@ -1970,7 +1695,7 @@ export function buildArrowExpressionClause(value: Admit<T.Expression>): T.ArrowE
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ArrowExpressionClause as const);
 		storeCell(arena, record, 2, _expression);
-		const node = arena.viewAs(record, viewArrowExpressionClause);
+		const node = arena.view(record);
 		return node as unknown as T.ArrowExpressionClause.Bound;
 	});
 }
@@ -1996,7 +1721,7 @@ export function buildVariableDeclaration(config: T.VariableDeclaration.Config): 
 		const record = arena.record(TSKindId.VariableDeclaration as const);
 		storeCell(arena, record, 2, _type);
 		storeList(arena, record, 3, _declarators);
-		const node = arena.viewAs(record, viewVariableDeclaration);
+		const node = arena.view(record);
 		return node as unknown as T.VariableDeclaration.Bound;
 	});
 }
@@ -2025,7 +1750,7 @@ export function buildUsingVariableDeclaration(
 		const record = arena.record(TSKindId.UsingVariableDeclaration as const);
 		storeCell(arena, record, 2, _type);
 		storeList(arena, record, 3, _declarators);
-		const node = arena.viewAs(record, viewUsingVariableDeclaration);
+		const node = arena.view(record);
 		return node as unknown as T.UsingVariableDeclaration.Bound;
 	});
 }
@@ -2062,7 +1787,7 @@ export function buildVariableDeclarator(config: T.VariableDeclarator.Config): T.
 		storeCell(arena, record, 2, _content);
 		storeCell(arena, record, 3, _bracketed_argument_list);
 		storeCell(arena, record, 4, _expression);
-		const node = arena.viewAs(record, viewVariableDeclarator);
+		const node = arena.view(record);
 		return node as unknown as T.VariableDeclarator.Bound;
 	});
 }
@@ -2091,7 +1816,7 @@ export function buildUsingVariableDeclarator(
 		const record = arena.record(TSKindId.UsingVariableDeclarator as const);
 		storeCell(arena, record, 2, _name);
 		storeCell(arena, record, 3, _expression);
-		const node = arena.viewAs(record, viewUsingVariableDeclarator);
+		const node = arena.view(record);
 		return node as unknown as T.UsingVariableDeclarator.Bound;
 	});
 }
@@ -2150,7 +1875,7 @@ function _buildBracketedArgumentList(value: Admit<T.Arguments>): T.BracketedArgu
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.BracketedArgumentList as const);
 		storeCell(arena, record, 2, _arguments);
-		const node = arena.viewAs(record, viewBracketedArgumentList, 2, _arguments);
+		const node = arena.view(record, 2, _arguments);
 		return node as unknown as T.BracketedArgumentList.Bound;
 	});
 }
@@ -2176,7 +1901,7 @@ export function buildAliasQualifiedName(config: T.AliasQualifiedName.Config): T.
 		const record = arena.record(TSKindId.AliasQualifiedName as const);
 		storeCell(arena, record, 2, _qualifier);
 		storeCell(arena, record, 3, _name);
-		const node = arena.viewAs(record, viewAliasQualifiedName);
+		const node = arena.view(record);
 		return node as unknown as T.AliasQualifiedName.Bound;
 	});
 }
@@ -2198,7 +1923,7 @@ export function buildQualifiedName(config: T.QualifiedName.Config): T.QualifiedN
 		const record = arena.record(TSKindId.QualifiedName as const);
 		storeCell(arena, record, 2, _qualifier);
 		storeCell(arena, record, 3, _name);
-		const node = arena.viewAs(record, viewQualifiedName);
+		const node = arena.view(record);
 		return node as unknown as T.QualifiedName.Bound;
 	});
 }
@@ -2229,7 +1954,7 @@ export function buildGenericName(config: T.GenericName.Config): T.GenericName.Bo
 		const record = arena.record(TSKindId.GenericName as const);
 		storeCell(arena, record, 2, _type);
 		storeCell(arena, record, 3, _type_argument_list);
-		const node = arena.viewAs(record, viewGenericName);
+		const node = arena.view(record);
 		return node as unknown as T.GenericName.Bound;
 	});
 }
@@ -2252,7 +1977,7 @@ export function buildTypeArgumentList(...args: unknown[]): T.TypeArgumentList.Bo
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.TypeArgumentList as const);
 		storeList(arena, record, 2, _types);
-		const node = arena.viewAs(record, viewTypeArgumentList);
+		const node = arena.view(record);
 		return node as unknown as T.TypeArgumentList.Bound;
 	});
 }
@@ -2281,7 +2006,7 @@ export function buildArrayType(config: T.ArrayType.Config): T.ArrayType.Bound {
 		storeCell(arena, record, 2, _element);
 		storeCell(arena, record, 3, _rank);
 		storeList(arena, record, 4, _dimensions);
-		const node = arena.viewAs(record, viewArrayType);
+		const node = arena.view(record);
 		return node as unknown as T.ArrayType.Bound;
 	});
 }
@@ -2304,7 +2029,7 @@ export function buildArrayRankSpecifier(...args: unknown[]): T.ArrayRankSpecifie
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ArrayRankSpecifier as const);
 		storeList(arena, record, 2, _lengths);
-		const node = arena.viewAs(record, viewArrayRankSpecifier);
+		const node = arena.view(record);
 		return node as unknown as T.ArrayRankSpecifier.Bound;
 	});
 }
@@ -2373,7 +2098,7 @@ export function buildNullableType(
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.NullableType as const);
 		storeCell(arena, record, 2, _type);
-		const node = arena.viewAs(record, viewNullableType);
+		const node = arena.view(record);
 		return node as unknown as T.NullableType.Bound;
 	});
 }
@@ -2446,7 +2171,7 @@ export function buildPointerType(
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.PointerType as const);
 		storeCell(arena, record, 2, _type);
-		const node = arena.viewAs(record, viewPointerType);
+		const node = arena.view(record);
 		return node as unknown as T.PointerType.Bound;
 	});
 }
@@ -2479,7 +2204,7 @@ export function buildFunctionPointerType(config: T.FunctionPointerType.Config): 
 		storeCell(arena, record, 2, _calling_convention);
 		storeList(arena, record, 3, _parameters);
 		storeCell(arena, record, 4, _return_type);
-		const node = arena.viewAs(record, viewFunctionPointerType);
+		const node = arena.view(record);
 		return node as unknown as T.FunctionPointerType.Bound;
 	});
 }
@@ -2498,7 +2223,7 @@ export function buildCallingConvention(
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.CallingConvention as const);
 		storeCell(arena, record, 2, _convention);
-		const node = arena.viewAs(record, viewCallingConvention);
+		const node = arena.view(record);
 		return node as unknown as T.CallingConvention.Bound;
 	});
 }
@@ -2519,7 +2244,7 @@ export function buildFunctionPointerParameter(
 		const record = arena.record(TSKindId.FunctionPointerParameter as const);
 		storeCell(arena, record, 2, _operator);
 		storeCell(arena, record, 3, _type);
-		const node = arena.viewAs(record, viewFunctionPointerParameter);
+		const node = arena.view(record);
 		return node as unknown as T.FunctionPointerParameter.Bound;
 	});
 }
@@ -2538,7 +2263,7 @@ export function buildRefType(config: T.RefType.Config): T.RefType.Bound {
 		const record = arena.record(TSKindId.RefType as const);
 		if (_readonly) storeFlag(record.data, record.base + 2, 1);
 		storeCell(arena, record, 3, _type);
-		const node = arena.viewAs(record, viewRefType);
+		const node = arena.view(record);
 		return node as unknown as T.RefType.Bound;
 	});
 }
@@ -2557,7 +2282,7 @@ export function buildScopedType(
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ScopedType as const);
 		storeCell(arena, record, 2, _type);
-		const node = arena.viewAs(record, viewScopedType);
+		const node = arena.view(record);
 		return node as unknown as T.ScopedType.Bound;
 	});
 }
@@ -2579,7 +2304,7 @@ export function buildTupleType(...args: unknown[]): T.TupleType.Bound {
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.TupleType as const);
 		storeList(arena, record, 2, _elements);
-		const node = arena.viewAs(record, viewTupleType);
+		const node = arena.view(record);
 		return node as unknown as T.TupleType.Bound;
 	});
 }
@@ -2601,7 +2326,7 @@ export function buildTupleElement(config: T.TupleElement.Config): T.TupleElement
 		const record = arena.record(TSKindId.TupleElement as const);
 		storeCell(arena, record, 2, _type);
 		storeCell(arena, record, 3, _name);
-		const node = arena.viewAs(record, viewTupleElement);
+		const node = arena.view(record);
 		return node as unknown as T.TupleElement.Bound;
 	});
 }
@@ -2620,7 +2345,7 @@ export function buildCheckedStatement(config: T.CheckedStatement.Config): T.Chec
 		const record = arena.record(TSKindId.CheckedStatement as const);
 		storeCell(arena, record, 2, _operator);
 		storeCell(arena, record, 3, _block);
-		const node = arena.viewAs(record, viewCheckedStatement);
+		const node = arena.view(record);
 		return node as unknown as T.CheckedStatement.Bound;
 	});
 }
@@ -2642,7 +2367,7 @@ export function buildDoStatement(config: T.DoStatement.Config): T.DoStatement.Bo
 		const record = arena.record(TSKindId.DoStatement as const);
 		storeCell(arena, record, 2, _body);
 		storeCell(arena, record, 3, _condition);
-		const node = arena.viewAs(record, viewDoStatement);
+		const node = arena.view(record);
 		return node as unknown as T.DoStatement.Bound;
 	});
 }
@@ -2678,7 +2403,7 @@ export function buildExpressionStatement(
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ExpressionStatement as const);
 		storeCell(arena, record, 2, _expression_statement_expression);
-		const node = arena.viewAs(record, viewExpressionStatement);
+		const node = arena.view(record);
 		return node as unknown as T.ExpressionStatement.Bound;
 	});
 }
@@ -2701,7 +2426,7 @@ export function buildFixedStatement(config: T.FixedStatement.Config): T.FixedSta
 		const record = arena.record(TSKindId.FixedStatement as const);
 		storeCell(arena, record, 2, _declaration);
 		storeCell(arena, record, 3, _statement);
-		const node = arena.viewAs(record, viewFixedStatement);
+		const node = arena.view(record);
 		return node as unknown as T.FixedStatement.Bound;
 	});
 }
@@ -2737,7 +2462,7 @@ export function buildForStatement(config: T.ForStatement.Config): T.ForStatement
 		storeCell(arena, record, 3, _condition);
 		storeList(arena, record, 4, _increments);
 		storeCell(arena, record, 5, _body);
-		const node = arena.viewAs(record, viewForStatement);
+		const node = arena.view(record);
 		return node as unknown as T.ForStatement.Bound;
 	});
 }
@@ -2755,7 +2480,7 @@ export function buildReturnStatement(value?: Admit<T.Expression>): T.ReturnState
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ReturnStatement as const);
 		storeCell(arena, record, 2, _expression);
-		const node = arena.viewAs(record, viewReturnStatement);
+		const node = arena.view(record);
 		return node as unknown as T.ReturnStatement.Bound;
 	});
 }
@@ -2777,7 +2502,7 @@ export function buildLockStatement(config: T.LockStatement.Config): T.LockStatem
 		const record = arena.record(TSKindId.LockStatement as const);
 		storeCell(arena, record, 2, _value);
 		storeCell(arena, record, 3, _statement);
-		const node = arena.viewAs(record, viewLockStatement);
+		const node = arena.view(record);
 		return node as unknown as T.LockStatement.Bound;
 	});
 }
@@ -2800,7 +2525,7 @@ export function buildSwitchBody(...args: unknown[]): T.SwitchBody.Bound {
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.SwitchBody as const);
 		storeList(arena, record, 2, _cases);
-		const node = arena.viewAs(record, viewSwitchBody);
+		const node = arena.view(record);
 		return node as unknown as T.SwitchBody.Bound;
 	});
 }
@@ -2818,7 +2543,7 @@ export function buildThrowStatement(value?: Admit<T.Expression>): T.ThrowStateme
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ThrowStatement as const);
 		storeCell(arena, record, 2, _expression);
-		const node = arena.viewAs(record, viewThrowStatement);
+		const node = arena.view(record);
 		return node as unknown as T.ThrowStatement.Bound;
 	});
 }
@@ -2846,7 +2571,7 @@ export function buildTryStatement(config: Partial<T.TryStatement.Config> = {}): 
 		storeCell(arena, record, 2, _body);
 		storeList(arena, record, 3, _handlers);
 		storeCell(arena, record, 4, _finally_clause);
-		const node = arena.viewAs(record, viewTryStatement);
+		const node = arena.view(record);
 		return node as unknown as T.TryStatement.Bound;
 	});
 }
@@ -2874,7 +2599,7 @@ export function buildCatchClause(config: Partial<T.CatchClause.Config> = {}): T.
 		storeCell(arena, record, 2, _declaration);
 		storeCell(arena, record, 3, _filter);
 		storeCell(arena, record, 4, _body);
-		const node = arena.viewAs(record, viewCatchClause);
+		const node = arena.view(record);
 		return node as unknown as T.CatchClause.Bound;
 	});
 }
@@ -2896,7 +2621,7 @@ export function buildCatchDeclaration(config: T.CatchDeclaration.Config): T.Catc
 		const record = arena.record(TSKindId.CatchDeclaration as const);
 		storeCell(arena, record, 2, _type);
 		storeCell(arena, record, 3, _name);
-		const node = arena.viewAs(record, viewCatchDeclaration);
+		const node = arena.view(record);
 		return node as unknown as T.CatchDeclaration.Bound;
 	});
 }
@@ -2913,7 +2638,7 @@ export function buildCatchFilterClause(value: Admit<T.Expression>): T.CatchFilte
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.CatchFilterClause as const);
 		storeCell(arena, record, 2, _expression);
-		const node = arena.viewAs(record, viewCatchFilterClause);
+		const node = arena.view(record);
 		return node as unknown as T.CatchFilterClause.Bound;
 	});
 }
@@ -2973,7 +2698,7 @@ function _buildFinallyClause(value?: Admit<T.Block>): T.FinallyClause.Bound {
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.FinallyClause as const);
 		storeCell(arena, record, 2, _block);
-		const node = arena.viewAs(record, viewFinallyClause);
+		const node = arena.view(record);
 		return node as unknown as T.FinallyClause.Bound;
 	});
 }
@@ -3033,7 +2758,7 @@ function _buildUnsafeStatement(value?: Admit<T.Block>): T.UnsafeStatement.Bound 
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.UnsafeStatement as const);
 		storeCell(arena, record, 2, _block);
-		const node = arena.viewAs(record, viewUnsafeStatement);
+		const node = arena.view(record);
 		return node as unknown as T.UnsafeStatement.Bound;
 	});
 }
@@ -3057,7 +2782,7 @@ export function buildUsingStatement(config: T.UsingStatement.Config): T.UsingSta
 		if (_async) storeFlag(record.data, record.base + 2, 1);
 		storeCell(arena, record, 3, _resources);
 		storeCell(arena, record, 4, _body);
-		const node = arena.viewAs(record, viewUsingStatement);
+		const node = arena.view(record);
 		return node as unknown as T.UsingStatement.Bound;
 	});
 }
@@ -3087,7 +2812,7 @@ export function buildForeachStatement(config: T.ForeachStatement.Config): T.Fore
 		storeCell(arena, record, 3, _target);
 		storeCell(arena, record, 4, _iterable);
 		storeCell(arena, record, 5, _body);
-		const node = arena.viewAs(record, viewForeachStatement);
+		const node = arena.view(record);
 		return node as unknown as T.ForeachStatement.Bound;
 	});
 }
@@ -3109,7 +2834,7 @@ export function buildLabeledStatement(config: T.LabeledStatement.Config): T.Labe
 		const record = arena.record(TSKindId.LabeledStatement as const);
 		storeCell(arena, record, 2, _label);
 		storeCell(arena, record, 3, _body);
-		const node = arena.viewAs(record, viewLabeledStatement);
+		const node = arena.view(record);
 		return node as unknown as T.LabeledStatement.Bound;
 	});
 }
@@ -3142,7 +2867,7 @@ export function buildIfStatement(config: T.IfStatement.Config): T.IfStatement.Bo
 		storeCell(arena, record, 2, _condition);
 		storeCell(arena, record, 3, _consequence);
 		storeCell(arena, record, 4, _alternative);
-		const node = arena.viewAs(record, viewIfStatement);
+		const node = arena.view(record);
 		return node as unknown as T.IfStatement.Bound;
 	});
 }
@@ -3164,7 +2889,7 @@ export function buildWhileStatement(config: T.WhileStatement.Config): T.WhileSta
 		const record = arena.record(TSKindId.WhileStatement as const);
 		storeCell(arena, record, 2, _condition);
 		storeCell(arena, record, 3, _body);
-		const node = arena.viewAs(record, viewWhileStatement);
+		const node = arena.view(record);
 		return node as unknown as T.WhileStatement.Bound;
 	});
 }
@@ -3200,7 +2925,7 @@ export function buildLocalDeclarationStatement(
 		if (_disposable) storeFlag(record.data, record.base + 2, 2);
 		if (_const) storeFlag(record.data, record.base + 2, 4);
 		storeCell(arena, record, 3, _variable_declaration);
-		const node = arena.viewAs(record, viewLocalDeclarationStatement);
+		const node = arena.view(record);
 		return node as unknown as T.LocalDeclarationStatement.Bound;
 	});
 }
@@ -3267,7 +2992,7 @@ export function buildLocalFunctionStatement(config: T.LocalFunctionStatement.Con
 		storeCell(arena, record, 7, _parameters);
 		storeList(arena, record, 8, _bounds);
 		storeCell(arena, record, 9, _body);
-		const node = arena.viewAs(record, viewLocalFunctionStatement);
+		const node = arena.view(record);
 		return node as unknown as T.LocalFunctionStatement.Bound;
 	});
 }
@@ -3302,7 +3027,7 @@ export function buildParenthesizedPatternWithDesignation(
 		const record = arena.record(TSKindId.ParenthesizedPatternWithDesignation as const);
 		storeCell(arena, record, 2, _pattern);
 		storeCell(arena, record, 3, _variable_designation);
-		const node = arena.viewAs(record, viewParenthesizedPatternWithDesignation);
+		const node = arena.view(record);
 		return node as unknown as T.ParenthesizedPatternWithDesignation.Bound;
 	});
 }
@@ -3319,7 +3044,7 @@ export function buildConstantPattern(value: Admit<T.Expression>): T.ConstantPatt
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ConstantPattern as const);
 		storeCell(arena, record, 2, _expression);
-		const node = arena.viewAs(record, viewConstantPattern);
+		const node = arena.view(record);
 		return node as unknown as T.ConstantPattern.Bound;
 	});
 }
@@ -3336,7 +3061,7 @@ export function buildParenthesizedPattern(value: Admit<T.Pattern>): T.Parenthesi
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ParenthesizedPattern as const);
 		storeCell(arena, record, 2, _pattern);
-		const node = arena.viewAs(record, viewParenthesizedPattern);
+		const node = arena.view(record);
 		return node as unknown as T.ParenthesizedPattern.Bound;
 	});
 }
@@ -3355,7 +3080,7 @@ export function buildVarPattern(
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.VarPattern as const);
 		storeCell(arena, record, 2, _variable_designation);
-		const node = arena.viewAs(record, viewVarPattern);
+		const node = arena.view(record);
 		return node as unknown as T.VarPattern.Bound;
 	});
 }
@@ -3372,7 +3097,7 @@ export function buildTypePattern(value: Admit<T.Type>): T.TypePattern.Bound {
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.TypePattern as const);
 		storeCell(arena, record, 2, _type);
-		const node = arena.viewAs(record, viewTypePattern);
+		const node = arena.view(record);
 		return node as unknown as T.TypePattern.Bound;
 	});
 }
@@ -3395,7 +3120,7 @@ export function buildListPattern(config: Partial<T.ListPattern.Config> = {}): T.
 		const record = arena.record(TSKindId.ListPattern as const);
 		storeCell(arena, record, 2, _elements);
 		storeCell(arena, record, 3, _name);
-		const node = arena.viewAs(record, viewListPattern);
+		const node = arena.view(record);
 		return node as unknown as T.ListPattern.Bound;
 	});
 }
@@ -3444,7 +3169,7 @@ export function buildRecursivePattern(
 		storeCell(arena, record, 3, _positional_pattern_clause);
 		storeCell(arena, record, 4, _property_pattern_clause);
 		storeCell(arena, record, 5, _variable_designation);
-		const node = arena.viewAs(record, viewRecursivePattern);
+		const node = arena.view(record);
 		return node as unknown as T.RecursivePattern.Bound;
 	});
 }
@@ -3467,7 +3192,7 @@ export function buildPositionalPatternClause(...args: unknown[]): T.PositionalPa
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.PositionalPatternClause as const);
 		storeList(arena, record, 2, _subpattern);
-		const node = arena.viewAs(record, viewPositionalPatternClause);
+		const node = arena.view(record);
 		return node as unknown as T.PositionalPatternClause.Bound;
 	});
 }
@@ -3536,7 +3261,7 @@ function _buildPropertyPatternClause(value?: Admit<T.Subpatterns>): T.PropertyPa
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.PropertyPatternClause as const);
 		storeCell(arena, record, 2, _subpatterns);
-		const node = arena.viewAs(record, viewPropertyPatternClause, 2, _subpatterns);
+		const node = arena.view(record, 2, _subpatterns);
 		return node as unknown as T.PropertyPatternClause.Bound;
 	});
 }
@@ -3558,7 +3283,7 @@ export function buildSubpattern(config: T.Subpattern.Config): T.Subpattern.Bound
 		const record = arena.record(TSKindId.Subpattern as const);
 		storeCell(arena, record, 2, _member);
 		storeCell(arena, record, 3, _pattern);
-		const node = arena.viewAs(record, viewSubpattern);
+		const node = arena.view(record);
 		return node as unknown as T.Subpattern.Bound;
 	});
 }
@@ -3577,7 +3302,7 @@ export function buildRelationalPattern(config: T.RelationalPattern.Config): T.Re
 		const record = arena.record(TSKindId.RelationalPattern as const);
 		storeCell(arena, record, 2, _operator);
 		storeCell(arena, record, 3, _right);
-		const node = arena.viewAs(record, viewRelationalPattern);
+		const node = arena.view(record);
 		return node as unknown as T.RelationalPattern.Bound;
 	});
 }
@@ -3592,7 +3317,7 @@ export function buildNegatedPattern(value: Admit<T.Pattern>): T.NegatedPattern.B
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.NegatedPattern as const);
 		storeCell(arena, record, 2, _argument);
-		const node = arena.viewAs(record, viewNegatedPattern);
+		const node = arena.view(record);
 		return node as unknown as T.NegatedPattern.Bound;
 	});
 }
@@ -3614,7 +3339,7 @@ export function buildAndPattern(...args: unknown[]): T.AndPattern.Bound {
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.AndPattern as const);
 		storeList(arena, record, 2, _patterns);
-		const node = arena.viewAs(record, viewAndPattern);
+		const node = arena.view(record);
 		return node as unknown as T.AndPattern.Bound;
 	});
 }
@@ -3636,7 +3361,7 @@ export function buildOrPattern(...args: unknown[]): T.OrPattern.Bound {
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.OrPattern as const);
 		storeList(arena, record, 2, _patterns);
-		const node = arena.viewAs(record, viewOrPattern);
+		const node = arena.view(record);
 		return node as unknown as T.OrPattern.Bound;
 	});
 }
@@ -3665,7 +3390,7 @@ export function buildDeclarationPattern(
 		const record = arena.record(TSKindId.DeclarationPattern as const);
 		storeCell(arena, record, 2, _type);
 		storeCell(arena, record, 3, _variable_designation);
-		const node = arena.viewAs(record, viewDeclarationPattern);
+		const node = arena.view(record);
 		return node as unknown as T.DeclarationPattern.Bound;
 	});
 }
@@ -3684,7 +3409,7 @@ export function buildVariableDesignation(
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.VariableDesignation as const);
 		storeCell(arena, record, 2, _content);
-		const node = arena.viewAs(record, viewVariableDesignation);
+		const node = arena.view(record);
 		return node as unknown as T.VariableDesignation.Bound;
 	});
 }
@@ -3717,7 +3442,7 @@ export function buildParenthesizedVariableDesignation(...args: unknown[]): T.Par
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ParenthesizedVariableDesignation as const);
 		storeList(arena, record, 2, _elements);
-		const node = arena.viewAs(record, viewParenthesizedVariableDesignation);
+		const node = arena.view(record);
 		return node as unknown as T.ParenthesizedVariableDesignation.Bound;
 	});
 }
@@ -3741,7 +3466,7 @@ export function buildAssignmentExpression(config: T.AssignmentExpression.Config)
 		storeCell(arena, record, 2, _left);
 		storeCell(arena, record, 3, _operator);
 		storeCell(arena, record, 4, _right);
-		const node = arena.viewAs(record, viewAssignmentExpression);
+		const node = arena.view(record);
 		return node as unknown as T.AssignmentExpression.Bound;
 	});
 }
@@ -3765,7 +3490,7 @@ export function buildBinaryExpression(config: T.BinaryExpression.Config): T.Bina
 		storeCell(arena, record, 2, _left);
 		storeCell(arena, record, 3, _operator);
 		storeCell(arena, record, 4, _right);
-		const node = arena.viewAs(record, viewBinaryExpression);
+		const node = arena.view(record);
 		return node as unknown as T.BinaryExpression.Bound;
 	});
 }
@@ -3856,7 +3581,7 @@ export function buildPointerIndirectionExpression(
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.PointerIndirectionExpression as const);
 		storeCell(arena, record, 2, _expression);
-		const node = arena.viewAs(record, viewPointerIndirectionExpression);
+		const node = arena.view(record);
 		return node as unknown as T.PointerIndirectionExpression.Bound;
 	});
 }
@@ -3884,7 +3609,7 @@ export function buildQueryExpression(config: T.QueryExpression.Config): T.QueryE
 		storeList(arena, record, 2, _clauses);
 		storeCell(arena, record, 3, _body);
 		storeList(arena, record, 4, _continuations);
-		const node = arena.viewAs(record, viewQueryExpression);
+		const node = arena.view(record);
 		return node as unknown as T.QueryExpression.Bound;
 	});
 }
@@ -3912,7 +3637,7 @@ export function buildFromClause(config: T.FromClause.Config): T.FromClause.Bound
 		storeCell(arena, record, 2, _type);
 		storeCell(arena, record, 3, _target);
 		storeCell(arena, record, 4, _iterable);
-		const node = arena.viewAs(record, viewFromClause);
+		const node = arena.view(record);
 		return node as unknown as T.FromClause.Bound;
 	});
 }
@@ -3961,7 +3686,7 @@ export function buildJoinClause(config: T.JoinClause.Config): T.JoinClause.Bound
 		storeCell(arena, record, 5, _left);
 		storeCell(arena, record, 6, _right);
 		storeCell(arena, record, 7, _join_into_clause);
-		const node = arena.viewAs(record, viewJoinClause);
+		const node = arena.view(record);
 		return node as unknown as T.JoinClause.Bound;
 	});
 }
@@ -3978,7 +3703,7 @@ export function buildJoinIntoClause(value: Admit<T.Identifier>): T.JoinIntoClaus
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.JoinIntoClause as const);
 		storeCell(arena, record, 2, _identifier);
-		const node = arena.viewAs(record, viewJoinIntoClause);
+		const node = arena.view(record);
 		return node as unknown as T.JoinIntoClause.Bound;
 	});
 }
@@ -3998,7 +3723,7 @@ export function buildLetClause(config: T.LetClause.Config): T.LetClause.Bound {
 		const record = arena.record(TSKindId.LetClause as const);
 		storeCell(arena, record, 2, _name);
 		storeCell(arena, record, 3, _value);
-		const node = arena.viewAs(record, viewLetClause);
+		const node = arena.view(record);
 		return node as unknown as T.LetClause.Bound;
 	});
 }
@@ -4020,7 +3745,7 @@ export function buildOrderByClause(...args: unknown[]): T.OrderByClause.Bound {
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.OrderByClause as const);
 		storeList(arena, record, 2, _orderings);
-		const node = arena.viewAs(record, viewOrderByClause);
+		const node = arena.view(record);
 		return node as unknown as T.OrderByClause.Bound;
 	});
 }
@@ -4037,7 +3762,7 @@ export function buildWhereClause(value: Admit<T.Expression>): T.WhereClause.Boun
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.WhereClause as const);
 		storeCell(arena, record, 2, _condition);
-		const node = arena.viewAs(record, viewWhereClause);
+		const node = arena.view(record);
 		return node as unknown as T.WhereClause.Bound;
 	});
 }
@@ -4057,7 +3782,7 @@ export function buildGroupClause(config: T.GroupClause.Config): T.GroupClause.Bo
 		const record = arena.record(TSKindId.GroupClause as const);
 		storeCell(arena, record, 2, _body);
 		storeCell(arena, record, 3, _key);
-		const node = arena.viewAs(record, viewGroupClause);
+		const node = arena.view(record);
 		return node as unknown as T.GroupClause.Bound;
 	});
 }
@@ -4074,7 +3799,7 @@ export function buildSelectClause(value: Admit<T.Expression>): T.SelectClause.Bo
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.SelectClause as const);
 		storeCell(arena, record, 2, _expression);
-		const node = arena.viewAs(record, viewSelectClause);
+		const node = arena.view(record);
 		return node as unknown as T.SelectClause.Bound;
 	});
 }
@@ -4107,7 +3832,7 @@ export function buildConditionalExpression(config: T.ConditionalExpression.Confi
 		storeCell(arena, record, 2, _condition);
 		storeCell(arena, record, 3, _consequence);
 		storeCell(arena, record, 4, _alternative);
-		const node = arena.viewAs(record, viewConditionalExpression);
+		const node = arena.view(record);
 		return node as unknown as T.ConditionalExpression.Bound;
 	});
 }
@@ -4129,7 +3854,7 @@ export function buildAsExpression(config: T.AsExpression.Config): T.AsExpression
 		const record = arena.record(TSKindId.AsExpression as const);
 		storeCell(arena, record, 2, _expression);
 		storeCell(arena, record, 3, _type);
-		const node = arena.viewAs(record, viewAsExpression);
+		const node = arena.view(record);
 		return node as unknown as T.AsExpression.Bound;
 	});
 }
@@ -4151,7 +3876,7 @@ export function buildIsExpression(config: T.IsExpression.Config): T.IsExpression
 		const record = arena.record(TSKindId.IsExpression as const);
 		storeCell(arena, record, 2, _left);
 		storeCell(arena, record, 3, _right);
-		const node = arena.viewAs(record, viewIsExpression);
+		const node = arena.view(record);
 		return node as unknown as T.IsExpression.Bound;
 	});
 }
@@ -4173,7 +3898,7 @@ export function buildCastExpression(config: T.CastExpression.Config): T.CastExpr
 		const record = arena.record(TSKindId.CastExpression as const);
 		storeCell(arena, record, 2, _type);
 		storeCell(arena, record, 3, _expression);
-		const node = arena.viewAs(record, viewCastExpression);
+		const node = arena.view(record);
 		return node as unknown as T.CastExpression.Bound;
 	});
 }
@@ -4193,7 +3918,7 @@ export function buildCheckedExpression(config: T.CheckedExpression.Config): T.Ch
 		const record = arena.record(TSKindId.CheckedExpression as const);
 		storeCell(arena, record, 2, _operator);
 		storeCell(arena, record, 3, _expression);
-		const node = arena.viewAs(record, viewCheckedExpression);
+		const node = arena.view(record);
 		return node as unknown as T.CheckedExpression.Bound;
 	});
 }
@@ -4220,7 +3945,7 @@ export function buildInvocationExpression(config: T.InvocationExpression.Config)
 		const record = arena.record(TSKindId.InvocationExpression as const);
 		storeCell(arena, record, 2, _function);
 		storeCell(arena, record, 3, _arguments);
-		const node = arena.viewAs(record, viewInvocationExpression);
+		const node = arena.view(record);
 		return node as unknown as T.InvocationExpression.Bound;
 	});
 }
@@ -4247,7 +3972,7 @@ export function buildSwitchExpression(config: T.SwitchExpression.Config): T.Swit
 		const record = arena.record(TSKindId.SwitchExpression as const);
 		storeCell(arena, record, 2, _value);
 		storeCell(arena, record, 3, _switch_expression_arms);
-		const node = arena.viewAs(record, viewSwitchExpression);
+		const node = arena.view(record);
 		return node as unknown as T.SwitchExpression.Bound;
 	});
 }
@@ -4276,7 +4001,7 @@ export function buildSwitchExpressionArm(config: T.SwitchExpressionArm.Config): 
 		storeCell(arena, record, 2, _pattern);
 		storeCell(arena, record, 3, _when_clause);
 		storeCell(arena, record, 4, _value);
-		const node = arena.viewAs(record, viewSwitchExpressionArm);
+		const node = arena.view(record);
 		return node as unknown as T.SwitchExpressionArm.Bound;
 	});
 }
@@ -4293,7 +4018,7 @@ export function buildWhenClause(value: Admit<T.Expression>): T.WhenClause.Bound 
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.WhenClause as const);
 		storeCell(arena, record, 2, _expression);
-		const node = arena.viewAs(record, viewWhenClause);
+		const node = arena.view(record);
 		return node as unknown as T.WhenClause.Bound;
 	});
 }
@@ -4310,7 +4035,7 @@ export function buildAwaitExpression(value: Admit<T.Expression>): T.AwaitExpress
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.AwaitExpression as const);
 		storeCell(arena, record, 2, _expression);
-		const node = arena.viewAs(record, viewAwaitExpression);
+		const node = arena.view(record);
 		return node as unknown as T.AwaitExpression.Bound;
 	});
 }
@@ -4327,7 +4052,7 @@ export function buildThrowExpression(value: Admit<T.Expression>): T.ThrowExpress
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ThrowExpression as const);
 		storeCell(arena, record, 2, _expression);
-		const node = arena.viewAs(record, viewThrowExpression);
+		const node = arena.view(record);
 		return node as unknown as T.ThrowExpression.Bound;
 	});
 }
@@ -4360,7 +4085,7 @@ export function buildElementAccessExpression(
 		const record = arena.record(TSKindId.ElementAccessExpression as const);
 		storeCell(arena, record, 2, _object);
 		storeCell(arena, record, 3, _subscript);
-		const node = arena.viewAs(record, viewElementAccessExpression);
+		const node = arena.view(record);
 		return node as unknown as T.ElementAccessExpression.Bound;
 	});
 }
@@ -4422,7 +4147,7 @@ export function buildInterpolation(config: T.Interpolation.Config): T.Interpolat
 		storeCell(arena, record, 4, _interpolation_alignment_clause);
 		storeCell(arena, record, 5, _format_spec);
 		storeCell(arena, record, 6, _interpolation_close_brace);
-		const node = arena.viewAs(record, viewInterpolation);
+		const node = arena.view(record);
 		return node as unknown as T.Interpolation.Bound;
 	});
 }
@@ -4439,7 +4164,7 @@ export function buildInterpolationAlignmentClause(value: Admit<T.Expression>): T
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.InterpolationAlignmentClause as const);
 		storeCell(arena, record, 2, _expression);
-		const node = arena.viewAs(record, viewInterpolationAlignmentClause);
+		const node = arena.view(record);
 		return node as unknown as T.InterpolationAlignmentClause.Bound;
 	});
 }
@@ -4458,7 +4183,7 @@ export function buildInterpolationFormatClause(
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.InterpolationFormatClause as const);
 		storeCell(arena, record, 2, _elements);
-		const node = arena.viewAs(record, viewInterpolationFormatClause);
+		const node = arena.view(record);
 		return node as unknown as T.InterpolationFormatClause.Bound;
 	});
 }
@@ -4526,7 +4251,7 @@ export function buildMemberAccessExpression(config: T.MemberAccessExpression.Con
 		storeCell(arena, record, 2, _object);
 		storeCell(arena, record, 3, _operator);
 		storeCell(arena, record, 4, _property);
-		const node = arena.viewAs(record, viewMemberAccessExpression);
+		const node = arena.view(record);
 		return node as unknown as T.MemberAccessExpression.Bound;
 	});
 }
@@ -4545,7 +4270,7 @@ export function buildMemberBindingExpression(
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.MemberBindingExpression as const);
 		storeCell(arena, record, 2, _name);
-		const node = arena.viewAs(record, viewMemberBindingExpression);
+		const node = arena.view(record);
 		return node as unknown as T.MemberBindingExpression.Bound;
 	});
 }
@@ -4580,7 +4305,7 @@ export function buildObjectCreationExpression(
 		storeCell(arena, record, 2, _callee);
 		storeCell(arena, record, 3, _arguments);
 		storeCell(arena, record, 4, _initializer);
-		const node = arena.viewAs(record, viewObjectCreationExpression);
+		const node = arena.view(record);
 		return node as unknown as T.ObjectCreationExpression.Bound;
 	});
 }
@@ -4597,7 +4322,7 @@ export function buildParenthesizedExpression(value: Admit<T.NonLvalueExpression>
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ParenthesizedExpression as const);
 		storeCell(arena, record, 2, _expression);
-		const node = arena.viewAs(record, viewParenthesizedExpression);
+		const node = arena.view(record);
 		return node as unknown as T.ParenthesizedExpression.Bound;
 	});
 }
@@ -4617,7 +4342,7 @@ export function buildParenthesizedLvalueExpression(
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ParenthesizedLvalueExpression as const);
 		storeCell(arena, record, 2, _lvalue_expression);
-		const node = arena.viewAs(record, viewParenthesizedLvalueExpression);
+		const node = arena.view(record);
 		return node as unknown as T.ParenthesizedLvalueExpression.Bound;
 	});
 }
@@ -4664,7 +4389,7 @@ export function buildLambdaExpression(config: T.LambdaExpression.Config): T.Lamb
 		storeCell(arena, record, 4, _return_type);
 		storeCell(arena, record, 5, _parameters);
 		storeCell(arena, record, 6, _body);
-		const node = arena.viewAs(record, viewLambdaExpression);
+		const node = arena.view(record);
 		return node as unknown as T.LambdaExpression.Bound;
 	});
 }
@@ -4692,7 +4417,7 @@ export function buildArrayCreationExpression(
 		const record = arena.record(TSKindId.ArrayCreationExpression as const);
 		storeCell(arena, record, 2, _type);
 		storeCell(arena, record, 3, _initializer_expression);
-		const node = arena.viewAs(record, viewArrayCreationExpression);
+		const node = arena.view(record);
 		return node as unknown as T.ArrayCreationExpression.Bound;
 	});
 }
@@ -4724,7 +4449,7 @@ export function buildAnonymousMethodExpression(
 		if (_async) storeFlag(record.data, record.base + 2, 2);
 		storeCell(arena, record, 3, _parameters);
 		storeCell(arena, record, 4, _block);
-		const node = arena.viewAs(record, viewAnonymousMethodExpression);
+		const node = arena.view(record);
 		return node as unknown as T.AnonymousMethodExpression.Bound;
 	});
 }
@@ -4814,7 +4539,7 @@ function _buildAnonymousObjectCreationExpression(
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.AnonymousObjectCreationExpression as const);
 		storeCell(arena, record, 2, _anonymous_object_member_declarators);
-		const node = arena.viewAs(record, viewAnonymousObjectCreationExpression, 2, _anonymous_object_member_declarators);
+		const node = arena.view(record, 2, _anonymous_object_member_declarators);
 		return node as unknown as T.AnonymousObjectCreationExpression.Bound;
 	});
 }
@@ -4850,7 +4575,7 @@ export function buildImplicitArrayCreationExpression(
 		const record = arena.record(TSKindId.ImplicitArrayCreationExpression as const);
 		storeCell(arena, record, 2, _rank);
 		storeCell(arena, record, 3, _initializer_expression);
-		const node = arena.viewAs(record, viewImplicitArrayCreationExpression);
+		const node = arena.view(record);
 		return node as unknown as T.ImplicitArrayCreationExpression.Bound;
 	});
 }
@@ -4887,7 +4612,7 @@ export function buildImplicitObjectCreationExpression(
 		const record = arena.record(TSKindId.ImplicitObjectCreationExpression as const);
 		storeCell(arena, record, 2, _argument_list);
 		storeCell(arena, record, 3, _initializer_expression);
-		const node = arena.viewAs(record, viewImplicitObjectCreationExpression);
+		const node = arena.view(record);
 		return node as unknown as T.ImplicitObjectCreationExpression.Bound;
 	});
 }
@@ -4969,7 +4694,7 @@ function _buildImplicitStackallocExpression(
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ImplicitStackallocExpression as const);
 		storeCell(arena, record, 2, _initializer_expression);
-		const node = arena.viewAs(record, viewImplicitStackallocExpression);
+		const node = arena.view(record);
 		return node as unknown as T.ImplicitStackallocExpression.Bound;
 	});
 }
@@ -5039,7 +4764,7 @@ function _buildCollectionExpression(value?: Admit<T.CollectionElements>): T.Coll
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.CollectionExpression as const);
 		storeCell(arena, record, 2, _collection_elements);
-		const node = arena.viewAs(record, viewCollectionExpression, 2, _collection_elements);
+		const node = arena.view(record, 2, _collection_elements);
 		return node as unknown as T.CollectionExpression.Bound;
 	});
 }
@@ -5056,7 +4781,7 @@ export function buildCollectionElement(value: Admit<T.ExpressionElement | T.Spre
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.CollectionElement as const);
 		storeCell(arena, record, 2, _content);
-		const node = arena.viewAs(record, viewCollectionElement);
+		const node = arena.view(record);
 		return node as unknown as T.CollectionElement.Bound;
 	});
 }
@@ -5073,7 +4798,7 @@ export function buildExpressionElement(value: Admit<T.Expression>): T.Expression
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ExpressionElement as const);
 		storeCell(arena, record, 2, _expression);
-		const node = arena.viewAs(record, viewExpressionElement);
+		const node = arena.view(record);
 		return node as unknown as T.ExpressionElement.Bound;
 	});
 }
@@ -5090,7 +4815,7 @@ export function buildSpreadElement(value: Admit<T.Expression>): T.SpreadElement.
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.SpreadElement as const);
 		storeCell(arena, record, 2, _expression);
-		const node = arena.viewAs(record, viewSpreadElement);
+		const node = arena.view(record);
 		return node as unknown as T.SpreadElement.Bound;
 	});
 }
@@ -5159,7 +4884,7 @@ function _buildInitializerExpression(value?: Admit<T.Expressions>): T.Initialize
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.InitializerExpression as const);
 		storeCell(arena, record, 2, _expressions);
-		const node = arena.viewAs(record, viewInitializerExpression, 2, _expressions);
+		const node = arena.view(record, 2, _expressions);
 		return node as unknown as T.InitializerExpression.Bound;
 	});
 }
@@ -5181,7 +4906,7 @@ export function buildDeclarationExpression(config: T.DeclarationExpression.Confi
 		const record = arena.record(TSKindId.DeclarationExpression as const);
 		storeCell(arena, record, 2, _type);
 		storeCell(arena, record, 3, _name);
-		const node = arena.viewAs(record, viewDeclarationExpression);
+		const node = arena.view(record);
 		return node as unknown as T.DeclarationExpression.Bound;
 	});
 }
@@ -5198,7 +4923,7 @@ export function buildDefaultExpression(value?: Admit<T.Type>): T.DefaultExpressi
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.DefaultExpression as const);
 		storeCell(arena, record, 2, _type);
-		const node = arena.viewAs(record, viewDefaultExpression);
+		const node = arena.view(record);
 		return node as unknown as T.DefaultExpression.Bound;
 	});
 }
@@ -5225,7 +4950,7 @@ export function buildWithExpression(config: T.WithExpression.Config): T.WithExpr
 		const record = arena.record(TSKindId.WithExpression as const);
 		storeCell(arena, record, 2, _object);
 		storeCell(arena, record, 3, _with_initializers);
-		const node = arena.viewAs(record, viewWithExpression);
+		const node = arena.view(record);
 		return node as unknown as T.WithExpression.Bound;
 	});
 }
@@ -5247,7 +4972,7 @@ export function buildWithInitializer(config: T.WithInitializer.Config): T.WithIn
 		const record = arena.record(TSKindId.WithInitializer as const);
 		storeCell(arena, record, 2, _name);
 		storeCell(arena, record, 3, _value);
-		const node = arena.viewAs(record, viewWithInitializer);
+		const node = arena.view(record);
 		return node as unknown as T.WithInitializer.Bound;
 	});
 }
@@ -5264,7 +4989,7 @@ export function buildSizeofExpression(value: Admit<T.Type>): T.SizeofExpression.
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.SizeofExpression as const);
 		storeCell(arena, record, 2, _argument);
-		const node = arena.viewAs(record, viewSizeofExpression);
+		const node = arena.view(record);
 		return node as unknown as T.SizeofExpression.Bound;
 	});
 }
@@ -5281,7 +5006,7 @@ export function buildTypeofExpression(value: Admit<T.Type>): T.TypeofExpression.
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.TypeofExpression as const);
 		storeCell(arena, record, 2, _type);
-		const node = arena.viewAs(record, viewTypeofExpression);
+		const node = arena.view(record);
 		return node as unknown as T.TypeofExpression.Bound;
 	});
 }
@@ -5298,7 +5023,7 @@ export function buildMakerefExpression(value: Admit<T.Expression>): T.MakerefExp
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.MakerefExpression as const);
 		storeCell(arena, record, 2, _expression);
-		const node = arena.viewAs(record, viewMakerefExpression);
+		const node = arena.view(record);
 		return node as unknown as T.MakerefExpression.Bound;
 	});
 }
@@ -5315,7 +5040,7 @@ export function buildRefExpression(value: Admit<T.Expression>): T.RefExpression.
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.RefExpression as const);
 		storeCell(arena, record, 2, _argument);
-		const node = arena.viewAs(record, viewRefExpression);
+		const node = arena.view(record);
 		return node as unknown as T.RefExpression.Bound;
 	});
 }
@@ -5332,7 +5057,7 @@ export function buildReftypeExpression(value: Admit<T.Expression>): T.ReftypeExp
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ReftypeExpression as const);
 		storeCell(arena, record, 2, _expression);
-		const node = arena.viewAs(record, viewReftypeExpression);
+		const node = arena.view(record);
 		return node as unknown as T.ReftypeExpression.Bound;
 	});
 }
@@ -5354,7 +5079,7 @@ export function buildRefvalueExpression(config: T.RefvalueExpression.Config): T.
 		const record = arena.record(TSKindId.RefvalueExpression as const);
 		storeCell(arena, record, 2, _value);
 		storeCell(arena, record, 3, _type);
-		const node = arena.viewAs(record, viewRefvalueExpression);
+		const node = arena.view(record);
 		return node as unknown as T.RefvalueExpression.Bound;
 	});
 }
@@ -5380,7 +5105,7 @@ export function buildStackallocExpression(config: T.StackallocExpression.Config)
 		const record = arena.record(TSKindId.StackallocExpression as const);
 		storeCell(arena, record, 2, _type);
 		storeCell(arena, record, 3, _initializer_expression);
-		const node = arena.viewAs(record, viewStackallocExpression);
+		const node = arena.view(record);
 		return node as unknown as T.StackallocExpression.Bound;
 	});
 }
@@ -5402,7 +5127,7 @@ export function buildRangeExpression(config: Partial<T.RangeExpression.Config> =
 		const record = arena.record(TSKindId.RangeExpression as const);
 		storeCell(arena, record, 2, _start);
 		storeCell(arena, record, 3, _end);
-		const node = arena.viewAs(record, viewRangeExpression);
+		const node = arena.view(record);
 		return node as unknown as T.RangeExpression.Bound;
 	});
 }
@@ -5424,7 +5149,7 @@ export function buildTupleExpression(...args: unknown[]): T.TupleExpression.Boun
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.TupleExpression as const);
 		storeList(arena, record, 2, _elements);
-		const node = arena.viewAs(record, viewTupleExpression);
+		const node = arena.view(record);
 		return node as unknown as T.TupleExpression.Bound;
 	});
 }
@@ -5450,7 +5175,7 @@ export function buildStringLiteral(config: Partial<T.StringLiteral.Config> = {})
 		const record = arena.record(TSKindId.StringLiteral as const);
 		storeList(arena, record, 2, _elements);
 		storeCell(arena, record, 3, _string_literal_encoding);
-		const node = arena.viewAs(record, viewStringLiteral);
+		const node = arena.view(record);
 		return node as unknown as T.StringLiteral.Bound;
 	});
 }
@@ -5506,7 +5231,7 @@ export function buildStringLiteralEncoding(
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.StringLiteralEncoding as const);
 		storeCell(arena, record, 2, _suffix);
-		const node = arena.viewAs(record, viewStringLiteralEncoding);
+		const node = arena.view(record);
 		return node as unknown as T.StringLiteralEncoding.Bound;
 	});
 }
@@ -5552,7 +5277,7 @@ export function buildRawStringLiteral(config: T.RawStringLiteral.Config): T.RawS
 		storeCell(arena, record, 3, _raw_string_content);
 		storeCell(arena, record, 4, _raw_string_end);
 		storeCell(arena, record, 5, _raw_string_literal_text);
-		const node = arena.viewAs(record, viewRawStringLiteral);
+		const node = arena.view(record);
 		return node as unknown as T.RawStringLiteral.Bound;
 	});
 }
@@ -5570,7 +5295,7 @@ export function buildRawStringLiteralText(
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.RawStringLiteralText as const);
 		storeCell(arena, record, 2, _suffix);
-		const node = arena.viewAs(record, viewRawStringLiteralText);
+		const node = arena.view(record);
 		return node as unknown as T.RawStringLiteralText.Bound;
 	});
 }
@@ -5657,7 +5382,7 @@ export function buildPreprocIf(config: T.PreprocIf.Config): T.PreprocIf.Bound {
 		storeCell(arena, record, 3, _preproc_if_text2);
 		storeList(arena, record, 4, _declarations);
 		storeCell(arena, record, 5, _alternative);
-		const node = arena.viewAs(record, viewPreprocIf);
+		const node = arena.view(record);
 		return node as unknown as T.PreprocIf.Bound;
 	});
 }
@@ -5716,7 +5441,7 @@ export function buildPreprocElse(...args: unknown[]): T.PreprocElse.Bound {
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.PreprocElse as const);
 		storeList(arena, record, 2, _declarations);
-		const node = arena.viewAs(record, viewPreprocElse);
+		const node = arena.view(record);
 		return node as unknown as T.PreprocElse.Bound;
 	});
 }
@@ -5757,7 +5482,7 @@ export function buildPreprocElif(config: T.PreprocElif.Config): T.PreprocElif.Bo
 		storeCell(arena, record, 3, _preproc_if_text2);
 		storeList(arena, record, 4, _declarations);
 		storeCell(arena, record, 5, _alternative);
-		const node = arena.viewAs(record, viewPreprocElif);
+		const node = arena.view(record);
 		return node as unknown as T.PreprocElif.Bound;
 	});
 }
@@ -5803,7 +5528,7 @@ export function buildPreprocIfInTopLevel(config: T.PreprocIfInTopLevel.Config): 
 		storeCell(arena, record, 3, _preproc_if_text2);
 		storeList(arena, record, 4, _elements);
 		storeCell(arena, record, 5, _alternative);
-		const node = arena.viewAs(record, viewPreprocIfInTopLevel);
+		const node = arena.view(record);
 		return node as unknown as T.PreprocIfInTopLevel.Bound;
 	});
 }
@@ -5860,7 +5585,7 @@ export function buildPreprocElseInTopLevel(...args: unknown[]): T.PreprocElseInT
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.PreprocElseInTopLevel as const);
 		storeList(arena, record, 2, _elements);
-		const node = arena.viewAs(record, viewPreprocElseInTopLevel);
+		const node = arena.view(record);
 		return node as unknown as T.PreprocElseInTopLevel.Bound;
 	});
 }
@@ -5906,7 +5631,7 @@ export function buildPreprocElifInTopLevel(config: T.PreprocElifInTopLevel.Confi
 		storeCell(arena, record, 3, _preproc_if_text2);
 		storeList(arena, record, 4, _elements);
 		storeCell(arena, record, 5, _alternative);
-		const node = arena.viewAs(record, viewPreprocElifInTopLevel);
+		const node = arena.view(record);
 		return node as unknown as T.PreprocElifInTopLevel.Bound;
 	});
 }
@@ -5952,7 +5677,7 @@ export function buildPreprocIfInExpression(config: T.PreprocIfInExpression.Confi
 		storeCell(arena, record, 3, _preproc_if_text2);
 		storeCell(arena, record, 4, _expression);
 		storeCell(arena, record, 5, _alternative);
-		const node = arena.viewAs(record, viewPreprocIfInExpression);
+		const node = arena.view(record);
 		return node as unknown as T.PreprocIfInExpression.Bound;
 	});
 }
@@ -5969,7 +5694,7 @@ export function buildPreprocElseInExpression(value?: Admit<T.Expression>): T.Pre
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.PreprocElseInExpression as const);
 		storeCell(arena, record, 2, _expression);
-		const node = arena.viewAs(record, viewPreprocElseInExpression);
+		const node = arena.view(record);
 		return node as unknown as T.PreprocElseInExpression.Bound;
 	});
 }
@@ -6017,7 +5742,7 @@ export function buildPreprocElifInExpression(
 		storeCell(arena, record, 3, _preproc_if_text2);
 		storeCell(arena, record, 4, _expression);
 		storeCell(arena, record, 5, _alternative);
-		const node = arena.viewAs(record, viewPreprocElifInExpression);
+		const node = arena.view(record);
 		return node as unknown as T.PreprocElifInExpression.Bound;
 	});
 }
@@ -6066,7 +5791,7 @@ export function buildPreprocIfInEnumMemberDeclaration(
 		storeCell(arena, record, 3, _preproc_if_text2);
 		storeCell(arena, record, 4, _enum_member_declaration);
 		storeCell(arena, record, 5, _alternative);
-		const node = arena.viewAs(record, viewPreprocIfInEnumMemberDeclaration);
+		const node = arena.view(record);
 		return node as unknown as T.PreprocIfInEnumMemberDeclaration.Bound;
 	});
 }
@@ -6131,7 +5856,7 @@ function _buildPreprocElseInEnumMemberDeclaration(
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.PreprocElseInEnumMemberDeclaration as const);
 		storeCell(arena, record, 2, _enum_member_declaration);
-		const node = arena.viewAs(record, viewPreprocElseInEnumMemberDeclaration);
+		const node = arena.view(record);
 		return node as unknown as T.PreprocElseInEnumMemberDeclaration.Bound;
 	});
 }
@@ -6180,7 +5905,7 @@ export function buildPreprocElifInEnumMemberDeclaration(
 		storeCell(arena, record, 3, _preproc_if_text2);
 		storeCell(arena, record, 4, _enum_member_declaration);
 		storeCell(arena, record, 5, _alternative);
-		const node = arena.viewAs(record, viewPreprocElifInEnumMemberDeclaration);
+		const node = arena.view(record);
 		return node as unknown as T.PreprocElifInEnumMemberDeclaration.Bound;
 	});
 }
@@ -6228,7 +5953,7 @@ export function buildPreprocIfInAttributeList(
 		storeCell(arena, record, 3, _preproc_if_text2);
 		storeCell(arena, record, 4, _attribute_list);
 		storeCell(arena, record, 5, _alternative);
-		const node = arena.viewAs(record, viewPreprocIfInAttributeList);
+		const node = arena.view(record);
 		return node as unknown as T.PreprocIfInAttributeList.Bound;
 	});
 }
@@ -6245,7 +5970,7 @@ export function buildPreprocElseInAttributeList(value?: Admit<T.AttributeList>):
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.PreprocElseInAttributeList as const);
 		storeCell(arena, record, 2, _attribute_list);
-		const node = arena.viewAs(record, viewPreprocElseInAttributeList);
+		const node = arena.view(record);
 		return node as unknown as T.PreprocElseInAttributeList.Bound;
 	});
 }
@@ -6294,7 +6019,7 @@ export function buildPreprocElifInAttributeList(
 		storeCell(arena, record, 3, _preproc_if_text2);
 		storeCell(arena, record, 4, _attribute_list);
 		storeCell(arena, record, 5, _alternative);
-		const node = arena.viewAs(record, viewPreprocElifInAttributeList);
+		const node = arena.view(record);
 		return node as unknown as T.PreprocElifInAttributeList.Bound;
 	});
 }
@@ -6370,7 +6095,7 @@ export function buildPreprocParenthesizedExpression(
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.PreprocParenthesizedExpression as const);
 		storeCell(arena, record, 2, _preproc_expression);
-		const node = arena.viewAs(record, viewPreprocParenthesizedExpression);
+		const node = arena.view(record);
 		return node as unknown as T.PreprocParenthesizedExpression.Bound;
 	});
 }
@@ -6407,7 +6132,7 @@ export function buildUnaryExpression(
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.UnaryExpression as const);
 		storeCell(arena, record, 2, _argument);
-		const node = arena.viewAs(record, viewUnaryExpression);
+		const node = arena.view(record);
 		return node as unknown as T.UnaryExpression.Bound;
 	});
 }
@@ -6437,7 +6162,7 @@ export function buildPreprocBinaryExpression(
 		storeCell(arena, record, 2, _left);
 		storeCell(arena, record, 3, _operator);
 		storeCell(arena, record, 4, _right);
-		const node = arena.viewAs(record, viewPreprocBinaryExpression);
+		const node = arena.view(record);
 		return node as unknown as T.PreprocBinaryExpression.Bound;
 	});
 }
@@ -6460,7 +6185,7 @@ export function buildPreprocRegion(config: T.PreprocRegion.Config): T.PreprocReg
 		const record = arena.record(TSKindId.PreprocRegion as const);
 		storeCell(arena, record, 2, _content);
 		storeCell(arena, record, 3, _preproc_if_text2);
-		const node = arena.viewAs(record, viewPreprocRegion);
+		const node = arena.view(record);
 		return node as unknown as T.PreprocRegion.Bound;
 	});
 }
@@ -6483,7 +6208,7 @@ export function buildPreprocEndregion(config: T.PreprocEndregion.Config): T.Prep
 		const record = arena.record(TSKindId.PreprocEndregion as const);
 		storeCell(arena, record, 2, _content);
 		storeCell(arena, record, 3, _preproc_if_text2);
-		const node = arena.viewAs(record, viewPreprocEndregion);
+		const node = arena.view(record);
 		return node as unknown as T.PreprocEndregion.Bound;
 	});
 }
@@ -6506,7 +6231,7 @@ export function buildPreprocLine(config: T.PreprocLine.Config): T.PreprocLine.Bo
 		const record = arena.record(TSKindId.PreprocLine as const);
 		storeCell(arena, record, 2, _content);
 		storeCell(arena, record, 3, _preproc_if_text2);
-		const node = arena.viewAs(record, viewPreprocLine);
+		const node = arena.view(record);
 		return node as unknown as T.PreprocLine.Bound;
 	});
 }
@@ -6529,7 +6254,7 @@ export function buildPreprocPragma(config: T.PreprocPragma.Config): T.PreprocPra
 		const record = arena.record(TSKindId.PreprocPragma as const);
 		storeCell(arena, record, 2, _content);
 		storeCell(arena, record, 3, _preproc_if_text2);
-		const node = arena.viewAs(record, viewPreprocPragma);
+		const node = arena.view(record);
 		return node as unknown as T.PreprocPragma.Bound;
 	});
 }
@@ -6554,7 +6279,7 @@ export function buildPreprocNullable(config: T.PreprocNullable.Config): T.Prepro
 		storeCell(arena, record, 2, _setting);
 		storeCell(arena, record, 3, _target);
 		storeCell(arena, record, 4, _preproc_if_text2);
-		const node = arena.viewAs(record, viewPreprocNullable);
+		const node = arena.view(record);
 		return node as unknown as T.PreprocNullable.Bound;
 	});
 }
@@ -6577,7 +6302,7 @@ export function buildPreprocError(config: T.PreprocError.Config): T.PreprocError
 		const record = arena.record(TSKindId.PreprocError as const);
 		storeCell(arena, record, 2, _preproc_arg);
 		storeCell(arena, record, 3, _preproc_if_text2);
-		const node = arena.viewAs(record, viewPreprocError);
+		const node = arena.view(record);
 		return node as unknown as T.PreprocError.Bound;
 	});
 }
@@ -6600,7 +6325,7 @@ export function buildPreprocWarning(config: T.PreprocWarning.Config): T.PreprocW
 		const record = arena.record(TSKindId.PreprocWarning as const);
 		storeCell(arena, record, 2, _preproc_arg);
 		storeCell(arena, record, 3, _preproc_if_text2);
-		const node = arena.viewAs(record, viewPreprocWarning);
+		const node = arena.view(record);
 		return node as unknown as T.PreprocWarning.Bound;
 	});
 }
@@ -6623,7 +6348,7 @@ export function buildPreprocDefine(config: T.PreprocDefine.Config): T.PreprocDef
 		const record = arena.record(TSKindId.PreprocDefine as const);
 		storeCell(arena, record, 2, _preproc_arg);
 		storeCell(arena, record, 3, _preproc_if_text2);
-		const node = arena.viewAs(record, viewPreprocDefine);
+		const node = arena.view(record);
 		return node as unknown as T.PreprocDefine.Bound;
 	});
 }
@@ -6646,7 +6371,7 @@ export function buildPreprocUndef(config: T.PreprocUndef.Config): T.PreprocUndef
 		const record = arena.record(TSKindId.PreprocUndef as const);
 		storeCell(arena, record, 2, _preproc_arg);
 		storeCell(arena, record, 3, _preproc_if_text2);
-		const node = arena.viewAs(record, viewPreprocUndef);
+		const node = arena.view(record);
 		return node as unknown as T.PreprocUndef.Bound;
 	});
 }
@@ -6662,7 +6387,7 @@ export function buildShebangDirective(input: string, affix: boolean = true): T.S
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ShebangDirective as const);
 		storeCell(arena, record, 2, _content);
-		const node = arena.viewAs(record, viewShebangDirective);
+		const node = arena.view(record);
 		return node as unknown as T.ShebangDirective.Bound;
 	});
 }
@@ -6678,7 +6403,7 @@ export function buildCommentArm1(input: string, affix: boolean = true): T.Commen
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.CommentArm1 as const);
 		storeCell(arena, record, 2, _content);
-		const node = arena.viewAs(record, viewCommentArm1);
+		const node = arena.view(record);
 		return node as unknown as T.CommentArm1.Bound;
 	});
 }
@@ -6694,7 +6419,7 @@ export function buildCommentArm2(input: string, affix: boolean = true): T.Commen
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.CommentArm2 as const);
 		storeCell(arena, record, 2, _content);
-		const node = arena.viewAs(record, viewCommentArm2);
+		const node = arena.view(record);
 		checkDelimited(handle, node, _delimited_buildCommentArm2, [_content]);
 		return node as unknown as T.CommentArm2.Bound;
 	});
@@ -6748,7 +6473,7 @@ function _buildEnumMemberDeclarationListElements(
 		const record = arena.record(TSKindId.EnumMemberDeclarationListElements as const);
 		storeList(arena, record, 2, _item);
 		storeListOptions(arena, record, _delimiter, undefined);
-		const node = arena.viewAs(record, viewEnumMemberDeclarationListElements);
+		const node = arena.view(record);
 		return node as unknown as T.EnumMemberDeclarationListElements.Bound;
 	});
 }
@@ -6795,7 +6520,7 @@ function _buildArguments(
 		const record = arena.record(TSKindId.Arguments as const);
 		storeList(arena, record, 2, _item);
 		storeListOptions(arena, record, _delimiter, undefined);
-		const node = arena.viewAs(record, viewArguments);
+		const node = arena.view(record);
 		return node as unknown as T.Arguments.Bound;
 	});
 }
@@ -6844,7 +6569,7 @@ function _buildListPatternElements(
 		const record = arena.record(TSKindId.ListPatternElements as const);
 		storeList(arena, record, 2, _item);
 		storeListOptions(arena, record, _delimiter, undefined);
-		const node = arena.viewAs(record, viewListPatternElements);
+		const node = arena.view(record);
 		return node as unknown as T.ListPatternElements.Bound;
 	});
 }
@@ -6891,7 +6616,7 @@ function _buildSubpatterns(
 		const record = arena.record(TSKindId.Subpatterns as const);
 		storeList(arena, record, 2, _item);
 		storeListOptions(arena, record, _delimiter, undefined);
-		const node = arena.viewAs(record, viewSubpatterns);
+		const node = arena.view(record);
 		return node as unknown as T.Subpatterns.Bound;
 	});
 }
@@ -6938,7 +6663,7 @@ function _buildSwitchExpressionArms(
 		const record = arena.record(TSKindId.SwitchExpressionArms as const);
 		storeList(arena, record, 2, _item);
 		storeListOptions(arena, record, _delimiter, undefined);
-		const node = arena.viewAs(record, viewSwitchExpressionArms);
+		const node = arena.view(record);
 		return node as unknown as T.SwitchExpressionArms.Bound;
 	});
 }
@@ -6995,7 +6720,7 @@ function _buildAnonymousObjectMemberDeclarators(
 		const record = arena.record(TSKindId.AnonymousObjectMemberDeclarators as const);
 		storeList(arena, record, 2, _item);
 		storeListOptions(arena, record, _delimiter, undefined);
-		const node = arena.viewAs(record, viewAnonymousObjectMemberDeclarators);
+		const node = arena.view(record);
 		return node as unknown as T.AnonymousObjectMemberDeclarators.Bound;
 	});
 }
@@ -7042,7 +6767,7 @@ function _buildCollectionElements(
 		const record = arena.record(TSKindId.CollectionElements as const);
 		storeList(arena, record, 2, _item);
 		storeListOptions(arena, record, _delimiter, undefined);
-		const node = arena.viewAs(record, viewCollectionElements);
+		const node = arena.view(record);
 		return node as unknown as T.CollectionElements.Bound;
 	});
 }
@@ -7089,7 +6814,7 @@ function _buildExpressions(
 		const record = arena.record(TSKindId.Expressions as const);
 		storeList(arena, record, 2, _item);
 		storeListOptions(arena, record, _delimiter, undefined);
-		const node = arena.viewAs(record, viewExpressions);
+		const node = arena.view(record);
 		return node as unknown as T.Expressions.Bound;
 	});
 }
@@ -7136,7 +6861,7 @@ function _buildWithInitializers(
 		const record = arena.record(TSKindId.WithInitializers as const);
 		storeList(arena, record, 2, _item);
 		storeListOptions(arena, record, _delimiter, undefined);
-		const node = arena.viewAs(record, viewWithInitializers);
+		const node = arena.view(record);
 		return node as unknown as T.WithInitializers.Bound;
 	});
 }
@@ -7162,7 +6887,7 @@ export function buildPreprocLineArm1(config: T.PreprocLineArm1.Config): T.Prepro
 		const record = arena.record(TSKindId.PreprocLineArm1 as const);
 		storeCell(arena, record, 2, _integer_literal);
 		storeCell(arena, record, 3, _string_literal);
-		const node = arena.viewAs(record, viewPreprocLineArm1);
+		const node = arena.view(record);
 		return node as unknown as T.PreprocLineArm1.Bound;
 	});
 }
@@ -7218,7 +6943,7 @@ export function buildPreprocLineArm2(config: T.PreprocLineArm2.Config): T.Prepro
 		storeCell(arena, record, 5, _end_character);
 		storeCell(arena, record, 6, _character_offset);
 		storeCell(arena, record, 7, _string_literal);
-		const node = arena.viewAs(record, viewPreprocLineArm2);
+		const node = arena.view(record);
 		return node as unknown as T.PreprocLineArm2.Bound;
 	});
 }
@@ -7237,7 +6962,7 @@ export function buildPreprocPragmaArm1(config: T.PreprocPragmaArm1.Config): T.Pr
 		const record = arena.record(TSKindId.PreprocPragmaArm1 as const);
 		storeCell(arena, record, 2, _operator);
 		storeList(arena, record, 3, _element);
-		const node = arena.viewAs(record, viewPreprocPragmaArm1);
+		const node = arena.view(record);
 		return node as unknown as T.PreprocPragmaArm1.Bound;
 	});
 }
@@ -7265,7 +6990,7 @@ export function buildPreprocPragmaArm2(config: Partial<T.PreprocPragmaArm2.Confi
 		storeCell(arena, record, 2, _file_name);
 		storeCell(arena, record, 3, _guid);
 		storeCell(arena, record, 4, _checksum);
-		const node = arena.viewAs(record, viewPreprocPragmaArm2);
+		const node = arena.view(record);
 		return node as unknown as T.PreprocPragmaArm2.Bound;
 	});
 }
@@ -7293,7 +7018,7 @@ export function buildPropertyDeclarationArm(
 		const record = arena.record(TSKindId.PropertyDeclarationArm as const);
 		storeCell(arena, record, 2, _accessors);
 		storeCell(arena, record, 3, _value);
-		const node = arena.viewAs(record, viewPropertyDeclarationArm);
+		const node = arena.view(record);
 		return node as unknown as T.PropertyDeclarationArm.Bound;
 	});
 }
@@ -7343,7 +7068,7 @@ export function buildCallingConventionArm(...args: unknown[]): T.CallingConventi
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.CallingConventionArm as const);
 		storeList(arena, record, 2, _element);
-		const node = arena.viewAs(record, viewCallingConventionArm);
+		const node = arena.view(record);
 		return node as unknown as T.CallingConventionArm.Bound;
 	});
 }
@@ -7372,7 +7097,7 @@ export function buildAnonymousObjectMemberDeclaratorArm(
 		const record = arena.record(TSKindId.AnonymousObjectMemberDeclaratorArm as const);
 		storeCell(arena, record, 2, _key);
 		storeCell(arena, record, 3, _value);
-		const node = arena.viewAs(record, viewAnonymousObjectMemberDeclaratorArm);
+		const node = arena.view(record);
 		return node as unknown as T.AnonymousObjectMemberDeclaratorArm.Bound;
 	});
 }
@@ -7387,7 +7112,7 @@ export function buildSlicePattern(value: Admit<T.Pattern>): T.SlicePattern.Bound
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.SlicePattern as const);
 		storeCell(arena, record, 2, _pattern);
-		const node = arena.viewAs(record, viewSlicePattern);
+		const node = arena.view(record);
 		return node as unknown as T.SlicePattern.Bound;
 	});
 }
@@ -7409,7 +7134,7 @@ export function buildNamedArgument(config: T.NamedArgument.Config): T.NamedArgum
 		const record = arena.record(TSKindId.NamedArgument as const);
 		storeCell(arena, record, 2, _parameter);
 		storeCell(arena, record, 3, _value);
-		const node = arena.viewAs(record, viewNamedArgument);
+		const node = arena.view(record);
 		return node as unknown as T.NamedArgument.Bound;
 	});
 }
@@ -7428,7 +7153,7 @@ export function buildReferenceArgument(config: T.ReferenceArgument.Config): T.Re
 		const record = arena.record(TSKindId.ReferenceArgument as const);
 		storeCell(arena, record, 2, _mode);
 		storeCell(arena, record, 3, _value);
-		const node = arena.viewAs(record, viewReferenceArgument);
+		const node = arena.view(record);
 		return node as unknown as T.ReferenceArgument.Bound;
 	});
 }
@@ -7454,7 +7179,7 @@ export function buildNamedAttributeArgument(config: T.NamedAttributeArgument.Con
 		const record = arena.record(TSKindId.NamedAttributeArgument as const);
 		storeCell(arena, record, 2, _parameter);
 		storeCell(arena, record, 3, _value);
-		const node = arena.viewAs(record, viewNamedAttributeArgument);
+		const node = arena.view(record);
 		return node as unknown as T.NamedAttributeArgument.Bound;
 	});
 }
@@ -7483,7 +7208,7 @@ export function buildPositionalAttributeArgument(
 		const record = arena.record(TSKindId.PositionalAttributeArgument as const);
 		storeCell(arena, record, 2, _parameter);
 		storeCell(arena, record, 3, _value);
-		const node = arena.viewAs(record, viewPositionalAttributeArgument);
+		const node = arena.view(record);
 		return node as unknown as T.PositionalAttributeArgument.Bound;
 	});
 }
@@ -7576,7 +7301,7 @@ export function buildModifiers(...args: unknown[]): T.Modifiers.Bound {
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.Modifiers as const);
 		storeList(arena, record, 2, _elements);
-		const node = arena.viewAs(record, viewModifiers);
+		const node = arena.view(record);
 		return node as unknown as T.Modifiers.Bound;
 	});
 }
@@ -7605,7 +7330,7 @@ export function buildQueryContinuation(config: T.QueryContinuation.Config): T.Qu
 		storeCell(arena, record, 2, _target);
 		storeList(arena, record, 3, _clauses);
 		storeCell(arena, record, 4, _body);
-		const node = arena.viewAs(record, viewQueryContinuation);
+		const node = arena.view(record);
 		return node as unknown as T.QueryContinuation.Bound;
 	});
 }
@@ -7633,7 +7358,7 @@ export function buildForeachVariableDeclaration(
 		const record = arena.record(TSKindId.ForeachVariableDeclaration as const);
 		storeCell(arena, record, 2, _type);
 		storeCell(arena, record, 3, _name);
-		const node = arena.viewAs(record, viewForeachVariableDeclaration);
+		const node = arena.view(record);
 		return node as unknown as T.ForeachVariableDeclaration.Bound;
 	});
 }
@@ -7655,7 +7380,7 @@ export function buildUsingDirectiveAlias(config: T.UsingDirectiveAlias.Config): 
 		const record = arena.record(TSKindId.UsingDirectiveAlias as const);
 		storeCell(arena, record, 2, _name);
 		storeCell(arena, record, 3, _path);
-		const node = arena.viewAs(record, viewUsingDirectiveAlias);
+		const node = arena.view(record);
 		return node as unknown as T.UsingDirectiveAlias.Bound;
 	});
 }
@@ -7674,7 +7399,7 @@ export function buildUsingDirectiveNamespace(
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.UsingDirectiveNamespace as const);
 		storeCell(arena, record, 2, _path);
-		const node = arena.viewAs(record, viewUsingDirectiveNamespace);
+		const node = arena.view(record);
 		return node as unknown as T.UsingDirectiveNamespace.Bound;
 	});
 }
@@ -7693,7 +7418,7 @@ export function buildOrdering(config: ConfigOf<T.Ordering>): T.Ordering.Bound {
 		const record = arena.record(TSKindId.Ordering as const);
 		storeCell(arena, record, 2, _expression);
 		storeCell(arena, record, 3, _direction);
-		const node = arena.viewAs(record, viewOrdering);
+		const node = arena.view(record);
 		return node as unknown as T.Ordering.Bound;
 	});
 }
@@ -7721,7 +7446,7 @@ export function buildSwitchStatementParenthesized(
 		const record = arena.record(TSKindId.SwitchStatementParenthesized as const);
 		storeCell(arena, record, 2, _value);
 		storeCell(arena, record, 3, _body);
-		const node = arena.viewAs(record, viewSwitchStatementParenthesized);
+		const node = arena.view(record);
 		return node as unknown as T.SwitchStatementParenthesized.Bound;
 	});
 }
@@ -7743,7 +7468,7 @@ export function buildSwitchStatementTuple(config: T.SwitchStatementTuple.Config)
 		const record = arena.record(TSKindId.SwitchStatementTuple as const);
 		storeCell(arena, record, 2, _value);
 		storeCell(arena, record, 3, _body);
-		const node = arena.viewAs(record, viewSwitchStatementTuple);
+		const node = arena.view(record);
 		return node as unknown as T.SwitchStatementTuple.Bound;
 	});
 }
@@ -7760,7 +7485,7 @@ export function buildTypeParameterConstraintClass(
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.TypeParameterConstraintClass as const);
 		if (_nullable) storeFlag(record.data, record.base + 2, 1);
-		const node = arena.viewAs(record, viewTypeParameterConstraintClass);
+		const node = arena.view(record);
 		return node as unknown as T.TypeParameterConstraintClass.Bound;
 	});
 }
@@ -7779,7 +7504,7 @@ export function buildTypeParameterConstraintDefault(
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.TypeParameterConstraintDefault as const);
 		storeCell(arena, record, 2, _content);
-		const node = arena.viewAs(record, viewTypeParameterConstraintDefault);
+		const node = arena.view(record);
 		return node as unknown as T.TypeParameterConstraintDefault.Bound;
 	});
 }
@@ -7810,7 +7535,7 @@ export function buildIntegerLiteralDecimal(
 		const record = arena.record(TSKindId.IntegerLiteralDecimal as const);
 		storeCell(arena, record, 2, _content);
 		storeCell(arena, record, 3, _suffix);
-		const node = arena.viewAs(record, viewIntegerLiteralDecimal);
+		const node = arena.view(record);
 		return node as unknown as T.IntegerLiteralDecimal.Bound;
 	});
 }
@@ -7844,7 +7569,7 @@ export function buildIntegerLiteralHex(
 		storeCell(arena, record, 2, _radix_prefix);
 		storeCell(arena, record, 3, _content);
 		storeCell(arena, record, 4, _suffix);
-		const node = arena.viewAs(record, viewIntegerLiteralHex);
+		const node = arena.view(record);
 		return node as unknown as T.IntegerLiteralHex.Bound;
 	});
 }
@@ -7878,7 +7603,7 @@ export function buildIntegerLiteralBinary(
 		storeCell(arena, record, 2, _radix_prefix);
 		storeCell(arena, record, 3, _content);
 		storeCell(arena, record, 4, _suffix);
-		const node = arena.viewAs(record, viewIntegerLiteralBinary);
+		const node = arena.view(record);
 		return node as unknown as T.IntegerLiteralBinary.Bound;
 	});
 }
@@ -7970,7 +7695,7 @@ export function buildRealLiteralPoint(
 		storeCell(arena, record, 5, _exponent_sign);
 		storeCell(arena, record, 6, _exponent);
 		storeCell(arena, record, 7, _suffix);
-		const node = arena.viewAs(record, viewRealLiteralPoint);
+		const node = arena.view(record);
 		return node as unknown as T.RealLiteralPoint.Bound;
 	});
 }
@@ -8041,7 +7766,7 @@ export function buildRealLiteralLeadingPoint(
 		storeCell(arena, record, 4, _exponent_sign);
 		storeCell(arena, record, 5, _exponent);
 		storeCell(arena, record, 6, _suffix);
-		const node = arena.viewAs(record, viewRealLiteralLeadingPoint);
+		const node = arena.view(record);
 		return node as unknown as T.RealLiteralLeadingPoint.Bound;
 	});
 }
@@ -8112,7 +7837,7 @@ export function buildRealLiteralScientific(
 		storeCell(arena, record, 4, _exponent_sign);
 		storeCell(arena, record, 5, _exponent);
 		storeCell(arena, record, 6, _suffix);
-		const node = arena.viewAs(record, viewRealLiteralScientific);
+		const node = arena.view(record);
 		return node as unknown as T.RealLiteralScientific.Bound;
 	});
 }
@@ -8143,7 +7868,7 @@ export function buildRealLiteralSuffixed(
 		const record = arena.record(TSKindId.RealLiteralSuffixed as const);
 		storeCell(arena, record, 2, _content);
 		storeCell(arena, record, 3, _suffix);
-		const node = arena.viewAs(record, viewRealLiteralSuffixed);
+		const node = arena.view(record);
 		return node as unknown as T.RealLiteralSuffixed.Bound;
 	});
 }
@@ -8167,7 +7892,7 @@ export function buildInterpolatedStringExpressionRegular(
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.InterpolatedStringExpressionRegular as const);
 		storeList(arena, record, 2, _elements);
-		const node = arena.viewAs(record, viewInterpolatedStringExpressionRegular);
+		const node = arena.view(record);
 		checkDelimited(handle, node, _delimited_buildInterpolatedStringExpressionRegular, [_elements]);
 		return node as unknown as T.InterpolatedStringExpressionRegular.Bound;
 	});
@@ -8205,7 +7930,7 @@ export function buildInterpolatedStringExpressionVerbatim(
 		const record = arena.record(TSKindId.InterpolatedStringExpressionVerbatim as const);
 		storeCell(arena, record, 2, _interpolation_verbatim_start);
 		storeList(arena, record, 3, _elements);
-		const node = arena.viewAs(record, viewInterpolatedStringExpressionVerbatim);
+		const node = arena.view(record);
 		checkDelimited(handle, node, _delimited_buildInterpolatedStringExpressionVerbatim, [
 			_interpolation_verbatim_start,
 			_elements
@@ -8262,7 +7987,7 @@ export function buildInterpolatedStringExpressionRaw(
 		storeCell(arena, record, 3, _interpolation_start_quote);
 		storeList(arena, record, 4, _elements);
 		storeCell(arena, record, 5, _interpolation_end_quote);
-		const node = arena.viewAs(record, viewInterpolatedStringExpressionRaw);
+		const node = arena.view(record);
 		return node as unknown as T.InterpolatedStringExpressionRaw.Bound;
 	});
 }
@@ -8290,7 +8015,7 @@ export function buildPostfixUnaryExpressionUpdate(
 		const record = arena.record(TSKindId.PostfixUnaryExpressionUpdate as const);
 		storeCell(arena, record, 2, _argument);
 		storeCell(arena, record, 3, _operator);
-		const node = arena.viewAs(record, viewPostfixUnaryExpressionUpdate);
+		const node = arena.view(record);
 		return node as unknown as T.PostfixUnaryExpressionUpdate.Bound;
 	});
 }
@@ -8373,7 +8098,7 @@ export function buildPostfixUnaryExpressionNonNull(
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.PostfixUnaryExpressionNonNull as const);
 		storeCell(arena, record, 2, _expression);
-		const node = arena.viewAs(record, viewPostfixUnaryExpressionNonNull);
+		const node = arena.view(record);
 		return node as unknown as T.PostfixUnaryExpressionNonNull.Bound;
 	});
 }
@@ -8401,7 +8126,7 @@ export function buildPrefixUnaryExpressionOperator(
 		const record = arena.record(TSKindId.PrefixUnaryExpressionOperator as const);
 		storeCell(arena, record, 2, _operator);
 		storeCell(arena, record, 3, _argument);
-		const node = arena.viewAs(record, viewPrefixUnaryExpressionOperator);
+		const node = arena.view(record);
 		return node as unknown as T.PrefixUnaryExpressionOperator.Bound;
 	});
 }
@@ -8429,7 +8154,7 @@ export function buildPrefixUnaryExpressionUpdate(
 		const record = arena.record(TSKindId.PrefixUnaryExpressionUpdate as const);
 		storeCell(arena, record, 2, _operator);
 		storeCell(arena, record, 3, _argument);
-		const node = arena.viewAs(record, viewPrefixUnaryExpressionUpdate);
+		const node = arena.view(record);
 		return node as unknown as T.PrefixUnaryExpressionUpdate.Bound;
 	});
 }
@@ -8448,7 +8173,7 @@ export function buildPrefixUnaryExpressionReference(
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.PrefixUnaryExpressionReference as const);
 		storeCell(arena, record, 2, _argument);
-		const node = arena.viewAs(record, viewPrefixUnaryExpressionReference);
+		const node = arena.view(record);
 		return node as unknown as T.PrefixUnaryExpressionReference.Bound;
 	});
 }
@@ -8488,7 +8213,7 @@ export function buildAttributeListPlain(...args: unknown[]): T.AttributeListPlai
 		const record = arena.record(TSKindId.AttributeListPlain as const);
 		storeList(arena, record, 2, _attributes);
 		storeCell(arena, record, 3, _trailing_comma);
-		const node = arena.viewAs(record, viewAttributeListPlain);
+		const node = arena.view(record);
 		return node as unknown as T.AttributeListPlain.Bound;
 	});
 }
@@ -8505,7 +8230,7 @@ export function buildYieldStatementReturn(value: Admit<T.Expression>): T.YieldSt
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.YieldStatementReturn as const);
 		storeCell(arena, record, 2, _expression);
-		const node = arena.viewAs(record, viewYieldStatementReturn);
+		const node = arena.view(record);
 		return node as unknown as T.YieldStatementReturn.Bound;
 	});
 }
@@ -8521,7 +8246,7 @@ export function buildCharacterLiteralPlain(input: string, affix: boolean = true)
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.CharacterLiteralPlain as const);
 		storeCell(arena, record, 2, _content);
-		const node = arena.viewAs(record, viewCharacterLiteralPlain);
+		const node = arena.view(record);
 		return node as unknown as T.CharacterLiteralPlain.Bound;
 	});
 }
@@ -8546,7 +8271,7 @@ export function buildCharacterLiteralEscapedSimple(
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.CharacterLiteralEscapedSimple as const);
 		storeCell(arena, record, 2, _content);
-		const node = arena.viewAs(record, viewCharacterLiteralEscapedSimple);
+		const node = arena.view(record);
 		checkDelimited(handle, node, _delimited_buildCharacterLiteralEscapedSimple, [_content]);
 		return node as unknown as T.CharacterLiteralEscapedSimple.Bound;
 	});
@@ -8569,7 +8294,7 @@ export function buildCharacterLiteralEscapedHex(
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.CharacterLiteralEscapedHex as const);
 		storeCell(arena, record, 2, _content);
-		const node = arena.viewAs(record, viewCharacterLiteralEscapedHex);
+		const node = arena.view(record);
 		return node as unknown as T.CharacterLiteralEscapedHex.Bound;
 	});
 }
@@ -8594,7 +8319,7 @@ export function buildCharacterLiteralEscapedUnicodeFixed(
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.CharacterLiteralEscapedUnicodeFixed as const);
 		storeCell(arena, record, 2, _content);
-		const node = arena.viewAs(record, viewCharacterLiteralEscapedUnicodeFixed);
+		const node = arena.view(record);
 		return node as unknown as T.CharacterLiteralEscapedUnicodeFixed.Bound;
 	});
 }
@@ -8619,7 +8344,7 @@ export function buildCharacterLiteralEscapedUnicodeWide(
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.CharacterLiteralEscapedUnicodeWide as const);
 		storeCell(arena, record, 2, _content);
-		const node = arena.viewAs(record, viewCharacterLiteralEscapedUnicodeWide);
+		const node = arena.view(record);
 		return node as unknown as T.CharacterLiteralEscapedUnicodeWide.Bound;
 	});
 }
@@ -8635,7 +8360,7 @@ export function buildEscapeSequenceSimple(input: string, affix: boolean = true):
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.EscapeSequenceSimple as const);
 		storeCell(arena, record, 2, _content);
-		const node = arena.viewAs(record, viewEscapeSequenceSimple);
+		const node = arena.view(record);
 		return node as unknown as T.EscapeSequenceSimple.Bound;
 	});
 }
@@ -8651,7 +8376,7 @@ export function buildEscapeSequenceHex(input: string, affix: boolean = true): T.
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.EscapeSequenceHex as const);
 		storeCell(arena, record, 2, _content);
-		const node = arena.viewAs(record, viewEscapeSequenceHex);
+		const node = arena.view(record);
 		return node as unknown as T.EscapeSequenceHex.Bound;
 	});
 }
@@ -8670,7 +8395,7 @@ export function buildEscapeSequenceUnicodeFixed(
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.EscapeSequenceUnicodeFixed as const);
 		storeCell(arena, record, 2, _content);
-		const node = arena.viewAs(record, viewEscapeSequenceUnicodeFixed);
+		const node = arena.view(record);
 		return node as unknown as T.EscapeSequenceUnicodeFixed.Bound;
 	});
 }
@@ -8689,7 +8414,7 @@ export function buildEscapeSequenceUnicodeWide(
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.EscapeSequenceUnicodeWide as const);
 		storeCell(arena, record, 2, _content);
-		const node = arena.viewAs(record, viewEscapeSequenceUnicodeWide);
+		const node = arena.view(record);
 		return node as unknown as T.EscapeSequenceUnicodeWide.Bound;
 	});
 }
@@ -8707,7 +8432,7 @@ export function buildVerbatimStringLiteralText(value?: Admit<string>): T.Verbati
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.VerbatimStringLiteralText as const);
 		storeCell(arena, record, 2, _content);
-		const node = arena.viewAs(record, viewVerbatimStringLiteralText);
+		const node = arena.view(record);
 		checkDelimited(handle, node, _delimited_buildVerbatimStringLiteralText, [_content]);
 		return node as unknown as T.VerbatimStringLiteralText.Bound;
 	});
@@ -8730,7 +8455,7 @@ export function buildVerbatimStringLiteralBytes(
 		const record = arena.record(TSKindId.VerbatimStringLiteralBytes as const);
 		storeCell(arena, record, 2, _content);
 		storeCell(arena, record, 3, _encoding);
-		const node = arena.viewAs(record, viewVerbatimStringLiteralBytes);
+		const node = arena.view(record);
 		return node as unknown as T.VerbatimStringLiteralBytes.Bound;
 	});
 }
@@ -8788,7 +8513,7 @@ export function buildEnumDeclarationWithBody(
 		storeCell(arena, record, 5, _base_list);
 		storeCell(arena, record, 6, _body);
 		storeCell(arena, record, 7, _terminator);
-		const node = arena.viewAs(record, viewEnumDeclarationWithBody);
+		const node = arena.view(record);
 		return node as unknown as T.EnumDeclarationWithBody.Bound;
 	});
 }
@@ -8826,7 +8551,7 @@ export function buildEnumDeclarationWithoutBody(
 		storeCell(arena, record, 3, _modifiers);
 		storeCell(arena, record, 4, _name);
 		storeCell(arena, record, 5, _base_list);
-		const node = arena.viewAs(record, viewEnumDeclarationWithoutBody);
+		const node = arena.view(record);
 		return node as unknown as T.EnumDeclarationWithoutBody.Bound;
 	});
 }
@@ -8895,7 +8620,7 @@ function _buildDeclarationListBodyWithBody(
 		const record = arena.record(TSKindId.DeclarationListBodyWithBody as const);
 		storeCell(arena, record, 2, _body);
 		storeCell(arena, record, 3, _terminator);
-		const node = arena.viewAs(record, viewDeclarationListBodyWithBody);
+		const node = arena.view(record);
 		return node as unknown as T.DeclarationListBodyWithBody.Bound;
 	});
 }
@@ -8965,7 +8690,7 @@ export function buildRecordDeclarationClass(config: T.RecordDeclarationClass.Con
 		storeCell(arena, record, 8, _base_list);
 		storeList(arena, record, 9, _bounds);
 		storeCell(arena, record, 10, _members);
-		const node = arena.viewAs(record, viewRecordDeclarationClass);
+		const node = arena.view(record);
 		return node as unknown as T.RecordDeclarationClass.Bound;
 	});
 }
@@ -9034,7 +8759,7 @@ export function buildRecordDeclarationStruct(
 		storeCell(arena, record, 7, _base_list);
 		storeList(arena, record, 8, _bounds);
 		storeCell(arena, record, 9, _members);
-		const node = arena.viewAs(record, viewRecordDeclarationStruct);
+		const node = arena.view(record);
 		return node as unknown as T.RecordDeclarationStruct.Bound;
 	});
 }
@@ -9069,7 +8794,7 @@ export function buildConditionalAccessExpressionMember(
 		const record = arena.record(TSKindId.ConditionalAccessExpressionMember as const);
 		storeCell(arena, record, 2, _object);
 		storeCell(arena, record, 3, _member_binding_expression);
-		const node = arena.viewAs(record, viewConditionalAccessExpressionMember);
+		const node = arena.view(record);
 		return node as unknown as T.ConditionalAccessExpressionMember.Bound;
 	});
 }
@@ -9108,7 +8833,7 @@ export function buildConditionalAccessExpressionSubscript(
 		const record = arena.record(TSKindId.ConditionalAccessExpressionSubscript as const);
 		storeCell(arena, record, 2, _object);
 		storeCell(arena, record, 3, _element_binding_expression);
-		const node = arena.viewAs(record, viewConditionalAccessExpressionSubscript);
+		const node = arena.view(record);
 		return node as unknown as T.ConditionalAccessExpressionSubscript.Bound;
 	});
 }
@@ -9140,7 +8865,7 @@ export function buildSwitchSectionCase(config: T.SwitchSectionCase.Config): T.Sw
 		storeCell(arena, record, 2, _pattern);
 		storeCell(arena, record, 3, _when_clause);
 		storeList(arena, record, 4, _statements);
-		const node = arena.viewAs(record, viewSwitchSectionCase);
+		const node = arena.view(record);
 		return node as unknown as T.SwitchSectionCase.Bound;
 	});
 }
@@ -9162,7 +8887,7 @@ export function buildSwitchSectionDefault(...args: unknown[]): T.SwitchSectionDe
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.SwitchSectionDefault as const);
 		storeList(arena, record, 2, _statements);
-		const node = arena.viewAs(record, viewSwitchSectionDefault);
+		const node = arena.view(record);
 		return node as unknown as T.SwitchSectionDefault.Bound;
 	});
 }
@@ -9179,7 +8904,7 @@ export function buildGotoStatementLabel(value: Admit<T.Identifier>): T.GotoState
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.GotoStatementLabel as const);
 		storeCell(arena, record, 2, _label);
-		const node = arena.viewAs(record, viewGotoStatementLabel);
+		const node = arena.view(record);
 		return node as unknown as T.GotoStatementLabel.Bound;
 	});
 }
@@ -9196,7 +8921,7 @@ export function buildGotoStatementCase(value: Admit<T.Expression>): T.GotoStatem
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.GotoStatementCase as const);
 		storeCell(arena, record, 2, _expression);
-		const node = arena.viewAs(record, viewGotoStatementCase);
+		const node = arena.view(record);
 		return node as unknown as T.GotoStatementCase.Bound;
 	});
 }
@@ -9214,7 +8939,7 @@ export function buildInterpolationVerbatimStart(
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.InterpolationVerbatimStart as const);
 		storeCell(arena, record, 2, _mark);
-		const node = arena.viewAs(record, viewInterpolationVerbatimStart);
+		const node = arena.view(record);
 		return node as unknown as T.InterpolationVerbatimStart.Bound;
 	});
 }
@@ -9231,7 +8956,7 @@ export function buildInterpolationRawStart(value?: Admit<string>): T.Interpolati
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.InterpolationRawStart as const);
 		storeCell(arena, record, 2, _dollars);
-		const node = arena.viewAs(record, viewInterpolationRawStart);
+		const node = arena.view(record);
 		return node as unknown as T.InterpolationRawStart.Bound;
 	});
 }
@@ -9249,7 +8974,7 @@ export function buildInterpolationStartQuote(
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.InterpolationStartQuote as const);
 		storeCell(arena, record, 2, _quotes);
-		const node = arena.viewAs(record, viewInterpolationStartQuote);
+		const node = arena.view(record);
 		return node as unknown as T.InterpolationStartQuote.Bound;
 	});
 }
@@ -9267,7 +8992,7 @@ export function buildInterpolationEndQuote(
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.InterpolationEndQuote as const);
 		storeCell(arena, record, 2, _quotes);
-		const node = arena.viewAs(record, viewInterpolationEndQuote);
+		const node = arena.view(record);
 		return node as unknown as T.InterpolationEndQuote.Bound;
 	});
 }
@@ -9285,7 +9010,7 @@ export function buildInterpolationOpenBrace(
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.InterpolationOpenBrace as const);
 		storeCell(arena, record, 2, _braces);
-		const node = arena.viewAs(record, viewInterpolationOpenBrace);
+		const node = arena.view(record);
 		return node as unknown as T.InterpolationOpenBrace.Bound;
 	});
 }
@@ -9305,7 +9030,7 @@ export function buildInterpolationCloseBrace(
 		const record = arena.record(TSKindId.InterpolationCloseBrace as const);
 		storeCell(arena, record, 2, _whitespace);
 		storeCell(arena, record, 3, _braces);
-		const node = arena.viewAs(record, viewInterpolationCloseBrace);
+		const node = arena.view(record);
 		return node as unknown as T.InterpolationCloseBrace.Bound;
 	});
 }
@@ -9360,7 +9085,7 @@ export function buildRawStringStart(
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.RawStringStart as const);
 		storeCell(arena, record, 2, _quotes);
-		const node = arena.viewAs(record, viewRawStringStart);
+		const node = arena.view(record);
 		return node as unknown as T.RawStringStart.Bound;
 	});
 }
@@ -9378,7 +9103,7 @@ export function buildRawStringEnd(
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.RawStringEnd as const);
 		storeCell(arena, record, 2, _quotes);
-		const node = arena.viewAs(record, viewRawStringEnd);
+		const node = arena.view(record);
 		return node as unknown as T.RawStringEnd.Bound;
 	});
 }
@@ -9443,7 +9168,7 @@ export function buildListAttribute(config: T.ListAttribute.Config): T.ListAttrib
 		storeCell(arena, record, 3, _target);
 		storeList(arena, record, 4, _attributes);
 		if (_trailing_comma) storeFlag(record.data, record.base + 2, 1);
-		const node = arena.viewAs(record, viewListAttribute);
+		const node = arena.view(record);
 		return node as unknown as T.ListAttribute.Bound;
 	});
 }
@@ -9504,7 +9229,7 @@ function _buildElementBindingExpression(value: Admit<T.Arguments>): T.ElementBin
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ElementBindingExpression as const);
 		storeCell(arena, record, 2, _arguments);
-		const node = arena.viewAs(record, viewElementBindingExpression);
+		const node = arena.view(record);
 		return node as unknown as T.ElementBindingExpression.Bound;
 	});
 }
@@ -9523,7 +9248,7 @@ export function buildInterpolationQuote(
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.InterpolationQuote as const);
 		storeCell(arena, record, 2, _content);
-		const node = arena.viewAs(record, viewInterpolationQuote);
+		const node = arena.view(record);
 		return node as unknown as T.InterpolationQuote.Bound;
 	});
 }

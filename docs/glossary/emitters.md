@@ -8926,6 +8926,10 @@ The `: T.<Kind>.Parsed` annotation on a wrap's signature, or an empty string whe
 
 A viewed kind that has slots whose accessors go on through a wrapper, with those slots and every kind id its view is reached by: both `nativeSlot` switches are written from these.
 
+### `packages/codegen/src/emitters/wrap.ts::viewPrefix`
+
+The name a kind's record view functions start with.
+
 ### `packages/codegen/src/emitters/wrap.ts::objectPrefix`
 
 The name a kind's object storage functions start with.
@@ -11835,18 +11839,6 @@ The slot a list owner's record keeps its list in, among the slots its builders p
 
 The shared helpers a setter calls, imported into `setters.ts` and pruned where no setter uses them.
 
-### `packages/codegen/src/emitters/record-construction.ts::BuiltViewTable::viewOfBuilt`
-
-The view function a kind's record builder shows its record with, recorded by kind id as the builder is written. A builder knows its kind, so it calls that function and no `switch` runs, as an object builder does (`ObjectViewTable::viewOfBuilt`). It does not make a bundle of one builder smaller: a view's accessors show a child by the `switch`, which reaches every view. The records view module exports the recorded functions and refuses a kind whose `switch` case names another one, so a built record and a read one are shown by the same function.
-
-### `packages/codegen/src/emitters/record-construction.ts::BuiltViewTable::builtViews`
-
-What `viewOfBuilt` recorded, by kind id.
-
-### `packages/codegen/src/emitters/factories.ts::FactoryEmitter::builtRecordViews`
-
-The view functions the record builders call (`BuiltViewTable::builtViews`), read when the records view module is written, which is after the builders.
-
 ### `packages/codegen/src/emitters/record-construction.ts::BuiltViewTable::withNodeLines`
 
 `withNode`, through which every `$with` reaches the setters of a node's kind (`setterOf`): a `switch` over the kind ids that have setters. A kind no builder writes is refused.
@@ -13589,10 +13581,6 @@ A function that shows data as the node its `$type` says: a `switch` with the cas
 Which kind ids a node can have and what shows each, for the dispatch over data (`ObjectViewTable::lines`) and over records (`WrapEmitter::finalize`), so both show the same kinds.
 
 A compound's or list's view serves its own id and the ids of the kinds folded into it. Two kinds of the model can name one catalog entry, a hidden kind and its alias: then the kind whose own entry it is shows it, or an alias envelope, and the first otherwise. A leaf's id is that of a kind whose nodes hold their text (`storedTextKinds`), or of trivia a read gives as a node; one a compound has already is left to the compound.
-
-### `packages/codegen/src/emitters/viewed-kinds.ts::recordViewName`
-
-The name of a kind's record view function in `records/views.ts`, which the switch over records and the builders both write.
 
 ### `packages/codegen/src/emitters/viewed-kinds.ts::ViewedKinds`
 

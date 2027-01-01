@@ -9,7 +9,7 @@ import { envelopeListOf, envelopesOverList } from './node-projection.ts';
 import type { AssembledNode } from '../compiler/model/node-map.ts';
 import type { GeneratedIdTables } from '../dsl/symbol-table.ts';
 import { hoistReader, interiorReadExpr, LIST_SURFACE_LINES, LIST_SYMBOL_LINES, ROOT_ERRORS_LINE, ROOT_SAVE_LINE, triviaPositionsOf, listReadLines, listReadPostlude, receivedMembers, separatorLines, setterMember, triviaMembers, UPDATE_MEMBER_LINE, WITH_EDITS_MEMBER_LINE, leafViewCalls, viewSwitchLines, VIEW_PARAMETERS } from './node-members.ts';
-import { recordViewName, viewedKinds, type ViewedNode } from './viewed-kinds.ts';
+import { viewedKinds, type ViewedNode } from './viewed-kinds.ts';
 import { DELIMITER_IMPORT, isMultiple, isRequired, classifyWrapEmission, canonicalSeparatedListField, reportSkippedParserSymbol, aliasEnvelopesOf, aliasEnvelopeIds, pruneUnusedImports, blankArmImports, blankForRead, spelledReadImports } from './shared.ts';
 import { chainReadsAsList } from '../compiler/model/held-lists.ts';
 import { wrapperChainFor } from '../compiler/model/wrapper-chain.ts';
@@ -103,7 +103,6 @@ export interface EmitWrapConfig extends InnerSideCtx {
 	synthesizedKinds?: ReadonlySet<string>;
 	rootKind?: string;
 	readonly settersOf: (kind: string) => readonly string[];
-	readonly builtViews: () => ReadonlyMap<number, string>;
 }
 
 function declaredParsedType(node: Pick<AssembledNode, 'typeName' | 'kindEntry'>): string | undefined {
@@ -371,7 +370,7 @@ function emitRecordHandle(node: AuthoredCompound | AssembledList | AssembledAlia
 	const { nodeMap } = ctx;
 	const parsedType = declaredParsedType(node);
 	const plan = seatPlanOf(node, ctx, kindEntries);
-	const prefix = recordViewName(node.typeName);
+	const prefix = viewPrefix(node.typeName);
 	const functions: string[] = [];
 	const member = (name: string, body: string, exported = ''): string => {
 		const fn = `${prefix}$${name}`;
@@ -594,11 +593,10 @@ export class WrapEmitter implements CodegenEmitter<string> {
 			''
 		];
 		for (const source of this.#views) lines.push(source, '');
-		lines.push(...this.#builtViewExports(nodes));
 		lines.push(
 			'function viewRecord(data: RecordPosition, tree: TreeHandle): object | undefined {',
 			'  switch (data.$type) {',
-			...nodes.flatMap(({ entry, node }) => [`    case ${entry.id} /* ${node.typeName} */:`, `      return ${recordViewName(node.typeName)}(data, tree);`]),
+			...nodes.flatMap(({ entry, node }) => [`    case ${entry.id} /* ${node.typeName} */:`, `      return ${viewPrefix(node.typeName)}(data, tree);`]),
 			'  }',
 			'  return undefined;',
 			'}',
@@ -625,20 +623,10 @@ export class WrapEmitter implements CodegenEmitter<string> {
 		return pruneUnusedImports(lines, ['Delimiter', 'NonEmptyArray', 'W', 'ParsedRoot', 'TwoOrMoreArray', ...WRAP_TYPES, ...utils]).join('\n');
 	}
 
-	#builtViewExports(nodes: readonly ViewedNode[]): string[] {
-		const shown = new Map(nodes.map(({ entry, node }) => [entry.id, recordViewName(node.typeName)]));
-		const built = [...this.#ctx.builtViews()];
-		for (const [kindId, name] of built) {
-			if (shown.get(kindId) !== name) throw new Error(`records/build.ts shows kind ${kindId} with ${name}, and records/views.ts with ${shown.get(kindId) ?? 'nothing'}`);
-		}
-		const names = [...new Set(built.map(([, name]) => name))].sort();
-		return names.length === 0 ? [] : [`export { ${names.join(', ')} };`, ''];
-	}
-
 	finalizeRead(): string {
 		const { nodes, leaves } = viewedKinds(this.#ctx, this.#kindEntries, this.#viewKinds);
 		const hoisted = this.#hoistedKinds(nodes);
-		const natives = hoisted.flatMap(({ typeName, accessors }) => accessors.map(({ slot }) => nativeReaderName(recordViewName(typeName), slot.propertyName)));
+		const natives = hoisted.flatMap(({ typeName, accessors }) => accessors.map(({ slot }) => nativeReaderName(viewPrefix(typeName), slot.propertyName)));
 		const values = ['ERROR_KIND_ID', 'errorView', 'interiorLeafView', 'leafView'];
 		const lines = [
 			GENERATED_HEADER,
@@ -654,7 +642,7 @@ export class WrapEmitter implements CodegenEmitter<string> {
 			'',
 			...viewSwitchLines('view', VIEW_PARAMETERS, leafViewCalls(leaves), 'an arena engine cannot view or build from read data, here a node of kind ${KIND_NAMES.get(data.$type) ?? data.$type}: parse the source with engine.parse'),
 			'',
-			...nativeSlotLines(hoisted, (typeName, { slot }) => `${nativeReaderName(recordViewName(typeName), slot.propertyName)} as NativeSlotReader`),
+			...nativeSlotLines(hoisted, (typeName, { slot }) => `${nativeReaderName(viewPrefix(typeName), slot.propertyName)} as NativeSlotReader`),
 			''
 		];
 		return pruneUnusedImports(lines, values).join('\n');
@@ -699,6 +687,7 @@ interface HoistedKind {
 	readonly accessors: readonly AccessorSlot[];
 }
 
+const viewPrefix = (typeName: string): string => `view${typeName}`;
 
 const objectPrefix = (typeName: string): string => `object${typeName}`;
 

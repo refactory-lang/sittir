@@ -957,32 +957,6 @@ function viewNamedNodeGroupAnchoredLast(data: RecordPosition, tree: TreeHandle):
 	return node as unknown as T.NamedNodeGroupAnchoredLast.Parsed;
 }
 
-export {
-	viewAnonymousNode,
-	viewCapture,
-	viewComment,
-	viewEscapeSequence,
-	viewFieldDefinition,
-	viewGroupExpressionArm,
-	viewGrouping,
-	viewGroupingGroup,
-	viewImmediateString,
-	viewList,
-	viewListElementQuantifier,
-	viewMissingNode,
-	viewNamedNodeExpressionArm,
-	viewNamedNodeGroupAnchoredLast,
-	viewNamedNodeGroupChildren,
-	viewNamedNodePlain,
-	viewNamedNodeSupertyped,
-	viewNegatedField,
-	viewParameters,
-	viewPredicate,
-	viewProgram,
-	viewString,
-	viewStringContent
-};
-
 function viewRecord(data: RecordPosition, tree: TreeHandle): object | undefined {
 	switch (data.$type) {
 		case 33 /* Program */:

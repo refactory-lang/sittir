@@ -1207,38 +1207,6 @@ function viewInlineFlagsGroupDisable(data: RecordPosition, tree: TreeHandle): T.
 	return node as unknown as T.InlineFlagsGroupDisable.Parsed;
 }
 
-export {
-	viewAlternation,
-	viewAnonymousCapturingGroup,
-	viewBackreferenceEscape,
-	viewCharacterClass,
-	viewCharacterClassEscape,
-	viewCharacterClassEscapeArm,
-	viewClassRange,
-	viewCountQuantifier,
-	viewCountQuantifierArm,
-	viewCountQuantifierGroup,
-	viewIdentityEscape,
-	viewInlineFlagsGroupDisable,
-	viewInlineFlagsGroupEnable,
-	viewInlineFlagsGroupToggle,
-	viewLookaheadAssertion,
-	viewLookaroundAssertion,
-	viewLookbehindAssertion,
-	viewNamedCapturingGroup,
-	viewNamedGroupBackreference,
-	viewNonCapturingGroup,
-	viewOneOrMore,
-	viewOptional,
-	viewPattern,
-	viewPosixCharacterClass,
-	viewTerm,
-	viewTermGroup,
-	viewUnicodePropertyValueExpression,
-	viewUnicodePropertyValueExpressionGroup,
-	viewZeroOrMore
-};
-
 function viewRecord(data: RecordPosition, tree: TreeHandle): object | undefined {
 	switch (data.$type) {
 		case 51 /* Pattern */:

@@ -4347,10 +4347,6 @@ export class FactoryEmitter implements CodegenEmitter<string> {
 		return this.#module('records', this.#records);
 	}
 
-	builtRecordViews(): ReadonlyMap<number, string> {
-		return this.#views.builtViews();
-	}
-
 	finalizeSetters(): string {
 		return this.#module('setters', this.#setters);
 	}
@@ -4433,7 +4429,7 @@ export class FactoryEmitter implements CodegenEmitter<string> {
 		if (module !== 'data') lines.splice(this.#shared.from, this.#shared.to - this.#shared.from, ...this.#sharedImportLines(module));
 		const utils = [...this.#utilsImports, ...(MODULE_UTILS[module] ?? [])];
 		const setterFunctions = module === 'objectViews' ? this.#objectViews.setterFunctionNames() : [];
-		const built = module === 'objects' ? this.#objectViews.builtViewNames() : module === 'records' ? [...new Set(this.#views.builtViews().values())].sort() : [];
+		const built = module === 'objects' ? this.#objectViews.builtViewNames() : [];
 		lines.splice(this.#utilsImportAt, 1, utilsImportLine(utils), ...MODULE_IMPORTS[module], ...(built.length === 0 ? [] : [`import { ${built.join(', ')} } from './views.js';`]), ...(setterFunctions.length === 0 ? [] : [`import { ${setterFunctions.join(', ')} } from '../factories/with.js';`]), ...(module === 'setters' ? childBuilderImports(output, placers) : []));
 		for (const source of output) {
 			lines.push(source);

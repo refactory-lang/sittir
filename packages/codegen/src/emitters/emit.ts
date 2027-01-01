@@ -168,8 +168,7 @@ function emitStages(config: EmitAllConfig, collector: EmitCollector): EmitAllRes
 		inlineKinds,
 		synthesizedKinds,
 		rootKind,
-		settersOf: (kind) => factoryEmitter.settersOf(kind),
-		builtViews: () => factoryEmitter.builtRecordViews()
+		settersOf: (kind) => factoryEmitter.settersOf(kind)
 	});
 
 	const addressTables = addressTablesFor(nodeMap, kindEntries, sitePreferences, optionsBlock);
