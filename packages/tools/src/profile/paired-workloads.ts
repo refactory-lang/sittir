@@ -306,7 +306,7 @@ function listSample(list: ListSample, prefix: string, name: string): Sample {
 	};
 }
 
-async function rustWorkload(request: WorkloadRequest, engine: Engine): Promise<Workload> {
+async function rustWorkload(request: WorkloadRequest, engine: Engine, other: (api: 'portable') => Promise<Engine>): Promise<Workload> {
 	const construction = await scriptModule<ConstructionModule>('scripts/ci/paired-refs/construction-cases.mjs');
 	const cases = construction.constructionCases(engine);
 	const warmup = (batch: number): void => void cases.warmup(batch);
@@ -357,7 +357,7 @@ async function rustWorkload(request: WorkloadRequest, engine: Engine): Promise<W
 	}
 	if (request.kind === 'names') {
 		const { PLAIN_NAMES, plainNames } = await scriptModule<PlainNamesModule>('scripts/ci/paired-refs/plain-names.mjs');
-		const names = plainNames(engine, await engineOf(request, 'portable'));
+		const names = plainNames(engine, await other('portable'));
 		const name = `${PLAIN_NAMES} plain names`;
 		return {
 			calibrated: true,
@@ -597,11 +597,11 @@ async function libraryWorkload(request: WorkloadRequest): Promise<Workload> {
 	};
 }
 
-export async function workload(request: WorkloadRequest, engine: () => Promise<Engine>): Promise<Workload> {
+export async function workload(request: WorkloadRequest, engine: (api?: 'portable') => Promise<Engine>): Promise<Workload> {
 	const { held, rebuilt, grammar } = KINDS[request.kind];
 	if (held !== undefined) return heldWorkload(request, await engine(), held);
 	if (rebuilt !== undefined) return rebuiltWorkload(await engine(), rebuilt);
-	if (grammar === 'rust') return rustWorkload(request, await engine());
+	if (grammar === 'rust') return rustWorkload(request, await engine(), engine);
 	switch (request.kind) {
 		case 'built':
 			return builtWorkload(request, await engine());
