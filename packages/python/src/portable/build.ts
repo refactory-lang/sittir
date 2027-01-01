@@ -3,17 +3,31 @@ import { ir as b } from '../ir-strict.js';
 import type {
 	ArmInput,
 	BuildInput,
+	NodeInput,
 	PathInput,
+	PathWords,
+	StatedBuild,
 	StatedInput,
+	StatedLeaf,
 	StructureInput,
 	TailInput,
 	Text,
 	WrappedBuild
 } from '@semmetree/types/vocabulary';
 import type { PythonMap, DottedName$316, DottedName$318, DottedName$327 } from './map.js';
-import type { NarrowingMember, NamesFromText, SeveralNames, SpreadNames, SupertypeSurface } from '@semmetree/types';
+import type {
+	NarrowingMember,
+	NamesBuilt,
+	NamesFromText,
+	NamesStated,
+	RefuseNames,
+	SeveralNames,
+	SpreadNames,
+	SupertypeSurface
+} from '@semmetree/types';
 import type { BoundByKindId } from '../types.js';
 import type {
+	FoldFacts,
 	CasePatternList,
 	ListSplatPattern,
 	PatternList,
@@ -150,7 +164,7 @@ type _I0 =
 	| Text<PythonMap, 'identifier.simple'>
 	| BuildInput<PythonMap, 'identifier.simple'>
 	| TailInput<PythonMap, 'identifier.simple', 'identifier'>
-	| PythonMap['nodes']['identifier.simple'];
+	| NodeInput<PythonMap, 'identifier.simple'>;
 type _I1 =
 	| Text<PythonMap, 'identifier.simple'>
 	| Text<PythonMap, 'literal.number.integer'>
@@ -160,19 +174,19 @@ type _I1 =
 	| true
 	| ArmInput<BuildInput<PythonMap, 'expression.assignment'>, expression_assignment$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.assignment', 'assignment'>, expression_assignment$Slots>
-	| PythonMap['nodes']['expression.assignment']
+	| NodeInput<PythonMap, 'expression.assignment'>
 	| ArmInput<BuildInput<PythonMap, 'expression.await'>, expression_await$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.await', 'await'>, expression_await$Slots>
-	| PythonMap['nodes']['expression.await']
+	| NodeInput<PythonMap, 'expression.await'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.arithmetic.add'>, expression_binary_arithmetic_add$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.arithmetic.add', 'add'>, expression_binary_arithmetic_add$Slots>
-	| PythonMap['nodes']['expression.binary.arithmetic.add']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.add'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.arithmetic.divide'>, expression_binary_arithmetic_divide$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.arithmetic.divide', 'divide'>,
 			expression_binary_arithmetic_divide$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.arithmetic.divide']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.divide'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.arithmetic.exponent'>,
 			expression_binary_arithmetic_exponent$Slots
@@ -181,7 +195,7 @@ type _I1 =
 			TailInput<PythonMap, 'expression.binary.arithmetic.exponent', 'exponent'>,
 			expression_binary_arithmetic_exponent$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.arithmetic.exponent']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.exponent'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.arithmetic.floor_divide'>,
 			expression_binary_arithmetic_floor_divide$Slots
@@ -190,13 +204,13 @@ type _I1 =
 			TailInput<PythonMap, 'expression.binary.arithmetic.floor_divide', 'floor_divide'>,
 			expression_binary_arithmetic_floor_divide$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.arithmetic.floor_divide']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.floor_divide'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.arithmetic.modulo'>, expression_binary_arithmetic_modulo$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.arithmetic.modulo', 'modulo'>,
 			expression_binary_arithmetic_modulo$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.arithmetic.modulo']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.modulo'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.arithmetic.multiply'>,
 			expression_binary_arithmetic_multiply$Slots
@@ -205,7 +219,7 @@ type _I1 =
 			TailInput<PythonMap, 'expression.binary.arithmetic.multiply', 'multiply'>,
 			expression_binary_arithmetic_multiply$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.arithmetic.multiply']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.multiply'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.arithmetic.subtract'>,
 			expression_binary_arithmetic_subtract$Slots
@@ -214,34 +228,34 @@ type _I1 =
 			TailInput<PythonMap, 'expression.binary.arithmetic.subtract', 'subtract'>,
 			expression_binary_arithmetic_subtract$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.arithmetic.subtract']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.subtract'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.bitwise.and'>, expression_binary_bitwise_and$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.bitwise.and', 'bitwise.and'>, expression_binary_bitwise_and$Slots>
-	| PythonMap['nodes']['expression.binary.bitwise.and']
+	| NodeInput<PythonMap, 'expression.binary.bitwise.and'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.bitwise.or'>, expression_binary_bitwise_or$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.bitwise.or', 'bitwise.or'>, expression_binary_bitwise_or$Slots>
-	| PythonMap['nodes']['expression.binary.bitwise.or']
+	| NodeInput<PythonMap, 'expression.binary.bitwise.or'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.bitwise.xor'>, expression_binary_bitwise_xor$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.bitwise.xor', 'xor'>, expression_binary_bitwise_xor$Slots>
-	| PythonMap['nodes']['expression.binary.bitwise.xor']
+	| NodeInput<PythonMap, 'expression.binary.bitwise.xor'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.comparison.chain'>, expression_binary_comparison_chain$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.comparison.chain', 'chain'>,
 			expression_binary_comparison_chain$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.comparison.chain']
+	| NodeInput<PythonMap, 'expression.binary.comparison.chain'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.comparison.equal'>, expression_binary_comparison_equal$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.comparison.equal', 'equal'>,
 			expression_binary_comparison_equal$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.comparison.equal']
+	| NodeInput<PythonMap, 'expression.binary.comparison.equal'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.comparison.greater'>, expression_binary_comparison_greater$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.comparison.greater', 'greater'>,
 			expression_binary_comparison_greater$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.comparison.greater']
+	| NodeInput<PythonMap, 'expression.binary.comparison.greater'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.comparison.greater_equal'>,
 			expression_binary_comparison_greater_equal$Slots
@@ -250,10 +264,10 @@ type _I1 =
 			TailInput<PythonMap, 'expression.binary.comparison.greater_equal', 'greater_equal'>,
 			expression_binary_comparison_greater_equal$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.comparison.greater_equal']
+	| NodeInput<PythonMap, 'expression.binary.comparison.greater_equal'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.comparison.less'>, expression_binary_comparison_less$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.comparison.less', 'less'>, expression_binary_comparison_less$Slots>
-	| PythonMap['nodes']['expression.binary.comparison.less']
+	| NodeInput<PythonMap, 'expression.binary.comparison.less'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.comparison.less_equal'>,
 			expression_binary_comparison_less_equal$Slots
@@ -262,7 +276,7 @@ type _I1 =
 			TailInput<PythonMap, 'expression.binary.comparison.less_equal', 'less_equal'>,
 			expression_binary_comparison_less_equal$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.comparison.less_equal']
+	| NodeInput<PythonMap, 'expression.binary.comparison.less_equal'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.comparison.not_equal'>,
 			expression_binary_comparison_not_equal$Slots
@@ -271,7 +285,7 @@ type _I1 =
 			TailInput<PythonMap, 'expression.binary.comparison.not_equal', 'not_equal'>,
 			expression_binary_comparison_not_equal$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.comparison.not_equal']
+	| NodeInput<PythonMap, 'expression.binary.comparison.not_equal'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.comparison.not_equal.legacy'>,
 			expression_binary_comparison_not_equal_legacy$Slots
@@ -280,189 +294,189 @@ type _I1 =
 			TailInput<PythonMap, 'expression.binary.comparison.not_equal.legacy', 'legacy'>,
 			expression_binary_comparison_not_equal_legacy$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.comparison.not_equal.legacy']
+	| NodeInput<PythonMap, 'expression.binary.comparison.not_equal.legacy'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.identity.is'>, expression_binary_identity_is$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.identity.is', 'is'>, expression_binary_identity_is$Slots>
-	| PythonMap['nodes']['expression.binary.identity.is']
+	| NodeInput<PythonMap, 'expression.binary.identity.is'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.identity.is_not'>, expression_binary_identity_is_not$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.identity.is_not', 'is_not'>,
 			expression_binary_identity_is_not$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.identity.is_not']
+	| NodeInput<PythonMap, 'expression.binary.identity.is_not'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.logical.and'>, expression_binary_logical_and$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.logical.and', 'logical.and'>, expression_binary_logical_and$Slots>
-	| PythonMap['nodes']['expression.binary.logical.and']
+	| NodeInput<PythonMap, 'expression.binary.logical.and'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.logical.or'>, expression_binary_logical_or$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.logical.or', 'logical.or'>, expression_binary_logical_or$Slots>
-	| PythonMap['nodes']['expression.binary.logical.or']
+	| NodeInput<PythonMap, 'expression.binary.logical.or'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.matrix_multiply'>, expression_binary_matrix_multiply$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.matrix_multiply', 'matrix_multiply'>,
 			expression_binary_matrix_multiply$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.matrix_multiply']
+	| NodeInput<PythonMap, 'expression.binary.matrix_multiply'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.membership.in'>, expression_binary_membership_in$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.membership.in', 'in'>, expression_binary_membership_in$Slots>
-	| PythonMap['nodes']['expression.binary.membership.in']
+	| NodeInput<PythonMap, 'expression.binary.membership.in'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.membership.not_in'>, expression_binary_membership_not_in$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.membership.not_in', 'not_in'>,
 			expression_binary_membership_not_in$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.membership.not_in']
+	| NodeInput<PythonMap, 'expression.binary.membership.not_in'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.shift.left'>, expression_binary_shift_left$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.shift.left', 'left'>, expression_binary_shift_left$Slots>
-	| PythonMap['nodes']['expression.binary.shift.left']
+	| NodeInput<PythonMap, 'expression.binary.shift.left'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.shift.right'>, expression_binary_shift_right$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.shift.right', 'right'>, expression_binary_shift_right$Slots>
-	| PythonMap['nodes']['expression.binary.shift.right']
+	| NodeInput<PythonMap, 'expression.binary.shift.right'>
 	| ArmInput<BuildInput<PythonMap, 'expression.call'>, expression_call$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.call', 'call'>, expression_call$Slots>
-	| PythonMap['nodes']['expression.call']
+	| NodeInput<PythonMap, 'expression.call'>
 	| ArmInput<BuildInput<PythonMap, 'expression.call.member'>, expression_call_member$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.call.member', 'call.member'>, expression_call_member$Slots>
-	| PythonMap['nodes']['expression.call.member']
+	| NodeInput<PythonMap, 'expression.call.member'>
 	| ArmInput<BuildInput<PythonMap, 'expression.collection.list'>, expression_collection_list$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.collection.list', 'collection.list'>, expression_collection_list$Slots>
-	| PythonMap['nodes']['expression.collection.list']
+	| NodeInput<PythonMap, 'expression.collection.list'>
 	| ArmInput<BuildInput<PythonMap, 'expression.collection.map'>, expression_collection_map$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.collection.map', 'collection.map'>, expression_collection_map$Slots>
-	| PythonMap['nodes']['expression.collection.map']
+	| NodeInput<PythonMap, 'expression.collection.map'>
 	| ArmInput<BuildInput<PythonMap, 'expression.collection.set'>, expression_collection_set$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.collection.set', 'collection.set'>, expression_collection_set$Slots>
-	| PythonMap['nodes']['expression.collection.set']
+	| NodeInput<PythonMap, 'expression.collection.set'>
 	| ArmInput<BuildInput<PythonMap, 'expression.collection.tuple'>, expression_collection_tuple$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.collection.tuple', 'tuple'>, expression_collection_tuple$Slots>
-	| PythonMap['nodes']['expression.collection.tuple']
+	| NodeInput<PythonMap, 'expression.collection.tuple'>
 	| ArmInput<BuildInput<PythonMap, 'expression.comprehension.generator'>, expression_comprehension_generator$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.comprehension.generator', 'generator'>,
 			expression_comprehension_generator$Slots
 	  >
-	| PythonMap['nodes']['expression.comprehension.generator']
+	| NodeInput<PythonMap, 'expression.comprehension.generator'>
 	| ArmInput<BuildInput<PythonMap, 'expression.comprehension.list'>, expression_comprehension_list$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.comprehension.list', 'comprehension.list'>,
 			expression_comprehension_list$Slots
 	  >
-	| PythonMap['nodes']['expression.comprehension.list']
+	| NodeInput<PythonMap, 'expression.comprehension.list'>
 	| ArmInput<BuildInput<PythonMap, 'expression.comprehension.map'>, expression_comprehension_map$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.comprehension.map', 'comprehension.map'>,
 			expression_comprehension_map$Slots
 	  >
-	| PythonMap['nodes']['expression.comprehension.map']
+	| NodeInput<PythonMap, 'expression.comprehension.map'>
 	| ArmInput<BuildInput<PythonMap, 'expression.comprehension.set'>, expression_comprehension_set$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.comprehension.set', 'comprehension.set'>,
 			expression_comprehension_set$Slots
 	  >
-	| PythonMap['nodes']['expression.comprehension.set']
+	| NodeInput<PythonMap, 'expression.comprehension.set'>
 	| ArmInput<BuildInput<PythonMap, 'expression.conditional'>, expression_conditional$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.conditional', 'conditional'>, expression_conditional$Slots>
-	| PythonMap['nodes']['expression.conditional']
+	| NodeInput<PythonMap, 'expression.conditional'>
 	| ArmInput<BuildInput<PythonMap, 'expression.lambda'>, expression_lambda$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
-	| PythonMap['nodes']['expression.lambda']
+	| NodeInput<PythonMap, 'expression.lambda'>
 	| ArmInput<BuildInput<PythonMap, 'expression.member'>, expression_member$Slots>
-	| PythonMap['nodes']['expression.member']
+	| NodeInput<PythonMap, 'expression.member'>
 	| ArmInput<BuildInput<PythonMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
-	| PythonMap['nodes']['expression.parenthesized']
+	| NodeInput<PythonMap, 'expression.parenthesized'>
 	| ArmInput<BuildInput<PythonMap, 'expression.subscript'>, expression_subscript$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
-	| PythonMap['nodes']['expression.subscript']
+	| NodeInput<PythonMap, 'expression.subscript'>
 	| ArmInput<BuildInput<PythonMap, 'expression.unary.bitwise_not'>, expression_unary_bitwise_not$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.unary.bitwise_not', 'bitwise_not'>, expression_unary_bitwise_not$Slots>
-	| PythonMap['nodes']['expression.unary.bitwise_not']
+	| NodeInput<PythonMap, 'expression.unary.bitwise_not'>
 	| ArmInput<BuildInput<PythonMap, 'expression.unary.negation'>, expression_unary_negation$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.unary.negation', 'negation'>, expression_unary_negation$Slots>
-	| PythonMap['nodes']['expression.unary.negation']
+	| NodeInput<PythonMap, 'expression.unary.negation'>
 	| ArmInput<BuildInput<PythonMap, 'expression.unary.not'>, expression_unary_not$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.unary.not', 'not'>, expression_unary_not$Slots>
-	| PythonMap['nodes']['expression.unary.not']
+	| NodeInput<PythonMap, 'expression.unary.not'>
 	| ArmInput<BuildInput<PythonMap, 'expression.unary.plus'>, expression_unary_plus$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.unary.plus', 'plus'>, expression_unary_plus$Slots>
-	| PythonMap['nodes']['expression.unary.plus']
+	| NodeInput<PythonMap, 'expression.unary.plus'>
 	| BuildInput<PythonMap, 'identifier.simple'>
 	| TailInput<PythonMap, 'identifier.simple', 'simple' | 'identifier'>
-	| PythonMap['nodes']['identifier.simple']
+	| NodeInput<PythonMap, 'identifier.simple'>
 	| BuildInput<PythonMap, 'literal.boolean.false'>
 	| TailInput<PythonMap, 'literal.boolean.false', 'false'>
-	| PythonMap['nodes']['literal.boolean.false']
+	| NodeInput<PythonMap, 'literal.boolean.false'>
 	| BuildInput<PythonMap, 'literal.boolean.true'>
 	| TailInput<PythonMap, 'literal.boolean.true', 'true'>
-	| PythonMap['nodes']['literal.boolean.true']
+	| NodeInput<PythonMap, 'literal.boolean.true'>
 	| BuildInput<PythonMap, 'literal.ellipsis'>
 	| TailInput<PythonMap, 'literal.ellipsis', 'ellipsis'>
-	| PythonMap['nodes']['literal.ellipsis']
+	| NodeInput<PythonMap, 'literal.ellipsis'>
 	| BuildInput<PythonMap, 'literal.null'>
 	| TailInput<PythonMap, 'literal.null', 'null'>
-	| PythonMap['nodes']['literal.null']
+	| NodeInput<PythonMap, 'literal.null'>
 	| BuildInput<PythonMap, 'literal.number.float'>
 	| TailInput<PythonMap, 'literal.number.float', 'float'>
-	| PythonMap['nodes']['literal.number.float']
+	| NodeInput<PythonMap, 'literal.number.float'>
 	| BuildInput<PythonMap, 'literal.number.float.leading_point'>
 	| TailInput<PythonMap, 'literal.number.float.leading_point', 'leading_point'>
-	| PythonMap['nodes']['literal.number.float.leading_point']
+	| NodeInput<PythonMap, 'literal.number.float.leading_point'>
 	| BuildInput<PythonMap, 'literal.number.float.scientific'>
 	| TailInput<PythonMap, 'literal.number.float.scientific', 'scientific'>
-	| PythonMap['nodes']['literal.number.float.scientific']
+	| NodeInput<PythonMap, 'literal.number.float.scientific'>
 	| BuildInput<PythonMap, 'literal.number.integer'>
 	| TailInput<PythonMap, 'literal.number.integer', 'integer'>
-	| PythonMap['nodes']['literal.number.integer']
+	| NodeInput<PythonMap, 'literal.number.integer'>
 	| BuildInput<PythonMap, 'literal.number.integer.big'>
 	| TailInput<PythonMap, 'literal.number.integer.big', 'big'>
-	| PythonMap['nodes']['literal.number.integer.big']
+	| NodeInput<PythonMap, 'literal.number.integer.big'>
 	| BuildInput<PythonMap, 'literal.number.integer.big.binary'>
 	| TailInput<PythonMap, 'literal.number.integer.big.binary', 'big.binary'>
-	| PythonMap['nodes']['literal.number.integer.big.binary']
+	| NodeInput<PythonMap, 'literal.number.integer.big.binary'>
 	| BuildInput<PythonMap, 'literal.number.integer.big.hex'>
 	| TailInput<PythonMap, 'literal.number.integer.big.hex', 'big.hex'>
-	| PythonMap['nodes']['literal.number.integer.big.hex']
+	| NodeInput<PythonMap, 'literal.number.integer.big.hex'>
 	| BuildInput<PythonMap, 'literal.number.integer.big.octal'>
 	| TailInput<PythonMap, 'literal.number.integer.big.octal', 'big.octal'>
-	| PythonMap['nodes']['literal.number.integer.big.octal']
+	| NodeInput<PythonMap, 'literal.number.integer.big.octal'>
 	| BuildInput<PythonMap, 'literal.number.integer.binary'>
 	| TailInput<PythonMap, 'literal.number.integer.binary', 'integer.binary'>
-	| PythonMap['nodes']['literal.number.integer.binary']
+	| NodeInput<PythonMap, 'literal.number.integer.binary'>
 	| BuildInput<PythonMap, 'literal.number.integer.hex'>
 	| TailInput<PythonMap, 'literal.number.integer.hex', 'integer.hex'>
-	| PythonMap['nodes']['literal.number.integer.hex']
+	| NodeInput<PythonMap, 'literal.number.integer.hex'>
 	| BuildInput<PythonMap, 'literal.number.integer.imaginary'>
 	| TailInput<PythonMap, 'literal.number.integer.imaginary', 'imaginary'>
-	| PythonMap['nodes']['literal.number.integer.imaginary']
+	| NodeInput<PythonMap, 'literal.number.integer.imaginary'>
 	| BuildInput<PythonMap, 'literal.number.integer.octal'>
 	| TailInput<PythonMap, 'literal.number.integer.octal', 'integer.octal'>
-	| PythonMap['nodes']['literal.number.integer.octal']
+	| NodeInput<PythonMap, 'literal.number.integer.octal'>
 	| BuildInput<PythonMap, 'literal.string'>
 	| TailInput<PythonMap, 'literal.string', 'string'>
-	| PythonMap['nodes']['literal.string']
+	| NodeInput<PythonMap, 'literal.string'>
 	| BuildInput<PythonMap, 'literal.string.bytes'>
 	| TailInput<PythonMap, 'literal.string.bytes', 'bytes'>
-	| PythonMap['nodes']['literal.string.bytes']
+	| NodeInput<PythonMap, 'literal.string.bytes'>
 	| BuildInput<PythonMap, 'literal.string.bytes.multiline'>
 	| TailInput<PythonMap, 'literal.string.bytes.multiline', 'bytes.multiline'>
-	| PythonMap['nodes']['literal.string.bytes.multiline']
+	| NodeInput<PythonMap, 'literal.string.bytes.multiline'>
 	| BuildInput<PythonMap, 'literal.string.bytes.raw'>
 	| TailInput<PythonMap, 'literal.string.bytes.raw', 'bytes.raw'>
-	| PythonMap['nodes']['literal.string.bytes.raw']
+	| NodeInput<PythonMap, 'literal.string.bytes.raw'>
 	| BuildInput<PythonMap, 'literal.string.bytes.raw.multiline'>
 	| TailInput<PythonMap, 'literal.string.bytes.raw.multiline', 'bytes.raw.multiline'>
-	| PythonMap['nodes']['literal.string.bytes.raw.multiline']
+	| NodeInput<PythonMap, 'literal.string.bytes.raw.multiline'>
 	| ArmInput<BuildInput<PythonMap, 'literal.string.concatenated'>, literal_string_concatenated$Slots>
 	| ArmInput<TailInput<PythonMap, 'literal.string.concatenated', 'concatenated'>, literal_string_concatenated$Slots>
-	| PythonMap['nodes']['literal.string.concatenated']
+	| NodeInput<PythonMap, 'literal.string.concatenated'>
 	| ArmInput<BuildInput<PythonMap, 'literal.string.interpolated'>, literal_string_interpolated$Slots>
 	| ArmInput<TailInput<PythonMap, 'literal.string.interpolated', 'interpolated'>, literal_string_interpolated$Slots>
-	| PythonMap['nodes']['literal.string.interpolated']
+	| NodeInput<PythonMap, 'literal.string.interpolated'>
 	| ArmInput<BuildInput<PythonMap, 'literal.string.interpolated.deferred'>, literal_string_interpolated_deferred$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'literal.string.interpolated.deferred', 'deferred'>,
 			literal_string_interpolated_deferred$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.deferred']
+	| NodeInput<PythonMap, 'literal.string.interpolated.deferred'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.deferred.multiline'>,
 			literal_string_interpolated_deferred_multiline$Slots
@@ -471,7 +485,7 @@ type _I1 =
 			TailInput<PythonMap, 'literal.string.interpolated.deferred.multiline', 'deferred.multiline'>,
 			literal_string_interpolated_deferred_multiline$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.deferred.multiline']
+	| NodeInput<PythonMap, 'literal.string.interpolated.deferred.multiline'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.deferred.raw'>,
 			literal_string_interpolated_deferred_raw$Slots
@@ -480,7 +494,7 @@ type _I1 =
 			TailInput<PythonMap, 'literal.string.interpolated.deferred.raw', 'deferred.raw'>,
 			literal_string_interpolated_deferred_raw$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.deferred.raw']
+	| NodeInput<PythonMap, 'literal.string.interpolated.deferred.raw'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.deferred.raw.multiline'>,
 			literal_string_interpolated_deferred_raw_multiline$Slots
@@ -489,7 +503,7 @@ type _I1 =
 			TailInput<PythonMap, 'literal.string.interpolated.deferred.raw.multiline', 'deferred.raw.multiline'>,
 			literal_string_interpolated_deferred_raw_multiline$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.deferred.raw.multiline']
+	| NodeInput<PythonMap, 'literal.string.interpolated.deferred.raw.multiline'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.multiline'>,
 			literal_string_interpolated_multiline$Slots
@@ -498,13 +512,13 @@ type _I1 =
 			TailInput<PythonMap, 'literal.string.interpolated.multiline', 'interpolated.multiline'>,
 			literal_string_interpolated_multiline$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.multiline']
+	| NodeInput<PythonMap, 'literal.string.interpolated.multiline'>
 	| ArmInput<BuildInput<PythonMap, 'literal.string.interpolated.raw'>, literal_string_interpolated_raw$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'literal.string.interpolated.raw', 'interpolated.raw'>,
 			literal_string_interpolated_raw$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.raw']
+	| NodeInput<PythonMap, 'literal.string.interpolated.raw'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.raw.multiline'>,
 			literal_string_interpolated_raw_multiline$Slots
@@ -513,19 +527,19 @@ type _I1 =
 			TailInput<PythonMap, 'literal.string.interpolated.raw.multiline', 'interpolated.raw.multiline'>,
 			literal_string_interpolated_raw_multiline$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.raw.multiline']
+	| NodeInput<PythonMap, 'literal.string.interpolated.raw.multiline'>
 	| BuildInput<PythonMap, 'literal.string.multiline'>
 	| TailInput<PythonMap, 'literal.string.multiline', 'string.multiline'>
-	| PythonMap['nodes']['literal.string.multiline']
+	| NodeInput<PythonMap, 'literal.string.multiline'>
 	| BuildInput<PythonMap, 'literal.string.raw'>
 	| TailInput<PythonMap, 'literal.string.raw', 'string.raw'>
-	| PythonMap['nodes']['literal.string.raw']
+	| NodeInput<PythonMap, 'literal.string.raw'>
 	| BuildInput<PythonMap, 'literal.string.raw.multiline'>
 	| TailInput<PythonMap, 'literal.string.raw.multiline', 'string.raw.multiline'>
-	| PythonMap['nodes']['literal.string.raw.multiline']
+	| NodeInput<PythonMap, 'literal.string.raw.multiline'>
 	| BuildInput<PythonMap, 'literal.string.unicode'>
 	| TailInput<PythonMap, 'literal.string.unicode', 'unicode'>
-	| PythonMap['nodes']['literal.string.unicode'];
+	| NodeInput<PythonMap, 'literal.string.unicode'>;
 type _I2 =
 	| Text<PythonMap, 'identifier.simple'>
 	| ArmInput<PathInput<PythonMap, 'identifier.qualified', never, 'dotted_name$316'>, identifier_qualified$316$Slots>
@@ -535,7 +549,7 @@ type _I2 =
 	  >
 	| BuildInput<PythonMap, 'identifier.simple'>
 	| TailInput<PythonMap, 'identifier.simple', 'simple' | 'identifier'>
-	| PythonMap['nodes']['identifier.simple'];
+	| NodeInput<PythonMap, 'identifier.simple'>;
 type _I3 =
 	| Text<PythonMap, 'identifier.simple'>
 	| Text<PythonMap, 'literal.number.integer'>
@@ -545,34 +559,34 @@ type _I3 =
 	| true
 	| ArmInput<BuildInput<PythonMap, 'argument.named'>, argument_named$Slots>
 	| ArmInput<TailInput<PythonMap, 'argument.named', 'named'>, argument_named$Slots>
-	| PythonMap['nodes']['argument.named']
+	| NodeInput<PythonMap, 'argument.named'>
 	| ArmInput<BuildInput<PythonMap, 'element.spread'>, element_spread$Slots>
 	| ArmInput<TailInput<PythonMap, 'element.spread', 'spread'>, element_spread$Slots>
-	| PythonMap['nodes']['element.spread']
+	| NodeInput<PythonMap, 'element.spread'>
 	| ArmInput<BuildInput<PythonMap, 'element.spread.map'>, element_spread_map$Slots>
 	| ArmInput<TailInput<PythonMap, 'element.spread.map', 'spread.map'>, element_spread_map$Slots>
-	| PythonMap['nodes']['element.spread.map']
+	| NodeInput<PythonMap, 'element.spread.map'>
 	| ArmInput<BuildInput<PythonMap, 'element.spread.parenthesized'>, element_spread_parenthesized$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'element.spread.parenthesized', 'spread.parenthesized'>,
 			element_spread_parenthesized$Slots
 	  >
-	| PythonMap['nodes']['element.spread.parenthesized']
+	| NodeInput<PythonMap, 'element.spread.parenthesized'>
 	| ArmInput<BuildInput<PythonMap, 'expression.assignment'>, expression_assignment$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.assignment', 'assignment'>, expression_assignment$Slots>
-	| PythonMap['nodes']['expression.assignment']
+	| NodeInput<PythonMap, 'expression.assignment'>
 	| ArmInput<BuildInput<PythonMap, 'expression.await'>, expression_await$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.await', 'await'>, expression_await$Slots>
-	| PythonMap['nodes']['expression.await']
+	| NodeInput<PythonMap, 'expression.await'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.arithmetic.add'>, expression_binary_arithmetic_add$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.arithmetic.add', 'add'>, expression_binary_arithmetic_add$Slots>
-	| PythonMap['nodes']['expression.binary.arithmetic.add']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.add'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.arithmetic.divide'>, expression_binary_arithmetic_divide$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.arithmetic.divide', 'divide'>,
 			expression_binary_arithmetic_divide$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.arithmetic.divide']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.divide'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.arithmetic.exponent'>,
 			expression_binary_arithmetic_exponent$Slots
@@ -581,7 +595,7 @@ type _I3 =
 			TailInput<PythonMap, 'expression.binary.arithmetic.exponent', 'exponent'>,
 			expression_binary_arithmetic_exponent$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.arithmetic.exponent']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.exponent'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.arithmetic.floor_divide'>,
 			expression_binary_arithmetic_floor_divide$Slots
@@ -590,13 +604,13 @@ type _I3 =
 			TailInput<PythonMap, 'expression.binary.arithmetic.floor_divide', 'floor_divide'>,
 			expression_binary_arithmetic_floor_divide$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.arithmetic.floor_divide']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.floor_divide'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.arithmetic.modulo'>, expression_binary_arithmetic_modulo$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.arithmetic.modulo', 'modulo'>,
 			expression_binary_arithmetic_modulo$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.arithmetic.modulo']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.modulo'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.arithmetic.multiply'>,
 			expression_binary_arithmetic_multiply$Slots
@@ -605,7 +619,7 @@ type _I3 =
 			TailInput<PythonMap, 'expression.binary.arithmetic.multiply', 'multiply'>,
 			expression_binary_arithmetic_multiply$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.arithmetic.multiply']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.multiply'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.arithmetic.subtract'>,
 			expression_binary_arithmetic_subtract$Slots
@@ -614,34 +628,34 @@ type _I3 =
 			TailInput<PythonMap, 'expression.binary.arithmetic.subtract', 'subtract'>,
 			expression_binary_arithmetic_subtract$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.arithmetic.subtract']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.subtract'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.bitwise.and'>, expression_binary_bitwise_and$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.bitwise.and', 'bitwise.and'>, expression_binary_bitwise_and$Slots>
-	| PythonMap['nodes']['expression.binary.bitwise.and']
+	| NodeInput<PythonMap, 'expression.binary.bitwise.and'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.bitwise.or'>, expression_binary_bitwise_or$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.bitwise.or', 'bitwise.or'>, expression_binary_bitwise_or$Slots>
-	| PythonMap['nodes']['expression.binary.bitwise.or']
+	| NodeInput<PythonMap, 'expression.binary.bitwise.or'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.bitwise.xor'>, expression_binary_bitwise_xor$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.bitwise.xor', 'xor'>, expression_binary_bitwise_xor$Slots>
-	| PythonMap['nodes']['expression.binary.bitwise.xor']
+	| NodeInput<PythonMap, 'expression.binary.bitwise.xor'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.comparison.chain'>, expression_binary_comparison_chain$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.comparison.chain', 'chain'>,
 			expression_binary_comparison_chain$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.comparison.chain']
+	| NodeInput<PythonMap, 'expression.binary.comparison.chain'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.comparison.equal'>, expression_binary_comparison_equal$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.comparison.equal', 'equal'>,
 			expression_binary_comparison_equal$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.comparison.equal']
+	| NodeInput<PythonMap, 'expression.binary.comparison.equal'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.comparison.greater'>, expression_binary_comparison_greater$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.comparison.greater', 'greater'>,
 			expression_binary_comparison_greater$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.comparison.greater']
+	| NodeInput<PythonMap, 'expression.binary.comparison.greater'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.comparison.greater_equal'>,
 			expression_binary_comparison_greater_equal$Slots
@@ -650,10 +664,10 @@ type _I3 =
 			TailInput<PythonMap, 'expression.binary.comparison.greater_equal', 'greater_equal'>,
 			expression_binary_comparison_greater_equal$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.comparison.greater_equal']
+	| NodeInput<PythonMap, 'expression.binary.comparison.greater_equal'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.comparison.less'>, expression_binary_comparison_less$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.comparison.less', 'less'>, expression_binary_comparison_less$Slots>
-	| PythonMap['nodes']['expression.binary.comparison.less']
+	| NodeInput<PythonMap, 'expression.binary.comparison.less'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.comparison.less_equal'>,
 			expression_binary_comparison_less_equal$Slots
@@ -662,7 +676,7 @@ type _I3 =
 			TailInput<PythonMap, 'expression.binary.comparison.less_equal', 'less_equal'>,
 			expression_binary_comparison_less_equal$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.comparison.less_equal']
+	| NodeInput<PythonMap, 'expression.binary.comparison.less_equal'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.comparison.not_equal'>,
 			expression_binary_comparison_not_equal$Slots
@@ -671,7 +685,7 @@ type _I3 =
 			TailInput<PythonMap, 'expression.binary.comparison.not_equal', 'not_equal'>,
 			expression_binary_comparison_not_equal$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.comparison.not_equal']
+	| NodeInput<PythonMap, 'expression.binary.comparison.not_equal'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.comparison.not_equal.legacy'>,
 			expression_binary_comparison_not_equal_legacy$Slots
@@ -680,188 +694,188 @@ type _I3 =
 			TailInput<PythonMap, 'expression.binary.comparison.not_equal.legacy', 'legacy'>,
 			expression_binary_comparison_not_equal_legacy$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.comparison.not_equal.legacy']
+	| NodeInput<PythonMap, 'expression.binary.comparison.not_equal.legacy'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.identity.is'>, expression_binary_identity_is$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.identity.is', 'is'>, expression_binary_identity_is$Slots>
-	| PythonMap['nodes']['expression.binary.identity.is']
+	| NodeInput<PythonMap, 'expression.binary.identity.is'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.identity.is_not'>, expression_binary_identity_is_not$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.identity.is_not', 'is_not'>,
 			expression_binary_identity_is_not$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.identity.is_not']
+	| NodeInput<PythonMap, 'expression.binary.identity.is_not'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.logical.and'>, expression_binary_logical_and$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.logical.and', 'logical.and'>, expression_binary_logical_and$Slots>
-	| PythonMap['nodes']['expression.binary.logical.and']
+	| NodeInput<PythonMap, 'expression.binary.logical.and'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.logical.or'>, expression_binary_logical_or$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.logical.or', 'logical.or'>, expression_binary_logical_or$Slots>
-	| PythonMap['nodes']['expression.binary.logical.or']
+	| NodeInput<PythonMap, 'expression.binary.logical.or'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.matrix_multiply'>, expression_binary_matrix_multiply$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.matrix_multiply', 'matrix_multiply'>,
 			expression_binary_matrix_multiply$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.matrix_multiply']
+	| NodeInput<PythonMap, 'expression.binary.matrix_multiply'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.membership.in'>, expression_binary_membership_in$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.membership.in', 'in'>, expression_binary_membership_in$Slots>
-	| PythonMap['nodes']['expression.binary.membership.in']
+	| NodeInput<PythonMap, 'expression.binary.membership.in'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.membership.not_in'>, expression_binary_membership_not_in$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.membership.not_in', 'not_in'>,
 			expression_binary_membership_not_in$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.membership.not_in']
+	| NodeInput<PythonMap, 'expression.binary.membership.not_in'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.shift.left'>, expression_binary_shift_left$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.shift.left', 'left'>, expression_binary_shift_left$Slots>
-	| PythonMap['nodes']['expression.binary.shift.left']
+	| NodeInput<PythonMap, 'expression.binary.shift.left'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.shift.right'>, expression_binary_shift_right$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.shift.right', 'right'>, expression_binary_shift_right$Slots>
-	| PythonMap['nodes']['expression.binary.shift.right']
+	| NodeInput<PythonMap, 'expression.binary.shift.right'>
 	| ArmInput<BuildInput<PythonMap, 'expression.call'>, expression_call$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.call', 'call'>, expression_call$Slots>
-	| PythonMap['nodes']['expression.call']
+	| NodeInput<PythonMap, 'expression.call'>
 	| ArmInput<BuildInput<PythonMap, 'expression.call.member'>, expression_call_member$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.call.member', 'call.member'>, expression_call_member$Slots>
-	| PythonMap['nodes']['expression.call.member']
+	| NodeInput<PythonMap, 'expression.call.member'>
 	| ArmInput<BuildInput<PythonMap, 'expression.collection.list'>, expression_collection_list$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.collection.list', 'collection.list'>, expression_collection_list$Slots>
-	| PythonMap['nodes']['expression.collection.list']
+	| NodeInput<PythonMap, 'expression.collection.list'>
 	| ArmInput<BuildInput<PythonMap, 'expression.collection.map'>, expression_collection_map$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.collection.map', 'collection.map'>, expression_collection_map$Slots>
-	| PythonMap['nodes']['expression.collection.map']
+	| NodeInput<PythonMap, 'expression.collection.map'>
 	| ArmInput<BuildInput<PythonMap, 'expression.collection.set'>, expression_collection_set$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.collection.set', 'collection.set'>, expression_collection_set$Slots>
-	| PythonMap['nodes']['expression.collection.set']
+	| NodeInput<PythonMap, 'expression.collection.set'>
 	| ArmInput<BuildInput<PythonMap, 'expression.collection.tuple'>, expression_collection_tuple$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.collection.tuple', 'tuple'>, expression_collection_tuple$Slots>
-	| PythonMap['nodes']['expression.collection.tuple']
+	| NodeInput<PythonMap, 'expression.collection.tuple'>
 	| ArmInput<BuildInput<PythonMap, 'expression.comprehension.generator'>, expression_comprehension_generator$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.comprehension.generator', 'generator'>,
 			expression_comprehension_generator$Slots
 	  >
-	| PythonMap['nodes']['expression.comprehension.generator']
+	| NodeInput<PythonMap, 'expression.comprehension.generator'>
 	| ArmInput<BuildInput<PythonMap, 'expression.comprehension.list'>, expression_comprehension_list$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.comprehension.list', 'comprehension.list'>,
 			expression_comprehension_list$Slots
 	  >
-	| PythonMap['nodes']['expression.comprehension.list']
+	| NodeInput<PythonMap, 'expression.comprehension.list'>
 	| ArmInput<BuildInput<PythonMap, 'expression.comprehension.map'>, expression_comprehension_map$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.comprehension.map', 'comprehension.map'>,
 			expression_comprehension_map$Slots
 	  >
-	| PythonMap['nodes']['expression.comprehension.map']
+	| NodeInput<PythonMap, 'expression.comprehension.map'>
 	| ArmInput<BuildInput<PythonMap, 'expression.comprehension.set'>, expression_comprehension_set$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.comprehension.set', 'comprehension.set'>,
 			expression_comprehension_set$Slots
 	  >
-	| PythonMap['nodes']['expression.comprehension.set']
+	| NodeInput<PythonMap, 'expression.comprehension.set'>
 	| ArmInput<BuildInput<PythonMap, 'expression.conditional'>, expression_conditional$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.conditional', 'conditional'>, expression_conditional$Slots>
-	| PythonMap['nodes']['expression.conditional']
+	| NodeInput<PythonMap, 'expression.conditional'>
 	| ArmInput<BuildInput<PythonMap, 'expression.lambda'>, expression_lambda$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
-	| PythonMap['nodes']['expression.lambda']
+	| NodeInput<PythonMap, 'expression.lambda'>
 	| ArmInput<BuildInput<PythonMap, 'expression.member'>, expression_member$Slots>
-	| PythonMap['nodes']['expression.member']
+	| NodeInput<PythonMap, 'expression.member'>
 	| ArmInput<BuildInput<PythonMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
-	| PythonMap['nodes']['expression.parenthesized']
+	| NodeInput<PythonMap, 'expression.parenthesized'>
 	| ArmInput<BuildInput<PythonMap, 'expression.subscript'>, expression_subscript$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
-	| PythonMap['nodes']['expression.subscript']
+	| NodeInput<PythonMap, 'expression.subscript'>
 	| ArmInput<BuildInput<PythonMap, 'expression.unary.bitwise_not'>, expression_unary_bitwise_not$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.unary.bitwise_not', 'bitwise_not'>, expression_unary_bitwise_not$Slots>
-	| PythonMap['nodes']['expression.unary.bitwise_not']
+	| NodeInput<PythonMap, 'expression.unary.bitwise_not'>
 	| ArmInput<BuildInput<PythonMap, 'expression.unary.negation'>, expression_unary_negation$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.unary.negation', 'negation'>, expression_unary_negation$Slots>
-	| PythonMap['nodes']['expression.unary.negation']
+	| NodeInput<PythonMap, 'expression.unary.negation'>
 	| ArmInput<BuildInput<PythonMap, 'expression.unary.not'>, expression_unary_not$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.unary.not', 'not'>, expression_unary_not$Slots>
-	| PythonMap['nodes']['expression.unary.not']
+	| NodeInput<PythonMap, 'expression.unary.not'>
 	| ArmInput<BuildInput<PythonMap, 'expression.unary.plus'>, expression_unary_plus$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.unary.plus', 'plus'>, expression_unary_plus$Slots>
-	| PythonMap['nodes']['expression.unary.plus']
+	| NodeInput<PythonMap, 'expression.unary.plus'>
 	| BuildInput<PythonMap, 'identifier.simple'>
 	| TailInput<PythonMap, 'identifier.simple', 'simple' | 'identifier'>
-	| PythonMap['nodes']['identifier.simple']
+	| NodeInput<PythonMap, 'identifier.simple'>
 	| BuildInput<PythonMap, 'literal.boolean.false'>
 	| TailInput<PythonMap, 'literal.boolean.false', 'false'>
-	| PythonMap['nodes']['literal.boolean.false']
+	| NodeInput<PythonMap, 'literal.boolean.false'>
 	| BuildInput<PythonMap, 'literal.boolean.true'>
 	| TailInput<PythonMap, 'literal.boolean.true', 'true'>
-	| PythonMap['nodes']['literal.boolean.true']
+	| NodeInput<PythonMap, 'literal.boolean.true'>
 	| BuildInput<PythonMap, 'literal.ellipsis'>
 	| TailInput<PythonMap, 'literal.ellipsis', 'ellipsis'>
-	| PythonMap['nodes']['literal.ellipsis']
+	| NodeInput<PythonMap, 'literal.ellipsis'>
 	| BuildInput<PythonMap, 'literal.null'>
 	| TailInput<PythonMap, 'literal.null', 'null'>
-	| PythonMap['nodes']['literal.null']
+	| NodeInput<PythonMap, 'literal.null'>
 	| BuildInput<PythonMap, 'literal.number.float'>
 	| TailInput<PythonMap, 'literal.number.float', 'float'>
-	| PythonMap['nodes']['literal.number.float']
+	| NodeInput<PythonMap, 'literal.number.float'>
 	| BuildInput<PythonMap, 'literal.number.float.leading_point'>
 	| TailInput<PythonMap, 'literal.number.float.leading_point', 'leading_point'>
-	| PythonMap['nodes']['literal.number.float.leading_point']
+	| NodeInput<PythonMap, 'literal.number.float.leading_point'>
 	| BuildInput<PythonMap, 'literal.number.float.scientific'>
 	| TailInput<PythonMap, 'literal.number.float.scientific', 'scientific'>
-	| PythonMap['nodes']['literal.number.float.scientific']
+	| NodeInput<PythonMap, 'literal.number.float.scientific'>
 	| BuildInput<PythonMap, 'literal.number.integer'>
 	| TailInput<PythonMap, 'literal.number.integer', 'integer'>
-	| PythonMap['nodes']['literal.number.integer']
+	| NodeInput<PythonMap, 'literal.number.integer'>
 	| BuildInput<PythonMap, 'literal.number.integer.big'>
 	| TailInput<PythonMap, 'literal.number.integer.big', 'big'>
-	| PythonMap['nodes']['literal.number.integer.big']
+	| NodeInput<PythonMap, 'literal.number.integer.big'>
 	| BuildInput<PythonMap, 'literal.number.integer.big.binary'>
 	| TailInput<PythonMap, 'literal.number.integer.big.binary', 'big.binary'>
-	| PythonMap['nodes']['literal.number.integer.big.binary']
+	| NodeInput<PythonMap, 'literal.number.integer.big.binary'>
 	| BuildInput<PythonMap, 'literal.number.integer.big.hex'>
 	| TailInput<PythonMap, 'literal.number.integer.big.hex', 'big.hex'>
-	| PythonMap['nodes']['literal.number.integer.big.hex']
+	| NodeInput<PythonMap, 'literal.number.integer.big.hex'>
 	| BuildInput<PythonMap, 'literal.number.integer.big.octal'>
 	| TailInput<PythonMap, 'literal.number.integer.big.octal', 'big.octal'>
-	| PythonMap['nodes']['literal.number.integer.big.octal']
+	| NodeInput<PythonMap, 'literal.number.integer.big.octal'>
 	| BuildInput<PythonMap, 'literal.number.integer.binary'>
 	| TailInput<PythonMap, 'literal.number.integer.binary', 'integer.binary'>
-	| PythonMap['nodes']['literal.number.integer.binary']
+	| NodeInput<PythonMap, 'literal.number.integer.binary'>
 	| BuildInput<PythonMap, 'literal.number.integer.hex'>
 	| TailInput<PythonMap, 'literal.number.integer.hex', 'integer.hex'>
-	| PythonMap['nodes']['literal.number.integer.hex']
+	| NodeInput<PythonMap, 'literal.number.integer.hex'>
 	| BuildInput<PythonMap, 'literal.number.integer.imaginary'>
 	| TailInput<PythonMap, 'literal.number.integer.imaginary', 'imaginary'>
-	| PythonMap['nodes']['literal.number.integer.imaginary']
+	| NodeInput<PythonMap, 'literal.number.integer.imaginary'>
 	| BuildInput<PythonMap, 'literal.number.integer.octal'>
 	| TailInput<PythonMap, 'literal.number.integer.octal', 'integer.octal'>
-	| PythonMap['nodes']['literal.number.integer.octal']
+	| NodeInput<PythonMap, 'literal.number.integer.octal'>
 	| BuildInput<PythonMap, 'literal.string'>
 	| TailInput<PythonMap, 'literal.string', 'string'>
-	| PythonMap['nodes']['literal.string']
+	| NodeInput<PythonMap, 'literal.string'>
 	| BuildInput<PythonMap, 'literal.string.bytes'>
 	| TailInput<PythonMap, 'literal.string.bytes', 'bytes'>
-	| PythonMap['nodes']['literal.string.bytes']
+	| NodeInput<PythonMap, 'literal.string.bytes'>
 	| BuildInput<PythonMap, 'literal.string.bytes.multiline'>
 	| TailInput<PythonMap, 'literal.string.bytes.multiline', 'bytes.multiline'>
-	| PythonMap['nodes']['literal.string.bytes.multiline']
+	| NodeInput<PythonMap, 'literal.string.bytes.multiline'>
 	| BuildInput<PythonMap, 'literal.string.bytes.raw'>
 	| TailInput<PythonMap, 'literal.string.bytes.raw', 'bytes.raw'>
-	| PythonMap['nodes']['literal.string.bytes.raw']
+	| NodeInput<PythonMap, 'literal.string.bytes.raw'>
 	| BuildInput<PythonMap, 'literal.string.bytes.raw.multiline'>
 	| TailInput<PythonMap, 'literal.string.bytes.raw.multiline', 'bytes.raw.multiline'>
-	| PythonMap['nodes']['literal.string.bytes.raw.multiline']
+	| NodeInput<PythonMap, 'literal.string.bytes.raw.multiline'>
 	| ArmInput<BuildInput<PythonMap, 'literal.string.concatenated'>, literal_string_concatenated$Slots>
 	| ArmInput<TailInput<PythonMap, 'literal.string.concatenated', 'concatenated'>, literal_string_concatenated$Slots>
-	| PythonMap['nodes']['literal.string.concatenated']
+	| NodeInput<PythonMap, 'literal.string.concatenated'>
 	| ArmInput<BuildInput<PythonMap, 'literal.string.interpolated'>, literal_string_interpolated$Slots>
 	| ArmInput<TailInput<PythonMap, 'literal.string.interpolated', 'interpolated'>, literal_string_interpolated$Slots>
-	| PythonMap['nodes']['literal.string.interpolated']
+	| NodeInput<PythonMap, 'literal.string.interpolated'>
 	| ArmInput<BuildInput<PythonMap, 'literal.string.interpolated.deferred'>, literal_string_interpolated_deferred$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'literal.string.interpolated.deferred', 'deferred'>,
 			literal_string_interpolated_deferred$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.deferred']
+	| NodeInput<PythonMap, 'literal.string.interpolated.deferred'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.deferred.multiline'>,
 			literal_string_interpolated_deferred_multiline$Slots
@@ -870,7 +884,7 @@ type _I3 =
 			TailInput<PythonMap, 'literal.string.interpolated.deferred.multiline', 'deferred.multiline'>,
 			literal_string_interpolated_deferred_multiline$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.deferred.multiline']
+	| NodeInput<PythonMap, 'literal.string.interpolated.deferred.multiline'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.deferred.raw'>,
 			literal_string_interpolated_deferred_raw$Slots
@@ -879,7 +893,7 @@ type _I3 =
 			TailInput<PythonMap, 'literal.string.interpolated.deferred.raw', 'deferred.raw'>,
 			literal_string_interpolated_deferred_raw$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.deferred.raw']
+	| NodeInput<PythonMap, 'literal.string.interpolated.deferred.raw'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.deferred.raw.multiline'>,
 			literal_string_interpolated_deferred_raw_multiline$Slots
@@ -888,7 +902,7 @@ type _I3 =
 			TailInput<PythonMap, 'literal.string.interpolated.deferred.raw.multiline', 'deferred.raw.multiline'>,
 			literal_string_interpolated_deferred_raw_multiline$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.deferred.raw.multiline']
+	| NodeInput<PythonMap, 'literal.string.interpolated.deferred.raw.multiline'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.multiline'>,
 			literal_string_interpolated_multiline$Slots
@@ -897,13 +911,13 @@ type _I3 =
 			TailInput<PythonMap, 'literal.string.interpolated.multiline', 'interpolated.multiline'>,
 			literal_string_interpolated_multiline$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.multiline']
+	| NodeInput<PythonMap, 'literal.string.interpolated.multiline'>
 	| ArmInput<BuildInput<PythonMap, 'literal.string.interpolated.raw'>, literal_string_interpolated_raw$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'literal.string.interpolated.raw', 'interpolated.raw'>,
 			literal_string_interpolated_raw$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.raw']
+	| NodeInput<PythonMap, 'literal.string.interpolated.raw'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.raw.multiline'>,
 			literal_string_interpolated_raw_multiline$Slots
@@ -912,19 +926,19 @@ type _I3 =
 			TailInput<PythonMap, 'literal.string.interpolated.raw.multiline', 'interpolated.raw.multiline'>,
 			literal_string_interpolated_raw_multiline$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.raw.multiline']
+	| NodeInput<PythonMap, 'literal.string.interpolated.raw.multiline'>
 	| BuildInput<PythonMap, 'literal.string.multiline'>
 	| TailInput<PythonMap, 'literal.string.multiline', 'string.multiline'>
-	| PythonMap['nodes']['literal.string.multiline']
+	| NodeInput<PythonMap, 'literal.string.multiline'>
 	| BuildInput<PythonMap, 'literal.string.raw'>
 	| TailInput<PythonMap, 'literal.string.raw', 'string.raw'>
-	| PythonMap['nodes']['literal.string.raw']
+	| NodeInput<PythonMap, 'literal.string.raw'>
 	| BuildInput<PythonMap, 'literal.string.raw.multiline'>
 	| TailInput<PythonMap, 'literal.string.raw.multiline', 'string.raw.multiline'>
-	| PythonMap['nodes']['literal.string.raw.multiline']
+	| NodeInput<PythonMap, 'literal.string.raw.multiline'>
 	| BuildInput<PythonMap, 'literal.string.unicode'>
 	| TailInput<PythonMap, 'literal.string.unicode', 'unicode'>
-	| PythonMap['nodes']['literal.string.unicode'];
+	| NodeInput<PythonMap, 'literal.string.unicode'>;
 type _I4 =
 	| '_'
 	| Text<PythonMap, 'pattern.wildcard'>
@@ -934,82 +948,82 @@ type _I4 =
 	| true
 	| ArmInput<BuildInput<PythonMap, 'identifier.qualified', 'dotted_name'>, identifier_qualified$Slots>
 	| ArmInput<TailInput<PythonMap, 'identifier.qualified', 'qualified', 'dotted_name'>, identifier_qualified$Slots>
-	| PythonMap['nodes']['identifier.qualified']
+	| NodeInput<PythonMap, 'identifier.qualified'>
 	| BuildInput<PythonMap, 'literal.boolean.false'>
 	| TailInput<PythonMap, 'literal.boolean.false', 'false'>
-	| PythonMap['nodes']['literal.boolean.false']
+	| NodeInput<PythonMap, 'literal.boolean.false'>
 	| BuildInput<PythonMap, 'literal.boolean.true'>
 	| TailInput<PythonMap, 'literal.boolean.true', 'true'>
-	| PythonMap['nodes']['literal.boolean.true']
+	| NodeInput<PythonMap, 'literal.boolean.true'>
 	| BuildInput<PythonMap, 'literal.null'>
 	| TailInput<PythonMap, 'literal.null', 'null'>
-	| PythonMap['nodes']['literal.null']
+	| NodeInput<PythonMap, 'literal.null'>
 	| BuildInput<PythonMap, 'literal.number.float'>
 	| TailInput<PythonMap, 'literal.number.float', 'float'>
-	| PythonMap['nodes']['literal.number.float']
+	| NodeInput<PythonMap, 'literal.number.float'>
 	| BuildInput<PythonMap, 'literal.number.float.leading_point'>
 	| TailInput<PythonMap, 'literal.number.float.leading_point', 'leading_point'>
-	| PythonMap['nodes']['literal.number.float.leading_point']
+	| NodeInput<PythonMap, 'literal.number.float.leading_point'>
 	| BuildInput<PythonMap, 'literal.number.float.scientific'>
 	| TailInput<PythonMap, 'literal.number.float.scientific', 'scientific'>
-	| PythonMap['nodes']['literal.number.float.scientific']
+	| NodeInput<PythonMap, 'literal.number.float.scientific'>
 	| StructureInput<PythonMap, 'literal.number.integer'>
 	| TailInput<PythonMap, 'literal.number.integer', 'integer'>
-	| PythonMap['nodes']['literal.number.integer']
+	| NodeInput<PythonMap, 'literal.number.integer'>
 	| BuildInput<PythonMap, 'literal.number.integer.big'>
 	| TailInput<PythonMap, 'literal.number.integer.big', 'big'>
-	| PythonMap['nodes']['literal.number.integer.big']
+	| NodeInput<PythonMap, 'literal.number.integer.big'>
 	| BuildInput<PythonMap, 'literal.number.integer.big.binary'>
 	| TailInput<PythonMap, 'literal.number.integer.big.binary', 'big.binary'>
-	| PythonMap['nodes']['literal.number.integer.big.binary']
+	| NodeInput<PythonMap, 'literal.number.integer.big.binary'>
 	| BuildInput<PythonMap, 'literal.number.integer.big.hex'>
 	| TailInput<PythonMap, 'literal.number.integer.big.hex', 'big.hex'>
-	| PythonMap['nodes']['literal.number.integer.big.hex']
+	| NodeInput<PythonMap, 'literal.number.integer.big.hex'>
 	| BuildInput<PythonMap, 'literal.number.integer.big.octal'>
 	| TailInput<PythonMap, 'literal.number.integer.big.octal', 'big.octal'>
-	| PythonMap['nodes']['literal.number.integer.big.octal']
+	| NodeInput<PythonMap, 'literal.number.integer.big.octal'>
 	| BuildInput<PythonMap, 'literal.number.integer.binary'>
 	| TailInput<PythonMap, 'literal.number.integer.binary', 'integer.binary'>
-	| PythonMap['nodes']['literal.number.integer.binary']
+	| NodeInput<PythonMap, 'literal.number.integer.binary'>
 	| BuildInput<PythonMap, 'literal.number.integer.hex'>
 	| TailInput<PythonMap, 'literal.number.integer.hex', 'integer.hex'>
-	| PythonMap['nodes']['literal.number.integer.hex']
+	| NodeInput<PythonMap, 'literal.number.integer.hex'>
 	| BuildInput<PythonMap, 'literal.number.integer.imaginary'>
 	| TailInput<PythonMap, 'literal.number.integer.imaginary', 'imaginary'>
-	| PythonMap['nodes']['literal.number.integer.imaginary']
+	| NodeInput<PythonMap, 'literal.number.integer.imaginary'>
 	| BuildInput<PythonMap, 'literal.number.integer.octal'>
 	| TailInput<PythonMap, 'literal.number.integer.octal', 'integer.octal'>
-	| PythonMap['nodes']['literal.number.integer.octal']
+	| NodeInput<PythonMap, 'literal.number.integer.octal'>
 	| BuildInput<PythonMap, 'literal.number.negative'>
 	| TailInput<PythonMap, 'literal.number.negative', 'negative'>
-	| PythonMap['nodes']['literal.number.negative']
+	| NodeInput<PythonMap, 'literal.number.negative'>
 	| BuildInput<PythonMap, 'literal.string'>
 	| TailInput<PythonMap, 'literal.string', 'string'>
-	| PythonMap['nodes']['literal.string']
+	| NodeInput<PythonMap, 'literal.string'>
 	| BuildInput<PythonMap, 'literal.string.bytes'>
 	| TailInput<PythonMap, 'literal.string.bytes', 'bytes'>
-	| PythonMap['nodes']['literal.string.bytes']
+	| NodeInput<PythonMap, 'literal.string.bytes'>
 	| BuildInput<PythonMap, 'literal.string.bytes.multiline'>
 	| TailInput<PythonMap, 'literal.string.bytes.multiline', 'bytes.multiline'>
-	| PythonMap['nodes']['literal.string.bytes.multiline']
+	| NodeInput<PythonMap, 'literal.string.bytes.multiline'>
 	| BuildInput<PythonMap, 'literal.string.bytes.raw'>
 	| TailInput<PythonMap, 'literal.string.bytes.raw', 'bytes.raw'>
-	| PythonMap['nodes']['literal.string.bytes.raw']
+	| NodeInput<PythonMap, 'literal.string.bytes.raw'>
 	| BuildInput<PythonMap, 'literal.string.bytes.raw.multiline'>
 	| TailInput<PythonMap, 'literal.string.bytes.raw.multiline', 'bytes.raw.multiline'>
-	| PythonMap['nodes']['literal.string.bytes.raw.multiline']
+	| NodeInput<PythonMap, 'literal.string.bytes.raw.multiline'>
 	| ArmInput<BuildInput<PythonMap, 'literal.string.concatenated'>, literal_string_concatenated$Slots>
 	| ArmInput<TailInput<PythonMap, 'literal.string.concatenated', 'concatenated'>, literal_string_concatenated$Slots>
-	| PythonMap['nodes']['literal.string.concatenated']
+	| NodeInput<PythonMap, 'literal.string.concatenated'>
 	| ArmInput<BuildInput<PythonMap, 'literal.string.interpolated'>, literal_string_interpolated$Slots>
 	| ArmInput<TailInput<PythonMap, 'literal.string.interpolated', 'interpolated'>, literal_string_interpolated$Slots>
-	| PythonMap['nodes']['literal.string.interpolated']
+	| NodeInput<PythonMap, 'literal.string.interpolated'>
 	| ArmInput<BuildInput<PythonMap, 'literal.string.interpolated.deferred'>, literal_string_interpolated_deferred$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'literal.string.interpolated.deferred', 'deferred'>,
 			literal_string_interpolated_deferred$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.deferred']
+	| NodeInput<PythonMap, 'literal.string.interpolated.deferred'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.deferred.multiline'>,
 			literal_string_interpolated_deferred_multiline$Slots
@@ -1018,7 +1032,7 @@ type _I4 =
 			TailInput<PythonMap, 'literal.string.interpolated.deferred.multiline', 'deferred.multiline'>,
 			literal_string_interpolated_deferred_multiline$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.deferred.multiline']
+	| NodeInput<PythonMap, 'literal.string.interpolated.deferred.multiline'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.deferred.raw'>,
 			literal_string_interpolated_deferred_raw$Slots
@@ -1027,7 +1041,7 @@ type _I4 =
 			TailInput<PythonMap, 'literal.string.interpolated.deferred.raw', 'deferred.raw'>,
 			literal_string_interpolated_deferred_raw$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.deferred.raw']
+	| NodeInput<PythonMap, 'literal.string.interpolated.deferred.raw'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.deferred.raw.multiline'>,
 			literal_string_interpolated_deferred_raw_multiline$Slots
@@ -1036,7 +1050,7 @@ type _I4 =
 			TailInput<PythonMap, 'literal.string.interpolated.deferred.raw.multiline', 'deferred.raw.multiline'>,
 			literal_string_interpolated_deferred_raw_multiline$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.deferred.raw.multiline']
+	| NodeInput<PythonMap, 'literal.string.interpolated.deferred.raw.multiline'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.multiline'>,
 			literal_string_interpolated_multiline$Slots
@@ -1045,13 +1059,13 @@ type _I4 =
 			TailInput<PythonMap, 'literal.string.interpolated.multiline', 'interpolated.multiline'>,
 			literal_string_interpolated_multiline$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.multiline']
+	| NodeInput<PythonMap, 'literal.string.interpolated.multiline'>
 	| ArmInput<BuildInput<PythonMap, 'literal.string.interpolated.raw'>, literal_string_interpolated_raw$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'literal.string.interpolated.raw', 'interpolated.raw'>,
 			literal_string_interpolated_raw$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.raw']
+	| NodeInput<PythonMap, 'literal.string.interpolated.raw'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.raw.multiline'>,
 			literal_string_interpolated_raw_multiline$Slots
@@ -1060,43 +1074,43 @@ type _I4 =
 			TailInput<PythonMap, 'literal.string.interpolated.raw.multiline', 'interpolated.raw.multiline'>,
 			literal_string_interpolated_raw_multiline$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.raw.multiline']
+	| NodeInput<PythonMap, 'literal.string.interpolated.raw.multiline'>
 	| BuildInput<PythonMap, 'literal.string.multiline'>
 	| TailInput<PythonMap, 'literal.string.multiline', 'string.multiline'>
-	| PythonMap['nodes']['literal.string.multiline']
+	| NodeInput<PythonMap, 'literal.string.multiline'>
 	| BuildInput<PythonMap, 'literal.string.raw'>
 	| TailInput<PythonMap, 'literal.string.raw', 'string.raw'>
-	| PythonMap['nodes']['literal.string.raw']
+	| NodeInput<PythonMap, 'literal.string.raw'>
 	| BuildInput<PythonMap, 'literal.string.raw.multiline'>
 	| TailInput<PythonMap, 'literal.string.raw.multiline', 'string.raw.multiline'>
-	| PythonMap['nodes']['literal.string.raw.multiline']
+	| NodeInput<PythonMap, 'literal.string.raw.multiline'>
 	| BuildInput<PythonMap, 'literal.string.unicode'>
 	| TailInput<PythonMap, 'literal.string.unicode', 'unicode'>
-	| PythonMap['nodes']['literal.string.unicode']
+	| NodeInput<PythonMap, 'literal.string.unicode'>
 	| ArmInput<BuildInput<PythonMap, 'pattern.declaration.variable'>, pattern_declaration_variable$Slots>
 	| ArmInput<TailInput<PythonMap, 'pattern.declaration.variable', 'variable'>, pattern_declaration_variable$Slots>
-	| PythonMap['nodes']['pattern.declaration.variable']
+	| NodeInput<PythonMap, 'pattern.declaration.variable'>
 	| ArmInput<BuildInput<PythonMap, 'pattern.element.struct.field'>, pattern_element_struct_field$Slots>
 	| ArmInput<TailInput<PythonMap, 'pattern.element.struct.field', 'field'>, pattern_element_struct_field$Slots>
-	| PythonMap['nodes']['pattern.element.struct.field']
+	| NodeInput<PythonMap, 'pattern.element.struct.field'>
 	| BuildInput<PythonMap, 'pattern.expression.binary.arithmetic.add'>
 	| TailInput<PythonMap, 'pattern.expression.binary.arithmetic.add', 'add'>
-	| PythonMap['nodes']['pattern.expression.binary.arithmetic.add']
+	| NodeInput<PythonMap, 'pattern.expression.binary.arithmetic.add'>
 	| BuildInput<PythonMap, 'pattern.expression.binary.arithmetic.subtract'>
 	| TailInput<PythonMap, 'pattern.expression.binary.arithmetic.subtract', 'subtract'>
-	| PythonMap['nodes']['pattern.expression.binary.arithmetic.subtract']
+	| NodeInput<PythonMap, 'pattern.expression.binary.arithmetic.subtract'>
 	| ArmInput<BuildInput<PythonMap, 'pattern.expression.binary.logical.or'>, pattern_expression_binary_logical_or$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'pattern.expression.binary.logical.or', 'or'>,
 			pattern_expression_binary_logical_or$Slots
 	  >
-	| PythonMap['nodes']['pattern.expression.binary.logical.or']
+	| NodeInput<PythonMap, 'pattern.expression.binary.logical.or'>
 	| ArmInput<BuildInput<PythonMap, 'pattern.expression.call.construct'>, pattern_expression_call_construct$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'pattern.expression.call.construct', 'construct'>,
 			pattern_expression_call_construct$Slots
 	  >
-	| PythonMap['nodes']['pattern.expression.call.construct']
+	| NodeInput<PythonMap, 'pattern.expression.call.construct'>
 	| ArmInput<
 			BuildInput<PythonMap, 'pattern.expression.collection.list', 'case_list_pattern'>,
 			pattern_expression_collection_list$323$Slots
@@ -1105,10 +1119,10 @@ type _I4 =
 			TailInput<PythonMap, 'pattern.expression.collection.list', 'list', 'case_list_pattern'>,
 			pattern_expression_collection_list$323$Slots
 	  >
-	| PythonMap['nodes']['pattern.expression.collection.list']
+	| NodeInput<PythonMap, 'pattern.expression.collection.list'>
 	| ArmInput<BuildInput<PythonMap, 'pattern.expression.collection.map'>, pattern_expression_collection_map$Slots>
 	| ArmInput<TailInput<PythonMap, 'pattern.expression.collection.map', 'map'>, pattern_expression_collection_map$Slots>
-	| PythonMap['nodes']['pattern.expression.collection.map']
+	| NodeInput<PythonMap, 'pattern.expression.collection.map'>
 	| ArmInput<
 			BuildInput<PythonMap, 'pattern.expression.collection.tuple', 'case_tuple_pattern'>,
 			pattern_expression_collection_tuple$324$Slots
@@ -1117,7 +1131,7 @@ type _I4 =
 			TailInput<PythonMap, 'pattern.expression.collection.tuple', 'tuple', 'case_tuple_pattern'>,
 			pattern_expression_collection_tuple$324$Slots
 	  >
-	| PythonMap['nodes']['pattern.expression.collection.tuple']
+	| NodeInput<PythonMap, 'pattern.expression.collection.tuple'>
 	| ArmInput<
 			BuildInput<PythonMap, 'pattern.expression.collection.tuple.bare', 'case_pattern_list'>,
 			pattern_expression_collection_tuple_bare$Slots
@@ -1134,7 +1148,7 @@ type _I4 =
 			TailInput<PythonMap, 'pattern.expression.parenthesized', 'parenthesized', 'case_parenthesized_pattern'>,
 			pattern_expression_parenthesized$Slots
 	  >
-	| PythonMap['nodes']['pattern.expression.parenthesized'];
+	| NodeInput<PythonMap, 'pattern.expression.parenthesized'>;
 type _I5 =
 	| 'break'
 	| 'continue'
@@ -1150,31 +1164,31 @@ type _I5 =
 	| true
 	| ArmInput<BuildInput<PythonMap, 'declaration.constant'>, declaration_constant$Slots>
 	| ArmInput<TailInput<PythonMap, 'declaration.constant', 'constant'>, declaration_constant$Slots>
-	| PythonMap['nodes']['declaration.constant']
+	| NodeInput<PythonMap, 'declaration.constant'>
 	| ArmInput<BuildInput<PythonMap, 'declaration.function', 'function_definition'>, declaration_function$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'declaration.function', 'function', 'function_definition'>,
 			declaration_function$Slots
 	  >
-	| PythonMap['nodes']['declaration.function']
+	| NodeInput<PythonMap, 'declaration.function'>
 	| ArmInput<BuildInput<PythonMap, 'declaration.type.class'>, declaration_type_class$Slots>
 	| ArmInput<TailInput<PythonMap, 'declaration.type.class', 'class'>, declaration_type_class$Slots>
-	| PythonMap['nodes']['declaration.type.class']
+	| NodeInput<PythonMap, 'declaration.type.class'>
 	| ArmInput<BuildInput<PythonMap, 'declaration.type.type_alias'>, declaration_type_type_alias$Slots>
 	| ArmInput<TailInput<PythonMap, 'declaration.type.type_alias', 'type_alias'>, declaration_type_type_alias$Slots>
-	| PythonMap['nodes']['declaration.type.type_alias']
+	| NodeInput<PythonMap, 'declaration.type.type_alias'>
 	| ArmInput<BuildInput<PythonMap, 'declaration.variable'>, declaration_variable$Slots>
 	| ArmInput<TailInput<PythonMap, 'declaration.variable', 'variable'>, declaration_variable$Slots>
-	| PythonMap['nodes']['declaration.variable']
+	| NodeInput<PythonMap, 'declaration.variable'>
 	| ArmInput<BuildInput<PythonMap, 'expression.assignment'>, expression_assignment$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.assignment', 'assignment'>, expression_assignment$Slots>
-	| PythonMap['nodes']['expression.assignment']
+	| NodeInput<PythonMap, 'expression.assignment'>
 	| ArmInput<BuildInput<PythonMap, 'expression.assignment.compound.add'>, expression_assignment_compound_add$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.assignment.compound.add', 'compound.add'>,
 			expression_assignment_compound_add$Slots
 	  >
-	| PythonMap['nodes']['expression.assignment.compound.add']
+	| NodeInput<PythonMap, 'expression.assignment.compound.add'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.assignment.compound.bitwise_and'>,
 			expression_assignment_compound_bitwise_and$Slots
@@ -1183,7 +1197,7 @@ type _I5 =
 			TailInput<PythonMap, 'expression.assignment.compound.bitwise_and', 'bitwise_and'>,
 			expression_assignment_compound_bitwise_and$Slots
 	  >
-	| PythonMap['nodes']['expression.assignment.compound.bitwise_and']
+	| NodeInput<PythonMap, 'expression.assignment.compound.bitwise_and'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.assignment.compound.bitwise_or'>,
 			expression_assignment_compound_bitwise_or$Slots
@@ -1192,7 +1206,7 @@ type _I5 =
 			TailInput<PythonMap, 'expression.assignment.compound.bitwise_or', 'bitwise_or'>,
 			expression_assignment_compound_bitwise_or$Slots
 	  >
-	| PythonMap['nodes']['expression.assignment.compound.bitwise_or']
+	| NodeInput<PythonMap, 'expression.assignment.compound.bitwise_or'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.assignment.compound.bitwise_xor'>,
 			expression_assignment_compound_bitwise_xor$Slots
@@ -1201,7 +1215,7 @@ type _I5 =
 			TailInput<PythonMap, 'expression.assignment.compound.bitwise_xor', 'bitwise_xor'>,
 			expression_assignment_compound_bitwise_xor$Slots
 	  >
-	| PythonMap['nodes']['expression.assignment.compound.bitwise_xor']
+	| NodeInput<PythonMap, 'expression.assignment.compound.bitwise_xor'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.assignment.compound.divide'>,
 			expression_assignment_compound_divide$Slots
@@ -1210,7 +1224,7 @@ type _I5 =
 			TailInput<PythonMap, 'expression.assignment.compound.divide', 'compound.divide'>,
 			expression_assignment_compound_divide$Slots
 	  >
-	| PythonMap['nodes']['expression.assignment.compound.divide']
+	| NodeInput<PythonMap, 'expression.assignment.compound.divide'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.assignment.compound.exponent'>,
 			expression_assignment_compound_exponent$Slots
@@ -1219,7 +1233,7 @@ type _I5 =
 			TailInput<PythonMap, 'expression.assignment.compound.exponent', 'compound.exponent'>,
 			expression_assignment_compound_exponent$Slots
 	  >
-	| PythonMap['nodes']['expression.assignment.compound.exponent']
+	| NodeInput<PythonMap, 'expression.assignment.compound.exponent'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.assignment.compound.floor_divide'>,
 			expression_assignment_compound_floor_divide$Slots
@@ -1228,7 +1242,7 @@ type _I5 =
 			TailInput<PythonMap, 'expression.assignment.compound.floor_divide', 'compound.floor_divide'>,
 			expression_assignment_compound_floor_divide$Slots
 	  >
-	| PythonMap['nodes']['expression.assignment.compound.floor_divide']
+	| NodeInput<PythonMap, 'expression.assignment.compound.floor_divide'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.assignment.compound.matrix_multiply'>,
 			expression_assignment_compound_matrix_multiply$Slots
@@ -1237,7 +1251,7 @@ type _I5 =
 			TailInput<PythonMap, 'expression.assignment.compound.matrix_multiply', 'compound.matrix_multiply'>,
 			expression_assignment_compound_matrix_multiply$Slots
 	  >
-	| PythonMap['nodes']['expression.assignment.compound.matrix_multiply']
+	| NodeInput<PythonMap, 'expression.assignment.compound.matrix_multiply'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.assignment.compound.modulo'>,
 			expression_assignment_compound_modulo$Slots
@@ -1246,7 +1260,7 @@ type _I5 =
 			TailInput<PythonMap, 'expression.assignment.compound.modulo', 'compound.modulo'>,
 			expression_assignment_compound_modulo$Slots
 	  >
-	| PythonMap['nodes']['expression.assignment.compound.modulo']
+	| NodeInput<PythonMap, 'expression.assignment.compound.modulo'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.assignment.compound.multiply'>,
 			expression_assignment_compound_multiply$Slots
@@ -1255,7 +1269,7 @@ type _I5 =
 			TailInput<PythonMap, 'expression.assignment.compound.multiply', 'compound.multiply'>,
 			expression_assignment_compound_multiply$Slots
 	  >
-	| PythonMap['nodes']['expression.assignment.compound.multiply']
+	| NodeInput<PythonMap, 'expression.assignment.compound.multiply'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.assignment.compound.shift_left'>,
 			expression_assignment_compound_shift_left$Slots
@@ -1264,7 +1278,7 @@ type _I5 =
 			TailInput<PythonMap, 'expression.assignment.compound.shift_left', 'shift_left'>,
 			expression_assignment_compound_shift_left$Slots
 	  >
-	| PythonMap['nodes']['expression.assignment.compound.shift_left']
+	| NodeInput<PythonMap, 'expression.assignment.compound.shift_left'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.assignment.compound.shift_right'>,
 			expression_assignment_compound_shift_right$Slots
@@ -1273,7 +1287,7 @@ type _I5 =
 			TailInput<PythonMap, 'expression.assignment.compound.shift_right', 'shift_right'>,
 			expression_assignment_compound_shift_right$Slots
 	  >
-	| PythonMap['nodes']['expression.assignment.compound.shift_right']
+	| NodeInput<PythonMap, 'expression.assignment.compound.shift_right'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.assignment.compound.subtract'>,
 			expression_assignment_compound_subtract$Slots
@@ -1282,22 +1296,22 @@ type _I5 =
 			TailInput<PythonMap, 'expression.assignment.compound.subtract', 'compound.subtract'>,
 			expression_assignment_compound_subtract$Slots
 	  >
-	| PythonMap['nodes']['expression.assignment.compound.subtract']
+	| NodeInput<PythonMap, 'expression.assignment.compound.subtract'>
 	| ArmInput<BuildInput<PythonMap, 'expression.await'>, expression_await$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.await', 'await'>, expression_await$Slots>
-	| PythonMap['nodes']['expression.await']
+	| NodeInput<PythonMap, 'expression.await'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.arithmetic.add'>, expression_binary_arithmetic_add$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.arithmetic.add', 'arithmetic.add'>,
 			expression_binary_arithmetic_add$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.arithmetic.add']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.add'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.arithmetic.divide'>, expression_binary_arithmetic_divide$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.arithmetic.divide', 'arithmetic.divide'>,
 			expression_binary_arithmetic_divide$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.arithmetic.divide']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.divide'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.arithmetic.exponent'>,
 			expression_binary_arithmetic_exponent$Slots
@@ -1306,7 +1320,7 @@ type _I5 =
 			TailInput<PythonMap, 'expression.binary.arithmetic.exponent', 'arithmetic.exponent'>,
 			expression_binary_arithmetic_exponent$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.arithmetic.exponent']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.exponent'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.arithmetic.floor_divide'>,
 			expression_binary_arithmetic_floor_divide$Slots
@@ -1315,13 +1329,13 @@ type _I5 =
 			TailInput<PythonMap, 'expression.binary.arithmetic.floor_divide', 'arithmetic.floor_divide'>,
 			expression_binary_arithmetic_floor_divide$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.arithmetic.floor_divide']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.floor_divide'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.arithmetic.modulo'>, expression_binary_arithmetic_modulo$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.arithmetic.modulo', 'arithmetic.modulo'>,
 			expression_binary_arithmetic_modulo$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.arithmetic.modulo']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.modulo'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.arithmetic.multiply'>,
 			expression_binary_arithmetic_multiply$Slots
@@ -1330,7 +1344,7 @@ type _I5 =
 			TailInput<PythonMap, 'expression.binary.arithmetic.multiply', 'arithmetic.multiply'>,
 			expression_binary_arithmetic_multiply$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.arithmetic.multiply']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.multiply'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.arithmetic.subtract'>,
 			expression_binary_arithmetic_subtract$Slots
@@ -1339,34 +1353,34 @@ type _I5 =
 			TailInput<PythonMap, 'expression.binary.arithmetic.subtract', 'arithmetic.subtract'>,
 			expression_binary_arithmetic_subtract$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.arithmetic.subtract']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.subtract'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.bitwise.and'>, expression_binary_bitwise_and$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.bitwise.and', 'bitwise.and'>, expression_binary_bitwise_and$Slots>
-	| PythonMap['nodes']['expression.binary.bitwise.and']
+	| NodeInput<PythonMap, 'expression.binary.bitwise.and'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.bitwise.or'>, expression_binary_bitwise_or$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.bitwise.or', 'bitwise.or'>, expression_binary_bitwise_or$Slots>
-	| PythonMap['nodes']['expression.binary.bitwise.or']
+	| NodeInput<PythonMap, 'expression.binary.bitwise.or'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.bitwise.xor'>, expression_binary_bitwise_xor$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.bitwise.xor', 'xor'>, expression_binary_bitwise_xor$Slots>
-	| PythonMap['nodes']['expression.binary.bitwise.xor']
+	| NodeInput<PythonMap, 'expression.binary.bitwise.xor'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.comparison.chain'>, expression_binary_comparison_chain$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.comparison.chain', 'chain'>,
 			expression_binary_comparison_chain$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.comparison.chain']
+	| NodeInput<PythonMap, 'expression.binary.comparison.chain'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.comparison.equal'>, expression_binary_comparison_equal$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.comparison.equal', 'equal'>,
 			expression_binary_comparison_equal$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.comparison.equal']
+	| NodeInput<PythonMap, 'expression.binary.comparison.equal'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.comparison.greater'>, expression_binary_comparison_greater$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.comparison.greater', 'greater'>,
 			expression_binary_comparison_greater$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.comparison.greater']
+	| NodeInput<PythonMap, 'expression.binary.comparison.greater'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.comparison.greater_equal'>,
 			expression_binary_comparison_greater_equal$Slots
@@ -1375,10 +1389,10 @@ type _I5 =
 			TailInput<PythonMap, 'expression.binary.comparison.greater_equal', 'greater_equal'>,
 			expression_binary_comparison_greater_equal$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.comparison.greater_equal']
+	| NodeInput<PythonMap, 'expression.binary.comparison.greater_equal'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.comparison.less'>, expression_binary_comparison_less$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.comparison.less', 'less'>, expression_binary_comparison_less$Slots>
-	| PythonMap['nodes']['expression.binary.comparison.less']
+	| NodeInput<PythonMap, 'expression.binary.comparison.less'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.comparison.less_equal'>,
 			expression_binary_comparison_less_equal$Slots
@@ -1387,7 +1401,7 @@ type _I5 =
 			TailInput<PythonMap, 'expression.binary.comparison.less_equal', 'less_equal'>,
 			expression_binary_comparison_less_equal$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.comparison.less_equal']
+	| NodeInput<PythonMap, 'expression.binary.comparison.less_equal'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.comparison.not_equal'>,
 			expression_binary_comparison_not_equal$Slots
@@ -1396,7 +1410,7 @@ type _I5 =
 			TailInput<PythonMap, 'expression.binary.comparison.not_equal', 'not_equal'>,
 			expression_binary_comparison_not_equal$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.comparison.not_equal']
+	| NodeInput<PythonMap, 'expression.binary.comparison.not_equal'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.comparison.not_equal.legacy'>,
 			expression_binary_comparison_not_equal_legacy$Slots
@@ -1405,61 +1419,61 @@ type _I5 =
 			TailInput<PythonMap, 'expression.binary.comparison.not_equal.legacy', 'legacy'>,
 			expression_binary_comparison_not_equal_legacy$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.comparison.not_equal.legacy']
+	| NodeInput<PythonMap, 'expression.binary.comparison.not_equal.legacy'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.identity.is'>, expression_binary_identity_is$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.identity.is', 'is'>, expression_binary_identity_is$Slots>
-	| PythonMap['nodes']['expression.binary.identity.is']
+	| NodeInput<PythonMap, 'expression.binary.identity.is'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.identity.is_not'>, expression_binary_identity_is_not$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.identity.is_not', 'is_not'>,
 			expression_binary_identity_is_not$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.identity.is_not']
+	| NodeInput<PythonMap, 'expression.binary.identity.is_not'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.logical.and'>, expression_binary_logical_and$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.logical.and', 'logical.and'>, expression_binary_logical_and$Slots>
-	| PythonMap['nodes']['expression.binary.logical.and']
+	| NodeInput<PythonMap, 'expression.binary.logical.and'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.logical.or'>, expression_binary_logical_or$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.logical.or', 'logical.or'>, expression_binary_logical_or$Slots>
-	| PythonMap['nodes']['expression.binary.logical.or']
+	| NodeInput<PythonMap, 'expression.binary.logical.or'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.matrix_multiply'>, expression_binary_matrix_multiply$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.matrix_multiply', 'binary.matrix_multiply'>,
 			expression_binary_matrix_multiply$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.matrix_multiply']
+	| NodeInput<PythonMap, 'expression.binary.matrix_multiply'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.membership.in'>, expression_binary_membership_in$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.membership.in', 'in'>, expression_binary_membership_in$Slots>
-	| PythonMap['nodes']['expression.binary.membership.in']
+	| NodeInput<PythonMap, 'expression.binary.membership.in'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.membership.not_in'>, expression_binary_membership_not_in$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.membership.not_in', 'not_in'>,
 			expression_binary_membership_not_in$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.membership.not_in']
+	| NodeInput<PythonMap, 'expression.binary.membership.not_in'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.shift.left'>, expression_binary_shift_left$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.shift.left', 'left'>, expression_binary_shift_left$Slots>
-	| PythonMap['nodes']['expression.binary.shift.left']
+	| NodeInput<PythonMap, 'expression.binary.shift.left'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.shift.right'>, expression_binary_shift_right$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.shift.right', 'right'>, expression_binary_shift_right$Slots>
-	| PythonMap['nodes']['expression.binary.shift.right']
+	| NodeInput<PythonMap, 'expression.binary.shift.right'>
 	| ArmInput<BuildInput<PythonMap, 'expression.call'>, expression_call$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.call', 'call'>, expression_call$Slots>
-	| PythonMap['nodes']['expression.call']
+	| NodeInput<PythonMap, 'expression.call'>
 	| ArmInput<BuildInput<PythonMap, 'expression.call.member'>, expression_call_member$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.call.member', 'call.member'>, expression_call_member$Slots>
-	| PythonMap['nodes']['expression.call.member']
+	| NodeInput<PythonMap, 'expression.call.member'>
 	| ArmInput<BuildInput<PythonMap, 'expression.collection.list'>, expression_collection_list$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.collection.list', 'collection.list'>, expression_collection_list$Slots>
-	| PythonMap['nodes']['expression.collection.list']
+	| NodeInput<PythonMap, 'expression.collection.list'>
 	| ArmInput<BuildInput<PythonMap, 'expression.collection.map'>, expression_collection_map$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.collection.map', 'collection.map'>, expression_collection_map$Slots>
-	| PythonMap['nodes']['expression.collection.map']
+	| NodeInput<PythonMap, 'expression.collection.map'>
 	| ArmInput<BuildInput<PythonMap, 'expression.collection.set'>, expression_collection_set$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.collection.set', 'collection.set'>, expression_collection_set$Slots>
-	| PythonMap['nodes']['expression.collection.set']
+	| NodeInput<PythonMap, 'expression.collection.set'>
 	| ArmInput<BuildInput<PythonMap, 'expression.collection.tuple'>, expression_collection_tuple$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.collection.tuple', 'tuple'>, expression_collection_tuple$Slots>
-	| PythonMap['nodes']['expression.collection.tuple']
+	| NodeInput<PythonMap, 'expression.collection.tuple'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.collection.tuple.bare', 'expression_statement_tuple'>,
 			expression_collection_tuple_bare$307$150$Slots
@@ -1468,141 +1482,141 @@ type _I5 =
 			TailInput<PythonMap, 'expression.collection.tuple.bare', 'bare', 'expression_statement_tuple'>,
 			expression_collection_tuple_bare$307$150$Slots
 	  >
-	| PythonMap['nodes']['expression.collection.tuple.bare']
+	| NodeInput<PythonMap, 'expression.collection.tuple.bare'>
 	| ArmInput<BuildInput<PythonMap, 'expression.comprehension.generator'>, expression_comprehension_generator$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.comprehension.generator', 'generator'>,
 			expression_comprehension_generator$Slots
 	  >
-	| PythonMap['nodes']['expression.comprehension.generator']
+	| NodeInput<PythonMap, 'expression.comprehension.generator'>
 	| ArmInput<BuildInput<PythonMap, 'expression.comprehension.list'>, expression_comprehension_list$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.comprehension.list', 'comprehension.list'>,
 			expression_comprehension_list$Slots
 	  >
-	| PythonMap['nodes']['expression.comprehension.list']
+	| NodeInput<PythonMap, 'expression.comprehension.list'>
 	| ArmInput<BuildInput<PythonMap, 'expression.comprehension.map'>, expression_comprehension_map$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.comprehension.map', 'comprehension.map'>,
 			expression_comprehension_map$Slots
 	  >
-	| PythonMap['nodes']['expression.comprehension.map']
+	| NodeInput<PythonMap, 'expression.comprehension.map'>
 	| ArmInput<BuildInput<PythonMap, 'expression.comprehension.set'>, expression_comprehension_set$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.comprehension.set', 'comprehension.set'>,
 			expression_comprehension_set$Slots
 	  >
-	| PythonMap['nodes']['expression.comprehension.set']
+	| NodeInput<PythonMap, 'expression.comprehension.set'>
 	| ArmInput<BuildInput<PythonMap, 'expression.conditional'>, expression_conditional$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.conditional', 'conditional'>, expression_conditional$Slots>
-	| PythonMap['nodes']['expression.conditional']
+	| NodeInput<PythonMap, 'expression.conditional'>
 	| ArmInput<BuildInput<PythonMap, 'expression.lambda'>, expression_lambda$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
-	| PythonMap['nodes']['expression.lambda']
+	| NodeInput<PythonMap, 'expression.lambda'>
 	| ArmInput<BuildInput<PythonMap, 'expression.member'>, expression_member$Slots>
-	| PythonMap['nodes']['expression.member']
+	| NodeInput<PythonMap, 'expression.member'>
 	| ArmInput<BuildInput<PythonMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
-	| PythonMap['nodes']['expression.parenthesized']
+	| NodeInput<PythonMap, 'expression.parenthesized'>
 	| ArmInput<BuildInput<PythonMap, 'expression.subscript'>, expression_subscript$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
-	| PythonMap['nodes']['expression.subscript']
+	| NodeInput<PythonMap, 'expression.subscript'>
 	| ArmInput<BuildInput<PythonMap, 'expression.unary.bitwise_not'>, expression_unary_bitwise_not$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.unary.bitwise_not', 'bitwise_not'>, expression_unary_bitwise_not$Slots>
-	| PythonMap['nodes']['expression.unary.bitwise_not']
+	| NodeInput<PythonMap, 'expression.unary.bitwise_not'>
 	| ArmInput<BuildInput<PythonMap, 'expression.unary.negation'>, expression_unary_negation$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.unary.negation', 'negation'>, expression_unary_negation$Slots>
-	| PythonMap['nodes']['expression.unary.negation']
+	| NodeInput<PythonMap, 'expression.unary.negation'>
 	| ArmInput<BuildInput<PythonMap, 'expression.unary.not'>, expression_unary_not$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.unary.not', 'not'>, expression_unary_not$Slots>
-	| PythonMap['nodes']['expression.unary.not']
+	| NodeInput<PythonMap, 'expression.unary.not'>
 	| ArmInput<BuildInput<PythonMap, 'expression.unary.plus'>, expression_unary_plus$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.unary.plus', 'plus'>, expression_unary_plus$Slots>
-	| PythonMap['nodes']['expression.unary.plus']
+	| NodeInput<PythonMap, 'expression.unary.plus'>
 	| ArmInput<BuildInput<PythonMap, 'expression.yield'>, expression_yield$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.yield', 'yield'>, expression_yield$Slots>
-	| PythonMap['nodes']['expression.yield']
+	| NodeInput<PythonMap, 'expression.yield'>
 	| ArmInput<BuildInput<PythonMap, 'expression.yield.delegate'>, expression_yield_delegate$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.yield.delegate', 'delegate'>, expression_yield_delegate$Slots>
-	| PythonMap['nodes']['expression.yield.delegate']
+	| NodeInput<PythonMap, 'expression.yield.delegate'>
 	| BuildInput<PythonMap, 'identifier.simple'>
 	| TailInput<PythonMap, 'identifier.simple', 'simple' | 'identifier'>
-	| PythonMap['nodes']['identifier.simple']
+	| NodeInput<PythonMap, 'identifier.simple'>
 	| BuildInput<PythonMap, 'literal.boolean.false'>
 	| TailInput<PythonMap, 'literal.boolean.false', 'false'>
-	| PythonMap['nodes']['literal.boolean.false']
+	| NodeInput<PythonMap, 'literal.boolean.false'>
 	| BuildInput<PythonMap, 'literal.boolean.true'>
 	| TailInput<PythonMap, 'literal.boolean.true', 'true'>
-	| PythonMap['nodes']['literal.boolean.true']
+	| NodeInput<PythonMap, 'literal.boolean.true'>
 	| BuildInput<PythonMap, 'literal.ellipsis'>
 	| TailInput<PythonMap, 'literal.ellipsis', 'ellipsis'>
-	| PythonMap['nodes']['literal.ellipsis']
+	| NodeInput<PythonMap, 'literal.ellipsis'>
 	| BuildInput<PythonMap, 'literal.null'>
 	| TailInput<PythonMap, 'literal.null', 'null'>
-	| PythonMap['nodes']['literal.null']
+	| NodeInput<PythonMap, 'literal.null'>
 	| BuildInput<PythonMap, 'literal.number.float'>
 	| TailInput<PythonMap, 'literal.number.float', 'float'>
-	| PythonMap['nodes']['literal.number.float']
+	| NodeInput<PythonMap, 'literal.number.float'>
 	| BuildInput<PythonMap, 'literal.number.float.leading_point'>
 	| TailInput<PythonMap, 'literal.number.float.leading_point', 'leading_point'>
-	| PythonMap['nodes']['literal.number.float.leading_point']
+	| NodeInput<PythonMap, 'literal.number.float.leading_point'>
 	| BuildInput<PythonMap, 'literal.number.float.scientific'>
 	| TailInput<PythonMap, 'literal.number.float.scientific', 'scientific'>
-	| PythonMap['nodes']['literal.number.float.scientific']
+	| NodeInput<PythonMap, 'literal.number.float.scientific'>
 	| BuildInput<PythonMap, 'literal.number.integer'>
 	| TailInput<PythonMap, 'literal.number.integer', 'integer'>
-	| PythonMap['nodes']['literal.number.integer']
+	| NodeInput<PythonMap, 'literal.number.integer'>
 	| BuildInput<PythonMap, 'literal.number.integer.big'>
 	| TailInput<PythonMap, 'literal.number.integer.big', 'big'>
-	| PythonMap['nodes']['literal.number.integer.big']
+	| NodeInput<PythonMap, 'literal.number.integer.big'>
 	| BuildInput<PythonMap, 'literal.number.integer.big.binary'>
 	| TailInput<PythonMap, 'literal.number.integer.big.binary', 'big.binary'>
-	| PythonMap['nodes']['literal.number.integer.big.binary']
+	| NodeInput<PythonMap, 'literal.number.integer.big.binary'>
 	| BuildInput<PythonMap, 'literal.number.integer.big.hex'>
 	| TailInput<PythonMap, 'literal.number.integer.big.hex', 'big.hex'>
-	| PythonMap['nodes']['literal.number.integer.big.hex']
+	| NodeInput<PythonMap, 'literal.number.integer.big.hex'>
 	| BuildInput<PythonMap, 'literal.number.integer.big.octal'>
 	| TailInput<PythonMap, 'literal.number.integer.big.octal', 'big.octal'>
-	| PythonMap['nodes']['literal.number.integer.big.octal']
+	| NodeInput<PythonMap, 'literal.number.integer.big.octal'>
 	| BuildInput<PythonMap, 'literal.number.integer.binary'>
 	| TailInput<PythonMap, 'literal.number.integer.binary', 'integer.binary'>
-	| PythonMap['nodes']['literal.number.integer.binary']
+	| NodeInput<PythonMap, 'literal.number.integer.binary'>
 	| BuildInput<PythonMap, 'literal.number.integer.hex'>
 	| TailInput<PythonMap, 'literal.number.integer.hex', 'integer.hex'>
-	| PythonMap['nodes']['literal.number.integer.hex']
+	| NodeInput<PythonMap, 'literal.number.integer.hex'>
 	| BuildInput<PythonMap, 'literal.number.integer.imaginary'>
 	| TailInput<PythonMap, 'literal.number.integer.imaginary', 'imaginary'>
-	| PythonMap['nodes']['literal.number.integer.imaginary']
+	| NodeInput<PythonMap, 'literal.number.integer.imaginary'>
 	| BuildInput<PythonMap, 'literal.number.integer.octal'>
 	| TailInput<PythonMap, 'literal.number.integer.octal', 'integer.octal'>
-	| PythonMap['nodes']['literal.number.integer.octal']
+	| NodeInput<PythonMap, 'literal.number.integer.octal'>
 	| BuildInput<PythonMap, 'literal.string'>
 	| TailInput<PythonMap, 'literal.string', 'string'>
-	| PythonMap['nodes']['literal.string']
+	| NodeInput<PythonMap, 'literal.string'>
 	| BuildInput<PythonMap, 'literal.string.bytes'>
 	| TailInput<PythonMap, 'literal.string.bytes', 'bytes'>
-	| PythonMap['nodes']['literal.string.bytes']
+	| NodeInput<PythonMap, 'literal.string.bytes'>
 	| BuildInput<PythonMap, 'literal.string.bytes.multiline'>
 	| TailInput<PythonMap, 'literal.string.bytes.multiline', 'bytes.multiline'>
-	| PythonMap['nodes']['literal.string.bytes.multiline']
+	| NodeInput<PythonMap, 'literal.string.bytes.multiline'>
 	| BuildInput<PythonMap, 'literal.string.bytes.raw'>
 	| TailInput<PythonMap, 'literal.string.bytes.raw', 'bytes.raw'>
-	| PythonMap['nodes']['literal.string.bytes.raw']
+	| NodeInput<PythonMap, 'literal.string.bytes.raw'>
 	| BuildInput<PythonMap, 'literal.string.bytes.raw.multiline'>
 	| TailInput<PythonMap, 'literal.string.bytes.raw.multiline', 'bytes.raw.multiline'>
-	| PythonMap['nodes']['literal.string.bytes.raw.multiline']
+	| NodeInput<PythonMap, 'literal.string.bytes.raw.multiline'>
 	| ArmInput<BuildInput<PythonMap, 'literal.string.concatenated'>, literal_string_concatenated$Slots>
 	| ArmInput<TailInput<PythonMap, 'literal.string.concatenated', 'concatenated'>, literal_string_concatenated$Slots>
-	| PythonMap['nodes']['literal.string.concatenated']
+	| NodeInput<PythonMap, 'literal.string.concatenated'>
 	| ArmInput<BuildInput<PythonMap, 'literal.string.interpolated'>, literal_string_interpolated$Slots>
 	| ArmInput<TailInput<PythonMap, 'literal.string.interpolated', 'interpolated'>, literal_string_interpolated$Slots>
-	| PythonMap['nodes']['literal.string.interpolated']
+	| NodeInput<PythonMap, 'literal.string.interpolated'>
 	| ArmInput<BuildInput<PythonMap, 'literal.string.interpolated.deferred'>, literal_string_interpolated_deferred$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'literal.string.interpolated.deferred', 'deferred'>,
 			literal_string_interpolated_deferred$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.deferred']
+	| NodeInput<PythonMap, 'literal.string.interpolated.deferred'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.deferred.multiline'>,
 			literal_string_interpolated_deferred_multiline$Slots
@@ -1611,7 +1625,7 @@ type _I5 =
 			TailInput<PythonMap, 'literal.string.interpolated.deferred.multiline', 'deferred.multiline'>,
 			literal_string_interpolated_deferred_multiline$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.deferred.multiline']
+	| NodeInput<PythonMap, 'literal.string.interpolated.deferred.multiline'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.deferred.raw'>,
 			literal_string_interpolated_deferred_raw$Slots
@@ -1620,7 +1634,7 @@ type _I5 =
 			TailInput<PythonMap, 'literal.string.interpolated.deferred.raw', 'deferred.raw'>,
 			literal_string_interpolated_deferred_raw$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.deferred.raw']
+	| NodeInput<PythonMap, 'literal.string.interpolated.deferred.raw'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.deferred.raw.multiline'>,
 			literal_string_interpolated_deferred_raw_multiline$Slots
@@ -1629,7 +1643,7 @@ type _I5 =
 			TailInput<PythonMap, 'literal.string.interpolated.deferred.raw.multiline', 'deferred.raw.multiline'>,
 			literal_string_interpolated_deferred_raw_multiline$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.deferred.raw.multiline']
+	| NodeInput<PythonMap, 'literal.string.interpolated.deferred.raw.multiline'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.multiline'>,
 			literal_string_interpolated_multiline$Slots
@@ -1638,13 +1652,13 @@ type _I5 =
 			TailInput<PythonMap, 'literal.string.interpolated.multiline', 'interpolated.multiline'>,
 			literal_string_interpolated_multiline$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.multiline']
+	| NodeInput<PythonMap, 'literal.string.interpolated.multiline'>
 	| ArmInput<BuildInput<PythonMap, 'literal.string.interpolated.raw'>, literal_string_interpolated_raw$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'literal.string.interpolated.raw', 'interpolated.raw'>,
 			literal_string_interpolated_raw$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.raw']
+	| NodeInput<PythonMap, 'literal.string.interpolated.raw'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.raw.multiline'>,
 			literal_string_interpolated_raw_multiline$Slots
@@ -1653,70 +1667,70 @@ type _I5 =
 			TailInput<PythonMap, 'literal.string.interpolated.raw.multiline', 'interpolated.raw.multiline'>,
 			literal_string_interpolated_raw_multiline$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.raw.multiline']
+	| NodeInput<PythonMap, 'literal.string.interpolated.raw.multiline'>
 	| BuildInput<PythonMap, 'literal.string.multiline'>
 	| TailInput<PythonMap, 'literal.string.multiline', 'string.multiline'>
-	| PythonMap['nodes']['literal.string.multiline']
+	| NodeInput<PythonMap, 'literal.string.multiline'>
 	| BuildInput<PythonMap, 'literal.string.raw'>
 	| TailInput<PythonMap, 'literal.string.raw', 'string.raw'>
-	| PythonMap['nodes']['literal.string.raw']
+	| NodeInput<PythonMap, 'literal.string.raw'>
 	| BuildInput<PythonMap, 'literal.string.raw.multiline'>
 	| TailInput<PythonMap, 'literal.string.raw.multiline', 'string.raw.multiline'>
-	| PythonMap['nodes']['literal.string.raw.multiline']
+	| NodeInput<PythonMap, 'literal.string.raw.multiline'>
 	| BuildInput<PythonMap, 'literal.string.unicode'>
 	| TailInput<PythonMap, 'literal.string.unicode', 'unicode'>
-	| PythonMap['nodes']['literal.string.unicode']
+	| NodeInput<PythonMap, 'literal.string.unicode'>
 	| ArmInput<BuildInput<PythonMap, 'statement.assert'>, statement_assert$Slots>
 	| ArmInput<TailInput<PythonMap, 'statement.assert', 'assert'>, statement_assert$Slots>
-	| PythonMap['nodes']['statement.assert']
+	| NodeInput<PythonMap, 'statement.assert'>
 	| ArmInput<BuildInput<PythonMap, 'statement.delete'>, statement_delete$Slots>
 	| ArmInput<TailInput<PythonMap, 'statement.delete', 'delete'>, statement_delete$Slots>
-	| PythonMap['nodes']['statement.delete']
+	| NodeInput<PythonMap, 'statement.delete'>
 	| ArmInput<BuildInput<PythonMap, 'statement.exec'>, statement_exec$Slots>
 	| ArmInput<TailInput<PythonMap, 'statement.exec', 'exec'>, statement_exec$Slots>
-	| PythonMap['nodes']['statement.exec']
+	| NodeInput<PythonMap, 'statement.exec'>
 	| BuildInput<PythonMap, 'statement.global'>
 	| TailInput<PythonMap, 'statement.global', 'global'>
-	| PythonMap['nodes']['statement.global']
+	| NodeInput<PythonMap, 'statement.global'>
 	| ArmInput<BuildInput<PythonMap, 'statement.if'>, statement_if$Slots>
 	| ArmInput<TailInput<PythonMap, 'statement.if', 'if'>, statement_if$Slots>
-	| PythonMap['nodes']['statement.if']
+	| NodeInput<PythonMap, 'statement.if'>
 	| ArmInput<BuildInput<PythonMap, 'statement.import'>, statement_import$Slots>
 	| ArmInput<TailInput<PythonMap, 'statement.import', 'import'>, statement_import$Slots>
-	| PythonMap['nodes']['statement.import']
+	| NodeInput<PythonMap, 'statement.import'>
 	| ArmInput<BuildInput<PythonMap, 'statement.import.from'>, statement_import_from$Slots>
 	| ArmInput<TailInput<PythonMap, 'statement.import.from', 'from'>, statement_import_from$Slots>
-	| PythonMap['nodes']['statement.import.from']
+	| NodeInput<PythonMap, 'statement.import.from'>
 	| ArmInput<BuildInput<PythonMap, 'statement.import.future'>, statement_import_future$Slots>
 	| ArmInput<TailInput<PythonMap, 'statement.import.future', 'future'>, statement_import_future$Slots>
-	| PythonMap['nodes']['statement.import.future']
+	| NodeInput<PythonMap, 'statement.import.future'>
 	| ArmInput<BuildInput<PythonMap, 'statement.loop.for_each'>, statement_loop_for_each$Slots>
 	| ArmInput<TailInput<PythonMap, 'statement.loop.for_each', 'for_each'>, statement_loop_for_each$Slots>
-	| PythonMap['nodes']['statement.loop.for_each']
+	| NodeInput<PythonMap, 'statement.loop.for_each'>
 	| ArmInput<BuildInput<PythonMap, 'statement.loop.while'>, statement_loop_while$Slots>
 	| ArmInput<TailInput<PythonMap, 'statement.loop.while', 'while'>, statement_loop_while$Slots>
-	| PythonMap['nodes']['statement.loop.while']
+	| NodeInput<PythonMap, 'statement.loop.while'>
 	| ArmInput<BuildInput<PythonMap, 'statement.match'>, statement_match$Slots>
 	| ArmInput<TailInput<PythonMap, 'statement.match', 'match'>, statement_match$Slots>
-	| PythonMap['nodes']['statement.match']
+	| NodeInput<PythonMap, 'statement.match'>
 	| BuildInput<PythonMap, 'statement.nonlocal'>
 	| TailInput<PythonMap, 'statement.nonlocal', 'nonlocal'>
-	| PythonMap['nodes']['statement.nonlocal']
+	| NodeInput<PythonMap, 'statement.nonlocal'>
 	| ArmInput<BuildInput<PythonMap, 'statement.print'>, statement_print$Slots>
 	| ArmInput<TailInput<PythonMap, 'statement.print', 'print'>, statement_print$Slots>
-	| PythonMap['nodes']['statement.print']
+	| NodeInput<PythonMap, 'statement.print'>
 	| ArmInput<BuildInput<PythonMap, 'statement.resource'>, statement_resource$Slots>
 	| ArmInput<TailInput<PythonMap, 'statement.resource', 'resource'>, statement_resource$Slots>
-	| PythonMap['nodes']['statement.resource']
+	| NodeInput<PythonMap, 'statement.resource'>
 	| ArmInput<BuildInput<PythonMap, 'statement.return'>, statement_return$Slots>
 	| ArmInput<TailInput<PythonMap, 'statement.return', 'return'>, statement_return$Slots>
-	| PythonMap['nodes']['statement.return']
+	| NodeInput<PythonMap, 'statement.return'>
 	| ArmInput<BuildInput<PythonMap, 'statement.throw'>, statement_throw$Slots>
 	| ArmInput<TailInput<PythonMap, 'statement.throw', 'throw'>, statement_throw$Slots>
-	| PythonMap['nodes']['statement.throw']
+	| NodeInput<PythonMap, 'statement.throw'>
 	| ArmInput<BuildInput<PythonMap, 'statement.try'>, statement_try$Slots>
 	| ArmInput<TailInput<PythonMap, 'statement.try', 'try'>, statement_try$Slots>
-	| PythonMap['nodes']['statement.try'];
+	| NodeInput<PythonMap, 'statement.try'>;
 type _I6 =
 	| Text<PythonMap, 'identifier.simple'>
 	| Text<PythonMap, 'literal.number.integer'>
@@ -1726,16 +1740,16 @@ type _I6 =
 	| true
 	| ArmInput<BuildInput<PythonMap, 'expression.await'>, expression_await$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.await', 'await'>, expression_await$Slots>
-	| PythonMap['nodes']['expression.await']
+	| NodeInput<PythonMap, 'expression.await'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.arithmetic.add'>, expression_binary_arithmetic_add$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.arithmetic.add', 'add'>, expression_binary_arithmetic_add$Slots>
-	| PythonMap['nodes']['expression.binary.arithmetic.add']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.add'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.arithmetic.divide'>, expression_binary_arithmetic_divide$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.arithmetic.divide', 'divide'>,
 			expression_binary_arithmetic_divide$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.arithmetic.divide']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.divide'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.arithmetic.exponent'>,
 			expression_binary_arithmetic_exponent$Slots
@@ -1744,7 +1758,7 @@ type _I6 =
 			TailInput<PythonMap, 'expression.binary.arithmetic.exponent', 'exponent'>,
 			expression_binary_arithmetic_exponent$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.arithmetic.exponent']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.exponent'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.arithmetic.floor_divide'>,
 			expression_binary_arithmetic_floor_divide$Slots
@@ -1753,13 +1767,13 @@ type _I6 =
 			TailInput<PythonMap, 'expression.binary.arithmetic.floor_divide', 'floor_divide'>,
 			expression_binary_arithmetic_floor_divide$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.arithmetic.floor_divide']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.floor_divide'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.arithmetic.modulo'>, expression_binary_arithmetic_modulo$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.arithmetic.modulo', 'modulo'>,
 			expression_binary_arithmetic_modulo$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.arithmetic.modulo']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.modulo'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.arithmetic.multiply'>,
 			expression_binary_arithmetic_multiply$Slots
@@ -1768,7 +1782,7 @@ type _I6 =
 			TailInput<PythonMap, 'expression.binary.arithmetic.multiply', 'multiply'>,
 			expression_binary_arithmetic_multiply$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.arithmetic.multiply']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.multiply'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.arithmetic.subtract'>,
 			expression_binary_arithmetic_subtract$Slots
@@ -1777,34 +1791,34 @@ type _I6 =
 			TailInput<PythonMap, 'expression.binary.arithmetic.subtract', 'subtract'>,
 			expression_binary_arithmetic_subtract$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.arithmetic.subtract']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.subtract'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.bitwise.and'>, expression_binary_bitwise_and$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.bitwise.and', 'bitwise.and'>, expression_binary_bitwise_and$Slots>
-	| PythonMap['nodes']['expression.binary.bitwise.and']
+	| NodeInput<PythonMap, 'expression.binary.bitwise.and'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.bitwise.or'>, expression_binary_bitwise_or$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.bitwise.or', 'bitwise.or'>, expression_binary_bitwise_or$Slots>
-	| PythonMap['nodes']['expression.binary.bitwise.or']
+	| NodeInput<PythonMap, 'expression.binary.bitwise.or'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.bitwise.xor'>, expression_binary_bitwise_xor$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.bitwise.xor', 'xor'>, expression_binary_bitwise_xor$Slots>
-	| PythonMap['nodes']['expression.binary.bitwise.xor']
+	| NodeInput<PythonMap, 'expression.binary.bitwise.xor'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.comparison.chain'>, expression_binary_comparison_chain$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.comparison.chain', 'chain'>,
 			expression_binary_comparison_chain$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.comparison.chain']
+	| NodeInput<PythonMap, 'expression.binary.comparison.chain'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.comparison.equal'>, expression_binary_comparison_equal$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.comparison.equal', 'equal'>,
 			expression_binary_comparison_equal$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.comparison.equal']
+	| NodeInput<PythonMap, 'expression.binary.comparison.equal'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.comparison.greater'>, expression_binary_comparison_greater$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.comparison.greater', 'greater'>,
 			expression_binary_comparison_greater$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.comparison.greater']
+	| NodeInput<PythonMap, 'expression.binary.comparison.greater'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.comparison.greater_equal'>,
 			expression_binary_comparison_greater_equal$Slots
@@ -1813,10 +1827,10 @@ type _I6 =
 			TailInput<PythonMap, 'expression.binary.comparison.greater_equal', 'greater_equal'>,
 			expression_binary_comparison_greater_equal$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.comparison.greater_equal']
+	| NodeInput<PythonMap, 'expression.binary.comparison.greater_equal'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.comparison.less'>, expression_binary_comparison_less$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.comparison.less', 'less'>, expression_binary_comparison_less$Slots>
-	| PythonMap['nodes']['expression.binary.comparison.less']
+	| NodeInput<PythonMap, 'expression.binary.comparison.less'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.comparison.less_equal'>,
 			expression_binary_comparison_less_equal$Slots
@@ -1825,7 +1839,7 @@ type _I6 =
 			TailInput<PythonMap, 'expression.binary.comparison.less_equal', 'less_equal'>,
 			expression_binary_comparison_less_equal$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.comparison.less_equal']
+	| NodeInput<PythonMap, 'expression.binary.comparison.less_equal'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.comparison.not_equal'>,
 			expression_binary_comparison_not_equal$Slots
@@ -1834,7 +1848,7 @@ type _I6 =
 			TailInput<PythonMap, 'expression.binary.comparison.not_equal', 'not_equal'>,
 			expression_binary_comparison_not_equal$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.comparison.not_equal']
+	| NodeInput<PythonMap, 'expression.binary.comparison.not_equal'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.comparison.not_equal.legacy'>,
 			expression_binary_comparison_not_equal_legacy$Slots
@@ -1843,183 +1857,183 @@ type _I6 =
 			TailInput<PythonMap, 'expression.binary.comparison.not_equal.legacy', 'legacy'>,
 			expression_binary_comparison_not_equal_legacy$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.comparison.not_equal.legacy']
+	| NodeInput<PythonMap, 'expression.binary.comparison.not_equal.legacy'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.identity.is'>, expression_binary_identity_is$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.identity.is', 'is'>, expression_binary_identity_is$Slots>
-	| PythonMap['nodes']['expression.binary.identity.is']
+	| NodeInput<PythonMap, 'expression.binary.identity.is'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.identity.is_not'>, expression_binary_identity_is_not$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.identity.is_not', 'is_not'>,
 			expression_binary_identity_is_not$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.identity.is_not']
+	| NodeInput<PythonMap, 'expression.binary.identity.is_not'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.logical.and'>, expression_binary_logical_and$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.logical.and', 'logical.and'>, expression_binary_logical_and$Slots>
-	| PythonMap['nodes']['expression.binary.logical.and']
+	| NodeInput<PythonMap, 'expression.binary.logical.and'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.logical.or'>, expression_binary_logical_or$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.logical.or', 'logical.or'>, expression_binary_logical_or$Slots>
-	| PythonMap['nodes']['expression.binary.logical.or']
+	| NodeInput<PythonMap, 'expression.binary.logical.or'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.matrix_multiply'>, expression_binary_matrix_multiply$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.matrix_multiply', 'matrix_multiply'>,
 			expression_binary_matrix_multiply$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.matrix_multiply']
+	| NodeInput<PythonMap, 'expression.binary.matrix_multiply'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.membership.in'>, expression_binary_membership_in$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.membership.in', 'in'>, expression_binary_membership_in$Slots>
-	| PythonMap['nodes']['expression.binary.membership.in']
+	| NodeInput<PythonMap, 'expression.binary.membership.in'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.membership.not_in'>, expression_binary_membership_not_in$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.membership.not_in', 'not_in'>,
 			expression_binary_membership_not_in$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.membership.not_in']
+	| NodeInput<PythonMap, 'expression.binary.membership.not_in'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.shift.left'>, expression_binary_shift_left$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.shift.left', 'left'>, expression_binary_shift_left$Slots>
-	| PythonMap['nodes']['expression.binary.shift.left']
+	| NodeInput<PythonMap, 'expression.binary.shift.left'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.shift.right'>, expression_binary_shift_right$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.shift.right', 'right'>, expression_binary_shift_right$Slots>
-	| PythonMap['nodes']['expression.binary.shift.right']
+	| NodeInput<PythonMap, 'expression.binary.shift.right'>
 	| ArmInput<BuildInput<PythonMap, 'expression.call'>, expression_call$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.call', 'call'>, expression_call$Slots>
-	| PythonMap['nodes']['expression.call']
+	| NodeInput<PythonMap, 'expression.call'>
 	| ArmInput<BuildInput<PythonMap, 'expression.call.member'>, expression_call_member$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.call.member', 'call.member'>, expression_call_member$Slots>
-	| PythonMap['nodes']['expression.call.member']
+	| NodeInput<PythonMap, 'expression.call.member'>
 	| ArmInput<BuildInput<PythonMap, 'expression.collection.list'>, expression_collection_list$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.collection.list', 'collection.list'>, expression_collection_list$Slots>
-	| PythonMap['nodes']['expression.collection.list']
+	| NodeInput<PythonMap, 'expression.collection.list'>
 	| ArmInput<BuildInput<PythonMap, 'expression.collection.map'>, expression_collection_map$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.collection.map', 'collection.map'>, expression_collection_map$Slots>
-	| PythonMap['nodes']['expression.collection.map']
+	| NodeInput<PythonMap, 'expression.collection.map'>
 	| ArmInput<BuildInput<PythonMap, 'expression.collection.set'>, expression_collection_set$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.collection.set', 'collection.set'>, expression_collection_set$Slots>
-	| PythonMap['nodes']['expression.collection.set']
+	| NodeInput<PythonMap, 'expression.collection.set'>
 	| ArmInput<BuildInput<PythonMap, 'expression.collection.tuple'>, expression_collection_tuple$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.collection.tuple', 'tuple'>, expression_collection_tuple$Slots>
-	| PythonMap['nodes']['expression.collection.tuple']
+	| NodeInput<PythonMap, 'expression.collection.tuple'>
 	| ArmInput<BuildInput<PythonMap, 'expression.comprehension.generator'>, expression_comprehension_generator$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.comprehension.generator', 'generator'>,
 			expression_comprehension_generator$Slots
 	  >
-	| PythonMap['nodes']['expression.comprehension.generator']
+	| NodeInput<PythonMap, 'expression.comprehension.generator'>
 	| ArmInput<BuildInput<PythonMap, 'expression.comprehension.list'>, expression_comprehension_list$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.comprehension.list', 'comprehension.list'>,
 			expression_comprehension_list$Slots
 	  >
-	| PythonMap['nodes']['expression.comprehension.list']
+	| NodeInput<PythonMap, 'expression.comprehension.list'>
 	| ArmInput<BuildInput<PythonMap, 'expression.comprehension.map'>, expression_comprehension_map$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.comprehension.map', 'comprehension.map'>,
 			expression_comprehension_map$Slots
 	  >
-	| PythonMap['nodes']['expression.comprehension.map']
+	| NodeInput<PythonMap, 'expression.comprehension.map'>
 	| ArmInput<BuildInput<PythonMap, 'expression.comprehension.set'>, expression_comprehension_set$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.comprehension.set', 'comprehension.set'>,
 			expression_comprehension_set$Slots
 	  >
-	| PythonMap['nodes']['expression.comprehension.set']
+	| NodeInput<PythonMap, 'expression.comprehension.set'>
 	| ArmInput<BuildInput<PythonMap, 'expression.member'>, expression_member$Slots>
-	| PythonMap['nodes']['expression.member']
+	| NodeInput<PythonMap, 'expression.member'>
 	| ArmInput<BuildInput<PythonMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
-	| PythonMap['nodes']['expression.parenthesized']
+	| NodeInput<PythonMap, 'expression.parenthesized'>
 	| ArmInput<BuildInput<PythonMap, 'expression.subscript'>, expression_subscript$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
-	| PythonMap['nodes']['expression.subscript']
+	| NodeInput<PythonMap, 'expression.subscript'>
 	| ArmInput<BuildInput<PythonMap, 'expression.unary.bitwise_not'>, expression_unary_bitwise_not$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.unary.bitwise_not', 'bitwise_not'>, expression_unary_bitwise_not$Slots>
-	| PythonMap['nodes']['expression.unary.bitwise_not']
+	| NodeInput<PythonMap, 'expression.unary.bitwise_not'>
 	| ArmInput<BuildInput<PythonMap, 'expression.unary.negation'>, expression_unary_negation$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.unary.negation', 'negation'>, expression_unary_negation$Slots>
-	| PythonMap['nodes']['expression.unary.negation']
+	| NodeInput<PythonMap, 'expression.unary.negation'>
 	| ArmInput<BuildInput<PythonMap, 'expression.unary.not'>, expression_unary_not$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.unary.not', 'not'>, expression_unary_not$Slots>
-	| PythonMap['nodes']['expression.unary.not']
+	| NodeInput<PythonMap, 'expression.unary.not'>
 	| ArmInput<BuildInput<PythonMap, 'expression.unary.plus'>, expression_unary_plus$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.unary.plus', 'plus'>, expression_unary_plus$Slots>
-	| PythonMap['nodes']['expression.unary.plus']
+	| NodeInput<PythonMap, 'expression.unary.plus'>
 	| BuildInput<PythonMap, 'identifier.simple'>
 	| TailInput<PythonMap, 'identifier.simple', 'simple' | 'identifier'>
-	| PythonMap['nodes']['identifier.simple']
+	| NodeInput<PythonMap, 'identifier.simple'>
 	| BuildInput<PythonMap, 'literal.boolean.false'>
 	| TailInput<PythonMap, 'literal.boolean.false', 'false'>
-	| PythonMap['nodes']['literal.boolean.false']
+	| NodeInput<PythonMap, 'literal.boolean.false'>
 	| BuildInput<PythonMap, 'literal.boolean.true'>
 	| TailInput<PythonMap, 'literal.boolean.true', 'true'>
-	| PythonMap['nodes']['literal.boolean.true']
+	| NodeInput<PythonMap, 'literal.boolean.true'>
 	| BuildInput<PythonMap, 'literal.ellipsis'>
 	| TailInput<PythonMap, 'literal.ellipsis', 'ellipsis'>
-	| PythonMap['nodes']['literal.ellipsis']
+	| NodeInput<PythonMap, 'literal.ellipsis'>
 	| BuildInput<PythonMap, 'literal.null'>
 	| TailInput<PythonMap, 'literal.null', 'null'>
-	| PythonMap['nodes']['literal.null']
+	| NodeInput<PythonMap, 'literal.null'>
 	| BuildInput<PythonMap, 'literal.number.float'>
 	| TailInput<PythonMap, 'literal.number.float', 'float'>
-	| PythonMap['nodes']['literal.number.float']
+	| NodeInput<PythonMap, 'literal.number.float'>
 	| BuildInput<PythonMap, 'literal.number.float.leading_point'>
 	| TailInput<PythonMap, 'literal.number.float.leading_point', 'leading_point'>
-	| PythonMap['nodes']['literal.number.float.leading_point']
+	| NodeInput<PythonMap, 'literal.number.float.leading_point'>
 	| BuildInput<PythonMap, 'literal.number.float.scientific'>
 	| TailInput<PythonMap, 'literal.number.float.scientific', 'scientific'>
-	| PythonMap['nodes']['literal.number.float.scientific']
+	| NodeInput<PythonMap, 'literal.number.float.scientific'>
 	| BuildInput<PythonMap, 'literal.number.integer'>
 	| TailInput<PythonMap, 'literal.number.integer', 'integer'>
-	| PythonMap['nodes']['literal.number.integer']
+	| NodeInput<PythonMap, 'literal.number.integer'>
 	| BuildInput<PythonMap, 'literal.number.integer.big'>
 	| TailInput<PythonMap, 'literal.number.integer.big', 'big'>
-	| PythonMap['nodes']['literal.number.integer.big']
+	| NodeInput<PythonMap, 'literal.number.integer.big'>
 	| BuildInput<PythonMap, 'literal.number.integer.big.binary'>
 	| TailInput<PythonMap, 'literal.number.integer.big.binary', 'big.binary'>
-	| PythonMap['nodes']['literal.number.integer.big.binary']
+	| NodeInput<PythonMap, 'literal.number.integer.big.binary'>
 	| BuildInput<PythonMap, 'literal.number.integer.big.hex'>
 	| TailInput<PythonMap, 'literal.number.integer.big.hex', 'big.hex'>
-	| PythonMap['nodes']['literal.number.integer.big.hex']
+	| NodeInput<PythonMap, 'literal.number.integer.big.hex'>
 	| BuildInput<PythonMap, 'literal.number.integer.big.octal'>
 	| TailInput<PythonMap, 'literal.number.integer.big.octal', 'big.octal'>
-	| PythonMap['nodes']['literal.number.integer.big.octal']
+	| NodeInput<PythonMap, 'literal.number.integer.big.octal'>
 	| BuildInput<PythonMap, 'literal.number.integer.binary'>
 	| TailInput<PythonMap, 'literal.number.integer.binary', 'integer.binary'>
-	| PythonMap['nodes']['literal.number.integer.binary']
+	| NodeInput<PythonMap, 'literal.number.integer.binary'>
 	| BuildInput<PythonMap, 'literal.number.integer.hex'>
 	| TailInput<PythonMap, 'literal.number.integer.hex', 'integer.hex'>
-	| PythonMap['nodes']['literal.number.integer.hex']
+	| NodeInput<PythonMap, 'literal.number.integer.hex'>
 	| BuildInput<PythonMap, 'literal.number.integer.imaginary'>
 	| TailInput<PythonMap, 'literal.number.integer.imaginary', 'imaginary'>
-	| PythonMap['nodes']['literal.number.integer.imaginary']
+	| NodeInput<PythonMap, 'literal.number.integer.imaginary'>
 	| BuildInput<PythonMap, 'literal.number.integer.octal'>
 	| TailInput<PythonMap, 'literal.number.integer.octal', 'integer.octal'>
-	| PythonMap['nodes']['literal.number.integer.octal']
+	| NodeInput<PythonMap, 'literal.number.integer.octal'>
 	| BuildInput<PythonMap, 'literal.string'>
 	| TailInput<PythonMap, 'literal.string', 'string'>
-	| PythonMap['nodes']['literal.string']
+	| NodeInput<PythonMap, 'literal.string'>
 	| BuildInput<PythonMap, 'literal.string.bytes'>
 	| TailInput<PythonMap, 'literal.string.bytes', 'bytes'>
-	| PythonMap['nodes']['literal.string.bytes']
+	| NodeInput<PythonMap, 'literal.string.bytes'>
 	| BuildInput<PythonMap, 'literal.string.bytes.multiline'>
 	| TailInput<PythonMap, 'literal.string.bytes.multiline', 'bytes.multiline'>
-	| PythonMap['nodes']['literal.string.bytes.multiline']
+	| NodeInput<PythonMap, 'literal.string.bytes.multiline'>
 	| BuildInput<PythonMap, 'literal.string.bytes.raw'>
 	| TailInput<PythonMap, 'literal.string.bytes.raw', 'bytes.raw'>
-	| PythonMap['nodes']['literal.string.bytes.raw']
+	| NodeInput<PythonMap, 'literal.string.bytes.raw'>
 	| BuildInput<PythonMap, 'literal.string.bytes.raw.multiline'>
 	| TailInput<PythonMap, 'literal.string.bytes.raw.multiline', 'bytes.raw.multiline'>
-	| PythonMap['nodes']['literal.string.bytes.raw.multiline']
+	| NodeInput<PythonMap, 'literal.string.bytes.raw.multiline'>
 	| ArmInput<BuildInput<PythonMap, 'literal.string.concatenated'>, literal_string_concatenated$Slots>
 	| ArmInput<TailInput<PythonMap, 'literal.string.concatenated', 'concatenated'>, literal_string_concatenated$Slots>
-	| PythonMap['nodes']['literal.string.concatenated']
+	| NodeInput<PythonMap, 'literal.string.concatenated'>
 	| ArmInput<BuildInput<PythonMap, 'literal.string.interpolated'>, literal_string_interpolated$Slots>
 	| ArmInput<TailInput<PythonMap, 'literal.string.interpolated', 'interpolated'>, literal_string_interpolated$Slots>
-	| PythonMap['nodes']['literal.string.interpolated']
+	| NodeInput<PythonMap, 'literal.string.interpolated'>
 	| ArmInput<BuildInput<PythonMap, 'literal.string.interpolated.deferred'>, literal_string_interpolated_deferred$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'literal.string.interpolated.deferred', 'deferred'>,
 			literal_string_interpolated_deferred$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.deferred']
+	| NodeInput<PythonMap, 'literal.string.interpolated.deferred'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.deferred.multiline'>,
 			literal_string_interpolated_deferred_multiline$Slots
@@ -2028,7 +2042,7 @@ type _I6 =
 			TailInput<PythonMap, 'literal.string.interpolated.deferred.multiline', 'deferred.multiline'>,
 			literal_string_interpolated_deferred_multiline$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.deferred.multiline']
+	| NodeInput<PythonMap, 'literal.string.interpolated.deferred.multiline'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.deferred.raw'>,
 			literal_string_interpolated_deferred_raw$Slots
@@ -2037,7 +2051,7 @@ type _I6 =
 			TailInput<PythonMap, 'literal.string.interpolated.deferred.raw', 'deferred.raw'>,
 			literal_string_interpolated_deferred_raw$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.deferred.raw']
+	| NodeInput<PythonMap, 'literal.string.interpolated.deferred.raw'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.deferred.raw.multiline'>,
 			literal_string_interpolated_deferred_raw_multiline$Slots
@@ -2046,7 +2060,7 @@ type _I6 =
 			TailInput<PythonMap, 'literal.string.interpolated.deferred.raw.multiline', 'deferred.raw.multiline'>,
 			literal_string_interpolated_deferred_raw_multiline$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.deferred.raw.multiline']
+	| NodeInput<PythonMap, 'literal.string.interpolated.deferred.raw.multiline'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.multiline'>,
 			literal_string_interpolated_multiline$Slots
@@ -2055,13 +2069,13 @@ type _I6 =
 			TailInput<PythonMap, 'literal.string.interpolated.multiline', 'interpolated.multiline'>,
 			literal_string_interpolated_multiline$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.multiline']
+	| NodeInput<PythonMap, 'literal.string.interpolated.multiline'>
 	| ArmInput<BuildInput<PythonMap, 'literal.string.interpolated.raw'>, literal_string_interpolated_raw$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'literal.string.interpolated.raw', 'interpolated.raw'>,
 			literal_string_interpolated_raw$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.raw']
+	| NodeInput<PythonMap, 'literal.string.interpolated.raw'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.raw.multiline'>,
 			literal_string_interpolated_raw_multiline$Slots
@@ -2070,30 +2084,30 @@ type _I6 =
 			TailInput<PythonMap, 'literal.string.interpolated.raw.multiline', 'interpolated.raw.multiline'>,
 			literal_string_interpolated_raw_multiline$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.raw.multiline']
+	| NodeInput<PythonMap, 'literal.string.interpolated.raw.multiline'>
 	| BuildInput<PythonMap, 'literal.string.multiline'>
 	| TailInput<PythonMap, 'literal.string.multiline', 'string.multiline'>
-	| PythonMap['nodes']['literal.string.multiline']
+	| NodeInput<PythonMap, 'literal.string.multiline'>
 	| BuildInput<PythonMap, 'literal.string.raw'>
 	| TailInput<PythonMap, 'literal.string.raw', 'string.raw'>
-	| PythonMap['nodes']['literal.string.raw']
+	| NodeInput<PythonMap, 'literal.string.raw'>
 	| BuildInput<PythonMap, 'literal.string.raw.multiline'>
 	| TailInput<PythonMap, 'literal.string.raw.multiline', 'string.raw.multiline'>
-	| PythonMap['nodes']['literal.string.raw.multiline']
+	| NodeInput<PythonMap, 'literal.string.raw.multiline'>
 	| BuildInput<PythonMap, 'literal.string.unicode'>
 	| TailInput<PythonMap, 'literal.string.unicode', 'unicode'>
-	| PythonMap['nodes']['literal.string.unicode'];
+	| NodeInput<PythonMap, 'literal.string.unicode'>;
 type _I7 =
 	| Text<PythonMap, 'identifier.simple'>
 	| ArmInput<BuildInput<PythonMap, 'expression.member'>, expression_member$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.member', 'member'>, expression_member$Slots>
-	| PythonMap['nodes']['expression.member']
+	| NodeInput<PythonMap, 'expression.member'>
 	| ArmInput<BuildInput<PythonMap, 'expression.subscript'>, expression_subscript$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
-	| PythonMap['nodes']['expression.subscript']
+	| NodeInput<PythonMap, 'expression.subscript'>
 	| BuildInput<PythonMap, 'identifier.simple'>
 	| TailInput<PythonMap, 'identifier.simple', 'simple' | 'identifier'>
-	| PythonMap['nodes']['identifier.simple']
+	| NodeInput<PythonMap, 'identifier.simple'>
 	| ArmInput<BuildInput<PythonMap, 'pattern.element.spread', 'list_splat_pattern'>, pattern_element_spread$208$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'pattern.element.spread', 'spread', 'list_splat_pattern'>,
@@ -2107,7 +2121,7 @@ type _I7 =
 			TailInput<PythonMap, 'pattern.expression.collection.list', 'list', 'list_pattern'>,
 			pattern_expression_collection_list$205$Slots
 	  >
-	| PythonMap['nodes']['pattern.expression.collection.list']
+	| NodeInput<PythonMap, 'pattern.expression.collection.list'>
 	| ArmInput<
 			BuildInput<PythonMap, 'pattern.expression.collection.tuple', 'tuple_pattern'>,
 			pattern_expression_collection_tuple$204$Slots
@@ -2116,7 +2130,7 @@ type _I7 =
 			TailInput<PythonMap, 'pattern.expression.collection.tuple', 'tuple', 'tuple_pattern'>,
 			pattern_expression_collection_tuple$204$Slots
 	  >
-	| PythonMap['nodes']['pattern.expression.collection.tuple']
+	| NodeInput<PythonMap, 'pattern.expression.collection.tuple'>
 	| ArmInput<
 			BuildInput<PythonMap, 'pattern.expression.collection.tuple.bare', 'pattern_list'>,
 			pattern_expression_collection_tuple_bare$Slots
@@ -2133,10 +2147,10 @@ type _I7 =
 			TailInput<PythonMap, 'pattern.expression.parenthesized', 'parenthesized', 'parenthesized_pattern'>,
 			pattern_expression_parenthesized$Slots
 	  >
-	| PythonMap['nodes']['pattern.expression.parenthesized'];
+	| NodeInput<PythonMap, 'pattern.expression.parenthesized'>;
 type _I8 =
 	| ArmInput<PathInput<PythonMap, 'identifier.qualified', never, 'dotted_name'>, identifier_qualified$Slots>
-	| PythonMap['nodes']['identifier.qualified'];
+	| NodeInput<PythonMap, 'identifier.qualified'>;
 type _I9 =
 	| Text<PythonMap, 'identifier.simple'>
 	| Text<PythonMap, 'literal.number.integer'>
@@ -2146,25 +2160,25 @@ type _I9 =
 	| true
 	| ArmInput<BuildInput<PythonMap, 'declaration.constant'>, declaration_constant$Slots>
 	| ArmInput<TailInput<PythonMap, 'declaration.constant', 'constant'>, declaration_constant$Slots>
-	| PythonMap['nodes']['declaration.constant']
+	| NodeInput<PythonMap, 'declaration.constant'>
 	| ArmInput<BuildInput<PythonMap, 'declaration.variable'>, declaration_variable$Slots>
 	| ArmInput<TailInput<PythonMap, 'declaration.variable', 'variable'>, declaration_variable$Slots>
-	| PythonMap['nodes']['declaration.variable']
+	| NodeInput<PythonMap, 'declaration.variable'>
 	| ArmInput<BuildInput<PythonMap, 'expression.assignment'>, expression_assignment$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.assignment', 'assignment'>, expression_assignment$Slots>
-	| PythonMap['nodes']['expression.assignment']
+	| NodeInput<PythonMap, 'expression.assignment'>
 	| ArmInput<BuildInput<PythonMap, 'expression.await'>, expression_await$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.await', 'await'>, expression_await$Slots>
-	| PythonMap['nodes']['expression.await']
+	| NodeInput<PythonMap, 'expression.await'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.arithmetic.add'>, expression_binary_arithmetic_add$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.arithmetic.add', 'add'>, expression_binary_arithmetic_add$Slots>
-	| PythonMap['nodes']['expression.binary.arithmetic.add']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.add'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.arithmetic.divide'>, expression_binary_arithmetic_divide$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.arithmetic.divide', 'divide'>,
 			expression_binary_arithmetic_divide$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.arithmetic.divide']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.divide'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.arithmetic.exponent'>,
 			expression_binary_arithmetic_exponent$Slots
@@ -2173,7 +2187,7 @@ type _I9 =
 			TailInput<PythonMap, 'expression.binary.arithmetic.exponent', 'exponent'>,
 			expression_binary_arithmetic_exponent$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.arithmetic.exponent']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.exponent'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.arithmetic.floor_divide'>,
 			expression_binary_arithmetic_floor_divide$Slots
@@ -2182,13 +2196,13 @@ type _I9 =
 			TailInput<PythonMap, 'expression.binary.arithmetic.floor_divide', 'floor_divide'>,
 			expression_binary_arithmetic_floor_divide$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.arithmetic.floor_divide']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.floor_divide'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.arithmetic.modulo'>, expression_binary_arithmetic_modulo$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.arithmetic.modulo', 'modulo'>,
 			expression_binary_arithmetic_modulo$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.arithmetic.modulo']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.modulo'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.arithmetic.multiply'>,
 			expression_binary_arithmetic_multiply$Slots
@@ -2197,7 +2211,7 @@ type _I9 =
 			TailInput<PythonMap, 'expression.binary.arithmetic.multiply', 'multiply'>,
 			expression_binary_arithmetic_multiply$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.arithmetic.multiply']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.multiply'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.arithmetic.subtract'>,
 			expression_binary_arithmetic_subtract$Slots
@@ -2206,34 +2220,34 @@ type _I9 =
 			TailInput<PythonMap, 'expression.binary.arithmetic.subtract', 'subtract'>,
 			expression_binary_arithmetic_subtract$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.arithmetic.subtract']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.subtract'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.bitwise.and'>, expression_binary_bitwise_and$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.bitwise.and', 'bitwise.and'>, expression_binary_bitwise_and$Slots>
-	| PythonMap['nodes']['expression.binary.bitwise.and']
+	| NodeInput<PythonMap, 'expression.binary.bitwise.and'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.bitwise.or'>, expression_binary_bitwise_or$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.bitwise.or', 'bitwise.or'>, expression_binary_bitwise_or$Slots>
-	| PythonMap['nodes']['expression.binary.bitwise.or']
+	| NodeInput<PythonMap, 'expression.binary.bitwise.or'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.bitwise.xor'>, expression_binary_bitwise_xor$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.bitwise.xor', 'xor'>, expression_binary_bitwise_xor$Slots>
-	| PythonMap['nodes']['expression.binary.bitwise.xor']
+	| NodeInput<PythonMap, 'expression.binary.bitwise.xor'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.comparison.chain'>, expression_binary_comparison_chain$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.comparison.chain', 'chain'>,
 			expression_binary_comparison_chain$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.comparison.chain']
+	| NodeInput<PythonMap, 'expression.binary.comparison.chain'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.comparison.equal'>, expression_binary_comparison_equal$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.comparison.equal', 'equal'>,
 			expression_binary_comparison_equal$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.comparison.equal']
+	| NodeInput<PythonMap, 'expression.binary.comparison.equal'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.comparison.greater'>, expression_binary_comparison_greater$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.comparison.greater', 'greater'>,
 			expression_binary_comparison_greater$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.comparison.greater']
+	| NodeInput<PythonMap, 'expression.binary.comparison.greater'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.comparison.greater_equal'>,
 			expression_binary_comparison_greater_equal$Slots
@@ -2242,10 +2256,10 @@ type _I9 =
 			TailInput<PythonMap, 'expression.binary.comparison.greater_equal', 'greater_equal'>,
 			expression_binary_comparison_greater_equal$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.comparison.greater_equal']
+	| NodeInput<PythonMap, 'expression.binary.comparison.greater_equal'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.comparison.less'>, expression_binary_comparison_less$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.comparison.less', 'less'>, expression_binary_comparison_less$Slots>
-	| PythonMap['nodes']['expression.binary.comparison.less']
+	| NodeInput<PythonMap, 'expression.binary.comparison.less'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.comparison.less_equal'>,
 			expression_binary_comparison_less_equal$Slots
@@ -2254,7 +2268,7 @@ type _I9 =
 			TailInput<PythonMap, 'expression.binary.comparison.less_equal', 'less_equal'>,
 			expression_binary_comparison_less_equal$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.comparison.less_equal']
+	| NodeInput<PythonMap, 'expression.binary.comparison.less_equal'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.comparison.not_equal'>,
 			expression_binary_comparison_not_equal$Slots
@@ -2263,7 +2277,7 @@ type _I9 =
 			TailInput<PythonMap, 'expression.binary.comparison.not_equal', 'not_equal'>,
 			expression_binary_comparison_not_equal$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.comparison.not_equal']
+	| NodeInput<PythonMap, 'expression.binary.comparison.not_equal'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.comparison.not_equal.legacy'>,
 			expression_binary_comparison_not_equal_legacy$Slots
@@ -2272,200 +2286,200 @@ type _I9 =
 			TailInput<PythonMap, 'expression.binary.comparison.not_equal.legacy', 'legacy'>,
 			expression_binary_comparison_not_equal_legacy$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.comparison.not_equal.legacy']
+	| NodeInput<PythonMap, 'expression.binary.comparison.not_equal.legacy'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.identity.is'>, expression_binary_identity_is$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.identity.is', 'is'>, expression_binary_identity_is$Slots>
-	| PythonMap['nodes']['expression.binary.identity.is']
+	| NodeInput<PythonMap, 'expression.binary.identity.is'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.identity.is_not'>, expression_binary_identity_is_not$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.identity.is_not', 'is_not'>,
 			expression_binary_identity_is_not$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.identity.is_not']
+	| NodeInput<PythonMap, 'expression.binary.identity.is_not'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.logical.and'>, expression_binary_logical_and$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.logical.and', 'logical.and'>, expression_binary_logical_and$Slots>
-	| PythonMap['nodes']['expression.binary.logical.and']
+	| NodeInput<PythonMap, 'expression.binary.logical.and'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.logical.or'>, expression_binary_logical_or$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.logical.or', 'logical.or'>, expression_binary_logical_or$Slots>
-	| PythonMap['nodes']['expression.binary.logical.or']
+	| NodeInput<PythonMap, 'expression.binary.logical.or'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.matrix_multiply'>, expression_binary_matrix_multiply$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.matrix_multiply', 'matrix_multiply'>,
 			expression_binary_matrix_multiply$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.matrix_multiply']
+	| NodeInput<PythonMap, 'expression.binary.matrix_multiply'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.membership.in'>, expression_binary_membership_in$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.membership.in', 'in'>, expression_binary_membership_in$Slots>
-	| PythonMap['nodes']['expression.binary.membership.in']
+	| NodeInput<PythonMap, 'expression.binary.membership.in'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.membership.not_in'>, expression_binary_membership_not_in$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.membership.not_in', 'not_in'>,
 			expression_binary_membership_not_in$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.membership.not_in']
+	| NodeInput<PythonMap, 'expression.binary.membership.not_in'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.shift.left'>, expression_binary_shift_left$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.shift.left', 'left'>, expression_binary_shift_left$Slots>
-	| PythonMap['nodes']['expression.binary.shift.left']
+	| NodeInput<PythonMap, 'expression.binary.shift.left'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.shift.right'>, expression_binary_shift_right$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.shift.right', 'right'>, expression_binary_shift_right$Slots>
-	| PythonMap['nodes']['expression.binary.shift.right']
+	| NodeInput<PythonMap, 'expression.binary.shift.right'>
 	| ArmInput<BuildInput<PythonMap, 'expression.call'>, expression_call$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.call', 'call'>, expression_call$Slots>
-	| PythonMap['nodes']['expression.call']
+	| NodeInput<PythonMap, 'expression.call'>
 	| ArmInput<BuildInput<PythonMap, 'expression.call.member'>, expression_call_member$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.call.member', 'call.member'>, expression_call_member$Slots>
-	| PythonMap['nodes']['expression.call.member']
+	| NodeInput<PythonMap, 'expression.call.member'>
 	| ArmInput<BuildInput<PythonMap, 'expression.collection.list'>, expression_collection_list$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.collection.list', 'collection.list'>, expression_collection_list$Slots>
-	| PythonMap['nodes']['expression.collection.list']
+	| NodeInput<PythonMap, 'expression.collection.list'>
 	| ArmInput<BuildInput<PythonMap, 'expression.collection.map'>, expression_collection_map$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.collection.map', 'collection.map'>, expression_collection_map$Slots>
-	| PythonMap['nodes']['expression.collection.map']
+	| NodeInput<PythonMap, 'expression.collection.map'>
 	| ArmInput<BuildInput<PythonMap, 'expression.collection.set'>, expression_collection_set$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.collection.set', 'collection.set'>, expression_collection_set$Slots>
-	| PythonMap['nodes']['expression.collection.set']
+	| NodeInput<PythonMap, 'expression.collection.set'>
 	| ArmInput<BuildInput<PythonMap, 'expression.collection.tuple'>, expression_collection_tuple$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.collection.tuple', 'tuple'>, expression_collection_tuple$Slots>
-	| PythonMap['nodes']['expression.collection.tuple']
+	| NodeInput<PythonMap, 'expression.collection.tuple'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.collection.tuple.bare', 'expression_list'>,
 			expression_collection_tuple_bare$Slots
 	  >
-	| PythonMap['nodes']['expression.collection.tuple.bare']
+	| NodeInput<PythonMap, 'expression.collection.tuple.bare'>
 	| ArmInput<BuildInput<PythonMap, 'expression.comprehension.generator'>, expression_comprehension_generator$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.comprehension.generator', 'generator'>,
 			expression_comprehension_generator$Slots
 	  >
-	| PythonMap['nodes']['expression.comprehension.generator']
+	| NodeInput<PythonMap, 'expression.comprehension.generator'>
 	| ArmInput<BuildInput<PythonMap, 'expression.comprehension.list'>, expression_comprehension_list$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.comprehension.list', 'comprehension.list'>,
 			expression_comprehension_list$Slots
 	  >
-	| PythonMap['nodes']['expression.comprehension.list']
+	| NodeInput<PythonMap, 'expression.comprehension.list'>
 	| ArmInput<BuildInput<PythonMap, 'expression.comprehension.map'>, expression_comprehension_map$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.comprehension.map', 'comprehension.map'>,
 			expression_comprehension_map$Slots
 	  >
-	| PythonMap['nodes']['expression.comprehension.map']
+	| NodeInput<PythonMap, 'expression.comprehension.map'>
 	| ArmInput<BuildInput<PythonMap, 'expression.comprehension.set'>, expression_comprehension_set$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.comprehension.set', 'comprehension.set'>,
 			expression_comprehension_set$Slots
 	  >
-	| PythonMap['nodes']['expression.comprehension.set']
+	| NodeInput<PythonMap, 'expression.comprehension.set'>
 	| ArmInput<BuildInput<PythonMap, 'expression.conditional'>, expression_conditional$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.conditional', 'conditional'>, expression_conditional$Slots>
-	| PythonMap['nodes']['expression.conditional']
+	| NodeInput<PythonMap, 'expression.conditional'>
 	| ArmInput<BuildInput<PythonMap, 'expression.lambda'>, expression_lambda$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
-	| PythonMap['nodes']['expression.lambda']
+	| NodeInput<PythonMap, 'expression.lambda'>
 	| ArmInput<BuildInput<PythonMap, 'expression.member'>, expression_member$Slots>
-	| PythonMap['nodes']['expression.member']
+	| NodeInput<PythonMap, 'expression.member'>
 	| ArmInput<BuildInput<PythonMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
-	| PythonMap['nodes']['expression.parenthesized']
+	| NodeInput<PythonMap, 'expression.parenthesized'>
 	| ArmInput<BuildInput<PythonMap, 'expression.subscript'>, expression_subscript$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
-	| PythonMap['nodes']['expression.subscript']
+	| NodeInput<PythonMap, 'expression.subscript'>
 	| ArmInput<BuildInput<PythonMap, 'expression.unary.bitwise_not'>, expression_unary_bitwise_not$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.unary.bitwise_not', 'bitwise_not'>, expression_unary_bitwise_not$Slots>
-	| PythonMap['nodes']['expression.unary.bitwise_not']
+	| NodeInput<PythonMap, 'expression.unary.bitwise_not'>
 	| ArmInput<BuildInput<PythonMap, 'expression.unary.negation'>, expression_unary_negation$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.unary.negation', 'negation'>, expression_unary_negation$Slots>
-	| PythonMap['nodes']['expression.unary.negation']
+	| NodeInput<PythonMap, 'expression.unary.negation'>
 	| ArmInput<BuildInput<PythonMap, 'expression.unary.not'>, expression_unary_not$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.unary.not', 'not'>, expression_unary_not$Slots>
-	| PythonMap['nodes']['expression.unary.not']
+	| NodeInput<PythonMap, 'expression.unary.not'>
 	| ArmInput<BuildInput<PythonMap, 'expression.unary.plus'>, expression_unary_plus$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.unary.plus', 'plus'>, expression_unary_plus$Slots>
-	| PythonMap['nodes']['expression.unary.plus']
+	| NodeInput<PythonMap, 'expression.unary.plus'>
 	| ArmInput<BuildInput<PythonMap, 'expression.yield'>, expression_yield$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.yield', 'yield'>, expression_yield$Slots>
-	| PythonMap['nodes']['expression.yield']
+	| NodeInput<PythonMap, 'expression.yield'>
 	| ArmInput<BuildInput<PythonMap, 'expression.yield.delegate'>, expression_yield_delegate$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.yield.delegate', 'delegate'>, expression_yield_delegate$Slots>
-	| PythonMap['nodes']['expression.yield.delegate']
+	| NodeInput<PythonMap, 'expression.yield.delegate'>
 	| BuildInput<PythonMap, 'identifier.simple'>
 	| TailInput<PythonMap, 'identifier.simple', 'simple' | 'identifier'>
-	| PythonMap['nodes']['identifier.simple']
+	| NodeInput<PythonMap, 'identifier.simple'>
 	| BuildInput<PythonMap, 'literal.boolean.false'>
 	| TailInput<PythonMap, 'literal.boolean.false', 'false'>
-	| PythonMap['nodes']['literal.boolean.false']
+	| NodeInput<PythonMap, 'literal.boolean.false'>
 	| BuildInput<PythonMap, 'literal.boolean.true'>
 	| TailInput<PythonMap, 'literal.boolean.true', 'true'>
-	| PythonMap['nodes']['literal.boolean.true']
+	| NodeInput<PythonMap, 'literal.boolean.true'>
 	| BuildInput<PythonMap, 'literal.ellipsis'>
 	| TailInput<PythonMap, 'literal.ellipsis', 'ellipsis'>
-	| PythonMap['nodes']['literal.ellipsis']
+	| NodeInput<PythonMap, 'literal.ellipsis'>
 	| BuildInput<PythonMap, 'literal.null'>
 	| TailInput<PythonMap, 'literal.null', 'null'>
-	| PythonMap['nodes']['literal.null']
+	| NodeInput<PythonMap, 'literal.null'>
 	| BuildInput<PythonMap, 'literal.number.float'>
 	| TailInput<PythonMap, 'literal.number.float', 'float'>
-	| PythonMap['nodes']['literal.number.float']
+	| NodeInput<PythonMap, 'literal.number.float'>
 	| BuildInput<PythonMap, 'literal.number.float.leading_point'>
 	| TailInput<PythonMap, 'literal.number.float.leading_point', 'leading_point'>
-	| PythonMap['nodes']['literal.number.float.leading_point']
+	| NodeInput<PythonMap, 'literal.number.float.leading_point'>
 	| BuildInput<PythonMap, 'literal.number.float.scientific'>
 	| TailInput<PythonMap, 'literal.number.float.scientific', 'scientific'>
-	| PythonMap['nodes']['literal.number.float.scientific']
+	| NodeInput<PythonMap, 'literal.number.float.scientific'>
 	| BuildInput<PythonMap, 'literal.number.integer'>
 	| TailInput<PythonMap, 'literal.number.integer', 'integer'>
-	| PythonMap['nodes']['literal.number.integer']
+	| NodeInput<PythonMap, 'literal.number.integer'>
 	| BuildInput<PythonMap, 'literal.number.integer.big'>
 	| TailInput<PythonMap, 'literal.number.integer.big', 'big'>
-	| PythonMap['nodes']['literal.number.integer.big']
+	| NodeInput<PythonMap, 'literal.number.integer.big'>
 	| BuildInput<PythonMap, 'literal.number.integer.big.binary'>
 	| TailInput<PythonMap, 'literal.number.integer.big.binary', 'big.binary'>
-	| PythonMap['nodes']['literal.number.integer.big.binary']
+	| NodeInput<PythonMap, 'literal.number.integer.big.binary'>
 	| BuildInput<PythonMap, 'literal.number.integer.big.hex'>
 	| TailInput<PythonMap, 'literal.number.integer.big.hex', 'big.hex'>
-	| PythonMap['nodes']['literal.number.integer.big.hex']
+	| NodeInput<PythonMap, 'literal.number.integer.big.hex'>
 	| BuildInput<PythonMap, 'literal.number.integer.big.octal'>
 	| TailInput<PythonMap, 'literal.number.integer.big.octal', 'big.octal'>
-	| PythonMap['nodes']['literal.number.integer.big.octal']
+	| NodeInput<PythonMap, 'literal.number.integer.big.octal'>
 	| BuildInput<PythonMap, 'literal.number.integer.binary'>
 	| TailInput<PythonMap, 'literal.number.integer.binary', 'integer.binary'>
-	| PythonMap['nodes']['literal.number.integer.binary']
+	| NodeInput<PythonMap, 'literal.number.integer.binary'>
 	| BuildInput<PythonMap, 'literal.number.integer.hex'>
 	| TailInput<PythonMap, 'literal.number.integer.hex', 'integer.hex'>
-	| PythonMap['nodes']['literal.number.integer.hex']
+	| NodeInput<PythonMap, 'literal.number.integer.hex'>
 	| BuildInput<PythonMap, 'literal.number.integer.imaginary'>
 	| TailInput<PythonMap, 'literal.number.integer.imaginary', 'imaginary'>
-	| PythonMap['nodes']['literal.number.integer.imaginary']
+	| NodeInput<PythonMap, 'literal.number.integer.imaginary'>
 	| BuildInput<PythonMap, 'literal.number.integer.octal'>
 	| TailInput<PythonMap, 'literal.number.integer.octal', 'integer.octal'>
-	| PythonMap['nodes']['literal.number.integer.octal']
+	| NodeInput<PythonMap, 'literal.number.integer.octal'>
 	| BuildInput<PythonMap, 'literal.string'>
 	| TailInput<PythonMap, 'literal.string', 'string'>
-	| PythonMap['nodes']['literal.string']
+	| NodeInput<PythonMap, 'literal.string'>
 	| BuildInput<PythonMap, 'literal.string.bytes'>
 	| TailInput<PythonMap, 'literal.string.bytes', 'bytes'>
-	| PythonMap['nodes']['literal.string.bytes']
+	| NodeInput<PythonMap, 'literal.string.bytes'>
 	| BuildInput<PythonMap, 'literal.string.bytes.multiline'>
 	| TailInput<PythonMap, 'literal.string.bytes.multiline', 'bytes.multiline'>
-	| PythonMap['nodes']['literal.string.bytes.multiline']
+	| NodeInput<PythonMap, 'literal.string.bytes.multiline'>
 	| BuildInput<PythonMap, 'literal.string.bytes.raw'>
 	| TailInput<PythonMap, 'literal.string.bytes.raw', 'bytes.raw'>
-	| PythonMap['nodes']['literal.string.bytes.raw']
+	| NodeInput<PythonMap, 'literal.string.bytes.raw'>
 	| BuildInput<PythonMap, 'literal.string.bytes.raw.multiline'>
 	| TailInput<PythonMap, 'literal.string.bytes.raw.multiline', 'bytes.raw.multiline'>
-	| PythonMap['nodes']['literal.string.bytes.raw.multiline']
+	| NodeInput<PythonMap, 'literal.string.bytes.raw.multiline'>
 	| ArmInput<BuildInput<PythonMap, 'literal.string.concatenated'>, literal_string_concatenated$Slots>
 	| ArmInput<TailInput<PythonMap, 'literal.string.concatenated', 'concatenated'>, literal_string_concatenated$Slots>
-	| PythonMap['nodes']['literal.string.concatenated']
+	| NodeInput<PythonMap, 'literal.string.concatenated'>
 	| ArmInput<BuildInput<PythonMap, 'literal.string.interpolated'>, literal_string_interpolated$Slots>
 	| ArmInput<TailInput<PythonMap, 'literal.string.interpolated', 'interpolated'>, literal_string_interpolated$Slots>
-	| PythonMap['nodes']['literal.string.interpolated']
+	| NodeInput<PythonMap, 'literal.string.interpolated'>
 	| ArmInput<BuildInput<PythonMap, 'literal.string.interpolated.deferred'>, literal_string_interpolated_deferred$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'literal.string.interpolated.deferred', 'deferred'>,
 			literal_string_interpolated_deferred$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.deferred']
+	| NodeInput<PythonMap, 'literal.string.interpolated.deferred'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.deferred.multiline'>,
 			literal_string_interpolated_deferred_multiline$Slots
@@ -2474,7 +2488,7 @@ type _I9 =
 			TailInput<PythonMap, 'literal.string.interpolated.deferred.multiline', 'deferred.multiline'>,
 			literal_string_interpolated_deferred_multiline$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.deferred.multiline']
+	| NodeInput<PythonMap, 'literal.string.interpolated.deferred.multiline'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.deferred.raw'>,
 			literal_string_interpolated_deferred_raw$Slots
@@ -2483,7 +2497,7 @@ type _I9 =
 			TailInput<PythonMap, 'literal.string.interpolated.deferred.raw', 'deferred.raw'>,
 			literal_string_interpolated_deferred_raw$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.deferred.raw']
+	| NodeInput<PythonMap, 'literal.string.interpolated.deferred.raw'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.deferred.raw.multiline'>,
 			literal_string_interpolated_deferred_raw_multiline$Slots
@@ -2492,7 +2506,7 @@ type _I9 =
 			TailInput<PythonMap, 'literal.string.interpolated.deferred.raw.multiline', 'deferred.raw.multiline'>,
 			literal_string_interpolated_deferred_raw_multiline$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.deferred.raw.multiline']
+	| NodeInput<PythonMap, 'literal.string.interpolated.deferred.raw.multiline'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.multiline'>,
 			literal_string_interpolated_multiline$Slots
@@ -2501,13 +2515,13 @@ type _I9 =
 			TailInput<PythonMap, 'literal.string.interpolated.multiline', 'interpolated.multiline'>,
 			literal_string_interpolated_multiline$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.multiline']
+	| NodeInput<PythonMap, 'literal.string.interpolated.multiline'>
 	| ArmInput<BuildInput<PythonMap, 'literal.string.interpolated.raw'>, literal_string_interpolated_raw$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'literal.string.interpolated.raw', 'interpolated.raw'>,
 			literal_string_interpolated_raw$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.raw']
+	| NodeInput<PythonMap, 'literal.string.interpolated.raw'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.raw.multiline'>,
 			literal_string_interpolated_raw_multiline$Slots
@@ -2516,19 +2530,19 @@ type _I9 =
 			TailInput<PythonMap, 'literal.string.interpolated.raw.multiline', 'interpolated.raw.multiline'>,
 			literal_string_interpolated_raw_multiline$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.raw.multiline']
+	| NodeInput<PythonMap, 'literal.string.interpolated.raw.multiline'>
 	| BuildInput<PythonMap, 'literal.string.multiline'>
 	| TailInput<PythonMap, 'literal.string.multiline', 'string.multiline'>
-	| PythonMap['nodes']['literal.string.multiline']
+	| NodeInput<PythonMap, 'literal.string.multiline'>
 	| BuildInput<PythonMap, 'literal.string.raw'>
 	| TailInput<PythonMap, 'literal.string.raw', 'string.raw'>
-	| PythonMap['nodes']['literal.string.raw']
+	| NodeInput<PythonMap, 'literal.string.raw'>
 	| BuildInput<PythonMap, 'literal.string.raw.multiline'>
 	| TailInput<PythonMap, 'literal.string.raw.multiline', 'string.raw.multiline'>
-	| PythonMap['nodes']['literal.string.raw.multiline']
+	| NodeInput<PythonMap, 'literal.string.raw.multiline'>
 	| BuildInput<PythonMap, 'literal.string.unicode'>
 	| TailInput<PythonMap, 'literal.string.unicode', 'unicode'>
-	| PythonMap['nodes']['literal.string.unicode']
+	| NodeInput<PythonMap, 'literal.string.unicode'>
 	| ArmInput<
 			BuildInput<PythonMap, 'pattern.expression.collection.tuple.bare', 'pattern_list'>,
 			pattern_expression_collection_tuple_bare$Slots
@@ -2546,19 +2560,19 @@ type _I10 =
 	| true
 	| ArmInput<BuildInput<PythonMap, 'expression.assignment'>, expression_assignment$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.assignment', 'assignment'>, expression_assignment$Slots>
-	| PythonMap['nodes']['expression.assignment']
+	| NodeInput<PythonMap, 'expression.assignment'>
 	| ArmInput<BuildInput<PythonMap, 'expression.await'>, expression_await$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.await', 'await'>, expression_await$Slots>
-	| PythonMap['nodes']['expression.await']
+	| NodeInput<PythonMap, 'expression.await'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.arithmetic.add'>, expression_binary_arithmetic_add$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.arithmetic.add', 'add'>, expression_binary_arithmetic_add$Slots>
-	| PythonMap['nodes']['expression.binary.arithmetic.add']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.add'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.arithmetic.divide'>, expression_binary_arithmetic_divide$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.arithmetic.divide', 'divide'>,
 			expression_binary_arithmetic_divide$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.arithmetic.divide']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.divide'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.arithmetic.exponent'>,
 			expression_binary_arithmetic_exponent$Slots
@@ -2567,7 +2581,7 @@ type _I10 =
 			TailInput<PythonMap, 'expression.binary.arithmetic.exponent', 'exponent'>,
 			expression_binary_arithmetic_exponent$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.arithmetic.exponent']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.exponent'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.arithmetic.floor_divide'>,
 			expression_binary_arithmetic_floor_divide$Slots
@@ -2576,13 +2590,13 @@ type _I10 =
 			TailInput<PythonMap, 'expression.binary.arithmetic.floor_divide', 'floor_divide'>,
 			expression_binary_arithmetic_floor_divide$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.arithmetic.floor_divide']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.floor_divide'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.arithmetic.modulo'>, expression_binary_arithmetic_modulo$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.arithmetic.modulo', 'modulo'>,
 			expression_binary_arithmetic_modulo$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.arithmetic.modulo']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.modulo'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.arithmetic.multiply'>,
 			expression_binary_arithmetic_multiply$Slots
@@ -2591,7 +2605,7 @@ type _I10 =
 			TailInput<PythonMap, 'expression.binary.arithmetic.multiply', 'multiply'>,
 			expression_binary_arithmetic_multiply$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.arithmetic.multiply']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.multiply'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.arithmetic.subtract'>,
 			expression_binary_arithmetic_subtract$Slots
@@ -2600,34 +2614,34 @@ type _I10 =
 			TailInput<PythonMap, 'expression.binary.arithmetic.subtract', 'subtract'>,
 			expression_binary_arithmetic_subtract$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.arithmetic.subtract']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.subtract'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.bitwise.and'>, expression_binary_bitwise_and$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.bitwise.and', 'bitwise.and'>, expression_binary_bitwise_and$Slots>
-	| PythonMap['nodes']['expression.binary.bitwise.and']
+	| NodeInput<PythonMap, 'expression.binary.bitwise.and'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.bitwise.or'>, expression_binary_bitwise_or$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.bitwise.or', 'bitwise.or'>, expression_binary_bitwise_or$Slots>
-	| PythonMap['nodes']['expression.binary.bitwise.or']
+	| NodeInput<PythonMap, 'expression.binary.bitwise.or'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.bitwise.xor'>, expression_binary_bitwise_xor$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.bitwise.xor', 'xor'>, expression_binary_bitwise_xor$Slots>
-	| PythonMap['nodes']['expression.binary.bitwise.xor']
+	| NodeInput<PythonMap, 'expression.binary.bitwise.xor'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.comparison.chain'>, expression_binary_comparison_chain$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.comparison.chain', 'chain'>,
 			expression_binary_comparison_chain$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.comparison.chain']
+	| NodeInput<PythonMap, 'expression.binary.comparison.chain'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.comparison.equal'>, expression_binary_comparison_equal$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.comparison.equal', 'equal'>,
 			expression_binary_comparison_equal$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.comparison.equal']
+	| NodeInput<PythonMap, 'expression.binary.comparison.equal'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.comparison.greater'>, expression_binary_comparison_greater$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.comparison.greater', 'greater'>,
 			expression_binary_comparison_greater$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.comparison.greater']
+	| NodeInput<PythonMap, 'expression.binary.comparison.greater'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.comparison.greater_equal'>,
 			expression_binary_comparison_greater_equal$Slots
@@ -2636,10 +2650,10 @@ type _I10 =
 			TailInput<PythonMap, 'expression.binary.comparison.greater_equal', 'greater_equal'>,
 			expression_binary_comparison_greater_equal$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.comparison.greater_equal']
+	| NodeInput<PythonMap, 'expression.binary.comparison.greater_equal'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.comparison.less'>, expression_binary_comparison_less$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.comparison.less', 'less'>, expression_binary_comparison_less$Slots>
-	| PythonMap['nodes']['expression.binary.comparison.less']
+	| NodeInput<PythonMap, 'expression.binary.comparison.less'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.comparison.less_equal'>,
 			expression_binary_comparison_less_equal$Slots
@@ -2648,7 +2662,7 @@ type _I10 =
 			TailInput<PythonMap, 'expression.binary.comparison.less_equal', 'less_equal'>,
 			expression_binary_comparison_less_equal$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.comparison.less_equal']
+	| NodeInput<PythonMap, 'expression.binary.comparison.less_equal'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.comparison.not_equal'>,
 			expression_binary_comparison_not_equal$Slots
@@ -2657,7 +2671,7 @@ type _I10 =
 			TailInput<PythonMap, 'expression.binary.comparison.not_equal', 'not_equal'>,
 			expression_binary_comparison_not_equal$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.comparison.not_equal']
+	| NodeInput<PythonMap, 'expression.binary.comparison.not_equal'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.comparison.not_equal.legacy'>,
 			expression_binary_comparison_not_equal_legacy$Slots
@@ -2666,191 +2680,191 @@ type _I10 =
 			TailInput<PythonMap, 'expression.binary.comparison.not_equal.legacy', 'legacy'>,
 			expression_binary_comparison_not_equal_legacy$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.comparison.not_equal.legacy']
+	| NodeInput<PythonMap, 'expression.binary.comparison.not_equal.legacy'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.identity.is'>, expression_binary_identity_is$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.identity.is', 'is'>, expression_binary_identity_is$Slots>
-	| PythonMap['nodes']['expression.binary.identity.is']
+	| NodeInput<PythonMap, 'expression.binary.identity.is'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.identity.is_not'>, expression_binary_identity_is_not$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.identity.is_not', 'is_not'>,
 			expression_binary_identity_is_not$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.identity.is_not']
+	| NodeInput<PythonMap, 'expression.binary.identity.is_not'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.logical.and'>, expression_binary_logical_and$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.logical.and', 'logical.and'>, expression_binary_logical_and$Slots>
-	| PythonMap['nodes']['expression.binary.logical.and']
+	| NodeInput<PythonMap, 'expression.binary.logical.and'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.logical.or'>, expression_binary_logical_or$Slots>
-	| PythonMap['nodes']['expression.binary.logical.or']
+	| NodeInput<PythonMap, 'expression.binary.logical.or'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.matrix_multiply'>, expression_binary_matrix_multiply$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.matrix_multiply', 'matrix_multiply'>,
 			expression_binary_matrix_multiply$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.matrix_multiply']
+	| NodeInput<PythonMap, 'expression.binary.matrix_multiply'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.membership.in'>, expression_binary_membership_in$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.membership.in', 'in'>, expression_binary_membership_in$Slots>
-	| PythonMap['nodes']['expression.binary.membership.in']
+	| NodeInput<PythonMap, 'expression.binary.membership.in'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.membership.not_in'>, expression_binary_membership_not_in$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.membership.not_in', 'not_in'>,
 			expression_binary_membership_not_in$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.membership.not_in']
+	| NodeInput<PythonMap, 'expression.binary.membership.not_in'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.shift.left'>, expression_binary_shift_left$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.shift.left', 'left'>, expression_binary_shift_left$Slots>
-	| PythonMap['nodes']['expression.binary.shift.left']
+	| NodeInput<PythonMap, 'expression.binary.shift.left'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.shift.right'>, expression_binary_shift_right$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.shift.right', 'right'>, expression_binary_shift_right$Slots>
-	| PythonMap['nodes']['expression.binary.shift.right']
+	| NodeInput<PythonMap, 'expression.binary.shift.right'>
 	| ArmInput<BuildInput<PythonMap, 'expression.call'>, expression_call$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.call', 'call'>, expression_call$Slots>
-	| PythonMap['nodes']['expression.call']
+	| NodeInput<PythonMap, 'expression.call'>
 	| ArmInput<BuildInput<PythonMap, 'expression.call.member'>, expression_call_member$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.call.member', 'call.member'>, expression_call_member$Slots>
-	| PythonMap['nodes']['expression.call.member']
+	| NodeInput<PythonMap, 'expression.call.member'>
 	| ArmInput<BuildInput<PythonMap, 'expression.collection.list'>, expression_collection_list$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.collection.list', 'collection.list'>, expression_collection_list$Slots>
-	| PythonMap['nodes']['expression.collection.list']
+	| NodeInput<PythonMap, 'expression.collection.list'>
 	| ArmInput<BuildInput<PythonMap, 'expression.collection.map'>, expression_collection_map$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.collection.map', 'collection.map'>, expression_collection_map$Slots>
-	| PythonMap['nodes']['expression.collection.map']
+	| NodeInput<PythonMap, 'expression.collection.map'>
 	| ArmInput<BuildInput<PythonMap, 'expression.collection.set'>, expression_collection_set$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.collection.set', 'collection.set'>, expression_collection_set$Slots>
-	| PythonMap['nodes']['expression.collection.set']
+	| NodeInput<PythonMap, 'expression.collection.set'>
 	| ArmInput<BuildInput<PythonMap, 'expression.collection.tuple'>, expression_collection_tuple$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.collection.tuple', 'tuple'>, expression_collection_tuple$Slots>
-	| PythonMap['nodes']['expression.collection.tuple']
+	| NodeInput<PythonMap, 'expression.collection.tuple'>
 	| ArmInput<BuildInput<PythonMap, 'expression.comprehension.generator'>, expression_comprehension_generator$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.comprehension.generator', 'generator'>,
 			expression_comprehension_generator$Slots
 	  >
-	| PythonMap['nodes']['expression.comprehension.generator']
+	| NodeInput<PythonMap, 'expression.comprehension.generator'>
 	| ArmInput<BuildInput<PythonMap, 'expression.comprehension.list'>, expression_comprehension_list$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.comprehension.list', 'comprehension.list'>,
 			expression_comprehension_list$Slots
 	  >
-	| PythonMap['nodes']['expression.comprehension.list']
+	| NodeInput<PythonMap, 'expression.comprehension.list'>
 	| ArmInput<BuildInput<PythonMap, 'expression.comprehension.map'>, expression_comprehension_map$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.comprehension.map', 'comprehension.map'>,
 			expression_comprehension_map$Slots
 	  >
-	| PythonMap['nodes']['expression.comprehension.map']
+	| NodeInput<PythonMap, 'expression.comprehension.map'>
 	| ArmInput<BuildInput<PythonMap, 'expression.comprehension.set'>, expression_comprehension_set$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.comprehension.set', 'comprehension.set'>,
 			expression_comprehension_set$Slots
 	  >
-	| PythonMap['nodes']['expression.comprehension.set']
+	| NodeInput<PythonMap, 'expression.comprehension.set'>
 	| ArmInput<BuildInput<PythonMap, 'expression.conditional'>, expression_conditional$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.conditional', 'conditional'>, expression_conditional$Slots>
-	| PythonMap['nodes']['expression.conditional']
+	| NodeInput<PythonMap, 'expression.conditional'>
 	| ArmInput<BuildInput<PythonMap, 'expression.lambda'>, expression_lambda$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
-	| PythonMap['nodes']['expression.lambda']
+	| NodeInput<PythonMap, 'expression.lambda'>
 	| ArmInput<BuildInput<PythonMap, 'expression.member'>, expression_member$Slots>
-	| PythonMap['nodes']['expression.member']
+	| NodeInput<PythonMap, 'expression.member'>
 	| ArmInput<BuildInput<PythonMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
-	| PythonMap['nodes']['expression.parenthesized']
+	| NodeInput<PythonMap, 'expression.parenthesized'>
 	| ArmInput<BuildInput<PythonMap, 'expression.subscript'>, expression_subscript$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
-	| PythonMap['nodes']['expression.subscript']
+	| NodeInput<PythonMap, 'expression.subscript'>
 	| ArmInput<BuildInput<PythonMap, 'expression.unary.bitwise_not'>, expression_unary_bitwise_not$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.unary.bitwise_not', 'bitwise_not'>, expression_unary_bitwise_not$Slots>
-	| PythonMap['nodes']['expression.unary.bitwise_not']
+	| NodeInput<PythonMap, 'expression.unary.bitwise_not'>
 	| ArmInput<BuildInput<PythonMap, 'expression.unary.negation'>, expression_unary_negation$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.unary.negation', 'negation'>, expression_unary_negation$Slots>
-	| PythonMap['nodes']['expression.unary.negation']
+	| NodeInput<PythonMap, 'expression.unary.negation'>
 	| ArmInput<BuildInput<PythonMap, 'expression.unary.not'>, expression_unary_not$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.unary.not', 'not'>, expression_unary_not$Slots>
-	| PythonMap['nodes']['expression.unary.not']
+	| NodeInput<PythonMap, 'expression.unary.not'>
 	| ArmInput<BuildInput<PythonMap, 'expression.unary.plus'>, expression_unary_plus$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.unary.plus', 'plus'>, expression_unary_plus$Slots>
-	| PythonMap['nodes']['expression.unary.plus']
+	| NodeInput<PythonMap, 'expression.unary.plus'>
 	| ArmInput<BuildInput<PythonMap, 'identifier.qualified', 'member_type'>, identifier_qualified$236$Slots>
 	| ArmInput<TailInput<PythonMap, 'identifier.qualified', 'qualified', 'member_type'>, identifier_qualified$236$Slots>
-	| PythonMap['nodes']['identifier.qualified']
+	| NodeInput<PythonMap, 'identifier.qualified'>
 	| BuildInput<PythonMap, 'identifier.simple'>
 	| TailInput<PythonMap, 'identifier.simple', 'simple' | 'identifier'>
-	| PythonMap['nodes']['identifier.simple']
+	| NodeInput<PythonMap, 'identifier.simple'>
 	| BuildInput<PythonMap, 'literal.boolean.false'>
 	| TailInput<PythonMap, 'literal.boolean.false', 'false'>
-	| PythonMap['nodes']['literal.boolean.false']
+	| NodeInput<PythonMap, 'literal.boolean.false'>
 	| BuildInput<PythonMap, 'literal.boolean.true'>
 	| TailInput<PythonMap, 'literal.boolean.true', 'true'>
-	| PythonMap['nodes']['literal.boolean.true']
+	| NodeInput<PythonMap, 'literal.boolean.true'>
 	| BuildInput<PythonMap, 'literal.ellipsis'>
 	| TailInput<PythonMap, 'literal.ellipsis', 'ellipsis'>
-	| PythonMap['nodes']['literal.ellipsis']
+	| NodeInput<PythonMap, 'literal.ellipsis'>
 	| BuildInput<PythonMap, 'literal.null'>
 	| TailInput<PythonMap, 'literal.null', 'null'>
-	| PythonMap['nodes']['literal.null']
+	| NodeInput<PythonMap, 'literal.null'>
 	| BuildInput<PythonMap, 'literal.number.float'>
 	| TailInput<PythonMap, 'literal.number.float', 'float'>
-	| PythonMap['nodes']['literal.number.float']
+	| NodeInput<PythonMap, 'literal.number.float'>
 	| BuildInput<PythonMap, 'literal.number.float.leading_point'>
 	| TailInput<PythonMap, 'literal.number.float.leading_point', 'leading_point'>
-	| PythonMap['nodes']['literal.number.float.leading_point']
+	| NodeInput<PythonMap, 'literal.number.float.leading_point'>
 	| BuildInput<PythonMap, 'literal.number.float.scientific'>
 	| TailInput<PythonMap, 'literal.number.float.scientific', 'scientific'>
-	| PythonMap['nodes']['literal.number.float.scientific']
+	| NodeInput<PythonMap, 'literal.number.float.scientific'>
 	| BuildInput<PythonMap, 'literal.number.integer'>
 	| TailInput<PythonMap, 'literal.number.integer', 'integer'>
-	| PythonMap['nodes']['literal.number.integer']
+	| NodeInput<PythonMap, 'literal.number.integer'>
 	| BuildInput<PythonMap, 'literal.number.integer.big'>
 	| TailInput<PythonMap, 'literal.number.integer.big', 'big'>
-	| PythonMap['nodes']['literal.number.integer.big']
+	| NodeInput<PythonMap, 'literal.number.integer.big'>
 	| BuildInput<PythonMap, 'literal.number.integer.big.binary'>
 	| TailInput<PythonMap, 'literal.number.integer.big.binary', 'big.binary'>
-	| PythonMap['nodes']['literal.number.integer.big.binary']
+	| NodeInput<PythonMap, 'literal.number.integer.big.binary'>
 	| BuildInput<PythonMap, 'literal.number.integer.big.hex'>
 	| TailInput<PythonMap, 'literal.number.integer.big.hex', 'big.hex'>
-	| PythonMap['nodes']['literal.number.integer.big.hex']
+	| NodeInput<PythonMap, 'literal.number.integer.big.hex'>
 	| BuildInput<PythonMap, 'literal.number.integer.big.octal'>
 	| TailInput<PythonMap, 'literal.number.integer.big.octal', 'big.octal'>
-	| PythonMap['nodes']['literal.number.integer.big.octal']
+	| NodeInput<PythonMap, 'literal.number.integer.big.octal'>
 	| BuildInput<PythonMap, 'literal.number.integer.binary'>
 	| TailInput<PythonMap, 'literal.number.integer.binary', 'integer.binary'>
-	| PythonMap['nodes']['literal.number.integer.binary']
+	| NodeInput<PythonMap, 'literal.number.integer.binary'>
 	| BuildInput<PythonMap, 'literal.number.integer.hex'>
 	| TailInput<PythonMap, 'literal.number.integer.hex', 'integer.hex'>
-	| PythonMap['nodes']['literal.number.integer.hex']
+	| NodeInput<PythonMap, 'literal.number.integer.hex'>
 	| BuildInput<PythonMap, 'literal.number.integer.imaginary'>
 	| TailInput<PythonMap, 'literal.number.integer.imaginary', 'imaginary'>
-	| PythonMap['nodes']['literal.number.integer.imaginary']
+	| NodeInput<PythonMap, 'literal.number.integer.imaginary'>
 	| BuildInput<PythonMap, 'literal.number.integer.octal'>
 	| TailInput<PythonMap, 'literal.number.integer.octal', 'integer.octal'>
-	| PythonMap['nodes']['literal.number.integer.octal']
+	| NodeInput<PythonMap, 'literal.number.integer.octal'>
 	| BuildInput<PythonMap, 'literal.string'>
 	| TailInput<PythonMap, 'literal.string', 'string'>
-	| PythonMap['nodes']['literal.string']
+	| NodeInput<PythonMap, 'literal.string'>
 	| BuildInput<PythonMap, 'literal.string.bytes'>
 	| TailInput<PythonMap, 'literal.string.bytes', 'bytes'>
-	| PythonMap['nodes']['literal.string.bytes']
+	| NodeInput<PythonMap, 'literal.string.bytes'>
 	| BuildInput<PythonMap, 'literal.string.bytes.multiline'>
 	| TailInput<PythonMap, 'literal.string.bytes.multiline', 'bytes.multiline'>
-	| PythonMap['nodes']['literal.string.bytes.multiline']
+	| NodeInput<PythonMap, 'literal.string.bytes.multiline'>
 	| BuildInput<PythonMap, 'literal.string.bytes.raw'>
 	| TailInput<PythonMap, 'literal.string.bytes.raw', 'bytes.raw'>
-	| PythonMap['nodes']['literal.string.bytes.raw']
+	| NodeInput<PythonMap, 'literal.string.bytes.raw'>
 	| BuildInput<PythonMap, 'literal.string.bytes.raw.multiline'>
 	| TailInput<PythonMap, 'literal.string.bytes.raw.multiline', 'bytes.raw.multiline'>
-	| PythonMap['nodes']['literal.string.bytes.raw.multiline']
+	| NodeInput<PythonMap, 'literal.string.bytes.raw.multiline'>
 	| ArmInput<BuildInput<PythonMap, 'literal.string.concatenated'>, literal_string_concatenated$Slots>
 	| ArmInput<TailInput<PythonMap, 'literal.string.concatenated', 'concatenated'>, literal_string_concatenated$Slots>
-	| PythonMap['nodes']['literal.string.concatenated']
+	| NodeInput<PythonMap, 'literal.string.concatenated'>
 	| ArmInput<BuildInput<PythonMap, 'literal.string.interpolated'>, literal_string_interpolated$Slots>
 	| ArmInput<TailInput<PythonMap, 'literal.string.interpolated', 'interpolated'>, literal_string_interpolated$Slots>
-	| PythonMap['nodes']['literal.string.interpolated']
+	| NodeInput<PythonMap, 'literal.string.interpolated'>
 	| ArmInput<BuildInput<PythonMap, 'literal.string.interpolated.deferred'>, literal_string_interpolated_deferred$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'literal.string.interpolated.deferred', 'deferred'>,
 			literal_string_interpolated_deferred$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.deferred']
+	| NodeInput<PythonMap, 'literal.string.interpolated.deferred'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.deferred.multiline'>,
 			literal_string_interpolated_deferred_multiline$Slots
@@ -2859,7 +2873,7 @@ type _I10 =
 			TailInput<PythonMap, 'literal.string.interpolated.deferred.multiline', 'deferred.multiline'>,
 			literal_string_interpolated_deferred_multiline$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.deferred.multiline']
+	| NodeInput<PythonMap, 'literal.string.interpolated.deferred.multiline'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.deferred.raw'>,
 			literal_string_interpolated_deferred_raw$Slots
@@ -2868,7 +2882,7 @@ type _I10 =
 			TailInput<PythonMap, 'literal.string.interpolated.deferred.raw', 'deferred.raw'>,
 			literal_string_interpolated_deferred_raw$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.deferred.raw']
+	| NodeInput<PythonMap, 'literal.string.interpolated.deferred.raw'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.deferred.raw.multiline'>,
 			literal_string_interpolated_deferred_raw_multiline$Slots
@@ -2877,7 +2891,7 @@ type _I10 =
 			TailInput<PythonMap, 'literal.string.interpolated.deferred.raw.multiline', 'deferred.raw.multiline'>,
 			literal_string_interpolated_deferred_raw_multiline$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.deferred.raw.multiline']
+	| NodeInput<PythonMap, 'literal.string.interpolated.deferred.raw.multiline'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.multiline'>,
 			literal_string_interpolated_multiline$Slots
@@ -2886,13 +2900,13 @@ type _I10 =
 			TailInput<PythonMap, 'literal.string.interpolated.multiline', 'interpolated.multiline'>,
 			literal_string_interpolated_multiline$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.multiline']
+	| NodeInput<PythonMap, 'literal.string.interpolated.multiline'>
 	| ArmInput<BuildInput<PythonMap, 'literal.string.interpolated.raw'>, literal_string_interpolated_raw$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'literal.string.interpolated.raw', 'interpolated.raw'>,
 			literal_string_interpolated_raw$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.raw']
+	| NodeInput<PythonMap, 'literal.string.interpolated.raw'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.raw.multiline'>,
 			literal_string_interpolated_raw_multiline$Slots
@@ -2901,33 +2915,33 @@ type _I10 =
 			TailInput<PythonMap, 'literal.string.interpolated.raw.multiline', 'interpolated.raw.multiline'>,
 			literal_string_interpolated_raw_multiline$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.raw.multiline']
+	| NodeInput<PythonMap, 'literal.string.interpolated.raw.multiline'>
 	| BuildInput<PythonMap, 'literal.string.multiline'>
 	| TailInput<PythonMap, 'literal.string.multiline', 'string.multiline'>
-	| PythonMap['nodes']['literal.string.multiline']
+	| NodeInput<PythonMap, 'literal.string.multiline'>
 	| BuildInput<PythonMap, 'literal.string.raw'>
 	| TailInput<PythonMap, 'literal.string.raw', 'string.raw'>
-	| PythonMap['nodes']['literal.string.raw']
+	| NodeInput<PythonMap, 'literal.string.raw'>
 	| BuildInput<PythonMap, 'literal.string.raw.multiline'>
 	| TailInput<PythonMap, 'literal.string.raw.multiline', 'string.raw.multiline'>
-	| PythonMap['nodes']['literal.string.raw.multiline']
+	| NodeInput<PythonMap, 'literal.string.raw.multiline'>
 	| BuildInput<PythonMap, 'literal.string.unicode'>
 	| TailInput<PythonMap, 'literal.string.unicode', 'unicode'>
-	| PythonMap['nodes']['literal.string.unicode']
+	| NodeInput<PythonMap, 'literal.string.unicode'>
 	| ArmInput<BuildInput<PythonMap, 'type.constrained'>, type_constrained$Slots>
 	| ArmInput<TailInput<PythonMap, 'type.constrained', 'constrained'>, type_constrained$Slots>
-	| PythonMap['nodes']['type.constrained']
+	| NodeInput<PythonMap, 'type.constrained'>
 	| ArmInput<BuildInput<PythonMap, 'type.element.spread'>, type_element_spread$Slots>
 	| ArmInput<TailInput<PythonMap, 'type.element.spread', 'spread'>, type_element_spread$Slots>
-	| PythonMap['nodes']['type.element.spread']
+	| NodeInput<PythonMap, 'type.element.spread'>
 	| ArmInput<BuildInput<PythonMap, 'type.expression.binary.logical.or'>, type_expression_binary_logical_or$Slots>
-	| PythonMap['nodes']['type.expression.binary.logical.or']
+	| NodeInput<PythonMap, 'type.expression.binary.logical.or'>
 	| ArmInput<BuildInput<PythonMap, 'type.expression.instantiation'>, type_expression_instantiation$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'type.expression.instantiation', 'instantiation'>,
 			type_expression_instantiation$Slots
 	  >
-	| PythonMap['nodes']['type.expression.instantiation']
+	| NodeInput<PythonMap, 'type.expression.instantiation'>
 	| ArmInput<
 			BuildInput<PythonMap, 'type.expression.instantiation.nullable'>,
 			type_expression_instantiation_nullable$Slots
@@ -2936,7 +2950,7 @@ type _I10 =
 			TailInput<PythonMap, 'type.expression.instantiation.nullable', 'nullable'>,
 			type_expression_instantiation_nullable$Slots
 	  >
-	| PythonMap['nodes']['type.expression.instantiation.nullable'];
+	| NodeInput<PythonMap, 'type.expression.instantiation.nullable'>;
 type _I11 =
 	| Text<PythonMap, 'identifier.simple'>
 	| Text<PythonMap, 'literal.number.integer'>
@@ -2946,19 +2960,19 @@ type _I11 =
 	| true
 	| ArmInput<BuildInput<PythonMap, 'expression.assignment'>, expression_assignment$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.assignment', 'assignment'>, expression_assignment$Slots>
-	| PythonMap['nodes']['expression.assignment']
+	| NodeInput<PythonMap, 'expression.assignment'>
 	| ArmInput<BuildInput<PythonMap, 'expression.await'>, expression_await$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.await', 'await'>, expression_await$Slots>
-	| PythonMap['nodes']['expression.await']
+	| NodeInput<PythonMap, 'expression.await'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.arithmetic.add'>, expression_binary_arithmetic_add$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.arithmetic.add', 'add'>, expression_binary_arithmetic_add$Slots>
-	| PythonMap['nodes']['expression.binary.arithmetic.add']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.add'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.arithmetic.divide'>, expression_binary_arithmetic_divide$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.arithmetic.divide', 'divide'>,
 			expression_binary_arithmetic_divide$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.arithmetic.divide']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.divide'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.arithmetic.exponent'>,
 			expression_binary_arithmetic_exponent$Slots
@@ -2967,7 +2981,7 @@ type _I11 =
 			TailInput<PythonMap, 'expression.binary.arithmetic.exponent', 'exponent'>,
 			expression_binary_arithmetic_exponent$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.arithmetic.exponent']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.exponent'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.arithmetic.floor_divide'>,
 			expression_binary_arithmetic_floor_divide$Slots
@@ -2976,13 +2990,13 @@ type _I11 =
 			TailInput<PythonMap, 'expression.binary.arithmetic.floor_divide', 'floor_divide'>,
 			expression_binary_arithmetic_floor_divide$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.arithmetic.floor_divide']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.floor_divide'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.arithmetic.modulo'>, expression_binary_arithmetic_modulo$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.arithmetic.modulo', 'modulo'>,
 			expression_binary_arithmetic_modulo$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.arithmetic.modulo']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.modulo'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.arithmetic.multiply'>,
 			expression_binary_arithmetic_multiply$Slots
@@ -2991,7 +3005,7 @@ type _I11 =
 			TailInput<PythonMap, 'expression.binary.arithmetic.multiply', 'multiply'>,
 			expression_binary_arithmetic_multiply$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.arithmetic.multiply']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.multiply'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.arithmetic.subtract'>,
 			expression_binary_arithmetic_subtract$Slots
@@ -3000,34 +3014,34 @@ type _I11 =
 			TailInput<PythonMap, 'expression.binary.arithmetic.subtract', 'subtract'>,
 			expression_binary_arithmetic_subtract$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.arithmetic.subtract']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.subtract'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.bitwise.and'>, expression_binary_bitwise_and$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.bitwise.and', 'bitwise.and'>, expression_binary_bitwise_and$Slots>
-	| PythonMap['nodes']['expression.binary.bitwise.and']
+	| NodeInput<PythonMap, 'expression.binary.bitwise.and'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.bitwise.or'>, expression_binary_bitwise_or$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.bitwise.or', 'bitwise.or'>, expression_binary_bitwise_or$Slots>
-	| PythonMap['nodes']['expression.binary.bitwise.or']
+	| NodeInput<PythonMap, 'expression.binary.bitwise.or'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.bitwise.xor'>, expression_binary_bitwise_xor$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.bitwise.xor', 'xor'>, expression_binary_bitwise_xor$Slots>
-	| PythonMap['nodes']['expression.binary.bitwise.xor']
+	| NodeInput<PythonMap, 'expression.binary.bitwise.xor'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.comparison.chain'>, expression_binary_comparison_chain$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.comparison.chain', 'chain'>,
 			expression_binary_comparison_chain$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.comparison.chain']
+	| NodeInput<PythonMap, 'expression.binary.comparison.chain'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.comparison.equal'>, expression_binary_comparison_equal$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.comparison.equal', 'equal'>,
 			expression_binary_comparison_equal$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.comparison.equal']
+	| NodeInput<PythonMap, 'expression.binary.comparison.equal'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.comparison.greater'>, expression_binary_comparison_greater$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.comparison.greater', 'greater'>,
 			expression_binary_comparison_greater$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.comparison.greater']
+	| NodeInput<PythonMap, 'expression.binary.comparison.greater'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.comparison.greater_equal'>,
 			expression_binary_comparison_greater_equal$Slots
@@ -3036,10 +3050,10 @@ type _I11 =
 			TailInput<PythonMap, 'expression.binary.comparison.greater_equal', 'greater_equal'>,
 			expression_binary_comparison_greater_equal$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.comparison.greater_equal']
+	| NodeInput<PythonMap, 'expression.binary.comparison.greater_equal'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.comparison.less'>, expression_binary_comparison_less$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.comparison.less', 'less'>, expression_binary_comparison_less$Slots>
-	| PythonMap['nodes']['expression.binary.comparison.less']
+	| NodeInput<PythonMap, 'expression.binary.comparison.less'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.comparison.less_equal'>,
 			expression_binary_comparison_less_equal$Slots
@@ -3048,7 +3062,7 @@ type _I11 =
 			TailInput<PythonMap, 'expression.binary.comparison.less_equal', 'less_equal'>,
 			expression_binary_comparison_less_equal$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.comparison.less_equal']
+	| NodeInput<PythonMap, 'expression.binary.comparison.less_equal'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.comparison.not_equal'>,
 			expression_binary_comparison_not_equal$Slots
@@ -3057,7 +3071,7 @@ type _I11 =
 			TailInput<PythonMap, 'expression.binary.comparison.not_equal', 'not_equal'>,
 			expression_binary_comparison_not_equal$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.comparison.not_equal']
+	| NodeInput<PythonMap, 'expression.binary.comparison.not_equal'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.comparison.not_equal.legacy'>,
 			expression_binary_comparison_not_equal_legacy$Slots
@@ -3066,200 +3080,200 @@ type _I11 =
 			TailInput<PythonMap, 'expression.binary.comparison.not_equal.legacy', 'legacy'>,
 			expression_binary_comparison_not_equal_legacy$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.comparison.not_equal.legacy']
+	| NodeInput<PythonMap, 'expression.binary.comparison.not_equal.legacy'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.identity.is'>, expression_binary_identity_is$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.identity.is', 'is'>, expression_binary_identity_is$Slots>
-	| PythonMap['nodes']['expression.binary.identity.is']
+	| NodeInput<PythonMap, 'expression.binary.identity.is'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.identity.is_not'>, expression_binary_identity_is_not$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.identity.is_not', 'is_not'>,
 			expression_binary_identity_is_not$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.identity.is_not']
+	| NodeInput<PythonMap, 'expression.binary.identity.is_not'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.logical.and'>, expression_binary_logical_and$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.logical.and', 'logical.and'>, expression_binary_logical_and$Slots>
-	| PythonMap['nodes']['expression.binary.logical.and']
+	| NodeInput<PythonMap, 'expression.binary.logical.and'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.logical.or'>, expression_binary_logical_or$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.logical.or', 'logical.or'>, expression_binary_logical_or$Slots>
-	| PythonMap['nodes']['expression.binary.logical.or']
+	| NodeInput<PythonMap, 'expression.binary.logical.or'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.matrix_multiply'>, expression_binary_matrix_multiply$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.matrix_multiply', 'matrix_multiply'>,
 			expression_binary_matrix_multiply$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.matrix_multiply']
+	| NodeInput<PythonMap, 'expression.binary.matrix_multiply'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.membership.in'>, expression_binary_membership_in$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.membership.in', 'in'>, expression_binary_membership_in$Slots>
-	| PythonMap['nodes']['expression.binary.membership.in']
+	| NodeInput<PythonMap, 'expression.binary.membership.in'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.membership.not_in'>, expression_binary_membership_not_in$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.membership.not_in', 'not_in'>,
 			expression_binary_membership_not_in$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.membership.not_in']
+	| NodeInput<PythonMap, 'expression.binary.membership.not_in'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.shift.left'>, expression_binary_shift_left$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.shift.left', 'left'>, expression_binary_shift_left$Slots>
-	| PythonMap['nodes']['expression.binary.shift.left']
+	| NodeInput<PythonMap, 'expression.binary.shift.left'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.shift.right'>, expression_binary_shift_right$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.shift.right', 'right'>, expression_binary_shift_right$Slots>
-	| PythonMap['nodes']['expression.binary.shift.right']
+	| NodeInput<PythonMap, 'expression.binary.shift.right'>
 	| ArmInput<BuildInput<PythonMap, 'expression.call'>, expression_call$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.call', 'call'>, expression_call$Slots>
-	| PythonMap['nodes']['expression.call']
+	| NodeInput<PythonMap, 'expression.call'>
 	| ArmInput<BuildInput<PythonMap, 'expression.call.member'>, expression_call_member$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.call.member', 'call.member'>, expression_call_member$Slots>
-	| PythonMap['nodes']['expression.call.member']
+	| NodeInput<PythonMap, 'expression.call.member'>
 	| ArmInput<BuildInput<PythonMap, 'expression.collection.list'>, expression_collection_list$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.collection.list', 'collection.list'>, expression_collection_list$Slots>
-	| PythonMap['nodes']['expression.collection.list']
+	| NodeInput<PythonMap, 'expression.collection.list'>
 	| ArmInput<BuildInput<PythonMap, 'expression.collection.map'>, expression_collection_map$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.collection.map', 'collection.map'>, expression_collection_map$Slots>
-	| PythonMap['nodes']['expression.collection.map']
+	| NodeInput<PythonMap, 'expression.collection.map'>
 	| ArmInput<BuildInput<PythonMap, 'expression.collection.set'>, expression_collection_set$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.collection.set', 'collection.set'>, expression_collection_set$Slots>
-	| PythonMap['nodes']['expression.collection.set']
+	| NodeInput<PythonMap, 'expression.collection.set'>
 	| ArmInput<BuildInput<PythonMap, 'expression.collection.tuple'>, expression_collection_tuple$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.collection.tuple', 'tuple'>, expression_collection_tuple$Slots>
-	| PythonMap['nodes']['expression.collection.tuple']
+	| NodeInput<PythonMap, 'expression.collection.tuple'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.collection.tuple.bare', 'expression_list'>,
 			expression_collection_tuple_bare$Slots
 	  >
-	| PythonMap['nodes']['expression.collection.tuple.bare']
+	| NodeInput<PythonMap, 'expression.collection.tuple.bare'>
 	| ArmInput<BuildInput<PythonMap, 'expression.comprehension.generator'>, expression_comprehension_generator$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.comprehension.generator', 'generator'>,
 			expression_comprehension_generator$Slots
 	  >
-	| PythonMap['nodes']['expression.comprehension.generator']
+	| NodeInput<PythonMap, 'expression.comprehension.generator'>
 	| ArmInput<BuildInput<PythonMap, 'expression.comprehension.list'>, expression_comprehension_list$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.comprehension.list', 'comprehension.list'>,
 			expression_comprehension_list$Slots
 	  >
-	| PythonMap['nodes']['expression.comprehension.list']
+	| NodeInput<PythonMap, 'expression.comprehension.list'>
 	| ArmInput<BuildInput<PythonMap, 'expression.comprehension.map'>, expression_comprehension_map$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.comprehension.map', 'comprehension.map'>,
 			expression_comprehension_map$Slots
 	  >
-	| PythonMap['nodes']['expression.comprehension.map']
+	| NodeInput<PythonMap, 'expression.comprehension.map'>
 	| ArmInput<BuildInput<PythonMap, 'expression.comprehension.set'>, expression_comprehension_set$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.comprehension.set', 'comprehension.set'>,
 			expression_comprehension_set$Slots
 	  >
-	| PythonMap['nodes']['expression.comprehension.set']
+	| NodeInput<PythonMap, 'expression.comprehension.set'>
 	| ArmInput<BuildInput<PythonMap, 'expression.conditional'>, expression_conditional$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.conditional', 'conditional'>, expression_conditional$Slots>
-	| PythonMap['nodes']['expression.conditional']
+	| NodeInput<PythonMap, 'expression.conditional'>
 	| ArmInput<BuildInput<PythonMap, 'expression.lambda'>, expression_lambda$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
-	| PythonMap['nodes']['expression.lambda']
+	| NodeInput<PythonMap, 'expression.lambda'>
 	| ArmInput<BuildInput<PythonMap, 'expression.member'>, expression_member$Slots>
-	| PythonMap['nodes']['expression.member']
+	| NodeInput<PythonMap, 'expression.member'>
 	| ArmInput<BuildInput<PythonMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
-	| PythonMap['nodes']['expression.parenthesized']
+	| NodeInput<PythonMap, 'expression.parenthesized'>
 	| ArmInput<BuildInput<PythonMap, 'expression.subscript'>, expression_subscript$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
-	| PythonMap['nodes']['expression.subscript']
+	| NodeInput<PythonMap, 'expression.subscript'>
 	| ArmInput<BuildInput<PythonMap, 'expression.unary.bitwise_not'>, expression_unary_bitwise_not$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.unary.bitwise_not', 'bitwise_not'>, expression_unary_bitwise_not$Slots>
-	| PythonMap['nodes']['expression.unary.bitwise_not']
+	| NodeInput<PythonMap, 'expression.unary.bitwise_not'>
 	| ArmInput<BuildInput<PythonMap, 'expression.unary.negation'>, expression_unary_negation$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.unary.negation', 'negation'>, expression_unary_negation$Slots>
-	| PythonMap['nodes']['expression.unary.negation']
+	| NodeInput<PythonMap, 'expression.unary.negation'>
 	| ArmInput<BuildInput<PythonMap, 'expression.unary.not'>, expression_unary_not$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.unary.not', 'not'>, expression_unary_not$Slots>
-	| PythonMap['nodes']['expression.unary.not']
+	| NodeInput<PythonMap, 'expression.unary.not'>
 	| ArmInput<BuildInput<PythonMap, 'expression.unary.plus'>, expression_unary_plus$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.unary.plus', 'plus'>, expression_unary_plus$Slots>
-	| PythonMap['nodes']['expression.unary.plus']
+	| NodeInput<PythonMap, 'expression.unary.plus'>
 	| ArmInput<BuildInput<PythonMap, 'expression.yield'>, expression_yield$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.yield', 'yield'>, expression_yield$Slots>
-	| PythonMap['nodes']['expression.yield']
+	| NodeInput<PythonMap, 'expression.yield'>
 	| ArmInput<BuildInput<PythonMap, 'expression.yield.delegate'>, expression_yield_delegate$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.yield.delegate', 'delegate'>, expression_yield_delegate$Slots>
-	| PythonMap['nodes']['expression.yield.delegate']
+	| NodeInput<PythonMap, 'expression.yield.delegate'>
 	| BuildInput<PythonMap, 'identifier.simple'>
 	| TailInput<PythonMap, 'identifier.simple', 'simple' | 'identifier'>
-	| PythonMap['nodes']['identifier.simple']
+	| NodeInput<PythonMap, 'identifier.simple'>
 	| BuildInput<PythonMap, 'literal.boolean.false'>
 	| TailInput<PythonMap, 'literal.boolean.false', 'false'>
-	| PythonMap['nodes']['literal.boolean.false']
+	| NodeInput<PythonMap, 'literal.boolean.false'>
 	| BuildInput<PythonMap, 'literal.boolean.true'>
 	| TailInput<PythonMap, 'literal.boolean.true', 'true'>
-	| PythonMap['nodes']['literal.boolean.true']
+	| NodeInput<PythonMap, 'literal.boolean.true'>
 	| BuildInput<PythonMap, 'literal.ellipsis'>
 	| TailInput<PythonMap, 'literal.ellipsis', 'ellipsis'>
-	| PythonMap['nodes']['literal.ellipsis']
+	| NodeInput<PythonMap, 'literal.ellipsis'>
 	| BuildInput<PythonMap, 'literal.null'>
 	| TailInput<PythonMap, 'literal.null', 'null'>
-	| PythonMap['nodes']['literal.null']
+	| NodeInput<PythonMap, 'literal.null'>
 	| BuildInput<PythonMap, 'literal.number.float'>
 	| TailInput<PythonMap, 'literal.number.float', 'float'>
-	| PythonMap['nodes']['literal.number.float']
+	| NodeInput<PythonMap, 'literal.number.float'>
 	| BuildInput<PythonMap, 'literal.number.float.leading_point'>
 	| TailInput<PythonMap, 'literal.number.float.leading_point', 'leading_point'>
-	| PythonMap['nodes']['literal.number.float.leading_point']
+	| NodeInput<PythonMap, 'literal.number.float.leading_point'>
 	| BuildInput<PythonMap, 'literal.number.float.scientific'>
 	| TailInput<PythonMap, 'literal.number.float.scientific', 'scientific'>
-	| PythonMap['nodes']['literal.number.float.scientific']
+	| NodeInput<PythonMap, 'literal.number.float.scientific'>
 	| BuildInput<PythonMap, 'literal.number.integer'>
 	| TailInput<PythonMap, 'literal.number.integer', 'integer'>
-	| PythonMap['nodes']['literal.number.integer']
+	| NodeInput<PythonMap, 'literal.number.integer'>
 	| BuildInput<PythonMap, 'literal.number.integer.big'>
 	| TailInput<PythonMap, 'literal.number.integer.big', 'big'>
-	| PythonMap['nodes']['literal.number.integer.big']
+	| NodeInput<PythonMap, 'literal.number.integer.big'>
 	| BuildInput<PythonMap, 'literal.number.integer.big.binary'>
 	| TailInput<PythonMap, 'literal.number.integer.big.binary', 'big.binary'>
-	| PythonMap['nodes']['literal.number.integer.big.binary']
+	| NodeInput<PythonMap, 'literal.number.integer.big.binary'>
 	| BuildInput<PythonMap, 'literal.number.integer.big.hex'>
 	| TailInput<PythonMap, 'literal.number.integer.big.hex', 'big.hex'>
-	| PythonMap['nodes']['literal.number.integer.big.hex']
+	| NodeInput<PythonMap, 'literal.number.integer.big.hex'>
 	| BuildInput<PythonMap, 'literal.number.integer.big.octal'>
 	| TailInput<PythonMap, 'literal.number.integer.big.octal', 'big.octal'>
-	| PythonMap['nodes']['literal.number.integer.big.octal']
+	| NodeInput<PythonMap, 'literal.number.integer.big.octal'>
 	| BuildInput<PythonMap, 'literal.number.integer.binary'>
 	| TailInput<PythonMap, 'literal.number.integer.binary', 'integer.binary'>
-	| PythonMap['nodes']['literal.number.integer.binary']
+	| NodeInput<PythonMap, 'literal.number.integer.binary'>
 	| BuildInput<PythonMap, 'literal.number.integer.hex'>
 	| TailInput<PythonMap, 'literal.number.integer.hex', 'integer.hex'>
-	| PythonMap['nodes']['literal.number.integer.hex']
+	| NodeInput<PythonMap, 'literal.number.integer.hex'>
 	| BuildInput<PythonMap, 'literal.number.integer.imaginary'>
 	| TailInput<PythonMap, 'literal.number.integer.imaginary', 'imaginary'>
-	| PythonMap['nodes']['literal.number.integer.imaginary']
+	| NodeInput<PythonMap, 'literal.number.integer.imaginary'>
 	| BuildInput<PythonMap, 'literal.number.integer.octal'>
 	| TailInput<PythonMap, 'literal.number.integer.octal', 'integer.octal'>
-	| PythonMap['nodes']['literal.number.integer.octal']
+	| NodeInput<PythonMap, 'literal.number.integer.octal'>
 	| BuildInput<PythonMap, 'literal.string'>
 	| TailInput<PythonMap, 'literal.string', 'string'>
-	| PythonMap['nodes']['literal.string']
+	| NodeInput<PythonMap, 'literal.string'>
 	| BuildInput<PythonMap, 'literal.string.bytes'>
 	| TailInput<PythonMap, 'literal.string.bytes', 'bytes'>
-	| PythonMap['nodes']['literal.string.bytes']
+	| NodeInput<PythonMap, 'literal.string.bytes'>
 	| BuildInput<PythonMap, 'literal.string.bytes.multiline'>
 	| TailInput<PythonMap, 'literal.string.bytes.multiline', 'bytes.multiline'>
-	| PythonMap['nodes']['literal.string.bytes.multiline']
+	| NodeInput<PythonMap, 'literal.string.bytes.multiline'>
 	| BuildInput<PythonMap, 'literal.string.bytes.raw'>
 	| TailInput<PythonMap, 'literal.string.bytes.raw', 'bytes.raw'>
-	| PythonMap['nodes']['literal.string.bytes.raw']
+	| NodeInput<PythonMap, 'literal.string.bytes.raw'>
 	| BuildInput<PythonMap, 'literal.string.bytes.raw.multiline'>
 	| TailInput<PythonMap, 'literal.string.bytes.raw.multiline', 'bytes.raw.multiline'>
-	| PythonMap['nodes']['literal.string.bytes.raw.multiline']
+	| NodeInput<PythonMap, 'literal.string.bytes.raw.multiline'>
 	| ArmInput<BuildInput<PythonMap, 'literal.string.concatenated'>, literal_string_concatenated$Slots>
 	| ArmInput<TailInput<PythonMap, 'literal.string.concatenated', 'concatenated'>, literal_string_concatenated$Slots>
-	| PythonMap['nodes']['literal.string.concatenated']
+	| NodeInput<PythonMap, 'literal.string.concatenated'>
 	| ArmInput<BuildInput<PythonMap, 'literal.string.interpolated'>, literal_string_interpolated$Slots>
 	| ArmInput<TailInput<PythonMap, 'literal.string.interpolated', 'interpolated'>, literal_string_interpolated$Slots>
-	| PythonMap['nodes']['literal.string.interpolated']
+	| NodeInput<PythonMap, 'literal.string.interpolated'>
 	| ArmInput<BuildInput<PythonMap, 'literal.string.interpolated.deferred'>, literal_string_interpolated_deferred$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'literal.string.interpolated.deferred', 'deferred'>,
 			literal_string_interpolated_deferred$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.deferred']
+	| NodeInput<PythonMap, 'literal.string.interpolated.deferred'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.deferred.multiline'>,
 			literal_string_interpolated_deferred_multiline$Slots
@@ -3268,7 +3282,7 @@ type _I11 =
 			TailInput<PythonMap, 'literal.string.interpolated.deferred.multiline', 'deferred.multiline'>,
 			literal_string_interpolated_deferred_multiline$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.deferred.multiline']
+	| NodeInput<PythonMap, 'literal.string.interpolated.deferred.multiline'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.deferred.raw'>,
 			literal_string_interpolated_deferred_raw$Slots
@@ -3277,7 +3291,7 @@ type _I11 =
 			TailInput<PythonMap, 'literal.string.interpolated.deferred.raw', 'deferred.raw'>,
 			literal_string_interpolated_deferred_raw$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.deferred.raw']
+	| NodeInput<PythonMap, 'literal.string.interpolated.deferred.raw'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.deferred.raw.multiline'>,
 			literal_string_interpolated_deferred_raw_multiline$Slots
@@ -3286,7 +3300,7 @@ type _I11 =
 			TailInput<PythonMap, 'literal.string.interpolated.deferred.raw.multiline', 'deferred.raw.multiline'>,
 			literal_string_interpolated_deferred_raw_multiline$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.deferred.raw.multiline']
+	| NodeInput<PythonMap, 'literal.string.interpolated.deferred.raw.multiline'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.multiline'>,
 			literal_string_interpolated_multiline$Slots
@@ -3295,13 +3309,13 @@ type _I11 =
 			TailInput<PythonMap, 'literal.string.interpolated.multiline', 'interpolated.multiline'>,
 			literal_string_interpolated_multiline$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.multiline']
+	| NodeInput<PythonMap, 'literal.string.interpolated.multiline'>
 	| ArmInput<BuildInput<PythonMap, 'literal.string.interpolated.raw'>, literal_string_interpolated_raw$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'literal.string.interpolated.raw', 'interpolated.raw'>,
 			literal_string_interpolated_raw$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.raw']
+	| NodeInput<PythonMap, 'literal.string.interpolated.raw'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.raw.multiline'>,
 			literal_string_interpolated_raw_multiline$Slots
@@ -3310,49 +3324,49 @@ type _I11 =
 			TailInput<PythonMap, 'literal.string.interpolated.raw.multiline', 'interpolated.raw.multiline'>,
 			literal_string_interpolated_raw_multiline$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.raw.multiline']
+	| NodeInput<PythonMap, 'literal.string.interpolated.raw.multiline'>
 	| BuildInput<PythonMap, 'literal.string.multiline'>
 	| TailInput<PythonMap, 'literal.string.multiline', 'string.multiline'>
-	| PythonMap['nodes']['literal.string.multiline']
+	| NodeInput<PythonMap, 'literal.string.multiline'>
 	| BuildInput<PythonMap, 'literal.string.raw'>
 	| TailInput<PythonMap, 'literal.string.raw', 'string.raw'>
-	| PythonMap['nodes']['literal.string.raw']
+	| NodeInput<PythonMap, 'literal.string.raw'>
 	| BuildInput<PythonMap, 'literal.string.raw.multiline'>
 	| TailInput<PythonMap, 'literal.string.raw.multiline', 'string.raw.multiline'>
-	| PythonMap['nodes']['literal.string.raw.multiline']
+	| NodeInput<PythonMap, 'literal.string.raw.multiline'>
 	| BuildInput<PythonMap, 'literal.string.unicode'>
 	| TailInput<PythonMap, 'literal.string.unicode', 'unicode'>
-	| PythonMap['nodes']['literal.string.unicode']
+	| NodeInput<PythonMap, 'literal.string.unicode'>
 	| ArmInput<
 			BuildInput<PythonMap, 'pattern.expression.collection.tuple.bare', 'pattern_list'>,
 			pattern_expression_collection_tuple_bare$Slots
 	  >;
-type _I12 = ArmInput<PathInput<PythonMap, 'attribute'>, attribute$Slots> | PythonMap['nodes']['attribute'];
+type _I12 = ArmInput<PathInput<PythonMap, 'attribute'>, attribute$Slots> | NodeInput<PythonMap, 'attribute'>;
 type _I13 =
 	| BuildInput<PythonMap, 'literal.string'>
 	| TailInput<PythonMap, 'literal.string', 'string'>
-	| PythonMap['nodes']['literal.string']
+	| NodeInput<PythonMap, 'literal.string'>
 	| BuildInput<PythonMap, 'literal.string.bytes'>
 	| TailInput<PythonMap, 'literal.string.bytes', 'bytes'>
-	| PythonMap['nodes']['literal.string.bytes']
+	| NodeInput<PythonMap, 'literal.string.bytes'>
 	| BuildInput<PythonMap, 'literal.string.bytes.multiline'>
 	| TailInput<PythonMap, 'literal.string.bytes.multiline', 'bytes.multiline'>
-	| PythonMap['nodes']['literal.string.bytes.multiline']
+	| NodeInput<PythonMap, 'literal.string.bytes.multiline'>
 	| BuildInput<PythonMap, 'literal.string.bytes.raw'>
 	| TailInput<PythonMap, 'literal.string.bytes.raw', 'bytes.raw'>
-	| PythonMap['nodes']['literal.string.bytes.raw']
+	| NodeInput<PythonMap, 'literal.string.bytes.raw'>
 	| BuildInput<PythonMap, 'literal.string.bytes.raw.multiline'>
 	| TailInput<PythonMap, 'literal.string.bytes.raw.multiline', 'bytes.raw.multiline'>
-	| PythonMap['nodes']['literal.string.bytes.raw.multiline']
+	| NodeInput<PythonMap, 'literal.string.bytes.raw.multiline'>
 	| ArmInput<BuildInput<PythonMap, 'literal.string.interpolated'>, literal_string_interpolated$Slots>
 	| ArmInput<TailInput<PythonMap, 'literal.string.interpolated', 'interpolated'>, literal_string_interpolated$Slots>
-	| PythonMap['nodes']['literal.string.interpolated']
+	| NodeInput<PythonMap, 'literal.string.interpolated'>
 	| ArmInput<BuildInput<PythonMap, 'literal.string.interpolated.deferred'>, literal_string_interpolated_deferred$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'literal.string.interpolated.deferred', 'deferred'>,
 			literal_string_interpolated_deferred$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.deferred']
+	| NodeInput<PythonMap, 'literal.string.interpolated.deferred'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.deferred.multiline'>,
 			literal_string_interpolated_deferred_multiline$Slots
@@ -3361,7 +3375,7 @@ type _I13 =
 			TailInput<PythonMap, 'literal.string.interpolated.deferred.multiline', 'deferred.multiline'>,
 			literal_string_interpolated_deferred_multiline$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.deferred.multiline']
+	| NodeInput<PythonMap, 'literal.string.interpolated.deferred.multiline'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.deferred.raw'>,
 			literal_string_interpolated_deferred_raw$Slots
@@ -3370,7 +3384,7 @@ type _I13 =
 			TailInput<PythonMap, 'literal.string.interpolated.deferred.raw', 'deferred.raw'>,
 			literal_string_interpolated_deferred_raw$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.deferred.raw']
+	| NodeInput<PythonMap, 'literal.string.interpolated.deferred.raw'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.deferred.raw.multiline'>,
 			literal_string_interpolated_deferred_raw_multiline$Slots
@@ -3379,7 +3393,7 @@ type _I13 =
 			TailInput<PythonMap, 'literal.string.interpolated.deferred.raw.multiline', 'deferred.raw.multiline'>,
 			literal_string_interpolated_deferred_raw_multiline$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.deferred.raw.multiline']
+	| NodeInput<PythonMap, 'literal.string.interpolated.deferred.raw.multiline'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.multiline'>,
 			literal_string_interpolated_multiline$Slots
@@ -3388,13 +3402,13 @@ type _I13 =
 			TailInput<PythonMap, 'literal.string.interpolated.multiline', 'interpolated.multiline'>,
 			literal_string_interpolated_multiline$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.multiline']
+	| NodeInput<PythonMap, 'literal.string.interpolated.multiline'>
 	| ArmInput<BuildInput<PythonMap, 'literal.string.interpolated.raw'>, literal_string_interpolated_raw$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'literal.string.interpolated.raw', 'interpolated.raw'>,
 			literal_string_interpolated_raw$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.raw']
+	| NodeInput<PythonMap, 'literal.string.interpolated.raw'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.raw.multiline'>,
 			literal_string_interpolated_raw_multiline$Slots
@@ -3403,35 +3417,35 @@ type _I13 =
 			TailInput<PythonMap, 'literal.string.interpolated.raw.multiline', 'interpolated.raw.multiline'>,
 			literal_string_interpolated_raw_multiline$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.raw.multiline']
+	| NodeInput<PythonMap, 'literal.string.interpolated.raw.multiline'>
 	| BuildInput<PythonMap, 'literal.string.multiline'>
 	| TailInput<PythonMap, 'literal.string.multiline', 'string.multiline'>
-	| PythonMap['nodes']['literal.string.multiline']
+	| NodeInput<PythonMap, 'literal.string.multiline'>
 	| BuildInput<PythonMap, 'literal.string.raw'>
 	| TailInput<PythonMap, 'literal.string.raw', 'string.raw'>
-	| PythonMap['nodes']['literal.string.raw']
+	| NodeInput<PythonMap, 'literal.string.raw'>
 	| BuildInput<PythonMap, 'literal.string.raw.multiline'>
 	| TailInput<PythonMap, 'literal.string.raw.multiline', 'string.raw.multiline'>
-	| PythonMap['nodes']['literal.string.raw.multiline']
+	| NodeInput<PythonMap, 'literal.string.raw.multiline'>
 	| BuildInput<PythonMap, 'literal.string.unicode'>
 	| TailInput<PythonMap, 'literal.string.unicode', 'unicode'>
-	| PythonMap['nodes']['literal.string.unicode'];
+	| NodeInput<PythonMap, 'literal.string.unicode'>;
 type _I14 =
 	| '__init__'
 	| Text<PythonMap, 'identifier.simple'>
 	| BuildInput<PythonMap, 'identifier.simple'>
 	| TailInput<PythonMap, 'identifier.simple', 'identifier'>
-	| PythonMap['nodes']['identifier.simple'];
+	| NodeInput<PythonMap, 'identifier.simple'>;
 type _I15 =
 	| '*'
 	| '/'
 	| Text<PythonMap, 'identifier.simple'>
 	| ArmInput<BuildInput<PythonMap, 'declaration.parameter'>, declaration_parameter$Slots>
 	| ArmInput<TailInput<PythonMap, 'declaration.parameter', 'parameter'>, declaration_parameter$Slots>
-	| PythonMap['nodes']['declaration.parameter']
+	| NodeInput<PythonMap, 'declaration.parameter'>
 	| BuildInput<PythonMap, 'identifier.simple'>
 	| TailInput<PythonMap, 'identifier.simple', 'simple' | 'identifier'>
-	| PythonMap['nodes']['identifier.simple']
+	| NodeInput<PythonMap, 'identifier.simple'>
 	| ArmInput<BuildInput<PythonMap, 'pattern.element.spread', 'list_splat_pattern'>, pattern_element_spread$208$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'pattern.element.spread', 'spread', 'list_splat_pattern'>,
@@ -3439,7 +3453,7 @@ type _I15 =
 	  >
 	| ArmInput<BuildInput<PythonMap, 'pattern.element.spread.map'>, pattern_element_spread_map$Slots>
 	| ArmInput<TailInput<PythonMap, 'pattern.element.spread.map', 'map'>, pattern_element_spread_map$Slots>
-	| PythonMap['nodes']['pattern.element.spread.map']
+	| NodeInput<PythonMap, 'pattern.element.spread.map'>
 	| ArmInput<
 			BuildInput<PythonMap, 'pattern.expression.collection.tuple', 'tuple_pattern'>,
 			pattern_expression_collection_tuple$204$Slots
@@ -3448,11 +3462,11 @@ type _I15 =
 			TailInput<PythonMap, 'pattern.expression.collection.tuple', 'tuple', 'tuple_pattern'>,
 			pattern_expression_collection_tuple$204$Slots
 	  >
-	| PythonMap['nodes']['pattern.expression.collection.tuple'];
+	| NodeInput<PythonMap, 'pattern.expression.collection.tuple'>;
 type _I16 =
 	| ArmInput<BuildInput<PythonMap, 'declaration.type_parameter'>, declaration_type_parameter$Slots>
 	| ArmInput<TailInput<PythonMap, 'declaration.type_parameter', 'type_parameter'>, declaration_type_parameter$Slots>
-	| PythonMap['nodes']['declaration.type_parameter']
+	| NodeInput<PythonMap, 'declaration.type_parameter'>
 	| ArmInput<
 			BuildInput<PythonMap, 'declaration.type_parameter.parameters'>,
 			declaration_type_parameter_parameters$Slots
@@ -3461,18 +3475,18 @@ type _I16 =
 			TailInput<PythonMap, 'declaration.type_parameter.parameters', 'parameters'>,
 			declaration_type_parameter_parameters$Slots
 	  >
-	| PythonMap['nodes']['declaration.type_parameter.parameters']
+	| NodeInput<PythonMap, 'declaration.type_parameter.parameters'>
 	| ArmInput<BuildInput<PythonMap, 'declaration.type_parameter.variadic'>, declaration_type_parameter_variadic$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'declaration.type_parameter.variadic', 'variadic'>,
 			declaration_type_parameter_variadic$Slots
 	  >
-	| PythonMap['nodes']['declaration.type_parameter.variadic'];
+	| NodeInput<PythonMap, 'declaration.type_parameter.variadic'>;
 type _I17 =
 	| Text<PythonMap, 'identifier.simple'>
 	| BuildInput<PythonMap, 'identifier.simple'>
 	| TailInput<PythonMap, 'identifier.simple', 'simple' | 'identifier'>
-	| PythonMap['nodes']['identifier.simple']
+	| NodeInput<PythonMap, 'identifier.simple'>
 	| ArmInput<
 			BuildInput<PythonMap, 'pattern.expression.collection.tuple', 'tuple_pattern'>,
 			pattern_expression_collection_tuple$204$Slots
@@ -3481,17 +3495,17 @@ type _I17 =
 			TailInput<PythonMap, 'pattern.expression.collection.tuple', 'tuple', 'tuple_pattern'>,
 			pattern_expression_collection_tuple$204$Slots
 	  >
-	| PythonMap['nodes']['pattern.expression.collection.tuple'];
+	| NodeInput<PythonMap, 'pattern.expression.collection.tuple'>;
 type _I18 =
 	| Text<PythonMap, 'identifier.simple'>
 	| BuildInput<PythonMap, 'identifier.simple'>
 	| TailInput<PythonMap, 'identifier.simple', 'simple' | 'identifier'>
-	| PythonMap['nodes']['identifier.simple'];
+	| NodeInput<PythonMap, 'identifier.simple'>;
 type _I19 =
 	| Text<PythonMap, 'identifier.simple'>
 	| BuildInput<PythonMap, 'identifier.simple'>
 	| TailInput<PythonMap, 'identifier.simple', 'simple' | 'identifier'>
-	| PythonMap['nodes']['identifier.simple']
+	| NodeInput<PythonMap, 'identifier.simple'>
 	| ArmInput<BuildInput<PythonMap, 'pattern.element.spread', 'list_splat_pattern'>, pattern_element_spread$208$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'pattern.element.spread', 'spread', 'list_splat_pattern'>,
@@ -3499,7 +3513,7 @@ type _I19 =
 	  >
 	| ArmInput<BuildInput<PythonMap, 'pattern.element.spread.map'>, pattern_element_spread_map$Slots>
 	| ArmInput<TailInput<PythonMap, 'pattern.element.spread.map', 'map'>, pattern_element_spread_map$Slots>
-	| PythonMap['nodes']['pattern.element.spread.map'];
+	| NodeInput<PythonMap, 'pattern.element.spread.map'>;
 type _I20 =
 	| 'break'
 	| 'continue'
@@ -3515,7 +3529,7 @@ type _I20 =
 	| true
 	| ArmInput<BuildInput<PythonMap, 'declaration.constant'>, declaration_constant$Slots>
 	| ArmInput<TailInput<PythonMap, 'declaration.constant', 'constant'>, declaration_constant$Slots>
-	| PythonMap['nodes']['declaration.constant']
+	| NodeInput<PythonMap, 'declaration.constant'>
 	| ArmInput<
 			BuildInput<PythonMap, 'declaration.function', 'constructor_declaration' | 'method_declaration'>,
 			declaration_function$337$Slots
@@ -3532,34 +3546,34 @@ type _I20 =
 			TailInput<PythonMap, 'declaration.function', 'function', 'constructor_declaration' | 'method_declaration'>,
 			declaration_function$382$Slots
 	  >
-	| PythonMap['nodes']['declaration.function']
+	| NodeInput<PythonMap, 'declaration.function'>
 	| ArmInput<BuildInput<PythonMap, 'declaration.member.accessor.getter'>, declaration_member_accessor_getter$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'declaration.member.accessor.getter', 'getter'>,
 			declaration_member_accessor_getter$Slots
 	  >
-	| PythonMap['nodes']['declaration.member.accessor.getter']
+	| NodeInput<PythonMap, 'declaration.member.accessor.getter'>
 	| ArmInput<BuildInput<PythonMap, 'declaration.member.accessor.setter'>, declaration_member_accessor_setter$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'declaration.member.accessor.setter', 'setter'>,
 			declaration_member_accessor_setter$Slots
 	  >
-	| PythonMap['nodes']['declaration.member.accessor.setter']
+	| NodeInput<PythonMap, 'declaration.member.accessor.setter'>
 	| ArmInput<BuildInput<PythonMap, 'declaration.member.constructor'>, declaration_member_constructor$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'declaration.member.constructor', 'constructor'>,
 			declaration_member_constructor$Slots
 	  >
-	| PythonMap['nodes']['declaration.member.constructor']
+	| NodeInput<PythonMap, 'declaration.member.constructor'>
 	| ArmInput<BuildInput<PythonMap, 'declaration.member.method'>, declaration_member_method$Slots>
 	| ArmInput<TailInput<PythonMap, 'declaration.member.method', 'method'>, declaration_member_method$Slots>
-	| PythonMap['nodes']['declaration.member.method']
+	| NodeInput<PythonMap, 'declaration.member.method'>
 	| ArmInput<BuildInput<PythonMap, 'declaration.member.method.class'>, declaration_member_method_class$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'declaration.member.method.class', 'method.class'>,
 			declaration_member_method_class$Slots
 	  >
-	| PythonMap['nodes']['declaration.member.method.class']
+	| NodeInput<PythonMap, 'declaration.member.method.class'>
 	| ArmInput<
 			BuildInput<PythonMap, 'declaration.member.method.class.private_name'>,
 			declaration_member_method_class_private_name$Slots
@@ -3568,7 +3582,7 @@ type _I20 =
 			TailInput<PythonMap, 'declaration.member.method.class.private_name', 'class.private_name'>,
 			declaration_member_method_class_private_name$Slots
 	  >
-	| PythonMap['nodes']['declaration.member.method.class.private_name']
+	| NodeInput<PythonMap, 'declaration.member.method.class.private_name'>
 	| ArmInput<
 			BuildInput<PythonMap, 'declaration.member.method.private_name'>,
 			declaration_member_method_private_name$Slots
@@ -3577,16 +3591,16 @@ type _I20 =
 			TailInput<PythonMap, 'declaration.member.method.private_name', 'method.private_name'>,
 			declaration_member_method_private_name$Slots
 	  >
-	| PythonMap['nodes']['declaration.member.method.private_name']
+	| NodeInput<PythonMap, 'declaration.member.method.private_name'>
 	| ArmInput<BuildInput<PythonMap, 'declaration.member.method.special'>, declaration_member_method_special$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'declaration.member.method.special', 'special'>,
 			declaration_member_method_special$Slots
 	  >
-	| PythonMap['nodes']['declaration.member.method.special']
+	| NodeInput<PythonMap, 'declaration.member.method.special'>
 	| ArmInput<BuildInput<PythonMap, 'declaration.member.method.static'>, declaration_member_method_static$Slots>
 	| ArmInput<TailInput<PythonMap, 'declaration.member.method.static', 'static'>, declaration_member_method_static$Slots>
-	| PythonMap['nodes']['declaration.member.method.static']
+	| NodeInput<PythonMap, 'declaration.member.method.static'>
 	| ArmInput<
 			BuildInput<PythonMap, 'declaration.member.method.static.private_name'>,
 			declaration_member_method_static_private_name$Slots
@@ -3595,25 +3609,25 @@ type _I20 =
 			TailInput<PythonMap, 'declaration.member.method.static.private_name', 'static.private_name'>,
 			declaration_member_method_static_private_name$Slots
 	  >
-	| PythonMap['nodes']['declaration.member.method.static.private_name']
+	| NodeInput<PythonMap, 'declaration.member.method.static.private_name'>
 	| ArmInput<BuildInput<PythonMap, 'declaration.type.class'>, declaration_type_class$Slots>
 	| ArmInput<TailInput<PythonMap, 'declaration.type.class', 'type.class'>, declaration_type_class$Slots>
-	| PythonMap['nodes']['declaration.type.class']
+	| NodeInput<PythonMap, 'declaration.type.class'>
 	| ArmInput<BuildInput<PythonMap, 'declaration.type.type_alias'>, declaration_type_type_alias$Slots>
 	| ArmInput<TailInput<PythonMap, 'declaration.type.type_alias', 'type_alias'>, declaration_type_type_alias$Slots>
-	| PythonMap['nodes']['declaration.type.type_alias']
+	| NodeInput<PythonMap, 'declaration.type.type_alias'>
 	| ArmInput<BuildInput<PythonMap, 'declaration.variable'>, declaration_variable$Slots>
 	| ArmInput<TailInput<PythonMap, 'declaration.variable', 'variable'>, declaration_variable$Slots>
-	| PythonMap['nodes']['declaration.variable']
+	| NodeInput<PythonMap, 'declaration.variable'>
 	| ArmInput<BuildInput<PythonMap, 'expression.assignment'>, expression_assignment$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.assignment', 'assignment'>, expression_assignment$Slots>
-	| PythonMap['nodes']['expression.assignment']
+	| NodeInput<PythonMap, 'expression.assignment'>
 	| ArmInput<BuildInput<PythonMap, 'expression.assignment.compound.add'>, expression_assignment_compound_add$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.assignment.compound.add', 'compound.add'>,
 			expression_assignment_compound_add$Slots
 	  >
-	| PythonMap['nodes']['expression.assignment.compound.add']
+	| NodeInput<PythonMap, 'expression.assignment.compound.add'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.assignment.compound.bitwise_and'>,
 			expression_assignment_compound_bitwise_and$Slots
@@ -3622,7 +3636,7 @@ type _I20 =
 			TailInput<PythonMap, 'expression.assignment.compound.bitwise_and', 'bitwise_and'>,
 			expression_assignment_compound_bitwise_and$Slots
 	  >
-	| PythonMap['nodes']['expression.assignment.compound.bitwise_and']
+	| NodeInput<PythonMap, 'expression.assignment.compound.bitwise_and'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.assignment.compound.bitwise_or'>,
 			expression_assignment_compound_bitwise_or$Slots
@@ -3631,7 +3645,7 @@ type _I20 =
 			TailInput<PythonMap, 'expression.assignment.compound.bitwise_or', 'bitwise_or'>,
 			expression_assignment_compound_bitwise_or$Slots
 	  >
-	| PythonMap['nodes']['expression.assignment.compound.bitwise_or']
+	| NodeInput<PythonMap, 'expression.assignment.compound.bitwise_or'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.assignment.compound.bitwise_xor'>,
 			expression_assignment_compound_bitwise_xor$Slots
@@ -3640,7 +3654,7 @@ type _I20 =
 			TailInput<PythonMap, 'expression.assignment.compound.bitwise_xor', 'bitwise_xor'>,
 			expression_assignment_compound_bitwise_xor$Slots
 	  >
-	| PythonMap['nodes']['expression.assignment.compound.bitwise_xor']
+	| NodeInput<PythonMap, 'expression.assignment.compound.bitwise_xor'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.assignment.compound.divide'>,
 			expression_assignment_compound_divide$Slots
@@ -3649,7 +3663,7 @@ type _I20 =
 			TailInput<PythonMap, 'expression.assignment.compound.divide', 'compound.divide'>,
 			expression_assignment_compound_divide$Slots
 	  >
-	| PythonMap['nodes']['expression.assignment.compound.divide']
+	| NodeInput<PythonMap, 'expression.assignment.compound.divide'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.assignment.compound.exponent'>,
 			expression_assignment_compound_exponent$Slots
@@ -3658,7 +3672,7 @@ type _I20 =
 			TailInput<PythonMap, 'expression.assignment.compound.exponent', 'compound.exponent'>,
 			expression_assignment_compound_exponent$Slots
 	  >
-	| PythonMap['nodes']['expression.assignment.compound.exponent']
+	| NodeInput<PythonMap, 'expression.assignment.compound.exponent'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.assignment.compound.floor_divide'>,
 			expression_assignment_compound_floor_divide$Slots
@@ -3667,7 +3681,7 @@ type _I20 =
 			TailInput<PythonMap, 'expression.assignment.compound.floor_divide', 'compound.floor_divide'>,
 			expression_assignment_compound_floor_divide$Slots
 	  >
-	| PythonMap['nodes']['expression.assignment.compound.floor_divide']
+	| NodeInput<PythonMap, 'expression.assignment.compound.floor_divide'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.assignment.compound.matrix_multiply'>,
 			expression_assignment_compound_matrix_multiply$Slots
@@ -3676,7 +3690,7 @@ type _I20 =
 			TailInput<PythonMap, 'expression.assignment.compound.matrix_multiply', 'compound.matrix_multiply'>,
 			expression_assignment_compound_matrix_multiply$Slots
 	  >
-	| PythonMap['nodes']['expression.assignment.compound.matrix_multiply']
+	| NodeInput<PythonMap, 'expression.assignment.compound.matrix_multiply'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.assignment.compound.modulo'>,
 			expression_assignment_compound_modulo$Slots
@@ -3685,7 +3699,7 @@ type _I20 =
 			TailInput<PythonMap, 'expression.assignment.compound.modulo', 'compound.modulo'>,
 			expression_assignment_compound_modulo$Slots
 	  >
-	| PythonMap['nodes']['expression.assignment.compound.modulo']
+	| NodeInput<PythonMap, 'expression.assignment.compound.modulo'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.assignment.compound.multiply'>,
 			expression_assignment_compound_multiply$Slots
@@ -3694,7 +3708,7 @@ type _I20 =
 			TailInput<PythonMap, 'expression.assignment.compound.multiply', 'compound.multiply'>,
 			expression_assignment_compound_multiply$Slots
 	  >
-	| PythonMap['nodes']['expression.assignment.compound.multiply']
+	| NodeInput<PythonMap, 'expression.assignment.compound.multiply'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.assignment.compound.shift_left'>,
 			expression_assignment_compound_shift_left$Slots
@@ -3703,7 +3717,7 @@ type _I20 =
 			TailInput<PythonMap, 'expression.assignment.compound.shift_left', 'shift_left'>,
 			expression_assignment_compound_shift_left$Slots
 	  >
-	| PythonMap['nodes']['expression.assignment.compound.shift_left']
+	| NodeInput<PythonMap, 'expression.assignment.compound.shift_left'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.assignment.compound.shift_right'>,
 			expression_assignment_compound_shift_right$Slots
@@ -3712,7 +3726,7 @@ type _I20 =
 			TailInput<PythonMap, 'expression.assignment.compound.shift_right', 'shift_right'>,
 			expression_assignment_compound_shift_right$Slots
 	  >
-	| PythonMap['nodes']['expression.assignment.compound.shift_right']
+	| NodeInput<PythonMap, 'expression.assignment.compound.shift_right'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.assignment.compound.subtract'>,
 			expression_assignment_compound_subtract$Slots
@@ -3721,22 +3735,22 @@ type _I20 =
 			TailInput<PythonMap, 'expression.assignment.compound.subtract', 'compound.subtract'>,
 			expression_assignment_compound_subtract$Slots
 	  >
-	| PythonMap['nodes']['expression.assignment.compound.subtract']
+	| NodeInput<PythonMap, 'expression.assignment.compound.subtract'>
 	| ArmInput<BuildInput<PythonMap, 'expression.await'>, expression_await$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.await', 'await'>, expression_await$Slots>
-	| PythonMap['nodes']['expression.await']
+	| NodeInput<PythonMap, 'expression.await'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.arithmetic.add'>, expression_binary_arithmetic_add$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.arithmetic.add', 'arithmetic.add'>,
 			expression_binary_arithmetic_add$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.arithmetic.add']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.add'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.arithmetic.divide'>, expression_binary_arithmetic_divide$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.arithmetic.divide', 'arithmetic.divide'>,
 			expression_binary_arithmetic_divide$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.arithmetic.divide']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.divide'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.arithmetic.exponent'>,
 			expression_binary_arithmetic_exponent$Slots
@@ -3745,7 +3759,7 @@ type _I20 =
 			TailInput<PythonMap, 'expression.binary.arithmetic.exponent', 'arithmetic.exponent'>,
 			expression_binary_arithmetic_exponent$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.arithmetic.exponent']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.exponent'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.arithmetic.floor_divide'>,
 			expression_binary_arithmetic_floor_divide$Slots
@@ -3754,13 +3768,13 @@ type _I20 =
 			TailInput<PythonMap, 'expression.binary.arithmetic.floor_divide', 'arithmetic.floor_divide'>,
 			expression_binary_arithmetic_floor_divide$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.arithmetic.floor_divide']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.floor_divide'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.arithmetic.modulo'>, expression_binary_arithmetic_modulo$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.arithmetic.modulo', 'arithmetic.modulo'>,
 			expression_binary_arithmetic_modulo$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.arithmetic.modulo']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.modulo'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.arithmetic.multiply'>,
 			expression_binary_arithmetic_multiply$Slots
@@ -3769,7 +3783,7 @@ type _I20 =
 			TailInput<PythonMap, 'expression.binary.arithmetic.multiply', 'arithmetic.multiply'>,
 			expression_binary_arithmetic_multiply$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.arithmetic.multiply']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.multiply'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.arithmetic.subtract'>,
 			expression_binary_arithmetic_subtract$Slots
@@ -3778,34 +3792,34 @@ type _I20 =
 			TailInput<PythonMap, 'expression.binary.arithmetic.subtract', 'arithmetic.subtract'>,
 			expression_binary_arithmetic_subtract$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.arithmetic.subtract']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.subtract'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.bitwise.and'>, expression_binary_bitwise_and$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.bitwise.and', 'bitwise.and'>, expression_binary_bitwise_and$Slots>
-	| PythonMap['nodes']['expression.binary.bitwise.and']
+	| NodeInput<PythonMap, 'expression.binary.bitwise.and'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.bitwise.or'>, expression_binary_bitwise_or$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.bitwise.or', 'bitwise.or'>, expression_binary_bitwise_or$Slots>
-	| PythonMap['nodes']['expression.binary.bitwise.or']
+	| NodeInput<PythonMap, 'expression.binary.bitwise.or'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.bitwise.xor'>, expression_binary_bitwise_xor$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.bitwise.xor', 'xor'>, expression_binary_bitwise_xor$Slots>
-	| PythonMap['nodes']['expression.binary.bitwise.xor']
+	| NodeInput<PythonMap, 'expression.binary.bitwise.xor'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.comparison.chain'>, expression_binary_comparison_chain$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.comparison.chain', 'chain'>,
 			expression_binary_comparison_chain$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.comparison.chain']
+	| NodeInput<PythonMap, 'expression.binary.comparison.chain'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.comparison.equal'>, expression_binary_comparison_equal$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.comparison.equal', 'equal'>,
 			expression_binary_comparison_equal$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.comparison.equal']
+	| NodeInput<PythonMap, 'expression.binary.comparison.equal'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.comparison.greater'>, expression_binary_comparison_greater$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.comparison.greater', 'greater'>,
 			expression_binary_comparison_greater$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.comparison.greater']
+	| NodeInput<PythonMap, 'expression.binary.comparison.greater'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.comparison.greater_equal'>,
 			expression_binary_comparison_greater_equal$Slots
@@ -3814,10 +3828,10 @@ type _I20 =
 			TailInput<PythonMap, 'expression.binary.comparison.greater_equal', 'greater_equal'>,
 			expression_binary_comparison_greater_equal$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.comparison.greater_equal']
+	| NodeInput<PythonMap, 'expression.binary.comparison.greater_equal'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.comparison.less'>, expression_binary_comparison_less$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.comparison.less', 'less'>, expression_binary_comparison_less$Slots>
-	| PythonMap['nodes']['expression.binary.comparison.less']
+	| NodeInput<PythonMap, 'expression.binary.comparison.less'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.comparison.less_equal'>,
 			expression_binary_comparison_less_equal$Slots
@@ -3826,7 +3840,7 @@ type _I20 =
 			TailInput<PythonMap, 'expression.binary.comparison.less_equal', 'less_equal'>,
 			expression_binary_comparison_less_equal$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.comparison.less_equal']
+	| NodeInput<PythonMap, 'expression.binary.comparison.less_equal'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.comparison.not_equal'>,
 			expression_binary_comparison_not_equal$Slots
@@ -3835,7 +3849,7 @@ type _I20 =
 			TailInput<PythonMap, 'expression.binary.comparison.not_equal', 'not_equal'>,
 			expression_binary_comparison_not_equal$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.comparison.not_equal']
+	| NodeInput<PythonMap, 'expression.binary.comparison.not_equal'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.comparison.not_equal.legacy'>,
 			expression_binary_comparison_not_equal_legacy$Slots
@@ -3844,61 +3858,61 @@ type _I20 =
 			TailInput<PythonMap, 'expression.binary.comparison.not_equal.legacy', 'legacy'>,
 			expression_binary_comparison_not_equal_legacy$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.comparison.not_equal.legacy']
+	| NodeInput<PythonMap, 'expression.binary.comparison.not_equal.legacy'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.identity.is'>, expression_binary_identity_is$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.identity.is', 'is'>, expression_binary_identity_is$Slots>
-	| PythonMap['nodes']['expression.binary.identity.is']
+	| NodeInput<PythonMap, 'expression.binary.identity.is'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.identity.is_not'>, expression_binary_identity_is_not$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.identity.is_not', 'is_not'>,
 			expression_binary_identity_is_not$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.identity.is_not']
+	| NodeInput<PythonMap, 'expression.binary.identity.is_not'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.logical.and'>, expression_binary_logical_and$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.logical.and', 'logical.and'>, expression_binary_logical_and$Slots>
-	| PythonMap['nodes']['expression.binary.logical.and']
+	| NodeInput<PythonMap, 'expression.binary.logical.and'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.logical.or'>, expression_binary_logical_or$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.logical.or', 'logical.or'>, expression_binary_logical_or$Slots>
-	| PythonMap['nodes']['expression.binary.logical.or']
+	| NodeInput<PythonMap, 'expression.binary.logical.or'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.matrix_multiply'>, expression_binary_matrix_multiply$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.matrix_multiply', 'binary.matrix_multiply'>,
 			expression_binary_matrix_multiply$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.matrix_multiply']
+	| NodeInput<PythonMap, 'expression.binary.matrix_multiply'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.membership.in'>, expression_binary_membership_in$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.membership.in', 'in'>, expression_binary_membership_in$Slots>
-	| PythonMap['nodes']['expression.binary.membership.in']
+	| NodeInput<PythonMap, 'expression.binary.membership.in'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.membership.not_in'>, expression_binary_membership_not_in$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.membership.not_in', 'not_in'>,
 			expression_binary_membership_not_in$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.membership.not_in']
+	| NodeInput<PythonMap, 'expression.binary.membership.not_in'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.shift.left'>, expression_binary_shift_left$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.shift.left', 'left'>, expression_binary_shift_left$Slots>
-	| PythonMap['nodes']['expression.binary.shift.left']
+	| NodeInput<PythonMap, 'expression.binary.shift.left'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.shift.right'>, expression_binary_shift_right$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.shift.right', 'right'>, expression_binary_shift_right$Slots>
-	| PythonMap['nodes']['expression.binary.shift.right']
+	| NodeInput<PythonMap, 'expression.binary.shift.right'>
 	| ArmInput<BuildInput<PythonMap, 'expression.call'>, expression_call$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.call', 'call'>, expression_call$Slots>
-	| PythonMap['nodes']['expression.call']
+	| NodeInput<PythonMap, 'expression.call'>
 	| ArmInput<BuildInput<PythonMap, 'expression.call.member'>, expression_call_member$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.call.member', 'call.member'>, expression_call_member$Slots>
-	| PythonMap['nodes']['expression.call.member']
+	| NodeInput<PythonMap, 'expression.call.member'>
 	| ArmInput<BuildInput<PythonMap, 'expression.collection.list'>, expression_collection_list$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.collection.list', 'collection.list'>, expression_collection_list$Slots>
-	| PythonMap['nodes']['expression.collection.list']
+	| NodeInput<PythonMap, 'expression.collection.list'>
 	| ArmInput<BuildInput<PythonMap, 'expression.collection.map'>, expression_collection_map$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.collection.map', 'collection.map'>, expression_collection_map$Slots>
-	| PythonMap['nodes']['expression.collection.map']
+	| NodeInput<PythonMap, 'expression.collection.map'>
 	| ArmInput<BuildInput<PythonMap, 'expression.collection.set'>, expression_collection_set$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.collection.set', 'collection.set'>, expression_collection_set$Slots>
-	| PythonMap['nodes']['expression.collection.set']
+	| NodeInput<PythonMap, 'expression.collection.set'>
 	| ArmInput<BuildInput<PythonMap, 'expression.collection.tuple'>, expression_collection_tuple$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.collection.tuple', 'tuple'>, expression_collection_tuple$Slots>
-	| PythonMap['nodes']['expression.collection.tuple']
+	| NodeInput<PythonMap, 'expression.collection.tuple'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.collection.tuple.bare', 'expression_statement_tuple'>,
 			expression_collection_tuple_bare$307$150$Slots
@@ -3907,141 +3921,141 @@ type _I20 =
 			TailInput<PythonMap, 'expression.collection.tuple.bare', 'bare', 'expression_statement_tuple'>,
 			expression_collection_tuple_bare$307$150$Slots
 	  >
-	| PythonMap['nodes']['expression.collection.tuple.bare']
+	| NodeInput<PythonMap, 'expression.collection.tuple.bare'>
 	| ArmInput<BuildInput<PythonMap, 'expression.comprehension.generator'>, expression_comprehension_generator$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.comprehension.generator', 'generator'>,
 			expression_comprehension_generator$Slots
 	  >
-	| PythonMap['nodes']['expression.comprehension.generator']
+	| NodeInput<PythonMap, 'expression.comprehension.generator'>
 	| ArmInput<BuildInput<PythonMap, 'expression.comprehension.list'>, expression_comprehension_list$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.comprehension.list', 'comprehension.list'>,
 			expression_comprehension_list$Slots
 	  >
-	| PythonMap['nodes']['expression.comprehension.list']
+	| NodeInput<PythonMap, 'expression.comprehension.list'>
 	| ArmInput<BuildInput<PythonMap, 'expression.comprehension.map'>, expression_comprehension_map$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.comprehension.map', 'comprehension.map'>,
 			expression_comprehension_map$Slots
 	  >
-	| PythonMap['nodes']['expression.comprehension.map']
+	| NodeInput<PythonMap, 'expression.comprehension.map'>
 	| ArmInput<BuildInput<PythonMap, 'expression.comprehension.set'>, expression_comprehension_set$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.comprehension.set', 'comprehension.set'>,
 			expression_comprehension_set$Slots
 	  >
-	| PythonMap['nodes']['expression.comprehension.set']
+	| NodeInput<PythonMap, 'expression.comprehension.set'>
 	| ArmInput<BuildInput<PythonMap, 'expression.conditional'>, expression_conditional$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.conditional', 'conditional'>, expression_conditional$Slots>
-	| PythonMap['nodes']['expression.conditional']
+	| NodeInput<PythonMap, 'expression.conditional'>
 	| ArmInput<BuildInput<PythonMap, 'expression.lambda'>, expression_lambda$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
-	| PythonMap['nodes']['expression.lambda']
+	| NodeInput<PythonMap, 'expression.lambda'>
 	| ArmInput<BuildInput<PythonMap, 'expression.member'>, expression_member$Slots>
-	| PythonMap['nodes']['expression.member']
+	| NodeInput<PythonMap, 'expression.member'>
 	| ArmInput<BuildInput<PythonMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
-	| PythonMap['nodes']['expression.parenthesized']
+	| NodeInput<PythonMap, 'expression.parenthesized'>
 	| ArmInput<BuildInput<PythonMap, 'expression.subscript'>, expression_subscript$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
-	| PythonMap['nodes']['expression.subscript']
+	| NodeInput<PythonMap, 'expression.subscript'>
 	| ArmInput<BuildInput<PythonMap, 'expression.unary.bitwise_not'>, expression_unary_bitwise_not$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.unary.bitwise_not', 'bitwise_not'>, expression_unary_bitwise_not$Slots>
-	| PythonMap['nodes']['expression.unary.bitwise_not']
+	| NodeInput<PythonMap, 'expression.unary.bitwise_not'>
 	| ArmInput<BuildInput<PythonMap, 'expression.unary.negation'>, expression_unary_negation$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.unary.negation', 'negation'>, expression_unary_negation$Slots>
-	| PythonMap['nodes']['expression.unary.negation']
+	| NodeInput<PythonMap, 'expression.unary.negation'>
 	| ArmInput<BuildInput<PythonMap, 'expression.unary.not'>, expression_unary_not$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.unary.not', 'not'>, expression_unary_not$Slots>
-	| PythonMap['nodes']['expression.unary.not']
+	| NodeInput<PythonMap, 'expression.unary.not'>
 	| ArmInput<BuildInput<PythonMap, 'expression.unary.plus'>, expression_unary_plus$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.unary.plus', 'plus'>, expression_unary_plus$Slots>
-	| PythonMap['nodes']['expression.unary.plus']
+	| NodeInput<PythonMap, 'expression.unary.plus'>
 	| ArmInput<BuildInput<PythonMap, 'expression.yield'>, expression_yield$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.yield', 'yield'>, expression_yield$Slots>
-	| PythonMap['nodes']['expression.yield']
+	| NodeInput<PythonMap, 'expression.yield'>
 	| ArmInput<BuildInput<PythonMap, 'expression.yield.delegate'>, expression_yield_delegate$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.yield.delegate', 'delegate'>, expression_yield_delegate$Slots>
-	| PythonMap['nodes']['expression.yield.delegate']
+	| NodeInput<PythonMap, 'expression.yield.delegate'>
 	| BuildInput<PythonMap, 'identifier.simple'>
 	| TailInput<PythonMap, 'identifier.simple', 'simple' | 'identifier'>
-	| PythonMap['nodes']['identifier.simple']
+	| NodeInput<PythonMap, 'identifier.simple'>
 	| BuildInput<PythonMap, 'literal.boolean.false'>
 	| TailInput<PythonMap, 'literal.boolean.false', 'false'>
-	| PythonMap['nodes']['literal.boolean.false']
+	| NodeInput<PythonMap, 'literal.boolean.false'>
 	| BuildInput<PythonMap, 'literal.boolean.true'>
 	| TailInput<PythonMap, 'literal.boolean.true', 'true'>
-	| PythonMap['nodes']['literal.boolean.true']
+	| NodeInput<PythonMap, 'literal.boolean.true'>
 	| BuildInput<PythonMap, 'literal.ellipsis'>
 	| TailInput<PythonMap, 'literal.ellipsis', 'ellipsis'>
-	| PythonMap['nodes']['literal.ellipsis']
+	| NodeInput<PythonMap, 'literal.ellipsis'>
 	| BuildInput<PythonMap, 'literal.null'>
 	| TailInput<PythonMap, 'literal.null', 'null'>
-	| PythonMap['nodes']['literal.null']
+	| NodeInput<PythonMap, 'literal.null'>
 	| BuildInput<PythonMap, 'literal.number.float'>
 	| TailInput<PythonMap, 'literal.number.float', 'float'>
-	| PythonMap['nodes']['literal.number.float']
+	| NodeInput<PythonMap, 'literal.number.float'>
 	| BuildInput<PythonMap, 'literal.number.float.leading_point'>
 	| TailInput<PythonMap, 'literal.number.float.leading_point', 'leading_point'>
-	| PythonMap['nodes']['literal.number.float.leading_point']
+	| NodeInput<PythonMap, 'literal.number.float.leading_point'>
 	| BuildInput<PythonMap, 'literal.number.float.scientific'>
 	| TailInput<PythonMap, 'literal.number.float.scientific', 'scientific'>
-	| PythonMap['nodes']['literal.number.float.scientific']
+	| NodeInput<PythonMap, 'literal.number.float.scientific'>
 	| BuildInput<PythonMap, 'literal.number.integer'>
 	| TailInput<PythonMap, 'literal.number.integer', 'integer'>
-	| PythonMap['nodes']['literal.number.integer']
+	| NodeInput<PythonMap, 'literal.number.integer'>
 	| BuildInput<PythonMap, 'literal.number.integer.big'>
 	| TailInput<PythonMap, 'literal.number.integer.big', 'big'>
-	| PythonMap['nodes']['literal.number.integer.big']
+	| NodeInput<PythonMap, 'literal.number.integer.big'>
 	| BuildInput<PythonMap, 'literal.number.integer.big.binary'>
 	| TailInput<PythonMap, 'literal.number.integer.big.binary', 'big.binary'>
-	| PythonMap['nodes']['literal.number.integer.big.binary']
+	| NodeInput<PythonMap, 'literal.number.integer.big.binary'>
 	| BuildInput<PythonMap, 'literal.number.integer.big.hex'>
 	| TailInput<PythonMap, 'literal.number.integer.big.hex', 'big.hex'>
-	| PythonMap['nodes']['literal.number.integer.big.hex']
+	| NodeInput<PythonMap, 'literal.number.integer.big.hex'>
 	| BuildInput<PythonMap, 'literal.number.integer.big.octal'>
 	| TailInput<PythonMap, 'literal.number.integer.big.octal', 'big.octal'>
-	| PythonMap['nodes']['literal.number.integer.big.octal']
+	| NodeInput<PythonMap, 'literal.number.integer.big.octal'>
 	| BuildInput<PythonMap, 'literal.number.integer.binary'>
 	| TailInput<PythonMap, 'literal.number.integer.binary', 'integer.binary'>
-	| PythonMap['nodes']['literal.number.integer.binary']
+	| NodeInput<PythonMap, 'literal.number.integer.binary'>
 	| BuildInput<PythonMap, 'literal.number.integer.hex'>
 	| TailInput<PythonMap, 'literal.number.integer.hex', 'integer.hex'>
-	| PythonMap['nodes']['literal.number.integer.hex']
+	| NodeInput<PythonMap, 'literal.number.integer.hex'>
 	| BuildInput<PythonMap, 'literal.number.integer.imaginary'>
 	| TailInput<PythonMap, 'literal.number.integer.imaginary', 'imaginary'>
-	| PythonMap['nodes']['literal.number.integer.imaginary']
+	| NodeInput<PythonMap, 'literal.number.integer.imaginary'>
 	| BuildInput<PythonMap, 'literal.number.integer.octal'>
 	| TailInput<PythonMap, 'literal.number.integer.octal', 'integer.octal'>
-	| PythonMap['nodes']['literal.number.integer.octal']
+	| NodeInput<PythonMap, 'literal.number.integer.octal'>
 	| BuildInput<PythonMap, 'literal.string'>
 	| TailInput<PythonMap, 'literal.string', 'string'>
-	| PythonMap['nodes']['literal.string']
+	| NodeInput<PythonMap, 'literal.string'>
 	| BuildInput<PythonMap, 'literal.string.bytes'>
 	| TailInput<PythonMap, 'literal.string.bytes', 'bytes'>
-	| PythonMap['nodes']['literal.string.bytes']
+	| NodeInput<PythonMap, 'literal.string.bytes'>
 	| BuildInput<PythonMap, 'literal.string.bytes.multiline'>
 	| TailInput<PythonMap, 'literal.string.bytes.multiline', 'bytes.multiline'>
-	| PythonMap['nodes']['literal.string.bytes.multiline']
+	| NodeInput<PythonMap, 'literal.string.bytes.multiline'>
 	| BuildInput<PythonMap, 'literal.string.bytes.raw'>
 	| TailInput<PythonMap, 'literal.string.bytes.raw', 'bytes.raw'>
-	| PythonMap['nodes']['literal.string.bytes.raw']
+	| NodeInput<PythonMap, 'literal.string.bytes.raw'>
 	| BuildInput<PythonMap, 'literal.string.bytes.raw.multiline'>
 	| TailInput<PythonMap, 'literal.string.bytes.raw.multiline', 'bytes.raw.multiline'>
-	| PythonMap['nodes']['literal.string.bytes.raw.multiline']
+	| NodeInput<PythonMap, 'literal.string.bytes.raw.multiline'>
 	| ArmInput<BuildInput<PythonMap, 'literal.string.concatenated'>, literal_string_concatenated$Slots>
 	| ArmInput<TailInput<PythonMap, 'literal.string.concatenated', 'concatenated'>, literal_string_concatenated$Slots>
-	| PythonMap['nodes']['literal.string.concatenated']
+	| NodeInput<PythonMap, 'literal.string.concatenated'>
 	| ArmInput<BuildInput<PythonMap, 'literal.string.interpolated'>, literal_string_interpolated$Slots>
 	| ArmInput<TailInput<PythonMap, 'literal.string.interpolated', 'interpolated'>, literal_string_interpolated$Slots>
-	| PythonMap['nodes']['literal.string.interpolated']
+	| NodeInput<PythonMap, 'literal.string.interpolated'>
 	| ArmInput<BuildInput<PythonMap, 'literal.string.interpolated.deferred'>, literal_string_interpolated_deferred$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'literal.string.interpolated.deferred', 'deferred'>,
 			literal_string_interpolated_deferred$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.deferred']
+	| NodeInput<PythonMap, 'literal.string.interpolated.deferred'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.deferred.multiline'>,
 			literal_string_interpolated_deferred_multiline$Slots
@@ -4050,7 +4064,7 @@ type _I20 =
 			TailInput<PythonMap, 'literal.string.interpolated.deferred.multiline', 'deferred.multiline'>,
 			literal_string_interpolated_deferred_multiline$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.deferred.multiline']
+	| NodeInput<PythonMap, 'literal.string.interpolated.deferred.multiline'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.deferred.raw'>,
 			literal_string_interpolated_deferred_raw$Slots
@@ -4059,7 +4073,7 @@ type _I20 =
 			TailInput<PythonMap, 'literal.string.interpolated.deferred.raw', 'deferred.raw'>,
 			literal_string_interpolated_deferred_raw$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.deferred.raw']
+	| NodeInput<PythonMap, 'literal.string.interpolated.deferred.raw'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.deferred.raw.multiline'>,
 			literal_string_interpolated_deferred_raw_multiline$Slots
@@ -4068,7 +4082,7 @@ type _I20 =
 			TailInput<PythonMap, 'literal.string.interpolated.deferred.raw.multiline', 'deferred.raw.multiline'>,
 			literal_string_interpolated_deferred_raw_multiline$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.deferred.raw.multiline']
+	| NodeInput<PythonMap, 'literal.string.interpolated.deferred.raw.multiline'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.multiline'>,
 			literal_string_interpolated_multiline$Slots
@@ -4077,13 +4091,13 @@ type _I20 =
 			TailInput<PythonMap, 'literal.string.interpolated.multiline', 'interpolated.multiline'>,
 			literal_string_interpolated_multiline$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.multiline']
+	| NodeInput<PythonMap, 'literal.string.interpolated.multiline'>
 	| ArmInput<BuildInput<PythonMap, 'literal.string.interpolated.raw'>, literal_string_interpolated_raw$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'literal.string.interpolated.raw', 'interpolated.raw'>,
 			literal_string_interpolated_raw$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.raw']
+	| NodeInput<PythonMap, 'literal.string.interpolated.raw'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.raw.multiline'>,
 			literal_string_interpolated_raw_multiline$Slots
@@ -4092,70 +4106,70 @@ type _I20 =
 			TailInput<PythonMap, 'literal.string.interpolated.raw.multiline', 'interpolated.raw.multiline'>,
 			literal_string_interpolated_raw_multiline$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.raw.multiline']
+	| NodeInput<PythonMap, 'literal.string.interpolated.raw.multiline'>
 	| BuildInput<PythonMap, 'literal.string.multiline'>
 	| TailInput<PythonMap, 'literal.string.multiline', 'string.multiline'>
-	| PythonMap['nodes']['literal.string.multiline']
+	| NodeInput<PythonMap, 'literal.string.multiline'>
 	| BuildInput<PythonMap, 'literal.string.raw'>
 	| TailInput<PythonMap, 'literal.string.raw', 'string.raw'>
-	| PythonMap['nodes']['literal.string.raw']
+	| NodeInput<PythonMap, 'literal.string.raw'>
 	| BuildInput<PythonMap, 'literal.string.raw.multiline'>
 	| TailInput<PythonMap, 'literal.string.raw.multiline', 'string.raw.multiline'>
-	| PythonMap['nodes']['literal.string.raw.multiline']
+	| NodeInput<PythonMap, 'literal.string.raw.multiline'>
 	| BuildInput<PythonMap, 'literal.string.unicode'>
 	| TailInput<PythonMap, 'literal.string.unicode', 'unicode'>
-	| PythonMap['nodes']['literal.string.unicode']
+	| NodeInput<PythonMap, 'literal.string.unicode'>
 	| ArmInput<BuildInput<PythonMap, 'statement.assert'>, statement_assert$Slots>
 	| ArmInput<TailInput<PythonMap, 'statement.assert', 'assert'>, statement_assert$Slots>
-	| PythonMap['nodes']['statement.assert']
+	| NodeInput<PythonMap, 'statement.assert'>
 	| ArmInput<BuildInput<PythonMap, 'statement.delete'>, statement_delete$Slots>
 	| ArmInput<TailInput<PythonMap, 'statement.delete', 'delete'>, statement_delete$Slots>
-	| PythonMap['nodes']['statement.delete']
+	| NodeInput<PythonMap, 'statement.delete'>
 	| ArmInput<BuildInput<PythonMap, 'statement.exec'>, statement_exec$Slots>
 	| ArmInput<TailInput<PythonMap, 'statement.exec', 'exec'>, statement_exec$Slots>
-	| PythonMap['nodes']['statement.exec']
+	| NodeInput<PythonMap, 'statement.exec'>
 	| BuildInput<PythonMap, 'statement.global'>
 	| TailInput<PythonMap, 'statement.global', 'global'>
-	| PythonMap['nodes']['statement.global']
+	| NodeInput<PythonMap, 'statement.global'>
 	| ArmInput<BuildInput<PythonMap, 'statement.if'>, statement_if$Slots>
 	| ArmInput<TailInput<PythonMap, 'statement.if', 'if'>, statement_if$Slots>
-	| PythonMap['nodes']['statement.if']
+	| NodeInput<PythonMap, 'statement.if'>
 	| ArmInput<BuildInput<PythonMap, 'statement.import'>, statement_import$Slots>
 	| ArmInput<TailInput<PythonMap, 'statement.import', 'import'>, statement_import$Slots>
-	| PythonMap['nodes']['statement.import']
+	| NodeInput<PythonMap, 'statement.import'>
 	| ArmInput<BuildInput<PythonMap, 'statement.import.from'>, statement_import_from$Slots>
 	| ArmInput<TailInput<PythonMap, 'statement.import.from', 'from'>, statement_import_from$Slots>
-	| PythonMap['nodes']['statement.import.from']
+	| NodeInput<PythonMap, 'statement.import.from'>
 	| ArmInput<BuildInput<PythonMap, 'statement.import.future'>, statement_import_future$Slots>
 	| ArmInput<TailInput<PythonMap, 'statement.import.future', 'future'>, statement_import_future$Slots>
-	| PythonMap['nodes']['statement.import.future']
+	| NodeInput<PythonMap, 'statement.import.future'>
 	| ArmInput<BuildInput<PythonMap, 'statement.loop.for_each'>, statement_loop_for_each$Slots>
 	| ArmInput<TailInput<PythonMap, 'statement.loop.for_each', 'for_each'>, statement_loop_for_each$Slots>
-	| PythonMap['nodes']['statement.loop.for_each']
+	| NodeInput<PythonMap, 'statement.loop.for_each'>
 	| ArmInput<BuildInput<PythonMap, 'statement.loop.while'>, statement_loop_while$Slots>
 	| ArmInput<TailInput<PythonMap, 'statement.loop.while', 'while'>, statement_loop_while$Slots>
-	| PythonMap['nodes']['statement.loop.while']
+	| NodeInput<PythonMap, 'statement.loop.while'>
 	| ArmInput<BuildInput<PythonMap, 'statement.match'>, statement_match$Slots>
 	| ArmInput<TailInput<PythonMap, 'statement.match', 'match'>, statement_match$Slots>
-	| PythonMap['nodes']['statement.match']
+	| NodeInput<PythonMap, 'statement.match'>
 	| BuildInput<PythonMap, 'statement.nonlocal'>
 	| TailInput<PythonMap, 'statement.nonlocal', 'nonlocal'>
-	| PythonMap['nodes']['statement.nonlocal']
+	| NodeInput<PythonMap, 'statement.nonlocal'>
 	| ArmInput<BuildInput<PythonMap, 'statement.print'>, statement_print$Slots>
 	| ArmInput<TailInput<PythonMap, 'statement.print', 'print'>, statement_print$Slots>
-	| PythonMap['nodes']['statement.print']
+	| NodeInput<PythonMap, 'statement.print'>
 	| ArmInput<BuildInput<PythonMap, 'statement.resource'>, statement_resource$Slots>
 	| ArmInput<TailInput<PythonMap, 'statement.resource', 'resource'>, statement_resource$Slots>
-	| PythonMap['nodes']['statement.resource']
+	| NodeInput<PythonMap, 'statement.resource'>
 	| ArmInput<BuildInput<PythonMap, 'statement.return'>, statement_return$Slots>
 	| ArmInput<TailInput<PythonMap, 'statement.return', 'return'>, statement_return$Slots>
-	| PythonMap['nodes']['statement.return']
+	| NodeInput<PythonMap, 'statement.return'>
 	| ArmInput<BuildInput<PythonMap, 'statement.throw'>, statement_throw$Slots>
 	| ArmInput<TailInput<PythonMap, 'statement.throw', 'throw'>, statement_throw$Slots>
-	| PythonMap['nodes']['statement.throw']
+	| NodeInput<PythonMap, 'statement.throw'>
 	| ArmInput<BuildInput<PythonMap, 'statement.try'>, statement_try$Slots>
 	| ArmInput<TailInput<PythonMap, 'statement.try', 'try'>, statement_try$Slots>
-	| PythonMap['nodes']['statement.try'];
+	| NodeInput<PythonMap, 'statement.try'>;
 type _I21 =
 	| Text<PythonMap, 'identifier.simple'>
 	| Text<PythonMap, 'literal.number.integer'>
@@ -4165,16 +4179,16 @@ type _I21 =
 	| true
 	| ArmInput<BuildInput<PythonMap, 'expression.await'>, expression_await$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.await', 'await'>, expression_await$Slots>
-	| PythonMap['nodes']['expression.await']
+	| NodeInput<PythonMap, 'expression.await'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.arithmetic.add'>, expression_binary_arithmetic_add$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.arithmetic.add', 'add'>, expression_binary_arithmetic_add$Slots>
-	| PythonMap['nodes']['expression.binary.arithmetic.add']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.add'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.arithmetic.divide'>, expression_binary_arithmetic_divide$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.arithmetic.divide', 'divide'>,
 			expression_binary_arithmetic_divide$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.arithmetic.divide']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.divide'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.arithmetic.exponent'>,
 			expression_binary_arithmetic_exponent$Slots
@@ -4183,7 +4197,7 @@ type _I21 =
 			TailInput<PythonMap, 'expression.binary.arithmetic.exponent', 'exponent'>,
 			expression_binary_arithmetic_exponent$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.arithmetic.exponent']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.exponent'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.arithmetic.floor_divide'>,
 			expression_binary_arithmetic_floor_divide$Slots
@@ -4192,13 +4206,13 @@ type _I21 =
 			TailInput<PythonMap, 'expression.binary.arithmetic.floor_divide', 'floor_divide'>,
 			expression_binary_arithmetic_floor_divide$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.arithmetic.floor_divide']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.floor_divide'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.arithmetic.modulo'>, expression_binary_arithmetic_modulo$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.arithmetic.modulo', 'modulo'>,
 			expression_binary_arithmetic_modulo$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.arithmetic.modulo']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.modulo'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.arithmetic.multiply'>,
 			expression_binary_arithmetic_multiply$Slots
@@ -4207,7 +4221,7 @@ type _I21 =
 			TailInput<PythonMap, 'expression.binary.arithmetic.multiply', 'multiply'>,
 			expression_binary_arithmetic_multiply$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.arithmetic.multiply']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.multiply'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.arithmetic.subtract'>,
 			expression_binary_arithmetic_subtract$Slots
@@ -4216,165 +4230,165 @@ type _I21 =
 			TailInput<PythonMap, 'expression.binary.arithmetic.subtract', 'subtract'>,
 			expression_binary_arithmetic_subtract$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.arithmetic.subtract']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.subtract'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.bitwise.and'>, expression_binary_bitwise_and$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.bitwise.and', 'and'>, expression_binary_bitwise_and$Slots>
-	| PythonMap['nodes']['expression.binary.bitwise.and']
+	| NodeInput<PythonMap, 'expression.binary.bitwise.and'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.bitwise.or'>, expression_binary_bitwise_or$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.bitwise.or', 'or'>, expression_binary_bitwise_or$Slots>
-	| PythonMap['nodes']['expression.binary.bitwise.or']
+	| NodeInput<PythonMap, 'expression.binary.bitwise.or'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.bitwise.xor'>, expression_binary_bitwise_xor$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.bitwise.xor', 'xor'>, expression_binary_bitwise_xor$Slots>
-	| PythonMap['nodes']['expression.binary.bitwise.xor']
+	| NodeInput<PythonMap, 'expression.binary.bitwise.xor'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.matrix_multiply'>, expression_binary_matrix_multiply$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.matrix_multiply', 'matrix_multiply'>,
 			expression_binary_matrix_multiply$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.matrix_multiply']
+	| NodeInput<PythonMap, 'expression.binary.matrix_multiply'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.shift.left'>, expression_binary_shift_left$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.shift.left', 'left'>, expression_binary_shift_left$Slots>
-	| PythonMap['nodes']['expression.binary.shift.left']
+	| NodeInput<PythonMap, 'expression.binary.shift.left'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.shift.right'>, expression_binary_shift_right$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.shift.right', 'right'>, expression_binary_shift_right$Slots>
-	| PythonMap['nodes']['expression.binary.shift.right']
+	| NodeInput<PythonMap, 'expression.binary.shift.right'>
 	| ArmInput<BuildInput<PythonMap, 'expression.call'>, expression_call$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.call', 'call'>, expression_call$Slots>
-	| PythonMap['nodes']['expression.call']
+	| NodeInput<PythonMap, 'expression.call'>
 	| ArmInput<BuildInput<PythonMap, 'expression.call.member'>, expression_call_member$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.call.member', 'call.member'>, expression_call_member$Slots>
-	| PythonMap['nodes']['expression.call.member']
+	| NodeInput<PythonMap, 'expression.call.member'>
 	| ArmInput<BuildInput<PythonMap, 'expression.collection.list'>, expression_collection_list$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.collection.list', 'collection.list'>, expression_collection_list$Slots>
-	| PythonMap['nodes']['expression.collection.list']
+	| NodeInput<PythonMap, 'expression.collection.list'>
 	| ArmInput<BuildInput<PythonMap, 'expression.collection.map'>, expression_collection_map$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.collection.map', 'collection.map'>, expression_collection_map$Slots>
-	| PythonMap['nodes']['expression.collection.map']
+	| NodeInput<PythonMap, 'expression.collection.map'>
 	| ArmInput<BuildInput<PythonMap, 'expression.collection.set'>, expression_collection_set$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.collection.set', 'collection.set'>, expression_collection_set$Slots>
-	| PythonMap['nodes']['expression.collection.set']
+	| NodeInput<PythonMap, 'expression.collection.set'>
 	| ArmInput<BuildInput<PythonMap, 'expression.collection.tuple'>, expression_collection_tuple$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.collection.tuple', 'tuple'>, expression_collection_tuple$Slots>
-	| PythonMap['nodes']['expression.collection.tuple']
+	| NodeInput<PythonMap, 'expression.collection.tuple'>
 	| ArmInput<BuildInput<PythonMap, 'expression.comprehension.generator'>, expression_comprehension_generator$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.comprehension.generator', 'generator'>,
 			expression_comprehension_generator$Slots
 	  >
-	| PythonMap['nodes']['expression.comprehension.generator']
+	| NodeInput<PythonMap, 'expression.comprehension.generator'>
 	| ArmInput<BuildInput<PythonMap, 'expression.comprehension.list'>, expression_comprehension_list$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.comprehension.list', 'comprehension.list'>,
 			expression_comprehension_list$Slots
 	  >
-	| PythonMap['nodes']['expression.comprehension.list']
+	| NodeInput<PythonMap, 'expression.comprehension.list'>
 	| ArmInput<BuildInput<PythonMap, 'expression.comprehension.map'>, expression_comprehension_map$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.comprehension.map', 'comprehension.map'>,
 			expression_comprehension_map$Slots
 	  >
-	| PythonMap['nodes']['expression.comprehension.map']
+	| NodeInput<PythonMap, 'expression.comprehension.map'>
 	| ArmInput<BuildInput<PythonMap, 'expression.comprehension.set'>, expression_comprehension_set$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.comprehension.set', 'comprehension.set'>,
 			expression_comprehension_set$Slots
 	  >
-	| PythonMap['nodes']['expression.comprehension.set']
+	| NodeInput<PythonMap, 'expression.comprehension.set'>
 	| ArmInput<BuildInput<PythonMap, 'expression.member'>, expression_member$Slots>
-	| PythonMap['nodes']['expression.member']
+	| NodeInput<PythonMap, 'expression.member'>
 	| ArmInput<BuildInput<PythonMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
-	| PythonMap['nodes']['expression.parenthesized']
+	| NodeInput<PythonMap, 'expression.parenthesized'>
 	| ArmInput<BuildInput<PythonMap, 'expression.subscript'>, expression_subscript$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
-	| PythonMap['nodes']['expression.subscript']
+	| NodeInput<PythonMap, 'expression.subscript'>
 	| ArmInput<BuildInput<PythonMap, 'expression.unary.bitwise_not'>, expression_unary_bitwise_not$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.unary.bitwise_not', 'bitwise_not'>, expression_unary_bitwise_not$Slots>
-	| PythonMap['nodes']['expression.unary.bitwise_not']
+	| NodeInput<PythonMap, 'expression.unary.bitwise_not'>
 	| ArmInput<BuildInput<PythonMap, 'expression.unary.negation'>, expression_unary_negation$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.unary.negation', 'negation'>, expression_unary_negation$Slots>
-	| PythonMap['nodes']['expression.unary.negation']
+	| NodeInput<PythonMap, 'expression.unary.negation'>
 	| ArmInput<BuildInput<PythonMap, 'expression.unary.plus'>, expression_unary_plus$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.unary.plus', 'plus'>, expression_unary_plus$Slots>
-	| PythonMap['nodes']['expression.unary.plus']
+	| NodeInput<PythonMap, 'expression.unary.plus'>
 	| BuildInput<PythonMap, 'identifier.simple'>
 	| TailInput<PythonMap, 'identifier.simple', 'simple' | 'identifier'>
-	| PythonMap['nodes']['identifier.simple']
+	| NodeInput<PythonMap, 'identifier.simple'>
 	| BuildInput<PythonMap, 'literal.boolean.false'>
 	| TailInput<PythonMap, 'literal.boolean.false', 'false'>
-	| PythonMap['nodes']['literal.boolean.false']
+	| NodeInput<PythonMap, 'literal.boolean.false'>
 	| BuildInput<PythonMap, 'literal.boolean.true'>
 	| TailInput<PythonMap, 'literal.boolean.true', 'true'>
-	| PythonMap['nodes']['literal.boolean.true']
+	| NodeInput<PythonMap, 'literal.boolean.true'>
 	| BuildInput<PythonMap, 'literal.ellipsis'>
 	| TailInput<PythonMap, 'literal.ellipsis', 'ellipsis'>
-	| PythonMap['nodes']['literal.ellipsis']
+	| NodeInput<PythonMap, 'literal.ellipsis'>
 	| BuildInput<PythonMap, 'literal.null'>
 	| TailInput<PythonMap, 'literal.null', 'null'>
-	| PythonMap['nodes']['literal.null']
+	| NodeInput<PythonMap, 'literal.null'>
 	| BuildInput<PythonMap, 'literal.number.float'>
 	| TailInput<PythonMap, 'literal.number.float', 'float'>
-	| PythonMap['nodes']['literal.number.float']
+	| NodeInput<PythonMap, 'literal.number.float'>
 	| BuildInput<PythonMap, 'literal.number.float.leading_point'>
 	| TailInput<PythonMap, 'literal.number.float.leading_point', 'leading_point'>
-	| PythonMap['nodes']['literal.number.float.leading_point']
+	| NodeInput<PythonMap, 'literal.number.float.leading_point'>
 	| BuildInput<PythonMap, 'literal.number.float.scientific'>
 	| TailInput<PythonMap, 'literal.number.float.scientific', 'scientific'>
-	| PythonMap['nodes']['literal.number.float.scientific']
+	| NodeInput<PythonMap, 'literal.number.float.scientific'>
 	| BuildInput<PythonMap, 'literal.number.integer'>
 	| TailInput<PythonMap, 'literal.number.integer', 'integer'>
-	| PythonMap['nodes']['literal.number.integer']
+	| NodeInput<PythonMap, 'literal.number.integer'>
 	| BuildInput<PythonMap, 'literal.number.integer.big'>
 	| TailInput<PythonMap, 'literal.number.integer.big', 'big'>
-	| PythonMap['nodes']['literal.number.integer.big']
+	| NodeInput<PythonMap, 'literal.number.integer.big'>
 	| BuildInput<PythonMap, 'literal.number.integer.big.binary'>
 	| TailInput<PythonMap, 'literal.number.integer.big.binary', 'big.binary'>
-	| PythonMap['nodes']['literal.number.integer.big.binary']
+	| NodeInput<PythonMap, 'literal.number.integer.big.binary'>
 	| BuildInput<PythonMap, 'literal.number.integer.big.hex'>
 	| TailInput<PythonMap, 'literal.number.integer.big.hex', 'big.hex'>
-	| PythonMap['nodes']['literal.number.integer.big.hex']
+	| NodeInput<PythonMap, 'literal.number.integer.big.hex'>
 	| BuildInput<PythonMap, 'literal.number.integer.big.octal'>
 	| TailInput<PythonMap, 'literal.number.integer.big.octal', 'big.octal'>
-	| PythonMap['nodes']['literal.number.integer.big.octal']
+	| NodeInput<PythonMap, 'literal.number.integer.big.octal'>
 	| BuildInput<PythonMap, 'literal.number.integer.binary'>
 	| TailInput<PythonMap, 'literal.number.integer.binary', 'integer.binary'>
-	| PythonMap['nodes']['literal.number.integer.binary']
+	| NodeInput<PythonMap, 'literal.number.integer.binary'>
 	| BuildInput<PythonMap, 'literal.number.integer.hex'>
 	| TailInput<PythonMap, 'literal.number.integer.hex', 'integer.hex'>
-	| PythonMap['nodes']['literal.number.integer.hex']
+	| NodeInput<PythonMap, 'literal.number.integer.hex'>
 	| BuildInput<PythonMap, 'literal.number.integer.imaginary'>
 	| TailInput<PythonMap, 'literal.number.integer.imaginary', 'imaginary'>
-	| PythonMap['nodes']['literal.number.integer.imaginary']
+	| NodeInput<PythonMap, 'literal.number.integer.imaginary'>
 	| BuildInput<PythonMap, 'literal.number.integer.octal'>
 	| TailInput<PythonMap, 'literal.number.integer.octal', 'integer.octal'>
-	| PythonMap['nodes']['literal.number.integer.octal']
+	| NodeInput<PythonMap, 'literal.number.integer.octal'>
 	| BuildInput<PythonMap, 'literal.string'>
 	| TailInput<PythonMap, 'literal.string', 'string'>
-	| PythonMap['nodes']['literal.string']
+	| NodeInput<PythonMap, 'literal.string'>
 	| BuildInput<PythonMap, 'literal.string.bytes'>
 	| TailInput<PythonMap, 'literal.string.bytes', 'bytes'>
-	| PythonMap['nodes']['literal.string.bytes']
+	| NodeInput<PythonMap, 'literal.string.bytes'>
 	| BuildInput<PythonMap, 'literal.string.bytes.multiline'>
 	| TailInput<PythonMap, 'literal.string.bytes.multiline', 'bytes.multiline'>
-	| PythonMap['nodes']['literal.string.bytes.multiline']
+	| NodeInput<PythonMap, 'literal.string.bytes.multiline'>
 	| BuildInput<PythonMap, 'literal.string.bytes.raw'>
 	| TailInput<PythonMap, 'literal.string.bytes.raw', 'bytes.raw'>
-	| PythonMap['nodes']['literal.string.bytes.raw']
+	| NodeInput<PythonMap, 'literal.string.bytes.raw'>
 	| BuildInput<PythonMap, 'literal.string.bytes.raw.multiline'>
 	| TailInput<PythonMap, 'literal.string.bytes.raw.multiline', 'bytes.raw.multiline'>
-	| PythonMap['nodes']['literal.string.bytes.raw.multiline']
+	| NodeInput<PythonMap, 'literal.string.bytes.raw.multiline'>
 	| ArmInput<BuildInput<PythonMap, 'literal.string.concatenated'>, literal_string_concatenated$Slots>
 	| ArmInput<TailInput<PythonMap, 'literal.string.concatenated', 'concatenated'>, literal_string_concatenated$Slots>
-	| PythonMap['nodes']['literal.string.concatenated']
+	| NodeInput<PythonMap, 'literal.string.concatenated'>
 	| ArmInput<BuildInput<PythonMap, 'literal.string.interpolated'>, literal_string_interpolated$Slots>
 	| ArmInput<TailInput<PythonMap, 'literal.string.interpolated', 'interpolated'>, literal_string_interpolated$Slots>
-	| PythonMap['nodes']['literal.string.interpolated']
+	| NodeInput<PythonMap, 'literal.string.interpolated'>
 	| ArmInput<BuildInput<PythonMap, 'literal.string.interpolated.deferred'>, literal_string_interpolated_deferred$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'literal.string.interpolated.deferred', 'deferred'>,
 			literal_string_interpolated_deferred$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.deferred']
+	| NodeInput<PythonMap, 'literal.string.interpolated.deferred'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.deferred.multiline'>,
 			literal_string_interpolated_deferred_multiline$Slots
@@ -4383,7 +4397,7 @@ type _I21 =
 			TailInput<PythonMap, 'literal.string.interpolated.deferred.multiline', 'deferred.multiline'>,
 			literal_string_interpolated_deferred_multiline$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.deferred.multiline']
+	| NodeInput<PythonMap, 'literal.string.interpolated.deferred.multiline'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.deferred.raw'>,
 			literal_string_interpolated_deferred_raw$Slots
@@ -4392,7 +4406,7 @@ type _I21 =
 			TailInput<PythonMap, 'literal.string.interpolated.deferred.raw', 'deferred.raw'>,
 			literal_string_interpolated_deferred_raw$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.deferred.raw']
+	| NodeInput<PythonMap, 'literal.string.interpolated.deferred.raw'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.deferred.raw.multiline'>,
 			literal_string_interpolated_deferred_raw_multiline$Slots
@@ -4401,7 +4415,7 @@ type _I21 =
 			TailInput<PythonMap, 'literal.string.interpolated.deferred.raw.multiline', 'deferred.raw.multiline'>,
 			literal_string_interpolated_deferred_raw_multiline$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.deferred.raw.multiline']
+	| NodeInput<PythonMap, 'literal.string.interpolated.deferred.raw.multiline'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.multiline'>,
 			literal_string_interpolated_multiline$Slots
@@ -4410,13 +4424,13 @@ type _I21 =
 			TailInput<PythonMap, 'literal.string.interpolated.multiline', 'interpolated.multiline'>,
 			literal_string_interpolated_multiline$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.multiline']
+	| NodeInput<PythonMap, 'literal.string.interpolated.multiline'>
 	| ArmInput<BuildInput<PythonMap, 'literal.string.interpolated.raw'>, literal_string_interpolated_raw$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'literal.string.interpolated.raw', 'interpolated.raw'>,
 			literal_string_interpolated_raw$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.raw']
+	| NodeInput<PythonMap, 'literal.string.interpolated.raw'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.raw.multiline'>,
 			literal_string_interpolated_raw_multiline$Slots
@@ -4425,33 +4439,33 @@ type _I21 =
 			TailInput<PythonMap, 'literal.string.interpolated.raw.multiline', 'interpolated.raw.multiline'>,
 			literal_string_interpolated_raw_multiline$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.raw.multiline']
+	| NodeInput<PythonMap, 'literal.string.interpolated.raw.multiline'>
 	| BuildInput<PythonMap, 'literal.string.multiline'>
 	| TailInput<PythonMap, 'literal.string.multiline', 'string.multiline'>
-	| PythonMap['nodes']['literal.string.multiline']
+	| NodeInput<PythonMap, 'literal.string.multiline'>
 	| BuildInput<PythonMap, 'literal.string.raw'>
 	| TailInput<PythonMap, 'literal.string.raw', 'string.raw'>
-	| PythonMap['nodes']['literal.string.raw']
+	| NodeInput<PythonMap, 'literal.string.raw'>
 	| BuildInput<PythonMap, 'literal.string.raw.multiline'>
 	| TailInput<PythonMap, 'literal.string.raw.multiline', 'string.raw.multiline'>
-	| PythonMap['nodes']['literal.string.raw.multiline']
+	| NodeInput<PythonMap, 'literal.string.raw.multiline'>
 	| BuildInput<PythonMap, 'literal.string.unicode'>
 	| TailInput<PythonMap, 'literal.string.unicode', 'unicode'>
-	| PythonMap['nodes']['literal.string.unicode'];
+	| NodeInput<PythonMap, 'literal.string.unicode'>;
 type _I22 =
 	| ArmInput<BuildInput<PythonMap, 'element.spread'>, element_spread$Slots>
 	| ArmInput<TailInput<PythonMap, 'element.spread', 'spread'>, element_spread$Slots>
-	| PythonMap['nodes']['element.spread']
+	| NodeInput<PythonMap, 'element.spread'>
 	| ArmInput<BuildInput<PythonMap, 'element.spread.parenthesized'>, element_spread_parenthesized$Slots>
 	| ArmInput<TailInput<PythonMap, 'element.spread.parenthesized', 'parenthesized'>, element_spread_parenthesized$Slots>
-	| PythonMap['nodes']['element.spread.parenthesized'];
+	| NodeInput<PythonMap, 'element.spread.parenthesized'>;
 type _I23 =
 	| ArmInput<BuildInput<PythonMap, 'element.comparator.comparison.equal'>, element_comparator_comparison_equal$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'element.comparator.comparison.equal', 'equal'>,
 			element_comparator_comparison_equal$Slots
 	  >
-	| PythonMap['nodes']['element.comparator.comparison.equal']
+	| NodeInput<PythonMap, 'element.comparator.comparison.equal'>
 	| ArmInput<
 			BuildInput<PythonMap, 'element.comparator.comparison.greater'>,
 			element_comparator_comparison_greater$Slots
@@ -4460,7 +4474,7 @@ type _I23 =
 			TailInput<PythonMap, 'element.comparator.comparison.greater', 'greater'>,
 			element_comparator_comparison_greater$Slots
 	  >
-	| PythonMap['nodes']['element.comparator.comparison.greater']
+	| NodeInput<PythonMap, 'element.comparator.comparison.greater'>
 	| ArmInput<
 			BuildInput<PythonMap, 'element.comparator.comparison.greater_equal'>,
 			element_comparator_comparison_greater_equal$Slots
@@ -4469,13 +4483,13 @@ type _I23 =
 			TailInput<PythonMap, 'element.comparator.comparison.greater_equal', 'greater_equal'>,
 			element_comparator_comparison_greater_equal$Slots
 	  >
-	| PythonMap['nodes']['element.comparator.comparison.greater_equal']
+	| NodeInput<PythonMap, 'element.comparator.comparison.greater_equal'>
 	| ArmInput<BuildInput<PythonMap, 'element.comparator.comparison.less'>, element_comparator_comparison_less$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'element.comparator.comparison.less', 'less'>,
 			element_comparator_comparison_less$Slots
 	  >
-	| PythonMap['nodes']['element.comparator.comparison.less']
+	| NodeInput<PythonMap, 'element.comparator.comparison.less'>
 	| ArmInput<
 			BuildInput<PythonMap, 'element.comparator.comparison.less_equal'>,
 			element_comparator_comparison_less_equal$Slots
@@ -4484,7 +4498,7 @@ type _I23 =
 			TailInput<PythonMap, 'element.comparator.comparison.less_equal', 'less_equal'>,
 			element_comparator_comparison_less_equal$Slots
 	  >
-	| PythonMap['nodes']['element.comparator.comparison.less_equal']
+	| NodeInput<PythonMap, 'element.comparator.comparison.less_equal'>
 	| ArmInput<
 			BuildInput<PythonMap, 'element.comparator.comparison.not_equal'>,
 			element_comparator_comparison_not_equal$Slots
@@ -4493,7 +4507,7 @@ type _I23 =
 			TailInput<PythonMap, 'element.comparator.comparison.not_equal', 'not_equal'>,
 			element_comparator_comparison_not_equal$Slots
 	  >
-	| PythonMap['nodes']['element.comparator.comparison.not_equal']
+	| NodeInput<PythonMap, 'element.comparator.comparison.not_equal'>
 	| ArmInput<
 			BuildInput<PythonMap, 'element.comparator.comparison.not_equal.legacy'>,
 			element_comparator_comparison_not_equal_legacy$Slots
@@ -4502,25 +4516,25 @@ type _I23 =
 			TailInput<PythonMap, 'element.comparator.comparison.not_equal.legacy', 'legacy'>,
 			element_comparator_comparison_not_equal_legacy$Slots
 	  >
-	| PythonMap['nodes']['element.comparator.comparison.not_equal.legacy']
+	| NodeInput<PythonMap, 'element.comparator.comparison.not_equal.legacy'>
 	| ArmInput<BuildInput<PythonMap, 'element.comparator.identity.is'>, element_comparator_identity_is$Slots>
 	| ArmInput<TailInput<PythonMap, 'element.comparator.identity.is', 'is'>, element_comparator_identity_is$Slots>
-	| PythonMap['nodes']['element.comparator.identity.is']
+	| NodeInput<PythonMap, 'element.comparator.identity.is'>
 	| ArmInput<BuildInput<PythonMap, 'element.comparator.identity.is_not'>, element_comparator_identity_is_not$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'element.comparator.identity.is_not', 'is_not'>,
 			element_comparator_identity_is_not$Slots
 	  >
-	| PythonMap['nodes']['element.comparator.identity.is_not']
+	| NodeInput<PythonMap, 'element.comparator.identity.is_not'>
 	| ArmInput<BuildInput<PythonMap, 'element.comparator.membership.in'>, element_comparator_membership_in$Slots>
 	| ArmInput<TailInput<PythonMap, 'element.comparator.membership.in', 'in'>, element_comparator_membership_in$Slots>
-	| PythonMap['nodes']['element.comparator.membership.in']
+	| NodeInput<PythonMap, 'element.comparator.membership.in'>
 	| ArmInput<BuildInput<PythonMap, 'element.comparator.membership.not_in'>, element_comparator_membership_not_in$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'element.comparator.membership.not_in', 'not_in'>,
 			element_comparator_membership_not_in$Slots
 	  >
-	| PythonMap['nodes']['element.comparator.membership.not_in'];
+	| NodeInput<PythonMap, 'element.comparator.membership.not_in'>;
 type _I24 =
 	| Text<PythonMap, 'identifier.simple'>
 	| Text<PythonMap, 'literal.number.integer'>
@@ -4530,16 +4544,16 @@ type _I24 =
 	| true
 	| ArmInput<BuildInput<PythonMap, 'expression.await'>, expression_await$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.await', 'await'>, expression_await$Slots>
-	| PythonMap['nodes']['expression.await']
+	| NodeInput<PythonMap, 'expression.await'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.arithmetic.add'>, expression_binary_arithmetic_add$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.arithmetic.add', 'add'>, expression_binary_arithmetic_add$Slots>
-	| PythonMap['nodes']['expression.binary.arithmetic.add']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.add'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.arithmetic.divide'>, expression_binary_arithmetic_divide$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.arithmetic.divide', 'divide'>,
 			expression_binary_arithmetic_divide$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.arithmetic.divide']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.divide'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.arithmetic.exponent'>,
 			expression_binary_arithmetic_exponent$Slots
@@ -4548,7 +4562,7 @@ type _I24 =
 			TailInput<PythonMap, 'expression.binary.arithmetic.exponent', 'exponent'>,
 			expression_binary_arithmetic_exponent$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.arithmetic.exponent']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.exponent'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.arithmetic.floor_divide'>,
 			expression_binary_arithmetic_floor_divide$Slots
@@ -4557,13 +4571,13 @@ type _I24 =
 			TailInput<PythonMap, 'expression.binary.arithmetic.floor_divide', 'floor_divide'>,
 			expression_binary_arithmetic_floor_divide$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.arithmetic.floor_divide']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.floor_divide'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.arithmetic.modulo'>, expression_binary_arithmetic_modulo$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.arithmetic.modulo', 'modulo'>,
 			expression_binary_arithmetic_modulo$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.arithmetic.modulo']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.modulo'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.arithmetic.multiply'>,
 			expression_binary_arithmetic_multiply$Slots
@@ -4572,7 +4586,7 @@ type _I24 =
 			TailInput<PythonMap, 'expression.binary.arithmetic.multiply', 'multiply'>,
 			expression_binary_arithmetic_multiply$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.arithmetic.multiply']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.multiply'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.arithmetic.subtract'>,
 			expression_binary_arithmetic_subtract$Slots
@@ -4581,163 +4595,163 @@ type _I24 =
 			TailInput<PythonMap, 'expression.binary.arithmetic.subtract', 'subtract'>,
 			expression_binary_arithmetic_subtract$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.arithmetic.subtract']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.subtract'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.bitwise.and'>, expression_binary_bitwise_and$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.bitwise.and', 'and'>, expression_binary_bitwise_and$Slots>
-	| PythonMap['nodes']['expression.binary.bitwise.and']
+	| NodeInput<PythonMap, 'expression.binary.bitwise.and'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.bitwise.or'>, expression_binary_bitwise_or$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.bitwise.or', 'or'>, expression_binary_bitwise_or$Slots>
-	| PythonMap['nodes']['expression.binary.bitwise.or']
+	| NodeInput<PythonMap, 'expression.binary.bitwise.or'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.bitwise.xor'>, expression_binary_bitwise_xor$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.bitwise.xor', 'xor'>, expression_binary_bitwise_xor$Slots>
-	| PythonMap['nodes']['expression.binary.bitwise.xor']
+	| NodeInput<PythonMap, 'expression.binary.bitwise.xor'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.matrix_multiply'>, expression_binary_matrix_multiply$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.matrix_multiply', 'matrix_multiply'>,
 			expression_binary_matrix_multiply$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.matrix_multiply']
+	| NodeInput<PythonMap, 'expression.binary.matrix_multiply'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.shift.left'>, expression_binary_shift_left$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.shift.left', 'left'>, expression_binary_shift_left$Slots>
-	| PythonMap['nodes']['expression.binary.shift.left']
+	| NodeInput<PythonMap, 'expression.binary.shift.left'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.shift.right'>, expression_binary_shift_right$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.shift.right', 'right'>, expression_binary_shift_right$Slots>
-	| PythonMap['nodes']['expression.binary.shift.right']
+	| NodeInput<PythonMap, 'expression.binary.shift.right'>
 	| ArmInput<BuildInput<PythonMap, 'expression.call'>, expression_call$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.call', 'call'>, expression_call$Slots>
-	| PythonMap['nodes']['expression.call']
+	| NodeInput<PythonMap, 'expression.call'>
 	| ArmInput<BuildInput<PythonMap, 'expression.call.member'>, expression_call_member$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.call.member', 'member'>, expression_call_member$Slots>
-	| PythonMap['nodes']['expression.call.member']
+	| NodeInput<PythonMap, 'expression.call.member'>
 	| ArmInput<BuildInput<PythonMap, 'expression.collection.list'>, expression_collection_list$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.collection.list', 'collection.list'>, expression_collection_list$Slots>
-	| PythonMap['nodes']['expression.collection.list']
+	| NodeInput<PythonMap, 'expression.collection.list'>
 	| ArmInput<BuildInput<PythonMap, 'expression.collection.map'>, expression_collection_map$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.collection.map', 'collection.map'>, expression_collection_map$Slots>
-	| PythonMap['nodes']['expression.collection.map']
+	| NodeInput<PythonMap, 'expression.collection.map'>
 	| ArmInput<BuildInput<PythonMap, 'expression.collection.set'>, expression_collection_set$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.collection.set', 'collection.set'>, expression_collection_set$Slots>
-	| PythonMap['nodes']['expression.collection.set']
+	| NodeInput<PythonMap, 'expression.collection.set'>
 	| ArmInput<BuildInput<PythonMap, 'expression.collection.tuple'>, expression_collection_tuple$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.collection.tuple', 'tuple'>, expression_collection_tuple$Slots>
-	| PythonMap['nodes']['expression.collection.tuple']
+	| NodeInput<PythonMap, 'expression.collection.tuple'>
 	| ArmInput<BuildInput<PythonMap, 'expression.comprehension.generator'>, expression_comprehension_generator$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.comprehension.generator', 'generator'>,
 			expression_comprehension_generator$Slots
 	  >
-	| PythonMap['nodes']['expression.comprehension.generator']
+	| NodeInput<PythonMap, 'expression.comprehension.generator'>
 	| ArmInput<BuildInput<PythonMap, 'expression.comprehension.list'>, expression_comprehension_list$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.comprehension.list', 'comprehension.list'>,
 			expression_comprehension_list$Slots
 	  >
-	| PythonMap['nodes']['expression.comprehension.list']
+	| NodeInput<PythonMap, 'expression.comprehension.list'>
 	| ArmInput<BuildInput<PythonMap, 'expression.comprehension.map'>, expression_comprehension_map$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.comprehension.map', 'comprehension.map'>,
 			expression_comprehension_map$Slots
 	  >
-	| PythonMap['nodes']['expression.comprehension.map']
+	| NodeInput<PythonMap, 'expression.comprehension.map'>
 	| ArmInput<BuildInput<PythonMap, 'expression.comprehension.set'>, expression_comprehension_set$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.comprehension.set', 'comprehension.set'>,
 			expression_comprehension_set$Slots
 	  >
-	| PythonMap['nodes']['expression.comprehension.set']
+	| NodeInput<PythonMap, 'expression.comprehension.set'>
 	| ArmInput<BuildInput<PythonMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
-	| PythonMap['nodes']['expression.parenthesized']
+	| NodeInput<PythonMap, 'expression.parenthesized'>
 	| ArmInput<BuildInput<PythonMap, 'expression.subscript'>, expression_subscript$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
-	| PythonMap['nodes']['expression.subscript']
+	| NodeInput<PythonMap, 'expression.subscript'>
 	| ArmInput<BuildInput<PythonMap, 'expression.unary.bitwise_not'>, expression_unary_bitwise_not$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.unary.bitwise_not', 'bitwise_not'>, expression_unary_bitwise_not$Slots>
-	| PythonMap['nodes']['expression.unary.bitwise_not']
+	| NodeInput<PythonMap, 'expression.unary.bitwise_not'>
 	| ArmInput<BuildInput<PythonMap, 'expression.unary.negation'>, expression_unary_negation$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.unary.negation', 'negation'>, expression_unary_negation$Slots>
-	| PythonMap['nodes']['expression.unary.negation']
+	| NodeInput<PythonMap, 'expression.unary.negation'>
 	| ArmInput<BuildInput<PythonMap, 'expression.unary.plus'>, expression_unary_plus$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.unary.plus', 'plus'>, expression_unary_plus$Slots>
-	| PythonMap['nodes']['expression.unary.plus']
+	| NodeInput<PythonMap, 'expression.unary.plus'>
 	| BuildInput<PythonMap, 'identifier.simple'>
 	| TailInput<PythonMap, 'identifier.simple', 'simple' | 'identifier'>
-	| PythonMap['nodes']['identifier.simple']
+	| NodeInput<PythonMap, 'identifier.simple'>
 	| BuildInput<PythonMap, 'literal.boolean.false'>
 	| TailInput<PythonMap, 'literal.boolean.false', 'false'>
-	| PythonMap['nodes']['literal.boolean.false']
+	| NodeInput<PythonMap, 'literal.boolean.false'>
 	| BuildInput<PythonMap, 'literal.boolean.true'>
 	| TailInput<PythonMap, 'literal.boolean.true', 'true'>
-	| PythonMap['nodes']['literal.boolean.true']
+	| NodeInput<PythonMap, 'literal.boolean.true'>
 	| BuildInput<PythonMap, 'literal.ellipsis'>
 	| TailInput<PythonMap, 'literal.ellipsis', 'ellipsis'>
-	| PythonMap['nodes']['literal.ellipsis']
+	| NodeInput<PythonMap, 'literal.ellipsis'>
 	| BuildInput<PythonMap, 'literal.null'>
 	| TailInput<PythonMap, 'literal.null', 'null'>
-	| PythonMap['nodes']['literal.null']
+	| NodeInput<PythonMap, 'literal.null'>
 	| BuildInput<PythonMap, 'literal.number.float'>
 	| TailInput<PythonMap, 'literal.number.float', 'float'>
-	| PythonMap['nodes']['literal.number.float']
+	| NodeInput<PythonMap, 'literal.number.float'>
 	| BuildInput<PythonMap, 'literal.number.float.leading_point'>
 	| TailInput<PythonMap, 'literal.number.float.leading_point', 'leading_point'>
-	| PythonMap['nodes']['literal.number.float.leading_point']
+	| NodeInput<PythonMap, 'literal.number.float.leading_point'>
 	| BuildInput<PythonMap, 'literal.number.float.scientific'>
 	| TailInput<PythonMap, 'literal.number.float.scientific', 'scientific'>
-	| PythonMap['nodes']['literal.number.float.scientific']
+	| NodeInput<PythonMap, 'literal.number.float.scientific'>
 	| BuildInput<PythonMap, 'literal.number.integer'>
 	| TailInput<PythonMap, 'literal.number.integer', 'integer'>
-	| PythonMap['nodes']['literal.number.integer']
+	| NodeInput<PythonMap, 'literal.number.integer'>
 	| BuildInput<PythonMap, 'literal.number.integer.big'>
 	| TailInput<PythonMap, 'literal.number.integer.big', 'big'>
-	| PythonMap['nodes']['literal.number.integer.big']
+	| NodeInput<PythonMap, 'literal.number.integer.big'>
 	| BuildInput<PythonMap, 'literal.number.integer.big.binary'>
 	| TailInput<PythonMap, 'literal.number.integer.big.binary', 'big.binary'>
-	| PythonMap['nodes']['literal.number.integer.big.binary']
+	| NodeInput<PythonMap, 'literal.number.integer.big.binary'>
 	| BuildInput<PythonMap, 'literal.number.integer.big.hex'>
 	| TailInput<PythonMap, 'literal.number.integer.big.hex', 'big.hex'>
-	| PythonMap['nodes']['literal.number.integer.big.hex']
+	| NodeInput<PythonMap, 'literal.number.integer.big.hex'>
 	| BuildInput<PythonMap, 'literal.number.integer.big.octal'>
 	| TailInput<PythonMap, 'literal.number.integer.big.octal', 'big.octal'>
-	| PythonMap['nodes']['literal.number.integer.big.octal']
+	| NodeInput<PythonMap, 'literal.number.integer.big.octal'>
 	| BuildInput<PythonMap, 'literal.number.integer.binary'>
 	| TailInput<PythonMap, 'literal.number.integer.binary', 'integer.binary'>
-	| PythonMap['nodes']['literal.number.integer.binary']
+	| NodeInput<PythonMap, 'literal.number.integer.binary'>
 	| BuildInput<PythonMap, 'literal.number.integer.hex'>
 	| TailInput<PythonMap, 'literal.number.integer.hex', 'integer.hex'>
-	| PythonMap['nodes']['literal.number.integer.hex']
+	| NodeInput<PythonMap, 'literal.number.integer.hex'>
 	| BuildInput<PythonMap, 'literal.number.integer.imaginary'>
 	| TailInput<PythonMap, 'literal.number.integer.imaginary', 'imaginary'>
-	| PythonMap['nodes']['literal.number.integer.imaginary']
+	| NodeInput<PythonMap, 'literal.number.integer.imaginary'>
 	| BuildInput<PythonMap, 'literal.number.integer.octal'>
 	| TailInput<PythonMap, 'literal.number.integer.octal', 'integer.octal'>
-	| PythonMap['nodes']['literal.number.integer.octal']
+	| NodeInput<PythonMap, 'literal.number.integer.octal'>
 	| BuildInput<PythonMap, 'literal.string'>
 	| TailInput<PythonMap, 'literal.string', 'string'>
-	| PythonMap['nodes']['literal.string']
+	| NodeInput<PythonMap, 'literal.string'>
 	| BuildInput<PythonMap, 'literal.string.bytes'>
 	| TailInput<PythonMap, 'literal.string.bytes', 'bytes'>
-	| PythonMap['nodes']['literal.string.bytes']
+	| NodeInput<PythonMap, 'literal.string.bytes'>
 	| BuildInput<PythonMap, 'literal.string.bytes.multiline'>
 	| TailInput<PythonMap, 'literal.string.bytes.multiline', 'bytes.multiline'>
-	| PythonMap['nodes']['literal.string.bytes.multiline']
+	| NodeInput<PythonMap, 'literal.string.bytes.multiline'>
 	| BuildInput<PythonMap, 'literal.string.bytes.raw'>
 	| TailInput<PythonMap, 'literal.string.bytes.raw', 'bytes.raw'>
-	| PythonMap['nodes']['literal.string.bytes.raw']
+	| NodeInput<PythonMap, 'literal.string.bytes.raw'>
 	| BuildInput<PythonMap, 'literal.string.bytes.raw.multiline'>
 	| TailInput<PythonMap, 'literal.string.bytes.raw.multiline', 'bytes.raw.multiline'>
-	| PythonMap['nodes']['literal.string.bytes.raw.multiline']
+	| NodeInput<PythonMap, 'literal.string.bytes.raw.multiline'>
 	| ArmInput<BuildInput<PythonMap, 'literal.string.concatenated'>, literal_string_concatenated$Slots>
 	| ArmInput<TailInput<PythonMap, 'literal.string.concatenated', 'concatenated'>, literal_string_concatenated$Slots>
-	| PythonMap['nodes']['literal.string.concatenated']
+	| NodeInput<PythonMap, 'literal.string.concatenated'>
 	| ArmInput<BuildInput<PythonMap, 'literal.string.interpolated'>, literal_string_interpolated$Slots>
 	| ArmInput<TailInput<PythonMap, 'literal.string.interpolated', 'interpolated'>, literal_string_interpolated$Slots>
-	| PythonMap['nodes']['literal.string.interpolated']
+	| NodeInput<PythonMap, 'literal.string.interpolated'>
 	| ArmInput<BuildInput<PythonMap, 'literal.string.interpolated.deferred'>, literal_string_interpolated_deferred$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'literal.string.interpolated.deferred', 'deferred'>,
 			literal_string_interpolated_deferred$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.deferred']
+	| NodeInput<PythonMap, 'literal.string.interpolated.deferred'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.deferred.multiline'>,
 			literal_string_interpolated_deferred_multiline$Slots
@@ -4746,7 +4760,7 @@ type _I24 =
 			TailInput<PythonMap, 'literal.string.interpolated.deferred.multiline', 'deferred.multiline'>,
 			literal_string_interpolated_deferred_multiline$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.deferred.multiline']
+	| NodeInput<PythonMap, 'literal.string.interpolated.deferred.multiline'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.deferred.raw'>,
 			literal_string_interpolated_deferred_raw$Slots
@@ -4755,7 +4769,7 @@ type _I24 =
 			TailInput<PythonMap, 'literal.string.interpolated.deferred.raw', 'deferred.raw'>,
 			literal_string_interpolated_deferred_raw$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.deferred.raw']
+	| NodeInput<PythonMap, 'literal.string.interpolated.deferred.raw'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.deferred.raw.multiline'>,
 			literal_string_interpolated_deferred_raw_multiline$Slots
@@ -4764,7 +4778,7 @@ type _I24 =
 			TailInput<PythonMap, 'literal.string.interpolated.deferred.raw.multiline', 'deferred.raw.multiline'>,
 			literal_string_interpolated_deferred_raw_multiline$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.deferred.raw.multiline']
+	| NodeInput<PythonMap, 'literal.string.interpolated.deferred.raw.multiline'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.multiline'>,
 			literal_string_interpolated_multiline$Slots
@@ -4773,13 +4787,13 @@ type _I24 =
 			TailInput<PythonMap, 'literal.string.interpolated.multiline', 'interpolated.multiline'>,
 			literal_string_interpolated_multiline$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.multiline']
+	| NodeInput<PythonMap, 'literal.string.interpolated.multiline'>
 	| ArmInput<BuildInput<PythonMap, 'literal.string.interpolated.raw'>, literal_string_interpolated_raw$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'literal.string.interpolated.raw', 'interpolated.raw'>,
 			literal_string_interpolated_raw$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.raw']
+	| NodeInput<PythonMap, 'literal.string.interpolated.raw'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.raw.multiline'>,
 			literal_string_interpolated_raw_multiline$Slots
@@ -4788,22 +4802,22 @@ type _I24 =
 			TailInput<PythonMap, 'literal.string.interpolated.raw.multiline', 'interpolated.raw.multiline'>,
 			literal_string_interpolated_raw_multiline$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.raw.multiline']
+	| NodeInput<PythonMap, 'literal.string.interpolated.raw.multiline'>
 	| BuildInput<PythonMap, 'literal.string.multiline'>
 	| TailInput<PythonMap, 'literal.string.multiline', 'string.multiline'>
-	| PythonMap['nodes']['literal.string.multiline']
+	| NodeInput<PythonMap, 'literal.string.multiline'>
 	| BuildInput<PythonMap, 'literal.string.raw'>
 	| TailInput<PythonMap, 'literal.string.raw', 'string.raw'>
-	| PythonMap['nodes']['literal.string.raw']
+	| NodeInput<PythonMap, 'literal.string.raw'>
 	| BuildInput<PythonMap, 'literal.string.raw.multiline'>
 	| TailInput<PythonMap, 'literal.string.raw.multiline', 'string.raw.multiline'>
-	| PythonMap['nodes']['literal.string.raw.multiline']
+	| NodeInput<PythonMap, 'literal.string.raw.multiline'>
 	| BuildInput<PythonMap, 'literal.string.unicode'>
 	| TailInput<PythonMap, 'literal.string.unicode', 'unicode'>
-	| PythonMap['nodes']['literal.string.unicode'];
+	| NodeInput<PythonMap, 'literal.string.unicode'>;
 type _I25 =
 	| ArmInput<PathInput<PythonMap, 'expression.member'>, expression_member$Slots>
-	| PythonMap['nodes']['expression.member'];
+	| NodeInput<PythonMap, 'expression.member'>;
 type _I26 =
 	| Text<PythonMap, 'identifier.simple'>
 	| Text<PythonMap, 'literal.number.integer'>
@@ -4813,28 +4827,28 @@ type _I26 =
 	| true
 	| ArmInput<BuildInput<PythonMap, 'element.spread'>, element_spread$Slots>
 	| ArmInput<TailInput<PythonMap, 'element.spread', 'spread'>, element_spread$Slots>
-	| PythonMap['nodes']['element.spread']
+	| NodeInput<PythonMap, 'element.spread'>
 	| ArmInput<BuildInput<PythonMap, 'element.spread.parenthesized'>, element_spread_parenthesized$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'element.spread.parenthesized', 'spread.parenthesized'>,
 			element_spread_parenthesized$Slots
 	  >
-	| PythonMap['nodes']['element.spread.parenthesized']
+	| NodeInput<PythonMap, 'element.spread.parenthesized'>
 	| ArmInput<BuildInput<PythonMap, 'expression.assignment'>, expression_assignment$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.assignment', 'assignment'>, expression_assignment$Slots>
-	| PythonMap['nodes']['expression.assignment']
+	| NodeInput<PythonMap, 'expression.assignment'>
 	| ArmInput<BuildInput<PythonMap, 'expression.await'>, expression_await$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.await', 'await'>, expression_await$Slots>
-	| PythonMap['nodes']['expression.await']
+	| NodeInput<PythonMap, 'expression.await'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.arithmetic.add'>, expression_binary_arithmetic_add$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.arithmetic.add', 'add'>, expression_binary_arithmetic_add$Slots>
-	| PythonMap['nodes']['expression.binary.arithmetic.add']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.add'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.arithmetic.divide'>, expression_binary_arithmetic_divide$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.arithmetic.divide', 'divide'>,
 			expression_binary_arithmetic_divide$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.arithmetic.divide']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.divide'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.arithmetic.exponent'>,
 			expression_binary_arithmetic_exponent$Slots
@@ -4843,7 +4857,7 @@ type _I26 =
 			TailInput<PythonMap, 'expression.binary.arithmetic.exponent', 'exponent'>,
 			expression_binary_arithmetic_exponent$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.arithmetic.exponent']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.exponent'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.arithmetic.floor_divide'>,
 			expression_binary_arithmetic_floor_divide$Slots
@@ -4852,13 +4866,13 @@ type _I26 =
 			TailInput<PythonMap, 'expression.binary.arithmetic.floor_divide', 'floor_divide'>,
 			expression_binary_arithmetic_floor_divide$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.arithmetic.floor_divide']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.floor_divide'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.arithmetic.modulo'>, expression_binary_arithmetic_modulo$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.arithmetic.modulo', 'modulo'>,
 			expression_binary_arithmetic_modulo$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.arithmetic.modulo']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.modulo'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.arithmetic.multiply'>,
 			expression_binary_arithmetic_multiply$Slots
@@ -4867,7 +4881,7 @@ type _I26 =
 			TailInput<PythonMap, 'expression.binary.arithmetic.multiply', 'multiply'>,
 			expression_binary_arithmetic_multiply$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.arithmetic.multiply']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.multiply'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.arithmetic.subtract'>,
 			expression_binary_arithmetic_subtract$Slots
@@ -4876,34 +4890,34 @@ type _I26 =
 			TailInput<PythonMap, 'expression.binary.arithmetic.subtract', 'subtract'>,
 			expression_binary_arithmetic_subtract$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.arithmetic.subtract']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.subtract'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.bitwise.and'>, expression_binary_bitwise_and$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.bitwise.and', 'bitwise.and'>, expression_binary_bitwise_and$Slots>
-	| PythonMap['nodes']['expression.binary.bitwise.and']
+	| NodeInput<PythonMap, 'expression.binary.bitwise.and'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.bitwise.or'>, expression_binary_bitwise_or$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.bitwise.or', 'bitwise.or'>, expression_binary_bitwise_or$Slots>
-	| PythonMap['nodes']['expression.binary.bitwise.or']
+	| NodeInput<PythonMap, 'expression.binary.bitwise.or'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.bitwise.xor'>, expression_binary_bitwise_xor$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.bitwise.xor', 'xor'>, expression_binary_bitwise_xor$Slots>
-	| PythonMap['nodes']['expression.binary.bitwise.xor']
+	| NodeInput<PythonMap, 'expression.binary.bitwise.xor'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.comparison.chain'>, expression_binary_comparison_chain$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.comparison.chain', 'chain'>,
 			expression_binary_comparison_chain$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.comparison.chain']
+	| NodeInput<PythonMap, 'expression.binary.comparison.chain'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.comparison.equal'>, expression_binary_comparison_equal$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.comparison.equal', 'equal'>,
 			expression_binary_comparison_equal$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.comparison.equal']
+	| NodeInput<PythonMap, 'expression.binary.comparison.equal'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.comparison.greater'>, expression_binary_comparison_greater$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.comparison.greater', 'greater'>,
 			expression_binary_comparison_greater$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.comparison.greater']
+	| NodeInput<PythonMap, 'expression.binary.comparison.greater'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.comparison.greater_equal'>,
 			expression_binary_comparison_greater_equal$Slots
@@ -4912,10 +4926,10 @@ type _I26 =
 			TailInput<PythonMap, 'expression.binary.comparison.greater_equal', 'greater_equal'>,
 			expression_binary_comparison_greater_equal$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.comparison.greater_equal']
+	| NodeInput<PythonMap, 'expression.binary.comparison.greater_equal'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.comparison.less'>, expression_binary_comparison_less$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.comparison.less', 'less'>, expression_binary_comparison_less$Slots>
-	| PythonMap['nodes']['expression.binary.comparison.less']
+	| NodeInput<PythonMap, 'expression.binary.comparison.less'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.comparison.less_equal'>,
 			expression_binary_comparison_less_equal$Slots
@@ -4924,7 +4938,7 @@ type _I26 =
 			TailInput<PythonMap, 'expression.binary.comparison.less_equal', 'less_equal'>,
 			expression_binary_comparison_less_equal$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.comparison.less_equal']
+	| NodeInput<PythonMap, 'expression.binary.comparison.less_equal'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.comparison.not_equal'>,
 			expression_binary_comparison_not_equal$Slots
@@ -4933,7 +4947,7 @@ type _I26 =
 			TailInput<PythonMap, 'expression.binary.comparison.not_equal', 'not_equal'>,
 			expression_binary_comparison_not_equal$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.comparison.not_equal']
+	| NodeInput<PythonMap, 'expression.binary.comparison.not_equal'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.comparison.not_equal.legacy'>,
 			expression_binary_comparison_not_equal_legacy$Slots
@@ -4942,194 +4956,194 @@ type _I26 =
 			TailInput<PythonMap, 'expression.binary.comparison.not_equal.legacy', 'legacy'>,
 			expression_binary_comparison_not_equal_legacy$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.comparison.not_equal.legacy']
+	| NodeInput<PythonMap, 'expression.binary.comparison.not_equal.legacy'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.identity.is'>, expression_binary_identity_is$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.identity.is', 'is'>, expression_binary_identity_is$Slots>
-	| PythonMap['nodes']['expression.binary.identity.is']
+	| NodeInput<PythonMap, 'expression.binary.identity.is'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.identity.is_not'>, expression_binary_identity_is_not$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.identity.is_not', 'is_not'>,
 			expression_binary_identity_is_not$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.identity.is_not']
+	| NodeInput<PythonMap, 'expression.binary.identity.is_not'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.logical.and'>, expression_binary_logical_and$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.logical.and', 'logical.and'>, expression_binary_logical_and$Slots>
-	| PythonMap['nodes']['expression.binary.logical.and']
+	| NodeInput<PythonMap, 'expression.binary.logical.and'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.logical.or'>, expression_binary_logical_or$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.logical.or', 'logical.or'>, expression_binary_logical_or$Slots>
-	| PythonMap['nodes']['expression.binary.logical.or']
+	| NodeInput<PythonMap, 'expression.binary.logical.or'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.matrix_multiply'>, expression_binary_matrix_multiply$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.matrix_multiply', 'matrix_multiply'>,
 			expression_binary_matrix_multiply$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.matrix_multiply']
+	| NodeInput<PythonMap, 'expression.binary.matrix_multiply'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.membership.in'>, expression_binary_membership_in$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.membership.in', 'in'>, expression_binary_membership_in$Slots>
-	| PythonMap['nodes']['expression.binary.membership.in']
+	| NodeInput<PythonMap, 'expression.binary.membership.in'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.membership.not_in'>, expression_binary_membership_not_in$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.membership.not_in', 'not_in'>,
 			expression_binary_membership_not_in$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.membership.not_in']
+	| NodeInput<PythonMap, 'expression.binary.membership.not_in'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.shift.left'>, expression_binary_shift_left$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.shift.left', 'left'>, expression_binary_shift_left$Slots>
-	| PythonMap['nodes']['expression.binary.shift.left']
+	| NodeInput<PythonMap, 'expression.binary.shift.left'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.shift.right'>, expression_binary_shift_right$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.shift.right', 'right'>, expression_binary_shift_right$Slots>
-	| PythonMap['nodes']['expression.binary.shift.right']
+	| NodeInput<PythonMap, 'expression.binary.shift.right'>
 	| ArmInput<BuildInput<PythonMap, 'expression.call'>, expression_call$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.call', 'call'>, expression_call$Slots>
-	| PythonMap['nodes']['expression.call']
+	| NodeInput<PythonMap, 'expression.call'>
 	| ArmInput<BuildInput<PythonMap, 'expression.call.member'>, expression_call_member$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.call.member', 'call.member'>, expression_call_member$Slots>
-	| PythonMap['nodes']['expression.call.member']
+	| NodeInput<PythonMap, 'expression.call.member'>
 	| ArmInput<BuildInput<PythonMap, 'expression.collection.list'>, expression_collection_list$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.collection.list', 'collection.list'>, expression_collection_list$Slots>
-	| PythonMap['nodes']['expression.collection.list']
+	| NodeInput<PythonMap, 'expression.collection.list'>
 	| ArmInput<BuildInput<PythonMap, 'expression.collection.map'>, expression_collection_map$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.collection.map', 'collection.map'>, expression_collection_map$Slots>
-	| PythonMap['nodes']['expression.collection.map']
+	| NodeInput<PythonMap, 'expression.collection.map'>
 	| ArmInput<BuildInput<PythonMap, 'expression.collection.set'>, expression_collection_set$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.collection.set', 'collection.set'>, expression_collection_set$Slots>
-	| PythonMap['nodes']['expression.collection.set']
+	| NodeInput<PythonMap, 'expression.collection.set'>
 	| ArmInput<BuildInput<PythonMap, 'expression.collection.tuple'>, expression_collection_tuple$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.collection.tuple', 'tuple'>, expression_collection_tuple$Slots>
-	| PythonMap['nodes']['expression.collection.tuple']
+	| NodeInput<PythonMap, 'expression.collection.tuple'>
 	| ArmInput<BuildInput<PythonMap, 'expression.comprehension.generator'>, expression_comprehension_generator$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.comprehension.generator', 'generator'>,
 			expression_comprehension_generator$Slots
 	  >
-	| PythonMap['nodes']['expression.comprehension.generator']
+	| NodeInput<PythonMap, 'expression.comprehension.generator'>
 	| ArmInput<BuildInput<PythonMap, 'expression.comprehension.list'>, expression_comprehension_list$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.comprehension.list', 'comprehension.list'>,
 			expression_comprehension_list$Slots
 	  >
-	| PythonMap['nodes']['expression.comprehension.list']
+	| NodeInput<PythonMap, 'expression.comprehension.list'>
 	| ArmInput<BuildInput<PythonMap, 'expression.comprehension.map'>, expression_comprehension_map$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.comprehension.map', 'comprehension.map'>,
 			expression_comprehension_map$Slots
 	  >
-	| PythonMap['nodes']['expression.comprehension.map']
+	| NodeInput<PythonMap, 'expression.comprehension.map'>
 	| ArmInput<BuildInput<PythonMap, 'expression.comprehension.set'>, expression_comprehension_set$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.comprehension.set', 'comprehension.set'>,
 			expression_comprehension_set$Slots
 	  >
-	| PythonMap['nodes']['expression.comprehension.set']
+	| NodeInput<PythonMap, 'expression.comprehension.set'>
 	| ArmInput<BuildInput<PythonMap, 'expression.conditional'>, expression_conditional$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.conditional', 'conditional'>, expression_conditional$Slots>
-	| PythonMap['nodes']['expression.conditional']
+	| NodeInput<PythonMap, 'expression.conditional'>
 	| ArmInput<BuildInput<PythonMap, 'expression.lambda'>, expression_lambda$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
-	| PythonMap['nodes']['expression.lambda']
+	| NodeInput<PythonMap, 'expression.lambda'>
 	| ArmInput<BuildInput<PythonMap, 'expression.member'>, expression_member$Slots>
-	| PythonMap['nodes']['expression.member']
+	| NodeInput<PythonMap, 'expression.member'>
 	| ArmInput<BuildInput<PythonMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
-	| PythonMap['nodes']['expression.parenthesized']
+	| NodeInput<PythonMap, 'expression.parenthesized'>
 	| ArmInput<BuildInput<PythonMap, 'expression.subscript'>, expression_subscript$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
-	| PythonMap['nodes']['expression.subscript']
+	| NodeInput<PythonMap, 'expression.subscript'>
 	| ArmInput<BuildInput<PythonMap, 'expression.unary.bitwise_not'>, expression_unary_bitwise_not$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.unary.bitwise_not', 'bitwise_not'>, expression_unary_bitwise_not$Slots>
-	| PythonMap['nodes']['expression.unary.bitwise_not']
+	| NodeInput<PythonMap, 'expression.unary.bitwise_not'>
 	| ArmInput<BuildInput<PythonMap, 'expression.unary.negation'>, expression_unary_negation$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.unary.negation', 'negation'>, expression_unary_negation$Slots>
-	| PythonMap['nodes']['expression.unary.negation']
+	| NodeInput<PythonMap, 'expression.unary.negation'>
 	| ArmInput<BuildInput<PythonMap, 'expression.unary.not'>, expression_unary_not$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.unary.not', 'not'>, expression_unary_not$Slots>
-	| PythonMap['nodes']['expression.unary.not']
+	| NodeInput<PythonMap, 'expression.unary.not'>
 	| ArmInput<BuildInput<PythonMap, 'expression.unary.plus'>, expression_unary_plus$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.unary.plus', 'plus'>, expression_unary_plus$Slots>
-	| PythonMap['nodes']['expression.unary.plus']
+	| NodeInput<PythonMap, 'expression.unary.plus'>
 	| ArmInput<BuildInput<PythonMap, 'expression.yield'>, expression_yield$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.yield', 'yield'>, expression_yield$Slots>
-	| PythonMap['nodes']['expression.yield']
+	| NodeInput<PythonMap, 'expression.yield'>
 	| ArmInput<BuildInput<PythonMap, 'expression.yield.delegate'>, expression_yield_delegate$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.yield.delegate', 'delegate'>, expression_yield_delegate$Slots>
-	| PythonMap['nodes']['expression.yield.delegate']
+	| NodeInput<PythonMap, 'expression.yield.delegate'>
 	| BuildInput<PythonMap, 'identifier.simple'>
 	| TailInput<PythonMap, 'identifier.simple', 'simple' | 'identifier'>
-	| PythonMap['nodes']['identifier.simple']
+	| NodeInput<PythonMap, 'identifier.simple'>
 	| BuildInput<PythonMap, 'literal.boolean.false'>
 	| TailInput<PythonMap, 'literal.boolean.false', 'false'>
-	| PythonMap['nodes']['literal.boolean.false']
+	| NodeInput<PythonMap, 'literal.boolean.false'>
 	| BuildInput<PythonMap, 'literal.boolean.true'>
 	| TailInput<PythonMap, 'literal.boolean.true', 'true'>
-	| PythonMap['nodes']['literal.boolean.true']
+	| NodeInput<PythonMap, 'literal.boolean.true'>
 	| BuildInput<PythonMap, 'literal.ellipsis'>
 	| TailInput<PythonMap, 'literal.ellipsis', 'ellipsis'>
-	| PythonMap['nodes']['literal.ellipsis']
+	| NodeInput<PythonMap, 'literal.ellipsis'>
 	| BuildInput<PythonMap, 'literal.null'>
 	| TailInput<PythonMap, 'literal.null', 'null'>
-	| PythonMap['nodes']['literal.null']
+	| NodeInput<PythonMap, 'literal.null'>
 	| BuildInput<PythonMap, 'literal.number.float'>
 	| TailInput<PythonMap, 'literal.number.float', 'float'>
-	| PythonMap['nodes']['literal.number.float']
+	| NodeInput<PythonMap, 'literal.number.float'>
 	| BuildInput<PythonMap, 'literal.number.float.leading_point'>
 	| TailInput<PythonMap, 'literal.number.float.leading_point', 'leading_point'>
-	| PythonMap['nodes']['literal.number.float.leading_point']
+	| NodeInput<PythonMap, 'literal.number.float.leading_point'>
 	| BuildInput<PythonMap, 'literal.number.float.scientific'>
 	| TailInput<PythonMap, 'literal.number.float.scientific', 'scientific'>
-	| PythonMap['nodes']['literal.number.float.scientific']
+	| NodeInput<PythonMap, 'literal.number.float.scientific'>
 	| BuildInput<PythonMap, 'literal.number.integer'>
 	| TailInput<PythonMap, 'literal.number.integer', 'integer'>
-	| PythonMap['nodes']['literal.number.integer']
+	| NodeInput<PythonMap, 'literal.number.integer'>
 	| BuildInput<PythonMap, 'literal.number.integer.big'>
 	| TailInput<PythonMap, 'literal.number.integer.big', 'big'>
-	| PythonMap['nodes']['literal.number.integer.big']
+	| NodeInput<PythonMap, 'literal.number.integer.big'>
 	| BuildInput<PythonMap, 'literal.number.integer.big.binary'>
 	| TailInput<PythonMap, 'literal.number.integer.big.binary', 'big.binary'>
-	| PythonMap['nodes']['literal.number.integer.big.binary']
+	| NodeInput<PythonMap, 'literal.number.integer.big.binary'>
 	| BuildInput<PythonMap, 'literal.number.integer.big.hex'>
 	| TailInput<PythonMap, 'literal.number.integer.big.hex', 'big.hex'>
-	| PythonMap['nodes']['literal.number.integer.big.hex']
+	| NodeInput<PythonMap, 'literal.number.integer.big.hex'>
 	| BuildInput<PythonMap, 'literal.number.integer.big.octal'>
 	| TailInput<PythonMap, 'literal.number.integer.big.octal', 'big.octal'>
-	| PythonMap['nodes']['literal.number.integer.big.octal']
+	| NodeInput<PythonMap, 'literal.number.integer.big.octal'>
 	| BuildInput<PythonMap, 'literal.number.integer.binary'>
 	| TailInput<PythonMap, 'literal.number.integer.binary', 'integer.binary'>
-	| PythonMap['nodes']['literal.number.integer.binary']
+	| NodeInput<PythonMap, 'literal.number.integer.binary'>
 	| BuildInput<PythonMap, 'literal.number.integer.hex'>
 	| TailInput<PythonMap, 'literal.number.integer.hex', 'integer.hex'>
-	| PythonMap['nodes']['literal.number.integer.hex']
+	| NodeInput<PythonMap, 'literal.number.integer.hex'>
 	| BuildInput<PythonMap, 'literal.number.integer.imaginary'>
 	| TailInput<PythonMap, 'literal.number.integer.imaginary', 'imaginary'>
-	| PythonMap['nodes']['literal.number.integer.imaginary']
+	| NodeInput<PythonMap, 'literal.number.integer.imaginary'>
 	| BuildInput<PythonMap, 'literal.number.integer.octal'>
 	| TailInput<PythonMap, 'literal.number.integer.octal', 'integer.octal'>
-	| PythonMap['nodes']['literal.number.integer.octal']
+	| NodeInput<PythonMap, 'literal.number.integer.octal'>
 	| BuildInput<PythonMap, 'literal.string'>
 	| TailInput<PythonMap, 'literal.string', 'string'>
-	| PythonMap['nodes']['literal.string']
+	| NodeInput<PythonMap, 'literal.string'>
 	| BuildInput<PythonMap, 'literal.string.bytes'>
 	| TailInput<PythonMap, 'literal.string.bytes', 'bytes'>
-	| PythonMap['nodes']['literal.string.bytes']
+	| NodeInput<PythonMap, 'literal.string.bytes'>
 	| BuildInput<PythonMap, 'literal.string.bytes.multiline'>
 	| TailInput<PythonMap, 'literal.string.bytes.multiline', 'bytes.multiline'>
-	| PythonMap['nodes']['literal.string.bytes.multiline']
+	| NodeInput<PythonMap, 'literal.string.bytes.multiline'>
 	| BuildInput<PythonMap, 'literal.string.bytes.raw'>
 	| TailInput<PythonMap, 'literal.string.bytes.raw', 'bytes.raw'>
-	| PythonMap['nodes']['literal.string.bytes.raw']
+	| NodeInput<PythonMap, 'literal.string.bytes.raw'>
 	| BuildInput<PythonMap, 'literal.string.bytes.raw.multiline'>
 	| TailInput<PythonMap, 'literal.string.bytes.raw.multiline', 'bytes.raw.multiline'>
-	| PythonMap['nodes']['literal.string.bytes.raw.multiline']
+	| NodeInput<PythonMap, 'literal.string.bytes.raw.multiline'>
 	| ArmInput<BuildInput<PythonMap, 'literal.string.concatenated'>, literal_string_concatenated$Slots>
 	| ArmInput<TailInput<PythonMap, 'literal.string.concatenated', 'concatenated'>, literal_string_concatenated$Slots>
-	| PythonMap['nodes']['literal.string.concatenated']
+	| NodeInput<PythonMap, 'literal.string.concatenated'>
 	| ArmInput<BuildInput<PythonMap, 'literal.string.interpolated'>, literal_string_interpolated$Slots>
 	| ArmInput<TailInput<PythonMap, 'literal.string.interpolated', 'interpolated'>, literal_string_interpolated$Slots>
-	| PythonMap['nodes']['literal.string.interpolated']
+	| NodeInput<PythonMap, 'literal.string.interpolated'>
 	| ArmInput<BuildInput<PythonMap, 'literal.string.interpolated.deferred'>, literal_string_interpolated_deferred$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'literal.string.interpolated.deferred', 'deferred'>,
 			literal_string_interpolated_deferred$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.deferred']
+	| NodeInput<PythonMap, 'literal.string.interpolated.deferred'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.deferred.multiline'>,
 			literal_string_interpolated_deferred_multiline$Slots
@@ -5138,7 +5152,7 @@ type _I26 =
 			TailInput<PythonMap, 'literal.string.interpolated.deferred.multiline', 'deferred.multiline'>,
 			literal_string_interpolated_deferred_multiline$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.deferred.multiline']
+	| NodeInput<PythonMap, 'literal.string.interpolated.deferred.multiline'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.deferred.raw'>,
 			literal_string_interpolated_deferred_raw$Slots
@@ -5147,7 +5161,7 @@ type _I26 =
 			TailInput<PythonMap, 'literal.string.interpolated.deferred.raw', 'deferred.raw'>,
 			literal_string_interpolated_deferred_raw$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.deferred.raw']
+	| NodeInput<PythonMap, 'literal.string.interpolated.deferred.raw'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.deferred.raw.multiline'>,
 			literal_string_interpolated_deferred_raw_multiline$Slots
@@ -5156,7 +5170,7 @@ type _I26 =
 			TailInput<PythonMap, 'literal.string.interpolated.deferred.raw.multiline', 'deferred.raw.multiline'>,
 			literal_string_interpolated_deferred_raw_multiline$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.deferred.raw.multiline']
+	| NodeInput<PythonMap, 'literal.string.interpolated.deferred.raw.multiline'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.multiline'>,
 			literal_string_interpolated_multiline$Slots
@@ -5165,13 +5179,13 @@ type _I26 =
 			TailInput<PythonMap, 'literal.string.interpolated.multiline', 'interpolated.multiline'>,
 			literal_string_interpolated_multiline$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.multiline']
+	| NodeInput<PythonMap, 'literal.string.interpolated.multiline'>
 	| ArmInput<BuildInput<PythonMap, 'literal.string.interpolated.raw'>, literal_string_interpolated_raw$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'literal.string.interpolated.raw', 'interpolated.raw'>,
 			literal_string_interpolated_raw$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.raw']
+	| NodeInput<PythonMap, 'literal.string.interpolated.raw'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.raw.multiline'>,
 			literal_string_interpolated_raw_multiline$Slots
@@ -5180,26 +5194,26 @@ type _I26 =
 			TailInput<PythonMap, 'literal.string.interpolated.raw.multiline', 'interpolated.raw.multiline'>,
 			literal_string_interpolated_raw_multiline$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.raw.multiline']
+	| NodeInput<PythonMap, 'literal.string.interpolated.raw.multiline'>
 	| BuildInput<PythonMap, 'literal.string.multiline'>
 	| TailInput<PythonMap, 'literal.string.multiline', 'string.multiline'>
-	| PythonMap['nodes']['literal.string.multiline']
+	| NodeInput<PythonMap, 'literal.string.multiline'>
 	| BuildInput<PythonMap, 'literal.string.raw'>
 	| TailInput<PythonMap, 'literal.string.raw', 'string.raw'>
-	| PythonMap['nodes']['literal.string.raw']
+	| NodeInput<PythonMap, 'literal.string.raw'>
 	| BuildInput<PythonMap, 'literal.string.raw.multiline'>
 	| TailInput<PythonMap, 'literal.string.raw.multiline', 'string.raw.multiline'>
-	| PythonMap['nodes']['literal.string.raw.multiline']
+	| NodeInput<PythonMap, 'literal.string.raw.multiline'>
 	| BuildInput<PythonMap, 'literal.string.unicode'>
 	| TailInput<PythonMap, 'literal.string.unicode', 'unicode'>
-	| PythonMap['nodes']['literal.string.unicode'];
+	| NodeInput<PythonMap, 'literal.string.unicode'>;
 type _I27 =
 	| ArmInput<BuildInput<PythonMap, 'element.pair'>, element_pair$Slots>
 	| ArmInput<TailInput<PythonMap, 'element.pair', 'pair'>, element_pair$Slots>
-	| PythonMap['nodes']['element.pair']
+	| NodeInput<PythonMap, 'element.pair'>
 	| ArmInput<BuildInput<PythonMap, 'element.spread.map'>, element_spread_map$Slots>
 	| ArmInput<TailInput<PythonMap, 'element.spread.map', 'map'>, element_spread_map$Slots>
-	| PythonMap['nodes']['element.spread.map'];
+	| NodeInput<PythonMap, 'element.spread.map'>;
 type _I28 =
 	| Text<PythonMap, 'identifier.simple'>
 	| Text<PythonMap, 'literal.number.integer'>
@@ -5209,22 +5223,22 @@ type _I28 =
 	| true
 	| ArmInput<BuildInput<PythonMap, 'element.spread'>, element_spread$Slots>
 	| ArmInput<TailInput<PythonMap, 'element.spread', 'spread'>, element_spread$Slots>
-	| PythonMap['nodes']['element.spread']
+	| NodeInput<PythonMap, 'element.spread'>
 	| ArmInput<BuildInput<PythonMap, 'expression.assignment'>, expression_assignment$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.assignment', 'assignment'>, expression_assignment$Slots>
-	| PythonMap['nodes']['expression.assignment']
+	| NodeInput<PythonMap, 'expression.assignment'>
 	| ArmInput<BuildInput<PythonMap, 'expression.await'>, expression_await$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.await', 'await'>, expression_await$Slots>
-	| PythonMap['nodes']['expression.await']
+	| NodeInput<PythonMap, 'expression.await'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.arithmetic.add'>, expression_binary_arithmetic_add$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.arithmetic.add', 'add'>, expression_binary_arithmetic_add$Slots>
-	| PythonMap['nodes']['expression.binary.arithmetic.add']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.add'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.arithmetic.divide'>, expression_binary_arithmetic_divide$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.arithmetic.divide', 'divide'>,
 			expression_binary_arithmetic_divide$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.arithmetic.divide']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.divide'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.arithmetic.exponent'>,
 			expression_binary_arithmetic_exponent$Slots
@@ -5233,7 +5247,7 @@ type _I28 =
 			TailInput<PythonMap, 'expression.binary.arithmetic.exponent', 'exponent'>,
 			expression_binary_arithmetic_exponent$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.arithmetic.exponent']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.exponent'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.arithmetic.floor_divide'>,
 			expression_binary_arithmetic_floor_divide$Slots
@@ -5242,13 +5256,13 @@ type _I28 =
 			TailInput<PythonMap, 'expression.binary.arithmetic.floor_divide', 'floor_divide'>,
 			expression_binary_arithmetic_floor_divide$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.arithmetic.floor_divide']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.floor_divide'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.arithmetic.modulo'>, expression_binary_arithmetic_modulo$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.arithmetic.modulo', 'modulo'>,
 			expression_binary_arithmetic_modulo$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.arithmetic.modulo']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.modulo'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.arithmetic.multiply'>,
 			expression_binary_arithmetic_multiply$Slots
@@ -5257,7 +5271,7 @@ type _I28 =
 			TailInput<PythonMap, 'expression.binary.arithmetic.multiply', 'multiply'>,
 			expression_binary_arithmetic_multiply$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.arithmetic.multiply']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.multiply'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.arithmetic.subtract'>,
 			expression_binary_arithmetic_subtract$Slots
@@ -5266,34 +5280,34 @@ type _I28 =
 			TailInput<PythonMap, 'expression.binary.arithmetic.subtract', 'subtract'>,
 			expression_binary_arithmetic_subtract$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.arithmetic.subtract']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.subtract'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.bitwise.and'>, expression_binary_bitwise_and$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.bitwise.and', 'bitwise.and'>, expression_binary_bitwise_and$Slots>
-	| PythonMap['nodes']['expression.binary.bitwise.and']
+	| NodeInput<PythonMap, 'expression.binary.bitwise.and'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.bitwise.or'>, expression_binary_bitwise_or$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.bitwise.or', 'bitwise.or'>, expression_binary_bitwise_or$Slots>
-	| PythonMap['nodes']['expression.binary.bitwise.or']
+	| NodeInput<PythonMap, 'expression.binary.bitwise.or'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.bitwise.xor'>, expression_binary_bitwise_xor$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.bitwise.xor', 'xor'>, expression_binary_bitwise_xor$Slots>
-	| PythonMap['nodes']['expression.binary.bitwise.xor']
+	| NodeInput<PythonMap, 'expression.binary.bitwise.xor'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.comparison.chain'>, expression_binary_comparison_chain$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.comparison.chain', 'chain'>,
 			expression_binary_comparison_chain$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.comparison.chain']
+	| NodeInput<PythonMap, 'expression.binary.comparison.chain'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.comparison.equal'>, expression_binary_comparison_equal$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.comparison.equal', 'equal'>,
 			expression_binary_comparison_equal$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.comparison.equal']
+	| NodeInput<PythonMap, 'expression.binary.comparison.equal'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.comparison.greater'>, expression_binary_comparison_greater$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.comparison.greater', 'greater'>,
 			expression_binary_comparison_greater$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.comparison.greater']
+	| NodeInput<PythonMap, 'expression.binary.comparison.greater'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.comparison.greater_equal'>,
 			expression_binary_comparison_greater_equal$Slots
@@ -5302,10 +5316,10 @@ type _I28 =
 			TailInput<PythonMap, 'expression.binary.comparison.greater_equal', 'greater_equal'>,
 			expression_binary_comparison_greater_equal$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.comparison.greater_equal']
+	| NodeInput<PythonMap, 'expression.binary.comparison.greater_equal'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.comparison.less'>, expression_binary_comparison_less$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.comparison.less', 'less'>, expression_binary_comparison_less$Slots>
-	| PythonMap['nodes']['expression.binary.comparison.less']
+	| NodeInput<PythonMap, 'expression.binary.comparison.less'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.comparison.less_equal'>,
 			expression_binary_comparison_less_equal$Slots
@@ -5314,7 +5328,7 @@ type _I28 =
 			TailInput<PythonMap, 'expression.binary.comparison.less_equal', 'less_equal'>,
 			expression_binary_comparison_less_equal$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.comparison.less_equal']
+	| NodeInput<PythonMap, 'expression.binary.comparison.less_equal'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.comparison.not_equal'>,
 			expression_binary_comparison_not_equal$Slots
@@ -5323,7 +5337,7 @@ type _I28 =
 			TailInput<PythonMap, 'expression.binary.comparison.not_equal', 'not_equal'>,
 			expression_binary_comparison_not_equal$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.comparison.not_equal']
+	| NodeInput<PythonMap, 'expression.binary.comparison.not_equal'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.comparison.not_equal.legacy'>,
 			expression_binary_comparison_not_equal_legacy$Slots
@@ -5332,189 +5346,189 @@ type _I28 =
 			TailInput<PythonMap, 'expression.binary.comparison.not_equal.legacy', 'legacy'>,
 			expression_binary_comparison_not_equal_legacy$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.comparison.not_equal.legacy']
+	| NodeInput<PythonMap, 'expression.binary.comparison.not_equal.legacy'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.identity.is'>, expression_binary_identity_is$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.identity.is', 'is'>, expression_binary_identity_is$Slots>
-	| PythonMap['nodes']['expression.binary.identity.is']
+	| NodeInput<PythonMap, 'expression.binary.identity.is'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.identity.is_not'>, expression_binary_identity_is_not$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.identity.is_not', 'is_not'>,
 			expression_binary_identity_is_not$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.identity.is_not']
+	| NodeInput<PythonMap, 'expression.binary.identity.is_not'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.logical.and'>, expression_binary_logical_and$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.logical.and', 'logical.and'>, expression_binary_logical_and$Slots>
-	| PythonMap['nodes']['expression.binary.logical.and']
+	| NodeInput<PythonMap, 'expression.binary.logical.and'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.logical.or'>, expression_binary_logical_or$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.logical.or', 'logical.or'>, expression_binary_logical_or$Slots>
-	| PythonMap['nodes']['expression.binary.logical.or']
+	| NodeInput<PythonMap, 'expression.binary.logical.or'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.matrix_multiply'>, expression_binary_matrix_multiply$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.matrix_multiply', 'matrix_multiply'>,
 			expression_binary_matrix_multiply$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.matrix_multiply']
+	| NodeInput<PythonMap, 'expression.binary.matrix_multiply'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.membership.in'>, expression_binary_membership_in$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.membership.in', 'in'>, expression_binary_membership_in$Slots>
-	| PythonMap['nodes']['expression.binary.membership.in']
+	| NodeInput<PythonMap, 'expression.binary.membership.in'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.membership.not_in'>, expression_binary_membership_not_in$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.membership.not_in', 'not_in'>,
 			expression_binary_membership_not_in$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.membership.not_in']
+	| NodeInput<PythonMap, 'expression.binary.membership.not_in'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.shift.left'>, expression_binary_shift_left$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.shift.left', 'left'>, expression_binary_shift_left$Slots>
-	| PythonMap['nodes']['expression.binary.shift.left']
+	| NodeInput<PythonMap, 'expression.binary.shift.left'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.shift.right'>, expression_binary_shift_right$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.shift.right', 'right'>, expression_binary_shift_right$Slots>
-	| PythonMap['nodes']['expression.binary.shift.right']
+	| NodeInput<PythonMap, 'expression.binary.shift.right'>
 	| ArmInput<BuildInput<PythonMap, 'expression.call'>, expression_call$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.call', 'call'>, expression_call$Slots>
-	| PythonMap['nodes']['expression.call']
+	| NodeInput<PythonMap, 'expression.call'>
 	| ArmInput<BuildInput<PythonMap, 'expression.call.member'>, expression_call_member$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.call.member', 'call.member'>, expression_call_member$Slots>
-	| PythonMap['nodes']['expression.call.member']
+	| NodeInput<PythonMap, 'expression.call.member'>
 	| ArmInput<BuildInput<PythonMap, 'expression.collection.list'>, expression_collection_list$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.collection.list', 'collection.list'>, expression_collection_list$Slots>
-	| PythonMap['nodes']['expression.collection.list']
+	| NodeInput<PythonMap, 'expression.collection.list'>
 	| ArmInput<BuildInput<PythonMap, 'expression.collection.map'>, expression_collection_map$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.collection.map', 'collection.map'>, expression_collection_map$Slots>
-	| PythonMap['nodes']['expression.collection.map']
+	| NodeInput<PythonMap, 'expression.collection.map'>
 	| ArmInput<BuildInput<PythonMap, 'expression.collection.set'>, expression_collection_set$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.collection.set', 'collection.set'>, expression_collection_set$Slots>
-	| PythonMap['nodes']['expression.collection.set']
+	| NodeInput<PythonMap, 'expression.collection.set'>
 	| ArmInput<BuildInput<PythonMap, 'expression.collection.tuple'>, expression_collection_tuple$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.collection.tuple', 'tuple'>, expression_collection_tuple$Slots>
-	| PythonMap['nodes']['expression.collection.tuple']
+	| NodeInput<PythonMap, 'expression.collection.tuple'>
 	| ArmInput<BuildInput<PythonMap, 'expression.comprehension.generator'>, expression_comprehension_generator$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.comprehension.generator', 'generator'>,
 			expression_comprehension_generator$Slots
 	  >
-	| PythonMap['nodes']['expression.comprehension.generator']
+	| NodeInput<PythonMap, 'expression.comprehension.generator'>
 	| ArmInput<BuildInput<PythonMap, 'expression.comprehension.list'>, expression_comprehension_list$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.comprehension.list', 'comprehension.list'>,
 			expression_comprehension_list$Slots
 	  >
-	| PythonMap['nodes']['expression.comprehension.list']
+	| NodeInput<PythonMap, 'expression.comprehension.list'>
 	| ArmInput<BuildInput<PythonMap, 'expression.comprehension.map'>, expression_comprehension_map$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.comprehension.map', 'comprehension.map'>,
 			expression_comprehension_map$Slots
 	  >
-	| PythonMap['nodes']['expression.comprehension.map']
+	| NodeInput<PythonMap, 'expression.comprehension.map'>
 	| ArmInput<BuildInput<PythonMap, 'expression.comprehension.set'>, expression_comprehension_set$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.comprehension.set', 'comprehension.set'>,
 			expression_comprehension_set$Slots
 	  >
-	| PythonMap['nodes']['expression.comprehension.set']
+	| NodeInput<PythonMap, 'expression.comprehension.set'>
 	| ArmInput<BuildInput<PythonMap, 'expression.conditional'>, expression_conditional$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.conditional', 'conditional'>, expression_conditional$Slots>
-	| PythonMap['nodes']['expression.conditional']
+	| NodeInput<PythonMap, 'expression.conditional'>
 	| ArmInput<BuildInput<PythonMap, 'expression.lambda'>, expression_lambda$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
-	| PythonMap['nodes']['expression.lambda']
+	| NodeInput<PythonMap, 'expression.lambda'>
 	| ArmInput<BuildInput<PythonMap, 'expression.member'>, expression_member$Slots>
-	| PythonMap['nodes']['expression.member']
+	| NodeInput<PythonMap, 'expression.member'>
 	| ArmInput<BuildInput<PythonMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
-	| PythonMap['nodes']['expression.parenthesized']
+	| NodeInput<PythonMap, 'expression.parenthesized'>
 	| ArmInput<BuildInput<PythonMap, 'expression.subscript'>, expression_subscript$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
-	| PythonMap['nodes']['expression.subscript']
+	| NodeInput<PythonMap, 'expression.subscript'>
 	| ArmInput<BuildInput<PythonMap, 'expression.unary.bitwise_not'>, expression_unary_bitwise_not$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.unary.bitwise_not', 'bitwise_not'>, expression_unary_bitwise_not$Slots>
-	| PythonMap['nodes']['expression.unary.bitwise_not']
+	| NodeInput<PythonMap, 'expression.unary.bitwise_not'>
 	| ArmInput<BuildInput<PythonMap, 'expression.unary.negation'>, expression_unary_negation$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.unary.negation', 'negation'>, expression_unary_negation$Slots>
-	| PythonMap['nodes']['expression.unary.negation']
+	| NodeInput<PythonMap, 'expression.unary.negation'>
 	| ArmInput<BuildInput<PythonMap, 'expression.unary.not'>, expression_unary_not$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.unary.not', 'not'>, expression_unary_not$Slots>
-	| PythonMap['nodes']['expression.unary.not']
+	| NodeInput<PythonMap, 'expression.unary.not'>
 	| ArmInput<BuildInput<PythonMap, 'expression.unary.plus'>, expression_unary_plus$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.unary.plus', 'plus'>, expression_unary_plus$Slots>
-	| PythonMap['nodes']['expression.unary.plus']
+	| NodeInput<PythonMap, 'expression.unary.plus'>
 	| BuildInput<PythonMap, 'identifier.simple'>
 	| TailInput<PythonMap, 'identifier.simple', 'simple' | 'identifier'>
-	| PythonMap['nodes']['identifier.simple']
+	| NodeInput<PythonMap, 'identifier.simple'>
 	| BuildInput<PythonMap, 'literal.boolean.false'>
 	| TailInput<PythonMap, 'literal.boolean.false', 'false'>
-	| PythonMap['nodes']['literal.boolean.false']
+	| NodeInput<PythonMap, 'literal.boolean.false'>
 	| BuildInput<PythonMap, 'literal.boolean.true'>
 	| TailInput<PythonMap, 'literal.boolean.true', 'true'>
-	| PythonMap['nodes']['literal.boolean.true']
+	| NodeInput<PythonMap, 'literal.boolean.true'>
 	| BuildInput<PythonMap, 'literal.ellipsis'>
 	| TailInput<PythonMap, 'literal.ellipsis', 'ellipsis'>
-	| PythonMap['nodes']['literal.ellipsis']
+	| NodeInput<PythonMap, 'literal.ellipsis'>
 	| BuildInput<PythonMap, 'literal.null'>
 	| TailInput<PythonMap, 'literal.null', 'null'>
-	| PythonMap['nodes']['literal.null']
+	| NodeInput<PythonMap, 'literal.null'>
 	| BuildInput<PythonMap, 'literal.number.float'>
 	| TailInput<PythonMap, 'literal.number.float', 'float'>
-	| PythonMap['nodes']['literal.number.float']
+	| NodeInput<PythonMap, 'literal.number.float'>
 	| BuildInput<PythonMap, 'literal.number.float.leading_point'>
 	| TailInput<PythonMap, 'literal.number.float.leading_point', 'leading_point'>
-	| PythonMap['nodes']['literal.number.float.leading_point']
+	| NodeInput<PythonMap, 'literal.number.float.leading_point'>
 	| BuildInput<PythonMap, 'literal.number.float.scientific'>
 	| TailInput<PythonMap, 'literal.number.float.scientific', 'scientific'>
-	| PythonMap['nodes']['literal.number.float.scientific']
+	| NodeInput<PythonMap, 'literal.number.float.scientific'>
 	| BuildInput<PythonMap, 'literal.number.integer'>
 	| TailInput<PythonMap, 'literal.number.integer', 'integer'>
-	| PythonMap['nodes']['literal.number.integer']
+	| NodeInput<PythonMap, 'literal.number.integer'>
 	| BuildInput<PythonMap, 'literal.number.integer.big'>
 	| TailInput<PythonMap, 'literal.number.integer.big', 'big'>
-	| PythonMap['nodes']['literal.number.integer.big']
+	| NodeInput<PythonMap, 'literal.number.integer.big'>
 	| BuildInput<PythonMap, 'literal.number.integer.big.binary'>
 	| TailInput<PythonMap, 'literal.number.integer.big.binary', 'big.binary'>
-	| PythonMap['nodes']['literal.number.integer.big.binary']
+	| NodeInput<PythonMap, 'literal.number.integer.big.binary'>
 	| BuildInput<PythonMap, 'literal.number.integer.big.hex'>
 	| TailInput<PythonMap, 'literal.number.integer.big.hex', 'big.hex'>
-	| PythonMap['nodes']['literal.number.integer.big.hex']
+	| NodeInput<PythonMap, 'literal.number.integer.big.hex'>
 	| BuildInput<PythonMap, 'literal.number.integer.big.octal'>
 	| TailInput<PythonMap, 'literal.number.integer.big.octal', 'big.octal'>
-	| PythonMap['nodes']['literal.number.integer.big.octal']
+	| NodeInput<PythonMap, 'literal.number.integer.big.octal'>
 	| BuildInput<PythonMap, 'literal.number.integer.binary'>
 	| TailInput<PythonMap, 'literal.number.integer.binary', 'integer.binary'>
-	| PythonMap['nodes']['literal.number.integer.binary']
+	| NodeInput<PythonMap, 'literal.number.integer.binary'>
 	| BuildInput<PythonMap, 'literal.number.integer.hex'>
 	| TailInput<PythonMap, 'literal.number.integer.hex', 'integer.hex'>
-	| PythonMap['nodes']['literal.number.integer.hex']
+	| NodeInput<PythonMap, 'literal.number.integer.hex'>
 	| BuildInput<PythonMap, 'literal.number.integer.imaginary'>
 	| TailInput<PythonMap, 'literal.number.integer.imaginary', 'imaginary'>
-	| PythonMap['nodes']['literal.number.integer.imaginary']
+	| NodeInput<PythonMap, 'literal.number.integer.imaginary'>
 	| BuildInput<PythonMap, 'literal.number.integer.octal'>
 	| TailInput<PythonMap, 'literal.number.integer.octal', 'integer.octal'>
-	| PythonMap['nodes']['literal.number.integer.octal']
+	| NodeInput<PythonMap, 'literal.number.integer.octal'>
 	| BuildInput<PythonMap, 'literal.string'>
 	| TailInput<PythonMap, 'literal.string', 'string'>
-	| PythonMap['nodes']['literal.string']
+	| NodeInput<PythonMap, 'literal.string'>
 	| BuildInput<PythonMap, 'literal.string.bytes'>
 	| TailInput<PythonMap, 'literal.string.bytes', 'bytes'>
-	| PythonMap['nodes']['literal.string.bytes']
+	| NodeInput<PythonMap, 'literal.string.bytes'>
 	| BuildInput<PythonMap, 'literal.string.bytes.multiline'>
 	| TailInput<PythonMap, 'literal.string.bytes.multiline', 'bytes.multiline'>
-	| PythonMap['nodes']['literal.string.bytes.multiline']
+	| NodeInput<PythonMap, 'literal.string.bytes.multiline'>
 	| BuildInput<PythonMap, 'literal.string.bytes.raw'>
 	| TailInput<PythonMap, 'literal.string.bytes.raw', 'bytes.raw'>
-	| PythonMap['nodes']['literal.string.bytes.raw']
+	| NodeInput<PythonMap, 'literal.string.bytes.raw'>
 	| BuildInput<PythonMap, 'literal.string.bytes.raw.multiline'>
 	| TailInput<PythonMap, 'literal.string.bytes.raw.multiline', 'bytes.raw.multiline'>
-	| PythonMap['nodes']['literal.string.bytes.raw.multiline']
+	| NodeInput<PythonMap, 'literal.string.bytes.raw.multiline'>
 	| ArmInput<BuildInput<PythonMap, 'literal.string.concatenated'>, literal_string_concatenated$Slots>
 	| ArmInput<TailInput<PythonMap, 'literal.string.concatenated', 'concatenated'>, literal_string_concatenated$Slots>
-	| PythonMap['nodes']['literal.string.concatenated']
+	| NodeInput<PythonMap, 'literal.string.concatenated'>
 	| ArmInput<BuildInput<PythonMap, 'literal.string.interpolated'>, literal_string_interpolated$Slots>
 	| ArmInput<TailInput<PythonMap, 'literal.string.interpolated', 'interpolated'>, literal_string_interpolated$Slots>
-	| PythonMap['nodes']['literal.string.interpolated']
+	| NodeInput<PythonMap, 'literal.string.interpolated'>
 	| ArmInput<BuildInput<PythonMap, 'literal.string.interpolated.deferred'>, literal_string_interpolated_deferred$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'literal.string.interpolated.deferred', 'deferred'>,
 			literal_string_interpolated_deferred$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.deferred']
+	| NodeInput<PythonMap, 'literal.string.interpolated.deferred'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.deferred.multiline'>,
 			literal_string_interpolated_deferred_multiline$Slots
@@ -5523,7 +5537,7 @@ type _I28 =
 			TailInput<PythonMap, 'literal.string.interpolated.deferred.multiline', 'deferred.multiline'>,
 			literal_string_interpolated_deferred_multiline$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.deferred.multiline']
+	| NodeInput<PythonMap, 'literal.string.interpolated.deferred.multiline'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.deferred.raw'>,
 			literal_string_interpolated_deferred_raw$Slots
@@ -5532,7 +5546,7 @@ type _I28 =
 			TailInput<PythonMap, 'literal.string.interpolated.deferred.raw', 'deferred.raw'>,
 			literal_string_interpolated_deferred_raw$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.deferred.raw']
+	| NodeInput<PythonMap, 'literal.string.interpolated.deferred.raw'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.deferred.raw.multiline'>,
 			literal_string_interpolated_deferred_raw_multiline$Slots
@@ -5541,7 +5555,7 @@ type _I28 =
 			TailInput<PythonMap, 'literal.string.interpolated.deferred.raw.multiline', 'deferred.raw.multiline'>,
 			literal_string_interpolated_deferred_raw_multiline$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.deferred.raw.multiline']
+	| NodeInput<PythonMap, 'literal.string.interpolated.deferred.raw.multiline'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.multiline'>,
 			literal_string_interpolated_multiline$Slots
@@ -5550,13 +5564,13 @@ type _I28 =
 			TailInput<PythonMap, 'literal.string.interpolated.multiline', 'interpolated.multiline'>,
 			literal_string_interpolated_multiline$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.multiline']
+	| NodeInput<PythonMap, 'literal.string.interpolated.multiline'>
 	| ArmInput<BuildInput<PythonMap, 'literal.string.interpolated.raw'>, literal_string_interpolated_raw$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'literal.string.interpolated.raw', 'interpolated.raw'>,
 			literal_string_interpolated_raw$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.raw']
+	| NodeInput<PythonMap, 'literal.string.interpolated.raw'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.raw.multiline'>,
 			literal_string_interpolated_raw_multiline$Slots
@@ -5565,19 +5579,19 @@ type _I28 =
 			TailInput<PythonMap, 'literal.string.interpolated.raw.multiline', 'interpolated.raw.multiline'>,
 			literal_string_interpolated_raw_multiline$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.raw.multiline']
+	| NodeInput<PythonMap, 'literal.string.interpolated.raw.multiline'>
 	| BuildInput<PythonMap, 'literal.string.multiline'>
 	| TailInput<PythonMap, 'literal.string.multiline', 'string.multiline'>
-	| PythonMap['nodes']['literal.string.multiline']
+	| NodeInput<PythonMap, 'literal.string.multiline'>
 	| BuildInput<PythonMap, 'literal.string.raw'>
 	| TailInput<PythonMap, 'literal.string.raw', 'string.raw'>
-	| PythonMap['nodes']['literal.string.raw']
+	| NodeInput<PythonMap, 'literal.string.raw'>
 	| BuildInput<PythonMap, 'literal.string.raw.multiline'>
 	| TailInput<PythonMap, 'literal.string.raw.multiline', 'string.raw.multiline'>
-	| PythonMap['nodes']['literal.string.raw.multiline']
+	| NodeInput<PythonMap, 'literal.string.raw.multiline'>
 	| BuildInput<PythonMap, 'literal.string.unicode'>
 	| TailInput<PythonMap, 'literal.string.unicode', 'unicode'>
-	| PythonMap['nodes']['literal.string.unicode'];
+	| NodeInput<PythonMap, 'literal.string.unicode'>;
 type _I29 =
 	| Text<PythonMap, 'identifier.simple'>
 	| Text<PythonMap, 'literal.number.integer'>
@@ -5587,22 +5601,22 @@ type _I29 =
 	| true
 	| ArmInput<BuildInput<PythonMap, 'element.spread'>, element_spread$Slots>
 	| ArmInput<TailInput<PythonMap, 'element.spread', 'spread'>, element_spread$Slots>
-	| PythonMap['nodes']['element.spread']
+	| NodeInput<PythonMap, 'element.spread'>
 	| ArmInput<BuildInput<PythonMap, 'expression.assignment'>, expression_assignment$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.assignment', 'assignment'>, expression_assignment$Slots>
-	| PythonMap['nodes']['expression.assignment']
+	| NodeInput<PythonMap, 'expression.assignment'>
 	| ArmInput<BuildInput<PythonMap, 'expression.await'>, expression_await$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.await', 'await'>, expression_await$Slots>
-	| PythonMap['nodes']['expression.await']
+	| NodeInput<PythonMap, 'expression.await'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.arithmetic.add'>, expression_binary_arithmetic_add$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.arithmetic.add', 'add'>, expression_binary_arithmetic_add$Slots>
-	| PythonMap['nodes']['expression.binary.arithmetic.add']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.add'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.arithmetic.divide'>, expression_binary_arithmetic_divide$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.arithmetic.divide', 'divide'>,
 			expression_binary_arithmetic_divide$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.arithmetic.divide']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.divide'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.arithmetic.exponent'>,
 			expression_binary_arithmetic_exponent$Slots
@@ -5611,7 +5625,7 @@ type _I29 =
 			TailInput<PythonMap, 'expression.binary.arithmetic.exponent', 'exponent'>,
 			expression_binary_arithmetic_exponent$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.arithmetic.exponent']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.exponent'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.arithmetic.floor_divide'>,
 			expression_binary_arithmetic_floor_divide$Slots
@@ -5620,13 +5634,13 @@ type _I29 =
 			TailInput<PythonMap, 'expression.binary.arithmetic.floor_divide', 'floor_divide'>,
 			expression_binary_arithmetic_floor_divide$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.arithmetic.floor_divide']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.floor_divide'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.arithmetic.modulo'>, expression_binary_arithmetic_modulo$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.arithmetic.modulo', 'modulo'>,
 			expression_binary_arithmetic_modulo$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.arithmetic.modulo']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.modulo'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.arithmetic.multiply'>,
 			expression_binary_arithmetic_multiply$Slots
@@ -5635,7 +5649,7 @@ type _I29 =
 			TailInput<PythonMap, 'expression.binary.arithmetic.multiply', 'multiply'>,
 			expression_binary_arithmetic_multiply$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.arithmetic.multiply']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.multiply'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.arithmetic.subtract'>,
 			expression_binary_arithmetic_subtract$Slots
@@ -5644,34 +5658,34 @@ type _I29 =
 			TailInput<PythonMap, 'expression.binary.arithmetic.subtract', 'subtract'>,
 			expression_binary_arithmetic_subtract$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.arithmetic.subtract']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.subtract'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.bitwise.and'>, expression_binary_bitwise_and$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.bitwise.and', 'bitwise.and'>, expression_binary_bitwise_and$Slots>
-	| PythonMap['nodes']['expression.binary.bitwise.and']
+	| NodeInput<PythonMap, 'expression.binary.bitwise.and'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.bitwise.or'>, expression_binary_bitwise_or$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.bitwise.or', 'bitwise.or'>, expression_binary_bitwise_or$Slots>
-	| PythonMap['nodes']['expression.binary.bitwise.or']
+	| NodeInput<PythonMap, 'expression.binary.bitwise.or'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.bitwise.xor'>, expression_binary_bitwise_xor$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.bitwise.xor', 'xor'>, expression_binary_bitwise_xor$Slots>
-	| PythonMap['nodes']['expression.binary.bitwise.xor']
+	| NodeInput<PythonMap, 'expression.binary.bitwise.xor'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.comparison.chain'>, expression_binary_comparison_chain$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.comparison.chain', 'chain'>,
 			expression_binary_comparison_chain$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.comparison.chain']
+	| NodeInput<PythonMap, 'expression.binary.comparison.chain'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.comparison.equal'>, expression_binary_comparison_equal$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.comparison.equal', 'equal'>,
 			expression_binary_comparison_equal$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.comparison.equal']
+	| NodeInput<PythonMap, 'expression.binary.comparison.equal'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.comparison.greater'>, expression_binary_comparison_greater$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.comparison.greater', 'greater'>,
 			expression_binary_comparison_greater$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.comparison.greater']
+	| NodeInput<PythonMap, 'expression.binary.comparison.greater'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.comparison.greater_equal'>,
 			expression_binary_comparison_greater_equal$Slots
@@ -5680,10 +5694,10 @@ type _I29 =
 			TailInput<PythonMap, 'expression.binary.comparison.greater_equal', 'greater_equal'>,
 			expression_binary_comparison_greater_equal$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.comparison.greater_equal']
+	| NodeInput<PythonMap, 'expression.binary.comparison.greater_equal'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.comparison.less'>, expression_binary_comparison_less$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.comparison.less', 'less'>, expression_binary_comparison_less$Slots>
-	| PythonMap['nodes']['expression.binary.comparison.less']
+	| NodeInput<PythonMap, 'expression.binary.comparison.less'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.comparison.less_equal'>,
 			expression_binary_comparison_less_equal$Slots
@@ -5692,7 +5706,7 @@ type _I29 =
 			TailInput<PythonMap, 'expression.binary.comparison.less_equal', 'less_equal'>,
 			expression_binary_comparison_less_equal$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.comparison.less_equal']
+	| NodeInput<PythonMap, 'expression.binary.comparison.less_equal'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.comparison.not_equal'>,
 			expression_binary_comparison_not_equal$Slots
@@ -5701,7 +5715,7 @@ type _I29 =
 			TailInput<PythonMap, 'expression.binary.comparison.not_equal', 'not_equal'>,
 			expression_binary_comparison_not_equal$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.comparison.not_equal']
+	| NodeInput<PythonMap, 'expression.binary.comparison.not_equal'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.comparison.not_equal.legacy'>,
 			expression_binary_comparison_not_equal_legacy$Slots
@@ -5710,192 +5724,192 @@ type _I29 =
 			TailInput<PythonMap, 'expression.binary.comparison.not_equal.legacy', 'legacy'>,
 			expression_binary_comparison_not_equal_legacy$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.comparison.not_equal.legacy']
+	| NodeInput<PythonMap, 'expression.binary.comparison.not_equal.legacy'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.identity.is'>, expression_binary_identity_is$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.identity.is', 'is'>, expression_binary_identity_is$Slots>
-	| PythonMap['nodes']['expression.binary.identity.is']
+	| NodeInput<PythonMap, 'expression.binary.identity.is'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.identity.is_not'>, expression_binary_identity_is_not$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.identity.is_not', 'is_not'>,
 			expression_binary_identity_is_not$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.identity.is_not']
+	| NodeInput<PythonMap, 'expression.binary.identity.is_not'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.logical.and'>, expression_binary_logical_and$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.logical.and', 'logical.and'>, expression_binary_logical_and$Slots>
-	| PythonMap['nodes']['expression.binary.logical.and']
+	| NodeInput<PythonMap, 'expression.binary.logical.and'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.logical.or'>, expression_binary_logical_or$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.logical.or', 'logical.or'>, expression_binary_logical_or$Slots>
-	| PythonMap['nodes']['expression.binary.logical.or']
+	| NodeInput<PythonMap, 'expression.binary.logical.or'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.matrix_multiply'>, expression_binary_matrix_multiply$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.matrix_multiply', 'matrix_multiply'>,
 			expression_binary_matrix_multiply$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.matrix_multiply']
+	| NodeInput<PythonMap, 'expression.binary.matrix_multiply'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.membership.in'>, expression_binary_membership_in$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.membership.in', 'in'>, expression_binary_membership_in$Slots>
-	| PythonMap['nodes']['expression.binary.membership.in']
+	| NodeInput<PythonMap, 'expression.binary.membership.in'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.membership.not_in'>, expression_binary_membership_not_in$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.membership.not_in', 'not_in'>,
 			expression_binary_membership_not_in$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.membership.not_in']
+	| NodeInput<PythonMap, 'expression.binary.membership.not_in'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.shift.left'>, expression_binary_shift_left$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.shift.left', 'left'>, expression_binary_shift_left$Slots>
-	| PythonMap['nodes']['expression.binary.shift.left']
+	| NodeInput<PythonMap, 'expression.binary.shift.left'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.shift.right'>, expression_binary_shift_right$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.shift.right', 'right'>, expression_binary_shift_right$Slots>
-	| PythonMap['nodes']['expression.binary.shift.right']
+	| NodeInput<PythonMap, 'expression.binary.shift.right'>
 	| ArmInput<BuildInput<PythonMap, 'expression.call'>, expression_call$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.call', 'call'>, expression_call$Slots>
-	| PythonMap['nodes']['expression.call']
+	| NodeInput<PythonMap, 'expression.call'>
 	| ArmInput<BuildInput<PythonMap, 'expression.call.member'>, expression_call_member$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.call.member', 'call.member'>, expression_call_member$Slots>
-	| PythonMap['nodes']['expression.call.member']
+	| NodeInput<PythonMap, 'expression.call.member'>
 	| ArmInput<BuildInput<PythonMap, 'expression.collection.list'>, expression_collection_list$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.collection.list', 'collection.list'>, expression_collection_list$Slots>
-	| PythonMap['nodes']['expression.collection.list']
+	| NodeInput<PythonMap, 'expression.collection.list'>
 	| ArmInput<BuildInput<PythonMap, 'expression.collection.map'>, expression_collection_map$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.collection.map', 'collection.map'>, expression_collection_map$Slots>
-	| PythonMap['nodes']['expression.collection.map']
+	| NodeInput<PythonMap, 'expression.collection.map'>
 	| ArmInput<BuildInput<PythonMap, 'expression.collection.set'>, expression_collection_set$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.collection.set', 'collection.set'>, expression_collection_set$Slots>
-	| PythonMap['nodes']['expression.collection.set']
+	| NodeInput<PythonMap, 'expression.collection.set'>
 	| ArmInput<BuildInput<PythonMap, 'expression.collection.tuple'>, expression_collection_tuple$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.collection.tuple', 'tuple'>, expression_collection_tuple$Slots>
-	| PythonMap['nodes']['expression.collection.tuple']
+	| NodeInput<PythonMap, 'expression.collection.tuple'>
 	| ArmInput<BuildInput<PythonMap, 'expression.comprehension.generator'>, expression_comprehension_generator$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.comprehension.generator', 'generator'>,
 			expression_comprehension_generator$Slots
 	  >
-	| PythonMap['nodes']['expression.comprehension.generator']
+	| NodeInput<PythonMap, 'expression.comprehension.generator'>
 	| ArmInput<BuildInput<PythonMap, 'expression.comprehension.list'>, expression_comprehension_list$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.comprehension.list', 'comprehension.list'>,
 			expression_comprehension_list$Slots
 	  >
-	| PythonMap['nodes']['expression.comprehension.list']
+	| NodeInput<PythonMap, 'expression.comprehension.list'>
 	| ArmInput<BuildInput<PythonMap, 'expression.comprehension.map'>, expression_comprehension_map$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.comprehension.map', 'comprehension.map'>,
 			expression_comprehension_map$Slots
 	  >
-	| PythonMap['nodes']['expression.comprehension.map']
+	| NodeInput<PythonMap, 'expression.comprehension.map'>
 	| ArmInput<BuildInput<PythonMap, 'expression.comprehension.set'>, expression_comprehension_set$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.comprehension.set', 'comprehension.set'>,
 			expression_comprehension_set$Slots
 	  >
-	| PythonMap['nodes']['expression.comprehension.set']
+	| NodeInput<PythonMap, 'expression.comprehension.set'>
 	| ArmInput<BuildInput<PythonMap, 'expression.conditional'>, expression_conditional$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.conditional', 'conditional'>, expression_conditional$Slots>
-	| PythonMap['nodes']['expression.conditional']
+	| NodeInput<PythonMap, 'expression.conditional'>
 	| ArmInput<BuildInput<PythonMap, 'expression.lambda'>, expression_lambda$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
-	| PythonMap['nodes']['expression.lambda']
+	| NodeInput<PythonMap, 'expression.lambda'>
 	| ArmInput<BuildInput<PythonMap, 'expression.member'>, expression_member$Slots>
-	| PythonMap['nodes']['expression.member']
+	| NodeInput<PythonMap, 'expression.member'>
 	| ArmInput<BuildInput<PythonMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
-	| PythonMap['nodes']['expression.parenthesized']
+	| NodeInput<PythonMap, 'expression.parenthesized'>
 	| ArmInput<BuildInput<PythonMap, 'expression.slice'>, expression_slice$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.slice', 'slice'>, expression_slice$Slots>
-	| PythonMap['nodes']['expression.slice']
+	| NodeInput<PythonMap, 'expression.slice'>
 	| ArmInput<BuildInput<PythonMap, 'expression.subscript'>, expression_subscript$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
-	| PythonMap['nodes']['expression.subscript']
+	| NodeInput<PythonMap, 'expression.subscript'>
 	| ArmInput<BuildInput<PythonMap, 'expression.unary.bitwise_not'>, expression_unary_bitwise_not$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.unary.bitwise_not', 'bitwise_not'>, expression_unary_bitwise_not$Slots>
-	| PythonMap['nodes']['expression.unary.bitwise_not']
+	| NodeInput<PythonMap, 'expression.unary.bitwise_not'>
 	| ArmInput<BuildInput<PythonMap, 'expression.unary.negation'>, expression_unary_negation$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.unary.negation', 'negation'>, expression_unary_negation$Slots>
-	| PythonMap['nodes']['expression.unary.negation']
+	| NodeInput<PythonMap, 'expression.unary.negation'>
 	| ArmInput<BuildInput<PythonMap, 'expression.unary.not'>, expression_unary_not$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.unary.not', 'not'>, expression_unary_not$Slots>
-	| PythonMap['nodes']['expression.unary.not']
+	| NodeInput<PythonMap, 'expression.unary.not'>
 	| ArmInput<BuildInput<PythonMap, 'expression.unary.plus'>, expression_unary_plus$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.unary.plus', 'plus'>, expression_unary_plus$Slots>
-	| PythonMap['nodes']['expression.unary.plus']
+	| NodeInput<PythonMap, 'expression.unary.plus'>
 	| BuildInput<PythonMap, 'identifier.simple'>
 	| TailInput<PythonMap, 'identifier.simple', 'simple' | 'identifier'>
-	| PythonMap['nodes']['identifier.simple']
+	| NodeInput<PythonMap, 'identifier.simple'>
 	| BuildInput<PythonMap, 'literal.boolean.false'>
 	| TailInput<PythonMap, 'literal.boolean.false', 'false'>
-	| PythonMap['nodes']['literal.boolean.false']
+	| NodeInput<PythonMap, 'literal.boolean.false'>
 	| BuildInput<PythonMap, 'literal.boolean.true'>
 	| TailInput<PythonMap, 'literal.boolean.true', 'true'>
-	| PythonMap['nodes']['literal.boolean.true']
+	| NodeInput<PythonMap, 'literal.boolean.true'>
 	| BuildInput<PythonMap, 'literal.ellipsis'>
 	| TailInput<PythonMap, 'literal.ellipsis', 'ellipsis'>
-	| PythonMap['nodes']['literal.ellipsis']
+	| NodeInput<PythonMap, 'literal.ellipsis'>
 	| BuildInput<PythonMap, 'literal.null'>
 	| TailInput<PythonMap, 'literal.null', 'null'>
-	| PythonMap['nodes']['literal.null']
+	| NodeInput<PythonMap, 'literal.null'>
 	| BuildInput<PythonMap, 'literal.number.float'>
 	| TailInput<PythonMap, 'literal.number.float', 'float'>
-	| PythonMap['nodes']['literal.number.float']
+	| NodeInput<PythonMap, 'literal.number.float'>
 	| BuildInput<PythonMap, 'literal.number.float.leading_point'>
 	| TailInput<PythonMap, 'literal.number.float.leading_point', 'leading_point'>
-	| PythonMap['nodes']['literal.number.float.leading_point']
+	| NodeInput<PythonMap, 'literal.number.float.leading_point'>
 	| BuildInput<PythonMap, 'literal.number.float.scientific'>
 	| TailInput<PythonMap, 'literal.number.float.scientific', 'scientific'>
-	| PythonMap['nodes']['literal.number.float.scientific']
+	| NodeInput<PythonMap, 'literal.number.float.scientific'>
 	| BuildInput<PythonMap, 'literal.number.integer'>
 	| TailInput<PythonMap, 'literal.number.integer', 'integer'>
-	| PythonMap['nodes']['literal.number.integer']
+	| NodeInput<PythonMap, 'literal.number.integer'>
 	| BuildInput<PythonMap, 'literal.number.integer.big'>
 	| TailInput<PythonMap, 'literal.number.integer.big', 'big'>
-	| PythonMap['nodes']['literal.number.integer.big']
+	| NodeInput<PythonMap, 'literal.number.integer.big'>
 	| BuildInput<PythonMap, 'literal.number.integer.big.binary'>
 	| TailInput<PythonMap, 'literal.number.integer.big.binary', 'big.binary'>
-	| PythonMap['nodes']['literal.number.integer.big.binary']
+	| NodeInput<PythonMap, 'literal.number.integer.big.binary'>
 	| BuildInput<PythonMap, 'literal.number.integer.big.hex'>
 	| TailInput<PythonMap, 'literal.number.integer.big.hex', 'big.hex'>
-	| PythonMap['nodes']['literal.number.integer.big.hex']
+	| NodeInput<PythonMap, 'literal.number.integer.big.hex'>
 	| BuildInput<PythonMap, 'literal.number.integer.big.octal'>
 	| TailInput<PythonMap, 'literal.number.integer.big.octal', 'big.octal'>
-	| PythonMap['nodes']['literal.number.integer.big.octal']
+	| NodeInput<PythonMap, 'literal.number.integer.big.octal'>
 	| BuildInput<PythonMap, 'literal.number.integer.binary'>
 	| TailInput<PythonMap, 'literal.number.integer.binary', 'integer.binary'>
-	| PythonMap['nodes']['literal.number.integer.binary']
+	| NodeInput<PythonMap, 'literal.number.integer.binary'>
 	| BuildInput<PythonMap, 'literal.number.integer.hex'>
 	| TailInput<PythonMap, 'literal.number.integer.hex', 'integer.hex'>
-	| PythonMap['nodes']['literal.number.integer.hex']
+	| NodeInput<PythonMap, 'literal.number.integer.hex'>
 	| BuildInput<PythonMap, 'literal.number.integer.imaginary'>
 	| TailInput<PythonMap, 'literal.number.integer.imaginary', 'imaginary'>
-	| PythonMap['nodes']['literal.number.integer.imaginary']
+	| NodeInput<PythonMap, 'literal.number.integer.imaginary'>
 	| BuildInput<PythonMap, 'literal.number.integer.octal'>
 	| TailInput<PythonMap, 'literal.number.integer.octal', 'integer.octal'>
-	| PythonMap['nodes']['literal.number.integer.octal']
+	| NodeInput<PythonMap, 'literal.number.integer.octal'>
 	| BuildInput<PythonMap, 'literal.string'>
 	| TailInput<PythonMap, 'literal.string', 'string'>
-	| PythonMap['nodes']['literal.string']
+	| NodeInput<PythonMap, 'literal.string'>
 	| BuildInput<PythonMap, 'literal.string.bytes'>
 	| TailInput<PythonMap, 'literal.string.bytes', 'bytes'>
-	| PythonMap['nodes']['literal.string.bytes']
+	| NodeInput<PythonMap, 'literal.string.bytes'>
 	| BuildInput<PythonMap, 'literal.string.bytes.multiline'>
 	| TailInput<PythonMap, 'literal.string.bytes.multiline', 'bytes.multiline'>
-	| PythonMap['nodes']['literal.string.bytes.multiline']
+	| NodeInput<PythonMap, 'literal.string.bytes.multiline'>
 	| BuildInput<PythonMap, 'literal.string.bytes.raw'>
 	| TailInput<PythonMap, 'literal.string.bytes.raw', 'bytes.raw'>
-	| PythonMap['nodes']['literal.string.bytes.raw']
+	| NodeInput<PythonMap, 'literal.string.bytes.raw'>
 	| BuildInput<PythonMap, 'literal.string.bytes.raw.multiline'>
 	| TailInput<PythonMap, 'literal.string.bytes.raw.multiline', 'bytes.raw.multiline'>
-	| PythonMap['nodes']['literal.string.bytes.raw.multiline']
+	| NodeInput<PythonMap, 'literal.string.bytes.raw.multiline'>
 	| ArmInput<BuildInput<PythonMap, 'literal.string.concatenated'>, literal_string_concatenated$Slots>
 	| ArmInput<TailInput<PythonMap, 'literal.string.concatenated', 'concatenated'>, literal_string_concatenated$Slots>
-	| PythonMap['nodes']['literal.string.concatenated']
+	| NodeInput<PythonMap, 'literal.string.concatenated'>
 	| ArmInput<BuildInput<PythonMap, 'literal.string.interpolated'>, literal_string_interpolated$Slots>
 	| ArmInput<TailInput<PythonMap, 'literal.string.interpolated', 'interpolated'>, literal_string_interpolated$Slots>
-	| PythonMap['nodes']['literal.string.interpolated']
+	| NodeInput<PythonMap, 'literal.string.interpolated'>
 	| ArmInput<BuildInput<PythonMap, 'literal.string.interpolated.deferred'>, literal_string_interpolated_deferred$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'literal.string.interpolated.deferred', 'deferred'>,
 			literal_string_interpolated_deferred$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.deferred']
+	| NodeInput<PythonMap, 'literal.string.interpolated.deferred'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.deferred.multiline'>,
 			literal_string_interpolated_deferred_multiline$Slots
@@ -5904,7 +5918,7 @@ type _I29 =
 			TailInput<PythonMap, 'literal.string.interpolated.deferred.multiline', 'deferred.multiline'>,
 			literal_string_interpolated_deferred_multiline$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.deferred.multiline']
+	| NodeInput<PythonMap, 'literal.string.interpolated.deferred.multiline'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.deferred.raw'>,
 			literal_string_interpolated_deferred_raw$Slots
@@ -5913,7 +5927,7 @@ type _I29 =
 			TailInput<PythonMap, 'literal.string.interpolated.deferred.raw', 'deferred.raw'>,
 			literal_string_interpolated_deferred_raw$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.deferred.raw']
+	| NodeInput<PythonMap, 'literal.string.interpolated.deferred.raw'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.deferred.raw.multiline'>,
 			literal_string_interpolated_deferred_raw_multiline$Slots
@@ -5922,7 +5936,7 @@ type _I29 =
 			TailInput<PythonMap, 'literal.string.interpolated.deferred.raw.multiline', 'deferred.raw.multiline'>,
 			literal_string_interpolated_deferred_raw_multiline$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.deferred.raw.multiline']
+	| NodeInput<PythonMap, 'literal.string.interpolated.deferred.raw.multiline'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.multiline'>,
 			literal_string_interpolated_multiline$Slots
@@ -5931,13 +5945,13 @@ type _I29 =
 			TailInput<PythonMap, 'literal.string.interpolated.multiline', 'interpolated.multiline'>,
 			literal_string_interpolated_multiline$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.multiline']
+	| NodeInput<PythonMap, 'literal.string.interpolated.multiline'>
 	| ArmInput<BuildInput<PythonMap, 'literal.string.interpolated.raw'>, literal_string_interpolated_raw$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'literal.string.interpolated.raw', 'interpolated.raw'>,
 			literal_string_interpolated_raw$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.raw']
+	| NodeInput<PythonMap, 'literal.string.interpolated.raw'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.raw.multiline'>,
 			literal_string_interpolated_raw_multiline$Slots
@@ -5946,37 +5960,37 @@ type _I29 =
 			TailInput<PythonMap, 'literal.string.interpolated.raw.multiline', 'interpolated.raw.multiline'>,
 			literal_string_interpolated_raw_multiline$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.raw.multiline']
+	| NodeInput<PythonMap, 'literal.string.interpolated.raw.multiline'>
 	| BuildInput<PythonMap, 'literal.string.multiline'>
 	| TailInput<PythonMap, 'literal.string.multiline', 'string.multiline'>
-	| PythonMap['nodes']['literal.string.multiline']
+	| NodeInput<PythonMap, 'literal.string.multiline'>
 	| BuildInput<PythonMap, 'literal.string.raw'>
 	| TailInput<PythonMap, 'literal.string.raw', 'string.raw'>
-	| PythonMap['nodes']['literal.string.raw']
+	| NodeInput<PythonMap, 'literal.string.raw'>
 	| BuildInput<PythonMap, 'literal.string.raw.multiline'>
 	| TailInput<PythonMap, 'literal.string.raw.multiline', 'string.raw.multiline'>
-	| PythonMap['nodes']['literal.string.raw.multiline']
+	| NodeInput<PythonMap, 'literal.string.raw.multiline'>
 	| BuildInput<PythonMap, 'literal.string.unicode'>
 	| TailInput<PythonMap, 'literal.string.unicode', 'unicode'>
-	| PythonMap['nodes']['literal.string.unicode'];
+	| NodeInput<PythonMap, 'literal.string.unicode'>;
 type _I30 =
 	| ArmInput<BuildInput<PythonMap, 'clause.comprehension.for'>, clause_comprehension_for$Slots>
 	| ArmInput<TailInput<PythonMap, 'clause.comprehension.for', 'for'>, clause_comprehension_for$Slots>
-	| PythonMap['nodes']['clause.comprehension.for']
+	| NodeInput<PythonMap, 'clause.comprehension.for'>
 	| ArmInput<BuildInput<PythonMap, 'clause.comprehension.if'>, clause_comprehension_if$Slots>
 	| ArmInput<TailInput<PythonMap, 'clause.comprehension.if', 'if'>, clause_comprehension_if$Slots>
-	| PythonMap['nodes']['clause.comprehension.if'];
+	| NodeInput<PythonMap, 'clause.comprehension.if'>;
 type _I31 =
 	| Text<PythonMap, 'expression.interpolation.conversion'>
 	| BuildInput<PythonMap, 'expression.interpolation.conversion'>
-	| PythonMap['nodes']['expression.interpolation.conversion'];
+	| NodeInput<PythonMap, 'expression.interpolation.conversion'>;
 type _I32 =
 	| ArmInput<PathInput<PythonMap, 'expression.interpolation.format'>, expression_interpolation_format$Slots>
-	| PythonMap['nodes']['expression.interpolation.format'];
+	| NodeInput<PythonMap, 'expression.interpolation.format'>;
 type _I33 =
 	| string
 	| ArmInput<PathInput<PythonMap, 'expression.interpolation'>, expression_interpolation$381$Slots>
-	| PythonMap['nodes']['expression.interpolation'];
+	| NodeInput<PythonMap, 'expression.interpolation'>;
 type _I34 =
 	| Text<PythonMap, 'identifier.simple'>
 	| Text<PythonMap, 'literal.number.integer'>
@@ -5986,19 +6000,19 @@ type _I34 =
 	| true
 	| ArmInput<BuildInput<PythonMap, 'expression.assignment'>, expression_assignment$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.assignment', 'assignment'>, expression_assignment$Slots>
-	| PythonMap['nodes']['expression.assignment']
+	| NodeInput<PythonMap, 'expression.assignment'>
 	| ArmInput<BuildInput<PythonMap, 'expression.await'>, expression_await$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.await', 'await'>, expression_await$Slots>
-	| PythonMap['nodes']['expression.await']
+	| NodeInput<PythonMap, 'expression.await'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.arithmetic.add'>, expression_binary_arithmetic_add$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.arithmetic.add', 'add'>, expression_binary_arithmetic_add$Slots>
-	| PythonMap['nodes']['expression.binary.arithmetic.add']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.add'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.arithmetic.divide'>, expression_binary_arithmetic_divide$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.arithmetic.divide', 'divide'>,
 			expression_binary_arithmetic_divide$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.arithmetic.divide']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.divide'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.arithmetic.exponent'>,
 			expression_binary_arithmetic_exponent$Slots
@@ -6007,7 +6021,7 @@ type _I34 =
 			TailInput<PythonMap, 'expression.binary.arithmetic.exponent', 'exponent'>,
 			expression_binary_arithmetic_exponent$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.arithmetic.exponent']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.exponent'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.arithmetic.floor_divide'>,
 			expression_binary_arithmetic_floor_divide$Slots
@@ -6016,13 +6030,13 @@ type _I34 =
 			TailInput<PythonMap, 'expression.binary.arithmetic.floor_divide', 'floor_divide'>,
 			expression_binary_arithmetic_floor_divide$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.arithmetic.floor_divide']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.floor_divide'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.arithmetic.modulo'>, expression_binary_arithmetic_modulo$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.arithmetic.modulo', 'modulo'>,
 			expression_binary_arithmetic_modulo$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.arithmetic.modulo']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.modulo'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.arithmetic.multiply'>,
 			expression_binary_arithmetic_multiply$Slots
@@ -6031,7 +6045,7 @@ type _I34 =
 			TailInput<PythonMap, 'expression.binary.arithmetic.multiply', 'multiply'>,
 			expression_binary_arithmetic_multiply$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.arithmetic.multiply']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.multiply'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.arithmetic.subtract'>,
 			expression_binary_arithmetic_subtract$Slots
@@ -6040,34 +6054,34 @@ type _I34 =
 			TailInput<PythonMap, 'expression.binary.arithmetic.subtract', 'subtract'>,
 			expression_binary_arithmetic_subtract$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.arithmetic.subtract']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.subtract'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.bitwise.and'>, expression_binary_bitwise_and$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.bitwise.and', 'bitwise.and'>, expression_binary_bitwise_and$Slots>
-	| PythonMap['nodes']['expression.binary.bitwise.and']
+	| NodeInput<PythonMap, 'expression.binary.bitwise.and'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.bitwise.or'>, expression_binary_bitwise_or$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.bitwise.or', 'bitwise.or'>, expression_binary_bitwise_or$Slots>
-	| PythonMap['nodes']['expression.binary.bitwise.or']
+	| NodeInput<PythonMap, 'expression.binary.bitwise.or'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.bitwise.xor'>, expression_binary_bitwise_xor$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.bitwise.xor', 'xor'>, expression_binary_bitwise_xor$Slots>
-	| PythonMap['nodes']['expression.binary.bitwise.xor']
+	| NodeInput<PythonMap, 'expression.binary.bitwise.xor'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.comparison.chain'>, expression_binary_comparison_chain$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.comparison.chain', 'chain'>,
 			expression_binary_comparison_chain$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.comparison.chain']
+	| NodeInput<PythonMap, 'expression.binary.comparison.chain'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.comparison.equal'>, expression_binary_comparison_equal$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.comparison.equal', 'equal'>,
 			expression_binary_comparison_equal$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.comparison.equal']
+	| NodeInput<PythonMap, 'expression.binary.comparison.equal'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.comparison.greater'>, expression_binary_comparison_greater$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.comparison.greater', 'greater'>,
 			expression_binary_comparison_greater$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.comparison.greater']
+	| NodeInput<PythonMap, 'expression.binary.comparison.greater'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.comparison.greater_equal'>,
 			expression_binary_comparison_greater_equal$Slots
@@ -6076,10 +6090,10 @@ type _I34 =
 			TailInput<PythonMap, 'expression.binary.comparison.greater_equal', 'greater_equal'>,
 			expression_binary_comparison_greater_equal$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.comparison.greater_equal']
+	| NodeInput<PythonMap, 'expression.binary.comparison.greater_equal'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.comparison.less'>, expression_binary_comparison_less$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.comparison.less', 'less'>, expression_binary_comparison_less$Slots>
-	| PythonMap['nodes']['expression.binary.comparison.less']
+	| NodeInput<PythonMap, 'expression.binary.comparison.less'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.comparison.less_equal'>,
 			expression_binary_comparison_less_equal$Slots
@@ -6088,7 +6102,7 @@ type _I34 =
 			TailInput<PythonMap, 'expression.binary.comparison.less_equal', 'less_equal'>,
 			expression_binary_comparison_less_equal$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.comparison.less_equal']
+	| NodeInput<PythonMap, 'expression.binary.comparison.less_equal'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.comparison.not_equal'>,
 			expression_binary_comparison_not_equal$Slots
@@ -6097,7 +6111,7 @@ type _I34 =
 			TailInput<PythonMap, 'expression.binary.comparison.not_equal', 'not_equal'>,
 			expression_binary_comparison_not_equal$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.comparison.not_equal']
+	| NodeInput<PythonMap, 'expression.binary.comparison.not_equal'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.comparison.not_equal.legacy'>,
 			expression_binary_comparison_not_equal_legacy$Slots
@@ -6106,195 +6120,195 @@ type _I34 =
 			TailInput<PythonMap, 'expression.binary.comparison.not_equal.legacy', 'legacy'>,
 			expression_binary_comparison_not_equal_legacy$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.comparison.not_equal.legacy']
+	| NodeInput<PythonMap, 'expression.binary.comparison.not_equal.legacy'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.identity.is'>, expression_binary_identity_is$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.identity.is', 'is'>, expression_binary_identity_is$Slots>
-	| PythonMap['nodes']['expression.binary.identity.is']
+	| NodeInput<PythonMap, 'expression.binary.identity.is'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.identity.is_not'>, expression_binary_identity_is_not$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.identity.is_not', 'is_not'>,
 			expression_binary_identity_is_not$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.identity.is_not']
+	| NodeInput<PythonMap, 'expression.binary.identity.is_not'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.logical.and'>, expression_binary_logical_and$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.logical.and', 'logical.and'>, expression_binary_logical_and$Slots>
-	| PythonMap['nodes']['expression.binary.logical.and']
+	| NodeInput<PythonMap, 'expression.binary.logical.and'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.logical.or'>, expression_binary_logical_or$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.logical.or', 'logical.or'>, expression_binary_logical_or$Slots>
-	| PythonMap['nodes']['expression.binary.logical.or']
+	| NodeInput<PythonMap, 'expression.binary.logical.or'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.matrix_multiply'>, expression_binary_matrix_multiply$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.matrix_multiply', 'matrix_multiply'>,
 			expression_binary_matrix_multiply$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.matrix_multiply']
+	| NodeInput<PythonMap, 'expression.binary.matrix_multiply'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.membership.in'>, expression_binary_membership_in$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.membership.in', 'in'>, expression_binary_membership_in$Slots>
-	| PythonMap['nodes']['expression.binary.membership.in']
+	| NodeInput<PythonMap, 'expression.binary.membership.in'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.membership.not_in'>, expression_binary_membership_not_in$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.membership.not_in', 'not_in'>,
 			expression_binary_membership_not_in$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.membership.not_in']
+	| NodeInput<PythonMap, 'expression.binary.membership.not_in'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.shift.left'>, expression_binary_shift_left$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.shift.left', 'left'>, expression_binary_shift_left$Slots>
-	| PythonMap['nodes']['expression.binary.shift.left']
+	| NodeInput<PythonMap, 'expression.binary.shift.left'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.shift.right'>, expression_binary_shift_right$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.shift.right', 'right'>, expression_binary_shift_right$Slots>
-	| PythonMap['nodes']['expression.binary.shift.right']
+	| NodeInput<PythonMap, 'expression.binary.shift.right'>
 	| ArmInput<BuildInput<PythonMap, 'expression.call'>, expression_call$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.call', 'call'>, expression_call$Slots>
-	| PythonMap['nodes']['expression.call']
+	| NodeInput<PythonMap, 'expression.call'>
 	| ArmInput<BuildInput<PythonMap, 'expression.call.member'>, expression_call_member$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.call.member', 'call.member'>, expression_call_member$Slots>
-	| PythonMap['nodes']['expression.call.member']
+	| NodeInput<PythonMap, 'expression.call.member'>
 	| ArmInput<BuildInput<PythonMap, 'expression.collection.list'>, expression_collection_list$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.collection.list', 'collection.list'>, expression_collection_list$Slots>
-	| PythonMap['nodes']['expression.collection.list']
+	| NodeInput<PythonMap, 'expression.collection.list'>
 	| ArmInput<BuildInput<PythonMap, 'expression.collection.map'>, expression_collection_map$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.collection.map', 'collection.map'>, expression_collection_map$Slots>
-	| PythonMap['nodes']['expression.collection.map']
+	| NodeInput<PythonMap, 'expression.collection.map'>
 	| ArmInput<BuildInput<PythonMap, 'expression.collection.set'>, expression_collection_set$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.collection.set', 'collection.set'>, expression_collection_set$Slots>
-	| PythonMap['nodes']['expression.collection.set']
+	| NodeInput<PythonMap, 'expression.collection.set'>
 	| ArmInput<BuildInput<PythonMap, 'expression.collection.tuple'>, expression_collection_tuple$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.collection.tuple', 'tuple'>, expression_collection_tuple$Slots>
-	| PythonMap['nodes']['expression.collection.tuple']
+	| NodeInput<PythonMap, 'expression.collection.tuple'>
 	| ArmInput<BuildInput<PythonMap, 'expression.comprehension.generator'>, expression_comprehension_generator$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.comprehension.generator', 'generator'>,
 			expression_comprehension_generator$Slots
 	  >
-	| PythonMap['nodes']['expression.comprehension.generator']
+	| NodeInput<PythonMap, 'expression.comprehension.generator'>
 	| ArmInput<BuildInput<PythonMap, 'expression.comprehension.list'>, expression_comprehension_list$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.comprehension.list', 'comprehension.list'>,
 			expression_comprehension_list$Slots
 	  >
-	| PythonMap['nodes']['expression.comprehension.list']
+	| NodeInput<PythonMap, 'expression.comprehension.list'>
 	| ArmInput<BuildInput<PythonMap, 'expression.comprehension.map'>, expression_comprehension_map$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.comprehension.map', 'comprehension.map'>,
 			expression_comprehension_map$Slots
 	  >
-	| PythonMap['nodes']['expression.comprehension.map']
+	| NodeInput<PythonMap, 'expression.comprehension.map'>
 	| ArmInput<BuildInput<PythonMap, 'expression.comprehension.set'>, expression_comprehension_set$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.comprehension.set', 'comprehension.set'>,
 			expression_comprehension_set$Slots
 	  >
-	| PythonMap['nodes']['expression.comprehension.set']
+	| NodeInput<PythonMap, 'expression.comprehension.set'>
 	| ArmInput<BuildInput<PythonMap, 'expression.conditional'>, expression_conditional$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.conditional', 'conditional'>, expression_conditional$Slots>
-	| PythonMap['nodes']['expression.conditional']
+	| NodeInput<PythonMap, 'expression.conditional'>
 	| ArmInput<BuildInput<PythonMap, 'expression.lambda'>, expression_lambda$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
-	| PythonMap['nodes']['expression.lambda']
+	| NodeInput<PythonMap, 'expression.lambda'>
 	| ArmInput<BuildInput<PythonMap, 'expression.member'>, expression_member$Slots>
-	| PythonMap['nodes']['expression.member']
+	| NodeInput<PythonMap, 'expression.member'>
 	| ArmInput<BuildInput<PythonMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
-	| PythonMap['nodes']['expression.parenthesized']
+	| NodeInput<PythonMap, 'expression.parenthesized'>
 	| ArmInput<BuildInput<PythonMap, 'expression.subscript'>, expression_subscript$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
-	| PythonMap['nodes']['expression.subscript']
+	| NodeInput<PythonMap, 'expression.subscript'>
 	| ArmInput<BuildInput<PythonMap, 'expression.unary.bitwise_not'>, expression_unary_bitwise_not$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.unary.bitwise_not', 'bitwise_not'>, expression_unary_bitwise_not$Slots>
-	| PythonMap['nodes']['expression.unary.bitwise_not']
+	| NodeInput<PythonMap, 'expression.unary.bitwise_not'>
 	| ArmInput<BuildInput<PythonMap, 'expression.unary.negation'>, expression_unary_negation$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.unary.negation', 'negation'>, expression_unary_negation$Slots>
-	| PythonMap['nodes']['expression.unary.negation']
+	| NodeInput<PythonMap, 'expression.unary.negation'>
 	| ArmInput<BuildInput<PythonMap, 'expression.unary.not'>, expression_unary_not$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.unary.not', 'not'>, expression_unary_not$Slots>
-	| PythonMap['nodes']['expression.unary.not']
+	| NodeInput<PythonMap, 'expression.unary.not'>
 	| ArmInput<BuildInput<PythonMap, 'expression.unary.plus'>, expression_unary_plus$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.unary.plus', 'plus'>, expression_unary_plus$Slots>
-	| PythonMap['nodes']['expression.unary.plus']
+	| NodeInput<PythonMap, 'expression.unary.plus'>
 	| ArmInput<BuildInput<PythonMap, 'expression.yield'>, expression_yield$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.yield', 'yield'>, expression_yield$Slots>
-	| PythonMap['nodes']['expression.yield']
+	| NodeInput<PythonMap, 'expression.yield'>
 	| ArmInput<BuildInput<PythonMap, 'expression.yield.delegate'>, expression_yield_delegate$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.yield.delegate', 'delegate'>, expression_yield_delegate$Slots>
-	| PythonMap['nodes']['expression.yield.delegate']
+	| NodeInput<PythonMap, 'expression.yield.delegate'>
 	| BuildInput<PythonMap, 'identifier.simple'>
 	| TailInput<PythonMap, 'identifier.simple', 'simple' | 'identifier'>
-	| PythonMap['nodes']['identifier.simple']
+	| NodeInput<PythonMap, 'identifier.simple'>
 	| BuildInput<PythonMap, 'literal.boolean.false'>
 	| TailInput<PythonMap, 'literal.boolean.false', 'false'>
-	| PythonMap['nodes']['literal.boolean.false']
+	| NodeInput<PythonMap, 'literal.boolean.false'>
 	| BuildInput<PythonMap, 'literal.boolean.true'>
 	| TailInput<PythonMap, 'literal.boolean.true', 'true'>
-	| PythonMap['nodes']['literal.boolean.true']
+	| NodeInput<PythonMap, 'literal.boolean.true'>
 	| BuildInput<PythonMap, 'literal.ellipsis'>
 	| TailInput<PythonMap, 'literal.ellipsis', 'ellipsis'>
-	| PythonMap['nodes']['literal.ellipsis']
+	| NodeInput<PythonMap, 'literal.ellipsis'>
 	| BuildInput<PythonMap, 'literal.null'>
 	| TailInput<PythonMap, 'literal.null', 'null'>
-	| PythonMap['nodes']['literal.null']
+	| NodeInput<PythonMap, 'literal.null'>
 	| BuildInput<PythonMap, 'literal.number.float'>
 	| TailInput<PythonMap, 'literal.number.float', 'float'>
-	| PythonMap['nodes']['literal.number.float']
+	| NodeInput<PythonMap, 'literal.number.float'>
 	| BuildInput<PythonMap, 'literal.number.float.leading_point'>
 	| TailInput<PythonMap, 'literal.number.float.leading_point', 'leading_point'>
-	| PythonMap['nodes']['literal.number.float.leading_point']
+	| NodeInput<PythonMap, 'literal.number.float.leading_point'>
 	| BuildInput<PythonMap, 'literal.number.float.scientific'>
 	| TailInput<PythonMap, 'literal.number.float.scientific', 'scientific'>
-	| PythonMap['nodes']['literal.number.float.scientific']
+	| NodeInput<PythonMap, 'literal.number.float.scientific'>
 	| BuildInput<PythonMap, 'literal.number.integer'>
 	| TailInput<PythonMap, 'literal.number.integer', 'integer'>
-	| PythonMap['nodes']['literal.number.integer']
+	| NodeInput<PythonMap, 'literal.number.integer'>
 	| BuildInput<PythonMap, 'literal.number.integer.big'>
 	| TailInput<PythonMap, 'literal.number.integer.big', 'big'>
-	| PythonMap['nodes']['literal.number.integer.big']
+	| NodeInput<PythonMap, 'literal.number.integer.big'>
 	| BuildInput<PythonMap, 'literal.number.integer.big.binary'>
 	| TailInput<PythonMap, 'literal.number.integer.big.binary', 'big.binary'>
-	| PythonMap['nodes']['literal.number.integer.big.binary']
+	| NodeInput<PythonMap, 'literal.number.integer.big.binary'>
 	| BuildInput<PythonMap, 'literal.number.integer.big.hex'>
 	| TailInput<PythonMap, 'literal.number.integer.big.hex', 'big.hex'>
-	| PythonMap['nodes']['literal.number.integer.big.hex']
+	| NodeInput<PythonMap, 'literal.number.integer.big.hex'>
 	| BuildInput<PythonMap, 'literal.number.integer.big.octal'>
 	| TailInput<PythonMap, 'literal.number.integer.big.octal', 'big.octal'>
-	| PythonMap['nodes']['literal.number.integer.big.octal']
+	| NodeInput<PythonMap, 'literal.number.integer.big.octal'>
 	| BuildInput<PythonMap, 'literal.number.integer.binary'>
 	| TailInput<PythonMap, 'literal.number.integer.binary', 'integer.binary'>
-	| PythonMap['nodes']['literal.number.integer.binary']
+	| NodeInput<PythonMap, 'literal.number.integer.binary'>
 	| BuildInput<PythonMap, 'literal.number.integer.hex'>
 	| TailInput<PythonMap, 'literal.number.integer.hex', 'integer.hex'>
-	| PythonMap['nodes']['literal.number.integer.hex']
+	| NodeInput<PythonMap, 'literal.number.integer.hex'>
 	| BuildInput<PythonMap, 'literal.number.integer.imaginary'>
 	| TailInput<PythonMap, 'literal.number.integer.imaginary', 'imaginary'>
-	| PythonMap['nodes']['literal.number.integer.imaginary']
+	| NodeInput<PythonMap, 'literal.number.integer.imaginary'>
 	| BuildInput<PythonMap, 'literal.number.integer.octal'>
 	| TailInput<PythonMap, 'literal.number.integer.octal', 'integer.octal'>
-	| PythonMap['nodes']['literal.number.integer.octal']
+	| NodeInput<PythonMap, 'literal.number.integer.octal'>
 	| BuildInput<PythonMap, 'literal.string'>
 	| TailInput<PythonMap, 'literal.string', 'string'>
-	| PythonMap['nodes']['literal.string']
+	| NodeInput<PythonMap, 'literal.string'>
 	| BuildInput<PythonMap, 'literal.string.bytes'>
 	| TailInput<PythonMap, 'literal.string.bytes', 'bytes'>
-	| PythonMap['nodes']['literal.string.bytes']
+	| NodeInput<PythonMap, 'literal.string.bytes'>
 	| BuildInput<PythonMap, 'literal.string.bytes.multiline'>
 	| TailInput<PythonMap, 'literal.string.bytes.multiline', 'bytes.multiline'>
-	| PythonMap['nodes']['literal.string.bytes.multiline']
+	| NodeInput<PythonMap, 'literal.string.bytes.multiline'>
 	| BuildInput<PythonMap, 'literal.string.bytes.raw'>
 	| TailInput<PythonMap, 'literal.string.bytes.raw', 'bytes.raw'>
-	| PythonMap['nodes']['literal.string.bytes.raw']
+	| NodeInput<PythonMap, 'literal.string.bytes.raw'>
 	| BuildInput<PythonMap, 'literal.string.bytes.raw.multiline'>
 	| TailInput<PythonMap, 'literal.string.bytes.raw.multiline', 'bytes.raw.multiline'>
-	| PythonMap['nodes']['literal.string.bytes.raw.multiline']
+	| NodeInput<PythonMap, 'literal.string.bytes.raw.multiline'>
 	| ArmInput<BuildInput<PythonMap, 'literal.string.concatenated'>, literal_string_concatenated$Slots>
 	| ArmInput<TailInput<PythonMap, 'literal.string.concatenated', 'concatenated'>, literal_string_concatenated$Slots>
-	| PythonMap['nodes']['literal.string.concatenated']
+	| NodeInput<PythonMap, 'literal.string.concatenated'>
 	| ArmInput<BuildInput<PythonMap, 'literal.string.interpolated'>, literal_string_interpolated$Slots>
 	| ArmInput<TailInput<PythonMap, 'literal.string.interpolated', 'interpolated'>, literal_string_interpolated$Slots>
-	| PythonMap['nodes']['literal.string.interpolated']
+	| NodeInput<PythonMap, 'literal.string.interpolated'>
 	| ArmInput<BuildInput<PythonMap, 'literal.string.interpolated.deferred'>, literal_string_interpolated_deferred$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'literal.string.interpolated.deferred', 'deferred'>,
 			literal_string_interpolated_deferred$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.deferred']
+	| NodeInput<PythonMap, 'literal.string.interpolated.deferred'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.deferred.multiline'>,
 			literal_string_interpolated_deferred_multiline$Slots
@@ -6303,7 +6317,7 @@ type _I34 =
 			TailInput<PythonMap, 'literal.string.interpolated.deferred.multiline', 'deferred.multiline'>,
 			literal_string_interpolated_deferred_multiline$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.deferred.multiline']
+	| NodeInput<PythonMap, 'literal.string.interpolated.deferred.multiline'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.deferred.raw'>,
 			literal_string_interpolated_deferred_raw$Slots
@@ -6312,7 +6326,7 @@ type _I34 =
 			TailInput<PythonMap, 'literal.string.interpolated.deferred.raw', 'deferred.raw'>,
 			literal_string_interpolated_deferred_raw$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.deferred.raw']
+	| NodeInput<PythonMap, 'literal.string.interpolated.deferred.raw'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.deferred.raw.multiline'>,
 			literal_string_interpolated_deferred_raw_multiline$Slots
@@ -6321,7 +6335,7 @@ type _I34 =
 			TailInput<PythonMap, 'literal.string.interpolated.deferred.raw.multiline', 'deferred.raw.multiline'>,
 			literal_string_interpolated_deferred_raw_multiline$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.deferred.raw.multiline']
+	| NodeInput<PythonMap, 'literal.string.interpolated.deferred.raw.multiline'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.multiline'>,
 			literal_string_interpolated_multiline$Slots
@@ -6330,13 +6344,13 @@ type _I34 =
 			TailInput<PythonMap, 'literal.string.interpolated.multiline', 'interpolated.multiline'>,
 			literal_string_interpolated_multiline$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.multiline']
+	| NodeInput<PythonMap, 'literal.string.interpolated.multiline'>
 	| ArmInput<BuildInput<PythonMap, 'literal.string.interpolated.raw'>, literal_string_interpolated_raw$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'literal.string.interpolated.raw', 'interpolated.raw'>,
 			literal_string_interpolated_raw$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.raw']
+	| NodeInput<PythonMap, 'literal.string.interpolated.raw'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.raw.multiline'>,
 			literal_string_interpolated_raw_multiline$Slots
@@ -6345,19 +6359,19 @@ type _I34 =
 			TailInput<PythonMap, 'literal.string.interpolated.raw.multiline', 'interpolated.raw.multiline'>,
 			literal_string_interpolated_raw_multiline$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.raw.multiline']
+	| NodeInput<PythonMap, 'literal.string.interpolated.raw.multiline'>
 	| BuildInput<PythonMap, 'literal.string.multiline'>
 	| TailInput<PythonMap, 'literal.string.multiline', 'string.multiline'>
-	| PythonMap['nodes']['literal.string.multiline']
+	| NodeInput<PythonMap, 'literal.string.multiline'>
 	| BuildInput<PythonMap, 'literal.string.raw'>
 	| TailInput<PythonMap, 'literal.string.raw', 'string.raw'>
-	| PythonMap['nodes']['literal.string.raw']
+	| NodeInput<PythonMap, 'literal.string.raw'>
 	| BuildInput<PythonMap, 'literal.string.raw.multiline'>
 	| TailInput<PythonMap, 'literal.string.raw.multiline', 'string.raw.multiline'>
-	| PythonMap['nodes']['literal.string.raw.multiline']
+	| NodeInput<PythonMap, 'literal.string.raw.multiline'>
 	| BuildInput<PythonMap, 'literal.string.unicode'>
 	| TailInput<PythonMap, 'literal.string.unicode', 'unicode'>
-	| PythonMap['nodes']['literal.string.unicode'];
+	| NodeInput<PythonMap, 'literal.string.unicode'>;
 type _I35 =
 	| Text<PythonMap, 'identifier.simple'>
 	| Text<PythonMap, 'literal.number.integer'>
@@ -6367,22 +6381,22 @@ type _I35 =
 	| true
 	| ArmInput<BuildInput<PythonMap, 'element.spread'>, element_spread$Slots>
 	| ArmInput<TailInput<PythonMap, 'element.spread', 'spread'>, element_spread$Slots>
-	| PythonMap['nodes']['element.spread']
+	| NodeInput<PythonMap, 'element.spread'>
 	| ArmInput<BuildInput<PythonMap, 'expression.assignment'>, expression_assignment$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.assignment', 'assignment'>, expression_assignment$Slots>
-	| PythonMap['nodes']['expression.assignment']
+	| NodeInput<PythonMap, 'expression.assignment'>
 	| ArmInput<BuildInput<PythonMap, 'expression.await'>, expression_await$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.await', 'await'>, expression_await$Slots>
-	| PythonMap['nodes']['expression.await']
+	| NodeInput<PythonMap, 'expression.await'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.arithmetic.add'>, expression_binary_arithmetic_add$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.arithmetic.add', 'add'>, expression_binary_arithmetic_add$Slots>
-	| PythonMap['nodes']['expression.binary.arithmetic.add']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.add'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.arithmetic.divide'>, expression_binary_arithmetic_divide$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.arithmetic.divide', 'divide'>,
 			expression_binary_arithmetic_divide$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.arithmetic.divide']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.divide'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.arithmetic.exponent'>,
 			expression_binary_arithmetic_exponent$Slots
@@ -6391,7 +6405,7 @@ type _I35 =
 			TailInput<PythonMap, 'expression.binary.arithmetic.exponent', 'exponent'>,
 			expression_binary_arithmetic_exponent$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.arithmetic.exponent']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.exponent'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.arithmetic.floor_divide'>,
 			expression_binary_arithmetic_floor_divide$Slots
@@ -6400,13 +6414,13 @@ type _I35 =
 			TailInput<PythonMap, 'expression.binary.arithmetic.floor_divide', 'floor_divide'>,
 			expression_binary_arithmetic_floor_divide$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.arithmetic.floor_divide']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.floor_divide'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.arithmetic.modulo'>, expression_binary_arithmetic_modulo$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.arithmetic.modulo', 'modulo'>,
 			expression_binary_arithmetic_modulo$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.arithmetic.modulo']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.modulo'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.arithmetic.multiply'>,
 			expression_binary_arithmetic_multiply$Slots
@@ -6415,7 +6429,7 @@ type _I35 =
 			TailInput<PythonMap, 'expression.binary.arithmetic.multiply', 'multiply'>,
 			expression_binary_arithmetic_multiply$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.arithmetic.multiply']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.multiply'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.arithmetic.subtract'>,
 			expression_binary_arithmetic_subtract$Slots
@@ -6424,34 +6438,34 @@ type _I35 =
 			TailInput<PythonMap, 'expression.binary.arithmetic.subtract', 'subtract'>,
 			expression_binary_arithmetic_subtract$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.arithmetic.subtract']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.subtract'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.bitwise.and'>, expression_binary_bitwise_and$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.bitwise.and', 'bitwise.and'>, expression_binary_bitwise_and$Slots>
-	| PythonMap['nodes']['expression.binary.bitwise.and']
+	| NodeInput<PythonMap, 'expression.binary.bitwise.and'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.bitwise.or'>, expression_binary_bitwise_or$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.bitwise.or', 'bitwise.or'>, expression_binary_bitwise_or$Slots>
-	| PythonMap['nodes']['expression.binary.bitwise.or']
+	| NodeInput<PythonMap, 'expression.binary.bitwise.or'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.bitwise.xor'>, expression_binary_bitwise_xor$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.bitwise.xor', 'xor'>, expression_binary_bitwise_xor$Slots>
-	| PythonMap['nodes']['expression.binary.bitwise.xor']
+	| NodeInput<PythonMap, 'expression.binary.bitwise.xor'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.comparison.chain'>, expression_binary_comparison_chain$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.comparison.chain', 'chain'>,
 			expression_binary_comparison_chain$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.comparison.chain']
+	| NodeInput<PythonMap, 'expression.binary.comparison.chain'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.comparison.equal'>, expression_binary_comparison_equal$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.comparison.equal', 'equal'>,
 			expression_binary_comparison_equal$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.comparison.equal']
+	| NodeInput<PythonMap, 'expression.binary.comparison.equal'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.comparison.greater'>, expression_binary_comparison_greater$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.comparison.greater', 'greater'>,
 			expression_binary_comparison_greater$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.comparison.greater']
+	| NodeInput<PythonMap, 'expression.binary.comparison.greater'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.comparison.greater_equal'>,
 			expression_binary_comparison_greater_equal$Slots
@@ -6460,10 +6474,10 @@ type _I35 =
 			TailInput<PythonMap, 'expression.binary.comparison.greater_equal', 'greater_equal'>,
 			expression_binary_comparison_greater_equal$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.comparison.greater_equal']
+	| NodeInput<PythonMap, 'expression.binary.comparison.greater_equal'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.comparison.less'>, expression_binary_comparison_less$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.comparison.less', 'less'>, expression_binary_comparison_less$Slots>
-	| PythonMap['nodes']['expression.binary.comparison.less']
+	| NodeInput<PythonMap, 'expression.binary.comparison.less'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.comparison.less_equal'>,
 			expression_binary_comparison_less_equal$Slots
@@ -6472,7 +6486,7 @@ type _I35 =
 			TailInput<PythonMap, 'expression.binary.comparison.less_equal', 'less_equal'>,
 			expression_binary_comparison_less_equal$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.comparison.less_equal']
+	| NodeInput<PythonMap, 'expression.binary.comparison.less_equal'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.comparison.not_equal'>,
 			expression_binary_comparison_not_equal$Slots
@@ -6481,7 +6495,7 @@ type _I35 =
 			TailInput<PythonMap, 'expression.binary.comparison.not_equal', 'not_equal'>,
 			expression_binary_comparison_not_equal$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.comparison.not_equal']
+	| NodeInput<PythonMap, 'expression.binary.comparison.not_equal'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.comparison.not_equal.legacy'>,
 			expression_binary_comparison_not_equal_legacy$Slots
@@ -6490,61 +6504,61 @@ type _I35 =
 			TailInput<PythonMap, 'expression.binary.comparison.not_equal.legacy', 'legacy'>,
 			expression_binary_comparison_not_equal_legacy$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.comparison.not_equal.legacy']
+	| NodeInput<PythonMap, 'expression.binary.comparison.not_equal.legacy'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.identity.is'>, expression_binary_identity_is$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.identity.is', 'is'>, expression_binary_identity_is$Slots>
-	| PythonMap['nodes']['expression.binary.identity.is']
+	| NodeInput<PythonMap, 'expression.binary.identity.is'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.identity.is_not'>, expression_binary_identity_is_not$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.identity.is_not', 'is_not'>,
 			expression_binary_identity_is_not$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.identity.is_not']
+	| NodeInput<PythonMap, 'expression.binary.identity.is_not'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.logical.and'>, expression_binary_logical_and$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.logical.and', 'logical.and'>, expression_binary_logical_and$Slots>
-	| PythonMap['nodes']['expression.binary.logical.and']
+	| NodeInput<PythonMap, 'expression.binary.logical.and'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.logical.or'>, expression_binary_logical_or$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.logical.or', 'logical.or'>, expression_binary_logical_or$Slots>
-	| PythonMap['nodes']['expression.binary.logical.or']
+	| NodeInput<PythonMap, 'expression.binary.logical.or'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.matrix_multiply'>, expression_binary_matrix_multiply$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.matrix_multiply', 'matrix_multiply'>,
 			expression_binary_matrix_multiply$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.matrix_multiply']
+	| NodeInput<PythonMap, 'expression.binary.matrix_multiply'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.membership.in'>, expression_binary_membership_in$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.membership.in', 'in'>, expression_binary_membership_in$Slots>
-	| PythonMap['nodes']['expression.binary.membership.in']
+	| NodeInput<PythonMap, 'expression.binary.membership.in'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.membership.not_in'>, expression_binary_membership_not_in$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.membership.not_in', 'not_in'>,
 			expression_binary_membership_not_in$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.membership.not_in']
+	| NodeInput<PythonMap, 'expression.binary.membership.not_in'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.shift.left'>, expression_binary_shift_left$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.shift.left', 'left'>, expression_binary_shift_left$Slots>
-	| PythonMap['nodes']['expression.binary.shift.left']
+	| NodeInput<PythonMap, 'expression.binary.shift.left'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.shift.right'>, expression_binary_shift_right$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.shift.right', 'right'>, expression_binary_shift_right$Slots>
-	| PythonMap['nodes']['expression.binary.shift.right']
+	| NodeInput<PythonMap, 'expression.binary.shift.right'>
 	| ArmInput<BuildInput<PythonMap, 'expression.call'>, expression_call$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.call', 'call'>, expression_call$Slots>
-	| PythonMap['nodes']['expression.call']
+	| NodeInput<PythonMap, 'expression.call'>
 	| ArmInput<BuildInput<PythonMap, 'expression.call.member'>, expression_call_member$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.call.member', 'call.member'>, expression_call_member$Slots>
-	| PythonMap['nodes']['expression.call.member']
+	| NodeInput<PythonMap, 'expression.call.member'>
 	| ArmInput<BuildInput<PythonMap, 'expression.collection.list'>, expression_collection_list$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.collection.list', 'collection.list'>, expression_collection_list$Slots>
-	| PythonMap['nodes']['expression.collection.list']
+	| NodeInput<PythonMap, 'expression.collection.list'>
 	| ArmInput<BuildInput<PythonMap, 'expression.collection.map'>, expression_collection_map$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.collection.map', 'collection.map'>, expression_collection_map$Slots>
-	| PythonMap['nodes']['expression.collection.map']
+	| NodeInput<PythonMap, 'expression.collection.map'>
 	| ArmInput<BuildInput<PythonMap, 'expression.collection.set'>, expression_collection_set$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.collection.set', 'collection.set'>, expression_collection_set$Slots>
-	| PythonMap['nodes']['expression.collection.set']
+	| NodeInput<PythonMap, 'expression.collection.set'>
 	| ArmInput<BuildInput<PythonMap, 'expression.collection.tuple'>, expression_collection_tuple$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.collection.tuple', 'tuple'>, expression_collection_tuple$Slots>
-	| PythonMap['nodes']['expression.collection.tuple']
+	| NodeInput<PythonMap, 'expression.collection.tuple'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.collection.tuple.bare', 'subscripts'>,
 			expression_collection_tuple_bare$271$Slots
@@ -6553,138 +6567,138 @@ type _I35 =
 			TailInput<PythonMap, 'expression.collection.tuple.bare', 'bare', 'subscripts'>,
 			expression_collection_tuple_bare$271$Slots
 	  >
-	| PythonMap['nodes']['expression.collection.tuple.bare']
+	| NodeInput<PythonMap, 'expression.collection.tuple.bare'>
 	| ArmInput<BuildInput<PythonMap, 'expression.comprehension.generator'>, expression_comprehension_generator$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.comprehension.generator', 'generator'>,
 			expression_comprehension_generator$Slots
 	  >
-	| PythonMap['nodes']['expression.comprehension.generator']
+	| NodeInput<PythonMap, 'expression.comprehension.generator'>
 	| ArmInput<BuildInput<PythonMap, 'expression.comprehension.list'>, expression_comprehension_list$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.comprehension.list', 'comprehension.list'>,
 			expression_comprehension_list$Slots
 	  >
-	| PythonMap['nodes']['expression.comprehension.list']
+	| NodeInput<PythonMap, 'expression.comprehension.list'>
 	| ArmInput<BuildInput<PythonMap, 'expression.comprehension.map'>, expression_comprehension_map$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.comprehension.map', 'comprehension.map'>,
 			expression_comprehension_map$Slots
 	  >
-	| PythonMap['nodes']['expression.comprehension.map']
+	| NodeInput<PythonMap, 'expression.comprehension.map'>
 	| ArmInput<BuildInput<PythonMap, 'expression.comprehension.set'>, expression_comprehension_set$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.comprehension.set', 'comprehension.set'>,
 			expression_comprehension_set$Slots
 	  >
-	| PythonMap['nodes']['expression.comprehension.set']
+	| NodeInput<PythonMap, 'expression.comprehension.set'>
 	| ArmInput<BuildInput<PythonMap, 'expression.conditional'>, expression_conditional$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.conditional', 'conditional'>, expression_conditional$Slots>
-	| PythonMap['nodes']['expression.conditional']
+	| NodeInput<PythonMap, 'expression.conditional'>
 	| ArmInput<BuildInput<PythonMap, 'expression.lambda'>, expression_lambda$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
-	| PythonMap['nodes']['expression.lambda']
+	| NodeInput<PythonMap, 'expression.lambda'>
 	| ArmInput<BuildInput<PythonMap, 'expression.member'>, expression_member$Slots>
-	| PythonMap['nodes']['expression.member']
+	| NodeInput<PythonMap, 'expression.member'>
 	| ArmInput<BuildInput<PythonMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
-	| PythonMap['nodes']['expression.parenthesized']
+	| NodeInput<PythonMap, 'expression.parenthesized'>
 	| ArmInput<BuildInput<PythonMap, 'expression.slice'>, expression_slice$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.slice', 'slice'>, expression_slice$Slots>
-	| PythonMap['nodes']['expression.slice']
+	| NodeInput<PythonMap, 'expression.slice'>
 	| ArmInput<BuildInput<PythonMap, 'expression.subscript'>, expression_subscript$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
-	| PythonMap['nodes']['expression.subscript']
+	| NodeInput<PythonMap, 'expression.subscript'>
 	| ArmInput<BuildInput<PythonMap, 'expression.unary.bitwise_not'>, expression_unary_bitwise_not$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.unary.bitwise_not', 'bitwise_not'>, expression_unary_bitwise_not$Slots>
-	| PythonMap['nodes']['expression.unary.bitwise_not']
+	| NodeInput<PythonMap, 'expression.unary.bitwise_not'>
 	| ArmInput<BuildInput<PythonMap, 'expression.unary.negation'>, expression_unary_negation$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.unary.negation', 'negation'>, expression_unary_negation$Slots>
-	| PythonMap['nodes']['expression.unary.negation']
+	| NodeInput<PythonMap, 'expression.unary.negation'>
 	| ArmInput<BuildInput<PythonMap, 'expression.unary.not'>, expression_unary_not$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.unary.not', 'not'>, expression_unary_not$Slots>
-	| PythonMap['nodes']['expression.unary.not']
+	| NodeInput<PythonMap, 'expression.unary.not'>
 	| ArmInput<BuildInput<PythonMap, 'expression.unary.plus'>, expression_unary_plus$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.unary.plus', 'plus'>, expression_unary_plus$Slots>
-	| PythonMap['nodes']['expression.unary.plus']
+	| NodeInput<PythonMap, 'expression.unary.plus'>
 	| BuildInput<PythonMap, 'identifier.simple'>
 	| TailInput<PythonMap, 'identifier.simple', 'simple' | 'identifier'>
-	| PythonMap['nodes']['identifier.simple']
+	| NodeInput<PythonMap, 'identifier.simple'>
 	| BuildInput<PythonMap, 'literal.boolean.false'>
 	| TailInput<PythonMap, 'literal.boolean.false', 'false'>
-	| PythonMap['nodes']['literal.boolean.false']
+	| NodeInput<PythonMap, 'literal.boolean.false'>
 	| BuildInput<PythonMap, 'literal.boolean.true'>
 	| TailInput<PythonMap, 'literal.boolean.true', 'true'>
-	| PythonMap['nodes']['literal.boolean.true']
+	| NodeInput<PythonMap, 'literal.boolean.true'>
 	| BuildInput<PythonMap, 'literal.ellipsis'>
 	| TailInput<PythonMap, 'literal.ellipsis', 'ellipsis'>
-	| PythonMap['nodes']['literal.ellipsis']
+	| NodeInput<PythonMap, 'literal.ellipsis'>
 	| BuildInput<PythonMap, 'literal.null'>
 	| TailInput<PythonMap, 'literal.null', 'null'>
-	| PythonMap['nodes']['literal.null']
+	| NodeInput<PythonMap, 'literal.null'>
 	| BuildInput<PythonMap, 'literal.number.float'>
 	| TailInput<PythonMap, 'literal.number.float', 'float'>
-	| PythonMap['nodes']['literal.number.float']
+	| NodeInput<PythonMap, 'literal.number.float'>
 	| BuildInput<PythonMap, 'literal.number.float.leading_point'>
 	| TailInput<PythonMap, 'literal.number.float.leading_point', 'leading_point'>
-	| PythonMap['nodes']['literal.number.float.leading_point']
+	| NodeInput<PythonMap, 'literal.number.float.leading_point'>
 	| BuildInput<PythonMap, 'literal.number.float.scientific'>
 	| TailInput<PythonMap, 'literal.number.float.scientific', 'scientific'>
-	| PythonMap['nodes']['literal.number.float.scientific']
+	| NodeInput<PythonMap, 'literal.number.float.scientific'>
 	| BuildInput<PythonMap, 'literal.number.integer'>
 	| TailInput<PythonMap, 'literal.number.integer', 'integer'>
-	| PythonMap['nodes']['literal.number.integer']
+	| NodeInput<PythonMap, 'literal.number.integer'>
 	| BuildInput<PythonMap, 'literal.number.integer.big'>
 	| TailInput<PythonMap, 'literal.number.integer.big', 'big'>
-	| PythonMap['nodes']['literal.number.integer.big']
+	| NodeInput<PythonMap, 'literal.number.integer.big'>
 	| BuildInput<PythonMap, 'literal.number.integer.big.binary'>
 	| TailInput<PythonMap, 'literal.number.integer.big.binary', 'big.binary'>
-	| PythonMap['nodes']['literal.number.integer.big.binary']
+	| NodeInput<PythonMap, 'literal.number.integer.big.binary'>
 	| BuildInput<PythonMap, 'literal.number.integer.big.hex'>
 	| TailInput<PythonMap, 'literal.number.integer.big.hex', 'big.hex'>
-	| PythonMap['nodes']['literal.number.integer.big.hex']
+	| NodeInput<PythonMap, 'literal.number.integer.big.hex'>
 	| BuildInput<PythonMap, 'literal.number.integer.big.octal'>
 	| TailInput<PythonMap, 'literal.number.integer.big.octal', 'big.octal'>
-	| PythonMap['nodes']['literal.number.integer.big.octal']
+	| NodeInput<PythonMap, 'literal.number.integer.big.octal'>
 	| BuildInput<PythonMap, 'literal.number.integer.binary'>
 	| TailInput<PythonMap, 'literal.number.integer.binary', 'integer.binary'>
-	| PythonMap['nodes']['literal.number.integer.binary']
+	| NodeInput<PythonMap, 'literal.number.integer.binary'>
 	| BuildInput<PythonMap, 'literal.number.integer.hex'>
 	| TailInput<PythonMap, 'literal.number.integer.hex', 'integer.hex'>
-	| PythonMap['nodes']['literal.number.integer.hex']
+	| NodeInput<PythonMap, 'literal.number.integer.hex'>
 	| BuildInput<PythonMap, 'literal.number.integer.imaginary'>
 	| TailInput<PythonMap, 'literal.number.integer.imaginary', 'imaginary'>
-	| PythonMap['nodes']['literal.number.integer.imaginary']
+	| NodeInput<PythonMap, 'literal.number.integer.imaginary'>
 	| BuildInput<PythonMap, 'literal.number.integer.octal'>
 	| TailInput<PythonMap, 'literal.number.integer.octal', 'integer.octal'>
-	| PythonMap['nodes']['literal.number.integer.octal']
+	| NodeInput<PythonMap, 'literal.number.integer.octal'>
 	| BuildInput<PythonMap, 'literal.string'>
 	| TailInput<PythonMap, 'literal.string', 'string'>
-	| PythonMap['nodes']['literal.string']
+	| NodeInput<PythonMap, 'literal.string'>
 	| BuildInput<PythonMap, 'literal.string.bytes'>
 	| TailInput<PythonMap, 'literal.string.bytes', 'bytes'>
-	| PythonMap['nodes']['literal.string.bytes']
+	| NodeInput<PythonMap, 'literal.string.bytes'>
 	| BuildInput<PythonMap, 'literal.string.bytes.multiline'>
 	| TailInput<PythonMap, 'literal.string.bytes.multiline', 'bytes.multiline'>
-	| PythonMap['nodes']['literal.string.bytes.multiline']
+	| NodeInput<PythonMap, 'literal.string.bytes.multiline'>
 	| BuildInput<PythonMap, 'literal.string.bytes.raw'>
 	| TailInput<PythonMap, 'literal.string.bytes.raw', 'bytes.raw'>
-	| PythonMap['nodes']['literal.string.bytes.raw']
+	| NodeInput<PythonMap, 'literal.string.bytes.raw'>
 	| BuildInput<PythonMap, 'literal.string.bytes.raw.multiline'>
 	| TailInput<PythonMap, 'literal.string.bytes.raw.multiline', 'bytes.raw.multiline'>
-	| PythonMap['nodes']['literal.string.bytes.raw.multiline']
+	| NodeInput<PythonMap, 'literal.string.bytes.raw.multiline'>
 	| ArmInput<BuildInput<PythonMap, 'literal.string.concatenated'>, literal_string_concatenated$Slots>
 	| ArmInput<TailInput<PythonMap, 'literal.string.concatenated', 'concatenated'>, literal_string_concatenated$Slots>
-	| PythonMap['nodes']['literal.string.concatenated']
+	| NodeInput<PythonMap, 'literal.string.concatenated'>
 	| ArmInput<BuildInput<PythonMap, 'literal.string.interpolated'>, literal_string_interpolated$Slots>
 	| ArmInput<TailInput<PythonMap, 'literal.string.interpolated', 'interpolated'>, literal_string_interpolated$Slots>
-	| PythonMap['nodes']['literal.string.interpolated']
+	| NodeInput<PythonMap, 'literal.string.interpolated'>
 	| ArmInput<BuildInput<PythonMap, 'literal.string.interpolated.deferred'>, literal_string_interpolated_deferred$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'literal.string.interpolated.deferred', 'deferred'>,
 			literal_string_interpolated_deferred$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.deferred']
+	| NodeInput<PythonMap, 'literal.string.interpolated.deferred'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.deferred.multiline'>,
 			literal_string_interpolated_deferred_multiline$Slots
@@ -6693,7 +6707,7 @@ type _I35 =
 			TailInput<PythonMap, 'literal.string.interpolated.deferred.multiline', 'deferred.multiline'>,
 			literal_string_interpolated_deferred_multiline$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.deferred.multiline']
+	| NodeInput<PythonMap, 'literal.string.interpolated.deferred.multiline'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.deferred.raw'>,
 			literal_string_interpolated_deferred_raw$Slots
@@ -6702,7 +6716,7 @@ type _I35 =
 			TailInput<PythonMap, 'literal.string.interpolated.deferred.raw', 'deferred.raw'>,
 			literal_string_interpolated_deferred_raw$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.deferred.raw']
+	| NodeInput<PythonMap, 'literal.string.interpolated.deferred.raw'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.deferred.raw.multiline'>,
 			literal_string_interpolated_deferred_raw_multiline$Slots
@@ -6711,7 +6725,7 @@ type _I35 =
 			TailInput<PythonMap, 'literal.string.interpolated.deferred.raw.multiline', 'deferred.raw.multiline'>,
 			literal_string_interpolated_deferred_raw_multiline$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.deferred.raw.multiline']
+	| NodeInput<PythonMap, 'literal.string.interpolated.deferred.raw.multiline'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.multiline'>,
 			literal_string_interpolated_multiline$Slots
@@ -6720,13 +6734,13 @@ type _I35 =
 			TailInput<PythonMap, 'literal.string.interpolated.multiline', 'interpolated.multiline'>,
 			literal_string_interpolated_multiline$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.multiline']
+	| NodeInput<PythonMap, 'literal.string.interpolated.multiline'>
 	| ArmInput<BuildInput<PythonMap, 'literal.string.interpolated.raw'>, literal_string_interpolated_raw$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'literal.string.interpolated.raw', 'interpolated.raw'>,
 			literal_string_interpolated_raw$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.raw']
+	| NodeInput<PythonMap, 'literal.string.interpolated.raw'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.raw.multiline'>,
 			literal_string_interpolated_raw_multiline$Slots
@@ -6735,19 +6749,19 @@ type _I35 =
 			TailInput<PythonMap, 'literal.string.interpolated.raw.multiline', 'interpolated.raw.multiline'>,
 			literal_string_interpolated_raw_multiline$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.raw.multiline']
+	| NodeInput<PythonMap, 'literal.string.interpolated.raw.multiline'>
 	| BuildInput<PythonMap, 'literal.string.multiline'>
 	| TailInput<PythonMap, 'literal.string.multiline', 'string.multiline'>
-	| PythonMap['nodes']['literal.string.multiline']
+	| NodeInput<PythonMap, 'literal.string.multiline'>
 	| BuildInput<PythonMap, 'literal.string.raw'>
 	| TailInput<PythonMap, 'literal.string.raw', 'string.raw'>
-	| PythonMap['nodes']['literal.string.raw']
+	| NodeInput<PythonMap, 'literal.string.raw'>
 	| BuildInput<PythonMap, 'literal.string.raw.multiline'>
 	| TailInput<PythonMap, 'literal.string.raw.multiline', 'string.raw.multiline'>
-	| PythonMap['nodes']['literal.string.raw.multiline']
+	| NodeInput<PythonMap, 'literal.string.raw.multiline'>
 	| BuildInput<PythonMap, 'literal.string.unicode'>
 	| TailInput<PythonMap, 'literal.string.unicode', 'unicode'>
-	| PythonMap['nodes']['literal.string.unicode'];
+	| NodeInput<PythonMap, 'literal.string.unicode'>;
 type _I36 =
 	| Text<PythonMap, 'identifier.simple'>
 	| Text<PythonMap, 'literal.number.integer'>
@@ -6757,19 +6771,19 @@ type _I36 =
 	| true
 	| ArmInput<BuildInput<PythonMap, 'expression.assignment'>, expression_assignment$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.assignment', 'assignment'>, expression_assignment$Slots>
-	| PythonMap['nodes']['expression.assignment']
+	| NodeInput<PythonMap, 'expression.assignment'>
 	| ArmInput<BuildInput<PythonMap, 'expression.await'>, expression_await$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.await', 'await'>, expression_await$Slots>
-	| PythonMap['nodes']['expression.await']
+	| NodeInput<PythonMap, 'expression.await'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.arithmetic.add'>, expression_binary_arithmetic_add$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.arithmetic.add', 'add'>, expression_binary_arithmetic_add$Slots>
-	| PythonMap['nodes']['expression.binary.arithmetic.add']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.add'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.arithmetic.divide'>, expression_binary_arithmetic_divide$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.arithmetic.divide', 'divide'>,
 			expression_binary_arithmetic_divide$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.arithmetic.divide']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.divide'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.arithmetic.exponent'>,
 			expression_binary_arithmetic_exponent$Slots
@@ -6778,7 +6792,7 @@ type _I36 =
 			TailInput<PythonMap, 'expression.binary.arithmetic.exponent', 'exponent'>,
 			expression_binary_arithmetic_exponent$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.arithmetic.exponent']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.exponent'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.arithmetic.floor_divide'>,
 			expression_binary_arithmetic_floor_divide$Slots
@@ -6787,13 +6801,13 @@ type _I36 =
 			TailInput<PythonMap, 'expression.binary.arithmetic.floor_divide', 'floor_divide'>,
 			expression_binary_arithmetic_floor_divide$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.arithmetic.floor_divide']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.floor_divide'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.arithmetic.modulo'>, expression_binary_arithmetic_modulo$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.arithmetic.modulo', 'modulo'>,
 			expression_binary_arithmetic_modulo$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.arithmetic.modulo']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.modulo'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.arithmetic.multiply'>,
 			expression_binary_arithmetic_multiply$Slots
@@ -6802,7 +6816,7 @@ type _I36 =
 			TailInput<PythonMap, 'expression.binary.arithmetic.multiply', 'multiply'>,
 			expression_binary_arithmetic_multiply$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.arithmetic.multiply']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.multiply'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.arithmetic.subtract'>,
 			expression_binary_arithmetic_subtract$Slots
@@ -6811,34 +6825,34 @@ type _I36 =
 			TailInput<PythonMap, 'expression.binary.arithmetic.subtract', 'subtract'>,
 			expression_binary_arithmetic_subtract$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.arithmetic.subtract']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.subtract'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.bitwise.and'>, expression_binary_bitwise_and$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.bitwise.and', 'bitwise.and'>, expression_binary_bitwise_and$Slots>
-	| PythonMap['nodes']['expression.binary.bitwise.and']
+	| NodeInput<PythonMap, 'expression.binary.bitwise.and'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.bitwise.or'>, expression_binary_bitwise_or$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.bitwise.or', 'bitwise.or'>, expression_binary_bitwise_or$Slots>
-	| PythonMap['nodes']['expression.binary.bitwise.or']
+	| NodeInput<PythonMap, 'expression.binary.bitwise.or'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.bitwise.xor'>, expression_binary_bitwise_xor$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.bitwise.xor', 'xor'>, expression_binary_bitwise_xor$Slots>
-	| PythonMap['nodes']['expression.binary.bitwise.xor']
+	| NodeInput<PythonMap, 'expression.binary.bitwise.xor'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.comparison.chain'>, expression_binary_comparison_chain$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.comparison.chain', 'chain'>,
 			expression_binary_comparison_chain$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.comparison.chain']
+	| NodeInput<PythonMap, 'expression.binary.comparison.chain'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.comparison.equal'>, expression_binary_comparison_equal$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.comparison.equal', 'equal'>,
 			expression_binary_comparison_equal$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.comparison.equal']
+	| NodeInput<PythonMap, 'expression.binary.comparison.equal'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.comparison.greater'>, expression_binary_comparison_greater$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.comparison.greater', 'greater'>,
 			expression_binary_comparison_greater$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.comparison.greater']
+	| NodeInput<PythonMap, 'expression.binary.comparison.greater'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.comparison.greater_equal'>,
 			expression_binary_comparison_greater_equal$Slots
@@ -6847,10 +6861,10 @@ type _I36 =
 			TailInput<PythonMap, 'expression.binary.comparison.greater_equal', 'greater_equal'>,
 			expression_binary_comparison_greater_equal$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.comparison.greater_equal']
+	| NodeInput<PythonMap, 'expression.binary.comparison.greater_equal'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.comparison.less'>, expression_binary_comparison_less$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.comparison.less', 'less'>, expression_binary_comparison_less$Slots>
-	| PythonMap['nodes']['expression.binary.comparison.less']
+	| NodeInput<PythonMap, 'expression.binary.comparison.less'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.comparison.less_equal'>,
 			expression_binary_comparison_less_equal$Slots
@@ -6859,7 +6873,7 @@ type _I36 =
 			TailInput<PythonMap, 'expression.binary.comparison.less_equal', 'less_equal'>,
 			expression_binary_comparison_less_equal$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.comparison.less_equal']
+	| NodeInput<PythonMap, 'expression.binary.comparison.less_equal'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.comparison.not_equal'>,
 			expression_binary_comparison_not_equal$Slots
@@ -6868,7 +6882,7 @@ type _I36 =
 			TailInput<PythonMap, 'expression.binary.comparison.not_equal', 'not_equal'>,
 			expression_binary_comparison_not_equal$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.comparison.not_equal']
+	| NodeInput<PythonMap, 'expression.binary.comparison.not_equal'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.comparison.not_equal.legacy'>,
 			expression_binary_comparison_not_equal_legacy$Slots
@@ -6877,61 +6891,61 @@ type _I36 =
 			TailInput<PythonMap, 'expression.binary.comparison.not_equal.legacy', 'legacy'>,
 			expression_binary_comparison_not_equal_legacy$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.comparison.not_equal.legacy']
+	| NodeInput<PythonMap, 'expression.binary.comparison.not_equal.legacy'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.identity.is'>, expression_binary_identity_is$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.identity.is', 'is'>, expression_binary_identity_is$Slots>
-	| PythonMap['nodes']['expression.binary.identity.is']
+	| NodeInput<PythonMap, 'expression.binary.identity.is'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.identity.is_not'>, expression_binary_identity_is_not$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.identity.is_not', 'is_not'>,
 			expression_binary_identity_is_not$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.identity.is_not']
+	| NodeInput<PythonMap, 'expression.binary.identity.is_not'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.logical.and'>, expression_binary_logical_and$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.logical.and', 'logical.and'>, expression_binary_logical_and$Slots>
-	| PythonMap['nodes']['expression.binary.logical.and']
+	| NodeInput<PythonMap, 'expression.binary.logical.and'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.logical.or'>, expression_binary_logical_or$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.logical.or', 'logical.or'>, expression_binary_logical_or$Slots>
-	| PythonMap['nodes']['expression.binary.logical.or']
+	| NodeInput<PythonMap, 'expression.binary.logical.or'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.matrix_multiply'>, expression_binary_matrix_multiply$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.matrix_multiply', 'matrix_multiply'>,
 			expression_binary_matrix_multiply$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.matrix_multiply']
+	| NodeInput<PythonMap, 'expression.binary.matrix_multiply'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.membership.in'>, expression_binary_membership_in$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.membership.in', 'in'>, expression_binary_membership_in$Slots>
-	| PythonMap['nodes']['expression.binary.membership.in']
+	| NodeInput<PythonMap, 'expression.binary.membership.in'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.membership.not_in'>, expression_binary_membership_not_in$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.membership.not_in', 'not_in'>,
 			expression_binary_membership_not_in$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.membership.not_in']
+	| NodeInput<PythonMap, 'expression.binary.membership.not_in'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.shift.left'>, expression_binary_shift_left$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.shift.left', 'left'>, expression_binary_shift_left$Slots>
-	| PythonMap['nodes']['expression.binary.shift.left']
+	| NodeInput<PythonMap, 'expression.binary.shift.left'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.shift.right'>, expression_binary_shift_right$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.shift.right', 'right'>, expression_binary_shift_right$Slots>
-	| PythonMap['nodes']['expression.binary.shift.right']
+	| NodeInput<PythonMap, 'expression.binary.shift.right'>
 	| ArmInput<BuildInput<PythonMap, 'expression.call'>, expression_call$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.call', 'call'>, expression_call$Slots>
-	| PythonMap['nodes']['expression.call']
+	| NodeInput<PythonMap, 'expression.call'>
 	| ArmInput<BuildInput<PythonMap, 'expression.call.member'>, expression_call_member$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.call.member', 'call.member'>, expression_call_member$Slots>
-	| PythonMap['nodes']['expression.call.member']
+	| NodeInput<PythonMap, 'expression.call.member'>
 	| ArmInput<BuildInput<PythonMap, 'expression.collection.list'>, expression_collection_list$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.collection.list', 'collection.list'>, expression_collection_list$Slots>
-	| PythonMap['nodes']['expression.collection.list']
+	| NodeInput<PythonMap, 'expression.collection.list'>
 	| ArmInput<BuildInput<PythonMap, 'expression.collection.map'>, expression_collection_map$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.collection.map', 'collection.map'>, expression_collection_map$Slots>
-	| PythonMap['nodes']['expression.collection.map']
+	| NodeInput<PythonMap, 'expression.collection.map'>
 	| ArmInput<BuildInput<PythonMap, 'expression.collection.set'>, expression_collection_set$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.collection.set', 'collection.set'>, expression_collection_set$Slots>
-	| PythonMap['nodes']['expression.collection.set']
+	| NodeInput<PythonMap, 'expression.collection.set'>
 	| ArmInput<BuildInput<PythonMap, 'expression.collection.tuple'>, expression_collection_tuple$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.collection.tuple', 'tuple'>, expression_collection_tuple$Slots>
-	| PythonMap['nodes']['expression.collection.tuple']
+	| NodeInput<PythonMap, 'expression.collection.tuple'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.collection.tuple.bare', 'expression_list'>,
 			expression_collection_tuple_bare$Slots
@@ -6940,135 +6954,135 @@ type _I36 =
 			TailInput<PythonMap, 'expression.collection.tuple.bare', 'bare', 'expression_list'>,
 			expression_collection_tuple_bare$Slots
 	  >
-	| PythonMap['nodes']['expression.collection.tuple.bare']
+	| NodeInput<PythonMap, 'expression.collection.tuple.bare'>
 	| ArmInput<BuildInput<PythonMap, 'expression.comprehension.generator'>, expression_comprehension_generator$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.comprehension.generator', 'generator'>,
 			expression_comprehension_generator$Slots
 	  >
-	| PythonMap['nodes']['expression.comprehension.generator']
+	| NodeInput<PythonMap, 'expression.comprehension.generator'>
 	| ArmInput<BuildInput<PythonMap, 'expression.comprehension.list'>, expression_comprehension_list$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.comprehension.list', 'comprehension.list'>,
 			expression_comprehension_list$Slots
 	  >
-	| PythonMap['nodes']['expression.comprehension.list']
+	| NodeInput<PythonMap, 'expression.comprehension.list'>
 	| ArmInput<BuildInput<PythonMap, 'expression.comprehension.map'>, expression_comprehension_map$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.comprehension.map', 'comprehension.map'>,
 			expression_comprehension_map$Slots
 	  >
-	| PythonMap['nodes']['expression.comprehension.map']
+	| NodeInput<PythonMap, 'expression.comprehension.map'>
 	| ArmInput<BuildInput<PythonMap, 'expression.comprehension.set'>, expression_comprehension_set$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.comprehension.set', 'comprehension.set'>,
 			expression_comprehension_set$Slots
 	  >
-	| PythonMap['nodes']['expression.comprehension.set']
+	| NodeInput<PythonMap, 'expression.comprehension.set'>
 	| ArmInput<BuildInput<PythonMap, 'expression.conditional'>, expression_conditional$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.conditional', 'conditional'>, expression_conditional$Slots>
-	| PythonMap['nodes']['expression.conditional']
+	| NodeInput<PythonMap, 'expression.conditional'>
 	| ArmInput<BuildInput<PythonMap, 'expression.lambda'>, expression_lambda$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
-	| PythonMap['nodes']['expression.lambda']
+	| NodeInput<PythonMap, 'expression.lambda'>
 	| ArmInput<BuildInput<PythonMap, 'expression.member'>, expression_member$Slots>
-	| PythonMap['nodes']['expression.member']
+	| NodeInput<PythonMap, 'expression.member'>
 	| ArmInput<BuildInput<PythonMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
-	| PythonMap['nodes']['expression.parenthesized']
+	| NodeInput<PythonMap, 'expression.parenthesized'>
 	| ArmInput<BuildInput<PythonMap, 'expression.subscript'>, expression_subscript$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
-	| PythonMap['nodes']['expression.subscript']
+	| NodeInput<PythonMap, 'expression.subscript'>
 	| ArmInput<BuildInput<PythonMap, 'expression.unary.bitwise_not'>, expression_unary_bitwise_not$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.unary.bitwise_not', 'bitwise_not'>, expression_unary_bitwise_not$Slots>
-	| PythonMap['nodes']['expression.unary.bitwise_not']
+	| NodeInput<PythonMap, 'expression.unary.bitwise_not'>
 	| ArmInput<BuildInput<PythonMap, 'expression.unary.negation'>, expression_unary_negation$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.unary.negation', 'negation'>, expression_unary_negation$Slots>
-	| PythonMap['nodes']['expression.unary.negation']
+	| NodeInput<PythonMap, 'expression.unary.negation'>
 	| ArmInput<BuildInput<PythonMap, 'expression.unary.not'>, expression_unary_not$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.unary.not', 'not'>, expression_unary_not$Slots>
-	| PythonMap['nodes']['expression.unary.not']
+	| NodeInput<PythonMap, 'expression.unary.not'>
 	| ArmInput<BuildInput<PythonMap, 'expression.unary.plus'>, expression_unary_plus$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.unary.plus', 'plus'>, expression_unary_plus$Slots>
-	| PythonMap['nodes']['expression.unary.plus']
+	| NodeInput<PythonMap, 'expression.unary.plus'>
 	| BuildInput<PythonMap, 'identifier.simple'>
 	| TailInput<PythonMap, 'identifier.simple', 'simple' | 'identifier'>
-	| PythonMap['nodes']['identifier.simple']
+	| NodeInput<PythonMap, 'identifier.simple'>
 	| BuildInput<PythonMap, 'literal.boolean.false'>
 	| TailInput<PythonMap, 'literal.boolean.false', 'false'>
-	| PythonMap['nodes']['literal.boolean.false']
+	| NodeInput<PythonMap, 'literal.boolean.false'>
 	| BuildInput<PythonMap, 'literal.boolean.true'>
 	| TailInput<PythonMap, 'literal.boolean.true', 'true'>
-	| PythonMap['nodes']['literal.boolean.true']
+	| NodeInput<PythonMap, 'literal.boolean.true'>
 	| BuildInput<PythonMap, 'literal.ellipsis'>
 	| TailInput<PythonMap, 'literal.ellipsis', 'ellipsis'>
-	| PythonMap['nodes']['literal.ellipsis']
+	| NodeInput<PythonMap, 'literal.ellipsis'>
 	| BuildInput<PythonMap, 'literal.null'>
 	| TailInput<PythonMap, 'literal.null', 'null'>
-	| PythonMap['nodes']['literal.null']
+	| NodeInput<PythonMap, 'literal.null'>
 	| BuildInput<PythonMap, 'literal.number.float'>
 	| TailInput<PythonMap, 'literal.number.float', 'float'>
-	| PythonMap['nodes']['literal.number.float']
+	| NodeInput<PythonMap, 'literal.number.float'>
 	| BuildInput<PythonMap, 'literal.number.float.leading_point'>
 	| TailInput<PythonMap, 'literal.number.float.leading_point', 'leading_point'>
-	| PythonMap['nodes']['literal.number.float.leading_point']
+	| NodeInput<PythonMap, 'literal.number.float.leading_point'>
 	| BuildInput<PythonMap, 'literal.number.float.scientific'>
 	| TailInput<PythonMap, 'literal.number.float.scientific', 'scientific'>
-	| PythonMap['nodes']['literal.number.float.scientific']
+	| NodeInput<PythonMap, 'literal.number.float.scientific'>
 	| BuildInput<PythonMap, 'literal.number.integer'>
 	| TailInput<PythonMap, 'literal.number.integer', 'integer'>
-	| PythonMap['nodes']['literal.number.integer']
+	| NodeInput<PythonMap, 'literal.number.integer'>
 	| BuildInput<PythonMap, 'literal.number.integer.big'>
 	| TailInput<PythonMap, 'literal.number.integer.big', 'big'>
-	| PythonMap['nodes']['literal.number.integer.big']
+	| NodeInput<PythonMap, 'literal.number.integer.big'>
 	| BuildInput<PythonMap, 'literal.number.integer.big.binary'>
 	| TailInput<PythonMap, 'literal.number.integer.big.binary', 'big.binary'>
-	| PythonMap['nodes']['literal.number.integer.big.binary']
+	| NodeInput<PythonMap, 'literal.number.integer.big.binary'>
 	| BuildInput<PythonMap, 'literal.number.integer.big.hex'>
 	| TailInput<PythonMap, 'literal.number.integer.big.hex', 'big.hex'>
-	| PythonMap['nodes']['literal.number.integer.big.hex']
+	| NodeInput<PythonMap, 'literal.number.integer.big.hex'>
 	| BuildInput<PythonMap, 'literal.number.integer.big.octal'>
 	| TailInput<PythonMap, 'literal.number.integer.big.octal', 'big.octal'>
-	| PythonMap['nodes']['literal.number.integer.big.octal']
+	| NodeInput<PythonMap, 'literal.number.integer.big.octal'>
 	| BuildInput<PythonMap, 'literal.number.integer.binary'>
 	| TailInput<PythonMap, 'literal.number.integer.binary', 'integer.binary'>
-	| PythonMap['nodes']['literal.number.integer.binary']
+	| NodeInput<PythonMap, 'literal.number.integer.binary'>
 	| BuildInput<PythonMap, 'literal.number.integer.hex'>
 	| TailInput<PythonMap, 'literal.number.integer.hex', 'integer.hex'>
-	| PythonMap['nodes']['literal.number.integer.hex']
+	| NodeInput<PythonMap, 'literal.number.integer.hex'>
 	| BuildInput<PythonMap, 'literal.number.integer.imaginary'>
 	| TailInput<PythonMap, 'literal.number.integer.imaginary', 'imaginary'>
-	| PythonMap['nodes']['literal.number.integer.imaginary']
+	| NodeInput<PythonMap, 'literal.number.integer.imaginary'>
 	| BuildInput<PythonMap, 'literal.number.integer.octal'>
 	| TailInput<PythonMap, 'literal.number.integer.octal', 'integer.octal'>
-	| PythonMap['nodes']['literal.number.integer.octal']
+	| NodeInput<PythonMap, 'literal.number.integer.octal'>
 	| BuildInput<PythonMap, 'literal.string'>
 	| TailInput<PythonMap, 'literal.string', 'string'>
-	| PythonMap['nodes']['literal.string']
+	| NodeInput<PythonMap, 'literal.string'>
 	| BuildInput<PythonMap, 'literal.string.bytes'>
 	| TailInput<PythonMap, 'literal.string.bytes', 'bytes'>
-	| PythonMap['nodes']['literal.string.bytes']
+	| NodeInput<PythonMap, 'literal.string.bytes'>
 	| BuildInput<PythonMap, 'literal.string.bytes.multiline'>
 	| TailInput<PythonMap, 'literal.string.bytes.multiline', 'bytes.multiline'>
-	| PythonMap['nodes']['literal.string.bytes.multiline']
+	| NodeInput<PythonMap, 'literal.string.bytes.multiline'>
 	| BuildInput<PythonMap, 'literal.string.bytes.raw'>
 	| TailInput<PythonMap, 'literal.string.bytes.raw', 'bytes.raw'>
-	| PythonMap['nodes']['literal.string.bytes.raw']
+	| NodeInput<PythonMap, 'literal.string.bytes.raw'>
 	| BuildInput<PythonMap, 'literal.string.bytes.raw.multiline'>
 	| TailInput<PythonMap, 'literal.string.bytes.raw.multiline', 'bytes.raw.multiline'>
-	| PythonMap['nodes']['literal.string.bytes.raw.multiline']
+	| NodeInput<PythonMap, 'literal.string.bytes.raw.multiline'>
 	| ArmInput<BuildInput<PythonMap, 'literal.string.concatenated'>, literal_string_concatenated$Slots>
 	| ArmInput<TailInput<PythonMap, 'literal.string.concatenated', 'concatenated'>, literal_string_concatenated$Slots>
-	| PythonMap['nodes']['literal.string.concatenated']
+	| NodeInput<PythonMap, 'literal.string.concatenated'>
 	| ArmInput<BuildInput<PythonMap, 'literal.string.interpolated'>, literal_string_interpolated$Slots>
 	| ArmInput<TailInput<PythonMap, 'literal.string.interpolated', 'interpolated'>, literal_string_interpolated$Slots>
-	| PythonMap['nodes']['literal.string.interpolated']
+	| NodeInput<PythonMap, 'literal.string.interpolated'>
 	| ArmInput<BuildInput<PythonMap, 'literal.string.interpolated.deferred'>, literal_string_interpolated_deferred$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'literal.string.interpolated.deferred', 'deferred'>,
 			literal_string_interpolated_deferred$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.deferred']
+	| NodeInput<PythonMap, 'literal.string.interpolated.deferred'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.deferred.multiline'>,
 			literal_string_interpolated_deferred_multiline$Slots
@@ -7077,7 +7091,7 @@ type _I36 =
 			TailInput<PythonMap, 'literal.string.interpolated.deferred.multiline', 'deferred.multiline'>,
 			literal_string_interpolated_deferred_multiline$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.deferred.multiline']
+	| NodeInput<PythonMap, 'literal.string.interpolated.deferred.multiline'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.deferred.raw'>,
 			literal_string_interpolated_deferred_raw$Slots
@@ -7086,7 +7100,7 @@ type _I36 =
 			TailInput<PythonMap, 'literal.string.interpolated.deferred.raw', 'deferred.raw'>,
 			literal_string_interpolated_deferred_raw$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.deferred.raw']
+	| NodeInput<PythonMap, 'literal.string.interpolated.deferred.raw'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.deferred.raw.multiline'>,
 			literal_string_interpolated_deferred_raw_multiline$Slots
@@ -7095,7 +7109,7 @@ type _I36 =
 			TailInput<PythonMap, 'literal.string.interpolated.deferred.raw.multiline', 'deferred.raw.multiline'>,
 			literal_string_interpolated_deferred_raw_multiline$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.deferred.raw.multiline']
+	| NodeInput<PythonMap, 'literal.string.interpolated.deferred.raw.multiline'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.multiline'>,
 			literal_string_interpolated_multiline$Slots
@@ -7104,13 +7118,13 @@ type _I36 =
 			TailInput<PythonMap, 'literal.string.interpolated.multiline', 'interpolated.multiline'>,
 			literal_string_interpolated_multiline$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.multiline']
+	| NodeInput<PythonMap, 'literal.string.interpolated.multiline'>
 	| ArmInput<BuildInput<PythonMap, 'literal.string.interpolated.raw'>, literal_string_interpolated_raw$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'literal.string.interpolated.raw', 'interpolated.raw'>,
 			literal_string_interpolated_raw$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.raw']
+	| NodeInput<PythonMap, 'literal.string.interpolated.raw'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.raw.multiline'>,
 			literal_string_interpolated_raw_multiline$Slots
@@ -7119,19 +7133,19 @@ type _I36 =
 			TailInput<PythonMap, 'literal.string.interpolated.raw.multiline', 'interpolated.raw.multiline'>,
 			literal_string_interpolated_raw_multiline$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.raw.multiline']
+	| NodeInput<PythonMap, 'literal.string.interpolated.raw.multiline'>
 	| BuildInput<PythonMap, 'literal.string.multiline'>
 	| TailInput<PythonMap, 'literal.string.multiline', 'string.multiline'>
-	| PythonMap['nodes']['literal.string.multiline']
+	| NodeInput<PythonMap, 'literal.string.multiline'>
 	| BuildInput<PythonMap, 'literal.string.raw'>
 	| TailInput<PythonMap, 'literal.string.raw', 'string.raw'>
-	| PythonMap['nodes']['literal.string.raw']
+	| NodeInput<PythonMap, 'literal.string.raw'>
 	| BuildInput<PythonMap, 'literal.string.raw.multiline'>
 	| TailInput<PythonMap, 'literal.string.raw.multiline', 'string.raw.multiline'>
-	| PythonMap['nodes']['literal.string.raw.multiline']
+	| NodeInput<PythonMap, 'literal.string.raw.multiline'>
 	| BuildInput<PythonMap, 'literal.string.unicode'>
 	| TailInput<PythonMap, 'literal.string.unicode', 'unicode'>
-	| PythonMap['nodes']['literal.string.unicode'];
+	| NodeInput<PythonMap, 'literal.string.unicode'>;
 type _I37 =
 	| Text<PythonMap, 'identifier.simple'>
 	| ArmInput<
@@ -7151,9 +7165,9 @@ type _I37 =
 			>,
 			identifier_qualified$Slots
 	  >
-	| PythonMap['nodes']['identifier.qualified']
+	| NodeInput<PythonMap, 'identifier.qualified'>
 	| BuildInput<PythonMap, 'identifier.simple'>
-	| PythonMap['nodes']['identifier.simple'];
+	| NodeInput<PythonMap, 'identifier.simple'>;
 type _I38 =
 	| ArmInput<
 			BuildInput<
@@ -7172,13 +7186,13 @@ type _I38 =
 			>,
 			identifier_qualified$236$Slots
 	  >
-	| PythonMap['nodes']['identifier.qualified']
+	| NodeInput<PythonMap, 'identifier.qualified'>
 	| ArmInput<BuildInput<PythonMap, 'type.expression.instantiation'>, type_expression_instantiation$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'type.expression.instantiation', 'instantiation'>,
 			type_expression_instantiation$Slots
 	  >
-	| PythonMap['nodes']['type.expression.instantiation']
+	| NodeInput<PythonMap, 'type.expression.instantiation'>
 	| ArmInput<
 			BuildInput<PythonMap, 'type.expression.instantiation.nullable'>,
 			type_expression_instantiation_nullable$Slots
@@ -7187,7 +7201,7 @@ type _I38 =
 			TailInput<PythonMap, 'type.expression.instantiation.nullable', 'nullable'>,
 			type_expression_instantiation_nullable$Slots
 	  >
-	| PythonMap['nodes']['type.expression.instantiation.nullable'];
+	| NodeInput<PythonMap, 'type.expression.instantiation.nullable'>;
 type _I39 =
 	| Text<PythonMap, 'identifier.simple'>
 	| ArmInput<
@@ -7224,68 +7238,68 @@ type _I39 =
 			>,
 			identifier_qualified$318$Slots
 	  >
-	| PythonMap['nodes']['identifier.qualified']
+	| NodeInput<PythonMap, 'identifier.qualified'>
 	| BuildInput<PythonMap, 'identifier.simple'>
-	| PythonMap['nodes']['identifier.simple'];
+	| NodeInput<PythonMap, 'identifier.simple'>;
 type _I40 =
 	| bigint
 	| number
 	| BuildInput<PythonMap, 'literal.number.float'>
 	| TailInput<PythonMap, 'literal.number.float', 'float'>
-	| PythonMap['nodes']['literal.number.float']
+	| NodeInput<PythonMap, 'literal.number.float'>
 	| BuildInput<PythonMap, 'literal.number.float.leading_point'>
 	| TailInput<PythonMap, 'literal.number.float.leading_point', 'leading_point'>
-	| PythonMap['nodes']['literal.number.float.leading_point']
+	| NodeInput<PythonMap, 'literal.number.float.leading_point'>
 	| BuildInput<PythonMap, 'literal.number.float.scientific'>
 	| TailInput<PythonMap, 'literal.number.float.scientific', 'scientific'>
-	| PythonMap['nodes']['literal.number.float.scientific']
+	| NodeInput<PythonMap, 'literal.number.float.scientific'>
 	| StructureInput<PythonMap, 'literal.number.integer'>
 	| TailInput<PythonMap, 'literal.number.integer', 'integer'>
-	| PythonMap['nodes']['literal.number.integer']
+	| NodeInput<PythonMap, 'literal.number.integer'>
 	| BuildInput<PythonMap, 'literal.number.integer.big'>
 	| TailInput<PythonMap, 'literal.number.integer.big', 'big'>
-	| PythonMap['nodes']['literal.number.integer.big']
+	| NodeInput<PythonMap, 'literal.number.integer.big'>
 	| BuildInput<PythonMap, 'literal.number.integer.big.binary'>
 	| TailInput<PythonMap, 'literal.number.integer.big.binary', 'big.binary'>
-	| PythonMap['nodes']['literal.number.integer.big.binary']
+	| NodeInput<PythonMap, 'literal.number.integer.big.binary'>
 	| BuildInput<PythonMap, 'literal.number.integer.big.hex'>
 	| TailInput<PythonMap, 'literal.number.integer.big.hex', 'big.hex'>
-	| PythonMap['nodes']['literal.number.integer.big.hex']
+	| NodeInput<PythonMap, 'literal.number.integer.big.hex'>
 	| BuildInput<PythonMap, 'literal.number.integer.big.octal'>
 	| TailInput<PythonMap, 'literal.number.integer.big.octal', 'big.octal'>
-	| PythonMap['nodes']['literal.number.integer.big.octal']
+	| NodeInput<PythonMap, 'literal.number.integer.big.octal'>
 	| BuildInput<PythonMap, 'literal.number.integer.binary'>
 	| TailInput<PythonMap, 'literal.number.integer.binary', 'integer.binary'>
-	| PythonMap['nodes']['literal.number.integer.binary']
+	| NodeInput<PythonMap, 'literal.number.integer.binary'>
 	| BuildInput<PythonMap, 'literal.number.integer.hex'>
 	| TailInput<PythonMap, 'literal.number.integer.hex', 'integer.hex'>
-	| PythonMap['nodes']['literal.number.integer.hex']
+	| NodeInput<PythonMap, 'literal.number.integer.hex'>
 	| BuildInput<PythonMap, 'literal.number.integer.imaginary'>
 	| TailInput<PythonMap, 'literal.number.integer.imaginary', 'imaginary'>
-	| PythonMap['nodes']['literal.number.integer.imaginary']
+	| NodeInput<PythonMap, 'literal.number.integer.imaginary'>
 	| BuildInput<PythonMap, 'literal.number.integer.octal'>
 	| TailInput<PythonMap, 'literal.number.integer.octal', 'integer.octal'>
-	| PythonMap['nodes']['literal.number.integer.octal'];
+	| NodeInput<PythonMap, 'literal.number.integer.octal'>;
 type _I41 =
 	| '\\'
 	| Text<PythonMap, 'literal.string.text'>
 	| StructureInput<PythonMap, 'literal.string.escape'>
 	| TailInput<PythonMap, 'literal.string.escape', 'escape'>
-	| PythonMap['nodes']['literal.string.escape']
+	| NodeInput<PythonMap, 'literal.string.escape'>
 	| BuildInput<PythonMap, 'literal.string.text'>
 	| TailInput<PythonMap, 'literal.string.text', 'text'>
-	| PythonMap['nodes']['literal.string.text'];
+	| NodeInput<PythonMap, 'literal.string.text'>;
 type _I42 =
 	| '\\'
 	| ArmInput<PathInput<PythonMap, 'expression.interpolation'>, expression_interpolation$255$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.interpolation', 'interpolation'>, expression_interpolation$255$Slots>
-	| PythonMap['nodes']['expression.interpolation']
+	| NodeInput<PythonMap, 'expression.interpolation'>
 	| StructureInput<PythonMap, 'literal.string.escape'>
 	| TailInput<PythonMap, 'literal.string.escape', 'escape'>
-	| PythonMap['nodes']['literal.string.escape']
+	| NodeInput<PythonMap, 'literal.string.escape'>
 	| StructureInput<PythonMap, 'literal.string.text'>
 	| TailInput<PythonMap, 'literal.string.text', 'text'>
-	| PythonMap['nodes']['literal.string.text'];
+	| NodeInput<PythonMap, 'literal.string.text'>;
 type _I43 =
 	| '_'
 	| Text<PythonMap, 'pattern.wildcard'>
@@ -7295,82 +7309,82 @@ type _I43 =
 	| true
 	| ArmInput<BuildInput<PythonMap, 'identifier.qualified', 'dotted_name'>, identifier_qualified$Slots>
 	| ArmInput<TailInput<PythonMap, 'identifier.qualified', 'qualified', 'dotted_name'>, identifier_qualified$Slots>
-	| PythonMap['nodes']['identifier.qualified']
+	| NodeInput<PythonMap, 'identifier.qualified'>
 	| BuildInput<PythonMap, 'literal.boolean.false'>
 	| TailInput<PythonMap, 'literal.boolean.false', 'false'>
-	| PythonMap['nodes']['literal.boolean.false']
+	| NodeInput<PythonMap, 'literal.boolean.false'>
 	| BuildInput<PythonMap, 'literal.boolean.true'>
 	| TailInput<PythonMap, 'literal.boolean.true', 'true'>
-	| PythonMap['nodes']['literal.boolean.true']
+	| NodeInput<PythonMap, 'literal.boolean.true'>
 	| BuildInput<PythonMap, 'literal.null'>
 	| TailInput<PythonMap, 'literal.null', 'null'>
-	| PythonMap['nodes']['literal.null']
+	| NodeInput<PythonMap, 'literal.null'>
 	| BuildInput<PythonMap, 'literal.number.float'>
 	| TailInput<PythonMap, 'literal.number.float', 'float'>
-	| PythonMap['nodes']['literal.number.float']
+	| NodeInput<PythonMap, 'literal.number.float'>
 	| BuildInput<PythonMap, 'literal.number.float.leading_point'>
 	| TailInput<PythonMap, 'literal.number.float.leading_point', 'leading_point'>
-	| PythonMap['nodes']['literal.number.float.leading_point']
+	| NodeInput<PythonMap, 'literal.number.float.leading_point'>
 	| BuildInput<PythonMap, 'literal.number.float.scientific'>
 	| TailInput<PythonMap, 'literal.number.float.scientific', 'scientific'>
-	| PythonMap['nodes']['literal.number.float.scientific']
+	| NodeInput<PythonMap, 'literal.number.float.scientific'>
 	| StructureInput<PythonMap, 'literal.number.integer'>
 	| TailInput<PythonMap, 'literal.number.integer', 'integer'>
-	| PythonMap['nodes']['literal.number.integer']
+	| NodeInput<PythonMap, 'literal.number.integer'>
 	| BuildInput<PythonMap, 'literal.number.integer.big'>
 	| TailInput<PythonMap, 'literal.number.integer.big', 'big'>
-	| PythonMap['nodes']['literal.number.integer.big']
+	| NodeInput<PythonMap, 'literal.number.integer.big'>
 	| BuildInput<PythonMap, 'literal.number.integer.big.binary'>
 	| TailInput<PythonMap, 'literal.number.integer.big.binary', 'big.binary'>
-	| PythonMap['nodes']['literal.number.integer.big.binary']
+	| NodeInput<PythonMap, 'literal.number.integer.big.binary'>
 	| BuildInput<PythonMap, 'literal.number.integer.big.hex'>
 	| TailInput<PythonMap, 'literal.number.integer.big.hex', 'big.hex'>
-	| PythonMap['nodes']['literal.number.integer.big.hex']
+	| NodeInput<PythonMap, 'literal.number.integer.big.hex'>
 	| BuildInput<PythonMap, 'literal.number.integer.big.octal'>
 	| TailInput<PythonMap, 'literal.number.integer.big.octal', 'big.octal'>
-	| PythonMap['nodes']['literal.number.integer.big.octal']
+	| NodeInput<PythonMap, 'literal.number.integer.big.octal'>
 	| BuildInput<PythonMap, 'literal.number.integer.binary'>
 	| TailInput<PythonMap, 'literal.number.integer.binary', 'integer.binary'>
-	| PythonMap['nodes']['literal.number.integer.binary']
+	| NodeInput<PythonMap, 'literal.number.integer.binary'>
 	| BuildInput<PythonMap, 'literal.number.integer.hex'>
 	| TailInput<PythonMap, 'literal.number.integer.hex', 'integer.hex'>
-	| PythonMap['nodes']['literal.number.integer.hex']
+	| NodeInput<PythonMap, 'literal.number.integer.hex'>
 	| BuildInput<PythonMap, 'literal.number.integer.imaginary'>
 	| TailInput<PythonMap, 'literal.number.integer.imaginary', 'imaginary'>
-	| PythonMap['nodes']['literal.number.integer.imaginary']
+	| NodeInput<PythonMap, 'literal.number.integer.imaginary'>
 	| BuildInput<PythonMap, 'literal.number.integer.octal'>
 	| TailInput<PythonMap, 'literal.number.integer.octal', 'integer.octal'>
-	| PythonMap['nodes']['literal.number.integer.octal']
+	| NodeInput<PythonMap, 'literal.number.integer.octal'>
 	| BuildInput<PythonMap, 'literal.number.negative'>
 	| TailInput<PythonMap, 'literal.number.negative', 'negative'>
-	| PythonMap['nodes']['literal.number.negative']
+	| NodeInput<PythonMap, 'literal.number.negative'>
 	| BuildInput<PythonMap, 'literal.string'>
 	| TailInput<PythonMap, 'literal.string', 'string'>
-	| PythonMap['nodes']['literal.string']
+	| NodeInput<PythonMap, 'literal.string'>
 	| BuildInput<PythonMap, 'literal.string.bytes'>
 	| TailInput<PythonMap, 'literal.string.bytes', 'bytes'>
-	| PythonMap['nodes']['literal.string.bytes']
+	| NodeInput<PythonMap, 'literal.string.bytes'>
 	| BuildInput<PythonMap, 'literal.string.bytes.multiline'>
 	| TailInput<PythonMap, 'literal.string.bytes.multiline', 'bytes.multiline'>
-	| PythonMap['nodes']['literal.string.bytes.multiline']
+	| NodeInput<PythonMap, 'literal.string.bytes.multiline'>
 	| BuildInput<PythonMap, 'literal.string.bytes.raw'>
 	| TailInput<PythonMap, 'literal.string.bytes.raw', 'bytes.raw'>
-	| PythonMap['nodes']['literal.string.bytes.raw']
+	| NodeInput<PythonMap, 'literal.string.bytes.raw'>
 	| BuildInput<PythonMap, 'literal.string.bytes.raw.multiline'>
 	| TailInput<PythonMap, 'literal.string.bytes.raw.multiline', 'bytes.raw.multiline'>
-	| PythonMap['nodes']['literal.string.bytes.raw.multiline']
+	| NodeInput<PythonMap, 'literal.string.bytes.raw.multiline'>
 	| ArmInput<BuildInput<PythonMap, 'literal.string.concatenated'>, literal_string_concatenated$Slots>
 	| ArmInput<TailInput<PythonMap, 'literal.string.concatenated', 'concatenated'>, literal_string_concatenated$Slots>
-	| PythonMap['nodes']['literal.string.concatenated']
+	| NodeInput<PythonMap, 'literal.string.concatenated'>
 	| ArmInput<BuildInput<PythonMap, 'literal.string.interpolated'>, literal_string_interpolated$Slots>
 	| ArmInput<TailInput<PythonMap, 'literal.string.interpolated', 'interpolated'>, literal_string_interpolated$Slots>
-	| PythonMap['nodes']['literal.string.interpolated']
+	| NodeInput<PythonMap, 'literal.string.interpolated'>
 	| ArmInput<BuildInput<PythonMap, 'literal.string.interpolated.deferred'>, literal_string_interpolated_deferred$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'literal.string.interpolated.deferred', 'deferred'>,
 			literal_string_interpolated_deferred$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.deferred']
+	| NodeInput<PythonMap, 'literal.string.interpolated.deferred'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.deferred.multiline'>,
 			literal_string_interpolated_deferred_multiline$Slots
@@ -7379,7 +7393,7 @@ type _I43 =
 			TailInput<PythonMap, 'literal.string.interpolated.deferred.multiline', 'deferred.multiline'>,
 			literal_string_interpolated_deferred_multiline$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.deferred.multiline']
+	| NodeInput<PythonMap, 'literal.string.interpolated.deferred.multiline'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.deferred.raw'>,
 			literal_string_interpolated_deferred_raw$Slots
@@ -7388,7 +7402,7 @@ type _I43 =
 			TailInput<PythonMap, 'literal.string.interpolated.deferred.raw', 'deferred.raw'>,
 			literal_string_interpolated_deferred_raw$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.deferred.raw']
+	| NodeInput<PythonMap, 'literal.string.interpolated.deferred.raw'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.deferred.raw.multiline'>,
 			literal_string_interpolated_deferred_raw_multiline$Slots
@@ -7397,7 +7411,7 @@ type _I43 =
 			TailInput<PythonMap, 'literal.string.interpolated.deferred.raw.multiline', 'deferred.raw.multiline'>,
 			literal_string_interpolated_deferred_raw_multiline$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.deferred.raw.multiline']
+	| NodeInput<PythonMap, 'literal.string.interpolated.deferred.raw.multiline'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.multiline'>,
 			literal_string_interpolated_multiline$Slots
@@ -7406,13 +7420,13 @@ type _I43 =
 			TailInput<PythonMap, 'literal.string.interpolated.multiline', 'interpolated.multiline'>,
 			literal_string_interpolated_multiline$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.multiline']
+	| NodeInput<PythonMap, 'literal.string.interpolated.multiline'>
 	| ArmInput<BuildInput<PythonMap, 'literal.string.interpolated.raw'>, literal_string_interpolated_raw$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'literal.string.interpolated.raw', 'interpolated.raw'>,
 			literal_string_interpolated_raw$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.raw']
+	| NodeInput<PythonMap, 'literal.string.interpolated.raw'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.raw.multiline'>,
 			literal_string_interpolated_raw_multiline$Slots
@@ -7421,43 +7435,43 @@ type _I43 =
 			TailInput<PythonMap, 'literal.string.interpolated.raw.multiline', 'interpolated.raw.multiline'>,
 			literal_string_interpolated_raw_multiline$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.raw.multiline']
+	| NodeInput<PythonMap, 'literal.string.interpolated.raw.multiline'>
 	| BuildInput<PythonMap, 'literal.string.multiline'>
 	| TailInput<PythonMap, 'literal.string.multiline', 'string.multiline'>
-	| PythonMap['nodes']['literal.string.multiline']
+	| NodeInput<PythonMap, 'literal.string.multiline'>
 	| BuildInput<PythonMap, 'literal.string.raw'>
 	| TailInput<PythonMap, 'literal.string.raw', 'string.raw'>
-	| PythonMap['nodes']['literal.string.raw']
+	| NodeInput<PythonMap, 'literal.string.raw'>
 	| BuildInput<PythonMap, 'literal.string.raw.multiline'>
 	| TailInput<PythonMap, 'literal.string.raw.multiline', 'string.raw.multiline'>
-	| PythonMap['nodes']['literal.string.raw.multiline']
+	| NodeInput<PythonMap, 'literal.string.raw.multiline'>
 	| BuildInput<PythonMap, 'literal.string.unicode'>
 	| TailInput<PythonMap, 'literal.string.unicode', 'unicode'>
-	| PythonMap['nodes']['literal.string.unicode']
+	| NodeInput<PythonMap, 'literal.string.unicode'>
 	| ArmInput<BuildInput<PythonMap, 'pattern.declaration.variable'>, pattern_declaration_variable$Slots>
 	| ArmInput<TailInput<PythonMap, 'pattern.declaration.variable', 'variable'>, pattern_declaration_variable$Slots>
-	| PythonMap['nodes']['pattern.declaration.variable']
+	| NodeInput<PythonMap, 'pattern.declaration.variable'>
 	| ArmInput<BuildInput<PythonMap, 'pattern.element.struct.field'>, pattern_element_struct_field$Slots>
 	| ArmInput<TailInput<PythonMap, 'pattern.element.struct.field', 'field'>, pattern_element_struct_field$Slots>
-	| PythonMap['nodes']['pattern.element.struct.field']
+	| NodeInput<PythonMap, 'pattern.element.struct.field'>
 	| BuildInput<PythonMap, 'pattern.expression.binary.arithmetic.add'>
 	| TailInput<PythonMap, 'pattern.expression.binary.arithmetic.add', 'add'>
-	| PythonMap['nodes']['pattern.expression.binary.arithmetic.add']
+	| NodeInput<PythonMap, 'pattern.expression.binary.arithmetic.add'>
 	| BuildInput<PythonMap, 'pattern.expression.binary.arithmetic.subtract'>
 	| TailInput<PythonMap, 'pattern.expression.binary.arithmetic.subtract', 'subtract'>
-	| PythonMap['nodes']['pattern.expression.binary.arithmetic.subtract']
+	| NodeInput<PythonMap, 'pattern.expression.binary.arithmetic.subtract'>
 	| ArmInput<BuildInput<PythonMap, 'pattern.expression.binary.logical.or'>, pattern_expression_binary_logical_or$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'pattern.expression.binary.logical.or', 'or'>,
 			pattern_expression_binary_logical_or$Slots
 	  >
-	| PythonMap['nodes']['pattern.expression.binary.logical.or']
+	| NodeInput<PythonMap, 'pattern.expression.binary.logical.or'>
 	| ArmInput<BuildInput<PythonMap, 'pattern.expression.call.construct'>, pattern_expression_call_construct$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'pattern.expression.call.construct', 'construct'>,
 			pattern_expression_call_construct$Slots
 	  >
-	| PythonMap['nodes']['pattern.expression.call.construct']
+	| NodeInput<PythonMap, 'pattern.expression.call.construct'>
 	| ArmInput<
 			BuildInput<PythonMap, 'pattern.expression.collection.list', 'case_list_pattern'>,
 			pattern_expression_collection_list$323$Slots
@@ -7466,10 +7480,10 @@ type _I43 =
 			TailInput<PythonMap, 'pattern.expression.collection.list', 'list', 'case_list_pattern'>,
 			pattern_expression_collection_list$323$Slots
 	  >
-	| PythonMap['nodes']['pattern.expression.collection.list']
+	| NodeInput<PythonMap, 'pattern.expression.collection.list'>
 	| ArmInput<BuildInput<PythonMap, 'pattern.expression.collection.map'>, pattern_expression_collection_map$Slots>
 	| ArmInput<TailInput<PythonMap, 'pattern.expression.collection.map', 'map'>, pattern_expression_collection_map$Slots>
-	| PythonMap['nodes']['pattern.expression.collection.map']
+	| NodeInput<PythonMap, 'pattern.expression.collection.map'>
 	| ArmInput<
 			BuildInput<PythonMap, 'pattern.expression.collection.tuple', 'case_tuple_pattern'>,
 			pattern_expression_collection_tuple$324$Slots
@@ -7478,7 +7492,7 @@ type _I43 =
 			TailInput<PythonMap, 'pattern.expression.collection.tuple', 'tuple', 'case_tuple_pattern'>,
 			pattern_expression_collection_tuple$324$Slots
 	  >
-	| PythonMap['nodes']['pattern.expression.collection.tuple']
+	| NodeInput<PythonMap, 'pattern.expression.collection.tuple'>
 	| ArmInput<
 			BuildInput<PythonMap, 'pattern.expression.parenthesized', 'case_parenthesized_pattern'>,
 			pattern_expression_parenthesized$Slots
@@ -7487,7 +7501,7 @@ type _I43 =
 			TailInput<PythonMap, 'pattern.expression.parenthesized', 'parenthesized', 'case_parenthesized_pattern'>,
 			pattern_expression_parenthesized$Slots
 	  >
-	| PythonMap['nodes']['pattern.expression.parenthesized'];
+	| NodeInput<PythonMap, 'pattern.expression.parenthesized'>;
 type _I44 =
 	| bigint
 	| false
@@ -7500,79 +7514,79 @@ type _I44 =
 	  >
 	| BuildInput<PythonMap, 'literal.boolean.false'>
 	| TailInput<PythonMap, 'literal.boolean.false', 'false'>
-	| PythonMap['nodes']['literal.boolean.false']
+	| NodeInput<PythonMap, 'literal.boolean.false'>
 	| BuildInput<PythonMap, 'literal.boolean.true'>
 	| TailInput<PythonMap, 'literal.boolean.true', 'true'>
-	| PythonMap['nodes']['literal.boolean.true']
+	| NodeInput<PythonMap, 'literal.boolean.true'>
 	| BuildInput<PythonMap, 'literal.null'>
 	| TailInput<PythonMap, 'literal.null', 'null'>
-	| PythonMap['nodes']['literal.null']
+	| NodeInput<PythonMap, 'literal.null'>
 	| BuildInput<PythonMap, 'literal.number.float'>
 	| TailInput<PythonMap, 'literal.number.float', 'float'>
-	| PythonMap['nodes']['literal.number.float']
+	| NodeInput<PythonMap, 'literal.number.float'>
 	| BuildInput<PythonMap, 'literal.number.float.leading_point'>
 	| TailInput<PythonMap, 'literal.number.float.leading_point', 'leading_point'>
-	| PythonMap['nodes']['literal.number.float.leading_point']
+	| NodeInput<PythonMap, 'literal.number.float.leading_point'>
 	| BuildInput<PythonMap, 'literal.number.float.scientific'>
 	| TailInput<PythonMap, 'literal.number.float.scientific', 'scientific'>
-	| PythonMap['nodes']['literal.number.float.scientific']
+	| NodeInput<PythonMap, 'literal.number.float.scientific'>
 	| StructureInput<PythonMap, 'literal.number.integer'>
 	| TailInput<PythonMap, 'literal.number.integer', 'integer'>
-	| PythonMap['nodes']['literal.number.integer']
+	| NodeInput<PythonMap, 'literal.number.integer'>
 	| BuildInput<PythonMap, 'literal.number.integer.big'>
 	| TailInput<PythonMap, 'literal.number.integer.big', 'big'>
-	| PythonMap['nodes']['literal.number.integer.big']
+	| NodeInput<PythonMap, 'literal.number.integer.big'>
 	| BuildInput<PythonMap, 'literal.number.integer.big.binary'>
 	| TailInput<PythonMap, 'literal.number.integer.big.binary', 'big.binary'>
-	| PythonMap['nodes']['literal.number.integer.big.binary']
+	| NodeInput<PythonMap, 'literal.number.integer.big.binary'>
 	| BuildInput<PythonMap, 'literal.number.integer.big.hex'>
 	| TailInput<PythonMap, 'literal.number.integer.big.hex', 'big.hex'>
-	| PythonMap['nodes']['literal.number.integer.big.hex']
+	| NodeInput<PythonMap, 'literal.number.integer.big.hex'>
 	| BuildInput<PythonMap, 'literal.number.integer.big.octal'>
 	| TailInput<PythonMap, 'literal.number.integer.big.octal', 'big.octal'>
-	| PythonMap['nodes']['literal.number.integer.big.octal']
+	| NodeInput<PythonMap, 'literal.number.integer.big.octal'>
 	| BuildInput<PythonMap, 'literal.number.integer.binary'>
 	| TailInput<PythonMap, 'literal.number.integer.binary', 'integer.binary'>
-	| PythonMap['nodes']['literal.number.integer.binary']
+	| NodeInput<PythonMap, 'literal.number.integer.binary'>
 	| BuildInput<PythonMap, 'literal.number.integer.hex'>
 	| TailInput<PythonMap, 'literal.number.integer.hex', 'integer.hex'>
-	| PythonMap['nodes']['literal.number.integer.hex']
+	| NodeInput<PythonMap, 'literal.number.integer.hex'>
 	| BuildInput<PythonMap, 'literal.number.integer.imaginary'>
 	| TailInput<PythonMap, 'literal.number.integer.imaginary', 'imaginary'>
-	| PythonMap['nodes']['literal.number.integer.imaginary']
+	| NodeInput<PythonMap, 'literal.number.integer.imaginary'>
 	| BuildInput<PythonMap, 'literal.number.integer.octal'>
 	| TailInput<PythonMap, 'literal.number.integer.octal', 'integer.octal'>
-	| PythonMap['nodes']['literal.number.integer.octal']
+	| NodeInput<PythonMap, 'literal.number.integer.octal'>
 	| BuildInput<PythonMap, 'literal.number.negative'>
 	| TailInput<PythonMap, 'literal.number.negative', 'negative'>
-	| PythonMap['nodes']['literal.number.negative']
+	| NodeInput<PythonMap, 'literal.number.negative'>
 	| BuildInput<PythonMap, 'literal.string'>
 	| TailInput<PythonMap, 'literal.string', 'string'>
-	| PythonMap['nodes']['literal.string']
+	| NodeInput<PythonMap, 'literal.string'>
 	| BuildInput<PythonMap, 'literal.string.bytes'>
 	| TailInput<PythonMap, 'literal.string.bytes', 'bytes'>
-	| PythonMap['nodes']['literal.string.bytes']
+	| NodeInput<PythonMap, 'literal.string.bytes'>
 	| BuildInput<PythonMap, 'literal.string.bytes.multiline'>
 	| TailInput<PythonMap, 'literal.string.bytes.multiline', 'bytes.multiline'>
-	| PythonMap['nodes']['literal.string.bytes.multiline']
+	| NodeInput<PythonMap, 'literal.string.bytes.multiline'>
 	| BuildInput<PythonMap, 'literal.string.bytes.raw'>
 	| TailInput<PythonMap, 'literal.string.bytes.raw', 'bytes.raw'>
-	| PythonMap['nodes']['literal.string.bytes.raw']
+	| NodeInput<PythonMap, 'literal.string.bytes.raw'>
 	| BuildInput<PythonMap, 'literal.string.bytes.raw.multiline'>
 	| TailInput<PythonMap, 'literal.string.bytes.raw.multiline', 'bytes.raw.multiline'>
-	| PythonMap['nodes']['literal.string.bytes.raw.multiline']
+	| NodeInput<PythonMap, 'literal.string.bytes.raw.multiline'>
 	| ArmInput<BuildInput<PythonMap, 'literal.string.concatenated'>, literal_string_concatenated$Slots>
 	| ArmInput<TailInput<PythonMap, 'literal.string.concatenated', 'concatenated'>, literal_string_concatenated$Slots>
-	| PythonMap['nodes']['literal.string.concatenated']
+	| NodeInput<PythonMap, 'literal.string.concatenated'>
 	| ArmInput<BuildInput<PythonMap, 'literal.string.interpolated'>, literal_string_interpolated$Slots>
 	| ArmInput<TailInput<PythonMap, 'literal.string.interpolated', 'interpolated'>, literal_string_interpolated$Slots>
-	| PythonMap['nodes']['literal.string.interpolated']
+	| NodeInput<PythonMap, 'literal.string.interpolated'>
 	| ArmInput<BuildInput<PythonMap, 'literal.string.interpolated.deferred'>, literal_string_interpolated_deferred$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'literal.string.interpolated.deferred', 'deferred'>,
 			literal_string_interpolated_deferred$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.deferred']
+	| NodeInput<PythonMap, 'literal.string.interpolated.deferred'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.deferred.multiline'>,
 			literal_string_interpolated_deferred_multiline$Slots
@@ -7581,7 +7595,7 @@ type _I44 =
 			TailInput<PythonMap, 'literal.string.interpolated.deferred.multiline', 'deferred.multiline'>,
 			literal_string_interpolated_deferred_multiline$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.deferred.multiline']
+	| NodeInput<PythonMap, 'literal.string.interpolated.deferred.multiline'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.deferred.raw'>,
 			literal_string_interpolated_deferred_raw$Slots
@@ -7590,7 +7604,7 @@ type _I44 =
 			TailInput<PythonMap, 'literal.string.interpolated.deferred.raw', 'deferred.raw'>,
 			literal_string_interpolated_deferred_raw$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.deferred.raw']
+	| NodeInput<PythonMap, 'literal.string.interpolated.deferred.raw'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.deferred.raw.multiline'>,
 			literal_string_interpolated_deferred_raw_multiline$Slots
@@ -7599,7 +7613,7 @@ type _I44 =
 			TailInput<PythonMap, 'literal.string.interpolated.deferred.raw.multiline', 'deferred.raw.multiline'>,
 			literal_string_interpolated_deferred_raw_multiline$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.deferred.raw.multiline']
+	| NodeInput<PythonMap, 'literal.string.interpolated.deferred.raw.multiline'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.multiline'>,
 			literal_string_interpolated_multiline$Slots
@@ -7608,13 +7622,13 @@ type _I44 =
 			TailInput<PythonMap, 'literal.string.interpolated.multiline', 'interpolated.multiline'>,
 			literal_string_interpolated_multiline$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.multiline']
+	| NodeInput<PythonMap, 'literal.string.interpolated.multiline'>
 	| ArmInput<BuildInput<PythonMap, 'literal.string.interpolated.raw'>, literal_string_interpolated_raw$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'literal.string.interpolated.raw', 'interpolated.raw'>,
 			literal_string_interpolated_raw$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.raw']
+	| NodeInput<PythonMap, 'literal.string.interpolated.raw'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.raw.multiline'>,
 			literal_string_interpolated_raw_multiline$Slots
@@ -7623,54 +7637,54 @@ type _I44 =
 			TailInput<PythonMap, 'literal.string.interpolated.raw.multiline', 'interpolated.raw.multiline'>,
 			literal_string_interpolated_raw_multiline$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.raw.multiline']
+	| NodeInput<PythonMap, 'literal.string.interpolated.raw.multiline'>
 	| BuildInput<PythonMap, 'literal.string.multiline'>
 	| TailInput<PythonMap, 'literal.string.multiline', 'string.multiline'>
-	| PythonMap['nodes']['literal.string.multiline']
+	| NodeInput<PythonMap, 'literal.string.multiline'>
 	| BuildInput<PythonMap, 'literal.string.raw'>
 	| TailInput<PythonMap, 'literal.string.raw', 'string.raw'>
-	| PythonMap['nodes']['literal.string.raw']
+	| NodeInput<PythonMap, 'literal.string.raw'>
 	| BuildInput<PythonMap, 'literal.string.raw.multiline'>
 	| TailInput<PythonMap, 'literal.string.raw.multiline', 'string.raw.multiline'>
-	| PythonMap['nodes']['literal.string.raw.multiline']
+	| NodeInput<PythonMap, 'literal.string.raw.multiline'>
 	| BuildInput<PythonMap, 'literal.string.unicode'>
 	| TailInput<PythonMap, 'literal.string.unicode', 'unicode'>
-	| PythonMap['nodes']['literal.string.unicode']
+	| NodeInput<PythonMap, 'literal.string.unicode'>
 	| BuildInput<PythonMap, 'pattern.expression.binary.arithmetic.add'>
 	| TailInput<PythonMap, 'pattern.expression.binary.arithmetic.add', 'add'>
-	| PythonMap['nodes']['pattern.expression.binary.arithmetic.add']
+	| NodeInput<PythonMap, 'pattern.expression.binary.arithmetic.add'>
 	| BuildInput<PythonMap, 'pattern.expression.binary.arithmetic.subtract'>
 	| TailInput<PythonMap, 'pattern.expression.binary.arithmetic.subtract', 'subtract'>
-	| PythonMap['nodes']['pattern.expression.binary.arithmetic.subtract'];
+	| NodeInput<PythonMap, 'pattern.expression.binary.arithmetic.subtract'>;
 type _I45 =
 	| '_'
 	| Text<PythonMap, 'identifier.simple'>
 	| ArmInput<BuildInput<PythonMap, 'expression.member'>, expression_member$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.member', 'member'>, expression_member$Slots>
-	| PythonMap['nodes']['expression.member']
+	| NodeInput<PythonMap, 'expression.member'>
 	| ArmInput<BuildInput<PythonMap, 'expression.subscript'>, expression_subscript$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
-	| PythonMap['nodes']['expression.subscript']
+	| NodeInput<PythonMap, 'expression.subscript'>
 	| BuildInput<PythonMap, 'identifier.simple'>
 	| TailInput<PythonMap, 'identifier.simple', 'simple' | 'identifier'>
-	| PythonMap['nodes']['identifier.simple'];
+	| NodeInput<PythonMap, 'identifier.simple'>;
 type _I46 =
 	| '_'
 	| Text<PythonMap, 'identifier.simple'>
 	| BuildInput<PythonMap, 'identifier.simple'>
 	| TailInput<PythonMap, 'identifier.simple', 'simple' | 'identifier'>
-	| PythonMap['nodes']['identifier.simple'];
+	| NodeInput<PythonMap, 'identifier.simple'>;
 type _I47 =
 	| Text<PythonMap, 'identifier.simple'>
 	| ArmInput<BuildInput<PythonMap, 'expression.member'>, expression_member$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.member', 'member'>, expression_member$Slots>
-	| PythonMap['nodes']['expression.member']
+	| NodeInput<PythonMap, 'expression.member'>
 	| ArmInput<BuildInput<PythonMap, 'expression.subscript'>, expression_subscript$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
-	| PythonMap['nodes']['expression.subscript']
+	| NodeInput<PythonMap, 'expression.subscript'>
 	| BuildInput<PythonMap, 'identifier.simple'>
 	| TailInput<PythonMap, 'identifier.simple', 'simple' | 'identifier'>
-	| PythonMap['nodes']['identifier.simple'];
+	| NodeInput<PythonMap, 'identifier.simple'>;
 type _I48 =
 	| '_'
 	| Text<PythonMap, 'pattern.wildcard'>
@@ -7680,82 +7694,82 @@ type _I48 =
 	| true
 	| ArmInput<BuildInput<PythonMap, 'identifier.qualified', 'dotted_name'>, identifier_qualified$Slots>
 	| ArmInput<TailInput<PythonMap, 'identifier.qualified', 'qualified', 'dotted_name'>, identifier_qualified$Slots>
-	| PythonMap['nodes']['identifier.qualified']
+	| NodeInput<PythonMap, 'identifier.qualified'>
 	| BuildInput<PythonMap, 'literal.boolean.false'>
 	| TailInput<PythonMap, 'literal.boolean.false', 'false'>
-	| PythonMap['nodes']['literal.boolean.false']
+	| NodeInput<PythonMap, 'literal.boolean.false'>
 	| BuildInput<PythonMap, 'literal.boolean.true'>
 	| TailInput<PythonMap, 'literal.boolean.true', 'true'>
-	| PythonMap['nodes']['literal.boolean.true']
+	| NodeInput<PythonMap, 'literal.boolean.true'>
 	| BuildInput<PythonMap, 'literal.null'>
 	| TailInput<PythonMap, 'literal.null', 'null'>
-	| PythonMap['nodes']['literal.null']
+	| NodeInput<PythonMap, 'literal.null'>
 	| BuildInput<PythonMap, 'literal.number.float'>
 	| TailInput<PythonMap, 'literal.number.float', 'float'>
-	| PythonMap['nodes']['literal.number.float']
+	| NodeInput<PythonMap, 'literal.number.float'>
 	| BuildInput<PythonMap, 'literal.number.float.leading_point'>
 	| TailInput<PythonMap, 'literal.number.float.leading_point', 'leading_point'>
-	| PythonMap['nodes']['literal.number.float.leading_point']
+	| NodeInput<PythonMap, 'literal.number.float.leading_point'>
 	| BuildInput<PythonMap, 'literal.number.float.scientific'>
 	| TailInput<PythonMap, 'literal.number.float.scientific', 'scientific'>
-	| PythonMap['nodes']['literal.number.float.scientific']
+	| NodeInput<PythonMap, 'literal.number.float.scientific'>
 	| StructureInput<PythonMap, 'literal.number.integer'>
 	| TailInput<PythonMap, 'literal.number.integer', 'integer'>
-	| PythonMap['nodes']['literal.number.integer']
+	| NodeInput<PythonMap, 'literal.number.integer'>
 	| BuildInput<PythonMap, 'literal.number.integer.big'>
 	| TailInput<PythonMap, 'literal.number.integer.big', 'big'>
-	| PythonMap['nodes']['literal.number.integer.big']
+	| NodeInput<PythonMap, 'literal.number.integer.big'>
 	| BuildInput<PythonMap, 'literal.number.integer.big.binary'>
 	| TailInput<PythonMap, 'literal.number.integer.big.binary', 'big.binary'>
-	| PythonMap['nodes']['literal.number.integer.big.binary']
+	| NodeInput<PythonMap, 'literal.number.integer.big.binary'>
 	| BuildInput<PythonMap, 'literal.number.integer.big.hex'>
 	| TailInput<PythonMap, 'literal.number.integer.big.hex', 'big.hex'>
-	| PythonMap['nodes']['literal.number.integer.big.hex']
+	| NodeInput<PythonMap, 'literal.number.integer.big.hex'>
 	| BuildInput<PythonMap, 'literal.number.integer.big.octal'>
 	| TailInput<PythonMap, 'literal.number.integer.big.octal', 'big.octal'>
-	| PythonMap['nodes']['literal.number.integer.big.octal']
+	| NodeInput<PythonMap, 'literal.number.integer.big.octal'>
 	| BuildInput<PythonMap, 'literal.number.integer.binary'>
 	| TailInput<PythonMap, 'literal.number.integer.binary', 'integer.binary'>
-	| PythonMap['nodes']['literal.number.integer.binary']
+	| NodeInput<PythonMap, 'literal.number.integer.binary'>
 	| BuildInput<PythonMap, 'literal.number.integer.hex'>
 	| TailInput<PythonMap, 'literal.number.integer.hex', 'integer.hex'>
-	| PythonMap['nodes']['literal.number.integer.hex']
+	| NodeInput<PythonMap, 'literal.number.integer.hex'>
 	| BuildInput<PythonMap, 'literal.number.integer.imaginary'>
 	| TailInput<PythonMap, 'literal.number.integer.imaginary', 'imaginary'>
-	| PythonMap['nodes']['literal.number.integer.imaginary']
+	| NodeInput<PythonMap, 'literal.number.integer.imaginary'>
 	| BuildInput<PythonMap, 'literal.number.integer.octal'>
 	| TailInput<PythonMap, 'literal.number.integer.octal', 'integer.octal'>
-	| PythonMap['nodes']['literal.number.integer.octal']
+	| NodeInput<PythonMap, 'literal.number.integer.octal'>
 	| BuildInput<PythonMap, 'literal.number.negative'>
 	| TailInput<PythonMap, 'literal.number.negative', 'negative'>
-	| PythonMap['nodes']['literal.number.negative']
+	| NodeInput<PythonMap, 'literal.number.negative'>
 	| BuildInput<PythonMap, 'literal.string'>
 	| TailInput<PythonMap, 'literal.string', 'string'>
-	| PythonMap['nodes']['literal.string']
+	| NodeInput<PythonMap, 'literal.string'>
 	| BuildInput<PythonMap, 'literal.string.bytes'>
 	| TailInput<PythonMap, 'literal.string.bytes', 'bytes'>
-	| PythonMap['nodes']['literal.string.bytes']
+	| NodeInput<PythonMap, 'literal.string.bytes'>
 	| BuildInput<PythonMap, 'literal.string.bytes.multiline'>
 	| TailInput<PythonMap, 'literal.string.bytes.multiline', 'bytes.multiline'>
-	| PythonMap['nodes']['literal.string.bytes.multiline']
+	| NodeInput<PythonMap, 'literal.string.bytes.multiline'>
 	| BuildInput<PythonMap, 'literal.string.bytes.raw'>
 	| TailInput<PythonMap, 'literal.string.bytes.raw', 'bytes.raw'>
-	| PythonMap['nodes']['literal.string.bytes.raw']
+	| NodeInput<PythonMap, 'literal.string.bytes.raw'>
 	| BuildInput<PythonMap, 'literal.string.bytes.raw.multiline'>
 	| TailInput<PythonMap, 'literal.string.bytes.raw.multiline', 'bytes.raw.multiline'>
-	| PythonMap['nodes']['literal.string.bytes.raw.multiline']
+	| NodeInput<PythonMap, 'literal.string.bytes.raw.multiline'>
 	| ArmInput<BuildInput<PythonMap, 'literal.string.concatenated'>, literal_string_concatenated$Slots>
 	| ArmInput<TailInput<PythonMap, 'literal.string.concatenated', 'concatenated'>, literal_string_concatenated$Slots>
-	| PythonMap['nodes']['literal.string.concatenated']
+	| NodeInput<PythonMap, 'literal.string.concatenated'>
 	| ArmInput<BuildInput<PythonMap, 'literal.string.interpolated'>, literal_string_interpolated$Slots>
 	| ArmInput<TailInput<PythonMap, 'literal.string.interpolated', 'interpolated'>, literal_string_interpolated$Slots>
-	| PythonMap['nodes']['literal.string.interpolated']
+	| NodeInput<PythonMap, 'literal.string.interpolated'>
 	| ArmInput<BuildInput<PythonMap, 'literal.string.interpolated.deferred'>, literal_string_interpolated_deferred$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'literal.string.interpolated.deferred', 'deferred'>,
 			literal_string_interpolated_deferred$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.deferred']
+	| NodeInput<PythonMap, 'literal.string.interpolated.deferred'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.deferred.multiline'>,
 			literal_string_interpolated_deferred_multiline$Slots
@@ -7764,7 +7778,7 @@ type _I48 =
 			TailInput<PythonMap, 'literal.string.interpolated.deferred.multiline', 'deferred.multiline'>,
 			literal_string_interpolated_deferred_multiline$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.deferred.multiline']
+	| NodeInput<PythonMap, 'literal.string.interpolated.deferred.multiline'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.deferred.raw'>,
 			literal_string_interpolated_deferred_raw$Slots
@@ -7773,7 +7787,7 @@ type _I48 =
 			TailInput<PythonMap, 'literal.string.interpolated.deferred.raw', 'deferred.raw'>,
 			literal_string_interpolated_deferred_raw$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.deferred.raw']
+	| NodeInput<PythonMap, 'literal.string.interpolated.deferred.raw'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.deferred.raw.multiline'>,
 			literal_string_interpolated_deferred_raw_multiline$Slots
@@ -7782,7 +7796,7 @@ type _I48 =
 			TailInput<PythonMap, 'literal.string.interpolated.deferred.raw.multiline', 'deferred.raw.multiline'>,
 			literal_string_interpolated_deferred_raw_multiline$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.deferred.raw.multiline']
+	| NodeInput<PythonMap, 'literal.string.interpolated.deferred.raw.multiline'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.multiline'>,
 			literal_string_interpolated_multiline$Slots
@@ -7791,13 +7805,13 @@ type _I48 =
 			TailInput<PythonMap, 'literal.string.interpolated.multiline', 'interpolated.multiline'>,
 			literal_string_interpolated_multiline$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.multiline']
+	| NodeInput<PythonMap, 'literal.string.interpolated.multiline'>
 	| ArmInput<BuildInput<PythonMap, 'literal.string.interpolated.raw'>, literal_string_interpolated_raw$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'literal.string.interpolated.raw', 'interpolated.raw'>,
 			literal_string_interpolated_raw$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.raw']
+	| NodeInput<PythonMap, 'literal.string.interpolated.raw'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.raw.multiline'>,
 			literal_string_interpolated_raw_multiline$Slots
@@ -7806,37 +7820,37 @@ type _I48 =
 			TailInput<PythonMap, 'literal.string.interpolated.raw.multiline', 'interpolated.raw.multiline'>,
 			literal_string_interpolated_raw_multiline$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.raw.multiline']
+	| NodeInput<PythonMap, 'literal.string.interpolated.raw.multiline'>
 	| BuildInput<PythonMap, 'literal.string.multiline'>
 	| TailInput<PythonMap, 'literal.string.multiline', 'string.multiline'>
-	| PythonMap['nodes']['literal.string.multiline']
+	| NodeInput<PythonMap, 'literal.string.multiline'>
 	| BuildInput<PythonMap, 'literal.string.raw'>
 	| TailInput<PythonMap, 'literal.string.raw', 'string.raw'>
-	| PythonMap['nodes']['literal.string.raw']
+	| NodeInput<PythonMap, 'literal.string.raw'>
 	| BuildInput<PythonMap, 'literal.string.raw.multiline'>
 	| TailInput<PythonMap, 'literal.string.raw.multiline', 'string.raw.multiline'>
-	| PythonMap['nodes']['literal.string.raw.multiline']
+	| NodeInput<PythonMap, 'literal.string.raw.multiline'>
 	| BuildInput<PythonMap, 'literal.string.unicode'>
 	| TailInput<PythonMap, 'literal.string.unicode', 'unicode'>
-	| PythonMap['nodes']['literal.string.unicode']
+	| NodeInput<PythonMap, 'literal.string.unicode'>
 	| BuildInput<PythonMap, 'pattern.expression.binary.arithmetic.add'>
 	| TailInput<PythonMap, 'pattern.expression.binary.arithmetic.add', 'add'>
-	| PythonMap['nodes']['pattern.expression.binary.arithmetic.add']
+	| NodeInput<PythonMap, 'pattern.expression.binary.arithmetic.add'>
 	| BuildInput<PythonMap, 'pattern.expression.binary.arithmetic.subtract'>
 	| TailInput<PythonMap, 'pattern.expression.binary.arithmetic.subtract', 'subtract'>
-	| PythonMap['nodes']['pattern.expression.binary.arithmetic.subtract']
+	| NodeInput<PythonMap, 'pattern.expression.binary.arithmetic.subtract'>
 	| ArmInput<BuildInput<PythonMap, 'pattern.expression.binary.logical.or'>, pattern_expression_binary_logical_or$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'pattern.expression.binary.logical.or', 'or'>,
 			pattern_expression_binary_logical_or$Slots
 	  >
-	| PythonMap['nodes']['pattern.expression.binary.logical.or']
+	| NodeInput<PythonMap, 'pattern.expression.binary.logical.or'>
 	| ArmInput<BuildInput<PythonMap, 'pattern.expression.call.construct'>, pattern_expression_call_construct$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'pattern.expression.call.construct', 'construct'>,
 			pattern_expression_call_construct$Slots
 	  >
-	| PythonMap['nodes']['pattern.expression.call.construct']
+	| NodeInput<PythonMap, 'pattern.expression.call.construct'>
 	| ArmInput<
 			BuildInput<PythonMap, 'pattern.expression.collection.list', 'case_list_pattern'>,
 			pattern_expression_collection_list$323$Slots
@@ -7845,10 +7859,10 @@ type _I48 =
 			TailInput<PythonMap, 'pattern.expression.collection.list', 'list', 'case_list_pattern'>,
 			pattern_expression_collection_list$323$Slots
 	  >
-	| PythonMap['nodes']['pattern.expression.collection.list']
+	| NodeInput<PythonMap, 'pattern.expression.collection.list'>
 	| ArmInput<BuildInput<PythonMap, 'pattern.expression.collection.map'>, pattern_expression_collection_map$Slots>
 	| ArmInput<TailInput<PythonMap, 'pattern.expression.collection.map', 'map'>, pattern_expression_collection_map$Slots>
-	| PythonMap['nodes']['pattern.expression.collection.map']
+	| NodeInput<PythonMap, 'pattern.expression.collection.map'>
 	| ArmInput<
 			BuildInput<PythonMap, 'pattern.expression.collection.tuple', 'case_tuple_pattern'>,
 			pattern_expression_collection_tuple$324$Slots
@@ -7857,7 +7871,7 @@ type _I48 =
 			TailInput<PythonMap, 'pattern.expression.collection.tuple', 'tuple', 'case_tuple_pattern'>,
 			pattern_expression_collection_tuple$324$Slots
 	  >
-	| PythonMap['nodes']['pattern.expression.collection.tuple']
+	| NodeInput<PythonMap, 'pattern.expression.collection.tuple'>
 	| ArmInput<
 			BuildInput<PythonMap, 'pattern.expression.parenthesized', 'case_parenthesized_pattern'>,
 			pattern_expression_parenthesized$Slots
@@ -7866,7 +7880,7 @@ type _I48 =
 			TailInput<PythonMap, 'pattern.expression.parenthesized', 'parenthesized', 'case_parenthesized_pattern'>,
 			pattern_expression_parenthesized$Slots
 	  >
-	| PythonMap['nodes']['pattern.expression.parenthesized'];
+	| NodeInput<PythonMap, 'pattern.expression.parenthesized'>;
 type _I49 =
 	| '_'
 	| Text<PythonMap, 'pattern.wildcard'>
@@ -7876,82 +7890,82 @@ type _I49 =
 	| true
 	| ArmInput<BuildInput<PythonMap, 'identifier.qualified', 'dotted_name'>, identifier_qualified$Slots>
 	| ArmInput<TailInput<PythonMap, 'identifier.qualified', 'qualified', 'dotted_name'>, identifier_qualified$Slots>
-	| PythonMap['nodes']['identifier.qualified']
+	| NodeInput<PythonMap, 'identifier.qualified'>
 	| BuildInput<PythonMap, 'literal.boolean.false'>
 	| TailInput<PythonMap, 'literal.boolean.false', 'false'>
-	| PythonMap['nodes']['literal.boolean.false']
+	| NodeInput<PythonMap, 'literal.boolean.false'>
 	| BuildInput<PythonMap, 'literal.boolean.true'>
 	| TailInput<PythonMap, 'literal.boolean.true', 'true'>
-	| PythonMap['nodes']['literal.boolean.true']
+	| NodeInput<PythonMap, 'literal.boolean.true'>
 	| BuildInput<PythonMap, 'literal.null'>
 	| TailInput<PythonMap, 'literal.null', 'null'>
-	| PythonMap['nodes']['literal.null']
+	| NodeInput<PythonMap, 'literal.null'>
 	| BuildInput<PythonMap, 'literal.number.float'>
 	| TailInput<PythonMap, 'literal.number.float', 'float'>
-	| PythonMap['nodes']['literal.number.float']
+	| NodeInput<PythonMap, 'literal.number.float'>
 	| BuildInput<PythonMap, 'literal.number.float.leading_point'>
 	| TailInput<PythonMap, 'literal.number.float.leading_point', 'leading_point'>
-	| PythonMap['nodes']['literal.number.float.leading_point']
+	| NodeInput<PythonMap, 'literal.number.float.leading_point'>
 	| BuildInput<PythonMap, 'literal.number.float.scientific'>
 	| TailInput<PythonMap, 'literal.number.float.scientific', 'scientific'>
-	| PythonMap['nodes']['literal.number.float.scientific']
+	| NodeInput<PythonMap, 'literal.number.float.scientific'>
 	| StructureInput<PythonMap, 'literal.number.integer'>
 	| TailInput<PythonMap, 'literal.number.integer', 'integer'>
-	| PythonMap['nodes']['literal.number.integer']
+	| NodeInput<PythonMap, 'literal.number.integer'>
 	| BuildInput<PythonMap, 'literal.number.integer.big'>
 	| TailInput<PythonMap, 'literal.number.integer.big', 'big'>
-	| PythonMap['nodes']['literal.number.integer.big']
+	| NodeInput<PythonMap, 'literal.number.integer.big'>
 	| BuildInput<PythonMap, 'literal.number.integer.big.binary'>
 	| TailInput<PythonMap, 'literal.number.integer.big.binary', 'big.binary'>
-	| PythonMap['nodes']['literal.number.integer.big.binary']
+	| NodeInput<PythonMap, 'literal.number.integer.big.binary'>
 	| BuildInput<PythonMap, 'literal.number.integer.big.hex'>
 	| TailInput<PythonMap, 'literal.number.integer.big.hex', 'big.hex'>
-	| PythonMap['nodes']['literal.number.integer.big.hex']
+	| NodeInput<PythonMap, 'literal.number.integer.big.hex'>
 	| BuildInput<PythonMap, 'literal.number.integer.big.octal'>
 	| TailInput<PythonMap, 'literal.number.integer.big.octal', 'big.octal'>
-	| PythonMap['nodes']['literal.number.integer.big.octal']
+	| NodeInput<PythonMap, 'literal.number.integer.big.octal'>
 	| BuildInput<PythonMap, 'literal.number.integer.binary'>
 	| TailInput<PythonMap, 'literal.number.integer.binary', 'integer.binary'>
-	| PythonMap['nodes']['literal.number.integer.binary']
+	| NodeInput<PythonMap, 'literal.number.integer.binary'>
 	| BuildInput<PythonMap, 'literal.number.integer.hex'>
 	| TailInput<PythonMap, 'literal.number.integer.hex', 'integer.hex'>
-	| PythonMap['nodes']['literal.number.integer.hex']
+	| NodeInput<PythonMap, 'literal.number.integer.hex'>
 	| BuildInput<PythonMap, 'literal.number.integer.imaginary'>
 	| TailInput<PythonMap, 'literal.number.integer.imaginary', 'imaginary'>
-	| PythonMap['nodes']['literal.number.integer.imaginary']
+	| NodeInput<PythonMap, 'literal.number.integer.imaginary'>
 	| BuildInput<PythonMap, 'literal.number.integer.octal'>
 	| TailInput<PythonMap, 'literal.number.integer.octal', 'integer.octal'>
-	| PythonMap['nodes']['literal.number.integer.octal']
+	| NodeInput<PythonMap, 'literal.number.integer.octal'>
 	| BuildInput<PythonMap, 'literal.number.negative'>
 	| TailInput<PythonMap, 'literal.number.negative', 'negative'>
-	| PythonMap['nodes']['literal.number.negative']
+	| NodeInput<PythonMap, 'literal.number.negative'>
 	| BuildInput<PythonMap, 'literal.string'>
 	| TailInput<PythonMap, 'literal.string', 'string'>
-	| PythonMap['nodes']['literal.string']
+	| NodeInput<PythonMap, 'literal.string'>
 	| BuildInput<PythonMap, 'literal.string.bytes'>
 	| TailInput<PythonMap, 'literal.string.bytes', 'bytes'>
-	| PythonMap['nodes']['literal.string.bytes']
+	| NodeInput<PythonMap, 'literal.string.bytes'>
 	| BuildInput<PythonMap, 'literal.string.bytes.multiline'>
 	| TailInput<PythonMap, 'literal.string.bytes.multiline', 'bytes.multiline'>
-	| PythonMap['nodes']['literal.string.bytes.multiline']
+	| NodeInput<PythonMap, 'literal.string.bytes.multiline'>
 	| BuildInput<PythonMap, 'literal.string.bytes.raw'>
 	| TailInput<PythonMap, 'literal.string.bytes.raw', 'bytes.raw'>
-	| PythonMap['nodes']['literal.string.bytes.raw']
+	| NodeInput<PythonMap, 'literal.string.bytes.raw'>
 	| BuildInput<PythonMap, 'literal.string.bytes.raw.multiline'>
 	| TailInput<PythonMap, 'literal.string.bytes.raw.multiline', 'bytes.raw.multiline'>
-	| PythonMap['nodes']['literal.string.bytes.raw.multiline']
+	| NodeInput<PythonMap, 'literal.string.bytes.raw.multiline'>
 	| ArmInput<BuildInput<PythonMap, 'literal.string.concatenated'>, literal_string_concatenated$Slots>
 	| ArmInput<TailInput<PythonMap, 'literal.string.concatenated', 'concatenated'>, literal_string_concatenated$Slots>
-	| PythonMap['nodes']['literal.string.concatenated']
+	| NodeInput<PythonMap, 'literal.string.concatenated'>
 	| ArmInput<BuildInput<PythonMap, 'literal.string.interpolated'>, literal_string_interpolated$Slots>
 	| ArmInput<TailInput<PythonMap, 'literal.string.interpolated', 'interpolated'>, literal_string_interpolated$Slots>
-	| PythonMap['nodes']['literal.string.interpolated']
+	| NodeInput<PythonMap, 'literal.string.interpolated'>
 	| ArmInput<BuildInput<PythonMap, 'literal.string.interpolated.deferred'>, literal_string_interpolated_deferred$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'literal.string.interpolated.deferred', 'deferred'>,
 			literal_string_interpolated_deferred$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.deferred']
+	| NodeInput<PythonMap, 'literal.string.interpolated.deferred'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.deferred.multiline'>,
 			literal_string_interpolated_deferred_multiline$Slots
@@ -7960,7 +7974,7 @@ type _I49 =
 			TailInput<PythonMap, 'literal.string.interpolated.deferred.multiline', 'deferred.multiline'>,
 			literal_string_interpolated_deferred_multiline$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.deferred.multiline']
+	| NodeInput<PythonMap, 'literal.string.interpolated.deferred.multiline'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.deferred.raw'>,
 			literal_string_interpolated_deferred_raw$Slots
@@ -7969,7 +7983,7 @@ type _I49 =
 			TailInput<PythonMap, 'literal.string.interpolated.deferred.raw', 'deferred.raw'>,
 			literal_string_interpolated_deferred_raw$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.deferred.raw']
+	| NodeInput<PythonMap, 'literal.string.interpolated.deferred.raw'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.deferred.raw.multiline'>,
 			literal_string_interpolated_deferred_raw_multiline$Slots
@@ -7978,7 +7992,7 @@ type _I49 =
 			TailInput<PythonMap, 'literal.string.interpolated.deferred.raw.multiline', 'deferred.raw.multiline'>,
 			literal_string_interpolated_deferred_raw_multiline$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.deferred.raw.multiline']
+	| NodeInput<PythonMap, 'literal.string.interpolated.deferred.raw.multiline'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.multiline'>,
 			literal_string_interpolated_multiline$Slots
@@ -7987,13 +8001,13 @@ type _I49 =
 			TailInput<PythonMap, 'literal.string.interpolated.multiline', 'interpolated.multiline'>,
 			literal_string_interpolated_multiline$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.multiline']
+	| NodeInput<PythonMap, 'literal.string.interpolated.multiline'>
 	| ArmInput<BuildInput<PythonMap, 'literal.string.interpolated.raw'>, literal_string_interpolated_raw$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'literal.string.interpolated.raw', 'interpolated.raw'>,
 			literal_string_interpolated_raw$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.raw']
+	| NodeInput<PythonMap, 'literal.string.interpolated.raw'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.raw.multiline'>,
 			literal_string_interpolated_raw_multiline$Slots
@@ -8002,40 +8016,40 @@ type _I49 =
 			TailInput<PythonMap, 'literal.string.interpolated.raw.multiline', 'interpolated.raw.multiline'>,
 			literal_string_interpolated_raw_multiline$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.raw.multiline']
+	| NodeInput<PythonMap, 'literal.string.interpolated.raw.multiline'>
 	| BuildInput<PythonMap, 'literal.string.multiline'>
 	| TailInput<PythonMap, 'literal.string.multiline', 'string.multiline'>
-	| PythonMap['nodes']['literal.string.multiline']
+	| NodeInput<PythonMap, 'literal.string.multiline'>
 	| BuildInput<PythonMap, 'literal.string.raw'>
 	| TailInput<PythonMap, 'literal.string.raw', 'string.raw'>
-	| PythonMap['nodes']['literal.string.raw']
+	| NodeInput<PythonMap, 'literal.string.raw'>
 	| BuildInput<PythonMap, 'literal.string.raw.multiline'>
 	| TailInput<PythonMap, 'literal.string.raw.multiline', 'string.raw.multiline'>
-	| PythonMap['nodes']['literal.string.raw.multiline']
+	| NodeInput<PythonMap, 'literal.string.raw.multiline'>
 	| BuildInput<PythonMap, 'literal.string.unicode'>
 	| TailInput<PythonMap, 'literal.string.unicode', 'unicode'>
-	| PythonMap['nodes']['literal.string.unicode']
+	| NodeInput<PythonMap, 'literal.string.unicode'>
 	| ArmInput<BuildInput<PythonMap, 'pattern.declaration.variable'>, pattern_declaration_variable$Slots>
 	| ArmInput<TailInput<PythonMap, 'pattern.declaration.variable', 'variable'>, pattern_declaration_variable$Slots>
-	| PythonMap['nodes']['pattern.declaration.variable']
+	| NodeInput<PythonMap, 'pattern.declaration.variable'>
 	| BuildInput<PythonMap, 'pattern.expression.binary.arithmetic.add'>
 	| TailInput<PythonMap, 'pattern.expression.binary.arithmetic.add', 'add'>
-	| PythonMap['nodes']['pattern.expression.binary.arithmetic.add']
+	| NodeInput<PythonMap, 'pattern.expression.binary.arithmetic.add'>
 	| BuildInput<PythonMap, 'pattern.expression.binary.arithmetic.subtract'>
 	| TailInput<PythonMap, 'pattern.expression.binary.arithmetic.subtract', 'subtract'>
-	| PythonMap['nodes']['pattern.expression.binary.arithmetic.subtract']
+	| NodeInput<PythonMap, 'pattern.expression.binary.arithmetic.subtract'>
 	| ArmInput<BuildInput<PythonMap, 'pattern.expression.binary.logical.or'>, pattern_expression_binary_logical_or$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'pattern.expression.binary.logical.or', 'or'>,
 			pattern_expression_binary_logical_or$Slots
 	  >
-	| PythonMap['nodes']['pattern.expression.binary.logical.or']
+	| NodeInput<PythonMap, 'pattern.expression.binary.logical.or'>
 	| ArmInput<BuildInput<PythonMap, 'pattern.expression.call.construct'>, pattern_expression_call_construct$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'pattern.expression.call.construct', 'construct'>,
 			pattern_expression_call_construct$Slots
 	  >
-	| PythonMap['nodes']['pattern.expression.call.construct']
+	| NodeInput<PythonMap, 'pattern.expression.call.construct'>
 	| ArmInput<
 			BuildInput<PythonMap, 'pattern.expression.collection.list', 'case_list_pattern'>,
 			pattern_expression_collection_list$323$Slots
@@ -8044,10 +8058,10 @@ type _I49 =
 			TailInput<PythonMap, 'pattern.expression.collection.list', 'list', 'case_list_pattern'>,
 			pattern_expression_collection_list$323$Slots
 	  >
-	| PythonMap['nodes']['pattern.expression.collection.list']
+	| NodeInput<PythonMap, 'pattern.expression.collection.list'>
 	| ArmInput<BuildInput<PythonMap, 'pattern.expression.collection.map'>, pattern_expression_collection_map$Slots>
 	| ArmInput<TailInput<PythonMap, 'pattern.expression.collection.map', 'map'>, pattern_expression_collection_map$Slots>
-	| PythonMap['nodes']['pattern.expression.collection.map']
+	| NodeInput<PythonMap, 'pattern.expression.collection.map'>
 	| ArmInput<
 			BuildInput<PythonMap, 'pattern.expression.collection.tuple', 'case_tuple_pattern'>,
 			pattern_expression_collection_tuple$324$Slots
@@ -8056,7 +8070,7 @@ type _I49 =
 			TailInput<PythonMap, 'pattern.expression.collection.tuple', 'tuple', 'case_tuple_pattern'>,
 			pattern_expression_collection_tuple$324$Slots
 	  >
-	| PythonMap['nodes']['pattern.expression.collection.tuple']
+	| NodeInput<PythonMap, 'pattern.expression.collection.tuple'>
 	| ArmInput<
 			BuildInput<PythonMap, 'pattern.expression.parenthesized', 'case_parenthesized_pattern'>,
 			pattern_expression_parenthesized$Slots
@@ -8065,10 +8079,10 @@ type _I49 =
 			TailInput<PythonMap, 'pattern.expression.parenthesized', 'parenthesized', 'case_parenthesized_pattern'>,
 			pattern_expression_parenthesized$Slots
 	  >
-	| PythonMap['nodes']['pattern.expression.parenthesized'];
+	| NodeInput<PythonMap, 'pattern.expression.parenthesized'>;
 type _I50 =
 	| ArmInput<PathInput<PythonMap, 'pattern.element.struct.field'>, pattern_element_struct_field$Slots>
-	| PythonMap['nodes']['pattern.element.struct.field'];
+	| NodeInput<PythonMap, 'pattern.element.struct.field'>;
 type _I51 =
 	| '_'
 	| Text<PythonMap, 'identifier.simple'>
@@ -8080,13 +8094,13 @@ type _I51 =
 	| true
 	| ArmInput<BuildInput<PythonMap, 'expression.member'>, expression_member$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.member', 'member'>, expression_member$Slots>
-	| PythonMap['nodes']['expression.member']
+	| NodeInput<PythonMap, 'expression.member'>
 	| ArmInput<BuildInput<PythonMap, 'expression.subscript'>, expression_subscript$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
-	| PythonMap['nodes']['expression.subscript']
+	| NodeInput<PythonMap, 'expression.subscript'>
 	| BuildInput<PythonMap, 'identifier.simple'>
 	| TailInput<PythonMap, 'identifier.simple', 'simple' | 'identifier'>
-	| PythonMap['nodes']['identifier.simple']
+	| NodeInput<PythonMap, 'identifier.simple'>
 	| ArmInput<
 			BuildInput<PythonMap, 'pattern.element.spread', 'list_splat_pattern' | 'splat_pattern_list'>,
 			pattern_element_spread$208$Slots
@@ -8103,7 +8117,7 @@ type _I51 =
 			TailInput<PythonMap, 'pattern.expression.collection.list', 'list', 'case_list_pattern' | 'list_pattern'>,
 			pattern_expression_collection_list$205$Slots
 	  >
-	| PythonMap['nodes']['pattern.expression.collection.list']
+	| NodeInput<PythonMap, 'pattern.expression.collection.list'>
 	| ArmInput<
 			BuildInput<PythonMap, 'pattern.expression.collection.tuple', 'case_tuple_pattern' | 'tuple_pattern'>,
 			pattern_expression_collection_tuple$204$Slots
@@ -8112,13 +8126,13 @@ type _I51 =
 			TailInput<PythonMap, 'pattern.expression.collection.tuple', 'tuple', 'case_tuple_pattern' | 'tuple_pattern'>,
 			pattern_expression_collection_tuple$204$Slots
 	  >
-	| PythonMap['nodes']['pattern.expression.collection.tuple']
+	| NodeInput<PythonMap, 'pattern.expression.collection.tuple'>
 	| ArmInput<BuildInput<PythonMap, 'pattern.expression.parenthesized'>, pattern_expression_parenthesized$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'pattern.expression.parenthesized', 'parenthesized'>,
 			pattern_expression_parenthesized$Slots
 	  >
-	| PythonMap['nodes']['pattern.expression.parenthesized']
+	| NodeInput<PythonMap, 'pattern.expression.parenthesized'>
 	| {
 			readonly $path: 'literal.boolean.false';
 			readonly $value: false;
@@ -8170,82 +8184,82 @@ type _I52 =
 	| true
 	| ArmInput<BuildInput<PythonMap, 'identifier.qualified', 'dotted_name'>, identifier_qualified$Slots>
 	| ArmInput<TailInput<PythonMap, 'identifier.qualified', 'qualified', 'dotted_name'>, identifier_qualified$Slots>
-	| PythonMap['nodes']['identifier.qualified']
+	| NodeInput<PythonMap, 'identifier.qualified'>
 	| BuildInput<PythonMap, 'literal.boolean.false'>
 	| TailInput<PythonMap, 'literal.boolean.false', 'false'>
-	| PythonMap['nodes']['literal.boolean.false']
+	| NodeInput<PythonMap, 'literal.boolean.false'>
 	| BuildInput<PythonMap, 'literal.boolean.true'>
 	| TailInput<PythonMap, 'literal.boolean.true', 'true'>
-	| PythonMap['nodes']['literal.boolean.true']
+	| NodeInput<PythonMap, 'literal.boolean.true'>
 	| BuildInput<PythonMap, 'literal.null'>
 	| TailInput<PythonMap, 'literal.null', 'null'>
-	| PythonMap['nodes']['literal.null']
+	| NodeInput<PythonMap, 'literal.null'>
 	| BuildInput<PythonMap, 'literal.number.float'>
 	| TailInput<PythonMap, 'literal.number.float', 'float'>
-	| PythonMap['nodes']['literal.number.float']
+	| NodeInput<PythonMap, 'literal.number.float'>
 	| BuildInput<PythonMap, 'literal.number.float.leading_point'>
 	| TailInput<PythonMap, 'literal.number.float.leading_point', 'leading_point'>
-	| PythonMap['nodes']['literal.number.float.leading_point']
+	| NodeInput<PythonMap, 'literal.number.float.leading_point'>
 	| BuildInput<PythonMap, 'literal.number.float.scientific'>
 	| TailInput<PythonMap, 'literal.number.float.scientific', 'scientific'>
-	| PythonMap['nodes']['literal.number.float.scientific']
+	| NodeInput<PythonMap, 'literal.number.float.scientific'>
 	| BuildInput<PythonMap, 'literal.number.integer'>
 	| TailInput<PythonMap, 'literal.number.integer', 'integer'>
-	| PythonMap['nodes']['literal.number.integer']
+	| NodeInput<PythonMap, 'literal.number.integer'>
 	| BuildInput<PythonMap, 'literal.number.integer.big'>
 	| TailInput<PythonMap, 'literal.number.integer.big', 'big'>
-	| PythonMap['nodes']['literal.number.integer.big']
+	| NodeInput<PythonMap, 'literal.number.integer.big'>
 	| BuildInput<PythonMap, 'literal.number.integer.big.binary'>
 	| TailInput<PythonMap, 'literal.number.integer.big.binary', 'big.binary'>
-	| PythonMap['nodes']['literal.number.integer.big.binary']
+	| NodeInput<PythonMap, 'literal.number.integer.big.binary'>
 	| BuildInput<PythonMap, 'literal.number.integer.big.hex'>
 	| TailInput<PythonMap, 'literal.number.integer.big.hex', 'big.hex'>
-	| PythonMap['nodes']['literal.number.integer.big.hex']
+	| NodeInput<PythonMap, 'literal.number.integer.big.hex'>
 	| BuildInput<PythonMap, 'literal.number.integer.big.octal'>
 	| TailInput<PythonMap, 'literal.number.integer.big.octal', 'big.octal'>
-	| PythonMap['nodes']['literal.number.integer.big.octal']
+	| NodeInput<PythonMap, 'literal.number.integer.big.octal'>
 	| BuildInput<PythonMap, 'literal.number.integer.binary'>
 	| TailInput<PythonMap, 'literal.number.integer.binary', 'integer.binary'>
-	| PythonMap['nodes']['literal.number.integer.binary']
+	| NodeInput<PythonMap, 'literal.number.integer.binary'>
 	| BuildInput<PythonMap, 'literal.number.integer.hex'>
 	| TailInput<PythonMap, 'literal.number.integer.hex', 'integer.hex'>
-	| PythonMap['nodes']['literal.number.integer.hex']
+	| NodeInput<PythonMap, 'literal.number.integer.hex'>
 	| BuildInput<PythonMap, 'literal.number.integer.imaginary'>
 	| TailInput<PythonMap, 'literal.number.integer.imaginary', 'imaginary'>
-	| PythonMap['nodes']['literal.number.integer.imaginary']
+	| NodeInput<PythonMap, 'literal.number.integer.imaginary'>
 	| BuildInput<PythonMap, 'literal.number.integer.octal'>
 	| TailInput<PythonMap, 'literal.number.integer.octal', 'integer.octal'>
-	| PythonMap['nodes']['literal.number.integer.octal']
+	| NodeInput<PythonMap, 'literal.number.integer.octal'>
 	| BuildInput<PythonMap, 'literal.number.negative'>
 	| TailInput<PythonMap, 'literal.number.negative', 'negative'>
-	| PythonMap['nodes']['literal.number.negative']
+	| NodeInput<PythonMap, 'literal.number.negative'>
 	| BuildInput<PythonMap, 'literal.string'>
 	| TailInput<PythonMap, 'literal.string', 'string'>
-	| PythonMap['nodes']['literal.string']
+	| NodeInput<PythonMap, 'literal.string'>
 	| BuildInput<PythonMap, 'literal.string.bytes'>
 	| TailInput<PythonMap, 'literal.string.bytes', 'bytes'>
-	| PythonMap['nodes']['literal.string.bytes']
+	| NodeInput<PythonMap, 'literal.string.bytes'>
 	| BuildInput<PythonMap, 'literal.string.bytes.multiline'>
 	| TailInput<PythonMap, 'literal.string.bytes.multiline', 'bytes.multiline'>
-	| PythonMap['nodes']['literal.string.bytes.multiline']
+	| NodeInput<PythonMap, 'literal.string.bytes.multiline'>
 	| BuildInput<PythonMap, 'literal.string.bytes.raw'>
 	| TailInput<PythonMap, 'literal.string.bytes.raw', 'bytes.raw'>
-	| PythonMap['nodes']['literal.string.bytes.raw']
+	| NodeInput<PythonMap, 'literal.string.bytes.raw'>
 	| BuildInput<PythonMap, 'literal.string.bytes.raw.multiline'>
 	| TailInput<PythonMap, 'literal.string.bytes.raw.multiline', 'bytes.raw.multiline'>
-	| PythonMap['nodes']['literal.string.bytes.raw.multiline']
+	| NodeInput<PythonMap, 'literal.string.bytes.raw.multiline'>
 	| ArmInput<BuildInput<PythonMap, 'literal.string.concatenated'>, literal_string_concatenated$Slots>
 	| ArmInput<TailInput<PythonMap, 'literal.string.concatenated', 'concatenated'>, literal_string_concatenated$Slots>
-	| PythonMap['nodes']['literal.string.concatenated']
+	| NodeInput<PythonMap, 'literal.string.concatenated'>
 	| ArmInput<BuildInput<PythonMap, 'literal.string.interpolated'>, literal_string_interpolated$Slots>
 	| ArmInput<TailInput<PythonMap, 'literal.string.interpolated', 'interpolated'>, literal_string_interpolated$Slots>
-	| PythonMap['nodes']['literal.string.interpolated']
+	| NodeInput<PythonMap, 'literal.string.interpolated'>
 	| ArmInput<BuildInput<PythonMap, 'literal.string.interpolated.deferred'>, literal_string_interpolated_deferred$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'literal.string.interpolated.deferred', 'deferred'>,
 			literal_string_interpolated_deferred$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.deferred']
+	| NodeInput<PythonMap, 'literal.string.interpolated.deferred'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.deferred.multiline'>,
 			literal_string_interpolated_deferred_multiline$Slots
@@ -8254,7 +8268,7 @@ type _I52 =
 			TailInput<PythonMap, 'literal.string.interpolated.deferred.multiline', 'deferred.multiline'>,
 			literal_string_interpolated_deferred_multiline$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.deferred.multiline']
+	| NodeInput<PythonMap, 'literal.string.interpolated.deferred.multiline'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.deferred.raw'>,
 			literal_string_interpolated_deferred_raw$Slots
@@ -8263,7 +8277,7 @@ type _I52 =
 			TailInput<PythonMap, 'literal.string.interpolated.deferred.raw', 'deferred.raw'>,
 			literal_string_interpolated_deferred_raw$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.deferred.raw']
+	| NodeInput<PythonMap, 'literal.string.interpolated.deferred.raw'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.deferred.raw.multiline'>,
 			literal_string_interpolated_deferred_raw_multiline$Slots
@@ -8272,7 +8286,7 @@ type _I52 =
 			TailInput<PythonMap, 'literal.string.interpolated.deferred.raw.multiline', 'deferred.raw.multiline'>,
 			literal_string_interpolated_deferred_raw_multiline$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.deferred.raw.multiline']
+	| NodeInput<PythonMap, 'literal.string.interpolated.deferred.raw.multiline'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.multiline'>,
 			literal_string_interpolated_multiline$Slots
@@ -8281,13 +8295,13 @@ type _I52 =
 			TailInput<PythonMap, 'literal.string.interpolated.multiline', 'interpolated.multiline'>,
 			literal_string_interpolated_multiline$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.multiline']
+	| NodeInput<PythonMap, 'literal.string.interpolated.multiline'>
 	| ArmInput<BuildInput<PythonMap, 'literal.string.interpolated.raw'>, literal_string_interpolated_raw$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'literal.string.interpolated.raw', 'interpolated.raw'>,
 			literal_string_interpolated_raw$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.raw']
+	| NodeInput<PythonMap, 'literal.string.interpolated.raw'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.raw.multiline'>,
 			literal_string_interpolated_raw_multiline$Slots
@@ -8296,22 +8310,22 @@ type _I52 =
 			TailInput<PythonMap, 'literal.string.interpolated.raw.multiline', 'interpolated.raw.multiline'>,
 			literal_string_interpolated_raw_multiline$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.raw.multiline']
+	| NodeInput<PythonMap, 'literal.string.interpolated.raw.multiline'>
 	| BuildInput<PythonMap, 'literal.string.multiline'>
 	| TailInput<PythonMap, 'literal.string.multiline', 'string.multiline'>
-	| PythonMap['nodes']['literal.string.multiline']
+	| NodeInput<PythonMap, 'literal.string.multiline'>
 	| BuildInput<PythonMap, 'literal.string.raw'>
 	| TailInput<PythonMap, 'literal.string.raw', 'string.raw'>
-	| PythonMap['nodes']['literal.string.raw']
+	| NodeInput<PythonMap, 'literal.string.raw'>
 	| BuildInput<PythonMap, 'literal.string.raw.multiline'>
 	| TailInput<PythonMap, 'literal.string.raw.multiline', 'string.raw.multiline'>
-	| PythonMap['nodes']['literal.string.raw.multiline']
+	| NodeInput<PythonMap, 'literal.string.raw.multiline'>
 	| BuildInput<PythonMap, 'literal.string.unicode'>
 	| TailInput<PythonMap, 'literal.string.unicode', 'unicode'>
-	| PythonMap['nodes']['literal.string.unicode']
+	| NodeInput<PythonMap, 'literal.string.unicode'>
 	| ArmInput<BuildInput<PythonMap, 'pattern.declaration.variable'>, pattern_declaration_variable$Slots>
 	| ArmInput<TailInput<PythonMap, 'pattern.declaration.variable', 'variable'>, pattern_declaration_variable$Slots>
-	| PythonMap['nodes']['pattern.declaration.variable']
+	| NodeInput<PythonMap, 'pattern.declaration.variable'>
 	| ArmInput<
 			BuildInput<PythonMap, 'pattern.element.spread', 'list_splat_pattern' | 'splat_pattern_list'>,
 			pattern_element_spread$302$Slots
@@ -8322,25 +8336,25 @@ type _I52 =
 	  >
 	| ArmInput<BuildInput<PythonMap, 'pattern.element.struct.field'>, pattern_element_struct_field$Slots>
 	| ArmInput<TailInput<PythonMap, 'pattern.element.struct.field', 'field'>, pattern_element_struct_field$Slots>
-	| PythonMap['nodes']['pattern.element.struct.field']
+	| NodeInput<PythonMap, 'pattern.element.struct.field'>
 	| BuildInput<PythonMap, 'pattern.expression.binary.arithmetic.add'>
 	| TailInput<PythonMap, 'pattern.expression.binary.arithmetic.add', 'add'>
-	| PythonMap['nodes']['pattern.expression.binary.arithmetic.add']
+	| NodeInput<PythonMap, 'pattern.expression.binary.arithmetic.add'>
 	| BuildInput<PythonMap, 'pattern.expression.binary.arithmetic.subtract'>
 	| TailInput<PythonMap, 'pattern.expression.binary.arithmetic.subtract', 'subtract'>
-	| PythonMap['nodes']['pattern.expression.binary.arithmetic.subtract']
+	| NodeInput<PythonMap, 'pattern.expression.binary.arithmetic.subtract'>
 	| ArmInput<BuildInput<PythonMap, 'pattern.expression.binary.logical.or'>, pattern_expression_binary_logical_or$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'pattern.expression.binary.logical.or', 'or'>,
 			pattern_expression_binary_logical_or$Slots
 	  >
-	| PythonMap['nodes']['pattern.expression.binary.logical.or']
+	| NodeInput<PythonMap, 'pattern.expression.binary.logical.or'>
 	| ArmInput<BuildInput<PythonMap, 'pattern.expression.call.construct'>, pattern_expression_call_construct$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'pattern.expression.call.construct', 'construct'>,
 			pattern_expression_call_construct$Slots
 	  >
-	| PythonMap['nodes']['pattern.expression.call.construct']
+	| NodeInput<PythonMap, 'pattern.expression.call.construct'>
 	| ArmInput<
 			BuildInput<PythonMap, 'pattern.expression.collection.list', 'case_list_pattern' | 'list_pattern'>,
 			pattern_expression_collection_list$323$Slots
@@ -8349,10 +8363,10 @@ type _I52 =
 			TailInput<PythonMap, 'pattern.expression.collection.list', 'list', 'case_list_pattern' | 'list_pattern'>,
 			pattern_expression_collection_list$323$Slots
 	  >
-	| PythonMap['nodes']['pattern.expression.collection.list']
+	| NodeInput<PythonMap, 'pattern.expression.collection.list'>
 	| ArmInput<BuildInput<PythonMap, 'pattern.expression.collection.map'>, pattern_expression_collection_map$Slots>
 	| ArmInput<TailInput<PythonMap, 'pattern.expression.collection.map', 'map'>, pattern_expression_collection_map$Slots>
-	| PythonMap['nodes']['pattern.expression.collection.map']
+	| NodeInput<PythonMap, 'pattern.expression.collection.map'>
 	| ArmInput<
 			BuildInput<PythonMap, 'pattern.expression.collection.tuple', 'case_tuple_pattern' | 'tuple_pattern'>,
 			pattern_expression_collection_tuple$324$Slots
@@ -8361,17 +8375,17 @@ type _I52 =
 			TailInput<PythonMap, 'pattern.expression.collection.tuple', 'tuple', 'case_tuple_pattern' | 'tuple_pattern'>,
 			pattern_expression_collection_tuple$324$Slots
 	  >
-	| PythonMap['nodes']['pattern.expression.collection.tuple']
+	| NodeInput<PythonMap, 'pattern.expression.collection.tuple'>
 	| ArmInput<BuildInput<PythonMap, 'pattern.expression.parenthesized'>, pattern_expression_parenthesized$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'pattern.expression.parenthesized', 'parenthesized'>,
 			pattern_expression_parenthesized$Slots
 	  >
-	| PythonMap['nodes']['pattern.expression.parenthesized'];
+	| NodeInput<PythonMap, 'pattern.expression.parenthesized'>;
 type _I53 =
 	| ArmInput<BuildInput<PythonMap, 'pattern.element.pair'>, pattern_element_pair$Slots>
 	| ArmInput<TailInput<PythonMap, 'pattern.element.pair', 'pair'>, pattern_element_pair$Slots>
-	| PythonMap['nodes']['pattern.element.pair']
+	| NodeInput<PythonMap, 'pattern.element.pair'>
 	| ArmInput<
 			BuildInput<PythonMap, 'pattern.element.spread.map', 'splat_pattern_dictionary'>,
 			pattern_element_spread_map$303$Slots
@@ -8391,13 +8405,13 @@ type _I54 =
 	| true
 	| ArmInput<BuildInput<PythonMap, 'expression.member'>, expression_member$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.member', 'member'>, expression_member$Slots>
-	| PythonMap['nodes']['expression.member']
+	| NodeInput<PythonMap, 'expression.member'>
 	| ArmInput<BuildInput<PythonMap, 'expression.subscript'>, expression_subscript$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
-	| PythonMap['nodes']['expression.subscript']
+	| NodeInput<PythonMap, 'expression.subscript'>
 	| BuildInput<PythonMap, 'identifier.simple'>
 	| TailInput<PythonMap, 'identifier.simple', 'simple' | 'identifier'>
-	| PythonMap['nodes']['identifier.simple']
+	| NodeInput<PythonMap, 'identifier.simple'>
 	| ArmInput<
 			BuildInput<PythonMap, 'pattern.element.spread', 'list_splat_pattern' | 'splat_pattern_list'>,
 			pattern_element_spread$208$Slots
@@ -8430,7 +8444,7 @@ type _I54 =
 			TailInput<PythonMap, 'pattern.expression.collection.list', 'list', 'case_list_pattern' | 'list_pattern'>,
 			pattern_expression_collection_list$323$Slots
 	  >
-	| PythonMap['nodes']['pattern.expression.collection.list']
+	| NodeInput<PythonMap, 'pattern.expression.collection.list'>
 	| ArmInput<
 			BuildInput<PythonMap, 'pattern.expression.collection.tuple', 'case_tuple_pattern' | 'tuple_pattern'>,
 			pattern_expression_collection_tuple$204$Slots
@@ -8447,13 +8461,13 @@ type _I54 =
 			TailInput<PythonMap, 'pattern.expression.collection.tuple', 'tuple', 'case_tuple_pattern' | 'tuple_pattern'>,
 			pattern_expression_collection_tuple$324$Slots
 	  >
-	| PythonMap['nodes']['pattern.expression.collection.tuple']
+	| NodeInput<PythonMap, 'pattern.expression.collection.tuple'>
 	| ArmInput<BuildInput<PythonMap, 'pattern.expression.parenthesized'>, pattern_expression_parenthesized$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'pattern.expression.parenthesized', 'parenthesized'>,
 			pattern_expression_parenthesized$Slots
 	  >
-	| PythonMap['nodes']['pattern.expression.parenthesized']
+	| NodeInput<PythonMap, 'pattern.expression.parenthesized'>
 	| {
 			readonly $path: 'literal.boolean.false';
 			readonly $value: false;
@@ -8505,82 +8519,82 @@ type _I55 =
 	| true
 	| ArmInput<BuildInput<PythonMap, 'identifier.qualified', 'dotted_name'>, identifier_qualified$Slots>
 	| ArmInput<TailInput<PythonMap, 'identifier.qualified', 'qualified', 'dotted_name'>, identifier_qualified$Slots>
-	| PythonMap['nodes']['identifier.qualified']
+	| NodeInput<PythonMap, 'identifier.qualified'>
 	| BuildInput<PythonMap, 'literal.boolean.false'>
 	| TailInput<PythonMap, 'literal.boolean.false', 'false'>
-	| PythonMap['nodes']['literal.boolean.false']
+	| NodeInput<PythonMap, 'literal.boolean.false'>
 	| BuildInput<PythonMap, 'literal.boolean.true'>
 	| TailInput<PythonMap, 'literal.boolean.true', 'true'>
-	| PythonMap['nodes']['literal.boolean.true']
+	| NodeInput<PythonMap, 'literal.boolean.true'>
 	| BuildInput<PythonMap, 'literal.null'>
 	| TailInput<PythonMap, 'literal.null', 'null'>
-	| PythonMap['nodes']['literal.null']
+	| NodeInput<PythonMap, 'literal.null'>
 	| BuildInput<PythonMap, 'literal.number.float'>
 	| TailInput<PythonMap, 'literal.number.float', 'float'>
-	| PythonMap['nodes']['literal.number.float']
+	| NodeInput<PythonMap, 'literal.number.float'>
 	| BuildInput<PythonMap, 'literal.number.float.leading_point'>
 	| TailInput<PythonMap, 'literal.number.float.leading_point', 'leading_point'>
-	| PythonMap['nodes']['literal.number.float.leading_point']
+	| NodeInput<PythonMap, 'literal.number.float.leading_point'>
 	| BuildInput<PythonMap, 'literal.number.float.scientific'>
 	| TailInput<PythonMap, 'literal.number.float.scientific', 'scientific'>
-	| PythonMap['nodes']['literal.number.float.scientific']
+	| NodeInput<PythonMap, 'literal.number.float.scientific'>
 	| BuildInput<PythonMap, 'literal.number.integer'>
 	| TailInput<PythonMap, 'literal.number.integer', 'integer'>
-	| PythonMap['nodes']['literal.number.integer']
+	| NodeInput<PythonMap, 'literal.number.integer'>
 	| BuildInput<PythonMap, 'literal.number.integer.big'>
 	| TailInput<PythonMap, 'literal.number.integer.big', 'big'>
-	| PythonMap['nodes']['literal.number.integer.big']
+	| NodeInput<PythonMap, 'literal.number.integer.big'>
 	| BuildInput<PythonMap, 'literal.number.integer.big.binary'>
 	| TailInput<PythonMap, 'literal.number.integer.big.binary', 'big.binary'>
-	| PythonMap['nodes']['literal.number.integer.big.binary']
+	| NodeInput<PythonMap, 'literal.number.integer.big.binary'>
 	| BuildInput<PythonMap, 'literal.number.integer.big.hex'>
 	| TailInput<PythonMap, 'literal.number.integer.big.hex', 'big.hex'>
-	| PythonMap['nodes']['literal.number.integer.big.hex']
+	| NodeInput<PythonMap, 'literal.number.integer.big.hex'>
 	| BuildInput<PythonMap, 'literal.number.integer.big.octal'>
 	| TailInput<PythonMap, 'literal.number.integer.big.octal', 'big.octal'>
-	| PythonMap['nodes']['literal.number.integer.big.octal']
+	| NodeInput<PythonMap, 'literal.number.integer.big.octal'>
 	| BuildInput<PythonMap, 'literal.number.integer.binary'>
 	| TailInput<PythonMap, 'literal.number.integer.binary', 'integer.binary'>
-	| PythonMap['nodes']['literal.number.integer.binary']
+	| NodeInput<PythonMap, 'literal.number.integer.binary'>
 	| BuildInput<PythonMap, 'literal.number.integer.hex'>
 	| TailInput<PythonMap, 'literal.number.integer.hex', 'integer.hex'>
-	| PythonMap['nodes']['literal.number.integer.hex']
+	| NodeInput<PythonMap, 'literal.number.integer.hex'>
 	| BuildInput<PythonMap, 'literal.number.integer.imaginary'>
 	| TailInput<PythonMap, 'literal.number.integer.imaginary', 'imaginary'>
-	| PythonMap['nodes']['literal.number.integer.imaginary']
+	| NodeInput<PythonMap, 'literal.number.integer.imaginary'>
 	| BuildInput<PythonMap, 'literal.number.integer.octal'>
 	| TailInput<PythonMap, 'literal.number.integer.octal', 'integer.octal'>
-	| PythonMap['nodes']['literal.number.integer.octal']
+	| NodeInput<PythonMap, 'literal.number.integer.octal'>
 	| BuildInput<PythonMap, 'literal.number.negative'>
 	| TailInput<PythonMap, 'literal.number.negative', 'negative'>
-	| PythonMap['nodes']['literal.number.negative']
+	| NodeInput<PythonMap, 'literal.number.negative'>
 	| BuildInput<PythonMap, 'literal.string'>
 	| TailInput<PythonMap, 'literal.string', 'string'>
-	| PythonMap['nodes']['literal.string']
+	| NodeInput<PythonMap, 'literal.string'>
 	| BuildInput<PythonMap, 'literal.string.bytes'>
 	| TailInput<PythonMap, 'literal.string.bytes', 'bytes'>
-	| PythonMap['nodes']['literal.string.bytes']
+	| NodeInput<PythonMap, 'literal.string.bytes'>
 	| BuildInput<PythonMap, 'literal.string.bytes.multiline'>
 	| TailInput<PythonMap, 'literal.string.bytes.multiline', 'bytes.multiline'>
-	| PythonMap['nodes']['literal.string.bytes.multiline']
+	| NodeInput<PythonMap, 'literal.string.bytes.multiline'>
 	| BuildInput<PythonMap, 'literal.string.bytes.raw'>
 	| TailInput<PythonMap, 'literal.string.bytes.raw', 'bytes.raw'>
-	| PythonMap['nodes']['literal.string.bytes.raw']
+	| NodeInput<PythonMap, 'literal.string.bytes.raw'>
 	| BuildInput<PythonMap, 'literal.string.bytes.raw.multiline'>
 	| TailInput<PythonMap, 'literal.string.bytes.raw.multiline', 'bytes.raw.multiline'>
-	| PythonMap['nodes']['literal.string.bytes.raw.multiline']
+	| NodeInput<PythonMap, 'literal.string.bytes.raw.multiline'>
 	| ArmInput<BuildInput<PythonMap, 'literal.string.concatenated'>, literal_string_concatenated$Slots>
 	| ArmInput<TailInput<PythonMap, 'literal.string.concatenated', 'concatenated'>, literal_string_concatenated$Slots>
-	| PythonMap['nodes']['literal.string.concatenated']
+	| NodeInput<PythonMap, 'literal.string.concatenated'>
 	| ArmInput<BuildInput<PythonMap, 'literal.string.interpolated'>, literal_string_interpolated$Slots>
 	| ArmInput<TailInput<PythonMap, 'literal.string.interpolated', 'interpolated'>, literal_string_interpolated$Slots>
-	| PythonMap['nodes']['literal.string.interpolated']
+	| NodeInput<PythonMap, 'literal.string.interpolated'>
 	| ArmInput<BuildInput<PythonMap, 'literal.string.interpolated.deferred'>, literal_string_interpolated_deferred$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'literal.string.interpolated.deferred', 'deferred'>,
 			literal_string_interpolated_deferred$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.deferred']
+	| NodeInput<PythonMap, 'literal.string.interpolated.deferred'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.deferred.multiline'>,
 			literal_string_interpolated_deferred_multiline$Slots
@@ -8589,7 +8603,7 @@ type _I55 =
 			TailInput<PythonMap, 'literal.string.interpolated.deferred.multiline', 'deferred.multiline'>,
 			literal_string_interpolated_deferred_multiline$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.deferred.multiline']
+	| NodeInput<PythonMap, 'literal.string.interpolated.deferred.multiline'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.deferred.raw'>,
 			literal_string_interpolated_deferred_raw$Slots
@@ -8598,7 +8612,7 @@ type _I55 =
 			TailInput<PythonMap, 'literal.string.interpolated.deferred.raw', 'deferred.raw'>,
 			literal_string_interpolated_deferred_raw$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.deferred.raw']
+	| NodeInput<PythonMap, 'literal.string.interpolated.deferred.raw'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.deferred.raw.multiline'>,
 			literal_string_interpolated_deferred_raw_multiline$Slots
@@ -8607,7 +8621,7 @@ type _I55 =
 			TailInput<PythonMap, 'literal.string.interpolated.deferred.raw.multiline', 'deferred.raw.multiline'>,
 			literal_string_interpolated_deferred_raw_multiline$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.deferred.raw.multiline']
+	| NodeInput<PythonMap, 'literal.string.interpolated.deferred.raw.multiline'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.multiline'>,
 			literal_string_interpolated_multiline$Slots
@@ -8616,13 +8630,13 @@ type _I55 =
 			TailInput<PythonMap, 'literal.string.interpolated.multiline', 'interpolated.multiline'>,
 			literal_string_interpolated_multiline$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.multiline']
+	| NodeInput<PythonMap, 'literal.string.interpolated.multiline'>
 	| ArmInput<BuildInput<PythonMap, 'literal.string.interpolated.raw'>, literal_string_interpolated_raw$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'literal.string.interpolated.raw', 'interpolated.raw'>,
 			literal_string_interpolated_raw$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.raw']
+	| NodeInput<PythonMap, 'literal.string.interpolated.raw'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.raw.multiline'>,
 			literal_string_interpolated_raw_multiline$Slots
@@ -8631,22 +8645,22 @@ type _I55 =
 			TailInput<PythonMap, 'literal.string.interpolated.raw.multiline', 'interpolated.raw.multiline'>,
 			literal_string_interpolated_raw_multiline$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.raw.multiline']
+	| NodeInput<PythonMap, 'literal.string.interpolated.raw.multiline'>
 	| BuildInput<PythonMap, 'literal.string.multiline'>
 	| TailInput<PythonMap, 'literal.string.multiline', 'string.multiline'>
-	| PythonMap['nodes']['literal.string.multiline']
+	| NodeInput<PythonMap, 'literal.string.multiline'>
 	| BuildInput<PythonMap, 'literal.string.raw'>
 	| TailInput<PythonMap, 'literal.string.raw', 'string.raw'>
-	| PythonMap['nodes']['literal.string.raw']
+	| NodeInput<PythonMap, 'literal.string.raw'>
 	| BuildInput<PythonMap, 'literal.string.raw.multiline'>
 	| TailInput<PythonMap, 'literal.string.raw.multiline', 'string.raw.multiline'>
-	| PythonMap['nodes']['literal.string.raw.multiline']
+	| NodeInput<PythonMap, 'literal.string.raw.multiline'>
 	| BuildInput<PythonMap, 'literal.string.unicode'>
 	| TailInput<PythonMap, 'literal.string.unicode', 'unicode'>
-	| PythonMap['nodes']['literal.string.unicode']
+	| NodeInput<PythonMap, 'literal.string.unicode'>
 	| ArmInput<BuildInput<PythonMap, 'pattern.declaration.variable'>, pattern_declaration_variable$Slots>
 	| ArmInput<TailInput<PythonMap, 'pattern.declaration.variable', 'variable'>, pattern_declaration_variable$Slots>
-	| PythonMap['nodes']['pattern.declaration.variable']
+	| NodeInput<PythonMap, 'pattern.declaration.variable'>
 	| ArmInput<
 			BuildInput<PythonMap, 'pattern.element.spread', 'list_splat_pattern' | 'splat_pattern_list'>,
 			pattern_element_spread$208$Slots
@@ -8665,25 +8679,25 @@ type _I55 =
 	  >
 	| ArmInput<BuildInput<PythonMap, 'pattern.element.struct.field'>, pattern_element_struct_field$Slots>
 	| ArmInput<TailInput<PythonMap, 'pattern.element.struct.field', 'field'>, pattern_element_struct_field$Slots>
-	| PythonMap['nodes']['pattern.element.struct.field']
+	| NodeInput<PythonMap, 'pattern.element.struct.field'>
 	| BuildInput<PythonMap, 'pattern.expression.binary.arithmetic.add'>
 	| TailInput<PythonMap, 'pattern.expression.binary.arithmetic.add', 'add'>
-	| PythonMap['nodes']['pattern.expression.binary.arithmetic.add']
+	| NodeInput<PythonMap, 'pattern.expression.binary.arithmetic.add'>
 	| BuildInput<PythonMap, 'pattern.expression.binary.arithmetic.subtract'>
 	| TailInput<PythonMap, 'pattern.expression.binary.arithmetic.subtract', 'subtract'>
-	| PythonMap['nodes']['pattern.expression.binary.arithmetic.subtract']
+	| NodeInput<PythonMap, 'pattern.expression.binary.arithmetic.subtract'>
 	| ArmInput<BuildInput<PythonMap, 'pattern.expression.binary.logical.or'>, pattern_expression_binary_logical_or$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'pattern.expression.binary.logical.or', 'or'>,
 			pattern_expression_binary_logical_or$Slots
 	  >
-	| PythonMap['nodes']['pattern.expression.binary.logical.or']
+	| NodeInput<PythonMap, 'pattern.expression.binary.logical.or'>
 	| ArmInput<BuildInput<PythonMap, 'pattern.expression.call.construct'>, pattern_expression_call_construct$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'pattern.expression.call.construct', 'construct'>,
 			pattern_expression_call_construct$Slots
 	  >
-	| PythonMap['nodes']['pattern.expression.call.construct']
+	| NodeInput<PythonMap, 'pattern.expression.call.construct'>
 	| ArmInput<
 			BuildInput<PythonMap, 'pattern.expression.collection.list', 'case_list_pattern' | 'list_pattern'>,
 			pattern_expression_collection_list$205$Slots
@@ -8700,10 +8714,10 @@ type _I55 =
 			TailInput<PythonMap, 'pattern.expression.collection.list', 'list', 'case_list_pattern' | 'list_pattern'>,
 			pattern_expression_collection_list$323$Slots
 	  >
-	| PythonMap['nodes']['pattern.expression.collection.list']
+	| NodeInput<PythonMap, 'pattern.expression.collection.list'>
 	| ArmInput<BuildInput<PythonMap, 'pattern.expression.collection.map'>, pattern_expression_collection_map$Slots>
 	| ArmInput<TailInput<PythonMap, 'pattern.expression.collection.map', 'map'>, pattern_expression_collection_map$Slots>
-	| PythonMap['nodes']['pattern.expression.collection.map']
+	| NodeInput<PythonMap, 'pattern.expression.collection.map'>
 	| ArmInput<
 			BuildInput<PythonMap, 'pattern.expression.collection.tuple', 'case_tuple_pattern' | 'tuple_pattern'>,
 			pattern_expression_collection_tuple$204$Slots
@@ -8720,13 +8734,13 @@ type _I55 =
 			TailInput<PythonMap, 'pattern.expression.collection.tuple', 'tuple', 'case_tuple_pattern' | 'tuple_pattern'>,
 			pattern_expression_collection_tuple$324$Slots
 	  >
-	| PythonMap['nodes']['pattern.expression.collection.tuple']
+	| NodeInput<PythonMap, 'pattern.expression.collection.tuple'>
 	| ArmInput<BuildInput<PythonMap, 'pattern.expression.parenthesized'>, pattern_expression_parenthesized$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'pattern.expression.parenthesized', 'parenthesized'>,
 			pattern_expression_parenthesized$Slots
 	  >
-	| PythonMap['nodes']['pattern.expression.parenthesized'];
+	| NodeInput<PythonMap, 'pattern.expression.parenthesized'>;
 type _I56 =
 	| '_'
 	| Text<PythonMap, 'identifier.simple'>
@@ -8738,82 +8752,82 @@ type _I56 =
 	| true
 	| ArmInput<BuildInput<PythonMap, 'identifier.qualified', 'dotted_name'>, identifier_qualified$Slots>
 	| ArmInput<TailInput<PythonMap, 'identifier.qualified', 'qualified', 'dotted_name'>, identifier_qualified$Slots>
-	| PythonMap['nodes']['identifier.qualified']
+	| NodeInput<PythonMap, 'identifier.qualified'>
 	| BuildInput<PythonMap, 'literal.boolean.false'>
 	| TailInput<PythonMap, 'literal.boolean.false', 'false'>
-	| PythonMap['nodes']['literal.boolean.false']
+	| NodeInput<PythonMap, 'literal.boolean.false'>
 	| BuildInput<PythonMap, 'literal.boolean.true'>
 	| TailInput<PythonMap, 'literal.boolean.true', 'true'>
-	| PythonMap['nodes']['literal.boolean.true']
+	| NodeInput<PythonMap, 'literal.boolean.true'>
 	| BuildInput<PythonMap, 'literal.null'>
 	| TailInput<PythonMap, 'literal.null', 'null'>
-	| PythonMap['nodes']['literal.null']
+	| NodeInput<PythonMap, 'literal.null'>
 	| BuildInput<PythonMap, 'literal.number.float'>
 	| TailInput<PythonMap, 'literal.number.float', 'float'>
-	| PythonMap['nodes']['literal.number.float']
+	| NodeInput<PythonMap, 'literal.number.float'>
 	| BuildInput<PythonMap, 'literal.number.float.leading_point'>
 	| TailInput<PythonMap, 'literal.number.float.leading_point', 'leading_point'>
-	| PythonMap['nodes']['literal.number.float.leading_point']
+	| NodeInput<PythonMap, 'literal.number.float.leading_point'>
 	| BuildInput<PythonMap, 'literal.number.float.scientific'>
 	| TailInput<PythonMap, 'literal.number.float.scientific', 'scientific'>
-	| PythonMap['nodes']['literal.number.float.scientific']
+	| NodeInput<PythonMap, 'literal.number.float.scientific'>
 	| BuildInput<PythonMap, 'literal.number.integer'>
 	| TailInput<PythonMap, 'literal.number.integer', 'integer'>
-	| PythonMap['nodes']['literal.number.integer']
+	| NodeInput<PythonMap, 'literal.number.integer'>
 	| BuildInput<PythonMap, 'literal.number.integer.big'>
 	| TailInput<PythonMap, 'literal.number.integer.big', 'big'>
-	| PythonMap['nodes']['literal.number.integer.big']
+	| NodeInput<PythonMap, 'literal.number.integer.big'>
 	| BuildInput<PythonMap, 'literal.number.integer.big.binary'>
 	| TailInput<PythonMap, 'literal.number.integer.big.binary', 'big.binary'>
-	| PythonMap['nodes']['literal.number.integer.big.binary']
+	| NodeInput<PythonMap, 'literal.number.integer.big.binary'>
 	| BuildInput<PythonMap, 'literal.number.integer.big.hex'>
 	| TailInput<PythonMap, 'literal.number.integer.big.hex', 'big.hex'>
-	| PythonMap['nodes']['literal.number.integer.big.hex']
+	| NodeInput<PythonMap, 'literal.number.integer.big.hex'>
 	| BuildInput<PythonMap, 'literal.number.integer.big.octal'>
 	| TailInput<PythonMap, 'literal.number.integer.big.octal', 'big.octal'>
-	| PythonMap['nodes']['literal.number.integer.big.octal']
+	| NodeInput<PythonMap, 'literal.number.integer.big.octal'>
 	| BuildInput<PythonMap, 'literal.number.integer.binary'>
 	| TailInput<PythonMap, 'literal.number.integer.binary', 'integer.binary'>
-	| PythonMap['nodes']['literal.number.integer.binary']
+	| NodeInput<PythonMap, 'literal.number.integer.binary'>
 	| BuildInput<PythonMap, 'literal.number.integer.hex'>
 	| TailInput<PythonMap, 'literal.number.integer.hex', 'integer.hex'>
-	| PythonMap['nodes']['literal.number.integer.hex']
+	| NodeInput<PythonMap, 'literal.number.integer.hex'>
 	| BuildInput<PythonMap, 'literal.number.integer.imaginary'>
 	| TailInput<PythonMap, 'literal.number.integer.imaginary', 'imaginary'>
-	| PythonMap['nodes']['literal.number.integer.imaginary']
+	| NodeInput<PythonMap, 'literal.number.integer.imaginary'>
 	| BuildInput<PythonMap, 'literal.number.integer.octal'>
 	| TailInput<PythonMap, 'literal.number.integer.octal', 'integer.octal'>
-	| PythonMap['nodes']['literal.number.integer.octal']
+	| NodeInput<PythonMap, 'literal.number.integer.octal'>
 	| BuildInput<PythonMap, 'literal.number.negative'>
 	| TailInput<PythonMap, 'literal.number.negative', 'negative'>
-	| PythonMap['nodes']['literal.number.negative']
+	| NodeInput<PythonMap, 'literal.number.negative'>
 	| BuildInput<PythonMap, 'literal.string'>
 	| TailInput<PythonMap, 'literal.string', 'string'>
-	| PythonMap['nodes']['literal.string']
+	| NodeInput<PythonMap, 'literal.string'>
 	| BuildInput<PythonMap, 'literal.string.bytes'>
 	| TailInput<PythonMap, 'literal.string.bytes', 'bytes'>
-	| PythonMap['nodes']['literal.string.bytes']
+	| NodeInput<PythonMap, 'literal.string.bytes'>
 	| BuildInput<PythonMap, 'literal.string.bytes.multiline'>
 	| TailInput<PythonMap, 'literal.string.bytes.multiline', 'bytes.multiline'>
-	| PythonMap['nodes']['literal.string.bytes.multiline']
+	| NodeInput<PythonMap, 'literal.string.bytes.multiline'>
 	| BuildInput<PythonMap, 'literal.string.bytes.raw'>
 	| TailInput<PythonMap, 'literal.string.bytes.raw', 'bytes.raw'>
-	| PythonMap['nodes']['literal.string.bytes.raw']
+	| NodeInput<PythonMap, 'literal.string.bytes.raw'>
 	| BuildInput<PythonMap, 'literal.string.bytes.raw.multiline'>
 	| TailInput<PythonMap, 'literal.string.bytes.raw.multiline', 'bytes.raw.multiline'>
-	| PythonMap['nodes']['literal.string.bytes.raw.multiline']
+	| NodeInput<PythonMap, 'literal.string.bytes.raw.multiline'>
 	| ArmInput<BuildInput<PythonMap, 'literal.string.concatenated'>, literal_string_concatenated$Slots>
 	| ArmInput<TailInput<PythonMap, 'literal.string.concatenated', 'concatenated'>, literal_string_concatenated$Slots>
-	| PythonMap['nodes']['literal.string.concatenated']
+	| NodeInput<PythonMap, 'literal.string.concatenated'>
 	| ArmInput<BuildInput<PythonMap, 'literal.string.interpolated'>, literal_string_interpolated$Slots>
 	| ArmInput<TailInput<PythonMap, 'literal.string.interpolated', 'interpolated'>, literal_string_interpolated$Slots>
-	| PythonMap['nodes']['literal.string.interpolated']
+	| NodeInput<PythonMap, 'literal.string.interpolated'>
 	| ArmInput<BuildInput<PythonMap, 'literal.string.interpolated.deferred'>, literal_string_interpolated_deferred$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'literal.string.interpolated.deferred', 'deferred'>,
 			literal_string_interpolated_deferred$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.deferred']
+	| NodeInput<PythonMap, 'literal.string.interpolated.deferred'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.deferred.multiline'>,
 			literal_string_interpolated_deferred_multiline$Slots
@@ -8822,7 +8836,7 @@ type _I56 =
 			TailInput<PythonMap, 'literal.string.interpolated.deferred.multiline', 'deferred.multiline'>,
 			literal_string_interpolated_deferred_multiline$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.deferred.multiline']
+	| NodeInput<PythonMap, 'literal.string.interpolated.deferred.multiline'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.deferred.raw'>,
 			literal_string_interpolated_deferred_raw$Slots
@@ -8831,7 +8845,7 @@ type _I56 =
 			TailInput<PythonMap, 'literal.string.interpolated.deferred.raw', 'deferred.raw'>,
 			literal_string_interpolated_deferred_raw$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.deferred.raw']
+	| NodeInput<PythonMap, 'literal.string.interpolated.deferred.raw'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.deferred.raw.multiline'>,
 			literal_string_interpolated_deferred_raw_multiline$Slots
@@ -8840,7 +8854,7 @@ type _I56 =
 			TailInput<PythonMap, 'literal.string.interpolated.deferred.raw.multiline', 'deferred.raw.multiline'>,
 			literal_string_interpolated_deferred_raw_multiline$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.deferred.raw.multiline']
+	| NodeInput<PythonMap, 'literal.string.interpolated.deferred.raw.multiline'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.multiline'>,
 			literal_string_interpolated_multiline$Slots
@@ -8849,13 +8863,13 @@ type _I56 =
 			TailInput<PythonMap, 'literal.string.interpolated.multiline', 'interpolated.multiline'>,
 			literal_string_interpolated_multiline$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.multiline']
+	| NodeInput<PythonMap, 'literal.string.interpolated.multiline'>
 	| ArmInput<BuildInput<PythonMap, 'literal.string.interpolated.raw'>, literal_string_interpolated_raw$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'literal.string.interpolated.raw', 'interpolated.raw'>,
 			literal_string_interpolated_raw$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.raw']
+	| NodeInput<PythonMap, 'literal.string.interpolated.raw'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.raw.multiline'>,
 			literal_string_interpolated_raw_multiline$Slots
@@ -8864,43 +8878,43 @@ type _I56 =
 			TailInput<PythonMap, 'literal.string.interpolated.raw.multiline', 'interpolated.raw.multiline'>,
 			literal_string_interpolated_raw_multiline$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.raw.multiline']
+	| NodeInput<PythonMap, 'literal.string.interpolated.raw.multiline'>
 	| BuildInput<PythonMap, 'literal.string.multiline'>
 	| TailInput<PythonMap, 'literal.string.multiline', 'string.multiline'>
-	| PythonMap['nodes']['literal.string.multiline']
+	| NodeInput<PythonMap, 'literal.string.multiline'>
 	| BuildInput<PythonMap, 'literal.string.raw'>
 	| TailInput<PythonMap, 'literal.string.raw', 'string.raw'>
-	| PythonMap['nodes']['literal.string.raw']
+	| NodeInput<PythonMap, 'literal.string.raw'>
 	| BuildInput<PythonMap, 'literal.string.raw.multiline'>
 	| TailInput<PythonMap, 'literal.string.raw.multiline', 'string.raw.multiline'>
-	| PythonMap['nodes']['literal.string.raw.multiline']
+	| NodeInput<PythonMap, 'literal.string.raw.multiline'>
 	| BuildInput<PythonMap, 'literal.string.unicode'>
 	| TailInput<PythonMap, 'literal.string.unicode', 'unicode'>
-	| PythonMap['nodes']['literal.string.unicode']
+	| NodeInput<PythonMap, 'literal.string.unicode'>
 	| ArmInput<BuildInput<PythonMap, 'pattern.declaration.variable'>, pattern_declaration_variable$Slots>
 	| ArmInput<TailInput<PythonMap, 'pattern.declaration.variable', 'variable'>, pattern_declaration_variable$Slots>
-	| PythonMap['nodes']['pattern.declaration.variable']
+	| NodeInput<PythonMap, 'pattern.declaration.variable'>
 	| ArmInput<BuildInput<PythonMap, 'pattern.element.struct.field'>, pattern_element_struct_field$Slots>
 	| ArmInput<TailInput<PythonMap, 'pattern.element.struct.field', 'field'>, pattern_element_struct_field$Slots>
-	| PythonMap['nodes']['pattern.element.struct.field']
+	| NodeInput<PythonMap, 'pattern.element.struct.field'>
 	| BuildInput<PythonMap, 'pattern.expression.binary.arithmetic.add'>
 	| TailInput<PythonMap, 'pattern.expression.binary.arithmetic.add', 'add'>
-	| PythonMap['nodes']['pattern.expression.binary.arithmetic.add']
+	| NodeInput<PythonMap, 'pattern.expression.binary.arithmetic.add'>
 	| BuildInput<PythonMap, 'pattern.expression.binary.arithmetic.subtract'>
 	| TailInput<PythonMap, 'pattern.expression.binary.arithmetic.subtract', 'subtract'>
-	| PythonMap['nodes']['pattern.expression.binary.arithmetic.subtract']
+	| NodeInput<PythonMap, 'pattern.expression.binary.arithmetic.subtract'>
 	| ArmInput<BuildInput<PythonMap, 'pattern.expression.binary.logical.or'>, pattern_expression_binary_logical_or$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'pattern.expression.binary.logical.or', 'or'>,
 			pattern_expression_binary_logical_or$Slots
 	  >
-	| PythonMap['nodes']['pattern.expression.binary.logical.or']
+	| NodeInput<PythonMap, 'pattern.expression.binary.logical.or'>
 	| ArmInput<BuildInput<PythonMap, 'pattern.expression.call.construct'>, pattern_expression_call_construct$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'pattern.expression.call.construct', 'construct'>,
 			pattern_expression_call_construct$Slots
 	  >
-	| PythonMap['nodes']['pattern.expression.call.construct']
+	| NodeInput<PythonMap, 'pattern.expression.call.construct'>
 	| ArmInput<
 			BuildInput<PythonMap, 'pattern.expression.collection.list', 'case_list_pattern' | 'list_pattern'>,
 			pattern_expression_collection_list$205$Slots
@@ -8917,10 +8931,10 @@ type _I56 =
 			TailInput<PythonMap, 'pattern.expression.collection.list', 'list', 'case_list_pattern' | 'list_pattern'>,
 			pattern_expression_collection_list$323$Slots
 	  >
-	| PythonMap['nodes']['pattern.expression.collection.list']
+	| NodeInput<PythonMap, 'pattern.expression.collection.list'>
 	| ArmInput<BuildInput<PythonMap, 'pattern.expression.collection.map'>, pattern_expression_collection_map$Slots>
 	| ArmInput<TailInput<PythonMap, 'pattern.expression.collection.map', 'map'>, pattern_expression_collection_map$Slots>
-	| PythonMap['nodes']['pattern.expression.collection.map']
+	| NodeInput<PythonMap, 'pattern.expression.collection.map'>
 	| ArmInput<
 			BuildInput<PythonMap, 'pattern.expression.collection.tuple', 'case_tuple_pattern' | 'tuple_pattern'>,
 			pattern_expression_collection_tuple$204$Slots
@@ -8937,13 +8951,13 @@ type _I56 =
 			TailInput<PythonMap, 'pattern.expression.collection.tuple', 'tuple', 'case_tuple_pattern' | 'tuple_pattern'>,
 			pattern_expression_collection_tuple$324$Slots
 	  >
-	| PythonMap['nodes']['pattern.expression.collection.tuple']
+	| NodeInput<PythonMap, 'pattern.expression.collection.tuple'>
 	| ArmInput<BuildInput<PythonMap, 'pattern.expression.parenthesized'>, pattern_expression_parenthesized$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'pattern.expression.parenthesized', 'parenthesized'>,
 			pattern_expression_parenthesized$Slots
 	  >
-	| PythonMap['nodes']['pattern.expression.parenthesized'];
+	| NodeInput<PythonMap, 'pattern.expression.parenthesized'>;
 type _I57 =
 	| '_'
 	| Text<PythonMap, 'identifier.simple'>
@@ -8955,13 +8969,13 @@ type _I57 =
 	| true
 	| ArmInput<BuildInput<PythonMap, 'expression.member'>, expression_member$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.member', 'member'>, expression_member$Slots>
-	| PythonMap['nodes']['expression.member']
+	| NodeInput<PythonMap, 'expression.member'>
 	| ArmInput<BuildInput<PythonMap, 'expression.subscript'>, expression_subscript$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
-	| PythonMap['nodes']['expression.subscript']
+	| NodeInput<PythonMap, 'expression.subscript'>
 	| BuildInput<PythonMap, 'identifier.simple'>
 	| TailInput<PythonMap, 'identifier.simple', 'simple' | 'identifier'>
-	| PythonMap['nodes']['identifier.simple']
+	| NodeInput<PythonMap, 'identifier.simple'>
 	| ArmInput<
 			BuildInput<PythonMap, 'pattern.expression.collection.list', 'case_list_pattern' | 'list_pattern'>,
 			pattern_expression_collection_list$205$Slots
@@ -8978,7 +8992,7 @@ type _I57 =
 			TailInput<PythonMap, 'pattern.expression.collection.list', 'list', 'case_list_pattern' | 'list_pattern'>,
 			pattern_expression_collection_list$323$Slots
 	  >
-	| PythonMap['nodes']['pattern.expression.collection.list']
+	| NodeInput<PythonMap, 'pattern.expression.collection.list'>
 	| ArmInput<
 			BuildInput<PythonMap, 'pattern.expression.collection.tuple', 'case_tuple_pattern' | 'tuple_pattern'>,
 			pattern_expression_collection_tuple$204$Slots
@@ -8995,13 +9009,13 @@ type _I57 =
 			TailInput<PythonMap, 'pattern.expression.collection.tuple', 'tuple', 'case_tuple_pattern' | 'tuple_pattern'>,
 			pattern_expression_collection_tuple$324$Slots
 	  >
-	| PythonMap['nodes']['pattern.expression.collection.tuple']
+	| NodeInput<PythonMap, 'pattern.expression.collection.tuple'>
 	| ArmInput<BuildInput<PythonMap, 'pattern.expression.parenthesized'>, pattern_expression_parenthesized$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'pattern.expression.parenthesized', 'parenthesized'>,
 			pattern_expression_parenthesized$Slots
 	  >
-	| PythonMap['nodes']['pattern.expression.parenthesized']
+	| NodeInput<PythonMap, 'pattern.expression.parenthesized'>
 	| {
 			readonly $path: 'literal.boolean.false';
 			readonly $value: false;
@@ -9046,31 +9060,31 @@ type _I58 =
 	| Text<PythonMap, 'identifier.simple'>
 	| BuildInput<PythonMap, 'identifier.simple'>
 	| TailInput<PythonMap, 'identifier.simple', 'simple' | 'identifier'>
-	| PythonMap['nodes']['identifier.simple']
+	| NodeInput<PythonMap, 'identifier.simple'>
 	| BuildInput<PythonMap, 'literal.string'>
 	| TailInput<PythonMap, 'literal.string', 'string'>
-	| PythonMap['nodes']['literal.string']
+	| NodeInput<PythonMap, 'literal.string'>
 	| BuildInput<PythonMap, 'literal.string.bytes'>
 	| TailInput<PythonMap, 'literal.string.bytes', 'bytes'>
-	| PythonMap['nodes']['literal.string.bytes']
+	| NodeInput<PythonMap, 'literal.string.bytes'>
 	| BuildInput<PythonMap, 'literal.string.bytes.multiline'>
 	| TailInput<PythonMap, 'literal.string.bytes.multiline', 'bytes.multiline'>
-	| PythonMap['nodes']['literal.string.bytes.multiline']
+	| NodeInput<PythonMap, 'literal.string.bytes.multiline'>
 	| BuildInput<PythonMap, 'literal.string.bytes.raw'>
 	| TailInput<PythonMap, 'literal.string.bytes.raw', 'bytes.raw'>
-	| PythonMap['nodes']['literal.string.bytes.raw']
+	| NodeInput<PythonMap, 'literal.string.bytes.raw'>
 	| BuildInput<PythonMap, 'literal.string.bytes.raw.multiline'>
 	| TailInput<PythonMap, 'literal.string.bytes.raw.multiline', 'bytes.raw.multiline'>
-	| PythonMap['nodes']['literal.string.bytes.raw.multiline']
+	| NodeInput<PythonMap, 'literal.string.bytes.raw.multiline'>
 	| ArmInput<BuildInput<PythonMap, 'literal.string.interpolated'>, literal_string_interpolated$Slots>
 	| ArmInput<TailInput<PythonMap, 'literal.string.interpolated', 'interpolated'>, literal_string_interpolated$Slots>
-	| PythonMap['nodes']['literal.string.interpolated']
+	| NodeInput<PythonMap, 'literal.string.interpolated'>
 	| ArmInput<BuildInput<PythonMap, 'literal.string.interpolated.deferred'>, literal_string_interpolated_deferred$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'literal.string.interpolated.deferred', 'deferred'>,
 			literal_string_interpolated_deferred$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.deferred']
+	| NodeInput<PythonMap, 'literal.string.interpolated.deferred'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.deferred.multiline'>,
 			literal_string_interpolated_deferred_multiline$Slots
@@ -9079,7 +9093,7 @@ type _I58 =
 			TailInput<PythonMap, 'literal.string.interpolated.deferred.multiline', 'deferred.multiline'>,
 			literal_string_interpolated_deferred_multiline$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.deferred.multiline']
+	| NodeInput<PythonMap, 'literal.string.interpolated.deferred.multiline'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.deferred.raw'>,
 			literal_string_interpolated_deferred_raw$Slots
@@ -9088,7 +9102,7 @@ type _I58 =
 			TailInput<PythonMap, 'literal.string.interpolated.deferred.raw', 'deferred.raw'>,
 			literal_string_interpolated_deferred_raw$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.deferred.raw']
+	| NodeInput<PythonMap, 'literal.string.interpolated.deferred.raw'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.deferred.raw.multiline'>,
 			literal_string_interpolated_deferred_raw_multiline$Slots
@@ -9097,7 +9111,7 @@ type _I58 =
 			TailInput<PythonMap, 'literal.string.interpolated.deferred.raw.multiline', 'deferred.raw.multiline'>,
 			literal_string_interpolated_deferred_raw_multiline$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.deferred.raw.multiline']
+	| NodeInput<PythonMap, 'literal.string.interpolated.deferred.raw.multiline'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.multiline'>,
 			literal_string_interpolated_multiline$Slots
@@ -9106,13 +9120,13 @@ type _I58 =
 			TailInput<PythonMap, 'literal.string.interpolated.multiline', 'interpolated.multiline'>,
 			literal_string_interpolated_multiline$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.multiline']
+	| NodeInput<PythonMap, 'literal.string.interpolated.multiline'>
 	| ArmInput<BuildInput<PythonMap, 'literal.string.interpolated.raw'>, literal_string_interpolated_raw$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'literal.string.interpolated.raw', 'interpolated.raw'>,
 			literal_string_interpolated_raw$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.raw']
+	| NodeInput<PythonMap, 'literal.string.interpolated.raw'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.raw.multiline'>,
 			literal_string_interpolated_raw_multiline$Slots
@@ -9121,19 +9135,19 @@ type _I58 =
 			TailInput<PythonMap, 'literal.string.interpolated.raw.multiline', 'interpolated.raw.multiline'>,
 			literal_string_interpolated_raw_multiline$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.raw.multiline']
+	| NodeInput<PythonMap, 'literal.string.interpolated.raw.multiline'>
 	| BuildInput<PythonMap, 'literal.string.multiline'>
 	| TailInput<PythonMap, 'literal.string.multiline', 'string.multiline'>
-	| PythonMap['nodes']['literal.string.multiline']
+	| NodeInput<PythonMap, 'literal.string.multiline'>
 	| BuildInput<PythonMap, 'literal.string.raw'>
 	| TailInput<PythonMap, 'literal.string.raw', 'string.raw'>
-	| PythonMap['nodes']['literal.string.raw']
+	| NodeInput<PythonMap, 'literal.string.raw'>
 	| BuildInput<PythonMap, 'literal.string.raw.multiline'>
 	| TailInput<PythonMap, 'literal.string.raw.multiline', 'string.raw.multiline'>
-	| PythonMap['nodes']['literal.string.raw.multiline']
+	| NodeInput<PythonMap, 'literal.string.raw.multiline'>
 	| BuildInput<PythonMap, 'literal.string.unicode'>
 	| TailInput<PythonMap, 'literal.string.unicode', 'unicode'>
-	| PythonMap['nodes']['literal.string.unicode'];
+	| NodeInput<PythonMap, 'literal.string.unicode'>;
 type _I59 =
 	| 'break'
 	| 'continue'
@@ -9149,31 +9163,31 @@ type _I59 =
 	| true
 	| ArmInput<BuildInput<PythonMap, 'declaration.constant'>, declaration_constant$Slots>
 	| ArmInput<TailInput<PythonMap, 'declaration.constant', 'constant'>, declaration_constant$Slots>
-	| PythonMap['nodes']['declaration.constant']
+	| NodeInput<PythonMap, 'declaration.constant'>
 	| ArmInput<BuildInput<PythonMap, 'declaration.function', 'function_definition'>, declaration_function$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'declaration.function', 'function', 'function_definition'>,
 			declaration_function$Slots
 	  >
-	| PythonMap['nodes']['declaration.function']
+	| NodeInput<PythonMap, 'declaration.function'>
 	| ArmInput<BuildInput<PythonMap, 'declaration.type.class'>, declaration_type_class$Slots>
 	| ArmInput<TailInput<PythonMap, 'declaration.type.class', 'class'>, declaration_type_class$Slots>
-	| PythonMap['nodes']['declaration.type.class']
+	| NodeInput<PythonMap, 'declaration.type.class'>
 	| ArmInput<BuildInput<PythonMap, 'declaration.type.type_alias'>, declaration_type_type_alias$Slots>
 	| ArmInput<TailInput<PythonMap, 'declaration.type.type_alias', 'type_alias'>, declaration_type_type_alias$Slots>
-	| PythonMap['nodes']['declaration.type.type_alias']
+	| NodeInput<PythonMap, 'declaration.type.type_alias'>
 	| ArmInput<BuildInput<PythonMap, 'declaration.variable'>, declaration_variable$Slots>
 	| ArmInput<TailInput<PythonMap, 'declaration.variable', 'variable'>, declaration_variable$Slots>
-	| PythonMap['nodes']['declaration.variable']
+	| NodeInput<PythonMap, 'declaration.variable'>
 	| ArmInput<BuildInput<PythonMap, 'expression.assignment'>, expression_assignment$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.assignment', 'assignment'>, expression_assignment$Slots>
-	| PythonMap['nodes']['expression.assignment']
+	| NodeInput<PythonMap, 'expression.assignment'>
 	| ArmInput<BuildInput<PythonMap, 'expression.assignment.compound.add'>, expression_assignment_compound_add$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.assignment.compound.add', 'compound.add'>,
 			expression_assignment_compound_add$Slots
 	  >
-	| PythonMap['nodes']['expression.assignment.compound.add']
+	| NodeInput<PythonMap, 'expression.assignment.compound.add'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.assignment.compound.bitwise_and'>,
 			expression_assignment_compound_bitwise_and$Slots
@@ -9182,7 +9196,7 @@ type _I59 =
 			TailInput<PythonMap, 'expression.assignment.compound.bitwise_and', 'bitwise_and'>,
 			expression_assignment_compound_bitwise_and$Slots
 	  >
-	| PythonMap['nodes']['expression.assignment.compound.bitwise_and']
+	| NodeInput<PythonMap, 'expression.assignment.compound.bitwise_and'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.assignment.compound.bitwise_or'>,
 			expression_assignment_compound_bitwise_or$Slots
@@ -9191,7 +9205,7 @@ type _I59 =
 			TailInput<PythonMap, 'expression.assignment.compound.bitwise_or', 'bitwise_or'>,
 			expression_assignment_compound_bitwise_or$Slots
 	  >
-	| PythonMap['nodes']['expression.assignment.compound.bitwise_or']
+	| NodeInput<PythonMap, 'expression.assignment.compound.bitwise_or'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.assignment.compound.bitwise_xor'>,
 			expression_assignment_compound_bitwise_xor$Slots
@@ -9200,7 +9214,7 @@ type _I59 =
 			TailInput<PythonMap, 'expression.assignment.compound.bitwise_xor', 'bitwise_xor'>,
 			expression_assignment_compound_bitwise_xor$Slots
 	  >
-	| PythonMap['nodes']['expression.assignment.compound.bitwise_xor']
+	| NodeInput<PythonMap, 'expression.assignment.compound.bitwise_xor'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.assignment.compound.divide'>,
 			expression_assignment_compound_divide$Slots
@@ -9209,7 +9223,7 @@ type _I59 =
 			TailInput<PythonMap, 'expression.assignment.compound.divide', 'compound.divide'>,
 			expression_assignment_compound_divide$Slots
 	  >
-	| PythonMap['nodes']['expression.assignment.compound.divide']
+	| NodeInput<PythonMap, 'expression.assignment.compound.divide'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.assignment.compound.exponent'>,
 			expression_assignment_compound_exponent$Slots
@@ -9218,7 +9232,7 @@ type _I59 =
 			TailInput<PythonMap, 'expression.assignment.compound.exponent', 'compound.exponent'>,
 			expression_assignment_compound_exponent$Slots
 	  >
-	| PythonMap['nodes']['expression.assignment.compound.exponent']
+	| NodeInput<PythonMap, 'expression.assignment.compound.exponent'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.assignment.compound.floor_divide'>,
 			expression_assignment_compound_floor_divide$Slots
@@ -9227,7 +9241,7 @@ type _I59 =
 			TailInput<PythonMap, 'expression.assignment.compound.floor_divide', 'compound.floor_divide'>,
 			expression_assignment_compound_floor_divide$Slots
 	  >
-	| PythonMap['nodes']['expression.assignment.compound.floor_divide']
+	| NodeInput<PythonMap, 'expression.assignment.compound.floor_divide'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.assignment.compound.matrix_multiply'>,
 			expression_assignment_compound_matrix_multiply$Slots
@@ -9236,7 +9250,7 @@ type _I59 =
 			TailInput<PythonMap, 'expression.assignment.compound.matrix_multiply', 'compound.matrix_multiply'>,
 			expression_assignment_compound_matrix_multiply$Slots
 	  >
-	| PythonMap['nodes']['expression.assignment.compound.matrix_multiply']
+	| NodeInput<PythonMap, 'expression.assignment.compound.matrix_multiply'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.assignment.compound.modulo'>,
 			expression_assignment_compound_modulo$Slots
@@ -9245,7 +9259,7 @@ type _I59 =
 			TailInput<PythonMap, 'expression.assignment.compound.modulo', 'compound.modulo'>,
 			expression_assignment_compound_modulo$Slots
 	  >
-	| PythonMap['nodes']['expression.assignment.compound.modulo']
+	| NodeInput<PythonMap, 'expression.assignment.compound.modulo'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.assignment.compound.multiply'>,
 			expression_assignment_compound_multiply$Slots
@@ -9254,7 +9268,7 @@ type _I59 =
 			TailInput<PythonMap, 'expression.assignment.compound.multiply', 'compound.multiply'>,
 			expression_assignment_compound_multiply$Slots
 	  >
-	| PythonMap['nodes']['expression.assignment.compound.multiply']
+	| NodeInput<PythonMap, 'expression.assignment.compound.multiply'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.assignment.compound.shift_left'>,
 			expression_assignment_compound_shift_left$Slots
@@ -9263,7 +9277,7 @@ type _I59 =
 			TailInput<PythonMap, 'expression.assignment.compound.shift_left', 'shift_left'>,
 			expression_assignment_compound_shift_left$Slots
 	  >
-	| PythonMap['nodes']['expression.assignment.compound.shift_left']
+	| NodeInput<PythonMap, 'expression.assignment.compound.shift_left'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.assignment.compound.shift_right'>,
 			expression_assignment_compound_shift_right$Slots
@@ -9272,7 +9286,7 @@ type _I59 =
 			TailInput<PythonMap, 'expression.assignment.compound.shift_right', 'shift_right'>,
 			expression_assignment_compound_shift_right$Slots
 	  >
-	| PythonMap['nodes']['expression.assignment.compound.shift_right']
+	| NodeInput<PythonMap, 'expression.assignment.compound.shift_right'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.assignment.compound.subtract'>,
 			expression_assignment_compound_subtract$Slots
@@ -9281,22 +9295,22 @@ type _I59 =
 			TailInput<PythonMap, 'expression.assignment.compound.subtract', 'compound.subtract'>,
 			expression_assignment_compound_subtract$Slots
 	  >
-	| PythonMap['nodes']['expression.assignment.compound.subtract']
+	| NodeInput<PythonMap, 'expression.assignment.compound.subtract'>
 	| ArmInput<BuildInput<PythonMap, 'expression.await'>, expression_await$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.await', 'await'>, expression_await$Slots>
-	| PythonMap['nodes']['expression.await']
+	| NodeInput<PythonMap, 'expression.await'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.arithmetic.add'>, expression_binary_arithmetic_add$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.arithmetic.add', 'arithmetic.add'>,
 			expression_binary_arithmetic_add$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.arithmetic.add']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.add'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.arithmetic.divide'>, expression_binary_arithmetic_divide$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.arithmetic.divide', 'arithmetic.divide'>,
 			expression_binary_arithmetic_divide$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.arithmetic.divide']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.divide'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.arithmetic.exponent'>,
 			expression_binary_arithmetic_exponent$Slots
@@ -9305,7 +9319,7 @@ type _I59 =
 			TailInput<PythonMap, 'expression.binary.arithmetic.exponent', 'arithmetic.exponent'>,
 			expression_binary_arithmetic_exponent$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.arithmetic.exponent']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.exponent'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.arithmetic.floor_divide'>,
 			expression_binary_arithmetic_floor_divide$Slots
@@ -9314,13 +9328,13 @@ type _I59 =
 			TailInput<PythonMap, 'expression.binary.arithmetic.floor_divide', 'arithmetic.floor_divide'>,
 			expression_binary_arithmetic_floor_divide$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.arithmetic.floor_divide']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.floor_divide'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.arithmetic.modulo'>, expression_binary_arithmetic_modulo$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.arithmetic.modulo', 'arithmetic.modulo'>,
 			expression_binary_arithmetic_modulo$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.arithmetic.modulo']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.modulo'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.arithmetic.multiply'>,
 			expression_binary_arithmetic_multiply$Slots
@@ -9329,7 +9343,7 @@ type _I59 =
 			TailInput<PythonMap, 'expression.binary.arithmetic.multiply', 'arithmetic.multiply'>,
 			expression_binary_arithmetic_multiply$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.arithmetic.multiply']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.multiply'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.arithmetic.subtract'>,
 			expression_binary_arithmetic_subtract$Slots
@@ -9338,34 +9352,34 @@ type _I59 =
 			TailInput<PythonMap, 'expression.binary.arithmetic.subtract', 'arithmetic.subtract'>,
 			expression_binary_arithmetic_subtract$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.arithmetic.subtract']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.subtract'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.bitwise.and'>, expression_binary_bitwise_and$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.bitwise.and', 'bitwise.and'>, expression_binary_bitwise_and$Slots>
-	| PythonMap['nodes']['expression.binary.bitwise.and']
+	| NodeInput<PythonMap, 'expression.binary.bitwise.and'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.bitwise.or'>, expression_binary_bitwise_or$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.bitwise.or', 'bitwise.or'>, expression_binary_bitwise_or$Slots>
-	| PythonMap['nodes']['expression.binary.bitwise.or']
+	| NodeInput<PythonMap, 'expression.binary.bitwise.or'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.bitwise.xor'>, expression_binary_bitwise_xor$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.bitwise.xor', 'xor'>, expression_binary_bitwise_xor$Slots>
-	| PythonMap['nodes']['expression.binary.bitwise.xor']
+	| NodeInput<PythonMap, 'expression.binary.bitwise.xor'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.comparison.chain'>, expression_binary_comparison_chain$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.comparison.chain', 'chain'>,
 			expression_binary_comparison_chain$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.comparison.chain']
+	| NodeInput<PythonMap, 'expression.binary.comparison.chain'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.comparison.equal'>, expression_binary_comparison_equal$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.comparison.equal', 'equal'>,
 			expression_binary_comparison_equal$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.comparison.equal']
+	| NodeInput<PythonMap, 'expression.binary.comparison.equal'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.comparison.greater'>, expression_binary_comparison_greater$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.comparison.greater', 'greater'>,
 			expression_binary_comparison_greater$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.comparison.greater']
+	| NodeInput<PythonMap, 'expression.binary.comparison.greater'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.comparison.greater_equal'>,
 			expression_binary_comparison_greater_equal$Slots
@@ -9374,10 +9388,10 @@ type _I59 =
 			TailInput<PythonMap, 'expression.binary.comparison.greater_equal', 'greater_equal'>,
 			expression_binary_comparison_greater_equal$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.comparison.greater_equal']
+	| NodeInput<PythonMap, 'expression.binary.comparison.greater_equal'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.comparison.less'>, expression_binary_comparison_less$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.comparison.less', 'less'>, expression_binary_comparison_less$Slots>
-	| PythonMap['nodes']['expression.binary.comparison.less']
+	| NodeInput<PythonMap, 'expression.binary.comparison.less'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.comparison.less_equal'>,
 			expression_binary_comparison_less_equal$Slots
@@ -9386,7 +9400,7 @@ type _I59 =
 			TailInput<PythonMap, 'expression.binary.comparison.less_equal', 'less_equal'>,
 			expression_binary_comparison_less_equal$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.comparison.less_equal']
+	| NodeInput<PythonMap, 'expression.binary.comparison.less_equal'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.comparison.not_equal'>,
 			expression_binary_comparison_not_equal$Slots
@@ -9395,7 +9409,7 @@ type _I59 =
 			TailInput<PythonMap, 'expression.binary.comparison.not_equal', 'not_equal'>,
 			expression_binary_comparison_not_equal$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.comparison.not_equal']
+	| NodeInput<PythonMap, 'expression.binary.comparison.not_equal'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.comparison.not_equal.legacy'>,
 			expression_binary_comparison_not_equal_legacy$Slots
@@ -9404,61 +9418,61 @@ type _I59 =
 			TailInput<PythonMap, 'expression.binary.comparison.not_equal.legacy', 'legacy'>,
 			expression_binary_comparison_not_equal_legacy$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.comparison.not_equal.legacy']
+	| NodeInput<PythonMap, 'expression.binary.comparison.not_equal.legacy'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.identity.is'>, expression_binary_identity_is$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.identity.is', 'is'>, expression_binary_identity_is$Slots>
-	| PythonMap['nodes']['expression.binary.identity.is']
+	| NodeInput<PythonMap, 'expression.binary.identity.is'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.identity.is_not'>, expression_binary_identity_is_not$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.identity.is_not', 'is_not'>,
 			expression_binary_identity_is_not$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.identity.is_not']
+	| NodeInput<PythonMap, 'expression.binary.identity.is_not'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.logical.and'>, expression_binary_logical_and$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.logical.and', 'logical.and'>, expression_binary_logical_and$Slots>
-	| PythonMap['nodes']['expression.binary.logical.and']
+	| NodeInput<PythonMap, 'expression.binary.logical.and'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.logical.or'>, expression_binary_logical_or$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.logical.or', 'logical.or'>, expression_binary_logical_or$Slots>
-	| PythonMap['nodes']['expression.binary.logical.or']
+	| NodeInput<PythonMap, 'expression.binary.logical.or'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.matrix_multiply'>, expression_binary_matrix_multiply$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.matrix_multiply', 'binary.matrix_multiply'>,
 			expression_binary_matrix_multiply$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.matrix_multiply']
+	| NodeInput<PythonMap, 'expression.binary.matrix_multiply'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.membership.in'>, expression_binary_membership_in$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.membership.in', 'in'>, expression_binary_membership_in$Slots>
-	| PythonMap['nodes']['expression.binary.membership.in']
+	| NodeInput<PythonMap, 'expression.binary.membership.in'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.membership.not_in'>, expression_binary_membership_not_in$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.membership.not_in', 'not_in'>,
 			expression_binary_membership_not_in$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.membership.not_in']
+	| NodeInput<PythonMap, 'expression.binary.membership.not_in'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.shift.left'>, expression_binary_shift_left$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.shift.left', 'left'>, expression_binary_shift_left$Slots>
-	| PythonMap['nodes']['expression.binary.shift.left']
+	| NodeInput<PythonMap, 'expression.binary.shift.left'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.shift.right'>, expression_binary_shift_right$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.shift.right', 'right'>, expression_binary_shift_right$Slots>
-	| PythonMap['nodes']['expression.binary.shift.right']
+	| NodeInput<PythonMap, 'expression.binary.shift.right'>
 	| ArmInput<BuildInput<PythonMap, 'expression.call'>, expression_call$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.call', 'call'>, expression_call$Slots>
-	| PythonMap['nodes']['expression.call']
+	| NodeInput<PythonMap, 'expression.call'>
 	| ArmInput<BuildInput<PythonMap, 'expression.call.member'>, expression_call_member$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.call.member', 'call.member'>, expression_call_member$Slots>
-	| PythonMap['nodes']['expression.call.member']
+	| NodeInput<PythonMap, 'expression.call.member'>
 	| ArmInput<BuildInput<PythonMap, 'expression.collection.list'>, expression_collection_list$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.collection.list', 'collection.list'>, expression_collection_list$Slots>
-	| PythonMap['nodes']['expression.collection.list']
+	| NodeInput<PythonMap, 'expression.collection.list'>
 	| ArmInput<BuildInput<PythonMap, 'expression.collection.map'>, expression_collection_map$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.collection.map', 'collection.map'>, expression_collection_map$Slots>
-	| PythonMap['nodes']['expression.collection.map']
+	| NodeInput<PythonMap, 'expression.collection.map'>
 	| ArmInput<BuildInput<PythonMap, 'expression.collection.set'>, expression_collection_set$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.collection.set', 'collection.set'>, expression_collection_set$Slots>
-	| PythonMap['nodes']['expression.collection.set']
+	| NodeInput<PythonMap, 'expression.collection.set'>
 	| ArmInput<BuildInput<PythonMap, 'expression.collection.tuple'>, expression_collection_tuple$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.collection.tuple', 'tuple'>, expression_collection_tuple$Slots>
-	| PythonMap['nodes']['expression.collection.tuple']
+	| NodeInput<PythonMap, 'expression.collection.tuple'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.collection.tuple.bare', 'expression_statement_tuple'>,
 			expression_collection_tuple_bare$307$150$Slots
@@ -9467,141 +9481,141 @@ type _I59 =
 			TailInput<PythonMap, 'expression.collection.tuple.bare', 'bare', 'expression_statement_tuple'>,
 			expression_collection_tuple_bare$307$150$Slots
 	  >
-	| PythonMap['nodes']['expression.collection.tuple.bare']
+	| NodeInput<PythonMap, 'expression.collection.tuple.bare'>
 	| ArmInput<BuildInput<PythonMap, 'expression.comprehension.generator'>, expression_comprehension_generator$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.comprehension.generator', 'generator'>,
 			expression_comprehension_generator$Slots
 	  >
-	| PythonMap['nodes']['expression.comprehension.generator']
+	| NodeInput<PythonMap, 'expression.comprehension.generator'>
 	| ArmInput<BuildInput<PythonMap, 'expression.comprehension.list'>, expression_comprehension_list$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.comprehension.list', 'comprehension.list'>,
 			expression_comprehension_list$Slots
 	  >
-	| PythonMap['nodes']['expression.comprehension.list']
+	| NodeInput<PythonMap, 'expression.comprehension.list'>
 	| ArmInput<BuildInput<PythonMap, 'expression.comprehension.map'>, expression_comprehension_map$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.comprehension.map', 'comprehension.map'>,
 			expression_comprehension_map$Slots
 	  >
-	| PythonMap['nodes']['expression.comprehension.map']
+	| NodeInput<PythonMap, 'expression.comprehension.map'>
 	| ArmInput<BuildInput<PythonMap, 'expression.comprehension.set'>, expression_comprehension_set$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.comprehension.set', 'comprehension.set'>,
 			expression_comprehension_set$Slots
 	  >
-	| PythonMap['nodes']['expression.comprehension.set']
+	| NodeInput<PythonMap, 'expression.comprehension.set'>
 	| ArmInput<BuildInput<PythonMap, 'expression.conditional'>, expression_conditional$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.conditional', 'conditional'>, expression_conditional$Slots>
-	| PythonMap['nodes']['expression.conditional']
+	| NodeInput<PythonMap, 'expression.conditional'>
 	| ArmInput<BuildInput<PythonMap, 'expression.lambda'>, expression_lambda$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
-	| PythonMap['nodes']['expression.lambda']
+	| NodeInput<PythonMap, 'expression.lambda'>
 	| ArmInput<BuildInput<PythonMap, 'expression.member'>, expression_member$Slots>
-	| PythonMap['nodes']['expression.member']
+	| NodeInput<PythonMap, 'expression.member'>
 	| ArmInput<BuildInput<PythonMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
-	| PythonMap['nodes']['expression.parenthesized']
+	| NodeInput<PythonMap, 'expression.parenthesized'>
 	| ArmInput<BuildInput<PythonMap, 'expression.subscript'>, expression_subscript$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
-	| PythonMap['nodes']['expression.subscript']
+	| NodeInput<PythonMap, 'expression.subscript'>
 	| ArmInput<BuildInput<PythonMap, 'expression.unary.bitwise_not'>, expression_unary_bitwise_not$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.unary.bitwise_not', 'bitwise_not'>, expression_unary_bitwise_not$Slots>
-	| PythonMap['nodes']['expression.unary.bitwise_not']
+	| NodeInput<PythonMap, 'expression.unary.bitwise_not'>
 	| ArmInput<BuildInput<PythonMap, 'expression.unary.negation'>, expression_unary_negation$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.unary.negation', 'negation'>, expression_unary_negation$Slots>
-	| PythonMap['nodes']['expression.unary.negation']
+	| NodeInput<PythonMap, 'expression.unary.negation'>
 	| ArmInput<BuildInput<PythonMap, 'expression.unary.not'>, expression_unary_not$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.unary.not', 'not'>, expression_unary_not$Slots>
-	| PythonMap['nodes']['expression.unary.not']
+	| NodeInput<PythonMap, 'expression.unary.not'>
 	| ArmInput<BuildInput<PythonMap, 'expression.unary.plus'>, expression_unary_plus$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.unary.plus', 'plus'>, expression_unary_plus$Slots>
-	| PythonMap['nodes']['expression.unary.plus']
+	| NodeInput<PythonMap, 'expression.unary.plus'>
 	| ArmInput<BuildInput<PythonMap, 'expression.yield'>, expression_yield$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.yield', 'yield'>, expression_yield$Slots>
-	| PythonMap['nodes']['expression.yield']
+	| NodeInput<PythonMap, 'expression.yield'>
 	| ArmInput<BuildInput<PythonMap, 'expression.yield.delegate'>, expression_yield_delegate$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.yield.delegate', 'delegate'>, expression_yield_delegate$Slots>
-	| PythonMap['nodes']['expression.yield.delegate']
+	| NodeInput<PythonMap, 'expression.yield.delegate'>
 	| BuildInput<PythonMap, 'identifier.simple'>
 	| TailInput<PythonMap, 'identifier.simple', 'simple' | 'identifier'>
-	| PythonMap['nodes']['identifier.simple']
+	| NodeInput<PythonMap, 'identifier.simple'>
 	| BuildInput<PythonMap, 'literal.boolean.false'>
 	| TailInput<PythonMap, 'literal.boolean.false', 'false'>
-	| PythonMap['nodes']['literal.boolean.false']
+	| NodeInput<PythonMap, 'literal.boolean.false'>
 	| BuildInput<PythonMap, 'literal.boolean.true'>
 	| TailInput<PythonMap, 'literal.boolean.true', 'true'>
-	| PythonMap['nodes']['literal.boolean.true']
+	| NodeInput<PythonMap, 'literal.boolean.true'>
 	| BuildInput<PythonMap, 'literal.ellipsis'>
 	| TailInput<PythonMap, 'literal.ellipsis', 'ellipsis'>
-	| PythonMap['nodes']['literal.ellipsis']
+	| NodeInput<PythonMap, 'literal.ellipsis'>
 	| BuildInput<PythonMap, 'literal.null'>
 	| TailInput<PythonMap, 'literal.null', 'null'>
-	| PythonMap['nodes']['literal.null']
+	| NodeInput<PythonMap, 'literal.null'>
 	| BuildInput<PythonMap, 'literal.number.float'>
 	| TailInput<PythonMap, 'literal.number.float', 'float'>
-	| PythonMap['nodes']['literal.number.float']
+	| NodeInput<PythonMap, 'literal.number.float'>
 	| BuildInput<PythonMap, 'literal.number.float.leading_point'>
 	| TailInput<PythonMap, 'literal.number.float.leading_point', 'leading_point'>
-	| PythonMap['nodes']['literal.number.float.leading_point']
+	| NodeInput<PythonMap, 'literal.number.float.leading_point'>
 	| BuildInput<PythonMap, 'literal.number.float.scientific'>
 	| TailInput<PythonMap, 'literal.number.float.scientific', 'scientific'>
-	| PythonMap['nodes']['literal.number.float.scientific']
+	| NodeInput<PythonMap, 'literal.number.float.scientific'>
 	| BuildInput<PythonMap, 'literal.number.integer'>
 	| TailInput<PythonMap, 'literal.number.integer', 'integer'>
-	| PythonMap['nodes']['literal.number.integer']
+	| NodeInput<PythonMap, 'literal.number.integer'>
 	| BuildInput<PythonMap, 'literal.number.integer.big'>
 	| TailInput<PythonMap, 'literal.number.integer.big', 'big'>
-	| PythonMap['nodes']['literal.number.integer.big']
+	| NodeInput<PythonMap, 'literal.number.integer.big'>
 	| BuildInput<PythonMap, 'literal.number.integer.big.binary'>
 	| TailInput<PythonMap, 'literal.number.integer.big.binary', 'big.binary'>
-	| PythonMap['nodes']['literal.number.integer.big.binary']
+	| NodeInput<PythonMap, 'literal.number.integer.big.binary'>
 	| BuildInput<PythonMap, 'literal.number.integer.big.hex'>
 	| TailInput<PythonMap, 'literal.number.integer.big.hex', 'big.hex'>
-	| PythonMap['nodes']['literal.number.integer.big.hex']
+	| NodeInput<PythonMap, 'literal.number.integer.big.hex'>
 	| BuildInput<PythonMap, 'literal.number.integer.big.octal'>
 	| TailInput<PythonMap, 'literal.number.integer.big.octal', 'big.octal'>
-	| PythonMap['nodes']['literal.number.integer.big.octal']
+	| NodeInput<PythonMap, 'literal.number.integer.big.octal'>
 	| BuildInput<PythonMap, 'literal.number.integer.binary'>
 	| TailInput<PythonMap, 'literal.number.integer.binary', 'integer.binary'>
-	| PythonMap['nodes']['literal.number.integer.binary']
+	| NodeInput<PythonMap, 'literal.number.integer.binary'>
 	| BuildInput<PythonMap, 'literal.number.integer.hex'>
 	| TailInput<PythonMap, 'literal.number.integer.hex', 'integer.hex'>
-	| PythonMap['nodes']['literal.number.integer.hex']
+	| NodeInput<PythonMap, 'literal.number.integer.hex'>
 	| BuildInput<PythonMap, 'literal.number.integer.imaginary'>
 	| TailInput<PythonMap, 'literal.number.integer.imaginary', 'imaginary'>
-	| PythonMap['nodes']['literal.number.integer.imaginary']
+	| NodeInput<PythonMap, 'literal.number.integer.imaginary'>
 	| BuildInput<PythonMap, 'literal.number.integer.octal'>
 	| TailInput<PythonMap, 'literal.number.integer.octal', 'integer.octal'>
-	| PythonMap['nodes']['literal.number.integer.octal']
+	| NodeInput<PythonMap, 'literal.number.integer.octal'>
 	| BuildInput<PythonMap, 'literal.string'>
 	| TailInput<PythonMap, 'literal.string', 'string'>
-	| PythonMap['nodes']['literal.string']
+	| NodeInput<PythonMap, 'literal.string'>
 	| BuildInput<PythonMap, 'literal.string.bytes'>
 	| TailInput<PythonMap, 'literal.string.bytes', 'bytes'>
-	| PythonMap['nodes']['literal.string.bytes']
+	| NodeInput<PythonMap, 'literal.string.bytes'>
 	| BuildInput<PythonMap, 'literal.string.bytes.multiline'>
 	| TailInput<PythonMap, 'literal.string.bytes.multiline', 'bytes.multiline'>
-	| PythonMap['nodes']['literal.string.bytes.multiline']
+	| NodeInput<PythonMap, 'literal.string.bytes.multiline'>
 	| BuildInput<PythonMap, 'literal.string.bytes.raw'>
 	| TailInput<PythonMap, 'literal.string.bytes.raw', 'bytes.raw'>
-	| PythonMap['nodes']['literal.string.bytes.raw']
+	| NodeInput<PythonMap, 'literal.string.bytes.raw'>
 	| BuildInput<PythonMap, 'literal.string.bytes.raw.multiline'>
 	| TailInput<PythonMap, 'literal.string.bytes.raw.multiline', 'bytes.raw.multiline'>
-	| PythonMap['nodes']['literal.string.bytes.raw.multiline']
+	| NodeInput<PythonMap, 'literal.string.bytes.raw.multiline'>
 	| ArmInput<BuildInput<PythonMap, 'literal.string.concatenated'>, literal_string_concatenated$Slots>
 	| ArmInput<TailInput<PythonMap, 'literal.string.concatenated', 'concatenated'>, literal_string_concatenated$Slots>
-	| PythonMap['nodes']['literal.string.concatenated']
+	| NodeInput<PythonMap, 'literal.string.concatenated'>
 	| ArmInput<BuildInput<PythonMap, 'literal.string.interpolated'>, literal_string_interpolated$Slots>
 	| ArmInput<TailInput<PythonMap, 'literal.string.interpolated', 'interpolated'>, literal_string_interpolated$Slots>
-	| PythonMap['nodes']['literal.string.interpolated']
+	| NodeInput<PythonMap, 'literal.string.interpolated'>
 	| ArmInput<BuildInput<PythonMap, 'literal.string.interpolated.deferred'>, literal_string_interpolated_deferred$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'literal.string.interpolated.deferred', 'deferred'>,
 			literal_string_interpolated_deferred$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.deferred']
+	| NodeInput<PythonMap, 'literal.string.interpolated.deferred'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.deferred.multiline'>,
 			literal_string_interpolated_deferred_multiline$Slots
@@ -9610,7 +9624,7 @@ type _I59 =
 			TailInput<PythonMap, 'literal.string.interpolated.deferred.multiline', 'deferred.multiline'>,
 			literal_string_interpolated_deferred_multiline$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.deferred.multiline']
+	| NodeInput<PythonMap, 'literal.string.interpolated.deferred.multiline'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.deferred.raw'>,
 			literal_string_interpolated_deferred_raw$Slots
@@ -9619,7 +9633,7 @@ type _I59 =
 			TailInput<PythonMap, 'literal.string.interpolated.deferred.raw', 'deferred.raw'>,
 			literal_string_interpolated_deferred_raw$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.deferred.raw']
+	| NodeInput<PythonMap, 'literal.string.interpolated.deferred.raw'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.deferred.raw.multiline'>,
 			literal_string_interpolated_deferred_raw_multiline$Slots
@@ -9628,7 +9642,7 @@ type _I59 =
 			TailInput<PythonMap, 'literal.string.interpolated.deferred.raw.multiline', 'deferred.raw.multiline'>,
 			literal_string_interpolated_deferred_raw_multiline$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.deferred.raw.multiline']
+	| NodeInput<PythonMap, 'literal.string.interpolated.deferred.raw.multiline'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.multiline'>,
 			literal_string_interpolated_multiline$Slots
@@ -9637,13 +9651,13 @@ type _I59 =
 			TailInput<PythonMap, 'literal.string.interpolated.multiline', 'interpolated.multiline'>,
 			literal_string_interpolated_multiline$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.multiline']
+	| NodeInput<PythonMap, 'literal.string.interpolated.multiline'>
 	| ArmInput<BuildInput<PythonMap, 'literal.string.interpolated.raw'>, literal_string_interpolated_raw$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'literal.string.interpolated.raw', 'interpolated.raw'>,
 			literal_string_interpolated_raw$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.raw']
+	| NodeInput<PythonMap, 'literal.string.interpolated.raw'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.raw.multiline'>,
 			literal_string_interpolated_raw_multiline$Slots
@@ -9652,109 +9666,109 @@ type _I59 =
 			TailInput<PythonMap, 'literal.string.interpolated.raw.multiline', 'interpolated.raw.multiline'>,
 			literal_string_interpolated_raw_multiline$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.raw.multiline']
+	| NodeInput<PythonMap, 'literal.string.interpolated.raw.multiline'>
 	| BuildInput<PythonMap, 'literal.string.multiline'>
 	| TailInput<PythonMap, 'literal.string.multiline', 'string.multiline'>
-	| PythonMap['nodes']['literal.string.multiline']
+	| NodeInput<PythonMap, 'literal.string.multiline'>
 	| BuildInput<PythonMap, 'literal.string.raw'>
 	| TailInput<PythonMap, 'literal.string.raw', 'string.raw'>
-	| PythonMap['nodes']['literal.string.raw']
+	| NodeInput<PythonMap, 'literal.string.raw'>
 	| BuildInput<PythonMap, 'literal.string.raw.multiline'>
 	| TailInput<PythonMap, 'literal.string.raw.multiline', 'string.raw.multiline'>
-	| PythonMap['nodes']['literal.string.raw.multiline']
+	| NodeInput<PythonMap, 'literal.string.raw.multiline'>
 	| BuildInput<PythonMap, 'literal.string.unicode'>
 	| TailInput<PythonMap, 'literal.string.unicode', 'unicode'>
-	| PythonMap['nodes']['literal.string.unicode']
+	| NodeInput<PythonMap, 'literal.string.unicode'>
 	| ArmInput<BuildInput<PythonMap, 'statement.assert'>, statement_assert$Slots>
 	| ArmInput<TailInput<PythonMap, 'statement.assert', 'assert'>, statement_assert$Slots>
-	| PythonMap['nodes']['statement.assert']
+	| NodeInput<PythonMap, 'statement.assert'>
 	| ArmInput<BuildInput<PythonMap, 'statement.delete'>, statement_delete$Slots>
 	| ArmInput<TailInput<PythonMap, 'statement.delete', 'delete'>, statement_delete$Slots>
-	| PythonMap['nodes']['statement.delete']
+	| NodeInput<PythonMap, 'statement.delete'>
 	| ArmInput<BuildInput<PythonMap, 'statement.exec'>, statement_exec$Slots>
 	| ArmInput<TailInput<PythonMap, 'statement.exec', 'exec'>, statement_exec$Slots>
-	| PythonMap['nodes']['statement.exec']
+	| NodeInput<PythonMap, 'statement.exec'>
 	| BuildInput<PythonMap, 'statement.global'>
 	| TailInput<PythonMap, 'statement.global', 'global'>
-	| PythonMap['nodes']['statement.global']
+	| NodeInput<PythonMap, 'statement.global'>
 	| ArmInput<BuildInput<PythonMap, 'statement.if'>, statement_if$Slots>
 	| ArmInput<BuildInput<PythonMap, 'statement.if'>, statement_if$160$Slots>
 	| ArmInput<TailInput<PythonMap, 'statement.if', 'if'>, statement_if$Slots>
 	| ArmInput<TailInput<PythonMap, 'statement.if', 'if'>, statement_if$160$Slots>
-	| PythonMap['nodes']['statement.if']
+	| NodeInput<PythonMap, 'statement.if'>
 	| ArmInput<BuildInput<PythonMap, 'statement.import'>, statement_import$Slots>
 	| ArmInput<TailInput<PythonMap, 'statement.import', 'import'>, statement_import$Slots>
-	| PythonMap['nodes']['statement.import']
+	| NodeInput<PythonMap, 'statement.import'>
 	| ArmInput<BuildInput<PythonMap, 'statement.import.from'>, statement_import_from$Slots>
 	| ArmInput<TailInput<PythonMap, 'statement.import.from', 'from'>, statement_import_from$Slots>
-	| PythonMap['nodes']['statement.import.from']
+	| NodeInput<PythonMap, 'statement.import.from'>
 	| ArmInput<BuildInput<PythonMap, 'statement.import.future'>, statement_import_future$Slots>
 	| ArmInput<TailInput<PythonMap, 'statement.import.future', 'future'>, statement_import_future$Slots>
-	| PythonMap['nodes']['statement.import.future']
+	| NodeInput<PythonMap, 'statement.import.future'>
 	| ArmInput<BuildInput<PythonMap, 'statement.loop.for_each'>, statement_loop_for_each$Slots>
 	| ArmInput<TailInput<PythonMap, 'statement.loop.for_each', 'for_each'>, statement_loop_for_each$Slots>
-	| PythonMap['nodes']['statement.loop.for_each']
+	| NodeInput<PythonMap, 'statement.loop.for_each'>
 	| ArmInput<BuildInput<PythonMap, 'statement.loop.while'>, statement_loop_while$Slots>
 	| ArmInput<TailInput<PythonMap, 'statement.loop.while', 'while'>, statement_loop_while$Slots>
-	| PythonMap['nodes']['statement.loop.while']
+	| NodeInput<PythonMap, 'statement.loop.while'>
 	| ArmInput<BuildInput<PythonMap, 'statement.match'>, statement_match$Slots>
 	| ArmInput<TailInput<PythonMap, 'statement.match', 'match'>, statement_match$Slots>
-	| PythonMap['nodes']['statement.match']
+	| NodeInput<PythonMap, 'statement.match'>
 	| BuildInput<PythonMap, 'statement.nonlocal'>
 	| TailInput<PythonMap, 'statement.nonlocal', 'nonlocal'>
-	| PythonMap['nodes']['statement.nonlocal']
+	| NodeInput<PythonMap, 'statement.nonlocal'>
 	| ArmInput<BuildInput<PythonMap, 'statement.print'>, statement_print$Slots>
 	| ArmInput<TailInput<PythonMap, 'statement.print', 'print'>, statement_print$Slots>
-	| PythonMap['nodes']['statement.print']
+	| NodeInput<PythonMap, 'statement.print'>
 	| ArmInput<BuildInput<PythonMap, 'statement.resource'>, statement_resource$Slots>
 	| ArmInput<TailInput<PythonMap, 'statement.resource', 'resource'>, statement_resource$Slots>
-	| PythonMap['nodes']['statement.resource']
+	| NodeInput<PythonMap, 'statement.resource'>
 	| ArmInput<BuildInput<PythonMap, 'statement.return'>, statement_return$Slots>
 	| ArmInput<TailInput<PythonMap, 'statement.return', 'return'>, statement_return$Slots>
-	| PythonMap['nodes']['statement.return']
+	| NodeInput<PythonMap, 'statement.return'>
 	| ArmInput<BuildInput<PythonMap, 'statement.throw'>, statement_throw$Slots>
 	| ArmInput<TailInput<PythonMap, 'statement.throw', 'throw'>, statement_throw$Slots>
-	| PythonMap['nodes']['statement.throw']
+	| NodeInput<PythonMap, 'statement.throw'>
 	| ArmInput<BuildInput<PythonMap, 'statement.try'>, statement_try$Slots>
 	| ArmInput<TailInput<PythonMap, 'statement.try', 'try'>, statement_try$Slots>
-	| PythonMap['nodes']['statement.try'];
+	| NodeInput<PythonMap, 'statement.try'>;
 type _I60 =
 	| ArmInput<BuildInput<PythonMap, 'declaration.import.namespace'>, declaration_import_namespace$Slots>
 	| ArmInput<TailInput<PythonMap, 'declaration.import.namespace', 'namespace'>, declaration_import_namespace$Slots>
-	| PythonMap['nodes']['declaration.import.namespace']
+	| NodeInput<PythonMap, 'declaration.import.namespace'>
 	| ArmInput<BuildInput<PythonMap, 'identifier.qualified', 'dotted_name'>, identifier_qualified$Slots>
 	| ArmInput<TailInput<PythonMap, 'identifier.qualified', 'qualified', 'dotted_name'>, identifier_qualified$Slots>
-	| PythonMap['nodes']['identifier.qualified'];
+	| NodeInput<PythonMap, 'identifier.qualified'>;
 type _I61 =
 	| ArmInput<BuildInput<PythonMap, 'clause.import.relative'>, clause_import_relative$Slots>
 	| ArmInput<TailInput<PythonMap, 'clause.import.relative', 'relative'>, clause_import_relative$Slots>
-	| PythonMap['nodes']['clause.import.relative']
+	| NodeInput<PythonMap, 'clause.import.relative'>
 	| ArmInput<BuildInput<PythonMap, 'identifier.qualified', 'dotted_name'>, identifier_qualified$Slots>
 	| ArmInput<TailInput<PythonMap, 'identifier.qualified', 'qualified', 'dotted_name'>, identifier_qualified$Slots>
-	| PythonMap['nodes']['identifier.qualified'];
+	| NodeInput<PythonMap, 'identifier.qualified'>;
 type _I62 =
 	| '*'
 	| Text<PythonMap, 'clause.import.wildcard'>
 	| ArmInput<BuildInput<PythonMap, 'declaration.import.specifier'>, declaration_import_specifier$Slots>
 	| ArmInput<TailInput<PythonMap, 'declaration.import.specifier', 'specifier'>, declaration_import_specifier$Slots>
-	| PythonMap['nodes']['declaration.import.specifier']
+	| NodeInput<PythonMap, 'declaration.import.specifier'>
 	| ArmInput<BuildInput<PythonMap, 'identifier.qualified', 'dotted_name'>, identifier_qualified$Slots>
 	| ArmInput<TailInput<PythonMap, 'identifier.qualified', 'qualified', 'dotted_name'>, identifier_qualified$Slots>
-	| PythonMap['nodes']['identifier.qualified'];
+	| NodeInput<PythonMap, 'identifier.qualified'>;
 type _I63 =
 	| ArmInput<BuildInput<PythonMap, 'declaration.import.specifier'>, declaration_import_specifier$Slots>
 	| ArmInput<TailInput<PythonMap, 'declaration.import.specifier', 'specifier'>, declaration_import_specifier$Slots>
-	| PythonMap['nodes']['declaration.import.specifier']
+	| NodeInput<PythonMap, 'declaration.import.specifier'>
 	| ArmInput<BuildInput<PythonMap, 'identifier.qualified', 'dotted_name'>, identifier_qualified$Slots>
 	| ArmInput<TailInput<PythonMap, 'identifier.qualified', 'qualified', 'dotted_name'>, identifier_qualified$Slots>
-	| PythonMap['nodes']['identifier.qualified'];
+	| NodeInput<PythonMap, 'identifier.qualified'>;
 type _I64 =
 	| ArmInput<PathInput<PythonMap, 'clause.case.match'>, clause_case_match$Slots>
-	| PythonMap['nodes']['clause.case.match'];
+	| NodeInput<PythonMap, 'clause.case.match'>;
 type _I65 =
 	| ArmInput<PathInput<PythonMap, 'element.resource'>, element_resource$Slots>
-	| PythonMap['nodes']['element.resource'];
-type _I66 = ArmInput<PathInput<PythonMap, 'clause.catch'>, clause_catch$Slots> | PythonMap['nodes']['clause.catch'];
+	| NodeInput<PythonMap, 'element.resource'>;
+type _I66 = ArmInput<PathInput<PythonMap, 'clause.catch'>, clause_catch$Slots> | NodeInput<PythonMap, 'clause.catch'>;
 type _I67 =
 	| Text<PythonMap, 'identifier.simple'>
 	| Text<PythonMap, 'literal.number.integer'>
@@ -9764,16 +9778,16 @@ type _I67 =
 	| true
 	| ArmInput<BuildInput<PythonMap, 'expression.await'>, expression_await$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.await', 'await'>, expression_await$Slots>
-	| PythonMap['nodes']['expression.await']
+	| NodeInput<PythonMap, 'expression.await'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.arithmetic.add'>, expression_binary_arithmetic_add$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.arithmetic.add', 'add'>, expression_binary_arithmetic_add$Slots>
-	| PythonMap['nodes']['expression.binary.arithmetic.add']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.add'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.arithmetic.divide'>, expression_binary_arithmetic_divide$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.arithmetic.divide', 'divide'>,
 			expression_binary_arithmetic_divide$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.arithmetic.divide']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.divide'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.arithmetic.exponent'>,
 			expression_binary_arithmetic_exponent$Slots
@@ -9782,7 +9796,7 @@ type _I67 =
 			TailInput<PythonMap, 'expression.binary.arithmetic.exponent', 'exponent'>,
 			expression_binary_arithmetic_exponent$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.arithmetic.exponent']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.exponent'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.arithmetic.floor_divide'>,
 			expression_binary_arithmetic_floor_divide$Slots
@@ -9791,13 +9805,13 @@ type _I67 =
 			TailInput<PythonMap, 'expression.binary.arithmetic.floor_divide', 'floor_divide'>,
 			expression_binary_arithmetic_floor_divide$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.arithmetic.floor_divide']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.floor_divide'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.arithmetic.modulo'>, expression_binary_arithmetic_modulo$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.arithmetic.modulo', 'modulo'>,
 			expression_binary_arithmetic_modulo$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.arithmetic.modulo']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.modulo'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.arithmetic.multiply'>,
 			expression_binary_arithmetic_multiply$Slots
@@ -9806,7 +9820,7 @@ type _I67 =
 			TailInput<PythonMap, 'expression.binary.arithmetic.multiply', 'multiply'>,
 			expression_binary_arithmetic_multiply$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.arithmetic.multiply']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.multiply'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.arithmetic.subtract'>,
 			expression_binary_arithmetic_subtract$Slots
@@ -9815,168 +9829,168 @@ type _I67 =
 			TailInput<PythonMap, 'expression.binary.arithmetic.subtract', 'subtract'>,
 			expression_binary_arithmetic_subtract$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.arithmetic.subtract']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.subtract'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.bitwise.and'>, expression_binary_bitwise_and$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.bitwise.and', 'and'>, expression_binary_bitwise_and$Slots>
-	| PythonMap['nodes']['expression.binary.bitwise.and']
+	| NodeInput<PythonMap, 'expression.binary.bitwise.and'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.bitwise.or'>, expression_binary_bitwise_or$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.bitwise.or', 'or'>, expression_binary_bitwise_or$Slots>
-	| PythonMap['nodes']['expression.binary.bitwise.or']
+	| NodeInput<PythonMap, 'expression.binary.bitwise.or'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.bitwise.xor'>, expression_binary_bitwise_xor$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.bitwise.xor', 'xor'>, expression_binary_bitwise_xor$Slots>
-	| PythonMap['nodes']['expression.binary.bitwise.xor']
+	| NodeInput<PythonMap, 'expression.binary.bitwise.xor'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.matrix_multiply'>, expression_binary_matrix_multiply$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.matrix_multiply', 'matrix_multiply'>,
 			expression_binary_matrix_multiply$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.matrix_multiply']
+	| NodeInput<PythonMap, 'expression.binary.matrix_multiply'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.shift.left'>, expression_binary_shift_left$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.shift.left', 'left'>, expression_binary_shift_left$Slots>
-	| PythonMap['nodes']['expression.binary.shift.left']
+	| NodeInput<PythonMap, 'expression.binary.shift.left'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.shift.right'>, expression_binary_shift_right$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.shift.right', 'right'>, expression_binary_shift_right$Slots>
-	| PythonMap['nodes']['expression.binary.shift.right']
+	| NodeInput<PythonMap, 'expression.binary.shift.right'>
 	| ArmInput<BuildInput<PythonMap, 'expression.call'>, expression_call$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.call', 'call'>, expression_call$Slots>
-	| PythonMap['nodes']['expression.call']
+	| NodeInput<PythonMap, 'expression.call'>
 	| ArmInput<BuildInput<PythonMap, 'expression.call.member'>, expression_call_member$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.call.member', 'call.member'>, expression_call_member$Slots>
-	| PythonMap['nodes']['expression.call.member']
+	| NodeInput<PythonMap, 'expression.call.member'>
 	| ArmInput<BuildInput<PythonMap, 'expression.collection.list'>, expression_collection_list$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.collection.list', 'collection.list'>, expression_collection_list$Slots>
-	| PythonMap['nodes']['expression.collection.list']
+	| NodeInput<PythonMap, 'expression.collection.list'>
 	| ArmInput<BuildInput<PythonMap, 'expression.collection.map'>, expression_collection_map$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.collection.map', 'collection.map'>, expression_collection_map$Slots>
-	| PythonMap['nodes']['expression.collection.map']
+	| NodeInput<PythonMap, 'expression.collection.map'>
 	| ArmInput<BuildInput<PythonMap, 'expression.collection.set'>, expression_collection_set$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.collection.set', 'collection.set'>, expression_collection_set$Slots>
-	| PythonMap['nodes']['expression.collection.set']
+	| NodeInput<PythonMap, 'expression.collection.set'>
 	| ArmInput<BuildInput<PythonMap, 'expression.collection.tuple'>, expression_collection_tuple$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.collection.tuple', 'tuple'>, expression_collection_tuple$Slots>
-	| PythonMap['nodes']['expression.collection.tuple']
+	| NodeInput<PythonMap, 'expression.collection.tuple'>
 	| ArmInput<BuildInput<PythonMap, 'expression.comprehension.generator'>, expression_comprehension_generator$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.comprehension.generator', 'generator'>,
 			expression_comprehension_generator$Slots
 	  >
-	| PythonMap['nodes']['expression.comprehension.generator']
+	| NodeInput<PythonMap, 'expression.comprehension.generator'>
 	| ArmInput<BuildInput<PythonMap, 'expression.comprehension.list'>, expression_comprehension_list$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.comprehension.list', 'comprehension.list'>,
 			expression_comprehension_list$Slots
 	  >
-	| PythonMap['nodes']['expression.comprehension.list']
+	| NodeInput<PythonMap, 'expression.comprehension.list'>
 	| ArmInput<BuildInput<PythonMap, 'expression.comprehension.map'>, expression_comprehension_map$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.comprehension.map', 'comprehension.map'>,
 			expression_comprehension_map$Slots
 	  >
-	| PythonMap['nodes']['expression.comprehension.map']
+	| NodeInput<PythonMap, 'expression.comprehension.map'>
 	| ArmInput<BuildInput<PythonMap, 'expression.comprehension.set'>, expression_comprehension_set$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.comprehension.set', 'comprehension.set'>,
 			expression_comprehension_set$Slots
 	  >
-	| PythonMap['nodes']['expression.comprehension.set']
+	| NodeInput<PythonMap, 'expression.comprehension.set'>
 	| ArmInput<BuildInput<PythonMap, 'expression.member'>, expression_member$Slots>
-	| PythonMap['nodes']['expression.member']
+	| NodeInput<PythonMap, 'expression.member'>
 	| ArmInput<BuildInput<PythonMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
-	| PythonMap['nodes']['expression.parenthesized']
+	| NodeInput<PythonMap, 'expression.parenthesized'>
 	| ArmInput<BuildInput<PythonMap, 'expression.subscript'>, expression_subscript$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
-	| PythonMap['nodes']['expression.subscript']
+	| NodeInput<PythonMap, 'expression.subscript'>
 	| ArmInput<BuildInput<PythonMap, 'expression.unary.bitwise_not'>, expression_unary_bitwise_not$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.unary.bitwise_not', 'bitwise_not'>, expression_unary_bitwise_not$Slots>
-	| PythonMap['nodes']['expression.unary.bitwise_not']
+	| NodeInput<PythonMap, 'expression.unary.bitwise_not'>
 	| ArmInput<BuildInput<PythonMap, 'expression.unary.negation'>, expression_unary_negation$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.unary.negation', 'negation'>, expression_unary_negation$Slots>
-	| PythonMap['nodes']['expression.unary.negation']
+	| NodeInput<PythonMap, 'expression.unary.negation'>
 	| ArmInput<BuildInput<PythonMap, 'expression.unary.plus'>, expression_unary_plus$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.unary.plus', 'plus'>, expression_unary_plus$Slots>
-	| PythonMap['nodes']['expression.unary.plus']
+	| NodeInput<PythonMap, 'expression.unary.plus'>
 	| ArmInput<BuildInput<PythonMap, 'identifier.qualified', 'member_type'>, identifier_qualified$236$Slots>
 	| ArmInput<TailInput<PythonMap, 'identifier.qualified', 'qualified', 'member_type'>, identifier_qualified$236$Slots>
-	| PythonMap['nodes']['identifier.qualified']
+	| NodeInput<PythonMap, 'identifier.qualified'>
 	| BuildInput<PythonMap, 'identifier.simple'>
 	| TailInput<PythonMap, 'identifier.simple', 'simple' | 'identifier'>
-	| PythonMap['nodes']['identifier.simple']
+	| NodeInput<PythonMap, 'identifier.simple'>
 	| BuildInput<PythonMap, 'literal.boolean.false'>
 	| TailInput<PythonMap, 'literal.boolean.false', 'false'>
-	| PythonMap['nodes']['literal.boolean.false']
+	| NodeInput<PythonMap, 'literal.boolean.false'>
 	| BuildInput<PythonMap, 'literal.boolean.true'>
 	| TailInput<PythonMap, 'literal.boolean.true', 'true'>
-	| PythonMap['nodes']['literal.boolean.true']
+	| NodeInput<PythonMap, 'literal.boolean.true'>
 	| BuildInput<PythonMap, 'literal.ellipsis'>
 	| TailInput<PythonMap, 'literal.ellipsis', 'ellipsis'>
-	| PythonMap['nodes']['literal.ellipsis']
+	| NodeInput<PythonMap, 'literal.ellipsis'>
 	| BuildInput<PythonMap, 'literal.null'>
 	| TailInput<PythonMap, 'literal.null', 'null'>
-	| PythonMap['nodes']['literal.null']
+	| NodeInput<PythonMap, 'literal.null'>
 	| BuildInput<PythonMap, 'literal.number.float'>
 	| TailInput<PythonMap, 'literal.number.float', 'float'>
-	| PythonMap['nodes']['literal.number.float']
+	| NodeInput<PythonMap, 'literal.number.float'>
 	| BuildInput<PythonMap, 'literal.number.float.leading_point'>
 	| TailInput<PythonMap, 'literal.number.float.leading_point', 'leading_point'>
-	| PythonMap['nodes']['literal.number.float.leading_point']
+	| NodeInput<PythonMap, 'literal.number.float.leading_point'>
 	| BuildInput<PythonMap, 'literal.number.float.scientific'>
 	| TailInput<PythonMap, 'literal.number.float.scientific', 'scientific'>
-	| PythonMap['nodes']['literal.number.float.scientific']
+	| NodeInput<PythonMap, 'literal.number.float.scientific'>
 	| BuildInput<PythonMap, 'literal.number.integer'>
 	| TailInput<PythonMap, 'literal.number.integer', 'integer'>
-	| PythonMap['nodes']['literal.number.integer']
+	| NodeInput<PythonMap, 'literal.number.integer'>
 	| BuildInput<PythonMap, 'literal.number.integer.big'>
 	| TailInput<PythonMap, 'literal.number.integer.big', 'big'>
-	| PythonMap['nodes']['literal.number.integer.big']
+	| NodeInput<PythonMap, 'literal.number.integer.big'>
 	| BuildInput<PythonMap, 'literal.number.integer.big.binary'>
 	| TailInput<PythonMap, 'literal.number.integer.big.binary', 'big.binary'>
-	| PythonMap['nodes']['literal.number.integer.big.binary']
+	| NodeInput<PythonMap, 'literal.number.integer.big.binary'>
 	| BuildInput<PythonMap, 'literal.number.integer.big.hex'>
 	| TailInput<PythonMap, 'literal.number.integer.big.hex', 'big.hex'>
-	| PythonMap['nodes']['literal.number.integer.big.hex']
+	| NodeInput<PythonMap, 'literal.number.integer.big.hex'>
 	| BuildInput<PythonMap, 'literal.number.integer.big.octal'>
 	| TailInput<PythonMap, 'literal.number.integer.big.octal', 'big.octal'>
-	| PythonMap['nodes']['literal.number.integer.big.octal']
+	| NodeInput<PythonMap, 'literal.number.integer.big.octal'>
 	| BuildInput<PythonMap, 'literal.number.integer.binary'>
 	| TailInput<PythonMap, 'literal.number.integer.binary', 'integer.binary'>
-	| PythonMap['nodes']['literal.number.integer.binary']
+	| NodeInput<PythonMap, 'literal.number.integer.binary'>
 	| BuildInput<PythonMap, 'literal.number.integer.hex'>
 	| TailInput<PythonMap, 'literal.number.integer.hex', 'integer.hex'>
-	| PythonMap['nodes']['literal.number.integer.hex']
+	| NodeInput<PythonMap, 'literal.number.integer.hex'>
 	| BuildInput<PythonMap, 'literal.number.integer.imaginary'>
 	| TailInput<PythonMap, 'literal.number.integer.imaginary', 'imaginary'>
-	| PythonMap['nodes']['literal.number.integer.imaginary']
+	| NodeInput<PythonMap, 'literal.number.integer.imaginary'>
 	| BuildInput<PythonMap, 'literal.number.integer.octal'>
 	| TailInput<PythonMap, 'literal.number.integer.octal', 'integer.octal'>
-	| PythonMap['nodes']['literal.number.integer.octal']
+	| NodeInput<PythonMap, 'literal.number.integer.octal'>
 	| BuildInput<PythonMap, 'literal.string'>
 	| TailInput<PythonMap, 'literal.string', 'string'>
-	| PythonMap['nodes']['literal.string']
+	| NodeInput<PythonMap, 'literal.string'>
 	| BuildInput<PythonMap, 'literal.string.bytes'>
 	| TailInput<PythonMap, 'literal.string.bytes', 'bytes'>
-	| PythonMap['nodes']['literal.string.bytes']
+	| NodeInput<PythonMap, 'literal.string.bytes'>
 	| BuildInput<PythonMap, 'literal.string.bytes.multiline'>
 	| TailInput<PythonMap, 'literal.string.bytes.multiline', 'bytes.multiline'>
-	| PythonMap['nodes']['literal.string.bytes.multiline']
+	| NodeInput<PythonMap, 'literal.string.bytes.multiline'>
 	| BuildInput<PythonMap, 'literal.string.bytes.raw'>
 	| TailInput<PythonMap, 'literal.string.bytes.raw', 'bytes.raw'>
-	| PythonMap['nodes']['literal.string.bytes.raw']
+	| NodeInput<PythonMap, 'literal.string.bytes.raw'>
 	| BuildInput<PythonMap, 'literal.string.bytes.raw.multiline'>
 	| TailInput<PythonMap, 'literal.string.bytes.raw.multiline', 'bytes.raw.multiline'>
-	| PythonMap['nodes']['literal.string.bytes.raw.multiline']
+	| NodeInput<PythonMap, 'literal.string.bytes.raw.multiline'>
 	| ArmInput<BuildInput<PythonMap, 'literal.string.concatenated'>, literal_string_concatenated$Slots>
 	| ArmInput<TailInput<PythonMap, 'literal.string.concatenated', 'concatenated'>, literal_string_concatenated$Slots>
-	| PythonMap['nodes']['literal.string.concatenated']
+	| NodeInput<PythonMap, 'literal.string.concatenated'>
 	| ArmInput<BuildInput<PythonMap, 'literal.string.interpolated'>, literal_string_interpolated$Slots>
 	| ArmInput<TailInput<PythonMap, 'literal.string.interpolated', 'interpolated'>, literal_string_interpolated$Slots>
-	| PythonMap['nodes']['literal.string.interpolated']
+	| NodeInput<PythonMap, 'literal.string.interpolated'>
 	| ArmInput<BuildInput<PythonMap, 'literal.string.interpolated.deferred'>, literal_string_interpolated_deferred$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'literal.string.interpolated.deferred', 'deferred'>,
 			literal_string_interpolated_deferred$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.deferred']
+	| NodeInput<PythonMap, 'literal.string.interpolated.deferred'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.deferred.multiline'>,
 			literal_string_interpolated_deferred_multiline$Slots
@@ -9985,7 +9999,7 @@ type _I67 =
 			TailInput<PythonMap, 'literal.string.interpolated.deferred.multiline', 'deferred.multiline'>,
 			literal_string_interpolated_deferred_multiline$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.deferred.multiline']
+	| NodeInput<PythonMap, 'literal.string.interpolated.deferred.multiline'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.deferred.raw'>,
 			literal_string_interpolated_deferred_raw$Slots
@@ -9994,7 +10008,7 @@ type _I67 =
 			TailInput<PythonMap, 'literal.string.interpolated.deferred.raw', 'deferred.raw'>,
 			literal_string_interpolated_deferred_raw$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.deferred.raw']
+	| NodeInput<PythonMap, 'literal.string.interpolated.deferred.raw'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.deferred.raw.multiline'>,
 			literal_string_interpolated_deferred_raw_multiline$Slots
@@ -10003,7 +10017,7 @@ type _I67 =
 			TailInput<PythonMap, 'literal.string.interpolated.deferred.raw.multiline', 'deferred.raw.multiline'>,
 			literal_string_interpolated_deferred_raw_multiline$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.deferred.raw.multiline']
+	| NodeInput<PythonMap, 'literal.string.interpolated.deferred.raw.multiline'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.multiline'>,
 			literal_string_interpolated_multiline$Slots
@@ -10012,13 +10026,13 @@ type _I67 =
 			TailInput<PythonMap, 'literal.string.interpolated.multiline', 'interpolated.multiline'>,
 			literal_string_interpolated_multiline$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.multiline']
+	| NodeInput<PythonMap, 'literal.string.interpolated.multiline'>
 	| ArmInput<BuildInput<PythonMap, 'literal.string.interpolated.raw'>, literal_string_interpolated_raw$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'literal.string.interpolated.raw', 'interpolated.raw'>,
 			literal_string_interpolated_raw$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.raw']
+	| NodeInput<PythonMap, 'literal.string.interpolated.raw'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.raw.multiline'>,
 			literal_string_interpolated_raw_multiline$Slots
@@ -10027,25 +10041,25 @@ type _I67 =
 			TailInput<PythonMap, 'literal.string.interpolated.raw.multiline', 'interpolated.raw.multiline'>,
 			literal_string_interpolated_raw_multiline$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.raw.multiline']
+	| NodeInput<PythonMap, 'literal.string.interpolated.raw.multiline'>
 	| BuildInput<PythonMap, 'literal.string.multiline'>
 	| TailInput<PythonMap, 'literal.string.multiline', 'string.multiline'>
-	| PythonMap['nodes']['literal.string.multiline']
+	| NodeInput<PythonMap, 'literal.string.multiline'>
 	| BuildInput<PythonMap, 'literal.string.raw'>
 	| TailInput<PythonMap, 'literal.string.raw', 'string.raw'>
-	| PythonMap['nodes']['literal.string.raw']
+	| NodeInput<PythonMap, 'literal.string.raw'>
 	| BuildInput<PythonMap, 'literal.string.raw.multiline'>
 	| TailInput<PythonMap, 'literal.string.raw.multiline', 'string.raw.multiline'>
-	| PythonMap['nodes']['literal.string.raw.multiline']
+	| NodeInput<PythonMap, 'literal.string.raw.multiline'>
 	| BuildInput<PythonMap, 'literal.string.unicode'>
 	| TailInput<PythonMap, 'literal.string.unicode', 'unicode'>
-	| PythonMap['nodes']['literal.string.unicode']
+	| NodeInput<PythonMap, 'literal.string.unicode'>
 	| ArmInput<BuildInput<PythonMap, 'type.expression.instantiation'>, type_expression_instantiation$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'type.expression.instantiation', 'instantiation'>,
 			type_expression_instantiation$Slots
 	  >
-	| PythonMap['nodes']['type.expression.instantiation']
+	| NodeInput<PythonMap, 'type.expression.instantiation'>
 	| ArmInput<
 			BuildInput<PythonMap, 'type.expression.instantiation.nullable'>,
 			type_expression_instantiation_nullable$Slots
@@ -10054,7 +10068,7 @@ type _I67 =
 			TailInput<PythonMap, 'type.expression.instantiation.nullable', 'nullable'>,
 			type_expression_instantiation_nullable$Slots
 	  >
-	| PythonMap['nodes']['type.expression.instantiation.nullable'];
+	| NodeInput<PythonMap, 'type.expression.instantiation.nullable'>;
 type _I68 =
 	| Text<PythonMap, 'identifier.simple'>
 	| Text<PythonMap, 'literal.number.integer'>
@@ -10068,16 +10082,16 @@ type _I68 =
 	| true
 	| ArmInput<BuildInput<PythonMap, 'expression.await'>, expression_await$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.await', 'await'>, expression_await$Slots>
-	| PythonMap['nodes']['expression.await']
+	| NodeInput<PythonMap, 'expression.await'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.arithmetic.add'>, expression_binary_arithmetic_add$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.arithmetic.add', 'add'>, expression_binary_arithmetic_add$Slots>
-	| PythonMap['nodes']['expression.binary.arithmetic.add']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.add'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.arithmetic.divide'>, expression_binary_arithmetic_divide$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.arithmetic.divide', 'divide'>,
 			expression_binary_arithmetic_divide$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.arithmetic.divide']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.divide'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.arithmetic.exponent'>,
 			expression_binary_arithmetic_exponent$Slots
@@ -10086,7 +10100,7 @@ type _I68 =
 			TailInput<PythonMap, 'expression.binary.arithmetic.exponent', 'exponent'>,
 			expression_binary_arithmetic_exponent$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.arithmetic.exponent']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.exponent'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.arithmetic.floor_divide'>,
 			expression_binary_arithmetic_floor_divide$Slots
@@ -10095,13 +10109,13 @@ type _I68 =
 			TailInput<PythonMap, 'expression.binary.arithmetic.floor_divide', 'floor_divide'>,
 			expression_binary_arithmetic_floor_divide$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.arithmetic.floor_divide']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.floor_divide'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.arithmetic.modulo'>, expression_binary_arithmetic_modulo$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.arithmetic.modulo', 'modulo'>,
 			expression_binary_arithmetic_modulo$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.arithmetic.modulo']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.modulo'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.arithmetic.multiply'>,
 			expression_binary_arithmetic_multiply$Slots
@@ -10110,7 +10124,7 @@ type _I68 =
 			TailInput<PythonMap, 'expression.binary.arithmetic.multiply', 'multiply'>,
 			expression_binary_arithmetic_multiply$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.arithmetic.multiply']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.multiply'>
 	| ArmInput<
 			BuildInput<PythonMap, 'expression.binary.arithmetic.subtract'>,
 			expression_binary_arithmetic_subtract$Slots
@@ -10119,168 +10133,168 @@ type _I68 =
 			TailInput<PythonMap, 'expression.binary.arithmetic.subtract', 'subtract'>,
 			expression_binary_arithmetic_subtract$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.arithmetic.subtract']
+	| NodeInput<PythonMap, 'expression.binary.arithmetic.subtract'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.bitwise.and'>, expression_binary_bitwise_and$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.bitwise.and', 'and'>, expression_binary_bitwise_and$Slots>
-	| PythonMap['nodes']['expression.binary.bitwise.and']
+	| NodeInput<PythonMap, 'expression.binary.bitwise.and'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.bitwise.or'>, expression_binary_bitwise_or$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.bitwise.or', 'or'>, expression_binary_bitwise_or$Slots>
-	| PythonMap['nodes']['expression.binary.bitwise.or']
+	| NodeInput<PythonMap, 'expression.binary.bitwise.or'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.bitwise.xor'>, expression_binary_bitwise_xor$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.bitwise.xor', 'xor'>, expression_binary_bitwise_xor$Slots>
-	| PythonMap['nodes']['expression.binary.bitwise.xor']
+	| NodeInput<PythonMap, 'expression.binary.bitwise.xor'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.matrix_multiply'>, expression_binary_matrix_multiply$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.binary.matrix_multiply', 'matrix_multiply'>,
 			expression_binary_matrix_multiply$Slots
 	  >
-	| PythonMap['nodes']['expression.binary.matrix_multiply']
+	| NodeInput<PythonMap, 'expression.binary.matrix_multiply'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.shift.left'>, expression_binary_shift_left$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.shift.left', 'left'>, expression_binary_shift_left$Slots>
-	| PythonMap['nodes']['expression.binary.shift.left']
+	| NodeInput<PythonMap, 'expression.binary.shift.left'>
 	| ArmInput<BuildInput<PythonMap, 'expression.binary.shift.right'>, expression_binary_shift_right$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.binary.shift.right', 'right'>, expression_binary_shift_right$Slots>
-	| PythonMap['nodes']['expression.binary.shift.right']
+	| NodeInput<PythonMap, 'expression.binary.shift.right'>
 	| ArmInput<BuildInput<PythonMap, 'expression.call'>, expression_call$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.call', 'call'>, expression_call$Slots>
-	| PythonMap['nodes']['expression.call']
+	| NodeInput<PythonMap, 'expression.call'>
 	| ArmInput<BuildInput<PythonMap, 'expression.call.member'>, expression_call_member$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.call.member', 'call.member'>, expression_call_member$Slots>
-	| PythonMap['nodes']['expression.call.member']
+	| NodeInput<PythonMap, 'expression.call.member'>
 	| ArmInput<BuildInput<PythonMap, 'expression.collection.list'>, expression_collection_list$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.collection.list', 'collection.list'>, expression_collection_list$Slots>
-	| PythonMap['nodes']['expression.collection.list']
+	| NodeInput<PythonMap, 'expression.collection.list'>
 	| ArmInput<BuildInput<PythonMap, 'expression.collection.map'>, expression_collection_map$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.collection.map', 'collection.map'>, expression_collection_map$Slots>
-	| PythonMap['nodes']['expression.collection.map']
+	| NodeInput<PythonMap, 'expression.collection.map'>
 	| ArmInput<BuildInput<PythonMap, 'expression.collection.set'>, expression_collection_set$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.collection.set', 'collection.set'>, expression_collection_set$Slots>
-	| PythonMap['nodes']['expression.collection.set']
+	| NodeInput<PythonMap, 'expression.collection.set'>
 	| ArmInput<BuildInput<PythonMap, 'expression.collection.tuple'>, expression_collection_tuple$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.collection.tuple', 'tuple'>, expression_collection_tuple$Slots>
-	| PythonMap['nodes']['expression.collection.tuple']
+	| NodeInput<PythonMap, 'expression.collection.tuple'>
 	| ArmInput<BuildInput<PythonMap, 'expression.comprehension.generator'>, expression_comprehension_generator$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.comprehension.generator', 'generator'>,
 			expression_comprehension_generator$Slots
 	  >
-	| PythonMap['nodes']['expression.comprehension.generator']
+	| NodeInput<PythonMap, 'expression.comprehension.generator'>
 	| ArmInput<BuildInput<PythonMap, 'expression.comprehension.list'>, expression_comprehension_list$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.comprehension.list', 'comprehension.list'>,
 			expression_comprehension_list$Slots
 	  >
-	| PythonMap['nodes']['expression.comprehension.list']
+	| NodeInput<PythonMap, 'expression.comprehension.list'>
 	| ArmInput<BuildInput<PythonMap, 'expression.comprehension.map'>, expression_comprehension_map$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.comprehension.map', 'comprehension.map'>,
 			expression_comprehension_map$Slots
 	  >
-	| PythonMap['nodes']['expression.comprehension.map']
+	| NodeInput<PythonMap, 'expression.comprehension.map'>
 	| ArmInput<BuildInput<PythonMap, 'expression.comprehension.set'>, expression_comprehension_set$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'expression.comprehension.set', 'comprehension.set'>,
 			expression_comprehension_set$Slots
 	  >
-	| PythonMap['nodes']['expression.comprehension.set']
+	| NodeInput<PythonMap, 'expression.comprehension.set'>
 	| ArmInput<BuildInput<PythonMap, 'expression.member'>, expression_member$Slots>
-	| PythonMap['nodes']['expression.member']
+	| NodeInput<PythonMap, 'expression.member'>
 	| ArmInput<BuildInput<PythonMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
-	| PythonMap['nodes']['expression.parenthesized']
+	| NodeInput<PythonMap, 'expression.parenthesized'>
 	| ArmInput<BuildInput<PythonMap, 'expression.subscript'>, expression_subscript$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
-	| PythonMap['nodes']['expression.subscript']
+	| NodeInput<PythonMap, 'expression.subscript'>
 	| ArmInput<BuildInput<PythonMap, 'expression.unary.bitwise_not'>, expression_unary_bitwise_not$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.unary.bitwise_not', 'bitwise_not'>, expression_unary_bitwise_not$Slots>
-	| PythonMap['nodes']['expression.unary.bitwise_not']
+	| NodeInput<PythonMap, 'expression.unary.bitwise_not'>
 	| ArmInput<BuildInput<PythonMap, 'expression.unary.negation'>, expression_unary_negation$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.unary.negation', 'negation'>, expression_unary_negation$Slots>
-	| PythonMap['nodes']['expression.unary.negation']
+	| NodeInput<PythonMap, 'expression.unary.negation'>
 	| ArmInput<BuildInput<PythonMap, 'expression.unary.plus'>, expression_unary_plus$Slots>
 	| ArmInput<TailInput<PythonMap, 'expression.unary.plus', 'plus'>, expression_unary_plus$Slots>
-	| PythonMap['nodes']['expression.unary.plus']
+	| NodeInput<PythonMap, 'expression.unary.plus'>
 	| ArmInput<BuildInput<PythonMap, 'identifier.qualified', 'member_type'>, identifier_qualified$236$Slots>
 	| ArmInput<TailInput<PythonMap, 'identifier.qualified', 'qualified', 'member_type'>, identifier_qualified$236$Slots>
-	| PythonMap['nodes']['identifier.qualified']
+	| NodeInput<PythonMap, 'identifier.qualified'>
 	| BuildInput<PythonMap, 'identifier.simple'>
 	| TailInput<PythonMap, 'identifier.simple', 'simple' | 'identifier'>
-	| PythonMap['nodes']['identifier.simple']
+	| NodeInput<PythonMap, 'identifier.simple'>
 	| BuildInput<PythonMap, 'literal.boolean.false'>
 	| TailInput<PythonMap, 'literal.boolean.false', 'false'>
-	| PythonMap['nodes']['literal.boolean.false']
+	| NodeInput<PythonMap, 'literal.boolean.false'>
 	| BuildInput<PythonMap, 'literal.boolean.true'>
 	| TailInput<PythonMap, 'literal.boolean.true', 'true'>
-	| PythonMap['nodes']['literal.boolean.true']
+	| NodeInput<PythonMap, 'literal.boolean.true'>
 	| BuildInput<PythonMap, 'literal.ellipsis'>
 	| TailInput<PythonMap, 'literal.ellipsis', 'ellipsis'>
-	| PythonMap['nodes']['literal.ellipsis']
+	| NodeInput<PythonMap, 'literal.ellipsis'>
 	| BuildInput<PythonMap, 'literal.null'>
 	| TailInput<PythonMap, 'literal.null', 'null'>
-	| PythonMap['nodes']['literal.null']
+	| NodeInput<PythonMap, 'literal.null'>
 	| BuildInput<PythonMap, 'literal.number.float'>
 	| TailInput<PythonMap, 'literal.number.float', 'float'>
-	| PythonMap['nodes']['literal.number.float']
+	| NodeInput<PythonMap, 'literal.number.float'>
 	| BuildInput<PythonMap, 'literal.number.float.leading_point'>
 	| TailInput<PythonMap, 'literal.number.float.leading_point', 'leading_point'>
-	| PythonMap['nodes']['literal.number.float.leading_point']
+	| NodeInput<PythonMap, 'literal.number.float.leading_point'>
 	| BuildInput<PythonMap, 'literal.number.float.scientific'>
 	| TailInput<PythonMap, 'literal.number.float.scientific', 'scientific'>
-	| PythonMap['nodes']['literal.number.float.scientific']
+	| NodeInput<PythonMap, 'literal.number.float.scientific'>
 	| BuildInput<PythonMap, 'literal.number.integer'>
 	| TailInput<PythonMap, 'literal.number.integer', 'integer'>
-	| PythonMap['nodes']['literal.number.integer']
+	| NodeInput<PythonMap, 'literal.number.integer'>
 	| BuildInput<PythonMap, 'literal.number.integer.big'>
 	| TailInput<PythonMap, 'literal.number.integer.big', 'big'>
-	| PythonMap['nodes']['literal.number.integer.big']
+	| NodeInput<PythonMap, 'literal.number.integer.big'>
 	| BuildInput<PythonMap, 'literal.number.integer.big.binary'>
 	| TailInput<PythonMap, 'literal.number.integer.big.binary', 'big.binary'>
-	| PythonMap['nodes']['literal.number.integer.big.binary']
+	| NodeInput<PythonMap, 'literal.number.integer.big.binary'>
 	| BuildInput<PythonMap, 'literal.number.integer.big.hex'>
 	| TailInput<PythonMap, 'literal.number.integer.big.hex', 'big.hex'>
-	| PythonMap['nodes']['literal.number.integer.big.hex']
+	| NodeInput<PythonMap, 'literal.number.integer.big.hex'>
 	| BuildInput<PythonMap, 'literal.number.integer.big.octal'>
 	| TailInput<PythonMap, 'literal.number.integer.big.octal', 'big.octal'>
-	| PythonMap['nodes']['literal.number.integer.big.octal']
+	| NodeInput<PythonMap, 'literal.number.integer.big.octal'>
 	| BuildInput<PythonMap, 'literal.number.integer.binary'>
 	| TailInput<PythonMap, 'literal.number.integer.binary', 'integer.binary'>
-	| PythonMap['nodes']['literal.number.integer.binary']
+	| NodeInput<PythonMap, 'literal.number.integer.binary'>
 	| BuildInput<PythonMap, 'literal.number.integer.hex'>
 	| TailInput<PythonMap, 'literal.number.integer.hex', 'integer.hex'>
-	| PythonMap['nodes']['literal.number.integer.hex']
+	| NodeInput<PythonMap, 'literal.number.integer.hex'>
 	| BuildInput<PythonMap, 'literal.number.integer.imaginary'>
 	| TailInput<PythonMap, 'literal.number.integer.imaginary', 'imaginary'>
-	| PythonMap['nodes']['literal.number.integer.imaginary']
+	| NodeInput<PythonMap, 'literal.number.integer.imaginary'>
 	| BuildInput<PythonMap, 'literal.number.integer.octal'>
 	| TailInput<PythonMap, 'literal.number.integer.octal', 'integer.octal'>
-	| PythonMap['nodes']['literal.number.integer.octal']
+	| NodeInput<PythonMap, 'literal.number.integer.octal'>
 	| BuildInput<PythonMap, 'literal.string'>
 	| TailInput<PythonMap, 'literal.string', 'string'>
-	| PythonMap['nodes']['literal.string']
+	| NodeInput<PythonMap, 'literal.string'>
 	| BuildInput<PythonMap, 'literal.string.bytes'>
 	| TailInput<PythonMap, 'literal.string.bytes', 'bytes'>
-	| PythonMap['nodes']['literal.string.bytes']
+	| NodeInput<PythonMap, 'literal.string.bytes'>
 	| BuildInput<PythonMap, 'literal.string.bytes.multiline'>
 	| TailInput<PythonMap, 'literal.string.bytes.multiline', 'bytes.multiline'>
-	| PythonMap['nodes']['literal.string.bytes.multiline']
+	| NodeInput<PythonMap, 'literal.string.bytes.multiline'>
 	| BuildInput<PythonMap, 'literal.string.bytes.raw'>
 	| TailInput<PythonMap, 'literal.string.bytes.raw', 'bytes.raw'>
-	| PythonMap['nodes']['literal.string.bytes.raw']
+	| NodeInput<PythonMap, 'literal.string.bytes.raw'>
 	| BuildInput<PythonMap, 'literal.string.bytes.raw.multiline'>
 	| TailInput<PythonMap, 'literal.string.bytes.raw.multiline', 'bytes.raw.multiline'>
-	| PythonMap['nodes']['literal.string.bytes.raw.multiline']
+	| NodeInput<PythonMap, 'literal.string.bytes.raw.multiline'>
 	| ArmInput<BuildInput<PythonMap, 'literal.string.concatenated'>, literal_string_concatenated$Slots>
 	| ArmInput<TailInput<PythonMap, 'literal.string.concatenated', 'concatenated'>, literal_string_concatenated$Slots>
-	| PythonMap['nodes']['literal.string.concatenated']
+	| NodeInput<PythonMap, 'literal.string.concatenated'>
 	| ArmInput<BuildInput<PythonMap, 'literal.string.interpolated'>, literal_string_interpolated$Slots>
 	| ArmInput<TailInput<PythonMap, 'literal.string.interpolated', 'interpolated'>, literal_string_interpolated$Slots>
-	| PythonMap['nodes']['literal.string.interpolated']
+	| NodeInput<PythonMap, 'literal.string.interpolated'>
 	| ArmInput<BuildInput<PythonMap, 'literal.string.interpolated.deferred'>, literal_string_interpolated_deferred$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'literal.string.interpolated.deferred', 'deferred'>,
 			literal_string_interpolated_deferred$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.deferred']
+	| NodeInput<PythonMap, 'literal.string.interpolated.deferred'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.deferred.multiline'>,
 			literal_string_interpolated_deferred_multiline$Slots
@@ -10289,7 +10303,7 @@ type _I68 =
 			TailInput<PythonMap, 'literal.string.interpolated.deferred.multiline', 'deferred.multiline'>,
 			literal_string_interpolated_deferred_multiline$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.deferred.multiline']
+	| NodeInput<PythonMap, 'literal.string.interpolated.deferred.multiline'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.deferred.raw'>,
 			literal_string_interpolated_deferred_raw$Slots
@@ -10298,7 +10312,7 @@ type _I68 =
 			TailInput<PythonMap, 'literal.string.interpolated.deferred.raw', 'deferred.raw'>,
 			literal_string_interpolated_deferred_raw$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.deferred.raw']
+	| NodeInput<PythonMap, 'literal.string.interpolated.deferred.raw'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.deferred.raw.multiline'>,
 			literal_string_interpolated_deferred_raw_multiline$Slots
@@ -10307,7 +10321,7 @@ type _I68 =
 			TailInput<PythonMap, 'literal.string.interpolated.deferred.raw.multiline', 'deferred.raw.multiline'>,
 			literal_string_interpolated_deferred_raw_multiline$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.deferred.raw.multiline']
+	| NodeInput<PythonMap, 'literal.string.interpolated.deferred.raw.multiline'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.multiline'>,
 			literal_string_interpolated_multiline$Slots
@@ -10316,13 +10330,13 @@ type _I68 =
 			TailInput<PythonMap, 'literal.string.interpolated.multiline', 'interpolated.multiline'>,
 			literal_string_interpolated_multiline$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.multiline']
+	| NodeInput<PythonMap, 'literal.string.interpolated.multiline'>
 	| ArmInput<BuildInput<PythonMap, 'literal.string.interpolated.raw'>, literal_string_interpolated_raw$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'literal.string.interpolated.raw', 'interpolated.raw'>,
 			literal_string_interpolated_raw$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.raw']
+	| NodeInput<PythonMap, 'literal.string.interpolated.raw'>
 	| ArmInput<
 			BuildInput<PythonMap, 'literal.string.interpolated.raw.multiline'>,
 			literal_string_interpolated_raw_multiline$Slots
@@ -10331,25 +10345,25 @@ type _I68 =
 			TailInput<PythonMap, 'literal.string.interpolated.raw.multiline', 'interpolated.raw.multiline'>,
 			literal_string_interpolated_raw_multiline$Slots
 	  >
-	| PythonMap['nodes']['literal.string.interpolated.raw.multiline']
+	| NodeInput<PythonMap, 'literal.string.interpolated.raw.multiline'>
 	| BuildInput<PythonMap, 'literal.string.multiline'>
 	| TailInput<PythonMap, 'literal.string.multiline', 'string.multiline'>
-	| PythonMap['nodes']['literal.string.multiline']
+	| NodeInput<PythonMap, 'literal.string.multiline'>
 	| BuildInput<PythonMap, 'literal.string.raw'>
 	| TailInput<PythonMap, 'literal.string.raw', 'string.raw'>
-	| PythonMap['nodes']['literal.string.raw']
+	| NodeInput<PythonMap, 'literal.string.raw'>
 	| BuildInput<PythonMap, 'literal.string.raw.multiline'>
 	| TailInput<PythonMap, 'literal.string.raw.multiline', 'string.raw.multiline'>
-	| PythonMap['nodes']['literal.string.raw.multiline']
+	| NodeInput<PythonMap, 'literal.string.raw.multiline'>
 	| BuildInput<PythonMap, 'literal.string.unicode'>
 	| TailInput<PythonMap, 'literal.string.unicode', 'unicode'>
-	| PythonMap['nodes']['literal.string.unicode']
+	| NodeInput<PythonMap, 'literal.string.unicode'>
 	| ArmInput<BuildInput<PythonMap, 'type.expression.instantiation'>, type_expression_instantiation$Slots>
 	| ArmInput<
 			TailInput<PythonMap, 'type.expression.instantiation', 'instantiation'>,
 			type_expression_instantiation$Slots
 	  >
-	| PythonMap['nodes']['type.expression.instantiation']
+	| NodeInput<PythonMap, 'type.expression.instantiation'>
 	| ArmInput<
 			BuildInput<PythonMap, 'type.expression.instantiation.nullable'>,
 			type_expression_instantiation_nullable$Slots
@@ -10358,7 +10372,7 @@ type _I68 =
 			TailInput<PythonMap, 'type.expression.instantiation.nullable', 'nullable'>,
 			type_expression_instantiation_nullable$Slots
 	  >
-	| PythonMap['nodes']['type.expression.instantiation.nullable'];
+	| NodeInput<PythonMap, 'type.expression.instantiation.nullable'>;
 type argument_named$Slots = {
 	readonly value: argument_named$237_value$Item;
 };
@@ -95167,7 +95181,12 @@ const declaration_constant = (
 };
 counted(declaration_constant, 1);
 function declaration_function<const I>(
-	input: StatedInput<I, ArmInput<PathInput<PythonMap, 'declaration.function'>, declaration_function$Slots>>
+	input: StatedInput<
+		I,
+		ArmInput<PathInput<PythonMap, 'declaration.function'>, declaration_function$Slots>,
+		PythonMap,
+		'declaration.function'
+	>
 ): WrappedBuild<
 	I,
 	'attributes',
@@ -95333,7 +95352,9 @@ counted(declaration_member_accessor_setter, 1);
 function declaration_member_constructor<const I>(
 	input: StatedInput<
 		I,
-		ArmInput<PathInput<PythonMap, 'declaration.member.constructor'>, declaration_member_constructor$Slots>
+		ArmInput<PathInput<PythonMap, 'declaration.member.constructor'>, declaration_member_constructor$Slots>,
+		PythonMap,
+		'declaration.member.constructor'
 	>
 ): WrappedBuild<
 	I,
@@ -95360,7 +95381,12 @@ function declaration_member_constructor(
 
 counted(declaration_member_constructor, 1);
 function declaration_member_method<const I>(
-	input: StatedInput<I, ArmInput<PathInput<PythonMap, 'declaration.member.method'>, declaration_member_method$Slots>>
+	input: StatedInput<
+		I,
+		ArmInput<PathInput<PythonMap, 'declaration.member.method'>, declaration_member_method$Slots>,
+		PythonMap,
+		'declaration.member.method'
+	>
 ): WrappedBuild<
 	I,
 	'attributes',
@@ -95521,7 +95547,9 @@ function declaration_member_method_private_name<const I>(
 		ArmInput<
 			PathInput<PythonMap, 'declaration.member.method.private_name'>,
 			declaration_member_method_private_name$Slots
-		>
+		>,
+		PythonMap,
+		'declaration.member.method.private_name'
 	>
 ): WrappedBuild<
 	I,
@@ -95581,7 +95609,9 @@ counted(declaration_member_method_private_name, 1);
 function declaration_member_method_special<const I>(
 	input: StatedInput<
 		I,
-		ArmInput<PathInput<PythonMap, 'declaration.member.method.special'>, declaration_member_method_special$Slots>
+		ArmInput<PathInput<PythonMap, 'declaration.member.method.special'>, declaration_member_method_special$Slots>,
+		PythonMap,
+		'declaration.member.method.special'
 	>
 ):
 	| WrappedBuild<
@@ -95800,7 +95830,12 @@ const declaration_parameter = (
 };
 counted(declaration_parameter, 1);
 function declaration_type_class<const I>(
-	input: StatedInput<I, ArmInput<PathInput<PythonMap, 'declaration.type.class'>, declaration_type_class$Slots>>
+	input: StatedInput<
+		I,
+		ArmInput<PathInput<PythonMap, 'declaration.type.class'>, declaration_type_class$Slots>,
+		PythonMap,
+		'declaration.type.class'
+	>
 ): WrappedBuild<I, 'attributes', never, ReturnType<typeof b.classDefinition>, ReturnType<typeof b.decoratedDefinition>>;
 function declaration_type_class(
 	input: ArmInput<PathInput<PythonMap, 'declaration.type.class'>, declaration_type_class$Slots>
@@ -96448,17 +96483,38 @@ const file = (input: ArmInput<PathInput<PythonMap, 'file'>, file$Slots>): Return
 	return file$136(input);
 };
 counted(file, 1);
-const identifier_qualified = (
+function identifier_qualified<const I>(
+	input: StatedInput<
+		I,
+		ArmInput<PathInput<PythonMap, 'identifier.qualified'>, identifier_qualified$Slots>,
+		PythonMap,
+		'identifier.qualified'
+	>
+): NamesBuilt<
+	NamesStated<I, 'qualifier', 'name'>,
+	Built$DottedName.Bound,
+	'qualifier',
+	'name',
+	Built$DottedName.Bound['$type'],
+	FoldFacts,
+	true
+>;
+function identifier_qualified(
 	input: ArmInput<PathInput<PythonMap, 'identifier.qualified'>, identifier_qualified$Slots>
-): Built$DottedName.Bound => {
+) {
 	refuseOtherPath('identifier.qualified', input);
 	return identifier_qualified$190(input);
-};
+}
+
 counted(identifier_qualified, 1);
-const identifier_simple = (input: PathInput<PythonMap, 'identifier.simple'>): ReturnType<typeof b.identifier> => {
+function identifier_simple<const I>(
+	input: StatedInput<I, PathInput<PythonMap, 'identifier.simple'>, PythonMap, 'identifier.simple'>
+): StatedLeaf<I, ReturnType<typeof b.identifier>>;
+function identifier_simple(input: PathInput<PythonMap, 'identifier.simple'>) {
 	refuseOtherPath('identifier.simple', input, true);
 	return identifier_simple$1(input);
-};
+}
+
 counted(identifier_simple, 1);
 const literal_boolean_false = (input: PathInput<PythonMap, 'literal.boolean.false'>) => {
 	refuseOtherPath('literal.boolean.false', input);
@@ -97057,20 +97113,37 @@ const type_primitive_string = (input: PathInput<PythonMap, 'type.primitive.strin
 	return type_primitive_string$231(input);
 };
 counted(type_primitive_string, 1);
-type identifier$Name =
-	| string
-	| Extract<
-			PythonMap['nodes']['identifier.simple'],
-			{
-				readonly $type: unknown;
-			}
-	  >
-	| ReturnType<typeof identifier_simple>;
-function identifier(...names: SeveralNames<identifier$Name>): ReturnType<typeof identifier_qualified>;
+type identifier$Name = string | NodeInput<PythonMap, 'identifier.simple'>;
+function identifier<A extends SeveralNames<identifier$Name>>(
+	...names: A &
+		RefuseNames<
+			A,
+			PathWords<PythonMap, 'identifier.qualified', 'qualifier'>,
+			PathWords<PythonMap, 'identifier.qualified', 'name'>
+		>
+): NamesBuilt<
+	A,
+	ReturnType<typeof identifier_qualified>,
+	'qualifier',
+	'name',
+	ReturnType<typeof identifier_qualified>['$type'],
+	FoldFacts,
+	true
+>;
 function identifier<A extends NamesFromText<identifier$Name>>(
-	...names: A & SpreadNames<A>
+	...names: A &
+		SpreadNames<A> &
+		RefuseNames<
+			A,
+			PathWords<PythonMap, 'identifier.qualified', 'qualifier'>,
+			PathWords<PythonMap, 'identifier.qualified', 'name'>,
+			PathWords<PythonMap, 'identifier.simple', '$value'>
+		>
 ): ReturnType<typeof identifier_simple> | ReturnType<typeof identifier_qualified>;
-function identifier(input: PathInput<PythonMap, 'identifier'>, ...none: never[]): ReturnType<typeof identifier_simple>;
+function identifier<const I>(
+	input: StatedInput<I, PathInput<PythonMap, 'identifier'>, PythonMap, 'identifier'>,
+	...none: never[]
+): StatedLeaf<I, ReturnType<typeof identifier_simple>>;
 function identifier(input: PathInput<PythonMap, 'identifier'> | identifier$Name, ...more: any[]) {
 	if (more.length > 0)
 		return nameOfParts('identifier', [input, ...more], [1], (qualifier, name) =>
@@ -97103,126 +97176,463 @@ const literal_number = (input: PathInput<PythonMap, 'literal.number'>) => {
 };
 counted(literal_number, 1);
 export const portableBuild = {
-	argument: { named: argument_named },
-	attribute: attribute,
+	argument: { named: argument_named as StatedBuild<typeof argument_named, PythonMap, 'argument.named'> },
+	attribute: attribute as StatedBuild<typeof attribute, PythonMap, 'attribute'>,
 	clause: {
-		case: { match: clause_case_match },
-		catch: clause_catch,
-		comprehension: { for: clause_comprehension_for, if: clause_comprehension_if },
-		import: { relative: clause_import_relative, wildcard: clause_import_wildcard }
+		case: { match: clause_case_match as StatedBuild<typeof clause_case_match, PythonMap, 'clause.case.match'> },
+		catch: clause_catch as StatedBuild<typeof clause_catch, PythonMap, 'clause.catch'>,
+		comprehension: {
+			for: clause_comprehension_for as StatedBuild<
+				typeof clause_comprehension_for,
+				PythonMap,
+				'clause.comprehension.for'
+			>,
+			if: clause_comprehension_if as StatedBuild<typeof clause_comprehension_if, PythonMap, 'clause.comprehension.if'>
+		},
+		import: {
+			relative: clause_import_relative as StatedBuild<
+				typeof clause_import_relative,
+				PythonMap,
+				'clause.import.relative'
+			>,
+			wildcard: clause_import_wildcard
+		}
 	},
 	comment: { line: comment_line },
 	declaration: {
-		constant: declaration_constant,
+		constant: declaration_constant as StatedBuild<typeof declaration_constant, PythonMap, 'declaration.constant'>,
 		function: declaration_function,
-		import: { namespace: declaration_import_namespace, specifier: declaration_import_specifier },
+		import: {
+			namespace: declaration_import_namespace as StatedBuild<
+				typeof declaration_import_namespace,
+				PythonMap,
+				'declaration.import.namespace'
+			>,
+			specifier: declaration_import_specifier as StatedBuild<
+				typeof declaration_import_specifier,
+				PythonMap,
+				'declaration.import.specifier'
+			>
+		},
 		member: {
-			accessor: { getter: declaration_member_accessor_getter, setter: declaration_member_accessor_setter },
+			accessor: {
+				getter: declaration_member_accessor_getter as StatedBuild<
+					typeof declaration_member_accessor_getter,
+					PythonMap,
+					'declaration.member.accessor.getter'
+				>,
+				setter: declaration_member_accessor_setter as StatedBuild<
+					typeof declaration_member_accessor_setter,
+					PythonMap,
+					'declaration.member.accessor.setter'
+				>
+			},
 			constructor: declaration_member_constructor,
 			method: Object.assign(declaration_member_method, {
-				class: Object.assign(declaration_member_method_class, {
-					private_name: declaration_member_method_class_private_name
-				}),
+				class: Object.assign(
+					declaration_member_method_class as StatedBuild<
+						typeof declaration_member_method_class,
+						PythonMap,
+						'declaration.member.method.class'
+					>,
+					{
+						private_name: declaration_member_method_class_private_name as StatedBuild<
+							typeof declaration_member_method_class_private_name,
+							PythonMap,
+							'declaration.member.method.class.private_name'
+						>
+					}
+				),
 				private_name: declaration_member_method_private_name,
 				special: declaration_member_method_special,
-				static: Object.assign(declaration_member_method_static, {
-					private_name: declaration_member_method_static_private_name
-				})
+				static: Object.assign(
+					declaration_member_method_static as StatedBuild<
+						typeof declaration_member_method_static,
+						PythonMap,
+						'declaration.member.method.static'
+					>,
+					{
+						private_name: declaration_member_method_static_private_name as StatedBuild<
+							typeof declaration_member_method_static_private_name,
+							PythonMap,
+							'declaration.member.method.static.private_name'
+						>
+					}
+				)
 			})
 		},
-		parameter: declaration_parameter,
-		type: { class: declaration_type_class, type_alias: declaration_type_type_alias },
-		type_parameter: Object.assign(declaration_type_parameter, {
-			parameters: declaration_type_parameter_parameters,
-			variadic: declaration_type_parameter_variadic
-		}),
-		variable: declaration_variable
+		parameter: declaration_parameter as StatedBuild<typeof declaration_parameter, PythonMap, 'declaration.parameter'>,
+		type: {
+			class: declaration_type_class,
+			type_alias: declaration_type_type_alias as StatedBuild<
+				typeof declaration_type_type_alias,
+				PythonMap,
+				'declaration.type.type_alias'
+			>
+		},
+		type_parameter: Object.assign(
+			declaration_type_parameter as StatedBuild<
+				typeof declaration_type_parameter,
+				PythonMap,
+				'declaration.type_parameter'
+			>,
+			{
+				parameters: declaration_type_parameter_parameters as StatedBuild<
+					typeof declaration_type_parameter_parameters,
+					PythonMap,
+					'declaration.type_parameter.parameters'
+				>,
+				variadic: declaration_type_parameter_variadic as StatedBuild<
+					typeof declaration_type_parameter_variadic,
+					PythonMap,
+					'declaration.type_parameter.variadic'
+				>
+			}
+		),
+		variable: declaration_variable as StatedBuild<typeof declaration_variable, PythonMap, 'declaration.variable'>
 	},
 	element: {
-		pair: element_pair,
-		resource: element_resource,
-		spread: Object.assign(element_spread, { map: element_spread_map, parenthesized: element_spread_parenthesized })
+		pair: element_pair as StatedBuild<typeof element_pair, PythonMap, 'element.pair'>,
+		resource: element_resource as StatedBuild<typeof element_resource, PythonMap, 'element.resource'>,
+		spread: Object.assign(element_spread as StatedBuild<typeof element_spread, PythonMap, 'element.spread'>, {
+			map: element_spread_map as StatedBuild<typeof element_spread_map, PythonMap, 'element.spread.map'>,
+			parenthesized: element_spread_parenthesized as StatedBuild<
+				typeof element_spread_parenthesized,
+				PythonMap,
+				'element.spread.parenthesized'
+			>
+		})
 	},
 	expression: {
-		assignment: Object.assign(expression_assignment, {
-			compound: {
-				add: expression_assignment_compound_add,
-				bitwise_and: expression_assignment_compound_bitwise_and,
-				bitwise_or: expression_assignment_compound_bitwise_or,
-				bitwise_xor: expression_assignment_compound_bitwise_xor,
-				divide: expression_assignment_compound_divide,
-				exponent: expression_assignment_compound_exponent,
-				floor_divide: expression_assignment_compound_floor_divide,
-				matrix_multiply: expression_assignment_compound_matrix_multiply,
-				modulo: expression_assignment_compound_modulo,
-				multiply: expression_assignment_compound_multiply,
-				shift_left: expression_assignment_compound_shift_left,
-				shift_right: expression_assignment_compound_shift_right,
-				subtract: expression_assignment_compound_subtract
+		assignment: Object.assign(
+			expression_assignment as StatedBuild<typeof expression_assignment, PythonMap, 'expression.assignment'>,
+			{
+				compound: {
+					add: expression_assignment_compound_add as StatedBuild<
+						typeof expression_assignment_compound_add,
+						PythonMap,
+						'expression.assignment.compound.add'
+					>,
+					bitwise_and: expression_assignment_compound_bitwise_and as StatedBuild<
+						typeof expression_assignment_compound_bitwise_and,
+						PythonMap,
+						'expression.assignment.compound.bitwise_and'
+					>,
+					bitwise_or: expression_assignment_compound_bitwise_or as StatedBuild<
+						typeof expression_assignment_compound_bitwise_or,
+						PythonMap,
+						'expression.assignment.compound.bitwise_or'
+					>,
+					bitwise_xor: expression_assignment_compound_bitwise_xor as StatedBuild<
+						typeof expression_assignment_compound_bitwise_xor,
+						PythonMap,
+						'expression.assignment.compound.bitwise_xor'
+					>,
+					divide: expression_assignment_compound_divide as StatedBuild<
+						typeof expression_assignment_compound_divide,
+						PythonMap,
+						'expression.assignment.compound.divide'
+					>,
+					exponent: expression_assignment_compound_exponent as StatedBuild<
+						typeof expression_assignment_compound_exponent,
+						PythonMap,
+						'expression.assignment.compound.exponent'
+					>,
+					floor_divide: expression_assignment_compound_floor_divide as StatedBuild<
+						typeof expression_assignment_compound_floor_divide,
+						PythonMap,
+						'expression.assignment.compound.floor_divide'
+					>,
+					matrix_multiply: expression_assignment_compound_matrix_multiply as StatedBuild<
+						typeof expression_assignment_compound_matrix_multiply,
+						PythonMap,
+						'expression.assignment.compound.matrix_multiply'
+					>,
+					modulo: expression_assignment_compound_modulo as StatedBuild<
+						typeof expression_assignment_compound_modulo,
+						PythonMap,
+						'expression.assignment.compound.modulo'
+					>,
+					multiply: expression_assignment_compound_multiply as StatedBuild<
+						typeof expression_assignment_compound_multiply,
+						PythonMap,
+						'expression.assignment.compound.multiply'
+					>,
+					shift_left: expression_assignment_compound_shift_left as StatedBuild<
+						typeof expression_assignment_compound_shift_left,
+						PythonMap,
+						'expression.assignment.compound.shift_left'
+					>,
+					shift_right: expression_assignment_compound_shift_right as StatedBuild<
+						typeof expression_assignment_compound_shift_right,
+						PythonMap,
+						'expression.assignment.compound.shift_right'
+					>,
+					subtract: expression_assignment_compound_subtract as StatedBuild<
+						typeof expression_assignment_compound_subtract,
+						PythonMap,
+						'expression.assignment.compound.subtract'
+					>
+				}
 			}
-		}),
-		await: expression_await,
+		),
+		await: expression_await as StatedBuild<typeof expression_await, PythonMap, 'expression.await'>,
 		binary: {
 			arithmetic: {
-				add: expression_binary_arithmetic_add,
-				divide: expression_binary_arithmetic_divide,
-				exponent: expression_binary_arithmetic_exponent,
-				floor_divide: expression_binary_arithmetic_floor_divide,
-				modulo: expression_binary_arithmetic_modulo,
-				multiply: expression_binary_arithmetic_multiply,
-				subtract: expression_binary_arithmetic_subtract
+				add: expression_binary_arithmetic_add as StatedBuild<
+					typeof expression_binary_arithmetic_add,
+					PythonMap,
+					'expression.binary.arithmetic.add'
+				>,
+				divide: expression_binary_arithmetic_divide as StatedBuild<
+					typeof expression_binary_arithmetic_divide,
+					PythonMap,
+					'expression.binary.arithmetic.divide'
+				>,
+				exponent: expression_binary_arithmetic_exponent as StatedBuild<
+					typeof expression_binary_arithmetic_exponent,
+					PythonMap,
+					'expression.binary.arithmetic.exponent'
+				>,
+				floor_divide: expression_binary_arithmetic_floor_divide as StatedBuild<
+					typeof expression_binary_arithmetic_floor_divide,
+					PythonMap,
+					'expression.binary.arithmetic.floor_divide'
+				>,
+				modulo: expression_binary_arithmetic_modulo as StatedBuild<
+					typeof expression_binary_arithmetic_modulo,
+					PythonMap,
+					'expression.binary.arithmetic.modulo'
+				>,
+				multiply: expression_binary_arithmetic_multiply as StatedBuild<
+					typeof expression_binary_arithmetic_multiply,
+					PythonMap,
+					'expression.binary.arithmetic.multiply'
+				>,
+				subtract: expression_binary_arithmetic_subtract as StatedBuild<
+					typeof expression_binary_arithmetic_subtract,
+					PythonMap,
+					'expression.binary.arithmetic.subtract'
+				>
 			},
 			bitwise: {
-				and: expression_binary_bitwise_and,
-				or: expression_binary_bitwise_or,
-				xor: expression_binary_bitwise_xor
+				and: expression_binary_bitwise_and as StatedBuild<
+					typeof expression_binary_bitwise_and,
+					PythonMap,
+					'expression.binary.bitwise.and'
+				>,
+				or: expression_binary_bitwise_or as StatedBuild<
+					typeof expression_binary_bitwise_or,
+					PythonMap,
+					'expression.binary.bitwise.or'
+				>,
+				xor: expression_binary_bitwise_xor as StatedBuild<
+					typeof expression_binary_bitwise_xor,
+					PythonMap,
+					'expression.binary.bitwise.xor'
+				>
 			},
 			comparison: {
-				chain: expression_binary_comparison_chain,
-				equal: expression_binary_comparison_equal,
-				greater: expression_binary_comparison_greater,
-				greater_equal: expression_binary_comparison_greater_equal,
-				less: expression_binary_comparison_less,
-				less_equal: expression_binary_comparison_less_equal,
-				not_equal: Object.assign(expression_binary_comparison_not_equal, {
-					legacy: expression_binary_comparison_not_equal_legacy
-				})
+				chain: expression_binary_comparison_chain as StatedBuild<
+					typeof expression_binary_comparison_chain,
+					PythonMap,
+					'expression.binary.comparison.chain'
+				>,
+				equal: expression_binary_comparison_equal as StatedBuild<
+					typeof expression_binary_comparison_equal,
+					PythonMap,
+					'expression.binary.comparison.equal'
+				>,
+				greater: expression_binary_comparison_greater as StatedBuild<
+					typeof expression_binary_comparison_greater,
+					PythonMap,
+					'expression.binary.comparison.greater'
+				>,
+				greater_equal: expression_binary_comparison_greater_equal as StatedBuild<
+					typeof expression_binary_comparison_greater_equal,
+					PythonMap,
+					'expression.binary.comparison.greater_equal'
+				>,
+				less: expression_binary_comparison_less as StatedBuild<
+					typeof expression_binary_comparison_less,
+					PythonMap,
+					'expression.binary.comparison.less'
+				>,
+				less_equal: expression_binary_comparison_less_equal as StatedBuild<
+					typeof expression_binary_comparison_less_equal,
+					PythonMap,
+					'expression.binary.comparison.less_equal'
+				>,
+				not_equal: Object.assign(
+					expression_binary_comparison_not_equal as StatedBuild<
+						typeof expression_binary_comparison_not_equal,
+						PythonMap,
+						'expression.binary.comparison.not_equal'
+					>,
+					{
+						legacy: expression_binary_comparison_not_equal_legacy as StatedBuild<
+							typeof expression_binary_comparison_not_equal_legacy,
+							PythonMap,
+							'expression.binary.comparison.not_equal.legacy'
+						>
+					}
+				)
 			},
-			identity: { is: expression_binary_identity_is, is_not: expression_binary_identity_is_not },
-			logical: { and: expression_binary_logical_and, or: expression_binary_logical_or },
-			matrix_multiply: expression_binary_matrix_multiply,
-			membership: { in: expression_binary_membership_in, not_in: expression_binary_membership_not_in },
-			shift: { left: expression_binary_shift_left, right: expression_binary_shift_right }
+			identity: {
+				is: expression_binary_identity_is as StatedBuild<
+					typeof expression_binary_identity_is,
+					PythonMap,
+					'expression.binary.identity.is'
+				>,
+				is_not: expression_binary_identity_is_not as StatedBuild<
+					typeof expression_binary_identity_is_not,
+					PythonMap,
+					'expression.binary.identity.is_not'
+				>
+			},
+			logical: {
+				and: expression_binary_logical_and as StatedBuild<
+					typeof expression_binary_logical_and,
+					PythonMap,
+					'expression.binary.logical.and'
+				>,
+				or: expression_binary_logical_or as StatedBuild<
+					typeof expression_binary_logical_or,
+					PythonMap,
+					'expression.binary.logical.or'
+				>
+			},
+			matrix_multiply: expression_binary_matrix_multiply as StatedBuild<
+				typeof expression_binary_matrix_multiply,
+				PythonMap,
+				'expression.binary.matrix_multiply'
+			>,
+			membership: {
+				in: expression_binary_membership_in as StatedBuild<
+					typeof expression_binary_membership_in,
+					PythonMap,
+					'expression.binary.membership.in'
+				>,
+				not_in: expression_binary_membership_not_in as StatedBuild<
+					typeof expression_binary_membership_not_in,
+					PythonMap,
+					'expression.binary.membership.not_in'
+				>
+			},
+			shift: {
+				left: expression_binary_shift_left as StatedBuild<
+					typeof expression_binary_shift_left,
+					PythonMap,
+					'expression.binary.shift.left'
+				>,
+				right: expression_binary_shift_right as StatedBuild<
+					typeof expression_binary_shift_right,
+					PythonMap,
+					'expression.binary.shift.right'
+				>
+			}
 		},
-		call: Object.assign(expression_call, { member: expression_call_member }),
+		call: Object.assign(expression_call as StatedBuild<typeof expression_call, PythonMap, 'expression.call'>, {
+			member: expression_call_member as StatedBuild<typeof expression_call_member, PythonMap, 'expression.call.member'>
+		}),
 		collection: {
-			list: expression_collection_list,
-			map: expression_collection_map,
-			set: expression_collection_set,
-			tuple: Object.assign(expression_collection_tuple, { bare: expression_collection_tuple_bare })
+			list: expression_collection_list as StatedBuild<
+				typeof expression_collection_list,
+				PythonMap,
+				'expression.collection.list'
+			>,
+			map: expression_collection_map as StatedBuild<
+				typeof expression_collection_map,
+				PythonMap,
+				'expression.collection.map'
+			>,
+			set: expression_collection_set as StatedBuild<
+				typeof expression_collection_set,
+				PythonMap,
+				'expression.collection.set'
+			>,
+			tuple: Object.assign(
+				expression_collection_tuple as StatedBuild<
+					typeof expression_collection_tuple,
+					PythonMap,
+					'expression.collection.tuple'
+				>,
+				{
+					bare: expression_collection_tuple_bare as StatedBuild<
+						typeof expression_collection_tuple_bare,
+						PythonMap,
+						'expression.collection.tuple.bare'
+					>
+				}
+			)
 		},
 		comprehension: {
-			generator: expression_comprehension_generator,
-			list: expression_comprehension_list,
-			map: expression_comprehension_map,
-			set: expression_comprehension_set
+			generator: expression_comprehension_generator as StatedBuild<
+				typeof expression_comprehension_generator,
+				PythonMap,
+				'expression.comprehension.generator'
+			>,
+			list: expression_comprehension_list as StatedBuild<
+				typeof expression_comprehension_list,
+				PythonMap,
+				'expression.comprehension.list'
+			>,
+			map: expression_comprehension_map as StatedBuild<
+				typeof expression_comprehension_map,
+				PythonMap,
+				'expression.comprehension.map'
+			>,
+			set: expression_comprehension_set as StatedBuild<
+				typeof expression_comprehension_set,
+				PythonMap,
+				'expression.comprehension.set'
+			>
 		},
-		conditional: expression_conditional,
-		interpolation: { conversion: expression_interpolation_conversion, format: expression_interpolation_format },
-		lambda: expression_lambda,
-		member: expression_member,
-		parenthesized: expression_parenthesized,
-		slice: expression_slice,
-		subscript: expression_subscript,
+		conditional: expression_conditional as StatedBuild<
+			typeof expression_conditional,
+			PythonMap,
+			'expression.conditional'
+		>,
+		interpolation: {
+			conversion: expression_interpolation_conversion,
+			format: expression_interpolation_format as StatedBuild<
+				typeof expression_interpolation_format,
+				PythonMap,
+				'expression.interpolation.format'
+			>
+		},
+		lambda: expression_lambda as StatedBuild<typeof expression_lambda, PythonMap, 'expression.lambda'>,
+		member: expression_member as StatedBuild<typeof expression_member, PythonMap, 'expression.member'>,
+		parenthesized: expression_parenthesized as StatedBuild<
+			typeof expression_parenthesized,
+			PythonMap,
+			'expression.parenthesized'
+		>,
+		slice: expression_slice as StatedBuild<typeof expression_slice, PythonMap, 'expression.slice'>,
+		subscript: expression_subscript as StatedBuild<typeof expression_subscript, PythonMap, 'expression.subscript'>,
 		unary: {
-			bitwise_not: expression_unary_bitwise_not,
-			negation: expression_unary_negation,
-			not: expression_unary_not,
-			plus: expression_unary_plus
+			bitwise_not: expression_unary_bitwise_not as StatedBuild<
+				typeof expression_unary_bitwise_not,
+				PythonMap,
+				'expression.unary.bitwise_not'
+			>,
+			negation: expression_unary_negation as StatedBuild<
+				typeof expression_unary_negation,
+				PythonMap,
+				'expression.unary.negation'
+			>,
+			not: expression_unary_not as StatedBuild<typeof expression_unary_not, PythonMap, 'expression.unary.not'>,
+			plus: expression_unary_plus as StatedBuild<typeof expression_unary_plus, PythonMap, 'expression.unary.plus'>
 		},
-		yield: Object.assign(expression_yield, { delegate: expression_yield_delegate })
+		yield: Object.assign(expression_yield as StatedBuild<typeof expression_yield, PythonMap, 'expression.yield'>, {
+			delegate: expression_yield_delegate as StatedBuild<
+				typeof expression_yield_delegate,
+				PythonMap,
+				'expression.yield.delegate'
+			>
+		})
 	},
-	file: file,
+	file: file as StatedBuild<typeof file, PythonMap, 'file'>,
 	identifier: Object.assign(identifier, { qualified: identifier_qualified, simple: identifier_simple }),
 	literal: {
 		boolean: Object.assign(literal_boolean, { false: literal_boolean_false, true: literal_boolean_true }),
@@ -97245,75 +97655,228 @@ export const portableBuild = {
 				octal: literal_number_integer_octal
 			})
 		}),
-		string: Object.assign(literal_string, {
-			bytes: Object.assign(literal_string_bytes, {
-				multiline: literal_string_bytes_multiline,
-				raw: Object.assign(literal_string_bytes_raw, { multiline: literal_string_bytes_raw_multiline })
-			}),
-			concatenated: literal_string_concatenated,
+		string: Object.assign(literal_string as StatedBuild<typeof literal_string, PythonMap, 'literal.string'>, {
+			bytes: Object.assign(
+				literal_string_bytes as StatedBuild<typeof literal_string_bytes, PythonMap, 'literal.string.bytes'>,
+				{
+					multiline: literal_string_bytes_multiline as StatedBuild<
+						typeof literal_string_bytes_multiline,
+						PythonMap,
+						'literal.string.bytes.multiline'
+					>,
+					raw: Object.assign(literal_string_bytes_raw, { multiline: literal_string_bytes_raw_multiline })
+				}
+			),
+			concatenated: literal_string_concatenated as StatedBuild<
+				typeof literal_string_concatenated,
+				PythonMap,
+				'literal.string.concatenated'
+			>,
 			escape: literal_string_escape,
-			interpolated: Object.assign(literal_string_interpolated, {
-				deferred: Object.assign(literal_string_interpolated_deferred, {
-					multiline: literal_string_interpolated_deferred_multiline,
-					raw: Object.assign(literal_string_interpolated_deferred_raw, {
-						multiline: literal_string_interpolated_deferred_raw_multiline
-					})
-				}),
-				multiline: literal_string_interpolated_multiline,
-				raw: Object.assign(literal_string_interpolated_raw, { multiline: literal_string_interpolated_raw_multiline })
-			}),
-			multiline: literal_string_multiline,
+			interpolated: Object.assign(
+				literal_string_interpolated as StatedBuild<
+					typeof literal_string_interpolated,
+					PythonMap,
+					'literal.string.interpolated'
+				>,
+				{
+					deferred: Object.assign(
+						literal_string_interpolated_deferred as StatedBuild<
+							typeof literal_string_interpolated_deferred,
+							PythonMap,
+							'literal.string.interpolated.deferred'
+						>,
+						{
+							multiline: literal_string_interpolated_deferred_multiline as StatedBuild<
+								typeof literal_string_interpolated_deferred_multiline,
+								PythonMap,
+								'literal.string.interpolated.deferred.multiline'
+							>,
+							raw: Object.assign(
+								literal_string_interpolated_deferred_raw as StatedBuild<
+									typeof literal_string_interpolated_deferred_raw,
+									PythonMap,
+									'literal.string.interpolated.deferred.raw'
+								>,
+								{
+									multiline: literal_string_interpolated_deferred_raw_multiline as StatedBuild<
+										typeof literal_string_interpolated_deferred_raw_multiline,
+										PythonMap,
+										'literal.string.interpolated.deferred.raw.multiline'
+									>
+								}
+							)
+						}
+					),
+					multiline: literal_string_interpolated_multiline as StatedBuild<
+						typeof literal_string_interpolated_multiline,
+						PythonMap,
+						'literal.string.interpolated.multiline'
+					>,
+					raw: Object.assign(
+						literal_string_interpolated_raw as StatedBuild<
+							typeof literal_string_interpolated_raw,
+							PythonMap,
+							'literal.string.interpolated.raw'
+						>,
+						{
+							multiline: literal_string_interpolated_raw_multiline as StatedBuild<
+								typeof literal_string_interpolated_raw_multiline,
+								PythonMap,
+								'literal.string.interpolated.raw.multiline'
+							>
+						}
+					)
+				}
+			),
+			multiline: literal_string_multiline as StatedBuild<
+				typeof literal_string_multiline,
+				PythonMap,
+				'literal.string.multiline'
+			>,
 			raw: Object.assign(literal_string_raw, { multiline: literal_string_raw_multiline }),
 			text: literal_string_text,
-			unicode: literal_string_unicode
+			unicode: literal_string_unicode as StatedBuild<typeof literal_string_unicode, PythonMap, 'literal.string.unicode'>
 		})
 	},
 	pattern: {
-		declaration: { variable: pattern_declaration_variable },
+		declaration: {
+			variable: pattern_declaration_variable as StatedBuild<
+				typeof pattern_declaration_variable,
+				PythonMap,
+				'pattern.declaration.variable'
+			>
+		},
 		element: {
-			pair: pattern_element_pair,
-			spread: { map: pattern_element_spread_map },
-			struct: { field: pattern_element_struct_field }
+			pair: pattern_element_pair as StatedBuild<typeof pattern_element_pair, PythonMap, 'pattern.element.pair'>,
+			spread: {
+				map: pattern_element_spread_map as StatedBuild<
+					typeof pattern_element_spread_map,
+					PythonMap,
+					'pattern.element.spread.map'
+				>
+			},
+			struct: {
+				field: pattern_element_struct_field as StatedBuild<
+					typeof pattern_element_struct_field,
+					PythonMap,
+					'pattern.element.struct.field'
+				>
+			}
 		},
 		expression: {
 			binary: {
 				arithmetic: {
-					add: pattern_expression_binary_arithmetic_add,
-					subtract: pattern_expression_binary_arithmetic_subtract
+					add: pattern_expression_binary_arithmetic_add as StatedBuild<
+						typeof pattern_expression_binary_arithmetic_add,
+						PythonMap,
+						'pattern.expression.binary.arithmetic.add'
+					>,
+					subtract: pattern_expression_binary_arithmetic_subtract as StatedBuild<
+						typeof pattern_expression_binary_arithmetic_subtract,
+						PythonMap,
+						'pattern.expression.binary.arithmetic.subtract'
+					>
 				},
-				logical: { or: pattern_expression_binary_logical_or }
+				logical: {
+					or: pattern_expression_binary_logical_or as StatedBuild<
+						typeof pattern_expression_binary_logical_or,
+						PythonMap,
+						'pattern.expression.binary.logical.or'
+					>
+				}
 			},
-			call: { construct: pattern_expression_call_construct },
-			collection: { map: pattern_expression_collection_map, tuple: { bare: pattern_expression_collection_tuple_bare } },
-			parenthesized: pattern_expression_parenthesized
+			call: {
+				construct: pattern_expression_call_construct as StatedBuild<
+					typeof pattern_expression_call_construct,
+					PythonMap,
+					'pattern.expression.call.construct'
+				>
+			},
+			collection: {
+				map: pattern_expression_collection_map as StatedBuild<
+					typeof pattern_expression_collection_map,
+					PythonMap,
+					'pattern.expression.collection.map'
+				>,
+				tuple: {
+					bare: pattern_expression_collection_tuple_bare as StatedBuild<
+						typeof pattern_expression_collection_tuple_bare,
+						PythonMap,
+						'pattern.expression.collection.tuple.bare'
+					>
+				}
+			},
+			parenthesized: pattern_expression_parenthesized as StatedBuild<
+				typeof pattern_expression_parenthesized,
+				PythonMap,
+				'pattern.expression.parenthesized'
+			>
 		},
 		wildcard: pattern_wildcard
 	},
 	statement: {
-		assert: statement_assert,
+		assert: statement_assert as StatedBuild<typeof statement_assert, PythonMap, 'statement.assert'>,
 		break: statement_break,
 		continue: statement_continue,
-		delete: statement_delete,
+		delete: statement_delete as StatedBuild<typeof statement_delete, PythonMap, 'statement.delete'>,
 		empty: statement_empty,
-		exec: statement_exec,
-		global: statement_global,
-		if: statement_if,
-		import: Object.assign(statement_import, { from: statement_import_from, future: statement_import_future }),
-		loop: { for_each: statement_loop_for_each, while: statement_loop_while },
-		match: statement_match,
-		nonlocal: statement_nonlocal,
-		print: statement_print,
-		resource: statement_resource,
-		return: statement_return,
-		throw: statement_throw,
-		try: statement_try
+		exec: statement_exec as StatedBuild<typeof statement_exec, PythonMap, 'statement.exec'>,
+		global: statement_global as StatedBuild<typeof statement_global, PythonMap, 'statement.global'>,
+		if: statement_if as StatedBuild<typeof statement_if, PythonMap, 'statement.if'>,
+		import: Object.assign(statement_import as StatedBuild<typeof statement_import, PythonMap, 'statement.import'>, {
+			from: statement_import_from as StatedBuild<typeof statement_import_from, PythonMap, 'statement.import.from'>,
+			future: statement_import_future as StatedBuild<
+				typeof statement_import_future,
+				PythonMap,
+				'statement.import.future'
+			>
+		}),
+		loop: {
+			for_each: statement_loop_for_each as StatedBuild<
+				typeof statement_loop_for_each,
+				PythonMap,
+				'statement.loop.for_each'
+			>,
+			while: statement_loop_while as StatedBuild<typeof statement_loop_while, PythonMap, 'statement.loop.while'>
+		},
+		match: statement_match as StatedBuild<typeof statement_match, PythonMap, 'statement.match'>,
+		nonlocal: statement_nonlocal as StatedBuild<typeof statement_nonlocal, PythonMap, 'statement.nonlocal'>,
+		print: statement_print as StatedBuild<typeof statement_print, PythonMap, 'statement.print'>,
+		resource: statement_resource as StatedBuild<typeof statement_resource, PythonMap, 'statement.resource'>,
+		return: statement_return as StatedBuild<typeof statement_return, PythonMap, 'statement.return'>,
+		throw: statement_throw as StatedBuild<typeof statement_throw, PythonMap, 'statement.throw'>,
+		try: statement_try as StatedBuild<typeof statement_try, PythonMap, 'statement.try'>
 	},
 	type: {
-		constrained: type_constrained,
-		element: { spread: type_element_spread },
+		constrained: type_constrained as StatedBuild<typeof type_constrained, PythonMap, 'type.constrained'>,
+		element: {
+			spread: type_element_spread as StatedBuild<typeof type_element_spread, PythonMap, 'type.element.spread'>
+		},
 		expression: {
-			binary: { logical: { or: type_expression_binary_logical_or } },
-			instantiation: Object.assign(type_expression_instantiation, { nullable: type_expression_instantiation_nullable })
+			binary: {
+				logical: {
+					or: type_expression_binary_logical_or as StatedBuild<
+						typeof type_expression_binary_logical_or,
+						PythonMap,
+						'type.expression.binary.logical.or'
+					>
+				}
+			},
+			instantiation: Object.assign(
+				type_expression_instantiation as StatedBuild<
+					typeof type_expression_instantiation,
+					PythonMap,
+					'type.expression.instantiation'
+				>,
+				{
+					nullable: type_expression_instantiation_nullable as StatedBuild<
+						typeof type_expression_instantiation_nullable,
+						PythonMap,
+						'type.expression.instantiation.nullable'
+					>
+				}
+			)
 		},
 		primitive: {
 			boolean: type_primitive_boolean,

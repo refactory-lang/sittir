@@ -13,6 +13,77 @@ import type * as T from '../types.js';
 import type { TSKindId } from '../kinds.js';
 import type { PortableTexts } from './index.js';
 
+type Words0 =
+	| 'False'
+	| 'None'
+	| 'True'
+	| 'and'
+	| 'as'
+	| 'assert'
+	| 'async'
+	| 'await'
+	| 'break'
+	| 'class'
+	| 'continue'
+	| 'def'
+	| 'del'
+	| 'elif'
+	| 'else'
+	| 'except'
+	| 'finally'
+	| 'for'
+	| 'from'
+	| 'global'
+	| 'if'
+	| 'import'
+	| 'in'
+	| 'is'
+	| 'lambda'
+	| 'nonlocal'
+	| 'not'
+	| 'or'
+	| 'pass'
+	| 'raise'
+	| 'return'
+	| 'try'
+	| 'while'
+	| 'with'
+	| 'yield';
+
+type Words1 =
+	| 'False'
+	| 'None'
+	| 'True'
+	| 'and'
+	| 'as'
+	| 'assert'
+	| 'async'
+	| 'await'
+	| 'class'
+	| 'def'
+	| 'del'
+	| 'elif'
+	| 'else'
+	| 'except'
+	| 'finally'
+	| 'for'
+	| 'from'
+	| 'global'
+	| 'if'
+	| 'import'
+	| 'in'
+	| 'is'
+	| 'lambda'
+	| 'nonlocal'
+	| 'not'
+	| 'or'
+	| 'raise'
+	| 'return'
+	| 'try'
+	| 'while'
+	| 'with'
+	| 'yield';
+
 export type DottedName$316 = { readonly $type: TSKindId.DottedName; readonly qualifier: () => T.DottedName };
 
 export type DottedName$318 = { readonly $type: TSKindId.DottedName; readonly qualifier: () => undefined };
@@ -40096,4 +40167,210 @@ export interface PythonMap extends V.GrammarMap {
 		readonly 'literal.string.unicode': { readonly elements: 'literal.string.text' };
 	};
 	readonly onlyTexts: {};
+	readonly refusedWords: {
+		readonly 'argument.named': { readonly parameter: Words0; readonly value: Words0 };
+		readonly attribute: { readonly path: Words0; readonly arguments: Words0; readonly expression: Words0 };
+		readonly 'clause.case.match': { readonly guard: Words0; readonly statements: Words1 };
+		readonly 'clause.catch': { readonly type: Words0; readonly name: Words0; readonly statements: Words1 };
+		readonly 'clause.comprehension.for': { readonly target: Words0; readonly iterable: Words0 };
+		readonly 'clause.comprehension.if': { readonly condition: Words0 };
+		readonly 'declaration.constant': { readonly name: Words0; readonly value: Words0; readonly type: Words0 };
+		readonly 'declaration.function': {
+			readonly parameters: Words0;
+			readonly returnType: Words0;
+			readonly statements: Words1;
+			readonly name: Words0;
+		};
+		readonly 'declaration.import.namespace': { readonly name: Words0 };
+		readonly 'declaration.import.specifier': { readonly name: Words0 };
+		readonly 'declaration.member.accessor.getter': {
+			readonly name: Words0;
+			readonly type: Words0;
+			readonly statements: Words1;
+		};
+		readonly 'declaration.member.accessor.setter': {
+			readonly name: Words0;
+			readonly returnType: Words0;
+			readonly statements: Words1;
+			readonly parameter: Words0;
+		};
+		readonly 'declaration.member.constructor': {
+			readonly returnType: Words0;
+			readonly statements: Words1;
+			readonly parameters: Words0;
+		};
+		readonly 'declaration.member.method': {
+			readonly name: Words0;
+			readonly returnType: Words0;
+			readonly statements: Words1;
+			readonly parameters: Words0;
+		};
+		readonly 'declaration.member.method.class': {
+			readonly name: Words0;
+			readonly returnType: Words0;
+			readonly statements: Words1;
+			readonly parameters: Words0;
+		};
+		readonly 'declaration.member.method.class.private_name': {
+			readonly returnType: Words0;
+			readonly statements: Words1;
+			readonly parameters: Words0;
+		};
+		readonly 'declaration.member.method.private_name': {
+			readonly returnType: Words0;
+			readonly statements: Words1;
+			readonly parameters: Words0;
+		};
+		readonly 'declaration.member.method.special': {
+			readonly name: Words0;
+			readonly parameters: Words0;
+			readonly returnType: Words0;
+			readonly statements: Words1;
+		};
+		readonly 'declaration.member.method.static': {
+			readonly name: Words0;
+			readonly parameters: Words0;
+			readonly returnType: Words0;
+			readonly statements: Words1;
+		};
+		readonly 'declaration.member.method.static.private_name': {
+			readonly parameters: Words0;
+			readonly returnType: Words0;
+			readonly statements: Words1;
+		};
+		readonly 'declaration.parameter': { readonly name: Words0; readonly type: Words0; readonly default: Words0 };
+		readonly 'declaration.type.class': { readonly name: Words0; readonly bases: Words0; readonly members: Words1 };
+		readonly 'declaration.type.type_alias': { readonly name: Words0; readonly value: Words0 };
+		readonly 'declaration.type_parameter': { readonly name: Words0; readonly bounds: Words0; readonly default: Words0 };
+		readonly 'declaration.type_parameter.parameters': { readonly name: Words0; readonly default: Words0 };
+		readonly 'declaration.type_parameter.variadic': { readonly name: Words0; readonly default: Words0 };
+		readonly 'declaration.variable': { readonly name: Words0; readonly value: Words0; readonly type: Words0 };
+		readonly 'element.comparator.comparison.equal': { readonly right: Words0 };
+		readonly 'element.comparator.comparison.greater': { readonly right: Words0 };
+		readonly 'element.comparator.comparison.greater_equal': { readonly right: Words0 };
+		readonly 'element.comparator.comparison.less': { readonly right: Words0 };
+		readonly 'element.comparator.comparison.less_equal': { readonly right: Words0 };
+		readonly 'element.comparator.comparison.not_equal': { readonly right: Words0 };
+		readonly 'element.comparator.comparison.not_equal.legacy': { readonly right: Words0 };
+		readonly 'element.comparator.identity.is': { readonly right: Words0 };
+		readonly 'element.comparator.identity.is_not': { readonly right: Words0 };
+		readonly 'element.comparator.membership.in': { readonly right: Words0 };
+		readonly 'element.comparator.membership.not_in': { readonly right: Words0 };
+		readonly 'element.pair': { readonly key: Words0; readonly value: Words0 };
+		readonly 'element.resource': { readonly value: Words0; readonly target: Words0 };
+		readonly 'element.spread': { readonly expression: Words0 };
+		readonly 'element.spread.map': { readonly expression: Words0 };
+		readonly 'expression.assignment': { readonly left: Words0; readonly right: Words0 };
+		readonly 'expression.assignment.compound.add': { readonly left: Words0; readonly right: Words0 };
+		readonly 'expression.assignment.compound.bitwise_and': { readonly left: Words0; readonly right: Words0 };
+		readonly 'expression.assignment.compound.bitwise_or': { readonly left: Words0; readonly right: Words0 };
+		readonly 'expression.assignment.compound.bitwise_xor': { readonly left: Words0; readonly right: Words0 };
+		readonly 'expression.assignment.compound.divide': { readonly left: Words0; readonly right: Words0 };
+		readonly 'expression.assignment.compound.exponent': { readonly left: Words0; readonly right: Words0 };
+		readonly 'expression.assignment.compound.floor_divide': { readonly left: Words0; readonly right: Words0 };
+		readonly 'expression.assignment.compound.matrix_multiply': { readonly left: Words0; readonly right: Words0 };
+		readonly 'expression.assignment.compound.modulo': { readonly left: Words0; readonly right: Words0 };
+		readonly 'expression.assignment.compound.multiply': { readonly left: Words0; readonly right: Words0 };
+		readonly 'expression.assignment.compound.shift_left': { readonly left: Words0; readonly right: Words0 };
+		readonly 'expression.assignment.compound.shift_right': { readonly left: Words0; readonly right: Words0 };
+		readonly 'expression.assignment.compound.subtract': { readonly left: Words0; readonly right: Words0 };
+		readonly 'expression.await': { readonly expression: Words0 };
+		readonly 'expression.binary.arithmetic.add': { readonly left: Words0; readonly right: Words0 };
+		readonly 'expression.binary.arithmetic.divide': { readonly left: Words0; readonly right: Words0 };
+		readonly 'expression.binary.arithmetic.exponent': { readonly left: Words0; readonly right: Words0 };
+		readonly 'expression.binary.arithmetic.floor_divide': { readonly left: Words0; readonly right: Words0 };
+		readonly 'expression.binary.arithmetic.modulo': { readonly left: Words0; readonly right: Words0 };
+		readonly 'expression.binary.arithmetic.multiply': { readonly left: Words0; readonly right: Words0 };
+		readonly 'expression.binary.arithmetic.subtract': { readonly left: Words0; readonly right: Words0 };
+		readonly 'expression.binary.bitwise.and': { readonly left: Words0; readonly right: Words0 };
+		readonly 'expression.binary.bitwise.or': { readonly left: Words0; readonly right: Words0 };
+		readonly 'expression.binary.bitwise.xor': { readonly left: Words0; readonly right: Words0 };
+		readonly 'expression.binary.comparison.chain': { readonly left: Words0 };
+		readonly 'expression.binary.comparison.equal': { readonly left: Words0; readonly right: Words0 };
+		readonly 'expression.binary.comparison.greater': { readonly left: Words0; readonly right: Words0 };
+		readonly 'expression.binary.comparison.greater_equal': { readonly left: Words0; readonly right: Words0 };
+		readonly 'expression.binary.comparison.less': { readonly left: Words0; readonly right: Words0 };
+		readonly 'expression.binary.comparison.less_equal': { readonly left: Words0; readonly right: Words0 };
+		readonly 'expression.binary.comparison.not_equal': { readonly left: Words0; readonly right: Words0 };
+		readonly 'expression.binary.comparison.not_equal.legacy': { readonly left: Words0; readonly right: Words0 };
+		readonly 'expression.binary.identity.is': { readonly left: Words0; readonly right: Words0 };
+		readonly 'expression.binary.identity.is_not': { readonly left: Words0; readonly right: Words0 };
+		readonly 'expression.binary.logical.and': { readonly left: Words0; readonly right: Words0 };
+		readonly 'expression.binary.logical.or': { readonly left: Words0; readonly right: Words0 };
+		readonly 'expression.binary.matrix_multiply': { readonly left: Words0; readonly right: Words0 };
+		readonly 'expression.binary.membership.in': { readonly left: Words0; readonly right: Words0 };
+		readonly 'expression.binary.membership.not_in': { readonly left: Words0; readonly right: Words0 };
+		readonly 'expression.binary.shift.left': { readonly operand: Words0; readonly count: Words0 };
+		readonly 'expression.binary.shift.right': { readonly operand: Words0; readonly count: Words0 };
+		readonly 'expression.call': { readonly callee: Words0; readonly arguments: Words0 };
+		readonly 'expression.call.member': { readonly arguments: Words0 };
+		readonly 'expression.collection.list': { readonly elements: Words0 };
+		readonly 'expression.collection.set': { readonly elements: Words0 };
+		readonly 'expression.collection.tuple': { readonly elements: Words0 };
+		readonly 'expression.collection.tuple.bare': { readonly elements: Words0 };
+		readonly 'expression.comprehension.generator': { readonly body: Words0 };
+		readonly 'expression.comprehension.list': { readonly body: Words0 };
+		readonly 'expression.comprehension.set': { readonly body: Words0 };
+		readonly 'expression.conditional': {
+			readonly consequence: Words0;
+			readonly condition: Words0;
+			readonly alternative: Words0;
+		};
+		readonly 'expression.interpolation': { readonly expression: Words0 };
+		readonly 'expression.lambda': { readonly parameters: Words0; readonly body: Words0 };
+		readonly 'expression.member': {
+			readonly object: Words0;
+			readonly property: { readonly words: Words0; readonly unless: 'privateName' };
+		};
+		readonly 'expression.parenthesized': { readonly expression: Words0 };
+		readonly 'expression.slice': { readonly start: Words0; readonly stop: Words0; readonly step: Words0 };
+		readonly 'expression.subscript': { readonly object: Words0; readonly index: Words0 };
+		readonly 'expression.unary.bitwise_not': { readonly argument: Words0 };
+		readonly 'expression.unary.negation': { readonly argument: Words0 };
+		readonly 'expression.unary.not': { readonly argument: Words0 };
+		readonly 'expression.unary.plus': { readonly argument: Words0 };
+		readonly 'expression.yield': { readonly expression: Words0 };
+		readonly 'expression.yield.delegate': { readonly expression: Words0 };
+		readonly file: { readonly statements: Words1 };
+		readonly 'identifier.qualified': { readonly qualifier: Words0; readonly name: Words0 };
+		readonly 'identifier.simple': { readonly $value: Words0 };
+		readonly 'pattern.declaration.variable': { readonly name: Words0 };
+		readonly 'pattern.element.spread': { readonly pattern: Words0 };
+		readonly 'pattern.element.spread.map': { readonly pattern: Words0 };
+		readonly 'pattern.element.struct.field': { readonly member: Words0 };
+		readonly 'pattern.expression.collection.list': { readonly elements: Words0 };
+		readonly 'pattern.expression.collection.tuple': { readonly elements: Words0 };
+		readonly 'pattern.expression.collection.tuple.bare': { readonly elements: Words0 };
+		readonly 'pattern.expression.parenthesized': { readonly pattern: Words0 };
+		readonly 'statement.assert': { readonly condition: Words0; readonly message: Words0 };
+		readonly 'statement.block': { readonly statements: Words1 };
+		readonly 'statement.delete': { readonly targets: Words0 };
+		readonly 'statement.exec': { readonly code: Words0; readonly globals: Words0; readonly locals: Words0 };
+		readonly 'statement.global': { readonly names: Words0 };
+		readonly 'statement.if': { readonly condition: Words0; readonly alternative: Words1; readonly statements: Words1 };
+		readonly 'statement.loop.for_each': {
+			readonly target: Words0;
+			readonly iterable: Words0;
+			readonly statements: Words1;
+			readonly alternative: Words1;
+		};
+		readonly 'statement.loop.while': {
+			readonly condition: Words0;
+			readonly statements: Words1;
+			readonly alternative: Words1;
+		};
+		readonly 'statement.match': { readonly subject: Words0 };
+		readonly 'statement.nonlocal': { readonly names: Words0 };
+		readonly 'statement.print': { readonly arguments: Words0; readonly destination: Words0 };
+		readonly 'statement.resource': { readonly statements: Words1 };
+		readonly 'statement.return': { readonly expression: Words0 };
+		readonly 'statement.throw': { readonly expression: Words0; readonly cause: Words0 };
+		readonly 'statement.try': { readonly alternative: Words1; readonly finalizer: Words1; readonly statements: Words1 };
+		readonly 'type.constrained': { readonly baseType: Words0; readonly constraint: Words0 };
+		readonly 'type.element.spread': { readonly type: Words0 };
+		readonly 'type.expression.binary.logical.or': { readonly types: Words0 };
+		readonly 'type.expression.instantiation': { readonly type: Words0; readonly typeArguments: Words0 };
+		readonly 'type.expression.instantiation.nullable': { readonly type: Words0 };
+	};
+	readonly rootRefusedWords: {};
 }

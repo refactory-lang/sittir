@@ -22,7 +22,10 @@ import type {
 	NamesInParts,
 	LeafLiteral,
 	NamesFromText,
+	NamedWords,
+	NameWordsAt,
 	NoMoreNames,
+	RefuseNames,
 	SeveralNames,
 	SpreadNames
 } from '@semmetree/types';
@@ -7435,15 +7438,28 @@ export function coerceToIdentifier(input: T.Identifier.Loose): ReturnType<typeof
 	return F.buildIdentifier(input as Parameters<typeof F.buildIdentifier>[0]);
 }
 
-export function coerceNamesToIdentifier(...names: SeveralNames<T.Identifier.Loose, 2>): T.QualifiedType.Bound;
+export function coerceNamesToIdentifier<A extends SeveralNames<T.Identifier.Loose, 2>>(
+	...names: A & RefuseNames<A, NameWordsAt<T.QualifiedType, 'qualifier'>, NameWordsAt<T.QualifiedType, 'name'>>
+): T.QualifiedType.Bound;
 
 export function coerceNamesToIdentifier<A extends NamesFromText<T.Identifier.Loose, 2>>(
-	...names: A & SpreadNames<A>
+	...names: A &
+		SpreadNames<A> &
+		RefuseNames<
+			A,
+			NameWordsAt<T.QualifiedType, 'qualifier'>,
+			NameWordsAt<T.QualifiedType, 'name'>,
+			NamedWords<F._ReservedWord_buildIdentifier>
+		>
 ): ReturnType<typeof F.buildIdentifier> | T.QualifiedType.Bound;
 
 export function coerceNamesToIdentifier<const W extends string>(
 	text: Exclude<W, F._ReservedWord_buildIdentifier>,
-	...none: NoMoreNames<F._ReservedWord_buildIdentifier>[]
+	...none: NoMoreNames<
+		F._ReservedWord_buildIdentifier,
+		NameWordsAt<T.QualifiedType, 'qualifier'>,
+		NameWordsAt<T.QualifiedType, 'name'>
+	>[]
 ): LeafLiteral<T.Identifier.Bound['$type'], W>;
 
 export function coerceNamesToIdentifier(
