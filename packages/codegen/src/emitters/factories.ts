@@ -4386,7 +4386,7 @@ export class FactoryEmitter implements CodegenEmitter<string> {
 			GENERATED_HEADER,
 			'',
 			"import * as O from './objects.js';",
-			`import { ${['dispatched', 'recordBuilders', ...['hasLeading', 'slotOf', 'withSidesOf'].filter((helper) => placers.some((placer) => placer.includes(`${helper}(`)))].join(', ')} } from '@sittir/common/utils';`,
+			`import { ${['dispatched', 'recordBuilders', ...['hasLeading', 'withSidesOf'].filter((helper) => placers.some((placer) => placer.includes(`${helper}(`)))].join(', ')} } from '@sittir/common/utils';`,
 			...(placers.length === 0 ? [] : ["import { TSKindId } from '../kinds.js';"]),
 			'',
 			"export * from './objects.js';",
