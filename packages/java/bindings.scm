@@ -482,9 +482,9 @@
 
 ; ── identifier ─────────────────────────────────────────────────────────────────
 (identifier) @identifier.simple
-((scoped_identifier) @identifier.qualified (#set! default))
+(scoped_identifier) @identifier.qualified.Path
 (scoped_identifier scope: (_) @qualifier)
-(scoped_type_identifier) @identifier.qualified
+(scoped_type_identifier) @identifier.qualified.TypePath
 (this) @identifier.receiver
 (super) @identifier.super
 

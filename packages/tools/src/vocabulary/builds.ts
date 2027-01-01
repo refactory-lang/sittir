@@ -56,9 +56,11 @@ async function generated<T>(grammar: GrammarName, module: string): Promise<T> {
 	return (await import(pathToFileURL(join(grammarPackageDir(grammar), 'src', 'portable', module)).href)) as T;
 }
 
+export const portableIn = async (source: VocabularySource): Promise<readonly GrammarName[]> => (await portableAmong(allGrammars())).filter((grammar) => source.compositions.has(compositionOf(grammar)));
+
 export async function languagePaths(source: VocabularySource): Promise<readonly LanguagePaths[]> {
 	const featuresOf = composedFeatures(source);
-	const bound = (await portableAmong(allGrammars())).filter((grammar) => source.compositions.has(compositionOf(grammar)));
+	const bound = await portableIn(source);
 	return Promise.all(
 		bound.map(async (grammar) => {
 			const { portableBuild } = await generated<{ readonly portableBuild: object }>(grammar, 'build.ts');

@@ -1,4 +1,4 @@
-import type { Vocabulary, VocabularySlot } from '../../bindings/vocabulary.ts';
+import type { DefaultForm, Vocabulary, VocabularySlot } from '../../bindings/vocabulary.ts';
 
 export const EMPTY_VOCABULARY: Vocabulary = {
 	kinds: new Map(),
@@ -40,5 +40,11 @@ export const modifierVocabulary = (...flags: readonly string[]): Vocabulary => {
 		emptyListsKeptApart: new Map(),
 		composedAs: () => built
 	};
+	return built;
+};
+
+/** A vocabulary whose kind at `path` builds `defaultForm` where no slot decides. */
+export const vocabularyWithDefault = (path: string, defaultForm: DefaultForm): Vocabulary => {
+	const built: Vocabulary = { ...EMPTY_VOCABULARY, kinds: new Map([[path, { name: path, own: new Map(), parent: undefined, defaultForm }]]), composedAs: () => built };
 	return built;
 };
