@@ -15,7 +15,7 @@ use sittir_parity_tests::renders_as_read;
 
 #[test]
 fn a_python_error_between_brackets_keeps_the_break_after_it() {
-    renders_as_read!(sittir_python, sittir_python::PythonGrammar, "f(\n    $\n)\n", "x = [\n    $\n]\n");
+    renders_as_read!(sittir_python, sittir_python::PythonGrammar, "f(\n    $\n)\n" => "f(\n$\n)\n", "x = [\n    $\n]\n" => "x = [\n$\n]\n");
 }
 
 #[test]

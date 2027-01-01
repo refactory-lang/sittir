@@ -109,11 +109,11 @@ describe.each(['object', 'arena'] as const)('a source that does not parse, in %s
 
 	it('starts a new line after an ERROR that ends in a line comment, in a side and as a whole file', async () => {
 		const python = await open('python', '\n');
-		const source = 'a = 1\n( x try:\n  a\nelse:\n  b # c';
+		const source = 'a = 1\nelse: if\n  $ # c';
 		const root = python.parse(source);
 		const [statement] = root.statements();
 		const [, error] = statement.$trivia.trailing();
-		expect([python.isErrorNode(error), String(error)]).toEqual([true, '( x try:\n  a\nelse:\n  b # c\n']);
+		expect([python.isErrorNode(error), String(error)]).toEqual([true, 'else: if\n  $ # c\n']);
 		expect(String(python.render(root.$trivia.with({ trailing: ['# d'] }))).trimEnd()).toBe(`${source}\n# d`);
 		const rust = await open('rust', '\n');
 		const whole = rust.parse('impl A {\n  const default fn b() {\n    // c');
@@ -123,7 +123,7 @@ describe.each(['object', 'arena'] as const)('a source that does not parse, in %s
 	});
 
 	describe('an ERROR that ends in a line comment and that an edit carries on', () => {
-		const ERROR = '( x try:\n  a\nelse:\n  b # c';
+		const ERROR = 'else: if\n  $ # c';
 		const BESIDE = `a = 1\n${ERROR}`;
 		const twice = (engine: any, node: unknown): string => {
 			const written = String(engine.render(node));

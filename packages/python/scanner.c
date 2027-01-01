@@ -14,13 +14,14 @@
  *    where no line may end. The grammar places `_line_start`, which is never
  *    given, where a statement may start, and `_refused` behind it, so no text
  *    completes that arm. While the parser recovers from an error, a line that
- *    starts no further right than its block leaves the brackets.
+ *    starts no further right than its block leaves the brackets, unless it
+ *    starts with a closing one.
  *
  * 2. accepts-invalid-syntax, `x = '\na'` and `x = f"{1:\n}"` (a string):
  *    upstream goes on with a string in single quotes on the next line where the
  *    line ends right behind the opening quote or an interpolation, or in a
- *    format. It ends on its line here: where it isn't closed by then, the
- *    scanner gives `_refused` in front of the text it stopped in.
+ *    format. It ends on its line here. Where the grammar's own lexer would pass
+ *    over the line break, the scanner gives `_refused`.
  *
  * 3. The saved state holds only the indents that fit whole in its buffer.
  */
@@ -129,6 +130,10 @@ static inline void advance(TSLexer *lexer) { lexer->advance(lexer, false); }
 
 static inline void skip(TSLexer *lexer) { lexer->advance(lexer, true); }
 
+static inline bool is_white_space(int32_t character) {
+    return character == ' ' || character == '\t' || character == '\f' || character == '\r' || character == '\n';
+}
+
 static enum TokenType bracket_of(int32_t character) {
     switch (character) {
         case '(':
@@ -194,6 +199,7 @@ bool tree_sitter_python_external_scanner_scan(void *payload, TSLexer *lexer, con
         Delimiter *delimiter = array_back(&scanner->delimiters);
         int32_t end_char = end_character(delimiter);
         bool has_content = advanced_once;
+        bool is_blank = !advanced_once;
         lexer->mark_end(lexer);
         while (lexer->lookahead) {
             if ((advanced_once || lexer->lookahead == '{' || lexer->lookahead == '}') && is_format(delimiter)) {
@@ -202,6 +208,7 @@ bool tree_sitter_python_external_scanner_scan(void *payload, TSLexer *lexer, con
                 return has_content;
             }
             if (lexer->lookahead == '\\') {
+                is_blank = false;
                 if (is_raw(delimiter)) {
                     // Step over the backslash.
                     advance(lexer);
@@ -275,9 +282,14 @@ bool tree_sitter_python_external_scanner_scan(void *payload, TSLexer *lexer, con
                 return true;
 
             } else if (lexer->lookahead == '\n' && !is_triple(delimiter)) {
+                while (is_blank && is_white_space(lexer->lookahead)) {
+                    advance(lexer);
+                }
+                // The grammar's own lexer would pass over the line break to these.
                 lexer->result_symbol = REFUSED;
-                return true;
+                return is_blank && (lexer->lookahead == '#' || lexer->lookahead == '{' || lexer->lookahead == '\\');
             }
+            is_blank = is_blank && is_white_space(lexer->lookahead);
             advance(lexer);
             has_content = true;
         }
@@ -366,10 +378,12 @@ bool tree_sitter_python_external_scanner_scan(void *payload, TSLexer *lexer, con
     // Where a line or a block may start or end, the parser stands in no bracket:
     // recovery has gone back to before the one that was left open. While it
     // recovers, the first line that starts no further right than the block
-    // leaves the brackets.
+    // leaves the brackets, unless it closes one.
     bool line_starts = valid_symbols[LINE_START] || valid_symbols[INDENT] || valid_symbols[DEDENT];
-    bool leaves_brackets =
-        error_recovery_mode ? indent_length <= current_indent_length : line_starts || valid_symbols[NEWLINE];
+    enum TokenType next = bracket_of(lexer->lookahead);
+    bool closes = next == CLOSE_PAREN || next == CLOSE_BRACKET || next == CLOSE_BRACE;
+    bool leaves_brackets = error_recovery_mode ? indent_length <= current_indent_length && !closes
+                                               : line_starts || valid_symbols[NEWLINE];
 
     // Inside brackets a line break is white space.
     if (found_end_of_line && (scanner->depth == 0 || leaves_brackets)) {
@@ -399,7 +413,7 @@ bool tree_sitter_python_external_scanner_scan(void *payload, TSLexer *lexer, con
                 lexer->result_symbol = NEWLINE;
                 return true;
             }
-        } else if (was_in_brackets && leaves_brackets) {
+        } else if (was_in_brackets && leaves_brackets && !lexer->eof(lexer)) {
             lexer->result_symbol = NEWLINE;
             return true;
         }

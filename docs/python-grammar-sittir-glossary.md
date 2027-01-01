@@ -40,7 +40,9 @@ twice would keep the generated `parser.c` from compiling.
 
 The list gains the three opening brackets and two tokens no text completes,
 `_line_start`, which the scanner never gives, and `_refused`, which it gives
-where a string in single quotes isn't closed on its line.
+where a string in single quotes isn't closed on its line and the parser's own
+lexer would pass over the line break: to a comment, a brace or a backslash on
+the next line, or in the text of a format.
 `packages/python/scanner.c` is upstream's scanner with the changes its header
 names: it gives all six brackets and counts how many are open. Inside them a line break is white space, wherever the next
 line starts; outside them it ends the line. Upstream asks the parser whether a

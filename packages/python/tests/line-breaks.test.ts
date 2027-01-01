@@ -56,6 +56,11 @@ describe.each(['arena', 'object'] as const)('a line break in python, in %s stora
 		expect(py.isErrorNode(tree) || tree.$errors.length > 0).toBe(true);
 	});
 
+	it.each(['f(\n    $\n)\n', 'f(a,\n    $\n)\n'])('keeps a call whose closing bracket starts a line, around a broken part: %j', (source) => {
+		const [call] = Array.from(py.parse(source).$query().$descendants.ofType(py.kinds.Call));
+		expect(String(call)).toBe(source.trim());
+	});
+
 	it.each(['def f():\n    x =\ny = 1\n', 'x = "a\ny = 1\n', 'x = f"a\ny = 1\n', 'x = ["a, b]\ny = 1\n', 'if a:\n    x = "b\n    y = 1\n'])('reads the next statement where one breaks off: %j', (source) => {
 		const tree = py.parse(source);
 		expect(tree.$errors.length).toBeGreaterThan(0);

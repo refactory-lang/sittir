@@ -257,8 +257,8 @@ const LEGACY_OCTAL_WITNESSES = [
 const LEGACY_OCTAL_DIGITS = /0*[1-7][0-7]*/;
 
 const OCTAL_ESCAPE_MISREAD = [
-	{ text: 'x = "\\189"\n', form: ['\\', '189'], kind: 'escape_sequence', nodeText: '\\189' },
-	{ text: 'x = "\\8"\n', form: ['\\', '8'], kind: 'escape_sequence', nodeText: '\\8' }
+	{ text: 'x = "\\189"\n', form: ['\\', '189'], kind: 'escape_sequence', nodeText: '\\1' },
+	{ text: 'x = "\\08"\n', form: ['\\', '08'], kind: 'escape_sequence', nodeText: '\\0' }
 ] as const;
 
 const LINE_PRODUCTION =
