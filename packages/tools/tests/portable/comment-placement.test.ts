@@ -20,7 +20,9 @@ const SOURCES: Record<string, readonly string[]> = {
 		'if (a) {\n  b();\n} else if (c) {\n  d();\n} else {\n  e();\n}\n',
 		'switch (a) {\n  case 1:\n    b();\n    break;\n  default:\n    c();\n}\n',
 		'try {\n  a();\n} catch (e) {\n  b(e);\n} finally {\n  c();\n}\n',
-		'f(a++, [b, c.d], (e + g) * h, i < j, k[l], () => m);\n'
+		'f(a++, [b, c.d], (e + g) * h, i < j, k[l], () => m);\n',
+		'function* f() {\n  return [yield x];\n}\n',
+		'declare class C {\n  a: number;\n}\n'
 	],
 	go: [
 		'package p\n\nfunc f(a int) int {\n\tx := g(a, 1)\n\tif x > 0 {\n\t\treturn x + a\n\t}\n\treturn a\n}\n',
@@ -32,7 +34,10 @@ const SOURCES: Record<string, readonly string[]> = {
 		'def f(a):\n    x = g(a, [a, 1], {"k": a})\n    if x > 0:\n        return x + a\n    raise a\n',
 		'if a:\n    b()\nelif c:\n    d()\nelse:\n    e()\n',
 		'with open(a) as f:\n    b(f)\n',
-		'try:\n    a()\nexcept E as e:\n    b(e)\nelse:\n    c()\nfinally:\n    d()\n'
+		'try:\n    a()\nexcept E as e:\n    b(e)\nelse:\n    c()\nfinally:\n    d()\n',
+		'a = b if c else d\ndict((e, g) for e, g in h)\n',
+		'with (open(a) as b,\n      open(c) as d):\n    pass\n',
+		'def f():\n    yield from x\n'
 	]
 };
 
@@ -211,6 +216,24 @@ describe('a comment whose written form, side or place differs from what the stru
 			)
 		);
 		expect(out).toContain(expected);
+	});
+
+	it.each([
+		['python', 'a = b if c else d\n', (node: Record<string, unknown>) => node.$path === 'expression.conditional', 'alternative', 'd', 'leading', '# n\na = b if c else d\n'],
+		['python', 'dict((a, b) for a, b in d)\n', (node: Record<string, unknown>) => node.$path === 'expression.call', 'arguments', undefined, 'leading', '# n\ndict((a, b) for a, b in d)\n'],
+		['typescript', 'declare class Foo {\n  bar: number;\n}\n', (node: Record<string, unknown>) => node.$path === 'file', 'statements', undefined, 'inner', '// n\ndeclare class Foo {\n'],
+		['typescript', 'declare interface Foo {\n  bar: number;\n}\n', (node: Record<string, unknown>) => node.$path === 'file', 'statements', undefined, 'inner', '// n\ndeclare interface Foo {\n']
+	] as const)('moves a comment %s writes outside what holds it, in %j', (grammar, source, matches, slot, value, side, expected) => {
+		const trivia = { [side]: [comment('comment.line', ' n')] };
+		const commented = (each: unknown): unknown => (value === undefined ? { ...(each as object), $trivia: trivia } : { $path: 'identifier.simple', $value: value, $trivia: trivia });
+		const { out } = rebuilt(grammar, source, (read) =>
+			within(read, matches, (node) => ({ ...node, [slot]: Array.isArray(node[slot]) ? (node[slot] as unknown[]).map(commented) : commented(node[slot]) }))
+		);
+		expect(out.slice(0, expected.length)).toBe(expected);
+	});
+
+	it('leaves a comment in the empty body that takes it', () => {
+		expect(rebuilt('typescript', 'async function f() {\n  // c\n}\n').out).toBe('async function f() {\n  // c\n}\n');
 	});
 
 	it.each([

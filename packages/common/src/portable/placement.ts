@@ -1,6 +1,6 @@
 import type { Placing } from '../engine-scope.ts';
 
-export type SlotLayout = (slot: string, path: string) => 'lines' | 'bracket' | undefined;
+export type SlotLayout = (slot: string, path: string) => 'lines' | 'bracket' | 'ownBrackets' | undefined;
 
 interface PlacementRules {
 	readonly layoutOf: SlotLayout;
@@ -70,15 +70,23 @@ function within(value: unknown, rules: PlacementRules, above: Entry[], stays: bo
 		if (slot.startsWith('$')) continue;
 		const held = given[slot];
 		const layout = rules.layoutOf(slot, typeof given.$path === 'string' ? given.$path : '');
-		const next = layout === 'lines' ? asLines(held, rules) : layout === 'bracket' ? asBracketed(held, rules, above) : within(held, rules, above, false, inside);
+		const next = layout === 'lines' ? asLines(held, rules) : layout === undefined ? within(held, rules, above, false, inside) : layout === 'ownBrackets' && !Array.isArray(held) ? asOwnBracketed(held, rules, above) : asBracketed(held, rules, above);
 		if (next !== held) node = { ...node, [slot]: next };
 	}
 	return stays || inside ? node : liftedBehind(node, rules, above);
 }
 
+function liftedFallback(value: unknown, rules: PlacementRules, above: Entry[]): unknown {
+	const given = structureOf(value);
+	const inner = given?.$trivia?.inner;
+	if (given === undefined || inner?.some((entry) => rules.ends.has(entry)) !== true) return value;
+	above.push(...setApart(inner.filter((entry) => rules.ends.has(entry))));
+	return withSides(given, { inner: held(inner.filter((entry) => !rules.ends.has(entry))) });
+}
+
 const asLine = (item: unknown, rules: PlacementRules): unknown => {
 	const above: Entry[] = [];
-	return ledBy(within(item, rules, above, true, false), above);
+	return ledBy(within(liftedFallback(item, rules, above), rules, above, true, false), above);
 };
 
 const asLines = (held: unknown, rules: PlacementRules): unknown => (Array.isArray(held) ? mapped(held, (item) => asLine(item, rules)) : asLine(held, rules));
@@ -88,6 +96,13 @@ function asBracketed(held: unknown, rules: PlacementRules, above: Entry[]): unkn
 	const placed = [...mapped(items, (item) => within(item, rules, above, true, rules.bracketsJoinLines))];
 	if (rules.frontOnly) placed.forEach((_, at) => toFront(placed, at, rules));
 	return placed.every((item, at) => item === items[at]) ? held : Array.isArray(held) ? placed : placed[0];
+}
+
+function asOwnBracketed(value: unknown, rules: PlacementRules, above: Entry[]): unknown {
+	const given = structureOf(value);
+	if (given === undefined) return value;
+	const next = within(liftedFront(given, rules, above), rules, above, true, rules.bracketsJoinLines) as Structure;
+	return liftedBehind(next, rules, above);
 }
 
 function toFront(items: unknown[], at: number, rules: PlacementRules): void {

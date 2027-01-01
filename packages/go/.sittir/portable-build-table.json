@@ -41153,6 +41153,7 @@
 			"parameters",
 			"receiver"
 		],
+		"ownBrackets": [],
 		"byPath": {
 			"arguments": {
 				"lines": [],
@@ -41160,7 +41161,8 @@
 					"call.member",
 					"expression.call.member",
 					"member"
-				]
+				],
+				"ownBrackets": []
 			},
 			"fields": {
 				"lines": [
@@ -41178,14 +41180,16 @@
 				"bracket": [
 					"collection.struct",
 					"expression.collection.struct"
-				]
+				],
+				"ownBrackets": []
 			},
 			"names": {
 				"lines": [
 					"import",
 					"statement.import"
 				],
-				"bracket": []
+				"bracket": [],
+				"ownBrackets": []
 			}
 		},
 		"frontOnly": true,

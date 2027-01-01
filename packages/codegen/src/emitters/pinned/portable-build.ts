@@ -2495,8 +2495,8 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 			const joining = joined.length === 0 ? nodesOf : call(id(uses('joiningRuns')), joinsOf(joined), blockOf(), nodesOf);
 			const layouts = table.slotLayouts;
 			if (layouts !== undefined) {
-				const labelled = (held: { readonly lines: readonly string[]; readonly bracket: readonly string[] }) =>
-					(['lines', 'bracket'] as const).flatMap((layout) => (held[layout].length === 0 ? [] : [[held[layout], ret(str(layout))] as const]));
+				const labelled = (held: { readonly lines: readonly string[]; readonly bracket: readonly string[]; readonly ownBrackets: readonly string[] }) =>
+					(['lines', 'bracket', 'ownBrackets'] as const).flatMap((layout) => (held[layout].length === 0 ? [] : [[held[layout], ret(str(layout))] as const]));
 				const byPath = Object.entries(layouts.byPath).map(([slot, held]) => [[slot], switched('path', labelled(held), str, id('undefined'))] as const);
 				commentNodes.push(constant('layoutOf', arrow('slot', stringType, block(switched('slot', [...labelled(layouts), ...byPath], str, id('undefined'))), undefined, [['path', stringType]])));
 			}

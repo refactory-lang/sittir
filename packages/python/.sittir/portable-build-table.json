@@ -53829,7 +53829,6 @@
 	},
 	"slotLayouts": {
 		"lines": [
-			"alternative",
 			"arms",
 			"doc",
 			"finalizer",
@@ -53837,29 +53836,48 @@
 			"members"
 		],
 		"bracket": [
-			"bases",
 			"clauses",
 			"conversion",
 			"fields",
 			"formatSpec",
-			"index",
-			"parameter",
+			"index"
+		],
+		"ownBrackets": [
+			"bases",
 			"typeParameters"
 		],
 		"byPath": {
+			"alternative": {
+				"lines": [
+					"for_each",
+					"if",
+					"loop.for_each",
+					"loop.while",
+					"statement.if",
+					"statement.loop.for_each",
+					"statement.loop.while",
+					"statement.try",
+					"try",
+					"while"
+				],
+				"bracket": [],
+				"ownBrackets": []
+			},
 			"arguments": {
 				"lines": [],
 				"bracket": [
+					"call.construct",
+					"construct",
+					"expression.call.construct",
+					"pattern.expression.call.construct"
+				],
+				"ownBrackets": [
 					"attribute",
 					"call",
-					"call.construct",
 					"call.member",
-					"construct",
 					"expression.call",
-					"expression.call.construct",
 					"expression.call.member",
-					"member",
-					"pattern.expression.call.construct"
+					"member"
 				]
 			},
 			"body": {
@@ -53877,7 +53895,8 @@
 					"list",
 					"map",
 					"set"
-				]
+				],
+				"ownBrackets": []
 			},
 			"elements": {
 				"lines": [],
@@ -53897,7 +53916,8 @@
 					"pattern.expression.collection.tuple",
 					"set",
 					"tuple"
-				]
+				],
+				"ownBrackets": []
 			},
 			"expression": {
 				"lines": [],
@@ -53908,7 +53928,18 @@
 					"interpolation",
 					"parenthesized",
 					"spread.parenthesized"
-				]
+				],
+				"ownBrackets": []
+			},
+			"parameter": {
+				"lines": [],
+				"bracket": [
+					"accessor.setter",
+					"declaration.member.accessor.setter",
+					"member.accessor.setter",
+					"setter"
+				],
+				"ownBrackets": []
 			},
 			"parameters": {
 				"lines": [],
@@ -53916,32 +53947,33 @@
 					"class",
 					"class.private_name",
 					"constructor",
-					"declaration.function",
 					"declaration.member.constructor",
 					"declaration.member.method",
 					"declaration.member.method.class",
 					"declaration.member.method.class.private_name",
 					"declaration.member.method.private_name",
-					"declaration.member.method.special",
-					"declaration.member.method.static",
-					"declaration.member.method.static.private_name",
-					"function",
 					"member.constructor",
 					"member.method",
 					"member.method.class",
 					"member.method.class.private_name",
 					"member.method.private_name",
-					"member.method.special",
-					"member.method.static",
-					"member.method.static.private_name",
 					"method",
 					"method.class",
 					"method.class.private_name",
-					"method.private_name",
+					"method.private_name"
+				],
+				"ownBrackets": [
+					"declaration.function",
+					"declaration.member.method.special",
+					"declaration.member.method.static",
+					"declaration.member.method.static.private_name",
+					"function",
+					"member.method.special",
+					"member.method.static",
+					"member.method.static.private_name",
 					"method.special",
 					"method.static",
 					"method.static.private_name",
-					"private_name",
 					"special",
 					"static",
 					"static.private_name"
@@ -53953,7 +53985,8 @@
 					"expression.parenthesized",
 					"parenthesized",
 					"pattern.expression.parenthesized"
-				]
+				],
+				"ownBrackets": []
 			},
 			"statements": {
 				"lines": [
@@ -54016,7 +54049,8 @@
 					"try",
 					"while"
 				],
-				"bracket": []
+				"bracket": [],
+				"ownBrackets": []
 			}
 		},
 		"frontOnly": false,

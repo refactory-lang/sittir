@@ -4978,7 +4978,11 @@ The words of a chunk are looked up once for each call of `next`. They are looked
 
 Gives a language's comment builder the move a build makes before it stands. `placed(args, ends)` takes the build's arguments and the comments among them that end a line (`ends`), and returns them with each such comment moved to where a line may end.
 
-In a copy of the structure given, a comment inside an item of a list written one item per line goes to the leading side of that item, below the comments already there. Of the comments in front of a value, those up to the last one in `ends` move, in their order; those after a value move all together when one of them is in `ends`. An item of a bracketed list keeps its own comments. Where brackets join lines (`bracketsJoinLines`: python), nothing below a bracketed list or value moves either, until a list written one item per line starts again. Where the language takes a line comment only in front of an item (`frontOnly`: go), a trailing one goes to the front of the next item, or of its own where the next is no structure.
+In a copy of the structure given, a comment inside an item of a list written one item per line goes to the leading side of that item, below the comments already there. Of the comments in front of a value, those up to the last one in `ends` move, in their order; those after a value move all together when one of them is in `ends`. An item of a bracketed list keeps its own comments. A single value that brings its own brackets does not: they stand before or after them, so they move, and only what is inside stays.
+
+An `inner` comment of an item that no node under it takes is written before the node it was given to, which a wrapper around that node can put in the middle of the statement, as `declare` does. Such a comment moves to the item's leading side too.
+
+Where brackets join lines (`bracketsJoinLines`: python), nothing below a bracketed list or value moves either, until a list written one item per line starts again. Where the language takes a line comment only in front of an item (`frontOnly`: go), a trailing one goes to the front of the next item, or of its own where the next is no structure.
 
 A moved comment given as a structure starts apart (`startsApart`), so it doesn't join a run with the comments it lands beside.
 
@@ -4988,7 +4992,7 @@ Only the way down to a comment that moves is copied, and a node already built is
 
 ### `packages/common/src/portable/placement.ts::SlotLayout`
 
-How the items of a portable slot are written on the path that holds it: each on its own line (`lines`), between brackets (`bracket`), or neither. The path is empty for a structure that states none, which only a slot that reads the same on every path answers.
+How the items of a portable slot are written on the path that holds it: each on its own line (`lines`), between the holder's brackets (`bracket`), each value bringing its own (`ownBrackets`), or none of these. The path is empty for a structure that states none, which only a slot that reads the same on every path answers.
 
 ### `packages/common/src/portable/placement.ts::startsApart`
 

@@ -98836,35 +98836,51 @@ const isStructure = (kind: number) => {
 };
 const layoutOf = (slot: string, path: string) => {
 	switch (slot) {
-		case 'alternative':
 		case 'arms':
 		case 'doc':
 		case 'finalizer':
 		case 'handlers':
 		case 'members':
 			return 'lines';
-		case 'bases':
 		case 'clauses':
 		case 'conversion':
 		case 'fields':
 		case 'formatSpec':
 		case 'index':
-		case 'parameter':
-		case 'typeParameters':
 			return 'bracket';
+		case 'bases':
+		case 'typeParameters':
+			return 'ownBrackets';
+		case 'alternative':
+			switch (path) {
+				case 'for_each':
+				case 'if':
+				case 'loop.for_each':
+				case 'loop.while':
+				case 'statement.if':
+				case 'statement.loop.for_each':
+				case 'statement.loop.while':
+				case 'statement.try':
+				case 'try':
+				case 'while':
+					return 'lines';
+				default:
+					return undefined;
+			}
 		case 'arguments':
 			switch (path) {
-				case 'attribute':
-				case 'call':
 				case 'call.construct':
-				case 'call.member':
 				case 'construct':
-				case 'expression.call':
 				case 'expression.call.construct':
-				case 'expression.call.member':
-				case 'member':
 				case 'pattern.expression.call.construct':
 					return 'bracket';
+				case 'attribute':
+				case 'call':
+				case 'call.member':
+				case 'expression.call':
+				case 'expression.call.member':
+				case 'member':
+					return 'ownBrackets';
 				default:
 					return undefined;
 			}
@@ -98919,41 +98935,51 @@ const layoutOf = (slot: string, path: string) => {
 				default:
 					return undefined;
 			}
+		case 'parameter':
+			switch (path) {
+				case 'accessor.setter':
+				case 'declaration.member.accessor.setter':
+				case 'member.accessor.setter':
+				case 'setter':
+					return 'bracket';
+				default:
+					return undefined;
+			}
 		case 'parameters':
 			switch (path) {
 				case 'class':
 				case 'class.private_name':
 				case 'constructor':
-				case 'declaration.function':
 				case 'declaration.member.constructor':
 				case 'declaration.member.method':
 				case 'declaration.member.method.class':
 				case 'declaration.member.method.class.private_name':
 				case 'declaration.member.method.private_name':
-				case 'declaration.member.method.special':
-				case 'declaration.member.method.static':
-				case 'declaration.member.method.static.private_name':
-				case 'function':
 				case 'member.constructor':
 				case 'member.method':
 				case 'member.method.class':
 				case 'member.method.class.private_name':
 				case 'member.method.private_name':
-				case 'member.method.special':
-				case 'member.method.static':
-				case 'member.method.static.private_name':
 				case 'method':
 				case 'method.class':
 				case 'method.class.private_name':
 				case 'method.private_name':
+					return 'bracket';
+				case 'declaration.function':
+				case 'declaration.member.method.special':
+				case 'declaration.member.method.static':
+				case 'declaration.member.method.static.private_name':
+				case 'function':
+				case 'member.method.special':
+				case 'member.method.static':
+				case 'member.method.static.private_name':
 				case 'method.special':
 				case 'method.static':
 				case 'method.static.private_name':
-				case 'private_name':
 				case 'special':
 				case 'static':
 				case 'static.private_name':
-					return 'bracket';
+					return 'ownBrackets';
 				default:
 					return undefined;
 			}

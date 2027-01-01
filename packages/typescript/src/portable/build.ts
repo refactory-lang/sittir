@@ -183138,17 +183138,38 @@ const isStructure = (kind: number) => {
 };
 const layoutOf = (slot: string, path: string) => {
 	switch (slot) {
-		case 'alternative':
 		case 'cases':
 		case 'finalizer':
 		case 'members':
 		case 'statements':
 			return 'lines';
-		case 'arguments':
-		case 'parameters':
 		case 'properties':
-		case 'typeParameters':
 			return 'bracket';
+		case 'typeParameters':
+			return 'ownBrackets';
+		case 'alternative':
+			switch (path) {
+				case 'if':
+				case 'statement.if':
+					return 'lines';
+				default:
+					return undefined;
+			}
+		case 'arguments':
+			switch (path) {
+				case 'attribute':
+				case 'call':
+				case 'call.construct':
+				case 'call.member':
+				case 'construct':
+				case 'expression.call':
+				case 'expression.call.construct':
+				case 'expression.call.member':
+				case 'member':
+					return 'bracket';
+				default:
+					return undefined;
+			}
 		case 'attributes':
 			switch (path) {
 				case 'abstract':
@@ -183298,6 +183319,10 @@ const layoutOf = (slot: string, path: string) => {
 				case 'statement.export.default':
 				case 'type.class':
 					return 'lines';
+				case 'call.import':
+				case 'expression.call.import':
+				case 'type.expression.call.import':
+					return 'bracket';
 				default:
 					return undefined;
 			}
@@ -183314,6 +183339,152 @@ const layoutOf = (slot: string, path: string) => {
 				case 'legacy':
 				case 'list':
 				case 'pattern.expression.collection.list':
+					return 'bracket';
+				default:
+					return undefined;
+			}
+		case 'parameters':
+			switch (path) {
+				case 'abstract':
+				case 'abstract.private':
+				case 'abstract.protected':
+				case 'abstract.public':
+				case 'call':
+				case 'construct':
+				case 'constructor':
+				case 'constructor.private':
+				case 'constructor.protected':
+				case 'constructor.public':
+				case 'constructor.signature':
+				case 'constructor.signature.private':
+				case 'constructor.signature.protected':
+				case 'constructor.signature.public':
+				case 'declaration.function':
+				case 'declaration.function.signature':
+				case 'declaration.member.constructor':
+				case 'declaration.member.constructor.private':
+				case 'declaration.member.constructor.protected':
+				case 'declaration.member.constructor.public':
+				case 'declaration.member.constructor.signature':
+				case 'declaration.member.constructor.signature.private':
+				case 'declaration.member.constructor.signature.protected':
+				case 'declaration.member.constructor.signature.public':
+				case 'declaration.member.method':
+				case 'declaration.member.method.private':
+				case 'declaration.member.method.private_name':
+				case 'declaration.member.method.protected':
+				case 'declaration.member.method.public':
+				case 'declaration.member.method.signature':
+				case 'declaration.member.method.signature.abstract':
+				case 'declaration.member.method.signature.abstract.private':
+				case 'declaration.member.method.signature.abstract.protected':
+				case 'declaration.member.method.signature.abstract.public':
+				case 'declaration.member.method.signature.private':
+				case 'declaration.member.method.signature.private_name':
+				case 'declaration.member.method.signature.protected':
+				case 'declaration.member.method.signature.public':
+				case 'declaration.member.method.signature.static':
+				case 'declaration.member.method.signature.static.private':
+				case 'declaration.member.method.signature.static.private_name':
+				case 'declaration.member.method.signature.static.protected':
+				case 'declaration.member.method.signature.static.public':
+				case 'declaration.member.method.static':
+				case 'declaration.member.method.static.private':
+				case 'declaration.member.method.static.private_name':
+				case 'declaration.member.method.static.protected':
+				case 'declaration.member.method.static.public':
+				case 'declaration.member.signature.call':
+				case 'declaration.member.signature.construct':
+				case 'expression.function':
+				case 'expression.function.constructor':
+				case 'function':
+				case 'function.constructor':
+				case 'function.signature':
+				case 'member.constructor':
+				case 'member.constructor.private':
+				case 'member.constructor.protected':
+				case 'member.constructor.public':
+				case 'member.constructor.signature':
+				case 'member.constructor.signature.private':
+				case 'member.constructor.signature.protected':
+				case 'member.constructor.signature.public':
+				case 'member.method':
+				case 'member.method.private':
+				case 'member.method.private_name':
+				case 'member.method.protected':
+				case 'member.method.public':
+				case 'member.method.signature':
+				case 'member.method.signature.abstract':
+				case 'member.method.signature.abstract.private':
+				case 'member.method.signature.abstract.protected':
+				case 'member.method.signature.abstract.public':
+				case 'member.method.signature.private':
+				case 'member.method.signature.private_name':
+				case 'member.method.signature.protected':
+				case 'member.method.signature.public':
+				case 'member.method.signature.static':
+				case 'member.method.signature.static.private':
+				case 'member.method.signature.static.private_name':
+				case 'member.method.signature.static.protected':
+				case 'member.method.signature.static.public':
+				case 'member.method.static':
+				case 'member.method.static.private':
+				case 'member.method.static.private_name':
+				case 'member.method.static.protected':
+				case 'member.method.static.public':
+				case 'member.signature.call':
+				case 'member.signature.construct':
+				case 'method':
+				case 'method.private':
+				case 'method.private_name':
+				case 'method.protected':
+				case 'method.public':
+				case 'method.signature':
+				case 'method.signature.abstract':
+				case 'method.signature.abstract.private':
+				case 'method.signature.abstract.protected':
+				case 'method.signature.abstract.public':
+				case 'method.signature.private':
+				case 'method.signature.private_name':
+				case 'method.signature.protected':
+				case 'method.signature.public':
+				case 'method.signature.static':
+				case 'method.signature.static.private':
+				case 'method.signature.static.private_name':
+				case 'method.signature.static.protected':
+				case 'method.signature.static.public':
+				case 'method.static':
+				case 'method.static.private':
+				case 'method.static.private_name':
+				case 'method.static.protected':
+				case 'method.static.public':
+				case 'private':
+				case 'private_name':
+				case 'protected':
+				case 'public':
+				case 'signature':
+				case 'signature.abstract':
+				case 'signature.abstract.private':
+				case 'signature.abstract.protected':
+				case 'signature.abstract.public':
+				case 'signature.call':
+				case 'signature.construct':
+				case 'signature.private':
+				case 'signature.private_name':
+				case 'signature.protected':
+				case 'signature.public':
+				case 'signature.static':
+				case 'signature.static.private':
+				case 'signature.static.private_name':
+				case 'signature.static.protected':
+				case 'signature.static.public':
+				case 'static':
+				case 'static.private':
+				case 'static.private_name':
+				case 'static.protected':
+				case 'static.public':
+				case 'type.expression.function':
+				case 'type.expression.function.constructor':
 					return 'bracket';
 				default:
 					return undefined;
