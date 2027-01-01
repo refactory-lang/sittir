@@ -8548,7 +8548,7 @@ The record's facts the surface pass writes on a node, apart from its surface. `b
 
 ### `packages/codegen/src/compiler/model/node-map.ts::VocabularyClaim`
 
-One path of the vocabulary a kind claims in its language's bindings, under the vocabulary's own name for it. `text` is the text of the kind the claim holds for, where it holds for one alone (rust's `boolean_literal` that reads `true`), and `value` the value the bindings set. `tokens` are the tokens the claim's pattern names, and `slots` the grammar's names of the slots the bindings capture under another name: typescript's `object` as `qualifier`. `default` is set on the one kind a structure of the path builds on its own: the kind the bindings mark (`facts.ts::ClaimFact::default`), or the only one that claims the path. A kind that takes the claims of another, such as a folded copy, never has it.
+One path of the vocabulary a kind claims in its language's bindings, under the vocabulary's own name for it. `text` is the text of the kind the claim holds for, where it holds for one alone (rust's `boolean_literal` that reads `true`), and `value` the value the bindings set. `tokens` are the tokens the claim's pattern names, and `slots` the grammar's names of the slots the bindings capture under another name: typescript's `object` as `qualifier`. `default` is set on the one kind a structure of the path builds on its own: the kind whose claim has the name of the path's default form (`vocabulary.ts::isDefaultForm`), or the only one that claims the path. A kind that takes the claims of another, such as a folded copy, never has it.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::SurfacedNode::stampClaims`
 

@@ -1985,7 +1985,11 @@ The members the bindings route to a declared path whose interface (its own membe
 
 ### `packages/codegen/src/bindings/derive.ts::vocabularyDiagnostics`
 
-One `vocabulary-disagreement` record per disagreement between a grammar's bindings and the vocabulary composed for it. A line of `undeclaredClaims` is blocking and a line of `undeclaredSlots` is a warning. A layer cannot expect the code; a run can allow it by name.
+One `vocabulary-disagreement` record per disagreement between a grammar's bindings and the vocabulary composed for it. A line of `undeclaredClaims` is blocking and a line of `undeclaredSlots` is a warning. A layer cannot expect the code; a run can allow it by name. The refusals of `placeDiagnostics` come with them.
+
+### `packages/codegen/src/bindings/derive.ts::placeDiagnostics`
+
+Checks the names the kinds of each path have for their forms (`ClaimFact::place`): `place-alone` for a name on the only kind of a path, `place-repeated` for one name on two kinds, and `default-form-unclaimed` where several kinds claim a path whose default form has a name (`defaultPlaceOf`) and none of them has it. Without the last one, a forgotten or misspelt name would drop the path's own build from a language, and nothing would say so. It runs on facts whose paths are resolved, since two claims may spell one path by different synonyms (`identifier.scoped`, `identifier.qualified`).
 
 ### `packages/codegen/src/bindings/facts.ts::ClaimFact::absent`
 
@@ -2173,17 +2177,33 @@ Whether a vocabulary path carries a text-valued `$value`: the path is a kind tha
 
 The flags a path declares in the vocabulary: its slots typed as a flag, or none when the vocabulary has no such kind. It is the one derivation of a path's declared flags: the flag paths, the portable emitter's input, the build table's `PortableBuildPath.flags` and the feature guard all read it. The build table carries it whether or not an arm builds the flag, so a refused key can say it is a flag of the path.
 
-### `packages/codegen/src/bindings/vocabulary.ts::declaresDefaultForm`
-
-Whether a declared kind is marked as its family's default form: its heritage names `DefaultForm`. The vocabulary's kinds and the vocabulary generator's plan both read the marker here.
-
 ### `packages/codegen/src/bindings/vocabulary.ts::headOf`
 
-The path above a family's default form, or undefined for any other path. The vocabulary declares the default form by the marker `DefaultForm` in the kind's heritage. A build takes the head's path for the form, at the root (`PortableValueBuild::text`) and in a slot (`mapTailsOf`).
+The path above `path`, where the vocabulary names `path` as that one's default form (`DefaultForm`), or undefined. A build takes the head's path for the form, at the root (`PortableValueBuild::text`) and in a slot (`mapTailsOf`). A default form that is a form of the bindings has no path, so it gives no head (`defaultPlaceOf`).
+
+### `packages/codegen/src/bindings/vocabulary.ts::defaultPlaceOf`
+
+The name of the form a path builds on its own, as the bindings write it (`ClaimFact::place`): `Path` for `identifier.qualified`. Undefined for a path without a default form, and for one whose default form is a path beneath it (`headOf`).
+
+### `packages/codegen/src/bindings/vocabulary.ts::isDefaultForm`
+
+Whether a claim has the name of its path's default form: of the kinds that claim one path, this is the one a structure of the path builds where no slot decides the kind (`build.identifier.qualified({ … })` on its own). The other kinds stay with the slots that hold them. A path that one kind claims needs no name, so there this is false.
 
 ### `packages/codegen/src/bindings/vocabulary.ts::VocabularyKind::defaultForm`
 
-Whether the kind is its family's default form: its declaration extends `DefaultForm`.
+What a build of the path makes where nothing else decides, when the kind's namespace has a `DefaultForm`.
+
+### `packages/codegen/src/bindings/vocabulary.ts::DefaultForm`
+
+A path's default form: a path right beneath it (`identifier` builds `identifier.simple`), or the name the bindings give one of the grammar kinds that claim it (`ClaimFact::place`).
+
+### `packages/codegen/src/bindings/vocabulary.ts::defaultFormsOf`
+
+Each path's default form, from the `DefaultForm` types of the vocabulary's namespaces, base and features together. Refuses one in a namespace that is no kind, two on one path, and a kind that isn't right beneath the path.
+
+### `packages/codegen/src/bindings/vocabulary.ts::DEFAULT_FORM`
+
+The name of the type that gives a namespace's default form. The reader takes it before it looks for aliases, so it is no path (`pinned-vocabulary.ts::declareText`).
 
 ### `packages/codegen/src/bindings/vocabulary.ts::textKind`
 
@@ -2385,25 +2405,17 @@ The fields the kind's form spells as one fixed word, by the kind that spells eac
 
 The path whose part the claimed kind's text reads as, from the pattern's `#set! part "<path>"` directive at its top. A part claim names no kind: an outer claim of the same path already names the kind its pattern captures, and the part claim says only how that kind's text reads. So kind renames and merges leave it out.
 
-### `packages/codegen/src/bindings/facts.ts::ClaimFact::default`
-
-Set by `#set! default` at the top of the pattern: of the kinds that claim one path, this is the one a structure of the path builds where no slot decides the kind (`build.identifier.qualified({ … })` on its own). The other kinds stay with the slots that hold them. A path has at most one, and only where several kinds claim it (`routes.ts::refuseDefaults`).
-
 ### `packages/codegen/src/bindings/pinned-reader.ts::refuseUncarried`
 
-Refuses `#set! default`, `#set! part` or `#set! value` on a pattern with no top-level claim, naming the line: the claim carries the mark, so without one it would say nothing. Such a pattern names only members, marks a kind as `@unclaimed`, gives a container's elements, or claims a node below its top.
-
-### `packages/codegen/src/bindings/pinned-reader.ts::defaultOf`
-
-Whether a pattern carries `(#set! default)`. It refuses a value after the word, and the mark on anything but a top-level claim of one kind, naming the line.
-
-### `packages/codegen/src/bindings/routes.ts::refuseDefaults`
-
-Refuses a second `#set! default` on one path, and one on a path that a single kind claims, naming the line. It runs on the resolved entries, since two claims may spell one path by different synonyms (`identifier.scoped`, `identifier.qualified`).
+Refuses `#set! part` or `#set! value` on a pattern with no top-level claim, naming the line: the claim carries the mark, so without one it would say nothing. Such a pattern names only members, marks a kind as `@unclaimed`, gives a container's elements, or claims a node below its top.
 
 ### `packages/codegen/src/bindings/facts.ts::ClaimFact::place`
 
-The final PascalCase segment of a top-level claim, when present. The claim `(scoped_type_identifier) @identifier.scoped.TypePath` contributes `identifier.scoped` to the vocabulary and names the narrowed read `QualifiedIdentifier.TypePath`. A kind outside a merge cannot name a narrowing (`place-without-merge`), and the claims of one kind cannot name two (`place-ambiguous`).
+The final PascalCase segment of a top-level claim, when present. The claim `(scoped_type_identifier) @identifier.scoped.TypePath` contributes `identifier.scoped` to the vocabulary and names the kind's form `TypePath`. It tells the kinds of one path apart: the vocabulary names the one built on its own by it (`vocabulary.ts::isDefaultForm`), and a merged kind that reads narrower has its type under it (`QualifiedIdentifier.TypePath`). The claims of one kind cannot name two (`place-ambiguous`), and `derive.ts::placeDiagnostics` checks the names of each path.
+
+### `packages/codegen/src/bindings/facts.ts::isPlaceName`
+
+Whether a segment names a form: PascalCase, as the bindings write it at the end of a claim and the vocabulary in a `DefaultForm`.
 
 ### `packages/codegen/src/bindings/pinned-reader.ts::claimName`
 

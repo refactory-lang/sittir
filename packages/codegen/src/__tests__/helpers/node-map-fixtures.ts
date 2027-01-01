@@ -29,6 +29,7 @@ import type { GeneratedIdEntry, GeneratedIdTables, GeneratedKindEntry } from '..
 import { flatten } from '../../compiler/flatten.ts';
 import { queryRoutesOf } from '../../emitters/client-utils.ts';
 import { admittedLineEndings } from '../../compiler/model/line-endings.ts';
+import { EMPTY_VOCABULARY } from './vocabulary.ts';
 import { stampClaims } from '../../bindings/stamp-claims.ts';
 
 export const FIXTURE_LINE_ENDINGS = admittedLineEndings({ name: 'fixture', rules: {} }, null);
@@ -63,7 +64,7 @@ export function makeNodeMapWith(nodes: Map<string, AssembledNode>): NodeMap {
 
 /** `nodeMap` with the kinds a language's bindings would claim, each by the text of its claim: `true` in `literal.boolean.true` where it reads `true`. */
 export function claiming(nodeMap: NodeMap, claims: readonly (readonly [kind: string, path: string, text?: string])[]): NodeMap {
-	stampClaims(nodeMap, {
+	stampClaims(nodeMap, { vocabulary: EMPTY_VOCABULARY, bindings: {
 		claims: claims.map(([kind, vocab, text], line) => ({
 			vocab,
 			kind,
@@ -79,7 +80,7 @@ export function claiming(nodeMap: NodeMap, claims: readonly (readonly [kind: str
 			...(vocab.startsWith('literal.boolean.') ? { value: vocab.endsWith('.true') } : {})
 		})),
 		slots: []
-	});
+	} });
 	return nodeMap;
 }
 

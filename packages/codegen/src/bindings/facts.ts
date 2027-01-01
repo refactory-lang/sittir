@@ -16,6 +16,9 @@ import type { EnumMember } from '@semmetree/model/node-model-members';
 import type { SlotSelector, ModelSlot } from '@semmetree/model/node-model-portable';
 
 export const WILDCARD = '_';
+
+export const isPlaceName = (segment: string): boolean => /^[A-Z][A-Za-z0-9]*$/.test(segment);
+
 export const SUB_GRAMMARS: ReadonlySet<string> = new Set(['macro', 'pattern', 'type']);
 
 export type Anchor = StepAnchor;
@@ -68,7 +71,6 @@ export interface ClaimFact {
 	readonly value?: boolean | number;
 	readonly exact?: true;
 	readonly part?: string;
-	readonly default?: true;
 	readonly place?: string;
 	readonly token?: string;
 }

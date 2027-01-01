@@ -909,18 +909,6 @@ export function deriveGrammarBindings(input: GrammarBindingsInput): {
 			details: { kind, names, lines: claims.map(({ line }) => line) }
 		}];
 	});
-	const placeDiagnostics = placedClaims
-		.filter(({ kind }) => !Object.hasOwn(aliases, kind))
-		.map(({ kind, place, line }): GrammarDiagnostic => ({
-			scope: 'grammar',
-			code: 'place-without-merge',
-			severity: 'fail',
-			grammar: base.name,
-			ownerKind: kind,
-			message: `the claim of ${kind} names the narrowing ${place}, but no other kind is shown under its path; the name tells apart the kinds of one path`,
-			canProceed: false,
-			details: { kind, place, line }
-		}));
 	const { leads, diagnostics: leadDiagnostics } = deriveLeads({ file: input.file, base, facts, naming: input.naming });
 	const collisionDiagnostics = boundNameCollisions(vocabSlots.keys(), input.naming).map(
 		({ name, kind, other }): GrammarDiagnostic => ({
@@ -934,7 +922,7 @@ export function deriveGrammarBindings(input: GrammarBindingsInput): {
 			details: { name, kind, other }
 		})
 	);
-	const diagnostics = [...collisionDiagnostics, ...placeDiagnostics, ...ambiguousPlaces, ...leadDiagnostics, ...literalDiagnostics];
+	const diagnostics = [...collisionDiagnostics, ...ambiguousPlaces, ...leadDiagnostics, ...literalDiagnostics];
 	return {
 		bindings: { patches, renames, merges, leads, splits: layerSplits },
 		diagnostics,
