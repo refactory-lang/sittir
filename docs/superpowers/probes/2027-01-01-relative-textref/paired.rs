@@ -1,5 +1,5 @@
 //! Isolated UTF-8 placement comparison. Compile with rustc --edition=2021 -O.
-//! All three variants share the same writer, fixture, byte checks and owner.
+//! All four variants share the same writer, fixture, byte checks and owner.
 //! No dependencies, native addon, JS bridge or grammar are involved.
 use std::hint::black_box;
 use std::time::Instant;
@@ -7,7 +7,9 @@ use std::time::Instant;
 const ABS: u8 = 0;
 const FLAT: u8 = 1;
 const TREE: u8 = 2;
-const LABELS: [&str; 3] = ["absolute", "flat-relative", "tree-relative"];
+const GROUPED: u8 = 3;
+const GROUP: usize = 64;
+const LABELS: [&str; 4] = ["absolute", "flat-relative", "tree-relative", "group-relative"];
 
 // Identical private occurrences, indexed by stable method ID. In ABS the
 // fields are file byte positions. In the other two they are local to the body.
@@ -15,7 +17,8 @@ struct Doc<const M: u8, const K: usize> {
     bytes: Vec<u8>,
     order: Vec<usize>,
     calls: Vec<[u32; K]>,
-    index: Vec<u32>, // cumulative ends, or a binary tree of byte widths
+    index: Vec<u32>, // cumulative ends (file or group), or a tree of byte widths
+    group_start: Vec<u32>,
     base: usize,
     body_size: usize,
     blocks: bool,
@@ -53,6 +56,7 @@ impl<const M: u8, const K: usize> Doc<M, K> {
         let mut d = Self {
             bytes: Vec::new(), order: (0..n).collect(), calls: Vec::with_capacity(n),
             index: vec![0; if M == TREE { 2 * base } else { n }],
+            group_start: if M == GROUPED { vec![0; n.div_ceil(GROUP)] } else { Vec::new() },
             base, body_size: body::<K>(0).0.len(), blocks,
         };
         for i in 0..n {
@@ -74,7 +78,10 @@ impl<const M: u8, const K: usize> Doc<M, K> {
 
     fn record(&mut self, i: usize, start: usize, end: usize) {
         if M == TREE { self.index[self.base + i] = (end - start) as u32; }
-        else { self.index[i] = end as u32; }
+        else if M == GROUPED {
+            if i % GROUP == 0 { self.group_start[i / GROUP] = start as u32; }
+            self.index[i] = end as u32 - self.group_start[i / GROUP];
+        } else { self.index[i] = end as u32; }
     }
 
     fn finish_index(&mut self) {
@@ -87,6 +94,7 @@ impl<const M: u8, const K: usize> Doc<M, K> {
 
     // An indexed route needs a prefix sum. Ordered traversal carries a cursor.
     fn end(&self, i: usize) -> usize {
+        if M == GROUPED { return (self.group_start[i / GROUP] + self.index[i]) as usize; }
         if M != TREE { return self.index[i] as usize; }
         let mut j = self.base + i;
         let mut end = self.index[j];
@@ -99,7 +107,7 @@ impl<const M: u8, const K: usize> Doc<M, K> {
 
     fn next_end(&self, i: usize, start: usize) -> usize {
         if M == TREE { start + self.index[self.base + i] as usize }
-        else { self.index[i] as usize }
+        else { self.end(i) }
     }
 
     fn body_start(&self, i: usize, end: usize) -> usize {
@@ -135,6 +143,11 @@ impl<const M: u8, const K: usize> Doc<M, K> {
                 self.index[j] = self.index[j].wrapping_add(delta);
                 j >>= 1;
             }
+        } else if M == GROUPED {
+            let next = i / GROUP + 1;
+            let stop = (next * GROUP).min(self.order.len());
+            for e in &mut self.index[i..stop] { *e = e.wrapping_add(delta); }
+            for e in &mut self.group_start[next..] { *e = e.wrapping_add(delta); }
         } else {
             for e in &mut self.index[i..] { *e = e.wrapping_add(delta); }
             if M == ABS {
@@ -182,6 +195,16 @@ impl<const M: u8, const K: usize> Doc<M, K> {
             start = end;
         }
         hits
+    }
+
+    // The caller already has the enclosing end from this exact layout.
+    // No cached spelling and no reuse of a saved end across edits.
+    fn routed(&self, routes: &[(usize, usize)]) -> usize {
+        let mut sum = 0;
+        for &(i, end) in routes {
+            sum += self.bytes[self.position(i, 0, end)] as usize;
+        }
+        sum
     }
 
     fn indexed(&self, lookups: &[usize]) -> usize {
@@ -235,6 +258,7 @@ fn verify<const M: u8, const K: usize>(n: usize, blocks: bool) {
         assert_eq!(d.bytes, oracle.as_bytes());
         assert_eq!(d.predicate(), count);
         assert_eq!(d.indexed(&(0..n).collect::<Vec<_>>()), sum);
+        assert_eq!(d.routed(&(0..n).map(|i| (i, d.end(i))).collect::<Vec<_>>()), sum);
         if !blocks {
             let pending = d.reverse_plan();
             for (j, &(id, a, b)) in pending.iter().enumerate() {
@@ -246,7 +270,7 @@ fn verify<const M: u8, const K: usize>(n: usize, blocks: bool) {
 }
 
 #[derive(Clone, Copy, Debug, PartialEq)]
-enum Work { RenamePrint, ReversePlan, ReversePrint, AlternatePrint, Predicate, Indexed128 }
+enum Work { RenamePrint, ReversePlan, ReversePrint, AlternatePrint, Predicate, Indexed128, Routed128 }
 
 fn time<const M: u8, const K: usize>(n: usize, work: Work, reps: usize) -> f64 {
     let mut d = Doc::<M,K>::new(n, work == Work::AlternatePrint);
@@ -256,6 +280,9 @@ fn time<const M: u8, const K: usize>(n: usize, work: Work, reps: usize) -> f64 {
         (seed >> 8) as usize % n
     }).collect();
     if work != Work::RenamePrint { d.rename_print(n / 2); }
+    let routes: Vec<_> = if work == Work::Routed128 {
+        lookups.iter().map(|&i| (i, d.end(i))).collect()
+    } else { Vec::new() };
     black_box(&d);
     let t = Instant::now();
     for j in 0..reps {
@@ -265,6 +292,7 @@ fn time<const M: u8, const K: usize>(n: usize, work: Work, reps: usize) -> f64 {
             Work::ReversePrint => d.reverse_print(),
             Work::AlternatePrint => d.rename_print((j % 2) * (n / 2) + (j % 10) * 3),
             Work::Predicate => { black_box(d.predicate()); }
+            Work::Routed128 => { black_box(d.routed(black_box(&routes))); }
             Work::Indexed128 => { black_box(d.indexed(black_box(&lookups))); }
         }
         black_box(&d);
@@ -276,7 +304,7 @@ fn time<const M: u8, const K: usize>(n: usize, work: Work, reps: usize) -> f64 {
 
 fn median(mut data: Vec<f64>) -> f64 {
     data.sort_unstable_by(f64::total_cmp);
-    data[data.len() / 2]
+    (data[(data.len() - 1) / 2] + data[data.len() / 2]) / 2.0
 }
 
 fn compare<const K: usize>(n: usize) {
@@ -284,25 +312,26 @@ fn compare<const K: usize>(n: usize) {
         verify::<ABS,K>(n, blocks);
         verify::<FLAT,K>(n, blocks);
         verify::<TREE,K>(n, blocks);
+        verify::<GROUPED,K>(n, blocks);
     }
-    let lanes = [time::<ABS,K>, time::<FLAT,K>, time::<TREE,K>];
+    let lanes = [time::<ABS,K>, time::<FLAT,K>, time::<TREE,K>, time::<GROUPED,K>];
     for work in [Work::RenamePrint, Work::ReversePlan, Work::ReversePrint,
-                 Work::AlternatePrint, Work::Predicate, Work::Indexed128] {
+                 Work::AlternatePrint, Work::Predicate, Work::Indexed128, Work::Routed128] {
         let mut reps = 10;
         loop {
             let fastest = lanes.iter().map(|f| f(n, work, reps)).fold(f64::INFINITY, f64::min);
             if fastest * reps as f64 >= 4000. || reps >= 40960 { break; }
             reps *= 2;
         }
-        let mut samples = [[0.; 3]; 9];
+        let mut samples = [[0.; 4]; 12];
+        let orders = [[0, 1, 3, 2], [1, 2, 0, 3], [2, 3, 1, 0], [3, 0, 2, 1]];
         for (r, values) in samples.iter_mut().enumerate() {
-            // Every lane occupies each position equally often.
-            for p in 0..3 {
-                let i = (r + if r % 2 == 0 { p } else { 2 - p }) % 3;
+            // Balance both position and immediate predecessor within each block of four.
+            for i in orders[r % orders.len()] {
                 values[i] = lanes[i](n, work, reps);
             }
         }
-        for i in 0..3 {
+        for i in 0..4 {
             let us = median(samples.iter().map(|s| s[i]).collect());
             let ratio = median(samples.iter().map(|s| s[i] / s[0]).collect());
             let slower = samples.iter().filter(|s| s[i] > s[0]).count();
@@ -313,7 +342,7 @@ fn compare<const K: usize>(n: usize) {
 }
 
 fn main() {
-    println!("ROW methods calls_per_method operation layout repetitions median_us paired_ratio_to_absolute slower_of_9");
+    println!("ROW methods calls_per_method operation layout repetitions median_us paired_ratio_to_absolute slower_of_12");
     for n in [800, 6400] {
         compare::<1>(n);
         compare::<8>(n);
