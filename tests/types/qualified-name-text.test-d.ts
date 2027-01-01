@@ -42,8 +42,8 @@ py.build.importStatement('os.path');
 // @ts-expect-error its left end has type arguments, so no text of plain names builds it
 py.build.memberType('a.b');
 
-// A node built from a text whose parts the types don't read is any node of its kind; one plain name reads as before.
+// A node built from a text is any node of its kind, and its slots read as the kind's: another handle may edit them.
 expectTypeOf(py.build.dottedName('a.b')).toEqualTypeOf<DottedName.Bound>();
 expectTypeOf(py.build.dottedName(text)).toEqualTypeOf<DottedName.Bound>();
-expectTypeOf(py.build.dottedName('a').qualifier()).toEqualTypeOf<undefined>();
+expectTypeOf(py.build.dottedName('a').qualifier()).toEqualTypeOf<DottedName.Bound | undefined>();
 expectTypeOf(rs.build.qualifiedIdentifier('a::b')).toEqualTypeOf<QualifiedIdentifier.Bound>();
