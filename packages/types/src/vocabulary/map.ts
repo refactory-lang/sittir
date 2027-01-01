@@ -1,4 +1,4 @@
-import type { LeafLiteral, NodeMarker } from '../node-surface.ts';
+import type { LeafLiteral, NodeMarker } from '../index.ts';
 import type { NamedModifiers } from './utils.ts';
 
 export interface GrammarMap {

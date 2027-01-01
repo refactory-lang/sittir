@@ -1,5 +1,4 @@
-import type { AtMostOneArray } from '../index.ts';
-import type { LeafLiteral, NamedWords, NodeMarker, RefusedWord } from '../node-surface.ts';
+import type { AtMostOneArray, LeafLiteral, NamedWords, NodeMarker, RefusedWord } from '../index.ts';
 import type { DefaultForms } from './contract.ts';
 import type { Formed, FormsRead, GrammarMap, NodeInput, NodesAt, OnlyText, Paths, Read, Valued } from './map.ts';
 import type { Missing, NamedModifiers } from './utils.ts';
