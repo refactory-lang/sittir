@@ -37,6 +37,8 @@ import {
 	taggedContent,
 	withOptions
 } from '@sittir/common/utils';
+import { resolveCommentSlot } from './comments.js';
+export { coerceToCommentLine } from './comments.js';
 import { refusedWords5, refusedWords0, refusedWords6, refusedWords7, refusedWords8 } from '../refused-words.js';
 function _refuse(v: unknown, where: string, takes: string): never {
 	throw new Error(`${where}: takes ${takes}, not ${typeof v === 'string' ? JSON.stringify(v) : describeValue(v)}`);
@@ -13631,31 +13633,6 @@ export function coerceToObjectTypeContent(
 	);
 }
 
-export function coerceToCommentLine<const A extends [input: T.CommentLine.Loose]>(
-	...input: A & RefusingArgument<A, T.CommentLine.Loose>
-): ReturnType<typeof F.buildCommentLine>;
-
-export function coerceToCommentLine(input: T.CommentLine.Loose): ReturnType<typeof F.buildCommentLine> {
-	if (isNodeValue(input)) {
-		currentHandle()?.admitOwn?.(TSKindId.CommentLine, input);
-		return input as unknown as ReturnType<typeof F.buildCommentLine>;
-	}
-	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.CommentLine))
-		currentHandle()?.admit?.(TSKindId.CommentLine, [input], undefined, true);
-	return F.buildCommentLine(
-		_resolve0(
-			configFieldOr(
-				input,
-				'content',
-				() =>
-					typeof input === 'string' ? spelledInterior(input, '//', '', F._slotRe_buildCommentLine_content) : input,
-				TSKindId.CommentLine
-			),
-			'CommentLine.content'
-		)
-	);
-}
-
 export function coerceToCommentBlock<const A extends [input: T.CommentBlock.Loose]>(
 	...input: A & RefusingArgument<A, T.CommentBlock.Loose>
 ): ReturnType<typeof F.buildCommentBlock>;
@@ -17893,13 +17870,6 @@ export function resolveSlot(kind: number, slot: string, value: unknown): unknown
 					return _each(value, _resolve61, where);
 			}
 			break;
-		case TSKindId.CommentLine:
-			where = 'CommentLine.' + slot;
-			switch (slot) {
-				case 'content':
-					return _resolve0(value, where);
-			}
-			break;
 		case TSKindId.CommentBlock:
 			where = 'CommentBlock.' + slot;
 			switch (slot) {
@@ -18714,5 +18684,5 @@ export function resolveSlot(kind: number, slot: string, value: unknown): unknown
 			}
 			break;
 	}
-	return value;
+	return resolveCommentSlot(kind, slot, value);
 }

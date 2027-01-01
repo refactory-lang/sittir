@@ -28,7 +28,7 @@ import {
 	triviaFacts
 } from './utils.js';
 import { buildCommentBlock, buildCommentLine } from './factories/raw.js';
-import { coerceToCommentLine } from './factories/coerce.js';
+import { coerceToCommentLine } from './factories/comments.js';
 import { viewNode } from './factories/objects.js';
 import { RENDER_MODULE_HASH } from './hash.js';
 import { createRenderEngine, type SourceFileRoot } from './render-engine.js';

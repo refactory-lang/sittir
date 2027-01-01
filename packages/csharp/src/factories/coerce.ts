@@ -31,6 +31,8 @@ import {
 	restItems,
 	withOptions
 } from '@sittir/common/utils';
+import { resolveCommentSlot } from './comments.js';
+export { coerceToCommentArm1 } from './comments.js';
 import {
 	refusedWords0,
 	refusedWords4,
@@ -14641,31 +14643,6 @@ export function coerceToShebangDirective(input: T.ShebangDirective.Loose): Retur
 	);
 }
 
-export function coerceToCommentArm1<const A extends [input: T.CommentArm1.Loose]>(
-	...input: A & RefusingArgument<A, T.CommentArm1.Loose>
-): ReturnType<typeof F.buildCommentArm1>;
-
-export function coerceToCommentArm1(input: T.CommentArm1.Loose): ReturnType<typeof F.buildCommentArm1> {
-	if (isNodeValue(input)) {
-		currentHandle()?.admitOwn?.(TSKindId.CommentArm1, input);
-		return input as unknown as ReturnType<typeof F.buildCommentArm1>;
-	}
-	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.CommentArm1))
-		currentHandle()?.admit?.(TSKindId.CommentArm1, [input], undefined, true);
-	return F.buildCommentArm1(
-		_resolve60(
-			configFieldOr(
-				input,
-				'content',
-				() =>
-					typeof input === 'string' ? spelledInterior(input, '//', '', F._slotRe_buildCommentArm1_content) : input,
-				TSKindId.CommentArm1
-			),
-			'CommentArm1.content'
-		)
-	);
-}
-
 export function coerceToCommentArm2<const A extends [input: T.CommentArm2.Loose]>(
 	...input: A & RefusingArgument<A, T.CommentArm2.Loose>
 ): ReturnType<typeof F.buildCommentArm2>;
@@ -18835,13 +18812,6 @@ export function resolveSlot(kind: number, slot: string, value: unknown): unknown
 					return _resolve60(value, where);
 			}
 			break;
-		case TSKindId.CommentArm1:
-			where = 'CommentArm1.' + slot;
-			switch (slot) {
-				case 'content':
-					return _resolve60(value, where);
-			}
-			break;
 		case TSKindId.CommentArm2:
 			where = 'CommentArm2.' + slot;
 			switch (slot) {
@@ -19546,5 +19516,5 @@ export function resolveSlot(kind: number, slot: string, value: unknown): unknown
 			}
 			break;
 	}
-	return value;
+	return resolveCommentSlot(kind, slot, value);
 }
