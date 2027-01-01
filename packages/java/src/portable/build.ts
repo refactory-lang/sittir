@@ -3,10 +3,12 @@ import { ir as b } from '../ir-strict.js';
 import type {
 	ArmInput,
 	BuildInput,
+	NodeInput,
 	PathInput,
 	PathWords,
 	StatedBuild,
 	StatedInput,
+	StatedLeaf,
 	TailInput,
 	Text
 } from '@semmetree/types/vocabulary';
@@ -129,7 +131,7 @@ type _I0 =
 	| Text<JavaMap, 'identifier.simple'>
 	| BuildInput<JavaMap, 'identifier.simple'>
 	| TailInput<JavaMap, 'identifier.simple', 'identifier'>
-	| JavaMap['nodes']['identifier.simple'];
+	| NodeInput<JavaMap, 'identifier.simple'>;
 type _I1 =
 	| 'this'
 	| Text<JavaMap, 'identifier.receiver'>
@@ -138,16 +140,16 @@ type _I1 =
 	| number
 	| true
 	| ArmInput<BuildInput<JavaMap, 'attribute'>, attribute$Slots>
-	| JavaMap['nodes']['attribute']
+	| NodeInput<JavaMap, 'attribute'>
 	| ArmInput<BuildInput<JavaMap, 'expression.assignment'>, expression_assignment$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.assignment', 'assignment'>, expression_assignment$Slots>
-	| JavaMap['nodes']['expression.assignment']
+	| NodeInput<JavaMap, 'expression.assignment'>
 	| ArmInput<BuildInput<JavaMap, 'expression.assignment.compound.add'>, expression_assignment_compound_add$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'expression.assignment.compound.add', 'compound.add'>,
 			expression_assignment_compound_add$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.add']
+	| NodeInput<JavaMap, 'expression.assignment.compound.add'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.assignment.compound.bitwise_and'>,
 			expression_assignment_compound_bitwise_and$Slots
@@ -156,7 +158,7 @@ type _I1 =
 			TailInput<JavaMap, 'expression.assignment.compound.bitwise_and', 'bitwise_and'>,
 			expression_assignment_compound_bitwise_and$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.bitwise_and']
+	| NodeInput<JavaMap, 'expression.assignment.compound.bitwise_and'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.assignment.compound.bitwise_or'>,
 			expression_assignment_compound_bitwise_or$Slots
@@ -165,7 +167,7 @@ type _I1 =
 			TailInput<JavaMap, 'expression.assignment.compound.bitwise_or', 'bitwise_or'>,
 			expression_assignment_compound_bitwise_or$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.bitwise_or']
+	| NodeInput<JavaMap, 'expression.assignment.compound.bitwise_or'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.assignment.compound.bitwise_xor'>,
 			expression_assignment_compound_bitwise_xor$Slots
@@ -174,19 +176,19 @@ type _I1 =
 			TailInput<JavaMap, 'expression.assignment.compound.bitwise_xor', 'bitwise_xor'>,
 			expression_assignment_compound_bitwise_xor$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.bitwise_xor']
+	| NodeInput<JavaMap, 'expression.assignment.compound.bitwise_xor'>
 	| ArmInput<BuildInput<JavaMap, 'expression.assignment.compound.divide'>, expression_assignment_compound_divide$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'expression.assignment.compound.divide', 'compound.divide'>,
 			expression_assignment_compound_divide$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.divide']
+	| NodeInput<JavaMap, 'expression.assignment.compound.divide'>
 	| ArmInput<BuildInput<JavaMap, 'expression.assignment.compound.modulo'>, expression_assignment_compound_modulo$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'expression.assignment.compound.modulo', 'compound.modulo'>,
 			expression_assignment_compound_modulo$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.modulo']
+	| NodeInput<JavaMap, 'expression.assignment.compound.modulo'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.assignment.compound.multiply'>,
 			expression_assignment_compound_multiply$Slots
@@ -195,7 +197,7 @@ type _I1 =
 			TailInput<JavaMap, 'expression.assignment.compound.multiply', 'compound.multiply'>,
 			expression_assignment_compound_multiply$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.multiply']
+	| NodeInput<JavaMap, 'expression.assignment.compound.multiply'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.assignment.compound.shift_left'>,
 			expression_assignment_compound_shift_left$Slots
@@ -204,7 +206,7 @@ type _I1 =
 			TailInput<JavaMap, 'expression.assignment.compound.shift_left', 'shift_left'>,
 			expression_assignment_compound_shift_left$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.shift_left']
+	| NodeInput<JavaMap, 'expression.assignment.compound.shift_left'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.assignment.compound.shift_right'>,
 			expression_assignment_compound_shift_right$Slots
@@ -213,7 +215,7 @@ type _I1 =
 			TailInput<JavaMap, 'expression.assignment.compound.shift_right', 'shift_right'>,
 			expression_assignment_compound_shift_right$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.shift_right']
+	| NodeInput<JavaMap, 'expression.assignment.compound.shift_right'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.assignment.compound.shift_right_unsigned'>,
 			expression_assignment_compound_shift_right_unsigned$Slots
@@ -222,7 +224,7 @@ type _I1 =
 			TailInput<JavaMap, 'expression.assignment.compound.shift_right_unsigned', 'shift_right_unsigned'>,
 			expression_assignment_compound_shift_right_unsigned$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.shift_right_unsigned']
+	| NodeInput<JavaMap, 'expression.assignment.compound.shift_right_unsigned'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.assignment.compound.subtract'>,
 			expression_assignment_compound_subtract$Slots
@@ -231,58 +233,58 @@ type _I1 =
 			TailInput<JavaMap, 'expression.assignment.compound.subtract', 'compound.subtract'>,
 			expression_assignment_compound_subtract$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.subtract']
+	| NodeInput<JavaMap, 'expression.assignment.compound.subtract'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.arithmetic.add'>, expression_binary_arithmetic_add$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'expression.binary.arithmetic.add', 'arithmetic.add'>,
 			expression_binary_arithmetic_add$Slots
 	  >
-	| JavaMap['nodes']['expression.binary.arithmetic.add']
+	| NodeInput<JavaMap, 'expression.binary.arithmetic.add'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.arithmetic.divide'>, expression_binary_arithmetic_divide$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'expression.binary.arithmetic.divide', 'arithmetic.divide'>,
 			expression_binary_arithmetic_divide$Slots
 	  >
-	| JavaMap['nodes']['expression.binary.arithmetic.divide']
+	| NodeInput<JavaMap, 'expression.binary.arithmetic.divide'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.arithmetic.modulo'>, expression_binary_arithmetic_modulo$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'expression.binary.arithmetic.modulo', 'arithmetic.modulo'>,
 			expression_binary_arithmetic_modulo$Slots
 	  >
-	| JavaMap['nodes']['expression.binary.arithmetic.modulo']
+	| NodeInput<JavaMap, 'expression.binary.arithmetic.modulo'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.arithmetic.multiply'>, expression_binary_arithmetic_multiply$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'expression.binary.arithmetic.multiply', 'arithmetic.multiply'>,
 			expression_binary_arithmetic_multiply$Slots
 	  >
-	| JavaMap['nodes']['expression.binary.arithmetic.multiply']
+	| NodeInput<JavaMap, 'expression.binary.arithmetic.multiply'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.arithmetic.subtract'>, expression_binary_arithmetic_subtract$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'expression.binary.arithmetic.subtract', 'arithmetic.subtract'>,
 			expression_binary_arithmetic_subtract$Slots
 	  >
-	| JavaMap['nodes']['expression.binary.arithmetic.subtract']
+	| NodeInput<JavaMap, 'expression.binary.arithmetic.subtract'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.bitwise.and'>, expression_binary_bitwise_and$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.binary.bitwise.and', 'bitwise.and'>, expression_binary_bitwise_and$Slots>
-	| JavaMap['nodes']['expression.binary.bitwise.and']
+	| NodeInput<JavaMap, 'expression.binary.bitwise.and'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.bitwise.or'>, expression_binary_bitwise_or$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.binary.bitwise.or', 'bitwise.or'>, expression_binary_bitwise_or$Slots>
-	| JavaMap['nodes']['expression.binary.bitwise.or']
+	| NodeInput<JavaMap, 'expression.binary.bitwise.or'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.bitwise.xor'>, expression_binary_bitwise_xor$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.binary.bitwise.xor', 'xor'>, expression_binary_bitwise_xor$Slots>
-	| JavaMap['nodes']['expression.binary.bitwise.xor']
+	| NodeInput<JavaMap, 'expression.binary.bitwise.xor'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.comparison.equal'>, expression_binary_comparison_equal$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'expression.binary.comparison.equal', 'equal'>,
 			expression_binary_comparison_equal$Slots
 	  >
-	| JavaMap['nodes']['expression.binary.comparison.equal']
+	| NodeInput<JavaMap, 'expression.binary.comparison.equal'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.comparison.greater'>, expression_binary_comparison_greater$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'expression.binary.comparison.greater', 'greater'>,
 			expression_binary_comparison_greater$Slots
 	  >
-	| JavaMap['nodes']['expression.binary.comparison.greater']
+	| NodeInput<JavaMap, 'expression.binary.comparison.greater'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.binary.comparison.greater_equal'>,
 			expression_binary_comparison_greater_equal$Slots
@@ -291,10 +293,10 @@ type _I1 =
 			TailInput<JavaMap, 'expression.binary.comparison.greater_equal', 'greater_equal'>,
 			expression_binary_comparison_greater_equal$Slots
 	  >
-	| JavaMap['nodes']['expression.binary.comparison.greater_equal']
+	| NodeInput<JavaMap, 'expression.binary.comparison.greater_equal'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.comparison.less'>, expression_binary_comparison_less$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.binary.comparison.less', 'less'>, expression_binary_comparison_less$Slots>
-	| JavaMap['nodes']['expression.binary.comparison.less']
+	| NodeInput<JavaMap, 'expression.binary.comparison.less'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.binary.comparison.less_equal'>,
 			expression_binary_comparison_less_equal$Slots
@@ -303,7 +305,7 @@ type _I1 =
 			TailInput<JavaMap, 'expression.binary.comparison.less_equal', 'less_equal'>,
 			expression_binary_comparison_less_equal$Slots
 	  >
-	| JavaMap['nodes']['expression.binary.comparison.less_equal']
+	| NodeInput<JavaMap, 'expression.binary.comparison.less_equal'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.binary.comparison.not_equal'>,
 			expression_binary_comparison_not_equal$Slots
@@ -312,13 +314,13 @@ type _I1 =
 			TailInput<JavaMap, 'expression.binary.comparison.not_equal', 'not_equal'>,
 			expression_binary_comparison_not_equal$Slots
 	  >
-	| JavaMap['nodes']['expression.binary.comparison.not_equal']
+	| NodeInput<JavaMap, 'expression.binary.comparison.not_equal'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.logical.and'>, expression_binary_logical_and$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.binary.logical.and', 'logical.and'>, expression_binary_logical_and$Slots>
-	| JavaMap['nodes']['expression.binary.logical.and']
+	| NodeInput<JavaMap, 'expression.binary.logical.and'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.logical.or'>, expression_binary_logical_or$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.binary.logical.or', 'logical.or'>, expression_binary_logical_or$Slots>
-	| JavaMap['nodes']['expression.binary.logical.or']
+	| NodeInput<JavaMap, 'expression.binary.logical.or'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.binary.membership.instanceof'>,
 			expression_binary_membership_instanceof$Slots
@@ -327,13 +329,13 @@ type _I1 =
 			TailInput<JavaMap, 'expression.binary.membership.instanceof', 'instanceof'>,
 			expression_binary_membership_instanceof$Slots
 	  >
-	| JavaMap['nodes']['expression.binary.membership.instanceof']
+	| NodeInput<JavaMap, 'expression.binary.membership.instanceof'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.shift.left'>, expression_binary_shift_left$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.binary.shift.left', 'left'>, expression_binary_shift_left$Slots>
-	| JavaMap['nodes']['expression.binary.shift.left']
+	| NodeInput<JavaMap, 'expression.binary.shift.left'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.shift.right'>, expression_binary_shift_right$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.binary.shift.right', 'right'>, expression_binary_shift_right$Slots>
-	| JavaMap['nodes']['expression.binary.shift.right']
+	| NodeInput<JavaMap, 'expression.binary.shift.right'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.binary.shift.right_unsigned'>,
 			expression_binary_shift_right_unsigned$Slots
@@ -342,25 +344,25 @@ type _I1 =
 			TailInput<JavaMap, 'expression.binary.shift.right_unsigned', 'right_unsigned'>,
 			expression_binary_shift_right_unsigned$Slots
 	  >
-	| JavaMap['nodes']['expression.binary.shift.right_unsigned']
+	| NodeInput<JavaMap, 'expression.binary.shift.right_unsigned'>
 	| ArmInput<BuildInput<JavaMap, 'expression.call', 'method_invocation'>, expression_call$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.call', 'call', 'method_invocation'>, expression_call$Slots>
-	| JavaMap['nodes']['expression.call']
+	| NodeInput<JavaMap, 'expression.call'>
 	| ArmInput<BuildInput<JavaMap, 'expression.call.construct'>, expression_call_construct$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.call.construct', 'construct'>, expression_call_construct$Slots>
-	| JavaMap['nodes']['expression.call.construct']
+	| NodeInput<JavaMap, 'expression.call.construct'>
 	| ArmInput<BuildInput<JavaMap, 'expression.call.member', 'method_invocation'>, expression_call_member$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'expression.call.member', 'call.member', 'method_invocation'>,
 			expression_call_member$Slots
 	  >
-	| JavaMap['nodes']['expression.call.member']
+	| NodeInput<JavaMap, 'expression.call.member'>
 	| ArmInput<BuildInput<JavaMap, 'expression.call.template'>, expression_call_template$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.call.template', 'template'>, expression_call_template$Slots>
-	| JavaMap['nodes']['expression.call.template']
+	| NodeInput<JavaMap, 'expression.call.template'>
 	| ArmInput<BuildInput<JavaMap, 'expression.cast'>, expression_cast$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.cast', 'cast'>, expression_cast$Slots>
-	| JavaMap['nodes']['expression.cast']
+	| NodeInput<JavaMap, 'expression.cast'>
 	| ArmInput<
 			BuildInput<
 				JavaMap,
@@ -412,102 +414,102 @@ type _I1 =
 			>,
 			expression_collection_list$324$Slots
 	  >
-	| JavaMap['nodes']['expression.collection.list']
+	| NodeInput<JavaMap, 'expression.collection.list'>
 	| ArmInput<BuildInput<JavaMap, 'expression.conditional'>, expression_conditional$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.conditional', 'conditional'>, expression_conditional$Slots>
-	| JavaMap['nodes']['expression.conditional']
+	| NodeInput<JavaMap, 'expression.conditional'>
 	| ArmInput<BuildInput<JavaMap, 'expression.lambda'>, expression_lambda$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
-	| JavaMap['nodes']['expression.lambda']
+	| NodeInput<JavaMap, 'expression.lambda'>
 	| ArmInput<BuildInput<JavaMap, 'expression.member', 'field_access' | 'qualified_this'>, expression_member$Slots>
 	| ArmInput<BuildInput<JavaMap, 'expression.member', 'field_access' | 'qualified_this'>, expression_member$321$Slots>
-	| JavaMap['nodes']['expression.member']
+	| NodeInput<JavaMap, 'expression.member'>
 	| ArmInput<BuildInput<JavaMap, 'expression.member_reference'>, expression_member_reference$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.member_reference', 'member_reference'>, expression_member_reference$Slots>
-	| JavaMap['nodes']['expression.member_reference']
+	| NodeInput<JavaMap, 'expression.member_reference'>
 	| ArmInput<BuildInput<JavaMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
-	| JavaMap['nodes']['expression.parenthesized']
+	| NodeInput<JavaMap, 'expression.parenthesized'>
 	| ArmInput<BuildInput<JavaMap, 'expression.subscript'>, expression_subscript$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
-	| JavaMap['nodes']['expression.subscript']
+	| NodeInput<JavaMap, 'expression.subscript'>
 	| ArmInput<BuildInput<JavaMap, 'expression.switch'>, expression_switch$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.switch', 'switch'>, expression_switch$Slots>
-	| JavaMap['nodes']['expression.switch']
+	| NodeInput<JavaMap, 'expression.switch'>
 	| ArmInput<BuildInput<JavaMap, 'expression.unary.bitwise_not'>, expression_unary_bitwise_not$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.unary.bitwise_not', 'bitwise_not'>, expression_unary_bitwise_not$Slots>
-	| JavaMap['nodes']['expression.unary.bitwise_not']
+	| NodeInput<JavaMap, 'expression.unary.bitwise_not'>
 	| ArmInput<BuildInput<JavaMap, 'expression.unary.negation'>, expression_unary_negation$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.unary.negation', 'negation'>, expression_unary_negation$Slots>
-	| JavaMap['nodes']['expression.unary.negation']
+	| NodeInput<JavaMap, 'expression.unary.negation'>
 	| ArmInput<BuildInput<JavaMap, 'expression.unary.not'>, expression_unary_not$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.unary.not', 'not'>, expression_unary_not$Slots>
-	| JavaMap['nodes']['expression.unary.not']
+	| NodeInput<JavaMap, 'expression.unary.not'>
 	| ArmInput<BuildInput<JavaMap, 'expression.unary.plus'>, expression_unary_plus$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.unary.plus', 'plus'>, expression_unary_plus$Slots>
-	| JavaMap['nodes']['expression.unary.plus']
+	| NodeInput<JavaMap, 'expression.unary.plus'>
 	| ArmInput<BuildInput<JavaMap, 'expression.update.decrement'>, expression_update_decrement$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.update.decrement', 'decrement'>, expression_update_decrement$Slots>
-	| JavaMap['nodes']['expression.update.decrement']
+	| NodeInput<JavaMap, 'expression.update.decrement'>
 	| ArmInput<BuildInput<JavaMap, 'expression.update.increment'>, expression_update_increment$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.update.increment', 'increment'>, expression_update_increment$Slots>
-	| JavaMap['nodes']['expression.update.increment']
+	| NodeInput<JavaMap, 'expression.update.increment'>
 	| BuildInput<JavaMap, 'identifier.simple'>
 	| TailInput<JavaMap, 'identifier.simple', 'simple' | 'identifier'>
-	| JavaMap['nodes']['identifier.simple']
+	| NodeInput<JavaMap, 'identifier.simple'>
 	| BuildInput<JavaMap, 'literal.boolean.false'>
 	| TailInput<JavaMap, 'literal.boolean.false', 'false'>
-	| JavaMap['nodes']['literal.boolean.false']
+	| NodeInput<JavaMap, 'literal.boolean.false'>
 	| BuildInput<JavaMap, 'literal.boolean.true'>
 	| TailInput<JavaMap, 'literal.boolean.true', 'true'>
-	| JavaMap['nodes']['literal.boolean.true']
-	| BuildInput<JavaMap, 'literal.character'>
-	| TailInput<JavaMap, 'literal.character', 'character'>
-	| JavaMap['nodes']['literal.character']
+	| NodeInput<JavaMap, 'literal.boolean.true'>
+	| ArmInput<BuildInput<JavaMap, 'literal.character'>, literal_character$Slots>
+	| ArmInput<TailInput<JavaMap, 'literal.character', 'character'>, literal_character$Slots>
+	| NodeInput<JavaMap, 'literal.character'>
 	| ArmInput<BuildInput<JavaMap, 'literal.class'>, literal_class$Slots>
 	| ArmInput<TailInput<JavaMap, 'literal.class', 'class'>, literal_class$Slots>
-	| JavaMap['nodes']['literal.class']
+	| NodeInput<JavaMap, 'literal.class'>
 	| BuildInput<JavaMap, 'literal.null'>
 	| TailInput<JavaMap, 'literal.null', 'null'>
-	| JavaMap['nodes']['literal.null']
+	| NodeInput<JavaMap, 'literal.null'>
 	| BuildInput<JavaMap, 'literal.number.float'>
 	| TailInput<JavaMap, 'literal.number.float', 'float'>
-	| JavaMap['nodes']['literal.number.float']
+	| NodeInput<JavaMap, 'literal.number.float'>
 	| BuildInput<JavaMap, 'literal.number.float.hex'>
 	| TailInput<JavaMap, 'literal.number.float.hex', 'float.hex'>
-	| JavaMap['nodes']['literal.number.float.hex']
+	| NodeInput<JavaMap, 'literal.number.float.hex'>
 	| BuildInput<JavaMap, 'literal.number.float.leading_point'>
 	| TailInput<JavaMap, 'literal.number.float.leading_point', 'leading_point'>
-	| JavaMap['nodes']['literal.number.float.leading_point']
+	| NodeInput<JavaMap, 'literal.number.float.leading_point'>
 	| BuildInput<JavaMap, 'literal.number.float.scientific'>
 	| TailInput<JavaMap, 'literal.number.float.scientific', 'scientific'>
-	| JavaMap['nodes']['literal.number.float.scientific']
+	| NodeInput<JavaMap, 'literal.number.float.scientific'>
 	| BuildInput<JavaMap, 'literal.number.integer'>
 	| TailInput<JavaMap, 'literal.number.integer', 'integer'>
-	| JavaMap['nodes']['literal.number.integer']
+	| NodeInput<JavaMap, 'literal.number.integer'>
 	| BuildInput<JavaMap, 'literal.number.integer.binary'>
 	| TailInput<JavaMap, 'literal.number.integer.binary', 'binary'>
-	| JavaMap['nodes']['literal.number.integer.binary']
+	| NodeInput<JavaMap, 'literal.number.integer.binary'>
 	| BuildInput<JavaMap, 'literal.number.integer.hex'>
 	| TailInput<JavaMap, 'literal.number.integer.hex', 'integer.hex'>
-	| JavaMap['nodes']['literal.number.integer.hex']
+	| NodeInput<JavaMap, 'literal.number.integer.hex'>
 	| BuildInput<JavaMap, 'literal.number.integer.octal'>
 	| TailInput<JavaMap, 'literal.number.integer.octal', 'octal'>
-	| JavaMap['nodes']['literal.number.integer.octal']
+	| NodeInput<JavaMap, 'literal.number.integer.octal'>
 	| ArmInput<BuildInput<JavaMap, 'literal.string'>, literal_string$Slots>
 	| ArmInput<TailInput<JavaMap, 'literal.string', 'string'>, literal_string$Slots>
-	| JavaMap['nodes']['literal.string']
+	| NodeInput<JavaMap, 'literal.string'>
 	| ArmInput<BuildInput<JavaMap, 'literal.string.multiline'>, literal_string_multiline$Slots>
 	| ArmInput<TailInput<JavaMap, 'literal.string.multiline', 'multiline'>, literal_string_multiline$Slots>
-	| JavaMap['nodes']['literal.string.multiline'];
+	| NodeInput<JavaMap, 'literal.string.multiline'>;
 type _I2 =
 	| Text<JavaMap, 'identifier.simple'>
 	| ArmInput<PathInput<JavaMap, 'identifier.qualified', never, 'scoped_identifier'>, identifier_qualified$Slots>
 	| ArmInput<TailInput<JavaMap, 'identifier.qualified', 'qualified', 'scoped_identifier'>, identifier_qualified$Slots>
-	| JavaMap['nodes']['identifier.qualified']
+	| NodeInput<JavaMap, 'identifier.qualified'>
 	| BuildInput<JavaMap, 'identifier.simple'>
 	| TailInput<JavaMap, 'identifier.simple', 'simple' | 'identifier'>
-	| JavaMap['nodes']['identifier.simple'];
+	| NodeInput<JavaMap, 'identifier.simple'>;
 type _I3 =
 	| 'this'
 	| Text<JavaMap, 'identifier.receiver'>
@@ -517,18 +519,18 @@ type _I3 =
 	| true
 	| ArmInput<BuildInput<JavaMap, 'argument.named'>, argument_named$Slots>
 	| ArmInput<TailInput<JavaMap, 'argument.named', 'named'>, argument_named$Slots>
-	| JavaMap['nodes']['argument.named']
+	| NodeInput<JavaMap, 'argument.named'>
 	| ArmInput<BuildInput<JavaMap, 'attribute'>, attribute$Slots>
-	| JavaMap['nodes']['attribute']
+	| NodeInput<JavaMap, 'attribute'>
 	| ArmInput<BuildInput<JavaMap, 'expression.assignment'>, expression_assignment$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.assignment', 'assignment'>, expression_assignment$Slots>
-	| JavaMap['nodes']['expression.assignment']
+	| NodeInput<JavaMap, 'expression.assignment'>
 	| ArmInput<BuildInput<JavaMap, 'expression.assignment.compound.add'>, expression_assignment_compound_add$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'expression.assignment.compound.add', 'compound.add'>,
 			expression_assignment_compound_add$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.add']
+	| NodeInput<JavaMap, 'expression.assignment.compound.add'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.assignment.compound.bitwise_and'>,
 			expression_assignment_compound_bitwise_and$Slots
@@ -537,7 +539,7 @@ type _I3 =
 			TailInput<JavaMap, 'expression.assignment.compound.bitwise_and', 'bitwise_and'>,
 			expression_assignment_compound_bitwise_and$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.bitwise_and']
+	| NodeInput<JavaMap, 'expression.assignment.compound.bitwise_and'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.assignment.compound.bitwise_or'>,
 			expression_assignment_compound_bitwise_or$Slots
@@ -546,7 +548,7 @@ type _I3 =
 			TailInput<JavaMap, 'expression.assignment.compound.bitwise_or', 'bitwise_or'>,
 			expression_assignment_compound_bitwise_or$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.bitwise_or']
+	| NodeInput<JavaMap, 'expression.assignment.compound.bitwise_or'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.assignment.compound.bitwise_xor'>,
 			expression_assignment_compound_bitwise_xor$Slots
@@ -555,19 +557,19 @@ type _I3 =
 			TailInput<JavaMap, 'expression.assignment.compound.bitwise_xor', 'bitwise_xor'>,
 			expression_assignment_compound_bitwise_xor$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.bitwise_xor']
+	| NodeInput<JavaMap, 'expression.assignment.compound.bitwise_xor'>
 	| ArmInput<BuildInput<JavaMap, 'expression.assignment.compound.divide'>, expression_assignment_compound_divide$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'expression.assignment.compound.divide', 'compound.divide'>,
 			expression_assignment_compound_divide$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.divide']
+	| NodeInput<JavaMap, 'expression.assignment.compound.divide'>
 	| ArmInput<BuildInput<JavaMap, 'expression.assignment.compound.modulo'>, expression_assignment_compound_modulo$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'expression.assignment.compound.modulo', 'compound.modulo'>,
 			expression_assignment_compound_modulo$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.modulo']
+	| NodeInput<JavaMap, 'expression.assignment.compound.modulo'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.assignment.compound.multiply'>,
 			expression_assignment_compound_multiply$Slots
@@ -576,7 +578,7 @@ type _I3 =
 			TailInput<JavaMap, 'expression.assignment.compound.multiply', 'compound.multiply'>,
 			expression_assignment_compound_multiply$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.multiply']
+	| NodeInput<JavaMap, 'expression.assignment.compound.multiply'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.assignment.compound.shift_left'>,
 			expression_assignment_compound_shift_left$Slots
@@ -585,7 +587,7 @@ type _I3 =
 			TailInput<JavaMap, 'expression.assignment.compound.shift_left', 'shift_left'>,
 			expression_assignment_compound_shift_left$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.shift_left']
+	| NodeInput<JavaMap, 'expression.assignment.compound.shift_left'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.assignment.compound.shift_right'>,
 			expression_assignment_compound_shift_right$Slots
@@ -594,7 +596,7 @@ type _I3 =
 			TailInput<JavaMap, 'expression.assignment.compound.shift_right', 'shift_right'>,
 			expression_assignment_compound_shift_right$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.shift_right']
+	| NodeInput<JavaMap, 'expression.assignment.compound.shift_right'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.assignment.compound.shift_right_unsigned'>,
 			expression_assignment_compound_shift_right_unsigned$Slots
@@ -603,7 +605,7 @@ type _I3 =
 			TailInput<JavaMap, 'expression.assignment.compound.shift_right_unsigned', 'shift_right_unsigned'>,
 			expression_assignment_compound_shift_right_unsigned$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.shift_right_unsigned']
+	| NodeInput<JavaMap, 'expression.assignment.compound.shift_right_unsigned'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.assignment.compound.subtract'>,
 			expression_assignment_compound_subtract$Slots
@@ -612,58 +614,58 @@ type _I3 =
 			TailInput<JavaMap, 'expression.assignment.compound.subtract', 'compound.subtract'>,
 			expression_assignment_compound_subtract$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.subtract']
+	| NodeInput<JavaMap, 'expression.assignment.compound.subtract'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.arithmetic.add'>, expression_binary_arithmetic_add$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'expression.binary.arithmetic.add', 'arithmetic.add'>,
 			expression_binary_arithmetic_add$Slots
 	  >
-	| JavaMap['nodes']['expression.binary.arithmetic.add']
+	| NodeInput<JavaMap, 'expression.binary.arithmetic.add'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.arithmetic.divide'>, expression_binary_arithmetic_divide$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'expression.binary.arithmetic.divide', 'arithmetic.divide'>,
 			expression_binary_arithmetic_divide$Slots
 	  >
-	| JavaMap['nodes']['expression.binary.arithmetic.divide']
+	| NodeInput<JavaMap, 'expression.binary.arithmetic.divide'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.arithmetic.modulo'>, expression_binary_arithmetic_modulo$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'expression.binary.arithmetic.modulo', 'arithmetic.modulo'>,
 			expression_binary_arithmetic_modulo$Slots
 	  >
-	| JavaMap['nodes']['expression.binary.arithmetic.modulo']
+	| NodeInput<JavaMap, 'expression.binary.arithmetic.modulo'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.arithmetic.multiply'>, expression_binary_arithmetic_multiply$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'expression.binary.arithmetic.multiply', 'arithmetic.multiply'>,
 			expression_binary_arithmetic_multiply$Slots
 	  >
-	| JavaMap['nodes']['expression.binary.arithmetic.multiply']
+	| NodeInput<JavaMap, 'expression.binary.arithmetic.multiply'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.arithmetic.subtract'>, expression_binary_arithmetic_subtract$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'expression.binary.arithmetic.subtract', 'arithmetic.subtract'>,
 			expression_binary_arithmetic_subtract$Slots
 	  >
-	| JavaMap['nodes']['expression.binary.arithmetic.subtract']
+	| NodeInput<JavaMap, 'expression.binary.arithmetic.subtract'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.bitwise.and'>, expression_binary_bitwise_and$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.binary.bitwise.and', 'bitwise.and'>, expression_binary_bitwise_and$Slots>
-	| JavaMap['nodes']['expression.binary.bitwise.and']
+	| NodeInput<JavaMap, 'expression.binary.bitwise.and'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.bitwise.or'>, expression_binary_bitwise_or$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.binary.bitwise.or', 'bitwise.or'>, expression_binary_bitwise_or$Slots>
-	| JavaMap['nodes']['expression.binary.bitwise.or']
+	| NodeInput<JavaMap, 'expression.binary.bitwise.or'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.bitwise.xor'>, expression_binary_bitwise_xor$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.binary.bitwise.xor', 'xor'>, expression_binary_bitwise_xor$Slots>
-	| JavaMap['nodes']['expression.binary.bitwise.xor']
+	| NodeInput<JavaMap, 'expression.binary.bitwise.xor'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.comparison.equal'>, expression_binary_comparison_equal$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'expression.binary.comparison.equal', 'equal'>,
 			expression_binary_comparison_equal$Slots
 	  >
-	| JavaMap['nodes']['expression.binary.comparison.equal']
+	| NodeInput<JavaMap, 'expression.binary.comparison.equal'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.comparison.greater'>, expression_binary_comparison_greater$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'expression.binary.comparison.greater', 'greater'>,
 			expression_binary_comparison_greater$Slots
 	  >
-	| JavaMap['nodes']['expression.binary.comparison.greater']
+	| NodeInput<JavaMap, 'expression.binary.comparison.greater'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.binary.comparison.greater_equal'>,
 			expression_binary_comparison_greater_equal$Slots
@@ -672,10 +674,10 @@ type _I3 =
 			TailInput<JavaMap, 'expression.binary.comparison.greater_equal', 'greater_equal'>,
 			expression_binary_comparison_greater_equal$Slots
 	  >
-	| JavaMap['nodes']['expression.binary.comparison.greater_equal']
+	| NodeInput<JavaMap, 'expression.binary.comparison.greater_equal'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.comparison.less'>, expression_binary_comparison_less$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.binary.comparison.less', 'less'>, expression_binary_comparison_less$Slots>
-	| JavaMap['nodes']['expression.binary.comparison.less']
+	| NodeInput<JavaMap, 'expression.binary.comparison.less'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.binary.comparison.less_equal'>,
 			expression_binary_comparison_less_equal$Slots
@@ -684,7 +686,7 @@ type _I3 =
 			TailInput<JavaMap, 'expression.binary.comparison.less_equal', 'less_equal'>,
 			expression_binary_comparison_less_equal$Slots
 	  >
-	| JavaMap['nodes']['expression.binary.comparison.less_equal']
+	| NodeInput<JavaMap, 'expression.binary.comparison.less_equal'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.binary.comparison.not_equal'>,
 			expression_binary_comparison_not_equal$Slots
@@ -693,13 +695,13 @@ type _I3 =
 			TailInput<JavaMap, 'expression.binary.comparison.not_equal', 'not_equal'>,
 			expression_binary_comparison_not_equal$Slots
 	  >
-	| JavaMap['nodes']['expression.binary.comparison.not_equal']
+	| NodeInput<JavaMap, 'expression.binary.comparison.not_equal'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.logical.and'>, expression_binary_logical_and$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.binary.logical.and', 'logical.and'>, expression_binary_logical_and$Slots>
-	| JavaMap['nodes']['expression.binary.logical.and']
+	| NodeInput<JavaMap, 'expression.binary.logical.and'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.logical.or'>, expression_binary_logical_or$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.binary.logical.or', 'logical.or'>, expression_binary_logical_or$Slots>
-	| JavaMap['nodes']['expression.binary.logical.or']
+	| NodeInput<JavaMap, 'expression.binary.logical.or'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.binary.membership.instanceof'>,
 			expression_binary_membership_instanceof$Slots
@@ -708,13 +710,13 @@ type _I3 =
 			TailInput<JavaMap, 'expression.binary.membership.instanceof', 'instanceof'>,
 			expression_binary_membership_instanceof$Slots
 	  >
-	| JavaMap['nodes']['expression.binary.membership.instanceof']
+	| NodeInput<JavaMap, 'expression.binary.membership.instanceof'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.shift.left'>, expression_binary_shift_left$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.binary.shift.left', 'left'>, expression_binary_shift_left$Slots>
-	| JavaMap['nodes']['expression.binary.shift.left']
+	| NodeInput<JavaMap, 'expression.binary.shift.left'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.shift.right'>, expression_binary_shift_right$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.binary.shift.right', 'right'>, expression_binary_shift_right$Slots>
-	| JavaMap['nodes']['expression.binary.shift.right']
+	| NodeInput<JavaMap, 'expression.binary.shift.right'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.binary.shift.right_unsigned'>,
 			expression_binary_shift_right_unsigned$Slots
@@ -723,25 +725,25 @@ type _I3 =
 			TailInput<JavaMap, 'expression.binary.shift.right_unsigned', 'right_unsigned'>,
 			expression_binary_shift_right_unsigned$Slots
 	  >
-	| JavaMap['nodes']['expression.binary.shift.right_unsigned']
+	| NodeInput<JavaMap, 'expression.binary.shift.right_unsigned'>
 	| ArmInput<BuildInput<JavaMap, 'expression.call', 'method_invocation'>, expression_call$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.call', 'call', 'method_invocation'>, expression_call$Slots>
-	| JavaMap['nodes']['expression.call']
+	| NodeInput<JavaMap, 'expression.call'>
 	| ArmInput<BuildInput<JavaMap, 'expression.call.construct'>, expression_call_construct$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.call.construct', 'construct'>, expression_call_construct$Slots>
-	| JavaMap['nodes']['expression.call.construct']
+	| NodeInput<JavaMap, 'expression.call.construct'>
 	| ArmInput<BuildInput<JavaMap, 'expression.call.member', 'method_invocation'>, expression_call_member$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'expression.call.member', 'call.member', 'method_invocation'>,
 			expression_call_member$Slots
 	  >
-	| JavaMap['nodes']['expression.call.member']
+	| NodeInput<JavaMap, 'expression.call.member'>
 	| ArmInput<BuildInput<JavaMap, 'expression.call.template'>, expression_call_template$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.call.template', 'template'>, expression_call_template$Slots>
-	| JavaMap['nodes']['expression.call.template']
+	| NodeInput<JavaMap, 'expression.call.template'>
 	| ArmInput<BuildInput<JavaMap, 'expression.cast'>, expression_cast$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.cast', 'cast'>, expression_cast$Slots>
-	| JavaMap['nodes']['expression.cast']
+	| NodeInput<JavaMap, 'expression.cast'>
 	| ArmInput<
 			BuildInput<
 				JavaMap,
@@ -793,94 +795,94 @@ type _I3 =
 			>,
 			expression_collection_list$324$Slots
 	  >
-	| JavaMap['nodes']['expression.collection.list']
+	| NodeInput<JavaMap, 'expression.collection.list'>
 	| ArmInput<BuildInput<JavaMap, 'expression.conditional'>, expression_conditional$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.conditional', 'conditional'>, expression_conditional$Slots>
-	| JavaMap['nodes']['expression.conditional']
+	| NodeInput<JavaMap, 'expression.conditional'>
 	| ArmInput<BuildInput<JavaMap, 'expression.lambda'>, expression_lambda$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
-	| JavaMap['nodes']['expression.lambda']
+	| NodeInput<JavaMap, 'expression.lambda'>
 	| ArmInput<BuildInput<JavaMap, 'expression.member', 'field_access' | 'qualified_this'>, expression_member$Slots>
 	| ArmInput<BuildInput<JavaMap, 'expression.member', 'field_access' | 'qualified_this'>, expression_member$321$Slots>
-	| JavaMap['nodes']['expression.member']
+	| NodeInput<JavaMap, 'expression.member'>
 	| ArmInput<BuildInput<JavaMap, 'expression.member_reference'>, expression_member_reference$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.member_reference', 'member_reference'>, expression_member_reference$Slots>
-	| JavaMap['nodes']['expression.member_reference']
+	| NodeInput<JavaMap, 'expression.member_reference'>
 	| ArmInput<BuildInput<JavaMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
-	| JavaMap['nodes']['expression.parenthesized']
+	| NodeInput<JavaMap, 'expression.parenthesized'>
 	| ArmInput<BuildInput<JavaMap, 'expression.subscript'>, expression_subscript$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
-	| JavaMap['nodes']['expression.subscript']
+	| NodeInput<JavaMap, 'expression.subscript'>
 	| ArmInput<BuildInput<JavaMap, 'expression.switch'>, expression_switch$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.switch', 'switch'>, expression_switch$Slots>
-	| JavaMap['nodes']['expression.switch']
+	| NodeInput<JavaMap, 'expression.switch'>
 	| ArmInput<BuildInput<JavaMap, 'expression.unary.bitwise_not'>, expression_unary_bitwise_not$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.unary.bitwise_not', 'bitwise_not'>, expression_unary_bitwise_not$Slots>
-	| JavaMap['nodes']['expression.unary.bitwise_not']
+	| NodeInput<JavaMap, 'expression.unary.bitwise_not'>
 	| ArmInput<BuildInput<JavaMap, 'expression.unary.negation'>, expression_unary_negation$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.unary.negation', 'negation'>, expression_unary_negation$Slots>
-	| JavaMap['nodes']['expression.unary.negation']
+	| NodeInput<JavaMap, 'expression.unary.negation'>
 	| ArmInput<BuildInput<JavaMap, 'expression.unary.not'>, expression_unary_not$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.unary.not', 'not'>, expression_unary_not$Slots>
-	| JavaMap['nodes']['expression.unary.not']
+	| NodeInput<JavaMap, 'expression.unary.not'>
 	| ArmInput<BuildInput<JavaMap, 'expression.unary.plus'>, expression_unary_plus$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.unary.plus', 'plus'>, expression_unary_plus$Slots>
-	| JavaMap['nodes']['expression.unary.plus']
+	| NodeInput<JavaMap, 'expression.unary.plus'>
 	| ArmInput<BuildInput<JavaMap, 'expression.update.decrement'>, expression_update_decrement$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.update.decrement', 'decrement'>, expression_update_decrement$Slots>
-	| JavaMap['nodes']['expression.update.decrement']
+	| NodeInput<JavaMap, 'expression.update.decrement'>
 	| ArmInput<BuildInput<JavaMap, 'expression.update.increment'>, expression_update_increment$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.update.increment', 'increment'>, expression_update_increment$Slots>
-	| JavaMap['nodes']['expression.update.increment']
+	| NodeInput<JavaMap, 'expression.update.increment'>
 	| BuildInput<JavaMap, 'identifier.simple'>
 	| TailInput<JavaMap, 'identifier.simple', 'simple' | 'identifier'>
-	| JavaMap['nodes']['identifier.simple']
+	| NodeInput<JavaMap, 'identifier.simple'>
 	| BuildInput<JavaMap, 'literal.boolean.false'>
 	| TailInput<JavaMap, 'literal.boolean.false', 'false'>
-	| JavaMap['nodes']['literal.boolean.false']
+	| NodeInput<JavaMap, 'literal.boolean.false'>
 	| BuildInput<JavaMap, 'literal.boolean.true'>
 	| TailInput<JavaMap, 'literal.boolean.true', 'true'>
-	| JavaMap['nodes']['literal.boolean.true']
-	| BuildInput<JavaMap, 'literal.character'>
-	| TailInput<JavaMap, 'literal.character', 'character'>
-	| JavaMap['nodes']['literal.character']
+	| NodeInput<JavaMap, 'literal.boolean.true'>
+	| ArmInput<BuildInput<JavaMap, 'literal.character'>, literal_character$Slots>
+	| ArmInput<TailInput<JavaMap, 'literal.character', 'character'>, literal_character$Slots>
+	| NodeInput<JavaMap, 'literal.character'>
 	| ArmInput<BuildInput<JavaMap, 'literal.class'>, literal_class$Slots>
 	| ArmInput<TailInput<JavaMap, 'literal.class', 'class'>, literal_class$Slots>
-	| JavaMap['nodes']['literal.class']
+	| NodeInput<JavaMap, 'literal.class'>
 	| BuildInput<JavaMap, 'literal.null'>
 	| TailInput<JavaMap, 'literal.null', 'null'>
-	| JavaMap['nodes']['literal.null']
+	| NodeInput<JavaMap, 'literal.null'>
 	| BuildInput<JavaMap, 'literal.number.float'>
 	| TailInput<JavaMap, 'literal.number.float', 'float'>
-	| JavaMap['nodes']['literal.number.float']
+	| NodeInput<JavaMap, 'literal.number.float'>
 	| BuildInput<JavaMap, 'literal.number.float.hex'>
 	| TailInput<JavaMap, 'literal.number.float.hex', 'float.hex'>
-	| JavaMap['nodes']['literal.number.float.hex']
+	| NodeInput<JavaMap, 'literal.number.float.hex'>
 	| BuildInput<JavaMap, 'literal.number.float.leading_point'>
 	| TailInput<JavaMap, 'literal.number.float.leading_point', 'leading_point'>
-	| JavaMap['nodes']['literal.number.float.leading_point']
+	| NodeInput<JavaMap, 'literal.number.float.leading_point'>
 	| BuildInput<JavaMap, 'literal.number.float.scientific'>
 	| TailInput<JavaMap, 'literal.number.float.scientific', 'scientific'>
-	| JavaMap['nodes']['literal.number.float.scientific']
+	| NodeInput<JavaMap, 'literal.number.float.scientific'>
 	| BuildInput<JavaMap, 'literal.number.integer'>
 	| TailInput<JavaMap, 'literal.number.integer', 'integer'>
-	| JavaMap['nodes']['literal.number.integer']
+	| NodeInput<JavaMap, 'literal.number.integer'>
 	| BuildInput<JavaMap, 'literal.number.integer.binary'>
 	| TailInput<JavaMap, 'literal.number.integer.binary', 'binary'>
-	| JavaMap['nodes']['literal.number.integer.binary']
+	| NodeInput<JavaMap, 'literal.number.integer.binary'>
 	| BuildInput<JavaMap, 'literal.number.integer.hex'>
 	| TailInput<JavaMap, 'literal.number.integer.hex', 'integer.hex'>
-	| JavaMap['nodes']['literal.number.integer.hex']
+	| NodeInput<JavaMap, 'literal.number.integer.hex'>
 	| BuildInput<JavaMap, 'literal.number.integer.octal'>
 	| TailInput<JavaMap, 'literal.number.integer.octal', 'octal'>
-	| JavaMap['nodes']['literal.number.integer.octal']
+	| NodeInput<JavaMap, 'literal.number.integer.octal'>
 	| ArmInput<BuildInput<JavaMap, 'literal.string'>, literal_string$Slots>
 	| ArmInput<TailInput<JavaMap, 'literal.string', 'string'>, literal_string$Slots>
-	| JavaMap['nodes']['literal.string']
+	| NodeInput<JavaMap, 'literal.string'>
 	| ArmInput<BuildInput<JavaMap, 'literal.string.multiline'>, literal_string_multiline$Slots>
 	| ArmInput<TailInput<JavaMap, 'literal.string.multiline', 'multiline'>, literal_string_multiline$Slots>
-	| JavaMap['nodes']['literal.string.multiline'];
+	| NodeInput<JavaMap, 'literal.string.multiline'>;
 type _I4 =
 	| 'this'
 	| Text<JavaMap, 'identifier.receiver'>
@@ -890,13 +892,13 @@ type _I4 =
 	| true
 	| ArmInput<BuildInput<JavaMap, 'expression.assignment'>, expression_assignment$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.assignment', 'assignment'>, expression_assignment$Slots>
-	| JavaMap['nodes']['expression.assignment']
+	| NodeInput<JavaMap, 'expression.assignment'>
 	| ArmInput<BuildInput<JavaMap, 'expression.assignment.compound.add'>, expression_assignment_compound_add$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'expression.assignment.compound.add', 'compound.add'>,
 			expression_assignment_compound_add$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.add']
+	| NodeInput<JavaMap, 'expression.assignment.compound.add'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.assignment.compound.bitwise_and'>,
 			expression_assignment_compound_bitwise_and$Slots
@@ -905,7 +907,7 @@ type _I4 =
 			TailInput<JavaMap, 'expression.assignment.compound.bitwise_and', 'bitwise_and'>,
 			expression_assignment_compound_bitwise_and$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.bitwise_and']
+	| NodeInput<JavaMap, 'expression.assignment.compound.bitwise_and'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.assignment.compound.bitwise_or'>,
 			expression_assignment_compound_bitwise_or$Slots
@@ -914,7 +916,7 @@ type _I4 =
 			TailInput<JavaMap, 'expression.assignment.compound.bitwise_or', 'bitwise_or'>,
 			expression_assignment_compound_bitwise_or$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.bitwise_or']
+	| NodeInput<JavaMap, 'expression.assignment.compound.bitwise_or'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.assignment.compound.bitwise_xor'>,
 			expression_assignment_compound_bitwise_xor$Slots
@@ -923,19 +925,19 @@ type _I4 =
 			TailInput<JavaMap, 'expression.assignment.compound.bitwise_xor', 'bitwise_xor'>,
 			expression_assignment_compound_bitwise_xor$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.bitwise_xor']
+	| NodeInput<JavaMap, 'expression.assignment.compound.bitwise_xor'>
 	| ArmInput<BuildInput<JavaMap, 'expression.assignment.compound.divide'>, expression_assignment_compound_divide$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'expression.assignment.compound.divide', 'compound.divide'>,
 			expression_assignment_compound_divide$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.divide']
+	| NodeInput<JavaMap, 'expression.assignment.compound.divide'>
 	| ArmInput<BuildInput<JavaMap, 'expression.assignment.compound.modulo'>, expression_assignment_compound_modulo$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'expression.assignment.compound.modulo', 'compound.modulo'>,
 			expression_assignment_compound_modulo$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.modulo']
+	| NodeInput<JavaMap, 'expression.assignment.compound.modulo'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.assignment.compound.multiply'>,
 			expression_assignment_compound_multiply$Slots
@@ -944,7 +946,7 @@ type _I4 =
 			TailInput<JavaMap, 'expression.assignment.compound.multiply', 'compound.multiply'>,
 			expression_assignment_compound_multiply$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.multiply']
+	| NodeInput<JavaMap, 'expression.assignment.compound.multiply'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.assignment.compound.shift_left'>,
 			expression_assignment_compound_shift_left$Slots
@@ -953,7 +955,7 @@ type _I4 =
 			TailInput<JavaMap, 'expression.assignment.compound.shift_left', 'shift_left'>,
 			expression_assignment_compound_shift_left$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.shift_left']
+	| NodeInput<JavaMap, 'expression.assignment.compound.shift_left'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.assignment.compound.shift_right'>,
 			expression_assignment_compound_shift_right$Slots
@@ -962,7 +964,7 @@ type _I4 =
 			TailInput<JavaMap, 'expression.assignment.compound.shift_right', 'shift_right'>,
 			expression_assignment_compound_shift_right$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.shift_right']
+	| NodeInput<JavaMap, 'expression.assignment.compound.shift_right'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.assignment.compound.shift_right_unsigned'>,
 			expression_assignment_compound_shift_right_unsigned$Slots
@@ -971,7 +973,7 @@ type _I4 =
 			TailInput<JavaMap, 'expression.assignment.compound.shift_right_unsigned', 'shift_right_unsigned'>,
 			expression_assignment_compound_shift_right_unsigned$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.shift_right_unsigned']
+	| NodeInput<JavaMap, 'expression.assignment.compound.shift_right_unsigned'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.assignment.compound.subtract'>,
 			expression_assignment_compound_subtract$Slots
@@ -980,58 +982,58 @@ type _I4 =
 			TailInput<JavaMap, 'expression.assignment.compound.subtract', 'compound.subtract'>,
 			expression_assignment_compound_subtract$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.subtract']
+	| NodeInput<JavaMap, 'expression.assignment.compound.subtract'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.arithmetic.add'>, expression_binary_arithmetic_add$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'expression.binary.arithmetic.add', 'arithmetic.add'>,
 			expression_binary_arithmetic_add$Slots
 	  >
-	| JavaMap['nodes']['expression.binary.arithmetic.add']
+	| NodeInput<JavaMap, 'expression.binary.arithmetic.add'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.arithmetic.divide'>, expression_binary_arithmetic_divide$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'expression.binary.arithmetic.divide', 'arithmetic.divide'>,
 			expression_binary_arithmetic_divide$Slots
 	  >
-	| JavaMap['nodes']['expression.binary.arithmetic.divide']
+	| NodeInput<JavaMap, 'expression.binary.arithmetic.divide'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.arithmetic.modulo'>, expression_binary_arithmetic_modulo$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'expression.binary.arithmetic.modulo', 'arithmetic.modulo'>,
 			expression_binary_arithmetic_modulo$Slots
 	  >
-	| JavaMap['nodes']['expression.binary.arithmetic.modulo']
+	| NodeInput<JavaMap, 'expression.binary.arithmetic.modulo'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.arithmetic.multiply'>, expression_binary_arithmetic_multiply$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'expression.binary.arithmetic.multiply', 'arithmetic.multiply'>,
 			expression_binary_arithmetic_multiply$Slots
 	  >
-	| JavaMap['nodes']['expression.binary.arithmetic.multiply']
+	| NodeInput<JavaMap, 'expression.binary.arithmetic.multiply'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.arithmetic.subtract'>, expression_binary_arithmetic_subtract$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'expression.binary.arithmetic.subtract', 'arithmetic.subtract'>,
 			expression_binary_arithmetic_subtract$Slots
 	  >
-	| JavaMap['nodes']['expression.binary.arithmetic.subtract']
+	| NodeInput<JavaMap, 'expression.binary.arithmetic.subtract'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.bitwise.and'>, expression_binary_bitwise_and$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.binary.bitwise.and', 'bitwise.and'>, expression_binary_bitwise_and$Slots>
-	| JavaMap['nodes']['expression.binary.bitwise.and']
+	| NodeInput<JavaMap, 'expression.binary.bitwise.and'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.bitwise.or'>, expression_binary_bitwise_or$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.binary.bitwise.or', 'bitwise.or'>, expression_binary_bitwise_or$Slots>
-	| JavaMap['nodes']['expression.binary.bitwise.or']
+	| NodeInput<JavaMap, 'expression.binary.bitwise.or'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.bitwise.xor'>, expression_binary_bitwise_xor$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.binary.bitwise.xor', 'xor'>, expression_binary_bitwise_xor$Slots>
-	| JavaMap['nodes']['expression.binary.bitwise.xor']
+	| NodeInput<JavaMap, 'expression.binary.bitwise.xor'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.comparison.equal'>, expression_binary_comparison_equal$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'expression.binary.comparison.equal', 'equal'>,
 			expression_binary_comparison_equal$Slots
 	  >
-	| JavaMap['nodes']['expression.binary.comparison.equal']
+	| NodeInput<JavaMap, 'expression.binary.comparison.equal'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.comparison.greater'>, expression_binary_comparison_greater$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'expression.binary.comparison.greater', 'greater'>,
 			expression_binary_comparison_greater$Slots
 	  >
-	| JavaMap['nodes']['expression.binary.comparison.greater']
+	| NodeInput<JavaMap, 'expression.binary.comparison.greater'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.binary.comparison.greater_equal'>,
 			expression_binary_comparison_greater_equal$Slots
@@ -1040,10 +1042,10 @@ type _I4 =
 			TailInput<JavaMap, 'expression.binary.comparison.greater_equal', 'greater_equal'>,
 			expression_binary_comparison_greater_equal$Slots
 	  >
-	| JavaMap['nodes']['expression.binary.comparison.greater_equal']
+	| NodeInput<JavaMap, 'expression.binary.comparison.greater_equal'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.comparison.less'>, expression_binary_comparison_less$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.binary.comparison.less', 'less'>, expression_binary_comparison_less$Slots>
-	| JavaMap['nodes']['expression.binary.comparison.less']
+	| NodeInput<JavaMap, 'expression.binary.comparison.less'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.binary.comparison.less_equal'>,
 			expression_binary_comparison_less_equal$Slots
@@ -1052,7 +1054,7 @@ type _I4 =
 			TailInput<JavaMap, 'expression.binary.comparison.less_equal', 'less_equal'>,
 			expression_binary_comparison_less_equal$Slots
 	  >
-	| JavaMap['nodes']['expression.binary.comparison.less_equal']
+	| NodeInput<JavaMap, 'expression.binary.comparison.less_equal'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.binary.comparison.not_equal'>,
 			expression_binary_comparison_not_equal$Slots
@@ -1061,13 +1063,13 @@ type _I4 =
 			TailInput<JavaMap, 'expression.binary.comparison.not_equal', 'not_equal'>,
 			expression_binary_comparison_not_equal$Slots
 	  >
-	| JavaMap['nodes']['expression.binary.comparison.not_equal']
+	| NodeInput<JavaMap, 'expression.binary.comparison.not_equal'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.logical.and'>, expression_binary_logical_and$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.binary.logical.and', 'logical.and'>, expression_binary_logical_and$Slots>
-	| JavaMap['nodes']['expression.binary.logical.and']
+	| NodeInput<JavaMap, 'expression.binary.logical.and'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.logical.or'>, expression_binary_logical_or$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.binary.logical.or', 'logical.or'>, expression_binary_logical_or$Slots>
-	| JavaMap['nodes']['expression.binary.logical.or']
+	| NodeInput<JavaMap, 'expression.binary.logical.or'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.binary.membership.instanceof'>,
 			expression_binary_membership_instanceof$Slots
@@ -1076,13 +1078,13 @@ type _I4 =
 			TailInput<JavaMap, 'expression.binary.membership.instanceof', 'instanceof'>,
 			expression_binary_membership_instanceof$Slots
 	  >
-	| JavaMap['nodes']['expression.binary.membership.instanceof']
+	| NodeInput<JavaMap, 'expression.binary.membership.instanceof'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.shift.left'>, expression_binary_shift_left$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.binary.shift.left', 'left'>, expression_binary_shift_left$Slots>
-	| JavaMap['nodes']['expression.binary.shift.left']
+	| NodeInput<JavaMap, 'expression.binary.shift.left'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.shift.right'>, expression_binary_shift_right$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.binary.shift.right', 'right'>, expression_binary_shift_right$Slots>
-	| JavaMap['nodes']['expression.binary.shift.right']
+	| NodeInput<JavaMap, 'expression.binary.shift.right'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.binary.shift.right_unsigned'>,
 			expression_binary_shift_right_unsigned$Slots
@@ -1091,25 +1093,25 @@ type _I4 =
 			TailInput<JavaMap, 'expression.binary.shift.right_unsigned', 'right_unsigned'>,
 			expression_binary_shift_right_unsigned$Slots
 	  >
-	| JavaMap['nodes']['expression.binary.shift.right_unsigned']
+	| NodeInput<JavaMap, 'expression.binary.shift.right_unsigned'>
 	| ArmInput<BuildInput<JavaMap, 'expression.call', 'method_invocation'>, expression_call$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.call', 'call', 'method_invocation'>, expression_call$Slots>
-	| JavaMap['nodes']['expression.call']
+	| NodeInput<JavaMap, 'expression.call'>
 	| ArmInput<BuildInput<JavaMap, 'expression.call.construct'>, expression_call_construct$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.call.construct', 'construct'>, expression_call_construct$Slots>
-	| JavaMap['nodes']['expression.call.construct']
+	| NodeInput<JavaMap, 'expression.call.construct'>
 	| ArmInput<BuildInput<JavaMap, 'expression.call.member', 'method_invocation'>, expression_call_member$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'expression.call.member', 'call.member', 'method_invocation'>,
 			expression_call_member$Slots
 	  >
-	| JavaMap['nodes']['expression.call.member']
+	| NodeInput<JavaMap, 'expression.call.member'>
 	| ArmInput<BuildInput<JavaMap, 'expression.call.template'>, expression_call_template$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.call.template', 'template'>, expression_call_template$Slots>
-	| JavaMap['nodes']['expression.call.template']
+	| NodeInput<JavaMap, 'expression.call.template'>
 	| ArmInput<BuildInput<JavaMap, 'expression.cast'>, expression_cast$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.cast', 'cast'>, expression_cast$Slots>
-	| JavaMap['nodes']['expression.cast']
+	| NodeInput<JavaMap, 'expression.cast'>
 	| ArmInput<
 			BuildInput<
 				JavaMap,
@@ -1144,94 +1146,94 @@ type _I4 =
 			>,
 			expression_collection_list$324$Slots
 	  >
-	| JavaMap['nodes']['expression.collection.list']
+	| NodeInput<JavaMap, 'expression.collection.list'>
 	| ArmInput<BuildInput<JavaMap, 'expression.conditional'>, expression_conditional$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.conditional', 'conditional'>, expression_conditional$Slots>
-	| JavaMap['nodes']['expression.conditional']
+	| NodeInput<JavaMap, 'expression.conditional'>
 	| ArmInput<BuildInput<JavaMap, 'expression.lambda'>, expression_lambda$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
-	| JavaMap['nodes']['expression.lambda']
+	| NodeInput<JavaMap, 'expression.lambda'>
 	| ArmInput<BuildInput<JavaMap, 'expression.member', 'field_access' | 'qualified_this'>, expression_member$Slots>
 	| ArmInput<BuildInput<JavaMap, 'expression.member', 'field_access' | 'qualified_this'>, expression_member$321$Slots>
-	| JavaMap['nodes']['expression.member']
+	| NodeInput<JavaMap, 'expression.member'>
 	| ArmInput<BuildInput<JavaMap, 'expression.member_reference'>, expression_member_reference$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.member_reference', 'member_reference'>, expression_member_reference$Slots>
-	| JavaMap['nodes']['expression.member_reference']
+	| NodeInput<JavaMap, 'expression.member_reference'>
 	| ArmInput<BuildInput<JavaMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
-	| JavaMap['nodes']['expression.parenthesized']
+	| NodeInput<JavaMap, 'expression.parenthesized'>
 	| ArmInput<BuildInput<JavaMap, 'expression.subscript'>, expression_subscript$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
-	| JavaMap['nodes']['expression.subscript']
+	| NodeInput<JavaMap, 'expression.subscript'>
 	| ArmInput<BuildInput<JavaMap, 'expression.switch'>, expression_switch$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.switch', 'switch'>, expression_switch$Slots>
-	| JavaMap['nodes']['expression.switch']
+	| NodeInput<JavaMap, 'expression.switch'>
 	| ArmInput<BuildInput<JavaMap, 'expression.unary.bitwise_not'>, expression_unary_bitwise_not$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.unary.bitwise_not', 'bitwise_not'>, expression_unary_bitwise_not$Slots>
-	| JavaMap['nodes']['expression.unary.bitwise_not']
+	| NodeInput<JavaMap, 'expression.unary.bitwise_not'>
 	| ArmInput<BuildInput<JavaMap, 'expression.unary.negation'>, expression_unary_negation$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.unary.negation', 'negation'>, expression_unary_negation$Slots>
-	| JavaMap['nodes']['expression.unary.negation']
+	| NodeInput<JavaMap, 'expression.unary.negation'>
 	| ArmInput<BuildInput<JavaMap, 'expression.unary.not'>, expression_unary_not$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.unary.not', 'not'>, expression_unary_not$Slots>
-	| JavaMap['nodes']['expression.unary.not']
+	| NodeInput<JavaMap, 'expression.unary.not'>
 	| ArmInput<BuildInput<JavaMap, 'expression.unary.plus'>, expression_unary_plus$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.unary.plus', 'plus'>, expression_unary_plus$Slots>
-	| JavaMap['nodes']['expression.unary.plus']
+	| NodeInput<JavaMap, 'expression.unary.plus'>
 	| ArmInput<BuildInput<JavaMap, 'expression.update.decrement'>, expression_update_decrement$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.update.decrement', 'decrement'>, expression_update_decrement$Slots>
-	| JavaMap['nodes']['expression.update.decrement']
+	| NodeInput<JavaMap, 'expression.update.decrement'>
 	| ArmInput<BuildInput<JavaMap, 'expression.update.increment'>, expression_update_increment$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.update.increment', 'increment'>, expression_update_increment$Slots>
-	| JavaMap['nodes']['expression.update.increment']
+	| NodeInput<JavaMap, 'expression.update.increment'>
 	| BuildInput<JavaMap, 'identifier.simple'>
 	| TailInput<JavaMap, 'identifier.simple', 'simple' | 'identifier'>
-	| JavaMap['nodes']['identifier.simple']
+	| NodeInput<JavaMap, 'identifier.simple'>
 	| BuildInput<JavaMap, 'literal.boolean.false'>
 	| TailInput<JavaMap, 'literal.boolean.false', 'false'>
-	| JavaMap['nodes']['literal.boolean.false']
+	| NodeInput<JavaMap, 'literal.boolean.false'>
 	| BuildInput<JavaMap, 'literal.boolean.true'>
 	| TailInput<JavaMap, 'literal.boolean.true', 'true'>
-	| JavaMap['nodes']['literal.boolean.true']
-	| BuildInput<JavaMap, 'literal.character'>
-	| TailInput<JavaMap, 'literal.character', 'character'>
-	| JavaMap['nodes']['literal.character']
+	| NodeInput<JavaMap, 'literal.boolean.true'>
+	| ArmInput<BuildInput<JavaMap, 'literal.character'>, literal_character$Slots>
+	| ArmInput<TailInput<JavaMap, 'literal.character', 'character'>, literal_character$Slots>
+	| NodeInput<JavaMap, 'literal.character'>
 	| ArmInput<BuildInput<JavaMap, 'literal.class'>, literal_class$Slots>
 	| ArmInput<TailInput<JavaMap, 'literal.class', 'class'>, literal_class$Slots>
-	| JavaMap['nodes']['literal.class']
+	| NodeInput<JavaMap, 'literal.class'>
 	| BuildInput<JavaMap, 'literal.null'>
 	| TailInput<JavaMap, 'literal.null', 'null'>
-	| JavaMap['nodes']['literal.null']
+	| NodeInput<JavaMap, 'literal.null'>
 	| BuildInput<JavaMap, 'literal.number.float'>
 	| TailInput<JavaMap, 'literal.number.float', 'float'>
-	| JavaMap['nodes']['literal.number.float']
+	| NodeInput<JavaMap, 'literal.number.float'>
 	| BuildInput<JavaMap, 'literal.number.float.hex'>
 	| TailInput<JavaMap, 'literal.number.float.hex', 'float.hex'>
-	| JavaMap['nodes']['literal.number.float.hex']
+	| NodeInput<JavaMap, 'literal.number.float.hex'>
 	| BuildInput<JavaMap, 'literal.number.float.leading_point'>
 	| TailInput<JavaMap, 'literal.number.float.leading_point', 'leading_point'>
-	| JavaMap['nodes']['literal.number.float.leading_point']
+	| NodeInput<JavaMap, 'literal.number.float.leading_point'>
 	| BuildInput<JavaMap, 'literal.number.float.scientific'>
 	| TailInput<JavaMap, 'literal.number.float.scientific', 'scientific'>
-	| JavaMap['nodes']['literal.number.float.scientific']
+	| NodeInput<JavaMap, 'literal.number.float.scientific'>
 	| BuildInput<JavaMap, 'literal.number.integer'>
 	| TailInput<JavaMap, 'literal.number.integer', 'integer'>
-	| JavaMap['nodes']['literal.number.integer']
+	| NodeInput<JavaMap, 'literal.number.integer'>
 	| BuildInput<JavaMap, 'literal.number.integer.binary'>
 	| TailInput<JavaMap, 'literal.number.integer.binary', 'binary'>
-	| JavaMap['nodes']['literal.number.integer.binary']
+	| NodeInput<JavaMap, 'literal.number.integer.binary'>
 	| BuildInput<JavaMap, 'literal.number.integer.hex'>
 	| TailInput<JavaMap, 'literal.number.integer.hex', 'integer.hex'>
-	| JavaMap['nodes']['literal.number.integer.hex']
+	| NodeInput<JavaMap, 'literal.number.integer.hex'>
 	| BuildInput<JavaMap, 'literal.number.integer.octal'>
 	| TailInput<JavaMap, 'literal.number.integer.octal', 'octal'>
-	| JavaMap['nodes']['literal.number.integer.octal']
+	| NodeInput<JavaMap, 'literal.number.integer.octal'>
 	| ArmInput<BuildInput<JavaMap, 'literal.string'>, literal_string$Slots>
 	| ArmInput<TailInput<JavaMap, 'literal.string', 'string'>, literal_string$Slots>
-	| JavaMap['nodes']['literal.string']
+	| NodeInput<JavaMap, 'literal.string'>
 	| ArmInput<BuildInput<JavaMap, 'literal.string.multiline'>, literal_string_multiline$Slots>
 	| ArmInput<TailInput<JavaMap, 'literal.string.multiline', 'multiline'>, literal_string_multiline$Slots>
-	| JavaMap['nodes']['literal.string.multiline'];
+	| NodeInput<JavaMap, 'literal.string.multiline'>;
 type _I5 =
 	| 'default'
 	| 'this'
@@ -1243,13 +1245,13 @@ type _I5 =
 	| true
 	| ArmInput<BuildInput<JavaMap, 'expression.assignment'>, expression_assignment$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.assignment', 'assignment'>, expression_assignment$Slots>
-	| JavaMap['nodes']['expression.assignment']
+	| NodeInput<JavaMap, 'expression.assignment'>
 	| ArmInput<BuildInput<JavaMap, 'expression.assignment.compound.add'>, expression_assignment_compound_add$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'expression.assignment.compound.add', 'compound.add'>,
 			expression_assignment_compound_add$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.add']
+	| NodeInput<JavaMap, 'expression.assignment.compound.add'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.assignment.compound.bitwise_and'>,
 			expression_assignment_compound_bitwise_and$Slots
@@ -1258,7 +1260,7 @@ type _I5 =
 			TailInput<JavaMap, 'expression.assignment.compound.bitwise_and', 'bitwise_and'>,
 			expression_assignment_compound_bitwise_and$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.bitwise_and']
+	| NodeInput<JavaMap, 'expression.assignment.compound.bitwise_and'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.assignment.compound.bitwise_or'>,
 			expression_assignment_compound_bitwise_or$Slots
@@ -1267,7 +1269,7 @@ type _I5 =
 			TailInput<JavaMap, 'expression.assignment.compound.bitwise_or', 'bitwise_or'>,
 			expression_assignment_compound_bitwise_or$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.bitwise_or']
+	| NodeInput<JavaMap, 'expression.assignment.compound.bitwise_or'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.assignment.compound.bitwise_xor'>,
 			expression_assignment_compound_bitwise_xor$Slots
@@ -1276,19 +1278,19 @@ type _I5 =
 			TailInput<JavaMap, 'expression.assignment.compound.bitwise_xor', 'bitwise_xor'>,
 			expression_assignment_compound_bitwise_xor$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.bitwise_xor']
+	| NodeInput<JavaMap, 'expression.assignment.compound.bitwise_xor'>
 	| ArmInput<BuildInput<JavaMap, 'expression.assignment.compound.divide'>, expression_assignment_compound_divide$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'expression.assignment.compound.divide', 'compound.divide'>,
 			expression_assignment_compound_divide$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.divide']
+	| NodeInput<JavaMap, 'expression.assignment.compound.divide'>
 	| ArmInput<BuildInput<JavaMap, 'expression.assignment.compound.modulo'>, expression_assignment_compound_modulo$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'expression.assignment.compound.modulo', 'compound.modulo'>,
 			expression_assignment_compound_modulo$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.modulo']
+	| NodeInput<JavaMap, 'expression.assignment.compound.modulo'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.assignment.compound.multiply'>,
 			expression_assignment_compound_multiply$Slots
@@ -1297,7 +1299,7 @@ type _I5 =
 			TailInput<JavaMap, 'expression.assignment.compound.multiply', 'compound.multiply'>,
 			expression_assignment_compound_multiply$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.multiply']
+	| NodeInput<JavaMap, 'expression.assignment.compound.multiply'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.assignment.compound.shift_left'>,
 			expression_assignment_compound_shift_left$Slots
@@ -1306,7 +1308,7 @@ type _I5 =
 			TailInput<JavaMap, 'expression.assignment.compound.shift_left', 'shift_left'>,
 			expression_assignment_compound_shift_left$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.shift_left']
+	| NodeInput<JavaMap, 'expression.assignment.compound.shift_left'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.assignment.compound.shift_right'>,
 			expression_assignment_compound_shift_right$Slots
@@ -1315,7 +1317,7 @@ type _I5 =
 			TailInput<JavaMap, 'expression.assignment.compound.shift_right', 'shift_right'>,
 			expression_assignment_compound_shift_right$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.shift_right']
+	| NodeInput<JavaMap, 'expression.assignment.compound.shift_right'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.assignment.compound.shift_right_unsigned'>,
 			expression_assignment_compound_shift_right_unsigned$Slots
@@ -1324,7 +1326,7 @@ type _I5 =
 			TailInput<JavaMap, 'expression.assignment.compound.shift_right_unsigned', 'shift_right_unsigned'>,
 			expression_assignment_compound_shift_right_unsigned$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.shift_right_unsigned']
+	| NodeInput<JavaMap, 'expression.assignment.compound.shift_right_unsigned'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.assignment.compound.subtract'>,
 			expression_assignment_compound_subtract$Slots
@@ -1333,58 +1335,58 @@ type _I5 =
 			TailInput<JavaMap, 'expression.assignment.compound.subtract', 'compound.subtract'>,
 			expression_assignment_compound_subtract$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.subtract']
+	| NodeInput<JavaMap, 'expression.assignment.compound.subtract'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.arithmetic.add'>, expression_binary_arithmetic_add$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'expression.binary.arithmetic.add', 'arithmetic.add'>,
 			expression_binary_arithmetic_add$Slots
 	  >
-	| JavaMap['nodes']['expression.binary.arithmetic.add']
+	| NodeInput<JavaMap, 'expression.binary.arithmetic.add'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.arithmetic.divide'>, expression_binary_arithmetic_divide$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'expression.binary.arithmetic.divide', 'arithmetic.divide'>,
 			expression_binary_arithmetic_divide$Slots
 	  >
-	| JavaMap['nodes']['expression.binary.arithmetic.divide']
+	| NodeInput<JavaMap, 'expression.binary.arithmetic.divide'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.arithmetic.modulo'>, expression_binary_arithmetic_modulo$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'expression.binary.arithmetic.modulo', 'arithmetic.modulo'>,
 			expression_binary_arithmetic_modulo$Slots
 	  >
-	| JavaMap['nodes']['expression.binary.arithmetic.modulo']
+	| NodeInput<JavaMap, 'expression.binary.arithmetic.modulo'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.arithmetic.multiply'>, expression_binary_arithmetic_multiply$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'expression.binary.arithmetic.multiply', 'arithmetic.multiply'>,
 			expression_binary_arithmetic_multiply$Slots
 	  >
-	| JavaMap['nodes']['expression.binary.arithmetic.multiply']
+	| NodeInput<JavaMap, 'expression.binary.arithmetic.multiply'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.arithmetic.subtract'>, expression_binary_arithmetic_subtract$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'expression.binary.arithmetic.subtract', 'arithmetic.subtract'>,
 			expression_binary_arithmetic_subtract$Slots
 	  >
-	| JavaMap['nodes']['expression.binary.arithmetic.subtract']
+	| NodeInput<JavaMap, 'expression.binary.arithmetic.subtract'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.bitwise.and'>, expression_binary_bitwise_and$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.binary.bitwise.and', 'bitwise.and'>, expression_binary_bitwise_and$Slots>
-	| JavaMap['nodes']['expression.binary.bitwise.and']
+	| NodeInput<JavaMap, 'expression.binary.bitwise.and'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.bitwise.or'>, expression_binary_bitwise_or$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.binary.bitwise.or', 'bitwise.or'>, expression_binary_bitwise_or$Slots>
-	| JavaMap['nodes']['expression.binary.bitwise.or']
+	| NodeInput<JavaMap, 'expression.binary.bitwise.or'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.bitwise.xor'>, expression_binary_bitwise_xor$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.binary.bitwise.xor', 'xor'>, expression_binary_bitwise_xor$Slots>
-	| JavaMap['nodes']['expression.binary.bitwise.xor']
+	| NodeInput<JavaMap, 'expression.binary.bitwise.xor'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.comparison.equal'>, expression_binary_comparison_equal$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'expression.binary.comparison.equal', 'equal'>,
 			expression_binary_comparison_equal$Slots
 	  >
-	| JavaMap['nodes']['expression.binary.comparison.equal']
+	| NodeInput<JavaMap, 'expression.binary.comparison.equal'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.comparison.greater'>, expression_binary_comparison_greater$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'expression.binary.comparison.greater', 'greater'>,
 			expression_binary_comparison_greater$Slots
 	  >
-	| JavaMap['nodes']['expression.binary.comparison.greater']
+	| NodeInput<JavaMap, 'expression.binary.comparison.greater'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.binary.comparison.greater_equal'>,
 			expression_binary_comparison_greater_equal$Slots
@@ -1393,10 +1395,10 @@ type _I5 =
 			TailInput<JavaMap, 'expression.binary.comparison.greater_equal', 'greater_equal'>,
 			expression_binary_comparison_greater_equal$Slots
 	  >
-	| JavaMap['nodes']['expression.binary.comparison.greater_equal']
+	| NodeInput<JavaMap, 'expression.binary.comparison.greater_equal'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.comparison.less'>, expression_binary_comparison_less$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.binary.comparison.less', 'less'>, expression_binary_comparison_less$Slots>
-	| JavaMap['nodes']['expression.binary.comparison.less']
+	| NodeInput<JavaMap, 'expression.binary.comparison.less'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.binary.comparison.less_equal'>,
 			expression_binary_comparison_less_equal$Slots
@@ -1405,7 +1407,7 @@ type _I5 =
 			TailInput<JavaMap, 'expression.binary.comparison.less_equal', 'less_equal'>,
 			expression_binary_comparison_less_equal$Slots
 	  >
-	| JavaMap['nodes']['expression.binary.comparison.less_equal']
+	| NodeInput<JavaMap, 'expression.binary.comparison.less_equal'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.binary.comparison.not_equal'>,
 			expression_binary_comparison_not_equal$Slots
@@ -1414,13 +1416,13 @@ type _I5 =
 			TailInput<JavaMap, 'expression.binary.comparison.not_equal', 'not_equal'>,
 			expression_binary_comparison_not_equal$Slots
 	  >
-	| JavaMap['nodes']['expression.binary.comparison.not_equal']
+	| NodeInput<JavaMap, 'expression.binary.comparison.not_equal'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.logical.and'>, expression_binary_logical_and$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.binary.logical.and', 'logical.and'>, expression_binary_logical_and$Slots>
-	| JavaMap['nodes']['expression.binary.logical.and']
+	| NodeInput<JavaMap, 'expression.binary.logical.and'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.logical.or'>, expression_binary_logical_or$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.binary.logical.or', 'logical.or'>, expression_binary_logical_or$Slots>
-	| JavaMap['nodes']['expression.binary.logical.or']
+	| NodeInput<JavaMap, 'expression.binary.logical.or'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.binary.membership.instanceof'>,
 			expression_binary_membership_instanceof$Slots
@@ -1429,13 +1431,13 @@ type _I5 =
 			TailInput<JavaMap, 'expression.binary.membership.instanceof', 'instanceof'>,
 			expression_binary_membership_instanceof$Slots
 	  >
-	| JavaMap['nodes']['expression.binary.membership.instanceof']
+	| NodeInput<JavaMap, 'expression.binary.membership.instanceof'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.shift.left'>, expression_binary_shift_left$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.binary.shift.left', 'left'>, expression_binary_shift_left$Slots>
-	| JavaMap['nodes']['expression.binary.shift.left']
+	| NodeInput<JavaMap, 'expression.binary.shift.left'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.shift.right'>, expression_binary_shift_right$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.binary.shift.right', 'right'>, expression_binary_shift_right$Slots>
-	| JavaMap['nodes']['expression.binary.shift.right']
+	| NodeInput<JavaMap, 'expression.binary.shift.right'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.binary.shift.right_unsigned'>,
 			expression_binary_shift_right_unsigned$Slots
@@ -1444,24 +1446,24 @@ type _I5 =
 			TailInput<JavaMap, 'expression.binary.shift.right_unsigned', 'right_unsigned'>,
 			expression_binary_shift_right_unsigned$Slots
 	  >
-	| JavaMap['nodes']['expression.binary.shift.right_unsigned']
+	| NodeInput<JavaMap, 'expression.binary.shift.right_unsigned'>
 	| ArmInput<BuildInput<JavaMap, 'expression.call', 'method_invocation'>, expression_call$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.call', 'call', 'method_invocation'>, expression_call$Slots>
-	| JavaMap['nodes']['expression.call']
+	| NodeInput<JavaMap, 'expression.call'>
 	| ArmInput<BuildInput<JavaMap, 'expression.call.construct'>, expression_call_construct$Slots>
-	| JavaMap['nodes']['expression.call.construct']
+	| NodeInput<JavaMap, 'expression.call.construct'>
 	| ArmInput<BuildInput<JavaMap, 'expression.call.member', 'method_invocation'>, expression_call_member$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'expression.call.member', 'call.member', 'method_invocation'>,
 			expression_call_member$Slots
 	  >
-	| JavaMap['nodes']['expression.call.member']
+	| NodeInput<JavaMap, 'expression.call.member'>
 	| ArmInput<BuildInput<JavaMap, 'expression.call.template'>, expression_call_template$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.call.template', 'template'>, expression_call_template$Slots>
-	| JavaMap['nodes']['expression.call.template']
+	| NodeInput<JavaMap, 'expression.call.template'>
 	| ArmInput<BuildInput<JavaMap, 'expression.cast'>, expression_cast$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.cast', 'cast'>, expression_cast$Slots>
-	| JavaMap['nodes']['expression.cast']
+	| NodeInput<JavaMap, 'expression.cast'>
 	| ArmInput<
 			BuildInput<
 				JavaMap,
@@ -1496,119 +1498,119 @@ type _I5 =
 			>,
 			expression_collection_list$324$Slots
 	  >
-	| JavaMap['nodes']['expression.collection.list']
+	| NodeInput<JavaMap, 'expression.collection.list'>
 	| ArmInput<BuildInput<JavaMap, 'expression.conditional'>, expression_conditional$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.conditional', 'conditional'>, expression_conditional$Slots>
-	| JavaMap['nodes']['expression.conditional']
+	| NodeInput<JavaMap, 'expression.conditional'>
 	| ArmInput<BuildInput<JavaMap, 'expression.lambda'>, expression_lambda$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
-	| JavaMap['nodes']['expression.lambda']
+	| NodeInput<JavaMap, 'expression.lambda'>
 	| ArmInput<BuildInput<JavaMap, 'expression.member', 'field_access' | 'qualified_this'>, expression_member$Slots>
 	| ArmInput<BuildInput<JavaMap, 'expression.member', 'field_access' | 'qualified_this'>, expression_member$321$Slots>
-	| JavaMap['nodes']['expression.member']
+	| NodeInput<JavaMap, 'expression.member'>
 	| ArmInput<BuildInput<JavaMap, 'expression.member_reference'>, expression_member_reference$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.member_reference', 'member_reference'>, expression_member_reference$Slots>
-	| JavaMap['nodes']['expression.member_reference']
+	| NodeInput<JavaMap, 'expression.member_reference'>
 	| ArmInput<BuildInput<JavaMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
-	| JavaMap['nodes']['expression.parenthesized']
+	| NodeInput<JavaMap, 'expression.parenthesized'>
 	| ArmInput<BuildInput<JavaMap, 'expression.subscript'>, expression_subscript$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
-	| JavaMap['nodes']['expression.subscript']
+	| NodeInput<JavaMap, 'expression.subscript'>
 	| ArmInput<BuildInput<JavaMap, 'expression.switch'>, expression_switch$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.switch', 'switch'>, expression_switch$Slots>
-	| JavaMap['nodes']['expression.switch']
+	| NodeInput<JavaMap, 'expression.switch'>
 	| ArmInput<BuildInput<JavaMap, 'expression.unary.bitwise_not'>, expression_unary_bitwise_not$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.unary.bitwise_not', 'bitwise_not'>, expression_unary_bitwise_not$Slots>
-	| JavaMap['nodes']['expression.unary.bitwise_not']
+	| NodeInput<JavaMap, 'expression.unary.bitwise_not'>
 	| ArmInput<BuildInput<JavaMap, 'expression.unary.negation'>, expression_unary_negation$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.unary.negation', 'negation'>, expression_unary_negation$Slots>
-	| JavaMap['nodes']['expression.unary.negation']
+	| NodeInput<JavaMap, 'expression.unary.negation'>
 	| ArmInput<BuildInput<JavaMap, 'expression.unary.not'>, expression_unary_not$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.unary.not', 'not'>, expression_unary_not$Slots>
-	| JavaMap['nodes']['expression.unary.not']
+	| NodeInput<JavaMap, 'expression.unary.not'>
 	| ArmInput<BuildInput<JavaMap, 'expression.unary.plus'>, expression_unary_plus$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.unary.plus', 'plus'>, expression_unary_plus$Slots>
-	| JavaMap['nodes']['expression.unary.plus']
+	| NodeInput<JavaMap, 'expression.unary.plus'>
 	| ArmInput<BuildInput<JavaMap, 'expression.update.decrement'>, expression_update_decrement$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.update.decrement', 'decrement'>, expression_update_decrement$Slots>
-	| JavaMap['nodes']['expression.update.decrement']
+	| NodeInput<JavaMap, 'expression.update.decrement'>
 	| ArmInput<BuildInput<JavaMap, 'expression.update.increment'>, expression_update_increment$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.update.increment', 'increment'>, expression_update_increment$Slots>
-	| JavaMap['nodes']['expression.update.increment']
+	| NodeInput<JavaMap, 'expression.update.increment'>
 	| BuildInput<JavaMap, 'identifier.simple'>
 	| TailInput<JavaMap, 'identifier.simple', 'simple' | 'identifier'>
-	| JavaMap['nodes']['identifier.simple']
+	| NodeInput<JavaMap, 'identifier.simple'>
 	| BuildInput<JavaMap, 'literal.boolean.false'>
 	| TailInput<JavaMap, 'literal.boolean.false', 'false'>
-	| JavaMap['nodes']['literal.boolean.false']
+	| NodeInput<JavaMap, 'literal.boolean.false'>
 	| BuildInput<JavaMap, 'literal.boolean.true'>
 	| TailInput<JavaMap, 'literal.boolean.true', 'true'>
-	| JavaMap['nodes']['literal.boolean.true']
-	| BuildInput<JavaMap, 'literal.character'>
-	| TailInput<JavaMap, 'literal.character', 'character'>
-	| JavaMap['nodes']['literal.character']
+	| NodeInput<JavaMap, 'literal.boolean.true'>
+	| ArmInput<BuildInput<JavaMap, 'literal.character'>, literal_character$Slots>
+	| ArmInput<TailInput<JavaMap, 'literal.character', 'character'>, literal_character$Slots>
+	| NodeInput<JavaMap, 'literal.character'>
 	| ArmInput<BuildInput<JavaMap, 'literal.class'>, literal_class$Slots>
 	| ArmInput<TailInput<JavaMap, 'literal.class', 'class'>, literal_class$Slots>
-	| JavaMap['nodes']['literal.class']
+	| NodeInput<JavaMap, 'literal.class'>
 	| BuildInput<JavaMap, 'literal.null'>
 	| TailInput<JavaMap, 'literal.null', 'null'>
-	| JavaMap['nodes']['literal.null']
+	| NodeInput<JavaMap, 'literal.null'>
 	| BuildInput<JavaMap, 'literal.number.float'>
 	| TailInput<JavaMap, 'literal.number.float', 'float'>
-	| JavaMap['nodes']['literal.number.float']
+	| NodeInput<JavaMap, 'literal.number.float'>
 	| BuildInput<JavaMap, 'literal.number.float.hex'>
 	| TailInput<JavaMap, 'literal.number.float.hex', 'float.hex'>
-	| JavaMap['nodes']['literal.number.float.hex']
+	| NodeInput<JavaMap, 'literal.number.float.hex'>
 	| BuildInput<JavaMap, 'literal.number.float.leading_point'>
 	| TailInput<JavaMap, 'literal.number.float.leading_point', 'leading_point'>
-	| JavaMap['nodes']['literal.number.float.leading_point']
+	| NodeInput<JavaMap, 'literal.number.float.leading_point'>
 	| BuildInput<JavaMap, 'literal.number.float.scientific'>
 	| TailInput<JavaMap, 'literal.number.float.scientific', 'scientific'>
-	| JavaMap['nodes']['literal.number.float.scientific']
+	| NodeInput<JavaMap, 'literal.number.float.scientific'>
 	| BuildInput<JavaMap, 'literal.number.integer'>
 	| TailInput<JavaMap, 'literal.number.integer', 'integer'>
-	| JavaMap['nodes']['literal.number.integer']
+	| NodeInput<JavaMap, 'literal.number.integer'>
 	| BuildInput<JavaMap, 'literal.number.integer.binary'>
 	| TailInput<JavaMap, 'literal.number.integer.binary', 'binary'>
-	| JavaMap['nodes']['literal.number.integer.binary']
+	| NodeInput<JavaMap, 'literal.number.integer.binary'>
 	| BuildInput<JavaMap, 'literal.number.integer.hex'>
 	| TailInput<JavaMap, 'literal.number.integer.hex', 'integer.hex'>
-	| JavaMap['nodes']['literal.number.integer.hex']
+	| NodeInput<JavaMap, 'literal.number.integer.hex'>
 	| BuildInput<JavaMap, 'literal.number.integer.octal'>
 	| TailInput<JavaMap, 'literal.number.integer.octal', 'octal'>
-	| JavaMap['nodes']['literal.number.integer.octal']
+	| NodeInput<JavaMap, 'literal.number.integer.octal'>
 	| ArmInput<BuildInput<JavaMap, 'literal.string'>, literal_string$Slots>
 	| ArmInput<TailInput<JavaMap, 'literal.string', 'string'>, literal_string$Slots>
-	| JavaMap['nodes']['literal.string']
+	| NodeInput<JavaMap, 'literal.string'>
 	| ArmInput<BuildInput<JavaMap, 'literal.string.multiline'>, literal_string_multiline$Slots>
 	| ArmInput<TailInput<JavaMap, 'literal.string.multiline', 'multiline'>, literal_string_multiline$Slots>
-	| JavaMap['nodes']['literal.string.multiline']
+	| NodeInput<JavaMap, 'literal.string.multiline'>
 	| ArmInput<BuildInput<JavaMap, 'pattern.declaration.variable'>, pattern_declaration_variable$Slots>
 	| ArmInput<TailInput<JavaMap, 'pattern.declaration.variable', 'variable'>, pattern_declaration_variable$Slots>
-	| JavaMap['nodes']['pattern.declaration.variable']
+	| NodeInput<JavaMap, 'pattern.declaration.variable'>
 	| ArmInput<BuildInput<JavaMap, 'pattern.declaration.variable.constant'>, pattern_declaration_variable_constant$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'pattern.declaration.variable.constant', 'constant'>,
 			pattern_declaration_variable_constant$Slots
 	  >
-	| JavaMap['nodes']['pattern.declaration.variable.constant']
+	| NodeInput<JavaMap, 'pattern.declaration.variable.constant'>
 	| ArmInput<BuildInput<JavaMap, 'pattern.expression.call.construct'>, pattern_expression_call_construct$Slots>
-	| JavaMap['nodes']['pattern.expression.call.construct'];
+	| NodeInput<JavaMap, 'pattern.expression.call.construct'>;
 type _I6 =
 	| ';'
 	| Text<JavaMap, 'statement.empty'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.module'>, declaration_module$Slots>
-	| JavaMap['nodes']['declaration.module']
+	| NodeInput<JavaMap, 'declaration.module'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.type.class'>, declaration_type_class$Slots>
 	| ArmInput<TailInput<JavaMap, 'declaration.type.class', 'class'>, declaration_type_class$Slots>
-	| JavaMap['nodes']['declaration.type.class']
+	| NodeInput<JavaMap, 'declaration.type.class'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.type.class.private'>, declaration_type_class_private$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'declaration.type.class.private', 'class.private'>,
 			declaration_type_class_private$Slots
 	  >
-	| JavaMap['nodes']['declaration.type.class.private']
+	| NodeInput<JavaMap, 'declaration.type.class.private'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.type.class.protected.internal'>,
 			declaration_type_class_protected_internal$Slots
@@ -1617,19 +1619,19 @@ type _I6 =
 			TailInput<JavaMap, 'declaration.type.class.protected.internal', 'class.protected.internal'>,
 			declaration_type_class_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.type.class.protected.internal']
+	| NodeInput<JavaMap, 'declaration.type.class.protected.internal'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.type.class.public'>, declaration_type_class_public$Slots>
 	| ArmInput<TailInput<JavaMap, 'declaration.type.class.public', 'class.public'>, declaration_type_class_public$Slots>
-	| JavaMap['nodes']['declaration.type.class.public']
+	| NodeInput<JavaMap, 'declaration.type.class.public'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.type.class.record'>, declaration_type_class_record$Slots>
 	| ArmInput<TailInput<JavaMap, 'declaration.type.class.record', 'record'>, declaration_type_class_record$Slots>
-	| JavaMap['nodes']['declaration.type.class.record']
+	| NodeInput<JavaMap, 'declaration.type.class.record'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.type.class.record.private'>, declaration_type_class_record_private$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'declaration.type.class.record.private', 'record.private'>,
 			declaration_type_class_record_private$Slots
 	  >
-	| JavaMap['nodes']['declaration.type.class.record.private']
+	| NodeInput<JavaMap, 'declaration.type.class.record.private'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.type.class.record.protected.internal'>,
 			declaration_type_class_record_protected_internal$Slots
@@ -1638,19 +1640,19 @@ type _I6 =
 			TailInput<JavaMap, 'declaration.type.class.record.protected.internal', 'record.protected.internal'>,
 			declaration_type_class_record_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.type.class.record.protected.internal']
+	| NodeInput<JavaMap, 'declaration.type.class.record.protected.internal'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.type.class.record.public'>, declaration_type_class_record_public$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'declaration.type.class.record.public', 'record.public'>,
 			declaration_type_class_record_public$Slots
 	  >
-	| JavaMap['nodes']['declaration.type.class.record.public']
+	| NodeInput<JavaMap, 'declaration.type.class.record.public'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.type.enum'>, declaration_type_enum$Slots>
 	| ArmInput<TailInput<JavaMap, 'declaration.type.enum', 'enum'>, declaration_type_enum$Slots>
-	| JavaMap['nodes']['declaration.type.enum']
+	| NodeInput<JavaMap, 'declaration.type.enum'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.type.enum.private'>, declaration_type_enum_private$Slots>
 	| ArmInput<TailInput<JavaMap, 'declaration.type.enum.private', 'enum.private'>, declaration_type_enum_private$Slots>
-	| JavaMap['nodes']['declaration.type.enum.private']
+	| NodeInput<JavaMap, 'declaration.type.enum.private'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.type.enum.protected.internal'>,
 			declaration_type_enum_protected_internal$Slots
@@ -1659,19 +1661,19 @@ type _I6 =
 			TailInput<JavaMap, 'declaration.type.enum.protected.internal', 'enum.protected.internal'>,
 			declaration_type_enum_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.type.enum.protected.internal']
+	| NodeInput<JavaMap, 'declaration.type.enum.protected.internal'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.type.enum.public'>, declaration_type_enum_public$Slots>
 	| ArmInput<TailInput<JavaMap, 'declaration.type.enum.public', 'enum.public'>, declaration_type_enum_public$Slots>
-	| JavaMap['nodes']['declaration.type.enum.public']
+	| NodeInput<JavaMap, 'declaration.type.enum.public'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.type.interface'>, declaration_type_interface$Slots>
 	| ArmInput<TailInput<JavaMap, 'declaration.type.interface', 'interface'>, declaration_type_interface$Slots>
-	| JavaMap['nodes']['declaration.type.interface']
+	| NodeInput<JavaMap, 'declaration.type.interface'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.type.interface.annotation'>, declaration_type_interface_annotation$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'declaration.type.interface.annotation', 'annotation'>,
 			declaration_type_interface_annotation$Slots
 	  >
-	| JavaMap['nodes']['declaration.type.interface.annotation']
+	| NodeInput<JavaMap, 'declaration.type.interface.annotation'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.type.interface.annotation.private'>,
 			declaration_type_interface_annotation_private$Slots
@@ -1680,7 +1682,7 @@ type _I6 =
 			TailInput<JavaMap, 'declaration.type.interface.annotation.private', 'annotation.private'>,
 			declaration_type_interface_annotation_private$Slots
 	  >
-	| JavaMap['nodes']['declaration.type.interface.annotation.private']
+	| NodeInput<JavaMap, 'declaration.type.interface.annotation.private'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.type.interface.annotation.protected.internal'>,
 			declaration_type_interface_annotation_protected_internal$Slots
@@ -1689,7 +1691,7 @@ type _I6 =
 			TailInput<JavaMap, 'declaration.type.interface.annotation.protected.internal', 'annotation.protected.internal'>,
 			declaration_type_interface_annotation_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.type.interface.annotation.protected.internal']
+	| NodeInput<JavaMap, 'declaration.type.interface.annotation.protected.internal'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.type.interface.annotation.public'>,
 			declaration_type_interface_annotation_public$Slots
@@ -1698,13 +1700,13 @@ type _I6 =
 			TailInput<JavaMap, 'declaration.type.interface.annotation.public', 'annotation.public'>,
 			declaration_type_interface_annotation_public$Slots
 	  >
-	| JavaMap['nodes']['declaration.type.interface.annotation.public']
+	| NodeInput<JavaMap, 'declaration.type.interface.annotation.public'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.type.interface.private'>, declaration_type_interface_private$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'declaration.type.interface.private', 'interface.private'>,
 			declaration_type_interface_private$Slots
 	  >
-	| JavaMap['nodes']['declaration.type.interface.private']
+	| NodeInput<JavaMap, 'declaration.type.interface.private'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.type.interface.protected.internal'>,
 			declaration_type_interface_protected_internal$Slots
@@ -1713,19 +1715,19 @@ type _I6 =
 			TailInput<JavaMap, 'declaration.type.interface.protected.internal', 'interface.protected.internal'>,
 			declaration_type_interface_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.type.interface.protected.internal']
+	| NodeInput<JavaMap, 'declaration.type.interface.protected.internal'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.type.interface.public'>, declaration_type_interface_public$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'declaration.type.interface.public', 'interface.public'>,
 			declaration_type_interface_public$Slots
 	  >
-	| JavaMap['nodes']['declaration.type.interface.public']
+	| NodeInput<JavaMap, 'declaration.type.interface.public'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.variable', 'local_variable_declaration'>, declaration_variable$295$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'declaration.variable', 'variable', 'local_variable_declaration'>,
 			declaration_variable$295$Slots
 	  >
-	| JavaMap['nodes']['declaration.variable']
+	| NodeInput<JavaMap, 'declaration.variable'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.variable.constant', 'local_variable_declaration'>,
 			declaration_variable_constant$295$Slots
@@ -1734,13 +1736,13 @@ type _I6 =
 			TailInput<JavaMap, 'declaration.variable.constant', 'constant', 'local_variable_declaration'>,
 			declaration_variable_constant$295$Slots
 	  >
-	| JavaMap['nodes']['declaration.variable.constant']
+	| NodeInput<JavaMap, 'declaration.variable.constant'>
 	| ArmInput<BuildInput<JavaMap, 'expression.assignment'>, expression_assignment$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.assignment', 'assignment'>, expression_assignment$Slots>
-	| JavaMap['nodes']['expression.assignment']
+	| NodeInput<JavaMap, 'expression.assignment'>
 	| ArmInput<BuildInput<JavaMap, 'expression.assignment.compound.add'>, expression_assignment_compound_add$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.assignment.compound.add', 'add'>, expression_assignment_compound_add$Slots>
-	| JavaMap['nodes']['expression.assignment.compound.add']
+	| NodeInput<JavaMap, 'expression.assignment.compound.add'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.assignment.compound.bitwise_and'>,
 			expression_assignment_compound_bitwise_and$Slots
@@ -1749,7 +1751,7 @@ type _I6 =
 			TailInput<JavaMap, 'expression.assignment.compound.bitwise_and', 'bitwise_and'>,
 			expression_assignment_compound_bitwise_and$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.bitwise_and']
+	| NodeInput<JavaMap, 'expression.assignment.compound.bitwise_and'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.assignment.compound.bitwise_or'>,
 			expression_assignment_compound_bitwise_or$Slots
@@ -1758,7 +1760,7 @@ type _I6 =
 			TailInput<JavaMap, 'expression.assignment.compound.bitwise_or', 'bitwise_or'>,
 			expression_assignment_compound_bitwise_or$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.bitwise_or']
+	| NodeInput<JavaMap, 'expression.assignment.compound.bitwise_or'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.assignment.compound.bitwise_xor'>,
 			expression_assignment_compound_bitwise_xor$Slots
@@ -1767,19 +1769,19 @@ type _I6 =
 			TailInput<JavaMap, 'expression.assignment.compound.bitwise_xor', 'bitwise_xor'>,
 			expression_assignment_compound_bitwise_xor$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.bitwise_xor']
+	| NodeInput<JavaMap, 'expression.assignment.compound.bitwise_xor'>
 	| ArmInput<BuildInput<JavaMap, 'expression.assignment.compound.divide'>, expression_assignment_compound_divide$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'expression.assignment.compound.divide', 'divide'>,
 			expression_assignment_compound_divide$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.divide']
+	| NodeInput<JavaMap, 'expression.assignment.compound.divide'>
 	| ArmInput<BuildInput<JavaMap, 'expression.assignment.compound.modulo'>, expression_assignment_compound_modulo$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'expression.assignment.compound.modulo', 'modulo'>,
 			expression_assignment_compound_modulo$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.modulo']
+	| NodeInput<JavaMap, 'expression.assignment.compound.modulo'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.assignment.compound.multiply'>,
 			expression_assignment_compound_multiply$Slots
@@ -1788,7 +1790,7 @@ type _I6 =
 			TailInput<JavaMap, 'expression.assignment.compound.multiply', 'multiply'>,
 			expression_assignment_compound_multiply$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.multiply']
+	| NodeInput<JavaMap, 'expression.assignment.compound.multiply'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.assignment.compound.shift_left'>,
 			expression_assignment_compound_shift_left$Slots
@@ -1797,7 +1799,7 @@ type _I6 =
 			TailInput<JavaMap, 'expression.assignment.compound.shift_left', 'shift_left'>,
 			expression_assignment_compound_shift_left$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.shift_left']
+	| NodeInput<JavaMap, 'expression.assignment.compound.shift_left'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.assignment.compound.shift_right'>,
 			expression_assignment_compound_shift_right$Slots
@@ -1806,7 +1808,7 @@ type _I6 =
 			TailInput<JavaMap, 'expression.assignment.compound.shift_right', 'shift_right'>,
 			expression_assignment_compound_shift_right$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.shift_right']
+	| NodeInput<JavaMap, 'expression.assignment.compound.shift_right'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.assignment.compound.shift_right_unsigned'>,
 			expression_assignment_compound_shift_right_unsigned$Slots
@@ -1815,7 +1817,7 @@ type _I6 =
 			TailInput<JavaMap, 'expression.assignment.compound.shift_right_unsigned', 'shift_right_unsigned'>,
 			expression_assignment_compound_shift_right_unsigned$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.shift_right_unsigned']
+	| NodeInput<JavaMap, 'expression.assignment.compound.shift_right_unsigned'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.assignment.compound.subtract'>,
 			expression_assignment_compound_subtract$Slots
@@ -1824,84 +1826,84 @@ type _I6 =
 			TailInput<JavaMap, 'expression.assignment.compound.subtract', 'subtract'>,
 			expression_assignment_compound_subtract$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.subtract']
+	| NodeInput<JavaMap, 'expression.assignment.compound.subtract'>
 	| ArmInput<BuildInput<JavaMap, 'expression.call', 'method_invocation'>, expression_call$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.call', 'call', 'method_invocation'>, expression_call$Slots>
-	| JavaMap['nodes']['expression.call']
+	| NodeInput<JavaMap, 'expression.call'>
 	| ArmInput<BuildInput<JavaMap, 'expression.call.construct'>, expression_call_construct$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.call.construct', 'construct'>, expression_call_construct$Slots>
-	| JavaMap['nodes']['expression.call.construct']
+	| NodeInput<JavaMap, 'expression.call.construct'>
 	| ArmInput<BuildInput<JavaMap, 'expression.call.member', 'method_invocation'>, expression_call_member$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.call.member', 'member', 'method_invocation'>, expression_call_member$Slots>
-	| JavaMap['nodes']['expression.call.member']
+	| NodeInput<JavaMap, 'expression.call.member'>
 	| ArmInput<BuildInput<JavaMap, 'expression.update.decrement'>, expression_update_decrement$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.update.decrement', 'decrement'>, expression_update_decrement$Slots>
-	| JavaMap['nodes']['expression.update.decrement']
+	| NodeInput<JavaMap, 'expression.update.decrement'>
 	| ArmInput<BuildInput<JavaMap, 'expression.update.increment'>, expression_update_increment$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.update.increment', 'increment'>, expression_update_increment$Slots>
-	| JavaMap['nodes']['expression.update.increment']
+	| NodeInput<JavaMap, 'expression.update.increment'>
 	| ArmInput<BuildInput<JavaMap, 'statement.assert'>, statement_assert$Slots>
 	| ArmInput<TailInput<JavaMap, 'statement.assert', 'assert'>, statement_assert$Slots>
-	| JavaMap['nodes']['statement.assert']
+	| NodeInput<JavaMap, 'statement.assert'>
 	| ArmInput<BuildInput<JavaMap, 'statement.block'>, statement_block$Slots>
 	| ArmInput<TailInput<JavaMap, 'statement.block', 'block'>, statement_block$Slots>
-	| JavaMap['nodes']['statement.block']
+	| NodeInput<JavaMap, 'statement.block'>
 	| ArmInput<BuildInput<JavaMap, 'statement.break'>, statement_break$Slots>
 	| ArmInput<TailInput<JavaMap, 'statement.break', 'break'>, statement_break$Slots>
-	| JavaMap['nodes']['statement.break']
+	| NodeInput<JavaMap, 'statement.break'>
 	| BuildInput<JavaMap, 'statement.continue'>
 	| TailInput<JavaMap, 'statement.continue', 'continue'>
-	| JavaMap['nodes']['statement.continue']
+	| NodeInput<JavaMap, 'statement.continue'>
 	| ArmInput<BuildInput<JavaMap, 'statement.if'>, statement_if$Slots>
 	| ArmInput<TailInput<JavaMap, 'statement.if', 'if'>, statement_if$Slots>
-	| JavaMap['nodes']['statement.if']
+	| NodeInput<JavaMap, 'statement.if'>
 	| ArmInput<BuildInput<JavaMap, 'statement.import'>, statement_import$Slots>
 	| ArmInput<TailInput<JavaMap, 'statement.import', 'import'>, statement_import$Slots>
-	| JavaMap['nodes']['statement.import']
+	| NodeInput<JavaMap, 'statement.import'>
 	| ArmInput<BuildInput<JavaMap, 'statement.import.module'>, statement_import_module$Slots>
 	| ArmInput<TailInput<JavaMap, 'statement.import.module', 'import.module'>, statement_import_module$Slots>
-	| JavaMap['nodes']['statement.import.module']
+	| NodeInput<JavaMap, 'statement.import.module'>
 	| ArmInput<BuildInput<JavaMap, 'statement.labeled'>, statement_labeled$Slots>
 	| ArmInput<TailInput<JavaMap, 'statement.labeled', 'labeled'>, statement_labeled$Slots>
-	| JavaMap['nodes']['statement.labeled']
+	| NodeInput<JavaMap, 'statement.labeled'>
 	| ArmInput<BuildInput<JavaMap, 'statement.lock'>, statement_lock$Slots>
 	| ArmInput<TailInput<JavaMap, 'statement.lock', 'lock'>, statement_lock$Slots>
-	| JavaMap['nodes']['statement.lock']
+	| NodeInput<JavaMap, 'statement.lock'>
 	| ArmInput<BuildInput<JavaMap, 'statement.loop.counted'>, statement_loop_counted$Slots>
 	| ArmInput<TailInput<JavaMap, 'statement.loop.counted', 'counted'>, statement_loop_counted$Slots>
-	| JavaMap['nodes']['statement.loop.counted']
+	| NodeInput<JavaMap, 'statement.loop.counted'>
 	| ArmInput<BuildInput<JavaMap, 'statement.loop.do_while'>, statement_loop_do_while$Slots>
 	| ArmInput<TailInput<JavaMap, 'statement.loop.do_while', 'do_while'>, statement_loop_do_while$Slots>
-	| JavaMap['nodes']['statement.loop.do_while']
+	| NodeInput<JavaMap, 'statement.loop.do_while'>
 	| ArmInput<BuildInput<JavaMap, 'statement.loop.for_each'>, statement_loop_for_each$Slots>
 	| ArmInput<TailInput<JavaMap, 'statement.loop.for_each', 'for_each'>, statement_loop_for_each$Slots>
-	| JavaMap['nodes']['statement.loop.for_each']
+	| NodeInput<JavaMap, 'statement.loop.for_each'>
 	| ArmInput<BuildInput<JavaMap, 'statement.loop.while'>, statement_loop_while$Slots>
 	| ArmInput<TailInput<JavaMap, 'statement.loop.while', 'while'>, statement_loop_while$Slots>
-	| JavaMap['nodes']['statement.loop.while']
+	| NodeInput<JavaMap, 'statement.loop.while'>
 	| ArmInput<BuildInput<JavaMap, 'statement.resource'>, statement_resource$Slots>
 	| ArmInput<TailInput<JavaMap, 'statement.resource', 'resource'>, statement_resource$Slots>
-	| JavaMap['nodes']['statement.resource']
+	| NodeInput<JavaMap, 'statement.resource'>
 	| ArmInput<BuildInput<JavaMap, 'statement.return'>, statement_return$Slots>
 	| ArmInput<TailInput<JavaMap, 'statement.return', 'return'>, statement_return$Slots>
-	| JavaMap['nodes']['statement.return']
+	| NodeInput<JavaMap, 'statement.return'>
 	| ArmInput<BuildInput<JavaMap, 'statement.switch'>, statement_switch$Slots>
 	| ArmInput<TailInput<JavaMap, 'statement.switch', 'switch'>, statement_switch$Slots>
-	| JavaMap['nodes']['statement.switch']
+	| NodeInput<JavaMap, 'statement.switch'>
 	| ArmInput<BuildInput<JavaMap, 'statement.throw'>, statement_throw$Slots>
 	| ArmInput<TailInput<JavaMap, 'statement.throw', 'throw'>, statement_throw$Slots>
-	| JavaMap['nodes']['statement.throw']
+	| NodeInput<JavaMap, 'statement.throw'>
 	| ArmInput<BuildInput<JavaMap, 'statement.try'>, statement_try$Slots>
 	| ArmInput<TailInput<JavaMap, 'statement.try', 'try'>, statement_try$Slots>
-	| JavaMap['nodes']['statement.try'];
-type _I7 = ArmInput<PathInput<JavaMap, 'attribute'>, attribute$Slots> | JavaMap['nodes']['attribute'];
+	| NodeInput<JavaMap, 'statement.try'>;
+type _I7 = ArmInput<PathInput<JavaMap, 'attribute'>, attribute$Slots> | NodeInput<JavaMap, 'attribute'>;
 type _I8 =
 	| '_'
 	| Text<JavaMap, 'identifier.simple'>
 	| Text<JavaMap, 'pattern.wildcard'>
 	| BuildInput<JavaMap, 'identifier.simple'>
 	| TailInput<JavaMap, 'identifier.simple', 'simple' | 'identifier'>
-	| JavaMap['nodes']['identifier.simple'];
+	| NodeInput<JavaMap, 'identifier.simple'>;
 type _I9 =
 	| 'boolean'
 	| 'byte'
@@ -1922,22 +1924,22 @@ type _I9 =
 	| Text<JavaMap, 'type.primitive.integral.int8'>
 	| ArmInput<BuildInput<JavaMap, 'identifier.qualified'>, identifier_qualified$283$Slots>
 	| ArmInput<TailInput<JavaMap, 'identifier.qualified', 'qualified'>, identifier_qualified$283$Slots>
-	| JavaMap['nodes']['identifier.qualified']
+	| NodeInput<JavaMap, 'identifier.qualified'>
 	| BuildInput<JavaMap, 'identifier.simple'>
 	| TailInput<JavaMap, 'identifier.simple', 'simple' | 'identifier'>
-	| JavaMap['nodes']['identifier.simple']
+	| NodeInput<JavaMap, 'identifier.simple'>
 	| ArmInput<BuildInput<JavaMap, 'type.expression.binary.logical.or'>, type_expression_binary_logical_or$Slots>
 	| ArmInput<TailInput<JavaMap, 'type.expression.binary.logical.or', 'or'>, type_expression_binary_logical_or$Slots>
-	| JavaMap['nodes']['type.expression.binary.logical.or']
+	| NodeInput<JavaMap, 'type.expression.binary.logical.or'>
 	| ArmInput<BuildInput<JavaMap, 'type.expression.collection.list'>, type_expression_collection_list$Slots>
 	| ArmInput<TailInput<JavaMap, 'type.expression.collection.list', 'list'>, type_expression_collection_list$Slots>
-	| JavaMap['nodes']['type.expression.collection.list']
+	| NodeInput<JavaMap, 'type.expression.collection.list'>
 	| ArmInput<BuildInput<JavaMap, 'type.expression.instantiation'>, type_expression_instantiation$Slots>
 	| ArmInput<TailInput<JavaMap, 'type.expression.instantiation', 'instantiation'>, type_expression_instantiation$Slots>
-	| JavaMap['nodes']['type.expression.instantiation'];
+	| NodeInput<JavaMap, 'type.expression.instantiation'>;
 type _I10 =
 	| ArmInput<PathInput<JavaMap, 'declaration.variable', never, 'variable_declarator'>, declaration_variable$277$Slots>
-	| JavaMap['nodes']['declaration.variable'];
+	| NodeInput<JavaMap, 'declaration.variable'>;
 type _I11 =
 	| 'boolean'
 	| 'byte'
@@ -1958,29 +1960,29 @@ type _I11 =
 	| Text<JavaMap, 'type.primitive.integral.int8'>
 	| ArmInput<BuildInput<JavaMap, 'identifier.qualified'>, identifier_qualified$283$Slots>
 	| ArmInput<TailInput<JavaMap, 'identifier.qualified', 'qualified'>, identifier_qualified$283$Slots>
-	| JavaMap['nodes']['identifier.qualified']
+	| NodeInput<JavaMap, 'identifier.qualified'>
 	| BuildInput<JavaMap, 'identifier.simple'>
 	| TailInput<JavaMap, 'identifier.simple', 'simple' | 'identifier'>
-	| JavaMap['nodes']['identifier.simple']
+	| NodeInput<JavaMap, 'identifier.simple'>
 	| ArmInput<BuildInput<JavaMap, 'type.expression.collection.list'>, type_expression_collection_list$Slots>
 	| ArmInput<TailInput<JavaMap, 'type.expression.collection.list', 'list'>, type_expression_collection_list$Slots>
-	| JavaMap['nodes']['type.expression.collection.list']
+	| NodeInput<JavaMap, 'type.expression.collection.list'>
 	| ArmInput<BuildInput<JavaMap, 'type.expression.instantiation'>, type_expression_instantiation$Slots>
 	| ArmInput<TailInput<JavaMap, 'type.expression.instantiation', 'instantiation'>, type_expression_instantiation$Slots>
-	| JavaMap['nodes']['type.expression.instantiation'];
+	| NodeInput<JavaMap, 'type.expression.instantiation'>;
 type _I12 =
 	| ArmInput<BuildInput<JavaMap, 'declaration.parameter'>, declaration_parameter$Slots>
 	| ArmInput<TailInput<JavaMap, 'declaration.parameter', 'parameter'>, declaration_parameter$Slots>
-	| JavaMap['nodes']['declaration.parameter']
+	| NodeInput<JavaMap, 'declaration.parameter'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.parameter.constant'>, declaration_parameter_constant$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'declaration.parameter.constant', 'parameter.constant'>,
 			declaration_parameter_constant$Slots
 	  >
-	| JavaMap['nodes']['declaration.parameter.constant']
+	| NodeInput<JavaMap, 'declaration.parameter.constant'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.parameter.variadic'>, declaration_parameter_variadic$Slots>
 	| ArmInput<TailInput<JavaMap, 'declaration.parameter.variadic', 'variadic'>, declaration_parameter_variadic$Slots>
-	| JavaMap['nodes']['declaration.parameter.variadic']
+	| NodeInput<JavaMap, 'declaration.parameter.variadic'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.parameter.variadic.constant'>,
 			declaration_parameter_variadic_constant$Slots
@@ -1989,24 +1991,24 @@ type _I12 =
 			TailInput<JavaMap, 'declaration.parameter.variadic.constant', 'variadic.constant'>,
 			declaration_parameter_variadic_constant$Slots
 	  >
-	| JavaMap['nodes']['declaration.parameter.variadic.constant'];
+	| NodeInput<JavaMap, 'declaration.parameter.variadic.constant'>;
 type _I13 =
 	| ArmInput<PathInput<JavaMap, 'declaration.parameter.receiver'>, declaration_parameter_receiver$Slots>
-	| JavaMap['nodes']['declaration.parameter.receiver'];
+	| NodeInput<JavaMap, 'declaration.parameter.receiver'>;
 type _I14 =
 	| ';'
 	| Text<JavaMap, 'statement.empty'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.module'>, declaration_module$Slots>
-	| JavaMap['nodes']['declaration.module']
+	| NodeInput<JavaMap, 'declaration.module'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.type.class'>, declaration_type_class$Slots>
 	| ArmInput<TailInput<JavaMap, 'declaration.type.class', 'class'>, declaration_type_class$Slots>
-	| JavaMap['nodes']['declaration.type.class']
+	| NodeInput<JavaMap, 'declaration.type.class'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.type.class.private'>, declaration_type_class_private$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'declaration.type.class.private', 'class.private'>,
 			declaration_type_class_private$Slots
 	  >
-	| JavaMap['nodes']['declaration.type.class.private']
+	| NodeInput<JavaMap, 'declaration.type.class.private'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.type.class.protected.internal'>,
 			declaration_type_class_protected_internal$Slots
@@ -2015,19 +2017,19 @@ type _I14 =
 			TailInput<JavaMap, 'declaration.type.class.protected.internal', 'class.protected.internal'>,
 			declaration_type_class_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.type.class.protected.internal']
+	| NodeInput<JavaMap, 'declaration.type.class.protected.internal'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.type.class.public'>, declaration_type_class_public$Slots>
 	| ArmInput<TailInput<JavaMap, 'declaration.type.class.public', 'class.public'>, declaration_type_class_public$Slots>
-	| JavaMap['nodes']['declaration.type.class.public']
+	| NodeInput<JavaMap, 'declaration.type.class.public'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.type.class.record'>, declaration_type_class_record$Slots>
 	| ArmInput<TailInput<JavaMap, 'declaration.type.class.record', 'record'>, declaration_type_class_record$Slots>
-	| JavaMap['nodes']['declaration.type.class.record']
+	| NodeInput<JavaMap, 'declaration.type.class.record'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.type.class.record.private'>, declaration_type_class_record_private$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'declaration.type.class.record.private', 'record.private'>,
 			declaration_type_class_record_private$Slots
 	  >
-	| JavaMap['nodes']['declaration.type.class.record.private']
+	| NodeInput<JavaMap, 'declaration.type.class.record.private'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.type.class.record.protected.internal'>,
 			declaration_type_class_record_protected_internal$Slots
@@ -2036,19 +2038,19 @@ type _I14 =
 			TailInput<JavaMap, 'declaration.type.class.record.protected.internal', 'record.protected.internal'>,
 			declaration_type_class_record_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.type.class.record.protected.internal']
+	| NodeInput<JavaMap, 'declaration.type.class.record.protected.internal'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.type.class.record.public'>, declaration_type_class_record_public$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'declaration.type.class.record.public', 'record.public'>,
 			declaration_type_class_record_public$Slots
 	  >
-	| JavaMap['nodes']['declaration.type.class.record.public']
+	| NodeInput<JavaMap, 'declaration.type.class.record.public'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.type.enum'>, declaration_type_enum$Slots>
 	| ArmInput<TailInput<JavaMap, 'declaration.type.enum', 'enum'>, declaration_type_enum$Slots>
-	| JavaMap['nodes']['declaration.type.enum']
+	| NodeInput<JavaMap, 'declaration.type.enum'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.type.enum.private'>, declaration_type_enum_private$Slots>
 	| ArmInput<TailInput<JavaMap, 'declaration.type.enum.private', 'enum.private'>, declaration_type_enum_private$Slots>
-	| JavaMap['nodes']['declaration.type.enum.private']
+	| NodeInput<JavaMap, 'declaration.type.enum.private'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.type.enum.protected.internal'>,
 			declaration_type_enum_protected_internal$Slots
@@ -2057,19 +2059,19 @@ type _I14 =
 			TailInput<JavaMap, 'declaration.type.enum.protected.internal', 'enum.protected.internal'>,
 			declaration_type_enum_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.type.enum.protected.internal']
+	| NodeInput<JavaMap, 'declaration.type.enum.protected.internal'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.type.enum.public'>, declaration_type_enum_public$Slots>
 	| ArmInput<TailInput<JavaMap, 'declaration.type.enum.public', 'enum.public'>, declaration_type_enum_public$Slots>
-	| JavaMap['nodes']['declaration.type.enum.public']
+	| NodeInput<JavaMap, 'declaration.type.enum.public'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.type.interface'>, declaration_type_interface$Slots>
 	| ArmInput<TailInput<JavaMap, 'declaration.type.interface', 'interface'>, declaration_type_interface$Slots>
-	| JavaMap['nodes']['declaration.type.interface']
+	| NodeInput<JavaMap, 'declaration.type.interface'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.type.interface.annotation'>, declaration_type_interface_annotation$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'declaration.type.interface.annotation', 'annotation'>,
 			declaration_type_interface_annotation$Slots
 	  >
-	| JavaMap['nodes']['declaration.type.interface.annotation']
+	| NodeInput<JavaMap, 'declaration.type.interface.annotation'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.type.interface.annotation.private'>,
 			declaration_type_interface_annotation_private$Slots
@@ -2078,7 +2080,7 @@ type _I14 =
 			TailInput<JavaMap, 'declaration.type.interface.annotation.private', 'annotation.private'>,
 			declaration_type_interface_annotation_private$Slots
 	  >
-	| JavaMap['nodes']['declaration.type.interface.annotation.private']
+	| NodeInput<JavaMap, 'declaration.type.interface.annotation.private'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.type.interface.annotation.protected.internal'>,
 			declaration_type_interface_annotation_protected_internal$Slots
@@ -2087,7 +2089,7 @@ type _I14 =
 			TailInput<JavaMap, 'declaration.type.interface.annotation.protected.internal', 'annotation.protected.internal'>,
 			declaration_type_interface_annotation_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.type.interface.annotation.protected.internal']
+	| NodeInput<JavaMap, 'declaration.type.interface.annotation.protected.internal'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.type.interface.annotation.public'>,
 			declaration_type_interface_annotation_public$Slots
@@ -2096,13 +2098,13 @@ type _I14 =
 			TailInput<JavaMap, 'declaration.type.interface.annotation.public', 'annotation.public'>,
 			declaration_type_interface_annotation_public$Slots
 	  >
-	| JavaMap['nodes']['declaration.type.interface.annotation.public']
+	| NodeInput<JavaMap, 'declaration.type.interface.annotation.public'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.type.interface.private'>, declaration_type_interface_private$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'declaration.type.interface.private', 'interface.private'>,
 			declaration_type_interface_private$Slots
 	  >
-	| JavaMap['nodes']['declaration.type.interface.private']
+	| NodeInput<JavaMap, 'declaration.type.interface.private'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.type.interface.protected.internal'>,
 			declaration_type_interface_protected_internal$Slots
@@ -2111,19 +2113,19 @@ type _I14 =
 			TailInput<JavaMap, 'declaration.type.interface.protected.internal', 'interface.protected.internal'>,
 			declaration_type_interface_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.type.interface.protected.internal']
+	| NodeInput<JavaMap, 'declaration.type.interface.protected.internal'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.type.interface.public'>, declaration_type_interface_public$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'declaration.type.interface.public', 'interface.public'>,
 			declaration_type_interface_public$Slots
 	  >
-	| JavaMap['nodes']['declaration.type.interface.public']
+	| NodeInput<JavaMap, 'declaration.type.interface.public'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.variable', 'local_variable_declaration'>, declaration_variable$295$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'declaration.variable', 'variable', 'local_variable_declaration'>,
 			declaration_variable$295$Slots
 	  >
-	| JavaMap['nodes']['declaration.variable']
+	| NodeInput<JavaMap, 'declaration.variable'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.variable.constant', 'local_variable_declaration'>,
 			declaration_variable_constant$295$Slots
@@ -2132,13 +2134,13 @@ type _I14 =
 			TailInput<JavaMap, 'declaration.variable.constant', 'constant', 'local_variable_declaration'>,
 			declaration_variable_constant$295$Slots
 	  >
-	| JavaMap['nodes']['declaration.variable.constant']
+	| NodeInput<JavaMap, 'declaration.variable.constant'>
 	| ArmInput<BuildInput<JavaMap, 'expression.assignment'>, expression_assignment$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.assignment', 'assignment'>, expression_assignment$Slots>
-	| JavaMap['nodes']['expression.assignment']
+	| NodeInput<JavaMap, 'expression.assignment'>
 	| ArmInput<BuildInput<JavaMap, 'expression.assignment.compound.add'>, expression_assignment_compound_add$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.assignment.compound.add', 'add'>, expression_assignment_compound_add$Slots>
-	| JavaMap['nodes']['expression.assignment.compound.add']
+	| NodeInput<JavaMap, 'expression.assignment.compound.add'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.assignment.compound.bitwise_and'>,
 			expression_assignment_compound_bitwise_and$Slots
@@ -2147,7 +2149,7 @@ type _I14 =
 			TailInput<JavaMap, 'expression.assignment.compound.bitwise_and', 'bitwise_and'>,
 			expression_assignment_compound_bitwise_and$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.bitwise_and']
+	| NodeInput<JavaMap, 'expression.assignment.compound.bitwise_and'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.assignment.compound.bitwise_or'>,
 			expression_assignment_compound_bitwise_or$Slots
@@ -2156,7 +2158,7 @@ type _I14 =
 			TailInput<JavaMap, 'expression.assignment.compound.bitwise_or', 'bitwise_or'>,
 			expression_assignment_compound_bitwise_or$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.bitwise_or']
+	| NodeInput<JavaMap, 'expression.assignment.compound.bitwise_or'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.assignment.compound.bitwise_xor'>,
 			expression_assignment_compound_bitwise_xor$Slots
@@ -2165,19 +2167,19 @@ type _I14 =
 			TailInput<JavaMap, 'expression.assignment.compound.bitwise_xor', 'bitwise_xor'>,
 			expression_assignment_compound_bitwise_xor$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.bitwise_xor']
+	| NodeInput<JavaMap, 'expression.assignment.compound.bitwise_xor'>
 	| ArmInput<BuildInput<JavaMap, 'expression.assignment.compound.divide'>, expression_assignment_compound_divide$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'expression.assignment.compound.divide', 'divide'>,
 			expression_assignment_compound_divide$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.divide']
+	| NodeInput<JavaMap, 'expression.assignment.compound.divide'>
 	| ArmInput<BuildInput<JavaMap, 'expression.assignment.compound.modulo'>, expression_assignment_compound_modulo$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'expression.assignment.compound.modulo', 'modulo'>,
 			expression_assignment_compound_modulo$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.modulo']
+	| NodeInput<JavaMap, 'expression.assignment.compound.modulo'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.assignment.compound.multiply'>,
 			expression_assignment_compound_multiply$Slots
@@ -2186,7 +2188,7 @@ type _I14 =
 			TailInput<JavaMap, 'expression.assignment.compound.multiply', 'multiply'>,
 			expression_assignment_compound_multiply$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.multiply']
+	| NodeInput<JavaMap, 'expression.assignment.compound.multiply'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.assignment.compound.shift_left'>,
 			expression_assignment_compound_shift_left$Slots
@@ -2195,7 +2197,7 @@ type _I14 =
 			TailInput<JavaMap, 'expression.assignment.compound.shift_left', 'shift_left'>,
 			expression_assignment_compound_shift_left$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.shift_left']
+	| NodeInput<JavaMap, 'expression.assignment.compound.shift_left'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.assignment.compound.shift_right'>,
 			expression_assignment_compound_shift_right$Slots
@@ -2204,7 +2206,7 @@ type _I14 =
 			TailInput<JavaMap, 'expression.assignment.compound.shift_right', 'shift_right'>,
 			expression_assignment_compound_shift_right$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.shift_right']
+	| NodeInput<JavaMap, 'expression.assignment.compound.shift_right'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.assignment.compound.shift_right_unsigned'>,
 			expression_assignment_compound_shift_right_unsigned$Slots
@@ -2213,7 +2215,7 @@ type _I14 =
 			TailInput<JavaMap, 'expression.assignment.compound.shift_right_unsigned', 'shift_right_unsigned'>,
 			expression_assignment_compound_shift_right_unsigned$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.shift_right_unsigned']
+	| NodeInput<JavaMap, 'expression.assignment.compound.shift_right_unsigned'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.assignment.compound.subtract'>,
 			expression_assignment_compound_subtract$Slots
@@ -2222,7 +2224,7 @@ type _I14 =
 			TailInput<JavaMap, 'expression.assignment.compound.subtract', 'subtract'>,
 			expression_assignment_compound_subtract$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.subtract']
+	| NodeInput<JavaMap, 'expression.assignment.compound.subtract'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.call', 'explicit_constructor_invocation_unqualified' | 'method_invocation'>,
 			expression_call$Slots
@@ -2249,73 +2251,73 @@ type _I14 =
 			>,
 			expression_call$329$Slots
 	  >
-	| JavaMap['nodes']['expression.call']
+	| NodeInput<JavaMap, 'expression.call'>
 	| ArmInput<BuildInput<JavaMap, 'expression.call.construct'>, expression_call_construct$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.call.construct', 'construct'>, expression_call_construct$Slots>
-	| JavaMap['nodes']['expression.call.construct']
+	| NodeInput<JavaMap, 'expression.call.construct'>
 	| ArmInput<BuildInput<JavaMap, 'expression.call.member'>, expression_call_member$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.call.member', 'member'>, expression_call_member$Slots>
-	| JavaMap['nodes']['expression.call.member']
+	| NodeInput<JavaMap, 'expression.call.member'>
 	| ArmInput<BuildInput<JavaMap, 'expression.update.decrement'>, expression_update_decrement$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.update.decrement', 'decrement'>, expression_update_decrement$Slots>
-	| JavaMap['nodes']['expression.update.decrement']
+	| NodeInput<JavaMap, 'expression.update.decrement'>
 	| ArmInput<BuildInput<JavaMap, 'expression.update.increment'>, expression_update_increment$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.update.increment', 'increment'>, expression_update_increment$Slots>
-	| JavaMap['nodes']['expression.update.increment']
+	| NodeInput<JavaMap, 'expression.update.increment'>
 	| ArmInput<BuildInput<JavaMap, 'statement.assert'>, statement_assert$Slots>
 	| ArmInput<TailInput<JavaMap, 'statement.assert', 'assert'>, statement_assert$Slots>
-	| JavaMap['nodes']['statement.assert']
+	| NodeInput<JavaMap, 'statement.assert'>
 	| ArmInput<BuildInput<JavaMap, 'statement.block'>, statement_block$Slots>
 	| ArmInput<TailInput<JavaMap, 'statement.block', 'block'>, statement_block$Slots>
-	| JavaMap['nodes']['statement.block']
+	| NodeInput<JavaMap, 'statement.block'>
 	| ArmInput<BuildInput<JavaMap, 'statement.break'>, statement_break$Slots>
 	| ArmInput<TailInput<JavaMap, 'statement.break', 'break'>, statement_break$Slots>
-	| JavaMap['nodes']['statement.break']
+	| NodeInput<JavaMap, 'statement.break'>
 	| BuildInput<JavaMap, 'statement.continue'>
 	| TailInput<JavaMap, 'statement.continue', 'continue'>
-	| JavaMap['nodes']['statement.continue']
+	| NodeInput<JavaMap, 'statement.continue'>
 	| ArmInput<BuildInput<JavaMap, 'statement.if'>, statement_if$Slots>
 	| ArmInput<TailInput<JavaMap, 'statement.if', 'if'>, statement_if$Slots>
-	| JavaMap['nodes']['statement.if']
+	| NodeInput<JavaMap, 'statement.if'>
 	| ArmInput<BuildInput<JavaMap, 'statement.import'>, statement_import$Slots>
 	| ArmInput<TailInput<JavaMap, 'statement.import', 'import'>, statement_import$Slots>
-	| JavaMap['nodes']['statement.import']
+	| NodeInput<JavaMap, 'statement.import'>
 	| ArmInput<BuildInput<JavaMap, 'statement.import.module'>, statement_import_module$Slots>
 	| ArmInput<TailInput<JavaMap, 'statement.import.module', 'import.module'>, statement_import_module$Slots>
-	| JavaMap['nodes']['statement.import.module']
+	| NodeInput<JavaMap, 'statement.import.module'>
 	| ArmInput<BuildInput<JavaMap, 'statement.labeled'>, statement_labeled$Slots>
 	| ArmInput<TailInput<JavaMap, 'statement.labeled', 'labeled'>, statement_labeled$Slots>
-	| JavaMap['nodes']['statement.labeled']
+	| NodeInput<JavaMap, 'statement.labeled'>
 	| ArmInput<BuildInput<JavaMap, 'statement.lock'>, statement_lock$Slots>
 	| ArmInput<TailInput<JavaMap, 'statement.lock', 'lock'>, statement_lock$Slots>
-	| JavaMap['nodes']['statement.lock']
+	| NodeInput<JavaMap, 'statement.lock'>
 	| ArmInput<BuildInput<JavaMap, 'statement.loop.counted'>, statement_loop_counted$Slots>
 	| ArmInput<TailInput<JavaMap, 'statement.loop.counted', 'counted'>, statement_loop_counted$Slots>
-	| JavaMap['nodes']['statement.loop.counted']
+	| NodeInput<JavaMap, 'statement.loop.counted'>
 	| ArmInput<BuildInput<JavaMap, 'statement.loop.do_while'>, statement_loop_do_while$Slots>
 	| ArmInput<TailInput<JavaMap, 'statement.loop.do_while', 'do_while'>, statement_loop_do_while$Slots>
-	| JavaMap['nodes']['statement.loop.do_while']
+	| NodeInput<JavaMap, 'statement.loop.do_while'>
 	| ArmInput<BuildInput<JavaMap, 'statement.loop.for_each'>, statement_loop_for_each$Slots>
 	| ArmInput<TailInput<JavaMap, 'statement.loop.for_each', 'for_each'>, statement_loop_for_each$Slots>
-	| JavaMap['nodes']['statement.loop.for_each']
+	| NodeInput<JavaMap, 'statement.loop.for_each'>
 	| ArmInput<BuildInput<JavaMap, 'statement.loop.while'>, statement_loop_while$Slots>
 	| ArmInput<TailInput<JavaMap, 'statement.loop.while', 'while'>, statement_loop_while$Slots>
-	| JavaMap['nodes']['statement.loop.while']
+	| NodeInput<JavaMap, 'statement.loop.while'>
 	| ArmInput<BuildInput<JavaMap, 'statement.resource'>, statement_resource$Slots>
 	| ArmInput<TailInput<JavaMap, 'statement.resource', 'resource'>, statement_resource$Slots>
-	| JavaMap['nodes']['statement.resource']
+	| NodeInput<JavaMap, 'statement.resource'>
 	| ArmInput<BuildInput<JavaMap, 'statement.return'>, statement_return$Slots>
 	| ArmInput<TailInput<JavaMap, 'statement.return', 'return'>, statement_return$Slots>
-	| JavaMap['nodes']['statement.return']
+	| NodeInput<JavaMap, 'statement.return'>
 	| ArmInput<BuildInput<JavaMap, 'statement.switch'>, statement_switch$Slots>
 	| ArmInput<TailInput<JavaMap, 'statement.switch', 'switch'>, statement_switch$Slots>
-	| JavaMap['nodes']['statement.switch']
+	| NodeInput<JavaMap, 'statement.switch'>
 	| ArmInput<BuildInput<JavaMap, 'statement.throw'>, statement_throw$Slots>
 	| ArmInput<TailInput<JavaMap, 'statement.throw', 'throw'>, statement_throw$Slots>
-	| JavaMap['nodes']['statement.throw']
+	| NodeInput<JavaMap, 'statement.throw'>
 	| ArmInput<BuildInput<JavaMap, 'statement.try'>, statement_try$Slots>
 	| ArmInput<TailInput<JavaMap, 'statement.try', 'try'>, statement_try$Slots>
-	| JavaMap['nodes']['statement.try'];
+	| NodeInput<JavaMap, 'statement.try'>;
 type _I15 =
 	| 'boolean'
 	| 'byte'
@@ -2336,28 +2338,28 @@ type _I15 =
 	| Text<JavaMap, 'type.primitive.integral.int8'>
 	| ArmInput<BuildInput<JavaMap, 'identifier.qualified'>, identifier_qualified$283$Slots>
 	| ArmInput<TailInput<JavaMap, 'identifier.qualified', 'qualified'>, identifier_qualified$283$Slots>
-	| JavaMap['nodes']['identifier.qualified']
+	| NodeInput<JavaMap, 'identifier.qualified'>
 	| BuildInput<JavaMap, 'identifier.simple'>
 	| TailInput<JavaMap, 'identifier.simple', 'simple' | 'identifier'>
-	| JavaMap['nodes']['identifier.simple']
+	| NodeInput<JavaMap, 'identifier.simple'>
 	| ArmInput<BuildInput<JavaMap, 'type.element.attributed'>, type_element_attributed$Slots>
 	| ArmInput<TailInput<JavaMap, 'type.element.attributed', 'attributed'>, type_element_attributed$Slots>
-	| JavaMap['nodes']['type.element.attributed']
+	| NodeInput<JavaMap, 'type.element.attributed'>
 	| ArmInput<BuildInput<JavaMap, 'type.expression.collection.list'>, type_expression_collection_list$Slots>
 	| ArmInput<TailInput<JavaMap, 'type.expression.collection.list', 'list'>, type_expression_collection_list$Slots>
-	| JavaMap['nodes']['type.expression.collection.list']
+	| NodeInput<JavaMap, 'type.expression.collection.list'>
 	| ArmInput<BuildInput<JavaMap, 'type.expression.instantiation'>, type_expression_instantiation$Slots>
 	| ArmInput<TailInput<JavaMap, 'type.expression.instantiation', 'instantiation'>, type_expression_instantiation$Slots>
-	| JavaMap['nodes']['type.expression.instantiation'];
+	| NodeInput<JavaMap, 'type.expression.instantiation'>;
 type _I16 =
 	| ArmInput<PathInput<JavaMap, 'declaration.type_parameter'>, declaration_type_parameter$Slots>
-	| JavaMap['nodes']['declaration.type_parameter'];
+	| NodeInput<JavaMap, 'declaration.type_parameter'>;
 type _I17 =
 	| ';'
 	| Text<JavaMap, 'statement.empty'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.member.constructor'>, declaration_member_constructor$Slots>
 	| ArmInput<TailInput<JavaMap, 'declaration.member.constructor', 'constructor'>, declaration_member_constructor$Slots>
-	| JavaMap['nodes']['declaration.member.constructor']
+	| NodeInput<JavaMap, 'declaration.member.constructor'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.constructor.compact'>,
 			declaration_member_constructor_compact$Slots
@@ -2366,7 +2368,7 @@ type _I17 =
 			TailInput<JavaMap, 'declaration.member.constructor.compact', 'compact'>,
 			declaration_member_constructor_compact$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.constructor.compact']
+	| NodeInput<JavaMap, 'declaration.member.constructor.compact'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.constructor.compact.private'>,
 			declaration_member_constructor_compact_private$Slots
@@ -2375,7 +2377,7 @@ type _I17 =
 			TailInput<JavaMap, 'declaration.member.constructor.compact.private', 'compact.private'>,
 			declaration_member_constructor_compact_private$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.constructor.compact.private']
+	| NodeInput<JavaMap, 'declaration.member.constructor.compact.private'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.constructor.compact.protected.internal'>,
 			declaration_member_constructor_compact_protected_internal$Slots
@@ -2384,7 +2386,7 @@ type _I17 =
 			TailInput<JavaMap, 'declaration.member.constructor.compact.protected.internal', 'compact.protected.internal'>,
 			declaration_member_constructor_compact_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.constructor.compact.protected.internal']
+	| NodeInput<JavaMap, 'declaration.member.constructor.compact.protected.internal'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.constructor.compact.public'>,
 			declaration_member_constructor_compact_public$Slots
@@ -2393,7 +2395,7 @@ type _I17 =
 			TailInput<JavaMap, 'declaration.member.constructor.compact.public', 'compact.public'>,
 			declaration_member_constructor_compact_public$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.constructor.compact.public']
+	| NodeInput<JavaMap, 'declaration.member.constructor.compact.public'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.constructor.private'>,
 			declaration_member_constructor_private$Slots
@@ -2402,7 +2404,7 @@ type _I17 =
 			TailInput<JavaMap, 'declaration.member.constructor.private', 'constructor.private'>,
 			declaration_member_constructor_private$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.constructor.private']
+	| NodeInput<JavaMap, 'declaration.member.constructor.private'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.constructor.protected.internal'>,
 			declaration_member_constructor_protected_internal$Slots
@@ -2411,22 +2413,22 @@ type _I17 =
 			TailInput<JavaMap, 'declaration.member.constructor.protected.internal', 'constructor.protected.internal'>,
 			declaration_member_constructor_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.constructor.protected.internal']
+	| NodeInput<JavaMap, 'declaration.member.constructor.protected.internal'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.member.constructor.public'>, declaration_member_constructor_public$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'declaration.member.constructor.public', 'constructor.public'>,
 			declaration_member_constructor_public$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.constructor.public']
+	| NodeInput<JavaMap, 'declaration.member.constructor.public'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.member.field'>, declaration_member_field$Slots>
 	| ArmInput<TailInput<JavaMap, 'declaration.member.field', 'field'>, declaration_member_field$Slots>
-	| JavaMap['nodes']['declaration.member.field']
+	| NodeInput<JavaMap, 'declaration.member.field'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.member.field.private'>, declaration_member_field_private$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'declaration.member.field.private', 'field.private'>,
 			declaration_member_field_private$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.field.private']
+	| NodeInput<JavaMap, 'declaration.member.field.private'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.field.protected.internal'>,
 			declaration_member_field_protected_internal$Slots
@@ -2435,22 +2437,22 @@ type _I17 =
 			TailInput<JavaMap, 'declaration.member.field.protected.internal', 'field.protected.internal'>,
 			declaration_member_field_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.field.protected.internal']
+	| NodeInput<JavaMap, 'declaration.member.field.protected.internal'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.member.field.public'>, declaration_member_field_public$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'declaration.member.field.public', 'field.public'>,
 			declaration_member_field_public$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.field.public']
+	| NodeInput<JavaMap, 'declaration.member.field.public'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.member.method'>, declaration_member_method$Slots>
 	| ArmInput<TailInput<JavaMap, 'declaration.member.method', 'method'>, declaration_member_method$Slots>
-	| JavaMap['nodes']['declaration.member.method']
+	| NodeInput<JavaMap, 'declaration.member.method'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.member.method.private'>, declaration_member_method_private$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'declaration.member.method.private', 'method.private'>,
 			declaration_member_method_private$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.private']
+	| NodeInput<JavaMap, 'declaration.member.method.private'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.protected.internal'>,
 			declaration_member_method_protected_internal$Slots
@@ -2459,13 +2461,13 @@ type _I17 =
 			TailInput<JavaMap, 'declaration.member.method.protected.internal', 'method.protected.internal'>,
 			declaration_member_method_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.protected.internal']
+	| NodeInput<JavaMap, 'declaration.member.method.protected.internal'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.member.method.public'>, declaration_member_method_public$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'declaration.member.method.public', 'method.public'>,
 			declaration_member_method_public$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.public']
+	| NodeInput<JavaMap, 'declaration.member.method.public'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.signature', 'method_declaration'>,
 			declaration_member_method_signature$296$Slots
@@ -2474,7 +2476,7 @@ type _I17 =
 			TailInput<JavaMap, 'declaration.member.method.signature', 'signature', 'method_declaration'>,
 			declaration_member_method_signature$296$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.signature']
+	| NodeInput<JavaMap, 'declaration.member.method.signature'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.signature.abstract', 'method_declaration'>,
 			declaration_member_method_signature_abstract$296$Slots
@@ -2483,7 +2485,7 @@ type _I17 =
 			TailInput<JavaMap, 'declaration.member.method.signature.abstract', 'abstract', 'method_declaration'>,
 			declaration_member_method_signature_abstract$296$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.signature.abstract']
+	| NodeInput<JavaMap, 'declaration.member.method.signature.abstract'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.signature.abstract.protected.internal'>,
 			declaration_member_method_signature_abstract_protected_internal$Slots
@@ -2496,7 +2498,7 @@ type _I17 =
 			>,
 			declaration_member_method_signature_abstract_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.signature.abstract.protected.internal']
+	| NodeInput<JavaMap, 'declaration.member.method.signature.abstract.protected.internal'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.signature.abstract.public', 'method_declaration'>,
 			declaration_member_method_signature_abstract_public$296$Slots
@@ -2510,7 +2512,7 @@ type _I17 =
 			>,
 			declaration_member_method_signature_abstract_public$296$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.signature.abstract.public']
+	| NodeInput<JavaMap, 'declaration.member.method.signature.abstract.public'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.signature.extern'>,
 			declaration_member_method_signature_extern$Slots
@@ -2519,7 +2521,7 @@ type _I17 =
 			TailInput<JavaMap, 'declaration.member.method.signature.extern', 'signature.extern'>,
 			declaration_member_method_signature_extern$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.signature.extern']
+	| NodeInput<JavaMap, 'declaration.member.method.signature.extern'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.signature.extern.private'>,
 			declaration_member_method_signature_extern_private$Slots
@@ -2528,7 +2530,7 @@ type _I17 =
 			TailInput<JavaMap, 'declaration.member.method.signature.extern.private', 'signature.extern.private'>,
 			declaration_member_method_signature_extern_private$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.signature.extern.private']
+	| NodeInput<JavaMap, 'declaration.member.method.signature.extern.private'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.signature.extern.protected.internal'>,
 			declaration_member_method_signature_extern_protected_internal$Slots
@@ -2541,7 +2543,7 @@ type _I17 =
 			>,
 			declaration_member_method_signature_extern_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.signature.extern.protected.internal']
+	| NodeInput<JavaMap, 'declaration.member.method.signature.extern.protected.internal'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.signature.extern.public'>,
 			declaration_member_method_signature_extern_public$Slots
@@ -2550,7 +2552,7 @@ type _I17 =
 			TailInput<JavaMap, 'declaration.member.method.signature.extern.public', 'signature.extern.public'>,
 			declaration_member_method_signature_extern_public$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.signature.extern.public']
+	| NodeInput<JavaMap, 'declaration.member.method.signature.extern.public'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.signature.private'>,
 			declaration_member_method_signature_private$Slots
@@ -2559,7 +2561,7 @@ type _I17 =
 			TailInput<JavaMap, 'declaration.member.method.signature.private', 'signature.private'>,
 			declaration_member_method_signature_private$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.signature.private']
+	| NodeInput<JavaMap, 'declaration.member.method.signature.private'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.signature.protected.internal'>,
 			declaration_member_method_signature_protected_internal$Slots
@@ -2568,7 +2570,7 @@ type _I17 =
 			TailInput<JavaMap, 'declaration.member.method.signature.protected.internal', 'signature.protected.internal'>,
 			declaration_member_method_signature_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.signature.protected.internal']
+	| NodeInput<JavaMap, 'declaration.member.method.signature.protected.internal'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.signature.public', 'method_declaration'>,
 			declaration_member_method_signature_public$296$Slots
@@ -2577,7 +2579,7 @@ type _I17 =
 			TailInput<JavaMap, 'declaration.member.method.signature.public', 'signature.public', 'method_declaration'>,
 			declaration_member_method_signature_public$296$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.signature.public']
+	| NodeInput<JavaMap, 'declaration.member.method.signature.public'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.signature.static'>,
 			declaration_member_method_signature_static$Slots
@@ -2586,7 +2588,7 @@ type _I17 =
 			TailInput<JavaMap, 'declaration.member.method.signature.static', 'signature.static'>,
 			declaration_member_method_signature_static$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.signature.static']
+	| NodeInput<JavaMap, 'declaration.member.method.signature.static'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.signature.static.extern'>,
 			declaration_member_method_signature_static_extern$Slots
@@ -2595,7 +2597,7 @@ type _I17 =
 			TailInput<JavaMap, 'declaration.member.method.signature.static.extern', 'static.extern'>,
 			declaration_member_method_signature_static_extern$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.signature.static.extern']
+	| NodeInput<JavaMap, 'declaration.member.method.signature.static.extern'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.signature.static.extern.private'>,
 			declaration_member_method_signature_static_extern_private$Slots
@@ -2604,7 +2606,7 @@ type _I17 =
 			TailInput<JavaMap, 'declaration.member.method.signature.static.extern.private', 'static.extern.private'>,
 			declaration_member_method_signature_static_extern_private$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.signature.static.extern.private']
+	| NodeInput<JavaMap, 'declaration.member.method.signature.static.extern.private'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.signature.static.extern.protected.internal'>,
 			declaration_member_method_signature_static_extern_protected_internal$Slots
@@ -2617,7 +2619,7 @@ type _I17 =
 			>,
 			declaration_member_method_signature_static_extern_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.signature.static.extern.protected.internal']
+	| NodeInput<JavaMap, 'declaration.member.method.signature.static.extern.protected.internal'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.signature.static.extern.public'>,
 			declaration_member_method_signature_static_extern_public$Slots
@@ -2626,7 +2628,7 @@ type _I17 =
 			TailInput<JavaMap, 'declaration.member.method.signature.static.extern.public', 'static.extern.public'>,
 			declaration_member_method_signature_static_extern_public$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.signature.static.extern.public']
+	| NodeInput<JavaMap, 'declaration.member.method.signature.static.extern.public'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.signature.static.private'>,
 			declaration_member_method_signature_static_private$Slots
@@ -2635,7 +2637,7 @@ type _I17 =
 			TailInput<JavaMap, 'declaration.member.method.signature.static.private', 'signature.static.private'>,
 			declaration_member_method_signature_static_private$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.signature.static.private']
+	| NodeInput<JavaMap, 'declaration.member.method.signature.static.private'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.signature.static.protected.internal'>,
 			declaration_member_method_signature_static_protected_internal$Slots
@@ -2648,7 +2650,7 @@ type _I17 =
 			>,
 			declaration_member_method_signature_static_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.signature.static.protected.internal']
+	| NodeInput<JavaMap, 'declaration.member.method.signature.static.protected.internal'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.signature.static.public'>,
 			declaration_member_method_signature_static_public$Slots
@@ -2657,13 +2659,13 @@ type _I17 =
 			TailInput<JavaMap, 'declaration.member.method.signature.static.public', 'signature.static.public'>,
 			declaration_member_method_signature_static_public$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.signature.static.public']
+	| NodeInput<JavaMap, 'declaration.member.method.signature.static.public'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.member.method.static'>, declaration_member_method_static$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'declaration.member.method.static', 'method.static'>,
 			declaration_member_method_static$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.static']
+	| NodeInput<JavaMap, 'declaration.member.method.static'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.static.private'>,
 			declaration_member_method_static_private$Slots
@@ -2672,7 +2674,7 @@ type _I17 =
 			TailInput<JavaMap, 'declaration.member.method.static.private', 'method.static.private'>,
 			declaration_member_method_static_private$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.static.private']
+	| NodeInput<JavaMap, 'declaration.member.method.static.private'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.static.protected.internal'>,
 			declaration_member_method_static_protected_internal$Slots
@@ -2681,7 +2683,7 @@ type _I17 =
 			TailInput<JavaMap, 'declaration.member.method.static.protected.internal', 'method.static.protected.internal'>,
 			declaration_member_method_static_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.static.protected.internal']
+	| NodeInput<JavaMap, 'declaration.member.method.static.protected.internal'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.static.public'>,
 			declaration_member_method_static_public$Slots
@@ -2690,22 +2692,22 @@ type _I17 =
 			TailInput<JavaMap, 'declaration.member.method.static.public', 'method.static.public'>,
 			declaration_member_method_static_public$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.static.public']
+	| NodeInput<JavaMap, 'declaration.member.method.static.public'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.member.static_block'>, declaration_member_static_block$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'declaration.member.static_block', 'static_block'>,
 			declaration_member_static_block$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.static_block']
+	| NodeInput<JavaMap, 'declaration.member.static_block'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.type.class'>, declaration_type_class$Slots>
 	| ArmInput<TailInput<JavaMap, 'declaration.type.class', 'class'>, declaration_type_class$Slots>
-	| JavaMap['nodes']['declaration.type.class']
+	| NodeInput<JavaMap, 'declaration.type.class'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.type.class.private'>, declaration_type_class_private$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'declaration.type.class.private', 'class.private'>,
 			declaration_type_class_private$Slots
 	  >
-	| JavaMap['nodes']['declaration.type.class.private']
+	| NodeInput<JavaMap, 'declaration.type.class.private'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.type.class.protected.internal'>,
 			declaration_type_class_protected_internal$Slots
@@ -2714,19 +2716,19 @@ type _I17 =
 			TailInput<JavaMap, 'declaration.type.class.protected.internal', 'class.protected.internal'>,
 			declaration_type_class_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.type.class.protected.internal']
+	| NodeInput<JavaMap, 'declaration.type.class.protected.internal'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.type.class.public'>, declaration_type_class_public$Slots>
 	| ArmInput<TailInput<JavaMap, 'declaration.type.class.public', 'class.public'>, declaration_type_class_public$Slots>
-	| JavaMap['nodes']['declaration.type.class.public']
+	| NodeInput<JavaMap, 'declaration.type.class.public'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.type.class.record'>, declaration_type_class_record$Slots>
 	| ArmInput<TailInput<JavaMap, 'declaration.type.class.record', 'record'>, declaration_type_class_record$Slots>
-	| JavaMap['nodes']['declaration.type.class.record']
+	| NodeInput<JavaMap, 'declaration.type.class.record'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.type.class.record.private'>, declaration_type_class_record_private$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'declaration.type.class.record.private', 'record.private'>,
 			declaration_type_class_record_private$Slots
 	  >
-	| JavaMap['nodes']['declaration.type.class.record.private']
+	| NodeInput<JavaMap, 'declaration.type.class.record.private'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.type.class.record.protected.internal'>,
 			declaration_type_class_record_protected_internal$Slots
@@ -2735,19 +2737,19 @@ type _I17 =
 			TailInput<JavaMap, 'declaration.type.class.record.protected.internal', 'record.protected.internal'>,
 			declaration_type_class_record_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.type.class.record.protected.internal']
+	| NodeInput<JavaMap, 'declaration.type.class.record.protected.internal'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.type.class.record.public'>, declaration_type_class_record_public$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'declaration.type.class.record.public', 'record.public'>,
 			declaration_type_class_record_public$Slots
 	  >
-	| JavaMap['nodes']['declaration.type.class.record.public']
+	| NodeInput<JavaMap, 'declaration.type.class.record.public'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.type.enum'>, declaration_type_enum$Slots>
 	| ArmInput<TailInput<JavaMap, 'declaration.type.enum', 'enum'>, declaration_type_enum$Slots>
-	| JavaMap['nodes']['declaration.type.enum']
+	| NodeInput<JavaMap, 'declaration.type.enum'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.type.enum.private'>, declaration_type_enum_private$Slots>
 	| ArmInput<TailInput<JavaMap, 'declaration.type.enum.private', 'enum.private'>, declaration_type_enum_private$Slots>
-	| JavaMap['nodes']['declaration.type.enum.private']
+	| NodeInput<JavaMap, 'declaration.type.enum.private'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.type.enum.protected.internal'>,
 			declaration_type_enum_protected_internal$Slots
@@ -2756,19 +2758,19 @@ type _I17 =
 			TailInput<JavaMap, 'declaration.type.enum.protected.internal', 'enum.protected.internal'>,
 			declaration_type_enum_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.type.enum.protected.internal']
+	| NodeInput<JavaMap, 'declaration.type.enum.protected.internal'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.type.enum.public'>, declaration_type_enum_public$Slots>
 	| ArmInput<TailInput<JavaMap, 'declaration.type.enum.public', 'enum.public'>, declaration_type_enum_public$Slots>
-	| JavaMap['nodes']['declaration.type.enum.public']
+	| NodeInput<JavaMap, 'declaration.type.enum.public'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.type.interface'>, declaration_type_interface$Slots>
 	| ArmInput<TailInput<JavaMap, 'declaration.type.interface', 'interface'>, declaration_type_interface$Slots>
-	| JavaMap['nodes']['declaration.type.interface']
+	| NodeInput<JavaMap, 'declaration.type.interface'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.type.interface.annotation'>, declaration_type_interface_annotation$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'declaration.type.interface.annotation', 'annotation'>,
 			declaration_type_interface_annotation$Slots
 	  >
-	| JavaMap['nodes']['declaration.type.interface.annotation']
+	| NodeInput<JavaMap, 'declaration.type.interface.annotation'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.type.interface.annotation.private'>,
 			declaration_type_interface_annotation_private$Slots
@@ -2777,7 +2779,7 @@ type _I17 =
 			TailInput<JavaMap, 'declaration.type.interface.annotation.private', 'annotation.private'>,
 			declaration_type_interface_annotation_private$Slots
 	  >
-	| JavaMap['nodes']['declaration.type.interface.annotation.private']
+	| NodeInput<JavaMap, 'declaration.type.interface.annotation.private'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.type.interface.annotation.protected.internal'>,
 			declaration_type_interface_annotation_protected_internal$Slots
@@ -2786,7 +2788,7 @@ type _I17 =
 			TailInput<JavaMap, 'declaration.type.interface.annotation.protected.internal', 'annotation.protected.internal'>,
 			declaration_type_interface_annotation_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.type.interface.annotation.protected.internal']
+	| NodeInput<JavaMap, 'declaration.type.interface.annotation.protected.internal'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.type.interface.annotation.public'>,
 			declaration_type_interface_annotation_public$Slots
@@ -2795,13 +2797,13 @@ type _I17 =
 			TailInput<JavaMap, 'declaration.type.interface.annotation.public', 'annotation.public'>,
 			declaration_type_interface_annotation_public$Slots
 	  >
-	| JavaMap['nodes']['declaration.type.interface.annotation.public']
+	| NodeInput<JavaMap, 'declaration.type.interface.annotation.public'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.type.interface.private'>, declaration_type_interface_private$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'declaration.type.interface.private', 'interface.private'>,
 			declaration_type_interface_private$Slots
 	  >
-	| JavaMap['nodes']['declaration.type.interface.private']
+	| NodeInput<JavaMap, 'declaration.type.interface.private'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.type.interface.protected.internal'>,
 			declaration_type_interface_protected_internal$Slots
@@ -2810,19 +2812,19 @@ type _I17 =
 			TailInput<JavaMap, 'declaration.type.interface.protected.internal', 'interface.protected.internal'>,
 			declaration_type_interface_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.type.interface.protected.internal']
+	| NodeInput<JavaMap, 'declaration.type.interface.protected.internal'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.type.interface.public'>, declaration_type_interface_public$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'declaration.type.interface.public', 'interface.public'>,
 			declaration_type_interface_public$Slots
 	  >
-	| JavaMap['nodes']['declaration.type.interface.public']
+	| NodeInput<JavaMap, 'declaration.type.interface.public'>
 	| ArmInput<BuildInput<JavaMap, 'statement.block'>, statement_block$Slots>
 	| ArmInput<TailInput<JavaMap, 'statement.block', 'block'>, statement_block$Slots>
-	| JavaMap['nodes']['statement.block'];
+	| NodeInput<JavaMap, 'statement.block'>;
 type _I18 =
 	| ArmInput<PathInput<JavaMap, 'type.element.dimension', never, 'dimension'>, type_element_dimension$316$Slots>
-	| JavaMap['nodes']['type.element.dimension'];
+	| NodeInput<JavaMap, 'type.element.dimension'>;
 type _I19 =
 	| 'boolean'
 	| 'byte'
@@ -2845,38 +2847,38 @@ type _I19 =
 	| Text<JavaMap, 'type.primitive.void'>
 	| ArmInput<BuildInput<JavaMap, 'identifier.qualified'>, identifier_qualified$283$Slots>
 	| ArmInput<TailInput<JavaMap, 'identifier.qualified', 'qualified'>, identifier_qualified$283$Slots>
-	| JavaMap['nodes']['identifier.qualified']
+	| NodeInput<JavaMap, 'identifier.qualified'>
 	| BuildInput<JavaMap, 'identifier.simple'>
 	| TailInput<JavaMap, 'identifier.simple', 'simple' | 'identifier'>
-	| JavaMap['nodes']['identifier.simple']
+	| NodeInput<JavaMap, 'identifier.simple'>
 	| ArmInput<BuildInput<JavaMap, 'type.expression.collection.list'>, type_expression_collection_list$Slots>
 	| ArmInput<TailInput<JavaMap, 'type.expression.collection.list', 'list'>, type_expression_collection_list$Slots>
-	| JavaMap['nodes']['type.expression.collection.list']
+	| NodeInput<JavaMap, 'type.expression.collection.list'>
 	| ArmInput<BuildInput<JavaMap, 'type.expression.instantiation'>, type_expression_instantiation$Slots>
 	| ArmInput<TailInput<JavaMap, 'type.expression.instantiation', 'instantiation'>, type_expression_instantiation$Slots>
-	| JavaMap['nodes']['type.expression.instantiation'];
+	| NodeInput<JavaMap, 'type.expression.instantiation'>;
 type _I20 =
 	| ArmInput<BuildInput<JavaMap, 'clause.module.exports'>, clause_module_exports$Slots>
 	| ArmInput<TailInput<JavaMap, 'clause.module.exports', 'exports'>, clause_module_exports$Slots>
-	| JavaMap['nodes']['clause.module.exports']
+	| NodeInput<JavaMap, 'clause.module.exports'>
 	| ArmInput<BuildInput<JavaMap, 'clause.module.opens'>, clause_module_opens$Slots>
 	| ArmInput<TailInput<JavaMap, 'clause.module.opens', 'opens'>, clause_module_opens$Slots>
-	| JavaMap['nodes']['clause.module.opens']
+	| NodeInput<JavaMap, 'clause.module.opens'>
 	| ArmInput<BuildInput<JavaMap, 'clause.module.provides'>, clause_module_provides$Slots>
 	| ArmInput<TailInput<JavaMap, 'clause.module.provides', 'provides'>, clause_module_provides$Slots>
-	| JavaMap['nodes']['clause.module.provides']
+	| NodeInput<JavaMap, 'clause.module.provides'>
 	| ArmInput<BuildInput<JavaMap, 'clause.module.requires'>, clause_module_requires$Slots>
 	| ArmInput<TailInput<JavaMap, 'clause.module.requires', 'requires'>, clause_module_requires$Slots>
-	| JavaMap['nodes']['clause.module.requires']
+	| NodeInput<JavaMap, 'clause.module.requires'>
 	| ArmInput<BuildInput<JavaMap, 'clause.module.uses'>, clause_module_uses$Slots>
 	| ArmInput<TailInput<JavaMap, 'clause.module.uses', 'uses'>, clause_module_uses$Slots>
-	| JavaMap['nodes']['clause.module.uses'];
+	| NodeInput<JavaMap, 'clause.module.uses'>;
 type _I21 =
 	| ';'
 	| Text<JavaMap, 'statement.empty'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.member.constructor'>, declaration_member_constructor$Slots>
 	| ArmInput<TailInput<JavaMap, 'declaration.member.constructor', 'constructor'>, declaration_member_constructor$Slots>
-	| JavaMap['nodes']['declaration.member.constructor']
+	| NodeInput<JavaMap, 'declaration.member.constructor'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.constructor.compact'>,
 			declaration_member_constructor_compact$Slots
@@ -2885,7 +2887,7 @@ type _I21 =
 			TailInput<JavaMap, 'declaration.member.constructor.compact', 'compact'>,
 			declaration_member_constructor_compact$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.constructor.compact']
+	| NodeInput<JavaMap, 'declaration.member.constructor.compact'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.constructor.compact.private'>,
 			declaration_member_constructor_compact_private$Slots
@@ -2894,7 +2896,7 @@ type _I21 =
 			TailInput<JavaMap, 'declaration.member.constructor.compact.private', 'compact.private'>,
 			declaration_member_constructor_compact_private$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.constructor.compact.private']
+	| NodeInput<JavaMap, 'declaration.member.constructor.compact.private'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.constructor.compact.protected.internal'>,
 			declaration_member_constructor_compact_protected_internal$Slots
@@ -2903,7 +2905,7 @@ type _I21 =
 			TailInput<JavaMap, 'declaration.member.constructor.compact.protected.internal', 'compact.protected.internal'>,
 			declaration_member_constructor_compact_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.constructor.compact.protected.internal']
+	| NodeInput<JavaMap, 'declaration.member.constructor.compact.protected.internal'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.constructor.compact.public'>,
 			declaration_member_constructor_compact_public$Slots
@@ -2912,7 +2914,7 @@ type _I21 =
 			TailInput<JavaMap, 'declaration.member.constructor.compact.public', 'compact.public'>,
 			declaration_member_constructor_compact_public$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.constructor.compact.public']
+	| NodeInput<JavaMap, 'declaration.member.constructor.compact.public'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.constructor.private'>,
 			declaration_member_constructor_private$Slots
@@ -2921,7 +2923,7 @@ type _I21 =
 			TailInput<JavaMap, 'declaration.member.constructor.private', 'constructor.private'>,
 			declaration_member_constructor_private$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.constructor.private']
+	| NodeInput<JavaMap, 'declaration.member.constructor.private'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.constructor.protected.internal'>,
 			declaration_member_constructor_protected_internal$Slots
@@ -2930,25 +2932,25 @@ type _I21 =
 			TailInput<JavaMap, 'declaration.member.constructor.protected.internal', 'constructor.protected.internal'>,
 			declaration_member_constructor_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.constructor.protected.internal']
+	| NodeInput<JavaMap, 'declaration.member.constructor.protected.internal'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.member.constructor.public'>, declaration_member_constructor_public$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'declaration.member.constructor.public', 'constructor.public'>,
 			declaration_member_constructor_public$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.constructor.public']
+	| NodeInput<JavaMap, 'declaration.member.constructor.public'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.member.enum_member'>, declaration_member_enum_member$Slots>
 	| ArmInput<TailInput<JavaMap, 'declaration.member.enum_member', 'enum_member'>, declaration_member_enum_member$Slots>
-	| JavaMap['nodes']['declaration.member.enum_member']
+	| NodeInput<JavaMap, 'declaration.member.enum_member'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.member.field'>, declaration_member_field$Slots>
 	| ArmInput<TailInput<JavaMap, 'declaration.member.field', 'field'>, declaration_member_field$Slots>
-	| JavaMap['nodes']['declaration.member.field']
+	| NodeInput<JavaMap, 'declaration.member.field'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.member.field.private'>, declaration_member_field_private$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'declaration.member.field.private', 'field.private'>,
 			declaration_member_field_private$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.field.private']
+	| NodeInput<JavaMap, 'declaration.member.field.private'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.field.protected.internal'>,
 			declaration_member_field_protected_internal$Slots
@@ -2957,22 +2959,22 @@ type _I21 =
 			TailInput<JavaMap, 'declaration.member.field.protected.internal', 'field.protected.internal'>,
 			declaration_member_field_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.field.protected.internal']
+	| NodeInput<JavaMap, 'declaration.member.field.protected.internal'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.member.field.public'>, declaration_member_field_public$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'declaration.member.field.public', 'field.public'>,
 			declaration_member_field_public$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.field.public']
+	| NodeInput<JavaMap, 'declaration.member.field.public'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.member.method'>, declaration_member_method$Slots>
 	| ArmInput<TailInput<JavaMap, 'declaration.member.method', 'method'>, declaration_member_method$Slots>
-	| JavaMap['nodes']['declaration.member.method']
+	| NodeInput<JavaMap, 'declaration.member.method'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.member.method.private'>, declaration_member_method_private$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'declaration.member.method.private', 'method.private'>,
 			declaration_member_method_private$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.private']
+	| NodeInput<JavaMap, 'declaration.member.method.private'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.protected.internal'>,
 			declaration_member_method_protected_internal$Slots
@@ -2981,13 +2983,13 @@ type _I21 =
 			TailInput<JavaMap, 'declaration.member.method.protected.internal', 'method.protected.internal'>,
 			declaration_member_method_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.protected.internal']
+	| NodeInput<JavaMap, 'declaration.member.method.protected.internal'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.member.method.public'>, declaration_member_method_public$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'declaration.member.method.public', 'method.public'>,
 			declaration_member_method_public$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.public']
+	| NodeInput<JavaMap, 'declaration.member.method.public'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.signature', 'method_declaration'>,
 			declaration_member_method_signature$296$Slots
@@ -2996,7 +2998,7 @@ type _I21 =
 			TailInput<JavaMap, 'declaration.member.method.signature', 'signature', 'method_declaration'>,
 			declaration_member_method_signature$296$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.signature']
+	| NodeInput<JavaMap, 'declaration.member.method.signature'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.signature.abstract', 'method_declaration'>,
 			declaration_member_method_signature_abstract$296$Slots
@@ -3005,7 +3007,7 @@ type _I21 =
 			TailInput<JavaMap, 'declaration.member.method.signature.abstract', 'abstract', 'method_declaration'>,
 			declaration_member_method_signature_abstract$296$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.signature.abstract']
+	| NodeInput<JavaMap, 'declaration.member.method.signature.abstract'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.signature.abstract.protected.internal'>,
 			declaration_member_method_signature_abstract_protected_internal$Slots
@@ -3018,7 +3020,7 @@ type _I21 =
 			>,
 			declaration_member_method_signature_abstract_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.signature.abstract.protected.internal']
+	| NodeInput<JavaMap, 'declaration.member.method.signature.abstract.protected.internal'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.signature.abstract.public', 'method_declaration'>,
 			declaration_member_method_signature_abstract_public$296$Slots
@@ -3032,7 +3034,7 @@ type _I21 =
 			>,
 			declaration_member_method_signature_abstract_public$296$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.signature.abstract.public']
+	| NodeInput<JavaMap, 'declaration.member.method.signature.abstract.public'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.signature.extern'>,
 			declaration_member_method_signature_extern$Slots
@@ -3041,7 +3043,7 @@ type _I21 =
 			TailInput<JavaMap, 'declaration.member.method.signature.extern', 'signature.extern'>,
 			declaration_member_method_signature_extern$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.signature.extern']
+	| NodeInput<JavaMap, 'declaration.member.method.signature.extern'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.signature.extern.private'>,
 			declaration_member_method_signature_extern_private$Slots
@@ -3050,7 +3052,7 @@ type _I21 =
 			TailInput<JavaMap, 'declaration.member.method.signature.extern.private', 'signature.extern.private'>,
 			declaration_member_method_signature_extern_private$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.signature.extern.private']
+	| NodeInput<JavaMap, 'declaration.member.method.signature.extern.private'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.signature.extern.protected.internal'>,
 			declaration_member_method_signature_extern_protected_internal$Slots
@@ -3063,7 +3065,7 @@ type _I21 =
 			>,
 			declaration_member_method_signature_extern_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.signature.extern.protected.internal']
+	| NodeInput<JavaMap, 'declaration.member.method.signature.extern.protected.internal'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.signature.extern.public'>,
 			declaration_member_method_signature_extern_public$Slots
@@ -3072,7 +3074,7 @@ type _I21 =
 			TailInput<JavaMap, 'declaration.member.method.signature.extern.public', 'signature.extern.public'>,
 			declaration_member_method_signature_extern_public$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.signature.extern.public']
+	| NodeInput<JavaMap, 'declaration.member.method.signature.extern.public'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.signature.private'>,
 			declaration_member_method_signature_private$Slots
@@ -3081,7 +3083,7 @@ type _I21 =
 			TailInput<JavaMap, 'declaration.member.method.signature.private', 'signature.private'>,
 			declaration_member_method_signature_private$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.signature.private']
+	| NodeInput<JavaMap, 'declaration.member.method.signature.private'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.signature.protected.internal'>,
 			declaration_member_method_signature_protected_internal$Slots
@@ -3090,7 +3092,7 @@ type _I21 =
 			TailInput<JavaMap, 'declaration.member.method.signature.protected.internal', 'signature.protected.internal'>,
 			declaration_member_method_signature_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.signature.protected.internal']
+	| NodeInput<JavaMap, 'declaration.member.method.signature.protected.internal'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.signature.public', 'method_declaration'>,
 			declaration_member_method_signature_public$296$Slots
@@ -3099,7 +3101,7 @@ type _I21 =
 			TailInput<JavaMap, 'declaration.member.method.signature.public', 'signature.public', 'method_declaration'>,
 			declaration_member_method_signature_public$296$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.signature.public']
+	| NodeInput<JavaMap, 'declaration.member.method.signature.public'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.signature.static'>,
 			declaration_member_method_signature_static$Slots
@@ -3108,7 +3110,7 @@ type _I21 =
 			TailInput<JavaMap, 'declaration.member.method.signature.static', 'signature.static'>,
 			declaration_member_method_signature_static$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.signature.static']
+	| NodeInput<JavaMap, 'declaration.member.method.signature.static'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.signature.static.extern'>,
 			declaration_member_method_signature_static_extern$Slots
@@ -3117,7 +3119,7 @@ type _I21 =
 			TailInput<JavaMap, 'declaration.member.method.signature.static.extern', 'static.extern'>,
 			declaration_member_method_signature_static_extern$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.signature.static.extern']
+	| NodeInput<JavaMap, 'declaration.member.method.signature.static.extern'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.signature.static.extern.private'>,
 			declaration_member_method_signature_static_extern_private$Slots
@@ -3126,7 +3128,7 @@ type _I21 =
 			TailInput<JavaMap, 'declaration.member.method.signature.static.extern.private', 'static.extern.private'>,
 			declaration_member_method_signature_static_extern_private$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.signature.static.extern.private']
+	| NodeInput<JavaMap, 'declaration.member.method.signature.static.extern.private'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.signature.static.extern.protected.internal'>,
 			declaration_member_method_signature_static_extern_protected_internal$Slots
@@ -3139,7 +3141,7 @@ type _I21 =
 			>,
 			declaration_member_method_signature_static_extern_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.signature.static.extern.protected.internal']
+	| NodeInput<JavaMap, 'declaration.member.method.signature.static.extern.protected.internal'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.signature.static.extern.public'>,
 			declaration_member_method_signature_static_extern_public$Slots
@@ -3148,7 +3150,7 @@ type _I21 =
 			TailInput<JavaMap, 'declaration.member.method.signature.static.extern.public', 'static.extern.public'>,
 			declaration_member_method_signature_static_extern_public$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.signature.static.extern.public']
+	| NodeInput<JavaMap, 'declaration.member.method.signature.static.extern.public'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.signature.static.private'>,
 			declaration_member_method_signature_static_private$Slots
@@ -3157,7 +3159,7 @@ type _I21 =
 			TailInput<JavaMap, 'declaration.member.method.signature.static.private', 'signature.static.private'>,
 			declaration_member_method_signature_static_private$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.signature.static.private']
+	| NodeInput<JavaMap, 'declaration.member.method.signature.static.private'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.signature.static.protected.internal'>,
 			declaration_member_method_signature_static_protected_internal$Slots
@@ -3170,7 +3172,7 @@ type _I21 =
 			>,
 			declaration_member_method_signature_static_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.signature.static.protected.internal']
+	| NodeInput<JavaMap, 'declaration.member.method.signature.static.protected.internal'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.signature.static.public'>,
 			declaration_member_method_signature_static_public$Slots
@@ -3179,13 +3181,13 @@ type _I21 =
 			TailInput<JavaMap, 'declaration.member.method.signature.static.public', 'signature.static.public'>,
 			declaration_member_method_signature_static_public$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.signature.static.public']
+	| NodeInput<JavaMap, 'declaration.member.method.signature.static.public'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.member.method.static'>, declaration_member_method_static$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'declaration.member.method.static', 'method.static'>,
 			declaration_member_method_static$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.static']
+	| NodeInput<JavaMap, 'declaration.member.method.static'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.static.private'>,
 			declaration_member_method_static_private$Slots
@@ -3194,7 +3196,7 @@ type _I21 =
 			TailInput<JavaMap, 'declaration.member.method.static.private', 'method.static.private'>,
 			declaration_member_method_static_private$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.static.private']
+	| NodeInput<JavaMap, 'declaration.member.method.static.private'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.static.protected.internal'>,
 			declaration_member_method_static_protected_internal$Slots
@@ -3203,7 +3205,7 @@ type _I21 =
 			TailInput<JavaMap, 'declaration.member.method.static.protected.internal', 'method.static.protected.internal'>,
 			declaration_member_method_static_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.static.protected.internal']
+	| NodeInput<JavaMap, 'declaration.member.method.static.protected.internal'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.static.public'>,
 			declaration_member_method_static_public$Slots
@@ -3212,22 +3214,22 @@ type _I21 =
 			TailInput<JavaMap, 'declaration.member.method.static.public', 'method.static.public'>,
 			declaration_member_method_static_public$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.static.public']
+	| NodeInput<JavaMap, 'declaration.member.method.static.public'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.member.static_block'>, declaration_member_static_block$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'declaration.member.static_block', 'static_block'>,
 			declaration_member_static_block$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.static_block']
+	| NodeInput<JavaMap, 'declaration.member.static_block'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.type.class'>, declaration_type_class$Slots>
 	| ArmInput<TailInput<JavaMap, 'declaration.type.class', 'class'>, declaration_type_class$Slots>
-	| JavaMap['nodes']['declaration.type.class']
+	| NodeInput<JavaMap, 'declaration.type.class'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.type.class.private'>, declaration_type_class_private$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'declaration.type.class.private', 'class.private'>,
 			declaration_type_class_private$Slots
 	  >
-	| JavaMap['nodes']['declaration.type.class.private']
+	| NodeInput<JavaMap, 'declaration.type.class.private'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.type.class.protected.internal'>,
 			declaration_type_class_protected_internal$Slots
@@ -3236,19 +3238,19 @@ type _I21 =
 			TailInput<JavaMap, 'declaration.type.class.protected.internal', 'class.protected.internal'>,
 			declaration_type_class_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.type.class.protected.internal']
+	| NodeInput<JavaMap, 'declaration.type.class.protected.internal'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.type.class.public'>, declaration_type_class_public$Slots>
 	| ArmInput<TailInput<JavaMap, 'declaration.type.class.public', 'class.public'>, declaration_type_class_public$Slots>
-	| JavaMap['nodes']['declaration.type.class.public']
+	| NodeInput<JavaMap, 'declaration.type.class.public'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.type.class.record'>, declaration_type_class_record$Slots>
 	| ArmInput<TailInput<JavaMap, 'declaration.type.class.record', 'record'>, declaration_type_class_record$Slots>
-	| JavaMap['nodes']['declaration.type.class.record']
+	| NodeInput<JavaMap, 'declaration.type.class.record'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.type.class.record.private'>, declaration_type_class_record_private$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'declaration.type.class.record.private', 'record.private'>,
 			declaration_type_class_record_private$Slots
 	  >
-	| JavaMap['nodes']['declaration.type.class.record.private']
+	| NodeInput<JavaMap, 'declaration.type.class.record.private'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.type.class.record.protected.internal'>,
 			declaration_type_class_record_protected_internal$Slots
@@ -3257,19 +3259,19 @@ type _I21 =
 			TailInput<JavaMap, 'declaration.type.class.record.protected.internal', 'record.protected.internal'>,
 			declaration_type_class_record_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.type.class.record.protected.internal']
+	| NodeInput<JavaMap, 'declaration.type.class.record.protected.internal'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.type.class.record.public'>, declaration_type_class_record_public$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'declaration.type.class.record.public', 'record.public'>,
 			declaration_type_class_record_public$Slots
 	  >
-	| JavaMap['nodes']['declaration.type.class.record.public']
+	| NodeInput<JavaMap, 'declaration.type.class.record.public'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.type.enum'>, declaration_type_enum$Slots>
 	| ArmInput<TailInput<JavaMap, 'declaration.type.enum', 'enum'>, declaration_type_enum$Slots>
-	| JavaMap['nodes']['declaration.type.enum']
+	| NodeInput<JavaMap, 'declaration.type.enum'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.type.enum.private'>, declaration_type_enum_private$Slots>
 	| ArmInput<TailInput<JavaMap, 'declaration.type.enum.private', 'enum.private'>, declaration_type_enum_private$Slots>
-	| JavaMap['nodes']['declaration.type.enum.private']
+	| NodeInput<JavaMap, 'declaration.type.enum.private'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.type.enum.protected.internal'>,
 			declaration_type_enum_protected_internal$Slots
@@ -3278,19 +3280,19 @@ type _I21 =
 			TailInput<JavaMap, 'declaration.type.enum.protected.internal', 'enum.protected.internal'>,
 			declaration_type_enum_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.type.enum.protected.internal']
+	| NodeInput<JavaMap, 'declaration.type.enum.protected.internal'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.type.enum.public'>, declaration_type_enum_public$Slots>
 	| ArmInput<TailInput<JavaMap, 'declaration.type.enum.public', 'enum.public'>, declaration_type_enum_public$Slots>
-	| JavaMap['nodes']['declaration.type.enum.public']
+	| NodeInput<JavaMap, 'declaration.type.enum.public'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.type.interface'>, declaration_type_interface$Slots>
 	| ArmInput<TailInput<JavaMap, 'declaration.type.interface', 'interface'>, declaration_type_interface$Slots>
-	| JavaMap['nodes']['declaration.type.interface']
+	| NodeInput<JavaMap, 'declaration.type.interface'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.type.interface.annotation'>, declaration_type_interface_annotation$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'declaration.type.interface.annotation', 'annotation'>,
 			declaration_type_interface_annotation$Slots
 	  >
-	| JavaMap['nodes']['declaration.type.interface.annotation']
+	| NodeInput<JavaMap, 'declaration.type.interface.annotation'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.type.interface.annotation.private'>,
 			declaration_type_interface_annotation_private$Slots
@@ -3299,7 +3301,7 @@ type _I21 =
 			TailInput<JavaMap, 'declaration.type.interface.annotation.private', 'annotation.private'>,
 			declaration_type_interface_annotation_private$Slots
 	  >
-	| JavaMap['nodes']['declaration.type.interface.annotation.private']
+	| NodeInput<JavaMap, 'declaration.type.interface.annotation.private'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.type.interface.annotation.protected.internal'>,
 			declaration_type_interface_annotation_protected_internal$Slots
@@ -3308,7 +3310,7 @@ type _I21 =
 			TailInput<JavaMap, 'declaration.type.interface.annotation.protected.internal', 'annotation.protected.internal'>,
 			declaration_type_interface_annotation_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.type.interface.annotation.protected.internal']
+	| NodeInput<JavaMap, 'declaration.type.interface.annotation.protected.internal'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.type.interface.annotation.public'>,
 			declaration_type_interface_annotation_public$Slots
@@ -3317,13 +3319,13 @@ type _I21 =
 			TailInput<JavaMap, 'declaration.type.interface.annotation.public', 'annotation.public'>,
 			declaration_type_interface_annotation_public$Slots
 	  >
-	| JavaMap['nodes']['declaration.type.interface.annotation.public']
+	| NodeInput<JavaMap, 'declaration.type.interface.annotation.public'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.type.interface.private'>, declaration_type_interface_private$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'declaration.type.interface.private', 'interface.private'>,
 			declaration_type_interface_private$Slots
 	  >
-	| JavaMap['nodes']['declaration.type.interface.private']
+	| NodeInput<JavaMap, 'declaration.type.interface.private'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.type.interface.protected.internal'>,
 			declaration_type_interface_protected_internal$Slots
@@ -3332,37 +3334,37 @@ type _I21 =
 			TailInput<JavaMap, 'declaration.type.interface.protected.internal', 'interface.protected.internal'>,
 			declaration_type_interface_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.type.interface.protected.internal']
+	| NodeInput<JavaMap, 'declaration.type.interface.protected.internal'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.type.interface.public'>, declaration_type_interface_public$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'declaration.type.interface.public', 'interface.public'>,
 			declaration_type_interface_public$Slots
 	  >
-	| JavaMap['nodes']['declaration.type.interface.public']
+	| NodeInput<JavaMap, 'declaration.type.interface.public'>
 	| ArmInput<BuildInput<JavaMap, 'statement.block'>, statement_block$Slots>
 	| ArmInput<TailInput<JavaMap, 'statement.block', 'block'>, statement_block$Slots>
-	| JavaMap['nodes']['statement.block'];
+	| NodeInput<JavaMap, 'statement.block'>;
 type _I22 =
 	| ';'
 	| Text<JavaMap, 'statement.empty'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.constant'>, declaration_constant$Slots>
 	| ArmInput<TailInput<JavaMap, 'declaration.constant', 'constant'>, declaration_constant$Slots>
-	| JavaMap['nodes']['declaration.constant']
+	| NodeInput<JavaMap, 'declaration.constant'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.constant.private'>, declaration_constant_private$Slots>
 	| ArmInput<TailInput<JavaMap, 'declaration.constant.private', 'constant.private'>, declaration_constant_private$Slots>
-	| JavaMap['nodes']['declaration.constant.private']
+	| NodeInput<JavaMap, 'declaration.constant.private'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.constant.public'>, declaration_constant_public$Slots>
 	| ArmInput<TailInput<JavaMap, 'declaration.constant.public', 'constant.public'>, declaration_constant_public$Slots>
-	| JavaMap['nodes']['declaration.constant.public']
+	| NodeInput<JavaMap, 'declaration.constant.public'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.member.method'>, declaration_member_method$Slots>
 	| ArmInput<TailInput<JavaMap, 'declaration.member.method', 'method'>, declaration_member_method$Slots>
-	| JavaMap['nodes']['declaration.member.method']
+	| NodeInput<JavaMap, 'declaration.member.method'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.member.method.private'>, declaration_member_method_private$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'declaration.member.method.private', 'method.private'>,
 			declaration_member_method_private$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.private']
+	| NodeInput<JavaMap, 'declaration.member.method.private'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.protected.internal'>,
 			declaration_member_method_protected_internal$Slots
@@ -3371,13 +3373,13 @@ type _I22 =
 			TailInput<JavaMap, 'declaration.member.method.protected.internal', 'method.protected.internal'>,
 			declaration_member_method_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.protected.internal']
+	| NodeInput<JavaMap, 'declaration.member.method.protected.internal'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.member.method.public'>, declaration_member_method_public$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'declaration.member.method.public', 'method.public'>,
 			declaration_member_method_public$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.public']
+	| NodeInput<JavaMap, 'declaration.member.method.public'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.signature', 'method_declaration'>,
 			declaration_member_method_signature$296$Slots
@@ -3386,7 +3388,7 @@ type _I22 =
 			TailInput<JavaMap, 'declaration.member.method.signature', 'signature', 'method_declaration'>,
 			declaration_member_method_signature$296$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.signature']
+	| NodeInput<JavaMap, 'declaration.member.method.signature'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.signature.abstract', 'method_declaration'>,
 			declaration_member_method_signature_abstract$296$Slots
@@ -3395,7 +3397,7 @@ type _I22 =
 			TailInput<JavaMap, 'declaration.member.method.signature.abstract', 'abstract', 'method_declaration'>,
 			declaration_member_method_signature_abstract$296$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.signature.abstract']
+	| NodeInput<JavaMap, 'declaration.member.method.signature.abstract'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.signature.abstract.protected.internal'>,
 			declaration_member_method_signature_abstract_protected_internal$Slots
@@ -3408,7 +3410,7 @@ type _I22 =
 			>,
 			declaration_member_method_signature_abstract_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.signature.abstract.protected.internal']
+	| NodeInput<JavaMap, 'declaration.member.method.signature.abstract.protected.internal'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.signature.abstract.public', 'method_declaration'>,
 			declaration_member_method_signature_abstract_public$296$Slots
@@ -3422,7 +3424,7 @@ type _I22 =
 			>,
 			declaration_member_method_signature_abstract_public$296$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.signature.abstract.public']
+	| NodeInput<JavaMap, 'declaration.member.method.signature.abstract.public'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.signature.extern'>,
 			declaration_member_method_signature_extern$Slots
@@ -3431,7 +3433,7 @@ type _I22 =
 			TailInput<JavaMap, 'declaration.member.method.signature.extern', 'signature.extern'>,
 			declaration_member_method_signature_extern$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.signature.extern']
+	| NodeInput<JavaMap, 'declaration.member.method.signature.extern'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.signature.extern.private'>,
 			declaration_member_method_signature_extern_private$Slots
@@ -3440,7 +3442,7 @@ type _I22 =
 			TailInput<JavaMap, 'declaration.member.method.signature.extern.private', 'signature.extern.private'>,
 			declaration_member_method_signature_extern_private$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.signature.extern.private']
+	| NodeInput<JavaMap, 'declaration.member.method.signature.extern.private'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.signature.extern.protected.internal'>,
 			declaration_member_method_signature_extern_protected_internal$Slots
@@ -3453,7 +3455,7 @@ type _I22 =
 			>,
 			declaration_member_method_signature_extern_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.signature.extern.protected.internal']
+	| NodeInput<JavaMap, 'declaration.member.method.signature.extern.protected.internal'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.signature.extern.public'>,
 			declaration_member_method_signature_extern_public$Slots
@@ -3462,7 +3464,7 @@ type _I22 =
 			TailInput<JavaMap, 'declaration.member.method.signature.extern.public', 'signature.extern.public'>,
 			declaration_member_method_signature_extern_public$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.signature.extern.public']
+	| NodeInput<JavaMap, 'declaration.member.method.signature.extern.public'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.signature.private'>,
 			declaration_member_method_signature_private$Slots
@@ -3471,7 +3473,7 @@ type _I22 =
 			TailInput<JavaMap, 'declaration.member.method.signature.private', 'signature.private'>,
 			declaration_member_method_signature_private$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.signature.private']
+	| NodeInput<JavaMap, 'declaration.member.method.signature.private'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.signature.protected.internal'>,
 			declaration_member_method_signature_protected_internal$Slots
@@ -3480,7 +3482,7 @@ type _I22 =
 			TailInput<JavaMap, 'declaration.member.method.signature.protected.internal', 'signature.protected.internal'>,
 			declaration_member_method_signature_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.signature.protected.internal']
+	| NodeInput<JavaMap, 'declaration.member.method.signature.protected.internal'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.signature.public', 'method_declaration'>,
 			declaration_member_method_signature_public$296$Slots
@@ -3489,7 +3491,7 @@ type _I22 =
 			TailInput<JavaMap, 'declaration.member.method.signature.public', 'signature.public', 'method_declaration'>,
 			declaration_member_method_signature_public$296$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.signature.public']
+	| NodeInput<JavaMap, 'declaration.member.method.signature.public'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.signature.static'>,
 			declaration_member_method_signature_static$Slots
@@ -3498,7 +3500,7 @@ type _I22 =
 			TailInput<JavaMap, 'declaration.member.method.signature.static', 'signature.static'>,
 			declaration_member_method_signature_static$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.signature.static']
+	| NodeInput<JavaMap, 'declaration.member.method.signature.static'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.signature.static.extern'>,
 			declaration_member_method_signature_static_extern$Slots
@@ -3507,7 +3509,7 @@ type _I22 =
 			TailInput<JavaMap, 'declaration.member.method.signature.static.extern', 'static.extern'>,
 			declaration_member_method_signature_static_extern$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.signature.static.extern']
+	| NodeInput<JavaMap, 'declaration.member.method.signature.static.extern'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.signature.static.extern.private'>,
 			declaration_member_method_signature_static_extern_private$Slots
@@ -3516,7 +3518,7 @@ type _I22 =
 			TailInput<JavaMap, 'declaration.member.method.signature.static.extern.private', 'static.extern.private'>,
 			declaration_member_method_signature_static_extern_private$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.signature.static.extern.private']
+	| NodeInput<JavaMap, 'declaration.member.method.signature.static.extern.private'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.signature.static.extern.protected.internal'>,
 			declaration_member_method_signature_static_extern_protected_internal$Slots
@@ -3529,7 +3531,7 @@ type _I22 =
 			>,
 			declaration_member_method_signature_static_extern_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.signature.static.extern.protected.internal']
+	| NodeInput<JavaMap, 'declaration.member.method.signature.static.extern.protected.internal'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.signature.static.extern.public'>,
 			declaration_member_method_signature_static_extern_public$Slots
@@ -3538,7 +3540,7 @@ type _I22 =
 			TailInput<JavaMap, 'declaration.member.method.signature.static.extern.public', 'static.extern.public'>,
 			declaration_member_method_signature_static_extern_public$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.signature.static.extern.public']
+	| NodeInput<JavaMap, 'declaration.member.method.signature.static.extern.public'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.signature.static.private'>,
 			declaration_member_method_signature_static_private$Slots
@@ -3547,7 +3549,7 @@ type _I22 =
 			TailInput<JavaMap, 'declaration.member.method.signature.static.private', 'signature.static.private'>,
 			declaration_member_method_signature_static_private$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.signature.static.private']
+	| NodeInput<JavaMap, 'declaration.member.method.signature.static.private'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.signature.static.protected.internal'>,
 			declaration_member_method_signature_static_protected_internal$Slots
@@ -3560,7 +3562,7 @@ type _I22 =
 			>,
 			declaration_member_method_signature_static_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.signature.static.protected.internal']
+	| NodeInput<JavaMap, 'declaration.member.method.signature.static.protected.internal'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.signature.static.public'>,
 			declaration_member_method_signature_static_public$Slots
@@ -3569,13 +3571,13 @@ type _I22 =
 			TailInput<JavaMap, 'declaration.member.method.signature.static.public', 'signature.static.public'>,
 			declaration_member_method_signature_static_public$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.signature.static.public']
+	| NodeInput<JavaMap, 'declaration.member.method.signature.static.public'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.member.method.static'>, declaration_member_method_static$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'declaration.member.method.static', 'method.static'>,
 			declaration_member_method_static$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.static']
+	| NodeInput<JavaMap, 'declaration.member.method.static'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.static.private'>,
 			declaration_member_method_static_private$Slots
@@ -3584,7 +3586,7 @@ type _I22 =
 			TailInput<JavaMap, 'declaration.member.method.static.private', 'method.static.private'>,
 			declaration_member_method_static_private$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.static.private']
+	| NodeInput<JavaMap, 'declaration.member.method.static.private'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.static.protected.internal'>,
 			declaration_member_method_static_protected_internal$Slots
@@ -3593,7 +3595,7 @@ type _I22 =
 			TailInput<JavaMap, 'declaration.member.method.static.protected.internal', 'method.static.protected.internal'>,
 			declaration_member_method_static_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.static.protected.internal']
+	| NodeInput<JavaMap, 'declaration.member.method.static.protected.internal'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.static.public'>,
 			declaration_member_method_static_public$Slots
@@ -3602,16 +3604,16 @@ type _I22 =
 			TailInput<JavaMap, 'declaration.member.method.static.public', 'method.static.public'>,
 			declaration_member_method_static_public$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.static.public']
+	| NodeInput<JavaMap, 'declaration.member.method.static.public'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.type.class'>, declaration_type_class$Slots>
 	| ArmInput<TailInput<JavaMap, 'declaration.type.class', 'class'>, declaration_type_class$Slots>
-	| JavaMap['nodes']['declaration.type.class']
+	| NodeInput<JavaMap, 'declaration.type.class'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.type.class.private'>, declaration_type_class_private$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'declaration.type.class.private', 'class.private'>,
 			declaration_type_class_private$Slots
 	  >
-	| JavaMap['nodes']['declaration.type.class.private']
+	| NodeInput<JavaMap, 'declaration.type.class.private'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.type.class.protected.internal'>,
 			declaration_type_class_protected_internal$Slots
@@ -3620,19 +3622,19 @@ type _I22 =
 			TailInput<JavaMap, 'declaration.type.class.protected.internal', 'class.protected.internal'>,
 			declaration_type_class_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.type.class.protected.internal']
+	| NodeInput<JavaMap, 'declaration.type.class.protected.internal'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.type.class.public'>, declaration_type_class_public$Slots>
 	| ArmInput<TailInput<JavaMap, 'declaration.type.class.public', 'class.public'>, declaration_type_class_public$Slots>
-	| JavaMap['nodes']['declaration.type.class.public']
+	| NodeInput<JavaMap, 'declaration.type.class.public'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.type.class.record'>, declaration_type_class_record$Slots>
 	| ArmInput<TailInput<JavaMap, 'declaration.type.class.record', 'record'>, declaration_type_class_record$Slots>
-	| JavaMap['nodes']['declaration.type.class.record']
+	| NodeInput<JavaMap, 'declaration.type.class.record'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.type.class.record.private'>, declaration_type_class_record_private$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'declaration.type.class.record.private', 'record.private'>,
 			declaration_type_class_record_private$Slots
 	  >
-	| JavaMap['nodes']['declaration.type.class.record.private']
+	| NodeInput<JavaMap, 'declaration.type.class.record.private'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.type.class.record.protected.internal'>,
 			declaration_type_class_record_protected_internal$Slots
@@ -3641,19 +3643,19 @@ type _I22 =
 			TailInput<JavaMap, 'declaration.type.class.record.protected.internal', 'record.protected.internal'>,
 			declaration_type_class_record_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.type.class.record.protected.internal']
+	| NodeInput<JavaMap, 'declaration.type.class.record.protected.internal'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.type.class.record.public'>, declaration_type_class_record_public$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'declaration.type.class.record.public', 'record.public'>,
 			declaration_type_class_record_public$Slots
 	  >
-	| JavaMap['nodes']['declaration.type.class.record.public']
+	| NodeInput<JavaMap, 'declaration.type.class.record.public'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.type.enum'>, declaration_type_enum$Slots>
 	| ArmInput<TailInput<JavaMap, 'declaration.type.enum', 'enum'>, declaration_type_enum$Slots>
-	| JavaMap['nodes']['declaration.type.enum']
+	| NodeInput<JavaMap, 'declaration.type.enum'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.type.enum.private'>, declaration_type_enum_private$Slots>
 	| ArmInput<TailInput<JavaMap, 'declaration.type.enum.private', 'enum.private'>, declaration_type_enum_private$Slots>
-	| JavaMap['nodes']['declaration.type.enum.private']
+	| NodeInput<JavaMap, 'declaration.type.enum.private'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.type.enum.protected.internal'>,
 			declaration_type_enum_protected_internal$Slots
@@ -3662,19 +3664,19 @@ type _I22 =
 			TailInput<JavaMap, 'declaration.type.enum.protected.internal', 'enum.protected.internal'>,
 			declaration_type_enum_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.type.enum.protected.internal']
+	| NodeInput<JavaMap, 'declaration.type.enum.protected.internal'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.type.enum.public'>, declaration_type_enum_public$Slots>
 	| ArmInput<TailInput<JavaMap, 'declaration.type.enum.public', 'enum.public'>, declaration_type_enum_public$Slots>
-	| JavaMap['nodes']['declaration.type.enum.public']
+	| NodeInput<JavaMap, 'declaration.type.enum.public'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.type.interface'>, declaration_type_interface$Slots>
 	| ArmInput<TailInput<JavaMap, 'declaration.type.interface', 'interface'>, declaration_type_interface$Slots>
-	| JavaMap['nodes']['declaration.type.interface']
+	| NodeInput<JavaMap, 'declaration.type.interface'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.type.interface.annotation'>, declaration_type_interface_annotation$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'declaration.type.interface.annotation', 'annotation'>,
 			declaration_type_interface_annotation$Slots
 	  >
-	| JavaMap['nodes']['declaration.type.interface.annotation']
+	| NodeInput<JavaMap, 'declaration.type.interface.annotation'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.type.interface.annotation.private'>,
 			declaration_type_interface_annotation_private$Slots
@@ -3683,7 +3685,7 @@ type _I22 =
 			TailInput<JavaMap, 'declaration.type.interface.annotation.private', 'annotation.private'>,
 			declaration_type_interface_annotation_private$Slots
 	  >
-	| JavaMap['nodes']['declaration.type.interface.annotation.private']
+	| NodeInput<JavaMap, 'declaration.type.interface.annotation.private'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.type.interface.annotation.protected.internal'>,
 			declaration_type_interface_annotation_protected_internal$Slots
@@ -3692,7 +3694,7 @@ type _I22 =
 			TailInput<JavaMap, 'declaration.type.interface.annotation.protected.internal', 'annotation.protected.internal'>,
 			declaration_type_interface_annotation_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.type.interface.annotation.protected.internal']
+	| NodeInput<JavaMap, 'declaration.type.interface.annotation.protected.internal'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.type.interface.annotation.public'>,
 			declaration_type_interface_annotation_public$Slots
@@ -3701,13 +3703,13 @@ type _I22 =
 			TailInput<JavaMap, 'declaration.type.interface.annotation.public', 'annotation.public'>,
 			declaration_type_interface_annotation_public$Slots
 	  >
-	| JavaMap['nodes']['declaration.type.interface.annotation.public']
+	| NodeInput<JavaMap, 'declaration.type.interface.annotation.public'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.type.interface.private'>, declaration_type_interface_private$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'declaration.type.interface.private', 'interface.private'>,
 			declaration_type_interface_private$Slots
 	  >
-	| JavaMap['nodes']['declaration.type.interface.private']
+	| NodeInput<JavaMap, 'declaration.type.interface.private'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.type.interface.protected.internal'>,
 			declaration_type_interface_protected_internal$Slots
@@ -3716,25 +3718,25 @@ type _I22 =
 			TailInput<JavaMap, 'declaration.type.interface.protected.internal', 'interface.protected.internal'>,
 			declaration_type_interface_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.type.interface.protected.internal']
+	| NodeInput<JavaMap, 'declaration.type.interface.protected.internal'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.type.interface.public'>, declaration_type_interface_public$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'declaration.type.interface.public', 'interface.public'>,
 			declaration_type_interface_public$Slots
 	  >
-	| JavaMap['nodes']['declaration.type.interface.public'];
+	| NodeInput<JavaMap, 'declaration.type.interface.public'>;
 type _I23 =
 	| ';'
 	| Text<JavaMap, 'statement.empty'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.constant'>, declaration_constant$Slots>
 	| ArmInput<TailInput<JavaMap, 'declaration.constant', 'constant'>, declaration_constant$Slots>
-	| JavaMap['nodes']['declaration.constant']
+	| NodeInput<JavaMap, 'declaration.constant'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.constant.private'>, declaration_constant_private$Slots>
 	| ArmInput<TailInput<JavaMap, 'declaration.constant.private', 'constant.private'>, declaration_constant_private$Slots>
-	| JavaMap['nodes']['declaration.constant.private']
+	| NodeInput<JavaMap, 'declaration.constant.private'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.constant.public'>, declaration_constant_public$Slots>
 	| ArmInput<TailInput<JavaMap, 'declaration.constant.public', 'constant.public'>, declaration_constant_public$Slots>
-	| JavaMap['nodes']['declaration.constant.public']
+	| NodeInput<JavaMap, 'declaration.constant.public'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.signature', 'annotation_type_element_declaration'>,
 			declaration_member_method_signature$270$Slots
@@ -3743,7 +3745,7 @@ type _I23 =
 			TailInput<JavaMap, 'declaration.member.method.signature', 'signature', 'annotation_type_element_declaration'>,
 			declaration_member_method_signature$270$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.signature']
+	| NodeInput<JavaMap, 'declaration.member.method.signature'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.signature.abstract', 'annotation_type_element_declaration'>,
 			declaration_member_method_signature_abstract$270$Slots
@@ -3757,7 +3759,7 @@ type _I23 =
 			>,
 			declaration_member_method_signature_abstract$270$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.signature.abstract']
+	| NodeInput<JavaMap, 'declaration.member.method.signature.abstract'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.signature.abstract.public', 'annotation_type_element_declaration'>,
 			declaration_member_method_signature_abstract_public$270$Slots
@@ -3771,7 +3773,7 @@ type _I23 =
 			>,
 			declaration_member_method_signature_abstract_public$270$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.signature.abstract.public']
+	| NodeInput<JavaMap, 'declaration.member.method.signature.abstract.public'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.signature.public', 'annotation_type_element_declaration'>,
 			declaration_member_method_signature_public$270$Slots
@@ -3785,16 +3787,16 @@ type _I23 =
 			>,
 			declaration_member_method_signature_public$270$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.signature.public']
+	| NodeInput<JavaMap, 'declaration.member.method.signature.public'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.type.class'>, declaration_type_class$Slots>
 	| ArmInput<TailInput<JavaMap, 'declaration.type.class', 'class'>, declaration_type_class$Slots>
-	| JavaMap['nodes']['declaration.type.class']
+	| NodeInput<JavaMap, 'declaration.type.class'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.type.class.private'>, declaration_type_class_private$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'declaration.type.class.private', 'class.private'>,
 			declaration_type_class_private$Slots
 	  >
-	| JavaMap['nodes']['declaration.type.class.private']
+	| NodeInput<JavaMap, 'declaration.type.class.private'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.type.class.protected.internal'>,
 			declaration_type_class_protected_internal$Slots
@@ -3803,16 +3805,16 @@ type _I23 =
 			TailInput<JavaMap, 'declaration.type.class.protected.internal', 'class.protected.internal'>,
 			declaration_type_class_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.type.class.protected.internal']
+	| NodeInput<JavaMap, 'declaration.type.class.protected.internal'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.type.class.public'>, declaration_type_class_public$Slots>
 	| ArmInput<TailInput<JavaMap, 'declaration.type.class.public', 'class.public'>, declaration_type_class_public$Slots>
-	| JavaMap['nodes']['declaration.type.class.public']
+	| NodeInput<JavaMap, 'declaration.type.class.public'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.type.enum'>, declaration_type_enum$Slots>
 	| ArmInput<TailInput<JavaMap, 'declaration.type.enum', 'enum'>, declaration_type_enum$Slots>
-	| JavaMap['nodes']['declaration.type.enum']
+	| NodeInput<JavaMap, 'declaration.type.enum'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.type.enum.private'>, declaration_type_enum_private$Slots>
 	| ArmInput<TailInput<JavaMap, 'declaration.type.enum.private', 'enum.private'>, declaration_type_enum_private$Slots>
-	| JavaMap['nodes']['declaration.type.enum.private']
+	| NodeInput<JavaMap, 'declaration.type.enum.private'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.type.enum.protected.internal'>,
 			declaration_type_enum_protected_internal$Slots
@@ -3821,19 +3823,19 @@ type _I23 =
 			TailInput<JavaMap, 'declaration.type.enum.protected.internal', 'enum.protected.internal'>,
 			declaration_type_enum_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.type.enum.protected.internal']
+	| NodeInput<JavaMap, 'declaration.type.enum.protected.internal'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.type.enum.public'>, declaration_type_enum_public$Slots>
 	| ArmInput<TailInput<JavaMap, 'declaration.type.enum.public', 'enum.public'>, declaration_type_enum_public$Slots>
-	| JavaMap['nodes']['declaration.type.enum.public']
+	| NodeInput<JavaMap, 'declaration.type.enum.public'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.type.interface'>, declaration_type_interface$Slots>
 	| ArmInput<TailInput<JavaMap, 'declaration.type.interface', 'interface'>, declaration_type_interface$Slots>
-	| JavaMap['nodes']['declaration.type.interface']
+	| NodeInput<JavaMap, 'declaration.type.interface'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.type.interface.annotation'>, declaration_type_interface_annotation$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'declaration.type.interface.annotation', 'annotation'>,
 			declaration_type_interface_annotation$Slots
 	  >
-	| JavaMap['nodes']['declaration.type.interface.annotation']
+	| NodeInput<JavaMap, 'declaration.type.interface.annotation'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.type.interface.annotation.private'>,
 			declaration_type_interface_annotation_private$Slots
@@ -3842,7 +3844,7 @@ type _I23 =
 			TailInput<JavaMap, 'declaration.type.interface.annotation.private', 'annotation.private'>,
 			declaration_type_interface_annotation_private$Slots
 	  >
-	| JavaMap['nodes']['declaration.type.interface.annotation.private']
+	| NodeInput<JavaMap, 'declaration.type.interface.annotation.private'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.type.interface.annotation.protected.internal'>,
 			declaration_type_interface_annotation_protected_internal$Slots
@@ -3851,7 +3853,7 @@ type _I23 =
 			TailInput<JavaMap, 'declaration.type.interface.annotation.protected.internal', 'annotation.protected.internal'>,
 			declaration_type_interface_annotation_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.type.interface.annotation.protected.internal']
+	| NodeInput<JavaMap, 'declaration.type.interface.annotation.protected.internal'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.type.interface.annotation.public'>,
 			declaration_type_interface_annotation_public$Slots
@@ -3860,13 +3862,13 @@ type _I23 =
 			TailInput<JavaMap, 'declaration.type.interface.annotation.public', 'annotation.public'>,
 			declaration_type_interface_annotation_public$Slots
 	  >
-	| JavaMap['nodes']['declaration.type.interface.annotation.public']
+	| NodeInput<JavaMap, 'declaration.type.interface.annotation.public'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.type.interface.private'>, declaration_type_interface_private$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'declaration.type.interface.private', 'interface.private'>,
 			declaration_type_interface_private$Slots
 	  >
-	| JavaMap['nodes']['declaration.type.interface.private']
+	| NodeInput<JavaMap, 'declaration.type.interface.private'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.type.interface.protected.internal'>,
 			declaration_type_interface_protected_internal$Slots
@@ -3875,13 +3877,13 @@ type _I23 =
 			TailInput<JavaMap, 'declaration.type.interface.protected.internal', 'interface.protected.internal'>,
 			declaration_type_interface_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.type.interface.protected.internal']
+	| NodeInput<JavaMap, 'declaration.type.interface.protected.internal'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.type.interface.public'>, declaration_type_interface_public$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'declaration.type.interface.public', 'interface.public'>,
 			declaration_type_interface_public$Slots
 	  >
-	| JavaMap['nodes']['declaration.type.interface.public'];
+	| NodeInput<JavaMap, 'declaration.type.interface.public'>;
 type _I24 =
 	| 'this'
 	| Text<JavaMap, 'identifier.receiver'>
@@ -3891,13 +3893,13 @@ type _I24 =
 	| true
 	| ArmInput<BuildInput<JavaMap, 'expression.assignment'>, expression_assignment$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.assignment', 'assignment'>, expression_assignment$Slots>
-	| JavaMap['nodes']['expression.assignment']
+	| NodeInput<JavaMap, 'expression.assignment'>
 	| ArmInput<BuildInput<JavaMap, 'expression.assignment.compound.add'>, expression_assignment_compound_add$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'expression.assignment.compound.add', 'compound.add'>,
 			expression_assignment_compound_add$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.add']
+	| NodeInput<JavaMap, 'expression.assignment.compound.add'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.assignment.compound.bitwise_and'>,
 			expression_assignment_compound_bitwise_and$Slots
@@ -3906,7 +3908,7 @@ type _I24 =
 			TailInput<JavaMap, 'expression.assignment.compound.bitwise_and', 'bitwise_and'>,
 			expression_assignment_compound_bitwise_and$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.bitwise_and']
+	| NodeInput<JavaMap, 'expression.assignment.compound.bitwise_and'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.assignment.compound.bitwise_or'>,
 			expression_assignment_compound_bitwise_or$Slots
@@ -3915,7 +3917,7 @@ type _I24 =
 			TailInput<JavaMap, 'expression.assignment.compound.bitwise_or', 'bitwise_or'>,
 			expression_assignment_compound_bitwise_or$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.bitwise_or']
+	| NodeInput<JavaMap, 'expression.assignment.compound.bitwise_or'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.assignment.compound.bitwise_xor'>,
 			expression_assignment_compound_bitwise_xor$Slots
@@ -3924,19 +3926,19 @@ type _I24 =
 			TailInput<JavaMap, 'expression.assignment.compound.bitwise_xor', 'bitwise_xor'>,
 			expression_assignment_compound_bitwise_xor$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.bitwise_xor']
+	| NodeInput<JavaMap, 'expression.assignment.compound.bitwise_xor'>
 	| ArmInput<BuildInput<JavaMap, 'expression.assignment.compound.divide'>, expression_assignment_compound_divide$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'expression.assignment.compound.divide', 'compound.divide'>,
 			expression_assignment_compound_divide$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.divide']
+	| NodeInput<JavaMap, 'expression.assignment.compound.divide'>
 	| ArmInput<BuildInput<JavaMap, 'expression.assignment.compound.modulo'>, expression_assignment_compound_modulo$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'expression.assignment.compound.modulo', 'compound.modulo'>,
 			expression_assignment_compound_modulo$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.modulo']
+	| NodeInput<JavaMap, 'expression.assignment.compound.modulo'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.assignment.compound.multiply'>,
 			expression_assignment_compound_multiply$Slots
@@ -3945,7 +3947,7 @@ type _I24 =
 			TailInput<JavaMap, 'expression.assignment.compound.multiply', 'compound.multiply'>,
 			expression_assignment_compound_multiply$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.multiply']
+	| NodeInput<JavaMap, 'expression.assignment.compound.multiply'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.assignment.compound.shift_left'>,
 			expression_assignment_compound_shift_left$Slots
@@ -3954,7 +3956,7 @@ type _I24 =
 			TailInput<JavaMap, 'expression.assignment.compound.shift_left', 'shift_left'>,
 			expression_assignment_compound_shift_left$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.shift_left']
+	| NodeInput<JavaMap, 'expression.assignment.compound.shift_left'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.assignment.compound.shift_right'>,
 			expression_assignment_compound_shift_right$Slots
@@ -3963,7 +3965,7 @@ type _I24 =
 			TailInput<JavaMap, 'expression.assignment.compound.shift_right', 'shift_right'>,
 			expression_assignment_compound_shift_right$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.shift_right']
+	| NodeInput<JavaMap, 'expression.assignment.compound.shift_right'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.assignment.compound.shift_right_unsigned'>,
 			expression_assignment_compound_shift_right_unsigned$Slots
@@ -3972,7 +3974,7 @@ type _I24 =
 			TailInput<JavaMap, 'expression.assignment.compound.shift_right_unsigned', 'shift_right_unsigned'>,
 			expression_assignment_compound_shift_right_unsigned$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.shift_right_unsigned']
+	| NodeInput<JavaMap, 'expression.assignment.compound.shift_right_unsigned'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.assignment.compound.subtract'>,
 			expression_assignment_compound_subtract$Slots
@@ -3981,58 +3983,58 @@ type _I24 =
 			TailInput<JavaMap, 'expression.assignment.compound.subtract', 'compound.subtract'>,
 			expression_assignment_compound_subtract$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.subtract']
+	| NodeInput<JavaMap, 'expression.assignment.compound.subtract'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.arithmetic.add'>, expression_binary_arithmetic_add$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'expression.binary.arithmetic.add', 'arithmetic.add'>,
 			expression_binary_arithmetic_add$Slots
 	  >
-	| JavaMap['nodes']['expression.binary.arithmetic.add']
+	| NodeInput<JavaMap, 'expression.binary.arithmetic.add'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.arithmetic.divide'>, expression_binary_arithmetic_divide$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'expression.binary.arithmetic.divide', 'arithmetic.divide'>,
 			expression_binary_arithmetic_divide$Slots
 	  >
-	| JavaMap['nodes']['expression.binary.arithmetic.divide']
+	| NodeInput<JavaMap, 'expression.binary.arithmetic.divide'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.arithmetic.modulo'>, expression_binary_arithmetic_modulo$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'expression.binary.arithmetic.modulo', 'arithmetic.modulo'>,
 			expression_binary_arithmetic_modulo$Slots
 	  >
-	| JavaMap['nodes']['expression.binary.arithmetic.modulo']
+	| NodeInput<JavaMap, 'expression.binary.arithmetic.modulo'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.arithmetic.multiply'>, expression_binary_arithmetic_multiply$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'expression.binary.arithmetic.multiply', 'arithmetic.multiply'>,
 			expression_binary_arithmetic_multiply$Slots
 	  >
-	| JavaMap['nodes']['expression.binary.arithmetic.multiply']
+	| NodeInput<JavaMap, 'expression.binary.arithmetic.multiply'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.arithmetic.subtract'>, expression_binary_arithmetic_subtract$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'expression.binary.arithmetic.subtract', 'arithmetic.subtract'>,
 			expression_binary_arithmetic_subtract$Slots
 	  >
-	| JavaMap['nodes']['expression.binary.arithmetic.subtract']
+	| NodeInput<JavaMap, 'expression.binary.arithmetic.subtract'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.bitwise.and'>, expression_binary_bitwise_and$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.binary.bitwise.and', 'bitwise.and'>, expression_binary_bitwise_and$Slots>
-	| JavaMap['nodes']['expression.binary.bitwise.and']
+	| NodeInput<JavaMap, 'expression.binary.bitwise.and'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.bitwise.or'>, expression_binary_bitwise_or$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.binary.bitwise.or', 'bitwise.or'>, expression_binary_bitwise_or$Slots>
-	| JavaMap['nodes']['expression.binary.bitwise.or']
+	| NodeInput<JavaMap, 'expression.binary.bitwise.or'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.bitwise.xor'>, expression_binary_bitwise_xor$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.binary.bitwise.xor', 'xor'>, expression_binary_bitwise_xor$Slots>
-	| JavaMap['nodes']['expression.binary.bitwise.xor']
+	| NodeInput<JavaMap, 'expression.binary.bitwise.xor'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.comparison.equal'>, expression_binary_comparison_equal$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'expression.binary.comparison.equal', 'equal'>,
 			expression_binary_comparison_equal$Slots
 	  >
-	| JavaMap['nodes']['expression.binary.comparison.equal']
+	| NodeInput<JavaMap, 'expression.binary.comparison.equal'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.comparison.greater'>, expression_binary_comparison_greater$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'expression.binary.comparison.greater', 'greater'>,
 			expression_binary_comparison_greater$Slots
 	  >
-	| JavaMap['nodes']['expression.binary.comparison.greater']
+	| NodeInput<JavaMap, 'expression.binary.comparison.greater'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.binary.comparison.greater_equal'>,
 			expression_binary_comparison_greater_equal$Slots
@@ -4041,10 +4043,10 @@ type _I24 =
 			TailInput<JavaMap, 'expression.binary.comparison.greater_equal', 'greater_equal'>,
 			expression_binary_comparison_greater_equal$Slots
 	  >
-	| JavaMap['nodes']['expression.binary.comparison.greater_equal']
+	| NodeInput<JavaMap, 'expression.binary.comparison.greater_equal'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.comparison.less'>, expression_binary_comparison_less$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.binary.comparison.less', 'less'>, expression_binary_comparison_less$Slots>
-	| JavaMap['nodes']['expression.binary.comparison.less']
+	| NodeInput<JavaMap, 'expression.binary.comparison.less'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.binary.comparison.less_equal'>,
 			expression_binary_comparison_less_equal$Slots
@@ -4053,7 +4055,7 @@ type _I24 =
 			TailInput<JavaMap, 'expression.binary.comparison.less_equal', 'less_equal'>,
 			expression_binary_comparison_less_equal$Slots
 	  >
-	| JavaMap['nodes']['expression.binary.comparison.less_equal']
+	| NodeInput<JavaMap, 'expression.binary.comparison.less_equal'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.binary.comparison.not_equal'>,
 			expression_binary_comparison_not_equal$Slots
@@ -4062,13 +4064,13 @@ type _I24 =
 			TailInput<JavaMap, 'expression.binary.comparison.not_equal', 'not_equal'>,
 			expression_binary_comparison_not_equal$Slots
 	  >
-	| JavaMap['nodes']['expression.binary.comparison.not_equal']
+	| NodeInput<JavaMap, 'expression.binary.comparison.not_equal'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.logical.and'>, expression_binary_logical_and$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.binary.logical.and', 'logical.and'>, expression_binary_logical_and$Slots>
-	| JavaMap['nodes']['expression.binary.logical.and']
+	| NodeInput<JavaMap, 'expression.binary.logical.and'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.logical.or'>, expression_binary_logical_or$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.binary.logical.or', 'logical.or'>, expression_binary_logical_or$Slots>
-	| JavaMap['nodes']['expression.binary.logical.or']
+	| NodeInput<JavaMap, 'expression.binary.logical.or'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.binary.membership.instanceof'>,
 			expression_binary_membership_instanceof$Slots
@@ -4077,13 +4079,13 @@ type _I24 =
 			TailInput<JavaMap, 'expression.binary.membership.instanceof', 'instanceof'>,
 			expression_binary_membership_instanceof$Slots
 	  >
-	| JavaMap['nodes']['expression.binary.membership.instanceof']
+	| NodeInput<JavaMap, 'expression.binary.membership.instanceof'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.shift.left'>, expression_binary_shift_left$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.binary.shift.left', 'left'>, expression_binary_shift_left$Slots>
-	| JavaMap['nodes']['expression.binary.shift.left']
+	| NodeInput<JavaMap, 'expression.binary.shift.left'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.shift.right'>, expression_binary_shift_right$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.binary.shift.right', 'right'>, expression_binary_shift_right$Slots>
-	| JavaMap['nodes']['expression.binary.shift.right']
+	| NodeInput<JavaMap, 'expression.binary.shift.right'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.binary.shift.right_unsigned'>,
 			expression_binary_shift_right_unsigned$Slots
@@ -4092,25 +4094,25 @@ type _I24 =
 			TailInput<JavaMap, 'expression.binary.shift.right_unsigned', 'right_unsigned'>,
 			expression_binary_shift_right_unsigned$Slots
 	  >
-	| JavaMap['nodes']['expression.binary.shift.right_unsigned']
+	| NodeInput<JavaMap, 'expression.binary.shift.right_unsigned'>
 	| ArmInput<BuildInput<JavaMap, 'expression.call', 'method_invocation'>, expression_call$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.call', 'call', 'method_invocation'>, expression_call$Slots>
-	| JavaMap['nodes']['expression.call']
+	| NodeInput<JavaMap, 'expression.call'>
 	| ArmInput<BuildInput<JavaMap, 'expression.call.construct'>, expression_call_construct$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.call.construct', 'construct'>, expression_call_construct$Slots>
-	| JavaMap['nodes']['expression.call.construct']
+	| NodeInput<JavaMap, 'expression.call.construct'>
 	| ArmInput<BuildInput<JavaMap, 'expression.call.member', 'method_invocation'>, expression_call_member$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'expression.call.member', 'call.member', 'method_invocation'>,
 			expression_call_member$Slots
 	  >
-	| JavaMap['nodes']['expression.call.member']
+	| NodeInput<JavaMap, 'expression.call.member'>
 	| ArmInput<BuildInput<JavaMap, 'expression.call.template'>, expression_call_template$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.call.template', 'template'>, expression_call_template$Slots>
-	| JavaMap['nodes']['expression.call.template']
+	| NodeInput<JavaMap, 'expression.call.template'>
 	| ArmInput<BuildInput<JavaMap, 'expression.cast'>, expression_cast$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.cast', 'cast'>, expression_cast$Slots>
-	| JavaMap['nodes']['expression.cast']
+	| NodeInput<JavaMap, 'expression.cast'>
 	| ArmInput<
 			BuildInput<
 				JavaMap,
@@ -4162,94 +4164,94 @@ type _I24 =
 			>,
 			expression_collection_list$324$Slots
 	  >
-	| JavaMap['nodes']['expression.collection.list']
+	| NodeInput<JavaMap, 'expression.collection.list'>
 	| ArmInput<BuildInput<JavaMap, 'expression.conditional'>, expression_conditional$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.conditional', 'conditional'>, expression_conditional$Slots>
-	| JavaMap['nodes']['expression.conditional']
+	| NodeInput<JavaMap, 'expression.conditional'>
 	| ArmInput<BuildInput<JavaMap, 'expression.lambda'>, expression_lambda$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
-	| JavaMap['nodes']['expression.lambda']
+	| NodeInput<JavaMap, 'expression.lambda'>
 	| ArmInput<BuildInput<JavaMap, 'expression.member', 'field_access' | 'qualified_this'>, expression_member$Slots>
 	| ArmInput<BuildInput<JavaMap, 'expression.member', 'field_access' | 'qualified_this'>, expression_member$321$Slots>
-	| JavaMap['nodes']['expression.member']
+	| NodeInput<JavaMap, 'expression.member'>
 	| ArmInput<BuildInput<JavaMap, 'expression.member_reference'>, expression_member_reference$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.member_reference', 'member_reference'>, expression_member_reference$Slots>
-	| JavaMap['nodes']['expression.member_reference']
+	| NodeInput<JavaMap, 'expression.member_reference'>
 	| ArmInput<BuildInput<JavaMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
-	| JavaMap['nodes']['expression.parenthesized']
+	| NodeInput<JavaMap, 'expression.parenthesized'>
 	| ArmInput<BuildInput<JavaMap, 'expression.subscript'>, expression_subscript$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
-	| JavaMap['nodes']['expression.subscript']
+	| NodeInput<JavaMap, 'expression.subscript'>
 	| ArmInput<BuildInput<JavaMap, 'expression.switch'>, expression_switch$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.switch', 'switch'>, expression_switch$Slots>
-	| JavaMap['nodes']['expression.switch']
+	| NodeInput<JavaMap, 'expression.switch'>
 	| ArmInput<BuildInput<JavaMap, 'expression.unary.bitwise_not'>, expression_unary_bitwise_not$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.unary.bitwise_not', 'bitwise_not'>, expression_unary_bitwise_not$Slots>
-	| JavaMap['nodes']['expression.unary.bitwise_not']
+	| NodeInput<JavaMap, 'expression.unary.bitwise_not'>
 	| ArmInput<BuildInput<JavaMap, 'expression.unary.negation'>, expression_unary_negation$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.unary.negation', 'negation'>, expression_unary_negation$Slots>
-	| JavaMap['nodes']['expression.unary.negation']
+	| NodeInput<JavaMap, 'expression.unary.negation'>
 	| ArmInput<BuildInput<JavaMap, 'expression.unary.not'>, expression_unary_not$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.unary.not', 'not'>, expression_unary_not$Slots>
-	| JavaMap['nodes']['expression.unary.not']
+	| NodeInput<JavaMap, 'expression.unary.not'>
 	| ArmInput<BuildInput<JavaMap, 'expression.unary.plus'>, expression_unary_plus$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.unary.plus', 'plus'>, expression_unary_plus$Slots>
-	| JavaMap['nodes']['expression.unary.plus']
+	| NodeInput<JavaMap, 'expression.unary.plus'>
 	| ArmInput<BuildInput<JavaMap, 'expression.update.decrement'>, expression_update_decrement$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.update.decrement', 'decrement'>, expression_update_decrement$Slots>
-	| JavaMap['nodes']['expression.update.decrement']
+	| NodeInput<JavaMap, 'expression.update.decrement'>
 	| ArmInput<BuildInput<JavaMap, 'expression.update.increment'>, expression_update_increment$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.update.increment', 'increment'>, expression_update_increment$Slots>
-	| JavaMap['nodes']['expression.update.increment']
+	| NodeInput<JavaMap, 'expression.update.increment'>
 	| BuildInput<JavaMap, 'identifier.simple'>
 	| TailInput<JavaMap, 'identifier.simple', 'simple' | 'identifier'>
-	| JavaMap['nodes']['identifier.simple']
+	| NodeInput<JavaMap, 'identifier.simple'>
 	| BuildInput<JavaMap, 'literal.boolean.false'>
 	| TailInput<JavaMap, 'literal.boolean.false', 'false'>
-	| JavaMap['nodes']['literal.boolean.false']
+	| NodeInput<JavaMap, 'literal.boolean.false'>
 	| BuildInput<JavaMap, 'literal.boolean.true'>
 	| TailInput<JavaMap, 'literal.boolean.true', 'true'>
-	| JavaMap['nodes']['literal.boolean.true']
-	| BuildInput<JavaMap, 'literal.character'>
-	| TailInput<JavaMap, 'literal.character', 'character'>
-	| JavaMap['nodes']['literal.character']
+	| NodeInput<JavaMap, 'literal.boolean.true'>
+	| ArmInput<BuildInput<JavaMap, 'literal.character'>, literal_character$Slots>
+	| ArmInput<TailInput<JavaMap, 'literal.character', 'character'>, literal_character$Slots>
+	| NodeInput<JavaMap, 'literal.character'>
 	| ArmInput<BuildInput<JavaMap, 'literal.class'>, literal_class$Slots>
 	| ArmInput<TailInput<JavaMap, 'literal.class', 'class'>, literal_class$Slots>
-	| JavaMap['nodes']['literal.class']
+	| NodeInput<JavaMap, 'literal.class'>
 	| BuildInput<JavaMap, 'literal.null'>
 	| TailInput<JavaMap, 'literal.null', 'null'>
-	| JavaMap['nodes']['literal.null']
+	| NodeInput<JavaMap, 'literal.null'>
 	| BuildInput<JavaMap, 'literal.number.float'>
 	| TailInput<JavaMap, 'literal.number.float', 'float'>
-	| JavaMap['nodes']['literal.number.float']
+	| NodeInput<JavaMap, 'literal.number.float'>
 	| BuildInput<JavaMap, 'literal.number.float.hex'>
 	| TailInput<JavaMap, 'literal.number.float.hex', 'float.hex'>
-	| JavaMap['nodes']['literal.number.float.hex']
+	| NodeInput<JavaMap, 'literal.number.float.hex'>
 	| BuildInput<JavaMap, 'literal.number.float.leading_point'>
 	| TailInput<JavaMap, 'literal.number.float.leading_point', 'leading_point'>
-	| JavaMap['nodes']['literal.number.float.leading_point']
+	| NodeInput<JavaMap, 'literal.number.float.leading_point'>
 	| BuildInput<JavaMap, 'literal.number.float.scientific'>
 	| TailInput<JavaMap, 'literal.number.float.scientific', 'scientific'>
-	| JavaMap['nodes']['literal.number.float.scientific']
+	| NodeInput<JavaMap, 'literal.number.float.scientific'>
 	| BuildInput<JavaMap, 'literal.number.integer'>
 	| TailInput<JavaMap, 'literal.number.integer', 'integer'>
-	| JavaMap['nodes']['literal.number.integer']
+	| NodeInput<JavaMap, 'literal.number.integer'>
 	| BuildInput<JavaMap, 'literal.number.integer.binary'>
 	| TailInput<JavaMap, 'literal.number.integer.binary', 'binary'>
-	| JavaMap['nodes']['literal.number.integer.binary']
+	| NodeInput<JavaMap, 'literal.number.integer.binary'>
 	| BuildInput<JavaMap, 'literal.number.integer.hex'>
 	| TailInput<JavaMap, 'literal.number.integer.hex', 'integer.hex'>
-	| JavaMap['nodes']['literal.number.integer.hex']
+	| NodeInput<JavaMap, 'literal.number.integer.hex'>
 	| BuildInput<JavaMap, 'literal.number.integer.octal'>
 	| TailInput<JavaMap, 'literal.number.integer.octal', 'octal'>
-	| JavaMap['nodes']['literal.number.integer.octal']
+	| NodeInput<JavaMap, 'literal.number.integer.octal'>
 	| ArmInput<BuildInput<JavaMap, 'literal.string'>, literal_string$Slots>
 	| ArmInput<TailInput<JavaMap, 'literal.string', 'string'>, literal_string$Slots>
-	| JavaMap['nodes']['literal.string']
+	| NodeInput<JavaMap, 'literal.string'>
 	| ArmInput<BuildInput<JavaMap, 'literal.string.multiline'>, literal_string_multiline$Slots>
 	| ArmInput<TailInput<JavaMap, 'literal.string.multiline', 'multiline'>, literal_string_multiline$Slots>
-	| JavaMap['nodes']['literal.string.multiline'];
+	| NodeInput<JavaMap, 'literal.string.multiline'>;
 type _I25 =
 	| 'this'
 	| Text<JavaMap, 'identifier.receiver'>
@@ -4259,13 +4261,13 @@ type _I25 =
 	| true
 	| ArmInput<BuildInput<JavaMap, 'expression.assignment'>, expression_assignment$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.assignment', 'assignment'>, expression_assignment$Slots>
-	| JavaMap['nodes']['expression.assignment']
+	| NodeInput<JavaMap, 'expression.assignment'>
 	| ArmInput<BuildInput<JavaMap, 'expression.assignment.compound.add'>, expression_assignment_compound_add$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'expression.assignment.compound.add', 'compound.add'>,
 			expression_assignment_compound_add$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.add']
+	| NodeInput<JavaMap, 'expression.assignment.compound.add'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.assignment.compound.bitwise_and'>,
 			expression_assignment_compound_bitwise_and$Slots
@@ -4274,7 +4276,7 @@ type _I25 =
 			TailInput<JavaMap, 'expression.assignment.compound.bitwise_and', 'bitwise_and'>,
 			expression_assignment_compound_bitwise_and$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.bitwise_and']
+	| NodeInput<JavaMap, 'expression.assignment.compound.bitwise_and'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.assignment.compound.bitwise_or'>,
 			expression_assignment_compound_bitwise_or$Slots
@@ -4283,7 +4285,7 @@ type _I25 =
 			TailInput<JavaMap, 'expression.assignment.compound.bitwise_or', 'bitwise_or'>,
 			expression_assignment_compound_bitwise_or$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.bitwise_or']
+	| NodeInput<JavaMap, 'expression.assignment.compound.bitwise_or'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.assignment.compound.bitwise_xor'>,
 			expression_assignment_compound_bitwise_xor$Slots
@@ -4292,19 +4294,19 @@ type _I25 =
 			TailInput<JavaMap, 'expression.assignment.compound.bitwise_xor', 'bitwise_xor'>,
 			expression_assignment_compound_bitwise_xor$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.bitwise_xor']
+	| NodeInput<JavaMap, 'expression.assignment.compound.bitwise_xor'>
 	| ArmInput<BuildInput<JavaMap, 'expression.assignment.compound.divide'>, expression_assignment_compound_divide$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'expression.assignment.compound.divide', 'compound.divide'>,
 			expression_assignment_compound_divide$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.divide']
+	| NodeInput<JavaMap, 'expression.assignment.compound.divide'>
 	| ArmInput<BuildInput<JavaMap, 'expression.assignment.compound.modulo'>, expression_assignment_compound_modulo$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'expression.assignment.compound.modulo', 'compound.modulo'>,
 			expression_assignment_compound_modulo$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.modulo']
+	| NodeInput<JavaMap, 'expression.assignment.compound.modulo'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.assignment.compound.multiply'>,
 			expression_assignment_compound_multiply$Slots
@@ -4313,7 +4315,7 @@ type _I25 =
 			TailInput<JavaMap, 'expression.assignment.compound.multiply', 'compound.multiply'>,
 			expression_assignment_compound_multiply$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.multiply']
+	| NodeInput<JavaMap, 'expression.assignment.compound.multiply'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.assignment.compound.shift_left'>,
 			expression_assignment_compound_shift_left$Slots
@@ -4322,7 +4324,7 @@ type _I25 =
 			TailInput<JavaMap, 'expression.assignment.compound.shift_left', 'shift_left'>,
 			expression_assignment_compound_shift_left$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.shift_left']
+	| NodeInput<JavaMap, 'expression.assignment.compound.shift_left'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.assignment.compound.shift_right'>,
 			expression_assignment_compound_shift_right$Slots
@@ -4331,7 +4333,7 @@ type _I25 =
 			TailInput<JavaMap, 'expression.assignment.compound.shift_right', 'shift_right'>,
 			expression_assignment_compound_shift_right$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.shift_right']
+	| NodeInput<JavaMap, 'expression.assignment.compound.shift_right'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.assignment.compound.shift_right_unsigned'>,
 			expression_assignment_compound_shift_right_unsigned$Slots
@@ -4340,7 +4342,7 @@ type _I25 =
 			TailInput<JavaMap, 'expression.assignment.compound.shift_right_unsigned', 'shift_right_unsigned'>,
 			expression_assignment_compound_shift_right_unsigned$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.shift_right_unsigned']
+	| NodeInput<JavaMap, 'expression.assignment.compound.shift_right_unsigned'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.assignment.compound.subtract'>,
 			expression_assignment_compound_subtract$Slots
@@ -4349,58 +4351,58 @@ type _I25 =
 			TailInput<JavaMap, 'expression.assignment.compound.subtract', 'compound.subtract'>,
 			expression_assignment_compound_subtract$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.subtract']
+	| NodeInput<JavaMap, 'expression.assignment.compound.subtract'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.arithmetic.add'>, expression_binary_arithmetic_add$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'expression.binary.arithmetic.add', 'arithmetic.add'>,
 			expression_binary_arithmetic_add$Slots
 	  >
-	| JavaMap['nodes']['expression.binary.arithmetic.add']
+	| NodeInput<JavaMap, 'expression.binary.arithmetic.add'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.arithmetic.divide'>, expression_binary_arithmetic_divide$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'expression.binary.arithmetic.divide', 'arithmetic.divide'>,
 			expression_binary_arithmetic_divide$Slots
 	  >
-	| JavaMap['nodes']['expression.binary.arithmetic.divide']
+	| NodeInput<JavaMap, 'expression.binary.arithmetic.divide'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.arithmetic.modulo'>, expression_binary_arithmetic_modulo$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'expression.binary.arithmetic.modulo', 'arithmetic.modulo'>,
 			expression_binary_arithmetic_modulo$Slots
 	  >
-	| JavaMap['nodes']['expression.binary.arithmetic.modulo']
+	| NodeInput<JavaMap, 'expression.binary.arithmetic.modulo'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.arithmetic.multiply'>, expression_binary_arithmetic_multiply$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'expression.binary.arithmetic.multiply', 'arithmetic.multiply'>,
 			expression_binary_arithmetic_multiply$Slots
 	  >
-	| JavaMap['nodes']['expression.binary.arithmetic.multiply']
+	| NodeInput<JavaMap, 'expression.binary.arithmetic.multiply'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.arithmetic.subtract'>, expression_binary_arithmetic_subtract$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'expression.binary.arithmetic.subtract', 'arithmetic.subtract'>,
 			expression_binary_arithmetic_subtract$Slots
 	  >
-	| JavaMap['nodes']['expression.binary.arithmetic.subtract']
+	| NodeInput<JavaMap, 'expression.binary.arithmetic.subtract'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.bitwise.and'>, expression_binary_bitwise_and$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.binary.bitwise.and', 'bitwise.and'>, expression_binary_bitwise_and$Slots>
-	| JavaMap['nodes']['expression.binary.bitwise.and']
+	| NodeInput<JavaMap, 'expression.binary.bitwise.and'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.bitwise.or'>, expression_binary_bitwise_or$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.binary.bitwise.or', 'bitwise.or'>, expression_binary_bitwise_or$Slots>
-	| JavaMap['nodes']['expression.binary.bitwise.or']
+	| NodeInput<JavaMap, 'expression.binary.bitwise.or'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.bitwise.xor'>, expression_binary_bitwise_xor$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.binary.bitwise.xor', 'xor'>, expression_binary_bitwise_xor$Slots>
-	| JavaMap['nodes']['expression.binary.bitwise.xor']
+	| NodeInput<JavaMap, 'expression.binary.bitwise.xor'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.comparison.equal'>, expression_binary_comparison_equal$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'expression.binary.comparison.equal', 'equal'>,
 			expression_binary_comparison_equal$Slots
 	  >
-	| JavaMap['nodes']['expression.binary.comparison.equal']
+	| NodeInput<JavaMap, 'expression.binary.comparison.equal'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.comparison.greater'>, expression_binary_comparison_greater$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'expression.binary.comparison.greater', 'greater'>,
 			expression_binary_comparison_greater$Slots
 	  >
-	| JavaMap['nodes']['expression.binary.comparison.greater']
+	| NodeInput<JavaMap, 'expression.binary.comparison.greater'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.binary.comparison.greater_equal'>,
 			expression_binary_comparison_greater_equal$Slots
@@ -4409,10 +4411,10 @@ type _I25 =
 			TailInput<JavaMap, 'expression.binary.comparison.greater_equal', 'greater_equal'>,
 			expression_binary_comparison_greater_equal$Slots
 	  >
-	| JavaMap['nodes']['expression.binary.comparison.greater_equal']
+	| NodeInput<JavaMap, 'expression.binary.comparison.greater_equal'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.comparison.less'>, expression_binary_comparison_less$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.binary.comparison.less', 'less'>, expression_binary_comparison_less$Slots>
-	| JavaMap['nodes']['expression.binary.comparison.less']
+	| NodeInput<JavaMap, 'expression.binary.comparison.less'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.binary.comparison.less_equal'>,
 			expression_binary_comparison_less_equal$Slots
@@ -4421,7 +4423,7 @@ type _I25 =
 			TailInput<JavaMap, 'expression.binary.comparison.less_equal', 'less_equal'>,
 			expression_binary_comparison_less_equal$Slots
 	  >
-	| JavaMap['nodes']['expression.binary.comparison.less_equal']
+	| NodeInput<JavaMap, 'expression.binary.comparison.less_equal'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.binary.comparison.not_equal'>,
 			expression_binary_comparison_not_equal$Slots
@@ -4430,13 +4432,13 @@ type _I25 =
 			TailInput<JavaMap, 'expression.binary.comparison.not_equal', 'not_equal'>,
 			expression_binary_comparison_not_equal$Slots
 	  >
-	| JavaMap['nodes']['expression.binary.comparison.not_equal']
+	| NodeInput<JavaMap, 'expression.binary.comparison.not_equal'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.logical.and'>, expression_binary_logical_and$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.binary.logical.and', 'logical.and'>, expression_binary_logical_and$Slots>
-	| JavaMap['nodes']['expression.binary.logical.and']
+	| NodeInput<JavaMap, 'expression.binary.logical.and'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.logical.or'>, expression_binary_logical_or$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.binary.logical.or', 'logical.or'>, expression_binary_logical_or$Slots>
-	| JavaMap['nodes']['expression.binary.logical.or']
+	| NodeInput<JavaMap, 'expression.binary.logical.or'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.binary.membership.instanceof'>,
 			expression_binary_membership_instanceof$Slots
@@ -4445,13 +4447,13 @@ type _I25 =
 			TailInput<JavaMap, 'expression.binary.membership.instanceof', 'instanceof'>,
 			expression_binary_membership_instanceof$Slots
 	  >
-	| JavaMap['nodes']['expression.binary.membership.instanceof']
+	| NodeInput<JavaMap, 'expression.binary.membership.instanceof'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.shift.left'>, expression_binary_shift_left$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.binary.shift.left', 'left'>, expression_binary_shift_left$Slots>
-	| JavaMap['nodes']['expression.binary.shift.left']
+	| NodeInput<JavaMap, 'expression.binary.shift.left'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.shift.right'>, expression_binary_shift_right$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.binary.shift.right', 'right'>, expression_binary_shift_right$Slots>
-	| JavaMap['nodes']['expression.binary.shift.right']
+	| NodeInput<JavaMap, 'expression.binary.shift.right'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.binary.shift.right_unsigned'>,
 			expression_binary_shift_right_unsigned$Slots
@@ -4460,25 +4462,25 @@ type _I25 =
 			TailInput<JavaMap, 'expression.binary.shift.right_unsigned', 'right_unsigned'>,
 			expression_binary_shift_right_unsigned$Slots
 	  >
-	| JavaMap['nodes']['expression.binary.shift.right_unsigned']
+	| NodeInput<JavaMap, 'expression.binary.shift.right_unsigned'>
 	| ArmInput<BuildInput<JavaMap, 'expression.call', 'method_invocation'>, expression_call$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.call', 'call', 'method_invocation'>, expression_call$Slots>
-	| JavaMap['nodes']['expression.call']
+	| NodeInput<JavaMap, 'expression.call'>
 	| ArmInput<BuildInput<JavaMap, 'expression.call.construct'>, expression_call_construct$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.call.construct', 'construct'>, expression_call_construct$Slots>
-	| JavaMap['nodes']['expression.call.construct']
+	| NodeInput<JavaMap, 'expression.call.construct'>
 	| ArmInput<BuildInput<JavaMap, 'expression.call.member', 'method_invocation'>, expression_call_member$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'expression.call.member', 'call.member', 'method_invocation'>,
 			expression_call_member$Slots
 	  >
-	| JavaMap['nodes']['expression.call.member']
+	| NodeInput<JavaMap, 'expression.call.member'>
 	| ArmInput<BuildInput<JavaMap, 'expression.call.template'>, expression_call_template$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.call.template', 'template'>, expression_call_template$Slots>
-	| JavaMap['nodes']['expression.call.template']
+	| NodeInput<JavaMap, 'expression.call.template'>
 	| ArmInput<BuildInput<JavaMap, 'expression.cast'>, expression_cast$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.cast', 'cast'>, expression_cast$Slots>
-	| JavaMap['nodes']['expression.cast']
+	| NodeInput<JavaMap, 'expression.cast'>
 	| ArmInput<
 			BuildInput<
 				JavaMap,
@@ -4513,108 +4515,108 @@ type _I25 =
 			>,
 			expression_collection_list$324$Slots
 	  >
-	| JavaMap['nodes']['expression.collection.list']
+	| NodeInput<JavaMap, 'expression.collection.list'>
 	| ArmInput<BuildInput<JavaMap, 'expression.conditional'>, expression_conditional$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.conditional', 'conditional'>, expression_conditional$Slots>
-	| JavaMap['nodes']['expression.conditional']
+	| NodeInput<JavaMap, 'expression.conditional'>
 	| ArmInput<BuildInput<JavaMap, 'expression.lambda'>, expression_lambda$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
-	| JavaMap['nodes']['expression.lambda']
+	| NodeInput<JavaMap, 'expression.lambda'>
 	| ArmInput<BuildInput<JavaMap, 'expression.member', 'field_access' | 'qualified_this'>, expression_member$Slots>
 	| ArmInput<BuildInput<JavaMap, 'expression.member', 'field_access' | 'qualified_this'>, expression_member$321$Slots>
-	| JavaMap['nodes']['expression.member']
+	| NodeInput<JavaMap, 'expression.member'>
 	| ArmInput<BuildInput<JavaMap, 'expression.member_reference'>, expression_member_reference$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.member_reference', 'member_reference'>, expression_member_reference$Slots>
-	| JavaMap['nodes']['expression.member_reference']
+	| NodeInput<JavaMap, 'expression.member_reference'>
 	| ArmInput<BuildInput<JavaMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
-	| JavaMap['nodes']['expression.parenthesized']
+	| NodeInput<JavaMap, 'expression.parenthesized'>
 	| ArmInput<BuildInput<JavaMap, 'expression.subscript'>, expression_subscript$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
-	| JavaMap['nodes']['expression.subscript']
+	| NodeInput<JavaMap, 'expression.subscript'>
 	| ArmInput<BuildInput<JavaMap, 'expression.switch'>, expression_switch$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.switch', 'switch'>, expression_switch$Slots>
-	| JavaMap['nodes']['expression.switch']
+	| NodeInput<JavaMap, 'expression.switch'>
 	| ArmInput<BuildInput<JavaMap, 'expression.unary.bitwise_not'>, expression_unary_bitwise_not$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.unary.bitwise_not', 'bitwise_not'>, expression_unary_bitwise_not$Slots>
-	| JavaMap['nodes']['expression.unary.bitwise_not']
+	| NodeInput<JavaMap, 'expression.unary.bitwise_not'>
 	| ArmInput<BuildInput<JavaMap, 'expression.unary.negation'>, expression_unary_negation$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.unary.negation', 'negation'>, expression_unary_negation$Slots>
-	| JavaMap['nodes']['expression.unary.negation']
+	| NodeInput<JavaMap, 'expression.unary.negation'>
 	| ArmInput<BuildInput<JavaMap, 'expression.unary.not'>, expression_unary_not$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.unary.not', 'not'>, expression_unary_not$Slots>
-	| JavaMap['nodes']['expression.unary.not']
+	| NodeInput<JavaMap, 'expression.unary.not'>
 	| ArmInput<BuildInput<JavaMap, 'expression.unary.plus'>, expression_unary_plus$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.unary.plus', 'plus'>, expression_unary_plus$Slots>
-	| JavaMap['nodes']['expression.unary.plus']
+	| NodeInput<JavaMap, 'expression.unary.plus'>
 	| ArmInput<BuildInput<JavaMap, 'expression.update.decrement'>, expression_update_decrement$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.update.decrement', 'decrement'>, expression_update_decrement$Slots>
-	| JavaMap['nodes']['expression.update.decrement']
+	| NodeInput<JavaMap, 'expression.update.decrement'>
 	| ArmInput<BuildInput<JavaMap, 'expression.update.increment'>, expression_update_increment$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.update.increment', 'increment'>, expression_update_increment$Slots>
-	| JavaMap['nodes']['expression.update.increment']
+	| NodeInput<JavaMap, 'expression.update.increment'>
 	| BuildInput<JavaMap, 'identifier.simple'>
 	| TailInput<JavaMap, 'identifier.simple', 'simple' | 'identifier'>
-	| JavaMap['nodes']['identifier.simple']
+	| NodeInput<JavaMap, 'identifier.simple'>
 	| BuildInput<JavaMap, 'literal.boolean.false'>
 	| TailInput<JavaMap, 'literal.boolean.false', 'false'>
-	| JavaMap['nodes']['literal.boolean.false']
+	| NodeInput<JavaMap, 'literal.boolean.false'>
 	| BuildInput<JavaMap, 'literal.boolean.true'>
 	| TailInput<JavaMap, 'literal.boolean.true', 'true'>
-	| JavaMap['nodes']['literal.boolean.true']
-	| BuildInput<JavaMap, 'literal.character'>
-	| TailInput<JavaMap, 'literal.character', 'character'>
-	| JavaMap['nodes']['literal.character']
+	| NodeInput<JavaMap, 'literal.boolean.true'>
+	| ArmInput<BuildInput<JavaMap, 'literal.character'>, literal_character$Slots>
+	| ArmInput<TailInput<JavaMap, 'literal.character', 'character'>, literal_character$Slots>
+	| NodeInput<JavaMap, 'literal.character'>
 	| ArmInput<BuildInput<JavaMap, 'literal.class'>, literal_class$Slots>
 	| ArmInput<TailInput<JavaMap, 'literal.class', 'class'>, literal_class$Slots>
-	| JavaMap['nodes']['literal.class']
+	| NodeInput<JavaMap, 'literal.class'>
 	| BuildInput<JavaMap, 'literal.null'>
 	| TailInput<JavaMap, 'literal.null', 'null'>
-	| JavaMap['nodes']['literal.null']
+	| NodeInput<JavaMap, 'literal.null'>
 	| BuildInput<JavaMap, 'literal.number.float'>
 	| TailInput<JavaMap, 'literal.number.float', 'float'>
-	| JavaMap['nodes']['literal.number.float']
+	| NodeInput<JavaMap, 'literal.number.float'>
 	| BuildInput<JavaMap, 'literal.number.float.hex'>
 	| TailInput<JavaMap, 'literal.number.float.hex', 'float.hex'>
-	| JavaMap['nodes']['literal.number.float.hex']
+	| NodeInput<JavaMap, 'literal.number.float.hex'>
 	| BuildInput<JavaMap, 'literal.number.float.leading_point'>
 	| TailInput<JavaMap, 'literal.number.float.leading_point', 'leading_point'>
-	| JavaMap['nodes']['literal.number.float.leading_point']
+	| NodeInput<JavaMap, 'literal.number.float.leading_point'>
 	| BuildInput<JavaMap, 'literal.number.float.scientific'>
 	| TailInput<JavaMap, 'literal.number.float.scientific', 'scientific'>
-	| JavaMap['nodes']['literal.number.float.scientific']
+	| NodeInput<JavaMap, 'literal.number.float.scientific'>
 	| BuildInput<JavaMap, 'literal.number.integer'>
 	| TailInput<JavaMap, 'literal.number.integer', 'integer'>
-	| JavaMap['nodes']['literal.number.integer']
+	| NodeInput<JavaMap, 'literal.number.integer'>
 	| BuildInput<JavaMap, 'literal.number.integer.binary'>
 	| TailInput<JavaMap, 'literal.number.integer.binary', 'binary'>
-	| JavaMap['nodes']['literal.number.integer.binary']
+	| NodeInput<JavaMap, 'literal.number.integer.binary'>
 	| BuildInput<JavaMap, 'literal.number.integer.hex'>
 	| TailInput<JavaMap, 'literal.number.integer.hex', 'integer.hex'>
-	| JavaMap['nodes']['literal.number.integer.hex']
+	| NodeInput<JavaMap, 'literal.number.integer.hex'>
 	| BuildInput<JavaMap, 'literal.number.integer.octal'>
 	| TailInput<JavaMap, 'literal.number.integer.octal', 'octal'>
-	| JavaMap['nodes']['literal.number.integer.octal']
+	| NodeInput<JavaMap, 'literal.number.integer.octal'>
 	| ArmInput<BuildInput<JavaMap, 'literal.string'>, literal_string$Slots>
 	| ArmInput<TailInput<JavaMap, 'literal.string', 'string'>, literal_string$Slots>
-	| JavaMap['nodes']['literal.string']
+	| NodeInput<JavaMap, 'literal.string'>
 	| ArmInput<BuildInput<JavaMap, 'literal.string.multiline'>, literal_string_multiline$Slots>
 	| ArmInput<TailInput<JavaMap, 'literal.string.multiline', 'multiline'>, literal_string_multiline$Slots>
-	| JavaMap['nodes']['literal.string.multiline'];
+	| NodeInput<JavaMap, 'literal.string.multiline'>;
 type _I26 =
 	| Text<JavaMap, 'identifier.simple'>
 	| ArmInput<BuildInput<JavaMap, 'expression.member', 'field_access'>, expression_member$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.member', 'member', 'field_access'>, expression_member$Slots>
-	| JavaMap['nodes']['expression.member']
+	| NodeInput<JavaMap, 'expression.member'>
 	| ArmInput<BuildInput<JavaMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
-	| JavaMap['nodes']['expression.parenthesized']
+	| NodeInput<JavaMap, 'expression.parenthesized'>
 	| ArmInput<BuildInput<JavaMap, 'expression.subscript'>, expression_subscript$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
-	| JavaMap['nodes']['expression.subscript']
+	| NodeInput<JavaMap, 'expression.subscript'>
 	| BuildInput<JavaMap, 'identifier.simple'>
 	| TailInput<JavaMap, 'identifier.simple', 'simple' | 'identifier'>
-	| JavaMap['nodes']['identifier.simple'];
+	| NodeInput<JavaMap, 'identifier.simple'>;
 type _I27 =
 	| 'boolean'
 	| 'byte'
@@ -4635,34 +4637,34 @@ type _I27 =
 	| Text<JavaMap, 'type.primitive.integral.int8'>
 	| ArmInput<BuildInput<JavaMap, 'identifier.qualified'>, identifier_qualified$283$Slots>
 	| ArmInput<TailInput<JavaMap, 'identifier.qualified', 'qualified'>, identifier_qualified$283$Slots>
-	| JavaMap['nodes']['identifier.qualified']
+	| NodeInput<JavaMap, 'identifier.qualified'>
 	| BuildInput<JavaMap, 'identifier.simple'>
 	| TailInput<JavaMap, 'identifier.simple', 'simple' | 'identifier'>
-	| JavaMap['nodes']['identifier.simple']
+	| NodeInput<JavaMap, 'identifier.simple'>
 	| ArmInput<BuildInput<JavaMap, 'pattern.declaration.variable'>, pattern_declaration_variable$Slots>
 	| ArmInput<TailInput<JavaMap, 'pattern.declaration.variable', 'variable'>, pattern_declaration_variable$Slots>
-	| JavaMap['nodes']['pattern.declaration.variable']
+	| NodeInput<JavaMap, 'pattern.declaration.variable'>
 	| ArmInput<BuildInput<JavaMap, 'pattern.declaration.variable.constant'>, pattern_declaration_variable_constant$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'pattern.declaration.variable.constant', 'constant'>,
 			pattern_declaration_variable_constant$Slots
 	  >
-	| JavaMap['nodes']['pattern.declaration.variable.constant']
+	| NodeInput<JavaMap, 'pattern.declaration.variable.constant'>
 	| ArmInput<BuildInput<JavaMap, 'pattern.expression.call.construct'>, pattern_expression_call_construct$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'pattern.expression.call.construct', 'construct'>,
 			pattern_expression_call_construct$Slots
 	  >
-	| JavaMap['nodes']['pattern.expression.call.construct']
+	| NodeInput<JavaMap, 'pattern.expression.call.construct'>
 	| ArmInput<BuildInput<JavaMap, 'type.element.attributed'>, type_element_attributed$Slots>
 	| ArmInput<TailInput<JavaMap, 'type.element.attributed', 'attributed'>, type_element_attributed$Slots>
-	| JavaMap['nodes']['type.element.attributed']
+	| NodeInput<JavaMap, 'type.element.attributed'>
 	| ArmInput<BuildInput<JavaMap, 'type.expression.collection.list'>, type_expression_collection_list$Slots>
 	| ArmInput<TailInput<JavaMap, 'type.expression.collection.list', 'list'>, type_expression_collection_list$Slots>
-	| JavaMap['nodes']['type.expression.collection.list']
+	| NodeInput<JavaMap, 'type.expression.collection.list'>
 	| ArmInput<BuildInput<JavaMap, 'type.expression.instantiation'>, type_expression_instantiation$Slots>
 	| ArmInput<TailInput<JavaMap, 'type.expression.instantiation', 'instantiation'>, type_expression_instantiation$Slots>
-	| JavaMap['nodes']['type.expression.instantiation'];
+	| NodeInput<JavaMap, 'type.expression.instantiation'>;
 type _I28 =
 	| 'super'
 	| 'this'
@@ -4671,7 +4673,7 @@ type _I28 =
 	| Text<JavaMap, 'identifier.super'>
 	| BuildInput<JavaMap, 'identifier.simple'>
 	| TailInput<JavaMap, 'identifier.simple', 'simple' | 'identifier'>
-	| JavaMap['nodes']['identifier.simple'];
+	| NodeInput<JavaMap, 'identifier.simple'>;
 type _I29 =
 	| 'super'
 	| 'this'
@@ -4698,22 +4700,22 @@ type _I30 =
 	| Text<JavaMap, 'type.primitive.integral.int8'>
 	| ArmInput<BuildInput<JavaMap, 'identifier.qualified'>, identifier_qualified$283$Slots>
 	| ArmInput<TailInput<JavaMap, 'identifier.qualified', 'qualified'>, identifier_qualified$283$Slots>
-	| JavaMap['nodes']['identifier.qualified']
+	| NodeInput<JavaMap, 'identifier.qualified'>
 	| BuildInput<JavaMap, 'identifier.simple'>
 	| TailInput<JavaMap, 'identifier.simple', 'simple' | 'identifier'>
-	| JavaMap['nodes']['identifier.simple']
+	| NodeInput<JavaMap, 'identifier.simple'>
 	| ArmInput<BuildInput<JavaMap, 'type.element.attributed'>, type_element_attributed$Slots>
 	| ArmInput<TailInput<JavaMap, 'type.element.attributed', 'attributed'>, type_element_attributed$Slots>
-	| JavaMap['nodes']['type.element.attributed']
+	| NodeInput<JavaMap, 'type.element.attributed'>
 	| ArmInput<BuildInput<JavaMap, 'type.expression.collection.list'>, type_expression_collection_list$Slots>
 	| ArmInput<TailInput<JavaMap, 'type.expression.collection.list', 'list'>, type_expression_collection_list$Slots>
-	| JavaMap['nodes']['type.expression.collection.list']
+	| NodeInput<JavaMap, 'type.expression.collection.list'>
 	| ArmInput<BuildInput<JavaMap, 'type.expression.instantiation'>, type_expression_instantiation$Slots>
 	| ArmInput<TailInput<JavaMap, 'type.expression.instantiation', 'instantiation'>, type_expression_instantiation$Slots>
-	| JavaMap['nodes']['type.expression.instantiation']
+	| NodeInput<JavaMap, 'type.expression.instantiation'>
 	| ArmInput<BuildInput<JavaMap, 'type.wildcard'>, type_wildcard$Slots>
 	| ArmInput<TailInput<JavaMap, 'type.wildcard', 'wildcard'>, type_wildcard$Slots>
-	| JavaMap['nodes']['type.wildcard'];
+	| NodeInput<JavaMap, 'type.wildcard'>;
 type _I31 =
 	| 'boolean'
 	| 'byte'
@@ -4734,13 +4736,13 @@ type _I31 =
 	| Text<JavaMap, 'type.primitive.integral.int8'>
 	| ArmInput<BuildInput<JavaMap, 'identifier.qualified'>, identifier_qualified$283$Slots>
 	| ArmInput<TailInput<JavaMap, 'identifier.qualified', 'qualified'>, identifier_qualified$283$Slots>
-	| JavaMap['nodes']['identifier.qualified']
+	| NodeInput<JavaMap, 'identifier.qualified'>
 	| BuildInput<JavaMap, 'identifier.simple'>
 	| TailInput<JavaMap, 'identifier.simple', 'simple' | 'identifier'>
-	| JavaMap['nodes']['identifier.simple']
+	| NodeInput<JavaMap, 'identifier.simple'>
 	| ArmInput<BuildInput<JavaMap, 'type.expression.instantiation'>, type_expression_instantiation$Slots>
 	| ArmInput<TailInput<JavaMap, 'type.expression.instantiation', 'instantiation'>, type_expression_instantiation$Slots>
-	| JavaMap['nodes']['type.expression.instantiation'];
+	| NodeInput<JavaMap, 'type.expression.instantiation'>;
 type _I32 =
 	| 'this'
 	| Text<JavaMap, 'identifier.receiver'>
@@ -4750,19 +4752,19 @@ type _I32 =
 	| true
 	| ArmInput<BuildInput<JavaMap, 'expression.call', 'method_invocation'>, expression_call$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.call', 'call', 'method_invocation'>, expression_call$Slots>
-	| JavaMap['nodes']['expression.call']
+	| NodeInput<JavaMap, 'expression.call'>
 	| ArmInput<BuildInput<JavaMap, 'expression.call.construct'>, expression_call_construct$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.call.construct', 'construct'>, expression_call_construct$Slots>
-	| JavaMap['nodes']['expression.call.construct']
+	| NodeInput<JavaMap, 'expression.call.construct'>
 	| ArmInput<BuildInput<JavaMap, 'expression.call.member', 'method_invocation'>, expression_call_member$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'expression.call.member', 'call.member', 'method_invocation'>,
 			expression_call_member$Slots
 	  >
-	| JavaMap['nodes']['expression.call.member']
+	| NodeInput<JavaMap, 'expression.call.member'>
 	| ArmInput<BuildInput<JavaMap, 'expression.call.template'>, expression_call_template$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.call.template', 'template'>, expression_call_template$Slots>
-	| JavaMap['nodes']['expression.call.template']
+	| NodeInput<JavaMap, 'expression.call.template'>
 	| ArmInput<
 			BuildInput<
 				JavaMap,
@@ -4797,67 +4799,67 @@ type _I32 =
 			>,
 			expression_collection_list$324$Slots
 	  >
-	| JavaMap['nodes']['expression.collection.list']
+	| NodeInput<JavaMap, 'expression.collection.list'>
 	| ArmInput<BuildInput<JavaMap, 'expression.member', 'field_access' | 'qualified_this'>, expression_member$Slots>
 	| ArmInput<BuildInput<JavaMap, 'expression.member', 'field_access' | 'qualified_this'>, expression_member$321$Slots>
-	| JavaMap['nodes']['expression.member']
+	| NodeInput<JavaMap, 'expression.member'>
 	| ArmInput<BuildInput<JavaMap, 'expression.member_reference'>, expression_member_reference$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.member_reference', 'member_reference'>, expression_member_reference$Slots>
-	| JavaMap['nodes']['expression.member_reference']
+	| NodeInput<JavaMap, 'expression.member_reference'>
 	| ArmInput<BuildInput<JavaMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
-	| JavaMap['nodes']['expression.parenthesized']
+	| NodeInput<JavaMap, 'expression.parenthesized'>
 	| ArmInput<BuildInput<JavaMap, 'expression.subscript'>, expression_subscript$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
-	| JavaMap['nodes']['expression.subscript']
+	| NodeInput<JavaMap, 'expression.subscript'>
 	| BuildInput<JavaMap, 'identifier.simple'>
 	| TailInput<JavaMap, 'identifier.simple', 'simple' | 'identifier'>
-	| JavaMap['nodes']['identifier.simple']
+	| NodeInput<JavaMap, 'identifier.simple'>
 	| BuildInput<JavaMap, 'literal.boolean.false'>
 	| TailInput<JavaMap, 'literal.boolean.false', 'false'>
-	| JavaMap['nodes']['literal.boolean.false']
+	| NodeInput<JavaMap, 'literal.boolean.false'>
 	| BuildInput<JavaMap, 'literal.boolean.true'>
 	| TailInput<JavaMap, 'literal.boolean.true', 'true'>
-	| JavaMap['nodes']['literal.boolean.true']
-	| BuildInput<JavaMap, 'literal.character'>
-	| TailInput<JavaMap, 'literal.character', 'character'>
-	| JavaMap['nodes']['literal.character']
+	| NodeInput<JavaMap, 'literal.boolean.true'>
+	| ArmInput<BuildInput<JavaMap, 'literal.character'>, literal_character$Slots>
+	| ArmInput<TailInput<JavaMap, 'literal.character', 'character'>, literal_character$Slots>
+	| NodeInput<JavaMap, 'literal.character'>
 	| ArmInput<BuildInput<JavaMap, 'literal.class'>, literal_class$Slots>
 	| ArmInput<TailInput<JavaMap, 'literal.class', 'class'>, literal_class$Slots>
-	| JavaMap['nodes']['literal.class']
+	| NodeInput<JavaMap, 'literal.class'>
 	| BuildInput<JavaMap, 'literal.null'>
 	| TailInput<JavaMap, 'literal.null', 'null'>
-	| JavaMap['nodes']['literal.null']
+	| NodeInput<JavaMap, 'literal.null'>
 	| BuildInput<JavaMap, 'literal.number.float'>
 	| TailInput<JavaMap, 'literal.number.float', 'float'>
-	| JavaMap['nodes']['literal.number.float']
+	| NodeInput<JavaMap, 'literal.number.float'>
 	| BuildInput<JavaMap, 'literal.number.float.hex'>
 	| TailInput<JavaMap, 'literal.number.float.hex', 'float.hex'>
-	| JavaMap['nodes']['literal.number.float.hex']
+	| NodeInput<JavaMap, 'literal.number.float.hex'>
 	| BuildInput<JavaMap, 'literal.number.float.leading_point'>
 	| TailInput<JavaMap, 'literal.number.float.leading_point', 'leading_point'>
-	| JavaMap['nodes']['literal.number.float.leading_point']
+	| NodeInput<JavaMap, 'literal.number.float.leading_point'>
 	| BuildInput<JavaMap, 'literal.number.float.scientific'>
 	| TailInput<JavaMap, 'literal.number.float.scientific', 'scientific'>
-	| JavaMap['nodes']['literal.number.float.scientific']
+	| NodeInput<JavaMap, 'literal.number.float.scientific'>
 	| BuildInput<JavaMap, 'literal.number.integer'>
 	| TailInput<JavaMap, 'literal.number.integer', 'integer'>
-	| JavaMap['nodes']['literal.number.integer']
+	| NodeInput<JavaMap, 'literal.number.integer'>
 	| BuildInput<JavaMap, 'literal.number.integer.binary'>
 	| TailInput<JavaMap, 'literal.number.integer.binary', 'binary'>
-	| JavaMap['nodes']['literal.number.integer.binary']
+	| NodeInput<JavaMap, 'literal.number.integer.binary'>
 	| BuildInput<JavaMap, 'literal.number.integer.hex'>
 	| TailInput<JavaMap, 'literal.number.integer.hex', 'integer.hex'>
-	| JavaMap['nodes']['literal.number.integer.hex']
+	| NodeInput<JavaMap, 'literal.number.integer.hex'>
 	| BuildInput<JavaMap, 'literal.number.integer.octal'>
 	| TailInput<JavaMap, 'literal.number.integer.octal', 'octal'>
-	| JavaMap['nodes']['literal.number.integer.octal']
+	| NodeInput<JavaMap, 'literal.number.integer.octal'>
 	| ArmInput<BuildInput<JavaMap, 'literal.string'>, literal_string$Slots>
 	| ArmInput<TailInput<JavaMap, 'literal.string', 'string'>, literal_string$Slots>
-	| JavaMap['nodes']['literal.string']
+	| NodeInput<JavaMap, 'literal.string'>
 	| ArmInput<BuildInput<JavaMap, 'literal.string.multiline'>, literal_string_multiline$Slots>
 	| ArmInput<TailInput<JavaMap, 'literal.string.multiline', 'multiline'>, literal_string_multiline$Slots>
-	| JavaMap['nodes']['literal.string.multiline'];
+	| NodeInput<JavaMap, 'literal.string.multiline'>;
 type _I33 =
 	| ArmInput<
 			PathInput<JavaMap, 'expression.member', never, 'method_invocation_member' | 'qualified_super_constructor'>,
@@ -4867,14 +4869,14 @@ type _I33 =
 			PathInput<JavaMap, 'expression.member', never, 'method_invocation_member' | 'qualified_super_constructor'>,
 			expression_member$328$187$Slots
 	  >
-	| JavaMap['nodes']['expression.member'];
+	| NodeInput<JavaMap, 'expression.member'>;
 type _I34 =
 	| ArmInput<BuildInput<JavaMap, 'literal.string'>, literal_string$Slots>
 	| ArmInput<TailInput<JavaMap, 'literal.string', 'string'>, literal_string$Slots>
-	| JavaMap['nodes']['literal.string']
+	| NodeInput<JavaMap, 'literal.string'>
 	| ArmInput<BuildInput<JavaMap, 'literal.string.multiline'>, literal_string_multiline$Slots>
 	| ArmInput<TailInput<JavaMap, 'literal.string.multiline', 'multiline'>, literal_string_multiline$Slots>
-	| JavaMap['nodes']['literal.string.multiline'];
+	| NodeInput<JavaMap, 'literal.string.multiline'>;
 type _I35 =
 	| 'this'
 	| Text<JavaMap, 'identifier.receiver'>
@@ -4884,22 +4886,22 @@ type _I35 =
 	| true
 	| ArmInput<BuildInput<JavaMap, 'expression.call', 'method_invocation'>, expression_call$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.call', 'call', 'method_invocation'>, expression_call$Slots>
-	| JavaMap['nodes']['expression.call']
+	| NodeInput<JavaMap, 'expression.call'>
 	| ArmInput<BuildInput<JavaMap, 'expression.call.construct'>, expression_call_construct$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.call.construct', 'construct'>, expression_call_construct$Slots>
-	| JavaMap['nodes']['expression.call.construct']
+	| NodeInput<JavaMap, 'expression.call.construct'>
 	| ArmInput<BuildInput<JavaMap, 'expression.call.member', 'method_invocation'>, expression_call_member$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'expression.call.member', 'call.member', 'method_invocation'>,
 			expression_call_member$Slots
 	  >
-	| JavaMap['nodes']['expression.call.member']
+	| NodeInput<JavaMap, 'expression.call.member'>
 	| ArmInput<BuildInput<JavaMap, 'expression.call.template'>, expression_call_template$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.call.template', 'template'>, expression_call_template$Slots>
-	| JavaMap['nodes']['expression.call.template']
+	| NodeInput<JavaMap, 'expression.call.template'>
 	| ArmInput<BuildInput<JavaMap, 'expression.cast'>, expression_cast$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.cast', 'cast'>, expression_cast$Slots>
-	| JavaMap['nodes']['expression.cast']
+	| NodeInput<JavaMap, 'expression.cast'>
 	| ArmInput<
 			BuildInput<
 				JavaMap,
@@ -4934,91 +4936,91 @@ type _I35 =
 			>,
 			expression_collection_list$324$Slots
 	  >
-	| JavaMap['nodes']['expression.collection.list']
+	| NodeInput<JavaMap, 'expression.collection.list'>
 	| ArmInput<BuildInput<JavaMap, 'expression.lambda'>, expression_lambda$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
-	| JavaMap['nodes']['expression.lambda']
+	| NodeInput<JavaMap, 'expression.lambda'>
 	| ArmInput<BuildInput<JavaMap, 'expression.member', 'field_access' | 'qualified_this'>, expression_member$Slots>
 	| ArmInput<BuildInput<JavaMap, 'expression.member', 'field_access' | 'qualified_this'>, expression_member$321$Slots>
-	| JavaMap['nodes']['expression.member']
+	| NodeInput<JavaMap, 'expression.member'>
 	| ArmInput<BuildInput<JavaMap, 'expression.member_reference'>, expression_member_reference$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.member_reference', 'member_reference'>, expression_member_reference$Slots>
-	| JavaMap['nodes']['expression.member_reference']
+	| NodeInput<JavaMap, 'expression.member_reference'>
 	| ArmInput<BuildInput<JavaMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
-	| JavaMap['nodes']['expression.parenthesized']
+	| NodeInput<JavaMap, 'expression.parenthesized'>
 	| ArmInput<BuildInput<JavaMap, 'expression.subscript'>, expression_subscript$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
-	| JavaMap['nodes']['expression.subscript']
+	| NodeInput<JavaMap, 'expression.subscript'>
 	| ArmInput<BuildInput<JavaMap, 'expression.switch'>, expression_switch$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.switch', 'switch'>, expression_switch$Slots>
-	| JavaMap['nodes']['expression.switch']
+	| NodeInput<JavaMap, 'expression.switch'>
 	| ArmInput<BuildInput<JavaMap, 'expression.unary.bitwise_not'>, expression_unary_bitwise_not$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.unary.bitwise_not', 'bitwise_not'>, expression_unary_bitwise_not$Slots>
-	| JavaMap['nodes']['expression.unary.bitwise_not']
+	| NodeInput<JavaMap, 'expression.unary.bitwise_not'>
 	| ArmInput<BuildInput<JavaMap, 'expression.unary.negation'>, expression_unary_negation$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.unary.negation', 'negation'>, expression_unary_negation$Slots>
-	| JavaMap['nodes']['expression.unary.negation']
+	| NodeInput<JavaMap, 'expression.unary.negation'>
 	| ArmInput<BuildInput<JavaMap, 'expression.unary.not'>, expression_unary_not$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.unary.not', 'not'>, expression_unary_not$Slots>
-	| JavaMap['nodes']['expression.unary.not']
+	| NodeInput<JavaMap, 'expression.unary.not'>
 	| ArmInput<BuildInput<JavaMap, 'expression.unary.plus'>, expression_unary_plus$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.unary.plus', 'plus'>, expression_unary_plus$Slots>
-	| JavaMap['nodes']['expression.unary.plus']
+	| NodeInput<JavaMap, 'expression.unary.plus'>
 	| ArmInput<BuildInput<JavaMap, 'expression.update.decrement'>, expression_update_decrement$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.update.decrement', 'decrement'>, expression_update_decrement$Slots>
-	| JavaMap['nodes']['expression.update.decrement']
+	| NodeInput<JavaMap, 'expression.update.decrement'>
 	| ArmInput<BuildInput<JavaMap, 'expression.update.increment'>, expression_update_increment$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.update.increment', 'increment'>, expression_update_increment$Slots>
-	| JavaMap['nodes']['expression.update.increment']
+	| NodeInput<JavaMap, 'expression.update.increment'>
 	| BuildInput<JavaMap, 'identifier.simple'>
 	| TailInput<JavaMap, 'identifier.simple', 'simple' | 'identifier'>
-	| JavaMap['nodes']['identifier.simple']
+	| NodeInput<JavaMap, 'identifier.simple'>
 	| BuildInput<JavaMap, 'literal.boolean.false'>
 	| TailInput<JavaMap, 'literal.boolean.false', 'false'>
-	| JavaMap['nodes']['literal.boolean.false']
+	| NodeInput<JavaMap, 'literal.boolean.false'>
 	| BuildInput<JavaMap, 'literal.boolean.true'>
 	| TailInput<JavaMap, 'literal.boolean.true', 'true'>
-	| JavaMap['nodes']['literal.boolean.true']
-	| BuildInput<JavaMap, 'literal.character'>
-	| TailInput<JavaMap, 'literal.character', 'character'>
-	| JavaMap['nodes']['literal.character']
+	| NodeInput<JavaMap, 'literal.boolean.true'>
+	| ArmInput<BuildInput<JavaMap, 'literal.character'>, literal_character$Slots>
+	| ArmInput<TailInput<JavaMap, 'literal.character', 'character'>, literal_character$Slots>
+	| NodeInput<JavaMap, 'literal.character'>
 	| ArmInput<BuildInput<JavaMap, 'literal.class'>, literal_class$Slots>
 	| ArmInput<TailInput<JavaMap, 'literal.class', 'class'>, literal_class$Slots>
-	| JavaMap['nodes']['literal.class']
+	| NodeInput<JavaMap, 'literal.class'>
 	| BuildInput<JavaMap, 'literal.null'>
 	| TailInput<JavaMap, 'literal.null', 'null'>
-	| JavaMap['nodes']['literal.null']
+	| NodeInput<JavaMap, 'literal.null'>
 	| BuildInput<JavaMap, 'literal.number.float'>
 	| TailInput<JavaMap, 'literal.number.float', 'float'>
-	| JavaMap['nodes']['literal.number.float']
+	| NodeInput<JavaMap, 'literal.number.float'>
 	| BuildInput<JavaMap, 'literal.number.float.hex'>
 	| TailInput<JavaMap, 'literal.number.float.hex', 'float.hex'>
-	| JavaMap['nodes']['literal.number.float.hex']
+	| NodeInput<JavaMap, 'literal.number.float.hex'>
 	| BuildInput<JavaMap, 'literal.number.float.leading_point'>
 	| TailInput<JavaMap, 'literal.number.float.leading_point', 'leading_point'>
-	| JavaMap['nodes']['literal.number.float.leading_point']
+	| NodeInput<JavaMap, 'literal.number.float.leading_point'>
 	| BuildInput<JavaMap, 'literal.number.float.scientific'>
 	| TailInput<JavaMap, 'literal.number.float.scientific', 'scientific'>
-	| JavaMap['nodes']['literal.number.float.scientific']
+	| NodeInput<JavaMap, 'literal.number.float.scientific'>
 	| BuildInput<JavaMap, 'literal.number.integer'>
 	| TailInput<JavaMap, 'literal.number.integer', 'integer'>
-	| JavaMap['nodes']['literal.number.integer']
+	| NodeInput<JavaMap, 'literal.number.integer'>
 	| BuildInput<JavaMap, 'literal.number.integer.binary'>
 	| TailInput<JavaMap, 'literal.number.integer.binary', 'binary'>
-	| JavaMap['nodes']['literal.number.integer.binary']
+	| NodeInput<JavaMap, 'literal.number.integer.binary'>
 	| BuildInput<JavaMap, 'literal.number.integer.hex'>
 	| TailInput<JavaMap, 'literal.number.integer.hex', 'integer.hex'>
-	| JavaMap['nodes']['literal.number.integer.hex']
+	| NodeInput<JavaMap, 'literal.number.integer.hex'>
 	| BuildInput<JavaMap, 'literal.number.integer.octal'>
 	| TailInput<JavaMap, 'literal.number.integer.octal', 'octal'>
-	| JavaMap['nodes']['literal.number.integer.octal']
+	| NodeInput<JavaMap, 'literal.number.integer.octal'>
 	| ArmInput<BuildInput<JavaMap, 'literal.string'>, literal_string$Slots>
 	| ArmInput<TailInput<JavaMap, 'literal.string', 'string'>, literal_string$Slots>
-	| JavaMap['nodes']['literal.string']
+	| NodeInput<JavaMap, 'literal.string'>
 	| ArmInput<BuildInput<JavaMap, 'literal.string.multiline'>, literal_string_multiline$Slots>
 	| ArmInput<TailInput<JavaMap, 'literal.string.multiline', 'multiline'>, literal_string_multiline$Slots>
-	| JavaMap['nodes']['literal.string.multiline'];
+	| NodeInput<JavaMap, 'literal.string.multiline'>;
 type _I36 =
 	| 'boolean'
 	| 'byte'
@@ -5039,22 +5041,22 @@ type _I36 =
 	| Text<JavaMap, 'type.primitive.integral.int8'>
 	| ArmInput<BuildInput<JavaMap, 'identifier.qualified'>, identifier_qualified$283$Slots>
 	| ArmInput<TailInput<JavaMap, 'identifier.qualified', 'qualified'>, identifier_qualified$283$Slots>
-	| JavaMap['nodes']['identifier.qualified']
+	| NodeInput<JavaMap, 'identifier.qualified'>
 	| BuildInput<JavaMap, 'identifier.simple'>
 	| TailInput<JavaMap, 'identifier.simple', 'simple' | 'identifier'>
-	| JavaMap['nodes']['identifier.simple']
+	| NodeInput<JavaMap, 'identifier.simple'>
 	| ArmInput<BuildInput<JavaMap, 'type.element.attributed'>, type_element_attributed$Slots>
 	| ArmInput<TailInput<JavaMap, 'type.element.attributed', 'attributed'>, type_element_attributed$Slots>
-	| JavaMap['nodes']['type.element.attributed']
+	| NodeInput<JavaMap, 'type.element.attributed'>
 	| ArmInput<BuildInput<JavaMap, 'type.expression.binary.logical.and'>, type_expression_binary_logical_and$Slots>
 	| ArmInput<TailInput<JavaMap, 'type.expression.binary.logical.and', 'and'>, type_expression_binary_logical_and$Slots>
-	| JavaMap['nodes']['type.expression.binary.logical.and']
+	| NodeInput<JavaMap, 'type.expression.binary.logical.and'>
 	| ArmInput<BuildInput<JavaMap, 'type.expression.collection.list'>, type_expression_collection_list$Slots>
 	| ArmInput<TailInput<JavaMap, 'type.expression.collection.list', 'list'>, type_expression_collection_list$Slots>
-	| JavaMap['nodes']['type.expression.collection.list']
+	| NodeInput<JavaMap, 'type.expression.collection.list'>
 	| ArmInput<BuildInput<JavaMap, 'type.expression.instantiation'>, type_expression_instantiation$Slots>
 	| ArmInput<TailInput<JavaMap, 'type.expression.instantiation', 'instantiation'>, type_expression_instantiation$Slots>
-	| JavaMap['nodes']['type.expression.instantiation'];
+	| NodeInput<JavaMap, 'type.expression.instantiation'>;
 type _I37 =
 	| 'this'
 	| Text<JavaMap, 'identifier.receiver'>
@@ -5063,16 +5065,16 @@ type _I37 =
 	| number
 	| true
 	| ArmInput<BuildInput<JavaMap, 'attribute'>, attribute$Slots>
-	| JavaMap['nodes']['attribute']
+	| NodeInput<JavaMap, 'attribute'>
 	| ArmInput<BuildInput<JavaMap, 'expression.assignment'>, expression_assignment$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.assignment', 'assignment'>, expression_assignment$Slots>
-	| JavaMap['nodes']['expression.assignment']
+	| NodeInput<JavaMap, 'expression.assignment'>
 	| ArmInput<BuildInput<JavaMap, 'expression.assignment.compound.add'>, expression_assignment_compound_add$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'expression.assignment.compound.add', 'compound.add'>,
 			expression_assignment_compound_add$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.add']
+	| NodeInput<JavaMap, 'expression.assignment.compound.add'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.assignment.compound.bitwise_and'>,
 			expression_assignment_compound_bitwise_and$Slots
@@ -5081,7 +5083,7 @@ type _I37 =
 			TailInput<JavaMap, 'expression.assignment.compound.bitwise_and', 'bitwise_and'>,
 			expression_assignment_compound_bitwise_and$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.bitwise_and']
+	| NodeInput<JavaMap, 'expression.assignment.compound.bitwise_and'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.assignment.compound.bitwise_or'>,
 			expression_assignment_compound_bitwise_or$Slots
@@ -5090,7 +5092,7 @@ type _I37 =
 			TailInput<JavaMap, 'expression.assignment.compound.bitwise_or', 'bitwise_or'>,
 			expression_assignment_compound_bitwise_or$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.bitwise_or']
+	| NodeInput<JavaMap, 'expression.assignment.compound.bitwise_or'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.assignment.compound.bitwise_xor'>,
 			expression_assignment_compound_bitwise_xor$Slots
@@ -5099,19 +5101,19 @@ type _I37 =
 			TailInput<JavaMap, 'expression.assignment.compound.bitwise_xor', 'bitwise_xor'>,
 			expression_assignment_compound_bitwise_xor$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.bitwise_xor']
+	| NodeInput<JavaMap, 'expression.assignment.compound.bitwise_xor'>
 	| ArmInput<BuildInput<JavaMap, 'expression.assignment.compound.divide'>, expression_assignment_compound_divide$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'expression.assignment.compound.divide', 'compound.divide'>,
 			expression_assignment_compound_divide$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.divide']
+	| NodeInput<JavaMap, 'expression.assignment.compound.divide'>
 	| ArmInput<BuildInput<JavaMap, 'expression.assignment.compound.modulo'>, expression_assignment_compound_modulo$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'expression.assignment.compound.modulo', 'compound.modulo'>,
 			expression_assignment_compound_modulo$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.modulo']
+	| NodeInput<JavaMap, 'expression.assignment.compound.modulo'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.assignment.compound.multiply'>,
 			expression_assignment_compound_multiply$Slots
@@ -5120,7 +5122,7 @@ type _I37 =
 			TailInput<JavaMap, 'expression.assignment.compound.multiply', 'compound.multiply'>,
 			expression_assignment_compound_multiply$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.multiply']
+	| NodeInput<JavaMap, 'expression.assignment.compound.multiply'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.assignment.compound.shift_left'>,
 			expression_assignment_compound_shift_left$Slots
@@ -5129,7 +5131,7 @@ type _I37 =
 			TailInput<JavaMap, 'expression.assignment.compound.shift_left', 'shift_left'>,
 			expression_assignment_compound_shift_left$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.shift_left']
+	| NodeInput<JavaMap, 'expression.assignment.compound.shift_left'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.assignment.compound.shift_right'>,
 			expression_assignment_compound_shift_right$Slots
@@ -5138,7 +5140,7 @@ type _I37 =
 			TailInput<JavaMap, 'expression.assignment.compound.shift_right', 'shift_right'>,
 			expression_assignment_compound_shift_right$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.shift_right']
+	| NodeInput<JavaMap, 'expression.assignment.compound.shift_right'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.assignment.compound.shift_right_unsigned'>,
 			expression_assignment_compound_shift_right_unsigned$Slots
@@ -5147,7 +5149,7 @@ type _I37 =
 			TailInput<JavaMap, 'expression.assignment.compound.shift_right_unsigned', 'shift_right_unsigned'>,
 			expression_assignment_compound_shift_right_unsigned$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.shift_right_unsigned']
+	| NodeInput<JavaMap, 'expression.assignment.compound.shift_right_unsigned'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.assignment.compound.subtract'>,
 			expression_assignment_compound_subtract$Slots
@@ -5156,58 +5158,58 @@ type _I37 =
 			TailInput<JavaMap, 'expression.assignment.compound.subtract', 'compound.subtract'>,
 			expression_assignment_compound_subtract$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.subtract']
+	| NodeInput<JavaMap, 'expression.assignment.compound.subtract'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.arithmetic.add'>, expression_binary_arithmetic_add$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'expression.binary.arithmetic.add', 'arithmetic.add'>,
 			expression_binary_arithmetic_add$Slots
 	  >
-	| JavaMap['nodes']['expression.binary.arithmetic.add']
+	| NodeInput<JavaMap, 'expression.binary.arithmetic.add'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.arithmetic.divide'>, expression_binary_arithmetic_divide$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'expression.binary.arithmetic.divide', 'arithmetic.divide'>,
 			expression_binary_arithmetic_divide$Slots
 	  >
-	| JavaMap['nodes']['expression.binary.arithmetic.divide']
+	| NodeInput<JavaMap, 'expression.binary.arithmetic.divide'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.arithmetic.modulo'>, expression_binary_arithmetic_modulo$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'expression.binary.arithmetic.modulo', 'arithmetic.modulo'>,
 			expression_binary_arithmetic_modulo$Slots
 	  >
-	| JavaMap['nodes']['expression.binary.arithmetic.modulo']
+	| NodeInput<JavaMap, 'expression.binary.arithmetic.modulo'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.arithmetic.multiply'>, expression_binary_arithmetic_multiply$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'expression.binary.arithmetic.multiply', 'arithmetic.multiply'>,
 			expression_binary_arithmetic_multiply$Slots
 	  >
-	| JavaMap['nodes']['expression.binary.arithmetic.multiply']
+	| NodeInput<JavaMap, 'expression.binary.arithmetic.multiply'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.arithmetic.subtract'>, expression_binary_arithmetic_subtract$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'expression.binary.arithmetic.subtract', 'arithmetic.subtract'>,
 			expression_binary_arithmetic_subtract$Slots
 	  >
-	| JavaMap['nodes']['expression.binary.arithmetic.subtract']
+	| NodeInput<JavaMap, 'expression.binary.arithmetic.subtract'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.bitwise.and'>, expression_binary_bitwise_and$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.binary.bitwise.and', 'bitwise.and'>, expression_binary_bitwise_and$Slots>
-	| JavaMap['nodes']['expression.binary.bitwise.and']
+	| NodeInput<JavaMap, 'expression.binary.bitwise.and'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.bitwise.or'>, expression_binary_bitwise_or$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.binary.bitwise.or', 'bitwise.or'>, expression_binary_bitwise_or$Slots>
-	| JavaMap['nodes']['expression.binary.bitwise.or']
+	| NodeInput<JavaMap, 'expression.binary.bitwise.or'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.bitwise.xor'>, expression_binary_bitwise_xor$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.binary.bitwise.xor', 'xor'>, expression_binary_bitwise_xor$Slots>
-	| JavaMap['nodes']['expression.binary.bitwise.xor']
+	| NodeInput<JavaMap, 'expression.binary.bitwise.xor'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.comparison.equal'>, expression_binary_comparison_equal$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'expression.binary.comparison.equal', 'equal'>,
 			expression_binary_comparison_equal$Slots
 	  >
-	| JavaMap['nodes']['expression.binary.comparison.equal']
+	| NodeInput<JavaMap, 'expression.binary.comparison.equal'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.comparison.greater'>, expression_binary_comparison_greater$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'expression.binary.comparison.greater', 'greater'>,
 			expression_binary_comparison_greater$Slots
 	  >
-	| JavaMap['nodes']['expression.binary.comparison.greater']
+	| NodeInput<JavaMap, 'expression.binary.comparison.greater'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.binary.comparison.greater_equal'>,
 			expression_binary_comparison_greater_equal$Slots
@@ -5216,10 +5218,10 @@ type _I37 =
 			TailInput<JavaMap, 'expression.binary.comparison.greater_equal', 'greater_equal'>,
 			expression_binary_comparison_greater_equal$Slots
 	  >
-	| JavaMap['nodes']['expression.binary.comparison.greater_equal']
+	| NodeInput<JavaMap, 'expression.binary.comparison.greater_equal'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.comparison.less'>, expression_binary_comparison_less$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.binary.comparison.less', 'less'>, expression_binary_comparison_less$Slots>
-	| JavaMap['nodes']['expression.binary.comparison.less']
+	| NodeInput<JavaMap, 'expression.binary.comparison.less'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.binary.comparison.less_equal'>,
 			expression_binary_comparison_less_equal$Slots
@@ -5228,7 +5230,7 @@ type _I37 =
 			TailInput<JavaMap, 'expression.binary.comparison.less_equal', 'less_equal'>,
 			expression_binary_comparison_less_equal$Slots
 	  >
-	| JavaMap['nodes']['expression.binary.comparison.less_equal']
+	| NodeInput<JavaMap, 'expression.binary.comparison.less_equal'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.binary.comparison.not_equal'>,
 			expression_binary_comparison_not_equal$Slots
@@ -5237,13 +5239,13 @@ type _I37 =
 			TailInput<JavaMap, 'expression.binary.comparison.not_equal', 'not_equal'>,
 			expression_binary_comparison_not_equal$Slots
 	  >
-	| JavaMap['nodes']['expression.binary.comparison.not_equal']
+	| NodeInput<JavaMap, 'expression.binary.comparison.not_equal'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.logical.and'>, expression_binary_logical_and$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.binary.logical.and', 'logical.and'>, expression_binary_logical_and$Slots>
-	| JavaMap['nodes']['expression.binary.logical.and']
+	| NodeInput<JavaMap, 'expression.binary.logical.and'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.logical.or'>, expression_binary_logical_or$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.binary.logical.or', 'logical.or'>, expression_binary_logical_or$Slots>
-	| JavaMap['nodes']['expression.binary.logical.or']
+	| NodeInput<JavaMap, 'expression.binary.logical.or'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.binary.membership.instanceof'>,
 			expression_binary_membership_instanceof$Slots
@@ -5252,13 +5254,13 @@ type _I37 =
 			TailInput<JavaMap, 'expression.binary.membership.instanceof', 'instanceof'>,
 			expression_binary_membership_instanceof$Slots
 	  >
-	| JavaMap['nodes']['expression.binary.membership.instanceof']
+	| NodeInput<JavaMap, 'expression.binary.membership.instanceof'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.shift.left'>, expression_binary_shift_left$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.binary.shift.left', 'left'>, expression_binary_shift_left$Slots>
-	| JavaMap['nodes']['expression.binary.shift.left']
+	| NodeInput<JavaMap, 'expression.binary.shift.left'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.shift.right'>, expression_binary_shift_right$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.binary.shift.right', 'right'>, expression_binary_shift_right$Slots>
-	| JavaMap['nodes']['expression.binary.shift.right']
+	| NodeInput<JavaMap, 'expression.binary.shift.right'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.binary.shift.right_unsigned'>,
 			expression_binary_shift_right_unsigned$Slots
@@ -5267,25 +5269,25 @@ type _I37 =
 			TailInput<JavaMap, 'expression.binary.shift.right_unsigned', 'right_unsigned'>,
 			expression_binary_shift_right_unsigned$Slots
 	  >
-	| JavaMap['nodes']['expression.binary.shift.right_unsigned']
+	| NodeInput<JavaMap, 'expression.binary.shift.right_unsigned'>
 	| ArmInput<BuildInput<JavaMap, 'expression.call', 'method_invocation'>, expression_call$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.call', 'call', 'method_invocation'>, expression_call$Slots>
-	| JavaMap['nodes']['expression.call']
+	| NodeInput<JavaMap, 'expression.call'>
 	| ArmInput<BuildInput<JavaMap, 'expression.call.construct'>, expression_call_construct$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.call.construct', 'construct'>, expression_call_construct$Slots>
-	| JavaMap['nodes']['expression.call.construct']
+	| NodeInput<JavaMap, 'expression.call.construct'>
 	| ArmInput<BuildInput<JavaMap, 'expression.call.member', 'method_invocation'>, expression_call_member$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'expression.call.member', 'call.member', 'method_invocation'>,
 			expression_call_member$Slots
 	  >
-	| JavaMap['nodes']['expression.call.member']
+	| NodeInput<JavaMap, 'expression.call.member'>
 	| ArmInput<BuildInput<JavaMap, 'expression.call.template'>, expression_call_template$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.call.template', 'template'>, expression_call_template$Slots>
-	| JavaMap['nodes']['expression.call.template']
+	| NodeInput<JavaMap, 'expression.call.template'>
 	| ArmInput<BuildInput<JavaMap, 'expression.cast'>, expression_cast$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.cast', 'cast'>, expression_cast$Slots>
-	| JavaMap['nodes']['expression.cast']
+	| NodeInput<JavaMap, 'expression.cast'>
 	| ArmInput<
 			BuildInput<
 				JavaMap,
@@ -5355,94 +5357,94 @@ type _I37 =
 			>,
 			expression_collection_list$324$Slots
 	  >
-	| JavaMap['nodes']['expression.collection.list']
+	| NodeInput<JavaMap, 'expression.collection.list'>
 	| ArmInput<BuildInput<JavaMap, 'expression.conditional'>, expression_conditional$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.conditional', 'conditional'>, expression_conditional$Slots>
-	| JavaMap['nodes']['expression.conditional']
+	| NodeInput<JavaMap, 'expression.conditional'>
 	| ArmInput<BuildInput<JavaMap, 'expression.lambda'>, expression_lambda$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
-	| JavaMap['nodes']['expression.lambda']
+	| NodeInput<JavaMap, 'expression.lambda'>
 	| ArmInput<BuildInput<JavaMap, 'expression.member', 'field_access' | 'qualified_this'>, expression_member$Slots>
 	| ArmInput<BuildInput<JavaMap, 'expression.member', 'field_access' | 'qualified_this'>, expression_member$321$Slots>
-	| JavaMap['nodes']['expression.member']
+	| NodeInput<JavaMap, 'expression.member'>
 	| ArmInput<BuildInput<JavaMap, 'expression.member_reference'>, expression_member_reference$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.member_reference', 'member_reference'>, expression_member_reference$Slots>
-	| JavaMap['nodes']['expression.member_reference']
+	| NodeInput<JavaMap, 'expression.member_reference'>
 	| ArmInput<BuildInput<JavaMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
-	| JavaMap['nodes']['expression.parenthesized']
+	| NodeInput<JavaMap, 'expression.parenthesized'>
 	| ArmInput<BuildInput<JavaMap, 'expression.subscript'>, expression_subscript$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
-	| JavaMap['nodes']['expression.subscript']
+	| NodeInput<JavaMap, 'expression.subscript'>
 	| ArmInput<BuildInput<JavaMap, 'expression.switch'>, expression_switch$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.switch', 'switch'>, expression_switch$Slots>
-	| JavaMap['nodes']['expression.switch']
+	| NodeInput<JavaMap, 'expression.switch'>
 	| ArmInput<BuildInput<JavaMap, 'expression.unary.bitwise_not'>, expression_unary_bitwise_not$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.unary.bitwise_not', 'bitwise_not'>, expression_unary_bitwise_not$Slots>
-	| JavaMap['nodes']['expression.unary.bitwise_not']
+	| NodeInput<JavaMap, 'expression.unary.bitwise_not'>
 	| ArmInput<BuildInput<JavaMap, 'expression.unary.negation'>, expression_unary_negation$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.unary.negation', 'negation'>, expression_unary_negation$Slots>
-	| JavaMap['nodes']['expression.unary.negation']
+	| NodeInput<JavaMap, 'expression.unary.negation'>
 	| ArmInput<BuildInput<JavaMap, 'expression.unary.not'>, expression_unary_not$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.unary.not', 'not'>, expression_unary_not$Slots>
-	| JavaMap['nodes']['expression.unary.not']
+	| NodeInput<JavaMap, 'expression.unary.not'>
 	| ArmInput<BuildInput<JavaMap, 'expression.unary.plus'>, expression_unary_plus$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.unary.plus', 'plus'>, expression_unary_plus$Slots>
-	| JavaMap['nodes']['expression.unary.plus']
+	| NodeInput<JavaMap, 'expression.unary.plus'>
 	| ArmInput<BuildInput<JavaMap, 'expression.update.decrement'>, expression_update_decrement$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.update.decrement', 'decrement'>, expression_update_decrement$Slots>
-	| JavaMap['nodes']['expression.update.decrement']
+	| NodeInput<JavaMap, 'expression.update.decrement'>
 	| ArmInput<BuildInput<JavaMap, 'expression.update.increment'>, expression_update_increment$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.update.increment', 'increment'>, expression_update_increment$Slots>
-	| JavaMap['nodes']['expression.update.increment']
+	| NodeInput<JavaMap, 'expression.update.increment'>
 	| BuildInput<JavaMap, 'identifier.simple'>
 	| TailInput<JavaMap, 'identifier.simple', 'simple' | 'identifier'>
-	| JavaMap['nodes']['identifier.simple']
+	| NodeInput<JavaMap, 'identifier.simple'>
 	| BuildInput<JavaMap, 'literal.boolean.false'>
 	| TailInput<JavaMap, 'literal.boolean.false', 'false'>
-	| JavaMap['nodes']['literal.boolean.false']
+	| NodeInput<JavaMap, 'literal.boolean.false'>
 	| BuildInput<JavaMap, 'literal.boolean.true'>
 	| TailInput<JavaMap, 'literal.boolean.true', 'true'>
-	| JavaMap['nodes']['literal.boolean.true']
-	| BuildInput<JavaMap, 'literal.character'>
-	| TailInput<JavaMap, 'literal.character', 'character'>
-	| JavaMap['nodes']['literal.character']
+	| NodeInput<JavaMap, 'literal.boolean.true'>
+	| ArmInput<BuildInput<JavaMap, 'literal.character'>, literal_character$Slots>
+	| ArmInput<TailInput<JavaMap, 'literal.character', 'character'>, literal_character$Slots>
+	| NodeInput<JavaMap, 'literal.character'>
 	| ArmInput<BuildInput<JavaMap, 'literal.class'>, literal_class$Slots>
 	| ArmInput<TailInput<JavaMap, 'literal.class', 'class'>, literal_class$Slots>
-	| JavaMap['nodes']['literal.class']
+	| NodeInput<JavaMap, 'literal.class'>
 	| BuildInput<JavaMap, 'literal.null'>
 	| TailInput<JavaMap, 'literal.null', 'null'>
-	| JavaMap['nodes']['literal.null']
+	| NodeInput<JavaMap, 'literal.null'>
 	| BuildInput<JavaMap, 'literal.number.float'>
 	| TailInput<JavaMap, 'literal.number.float', 'float'>
-	| JavaMap['nodes']['literal.number.float']
+	| NodeInput<JavaMap, 'literal.number.float'>
 	| BuildInput<JavaMap, 'literal.number.float.hex'>
 	| TailInput<JavaMap, 'literal.number.float.hex', 'float.hex'>
-	| JavaMap['nodes']['literal.number.float.hex']
+	| NodeInput<JavaMap, 'literal.number.float.hex'>
 	| BuildInput<JavaMap, 'literal.number.float.leading_point'>
 	| TailInput<JavaMap, 'literal.number.float.leading_point', 'leading_point'>
-	| JavaMap['nodes']['literal.number.float.leading_point']
+	| NodeInput<JavaMap, 'literal.number.float.leading_point'>
 	| BuildInput<JavaMap, 'literal.number.float.scientific'>
 	| TailInput<JavaMap, 'literal.number.float.scientific', 'scientific'>
-	| JavaMap['nodes']['literal.number.float.scientific']
+	| NodeInput<JavaMap, 'literal.number.float.scientific'>
 	| BuildInput<JavaMap, 'literal.number.integer'>
 	| TailInput<JavaMap, 'literal.number.integer', 'integer'>
-	| JavaMap['nodes']['literal.number.integer']
+	| NodeInput<JavaMap, 'literal.number.integer'>
 	| BuildInput<JavaMap, 'literal.number.integer.binary'>
 	| TailInput<JavaMap, 'literal.number.integer.binary', 'binary'>
-	| JavaMap['nodes']['literal.number.integer.binary']
+	| NodeInput<JavaMap, 'literal.number.integer.binary'>
 	| BuildInput<JavaMap, 'literal.number.integer.hex'>
 	| TailInput<JavaMap, 'literal.number.integer.hex', 'integer.hex'>
-	| JavaMap['nodes']['literal.number.integer.hex']
+	| NodeInput<JavaMap, 'literal.number.integer.hex'>
 	| BuildInput<JavaMap, 'literal.number.integer.octal'>
 	| TailInput<JavaMap, 'literal.number.integer.octal', 'octal'>
-	| JavaMap['nodes']['literal.number.integer.octal']
+	| NodeInput<JavaMap, 'literal.number.integer.octal'>
 	| ArmInput<BuildInput<JavaMap, 'literal.string'>, literal_string$Slots>
 	| ArmInput<TailInput<JavaMap, 'literal.string', 'string'>, literal_string$Slots>
-	| JavaMap['nodes']['literal.string']
+	| NodeInput<JavaMap, 'literal.string'>
 	| ArmInput<BuildInput<JavaMap, 'literal.string.multiline'>, literal_string_multiline$Slots>
 	| ArmInput<TailInput<JavaMap, 'literal.string.multiline', 'multiline'>, literal_string_multiline$Slots>
-	| JavaMap['nodes']['literal.string.multiline'];
+	| NodeInput<JavaMap, 'literal.string.multiline'>;
 type _I38 =
 	| 'this'
 	| Text<JavaMap, 'identifier.receiver'>
@@ -5452,13 +5454,13 @@ type _I38 =
 	| true
 	| ArmInput<BuildInput<JavaMap, 'expression.assignment'>, expression_assignment$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.assignment', 'assignment'>, expression_assignment$Slots>
-	| JavaMap['nodes']['expression.assignment']
+	| NodeInput<JavaMap, 'expression.assignment'>
 	| ArmInput<BuildInput<JavaMap, 'expression.assignment.compound.add'>, expression_assignment_compound_add$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'expression.assignment.compound.add', 'compound.add'>,
 			expression_assignment_compound_add$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.add']
+	| NodeInput<JavaMap, 'expression.assignment.compound.add'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.assignment.compound.bitwise_and'>,
 			expression_assignment_compound_bitwise_and$Slots
@@ -5467,7 +5469,7 @@ type _I38 =
 			TailInput<JavaMap, 'expression.assignment.compound.bitwise_and', 'bitwise_and'>,
 			expression_assignment_compound_bitwise_and$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.bitwise_and']
+	| NodeInput<JavaMap, 'expression.assignment.compound.bitwise_and'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.assignment.compound.bitwise_or'>,
 			expression_assignment_compound_bitwise_or$Slots
@@ -5476,7 +5478,7 @@ type _I38 =
 			TailInput<JavaMap, 'expression.assignment.compound.bitwise_or', 'bitwise_or'>,
 			expression_assignment_compound_bitwise_or$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.bitwise_or']
+	| NodeInput<JavaMap, 'expression.assignment.compound.bitwise_or'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.assignment.compound.bitwise_xor'>,
 			expression_assignment_compound_bitwise_xor$Slots
@@ -5485,19 +5487,19 @@ type _I38 =
 			TailInput<JavaMap, 'expression.assignment.compound.bitwise_xor', 'bitwise_xor'>,
 			expression_assignment_compound_bitwise_xor$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.bitwise_xor']
+	| NodeInput<JavaMap, 'expression.assignment.compound.bitwise_xor'>
 	| ArmInput<BuildInput<JavaMap, 'expression.assignment.compound.divide'>, expression_assignment_compound_divide$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'expression.assignment.compound.divide', 'compound.divide'>,
 			expression_assignment_compound_divide$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.divide']
+	| NodeInput<JavaMap, 'expression.assignment.compound.divide'>
 	| ArmInput<BuildInput<JavaMap, 'expression.assignment.compound.modulo'>, expression_assignment_compound_modulo$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'expression.assignment.compound.modulo', 'compound.modulo'>,
 			expression_assignment_compound_modulo$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.modulo']
+	| NodeInput<JavaMap, 'expression.assignment.compound.modulo'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.assignment.compound.multiply'>,
 			expression_assignment_compound_multiply$Slots
@@ -5506,7 +5508,7 @@ type _I38 =
 			TailInput<JavaMap, 'expression.assignment.compound.multiply', 'compound.multiply'>,
 			expression_assignment_compound_multiply$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.multiply']
+	| NodeInput<JavaMap, 'expression.assignment.compound.multiply'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.assignment.compound.shift_left'>,
 			expression_assignment_compound_shift_left$Slots
@@ -5515,7 +5517,7 @@ type _I38 =
 			TailInput<JavaMap, 'expression.assignment.compound.shift_left', 'shift_left'>,
 			expression_assignment_compound_shift_left$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.shift_left']
+	| NodeInput<JavaMap, 'expression.assignment.compound.shift_left'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.assignment.compound.shift_right'>,
 			expression_assignment_compound_shift_right$Slots
@@ -5524,7 +5526,7 @@ type _I38 =
 			TailInput<JavaMap, 'expression.assignment.compound.shift_right', 'shift_right'>,
 			expression_assignment_compound_shift_right$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.shift_right']
+	| NodeInput<JavaMap, 'expression.assignment.compound.shift_right'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.assignment.compound.shift_right_unsigned'>,
 			expression_assignment_compound_shift_right_unsigned$Slots
@@ -5533,7 +5535,7 @@ type _I38 =
 			TailInput<JavaMap, 'expression.assignment.compound.shift_right_unsigned', 'shift_right_unsigned'>,
 			expression_assignment_compound_shift_right_unsigned$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.shift_right_unsigned']
+	| NodeInput<JavaMap, 'expression.assignment.compound.shift_right_unsigned'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.assignment.compound.subtract'>,
 			expression_assignment_compound_subtract$Slots
@@ -5542,58 +5544,58 @@ type _I38 =
 			TailInput<JavaMap, 'expression.assignment.compound.subtract', 'compound.subtract'>,
 			expression_assignment_compound_subtract$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.subtract']
+	| NodeInput<JavaMap, 'expression.assignment.compound.subtract'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.arithmetic.add'>, expression_binary_arithmetic_add$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'expression.binary.arithmetic.add', 'arithmetic.add'>,
 			expression_binary_arithmetic_add$Slots
 	  >
-	| JavaMap['nodes']['expression.binary.arithmetic.add']
+	| NodeInput<JavaMap, 'expression.binary.arithmetic.add'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.arithmetic.divide'>, expression_binary_arithmetic_divide$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'expression.binary.arithmetic.divide', 'arithmetic.divide'>,
 			expression_binary_arithmetic_divide$Slots
 	  >
-	| JavaMap['nodes']['expression.binary.arithmetic.divide']
+	| NodeInput<JavaMap, 'expression.binary.arithmetic.divide'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.arithmetic.modulo'>, expression_binary_arithmetic_modulo$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'expression.binary.arithmetic.modulo', 'arithmetic.modulo'>,
 			expression_binary_arithmetic_modulo$Slots
 	  >
-	| JavaMap['nodes']['expression.binary.arithmetic.modulo']
+	| NodeInput<JavaMap, 'expression.binary.arithmetic.modulo'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.arithmetic.multiply'>, expression_binary_arithmetic_multiply$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'expression.binary.arithmetic.multiply', 'arithmetic.multiply'>,
 			expression_binary_arithmetic_multiply$Slots
 	  >
-	| JavaMap['nodes']['expression.binary.arithmetic.multiply']
+	| NodeInput<JavaMap, 'expression.binary.arithmetic.multiply'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.arithmetic.subtract'>, expression_binary_arithmetic_subtract$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'expression.binary.arithmetic.subtract', 'arithmetic.subtract'>,
 			expression_binary_arithmetic_subtract$Slots
 	  >
-	| JavaMap['nodes']['expression.binary.arithmetic.subtract']
+	| NodeInput<JavaMap, 'expression.binary.arithmetic.subtract'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.bitwise.and'>, expression_binary_bitwise_and$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.binary.bitwise.and', 'bitwise.and'>, expression_binary_bitwise_and$Slots>
-	| JavaMap['nodes']['expression.binary.bitwise.and']
+	| NodeInput<JavaMap, 'expression.binary.bitwise.and'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.bitwise.or'>, expression_binary_bitwise_or$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.binary.bitwise.or', 'bitwise.or'>, expression_binary_bitwise_or$Slots>
-	| JavaMap['nodes']['expression.binary.bitwise.or']
+	| NodeInput<JavaMap, 'expression.binary.bitwise.or'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.bitwise.xor'>, expression_binary_bitwise_xor$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.binary.bitwise.xor', 'xor'>, expression_binary_bitwise_xor$Slots>
-	| JavaMap['nodes']['expression.binary.bitwise.xor']
+	| NodeInput<JavaMap, 'expression.binary.bitwise.xor'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.comparison.equal'>, expression_binary_comparison_equal$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'expression.binary.comparison.equal', 'equal'>,
 			expression_binary_comparison_equal$Slots
 	  >
-	| JavaMap['nodes']['expression.binary.comparison.equal']
+	| NodeInput<JavaMap, 'expression.binary.comparison.equal'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.comparison.greater'>, expression_binary_comparison_greater$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'expression.binary.comparison.greater', 'greater'>,
 			expression_binary_comparison_greater$Slots
 	  >
-	| JavaMap['nodes']['expression.binary.comparison.greater']
+	| NodeInput<JavaMap, 'expression.binary.comparison.greater'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.binary.comparison.greater_equal'>,
 			expression_binary_comparison_greater_equal$Slots
@@ -5602,10 +5604,10 @@ type _I38 =
 			TailInput<JavaMap, 'expression.binary.comparison.greater_equal', 'greater_equal'>,
 			expression_binary_comparison_greater_equal$Slots
 	  >
-	| JavaMap['nodes']['expression.binary.comparison.greater_equal']
+	| NodeInput<JavaMap, 'expression.binary.comparison.greater_equal'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.comparison.less'>, expression_binary_comparison_less$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.binary.comparison.less', 'less'>, expression_binary_comparison_less$Slots>
-	| JavaMap['nodes']['expression.binary.comparison.less']
+	| NodeInput<JavaMap, 'expression.binary.comparison.less'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.binary.comparison.less_equal'>,
 			expression_binary_comparison_less_equal$Slots
@@ -5614,7 +5616,7 @@ type _I38 =
 			TailInput<JavaMap, 'expression.binary.comparison.less_equal', 'less_equal'>,
 			expression_binary_comparison_less_equal$Slots
 	  >
-	| JavaMap['nodes']['expression.binary.comparison.less_equal']
+	| NodeInput<JavaMap, 'expression.binary.comparison.less_equal'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.binary.comparison.not_equal'>,
 			expression_binary_comparison_not_equal$Slots
@@ -5623,13 +5625,13 @@ type _I38 =
 			TailInput<JavaMap, 'expression.binary.comparison.not_equal', 'not_equal'>,
 			expression_binary_comparison_not_equal$Slots
 	  >
-	| JavaMap['nodes']['expression.binary.comparison.not_equal']
+	| NodeInput<JavaMap, 'expression.binary.comparison.not_equal'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.logical.and'>, expression_binary_logical_and$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.binary.logical.and', 'logical.and'>, expression_binary_logical_and$Slots>
-	| JavaMap['nodes']['expression.binary.logical.and']
+	| NodeInput<JavaMap, 'expression.binary.logical.and'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.logical.or'>, expression_binary_logical_or$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.binary.logical.or', 'logical.or'>, expression_binary_logical_or$Slots>
-	| JavaMap['nodes']['expression.binary.logical.or']
+	| NodeInput<JavaMap, 'expression.binary.logical.or'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.binary.membership.instanceof'>,
 			expression_binary_membership_instanceof$Slots
@@ -5638,13 +5640,13 @@ type _I38 =
 			TailInput<JavaMap, 'expression.binary.membership.instanceof', 'instanceof'>,
 			expression_binary_membership_instanceof$Slots
 	  >
-	| JavaMap['nodes']['expression.binary.membership.instanceof']
+	| NodeInput<JavaMap, 'expression.binary.membership.instanceof'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.shift.left'>, expression_binary_shift_left$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.binary.shift.left', 'left'>, expression_binary_shift_left$Slots>
-	| JavaMap['nodes']['expression.binary.shift.left']
+	| NodeInput<JavaMap, 'expression.binary.shift.left'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.shift.right'>, expression_binary_shift_right$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.binary.shift.right', 'right'>, expression_binary_shift_right$Slots>
-	| JavaMap['nodes']['expression.binary.shift.right']
+	| NodeInput<JavaMap, 'expression.binary.shift.right'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.binary.shift.right_unsigned'>,
 			expression_binary_shift_right_unsigned$Slots
@@ -5653,25 +5655,25 @@ type _I38 =
 			TailInput<JavaMap, 'expression.binary.shift.right_unsigned', 'right_unsigned'>,
 			expression_binary_shift_right_unsigned$Slots
 	  >
-	| JavaMap['nodes']['expression.binary.shift.right_unsigned']
+	| NodeInput<JavaMap, 'expression.binary.shift.right_unsigned'>
 	| ArmInput<BuildInput<JavaMap, 'expression.call', 'method_invocation'>, expression_call$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.call', 'call', 'method_invocation'>, expression_call$Slots>
-	| JavaMap['nodes']['expression.call']
+	| NodeInput<JavaMap, 'expression.call'>
 	| ArmInput<BuildInput<JavaMap, 'expression.call.construct'>, expression_call_construct$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.call.construct', 'construct'>, expression_call_construct$Slots>
-	| JavaMap['nodes']['expression.call.construct']
+	| NodeInput<JavaMap, 'expression.call.construct'>
 	| ArmInput<BuildInput<JavaMap, 'expression.call.member', 'method_invocation'>, expression_call_member$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'expression.call.member', 'call.member', 'method_invocation'>,
 			expression_call_member$Slots
 	  >
-	| JavaMap['nodes']['expression.call.member']
+	| NodeInput<JavaMap, 'expression.call.member'>
 	| ArmInput<BuildInput<JavaMap, 'expression.call.template'>, expression_call_template$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.call.template', 'template'>, expression_call_template$Slots>
-	| JavaMap['nodes']['expression.call.template']
+	| NodeInput<JavaMap, 'expression.call.template'>
 	| ArmInput<BuildInput<JavaMap, 'expression.cast'>, expression_cast$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.cast', 'cast'>, expression_cast$Slots>
-	| JavaMap['nodes']['expression.cast']
+	| NodeInput<JavaMap, 'expression.cast'>
 	| ArmInput<
 			BuildInput<
 				JavaMap,
@@ -5741,94 +5743,94 @@ type _I38 =
 			>,
 			expression_collection_list$324$Slots
 	  >
-	| JavaMap['nodes']['expression.collection.list']
+	| NodeInput<JavaMap, 'expression.collection.list'>
 	| ArmInput<BuildInput<JavaMap, 'expression.conditional'>, expression_conditional$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.conditional', 'conditional'>, expression_conditional$Slots>
-	| JavaMap['nodes']['expression.conditional']
+	| NodeInput<JavaMap, 'expression.conditional'>
 	| ArmInput<BuildInput<JavaMap, 'expression.lambda'>, expression_lambda$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
-	| JavaMap['nodes']['expression.lambda']
+	| NodeInput<JavaMap, 'expression.lambda'>
 	| ArmInput<BuildInput<JavaMap, 'expression.member', 'field_access' | 'qualified_this'>, expression_member$Slots>
 	| ArmInput<BuildInput<JavaMap, 'expression.member', 'field_access' | 'qualified_this'>, expression_member$321$Slots>
-	| JavaMap['nodes']['expression.member']
+	| NodeInput<JavaMap, 'expression.member'>
 	| ArmInput<BuildInput<JavaMap, 'expression.member_reference'>, expression_member_reference$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.member_reference', 'member_reference'>, expression_member_reference$Slots>
-	| JavaMap['nodes']['expression.member_reference']
+	| NodeInput<JavaMap, 'expression.member_reference'>
 	| ArmInput<BuildInput<JavaMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
-	| JavaMap['nodes']['expression.parenthesized']
+	| NodeInput<JavaMap, 'expression.parenthesized'>
 	| ArmInput<BuildInput<JavaMap, 'expression.subscript'>, expression_subscript$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
-	| JavaMap['nodes']['expression.subscript']
+	| NodeInput<JavaMap, 'expression.subscript'>
 	| ArmInput<BuildInput<JavaMap, 'expression.switch'>, expression_switch$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.switch', 'switch'>, expression_switch$Slots>
-	| JavaMap['nodes']['expression.switch']
+	| NodeInput<JavaMap, 'expression.switch'>
 	| ArmInput<BuildInput<JavaMap, 'expression.unary.bitwise_not'>, expression_unary_bitwise_not$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.unary.bitwise_not', 'bitwise_not'>, expression_unary_bitwise_not$Slots>
-	| JavaMap['nodes']['expression.unary.bitwise_not']
+	| NodeInput<JavaMap, 'expression.unary.bitwise_not'>
 	| ArmInput<BuildInput<JavaMap, 'expression.unary.negation'>, expression_unary_negation$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.unary.negation', 'negation'>, expression_unary_negation$Slots>
-	| JavaMap['nodes']['expression.unary.negation']
+	| NodeInput<JavaMap, 'expression.unary.negation'>
 	| ArmInput<BuildInput<JavaMap, 'expression.unary.not'>, expression_unary_not$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.unary.not', 'not'>, expression_unary_not$Slots>
-	| JavaMap['nodes']['expression.unary.not']
+	| NodeInput<JavaMap, 'expression.unary.not'>
 	| ArmInput<BuildInput<JavaMap, 'expression.unary.plus'>, expression_unary_plus$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.unary.plus', 'plus'>, expression_unary_plus$Slots>
-	| JavaMap['nodes']['expression.unary.plus']
+	| NodeInput<JavaMap, 'expression.unary.plus'>
 	| ArmInput<BuildInput<JavaMap, 'expression.update.decrement'>, expression_update_decrement$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.update.decrement', 'decrement'>, expression_update_decrement$Slots>
-	| JavaMap['nodes']['expression.update.decrement']
+	| NodeInput<JavaMap, 'expression.update.decrement'>
 	| ArmInput<BuildInput<JavaMap, 'expression.update.increment'>, expression_update_increment$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.update.increment', 'increment'>, expression_update_increment$Slots>
-	| JavaMap['nodes']['expression.update.increment']
+	| NodeInput<JavaMap, 'expression.update.increment'>
 	| BuildInput<JavaMap, 'identifier.simple'>
 	| TailInput<JavaMap, 'identifier.simple', 'simple' | 'identifier'>
-	| JavaMap['nodes']['identifier.simple']
+	| NodeInput<JavaMap, 'identifier.simple'>
 	| BuildInput<JavaMap, 'literal.boolean.false'>
 	| TailInput<JavaMap, 'literal.boolean.false', 'false'>
-	| JavaMap['nodes']['literal.boolean.false']
+	| NodeInput<JavaMap, 'literal.boolean.false'>
 	| BuildInput<JavaMap, 'literal.boolean.true'>
 	| TailInput<JavaMap, 'literal.boolean.true', 'true'>
-	| JavaMap['nodes']['literal.boolean.true']
-	| BuildInput<JavaMap, 'literal.character'>
-	| TailInput<JavaMap, 'literal.character', 'character'>
-	| JavaMap['nodes']['literal.character']
+	| NodeInput<JavaMap, 'literal.boolean.true'>
+	| ArmInput<BuildInput<JavaMap, 'literal.character'>, literal_character$Slots>
+	| ArmInput<TailInput<JavaMap, 'literal.character', 'character'>, literal_character$Slots>
+	| NodeInput<JavaMap, 'literal.character'>
 	| ArmInput<BuildInput<JavaMap, 'literal.class'>, literal_class$Slots>
 	| ArmInput<TailInput<JavaMap, 'literal.class', 'class'>, literal_class$Slots>
-	| JavaMap['nodes']['literal.class']
+	| NodeInput<JavaMap, 'literal.class'>
 	| BuildInput<JavaMap, 'literal.null'>
 	| TailInput<JavaMap, 'literal.null', 'null'>
-	| JavaMap['nodes']['literal.null']
+	| NodeInput<JavaMap, 'literal.null'>
 	| BuildInput<JavaMap, 'literal.number.float'>
 	| TailInput<JavaMap, 'literal.number.float', 'float'>
-	| JavaMap['nodes']['literal.number.float']
+	| NodeInput<JavaMap, 'literal.number.float'>
 	| BuildInput<JavaMap, 'literal.number.float.hex'>
 	| TailInput<JavaMap, 'literal.number.float.hex', 'float.hex'>
-	| JavaMap['nodes']['literal.number.float.hex']
+	| NodeInput<JavaMap, 'literal.number.float.hex'>
 	| BuildInput<JavaMap, 'literal.number.float.leading_point'>
 	| TailInput<JavaMap, 'literal.number.float.leading_point', 'leading_point'>
-	| JavaMap['nodes']['literal.number.float.leading_point']
+	| NodeInput<JavaMap, 'literal.number.float.leading_point'>
 	| BuildInput<JavaMap, 'literal.number.float.scientific'>
 	| TailInput<JavaMap, 'literal.number.float.scientific', 'scientific'>
-	| JavaMap['nodes']['literal.number.float.scientific']
+	| NodeInput<JavaMap, 'literal.number.float.scientific'>
 	| BuildInput<JavaMap, 'literal.number.integer'>
 	| TailInput<JavaMap, 'literal.number.integer', 'integer'>
-	| JavaMap['nodes']['literal.number.integer']
+	| NodeInput<JavaMap, 'literal.number.integer'>
 	| BuildInput<JavaMap, 'literal.number.integer.binary'>
 	| TailInput<JavaMap, 'literal.number.integer.binary', 'binary'>
-	| JavaMap['nodes']['literal.number.integer.binary']
+	| NodeInput<JavaMap, 'literal.number.integer.binary'>
 	| BuildInput<JavaMap, 'literal.number.integer.hex'>
 	| TailInput<JavaMap, 'literal.number.integer.hex', 'integer.hex'>
-	| JavaMap['nodes']['literal.number.integer.hex']
+	| NodeInput<JavaMap, 'literal.number.integer.hex'>
 	| BuildInput<JavaMap, 'literal.number.integer.octal'>
 	| TailInput<JavaMap, 'literal.number.integer.octal', 'octal'>
-	| JavaMap['nodes']['literal.number.integer.octal']
+	| NodeInput<JavaMap, 'literal.number.integer.octal'>
 	| ArmInput<BuildInput<JavaMap, 'literal.string'>, literal_string$Slots>
 	| ArmInput<TailInput<JavaMap, 'literal.string', 'string'>, literal_string$Slots>
-	| JavaMap['nodes']['literal.string']
+	| NodeInput<JavaMap, 'literal.string'>
 	| ArmInput<BuildInput<JavaMap, 'literal.string.multiline'>, literal_string_multiline$Slots>
 	| ArmInput<TailInput<JavaMap, 'literal.string.multiline', 'multiline'>, literal_string_multiline$Slots>
-	| JavaMap['nodes']['literal.string.multiline'];
+	| NodeInput<JavaMap, 'literal.string.multiline'>;
 type _I39 =
 	| 'this'
 	| Text<JavaMap, 'identifier.receiver'>
@@ -5838,13 +5840,13 @@ type _I39 =
 	| true
 	| ArmInput<BuildInput<JavaMap, 'expression.assignment'>, expression_assignment$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.assignment', 'assignment'>, expression_assignment$Slots>
-	| JavaMap['nodes']['expression.assignment']
+	| NodeInput<JavaMap, 'expression.assignment'>
 	| ArmInput<BuildInput<JavaMap, 'expression.assignment.compound.add'>, expression_assignment_compound_add$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'expression.assignment.compound.add', 'compound.add'>,
 			expression_assignment_compound_add$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.add']
+	| NodeInput<JavaMap, 'expression.assignment.compound.add'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.assignment.compound.bitwise_and'>,
 			expression_assignment_compound_bitwise_and$Slots
@@ -5853,7 +5855,7 @@ type _I39 =
 			TailInput<JavaMap, 'expression.assignment.compound.bitwise_and', 'bitwise_and'>,
 			expression_assignment_compound_bitwise_and$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.bitwise_and']
+	| NodeInput<JavaMap, 'expression.assignment.compound.bitwise_and'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.assignment.compound.bitwise_or'>,
 			expression_assignment_compound_bitwise_or$Slots
@@ -5862,7 +5864,7 @@ type _I39 =
 			TailInput<JavaMap, 'expression.assignment.compound.bitwise_or', 'bitwise_or'>,
 			expression_assignment_compound_bitwise_or$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.bitwise_or']
+	| NodeInput<JavaMap, 'expression.assignment.compound.bitwise_or'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.assignment.compound.bitwise_xor'>,
 			expression_assignment_compound_bitwise_xor$Slots
@@ -5871,19 +5873,19 @@ type _I39 =
 			TailInput<JavaMap, 'expression.assignment.compound.bitwise_xor', 'bitwise_xor'>,
 			expression_assignment_compound_bitwise_xor$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.bitwise_xor']
+	| NodeInput<JavaMap, 'expression.assignment.compound.bitwise_xor'>
 	| ArmInput<BuildInput<JavaMap, 'expression.assignment.compound.divide'>, expression_assignment_compound_divide$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'expression.assignment.compound.divide', 'compound.divide'>,
 			expression_assignment_compound_divide$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.divide']
+	| NodeInput<JavaMap, 'expression.assignment.compound.divide'>
 	| ArmInput<BuildInput<JavaMap, 'expression.assignment.compound.modulo'>, expression_assignment_compound_modulo$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'expression.assignment.compound.modulo', 'compound.modulo'>,
 			expression_assignment_compound_modulo$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.modulo']
+	| NodeInput<JavaMap, 'expression.assignment.compound.modulo'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.assignment.compound.multiply'>,
 			expression_assignment_compound_multiply$Slots
@@ -5892,7 +5894,7 @@ type _I39 =
 			TailInput<JavaMap, 'expression.assignment.compound.multiply', 'compound.multiply'>,
 			expression_assignment_compound_multiply$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.multiply']
+	| NodeInput<JavaMap, 'expression.assignment.compound.multiply'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.assignment.compound.shift_left'>,
 			expression_assignment_compound_shift_left$Slots
@@ -5901,7 +5903,7 @@ type _I39 =
 			TailInput<JavaMap, 'expression.assignment.compound.shift_left', 'shift_left'>,
 			expression_assignment_compound_shift_left$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.shift_left']
+	| NodeInput<JavaMap, 'expression.assignment.compound.shift_left'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.assignment.compound.shift_right'>,
 			expression_assignment_compound_shift_right$Slots
@@ -5910,7 +5912,7 @@ type _I39 =
 			TailInput<JavaMap, 'expression.assignment.compound.shift_right', 'shift_right'>,
 			expression_assignment_compound_shift_right$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.shift_right']
+	| NodeInput<JavaMap, 'expression.assignment.compound.shift_right'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.assignment.compound.shift_right_unsigned'>,
 			expression_assignment_compound_shift_right_unsigned$Slots
@@ -5919,7 +5921,7 @@ type _I39 =
 			TailInput<JavaMap, 'expression.assignment.compound.shift_right_unsigned', 'shift_right_unsigned'>,
 			expression_assignment_compound_shift_right_unsigned$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.shift_right_unsigned']
+	| NodeInput<JavaMap, 'expression.assignment.compound.shift_right_unsigned'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.assignment.compound.subtract'>,
 			expression_assignment_compound_subtract$Slots
@@ -5928,58 +5930,58 @@ type _I39 =
 			TailInput<JavaMap, 'expression.assignment.compound.subtract', 'compound.subtract'>,
 			expression_assignment_compound_subtract$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.subtract']
+	| NodeInput<JavaMap, 'expression.assignment.compound.subtract'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.arithmetic.add'>, expression_binary_arithmetic_add$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'expression.binary.arithmetic.add', 'arithmetic.add'>,
 			expression_binary_arithmetic_add$Slots
 	  >
-	| JavaMap['nodes']['expression.binary.arithmetic.add']
+	| NodeInput<JavaMap, 'expression.binary.arithmetic.add'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.arithmetic.divide'>, expression_binary_arithmetic_divide$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'expression.binary.arithmetic.divide', 'arithmetic.divide'>,
 			expression_binary_arithmetic_divide$Slots
 	  >
-	| JavaMap['nodes']['expression.binary.arithmetic.divide']
+	| NodeInput<JavaMap, 'expression.binary.arithmetic.divide'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.arithmetic.modulo'>, expression_binary_arithmetic_modulo$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'expression.binary.arithmetic.modulo', 'arithmetic.modulo'>,
 			expression_binary_arithmetic_modulo$Slots
 	  >
-	| JavaMap['nodes']['expression.binary.arithmetic.modulo']
+	| NodeInput<JavaMap, 'expression.binary.arithmetic.modulo'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.arithmetic.multiply'>, expression_binary_arithmetic_multiply$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'expression.binary.arithmetic.multiply', 'arithmetic.multiply'>,
 			expression_binary_arithmetic_multiply$Slots
 	  >
-	| JavaMap['nodes']['expression.binary.arithmetic.multiply']
+	| NodeInput<JavaMap, 'expression.binary.arithmetic.multiply'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.arithmetic.subtract'>, expression_binary_arithmetic_subtract$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'expression.binary.arithmetic.subtract', 'arithmetic.subtract'>,
 			expression_binary_arithmetic_subtract$Slots
 	  >
-	| JavaMap['nodes']['expression.binary.arithmetic.subtract']
+	| NodeInput<JavaMap, 'expression.binary.arithmetic.subtract'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.bitwise.and'>, expression_binary_bitwise_and$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.binary.bitwise.and', 'bitwise.and'>, expression_binary_bitwise_and$Slots>
-	| JavaMap['nodes']['expression.binary.bitwise.and']
+	| NodeInput<JavaMap, 'expression.binary.bitwise.and'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.bitwise.or'>, expression_binary_bitwise_or$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.binary.bitwise.or', 'bitwise.or'>, expression_binary_bitwise_or$Slots>
-	| JavaMap['nodes']['expression.binary.bitwise.or']
+	| NodeInput<JavaMap, 'expression.binary.bitwise.or'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.bitwise.xor'>, expression_binary_bitwise_xor$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.binary.bitwise.xor', 'xor'>, expression_binary_bitwise_xor$Slots>
-	| JavaMap['nodes']['expression.binary.bitwise.xor']
+	| NodeInput<JavaMap, 'expression.binary.bitwise.xor'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.comparison.equal'>, expression_binary_comparison_equal$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'expression.binary.comparison.equal', 'equal'>,
 			expression_binary_comparison_equal$Slots
 	  >
-	| JavaMap['nodes']['expression.binary.comparison.equal']
+	| NodeInput<JavaMap, 'expression.binary.comparison.equal'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.comparison.greater'>, expression_binary_comparison_greater$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'expression.binary.comparison.greater', 'greater'>,
 			expression_binary_comparison_greater$Slots
 	  >
-	| JavaMap['nodes']['expression.binary.comparison.greater']
+	| NodeInput<JavaMap, 'expression.binary.comparison.greater'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.binary.comparison.greater_equal'>,
 			expression_binary_comparison_greater_equal$Slots
@@ -5988,10 +5990,10 @@ type _I39 =
 			TailInput<JavaMap, 'expression.binary.comparison.greater_equal', 'greater_equal'>,
 			expression_binary_comparison_greater_equal$Slots
 	  >
-	| JavaMap['nodes']['expression.binary.comparison.greater_equal']
+	| NodeInput<JavaMap, 'expression.binary.comparison.greater_equal'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.comparison.less'>, expression_binary_comparison_less$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.binary.comparison.less', 'less'>, expression_binary_comparison_less$Slots>
-	| JavaMap['nodes']['expression.binary.comparison.less']
+	| NodeInput<JavaMap, 'expression.binary.comparison.less'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.binary.comparison.less_equal'>,
 			expression_binary_comparison_less_equal$Slots
@@ -6000,7 +6002,7 @@ type _I39 =
 			TailInput<JavaMap, 'expression.binary.comparison.less_equal', 'less_equal'>,
 			expression_binary_comparison_less_equal$Slots
 	  >
-	| JavaMap['nodes']['expression.binary.comparison.less_equal']
+	| NodeInput<JavaMap, 'expression.binary.comparison.less_equal'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.binary.comparison.not_equal'>,
 			expression_binary_comparison_not_equal$Slots
@@ -6009,13 +6011,13 @@ type _I39 =
 			TailInput<JavaMap, 'expression.binary.comparison.not_equal', 'not_equal'>,
 			expression_binary_comparison_not_equal$Slots
 	  >
-	| JavaMap['nodes']['expression.binary.comparison.not_equal']
+	| NodeInput<JavaMap, 'expression.binary.comparison.not_equal'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.logical.and'>, expression_binary_logical_and$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.binary.logical.and', 'logical.and'>, expression_binary_logical_and$Slots>
-	| JavaMap['nodes']['expression.binary.logical.and']
+	| NodeInput<JavaMap, 'expression.binary.logical.and'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.logical.or'>, expression_binary_logical_or$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.binary.logical.or', 'logical.or'>, expression_binary_logical_or$Slots>
-	| JavaMap['nodes']['expression.binary.logical.or']
+	| NodeInput<JavaMap, 'expression.binary.logical.or'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.binary.membership.instanceof'>,
 			expression_binary_membership_instanceof$Slots
@@ -6024,13 +6026,13 @@ type _I39 =
 			TailInput<JavaMap, 'expression.binary.membership.instanceof', 'instanceof'>,
 			expression_binary_membership_instanceof$Slots
 	  >
-	| JavaMap['nodes']['expression.binary.membership.instanceof']
+	| NodeInput<JavaMap, 'expression.binary.membership.instanceof'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.shift.left'>, expression_binary_shift_left$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.binary.shift.left', 'left'>, expression_binary_shift_left$Slots>
-	| JavaMap['nodes']['expression.binary.shift.left']
+	| NodeInput<JavaMap, 'expression.binary.shift.left'>
 	| ArmInput<BuildInput<JavaMap, 'expression.binary.shift.right'>, expression_binary_shift_right$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.binary.shift.right', 'right'>, expression_binary_shift_right$Slots>
-	| JavaMap['nodes']['expression.binary.shift.right']
+	| NodeInput<JavaMap, 'expression.binary.shift.right'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.binary.shift.right_unsigned'>,
 			expression_binary_shift_right_unsigned$Slots
@@ -6039,25 +6041,25 @@ type _I39 =
 			TailInput<JavaMap, 'expression.binary.shift.right_unsigned', 'right_unsigned'>,
 			expression_binary_shift_right_unsigned$Slots
 	  >
-	| JavaMap['nodes']['expression.binary.shift.right_unsigned']
+	| NodeInput<JavaMap, 'expression.binary.shift.right_unsigned'>
 	| ArmInput<BuildInput<JavaMap, 'expression.call', 'method_invocation'>, expression_call$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.call', 'call', 'method_invocation'>, expression_call$Slots>
-	| JavaMap['nodes']['expression.call']
+	| NodeInput<JavaMap, 'expression.call'>
 	| ArmInput<BuildInput<JavaMap, 'expression.call.construct'>, expression_call_construct$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.call.construct', 'construct'>, expression_call_construct$Slots>
-	| JavaMap['nodes']['expression.call.construct']
+	| NodeInput<JavaMap, 'expression.call.construct'>
 	| ArmInput<BuildInput<JavaMap, 'expression.call.member', 'method_invocation'>, expression_call_member$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'expression.call.member', 'call.member', 'method_invocation'>,
 			expression_call_member$Slots
 	  >
-	| JavaMap['nodes']['expression.call.member']
+	| NodeInput<JavaMap, 'expression.call.member'>
 	| ArmInput<BuildInput<JavaMap, 'expression.call.template'>, expression_call_template$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.call.template', 'template'>, expression_call_template$Slots>
-	| JavaMap['nodes']['expression.call.template']
+	| NodeInput<JavaMap, 'expression.call.template'>
 	| ArmInput<BuildInput<JavaMap, 'expression.cast'>, expression_cast$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.cast', 'cast'>, expression_cast$Slots>
-	| JavaMap['nodes']['expression.cast']
+	| NodeInput<JavaMap, 'expression.cast'>
 	| ArmInput<
 			BuildInput<
 				JavaMap,
@@ -6092,114 +6094,114 @@ type _I39 =
 			>,
 			expression_collection_list$324$Slots
 	  >
-	| JavaMap['nodes']['expression.collection.list']
+	| NodeInput<JavaMap, 'expression.collection.list'>
 	| ArmInput<BuildInput<JavaMap, 'expression.conditional'>, expression_conditional$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.conditional', 'conditional'>, expression_conditional$Slots>
-	| JavaMap['nodes']['expression.conditional']
+	| NodeInput<JavaMap, 'expression.conditional'>
 	| ArmInput<BuildInput<JavaMap, 'expression.lambda'>, expression_lambda$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
-	| JavaMap['nodes']['expression.lambda']
+	| NodeInput<JavaMap, 'expression.lambda'>
 	| ArmInput<BuildInput<JavaMap, 'expression.member', 'field_access' | 'qualified_this'>, expression_member$Slots>
 	| ArmInput<BuildInput<JavaMap, 'expression.member', 'field_access' | 'qualified_this'>, expression_member$321$Slots>
-	| JavaMap['nodes']['expression.member']
+	| NodeInput<JavaMap, 'expression.member'>
 	| ArmInput<BuildInput<JavaMap, 'expression.member_reference'>, expression_member_reference$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.member_reference', 'member_reference'>, expression_member_reference$Slots>
-	| JavaMap['nodes']['expression.member_reference']
+	| NodeInput<JavaMap, 'expression.member_reference'>
 	| ArmInput<BuildInput<JavaMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
-	| JavaMap['nodes']['expression.parenthesized']
+	| NodeInput<JavaMap, 'expression.parenthesized'>
 	| ArmInput<BuildInput<JavaMap, 'expression.subscript'>, expression_subscript$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
-	| JavaMap['nodes']['expression.subscript']
+	| NodeInput<JavaMap, 'expression.subscript'>
 	| ArmInput<BuildInput<JavaMap, 'expression.switch'>, expression_switch$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.switch', 'switch'>, expression_switch$Slots>
-	| JavaMap['nodes']['expression.switch']
+	| NodeInput<JavaMap, 'expression.switch'>
 	| ArmInput<BuildInput<JavaMap, 'expression.unary.bitwise_not'>, expression_unary_bitwise_not$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.unary.bitwise_not', 'bitwise_not'>, expression_unary_bitwise_not$Slots>
-	| JavaMap['nodes']['expression.unary.bitwise_not']
+	| NodeInput<JavaMap, 'expression.unary.bitwise_not'>
 	| ArmInput<BuildInput<JavaMap, 'expression.unary.negation'>, expression_unary_negation$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.unary.negation', 'negation'>, expression_unary_negation$Slots>
-	| JavaMap['nodes']['expression.unary.negation']
+	| NodeInput<JavaMap, 'expression.unary.negation'>
 	| ArmInput<BuildInput<JavaMap, 'expression.unary.not'>, expression_unary_not$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.unary.not', 'not'>, expression_unary_not$Slots>
-	| JavaMap['nodes']['expression.unary.not']
+	| NodeInput<JavaMap, 'expression.unary.not'>
 	| ArmInput<BuildInput<JavaMap, 'expression.unary.plus'>, expression_unary_plus$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.unary.plus', 'plus'>, expression_unary_plus$Slots>
-	| JavaMap['nodes']['expression.unary.plus']
+	| NodeInput<JavaMap, 'expression.unary.plus'>
 	| ArmInput<BuildInput<JavaMap, 'expression.update.decrement'>, expression_update_decrement$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.update.decrement', 'decrement'>, expression_update_decrement$Slots>
-	| JavaMap['nodes']['expression.update.decrement']
+	| NodeInput<JavaMap, 'expression.update.decrement'>
 	| ArmInput<BuildInput<JavaMap, 'expression.update.increment'>, expression_update_increment$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.update.increment', 'increment'>, expression_update_increment$Slots>
-	| JavaMap['nodes']['expression.update.increment']
+	| NodeInput<JavaMap, 'expression.update.increment'>
 	| BuildInput<JavaMap, 'identifier.simple'>
 	| TailInput<JavaMap, 'identifier.simple', 'simple' | 'identifier'>
-	| JavaMap['nodes']['identifier.simple']
+	| NodeInput<JavaMap, 'identifier.simple'>
 	| BuildInput<JavaMap, 'literal.boolean.false'>
 	| TailInput<JavaMap, 'literal.boolean.false', 'false'>
-	| JavaMap['nodes']['literal.boolean.false']
+	| NodeInput<JavaMap, 'literal.boolean.false'>
 	| BuildInput<JavaMap, 'literal.boolean.true'>
 	| TailInput<JavaMap, 'literal.boolean.true', 'true'>
-	| JavaMap['nodes']['literal.boolean.true']
-	| BuildInput<JavaMap, 'literal.character'>
-	| TailInput<JavaMap, 'literal.character', 'character'>
-	| JavaMap['nodes']['literal.character']
+	| NodeInput<JavaMap, 'literal.boolean.true'>
+	| ArmInput<BuildInput<JavaMap, 'literal.character'>, literal_character$Slots>
+	| ArmInput<TailInput<JavaMap, 'literal.character', 'character'>, literal_character$Slots>
+	| NodeInput<JavaMap, 'literal.character'>
 	| ArmInput<BuildInput<JavaMap, 'literal.class'>, literal_class$Slots>
 	| ArmInput<TailInput<JavaMap, 'literal.class', 'class'>, literal_class$Slots>
-	| JavaMap['nodes']['literal.class']
+	| NodeInput<JavaMap, 'literal.class'>
 	| BuildInput<JavaMap, 'literal.null'>
 	| TailInput<JavaMap, 'literal.null', 'null'>
-	| JavaMap['nodes']['literal.null']
+	| NodeInput<JavaMap, 'literal.null'>
 	| BuildInput<JavaMap, 'literal.number.float'>
 	| TailInput<JavaMap, 'literal.number.float', 'float'>
-	| JavaMap['nodes']['literal.number.float']
+	| NodeInput<JavaMap, 'literal.number.float'>
 	| BuildInput<JavaMap, 'literal.number.float.hex'>
 	| TailInput<JavaMap, 'literal.number.float.hex', 'float.hex'>
-	| JavaMap['nodes']['literal.number.float.hex']
+	| NodeInput<JavaMap, 'literal.number.float.hex'>
 	| BuildInput<JavaMap, 'literal.number.float.leading_point'>
 	| TailInput<JavaMap, 'literal.number.float.leading_point', 'leading_point'>
-	| JavaMap['nodes']['literal.number.float.leading_point']
+	| NodeInput<JavaMap, 'literal.number.float.leading_point'>
 	| BuildInput<JavaMap, 'literal.number.float.scientific'>
 	| TailInput<JavaMap, 'literal.number.float.scientific', 'scientific'>
-	| JavaMap['nodes']['literal.number.float.scientific']
+	| NodeInput<JavaMap, 'literal.number.float.scientific'>
 	| BuildInput<JavaMap, 'literal.number.integer'>
 	| TailInput<JavaMap, 'literal.number.integer', 'integer'>
-	| JavaMap['nodes']['literal.number.integer']
+	| NodeInput<JavaMap, 'literal.number.integer'>
 	| BuildInput<JavaMap, 'literal.number.integer.binary'>
 	| TailInput<JavaMap, 'literal.number.integer.binary', 'binary'>
-	| JavaMap['nodes']['literal.number.integer.binary']
+	| NodeInput<JavaMap, 'literal.number.integer.binary'>
 	| BuildInput<JavaMap, 'literal.number.integer.hex'>
 	| TailInput<JavaMap, 'literal.number.integer.hex', 'integer.hex'>
-	| JavaMap['nodes']['literal.number.integer.hex']
+	| NodeInput<JavaMap, 'literal.number.integer.hex'>
 	| BuildInput<JavaMap, 'literal.number.integer.octal'>
 	| TailInput<JavaMap, 'literal.number.integer.octal', 'octal'>
-	| JavaMap['nodes']['literal.number.integer.octal']
+	| NodeInput<JavaMap, 'literal.number.integer.octal'>
 	| ArmInput<BuildInput<JavaMap, 'literal.string'>, literal_string$Slots>
 	| ArmInput<TailInput<JavaMap, 'literal.string', 'string'>, literal_string$Slots>
-	| JavaMap['nodes']['literal.string']
+	| NodeInput<JavaMap, 'literal.string'>
 	| ArmInput<BuildInput<JavaMap, 'literal.string.multiline'>, literal_string_multiline$Slots>
 	| ArmInput<TailInput<JavaMap, 'literal.string.multiline', 'multiline'>, literal_string_multiline$Slots>
-	| JavaMap['nodes']['literal.string.multiline']
+	| NodeInput<JavaMap, 'literal.string.multiline'>
 	| ArmInput<BuildInput<JavaMap, 'type.element.dimension', 'dimensions_expr'>, type_element_dimension$179$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'type.element.dimension', 'dimension', 'dimensions_expr'>,
 			type_element_dimension$179$Slots
 	  >
-	| JavaMap['nodes']['type.element.dimension'];
+	| NodeInput<JavaMap, 'type.element.dimension'>;
 type _I40 =
 	| Text<JavaMap, 'identifier.simple'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.parameter'>, declaration_parameter$Slots>
 	| ArmInput<TailInput<JavaMap, 'declaration.parameter', 'parameter'>, declaration_parameter$Slots>
-	| JavaMap['nodes']['declaration.parameter']
+	| NodeInput<JavaMap, 'declaration.parameter'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.parameter.constant'>, declaration_parameter_constant$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'declaration.parameter.constant', 'parameter.constant'>,
 			declaration_parameter_constant$Slots
 	  >
-	| JavaMap['nodes']['declaration.parameter.constant']
+	| NodeInput<JavaMap, 'declaration.parameter.constant'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.parameter.variadic'>, declaration_parameter_variadic$Slots>
 	| ArmInput<TailInput<JavaMap, 'declaration.parameter.variadic', 'variadic'>, declaration_parameter_variadic$Slots>
-	| JavaMap['nodes']['declaration.parameter.variadic']
+	| NodeInput<JavaMap, 'declaration.parameter.variadic'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.parameter.variadic.constant'>,
 			declaration_parameter_variadic_constant$Slots
@@ -6208,10 +6210,10 @@ type _I40 =
 			TailInput<JavaMap, 'declaration.parameter.variadic.constant', 'variadic.constant'>,
 			declaration_parameter_variadic_constant$Slots
 	  >
-	| JavaMap['nodes']['declaration.parameter.variadic.constant']
+	| NodeInput<JavaMap, 'declaration.parameter.variadic.constant'>
 	| BuildInput<JavaMap, 'identifier.simple'>
 	| TailInput<JavaMap, 'identifier.simple', 'simple' | 'identifier'>
-	| JavaMap['nodes']['identifier.simple'];
+	| NodeInput<JavaMap, 'identifier.simple'>;
 type _I41 =
 	| 'super'
 	| 'this'
@@ -6223,19 +6225,19 @@ type _I41 =
 	| true
 	| ArmInput<BuildInput<JavaMap, 'expression.call', 'method_invocation'>, expression_call$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.call', 'call', 'method_invocation'>, expression_call$Slots>
-	| JavaMap['nodes']['expression.call']
+	| NodeInput<JavaMap, 'expression.call'>
 	| ArmInput<BuildInput<JavaMap, 'expression.call.construct'>, expression_call_construct$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.call.construct', 'construct'>, expression_call_construct$Slots>
-	| JavaMap['nodes']['expression.call.construct']
+	| NodeInput<JavaMap, 'expression.call.construct'>
 	| ArmInput<BuildInput<JavaMap, 'expression.call.member', 'method_invocation'>, expression_call_member$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'expression.call.member', 'call.member', 'method_invocation'>,
 			expression_call_member$Slots
 	  >
-	| JavaMap['nodes']['expression.call.member']
+	| NodeInput<JavaMap, 'expression.call.member'>
 	| ArmInput<BuildInput<JavaMap, 'expression.call.template'>, expression_call_template$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.call.template', 'template'>, expression_call_template$Slots>
-	| JavaMap['nodes']['expression.call.template']
+	| NodeInput<JavaMap, 'expression.call.template'>
 	| ArmInput<
 			BuildInput<
 				JavaMap,
@@ -6270,7 +6272,7 @@ type _I41 =
 			>,
 			expression_collection_list$324$Slots
 	  >
-	| JavaMap['nodes']['expression.collection.list']
+	| NodeInput<JavaMap, 'expression.collection.list'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.member', 'field_access' | 'qualified_super' | 'qualified_this'>,
 			expression_member$Slots
@@ -6283,64 +6285,64 @@ type _I41 =
 			BuildInput<JavaMap, 'expression.member', 'field_access' | 'qualified_super' | 'qualified_this'>,
 			expression_member$321$Slots
 	  >
-	| JavaMap['nodes']['expression.member']
+	| NodeInput<JavaMap, 'expression.member'>
 	| ArmInput<BuildInput<JavaMap, 'expression.member_reference'>, expression_member_reference$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.member_reference', 'member_reference'>, expression_member_reference$Slots>
-	| JavaMap['nodes']['expression.member_reference']
+	| NodeInput<JavaMap, 'expression.member_reference'>
 	| ArmInput<BuildInput<JavaMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
-	| JavaMap['nodes']['expression.parenthesized']
+	| NodeInput<JavaMap, 'expression.parenthesized'>
 	| ArmInput<BuildInput<JavaMap, 'expression.subscript'>, expression_subscript$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
-	| JavaMap['nodes']['expression.subscript']
+	| NodeInput<JavaMap, 'expression.subscript'>
 	| BuildInput<JavaMap, 'identifier.simple'>
 	| TailInput<JavaMap, 'identifier.simple', 'simple' | 'identifier'>
-	| JavaMap['nodes']['identifier.simple']
+	| NodeInput<JavaMap, 'identifier.simple'>
 	| BuildInput<JavaMap, 'literal.boolean.false'>
 	| TailInput<JavaMap, 'literal.boolean.false', 'false'>
-	| JavaMap['nodes']['literal.boolean.false']
+	| NodeInput<JavaMap, 'literal.boolean.false'>
 	| BuildInput<JavaMap, 'literal.boolean.true'>
 	| TailInput<JavaMap, 'literal.boolean.true', 'true'>
-	| JavaMap['nodes']['literal.boolean.true']
-	| BuildInput<JavaMap, 'literal.character'>
-	| TailInput<JavaMap, 'literal.character', 'character'>
-	| JavaMap['nodes']['literal.character']
+	| NodeInput<JavaMap, 'literal.boolean.true'>
+	| ArmInput<BuildInput<JavaMap, 'literal.character'>, literal_character$Slots>
+	| ArmInput<TailInput<JavaMap, 'literal.character', 'character'>, literal_character$Slots>
+	| NodeInput<JavaMap, 'literal.character'>
 	| ArmInput<BuildInput<JavaMap, 'literal.class'>, literal_class$Slots>
 	| ArmInput<TailInput<JavaMap, 'literal.class', 'class'>, literal_class$Slots>
-	| JavaMap['nodes']['literal.class']
+	| NodeInput<JavaMap, 'literal.class'>
 	| BuildInput<JavaMap, 'literal.null'>
 	| TailInput<JavaMap, 'literal.null', 'null'>
-	| JavaMap['nodes']['literal.null']
+	| NodeInput<JavaMap, 'literal.null'>
 	| BuildInput<JavaMap, 'literal.number.float'>
 	| TailInput<JavaMap, 'literal.number.float', 'float'>
-	| JavaMap['nodes']['literal.number.float']
+	| NodeInput<JavaMap, 'literal.number.float'>
 	| BuildInput<JavaMap, 'literal.number.float.hex'>
 	| TailInput<JavaMap, 'literal.number.float.hex', 'float.hex'>
-	| JavaMap['nodes']['literal.number.float.hex']
+	| NodeInput<JavaMap, 'literal.number.float.hex'>
 	| BuildInput<JavaMap, 'literal.number.float.leading_point'>
 	| TailInput<JavaMap, 'literal.number.float.leading_point', 'leading_point'>
-	| JavaMap['nodes']['literal.number.float.leading_point']
+	| NodeInput<JavaMap, 'literal.number.float.leading_point'>
 	| BuildInput<JavaMap, 'literal.number.float.scientific'>
 	| TailInput<JavaMap, 'literal.number.float.scientific', 'scientific'>
-	| JavaMap['nodes']['literal.number.float.scientific']
+	| NodeInput<JavaMap, 'literal.number.float.scientific'>
 	| BuildInput<JavaMap, 'literal.number.integer'>
 	| TailInput<JavaMap, 'literal.number.integer', 'integer'>
-	| JavaMap['nodes']['literal.number.integer']
+	| NodeInput<JavaMap, 'literal.number.integer'>
 	| BuildInput<JavaMap, 'literal.number.integer.binary'>
 	| TailInput<JavaMap, 'literal.number.integer.binary', 'binary'>
-	| JavaMap['nodes']['literal.number.integer.binary']
+	| NodeInput<JavaMap, 'literal.number.integer.binary'>
 	| BuildInput<JavaMap, 'literal.number.integer.hex'>
 	| TailInput<JavaMap, 'literal.number.integer.hex', 'integer.hex'>
-	| JavaMap['nodes']['literal.number.integer.hex']
+	| NodeInput<JavaMap, 'literal.number.integer.hex'>
 	| BuildInput<JavaMap, 'literal.number.integer.octal'>
 	| TailInput<JavaMap, 'literal.number.integer.octal', 'octal'>
-	| JavaMap['nodes']['literal.number.integer.octal']
+	| NodeInput<JavaMap, 'literal.number.integer.octal'>
 	| ArmInput<BuildInput<JavaMap, 'literal.string'>, literal_string$Slots>
 	| ArmInput<TailInput<JavaMap, 'literal.string', 'string'>, literal_string$Slots>
-	| JavaMap['nodes']['literal.string']
+	| NodeInput<JavaMap, 'literal.string'>
 	| ArmInput<BuildInput<JavaMap, 'literal.string.multiline'>, literal_string_multiline$Slots>
 	| ArmInput<TailInput<JavaMap, 'literal.string.multiline', 'multiline'>, literal_string_multiline$Slots>
-	| JavaMap['nodes']['literal.string.multiline'];
+	| NodeInput<JavaMap, 'literal.string.multiline'>;
 type _I42 =
 	| 'super'
 	| 'this'
@@ -6352,19 +6354,19 @@ type _I42 =
 	| true
 	| ArmInput<BuildInput<JavaMap, 'expression.call', 'method_invocation'>, expression_call$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.call', 'call', 'method_invocation'>, expression_call$Slots>
-	| JavaMap['nodes']['expression.call']
+	| NodeInput<JavaMap, 'expression.call'>
 	| ArmInput<BuildInput<JavaMap, 'expression.call.construct'>, expression_call_construct$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.call.construct', 'construct'>, expression_call_construct$Slots>
-	| JavaMap['nodes']['expression.call.construct']
+	| NodeInput<JavaMap, 'expression.call.construct'>
 	| ArmInput<BuildInput<JavaMap, 'expression.call.member', 'method_invocation'>, expression_call_member$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'expression.call.member', 'call.member', 'method_invocation'>,
 			expression_call_member$Slots
 	  >
-	| JavaMap['nodes']['expression.call.member']
+	| NodeInput<JavaMap, 'expression.call.member'>
 	| ArmInput<BuildInput<JavaMap, 'expression.call.template'>, expression_call_template$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.call.template', 'template'>, expression_call_template$Slots>
-	| JavaMap['nodes']['expression.call.template']
+	| NodeInput<JavaMap, 'expression.call.template'>
 	| ArmInput<
 			BuildInput<
 				JavaMap,
@@ -6399,7 +6401,7 @@ type _I42 =
 			>,
 			expression_collection_list$324$Slots
 	  >
-	| JavaMap['nodes']['expression.collection.list']
+	| NodeInput<JavaMap, 'expression.collection.list'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.member', 'field_access' | 'qualified_super' | 'qualified_this'>,
 			expression_member$Slots
@@ -6408,64 +6410,64 @@ type _I42 =
 			BuildInput<JavaMap, 'expression.member', 'field_access' | 'qualified_super' | 'qualified_this'>,
 			expression_member$321$Slots
 	  >
-	| JavaMap['nodes']['expression.member']
+	| NodeInput<JavaMap, 'expression.member'>
 	| ArmInput<BuildInput<JavaMap, 'expression.member_reference'>, expression_member_reference$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.member_reference', 'member_reference'>, expression_member_reference$Slots>
-	| JavaMap['nodes']['expression.member_reference']
+	| NodeInput<JavaMap, 'expression.member_reference'>
 	| ArmInput<BuildInput<JavaMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
-	| JavaMap['nodes']['expression.parenthesized']
+	| NodeInput<JavaMap, 'expression.parenthesized'>
 	| ArmInput<BuildInput<JavaMap, 'expression.subscript'>, expression_subscript$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
-	| JavaMap['nodes']['expression.subscript']
+	| NodeInput<JavaMap, 'expression.subscript'>
 	| BuildInput<JavaMap, 'identifier.simple'>
 	| TailInput<JavaMap, 'identifier.simple', 'simple' | 'identifier'>
-	| JavaMap['nodes']['identifier.simple']
+	| NodeInput<JavaMap, 'identifier.simple'>
 	| BuildInput<JavaMap, 'literal.boolean.false'>
 	| TailInput<JavaMap, 'literal.boolean.false', 'false'>
-	| JavaMap['nodes']['literal.boolean.false']
+	| NodeInput<JavaMap, 'literal.boolean.false'>
 	| BuildInput<JavaMap, 'literal.boolean.true'>
 	| TailInput<JavaMap, 'literal.boolean.true', 'true'>
-	| JavaMap['nodes']['literal.boolean.true']
-	| BuildInput<JavaMap, 'literal.character'>
-	| TailInput<JavaMap, 'literal.character', 'character'>
-	| JavaMap['nodes']['literal.character']
+	| NodeInput<JavaMap, 'literal.boolean.true'>
+	| ArmInput<BuildInput<JavaMap, 'literal.character'>, literal_character$Slots>
+	| ArmInput<TailInput<JavaMap, 'literal.character', 'character'>, literal_character$Slots>
+	| NodeInput<JavaMap, 'literal.character'>
 	| ArmInput<BuildInput<JavaMap, 'literal.class'>, literal_class$Slots>
 	| ArmInput<TailInput<JavaMap, 'literal.class', 'class'>, literal_class$Slots>
-	| JavaMap['nodes']['literal.class']
+	| NodeInput<JavaMap, 'literal.class'>
 	| BuildInput<JavaMap, 'literal.null'>
 	| TailInput<JavaMap, 'literal.null', 'null'>
-	| JavaMap['nodes']['literal.null']
+	| NodeInput<JavaMap, 'literal.null'>
 	| BuildInput<JavaMap, 'literal.number.float'>
 	| TailInput<JavaMap, 'literal.number.float', 'float'>
-	| JavaMap['nodes']['literal.number.float']
+	| NodeInput<JavaMap, 'literal.number.float'>
 	| BuildInput<JavaMap, 'literal.number.float.hex'>
 	| TailInput<JavaMap, 'literal.number.float.hex', 'float.hex'>
-	| JavaMap['nodes']['literal.number.float.hex']
+	| NodeInput<JavaMap, 'literal.number.float.hex'>
 	| BuildInput<JavaMap, 'literal.number.float.leading_point'>
 	| TailInput<JavaMap, 'literal.number.float.leading_point', 'leading_point'>
-	| JavaMap['nodes']['literal.number.float.leading_point']
+	| NodeInput<JavaMap, 'literal.number.float.leading_point'>
 	| BuildInput<JavaMap, 'literal.number.float.scientific'>
 	| TailInput<JavaMap, 'literal.number.float.scientific', 'scientific'>
-	| JavaMap['nodes']['literal.number.float.scientific']
+	| NodeInput<JavaMap, 'literal.number.float.scientific'>
 	| BuildInput<JavaMap, 'literal.number.integer'>
 	| TailInput<JavaMap, 'literal.number.integer', 'integer'>
-	| JavaMap['nodes']['literal.number.integer']
+	| NodeInput<JavaMap, 'literal.number.integer'>
 	| BuildInput<JavaMap, 'literal.number.integer.binary'>
 	| TailInput<JavaMap, 'literal.number.integer.binary', 'binary'>
-	| JavaMap['nodes']['literal.number.integer.binary']
+	| NodeInput<JavaMap, 'literal.number.integer.binary'>
 	| BuildInput<JavaMap, 'literal.number.integer.hex'>
 	| TailInput<JavaMap, 'literal.number.integer.hex', 'integer.hex'>
-	| JavaMap['nodes']['literal.number.integer.hex']
+	| NodeInput<JavaMap, 'literal.number.integer.hex'>
 	| BuildInput<JavaMap, 'literal.number.integer.octal'>
 	| TailInput<JavaMap, 'literal.number.integer.octal', 'octal'>
-	| JavaMap['nodes']['literal.number.integer.octal']
+	| NodeInput<JavaMap, 'literal.number.integer.octal'>
 	| ArmInput<BuildInput<JavaMap, 'literal.string'>, literal_string$Slots>
 	| ArmInput<TailInput<JavaMap, 'literal.string', 'string'>, literal_string$Slots>
-	| JavaMap['nodes']['literal.string']
+	| NodeInput<JavaMap, 'literal.string'>
 	| ArmInput<BuildInput<JavaMap, 'literal.string.multiline'>, literal_string_multiline$Slots>
 	| ArmInput<TailInput<JavaMap, 'literal.string.multiline', 'multiline'>, literal_string_multiline$Slots>
-	| JavaMap['nodes']['literal.string.multiline'];
+	| NodeInput<JavaMap, 'literal.string.multiline'>;
 type _I43 =
 	| 'super'
 	| 'this'
@@ -6477,10 +6479,10 @@ type _I43 =
 	| true
 	| ArmInput<BuildInput<JavaMap, 'identifier.qualified', 'scoped_identifier'>, identifier_qualified$Slots>
 	| ArmInput<TailInput<JavaMap, 'identifier.qualified', 'qualified', 'scoped_identifier'>, identifier_qualified$Slots>
-	| JavaMap['nodes']['identifier.qualified']
+	| NodeInput<JavaMap, 'identifier.qualified'>
 	| BuildInput<JavaMap, 'identifier.simple'>
 	| TailInput<JavaMap, 'identifier.simple', 'simple' | 'identifier'>
-	| JavaMap['nodes']['identifier.simple']
+	| NodeInput<JavaMap, 'identifier.simple'>
 	| {
 			readonly $path: 'literal.boolean.false';
 			readonly $value: false;
@@ -6520,7 +6522,7 @@ type _I44 =
 	| Text<JavaMap, 'identifier.simple'>
 	| BuildInput<JavaMap, 'identifier.simple'>
 	| TailInput<JavaMap, 'identifier.simple', 'identifier'>
-	| JavaMap['nodes']['identifier.simple'];
+	| NodeInput<JavaMap, 'identifier.simple'>;
 type _I45 =
 	| 'boolean'
 	| 'byte'
@@ -6548,19 +6550,19 @@ type _I45 =
 	| true
 	| ArmInput<BuildInput<JavaMap, 'expression.call', 'method_invocation'>, expression_call$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.call', 'call', 'method_invocation'>, expression_call$Slots>
-	| JavaMap['nodes']['expression.call']
+	| NodeInput<JavaMap, 'expression.call'>
 	| ArmInput<BuildInput<JavaMap, 'expression.call.construct'>, expression_call_construct$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.call.construct', 'construct'>, expression_call_construct$Slots>
-	| JavaMap['nodes']['expression.call.construct']
+	| NodeInput<JavaMap, 'expression.call.construct'>
 	| ArmInput<BuildInput<JavaMap, 'expression.call.member', 'method_invocation'>, expression_call_member$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'expression.call.member', 'call.member', 'method_invocation'>,
 			expression_call_member$Slots
 	  >
-	| JavaMap['nodes']['expression.call.member']
+	| NodeInput<JavaMap, 'expression.call.member'>
 	| ArmInput<BuildInput<JavaMap, 'expression.call.template'>, expression_call_template$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.call.template', 'template'>, expression_call_template$Slots>
-	| JavaMap['nodes']['expression.call.template']
+	| NodeInput<JavaMap, 'expression.call.template'>
 	| ArmInput<
 			BuildInput<
 				JavaMap,
@@ -6577,7 +6579,7 @@ type _I45 =
 			>,
 			expression_collection_list$324$Slots
 	  >
-	| JavaMap['nodes']['expression.collection.list']
+	| NodeInput<JavaMap, 'expression.collection.list'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.member', 'field_access' | 'qualified_super' | 'qualified_this'>,
 			expression_member$Slots
@@ -6590,82 +6592,82 @@ type _I45 =
 			BuildInput<JavaMap, 'expression.member', 'field_access' | 'qualified_super' | 'qualified_this'>,
 			expression_member$321$Slots
 	  >
-	| JavaMap['nodes']['expression.member']
+	| NodeInput<JavaMap, 'expression.member'>
 	| ArmInput<BuildInput<JavaMap, 'expression.member_reference'>, expression_member_reference$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.member_reference', 'member_reference'>, expression_member_reference$Slots>
-	| JavaMap['nodes']['expression.member_reference']
+	| NodeInput<JavaMap, 'expression.member_reference'>
 	| ArmInput<BuildInput<JavaMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
-	| JavaMap['nodes']['expression.parenthesized']
+	| NodeInput<JavaMap, 'expression.parenthesized'>
 	| ArmInput<BuildInput<JavaMap, 'expression.subscript'>, expression_subscript$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
-	| JavaMap['nodes']['expression.subscript']
+	| NodeInput<JavaMap, 'expression.subscript'>
 	| ArmInput<BuildInput<JavaMap, 'identifier.qualified'>, identifier_qualified$283$Slots>
 	| ArmInput<TailInput<JavaMap, 'identifier.qualified', 'qualified'>, identifier_qualified$283$Slots>
-	| JavaMap['nodes']['identifier.qualified']
+	| NodeInput<JavaMap, 'identifier.qualified'>
 	| BuildInput<JavaMap, 'identifier.simple'>
 	| TailInput<JavaMap, 'identifier.simple', 'simple' | 'identifier'>
-	| JavaMap['nodes']['identifier.simple']
+	| NodeInput<JavaMap, 'identifier.simple'>
 	| BuildInput<JavaMap, 'literal.boolean.false'>
 	| TailInput<JavaMap, 'literal.boolean.false', 'false'>
-	| JavaMap['nodes']['literal.boolean.false']
+	| NodeInput<JavaMap, 'literal.boolean.false'>
 	| BuildInput<JavaMap, 'literal.boolean.true'>
 	| TailInput<JavaMap, 'literal.boolean.true', 'true'>
-	| JavaMap['nodes']['literal.boolean.true']
-	| BuildInput<JavaMap, 'literal.character'>
-	| TailInput<JavaMap, 'literal.character', 'character'>
-	| JavaMap['nodes']['literal.character']
+	| NodeInput<JavaMap, 'literal.boolean.true'>
+	| ArmInput<BuildInput<JavaMap, 'literal.character'>, literal_character$Slots>
+	| ArmInput<TailInput<JavaMap, 'literal.character', 'character'>, literal_character$Slots>
+	| NodeInput<JavaMap, 'literal.character'>
 	| ArmInput<BuildInput<JavaMap, 'literal.class'>, literal_class$Slots>
 	| ArmInput<TailInput<JavaMap, 'literal.class', 'class'>, literal_class$Slots>
-	| JavaMap['nodes']['literal.class']
+	| NodeInput<JavaMap, 'literal.class'>
 	| BuildInput<JavaMap, 'literal.null'>
 	| TailInput<JavaMap, 'literal.null', 'null'>
-	| JavaMap['nodes']['literal.null']
+	| NodeInput<JavaMap, 'literal.null'>
 	| BuildInput<JavaMap, 'literal.number.float'>
 	| TailInput<JavaMap, 'literal.number.float', 'float'>
-	| JavaMap['nodes']['literal.number.float']
+	| NodeInput<JavaMap, 'literal.number.float'>
 	| BuildInput<JavaMap, 'literal.number.float.hex'>
 	| TailInput<JavaMap, 'literal.number.float.hex', 'float.hex'>
-	| JavaMap['nodes']['literal.number.float.hex']
+	| NodeInput<JavaMap, 'literal.number.float.hex'>
 	| BuildInput<JavaMap, 'literal.number.float.leading_point'>
 	| TailInput<JavaMap, 'literal.number.float.leading_point', 'leading_point'>
-	| JavaMap['nodes']['literal.number.float.leading_point']
+	| NodeInput<JavaMap, 'literal.number.float.leading_point'>
 	| BuildInput<JavaMap, 'literal.number.float.scientific'>
 	| TailInput<JavaMap, 'literal.number.float.scientific', 'scientific'>
-	| JavaMap['nodes']['literal.number.float.scientific']
+	| NodeInput<JavaMap, 'literal.number.float.scientific'>
 	| BuildInput<JavaMap, 'literal.number.integer'>
 	| TailInput<JavaMap, 'literal.number.integer', 'integer'>
-	| JavaMap['nodes']['literal.number.integer']
+	| NodeInput<JavaMap, 'literal.number.integer'>
 	| BuildInput<JavaMap, 'literal.number.integer.binary'>
 	| TailInput<JavaMap, 'literal.number.integer.binary', 'binary'>
-	| JavaMap['nodes']['literal.number.integer.binary']
+	| NodeInput<JavaMap, 'literal.number.integer.binary'>
 	| BuildInput<JavaMap, 'literal.number.integer.hex'>
 	| TailInput<JavaMap, 'literal.number.integer.hex', 'integer.hex'>
-	| JavaMap['nodes']['literal.number.integer.hex']
+	| NodeInput<JavaMap, 'literal.number.integer.hex'>
 	| BuildInput<JavaMap, 'literal.number.integer.octal'>
 	| TailInput<JavaMap, 'literal.number.integer.octal', 'octal'>
-	| JavaMap['nodes']['literal.number.integer.octal']
+	| NodeInput<JavaMap, 'literal.number.integer.octal'>
 	| ArmInput<BuildInput<JavaMap, 'literal.string'>, literal_string$Slots>
 	| ArmInput<TailInput<JavaMap, 'literal.string', 'string'>, literal_string$Slots>
-	| JavaMap['nodes']['literal.string']
+	| NodeInput<JavaMap, 'literal.string'>
 	| ArmInput<BuildInput<JavaMap, 'literal.string.multiline'>, literal_string_multiline$Slots>
 	| ArmInput<TailInput<JavaMap, 'literal.string.multiline', 'multiline'>, literal_string_multiline$Slots>
-	| JavaMap['nodes']['literal.string.multiline']
+	| NodeInput<JavaMap, 'literal.string.multiline'>
 	| ArmInput<BuildInput<JavaMap, 'type.element.attributed'>, type_element_attributed$Slots>
 	| ArmInput<TailInput<JavaMap, 'type.element.attributed', 'attributed'>, type_element_attributed$Slots>
-	| JavaMap['nodes']['type.element.attributed']
+	| NodeInput<JavaMap, 'type.element.attributed'>
 	| ArmInput<BuildInput<JavaMap, 'type.expression.collection.list'>, type_expression_collection_list$Slots>
-	| JavaMap['nodes']['type.expression.collection.list']
+	| NodeInput<JavaMap, 'type.expression.collection.list'>
 	| ArmInput<BuildInput<JavaMap, 'type.expression.instantiation'>, type_expression_instantiation$Slots>
 	| ArmInput<TailInput<JavaMap, 'type.expression.instantiation', 'instantiation'>, type_expression_instantiation$Slots>
-	| JavaMap['nodes']['type.expression.instantiation'];
+	| NodeInput<JavaMap, 'type.expression.instantiation'>;
 type _I46 =
 	| ArmInput<BuildInput<JavaMap, 'clause.case.switch'>, clause_case_switch$Slots>
 	| ArmInput<TailInput<JavaMap, 'clause.case.switch', 'switch'>, clause_case_switch$Slots>
-	| JavaMap['nodes']['clause.case.switch']
+	| NodeInput<JavaMap, 'clause.case.switch'>
 	| ArmInput<BuildInput<JavaMap, 'clause.case.switch.rule'>, clause_case_switch_rule$306$Slots>
 	| ArmInput<TailInput<JavaMap, 'clause.case.switch.rule', 'rule'>, clause_case_switch_rule$306$Slots>
-	| JavaMap['nodes']['clause.case.switch.rule'];
+	| NodeInput<JavaMap, 'clause.case.switch.rule'>;
 type _I47 =
 	| 'this'
 	| Text<JavaMap, 'identifier.receiver'>
@@ -6675,19 +6677,19 @@ type _I47 =
 	| true
 	| ArmInput<BuildInput<JavaMap, 'expression.call', 'method_invocation'>, expression_call$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.call', 'call', 'method_invocation'>, expression_call$Slots>
-	| JavaMap['nodes']['expression.call']
+	| NodeInput<JavaMap, 'expression.call'>
 	| ArmInput<BuildInput<JavaMap, 'expression.call.construct'>, expression_call_construct$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.call.construct', 'construct'>, expression_call_construct$Slots>
-	| JavaMap['nodes']['expression.call.construct']
+	| NodeInput<JavaMap, 'expression.call.construct'>
 	| ArmInput<BuildInput<JavaMap, 'expression.call.member', 'method_invocation'>, expression_call_member$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'expression.call.member', 'call.member', 'method_invocation'>,
 			expression_call_member$Slots
 	  >
-	| JavaMap['nodes']['expression.call.member']
+	| NodeInput<JavaMap, 'expression.call.member'>
 	| ArmInput<BuildInput<JavaMap, 'expression.call.template'>, expression_call_template$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.call.template', 'template'>, expression_call_template$Slots>
-	| JavaMap['nodes']['expression.call.template']
+	| NodeInput<JavaMap, 'expression.call.template'>
 	| ArmInput<
 			BuildInput<
 				JavaMap,
@@ -6722,85 +6724,85 @@ type _I47 =
 			>,
 			expression_collection_list$324$Slots
 	  >
-	| JavaMap['nodes']['expression.collection.list']
+	| NodeInput<JavaMap, 'expression.collection.list'>
 	| ArmInput<BuildInput<JavaMap, 'expression.member', 'field_access' | 'qualified_this'>, expression_member$Slots>
 	| ArmInput<BuildInput<JavaMap, 'expression.member', 'field_access' | 'qualified_this'>, expression_member$321$Slots>
-	| JavaMap['nodes']['expression.member']
+	| NodeInput<JavaMap, 'expression.member'>
 	| ArmInput<BuildInput<JavaMap, 'expression.member_reference'>, expression_member_reference$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.member_reference', 'member_reference'>, expression_member_reference$Slots>
-	| JavaMap['nodes']['expression.member_reference']
+	| NodeInput<JavaMap, 'expression.member_reference'>
 	| ArmInput<BuildInput<JavaMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
-	| JavaMap['nodes']['expression.parenthesized']
+	| NodeInput<JavaMap, 'expression.parenthesized'>
 	| ArmInput<BuildInput<JavaMap, 'expression.subscript'>, expression_subscript$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
-	| JavaMap['nodes']['expression.subscript']
+	| NodeInput<JavaMap, 'expression.subscript'>
 	| ArmInput<BuildInput<JavaMap, 'expression.update.decrement'>, expression_update_decrement$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.update.decrement', 'decrement'>, expression_update_decrement$Slots>
-	| JavaMap['nodes']['expression.update.decrement']
+	| NodeInput<JavaMap, 'expression.update.decrement'>
 	| ArmInput<BuildInput<JavaMap, 'expression.update.increment'>, expression_update_increment$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.update.increment', 'increment'>, expression_update_increment$Slots>
-	| JavaMap['nodes']['expression.update.increment']
+	| NodeInput<JavaMap, 'expression.update.increment'>
 	| BuildInput<JavaMap, 'identifier.simple'>
 	| TailInput<JavaMap, 'identifier.simple', 'simple' | 'identifier'>
-	| JavaMap['nodes']['identifier.simple']
+	| NodeInput<JavaMap, 'identifier.simple'>
 	| BuildInput<JavaMap, 'literal.boolean.false'>
 	| TailInput<JavaMap, 'literal.boolean.false', 'false'>
-	| JavaMap['nodes']['literal.boolean.false']
+	| NodeInput<JavaMap, 'literal.boolean.false'>
 	| BuildInput<JavaMap, 'literal.boolean.true'>
 	| TailInput<JavaMap, 'literal.boolean.true', 'true'>
-	| JavaMap['nodes']['literal.boolean.true']
-	| BuildInput<JavaMap, 'literal.character'>
-	| TailInput<JavaMap, 'literal.character', 'character'>
-	| JavaMap['nodes']['literal.character']
+	| NodeInput<JavaMap, 'literal.boolean.true'>
+	| ArmInput<BuildInput<JavaMap, 'literal.character'>, literal_character$Slots>
+	| ArmInput<TailInput<JavaMap, 'literal.character', 'character'>, literal_character$Slots>
+	| NodeInput<JavaMap, 'literal.character'>
 	| ArmInput<BuildInput<JavaMap, 'literal.class'>, literal_class$Slots>
 	| ArmInput<TailInput<JavaMap, 'literal.class', 'class'>, literal_class$Slots>
-	| JavaMap['nodes']['literal.class']
+	| NodeInput<JavaMap, 'literal.class'>
 	| BuildInput<JavaMap, 'literal.null'>
 	| TailInput<JavaMap, 'literal.null', 'null'>
-	| JavaMap['nodes']['literal.null']
+	| NodeInput<JavaMap, 'literal.null'>
 	| BuildInput<JavaMap, 'literal.number.float'>
 	| TailInput<JavaMap, 'literal.number.float', 'float'>
-	| JavaMap['nodes']['literal.number.float']
+	| NodeInput<JavaMap, 'literal.number.float'>
 	| BuildInput<JavaMap, 'literal.number.float.hex'>
 	| TailInput<JavaMap, 'literal.number.float.hex', 'float.hex'>
-	| JavaMap['nodes']['literal.number.float.hex']
+	| NodeInput<JavaMap, 'literal.number.float.hex'>
 	| BuildInput<JavaMap, 'literal.number.float.leading_point'>
 	| TailInput<JavaMap, 'literal.number.float.leading_point', 'leading_point'>
-	| JavaMap['nodes']['literal.number.float.leading_point']
+	| NodeInput<JavaMap, 'literal.number.float.leading_point'>
 	| BuildInput<JavaMap, 'literal.number.float.scientific'>
 	| TailInput<JavaMap, 'literal.number.float.scientific', 'scientific'>
-	| JavaMap['nodes']['literal.number.float.scientific']
+	| NodeInput<JavaMap, 'literal.number.float.scientific'>
 	| BuildInput<JavaMap, 'literal.number.integer'>
 	| TailInput<JavaMap, 'literal.number.integer', 'integer'>
-	| JavaMap['nodes']['literal.number.integer']
+	| NodeInput<JavaMap, 'literal.number.integer'>
 	| BuildInput<JavaMap, 'literal.number.integer.binary'>
 	| TailInput<JavaMap, 'literal.number.integer.binary', 'binary'>
-	| JavaMap['nodes']['literal.number.integer.binary']
+	| NodeInput<JavaMap, 'literal.number.integer.binary'>
 	| BuildInput<JavaMap, 'literal.number.integer.hex'>
 	| TailInput<JavaMap, 'literal.number.integer.hex', 'integer.hex'>
-	| JavaMap['nodes']['literal.number.integer.hex']
+	| NodeInput<JavaMap, 'literal.number.integer.hex'>
 	| BuildInput<JavaMap, 'literal.number.integer.octal'>
 	| TailInput<JavaMap, 'literal.number.integer.octal', 'octal'>
-	| JavaMap['nodes']['literal.number.integer.octal']
+	| NodeInput<JavaMap, 'literal.number.integer.octal'>
 	| ArmInput<BuildInput<JavaMap, 'literal.string'>, literal_string$Slots>
 	| ArmInput<TailInput<JavaMap, 'literal.string', 'string'>, literal_string$Slots>
-	| JavaMap['nodes']['literal.string']
+	| NodeInput<JavaMap, 'literal.string'>
 	| ArmInput<BuildInput<JavaMap, 'literal.string.multiline'>, literal_string_multiline$Slots>
 	| ArmInput<TailInput<JavaMap, 'literal.string.multiline', 'multiline'>, literal_string_multiline$Slots>
-	| JavaMap['nodes']['literal.string.multiline'];
+	| NodeInput<JavaMap, 'literal.string.multiline'>;
 type _I48 =
 	| ';'
 	| Text<JavaMap, 'statement.empty'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.member.method'>, declaration_member_method$Slots>
 	| ArmInput<TailInput<JavaMap, 'declaration.member.method', 'method'>, declaration_member_method$Slots>
-	| JavaMap['nodes']['declaration.member.method']
+	| NodeInput<JavaMap, 'declaration.member.method'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.member.method.private'>, declaration_member_method_private$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'declaration.member.method.private', 'method.private'>,
 			declaration_member_method_private$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.private']
+	| NodeInput<JavaMap, 'declaration.member.method.private'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.protected.internal'>,
 			declaration_member_method_protected_internal$Slots
@@ -6809,13 +6811,13 @@ type _I48 =
 			TailInput<JavaMap, 'declaration.member.method.protected.internal', 'method.protected.internal'>,
 			declaration_member_method_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.protected.internal']
+	| NodeInput<JavaMap, 'declaration.member.method.protected.internal'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.member.method.public'>, declaration_member_method_public$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'declaration.member.method.public', 'method.public'>,
 			declaration_member_method_public$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.public']
+	| NodeInput<JavaMap, 'declaration.member.method.public'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.signature', 'method_declaration'>,
 			declaration_member_method_signature$296$Slots
@@ -6824,7 +6826,7 @@ type _I48 =
 			TailInput<JavaMap, 'declaration.member.method.signature', 'signature', 'method_declaration'>,
 			declaration_member_method_signature$296$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.signature']
+	| NodeInput<JavaMap, 'declaration.member.method.signature'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.signature.abstract', 'method_declaration'>,
 			declaration_member_method_signature_abstract$296$Slots
@@ -6833,7 +6835,7 @@ type _I48 =
 			TailInput<JavaMap, 'declaration.member.method.signature.abstract', 'abstract', 'method_declaration'>,
 			declaration_member_method_signature_abstract$296$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.signature.abstract']
+	| NodeInput<JavaMap, 'declaration.member.method.signature.abstract'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.signature.abstract.protected.internal'>,
 			declaration_member_method_signature_abstract_protected_internal$Slots
@@ -6846,7 +6848,7 @@ type _I48 =
 			>,
 			declaration_member_method_signature_abstract_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.signature.abstract.protected.internal']
+	| NodeInput<JavaMap, 'declaration.member.method.signature.abstract.protected.internal'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.signature.abstract.public', 'method_declaration'>,
 			declaration_member_method_signature_abstract_public$296$Slots
@@ -6860,7 +6862,7 @@ type _I48 =
 			>,
 			declaration_member_method_signature_abstract_public$296$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.signature.abstract.public']
+	| NodeInput<JavaMap, 'declaration.member.method.signature.abstract.public'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.signature.extern'>,
 			declaration_member_method_signature_extern$Slots
@@ -6869,7 +6871,7 @@ type _I48 =
 			TailInput<JavaMap, 'declaration.member.method.signature.extern', 'signature.extern'>,
 			declaration_member_method_signature_extern$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.signature.extern']
+	| NodeInput<JavaMap, 'declaration.member.method.signature.extern'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.signature.extern.private'>,
 			declaration_member_method_signature_extern_private$Slots
@@ -6878,7 +6880,7 @@ type _I48 =
 			TailInput<JavaMap, 'declaration.member.method.signature.extern.private', 'signature.extern.private'>,
 			declaration_member_method_signature_extern_private$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.signature.extern.private']
+	| NodeInput<JavaMap, 'declaration.member.method.signature.extern.private'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.signature.extern.protected.internal'>,
 			declaration_member_method_signature_extern_protected_internal$Slots
@@ -6891,7 +6893,7 @@ type _I48 =
 			>,
 			declaration_member_method_signature_extern_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.signature.extern.protected.internal']
+	| NodeInput<JavaMap, 'declaration.member.method.signature.extern.protected.internal'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.signature.extern.public'>,
 			declaration_member_method_signature_extern_public$Slots
@@ -6900,7 +6902,7 @@ type _I48 =
 			TailInput<JavaMap, 'declaration.member.method.signature.extern.public', 'signature.extern.public'>,
 			declaration_member_method_signature_extern_public$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.signature.extern.public']
+	| NodeInput<JavaMap, 'declaration.member.method.signature.extern.public'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.signature.private'>,
 			declaration_member_method_signature_private$Slots
@@ -6909,7 +6911,7 @@ type _I48 =
 			TailInput<JavaMap, 'declaration.member.method.signature.private', 'signature.private'>,
 			declaration_member_method_signature_private$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.signature.private']
+	| NodeInput<JavaMap, 'declaration.member.method.signature.private'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.signature.protected.internal'>,
 			declaration_member_method_signature_protected_internal$Slots
@@ -6918,7 +6920,7 @@ type _I48 =
 			TailInput<JavaMap, 'declaration.member.method.signature.protected.internal', 'signature.protected.internal'>,
 			declaration_member_method_signature_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.signature.protected.internal']
+	| NodeInput<JavaMap, 'declaration.member.method.signature.protected.internal'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.signature.public', 'method_declaration'>,
 			declaration_member_method_signature_public$296$Slots
@@ -6927,7 +6929,7 @@ type _I48 =
 			TailInput<JavaMap, 'declaration.member.method.signature.public', 'signature.public', 'method_declaration'>,
 			declaration_member_method_signature_public$296$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.signature.public']
+	| NodeInput<JavaMap, 'declaration.member.method.signature.public'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.signature.static'>,
 			declaration_member_method_signature_static$Slots
@@ -6936,7 +6938,7 @@ type _I48 =
 			TailInput<JavaMap, 'declaration.member.method.signature.static', 'signature.static'>,
 			declaration_member_method_signature_static$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.signature.static']
+	| NodeInput<JavaMap, 'declaration.member.method.signature.static'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.signature.static.extern'>,
 			declaration_member_method_signature_static_extern$Slots
@@ -6945,7 +6947,7 @@ type _I48 =
 			TailInput<JavaMap, 'declaration.member.method.signature.static.extern', 'static.extern'>,
 			declaration_member_method_signature_static_extern$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.signature.static.extern']
+	| NodeInput<JavaMap, 'declaration.member.method.signature.static.extern'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.signature.static.extern.private'>,
 			declaration_member_method_signature_static_extern_private$Slots
@@ -6954,7 +6956,7 @@ type _I48 =
 			TailInput<JavaMap, 'declaration.member.method.signature.static.extern.private', 'static.extern.private'>,
 			declaration_member_method_signature_static_extern_private$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.signature.static.extern.private']
+	| NodeInput<JavaMap, 'declaration.member.method.signature.static.extern.private'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.signature.static.extern.protected.internal'>,
 			declaration_member_method_signature_static_extern_protected_internal$Slots
@@ -6967,7 +6969,7 @@ type _I48 =
 			>,
 			declaration_member_method_signature_static_extern_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.signature.static.extern.protected.internal']
+	| NodeInput<JavaMap, 'declaration.member.method.signature.static.extern.protected.internal'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.signature.static.extern.public'>,
 			declaration_member_method_signature_static_extern_public$Slots
@@ -6976,7 +6978,7 @@ type _I48 =
 			TailInput<JavaMap, 'declaration.member.method.signature.static.extern.public', 'static.extern.public'>,
 			declaration_member_method_signature_static_extern_public$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.signature.static.extern.public']
+	| NodeInput<JavaMap, 'declaration.member.method.signature.static.extern.public'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.signature.static.private'>,
 			declaration_member_method_signature_static_private$Slots
@@ -6985,7 +6987,7 @@ type _I48 =
 			TailInput<JavaMap, 'declaration.member.method.signature.static.private', 'signature.static.private'>,
 			declaration_member_method_signature_static_private$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.signature.static.private']
+	| NodeInput<JavaMap, 'declaration.member.method.signature.static.private'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.signature.static.protected.internal'>,
 			declaration_member_method_signature_static_protected_internal$Slots
@@ -6998,7 +7000,7 @@ type _I48 =
 			>,
 			declaration_member_method_signature_static_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.signature.static.protected.internal']
+	| NodeInput<JavaMap, 'declaration.member.method.signature.static.protected.internal'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.signature.static.public'>,
 			declaration_member_method_signature_static_public$Slots
@@ -7007,13 +7009,13 @@ type _I48 =
 			TailInput<JavaMap, 'declaration.member.method.signature.static.public', 'signature.static.public'>,
 			declaration_member_method_signature_static_public$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.signature.static.public']
+	| NodeInput<JavaMap, 'declaration.member.method.signature.static.public'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.member.method.static'>, declaration_member_method_static$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'declaration.member.method.static', 'method.static'>,
 			declaration_member_method_static$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.static']
+	| NodeInput<JavaMap, 'declaration.member.method.static'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.static.private'>,
 			declaration_member_method_static_private$Slots
@@ -7022,7 +7024,7 @@ type _I48 =
 			TailInput<JavaMap, 'declaration.member.method.static.private', 'method.static.private'>,
 			declaration_member_method_static_private$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.static.private']
+	| NodeInput<JavaMap, 'declaration.member.method.static.private'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.static.protected.internal'>,
 			declaration_member_method_static_protected_internal$Slots
@@ -7031,7 +7033,7 @@ type _I48 =
 			TailInput<JavaMap, 'declaration.member.method.static.protected.internal', 'method.static.protected.internal'>,
 			declaration_member_method_static_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.static.protected.internal']
+	| NodeInput<JavaMap, 'declaration.member.method.static.protected.internal'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.static.public'>,
 			declaration_member_method_static_public$Slots
@@ -7040,18 +7042,18 @@ type _I48 =
 			TailInput<JavaMap, 'declaration.member.method.static.public', 'method.static.public'>,
 			declaration_member_method_static_public$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.static.public']
+	| NodeInput<JavaMap, 'declaration.member.method.static.public'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.module'>, declaration_module$Slots>
-	| JavaMap['nodes']['declaration.module']
+	| NodeInput<JavaMap, 'declaration.module'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.type.class'>, declaration_type_class$Slots>
 	| ArmInput<TailInput<JavaMap, 'declaration.type.class', 'class'>, declaration_type_class$Slots>
-	| JavaMap['nodes']['declaration.type.class']
+	| NodeInput<JavaMap, 'declaration.type.class'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.type.class.private'>, declaration_type_class_private$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'declaration.type.class.private', 'class.private'>,
 			declaration_type_class_private$Slots
 	  >
-	| JavaMap['nodes']['declaration.type.class.private']
+	| NodeInput<JavaMap, 'declaration.type.class.private'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.type.class.protected.internal'>,
 			declaration_type_class_protected_internal$Slots
@@ -7060,19 +7062,19 @@ type _I48 =
 			TailInput<JavaMap, 'declaration.type.class.protected.internal', 'class.protected.internal'>,
 			declaration_type_class_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.type.class.protected.internal']
+	| NodeInput<JavaMap, 'declaration.type.class.protected.internal'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.type.class.public'>, declaration_type_class_public$Slots>
 	| ArmInput<TailInput<JavaMap, 'declaration.type.class.public', 'class.public'>, declaration_type_class_public$Slots>
-	| JavaMap['nodes']['declaration.type.class.public']
+	| NodeInput<JavaMap, 'declaration.type.class.public'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.type.class.record'>, declaration_type_class_record$Slots>
 	| ArmInput<TailInput<JavaMap, 'declaration.type.class.record', 'record'>, declaration_type_class_record$Slots>
-	| JavaMap['nodes']['declaration.type.class.record']
+	| NodeInput<JavaMap, 'declaration.type.class.record'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.type.class.record.private'>, declaration_type_class_record_private$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'declaration.type.class.record.private', 'record.private'>,
 			declaration_type_class_record_private$Slots
 	  >
-	| JavaMap['nodes']['declaration.type.class.record.private']
+	| NodeInput<JavaMap, 'declaration.type.class.record.private'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.type.class.record.protected.internal'>,
 			declaration_type_class_record_protected_internal$Slots
@@ -7081,19 +7083,19 @@ type _I48 =
 			TailInput<JavaMap, 'declaration.type.class.record.protected.internal', 'record.protected.internal'>,
 			declaration_type_class_record_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.type.class.record.protected.internal']
+	| NodeInput<JavaMap, 'declaration.type.class.record.protected.internal'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.type.class.record.public'>, declaration_type_class_record_public$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'declaration.type.class.record.public', 'record.public'>,
 			declaration_type_class_record_public$Slots
 	  >
-	| JavaMap['nodes']['declaration.type.class.record.public']
+	| NodeInput<JavaMap, 'declaration.type.class.record.public'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.type.enum'>, declaration_type_enum$Slots>
 	| ArmInput<TailInput<JavaMap, 'declaration.type.enum', 'enum'>, declaration_type_enum$Slots>
-	| JavaMap['nodes']['declaration.type.enum']
+	| NodeInput<JavaMap, 'declaration.type.enum'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.type.enum.private'>, declaration_type_enum_private$Slots>
 	| ArmInput<TailInput<JavaMap, 'declaration.type.enum.private', 'enum.private'>, declaration_type_enum_private$Slots>
-	| JavaMap['nodes']['declaration.type.enum.private']
+	| NodeInput<JavaMap, 'declaration.type.enum.private'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.type.enum.protected.internal'>,
 			declaration_type_enum_protected_internal$Slots
@@ -7102,19 +7104,19 @@ type _I48 =
 			TailInput<JavaMap, 'declaration.type.enum.protected.internal', 'enum.protected.internal'>,
 			declaration_type_enum_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.type.enum.protected.internal']
+	| NodeInput<JavaMap, 'declaration.type.enum.protected.internal'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.type.enum.public'>, declaration_type_enum_public$Slots>
 	| ArmInput<TailInput<JavaMap, 'declaration.type.enum.public', 'enum.public'>, declaration_type_enum_public$Slots>
-	| JavaMap['nodes']['declaration.type.enum.public']
+	| NodeInput<JavaMap, 'declaration.type.enum.public'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.type.interface'>, declaration_type_interface$Slots>
 	| ArmInput<TailInput<JavaMap, 'declaration.type.interface', 'interface'>, declaration_type_interface$Slots>
-	| JavaMap['nodes']['declaration.type.interface']
+	| NodeInput<JavaMap, 'declaration.type.interface'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.type.interface.annotation'>, declaration_type_interface_annotation$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'declaration.type.interface.annotation', 'annotation'>,
 			declaration_type_interface_annotation$Slots
 	  >
-	| JavaMap['nodes']['declaration.type.interface.annotation']
+	| NodeInput<JavaMap, 'declaration.type.interface.annotation'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.type.interface.annotation.private'>,
 			declaration_type_interface_annotation_private$Slots
@@ -7123,7 +7125,7 @@ type _I48 =
 			TailInput<JavaMap, 'declaration.type.interface.annotation.private', 'annotation.private'>,
 			declaration_type_interface_annotation_private$Slots
 	  >
-	| JavaMap['nodes']['declaration.type.interface.annotation.private']
+	| NodeInput<JavaMap, 'declaration.type.interface.annotation.private'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.type.interface.annotation.protected.internal'>,
 			declaration_type_interface_annotation_protected_internal$Slots
@@ -7132,7 +7134,7 @@ type _I48 =
 			TailInput<JavaMap, 'declaration.type.interface.annotation.protected.internal', 'annotation.protected.internal'>,
 			declaration_type_interface_annotation_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.type.interface.annotation.protected.internal']
+	| NodeInput<JavaMap, 'declaration.type.interface.annotation.protected.internal'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.type.interface.annotation.public'>,
 			declaration_type_interface_annotation_public$Slots
@@ -7141,13 +7143,13 @@ type _I48 =
 			TailInput<JavaMap, 'declaration.type.interface.annotation.public', 'annotation.public'>,
 			declaration_type_interface_annotation_public$Slots
 	  >
-	| JavaMap['nodes']['declaration.type.interface.annotation.public']
+	| NodeInput<JavaMap, 'declaration.type.interface.annotation.public'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.type.interface.private'>, declaration_type_interface_private$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'declaration.type.interface.private', 'interface.private'>,
 			declaration_type_interface_private$Slots
 	  >
-	| JavaMap['nodes']['declaration.type.interface.private']
+	| NodeInput<JavaMap, 'declaration.type.interface.private'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.type.interface.protected.internal'>,
 			declaration_type_interface_protected_internal$Slots
@@ -7156,19 +7158,19 @@ type _I48 =
 			TailInput<JavaMap, 'declaration.type.interface.protected.internal', 'interface.protected.internal'>,
 			declaration_type_interface_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.type.interface.protected.internal']
+	| NodeInput<JavaMap, 'declaration.type.interface.protected.internal'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.type.interface.public'>, declaration_type_interface_public$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'declaration.type.interface.public', 'interface.public'>,
 			declaration_type_interface_public$Slots
 	  >
-	| JavaMap['nodes']['declaration.type.interface.public']
+	| NodeInput<JavaMap, 'declaration.type.interface.public'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.variable', 'local_variable_declaration'>, declaration_variable$295$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'declaration.variable', 'variable', 'local_variable_declaration'>,
 			declaration_variable$295$Slots
 	  >
-	| JavaMap['nodes']['declaration.variable']
+	| NodeInput<JavaMap, 'declaration.variable'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.variable.constant', 'local_variable_declaration'>,
 			declaration_variable_constant$295$Slots
@@ -7177,13 +7179,13 @@ type _I48 =
 			TailInput<JavaMap, 'declaration.variable.constant', 'constant', 'local_variable_declaration'>,
 			declaration_variable_constant$295$Slots
 	  >
-	| JavaMap['nodes']['declaration.variable.constant']
+	| NodeInput<JavaMap, 'declaration.variable.constant'>
 	| ArmInput<BuildInput<JavaMap, 'expression.assignment'>, expression_assignment$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.assignment', 'assignment'>, expression_assignment$Slots>
-	| JavaMap['nodes']['expression.assignment']
+	| NodeInput<JavaMap, 'expression.assignment'>
 	| ArmInput<BuildInput<JavaMap, 'expression.assignment.compound.add'>, expression_assignment_compound_add$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.assignment.compound.add', 'add'>, expression_assignment_compound_add$Slots>
-	| JavaMap['nodes']['expression.assignment.compound.add']
+	| NodeInput<JavaMap, 'expression.assignment.compound.add'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.assignment.compound.bitwise_and'>,
 			expression_assignment_compound_bitwise_and$Slots
@@ -7192,7 +7194,7 @@ type _I48 =
 			TailInput<JavaMap, 'expression.assignment.compound.bitwise_and', 'bitwise_and'>,
 			expression_assignment_compound_bitwise_and$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.bitwise_and']
+	| NodeInput<JavaMap, 'expression.assignment.compound.bitwise_and'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.assignment.compound.bitwise_or'>,
 			expression_assignment_compound_bitwise_or$Slots
@@ -7201,7 +7203,7 @@ type _I48 =
 			TailInput<JavaMap, 'expression.assignment.compound.bitwise_or', 'bitwise_or'>,
 			expression_assignment_compound_bitwise_or$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.bitwise_or']
+	| NodeInput<JavaMap, 'expression.assignment.compound.bitwise_or'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.assignment.compound.bitwise_xor'>,
 			expression_assignment_compound_bitwise_xor$Slots
@@ -7210,19 +7212,19 @@ type _I48 =
 			TailInput<JavaMap, 'expression.assignment.compound.bitwise_xor', 'bitwise_xor'>,
 			expression_assignment_compound_bitwise_xor$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.bitwise_xor']
+	| NodeInput<JavaMap, 'expression.assignment.compound.bitwise_xor'>
 	| ArmInput<BuildInput<JavaMap, 'expression.assignment.compound.divide'>, expression_assignment_compound_divide$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'expression.assignment.compound.divide', 'divide'>,
 			expression_assignment_compound_divide$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.divide']
+	| NodeInput<JavaMap, 'expression.assignment.compound.divide'>
 	| ArmInput<BuildInput<JavaMap, 'expression.assignment.compound.modulo'>, expression_assignment_compound_modulo$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'expression.assignment.compound.modulo', 'modulo'>,
 			expression_assignment_compound_modulo$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.modulo']
+	| NodeInput<JavaMap, 'expression.assignment.compound.modulo'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.assignment.compound.multiply'>,
 			expression_assignment_compound_multiply$Slots
@@ -7231,7 +7233,7 @@ type _I48 =
 			TailInput<JavaMap, 'expression.assignment.compound.multiply', 'multiply'>,
 			expression_assignment_compound_multiply$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.multiply']
+	| NodeInput<JavaMap, 'expression.assignment.compound.multiply'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.assignment.compound.shift_left'>,
 			expression_assignment_compound_shift_left$Slots
@@ -7240,7 +7242,7 @@ type _I48 =
 			TailInput<JavaMap, 'expression.assignment.compound.shift_left', 'shift_left'>,
 			expression_assignment_compound_shift_left$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.shift_left']
+	| NodeInput<JavaMap, 'expression.assignment.compound.shift_left'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.assignment.compound.shift_right'>,
 			expression_assignment_compound_shift_right$Slots
@@ -7249,7 +7251,7 @@ type _I48 =
 			TailInput<JavaMap, 'expression.assignment.compound.shift_right', 'shift_right'>,
 			expression_assignment_compound_shift_right$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.shift_right']
+	| NodeInput<JavaMap, 'expression.assignment.compound.shift_right'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.assignment.compound.shift_right_unsigned'>,
 			expression_assignment_compound_shift_right_unsigned$Slots
@@ -7258,7 +7260,7 @@ type _I48 =
 			TailInput<JavaMap, 'expression.assignment.compound.shift_right_unsigned', 'shift_right_unsigned'>,
 			expression_assignment_compound_shift_right_unsigned$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.shift_right_unsigned']
+	| NodeInput<JavaMap, 'expression.assignment.compound.shift_right_unsigned'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.assignment.compound.subtract'>,
 			expression_assignment_compound_subtract$Slots
@@ -7267,94 +7269,94 @@ type _I48 =
 			TailInput<JavaMap, 'expression.assignment.compound.subtract', 'subtract'>,
 			expression_assignment_compound_subtract$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.subtract']
+	| NodeInput<JavaMap, 'expression.assignment.compound.subtract'>
 	| ArmInput<BuildInput<JavaMap, 'expression.call', 'method_invocation'>, expression_call$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.call', 'call', 'method_invocation'>, expression_call$Slots>
-	| JavaMap['nodes']['expression.call']
+	| NodeInput<JavaMap, 'expression.call'>
 	| ArmInput<BuildInput<JavaMap, 'expression.call.construct'>, expression_call_construct$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.call.construct', 'construct'>, expression_call_construct$Slots>
-	| JavaMap['nodes']['expression.call.construct']
+	| NodeInput<JavaMap, 'expression.call.construct'>
 	| ArmInput<BuildInput<JavaMap, 'expression.call.member', 'method_invocation'>, expression_call_member$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.call.member', 'member', 'method_invocation'>, expression_call_member$Slots>
-	| JavaMap['nodes']['expression.call.member']
+	| NodeInput<JavaMap, 'expression.call.member'>
 	| ArmInput<BuildInput<JavaMap, 'expression.update.decrement'>, expression_update_decrement$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.update.decrement', 'decrement'>, expression_update_decrement$Slots>
-	| JavaMap['nodes']['expression.update.decrement']
+	| NodeInput<JavaMap, 'expression.update.decrement'>
 	| ArmInput<BuildInput<JavaMap, 'expression.update.increment'>, expression_update_increment$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.update.increment', 'increment'>, expression_update_increment$Slots>
-	| JavaMap['nodes']['expression.update.increment']
+	| NodeInput<JavaMap, 'expression.update.increment'>
 	| ArmInput<BuildInput<JavaMap, 'statement.assert'>, statement_assert$Slots>
 	| ArmInput<TailInput<JavaMap, 'statement.assert', 'assert'>, statement_assert$Slots>
-	| JavaMap['nodes']['statement.assert']
+	| NodeInput<JavaMap, 'statement.assert'>
 	| ArmInput<BuildInput<JavaMap, 'statement.block'>, statement_block$Slots>
 	| ArmInput<TailInput<JavaMap, 'statement.block', 'block'>, statement_block$Slots>
-	| JavaMap['nodes']['statement.block']
+	| NodeInput<JavaMap, 'statement.block'>
 	| ArmInput<BuildInput<JavaMap, 'statement.break'>, statement_break$Slots>
 	| ArmInput<TailInput<JavaMap, 'statement.break', 'break'>, statement_break$Slots>
-	| JavaMap['nodes']['statement.break']
+	| NodeInput<JavaMap, 'statement.break'>
 	| BuildInput<JavaMap, 'statement.continue'>
 	| TailInput<JavaMap, 'statement.continue', 'continue'>
-	| JavaMap['nodes']['statement.continue']
+	| NodeInput<JavaMap, 'statement.continue'>
 	| ArmInput<BuildInput<JavaMap, 'statement.if'>, statement_if$Slots>
 	| ArmInput<TailInput<JavaMap, 'statement.if', 'if'>, statement_if$Slots>
-	| JavaMap['nodes']['statement.if']
+	| NodeInput<JavaMap, 'statement.if'>
 	| ArmInput<BuildInput<JavaMap, 'statement.import'>, statement_import$Slots>
 	| ArmInput<TailInput<JavaMap, 'statement.import', 'import'>, statement_import$Slots>
-	| JavaMap['nodes']['statement.import']
+	| NodeInput<JavaMap, 'statement.import'>
 	| ArmInput<BuildInput<JavaMap, 'statement.import.module'>, statement_import_module$Slots>
 	| ArmInput<TailInput<JavaMap, 'statement.import.module', 'import.module'>, statement_import_module$Slots>
-	| JavaMap['nodes']['statement.import.module']
+	| NodeInput<JavaMap, 'statement.import.module'>
 	| ArmInput<BuildInput<JavaMap, 'statement.labeled'>, statement_labeled$Slots>
 	| ArmInput<TailInput<JavaMap, 'statement.labeled', 'labeled'>, statement_labeled$Slots>
-	| JavaMap['nodes']['statement.labeled']
+	| NodeInput<JavaMap, 'statement.labeled'>
 	| ArmInput<BuildInput<JavaMap, 'statement.lock'>, statement_lock$Slots>
 	| ArmInput<TailInput<JavaMap, 'statement.lock', 'lock'>, statement_lock$Slots>
-	| JavaMap['nodes']['statement.lock']
+	| NodeInput<JavaMap, 'statement.lock'>
 	| ArmInput<BuildInput<JavaMap, 'statement.loop.counted'>, statement_loop_counted$Slots>
 	| ArmInput<TailInput<JavaMap, 'statement.loop.counted', 'counted'>, statement_loop_counted$Slots>
-	| JavaMap['nodes']['statement.loop.counted']
+	| NodeInput<JavaMap, 'statement.loop.counted'>
 	| ArmInput<BuildInput<JavaMap, 'statement.loop.do_while'>, statement_loop_do_while$Slots>
 	| ArmInput<TailInput<JavaMap, 'statement.loop.do_while', 'do_while'>, statement_loop_do_while$Slots>
-	| JavaMap['nodes']['statement.loop.do_while']
+	| NodeInput<JavaMap, 'statement.loop.do_while'>
 	| ArmInput<BuildInput<JavaMap, 'statement.loop.for_each'>, statement_loop_for_each$Slots>
 	| ArmInput<TailInput<JavaMap, 'statement.loop.for_each', 'for_each'>, statement_loop_for_each$Slots>
-	| JavaMap['nodes']['statement.loop.for_each']
+	| NodeInput<JavaMap, 'statement.loop.for_each'>
 	| ArmInput<BuildInput<JavaMap, 'statement.loop.while'>, statement_loop_while$Slots>
 	| ArmInput<TailInput<JavaMap, 'statement.loop.while', 'while'>, statement_loop_while$Slots>
-	| JavaMap['nodes']['statement.loop.while']
+	| NodeInput<JavaMap, 'statement.loop.while'>
 	| ArmInput<BuildInput<JavaMap, 'statement.resource'>, statement_resource$Slots>
 	| ArmInput<TailInput<JavaMap, 'statement.resource', 'resource'>, statement_resource$Slots>
-	| JavaMap['nodes']['statement.resource']
+	| NodeInput<JavaMap, 'statement.resource'>
 	| ArmInput<BuildInput<JavaMap, 'statement.return'>, statement_return$Slots>
 	| ArmInput<TailInput<JavaMap, 'statement.return', 'return'>, statement_return$Slots>
-	| JavaMap['nodes']['statement.return']
+	| NodeInput<JavaMap, 'statement.return'>
 	| ArmInput<BuildInput<JavaMap, 'statement.switch'>, statement_switch$Slots>
 	| ArmInput<TailInput<JavaMap, 'statement.switch', 'switch'>, statement_switch$Slots>
-	| JavaMap['nodes']['statement.switch']
+	| NodeInput<JavaMap, 'statement.switch'>
 	| ArmInput<BuildInput<JavaMap, 'statement.throw'>, statement_throw$Slots>
 	| ArmInput<TailInput<JavaMap, 'statement.throw', 'throw'>, statement_throw$Slots>
-	| JavaMap['nodes']['statement.throw']
+	| NodeInput<JavaMap, 'statement.throw'>
 	| ArmInput<BuildInput<JavaMap, 'statement.try'>, statement_try$Slots>
 	| ArmInput<TailInput<JavaMap, 'statement.try', 'try'>, statement_try$Slots>
-	| JavaMap['nodes']['statement.try'];
+	| NodeInput<JavaMap, 'statement.try'>;
 type _I49 =
 	| Text<JavaMap, 'identifier.simple'>
 	| BuildInput<JavaMap, 'identifier.simple'>
 	| TailInput<JavaMap, 'identifier.simple', 'simple' | 'identifier'>
-	| JavaMap['nodes']['identifier.simple'];
+	| NodeInput<JavaMap, 'identifier.simple'>;
 type _I50 =
 	| Text<JavaMap, 'identifier.simple'>
 	| ArmInput<BuildInput<JavaMap, 'identifier.qualified'>, identifier_qualified$Slots>
 	| ArmInput<TailInput<JavaMap, 'identifier.qualified', 'qualified'>, identifier_qualified$Slots>
-	| JavaMap['nodes']['identifier.qualified']
+	| NodeInput<JavaMap, 'identifier.qualified'>
 	| BuildInput<JavaMap, 'identifier.simple'>
 	| TailInput<JavaMap, 'identifier.simple', 'simple' | 'identifier'>
-	| JavaMap['nodes']['identifier.simple'];
+	| NodeInput<JavaMap, 'identifier.simple'>;
 type _I51 =
 	| Text<JavaMap, 'identifier.simple'>
 	| BuildInput<JavaMap, 'identifier.simple'>
 	| TailInput<JavaMap, 'identifier.simple', 'simple' | 'identifier'>
-	| JavaMap['nodes']['identifier.simple']
+	| NodeInput<JavaMap, 'identifier.simple'>
 	| ArmInput<
 			PathInput<JavaMap, 'type.element.attributed', never, 'annotated_type$340'>,
 			type_element_attributed$340$Slots
@@ -7367,27 +7369,26 @@ type _I52 =
 	| Text<JavaMap, 'identifier.simple'>
 	| ArmInput<BuildInput<JavaMap, 'identifier.qualified'>, identifier_qualified$283$Slots>
 	| ArmInput<TailInput<JavaMap, 'identifier.qualified', 'qualified'>, identifier_qualified$283$Slots>
-	| JavaMap['nodes']['identifier.qualified']
+	| NodeInput<JavaMap, 'identifier.qualified'>
 	| BuildInput<JavaMap, 'identifier.simple'>
 	| TailInput<JavaMap, 'identifier.simple', 'simple' | 'identifier'>
-	| JavaMap['nodes']['identifier.simple']
+	| NodeInput<JavaMap, 'identifier.simple'>
 	| ArmInput<BuildInput<JavaMap, 'type.expression.instantiation'>, type_expression_instantiation$Slots>
 	| ArmInput<TailInput<JavaMap, 'type.expression.instantiation', 'instantiation'>, type_expression_instantiation$Slots>
-	| JavaMap['nodes']['type.expression.instantiation'];
+	| NodeInput<JavaMap, 'type.expression.instantiation'>;
 type _I53 =
 	| string
 	| {
 			readonly $path: 'literal.string.escape';
 			readonly $value: string;
-	  }
-	| JavaMap['nodes']['literal.string.escape'];
+	  };
 type _I54 = 'D' | 'F' | 'd' | 'f';
 type _I55 = 'L' | 'l';
 type _I56 =
 	| Text<JavaMap, 'literal.string.text'>
 	| ArmInput<PathInput<JavaMap, 'expression.interpolation'>, expression_interpolation$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.interpolation', 'interpolation'>, expression_interpolation$Slots>
-	| JavaMap['nodes']['expression.interpolation']
+	| NodeInput<JavaMap, 'expression.interpolation'>
 	| BuildInput<
 			JavaMap,
 			'literal.string.escape',
@@ -7399,15 +7400,15 @@ type _I56 =
 			'escape',
 			'escape_sequence_octal' | 'escape_sequence_simple' | 'escape_sequence_unicode_fixed'
 	  >
-	| JavaMap['nodes']['literal.string.escape']
+	| NodeInput<JavaMap, 'literal.string.escape'>
 	| BuildInput<JavaMap, 'literal.string.text', 'string_fragment'>
 	| TailInput<JavaMap, 'literal.string.text', 'text', 'string_fragment'>
-	| JavaMap['nodes']['literal.string.text'];
+	| NodeInput<JavaMap, 'literal.string.text'>;
 type _I57 =
 	| Text<JavaMap, 'literal.string.text'>
 	| ArmInput<PathInput<JavaMap, 'expression.interpolation'>, expression_interpolation$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.interpolation', 'interpolation'>, expression_interpolation$Slots>
-	| JavaMap['nodes']['expression.interpolation']
+	| NodeInput<JavaMap, 'expression.interpolation'>
 	| BuildInput<
 			JavaMap,
 			'literal.string.escape',
@@ -7425,57 +7426,57 @@ type _I57 =
 			| 'escape_sequence_simple'
 			| 'escape_sequence_unicode_fixed'
 	  >
-	| JavaMap['nodes']['literal.string.escape']
+	| NodeInput<JavaMap, 'literal.string.escape'>
 	| BuildInput<JavaMap, 'literal.string.text', 'multiline_string_fragment'>
 	| TailInput<JavaMap, 'literal.string.text', 'text', 'multiline_string_fragment'>
-	| JavaMap['nodes']['literal.string.text'];
+	| NodeInput<JavaMap, 'literal.string.text'>;
 type _I58 =
 	| '_'
 	| Text<JavaMap, 'pattern.wildcard'>
 	| ArmInput<BuildInput<JavaMap, 'pattern.declaration.variable'>, pattern_declaration_variable$Slots>
 	| ArmInput<TailInput<JavaMap, 'pattern.declaration.variable', 'variable'>, pattern_declaration_variable$Slots>
-	| JavaMap['nodes']['pattern.declaration.variable']
+	| NodeInput<JavaMap, 'pattern.declaration.variable'>
 	| ArmInput<BuildInput<JavaMap, 'pattern.declaration.variable.constant'>, pattern_declaration_variable_constant$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'pattern.declaration.variable.constant', 'constant'>,
 			pattern_declaration_variable_constant$Slots
 	  >
-	| JavaMap['nodes']['pattern.declaration.variable.constant']
+	| NodeInput<JavaMap, 'pattern.declaration.variable.constant'>
 	| ArmInput<BuildInput<JavaMap, 'pattern.expression.call.construct'>, pattern_expression_call_construct$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'pattern.expression.call.construct', 'construct'>,
 			pattern_expression_call_construct$Slots
 	  >
-	| JavaMap['nodes']['pattern.expression.call.construct'];
+	| NodeInput<JavaMap, 'pattern.expression.call.construct'>;
 type _I59 =
 	| Text<JavaMap, 'identifier.simple'>
 	| BuildInput<JavaMap, 'identifier.simple'>
 	| TailInput<JavaMap, 'identifier.simple', 'simple' | 'identifier'>
-	| JavaMap['nodes']['identifier.simple']
+	| NodeInput<JavaMap, 'identifier.simple'>
 	| ArmInput<PathInput<JavaMap, 'type.expression.instantiation'>, type_expression_instantiation$Slots>
 	| ArmInput<TailInput<JavaMap, 'type.expression.instantiation', 'instantiation'>, type_expression_instantiation$Slots>
-	| JavaMap['nodes']['type.expression.instantiation'];
+	| NodeInput<JavaMap, 'type.expression.instantiation'>;
 type _I60 =
 	| ArmInput<PathInput<JavaMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
-	| JavaMap['nodes']['expression.parenthesized'];
+	| NodeInput<JavaMap, 'expression.parenthesized'>;
 type _I61 =
 	| Text<JavaMap, 'identifier.simple'>
 	| ArmInput<BuildInput<JavaMap, 'clause.import.wildcard'>, clause_import_wildcard$Slots>
 	| ArmInput<TailInput<JavaMap, 'clause.import.wildcard', 'wildcard'>, clause_import_wildcard$Slots>
-	| JavaMap['nodes']['clause.import.wildcard']
+	| NodeInput<JavaMap, 'clause.import.wildcard'>
 	| ArmInput<BuildInput<JavaMap, 'identifier.qualified', 'scoped_identifier'>, identifier_qualified$Slots>
 	| ArmInput<TailInput<JavaMap, 'identifier.qualified', 'qualified', 'scoped_identifier'>, identifier_qualified$Slots>
-	| JavaMap['nodes']['identifier.qualified']
+	| NodeInput<JavaMap, 'identifier.qualified'>
 	| BuildInput<JavaMap, 'identifier.simple'>
 	| TailInput<JavaMap, 'identifier.simple', 'simple' | 'identifier'>
-	| JavaMap['nodes']['identifier.simple'];
+	| NodeInput<JavaMap, 'identifier.simple'>;
 type _I62 =
 	| ArmInput<BuildInput<JavaMap, 'expression.assignment'>, expression_assignment$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.assignment', 'assignment'>, expression_assignment$Slots>
-	| JavaMap['nodes']['expression.assignment']
+	| NodeInput<JavaMap, 'expression.assignment'>
 	| ArmInput<BuildInput<JavaMap, 'expression.assignment.compound.add'>, expression_assignment_compound_add$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.assignment.compound.add', 'add'>, expression_assignment_compound_add$Slots>
-	| JavaMap['nodes']['expression.assignment.compound.add']
+	| NodeInput<JavaMap, 'expression.assignment.compound.add'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.assignment.compound.bitwise_and'>,
 			expression_assignment_compound_bitwise_and$Slots
@@ -7484,7 +7485,7 @@ type _I62 =
 			TailInput<JavaMap, 'expression.assignment.compound.bitwise_and', 'bitwise_and'>,
 			expression_assignment_compound_bitwise_and$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.bitwise_and']
+	| NodeInput<JavaMap, 'expression.assignment.compound.bitwise_and'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.assignment.compound.bitwise_or'>,
 			expression_assignment_compound_bitwise_or$Slots
@@ -7493,7 +7494,7 @@ type _I62 =
 			TailInput<JavaMap, 'expression.assignment.compound.bitwise_or', 'bitwise_or'>,
 			expression_assignment_compound_bitwise_or$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.bitwise_or']
+	| NodeInput<JavaMap, 'expression.assignment.compound.bitwise_or'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.assignment.compound.bitwise_xor'>,
 			expression_assignment_compound_bitwise_xor$Slots
@@ -7502,19 +7503,19 @@ type _I62 =
 			TailInput<JavaMap, 'expression.assignment.compound.bitwise_xor', 'bitwise_xor'>,
 			expression_assignment_compound_bitwise_xor$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.bitwise_xor']
+	| NodeInput<JavaMap, 'expression.assignment.compound.bitwise_xor'>
 	| ArmInput<BuildInput<JavaMap, 'expression.assignment.compound.divide'>, expression_assignment_compound_divide$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'expression.assignment.compound.divide', 'divide'>,
 			expression_assignment_compound_divide$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.divide']
+	| NodeInput<JavaMap, 'expression.assignment.compound.divide'>
 	| ArmInput<BuildInput<JavaMap, 'expression.assignment.compound.modulo'>, expression_assignment_compound_modulo$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'expression.assignment.compound.modulo', 'modulo'>,
 			expression_assignment_compound_modulo$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.modulo']
+	| NodeInput<JavaMap, 'expression.assignment.compound.modulo'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.assignment.compound.multiply'>,
 			expression_assignment_compound_multiply$Slots
@@ -7523,7 +7524,7 @@ type _I62 =
 			TailInput<JavaMap, 'expression.assignment.compound.multiply', 'multiply'>,
 			expression_assignment_compound_multiply$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.multiply']
+	| NodeInput<JavaMap, 'expression.assignment.compound.multiply'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.assignment.compound.shift_left'>,
 			expression_assignment_compound_shift_left$Slots
@@ -7532,7 +7533,7 @@ type _I62 =
 			TailInput<JavaMap, 'expression.assignment.compound.shift_left', 'shift_left'>,
 			expression_assignment_compound_shift_left$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.shift_left']
+	| NodeInput<JavaMap, 'expression.assignment.compound.shift_left'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.assignment.compound.shift_right'>,
 			expression_assignment_compound_shift_right$Slots
@@ -7541,7 +7542,7 @@ type _I62 =
 			TailInput<JavaMap, 'expression.assignment.compound.shift_right', 'shift_right'>,
 			expression_assignment_compound_shift_right$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.shift_right']
+	| NodeInput<JavaMap, 'expression.assignment.compound.shift_right'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.assignment.compound.shift_right_unsigned'>,
 			expression_assignment_compound_shift_right_unsigned$Slots
@@ -7550,7 +7551,7 @@ type _I62 =
 			TailInput<JavaMap, 'expression.assignment.compound.shift_right_unsigned', 'shift_right_unsigned'>,
 			expression_assignment_compound_shift_right_unsigned$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.shift_right_unsigned']
+	| NodeInput<JavaMap, 'expression.assignment.compound.shift_right_unsigned'>
 	| ArmInput<
 			BuildInput<JavaMap, 'expression.assignment.compound.subtract'>,
 			expression_assignment_compound_subtract$Slots
@@ -7559,29 +7560,29 @@ type _I62 =
 			TailInput<JavaMap, 'expression.assignment.compound.subtract', 'subtract'>,
 			expression_assignment_compound_subtract$Slots
 	  >
-	| JavaMap['nodes']['expression.assignment.compound.subtract']
+	| NodeInput<JavaMap, 'expression.assignment.compound.subtract'>
 	| ArmInput<BuildInput<JavaMap, 'expression.call', 'method_invocation'>, expression_call$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.call', 'call', 'method_invocation'>, expression_call$Slots>
-	| JavaMap['nodes']['expression.call']
+	| NodeInput<JavaMap, 'expression.call'>
 	| ArmInput<BuildInput<JavaMap, 'expression.call.construct'>, expression_call_construct$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.call.construct', 'construct'>, expression_call_construct$Slots>
-	| JavaMap['nodes']['expression.call.construct']
+	| NodeInput<JavaMap, 'expression.call.construct'>
 	| ArmInput<BuildInput<JavaMap, 'expression.call.member', 'method_invocation'>, expression_call_member$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.call.member', 'member', 'method_invocation'>, expression_call_member$Slots>
-	| JavaMap['nodes']['expression.call.member']
+	| NodeInput<JavaMap, 'expression.call.member'>
 	| ArmInput<BuildInput<JavaMap, 'expression.update.decrement'>, expression_update_decrement$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.update.decrement', 'decrement'>, expression_update_decrement$Slots>
-	| JavaMap['nodes']['expression.update.decrement']
+	| NodeInput<JavaMap, 'expression.update.decrement'>
 	| ArmInput<BuildInput<JavaMap, 'expression.update.increment'>, expression_update_increment$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.update.increment', 'increment'>, expression_update_increment$Slots>
-	| JavaMap['nodes']['expression.update.increment'];
+	| NodeInput<JavaMap, 'expression.update.increment'>;
 type _I63 =
 	| ArmInput<BuildInput<JavaMap, 'declaration.variable', 'local_variable_declaration'>, declaration_variable$295$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'declaration.variable', 'variable', 'local_variable_declaration'>,
 			declaration_variable$295$Slots
 	  >
-	| JavaMap['nodes']['declaration.variable']
+	| NodeInput<JavaMap, 'declaration.variable'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.variable.constant', 'local_variable_declaration'>,
 			declaration_variable_constant$295$Slots
@@ -7590,14 +7591,14 @@ type _I63 =
 			TailInput<JavaMap, 'declaration.variable.constant', 'constant', 'local_variable_declaration'>,
 			declaration_variable_constant$295$Slots
 	  >
-	| JavaMap['nodes']['declaration.variable.constant'];
+	| NodeInput<JavaMap, 'declaration.variable.constant'>;
 type _I64 =
 	| ArmInput<BuildInput<JavaMap, 'declaration.variable', 'enhanced_for_variable'>, declaration_variable$317$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'declaration.variable', 'variable', 'enhanced_for_variable'>,
 			declaration_variable$317$Slots
 	  >
-	| JavaMap['nodes']['declaration.variable']
+	| NodeInput<JavaMap, 'declaration.variable'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.variable.constant', 'enhanced_for_variable'>,
 			declaration_variable_constant$317$Slots
@@ -7606,8 +7607,8 @@ type _I64 =
 			TailInput<JavaMap, 'declaration.variable.constant', 'constant', 'enhanced_for_variable'>,
 			declaration_variable_constant$317$Slots
 	  >
-	| JavaMap['nodes']['declaration.variable.constant'];
-type _I65 = ArmInput<PathInput<JavaMap, 'clause.catch'>, clause_catch$Slots> | JavaMap['nodes']['clause.catch'];
+	| NodeInput<JavaMap, 'declaration.variable.constant'>;
+type _I65 = ArmInput<PathInput<JavaMap, 'clause.catch'>, clause_catch$Slots> | NodeInput<JavaMap, 'clause.catch'>;
 type _I66 =
 	| Text<JavaMap, 'identifier.simple'>
 	| ArmInput<BuildInput<JavaMap, 'declaration.variable', 'resource_declaration'>, declaration_variable$333$221$Slots>
@@ -7615,7 +7616,7 @@ type _I66 =
 			TailInput<JavaMap, 'declaration.variable', 'variable', 'resource_declaration'>,
 			declaration_variable$333$221$Slots
 	  >
-	| JavaMap['nodes']['declaration.variable']
+	| NodeInput<JavaMap, 'declaration.variable'>
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.variable.constant', 'resource_declaration'>,
 			declaration_variable_constant$333$221$Slots
@@ -7624,23 +7625,23 @@ type _I66 =
 			TailInput<JavaMap, 'declaration.variable.constant', 'constant', 'resource_declaration'>,
 			declaration_variable_constant$333$221$Slots
 	  >
-	| JavaMap['nodes']['declaration.variable.constant']
+	| NodeInput<JavaMap, 'declaration.variable.constant'>
 	| ArmInput<BuildInput<JavaMap, 'expression.member', 'field_access'>, expression_member$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.member', 'member', 'field_access'>, expression_member$Slots>
-	| JavaMap['nodes']['expression.member']
+	| NodeInput<JavaMap, 'expression.member'>
 	| BuildInput<JavaMap, 'identifier.simple'>
 	| TailInput<JavaMap, 'identifier.simple', 'simple' | 'identifier'>
-	| JavaMap['nodes']['identifier.simple'];
+	| NodeInput<JavaMap, 'identifier.simple'>;
 type _I67 =
 	| ArmInput<BuildInput<JavaMap, 'clause.case.switch'>, clause_case_switch$Slots>
 	| ArmInput<TailInput<JavaMap, 'clause.case.switch', 'switch'>, clause_case_switch$Slots>
-	| JavaMap['nodes']['clause.case.switch']
+	| NodeInput<JavaMap, 'clause.case.switch'>
 	| ArmInput<BuildInput<JavaMap, 'clause.case.switch.rule', 'switch_statement_rule'>, clause_case_switch_rule$307$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'clause.case.switch.rule', 'rule', 'switch_statement_rule'>,
 			clause_case_switch_rule$307$Slots
 	  >
-	| JavaMap['nodes']['clause.case.switch.rule'];
+	| NodeInput<JavaMap, 'clause.case.switch.rule'>;
 type _I68 =
 	| 'boolean'
 	| 'byte'
@@ -7661,15 +7662,15 @@ type _I68 =
 	| Text<JavaMap, 'type.primitive.integral.int8'>
 	| BuildInput<JavaMap, 'identifier.simple'>
 	| TailInput<JavaMap, 'identifier.simple', 'simple' | 'identifier'>
-	| JavaMap['nodes']['identifier.simple'];
+	| NodeInput<JavaMap, 'identifier.simple'>;
 type _I69 =
 	| Text<JavaMap, 'identifier.simple'>
 	| ArmInput<PathInput<JavaMap, 'identifier.qualified'>, identifier_qualified$283$Slots>
 	| ArmInput<TailInput<JavaMap, 'identifier.qualified', 'qualified'>, identifier_qualified$283$Slots>
-	| JavaMap['nodes']['identifier.qualified']
+	| NodeInput<JavaMap, 'identifier.qualified'>
 	| BuildInput<JavaMap, 'identifier.simple'>
 	| TailInput<JavaMap, 'identifier.simple', 'simple' | 'identifier'>
-	| JavaMap['nodes']['identifier.simple'];
+	| NodeInput<JavaMap, 'identifier.simple'>;
 type argument_named$Slots = {
 	readonly value: argument_named$230_value$Item;
 };
@@ -8708,6 +8709,13 @@ type identifier_qualified$Slots = {
 type identifier_qualified$283$Slots = {
 	readonly name: identifier_qualified$283_name$Item;
 	readonly qualifier: identifier_qualified$283_qualifier$Item;
+};
+type literal_character$Slots = {
+	readonly content:
+		| literal_character$134_content$Item
+		| literal_character$135_content$Item
+		| literal_character$136_content$Item
+		| literal_character$137_content$Item;
 };
 type literal_class$Slots = {
 	readonly type: literal_class$181_type$Item;
@@ -70755,7 +70763,7 @@ const identifier_qualified$283_qualifier = (value: identifier_qualified$283$Slot
 	}
 };
 type literal_character$134_content$Item = _I53;
-const literal_character$134_content = (value: literal_character$134_content$Item) => {
+const literal_character$134_content = (value: literal_character$Slots['content']) => {
 	if (typeof value === 'string') {
 		return value;
 	}
@@ -70770,7 +70778,7 @@ const literal_character$134_content = (value: literal_character$134_content$Item
 	throw new Error('literal.character.content takes no structure');
 };
 type literal_character$135_content$Item = _I53;
-const literal_character$135_content = (value: literal_character$135_content$Item) => {
+const literal_character$135_content = (value: literal_character$Slots['content']) => {
 	if (typeof value === 'string') return untexted('literal.character.content', value);
 	if (partIs(value, 'literal.string.escape')) {
 		return value.$value;
@@ -70785,7 +70793,7 @@ const literal_character$135_content = (value: literal_character$135_content$Item
 	throw new Error('literal.character.content takes no structure');
 };
 type literal_character$136_content$Item = _I53;
-const literal_character$136_content = (value: literal_character$136_content$Item) => {
+const literal_character$136_content = (value: literal_character$Slots['content']) => {
 	if (typeof value === 'string') return untexted('literal.character.content', value);
 	if (partIs(value, 'literal.string.escape')) {
 		return value.$value;
@@ -70800,7 +70808,7 @@ const literal_character$136_content = (value: literal_character$136_content$Item
 	throw new Error('literal.character.content takes no structure');
 };
 type literal_character$137_content$Item = _I53;
-const literal_character$137_content = (value: literal_character$137_content$Item) => {
+const literal_character$137_content = (value: literal_character$Slots['content']) => {
 	if (typeof value === 'string') return untexted('literal.character.content', value);
 	if (partIs(value, 'literal.string.escape')) {
 		return value.$value;
@@ -90111,7 +90119,7 @@ const literal_boolean_true$7 = (input: PathInput<JavaMap, 'literal.boolean.true'
 	return 7;
 };
 const literal_character$134 = (
-	input: PathInput<JavaMap, 'literal.character', 'character'>
+	input: ArmInput<PathInput<JavaMap, 'literal.character', 'character'>, literal_character$Slots>
 ): ReturnType<typeof b.characterLiteralPlain> => {
 	refuseUnheld('literal.character', input, ['content']);
 	return b.characterLiteralPlain(
@@ -90119,7 +90127,7 @@ const literal_character$134 = (
 	);
 };
 const literal_character$135 = (
-	input: PathInput<JavaMap, 'literal.character', 'character'>
+	input: ArmInput<PathInput<JavaMap, 'literal.character', 'character'>, literal_character$Slots>
 ): ReturnType<typeof b.characterLiteralEscapedSimple> => {
 	refuseUnheld('literal.character', input, ['content']);
 	return b.characterLiteralEscapedSimple(
@@ -90127,7 +90135,7 @@ const literal_character$135 = (
 	);
 };
 const literal_character$136 = (
-	input: PathInput<JavaMap, 'literal.character', 'character'>
+	input: ArmInput<PathInput<JavaMap, 'literal.character', 'character'>, literal_character$Slots>
 ): ReturnType<typeof b.characterLiteralEscapedOctal> => {
 	refuseUnheld('literal.character', input, ['content']);
 	return b.characterLiteralEscapedOctal(
@@ -90135,7 +90143,7 @@ const literal_character$136 = (
 	);
 };
 const literal_character$137 = (
-	input: PathInput<JavaMap, 'literal.character', 'character'>
+	input: ArmInput<PathInput<JavaMap, 'literal.character', 'character'>, literal_character$Slots>
 ): ReturnType<typeof b.characterLiteralEscapedUnicodeFixed> => {
 	refuseUnheld('literal.character', input, ['content']);
 	return b.characterLiteralEscapedUnicodeFixed(
@@ -92068,10 +92076,14 @@ const identifier_receiver = (input: PathInput<JavaMap, 'identifier.receiver'>) =
 	return identifier_receiver$115(input);
 };
 counted(identifier_receiver, 1);
-const identifier_simple = (input: PathInput<JavaMap, 'identifier.simple'>): ReturnType<typeof b.identifier> => {
+function identifier_simple<const I>(
+	input: StatedInput<I, PathInput<JavaMap, 'identifier.simple'>, JavaMap, 'identifier.simple'>
+): StatedLeaf<I, ReturnType<typeof b.identifier>>;
+function identifier_simple(input: PathInput<JavaMap, 'identifier.simple'>) {
 	refuseOtherPath('identifier.simple', input, true);
 	return identifier_simple$1(input);
-};
+}
+
 counted(identifier_simple, 1);
 const identifier_super = (input: PathInput<JavaMap, 'identifier.super'>) => {
 	refuseOtherPath('identifier.super', input, ['super']);
@@ -92089,7 +92101,7 @@ const literal_boolean_true = (input: PathInput<JavaMap, 'literal.boolean.true'>)
 };
 counted(literal_boolean_true, 1);
 const literal_character = (
-	input: PathInput<JavaMap, 'literal.character'>
+	input: ArmInput<PathInput<JavaMap, 'literal.character'>, literal_character$Slots>
 ):
 	| ReturnType<typeof b.characterLiteralPlain>
 	| ReturnType<typeof b.characterLiteralEscapedOctal>
@@ -92500,15 +92512,7 @@ const type_wildcard = (
 	return type_wildcard$191(input);
 };
 counted(type_wildcard, 1);
-type identifier$Name =
-	| string
-	| Extract<
-			JavaMap['nodes']['identifier.simple'],
-			{
-				readonly $type: unknown;
-			}
-	  >
-	| ReturnType<typeof identifier_simple>;
+type identifier$Name = string | NodeInput<JavaMap, 'identifier.simple'>;
 function identifier<A extends SeveralNames<identifier$Name>>(
 	...names: A &
 		RefuseNames<
@@ -92529,7 +92533,7 @@ function identifier<A extends NamesFromText<identifier$Name>>(
 function identifier<const I>(
 	input: StatedInput<I, PathInput<JavaMap, 'identifier'>, JavaMap, 'identifier'>,
 	...none: never[]
-): ReturnType<typeof identifier_simple>;
+): StatedLeaf<I, ReturnType<typeof identifier_simple>>;
 function identifier(input: PathInput<JavaMap, 'identifier'> | identifier$Name, ...more: any[]) {
 	if (more.length > 0)
 		return nameOfParts('identifier', [input, ...more], [1], (qualifier, name) =>
@@ -93243,7 +93247,7 @@ export const portableBuild = {
 	identifier: Object.assign(identifier, {
 		qualified: identifier_qualified as StatedBuild<typeof identifier_qualified, JavaMap, 'identifier.qualified'>,
 		receiver: identifier_receiver,
-		simple: identifier_simple as StatedBuild<typeof identifier_simple, JavaMap, 'identifier.simple'>,
+		simple: identifier_simple,
 		super: identifier_super
 	}),
 	literal: {

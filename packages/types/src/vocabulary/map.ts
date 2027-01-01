@@ -1,3 +1,4 @@
+import type { LeafLiteral, NodeMarker } from '../node-surface.ts';
 import type { NamedModifiers } from './utils.ts';
 
 export interface GrammarMap {
@@ -69,6 +70,16 @@ type NodeOf<I, Bound, Parsed> = I extends keyof Bound ? Bound[I] | (I extends ke
 export type NodesOf<Ids, Bound, Parsed> = { readonly [P in keyof Ids]: NodeOf<Ids[P], Bound, Parsed> };
 
 export type NodesAt<G extends GrammarMap, P> = P extends keyof G['nodes'] ? G['nodes'][P] : never;
+
+type LeafOf<N> = N extends NodeMarker & { readonly $type: infer Id extends number; $text(): string } ? LeafLiteral<Id> : never;
+
+/**
+ * The nodes a slot takes for the path `P`: a parsed or built one, and what the builder of a leaf returns, as `build.identifier('a')` does.
+ *
+ * @typeParam G - the language's map.
+ * @typeParam P - the path.
+ */
+export type NodeInput<G extends GrammarMap, P> = NodesAt<G, P> | LeafOf<NodesAt<G, P>>;
 
 type NodesOfAny<G extends GrammarMap, D> = D extends { readonly $path: infer P } ? NodesAt<G, P> : never;
 

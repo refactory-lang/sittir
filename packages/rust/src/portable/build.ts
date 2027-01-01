@@ -3,10 +3,12 @@ import { ir as b } from '../ir-strict.js';
 import type {
 	ArmInput,
 	BuildInput,
+	NodeInput,
 	PathInput,
 	PathWords,
 	StatedBuild,
 	StatedInput,
+	StatedLeaf,
 	TailInput,
 	Text,
 	WrappedBuild
@@ -146,7 +148,7 @@ const untexted = (owner: string, value: string): never => {
 const unnumbered = (owner: string, scalar: string): never => {
 	throw new Error(owner + ' builds no ' + scalar + ' number');
 };
-type _I0 = ArmInput<PathInput<RustMap, 'attribute'>, attribute$Slots> | RustMap['nodes']['attribute'];
+type _I0 = ArmInput<PathInput<RustMap, 'attribute'>, attribute$Slots> | NodeInput<RustMap, 'attribute'>;
 type _I1 =
 	| '()'
 	| 'false'
@@ -161,13 +163,13 @@ type _I1 =
 	| true
 	| ArmInput<BuildInput<RustMap, 'expression.assignment'>, expression_assignment$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.assignment', 'assignment'>, expression_assignment$Slots>
-	| RustMap['nodes']['expression.assignment']
+	| NodeInput<RustMap, 'expression.assignment'>
 	| ArmInput<BuildInput<RustMap, 'expression.assignment.compound.add'>, expression_assignment_compound_add$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'expression.assignment.compound.add', 'compound.add'>,
 			expression_assignment_compound_add$Slots
 	  >
-	| RustMap['nodes']['expression.assignment.compound.add']
+	| NodeInput<RustMap, 'expression.assignment.compound.add'>
 	| ArmInput<
 			BuildInput<RustMap, 'expression.assignment.compound.bitwise_and'>,
 			expression_assignment_compound_bitwise_and$Slots
@@ -176,7 +178,7 @@ type _I1 =
 			TailInput<RustMap, 'expression.assignment.compound.bitwise_and', 'bitwise_and'>,
 			expression_assignment_compound_bitwise_and$Slots
 	  >
-	| RustMap['nodes']['expression.assignment.compound.bitwise_and']
+	| NodeInput<RustMap, 'expression.assignment.compound.bitwise_and'>
 	| ArmInput<
 			BuildInput<RustMap, 'expression.assignment.compound.bitwise_or'>,
 			expression_assignment_compound_bitwise_or$Slots
@@ -185,7 +187,7 @@ type _I1 =
 			TailInput<RustMap, 'expression.assignment.compound.bitwise_or', 'bitwise_or'>,
 			expression_assignment_compound_bitwise_or$Slots
 	  >
-	| RustMap['nodes']['expression.assignment.compound.bitwise_or']
+	| NodeInput<RustMap, 'expression.assignment.compound.bitwise_or'>
 	| ArmInput<
 			BuildInput<RustMap, 'expression.assignment.compound.bitwise_xor'>,
 			expression_assignment_compound_bitwise_xor$Slots
@@ -194,19 +196,19 @@ type _I1 =
 			TailInput<RustMap, 'expression.assignment.compound.bitwise_xor', 'bitwise_xor'>,
 			expression_assignment_compound_bitwise_xor$Slots
 	  >
-	| RustMap['nodes']['expression.assignment.compound.bitwise_xor']
+	| NodeInput<RustMap, 'expression.assignment.compound.bitwise_xor'>
 	| ArmInput<BuildInput<RustMap, 'expression.assignment.compound.divide'>, expression_assignment_compound_divide$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'expression.assignment.compound.divide', 'compound.divide'>,
 			expression_assignment_compound_divide$Slots
 	  >
-	| RustMap['nodes']['expression.assignment.compound.divide']
+	| NodeInput<RustMap, 'expression.assignment.compound.divide'>
 	| ArmInput<BuildInput<RustMap, 'expression.assignment.compound.modulo'>, expression_assignment_compound_modulo$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'expression.assignment.compound.modulo', 'compound.modulo'>,
 			expression_assignment_compound_modulo$Slots
 	  >
-	| RustMap['nodes']['expression.assignment.compound.modulo']
+	| NodeInput<RustMap, 'expression.assignment.compound.modulo'>
 	| ArmInput<
 			BuildInput<RustMap, 'expression.assignment.compound.multiply'>,
 			expression_assignment_compound_multiply$Slots
@@ -215,7 +217,7 @@ type _I1 =
 			TailInput<RustMap, 'expression.assignment.compound.multiply', 'compound.multiply'>,
 			expression_assignment_compound_multiply$Slots
 	  >
-	| RustMap['nodes']['expression.assignment.compound.multiply']
+	| NodeInput<RustMap, 'expression.assignment.compound.multiply'>
 	| ArmInput<
 			BuildInput<RustMap, 'expression.assignment.compound.shift_left'>,
 			expression_assignment_compound_shift_left$Slots
@@ -224,7 +226,7 @@ type _I1 =
 			TailInput<RustMap, 'expression.assignment.compound.shift_left', 'shift_left'>,
 			expression_assignment_compound_shift_left$Slots
 	  >
-	| RustMap['nodes']['expression.assignment.compound.shift_left']
+	| NodeInput<RustMap, 'expression.assignment.compound.shift_left'>
 	| ArmInput<
 			BuildInput<RustMap, 'expression.assignment.compound.shift_right'>,
 			expression_assignment_compound_shift_right$Slots
@@ -233,7 +235,7 @@ type _I1 =
 			TailInput<RustMap, 'expression.assignment.compound.shift_right', 'shift_right'>,
 			expression_assignment_compound_shift_right$Slots
 	  >
-	| RustMap['nodes']['expression.assignment.compound.shift_right']
+	| NodeInput<RustMap, 'expression.assignment.compound.shift_right'>
 	| ArmInput<
 			BuildInput<RustMap, 'expression.assignment.compound.subtract'>,
 			expression_assignment_compound_subtract$Slots
@@ -242,61 +244,61 @@ type _I1 =
 			TailInput<RustMap, 'expression.assignment.compound.subtract', 'compound.subtract'>,
 			expression_assignment_compound_subtract$Slots
 	  >
-	| RustMap['nodes']['expression.assignment.compound.subtract']
+	| NodeInput<RustMap, 'expression.assignment.compound.subtract'>
 	| ArmInput<BuildInput<RustMap, 'expression.await'>, expression_await$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.await', 'await'>, expression_await$Slots>
-	| RustMap['nodes']['expression.await']
+	| NodeInput<RustMap, 'expression.await'>
 	| ArmInput<BuildInput<RustMap, 'expression.binary.arithmetic.add'>, expression_binary_arithmetic_add$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'expression.binary.arithmetic.add', 'arithmetic.add'>,
 			expression_binary_arithmetic_add$Slots
 	  >
-	| RustMap['nodes']['expression.binary.arithmetic.add']
+	| NodeInput<RustMap, 'expression.binary.arithmetic.add'>
 	| ArmInput<BuildInput<RustMap, 'expression.binary.arithmetic.divide'>, expression_binary_arithmetic_divide$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'expression.binary.arithmetic.divide', 'arithmetic.divide'>,
 			expression_binary_arithmetic_divide$Slots
 	  >
-	| RustMap['nodes']['expression.binary.arithmetic.divide']
+	| NodeInput<RustMap, 'expression.binary.arithmetic.divide'>
 	| ArmInput<BuildInput<RustMap, 'expression.binary.arithmetic.modulo'>, expression_binary_arithmetic_modulo$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'expression.binary.arithmetic.modulo', 'arithmetic.modulo'>,
 			expression_binary_arithmetic_modulo$Slots
 	  >
-	| RustMap['nodes']['expression.binary.arithmetic.modulo']
+	| NodeInput<RustMap, 'expression.binary.arithmetic.modulo'>
 	| ArmInput<BuildInput<RustMap, 'expression.binary.arithmetic.multiply'>, expression_binary_arithmetic_multiply$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'expression.binary.arithmetic.multiply', 'arithmetic.multiply'>,
 			expression_binary_arithmetic_multiply$Slots
 	  >
-	| RustMap['nodes']['expression.binary.arithmetic.multiply']
+	| NodeInput<RustMap, 'expression.binary.arithmetic.multiply'>
 	| ArmInput<BuildInput<RustMap, 'expression.binary.arithmetic.subtract'>, expression_binary_arithmetic_subtract$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'expression.binary.arithmetic.subtract', 'arithmetic.subtract'>,
 			expression_binary_arithmetic_subtract$Slots
 	  >
-	| RustMap['nodes']['expression.binary.arithmetic.subtract']
+	| NodeInput<RustMap, 'expression.binary.arithmetic.subtract'>
 	| ArmInput<BuildInput<RustMap, 'expression.binary.bitwise.and'>, expression_binary_bitwise_and$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.binary.bitwise.and', 'bitwise.and'>, expression_binary_bitwise_and$Slots>
-	| RustMap['nodes']['expression.binary.bitwise.and']
+	| NodeInput<RustMap, 'expression.binary.bitwise.and'>
 	| ArmInput<BuildInput<RustMap, 'expression.binary.bitwise.or'>, expression_binary_bitwise_or$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.binary.bitwise.or', 'bitwise.or'>, expression_binary_bitwise_or$Slots>
-	| RustMap['nodes']['expression.binary.bitwise.or']
+	| NodeInput<RustMap, 'expression.binary.bitwise.or'>
 	| ArmInput<BuildInput<RustMap, 'expression.binary.bitwise.xor'>, expression_binary_bitwise_xor$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.binary.bitwise.xor', 'xor'>, expression_binary_bitwise_xor$Slots>
-	| RustMap['nodes']['expression.binary.bitwise.xor']
+	| NodeInput<RustMap, 'expression.binary.bitwise.xor'>
 	| ArmInput<BuildInput<RustMap, 'expression.binary.comparison.equal'>, expression_binary_comparison_equal$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'expression.binary.comparison.equal', 'equal'>,
 			expression_binary_comparison_equal$Slots
 	  >
-	| RustMap['nodes']['expression.binary.comparison.equal']
+	| NodeInput<RustMap, 'expression.binary.comparison.equal'>
 	| ArmInput<BuildInput<RustMap, 'expression.binary.comparison.greater'>, expression_binary_comparison_greater$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'expression.binary.comparison.greater', 'greater'>,
 			expression_binary_comparison_greater$Slots
 	  >
-	| RustMap['nodes']['expression.binary.comparison.greater']
+	| NodeInput<RustMap, 'expression.binary.comparison.greater'>
 	| ArmInput<
 			BuildInput<RustMap, 'expression.binary.comparison.greater_equal'>,
 			expression_binary_comparison_greater_equal$Slots
@@ -305,10 +307,10 @@ type _I1 =
 			TailInput<RustMap, 'expression.binary.comparison.greater_equal', 'greater_equal'>,
 			expression_binary_comparison_greater_equal$Slots
 	  >
-	| RustMap['nodes']['expression.binary.comparison.greater_equal']
+	| NodeInput<RustMap, 'expression.binary.comparison.greater_equal'>
 	| ArmInput<BuildInput<RustMap, 'expression.binary.comparison.less'>, expression_binary_comparison_less$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.binary.comparison.less', 'less'>, expression_binary_comparison_less$Slots>
-	| RustMap['nodes']['expression.binary.comparison.less']
+	| NodeInput<RustMap, 'expression.binary.comparison.less'>
 	| ArmInput<
 			BuildInput<RustMap, 'expression.binary.comparison.less_equal'>,
 			expression_binary_comparison_less_equal$Slots
@@ -317,7 +319,7 @@ type _I1 =
 			TailInput<RustMap, 'expression.binary.comparison.less_equal', 'less_equal'>,
 			expression_binary_comparison_less_equal$Slots
 	  >
-	| RustMap['nodes']['expression.binary.comparison.less_equal']
+	| NodeInput<RustMap, 'expression.binary.comparison.less_equal'>
 	| ArmInput<
 			BuildInput<RustMap, 'expression.binary.comparison.not_equal'>,
 			expression_binary_comparison_not_equal$Slots
@@ -326,175 +328,175 @@ type _I1 =
 			TailInput<RustMap, 'expression.binary.comparison.not_equal', 'not_equal'>,
 			expression_binary_comparison_not_equal$Slots
 	  >
-	| RustMap['nodes']['expression.binary.comparison.not_equal']
+	| NodeInput<RustMap, 'expression.binary.comparison.not_equal'>
 	| ArmInput<BuildInput<RustMap, 'expression.binary.logical.and'>, expression_binary_logical_and$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.binary.logical.and', 'logical.and'>, expression_binary_logical_and$Slots>
-	| RustMap['nodes']['expression.binary.logical.and']
+	| NodeInput<RustMap, 'expression.binary.logical.and'>
 	| ArmInput<BuildInput<RustMap, 'expression.binary.logical.or'>, expression_binary_logical_or$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.binary.logical.or', 'logical.or'>, expression_binary_logical_or$Slots>
-	| RustMap['nodes']['expression.binary.logical.or']
+	| NodeInput<RustMap, 'expression.binary.logical.or'>
 	| ArmInput<BuildInput<RustMap, 'expression.binary.shift.left'>, expression_binary_shift_left$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.binary.shift.left', 'left'>, expression_binary_shift_left$Slots>
-	| RustMap['nodes']['expression.binary.shift.left']
+	| NodeInput<RustMap, 'expression.binary.shift.left'>
 	| ArmInput<BuildInput<RustMap, 'expression.binary.shift.right'>, expression_binary_shift_right$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.binary.shift.right', 'right'>, expression_binary_shift_right$Slots>
-	| RustMap['nodes']['expression.binary.shift.right']
+	| NodeInput<RustMap, 'expression.binary.shift.right'>
 	| ArmInput<BuildInput<RustMap, 'expression.call'>, expression_call$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.call', 'call'>, expression_call$Slots>
-	| RustMap['nodes']['expression.call']
+	| NodeInput<RustMap, 'expression.call'>
 	| ArmInput<BuildInput<RustMap, 'expression.call.macro'>, expression_call_macro$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.call.macro', 'macro'>, expression_call_macro$Slots>
-	| RustMap['nodes']['expression.call.macro']
+	| NodeInput<RustMap, 'expression.call.macro'>
 	| ArmInput<BuildInput<RustMap, 'expression.call.member'>, expression_call_member$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.call.member', 'call.member'>, expression_call_member$Slots>
-	| RustMap['nodes']['expression.call.member']
+	| NodeInput<RustMap, 'expression.call.member'>
 	| ArmInput<BuildInput<RustMap, 'expression.call.qualified'>, expression_call_qualified$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.call.qualified', 'call.qualified'>, expression_call_qualified$Slots>
-	| RustMap['nodes']['expression.call.qualified']
+	| NodeInput<RustMap, 'expression.call.qualified'>
 	| ArmInput<BuildInput<RustMap, 'expression.cast.conversion'>, expression_cast_conversion$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.cast.conversion', 'conversion'>, expression_cast_conversion$Slots>
-	| RustMap['nodes']['expression.cast.conversion']
+	| NodeInput<RustMap, 'expression.cast.conversion'>
 	| ArmInput<BuildInput<RustMap, 'expression.collection.list'>, expression_collection_list$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.collection.list', 'list'>, expression_collection_list$Slots>
-	| RustMap['nodes']['expression.collection.list']
+	| NodeInput<RustMap, 'expression.collection.list'>
 	| ArmInput<BuildInput<RustMap, 'expression.collection.list.repeat'>, expression_collection_list_repeat$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.collection.list.repeat', 'repeat'>, expression_collection_list_repeat$Slots>
-	| RustMap['nodes']['expression.collection.list.repeat']
+	| NodeInput<RustMap, 'expression.collection.list.repeat'>
 	| ArmInput<BuildInput<RustMap, 'expression.collection.struct'>, expression_collection_struct$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.collection.struct', 'struct'>, expression_collection_struct$Slots>
-	| RustMap['nodes']['expression.collection.struct']
+	| NodeInput<RustMap, 'expression.collection.struct'>
 	| ArmInput<BuildInput<RustMap, 'expression.collection.tuple'>, expression_collection_tuple$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.collection.tuple', 'tuple'>, expression_collection_tuple$Slots>
-	| RustMap['nodes']['expression.collection.tuple']
+	| NodeInput<RustMap, 'expression.collection.tuple'>
 	| ArmInput<BuildInput<RustMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
-	| RustMap['nodes']['expression.instantiation']
+	| NodeInput<RustMap, 'expression.instantiation'>
 	| ArmInput<BuildInput<RustMap, 'expression.lambda'>, expression_lambda$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
-	| RustMap['nodes']['expression.lambda']
+	| NodeInput<RustMap, 'expression.lambda'>
 	| ArmInput<BuildInput<RustMap, 'expression.member'>, expression_member$Slots>
-	| RustMap['nodes']['expression.member']
+	| NodeInput<RustMap, 'expression.member'>
 	| ArmInput<BuildInput<RustMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
-	| RustMap['nodes']['expression.parenthesized']
+	| NodeInput<RustMap, 'expression.parenthesized'>
 	| ArmInput<BuildInput<RustMap, 'expression.propagate'>, expression_propagate$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.propagate', 'propagate'>, expression_propagate$Slots>
-	| RustMap['nodes']['expression.propagate']
+	| NodeInput<RustMap, 'expression.propagate'>
 	| ArmInput<BuildInput<RustMap, 'expression.range.exclusive'>, expression_range_exclusive$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.range.exclusive', 'exclusive'>, expression_range_exclusive$Slots>
-	| RustMap['nodes']['expression.range.exclusive']
+	| NodeInput<RustMap, 'expression.range.exclusive'>
 	| ArmInput<BuildInput<RustMap, 'expression.range.inclusive'>, expression_range_inclusive$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.range.inclusive', 'inclusive'>, expression_range_inclusive$Slots>
-	| RustMap['nodes']['expression.range.inclusive']
+	| NodeInput<RustMap, 'expression.range.inclusive'>
 	| ArmInput<BuildInput<RustMap, 'expression.range.inclusive.legacy'>, expression_range_inclusive_legacy$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.range.inclusive.legacy', 'legacy'>, expression_range_inclusive_legacy$Slots>
-	| RustMap['nodes']['expression.range.inclusive.legacy']
+	| NodeInput<RustMap, 'expression.range.inclusive.legacy'>
 	| ArmInput<BuildInput<RustMap, 'expression.reference'>, expression_reference$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.reference', 'reference'>, expression_reference$Slots>
-	| RustMap['nodes']['expression.reference']
+	| NodeInput<RustMap, 'expression.reference'>
 	| ArmInput<BuildInput<RustMap, 'expression.subscript'>, expression_subscript$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
-	| RustMap['nodes']['expression.subscript']
+	| NodeInput<RustMap, 'expression.subscript'>
 	| ArmInput<BuildInput<RustMap, 'expression.unary.deref'>, expression_unary_deref$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.unary.deref', 'deref'>, expression_unary_deref$Slots>
-	| RustMap['nodes']['expression.unary.deref']
+	| NodeInput<RustMap, 'expression.unary.deref'>
 	| ArmInput<BuildInput<RustMap, 'expression.unary.negation'>, expression_unary_negation$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.unary.negation', 'negation'>, expression_unary_negation$Slots>
-	| RustMap['nodes']['expression.unary.negation']
+	| NodeInput<RustMap, 'expression.unary.negation'>
 	| ArmInput<BuildInput<RustMap, 'expression.unary.not'>, expression_unary_not$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.unary.not', 'not'>, expression_unary_not$Slots>
-	| RustMap['nodes']['expression.unary.not']
+	| NodeInput<RustMap, 'expression.unary.not'>
 	| ArmInput<BuildInput<RustMap, 'expression.yield'>, expression_yield$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.yield', 'yield'>, expression_yield$Slots>
-	| RustMap['nodes']['expression.yield']
+	| NodeInput<RustMap, 'expression.yield'>
 	| ArmInput<BuildInput<RustMap, 'identifier.qualified', 'scoped_identifier'>, identifier_qualified$Slots>
 	| BuildInput<RustMap, 'identifier.simple'>
 	| TailInput<RustMap, 'identifier.simple', 'simple' | 'identifier'>
-	| RustMap['nodes']['identifier.simple']
+	| NodeInput<RustMap, 'identifier.simple'>
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
-	| RustMap['nodes']['literal.boolean.false']
+	| NodeInput<RustMap, 'literal.boolean.false'>
 	| BuildInput<RustMap, 'literal.boolean.true'>
 	| TailInput<RustMap, 'literal.boolean.true', 'true'>
-	| RustMap['nodes']['literal.boolean.true']
-	| BuildInput<RustMap, 'literal.character'>
-	| TailInput<RustMap, 'literal.character', 'character'>
-	| RustMap['nodes']['literal.character']
+	| NodeInput<RustMap, 'literal.boolean.true'>
+	| ArmInput<BuildInput<RustMap, 'literal.character'>, literal_character$Slots>
+	| ArmInput<TailInput<RustMap, 'literal.character', 'character'>, literal_character$Slots>
+	| NodeInput<RustMap, 'literal.character'>
 	| BuildInput<RustMap, 'literal.number.float'>
 	| TailInput<RustMap, 'literal.number.float', 'float'>
-	| RustMap['nodes']['literal.number.float']
+	| NodeInput<RustMap, 'literal.number.float'>
 	| BuildInput<RustMap, 'literal.number.integer'>
 	| TailInput<RustMap, 'literal.number.integer', 'integer'>
-	| RustMap['nodes']['literal.number.integer']
+	| NodeInput<RustMap, 'literal.number.integer'>
 	| BuildInput<RustMap, 'literal.number.integer.binary'>
 	| TailInput<RustMap, 'literal.number.integer.binary', 'binary'>
-	| RustMap['nodes']['literal.number.integer.binary']
+	| NodeInput<RustMap, 'literal.number.integer.binary'>
 	| BuildInput<RustMap, 'literal.number.integer.hex'>
 	| TailInput<RustMap, 'literal.number.integer.hex', 'hex'>
-	| RustMap['nodes']['literal.number.integer.hex']
+	| NodeInput<RustMap, 'literal.number.integer.hex'>
 	| BuildInput<RustMap, 'literal.number.integer.octal'>
 	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
-	| RustMap['nodes']['literal.number.integer.octal']
+	| NodeInput<RustMap, 'literal.number.integer.octal'>
 	| BuildInput<RustMap, 'literal.string'>
 	| TailInput<RustMap, 'literal.string', 'string'>
-	| RustMap['nodes']['literal.string']
+	| NodeInput<RustMap, 'literal.string'>
 	| BuildInput<RustMap, 'literal.string.bytes'>
 	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
-	| RustMap['nodes']['literal.string.bytes']
+	| NodeInput<RustMap, 'literal.string.bytes'>
 	| BuildInput<RustMap, 'literal.string.bytes.raw'>
 	| TailInput<RustMap, 'literal.string.bytes.raw', 'bytes.raw'>
-	| RustMap['nodes']['literal.string.bytes.raw']
+	| NodeInput<RustMap, 'literal.string.bytes.raw'>
 	| BuildInput<RustMap, 'literal.string.c'>
 	| TailInput<RustMap, 'literal.string.c', 'c'>
-	| RustMap['nodes']['literal.string.c']
+	| NodeInput<RustMap, 'literal.string.c'>
 	| BuildInput<RustMap, 'literal.string.c.raw'>
 	| TailInput<RustMap, 'literal.string.c.raw', 'c.raw'>
-	| RustMap['nodes']['literal.string.c.raw']
+	| NodeInput<RustMap, 'literal.string.c.raw'>
 	| BuildInput<RustMap, 'literal.string.raw'>
 	| TailInput<RustMap, 'literal.string.raw', 'string.raw'>
-	| RustMap['nodes']['literal.string.raw']
+	| NodeInput<RustMap, 'literal.string.raw'>
 	| ArmInput<BuildInput<RustMap, 'statement.block'>, statement_block$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.block', 'block'>, statement_block$Slots>
-	| RustMap['nodes']['statement.block']
+	| NodeInput<RustMap, 'statement.block'>
 	| ArmInput<BuildInput<RustMap, 'statement.block.async'>, statement_block_async$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.block.async', 'async'>, statement_block_async$Slots>
-	| RustMap['nodes']['statement.block.async']
+	| NodeInput<RustMap, 'statement.block.async'>
 	| ArmInput<BuildInput<RustMap, 'statement.block.const'>, statement_block_const$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.block.const', 'const'>, statement_block_const$Slots>
-	| RustMap['nodes']['statement.block.const']
+	| NodeInput<RustMap, 'statement.block.const'>
 	| ArmInput<BuildInput<RustMap, 'statement.block.generator'>, statement_block_generator$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.block.generator', 'generator'>, statement_block_generator$Slots>
-	| RustMap['nodes']['statement.block.generator']
+	| NodeInput<RustMap, 'statement.block.generator'>
 	| ArmInput<BuildInput<RustMap, 'statement.block.try'>, statement_block_try$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.block.try', 'try'>, statement_block_try$Slots>
-	| RustMap['nodes']['statement.block.try']
+	| NodeInput<RustMap, 'statement.block.try'>
 	| ArmInput<BuildInput<RustMap, 'statement.block.unsafe'>, statement_block_unsafe$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.block.unsafe', 'unsafe'>, statement_block_unsafe$Slots>
-	| RustMap['nodes']['statement.block.unsafe']
+	| NodeInput<RustMap, 'statement.block.unsafe'>
 	| ArmInput<BuildInput<RustMap, 'statement.break'>, statement_break$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.break', 'break'>, statement_break$Slots>
-	| RustMap['nodes']['statement.break']
+	| NodeInput<RustMap, 'statement.break'>
 	| BuildInput<RustMap, 'statement.continue'>
 	| TailInput<RustMap, 'statement.continue', 'continue'>
-	| RustMap['nodes']['statement.continue']
+	| NodeInput<RustMap, 'statement.continue'>
 	| ArmInput<BuildInput<RustMap, 'statement.if'>, statement_if$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.if', 'if'>, statement_if$Slots>
-	| RustMap['nodes']['statement.if']
+	| NodeInput<RustMap, 'statement.if'>
 	| ArmInput<BuildInput<RustMap, 'statement.loop'>, statement_loop$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.loop', 'loop'>, statement_loop$Slots>
-	| RustMap['nodes']['statement.loop']
+	| NodeInput<RustMap, 'statement.loop'>
 	| ArmInput<BuildInput<RustMap, 'statement.loop.for_each'>, statement_loop_for_each$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.loop.for_each', 'for_each'>, statement_loop_for_each$Slots>
-	| RustMap['nodes']['statement.loop.for_each']
+	| NodeInput<RustMap, 'statement.loop.for_each'>
 	| ArmInput<BuildInput<RustMap, 'statement.loop.while'>, statement_loop_while$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.loop.while', 'while'>, statement_loop_while$Slots>
-	| RustMap['nodes']['statement.loop.while']
+	| NodeInput<RustMap, 'statement.loop.while'>
 	| ArmInput<BuildInput<RustMap, 'statement.match'>, statement_match$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.match', 'match'>, statement_match$Slots>
-	| RustMap['nodes']['statement.match']
+	| NodeInput<RustMap, 'statement.match'>
 	| ArmInput<BuildInput<RustMap, 'statement.return'>, statement_return$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.return', 'return'>, statement_return$Slots>
-	| RustMap['nodes']['statement.return'];
+	| NodeInput<RustMap, 'statement.return'>;
 type _I2 =
 	| 'crate'
 	| 'self'
@@ -504,17 +506,17 @@ type _I2 =
 	| ArmInput<TailInput<RustMap, 'identifier.qualified', 'qualified', 'scoped_identifier'>, identifier_qualified$Slots>
 	| BuildInput<RustMap, 'identifier.simple'>
 	| TailInput<RustMap, 'identifier.simple', 'simple' | 'identifier'>
-	| RustMap['nodes']['identifier.simple'];
+	| NodeInput<RustMap, 'identifier.simple'>;
 type _I3 =
-	| BuildInput<RustMap, 'macro.group.brace'>
-	| TailInput<RustMap, 'macro.group.brace', 'brace'>
-	| RustMap['nodes']['macro.group.brace']
-	| BuildInput<RustMap, 'macro.group.bracket'>
-	| TailInput<RustMap, 'macro.group.bracket', 'bracket'>
-	| RustMap['nodes']['macro.group.bracket']
-	| BuildInput<RustMap, 'macro.group.paren'>
-	| TailInput<RustMap, 'macro.group.paren', 'paren'>
-	| RustMap['nodes']['macro.group.paren'];
+	| ArmInput<BuildInput<RustMap, 'macro.group.brace'>, macro_group_brace$Slots>
+	| ArmInput<TailInput<RustMap, 'macro.group.brace', 'brace'>, macro_group_brace$Slots>
+	| NodeInput<RustMap, 'macro.group.brace'>
+	| ArmInput<BuildInput<RustMap, 'macro.group.bracket'>, macro_group_bracket$Slots>
+	| ArmInput<TailInput<RustMap, 'macro.group.bracket', 'bracket'>, macro_group_bracket$Slots>
+	| NodeInput<RustMap, 'macro.group.bracket'>
+	| ArmInput<BuildInput<RustMap, 'macro.group.paren'>, macro_group_paren$Slots>
+	| ArmInput<TailInput<RustMap, 'macro.group.paren', 'paren'>, macro_group_paren$Slots>
+	| NodeInput<RustMap, 'macro.group.paren'>;
 type _I4 =
 	| Text<RustMap, 'identifier.simple'>
 	| ArmInput<BuildInput<RustMap, 'identifier.qualified', 'scoped_type_identifier'>, identifier_qualified$265$Slots>
@@ -524,29 +526,29 @@ type _I4 =
 	  >
 	| BuildInput<RustMap, 'identifier.simple'>
 	| TailInput<RustMap, 'identifier.simple', 'simple' | 'identifier'>
-	| RustMap['nodes']['identifier.simple']
+	| NodeInput<RustMap, 'identifier.simple'>
 	| ArmInput<BuildInput<RustMap, 'type.expression.function', 'function_type_trait'>, type_expression_function$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'type.expression.function', 'function', 'function_type_trait'>,
 			type_expression_function$Slots
 	  >
-	| RustMap['nodes']['type.expression.function']
+	| NodeInput<RustMap, 'type.expression.function'>
 	| ArmInput<BuildInput<RustMap, 'type.expression.instantiation'>, type_expression_instantiation$Slots>
 	| ArmInput<TailInput<RustMap, 'type.expression.instantiation', 'instantiation'>, type_expression_instantiation$Slots>
-	| RustMap['nodes']['type.expression.instantiation'];
+	| NodeInput<RustMap, 'type.expression.instantiation'>;
 type _I5 =
 	| ArmInput<BuildInput<RustMap, 'declaration.type_parameter'>, declaration_type_parameter$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.type_parameter', 'type_parameter'>, declaration_type_parameter$Slots>
-	| RustMap['nodes']['declaration.type_parameter']
+	| NodeInput<RustMap, 'declaration.type_parameter'>
 	| ArmInput<BuildInput<RustMap, 'declaration.type_parameter.lifetime'>, declaration_type_parameter_lifetime$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'declaration.type_parameter.lifetime', 'lifetime'>,
 			declaration_type_parameter_lifetime$Slots
 	  >
-	| RustMap['nodes']['declaration.type_parameter.lifetime']
+	| NodeInput<RustMap, 'declaration.type_parameter.lifetime'>
 	| ArmInput<BuildInput<RustMap, 'declaration.type_parameter.value'>, declaration_type_parameter_value$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.type_parameter.value', 'value'>, declaration_type_parameter_value$Slots>
-	| RustMap['nodes']['declaration.type_parameter.value'];
+	| NodeInput<RustMap, 'declaration.type_parameter.value'>;
 type _I6 =
 	| '!'
 	| '()'
@@ -588,37 +590,37 @@ type _I6 =
 	  >
 	| BuildInput<RustMap, 'identifier.simple'>
 	| TailInput<RustMap, 'identifier.simple', 'simple' | 'identifier'>
-	| RustMap['nodes']['identifier.simple']
+	| NodeInput<RustMap, 'identifier.simple'>
 	| ArmInput<BuildInput<RustMap, 'type.abstract'>, type_abstract$Slots>
 	| ArmInput<TailInput<RustMap, 'type.abstract', 'abstract'>, type_abstract$Slots>
-	| RustMap['nodes']['type.abstract']
+	| NodeInput<RustMap, 'type.abstract'>
 	| ArmInput<BuildInput<RustMap, 'type.dynamic'>, type_dynamic$Slots>
 	| ArmInput<TailInput<RustMap, 'type.dynamic', 'dynamic'>, type_dynamic$Slots>
-	| RustMap['nodes']['type.dynamic']
+	| NodeInput<RustMap, 'type.dynamic'>
 	| ArmInput<BuildInput<RustMap, 'type.expression.call.macro'>, type_expression_call_macro$Slots>
 	| ArmInput<TailInput<RustMap, 'type.expression.call.macro', 'macro'>, type_expression_call_macro$Slots>
-	| RustMap['nodes']['type.expression.call.macro']
+	| NodeInput<RustMap, 'type.expression.call.macro'>
 	| ArmInput<BuildInput<RustMap, 'type.expression.collection.list'>, type_expression_collection_list$Slots>
 	| ArmInput<TailInput<RustMap, 'type.expression.collection.list', 'list'>, type_expression_collection_list$Slots>
-	| RustMap['nodes']['type.expression.collection.list']
+	| NodeInput<RustMap, 'type.expression.collection.list'>
 	| ArmInput<BuildInput<RustMap, 'type.expression.collection.list.sized'>, type_expression_collection_list_sized$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'type.expression.collection.list.sized', 'sized'>,
 			type_expression_collection_list_sized$Slots
 	  >
-	| RustMap['nodes']['type.expression.collection.list.sized']
+	| NodeInput<RustMap, 'type.expression.collection.list.sized'>
 	| ArmInput<BuildInput<RustMap, 'type.expression.collection.tuple'>, type_expression_collection_tuple$Slots>
 	| ArmInput<TailInput<RustMap, 'type.expression.collection.tuple', 'tuple'>, type_expression_collection_tuple$Slots>
-	| RustMap['nodes']['type.expression.collection.tuple']
+	| NodeInput<RustMap, 'type.expression.collection.tuple'>
 	| ArmInput<BuildInput<RustMap, 'type.expression.function', 'function_type_trait'>, type_expression_function$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'type.expression.function', 'function', 'function_type_trait'>,
 			type_expression_function$Slots
 	  >
-	| RustMap['nodes']['type.expression.function']
+	| NodeInput<RustMap, 'type.expression.function'>
 	| ArmInput<BuildInput<RustMap, 'type.expression.instantiation'>, type_expression_instantiation$Slots>
 	| ArmInput<TailInput<RustMap, 'type.expression.instantiation', 'instantiation'>, type_expression_instantiation$Slots>
-	| RustMap['nodes']['type.expression.instantiation']
+	| NodeInput<RustMap, 'type.expression.instantiation'>
 	| ArmInput<
 			BuildInput<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>,
 			type_expression_parenthesized$365$Slots
@@ -627,21 +629,21 @@ type _I6 =
 			TailInput<RustMap, 'type.expression.parenthesized', 'parenthesized', 'parenthesized_type'>,
 			type_expression_parenthesized$365$Slots
 	  >
-	| RustMap['nodes']['type.expression.parenthesized']
+	| NodeInput<RustMap, 'type.expression.parenthesized'>
 	| ArmInput<BuildInput<RustMap, 'type.expression.reference'>, type_expression_reference$Slots>
 	| ArmInput<TailInput<RustMap, 'type.expression.reference', 'reference'>, type_expression_reference$Slots>
-	| RustMap['nodes']['type.expression.reference']
+	| NodeInput<RustMap, 'type.expression.reference'>
 	| ArmInput<BuildInput<RustMap, 'type.expression.reference.raw'>, type_expression_reference_raw$Slots>
 	| ArmInput<TailInput<RustMap, 'type.expression.reference.raw', 'raw'>, type_expression_reference_raw$Slots>
-	| RustMap['nodes']['type.expression.reference.raw'];
+	| NodeInput<RustMap, 'type.expression.reference.raw'>;
 type _I7 =
 	| Text<RustMap, 'identifier.simple'>
 	| PathInput<RustMap, 'identifier.lifetime'>
 	| TailInput<RustMap, 'identifier.lifetime', 'lifetime'>
-	| RustMap['nodes']['identifier.lifetime']
+	| NodeInput<RustMap, 'identifier.lifetime'>
 	| BuildInput<RustMap, 'identifier.simple'>
 	| TailInput<RustMap, 'identifier.simple', 'simple' | 'identifier'>
-	| RustMap['nodes']['identifier.simple'];
+	| NodeInput<RustMap, 'identifier.simple'>;
 type _I8 =
 	| '()'
 	| 'false'
@@ -656,19 +658,19 @@ type _I8 =
 	| true
 	| ArmInput<BuildInput<RustMap, 'clause.let'>, clause_let$Slots>
 	| ArmInput<TailInput<RustMap, 'clause.let', 'let'>, clause_let$Slots>
-	| RustMap['nodes']['clause.let']
+	| NodeInput<RustMap, 'clause.let'>
 	| ArmInput<BuildInput<RustMap, 'clause.let.chain'>, clause_let_chain$Slots>
 	| ArmInput<TailInput<RustMap, 'clause.let.chain', 'chain'>, clause_let_chain$Slots>
-	| RustMap['nodes']['clause.let.chain']
+	| NodeInput<RustMap, 'clause.let.chain'>
 	| ArmInput<BuildInput<RustMap, 'expression.assignment'>, expression_assignment$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.assignment', 'assignment'>, expression_assignment$Slots>
-	| RustMap['nodes']['expression.assignment']
+	| NodeInput<RustMap, 'expression.assignment'>
 	| ArmInput<BuildInput<RustMap, 'expression.assignment.compound.add'>, expression_assignment_compound_add$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'expression.assignment.compound.add', 'compound.add'>,
 			expression_assignment_compound_add$Slots
 	  >
-	| RustMap['nodes']['expression.assignment.compound.add']
+	| NodeInput<RustMap, 'expression.assignment.compound.add'>
 	| ArmInput<
 			BuildInput<RustMap, 'expression.assignment.compound.bitwise_and'>,
 			expression_assignment_compound_bitwise_and$Slots
@@ -677,7 +679,7 @@ type _I8 =
 			TailInput<RustMap, 'expression.assignment.compound.bitwise_and', 'bitwise_and'>,
 			expression_assignment_compound_bitwise_and$Slots
 	  >
-	| RustMap['nodes']['expression.assignment.compound.bitwise_and']
+	| NodeInput<RustMap, 'expression.assignment.compound.bitwise_and'>
 	| ArmInput<
 			BuildInput<RustMap, 'expression.assignment.compound.bitwise_or'>,
 			expression_assignment_compound_bitwise_or$Slots
@@ -686,7 +688,7 @@ type _I8 =
 			TailInput<RustMap, 'expression.assignment.compound.bitwise_or', 'bitwise_or'>,
 			expression_assignment_compound_bitwise_or$Slots
 	  >
-	| RustMap['nodes']['expression.assignment.compound.bitwise_or']
+	| NodeInput<RustMap, 'expression.assignment.compound.bitwise_or'>
 	| ArmInput<
 			BuildInput<RustMap, 'expression.assignment.compound.bitwise_xor'>,
 			expression_assignment_compound_bitwise_xor$Slots
@@ -695,19 +697,19 @@ type _I8 =
 			TailInput<RustMap, 'expression.assignment.compound.bitwise_xor', 'bitwise_xor'>,
 			expression_assignment_compound_bitwise_xor$Slots
 	  >
-	| RustMap['nodes']['expression.assignment.compound.bitwise_xor']
+	| NodeInput<RustMap, 'expression.assignment.compound.bitwise_xor'>
 	| ArmInput<BuildInput<RustMap, 'expression.assignment.compound.divide'>, expression_assignment_compound_divide$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'expression.assignment.compound.divide', 'compound.divide'>,
 			expression_assignment_compound_divide$Slots
 	  >
-	| RustMap['nodes']['expression.assignment.compound.divide']
+	| NodeInput<RustMap, 'expression.assignment.compound.divide'>
 	| ArmInput<BuildInput<RustMap, 'expression.assignment.compound.modulo'>, expression_assignment_compound_modulo$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'expression.assignment.compound.modulo', 'compound.modulo'>,
 			expression_assignment_compound_modulo$Slots
 	  >
-	| RustMap['nodes']['expression.assignment.compound.modulo']
+	| NodeInput<RustMap, 'expression.assignment.compound.modulo'>
 	| ArmInput<
 			BuildInput<RustMap, 'expression.assignment.compound.multiply'>,
 			expression_assignment_compound_multiply$Slots
@@ -716,7 +718,7 @@ type _I8 =
 			TailInput<RustMap, 'expression.assignment.compound.multiply', 'compound.multiply'>,
 			expression_assignment_compound_multiply$Slots
 	  >
-	| RustMap['nodes']['expression.assignment.compound.multiply']
+	| NodeInput<RustMap, 'expression.assignment.compound.multiply'>
 	| ArmInput<
 			BuildInput<RustMap, 'expression.assignment.compound.shift_left'>,
 			expression_assignment_compound_shift_left$Slots
@@ -725,7 +727,7 @@ type _I8 =
 			TailInput<RustMap, 'expression.assignment.compound.shift_left', 'shift_left'>,
 			expression_assignment_compound_shift_left$Slots
 	  >
-	| RustMap['nodes']['expression.assignment.compound.shift_left']
+	| NodeInput<RustMap, 'expression.assignment.compound.shift_left'>
 	| ArmInput<
 			BuildInput<RustMap, 'expression.assignment.compound.shift_right'>,
 			expression_assignment_compound_shift_right$Slots
@@ -734,7 +736,7 @@ type _I8 =
 			TailInput<RustMap, 'expression.assignment.compound.shift_right', 'shift_right'>,
 			expression_assignment_compound_shift_right$Slots
 	  >
-	| RustMap['nodes']['expression.assignment.compound.shift_right']
+	| NodeInput<RustMap, 'expression.assignment.compound.shift_right'>
 	| ArmInput<
 			BuildInput<RustMap, 'expression.assignment.compound.subtract'>,
 			expression_assignment_compound_subtract$Slots
@@ -743,61 +745,61 @@ type _I8 =
 			TailInput<RustMap, 'expression.assignment.compound.subtract', 'compound.subtract'>,
 			expression_assignment_compound_subtract$Slots
 	  >
-	| RustMap['nodes']['expression.assignment.compound.subtract']
+	| NodeInput<RustMap, 'expression.assignment.compound.subtract'>
 	| ArmInput<BuildInput<RustMap, 'expression.await'>, expression_await$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.await', 'await'>, expression_await$Slots>
-	| RustMap['nodes']['expression.await']
+	| NodeInput<RustMap, 'expression.await'>
 	| ArmInput<BuildInput<RustMap, 'expression.binary.arithmetic.add'>, expression_binary_arithmetic_add$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'expression.binary.arithmetic.add', 'arithmetic.add'>,
 			expression_binary_arithmetic_add$Slots
 	  >
-	| RustMap['nodes']['expression.binary.arithmetic.add']
+	| NodeInput<RustMap, 'expression.binary.arithmetic.add'>
 	| ArmInput<BuildInput<RustMap, 'expression.binary.arithmetic.divide'>, expression_binary_arithmetic_divide$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'expression.binary.arithmetic.divide', 'arithmetic.divide'>,
 			expression_binary_arithmetic_divide$Slots
 	  >
-	| RustMap['nodes']['expression.binary.arithmetic.divide']
+	| NodeInput<RustMap, 'expression.binary.arithmetic.divide'>
 	| ArmInput<BuildInput<RustMap, 'expression.binary.arithmetic.modulo'>, expression_binary_arithmetic_modulo$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'expression.binary.arithmetic.modulo', 'arithmetic.modulo'>,
 			expression_binary_arithmetic_modulo$Slots
 	  >
-	| RustMap['nodes']['expression.binary.arithmetic.modulo']
+	| NodeInput<RustMap, 'expression.binary.arithmetic.modulo'>
 	| ArmInput<BuildInput<RustMap, 'expression.binary.arithmetic.multiply'>, expression_binary_arithmetic_multiply$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'expression.binary.arithmetic.multiply', 'arithmetic.multiply'>,
 			expression_binary_arithmetic_multiply$Slots
 	  >
-	| RustMap['nodes']['expression.binary.arithmetic.multiply']
+	| NodeInput<RustMap, 'expression.binary.arithmetic.multiply'>
 	| ArmInput<BuildInput<RustMap, 'expression.binary.arithmetic.subtract'>, expression_binary_arithmetic_subtract$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'expression.binary.arithmetic.subtract', 'arithmetic.subtract'>,
 			expression_binary_arithmetic_subtract$Slots
 	  >
-	| RustMap['nodes']['expression.binary.arithmetic.subtract']
+	| NodeInput<RustMap, 'expression.binary.arithmetic.subtract'>
 	| ArmInput<BuildInput<RustMap, 'expression.binary.bitwise.and'>, expression_binary_bitwise_and$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.binary.bitwise.and', 'bitwise.and'>, expression_binary_bitwise_and$Slots>
-	| RustMap['nodes']['expression.binary.bitwise.and']
+	| NodeInput<RustMap, 'expression.binary.bitwise.and'>
 	| ArmInput<BuildInput<RustMap, 'expression.binary.bitwise.or'>, expression_binary_bitwise_or$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.binary.bitwise.or', 'bitwise.or'>, expression_binary_bitwise_or$Slots>
-	| RustMap['nodes']['expression.binary.bitwise.or']
+	| NodeInput<RustMap, 'expression.binary.bitwise.or'>
 	| ArmInput<BuildInput<RustMap, 'expression.binary.bitwise.xor'>, expression_binary_bitwise_xor$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.binary.bitwise.xor', 'xor'>, expression_binary_bitwise_xor$Slots>
-	| RustMap['nodes']['expression.binary.bitwise.xor']
+	| NodeInput<RustMap, 'expression.binary.bitwise.xor'>
 	| ArmInput<BuildInput<RustMap, 'expression.binary.comparison.equal'>, expression_binary_comparison_equal$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'expression.binary.comparison.equal', 'equal'>,
 			expression_binary_comparison_equal$Slots
 	  >
-	| RustMap['nodes']['expression.binary.comparison.equal']
+	| NodeInput<RustMap, 'expression.binary.comparison.equal'>
 	| ArmInput<BuildInput<RustMap, 'expression.binary.comparison.greater'>, expression_binary_comparison_greater$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'expression.binary.comparison.greater', 'greater'>,
 			expression_binary_comparison_greater$Slots
 	  >
-	| RustMap['nodes']['expression.binary.comparison.greater']
+	| NodeInput<RustMap, 'expression.binary.comparison.greater'>
 	| ArmInput<
 			BuildInput<RustMap, 'expression.binary.comparison.greater_equal'>,
 			expression_binary_comparison_greater_equal$Slots
@@ -806,10 +808,10 @@ type _I8 =
 			TailInput<RustMap, 'expression.binary.comparison.greater_equal', 'greater_equal'>,
 			expression_binary_comparison_greater_equal$Slots
 	  >
-	| RustMap['nodes']['expression.binary.comparison.greater_equal']
+	| NodeInput<RustMap, 'expression.binary.comparison.greater_equal'>
 	| ArmInput<BuildInput<RustMap, 'expression.binary.comparison.less'>, expression_binary_comparison_less$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.binary.comparison.less', 'less'>, expression_binary_comparison_less$Slots>
-	| RustMap['nodes']['expression.binary.comparison.less']
+	| NodeInput<RustMap, 'expression.binary.comparison.less'>
 	| ArmInput<
 			BuildInput<RustMap, 'expression.binary.comparison.less_equal'>,
 			expression_binary_comparison_less_equal$Slots
@@ -818,7 +820,7 @@ type _I8 =
 			TailInput<RustMap, 'expression.binary.comparison.less_equal', 'less_equal'>,
 			expression_binary_comparison_less_equal$Slots
 	  >
-	| RustMap['nodes']['expression.binary.comparison.less_equal']
+	| NodeInput<RustMap, 'expression.binary.comparison.less_equal'>
 	| ArmInput<
 			BuildInput<RustMap, 'expression.binary.comparison.not_equal'>,
 			expression_binary_comparison_not_equal$Slots
@@ -827,175 +829,175 @@ type _I8 =
 			TailInput<RustMap, 'expression.binary.comparison.not_equal', 'not_equal'>,
 			expression_binary_comparison_not_equal$Slots
 	  >
-	| RustMap['nodes']['expression.binary.comparison.not_equal']
+	| NodeInput<RustMap, 'expression.binary.comparison.not_equal'>
 	| ArmInput<BuildInput<RustMap, 'expression.binary.logical.and'>, expression_binary_logical_and$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.binary.logical.and', 'logical.and'>, expression_binary_logical_and$Slots>
-	| RustMap['nodes']['expression.binary.logical.and']
+	| NodeInput<RustMap, 'expression.binary.logical.and'>
 	| ArmInput<BuildInput<RustMap, 'expression.binary.logical.or'>, expression_binary_logical_or$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.binary.logical.or', 'logical.or'>, expression_binary_logical_or$Slots>
-	| RustMap['nodes']['expression.binary.logical.or']
+	| NodeInput<RustMap, 'expression.binary.logical.or'>
 	| ArmInput<BuildInput<RustMap, 'expression.binary.shift.left'>, expression_binary_shift_left$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.binary.shift.left', 'left'>, expression_binary_shift_left$Slots>
-	| RustMap['nodes']['expression.binary.shift.left']
+	| NodeInput<RustMap, 'expression.binary.shift.left'>
 	| ArmInput<BuildInput<RustMap, 'expression.binary.shift.right'>, expression_binary_shift_right$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.binary.shift.right', 'right'>, expression_binary_shift_right$Slots>
-	| RustMap['nodes']['expression.binary.shift.right']
+	| NodeInput<RustMap, 'expression.binary.shift.right'>
 	| ArmInput<BuildInput<RustMap, 'expression.call'>, expression_call$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.call', 'call'>, expression_call$Slots>
-	| RustMap['nodes']['expression.call']
+	| NodeInput<RustMap, 'expression.call'>
 	| ArmInput<BuildInput<RustMap, 'expression.call.macro'>, expression_call_macro$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.call.macro', 'macro'>, expression_call_macro$Slots>
-	| RustMap['nodes']['expression.call.macro']
+	| NodeInput<RustMap, 'expression.call.macro'>
 	| ArmInput<BuildInput<RustMap, 'expression.call.member'>, expression_call_member$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.call.member', 'call.member'>, expression_call_member$Slots>
-	| RustMap['nodes']['expression.call.member']
+	| NodeInput<RustMap, 'expression.call.member'>
 	| ArmInput<BuildInput<RustMap, 'expression.call.qualified'>, expression_call_qualified$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.call.qualified', 'call.qualified'>, expression_call_qualified$Slots>
-	| RustMap['nodes']['expression.call.qualified']
+	| NodeInput<RustMap, 'expression.call.qualified'>
 	| ArmInput<BuildInput<RustMap, 'expression.cast.conversion'>, expression_cast_conversion$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.cast.conversion', 'conversion'>, expression_cast_conversion$Slots>
-	| RustMap['nodes']['expression.cast.conversion']
+	| NodeInput<RustMap, 'expression.cast.conversion'>
 	| ArmInput<BuildInput<RustMap, 'expression.collection.list'>, expression_collection_list$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.collection.list', 'list'>, expression_collection_list$Slots>
-	| RustMap['nodes']['expression.collection.list']
+	| NodeInput<RustMap, 'expression.collection.list'>
 	| ArmInput<BuildInput<RustMap, 'expression.collection.list.repeat'>, expression_collection_list_repeat$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.collection.list.repeat', 'repeat'>, expression_collection_list_repeat$Slots>
-	| RustMap['nodes']['expression.collection.list.repeat']
+	| NodeInput<RustMap, 'expression.collection.list.repeat'>
 	| ArmInput<BuildInput<RustMap, 'expression.collection.struct'>, expression_collection_struct$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.collection.struct', 'struct'>, expression_collection_struct$Slots>
-	| RustMap['nodes']['expression.collection.struct']
+	| NodeInput<RustMap, 'expression.collection.struct'>
 	| ArmInput<BuildInput<RustMap, 'expression.collection.tuple'>, expression_collection_tuple$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.collection.tuple', 'tuple'>, expression_collection_tuple$Slots>
-	| RustMap['nodes']['expression.collection.tuple']
+	| NodeInput<RustMap, 'expression.collection.tuple'>
 	| ArmInput<BuildInput<RustMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
-	| RustMap['nodes']['expression.instantiation']
+	| NodeInput<RustMap, 'expression.instantiation'>
 	| ArmInput<BuildInput<RustMap, 'expression.lambda'>, expression_lambda$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
-	| RustMap['nodes']['expression.lambda']
+	| NodeInput<RustMap, 'expression.lambda'>
 	| ArmInput<BuildInput<RustMap, 'expression.member'>, expression_member$Slots>
-	| RustMap['nodes']['expression.member']
+	| NodeInput<RustMap, 'expression.member'>
 	| ArmInput<BuildInput<RustMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
-	| RustMap['nodes']['expression.parenthesized']
+	| NodeInput<RustMap, 'expression.parenthesized'>
 	| ArmInput<BuildInput<RustMap, 'expression.propagate'>, expression_propagate$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.propagate', 'propagate'>, expression_propagate$Slots>
-	| RustMap['nodes']['expression.propagate']
+	| NodeInput<RustMap, 'expression.propagate'>
 	| ArmInput<BuildInput<RustMap, 'expression.range.exclusive'>, expression_range_exclusive$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.range.exclusive', 'exclusive'>, expression_range_exclusive$Slots>
-	| RustMap['nodes']['expression.range.exclusive']
+	| NodeInput<RustMap, 'expression.range.exclusive'>
 	| ArmInput<BuildInput<RustMap, 'expression.range.inclusive'>, expression_range_inclusive$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.range.inclusive', 'inclusive'>, expression_range_inclusive$Slots>
-	| RustMap['nodes']['expression.range.inclusive']
+	| NodeInput<RustMap, 'expression.range.inclusive'>
 	| ArmInput<BuildInput<RustMap, 'expression.range.inclusive.legacy'>, expression_range_inclusive_legacy$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.range.inclusive.legacy', 'legacy'>, expression_range_inclusive_legacy$Slots>
-	| RustMap['nodes']['expression.range.inclusive.legacy']
+	| NodeInput<RustMap, 'expression.range.inclusive.legacy'>
 	| ArmInput<BuildInput<RustMap, 'expression.reference'>, expression_reference$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.reference', 'reference'>, expression_reference$Slots>
-	| RustMap['nodes']['expression.reference']
+	| NodeInput<RustMap, 'expression.reference'>
 	| ArmInput<BuildInput<RustMap, 'expression.subscript'>, expression_subscript$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
-	| RustMap['nodes']['expression.subscript']
+	| NodeInput<RustMap, 'expression.subscript'>
 	| ArmInput<BuildInput<RustMap, 'expression.unary.deref'>, expression_unary_deref$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.unary.deref', 'deref'>, expression_unary_deref$Slots>
-	| RustMap['nodes']['expression.unary.deref']
+	| NodeInput<RustMap, 'expression.unary.deref'>
 	| ArmInput<BuildInput<RustMap, 'expression.unary.negation'>, expression_unary_negation$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.unary.negation', 'negation'>, expression_unary_negation$Slots>
-	| RustMap['nodes']['expression.unary.negation']
+	| NodeInput<RustMap, 'expression.unary.negation'>
 	| ArmInput<BuildInput<RustMap, 'expression.unary.not'>, expression_unary_not$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.unary.not', 'not'>, expression_unary_not$Slots>
-	| RustMap['nodes']['expression.unary.not']
+	| NodeInput<RustMap, 'expression.unary.not'>
 	| ArmInput<BuildInput<RustMap, 'expression.yield'>, expression_yield$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.yield', 'yield'>, expression_yield$Slots>
-	| RustMap['nodes']['expression.yield']
+	| NodeInput<RustMap, 'expression.yield'>
 	| ArmInput<BuildInput<RustMap, 'identifier.qualified', 'scoped_identifier'>, identifier_qualified$Slots>
 	| BuildInput<RustMap, 'identifier.simple'>
 	| TailInput<RustMap, 'identifier.simple', 'simple' | 'identifier'>
-	| RustMap['nodes']['identifier.simple']
+	| NodeInput<RustMap, 'identifier.simple'>
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
-	| RustMap['nodes']['literal.boolean.false']
+	| NodeInput<RustMap, 'literal.boolean.false'>
 	| BuildInput<RustMap, 'literal.boolean.true'>
 	| TailInput<RustMap, 'literal.boolean.true', 'true'>
-	| RustMap['nodes']['literal.boolean.true']
-	| BuildInput<RustMap, 'literal.character'>
-	| TailInput<RustMap, 'literal.character', 'character'>
-	| RustMap['nodes']['literal.character']
+	| NodeInput<RustMap, 'literal.boolean.true'>
+	| ArmInput<BuildInput<RustMap, 'literal.character'>, literal_character$Slots>
+	| ArmInput<TailInput<RustMap, 'literal.character', 'character'>, literal_character$Slots>
+	| NodeInput<RustMap, 'literal.character'>
 	| BuildInput<RustMap, 'literal.number.float'>
 	| TailInput<RustMap, 'literal.number.float', 'float'>
-	| RustMap['nodes']['literal.number.float']
+	| NodeInput<RustMap, 'literal.number.float'>
 	| BuildInput<RustMap, 'literal.number.integer'>
 	| TailInput<RustMap, 'literal.number.integer', 'integer'>
-	| RustMap['nodes']['literal.number.integer']
+	| NodeInput<RustMap, 'literal.number.integer'>
 	| BuildInput<RustMap, 'literal.number.integer.binary'>
 	| TailInput<RustMap, 'literal.number.integer.binary', 'binary'>
-	| RustMap['nodes']['literal.number.integer.binary']
+	| NodeInput<RustMap, 'literal.number.integer.binary'>
 	| BuildInput<RustMap, 'literal.number.integer.hex'>
 	| TailInput<RustMap, 'literal.number.integer.hex', 'hex'>
-	| RustMap['nodes']['literal.number.integer.hex']
+	| NodeInput<RustMap, 'literal.number.integer.hex'>
 	| BuildInput<RustMap, 'literal.number.integer.octal'>
 	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
-	| RustMap['nodes']['literal.number.integer.octal']
+	| NodeInput<RustMap, 'literal.number.integer.octal'>
 	| BuildInput<RustMap, 'literal.string'>
 	| TailInput<RustMap, 'literal.string', 'string'>
-	| RustMap['nodes']['literal.string']
+	| NodeInput<RustMap, 'literal.string'>
 	| BuildInput<RustMap, 'literal.string.bytes'>
 	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
-	| RustMap['nodes']['literal.string.bytes']
+	| NodeInput<RustMap, 'literal.string.bytes'>
 	| BuildInput<RustMap, 'literal.string.bytes.raw'>
 	| TailInput<RustMap, 'literal.string.bytes.raw', 'bytes.raw'>
-	| RustMap['nodes']['literal.string.bytes.raw']
+	| NodeInput<RustMap, 'literal.string.bytes.raw'>
 	| BuildInput<RustMap, 'literal.string.c'>
 	| TailInput<RustMap, 'literal.string.c', 'c'>
-	| RustMap['nodes']['literal.string.c']
+	| NodeInput<RustMap, 'literal.string.c'>
 	| BuildInput<RustMap, 'literal.string.c.raw'>
 	| TailInput<RustMap, 'literal.string.c.raw', 'c.raw'>
-	| RustMap['nodes']['literal.string.c.raw']
+	| NodeInput<RustMap, 'literal.string.c.raw'>
 	| BuildInput<RustMap, 'literal.string.raw'>
 	| TailInput<RustMap, 'literal.string.raw', 'string.raw'>
-	| RustMap['nodes']['literal.string.raw']
+	| NodeInput<RustMap, 'literal.string.raw'>
 	| ArmInput<BuildInput<RustMap, 'statement.block'>, statement_block$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.block', 'block'>, statement_block$Slots>
-	| RustMap['nodes']['statement.block']
+	| NodeInput<RustMap, 'statement.block'>
 	| ArmInput<BuildInput<RustMap, 'statement.block.async'>, statement_block_async$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.block.async', 'async'>, statement_block_async$Slots>
-	| RustMap['nodes']['statement.block.async']
+	| NodeInput<RustMap, 'statement.block.async'>
 	| ArmInput<BuildInput<RustMap, 'statement.block.const'>, statement_block_const$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.block.const', 'const'>, statement_block_const$Slots>
-	| RustMap['nodes']['statement.block.const']
+	| NodeInput<RustMap, 'statement.block.const'>
 	| ArmInput<BuildInput<RustMap, 'statement.block.generator'>, statement_block_generator$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.block.generator', 'generator'>, statement_block_generator$Slots>
-	| RustMap['nodes']['statement.block.generator']
+	| NodeInput<RustMap, 'statement.block.generator'>
 	| ArmInput<BuildInput<RustMap, 'statement.block.try'>, statement_block_try$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.block.try', 'try'>, statement_block_try$Slots>
-	| RustMap['nodes']['statement.block.try']
+	| NodeInput<RustMap, 'statement.block.try'>
 	| ArmInput<BuildInput<RustMap, 'statement.block.unsafe'>, statement_block_unsafe$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.block.unsafe', 'unsafe'>, statement_block_unsafe$Slots>
-	| RustMap['nodes']['statement.block.unsafe']
+	| NodeInput<RustMap, 'statement.block.unsafe'>
 	| ArmInput<BuildInput<RustMap, 'statement.break'>, statement_break$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.break', 'break'>, statement_break$Slots>
-	| RustMap['nodes']['statement.break']
+	| NodeInput<RustMap, 'statement.break'>
 	| BuildInput<RustMap, 'statement.continue'>
 	| TailInput<RustMap, 'statement.continue', 'continue'>
-	| RustMap['nodes']['statement.continue']
+	| NodeInput<RustMap, 'statement.continue'>
 	| ArmInput<BuildInput<RustMap, 'statement.if'>, statement_if$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.if', 'if'>, statement_if$Slots>
-	| RustMap['nodes']['statement.if']
+	| NodeInput<RustMap, 'statement.if'>
 	| ArmInput<BuildInput<RustMap, 'statement.loop'>, statement_loop$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.loop', 'loop'>, statement_loop$Slots>
-	| RustMap['nodes']['statement.loop']
+	| NodeInput<RustMap, 'statement.loop'>
 	| ArmInput<BuildInput<RustMap, 'statement.loop.for_each'>, statement_loop_for_each$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.loop.for_each', 'for_each'>, statement_loop_for_each$Slots>
-	| RustMap['nodes']['statement.loop.for_each']
+	| NodeInput<RustMap, 'statement.loop.for_each'>
 	| ArmInput<BuildInput<RustMap, 'statement.loop.while'>, statement_loop_while$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.loop.while', 'while'>, statement_loop_while$Slots>
-	| RustMap['nodes']['statement.loop.while']
+	| NodeInput<RustMap, 'statement.loop.while'>
 	| ArmInput<BuildInput<RustMap, 'statement.match'>, statement_match$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.match', 'match'>, statement_match$Slots>
-	| RustMap['nodes']['statement.match']
+	| NodeInput<RustMap, 'statement.match'>
 	| ArmInput<BuildInput<RustMap, 'statement.return'>, statement_return$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.return', 'return'>, statement_return$Slots>
-	| RustMap['nodes']['statement.return'];
+	| NodeInput<RustMap, 'statement.return'>;
 type _I9 =
 	| '..'
 	| '_'
@@ -1012,103 +1014,103 @@ type _I9 =
 	| ArmInput<TailInput<RustMap, 'identifier.qualified', 'qualified', 'scoped_identifier'>, identifier_qualified$Slots>
 	| BuildInput<RustMap, 'identifier.simple'>
 	| TailInput<RustMap, 'identifier.simple', 'simple' | 'identifier'>
-	| RustMap['nodes']['identifier.simple']
+	| NodeInput<RustMap, 'identifier.simple'>
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
-	| RustMap['nodes']['literal.boolean.false']
+	| NodeInput<RustMap, 'literal.boolean.false'>
 	| BuildInput<RustMap, 'literal.boolean.true'>
 	| TailInput<RustMap, 'literal.boolean.true', 'true'>
-	| RustMap['nodes']['literal.boolean.true']
-	| BuildInput<RustMap, 'literal.character'>
-	| TailInput<RustMap, 'literal.character', 'character'>
-	| RustMap['nodes']['literal.character']
+	| NodeInput<RustMap, 'literal.boolean.true'>
+	| ArmInput<BuildInput<RustMap, 'literal.character'>, literal_character$Slots>
+	| ArmInput<TailInput<RustMap, 'literal.character', 'character'>, literal_character$Slots>
+	| NodeInput<RustMap, 'literal.character'>
 	| BuildInput<RustMap, 'literal.number.float'>
 	| TailInput<RustMap, 'literal.number.float', 'float'>
-	| RustMap['nodes']['literal.number.float']
+	| NodeInput<RustMap, 'literal.number.float'>
 	| BuildInput<RustMap, 'literal.number.integer'>
 	| TailInput<RustMap, 'literal.number.integer', 'integer'>
-	| RustMap['nodes']['literal.number.integer']
+	| NodeInput<RustMap, 'literal.number.integer'>
 	| BuildInput<RustMap, 'literal.number.integer.binary'>
 	| TailInput<RustMap, 'literal.number.integer.binary', 'binary'>
-	| RustMap['nodes']['literal.number.integer.binary']
+	| NodeInput<RustMap, 'literal.number.integer.binary'>
 	| BuildInput<RustMap, 'literal.number.integer.hex'>
 	| TailInput<RustMap, 'literal.number.integer.hex', 'hex'>
-	| RustMap['nodes']['literal.number.integer.hex']
+	| NodeInput<RustMap, 'literal.number.integer.hex'>
 	| BuildInput<RustMap, 'literal.number.integer.octal'>
 	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
-	| RustMap['nodes']['literal.number.integer.octal']
+	| NodeInput<RustMap, 'literal.number.integer.octal'>
 	| BuildInput<RustMap, 'literal.number.negative'>
 	| TailInput<RustMap, 'literal.number.negative', 'negative'>
-	| RustMap['nodes']['literal.number.negative']
+	| NodeInput<RustMap, 'literal.number.negative'>
 	| BuildInput<RustMap, 'literal.string'>
 	| TailInput<RustMap, 'literal.string', 'string'>
-	| RustMap['nodes']['literal.string']
+	| NodeInput<RustMap, 'literal.string'>
 	| BuildInput<RustMap, 'literal.string.bytes'>
 	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
-	| RustMap['nodes']['literal.string.bytes']
+	| NodeInput<RustMap, 'literal.string.bytes'>
 	| BuildInput<RustMap, 'literal.string.bytes.raw'>
 	| TailInput<RustMap, 'literal.string.bytes.raw', 'bytes.raw'>
-	| RustMap['nodes']['literal.string.bytes.raw']
+	| NodeInput<RustMap, 'literal.string.bytes.raw'>
 	| BuildInput<RustMap, 'literal.string.c'>
 	| TailInput<RustMap, 'literal.string.c', 'c'>
-	| RustMap['nodes']['literal.string.c']
+	| NodeInput<RustMap, 'literal.string.c'>
 	| BuildInput<RustMap, 'literal.string.c.raw'>
 	| TailInput<RustMap, 'literal.string.c.raw', 'c.raw'>
-	| RustMap['nodes']['literal.string.c.raw']
+	| NodeInput<RustMap, 'literal.string.c.raw'>
 	| BuildInput<RustMap, 'literal.string.raw'>
 	| TailInput<RustMap, 'literal.string.raw', 'string.raw'>
-	| RustMap['nodes']['literal.string.raw']
+	| NodeInput<RustMap, 'literal.string.raw'>
 	| ArmInput<BuildInput<RustMap, 'pattern.declaration.variable'>, pattern_declaration_variable$Slots>
 	| ArmInput<TailInput<RustMap, 'pattern.declaration.variable', 'variable'>, pattern_declaration_variable$Slots>
-	| RustMap['nodes']['pattern.declaration.variable']
+	| NodeInput<RustMap, 'pattern.declaration.variable'>
 	| ArmInput<BuildInput<RustMap, 'pattern.expression.binary.logical.or'>, pattern_expression_binary_logical_or$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'pattern.expression.binary.logical.or', 'or'>,
 			pattern_expression_binary_logical_or$Slots
 	  >
-	| RustMap['nodes']['pattern.expression.binary.logical.or']
+	| NodeInput<RustMap, 'pattern.expression.binary.logical.or'>
 	| ArmInput<BuildInput<RustMap, 'pattern.expression.call.construct'>, pattern_expression_call_construct$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'pattern.expression.call.construct', 'construct'>,
 			pattern_expression_call_construct$Slots
 	  >
-	| RustMap['nodes']['pattern.expression.call.construct']
+	| NodeInput<RustMap, 'pattern.expression.call.construct'>
 	| ArmInput<BuildInput<RustMap, 'pattern.expression.call.macro'>, pattern_expression_call_macro$Slots>
 	| ArmInput<TailInput<RustMap, 'pattern.expression.call.macro', 'macro'>, pattern_expression_call_macro$Slots>
-	| RustMap['nodes']['pattern.expression.call.macro']
+	| NodeInput<RustMap, 'pattern.expression.call.macro'>
 	| ArmInput<BuildInput<RustMap, 'pattern.expression.collection.list'>, pattern_expression_collection_list$Slots>
 	| ArmInput<TailInput<RustMap, 'pattern.expression.collection.list', 'list'>, pattern_expression_collection_list$Slots>
-	| RustMap['nodes']['pattern.expression.collection.list']
+	| NodeInput<RustMap, 'pattern.expression.collection.list'>
 	| ArmInput<BuildInput<RustMap, 'pattern.expression.collection.tuple'>, pattern_expression_collection_tuple$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'pattern.expression.collection.tuple', 'tuple'>,
 			pattern_expression_collection_tuple$Slots
 	  >
-	| RustMap['nodes']['pattern.expression.collection.tuple']
+	| NodeInput<RustMap, 'pattern.expression.collection.tuple'>
 	| ArmInput<BuildInput<RustMap, 'pattern.expression.instantiation'>, pattern_expression_instantiation$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'pattern.expression.instantiation', 'instantiation'>,
 			pattern_expression_instantiation$Slots
 	  >
-	| RustMap['nodes']['pattern.expression.instantiation']
+	| NodeInput<RustMap, 'pattern.expression.instantiation'>
 	| ArmInput<BuildInput<RustMap, 'pattern.expression.parenthesized'>, pattern_expression_parenthesized$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'pattern.expression.parenthesized', 'parenthesized'>,
 			pattern_expression_parenthesized$Slots
 	  >
-	| RustMap['nodes']['pattern.expression.parenthesized']
+	| NodeInput<RustMap, 'pattern.expression.parenthesized'>
 	| ArmInput<BuildInput<RustMap, 'pattern.expression.range.exclusive'>, pattern_expression_range_exclusive$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'pattern.expression.range.exclusive', 'exclusive'>,
 			pattern_expression_range_exclusive$Slots
 	  >
-	| RustMap['nodes']['pattern.expression.range.exclusive']
+	| NodeInput<RustMap, 'pattern.expression.range.exclusive'>
 	| ArmInput<BuildInput<RustMap, 'pattern.expression.range.inclusive'>, pattern_expression_range_inclusive$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'pattern.expression.range.inclusive', 'inclusive'>,
 			pattern_expression_range_inclusive$Slots
 	  >
-	| RustMap['nodes']['pattern.expression.range.inclusive']
+	| NodeInput<RustMap, 'pattern.expression.range.inclusive'>
 	| ArmInput<
 			BuildInput<RustMap, 'pattern.expression.range.inclusive.legacy'>,
 			pattern_expression_range_inclusive_legacy$Slots
@@ -1117,13 +1119,13 @@ type _I9 =
 			TailInput<RustMap, 'pattern.expression.range.inclusive.legacy', 'legacy'>,
 			pattern_expression_range_inclusive_legacy$Slots
 	  >
-	| RustMap['nodes']['pattern.expression.range.inclusive.legacy']
+	| NodeInput<RustMap, 'pattern.expression.range.inclusive.legacy'>
 	| ArmInput<BuildInput<RustMap, 'pattern.expression.reference'>, pattern_expression_reference$Slots>
 	| ArmInput<TailInput<RustMap, 'pattern.expression.reference', 'reference'>, pattern_expression_reference$Slots>
-	| RustMap['nodes']['pattern.expression.reference']
+	| NodeInput<RustMap, 'pattern.expression.reference'>
 	| ArmInput<BuildInput<RustMap, 'pattern.statement.block.const'>, pattern_statement_block_const$Slots>
 	| ArmInput<TailInput<RustMap, 'pattern.statement.block.const', 'const'>, pattern_statement_block_const$Slots>
-	| RustMap['nodes']['pattern.statement.block.const'];
+	| NodeInput<RustMap, 'pattern.statement.block.const'>;
 type _I10 =
 	| '()'
 	| 'false'
@@ -1138,31 +1140,31 @@ type _I10 =
 	| true
 	| ArmInput<BuildInput<RustMap, 'statement.block'>, statement_block$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.block', 'block'>, statement_block$Slots>
-	| RustMap['nodes']['statement.block']
+	| NodeInput<RustMap, 'statement.block'>
 	| ArmInput<BuildInput<RustMap, 'statement.block.const'>, statement_block_const$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.block.const', 'const'>, statement_block_const$Slots>
-	| RustMap['nodes']['statement.block.const']
+	| NodeInput<RustMap, 'statement.block.const'>
 	| ArmInput<BuildInput<RustMap, 'statement.block.try'>, statement_block_try$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.block.try', 'try'>, statement_block_try$Slots>
-	| RustMap['nodes']['statement.block.try']
+	| NodeInput<RustMap, 'statement.block.try'>
 	| ArmInput<BuildInput<RustMap, 'statement.block.unsafe'>, statement_block_unsafe$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.block.unsafe', 'unsafe'>, statement_block_unsafe$Slots>
-	| RustMap['nodes']['statement.block.unsafe']
+	| NodeInput<RustMap, 'statement.block.unsafe'>
 	| ArmInput<BuildInput<RustMap, 'statement.if'>, statement_if$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.if', 'if'>, statement_if$Slots>
-	| RustMap['nodes']['statement.if']
+	| NodeInput<RustMap, 'statement.if'>
 	| ArmInput<BuildInput<RustMap, 'statement.loop'>, statement_loop$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.loop', 'loop'>, statement_loop$Slots>
-	| RustMap['nodes']['statement.loop']
+	| NodeInput<RustMap, 'statement.loop'>
 	| ArmInput<BuildInput<RustMap, 'statement.loop.for_each'>, statement_loop_for_each$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.loop.for_each', 'for_each'>, statement_loop_for_each$Slots>
-	| RustMap['nodes']['statement.loop.for_each']
+	| NodeInput<RustMap, 'statement.loop.for_each'>
 	| ArmInput<BuildInput<RustMap, 'statement.loop.while'>, statement_loop_while$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.loop.while', 'while'>, statement_loop_while$Slots>
-	| RustMap['nodes']['statement.loop.while']
+	| NodeInput<RustMap, 'statement.loop.while'>
 	| ArmInput<BuildInput<RustMap, 'statement.match'>, statement_match$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.match', 'match'>, statement_match$Slots>
-	| RustMap['nodes']['statement.match']
+	| NodeInput<RustMap, 'statement.match'>
 	| {
 			readonly $path: 'literal.boolean.false';
 			readonly $value: false;
@@ -1202,24 +1204,24 @@ type _I11 =
 	| Text<RustMap, 'identifier.simple'>
 	| ArmInput<BuildInput<RustMap, 'clause.import.list'>, clause_import_list$Slots>
 	| ArmInput<TailInput<RustMap, 'clause.import.list', 'list'>, clause_import_list$Slots>
-	| RustMap['nodes']['clause.import.list']
+	| NodeInput<RustMap, 'clause.import.list'>
 	| ArmInput<BuildInput<RustMap, 'clause.import.list.scoped'>, clause_import_list_scoped$Slots>
 	| ArmInput<TailInput<RustMap, 'clause.import.list.scoped', 'scoped'>, clause_import_list_scoped$Slots>
-	| RustMap['nodes']['clause.import.list.scoped']
+	| NodeInput<RustMap, 'clause.import.list.scoped'>
 	| ArmInput<BuildInput<RustMap, 'clause.import.wildcard'>, clause_import_wildcard$Slots>
 	| ArmInput<TailInput<RustMap, 'clause.import.wildcard', 'wildcard'>, clause_import_wildcard$Slots>
-	| RustMap['nodes']['clause.import.wildcard']
+	| NodeInput<RustMap, 'clause.import.wildcard'>
 	| ArmInput<BuildInput<RustMap, 'declaration.import.specifier'>, declaration_import_specifier$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.import.specifier', 'specifier'>, declaration_import_specifier$Slots>
-	| RustMap['nodes']['declaration.import.specifier']
+	| NodeInput<RustMap, 'declaration.import.specifier'>
 	| ArmInput<BuildInput<RustMap, 'identifier.qualified', 'scoped_identifier'>, identifier_qualified$Slots>
 	| ArmInput<TailInput<RustMap, 'identifier.qualified', 'qualified', 'scoped_identifier'>, identifier_qualified$Slots>
 	| BuildInput<RustMap, 'identifier.simple'>
 	| TailInput<RustMap, 'identifier.simple', 'simple' | 'identifier'>
-	| RustMap['nodes']['identifier.simple'];
+	| NodeInput<RustMap, 'identifier.simple'>;
 type _I12 =
 	| ArmInput<PathInput<RustMap, 'clause.import.list'>, clause_import_list$Slots>
-	| RustMap['nodes']['clause.import.list'];
+	| NodeInput<RustMap, 'clause.import.list'>;
 type _I13 =
 	| '()'
 	| 'false'
@@ -1234,16 +1236,16 @@ type _I13 =
 	| true
 	| ArmInput<BuildInput<RustMap, 'clause.let'>, clause_let$Slots>
 	| ArmInput<TailInput<RustMap, 'clause.let', 'let'>, clause_let$Slots>
-	| RustMap['nodes']['clause.let']
+	| NodeInput<RustMap, 'clause.let'>
 	| ArmInput<BuildInput<RustMap, 'expression.assignment'>, expression_assignment$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.assignment', 'assignment'>, expression_assignment$Slots>
-	| RustMap['nodes']['expression.assignment']
+	| NodeInput<RustMap, 'expression.assignment'>
 	| ArmInput<BuildInput<RustMap, 'expression.assignment.compound.add'>, expression_assignment_compound_add$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'expression.assignment.compound.add', 'compound.add'>,
 			expression_assignment_compound_add$Slots
 	  >
-	| RustMap['nodes']['expression.assignment.compound.add']
+	| NodeInput<RustMap, 'expression.assignment.compound.add'>
 	| ArmInput<
 			BuildInput<RustMap, 'expression.assignment.compound.bitwise_and'>,
 			expression_assignment_compound_bitwise_and$Slots
@@ -1252,7 +1254,7 @@ type _I13 =
 			TailInput<RustMap, 'expression.assignment.compound.bitwise_and', 'bitwise_and'>,
 			expression_assignment_compound_bitwise_and$Slots
 	  >
-	| RustMap['nodes']['expression.assignment.compound.bitwise_and']
+	| NodeInput<RustMap, 'expression.assignment.compound.bitwise_and'>
 	| ArmInput<
 			BuildInput<RustMap, 'expression.assignment.compound.bitwise_or'>,
 			expression_assignment_compound_bitwise_or$Slots
@@ -1261,7 +1263,7 @@ type _I13 =
 			TailInput<RustMap, 'expression.assignment.compound.bitwise_or', 'bitwise_or'>,
 			expression_assignment_compound_bitwise_or$Slots
 	  >
-	| RustMap['nodes']['expression.assignment.compound.bitwise_or']
+	| NodeInput<RustMap, 'expression.assignment.compound.bitwise_or'>
 	| ArmInput<
 			BuildInput<RustMap, 'expression.assignment.compound.bitwise_xor'>,
 			expression_assignment_compound_bitwise_xor$Slots
@@ -1270,19 +1272,19 @@ type _I13 =
 			TailInput<RustMap, 'expression.assignment.compound.bitwise_xor', 'bitwise_xor'>,
 			expression_assignment_compound_bitwise_xor$Slots
 	  >
-	| RustMap['nodes']['expression.assignment.compound.bitwise_xor']
+	| NodeInput<RustMap, 'expression.assignment.compound.bitwise_xor'>
 	| ArmInput<BuildInput<RustMap, 'expression.assignment.compound.divide'>, expression_assignment_compound_divide$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'expression.assignment.compound.divide', 'compound.divide'>,
 			expression_assignment_compound_divide$Slots
 	  >
-	| RustMap['nodes']['expression.assignment.compound.divide']
+	| NodeInput<RustMap, 'expression.assignment.compound.divide'>
 	| ArmInput<BuildInput<RustMap, 'expression.assignment.compound.modulo'>, expression_assignment_compound_modulo$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'expression.assignment.compound.modulo', 'compound.modulo'>,
 			expression_assignment_compound_modulo$Slots
 	  >
-	| RustMap['nodes']['expression.assignment.compound.modulo']
+	| NodeInput<RustMap, 'expression.assignment.compound.modulo'>
 	| ArmInput<
 			BuildInput<RustMap, 'expression.assignment.compound.multiply'>,
 			expression_assignment_compound_multiply$Slots
@@ -1291,7 +1293,7 @@ type _I13 =
 			TailInput<RustMap, 'expression.assignment.compound.multiply', 'compound.multiply'>,
 			expression_assignment_compound_multiply$Slots
 	  >
-	| RustMap['nodes']['expression.assignment.compound.multiply']
+	| NodeInput<RustMap, 'expression.assignment.compound.multiply'>
 	| ArmInput<
 			BuildInput<RustMap, 'expression.assignment.compound.shift_left'>,
 			expression_assignment_compound_shift_left$Slots
@@ -1300,7 +1302,7 @@ type _I13 =
 			TailInput<RustMap, 'expression.assignment.compound.shift_left', 'shift_left'>,
 			expression_assignment_compound_shift_left$Slots
 	  >
-	| RustMap['nodes']['expression.assignment.compound.shift_left']
+	| NodeInput<RustMap, 'expression.assignment.compound.shift_left'>
 	| ArmInput<
 			BuildInput<RustMap, 'expression.assignment.compound.shift_right'>,
 			expression_assignment_compound_shift_right$Slots
@@ -1309,7 +1311,7 @@ type _I13 =
 			TailInput<RustMap, 'expression.assignment.compound.shift_right', 'shift_right'>,
 			expression_assignment_compound_shift_right$Slots
 	  >
-	| RustMap['nodes']['expression.assignment.compound.shift_right']
+	| NodeInput<RustMap, 'expression.assignment.compound.shift_right'>
 	| ArmInput<
 			BuildInput<RustMap, 'expression.assignment.compound.subtract'>,
 			expression_assignment_compound_subtract$Slots
@@ -1318,61 +1320,61 @@ type _I13 =
 			TailInput<RustMap, 'expression.assignment.compound.subtract', 'compound.subtract'>,
 			expression_assignment_compound_subtract$Slots
 	  >
-	| RustMap['nodes']['expression.assignment.compound.subtract']
+	| NodeInput<RustMap, 'expression.assignment.compound.subtract'>
 	| ArmInput<BuildInput<RustMap, 'expression.await'>, expression_await$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.await', 'await'>, expression_await$Slots>
-	| RustMap['nodes']['expression.await']
+	| NodeInput<RustMap, 'expression.await'>
 	| ArmInput<BuildInput<RustMap, 'expression.binary.arithmetic.add'>, expression_binary_arithmetic_add$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'expression.binary.arithmetic.add', 'arithmetic.add'>,
 			expression_binary_arithmetic_add$Slots
 	  >
-	| RustMap['nodes']['expression.binary.arithmetic.add']
+	| NodeInput<RustMap, 'expression.binary.arithmetic.add'>
 	| ArmInput<BuildInput<RustMap, 'expression.binary.arithmetic.divide'>, expression_binary_arithmetic_divide$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'expression.binary.arithmetic.divide', 'arithmetic.divide'>,
 			expression_binary_arithmetic_divide$Slots
 	  >
-	| RustMap['nodes']['expression.binary.arithmetic.divide']
+	| NodeInput<RustMap, 'expression.binary.arithmetic.divide'>
 	| ArmInput<BuildInput<RustMap, 'expression.binary.arithmetic.modulo'>, expression_binary_arithmetic_modulo$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'expression.binary.arithmetic.modulo', 'arithmetic.modulo'>,
 			expression_binary_arithmetic_modulo$Slots
 	  >
-	| RustMap['nodes']['expression.binary.arithmetic.modulo']
+	| NodeInput<RustMap, 'expression.binary.arithmetic.modulo'>
 	| ArmInput<BuildInput<RustMap, 'expression.binary.arithmetic.multiply'>, expression_binary_arithmetic_multiply$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'expression.binary.arithmetic.multiply', 'arithmetic.multiply'>,
 			expression_binary_arithmetic_multiply$Slots
 	  >
-	| RustMap['nodes']['expression.binary.arithmetic.multiply']
+	| NodeInput<RustMap, 'expression.binary.arithmetic.multiply'>
 	| ArmInput<BuildInput<RustMap, 'expression.binary.arithmetic.subtract'>, expression_binary_arithmetic_subtract$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'expression.binary.arithmetic.subtract', 'arithmetic.subtract'>,
 			expression_binary_arithmetic_subtract$Slots
 	  >
-	| RustMap['nodes']['expression.binary.arithmetic.subtract']
+	| NodeInput<RustMap, 'expression.binary.arithmetic.subtract'>
 	| ArmInput<BuildInput<RustMap, 'expression.binary.bitwise.and'>, expression_binary_bitwise_and$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.binary.bitwise.and', 'bitwise.and'>, expression_binary_bitwise_and$Slots>
-	| RustMap['nodes']['expression.binary.bitwise.and']
+	| NodeInput<RustMap, 'expression.binary.bitwise.and'>
 	| ArmInput<BuildInput<RustMap, 'expression.binary.bitwise.or'>, expression_binary_bitwise_or$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.binary.bitwise.or', 'bitwise.or'>, expression_binary_bitwise_or$Slots>
-	| RustMap['nodes']['expression.binary.bitwise.or']
+	| NodeInput<RustMap, 'expression.binary.bitwise.or'>
 	| ArmInput<BuildInput<RustMap, 'expression.binary.bitwise.xor'>, expression_binary_bitwise_xor$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.binary.bitwise.xor', 'xor'>, expression_binary_bitwise_xor$Slots>
-	| RustMap['nodes']['expression.binary.bitwise.xor']
+	| NodeInput<RustMap, 'expression.binary.bitwise.xor'>
 	| ArmInput<BuildInput<RustMap, 'expression.binary.comparison.equal'>, expression_binary_comparison_equal$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'expression.binary.comparison.equal', 'equal'>,
 			expression_binary_comparison_equal$Slots
 	  >
-	| RustMap['nodes']['expression.binary.comparison.equal']
+	| NodeInput<RustMap, 'expression.binary.comparison.equal'>
 	| ArmInput<BuildInput<RustMap, 'expression.binary.comparison.greater'>, expression_binary_comparison_greater$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'expression.binary.comparison.greater', 'greater'>,
 			expression_binary_comparison_greater$Slots
 	  >
-	| RustMap['nodes']['expression.binary.comparison.greater']
+	| NodeInput<RustMap, 'expression.binary.comparison.greater'>
 	| ArmInput<
 			BuildInput<RustMap, 'expression.binary.comparison.greater_equal'>,
 			expression_binary_comparison_greater_equal$Slots
@@ -1381,10 +1383,10 @@ type _I13 =
 			TailInput<RustMap, 'expression.binary.comparison.greater_equal', 'greater_equal'>,
 			expression_binary_comparison_greater_equal$Slots
 	  >
-	| RustMap['nodes']['expression.binary.comparison.greater_equal']
+	| NodeInput<RustMap, 'expression.binary.comparison.greater_equal'>
 	| ArmInput<BuildInput<RustMap, 'expression.binary.comparison.less'>, expression_binary_comparison_less$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.binary.comparison.less', 'less'>, expression_binary_comparison_less$Slots>
-	| RustMap['nodes']['expression.binary.comparison.less']
+	| NodeInput<RustMap, 'expression.binary.comparison.less'>
 	| ArmInput<
 			BuildInput<RustMap, 'expression.binary.comparison.less_equal'>,
 			expression_binary_comparison_less_equal$Slots
@@ -1393,7 +1395,7 @@ type _I13 =
 			TailInput<RustMap, 'expression.binary.comparison.less_equal', 'less_equal'>,
 			expression_binary_comparison_less_equal$Slots
 	  >
-	| RustMap['nodes']['expression.binary.comparison.less_equal']
+	| NodeInput<RustMap, 'expression.binary.comparison.less_equal'>
 	| ArmInput<
 			BuildInput<RustMap, 'expression.binary.comparison.not_equal'>,
 			expression_binary_comparison_not_equal$Slots
@@ -1402,180 +1404,180 @@ type _I13 =
 			TailInput<RustMap, 'expression.binary.comparison.not_equal', 'not_equal'>,
 			expression_binary_comparison_not_equal$Slots
 	  >
-	| RustMap['nodes']['expression.binary.comparison.not_equal']
+	| NodeInput<RustMap, 'expression.binary.comparison.not_equal'>
 	| ArmInput<BuildInput<RustMap, 'expression.binary.logical.and'>, expression_binary_logical_and$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.binary.logical.and', 'logical.and'>, expression_binary_logical_and$Slots>
-	| RustMap['nodes']['expression.binary.logical.and']
+	| NodeInput<RustMap, 'expression.binary.logical.and'>
 	| ArmInput<BuildInput<RustMap, 'expression.binary.logical.or'>, expression_binary_logical_or$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.binary.logical.or', 'logical.or'>, expression_binary_logical_or$Slots>
-	| RustMap['nodes']['expression.binary.logical.or']
+	| NodeInput<RustMap, 'expression.binary.logical.or'>
 	| ArmInput<BuildInput<RustMap, 'expression.binary.shift.left'>, expression_binary_shift_left$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.binary.shift.left', 'left'>, expression_binary_shift_left$Slots>
-	| RustMap['nodes']['expression.binary.shift.left']
+	| NodeInput<RustMap, 'expression.binary.shift.left'>
 	| ArmInput<BuildInput<RustMap, 'expression.binary.shift.right'>, expression_binary_shift_right$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.binary.shift.right', 'right'>, expression_binary_shift_right$Slots>
-	| RustMap['nodes']['expression.binary.shift.right']
+	| NodeInput<RustMap, 'expression.binary.shift.right'>
 	| ArmInput<BuildInput<RustMap, 'expression.call'>, expression_call$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.call', 'call'>, expression_call$Slots>
-	| RustMap['nodes']['expression.call']
+	| NodeInput<RustMap, 'expression.call'>
 	| ArmInput<BuildInput<RustMap, 'expression.call.macro'>, expression_call_macro$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.call.macro', 'macro'>, expression_call_macro$Slots>
-	| RustMap['nodes']['expression.call.macro']
+	| NodeInput<RustMap, 'expression.call.macro'>
 	| ArmInput<BuildInput<RustMap, 'expression.call.member'>, expression_call_member$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.call.member', 'call.member'>, expression_call_member$Slots>
-	| RustMap['nodes']['expression.call.member']
+	| NodeInput<RustMap, 'expression.call.member'>
 	| ArmInput<BuildInput<RustMap, 'expression.call.qualified'>, expression_call_qualified$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.call.qualified', 'call.qualified'>, expression_call_qualified$Slots>
-	| RustMap['nodes']['expression.call.qualified']
+	| NodeInput<RustMap, 'expression.call.qualified'>
 	| ArmInput<BuildInput<RustMap, 'expression.cast.conversion'>, expression_cast_conversion$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.cast.conversion', 'conversion'>, expression_cast_conversion$Slots>
-	| RustMap['nodes']['expression.cast.conversion']
+	| NodeInput<RustMap, 'expression.cast.conversion'>
 	| ArmInput<BuildInput<RustMap, 'expression.collection.list'>, expression_collection_list$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.collection.list', 'list'>, expression_collection_list$Slots>
-	| RustMap['nodes']['expression.collection.list']
+	| NodeInput<RustMap, 'expression.collection.list'>
 	| ArmInput<BuildInput<RustMap, 'expression.collection.list.repeat'>, expression_collection_list_repeat$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.collection.list.repeat', 'repeat'>, expression_collection_list_repeat$Slots>
-	| RustMap['nodes']['expression.collection.list.repeat']
+	| NodeInput<RustMap, 'expression.collection.list.repeat'>
 	| ArmInput<BuildInput<RustMap, 'expression.collection.struct'>, expression_collection_struct$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.collection.struct', 'struct'>, expression_collection_struct$Slots>
-	| RustMap['nodes']['expression.collection.struct']
+	| NodeInput<RustMap, 'expression.collection.struct'>
 	| ArmInput<BuildInput<RustMap, 'expression.collection.tuple'>, expression_collection_tuple$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.collection.tuple', 'tuple'>, expression_collection_tuple$Slots>
-	| RustMap['nodes']['expression.collection.tuple']
+	| NodeInput<RustMap, 'expression.collection.tuple'>
 	| ArmInput<BuildInput<RustMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
-	| RustMap['nodes']['expression.instantiation']
+	| NodeInput<RustMap, 'expression.instantiation'>
 	| ArmInput<BuildInput<RustMap, 'expression.lambda'>, expression_lambda$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
-	| RustMap['nodes']['expression.lambda']
+	| NodeInput<RustMap, 'expression.lambda'>
 	| ArmInput<BuildInput<RustMap, 'expression.member'>, expression_member$Slots>
-	| RustMap['nodes']['expression.member']
+	| NodeInput<RustMap, 'expression.member'>
 	| ArmInput<BuildInput<RustMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
-	| RustMap['nodes']['expression.parenthesized']
+	| NodeInput<RustMap, 'expression.parenthesized'>
 	| ArmInput<BuildInput<RustMap, 'expression.propagate'>, expression_propagate$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.propagate', 'propagate'>, expression_propagate$Slots>
-	| RustMap['nodes']['expression.propagate']
+	| NodeInput<RustMap, 'expression.propagate'>
 	| ArmInput<BuildInput<RustMap, 'expression.range.exclusive'>, expression_range_exclusive$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.range.exclusive', 'exclusive'>, expression_range_exclusive$Slots>
-	| RustMap['nodes']['expression.range.exclusive']
+	| NodeInput<RustMap, 'expression.range.exclusive'>
 	| ArmInput<BuildInput<RustMap, 'expression.range.inclusive'>, expression_range_inclusive$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.range.inclusive', 'inclusive'>, expression_range_inclusive$Slots>
-	| RustMap['nodes']['expression.range.inclusive']
+	| NodeInput<RustMap, 'expression.range.inclusive'>
 	| ArmInput<BuildInput<RustMap, 'expression.range.inclusive.legacy'>, expression_range_inclusive_legacy$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.range.inclusive.legacy', 'legacy'>, expression_range_inclusive_legacy$Slots>
-	| RustMap['nodes']['expression.range.inclusive.legacy']
+	| NodeInput<RustMap, 'expression.range.inclusive.legacy'>
 	| ArmInput<BuildInput<RustMap, 'expression.reference'>, expression_reference$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.reference', 'reference'>, expression_reference$Slots>
-	| RustMap['nodes']['expression.reference']
+	| NodeInput<RustMap, 'expression.reference'>
 	| ArmInput<BuildInput<RustMap, 'expression.subscript'>, expression_subscript$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
-	| RustMap['nodes']['expression.subscript']
+	| NodeInput<RustMap, 'expression.subscript'>
 	| ArmInput<BuildInput<RustMap, 'expression.unary.deref'>, expression_unary_deref$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.unary.deref', 'deref'>, expression_unary_deref$Slots>
-	| RustMap['nodes']['expression.unary.deref']
+	| NodeInput<RustMap, 'expression.unary.deref'>
 	| ArmInput<BuildInput<RustMap, 'expression.unary.negation'>, expression_unary_negation$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.unary.negation', 'negation'>, expression_unary_negation$Slots>
-	| RustMap['nodes']['expression.unary.negation']
+	| NodeInput<RustMap, 'expression.unary.negation'>
 	| ArmInput<BuildInput<RustMap, 'expression.unary.not'>, expression_unary_not$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.unary.not', 'not'>, expression_unary_not$Slots>
-	| RustMap['nodes']['expression.unary.not']
+	| NodeInput<RustMap, 'expression.unary.not'>
 	| ArmInput<BuildInput<RustMap, 'expression.yield'>, expression_yield$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.yield', 'yield'>, expression_yield$Slots>
-	| RustMap['nodes']['expression.yield']
+	| NodeInput<RustMap, 'expression.yield'>
 	| ArmInput<BuildInput<RustMap, 'identifier.qualified', 'scoped_identifier'>, identifier_qualified$Slots>
 	| BuildInput<RustMap, 'identifier.simple'>
 	| TailInput<RustMap, 'identifier.simple', 'simple' | 'identifier'>
-	| RustMap['nodes']['identifier.simple']
+	| NodeInput<RustMap, 'identifier.simple'>
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
-	| RustMap['nodes']['literal.boolean.false']
+	| NodeInput<RustMap, 'literal.boolean.false'>
 	| BuildInput<RustMap, 'literal.boolean.true'>
 	| TailInput<RustMap, 'literal.boolean.true', 'true'>
-	| RustMap['nodes']['literal.boolean.true']
-	| BuildInput<RustMap, 'literal.character'>
-	| TailInput<RustMap, 'literal.character', 'character'>
-	| RustMap['nodes']['literal.character']
+	| NodeInput<RustMap, 'literal.boolean.true'>
+	| ArmInput<BuildInput<RustMap, 'literal.character'>, literal_character$Slots>
+	| ArmInput<TailInput<RustMap, 'literal.character', 'character'>, literal_character$Slots>
+	| NodeInput<RustMap, 'literal.character'>
 	| BuildInput<RustMap, 'literal.number.float'>
 	| TailInput<RustMap, 'literal.number.float', 'float'>
-	| RustMap['nodes']['literal.number.float']
+	| NodeInput<RustMap, 'literal.number.float'>
 	| BuildInput<RustMap, 'literal.number.integer'>
 	| TailInput<RustMap, 'literal.number.integer', 'integer'>
-	| RustMap['nodes']['literal.number.integer']
+	| NodeInput<RustMap, 'literal.number.integer'>
 	| BuildInput<RustMap, 'literal.number.integer.binary'>
 	| TailInput<RustMap, 'literal.number.integer.binary', 'binary'>
-	| RustMap['nodes']['literal.number.integer.binary']
+	| NodeInput<RustMap, 'literal.number.integer.binary'>
 	| BuildInput<RustMap, 'literal.number.integer.hex'>
 	| TailInput<RustMap, 'literal.number.integer.hex', 'hex'>
-	| RustMap['nodes']['literal.number.integer.hex']
+	| NodeInput<RustMap, 'literal.number.integer.hex'>
 	| BuildInput<RustMap, 'literal.number.integer.octal'>
 	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
-	| RustMap['nodes']['literal.number.integer.octal']
+	| NodeInput<RustMap, 'literal.number.integer.octal'>
 	| BuildInput<RustMap, 'literal.string'>
 	| TailInput<RustMap, 'literal.string', 'string'>
-	| RustMap['nodes']['literal.string']
+	| NodeInput<RustMap, 'literal.string'>
 	| BuildInput<RustMap, 'literal.string.bytes'>
 	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
-	| RustMap['nodes']['literal.string.bytes']
+	| NodeInput<RustMap, 'literal.string.bytes'>
 	| BuildInput<RustMap, 'literal.string.bytes.raw'>
 	| TailInput<RustMap, 'literal.string.bytes.raw', 'bytes.raw'>
-	| RustMap['nodes']['literal.string.bytes.raw']
+	| NodeInput<RustMap, 'literal.string.bytes.raw'>
 	| BuildInput<RustMap, 'literal.string.c'>
 	| TailInput<RustMap, 'literal.string.c', 'c'>
-	| RustMap['nodes']['literal.string.c']
+	| NodeInput<RustMap, 'literal.string.c'>
 	| BuildInput<RustMap, 'literal.string.c.raw'>
 	| TailInput<RustMap, 'literal.string.c.raw', 'c.raw'>
-	| RustMap['nodes']['literal.string.c.raw']
+	| NodeInput<RustMap, 'literal.string.c.raw'>
 	| BuildInput<RustMap, 'literal.string.raw'>
 	| TailInput<RustMap, 'literal.string.raw', 'string.raw'>
-	| RustMap['nodes']['literal.string.raw']
+	| NodeInput<RustMap, 'literal.string.raw'>
 	| ArmInput<BuildInput<RustMap, 'statement.block'>, statement_block$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.block', 'block'>, statement_block$Slots>
-	| RustMap['nodes']['statement.block']
+	| NodeInput<RustMap, 'statement.block'>
 	| ArmInput<BuildInput<RustMap, 'statement.block.async'>, statement_block_async$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.block.async', 'async'>, statement_block_async$Slots>
-	| RustMap['nodes']['statement.block.async']
+	| NodeInput<RustMap, 'statement.block.async'>
 	| ArmInput<BuildInput<RustMap, 'statement.block.const'>, statement_block_const$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.block.const', 'const'>, statement_block_const$Slots>
-	| RustMap['nodes']['statement.block.const']
+	| NodeInput<RustMap, 'statement.block.const'>
 	| ArmInput<BuildInput<RustMap, 'statement.block.generator'>, statement_block_generator$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.block.generator', 'generator'>, statement_block_generator$Slots>
-	| RustMap['nodes']['statement.block.generator']
+	| NodeInput<RustMap, 'statement.block.generator'>
 	| ArmInput<BuildInput<RustMap, 'statement.block.try'>, statement_block_try$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.block.try', 'try'>, statement_block_try$Slots>
-	| RustMap['nodes']['statement.block.try']
+	| NodeInput<RustMap, 'statement.block.try'>
 	| ArmInput<BuildInput<RustMap, 'statement.block.unsafe'>, statement_block_unsafe$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.block.unsafe', 'unsafe'>, statement_block_unsafe$Slots>
-	| RustMap['nodes']['statement.block.unsafe']
+	| NodeInput<RustMap, 'statement.block.unsafe'>
 	| ArmInput<BuildInput<RustMap, 'statement.break'>, statement_break$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.break', 'break'>, statement_break$Slots>
-	| RustMap['nodes']['statement.break']
+	| NodeInput<RustMap, 'statement.break'>
 	| BuildInput<RustMap, 'statement.continue'>
 	| TailInput<RustMap, 'statement.continue', 'continue'>
-	| RustMap['nodes']['statement.continue']
+	| NodeInput<RustMap, 'statement.continue'>
 	| ArmInput<BuildInput<RustMap, 'statement.if'>, statement_if$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.if', 'if'>, statement_if$Slots>
-	| RustMap['nodes']['statement.if']
+	| NodeInput<RustMap, 'statement.if'>
 	| ArmInput<BuildInput<RustMap, 'statement.loop'>, statement_loop$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.loop', 'loop'>, statement_loop$Slots>
-	| RustMap['nodes']['statement.loop']
+	| NodeInput<RustMap, 'statement.loop'>
 	| ArmInput<BuildInput<RustMap, 'statement.loop.for_each'>, statement_loop_for_each$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.loop.for_each', 'for_each'>, statement_loop_for_each$Slots>
-	| RustMap['nodes']['statement.loop.for_each']
+	| NodeInput<RustMap, 'statement.loop.for_each'>
 	| ArmInput<BuildInput<RustMap, 'statement.loop.while'>, statement_loop_while$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.loop.while', 'while'>, statement_loop_while$Slots>
-	| RustMap['nodes']['statement.loop.while']
+	| NodeInput<RustMap, 'statement.loop.while'>
 	| ArmInput<BuildInput<RustMap, 'statement.match'>, statement_match$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.match', 'match'>, statement_match$Slots>
-	| RustMap['nodes']['statement.match']
+	| NodeInput<RustMap, 'statement.match'>
 	| ArmInput<BuildInput<RustMap, 'statement.return'>, statement_return$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.return', 'return'>, statement_return$Slots>
-	| RustMap['nodes']['statement.return'];
+	| NodeInput<RustMap, 'statement.return'>;
 type _I14 =
 	| Text<RustMap, 'identifier.simple'>
 	| BuildInput<RustMap, 'identifier.simple'>
 	| TailInput<RustMap, 'identifier.simple', 'identifier'>
-	| RustMap['nodes']['identifier.simple'];
+	| NodeInput<RustMap, 'identifier.simple'>;
 type _I15 =
 	| '!'
 	| '()'
@@ -1617,40 +1619,40 @@ type _I15 =
 	  >
 	| BuildInput<RustMap, 'identifier.simple'>
 	| TailInput<RustMap, 'identifier.simple', 'simple' | 'identifier'>
-	| RustMap['nodes']['identifier.simple']
+	| NodeInput<RustMap, 'identifier.simple'>
 	| ArmInput<BuildInput<RustMap, 'type.abstract'>, type_abstract$Slots>
 	| ArmInput<TailInput<RustMap, 'type.abstract', 'abstract'>, type_abstract$Slots>
-	| RustMap['nodes']['type.abstract']
+	| NodeInput<RustMap, 'type.abstract'>
 	| ArmInput<BuildInput<RustMap, 'type.dynamic'>, type_dynamic$Slots>
 	| ArmInput<TailInput<RustMap, 'type.dynamic', 'dynamic'>, type_dynamic$Slots>
-	| RustMap['nodes']['type.dynamic']
+	| NodeInput<RustMap, 'type.dynamic'>
 	| ArmInput<BuildInput<RustMap, 'type.dynamic.bare'>, type_dynamic_bare$Slots>
 	| ArmInput<TailInput<RustMap, 'type.dynamic.bare', 'bare'>, type_dynamic_bare$Slots>
-	| RustMap['nodes']['type.dynamic.bare']
+	| NodeInput<RustMap, 'type.dynamic.bare'>
 	| ArmInput<BuildInput<RustMap, 'type.expression.call.macro'>, type_expression_call_macro$Slots>
 	| ArmInput<TailInput<RustMap, 'type.expression.call.macro', 'macro'>, type_expression_call_macro$Slots>
-	| RustMap['nodes']['type.expression.call.macro']
+	| NodeInput<RustMap, 'type.expression.call.macro'>
 	| ArmInput<BuildInput<RustMap, 'type.expression.collection.list'>, type_expression_collection_list$Slots>
 	| ArmInput<TailInput<RustMap, 'type.expression.collection.list', 'list'>, type_expression_collection_list$Slots>
-	| RustMap['nodes']['type.expression.collection.list']
+	| NodeInput<RustMap, 'type.expression.collection.list'>
 	| ArmInput<BuildInput<RustMap, 'type.expression.collection.list.sized'>, type_expression_collection_list_sized$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'type.expression.collection.list.sized', 'sized'>,
 			type_expression_collection_list_sized$Slots
 	  >
-	| RustMap['nodes']['type.expression.collection.list.sized']
+	| NodeInput<RustMap, 'type.expression.collection.list.sized'>
 	| ArmInput<BuildInput<RustMap, 'type.expression.collection.tuple'>, type_expression_collection_tuple$Slots>
 	| ArmInput<TailInput<RustMap, 'type.expression.collection.tuple', 'tuple'>, type_expression_collection_tuple$Slots>
-	| RustMap['nodes']['type.expression.collection.tuple']
+	| NodeInput<RustMap, 'type.expression.collection.tuple'>
 	| ArmInput<BuildInput<RustMap, 'type.expression.function'>, type_expression_function$Slots>
 	| ArmInput<TailInput<RustMap, 'type.expression.function', 'function'>, type_expression_function$Slots>
-	| RustMap['nodes']['type.expression.function']
+	| NodeInput<RustMap, 'type.expression.function'>
 	| ArmInput<BuildInput<RustMap, 'type.expression.function.extern'>, type_expression_function_extern$Slots>
 	| ArmInput<TailInput<RustMap, 'type.expression.function.extern', 'extern'>, type_expression_function_extern$Slots>
-	| RustMap['nodes']['type.expression.function.extern']
+	| NodeInput<RustMap, 'type.expression.function.extern'>
 	| ArmInput<BuildInput<RustMap, 'type.expression.instantiation'>, type_expression_instantiation$Slots>
 	| ArmInput<TailInput<RustMap, 'type.expression.instantiation', 'instantiation'>, type_expression_instantiation$Slots>
-	| RustMap['nodes']['type.expression.instantiation']
+	| NodeInput<RustMap, 'type.expression.instantiation'>
 	| ArmInput<
 			BuildInput<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>,
 			type_expression_parenthesized$365$Slots
@@ -1659,20 +1661,20 @@ type _I15 =
 			TailInput<RustMap, 'type.expression.parenthesized', 'parenthesized', 'parenthesized_type'>,
 			type_expression_parenthesized$365$Slots
 	  >
-	| RustMap['nodes']['type.expression.parenthesized']
+	| NodeInput<RustMap, 'type.expression.parenthesized'>
 	| ArmInput<BuildInput<RustMap, 'type.expression.reference'>, type_expression_reference$Slots>
 	| ArmInput<TailInput<RustMap, 'type.expression.reference', 'reference'>, type_expression_reference$Slots>
-	| RustMap['nodes']['type.expression.reference']
+	| NodeInput<RustMap, 'type.expression.reference'>
 	| ArmInput<BuildInput<RustMap, 'type.expression.reference.raw'>, type_expression_reference_raw$Slots>
 	| ArmInput<TailInput<RustMap, 'type.expression.reference.raw', 'raw'>, type_expression_reference_raw$Slots>
-	| RustMap['nodes']['type.expression.reference.raw'];
+	| NodeInput<RustMap, 'type.expression.reference.raw'>;
 type _I16 =
 	| ArmInput<BuildInput<RustMap, 'element.predicate'>, element_predicate$Slots>
 	| ArmInput<TailInput<RustMap, 'element.predicate', 'predicate'>, element_predicate$Slots>
-	| RustMap['nodes']['element.predicate']
+	| NodeInput<RustMap, 'element.predicate'>
 	| ArmInput<BuildInput<RustMap, 'element.predicate.lifetime'>, element_predicate_lifetime$Slots>
 	| ArmInput<TailInput<RustMap, 'element.predicate.lifetime', 'lifetime'>, element_predicate_lifetime$Slots>
-	| RustMap['nodes']['element.predicate.lifetime'];
+	| NodeInput<RustMap, 'element.predicate.lifetime'>;
 type _I17 =
 	| Text<RustMap, 'identifier.simple'>
 	| ArmInput<BuildInput<RustMap, 'identifier.qualified', 'scoped_type_identifier'>, identifier_qualified$265$Slots>
@@ -1682,30 +1684,30 @@ type _I17 =
 	  >
 	| BuildInput<RustMap, 'identifier.simple'>
 	| TailInput<RustMap, 'identifier.simple', 'simple' | 'identifier'>
-	| RustMap['nodes']['identifier.simple']
+	| NodeInput<RustMap, 'identifier.simple'>
 	| ArmInput<BuildInput<RustMap, 'type.expression.instantiation'>, type_expression_instantiation$Slots>
 	| ArmInput<TailInput<RustMap, 'type.expression.instantiation', 'instantiation'>, type_expression_instantiation$Slots>
-	| RustMap['nodes']['type.expression.instantiation'];
+	| NodeInput<RustMap, 'type.expression.instantiation'>;
 type _I18 =
 	| ';'
 	| Text<RustMap, 'statement.empty'>
 	| ArmInput<BuildInput<RustMap, 'attribute'>, attribute$Slots>
-	| RustMap['nodes']['attribute']
+	| NodeInput<RustMap, 'attribute'>
 	| ArmInput<BuildInput<RustMap, 'declaration.constant'>, declaration_constant$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.constant', 'constant'>, declaration_constant$Slots>
-	| RustMap['nodes']['declaration.constant']
+	| NodeInput<RustMap, 'declaration.constant'>
 	| ArmInput<BuildInput<RustMap, 'declaration.constant.private'>, declaration_constant_private$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.constant.private', 'constant.private'>, declaration_constant_private$Slots>
-	| RustMap['nodes']['declaration.constant.private']
+	| NodeInput<RustMap, 'declaration.constant.private'>
 	| ArmInput<BuildInput<RustMap, 'declaration.constant.public'>, declaration_constant_public$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.constant.public', 'constant.public'>, declaration_constant_public$Slots>
-	| RustMap['nodes']['declaration.constant.public']
+	| NodeInput<RustMap, 'declaration.constant.public'>
 	| ArmInput<BuildInput<RustMap, 'declaration.constant.public.internal'>, declaration_constant_public_internal$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'declaration.constant.public.internal', 'constant.public.internal'>,
 			declaration_constant_public_internal$Slots
 	  >
-	| RustMap['nodes']['declaration.constant.public.internal']
+	| NodeInput<RustMap, 'declaration.constant.public.internal'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.constant.public.restricted'>,
 			declaration_constant_public_restricted$Slots
@@ -1714,19 +1716,19 @@ type _I18 =
 			TailInput<RustMap, 'declaration.constant.public.restricted', 'constant.public.restricted'>,
 			declaration_constant_public_restricted$Slots
 	  >
-	| RustMap['nodes']['declaration.constant.public.restricted']
+	| NodeInput<RustMap, 'declaration.constant.public.restricted'>
 	| ArmInput<BuildInput<RustMap, 'declaration.extension'>, declaration_extension$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.extension', 'extension'>, declaration_extension$Slots>
-	| RustMap['nodes']['declaration.extension']
+	| NodeInput<RustMap, 'declaration.extension'>
 	| ArmInput<BuildInput<RustMap, 'declaration.function.signature'>, declaration_function_signature$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.function.signature', 'signature'>, declaration_function_signature$Slots>
-	| RustMap['nodes']['declaration.function.signature']
+	| NodeInput<RustMap, 'declaration.function.signature'>
 	| ArmInput<BuildInput<RustMap, 'declaration.function.signature.extern'>, declaration_function_signature_extern$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'declaration.function.signature.extern', 'signature.extern'>,
 			declaration_function_signature_extern$Slots
 	  >
-	| RustMap['nodes']['declaration.function.signature.extern']
+	| NodeInput<RustMap, 'declaration.function.signature.extern'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.function.signature.extern.private'>,
 			declaration_function_signature_extern_private$Slots
@@ -1735,7 +1737,7 @@ type _I18 =
 			TailInput<RustMap, 'declaration.function.signature.extern.private', 'signature.extern.private'>,
 			declaration_function_signature_extern_private$Slots
 	  >
-	| RustMap['nodes']['declaration.function.signature.extern.private']
+	| NodeInput<RustMap, 'declaration.function.signature.extern.private'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.function.signature.extern.public'>,
 			declaration_function_signature_extern_public$Slots
@@ -1744,7 +1746,7 @@ type _I18 =
 			TailInput<RustMap, 'declaration.function.signature.extern.public', 'signature.extern.public'>,
 			declaration_function_signature_extern_public$Slots
 	  >
-	| RustMap['nodes']['declaration.function.signature.extern.public']
+	| NodeInput<RustMap, 'declaration.function.signature.extern.public'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.function.signature.extern.public.internal'>,
 			declaration_function_signature_extern_public_internal$Slots
@@ -1753,7 +1755,7 @@ type _I18 =
 			TailInput<RustMap, 'declaration.function.signature.extern.public.internal', 'signature.extern.public.internal'>,
 			declaration_function_signature_extern_public_internal$Slots
 	  >
-	| RustMap['nodes']['declaration.function.signature.extern.public.internal']
+	| NodeInput<RustMap, 'declaration.function.signature.extern.public.internal'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.function.signature.extern.public.restricted'>,
 			declaration_function_signature_extern_public_restricted$Slots
@@ -1766,7 +1768,7 @@ type _I18 =
 			>,
 			declaration_function_signature_extern_public_restricted$Slots
 	  >
-	| RustMap['nodes']['declaration.function.signature.extern.public.restricted']
+	| NodeInput<RustMap, 'declaration.function.signature.extern.public.restricted'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.function.signature.private'>,
 			declaration_function_signature_private$Slots
@@ -1775,13 +1777,13 @@ type _I18 =
 			TailInput<RustMap, 'declaration.function.signature.private', 'signature.private'>,
 			declaration_function_signature_private$Slots
 	  >
-	| RustMap['nodes']['declaration.function.signature.private']
+	| NodeInput<RustMap, 'declaration.function.signature.private'>
 	| ArmInput<BuildInput<RustMap, 'declaration.function.signature.public'>, declaration_function_signature_public$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'declaration.function.signature.public', 'signature.public'>,
 			declaration_function_signature_public$Slots
 	  >
-	| RustMap['nodes']['declaration.function.signature.public']
+	| NodeInput<RustMap, 'declaration.function.signature.public'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.function.signature.public.internal'>,
 			declaration_function_signature_public_internal$Slots
@@ -1790,7 +1792,7 @@ type _I18 =
 			TailInput<RustMap, 'declaration.function.signature.public.internal', 'signature.public.internal'>,
 			declaration_function_signature_public_internal$Slots
 	  >
-	| RustMap['nodes']['declaration.function.signature.public.internal']
+	| NodeInput<RustMap, 'declaration.function.signature.public.internal'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.function.signature.public.restricted'>,
 			declaration_function_signature_public_restricted$Slots
@@ -1799,19 +1801,19 @@ type _I18 =
 			TailInput<RustMap, 'declaration.function.signature.public.restricted', 'signature.public.restricted'>,
 			declaration_function_signature_public_restricted$Slots
 	  >
-	| RustMap['nodes']['declaration.function.signature.public.restricted']
+	| NodeInput<RustMap, 'declaration.function.signature.public.restricted'>
 	| BuildInput<RustMap, 'declaration.import.package'>
 	| TailInput<RustMap, 'declaration.import.package', 'package'>
-	| RustMap['nodes']['declaration.import.package']
+	| NodeInput<RustMap, 'declaration.import.package'>
 	| BuildInput<RustMap, 'declaration.import.package.private'>
 	| TailInput<RustMap, 'declaration.import.package.private', 'package.private'>
-	| RustMap['nodes']['declaration.import.package.private']
+	| NodeInput<RustMap, 'declaration.import.package.private'>
 	| BuildInput<RustMap, 'declaration.import.package.public'>
 	| TailInput<RustMap, 'declaration.import.package.public', 'package.public'>
-	| RustMap['nodes']['declaration.import.package.public']
+	| NodeInput<RustMap, 'declaration.import.package.public'>
 	| BuildInput<RustMap, 'declaration.import.package.public.internal'>
 	| TailInput<RustMap, 'declaration.import.package.public.internal', 'package.public.internal'>
-	| RustMap['nodes']['declaration.import.package.public.internal']
+	| NodeInput<RustMap, 'declaration.import.package.public.internal'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.import.package.public.restricted'>,
 			declaration_import_package_public_restricted$Slots
@@ -1820,25 +1822,25 @@ type _I18 =
 			TailInput<RustMap, 'declaration.import.package.public.restricted', 'package.public.restricted'>,
 			declaration_import_package_public_restricted$Slots
 	  >
-	| RustMap['nodes']['declaration.import.package.public.restricted']
+	| NodeInput<RustMap, 'declaration.import.package.public.restricted'>
 	| ArmInput<BuildInput<RustMap, 'declaration.macro.brace'>, declaration_macro_brace$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.macro.brace', 'brace'>, declaration_macro_brace$Slots>
-	| RustMap['nodes']['declaration.macro.brace']
+	| NodeInput<RustMap, 'declaration.macro.brace'>
 	| ArmInput<BuildInput<RustMap, 'declaration.macro.bracket'>, declaration_macro_bracket$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.macro.bracket', 'bracket'>, declaration_macro_bracket$Slots>
-	| RustMap['nodes']['declaration.macro.bracket']
+	| NodeInput<RustMap, 'declaration.macro.bracket'>
 	| ArmInput<BuildInput<RustMap, 'declaration.macro.paren'>, declaration_macro_paren$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.macro.paren', 'paren'>, declaration_macro_paren$Slots>
-	| RustMap['nodes']['declaration.macro.paren']
+	| NodeInput<RustMap, 'declaration.macro.paren'>
 	| ArmInput<BuildInput<RustMap, 'declaration.member.method'>, declaration_member_method$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.member.method', 'method'>, declaration_member_method$Slots>
-	| RustMap['nodes']['declaration.member.method']
+	| NodeInput<RustMap, 'declaration.member.method'>
 	| ArmInput<BuildInput<RustMap, 'declaration.member.method.extern'>, declaration_member_method_extern$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'declaration.member.method.extern', 'method.extern'>,
 			declaration_member_method_extern$Slots
 	  >
-	| RustMap['nodes']['declaration.member.method.extern']
+	| NodeInput<RustMap, 'declaration.member.method.extern'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.member.method.extern.private'>,
 			declaration_member_method_extern_private$Slots
@@ -1847,7 +1849,7 @@ type _I18 =
 			TailInput<RustMap, 'declaration.member.method.extern.private', 'method.extern.private'>,
 			declaration_member_method_extern_private$Slots
 	  >
-	| RustMap['nodes']['declaration.member.method.extern.private']
+	| NodeInput<RustMap, 'declaration.member.method.extern.private'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.member.method.extern.public'>,
 			declaration_member_method_extern_public$Slots
@@ -1856,7 +1858,7 @@ type _I18 =
 			TailInput<RustMap, 'declaration.member.method.extern.public', 'method.extern.public'>,
 			declaration_member_method_extern_public$Slots
 	  >
-	| RustMap['nodes']['declaration.member.method.extern.public']
+	| NodeInput<RustMap, 'declaration.member.method.extern.public'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.member.method.extern.public.internal'>,
 			declaration_member_method_extern_public_internal$Slots
@@ -1865,7 +1867,7 @@ type _I18 =
 			TailInput<RustMap, 'declaration.member.method.extern.public.internal', 'method.extern.public.internal'>,
 			declaration_member_method_extern_public_internal$Slots
 	  >
-	| RustMap['nodes']['declaration.member.method.extern.public.internal']
+	| NodeInput<RustMap, 'declaration.member.method.extern.public.internal'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.member.method.extern.public.restricted'>,
 			declaration_member_method_extern_public_restricted$Slots
@@ -1874,19 +1876,19 @@ type _I18 =
 			TailInput<RustMap, 'declaration.member.method.extern.public.restricted', 'method.extern.public.restricted'>,
 			declaration_member_method_extern_public_restricted$Slots
 	  >
-	| RustMap['nodes']['declaration.member.method.extern.public.restricted']
+	| NodeInput<RustMap, 'declaration.member.method.extern.public.restricted'>
 	| ArmInput<BuildInput<RustMap, 'declaration.member.method.private'>, declaration_member_method_private$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'declaration.member.method.private', 'method.private'>,
 			declaration_member_method_private$Slots
 	  >
-	| RustMap['nodes']['declaration.member.method.private']
+	| NodeInput<RustMap, 'declaration.member.method.private'>
 	| ArmInput<BuildInput<RustMap, 'declaration.member.method.public'>, declaration_member_method_public$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'declaration.member.method.public', 'method.public'>,
 			declaration_member_method_public$Slots
 	  >
-	| RustMap['nodes']['declaration.member.method.public']
+	| NodeInput<RustMap, 'declaration.member.method.public'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.member.method.public.internal'>,
 			declaration_member_method_public_internal$Slots
@@ -1895,7 +1897,7 @@ type _I18 =
 			TailInput<RustMap, 'declaration.member.method.public.internal', 'method.public.internal'>,
 			declaration_member_method_public_internal$Slots
 	  >
-	| RustMap['nodes']['declaration.member.method.public.internal']
+	| NodeInput<RustMap, 'declaration.member.method.public.internal'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.member.method.public.restricted'>,
 			declaration_member_method_public_restricted$Slots
@@ -1904,10 +1906,10 @@ type _I18 =
 			TailInput<RustMap, 'declaration.member.method.public.restricted', 'method.public.restricted'>,
 			declaration_member_method_public_restricted$Slots
 	  >
-	| RustMap['nodes']['declaration.member.method.public.restricted']
+	| NodeInput<RustMap, 'declaration.member.method.public.restricted'>
 	| ArmInput<BuildInput<RustMap, 'declaration.member.method.static'>, declaration_member_method_static$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.member.method.static', 'static'>, declaration_member_method_static$Slots>
-	| RustMap['nodes']['declaration.member.method.static']
+	| NodeInput<RustMap, 'declaration.member.method.static'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.member.method.static.extern'>,
 			declaration_member_method_static_extern$Slots
@@ -1916,7 +1918,7 @@ type _I18 =
 			TailInput<RustMap, 'declaration.member.method.static.extern', 'static.extern'>,
 			declaration_member_method_static_extern$Slots
 	  >
-	| RustMap['nodes']['declaration.member.method.static.extern']
+	| NodeInput<RustMap, 'declaration.member.method.static.extern'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.member.method.static.extern.private'>,
 			declaration_member_method_static_extern_private$Slots
@@ -1925,7 +1927,7 @@ type _I18 =
 			TailInput<RustMap, 'declaration.member.method.static.extern.private', 'static.extern.private'>,
 			declaration_member_method_static_extern_private$Slots
 	  >
-	| RustMap['nodes']['declaration.member.method.static.extern.private']
+	| NodeInput<RustMap, 'declaration.member.method.static.extern.private'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.member.method.static.extern.public'>,
 			declaration_member_method_static_extern_public$Slots
@@ -1934,7 +1936,7 @@ type _I18 =
 			TailInput<RustMap, 'declaration.member.method.static.extern.public', 'static.extern.public'>,
 			declaration_member_method_static_extern_public$Slots
 	  >
-	| RustMap['nodes']['declaration.member.method.static.extern.public']
+	| NodeInput<RustMap, 'declaration.member.method.static.extern.public'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.member.method.static.extern.public.internal'>,
 			declaration_member_method_static_extern_public_internal$Slots
@@ -1943,7 +1945,7 @@ type _I18 =
 			TailInput<RustMap, 'declaration.member.method.static.extern.public.internal', 'static.extern.public.internal'>,
 			declaration_member_method_static_extern_public_internal$Slots
 	  >
-	| RustMap['nodes']['declaration.member.method.static.extern.public.internal']
+	| NodeInput<RustMap, 'declaration.member.method.static.extern.public.internal'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.member.method.static.extern.public.restricted'>,
 			declaration_member_method_static_extern_public_restricted$Slots
@@ -1956,7 +1958,7 @@ type _I18 =
 			>,
 			declaration_member_method_static_extern_public_restricted$Slots
 	  >
-	| RustMap['nodes']['declaration.member.method.static.extern.public.restricted']
+	| NodeInput<RustMap, 'declaration.member.method.static.extern.public.restricted'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.member.method.static.private'>,
 			declaration_member_method_static_private$Slots
@@ -1965,7 +1967,7 @@ type _I18 =
 			TailInput<RustMap, 'declaration.member.method.static.private', 'static.private'>,
 			declaration_member_method_static_private$Slots
 	  >
-	| RustMap['nodes']['declaration.member.method.static.private']
+	| NodeInput<RustMap, 'declaration.member.method.static.private'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.member.method.static.public'>,
 			declaration_member_method_static_public$Slots
@@ -1974,7 +1976,7 @@ type _I18 =
 			TailInput<RustMap, 'declaration.member.method.static.public', 'static.public'>,
 			declaration_member_method_static_public$Slots
 	  >
-	| RustMap['nodes']['declaration.member.method.static.public']
+	| NodeInput<RustMap, 'declaration.member.method.static.public'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.member.method.static.public.internal'>,
 			declaration_member_method_static_public_internal$Slots
@@ -1983,7 +1985,7 @@ type _I18 =
 			TailInput<RustMap, 'declaration.member.method.static.public.internal', 'static.public.internal'>,
 			declaration_member_method_static_public_internal$Slots
 	  >
-	| RustMap['nodes']['declaration.member.method.static.public.internal']
+	| NodeInput<RustMap, 'declaration.member.method.static.public.internal'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.member.method.static.public.restricted'>,
 			declaration_member_method_static_public_restricted$Slots
@@ -1992,46 +1994,46 @@ type _I18 =
 			TailInput<RustMap, 'declaration.member.method.static.public.restricted', 'static.public.restricted'>,
 			declaration_member_method_static_public_restricted$Slots
 	  >
-	| RustMap['nodes']['declaration.member.method.static.public.restricted']
+	| NodeInput<RustMap, 'declaration.member.method.static.public.restricted'>
 	| ArmInput<BuildInput<RustMap, 'declaration.module'>, declaration_module$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.module', 'module'>, declaration_module$Slots>
-	| RustMap['nodes']['declaration.module']
+	| NodeInput<RustMap, 'declaration.module'>
 	| ArmInput<BuildInput<RustMap, 'declaration.module.foreign'>, declaration_module_foreign$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.module.foreign', 'foreign'>, declaration_module_foreign$Slots>
-	| RustMap['nodes']['declaration.module.foreign']
+	| NodeInput<RustMap, 'declaration.module.foreign'>
 	| ArmInput<BuildInput<RustMap, 'declaration.module.private'>, declaration_module_private$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.module.private', 'module.private'>, declaration_module_private$Slots>
-	| RustMap['nodes']['declaration.module.private']
+	| NodeInput<RustMap, 'declaration.module.private'>
 	| ArmInput<BuildInput<RustMap, 'declaration.module.public'>, declaration_module_public$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.module.public', 'module.public'>, declaration_module_public$Slots>
-	| RustMap['nodes']['declaration.module.public']
+	| NodeInput<RustMap, 'declaration.module.public'>
 	| ArmInput<BuildInput<RustMap, 'declaration.module.public.internal'>, declaration_module_public_internal$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'declaration.module.public.internal', 'module.public.internal'>,
 			declaration_module_public_internal$Slots
 	  >
-	| RustMap['nodes']['declaration.module.public.internal']
+	| NodeInput<RustMap, 'declaration.module.public.internal'>
 	| ArmInput<BuildInput<RustMap, 'declaration.module.public.restricted'>, declaration_module_public_restricted$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'declaration.module.public.restricted', 'module.public.restricted'>,
 			declaration_module_public_restricted$Slots
 	  >
-	| RustMap['nodes']['declaration.module.public.restricted']
+	| NodeInput<RustMap, 'declaration.module.public.restricted'>
 	| ArmInput<BuildInput<RustMap, 'declaration.type.enum'>, declaration_type_enum$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.type.enum', 'enum'>, declaration_type_enum$Slots>
-	| RustMap['nodes']['declaration.type.enum']
+	| NodeInput<RustMap, 'declaration.type.enum'>
 	| ArmInput<BuildInput<RustMap, 'declaration.type.enum.private'>, declaration_type_enum_private$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.type.enum.private', 'enum.private'>, declaration_type_enum_private$Slots>
-	| RustMap['nodes']['declaration.type.enum.private']
+	| NodeInput<RustMap, 'declaration.type.enum.private'>
 	| ArmInput<BuildInput<RustMap, 'declaration.type.enum.public'>, declaration_type_enum_public$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.type.enum.public', 'enum.public'>, declaration_type_enum_public$Slots>
-	| RustMap['nodes']['declaration.type.enum.public']
+	| NodeInput<RustMap, 'declaration.type.enum.public'>
 	| ArmInput<BuildInput<RustMap, 'declaration.type.enum.public.internal'>, declaration_type_enum_public_internal$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'declaration.type.enum.public.internal', 'enum.public.internal'>,
 			declaration_type_enum_public_internal$Slots
 	  >
-	| RustMap['nodes']['declaration.type.enum.public.internal']
+	| NodeInput<RustMap, 'declaration.type.enum.public.internal'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.type.enum.public.restricted'>,
 			declaration_type_enum_public_restricted$Slots
@@ -2040,10 +2042,10 @@ type _I18 =
 			TailInput<RustMap, 'declaration.type.enum.public.restricted', 'enum.public.restricted'>,
 			declaration_type_enum_public_restricted$Slots
 	  >
-	| RustMap['nodes']['declaration.type.enum.public.restricted']
+	| NodeInput<RustMap, 'declaration.type.enum.public.restricted'>
 	| ArmInput<BuildInput<RustMap, 'declaration.type.interface.trait'>, declaration_type_interface_trait$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.type.interface.trait', 'trait'>, declaration_type_interface_trait$Slots>
-	| RustMap['nodes']['declaration.type.interface.trait']
+	| NodeInput<RustMap, 'declaration.type.interface.trait'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.type.interface.trait.private'>,
 			declaration_type_interface_trait_private$Slots
@@ -2052,7 +2054,7 @@ type _I18 =
 			TailInput<RustMap, 'declaration.type.interface.trait.private', 'trait.private'>,
 			declaration_type_interface_trait_private$Slots
 	  >
-	| RustMap['nodes']['declaration.type.interface.trait.private']
+	| NodeInput<RustMap, 'declaration.type.interface.trait.private'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.type.interface.trait.public'>,
 			declaration_type_interface_trait_public$Slots
@@ -2061,7 +2063,7 @@ type _I18 =
 			TailInput<RustMap, 'declaration.type.interface.trait.public', 'trait.public'>,
 			declaration_type_interface_trait_public$Slots
 	  >
-	| RustMap['nodes']['declaration.type.interface.trait.public']
+	| NodeInput<RustMap, 'declaration.type.interface.trait.public'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.type.interface.trait.public.internal'>,
 			declaration_type_interface_trait_public_internal$Slots
@@ -2070,7 +2072,7 @@ type _I18 =
 			TailInput<RustMap, 'declaration.type.interface.trait.public.internal', 'trait.public.internal'>,
 			declaration_type_interface_trait_public_internal$Slots
 	  >
-	| RustMap['nodes']['declaration.type.interface.trait.public.internal']
+	| NodeInput<RustMap, 'declaration.type.interface.trait.public.internal'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.type.interface.trait.public.restricted'>,
 			declaration_type_interface_trait_public_restricted$Slots
@@ -2079,22 +2081,22 @@ type _I18 =
 			TailInput<RustMap, 'declaration.type.interface.trait.public.restricted', 'trait.public.restricted'>,
 			declaration_type_interface_trait_public_restricted$Slots
 	  >
-	| RustMap['nodes']['declaration.type.interface.trait.public.restricted']
+	| NodeInput<RustMap, 'declaration.type.interface.trait.public.restricted'>
 	| ArmInput<BuildInput<RustMap, 'declaration.type.struct'>, declaration_type_struct$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.type.struct', 'struct'>, declaration_type_struct$Slots>
-	| RustMap['nodes']['declaration.type.struct']
+	| NodeInput<RustMap, 'declaration.type.struct'>
 	| ArmInput<BuildInput<RustMap, 'declaration.type.struct.private'>, declaration_type_struct_private$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'declaration.type.struct.private', 'struct.private'>,
 			declaration_type_struct_private$Slots
 	  >
-	| RustMap['nodes']['declaration.type.struct.private']
+	| NodeInput<RustMap, 'declaration.type.struct.private'>
 	| ArmInput<BuildInput<RustMap, 'declaration.type.struct.public'>, declaration_type_struct_public$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'declaration.type.struct.public', 'struct.public'>,
 			declaration_type_struct_public$Slots
 	  >
-	| RustMap['nodes']['declaration.type.struct.public']
+	| NodeInput<RustMap, 'declaration.type.struct.public'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.type.struct.public.internal'>,
 			declaration_type_struct_public_internal$Slots
@@ -2103,7 +2105,7 @@ type _I18 =
 			TailInput<RustMap, 'declaration.type.struct.public.internal', 'struct.public.internal'>,
 			declaration_type_struct_public_internal$Slots
 	  >
-	| RustMap['nodes']['declaration.type.struct.public.internal']
+	| NodeInput<RustMap, 'declaration.type.struct.public.internal'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.type.struct.public.restricted'>,
 			declaration_type_struct_public_restricted$Slots
@@ -2112,22 +2114,22 @@ type _I18 =
 			TailInput<RustMap, 'declaration.type.struct.public.restricted', 'struct.public.restricted'>,
 			declaration_type_struct_public_restricted$Slots
 	  >
-	| RustMap['nodes']['declaration.type.struct.public.restricted']
+	| NodeInput<RustMap, 'declaration.type.struct.public.restricted'>
 	| ArmInput<BuildInput<RustMap, 'declaration.type.struct.tuple'>, declaration_type_struct_tuple$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.type.struct.tuple', 'tuple'>, declaration_type_struct_tuple$Slots>
-	| RustMap['nodes']['declaration.type.struct.tuple']
+	| NodeInput<RustMap, 'declaration.type.struct.tuple'>
 	| ArmInput<BuildInput<RustMap, 'declaration.type.struct.tuple.private'>, declaration_type_struct_tuple_private$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'declaration.type.struct.tuple.private', 'tuple.private'>,
 			declaration_type_struct_tuple_private$Slots
 	  >
-	| RustMap['nodes']['declaration.type.struct.tuple.private']
+	| NodeInput<RustMap, 'declaration.type.struct.tuple.private'>
 	| ArmInput<BuildInput<RustMap, 'declaration.type.struct.tuple.public'>, declaration_type_struct_tuple_public$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'declaration.type.struct.tuple.public', 'tuple.public'>,
 			declaration_type_struct_tuple_public$Slots
 	  >
-	| RustMap['nodes']['declaration.type.struct.tuple.public']
+	| NodeInput<RustMap, 'declaration.type.struct.tuple.public'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.type.struct.tuple.public.internal'>,
 			declaration_type_struct_tuple_public_internal$Slots
@@ -2136,7 +2138,7 @@ type _I18 =
 			TailInput<RustMap, 'declaration.type.struct.tuple.public.internal', 'tuple.public.internal'>,
 			declaration_type_struct_tuple_public_internal$Slots
 	  >
-	| RustMap['nodes']['declaration.type.struct.tuple.public.internal']
+	| NodeInput<RustMap, 'declaration.type.struct.tuple.public.internal'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.type.struct.tuple.public.restricted'>,
 			declaration_type_struct_tuple_public_restricted$Slots
@@ -2145,22 +2147,22 @@ type _I18 =
 			TailInput<RustMap, 'declaration.type.struct.tuple.public.restricted', 'tuple.public.restricted'>,
 			declaration_type_struct_tuple_public_restricted$Slots
 	  >
-	| RustMap['nodes']['declaration.type.struct.tuple.public.restricted']
+	| NodeInput<RustMap, 'declaration.type.struct.tuple.public.restricted'>
 	| ArmInput<BuildInput<RustMap, 'declaration.type.struct.unit'>, declaration_type_struct_unit$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.type.struct.unit', 'unit'>, declaration_type_struct_unit$Slots>
-	| RustMap['nodes']['declaration.type.struct.unit']
+	| NodeInput<RustMap, 'declaration.type.struct.unit'>
 	| ArmInput<BuildInput<RustMap, 'declaration.type.struct.unit.private'>, declaration_type_struct_unit_private$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'declaration.type.struct.unit.private', 'unit.private'>,
 			declaration_type_struct_unit_private$Slots
 	  >
-	| RustMap['nodes']['declaration.type.struct.unit.private']
+	| NodeInput<RustMap, 'declaration.type.struct.unit.private'>
 	| ArmInput<BuildInput<RustMap, 'declaration.type.struct.unit.public'>, declaration_type_struct_unit_public$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'declaration.type.struct.unit.public', 'unit.public'>,
 			declaration_type_struct_unit_public$Slots
 	  >
-	| RustMap['nodes']['declaration.type.struct.unit.public']
+	| NodeInput<RustMap, 'declaration.type.struct.unit.public'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.type.struct.unit.public.internal'>,
 			declaration_type_struct_unit_public_internal$Slots
@@ -2169,7 +2171,7 @@ type _I18 =
 			TailInput<RustMap, 'declaration.type.struct.unit.public.internal', 'unit.public.internal'>,
 			declaration_type_struct_unit_public_internal$Slots
 	  >
-	| RustMap['nodes']['declaration.type.struct.unit.public.internal']
+	| NodeInput<RustMap, 'declaration.type.struct.unit.public.internal'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.type.struct.unit.public.restricted'>,
 			declaration_type_struct_unit_public_restricted$Slots
@@ -2178,10 +2180,10 @@ type _I18 =
 			TailInput<RustMap, 'declaration.type.struct.unit.public.restricted', 'unit.public.restricted'>,
 			declaration_type_struct_unit_public_restricted$Slots
 	  >
-	| RustMap['nodes']['declaration.type.struct.unit.public.restricted']
+	| NodeInput<RustMap, 'declaration.type.struct.unit.public.restricted'>
 	| ArmInput<BuildInput<RustMap, 'declaration.type.type_alias'>, declaration_type_type_alias$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.type.type_alias', 'type_alias'>, declaration_type_type_alias$Slots>
-	| RustMap['nodes']['declaration.type.type_alias']
+	| NodeInput<RustMap, 'declaration.type.type_alias'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.type.type_alias.associated'>,
 			declaration_type_type_alias_associated$Slots
@@ -2190,19 +2192,19 @@ type _I18 =
 			TailInput<RustMap, 'declaration.type.type_alias.associated', 'associated'>,
 			declaration_type_type_alias_associated$Slots
 	  >
-	| RustMap['nodes']['declaration.type.type_alias.associated']
+	| NodeInput<RustMap, 'declaration.type.type_alias.associated'>
 	| ArmInput<BuildInput<RustMap, 'declaration.type.type_alias.private'>, declaration_type_type_alias_private$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'declaration.type.type_alias.private', 'type_alias.private'>,
 			declaration_type_type_alias_private$Slots
 	  >
-	| RustMap['nodes']['declaration.type.type_alias.private']
+	| NodeInput<RustMap, 'declaration.type.type_alias.private'>
 	| ArmInput<BuildInput<RustMap, 'declaration.type.type_alias.public'>, declaration_type_type_alias_public$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'declaration.type.type_alias.public', 'type_alias.public'>,
 			declaration_type_type_alias_public$Slots
 	  >
-	| RustMap['nodes']['declaration.type.type_alias.public']
+	| NodeInput<RustMap, 'declaration.type.type_alias.public'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.type.type_alias.public.internal'>,
 			declaration_type_type_alias_public_internal$Slots
@@ -2211,7 +2213,7 @@ type _I18 =
 			TailInput<RustMap, 'declaration.type.type_alias.public.internal', 'type_alias.public.internal'>,
 			declaration_type_type_alias_public_internal$Slots
 	  >
-	| RustMap['nodes']['declaration.type.type_alias.public.internal']
+	| NodeInput<RustMap, 'declaration.type.type_alias.public.internal'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.type.type_alias.public.restricted'>,
 			declaration_type_type_alias_public_restricted$Slots
@@ -2220,19 +2222,19 @@ type _I18 =
 			TailInput<RustMap, 'declaration.type.type_alias.public.restricted', 'type_alias.public.restricted'>,
 			declaration_type_type_alias_public_restricted$Slots
 	  >
-	| RustMap['nodes']['declaration.type.type_alias.public.restricted']
+	| NodeInput<RustMap, 'declaration.type.type_alias.public.restricted'>
 	| ArmInput<BuildInput<RustMap, 'declaration.type.union'>, declaration_type_union$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.type.union', 'union'>, declaration_type_union$Slots>
-	| RustMap['nodes']['declaration.type.union']
+	| NodeInput<RustMap, 'declaration.type.union'>
 	| ArmInput<BuildInput<RustMap, 'declaration.type.union.private'>, declaration_type_union_private$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'declaration.type.union.private', 'union.private'>,
 			declaration_type_union_private$Slots
 	  >
-	| RustMap['nodes']['declaration.type.union.private']
+	| NodeInput<RustMap, 'declaration.type.union.private'>
 	| ArmInput<BuildInput<RustMap, 'declaration.type.union.public'>, declaration_type_union_public$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.type.union.public', 'union.public'>, declaration_type_union_public$Slots>
-	| RustMap['nodes']['declaration.type.union.public']
+	| NodeInput<RustMap, 'declaration.type.union.public'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.type.union.public.internal'>,
 			declaration_type_union_public_internal$Slots
@@ -2241,7 +2243,7 @@ type _I18 =
 			TailInput<RustMap, 'declaration.type.union.public.internal', 'union.public.internal'>,
 			declaration_type_union_public_internal$Slots
 	  >
-	| RustMap['nodes']['declaration.type.union.public.internal']
+	| NodeInput<RustMap, 'declaration.type.union.public.internal'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.type.union.public.restricted'>,
 			declaration_type_union_public_restricted$Slots
@@ -2250,22 +2252,22 @@ type _I18 =
 			TailInput<RustMap, 'declaration.type.union.public.restricted', 'union.public.restricted'>,
 			declaration_type_union_public_restricted$Slots
 	  >
-	| RustMap['nodes']['declaration.type.union.public.restricted']
+	| NodeInput<RustMap, 'declaration.type.union.public.restricted'>
 	| ArmInput<BuildInput<RustMap, 'declaration.variable'>, declaration_variable$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.variable', 'variable'>, declaration_variable$Slots>
-	| RustMap['nodes']['declaration.variable']
+	| NodeInput<RustMap, 'declaration.variable'>
 	| ArmInput<BuildInput<RustMap, 'declaration.variable.private'>, declaration_variable_private$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.variable.private', 'variable.private'>, declaration_variable_private$Slots>
-	| RustMap['nodes']['declaration.variable.private']
+	| NodeInput<RustMap, 'declaration.variable.private'>
 	| ArmInput<BuildInput<RustMap, 'declaration.variable.public'>, declaration_variable_public$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.variable.public', 'variable.public'>, declaration_variable_public$Slots>
-	| RustMap['nodes']['declaration.variable.public']
+	| NodeInput<RustMap, 'declaration.variable.public'>
 	| ArmInput<BuildInput<RustMap, 'declaration.variable.public.internal'>, declaration_variable_public_internal$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'declaration.variable.public.internal', 'variable.public.internal'>,
 			declaration_variable_public_internal$Slots
 	  >
-	| RustMap['nodes']['declaration.variable.public.internal']
+	| NodeInput<RustMap, 'declaration.variable.public.internal'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.variable.public.restricted'>,
 			declaration_variable_public_restricted$Slots
@@ -2274,31 +2276,31 @@ type _I18 =
 			TailInput<RustMap, 'declaration.variable.public.restricted', 'variable.public.restricted'>,
 			declaration_variable_public_restricted$Slots
 	  >
-	| RustMap['nodes']['declaration.variable.public.restricted']
+	| NodeInput<RustMap, 'declaration.variable.public.restricted'>
 	| ArmInput<BuildInput<RustMap, 'expression.call.macro'>, expression_call_macro$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.call.macro', 'macro'>, expression_call_macro$Slots>
-	| RustMap['nodes']['expression.call.macro']
+	| NodeInput<RustMap, 'expression.call.macro'>
 	| ArmInput<BuildInput<RustMap, 'statement.import'>, statement_import$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.import', 'import'>, statement_import$Slots>
-	| RustMap['nodes']['statement.import']
+	| NodeInput<RustMap, 'statement.import'>
 	| ArmInput<BuildInput<RustMap, 'statement.import.private'>, statement_import_private$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.import.private', 'import.private'>, statement_import_private$Slots>
-	| RustMap['nodes']['statement.import.private']
+	| NodeInput<RustMap, 'statement.import.private'>
 	| ArmInput<BuildInput<RustMap, 'statement.import.public'>, statement_import_public$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.import.public', 'import.public'>, statement_import_public$Slots>
-	| RustMap['nodes']['statement.import.public']
+	| NodeInput<RustMap, 'statement.import.public'>
 	| ArmInput<BuildInput<RustMap, 'statement.import.public.internal'>, statement_import_public_internal$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'statement.import.public.internal', 'import.public.internal'>,
 			statement_import_public_internal$Slots
 	  >
-	| RustMap['nodes']['statement.import.public.internal']
+	| NodeInput<RustMap, 'statement.import.public.internal'>
 	| ArmInput<BuildInput<RustMap, 'statement.import.public.restricted'>, statement_import_public_restricted$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'statement.import.public.restricted', 'import.public.restricted'>,
 			statement_import_public_restricted$Slots
 	  >
-	| RustMap['nodes']['statement.import.public.restricted'];
+	| NodeInput<RustMap, 'statement.import.public.restricted'>;
 type _I19 =
 	| '!'
 	| '()'
@@ -2350,10 +2352,10 @@ type _I19 =
 			TailInput<RustMap, 'declaration.parameter', 'parameter', 'attributed_parameter' | 'parameter'>,
 			declaration_parameter$377$Slots
 	  >
-	| RustMap['nodes']['declaration.parameter']
+	| NodeInput<RustMap, 'declaration.parameter'>
 	| ArmInput<BuildInput<RustMap, 'declaration.parameter.variadic'>, declaration_parameter_variadic$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.parameter.variadic', 'variadic'>, declaration_parameter_variadic$Slots>
-	| RustMap['nodes']['declaration.parameter.variadic']
+	| NodeInput<RustMap, 'declaration.parameter.variadic'>
 	| ArmInput<BuildInput<RustMap, 'identifier.qualified', 'scoped_type_identifier'>, identifier_qualified$265$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'identifier.qualified', 'qualified', 'scoped_type_identifier'>,
@@ -2361,40 +2363,40 @@ type _I19 =
 	  >
 	| BuildInput<RustMap, 'identifier.simple'>
 	| TailInput<RustMap, 'identifier.simple', 'simple' | 'identifier'>
-	| RustMap['nodes']['identifier.simple']
+	| NodeInput<RustMap, 'identifier.simple'>
 	| ArmInput<BuildInput<RustMap, 'type.abstract'>, type_abstract$Slots>
 	| ArmInput<TailInput<RustMap, 'type.abstract', 'abstract'>, type_abstract$Slots>
-	| RustMap['nodes']['type.abstract']
+	| NodeInput<RustMap, 'type.abstract'>
 	| ArmInput<BuildInput<RustMap, 'type.dynamic'>, type_dynamic$Slots>
 	| ArmInput<TailInput<RustMap, 'type.dynamic', 'dynamic'>, type_dynamic$Slots>
-	| RustMap['nodes']['type.dynamic']
+	| NodeInput<RustMap, 'type.dynamic'>
 	| ArmInput<BuildInput<RustMap, 'type.dynamic.bare'>, type_dynamic_bare$Slots>
 	| ArmInput<TailInput<RustMap, 'type.dynamic.bare', 'bare'>, type_dynamic_bare$Slots>
-	| RustMap['nodes']['type.dynamic.bare']
+	| NodeInput<RustMap, 'type.dynamic.bare'>
 	| ArmInput<BuildInput<RustMap, 'type.expression.call.macro'>, type_expression_call_macro$Slots>
 	| ArmInput<TailInput<RustMap, 'type.expression.call.macro', 'macro'>, type_expression_call_macro$Slots>
-	| RustMap['nodes']['type.expression.call.macro']
+	| NodeInput<RustMap, 'type.expression.call.macro'>
 	| ArmInput<BuildInput<RustMap, 'type.expression.collection.list'>, type_expression_collection_list$Slots>
 	| ArmInput<TailInput<RustMap, 'type.expression.collection.list', 'list'>, type_expression_collection_list$Slots>
-	| RustMap['nodes']['type.expression.collection.list']
+	| NodeInput<RustMap, 'type.expression.collection.list'>
 	| ArmInput<BuildInput<RustMap, 'type.expression.collection.list.sized'>, type_expression_collection_list_sized$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'type.expression.collection.list.sized', 'sized'>,
 			type_expression_collection_list_sized$Slots
 	  >
-	| RustMap['nodes']['type.expression.collection.list.sized']
+	| NodeInput<RustMap, 'type.expression.collection.list.sized'>
 	| ArmInput<BuildInput<RustMap, 'type.expression.collection.tuple'>, type_expression_collection_tuple$Slots>
 	| ArmInput<TailInput<RustMap, 'type.expression.collection.tuple', 'tuple'>, type_expression_collection_tuple$Slots>
-	| RustMap['nodes']['type.expression.collection.tuple']
+	| NodeInput<RustMap, 'type.expression.collection.tuple'>
 	| ArmInput<BuildInput<RustMap, 'type.expression.function'>, type_expression_function$Slots>
 	| ArmInput<TailInput<RustMap, 'type.expression.function', 'function'>, type_expression_function$Slots>
-	| RustMap['nodes']['type.expression.function']
+	| NodeInput<RustMap, 'type.expression.function'>
 	| ArmInput<BuildInput<RustMap, 'type.expression.function.extern'>, type_expression_function_extern$Slots>
 	| ArmInput<TailInput<RustMap, 'type.expression.function.extern', 'extern'>, type_expression_function_extern$Slots>
-	| RustMap['nodes']['type.expression.function.extern']
+	| NodeInput<RustMap, 'type.expression.function.extern'>
 	| ArmInput<BuildInput<RustMap, 'type.expression.instantiation'>, type_expression_instantiation$Slots>
 	| ArmInput<TailInput<RustMap, 'type.expression.instantiation', 'instantiation'>, type_expression_instantiation$Slots>
-	| RustMap['nodes']['type.expression.instantiation']
+	| NodeInput<RustMap, 'type.expression.instantiation'>
 	| ArmInput<
 			BuildInput<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>,
 			type_expression_parenthesized$365$Slots
@@ -2403,16 +2405,16 @@ type _I19 =
 			TailInput<RustMap, 'type.expression.parenthesized', 'parenthesized', 'parenthesized_type'>,
 			type_expression_parenthesized$365$Slots
 	  >
-	| RustMap['nodes']['type.expression.parenthesized']
+	| NodeInput<RustMap, 'type.expression.parenthesized'>
 	| ArmInput<BuildInput<RustMap, 'type.expression.reference'>, type_expression_reference$Slots>
 	| ArmInput<TailInput<RustMap, 'type.expression.reference', 'reference'>, type_expression_reference$Slots>
-	| RustMap['nodes']['type.expression.reference']
+	| NodeInput<RustMap, 'type.expression.reference'>
 	| ArmInput<BuildInput<RustMap, 'type.expression.reference.raw'>, type_expression_reference_raw$Slots>
 	| ArmInput<TailInput<RustMap, 'type.expression.reference.raw', 'raw'>, type_expression_reference_raw$Slots>
-	| RustMap['nodes']['type.expression.reference.raw'];
+	| NodeInput<RustMap, 'type.expression.reference.raw'>;
 type _I20 =
 	| ArmInput<PathInput<RustMap, 'declaration.parameter.receiver'>, declaration_parameter_receiver$Slots>
-	| RustMap['nodes']['declaration.parameter.receiver'];
+	| NodeInput<RustMap, 'declaration.parameter.receiver'>;
 type _I21 =
 	| '()'
 	| ';'
@@ -2428,22 +2430,22 @@ type _I21 =
 	| number
 	| true
 	| ArmInput<BuildInput<RustMap, 'attribute'>, attribute$Slots>
-	| RustMap['nodes']['attribute']
+	| NodeInput<RustMap, 'attribute'>
 	| ArmInput<BuildInput<RustMap, 'declaration.constant'>, declaration_constant$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.constant', 'constant'>, declaration_constant$Slots>
-	| RustMap['nodes']['declaration.constant']
+	| NodeInput<RustMap, 'declaration.constant'>
 	| ArmInput<BuildInput<RustMap, 'declaration.constant.private'>, declaration_constant_private$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.constant.private', 'constant.private'>, declaration_constant_private$Slots>
-	| RustMap['nodes']['declaration.constant.private']
+	| NodeInput<RustMap, 'declaration.constant.private'>
 	| ArmInput<BuildInput<RustMap, 'declaration.constant.public'>, declaration_constant_public$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.constant.public', 'constant.public'>, declaration_constant_public$Slots>
-	| RustMap['nodes']['declaration.constant.public']
+	| NodeInput<RustMap, 'declaration.constant.public'>
 	| ArmInput<BuildInput<RustMap, 'declaration.constant.public.internal'>, declaration_constant_public_internal$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'declaration.constant.public.internal', 'constant.public.internal'>,
 			declaration_constant_public_internal$Slots
 	  >
-	| RustMap['nodes']['declaration.constant.public.internal']
+	| NodeInput<RustMap, 'declaration.constant.public.internal'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.constant.public.restricted'>,
 			declaration_constant_public_restricted$Slots
@@ -2452,28 +2454,28 @@ type _I21 =
 			TailInput<RustMap, 'declaration.constant.public.restricted', 'constant.public.restricted'>,
 			declaration_constant_public_restricted$Slots
 	  >
-	| RustMap['nodes']['declaration.constant.public.restricted']
+	| NodeInput<RustMap, 'declaration.constant.public.restricted'>
 	| ArmInput<BuildInput<RustMap, 'declaration.extension'>, declaration_extension$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.extension', 'extension'>, declaration_extension$Slots>
-	| RustMap['nodes']['declaration.extension']
+	| NodeInput<RustMap, 'declaration.extension'>
 	| ArmInput<BuildInput<RustMap, 'declaration.function'>, declaration_function$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.function', 'function'>, declaration_function$Slots>
-	| RustMap['nodes']['declaration.function']
+	| NodeInput<RustMap, 'declaration.function'>
 	| ArmInput<BuildInput<RustMap, 'declaration.function.extern'>, declaration_function_extern$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.function.extern', 'function.extern'>, declaration_function_extern$Slots>
-	| RustMap['nodes']['declaration.function.extern']
+	| NodeInput<RustMap, 'declaration.function.extern'>
 	| ArmInput<BuildInput<RustMap, 'declaration.function.extern.private'>, declaration_function_extern_private$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'declaration.function.extern.private', 'function.extern.private'>,
 			declaration_function_extern_private$Slots
 	  >
-	| RustMap['nodes']['declaration.function.extern.private']
+	| NodeInput<RustMap, 'declaration.function.extern.private'>
 	| ArmInput<BuildInput<RustMap, 'declaration.function.extern.public'>, declaration_function_extern_public$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'declaration.function.extern.public', 'function.extern.public'>,
 			declaration_function_extern_public$Slots
 	  >
-	| RustMap['nodes']['declaration.function.extern.public']
+	| NodeInput<RustMap, 'declaration.function.extern.public'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.function.extern.public.internal'>,
 			declaration_function_extern_public_internal$Slots
@@ -2482,7 +2484,7 @@ type _I21 =
 			TailInput<RustMap, 'declaration.function.extern.public.internal', 'function.extern.public.internal'>,
 			declaration_function_extern_public_internal$Slots
 	  >
-	| RustMap['nodes']['declaration.function.extern.public.internal']
+	| NodeInput<RustMap, 'declaration.function.extern.public.internal'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.function.extern.public.restricted'>,
 			declaration_function_extern_public_restricted$Slots
@@ -2491,19 +2493,19 @@ type _I21 =
 			TailInput<RustMap, 'declaration.function.extern.public.restricted', 'function.extern.public.restricted'>,
 			declaration_function_extern_public_restricted$Slots
 	  >
-	| RustMap['nodes']['declaration.function.extern.public.restricted']
+	| NodeInput<RustMap, 'declaration.function.extern.public.restricted'>
 	| ArmInput<BuildInput<RustMap, 'declaration.function.private'>, declaration_function_private$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.function.private', 'function.private'>, declaration_function_private$Slots>
-	| RustMap['nodes']['declaration.function.private']
+	| NodeInput<RustMap, 'declaration.function.private'>
 	| ArmInput<BuildInput<RustMap, 'declaration.function.public'>, declaration_function_public$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.function.public', 'function.public'>, declaration_function_public$Slots>
-	| RustMap['nodes']['declaration.function.public']
+	| NodeInput<RustMap, 'declaration.function.public'>
 	| ArmInput<BuildInput<RustMap, 'declaration.function.public.internal'>, declaration_function_public_internal$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'declaration.function.public.internal', 'function.public.internal'>,
 			declaration_function_public_internal$Slots
 	  >
-	| RustMap['nodes']['declaration.function.public.internal']
+	| NodeInput<RustMap, 'declaration.function.public.internal'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.function.public.restricted'>,
 			declaration_function_public_restricted$Slots
@@ -2512,16 +2514,16 @@ type _I21 =
 			TailInput<RustMap, 'declaration.function.public.restricted', 'function.public.restricted'>,
 			declaration_function_public_restricted$Slots
 	  >
-	| RustMap['nodes']['declaration.function.public.restricted']
+	| NodeInput<RustMap, 'declaration.function.public.restricted'>
 	| ArmInput<BuildInput<RustMap, 'declaration.function.signature'>, declaration_function_signature$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.function.signature', 'signature'>, declaration_function_signature$Slots>
-	| RustMap['nodes']['declaration.function.signature']
+	| NodeInput<RustMap, 'declaration.function.signature'>
 	| ArmInput<BuildInput<RustMap, 'declaration.function.signature.extern'>, declaration_function_signature_extern$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'declaration.function.signature.extern', 'signature.extern'>,
 			declaration_function_signature_extern$Slots
 	  >
-	| RustMap['nodes']['declaration.function.signature.extern']
+	| NodeInput<RustMap, 'declaration.function.signature.extern'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.function.signature.extern.private'>,
 			declaration_function_signature_extern_private$Slots
@@ -2530,7 +2532,7 @@ type _I21 =
 			TailInput<RustMap, 'declaration.function.signature.extern.private', 'signature.extern.private'>,
 			declaration_function_signature_extern_private$Slots
 	  >
-	| RustMap['nodes']['declaration.function.signature.extern.private']
+	| NodeInput<RustMap, 'declaration.function.signature.extern.private'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.function.signature.extern.public'>,
 			declaration_function_signature_extern_public$Slots
@@ -2539,7 +2541,7 @@ type _I21 =
 			TailInput<RustMap, 'declaration.function.signature.extern.public', 'signature.extern.public'>,
 			declaration_function_signature_extern_public$Slots
 	  >
-	| RustMap['nodes']['declaration.function.signature.extern.public']
+	| NodeInput<RustMap, 'declaration.function.signature.extern.public'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.function.signature.extern.public.internal'>,
 			declaration_function_signature_extern_public_internal$Slots
@@ -2548,7 +2550,7 @@ type _I21 =
 			TailInput<RustMap, 'declaration.function.signature.extern.public.internal', 'signature.extern.public.internal'>,
 			declaration_function_signature_extern_public_internal$Slots
 	  >
-	| RustMap['nodes']['declaration.function.signature.extern.public.internal']
+	| NodeInput<RustMap, 'declaration.function.signature.extern.public.internal'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.function.signature.extern.public.restricted'>,
 			declaration_function_signature_extern_public_restricted$Slots
@@ -2561,7 +2563,7 @@ type _I21 =
 			>,
 			declaration_function_signature_extern_public_restricted$Slots
 	  >
-	| RustMap['nodes']['declaration.function.signature.extern.public.restricted']
+	| NodeInput<RustMap, 'declaration.function.signature.extern.public.restricted'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.function.signature.private'>,
 			declaration_function_signature_private$Slots
@@ -2570,13 +2572,13 @@ type _I21 =
 			TailInput<RustMap, 'declaration.function.signature.private', 'signature.private'>,
 			declaration_function_signature_private$Slots
 	  >
-	| RustMap['nodes']['declaration.function.signature.private']
+	| NodeInput<RustMap, 'declaration.function.signature.private'>
 	| ArmInput<BuildInput<RustMap, 'declaration.function.signature.public'>, declaration_function_signature_public$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'declaration.function.signature.public', 'signature.public'>,
 			declaration_function_signature_public$Slots
 	  >
-	| RustMap['nodes']['declaration.function.signature.public']
+	| NodeInput<RustMap, 'declaration.function.signature.public'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.function.signature.public.internal'>,
 			declaration_function_signature_public_internal$Slots
@@ -2585,7 +2587,7 @@ type _I21 =
 			TailInput<RustMap, 'declaration.function.signature.public.internal', 'signature.public.internal'>,
 			declaration_function_signature_public_internal$Slots
 	  >
-	| RustMap['nodes']['declaration.function.signature.public.internal']
+	| NodeInput<RustMap, 'declaration.function.signature.public.internal'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.function.signature.public.restricted'>,
 			declaration_function_signature_public_restricted$Slots
@@ -2594,19 +2596,19 @@ type _I21 =
 			TailInput<RustMap, 'declaration.function.signature.public.restricted', 'signature.public.restricted'>,
 			declaration_function_signature_public_restricted$Slots
 	  >
-	| RustMap['nodes']['declaration.function.signature.public.restricted']
+	| NodeInput<RustMap, 'declaration.function.signature.public.restricted'>
 	| BuildInput<RustMap, 'declaration.import.package'>
 	| TailInput<RustMap, 'declaration.import.package', 'package'>
-	| RustMap['nodes']['declaration.import.package']
+	| NodeInput<RustMap, 'declaration.import.package'>
 	| BuildInput<RustMap, 'declaration.import.package.private'>
 	| TailInput<RustMap, 'declaration.import.package.private', 'package.private'>
-	| RustMap['nodes']['declaration.import.package.private']
+	| NodeInput<RustMap, 'declaration.import.package.private'>
 	| BuildInput<RustMap, 'declaration.import.package.public'>
 	| TailInput<RustMap, 'declaration.import.package.public', 'package.public'>
-	| RustMap['nodes']['declaration.import.package.public']
+	| NodeInput<RustMap, 'declaration.import.package.public'>
 	| BuildInput<RustMap, 'declaration.import.package.public.internal'>
 	| TailInput<RustMap, 'declaration.import.package.public.internal', 'package.public.internal'>
-	| RustMap['nodes']['declaration.import.package.public.internal']
+	| NodeInput<RustMap, 'declaration.import.package.public.internal'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.import.package.public.restricted'>,
 			declaration_import_package_public_restricted$Slots
@@ -2615,55 +2617,55 @@ type _I21 =
 			TailInput<RustMap, 'declaration.import.package.public.restricted', 'package.public.restricted'>,
 			declaration_import_package_public_restricted$Slots
 	  >
-	| RustMap['nodes']['declaration.import.package.public.restricted']
+	| NodeInput<RustMap, 'declaration.import.package.public.restricted'>
 	| ArmInput<BuildInput<RustMap, 'declaration.macro.brace'>, declaration_macro_brace$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.macro.brace', 'brace'>, declaration_macro_brace$Slots>
-	| RustMap['nodes']['declaration.macro.brace']
+	| NodeInput<RustMap, 'declaration.macro.brace'>
 	| ArmInput<BuildInput<RustMap, 'declaration.macro.bracket'>, declaration_macro_bracket$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.macro.bracket', 'bracket'>, declaration_macro_bracket$Slots>
-	| RustMap['nodes']['declaration.macro.bracket']
+	| NodeInput<RustMap, 'declaration.macro.bracket'>
 	| ArmInput<BuildInput<RustMap, 'declaration.macro.paren'>, declaration_macro_paren$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.macro.paren', 'paren'>, declaration_macro_paren$Slots>
-	| RustMap['nodes']['declaration.macro.paren']
+	| NodeInput<RustMap, 'declaration.macro.paren'>
 	| ArmInput<BuildInput<RustMap, 'declaration.module'>, declaration_module$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.module', 'module'>, declaration_module$Slots>
-	| RustMap['nodes']['declaration.module']
+	| NodeInput<RustMap, 'declaration.module'>
 	| ArmInput<BuildInput<RustMap, 'declaration.module.foreign'>, declaration_module_foreign$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.module.foreign', 'foreign'>, declaration_module_foreign$Slots>
-	| RustMap['nodes']['declaration.module.foreign']
+	| NodeInput<RustMap, 'declaration.module.foreign'>
 	| ArmInput<BuildInput<RustMap, 'declaration.module.private'>, declaration_module_private$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.module.private', 'module.private'>, declaration_module_private$Slots>
-	| RustMap['nodes']['declaration.module.private']
+	| NodeInput<RustMap, 'declaration.module.private'>
 	| ArmInput<BuildInput<RustMap, 'declaration.module.public'>, declaration_module_public$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.module.public', 'module.public'>, declaration_module_public$Slots>
-	| RustMap['nodes']['declaration.module.public']
+	| NodeInput<RustMap, 'declaration.module.public'>
 	| ArmInput<BuildInput<RustMap, 'declaration.module.public.internal'>, declaration_module_public_internal$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'declaration.module.public.internal', 'module.public.internal'>,
 			declaration_module_public_internal$Slots
 	  >
-	| RustMap['nodes']['declaration.module.public.internal']
+	| NodeInput<RustMap, 'declaration.module.public.internal'>
 	| ArmInput<BuildInput<RustMap, 'declaration.module.public.restricted'>, declaration_module_public_restricted$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'declaration.module.public.restricted', 'module.public.restricted'>,
 			declaration_module_public_restricted$Slots
 	  >
-	| RustMap['nodes']['declaration.module.public.restricted']
+	| NodeInput<RustMap, 'declaration.module.public.restricted'>
 	| ArmInput<BuildInput<RustMap, 'declaration.type.enum'>, declaration_type_enum$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.type.enum', 'enum'>, declaration_type_enum$Slots>
-	| RustMap['nodes']['declaration.type.enum']
+	| NodeInput<RustMap, 'declaration.type.enum'>
 	| ArmInput<BuildInput<RustMap, 'declaration.type.enum.private'>, declaration_type_enum_private$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.type.enum.private', 'enum.private'>, declaration_type_enum_private$Slots>
-	| RustMap['nodes']['declaration.type.enum.private']
+	| NodeInput<RustMap, 'declaration.type.enum.private'>
 	| ArmInput<BuildInput<RustMap, 'declaration.type.enum.public'>, declaration_type_enum_public$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.type.enum.public', 'enum.public'>, declaration_type_enum_public$Slots>
-	| RustMap['nodes']['declaration.type.enum.public']
+	| NodeInput<RustMap, 'declaration.type.enum.public'>
 	| ArmInput<BuildInput<RustMap, 'declaration.type.enum.public.internal'>, declaration_type_enum_public_internal$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'declaration.type.enum.public.internal', 'enum.public.internal'>,
 			declaration_type_enum_public_internal$Slots
 	  >
-	| RustMap['nodes']['declaration.type.enum.public.internal']
+	| NodeInput<RustMap, 'declaration.type.enum.public.internal'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.type.enum.public.restricted'>,
 			declaration_type_enum_public_restricted$Slots
@@ -2672,10 +2674,10 @@ type _I21 =
 			TailInput<RustMap, 'declaration.type.enum.public.restricted', 'enum.public.restricted'>,
 			declaration_type_enum_public_restricted$Slots
 	  >
-	| RustMap['nodes']['declaration.type.enum.public.restricted']
+	| NodeInput<RustMap, 'declaration.type.enum.public.restricted'>
 	| ArmInput<BuildInput<RustMap, 'declaration.type.interface.trait'>, declaration_type_interface_trait$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.type.interface.trait', 'trait'>, declaration_type_interface_trait$Slots>
-	| RustMap['nodes']['declaration.type.interface.trait']
+	| NodeInput<RustMap, 'declaration.type.interface.trait'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.type.interface.trait.private'>,
 			declaration_type_interface_trait_private$Slots
@@ -2684,7 +2686,7 @@ type _I21 =
 			TailInput<RustMap, 'declaration.type.interface.trait.private', 'trait.private'>,
 			declaration_type_interface_trait_private$Slots
 	  >
-	| RustMap['nodes']['declaration.type.interface.trait.private']
+	| NodeInput<RustMap, 'declaration.type.interface.trait.private'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.type.interface.trait.public'>,
 			declaration_type_interface_trait_public$Slots
@@ -2693,7 +2695,7 @@ type _I21 =
 			TailInput<RustMap, 'declaration.type.interface.trait.public', 'trait.public'>,
 			declaration_type_interface_trait_public$Slots
 	  >
-	| RustMap['nodes']['declaration.type.interface.trait.public']
+	| NodeInput<RustMap, 'declaration.type.interface.trait.public'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.type.interface.trait.public.internal'>,
 			declaration_type_interface_trait_public_internal$Slots
@@ -2702,7 +2704,7 @@ type _I21 =
 			TailInput<RustMap, 'declaration.type.interface.trait.public.internal', 'trait.public.internal'>,
 			declaration_type_interface_trait_public_internal$Slots
 	  >
-	| RustMap['nodes']['declaration.type.interface.trait.public.internal']
+	| NodeInput<RustMap, 'declaration.type.interface.trait.public.internal'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.type.interface.trait.public.restricted'>,
 			declaration_type_interface_trait_public_restricted$Slots
@@ -2711,22 +2713,22 @@ type _I21 =
 			TailInput<RustMap, 'declaration.type.interface.trait.public.restricted', 'trait.public.restricted'>,
 			declaration_type_interface_trait_public_restricted$Slots
 	  >
-	| RustMap['nodes']['declaration.type.interface.trait.public.restricted']
+	| NodeInput<RustMap, 'declaration.type.interface.trait.public.restricted'>
 	| ArmInput<BuildInput<RustMap, 'declaration.type.struct'>, declaration_type_struct$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.type.struct', 'type.struct'>, declaration_type_struct$Slots>
-	| RustMap['nodes']['declaration.type.struct']
+	| NodeInput<RustMap, 'declaration.type.struct'>
 	| ArmInput<BuildInput<RustMap, 'declaration.type.struct.private'>, declaration_type_struct_private$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'declaration.type.struct.private', 'struct.private'>,
 			declaration_type_struct_private$Slots
 	  >
-	| RustMap['nodes']['declaration.type.struct.private']
+	| NodeInput<RustMap, 'declaration.type.struct.private'>
 	| ArmInput<BuildInput<RustMap, 'declaration.type.struct.public'>, declaration_type_struct_public$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'declaration.type.struct.public', 'struct.public'>,
 			declaration_type_struct_public$Slots
 	  >
-	| RustMap['nodes']['declaration.type.struct.public']
+	| NodeInput<RustMap, 'declaration.type.struct.public'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.type.struct.public.internal'>,
 			declaration_type_struct_public_internal$Slots
@@ -2735,7 +2737,7 @@ type _I21 =
 			TailInput<RustMap, 'declaration.type.struct.public.internal', 'struct.public.internal'>,
 			declaration_type_struct_public_internal$Slots
 	  >
-	| RustMap['nodes']['declaration.type.struct.public.internal']
+	| NodeInput<RustMap, 'declaration.type.struct.public.internal'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.type.struct.public.restricted'>,
 			declaration_type_struct_public_restricted$Slots
@@ -2744,22 +2746,22 @@ type _I21 =
 			TailInput<RustMap, 'declaration.type.struct.public.restricted', 'struct.public.restricted'>,
 			declaration_type_struct_public_restricted$Slots
 	  >
-	| RustMap['nodes']['declaration.type.struct.public.restricted']
+	| NodeInput<RustMap, 'declaration.type.struct.public.restricted'>
 	| ArmInput<BuildInput<RustMap, 'declaration.type.struct.tuple'>, declaration_type_struct_tuple$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.type.struct.tuple', 'struct.tuple'>, declaration_type_struct_tuple$Slots>
-	| RustMap['nodes']['declaration.type.struct.tuple']
+	| NodeInput<RustMap, 'declaration.type.struct.tuple'>
 	| ArmInput<BuildInput<RustMap, 'declaration.type.struct.tuple.private'>, declaration_type_struct_tuple_private$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'declaration.type.struct.tuple.private', 'tuple.private'>,
 			declaration_type_struct_tuple_private$Slots
 	  >
-	| RustMap['nodes']['declaration.type.struct.tuple.private']
+	| NodeInput<RustMap, 'declaration.type.struct.tuple.private'>
 	| ArmInput<BuildInput<RustMap, 'declaration.type.struct.tuple.public'>, declaration_type_struct_tuple_public$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'declaration.type.struct.tuple.public', 'tuple.public'>,
 			declaration_type_struct_tuple_public$Slots
 	  >
-	| RustMap['nodes']['declaration.type.struct.tuple.public']
+	| NodeInput<RustMap, 'declaration.type.struct.tuple.public'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.type.struct.tuple.public.internal'>,
 			declaration_type_struct_tuple_public_internal$Slots
@@ -2768,7 +2770,7 @@ type _I21 =
 			TailInput<RustMap, 'declaration.type.struct.tuple.public.internal', 'tuple.public.internal'>,
 			declaration_type_struct_tuple_public_internal$Slots
 	  >
-	| RustMap['nodes']['declaration.type.struct.tuple.public.internal']
+	| NodeInput<RustMap, 'declaration.type.struct.tuple.public.internal'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.type.struct.tuple.public.restricted'>,
 			declaration_type_struct_tuple_public_restricted$Slots
@@ -2777,22 +2779,22 @@ type _I21 =
 			TailInput<RustMap, 'declaration.type.struct.tuple.public.restricted', 'tuple.public.restricted'>,
 			declaration_type_struct_tuple_public_restricted$Slots
 	  >
-	| RustMap['nodes']['declaration.type.struct.tuple.public.restricted']
+	| NodeInput<RustMap, 'declaration.type.struct.tuple.public.restricted'>
 	| ArmInput<BuildInput<RustMap, 'declaration.type.struct.unit'>, declaration_type_struct_unit$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.type.struct.unit', 'unit'>, declaration_type_struct_unit$Slots>
-	| RustMap['nodes']['declaration.type.struct.unit']
+	| NodeInput<RustMap, 'declaration.type.struct.unit'>
 	| ArmInput<BuildInput<RustMap, 'declaration.type.struct.unit.private'>, declaration_type_struct_unit_private$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'declaration.type.struct.unit.private', 'unit.private'>,
 			declaration_type_struct_unit_private$Slots
 	  >
-	| RustMap['nodes']['declaration.type.struct.unit.private']
+	| NodeInput<RustMap, 'declaration.type.struct.unit.private'>
 	| ArmInput<BuildInput<RustMap, 'declaration.type.struct.unit.public'>, declaration_type_struct_unit_public$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'declaration.type.struct.unit.public', 'unit.public'>,
 			declaration_type_struct_unit_public$Slots
 	  >
-	| RustMap['nodes']['declaration.type.struct.unit.public']
+	| NodeInput<RustMap, 'declaration.type.struct.unit.public'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.type.struct.unit.public.internal'>,
 			declaration_type_struct_unit_public_internal$Slots
@@ -2801,7 +2803,7 @@ type _I21 =
 			TailInput<RustMap, 'declaration.type.struct.unit.public.internal', 'unit.public.internal'>,
 			declaration_type_struct_unit_public_internal$Slots
 	  >
-	| RustMap['nodes']['declaration.type.struct.unit.public.internal']
+	| NodeInput<RustMap, 'declaration.type.struct.unit.public.internal'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.type.struct.unit.public.restricted'>,
 			declaration_type_struct_unit_public_restricted$Slots
@@ -2810,10 +2812,10 @@ type _I21 =
 			TailInput<RustMap, 'declaration.type.struct.unit.public.restricted', 'unit.public.restricted'>,
 			declaration_type_struct_unit_public_restricted$Slots
 	  >
-	| RustMap['nodes']['declaration.type.struct.unit.public.restricted']
+	| NodeInput<RustMap, 'declaration.type.struct.unit.public.restricted'>
 	| ArmInput<BuildInput<RustMap, 'declaration.type.type_alias'>, declaration_type_type_alias$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.type.type_alias', 'type_alias'>, declaration_type_type_alias$Slots>
-	| RustMap['nodes']['declaration.type.type_alias']
+	| NodeInput<RustMap, 'declaration.type.type_alias'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.type.type_alias.associated'>,
 			declaration_type_type_alias_associated$Slots
@@ -2822,19 +2824,19 @@ type _I21 =
 			TailInput<RustMap, 'declaration.type.type_alias.associated', 'associated'>,
 			declaration_type_type_alias_associated$Slots
 	  >
-	| RustMap['nodes']['declaration.type.type_alias.associated']
+	| NodeInput<RustMap, 'declaration.type.type_alias.associated'>
 	| ArmInput<BuildInput<RustMap, 'declaration.type.type_alias.private'>, declaration_type_type_alias_private$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'declaration.type.type_alias.private', 'type_alias.private'>,
 			declaration_type_type_alias_private$Slots
 	  >
-	| RustMap['nodes']['declaration.type.type_alias.private']
+	| NodeInput<RustMap, 'declaration.type.type_alias.private'>
 	| ArmInput<BuildInput<RustMap, 'declaration.type.type_alias.public'>, declaration_type_type_alias_public$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'declaration.type.type_alias.public', 'type_alias.public'>,
 			declaration_type_type_alias_public$Slots
 	  >
-	| RustMap['nodes']['declaration.type.type_alias.public']
+	| NodeInput<RustMap, 'declaration.type.type_alias.public'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.type.type_alias.public.internal'>,
 			declaration_type_type_alias_public_internal$Slots
@@ -2843,7 +2845,7 @@ type _I21 =
 			TailInput<RustMap, 'declaration.type.type_alias.public.internal', 'type_alias.public.internal'>,
 			declaration_type_type_alias_public_internal$Slots
 	  >
-	| RustMap['nodes']['declaration.type.type_alias.public.internal']
+	| NodeInput<RustMap, 'declaration.type.type_alias.public.internal'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.type.type_alias.public.restricted'>,
 			declaration_type_type_alias_public_restricted$Slots
@@ -2852,19 +2854,19 @@ type _I21 =
 			TailInput<RustMap, 'declaration.type.type_alias.public.restricted', 'type_alias.public.restricted'>,
 			declaration_type_type_alias_public_restricted$Slots
 	  >
-	| RustMap['nodes']['declaration.type.type_alias.public.restricted']
+	| NodeInput<RustMap, 'declaration.type.type_alias.public.restricted'>
 	| ArmInput<BuildInput<RustMap, 'declaration.type.union'>, declaration_type_union$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.type.union', 'union'>, declaration_type_union$Slots>
-	| RustMap['nodes']['declaration.type.union']
+	| NodeInput<RustMap, 'declaration.type.union'>
 	| ArmInput<BuildInput<RustMap, 'declaration.type.union.private'>, declaration_type_union_private$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'declaration.type.union.private', 'union.private'>,
 			declaration_type_union_private$Slots
 	  >
-	| RustMap['nodes']['declaration.type.union.private']
+	| NodeInput<RustMap, 'declaration.type.union.private'>
 	| ArmInput<BuildInput<RustMap, 'declaration.type.union.public'>, declaration_type_union_public$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.type.union.public', 'union.public'>, declaration_type_union_public$Slots>
-	| RustMap['nodes']['declaration.type.union.public']
+	| NodeInput<RustMap, 'declaration.type.union.public'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.type.union.public.internal'>,
 			declaration_type_union_public_internal$Slots
@@ -2873,7 +2875,7 @@ type _I21 =
 			TailInput<RustMap, 'declaration.type.union.public.internal', 'union.public.internal'>,
 			declaration_type_union_public_internal$Slots
 	  >
-	| RustMap['nodes']['declaration.type.union.public.internal']
+	| NodeInput<RustMap, 'declaration.type.union.public.internal'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.type.union.public.restricted'>,
 			declaration_type_union_public_restricted$Slots
@@ -2882,22 +2884,22 @@ type _I21 =
 			TailInput<RustMap, 'declaration.type.union.public.restricted', 'union.public.restricted'>,
 			declaration_type_union_public_restricted$Slots
 	  >
-	| RustMap['nodes']['declaration.type.union.public.restricted']
+	| NodeInput<RustMap, 'declaration.type.union.public.restricted'>
 	| ArmInput<BuildInput<RustMap, 'declaration.variable'>, declaration_variable$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.variable', 'variable'>, declaration_variable$Slots>
-	| RustMap['nodes']['declaration.variable']
+	| NodeInput<RustMap, 'declaration.variable'>
 	| ArmInput<BuildInput<RustMap, 'declaration.variable.private'>, declaration_variable_private$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.variable.private', 'variable.private'>, declaration_variable_private$Slots>
-	| RustMap['nodes']['declaration.variable.private']
+	| NodeInput<RustMap, 'declaration.variable.private'>
 	| ArmInput<BuildInput<RustMap, 'declaration.variable.public'>, declaration_variable_public$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.variable.public', 'variable.public'>, declaration_variable_public$Slots>
-	| RustMap['nodes']['declaration.variable.public']
+	| NodeInput<RustMap, 'declaration.variable.public'>
 	| ArmInput<BuildInput<RustMap, 'declaration.variable.public.internal'>, declaration_variable_public_internal$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'declaration.variable.public.internal', 'variable.public.internal'>,
 			declaration_variable_public_internal$Slots
 	  >
-	| RustMap['nodes']['declaration.variable.public.internal']
+	| NodeInput<RustMap, 'declaration.variable.public.internal'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.variable.public.restricted'>,
 			declaration_variable_public_restricted$Slots
@@ -2906,16 +2908,16 @@ type _I21 =
 			TailInput<RustMap, 'declaration.variable.public.restricted', 'variable.public.restricted'>,
 			declaration_variable_public_restricted$Slots
 	  >
-	| RustMap['nodes']['declaration.variable.public.restricted']
+	| NodeInput<RustMap, 'declaration.variable.public.restricted'>
 	| ArmInput<BuildInput<RustMap, 'expression.assignment'>, expression_assignment$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.assignment', 'assignment'>, expression_assignment$Slots>
-	| RustMap['nodes']['expression.assignment']
+	| NodeInput<RustMap, 'expression.assignment'>
 	| ArmInput<BuildInput<RustMap, 'expression.assignment.compound.add'>, expression_assignment_compound_add$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'expression.assignment.compound.add', 'compound.add'>,
 			expression_assignment_compound_add$Slots
 	  >
-	| RustMap['nodes']['expression.assignment.compound.add']
+	| NodeInput<RustMap, 'expression.assignment.compound.add'>
 	| ArmInput<
 			BuildInput<RustMap, 'expression.assignment.compound.bitwise_and'>,
 			expression_assignment_compound_bitwise_and$Slots
@@ -2924,7 +2926,7 @@ type _I21 =
 			TailInput<RustMap, 'expression.assignment.compound.bitwise_and', 'bitwise_and'>,
 			expression_assignment_compound_bitwise_and$Slots
 	  >
-	| RustMap['nodes']['expression.assignment.compound.bitwise_and']
+	| NodeInput<RustMap, 'expression.assignment.compound.bitwise_and'>
 	| ArmInput<
 			BuildInput<RustMap, 'expression.assignment.compound.bitwise_or'>,
 			expression_assignment_compound_bitwise_or$Slots
@@ -2933,7 +2935,7 @@ type _I21 =
 			TailInput<RustMap, 'expression.assignment.compound.bitwise_or', 'bitwise_or'>,
 			expression_assignment_compound_bitwise_or$Slots
 	  >
-	| RustMap['nodes']['expression.assignment.compound.bitwise_or']
+	| NodeInput<RustMap, 'expression.assignment.compound.bitwise_or'>
 	| ArmInput<
 			BuildInput<RustMap, 'expression.assignment.compound.bitwise_xor'>,
 			expression_assignment_compound_bitwise_xor$Slots
@@ -2942,19 +2944,19 @@ type _I21 =
 			TailInput<RustMap, 'expression.assignment.compound.bitwise_xor', 'bitwise_xor'>,
 			expression_assignment_compound_bitwise_xor$Slots
 	  >
-	| RustMap['nodes']['expression.assignment.compound.bitwise_xor']
+	| NodeInput<RustMap, 'expression.assignment.compound.bitwise_xor'>
 	| ArmInput<BuildInput<RustMap, 'expression.assignment.compound.divide'>, expression_assignment_compound_divide$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'expression.assignment.compound.divide', 'compound.divide'>,
 			expression_assignment_compound_divide$Slots
 	  >
-	| RustMap['nodes']['expression.assignment.compound.divide']
+	| NodeInput<RustMap, 'expression.assignment.compound.divide'>
 	| ArmInput<BuildInput<RustMap, 'expression.assignment.compound.modulo'>, expression_assignment_compound_modulo$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'expression.assignment.compound.modulo', 'compound.modulo'>,
 			expression_assignment_compound_modulo$Slots
 	  >
-	| RustMap['nodes']['expression.assignment.compound.modulo']
+	| NodeInput<RustMap, 'expression.assignment.compound.modulo'>
 	| ArmInput<
 			BuildInput<RustMap, 'expression.assignment.compound.multiply'>,
 			expression_assignment_compound_multiply$Slots
@@ -2963,7 +2965,7 @@ type _I21 =
 			TailInput<RustMap, 'expression.assignment.compound.multiply', 'compound.multiply'>,
 			expression_assignment_compound_multiply$Slots
 	  >
-	| RustMap['nodes']['expression.assignment.compound.multiply']
+	| NodeInput<RustMap, 'expression.assignment.compound.multiply'>
 	| ArmInput<
 			BuildInput<RustMap, 'expression.assignment.compound.shift_left'>,
 			expression_assignment_compound_shift_left$Slots
@@ -2972,7 +2974,7 @@ type _I21 =
 			TailInput<RustMap, 'expression.assignment.compound.shift_left', 'shift_left'>,
 			expression_assignment_compound_shift_left$Slots
 	  >
-	| RustMap['nodes']['expression.assignment.compound.shift_left']
+	| NodeInput<RustMap, 'expression.assignment.compound.shift_left'>
 	| ArmInput<
 			BuildInput<RustMap, 'expression.assignment.compound.shift_right'>,
 			expression_assignment_compound_shift_right$Slots
@@ -2981,7 +2983,7 @@ type _I21 =
 			TailInput<RustMap, 'expression.assignment.compound.shift_right', 'shift_right'>,
 			expression_assignment_compound_shift_right$Slots
 	  >
-	| RustMap['nodes']['expression.assignment.compound.shift_right']
+	| NodeInput<RustMap, 'expression.assignment.compound.shift_right'>
 	| ArmInput<
 			BuildInput<RustMap, 'expression.assignment.compound.subtract'>,
 			expression_assignment_compound_subtract$Slots
@@ -2990,61 +2992,61 @@ type _I21 =
 			TailInput<RustMap, 'expression.assignment.compound.subtract', 'compound.subtract'>,
 			expression_assignment_compound_subtract$Slots
 	  >
-	| RustMap['nodes']['expression.assignment.compound.subtract']
+	| NodeInput<RustMap, 'expression.assignment.compound.subtract'>
 	| ArmInput<BuildInput<RustMap, 'expression.await'>, expression_await$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.await', 'await'>, expression_await$Slots>
-	| RustMap['nodes']['expression.await']
+	| NodeInput<RustMap, 'expression.await'>
 	| ArmInput<BuildInput<RustMap, 'expression.binary.arithmetic.add'>, expression_binary_arithmetic_add$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'expression.binary.arithmetic.add', 'arithmetic.add'>,
 			expression_binary_arithmetic_add$Slots
 	  >
-	| RustMap['nodes']['expression.binary.arithmetic.add']
+	| NodeInput<RustMap, 'expression.binary.arithmetic.add'>
 	| ArmInput<BuildInput<RustMap, 'expression.binary.arithmetic.divide'>, expression_binary_arithmetic_divide$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'expression.binary.arithmetic.divide', 'arithmetic.divide'>,
 			expression_binary_arithmetic_divide$Slots
 	  >
-	| RustMap['nodes']['expression.binary.arithmetic.divide']
+	| NodeInput<RustMap, 'expression.binary.arithmetic.divide'>
 	| ArmInput<BuildInput<RustMap, 'expression.binary.arithmetic.modulo'>, expression_binary_arithmetic_modulo$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'expression.binary.arithmetic.modulo', 'arithmetic.modulo'>,
 			expression_binary_arithmetic_modulo$Slots
 	  >
-	| RustMap['nodes']['expression.binary.arithmetic.modulo']
+	| NodeInput<RustMap, 'expression.binary.arithmetic.modulo'>
 	| ArmInput<BuildInput<RustMap, 'expression.binary.arithmetic.multiply'>, expression_binary_arithmetic_multiply$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'expression.binary.arithmetic.multiply', 'arithmetic.multiply'>,
 			expression_binary_arithmetic_multiply$Slots
 	  >
-	| RustMap['nodes']['expression.binary.arithmetic.multiply']
+	| NodeInput<RustMap, 'expression.binary.arithmetic.multiply'>
 	| ArmInput<BuildInput<RustMap, 'expression.binary.arithmetic.subtract'>, expression_binary_arithmetic_subtract$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'expression.binary.arithmetic.subtract', 'arithmetic.subtract'>,
 			expression_binary_arithmetic_subtract$Slots
 	  >
-	| RustMap['nodes']['expression.binary.arithmetic.subtract']
+	| NodeInput<RustMap, 'expression.binary.arithmetic.subtract'>
 	| ArmInput<BuildInput<RustMap, 'expression.binary.bitwise.and'>, expression_binary_bitwise_and$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.binary.bitwise.and', 'bitwise.and'>, expression_binary_bitwise_and$Slots>
-	| RustMap['nodes']['expression.binary.bitwise.and']
+	| NodeInput<RustMap, 'expression.binary.bitwise.and'>
 	| ArmInput<BuildInput<RustMap, 'expression.binary.bitwise.or'>, expression_binary_bitwise_or$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.binary.bitwise.or', 'bitwise.or'>, expression_binary_bitwise_or$Slots>
-	| RustMap['nodes']['expression.binary.bitwise.or']
+	| NodeInput<RustMap, 'expression.binary.bitwise.or'>
 	| ArmInput<BuildInput<RustMap, 'expression.binary.bitwise.xor'>, expression_binary_bitwise_xor$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.binary.bitwise.xor', 'xor'>, expression_binary_bitwise_xor$Slots>
-	| RustMap['nodes']['expression.binary.bitwise.xor']
+	| NodeInput<RustMap, 'expression.binary.bitwise.xor'>
 	| ArmInput<BuildInput<RustMap, 'expression.binary.comparison.equal'>, expression_binary_comparison_equal$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'expression.binary.comparison.equal', 'equal'>,
 			expression_binary_comparison_equal$Slots
 	  >
-	| RustMap['nodes']['expression.binary.comparison.equal']
+	| NodeInput<RustMap, 'expression.binary.comparison.equal'>
 	| ArmInput<BuildInput<RustMap, 'expression.binary.comparison.greater'>, expression_binary_comparison_greater$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'expression.binary.comparison.greater', 'greater'>,
 			expression_binary_comparison_greater$Slots
 	  >
-	| RustMap['nodes']['expression.binary.comparison.greater']
+	| NodeInput<RustMap, 'expression.binary.comparison.greater'>
 	| ArmInput<
 			BuildInput<RustMap, 'expression.binary.comparison.greater_equal'>,
 			expression_binary_comparison_greater_equal$Slots
@@ -3053,10 +3055,10 @@ type _I21 =
 			TailInput<RustMap, 'expression.binary.comparison.greater_equal', 'greater_equal'>,
 			expression_binary_comparison_greater_equal$Slots
 	  >
-	| RustMap['nodes']['expression.binary.comparison.greater_equal']
+	| NodeInput<RustMap, 'expression.binary.comparison.greater_equal'>
 	| ArmInput<BuildInput<RustMap, 'expression.binary.comparison.less'>, expression_binary_comparison_less$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.binary.comparison.less', 'less'>, expression_binary_comparison_less$Slots>
-	| RustMap['nodes']['expression.binary.comparison.less']
+	| NodeInput<RustMap, 'expression.binary.comparison.less'>
 	| ArmInput<
 			BuildInput<RustMap, 'expression.binary.comparison.less_equal'>,
 			expression_binary_comparison_less_equal$Slots
@@ -3065,7 +3067,7 @@ type _I21 =
 			TailInput<RustMap, 'expression.binary.comparison.less_equal', 'less_equal'>,
 			expression_binary_comparison_less_equal$Slots
 	  >
-	| RustMap['nodes']['expression.binary.comparison.less_equal']
+	| NodeInput<RustMap, 'expression.binary.comparison.less_equal'>
 	| ArmInput<
 			BuildInput<RustMap, 'expression.binary.comparison.not_equal'>,
 			expression_binary_comparison_not_equal$Slots
@@ -3074,226 +3076,226 @@ type _I21 =
 			TailInput<RustMap, 'expression.binary.comparison.not_equal', 'not_equal'>,
 			expression_binary_comparison_not_equal$Slots
 	  >
-	| RustMap['nodes']['expression.binary.comparison.not_equal']
+	| NodeInput<RustMap, 'expression.binary.comparison.not_equal'>
 	| ArmInput<BuildInput<RustMap, 'expression.binary.logical.and'>, expression_binary_logical_and$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.binary.logical.and', 'logical.and'>, expression_binary_logical_and$Slots>
-	| RustMap['nodes']['expression.binary.logical.and']
+	| NodeInput<RustMap, 'expression.binary.logical.and'>
 	| ArmInput<BuildInput<RustMap, 'expression.binary.logical.or'>, expression_binary_logical_or$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.binary.logical.or', 'logical.or'>, expression_binary_logical_or$Slots>
-	| RustMap['nodes']['expression.binary.logical.or']
+	| NodeInput<RustMap, 'expression.binary.logical.or'>
 	| ArmInput<BuildInput<RustMap, 'expression.binary.shift.left'>, expression_binary_shift_left$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.binary.shift.left', 'left'>, expression_binary_shift_left$Slots>
-	| RustMap['nodes']['expression.binary.shift.left']
+	| NodeInput<RustMap, 'expression.binary.shift.left'>
 	| ArmInput<BuildInput<RustMap, 'expression.binary.shift.right'>, expression_binary_shift_right$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.binary.shift.right', 'right'>, expression_binary_shift_right$Slots>
-	| RustMap['nodes']['expression.binary.shift.right']
+	| NodeInput<RustMap, 'expression.binary.shift.right'>
 	| ArmInput<BuildInput<RustMap, 'expression.call'>, expression_call$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.call', 'call'>, expression_call$Slots>
-	| RustMap['nodes']['expression.call']
+	| NodeInput<RustMap, 'expression.call'>
 	| ArmInput<BuildInput<RustMap, 'expression.call.macro'>, expression_call_macro$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.call.macro', 'macro'>, expression_call_macro$Slots>
-	| RustMap['nodes']['expression.call.macro']
+	| NodeInput<RustMap, 'expression.call.macro'>
 	| ArmInput<BuildInput<RustMap, 'expression.call.member'>, expression_call_member$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.call.member', 'call.member'>, expression_call_member$Slots>
-	| RustMap['nodes']['expression.call.member']
+	| NodeInput<RustMap, 'expression.call.member'>
 	| ArmInput<BuildInput<RustMap, 'expression.call.qualified'>, expression_call_qualified$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.call.qualified', 'call.qualified'>, expression_call_qualified$Slots>
-	| RustMap['nodes']['expression.call.qualified']
+	| NodeInput<RustMap, 'expression.call.qualified'>
 	| ArmInput<BuildInput<RustMap, 'expression.cast.conversion'>, expression_cast_conversion$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.cast.conversion', 'conversion'>, expression_cast_conversion$Slots>
-	| RustMap['nodes']['expression.cast.conversion']
+	| NodeInput<RustMap, 'expression.cast.conversion'>
 	| ArmInput<BuildInput<RustMap, 'expression.collection.list'>, expression_collection_list$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.collection.list', 'list'>, expression_collection_list$Slots>
-	| RustMap['nodes']['expression.collection.list']
+	| NodeInput<RustMap, 'expression.collection.list'>
 	| ArmInput<BuildInput<RustMap, 'expression.collection.list.repeat'>, expression_collection_list_repeat$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.collection.list.repeat', 'repeat'>, expression_collection_list_repeat$Slots>
-	| RustMap['nodes']['expression.collection.list.repeat']
+	| NodeInput<RustMap, 'expression.collection.list.repeat'>
 	| ArmInput<BuildInput<RustMap, 'expression.collection.struct'>, expression_collection_struct$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'expression.collection.struct', 'collection.struct'>,
 			expression_collection_struct$Slots
 	  >
-	| RustMap['nodes']['expression.collection.struct']
+	| NodeInput<RustMap, 'expression.collection.struct'>
 	| ArmInput<BuildInput<RustMap, 'expression.collection.tuple'>, expression_collection_tuple$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.collection.tuple', 'collection.tuple'>, expression_collection_tuple$Slots>
-	| RustMap['nodes']['expression.collection.tuple']
+	| NodeInput<RustMap, 'expression.collection.tuple'>
 	| ArmInput<BuildInput<RustMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
-	| RustMap['nodes']['expression.instantiation']
+	| NodeInput<RustMap, 'expression.instantiation'>
 	| ArmInput<BuildInput<RustMap, 'expression.lambda'>, expression_lambda$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
-	| RustMap['nodes']['expression.lambda']
+	| NodeInput<RustMap, 'expression.lambda'>
 	| ArmInput<BuildInput<RustMap, 'expression.member'>, expression_member$Slots>
-	| RustMap['nodes']['expression.member']
+	| NodeInput<RustMap, 'expression.member'>
 	| ArmInput<BuildInput<RustMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
-	| RustMap['nodes']['expression.parenthesized']
+	| NodeInput<RustMap, 'expression.parenthesized'>
 	| ArmInput<BuildInput<RustMap, 'expression.propagate'>, expression_propagate$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.propagate', 'propagate'>, expression_propagate$Slots>
-	| RustMap['nodes']['expression.propagate']
+	| NodeInput<RustMap, 'expression.propagate'>
 	| ArmInput<BuildInput<RustMap, 'expression.range.exclusive'>, expression_range_exclusive$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.range.exclusive', 'exclusive'>, expression_range_exclusive$Slots>
-	| RustMap['nodes']['expression.range.exclusive']
+	| NodeInput<RustMap, 'expression.range.exclusive'>
 	| ArmInput<BuildInput<RustMap, 'expression.range.inclusive'>, expression_range_inclusive$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.range.inclusive', 'inclusive'>, expression_range_inclusive$Slots>
-	| RustMap['nodes']['expression.range.inclusive']
+	| NodeInput<RustMap, 'expression.range.inclusive'>
 	| ArmInput<BuildInput<RustMap, 'expression.range.inclusive.legacy'>, expression_range_inclusive_legacy$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.range.inclusive.legacy', 'legacy'>, expression_range_inclusive_legacy$Slots>
-	| RustMap['nodes']['expression.range.inclusive.legacy']
+	| NodeInput<RustMap, 'expression.range.inclusive.legacy'>
 	| ArmInput<BuildInput<RustMap, 'expression.reference'>, expression_reference$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.reference', 'reference'>, expression_reference$Slots>
-	| RustMap['nodes']['expression.reference']
+	| NodeInput<RustMap, 'expression.reference'>
 	| ArmInput<BuildInput<RustMap, 'expression.subscript'>, expression_subscript$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
-	| RustMap['nodes']['expression.subscript']
+	| NodeInput<RustMap, 'expression.subscript'>
 	| ArmInput<BuildInput<RustMap, 'expression.unary.deref'>, expression_unary_deref$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.unary.deref', 'deref'>, expression_unary_deref$Slots>
-	| RustMap['nodes']['expression.unary.deref']
+	| NodeInput<RustMap, 'expression.unary.deref'>
 	| ArmInput<BuildInput<RustMap, 'expression.unary.negation'>, expression_unary_negation$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.unary.negation', 'negation'>, expression_unary_negation$Slots>
-	| RustMap['nodes']['expression.unary.negation']
+	| NodeInput<RustMap, 'expression.unary.negation'>
 	| ArmInput<BuildInput<RustMap, 'expression.unary.not'>, expression_unary_not$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.unary.not', 'not'>, expression_unary_not$Slots>
-	| RustMap['nodes']['expression.unary.not']
+	| NodeInput<RustMap, 'expression.unary.not'>
 	| ArmInput<BuildInput<RustMap, 'expression.yield'>, expression_yield$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.yield', 'yield'>, expression_yield$Slots>
-	| RustMap['nodes']['expression.yield']
+	| NodeInput<RustMap, 'expression.yield'>
 	| ArmInput<BuildInput<RustMap, 'identifier.qualified', 'scoped_identifier'>, identifier_qualified$Slots>
 	| BuildInput<RustMap, 'identifier.simple'>
 	| TailInput<RustMap, 'identifier.simple', 'simple' | 'identifier'>
-	| RustMap['nodes']['identifier.simple']
+	| NodeInput<RustMap, 'identifier.simple'>
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
-	| RustMap['nodes']['literal.boolean.false']
+	| NodeInput<RustMap, 'literal.boolean.false'>
 	| BuildInput<RustMap, 'literal.boolean.true'>
 	| TailInput<RustMap, 'literal.boolean.true', 'true'>
-	| RustMap['nodes']['literal.boolean.true']
-	| BuildInput<RustMap, 'literal.character'>
-	| TailInput<RustMap, 'literal.character', 'character'>
-	| RustMap['nodes']['literal.character']
+	| NodeInput<RustMap, 'literal.boolean.true'>
+	| ArmInput<BuildInput<RustMap, 'literal.character'>, literal_character$Slots>
+	| ArmInput<TailInput<RustMap, 'literal.character', 'character'>, literal_character$Slots>
+	| NodeInput<RustMap, 'literal.character'>
 	| BuildInput<RustMap, 'literal.number.float'>
 	| TailInput<RustMap, 'literal.number.float', 'float'>
-	| RustMap['nodes']['literal.number.float']
+	| NodeInput<RustMap, 'literal.number.float'>
 	| BuildInput<RustMap, 'literal.number.integer'>
 	| TailInput<RustMap, 'literal.number.integer', 'integer'>
-	| RustMap['nodes']['literal.number.integer']
+	| NodeInput<RustMap, 'literal.number.integer'>
 	| BuildInput<RustMap, 'literal.number.integer.binary'>
 	| TailInput<RustMap, 'literal.number.integer.binary', 'binary'>
-	| RustMap['nodes']['literal.number.integer.binary']
+	| NodeInput<RustMap, 'literal.number.integer.binary'>
 	| BuildInput<RustMap, 'literal.number.integer.hex'>
 	| TailInput<RustMap, 'literal.number.integer.hex', 'hex'>
-	| RustMap['nodes']['literal.number.integer.hex']
+	| NodeInput<RustMap, 'literal.number.integer.hex'>
 	| BuildInput<RustMap, 'literal.number.integer.octal'>
 	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
-	| RustMap['nodes']['literal.number.integer.octal']
+	| NodeInput<RustMap, 'literal.number.integer.octal'>
 	| BuildInput<RustMap, 'literal.string'>
 	| TailInput<RustMap, 'literal.string', 'string'>
-	| RustMap['nodes']['literal.string']
+	| NodeInput<RustMap, 'literal.string'>
 	| BuildInput<RustMap, 'literal.string.bytes'>
 	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
-	| RustMap['nodes']['literal.string.bytes']
+	| NodeInput<RustMap, 'literal.string.bytes'>
 	| BuildInput<RustMap, 'literal.string.bytes.raw'>
 	| TailInput<RustMap, 'literal.string.bytes.raw', 'bytes.raw'>
-	| RustMap['nodes']['literal.string.bytes.raw']
+	| NodeInput<RustMap, 'literal.string.bytes.raw'>
 	| BuildInput<RustMap, 'literal.string.c'>
 	| TailInput<RustMap, 'literal.string.c', 'c'>
-	| RustMap['nodes']['literal.string.c']
+	| NodeInput<RustMap, 'literal.string.c'>
 	| BuildInput<RustMap, 'literal.string.c.raw'>
 	| TailInput<RustMap, 'literal.string.c.raw', 'c.raw'>
-	| RustMap['nodes']['literal.string.c.raw']
+	| NodeInput<RustMap, 'literal.string.c.raw'>
 	| BuildInput<RustMap, 'literal.string.raw'>
 	| TailInput<RustMap, 'literal.string.raw', 'string.raw'>
-	| RustMap['nodes']['literal.string.raw']
+	| NodeInput<RustMap, 'literal.string.raw'>
 	| ArmInput<BuildInput<RustMap, 'statement.block'>, statement_block$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.block', 'block'>, statement_block$Slots>
-	| RustMap['nodes']['statement.block']
+	| NodeInput<RustMap, 'statement.block'>
 	| ArmInput<BuildInput<RustMap, 'statement.block.async'>, statement_block_async$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.block.async', 'async'>, statement_block_async$Slots>
-	| RustMap['nodes']['statement.block.async']
+	| NodeInput<RustMap, 'statement.block.async'>
 	| ArmInput<BuildInput<RustMap, 'statement.block.const'>, statement_block_const$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.block.const', 'const'>, statement_block_const$Slots>
-	| RustMap['nodes']['statement.block.const']
+	| NodeInput<RustMap, 'statement.block.const'>
 	| ArmInput<BuildInput<RustMap, 'statement.block.generator'>, statement_block_generator$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.block.generator', 'generator'>, statement_block_generator$Slots>
-	| RustMap['nodes']['statement.block.generator']
+	| NodeInput<RustMap, 'statement.block.generator'>
 	| ArmInput<BuildInput<RustMap, 'statement.block.try'>, statement_block_try$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.block.try', 'try'>, statement_block_try$Slots>
-	| RustMap['nodes']['statement.block.try']
+	| NodeInput<RustMap, 'statement.block.try'>
 	| ArmInput<BuildInput<RustMap, 'statement.block.unsafe'>, statement_block_unsafe$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.block.unsafe', 'unsafe'>, statement_block_unsafe$Slots>
-	| RustMap['nodes']['statement.block.unsafe']
+	| NodeInput<RustMap, 'statement.block.unsafe'>
 	| ArmInput<BuildInput<RustMap, 'statement.break'>, statement_break$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.break', 'break'>, statement_break$Slots>
-	| RustMap['nodes']['statement.break']
+	| NodeInput<RustMap, 'statement.break'>
 	| BuildInput<RustMap, 'statement.continue'>
 	| TailInput<RustMap, 'statement.continue', 'continue'>
-	| RustMap['nodes']['statement.continue']
+	| NodeInput<RustMap, 'statement.continue'>
 	| ArmInput<BuildInput<RustMap, 'statement.if'>, statement_if$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.if', 'if'>, statement_if$Slots>
-	| RustMap['nodes']['statement.if']
+	| NodeInput<RustMap, 'statement.if'>
 	| ArmInput<BuildInput<RustMap, 'statement.import'>, statement_import$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.import', 'import'>, statement_import$Slots>
-	| RustMap['nodes']['statement.import']
+	| NodeInput<RustMap, 'statement.import'>
 	| ArmInput<BuildInput<RustMap, 'statement.import.private'>, statement_import_private$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.import.private', 'import.private'>, statement_import_private$Slots>
-	| RustMap['nodes']['statement.import.private']
+	| NodeInput<RustMap, 'statement.import.private'>
 	| ArmInput<BuildInput<RustMap, 'statement.import.public'>, statement_import_public$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.import.public', 'import.public'>, statement_import_public$Slots>
-	| RustMap['nodes']['statement.import.public']
+	| NodeInput<RustMap, 'statement.import.public'>
 	| ArmInput<BuildInput<RustMap, 'statement.import.public.internal'>, statement_import_public_internal$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'statement.import.public.internal', 'import.public.internal'>,
 			statement_import_public_internal$Slots
 	  >
-	| RustMap['nodes']['statement.import.public.internal']
+	| NodeInput<RustMap, 'statement.import.public.internal'>
 	| ArmInput<BuildInput<RustMap, 'statement.import.public.restricted'>, statement_import_public_restricted$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'statement.import.public.restricted', 'import.public.restricted'>,
 			statement_import_public_restricted$Slots
 	  >
-	| RustMap['nodes']['statement.import.public.restricted']
+	| NodeInput<RustMap, 'statement.import.public.restricted'>
 	| ArmInput<BuildInput<RustMap, 'statement.loop'>, statement_loop$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.loop', 'loop'>, statement_loop$Slots>
-	| RustMap['nodes']['statement.loop']
+	| NodeInput<RustMap, 'statement.loop'>
 	| ArmInput<BuildInput<RustMap, 'statement.loop.for_each'>, statement_loop_for_each$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.loop.for_each', 'for_each'>, statement_loop_for_each$Slots>
-	| RustMap['nodes']['statement.loop.for_each']
+	| NodeInput<RustMap, 'statement.loop.for_each'>
 	| ArmInput<BuildInput<RustMap, 'statement.loop.while'>, statement_loop_while$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.loop.while', 'while'>, statement_loop_while$Slots>
-	| RustMap['nodes']['statement.loop.while']
+	| NodeInput<RustMap, 'statement.loop.while'>
 	| ArmInput<BuildInput<RustMap, 'statement.match'>, statement_match$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.match', 'match'>, statement_match$Slots>
-	| RustMap['nodes']['statement.match']
+	| NodeInput<RustMap, 'statement.match'>
 	| ArmInput<BuildInput<RustMap, 'statement.return'>, statement_return$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.return', 'return'>, statement_return$Slots>
-	| RustMap['nodes']['statement.return'];
+	| NodeInput<RustMap, 'statement.return'>;
 type _I22 =
 	| BuildInput<RustMap, 'literal.string'>
 	| TailInput<RustMap, 'literal.string', 'string'>
-	| RustMap['nodes']['literal.string']
+	| NodeInput<RustMap, 'literal.string'>
 	| BuildInput<RustMap, 'literal.string.bytes'>
 	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
-	| RustMap['nodes']['literal.string.bytes']
+	| NodeInput<RustMap, 'literal.string.bytes'>
 	| BuildInput<RustMap, 'literal.string.c'>
 	| TailInput<RustMap, 'literal.string.c', 'c'>
-	| RustMap['nodes']['literal.string.c'];
+	| NodeInput<RustMap, 'literal.string.c'>;
 type _I23 =
 	| 'self'
 	| Text<RustMap, 'identifier.receiver'>
 	| Text<RustMap, 'identifier.simple'>
 	| BuildInput<RustMap, 'identifier.simple'>
 	| TailInput<RustMap, 'identifier.simple', 'simple' | 'identifier'>
-	| RustMap['nodes']['identifier.simple'];
+	| NodeInput<RustMap, 'identifier.simple'>;
 type _I24 =
 	| ArmInput<PathInput<RustMap, 'macro.clause.case.match'>, macro_clause_case_match$Slots>
-	| RustMap['nodes']['macro.clause.case.match'];
+	| NodeInput<RustMap, 'macro.clause.case.match'>;
 type _I25 =
 	| ArmInput<BuildInput<RustMap, 'declaration.member.field', 'field_declaration'>, declaration_member_field$205$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'declaration.member.field', 'field', 'field_declaration'>,
 			declaration_member_field$205$Slots
 	  >
-	| RustMap['nodes']['declaration.member.field']
+	| NodeInput<RustMap, 'declaration.member.field'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.member.field.private', 'field_declaration'>,
 			declaration_member_field_private$205$Slots
@@ -3302,7 +3304,7 @@ type _I25 =
 			TailInput<RustMap, 'declaration.member.field.private', 'private', 'field_declaration'>,
 			declaration_member_field_private$205$Slots
 	  >
-	| RustMap['nodes']['declaration.member.field.private']
+	| NodeInput<RustMap, 'declaration.member.field.private'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.member.field.public', 'field_declaration'>,
 			declaration_member_field_public$205$Slots
@@ -3311,7 +3313,7 @@ type _I25 =
 			TailInput<RustMap, 'declaration.member.field.public', 'public', 'field_declaration'>,
 			declaration_member_field_public$205$Slots
 	  >
-	| RustMap['nodes']['declaration.member.field.public']
+	| NodeInput<RustMap, 'declaration.member.field.public'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.member.field.public.internal', 'field_declaration'>,
 			declaration_member_field_public_internal$205$Slots
@@ -3320,7 +3322,7 @@ type _I25 =
 			TailInput<RustMap, 'declaration.member.field.public.internal', 'internal', 'field_declaration'>,
 			declaration_member_field_public_internal$205$Slots
 	  >
-	| RustMap['nodes']['declaration.member.field.public.internal']
+	| NodeInput<RustMap, 'declaration.member.field.public.internal'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.member.field.public.restricted', 'field_declaration'>,
 			declaration_member_field_public_restricted$205$Slots
@@ -3329,7 +3331,7 @@ type _I25 =
 			TailInput<RustMap, 'declaration.member.field.public.restricted', 'restricted', 'field_declaration'>,
 			declaration_member_field_public_restricted$205$Slots
 	  >
-	| RustMap['nodes']['declaration.member.field.public.restricted'];
+	| NodeInput<RustMap, 'declaration.member.field.public.restricted'>;
 type _I26 =
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.member.field', 'attributed_ordered_field'>,
@@ -3339,7 +3341,7 @@ type _I26 =
 			TailInput<RustMap, 'declaration.member.field', 'field', 'attributed_ordered_field'>,
 			declaration_member_field$434$Slots
 	  >
-	| RustMap['nodes']['declaration.member.field']
+	| NodeInput<RustMap, 'declaration.member.field'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.member.field.private', 'attributed_ordered_field'>,
 			declaration_member_field_private$434$Slots
@@ -3348,7 +3350,7 @@ type _I26 =
 			TailInput<RustMap, 'declaration.member.field.private', 'private', 'attributed_ordered_field'>,
 			declaration_member_field_private$434$Slots
 	  >
-	| RustMap['nodes']['declaration.member.field.private']
+	| NodeInput<RustMap, 'declaration.member.field.private'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.member.field.public', 'attributed_ordered_field'>,
 			declaration_member_field_public$434$Slots
@@ -3357,7 +3359,7 @@ type _I26 =
 			TailInput<RustMap, 'declaration.member.field.public', 'public', 'attributed_ordered_field'>,
 			declaration_member_field_public$434$Slots
 	  >
-	| RustMap['nodes']['declaration.member.field.public']
+	| NodeInput<RustMap, 'declaration.member.field.public'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.member.field.public.internal', 'attributed_ordered_field'>,
 			declaration_member_field_public_internal$434$Slots
@@ -3366,7 +3368,7 @@ type _I26 =
 			TailInput<RustMap, 'declaration.member.field.public.internal', 'internal', 'attributed_ordered_field'>,
 			declaration_member_field_public_internal$434$Slots
 	  >
-	| RustMap['nodes']['declaration.member.field.public.internal']
+	| NodeInput<RustMap, 'declaration.member.field.public.internal'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.member.field.public.restricted', 'attributed_ordered_field'>,
 			declaration_member_field_public_restricted$434$Slots
@@ -3375,27 +3377,27 @@ type _I26 =
 			TailInput<RustMap, 'declaration.member.field.public.restricted', 'restricted', 'attributed_ordered_field'>,
 			declaration_member_field_public_restricted$434$Slots
 	  >
-	| RustMap['nodes']['declaration.member.field.public.restricted'];
+	| NodeInput<RustMap, 'declaration.member.field.public.restricted'>;
 type _I27 =
 	| ';'
 	| Text<RustMap, 'statement.empty'>
 	| ArmInput<BuildInput<RustMap, 'attribute'>, attribute$Slots>
-	| RustMap['nodes']['attribute']
+	| NodeInput<RustMap, 'attribute'>
 	| ArmInput<BuildInput<RustMap, 'declaration.constant'>, declaration_constant$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.constant', 'constant'>, declaration_constant$Slots>
-	| RustMap['nodes']['declaration.constant']
+	| NodeInput<RustMap, 'declaration.constant'>
 	| ArmInput<BuildInput<RustMap, 'declaration.constant.private'>, declaration_constant_private$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.constant.private', 'constant.private'>, declaration_constant_private$Slots>
-	| RustMap['nodes']['declaration.constant.private']
+	| NodeInput<RustMap, 'declaration.constant.private'>
 	| ArmInput<BuildInput<RustMap, 'declaration.constant.public'>, declaration_constant_public$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.constant.public', 'constant.public'>, declaration_constant_public$Slots>
-	| RustMap['nodes']['declaration.constant.public']
+	| NodeInput<RustMap, 'declaration.constant.public'>
 	| ArmInput<BuildInput<RustMap, 'declaration.constant.public.internal'>, declaration_constant_public_internal$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'declaration.constant.public.internal', 'constant.public.internal'>,
 			declaration_constant_public_internal$Slots
 	  >
-	| RustMap['nodes']['declaration.constant.public.internal']
+	| NodeInput<RustMap, 'declaration.constant.public.internal'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.constant.public.restricted'>,
 			declaration_constant_public_restricted$Slots
@@ -3404,28 +3406,28 @@ type _I27 =
 			TailInput<RustMap, 'declaration.constant.public.restricted', 'constant.public.restricted'>,
 			declaration_constant_public_restricted$Slots
 	  >
-	| RustMap['nodes']['declaration.constant.public.restricted']
+	| NodeInput<RustMap, 'declaration.constant.public.restricted'>
 	| ArmInput<BuildInput<RustMap, 'declaration.extension'>, declaration_extension$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.extension', 'extension'>, declaration_extension$Slots>
-	| RustMap['nodes']['declaration.extension']
+	| NodeInput<RustMap, 'declaration.extension'>
 	| ArmInput<BuildInput<RustMap, 'declaration.function'>, declaration_function$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.function', 'function'>, declaration_function$Slots>
-	| RustMap['nodes']['declaration.function']
+	| NodeInput<RustMap, 'declaration.function'>
 	| ArmInput<BuildInput<RustMap, 'declaration.function.extern'>, declaration_function_extern$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.function.extern', 'function.extern'>, declaration_function_extern$Slots>
-	| RustMap['nodes']['declaration.function.extern']
+	| NodeInput<RustMap, 'declaration.function.extern'>
 	| ArmInput<BuildInput<RustMap, 'declaration.function.extern.private'>, declaration_function_extern_private$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'declaration.function.extern.private', 'function.extern.private'>,
 			declaration_function_extern_private$Slots
 	  >
-	| RustMap['nodes']['declaration.function.extern.private']
+	| NodeInput<RustMap, 'declaration.function.extern.private'>
 	| ArmInput<BuildInput<RustMap, 'declaration.function.extern.public'>, declaration_function_extern_public$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'declaration.function.extern.public', 'function.extern.public'>,
 			declaration_function_extern_public$Slots
 	  >
-	| RustMap['nodes']['declaration.function.extern.public']
+	| NodeInput<RustMap, 'declaration.function.extern.public'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.function.extern.public.internal'>,
 			declaration_function_extern_public_internal$Slots
@@ -3434,7 +3436,7 @@ type _I27 =
 			TailInput<RustMap, 'declaration.function.extern.public.internal', 'function.extern.public.internal'>,
 			declaration_function_extern_public_internal$Slots
 	  >
-	| RustMap['nodes']['declaration.function.extern.public.internal']
+	| NodeInput<RustMap, 'declaration.function.extern.public.internal'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.function.extern.public.restricted'>,
 			declaration_function_extern_public_restricted$Slots
@@ -3443,19 +3445,19 @@ type _I27 =
 			TailInput<RustMap, 'declaration.function.extern.public.restricted', 'function.extern.public.restricted'>,
 			declaration_function_extern_public_restricted$Slots
 	  >
-	| RustMap['nodes']['declaration.function.extern.public.restricted']
+	| NodeInput<RustMap, 'declaration.function.extern.public.restricted'>
 	| ArmInput<BuildInput<RustMap, 'declaration.function.private'>, declaration_function_private$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.function.private', 'function.private'>, declaration_function_private$Slots>
-	| RustMap['nodes']['declaration.function.private']
+	| NodeInput<RustMap, 'declaration.function.private'>
 	| ArmInput<BuildInput<RustMap, 'declaration.function.public'>, declaration_function_public$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.function.public', 'function.public'>, declaration_function_public$Slots>
-	| RustMap['nodes']['declaration.function.public']
+	| NodeInput<RustMap, 'declaration.function.public'>
 	| ArmInput<BuildInput<RustMap, 'declaration.function.public.internal'>, declaration_function_public_internal$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'declaration.function.public.internal', 'function.public.internal'>,
 			declaration_function_public_internal$Slots
 	  >
-	| RustMap['nodes']['declaration.function.public.internal']
+	| NodeInput<RustMap, 'declaration.function.public.internal'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.function.public.restricted'>,
 			declaration_function_public_restricted$Slots
@@ -3464,16 +3466,16 @@ type _I27 =
 			TailInput<RustMap, 'declaration.function.public.restricted', 'function.public.restricted'>,
 			declaration_function_public_restricted$Slots
 	  >
-	| RustMap['nodes']['declaration.function.public.restricted']
+	| NodeInput<RustMap, 'declaration.function.public.restricted'>
 	| ArmInput<BuildInput<RustMap, 'declaration.function.signature'>, declaration_function_signature$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.function.signature', 'signature'>, declaration_function_signature$Slots>
-	| RustMap['nodes']['declaration.function.signature']
+	| NodeInput<RustMap, 'declaration.function.signature'>
 	| ArmInput<BuildInput<RustMap, 'declaration.function.signature.extern'>, declaration_function_signature_extern$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'declaration.function.signature.extern', 'signature.extern'>,
 			declaration_function_signature_extern$Slots
 	  >
-	| RustMap['nodes']['declaration.function.signature.extern']
+	| NodeInput<RustMap, 'declaration.function.signature.extern'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.function.signature.extern.private'>,
 			declaration_function_signature_extern_private$Slots
@@ -3482,7 +3484,7 @@ type _I27 =
 			TailInput<RustMap, 'declaration.function.signature.extern.private', 'signature.extern.private'>,
 			declaration_function_signature_extern_private$Slots
 	  >
-	| RustMap['nodes']['declaration.function.signature.extern.private']
+	| NodeInput<RustMap, 'declaration.function.signature.extern.private'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.function.signature.extern.public'>,
 			declaration_function_signature_extern_public$Slots
@@ -3491,7 +3493,7 @@ type _I27 =
 			TailInput<RustMap, 'declaration.function.signature.extern.public', 'signature.extern.public'>,
 			declaration_function_signature_extern_public$Slots
 	  >
-	| RustMap['nodes']['declaration.function.signature.extern.public']
+	| NodeInput<RustMap, 'declaration.function.signature.extern.public'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.function.signature.extern.public.internal'>,
 			declaration_function_signature_extern_public_internal$Slots
@@ -3500,7 +3502,7 @@ type _I27 =
 			TailInput<RustMap, 'declaration.function.signature.extern.public.internal', 'signature.extern.public.internal'>,
 			declaration_function_signature_extern_public_internal$Slots
 	  >
-	| RustMap['nodes']['declaration.function.signature.extern.public.internal']
+	| NodeInput<RustMap, 'declaration.function.signature.extern.public.internal'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.function.signature.extern.public.restricted'>,
 			declaration_function_signature_extern_public_restricted$Slots
@@ -3513,7 +3515,7 @@ type _I27 =
 			>,
 			declaration_function_signature_extern_public_restricted$Slots
 	  >
-	| RustMap['nodes']['declaration.function.signature.extern.public.restricted']
+	| NodeInput<RustMap, 'declaration.function.signature.extern.public.restricted'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.function.signature.private'>,
 			declaration_function_signature_private$Slots
@@ -3522,13 +3524,13 @@ type _I27 =
 			TailInput<RustMap, 'declaration.function.signature.private', 'signature.private'>,
 			declaration_function_signature_private$Slots
 	  >
-	| RustMap['nodes']['declaration.function.signature.private']
+	| NodeInput<RustMap, 'declaration.function.signature.private'>
 	| ArmInput<BuildInput<RustMap, 'declaration.function.signature.public'>, declaration_function_signature_public$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'declaration.function.signature.public', 'signature.public'>,
 			declaration_function_signature_public$Slots
 	  >
-	| RustMap['nodes']['declaration.function.signature.public']
+	| NodeInput<RustMap, 'declaration.function.signature.public'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.function.signature.public.internal'>,
 			declaration_function_signature_public_internal$Slots
@@ -3537,7 +3539,7 @@ type _I27 =
 			TailInput<RustMap, 'declaration.function.signature.public.internal', 'signature.public.internal'>,
 			declaration_function_signature_public_internal$Slots
 	  >
-	| RustMap['nodes']['declaration.function.signature.public.internal']
+	| NodeInput<RustMap, 'declaration.function.signature.public.internal'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.function.signature.public.restricted'>,
 			declaration_function_signature_public_restricted$Slots
@@ -3546,19 +3548,19 @@ type _I27 =
 			TailInput<RustMap, 'declaration.function.signature.public.restricted', 'signature.public.restricted'>,
 			declaration_function_signature_public_restricted$Slots
 	  >
-	| RustMap['nodes']['declaration.function.signature.public.restricted']
+	| NodeInput<RustMap, 'declaration.function.signature.public.restricted'>
 	| BuildInput<RustMap, 'declaration.import.package'>
 	| TailInput<RustMap, 'declaration.import.package', 'package'>
-	| RustMap['nodes']['declaration.import.package']
+	| NodeInput<RustMap, 'declaration.import.package'>
 	| BuildInput<RustMap, 'declaration.import.package.private'>
 	| TailInput<RustMap, 'declaration.import.package.private', 'package.private'>
-	| RustMap['nodes']['declaration.import.package.private']
+	| NodeInput<RustMap, 'declaration.import.package.private'>
 	| BuildInput<RustMap, 'declaration.import.package.public'>
 	| TailInput<RustMap, 'declaration.import.package.public', 'package.public'>
-	| RustMap['nodes']['declaration.import.package.public']
+	| NodeInput<RustMap, 'declaration.import.package.public'>
 	| BuildInput<RustMap, 'declaration.import.package.public.internal'>
 	| TailInput<RustMap, 'declaration.import.package.public.internal', 'package.public.internal'>
-	| RustMap['nodes']['declaration.import.package.public.internal']
+	| NodeInput<RustMap, 'declaration.import.package.public.internal'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.import.package.public.restricted'>,
 			declaration_import_package_public_restricted$Slots
@@ -3567,55 +3569,55 @@ type _I27 =
 			TailInput<RustMap, 'declaration.import.package.public.restricted', 'package.public.restricted'>,
 			declaration_import_package_public_restricted$Slots
 	  >
-	| RustMap['nodes']['declaration.import.package.public.restricted']
+	| NodeInput<RustMap, 'declaration.import.package.public.restricted'>
 	| ArmInput<BuildInput<RustMap, 'declaration.macro.brace'>, declaration_macro_brace$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.macro.brace', 'brace'>, declaration_macro_brace$Slots>
-	| RustMap['nodes']['declaration.macro.brace']
+	| NodeInput<RustMap, 'declaration.macro.brace'>
 	| ArmInput<BuildInput<RustMap, 'declaration.macro.bracket'>, declaration_macro_bracket$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.macro.bracket', 'bracket'>, declaration_macro_bracket$Slots>
-	| RustMap['nodes']['declaration.macro.bracket']
+	| NodeInput<RustMap, 'declaration.macro.bracket'>
 	| ArmInput<BuildInput<RustMap, 'declaration.macro.paren'>, declaration_macro_paren$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.macro.paren', 'paren'>, declaration_macro_paren$Slots>
-	| RustMap['nodes']['declaration.macro.paren']
+	| NodeInput<RustMap, 'declaration.macro.paren'>
 	| ArmInput<BuildInput<RustMap, 'declaration.module'>, declaration_module$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.module', 'module'>, declaration_module$Slots>
-	| RustMap['nodes']['declaration.module']
+	| NodeInput<RustMap, 'declaration.module'>
 	| ArmInput<BuildInput<RustMap, 'declaration.module.foreign'>, declaration_module_foreign$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.module.foreign', 'foreign'>, declaration_module_foreign$Slots>
-	| RustMap['nodes']['declaration.module.foreign']
+	| NodeInput<RustMap, 'declaration.module.foreign'>
 	| ArmInput<BuildInput<RustMap, 'declaration.module.private'>, declaration_module_private$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.module.private', 'module.private'>, declaration_module_private$Slots>
-	| RustMap['nodes']['declaration.module.private']
+	| NodeInput<RustMap, 'declaration.module.private'>
 	| ArmInput<BuildInput<RustMap, 'declaration.module.public'>, declaration_module_public$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.module.public', 'module.public'>, declaration_module_public$Slots>
-	| RustMap['nodes']['declaration.module.public']
+	| NodeInput<RustMap, 'declaration.module.public'>
 	| ArmInput<BuildInput<RustMap, 'declaration.module.public.internal'>, declaration_module_public_internal$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'declaration.module.public.internal', 'module.public.internal'>,
 			declaration_module_public_internal$Slots
 	  >
-	| RustMap['nodes']['declaration.module.public.internal']
+	| NodeInput<RustMap, 'declaration.module.public.internal'>
 	| ArmInput<BuildInput<RustMap, 'declaration.module.public.restricted'>, declaration_module_public_restricted$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'declaration.module.public.restricted', 'module.public.restricted'>,
 			declaration_module_public_restricted$Slots
 	  >
-	| RustMap['nodes']['declaration.module.public.restricted']
+	| NodeInput<RustMap, 'declaration.module.public.restricted'>
 	| ArmInput<BuildInput<RustMap, 'declaration.type.enum'>, declaration_type_enum$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.type.enum', 'enum'>, declaration_type_enum$Slots>
-	| RustMap['nodes']['declaration.type.enum']
+	| NodeInput<RustMap, 'declaration.type.enum'>
 	| ArmInput<BuildInput<RustMap, 'declaration.type.enum.private'>, declaration_type_enum_private$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.type.enum.private', 'enum.private'>, declaration_type_enum_private$Slots>
-	| RustMap['nodes']['declaration.type.enum.private']
+	| NodeInput<RustMap, 'declaration.type.enum.private'>
 	| ArmInput<BuildInput<RustMap, 'declaration.type.enum.public'>, declaration_type_enum_public$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.type.enum.public', 'enum.public'>, declaration_type_enum_public$Slots>
-	| RustMap['nodes']['declaration.type.enum.public']
+	| NodeInput<RustMap, 'declaration.type.enum.public'>
 	| ArmInput<BuildInput<RustMap, 'declaration.type.enum.public.internal'>, declaration_type_enum_public_internal$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'declaration.type.enum.public.internal', 'enum.public.internal'>,
 			declaration_type_enum_public_internal$Slots
 	  >
-	| RustMap['nodes']['declaration.type.enum.public.internal']
+	| NodeInput<RustMap, 'declaration.type.enum.public.internal'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.type.enum.public.restricted'>,
 			declaration_type_enum_public_restricted$Slots
@@ -3624,10 +3626,10 @@ type _I27 =
 			TailInput<RustMap, 'declaration.type.enum.public.restricted', 'enum.public.restricted'>,
 			declaration_type_enum_public_restricted$Slots
 	  >
-	| RustMap['nodes']['declaration.type.enum.public.restricted']
+	| NodeInput<RustMap, 'declaration.type.enum.public.restricted'>
 	| ArmInput<BuildInput<RustMap, 'declaration.type.interface.trait'>, declaration_type_interface_trait$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.type.interface.trait', 'trait'>, declaration_type_interface_trait$Slots>
-	| RustMap['nodes']['declaration.type.interface.trait']
+	| NodeInput<RustMap, 'declaration.type.interface.trait'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.type.interface.trait.private'>,
 			declaration_type_interface_trait_private$Slots
@@ -3636,7 +3638,7 @@ type _I27 =
 			TailInput<RustMap, 'declaration.type.interface.trait.private', 'trait.private'>,
 			declaration_type_interface_trait_private$Slots
 	  >
-	| RustMap['nodes']['declaration.type.interface.trait.private']
+	| NodeInput<RustMap, 'declaration.type.interface.trait.private'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.type.interface.trait.public'>,
 			declaration_type_interface_trait_public$Slots
@@ -3645,7 +3647,7 @@ type _I27 =
 			TailInput<RustMap, 'declaration.type.interface.trait.public', 'trait.public'>,
 			declaration_type_interface_trait_public$Slots
 	  >
-	| RustMap['nodes']['declaration.type.interface.trait.public']
+	| NodeInput<RustMap, 'declaration.type.interface.trait.public'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.type.interface.trait.public.internal'>,
 			declaration_type_interface_trait_public_internal$Slots
@@ -3654,7 +3656,7 @@ type _I27 =
 			TailInput<RustMap, 'declaration.type.interface.trait.public.internal', 'trait.public.internal'>,
 			declaration_type_interface_trait_public_internal$Slots
 	  >
-	| RustMap['nodes']['declaration.type.interface.trait.public.internal']
+	| NodeInput<RustMap, 'declaration.type.interface.trait.public.internal'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.type.interface.trait.public.restricted'>,
 			declaration_type_interface_trait_public_restricted$Slots
@@ -3663,22 +3665,22 @@ type _I27 =
 			TailInput<RustMap, 'declaration.type.interface.trait.public.restricted', 'trait.public.restricted'>,
 			declaration_type_interface_trait_public_restricted$Slots
 	  >
-	| RustMap['nodes']['declaration.type.interface.trait.public.restricted']
+	| NodeInput<RustMap, 'declaration.type.interface.trait.public.restricted'>
 	| ArmInput<BuildInput<RustMap, 'declaration.type.struct'>, declaration_type_struct$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.type.struct', 'struct'>, declaration_type_struct$Slots>
-	| RustMap['nodes']['declaration.type.struct']
+	| NodeInput<RustMap, 'declaration.type.struct'>
 	| ArmInput<BuildInput<RustMap, 'declaration.type.struct.private'>, declaration_type_struct_private$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'declaration.type.struct.private', 'struct.private'>,
 			declaration_type_struct_private$Slots
 	  >
-	| RustMap['nodes']['declaration.type.struct.private']
+	| NodeInput<RustMap, 'declaration.type.struct.private'>
 	| ArmInput<BuildInput<RustMap, 'declaration.type.struct.public'>, declaration_type_struct_public$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'declaration.type.struct.public', 'struct.public'>,
 			declaration_type_struct_public$Slots
 	  >
-	| RustMap['nodes']['declaration.type.struct.public']
+	| NodeInput<RustMap, 'declaration.type.struct.public'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.type.struct.public.internal'>,
 			declaration_type_struct_public_internal$Slots
@@ -3687,7 +3689,7 @@ type _I27 =
 			TailInput<RustMap, 'declaration.type.struct.public.internal', 'struct.public.internal'>,
 			declaration_type_struct_public_internal$Slots
 	  >
-	| RustMap['nodes']['declaration.type.struct.public.internal']
+	| NodeInput<RustMap, 'declaration.type.struct.public.internal'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.type.struct.public.restricted'>,
 			declaration_type_struct_public_restricted$Slots
@@ -3696,22 +3698,22 @@ type _I27 =
 			TailInput<RustMap, 'declaration.type.struct.public.restricted', 'struct.public.restricted'>,
 			declaration_type_struct_public_restricted$Slots
 	  >
-	| RustMap['nodes']['declaration.type.struct.public.restricted']
+	| NodeInput<RustMap, 'declaration.type.struct.public.restricted'>
 	| ArmInput<BuildInput<RustMap, 'declaration.type.struct.tuple'>, declaration_type_struct_tuple$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.type.struct.tuple', 'tuple'>, declaration_type_struct_tuple$Slots>
-	| RustMap['nodes']['declaration.type.struct.tuple']
+	| NodeInput<RustMap, 'declaration.type.struct.tuple'>
 	| ArmInput<BuildInput<RustMap, 'declaration.type.struct.tuple.private'>, declaration_type_struct_tuple_private$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'declaration.type.struct.tuple.private', 'tuple.private'>,
 			declaration_type_struct_tuple_private$Slots
 	  >
-	| RustMap['nodes']['declaration.type.struct.tuple.private']
+	| NodeInput<RustMap, 'declaration.type.struct.tuple.private'>
 	| ArmInput<BuildInput<RustMap, 'declaration.type.struct.tuple.public'>, declaration_type_struct_tuple_public$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'declaration.type.struct.tuple.public', 'tuple.public'>,
 			declaration_type_struct_tuple_public$Slots
 	  >
-	| RustMap['nodes']['declaration.type.struct.tuple.public']
+	| NodeInput<RustMap, 'declaration.type.struct.tuple.public'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.type.struct.tuple.public.internal'>,
 			declaration_type_struct_tuple_public_internal$Slots
@@ -3720,7 +3722,7 @@ type _I27 =
 			TailInput<RustMap, 'declaration.type.struct.tuple.public.internal', 'tuple.public.internal'>,
 			declaration_type_struct_tuple_public_internal$Slots
 	  >
-	| RustMap['nodes']['declaration.type.struct.tuple.public.internal']
+	| NodeInput<RustMap, 'declaration.type.struct.tuple.public.internal'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.type.struct.tuple.public.restricted'>,
 			declaration_type_struct_tuple_public_restricted$Slots
@@ -3729,22 +3731,22 @@ type _I27 =
 			TailInput<RustMap, 'declaration.type.struct.tuple.public.restricted', 'tuple.public.restricted'>,
 			declaration_type_struct_tuple_public_restricted$Slots
 	  >
-	| RustMap['nodes']['declaration.type.struct.tuple.public.restricted']
+	| NodeInput<RustMap, 'declaration.type.struct.tuple.public.restricted'>
 	| ArmInput<BuildInput<RustMap, 'declaration.type.struct.unit'>, declaration_type_struct_unit$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.type.struct.unit', 'unit'>, declaration_type_struct_unit$Slots>
-	| RustMap['nodes']['declaration.type.struct.unit']
+	| NodeInput<RustMap, 'declaration.type.struct.unit'>
 	| ArmInput<BuildInput<RustMap, 'declaration.type.struct.unit.private'>, declaration_type_struct_unit_private$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'declaration.type.struct.unit.private', 'unit.private'>,
 			declaration_type_struct_unit_private$Slots
 	  >
-	| RustMap['nodes']['declaration.type.struct.unit.private']
+	| NodeInput<RustMap, 'declaration.type.struct.unit.private'>
 	| ArmInput<BuildInput<RustMap, 'declaration.type.struct.unit.public'>, declaration_type_struct_unit_public$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'declaration.type.struct.unit.public', 'unit.public'>,
 			declaration_type_struct_unit_public$Slots
 	  >
-	| RustMap['nodes']['declaration.type.struct.unit.public']
+	| NodeInput<RustMap, 'declaration.type.struct.unit.public'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.type.struct.unit.public.internal'>,
 			declaration_type_struct_unit_public_internal$Slots
@@ -3753,7 +3755,7 @@ type _I27 =
 			TailInput<RustMap, 'declaration.type.struct.unit.public.internal', 'unit.public.internal'>,
 			declaration_type_struct_unit_public_internal$Slots
 	  >
-	| RustMap['nodes']['declaration.type.struct.unit.public.internal']
+	| NodeInput<RustMap, 'declaration.type.struct.unit.public.internal'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.type.struct.unit.public.restricted'>,
 			declaration_type_struct_unit_public_restricted$Slots
@@ -3762,10 +3764,10 @@ type _I27 =
 			TailInput<RustMap, 'declaration.type.struct.unit.public.restricted', 'unit.public.restricted'>,
 			declaration_type_struct_unit_public_restricted$Slots
 	  >
-	| RustMap['nodes']['declaration.type.struct.unit.public.restricted']
+	| NodeInput<RustMap, 'declaration.type.struct.unit.public.restricted'>
 	| ArmInput<BuildInput<RustMap, 'declaration.type.type_alias'>, declaration_type_type_alias$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.type.type_alias', 'type_alias'>, declaration_type_type_alias$Slots>
-	| RustMap['nodes']['declaration.type.type_alias']
+	| NodeInput<RustMap, 'declaration.type.type_alias'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.type.type_alias.associated'>,
 			declaration_type_type_alias_associated$Slots
@@ -3774,19 +3776,19 @@ type _I27 =
 			TailInput<RustMap, 'declaration.type.type_alias.associated', 'associated'>,
 			declaration_type_type_alias_associated$Slots
 	  >
-	| RustMap['nodes']['declaration.type.type_alias.associated']
+	| NodeInput<RustMap, 'declaration.type.type_alias.associated'>
 	| ArmInput<BuildInput<RustMap, 'declaration.type.type_alias.private'>, declaration_type_type_alias_private$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'declaration.type.type_alias.private', 'type_alias.private'>,
 			declaration_type_type_alias_private$Slots
 	  >
-	| RustMap['nodes']['declaration.type.type_alias.private']
+	| NodeInput<RustMap, 'declaration.type.type_alias.private'>
 	| ArmInput<BuildInput<RustMap, 'declaration.type.type_alias.public'>, declaration_type_type_alias_public$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'declaration.type.type_alias.public', 'type_alias.public'>,
 			declaration_type_type_alias_public$Slots
 	  >
-	| RustMap['nodes']['declaration.type.type_alias.public']
+	| NodeInput<RustMap, 'declaration.type.type_alias.public'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.type.type_alias.public.internal'>,
 			declaration_type_type_alias_public_internal$Slots
@@ -3795,7 +3797,7 @@ type _I27 =
 			TailInput<RustMap, 'declaration.type.type_alias.public.internal', 'type_alias.public.internal'>,
 			declaration_type_type_alias_public_internal$Slots
 	  >
-	| RustMap['nodes']['declaration.type.type_alias.public.internal']
+	| NodeInput<RustMap, 'declaration.type.type_alias.public.internal'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.type.type_alias.public.restricted'>,
 			declaration_type_type_alias_public_restricted$Slots
@@ -3804,19 +3806,19 @@ type _I27 =
 			TailInput<RustMap, 'declaration.type.type_alias.public.restricted', 'type_alias.public.restricted'>,
 			declaration_type_type_alias_public_restricted$Slots
 	  >
-	| RustMap['nodes']['declaration.type.type_alias.public.restricted']
+	| NodeInput<RustMap, 'declaration.type.type_alias.public.restricted'>
 	| ArmInput<BuildInput<RustMap, 'declaration.type.union'>, declaration_type_union$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.type.union', 'union'>, declaration_type_union$Slots>
-	| RustMap['nodes']['declaration.type.union']
+	| NodeInput<RustMap, 'declaration.type.union'>
 	| ArmInput<BuildInput<RustMap, 'declaration.type.union.private'>, declaration_type_union_private$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'declaration.type.union.private', 'union.private'>,
 			declaration_type_union_private$Slots
 	  >
-	| RustMap['nodes']['declaration.type.union.private']
+	| NodeInput<RustMap, 'declaration.type.union.private'>
 	| ArmInput<BuildInput<RustMap, 'declaration.type.union.public'>, declaration_type_union_public$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.type.union.public', 'union.public'>, declaration_type_union_public$Slots>
-	| RustMap['nodes']['declaration.type.union.public']
+	| NodeInput<RustMap, 'declaration.type.union.public'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.type.union.public.internal'>,
 			declaration_type_union_public_internal$Slots
@@ -3825,7 +3827,7 @@ type _I27 =
 			TailInput<RustMap, 'declaration.type.union.public.internal', 'union.public.internal'>,
 			declaration_type_union_public_internal$Slots
 	  >
-	| RustMap['nodes']['declaration.type.union.public.internal']
+	| NodeInput<RustMap, 'declaration.type.union.public.internal'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.type.union.public.restricted'>,
 			declaration_type_union_public_restricted$Slots
@@ -3834,22 +3836,22 @@ type _I27 =
 			TailInput<RustMap, 'declaration.type.union.public.restricted', 'union.public.restricted'>,
 			declaration_type_union_public_restricted$Slots
 	  >
-	| RustMap['nodes']['declaration.type.union.public.restricted']
+	| NodeInput<RustMap, 'declaration.type.union.public.restricted'>
 	| ArmInput<BuildInput<RustMap, 'declaration.variable'>, declaration_variable$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.variable', 'variable'>, declaration_variable$Slots>
-	| RustMap['nodes']['declaration.variable']
+	| NodeInput<RustMap, 'declaration.variable'>
 	| ArmInput<BuildInput<RustMap, 'declaration.variable.private'>, declaration_variable_private$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.variable.private', 'variable.private'>, declaration_variable_private$Slots>
-	| RustMap['nodes']['declaration.variable.private']
+	| NodeInput<RustMap, 'declaration.variable.private'>
 	| ArmInput<BuildInput<RustMap, 'declaration.variable.public'>, declaration_variable_public$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.variable.public', 'variable.public'>, declaration_variable_public$Slots>
-	| RustMap['nodes']['declaration.variable.public']
+	| NodeInput<RustMap, 'declaration.variable.public'>
 	| ArmInput<BuildInput<RustMap, 'declaration.variable.public.internal'>, declaration_variable_public_internal$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'declaration.variable.public.internal', 'variable.public.internal'>,
 			declaration_variable_public_internal$Slots
 	  >
-	| RustMap['nodes']['declaration.variable.public.internal']
+	| NodeInput<RustMap, 'declaration.variable.public.internal'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.variable.public.restricted'>,
 			declaration_variable_public_restricted$Slots
@@ -3858,31 +3860,31 @@ type _I27 =
 			TailInput<RustMap, 'declaration.variable.public.restricted', 'variable.public.restricted'>,
 			declaration_variable_public_restricted$Slots
 	  >
-	| RustMap['nodes']['declaration.variable.public.restricted']
+	| NodeInput<RustMap, 'declaration.variable.public.restricted'>
 	| ArmInput<BuildInput<RustMap, 'expression.call.macro'>, expression_call_macro$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.call.macro', 'macro'>, expression_call_macro$Slots>
-	| RustMap['nodes']['expression.call.macro']
+	| NodeInput<RustMap, 'expression.call.macro'>
 	| ArmInput<BuildInput<RustMap, 'statement.import'>, statement_import$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.import', 'import'>, statement_import$Slots>
-	| RustMap['nodes']['statement.import']
+	| NodeInput<RustMap, 'statement.import'>
 	| ArmInput<BuildInput<RustMap, 'statement.import.private'>, statement_import_private$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.import.private', 'import.private'>, statement_import_private$Slots>
-	| RustMap['nodes']['statement.import.private']
+	| NodeInput<RustMap, 'statement.import.private'>
 	| ArmInput<BuildInput<RustMap, 'statement.import.public'>, statement_import_public$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.import.public', 'import.public'>, statement_import_public$Slots>
-	| RustMap['nodes']['statement.import.public']
+	| NodeInput<RustMap, 'statement.import.public'>
 	| ArmInput<BuildInput<RustMap, 'statement.import.public.internal'>, statement_import_public_internal$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'statement.import.public.internal', 'import.public.internal'>,
 			statement_import_public_internal$Slots
 	  >
-	| RustMap['nodes']['statement.import.public.internal']
+	| NodeInput<RustMap, 'statement.import.public.internal'>
 	| ArmInput<BuildInput<RustMap, 'statement.import.public.restricted'>, statement_import_public_restricted$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'statement.import.public.restricted', 'import.public.restricted'>,
 			statement_import_public_restricted$Slots
 	  >
-	| RustMap['nodes']['statement.import.public.restricted'];
+	| NodeInput<RustMap, 'statement.import.public.restricted'>;
 type _I28 =
 	| '..'
 	| '_'
@@ -3899,97 +3901,97 @@ type _I28 =
 	| ArmInput<TailInput<RustMap, 'identifier.qualified', 'qualified', 'scoped_identifier'>, identifier_qualified$Slots>
 	| BuildInput<RustMap, 'identifier.simple'>
 	| TailInput<RustMap, 'identifier.simple', 'simple' | 'identifier'>
-	| RustMap['nodes']['identifier.simple']
+	| NodeInput<RustMap, 'identifier.simple'>
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
-	| RustMap['nodes']['literal.boolean.false']
+	| NodeInput<RustMap, 'literal.boolean.false'>
 	| BuildInput<RustMap, 'literal.boolean.true'>
 	| TailInput<RustMap, 'literal.boolean.true', 'true'>
-	| RustMap['nodes']['literal.boolean.true']
-	| BuildInput<RustMap, 'literal.character'>
-	| TailInput<RustMap, 'literal.character', 'character'>
-	| RustMap['nodes']['literal.character']
+	| NodeInput<RustMap, 'literal.boolean.true'>
+	| ArmInput<BuildInput<RustMap, 'literal.character'>, literal_character$Slots>
+	| ArmInput<TailInput<RustMap, 'literal.character', 'character'>, literal_character$Slots>
+	| NodeInput<RustMap, 'literal.character'>
 	| BuildInput<RustMap, 'literal.number.float'>
 	| TailInput<RustMap, 'literal.number.float', 'float'>
-	| RustMap['nodes']['literal.number.float']
+	| NodeInput<RustMap, 'literal.number.float'>
 	| BuildInput<RustMap, 'literal.number.integer'>
 	| TailInput<RustMap, 'literal.number.integer', 'integer'>
-	| RustMap['nodes']['literal.number.integer']
+	| NodeInput<RustMap, 'literal.number.integer'>
 	| BuildInput<RustMap, 'literal.number.integer.binary'>
 	| TailInput<RustMap, 'literal.number.integer.binary', 'binary'>
-	| RustMap['nodes']['literal.number.integer.binary']
+	| NodeInput<RustMap, 'literal.number.integer.binary'>
 	| BuildInput<RustMap, 'literal.number.integer.hex'>
 	| TailInput<RustMap, 'literal.number.integer.hex', 'hex'>
-	| RustMap['nodes']['literal.number.integer.hex']
+	| NodeInput<RustMap, 'literal.number.integer.hex'>
 	| BuildInput<RustMap, 'literal.number.integer.octal'>
 	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
-	| RustMap['nodes']['literal.number.integer.octal']
+	| NodeInput<RustMap, 'literal.number.integer.octal'>
 	| BuildInput<RustMap, 'literal.number.negative'>
 	| TailInput<RustMap, 'literal.number.negative', 'negative'>
-	| RustMap['nodes']['literal.number.negative']
+	| NodeInput<RustMap, 'literal.number.negative'>
 	| BuildInput<RustMap, 'literal.string'>
 	| TailInput<RustMap, 'literal.string', 'string'>
-	| RustMap['nodes']['literal.string']
+	| NodeInput<RustMap, 'literal.string'>
 	| BuildInput<RustMap, 'literal.string.bytes'>
 	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
-	| RustMap['nodes']['literal.string.bytes']
+	| NodeInput<RustMap, 'literal.string.bytes'>
 	| BuildInput<RustMap, 'literal.string.bytes.raw'>
 	| TailInput<RustMap, 'literal.string.bytes.raw', 'bytes.raw'>
-	| RustMap['nodes']['literal.string.bytes.raw']
+	| NodeInput<RustMap, 'literal.string.bytes.raw'>
 	| BuildInput<RustMap, 'literal.string.c'>
 	| TailInput<RustMap, 'literal.string.c', 'c'>
-	| RustMap['nodes']['literal.string.c']
+	| NodeInput<RustMap, 'literal.string.c'>
 	| BuildInput<RustMap, 'literal.string.c.raw'>
 	| TailInput<RustMap, 'literal.string.c.raw', 'c.raw'>
-	| RustMap['nodes']['literal.string.c.raw']
+	| NodeInput<RustMap, 'literal.string.c.raw'>
 	| BuildInput<RustMap, 'literal.string.raw'>
 	| TailInput<RustMap, 'literal.string.raw', 'string.raw'>
-	| RustMap['nodes']['literal.string.raw']
+	| NodeInput<RustMap, 'literal.string.raw'>
 	| ArmInput<BuildInput<RustMap, 'pattern.declaration.variable'>, pattern_declaration_variable$Slots>
 	| ArmInput<TailInput<RustMap, 'pattern.declaration.variable', 'variable'>, pattern_declaration_variable$Slots>
-	| RustMap['nodes']['pattern.declaration.variable']
+	| NodeInput<RustMap, 'pattern.declaration.variable'>
 	| ArmInput<BuildInput<RustMap, 'pattern.expression.call.construct'>, pattern_expression_call_construct$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'pattern.expression.call.construct', 'construct'>,
 			pattern_expression_call_construct$Slots
 	  >
-	| RustMap['nodes']['pattern.expression.call.construct']
+	| NodeInput<RustMap, 'pattern.expression.call.construct'>
 	| ArmInput<BuildInput<RustMap, 'pattern.expression.call.macro'>, pattern_expression_call_macro$Slots>
 	| ArmInput<TailInput<RustMap, 'pattern.expression.call.macro', 'macro'>, pattern_expression_call_macro$Slots>
-	| RustMap['nodes']['pattern.expression.call.macro']
+	| NodeInput<RustMap, 'pattern.expression.call.macro'>
 	| ArmInput<BuildInput<RustMap, 'pattern.expression.collection.list'>, pattern_expression_collection_list$Slots>
 	| ArmInput<TailInput<RustMap, 'pattern.expression.collection.list', 'list'>, pattern_expression_collection_list$Slots>
-	| RustMap['nodes']['pattern.expression.collection.list']
+	| NodeInput<RustMap, 'pattern.expression.collection.list'>
 	| ArmInput<BuildInput<RustMap, 'pattern.expression.collection.tuple'>, pattern_expression_collection_tuple$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'pattern.expression.collection.tuple', 'tuple'>,
 			pattern_expression_collection_tuple$Slots
 	  >
-	| RustMap['nodes']['pattern.expression.collection.tuple']
+	| NodeInput<RustMap, 'pattern.expression.collection.tuple'>
 	| ArmInput<BuildInput<RustMap, 'pattern.expression.instantiation'>, pattern_expression_instantiation$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'pattern.expression.instantiation', 'instantiation'>,
 			pattern_expression_instantiation$Slots
 	  >
-	| RustMap['nodes']['pattern.expression.instantiation']
+	| NodeInput<RustMap, 'pattern.expression.instantiation'>
 	| ArmInput<BuildInput<RustMap, 'pattern.expression.parenthesized'>, pattern_expression_parenthesized$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'pattern.expression.parenthesized', 'parenthesized'>,
 			pattern_expression_parenthesized$Slots
 	  >
-	| RustMap['nodes']['pattern.expression.parenthesized']
+	| NodeInput<RustMap, 'pattern.expression.parenthesized'>
 	| ArmInput<BuildInput<RustMap, 'pattern.expression.range.exclusive'>, pattern_expression_range_exclusive$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'pattern.expression.range.exclusive', 'exclusive'>,
 			pattern_expression_range_exclusive$Slots
 	  >
-	| RustMap['nodes']['pattern.expression.range.exclusive']
+	| NodeInput<RustMap, 'pattern.expression.range.exclusive'>
 	| ArmInput<BuildInput<RustMap, 'pattern.expression.range.inclusive'>, pattern_expression_range_inclusive$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'pattern.expression.range.inclusive', 'inclusive'>,
 			pattern_expression_range_inclusive$Slots
 	  >
-	| RustMap['nodes']['pattern.expression.range.inclusive']
+	| NodeInput<RustMap, 'pattern.expression.range.inclusive'>
 	| ArmInput<
 			BuildInput<RustMap, 'pattern.expression.range.inclusive.legacy'>,
 			pattern_expression_range_inclusive_legacy$Slots
@@ -3998,13 +4000,13 @@ type _I28 =
 			TailInput<RustMap, 'pattern.expression.range.inclusive.legacy', 'legacy'>,
 			pattern_expression_range_inclusive_legacy$Slots
 	  >
-	| RustMap['nodes']['pattern.expression.range.inclusive.legacy']
+	| NodeInput<RustMap, 'pattern.expression.range.inclusive.legacy'>
 	| ArmInput<BuildInput<RustMap, 'pattern.expression.reference'>, pattern_expression_reference$Slots>
 	| ArmInput<TailInput<RustMap, 'pattern.expression.reference', 'reference'>, pattern_expression_reference$Slots>
-	| RustMap['nodes']['pattern.expression.reference']
+	| NodeInput<RustMap, 'pattern.expression.reference'>
 	| ArmInput<BuildInput<RustMap, 'pattern.statement.block.const'>, pattern_statement_block_const$Slots>
 	| ArmInput<TailInput<RustMap, 'pattern.statement.block.const', 'const'>, pattern_statement_block_const$Slots>
-	| RustMap['nodes']['pattern.statement.block.const'];
+	| NodeInput<RustMap, 'pattern.statement.block.const'>;
 type _I29 =
 	| '!'
 	| '()'
@@ -4047,40 +4049,40 @@ type _I29 =
 	  >
 	| BuildInput<RustMap, 'identifier.simple'>
 	| TailInput<RustMap, 'identifier.simple', 'simple' | 'identifier'>
-	| RustMap['nodes']['identifier.simple']
+	| NodeInput<RustMap, 'identifier.simple'>
 	| ArmInput<BuildInput<RustMap, 'type.abstract'>, type_abstract$Slots>
 	| ArmInput<TailInput<RustMap, 'type.abstract', 'abstract'>, type_abstract$Slots>
-	| RustMap['nodes']['type.abstract']
+	| NodeInput<RustMap, 'type.abstract'>
 	| ArmInput<BuildInput<RustMap, 'type.dynamic'>, type_dynamic$Slots>
 	| ArmInput<TailInput<RustMap, 'type.dynamic', 'dynamic'>, type_dynamic$Slots>
-	| RustMap['nodes']['type.dynamic']
+	| NodeInput<RustMap, 'type.dynamic'>
 	| ArmInput<BuildInput<RustMap, 'type.dynamic.bare'>, type_dynamic_bare$Slots>
 	| ArmInput<TailInput<RustMap, 'type.dynamic.bare', 'bare'>, type_dynamic_bare$Slots>
-	| RustMap['nodes']['type.dynamic.bare']
+	| NodeInput<RustMap, 'type.dynamic.bare'>
 	| ArmInput<BuildInput<RustMap, 'type.expression.call.macro'>, type_expression_call_macro$Slots>
 	| ArmInput<TailInput<RustMap, 'type.expression.call.macro', 'macro'>, type_expression_call_macro$Slots>
-	| RustMap['nodes']['type.expression.call.macro']
+	| NodeInput<RustMap, 'type.expression.call.macro'>
 	| ArmInput<BuildInput<RustMap, 'type.expression.collection.list'>, type_expression_collection_list$Slots>
 	| ArmInput<TailInput<RustMap, 'type.expression.collection.list', 'list'>, type_expression_collection_list$Slots>
-	| RustMap['nodes']['type.expression.collection.list']
+	| NodeInput<RustMap, 'type.expression.collection.list'>
 	| ArmInput<BuildInput<RustMap, 'type.expression.collection.list.sized'>, type_expression_collection_list_sized$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'type.expression.collection.list.sized', 'sized'>,
 			type_expression_collection_list_sized$Slots
 	  >
-	| RustMap['nodes']['type.expression.collection.list.sized']
+	| NodeInput<RustMap, 'type.expression.collection.list.sized'>
 	| ArmInput<BuildInput<RustMap, 'type.expression.collection.tuple'>, type_expression_collection_tuple$Slots>
 	| ArmInput<TailInput<RustMap, 'type.expression.collection.tuple', 'tuple'>, type_expression_collection_tuple$Slots>
-	| RustMap['nodes']['type.expression.collection.tuple']
+	| NodeInput<RustMap, 'type.expression.collection.tuple'>
 	| ArmInput<BuildInput<RustMap, 'type.expression.function'>, type_expression_function$Slots>
 	| ArmInput<TailInput<RustMap, 'type.expression.function', 'function'>, type_expression_function$Slots>
-	| RustMap['nodes']['type.expression.function']
+	| NodeInput<RustMap, 'type.expression.function'>
 	| ArmInput<BuildInput<RustMap, 'type.expression.function.extern'>, type_expression_function_extern$Slots>
 	| ArmInput<TailInput<RustMap, 'type.expression.function.extern', 'extern'>, type_expression_function_extern$Slots>
-	| RustMap['nodes']['type.expression.function.extern']
+	| NodeInput<RustMap, 'type.expression.function.extern'>
 	| ArmInput<BuildInput<RustMap, 'type.expression.instantiation'>, type_expression_instantiation$Slots>
 	| ArmInput<TailInput<RustMap, 'type.expression.instantiation', 'instantiation'>, type_expression_instantiation$Slots>
-	| RustMap['nodes']['type.expression.instantiation']
+	| NodeInput<RustMap, 'type.expression.instantiation'>
 	| ArmInput<
 			BuildInput<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>,
 			type_expression_parenthesized$365$Slots
@@ -4089,18 +4091,18 @@ type _I29 =
 			TailInput<RustMap, 'type.expression.parenthesized', 'parenthesized', 'parenthesized_type'>,
 			type_expression_parenthesized$365$Slots
 	  >
-	| RustMap['nodes']['type.expression.parenthesized']
+	| NodeInput<RustMap, 'type.expression.parenthesized'>
 	| ArmInput<BuildInput<RustMap, 'type.expression.reference'>, type_expression_reference$Slots>
 	| ArmInput<TailInput<RustMap, 'type.expression.reference', 'reference'>, type_expression_reference$Slots>
-	| RustMap['nodes']['type.expression.reference']
+	| NodeInput<RustMap, 'type.expression.reference'>
 	| ArmInput<BuildInput<RustMap, 'type.expression.reference.raw'>, type_expression_reference_raw$Slots>
 	| ArmInput<TailInput<RustMap, 'type.expression.reference.raw', 'raw'>, type_expression_reference_raw$Slots>
-	| RustMap['nodes']['type.expression.reference.raw'];
-type _I30 = PathInput<RustMap, 'identifier.lifetime'> | RustMap['nodes']['identifier.lifetime'];
+	| NodeInput<RustMap, 'type.expression.reference.raw'>;
+type _I30 = PathInput<RustMap, 'identifier.lifetime'> | NodeInput<RustMap, 'identifier.lifetime'>;
 type _I31 =
 	| ArmInput<BuildInput<RustMap, 'declaration.member.enum_member'>, declaration_member_enum_member$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.member.enum_member', 'enum_member'>, declaration_member_enum_member$Slots>
-	| RustMap['nodes']['declaration.member.enum_member']
+	| NodeInput<RustMap, 'declaration.member.enum_member'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.member.enum_member.private'>,
 			declaration_member_enum_member_private$Slots
@@ -4109,13 +4111,13 @@ type _I31 =
 			TailInput<RustMap, 'declaration.member.enum_member.private', 'enum_member.private'>,
 			declaration_member_enum_member_private$Slots
 	  >
-	| RustMap['nodes']['declaration.member.enum_member.private']
+	| NodeInput<RustMap, 'declaration.member.enum_member.private'>
 	| ArmInput<BuildInput<RustMap, 'declaration.member.enum_member.public'>, declaration_member_enum_member_public$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'declaration.member.enum_member.public', 'enum_member.public'>,
 			declaration_member_enum_member_public$Slots
 	  >
-	| RustMap['nodes']['declaration.member.enum_member.public']
+	| NodeInput<RustMap, 'declaration.member.enum_member.public'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.member.enum_member.public.internal'>,
 			declaration_member_enum_member_public_internal$Slots
@@ -4124,7 +4126,7 @@ type _I31 =
 			TailInput<RustMap, 'declaration.member.enum_member.public.internal', 'enum_member.public.internal'>,
 			declaration_member_enum_member_public_internal$Slots
 	  >
-	| RustMap['nodes']['declaration.member.enum_member.public.internal']
+	| NodeInput<RustMap, 'declaration.member.enum_member.public.internal'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.member.enum_member.public.restricted'>,
 			declaration_member_enum_member_public_restricted$Slots
@@ -4133,13 +4135,13 @@ type _I31 =
 			TailInput<RustMap, 'declaration.member.enum_member.public.restricted', 'enum_member.public.restricted'>,
 			declaration_member_enum_member_public_restricted$Slots
 	  >
-	| RustMap['nodes']['declaration.member.enum_member.public.restricted']
+	| NodeInput<RustMap, 'declaration.member.enum_member.public.restricted'>
 	| ArmInput<BuildInput<RustMap, 'declaration.member.enum_member.struct'>, declaration_member_enum_member_struct$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'declaration.member.enum_member.struct', 'struct'>,
 			declaration_member_enum_member_struct$Slots
 	  >
-	| RustMap['nodes']['declaration.member.enum_member.struct']
+	| NodeInput<RustMap, 'declaration.member.enum_member.struct'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.member.enum_member.struct.private'>,
 			declaration_member_enum_member_struct_private$Slots
@@ -4148,7 +4150,7 @@ type _I31 =
 			TailInput<RustMap, 'declaration.member.enum_member.struct.private', 'struct.private'>,
 			declaration_member_enum_member_struct_private$Slots
 	  >
-	| RustMap['nodes']['declaration.member.enum_member.struct.private']
+	| NodeInput<RustMap, 'declaration.member.enum_member.struct.private'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.member.enum_member.struct.public'>,
 			declaration_member_enum_member_struct_public$Slots
@@ -4157,7 +4159,7 @@ type _I31 =
 			TailInput<RustMap, 'declaration.member.enum_member.struct.public', 'struct.public'>,
 			declaration_member_enum_member_struct_public$Slots
 	  >
-	| RustMap['nodes']['declaration.member.enum_member.struct.public']
+	| NodeInput<RustMap, 'declaration.member.enum_member.struct.public'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.member.enum_member.struct.public.internal'>,
 			declaration_member_enum_member_struct_public_internal$Slots
@@ -4166,7 +4168,7 @@ type _I31 =
 			TailInput<RustMap, 'declaration.member.enum_member.struct.public.internal', 'struct.public.internal'>,
 			declaration_member_enum_member_struct_public_internal$Slots
 	  >
-	| RustMap['nodes']['declaration.member.enum_member.struct.public.internal']
+	| NodeInput<RustMap, 'declaration.member.enum_member.struct.public.internal'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.member.enum_member.struct.public.restricted'>,
 			declaration_member_enum_member_struct_public_restricted$Slots
@@ -4175,13 +4177,13 @@ type _I31 =
 			TailInput<RustMap, 'declaration.member.enum_member.struct.public.restricted', 'struct.public.restricted'>,
 			declaration_member_enum_member_struct_public_restricted$Slots
 	  >
-	| RustMap['nodes']['declaration.member.enum_member.struct.public.restricted']
+	| NodeInput<RustMap, 'declaration.member.enum_member.struct.public.restricted'>
 	| ArmInput<BuildInput<RustMap, 'declaration.member.enum_member.tuple'>, declaration_member_enum_member_tuple$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'declaration.member.enum_member.tuple', 'tuple'>,
 			declaration_member_enum_member_tuple$Slots
 	  >
-	| RustMap['nodes']['declaration.member.enum_member.tuple']
+	| NodeInput<RustMap, 'declaration.member.enum_member.tuple'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.member.enum_member.tuple.private'>,
 			declaration_member_enum_member_tuple_private$Slots
@@ -4190,7 +4192,7 @@ type _I31 =
 			TailInput<RustMap, 'declaration.member.enum_member.tuple.private', 'tuple.private'>,
 			declaration_member_enum_member_tuple_private$Slots
 	  >
-	| RustMap['nodes']['declaration.member.enum_member.tuple.private']
+	| NodeInput<RustMap, 'declaration.member.enum_member.tuple.private'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.member.enum_member.tuple.public'>,
 			declaration_member_enum_member_tuple_public$Slots
@@ -4199,7 +4201,7 @@ type _I31 =
 			TailInput<RustMap, 'declaration.member.enum_member.tuple.public', 'tuple.public'>,
 			declaration_member_enum_member_tuple_public$Slots
 	  >
-	| RustMap['nodes']['declaration.member.enum_member.tuple.public']
+	| NodeInput<RustMap, 'declaration.member.enum_member.tuple.public'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.member.enum_member.tuple.public.internal'>,
 			declaration_member_enum_member_tuple_public_internal$Slots
@@ -4208,7 +4210,7 @@ type _I31 =
 			TailInput<RustMap, 'declaration.member.enum_member.tuple.public.internal', 'tuple.public.internal'>,
 			declaration_member_enum_member_tuple_public_internal$Slots
 	  >
-	| RustMap['nodes']['declaration.member.enum_member.tuple.public.internal']
+	| NodeInput<RustMap, 'declaration.member.enum_member.tuple.public.internal'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.member.enum_member.tuple.public.restricted'>,
 			declaration_member_enum_member_tuple_public_restricted$Slots
@@ -4217,7 +4219,7 @@ type _I31 =
 			TailInput<RustMap, 'declaration.member.enum_member.tuple.public.restricted', 'tuple.public.restricted'>,
 			declaration_member_enum_member_tuple_public_restricted$Slots
 	  >
-	| RustMap['nodes']['declaration.member.enum_member.tuple.public.restricted'];
+	| NodeInput<RustMap, 'declaration.member.enum_member.tuple.public.restricted'>;
 type _I32 =
 	| '!'
 	| '()'
@@ -4254,13 +4256,13 @@ type _I32 =
 	| Text<RustMap, 'type.primitive.string'>
 	| ArmInput<BuildInput<RustMap, 'clause.bounds.higher_ranked'>, clause_bounds_higher_ranked$Slots>
 	| ArmInput<TailInput<RustMap, 'clause.bounds.higher_ranked', 'higher_ranked'>, clause_bounds_higher_ranked$Slots>
-	| RustMap['nodes']['clause.bounds.higher_ranked']
+	| NodeInput<RustMap, 'clause.bounds.higher_ranked'>
 	| ArmInput<BuildInput<RustMap, 'clause.bounds.removed'>, clause_bounds_removed$Slots>
 	| ArmInput<TailInput<RustMap, 'clause.bounds.removed', 'removed'>, clause_bounds_removed$Slots>
-	| RustMap['nodes']['clause.bounds.removed']
+	| NodeInput<RustMap, 'clause.bounds.removed'>
 	| BuildInput<RustMap, 'identifier.lifetime'>
 	| TailInput<RustMap, 'identifier.lifetime', 'lifetime'>
-	| RustMap['nodes']['identifier.lifetime']
+	| NodeInput<RustMap, 'identifier.lifetime'>
 	| ArmInput<BuildInput<RustMap, 'identifier.qualified', 'scoped_type_identifier'>, identifier_qualified$265$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'identifier.qualified', 'qualified', 'scoped_type_identifier'>,
@@ -4268,37 +4270,37 @@ type _I32 =
 	  >
 	| BuildInput<RustMap, 'identifier.simple'>
 	| TailInput<RustMap, 'identifier.simple', 'simple' | 'identifier'>
-	| RustMap['nodes']['identifier.simple']
+	| NodeInput<RustMap, 'identifier.simple'>
 	| ArmInput<BuildInput<RustMap, 'type.abstract'>, type_abstract$Slots>
 	| ArmInput<TailInput<RustMap, 'type.abstract', 'abstract'>, type_abstract$Slots>
-	| RustMap['nodes']['type.abstract']
+	| NodeInput<RustMap, 'type.abstract'>
 	| ArmInput<BuildInput<RustMap, 'type.dynamic'>, type_dynamic$Slots>
 	| ArmInput<TailInput<RustMap, 'type.dynamic', 'dynamic'>, type_dynamic$Slots>
-	| RustMap['nodes']['type.dynamic']
+	| NodeInput<RustMap, 'type.dynamic'>
 	| ArmInput<BuildInput<RustMap, 'type.expression.call.macro'>, type_expression_call_macro$Slots>
 	| ArmInput<TailInput<RustMap, 'type.expression.call.macro', 'macro'>, type_expression_call_macro$Slots>
-	| RustMap['nodes']['type.expression.call.macro']
+	| NodeInput<RustMap, 'type.expression.call.macro'>
 	| ArmInput<BuildInput<RustMap, 'type.expression.collection.list'>, type_expression_collection_list$Slots>
 	| ArmInput<TailInput<RustMap, 'type.expression.collection.list', 'list'>, type_expression_collection_list$Slots>
-	| RustMap['nodes']['type.expression.collection.list']
+	| NodeInput<RustMap, 'type.expression.collection.list'>
 	| ArmInput<BuildInput<RustMap, 'type.expression.collection.list.sized'>, type_expression_collection_list_sized$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'type.expression.collection.list.sized', 'sized'>,
 			type_expression_collection_list_sized$Slots
 	  >
-	| RustMap['nodes']['type.expression.collection.list.sized']
+	| NodeInput<RustMap, 'type.expression.collection.list.sized'>
 	| ArmInput<BuildInput<RustMap, 'type.expression.collection.tuple'>, type_expression_collection_tuple$Slots>
 	| ArmInput<TailInput<RustMap, 'type.expression.collection.tuple', 'tuple'>, type_expression_collection_tuple$Slots>
-	| RustMap['nodes']['type.expression.collection.tuple']
+	| NodeInput<RustMap, 'type.expression.collection.tuple'>
 	| ArmInput<BuildInput<RustMap, 'type.expression.function', 'function_type_trait'>, type_expression_function$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'type.expression.function', 'function', 'function_type_trait'>,
 			type_expression_function$Slots
 	  >
-	| RustMap['nodes']['type.expression.function']
+	| NodeInput<RustMap, 'type.expression.function'>
 	| ArmInput<BuildInput<RustMap, 'type.expression.instantiation'>, type_expression_instantiation$Slots>
 	| ArmInput<TailInput<RustMap, 'type.expression.instantiation', 'instantiation'>, type_expression_instantiation$Slots>
-	| RustMap['nodes']['type.expression.instantiation']
+	| NodeInput<RustMap, 'type.expression.instantiation'>
 	| ArmInput<
 			BuildInput<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>,
 			type_expression_parenthesized$365$Slots
@@ -4307,33 +4309,33 @@ type _I32 =
 			TailInput<RustMap, 'type.expression.parenthesized', 'parenthesized', 'parenthesized_type'>,
 			type_expression_parenthesized$365$Slots
 	  >
-	| RustMap['nodes']['type.expression.parenthesized']
+	| NodeInput<RustMap, 'type.expression.parenthesized'>
 	| ArmInput<BuildInput<RustMap, 'type.expression.reference'>, type_expression_reference$Slots>
 	| ArmInput<TailInput<RustMap, 'type.expression.reference', 'reference'>, type_expression_reference$Slots>
-	| RustMap['nodes']['type.expression.reference']
+	| NodeInput<RustMap, 'type.expression.reference'>
 	| ArmInput<BuildInput<RustMap, 'type.expression.reference.raw'>, type_expression_reference_raw$Slots>
 	| ArmInput<TailInput<RustMap, 'type.expression.reference.raw', 'raw'>, type_expression_reference_raw$Slots>
-	| RustMap['nodes']['type.expression.reference.raw'];
+	| NodeInput<RustMap, 'type.expression.reference.raw'>;
 type _I33 =
 	| ';'
 	| Text<RustMap, 'statement.empty'>
 	| ArmInput<BuildInput<RustMap, 'attribute'>, attribute$Slots>
-	| RustMap['nodes']['attribute']
+	| NodeInput<RustMap, 'attribute'>
 	| ArmInput<BuildInput<RustMap, 'declaration.constant'>, declaration_constant$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.constant', 'constant'>, declaration_constant$Slots>
-	| RustMap['nodes']['declaration.constant']
+	| NodeInput<RustMap, 'declaration.constant'>
 	| ArmInput<BuildInput<RustMap, 'declaration.constant.private'>, declaration_constant_private$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.constant.private', 'constant.private'>, declaration_constant_private$Slots>
-	| RustMap['nodes']['declaration.constant.private']
+	| NodeInput<RustMap, 'declaration.constant.private'>
 	| ArmInput<BuildInput<RustMap, 'declaration.constant.public'>, declaration_constant_public$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.constant.public', 'constant.public'>, declaration_constant_public$Slots>
-	| RustMap['nodes']['declaration.constant.public']
+	| NodeInput<RustMap, 'declaration.constant.public'>
 	| ArmInput<BuildInput<RustMap, 'declaration.constant.public.internal'>, declaration_constant_public_internal$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'declaration.constant.public.internal', 'constant.public.internal'>,
 			declaration_constant_public_internal$Slots
 	  >
-	| RustMap['nodes']['declaration.constant.public.internal']
+	| NodeInput<RustMap, 'declaration.constant.public.internal'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.constant.public.restricted'>,
 			declaration_constant_public_restricted$Slots
@@ -4342,22 +4344,22 @@ type _I33 =
 			TailInput<RustMap, 'declaration.constant.public.restricted', 'constant.public.restricted'>,
 			declaration_constant_public_restricted$Slots
 	  >
-	| RustMap['nodes']['declaration.constant.public.restricted']
+	| NodeInput<RustMap, 'declaration.constant.public.restricted'>
 	| ArmInput<BuildInput<RustMap, 'declaration.extension'>, declaration_extension$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.extension', 'extension'>, declaration_extension$Slots>
-	| RustMap['nodes']['declaration.extension']
+	| NodeInput<RustMap, 'declaration.extension'>
 	| BuildInput<RustMap, 'declaration.import.package'>
 	| TailInput<RustMap, 'declaration.import.package', 'package'>
-	| RustMap['nodes']['declaration.import.package']
+	| NodeInput<RustMap, 'declaration.import.package'>
 	| BuildInput<RustMap, 'declaration.import.package.private'>
 	| TailInput<RustMap, 'declaration.import.package.private', 'package.private'>
-	| RustMap['nodes']['declaration.import.package.private']
+	| NodeInput<RustMap, 'declaration.import.package.private'>
 	| BuildInput<RustMap, 'declaration.import.package.public'>
 	| TailInput<RustMap, 'declaration.import.package.public', 'package.public'>
-	| RustMap['nodes']['declaration.import.package.public']
+	| NodeInput<RustMap, 'declaration.import.package.public'>
 	| BuildInput<RustMap, 'declaration.import.package.public.internal'>
 	| TailInput<RustMap, 'declaration.import.package.public.internal', 'package.public.internal'>
-	| RustMap['nodes']['declaration.import.package.public.internal']
+	| NodeInput<RustMap, 'declaration.import.package.public.internal'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.import.package.public.restricted'>,
 			declaration_import_package_public_restricted$Slots
@@ -4366,25 +4368,25 @@ type _I33 =
 			TailInput<RustMap, 'declaration.import.package.public.restricted', 'package.public.restricted'>,
 			declaration_import_package_public_restricted$Slots
 	  >
-	| RustMap['nodes']['declaration.import.package.public.restricted']
+	| NodeInput<RustMap, 'declaration.import.package.public.restricted'>
 	| ArmInput<BuildInput<RustMap, 'declaration.macro.brace'>, declaration_macro_brace$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.macro.brace', 'brace'>, declaration_macro_brace$Slots>
-	| RustMap['nodes']['declaration.macro.brace']
+	| NodeInput<RustMap, 'declaration.macro.brace'>
 	| ArmInput<BuildInput<RustMap, 'declaration.macro.bracket'>, declaration_macro_bracket$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.macro.bracket', 'bracket'>, declaration_macro_bracket$Slots>
-	| RustMap['nodes']['declaration.macro.bracket']
+	| NodeInput<RustMap, 'declaration.macro.bracket'>
 	| ArmInput<BuildInput<RustMap, 'declaration.macro.paren'>, declaration_macro_paren$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.macro.paren', 'paren'>, declaration_macro_paren$Slots>
-	| RustMap['nodes']['declaration.macro.paren']
+	| NodeInput<RustMap, 'declaration.macro.paren'>
 	| ArmInput<BuildInput<RustMap, 'declaration.member.method'>, declaration_member_method$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.member.method', 'method'>, declaration_member_method$Slots>
-	| RustMap['nodes']['declaration.member.method']
+	| NodeInput<RustMap, 'declaration.member.method'>
 	| ArmInput<BuildInput<RustMap, 'declaration.member.method.extern'>, declaration_member_method_extern$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'declaration.member.method.extern', 'method.extern'>,
 			declaration_member_method_extern$Slots
 	  >
-	| RustMap['nodes']['declaration.member.method.extern']
+	| NodeInput<RustMap, 'declaration.member.method.extern'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.member.method.extern.private'>,
 			declaration_member_method_extern_private$Slots
@@ -4393,7 +4395,7 @@ type _I33 =
 			TailInput<RustMap, 'declaration.member.method.extern.private', 'method.extern.private'>,
 			declaration_member_method_extern_private$Slots
 	  >
-	| RustMap['nodes']['declaration.member.method.extern.private']
+	| NodeInput<RustMap, 'declaration.member.method.extern.private'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.member.method.extern.public'>,
 			declaration_member_method_extern_public$Slots
@@ -4402,7 +4404,7 @@ type _I33 =
 			TailInput<RustMap, 'declaration.member.method.extern.public', 'method.extern.public'>,
 			declaration_member_method_extern_public$Slots
 	  >
-	| RustMap['nodes']['declaration.member.method.extern.public']
+	| NodeInput<RustMap, 'declaration.member.method.extern.public'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.member.method.extern.public.internal'>,
 			declaration_member_method_extern_public_internal$Slots
@@ -4411,7 +4413,7 @@ type _I33 =
 			TailInput<RustMap, 'declaration.member.method.extern.public.internal', 'method.extern.public.internal'>,
 			declaration_member_method_extern_public_internal$Slots
 	  >
-	| RustMap['nodes']['declaration.member.method.extern.public.internal']
+	| NodeInput<RustMap, 'declaration.member.method.extern.public.internal'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.member.method.extern.public.restricted'>,
 			declaration_member_method_extern_public_restricted$Slots
@@ -4420,19 +4422,19 @@ type _I33 =
 			TailInput<RustMap, 'declaration.member.method.extern.public.restricted', 'method.extern.public.restricted'>,
 			declaration_member_method_extern_public_restricted$Slots
 	  >
-	| RustMap['nodes']['declaration.member.method.extern.public.restricted']
+	| NodeInput<RustMap, 'declaration.member.method.extern.public.restricted'>
 	| ArmInput<BuildInput<RustMap, 'declaration.member.method.private'>, declaration_member_method_private$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'declaration.member.method.private', 'method.private'>,
 			declaration_member_method_private$Slots
 	  >
-	| RustMap['nodes']['declaration.member.method.private']
+	| NodeInput<RustMap, 'declaration.member.method.private'>
 	| ArmInput<BuildInput<RustMap, 'declaration.member.method.public'>, declaration_member_method_public$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'declaration.member.method.public', 'method.public'>,
 			declaration_member_method_public$Slots
 	  >
-	| RustMap['nodes']['declaration.member.method.public']
+	| NodeInput<RustMap, 'declaration.member.method.public'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.member.method.public.internal'>,
 			declaration_member_method_public_internal$Slots
@@ -4441,7 +4443,7 @@ type _I33 =
 			TailInput<RustMap, 'declaration.member.method.public.internal', 'method.public.internal'>,
 			declaration_member_method_public_internal$Slots
 	  >
-	| RustMap['nodes']['declaration.member.method.public.internal']
+	| NodeInput<RustMap, 'declaration.member.method.public.internal'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.member.method.public.restricted'>,
 			declaration_member_method_public_restricted$Slots
@@ -4450,13 +4452,13 @@ type _I33 =
 			TailInput<RustMap, 'declaration.member.method.public.restricted', 'method.public.restricted'>,
 			declaration_member_method_public_restricted$Slots
 	  >
-	| RustMap['nodes']['declaration.member.method.public.restricted']
+	| NodeInput<RustMap, 'declaration.member.method.public.restricted'>
 	| ArmInput<BuildInput<RustMap, 'declaration.member.method.signature'>, declaration_member_method_signature$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'declaration.member.method.signature', 'signature'>,
 			declaration_member_method_signature$Slots
 	  >
-	| RustMap['nodes']['declaration.member.method.signature']
+	| NodeInput<RustMap, 'declaration.member.method.signature'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.member.method.signature.extern'>,
 			declaration_member_method_signature_extern$Slots
@@ -4465,7 +4467,7 @@ type _I33 =
 			TailInput<RustMap, 'declaration.member.method.signature.extern', 'signature.extern'>,
 			declaration_member_method_signature_extern$Slots
 	  >
-	| RustMap['nodes']['declaration.member.method.signature.extern']
+	| NodeInput<RustMap, 'declaration.member.method.signature.extern'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.member.method.signature.extern.private'>,
 			declaration_member_method_signature_extern_private$Slots
@@ -4474,7 +4476,7 @@ type _I33 =
 			TailInput<RustMap, 'declaration.member.method.signature.extern.private', 'signature.extern.private'>,
 			declaration_member_method_signature_extern_private$Slots
 	  >
-	| RustMap['nodes']['declaration.member.method.signature.extern.private']
+	| NodeInput<RustMap, 'declaration.member.method.signature.extern.private'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.member.method.signature.extern.public'>,
 			declaration_member_method_signature_extern_public$Slots
@@ -4483,7 +4485,7 @@ type _I33 =
 			TailInput<RustMap, 'declaration.member.method.signature.extern.public', 'signature.extern.public'>,
 			declaration_member_method_signature_extern_public$Slots
 	  >
-	| RustMap['nodes']['declaration.member.method.signature.extern.public']
+	| NodeInput<RustMap, 'declaration.member.method.signature.extern.public'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.member.method.signature.extern.public.internal'>,
 			declaration_member_method_signature_extern_public_internal$Slots
@@ -4496,7 +4498,7 @@ type _I33 =
 			>,
 			declaration_member_method_signature_extern_public_internal$Slots
 	  >
-	| RustMap['nodes']['declaration.member.method.signature.extern.public.internal']
+	| NodeInput<RustMap, 'declaration.member.method.signature.extern.public.internal'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.member.method.signature.extern.public.restricted'>,
 			declaration_member_method_signature_extern_public_restricted$Slots
@@ -4509,7 +4511,7 @@ type _I33 =
 			>,
 			declaration_member_method_signature_extern_public_restricted$Slots
 	  >
-	| RustMap['nodes']['declaration.member.method.signature.extern.public.restricted']
+	| NodeInput<RustMap, 'declaration.member.method.signature.extern.public.restricted'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.member.method.signature.private'>,
 			declaration_member_method_signature_private$Slots
@@ -4518,7 +4520,7 @@ type _I33 =
 			TailInput<RustMap, 'declaration.member.method.signature.private', 'signature.private'>,
 			declaration_member_method_signature_private$Slots
 	  >
-	| RustMap['nodes']['declaration.member.method.signature.private']
+	| NodeInput<RustMap, 'declaration.member.method.signature.private'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.member.method.signature.public'>,
 			declaration_member_method_signature_public$Slots
@@ -4527,7 +4529,7 @@ type _I33 =
 			TailInput<RustMap, 'declaration.member.method.signature.public', 'signature.public'>,
 			declaration_member_method_signature_public$Slots
 	  >
-	| RustMap['nodes']['declaration.member.method.signature.public']
+	| NodeInput<RustMap, 'declaration.member.method.signature.public'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.member.method.signature.public.internal'>,
 			declaration_member_method_signature_public_internal$Slots
@@ -4536,7 +4538,7 @@ type _I33 =
 			TailInput<RustMap, 'declaration.member.method.signature.public.internal', 'signature.public.internal'>,
 			declaration_member_method_signature_public_internal$Slots
 	  >
-	| RustMap['nodes']['declaration.member.method.signature.public.internal']
+	| NodeInput<RustMap, 'declaration.member.method.signature.public.internal'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.member.method.signature.public.restricted'>,
 			declaration_member_method_signature_public_restricted$Slots
@@ -4545,7 +4547,7 @@ type _I33 =
 			TailInput<RustMap, 'declaration.member.method.signature.public.restricted', 'signature.public.restricted'>,
 			declaration_member_method_signature_public_restricted$Slots
 	  >
-	| RustMap['nodes']['declaration.member.method.signature.public.restricted']
+	| NodeInput<RustMap, 'declaration.member.method.signature.public.restricted'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.member.method.signature.static'>,
 			declaration_member_method_signature_static$Slots
@@ -4554,7 +4556,7 @@ type _I33 =
 			TailInput<RustMap, 'declaration.member.method.signature.static', 'signature.static'>,
 			declaration_member_method_signature_static$Slots
 	  >
-	| RustMap['nodes']['declaration.member.method.signature.static']
+	| NodeInput<RustMap, 'declaration.member.method.signature.static'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.member.method.signature.static.extern'>,
 			declaration_member_method_signature_static_extern$Slots
@@ -4563,7 +4565,7 @@ type _I33 =
 			TailInput<RustMap, 'declaration.member.method.signature.static.extern', 'signature.static.extern'>,
 			declaration_member_method_signature_static_extern$Slots
 	  >
-	| RustMap['nodes']['declaration.member.method.signature.static.extern']
+	| NodeInput<RustMap, 'declaration.member.method.signature.static.extern'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.member.method.signature.static.extern.private'>,
 			declaration_member_method_signature_static_extern_private$Slots
@@ -4576,7 +4578,7 @@ type _I33 =
 			>,
 			declaration_member_method_signature_static_extern_private$Slots
 	  >
-	| RustMap['nodes']['declaration.member.method.signature.static.extern.private']
+	| NodeInput<RustMap, 'declaration.member.method.signature.static.extern.private'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.member.method.signature.static.extern.public'>,
 			declaration_member_method_signature_static_extern_public$Slots
@@ -4585,7 +4587,7 @@ type _I33 =
 			TailInput<RustMap, 'declaration.member.method.signature.static.extern.public', 'signature.static.extern.public'>,
 			declaration_member_method_signature_static_extern_public$Slots
 	  >
-	| RustMap['nodes']['declaration.member.method.signature.static.extern.public']
+	| NodeInput<RustMap, 'declaration.member.method.signature.static.extern.public'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.member.method.signature.static.extern.public.internal'>,
 			declaration_member_method_signature_static_extern_public_internal$Slots
@@ -4598,7 +4600,7 @@ type _I33 =
 			>,
 			declaration_member_method_signature_static_extern_public_internal$Slots
 	  >
-	| RustMap['nodes']['declaration.member.method.signature.static.extern.public.internal']
+	| NodeInput<RustMap, 'declaration.member.method.signature.static.extern.public.internal'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.member.method.signature.static.extern.public.restricted'>,
 			declaration_member_method_signature_static_extern_public_restricted$Slots
@@ -4611,7 +4613,7 @@ type _I33 =
 			>,
 			declaration_member_method_signature_static_extern_public_restricted$Slots
 	  >
-	| RustMap['nodes']['declaration.member.method.signature.static.extern.public.restricted']
+	| NodeInput<RustMap, 'declaration.member.method.signature.static.extern.public.restricted'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.member.method.signature.static.private'>,
 			declaration_member_method_signature_static_private$Slots
@@ -4620,7 +4622,7 @@ type _I33 =
 			TailInput<RustMap, 'declaration.member.method.signature.static.private', 'signature.static.private'>,
 			declaration_member_method_signature_static_private$Slots
 	  >
-	| RustMap['nodes']['declaration.member.method.signature.static.private']
+	| NodeInput<RustMap, 'declaration.member.method.signature.static.private'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.member.method.signature.static.public'>,
 			declaration_member_method_signature_static_public$Slots
@@ -4629,7 +4631,7 @@ type _I33 =
 			TailInput<RustMap, 'declaration.member.method.signature.static.public', 'signature.static.public'>,
 			declaration_member_method_signature_static_public$Slots
 	  >
-	| RustMap['nodes']['declaration.member.method.signature.static.public']
+	| NodeInput<RustMap, 'declaration.member.method.signature.static.public'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.member.method.signature.static.public.internal'>,
 			declaration_member_method_signature_static_public_internal$Slots
@@ -4642,7 +4644,7 @@ type _I33 =
 			>,
 			declaration_member_method_signature_static_public_internal$Slots
 	  >
-	| RustMap['nodes']['declaration.member.method.signature.static.public.internal']
+	| NodeInput<RustMap, 'declaration.member.method.signature.static.public.internal'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.member.method.signature.static.public.restricted'>,
 			declaration_member_method_signature_static_public_restricted$Slots
@@ -4655,13 +4657,13 @@ type _I33 =
 			>,
 			declaration_member_method_signature_static_public_restricted$Slots
 	  >
-	| RustMap['nodes']['declaration.member.method.signature.static.public.restricted']
+	| NodeInput<RustMap, 'declaration.member.method.signature.static.public.restricted'>
 	| ArmInput<BuildInput<RustMap, 'declaration.member.method.static'>, declaration_member_method_static$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'declaration.member.method.static', 'method.static'>,
 			declaration_member_method_static$Slots
 	  >
-	| RustMap['nodes']['declaration.member.method.static']
+	| NodeInput<RustMap, 'declaration.member.method.static'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.member.method.static.extern'>,
 			declaration_member_method_static_extern$Slots
@@ -4670,7 +4672,7 @@ type _I33 =
 			TailInput<RustMap, 'declaration.member.method.static.extern', 'method.static.extern'>,
 			declaration_member_method_static_extern$Slots
 	  >
-	| RustMap['nodes']['declaration.member.method.static.extern']
+	| NodeInput<RustMap, 'declaration.member.method.static.extern'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.member.method.static.extern.private'>,
 			declaration_member_method_static_extern_private$Slots
@@ -4679,7 +4681,7 @@ type _I33 =
 			TailInput<RustMap, 'declaration.member.method.static.extern.private', 'method.static.extern.private'>,
 			declaration_member_method_static_extern_private$Slots
 	  >
-	| RustMap['nodes']['declaration.member.method.static.extern.private']
+	| NodeInput<RustMap, 'declaration.member.method.static.extern.private'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.member.method.static.extern.public'>,
 			declaration_member_method_static_extern_public$Slots
@@ -4688,7 +4690,7 @@ type _I33 =
 			TailInput<RustMap, 'declaration.member.method.static.extern.public', 'method.static.extern.public'>,
 			declaration_member_method_static_extern_public$Slots
 	  >
-	| RustMap['nodes']['declaration.member.method.static.extern.public']
+	| NodeInput<RustMap, 'declaration.member.method.static.extern.public'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.member.method.static.extern.public.internal'>,
 			declaration_member_method_static_extern_public_internal$Slots
@@ -4701,7 +4703,7 @@ type _I33 =
 			>,
 			declaration_member_method_static_extern_public_internal$Slots
 	  >
-	| RustMap['nodes']['declaration.member.method.static.extern.public.internal']
+	| NodeInput<RustMap, 'declaration.member.method.static.extern.public.internal'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.member.method.static.extern.public.restricted'>,
 			declaration_member_method_static_extern_public_restricted$Slots
@@ -4714,7 +4716,7 @@ type _I33 =
 			>,
 			declaration_member_method_static_extern_public_restricted$Slots
 	  >
-	| RustMap['nodes']['declaration.member.method.static.extern.public.restricted']
+	| NodeInput<RustMap, 'declaration.member.method.static.extern.public.restricted'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.member.method.static.private'>,
 			declaration_member_method_static_private$Slots
@@ -4723,7 +4725,7 @@ type _I33 =
 			TailInput<RustMap, 'declaration.member.method.static.private', 'method.static.private'>,
 			declaration_member_method_static_private$Slots
 	  >
-	| RustMap['nodes']['declaration.member.method.static.private']
+	| NodeInput<RustMap, 'declaration.member.method.static.private'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.member.method.static.public'>,
 			declaration_member_method_static_public$Slots
@@ -4732,7 +4734,7 @@ type _I33 =
 			TailInput<RustMap, 'declaration.member.method.static.public', 'method.static.public'>,
 			declaration_member_method_static_public$Slots
 	  >
-	| RustMap['nodes']['declaration.member.method.static.public']
+	| NodeInput<RustMap, 'declaration.member.method.static.public'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.member.method.static.public.internal'>,
 			declaration_member_method_static_public_internal$Slots
@@ -4741,7 +4743,7 @@ type _I33 =
 			TailInput<RustMap, 'declaration.member.method.static.public.internal', 'method.static.public.internal'>,
 			declaration_member_method_static_public_internal$Slots
 	  >
-	| RustMap['nodes']['declaration.member.method.static.public.internal']
+	| NodeInput<RustMap, 'declaration.member.method.static.public.internal'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.member.method.static.public.restricted'>,
 			declaration_member_method_static_public_restricted$Slots
@@ -4750,46 +4752,46 @@ type _I33 =
 			TailInput<RustMap, 'declaration.member.method.static.public.restricted', 'method.static.public.restricted'>,
 			declaration_member_method_static_public_restricted$Slots
 	  >
-	| RustMap['nodes']['declaration.member.method.static.public.restricted']
+	| NodeInput<RustMap, 'declaration.member.method.static.public.restricted'>
 	| ArmInput<BuildInput<RustMap, 'declaration.module'>, declaration_module$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.module', 'module'>, declaration_module$Slots>
-	| RustMap['nodes']['declaration.module']
+	| NodeInput<RustMap, 'declaration.module'>
 	| ArmInput<BuildInput<RustMap, 'declaration.module.foreign'>, declaration_module_foreign$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.module.foreign', 'foreign'>, declaration_module_foreign$Slots>
-	| RustMap['nodes']['declaration.module.foreign']
+	| NodeInput<RustMap, 'declaration.module.foreign'>
 	| ArmInput<BuildInput<RustMap, 'declaration.module.private'>, declaration_module_private$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.module.private', 'module.private'>, declaration_module_private$Slots>
-	| RustMap['nodes']['declaration.module.private']
+	| NodeInput<RustMap, 'declaration.module.private'>
 	| ArmInput<BuildInput<RustMap, 'declaration.module.public'>, declaration_module_public$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.module.public', 'module.public'>, declaration_module_public$Slots>
-	| RustMap['nodes']['declaration.module.public']
+	| NodeInput<RustMap, 'declaration.module.public'>
 	| ArmInput<BuildInput<RustMap, 'declaration.module.public.internal'>, declaration_module_public_internal$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'declaration.module.public.internal', 'module.public.internal'>,
 			declaration_module_public_internal$Slots
 	  >
-	| RustMap['nodes']['declaration.module.public.internal']
+	| NodeInput<RustMap, 'declaration.module.public.internal'>
 	| ArmInput<BuildInput<RustMap, 'declaration.module.public.restricted'>, declaration_module_public_restricted$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'declaration.module.public.restricted', 'module.public.restricted'>,
 			declaration_module_public_restricted$Slots
 	  >
-	| RustMap['nodes']['declaration.module.public.restricted']
+	| NodeInput<RustMap, 'declaration.module.public.restricted'>
 	| ArmInput<BuildInput<RustMap, 'declaration.type.enum'>, declaration_type_enum$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.type.enum', 'enum'>, declaration_type_enum$Slots>
-	| RustMap['nodes']['declaration.type.enum']
+	| NodeInput<RustMap, 'declaration.type.enum'>
 	| ArmInput<BuildInput<RustMap, 'declaration.type.enum.private'>, declaration_type_enum_private$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.type.enum.private', 'enum.private'>, declaration_type_enum_private$Slots>
-	| RustMap['nodes']['declaration.type.enum.private']
+	| NodeInput<RustMap, 'declaration.type.enum.private'>
 	| ArmInput<BuildInput<RustMap, 'declaration.type.enum.public'>, declaration_type_enum_public$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.type.enum.public', 'enum.public'>, declaration_type_enum_public$Slots>
-	| RustMap['nodes']['declaration.type.enum.public']
+	| NodeInput<RustMap, 'declaration.type.enum.public'>
 	| ArmInput<BuildInput<RustMap, 'declaration.type.enum.public.internal'>, declaration_type_enum_public_internal$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'declaration.type.enum.public.internal', 'enum.public.internal'>,
 			declaration_type_enum_public_internal$Slots
 	  >
-	| RustMap['nodes']['declaration.type.enum.public.internal']
+	| NodeInput<RustMap, 'declaration.type.enum.public.internal'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.type.enum.public.restricted'>,
 			declaration_type_enum_public_restricted$Slots
@@ -4798,10 +4800,10 @@ type _I33 =
 			TailInput<RustMap, 'declaration.type.enum.public.restricted', 'enum.public.restricted'>,
 			declaration_type_enum_public_restricted$Slots
 	  >
-	| RustMap['nodes']['declaration.type.enum.public.restricted']
+	| NodeInput<RustMap, 'declaration.type.enum.public.restricted'>
 	| ArmInput<BuildInput<RustMap, 'declaration.type.interface.trait'>, declaration_type_interface_trait$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.type.interface.trait', 'trait'>, declaration_type_interface_trait$Slots>
-	| RustMap['nodes']['declaration.type.interface.trait']
+	| NodeInput<RustMap, 'declaration.type.interface.trait'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.type.interface.trait.private'>,
 			declaration_type_interface_trait_private$Slots
@@ -4810,7 +4812,7 @@ type _I33 =
 			TailInput<RustMap, 'declaration.type.interface.trait.private', 'trait.private'>,
 			declaration_type_interface_trait_private$Slots
 	  >
-	| RustMap['nodes']['declaration.type.interface.trait.private']
+	| NodeInput<RustMap, 'declaration.type.interface.trait.private'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.type.interface.trait.public'>,
 			declaration_type_interface_trait_public$Slots
@@ -4819,7 +4821,7 @@ type _I33 =
 			TailInput<RustMap, 'declaration.type.interface.trait.public', 'trait.public'>,
 			declaration_type_interface_trait_public$Slots
 	  >
-	| RustMap['nodes']['declaration.type.interface.trait.public']
+	| NodeInput<RustMap, 'declaration.type.interface.trait.public'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.type.interface.trait.public.internal'>,
 			declaration_type_interface_trait_public_internal$Slots
@@ -4828,7 +4830,7 @@ type _I33 =
 			TailInput<RustMap, 'declaration.type.interface.trait.public.internal', 'trait.public.internal'>,
 			declaration_type_interface_trait_public_internal$Slots
 	  >
-	| RustMap['nodes']['declaration.type.interface.trait.public.internal']
+	| NodeInput<RustMap, 'declaration.type.interface.trait.public.internal'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.type.interface.trait.public.restricted'>,
 			declaration_type_interface_trait_public_restricted$Slots
@@ -4837,22 +4839,22 @@ type _I33 =
 			TailInput<RustMap, 'declaration.type.interface.trait.public.restricted', 'trait.public.restricted'>,
 			declaration_type_interface_trait_public_restricted$Slots
 	  >
-	| RustMap['nodes']['declaration.type.interface.trait.public.restricted']
+	| NodeInput<RustMap, 'declaration.type.interface.trait.public.restricted'>
 	| ArmInput<BuildInput<RustMap, 'declaration.type.struct'>, declaration_type_struct$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.type.struct', 'struct'>, declaration_type_struct$Slots>
-	| RustMap['nodes']['declaration.type.struct']
+	| NodeInput<RustMap, 'declaration.type.struct'>
 	| ArmInput<BuildInput<RustMap, 'declaration.type.struct.private'>, declaration_type_struct_private$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'declaration.type.struct.private', 'struct.private'>,
 			declaration_type_struct_private$Slots
 	  >
-	| RustMap['nodes']['declaration.type.struct.private']
+	| NodeInput<RustMap, 'declaration.type.struct.private'>
 	| ArmInput<BuildInput<RustMap, 'declaration.type.struct.public'>, declaration_type_struct_public$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'declaration.type.struct.public', 'struct.public'>,
 			declaration_type_struct_public$Slots
 	  >
-	| RustMap['nodes']['declaration.type.struct.public']
+	| NodeInput<RustMap, 'declaration.type.struct.public'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.type.struct.public.internal'>,
 			declaration_type_struct_public_internal$Slots
@@ -4861,7 +4863,7 @@ type _I33 =
 			TailInput<RustMap, 'declaration.type.struct.public.internal', 'struct.public.internal'>,
 			declaration_type_struct_public_internal$Slots
 	  >
-	| RustMap['nodes']['declaration.type.struct.public.internal']
+	| NodeInput<RustMap, 'declaration.type.struct.public.internal'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.type.struct.public.restricted'>,
 			declaration_type_struct_public_restricted$Slots
@@ -4870,22 +4872,22 @@ type _I33 =
 			TailInput<RustMap, 'declaration.type.struct.public.restricted', 'struct.public.restricted'>,
 			declaration_type_struct_public_restricted$Slots
 	  >
-	| RustMap['nodes']['declaration.type.struct.public.restricted']
+	| NodeInput<RustMap, 'declaration.type.struct.public.restricted'>
 	| ArmInput<BuildInput<RustMap, 'declaration.type.struct.tuple'>, declaration_type_struct_tuple$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.type.struct.tuple', 'tuple'>, declaration_type_struct_tuple$Slots>
-	| RustMap['nodes']['declaration.type.struct.tuple']
+	| NodeInput<RustMap, 'declaration.type.struct.tuple'>
 	| ArmInput<BuildInput<RustMap, 'declaration.type.struct.tuple.private'>, declaration_type_struct_tuple_private$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'declaration.type.struct.tuple.private', 'tuple.private'>,
 			declaration_type_struct_tuple_private$Slots
 	  >
-	| RustMap['nodes']['declaration.type.struct.tuple.private']
+	| NodeInput<RustMap, 'declaration.type.struct.tuple.private'>
 	| ArmInput<BuildInput<RustMap, 'declaration.type.struct.tuple.public'>, declaration_type_struct_tuple_public$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'declaration.type.struct.tuple.public', 'tuple.public'>,
 			declaration_type_struct_tuple_public$Slots
 	  >
-	| RustMap['nodes']['declaration.type.struct.tuple.public']
+	| NodeInput<RustMap, 'declaration.type.struct.tuple.public'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.type.struct.tuple.public.internal'>,
 			declaration_type_struct_tuple_public_internal$Slots
@@ -4894,7 +4896,7 @@ type _I33 =
 			TailInput<RustMap, 'declaration.type.struct.tuple.public.internal', 'tuple.public.internal'>,
 			declaration_type_struct_tuple_public_internal$Slots
 	  >
-	| RustMap['nodes']['declaration.type.struct.tuple.public.internal']
+	| NodeInput<RustMap, 'declaration.type.struct.tuple.public.internal'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.type.struct.tuple.public.restricted'>,
 			declaration_type_struct_tuple_public_restricted$Slots
@@ -4903,22 +4905,22 @@ type _I33 =
 			TailInput<RustMap, 'declaration.type.struct.tuple.public.restricted', 'tuple.public.restricted'>,
 			declaration_type_struct_tuple_public_restricted$Slots
 	  >
-	| RustMap['nodes']['declaration.type.struct.tuple.public.restricted']
+	| NodeInput<RustMap, 'declaration.type.struct.tuple.public.restricted'>
 	| ArmInput<BuildInput<RustMap, 'declaration.type.struct.unit'>, declaration_type_struct_unit$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.type.struct.unit', 'unit'>, declaration_type_struct_unit$Slots>
-	| RustMap['nodes']['declaration.type.struct.unit']
+	| NodeInput<RustMap, 'declaration.type.struct.unit'>
 	| ArmInput<BuildInput<RustMap, 'declaration.type.struct.unit.private'>, declaration_type_struct_unit_private$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'declaration.type.struct.unit.private', 'unit.private'>,
 			declaration_type_struct_unit_private$Slots
 	  >
-	| RustMap['nodes']['declaration.type.struct.unit.private']
+	| NodeInput<RustMap, 'declaration.type.struct.unit.private'>
 	| ArmInput<BuildInput<RustMap, 'declaration.type.struct.unit.public'>, declaration_type_struct_unit_public$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'declaration.type.struct.unit.public', 'unit.public'>,
 			declaration_type_struct_unit_public$Slots
 	  >
-	| RustMap['nodes']['declaration.type.struct.unit.public']
+	| NodeInput<RustMap, 'declaration.type.struct.unit.public'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.type.struct.unit.public.internal'>,
 			declaration_type_struct_unit_public_internal$Slots
@@ -4927,7 +4929,7 @@ type _I33 =
 			TailInput<RustMap, 'declaration.type.struct.unit.public.internal', 'unit.public.internal'>,
 			declaration_type_struct_unit_public_internal$Slots
 	  >
-	| RustMap['nodes']['declaration.type.struct.unit.public.internal']
+	| NodeInput<RustMap, 'declaration.type.struct.unit.public.internal'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.type.struct.unit.public.restricted'>,
 			declaration_type_struct_unit_public_restricted$Slots
@@ -4936,10 +4938,10 @@ type _I33 =
 			TailInput<RustMap, 'declaration.type.struct.unit.public.restricted', 'unit.public.restricted'>,
 			declaration_type_struct_unit_public_restricted$Slots
 	  >
-	| RustMap['nodes']['declaration.type.struct.unit.public.restricted']
+	| NodeInput<RustMap, 'declaration.type.struct.unit.public.restricted'>
 	| ArmInput<BuildInput<RustMap, 'declaration.type.type_alias'>, declaration_type_type_alias$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.type.type_alias', 'type_alias'>, declaration_type_type_alias$Slots>
-	| RustMap['nodes']['declaration.type.type_alias']
+	| NodeInput<RustMap, 'declaration.type.type_alias'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.type.type_alias.associated'>,
 			declaration_type_type_alias_associated$Slots
@@ -4948,19 +4950,19 @@ type _I33 =
 			TailInput<RustMap, 'declaration.type.type_alias.associated', 'associated'>,
 			declaration_type_type_alias_associated$Slots
 	  >
-	| RustMap['nodes']['declaration.type.type_alias.associated']
+	| NodeInput<RustMap, 'declaration.type.type_alias.associated'>
 	| ArmInput<BuildInput<RustMap, 'declaration.type.type_alias.private'>, declaration_type_type_alias_private$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'declaration.type.type_alias.private', 'type_alias.private'>,
 			declaration_type_type_alias_private$Slots
 	  >
-	| RustMap['nodes']['declaration.type.type_alias.private']
+	| NodeInput<RustMap, 'declaration.type.type_alias.private'>
 	| ArmInput<BuildInput<RustMap, 'declaration.type.type_alias.public'>, declaration_type_type_alias_public$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'declaration.type.type_alias.public', 'type_alias.public'>,
 			declaration_type_type_alias_public$Slots
 	  >
-	| RustMap['nodes']['declaration.type.type_alias.public']
+	| NodeInput<RustMap, 'declaration.type.type_alias.public'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.type.type_alias.public.internal'>,
 			declaration_type_type_alias_public_internal$Slots
@@ -4969,7 +4971,7 @@ type _I33 =
 			TailInput<RustMap, 'declaration.type.type_alias.public.internal', 'type_alias.public.internal'>,
 			declaration_type_type_alias_public_internal$Slots
 	  >
-	| RustMap['nodes']['declaration.type.type_alias.public.internal']
+	| NodeInput<RustMap, 'declaration.type.type_alias.public.internal'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.type.type_alias.public.restricted'>,
 			declaration_type_type_alias_public_restricted$Slots
@@ -4978,19 +4980,19 @@ type _I33 =
 			TailInput<RustMap, 'declaration.type.type_alias.public.restricted', 'type_alias.public.restricted'>,
 			declaration_type_type_alias_public_restricted$Slots
 	  >
-	| RustMap['nodes']['declaration.type.type_alias.public.restricted']
+	| NodeInput<RustMap, 'declaration.type.type_alias.public.restricted'>
 	| ArmInput<BuildInput<RustMap, 'declaration.type.union'>, declaration_type_union$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.type.union', 'union'>, declaration_type_union$Slots>
-	| RustMap['nodes']['declaration.type.union']
+	| NodeInput<RustMap, 'declaration.type.union'>
 	| ArmInput<BuildInput<RustMap, 'declaration.type.union.private'>, declaration_type_union_private$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'declaration.type.union.private', 'union.private'>,
 			declaration_type_union_private$Slots
 	  >
-	| RustMap['nodes']['declaration.type.union.private']
+	| NodeInput<RustMap, 'declaration.type.union.private'>
 	| ArmInput<BuildInput<RustMap, 'declaration.type.union.public'>, declaration_type_union_public$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.type.union.public', 'union.public'>, declaration_type_union_public$Slots>
-	| RustMap['nodes']['declaration.type.union.public']
+	| NodeInput<RustMap, 'declaration.type.union.public'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.type.union.public.internal'>,
 			declaration_type_union_public_internal$Slots
@@ -4999,7 +5001,7 @@ type _I33 =
 			TailInput<RustMap, 'declaration.type.union.public.internal', 'union.public.internal'>,
 			declaration_type_union_public_internal$Slots
 	  >
-	| RustMap['nodes']['declaration.type.union.public.internal']
+	| NodeInput<RustMap, 'declaration.type.union.public.internal'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.type.union.public.restricted'>,
 			declaration_type_union_public_restricted$Slots
@@ -5008,22 +5010,22 @@ type _I33 =
 			TailInput<RustMap, 'declaration.type.union.public.restricted', 'union.public.restricted'>,
 			declaration_type_union_public_restricted$Slots
 	  >
-	| RustMap['nodes']['declaration.type.union.public.restricted']
+	| NodeInput<RustMap, 'declaration.type.union.public.restricted'>
 	| ArmInput<BuildInput<RustMap, 'declaration.variable'>, declaration_variable$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.variable', 'variable'>, declaration_variable$Slots>
-	| RustMap['nodes']['declaration.variable']
+	| NodeInput<RustMap, 'declaration.variable'>
 	| ArmInput<BuildInput<RustMap, 'declaration.variable.private'>, declaration_variable_private$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.variable.private', 'variable.private'>, declaration_variable_private$Slots>
-	| RustMap['nodes']['declaration.variable.private']
+	| NodeInput<RustMap, 'declaration.variable.private'>
 	| ArmInput<BuildInput<RustMap, 'declaration.variable.public'>, declaration_variable_public$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.variable.public', 'variable.public'>, declaration_variable_public$Slots>
-	| RustMap['nodes']['declaration.variable.public']
+	| NodeInput<RustMap, 'declaration.variable.public'>
 	| ArmInput<BuildInput<RustMap, 'declaration.variable.public.internal'>, declaration_variable_public_internal$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'declaration.variable.public.internal', 'variable.public.internal'>,
 			declaration_variable_public_internal$Slots
 	  >
-	| RustMap['nodes']['declaration.variable.public.internal']
+	| NodeInput<RustMap, 'declaration.variable.public.internal'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.variable.public.restricted'>,
 			declaration_variable_public_restricted$Slots
@@ -5032,31 +5034,31 @@ type _I33 =
 			TailInput<RustMap, 'declaration.variable.public.restricted', 'variable.public.restricted'>,
 			declaration_variable_public_restricted$Slots
 	  >
-	| RustMap['nodes']['declaration.variable.public.restricted']
+	| NodeInput<RustMap, 'declaration.variable.public.restricted'>
 	| ArmInput<BuildInput<RustMap, 'expression.call.macro'>, expression_call_macro$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.call.macro', 'macro'>, expression_call_macro$Slots>
-	| RustMap['nodes']['expression.call.macro']
+	| NodeInput<RustMap, 'expression.call.macro'>
 	| ArmInput<BuildInput<RustMap, 'statement.import'>, statement_import$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.import', 'import'>, statement_import$Slots>
-	| RustMap['nodes']['statement.import']
+	| NodeInput<RustMap, 'statement.import'>
 	| ArmInput<BuildInput<RustMap, 'statement.import.private'>, statement_import_private$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.import.private', 'import.private'>, statement_import_private$Slots>
-	| RustMap['nodes']['statement.import.private']
+	| NodeInput<RustMap, 'statement.import.private'>
 	| ArmInput<BuildInput<RustMap, 'statement.import.public'>, statement_import_public$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.import.public', 'import.public'>, statement_import_public$Slots>
-	| RustMap['nodes']['statement.import.public']
+	| NodeInput<RustMap, 'statement.import.public'>
 	| ArmInput<BuildInput<RustMap, 'statement.import.public.internal'>, statement_import_public_internal$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'statement.import.public.internal', 'import.public.internal'>,
 			statement_import_public_internal$Slots
 	  >
-	| RustMap['nodes']['statement.import.public.internal']
+	| NodeInput<RustMap, 'statement.import.public.internal'>
 	| ArmInput<BuildInput<RustMap, 'statement.import.public.restricted'>, statement_import_public_restricted$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'statement.import.public.restricted', 'import.public.restricted'>,
 			statement_import_public_restricted$Slots
 	  >
-	| RustMap['nodes']['statement.import.public.restricted'];
+	| NodeInput<RustMap, 'statement.import.public.restricted'>;
 type _I34 =
 	| 'false'
 	| 'true'
@@ -5067,55 +5069,55 @@ type _I34 =
 	| true
 	| BuildInput<RustMap, 'identifier.simple'>
 	| TailInput<RustMap, 'identifier.simple', 'simple' | 'identifier'>
-	| RustMap['nodes']['identifier.simple']
+	| NodeInput<RustMap, 'identifier.simple'>
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
-	| RustMap['nodes']['literal.boolean.false']
+	| NodeInput<RustMap, 'literal.boolean.false'>
 	| BuildInput<RustMap, 'literal.boolean.true'>
 	| TailInput<RustMap, 'literal.boolean.true', 'true'>
-	| RustMap['nodes']['literal.boolean.true']
-	| BuildInput<RustMap, 'literal.character'>
-	| TailInput<RustMap, 'literal.character', 'character'>
-	| RustMap['nodes']['literal.character']
+	| NodeInput<RustMap, 'literal.boolean.true'>
+	| ArmInput<BuildInput<RustMap, 'literal.character'>, literal_character$Slots>
+	| ArmInput<TailInput<RustMap, 'literal.character', 'character'>, literal_character$Slots>
+	| NodeInput<RustMap, 'literal.character'>
 	| BuildInput<RustMap, 'literal.number.float'>
 	| TailInput<RustMap, 'literal.number.float', 'float'>
-	| RustMap['nodes']['literal.number.float']
+	| NodeInput<RustMap, 'literal.number.float'>
 	| BuildInput<RustMap, 'literal.number.integer'>
 	| TailInput<RustMap, 'literal.number.integer', 'integer'>
-	| RustMap['nodes']['literal.number.integer']
+	| NodeInput<RustMap, 'literal.number.integer'>
 	| BuildInput<RustMap, 'literal.number.integer.binary'>
 	| TailInput<RustMap, 'literal.number.integer.binary', 'binary'>
-	| RustMap['nodes']['literal.number.integer.binary']
+	| NodeInput<RustMap, 'literal.number.integer.binary'>
 	| BuildInput<RustMap, 'literal.number.integer.hex'>
 	| TailInput<RustMap, 'literal.number.integer.hex', 'hex'>
-	| RustMap['nodes']['literal.number.integer.hex']
+	| NodeInput<RustMap, 'literal.number.integer.hex'>
 	| BuildInput<RustMap, 'literal.number.integer.octal'>
 	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
-	| RustMap['nodes']['literal.number.integer.octal']
+	| NodeInput<RustMap, 'literal.number.integer.octal'>
 	| BuildInput<RustMap, 'literal.number.negative'>
 	| TailInput<RustMap, 'literal.number.negative', 'negative'>
-	| RustMap['nodes']['literal.number.negative']
+	| NodeInput<RustMap, 'literal.number.negative'>
 	| BuildInput<RustMap, 'literal.string'>
 	| TailInput<RustMap, 'literal.string', 'string'>
-	| RustMap['nodes']['literal.string']
+	| NodeInput<RustMap, 'literal.string'>
 	| BuildInput<RustMap, 'literal.string.bytes'>
 	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
-	| RustMap['nodes']['literal.string.bytes']
+	| NodeInput<RustMap, 'literal.string.bytes'>
 	| BuildInput<RustMap, 'literal.string.bytes.raw'>
 	| TailInput<RustMap, 'literal.string.bytes.raw', 'bytes.raw'>
-	| RustMap['nodes']['literal.string.bytes.raw']
+	| NodeInput<RustMap, 'literal.string.bytes.raw'>
 	| BuildInput<RustMap, 'literal.string.c'>
 	| TailInput<RustMap, 'literal.string.c', 'c'>
-	| RustMap['nodes']['literal.string.c']
+	| NodeInput<RustMap, 'literal.string.c'>
 	| BuildInput<RustMap, 'literal.string.c.raw'>
 	| TailInput<RustMap, 'literal.string.c.raw', 'c.raw'>
-	| RustMap['nodes']['literal.string.c.raw']
+	| NodeInput<RustMap, 'literal.string.c.raw'>
 	| BuildInput<RustMap, 'literal.string.raw'>
 	| TailInput<RustMap, 'literal.string.raw', 'string.raw'>
-	| RustMap['nodes']['literal.string.raw']
+	| NodeInput<RustMap, 'literal.string.raw'>
 	| ArmInput<BuildInput<RustMap, 'statement.block'>, statement_block$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.block', 'block'>, statement_block$Slots>
-	| RustMap['nodes']['statement.block'];
+	| NodeInput<RustMap, 'statement.block'>;
 type _I35 =
 	| ArmInput<BuildInput<RustMap, 'declaration.member.field', 'field_declaration'>, declaration_member_field$205$Slots>
 	| ArmInput<BuildInput<RustMap, 'declaration.member.field', 'field_declaration'>, declaration_member_field$434$Slots>
@@ -5127,7 +5129,7 @@ type _I35 =
 			TailInput<RustMap, 'declaration.member.field', 'field', 'field_declaration'>,
 			declaration_member_field$434$Slots
 	  >
-	| RustMap['nodes']['declaration.member.field']
+	| NodeInput<RustMap, 'declaration.member.field'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.member.field.private', 'field_declaration'>,
 			declaration_member_field_private$205$Slots
@@ -5144,7 +5146,7 @@ type _I35 =
 			TailInput<RustMap, 'declaration.member.field.private', 'private', 'field_declaration'>,
 			declaration_member_field_private$434$Slots
 	  >
-	| RustMap['nodes']['declaration.member.field.private']
+	| NodeInput<RustMap, 'declaration.member.field.private'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.member.field.public', 'field_declaration'>,
 			declaration_member_field_public$205$Slots
@@ -5161,7 +5163,7 @@ type _I35 =
 			TailInput<RustMap, 'declaration.member.field.public', 'public', 'field_declaration'>,
 			declaration_member_field_public$434$Slots
 	  >
-	| RustMap['nodes']['declaration.member.field.public']
+	| NodeInput<RustMap, 'declaration.member.field.public'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.member.field.public.internal', 'field_declaration'>,
 			declaration_member_field_public_internal$205$Slots
@@ -5178,7 +5180,7 @@ type _I35 =
 			TailInput<RustMap, 'declaration.member.field.public.internal', 'internal', 'field_declaration'>,
 			declaration_member_field_public_internal$434$Slots
 	  >
-	| RustMap['nodes']['declaration.member.field.public.internal']
+	| NodeInput<RustMap, 'declaration.member.field.public.internal'>
 	| ArmInput<
 			BuildInput<RustMap, 'declaration.member.field.public.restricted', 'field_declaration'>,
 			declaration_member_field_public_restricted$205$Slots
@@ -5195,7 +5197,7 @@ type _I35 =
 			TailInput<RustMap, 'declaration.member.field.public.restricted', 'restricted', 'field_declaration'>,
 			declaration_member_field_public_restricted$434$Slots
 	  >
-	| RustMap['nodes']['declaration.member.field.public.restricted'];
+	| NodeInput<RustMap, 'declaration.member.field.public.restricted'>;
 type _I36 =
 	| '!'
 	| '()'
@@ -5232,18 +5234,18 @@ type _I36 =
 	| Text<RustMap, 'type.primitive.string'>
 	| ArmInput<BuildInput<RustMap, 'clause.bounds.higher_ranked'>, clause_bounds_higher_ranked$Slots>
 	| ArmInput<TailInput<RustMap, 'clause.bounds.higher_ranked', 'higher_ranked'>, clause_bounds_higher_ranked$Slots>
-	| RustMap['nodes']['clause.bounds.higher_ranked']
+	| NodeInput<RustMap, 'clause.bounds.higher_ranked'>
 	| ArmInput<BuildInput<RustMap, 'clause.bounds.removed'>, clause_bounds_removed$Slots>
 	| ArmInput<TailInput<RustMap, 'clause.bounds.removed', 'removed'>, clause_bounds_removed$Slots>
-	| RustMap['nodes']['clause.bounds.removed']
+	| NodeInput<RustMap, 'clause.bounds.removed'>
 	| ArmInput<BuildInput<RustMap, 'element.predicate'>, element_predicate$Slots>
 	| ArmInput<TailInput<RustMap, 'element.predicate', 'predicate'>, element_predicate$Slots>
-	| RustMap['nodes']['element.predicate']
+	| NodeInput<RustMap, 'element.predicate'>
 	| ArmInput<BuildInput<RustMap, 'element.predicate.lifetime'>, element_predicate_lifetime$Slots>
 	| ArmInput<TailInput<RustMap, 'element.predicate.lifetime', 'predicate.lifetime'>, element_predicate_lifetime$Slots>
-	| RustMap['nodes']['element.predicate.lifetime']
+	| NodeInput<RustMap, 'element.predicate.lifetime'>
 	| BuildInput<RustMap, 'identifier.lifetime'>
-	| RustMap['nodes']['identifier.lifetime']
+	| NodeInput<RustMap, 'identifier.lifetime'>
 	| ArmInput<BuildInput<RustMap, 'identifier.qualified', 'scoped_type_identifier'>, identifier_qualified$265$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'identifier.qualified', 'qualified', 'scoped_type_identifier'>,
@@ -5251,37 +5253,37 @@ type _I36 =
 	  >
 	| BuildInput<RustMap, 'identifier.simple'>
 	| TailInput<RustMap, 'identifier.simple', 'simple' | 'identifier'>
-	| RustMap['nodes']['identifier.simple']
+	| NodeInput<RustMap, 'identifier.simple'>
 	| ArmInput<BuildInput<RustMap, 'type.abstract'>, type_abstract$Slots>
 	| ArmInput<TailInput<RustMap, 'type.abstract', 'abstract'>, type_abstract$Slots>
-	| RustMap['nodes']['type.abstract']
+	| NodeInput<RustMap, 'type.abstract'>
 	| ArmInput<BuildInput<RustMap, 'type.dynamic'>, type_dynamic$Slots>
 	| ArmInput<TailInput<RustMap, 'type.dynamic', 'dynamic'>, type_dynamic$Slots>
-	| RustMap['nodes']['type.dynamic']
+	| NodeInput<RustMap, 'type.dynamic'>
 	| ArmInput<BuildInput<RustMap, 'type.expression.call.macro'>, type_expression_call_macro$Slots>
 	| ArmInput<TailInput<RustMap, 'type.expression.call.macro', 'macro'>, type_expression_call_macro$Slots>
-	| RustMap['nodes']['type.expression.call.macro']
+	| NodeInput<RustMap, 'type.expression.call.macro'>
 	| ArmInput<BuildInput<RustMap, 'type.expression.collection.list'>, type_expression_collection_list$Slots>
 	| ArmInput<TailInput<RustMap, 'type.expression.collection.list', 'list'>, type_expression_collection_list$Slots>
-	| RustMap['nodes']['type.expression.collection.list']
+	| NodeInput<RustMap, 'type.expression.collection.list'>
 	| ArmInput<BuildInput<RustMap, 'type.expression.collection.list.sized'>, type_expression_collection_list_sized$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'type.expression.collection.list.sized', 'sized'>,
 			type_expression_collection_list_sized$Slots
 	  >
-	| RustMap['nodes']['type.expression.collection.list.sized']
+	| NodeInput<RustMap, 'type.expression.collection.list.sized'>
 	| ArmInput<BuildInput<RustMap, 'type.expression.collection.tuple'>, type_expression_collection_tuple$Slots>
 	| ArmInput<TailInput<RustMap, 'type.expression.collection.tuple', 'tuple'>, type_expression_collection_tuple$Slots>
-	| RustMap['nodes']['type.expression.collection.tuple']
+	| NodeInput<RustMap, 'type.expression.collection.tuple'>
 	| ArmInput<BuildInput<RustMap, 'type.expression.function', 'function_type_trait'>, type_expression_function$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'type.expression.function', 'function', 'function_type_trait'>,
 			type_expression_function$Slots
 	  >
-	| RustMap['nodes']['type.expression.function']
+	| NodeInput<RustMap, 'type.expression.function'>
 	| ArmInput<BuildInput<RustMap, 'type.expression.instantiation'>, type_expression_instantiation$Slots>
 	| ArmInput<TailInput<RustMap, 'type.expression.instantiation', 'instantiation'>, type_expression_instantiation$Slots>
-	| RustMap['nodes']['type.expression.instantiation']
+	| NodeInput<RustMap, 'type.expression.instantiation'>
 	| ArmInput<
 			BuildInput<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>,
 			type_expression_parenthesized$365$Slots
@@ -5290,13 +5292,13 @@ type _I36 =
 			TailInput<RustMap, 'type.expression.parenthesized', 'parenthesized', 'parenthesized_type'>,
 			type_expression_parenthesized$365$Slots
 	  >
-	| RustMap['nodes']['type.expression.parenthesized']
+	| NodeInput<RustMap, 'type.expression.parenthesized'>
 	| ArmInput<BuildInput<RustMap, 'type.expression.reference'>, type_expression_reference$Slots>
 	| ArmInput<TailInput<RustMap, 'type.expression.reference', 'reference'>, type_expression_reference$Slots>
-	| RustMap['nodes']['type.expression.reference']
+	| NodeInput<RustMap, 'type.expression.reference'>
 	| ArmInput<BuildInput<RustMap, 'type.expression.reference.raw'>, type_expression_reference_raw$Slots>
 	| ArmInput<TailInput<RustMap, 'type.expression.reference.raw', 'raw'>, type_expression_reference_raw$Slots>
-	| RustMap['nodes']['type.expression.reference.raw'];
+	| NodeInput<RustMap, 'type.expression.reference.raw'>;
 type _I37 =
 	| '..'
 	| '_'
@@ -5311,7 +5313,7 @@ type _I37 =
 	| true
 	| BuildInput<RustMap, 'identifier.simple'>
 	| TailInput<RustMap, 'identifier.simple', 'simple' | 'identifier'>
-	| RustMap['nodes']['identifier.simple']
+	| NodeInput<RustMap, 'identifier.simple'>
 	| {
 			readonly $path: 'literal.boolean.false';
 			readonly $value: false;
@@ -5346,25 +5348,25 @@ type _I37 =
 	  };
 type _I38 =
 	| ArmInput<PathInput<RustMap, 'statement.block', never, 'block'>, statement_block$Slots>
-	| RustMap['nodes']['statement.block'];
+	| NodeInput<RustMap, 'statement.block'>;
 type _I39 =
 	| Text<RustMap, 'identifier.simple'>
 	| number
 	| BuildInput<RustMap, 'identifier.simple'>
 	| TailInput<RustMap, 'identifier.simple', 'simple' | 'identifier'>
-	| RustMap['nodes']['identifier.simple']
+	| NodeInput<RustMap, 'identifier.simple'>
 	| BuildInput<RustMap, 'literal.number.integer'>
 	| TailInput<RustMap, 'literal.number.integer', 'integer'>
-	| RustMap['nodes']['literal.number.integer']
+	| NodeInput<RustMap, 'literal.number.integer'>
 	| BuildInput<RustMap, 'literal.number.integer.binary'>
 	| TailInput<RustMap, 'literal.number.integer.binary', 'binary'>
-	| RustMap['nodes']['literal.number.integer.binary']
+	| NodeInput<RustMap, 'literal.number.integer.binary'>
 	| BuildInput<RustMap, 'literal.number.integer.hex'>
 	| TailInput<RustMap, 'literal.number.integer.hex', 'hex'>
-	| RustMap['nodes']['literal.number.integer.hex']
+	| NodeInput<RustMap, 'literal.number.integer.hex'>
 	| BuildInput<RustMap, 'literal.number.integer.octal'>
 	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
-	| RustMap['nodes']['literal.number.integer.octal'];
+	| NodeInput<RustMap, 'literal.number.integer.octal'>;
 type _I40 =
 	| '!'
 	| '()'
@@ -5407,10 +5409,10 @@ type _I40 =
 	| true
 	| ArmInput<BuildInput<RustMap, 'element.type_binding'>, element_type_binding$Slots>
 	| ArmInput<TailInput<RustMap, 'element.type_binding', 'type_binding'>, element_type_binding$Slots>
-	| RustMap['nodes']['element.type_binding']
+	| NodeInput<RustMap, 'element.type_binding'>
 	| BuildInput<RustMap, 'identifier.lifetime'>
 	| TailInput<RustMap, 'identifier.lifetime', 'lifetime'>
-	| RustMap['nodes']['identifier.lifetime']
+	| NodeInput<RustMap, 'identifier.lifetime'>
 	| ArmInput<BuildInput<RustMap, 'identifier.qualified', 'scoped_type_identifier'>, identifier_qualified$265$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'identifier.qualified', 'qualified', 'scoped_type_identifier'>,
@@ -5418,85 +5420,85 @@ type _I40 =
 	  >
 	| BuildInput<RustMap, 'identifier.simple'>
 	| TailInput<RustMap, 'identifier.simple', 'simple' | 'identifier'>
-	| RustMap['nodes']['identifier.simple']
+	| NodeInput<RustMap, 'identifier.simple'>
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
-	| RustMap['nodes']['literal.boolean.false']
+	| NodeInput<RustMap, 'literal.boolean.false'>
 	| BuildInput<RustMap, 'literal.boolean.true'>
 	| TailInput<RustMap, 'literal.boolean.true', 'true'>
-	| RustMap['nodes']['literal.boolean.true']
-	| BuildInput<RustMap, 'literal.character'>
-	| TailInput<RustMap, 'literal.character', 'character'>
-	| RustMap['nodes']['literal.character']
+	| NodeInput<RustMap, 'literal.boolean.true'>
+	| ArmInput<BuildInput<RustMap, 'literal.character'>, literal_character$Slots>
+	| ArmInput<TailInput<RustMap, 'literal.character', 'character'>, literal_character$Slots>
+	| NodeInput<RustMap, 'literal.character'>
 	| BuildInput<RustMap, 'literal.number.float'>
 	| TailInput<RustMap, 'literal.number.float', 'float'>
-	| RustMap['nodes']['literal.number.float']
+	| NodeInput<RustMap, 'literal.number.float'>
 	| BuildInput<RustMap, 'literal.number.integer'>
 	| TailInput<RustMap, 'literal.number.integer', 'integer'>
-	| RustMap['nodes']['literal.number.integer']
+	| NodeInput<RustMap, 'literal.number.integer'>
 	| BuildInput<RustMap, 'literal.number.integer.binary'>
 	| TailInput<RustMap, 'literal.number.integer.binary', 'binary'>
-	| RustMap['nodes']['literal.number.integer.binary']
+	| NodeInput<RustMap, 'literal.number.integer.binary'>
 	| BuildInput<RustMap, 'literal.number.integer.hex'>
 	| TailInput<RustMap, 'literal.number.integer.hex', 'hex'>
-	| RustMap['nodes']['literal.number.integer.hex']
+	| NodeInput<RustMap, 'literal.number.integer.hex'>
 	| BuildInput<RustMap, 'literal.number.integer.octal'>
 	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
-	| RustMap['nodes']['literal.number.integer.octal']
+	| NodeInput<RustMap, 'literal.number.integer.octal'>
 	| BuildInput<RustMap, 'literal.string'>
 	| TailInput<RustMap, 'literal.string', 'string'>
-	| RustMap['nodes']['literal.string']
+	| NodeInput<RustMap, 'literal.string'>
 	| BuildInput<RustMap, 'literal.string.bytes'>
 	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
-	| RustMap['nodes']['literal.string.bytes']
+	| NodeInput<RustMap, 'literal.string.bytes'>
 	| BuildInput<RustMap, 'literal.string.bytes.raw'>
 	| TailInput<RustMap, 'literal.string.bytes.raw', 'bytes.raw'>
-	| RustMap['nodes']['literal.string.bytes.raw']
+	| NodeInput<RustMap, 'literal.string.bytes.raw'>
 	| BuildInput<RustMap, 'literal.string.c'>
 	| TailInput<RustMap, 'literal.string.c', 'c'>
-	| RustMap['nodes']['literal.string.c']
+	| NodeInput<RustMap, 'literal.string.c'>
 	| BuildInput<RustMap, 'literal.string.c.raw'>
 	| TailInput<RustMap, 'literal.string.c.raw', 'c.raw'>
-	| RustMap['nodes']['literal.string.c.raw']
+	| NodeInput<RustMap, 'literal.string.c.raw'>
 	| BuildInput<RustMap, 'literal.string.raw'>
 	| TailInput<RustMap, 'literal.string.raw', 'string.raw'>
-	| RustMap['nodes']['literal.string.raw']
+	| NodeInput<RustMap, 'literal.string.raw'>
 	| ArmInput<BuildInput<RustMap, 'statement.block', 'block'>, statement_block$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.block', 'block', 'block'>, statement_block$Slots>
-	| RustMap['nodes']['statement.block']
+	| NodeInput<RustMap, 'statement.block'>
 	| ArmInput<BuildInput<RustMap, 'type.abstract'>, type_abstract$Slots>
 	| ArmInput<TailInput<RustMap, 'type.abstract', 'abstract'>, type_abstract$Slots>
-	| RustMap['nodes']['type.abstract']
+	| NodeInput<RustMap, 'type.abstract'>
 	| ArmInput<BuildInput<RustMap, 'type.dynamic'>, type_dynamic$Slots>
 	| ArmInput<TailInput<RustMap, 'type.dynamic', 'dynamic'>, type_dynamic$Slots>
-	| RustMap['nodes']['type.dynamic']
+	| NodeInput<RustMap, 'type.dynamic'>
 	| ArmInput<BuildInput<RustMap, 'type.dynamic.bare'>, type_dynamic_bare$Slots>
 	| ArmInput<TailInput<RustMap, 'type.dynamic.bare', 'bare'>, type_dynamic_bare$Slots>
-	| RustMap['nodes']['type.dynamic.bare']
+	| NodeInput<RustMap, 'type.dynamic.bare'>
 	| ArmInput<BuildInput<RustMap, 'type.expression.call.macro'>, type_expression_call_macro$Slots>
 	| ArmInput<TailInput<RustMap, 'type.expression.call.macro', 'macro'>, type_expression_call_macro$Slots>
-	| RustMap['nodes']['type.expression.call.macro']
+	| NodeInput<RustMap, 'type.expression.call.macro'>
 	| ArmInput<BuildInput<RustMap, 'type.expression.collection.list'>, type_expression_collection_list$Slots>
 	| ArmInput<TailInput<RustMap, 'type.expression.collection.list', 'list'>, type_expression_collection_list$Slots>
-	| RustMap['nodes']['type.expression.collection.list']
+	| NodeInput<RustMap, 'type.expression.collection.list'>
 	| ArmInput<BuildInput<RustMap, 'type.expression.collection.list.sized'>, type_expression_collection_list_sized$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'type.expression.collection.list.sized', 'sized'>,
 			type_expression_collection_list_sized$Slots
 	  >
-	| RustMap['nodes']['type.expression.collection.list.sized']
+	| NodeInput<RustMap, 'type.expression.collection.list.sized'>
 	| ArmInput<BuildInput<RustMap, 'type.expression.collection.tuple'>, type_expression_collection_tuple$Slots>
 	| ArmInput<TailInput<RustMap, 'type.expression.collection.tuple', 'tuple'>, type_expression_collection_tuple$Slots>
-	| RustMap['nodes']['type.expression.collection.tuple']
+	| NodeInput<RustMap, 'type.expression.collection.tuple'>
 	| ArmInput<BuildInput<RustMap, 'type.expression.function'>, type_expression_function$Slots>
 	| ArmInput<TailInput<RustMap, 'type.expression.function', 'function'>, type_expression_function$Slots>
-	| RustMap['nodes']['type.expression.function']
+	| NodeInput<RustMap, 'type.expression.function'>
 	| ArmInput<BuildInput<RustMap, 'type.expression.function.extern'>, type_expression_function_extern$Slots>
 	| ArmInput<TailInput<RustMap, 'type.expression.function.extern', 'extern'>, type_expression_function_extern$Slots>
-	| RustMap['nodes']['type.expression.function.extern']
+	| NodeInput<RustMap, 'type.expression.function.extern'>
 	| ArmInput<BuildInput<RustMap, 'type.expression.instantiation'>, type_expression_instantiation$Slots>
 	| ArmInput<TailInput<RustMap, 'type.expression.instantiation', 'instantiation'>, type_expression_instantiation$Slots>
-	| RustMap['nodes']['type.expression.instantiation']
+	| NodeInput<RustMap, 'type.expression.instantiation'>
 	| ArmInput<
 			BuildInput<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>,
 			type_expression_parenthesized$365$Slots
@@ -5505,16 +5507,16 @@ type _I40 =
 			TailInput<RustMap, 'type.expression.parenthesized', 'parenthesized', 'parenthesized_type'>,
 			type_expression_parenthesized$365$Slots
 	  >
-	| RustMap['nodes']['type.expression.parenthesized']
+	| NodeInput<RustMap, 'type.expression.parenthesized'>
 	| ArmInput<BuildInput<RustMap, 'type.expression.reference'>, type_expression_reference$Slots>
 	| ArmInput<TailInput<RustMap, 'type.expression.reference', 'reference'>, type_expression_reference$Slots>
-	| RustMap['nodes']['type.expression.reference']
+	| NodeInput<RustMap, 'type.expression.reference'>
 	| ArmInput<BuildInput<RustMap, 'type.expression.reference.raw'>, type_expression_reference_raw$Slots>
 	| ArmInput<TailInput<RustMap, 'type.expression.reference.raw', 'reference.raw'>, type_expression_reference_raw$Slots>
-	| RustMap['nodes']['type.expression.reference.raw'];
+	| NodeInput<RustMap, 'type.expression.reference.raw'>;
 type _I41 =
 	| ArmInput<PathInput<RustMap, 'element.type_argument'>, element_type_argument$Slots>
-	| RustMap['nodes']['element.type_argument'];
+	| NodeInput<RustMap, 'element.type_argument'>;
 type _I42 =
 	| '()'
 	| 'false'
@@ -5528,16 +5530,16 @@ type _I42 =
 	| number
 	| true
 	| ArmInput<BuildInput<RustMap, 'argument'>, argument$Slots>
-	| RustMap['nodes']['argument']
+	| NodeInput<RustMap, 'argument'>
 	| ArmInput<BuildInput<RustMap, 'expression.assignment'>, expression_assignment$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.assignment', 'assignment'>, expression_assignment$Slots>
-	| RustMap['nodes']['expression.assignment']
+	| NodeInput<RustMap, 'expression.assignment'>
 	| ArmInput<BuildInput<RustMap, 'expression.assignment.compound.add'>, expression_assignment_compound_add$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'expression.assignment.compound.add', 'compound.add'>,
 			expression_assignment_compound_add$Slots
 	  >
-	| RustMap['nodes']['expression.assignment.compound.add']
+	| NodeInput<RustMap, 'expression.assignment.compound.add'>
 	| ArmInput<
 			BuildInput<RustMap, 'expression.assignment.compound.bitwise_and'>,
 			expression_assignment_compound_bitwise_and$Slots
@@ -5546,7 +5548,7 @@ type _I42 =
 			TailInput<RustMap, 'expression.assignment.compound.bitwise_and', 'bitwise_and'>,
 			expression_assignment_compound_bitwise_and$Slots
 	  >
-	| RustMap['nodes']['expression.assignment.compound.bitwise_and']
+	| NodeInput<RustMap, 'expression.assignment.compound.bitwise_and'>
 	| ArmInput<
 			BuildInput<RustMap, 'expression.assignment.compound.bitwise_or'>,
 			expression_assignment_compound_bitwise_or$Slots
@@ -5555,7 +5557,7 @@ type _I42 =
 			TailInput<RustMap, 'expression.assignment.compound.bitwise_or', 'bitwise_or'>,
 			expression_assignment_compound_bitwise_or$Slots
 	  >
-	| RustMap['nodes']['expression.assignment.compound.bitwise_or']
+	| NodeInput<RustMap, 'expression.assignment.compound.bitwise_or'>
 	| ArmInput<
 			BuildInput<RustMap, 'expression.assignment.compound.bitwise_xor'>,
 			expression_assignment_compound_bitwise_xor$Slots
@@ -5564,19 +5566,19 @@ type _I42 =
 			TailInput<RustMap, 'expression.assignment.compound.bitwise_xor', 'bitwise_xor'>,
 			expression_assignment_compound_bitwise_xor$Slots
 	  >
-	| RustMap['nodes']['expression.assignment.compound.bitwise_xor']
+	| NodeInput<RustMap, 'expression.assignment.compound.bitwise_xor'>
 	| ArmInput<BuildInput<RustMap, 'expression.assignment.compound.divide'>, expression_assignment_compound_divide$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'expression.assignment.compound.divide', 'compound.divide'>,
 			expression_assignment_compound_divide$Slots
 	  >
-	| RustMap['nodes']['expression.assignment.compound.divide']
+	| NodeInput<RustMap, 'expression.assignment.compound.divide'>
 	| ArmInput<BuildInput<RustMap, 'expression.assignment.compound.modulo'>, expression_assignment_compound_modulo$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'expression.assignment.compound.modulo', 'compound.modulo'>,
 			expression_assignment_compound_modulo$Slots
 	  >
-	| RustMap['nodes']['expression.assignment.compound.modulo']
+	| NodeInput<RustMap, 'expression.assignment.compound.modulo'>
 	| ArmInput<
 			BuildInput<RustMap, 'expression.assignment.compound.multiply'>,
 			expression_assignment_compound_multiply$Slots
@@ -5585,7 +5587,7 @@ type _I42 =
 			TailInput<RustMap, 'expression.assignment.compound.multiply', 'compound.multiply'>,
 			expression_assignment_compound_multiply$Slots
 	  >
-	| RustMap['nodes']['expression.assignment.compound.multiply']
+	| NodeInput<RustMap, 'expression.assignment.compound.multiply'>
 	| ArmInput<
 			BuildInput<RustMap, 'expression.assignment.compound.shift_left'>,
 			expression_assignment_compound_shift_left$Slots
@@ -5594,7 +5596,7 @@ type _I42 =
 			TailInput<RustMap, 'expression.assignment.compound.shift_left', 'shift_left'>,
 			expression_assignment_compound_shift_left$Slots
 	  >
-	| RustMap['nodes']['expression.assignment.compound.shift_left']
+	| NodeInput<RustMap, 'expression.assignment.compound.shift_left'>
 	| ArmInput<
 			BuildInput<RustMap, 'expression.assignment.compound.shift_right'>,
 			expression_assignment_compound_shift_right$Slots
@@ -5603,7 +5605,7 @@ type _I42 =
 			TailInput<RustMap, 'expression.assignment.compound.shift_right', 'shift_right'>,
 			expression_assignment_compound_shift_right$Slots
 	  >
-	| RustMap['nodes']['expression.assignment.compound.shift_right']
+	| NodeInput<RustMap, 'expression.assignment.compound.shift_right'>
 	| ArmInput<
 			BuildInput<RustMap, 'expression.assignment.compound.subtract'>,
 			expression_assignment_compound_subtract$Slots
@@ -5612,61 +5614,61 @@ type _I42 =
 			TailInput<RustMap, 'expression.assignment.compound.subtract', 'compound.subtract'>,
 			expression_assignment_compound_subtract$Slots
 	  >
-	| RustMap['nodes']['expression.assignment.compound.subtract']
+	| NodeInput<RustMap, 'expression.assignment.compound.subtract'>
 	| ArmInput<BuildInput<RustMap, 'expression.await'>, expression_await$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.await', 'await'>, expression_await$Slots>
-	| RustMap['nodes']['expression.await']
+	| NodeInput<RustMap, 'expression.await'>
 	| ArmInput<BuildInput<RustMap, 'expression.binary.arithmetic.add'>, expression_binary_arithmetic_add$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'expression.binary.arithmetic.add', 'arithmetic.add'>,
 			expression_binary_arithmetic_add$Slots
 	  >
-	| RustMap['nodes']['expression.binary.arithmetic.add']
+	| NodeInput<RustMap, 'expression.binary.arithmetic.add'>
 	| ArmInput<BuildInput<RustMap, 'expression.binary.arithmetic.divide'>, expression_binary_arithmetic_divide$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'expression.binary.arithmetic.divide', 'arithmetic.divide'>,
 			expression_binary_arithmetic_divide$Slots
 	  >
-	| RustMap['nodes']['expression.binary.arithmetic.divide']
+	| NodeInput<RustMap, 'expression.binary.arithmetic.divide'>
 	| ArmInput<BuildInput<RustMap, 'expression.binary.arithmetic.modulo'>, expression_binary_arithmetic_modulo$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'expression.binary.arithmetic.modulo', 'arithmetic.modulo'>,
 			expression_binary_arithmetic_modulo$Slots
 	  >
-	| RustMap['nodes']['expression.binary.arithmetic.modulo']
+	| NodeInput<RustMap, 'expression.binary.arithmetic.modulo'>
 	| ArmInput<BuildInput<RustMap, 'expression.binary.arithmetic.multiply'>, expression_binary_arithmetic_multiply$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'expression.binary.arithmetic.multiply', 'arithmetic.multiply'>,
 			expression_binary_arithmetic_multiply$Slots
 	  >
-	| RustMap['nodes']['expression.binary.arithmetic.multiply']
+	| NodeInput<RustMap, 'expression.binary.arithmetic.multiply'>
 	| ArmInput<BuildInput<RustMap, 'expression.binary.arithmetic.subtract'>, expression_binary_arithmetic_subtract$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'expression.binary.arithmetic.subtract', 'arithmetic.subtract'>,
 			expression_binary_arithmetic_subtract$Slots
 	  >
-	| RustMap['nodes']['expression.binary.arithmetic.subtract']
+	| NodeInput<RustMap, 'expression.binary.arithmetic.subtract'>
 	| ArmInput<BuildInput<RustMap, 'expression.binary.bitwise.and'>, expression_binary_bitwise_and$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.binary.bitwise.and', 'bitwise.and'>, expression_binary_bitwise_and$Slots>
-	| RustMap['nodes']['expression.binary.bitwise.and']
+	| NodeInput<RustMap, 'expression.binary.bitwise.and'>
 	| ArmInput<BuildInput<RustMap, 'expression.binary.bitwise.or'>, expression_binary_bitwise_or$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.binary.bitwise.or', 'bitwise.or'>, expression_binary_bitwise_or$Slots>
-	| RustMap['nodes']['expression.binary.bitwise.or']
+	| NodeInput<RustMap, 'expression.binary.bitwise.or'>
 	| ArmInput<BuildInput<RustMap, 'expression.binary.bitwise.xor'>, expression_binary_bitwise_xor$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.binary.bitwise.xor', 'xor'>, expression_binary_bitwise_xor$Slots>
-	| RustMap['nodes']['expression.binary.bitwise.xor']
+	| NodeInput<RustMap, 'expression.binary.bitwise.xor'>
 	| ArmInput<BuildInput<RustMap, 'expression.binary.comparison.equal'>, expression_binary_comparison_equal$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'expression.binary.comparison.equal', 'equal'>,
 			expression_binary_comparison_equal$Slots
 	  >
-	| RustMap['nodes']['expression.binary.comparison.equal']
+	| NodeInput<RustMap, 'expression.binary.comparison.equal'>
 	| ArmInput<BuildInput<RustMap, 'expression.binary.comparison.greater'>, expression_binary_comparison_greater$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'expression.binary.comparison.greater', 'greater'>,
 			expression_binary_comparison_greater$Slots
 	  >
-	| RustMap['nodes']['expression.binary.comparison.greater']
+	| NodeInput<RustMap, 'expression.binary.comparison.greater'>
 	| ArmInput<
 			BuildInput<RustMap, 'expression.binary.comparison.greater_equal'>,
 			expression_binary_comparison_greater_equal$Slots
@@ -5675,10 +5677,10 @@ type _I42 =
 			TailInput<RustMap, 'expression.binary.comparison.greater_equal', 'greater_equal'>,
 			expression_binary_comparison_greater_equal$Slots
 	  >
-	| RustMap['nodes']['expression.binary.comparison.greater_equal']
+	| NodeInput<RustMap, 'expression.binary.comparison.greater_equal'>
 	| ArmInput<BuildInput<RustMap, 'expression.binary.comparison.less'>, expression_binary_comparison_less$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.binary.comparison.less', 'less'>, expression_binary_comparison_less$Slots>
-	| RustMap['nodes']['expression.binary.comparison.less']
+	| NodeInput<RustMap, 'expression.binary.comparison.less'>
 	| ArmInput<
 			BuildInput<RustMap, 'expression.binary.comparison.less_equal'>,
 			expression_binary_comparison_less_equal$Slots
@@ -5687,7 +5689,7 @@ type _I42 =
 			TailInput<RustMap, 'expression.binary.comparison.less_equal', 'less_equal'>,
 			expression_binary_comparison_less_equal$Slots
 	  >
-	| RustMap['nodes']['expression.binary.comparison.less_equal']
+	| NodeInput<RustMap, 'expression.binary.comparison.less_equal'>
 	| ArmInput<
 			BuildInput<RustMap, 'expression.binary.comparison.not_equal'>,
 			expression_binary_comparison_not_equal$Slots
@@ -5696,175 +5698,175 @@ type _I42 =
 			TailInput<RustMap, 'expression.binary.comparison.not_equal', 'not_equal'>,
 			expression_binary_comparison_not_equal$Slots
 	  >
-	| RustMap['nodes']['expression.binary.comparison.not_equal']
+	| NodeInput<RustMap, 'expression.binary.comparison.not_equal'>
 	| ArmInput<BuildInput<RustMap, 'expression.binary.logical.and'>, expression_binary_logical_and$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.binary.logical.and', 'logical.and'>, expression_binary_logical_and$Slots>
-	| RustMap['nodes']['expression.binary.logical.and']
+	| NodeInput<RustMap, 'expression.binary.logical.and'>
 	| ArmInput<BuildInput<RustMap, 'expression.binary.logical.or'>, expression_binary_logical_or$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.binary.logical.or', 'logical.or'>, expression_binary_logical_or$Slots>
-	| RustMap['nodes']['expression.binary.logical.or']
+	| NodeInput<RustMap, 'expression.binary.logical.or'>
 	| ArmInput<BuildInput<RustMap, 'expression.binary.shift.left'>, expression_binary_shift_left$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.binary.shift.left', 'left'>, expression_binary_shift_left$Slots>
-	| RustMap['nodes']['expression.binary.shift.left']
+	| NodeInput<RustMap, 'expression.binary.shift.left'>
 	| ArmInput<BuildInput<RustMap, 'expression.binary.shift.right'>, expression_binary_shift_right$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.binary.shift.right', 'right'>, expression_binary_shift_right$Slots>
-	| RustMap['nodes']['expression.binary.shift.right']
+	| NodeInput<RustMap, 'expression.binary.shift.right'>
 	| ArmInput<BuildInput<RustMap, 'expression.call'>, expression_call$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.call', 'call'>, expression_call$Slots>
-	| RustMap['nodes']['expression.call']
+	| NodeInput<RustMap, 'expression.call'>
 	| ArmInput<BuildInput<RustMap, 'expression.call.macro'>, expression_call_macro$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.call.macro', 'macro'>, expression_call_macro$Slots>
-	| RustMap['nodes']['expression.call.macro']
+	| NodeInput<RustMap, 'expression.call.macro'>
 	| ArmInput<BuildInput<RustMap, 'expression.call.member'>, expression_call_member$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.call.member', 'call.member'>, expression_call_member$Slots>
-	| RustMap['nodes']['expression.call.member']
+	| NodeInput<RustMap, 'expression.call.member'>
 	| ArmInput<BuildInput<RustMap, 'expression.call.qualified'>, expression_call_qualified$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.call.qualified', 'call.qualified'>, expression_call_qualified$Slots>
-	| RustMap['nodes']['expression.call.qualified']
+	| NodeInput<RustMap, 'expression.call.qualified'>
 	| ArmInput<BuildInput<RustMap, 'expression.cast.conversion'>, expression_cast_conversion$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.cast.conversion', 'conversion'>, expression_cast_conversion$Slots>
-	| RustMap['nodes']['expression.cast.conversion']
+	| NodeInput<RustMap, 'expression.cast.conversion'>
 	| ArmInput<BuildInput<RustMap, 'expression.collection.list'>, expression_collection_list$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.collection.list', 'list'>, expression_collection_list$Slots>
-	| RustMap['nodes']['expression.collection.list']
+	| NodeInput<RustMap, 'expression.collection.list'>
 	| ArmInput<BuildInput<RustMap, 'expression.collection.list.repeat'>, expression_collection_list_repeat$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.collection.list.repeat', 'repeat'>, expression_collection_list_repeat$Slots>
-	| RustMap['nodes']['expression.collection.list.repeat']
+	| NodeInput<RustMap, 'expression.collection.list.repeat'>
 	| ArmInput<BuildInput<RustMap, 'expression.collection.struct'>, expression_collection_struct$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.collection.struct', 'struct'>, expression_collection_struct$Slots>
-	| RustMap['nodes']['expression.collection.struct']
+	| NodeInput<RustMap, 'expression.collection.struct'>
 	| ArmInput<BuildInput<RustMap, 'expression.collection.tuple'>, expression_collection_tuple$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.collection.tuple', 'tuple'>, expression_collection_tuple$Slots>
-	| RustMap['nodes']['expression.collection.tuple']
+	| NodeInput<RustMap, 'expression.collection.tuple'>
 	| ArmInput<BuildInput<RustMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
-	| RustMap['nodes']['expression.instantiation']
+	| NodeInput<RustMap, 'expression.instantiation'>
 	| ArmInput<BuildInput<RustMap, 'expression.lambda'>, expression_lambda$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
-	| RustMap['nodes']['expression.lambda']
+	| NodeInput<RustMap, 'expression.lambda'>
 	| ArmInput<BuildInput<RustMap, 'expression.member'>, expression_member$Slots>
-	| RustMap['nodes']['expression.member']
+	| NodeInput<RustMap, 'expression.member'>
 	| ArmInput<BuildInput<RustMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
-	| RustMap['nodes']['expression.parenthesized']
+	| NodeInput<RustMap, 'expression.parenthesized'>
 	| ArmInput<BuildInput<RustMap, 'expression.propagate'>, expression_propagate$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.propagate', 'propagate'>, expression_propagate$Slots>
-	| RustMap['nodes']['expression.propagate']
+	| NodeInput<RustMap, 'expression.propagate'>
 	| ArmInput<BuildInput<RustMap, 'expression.range.exclusive'>, expression_range_exclusive$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.range.exclusive', 'exclusive'>, expression_range_exclusive$Slots>
-	| RustMap['nodes']['expression.range.exclusive']
+	| NodeInput<RustMap, 'expression.range.exclusive'>
 	| ArmInput<BuildInput<RustMap, 'expression.range.inclusive'>, expression_range_inclusive$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.range.inclusive', 'inclusive'>, expression_range_inclusive$Slots>
-	| RustMap['nodes']['expression.range.inclusive']
+	| NodeInput<RustMap, 'expression.range.inclusive'>
 	| ArmInput<BuildInput<RustMap, 'expression.range.inclusive.legacy'>, expression_range_inclusive_legacy$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.range.inclusive.legacy', 'legacy'>, expression_range_inclusive_legacy$Slots>
-	| RustMap['nodes']['expression.range.inclusive.legacy']
+	| NodeInput<RustMap, 'expression.range.inclusive.legacy'>
 	| ArmInput<BuildInput<RustMap, 'expression.reference'>, expression_reference$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.reference', 'reference'>, expression_reference$Slots>
-	| RustMap['nodes']['expression.reference']
+	| NodeInput<RustMap, 'expression.reference'>
 	| ArmInput<BuildInput<RustMap, 'expression.subscript'>, expression_subscript$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
-	| RustMap['nodes']['expression.subscript']
+	| NodeInput<RustMap, 'expression.subscript'>
 	| ArmInput<BuildInput<RustMap, 'expression.unary.deref'>, expression_unary_deref$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.unary.deref', 'deref'>, expression_unary_deref$Slots>
-	| RustMap['nodes']['expression.unary.deref']
+	| NodeInput<RustMap, 'expression.unary.deref'>
 	| ArmInput<BuildInput<RustMap, 'expression.unary.negation'>, expression_unary_negation$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.unary.negation', 'negation'>, expression_unary_negation$Slots>
-	| RustMap['nodes']['expression.unary.negation']
+	| NodeInput<RustMap, 'expression.unary.negation'>
 	| ArmInput<BuildInput<RustMap, 'expression.unary.not'>, expression_unary_not$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.unary.not', 'not'>, expression_unary_not$Slots>
-	| RustMap['nodes']['expression.unary.not']
+	| NodeInput<RustMap, 'expression.unary.not'>
 	| ArmInput<BuildInput<RustMap, 'expression.yield'>, expression_yield$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.yield', 'yield'>, expression_yield$Slots>
-	| RustMap['nodes']['expression.yield']
+	| NodeInput<RustMap, 'expression.yield'>
 	| ArmInput<BuildInput<RustMap, 'identifier.qualified', 'scoped_identifier'>, identifier_qualified$Slots>
 	| BuildInput<RustMap, 'identifier.simple'>
 	| TailInput<RustMap, 'identifier.simple', 'simple' | 'identifier'>
-	| RustMap['nodes']['identifier.simple']
+	| NodeInput<RustMap, 'identifier.simple'>
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
-	| RustMap['nodes']['literal.boolean.false']
+	| NodeInput<RustMap, 'literal.boolean.false'>
 	| BuildInput<RustMap, 'literal.boolean.true'>
 	| TailInput<RustMap, 'literal.boolean.true', 'true'>
-	| RustMap['nodes']['literal.boolean.true']
-	| BuildInput<RustMap, 'literal.character'>
-	| TailInput<RustMap, 'literal.character', 'character'>
-	| RustMap['nodes']['literal.character']
+	| NodeInput<RustMap, 'literal.boolean.true'>
+	| ArmInput<BuildInput<RustMap, 'literal.character'>, literal_character$Slots>
+	| ArmInput<TailInput<RustMap, 'literal.character', 'character'>, literal_character$Slots>
+	| NodeInput<RustMap, 'literal.character'>
 	| BuildInput<RustMap, 'literal.number.float'>
 	| TailInput<RustMap, 'literal.number.float', 'float'>
-	| RustMap['nodes']['literal.number.float']
+	| NodeInput<RustMap, 'literal.number.float'>
 	| BuildInput<RustMap, 'literal.number.integer'>
 	| TailInput<RustMap, 'literal.number.integer', 'integer'>
-	| RustMap['nodes']['literal.number.integer']
+	| NodeInput<RustMap, 'literal.number.integer'>
 	| BuildInput<RustMap, 'literal.number.integer.binary'>
 	| TailInput<RustMap, 'literal.number.integer.binary', 'binary'>
-	| RustMap['nodes']['literal.number.integer.binary']
+	| NodeInput<RustMap, 'literal.number.integer.binary'>
 	| BuildInput<RustMap, 'literal.number.integer.hex'>
 	| TailInput<RustMap, 'literal.number.integer.hex', 'hex'>
-	| RustMap['nodes']['literal.number.integer.hex']
+	| NodeInput<RustMap, 'literal.number.integer.hex'>
 	| BuildInput<RustMap, 'literal.number.integer.octal'>
 	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
-	| RustMap['nodes']['literal.number.integer.octal']
+	| NodeInput<RustMap, 'literal.number.integer.octal'>
 	| BuildInput<RustMap, 'literal.string'>
 	| TailInput<RustMap, 'literal.string', 'string'>
-	| RustMap['nodes']['literal.string']
+	| NodeInput<RustMap, 'literal.string'>
 	| BuildInput<RustMap, 'literal.string.bytes'>
 	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
-	| RustMap['nodes']['literal.string.bytes']
+	| NodeInput<RustMap, 'literal.string.bytes'>
 	| BuildInput<RustMap, 'literal.string.bytes.raw'>
 	| TailInput<RustMap, 'literal.string.bytes.raw', 'bytes.raw'>
-	| RustMap['nodes']['literal.string.bytes.raw']
+	| NodeInput<RustMap, 'literal.string.bytes.raw'>
 	| BuildInput<RustMap, 'literal.string.c'>
 	| TailInput<RustMap, 'literal.string.c', 'c'>
-	| RustMap['nodes']['literal.string.c']
+	| NodeInput<RustMap, 'literal.string.c'>
 	| BuildInput<RustMap, 'literal.string.c.raw'>
 	| TailInput<RustMap, 'literal.string.c.raw', 'c.raw'>
-	| RustMap['nodes']['literal.string.c.raw']
+	| NodeInput<RustMap, 'literal.string.c.raw'>
 	| BuildInput<RustMap, 'literal.string.raw'>
 	| TailInput<RustMap, 'literal.string.raw', 'string.raw'>
-	| RustMap['nodes']['literal.string.raw']
+	| NodeInput<RustMap, 'literal.string.raw'>
 	| ArmInput<BuildInput<RustMap, 'statement.block'>, statement_block$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.block', 'block'>, statement_block$Slots>
-	| RustMap['nodes']['statement.block']
+	| NodeInput<RustMap, 'statement.block'>
 	| ArmInput<BuildInput<RustMap, 'statement.block.async'>, statement_block_async$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.block.async', 'async'>, statement_block_async$Slots>
-	| RustMap['nodes']['statement.block.async']
+	| NodeInput<RustMap, 'statement.block.async'>
 	| ArmInput<BuildInput<RustMap, 'statement.block.const'>, statement_block_const$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.block.const', 'const'>, statement_block_const$Slots>
-	| RustMap['nodes']['statement.block.const']
+	| NodeInput<RustMap, 'statement.block.const'>
 	| ArmInput<BuildInput<RustMap, 'statement.block.generator'>, statement_block_generator$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.block.generator', 'generator'>, statement_block_generator$Slots>
-	| RustMap['nodes']['statement.block.generator']
+	| NodeInput<RustMap, 'statement.block.generator'>
 	| ArmInput<BuildInput<RustMap, 'statement.block.try'>, statement_block_try$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.block.try', 'try'>, statement_block_try$Slots>
-	| RustMap['nodes']['statement.block.try']
+	| NodeInput<RustMap, 'statement.block.try'>
 	| ArmInput<BuildInput<RustMap, 'statement.block.unsafe'>, statement_block_unsafe$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.block.unsafe', 'unsafe'>, statement_block_unsafe$Slots>
-	| RustMap['nodes']['statement.block.unsafe']
+	| NodeInput<RustMap, 'statement.block.unsafe'>
 	| ArmInput<BuildInput<RustMap, 'statement.break'>, statement_break$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.break', 'break'>, statement_break$Slots>
-	| RustMap['nodes']['statement.break']
+	| NodeInput<RustMap, 'statement.break'>
 	| BuildInput<RustMap, 'statement.continue'>
 	| TailInput<RustMap, 'statement.continue', 'continue'>
-	| RustMap['nodes']['statement.continue']
+	| NodeInput<RustMap, 'statement.continue'>
 	| ArmInput<BuildInput<RustMap, 'statement.if'>, statement_if$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.if', 'if'>, statement_if$Slots>
-	| RustMap['nodes']['statement.if']
+	| NodeInput<RustMap, 'statement.if'>
 	| ArmInput<BuildInput<RustMap, 'statement.loop'>, statement_loop$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.loop', 'loop'>, statement_loop$Slots>
-	| RustMap['nodes']['statement.loop']
+	| NodeInput<RustMap, 'statement.loop'>
 	| ArmInput<BuildInput<RustMap, 'statement.loop.for_each'>, statement_loop_for_each$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.loop.for_each', 'for_each'>, statement_loop_for_each$Slots>
-	| RustMap['nodes']['statement.loop.for_each']
+	| NodeInput<RustMap, 'statement.loop.for_each'>
 	| ArmInput<BuildInput<RustMap, 'statement.loop.while'>, statement_loop_while$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.loop.while', 'while'>, statement_loop_while$Slots>
-	| RustMap['nodes']['statement.loop.while']
+	| NodeInput<RustMap, 'statement.loop.while'>
 	| ArmInput<BuildInput<RustMap, 'statement.match'>, statement_match$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.match', 'match'>, statement_match$Slots>
-	| RustMap['nodes']['statement.match']
+	| NodeInput<RustMap, 'statement.match'>
 	| ArmInput<BuildInput<RustMap, 'statement.return'>, statement_return$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.return', 'return'>, statement_return$Slots>
-	| RustMap['nodes']['statement.return'];
+	| NodeInput<RustMap, 'statement.return'>;
 type _I43 =
 	| '()'
 	| 'false'
@@ -5879,13 +5881,13 @@ type _I43 =
 	| true
 	| ArmInput<BuildInput<RustMap, 'expression.assignment'>, expression_assignment$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.assignment', 'assignment'>, expression_assignment$Slots>
-	| RustMap['nodes']['expression.assignment']
+	| NodeInput<RustMap, 'expression.assignment'>
 	| ArmInput<BuildInput<RustMap, 'expression.assignment.compound.add'>, expression_assignment_compound_add$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'expression.assignment.compound.add', 'compound.add'>,
 			expression_assignment_compound_add$Slots
 	  >
-	| RustMap['nodes']['expression.assignment.compound.add']
+	| NodeInput<RustMap, 'expression.assignment.compound.add'>
 	| ArmInput<
 			BuildInput<RustMap, 'expression.assignment.compound.bitwise_and'>,
 			expression_assignment_compound_bitwise_and$Slots
@@ -5894,7 +5896,7 @@ type _I43 =
 			TailInput<RustMap, 'expression.assignment.compound.bitwise_and', 'bitwise_and'>,
 			expression_assignment_compound_bitwise_and$Slots
 	  >
-	| RustMap['nodes']['expression.assignment.compound.bitwise_and']
+	| NodeInput<RustMap, 'expression.assignment.compound.bitwise_and'>
 	| ArmInput<
 			BuildInput<RustMap, 'expression.assignment.compound.bitwise_or'>,
 			expression_assignment_compound_bitwise_or$Slots
@@ -5903,7 +5905,7 @@ type _I43 =
 			TailInput<RustMap, 'expression.assignment.compound.bitwise_or', 'bitwise_or'>,
 			expression_assignment_compound_bitwise_or$Slots
 	  >
-	| RustMap['nodes']['expression.assignment.compound.bitwise_or']
+	| NodeInput<RustMap, 'expression.assignment.compound.bitwise_or'>
 	| ArmInput<
 			BuildInput<RustMap, 'expression.assignment.compound.bitwise_xor'>,
 			expression_assignment_compound_bitwise_xor$Slots
@@ -5912,19 +5914,19 @@ type _I43 =
 			TailInput<RustMap, 'expression.assignment.compound.bitwise_xor', 'bitwise_xor'>,
 			expression_assignment_compound_bitwise_xor$Slots
 	  >
-	| RustMap['nodes']['expression.assignment.compound.bitwise_xor']
+	| NodeInput<RustMap, 'expression.assignment.compound.bitwise_xor'>
 	| ArmInput<BuildInput<RustMap, 'expression.assignment.compound.divide'>, expression_assignment_compound_divide$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'expression.assignment.compound.divide', 'compound.divide'>,
 			expression_assignment_compound_divide$Slots
 	  >
-	| RustMap['nodes']['expression.assignment.compound.divide']
+	| NodeInput<RustMap, 'expression.assignment.compound.divide'>
 	| ArmInput<BuildInput<RustMap, 'expression.assignment.compound.modulo'>, expression_assignment_compound_modulo$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'expression.assignment.compound.modulo', 'compound.modulo'>,
 			expression_assignment_compound_modulo$Slots
 	  >
-	| RustMap['nodes']['expression.assignment.compound.modulo']
+	| NodeInput<RustMap, 'expression.assignment.compound.modulo'>
 	| ArmInput<
 			BuildInput<RustMap, 'expression.assignment.compound.multiply'>,
 			expression_assignment_compound_multiply$Slots
@@ -5933,7 +5935,7 @@ type _I43 =
 			TailInput<RustMap, 'expression.assignment.compound.multiply', 'compound.multiply'>,
 			expression_assignment_compound_multiply$Slots
 	  >
-	| RustMap['nodes']['expression.assignment.compound.multiply']
+	| NodeInput<RustMap, 'expression.assignment.compound.multiply'>
 	| ArmInput<
 			BuildInput<RustMap, 'expression.assignment.compound.shift_left'>,
 			expression_assignment_compound_shift_left$Slots
@@ -5942,7 +5944,7 @@ type _I43 =
 			TailInput<RustMap, 'expression.assignment.compound.shift_left', 'shift_left'>,
 			expression_assignment_compound_shift_left$Slots
 	  >
-	| RustMap['nodes']['expression.assignment.compound.shift_left']
+	| NodeInput<RustMap, 'expression.assignment.compound.shift_left'>
 	| ArmInput<
 			BuildInput<RustMap, 'expression.assignment.compound.shift_right'>,
 			expression_assignment_compound_shift_right$Slots
@@ -5951,7 +5953,7 @@ type _I43 =
 			TailInput<RustMap, 'expression.assignment.compound.shift_right', 'shift_right'>,
 			expression_assignment_compound_shift_right$Slots
 	  >
-	| RustMap['nodes']['expression.assignment.compound.shift_right']
+	| NodeInput<RustMap, 'expression.assignment.compound.shift_right'>
 	| ArmInput<
 			BuildInput<RustMap, 'expression.assignment.compound.subtract'>,
 			expression_assignment_compound_subtract$Slots
@@ -5960,61 +5962,61 @@ type _I43 =
 			TailInput<RustMap, 'expression.assignment.compound.subtract', 'compound.subtract'>,
 			expression_assignment_compound_subtract$Slots
 	  >
-	| RustMap['nodes']['expression.assignment.compound.subtract']
+	| NodeInput<RustMap, 'expression.assignment.compound.subtract'>
 	| ArmInput<BuildInput<RustMap, 'expression.await'>, expression_await$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.await', 'await'>, expression_await$Slots>
-	| RustMap['nodes']['expression.await']
+	| NodeInput<RustMap, 'expression.await'>
 	| ArmInput<BuildInput<RustMap, 'expression.binary.arithmetic.add'>, expression_binary_arithmetic_add$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'expression.binary.arithmetic.add', 'arithmetic.add'>,
 			expression_binary_arithmetic_add$Slots
 	  >
-	| RustMap['nodes']['expression.binary.arithmetic.add']
+	| NodeInput<RustMap, 'expression.binary.arithmetic.add'>
 	| ArmInput<BuildInput<RustMap, 'expression.binary.arithmetic.divide'>, expression_binary_arithmetic_divide$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'expression.binary.arithmetic.divide', 'arithmetic.divide'>,
 			expression_binary_arithmetic_divide$Slots
 	  >
-	| RustMap['nodes']['expression.binary.arithmetic.divide']
+	| NodeInput<RustMap, 'expression.binary.arithmetic.divide'>
 	| ArmInput<BuildInput<RustMap, 'expression.binary.arithmetic.modulo'>, expression_binary_arithmetic_modulo$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'expression.binary.arithmetic.modulo', 'arithmetic.modulo'>,
 			expression_binary_arithmetic_modulo$Slots
 	  >
-	| RustMap['nodes']['expression.binary.arithmetic.modulo']
+	| NodeInput<RustMap, 'expression.binary.arithmetic.modulo'>
 	| ArmInput<BuildInput<RustMap, 'expression.binary.arithmetic.multiply'>, expression_binary_arithmetic_multiply$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'expression.binary.arithmetic.multiply', 'arithmetic.multiply'>,
 			expression_binary_arithmetic_multiply$Slots
 	  >
-	| RustMap['nodes']['expression.binary.arithmetic.multiply']
+	| NodeInput<RustMap, 'expression.binary.arithmetic.multiply'>
 	| ArmInput<BuildInput<RustMap, 'expression.binary.arithmetic.subtract'>, expression_binary_arithmetic_subtract$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'expression.binary.arithmetic.subtract', 'arithmetic.subtract'>,
 			expression_binary_arithmetic_subtract$Slots
 	  >
-	| RustMap['nodes']['expression.binary.arithmetic.subtract']
+	| NodeInput<RustMap, 'expression.binary.arithmetic.subtract'>
 	| ArmInput<BuildInput<RustMap, 'expression.binary.bitwise.and'>, expression_binary_bitwise_and$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.binary.bitwise.and', 'bitwise.and'>, expression_binary_bitwise_and$Slots>
-	| RustMap['nodes']['expression.binary.bitwise.and']
+	| NodeInput<RustMap, 'expression.binary.bitwise.and'>
 	| ArmInput<BuildInput<RustMap, 'expression.binary.bitwise.or'>, expression_binary_bitwise_or$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.binary.bitwise.or', 'bitwise.or'>, expression_binary_bitwise_or$Slots>
-	| RustMap['nodes']['expression.binary.bitwise.or']
+	| NodeInput<RustMap, 'expression.binary.bitwise.or'>
 	| ArmInput<BuildInput<RustMap, 'expression.binary.bitwise.xor'>, expression_binary_bitwise_xor$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.binary.bitwise.xor', 'xor'>, expression_binary_bitwise_xor$Slots>
-	| RustMap['nodes']['expression.binary.bitwise.xor']
+	| NodeInput<RustMap, 'expression.binary.bitwise.xor'>
 	| ArmInput<BuildInput<RustMap, 'expression.binary.comparison.equal'>, expression_binary_comparison_equal$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'expression.binary.comparison.equal', 'equal'>,
 			expression_binary_comparison_equal$Slots
 	  >
-	| RustMap['nodes']['expression.binary.comparison.equal']
+	| NodeInput<RustMap, 'expression.binary.comparison.equal'>
 	| ArmInput<BuildInput<RustMap, 'expression.binary.comparison.greater'>, expression_binary_comparison_greater$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'expression.binary.comparison.greater', 'greater'>,
 			expression_binary_comparison_greater$Slots
 	  >
-	| RustMap['nodes']['expression.binary.comparison.greater']
+	| NodeInput<RustMap, 'expression.binary.comparison.greater'>
 	| ArmInput<
 			BuildInput<RustMap, 'expression.binary.comparison.greater_equal'>,
 			expression_binary_comparison_greater_equal$Slots
@@ -6023,10 +6025,10 @@ type _I43 =
 			TailInput<RustMap, 'expression.binary.comparison.greater_equal', 'greater_equal'>,
 			expression_binary_comparison_greater_equal$Slots
 	  >
-	| RustMap['nodes']['expression.binary.comparison.greater_equal']
+	| NodeInput<RustMap, 'expression.binary.comparison.greater_equal'>
 	| ArmInput<BuildInput<RustMap, 'expression.binary.comparison.less'>, expression_binary_comparison_less$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.binary.comparison.less', 'less'>, expression_binary_comparison_less$Slots>
-	| RustMap['nodes']['expression.binary.comparison.less']
+	| NodeInput<RustMap, 'expression.binary.comparison.less'>
 	| ArmInput<
 			BuildInput<RustMap, 'expression.binary.comparison.less_equal'>,
 			expression_binary_comparison_less_equal$Slots
@@ -6035,7 +6037,7 @@ type _I43 =
 			TailInput<RustMap, 'expression.binary.comparison.less_equal', 'less_equal'>,
 			expression_binary_comparison_less_equal$Slots
 	  >
-	| RustMap['nodes']['expression.binary.comparison.less_equal']
+	| NodeInput<RustMap, 'expression.binary.comparison.less_equal'>
 	| ArmInput<
 			BuildInput<RustMap, 'expression.binary.comparison.not_equal'>,
 			expression_binary_comparison_not_equal$Slots
@@ -6044,170 +6046,170 @@ type _I43 =
 			TailInput<RustMap, 'expression.binary.comparison.not_equal', 'not_equal'>,
 			expression_binary_comparison_not_equal$Slots
 	  >
-	| RustMap['nodes']['expression.binary.comparison.not_equal']
+	| NodeInput<RustMap, 'expression.binary.comparison.not_equal'>
 	| ArmInput<BuildInput<RustMap, 'expression.binary.logical.and'>, expression_binary_logical_and$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.binary.logical.and', 'logical.and'>, expression_binary_logical_and$Slots>
-	| RustMap['nodes']['expression.binary.logical.and']
+	| NodeInput<RustMap, 'expression.binary.logical.and'>
 	| ArmInput<BuildInput<RustMap, 'expression.binary.logical.or'>, expression_binary_logical_or$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.binary.logical.or', 'logical.or'>, expression_binary_logical_or$Slots>
-	| RustMap['nodes']['expression.binary.logical.or']
+	| NodeInput<RustMap, 'expression.binary.logical.or'>
 	| ArmInput<BuildInput<RustMap, 'expression.binary.shift.left'>, expression_binary_shift_left$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.binary.shift.left', 'left'>, expression_binary_shift_left$Slots>
-	| RustMap['nodes']['expression.binary.shift.left']
+	| NodeInput<RustMap, 'expression.binary.shift.left'>
 	| ArmInput<BuildInput<RustMap, 'expression.binary.shift.right'>, expression_binary_shift_right$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.binary.shift.right', 'right'>, expression_binary_shift_right$Slots>
-	| RustMap['nodes']['expression.binary.shift.right']
+	| NodeInput<RustMap, 'expression.binary.shift.right'>
 	| ArmInput<BuildInput<RustMap, 'expression.call'>, expression_call$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.call', 'call'>, expression_call$Slots>
-	| RustMap['nodes']['expression.call']
+	| NodeInput<RustMap, 'expression.call'>
 	| ArmInput<BuildInput<RustMap, 'expression.call.macro'>, expression_call_macro$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.call.macro', 'macro'>, expression_call_macro$Slots>
-	| RustMap['nodes']['expression.call.macro']
+	| NodeInput<RustMap, 'expression.call.macro'>
 	| ArmInput<BuildInput<RustMap, 'expression.call.member'>, expression_call_member$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.call.member', 'member'>, expression_call_member$Slots>
-	| RustMap['nodes']['expression.call.member']
+	| NodeInput<RustMap, 'expression.call.member'>
 	| ArmInput<BuildInput<RustMap, 'expression.call.qualified'>, expression_call_qualified$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.call.qualified', 'qualified'>, expression_call_qualified$Slots>
-	| RustMap['nodes']['expression.call.qualified']
+	| NodeInput<RustMap, 'expression.call.qualified'>
 	| ArmInput<BuildInput<RustMap, 'expression.cast.conversion'>, expression_cast_conversion$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.cast.conversion', 'conversion'>, expression_cast_conversion$Slots>
-	| RustMap['nodes']['expression.cast.conversion']
+	| NodeInput<RustMap, 'expression.cast.conversion'>
 	| ArmInput<BuildInput<RustMap, 'expression.collection.list'>, expression_collection_list$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.collection.list', 'list'>, expression_collection_list$Slots>
-	| RustMap['nodes']['expression.collection.list']
+	| NodeInput<RustMap, 'expression.collection.list'>
 	| ArmInput<BuildInput<RustMap, 'expression.collection.list.repeat'>, expression_collection_list_repeat$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.collection.list.repeat', 'repeat'>, expression_collection_list_repeat$Slots>
-	| RustMap['nodes']['expression.collection.list.repeat']
+	| NodeInput<RustMap, 'expression.collection.list.repeat'>
 	| ArmInput<BuildInput<RustMap, 'expression.collection.struct'>, expression_collection_struct$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.collection.struct', 'struct'>, expression_collection_struct$Slots>
-	| RustMap['nodes']['expression.collection.struct']
+	| NodeInput<RustMap, 'expression.collection.struct'>
 	| ArmInput<BuildInput<RustMap, 'expression.collection.tuple'>, expression_collection_tuple$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.collection.tuple', 'tuple'>, expression_collection_tuple$Slots>
-	| RustMap['nodes']['expression.collection.tuple']
+	| NodeInput<RustMap, 'expression.collection.tuple'>
 	| ArmInput<BuildInput<RustMap, 'expression.lambda'>, expression_lambda$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
-	| RustMap['nodes']['expression.lambda']
+	| NodeInput<RustMap, 'expression.lambda'>
 	| ArmInput<BuildInput<RustMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
-	| RustMap['nodes']['expression.parenthesized']
+	| NodeInput<RustMap, 'expression.parenthesized'>
 	| ArmInput<BuildInput<RustMap, 'expression.propagate'>, expression_propagate$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.propagate', 'propagate'>, expression_propagate$Slots>
-	| RustMap['nodes']['expression.propagate']
+	| NodeInput<RustMap, 'expression.propagate'>
 	| ArmInput<BuildInput<RustMap, 'expression.reference'>, expression_reference$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.reference', 'reference'>, expression_reference$Slots>
-	| RustMap['nodes']['expression.reference']
+	| NodeInput<RustMap, 'expression.reference'>
 	| ArmInput<BuildInput<RustMap, 'expression.subscript'>, expression_subscript$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
-	| RustMap['nodes']['expression.subscript']
+	| NodeInput<RustMap, 'expression.subscript'>
 	| ArmInput<BuildInput<RustMap, 'expression.unary.deref'>, expression_unary_deref$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.unary.deref', 'deref'>, expression_unary_deref$Slots>
-	| RustMap['nodes']['expression.unary.deref']
+	| NodeInput<RustMap, 'expression.unary.deref'>
 	| ArmInput<BuildInput<RustMap, 'expression.unary.negation'>, expression_unary_negation$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.unary.negation', 'negation'>, expression_unary_negation$Slots>
-	| RustMap['nodes']['expression.unary.negation']
+	| NodeInput<RustMap, 'expression.unary.negation'>
 	| ArmInput<BuildInput<RustMap, 'expression.unary.not'>, expression_unary_not$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.unary.not', 'not'>, expression_unary_not$Slots>
-	| RustMap['nodes']['expression.unary.not']
+	| NodeInput<RustMap, 'expression.unary.not'>
 	| ArmInput<BuildInput<RustMap, 'expression.yield'>, expression_yield$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.yield', 'yield'>, expression_yield$Slots>
-	| RustMap['nodes']['expression.yield']
+	| NodeInput<RustMap, 'expression.yield'>
 	| BuildInput<RustMap, 'identifier.simple'>
 	| TailInput<RustMap, 'identifier.simple', 'simple' | 'identifier'>
-	| RustMap['nodes']['identifier.simple']
+	| NodeInput<RustMap, 'identifier.simple'>
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
-	| RustMap['nodes']['literal.boolean.false']
+	| NodeInput<RustMap, 'literal.boolean.false'>
 	| BuildInput<RustMap, 'literal.boolean.true'>
 	| TailInput<RustMap, 'literal.boolean.true', 'true'>
-	| RustMap['nodes']['literal.boolean.true']
-	| BuildInput<RustMap, 'literal.character'>
-	| TailInput<RustMap, 'literal.character', 'character'>
-	| RustMap['nodes']['literal.character']
+	| NodeInput<RustMap, 'literal.boolean.true'>
+	| ArmInput<BuildInput<RustMap, 'literal.character'>, literal_character$Slots>
+	| ArmInput<TailInput<RustMap, 'literal.character', 'character'>, literal_character$Slots>
+	| NodeInput<RustMap, 'literal.character'>
 	| BuildInput<RustMap, 'literal.number.float'>
 	| TailInput<RustMap, 'literal.number.float', 'float'>
-	| RustMap['nodes']['literal.number.float']
+	| NodeInput<RustMap, 'literal.number.float'>
 	| BuildInput<RustMap, 'literal.number.integer'>
 	| TailInput<RustMap, 'literal.number.integer', 'integer'>
-	| RustMap['nodes']['literal.number.integer']
+	| NodeInput<RustMap, 'literal.number.integer'>
 	| BuildInput<RustMap, 'literal.number.integer.binary'>
 	| TailInput<RustMap, 'literal.number.integer.binary', 'binary'>
-	| RustMap['nodes']['literal.number.integer.binary']
+	| NodeInput<RustMap, 'literal.number.integer.binary'>
 	| BuildInput<RustMap, 'literal.number.integer.hex'>
 	| TailInput<RustMap, 'literal.number.integer.hex', 'hex'>
-	| RustMap['nodes']['literal.number.integer.hex']
+	| NodeInput<RustMap, 'literal.number.integer.hex'>
 	| BuildInput<RustMap, 'literal.number.integer.octal'>
 	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
-	| RustMap['nodes']['literal.number.integer.octal']
+	| NodeInput<RustMap, 'literal.number.integer.octal'>
 	| BuildInput<RustMap, 'literal.string'>
 	| TailInput<RustMap, 'literal.string', 'string'>
-	| RustMap['nodes']['literal.string']
+	| NodeInput<RustMap, 'literal.string'>
 	| BuildInput<RustMap, 'literal.string.bytes'>
 	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
-	| RustMap['nodes']['literal.string.bytes']
+	| NodeInput<RustMap, 'literal.string.bytes'>
 	| BuildInput<RustMap, 'literal.string.bytes.raw'>
 	| TailInput<RustMap, 'literal.string.bytes.raw', 'bytes.raw'>
-	| RustMap['nodes']['literal.string.bytes.raw']
+	| NodeInput<RustMap, 'literal.string.bytes.raw'>
 	| BuildInput<RustMap, 'literal.string.c'>
 	| TailInput<RustMap, 'literal.string.c', 'c'>
-	| RustMap['nodes']['literal.string.c']
+	| NodeInput<RustMap, 'literal.string.c'>
 	| BuildInput<RustMap, 'literal.string.c.raw'>
 	| TailInput<RustMap, 'literal.string.c.raw', 'c.raw'>
-	| RustMap['nodes']['literal.string.c.raw']
+	| NodeInput<RustMap, 'literal.string.c.raw'>
 	| BuildInput<RustMap, 'literal.string.raw'>
 	| TailInput<RustMap, 'literal.string.raw', 'string.raw'>
-	| RustMap['nodes']['literal.string.raw']
+	| NodeInput<RustMap, 'literal.string.raw'>
 	| ArmInput<BuildInput<RustMap, 'statement.block'>, statement_block$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.block', 'block'>, statement_block$Slots>
-	| RustMap['nodes']['statement.block']
+	| NodeInput<RustMap, 'statement.block'>
 	| ArmInput<BuildInput<RustMap, 'statement.block.async'>, statement_block_async$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.block.async', 'async'>, statement_block_async$Slots>
-	| RustMap['nodes']['statement.block.async']
+	| NodeInput<RustMap, 'statement.block.async'>
 	| ArmInput<BuildInput<RustMap, 'statement.block.const'>, statement_block_const$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.block.const', 'const'>, statement_block_const$Slots>
-	| RustMap['nodes']['statement.block.const']
+	| NodeInput<RustMap, 'statement.block.const'>
 	| ArmInput<BuildInput<RustMap, 'statement.block.generator'>, statement_block_generator$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.block.generator', 'generator'>, statement_block_generator$Slots>
-	| RustMap['nodes']['statement.block.generator']
+	| NodeInput<RustMap, 'statement.block.generator'>
 	| ArmInput<BuildInput<RustMap, 'statement.block.try'>, statement_block_try$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.block.try', 'try'>, statement_block_try$Slots>
-	| RustMap['nodes']['statement.block.try']
+	| NodeInput<RustMap, 'statement.block.try'>
 	| ArmInput<BuildInput<RustMap, 'statement.block.unsafe'>, statement_block_unsafe$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.block.unsafe', 'unsafe'>, statement_block_unsafe$Slots>
-	| RustMap['nodes']['statement.block.unsafe']
+	| NodeInput<RustMap, 'statement.block.unsafe'>
 	| ArmInput<BuildInput<RustMap, 'statement.break'>, statement_break$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.break', 'break'>, statement_break$Slots>
-	| RustMap['nodes']['statement.break']
+	| NodeInput<RustMap, 'statement.break'>
 	| BuildInput<RustMap, 'statement.continue'>
 	| TailInput<RustMap, 'statement.continue', 'continue'>
-	| RustMap['nodes']['statement.continue']
+	| NodeInput<RustMap, 'statement.continue'>
 	| ArmInput<BuildInput<RustMap, 'statement.if'>, statement_if$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.if', 'if'>, statement_if$Slots>
-	| RustMap['nodes']['statement.if']
+	| NodeInput<RustMap, 'statement.if'>
 	| ArmInput<BuildInput<RustMap, 'statement.loop'>, statement_loop$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.loop', 'loop'>, statement_loop$Slots>
-	| RustMap['nodes']['statement.loop']
+	| NodeInput<RustMap, 'statement.loop'>
 	| ArmInput<BuildInput<RustMap, 'statement.loop.for_each'>, statement_loop_for_each$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.loop.for_each', 'for_each'>, statement_loop_for_each$Slots>
-	| RustMap['nodes']['statement.loop.for_each']
+	| NodeInput<RustMap, 'statement.loop.for_each'>
 	| ArmInput<BuildInput<RustMap, 'statement.loop.while'>, statement_loop_while$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.loop.while', 'while'>, statement_loop_while$Slots>
-	| RustMap['nodes']['statement.loop.while']
+	| NodeInput<RustMap, 'statement.loop.while'>
 	| ArmInput<BuildInput<RustMap, 'statement.match'>, statement_match$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.match', 'match'>, statement_match$Slots>
-	| RustMap['nodes']['statement.match']
+	| NodeInput<RustMap, 'statement.match'>
 	| ArmInput<BuildInput<RustMap, 'statement.return'>, statement_return$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.return', 'return'>, statement_return$Slots>
-	| RustMap['nodes']['statement.return'];
+	| NodeInput<RustMap, 'statement.return'>;
 type _I44 =
 	| Text<RustMap, 'identifier.simple'>
 	| ArmInput<PathInput<RustMap, 'identifier.qualified', never, 'scoped_identifier'>, identifier_qualified$Slots>
 	| ArmInput<TailInput<RustMap, 'identifier.qualified', 'qualified', 'scoped_identifier'>, identifier_qualified$Slots>
 	| BuildInput<RustMap, 'identifier.simple'>
 	| TailInput<RustMap, 'identifier.simple', 'simple' | 'identifier'>
-	| RustMap['nodes']['identifier.simple'];
+	| NodeInput<RustMap, 'identifier.simple'>;
 type _I45 =
 	| ArmInput<PathInput<RustMap, 'expression.member'>, expression_member$Slots>
-	| RustMap['nodes']['expression.member'];
+	| NodeInput<RustMap, 'expression.member'>;
 type _I46 =
 	| '()'
 	| 'false'
@@ -6222,16 +6224,16 @@ type _I46 =
 	| true
 	| ArmInput<BuildInput<RustMap, 'element.attributed'>, element_attributed$Slots>
 	| ArmInput<TailInput<RustMap, 'element.attributed', 'attributed'>, element_attributed$Slots>
-	| RustMap['nodes']['element.attributed']
+	| NodeInput<RustMap, 'element.attributed'>
 	| ArmInput<BuildInput<RustMap, 'expression.assignment'>, expression_assignment$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.assignment', 'assignment'>, expression_assignment$Slots>
-	| RustMap['nodes']['expression.assignment']
+	| NodeInput<RustMap, 'expression.assignment'>
 	| ArmInput<BuildInput<RustMap, 'expression.assignment.compound.add'>, expression_assignment_compound_add$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'expression.assignment.compound.add', 'compound.add'>,
 			expression_assignment_compound_add$Slots
 	  >
-	| RustMap['nodes']['expression.assignment.compound.add']
+	| NodeInput<RustMap, 'expression.assignment.compound.add'>
 	| ArmInput<
 			BuildInput<RustMap, 'expression.assignment.compound.bitwise_and'>,
 			expression_assignment_compound_bitwise_and$Slots
@@ -6240,7 +6242,7 @@ type _I46 =
 			TailInput<RustMap, 'expression.assignment.compound.bitwise_and', 'bitwise_and'>,
 			expression_assignment_compound_bitwise_and$Slots
 	  >
-	| RustMap['nodes']['expression.assignment.compound.bitwise_and']
+	| NodeInput<RustMap, 'expression.assignment.compound.bitwise_and'>
 	| ArmInput<
 			BuildInput<RustMap, 'expression.assignment.compound.bitwise_or'>,
 			expression_assignment_compound_bitwise_or$Slots
@@ -6249,7 +6251,7 @@ type _I46 =
 			TailInput<RustMap, 'expression.assignment.compound.bitwise_or', 'bitwise_or'>,
 			expression_assignment_compound_bitwise_or$Slots
 	  >
-	| RustMap['nodes']['expression.assignment.compound.bitwise_or']
+	| NodeInput<RustMap, 'expression.assignment.compound.bitwise_or'>
 	| ArmInput<
 			BuildInput<RustMap, 'expression.assignment.compound.bitwise_xor'>,
 			expression_assignment_compound_bitwise_xor$Slots
@@ -6258,19 +6260,19 @@ type _I46 =
 			TailInput<RustMap, 'expression.assignment.compound.bitwise_xor', 'bitwise_xor'>,
 			expression_assignment_compound_bitwise_xor$Slots
 	  >
-	| RustMap['nodes']['expression.assignment.compound.bitwise_xor']
+	| NodeInput<RustMap, 'expression.assignment.compound.bitwise_xor'>
 	| ArmInput<BuildInput<RustMap, 'expression.assignment.compound.divide'>, expression_assignment_compound_divide$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'expression.assignment.compound.divide', 'compound.divide'>,
 			expression_assignment_compound_divide$Slots
 	  >
-	| RustMap['nodes']['expression.assignment.compound.divide']
+	| NodeInput<RustMap, 'expression.assignment.compound.divide'>
 	| ArmInput<BuildInput<RustMap, 'expression.assignment.compound.modulo'>, expression_assignment_compound_modulo$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'expression.assignment.compound.modulo', 'compound.modulo'>,
 			expression_assignment_compound_modulo$Slots
 	  >
-	| RustMap['nodes']['expression.assignment.compound.modulo']
+	| NodeInput<RustMap, 'expression.assignment.compound.modulo'>
 	| ArmInput<
 			BuildInput<RustMap, 'expression.assignment.compound.multiply'>,
 			expression_assignment_compound_multiply$Slots
@@ -6279,7 +6281,7 @@ type _I46 =
 			TailInput<RustMap, 'expression.assignment.compound.multiply', 'compound.multiply'>,
 			expression_assignment_compound_multiply$Slots
 	  >
-	| RustMap['nodes']['expression.assignment.compound.multiply']
+	| NodeInput<RustMap, 'expression.assignment.compound.multiply'>
 	| ArmInput<
 			BuildInput<RustMap, 'expression.assignment.compound.shift_left'>,
 			expression_assignment_compound_shift_left$Slots
@@ -6288,7 +6290,7 @@ type _I46 =
 			TailInput<RustMap, 'expression.assignment.compound.shift_left', 'shift_left'>,
 			expression_assignment_compound_shift_left$Slots
 	  >
-	| RustMap['nodes']['expression.assignment.compound.shift_left']
+	| NodeInput<RustMap, 'expression.assignment.compound.shift_left'>
 	| ArmInput<
 			BuildInput<RustMap, 'expression.assignment.compound.shift_right'>,
 			expression_assignment_compound_shift_right$Slots
@@ -6297,7 +6299,7 @@ type _I46 =
 			TailInput<RustMap, 'expression.assignment.compound.shift_right', 'shift_right'>,
 			expression_assignment_compound_shift_right$Slots
 	  >
-	| RustMap['nodes']['expression.assignment.compound.shift_right']
+	| NodeInput<RustMap, 'expression.assignment.compound.shift_right'>
 	| ArmInput<
 			BuildInput<RustMap, 'expression.assignment.compound.subtract'>,
 			expression_assignment_compound_subtract$Slots
@@ -6306,61 +6308,61 @@ type _I46 =
 			TailInput<RustMap, 'expression.assignment.compound.subtract', 'compound.subtract'>,
 			expression_assignment_compound_subtract$Slots
 	  >
-	| RustMap['nodes']['expression.assignment.compound.subtract']
+	| NodeInput<RustMap, 'expression.assignment.compound.subtract'>
 	| ArmInput<BuildInput<RustMap, 'expression.await'>, expression_await$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.await', 'await'>, expression_await$Slots>
-	| RustMap['nodes']['expression.await']
+	| NodeInput<RustMap, 'expression.await'>
 	| ArmInput<BuildInput<RustMap, 'expression.binary.arithmetic.add'>, expression_binary_arithmetic_add$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'expression.binary.arithmetic.add', 'arithmetic.add'>,
 			expression_binary_arithmetic_add$Slots
 	  >
-	| RustMap['nodes']['expression.binary.arithmetic.add']
+	| NodeInput<RustMap, 'expression.binary.arithmetic.add'>
 	| ArmInput<BuildInput<RustMap, 'expression.binary.arithmetic.divide'>, expression_binary_arithmetic_divide$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'expression.binary.arithmetic.divide', 'arithmetic.divide'>,
 			expression_binary_arithmetic_divide$Slots
 	  >
-	| RustMap['nodes']['expression.binary.arithmetic.divide']
+	| NodeInput<RustMap, 'expression.binary.arithmetic.divide'>
 	| ArmInput<BuildInput<RustMap, 'expression.binary.arithmetic.modulo'>, expression_binary_arithmetic_modulo$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'expression.binary.arithmetic.modulo', 'arithmetic.modulo'>,
 			expression_binary_arithmetic_modulo$Slots
 	  >
-	| RustMap['nodes']['expression.binary.arithmetic.modulo']
+	| NodeInput<RustMap, 'expression.binary.arithmetic.modulo'>
 	| ArmInput<BuildInput<RustMap, 'expression.binary.arithmetic.multiply'>, expression_binary_arithmetic_multiply$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'expression.binary.arithmetic.multiply', 'arithmetic.multiply'>,
 			expression_binary_arithmetic_multiply$Slots
 	  >
-	| RustMap['nodes']['expression.binary.arithmetic.multiply']
+	| NodeInput<RustMap, 'expression.binary.arithmetic.multiply'>
 	| ArmInput<BuildInput<RustMap, 'expression.binary.arithmetic.subtract'>, expression_binary_arithmetic_subtract$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'expression.binary.arithmetic.subtract', 'arithmetic.subtract'>,
 			expression_binary_arithmetic_subtract$Slots
 	  >
-	| RustMap['nodes']['expression.binary.arithmetic.subtract']
+	| NodeInput<RustMap, 'expression.binary.arithmetic.subtract'>
 	| ArmInput<BuildInput<RustMap, 'expression.binary.bitwise.and'>, expression_binary_bitwise_and$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.binary.bitwise.and', 'bitwise.and'>, expression_binary_bitwise_and$Slots>
-	| RustMap['nodes']['expression.binary.bitwise.and']
+	| NodeInput<RustMap, 'expression.binary.bitwise.and'>
 	| ArmInput<BuildInput<RustMap, 'expression.binary.bitwise.or'>, expression_binary_bitwise_or$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.binary.bitwise.or', 'bitwise.or'>, expression_binary_bitwise_or$Slots>
-	| RustMap['nodes']['expression.binary.bitwise.or']
+	| NodeInput<RustMap, 'expression.binary.bitwise.or'>
 	| ArmInput<BuildInput<RustMap, 'expression.binary.bitwise.xor'>, expression_binary_bitwise_xor$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.binary.bitwise.xor', 'xor'>, expression_binary_bitwise_xor$Slots>
-	| RustMap['nodes']['expression.binary.bitwise.xor']
+	| NodeInput<RustMap, 'expression.binary.bitwise.xor'>
 	| ArmInput<BuildInput<RustMap, 'expression.binary.comparison.equal'>, expression_binary_comparison_equal$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'expression.binary.comparison.equal', 'equal'>,
 			expression_binary_comparison_equal$Slots
 	  >
-	| RustMap['nodes']['expression.binary.comparison.equal']
+	| NodeInput<RustMap, 'expression.binary.comparison.equal'>
 	| ArmInput<BuildInput<RustMap, 'expression.binary.comparison.greater'>, expression_binary_comparison_greater$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'expression.binary.comparison.greater', 'greater'>,
 			expression_binary_comparison_greater$Slots
 	  >
-	| RustMap['nodes']['expression.binary.comparison.greater']
+	| NodeInput<RustMap, 'expression.binary.comparison.greater'>
 	| ArmInput<
 			BuildInput<RustMap, 'expression.binary.comparison.greater_equal'>,
 			expression_binary_comparison_greater_equal$Slots
@@ -6369,10 +6371,10 @@ type _I46 =
 			TailInput<RustMap, 'expression.binary.comparison.greater_equal', 'greater_equal'>,
 			expression_binary_comparison_greater_equal$Slots
 	  >
-	| RustMap['nodes']['expression.binary.comparison.greater_equal']
+	| NodeInput<RustMap, 'expression.binary.comparison.greater_equal'>
 	| ArmInput<BuildInput<RustMap, 'expression.binary.comparison.less'>, expression_binary_comparison_less$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.binary.comparison.less', 'less'>, expression_binary_comparison_less$Slots>
-	| RustMap['nodes']['expression.binary.comparison.less']
+	| NodeInput<RustMap, 'expression.binary.comparison.less'>
 	| ArmInput<
 			BuildInput<RustMap, 'expression.binary.comparison.less_equal'>,
 			expression_binary_comparison_less_equal$Slots
@@ -6381,7 +6383,7 @@ type _I46 =
 			TailInput<RustMap, 'expression.binary.comparison.less_equal', 'less_equal'>,
 			expression_binary_comparison_less_equal$Slots
 	  >
-	| RustMap['nodes']['expression.binary.comparison.less_equal']
+	| NodeInput<RustMap, 'expression.binary.comparison.less_equal'>
 	| ArmInput<
 			BuildInput<RustMap, 'expression.binary.comparison.not_equal'>,
 			expression_binary_comparison_not_equal$Slots
@@ -6390,182 +6392,182 @@ type _I46 =
 			TailInput<RustMap, 'expression.binary.comparison.not_equal', 'not_equal'>,
 			expression_binary_comparison_not_equal$Slots
 	  >
-	| RustMap['nodes']['expression.binary.comparison.not_equal']
+	| NodeInput<RustMap, 'expression.binary.comparison.not_equal'>
 	| ArmInput<BuildInput<RustMap, 'expression.binary.logical.and'>, expression_binary_logical_and$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.binary.logical.and', 'logical.and'>, expression_binary_logical_and$Slots>
-	| RustMap['nodes']['expression.binary.logical.and']
+	| NodeInput<RustMap, 'expression.binary.logical.and'>
 	| ArmInput<BuildInput<RustMap, 'expression.binary.logical.or'>, expression_binary_logical_or$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.binary.logical.or', 'logical.or'>, expression_binary_logical_or$Slots>
-	| RustMap['nodes']['expression.binary.logical.or']
+	| NodeInput<RustMap, 'expression.binary.logical.or'>
 	| ArmInput<BuildInput<RustMap, 'expression.binary.shift.left'>, expression_binary_shift_left$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.binary.shift.left', 'left'>, expression_binary_shift_left$Slots>
-	| RustMap['nodes']['expression.binary.shift.left']
+	| NodeInput<RustMap, 'expression.binary.shift.left'>
 	| ArmInput<BuildInput<RustMap, 'expression.binary.shift.right'>, expression_binary_shift_right$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.binary.shift.right', 'right'>, expression_binary_shift_right$Slots>
-	| RustMap['nodes']['expression.binary.shift.right']
+	| NodeInput<RustMap, 'expression.binary.shift.right'>
 	| ArmInput<BuildInput<RustMap, 'expression.call'>, expression_call$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.call', 'call'>, expression_call$Slots>
-	| RustMap['nodes']['expression.call']
+	| NodeInput<RustMap, 'expression.call'>
 	| ArmInput<BuildInput<RustMap, 'expression.call.macro'>, expression_call_macro$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.call.macro', 'macro'>, expression_call_macro$Slots>
-	| RustMap['nodes']['expression.call.macro']
+	| NodeInput<RustMap, 'expression.call.macro'>
 	| ArmInput<BuildInput<RustMap, 'expression.call.member'>, expression_call_member$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.call.member', 'call.member'>, expression_call_member$Slots>
-	| RustMap['nodes']['expression.call.member']
+	| NodeInput<RustMap, 'expression.call.member'>
 	| ArmInput<BuildInput<RustMap, 'expression.call.qualified'>, expression_call_qualified$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.call.qualified', 'call.qualified'>, expression_call_qualified$Slots>
-	| RustMap['nodes']['expression.call.qualified']
+	| NodeInput<RustMap, 'expression.call.qualified'>
 	| ArmInput<BuildInput<RustMap, 'expression.cast.conversion'>, expression_cast_conversion$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.cast.conversion', 'conversion'>, expression_cast_conversion$Slots>
-	| RustMap['nodes']['expression.cast.conversion']
+	| NodeInput<RustMap, 'expression.cast.conversion'>
 	| ArmInput<BuildInput<RustMap, 'expression.collection.list'>, expression_collection_list$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.collection.list', 'list'>, expression_collection_list$Slots>
-	| RustMap['nodes']['expression.collection.list']
+	| NodeInput<RustMap, 'expression.collection.list'>
 	| ArmInput<BuildInput<RustMap, 'expression.collection.list.repeat'>, expression_collection_list_repeat$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.collection.list.repeat', 'repeat'>, expression_collection_list_repeat$Slots>
-	| RustMap['nodes']['expression.collection.list.repeat']
+	| NodeInput<RustMap, 'expression.collection.list.repeat'>
 	| ArmInput<BuildInput<RustMap, 'expression.collection.struct'>, expression_collection_struct$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.collection.struct', 'struct'>, expression_collection_struct$Slots>
-	| RustMap['nodes']['expression.collection.struct']
+	| NodeInput<RustMap, 'expression.collection.struct'>
 	| ArmInput<BuildInput<RustMap, 'expression.collection.tuple'>, expression_collection_tuple$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.collection.tuple', 'tuple'>, expression_collection_tuple$Slots>
-	| RustMap['nodes']['expression.collection.tuple']
+	| NodeInput<RustMap, 'expression.collection.tuple'>
 	| ArmInput<BuildInput<RustMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
-	| RustMap['nodes']['expression.instantiation']
+	| NodeInput<RustMap, 'expression.instantiation'>
 	| ArmInput<BuildInput<RustMap, 'expression.lambda'>, expression_lambda$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
-	| RustMap['nodes']['expression.lambda']
+	| NodeInput<RustMap, 'expression.lambda'>
 	| ArmInput<BuildInput<RustMap, 'expression.member'>, expression_member$Slots>
-	| RustMap['nodes']['expression.member']
+	| NodeInput<RustMap, 'expression.member'>
 	| ArmInput<BuildInput<RustMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
-	| RustMap['nodes']['expression.parenthesized']
+	| NodeInput<RustMap, 'expression.parenthesized'>
 	| ArmInput<BuildInput<RustMap, 'expression.propagate'>, expression_propagate$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.propagate', 'propagate'>, expression_propagate$Slots>
-	| RustMap['nodes']['expression.propagate']
+	| NodeInput<RustMap, 'expression.propagate'>
 	| ArmInput<BuildInput<RustMap, 'expression.range.exclusive'>, expression_range_exclusive$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.range.exclusive', 'exclusive'>, expression_range_exclusive$Slots>
-	| RustMap['nodes']['expression.range.exclusive']
+	| NodeInput<RustMap, 'expression.range.exclusive'>
 	| ArmInput<BuildInput<RustMap, 'expression.range.inclusive'>, expression_range_inclusive$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.range.inclusive', 'inclusive'>, expression_range_inclusive$Slots>
-	| RustMap['nodes']['expression.range.inclusive']
+	| NodeInput<RustMap, 'expression.range.inclusive'>
 	| ArmInput<BuildInput<RustMap, 'expression.range.inclusive.legacy'>, expression_range_inclusive_legacy$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.range.inclusive.legacy', 'legacy'>, expression_range_inclusive_legacy$Slots>
-	| RustMap['nodes']['expression.range.inclusive.legacy']
+	| NodeInput<RustMap, 'expression.range.inclusive.legacy'>
 	| ArmInput<BuildInput<RustMap, 'expression.reference'>, expression_reference$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.reference', 'reference'>, expression_reference$Slots>
-	| RustMap['nodes']['expression.reference']
+	| NodeInput<RustMap, 'expression.reference'>
 	| ArmInput<BuildInput<RustMap, 'expression.subscript'>, expression_subscript$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
-	| RustMap['nodes']['expression.subscript']
+	| NodeInput<RustMap, 'expression.subscript'>
 	| ArmInput<BuildInput<RustMap, 'expression.unary.deref'>, expression_unary_deref$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.unary.deref', 'deref'>, expression_unary_deref$Slots>
-	| RustMap['nodes']['expression.unary.deref']
+	| NodeInput<RustMap, 'expression.unary.deref'>
 	| ArmInput<BuildInput<RustMap, 'expression.unary.negation'>, expression_unary_negation$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.unary.negation', 'negation'>, expression_unary_negation$Slots>
-	| RustMap['nodes']['expression.unary.negation']
+	| NodeInput<RustMap, 'expression.unary.negation'>
 	| ArmInput<BuildInput<RustMap, 'expression.unary.not'>, expression_unary_not$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.unary.not', 'not'>, expression_unary_not$Slots>
-	| RustMap['nodes']['expression.unary.not']
+	| NodeInput<RustMap, 'expression.unary.not'>
 	| ArmInput<BuildInput<RustMap, 'expression.yield'>, expression_yield$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.yield', 'yield'>, expression_yield$Slots>
-	| RustMap['nodes']['expression.yield']
+	| NodeInput<RustMap, 'expression.yield'>
 	| ArmInput<BuildInput<RustMap, 'identifier.qualified', 'scoped_identifier'>, identifier_qualified$Slots>
 	| BuildInput<RustMap, 'identifier.simple'>
 	| TailInput<RustMap, 'identifier.simple', 'simple' | 'identifier'>
-	| RustMap['nodes']['identifier.simple']
+	| NodeInput<RustMap, 'identifier.simple'>
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
-	| RustMap['nodes']['literal.boolean.false']
+	| NodeInput<RustMap, 'literal.boolean.false'>
 	| BuildInput<RustMap, 'literal.boolean.true'>
 	| TailInput<RustMap, 'literal.boolean.true', 'true'>
-	| RustMap['nodes']['literal.boolean.true']
-	| BuildInput<RustMap, 'literal.character'>
-	| TailInput<RustMap, 'literal.character', 'character'>
-	| RustMap['nodes']['literal.character']
+	| NodeInput<RustMap, 'literal.boolean.true'>
+	| ArmInput<BuildInput<RustMap, 'literal.character'>, literal_character$Slots>
+	| ArmInput<TailInput<RustMap, 'literal.character', 'character'>, literal_character$Slots>
+	| NodeInput<RustMap, 'literal.character'>
 	| BuildInput<RustMap, 'literal.number.float'>
 	| TailInput<RustMap, 'literal.number.float', 'float'>
-	| RustMap['nodes']['literal.number.float']
+	| NodeInput<RustMap, 'literal.number.float'>
 	| BuildInput<RustMap, 'literal.number.integer'>
 	| TailInput<RustMap, 'literal.number.integer', 'integer'>
-	| RustMap['nodes']['literal.number.integer']
+	| NodeInput<RustMap, 'literal.number.integer'>
 	| BuildInput<RustMap, 'literal.number.integer.binary'>
 	| TailInput<RustMap, 'literal.number.integer.binary', 'binary'>
-	| RustMap['nodes']['literal.number.integer.binary']
+	| NodeInput<RustMap, 'literal.number.integer.binary'>
 	| BuildInput<RustMap, 'literal.number.integer.hex'>
 	| TailInput<RustMap, 'literal.number.integer.hex', 'hex'>
-	| RustMap['nodes']['literal.number.integer.hex']
+	| NodeInput<RustMap, 'literal.number.integer.hex'>
 	| BuildInput<RustMap, 'literal.number.integer.octal'>
 	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
-	| RustMap['nodes']['literal.number.integer.octal']
+	| NodeInput<RustMap, 'literal.number.integer.octal'>
 	| BuildInput<RustMap, 'literal.string'>
 	| TailInput<RustMap, 'literal.string', 'string'>
-	| RustMap['nodes']['literal.string']
+	| NodeInput<RustMap, 'literal.string'>
 	| BuildInput<RustMap, 'literal.string.bytes'>
 	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
-	| RustMap['nodes']['literal.string.bytes']
+	| NodeInput<RustMap, 'literal.string.bytes'>
 	| BuildInput<RustMap, 'literal.string.bytes.raw'>
 	| TailInput<RustMap, 'literal.string.bytes.raw', 'bytes.raw'>
-	| RustMap['nodes']['literal.string.bytes.raw']
+	| NodeInput<RustMap, 'literal.string.bytes.raw'>
 	| BuildInput<RustMap, 'literal.string.c'>
 	| TailInput<RustMap, 'literal.string.c', 'c'>
-	| RustMap['nodes']['literal.string.c']
+	| NodeInput<RustMap, 'literal.string.c'>
 	| BuildInput<RustMap, 'literal.string.c.raw'>
 	| TailInput<RustMap, 'literal.string.c.raw', 'c.raw'>
-	| RustMap['nodes']['literal.string.c.raw']
+	| NodeInput<RustMap, 'literal.string.c.raw'>
 	| BuildInput<RustMap, 'literal.string.raw'>
 	| TailInput<RustMap, 'literal.string.raw', 'string.raw'>
-	| RustMap['nodes']['literal.string.raw']
+	| NodeInput<RustMap, 'literal.string.raw'>
 	| ArmInput<BuildInput<RustMap, 'statement.block'>, statement_block$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.block', 'block'>, statement_block$Slots>
-	| RustMap['nodes']['statement.block']
+	| NodeInput<RustMap, 'statement.block'>
 	| ArmInput<BuildInput<RustMap, 'statement.block.async'>, statement_block_async$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.block.async', 'async'>, statement_block_async$Slots>
-	| RustMap['nodes']['statement.block.async']
+	| NodeInput<RustMap, 'statement.block.async'>
 	| ArmInput<BuildInput<RustMap, 'statement.block.const'>, statement_block_const$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.block.const', 'const'>, statement_block_const$Slots>
-	| RustMap['nodes']['statement.block.const']
+	| NodeInput<RustMap, 'statement.block.const'>
 	| ArmInput<BuildInput<RustMap, 'statement.block.generator'>, statement_block_generator$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.block.generator', 'generator'>, statement_block_generator$Slots>
-	| RustMap['nodes']['statement.block.generator']
+	| NodeInput<RustMap, 'statement.block.generator'>
 	| ArmInput<BuildInput<RustMap, 'statement.block.try'>, statement_block_try$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.block.try', 'try'>, statement_block_try$Slots>
-	| RustMap['nodes']['statement.block.try']
+	| NodeInput<RustMap, 'statement.block.try'>
 	| ArmInput<BuildInput<RustMap, 'statement.block.unsafe'>, statement_block_unsafe$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.block.unsafe', 'unsafe'>, statement_block_unsafe$Slots>
-	| RustMap['nodes']['statement.block.unsafe']
+	| NodeInput<RustMap, 'statement.block.unsafe'>
 	| ArmInput<BuildInput<RustMap, 'statement.break'>, statement_break$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.break', 'break'>, statement_break$Slots>
-	| RustMap['nodes']['statement.break']
+	| NodeInput<RustMap, 'statement.break'>
 	| BuildInput<RustMap, 'statement.continue'>
 	| TailInput<RustMap, 'statement.continue', 'continue'>
-	| RustMap['nodes']['statement.continue']
+	| NodeInput<RustMap, 'statement.continue'>
 	| ArmInput<BuildInput<RustMap, 'statement.if'>, statement_if$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.if', 'if'>, statement_if$Slots>
-	| RustMap['nodes']['statement.if']
+	| NodeInput<RustMap, 'statement.if'>
 	| ArmInput<BuildInput<RustMap, 'statement.loop'>, statement_loop$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.loop', 'loop'>, statement_loop$Slots>
-	| RustMap['nodes']['statement.loop']
+	| NodeInput<RustMap, 'statement.loop'>
 	| ArmInput<BuildInput<RustMap, 'statement.loop.for_each'>, statement_loop_for_each$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.loop.for_each', 'for_each'>, statement_loop_for_each$Slots>
-	| RustMap['nodes']['statement.loop.for_each']
+	| NodeInput<RustMap, 'statement.loop.for_each'>
 	| ArmInput<BuildInput<RustMap, 'statement.loop.while'>, statement_loop_while$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.loop.while', 'while'>, statement_loop_while$Slots>
-	| RustMap['nodes']['statement.loop.while']
+	| NodeInput<RustMap, 'statement.loop.while'>
 	| ArmInput<BuildInput<RustMap, 'statement.match'>, statement_match$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.match', 'match'>, statement_match$Slots>
-	| RustMap['nodes']['statement.match']
+	| NodeInput<RustMap, 'statement.match'>
 	| ArmInput<BuildInput<RustMap, 'statement.return'>, statement_return$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.return', 'return'>, statement_return$Slots>
-	| RustMap['nodes']['statement.return'];
+	| NodeInput<RustMap, 'statement.return'>;
 type _I47 =
 	| ArmInput<BuildInput<RustMap, 'element.struct.base'>, element_struct_base$Slots>
 	| ArmInput<TailInput<RustMap, 'element.struct.base', 'base'>, element_struct_base$Slots>
-	| RustMap['nodes']['element.struct.base']
+	| NodeInput<RustMap, 'element.struct.base'>
 	| ArmInput<BuildInput<RustMap, 'element.struct.field'>, element_struct_field$Slots>
 	| ArmInput<TailInput<RustMap, 'element.struct.field', 'field'>, element_struct_field$Slots>
-	| RustMap['nodes']['element.struct.field'];
+	| NodeInput<RustMap, 'element.struct.field'>;
 type _I48 =
 	| Text<RustMap, 'identifier.simple'>
 	| ArmInput<
@@ -6578,7 +6580,7 @@ type _I48 =
 	  >
 	| BuildInput<RustMap, 'identifier.simple'>
 	| TailInput<RustMap, 'identifier.simple', 'simple' | 'identifier'>
-	| RustMap['nodes']['identifier.simple']
+	| NodeInput<RustMap, 'identifier.simple'>
 	| ArmInput<
 			BuildInput<RustMap, 'type.expression.instantiation.turbofish'>,
 			type_expression_instantiation_turbofish$Slots
@@ -6587,17 +6589,17 @@ type _I48 =
 			TailInput<RustMap, 'type.expression.instantiation.turbofish', 'turbofish'>,
 			type_expression_instantiation_turbofish$Slots
 	  >
-	| RustMap['nodes']['type.expression.instantiation.turbofish'];
+	| NodeInput<RustMap, 'type.expression.instantiation.turbofish'>;
 type _I49 =
 	| Text<RustMap, 'identifier.simple'>
 	| ArmInput<BuildInput<RustMap, 'expression.member'>, expression_member$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.member', 'member'>, expression_member$Slots>
-	| RustMap['nodes']['expression.member']
+	| NodeInput<RustMap, 'expression.member'>
 	| ArmInput<BuildInput<RustMap, 'identifier.qualified', 'scoped_identifier'>, identifier_qualified$Slots>
 	| ArmInput<TailInput<RustMap, 'identifier.qualified', 'qualified', 'scoped_identifier'>, identifier_qualified$Slots>
 	| BuildInput<RustMap, 'identifier.simple'>
 	| TailInput<RustMap, 'identifier.simple', 'simple' | 'identifier'>
-	| RustMap['nodes']['identifier.simple'];
+	| NodeInput<RustMap, 'identifier.simple'>;
 type _I50 =
 	| string
 	| ArmInput<
@@ -6608,7 +6610,7 @@ type _I50 =
 			PathInput<RustMap, 'declaration.parameter', never, 'closure_parameter' | 'parameter'>,
 			declaration_parameter$497$Slots
 	  >
-	| RustMap['nodes']['declaration.parameter'];
+	| NodeInput<RustMap, 'declaration.parameter'>;
 type _I51 =
 	| '()'
 	| '_'
@@ -6624,13 +6626,13 @@ type _I51 =
 	| true
 	| ArmInput<BuildInput<RustMap, 'expression.assignment'>, expression_assignment$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.assignment', 'assignment'>, expression_assignment$Slots>
-	| RustMap['nodes']['expression.assignment']
+	| NodeInput<RustMap, 'expression.assignment'>
 	| ArmInput<BuildInput<RustMap, 'expression.assignment.compound.add'>, expression_assignment_compound_add$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'expression.assignment.compound.add', 'compound.add'>,
 			expression_assignment_compound_add$Slots
 	  >
-	| RustMap['nodes']['expression.assignment.compound.add']
+	| NodeInput<RustMap, 'expression.assignment.compound.add'>
 	| ArmInput<
 			BuildInput<RustMap, 'expression.assignment.compound.bitwise_and'>,
 			expression_assignment_compound_bitwise_and$Slots
@@ -6639,7 +6641,7 @@ type _I51 =
 			TailInput<RustMap, 'expression.assignment.compound.bitwise_and', 'bitwise_and'>,
 			expression_assignment_compound_bitwise_and$Slots
 	  >
-	| RustMap['nodes']['expression.assignment.compound.bitwise_and']
+	| NodeInput<RustMap, 'expression.assignment.compound.bitwise_and'>
 	| ArmInput<
 			BuildInput<RustMap, 'expression.assignment.compound.bitwise_or'>,
 			expression_assignment_compound_bitwise_or$Slots
@@ -6648,7 +6650,7 @@ type _I51 =
 			TailInput<RustMap, 'expression.assignment.compound.bitwise_or', 'bitwise_or'>,
 			expression_assignment_compound_bitwise_or$Slots
 	  >
-	| RustMap['nodes']['expression.assignment.compound.bitwise_or']
+	| NodeInput<RustMap, 'expression.assignment.compound.bitwise_or'>
 	| ArmInput<
 			BuildInput<RustMap, 'expression.assignment.compound.bitwise_xor'>,
 			expression_assignment_compound_bitwise_xor$Slots
@@ -6657,19 +6659,19 @@ type _I51 =
 			TailInput<RustMap, 'expression.assignment.compound.bitwise_xor', 'bitwise_xor'>,
 			expression_assignment_compound_bitwise_xor$Slots
 	  >
-	| RustMap['nodes']['expression.assignment.compound.bitwise_xor']
+	| NodeInput<RustMap, 'expression.assignment.compound.bitwise_xor'>
 	| ArmInput<BuildInput<RustMap, 'expression.assignment.compound.divide'>, expression_assignment_compound_divide$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'expression.assignment.compound.divide', 'compound.divide'>,
 			expression_assignment_compound_divide$Slots
 	  >
-	| RustMap['nodes']['expression.assignment.compound.divide']
+	| NodeInput<RustMap, 'expression.assignment.compound.divide'>
 	| ArmInput<BuildInput<RustMap, 'expression.assignment.compound.modulo'>, expression_assignment_compound_modulo$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'expression.assignment.compound.modulo', 'compound.modulo'>,
 			expression_assignment_compound_modulo$Slots
 	  >
-	| RustMap['nodes']['expression.assignment.compound.modulo']
+	| NodeInput<RustMap, 'expression.assignment.compound.modulo'>
 	| ArmInput<
 			BuildInput<RustMap, 'expression.assignment.compound.multiply'>,
 			expression_assignment_compound_multiply$Slots
@@ -6678,7 +6680,7 @@ type _I51 =
 			TailInput<RustMap, 'expression.assignment.compound.multiply', 'compound.multiply'>,
 			expression_assignment_compound_multiply$Slots
 	  >
-	| RustMap['nodes']['expression.assignment.compound.multiply']
+	| NodeInput<RustMap, 'expression.assignment.compound.multiply'>
 	| ArmInput<
 			BuildInput<RustMap, 'expression.assignment.compound.shift_left'>,
 			expression_assignment_compound_shift_left$Slots
@@ -6687,7 +6689,7 @@ type _I51 =
 			TailInput<RustMap, 'expression.assignment.compound.shift_left', 'shift_left'>,
 			expression_assignment_compound_shift_left$Slots
 	  >
-	| RustMap['nodes']['expression.assignment.compound.shift_left']
+	| NodeInput<RustMap, 'expression.assignment.compound.shift_left'>
 	| ArmInput<
 			BuildInput<RustMap, 'expression.assignment.compound.shift_right'>,
 			expression_assignment_compound_shift_right$Slots
@@ -6696,7 +6698,7 @@ type _I51 =
 			TailInput<RustMap, 'expression.assignment.compound.shift_right', 'shift_right'>,
 			expression_assignment_compound_shift_right$Slots
 	  >
-	| RustMap['nodes']['expression.assignment.compound.shift_right']
+	| NodeInput<RustMap, 'expression.assignment.compound.shift_right'>
 	| ArmInput<
 			BuildInput<RustMap, 'expression.assignment.compound.subtract'>,
 			expression_assignment_compound_subtract$Slots
@@ -6705,61 +6707,61 @@ type _I51 =
 			TailInput<RustMap, 'expression.assignment.compound.subtract', 'compound.subtract'>,
 			expression_assignment_compound_subtract$Slots
 	  >
-	| RustMap['nodes']['expression.assignment.compound.subtract']
+	| NodeInput<RustMap, 'expression.assignment.compound.subtract'>
 	| ArmInput<BuildInput<RustMap, 'expression.await'>, expression_await$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.await', 'await'>, expression_await$Slots>
-	| RustMap['nodes']['expression.await']
+	| NodeInput<RustMap, 'expression.await'>
 	| ArmInput<BuildInput<RustMap, 'expression.binary.arithmetic.add'>, expression_binary_arithmetic_add$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'expression.binary.arithmetic.add', 'arithmetic.add'>,
 			expression_binary_arithmetic_add$Slots
 	  >
-	| RustMap['nodes']['expression.binary.arithmetic.add']
+	| NodeInput<RustMap, 'expression.binary.arithmetic.add'>
 	| ArmInput<BuildInput<RustMap, 'expression.binary.arithmetic.divide'>, expression_binary_arithmetic_divide$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'expression.binary.arithmetic.divide', 'arithmetic.divide'>,
 			expression_binary_arithmetic_divide$Slots
 	  >
-	| RustMap['nodes']['expression.binary.arithmetic.divide']
+	| NodeInput<RustMap, 'expression.binary.arithmetic.divide'>
 	| ArmInput<BuildInput<RustMap, 'expression.binary.arithmetic.modulo'>, expression_binary_arithmetic_modulo$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'expression.binary.arithmetic.modulo', 'arithmetic.modulo'>,
 			expression_binary_arithmetic_modulo$Slots
 	  >
-	| RustMap['nodes']['expression.binary.arithmetic.modulo']
+	| NodeInput<RustMap, 'expression.binary.arithmetic.modulo'>
 	| ArmInput<BuildInput<RustMap, 'expression.binary.arithmetic.multiply'>, expression_binary_arithmetic_multiply$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'expression.binary.arithmetic.multiply', 'arithmetic.multiply'>,
 			expression_binary_arithmetic_multiply$Slots
 	  >
-	| RustMap['nodes']['expression.binary.arithmetic.multiply']
+	| NodeInput<RustMap, 'expression.binary.arithmetic.multiply'>
 	| ArmInput<BuildInput<RustMap, 'expression.binary.arithmetic.subtract'>, expression_binary_arithmetic_subtract$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'expression.binary.arithmetic.subtract', 'arithmetic.subtract'>,
 			expression_binary_arithmetic_subtract$Slots
 	  >
-	| RustMap['nodes']['expression.binary.arithmetic.subtract']
+	| NodeInput<RustMap, 'expression.binary.arithmetic.subtract'>
 	| ArmInput<BuildInput<RustMap, 'expression.binary.bitwise.and'>, expression_binary_bitwise_and$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.binary.bitwise.and', 'bitwise.and'>, expression_binary_bitwise_and$Slots>
-	| RustMap['nodes']['expression.binary.bitwise.and']
+	| NodeInput<RustMap, 'expression.binary.bitwise.and'>
 	| ArmInput<BuildInput<RustMap, 'expression.binary.bitwise.or'>, expression_binary_bitwise_or$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.binary.bitwise.or', 'bitwise.or'>, expression_binary_bitwise_or$Slots>
-	| RustMap['nodes']['expression.binary.bitwise.or']
+	| NodeInput<RustMap, 'expression.binary.bitwise.or'>
 	| ArmInput<BuildInput<RustMap, 'expression.binary.bitwise.xor'>, expression_binary_bitwise_xor$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.binary.bitwise.xor', 'xor'>, expression_binary_bitwise_xor$Slots>
-	| RustMap['nodes']['expression.binary.bitwise.xor']
+	| NodeInput<RustMap, 'expression.binary.bitwise.xor'>
 	| ArmInput<BuildInput<RustMap, 'expression.binary.comparison.equal'>, expression_binary_comparison_equal$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'expression.binary.comparison.equal', 'equal'>,
 			expression_binary_comparison_equal$Slots
 	  >
-	| RustMap['nodes']['expression.binary.comparison.equal']
+	| NodeInput<RustMap, 'expression.binary.comparison.equal'>
 	| ArmInput<BuildInput<RustMap, 'expression.binary.comparison.greater'>, expression_binary_comparison_greater$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'expression.binary.comparison.greater', 'greater'>,
 			expression_binary_comparison_greater$Slots
 	  >
-	| RustMap['nodes']['expression.binary.comparison.greater']
+	| NodeInput<RustMap, 'expression.binary.comparison.greater'>
 	| ArmInput<
 			BuildInput<RustMap, 'expression.binary.comparison.greater_equal'>,
 			expression_binary_comparison_greater_equal$Slots
@@ -6768,10 +6770,10 @@ type _I51 =
 			TailInput<RustMap, 'expression.binary.comparison.greater_equal', 'greater_equal'>,
 			expression_binary_comparison_greater_equal$Slots
 	  >
-	| RustMap['nodes']['expression.binary.comparison.greater_equal']
+	| NodeInput<RustMap, 'expression.binary.comparison.greater_equal'>
 	| ArmInput<BuildInput<RustMap, 'expression.binary.comparison.less'>, expression_binary_comparison_less$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.binary.comparison.less', 'less'>, expression_binary_comparison_less$Slots>
-	| RustMap['nodes']['expression.binary.comparison.less']
+	| NodeInput<RustMap, 'expression.binary.comparison.less'>
 	| ArmInput<
 			BuildInput<RustMap, 'expression.binary.comparison.less_equal'>,
 			expression_binary_comparison_less_equal$Slots
@@ -6780,7 +6782,7 @@ type _I51 =
 			TailInput<RustMap, 'expression.binary.comparison.less_equal', 'less_equal'>,
 			expression_binary_comparison_less_equal$Slots
 	  >
-	| RustMap['nodes']['expression.binary.comparison.less_equal']
+	| NodeInput<RustMap, 'expression.binary.comparison.less_equal'>
 	| ArmInput<
 			BuildInput<RustMap, 'expression.binary.comparison.not_equal'>,
 			expression_binary_comparison_not_equal$Slots
@@ -6789,181 +6791,181 @@ type _I51 =
 			TailInput<RustMap, 'expression.binary.comparison.not_equal', 'not_equal'>,
 			expression_binary_comparison_not_equal$Slots
 	  >
-	| RustMap['nodes']['expression.binary.comparison.not_equal']
+	| NodeInput<RustMap, 'expression.binary.comparison.not_equal'>
 	| ArmInput<BuildInput<RustMap, 'expression.binary.logical.and'>, expression_binary_logical_and$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.binary.logical.and', 'logical.and'>, expression_binary_logical_and$Slots>
-	| RustMap['nodes']['expression.binary.logical.and']
+	| NodeInput<RustMap, 'expression.binary.logical.and'>
 	| ArmInput<BuildInput<RustMap, 'expression.binary.logical.or'>, expression_binary_logical_or$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.binary.logical.or', 'logical.or'>, expression_binary_logical_or$Slots>
-	| RustMap['nodes']['expression.binary.logical.or']
+	| NodeInput<RustMap, 'expression.binary.logical.or'>
 	| ArmInput<BuildInput<RustMap, 'expression.binary.shift.left'>, expression_binary_shift_left$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.binary.shift.left', 'left'>, expression_binary_shift_left$Slots>
-	| RustMap['nodes']['expression.binary.shift.left']
+	| NodeInput<RustMap, 'expression.binary.shift.left'>
 	| ArmInput<BuildInput<RustMap, 'expression.binary.shift.right'>, expression_binary_shift_right$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.binary.shift.right', 'right'>, expression_binary_shift_right$Slots>
-	| RustMap['nodes']['expression.binary.shift.right']
+	| NodeInput<RustMap, 'expression.binary.shift.right'>
 	| ArmInput<BuildInput<RustMap, 'expression.call'>, expression_call$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.call', 'call'>, expression_call$Slots>
-	| RustMap['nodes']['expression.call']
+	| NodeInput<RustMap, 'expression.call'>
 	| ArmInput<BuildInput<RustMap, 'expression.call.macro'>, expression_call_macro$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.call.macro', 'macro'>, expression_call_macro$Slots>
-	| RustMap['nodes']['expression.call.macro']
+	| NodeInput<RustMap, 'expression.call.macro'>
 	| ArmInput<BuildInput<RustMap, 'expression.call.member'>, expression_call_member$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.call.member', 'call.member'>, expression_call_member$Slots>
-	| RustMap['nodes']['expression.call.member']
+	| NodeInput<RustMap, 'expression.call.member'>
 	| ArmInput<BuildInput<RustMap, 'expression.call.qualified'>, expression_call_qualified$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.call.qualified', 'call.qualified'>, expression_call_qualified$Slots>
-	| RustMap['nodes']['expression.call.qualified']
+	| NodeInput<RustMap, 'expression.call.qualified'>
 	| ArmInput<BuildInput<RustMap, 'expression.cast.conversion'>, expression_cast_conversion$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.cast.conversion', 'conversion'>, expression_cast_conversion$Slots>
-	| RustMap['nodes']['expression.cast.conversion']
+	| NodeInput<RustMap, 'expression.cast.conversion'>
 	| ArmInput<BuildInput<RustMap, 'expression.collection.list'>, expression_collection_list$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.collection.list', 'list'>, expression_collection_list$Slots>
-	| RustMap['nodes']['expression.collection.list']
+	| NodeInput<RustMap, 'expression.collection.list'>
 	| ArmInput<BuildInput<RustMap, 'expression.collection.list.repeat'>, expression_collection_list_repeat$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.collection.list.repeat', 'repeat'>, expression_collection_list_repeat$Slots>
-	| RustMap['nodes']['expression.collection.list.repeat']
+	| NodeInput<RustMap, 'expression.collection.list.repeat'>
 	| ArmInput<BuildInput<RustMap, 'expression.collection.struct'>, expression_collection_struct$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.collection.struct', 'struct'>, expression_collection_struct$Slots>
-	| RustMap['nodes']['expression.collection.struct']
+	| NodeInput<RustMap, 'expression.collection.struct'>
 	| ArmInput<BuildInput<RustMap, 'expression.collection.tuple'>, expression_collection_tuple$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.collection.tuple', 'tuple'>, expression_collection_tuple$Slots>
-	| RustMap['nodes']['expression.collection.tuple']
+	| NodeInput<RustMap, 'expression.collection.tuple'>
 	| ArmInput<BuildInput<RustMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
-	| RustMap['nodes']['expression.instantiation']
+	| NodeInput<RustMap, 'expression.instantiation'>
 	| ArmInput<BuildInput<RustMap, 'expression.lambda'>, expression_lambda$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
-	| RustMap['nodes']['expression.lambda']
+	| NodeInput<RustMap, 'expression.lambda'>
 	| ArmInput<BuildInput<RustMap, 'expression.member'>, expression_member$Slots>
-	| RustMap['nodes']['expression.member']
+	| NodeInput<RustMap, 'expression.member'>
 	| ArmInput<BuildInput<RustMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
-	| RustMap['nodes']['expression.parenthesized']
+	| NodeInput<RustMap, 'expression.parenthesized'>
 	| ArmInput<BuildInput<RustMap, 'expression.propagate'>, expression_propagate$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.propagate', 'propagate'>, expression_propagate$Slots>
-	| RustMap['nodes']['expression.propagate']
+	| NodeInput<RustMap, 'expression.propagate'>
 	| ArmInput<BuildInput<RustMap, 'expression.range.exclusive'>, expression_range_exclusive$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.range.exclusive', 'exclusive'>, expression_range_exclusive$Slots>
-	| RustMap['nodes']['expression.range.exclusive']
+	| NodeInput<RustMap, 'expression.range.exclusive'>
 	| ArmInput<BuildInput<RustMap, 'expression.range.inclusive'>, expression_range_inclusive$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.range.inclusive', 'inclusive'>, expression_range_inclusive$Slots>
-	| RustMap['nodes']['expression.range.inclusive']
+	| NodeInput<RustMap, 'expression.range.inclusive'>
 	| ArmInput<BuildInput<RustMap, 'expression.range.inclusive.legacy'>, expression_range_inclusive_legacy$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.range.inclusive.legacy', 'legacy'>, expression_range_inclusive_legacy$Slots>
-	| RustMap['nodes']['expression.range.inclusive.legacy']
+	| NodeInput<RustMap, 'expression.range.inclusive.legacy'>
 	| ArmInput<BuildInput<RustMap, 'expression.reference'>, expression_reference$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.reference', 'reference'>, expression_reference$Slots>
-	| RustMap['nodes']['expression.reference']
+	| NodeInput<RustMap, 'expression.reference'>
 	| ArmInput<BuildInput<RustMap, 'expression.subscript'>, expression_subscript$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
-	| RustMap['nodes']['expression.subscript']
+	| NodeInput<RustMap, 'expression.subscript'>
 	| ArmInput<BuildInput<RustMap, 'expression.unary.deref'>, expression_unary_deref$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.unary.deref', 'deref'>, expression_unary_deref$Slots>
-	| RustMap['nodes']['expression.unary.deref']
+	| NodeInput<RustMap, 'expression.unary.deref'>
 	| ArmInput<BuildInput<RustMap, 'expression.unary.negation'>, expression_unary_negation$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.unary.negation', 'negation'>, expression_unary_negation$Slots>
-	| RustMap['nodes']['expression.unary.negation']
+	| NodeInput<RustMap, 'expression.unary.negation'>
 	| ArmInput<BuildInput<RustMap, 'expression.unary.not'>, expression_unary_not$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.unary.not', 'not'>, expression_unary_not$Slots>
-	| RustMap['nodes']['expression.unary.not']
+	| NodeInput<RustMap, 'expression.unary.not'>
 	| ArmInput<BuildInput<RustMap, 'expression.yield'>, expression_yield$Slots>
 	| ArmInput<TailInput<RustMap, 'expression.yield', 'yield'>, expression_yield$Slots>
-	| RustMap['nodes']['expression.yield']
+	| NodeInput<RustMap, 'expression.yield'>
 	| ArmInput<BuildInput<RustMap, 'identifier.qualified', 'scoped_identifier'>, identifier_qualified$Slots>
 	| BuildInput<RustMap, 'identifier.simple'>
 	| TailInput<RustMap, 'identifier.simple', 'simple' | 'identifier'>
-	| RustMap['nodes']['identifier.simple']
+	| NodeInput<RustMap, 'identifier.simple'>
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
-	| RustMap['nodes']['literal.boolean.false']
+	| NodeInput<RustMap, 'literal.boolean.false'>
 	| BuildInput<RustMap, 'literal.boolean.true'>
 	| TailInput<RustMap, 'literal.boolean.true', 'true'>
-	| RustMap['nodes']['literal.boolean.true']
-	| BuildInput<RustMap, 'literal.character'>
-	| TailInput<RustMap, 'literal.character', 'character'>
-	| RustMap['nodes']['literal.character']
+	| NodeInput<RustMap, 'literal.boolean.true'>
+	| ArmInput<BuildInput<RustMap, 'literal.character'>, literal_character$Slots>
+	| ArmInput<TailInput<RustMap, 'literal.character', 'character'>, literal_character$Slots>
+	| NodeInput<RustMap, 'literal.character'>
 	| BuildInput<RustMap, 'literal.number.float'>
 	| TailInput<RustMap, 'literal.number.float', 'float'>
-	| RustMap['nodes']['literal.number.float']
+	| NodeInput<RustMap, 'literal.number.float'>
 	| BuildInput<RustMap, 'literal.number.integer'>
 	| TailInput<RustMap, 'literal.number.integer', 'integer'>
-	| RustMap['nodes']['literal.number.integer']
+	| NodeInput<RustMap, 'literal.number.integer'>
 	| BuildInput<RustMap, 'literal.number.integer.binary'>
 	| TailInput<RustMap, 'literal.number.integer.binary', 'binary'>
-	| RustMap['nodes']['literal.number.integer.binary']
+	| NodeInput<RustMap, 'literal.number.integer.binary'>
 	| BuildInput<RustMap, 'literal.number.integer.hex'>
 	| TailInput<RustMap, 'literal.number.integer.hex', 'hex'>
-	| RustMap['nodes']['literal.number.integer.hex']
+	| NodeInput<RustMap, 'literal.number.integer.hex'>
 	| BuildInput<RustMap, 'literal.number.integer.octal'>
 	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
-	| RustMap['nodes']['literal.number.integer.octal']
+	| NodeInput<RustMap, 'literal.number.integer.octal'>
 	| BuildInput<RustMap, 'literal.string'>
 	| TailInput<RustMap, 'literal.string', 'string'>
-	| RustMap['nodes']['literal.string']
+	| NodeInput<RustMap, 'literal.string'>
 	| BuildInput<RustMap, 'literal.string.bytes'>
 	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
-	| RustMap['nodes']['literal.string.bytes']
+	| NodeInput<RustMap, 'literal.string.bytes'>
 	| BuildInput<RustMap, 'literal.string.bytes.raw'>
 	| TailInput<RustMap, 'literal.string.bytes.raw', 'bytes.raw'>
-	| RustMap['nodes']['literal.string.bytes.raw']
+	| NodeInput<RustMap, 'literal.string.bytes.raw'>
 	| BuildInput<RustMap, 'literal.string.c'>
 	| TailInput<RustMap, 'literal.string.c', 'c'>
-	| RustMap['nodes']['literal.string.c']
+	| NodeInput<RustMap, 'literal.string.c'>
 	| BuildInput<RustMap, 'literal.string.c.raw'>
 	| TailInput<RustMap, 'literal.string.c.raw', 'c.raw'>
-	| RustMap['nodes']['literal.string.c.raw']
+	| NodeInput<RustMap, 'literal.string.c.raw'>
 	| BuildInput<RustMap, 'literal.string.raw'>
 	| TailInput<RustMap, 'literal.string.raw', 'string.raw'>
-	| RustMap['nodes']['literal.string.raw']
+	| NodeInput<RustMap, 'literal.string.raw'>
 	| ArmInput<BuildInput<RustMap, 'statement.block', 'labeled_block'>, statement_block$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.block', 'block', 'labeled_block'>, statement_block$Slots>
-	| RustMap['nodes']['statement.block']
+	| NodeInput<RustMap, 'statement.block'>
 	| ArmInput<BuildInput<RustMap, 'statement.block.async'>, statement_block_async$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.block.async', 'async'>, statement_block_async$Slots>
-	| RustMap['nodes']['statement.block.async']
+	| NodeInput<RustMap, 'statement.block.async'>
 	| ArmInput<BuildInput<RustMap, 'statement.block.const'>, statement_block_const$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.block.const', 'const'>, statement_block_const$Slots>
-	| RustMap['nodes']['statement.block.const']
+	| NodeInput<RustMap, 'statement.block.const'>
 	| ArmInput<BuildInput<RustMap, 'statement.block.generator'>, statement_block_generator$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.block.generator', 'generator'>, statement_block_generator$Slots>
-	| RustMap['nodes']['statement.block.generator']
+	| NodeInput<RustMap, 'statement.block.generator'>
 	| ArmInput<BuildInput<RustMap, 'statement.block.try'>, statement_block_try$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.block.try', 'try'>, statement_block_try$Slots>
-	| RustMap['nodes']['statement.block.try']
+	| NodeInput<RustMap, 'statement.block.try'>
 	| ArmInput<BuildInput<RustMap, 'statement.block.unsafe'>, statement_block_unsafe$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.block.unsafe', 'unsafe'>, statement_block_unsafe$Slots>
-	| RustMap['nodes']['statement.block.unsafe']
+	| NodeInput<RustMap, 'statement.block.unsafe'>
 	| ArmInput<BuildInput<RustMap, 'statement.break'>, statement_break$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.break', 'break'>, statement_break$Slots>
-	| RustMap['nodes']['statement.break']
+	| NodeInput<RustMap, 'statement.break'>
 	| BuildInput<RustMap, 'statement.continue'>
 	| TailInput<RustMap, 'statement.continue', 'continue'>
-	| RustMap['nodes']['statement.continue']
+	| NodeInput<RustMap, 'statement.continue'>
 	| ArmInput<BuildInput<RustMap, 'statement.if'>, statement_if$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.if', 'if'>, statement_if$Slots>
-	| RustMap['nodes']['statement.if']
+	| NodeInput<RustMap, 'statement.if'>
 	| ArmInput<BuildInput<RustMap, 'statement.loop'>, statement_loop$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.loop', 'loop'>, statement_loop$Slots>
-	| RustMap['nodes']['statement.loop']
+	| NodeInput<RustMap, 'statement.loop'>
 	| ArmInput<BuildInput<RustMap, 'statement.loop.for_each'>, statement_loop_for_each$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.loop.for_each', 'for_each'>, statement_loop_for_each$Slots>
-	| RustMap['nodes']['statement.loop.for_each']
+	| NodeInput<RustMap, 'statement.loop.for_each'>
 	| ArmInput<BuildInput<RustMap, 'statement.loop.while'>, statement_loop_while$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.loop.while', 'while'>, statement_loop_while$Slots>
-	| RustMap['nodes']['statement.loop.while']
+	| NodeInput<RustMap, 'statement.loop.while'>
 	| ArmInput<BuildInput<RustMap, 'statement.match'>, statement_match$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.match', 'match'>, statement_match$Slots>
-	| RustMap['nodes']['statement.match']
+	| NodeInput<RustMap, 'statement.match'>
 	| ArmInput<BuildInput<RustMap, 'statement.return'>, statement_return$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.return', 'return'>, statement_return$Slots>
-	| RustMap['nodes']['statement.return'];
+	| NodeInput<RustMap, 'statement.return'>;
 type _I52 =
 	| 'super'
 	| Text<RustMap, 'identifier.simple'>
 	| BuildInput<RustMap, 'identifier.simple'>
 	| TailInput<RustMap, 'identifier.simple', 'identifier'>
-	| RustMap['nodes']['identifier.simple'];
+	| NodeInput<RustMap, 'identifier.simple'>;
 type _I53 =
 	| 'crate'
 	| 'self'
@@ -6973,7 +6975,7 @@ type _I53 =
 	| ArmInput<TailInput<RustMap, 'identifier.qualified', 'qualified', 'scoped_identifier'>, identifier_qualified$Slots>
 	| BuildInput<RustMap, 'identifier.simple'>
 	| TailInput<RustMap, 'identifier.simple', 'simple' | 'identifier'>
-	| RustMap['nodes']['identifier.simple']
+	| NodeInput<RustMap, 'identifier.simple'>
 	| ArmInput<
 			BuildInput<RustMap, 'type.expression.instantiation.turbofish'>,
 			type_expression_instantiation_turbofish$Slots
@@ -6982,10 +6984,10 @@ type _I53 =
 			TailInput<RustMap, 'type.expression.instantiation.turbofish', 'turbofish'>,
 			type_expression_instantiation_turbofish$Slots
 	  >
-	| RustMap['nodes']['type.expression.instantiation.turbofish']
+	| NodeInput<RustMap, 'type.expression.instantiation.turbofish'>
 	| ArmInput<BuildInput<RustMap, 'type.expression.member'>, type_expression_member$Slots>
 	| ArmInput<TailInput<RustMap, 'type.expression.member', 'member'>, type_expression_member$Slots>
-	| RustMap['nodes']['type.expression.member'];
+	| NodeInput<RustMap, 'type.expression.member'>;
 type _I54 =
 	| 'crate'
 	| 'self'
@@ -6995,10 +6997,10 @@ type _I54 =
 	| ArmInput<TailInput<RustMap, 'identifier.qualified', 'qualified', 'scoped_identifier'>, identifier_qualified$Slots>
 	| BuildInput<RustMap, 'identifier.simple'>
 	| TailInput<RustMap, 'identifier.simple', 'simple' | 'identifier'>
-	| RustMap['nodes']['identifier.simple']
+	| NodeInput<RustMap, 'identifier.simple'>
 	| ArmInput<BuildInput<RustMap, 'type.expression.instantiation'>, type_expression_instantiation$Slots>
 	| ArmInput<TailInput<RustMap, 'type.expression.instantiation', 'instantiation'>, type_expression_instantiation$Slots>
-	| RustMap['nodes']['type.expression.instantiation']
+	| NodeInput<RustMap, 'type.expression.instantiation'>
 	| ArmInput<
 			BuildInput<RustMap, 'type.expression.instantiation.turbofish'>,
 			type_expression_instantiation_turbofish$Slots
@@ -7007,17 +7009,16 @@ type _I54 =
 			TailInput<RustMap, 'type.expression.instantiation.turbofish', 'turbofish'>,
 			type_expression_instantiation_turbofish$Slots
 	  >
-	| RustMap['nodes']['type.expression.instantiation.turbofish']
+	| NodeInput<RustMap, 'type.expression.instantiation.turbofish'>
 	| ArmInput<BuildInput<RustMap, 'type.expression.member'>, type_expression_member$Slots>
 	| ArmInput<TailInput<RustMap, 'type.expression.member', 'member'>, type_expression_member$Slots>
-	| RustMap['nodes']['type.expression.member'];
+	| NodeInput<RustMap, 'type.expression.member'>;
 type _I55 =
 	| string
 	| {
 			readonly $path: 'literal.string.escape';
 			readonly $value: string;
-	  }
-	| RustMap['nodes']['literal.string.escape'];
+	  };
 type _I56 =
 	| 'f32'
 	| 'f64'
@@ -7037,34 +7038,34 @@ type _I57 =
 	| number
 	| BuildInput<RustMap, 'literal.number.float'>
 	| TailInput<RustMap, 'literal.number.float', 'float'>
-	| RustMap['nodes']['literal.number.float']
+	| NodeInput<RustMap, 'literal.number.float'>
 	| BuildInput<RustMap, 'literal.number.integer'>
 	| TailInput<RustMap, 'literal.number.integer', 'integer'>
-	| RustMap['nodes']['literal.number.integer']
+	| NodeInput<RustMap, 'literal.number.integer'>
 	| BuildInput<RustMap, 'literal.number.integer.binary'>
 	| TailInput<RustMap, 'literal.number.integer.binary', 'binary'>
-	| RustMap['nodes']['literal.number.integer.binary']
+	| NodeInput<RustMap, 'literal.number.integer.binary'>
 	| BuildInput<RustMap, 'literal.number.integer.hex'>
 	| TailInput<RustMap, 'literal.number.integer.hex', 'hex'>
-	| RustMap['nodes']['literal.number.integer.hex']
+	| NodeInput<RustMap, 'literal.number.integer.hex'>
 	| BuildInput<RustMap, 'literal.number.integer.octal'>
 	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
-	| RustMap['nodes']['literal.number.integer.octal'];
+	| NodeInput<RustMap, 'literal.number.integer.octal'>;
 type _I58 =
 	| Text<RustMap, 'literal.string.text'>
 	| BuildInput<RustMap, 'literal.string.escape'>
 	| TailInput<RustMap, 'literal.string.escape', 'escape'>
-	| RustMap['nodes']['literal.string.escape']
+	| NodeInput<RustMap, 'literal.string.escape'>
 	| BuildInput<RustMap, 'literal.string.text'>
 	| TailInput<RustMap, 'literal.string.text', 'text'>
-	| RustMap['nodes']['literal.string.text'];
+	| NodeInput<RustMap, 'literal.string.text'>;
 type _I59 =
-	| BuildInput<RustMap, 'macro.token_tree.brace'>
-	| TailInput<RustMap, 'macro.token_tree.brace', 'brace'>
-	| BuildInput<RustMap, 'macro.token_tree.bracket'>
-	| TailInput<RustMap, 'macro.token_tree.bracket', 'bracket'>
-	| BuildInput<RustMap, 'macro.token_tree.paren'>
-	| TailInput<RustMap, 'macro.token_tree.paren', 'paren'>;
+	| ArmInput<BuildInput<RustMap, 'macro.token_tree.brace'>, macro_token_tree_brace$416$Slots>
+	| ArmInput<TailInput<RustMap, 'macro.token_tree.brace', 'brace'>, macro_token_tree_brace$416$Slots>
+	| ArmInput<BuildInput<RustMap, 'macro.token_tree.bracket'>, macro_token_tree_bracket$415$Slots>
+	| ArmInput<TailInput<RustMap, 'macro.token_tree.bracket', 'bracket'>, macro_token_tree_bracket$415$Slots>
+	| ArmInput<BuildInput<RustMap, 'macro.token_tree.paren'>, macro_token_tree_paren$414$Slots>
+	| ArmInput<TailInput<RustMap, 'macro.token_tree.paren', 'paren'>, macro_token_tree_paren$414$Slots>;
 type _I60 =
 	| ArmInput<BuildInput<RustMap, 'macro.token_tree.brace', 'token_tree_brace'>, macro_token_tree_brace$419$Slots>
 	| ArmInput<
@@ -7171,59 +7172,59 @@ type _I61 =
 	| true
 	| BuildInput<RustMap, 'identifier.simple'>
 	| TailInput<RustMap, 'identifier.simple', 'simple' | 'identifier'>
-	| RustMap['nodes']['identifier.simple']
+	| NodeInput<RustMap, 'identifier.simple'>
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
-	| RustMap['nodes']['literal.boolean.false']
+	| NodeInput<RustMap, 'literal.boolean.false'>
 	| BuildInput<RustMap, 'literal.boolean.true'>
 	| TailInput<RustMap, 'literal.boolean.true', 'true'>
-	| RustMap['nodes']['literal.boolean.true']
-	| BuildInput<RustMap, 'literal.character'>
-	| TailInput<RustMap, 'literal.character', 'character'>
-	| RustMap['nodes']['literal.character']
+	| NodeInput<RustMap, 'literal.boolean.true'>
+	| ArmInput<BuildInput<RustMap, 'literal.character'>, literal_character$Slots>
+	| ArmInput<TailInput<RustMap, 'literal.character', 'character'>, literal_character$Slots>
+	| NodeInput<RustMap, 'literal.character'>
 	| BuildInput<RustMap, 'literal.number.float'>
 	| TailInput<RustMap, 'literal.number.float', 'float'>
-	| RustMap['nodes']['literal.number.float']
+	| NodeInput<RustMap, 'literal.number.float'>
 	| BuildInput<RustMap, 'literal.number.integer'>
 	| TailInput<RustMap, 'literal.number.integer', 'integer'>
-	| RustMap['nodes']['literal.number.integer']
+	| NodeInput<RustMap, 'literal.number.integer'>
 	| BuildInput<RustMap, 'literal.number.integer.binary'>
 	| TailInput<RustMap, 'literal.number.integer.binary', 'binary'>
-	| RustMap['nodes']['literal.number.integer.binary']
+	| NodeInput<RustMap, 'literal.number.integer.binary'>
 	| BuildInput<RustMap, 'literal.number.integer.hex'>
 	| TailInput<RustMap, 'literal.number.integer.hex', 'hex'>
-	| RustMap['nodes']['literal.number.integer.hex']
+	| NodeInput<RustMap, 'literal.number.integer.hex'>
 	| BuildInput<RustMap, 'literal.number.integer.octal'>
 	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
-	| RustMap['nodes']['literal.number.integer.octal']
+	| NodeInput<RustMap, 'literal.number.integer.octal'>
 	| BuildInput<RustMap, 'literal.string'>
 	| TailInput<RustMap, 'literal.string', 'string'>
-	| RustMap['nodes']['literal.string']
+	| NodeInput<RustMap, 'literal.string'>
 	| BuildInput<RustMap, 'literal.string.bytes'>
 	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
-	| RustMap['nodes']['literal.string.bytes']
+	| NodeInput<RustMap, 'literal.string.bytes'>
 	| BuildInput<RustMap, 'literal.string.bytes.raw'>
 	| TailInput<RustMap, 'literal.string.bytes.raw', 'bytes.raw'>
-	| RustMap['nodes']['literal.string.bytes.raw']
+	| NodeInput<RustMap, 'literal.string.bytes.raw'>
 	| BuildInput<RustMap, 'literal.string.c'>
 	| TailInput<RustMap, 'literal.string.c', 'c'>
-	| RustMap['nodes']['literal.string.c']
+	| NodeInput<RustMap, 'literal.string.c'>
 	| BuildInput<RustMap, 'literal.string.c.raw'>
 	| TailInput<RustMap, 'literal.string.c.raw', 'c.raw'>
-	| RustMap['nodes']['literal.string.c.raw']
+	| NodeInput<RustMap, 'literal.string.c.raw'>
 	| BuildInput<RustMap, 'literal.string.raw'>
 	| TailInput<RustMap, 'literal.string.raw', 'string.raw'>
-	| RustMap['nodes']['literal.string.raw']
-	| BuildInput<RustMap, 'macro.group.brace'>
-	| TailInput<RustMap, 'macro.group.brace', 'brace'>
-	| RustMap['nodes']['macro.group.brace']
-	| BuildInput<RustMap, 'macro.group.bracket'>
-	| TailInput<RustMap, 'macro.group.bracket', 'bracket'>
-	| RustMap['nodes']['macro.group.bracket']
-	| BuildInput<RustMap, 'macro.group.paren'>
-	| TailInput<RustMap, 'macro.group.paren', 'paren'>
-	| RustMap['nodes']['macro.group.paren'];
-type _I62 = BuildInput<RustMap, 'macro.identifier.metavariable'> | RustMap['nodes']['macro.identifier.metavariable'];
+	| NodeInput<RustMap, 'literal.string.raw'>
+	| ArmInput<BuildInput<RustMap, 'macro.group.brace'>, macro_group_brace$Slots>
+	| ArmInput<TailInput<RustMap, 'macro.group.brace', 'brace'>, macro_group_brace$Slots>
+	| NodeInput<RustMap, 'macro.group.brace'>
+	| ArmInput<BuildInput<RustMap, 'macro.group.bracket'>, macro_group_bracket$Slots>
+	| ArmInput<TailInput<RustMap, 'macro.group.bracket', 'bracket'>, macro_group_bracket$Slots>
+	| NodeInput<RustMap, 'macro.group.bracket'>
+	| ArmInput<BuildInput<RustMap, 'macro.group.paren'>, macro_group_paren$Slots>
+	| ArmInput<TailInput<RustMap, 'macro.group.paren', 'paren'>, macro_group_paren$Slots>
+	| NodeInput<RustMap, 'macro.group.paren'>;
+type _I62 = BuildInput<RustMap, 'macro.identifier.metavariable'> | NodeInput<RustMap, 'macro.identifier.metavariable'>;
 type _I63 =
 	| '!'
 	| '!='
@@ -7313,112 +7314,115 @@ type _I63 =
 	| true
 	| BuildInput<RustMap, 'identifier.simple'>
 	| TailInput<RustMap, 'identifier.simple', 'simple' | 'identifier'>
-	| RustMap['nodes']['identifier.simple']
+	| NodeInput<RustMap, 'identifier.simple'>
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
-	| RustMap['nodes']['literal.boolean.false']
+	| NodeInput<RustMap, 'literal.boolean.false'>
 	| BuildInput<RustMap, 'literal.boolean.true'>
 	| TailInput<RustMap, 'literal.boolean.true', 'true'>
-	| RustMap['nodes']['literal.boolean.true']
-	| BuildInput<RustMap, 'literal.character'>
-	| TailInput<RustMap, 'literal.character', 'character'>
-	| RustMap['nodes']['literal.character']
+	| NodeInput<RustMap, 'literal.boolean.true'>
+	| ArmInput<BuildInput<RustMap, 'literal.character'>, literal_character$Slots>
+	| ArmInput<TailInput<RustMap, 'literal.character', 'character'>, literal_character$Slots>
+	| NodeInput<RustMap, 'literal.character'>
 	| BuildInput<RustMap, 'literal.number.float'>
 	| TailInput<RustMap, 'literal.number.float', 'float'>
-	| RustMap['nodes']['literal.number.float']
+	| NodeInput<RustMap, 'literal.number.float'>
 	| BuildInput<RustMap, 'literal.number.integer'>
 	| TailInput<RustMap, 'literal.number.integer', 'integer'>
-	| RustMap['nodes']['literal.number.integer']
+	| NodeInput<RustMap, 'literal.number.integer'>
 	| BuildInput<RustMap, 'literal.number.integer.binary'>
 	| TailInput<RustMap, 'literal.number.integer.binary', 'binary'>
-	| RustMap['nodes']['literal.number.integer.binary']
+	| NodeInput<RustMap, 'literal.number.integer.binary'>
 	| BuildInput<RustMap, 'literal.number.integer.hex'>
 	| TailInput<RustMap, 'literal.number.integer.hex', 'hex'>
-	| RustMap['nodes']['literal.number.integer.hex']
+	| NodeInput<RustMap, 'literal.number.integer.hex'>
 	| BuildInput<RustMap, 'literal.number.integer.octal'>
 	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
-	| RustMap['nodes']['literal.number.integer.octal']
+	| NodeInput<RustMap, 'literal.number.integer.octal'>
 	| BuildInput<RustMap, 'literal.string'>
 	| TailInput<RustMap, 'literal.string', 'string'>
-	| RustMap['nodes']['literal.string']
+	| NodeInput<RustMap, 'literal.string'>
 	| BuildInput<RustMap, 'literal.string.bytes'>
 	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
-	| RustMap['nodes']['literal.string.bytes']
+	| NodeInput<RustMap, 'literal.string.bytes'>
 	| BuildInput<RustMap, 'literal.string.bytes.raw'>
 	| TailInput<RustMap, 'literal.string.bytes.raw', 'bytes.raw'>
-	| RustMap['nodes']['literal.string.bytes.raw']
+	| NodeInput<RustMap, 'literal.string.bytes.raw'>
 	| BuildInput<RustMap, 'literal.string.c'>
 	| TailInput<RustMap, 'literal.string.c', 'c'>
-	| RustMap['nodes']['literal.string.c']
+	| NodeInput<RustMap, 'literal.string.c'>
 	| BuildInput<RustMap, 'literal.string.c.raw'>
 	| TailInput<RustMap, 'literal.string.c.raw', 'c.raw'>
-	| RustMap['nodes']['literal.string.c.raw']
+	| NodeInput<RustMap, 'literal.string.c.raw'>
 	| BuildInput<RustMap, 'literal.string.raw'>
 	| TailInput<RustMap, 'literal.string.raw', 'string.raw'>
-	| RustMap['nodes']['literal.string.raw']
+	| NodeInput<RustMap, 'literal.string.raw'>
 	| BuildInput<RustMap, 'macro.identifier.metavariable'>
 	| TailInput<RustMap, 'macro.identifier.metavariable', 'metavariable'>
-	| RustMap['nodes']['macro.identifier.metavariable']
+	| NodeInput<RustMap, 'macro.identifier.metavariable'>
 	| BuildInput<RustMap, 'macro.identifier.metavariable.block'>
 	| TailInput<RustMap, 'macro.identifier.metavariable.block', 'block'>
-	| RustMap['nodes']['macro.identifier.metavariable.block']
+	| NodeInput<RustMap, 'macro.identifier.metavariable.block'>
 	| BuildInput<RustMap, 'macro.identifier.metavariable.expression'>
 	| TailInput<RustMap, 'macro.identifier.metavariable.expression', 'expression'>
-	| RustMap['nodes']['macro.identifier.metavariable.expression']
+	| NodeInput<RustMap, 'macro.identifier.metavariable.expression'>
 	| BuildInput<RustMap, 'macro.identifier.metavariable.expression.edition_2021'>
 	| TailInput<RustMap, 'macro.identifier.metavariable.expression.edition_2021', 'edition_2021'>
-	| RustMap['nodes']['macro.identifier.metavariable.expression.edition_2021']
+	| NodeInput<RustMap, 'macro.identifier.metavariable.expression.edition_2021'>
 	| BuildInput<RustMap, 'macro.identifier.metavariable.identifier'>
 	| TailInput<RustMap, 'macro.identifier.metavariable.identifier', 'metavariable.identifier'>
-	| RustMap['nodes']['macro.identifier.metavariable.identifier']
+	| NodeInput<RustMap, 'macro.identifier.metavariable.identifier'>
 	| BuildInput<RustMap, 'macro.identifier.metavariable.item'>
 	| TailInput<RustMap, 'macro.identifier.metavariable.item', 'item'>
-	| RustMap['nodes']['macro.identifier.metavariable.item']
+	| NodeInput<RustMap, 'macro.identifier.metavariable.item'>
 	| BuildInput<RustMap, 'macro.identifier.metavariable.lifetime'>
 	| TailInput<RustMap, 'macro.identifier.metavariable.lifetime', 'lifetime'>
-	| RustMap['nodes']['macro.identifier.metavariable.lifetime']
+	| NodeInput<RustMap, 'macro.identifier.metavariable.lifetime'>
 	| BuildInput<RustMap, 'macro.identifier.metavariable.literal'>
 	| TailInput<RustMap, 'macro.identifier.metavariable.literal', 'literal'>
-	| RustMap['nodes']['macro.identifier.metavariable.literal']
+	| NodeInput<RustMap, 'macro.identifier.metavariable.literal'>
 	| BuildInput<RustMap, 'macro.identifier.metavariable.meta'>
 	| TailInput<RustMap, 'macro.identifier.metavariable.meta', 'meta'>
-	| RustMap['nodes']['macro.identifier.metavariable.meta']
+	| NodeInput<RustMap, 'macro.identifier.metavariable.meta'>
 	| BuildInput<RustMap, 'macro.identifier.metavariable.path'>
 	| TailInput<RustMap, 'macro.identifier.metavariable.path', 'path'>
-	| RustMap['nodes']['macro.identifier.metavariable.path']
+	| NodeInput<RustMap, 'macro.identifier.metavariable.path'>
 	| BuildInput<RustMap, 'macro.identifier.metavariable.pattern'>
 	| TailInput<RustMap, 'macro.identifier.metavariable.pattern', 'pattern'>
-	| RustMap['nodes']['macro.identifier.metavariable.pattern']
+	| NodeInput<RustMap, 'macro.identifier.metavariable.pattern'>
 	| BuildInput<RustMap, 'macro.identifier.metavariable.pattern.parameter'>
 	| TailInput<RustMap, 'macro.identifier.metavariable.pattern.parameter', 'parameter'>
-	| RustMap['nodes']['macro.identifier.metavariable.pattern.parameter']
+	| NodeInput<RustMap, 'macro.identifier.metavariable.pattern.parameter'>
 	| BuildInput<RustMap, 'macro.identifier.metavariable.statement'>
 	| TailInput<RustMap, 'macro.identifier.metavariable.statement', 'statement'>
-	| RustMap['nodes']['macro.identifier.metavariable.statement']
+	| NodeInput<RustMap, 'macro.identifier.metavariable.statement'>
 	| BuildInput<RustMap, 'macro.identifier.metavariable.token_tree'>
 	| TailInput<RustMap, 'macro.identifier.metavariable.token_tree', 'token_tree'>
-	| RustMap['nodes']['macro.identifier.metavariable.token_tree']
+	| NodeInput<RustMap, 'macro.identifier.metavariable.token_tree'>
 	| BuildInput<RustMap, 'macro.identifier.metavariable.type'>
 	| TailInput<RustMap, 'macro.identifier.metavariable.type', 'type'>
-	| RustMap['nodes']['macro.identifier.metavariable.type']
+	| NodeInput<RustMap, 'macro.identifier.metavariable.type'>
 	| BuildInput<RustMap, 'macro.identifier.metavariable.visibility'>
 	| TailInput<RustMap, 'macro.identifier.metavariable.visibility', 'visibility'>
-	| RustMap['nodes']['macro.identifier.metavariable.visibility']
-	| BuildInput<RustMap, 'macro.repetition.one_or_more'>
-	| TailInput<RustMap, 'macro.repetition.one_or_more', 'one_or_more'>
-	| RustMap['nodes']['macro.repetition.one_or_more']
-	| BuildInput<RustMap, 'macro.repetition.zero_or_more'>
-	| TailInput<RustMap, 'macro.repetition.zero_or_more', 'zero_or_more'>
-	| RustMap['nodes']['macro.repetition.zero_or_more']
-	| BuildInput<RustMap, 'macro.repetition.zero_or_one'>
-	| TailInput<RustMap, 'macro.repetition.zero_or_one', 'zero_or_one'>
-	| RustMap['nodes']['macro.repetition.zero_or_one']
-	| BuildInput<RustMap, 'macro.token_tree.brace'>
-	| TailInput<RustMap, 'macro.token_tree.brace', 'brace'>
-	| BuildInput<RustMap, 'macro.token_tree.bracket'>
-	| TailInput<RustMap, 'macro.token_tree.bracket', 'bracket'>
-	| BuildInput<RustMap, 'macro.token_tree.paren'>
-	| TailInput<RustMap, 'macro.token_tree.paren', 'paren'>;
+	| NodeInput<RustMap, 'macro.identifier.metavariable.visibility'>
+	| ArmInput<BuildInput<RustMap, 'macro.repetition.one_or_more'>, macro_repetition_one_or_more$188$Slots>
+	| ArmInput<TailInput<RustMap, 'macro.repetition.one_or_more', 'one_or_more'>, macro_repetition_one_or_more$188$Slots>
+	| NodeInput<RustMap, 'macro.repetition.one_or_more'>
+	| ArmInput<BuildInput<RustMap, 'macro.repetition.zero_or_more'>, macro_repetition_zero_or_more$188$Slots>
+	| ArmInput<
+			TailInput<RustMap, 'macro.repetition.zero_or_more', 'zero_or_more'>,
+			macro_repetition_zero_or_more$188$Slots
+	  >
+	| NodeInput<RustMap, 'macro.repetition.zero_or_more'>
+	| ArmInput<BuildInput<RustMap, 'macro.repetition.zero_or_one'>, macro_repetition_zero_or_one$188$Slots>
+	| ArmInput<TailInput<RustMap, 'macro.repetition.zero_or_one', 'zero_or_one'>, macro_repetition_zero_or_one$188$Slots>
+	| NodeInput<RustMap, 'macro.repetition.zero_or_one'>
+	| ArmInput<BuildInput<RustMap, 'macro.token_tree.brace'>, macro_token_tree_brace$416$Slots>
+	| ArmInput<TailInput<RustMap, 'macro.token_tree.brace', 'brace'>, macro_token_tree_brace$416$Slots>
+	| ArmInput<BuildInput<RustMap, 'macro.token_tree.bracket'>, macro_token_tree_bracket$415$Slots>
+	| ArmInput<TailInput<RustMap, 'macro.token_tree.bracket', 'bracket'>, macro_token_tree_bracket$415$Slots>
+	| ArmInput<BuildInput<RustMap, 'macro.token_tree.paren'>, macro_token_tree_paren$414$Slots>
+	| ArmInput<TailInput<RustMap, 'macro.token_tree.paren', 'paren'>, macro_token_tree_paren$414$Slots>;
 type _I64 =
 	| '!'
 	| '!='
@@ -7508,64 +7512,64 @@ type _I64 =
 	| true
 	| BuildInput<RustMap, 'identifier.simple'>
 	| TailInput<RustMap, 'identifier.simple', 'simple' | 'identifier'>
-	| RustMap['nodes']['identifier.simple']
+	| NodeInput<RustMap, 'identifier.simple'>
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
-	| RustMap['nodes']['literal.boolean.false']
+	| NodeInput<RustMap, 'literal.boolean.false'>
 	| BuildInput<RustMap, 'literal.boolean.true'>
 	| TailInput<RustMap, 'literal.boolean.true', 'true'>
-	| RustMap['nodes']['literal.boolean.true']
-	| BuildInput<RustMap, 'literal.character'>
-	| TailInput<RustMap, 'literal.character', 'character'>
-	| RustMap['nodes']['literal.character']
+	| NodeInput<RustMap, 'literal.boolean.true'>
+	| ArmInput<BuildInput<RustMap, 'literal.character'>, literal_character$Slots>
+	| ArmInput<TailInput<RustMap, 'literal.character', 'character'>, literal_character$Slots>
+	| NodeInput<RustMap, 'literal.character'>
 	| BuildInput<RustMap, 'literal.number.float'>
 	| TailInput<RustMap, 'literal.number.float', 'float'>
-	| RustMap['nodes']['literal.number.float']
+	| NodeInput<RustMap, 'literal.number.float'>
 	| BuildInput<RustMap, 'literal.number.integer'>
 	| TailInput<RustMap, 'literal.number.integer', 'integer'>
-	| RustMap['nodes']['literal.number.integer']
+	| NodeInput<RustMap, 'literal.number.integer'>
 	| BuildInput<RustMap, 'literal.number.integer.binary'>
 	| TailInput<RustMap, 'literal.number.integer.binary', 'binary'>
-	| RustMap['nodes']['literal.number.integer.binary']
+	| NodeInput<RustMap, 'literal.number.integer.binary'>
 	| BuildInput<RustMap, 'literal.number.integer.hex'>
 	| TailInput<RustMap, 'literal.number.integer.hex', 'hex'>
-	| RustMap['nodes']['literal.number.integer.hex']
+	| NodeInput<RustMap, 'literal.number.integer.hex'>
 	| BuildInput<RustMap, 'literal.number.integer.octal'>
 	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
-	| RustMap['nodes']['literal.number.integer.octal']
+	| NodeInput<RustMap, 'literal.number.integer.octal'>
 	| BuildInput<RustMap, 'literal.string'>
 	| TailInput<RustMap, 'literal.string', 'string'>
-	| RustMap['nodes']['literal.string']
+	| NodeInput<RustMap, 'literal.string'>
 	| BuildInput<RustMap, 'literal.string.bytes'>
 	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
-	| RustMap['nodes']['literal.string.bytes']
+	| NodeInput<RustMap, 'literal.string.bytes'>
 	| BuildInput<RustMap, 'literal.string.bytes.raw'>
 	| TailInput<RustMap, 'literal.string.bytes.raw', 'bytes.raw'>
-	| RustMap['nodes']['literal.string.bytes.raw']
+	| NodeInput<RustMap, 'literal.string.bytes.raw'>
 	| BuildInput<RustMap, 'literal.string.c'>
 	| TailInput<RustMap, 'literal.string.c', 'c'>
-	| RustMap['nodes']['literal.string.c']
+	| NodeInput<RustMap, 'literal.string.c'>
 	| BuildInput<RustMap, 'literal.string.c.raw'>
 	| TailInput<RustMap, 'literal.string.c.raw', 'c.raw'>
-	| RustMap['nodes']['literal.string.c.raw']
+	| NodeInput<RustMap, 'literal.string.c.raw'>
 	| BuildInput<RustMap, 'literal.string.raw'>
 	| TailInput<RustMap, 'literal.string.raw', 'string.raw'>
-	| RustMap['nodes']['literal.string.raw']
+	| NodeInput<RustMap, 'literal.string.raw'>
 	| BuildInput<RustMap, 'macro.identifier.metavariable'>
 	| TailInput<RustMap, 'macro.identifier.metavariable', 'metavariable'>
-	| RustMap['nodes']['macro.identifier.metavariable']
+	| NodeInput<RustMap, 'macro.identifier.metavariable'>
 	| ArmInput<BuildInput<RustMap, 'macro.repetition.one_or_more'>, macro_repetition_one_or_more$191$Slots>
 	| ArmInput<TailInput<RustMap, 'macro.repetition.one_or_more', 'one_or_more'>, macro_repetition_one_or_more$191$Slots>
-	| RustMap['nodes']['macro.repetition.one_or_more']
+	| NodeInput<RustMap, 'macro.repetition.one_or_more'>
 	| ArmInput<BuildInput<RustMap, 'macro.repetition.zero_or_more'>, macro_repetition_zero_or_more$191$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'macro.repetition.zero_or_more', 'zero_or_more'>,
 			macro_repetition_zero_or_more$191$Slots
 	  >
-	| RustMap['nodes']['macro.repetition.zero_or_more']
+	| NodeInput<RustMap, 'macro.repetition.zero_or_more'>
 	| ArmInput<BuildInput<RustMap, 'macro.repetition.zero_or_one'>, macro_repetition_zero_or_one$191$Slots>
 	| ArmInput<TailInput<RustMap, 'macro.repetition.zero_or_one', 'zero_or_one'>, macro_repetition_zero_or_one$191$Slots>
-	| RustMap['nodes']['macro.repetition.zero_or_one']
+	| NodeInput<RustMap, 'macro.repetition.zero_or_one'>
 	| ArmInput<BuildInput<RustMap, 'macro.token_tree.brace'>, macro_token_tree_brace$419$Slots>
 	| ArmInput<TailInput<RustMap, 'macro.token_tree.brace', 'brace'>, macro_token_tree_brace$419$Slots>
 	| ArmInput<BuildInput<RustMap, 'macro.token_tree.bracket'>, macro_token_tree_bracket$418$Slots>
@@ -7610,7 +7614,7 @@ type _I65 =
 	  >
 	| BuildInput<RustMap, 'identifier.simple'>
 	| TailInput<RustMap, 'identifier.simple', 'simple' | 'identifier'>
-	| RustMap['nodes']['identifier.simple']
+	| NodeInput<RustMap, 'identifier.simple'>
 	| ArmInput<
 			BuildInput<RustMap, 'type.expression.instantiation.turbofish'>,
 			type_expression_instantiation_turbofish$Slots
@@ -7619,13 +7623,13 @@ type _I65 =
 			TailInput<RustMap, 'type.expression.instantiation.turbofish', 'turbofish'>,
 			type_expression_instantiation_turbofish$Slots
 	  >
-	| RustMap['nodes']['type.expression.instantiation.turbofish'];
+	| NodeInput<RustMap, 'type.expression.instantiation.turbofish'>;
 type _I66 =
 	| '..'
 	| Text<RustMap, 'pattern.element.struct.base'>
 	| ArmInput<BuildInput<RustMap, 'pattern.element.struct.field'>, pattern_element_struct_field$Slots>
 	| ArmInput<TailInput<RustMap, 'pattern.element.struct.field', 'field'>, pattern_element_struct_field$Slots>
-	| RustMap['nodes']['pattern.element.struct.field'];
+	| NodeInput<RustMap, 'pattern.element.struct.field'>;
 type _I67 =
 	| 'crate'
 	| 'false'
@@ -7641,52 +7645,52 @@ type _I67 =
 	| ArmInput<TailInput<RustMap, 'identifier.qualified', 'qualified', 'scoped_identifier'>, identifier_qualified$Slots>
 	| BuildInput<RustMap, 'identifier.simple'>
 	| TailInput<RustMap, 'identifier.simple', 'simple' | 'identifier'>
-	| RustMap['nodes']['identifier.simple']
+	| NodeInput<RustMap, 'identifier.simple'>
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
-	| RustMap['nodes']['literal.boolean.false']
+	| NodeInput<RustMap, 'literal.boolean.false'>
 	| BuildInput<RustMap, 'literal.boolean.true'>
 	| TailInput<RustMap, 'literal.boolean.true', 'true'>
-	| RustMap['nodes']['literal.boolean.true']
-	| BuildInput<RustMap, 'literal.character'>
-	| TailInput<RustMap, 'literal.character', 'character'>
-	| RustMap['nodes']['literal.character']
+	| NodeInput<RustMap, 'literal.boolean.true'>
+	| ArmInput<BuildInput<RustMap, 'literal.character'>, literal_character$Slots>
+	| ArmInput<TailInput<RustMap, 'literal.character', 'character'>, literal_character$Slots>
+	| NodeInput<RustMap, 'literal.character'>
 	| BuildInput<RustMap, 'literal.number.float'>
 	| TailInput<RustMap, 'literal.number.float', 'float'>
-	| RustMap['nodes']['literal.number.float']
+	| NodeInput<RustMap, 'literal.number.float'>
 	| BuildInput<RustMap, 'literal.number.integer'>
 	| TailInput<RustMap, 'literal.number.integer', 'integer'>
-	| RustMap['nodes']['literal.number.integer']
+	| NodeInput<RustMap, 'literal.number.integer'>
 	| BuildInput<RustMap, 'literal.number.integer.binary'>
 	| TailInput<RustMap, 'literal.number.integer.binary', 'binary'>
-	| RustMap['nodes']['literal.number.integer.binary']
+	| NodeInput<RustMap, 'literal.number.integer.binary'>
 	| BuildInput<RustMap, 'literal.number.integer.hex'>
 	| TailInput<RustMap, 'literal.number.integer.hex', 'hex'>
-	| RustMap['nodes']['literal.number.integer.hex']
+	| NodeInput<RustMap, 'literal.number.integer.hex'>
 	| BuildInput<RustMap, 'literal.number.integer.octal'>
 	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
-	| RustMap['nodes']['literal.number.integer.octal']
+	| NodeInput<RustMap, 'literal.number.integer.octal'>
 	| BuildInput<RustMap, 'literal.number.negative'>
 	| TailInput<RustMap, 'literal.number.negative', 'negative'>
-	| RustMap['nodes']['literal.number.negative']
+	| NodeInput<RustMap, 'literal.number.negative'>
 	| BuildInput<RustMap, 'literal.string'>
 	| TailInput<RustMap, 'literal.string', 'string'>
-	| RustMap['nodes']['literal.string']
+	| NodeInput<RustMap, 'literal.string'>
 	| BuildInput<RustMap, 'literal.string.bytes'>
 	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
-	| RustMap['nodes']['literal.string.bytes']
+	| NodeInput<RustMap, 'literal.string.bytes'>
 	| BuildInput<RustMap, 'literal.string.bytes.raw'>
 	| TailInput<RustMap, 'literal.string.bytes.raw', 'bytes.raw'>
-	| RustMap['nodes']['literal.string.bytes.raw']
+	| NodeInput<RustMap, 'literal.string.bytes.raw'>
 	| BuildInput<RustMap, 'literal.string.c'>
 	| TailInput<RustMap, 'literal.string.c', 'c'>
-	| RustMap['nodes']['literal.string.c']
+	| NodeInput<RustMap, 'literal.string.c'>
 	| BuildInput<RustMap, 'literal.string.c.raw'>
 	| TailInput<RustMap, 'literal.string.c.raw', 'c.raw'>
-	| RustMap['nodes']['literal.string.c.raw']
+	| NodeInput<RustMap, 'literal.string.c.raw'>
 	| BuildInput<RustMap, 'literal.string.raw'>
 	| TailInput<RustMap, 'literal.string.raw', 'string.raw'>
-	| RustMap['nodes']['literal.string.raw'];
+	| NodeInput<RustMap, 'literal.string.raw'>;
 type _I68 =
 	| '..'
 	| '_'
@@ -7703,99 +7707,99 @@ type _I68 =
 	| ArmInput<TailInput<RustMap, 'identifier.qualified', 'qualified', 'scoped_identifier'>, identifier_qualified$Slots>
 	| BuildInput<RustMap, 'identifier.simple'>
 	| TailInput<RustMap, 'identifier.simple', 'simple' | 'identifier'>
-	| RustMap['nodes']['identifier.simple']
+	| NodeInput<RustMap, 'identifier.simple'>
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
-	| RustMap['nodes']['literal.boolean.false']
+	| NodeInput<RustMap, 'literal.boolean.false'>
 	| BuildInput<RustMap, 'literal.boolean.true'>
 	| TailInput<RustMap, 'literal.boolean.true', 'true'>
-	| RustMap['nodes']['literal.boolean.true']
-	| BuildInput<RustMap, 'literal.character'>
-	| TailInput<RustMap, 'literal.character', 'character'>
-	| RustMap['nodes']['literal.character']
+	| NodeInput<RustMap, 'literal.boolean.true'>
+	| ArmInput<BuildInput<RustMap, 'literal.character'>, literal_character$Slots>
+	| ArmInput<TailInput<RustMap, 'literal.character', 'character'>, literal_character$Slots>
+	| NodeInput<RustMap, 'literal.character'>
 	| BuildInput<RustMap, 'literal.number.float'>
 	| TailInput<RustMap, 'literal.number.float', 'float'>
-	| RustMap['nodes']['literal.number.float']
+	| NodeInput<RustMap, 'literal.number.float'>
 	| BuildInput<RustMap, 'literal.number.integer'>
 	| TailInput<RustMap, 'literal.number.integer', 'integer'>
-	| RustMap['nodes']['literal.number.integer']
+	| NodeInput<RustMap, 'literal.number.integer'>
 	| BuildInput<RustMap, 'literal.number.integer.binary'>
 	| TailInput<RustMap, 'literal.number.integer.binary', 'binary'>
-	| RustMap['nodes']['literal.number.integer.binary']
+	| NodeInput<RustMap, 'literal.number.integer.binary'>
 	| BuildInput<RustMap, 'literal.number.integer.hex'>
 	| TailInput<RustMap, 'literal.number.integer.hex', 'hex'>
-	| RustMap['nodes']['literal.number.integer.hex']
+	| NodeInput<RustMap, 'literal.number.integer.hex'>
 	| BuildInput<RustMap, 'literal.number.integer.octal'>
 	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
-	| RustMap['nodes']['literal.number.integer.octal']
+	| NodeInput<RustMap, 'literal.number.integer.octal'>
 	| BuildInput<RustMap, 'literal.number.negative'>
 	| TailInput<RustMap, 'literal.number.negative', 'negative'>
-	| RustMap['nodes']['literal.number.negative']
+	| NodeInput<RustMap, 'literal.number.negative'>
 	| BuildInput<RustMap, 'literal.string'>
 	| TailInput<RustMap, 'literal.string', 'string'>
-	| RustMap['nodes']['literal.string']
+	| NodeInput<RustMap, 'literal.string'>
 	| BuildInput<RustMap, 'literal.string.bytes'>
 	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
-	| RustMap['nodes']['literal.string.bytes']
+	| NodeInput<RustMap, 'literal.string.bytes'>
 	| BuildInput<RustMap, 'literal.string.bytes.raw'>
 	| TailInput<RustMap, 'literal.string.bytes.raw', 'bytes.raw'>
-	| RustMap['nodes']['literal.string.bytes.raw']
+	| NodeInput<RustMap, 'literal.string.bytes.raw'>
 	| BuildInput<RustMap, 'literal.string.c'>
 	| TailInput<RustMap, 'literal.string.c', 'c'>
-	| RustMap['nodes']['literal.string.c']
+	| NodeInput<RustMap, 'literal.string.c'>
 	| BuildInput<RustMap, 'literal.string.c.raw'>
 	| TailInput<RustMap, 'literal.string.c.raw', 'c.raw'>
-	| RustMap['nodes']['literal.string.c.raw']
+	| NodeInput<RustMap, 'literal.string.c.raw'>
 	| BuildInput<RustMap, 'literal.string.raw'>
 	| TailInput<RustMap, 'literal.string.raw', 'string.raw'>
-	| RustMap['nodes']['literal.string.raw']
+	| NodeInput<RustMap, 'literal.string.raw'>
 	| ArmInput<BuildInput<RustMap, 'pattern.declaration.variable'>, pattern_declaration_variable$Slots>
 	| ArmInput<TailInput<RustMap, 'pattern.declaration.variable', 'variable'>, pattern_declaration_variable$Slots>
-	| RustMap['nodes']['pattern.declaration.variable']
+	| NodeInput<RustMap, 'pattern.declaration.variable'>
 	| ArmInput<BuildInput<RustMap, 'pattern.expression.call.construct'>, pattern_expression_call_construct$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'pattern.expression.call.construct', 'construct'>,
 			pattern_expression_call_construct$Slots
 	  >
-	| RustMap['nodes']['pattern.expression.call.construct']
+	| NodeInput<RustMap, 'pattern.expression.call.construct'>
 	| ArmInput<BuildInput<RustMap, 'pattern.expression.call.macro'>, pattern_expression_call_macro$Slots>
 	| ArmInput<TailInput<RustMap, 'pattern.expression.call.macro', 'macro'>, pattern_expression_call_macro$Slots>
-	| RustMap['nodes']['pattern.expression.call.macro']
+	| NodeInput<RustMap, 'pattern.expression.call.macro'>
 	| ArmInput<BuildInput<RustMap, 'pattern.expression.collection.list'>, pattern_expression_collection_list$Slots>
 	| ArmInput<TailInput<RustMap, 'pattern.expression.collection.list', 'list'>, pattern_expression_collection_list$Slots>
-	| RustMap['nodes']['pattern.expression.collection.list']
+	| NodeInput<RustMap, 'pattern.expression.collection.list'>
 	| ArmInput<BuildInput<RustMap, 'pattern.expression.collection.tuple'>, pattern_expression_collection_tuple$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'pattern.expression.collection.tuple', 'tuple'>,
 			pattern_expression_collection_tuple$Slots
 	  >
-	| RustMap['nodes']['pattern.expression.collection.tuple']
+	| NodeInput<RustMap, 'pattern.expression.collection.tuple'>
 	| ArmInput<BuildInput<RustMap, 'pattern.expression.instantiation'>, pattern_expression_instantiation$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'pattern.expression.instantiation', 'instantiation'>,
 			pattern_expression_instantiation$Slots
 	  >
-	| RustMap['nodes']['pattern.expression.instantiation']
+	| NodeInput<RustMap, 'pattern.expression.instantiation'>
 	| ArmInput<BuildInput<RustMap, 'pattern.expression.parenthesized'>, pattern_expression_parenthesized$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'pattern.expression.parenthesized', 'parenthesized'>,
 			pattern_expression_parenthesized$Slots
 	  >
-	| RustMap['nodes']['pattern.expression.parenthesized']
+	| NodeInput<RustMap, 'pattern.expression.parenthesized'>
 	| ArmInput<BuildInput<RustMap, 'pattern.expression.reference'>, pattern_expression_reference$Slots>
 	| ArmInput<TailInput<RustMap, 'pattern.expression.reference', 'reference'>, pattern_expression_reference$Slots>
-	| RustMap['nodes']['pattern.expression.reference']
+	| NodeInput<RustMap, 'pattern.expression.reference'>
 	| ArmInput<BuildInput<RustMap, 'pattern.statement.block.const'>, pattern_statement_block_const$Slots>
 	| ArmInput<TailInput<RustMap, 'pattern.statement.block.const', 'const'>, pattern_statement_block_const$Slots>
-	| RustMap['nodes']['pattern.statement.block.const'];
-type _I69 = PathInput<RustMap, 'identifier.label'> | RustMap['nodes']['identifier.label'];
+	| NodeInput<RustMap, 'pattern.statement.block.const'>;
+type _I69 = PathInput<RustMap, 'identifier.label'> | NodeInput<RustMap, 'identifier.label'>;
 type _I70 =
 	| ArmInput<BuildInput<RustMap, 'statement.block', 'block'>, statement_block$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.block', 'block', 'block'>, statement_block$Slots>
-	| RustMap['nodes']['statement.block']
+	| NodeInput<RustMap, 'statement.block'>
 	| ArmInput<BuildInput<RustMap, 'statement.if'>, statement_if$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.if', 'if'>, statement_if$Slots>
-	| RustMap['nodes']['statement.if'];
+	| NodeInput<RustMap, 'statement.if'>;
 type _I71 =
 	| ArmInput<
 			PathInput<RustMap, 'clause.case.match', never, 'last_match_arm' | 'match_arm_block' | 'match_arm_expression'>,
@@ -7805,21 +7809,21 @@ type _I71 =
 			PathInput<RustMap, 'clause.case.match', never, 'last_match_arm' | 'match_arm_block' | 'match_arm_expression'>,
 			clause_case_match$295$Slots
 	  >
-	| RustMap['nodes']['clause.case.match'];
+	| NodeInput<RustMap, 'clause.case.match'>;
 type _I72 =
 	| Text<RustMap, 'identifier.simple'>
 	| ArmInput<BuildInput<RustMap, 'clause.bounds.higher_ranked'>, clause_bounds_higher_ranked$Slots>
 	| ArmInput<TailInput<RustMap, 'clause.bounds.higher_ranked', 'higher_ranked'>, clause_bounds_higher_ranked$Slots>
-	| RustMap['nodes']['clause.bounds.higher_ranked']
+	| NodeInput<RustMap, 'clause.bounds.higher_ranked'>
 	| ArmInput<BuildInput<RustMap, 'clause.bounds.removed'>, clause_bounds_removed$Slots>
 	| ArmInput<TailInput<RustMap, 'clause.bounds.removed', 'removed'>, clause_bounds_removed$Slots>
-	| RustMap['nodes']['clause.bounds.removed']
+	| NodeInput<RustMap, 'clause.bounds.removed'>
 	| BuildInput<RustMap, 'clause.bounds.use'>
 	| TailInput<RustMap, 'clause.bounds.use', 'use'>
-	| RustMap['nodes']['clause.bounds.use']
+	| NodeInput<RustMap, 'clause.bounds.use'>
 	| BuildInput<RustMap, 'identifier.lifetime'>
 	| TailInput<RustMap, 'identifier.lifetime', 'lifetime'>
-	| RustMap['nodes']['identifier.lifetime']
+	| NodeInput<RustMap, 'identifier.lifetime'>
 	| ArmInput<BuildInput<RustMap, 'identifier.qualified', 'scoped_type_identifier'>, identifier_qualified$265$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'identifier.qualified', 'qualified', 'scoped_type_identifier'>,
@@ -7827,16 +7831,16 @@ type _I72 =
 	  >
 	| BuildInput<RustMap, 'identifier.simple'>
 	| TailInput<RustMap, 'identifier.simple', 'simple' | 'identifier'>
-	| RustMap['nodes']['identifier.simple']
+	| NodeInput<RustMap, 'identifier.simple'>
 	| ArmInput<BuildInput<RustMap, 'type.expression.function', 'function_type_trait'>, type_expression_function$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'type.expression.function', 'function', 'function_type_trait'>,
 			type_expression_function$Slots
 	  >
-	| RustMap['nodes']['type.expression.function']
+	| NodeInput<RustMap, 'type.expression.function'>
 	| ArmInput<BuildInput<RustMap, 'type.expression.instantiation'>, type_expression_instantiation$Slots>
 	| ArmInput<TailInput<RustMap, 'type.expression.instantiation', 'instantiation'>, type_expression_instantiation$Slots>
-	| RustMap['nodes']['type.expression.instantiation']
+	| NodeInput<RustMap, 'type.expression.instantiation'>
 	| ArmInput<
 			BuildInput<RustMap, 'type.expression.parenthesized', 'parenthesized_trait_bound'>,
 			type_expression_parenthesized$437$Slots
@@ -7845,7 +7849,7 @@ type _I72 =
 			TailInput<RustMap, 'type.expression.parenthesized', 'parenthesized', 'parenthesized_trait_bound'>,
 			type_expression_parenthesized$437$Slots
 	  >
-	| RustMap['nodes']['type.expression.parenthesized'];
+	| NodeInput<RustMap, 'type.expression.parenthesized'>;
 type _I73 =
 	| '!'
 	| '()'
@@ -7897,10 +7901,10 @@ type _I73 =
 			TailInput<RustMap, 'declaration.parameter', 'parameter', 'attributed_parameter$449' | 'parameter'>,
 			declaration_parameter$449$Slots
 	  >
-	| RustMap['nodes']['declaration.parameter']
+	| NodeInput<RustMap, 'declaration.parameter'>
 	| ArmInput<BuildInput<RustMap, 'declaration.parameter.variadic'>, declaration_parameter_variadic$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.parameter.variadic', 'variadic'>, declaration_parameter_variadic$Slots>
-	| RustMap['nodes']['declaration.parameter.variadic']
+	| NodeInput<RustMap, 'declaration.parameter.variadic'>
 	| ArmInput<BuildInput<RustMap, 'identifier.qualified', 'scoped_type_identifier'>, identifier_qualified$265$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'identifier.qualified', 'qualified', 'scoped_type_identifier'>,
@@ -7908,40 +7912,40 @@ type _I73 =
 	  >
 	| BuildInput<RustMap, 'identifier.simple'>
 	| TailInput<RustMap, 'identifier.simple', 'simple' | 'identifier'>
-	| RustMap['nodes']['identifier.simple']
+	| NodeInput<RustMap, 'identifier.simple'>
 	| ArmInput<BuildInput<RustMap, 'type.abstract'>, type_abstract$Slots>
 	| ArmInput<TailInput<RustMap, 'type.abstract', 'abstract'>, type_abstract$Slots>
-	| RustMap['nodes']['type.abstract']
+	| NodeInput<RustMap, 'type.abstract'>
 	| ArmInput<BuildInput<RustMap, 'type.dynamic'>, type_dynamic$Slots>
 	| ArmInput<TailInput<RustMap, 'type.dynamic', 'dynamic'>, type_dynamic$Slots>
-	| RustMap['nodes']['type.dynamic']
+	| NodeInput<RustMap, 'type.dynamic'>
 	| ArmInput<BuildInput<RustMap, 'type.dynamic.bare'>, type_dynamic_bare$Slots>
 	| ArmInput<TailInput<RustMap, 'type.dynamic.bare', 'bare'>, type_dynamic_bare$Slots>
-	| RustMap['nodes']['type.dynamic.bare']
+	| NodeInput<RustMap, 'type.dynamic.bare'>
 	| ArmInput<BuildInput<RustMap, 'type.expression.call.macro'>, type_expression_call_macro$Slots>
 	| ArmInput<TailInput<RustMap, 'type.expression.call.macro', 'macro'>, type_expression_call_macro$Slots>
-	| RustMap['nodes']['type.expression.call.macro']
+	| NodeInput<RustMap, 'type.expression.call.macro'>
 	| ArmInput<BuildInput<RustMap, 'type.expression.collection.list'>, type_expression_collection_list$Slots>
 	| ArmInput<TailInput<RustMap, 'type.expression.collection.list', 'list'>, type_expression_collection_list$Slots>
-	| RustMap['nodes']['type.expression.collection.list']
+	| NodeInput<RustMap, 'type.expression.collection.list'>
 	| ArmInput<BuildInput<RustMap, 'type.expression.collection.list.sized'>, type_expression_collection_list_sized$Slots>
 	| ArmInput<
 			TailInput<RustMap, 'type.expression.collection.list.sized', 'sized'>,
 			type_expression_collection_list_sized$Slots
 	  >
-	| RustMap['nodes']['type.expression.collection.list.sized']
+	| NodeInput<RustMap, 'type.expression.collection.list.sized'>
 	| ArmInput<BuildInput<RustMap, 'type.expression.collection.tuple'>, type_expression_collection_tuple$Slots>
 	| ArmInput<TailInput<RustMap, 'type.expression.collection.tuple', 'tuple'>, type_expression_collection_tuple$Slots>
-	| RustMap['nodes']['type.expression.collection.tuple']
+	| NodeInput<RustMap, 'type.expression.collection.tuple'>
 	| ArmInput<BuildInput<RustMap, 'type.expression.function'>, type_expression_function$Slots>
 	| ArmInput<TailInput<RustMap, 'type.expression.function', 'function'>, type_expression_function$Slots>
-	| RustMap['nodes']['type.expression.function']
+	| NodeInput<RustMap, 'type.expression.function'>
 	| ArmInput<BuildInput<RustMap, 'type.expression.function.extern'>, type_expression_function_extern$Slots>
 	| ArmInput<TailInput<RustMap, 'type.expression.function.extern', 'extern'>, type_expression_function_extern$Slots>
-	| RustMap['nodes']['type.expression.function.extern']
+	| NodeInput<RustMap, 'type.expression.function.extern'>
 	| ArmInput<BuildInput<RustMap, 'type.expression.instantiation'>, type_expression_instantiation$Slots>
 	| ArmInput<TailInput<RustMap, 'type.expression.instantiation', 'instantiation'>, type_expression_instantiation$Slots>
-	| RustMap['nodes']['type.expression.instantiation']
+	| NodeInput<RustMap, 'type.expression.instantiation'>
 	| ArmInput<
 			BuildInput<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>,
 			type_expression_parenthesized$365$Slots
@@ -7950,13 +7954,13 @@ type _I73 =
 			TailInput<RustMap, 'type.expression.parenthesized', 'parenthesized', 'parenthesized_type'>,
 			type_expression_parenthesized$365$Slots
 	  >
-	| RustMap['nodes']['type.expression.parenthesized']
+	| NodeInput<RustMap, 'type.expression.parenthesized'>
 	| ArmInput<BuildInput<RustMap, 'type.expression.reference'>, type_expression_reference$Slots>
 	| ArmInput<TailInput<RustMap, 'type.expression.reference', 'reference'>, type_expression_reference$Slots>
-	| RustMap['nodes']['type.expression.reference']
+	| NodeInput<RustMap, 'type.expression.reference'>
 	| ArmInput<BuildInput<RustMap, 'type.expression.reference.raw'>, type_expression_reference_raw$Slots>
 	| ArmInput<TailInput<RustMap, 'type.expression.reference.raw', 'raw'>, type_expression_reference_raw$Slots>
-	| RustMap['nodes']['type.expression.reference.raw'];
+	| NodeInput<RustMap, 'type.expression.reference.raw'>;
 type _I74 =
 	| Text<RustMap, 'identifier.simple'>
 	| ArmInput<
@@ -7969,7 +7973,7 @@ type _I74 =
 	  >
 	| BuildInput<RustMap, 'identifier.simple'>
 	| TailInput<RustMap, 'identifier.simple', 'simple' | 'identifier'>
-	| RustMap['nodes']['identifier.simple'];
+	| NodeInput<RustMap, 'identifier.simple'>;
 type _I75 =
 	| '!'
 	| '()'
@@ -8011,22 +8015,23 @@ type _I75 =
 	  >
 	| BuildInput<RustMap, 'identifier.simple'>
 	| TailInput<RustMap, 'identifier.simple', 'simple' | 'identifier'>
-	| RustMap['nodes']['identifier.simple']
+	| NodeInput<RustMap, 'identifier.simple'>
 	| ArmInput<BuildInput<RustMap, 'type.dynamic.bare'>, type_dynamic_bare$Slots>
 	| ArmInput<TailInput<RustMap, 'type.dynamic.bare', 'bare'>, type_dynamic_bare$Slots>
-	| RustMap['nodes']['type.dynamic.bare']
+	| NodeInput<RustMap, 'type.dynamic.bare'>
 	| ArmInput<BuildInput<RustMap, 'type.expression.function'>, type_expression_function$Slots>
 	| ArmInput<TailInput<RustMap, 'type.expression.function', 'function'>, type_expression_function$Slots>
-	| RustMap['nodes']['type.expression.function']
+	| NodeInput<RustMap, 'type.expression.function'>
 	| ArmInput<BuildInput<RustMap, 'type.expression.instantiation'>, type_expression_instantiation$Slots>
 	| ArmInput<TailInput<RustMap, 'type.expression.instantiation', 'instantiation'>, type_expression_instantiation$Slots>
-	| RustMap['nodes']['type.expression.instantiation'];
+	| NodeInput<RustMap, 'type.expression.instantiation'>;
 type argument$Slots = {
 	readonly attributes: argument$433_attributes$Item;
 	readonly value: argument$433_value$Item;
 };
 type attribute$Slots = {
 	readonly path: attribute$195_path$Item;
+	readonly tokens: attribute$195_tokens$Item;
 	readonly value: attribute$195_value$Item;
 };
 type clause_bounds_higher_ranked$Slots = {
@@ -9413,6 +9418,7 @@ type expression_call$Slots = {
 	readonly typeArguments: expression_call$276_typeArguments$item$Item;
 };
 type expression_call_macro$Slots = {
+	readonly arguments: expression_call_macro$259_arguments$Item;
 	readonly callee: expression_call_macro$259_callee$Item;
 };
 type expression_call_member$Slots = {
@@ -9522,23 +9528,62 @@ type identifier_qualified$264$Slots = {
 type identifier_qualified$265$Slots = {
 	readonly qualifier: identifier_qualified$265_qualifier$Item;
 };
+type literal_character$Slots = {
+	readonly content:
+		| literal_character$147_content$Item
+		| literal_character$149_content$Item
+		| literal_character$150_content$Item
+		| literal_character$151_content$Item
+		| literal_character$152_content$Item;
+};
 type macro_clause_case_match$Slots = {
+	readonly matcher: macro_clause_case_match$184_matcher$Item;
 	readonly transcriber: macro_clause_case_match$184_transcriber$Item;
+};
+type macro_group$Slots = {
+	readonly tokens: macro_group$420_tokens$Item | macro_group$421_tokens$Item | macro_group$422_tokens$Item;
+};
+type macro_group_brace$Slots = {
+	readonly tokens: macro_group_brace$422_tokens$Item;
+};
+type macro_group_bracket$Slots = {
+	readonly tokens: macro_group_bracket$421_tokens$Item;
+};
+type macro_group_paren$Slots = {
+	readonly tokens: macro_group_paren$420_tokens$Item;
+};
+type macro_repetition_one_or_more$188$Slots = {
+	readonly tokens: macro_repetition_one_or_more$188_tokens$Item;
 };
 type macro_repetition_one_or_more$191$Slots = {
 	readonly tokens: macro_repetition_one_or_more$191_tokens$Item;
 };
+type macro_repetition_zero_or_more$188$Slots = {
+	readonly tokens: macro_repetition_zero_or_more$188_tokens$Item;
+};
 type macro_repetition_zero_or_more$191$Slots = {
 	readonly tokens: macro_repetition_zero_or_more$191_tokens$Item;
+};
+type macro_repetition_zero_or_one$188$Slots = {
+	readonly tokens: macro_repetition_zero_or_one$188_tokens$Item;
 };
 type macro_repetition_zero_or_one$191$Slots = {
 	readonly tokens: macro_repetition_zero_or_one$191_tokens$Item;
 };
+type macro_token_tree_brace$416$Slots = {
+	readonly tokens: macro_token_tree_brace$416_tokens$Item;
+};
 type macro_token_tree_brace$419$Slots = {
 	readonly tokens: macro_token_tree_brace$419_tokens$Item;
 };
+type macro_token_tree_bracket$415$Slots = {
+	readonly tokens: macro_token_tree_bracket$415_tokens$Item;
+};
 type macro_token_tree_bracket$418$Slots = {
 	readonly tokens: macro_token_tree_bracket$418_tokens$Item;
+};
+type macro_token_tree_paren$414$Slots = {
+	readonly tokens: macro_token_tree_paren$414_tokens$Item;
 };
 type macro_token_tree_paren$417$Slots = {
 	readonly tokens: macro_token_tree_paren$417_tokens$Item;
@@ -9564,6 +9609,7 @@ type pattern_expression_call_construct$Slots = {
 	readonly type: pattern_expression_call_construct$318_type$Item | pattern_expression_call_construct$319_type$Item;
 };
 type pattern_expression_call_macro$Slots = {
+	readonly arguments: pattern_expression_call_macro$501_arguments$Item;
 	readonly callee: pattern_expression_call_macro$501_callee$Item;
 };
 type pattern_expression_collection_list$Slots = {
@@ -9684,6 +9730,7 @@ type type_dynamic_bare$Slots = {
 	readonly bounds: type_dynamic_bare$248_bounds$Item;
 };
 type type_expression_call_macro$Slots = {
+	readonly arguments: type_expression_call_macro$502_arguments$Item;
 	readonly callee: type_expression_call_macro$502_callee$Item;
 };
 type type_expression_collection_list$Slots = {
@@ -10176,7 +10223,7 @@ const attribute$195_path = (value: attribute$Slots['path']) => {
 	}
 };
 type attribute$195_tokens$Item = _I3;
-const attribute$195_tokens = (value: attribute$195_tokens$Item) => {
+const attribute$195_tokens = (value: attribute$Slots['tokens']) => {
 	if (typeof value === 'string') {
 		return untexted('attribute.tokens', value);
 	}
@@ -144102,7 +144149,7 @@ const expression_call$276_typeArguments$item = (value: expression_call$Slots['ty
 	}
 };
 type expression_call_macro$259_arguments$Item = _I3;
-const expression_call_macro$259_arguments = (value: expression_call_macro$259_arguments$Item) => {
+const expression_call_macro$259_arguments = (value: expression_call_macro$Slots['arguments']) => {
 	if (typeof value === 'string') {
 		return untexted('expression.call.macro.arguments', value);
 	}
@@ -159907,7 +159954,7 @@ const identifier_qualified$265_qualifier = (value: identifier_qualified$265$Slot
 	}
 };
 type literal_character$147_content$Item = _I55;
-const literal_character$147_content = (value: literal_character$147_content$Item) => {
+const literal_character$147_content = (value: literal_character$Slots['content']) => {
 	if (typeof value === 'string') {
 		return value;
 	}
@@ -159922,7 +159969,7 @@ const literal_character$147_content = (value: literal_character$147_content$Item
 	throw new Error('literal.character.content takes no structure');
 };
 type literal_character$149_content$Item = _I55;
-const literal_character$149_content = (value: literal_character$149_content$Item) => {
+const literal_character$149_content = (value: literal_character$Slots['content']) => {
 	if (typeof value === 'string') return untexted('literal.character.content', value);
 	if (partIs(value, 'literal.string.escape')) {
 		return value.$value;
@@ -159937,7 +159984,7 @@ const literal_character$149_content = (value: literal_character$149_content$Item
 	throw new Error('literal.character.content takes no structure');
 };
 type literal_character$150_content$Item = _I55;
-const literal_character$150_content = (value: literal_character$150_content$Item) => {
+const literal_character$150_content = (value: literal_character$Slots['content']) => {
 	if (typeof value === 'string') return untexted('literal.character.content', value);
 	if (partIs(value, 'literal.string.escape')) {
 		return value.$value;
@@ -159952,7 +159999,7 @@ const literal_character$150_content = (value: literal_character$150_content$Item
 	throw new Error('literal.character.content takes no structure');
 };
 type literal_character$151_content$Item = _I55;
-const literal_character$151_content = (value: literal_character$151_content$Item) => {
+const literal_character$151_content = (value: literal_character$Slots['content']) => {
 	if (typeof value === 'string') return untexted('literal.character.content', value);
 	if (partIs(value, 'literal.string.escape')) {
 		return value.$value;
@@ -159967,7 +160014,7 @@ const literal_character$151_content = (value: literal_character$151_content$Item
 	throw new Error('literal.character.content takes no structure');
 };
 type literal_character$152_content$Item = _I55;
-const literal_character$152_content = (value: literal_character$152_content$Item) => {
+const literal_character$152_content = (value: literal_character$Slots['content']) => {
 	if (typeof value === 'string') return untexted('literal.character.content', value);
 	if (partIs(value, 'literal.string.escape')) {
 		return value.$value;
@@ -160203,7 +160250,7 @@ type macro_clause_case_match$184_matcher$Item =
 	| RustMap['narrowings']['macro.clause.case.match']['matcher']['macro.token_tree.brace']
 	| RustMap['narrowings']['macro.clause.case.match']['matcher']['macro.token_tree.bracket']
 	| RustMap['narrowings']['macro.clause.case.match']['matcher']['macro.token_tree.paren'];
-const macro_clause_case_match$184_matcher = (value: macro_clause_case_match$184_matcher$Item) => {
+const macro_clause_case_match$184_matcher = (value: macro_clause_case_match$Slots['matcher']) => {
 	if (typeof value === 'string') {
 		return untexted('macro.clause.case.match.matcher', value);
 	}
@@ -160261,7 +160308,7 @@ const macro_clause_case_match$184_transcriber = (value: macro_clause_case_match$
 	}
 };
 type macro_group$420_tokens$Item = _I61;
-const macro_group$420_tokens = (value: macro_group$420_tokens$Item) => {
+const macro_group$420_tokens = (value: macro_group$Slots['tokens']) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case '$':
@@ -160687,7 +160734,7 @@ const macro_group$420_tokens = (value: macro_group$420_tokens$Item) => {
 	}
 };
 type macro_group$421_tokens$Item = _I61;
-const macro_group$421_tokens = (value: macro_group$421_tokens$Item) => {
+const macro_group$421_tokens = (value: macro_group$Slots['tokens']) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case '$':
@@ -161113,7 +161160,7 @@ const macro_group$421_tokens = (value: macro_group$421_tokens$Item) => {
 	}
 };
 type macro_group$422_tokens$Item = _I61;
-const macro_group$422_tokens = (value: macro_group$422_tokens$Item) => {
+const macro_group$422_tokens = (value: macro_group$Slots['tokens']) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case '$':
@@ -161539,7 +161586,7 @@ const macro_group$422_tokens = (value: macro_group$422_tokens$Item) => {
 	}
 };
 type macro_group_brace$422_tokens$Item = _I61;
-const macro_group_brace$422_tokens = (value: macro_group_brace$422_tokens$Item) => {
+const macro_group_brace$422_tokens = (value: macro_group_brace$Slots['tokens']) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case '$':
@@ -161965,7 +162012,7 @@ const macro_group_brace$422_tokens = (value: macro_group_brace$422_tokens$Item) 
 	}
 };
 type macro_group_bracket$421_tokens$Item = _I61;
-const macro_group_bracket$421_tokens = (value: macro_group_bracket$421_tokens$Item) => {
+const macro_group_bracket$421_tokens = (value: macro_group_bracket$Slots['tokens']) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case '$':
@@ -162391,7 +162438,7 @@ const macro_group_bracket$421_tokens = (value: macro_group_bracket$421_tokens$It
 	}
 };
 type macro_group_paren$420_tokens$Item = _I61;
-const macro_group_paren$420_tokens = (value: macro_group_paren$420_tokens$Item) => {
+const macro_group_paren$420_tokens = (value: macro_group_paren$Slots['tokens']) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case '$':
@@ -163181,7 +163228,7 @@ type macro_repetition_one_or_more$188_tokens$Item =
 	| RustMap['narrowings']['macro.repetition.one_or_more']['tokens']['macro.token_tree.brace']
 	| RustMap['narrowings']['macro.repetition.one_or_more']['tokens']['macro.token_tree.bracket']
 	| RustMap['narrowings']['macro.repetition.one_or_more']['tokens']['macro.token_tree.paren'];
-const macro_repetition_one_or_more$188_tokens = (value: macro_repetition_one_or_more$188_tokens$Item) => {
+const macro_repetition_one_or_more$188_tokens = (value: macro_repetition_one_or_more$188$Slots['tokens']) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case '!':
@@ -164138,7 +164185,7 @@ type macro_repetition_zero_or_more$188_tokens$Item =
 	| RustMap['narrowings']['macro.repetition.zero_or_more']['tokens']['macro.token_tree.brace']
 	| RustMap['narrowings']['macro.repetition.zero_or_more']['tokens']['macro.token_tree.bracket']
 	| RustMap['narrowings']['macro.repetition.zero_or_more']['tokens']['macro.token_tree.paren'];
-const macro_repetition_zero_or_more$188_tokens = (value: macro_repetition_zero_or_more$188_tokens$Item) => {
+const macro_repetition_zero_or_more$188_tokens = (value: macro_repetition_zero_or_more$188$Slots['tokens']) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case '!':
@@ -165095,7 +165142,7 @@ type macro_repetition_zero_or_one$188_tokens$Item =
 	| RustMap['narrowings']['macro.repetition.zero_or_one']['tokens']['macro.token_tree.brace']
 	| RustMap['narrowings']['macro.repetition.zero_or_one']['tokens']['macro.token_tree.bracket']
 	| RustMap['narrowings']['macro.repetition.zero_or_one']['tokens']['macro.token_tree.paren'];
-const macro_repetition_zero_or_one$188_tokens = (value: macro_repetition_zero_or_one$188_tokens$Item) => {
+const macro_repetition_zero_or_one$188_tokens = (value: macro_repetition_zero_or_one$188$Slots['tokens']) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case '!':
@@ -166036,7 +166083,7 @@ type macro_token_tree_brace$416_tokens$Item =
 	| RustMap['narrowings']['macro.token_tree.brace']['tokens']['macro.token_tree.brace']
 	| RustMap['narrowings']['macro.token_tree.brace']['tokens']['macro.token_tree.bracket']
 	| RustMap['narrowings']['macro.token_tree.brace']['tokens']['macro.token_tree.paren'];
-const macro_token_tree_brace$416_tokens = (value: macro_token_tree_brace$416_tokens$Item) => {
+const macro_token_tree_brace$416_tokens = (value: macro_token_tree_brace$416$Slots['tokens']) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case '!':
@@ -166961,7 +167008,7 @@ type macro_token_tree_bracket$415_tokens$Item =
 	| RustMap['narrowings']['macro.token_tree.bracket']['tokens']['macro.token_tree.brace']
 	| RustMap['narrowings']['macro.token_tree.bracket']['tokens']['macro.token_tree.bracket']
 	| RustMap['narrowings']['macro.token_tree.bracket']['tokens']['macro.token_tree.paren'];
-const macro_token_tree_bracket$415_tokens = (value: macro_token_tree_bracket$415_tokens$Item) => {
+const macro_token_tree_bracket$415_tokens = (value: macro_token_tree_bracket$415$Slots['tokens']) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case '!':
@@ -167886,7 +167933,7 @@ type macro_token_tree_paren$414_tokens$Item =
 	| RustMap['narrowings']['macro.token_tree.paren']['tokens']['macro.token_tree.brace']
 	| RustMap['narrowings']['macro.token_tree.paren']['tokens']['macro.token_tree.bracket']
 	| RustMap['narrowings']['macro.token_tree.paren']['tokens']['macro.token_tree.paren'];
-const macro_token_tree_paren$414_tokens = (value: macro_token_tree_paren$414_tokens$Item) => {
+const macro_token_tree_paren$414_tokens = (value: macro_token_tree_paren$414$Slots['tokens']) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case '!':
@@ -170154,7 +170201,7 @@ const pattern_expression_call_construct$319_type = (value: pattern_expression_ca
 	}
 };
 type pattern_expression_call_macro$501_arguments$Item = _I3;
-const pattern_expression_call_macro$501_arguments = (value: pattern_expression_call_macro$501_arguments$Item) => {
+const pattern_expression_call_macro$501_arguments = (value: pattern_expression_call_macro$Slots['arguments']) => {
 	if (typeof value === 'string') {
 		return untexted('pattern.expression.call.macro.arguments', value);
 	}
@@ -188592,7 +188639,7 @@ const type_dynamic_bare$248_bounds = (value: type_dynamic_bare$Slots['bounds']) 
 	}
 };
 type type_expression_call_macro$502_arguments$Item = _I3;
-const type_expression_call_macro$502_arguments = (value: type_expression_call_macro$502_arguments$Item) => {
+const type_expression_call_macro$502_arguments = (value: type_expression_call_macro$Slots['arguments']) => {
 	if (typeof value === 'string') {
 		return untexted('type.expression.call.macro.arguments', value);
 	}
@@ -209864,7 +209911,7 @@ const literal_boolean_true$118 = (input: PathInput<RustMap, 'literal.boolean.tru
 	return 118;
 };
 const literal_character$147 = (
-	input: PathInput<RustMap, 'literal.character', 'character'>
+	input: ArmInput<PathInput<RustMap, 'literal.character', 'character'>, literal_character$Slots>
 ): ReturnType<typeof b.charLiteralPlain> => {
 	refuseUnheld('literal.character', input, ['content'], ['byte']);
 	return b.charLiteralPlain({
@@ -209874,7 +209921,7 @@ const literal_character$147 = (
 	});
 };
 const literal_character$148 = (
-	input: PathInput<RustMap, 'literal.character', 'character'>
+	input: ArmInput<PathInput<RustMap, 'literal.character', 'character'>, literal_character$Slots>
 ): ReturnType<typeof b.charLiteral.empty> => {
 	refuseUnheld('literal.character', input, ['$value']);
 	const text = statedTextOf(input);
@@ -209882,7 +209929,7 @@ const literal_character$148 = (
 	return b.charLiteral.empty(text);
 };
 const literal_character$149 = (
-	input: PathInput<RustMap, 'literal.character', 'character'>
+	input: ArmInput<PathInput<RustMap, 'literal.character', 'character'>, literal_character$Slots>
 ): ReturnType<typeof b.charLiteralEscapedSimple> => {
 	refuseUnheld('literal.character', input, ['content'], ['byte']);
 	return b.charLiteralEscapedSimple({
@@ -209892,7 +209939,7 @@ const literal_character$149 = (
 	});
 };
 const literal_character$150 = (
-	input: PathInput<RustMap, 'literal.character', 'character'>
+	input: ArmInput<PathInput<RustMap, 'literal.character', 'character'>, literal_character$Slots>
 ): ReturnType<typeof b.charLiteralEscapedUnicodeFixed> => {
 	refuseUnheld('literal.character', input, ['content'], ['byte']);
 	return b.charLiteralEscapedUnicodeFixed({
@@ -209902,7 +209949,7 @@ const literal_character$150 = (
 	});
 };
 const literal_character$151 = (
-	input: PathInput<RustMap, 'literal.character', 'character'>
+	input: ArmInput<PathInput<RustMap, 'literal.character', 'character'>, literal_character$Slots>
 ): ReturnType<typeof b.charLiteralEscapedUnicodeBraced> => {
 	refuseUnheld('literal.character', input, ['content'], ['byte']);
 	return b.charLiteralEscapedUnicodeBraced({
@@ -209912,7 +209959,7 @@ const literal_character$151 = (
 	});
 };
 const literal_character$152 = (
-	input: PathInput<RustMap, 'literal.character', 'character'>
+	input: ArmInput<PathInput<RustMap, 'literal.character', 'character'>, literal_character$Slots>
 ): ReturnType<typeof b.charLiteralEscapedHex> => {
 	refuseUnheld('literal.character', input, ['content'], ['byte']);
 	return b.charLiteralEscapedHex({
@@ -210064,32 +210111,38 @@ const macro_clause_case_match$184 = (
 		transcriber: macro_clause_case_match$184_transcriber(input.transcriber)
 	});
 };
-const macro_group$420 = (input: PathInput<RustMap, 'macro.group'>): ReturnType<typeof b.delimTokenTreeParen> => {
+const macro_group$420 = (
+	input: ArmInput<PathInput<RustMap, 'macro.group'>, macro_group$Slots>
+): ReturnType<typeof b.delimTokenTreeParen> => {
 	refuseUnheld('macro.group', input, ['tokens']);
 	return b.delimTokenTreeParen(...(input.tokens ?? []).map(macro_group$420_tokens));
 };
-const macro_group$421 = (input: PathInput<RustMap, 'macro.group'>): ReturnType<typeof b.delimTokenTreeBracket> => {
+const macro_group$421 = (
+	input: ArmInput<PathInput<RustMap, 'macro.group'>, macro_group$Slots>
+): ReturnType<typeof b.delimTokenTreeBracket> => {
 	refuseUnheld('macro.group', input, ['tokens']);
 	return b.delimTokenTreeBracket(...(input.tokens ?? []).map(macro_group$421_tokens));
 };
-const macro_group$422 = (input: PathInput<RustMap, 'macro.group'>): ReturnType<typeof b.delimTokenTreeBrace> => {
+const macro_group$422 = (
+	input: ArmInput<PathInput<RustMap, 'macro.group'>, macro_group$Slots>
+): ReturnType<typeof b.delimTokenTreeBrace> => {
 	refuseUnheld('macro.group', input, ['tokens']);
 	return b.delimTokenTreeBrace(...(input.tokens ?? []).map(macro_group$422_tokens));
 };
 const macro_group_brace$422 = (
-	input: PathInput<RustMap, 'macro.group.brace', 'brace'>
+	input: ArmInput<PathInput<RustMap, 'macro.group.brace', 'brace'>, macro_group_brace$Slots>
 ): ReturnType<typeof b.delimTokenTreeBrace> => {
 	refuseUnheld('macro.group.brace', input, ['tokens']);
 	return b.delimTokenTreeBrace(...(input.tokens ?? []).map(macro_group_brace$422_tokens));
 };
 const macro_group_bracket$421 = (
-	input: PathInput<RustMap, 'macro.group.bracket', 'bracket'>
+	input: ArmInput<PathInput<RustMap, 'macro.group.bracket', 'bracket'>, macro_group_bracket$Slots>
 ): ReturnType<typeof b.delimTokenTreeBracket> => {
 	refuseUnheld('macro.group.bracket', input, ['tokens']);
 	return b.delimTokenTreeBracket(...(input.tokens ?? []).map(macro_group_bracket$421_tokens));
 };
 const macro_group_paren$420 = (
-	input: PathInput<RustMap, 'macro.group.paren', 'paren'>
+	input: ArmInput<PathInput<RustMap, 'macro.group.paren', 'paren'>, macro_group_paren$Slots>
 ): ReturnType<typeof b.delimTokenTreeParen> => {
 	refuseUnheld('macro.group.paren', input, ['tokens']);
 	return b.delimTokenTreeParen(...(input.tokens ?? []).map(macro_group_paren$420_tokens));
@@ -210198,7 +210251,10 @@ const macro_identifier_metavariable_visibility$187 = (
 	return b.tokenBindingPattern({ name: macro_identifier_metavariable_visibility$187_name(input.name), fragment: 26 });
 };
 const macro_repetition_one_or_more$188 = (
-	input: PathInput<RustMap, 'macro.repetition.one_or_more', 'one_or_more'>
+	input: ArmInput<
+		PathInput<RustMap, 'macro.repetition.one_or_more', 'one_or_more'>,
+		macro_repetition_one_or_more$188$Slots
+	>
 ): ReturnType<typeof b.tokenRepetitionPattern> => {
 	refuseUnheld('macro.repetition.one_or_more', input, ['separator', 'tokens']);
 	return b.tokenRepetitionPattern({
@@ -210221,7 +210277,10 @@ const macro_repetition_one_or_more$191 = (
 	});
 };
 const macro_repetition_zero_or_more$188 = (
-	input: PathInput<RustMap, 'macro.repetition.zero_or_more', 'zero_or_more'>
+	input: ArmInput<
+		PathInput<RustMap, 'macro.repetition.zero_or_more', 'zero_or_more'>,
+		macro_repetition_zero_or_more$188$Slots
+	>
 ): ReturnType<typeof b.tokenRepetitionPattern> => {
 	refuseUnheld('macro.repetition.zero_or_more', input, ['separator', 'tokens']);
 	return b.tokenRepetitionPattern({
@@ -210244,7 +210303,10 @@ const macro_repetition_zero_or_more$191 = (
 	});
 };
 const macro_repetition_zero_or_one$188 = (
-	input: PathInput<RustMap, 'macro.repetition.zero_or_one', 'zero_or_one'>
+	input: ArmInput<
+		PathInput<RustMap, 'macro.repetition.zero_or_one', 'zero_or_one'>,
+		macro_repetition_zero_or_one$188$Slots
+	>
 ): ReturnType<typeof b.tokenRepetitionPattern> => {
 	refuseUnheld('macro.repetition.zero_or_one', input, ['separator', 'tokens']);
 	return b.tokenRepetitionPattern({
@@ -210267,7 +210329,7 @@ const macro_repetition_zero_or_one$191 = (
 	});
 };
 const macro_token_tree_brace$416 = (
-	input: PathInput<RustMap, 'macro.token_tree.brace', 'brace'>
+	input: ArmInput<PathInput<RustMap, 'macro.token_tree.brace', 'brace'>, macro_token_tree_brace$416$Slots>
 ): SupertypeSurface<TokenTreePatternBrace, BoundByKindId> => {
 	refuseUnheld('macro.token_tree.brace', input, ['tokens']);
 	return b.braceTokenTreeMacro(...(input.tokens ?? []).map(macro_token_tree_brace$416_tokens));
@@ -210279,7 +210341,7 @@ const macro_token_tree_brace$419 = (
 	return b.braceTokenTreeMacro(...(input.tokens ?? []).map(macro_token_tree_brace$419_tokens));
 };
 const macro_token_tree_bracket$415 = (
-	input: PathInput<RustMap, 'macro.token_tree.bracket', 'bracket'>
+	input: ArmInput<PathInput<RustMap, 'macro.token_tree.bracket', 'bracket'>, macro_token_tree_bracket$415$Slots>
 ): SupertypeSurface<TokenTreePatternBracket, BoundByKindId> => {
 	refuseUnheld('macro.token_tree.bracket', input, ['tokens']);
 	return b.bracketTokenTreeMacro(...(input.tokens ?? []).map(macro_token_tree_bracket$415_tokens));
@@ -210291,7 +210353,7 @@ const macro_token_tree_bracket$418 = (
 	return b.bracketTokenTreeMacro(...(input.tokens ?? []).map(macro_token_tree_bracket$418_tokens));
 };
 const macro_token_tree_paren$414 = (
-	input: PathInput<RustMap, 'macro.token_tree.paren', 'paren'>
+	input: ArmInput<PathInput<RustMap, 'macro.token_tree.paren', 'paren'>, macro_token_tree_paren$414$Slots>
 ): SupertypeSurface<TokenTreePatternParen, BoundByKindId> => {
 	refuseUnheld('macro.token_tree.paren', input, ['tokens']);
 	return b.parenTokenTreeMacro(...(input.tokens ?? []).map(macro_token_tree_paren$414_tokens));
@@ -213579,10 +213641,14 @@ const identifier_receiver = (input: PathInput<RustMap, 'identifier.receiver'>) =
 	return identifier_receiver$128(input);
 };
 counted(identifier_receiver, 1);
-const identifier_simple = (input: PathInput<RustMap, 'identifier.simple'>): ReturnType<typeof b.identifier> => {
+function identifier_simple<const I>(
+	input: StatedInput<I, PathInput<RustMap, 'identifier.simple'>, RustMap, 'identifier.simple'>
+): StatedLeaf<I, ReturnType<typeof b.identifier>>;
+function identifier_simple(input: PathInput<RustMap, 'identifier.simple'>) {
 	refuseOtherPath('identifier.simple', input, true);
 	return identifier_simple$1(input);
-};
+}
+
 counted(identifier_simple, 1);
 const literal_boolean = (input: PathInput<RustMap, 'literal.boolean'>) => {
 	refuseOtherPath('literal.boolean', input);
@@ -213602,7 +213668,7 @@ const literal_boolean_true = (input: PathInput<RustMap, 'literal.boolean.true'>)
 };
 counted(literal_boolean_true, 1);
 const literal_character = (
-	input: PathInput<RustMap, 'literal.character'>
+	input: ArmInput<PathInput<RustMap, 'literal.character'>, literal_character$Slots>
 ):
 	| ReturnType<typeof b.charLiteralPlain>
 	| ReturnType<typeof b.charLiteralEscapedHex>
@@ -213757,7 +213823,7 @@ const macro_clause_case_match = (
 };
 counted(macro_clause_case_match, 1);
 const macro_group = (
-	input: PathInput<RustMap, 'macro.group'>
+	input: ArmInput<PathInput<RustMap, 'macro.group'>, macro_group$Slots>
 ):
 	| ReturnType<typeof b.delimTokenTreeParen>
 	| ReturnType<typeof b.delimTokenTreeBrace>
@@ -213945,21 +214011,21 @@ const macro_group = (
 };
 counted(macro_group, 1);
 const macro_group_brace = (
-	input: PathInput<RustMap, 'macro.group.brace'>
+	input: ArmInput<PathInput<RustMap, 'macro.group.brace'>, macro_group_brace$Slots>
 ): ReturnType<typeof b.delimTokenTreeBrace> => {
 	refuseOtherPath('macro.group.brace', input);
 	return macro_group_brace$422(input);
 };
 counted(macro_group_brace, 1);
 const macro_group_bracket = (
-	input: PathInput<RustMap, 'macro.group.bracket'>
+	input: ArmInput<PathInput<RustMap, 'macro.group.bracket'>, macro_group_bracket$Slots>
 ): ReturnType<typeof b.delimTokenTreeBracket> => {
 	refuseOtherPath('macro.group.bracket', input);
 	return macro_group_bracket$421(input);
 };
 counted(macro_group_bracket, 1);
 const macro_group_paren = (
-	input: PathInput<RustMap, 'macro.group.paren'>
+	input: ArmInput<PathInput<RustMap, 'macro.group.paren'>, macro_group_paren$Slots>
 ): ReturnType<typeof b.delimTokenTreeParen> => {
 	refuseOtherPath('macro.group.paren', input);
 	return macro_group_paren$420(input);
@@ -214584,15 +214650,7 @@ const type_primitive_string = (input: PathInput<RustMap, 'type.primitive.string'
 	return type_primitive_string$76(input);
 };
 counted(type_primitive_string, 1);
-type identifier$Name =
-	| string
-	| Extract<
-			RustMap['nodes']['identifier.simple'],
-			{
-				readonly $type: unknown;
-			}
-	  >
-	| ReturnType<typeof identifier_simple>;
+type identifier$Name = string | NodeInput<RustMap, 'identifier.simple'>;
 function identifier<A extends SeveralNames<identifier$Name>>(
 	...names: A &
 		RefuseNames<
@@ -214620,7 +214678,7 @@ function identifier<A extends NamesFromText<identifier$Name>>(
 function identifier<const I>(
 	input: StatedInput<I, PathInput<RustMap, 'identifier'>, RustMap, 'identifier'>,
 	...none: never[]
-): ReturnType<typeof identifier_simple>;
+): StatedLeaf<I, ReturnType<typeof identifier_simple>>;
 function identifier(input: PathInput<RustMap, 'identifier'> | identifier$Name, ...more: any[]) {
 	if (more.length > 0)
 		return nameOfParts('identifier', [input, ...more], [1, 129, 130, 504], (qualifier, name) =>
@@ -215841,7 +215899,7 @@ export const portableBuild = {
 		lifetime: identifier_lifetime as StatedBuild<typeof identifier_lifetime, RustMap, 'identifier.lifetime'>,
 		qualified: identifier_qualified,
 		receiver: identifier_receiver,
-		simple: identifier_simple as StatedBuild<typeof identifier_simple, RustMap, 'identifier.simple'>
+		simple: identifier_simple
 	}),
 	literal: {
 		boolean: Object.assign(literal_boolean, { false: literal_boolean_false, true: literal_boolean_true }),

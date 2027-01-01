@@ -1516,7 +1516,7 @@ describe('the pinned child emits a portable build module', () => {
 		expect(diagnostics).toEqual([]);
 		expect(text).toContain("case 'identifier.qualified':");
 		expect(text).not.toContain("case 'type.primitive.boolean':");
-		expect(aliasIn(text, 'declaration_parameter$30_type$Item')).toMatch(/Text<TypeScriptMap, 'type\.primitive\.boolean'>.*TypeScriptMap\['nodes'\]\['type\.primitive\.boolean'\]/s);
+		expect(aliasIn(text, 'declaration_parameter$30_type$Item')).toMatch(/Text<TypeScriptMap, 'type\.primitive\.boolean'>.*NodeInput<TypeScriptMap, 'type\.primitive\.boolean'>/s);
 	}, 60_000);
 
 	it("places facts in the container that spells them, at the index and in the spelling $at records, and builds the container at the root when a fact is set or a slot it holds is stated", async () => {

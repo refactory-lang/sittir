@@ -3,10 +3,12 @@ import { ir as b } from '../ir-strict.js';
 import type {
 	ArmInput,
 	BuildInput,
+	NodeInput,
 	PathInput,
 	PathWords,
 	StatedBuild,
 	StatedInput,
+	StatedLeaf,
 	TailInput,
 	Text
 } from '@semmetree/types/vocabulary';
@@ -114,7 +116,7 @@ type _I0 =
 			TailInput<GoMap, 'declaration.variable', 'variable', 'receive_statement_define'>,
 			declaration_variable$302$195$Slots
 	  >
-	| GoMap['nodes']['declaration.variable']
+	| NodeInput<GoMap, 'declaration.variable'>
 	| ArmInput<
 			BuildInput<GoMap, 'expression.assignment', 'receive_statement_assign'>,
 			expression_assignment$301$195$Slots
@@ -123,55 +125,55 @@ type _I0 =
 			TailInput<GoMap, 'expression.assignment', 'assignment', 'receive_statement_assign'>,
 			expression_assignment$301$195$Slots
 	  >
-	| GoMap['nodes']['expression.assignment']
+	| NodeInput<GoMap, 'expression.assignment'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.arithmetic.add'>, expression_binary_arithmetic_add$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.arithmetic.add', 'add'>, expression_binary_arithmetic_add$Slots>
-	| GoMap['nodes']['expression.binary.arithmetic.add']
+	| NodeInput<GoMap, 'expression.binary.arithmetic.add'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.arithmetic.divide'>, expression_binary_arithmetic_divide$Slots>
 	| ArmInput<
 			TailInput<GoMap, 'expression.binary.arithmetic.divide', 'divide'>,
 			expression_binary_arithmetic_divide$Slots
 	  >
-	| GoMap['nodes']['expression.binary.arithmetic.divide']
+	| NodeInput<GoMap, 'expression.binary.arithmetic.divide'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.arithmetic.modulo'>, expression_binary_arithmetic_modulo$Slots>
 	| ArmInput<
 			TailInput<GoMap, 'expression.binary.arithmetic.modulo', 'modulo'>,
 			expression_binary_arithmetic_modulo$Slots
 	  >
-	| GoMap['nodes']['expression.binary.arithmetic.modulo']
+	| NodeInput<GoMap, 'expression.binary.arithmetic.modulo'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.arithmetic.multiply'>, expression_binary_arithmetic_multiply$Slots>
 	| ArmInput<
 			TailInput<GoMap, 'expression.binary.arithmetic.multiply', 'multiply'>,
 			expression_binary_arithmetic_multiply$Slots
 	  >
-	| GoMap['nodes']['expression.binary.arithmetic.multiply']
+	| NodeInput<GoMap, 'expression.binary.arithmetic.multiply'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.arithmetic.subtract'>, expression_binary_arithmetic_subtract$Slots>
 	| ArmInput<
 			TailInput<GoMap, 'expression.binary.arithmetic.subtract', 'subtract'>,
 			expression_binary_arithmetic_subtract$Slots
 	  >
-	| GoMap['nodes']['expression.binary.arithmetic.subtract']
+	| NodeInput<GoMap, 'expression.binary.arithmetic.subtract'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.bitwise.and'>, expression_binary_bitwise_and$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.bitwise.and', 'bitwise.and'>, expression_binary_bitwise_and$Slots>
-	| GoMap['nodes']['expression.binary.bitwise.and']
+	| NodeInput<GoMap, 'expression.binary.bitwise.and'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.bitwise.and_not'>, expression_binary_bitwise_and_not$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.bitwise.and_not', 'and_not'>, expression_binary_bitwise_and_not$Slots>
-	| GoMap['nodes']['expression.binary.bitwise.and_not']
+	| NodeInput<GoMap, 'expression.binary.bitwise.and_not'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.bitwise.or'>, expression_binary_bitwise_or$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.bitwise.or', 'bitwise.or'>, expression_binary_bitwise_or$Slots>
-	| GoMap['nodes']['expression.binary.bitwise.or']
+	| NodeInput<GoMap, 'expression.binary.bitwise.or'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.bitwise.xor'>, expression_binary_bitwise_xor$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.bitwise.xor', 'xor'>, expression_binary_bitwise_xor$Slots>
-	| GoMap['nodes']['expression.binary.bitwise.xor']
+	| NodeInput<GoMap, 'expression.binary.bitwise.xor'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.comparison.equal'>, expression_binary_comparison_equal$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.comparison.equal', 'equal'>, expression_binary_comparison_equal$Slots>
-	| GoMap['nodes']['expression.binary.comparison.equal']
+	| NodeInput<GoMap, 'expression.binary.comparison.equal'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.comparison.greater'>, expression_binary_comparison_greater$Slots>
 	| ArmInput<
 			TailInput<GoMap, 'expression.binary.comparison.greater', 'greater'>,
 			expression_binary_comparison_greater$Slots
 	  >
-	| GoMap['nodes']['expression.binary.comparison.greater']
+	| NodeInput<GoMap, 'expression.binary.comparison.greater'>
 	| ArmInput<
 			BuildInput<GoMap, 'expression.binary.comparison.greater_equal'>,
 			expression_binary_comparison_greater_equal$Slots
@@ -180,10 +182,10 @@ type _I0 =
 			TailInput<GoMap, 'expression.binary.comparison.greater_equal', 'greater_equal'>,
 			expression_binary_comparison_greater_equal$Slots
 	  >
-	| GoMap['nodes']['expression.binary.comparison.greater_equal']
+	| NodeInput<GoMap, 'expression.binary.comparison.greater_equal'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.comparison.less'>, expression_binary_comparison_less$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.comparison.less', 'less'>, expression_binary_comparison_less$Slots>
-	| GoMap['nodes']['expression.binary.comparison.less']
+	| NodeInput<GoMap, 'expression.binary.comparison.less'>
 	| ArmInput<
 			BuildInput<GoMap, 'expression.binary.comparison.less_equal'>,
 			expression_binary_comparison_less_equal$Slots
@@ -192,144 +194,144 @@ type _I0 =
 			TailInput<GoMap, 'expression.binary.comparison.less_equal', 'less_equal'>,
 			expression_binary_comparison_less_equal$Slots
 	  >
-	| GoMap['nodes']['expression.binary.comparison.less_equal']
+	| NodeInput<GoMap, 'expression.binary.comparison.less_equal'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.comparison.not_equal'>, expression_binary_comparison_not_equal$Slots>
 	| ArmInput<
 			TailInput<GoMap, 'expression.binary.comparison.not_equal', 'not_equal'>,
 			expression_binary_comparison_not_equal$Slots
 	  >
-	| GoMap['nodes']['expression.binary.comparison.not_equal']
+	| NodeInput<GoMap, 'expression.binary.comparison.not_equal'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.logical.and'>, expression_binary_logical_and$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.logical.and', 'logical.and'>, expression_binary_logical_and$Slots>
-	| GoMap['nodes']['expression.binary.logical.and']
+	| NodeInput<GoMap, 'expression.binary.logical.and'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.logical.or'>, expression_binary_logical_or$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.logical.or', 'logical.or'>, expression_binary_logical_or$Slots>
-	| GoMap['nodes']['expression.binary.logical.or']
+	| NodeInput<GoMap, 'expression.binary.logical.or'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.shift.left'>, expression_binary_shift_left$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.shift.left', 'left'>, expression_binary_shift_left$Slots>
-	| GoMap['nodes']['expression.binary.shift.left']
+	| NodeInput<GoMap, 'expression.binary.shift.left'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.shift.right'>, expression_binary_shift_right$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.shift.right', 'right'>, expression_binary_shift_right$Slots>
-	| GoMap['nodes']['expression.binary.shift.right']
+	| NodeInput<GoMap, 'expression.binary.shift.right'>
 	| ArmInput<BuildInput<GoMap, 'expression.call'>, expression_call$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.call', 'call'>, expression_call$Slots>
-	| GoMap['nodes']['expression.call']
+	| NodeInput<GoMap, 'expression.call'>
 	| ArmInput<BuildInput<GoMap, 'expression.call.member'>, expression_call_member$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.call.member', 'call.member'>, expression_call_member$Slots>
-	| GoMap['nodes']['expression.call.member']
+	| NodeInput<GoMap, 'expression.call.member'>
 	| ArmInput<BuildInput<GoMap, 'expression.cast.assertion'>, expression_cast_assertion$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.cast.assertion', 'assertion'>, expression_cast_assertion$Slots>
-	| GoMap['nodes']['expression.cast.assertion']
+	| NodeInput<GoMap, 'expression.cast.assertion'>
 	| ArmInput<BuildInput<GoMap, 'expression.cast.conversion'>, expression_cast_conversion$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.cast.conversion', 'conversion'>, expression_cast_conversion$Slots>
-	| GoMap['nodes']['expression.cast.conversion']
+	| NodeInput<GoMap, 'expression.cast.conversion'>
 	| ArmInput<BuildInput<GoMap, 'expression.collection.list'>, expression_collection_list$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.collection.list', 'list'>, expression_collection_list$Slots>
-	| GoMap['nodes']['expression.collection.list']
+	| NodeInput<GoMap, 'expression.collection.list'>
 	| ArmInput<BuildInput<GoMap, 'expression.collection.map'>, expression_collection_map$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.collection.map', 'map'>, expression_collection_map$Slots>
-	| GoMap['nodes']['expression.collection.map']
+	| NodeInput<GoMap, 'expression.collection.map'>
 	| ArmInput<BuildInput<GoMap, 'expression.collection.struct'>, expression_collection_struct$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.collection.struct', 'struct'>, expression_collection_struct$Slots>
-	| GoMap['nodes']['expression.collection.struct']
+	| NodeInput<GoMap, 'expression.collection.struct'>
 	| ArmInput<BuildInput<GoMap, 'expression.function'>, expression_function$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.function', 'function'>, expression_function$Slots>
-	| GoMap['nodes']['expression.function']
+	| NodeInput<GoMap, 'expression.function'>
 	| ArmInput<BuildInput<GoMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
-	| GoMap['nodes']['expression.instantiation']
+	| NodeInput<GoMap, 'expression.instantiation'>
 	| ArmInput<BuildInput<GoMap, 'expression.member'>, expression_member$Slots>
-	| GoMap['nodes']['expression.member']
+	| NodeInput<GoMap, 'expression.member'>
 	| ArmInput<BuildInput<GoMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
-	| GoMap['nodes']['expression.parenthesized']
+	| NodeInput<GoMap, 'expression.parenthesized'>
 	| ArmInput<BuildInput<GoMap, 'expression.reference'>, expression_reference$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.reference', 'reference'>, expression_reference$Slots>
-	| GoMap['nodes']['expression.reference']
+	| NodeInput<GoMap, 'expression.reference'>
 	| ArmInput<BuildInput<GoMap, 'expression.slice'>, expression_slice$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.slice', 'slice'>, expression_slice$Slots>
-	| GoMap['nodes']['expression.slice']
+	| NodeInput<GoMap, 'expression.slice'>
 	| ArmInput<BuildInput<GoMap, 'expression.subscript'>, expression_subscript$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
-	| GoMap['nodes']['expression.subscript']
+	| NodeInput<GoMap, 'expression.subscript'>
 	| ArmInput<BuildInput<GoMap, 'expression.unary.bitwise_not'>, expression_unary_bitwise_not$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.unary.bitwise_not', 'bitwise_not'>, expression_unary_bitwise_not$Slots>
-	| GoMap['nodes']['expression.unary.bitwise_not']
+	| NodeInput<GoMap, 'expression.unary.bitwise_not'>
 	| ArmInput<BuildInput<GoMap, 'expression.unary.deref'>, expression_unary_deref$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.unary.deref', 'deref'>, expression_unary_deref$Slots>
-	| GoMap['nodes']['expression.unary.deref']
+	| NodeInput<GoMap, 'expression.unary.deref'>
 	| ArmInput<BuildInput<GoMap, 'expression.unary.negation'>, expression_unary_negation$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.unary.negation', 'negation'>, expression_unary_negation$Slots>
-	| GoMap['nodes']['expression.unary.negation']
+	| NodeInput<GoMap, 'expression.unary.negation'>
 	| ArmInput<BuildInput<GoMap, 'expression.unary.not'>, expression_unary_not$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.unary.not', 'not'>, expression_unary_not$Slots>
-	| GoMap['nodes']['expression.unary.not']
+	| NodeInput<GoMap, 'expression.unary.not'>
 	| ArmInput<BuildInput<GoMap, 'expression.unary.plus'>, expression_unary_plus$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.unary.plus', 'plus'>, expression_unary_plus$Slots>
-	| GoMap['nodes']['expression.unary.plus']
+	| NodeInput<GoMap, 'expression.unary.plus'>
 	| ArmInput<BuildInput<GoMap, 'expression.unary.receive'>, expression_unary_receive$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.unary.receive', 'receive'>, expression_unary_receive$Slots>
-	| GoMap['nodes']['expression.unary.receive']
+	| NodeInput<GoMap, 'expression.unary.receive'>
 	| BuildInput<GoMap, 'identifier.simple'>
 	| TailInput<GoMap, 'identifier.simple', 'simple' | 'identifier'>
-	| GoMap['nodes']['identifier.simple']
+	| NodeInput<GoMap, 'identifier.simple'>
 	| BuildInput<GoMap, 'literal.boolean.false'>
 	| TailInput<GoMap, 'literal.boolean.false', 'false'>
-	| GoMap['nodes']['literal.boolean.false']
+	| NodeInput<GoMap, 'literal.boolean.false'>
 	| BuildInput<GoMap, 'literal.boolean.true'>
 	| TailInput<GoMap, 'literal.boolean.true', 'true'>
-	| GoMap['nodes']['literal.boolean.true']
-	| BuildInput<GoMap, 'literal.character'>
-	| TailInput<GoMap, 'literal.character', 'character'>
-	| GoMap['nodes']['literal.character']
+	| NodeInput<GoMap, 'literal.boolean.true'>
+	| ArmInput<BuildInput<GoMap, 'literal.character'>, literal_character$Slots>
+	| ArmInput<TailInput<GoMap, 'literal.character', 'character'>, literal_character$Slots>
+	| NodeInput<GoMap, 'literal.character'>
 	| BuildInput<GoMap, 'literal.null'>
 	| TailInput<GoMap, 'literal.null', 'null'>
-	| GoMap['nodes']['literal.null']
+	| NodeInput<GoMap, 'literal.null'>
 	| BuildInput<GoMap, 'literal.number.float'>
 	| TailInput<GoMap, 'literal.number.float', 'float'>
-	| GoMap['nodes']['literal.number.float']
+	| NodeInput<GoMap, 'literal.number.float'>
 	| BuildInput<GoMap, 'literal.number.float.hex'>
 	| TailInput<GoMap, 'literal.number.float.hex', 'float.hex'>
-	| GoMap['nodes']['literal.number.float.hex']
+	| NodeInput<GoMap, 'literal.number.float.hex'>
 	| BuildInput<GoMap, 'literal.number.float.leading_point'>
 	| TailInput<GoMap, 'literal.number.float.leading_point', 'leading_point'>
-	| GoMap['nodes']['literal.number.float.leading_point']
+	| NodeInput<GoMap, 'literal.number.float.leading_point'>
 	| BuildInput<GoMap, 'literal.number.float.scientific'>
 	| TailInput<GoMap, 'literal.number.float.scientific', 'scientific'>
-	| GoMap['nodes']['literal.number.float.scientific']
+	| NodeInput<GoMap, 'literal.number.float.scientific'>
 	| BuildInput<GoMap, 'literal.number.integer'>
 	| TailInput<GoMap, 'literal.number.integer', 'integer'>
-	| GoMap['nodes']['literal.number.integer']
+	| NodeInput<GoMap, 'literal.number.integer'>
 	| BuildInput<GoMap, 'literal.number.integer.binary'>
 	| TailInput<GoMap, 'literal.number.integer.binary', 'integer.binary'>
-	| GoMap['nodes']['literal.number.integer.binary']
+	| NodeInput<GoMap, 'literal.number.integer.binary'>
 	| BuildInput<GoMap, 'literal.number.integer.hex'>
 	| TailInput<GoMap, 'literal.number.integer.hex', 'integer.hex'>
-	| GoMap['nodes']['literal.number.integer.hex']
+	| NodeInput<GoMap, 'literal.number.integer.hex'>
 	| BuildInput<GoMap, 'literal.number.integer.imaginary'>
 	| TailInput<GoMap, 'literal.number.integer.imaginary', 'imaginary'>
-	| GoMap['nodes']['literal.number.integer.imaginary']
+	| NodeInput<GoMap, 'literal.number.integer.imaginary'>
 	| BuildInput<GoMap, 'literal.number.integer.imaginary.binary'>
 	| TailInput<GoMap, 'literal.number.integer.imaginary.binary', 'imaginary.binary'>
-	| GoMap['nodes']['literal.number.integer.imaginary.binary']
+	| NodeInput<GoMap, 'literal.number.integer.imaginary.binary'>
 	| BuildInput<GoMap, 'literal.number.integer.imaginary.hex'>
 	| TailInput<GoMap, 'literal.number.integer.imaginary.hex', 'imaginary.hex'>
-	| GoMap['nodes']['literal.number.integer.imaginary.hex']
+	| NodeInput<GoMap, 'literal.number.integer.imaginary.hex'>
 	| BuildInput<GoMap, 'literal.number.integer.imaginary.octal'>
 	| TailInput<GoMap, 'literal.number.integer.imaginary.octal', 'imaginary.octal'>
-	| GoMap['nodes']['literal.number.integer.imaginary.octal']
+	| NodeInput<GoMap, 'literal.number.integer.imaginary.octal'>
 	| BuildInput<GoMap, 'literal.number.integer.octal'>
 	| TailInput<GoMap, 'literal.number.integer.octal', 'integer.octal'>
-	| GoMap['nodes']['literal.number.integer.octal']
+	| NodeInput<GoMap, 'literal.number.integer.octal'>
 	| BuildInput<GoMap, 'literal.string'>
 	| TailInput<GoMap, 'literal.string', 'string'>
-	| GoMap['nodes']['literal.string']
+	| NodeInput<GoMap, 'literal.string'>
 	| BuildInput<GoMap, 'literal.string.raw'>
 	| TailInput<GoMap, 'literal.string.raw', 'raw'>
-	| GoMap['nodes']['literal.string.raw']
+	| NodeInput<GoMap, 'literal.string.raw'>
 	| ArmInput<BuildInput<GoMap, 'statement.send'>, statement_send$Slots>
 	| ArmInput<TailInput<GoMap, 'statement.send', 'send'>, statement_send$Slots>
-	| GoMap['nodes']['statement.send'];
+	| NodeInput<GoMap, 'statement.send'>;
 type _I1 =
 	| ';'
 	| 'fallthrough'
@@ -344,10 +346,10 @@ type _I1 =
 	| true
 	| ArmInput<BuildInput<GoMap, 'declaration.constant', 'const_declaration'>, declaration_constant$154$Slots>
 	| ArmInput<TailInput<GoMap, 'declaration.constant', 'constant', 'const_declaration'>, declaration_constant$154$Slots>
-	| GoMap['nodes']['declaration.constant']
+	| NodeInput<GoMap, 'declaration.constant'>
 	| ArmInput<BuildInput<GoMap, 'declaration.type.list'>, declaration_type_list$Slots>
 	| ArmInput<TailInput<GoMap, 'declaration.type.list', 'type.list'>, declaration_type_list$Slots>
-	| GoMap['nodes']['declaration.type.list']
+	| NodeInput<GoMap, 'declaration.type.list'>
 	| ArmInput<
 			BuildInput<GoMap, 'declaration.variable', 'short_var_declaration' | 'var_declaration'>,
 			declaration_variable$156$Slots
@@ -364,16 +366,16 @@ type _I1 =
 			TailInput<GoMap, 'declaration.variable', 'variable', 'short_var_declaration' | 'var_declaration'>,
 			declaration_variable$199$Slots
 	  >
-	| GoMap['nodes']['declaration.variable']
+	| NodeInput<GoMap, 'declaration.variable'>
 	| ArmInput<BuildInput<GoMap, 'expression.assignment'>, expression_assignment$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.assignment', 'assignment'>, expression_assignment$Slots>
-	| GoMap['nodes']['expression.assignment']
+	| NodeInput<GoMap, 'expression.assignment'>
 	| ArmInput<BuildInput<GoMap, 'expression.assignment.compound.add'>, expression_assignment_compound_add$Slots>
 	| ArmInput<
 			TailInput<GoMap, 'expression.assignment.compound.add', 'compound.add'>,
 			expression_assignment_compound_add$Slots
 	  >
-	| GoMap['nodes']['expression.assignment.compound.add']
+	| NodeInput<GoMap, 'expression.assignment.compound.add'>
 	| ArmInput<
 			BuildInput<GoMap, 'expression.assignment.compound.bitwise_and'>,
 			expression_assignment_compound_bitwise_and$Slots
@@ -382,7 +384,7 @@ type _I1 =
 			TailInput<GoMap, 'expression.assignment.compound.bitwise_and', 'bitwise_and'>,
 			expression_assignment_compound_bitwise_and$Slots
 	  >
-	| GoMap['nodes']['expression.assignment.compound.bitwise_and']
+	| NodeInput<GoMap, 'expression.assignment.compound.bitwise_and'>
 	| ArmInput<
 			BuildInput<GoMap, 'expression.assignment.compound.bitwise_and_not'>,
 			expression_assignment_compound_bitwise_and_not$Slots
@@ -391,7 +393,7 @@ type _I1 =
 			TailInput<GoMap, 'expression.assignment.compound.bitwise_and_not', 'bitwise_and_not'>,
 			expression_assignment_compound_bitwise_and_not$Slots
 	  >
-	| GoMap['nodes']['expression.assignment.compound.bitwise_and_not']
+	| NodeInput<GoMap, 'expression.assignment.compound.bitwise_and_not'>
 	| ArmInput<
 			BuildInput<GoMap, 'expression.assignment.compound.bitwise_or'>,
 			expression_assignment_compound_bitwise_or$Slots
@@ -400,7 +402,7 @@ type _I1 =
 			TailInput<GoMap, 'expression.assignment.compound.bitwise_or', 'bitwise_or'>,
 			expression_assignment_compound_bitwise_or$Slots
 	  >
-	| GoMap['nodes']['expression.assignment.compound.bitwise_or']
+	| NodeInput<GoMap, 'expression.assignment.compound.bitwise_or'>
 	| ArmInput<
 			BuildInput<GoMap, 'expression.assignment.compound.bitwise_xor'>,
 			expression_assignment_compound_bitwise_xor$Slots
@@ -409,19 +411,19 @@ type _I1 =
 			TailInput<GoMap, 'expression.assignment.compound.bitwise_xor', 'bitwise_xor'>,
 			expression_assignment_compound_bitwise_xor$Slots
 	  >
-	| GoMap['nodes']['expression.assignment.compound.bitwise_xor']
+	| NodeInput<GoMap, 'expression.assignment.compound.bitwise_xor'>
 	| ArmInput<BuildInput<GoMap, 'expression.assignment.compound.divide'>, expression_assignment_compound_divide$Slots>
 	| ArmInput<
 			TailInput<GoMap, 'expression.assignment.compound.divide', 'compound.divide'>,
 			expression_assignment_compound_divide$Slots
 	  >
-	| GoMap['nodes']['expression.assignment.compound.divide']
+	| NodeInput<GoMap, 'expression.assignment.compound.divide'>
 	| ArmInput<BuildInput<GoMap, 'expression.assignment.compound.modulo'>, expression_assignment_compound_modulo$Slots>
 	| ArmInput<
 			TailInput<GoMap, 'expression.assignment.compound.modulo', 'compound.modulo'>,
 			expression_assignment_compound_modulo$Slots
 	  >
-	| GoMap['nodes']['expression.assignment.compound.modulo']
+	| NodeInput<GoMap, 'expression.assignment.compound.modulo'>
 	| ArmInput<
 			BuildInput<GoMap, 'expression.assignment.compound.multiply'>,
 			expression_assignment_compound_multiply$Slots
@@ -430,7 +432,7 @@ type _I1 =
 			TailInput<GoMap, 'expression.assignment.compound.multiply', 'compound.multiply'>,
 			expression_assignment_compound_multiply$Slots
 	  >
-	| GoMap['nodes']['expression.assignment.compound.multiply']
+	| NodeInput<GoMap, 'expression.assignment.compound.multiply'>
 	| ArmInput<
 			BuildInput<GoMap, 'expression.assignment.compound.shift_left'>,
 			expression_assignment_compound_shift_left$Slots
@@ -439,7 +441,7 @@ type _I1 =
 			TailInput<GoMap, 'expression.assignment.compound.shift_left', 'shift_left'>,
 			expression_assignment_compound_shift_left$Slots
 	  >
-	| GoMap['nodes']['expression.assignment.compound.shift_left']
+	| NodeInput<GoMap, 'expression.assignment.compound.shift_left'>
 	| ArmInput<
 			BuildInput<GoMap, 'expression.assignment.compound.shift_right'>,
 			expression_assignment_compound_shift_right$Slots
@@ -448,7 +450,7 @@ type _I1 =
 			TailInput<GoMap, 'expression.assignment.compound.shift_right', 'shift_right'>,
 			expression_assignment_compound_shift_right$Slots
 	  >
-	| GoMap['nodes']['expression.assignment.compound.shift_right']
+	| NodeInput<GoMap, 'expression.assignment.compound.shift_right'>
 	| ArmInput<
 			BuildInput<GoMap, 'expression.assignment.compound.subtract'>,
 			expression_assignment_compound_subtract$Slots
@@ -457,58 +459,58 @@ type _I1 =
 			TailInput<GoMap, 'expression.assignment.compound.subtract', 'compound.subtract'>,
 			expression_assignment_compound_subtract$Slots
 	  >
-	| GoMap['nodes']['expression.assignment.compound.subtract']
+	| NodeInput<GoMap, 'expression.assignment.compound.subtract'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.arithmetic.add'>, expression_binary_arithmetic_add$Slots>
 	| ArmInput<
 			TailInput<GoMap, 'expression.binary.arithmetic.add', 'arithmetic.add'>,
 			expression_binary_arithmetic_add$Slots
 	  >
-	| GoMap['nodes']['expression.binary.arithmetic.add']
+	| NodeInput<GoMap, 'expression.binary.arithmetic.add'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.arithmetic.divide'>, expression_binary_arithmetic_divide$Slots>
 	| ArmInput<
 			TailInput<GoMap, 'expression.binary.arithmetic.divide', 'arithmetic.divide'>,
 			expression_binary_arithmetic_divide$Slots
 	  >
-	| GoMap['nodes']['expression.binary.arithmetic.divide']
+	| NodeInput<GoMap, 'expression.binary.arithmetic.divide'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.arithmetic.modulo'>, expression_binary_arithmetic_modulo$Slots>
 	| ArmInput<
 			TailInput<GoMap, 'expression.binary.arithmetic.modulo', 'arithmetic.modulo'>,
 			expression_binary_arithmetic_modulo$Slots
 	  >
-	| GoMap['nodes']['expression.binary.arithmetic.modulo']
+	| NodeInput<GoMap, 'expression.binary.arithmetic.modulo'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.arithmetic.multiply'>, expression_binary_arithmetic_multiply$Slots>
 	| ArmInput<
 			TailInput<GoMap, 'expression.binary.arithmetic.multiply', 'arithmetic.multiply'>,
 			expression_binary_arithmetic_multiply$Slots
 	  >
-	| GoMap['nodes']['expression.binary.arithmetic.multiply']
+	| NodeInput<GoMap, 'expression.binary.arithmetic.multiply'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.arithmetic.subtract'>, expression_binary_arithmetic_subtract$Slots>
 	| ArmInput<
 			TailInput<GoMap, 'expression.binary.arithmetic.subtract', 'arithmetic.subtract'>,
 			expression_binary_arithmetic_subtract$Slots
 	  >
-	| GoMap['nodes']['expression.binary.arithmetic.subtract']
+	| NodeInput<GoMap, 'expression.binary.arithmetic.subtract'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.bitwise.and'>, expression_binary_bitwise_and$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.bitwise.and', 'bitwise.and'>, expression_binary_bitwise_and$Slots>
-	| GoMap['nodes']['expression.binary.bitwise.and']
+	| NodeInput<GoMap, 'expression.binary.bitwise.and'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.bitwise.and_not'>, expression_binary_bitwise_and_not$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.bitwise.and_not', 'and_not'>, expression_binary_bitwise_and_not$Slots>
-	| GoMap['nodes']['expression.binary.bitwise.and_not']
+	| NodeInput<GoMap, 'expression.binary.bitwise.and_not'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.bitwise.or'>, expression_binary_bitwise_or$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.bitwise.or', 'bitwise.or'>, expression_binary_bitwise_or$Slots>
-	| GoMap['nodes']['expression.binary.bitwise.or']
+	| NodeInput<GoMap, 'expression.binary.bitwise.or'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.bitwise.xor'>, expression_binary_bitwise_xor$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.bitwise.xor', 'xor'>, expression_binary_bitwise_xor$Slots>
-	| GoMap['nodes']['expression.binary.bitwise.xor']
+	| NodeInput<GoMap, 'expression.binary.bitwise.xor'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.comparison.equal'>, expression_binary_comparison_equal$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.comparison.equal', 'equal'>, expression_binary_comparison_equal$Slots>
-	| GoMap['nodes']['expression.binary.comparison.equal']
+	| NodeInput<GoMap, 'expression.binary.comparison.equal'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.comparison.greater'>, expression_binary_comparison_greater$Slots>
 	| ArmInput<
 			TailInput<GoMap, 'expression.binary.comparison.greater', 'greater'>,
 			expression_binary_comparison_greater$Slots
 	  >
-	| GoMap['nodes']['expression.binary.comparison.greater']
+	| NodeInput<GoMap, 'expression.binary.comparison.greater'>
 	| ArmInput<
 			BuildInput<GoMap, 'expression.binary.comparison.greater_equal'>,
 			expression_binary_comparison_greater_equal$Slots
@@ -517,10 +519,10 @@ type _I1 =
 			TailInput<GoMap, 'expression.binary.comparison.greater_equal', 'greater_equal'>,
 			expression_binary_comparison_greater_equal$Slots
 	  >
-	| GoMap['nodes']['expression.binary.comparison.greater_equal']
+	| NodeInput<GoMap, 'expression.binary.comparison.greater_equal'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.comparison.less'>, expression_binary_comparison_less$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.comparison.less', 'less'>, expression_binary_comparison_less$Slots>
-	| GoMap['nodes']['expression.binary.comparison.less']
+	| NodeInput<GoMap, 'expression.binary.comparison.less'>
 	| ArmInput<
 			BuildInput<GoMap, 'expression.binary.comparison.less_equal'>,
 			expression_binary_comparison_less_equal$Slots
@@ -529,198 +531,198 @@ type _I1 =
 			TailInput<GoMap, 'expression.binary.comparison.less_equal', 'less_equal'>,
 			expression_binary_comparison_less_equal$Slots
 	  >
-	| GoMap['nodes']['expression.binary.comparison.less_equal']
+	| NodeInput<GoMap, 'expression.binary.comparison.less_equal'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.comparison.not_equal'>, expression_binary_comparison_not_equal$Slots>
 	| ArmInput<
 			TailInput<GoMap, 'expression.binary.comparison.not_equal', 'not_equal'>,
 			expression_binary_comparison_not_equal$Slots
 	  >
-	| GoMap['nodes']['expression.binary.comparison.not_equal']
+	| NodeInput<GoMap, 'expression.binary.comparison.not_equal'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.logical.and'>, expression_binary_logical_and$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.logical.and', 'logical.and'>, expression_binary_logical_and$Slots>
-	| GoMap['nodes']['expression.binary.logical.and']
+	| NodeInput<GoMap, 'expression.binary.logical.and'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.logical.or'>, expression_binary_logical_or$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.logical.or', 'logical.or'>, expression_binary_logical_or$Slots>
-	| GoMap['nodes']['expression.binary.logical.or']
+	| NodeInput<GoMap, 'expression.binary.logical.or'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.shift.left'>, expression_binary_shift_left$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.shift.left', 'left'>, expression_binary_shift_left$Slots>
-	| GoMap['nodes']['expression.binary.shift.left']
+	| NodeInput<GoMap, 'expression.binary.shift.left'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.shift.right'>, expression_binary_shift_right$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.shift.right', 'right'>, expression_binary_shift_right$Slots>
-	| GoMap['nodes']['expression.binary.shift.right']
+	| NodeInput<GoMap, 'expression.binary.shift.right'>
 	| ArmInput<BuildInput<GoMap, 'expression.call'>, expression_call$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.call', 'call'>, expression_call$Slots>
-	| GoMap['nodes']['expression.call']
+	| NodeInput<GoMap, 'expression.call'>
 	| ArmInput<BuildInput<GoMap, 'expression.call.member'>, expression_call_member$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.call.member', 'call.member'>, expression_call_member$Slots>
-	| GoMap['nodes']['expression.call.member']
+	| NodeInput<GoMap, 'expression.call.member'>
 	| ArmInput<BuildInput<GoMap, 'expression.cast.assertion'>, expression_cast_assertion$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.cast.assertion', 'assertion'>, expression_cast_assertion$Slots>
-	| GoMap['nodes']['expression.cast.assertion']
+	| NodeInput<GoMap, 'expression.cast.assertion'>
 	| ArmInput<BuildInput<GoMap, 'expression.cast.conversion'>, expression_cast_conversion$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.cast.conversion', 'conversion'>, expression_cast_conversion$Slots>
-	| GoMap['nodes']['expression.cast.conversion']
+	| NodeInput<GoMap, 'expression.cast.conversion'>
 	| ArmInput<BuildInput<GoMap, 'expression.collection.list'>, expression_collection_list$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.collection.list', 'collection.list'>, expression_collection_list$Slots>
-	| GoMap['nodes']['expression.collection.list']
+	| NodeInput<GoMap, 'expression.collection.list'>
 	| ArmInput<BuildInput<GoMap, 'expression.collection.map'>, expression_collection_map$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.collection.map', 'map'>, expression_collection_map$Slots>
-	| GoMap['nodes']['expression.collection.map']
+	| NodeInput<GoMap, 'expression.collection.map'>
 	| ArmInput<BuildInput<GoMap, 'expression.collection.struct'>, expression_collection_struct$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.collection.struct', 'struct'>, expression_collection_struct$Slots>
-	| GoMap['nodes']['expression.collection.struct']
+	| NodeInput<GoMap, 'expression.collection.struct'>
 	| ArmInput<BuildInput<GoMap, 'expression.function'>, expression_function$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.function', 'function'>, expression_function$Slots>
-	| GoMap['nodes']['expression.function']
+	| NodeInput<GoMap, 'expression.function'>
 	| ArmInput<BuildInput<GoMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
-	| GoMap['nodes']['expression.instantiation']
+	| NodeInput<GoMap, 'expression.instantiation'>
 	| ArmInput<BuildInput<GoMap, 'expression.member'>, expression_member$Slots>
-	| GoMap['nodes']['expression.member']
+	| NodeInput<GoMap, 'expression.member'>
 	| ArmInput<BuildInput<GoMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
-	| GoMap['nodes']['expression.parenthesized']
+	| NodeInput<GoMap, 'expression.parenthesized'>
 	| ArmInput<BuildInput<GoMap, 'expression.reference'>, expression_reference$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.reference', 'reference'>, expression_reference$Slots>
-	| GoMap['nodes']['expression.reference']
+	| NodeInput<GoMap, 'expression.reference'>
 	| ArmInput<BuildInput<GoMap, 'expression.slice'>, expression_slice$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.slice', 'slice'>, expression_slice$Slots>
-	| GoMap['nodes']['expression.slice']
+	| NodeInput<GoMap, 'expression.slice'>
 	| ArmInput<BuildInput<GoMap, 'expression.subscript'>, expression_subscript$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
-	| GoMap['nodes']['expression.subscript']
+	| NodeInput<GoMap, 'expression.subscript'>
 	| ArmInput<BuildInput<GoMap, 'expression.unary.bitwise_not'>, expression_unary_bitwise_not$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.unary.bitwise_not', 'bitwise_not'>, expression_unary_bitwise_not$Slots>
-	| GoMap['nodes']['expression.unary.bitwise_not']
+	| NodeInput<GoMap, 'expression.unary.bitwise_not'>
 	| ArmInput<BuildInput<GoMap, 'expression.unary.deref'>, expression_unary_deref$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.unary.deref', 'deref'>, expression_unary_deref$Slots>
-	| GoMap['nodes']['expression.unary.deref']
+	| NodeInput<GoMap, 'expression.unary.deref'>
 	| ArmInput<BuildInput<GoMap, 'expression.unary.negation'>, expression_unary_negation$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.unary.negation', 'negation'>, expression_unary_negation$Slots>
-	| GoMap['nodes']['expression.unary.negation']
+	| NodeInput<GoMap, 'expression.unary.negation'>
 	| ArmInput<BuildInput<GoMap, 'expression.unary.not'>, expression_unary_not$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.unary.not', 'not'>, expression_unary_not$Slots>
-	| GoMap['nodes']['expression.unary.not']
+	| NodeInput<GoMap, 'expression.unary.not'>
 	| ArmInput<BuildInput<GoMap, 'expression.unary.plus'>, expression_unary_plus$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.unary.plus', 'plus'>, expression_unary_plus$Slots>
-	| GoMap['nodes']['expression.unary.plus']
+	| NodeInput<GoMap, 'expression.unary.plus'>
 	| ArmInput<BuildInput<GoMap, 'expression.unary.receive'>, expression_unary_receive$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.unary.receive', 'receive'>, expression_unary_receive$Slots>
-	| GoMap['nodes']['expression.unary.receive']
+	| NodeInput<GoMap, 'expression.unary.receive'>
 	| ArmInput<BuildInput<GoMap, 'expression.update.decrement'>, expression_update_decrement$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.update.decrement', 'decrement'>, expression_update_decrement$Slots>
-	| GoMap['nodes']['expression.update.decrement']
+	| NodeInput<GoMap, 'expression.update.decrement'>
 	| ArmInput<BuildInput<GoMap, 'expression.update.increment'>, expression_update_increment$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.update.increment', 'increment'>, expression_update_increment$Slots>
-	| GoMap['nodes']['expression.update.increment']
+	| NodeInput<GoMap, 'expression.update.increment'>
 	| BuildInput<GoMap, 'identifier.simple'>
 	| TailInput<GoMap, 'identifier.simple', 'simple' | 'identifier'>
-	| GoMap['nodes']['identifier.simple']
+	| NodeInput<GoMap, 'identifier.simple'>
 	| BuildInput<GoMap, 'literal.boolean.false'>
 	| TailInput<GoMap, 'literal.boolean.false', 'false'>
-	| GoMap['nodes']['literal.boolean.false']
+	| NodeInput<GoMap, 'literal.boolean.false'>
 	| BuildInput<GoMap, 'literal.boolean.true'>
 	| TailInput<GoMap, 'literal.boolean.true', 'true'>
-	| GoMap['nodes']['literal.boolean.true']
-	| BuildInput<GoMap, 'literal.character'>
-	| TailInput<GoMap, 'literal.character', 'character'>
-	| GoMap['nodes']['literal.character']
+	| NodeInput<GoMap, 'literal.boolean.true'>
+	| ArmInput<BuildInput<GoMap, 'literal.character'>, literal_character$Slots>
+	| ArmInput<TailInput<GoMap, 'literal.character', 'character'>, literal_character$Slots>
+	| NodeInput<GoMap, 'literal.character'>
 	| BuildInput<GoMap, 'literal.null'>
 	| TailInput<GoMap, 'literal.null', 'null'>
-	| GoMap['nodes']['literal.null']
+	| NodeInput<GoMap, 'literal.null'>
 	| BuildInput<GoMap, 'literal.number.float'>
 	| TailInput<GoMap, 'literal.number.float', 'float'>
-	| GoMap['nodes']['literal.number.float']
+	| NodeInput<GoMap, 'literal.number.float'>
 	| BuildInput<GoMap, 'literal.number.float.hex'>
 	| TailInput<GoMap, 'literal.number.float.hex', 'float.hex'>
-	| GoMap['nodes']['literal.number.float.hex']
+	| NodeInput<GoMap, 'literal.number.float.hex'>
 	| BuildInput<GoMap, 'literal.number.float.leading_point'>
 	| TailInput<GoMap, 'literal.number.float.leading_point', 'leading_point'>
-	| GoMap['nodes']['literal.number.float.leading_point']
+	| NodeInput<GoMap, 'literal.number.float.leading_point'>
 	| BuildInput<GoMap, 'literal.number.float.scientific'>
 	| TailInput<GoMap, 'literal.number.float.scientific', 'scientific'>
-	| GoMap['nodes']['literal.number.float.scientific']
+	| NodeInput<GoMap, 'literal.number.float.scientific'>
 	| BuildInput<GoMap, 'literal.number.integer'>
 	| TailInput<GoMap, 'literal.number.integer', 'integer'>
-	| GoMap['nodes']['literal.number.integer']
+	| NodeInput<GoMap, 'literal.number.integer'>
 	| BuildInput<GoMap, 'literal.number.integer.binary'>
 	| TailInput<GoMap, 'literal.number.integer.binary', 'integer.binary'>
-	| GoMap['nodes']['literal.number.integer.binary']
+	| NodeInput<GoMap, 'literal.number.integer.binary'>
 	| BuildInput<GoMap, 'literal.number.integer.hex'>
 	| TailInput<GoMap, 'literal.number.integer.hex', 'integer.hex'>
-	| GoMap['nodes']['literal.number.integer.hex']
+	| NodeInput<GoMap, 'literal.number.integer.hex'>
 	| BuildInput<GoMap, 'literal.number.integer.imaginary'>
 	| TailInput<GoMap, 'literal.number.integer.imaginary', 'imaginary'>
-	| GoMap['nodes']['literal.number.integer.imaginary']
+	| NodeInput<GoMap, 'literal.number.integer.imaginary'>
 	| BuildInput<GoMap, 'literal.number.integer.imaginary.binary'>
 	| TailInput<GoMap, 'literal.number.integer.imaginary.binary', 'imaginary.binary'>
-	| GoMap['nodes']['literal.number.integer.imaginary.binary']
+	| NodeInput<GoMap, 'literal.number.integer.imaginary.binary'>
 	| BuildInput<GoMap, 'literal.number.integer.imaginary.hex'>
 	| TailInput<GoMap, 'literal.number.integer.imaginary.hex', 'imaginary.hex'>
-	| GoMap['nodes']['literal.number.integer.imaginary.hex']
+	| NodeInput<GoMap, 'literal.number.integer.imaginary.hex'>
 	| BuildInput<GoMap, 'literal.number.integer.imaginary.octal'>
 	| TailInput<GoMap, 'literal.number.integer.imaginary.octal', 'imaginary.octal'>
-	| GoMap['nodes']['literal.number.integer.imaginary.octal']
+	| NodeInput<GoMap, 'literal.number.integer.imaginary.octal'>
 	| BuildInput<GoMap, 'literal.number.integer.octal'>
 	| TailInput<GoMap, 'literal.number.integer.octal', 'integer.octal'>
-	| GoMap['nodes']['literal.number.integer.octal']
+	| NodeInput<GoMap, 'literal.number.integer.octal'>
 	| BuildInput<GoMap, 'literal.string'>
 	| TailInput<GoMap, 'literal.string', 'string'>
-	| GoMap['nodes']['literal.string']
+	| NodeInput<GoMap, 'literal.string'>
 	| BuildInput<GoMap, 'literal.string.raw'>
 	| TailInput<GoMap, 'literal.string.raw', 'raw'>
-	| GoMap['nodes']['literal.string.raw']
+	| NodeInput<GoMap, 'literal.string.raw'>
 	| ArmInput<BuildInput<GoMap, 'statement.block'>, statement_block$Slots>
 	| ArmInput<TailInput<GoMap, 'statement.block', 'block'>, statement_block$Slots>
-	| GoMap['nodes']['statement.block']
+	| NodeInput<GoMap, 'statement.block'>
 	| BuildInput<GoMap, 'statement.break'>
 	| TailInput<GoMap, 'statement.break', 'break'>
-	| GoMap['nodes']['statement.break']
+	| NodeInput<GoMap, 'statement.break'>
 	| BuildInput<GoMap, 'statement.continue'>
 	| TailInput<GoMap, 'statement.continue', 'continue'>
-	| GoMap['nodes']['statement.continue']
+	| NodeInput<GoMap, 'statement.continue'>
 	| ArmInput<BuildInput<GoMap, 'statement.defer'>, statement_defer$Slots>
 	| ArmInput<TailInput<GoMap, 'statement.defer', 'defer'>, statement_defer$Slots>
-	| GoMap['nodes']['statement.defer']
+	| NodeInput<GoMap, 'statement.defer'>
 	| ArmInput<BuildInput<GoMap, 'statement.go'>, statement_go$Slots>
 	| ArmInput<TailInput<GoMap, 'statement.go', 'go'>, statement_go$Slots>
-	| GoMap['nodes']['statement.go']
+	| NodeInput<GoMap, 'statement.go'>
 	| BuildInput<GoMap, 'statement.goto'>
 	| TailInput<GoMap, 'statement.goto', 'goto'>
-	| GoMap['nodes']['statement.goto']
+	| NodeInput<GoMap, 'statement.goto'>
 	| ArmInput<BuildInput<GoMap, 'statement.if'>, statement_if$Slots>
 	| ArmInput<TailInput<GoMap, 'statement.if', 'if'>, statement_if$Slots>
-	| GoMap['nodes']['statement.if']
+	| NodeInput<GoMap, 'statement.if'>
 	| ArmInput<BuildInput<GoMap, 'statement.labeled'>, statement_labeled$Slots>
 	| ArmInput<TailInput<GoMap, 'statement.labeled', 'labeled'>, statement_labeled$Slots>
-	| GoMap['nodes']['statement.labeled']
+	| NodeInput<GoMap, 'statement.labeled'>
 	| ArmInput<BuildInput<GoMap, 'statement.loop'>, statement_loop$Slots>
 	| ArmInput<TailInput<GoMap, 'statement.loop', 'loop'>, statement_loop$Slots>
-	| GoMap['nodes']['statement.loop']
+	| NodeInput<GoMap, 'statement.loop'>
 	| ArmInput<BuildInput<GoMap, 'statement.loop.counted'>, statement_loop_counted$Slots>
 	| ArmInput<TailInput<GoMap, 'statement.loop.counted', 'counted'>, statement_loop_counted$Slots>
-	| GoMap['nodes']['statement.loop.counted']
+	| NodeInput<GoMap, 'statement.loop.counted'>
 	| ArmInput<BuildInput<GoMap, 'statement.loop.for_each'>, statement_loop_for_each$Slots>
 	| ArmInput<TailInput<GoMap, 'statement.loop.for_each', 'for_each'>, statement_loop_for_each$Slots>
-	| GoMap['nodes']['statement.loop.for_each']
+	| NodeInput<GoMap, 'statement.loop.for_each'>
 	| ArmInput<BuildInput<GoMap, 'statement.loop.while'>, statement_loop_while$Slots>
 	| ArmInput<TailInput<GoMap, 'statement.loop.while', 'while'>, statement_loop_while$Slots>
-	| GoMap['nodes']['statement.loop.while']
+	| NodeInput<GoMap, 'statement.loop.while'>
 	| ArmInput<BuildInput<GoMap, 'statement.return'>, statement_return$Slots>
 	| ArmInput<TailInput<GoMap, 'statement.return', 'return'>, statement_return$Slots>
-	| GoMap['nodes']['statement.return']
+	| NodeInput<GoMap, 'statement.return'>
 	| ArmInput<BuildInput<GoMap, 'statement.select'>, statement_select$Slots>
 	| ArmInput<TailInput<GoMap, 'statement.select', 'select'>, statement_select$Slots>
-	| GoMap['nodes']['statement.select']
+	| NodeInput<GoMap, 'statement.select'>
 	| ArmInput<BuildInput<GoMap, 'statement.send'>, statement_send$Slots>
 	| ArmInput<TailInput<GoMap, 'statement.send', 'send'>, statement_send$Slots>
-	| GoMap['nodes']['statement.send']
+	| NodeInput<GoMap, 'statement.send'>
 	| ArmInput<BuildInput<GoMap, 'statement.switch'>, statement_switch$Slots>
 	| ArmInput<TailInput<GoMap, 'statement.switch', 'switch'>, statement_switch$Slots>
-	| GoMap['nodes']['statement.switch']
+	| NodeInput<GoMap, 'statement.switch'>
 	| ArmInput<BuildInput<GoMap, 'statement.switch.type'>, statement_switch_type$Slots>
 	| ArmInput<TailInput<GoMap, 'statement.switch.type', 'type'>, statement_switch_type$Slots>
-	| GoMap['nodes']['statement.switch.type'];
+	| NodeInput<GoMap, 'statement.switch.type'>;
 type _I2 =
 	| 'bool'
 	| 'default'
@@ -760,52 +762,52 @@ type _I2 =
 	| true
 	| ArmInput<BuildInput<GoMap, 'expression.binary.arithmetic.add'>, expression_binary_arithmetic_add$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.arithmetic.add', 'add'>, expression_binary_arithmetic_add$Slots>
-	| GoMap['nodes']['expression.binary.arithmetic.add']
+	| NodeInput<GoMap, 'expression.binary.arithmetic.add'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.arithmetic.divide'>, expression_binary_arithmetic_divide$Slots>
 	| ArmInput<
 			TailInput<GoMap, 'expression.binary.arithmetic.divide', 'divide'>,
 			expression_binary_arithmetic_divide$Slots
 	  >
-	| GoMap['nodes']['expression.binary.arithmetic.divide']
+	| NodeInput<GoMap, 'expression.binary.arithmetic.divide'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.arithmetic.modulo'>, expression_binary_arithmetic_modulo$Slots>
 	| ArmInput<
 			TailInput<GoMap, 'expression.binary.arithmetic.modulo', 'modulo'>,
 			expression_binary_arithmetic_modulo$Slots
 	  >
-	| GoMap['nodes']['expression.binary.arithmetic.modulo']
+	| NodeInput<GoMap, 'expression.binary.arithmetic.modulo'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.arithmetic.multiply'>, expression_binary_arithmetic_multiply$Slots>
 	| ArmInput<
 			TailInput<GoMap, 'expression.binary.arithmetic.multiply', 'multiply'>,
 			expression_binary_arithmetic_multiply$Slots
 	  >
-	| GoMap['nodes']['expression.binary.arithmetic.multiply']
+	| NodeInput<GoMap, 'expression.binary.arithmetic.multiply'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.arithmetic.subtract'>, expression_binary_arithmetic_subtract$Slots>
 	| ArmInput<
 			TailInput<GoMap, 'expression.binary.arithmetic.subtract', 'subtract'>,
 			expression_binary_arithmetic_subtract$Slots
 	  >
-	| GoMap['nodes']['expression.binary.arithmetic.subtract']
+	| NodeInput<GoMap, 'expression.binary.arithmetic.subtract'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.bitwise.and'>, expression_binary_bitwise_and$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.bitwise.and', 'bitwise.and'>, expression_binary_bitwise_and$Slots>
-	| GoMap['nodes']['expression.binary.bitwise.and']
+	| NodeInput<GoMap, 'expression.binary.bitwise.and'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.bitwise.and_not'>, expression_binary_bitwise_and_not$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.bitwise.and_not', 'and_not'>, expression_binary_bitwise_and_not$Slots>
-	| GoMap['nodes']['expression.binary.bitwise.and_not']
+	| NodeInput<GoMap, 'expression.binary.bitwise.and_not'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.bitwise.or'>, expression_binary_bitwise_or$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.bitwise.or', 'bitwise.or'>, expression_binary_bitwise_or$Slots>
-	| GoMap['nodes']['expression.binary.bitwise.or']
+	| NodeInput<GoMap, 'expression.binary.bitwise.or'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.bitwise.xor'>, expression_binary_bitwise_xor$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.bitwise.xor', 'xor'>, expression_binary_bitwise_xor$Slots>
-	| GoMap['nodes']['expression.binary.bitwise.xor']
+	| NodeInput<GoMap, 'expression.binary.bitwise.xor'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.comparison.equal'>, expression_binary_comparison_equal$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.comparison.equal', 'equal'>, expression_binary_comparison_equal$Slots>
-	| GoMap['nodes']['expression.binary.comparison.equal']
+	| NodeInput<GoMap, 'expression.binary.comparison.equal'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.comparison.greater'>, expression_binary_comparison_greater$Slots>
 	| ArmInput<
 			TailInput<GoMap, 'expression.binary.comparison.greater', 'greater'>,
 			expression_binary_comparison_greater$Slots
 	  >
-	| GoMap['nodes']['expression.binary.comparison.greater']
+	| NodeInput<GoMap, 'expression.binary.comparison.greater'>
 	| ArmInput<
 			BuildInput<GoMap, 'expression.binary.comparison.greater_equal'>,
 			expression_binary_comparison_greater_equal$Slots
@@ -814,10 +816,10 @@ type _I2 =
 			TailInput<GoMap, 'expression.binary.comparison.greater_equal', 'greater_equal'>,
 			expression_binary_comparison_greater_equal$Slots
 	  >
-	| GoMap['nodes']['expression.binary.comparison.greater_equal']
+	| NodeInput<GoMap, 'expression.binary.comparison.greater_equal'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.comparison.less'>, expression_binary_comparison_less$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.comparison.less', 'less'>, expression_binary_comparison_less$Slots>
-	| GoMap['nodes']['expression.binary.comparison.less']
+	| NodeInput<GoMap, 'expression.binary.comparison.less'>
 	| ArmInput<
 			BuildInput<GoMap, 'expression.binary.comparison.less_equal'>,
 			expression_binary_comparison_less_equal$Slots
@@ -826,135 +828,135 @@ type _I2 =
 			TailInput<GoMap, 'expression.binary.comparison.less_equal', 'less_equal'>,
 			expression_binary_comparison_less_equal$Slots
 	  >
-	| GoMap['nodes']['expression.binary.comparison.less_equal']
+	| NodeInput<GoMap, 'expression.binary.comparison.less_equal'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.comparison.not_equal'>, expression_binary_comparison_not_equal$Slots>
 	| ArmInput<
 			TailInput<GoMap, 'expression.binary.comparison.not_equal', 'not_equal'>,
 			expression_binary_comparison_not_equal$Slots
 	  >
-	| GoMap['nodes']['expression.binary.comparison.not_equal']
+	| NodeInput<GoMap, 'expression.binary.comparison.not_equal'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.logical.and'>, expression_binary_logical_and$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.logical.and', 'logical.and'>, expression_binary_logical_and$Slots>
-	| GoMap['nodes']['expression.binary.logical.and']
+	| NodeInput<GoMap, 'expression.binary.logical.and'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.logical.or'>, expression_binary_logical_or$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.logical.or', 'logical.or'>, expression_binary_logical_or$Slots>
-	| GoMap['nodes']['expression.binary.logical.or']
+	| NodeInput<GoMap, 'expression.binary.logical.or'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.shift.left'>, expression_binary_shift_left$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.shift.left', 'left'>, expression_binary_shift_left$Slots>
-	| GoMap['nodes']['expression.binary.shift.left']
+	| NodeInput<GoMap, 'expression.binary.shift.left'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.shift.right'>, expression_binary_shift_right$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.shift.right', 'right'>, expression_binary_shift_right$Slots>
-	| GoMap['nodes']['expression.binary.shift.right']
+	| NodeInput<GoMap, 'expression.binary.shift.right'>
 	| ArmInput<BuildInput<GoMap, 'expression.call'>, expression_call$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.call', 'call'>, expression_call$Slots>
-	| GoMap['nodes']['expression.call']
+	| NodeInput<GoMap, 'expression.call'>
 	| ArmInput<BuildInput<GoMap, 'expression.call.member'>, expression_call_member$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.call.member', 'call.member'>, expression_call_member$Slots>
-	| GoMap['nodes']['expression.call.member']
+	| NodeInput<GoMap, 'expression.call.member'>
 	| ArmInput<BuildInput<GoMap, 'expression.cast.assertion'>, expression_cast_assertion$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.cast.assertion', 'assertion'>, expression_cast_assertion$Slots>
-	| GoMap['nodes']['expression.cast.assertion']
+	| NodeInput<GoMap, 'expression.cast.assertion'>
 	| ArmInput<BuildInput<GoMap, 'expression.cast.conversion'>, expression_cast_conversion$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.cast.conversion', 'conversion'>, expression_cast_conversion$Slots>
-	| GoMap['nodes']['expression.cast.conversion']
+	| NodeInput<GoMap, 'expression.cast.conversion'>
 	| ArmInput<BuildInput<GoMap, 'expression.collection.list'>, expression_collection_list$Slots>
-	| GoMap['nodes']['expression.collection.list']
+	| NodeInput<GoMap, 'expression.collection.list'>
 	| ArmInput<BuildInput<GoMap, 'expression.collection.map'>, expression_collection_map$Slots>
-	| GoMap['nodes']['expression.collection.map']
+	| NodeInput<GoMap, 'expression.collection.map'>
 	| ArmInput<BuildInput<GoMap, 'expression.collection.struct'>, expression_collection_struct$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.collection.struct', 'struct'>, expression_collection_struct$Slots>
-	| GoMap['nodes']['expression.collection.struct']
+	| NodeInput<GoMap, 'expression.collection.struct'>
 	| ArmInput<BuildInput<GoMap, 'expression.function'>, expression_function$Slots>
-	| GoMap['nodes']['expression.function']
+	| NodeInput<GoMap, 'expression.function'>
 	| ArmInput<BuildInput<GoMap, 'expression.instantiation'>, expression_instantiation$Slots>
-	| GoMap['nodes']['expression.instantiation']
+	| NodeInput<GoMap, 'expression.instantiation'>
 	| ArmInput<BuildInput<GoMap, 'expression.member'>, expression_member$Slots>
-	| GoMap['nodes']['expression.member']
+	| NodeInput<GoMap, 'expression.member'>
 	| ArmInput<BuildInput<GoMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
-	| GoMap['nodes']['expression.parenthesized']
+	| NodeInput<GoMap, 'expression.parenthesized'>
 	| ArmInput<BuildInput<GoMap, 'expression.reference'>, expression_reference$Slots>
-	| GoMap['nodes']['expression.reference']
+	| NodeInput<GoMap, 'expression.reference'>
 	| ArmInput<BuildInput<GoMap, 'expression.slice'>, expression_slice$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.slice', 'slice'>, expression_slice$Slots>
-	| GoMap['nodes']['expression.slice']
+	| NodeInput<GoMap, 'expression.slice'>
 	| ArmInput<BuildInput<GoMap, 'expression.subscript'>, expression_subscript$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
-	| GoMap['nodes']['expression.subscript']
+	| NodeInput<GoMap, 'expression.subscript'>
 	| ArmInput<BuildInput<GoMap, 'expression.unary.bitwise_not'>, expression_unary_bitwise_not$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.unary.bitwise_not', 'bitwise_not'>, expression_unary_bitwise_not$Slots>
-	| GoMap['nodes']['expression.unary.bitwise_not']
+	| NodeInput<GoMap, 'expression.unary.bitwise_not'>
 	| ArmInput<BuildInput<GoMap, 'expression.unary.deref'>, expression_unary_deref$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.unary.deref', 'deref'>, expression_unary_deref$Slots>
-	| GoMap['nodes']['expression.unary.deref']
+	| NodeInput<GoMap, 'expression.unary.deref'>
 	| ArmInput<BuildInput<GoMap, 'expression.unary.negation'>, expression_unary_negation$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.unary.negation', 'negation'>, expression_unary_negation$Slots>
-	| GoMap['nodes']['expression.unary.negation']
+	| NodeInput<GoMap, 'expression.unary.negation'>
 	| ArmInput<BuildInput<GoMap, 'expression.unary.not'>, expression_unary_not$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.unary.not', 'not'>, expression_unary_not$Slots>
-	| GoMap['nodes']['expression.unary.not']
+	| NodeInput<GoMap, 'expression.unary.not'>
 	| ArmInput<BuildInput<GoMap, 'expression.unary.plus'>, expression_unary_plus$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.unary.plus', 'plus'>, expression_unary_plus$Slots>
-	| GoMap['nodes']['expression.unary.plus']
+	| NodeInput<GoMap, 'expression.unary.plus'>
 	| ArmInput<BuildInput<GoMap, 'expression.unary.receive'>, expression_unary_receive$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.unary.receive', 'receive'>, expression_unary_receive$Slots>
-	| GoMap['nodes']['expression.unary.receive']
+	| NodeInput<GoMap, 'expression.unary.receive'>
 	| BuildInput<GoMap, 'identifier.simple'>
 	| TailInput<GoMap, 'identifier.simple', 'simple' | 'identifier'>
-	| GoMap['nodes']['identifier.simple']
+	| NodeInput<GoMap, 'identifier.simple'>
 	| BuildInput<GoMap, 'literal.boolean.false'>
 	| TailInput<GoMap, 'literal.boolean.false', 'false'>
-	| GoMap['nodes']['literal.boolean.false']
+	| NodeInput<GoMap, 'literal.boolean.false'>
 	| BuildInput<GoMap, 'literal.boolean.true'>
 	| TailInput<GoMap, 'literal.boolean.true', 'true'>
-	| GoMap['nodes']['literal.boolean.true']
-	| BuildInput<GoMap, 'literal.character'>
-	| TailInput<GoMap, 'literal.character', 'character'>
-	| GoMap['nodes']['literal.character']
+	| NodeInput<GoMap, 'literal.boolean.true'>
+	| ArmInput<BuildInput<GoMap, 'literal.character'>, literal_character$Slots>
+	| ArmInput<TailInput<GoMap, 'literal.character', 'character'>, literal_character$Slots>
+	| NodeInput<GoMap, 'literal.character'>
 	| BuildInput<GoMap, 'literal.null'>
 	| TailInput<GoMap, 'literal.null', 'null'>
-	| GoMap['nodes']['literal.null']
+	| NodeInput<GoMap, 'literal.null'>
 	| BuildInput<GoMap, 'literal.number.float'>
 	| TailInput<GoMap, 'literal.number.float', 'float'>
-	| GoMap['nodes']['literal.number.float']
+	| NodeInput<GoMap, 'literal.number.float'>
 	| BuildInput<GoMap, 'literal.number.float.hex'>
 	| TailInput<GoMap, 'literal.number.float.hex', 'float.hex'>
-	| GoMap['nodes']['literal.number.float.hex']
+	| NodeInput<GoMap, 'literal.number.float.hex'>
 	| BuildInput<GoMap, 'literal.number.float.leading_point'>
 	| TailInput<GoMap, 'literal.number.float.leading_point', 'leading_point'>
-	| GoMap['nodes']['literal.number.float.leading_point']
+	| NodeInput<GoMap, 'literal.number.float.leading_point'>
 	| BuildInput<GoMap, 'literal.number.float.scientific'>
 	| TailInput<GoMap, 'literal.number.float.scientific', 'scientific'>
-	| GoMap['nodes']['literal.number.float.scientific']
+	| NodeInput<GoMap, 'literal.number.float.scientific'>
 	| BuildInput<GoMap, 'literal.number.integer'>
 	| TailInput<GoMap, 'literal.number.integer', 'integer'>
-	| GoMap['nodes']['literal.number.integer']
+	| NodeInput<GoMap, 'literal.number.integer'>
 	| BuildInput<GoMap, 'literal.number.integer.binary'>
 	| TailInput<GoMap, 'literal.number.integer.binary', 'integer.binary'>
-	| GoMap['nodes']['literal.number.integer.binary']
+	| NodeInput<GoMap, 'literal.number.integer.binary'>
 	| BuildInput<GoMap, 'literal.number.integer.hex'>
 	| TailInput<GoMap, 'literal.number.integer.hex', 'integer.hex'>
-	| GoMap['nodes']['literal.number.integer.hex']
+	| NodeInput<GoMap, 'literal.number.integer.hex'>
 	| BuildInput<GoMap, 'literal.number.integer.imaginary'>
 	| TailInput<GoMap, 'literal.number.integer.imaginary', 'imaginary'>
-	| GoMap['nodes']['literal.number.integer.imaginary']
+	| NodeInput<GoMap, 'literal.number.integer.imaginary'>
 	| BuildInput<GoMap, 'literal.number.integer.imaginary.binary'>
 	| TailInput<GoMap, 'literal.number.integer.imaginary.binary', 'imaginary.binary'>
-	| GoMap['nodes']['literal.number.integer.imaginary.binary']
+	| NodeInput<GoMap, 'literal.number.integer.imaginary.binary'>
 	| BuildInput<GoMap, 'literal.number.integer.imaginary.hex'>
 	| TailInput<GoMap, 'literal.number.integer.imaginary.hex', 'imaginary.hex'>
-	| GoMap['nodes']['literal.number.integer.imaginary.hex']
+	| NodeInput<GoMap, 'literal.number.integer.imaginary.hex'>
 	| BuildInput<GoMap, 'literal.number.integer.imaginary.octal'>
 	| TailInput<GoMap, 'literal.number.integer.imaginary.octal', 'imaginary.octal'>
-	| GoMap['nodes']['literal.number.integer.imaginary.octal']
+	| NodeInput<GoMap, 'literal.number.integer.imaginary.octal'>
 	| BuildInput<GoMap, 'literal.number.integer.octal'>
 	| TailInput<GoMap, 'literal.number.integer.octal', 'integer.octal'>
-	| GoMap['nodes']['literal.number.integer.octal']
+	| NodeInput<GoMap, 'literal.number.integer.octal'>
 	| BuildInput<GoMap, 'literal.string'>
 	| TailInput<GoMap, 'literal.string', 'string'>
-	| GoMap['nodes']['literal.string']
+	| NodeInput<GoMap, 'literal.string'>
 	| BuildInput<GoMap, 'literal.string.raw'>
 	| TailInput<GoMap, 'literal.string.raw', 'raw'>
-	| GoMap['nodes']['literal.string.raw'];
+	| NodeInput<GoMap, 'literal.string.raw'>;
 type _I3 =
 	| 'bool'
 	| 'default'
@@ -994,24 +996,24 @@ type _I3 =
 	| true
 	| BuildInput<GoMap, 'identifier.qualified'>
 	| TailInput<GoMap, 'identifier.qualified', 'qualified'>
-	| GoMap['nodes']['identifier.qualified']
+	| NodeInput<GoMap, 'identifier.qualified'>
 	| BuildInput<GoMap, 'identifier.simple'>
 	| TailInput<GoMap, 'identifier.simple', 'simple' | 'identifier'>
-	| GoMap['nodes']['identifier.simple']
+	| NodeInput<GoMap, 'identifier.simple'>
 	| ArmInput<BuildInput<GoMap, 'type.channel'>, type_channel$Slots>
 	| ArmInput<TailInput<GoMap, 'type.channel', 'channel'>, type_channel$Slots>
-	| GoMap['nodes']['type.channel']
+	| NodeInput<GoMap, 'type.channel'>
 	| ArmInput<BuildInput<GoMap, 'type.channel.receive_only'>, type_channel_receive_only$Slots>
 	| ArmInput<TailInput<GoMap, 'type.channel.receive_only', 'receive_only'>, type_channel_receive_only$Slots>
-	| GoMap['nodes']['type.channel.receive_only']
+	| NodeInput<GoMap, 'type.channel.receive_only'>
 	| ArmInput<BuildInput<GoMap, 'type.channel.send_only'>, type_channel_send_only$Slots>
 	| ArmInput<TailInput<GoMap, 'type.channel.send_only', 'send_only'>, type_channel_send_only$Slots>
-	| GoMap['nodes']['type.channel.send_only']
+	| NodeInput<GoMap, 'type.channel.send_only'>
 	| ArmInput<BuildInput<GoMap, 'type.declaration.interface'>, type_declaration_interface$Slots>
 	| ArmInput<TailInput<GoMap, 'type.declaration.interface', 'interface'>, type_declaration_interface$Slots>
-	| GoMap['nodes']['type.declaration.interface']
+	| NodeInput<GoMap, 'type.declaration.interface'>
 	| ArmInput<BuildInput<GoMap, 'type.expression.collection.list'>, type_expression_collection_list$Slots>
-	| GoMap['nodes']['type.expression.collection.list']
+	| NodeInput<GoMap, 'type.expression.collection.list'>
 	| ArmInput<
 			BuildInput<GoMap, 'type.expression.collection.list.sized', 'array_type'>,
 			type_expression_collection_list_sized$Slots
@@ -1020,23 +1022,23 @@ type _I3 =
 			TailInput<GoMap, 'type.expression.collection.list.sized', 'sized', 'array_type'>,
 			type_expression_collection_list_sized$Slots
 	  >
-	| GoMap['nodes']['type.expression.collection.list.sized']
+	| NodeInput<GoMap, 'type.expression.collection.list.sized'>
 	| ArmInput<BuildInput<GoMap, 'type.expression.collection.map'>, type_expression_collection_map$Slots>
-	| GoMap['nodes']['type.expression.collection.map']
+	| NodeInput<GoMap, 'type.expression.collection.map'>
 	| ArmInput<BuildInput<GoMap, 'type.expression.collection.object'>, type_expression_collection_object$Slots>
 	| ArmInput<TailInput<GoMap, 'type.expression.collection.object', 'object'>, type_expression_collection_object$Slots>
-	| GoMap['nodes']['type.expression.collection.object']
+	| NodeInput<GoMap, 'type.expression.collection.object'>
 	| ArmInput<BuildInput<GoMap, 'type.expression.function'>, type_expression_function$Slots>
-	| GoMap['nodes']['type.expression.function']
+	| NodeInput<GoMap, 'type.expression.function'>
 	| ArmInput<BuildInput<GoMap, 'type.expression.instantiation'>, type_expression_instantiation$Slots>
-	| GoMap['nodes']['type.expression.instantiation']
+	| NodeInput<GoMap, 'type.expression.instantiation'>
 	| ArmInput<BuildInput<GoMap, 'type.expression.parenthesized'>, type_expression_parenthesized$Slots>
-	| GoMap['nodes']['type.expression.parenthesized']
+	| NodeInput<GoMap, 'type.expression.parenthesized'>
 	| ArmInput<BuildInput<GoMap, 'type.expression.reference', 'pointer_type'>, type_expression_reference$Slots>
-	| GoMap['nodes']['type.expression.reference']
+	| NodeInput<GoMap, 'type.expression.reference'>
 	| ArmInput<BuildInput<GoMap, 'type.expression.unary.underlying'>, type_expression_unary_underlying$Slots>
 	| ArmInput<TailInput<GoMap, 'type.expression.unary.underlying', 'underlying'>, type_expression_unary_underlying$Slots>
-	| GoMap['nodes']['type.expression.unary.underlying']
+	| NodeInput<GoMap, 'type.expression.unary.underlying'>
 	| {
 			readonly $path: 'literal.boolean.false';
 			readonly $value: false;
@@ -1074,10 +1076,10 @@ type _I3 =
 type _I4 =
 	| PathInput<GoMap, 'literal.string'>
 	| TailInput<GoMap, 'literal.string', 'string'>
-	| GoMap['nodes']['literal.string']
+	| NodeInput<GoMap, 'literal.string'>
 	| BuildInput<GoMap, 'literal.string.raw'>
 	| TailInput<GoMap, 'literal.string.raw', 'raw'>
-	| GoMap['nodes']['literal.string.raw'];
+	| NodeInput<GoMap, 'literal.string.raw'>;
 type _I5 =
 	| ArmInput<
 			BuildInput<GoMap, 'declaration.constant', 'const_spec_explicit' | 'const_spec_implicit'>,
@@ -1095,18 +1097,18 @@ type _I5 =
 			TailInput<GoMap, 'declaration.constant', 'constant', 'const_spec_explicit' | 'const_spec_implicit'>,
 			declaration_constant$280$Slots
 	  >
-	| GoMap['nodes']['declaration.constant']
+	| NodeInput<GoMap, 'declaration.constant'>
 	| ArmInput<BuildInput<GoMap, 'declaration.constant.private'>, declaration_constant_private$Slots>
 	| ArmInput<TailInput<GoMap, 'declaration.constant.private', 'private'>, declaration_constant_private$Slots>
-	| GoMap['nodes']['declaration.constant.private']
+	| NodeInput<GoMap, 'declaration.constant.private'>
 	| ArmInput<BuildInput<GoMap, 'declaration.constant.public'>, declaration_constant_public$Slots>
 	| ArmInput<TailInput<GoMap, 'declaration.constant.public', 'public'>, declaration_constant_public$Slots>
-	| GoMap['nodes']['declaration.constant.public'];
+	| NodeInput<GoMap, 'declaration.constant.public'>;
 type _I6 =
 	| Text<GoMap, 'identifier.simple'>
 	| BuildInput<GoMap, 'identifier.simple'>
 	| TailInput<GoMap, 'identifier.simple', 'identifier'>
-	| GoMap['nodes']['identifier.simple'];
+	| NodeInput<GoMap, 'identifier.simple'>;
 type _I7 =
 	| 'bool'
 	| 'float32'
@@ -1138,25 +1140,25 @@ type _I7 =
 	| Text<GoMap, 'type.primitive.string'>
 	| BuildInput<GoMap, 'identifier.qualified'>
 	| TailInput<GoMap, 'identifier.qualified', 'qualified'>
-	| GoMap['nodes']['identifier.qualified']
+	| NodeInput<GoMap, 'identifier.qualified'>
 	| BuildInput<GoMap, 'identifier.simple'>
 	| TailInput<GoMap, 'identifier.simple', 'simple' | 'identifier'>
-	| GoMap['nodes']['identifier.simple']
+	| NodeInput<GoMap, 'identifier.simple'>
 	| ArmInput<BuildInput<GoMap, 'type.channel'>, type_channel$Slots>
 	| ArmInput<TailInput<GoMap, 'type.channel', 'channel'>, type_channel$Slots>
-	| GoMap['nodes']['type.channel']
+	| NodeInput<GoMap, 'type.channel'>
 	| ArmInput<BuildInput<GoMap, 'type.channel.receive_only'>, type_channel_receive_only$Slots>
 	| ArmInput<TailInput<GoMap, 'type.channel.receive_only', 'receive_only'>, type_channel_receive_only$Slots>
-	| GoMap['nodes']['type.channel.receive_only']
+	| NodeInput<GoMap, 'type.channel.receive_only'>
 	| ArmInput<BuildInput<GoMap, 'type.channel.send_only'>, type_channel_send_only$Slots>
 	| ArmInput<TailInput<GoMap, 'type.channel.send_only', 'send_only'>, type_channel_send_only$Slots>
-	| GoMap['nodes']['type.channel.send_only']
+	| NodeInput<GoMap, 'type.channel.send_only'>
 	| ArmInput<BuildInput<GoMap, 'type.declaration.interface'>, type_declaration_interface$Slots>
 	| ArmInput<TailInput<GoMap, 'type.declaration.interface', 'interface'>, type_declaration_interface$Slots>
-	| GoMap['nodes']['type.declaration.interface']
+	| NodeInput<GoMap, 'type.declaration.interface'>
 	| ArmInput<BuildInput<GoMap, 'type.expression.collection.list'>, type_expression_collection_list$Slots>
 	| ArmInput<TailInput<GoMap, 'type.expression.collection.list', 'list'>, type_expression_collection_list$Slots>
-	| GoMap['nodes']['type.expression.collection.list']
+	| NodeInput<GoMap, 'type.expression.collection.list'>
 	| ArmInput<
 			BuildInput<GoMap, 'type.expression.collection.list.sized', 'array_type'>,
 			type_expression_collection_list_sized$Slots
@@ -1165,31 +1167,31 @@ type _I7 =
 			TailInput<GoMap, 'type.expression.collection.list.sized', 'sized', 'array_type'>,
 			type_expression_collection_list_sized$Slots
 	  >
-	| GoMap['nodes']['type.expression.collection.list.sized']
+	| NodeInput<GoMap, 'type.expression.collection.list.sized'>
 	| ArmInput<BuildInput<GoMap, 'type.expression.collection.map'>, type_expression_collection_map$Slots>
 	| ArmInput<TailInput<GoMap, 'type.expression.collection.map', 'map'>, type_expression_collection_map$Slots>
-	| GoMap['nodes']['type.expression.collection.map']
+	| NodeInput<GoMap, 'type.expression.collection.map'>
 	| ArmInput<BuildInput<GoMap, 'type.expression.collection.object'>, type_expression_collection_object$Slots>
 	| ArmInput<TailInput<GoMap, 'type.expression.collection.object', 'object'>, type_expression_collection_object$Slots>
-	| GoMap['nodes']['type.expression.collection.object']
+	| NodeInput<GoMap, 'type.expression.collection.object'>
 	| ArmInput<BuildInput<GoMap, 'type.expression.function'>, type_expression_function$Slots>
 	| ArmInput<TailInput<GoMap, 'type.expression.function', 'function'>, type_expression_function$Slots>
-	| GoMap['nodes']['type.expression.function']
+	| NodeInput<GoMap, 'type.expression.function'>
 	| ArmInput<BuildInput<GoMap, 'type.expression.instantiation'>, type_expression_instantiation$Slots>
 	| ArmInput<TailInput<GoMap, 'type.expression.instantiation', 'instantiation'>, type_expression_instantiation$Slots>
-	| GoMap['nodes']['type.expression.instantiation']
+	| NodeInput<GoMap, 'type.expression.instantiation'>
 	| ArmInput<BuildInput<GoMap, 'type.expression.parenthesized'>, type_expression_parenthesized$Slots>
 	| ArmInput<TailInput<GoMap, 'type.expression.parenthesized', 'parenthesized'>, type_expression_parenthesized$Slots>
-	| GoMap['nodes']['type.expression.parenthesized']
+	| NodeInput<GoMap, 'type.expression.parenthesized'>
 	| ArmInput<BuildInput<GoMap, 'type.expression.reference', 'pointer_type'>, type_expression_reference$Slots>
 	| ArmInput<
 			TailInput<GoMap, 'type.expression.reference', 'reference', 'pointer_type'>,
 			type_expression_reference$Slots
 	  >
-	| GoMap['nodes']['type.expression.reference']
+	| NodeInput<GoMap, 'type.expression.reference'>
 	| ArmInput<BuildInput<GoMap, 'type.expression.unary.underlying'>, type_expression_unary_underlying$Slots>
 	| ArmInput<TailInput<GoMap, 'type.expression.unary.underlying', 'underlying'>, type_expression_unary_underlying$Slots>
-	| GoMap['nodes']['type.expression.unary.underlying'];
+	| NodeInput<GoMap, 'type.expression.unary.underlying'>;
 type _I8 =
 	| 'iota'
 	| Text<GoMap, 'identifier.simple'>
@@ -1200,52 +1202,52 @@ type _I8 =
 	| true
 	| ArmInput<BuildInput<GoMap, 'expression.binary.arithmetic.add'>, expression_binary_arithmetic_add$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.arithmetic.add', 'add'>, expression_binary_arithmetic_add$Slots>
-	| GoMap['nodes']['expression.binary.arithmetic.add']
+	| NodeInput<GoMap, 'expression.binary.arithmetic.add'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.arithmetic.divide'>, expression_binary_arithmetic_divide$Slots>
 	| ArmInput<
 			TailInput<GoMap, 'expression.binary.arithmetic.divide', 'divide'>,
 			expression_binary_arithmetic_divide$Slots
 	  >
-	| GoMap['nodes']['expression.binary.arithmetic.divide']
+	| NodeInput<GoMap, 'expression.binary.arithmetic.divide'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.arithmetic.modulo'>, expression_binary_arithmetic_modulo$Slots>
 	| ArmInput<
 			TailInput<GoMap, 'expression.binary.arithmetic.modulo', 'modulo'>,
 			expression_binary_arithmetic_modulo$Slots
 	  >
-	| GoMap['nodes']['expression.binary.arithmetic.modulo']
+	| NodeInput<GoMap, 'expression.binary.arithmetic.modulo'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.arithmetic.multiply'>, expression_binary_arithmetic_multiply$Slots>
 	| ArmInput<
 			TailInput<GoMap, 'expression.binary.arithmetic.multiply', 'multiply'>,
 			expression_binary_arithmetic_multiply$Slots
 	  >
-	| GoMap['nodes']['expression.binary.arithmetic.multiply']
+	| NodeInput<GoMap, 'expression.binary.arithmetic.multiply'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.arithmetic.subtract'>, expression_binary_arithmetic_subtract$Slots>
 	| ArmInput<
 			TailInput<GoMap, 'expression.binary.arithmetic.subtract', 'subtract'>,
 			expression_binary_arithmetic_subtract$Slots
 	  >
-	| GoMap['nodes']['expression.binary.arithmetic.subtract']
+	| NodeInput<GoMap, 'expression.binary.arithmetic.subtract'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.bitwise.and'>, expression_binary_bitwise_and$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.bitwise.and', 'bitwise.and'>, expression_binary_bitwise_and$Slots>
-	| GoMap['nodes']['expression.binary.bitwise.and']
+	| NodeInput<GoMap, 'expression.binary.bitwise.and'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.bitwise.and_not'>, expression_binary_bitwise_and_not$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.bitwise.and_not', 'and_not'>, expression_binary_bitwise_and_not$Slots>
-	| GoMap['nodes']['expression.binary.bitwise.and_not']
+	| NodeInput<GoMap, 'expression.binary.bitwise.and_not'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.bitwise.or'>, expression_binary_bitwise_or$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.bitwise.or', 'bitwise.or'>, expression_binary_bitwise_or$Slots>
-	| GoMap['nodes']['expression.binary.bitwise.or']
+	| NodeInput<GoMap, 'expression.binary.bitwise.or'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.bitwise.xor'>, expression_binary_bitwise_xor$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.bitwise.xor', 'xor'>, expression_binary_bitwise_xor$Slots>
-	| GoMap['nodes']['expression.binary.bitwise.xor']
+	| NodeInput<GoMap, 'expression.binary.bitwise.xor'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.comparison.equal'>, expression_binary_comparison_equal$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.comparison.equal', 'equal'>, expression_binary_comparison_equal$Slots>
-	| GoMap['nodes']['expression.binary.comparison.equal']
+	| NodeInput<GoMap, 'expression.binary.comparison.equal'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.comparison.greater'>, expression_binary_comparison_greater$Slots>
 	| ArmInput<
 			TailInput<GoMap, 'expression.binary.comparison.greater', 'greater'>,
 			expression_binary_comparison_greater$Slots
 	  >
-	| GoMap['nodes']['expression.binary.comparison.greater']
+	| NodeInput<GoMap, 'expression.binary.comparison.greater'>
 	| ArmInput<
 			BuildInput<GoMap, 'expression.binary.comparison.greater_equal'>,
 			expression_binary_comparison_greater_equal$Slots
@@ -1254,10 +1256,10 @@ type _I8 =
 			TailInput<GoMap, 'expression.binary.comparison.greater_equal', 'greater_equal'>,
 			expression_binary_comparison_greater_equal$Slots
 	  >
-	| GoMap['nodes']['expression.binary.comparison.greater_equal']
+	| NodeInput<GoMap, 'expression.binary.comparison.greater_equal'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.comparison.less'>, expression_binary_comparison_less$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.comparison.less', 'less'>, expression_binary_comparison_less$Slots>
-	| GoMap['nodes']['expression.binary.comparison.less']
+	| NodeInput<GoMap, 'expression.binary.comparison.less'>
 	| ArmInput<
 			BuildInput<GoMap, 'expression.binary.comparison.less_equal'>,
 			expression_binary_comparison_less_equal$Slots
@@ -1266,161 +1268,161 @@ type _I8 =
 			TailInput<GoMap, 'expression.binary.comparison.less_equal', 'less_equal'>,
 			expression_binary_comparison_less_equal$Slots
 	  >
-	| GoMap['nodes']['expression.binary.comparison.less_equal']
+	| NodeInput<GoMap, 'expression.binary.comparison.less_equal'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.comparison.not_equal'>, expression_binary_comparison_not_equal$Slots>
 	| ArmInput<
 			TailInput<GoMap, 'expression.binary.comparison.not_equal', 'not_equal'>,
 			expression_binary_comparison_not_equal$Slots
 	  >
-	| GoMap['nodes']['expression.binary.comparison.not_equal']
+	| NodeInput<GoMap, 'expression.binary.comparison.not_equal'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.logical.and'>, expression_binary_logical_and$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.logical.and', 'logical.and'>, expression_binary_logical_and$Slots>
-	| GoMap['nodes']['expression.binary.logical.and']
+	| NodeInput<GoMap, 'expression.binary.logical.and'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.logical.or'>, expression_binary_logical_or$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.logical.or', 'logical.or'>, expression_binary_logical_or$Slots>
-	| GoMap['nodes']['expression.binary.logical.or']
+	| NodeInput<GoMap, 'expression.binary.logical.or'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.shift.left'>, expression_binary_shift_left$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.shift.left', 'left'>, expression_binary_shift_left$Slots>
-	| GoMap['nodes']['expression.binary.shift.left']
+	| NodeInput<GoMap, 'expression.binary.shift.left'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.shift.right'>, expression_binary_shift_right$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.shift.right', 'right'>, expression_binary_shift_right$Slots>
-	| GoMap['nodes']['expression.binary.shift.right']
+	| NodeInput<GoMap, 'expression.binary.shift.right'>
 	| ArmInput<BuildInput<GoMap, 'expression.call'>, expression_call$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.call', 'call'>, expression_call$Slots>
-	| GoMap['nodes']['expression.call']
+	| NodeInput<GoMap, 'expression.call'>
 	| ArmInput<BuildInput<GoMap, 'expression.call.member'>, expression_call_member$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.call.member', 'call.member'>, expression_call_member$Slots>
-	| GoMap['nodes']['expression.call.member']
+	| NodeInput<GoMap, 'expression.call.member'>
 	| ArmInput<BuildInput<GoMap, 'expression.cast.assertion'>, expression_cast_assertion$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.cast.assertion', 'assertion'>, expression_cast_assertion$Slots>
-	| GoMap['nodes']['expression.cast.assertion']
+	| NodeInput<GoMap, 'expression.cast.assertion'>
 	| ArmInput<BuildInput<GoMap, 'expression.cast.conversion'>, expression_cast_conversion$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.cast.conversion', 'conversion'>, expression_cast_conversion$Slots>
-	| GoMap['nodes']['expression.cast.conversion']
+	| NodeInput<GoMap, 'expression.cast.conversion'>
 	| ArmInput<BuildInput<GoMap, 'expression.collection.list'>, expression_collection_list$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.collection.list', 'list'>, expression_collection_list$Slots>
-	| GoMap['nodes']['expression.collection.list']
+	| NodeInput<GoMap, 'expression.collection.list'>
 	| ArmInput<BuildInput<GoMap, 'expression.collection.map'>, expression_collection_map$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.collection.map', 'map'>, expression_collection_map$Slots>
-	| GoMap['nodes']['expression.collection.map']
+	| NodeInput<GoMap, 'expression.collection.map'>
 	| ArmInput<BuildInput<GoMap, 'expression.collection.struct'>, expression_collection_struct$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.collection.struct', 'struct'>, expression_collection_struct$Slots>
-	| GoMap['nodes']['expression.collection.struct']
+	| NodeInput<GoMap, 'expression.collection.struct'>
 	| ArmInput<BuildInput<GoMap, 'expression.function'>, expression_function$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.function', 'function'>, expression_function$Slots>
-	| GoMap['nodes']['expression.function']
+	| NodeInput<GoMap, 'expression.function'>
 	| ArmInput<BuildInput<GoMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
-	| GoMap['nodes']['expression.instantiation']
+	| NodeInput<GoMap, 'expression.instantiation'>
 	| ArmInput<BuildInput<GoMap, 'expression.member'>, expression_member$Slots>
-	| GoMap['nodes']['expression.member']
+	| NodeInput<GoMap, 'expression.member'>
 	| ArmInput<BuildInput<GoMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
-	| GoMap['nodes']['expression.parenthesized']
+	| NodeInput<GoMap, 'expression.parenthesized'>
 	| ArmInput<BuildInput<GoMap, 'expression.reference'>, expression_reference$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.reference', 'reference'>, expression_reference$Slots>
-	| GoMap['nodes']['expression.reference']
+	| NodeInput<GoMap, 'expression.reference'>
 	| ArmInput<BuildInput<GoMap, 'expression.slice'>, expression_slice$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.slice', 'slice'>, expression_slice$Slots>
-	| GoMap['nodes']['expression.slice']
+	| NodeInput<GoMap, 'expression.slice'>
 	| ArmInput<BuildInput<GoMap, 'expression.subscript'>, expression_subscript$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
-	| GoMap['nodes']['expression.subscript']
+	| NodeInput<GoMap, 'expression.subscript'>
 	| ArmInput<BuildInput<GoMap, 'expression.unary.bitwise_not'>, expression_unary_bitwise_not$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.unary.bitwise_not', 'bitwise_not'>, expression_unary_bitwise_not$Slots>
-	| GoMap['nodes']['expression.unary.bitwise_not']
+	| NodeInput<GoMap, 'expression.unary.bitwise_not'>
 	| ArmInput<BuildInput<GoMap, 'expression.unary.deref'>, expression_unary_deref$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.unary.deref', 'deref'>, expression_unary_deref$Slots>
-	| GoMap['nodes']['expression.unary.deref']
+	| NodeInput<GoMap, 'expression.unary.deref'>
 	| ArmInput<BuildInput<GoMap, 'expression.unary.negation'>, expression_unary_negation$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.unary.negation', 'negation'>, expression_unary_negation$Slots>
-	| GoMap['nodes']['expression.unary.negation']
+	| NodeInput<GoMap, 'expression.unary.negation'>
 	| ArmInput<BuildInput<GoMap, 'expression.unary.not'>, expression_unary_not$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.unary.not', 'not'>, expression_unary_not$Slots>
-	| GoMap['nodes']['expression.unary.not']
+	| NodeInput<GoMap, 'expression.unary.not'>
 	| ArmInput<BuildInput<GoMap, 'expression.unary.plus'>, expression_unary_plus$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.unary.plus', 'plus'>, expression_unary_plus$Slots>
-	| GoMap['nodes']['expression.unary.plus']
+	| NodeInput<GoMap, 'expression.unary.plus'>
 	| ArmInput<BuildInput<GoMap, 'expression.unary.receive'>, expression_unary_receive$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.unary.receive', 'receive'>, expression_unary_receive$Slots>
-	| GoMap['nodes']['expression.unary.receive']
+	| NodeInput<GoMap, 'expression.unary.receive'>
 	| BuildInput<GoMap, 'identifier.simple'>
 	| TailInput<GoMap, 'identifier.simple', 'simple' | 'identifier'>
-	| GoMap['nodes']['identifier.simple']
+	| NodeInput<GoMap, 'identifier.simple'>
 	| BuildInput<GoMap, 'literal.boolean.false'>
 	| TailInput<GoMap, 'literal.boolean.false', 'false'>
-	| GoMap['nodes']['literal.boolean.false']
+	| NodeInput<GoMap, 'literal.boolean.false'>
 	| BuildInput<GoMap, 'literal.boolean.true'>
 	| TailInput<GoMap, 'literal.boolean.true', 'true'>
-	| GoMap['nodes']['literal.boolean.true']
-	| BuildInput<GoMap, 'literal.character'>
-	| TailInput<GoMap, 'literal.character', 'character'>
-	| GoMap['nodes']['literal.character']
+	| NodeInput<GoMap, 'literal.boolean.true'>
+	| ArmInput<BuildInput<GoMap, 'literal.character'>, literal_character$Slots>
+	| ArmInput<TailInput<GoMap, 'literal.character', 'character'>, literal_character$Slots>
+	| NodeInput<GoMap, 'literal.character'>
 	| BuildInput<GoMap, 'literal.null'>
 	| TailInput<GoMap, 'literal.null', 'null'>
-	| GoMap['nodes']['literal.null']
+	| NodeInput<GoMap, 'literal.null'>
 	| BuildInput<GoMap, 'literal.number.float'>
 	| TailInput<GoMap, 'literal.number.float', 'float'>
-	| GoMap['nodes']['literal.number.float']
+	| NodeInput<GoMap, 'literal.number.float'>
 	| BuildInput<GoMap, 'literal.number.float.hex'>
 	| TailInput<GoMap, 'literal.number.float.hex', 'float.hex'>
-	| GoMap['nodes']['literal.number.float.hex']
+	| NodeInput<GoMap, 'literal.number.float.hex'>
 	| BuildInput<GoMap, 'literal.number.float.leading_point'>
 	| TailInput<GoMap, 'literal.number.float.leading_point', 'leading_point'>
-	| GoMap['nodes']['literal.number.float.leading_point']
+	| NodeInput<GoMap, 'literal.number.float.leading_point'>
 	| BuildInput<GoMap, 'literal.number.float.scientific'>
 	| TailInput<GoMap, 'literal.number.float.scientific', 'scientific'>
-	| GoMap['nodes']['literal.number.float.scientific']
+	| NodeInput<GoMap, 'literal.number.float.scientific'>
 	| BuildInput<GoMap, 'literal.number.integer'>
 	| TailInput<GoMap, 'literal.number.integer', 'integer'>
-	| GoMap['nodes']['literal.number.integer']
+	| NodeInput<GoMap, 'literal.number.integer'>
 	| BuildInput<GoMap, 'literal.number.integer.binary'>
 	| TailInput<GoMap, 'literal.number.integer.binary', 'integer.binary'>
-	| GoMap['nodes']['literal.number.integer.binary']
+	| NodeInput<GoMap, 'literal.number.integer.binary'>
 	| BuildInput<GoMap, 'literal.number.integer.hex'>
 	| TailInput<GoMap, 'literal.number.integer.hex', 'integer.hex'>
-	| GoMap['nodes']['literal.number.integer.hex']
+	| NodeInput<GoMap, 'literal.number.integer.hex'>
 	| BuildInput<GoMap, 'literal.number.integer.imaginary'>
 	| TailInput<GoMap, 'literal.number.integer.imaginary', 'imaginary'>
-	| GoMap['nodes']['literal.number.integer.imaginary']
+	| NodeInput<GoMap, 'literal.number.integer.imaginary'>
 	| BuildInput<GoMap, 'literal.number.integer.imaginary.binary'>
 	| TailInput<GoMap, 'literal.number.integer.imaginary.binary', 'imaginary.binary'>
-	| GoMap['nodes']['literal.number.integer.imaginary.binary']
+	| NodeInput<GoMap, 'literal.number.integer.imaginary.binary'>
 	| BuildInput<GoMap, 'literal.number.integer.imaginary.hex'>
 	| TailInput<GoMap, 'literal.number.integer.imaginary.hex', 'imaginary.hex'>
-	| GoMap['nodes']['literal.number.integer.imaginary.hex']
+	| NodeInput<GoMap, 'literal.number.integer.imaginary.hex'>
 	| BuildInput<GoMap, 'literal.number.integer.imaginary.octal'>
 	| TailInput<GoMap, 'literal.number.integer.imaginary.octal', 'imaginary.octal'>
-	| GoMap['nodes']['literal.number.integer.imaginary.octal']
+	| NodeInput<GoMap, 'literal.number.integer.imaginary.octal'>
 	| BuildInput<GoMap, 'literal.number.integer.octal'>
 	| TailInput<GoMap, 'literal.number.integer.octal', 'integer.octal'>
-	| GoMap['nodes']['literal.number.integer.octal']
+	| NodeInput<GoMap, 'literal.number.integer.octal'>
 	| BuildInput<GoMap, 'literal.string'>
 	| TailInput<GoMap, 'literal.string', 'string'>
-	| GoMap['nodes']['literal.string']
+	| NodeInput<GoMap, 'literal.string'>
 	| BuildInput<GoMap, 'literal.string.raw'>
 	| TailInput<GoMap, 'literal.string.raw', 'raw'>
-	| GoMap['nodes']['literal.string.raw'];
+	| NodeInput<GoMap, 'literal.string.raw'>;
 type _I9 =
 	| ArmInput<BuildInput<GoMap, 'declaration.parameter', 'parameter_declaration'>, declaration_parameter$Slots>
 	| ArmInput<
 			TailInput<GoMap, 'declaration.parameter', 'parameter', 'parameter_declaration'>,
 			declaration_parameter$Slots
 	  >
-	| GoMap['nodes']['declaration.parameter']
+	| NodeInput<GoMap, 'declaration.parameter'>
 	| ArmInput<BuildInput<GoMap, 'declaration.parameter.variadic'>, declaration_parameter_variadic$Slots>
 	| ArmInput<TailInput<GoMap, 'declaration.parameter.variadic', 'variadic'>, declaration_parameter_variadic$Slots>
-	| GoMap['nodes']['declaration.parameter.variadic'];
+	| NodeInput<GoMap, 'declaration.parameter.variadic'>;
 type _I10 =
 	| ArmInput<PathInput<GoMap, 'declaration.type_parameter'>, declaration_type_parameter$Slots>
-	| GoMap['nodes']['declaration.type_parameter'];
+	| NodeInput<GoMap, 'declaration.type_parameter'>;
 type _I11 =
 	| '_'
 	| Text<GoMap, 'identifier.simple'>
 	| Text<GoMap, 'pattern.wildcard'>
 	| BuildInput<GoMap, 'identifier.simple'>
 	| TailInput<GoMap, 'identifier.simple', 'simple' | 'identifier'>
-	| GoMap['nodes']['identifier.simple'];
+	| NodeInput<GoMap, 'identifier.simple'>;
 type _I12 =
 	| 'bool'
 	| 'float32'
@@ -1452,25 +1454,25 @@ type _I12 =
 	| Text<GoMap, 'type.primitive.string'>
 	| BuildInput<GoMap, 'identifier.qualified'>
 	| TailInput<GoMap, 'identifier.qualified', 'qualified'>
-	| GoMap['nodes']['identifier.qualified']
+	| NodeInput<GoMap, 'identifier.qualified'>
 	| BuildInput<GoMap, 'identifier.simple'>
 	| TailInput<GoMap, 'identifier.simple', 'simple' | 'identifier'>
-	| GoMap['nodes']['identifier.simple']
+	| NodeInput<GoMap, 'identifier.simple'>
 	| ArmInput<BuildInput<GoMap, 'type.channel'>, type_channel$Slots>
 	| ArmInput<TailInput<GoMap, 'type.channel', 'channel'>, type_channel$Slots>
-	| GoMap['nodes']['type.channel']
+	| NodeInput<GoMap, 'type.channel'>
 	| ArmInput<BuildInput<GoMap, 'type.channel.receive_only'>, type_channel_receive_only$Slots>
 	| ArmInput<TailInput<GoMap, 'type.channel.receive_only', 'receive_only'>, type_channel_receive_only$Slots>
-	| GoMap['nodes']['type.channel.receive_only']
+	| NodeInput<GoMap, 'type.channel.receive_only'>
 	| ArmInput<BuildInput<GoMap, 'type.channel.send_only'>, type_channel_send_only$Slots>
 	| ArmInput<TailInput<GoMap, 'type.channel.send_only', 'send_only'>, type_channel_send_only$Slots>
-	| GoMap['nodes']['type.channel.send_only']
+	| NodeInput<GoMap, 'type.channel.send_only'>
 	| ArmInput<BuildInput<GoMap, 'type.declaration.interface'>, type_declaration_interface$Slots>
 	| ArmInput<TailInput<GoMap, 'type.declaration.interface', 'interface'>, type_declaration_interface$Slots>
-	| GoMap['nodes']['type.declaration.interface']
+	| NodeInput<GoMap, 'type.declaration.interface'>
 	| ArmInput<BuildInput<GoMap, 'type.expression.collection.list'>, type_expression_collection_list$Slots>
 	| ArmInput<TailInput<GoMap, 'type.expression.collection.list', 'list'>, type_expression_collection_list$Slots>
-	| GoMap['nodes']['type.expression.collection.list']
+	| NodeInput<GoMap, 'type.expression.collection.list'>
 	| ArmInput<
 			BuildInput<GoMap, 'type.expression.collection.list.sized', 'array_type'>,
 			type_expression_collection_list_sized$Slots
@@ -1479,22 +1481,22 @@ type _I12 =
 			TailInput<GoMap, 'type.expression.collection.list.sized', 'sized', 'array_type'>,
 			type_expression_collection_list_sized$Slots
 	  >
-	| GoMap['nodes']['type.expression.collection.list.sized']
+	| NodeInput<GoMap, 'type.expression.collection.list.sized'>
 	| ArmInput<BuildInput<GoMap, 'type.expression.collection.map'>, type_expression_collection_map$Slots>
 	| ArmInput<TailInput<GoMap, 'type.expression.collection.map', 'map'>, type_expression_collection_map$Slots>
-	| GoMap['nodes']['type.expression.collection.map']
+	| NodeInput<GoMap, 'type.expression.collection.map'>
 	| ArmInput<BuildInput<GoMap, 'type.expression.collection.object'>, type_expression_collection_object$Slots>
 	| ArmInput<TailInput<GoMap, 'type.expression.collection.object', 'object'>, type_expression_collection_object$Slots>
-	| GoMap['nodes']['type.expression.collection.object']
+	| NodeInput<GoMap, 'type.expression.collection.object'>
 	| ArmInput<BuildInput<GoMap, 'type.expression.function'>, type_expression_function$Slots>
 	| ArmInput<TailInput<GoMap, 'type.expression.function', 'function'>, type_expression_function$Slots>
-	| GoMap['nodes']['type.expression.function']
+	| NodeInput<GoMap, 'type.expression.function'>
 	| ArmInput<BuildInput<GoMap, 'type.expression.instantiation'>, type_expression_instantiation$Slots>
 	| ArmInput<TailInput<GoMap, 'type.expression.instantiation', 'instantiation'>, type_expression_instantiation$Slots>
-	| GoMap['nodes']['type.expression.instantiation']
+	| NodeInput<GoMap, 'type.expression.instantiation'>
 	| ArmInput<BuildInput<GoMap, 'type.expression.parenthesized'>, type_expression_parenthesized$Slots>
 	| ArmInput<TailInput<GoMap, 'type.expression.parenthesized', 'parenthesized'>, type_expression_parenthesized$Slots>
-	| GoMap['nodes']['type.expression.parenthesized']
+	| NodeInput<GoMap, 'type.expression.parenthesized'>
 	| ArmInput<
 			BuildInput<GoMap, 'type.expression.reference', 'pointer_type$305' | 'pointer_type'>,
 			type_expression_reference$Slots
@@ -1513,7 +1515,7 @@ type _I12 =
 	  >
 	| ArmInput<BuildInput<GoMap, 'type.expression.unary.underlying'>, type_expression_unary_underlying$Slots>
 	| ArmInput<TailInput<GoMap, 'type.expression.unary.underlying', 'underlying'>, type_expression_unary_underlying$Slots>
-	| GoMap['nodes']['type.expression.unary.underlying'];
+	| NodeInput<GoMap, 'type.expression.unary.underlying'>;
 type _I13 =
 	| 'bool'
 	| 'float32'
@@ -1545,13 +1547,13 @@ type _I13 =
 	| Text<GoMap, 'type.primitive.string'>
 	| BuildInput<GoMap, 'identifier.qualified'>
 	| TailInput<GoMap, 'identifier.qualified', 'qualified'>
-	| GoMap['nodes']['identifier.qualified']
+	| NodeInput<GoMap, 'identifier.qualified'>
 	| BuildInput<GoMap, 'identifier.simple'>
 	| TailInput<GoMap, 'identifier.simple', 'simple' | 'identifier'>
-	| GoMap['nodes']['identifier.simple']
+	| NodeInput<GoMap, 'identifier.simple'>
 	| ArmInput<BuildInput<GoMap, 'type.expression.instantiation'>, type_expression_instantiation$Slots>
 	| ArmInput<TailInput<GoMap, 'type.expression.instantiation', 'instantiation'>, type_expression_instantiation$Slots>
-	| GoMap['nodes']['type.expression.instantiation']
+	| NodeInput<GoMap, 'type.expression.instantiation'>
 	| ArmInput<
 			BuildInput<GoMap, 'type.expression.reference', 'pointer_type$305' | 'pointer_type'>,
 			type_expression_reference$Slots
@@ -1570,7 +1572,7 @@ type _I13 =
 	  >;
 type _I14 =
 	| ArmInput<PathInput<GoMap, 'declaration.parameter', never, 'parameter_declaration'>, declaration_parameter$Slots>
-	| GoMap['nodes']['declaration.parameter'];
+	| NodeInput<GoMap, 'declaration.parameter'>;
 type _I15 =
 	| 'bool'
 	| 'float32'
@@ -1602,25 +1604,25 @@ type _I15 =
 	| Text<GoMap, 'type.primitive.string'>
 	| BuildInput<GoMap, 'identifier.qualified'>
 	| TailInput<GoMap, 'identifier.qualified', 'qualified'>
-	| GoMap['nodes']['identifier.qualified']
+	| NodeInput<GoMap, 'identifier.qualified'>
 	| BuildInput<GoMap, 'identifier.simple'>
 	| TailInput<GoMap, 'identifier.simple', 'simple' | 'identifier'>
-	| GoMap['nodes']['identifier.simple']
+	| NodeInput<GoMap, 'identifier.simple'>
 	| ArmInput<BuildInput<GoMap, 'type.channel'>, type_channel$Slots>
 	| ArmInput<TailInput<GoMap, 'type.channel', 'channel'>, type_channel$Slots>
-	| GoMap['nodes']['type.channel']
+	| NodeInput<GoMap, 'type.channel'>
 	| ArmInput<BuildInput<GoMap, 'type.channel.receive_only'>, type_channel_receive_only$Slots>
 	| ArmInput<TailInput<GoMap, 'type.channel.receive_only', 'receive_only'>, type_channel_receive_only$Slots>
-	| GoMap['nodes']['type.channel.receive_only']
+	| NodeInput<GoMap, 'type.channel.receive_only'>
 	| ArmInput<BuildInput<GoMap, 'type.channel.send_only'>, type_channel_send_only$Slots>
 	| ArmInput<TailInput<GoMap, 'type.channel.send_only', 'send_only'>, type_channel_send_only$Slots>
-	| GoMap['nodes']['type.channel.send_only']
+	| NodeInput<GoMap, 'type.channel.send_only'>
 	| ArmInput<BuildInput<GoMap, 'type.declaration.interface'>, type_declaration_interface$Slots>
 	| ArmInput<TailInput<GoMap, 'type.declaration.interface', 'interface'>, type_declaration_interface$Slots>
-	| GoMap['nodes']['type.declaration.interface']
+	| NodeInput<GoMap, 'type.declaration.interface'>
 	| ArmInput<BuildInput<GoMap, 'type.expression.collection.list'>, type_expression_collection_list$Slots>
 	| ArmInput<TailInput<GoMap, 'type.expression.collection.list', 'list'>, type_expression_collection_list$Slots>
-	| GoMap['nodes']['type.expression.collection.list']
+	| NodeInput<GoMap, 'type.expression.collection.list'>
 	| ArmInput<
 			BuildInput<GoMap, 'type.expression.collection.list.sized', 'array_type'>,
 			type_expression_collection_list_sized$Slots
@@ -1629,28 +1631,28 @@ type _I15 =
 			TailInput<GoMap, 'type.expression.collection.list.sized', 'sized', 'array_type'>,
 			type_expression_collection_list_sized$Slots
 	  >
-	| GoMap['nodes']['type.expression.collection.list.sized']
+	| NodeInput<GoMap, 'type.expression.collection.list.sized'>
 	| ArmInput<BuildInput<GoMap, 'type.expression.collection.map'>, type_expression_collection_map$Slots>
 	| ArmInput<TailInput<GoMap, 'type.expression.collection.map', 'map'>, type_expression_collection_map$Slots>
-	| GoMap['nodes']['type.expression.collection.map']
+	| NodeInput<GoMap, 'type.expression.collection.map'>
 	| ArmInput<BuildInput<GoMap, 'type.expression.collection.object'>, type_expression_collection_object$Slots>
 	| ArmInput<TailInput<GoMap, 'type.expression.collection.object', 'object'>, type_expression_collection_object$Slots>
-	| GoMap['nodes']['type.expression.collection.object']
+	| NodeInput<GoMap, 'type.expression.collection.object'>
 	| ArmInput<BuildInput<GoMap, 'type.expression.function'>, type_expression_function$Slots>
 	| ArmInput<TailInput<GoMap, 'type.expression.function', 'function'>, type_expression_function$Slots>
-	| GoMap['nodes']['type.expression.function']
+	| NodeInput<GoMap, 'type.expression.function'>
 	| ArmInput<BuildInput<GoMap, 'type.expression.instantiation'>, type_expression_instantiation$Slots>
 	| ArmInput<TailInput<GoMap, 'type.expression.instantiation', 'instantiation'>, type_expression_instantiation$Slots>
-	| GoMap['nodes']['type.expression.instantiation']
+	| NodeInput<GoMap, 'type.expression.instantiation'>
 	| ArmInput<BuildInput<GoMap, 'type.expression.reference', 'pointer_type'>, type_expression_reference$Slots>
 	| ArmInput<
 			TailInput<GoMap, 'type.expression.reference', 'reference', 'pointer_type'>,
 			type_expression_reference$Slots
 	  >
-	| GoMap['nodes']['type.expression.reference']
+	| NodeInput<GoMap, 'type.expression.reference'>
 	| ArmInput<BuildInput<GoMap, 'type.expression.unary.underlying'>, type_expression_unary_underlying$Slots>
 	| ArmInput<TailInput<GoMap, 'type.expression.unary.underlying', 'underlying'>, type_expression_unary_underlying$Slots>
-	| GoMap['nodes']['type.expression.unary.underlying'];
+	| NodeInput<GoMap, 'type.expression.unary.underlying'>;
 type _I16 =
 	| 'bool'
 	| 'float32'
@@ -1682,22 +1684,22 @@ type _I16 =
 	| Text<GoMap, 'type.primitive.string'>
 	| BuildInput<GoMap, 'identifier.qualified'>
 	| TailInput<GoMap, 'identifier.qualified', 'qualified'>
-	| GoMap['nodes']['identifier.qualified']
+	| NodeInput<GoMap, 'identifier.qualified'>
 	| BuildInput<GoMap, 'identifier.simple'>
 	| TailInput<GoMap, 'identifier.simple', 'simple' | 'identifier'>
-	| GoMap['nodes']['identifier.simple']
+	| NodeInput<GoMap, 'identifier.simple'>
 	| ArmInput<BuildInput<GoMap, 'type.channel'>, type_channel$Slots>
 	| ArmInput<TailInput<GoMap, 'type.channel', 'channel'>, type_channel$Slots>
-	| GoMap['nodes']['type.channel']
+	| NodeInput<GoMap, 'type.channel'>
 	| ArmInput<BuildInput<GoMap, 'type.channel.receive_only'>, type_channel_receive_only$Slots>
 	| ArmInput<TailInput<GoMap, 'type.channel.receive_only', 'receive_only'>, type_channel_receive_only$Slots>
-	| GoMap['nodes']['type.channel.receive_only']
+	| NodeInput<GoMap, 'type.channel.receive_only'>
 	| ArmInput<BuildInput<GoMap, 'type.channel.send_only'>, type_channel_send_only$Slots>
 	| ArmInput<TailInput<GoMap, 'type.channel.send_only', 'send_only'>, type_channel_send_only$Slots>
-	| GoMap['nodes']['type.channel.send_only']
+	| NodeInput<GoMap, 'type.channel.send_only'>
 	| ArmInput<BuildInput<GoMap, 'type.expression.collection.list'>, type_expression_collection_list$Slots>
 	| ArmInput<TailInput<GoMap, 'type.expression.collection.list', 'list'>, type_expression_collection_list$Slots>
-	| GoMap['nodes']['type.expression.collection.list']
+	| NodeInput<GoMap, 'type.expression.collection.list'>
 	| ArmInput<
 			BuildInput<GoMap, 'type.expression.collection.list.sized', 'array_type'>,
 			type_expression_collection_list_sized$Slots
@@ -1706,28 +1708,28 @@ type _I16 =
 			TailInput<GoMap, 'type.expression.collection.list.sized', 'sized', 'array_type'>,
 			type_expression_collection_list_sized$Slots
 	  >
-	| GoMap['nodes']['type.expression.collection.list.sized']
+	| NodeInput<GoMap, 'type.expression.collection.list.sized'>
 	| ArmInput<BuildInput<GoMap, 'type.expression.collection.map'>, type_expression_collection_map$Slots>
 	| ArmInput<TailInput<GoMap, 'type.expression.collection.map', 'map'>, type_expression_collection_map$Slots>
-	| GoMap['nodes']['type.expression.collection.map']
+	| NodeInput<GoMap, 'type.expression.collection.map'>
 	| ArmInput<BuildInput<GoMap, 'type.expression.function'>, type_expression_function$Slots>
 	| ArmInput<TailInput<GoMap, 'type.expression.function', 'function'>, type_expression_function$Slots>
-	| GoMap['nodes']['type.expression.function']
+	| NodeInput<GoMap, 'type.expression.function'>
 	| ArmInput<BuildInput<GoMap, 'type.expression.instantiation'>, type_expression_instantiation$Slots>
 	| ArmInput<TailInput<GoMap, 'type.expression.instantiation', 'instantiation'>, type_expression_instantiation$Slots>
-	| GoMap['nodes']['type.expression.instantiation']
+	| NodeInput<GoMap, 'type.expression.instantiation'>
 	| ArmInput<BuildInput<GoMap, 'type.expression.parenthesized'>, type_expression_parenthesized$Slots>
 	| ArmInput<TailInput<GoMap, 'type.expression.parenthesized', 'parenthesized'>, type_expression_parenthesized$Slots>
-	| GoMap['nodes']['type.expression.parenthesized']
+	| NodeInput<GoMap, 'type.expression.parenthesized'>
 	| ArmInput<BuildInput<GoMap, 'type.expression.reference', 'pointer_type'>, type_expression_reference$Slots>
 	| ArmInput<
 			TailInput<GoMap, 'type.expression.reference', 'reference', 'pointer_type'>,
 			type_expression_reference$Slots
 	  >
-	| GoMap['nodes']['type.expression.reference']
+	| NodeInput<GoMap, 'type.expression.reference'>
 	| ArmInput<BuildInput<GoMap, 'type.expression.unary.underlying'>, type_expression_unary_underlying$Slots>
 	| ArmInput<TailInput<GoMap, 'type.expression.unary.underlying', 'underlying'>, type_expression_unary_underlying$Slots>
-	| GoMap['nodes']['type.expression.unary.underlying'];
+	| NodeInput<GoMap, 'type.expression.unary.underlying'>;
 type _I17 =
 	| 'bool'
 	| 'float32'
@@ -1759,31 +1761,31 @@ type _I17 =
 	| Text<GoMap, 'type.primitive.string'>
 	| BuildInput<GoMap, 'identifier.qualified'>
 	| TailInput<GoMap, 'identifier.qualified', 'qualified'>
-	| GoMap['nodes']['identifier.qualified']
+	| NodeInput<GoMap, 'identifier.qualified'>
 	| BuildInput<GoMap, 'identifier.simple'>
 	| TailInput<GoMap, 'identifier.simple', 'simple' | 'identifier'>
-	| GoMap['nodes']['identifier.simple']
+	| NodeInput<GoMap, 'identifier.simple'>
 	| ArmInput<BuildInput<GoMap, 'type.channel'>, type_channel$Slots>
 	| ArmInput<TailInput<GoMap, 'type.channel', 'channel'>, type_channel$Slots>
-	| GoMap['nodes']['type.channel']
+	| NodeInput<GoMap, 'type.channel'>
 	| ArmInput<BuildInput<GoMap, 'type.channel.receive_only'>, type_channel_receive_only$Slots>
 	| ArmInput<TailInput<GoMap, 'type.channel.receive_only', 'receive_only'>, type_channel_receive_only$Slots>
-	| GoMap['nodes']['type.channel.receive_only']
+	| NodeInput<GoMap, 'type.channel.receive_only'>
 	| ArmInput<BuildInput<GoMap, 'type.channel.send_only'>, type_channel_send_only$Slots>
 	| ArmInput<TailInput<GoMap, 'type.channel.send_only', 'send_only'>, type_channel_send_only$Slots>
-	| GoMap['nodes']['type.channel.send_only']
+	| NodeInput<GoMap, 'type.channel.send_only'>
 	| ArmInput<BuildInput<GoMap, 'type.declaration.interface'>, type_declaration_interface$Slots>
 	| ArmInput<TailInput<GoMap, 'type.declaration.interface', 'interface'>, type_declaration_interface$Slots>
-	| GoMap['nodes']['type.declaration.interface']
+	| NodeInput<GoMap, 'type.declaration.interface'>
 	| ArmInput<BuildInput<GoMap, 'type.expression.binary.logical.or'>, type_expression_binary_logical_or$304$184$Slots>
 	| ArmInput<
 			TailInput<GoMap, 'type.expression.binary.logical.or', 'or'>,
 			type_expression_binary_logical_or$304$184$Slots
 	  >
-	| GoMap['nodes']['type.expression.binary.logical.or']
+	| NodeInput<GoMap, 'type.expression.binary.logical.or'>
 	| ArmInput<BuildInput<GoMap, 'type.expression.collection.list'>, type_expression_collection_list$Slots>
 	| ArmInput<TailInput<GoMap, 'type.expression.collection.list', 'list'>, type_expression_collection_list$Slots>
-	| GoMap['nodes']['type.expression.collection.list']
+	| NodeInput<GoMap, 'type.expression.collection.list'>
 	| ArmInput<
 			BuildInput<GoMap, 'type.expression.collection.list.sized', 'array_type'>,
 			type_expression_collection_list_sized$Slots
@@ -1792,31 +1794,31 @@ type _I17 =
 			TailInput<GoMap, 'type.expression.collection.list.sized', 'sized', 'array_type'>,
 			type_expression_collection_list_sized$Slots
 	  >
-	| GoMap['nodes']['type.expression.collection.list.sized']
+	| NodeInput<GoMap, 'type.expression.collection.list.sized'>
 	| ArmInput<BuildInput<GoMap, 'type.expression.collection.map'>, type_expression_collection_map$Slots>
 	| ArmInput<TailInput<GoMap, 'type.expression.collection.map', 'map'>, type_expression_collection_map$Slots>
-	| GoMap['nodes']['type.expression.collection.map']
+	| NodeInput<GoMap, 'type.expression.collection.map'>
 	| ArmInput<BuildInput<GoMap, 'type.expression.collection.object'>, type_expression_collection_object$Slots>
 	| ArmInput<TailInput<GoMap, 'type.expression.collection.object', 'object'>, type_expression_collection_object$Slots>
-	| GoMap['nodes']['type.expression.collection.object']
+	| NodeInput<GoMap, 'type.expression.collection.object'>
 	| ArmInput<BuildInput<GoMap, 'type.expression.function'>, type_expression_function$Slots>
 	| ArmInput<TailInput<GoMap, 'type.expression.function', 'function'>, type_expression_function$Slots>
-	| GoMap['nodes']['type.expression.function']
+	| NodeInput<GoMap, 'type.expression.function'>
 	| ArmInput<BuildInput<GoMap, 'type.expression.instantiation'>, type_expression_instantiation$Slots>
 	| ArmInput<TailInput<GoMap, 'type.expression.instantiation', 'instantiation'>, type_expression_instantiation$Slots>
-	| GoMap['nodes']['type.expression.instantiation']
+	| NodeInput<GoMap, 'type.expression.instantiation'>
 	| ArmInput<BuildInput<GoMap, 'type.expression.parenthesized'>, type_expression_parenthesized$Slots>
 	| ArmInput<TailInput<GoMap, 'type.expression.parenthesized', 'parenthesized'>, type_expression_parenthesized$Slots>
-	| GoMap['nodes']['type.expression.parenthesized']
+	| NodeInput<GoMap, 'type.expression.parenthesized'>
 	| ArmInput<BuildInput<GoMap, 'type.expression.reference', 'pointer_type'>, type_expression_reference$Slots>
 	| ArmInput<
 			TailInput<GoMap, 'type.expression.reference', 'reference', 'pointer_type'>,
 			type_expression_reference$Slots
 	  >
-	| GoMap['nodes']['type.expression.reference']
+	| NodeInput<GoMap, 'type.expression.reference'>
 	| ArmInput<BuildInput<GoMap, 'type.expression.unary.underlying'>, type_expression_unary_underlying$Slots>
 	| ArmInput<TailInput<GoMap, 'type.expression.unary.underlying', 'underlying'>, type_expression_unary_underlying$Slots>
-	| GoMap['nodes']['type.expression.unary.underlying'];
+	| NodeInput<GoMap, 'type.expression.unary.underlying'>;
 type _I18 =
 	| ArmInput<
 			BuildInput<GoMap, 'declaration.member.method.signature', 'method_elem'>,
@@ -1826,7 +1828,7 @@ type _I18 =
 			TailInput<GoMap, 'declaration.member.method.signature', 'signature', 'method_elem'>,
 			declaration_member_method_signature$183$Slots
 	  >
-	| GoMap['nodes']['declaration.member.method.signature']
+	| NodeInput<GoMap, 'declaration.member.method.signature'>
 	| ArmInput<
 			BuildInput<GoMap, 'declaration.member.method.signature.private', 'method_elem'>,
 			declaration_member_method_signature_private$183$Slots
@@ -1835,7 +1837,7 @@ type _I18 =
 			TailInput<GoMap, 'declaration.member.method.signature.private', 'private', 'method_elem'>,
 			declaration_member_method_signature_private$183$Slots
 	  >
-	| GoMap['nodes']['declaration.member.method.signature.private']
+	| NodeInput<GoMap, 'declaration.member.method.signature.private'>
 	| ArmInput<
 			BuildInput<GoMap, 'declaration.member.method.signature.public', 'method_elem'>,
 			declaration_member_method_signature_public$183$Slots
@@ -1844,65 +1846,65 @@ type _I18 =
 			TailInput<GoMap, 'declaration.member.method.signature.public', 'public', 'method_elem'>,
 			declaration_member_method_signature_public$183$Slots
 	  >
-	| GoMap['nodes']['declaration.member.method.signature.public'];
+	| NodeInput<GoMap, 'declaration.member.method.signature.public'>;
 type _I19 =
 	| ArmInput<BuildInput<GoMap, 'declaration.type.definition'>, declaration_type_definition$Slots>
 	| ArmInput<TailInput<GoMap, 'declaration.type.definition', 'definition'>, declaration_type_definition$Slots>
-	| GoMap['nodes']['declaration.type.definition']
+	| NodeInput<GoMap, 'declaration.type.definition'>
 	| ArmInput<BuildInput<GoMap, 'declaration.type.definition.private'>, declaration_type_definition_private$Slots>
 	| ArmInput<
 			TailInput<GoMap, 'declaration.type.definition.private', 'definition.private'>,
 			declaration_type_definition_private$Slots
 	  >
-	| GoMap['nodes']['declaration.type.definition.private']
+	| NodeInput<GoMap, 'declaration.type.definition.private'>
 	| ArmInput<BuildInput<GoMap, 'declaration.type.definition.public'>, declaration_type_definition_public$Slots>
 	| ArmInput<
 			TailInput<GoMap, 'declaration.type.definition.public', 'definition.public'>,
 			declaration_type_definition_public$Slots
 	  >
-	| GoMap['nodes']['declaration.type.definition.public']
+	| NodeInput<GoMap, 'declaration.type.definition.public'>
 	| ArmInput<BuildInput<GoMap, 'declaration.type.interface'>, declaration_type_interface$Slots>
 	| ArmInput<TailInput<GoMap, 'declaration.type.interface', 'interface'>, declaration_type_interface$Slots>
-	| GoMap['nodes']['declaration.type.interface']
+	| NodeInput<GoMap, 'declaration.type.interface'>
 	| ArmInput<BuildInput<GoMap, 'declaration.type.interface.private'>, declaration_type_interface_private$Slots>
 	| ArmInput<
 			TailInput<GoMap, 'declaration.type.interface.private', 'interface.private'>,
 			declaration_type_interface_private$Slots
 	  >
-	| GoMap['nodes']['declaration.type.interface.private']
+	| NodeInput<GoMap, 'declaration.type.interface.private'>
 	| ArmInput<BuildInput<GoMap, 'declaration.type.interface.public'>, declaration_type_interface_public$Slots>
 	| ArmInput<
 			TailInput<GoMap, 'declaration.type.interface.public', 'interface.public'>,
 			declaration_type_interface_public$Slots
 	  >
-	| GoMap['nodes']['declaration.type.interface.public']
+	| NodeInput<GoMap, 'declaration.type.interface.public'>
 	| ArmInput<BuildInput<GoMap, 'declaration.type.struct'>, declaration_type_struct$Slots>
 	| ArmInput<TailInput<GoMap, 'declaration.type.struct', 'struct'>, declaration_type_struct$Slots>
-	| GoMap['nodes']['declaration.type.struct']
+	| NodeInput<GoMap, 'declaration.type.struct'>
 	| ArmInput<BuildInput<GoMap, 'declaration.type.struct.private'>, declaration_type_struct_private$Slots>
 	| ArmInput<
 			TailInput<GoMap, 'declaration.type.struct.private', 'struct.private'>,
 			declaration_type_struct_private$Slots
 	  >
-	| GoMap['nodes']['declaration.type.struct.private']
+	| NodeInput<GoMap, 'declaration.type.struct.private'>
 	| ArmInput<BuildInput<GoMap, 'declaration.type.struct.public'>, declaration_type_struct_public$Slots>
 	| ArmInput<TailInput<GoMap, 'declaration.type.struct.public', 'struct.public'>, declaration_type_struct_public$Slots>
-	| GoMap['nodes']['declaration.type.struct.public']
+	| NodeInput<GoMap, 'declaration.type.struct.public'>
 	| ArmInput<BuildInput<GoMap, 'declaration.type.type_alias'>, declaration_type_type_alias$Slots>
 	| ArmInput<TailInput<GoMap, 'declaration.type.type_alias', 'type_alias'>, declaration_type_type_alias$Slots>
-	| GoMap['nodes']['declaration.type.type_alias']
+	| NodeInput<GoMap, 'declaration.type.type_alias'>
 	| ArmInput<BuildInput<GoMap, 'declaration.type.type_alias.private'>, declaration_type_type_alias_private$Slots>
 	| ArmInput<
 			TailInput<GoMap, 'declaration.type.type_alias.private', 'type_alias.private'>,
 			declaration_type_type_alias_private$Slots
 	  >
-	| GoMap['nodes']['declaration.type.type_alias.private']
+	| NodeInput<GoMap, 'declaration.type.type_alias.private'>
 	| ArmInput<BuildInput<GoMap, 'declaration.type.type_alias.public'>, declaration_type_type_alias_public$Slots>
 	| ArmInput<
 			TailInput<GoMap, 'declaration.type.type_alias.public', 'type_alias.public'>,
 			declaration_type_type_alias_public$Slots
 	  >
-	| GoMap['nodes']['declaration.type.type_alias.public'];
+	| NodeInput<GoMap, 'declaration.type.type_alias.public'>;
 type _I20 =
 	| 'bool'
 	| 'float32'
@@ -1934,31 +1936,31 @@ type _I20 =
 	| Text<GoMap, 'type.primitive.string'>
 	| BuildInput<GoMap, 'identifier.qualified'>
 	| TailInput<GoMap, 'identifier.qualified', 'qualified'>
-	| GoMap['nodes']['identifier.qualified']
+	| NodeInput<GoMap, 'identifier.qualified'>
 	| BuildInput<GoMap, 'identifier.simple'>
 	| TailInput<GoMap, 'identifier.simple', 'simple' | 'identifier'>
-	| GoMap['nodes']['identifier.simple']
+	| NodeInput<GoMap, 'identifier.simple'>
 	| ArmInput<BuildInput<GoMap, 'type.channel'>, type_channel$Slots>
 	| ArmInput<TailInput<GoMap, 'type.channel', 'channel'>, type_channel$Slots>
-	| GoMap['nodes']['type.channel']
+	| NodeInput<GoMap, 'type.channel'>
 	| ArmInput<BuildInput<GoMap, 'type.channel.receive_only'>, type_channel_receive_only$Slots>
 	| ArmInput<TailInput<GoMap, 'type.channel.receive_only', 'receive_only'>, type_channel_receive_only$Slots>
-	| GoMap['nodes']['type.channel.receive_only']
+	| NodeInput<GoMap, 'type.channel.receive_only'>
 	| ArmInput<BuildInput<GoMap, 'type.channel.send_only'>, type_channel_send_only$Slots>
 	| ArmInput<TailInput<GoMap, 'type.channel.send_only', 'send_only'>, type_channel_send_only$Slots>
-	| GoMap['nodes']['type.channel.send_only']
+	| NodeInput<GoMap, 'type.channel.send_only'>
 	| ArmInput<BuildInput<GoMap, 'type.declaration.interface'>, type_declaration_interface$Slots>
 	| ArmInput<TailInput<GoMap, 'type.declaration.interface', 'interface'>, type_declaration_interface$Slots>
-	| GoMap['nodes']['type.declaration.interface']
+	| NodeInput<GoMap, 'type.declaration.interface'>
 	| ArmInput<BuildInput<GoMap, 'type.expression.binary.logical.or'>, type_expression_binary_logical_or$304$333$Slots>
 	| ArmInput<
 			TailInput<GoMap, 'type.expression.binary.logical.or', 'or'>,
 			type_expression_binary_logical_or$304$333$Slots
 	  >
-	| GoMap['nodes']['type.expression.binary.logical.or']
+	| NodeInput<GoMap, 'type.expression.binary.logical.or'>
 	| ArmInput<BuildInput<GoMap, 'type.expression.collection.list'>, type_expression_collection_list$Slots>
 	| ArmInput<TailInput<GoMap, 'type.expression.collection.list', 'list'>, type_expression_collection_list$Slots>
-	| GoMap['nodes']['type.expression.collection.list']
+	| NodeInput<GoMap, 'type.expression.collection.list'>
 	| ArmInput<
 			BuildInput<GoMap, 'type.expression.collection.list.sized', 'array_type'>,
 			type_expression_collection_list_sized$Slots
@@ -1967,41 +1969,41 @@ type _I20 =
 			TailInput<GoMap, 'type.expression.collection.list.sized', 'sized', 'array_type'>,
 			type_expression_collection_list_sized$Slots
 	  >
-	| GoMap['nodes']['type.expression.collection.list.sized']
+	| NodeInput<GoMap, 'type.expression.collection.list.sized'>
 	| ArmInput<BuildInput<GoMap, 'type.expression.collection.map'>, type_expression_collection_map$Slots>
 	| ArmInput<TailInput<GoMap, 'type.expression.collection.map', 'map'>, type_expression_collection_map$Slots>
-	| GoMap['nodes']['type.expression.collection.map']
+	| NodeInput<GoMap, 'type.expression.collection.map'>
 	| ArmInput<BuildInput<GoMap, 'type.expression.collection.object'>, type_expression_collection_object$Slots>
 	| ArmInput<TailInput<GoMap, 'type.expression.collection.object', 'object'>, type_expression_collection_object$Slots>
-	| GoMap['nodes']['type.expression.collection.object']
+	| NodeInput<GoMap, 'type.expression.collection.object'>
 	| ArmInput<BuildInput<GoMap, 'type.expression.function'>, type_expression_function$Slots>
 	| ArmInput<TailInput<GoMap, 'type.expression.function', 'function'>, type_expression_function$Slots>
-	| GoMap['nodes']['type.expression.function']
+	| NodeInput<GoMap, 'type.expression.function'>
 	| ArmInput<BuildInput<GoMap, 'type.expression.instantiation'>, type_expression_instantiation$Slots>
 	| ArmInput<TailInput<GoMap, 'type.expression.instantiation', 'instantiation'>, type_expression_instantiation$Slots>
-	| GoMap['nodes']['type.expression.instantiation']
+	| NodeInput<GoMap, 'type.expression.instantiation'>
 	| ArmInput<BuildInput<GoMap, 'type.expression.parenthesized'>, type_expression_parenthesized$Slots>
 	| ArmInput<TailInput<GoMap, 'type.expression.parenthesized', 'parenthesized'>, type_expression_parenthesized$Slots>
-	| GoMap['nodes']['type.expression.parenthesized']
+	| NodeInput<GoMap, 'type.expression.parenthesized'>
 	| ArmInput<BuildInput<GoMap, 'type.expression.reference', 'pointer_type'>, type_expression_reference$Slots>
 	| ArmInput<
 			TailInput<GoMap, 'type.expression.reference', 'reference', 'pointer_type'>,
 			type_expression_reference$Slots
 	  >
-	| GoMap['nodes']['type.expression.reference']
+	| NodeInput<GoMap, 'type.expression.reference'>
 	| ArmInput<BuildInput<GoMap, 'type.expression.unary.underlying'>, type_expression_unary_underlying$Slots>
 	| ArmInput<TailInput<GoMap, 'type.expression.unary.underlying', 'underlying'>, type_expression_unary_underlying$Slots>
-	| GoMap['nodes']['type.expression.unary.underlying'];
+	| NodeInput<GoMap, 'type.expression.unary.underlying'>;
 type _I21 =
 	| ArmInput<BuildInput<GoMap, 'declaration.member.field'>, declaration_member_field$Slots>
 	| ArmInput<TailInput<GoMap, 'declaration.member.field', 'field'>, declaration_member_field$Slots>
-	| GoMap['nodes']['declaration.member.field']
+	| NodeInput<GoMap, 'declaration.member.field'>
 	| ArmInput<BuildInput<GoMap, 'declaration.member.field.private'>, declaration_member_field_private$Slots>
 	| ArmInput<TailInput<GoMap, 'declaration.member.field.private', 'private'>, declaration_member_field_private$Slots>
-	| GoMap['nodes']['declaration.member.field.private']
+	| NodeInput<GoMap, 'declaration.member.field.private'>
 	| ArmInput<BuildInput<GoMap, 'declaration.member.field.public'>, declaration_member_field_public$Slots>
 	| ArmInput<TailInput<GoMap, 'declaration.member.field.public', 'public'>, declaration_member_field_public$Slots>
-	| GoMap['nodes']['declaration.member.field.public'];
+	| NodeInput<GoMap, 'declaration.member.field.public'>;
 type _I22 =
 	| ArmInput<
 			BuildInput<GoMap, 'declaration.variable', 'var_spec_inferred' | 'var_spec_typed'>,
@@ -2019,13 +2021,13 @@ type _I22 =
 			TailInput<GoMap, 'declaration.variable', 'variable', 'var_spec_inferred' | 'var_spec_typed'>,
 			declaration_variable$296$Slots
 	  >
-	| GoMap['nodes']['declaration.variable']
+	| NodeInput<GoMap, 'declaration.variable'>
 	| ArmInput<BuildInput<GoMap, 'declaration.variable.private'>, declaration_variable_private$Slots>
 	| ArmInput<TailInput<GoMap, 'declaration.variable.private', 'private'>, declaration_variable_private$Slots>
-	| GoMap['nodes']['declaration.variable.private']
+	| NodeInput<GoMap, 'declaration.variable.private'>
 	| ArmInput<BuildInput<GoMap, 'declaration.variable.public'>, declaration_variable_public$Slots>
 	| ArmInput<TailInput<GoMap, 'declaration.variable.public', 'public'>, declaration_variable_public$Slots>
-	| GoMap['nodes']['declaration.variable.public'];
+	| NodeInput<GoMap, 'declaration.variable.public'>;
 type _I23 =
 	| 'iota'
 	| Text<GoMap, 'identifier.simple'>
@@ -2036,52 +2038,52 @@ type _I23 =
 	| true
 	| ArmInput<BuildInput<GoMap, 'expression.binary.arithmetic.add'>, expression_binary_arithmetic_add$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.arithmetic.add', 'add'>, expression_binary_arithmetic_add$Slots>
-	| GoMap['nodes']['expression.binary.arithmetic.add']
+	| NodeInput<GoMap, 'expression.binary.arithmetic.add'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.arithmetic.divide'>, expression_binary_arithmetic_divide$Slots>
 	| ArmInput<
 			TailInput<GoMap, 'expression.binary.arithmetic.divide', 'divide'>,
 			expression_binary_arithmetic_divide$Slots
 	  >
-	| GoMap['nodes']['expression.binary.arithmetic.divide']
+	| NodeInput<GoMap, 'expression.binary.arithmetic.divide'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.arithmetic.modulo'>, expression_binary_arithmetic_modulo$Slots>
 	| ArmInput<
 			TailInput<GoMap, 'expression.binary.arithmetic.modulo', 'modulo'>,
 			expression_binary_arithmetic_modulo$Slots
 	  >
-	| GoMap['nodes']['expression.binary.arithmetic.modulo']
+	| NodeInput<GoMap, 'expression.binary.arithmetic.modulo'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.arithmetic.multiply'>, expression_binary_arithmetic_multiply$Slots>
 	| ArmInput<
 			TailInput<GoMap, 'expression.binary.arithmetic.multiply', 'multiply'>,
 			expression_binary_arithmetic_multiply$Slots
 	  >
-	| GoMap['nodes']['expression.binary.arithmetic.multiply']
+	| NodeInput<GoMap, 'expression.binary.arithmetic.multiply'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.arithmetic.subtract'>, expression_binary_arithmetic_subtract$Slots>
 	| ArmInput<
 			TailInput<GoMap, 'expression.binary.arithmetic.subtract', 'subtract'>,
 			expression_binary_arithmetic_subtract$Slots
 	  >
-	| GoMap['nodes']['expression.binary.arithmetic.subtract']
+	| NodeInput<GoMap, 'expression.binary.arithmetic.subtract'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.bitwise.and'>, expression_binary_bitwise_and$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.bitwise.and', 'bitwise.and'>, expression_binary_bitwise_and$Slots>
-	| GoMap['nodes']['expression.binary.bitwise.and']
+	| NodeInput<GoMap, 'expression.binary.bitwise.and'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.bitwise.and_not'>, expression_binary_bitwise_and_not$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.bitwise.and_not', 'and_not'>, expression_binary_bitwise_and_not$Slots>
-	| GoMap['nodes']['expression.binary.bitwise.and_not']
+	| NodeInput<GoMap, 'expression.binary.bitwise.and_not'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.bitwise.or'>, expression_binary_bitwise_or$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.bitwise.or', 'bitwise.or'>, expression_binary_bitwise_or$Slots>
-	| GoMap['nodes']['expression.binary.bitwise.or']
+	| NodeInput<GoMap, 'expression.binary.bitwise.or'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.bitwise.xor'>, expression_binary_bitwise_xor$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.bitwise.xor', 'xor'>, expression_binary_bitwise_xor$Slots>
-	| GoMap['nodes']['expression.binary.bitwise.xor']
+	| NodeInput<GoMap, 'expression.binary.bitwise.xor'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.comparison.equal'>, expression_binary_comparison_equal$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.comparison.equal', 'equal'>, expression_binary_comparison_equal$Slots>
-	| GoMap['nodes']['expression.binary.comparison.equal']
+	| NodeInput<GoMap, 'expression.binary.comparison.equal'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.comparison.greater'>, expression_binary_comparison_greater$Slots>
 	| ArmInput<
 			TailInput<GoMap, 'expression.binary.comparison.greater', 'greater'>,
 			expression_binary_comparison_greater$Slots
 	  >
-	| GoMap['nodes']['expression.binary.comparison.greater']
+	| NodeInput<GoMap, 'expression.binary.comparison.greater'>
 	| ArmInput<
 			BuildInput<GoMap, 'expression.binary.comparison.greater_equal'>,
 			expression_binary_comparison_greater_equal$Slots
@@ -2090,10 +2092,10 @@ type _I23 =
 			TailInput<GoMap, 'expression.binary.comparison.greater_equal', 'greater_equal'>,
 			expression_binary_comparison_greater_equal$Slots
 	  >
-	| GoMap['nodes']['expression.binary.comparison.greater_equal']
+	| NodeInput<GoMap, 'expression.binary.comparison.greater_equal'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.comparison.less'>, expression_binary_comparison_less$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.comparison.less', 'less'>, expression_binary_comparison_less$Slots>
-	| GoMap['nodes']['expression.binary.comparison.less']
+	| NodeInput<GoMap, 'expression.binary.comparison.less'>
 	| ArmInput<
 			BuildInput<GoMap, 'expression.binary.comparison.less_equal'>,
 			expression_binary_comparison_less_equal$Slots
@@ -2102,144 +2104,144 @@ type _I23 =
 			TailInput<GoMap, 'expression.binary.comparison.less_equal', 'less_equal'>,
 			expression_binary_comparison_less_equal$Slots
 	  >
-	| GoMap['nodes']['expression.binary.comparison.less_equal']
+	| NodeInput<GoMap, 'expression.binary.comparison.less_equal'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.comparison.not_equal'>, expression_binary_comparison_not_equal$Slots>
 	| ArmInput<
 			TailInput<GoMap, 'expression.binary.comparison.not_equal', 'not_equal'>,
 			expression_binary_comparison_not_equal$Slots
 	  >
-	| GoMap['nodes']['expression.binary.comparison.not_equal']
+	| NodeInput<GoMap, 'expression.binary.comparison.not_equal'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.logical.and'>, expression_binary_logical_and$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.logical.and', 'logical.and'>, expression_binary_logical_and$Slots>
-	| GoMap['nodes']['expression.binary.logical.and']
+	| NodeInput<GoMap, 'expression.binary.logical.and'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.logical.or'>, expression_binary_logical_or$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.logical.or', 'logical.or'>, expression_binary_logical_or$Slots>
-	| GoMap['nodes']['expression.binary.logical.or']
+	| NodeInput<GoMap, 'expression.binary.logical.or'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.shift.left'>, expression_binary_shift_left$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.shift.left', 'left'>, expression_binary_shift_left$Slots>
-	| GoMap['nodes']['expression.binary.shift.left']
+	| NodeInput<GoMap, 'expression.binary.shift.left'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.shift.right'>, expression_binary_shift_right$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.shift.right', 'right'>, expression_binary_shift_right$Slots>
-	| GoMap['nodes']['expression.binary.shift.right']
+	| NodeInput<GoMap, 'expression.binary.shift.right'>
 	| ArmInput<BuildInput<GoMap, 'expression.call'>, expression_call$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.call', 'call'>, expression_call$Slots>
-	| GoMap['nodes']['expression.call']
+	| NodeInput<GoMap, 'expression.call'>
 	| ArmInput<BuildInput<GoMap, 'expression.call.member'>, expression_call_member$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.call.member', 'call.member'>, expression_call_member$Slots>
-	| GoMap['nodes']['expression.call.member']
+	| NodeInput<GoMap, 'expression.call.member'>
 	| ArmInput<BuildInput<GoMap, 'expression.cast.assertion'>, expression_cast_assertion$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.cast.assertion', 'assertion'>, expression_cast_assertion$Slots>
-	| GoMap['nodes']['expression.cast.assertion']
+	| NodeInput<GoMap, 'expression.cast.assertion'>
 	| ArmInput<BuildInput<GoMap, 'expression.cast.conversion'>, expression_cast_conversion$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.cast.conversion', 'conversion'>, expression_cast_conversion$Slots>
-	| GoMap['nodes']['expression.cast.conversion']
+	| NodeInput<GoMap, 'expression.cast.conversion'>
 	| ArmInput<BuildInput<GoMap, 'expression.collection.elided'>, expression_collection_elided$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.collection.elided', 'elided'>, expression_collection_elided$Slots>
-	| GoMap['nodes']['expression.collection.elided']
+	| NodeInput<GoMap, 'expression.collection.elided'>
 	| ArmInput<BuildInput<GoMap, 'expression.collection.list'>, expression_collection_list$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.collection.list', 'list'>, expression_collection_list$Slots>
-	| GoMap['nodes']['expression.collection.list']
+	| NodeInput<GoMap, 'expression.collection.list'>
 	| ArmInput<BuildInput<GoMap, 'expression.collection.map'>, expression_collection_map$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.collection.map', 'map'>, expression_collection_map$Slots>
-	| GoMap['nodes']['expression.collection.map']
+	| NodeInput<GoMap, 'expression.collection.map'>
 	| ArmInput<BuildInput<GoMap, 'expression.collection.struct'>, expression_collection_struct$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.collection.struct', 'struct'>, expression_collection_struct$Slots>
-	| GoMap['nodes']['expression.collection.struct']
+	| NodeInput<GoMap, 'expression.collection.struct'>
 	| ArmInput<BuildInput<GoMap, 'expression.function'>, expression_function$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.function', 'function'>, expression_function$Slots>
-	| GoMap['nodes']['expression.function']
+	| NodeInput<GoMap, 'expression.function'>
 	| ArmInput<BuildInput<GoMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
-	| GoMap['nodes']['expression.instantiation']
+	| NodeInput<GoMap, 'expression.instantiation'>
 	| ArmInput<BuildInput<GoMap, 'expression.member'>, expression_member$Slots>
-	| GoMap['nodes']['expression.member']
+	| NodeInput<GoMap, 'expression.member'>
 	| ArmInput<BuildInput<GoMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
-	| GoMap['nodes']['expression.parenthesized']
+	| NodeInput<GoMap, 'expression.parenthesized'>
 	| ArmInput<BuildInput<GoMap, 'expression.reference'>, expression_reference$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.reference', 'reference'>, expression_reference$Slots>
-	| GoMap['nodes']['expression.reference']
+	| NodeInput<GoMap, 'expression.reference'>
 	| ArmInput<BuildInput<GoMap, 'expression.slice'>, expression_slice$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.slice', 'slice'>, expression_slice$Slots>
-	| GoMap['nodes']['expression.slice']
+	| NodeInput<GoMap, 'expression.slice'>
 	| ArmInput<BuildInput<GoMap, 'expression.subscript'>, expression_subscript$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
-	| GoMap['nodes']['expression.subscript']
+	| NodeInput<GoMap, 'expression.subscript'>
 	| ArmInput<BuildInput<GoMap, 'expression.unary.bitwise_not'>, expression_unary_bitwise_not$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.unary.bitwise_not', 'bitwise_not'>, expression_unary_bitwise_not$Slots>
-	| GoMap['nodes']['expression.unary.bitwise_not']
+	| NodeInput<GoMap, 'expression.unary.bitwise_not'>
 	| ArmInput<BuildInput<GoMap, 'expression.unary.deref'>, expression_unary_deref$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.unary.deref', 'deref'>, expression_unary_deref$Slots>
-	| GoMap['nodes']['expression.unary.deref']
+	| NodeInput<GoMap, 'expression.unary.deref'>
 	| ArmInput<BuildInput<GoMap, 'expression.unary.negation'>, expression_unary_negation$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.unary.negation', 'negation'>, expression_unary_negation$Slots>
-	| GoMap['nodes']['expression.unary.negation']
+	| NodeInput<GoMap, 'expression.unary.negation'>
 	| ArmInput<BuildInput<GoMap, 'expression.unary.not'>, expression_unary_not$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.unary.not', 'not'>, expression_unary_not$Slots>
-	| GoMap['nodes']['expression.unary.not']
+	| NodeInput<GoMap, 'expression.unary.not'>
 	| ArmInput<BuildInput<GoMap, 'expression.unary.plus'>, expression_unary_plus$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.unary.plus', 'plus'>, expression_unary_plus$Slots>
-	| GoMap['nodes']['expression.unary.plus']
+	| NodeInput<GoMap, 'expression.unary.plus'>
 	| ArmInput<BuildInput<GoMap, 'expression.unary.receive'>, expression_unary_receive$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.unary.receive', 'receive'>, expression_unary_receive$Slots>
-	| GoMap['nodes']['expression.unary.receive']
+	| NodeInput<GoMap, 'expression.unary.receive'>
 	| BuildInput<GoMap, 'identifier.simple'>
 	| TailInput<GoMap, 'identifier.simple', 'simple' | 'identifier'>
-	| GoMap['nodes']['identifier.simple']
+	| NodeInput<GoMap, 'identifier.simple'>
 	| BuildInput<GoMap, 'literal.boolean.false'>
 	| TailInput<GoMap, 'literal.boolean.false', 'false'>
-	| GoMap['nodes']['literal.boolean.false']
+	| NodeInput<GoMap, 'literal.boolean.false'>
 	| BuildInput<GoMap, 'literal.boolean.true'>
 	| TailInput<GoMap, 'literal.boolean.true', 'true'>
-	| GoMap['nodes']['literal.boolean.true']
-	| BuildInput<GoMap, 'literal.character'>
-	| TailInput<GoMap, 'literal.character', 'character'>
-	| GoMap['nodes']['literal.character']
+	| NodeInput<GoMap, 'literal.boolean.true'>
+	| ArmInput<BuildInput<GoMap, 'literal.character'>, literal_character$Slots>
+	| ArmInput<TailInput<GoMap, 'literal.character', 'character'>, literal_character$Slots>
+	| NodeInput<GoMap, 'literal.character'>
 	| BuildInput<GoMap, 'literal.null'>
 	| TailInput<GoMap, 'literal.null', 'null'>
-	| GoMap['nodes']['literal.null']
+	| NodeInput<GoMap, 'literal.null'>
 	| BuildInput<GoMap, 'literal.number.float'>
 	| TailInput<GoMap, 'literal.number.float', 'float'>
-	| GoMap['nodes']['literal.number.float']
+	| NodeInput<GoMap, 'literal.number.float'>
 	| BuildInput<GoMap, 'literal.number.float.hex'>
 	| TailInput<GoMap, 'literal.number.float.hex', 'float.hex'>
-	| GoMap['nodes']['literal.number.float.hex']
+	| NodeInput<GoMap, 'literal.number.float.hex'>
 	| BuildInput<GoMap, 'literal.number.float.leading_point'>
 	| TailInput<GoMap, 'literal.number.float.leading_point', 'leading_point'>
-	| GoMap['nodes']['literal.number.float.leading_point']
+	| NodeInput<GoMap, 'literal.number.float.leading_point'>
 	| BuildInput<GoMap, 'literal.number.float.scientific'>
 	| TailInput<GoMap, 'literal.number.float.scientific', 'scientific'>
-	| GoMap['nodes']['literal.number.float.scientific']
+	| NodeInput<GoMap, 'literal.number.float.scientific'>
 	| BuildInput<GoMap, 'literal.number.integer'>
 	| TailInput<GoMap, 'literal.number.integer', 'integer'>
-	| GoMap['nodes']['literal.number.integer']
+	| NodeInput<GoMap, 'literal.number.integer'>
 	| BuildInput<GoMap, 'literal.number.integer.binary'>
 	| TailInput<GoMap, 'literal.number.integer.binary', 'integer.binary'>
-	| GoMap['nodes']['literal.number.integer.binary']
+	| NodeInput<GoMap, 'literal.number.integer.binary'>
 	| BuildInput<GoMap, 'literal.number.integer.hex'>
 	| TailInput<GoMap, 'literal.number.integer.hex', 'integer.hex'>
-	| GoMap['nodes']['literal.number.integer.hex']
+	| NodeInput<GoMap, 'literal.number.integer.hex'>
 	| BuildInput<GoMap, 'literal.number.integer.imaginary'>
 	| TailInput<GoMap, 'literal.number.integer.imaginary', 'imaginary'>
-	| GoMap['nodes']['literal.number.integer.imaginary']
+	| NodeInput<GoMap, 'literal.number.integer.imaginary'>
 	| BuildInput<GoMap, 'literal.number.integer.imaginary.binary'>
 	| TailInput<GoMap, 'literal.number.integer.imaginary.binary', 'imaginary.binary'>
-	| GoMap['nodes']['literal.number.integer.imaginary.binary']
+	| NodeInput<GoMap, 'literal.number.integer.imaginary.binary'>
 	| BuildInput<GoMap, 'literal.number.integer.imaginary.hex'>
 	| TailInput<GoMap, 'literal.number.integer.imaginary.hex', 'imaginary.hex'>
-	| GoMap['nodes']['literal.number.integer.imaginary.hex']
+	| NodeInput<GoMap, 'literal.number.integer.imaginary.hex'>
 	| BuildInput<GoMap, 'literal.number.integer.imaginary.octal'>
 	| TailInput<GoMap, 'literal.number.integer.imaginary.octal', 'imaginary.octal'>
-	| GoMap['nodes']['literal.number.integer.imaginary.octal']
+	| NodeInput<GoMap, 'literal.number.integer.imaginary.octal'>
 	| BuildInput<GoMap, 'literal.number.integer.octal'>
 	| TailInput<GoMap, 'literal.number.integer.octal', 'integer.octal'>
-	| GoMap['nodes']['literal.number.integer.octal']
+	| NodeInput<GoMap, 'literal.number.integer.octal'>
 	| BuildInput<GoMap, 'literal.string'>
 	| TailInput<GoMap, 'literal.string', 'string'>
-	| GoMap['nodes']['literal.string']
+	| NodeInput<GoMap, 'literal.string'>
 	| BuildInput<GoMap, 'literal.string.raw'>
 	| TailInput<GoMap, 'literal.string.raw', 'raw'>
-	| GoMap['nodes']['literal.string.raw'];
+	| NodeInput<GoMap, 'literal.string.raw'>;
 type _I24 =
 	| 'bool'
 	| 'float32'
@@ -2277,52 +2279,52 @@ type _I24 =
 	| true
 	| ArmInput<BuildInput<GoMap, 'expression.binary.arithmetic.add'>, expression_binary_arithmetic_add$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.arithmetic.add', 'add'>, expression_binary_arithmetic_add$Slots>
-	| GoMap['nodes']['expression.binary.arithmetic.add']
+	| NodeInput<GoMap, 'expression.binary.arithmetic.add'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.arithmetic.divide'>, expression_binary_arithmetic_divide$Slots>
 	| ArmInput<
 			TailInput<GoMap, 'expression.binary.arithmetic.divide', 'divide'>,
 			expression_binary_arithmetic_divide$Slots
 	  >
-	| GoMap['nodes']['expression.binary.arithmetic.divide']
+	| NodeInput<GoMap, 'expression.binary.arithmetic.divide'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.arithmetic.modulo'>, expression_binary_arithmetic_modulo$Slots>
 	| ArmInput<
 			TailInput<GoMap, 'expression.binary.arithmetic.modulo', 'modulo'>,
 			expression_binary_arithmetic_modulo$Slots
 	  >
-	| GoMap['nodes']['expression.binary.arithmetic.modulo']
+	| NodeInput<GoMap, 'expression.binary.arithmetic.modulo'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.arithmetic.multiply'>, expression_binary_arithmetic_multiply$Slots>
 	| ArmInput<
 			TailInput<GoMap, 'expression.binary.arithmetic.multiply', 'multiply'>,
 			expression_binary_arithmetic_multiply$Slots
 	  >
-	| GoMap['nodes']['expression.binary.arithmetic.multiply']
+	| NodeInput<GoMap, 'expression.binary.arithmetic.multiply'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.arithmetic.subtract'>, expression_binary_arithmetic_subtract$Slots>
 	| ArmInput<
 			TailInput<GoMap, 'expression.binary.arithmetic.subtract', 'subtract'>,
 			expression_binary_arithmetic_subtract$Slots
 	  >
-	| GoMap['nodes']['expression.binary.arithmetic.subtract']
+	| NodeInput<GoMap, 'expression.binary.arithmetic.subtract'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.bitwise.and'>, expression_binary_bitwise_and$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.bitwise.and', 'bitwise.and'>, expression_binary_bitwise_and$Slots>
-	| GoMap['nodes']['expression.binary.bitwise.and']
+	| NodeInput<GoMap, 'expression.binary.bitwise.and'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.bitwise.and_not'>, expression_binary_bitwise_and_not$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.bitwise.and_not', 'and_not'>, expression_binary_bitwise_and_not$Slots>
-	| GoMap['nodes']['expression.binary.bitwise.and_not']
+	| NodeInput<GoMap, 'expression.binary.bitwise.and_not'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.bitwise.or'>, expression_binary_bitwise_or$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.bitwise.or', 'bitwise.or'>, expression_binary_bitwise_or$Slots>
-	| GoMap['nodes']['expression.binary.bitwise.or']
+	| NodeInput<GoMap, 'expression.binary.bitwise.or'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.bitwise.xor'>, expression_binary_bitwise_xor$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.bitwise.xor', 'xor'>, expression_binary_bitwise_xor$Slots>
-	| GoMap['nodes']['expression.binary.bitwise.xor']
+	| NodeInput<GoMap, 'expression.binary.bitwise.xor'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.comparison.equal'>, expression_binary_comparison_equal$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.comparison.equal', 'equal'>, expression_binary_comparison_equal$Slots>
-	| GoMap['nodes']['expression.binary.comparison.equal']
+	| NodeInput<GoMap, 'expression.binary.comparison.equal'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.comparison.greater'>, expression_binary_comparison_greater$Slots>
 	| ArmInput<
 			TailInput<GoMap, 'expression.binary.comparison.greater', 'greater'>,
 			expression_binary_comparison_greater$Slots
 	  >
-	| GoMap['nodes']['expression.binary.comparison.greater']
+	| NodeInput<GoMap, 'expression.binary.comparison.greater'>
 	| ArmInput<
 			BuildInput<GoMap, 'expression.binary.comparison.greater_equal'>,
 			expression_binary_comparison_greater_equal$Slots
@@ -2331,10 +2333,10 @@ type _I24 =
 			TailInput<GoMap, 'expression.binary.comparison.greater_equal', 'greater_equal'>,
 			expression_binary_comparison_greater_equal$Slots
 	  >
-	| GoMap['nodes']['expression.binary.comparison.greater_equal']
+	| NodeInput<GoMap, 'expression.binary.comparison.greater_equal'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.comparison.less'>, expression_binary_comparison_less$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.comparison.less', 'less'>, expression_binary_comparison_less$Slots>
-	| GoMap['nodes']['expression.binary.comparison.less']
+	| NodeInput<GoMap, 'expression.binary.comparison.less'>
 	| ArmInput<
 			BuildInput<GoMap, 'expression.binary.comparison.less_equal'>,
 			expression_binary_comparison_less_equal$Slots
@@ -2343,152 +2345,152 @@ type _I24 =
 			TailInput<GoMap, 'expression.binary.comparison.less_equal', 'less_equal'>,
 			expression_binary_comparison_less_equal$Slots
 	  >
-	| GoMap['nodes']['expression.binary.comparison.less_equal']
+	| NodeInput<GoMap, 'expression.binary.comparison.less_equal'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.comparison.not_equal'>, expression_binary_comparison_not_equal$Slots>
 	| ArmInput<
 			TailInput<GoMap, 'expression.binary.comparison.not_equal', 'not_equal'>,
 			expression_binary_comparison_not_equal$Slots
 	  >
-	| GoMap['nodes']['expression.binary.comparison.not_equal']
+	| NodeInput<GoMap, 'expression.binary.comparison.not_equal'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.logical.and'>, expression_binary_logical_and$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.logical.and', 'logical.and'>, expression_binary_logical_and$Slots>
-	| GoMap['nodes']['expression.binary.logical.and']
+	| NodeInput<GoMap, 'expression.binary.logical.and'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.logical.or'>, expression_binary_logical_or$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.logical.or', 'logical.or'>, expression_binary_logical_or$Slots>
-	| GoMap['nodes']['expression.binary.logical.or']
+	| NodeInput<GoMap, 'expression.binary.logical.or'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.shift.left'>, expression_binary_shift_left$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.shift.left', 'left'>, expression_binary_shift_left$Slots>
-	| GoMap['nodes']['expression.binary.shift.left']
+	| NodeInput<GoMap, 'expression.binary.shift.left'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.shift.right'>, expression_binary_shift_right$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.shift.right', 'right'>, expression_binary_shift_right$Slots>
-	| GoMap['nodes']['expression.binary.shift.right']
+	| NodeInput<GoMap, 'expression.binary.shift.right'>
 	| ArmInput<BuildInput<GoMap, 'expression.call'>, expression_call$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.call', 'call'>, expression_call$Slots>
-	| GoMap['nodes']['expression.call']
+	| NodeInput<GoMap, 'expression.call'>
 	| ArmInput<BuildInput<GoMap, 'expression.call.member'>, expression_call_member$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.call.member', 'call.member'>, expression_call_member$Slots>
-	| GoMap['nodes']['expression.call.member']
+	| NodeInput<GoMap, 'expression.call.member'>
 	| ArmInput<BuildInput<GoMap, 'expression.cast.assertion'>, expression_cast_assertion$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.cast.assertion', 'assertion'>, expression_cast_assertion$Slots>
-	| GoMap['nodes']['expression.cast.assertion']
+	| NodeInput<GoMap, 'expression.cast.assertion'>
 	| ArmInput<BuildInput<GoMap, 'expression.cast.conversion'>, expression_cast_conversion$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.cast.conversion', 'conversion'>, expression_cast_conversion$Slots>
-	| GoMap['nodes']['expression.cast.conversion']
+	| NodeInput<GoMap, 'expression.cast.conversion'>
 	| ArmInput<BuildInput<GoMap, 'expression.collection.list'>, expression_collection_list$Slots>
-	| GoMap['nodes']['expression.collection.list']
+	| NodeInput<GoMap, 'expression.collection.list'>
 	| ArmInput<BuildInput<GoMap, 'expression.collection.map'>, expression_collection_map$Slots>
-	| GoMap['nodes']['expression.collection.map']
+	| NodeInput<GoMap, 'expression.collection.map'>
 	| ArmInput<BuildInput<GoMap, 'expression.collection.struct'>, expression_collection_struct$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.collection.struct', 'struct'>, expression_collection_struct$Slots>
-	| GoMap['nodes']['expression.collection.struct']
+	| NodeInput<GoMap, 'expression.collection.struct'>
 	| ArmInput<BuildInput<GoMap, 'expression.function'>, expression_function$Slots>
-	| GoMap['nodes']['expression.function']
+	| NodeInput<GoMap, 'expression.function'>
 	| ArmInput<BuildInput<GoMap, 'expression.instantiation'>, expression_instantiation$Slots>
-	| GoMap['nodes']['expression.instantiation']
+	| NodeInput<GoMap, 'expression.instantiation'>
 	| ArmInput<BuildInput<GoMap, 'expression.member'>, expression_member$Slots>
-	| GoMap['nodes']['expression.member']
+	| NodeInput<GoMap, 'expression.member'>
 	| ArmInput<BuildInput<GoMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
-	| GoMap['nodes']['expression.parenthesized']
+	| NodeInput<GoMap, 'expression.parenthesized'>
 	| ArmInput<BuildInput<GoMap, 'expression.reference'>, expression_reference$Slots>
-	| GoMap['nodes']['expression.reference']
+	| NodeInput<GoMap, 'expression.reference'>
 	| ArmInput<BuildInput<GoMap, 'expression.slice'>, expression_slice$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.slice', 'slice'>, expression_slice$Slots>
-	| GoMap['nodes']['expression.slice']
+	| NodeInput<GoMap, 'expression.slice'>
 	| ArmInput<BuildInput<GoMap, 'expression.subscript'>, expression_subscript$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
-	| GoMap['nodes']['expression.subscript']
+	| NodeInput<GoMap, 'expression.subscript'>
 	| ArmInput<BuildInput<GoMap, 'expression.unary.bitwise_not'>, expression_unary_bitwise_not$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.unary.bitwise_not', 'bitwise_not'>, expression_unary_bitwise_not$Slots>
-	| GoMap['nodes']['expression.unary.bitwise_not']
+	| NodeInput<GoMap, 'expression.unary.bitwise_not'>
 	| ArmInput<BuildInput<GoMap, 'expression.unary.deref'>, expression_unary_deref$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.unary.deref', 'deref'>, expression_unary_deref$Slots>
-	| GoMap['nodes']['expression.unary.deref']
+	| NodeInput<GoMap, 'expression.unary.deref'>
 	| ArmInput<BuildInput<GoMap, 'expression.unary.negation'>, expression_unary_negation$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.unary.negation', 'negation'>, expression_unary_negation$Slots>
-	| GoMap['nodes']['expression.unary.negation']
+	| NodeInput<GoMap, 'expression.unary.negation'>
 	| ArmInput<BuildInput<GoMap, 'expression.unary.not'>, expression_unary_not$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.unary.not', 'not'>, expression_unary_not$Slots>
-	| GoMap['nodes']['expression.unary.not']
+	| NodeInput<GoMap, 'expression.unary.not'>
 	| ArmInput<BuildInput<GoMap, 'expression.unary.plus'>, expression_unary_plus$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.unary.plus', 'plus'>, expression_unary_plus$Slots>
-	| GoMap['nodes']['expression.unary.plus']
+	| NodeInput<GoMap, 'expression.unary.plus'>
 	| ArmInput<BuildInput<GoMap, 'expression.unary.receive'>, expression_unary_receive$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.unary.receive', 'receive'>, expression_unary_receive$Slots>
-	| GoMap['nodes']['expression.unary.receive']
+	| NodeInput<GoMap, 'expression.unary.receive'>
 	| BuildInput<GoMap, 'identifier.qualified'>
 	| TailInput<GoMap, 'identifier.qualified', 'qualified'>
-	| GoMap['nodes']['identifier.qualified']
+	| NodeInput<GoMap, 'identifier.qualified'>
 	| BuildInput<GoMap, 'identifier.simple'>
 	| TailInput<GoMap, 'identifier.simple', 'simple' | 'identifier'>
-	| GoMap['nodes']['identifier.simple']
+	| NodeInput<GoMap, 'identifier.simple'>
 	| BuildInput<GoMap, 'literal.boolean.false'>
 	| TailInput<GoMap, 'literal.boolean.false', 'false'>
-	| GoMap['nodes']['literal.boolean.false']
+	| NodeInput<GoMap, 'literal.boolean.false'>
 	| BuildInput<GoMap, 'literal.boolean.true'>
 	| TailInput<GoMap, 'literal.boolean.true', 'true'>
-	| GoMap['nodes']['literal.boolean.true']
-	| BuildInput<GoMap, 'literal.character'>
-	| TailInput<GoMap, 'literal.character', 'character'>
-	| GoMap['nodes']['literal.character']
+	| NodeInput<GoMap, 'literal.boolean.true'>
+	| ArmInput<BuildInput<GoMap, 'literal.character'>, literal_character$Slots>
+	| ArmInput<TailInput<GoMap, 'literal.character', 'character'>, literal_character$Slots>
+	| NodeInput<GoMap, 'literal.character'>
 	| BuildInput<GoMap, 'literal.null'>
 	| TailInput<GoMap, 'literal.null', 'null'>
-	| GoMap['nodes']['literal.null']
+	| NodeInput<GoMap, 'literal.null'>
 	| BuildInput<GoMap, 'literal.number.float'>
 	| TailInput<GoMap, 'literal.number.float', 'float'>
-	| GoMap['nodes']['literal.number.float']
+	| NodeInput<GoMap, 'literal.number.float'>
 	| BuildInput<GoMap, 'literal.number.float.hex'>
 	| TailInput<GoMap, 'literal.number.float.hex', 'float.hex'>
-	| GoMap['nodes']['literal.number.float.hex']
+	| NodeInput<GoMap, 'literal.number.float.hex'>
 	| BuildInput<GoMap, 'literal.number.float.leading_point'>
 	| TailInput<GoMap, 'literal.number.float.leading_point', 'leading_point'>
-	| GoMap['nodes']['literal.number.float.leading_point']
+	| NodeInput<GoMap, 'literal.number.float.leading_point'>
 	| BuildInput<GoMap, 'literal.number.float.scientific'>
 	| TailInput<GoMap, 'literal.number.float.scientific', 'scientific'>
-	| GoMap['nodes']['literal.number.float.scientific']
+	| NodeInput<GoMap, 'literal.number.float.scientific'>
 	| BuildInput<GoMap, 'literal.number.integer'>
 	| TailInput<GoMap, 'literal.number.integer', 'integer'>
-	| GoMap['nodes']['literal.number.integer']
+	| NodeInput<GoMap, 'literal.number.integer'>
 	| BuildInput<GoMap, 'literal.number.integer.binary'>
 	| TailInput<GoMap, 'literal.number.integer.binary', 'integer.binary'>
-	| GoMap['nodes']['literal.number.integer.binary']
+	| NodeInput<GoMap, 'literal.number.integer.binary'>
 	| BuildInput<GoMap, 'literal.number.integer.hex'>
 	| TailInput<GoMap, 'literal.number.integer.hex', 'integer.hex'>
-	| GoMap['nodes']['literal.number.integer.hex']
+	| NodeInput<GoMap, 'literal.number.integer.hex'>
 	| BuildInput<GoMap, 'literal.number.integer.imaginary'>
 	| TailInput<GoMap, 'literal.number.integer.imaginary', 'imaginary'>
-	| GoMap['nodes']['literal.number.integer.imaginary']
+	| NodeInput<GoMap, 'literal.number.integer.imaginary'>
 	| BuildInput<GoMap, 'literal.number.integer.imaginary.binary'>
 	| TailInput<GoMap, 'literal.number.integer.imaginary.binary', 'imaginary.binary'>
-	| GoMap['nodes']['literal.number.integer.imaginary.binary']
+	| NodeInput<GoMap, 'literal.number.integer.imaginary.binary'>
 	| BuildInput<GoMap, 'literal.number.integer.imaginary.hex'>
 	| TailInput<GoMap, 'literal.number.integer.imaginary.hex', 'imaginary.hex'>
-	| GoMap['nodes']['literal.number.integer.imaginary.hex']
+	| NodeInput<GoMap, 'literal.number.integer.imaginary.hex'>
 	| BuildInput<GoMap, 'literal.number.integer.imaginary.octal'>
 	| TailInput<GoMap, 'literal.number.integer.imaginary.octal', 'imaginary.octal'>
-	| GoMap['nodes']['literal.number.integer.imaginary.octal']
+	| NodeInput<GoMap, 'literal.number.integer.imaginary.octal'>
 	| BuildInput<GoMap, 'literal.number.integer.octal'>
 	| TailInput<GoMap, 'literal.number.integer.octal', 'integer.octal'>
-	| GoMap['nodes']['literal.number.integer.octal']
+	| NodeInput<GoMap, 'literal.number.integer.octal'>
 	| BuildInput<GoMap, 'literal.string'>
 	| TailInput<GoMap, 'literal.string', 'string'>
-	| GoMap['nodes']['literal.string']
+	| NodeInput<GoMap, 'literal.string'>
 	| BuildInput<GoMap, 'literal.string.raw'>
 	| TailInput<GoMap, 'literal.string.raw', 'raw'>
-	| GoMap['nodes']['literal.string.raw']
+	| NodeInput<GoMap, 'literal.string.raw'>
 	| ArmInput<BuildInput<GoMap, 'type.channel'>, type_channel$Slots>
 	| ArmInput<TailInput<GoMap, 'type.channel', 'channel'>, type_channel$Slots>
-	| GoMap['nodes']['type.channel']
+	| NodeInput<GoMap, 'type.channel'>
 	| ArmInput<BuildInput<GoMap, 'type.channel.receive_only'>, type_channel_receive_only$Slots>
 	| ArmInput<TailInput<GoMap, 'type.channel.receive_only', 'receive_only'>, type_channel_receive_only$Slots>
-	| GoMap['nodes']['type.channel.receive_only']
+	| NodeInput<GoMap, 'type.channel.receive_only'>
 	| ArmInput<BuildInput<GoMap, 'type.channel.send_only'>, type_channel_send_only$Slots>
 	| ArmInput<TailInput<GoMap, 'type.channel.send_only', 'send_only'>, type_channel_send_only$Slots>
-	| GoMap['nodes']['type.channel.send_only']
+	| NodeInput<GoMap, 'type.channel.send_only'>
 	| ArmInput<BuildInput<GoMap, 'type.declaration.interface'>, type_declaration_interface$Slots>
 	| ArmInput<TailInput<GoMap, 'type.declaration.interface', 'interface'>, type_declaration_interface$Slots>
-	| GoMap['nodes']['type.declaration.interface']
+	| NodeInput<GoMap, 'type.declaration.interface'>
 	| ArmInput<BuildInput<GoMap, 'type.expression.collection.list'>, type_expression_collection_list$Slots>
-	| GoMap['nodes']['type.expression.collection.list']
+	| NodeInput<GoMap, 'type.expression.collection.list'>
 	| ArmInput<
 			BuildInput<GoMap, 'type.expression.collection.list.sized', 'array_type'>,
 			type_expression_collection_list_sized$Slots
@@ -2497,23 +2499,23 @@ type _I24 =
 			TailInput<GoMap, 'type.expression.collection.list.sized', 'sized', 'array_type'>,
 			type_expression_collection_list_sized$Slots
 	  >
-	| GoMap['nodes']['type.expression.collection.list.sized']
+	| NodeInput<GoMap, 'type.expression.collection.list.sized'>
 	| ArmInput<BuildInput<GoMap, 'type.expression.collection.map'>, type_expression_collection_map$Slots>
-	| GoMap['nodes']['type.expression.collection.map']
+	| NodeInput<GoMap, 'type.expression.collection.map'>
 	| ArmInput<BuildInput<GoMap, 'type.expression.collection.object'>, type_expression_collection_object$Slots>
 	| ArmInput<TailInput<GoMap, 'type.expression.collection.object', 'object'>, type_expression_collection_object$Slots>
-	| GoMap['nodes']['type.expression.collection.object']
+	| NodeInput<GoMap, 'type.expression.collection.object'>
 	| ArmInput<BuildInput<GoMap, 'type.expression.function'>, type_expression_function$Slots>
-	| GoMap['nodes']['type.expression.function']
+	| NodeInput<GoMap, 'type.expression.function'>
 	| ArmInput<BuildInput<GoMap, 'type.expression.instantiation'>, type_expression_instantiation$Slots>
-	| GoMap['nodes']['type.expression.instantiation']
+	| NodeInput<GoMap, 'type.expression.instantiation'>
 	| ArmInput<BuildInput<GoMap, 'type.expression.parenthesized'>, type_expression_parenthesized$Slots>
-	| GoMap['nodes']['type.expression.parenthesized']
+	| NodeInput<GoMap, 'type.expression.parenthesized'>
 	| ArmInput<BuildInput<GoMap, 'type.expression.reference', 'pointer_type'>, type_expression_reference$Slots>
-	| GoMap['nodes']['type.expression.reference']
+	| NodeInput<GoMap, 'type.expression.reference'>
 	| ArmInput<BuildInput<GoMap, 'type.expression.unary.underlying'>, type_expression_unary_underlying$Slots>
 	| ArmInput<TailInput<GoMap, 'type.expression.unary.underlying', 'underlying'>, type_expression_unary_underlying$Slots>
-	| GoMap['nodes']['type.expression.unary.underlying'];
+	| NodeInput<GoMap, 'type.expression.unary.underlying'>;
 type _I25 =
 	| 'iota'
 	| Text<GoMap, 'identifier.simple'>
@@ -2524,7 +2526,7 @@ type _I25 =
 	| true
 	| BuildInput<GoMap, 'identifier.simple'>
 	| TailInput<GoMap, 'identifier.simple', 'simple' | 'identifier'>
-	| GoMap['nodes']['identifier.simple']
+	| NodeInput<GoMap, 'identifier.simple'>
 	| {
 			readonly $path: 'literal.boolean.false';
 			readonly $value: false;
@@ -2596,55 +2598,55 @@ type _I26 =
 	| true
 	| ArmInput<BuildInput<GoMap, 'element.spread'>, element_spread$Slots>
 	| ArmInput<TailInput<GoMap, 'element.spread', 'spread'>, element_spread$Slots>
-	| GoMap['nodes']['element.spread']
+	| NodeInput<GoMap, 'element.spread'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.arithmetic.add'>, expression_binary_arithmetic_add$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.arithmetic.add', 'add'>, expression_binary_arithmetic_add$Slots>
-	| GoMap['nodes']['expression.binary.arithmetic.add']
+	| NodeInput<GoMap, 'expression.binary.arithmetic.add'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.arithmetic.divide'>, expression_binary_arithmetic_divide$Slots>
 	| ArmInput<
 			TailInput<GoMap, 'expression.binary.arithmetic.divide', 'divide'>,
 			expression_binary_arithmetic_divide$Slots
 	  >
-	| GoMap['nodes']['expression.binary.arithmetic.divide']
+	| NodeInput<GoMap, 'expression.binary.arithmetic.divide'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.arithmetic.modulo'>, expression_binary_arithmetic_modulo$Slots>
 	| ArmInput<
 			TailInput<GoMap, 'expression.binary.arithmetic.modulo', 'modulo'>,
 			expression_binary_arithmetic_modulo$Slots
 	  >
-	| GoMap['nodes']['expression.binary.arithmetic.modulo']
+	| NodeInput<GoMap, 'expression.binary.arithmetic.modulo'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.arithmetic.multiply'>, expression_binary_arithmetic_multiply$Slots>
 	| ArmInput<
 			TailInput<GoMap, 'expression.binary.arithmetic.multiply', 'multiply'>,
 			expression_binary_arithmetic_multiply$Slots
 	  >
-	| GoMap['nodes']['expression.binary.arithmetic.multiply']
+	| NodeInput<GoMap, 'expression.binary.arithmetic.multiply'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.arithmetic.subtract'>, expression_binary_arithmetic_subtract$Slots>
 	| ArmInput<
 			TailInput<GoMap, 'expression.binary.arithmetic.subtract', 'subtract'>,
 			expression_binary_arithmetic_subtract$Slots
 	  >
-	| GoMap['nodes']['expression.binary.arithmetic.subtract']
+	| NodeInput<GoMap, 'expression.binary.arithmetic.subtract'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.bitwise.and'>, expression_binary_bitwise_and$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.bitwise.and', 'bitwise.and'>, expression_binary_bitwise_and$Slots>
-	| GoMap['nodes']['expression.binary.bitwise.and']
+	| NodeInput<GoMap, 'expression.binary.bitwise.and'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.bitwise.and_not'>, expression_binary_bitwise_and_not$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.bitwise.and_not', 'and_not'>, expression_binary_bitwise_and_not$Slots>
-	| GoMap['nodes']['expression.binary.bitwise.and_not']
+	| NodeInput<GoMap, 'expression.binary.bitwise.and_not'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.bitwise.or'>, expression_binary_bitwise_or$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.bitwise.or', 'bitwise.or'>, expression_binary_bitwise_or$Slots>
-	| GoMap['nodes']['expression.binary.bitwise.or']
+	| NodeInput<GoMap, 'expression.binary.bitwise.or'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.bitwise.xor'>, expression_binary_bitwise_xor$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.bitwise.xor', 'xor'>, expression_binary_bitwise_xor$Slots>
-	| GoMap['nodes']['expression.binary.bitwise.xor']
+	| NodeInput<GoMap, 'expression.binary.bitwise.xor'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.comparison.equal'>, expression_binary_comparison_equal$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.comparison.equal', 'equal'>, expression_binary_comparison_equal$Slots>
-	| GoMap['nodes']['expression.binary.comparison.equal']
+	| NodeInput<GoMap, 'expression.binary.comparison.equal'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.comparison.greater'>, expression_binary_comparison_greater$Slots>
 	| ArmInput<
 			TailInput<GoMap, 'expression.binary.comparison.greater', 'greater'>,
 			expression_binary_comparison_greater$Slots
 	  >
-	| GoMap['nodes']['expression.binary.comparison.greater']
+	| NodeInput<GoMap, 'expression.binary.comparison.greater'>
 	| ArmInput<
 			BuildInput<GoMap, 'expression.binary.comparison.greater_equal'>,
 			expression_binary_comparison_greater_equal$Slots
@@ -2653,10 +2655,10 @@ type _I26 =
 			TailInput<GoMap, 'expression.binary.comparison.greater_equal', 'greater_equal'>,
 			expression_binary_comparison_greater_equal$Slots
 	  >
-	| GoMap['nodes']['expression.binary.comparison.greater_equal']
+	| NodeInput<GoMap, 'expression.binary.comparison.greater_equal'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.comparison.less'>, expression_binary_comparison_less$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.comparison.less', 'less'>, expression_binary_comparison_less$Slots>
-	| GoMap['nodes']['expression.binary.comparison.less']
+	| NodeInput<GoMap, 'expression.binary.comparison.less'>
 	| ArmInput<
 			BuildInput<GoMap, 'expression.binary.comparison.less_equal'>,
 			expression_binary_comparison_less_equal$Slots
@@ -2665,135 +2667,135 @@ type _I26 =
 			TailInput<GoMap, 'expression.binary.comparison.less_equal', 'less_equal'>,
 			expression_binary_comparison_less_equal$Slots
 	  >
-	| GoMap['nodes']['expression.binary.comparison.less_equal']
+	| NodeInput<GoMap, 'expression.binary.comparison.less_equal'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.comparison.not_equal'>, expression_binary_comparison_not_equal$Slots>
 	| ArmInput<
 			TailInput<GoMap, 'expression.binary.comparison.not_equal', 'not_equal'>,
 			expression_binary_comparison_not_equal$Slots
 	  >
-	| GoMap['nodes']['expression.binary.comparison.not_equal']
+	| NodeInput<GoMap, 'expression.binary.comparison.not_equal'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.logical.and'>, expression_binary_logical_and$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.logical.and', 'logical.and'>, expression_binary_logical_and$Slots>
-	| GoMap['nodes']['expression.binary.logical.and']
+	| NodeInput<GoMap, 'expression.binary.logical.and'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.logical.or'>, expression_binary_logical_or$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.logical.or', 'logical.or'>, expression_binary_logical_or$Slots>
-	| GoMap['nodes']['expression.binary.logical.or']
+	| NodeInput<GoMap, 'expression.binary.logical.or'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.shift.left'>, expression_binary_shift_left$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.shift.left', 'left'>, expression_binary_shift_left$Slots>
-	| GoMap['nodes']['expression.binary.shift.left']
+	| NodeInput<GoMap, 'expression.binary.shift.left'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.shift.right'>, expression_binary_shift_right$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.shift.right', 'right'>, expression_binary_shift_right$Slots>
-	| GoMap['nodes']['expression.binary.shift.right']
+	| NodeInput<GoMap, 'expression.binary.shift.right'>
 	| ArmInput<BuildInput<GoMap, 'expression.call'>, expression_call$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.call', 'call'>, expression_call$Slots>
-	| GoMap['nodes']['expression.call']
+	| NodeInput<GoMap, 'expression.call'>
 	| ArmInput<BuildInput<GoMap, 'expression.call.member'>, expression_call_member$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.call.member', 'call.member'>, expression_call_member$Slots>
-	| GoMap['nodes']['expression.call.member']
+	| NodeInput<GoMap, 'expression.call.member'>
 	| ArmInput<BuildInput<GoMap, 'expression.cast.assertion'>, expression_cast_assertion$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.cast.assertion', 'assertion'>, expression_cast_assertion$Slots>
-	| GoMap['nodes']['expression.cast.assertion']
+	| NodeInput<GoMap, 'expression.cast.assertion'>
 	| ArmInput<BuildInput<GoMap, 'expression.cast.conversion'>, expression_cast_conversion$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.cast.conversion', 'conversion'>, expression_cast_conversion$Slots>
-	| GoMap['nodes']['expression.cast.conversion']
+	| NodeInput<GoMap, 'expression.cast.conversion'>
 	| ArmInput<BuildInput<GoMap, 'expression.collection.list'>, expression_collection_list$Slots>
-	| GoMap['nodes']['expression.collection.list']
+	| NodeInput<GoMap, 'expression.collection.list'>
 	| ArmInput<BuildInput<GoMap, 'expression.collection.map'>, expression_collection_map$Slots>
-	| GoMap['nodes']['expression.collection.map']
+	| NodeInput<GoMap, 'expression.collection.map'>
 	| ArmInput<BuildInput<GoMap, 'expression.collection.struct'>, expression_collection_struct$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.collection.struct', 'struct'>, expression_collection_struct$Slots>
-	| GoMap['nodes']['expression.collection.struct']
+	| NodeInput<GoMap, 'expression.collection.struct'>
 	| ArmInput<BuildInput<GoMap, 'expression.function'>, expression_function$Slots>
-	| GoMap['nodes']['expression.function']
+	| NodeInput<GoMap, 'expression.function'>
 	| ArmInput<BuildInput<GoMap, 'expression.instantiation'>, expression_instantiation$Slots>
-	| GoMap['nodes']['expression.instantiation']
+	| NodeInput<GoMap, 'expression.instantiation'>
 	| ArmInput<BuildInput<GoMap, 'expression.member'>, expression_member$Slots>
-	| GoMap['nodes']['expression.member']
+	| NodeInput<GoMap, 'expression.member'>
 	| ArmInput<BuildInput<GoMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
-	| GoMap['nodes']['expression.parenthesized']
+	| NodeInput<GoMap, 'expression.parenthesized'>
 	| ArmInput<BuildInput<GoMap, 'expression.reference'>, expression_reference$Slots>
-	| GoMap['nodes']['expression.reference']
+	| NodeInput<GoMap, 'expression.reference'>
 	| ArmInput<BuildInput<GoMap, 'expression.slice'>, expression_slice$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.slice', 'slice'>, expression_slice$Slots>
-	| GoMap['nodes']['expression.slice']
+	| NodeInput<GoMap, 'expression.slice'>
 	| ArmInput<BuildInput<GoMap, 'expression.subscript'>, expression_subscript$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
-	| GoMap['nodes']['expression.subscript']
+	| NodeInput<GoMap, 'expression.subscript'>
 	| ArmInput<BuildInput<GoMap, 'expression.unary.bitwise_not'>, expression_unary_bitwise_not$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.unary.bitwise_not', 'bitwise_not'>, expression_unary_bitwise_not$Slots>
-	| GoMap['nodes']['expression.unary.bitwise_not']
+	| NodeInput<GoMap, 'expression.unary.bitwise_not'>
 	| ArmInput<BuildInput<GoMap, 'expression.unary.deref'>, expression_unary_deref$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.unary.deref', 'deref'>, expression_unary_deref$Slots>
-	| GoMap['nodes']['expression.unary.deref']
+	| NodeInput<GoMap, 'expression.unary.deref'>
 	| ArmInput<BuildInput<GoMap, 'expression.unary.negation'>, expression_unary_negation$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.unary.negation', 'negation'>, expression_unary_negation$Slots>
-	| GoMap['nodes']['expression.unary.negation']
+	| NodeInput<GoMap, 'expression.unary.negation'>
 	| ArmInput<BuildInput<GoMap, 'expression.unary.not'>, expression_unary_not$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.unary.not', 'not'>, expression_unary_not$Slots>
-	| GoMap['nodes']['expression.unary.not']
+	| NodeInput<GoMap, 'expression.unary.not'>
 	| ArmInput<BuildInput<GoMap, 'expression.unary.plus'>, expression_unary_plus$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.unary.plus', 'plus'>, expression_unary_plus$Slots>
-	| GoMap['nodes']['expression.unary.plus']
+	| NodeInput<GoMap, 'expression.unary.plus'>
 	| ArmInput<BuildInput<GoMap, 'expression.unary.receive'>, expression_unary_receive$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.unary.receive', 'receive'>, expression_unary_receive$Slots>
-	| GoMap['nodes']['expression.unary.receive']
+	| NodeInput<GoMap, 'expression.unary.receive'>
 	| BuildInput<GoMap, 'identifier.simple'>
 	| TailInput<GoMap, 'identifier.simple', 'simple' | 'identifier'>
-	| GoMap['nodes']['identifier.simple']
+	| NodeInput<GoMap, 'identifier.simple'>
 	| BuildInput<GoMap, 'literal.boolean.false'>
 	| TailInput<GoMap, 'literal.boolean.false', 'false'>
-	| GoMap['nodes']['literal.boolean.false']
+	| NodeInput<GoMap, 'literal.boolean.false'>
 	| BuildInput<GoMap, 'literal.boolean.true'>
 	| TailInput<GoMap, 'literal.boolean.true', 'true'>
-	| GoMap['nodes']['literal.boolean.true']
-	| BuildInput<GoMap, 'literal.character'>
-	| TailInput<GoMap, 'literal.character', 'character'>
-	| GoMap['nodes']['literal.character']
+	| NodeInput<GoMap, 'literal.boolean.true'>
+	| ArmInput<BuildInput<GoMap, 'literal.character'>, literal_character$Slots>
+	| ArmInput<TailInput<GoMap, 'literal.character', 'character'>, literal_character$Slots>
+	| NodeInput<GoMap, 'literal.character'>
 	| BuildInput<GoMap, 'literal.null'>
 	| TailInput<GoMap, 'literal.null', 'null'>
-	| GoMap['nodes']['literal.null']
+	| NodeInput<GoMap, 'literal.null'>
 	| BuildInput<GoMap, 'literal.number.float'>
 	| TailInput<GoMap, 'literal.number.float', 'float'>
-	| GoMap['nodes']['literal.number.float']
+	| NodeInput<GoMap, 'literal.number.float'>
 	| BuildInput<GoMap, 'literal.number.float.hex'>
 	| TailInput<GoMap, 'literal.number.float.hex', 'float.hex'>
-	| GoMap['nodes']['literal.number.float.hex']
+	| NodeInput<GoMap, 'literal.number.float.hex'>
 	| BuildInput<GoMap, 'literal.number.float.leading_point'>
 	| TailInput<GoMap, 'literal.number.float.leading_point', 'leading_point'>
-	| GoMap['nodes']['literal.number.float.leading_point']
+	| NodeInput<GoMap, 'literal.number.float.leading_point'>
 	| BuildInput<GoMap, 'literal.number.float.scientific'>
 	| TailInput<GoMap, 'literal.number.float.scientific', 'scientific'>
-	| GoMap['nodes']['literal.number.float.scientific']
+	| NodeInput<GoMap, 'literal.number.float.scientific'>
 	| BuildInput<GoMap, 'literal.number.integer'>
 	| TailInput<GoMap, 'literal.number.integer', 'integer'>
-	| GoMap['nodes']['literal.number.integer']
+	| NodeInput<GoMap, 'literal.number.integer'>
 	| BuildInput<GoMap, 'literal.number.integer.binary'>
 	| TailInput<GoMap, 'literal.number.integer.binary', 'integer.binary'>
-	| GoMap['nodes']['literal.number.integer.binary']
+	| NodeInput<GoMap, 'literal.number.integer.binary'>
 	| BuildInput<GoMap, 'literal.number.integer.hex'>
 	| TailInput<GoMap, 'literal.number.integer.hex', 'integer.hex'>
-	| GoMap['nodes']['literal.number.integer.hex']
+	| NodeInput<GoMap, 'literal.number.integer.hex'>
 	| BuildInput<GoMap, 'literal.number.integer.imaginary'>
 	| TailInput<GoMap, 'literal.number.integer.imaginary', 'imaginary'>
-	| GoMap['nodes']['literal.number.integer.imaginary']
+	| NodeInput<GoMap, 'literal.number.integer.imaginary'>
 	| BuildInput<GoMap, 'literal.number.integer.imaginary.binary'>
 	| TailInput<GoMap, 'literal.number.integer.imaginary.binary', 'imaginary.binary'>
-	| GoMap['nodes']['literal.number.integer.imaginary.binary']
+	| NodeInput<GoMap, 'literal.number.integer.imaginary.binary'>
 	| BuildInput<GoMap, 'literal.number.integer.imaginary.hex'>
 	| TailInput<GoMap, 'literal.number.integer.imaginary.hex', 'imaginary.hex'>
-	| GoMap['nodes']['literal.number.integer.imaginary.hex']
+	| NodeInput<GoMap, 'literal.number.integer.imaginary.hex'>
 	| BuildInput<GoMap, 'literal.number.integer.imaginary.octal'>
 	| TailInput<GoMap, 'literal.number.integer.imaginary.octal', 'imaginary.octal'>
-	| GoMap['nodes']['literal.number.integer.imaginary.octal']
+	| NodeInput<GoMap, 'literal.number.integer.imaginary.octal'>
 	| BuildInput<GoMap, 'literal.number.integer.octal'>
 	| TailInput<GoMap, 'literal.number.integer.octal', 'integer.octal'>
-	| GoMap['nodes']['literal.number.integer.octal']
+	| NodeInput<GoMap, 'literal.number.integer.octal'>
 	| BuildInput<GoMap, 'literal.string'>
 	| TailInput<GoMap, 'literal.string', 'string'>
-	| GoMap['nodes']['literal.string']
+	| NodeInput<GoMap, 'literal.string'>
 	| BuildInput<GoMap, 'literal.string.raw'>
 	| TailInput<GoMap, 'literal.string.raw', 'raw'>
-	| GoMap['nodes']['literal.string.raw'];
+	| NodeInput<GoMap, 'literal.string.raw'>;
 type _I27 =
 	| 'iota'
 	| Text<GoMap, 'identifier.simple'>
@@ -2804,52 +2806,52 @@ type _I27 =
 	| true
 	| ArmInput<BuildInput<GoMap, 'expression.binary.arithmetic.add'>, expression_binary_arithmetic_add$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.arithmetic.add', 'add'>, expression_binary_arithmetic_add$Slots>
-	| GoMap['nodes']['expression.binary.arithmetic.add']
+	| NodeInput<GoMap, 'expression.binary.arithmetic.add'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.arithmetic.divide'>, expression_binary_arithmetic_divide$Slots>
 	| ArmInput<
 			TailInput<GoMap, 'expression.binary.arithmetic.divide', 'divide'>,
 			expression_binary_arithmetic_divide$Slots
 	  >
-	| GoMap['nodes']['expression.binary.arithmetic.divide']
+	| NodeInput<GoMap, 'expression.binary.arithmetic.divide'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.arithmetic.modulo'>, expression_binary_arithmetic_modulo$Slots>
 	| ArmInput<
 			TailInput<GoMap, 'expression.binary.arithmetic.modulo', 'modulo'>,
 			expression_binary_arithmetic_modulo$Slots
 	  >
-	| GoMap['nodes']['expression.binary.arithmetic.modulo']
+	| NodeInput<GoMap, 'expression.binary.arithmetic.modulo'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.arithmetic.multiply'>, expression_binary_arithmetic_multiply$Slots>
 	| ArmInput<
 			TailInput<GoMap, 'expression.binary.arithmetic.multiply', 'multiply'>,
 			expression_binary_arithmetic_multiply$Slots
 	  >
-	| GoMap['nodes']['expression.binary.arithmetic.multiply']
+	| NodeInput<GoMap, 'expression.binary.arithmetic.multiply'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.arithmetic.subtract'>, expression_binary_arithmetic_subtract$Slots>
 	| ArmInput<
 			TailInput<GoMap, 'expression.binary.arithmetic.subtract', 'subtract'>,
 			expression_binary_arithmetic_subtract$Slots
 	  >
-	| GoMap['nodes']['expression.binary.arithmetic.subtract']
+	| NodeInput<GoMap, 'expression.binary.arithmetic.subtract'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.bitwise.and'>, expression_binary_bitwise_and$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.bitwise.and', 'bitwise.and'>, expression_binary_bitwise_and$Slots>
-	| GoMap['nodes']['expression.binary.bitwise.and']
+	| NodeInput<GoMap, 'expression.binary.bitwise.and'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.bitwise.and_not'>, expression_binary_bitwise_and_not$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.bitwise.and_not', 'and_not'>, expression_binary_bitwise_and_not$Slots>
-	| GoMap['nodes']['expression.binary.bitwise.and_not']
+	| NodeInput<GoMap, 'expression.binary.bitwise.and_not'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.bitwise.or'>, expression_binary_bitwise_or$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.bitwise.or', 'bitwise.or'>, expression_binary_bitwise_or$Slots>
-	| GoMap['nodes']['expression.binary.bitwise.or']
+	| NodeInput<GoMap, 'expression.binary.bitwise.or'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.bitwise.xor'>, expression_binary_bitwise_xor$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.bitwise.xor', 'xor'>, expression_binary_bitwise_xor$Slots>
-	| GoMap['nodes']['expression.binary.bitwise.xor']
+	| NodeInput<GoMap, 'expression.binary.bitwise.xor'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.comparison.equal'>, expression_binary_comparison_equal$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.comparison.equal', 'equal'>, expression_binary_comparison_equal$Slots>
-	| GoMap['nodes']['expression.binary.comparison.equal']
+	| NodeInput<GoMap, 'expression.binary.comparison.equal'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.comparison.greater'>, expression_binary_comparison_greater$Slots>
 	| ArmInput<
 			TailInput<GoMap, 'expression.binary.comparison.greater', 'greater'>,
 			expression_binary_comparison_greater$Slots
 	  >
-	| GoMap['nodes']['expression.binary.comparison.greater']
+	| NodeInput<GoMap, 'expression.binary.comparison.greater'>
 	| ArmInput<
 			BuildInput<GoMap, 'expression.binary.comparison.greater_equal'>,
 			expression_binary_comparison_greater_equal$Slots
@@ -2858,10 +2860,10 @@ type _I27 =
 			TailInput<GoMap, 'expression.binary.comparison.greater_equal', 'greater_equal'>,
 			expression_binary_comparison_greater_equal$Slots
 	  >
-	| GoMap['nodes']['expression.binary.comparison.greater_equal']
+	| NodeInput<GoMap, 'expression.binary.comparison.greater_equal'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.comparison.less'>, expression_binary_comparison_less$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.comparison.less', 'less'>, expression_binary_comparison_less$Slots>
-	| GoMap['nodes']['expression.binary.comparison.less']
+	| NodeInput<GoMap, 'expression.binary.comparison.less'>
 	| ArmInput<
 			BuildInput<GoMap, 'expression.binary.comparison.less_equal'>,
 			expression_binary_comparison_less_equal$Slots
@@ -2870,139 +2872,139 @@ type _I27 =
 			TailInput<GoMap, 'expression.binary.comparison.less_equal', 'less_equal'>,
 			expression_binary_comparison_less_equal$Slots
 	  >
-	| GoMap['nodes']['expression.binary.comparison.less_equal']
+	| NodeInput<GoMap, 'expression.binary.comparison.less_equal'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.comparison.not_equal'>, expression_binary_comparison_not_equal$Slots>
 	| ArmInput<
 			TailInput<GoMap, 'expression.binary.comparison.not_equal', 'not_equal'>,
 			expression_binary_comparison_not_equal$Slots
 	  >
-	| GoMap['nodes']['expression.binary.comparison.not_equal']
+	| NodeInput<GoMap, 'expression.binary.comparison.not_equal'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.logical.and'>, expression_binary_logical_and$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.logical.and', 'logical.and'>, expression_binary_logical_and$Slots>
-	| GoMap['nodes']['expression.binary.logical.and']
+	| NodeInput<GoMap, 'expression.binary.logical.and'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.logical.or'>, expression_binary_logical_or$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.logical.or', 'logical.or'>, expression_binary_logical_or$Slots>
-	| GoMap['nodes']['expression.binary.logical.or']
+	| NodeInput<GoMap, 'expression.binary.logical.or'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.shift.left'>, expression_binary_shift_left$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.shift.left', 'left'>, expression_binary_shift_left$Slots>
-	| GoMap['nodes']['expression.binary.shift.left']
+	| NodeInput<GoMap, 'expression.binary.shift.left'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.shift.right'>, expression_binary_shift_right$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.shift.right', 'right'>, expression_binary_shift_right$Slots>
-	| GoMap['nodes']['expression.binary.shift.right']
+	| NodeInput<GoMap, 'expression.binary.shift.right'>
 	| ArmInput<BuildInput<GoMap, 'expression.call'>, expression_call$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.call', 'call'>, expression_call$Slots>
-	| GoMap['nodes']['expression.call']
+	| NodeInput<GoMap, 'expression.call'>
 	| ArmInput<BuildInput<GoMap, 'expression.call.member'>, expression_call_member$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.call.member', 'member'>, expression_call_member$Slots>
-	| GoMap['nodes']['expression.call.member']
+	| NodeInput<GoMap, 'expression.call.member'>
 	| ArmInput<BuildInput<GoMap, 'expression.cast.assertion'>, expression_cast_assertion$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.cast.assertion', 'assertion'>, expression_cast_assertion$Slots>
-	| GoMap['nodes']['expression.cast.assertion']
+	| NodeInput<GoMap, 'expression.cast.assertion'>
 	| ArmInput<BuildInput<GoMap, 'expression.cast.conversion'>, expression_cast_conversion$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.cast.conversion', 'conversion'>, expression_cast_conversion$Slots>
-	| GoMap['nodes']['expression.cast.conversion']
+	| NodeInput<GoMap, 'expression.cast.conversion'>
 	| ArmInput<BuildInput<GoMap, 'expression.collection.list'>, expression_collection_list$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.collection.list', 'list'>, expression_collection_list$Slots>
-	| GoMap['nodes']['expression.collection.list']
+	| NodeInput<GoMap, 'expression.collection.list'>
 	| ArmInput<BuildInput<GoMap, 'expression.collection.map'>, expression_collection_map$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.collection.map', 'map'>, expression_collection_map$Slots>
-	| GoMap['nodes']['expression.collection.map']
+	| NodeInput<GoMap, 'expression.collection.map'>
 	| ArmInput<BuildInput<GoMap, 'expression.collection.struct'>, expression_collection_struct$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.collection.struct', 'struct'>, expression_collection_struct$Slots>
-	| GoMap['nodes']['expression.collection.struct']
+	| NodeInput<GoMap, 'expression.collection.struct'>
 	| ArmInput<BuildInput<GoMap, 'expression.function'>, expression_function$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.function', 'function'>, expression_function$Slots>
-	| GoMap['nodes']['expression.function']
+	| NodeInput<GoMap, 'expression.function'>
 	| ArmInput<BuildInput<GoMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
-	| GoMap['nodes']['expression.instantiation']
+	| NodeInput<GoMap, 'expression.instantiation'>
 	| ArmInput<BuildInput<GoMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
-	| GoMap['nodes']['expression.parenthesized']
+	| NodeInput<GoMap, 'expression.parenthesized'>
 	| ArmInput<BuildInput<GoMap, 'expression.reference'>, expression_reference$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.reference', 'reference'>, expression_reference$Slots>
-	| GoMap['nodes']['expression.reference']
+	| NodeInput<GoMap, 'expression.reference'>
 	| ArmInput<BuildInput<GoMap, 'expression.slice'>, expression_slice$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.slice', 'slice'>, expression_slice$Slots>
-	| GoMap['nodes']['expression.slice']
+	| NodeInput<GoMap, 'expression.slice'>
 	| ArmInput<BuildInput<GoMap, 'expression.subscript'>, expression_subscript$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
-	| GoMap['nodes']['expression.subscript']
+	| NodeInput<GoMap, 'expression.subscript'>
 	| ArmInput<BuildInput<GoMap, 'expression.unary.bitwise_not'>, expression_unary_bitwise_not$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.unary.bitwise_not', 'bitwise_not'>, expression_unary_bitwise_not$Slots>
-	| GoMap['nodes']['expression.unary.bitwise_not']
+	| NodeInput<GoMap, 'expression.unary.bitwise_not'>
 	| ArmInput<BuildInput<GoMap, 'expression.unary.deref'>, expression_unary_deref$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.unary.deref', 'deref'>, expression_unary_deref$Slots>
-	| GoMap['nodes']['expression.unary.deref']
+	| NodeInput<GoMap, 'expression.unary.deref'>
 	| ArmInput<BuildInput<GoMap, 'expression.unary.negation'>, expression_unary_negation$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.unary.negation', 'negation'>, expression_unary_negation$Slots>
-	| GoMap['nodes']['expression.unary.negation']
+	| NodeInput<GoMap, 'expression.unary.negation'>
 	| ArmInput<BuildInput<GoMap, 'expression.unary.not'>, expression_unary_not$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.unary.not', 'not'>, expression_unary_not$Slots>
-	| GoMap['nodes']['expression.unary.not']
+	| NodeInput<GoMap, 'expression.unary.not'>
 	| ArmInput<BuildInput<GoMap, 'expression.unary.plus'>, expression_unary_plus$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.unary.plus', 'plus'>, expression_unary_plus$Slots>
-	| GoMap['nodes']['expression.unary.plus']
+	| NodeInput<GoMap, 'expression.unary.plus'>
 	| ArmInput<BuildInput<GoMap, 'expression.unary.receive'>, expression_unary_receive$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.unary.receive', 'receive'>, expression_unary_receive$Slots>
-	| GoMap['nodes']['expression.unary.receive']
+	| NodeInput<GoMap, 'expression.unary.receive'>
 	| BuildInput<GoMap, 'identifier.simple'>
 	| TailInput<GoMap, 'identifier.simple', 'simple' | 'identifier'>
-	| GoMap['nodes']['identifier.simple']
+	| NodeInput<GoMap, 'identifier.simple'>
 	| BuildInput<GoMap, 'literal.boolean.false'>
 	| TailInput<GoMap, 'literal.boolean.false', 'false'>
-	| GoMap['nodes']['literal.boolean.false']
+	| NodeInput<GoMap, 'literal.boolean.false'>
 	| BuildInput<GoMap, 'literal.boolean.true'>
 	| TailInput<GoMap, 'literal.boolean.true', 'true'>
-	| GoMap['nodes']['literal.boolean.true']
-	| BuildInput<GoMap, 'literal.character'>
-	| TailInput<GoMap, 'literal.character', 'character'>
-	| GoMap['nodes']['literal.character']
+	| NodeInput<GoMap, 'literal.boolean.true'>
+	| ArmInput<BuildInput<GoMap, 'literal.character'>, literal_character$Slots>
+	| ArmInput<TailInput<GoMap, 'literal.character', 'character'>, literal_character$Slots>
+	| NodeInput<GoMap, 'literal.character'>
 	| BuildInput<GoMap, 'literal.null'>
 	| TailInput<GoMap, 'literal.null', 'null'>
-	| GoMap['nodes']['literal.null']
+	| NodeInput<GoMap, 'literal.null'>
 	| BuildInput<GoMap, 'literal.number.float'>
 	| TailInput<GoMap, 'literal.number.float', 'float'>
-	| GoMap['nodes']['literal.number.float']
+	| NodeInput<GoMap, 'literal.number.float'>
 	| BuildInput<GoMap, 'literal.number.float.hex'>
 	| TailInput<GoMap, 'literal.number.float.hex', 'float.hex'>
-	| GoMap['nodes']['literal.number.float.hex']
+	| NodeInput<GoMap, 'literal.number.float.hex'>
 	| BuildInput<GoMap, 'literal.number.float.leading_point'>
 	| TailInput<GoMap, 'literal.number.float.leading_point', 'leading_point'>
-	| GoMap['nodes']['literal.number.float.leading_point']
+	| NodeInput<GoMap, 'literal.number.float.leading_point'>
 	| BuildInput<GoMap, 'literal.number.float.scientific'>
 	| TailInput<GoMap, 'literal.number.float.scientific', 'scientific'>
-	| GoMap['nodes']['literal.number.float.scientific']
+	| NodeInput<GoMap, 'literal.number.float.scientific'>
 	| BuildInput<GoMap, 'literal.number.integer'>
 	| TailInput<GoMap, 'literal.number.integer', 'integer'>
-	| GoMap['nodes']['literal.number.integer']
+	| NodeInput<GoMap, 'literal.number.integer'>
 	| BuildInput<GoMap, 'literal.number.integer.binary'>
 	| TailInput<GoMap, 'literal.number.integer.binary', 'integer.binary'>
-	| GoMap['nodes']['literal.number.integer.binary']
+	| NodeInput<GoMap, 'literal.number.integer.binary'>
 	| BuildInput<GoMap, 'literal.number.integer.hex'>
 	| TailInput<GoMap, 'literal.number.integer.hex', 'integer.hex'>
-	| GoMap['nodes']['literal.number.integer.hex']
+	| NodeInput<GoMap, 'literal.number.integer.hex'>
 	| BuildInput<GoMap, 'literal.number.integer.imaginary'>
 	| TailInput<GoMap, 'literal.number.integer.imaginary', 'imaginary'>
-	| GoMap['nodes']['literal.number.integer.imaginary']
+	| NodeInput<GoMap, 'literal.number.integer.imaginary'>
 	| BuildInput<GoMap, 'literal.number.integer.imaginary.binary'>
 	| TailInput<GoMap, 'literal.number.integer.imaginary.binary', 'imaginary.binary'>
-	| GoMap['nodes']['literal.number.integer.imaginary.binary']
+	| NodeInput<GoMap, 'literal.number.integer.imaginary.binary'>
 	| BuildInput<GoMap, 'literal.number.integer.imaginary.hex'>
 	| TailInput<GoMap, 'literal.number.integer.imaginary.hex', 'imaginary.hex'>
-	| GoMap['nodes']['literal.number.integer.imaginary.hex']
+	| NodeInput<GoMap, 'literal.number.integer.imaginary.hex'>
 	| BuildInput<GoMap, 'literal.number.integer.imaginary.octal'>
 	| TailInput<GoMap, 'literal.number.integer.imaginary.octal', 'imaginary.octal'>
-	| GoMap['nodes']['literal.number.integer.imaginary.octal']
+	| NodeInput<GoMap, 'literal.number.integer.imaginary.octal'>
 	| BuildInput<GoMap, 'literal.number.integer.octal'>
 	| TailInput<GoMap, 'literal.number.integer.octal', 'integer.octal'>
-	| GoMap['nodes']['literal.number.integer.octal']
+	| NodeInput<GoMap, 'literal.number.integer.octal'>
 	| BuildInput<GoMap, 'literal.string'>
 	| TailInput<GoMap, 'literal.string', 'string'>
-	| GoMap['nodes']['literal.string']
+	| NodeInput<GoMap, 'literal.string'>
 	| BuildInput<GoMap, 'literal.string.raw'>
 	| TailInput<GoMap, 'literal.string.raw', 'raw'>
-	| GoMap['nodes']['literal.string.raw'];
+	| NodeInput<GoMap, 'literal.string.raw'>;
 type _I28 =
 	| 'iota'
 	| Text<GoMap, 'identifier.simple'>
@@ -3013,55 +3015,55 @@ type _I28 =
 	| true
 	| ArmInput<BuildInput<GoMap, 'element.spread'>, element_spread$Slots>
 	| ArmInput<TailInput<GoMap, 'element.spread', 'spread'>, element_spread$Slots>
-	| GoMap['nodes']['element.spread']
+	| NodeInput<GoMap, 'element.spread'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.arithmetic.add'>, expression_binary_arithmetic_add$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.arithmetic.add', 'add'>, expression_binary_arithmetic_add$Slots>
-	| GoMap['nodes']['expression.binary.arithmetic.add']
+	| NodeInput<GoMap, 'expression.binary.arithmetic.add'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.arithmetic.divide'>, expression_binary_arithmetic_divide$Slots>
 	| ArmInput<
 			TailInput<GoMap, 'expression.binary.arithmetic.divide', 'divide'>,
 			expression_binary_arithmetic_divide$Slots
 	  >
-	| GoMap['nodes']['expression.binary.arithmetic.divide']
+	| NodeInput<GoMap, 'expression.binary.arithmetic.divide'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.arithmetic.modulo'>, expression_binary_arithmetic_modulo$Slots>
 	| ArmInput<
 			TailInput<GoMap, 'expression.binary.arithmetic.modulo', 'modulo'>,
 			expression_binary_arithmetic_modulo$Slots
 	  >
-	| GoMap['nodes']['expression.binary.arithmetic.modulo']
+	| NodeInput<GoMap, 'expression.binary.arithmetic.modulo'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.arithmetic.multiply'>, expression_binary_arithmetic_multiply$Slots>
 	| ArmInput<
 			TailInput<GoMap, 'expression.binary.arithmetic.multiply', 'multiply'>,
 			expression_binary_arithmetic_multiply$Slots
 	  >
-	| GoMap['nodes']['expression.binary.arithmetic.multiply']
+	| NodeInput<GoMap, 'expression.binary.arithmetic.multiply'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.arithmetic.subtract'>, expression_binary_arithmetic_subtract$Slots>
 	| ArmInput<
 			TailInput<GoMap, 'expression.binary.arithmetic.subtract', 'subtract'>,
 			expression_binary_arithmetic_subtract$Slots
 	  >
-	| GoMap['nodes']['expression.binary.arithmetic.subtract']
+	| NodeInput<GoMap, 'expression.binary.arithmetic.subtract'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.bitwise.and'>, expression_binary_bitwise_and$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.bitwise.and', 'bitwise.and'>, expression_binary_bitwise_and$Slots>
-	| GoMap['nodes']['expression.binary.bitwise.and']
+	| NodeInput<GoMap, 'expression.binary.bitwise.and'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.bitwise.and_not'>, expression_binary_bitwise_and_not$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.bitwise.and_not', 'and_not'>, expression_binary_bitwise_and_not$Slots>
-	| GoMap['nodes']['expression.binary.bitwise.and_not']
+	| NodeInput<GoMap, 'expression.binary.bitwise.and_not'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.bitwise.or'>, expression_binary_bitwise_or$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.bitwise.or', 'bitwise.or'>, expression_binary_bitwise_or$Slots>
-	| GoMap['nodes']['expression.binary.bitwise.or']
+	| NodeInput<GoMap, 'expression.binary.bitwise.or'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.bitwise.xor'>, expression_binary_bitwise_xor$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.bitwise.xor', 'xor'>, expression_binary_bitwise_xor$Slots>
-	| GoMap['nodes']['expression.binary.bitwise.xor']
+	| NodeInput<GoMap, 'expression.binary.bitwise.xor'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.comparison.equal'>, expression_binary_comparison_equal$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.comparison.equal', 'equal'>, expression_binary_comparison_equal$Slots>
-	| GoMap['nodes']['expression.binary.comparison.equal']
+	| NodeInput<GoMap, 'expression.binary.comparison.equal'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.comparison.greater'>, expression_binary_comparison_greater$Slots>
 	| ArmInput<
 			TailInput<GoMap, 'expression.binary.comparison.greater', 'greater'>,
 			expression_binary_comparison_greater$Slots
 	  >
-	| GoMap['nodes']['expression.binary.comparison.greater']
+	| NodeInput<GoMap, 'expression.binary.comparison.greater'>
 	| ArmInput<
 			BuildInput<GoMap, 'expression.binary.comparison.greater_equal'>,
 			expression_binary_comparison_greater_equal$Slots
@@ -3070,10 +3072,10 @@ type _I28 =
 			TailInput<GoMap, 'expression.binary.comparison.greater_equal', 'greater_equal'>,
 			expression_binary_comparison_greater_equal$Slots
 	  >
-	| GoMap['nodes']['expression.binary.comparison.greater_equal']
+	| NodeInput<GoMap, 'expression.binary.comparison.greater_equal'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.comparison.less'>, expression_binary_comparison_less$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.comparison.less', 'less'>, expression_binary_comparison_less$Slots>
-	| GoMap['nodes']['expression.binary.comparison.less']
+	| NodeInput<GoMap, 'expression.binary.comparison.less'>
 	| ArmInput<
 			BuildInput<GoMap, 'expression.binary.comparison.less_equal'>,
 			expression_binary_comparison_less_equal$Slots
@@ -3082,164 +3084,164 @@ type _I28 =
 			TailInput<GoMap, 'expression.binary.comparison.less_equal', 'less_equal'>,
 			expression_binary_comparison_less_equal$Slots
 	  >
-	| GoMap['nodes']['expression.binary.comparison.less_equal']
+	| NodeInput<GoMap, 'expression.binary.comparison.less_equal'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.comparison.not_equal'>, expression_binary_comparison_not_equal$Slots>
 	| ArmInput<
 			TailInput<GoMap, 'expression.binary.comparison.not_equal', 'not_equal'>,
 			expression_binary_comparison_not_equal$Slots
 	  >
-	| GoMap['nodes']['expression.binary.comparison.not_equal']
+	| NodeInput<GoMap, 'expression.binary.comparison.not_equal'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.logical.and'>, expression_binary_logical_and$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.logical.and', 'logical.and'>, expression_binary_logical_and$Slots>
-	| GoMap['nodes']['expression.binary.logical.and']
+	| NodeInput<GoMap, 'expression.binary.logical.and'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.logical.or'>, expression_binary_logical_or$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.logical.or', 'logical.or'>, expression_binary_logical_or$Slots>
-	| GoMap['nodes']['expression.binary.logical.or']
+	| NodeInput<GoMap, 'expression.binary.logical.or'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.shift.left'>, expression_binary_shift_left$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.shift.left', 'left'>, expression_binary_shift_left$Slots>
-	| GoMap['nodes']['expression.binary.shift.left']
+	| NodeInput<GoMap, 'expression.binary.shift.left'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.shift.right'>, expression_binary_shift_right$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.shift.right', 'right'>, expression_binary_shift_right$Slots>
-	| GoMap['nodes']['expression.binary.shift.right']
+	| NodeInput<GoMap, 'expression.binary.shift.right'>
 	| ArmInput<BuildInput<GoMap, 'expression.call'>, expression_call$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.call', 'call'>, expression_call$Slots>
-	| GoMap['nodes']['expression.call']
+	| NodeInput<GoMap, 'expression.call'>
 	| ArmInput<BuildInput<GoMap, 'expression.call.member'>, expression_call_member$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.call.member', 'call.member'>, expression_call_member$Slots>
-	| GoMap['nodes']['expression.call.member']
+	| NodeInput<GoMap, 'expression.call.member'>
 	| ArmInput<BuildInput<GoMap, 'expression.cast.assertion'>, expression_cast_assertion$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.cast.assertion', 'assertion'>, expression_cast_assertion$Slots>
-	| GoMap['nodes']['expression.cast.assertion']
+	| NodeInput<GoMap, 'expression.cast.assertion'>
 	| ArmInput<BuildInput<GoMap, 'expression.cast.conversion'>, expression_cast_conversion$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.cast.conversion', 'conversion'>, expression_cast_conversion$Slots>
-	| GoMap['nodes']['expression.cast.conversion']
+	| NodeInput<GoMap, 'expression.cast.conversion'>
 	| ArmInput<BuildInput<GoMap, 'expression.collection.list'>, expression_collection_list$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.collection.list', 'list'>, expression_collection_list$Slots>
-	| GoMap['nodes']['expression.collection.list']
+	| NodeInput<GoMap, 'expression.collection.list'>
 	| ArmInput<BuildInput<GoMap, 'expression.collection.map'>, expression_collection_map$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.collection.map', 'map'>, expression_collection_map$Slots>
-	| GoMap['nodes']['expression.collection.map']
+	| NodeInput<GoMap, 'expression.collection.map'>
 	| ArmInput<BuildInput<GoMap, 'expression.collection.struct'>, expression_collection_struct$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.collection.struct', 'struct'>, expression_collection_struct$Slots>
-	| GoMap['nodes']['expression.collection.struct']
+	| NodeInput<GoMap, 'expression.collection.struct'>
 	| ArmInput<BuildInput<GoMap, 'expression.function'>, expression_function$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.function', 'function'>, expression_function$Slots>
-	| GoMap['nodes']['expression.function']
+	| NodeInput<GoMap, 'expression.function'>
 	| ArmInput<BuildInput<GoMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
-	| GoMap['nodes']['expression.instantiation']
+	| NodeInput<GoMap, 'expression.instantiation'>
 	| ArmInput<BuildInput<GoMap, 'expression.member'>, expression_member$Slots>
-	| GoMap['nodes']['expression.member']
+	| NodeInput<GoMap, 'expression.member'>
 	| ArmInput<BuildInput<GoMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
-	| GoMap['nodes']['expression.parenthesized']
+	| NodeInput<GoMap, 'expression.parenthesized'>
 	| ArmInput<BuildInput<GoMap, 'expression.reference'>, expression_reference$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.reference', 'reference'>, expression_reference$Slots>
-	| GoMap['nodes']['expression.reference']
+	| NodeInput<GoMap, 'expression.reference'>
 	| ArmInput<BuildInput<GoMap, 'expression.slice'>, expression_slice$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.slice', 'slice'>, expression_slice$Slots>
-	| GoMap['nodes']['expression.slice']
+	| NodeInput<GoMap, 'expression.slice'>
 	| ArmInput<BuildInput<GoMap, 'expression.subscript'>, expression_subscript$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
-	| GoMap['nodes']['expression.subscript']
+	| NodeInput<GoMap, 'expression.subscript'>
 	| ArmInput<BuildInput<GoMap, 'expression.unary.bitwise_not'>, expression_unary_bitwise_not$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.unary.bitwise_not', 'bitwise_not'>, expression_unary_bitwise_not$Slots>
-	| GoMap['nodes']['expression.unary.bitwise_not']
+	| NodeInput<GoMap, 'expression.unary.bitwise_not'>
 	| ArmInput<BuildInput<GoMap, 'expression.unary.deref'>, expression_unary_deref$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.unary.deref', 'deref'>, expression_unary_deref$Slots>
-	| GoMap['nodes']['expression.unary.deref']
+	| NodeInput<GoMap, 'expression.unary.deref'>
 	| ArmInput<BuildInput<GoMap, 'expression.unary.negation'>, expression_unary_negation$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.unary.negation', 'negation'>, expression_unary_negation$Slots>
-	| GoMap['nodes']['expression.unary.negation']
+	| NodeInput<GoMap, 'expression.unary.negation'>
 	| ArmInput<BuildInput<GoMap, 'expression.unary.not'>, expression_unary_not$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.unary.not', 'not'>, expression_unary_not$Slots>
-	| GoMap['nodes']['expression.unary.not']
+	| NodeInput<GoMap, 'expression.unary.not'>
 	| ArmInput<BuildInput<GoMap, 'expression.unary.plus'>, expression_unary_plus$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.unary.plus', 'plus'>, expression_unary_plus$Slots>
-	| GoMap['nodes']['expression.unary.plus']
+	| NodeInput<GoMap, 'expression.unary.plus'>
 	| ArmInput<BuildInput<GoMap, 'expression.unary.receive'>, expression_unary_receive$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.unary.receive', 'receive'>, expression_unary_receive$Slots>
-	| GoMap['nodes']['expression.unary.receive']
+	| NodeInput<GoMap, 'expression.unary.receive'>
 	| BuildInput<GoMap, 'identifier.simple'>
 	| TailInput<GoMap, 'identifier.simple', 'simple' | 'identifier'>
-	| GoMap['nodes']['identifier.simple']
+	| NodeInput<GoMap, 'identifier.simple'>
 	| BuildInput<GoMap, 'literal.boolean.false'>
 	| TailInput<GoMap, 'literal.boolean.false', 'false'>
-	| GoMap['nodes']['literal.boolean.false']
+	| NodeInput<GoMap, 'literal.boolean.false'>
 	| BuildInput<GoMap, 'literal.boolean.true'>
 	| TailInput<GoMap, 'literal.boolean.true', 'true'>
-	| GoMap['nodes']['literal.boolean.true']
-	| BuildInput<GoMap, 'literal.character'>
-	| TailInput<GoMap, 'literal.character', 'character'>
-	| GoMap['nodes']['literal.character']
+	| NodeInput<GoMap, 'literal.boolean.true'>
+	| ArmInput<BuildInput<GoMap, 'literal.character'>, literal_character$Slots>
+	| ArmInput<TailInput<GoMap, 'literal.character', 'character'>, literal_character$Slots>
+	| NodeInput<GoMap, 'literal.character'>
 	| BuildInput<GoMap, 'literal.null'>
 	| TailInput<GoMap, 'literal.null', 'null'>
-	| GoMap['nodes']['literal.null']
+	| NodeInput<GoMap, 'literal.null'>
 	| BuildInput<GoMap, 'literal.number.float'>
 	| TailInput<GoMap, 'literal.number.float', 'float'>
-	| GoMap['nodes']['literal.number.float']
+	| NodeInput<GoMap, 'literal.number.float'>
 	| BuildInput<GoMap, 'literal.number.float.hex'>
 	| TailInput<GoMap, 'literal.number.float.hex', 'float.hex'>
-	| GoMap['nodes']['literal.number.float.hex']
+	| NodeInput<GoMap, 'literal.number.float.hex'>
 	| BuildInput<GoMap, 'literal.number.float.leading_point'>
 	| TailInput<GoMap, 'literal.number.float.leading_point', 'leading_point'>
-	| GoMap['nodes']['literal.number.float.leading_point']
+	| NodeInput<GoMap, 'literal.number.float.leading_point'>
 	| BuildInput<GoMap, 'literal.number.float.scientific'>
 	| TailInput<GoMap, 'literal.number.float.scientific', 'scientific'>
-	| GoMap['nodes']['literal.number.float.scientific']
+	| NodeInput<GoMap, 'literal.number.float.scientific'>
 	| BuildInput<GoMap, 'literal.number.integer'>
 	| TailInput<GoMap, 'literal.number.integer', 'integer'>
-	| GoMap['nodes']['literal.number.integer']
+	| NodeInput<GoMap, 'literal.number.integer'>
 	| BuildInput<GoMap, 'literal.number.integer.binary'>
 	| TailInput<GoMap, 'literal.number.integer.binary', 'integer.binary'>
-	| GoMap['nodes']['literal.number.integer.binary']
+	| NodeInput<GoMap, 'literal.number.integer.binary'>
 	| BuildInput<GoMap, 'literal.number.integer.hex'>
 	| TailInput<GoMap, 'literal.number.integer.hex', 'integer.hex'>
-	| GoMap['nodes']['literal.number.integer.hex']
+	| NodeInput<GoMap, 'literal.number.integer.hex'>
 	| BuildInput<GoMap, 'literal.number.integer.imaginary'>
 	| TailInput<GoMap, 'literal.number.integer.imaginary', 'imaginary'>
-	| GoMap['nodes']['literal.number.integer.imaginary']
+	| NodeInput<GoMap, 'literal.number.integer.imaginary'>
 	| BuildInput<GoMap, 'literal.number.integer.imaginary.binary'>
 	| TailInput<GoMap, 'literal.number.integer.imaginary.binary', 'imaginary.binary'>
-	| GoMap['nodes']['literal.number.integer.imaginary.binary']
+	| NodeInput<GoMap, 'literal.number.integer.imaginary.binary'>
 	| BuildInput<GoMap, 'literal.number.integer.imaginary.hex'>
 	| TailInput<GoMap, 'literal.number.integer.imaginary.hex', 'imaginary.hex'>
-	| GoMap['nodes']['literal.number.integer.imaginary.hex']
+	| NodeInput<GoMap, 'literal.number.integer.imaginary.hex'>
 	| BuildInput<GoMap, 'literal.number.integer.imaginary.octal'>
 	| TailInput<GoMap, 'literal.number.integer.imaginary.octal', 'imaginary.octal'>
-	| GoMap['nodes']['literal.number.integer.imaginary.octal']
+	| NodeInput<GoMap, 'literal.number.integer.imaginary.octal'>
 	| BuildInput<GoMap, 'literal.number.integer.octal'>
 	| TailInput<GoMap, 'literal.number.integer.octal', 'integer.octal'>
-	| GoMap['nodes']['literal.number.integer.octal']
+	| NodeInput<GoMap, 'literal.number.integer.octal'>
 	| BuildInput<GoMap, 'literal.string'>
 	| TailInput<GoMap, 'literal.string', 'string'>
-	| GoMap['nodes']['literal.string']
+	| NodeInput<GoMap, 'literal.string'>
 	| BuildInput<GoMap, 'literal.string.raw'>
 	| TailInput<GoMap, 'literal.string.raw', 'raw'>
-	| GoMap['nodes']['literal.string.raw'];
+	| NodeInput<GoMap, 'literal.string.raw'>;
 type _I29 =
 	| ArmInput<PathInput<GoMap, 'expression.member'>, expression_member$Slots>
-	| GoMap['nodes']['expression.member'];
+	| NodeInput<GoMap, 'expression.member'>;
 type _I30 =
 	| Text<GoMap, 'identifier.simple'>
 	| BuildInput<GoMap, 'identifier.qualified'>
 	| TailInput<GoMap, 'identifier.qualified', 'qualified'>
-	| GoMap['nodes']['identifier.qualified']
+	| NodeInput<GoMap, 'identifier.qualified'>
 	| BuildInput<GoMap, 'identifier.simple'>
 	| TailInput<GoMap, 'identifier.simple', 'simple' | 'identifier'>
-	| GoMap['nodes']['identifier.simple']
+	| NodeInput<GoMap, 'identifier.simple'>
 	| ArmInput<BuildInput<GoMap, 'type.channel'>, type_channel$Slots>
 	| ArmInput<TailInput<GoMap, 'type.channel', 'channel'>, type_channel$Slots>
-	| GoMap['nodes']['type.channel']
+	| NodeInput<GoMap, 'type.channel'>
 	| ArmInput<BuildInput<GoMap, 'type.channel.send_only'>, type_channel_send_only$Slots>
 	| ArmInput<TailInput<GoMap, 'type.channel.send_only', 'send_only'>, type_channel_send_only$Slots>
-	| GoMap['nodes']['type.channel.send_only']
+	| NodeInput<GoMap, 'type.channel.send_only'>
 	| ArmInput<BuildInput<GoMap, 'type.declaration.interface'>, type_declaration_interface$Slots>
 	| ArmInput<TailInput<GoMap, 'type.declaration.interface', 'interface'>, type_declaration_interface$Slots>
-	| GoMap['nodes']['type.declaration.interface']
+	| NodeInput<GoMap, 'type.declaration.interface'>
 	| ArmInput<BuildInput<GoMap, 'type.expression.collection.list'>, type_expression_collection_list$Slots>
 	| ArmInput<TailInput<GoMap, 'type.expression.collection.list', 'list'>, type_expression_collection_list$Slots>
-	| GoMap['nodes']['type.expression.collection.list']
+	| NodeInput<GoMap, 'type.expression.collection.list'>
 	| ArmInput<
 			BuildInput<GoMap, 'type.expression.collection.list.sized', 'array_type'>,
 			type_expression_collection_list_sized$Slots
@@ -3248,25 +3250,25 @@ type _I30 =
 			TailInput<GoMap, 'type.expression.collection.list.sized', 'sized', 'array_type'>,
 			type_expression_collection_list_sized$Slots
 	  >
-	| GoMap['nodes']['type.expression.collection.list.sized']
+	| NodeInput<GoMap, 'type.expression.collection.list.sized'>
 	| ArmInput<BuildInput<GoMap, 'type.expression.collection.map'>, type_expression_collection_map$Slots>
 	| ArmInput<TailInput<GoMap, 'type.expression.collection.map', 'map'>, type_expression_collection_map$Slots>
-	| GoMap['nodes']['type.expression.collection.map']
+	| NodeInput<GoMap, 'type.expression.collection.map'>
 	| ArmInput<BuildInput<GoMap, 'type.expression.collection.object'>, type_expression_collection_object$Slots>
 	| ArmInput<TailInput<GoMap, 'type.expression.collection.object', 'object'>, type_expression_collection_object$Slots>
-	| GoMap['nodes']['type.expression.collection.object']
+	| NodeInput<GoMap, 'type.expression.collection.object'>
 	| ArmInput<BuildInput<GoMap, 'type.expression.function'>, type_expression_function$Slots>
 	| ArmInput<TailInput<GoMap, 'type.expression.function', 'function'>, type_expression_function$Slots>
-	| GoMap['nodes']['type.expression.function']
+	| NodeInput<GoMap, 'type.expression.function'>
 	| ArmInput<BuildInput<GoMap, 'type.expression.instantiation'>, type_expression_instantiation$Slots>
 	| ArmInput<TailInput<GoMap, 'type.expression.instantiation', 'instantiation'>, type_expression_instantiation$Slots>
-	| GoMap['nodes']['type.expression.instantiation']
+	| NodeInput<GoMap, 'type.expression.instantiation'>
 	| ArmInput<BuildInput<GoMap, 'type.expression.parenthesized'>, type_expression_parenthesized$Slots>
 	| ArmInput<TailInput<GoMap, 'type.expression.parenthesized', 'parenthesized'>, type_expression_parenthesized$Slots>
-	| GoMap['nodes']['type.expression.parenthesized']
+	| NodeInput<GoMap, 'type.expression.parenthesized'>
 	| ArmInput<BuildInput<GoMap, 'type.expression.unary.underlying'>, type_expression_unary_underlying$Slots>
 	| ArmInput<TailInput<GoMap, 'type.expression.unary.underlying', 'underlying'>, type_expression_unary_underlying$Slots>
-	| GoMap['nodes']['type.expression.unary.underlying'];
+	| NodeInput<GoMap, 'type.expression.unary.underlying'>;
 type _I31 =
 	| 'iota'
 	| Text<GoMap, 'identifier.simple'>
@@ -3277,55 +3279,55 @@ type _I31 =
 	| true
 	| ArmInput<BuildInput<GoMap, 'element.pair'>, element_pair$Slots>
 	| ArmInput<TailInput<GoMap, 'element.pair', 'pair'>, element_pair$Slots>
-	| GoMap['nodes']['element.pair']
+	| NodeInput<GoMap, 'element.pair'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.arithmetic.add'>, expression_binary_arithmetic_add$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.arithmetic.add', 'add'>, expression_binary_arithmetic_add$Slots>
-	| GoMap['nodes']['expression.binary.arithmetic.add']
+	| NodeInput<GoMap, 'expression.binary.arithmetic.add'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.arithmetic.divide'>, expression_binary_arithmetic_divide$Slots>
 	| ArmInput<
 			TailInput<GoMap, 'expression.binary.arithmetic.divide', 'divide'>,
 			expression_binary_arithmetic_divide$Slots
 	  >
-	| GoMap['nodes']['expression.binary.arithmetic.divide']
+	| NodeInput<GoMap, 'expression.binary.arithmetic.divide'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.arithmetic.modulo'>, expression_binary_arithmetic_modulo$Slots>
 	| ArmInput<
 			TailInput<GoMap, 'expression.binary.arithmetic.modulo', 'modulo'>,
 			expression_binary_arithmetic_modulo$Slots
 	  >
-	| GoMap['nodes']['expression.binary.arithmetic.modulo']
+	| NodeInput<GoMap, 'expression.binary.arithmetic.modulo'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.arithmetic.multiply'>, expression_binary_arithmetic_multiply$Slots>
 	| ArmInput<
 			TailInput<GoMap, 'expression.binary.arithmetic.multiply', 'multiply'>,
 			expression_binary_arithmetic_multiply$Slots
 	  >
-	| GoMap['nodes']['expression.binary.arithmetic.multiply']
+	| NodeInput<GoMap, 'expression.binary.arithmetic.multiply'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.arithmetic.subtract'>, expression_binary_arithmetic_subtract$Slots>
 	| ArmInput<
 			TailInput<GoMap, 'expression.binary.arithmetic.subtract', 'subtract'>,
 			expression_binary_arithmetic_subtract$Slots
 	  >
-	| GoMap['nodes']['expression.binary.arithmetic.subtract']
+	| NodeInput<GoMap, 'expression.binary.arithmetic.subtract'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.bitwise.and'>, expression_binary_bitwise_and$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.bitwise.and', 'bitwise.and'>, expression_binary_bitwise_and$Slots>
-	| GoMap['nodes']['expression.binary.bitwise.and']
+	| NodeInput<GoMap, 'expression.binary.bitwise.and'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.bitwise.and_not'>, expression_binary_bitwise_and_not$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.bitwise.and_not', 'and_not'>, expression_binary_bitwise_and_not$Slots>
-	| GoMap['nodes']['expression.binary.bitwise.and_not']
+	| NodeInput<GoMap, 'expression.binary.bitwise.and_not'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.bitwise.or'>, expression_binary_bitwise_or$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.bitwise.or', 'bitwise.or'>, expression_binary_bitwise_or$Slots>
-	| GoMap['nodes']['expression.binary.bitwise.or']
+	| NodeInput<GoMap, 'expression.binary.bitwise.or'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.bitwise.xor'>, expression_binary_bitwise_xor$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.bitwise.xor', 'xor'>, expression_binary_bitwise_xor$Slots>
-	| GoMap['nodes']['expression.binary.bitwise.xor']
+	| NodeInput<GoMap, 'expression.binary.bitwise.xor'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.comparison.equal'>, expression_binary_comparison_equal$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.comparison.equal', 'equal'>, expression_binary_comparison_equal$Slots>
-	| GoMap['nodes']['expression.binary.comparison.equal']
+	| NodeInput<GoMap, 'expression.binary.comparison.equal'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.comparison.greater'>, expression_binary_comparison_greater$Slots>
 	| ArmInput<
 			TailInput<GoMap, 'expression.binary.comparison.greater', 'greater'>,
 			expression_binary_comparison_greater$Slots
 	  >
-	| GoMap['nodes']['expression.binary.comparison.greater']
+	| NodeInput<GoMap, 'expression.binary.comparison.greater'>
 	| ArmInput<
 			BuildInput<GoMap, 'expression.binary.comparison.greater_equal'>,
 			expression_binary_comparison_greater_equal$Slots
@@ -3334,10 +3336,10 @@ type _I31 =
 			TailInput<GoMap, 'expression.binary.comparison.greater_equal', 'greater_equal'>,
 			expression_binary_comparison_greater_equal$Slots
 	  >
-	| GoMap['nodes']['expression.binary.comparison.greater_equal']
+	| NodeInput<GoMap, 'expression.binary.comparison.greater_equal'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.comparison.less'>, expression_binary_comparison_less$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.comparison.less', 'less'>, expression_binary_comparison_less$Slots>
-	| GoMap['nodes']['expression.binary.comparison.less']
+	| NodeInput<GoMap, 'expression.binary.comparison.less'>
 	| ArmInput<
 			BuildInput<GoMap, 'expression.binary.comparison.less_equal'>,
 			expression_binary_comparison_less_equal$Slots
@@ -3346,171 +3348,171 @@ type _I31 =
 			TailInput<GoMap, 'expression.binary.comparison.less_equal', 'less_equal'>,
 			expression_binary_comparison_less_equal$Slots
 	  >
-	| GoMap['nodes']['expression.binary.comparison.less_equal']
+	| NodeInput<GoMap, 'expression.binary.comparison.less_equal'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.comparison.not_equal'>, expression_binary_comparison_not_equal$Slots>
 	| ArmInput<
 			TailInput<GoMap, 'expression.binary.comparison.not_equal', 'not_equal'>,
 			expression_binary_comparison_not_equal$Slots
 	  >
-	| GoMap['nodes']['expression.binary.comparison.not_equal']
+	| NodeInput<GoMap, 'expression.binary.comparison.not_equal'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.logical.and'>, expression_binary_logical_and$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.logical.and', 'logical.and'>, expression_binary_logical_and$Slots>
-	| GoMap['nodes']['expression.binary.logical.and']
+	| NodeInput<GoMap, 'expression.binary.logical.and'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.logical.or'>, expression_binary_logical_or$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.logical.or', 'logical.or'>, expression_binary_logical_or$Slots>
-	| GoMap['nodes']['expression.binary.logical.or']
+	| NodeInput<GoMap, 'expression.binary.logical.or'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.shift.left'>, expression_binary_shift_left$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.shift.left', 'left'>, expression_binary_shift_left$Slots>
-	| GoMap['nodes']['expression.binary.shift.left']
+	| NodeInput<GoMap, 'expression.binary.shift.left'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.shift.right'>, expression_binary_shift_right$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.shift.right', 'right'>, expression_binary_shift_right$Slots>
-	| GoMap['nodes']['expression.binary.shift.right']
+	| NodeInput<GoMap, 'expression.binary.shift.right'>
 	| ArmInput<BuildInput<GoMap, 'expression.call'>, expression_call$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.call', 'call'>, expression_call$Slots>
-	| GoMap['nodes']['expression.call']
+	| NodeInput<GoMap, 'expression.call'>
 	| ArmInput<BuildInput<GoMap, 'expression.call.member'>, expression_call_member$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.call.member', 'call.member'>, expression_call_member$Slots>
-	| GoMap['nodes']['expression.call.member']
+	| NodeInput<GoMap, 'expression.call.member'>
 	| ArmInput<BuildInput<GoMap, 'expression.cast.assertion'>, expression_cast_assertion$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.cast.assertion', 'assertion'>, expression_cast_assertion$Slots>
-	| GoMap['nodes']['expression.cast.assertion']
+	| NodeInput<GoMap, 'expression.cast.assertion'>
 	| ArmInput<BuildInput<GoMap, 'expression.cast.conversion'>, expression_cast_conversion$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.cast.conversion', 'conversion'>, expression_cast_conversion$Slots>
-	| GoMap['nodes']['expression.cast.conversion']
+	| NodeInput<GoMap, 'expression.cast.conversion'>
 	| ArmInput<BuildInput<GoMap, 'expression.collection.elided'>, expression_collection_elided$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.collection.elided', 'elided'>, expression_collection_elided$Slots>
-	| GoMap['nodes']['expression.collection.elided']
+	| NodeInput<GoMap, 'expression.collection.elided'>
 	| ArmInput<BuildInput<GoMap, 'expression.collection.list'>, expression_collection_list$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.collection.list', 'list'>, expression_collection_list$Slots>
-	| GoMap['nodes']['expression.collection.list']
+	| NodeInput<GoMap, 'expression.collection.list'>
 	| ArmInput<BuildInput<GoMap, 'expression.collection.map'>, expression_collection_map$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.collection.map', 'map'>, expression_collection_map$Slots>
-	| GoMap['nodes']['expression.collection.map']
+	| NodeInput<GoMap, 'expression.collection.map'>
 	| ArmInput<BuildInput<GoMap, 'expression.collection.struct'>, expression_collection_struct$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.collection.struct', 'struct'>, expression_collection_struct$Slots>
-	| GoMap['nodes']['expression.collection.struct']
+	| NodeInput<GoMap, 'expression.collection.struct'>
 	| ArmInput<BuildInput<GoMap, 'expression.function'>, expression_function$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.function', 'function'>, expression_function$Slots>
-	| GoMap['nodes']['expression.function']
+	| NodeInput<GoMap, 'expression.function'>
 	| ArmInput<BuildInput<GoMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
-	| GoMap['nodes']['expression.instantiation']
+	| NodeInput<GoMap, 'expression.instantiation'>
 	| ArmInput<BuildInput<GoMap, 'expression.member'>, expression_member$Slots>
-	| GoMap['nodes']['expression.member']
+	| NodeInput<GoMap, 'expression.member'>
 	| ArmInput<BuildInput<GoMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
-	| GoMap['nodes']['expression.parenthesized']
+	| NodeInput<GoMap, 'expression.parenthesized'>
 	| ArmInput<BuildInput<GoMap, 'expression.reference'>, expression_reference$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.reference', 'reference'>, expression_reference$Slots>
-	| GoMap['nodes']['expression.reference']
+	| NodeInput<GoMap, 'expression.reference'>
 	| ArmInput<BuildInput<GoMap, 'expression.slice'>, expression_slice$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.slice', 'slice'>, expression_slice$Slots>
-	| GoMap['nodes']['expression.slice']
+	| NodeInput<GoMap, 'expression.slice'>
 	| ArmInput<BuildInput<GoMap, 'expression.subscript'>, expression_subscript$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
-	| GoMap['nodes']['expression.subscript']
+	| NodeInput<GoMap, 'expression.subscript'>
 	| ArmInput<BuildInput<GoMap, 'expression.unary.bitwise_not'>, expression_unary_bitwise_not$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.unary.bitwise_not', 'bitwise_not'>, expression_unary_bitwise_not$Slots>
-	| GoMap['nodes']['expression.unary.bitwise_not']
+	| NodeInput<GoMap, 'expression.unary.bitwise_not'>
 	| ArmInput<BuildInput<GoMap, 'expression.unary.deref'>, expression_unary_deref$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.unary.deref', 'deref'>, expression_unary_deref$Slots>
-	| GoMap['nodes']['expression.unary.deref']
+	| NodeInput<GoMap, 'expression.unary.deref'>
 	| ArmInput<BuildInput<GoMap, 'expression.unary.negation'>, expression_unary_negation$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.unary.negation', 'negation'>, expression_unary_negation$Slots>
-	| GoMap['nodes']['expression.unary.negation']
+	| NodeInput<GoMap, 'expression.unary.negation'>
 	| ArmInput<BuildInput<GoMap, 'expression.unary.not'>, expression_unary_not$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.unary.not', 'not'>, expression_unary_not$Slots>
-	| GoMap['nodes']['expression.unary.not']
+	| NodeInput<GoMap, 'expression.unary.not'>
 	| ArmInput<BuildInput<GoMap, 'expression.unary.plus'>, expression_unary_plus$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.unary.plus', 'plus'>, expression_unary_plus$Slots>
-	| GoMap['nodes']['expression.unary.plus']
+	| NodeInput<GoMap, 'expression.unary.plus'>
 	| ArmInput<BuildInput<GoMap, 'expression.unary.receive'>, expression_unary_receive$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.unary.receive', 'receive'>, expression_unary_receive$Slots>
-	| GoMap['nodes']['expression.unary.receive']
+	| NodeInput<GoMap, 'expression.unary.receive'>
 	| BuildInput<GoMap, 'identifier.simple'>
 	| TailInput<GoMap, 'identifier.simple', 'simple' | 'identifier'>
-	| GoMap['nodes']['identifier.simple']
+	| NodeInput<GoMap, 'identifier.simple'>
 	| BuildInput<GoMap, 'literal.boolean.false'>
 	| TailInput<GoMap, 'literal.boolean.false', 'false'>
-	| GoMap['nodes']['literal.boolean.false']
+	| NodeInput<GoMap, 'literal.boolean.false'>
 	| BuildInput<GoMap, 'literal.boolean.true'>
 	| TailInput<GoMap, 'literal.boolean.true', 'true'>
-	| GoMap['nodes']['literal.boolean.true']
-	| BuildInput<GoMap, 'literal.character'>
-	| TailInput<GoMap, 'literal.character', 'character'>
-	| GoMap['nodes']['literal.character']
+	| NodeInput<GoMap, 'literal.boolean.true'>
+	| ArmInput<BuildInput<GoMap, 'literal.character'>, literal_character$Slots>
+	| ArmInput<TailInput<GoMap, 'literal.character', 'character'>, literal_character$Slots>
+	| NodeInput<GoMap, 'literal.character'>
 	| BuildInput<GoMap, 'literal.null'>
 	| TailInput<GoMap, 'literal.null', 'null'>
-	| GoMap['nodes']['literal.null']
+	| NodeInput<GoMap, 'literal.null'>
 	| BuildInput<GoMap, 'literal.number.float'>
 	| TailInput<GoMap, 'literal.number.float', 'float'>
-	| GoMap['nodes']['literal.number.float']
+	| NodeInput<GoMap, 'literal.number.float'>
 	| BuildInput<GoMap, 'literal.number.float.hex'>
 	| TailInput<GoMap, 'literal.number.float.hex', 'float.hex'>
-	| GoMap['nodes']['literal.number.float.hex']
+	| NodeInput<GoMap, 'literal.number.float.hex'>
 	| BuildInput<GoMap, 'literal.number.float.leading_point'>
 	| TailInput<GoMap, 'literal.number.float.leading_point', 'leading_point'>
-	| GoMap['nodes']['literal.number.float.leading_point']
+	| NodeInput<GoMap, 'literal.number.float.leading_point'>
 	| BuildInput<GoMap, 'literal.number.float.scientific'>
 	| TailInput<GoMap, 'literal.number.float.scientific', 'scientific'>
-	| GoMap['nodes']['literal.number.float.scientific']
+	| NodeInput<GoMap, 'literal.number.float.scientific'>
 	| BuildInput<GoMap, 'literal.number.integer'>
 	| TailInput<GoMap, 'literal.number.integer', 'integer'>
-	| GoMap['nodes']['literal.number.integer']
+	| NodeInput<GoMap, 'literal.number.integer'>
 	| BuildInput<GoMap, 'literal.number.integer.binary'>
 	| TailInput<GoMap, 'literal.number.integer.binary', 'integer.binary'>
-	| GoMap['nodes']['literal.number.integer.binary']
+	| NodeInput<GoMap, 'literal.number.integer.binary'>
 	| BuildInput<GoMap, 'literal.number.integer.hex'>
 	| TailInput<GoMap, 'literal.number.integer.hex', 'integer.hex'>
-	| GoMap['nodes']['literal.number.integer.hex']
+	| NodeInput<GoMap, 'literal.number.integer.hex'>
 	| BuildInput<GoMap, 'literal.number.integer.imaginary'>
 	| TailInput<GoMap, 'literal.number.integer.imaginary', 'imaginary'>
-	| GoMap['nodes']['literal.number.integer.imaginary']
+	| NodeInput<GoMap, 'literal.number.integer.imaginary'>
 	| BuildInput<GoMap, 'literal.number.integer.imaginary.binary'>
 	| TailInput<GoMap, 'literal.number.integer.imaginary.binary', 'imaginary.binary'>
-	| GoMap['nodes']['literal.number.integer.imaginary.binary']
+	| NodeInput<GoMap, 'literal.number.integer.imaginary.binary'>
 	| BuildInput<GoMap, 'literal.number.integer.imaginary.hex'>
 	| TailInput<GoMap, 'literal.number.integer.imaginary.hex', 'imaginary.hex'>
-	| GoMap['nodes']['literal.number.integer.imaginary.hex']
+	| NodeInput<GoMap, 'literal.number.integer.imaginary.hex'>
 	| BuildInput<GoMap, 'literal.number.integer.imaginary.octal'>
 	| TailInput<GoMap, 'literal.number.integer.imaginary.octal', 'imaginary.octal'>
-	| GoMap['nodes']['literal.number.integer.imaginary.octal']
+	| NodeInput<GoMap, 'literal.number.integer.imaginary.octal'>
 	| BuildInput<GoMap, 'literal.number.integer.octal'>
 	| TailInput<GoMap, 'literal.number.integer.octal', 'integer.octal'>
-	| GoMap['nodes']['literal.number.integer.octal']
+	| NodeInput<GoMap, 'literal.number.integer.octal'>
 	| BuildInput<GoMap, 'literal.string'>
 	| TailInput<GoMap, 'literal.string', 'string'>
-	| GoMap['nodes']['literal.string']
+	| NodeInput<GoMap, 'literal.string'>
 	| BuildInput<GoMap, 'literal.string.raw'>
 	| TailInput<GoMap, 'literal.string.raw', 'raw'>
-	| GoMap['nodes']['literal.string.raw'];
+	| NodeInput<GoMap, 'literal.string.raw'>;
 type _I32 =
 	| ArmInput<BuildInput<GoMap, 'type.expression.collection.list'>, type_expression_collection_list$Slots>
 	| ArmInput<TailInput<GoMap, 'type.expression.collection.list', 'list'>, type_expression_collection_list$Slots>
-	| GoMap['nodes']['type.expression.collection.list']
+	| NodeInput<GoMap, 'type.expression.collection.list'>
 	| ArmInput<BuildInput<GoMap, 'type.expression.collection.list.sized'>, type_expression_collection_list_sized$Slots>
 	| ArmInput<
 			TailInput<GoMap, 'type.expression.collection.list.sized', 'sized'>,
 			type_expression_collection_list_sized$Slots
 	  >
-	| GoMap['nodes']['type.expression.collection.list.sized'];
+	| NodeInput<GoMap, 'type.expression.collection.list.sized'>;
 type _I33 =
 	| ArmInput<PathInput<GoMap, 'type.expression.collection.map'>, type_expression_collection_map$Slots>
-	| GoMap['nodes']['type.expression.collection.map'];
+	| NodeInput<GoMap, 'type.expression.collection.map'>;
 type _I34 =
 	| Text<GoMap, 'identifier.simple'>
 	| BuildInput<GoMap, 'identifier.qualified'>
 	| TailInput<GoMap, 'identifier.qualified', 'qualified'>
-	| GoMap['nodes']['identifier.qualified']
+	| NodeInput<GoMap, 'identifier.qualified'>
 	| BuildInput<GoMap, 'identifier.simple'>
 	| TailInput<GoMap, 'identifier.simple', 'simple' | 'identifier'>
-	| GoMap['nodes']['identifier.simple']
+	| NodeInput<GoMap, 'identifier.simple'>
 	| ArmInput<BuildInput<GoMap, 'type.expression.collection.object'>, type_expression_collection_object$Slots>
 	| ArmInput<TailInput<GoMap, 'type.expression.collection.object', 'object'>, type_expression_collection_object$Slots>
-	| GoMap['nodes']['type.expression.collection.object']
+	| NodeInput<GoMap, 'type.expression.collection.object'>
 	| ArmInput<BuildInput<GoMap, 'type.expression.instantiation'>, type_expression_instantiation$Slots>
 	| ArmInput<TailInput<GoMap, 'type.expression.instantiation', 'instantiation'>, type_expression_instantiation$Slots>
-	| GoMap['nodes']['type.expression.instantiation'];
+	| NodeInput<GoMap, 'type.expression.instantiation'>;
 type _I35 =
 	| ';'
 	| 'fallthrough'
@@ -3525,54 +3527,54 @@ type _I35 =
 	| true
 	| ArmInput<BuildInput<GoMap, 'declaration.constant', 'const_declaration'>, declaration_constant$154$Slots>
 	| ArmInput<TailInput<GoMap, 'declaration.constant', 'constant', 'const_declaration'>, declaration_constant$154$Slots>
-	| GoMap['nodes']['declaration.constant']
+	| NodeInput<GoMap, 'declaration.constant'>
 	| ArmInput<BuildInput<GoMap, 'declaration.function'>, declaration_function$Slots>
-	| GoMap['nodes']['declaration.function']
+	| NodeInput<GoMap, 'declaration.function'>
 	| ArmInput<BuildInput<GoMap, 'declaration.function.private'>, declaration_function_private$Slots>
 	| ArmInput<TailInput<GoMap, 'declaration.function.private', 'function.private'>, declaration_function_private$Slots>
-	| GoMap['nodes']['declaration.function.private']
+	| NodeInput<GoMap, 'declaration.function.private'>
 	| ArmInput<BuildInput<GoMap, 'declaration.function.public'>, declaration_function_public$Slots>
 	| ArmInput<TailInput<GoMap, 'declaration.function.public', 'function.public'>, declaration_function_public$Slots>
-	| GoMap['nodes']['declaration.function.public']
+	| NodeInput<GoMap, 'declaration.function.public'>
 	| ArmInput<BuildInput<GoMap, 'declaration.function.signature'>, declaration_function_signature$Slots>
 	| ArmInput<
 			TailInput<GoMap, 'declaration.function.signature', 'function.signature'>,
 			declaration_function_signature$Slots
 	  >
-	| GoMap['nodes']['declaration.function.signature']
+	| NodeInput<GoMap, 'declaration.function.signature'>
 	| ArmInput<BuildInput<GoMap, 'declaration.function.signature.private'>, declaration_function_signature_private$Slots>
 	| ArmInput<
 			TailInput<GoMap, 'declaration.function.signature.private', 'function.signature.private'>,
 			declaration_function_signature_private$Slots
 	  >
-	| GoMap['nodes']['declaration.function.signature.private']
+	| NodeInput<GoMap, 'declaration.function.signature.private'>
 	| ArmInput<BuildInput<GoMap, 'declaration.function.signature.public'>, declaration_function_signature_public$Slots>
 	| ArmInput<
 			TailInput<GoMap, 'declaration.function.signature.public', 'function.signature.public'>,
 			declaration_function_signature_public$Slots
 	  >
-	| GoMap['nodes']['declaration.function.signature.public']
+	| NodeInput<GoMap, 'declaration.function.signature.public'>
 	| ArmInput<BuildInput<GoMap, 'declaration.member.method'>, declaration_member_method$Slots>
 	| ArmInput<TailInput<GoMap, 'declaration.member.method', 'method'>, declaration_member_method$Slots>
-	| GoMap['nodes']['declaration.member.method']
+	| NodeInput<GoMap, 'declaration.member.method'>
 	| ArmInput<BuildInput<GoMap, 'declaration.member.method.private'>, declaration_member_method_private$Slots>
 	| ArmInput<
 			TailInput<GoMap, 'declaration.member.method.private', 'method.private'>,
 			declaration_member_method_private$Slots
 	  >
-	| GoMap['nodes']['declaration.member.method.private']
+	| NodeInput<GoMap, 'declaration.member.method.private'>
 	| ArmInput<BuildInput<GoMap, 'declaration.member.method.public'>, declaration_member_method_public$Slots>
 	| ArmInput<
 			TailInput<GoMap, 'declaration.member.method.public', 'method.public'>,
 			declaration_member_method_public$Slots
 	  >
-	| GoMap['nodes']['declaration.member.method.public']
+	| NodeInput<GoMap, 'declaration.member.method.public'>
 	| ArmInput<BuildInput<GoMap, 'declaration.member.method.signature'>, declaration_member_method_signature$160$Slots>
 	| ArmInput<
 			TailInput<GoMap, 'declaration.member.method.signature', 'method.signature'>,
 			declaration_member_method_signature$160$Slots
 	  >
-	| GoMap['nodes']['declaration.member.method.signature']
+	| NodeInput<GoMap, 'declaration.member.method.signature'>
 	| ArmInput<
 			BuildInput<GoMap, 'declaration.member.method.signature.private'>,
 			declaration_member_method_signature_private$160$Slots
@@ -3581,7 +3583,7 @@ type _I35 =
 			TailInput<GoMap, 'declaration.member.method.signature.private', 'method.signature.private'>,
 			declaration_member_method_signature_private$160$Slots
 	  >
-	| GoMap['nodes']['declaration.member.method.signature.private']
+	| NodeInput<GoMap, 'declaration.member.method.signature.private'>
 	| ArmInput<
 			BuildInput<GoMap, 'declaration.member.method.signature.public'>,
 			declaration_member_method_signature_public$160$Slots
@@ -3590,10 +3592,10 @@ type _I35 =
 			TailInput<GoMap, 'declaration.member.method.signature.public', 'method.signature.public'>,
 			declaration_member_method_signature_public$160$Slots
 	  >
-	| GoMap['nodes']['declaration.member.method.signature.public']
+	| NodeInput<GoMap, 'declaration.member.method.signature.public'>
 	| ArmInput<BuildInput<GoMap, 'declaration.type.list'>, declaration_type_list$Slots>
 	| ArmInput<TailInput<GoMap, 'declaration.type.list', 'type.list'>, declaration_type_list$Slots>
-	| GoMap['nodes']['declaration.type.list']
+	| NodeInput<GoMap, 'declaration.type.list'>
 	| ArmInput<
 			BuildInput<GoMap, 'declaration.variable', 'short_var_declaration' | 'var_declaration'>,
 			declaration_variable$156$Slots
@@ -3610,16 +3612,16 @@ type _I35 =
 			TailInput<GoMap, 'declaration.variable', 'variable', 'short_var_declaration' | 'var_declaration'>,
 			declaration_variable$199$Slots
 	  >
-	| GoMap['nodes']['declaration.variable']
+	| NodeInput<GoMap, 'declaration.variable'>
 	| ArmInput<BuildInput<GoMap, 'expression.assignment'>, expression_assignment$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.assignment', 'assignment'>, expression_assignment$Slots>
-	| GoMap['nodes']['expression.assignment']
+	| NodeInput<GoMap, 'expression.assignment'>
 	| ArmInput<BuildInput<GoMap, 'expression.assignment.compound.add'>, expression_assignment_compound_add$Slots>
 	| ArmInput<
 			TailInput<GoMap, 'expression.assignment.compound.add', 'compound.add'>,
 			expression_assignment_compound_add$Slots
 	  >
-	| GoMap['nodes']['expression.assignment.compound.add']
+	| NodeInput<GoMap, 'expression.assignment.compound.add'>
 	| ArmInput<
 			BuildInput<GoMap, 'expression.assignment.compound.bitwise_and'>,
 			expression_assignment_compound_bitwise_and$Slots
@@ -3628,7 +3630,7 @@ type _I35 =
 			TailInput<GoMap, 'expression.assignment.compound.bitwise_and', 'bitwise_and'>,
 			expression_assignment_compound_bitwise_and$Slots
 	  >
-	| GoMap['nodes']['expression.assignment.compound.bitwise_and']
+	| NodeInput<GoMap, 'expression.assignment.compound.bitwise_and'>
 	| ArmInput<
 			BuildInput<GoMap, 'expression.assignment.compound.bitwise_and_not'>,
 			expression_assignment_compound_bitwise_and_not$Slots
@@ -3637,7 +3639,7 @@ type _I35 =
 			TailInput<GoMap, 'expression.assignment.compound.bitwise_and_not', 'bitwise_and_not'>,
 			expression_assignment_compound_bitwise_and_not$Slots
 	  >
-	| GoMap['nodes']['expression.assignment.compound.bitwise_and_not']
+	| NodeInput<GoMap, 'expression.assignment.compound.bitwise_and_not'>
 	| ArmInput<
 			BuildInput<GoMap, 'expression.assignment.compound.bitwise_or'>,
 			expression_assignment_compound_bitwise_or$Slots
@@ -3646,7 +3648,7 @@ type _I35 =
 			TailInput<GoMap, 'expression.assignment.compound.bitwise_or', 'bitwise_or'>,
 			expression_assignment_compound_bitwise_or$Slots
 	  >
-	| GoMap['nodes']['expression.assignment.compound.bitwise_or']
+	| NodeInput<GoMap, 'expression.assignment.compound.bitwise_or'>
 	| ArmInput<
 			BuildInput<GoMap, 'expression.assignment.compound.bitwise_xor'>,
 			expression_assignment_compound_bitwise_xor$Slots
@@ -3655,19 +3657,19 @@ type _I35 =
 			TailInput<GoMap, 'expression.assignment.compound.bitwise_xor', 'bitwise_xor'>,
 			expression_assignment_compound_bitwise_xor$Slots
 	  >
-	| GoMap['nodes']['expression.assignment.compound.bitwise_xor']
+	| NodeInput<GoMap, 'expression.assignment.compound.bitwise_xor'>
 	| ArmInput<BuildInput<GoMap, 'expression.assignment.compound.divide'>, expression_assignment_compound_divide$Slots>
 	| ArmInput<
 			TailInput<GoMap, 'expression.assignment.compound.divide', 'compound.divide'>,
 			expression_assignment_compound_divide$Slots
 	  >
-	| GoMap['nodes']['expression.assignment.compound.divide']
+	| NodeInput<GoMap, 'expression.assignment.compound.divide'>
 	| ArmInput<BuildInput<GoMap, 'expression.assignment.compound.modulo'>, expression_assignment_compound_modulo$Slots>
 	| ArmInput<
 			TailInput<GoMap, 'expression.assignment.compound.modulo', 'compound.modulo'>,
 			expression_assignment_compound_modulo$Slots
 	  >
-	| GoMap['nodes']['expression.assignment.compound.modulo']
+	| NodeInput<GoMap, 'expression.assignment.compound.modulo'>
 	| ArmInput<
 			BuildInput<GoMap, 'expression.assignment.compound.multiply'>,
 			expression_assignment_compound_multiply$Slots
@@ -3676,7 +3678,7 @@ type _I35 =
 			TailInput<GoMap, 'expression.assignment.compound.multiply', 'compound.multiply'>,
 			expression_assignment_compound_multiply$Slots
 	  >
-	| GoMap['nodes']['expression.assignment.compound.multiply']
+	| NodeInput<GoMap, 'expression.assignment.compound.multiply'>
 	| ArmInput<
 			BuildInput<GoMap, 'expression.assignment.compound.shift_left'>,
 			expression_assignment_compound_shift_left$Slots
@@ -3685,7 +3687,7 @@ type _I35 =
 			TailInput<GoMap, 'expression.assignment.compound.shift_left', 'shift_left'>,
 			expression_assignment_compound_shift_left$Slots
 	  >
-	| GoMap['nodes']['expression.assignment.compound.shift_left']
+	| NodeInput<GoMap, 'expression.assignment.compound.shift_left'>
 	| ArmInput<
 			BuildInput<GoMap, 'expression.assignment.compound.shift_right'>,
 			expression_assignment_compound_shift_right$Slots
@@ -3694,7 +3696,7 @@ type _I35 =
 			TailInput<GoMap, 'expression.assignment.compound.shift_right', 'shift_right'>,
 			expression_assignment_compound_shift_right$Slots
 	  >
-	| GoMap['nodes']['expression.assignment.compound.shift_right']
+	| NodeInput<GoMap, 'expression.assignment.compound.shift_right'>
 	| ArmInput<
 			BuildInput<GoMap, 'expression.assignment.compound.subtract'>,
 			expression_assignment_compound_subtract$Slots
@@ -3703,58 +3705,58 @@ type _I35 =
 			TailInput<GoMap, 'expression.assignment.compound.subtract', 'compound.subtract'>,
 			expression_assignment_compound_subtract$Slots
 	  >
-	| GoMap['nodes']['expression.assignment.compound.subtract']
+	| NodeInput<GoMap, 'expression.assignment.compound.subtract'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.arithmetic.add'>, expression_binary_arithmetic_add$Slots>
 	| ArmInput<
 			TailInput<GoMap, 'expression.binary.arithmetic.add', 'arithmetic.add'>,
 			expression_binary_arithmetic_add$Slots
 	  >
-	| GoMap['nodes']['expression.binary.arithmetic.add']
+	| NodeInput<GoMap, 'expression.binary.arithmetic.add'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.arithmetic.divide'>, expression_binary_arithmetic_divide$Slots>
 	| ArmInput<
 			TailInput<GoMap, 'expression.binary.arithmetic.divide', 'arithmetic.divide'>,
 			expression_binary_arithmetic_divide$Slots
 	  >
-	| GoMap['nodes']['expression.binary.arithmetic.divide']
+	| NodeInput<GoMap, 'expression.binary.arithmetic.divide'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.arithmetic.modulo'>, expression_binary_arithmetic_modulo$Slots>
 	| ArmInput<
 			TailInput<GoMap, 'expression.binary.arithmetic.modulo', 'arithmetic.modulo'>,
 			expression_binary_arithmetic_modulo$Slots
 	  >
-	| GoMap['nodes']['expression.binary.arithmetic.modulo']
+	| NodeInput<GoMap, 'expression.binary.arithmetic.modulo'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.arithmetic.multiply'>, expression_binary_arithmetic_multiply$Slots>
 	| ArmInput<
 			TailInput<GoMap, 'expression.binary.arithmetic.multiply', 'arithmetic.multiply'>,
 			expression_binary_arithmetic_multiply$Slots
 	  >
-	| GoMap['nodes']['expression.binary.arithmetic.multiply']
+	| NodeInput<GoMap, 'expression.binary.arithmetic.multiply'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.arithmetic.subtract'>, expression_binary_arithmetic_subtract$Slots>
 	| ArmInput<
 			TailInput<GoMap, 'expression.binary.arithmetic.subtract', 'arithmetic.subtract'>,
 			expression_binary_arithmetic_subtract$Slots
 	  >
-	| GoMap['nodes']['expression.binary.arithmetic.subtract']
+	| NodeInput<GoMap, 'expression.binary.arithmetic.subtract'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.bitwise.and'>, expression_binary_bitwise_and$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.bitwise.and', 'bitwise.and'>, expression_binary_bitwise_and$Slots>
-	| GoMap['nodes']['expression.binary.bitwise.and']
+	| NodeInput<GoMap, 'expression.binary.bitwise.and'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.bitwise.and_not'>, expression_binary_bitwise_and_not$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.bitwise.and_not', 'and_not'>, expression_binary_bitwise_and_not$Slots>
-	| GoMap['nodes']['expression.binary.bitwise.and_not']
+	| NodeInput<GoMap, 'expression.binary.bitwise.and_not'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.bitwise.or'>, expression_binary_bitwise_or$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.bitwise.or', 'bitwise.or'>, expression_binary_bitwise_or$Slots>
-	| GoMap['nodes']['expression.binary.bitwise.or']
+	| NodeInput<GoMap, 'expression.binary.bitwise.or'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.bitwise.xor'>, expression_binary_bitwise_xor$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.bitwise.xor', 'xor'>, expression_binary_bitwise_xor$Slots>
-	| GoMap['nodes']['expression.binary.bitwise.xor']
+	| NodeInput<GoMap, 'expression.binary.bitwise.xor'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.comparison.equal'>, expression_binary_comparison_equal$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.comparison.equal', 'equal'>, expression_binary_comparison_equal$Slots>
-	| GoMap['nodes']['expression.binary.comparison.equal']
+	| NodeInput<GoMap, 'expression.binary.comparison.equal'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.comparison.greater'>, expression_binary_comparison_greater$Slots>
 	| ArmInput<
 			TailInput<GoMap, 'expression.binary.comparison.greater', 'greater'>,
 			expression_binary_comparison_greater$Slots
 	  >
-	| GoMap['nodes']['expression.binary.comparison.greater']
+	| NodeInput<GoMap, 'expression.binary.comparison.greater'>
 	| ArmInput<
 			BuildInput<GoMap, 'expression.binary.comparison.greater_equal'>,
 			expression_binary_comparison_greater_equal$Slots
@@ -3763,10 +3765,10 @@ type _I35 =
 			TailInput<GoMap, 'expression.binary.comparison.greater_equal', 'greater_equal'>,
 			expression_binary_comparison_greater_equal$Slots
 	  >
-	| GoMap['nodes']['expression.binary.comparison.greater_equal']
+	| NodeInput<GoMap, 'expression.binary.comparison.greater_equal'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.comparison.less'>, expression_binary_comparison_less$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.comparison.less', 'less'>, expression_binary_comparison_less$Slots>
-	| GoMap['nodes']['expression.binary.comparison.less']
+	| NodeInput<GoMap, 'expression.binary.comparison.less'>
 	| ArmInput<
 			BuildInput<GoMap, 'expression.binary.comparison.less_equal'>,
 			expression_binary_comparison_less_equal$Slots
@@ -3775,200 +3777,200 @@ type _I35 =
 			TailInput<GoMap, 'expression.binary.comparison.less_equal', 'less_equal'>,
 			expression_binary_comparison_less_equal$Slots
 	  >
-	| GoMap['nodes']['expression.binary.comparison.less_equal']
+	| NodeInput<GoMap, 'expression.binary.comparison.less_equal'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.comparison.not_equal'>, expression_binary_comparison_not_equal$Slots>
 	| ArmInput<
 			TailInput<GoMap, 'expression.binary.comparison.not_equal', 'not_equal'>,
 			expression_binary_comparison_not_equal$Slots
 	  >
-	| GoMap['nodes']['expression.binary.comparison.not_equal']
+	| NodeInput<GoMap, 'expression.binary.comparison.not_equal'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.logical.and'>, expression_binary_logical_and$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.logical.and', 'logical.and'>, expression_binary_logical_and$Slots>
-	| GoMap['nodes']['expression.binary.logical.and']
+	| NodeInput<GoMap, 'expression.binary.logical.and'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.logical.or'>, expression_binary_logical_or$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.logical.or', 'logical.or'>, expression_binary_logical_or$Slots>
-	| GoMap['nodes']['expression.binary.logical.or']
+	| NodeInput<GoMap, 'expression.binary.logical.or'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.shift.left'>, expression_binary_shift_left$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.shift.left', 'left'>, expression_binary_shift_left$Slots>
-	| GoMap['nodes']['expression.binary.shift.left']
+	| NodeInput<GoMap, 'expression.binary.shift.left'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.shift.right'>, expression_binary_shift_right$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.shift.right', 'right'>, expression_binary_shift_right$Slots>
-	| GoMap['nodes']['expression.binary.shift.right']
+	| NodeInput<GoMap, 'expression.binary.shift.right'>
 	| ArmInput<BuildInput<GoMap, 'expression.call'>, expression_call$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.call', 'call'>, expression_call$Slots>
-	| GoMap['nodes']['expression.call']
+	| NodeInput<GoMap, 'expression.call'>
 	| ArmInput<BuildInput<GoMap, 'expression.call.member'>, expression_call_member$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.call.member', 'call.member'>, expression_call_member$Slots>
-	| GoMap['nodes']['expression.call.member']
+	| NodeInput<GoMap, 'expression.call.member'>
 	| ArmInput<BuildInput<GoMap, 'expression.cast.assertion'>, expression_cast_assertion$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.cast.assertion', 'assertion'>, expression_cast_assertion$Slots>
-	| GoMap['nodes']['expression.cast.assertion']
+	| NodeInput<GoMap, 'expression.cast.assertion'>
 	| ArmInput<BuildInput<GoMap, 'expression.cast.conversion'>, expression_cast_conversion$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.cast.conversion', 'conversion'>, expression_cast_conversion$Slots>
-	| GoMap['nodes']['expression.cast.conversion']
+	| NodeInput<GoMap, 'expression.cast.conversion'>
 	| ArmInput<BuildInput<GoMap, 'expression.collection.list'>, expression_collection_list$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.collection.list', 'collection.list'>, expression_collection_list$Slots>
-	| GoMap['nodes']['expression.collection.list']
+	| NodeInput<GoMap, 'expression.collection.list'>
 	| ArmInput<BuildInput<GoMap, 'expression.collection.map'>, expression_collection_map$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.collection.map', 'map'>, expression_collection_map$Slots>
-	| GoMap['nodes']['expression.collection.map']
+	| NodeInput<GoMap, 'expression.collection.map'>
 	| ArmInput<BuildInput<GoMap, 'expression.collection.struct'>, expression_collection_struct$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.collection.struct', 'struct'>, expression_collection_struct$Slots>
-	| GoMap['nodes']['expression.collection.struct']
+	| NodeInput<GoMap, 'expression.collection.struct'>
 	| ArmInput<BuildInput<GoMap, 'expression.function'>, expression_function$Slots>
-	| GoMap['nodes']['expression.function']
+	| NodeInput<GoMap, 'expression.function'>
 	| ArmInput<BuildInput<GoMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
-	| GoMap['nodes']['expression.instantiation']
+	| NodeInput<GoMap, 'expression.instantiation'>
 	| ArmInput<BuildInput<GoMap, 'expression.member'>, expression_member$Slots>
-	| GoMap['nodes']['expression.member']
+	| NodeInput<GoMap, 'expression.member'>
 	| ArmInput<BuildInput<GoMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
-	| GoMap['nodes']['expression.parenthesized']
+	| NodeInput<GoMap, 'expression.parenthesized'>
 	| ArmInput<BuildInput<GoMap, 'expression.reference'>, expression_reference$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.reference', 'reference'>, expression_reference$Slots>
-	| GoMap['nodes']['expression.reference']
+	| NodeInput<GoMap, 'expression.reference'>
 	| ArmInput<BuildInput<GoMap, 'expression.slice'>, expression_slice$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.slice', 'slice'>, expression_slice$Slots>
-	| GoMap['nodes']['expression.slice']
+	| NodeInput<GoMap, 'expression.slice'>
 	| ArmInput<BuildInput<GoMap, 'expression.subscript'>, expression_subscript$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
-	| GoMap['nodes']['expression.subscript']
+	| NodeInput<GoMap, 'expression.subscript'>
 	| ArmInput<BuildInput<GoMap, 'expression.unary.bitwise_not'>, expression_unary_bitwise_not$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.unary.bitwise_not', 'bitwise_not'>, expression_unary_bitwise_not$Slots>
-	| GoMap['nodes']['expression.unary.bitwise_not']
+	| NodeInput<GoMap, 'expression.unary.bitwise_not'>
 	| ArmInput<BuildInput<GoMap, 'expression.unary.deref'>, expression_unary_deref$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.unary.deref', 'deref'>, expression_unary_deref$Slots>
-	| GoMap['nodes']['expression.unary.deref']
+	| NodeInput<GoMap, 'expression.unary.deref'>
 	| ArmInput<BuildInput<GoMap, 'expression.unary.negation'>, expression_unary_negation$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.unary.negation', 'negation'>, expression_unary_negation$Slots>
-	| GoMap['nodes']['expression.unary.negation']
+	| NodeInput<GoMap, 'expression.unary.negation'>
 	| ArmInput<BuildInput<GoMap, 'expression.unary.not'>, expression_unary_not$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.unary.not', 'not'>, expression_unary_not$Slots>
-	| GoMap['nodes']['expression.unary.not']
+	| NodeInput<GoMap, 'expression.unary.not'>
 	| ArmInput<BuildInput<GoMap, 'expression.unary.plus'>, expression_unary_plus$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.unary.plus', 'plus'>, expression_unary_plus$Slots>
-	| GoMap['nodes']['expression.unary.plus']
+	| NodeInput<GoMap, 'expression.unary.plus'>
 	| ArmInput<BuildInput<GoMap, 'expression.unary.receive'>, expression_unary_receive$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.unary.receive', 'receive'>, expression_unary_receive$Slots>
-	| GoMap['nodes']['expression.unary.receive']
+	| NodeInput<GoMap, 'expression.unary.receive'>
 	| ArmInput<BuildInput<GoMap, 'expression.update.decrement'>, expression_update_decrement$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.update.decrement', 'decrement'>, expression_update_decrement$Slots>
-	| GoMap['nodes']['expression.update.decrement']
+	| NodeInput<GoMap, 'expression.update.decrement'>
 	| ArmInput<BuildInput<GoMap, 'expression.update.increment'>, expression_update_increment$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.update.increment', 'increment'>, expression_update_increment$Slots>
-	| GoMap['nodes']['expression.update.increment']
+	| NodeInput<GoMap, 'expression.update.increment'>
 	| BuildInput<GoMap, 'identifier.simple'>
 	| TailInput<GoMap, 'identifier.simple', 'simple' | 'identifier'>
-	| GoMap['nodes']['identifier.simple']
+	| NodeInput<GoMap, 'identifier.simple'>
 	| BuildInput<GoMap, 'literal.boolean.false'>
 	| TailInput<GoMap, 'literal.boolean.false', 'false'>
-	| GoMap['nodes']['literal.boolean.false']
+	| NodeInput<GoMap, 'literal.boolean.false'>
 	| BuildInput<GoMap, 'literal.boolean.true'>
 	| TailInput<GoMap, 'literal.boolean.true', 'true'>
-	| GoMap['nodes']['literal.boolean.true']
-	| BuildInput<GoMap, 'literal.character'>
-	| TailInput<GoMap, 'literal.character', 'character'>
-	| GoMap['nodes']['literal.character']
+	| NodeInput<GoMap, 'literal.boolean.true'>
+	| ArmInput<BuildInput<GoMap, 'literal.character'>, literal_character$Slots>
+	| ArmInput<TailInput<GoMap, 'literal.character', 'character'>, literal_character$Slots>
+	| NodeInput<GoMap, 'literal.character'>
 	| BuildInput<GoMap, 'literal.null'>
 	| TailInput<GoMap, 'literal.null', 'null'>
-	| GoMap['nodes']['literal.null']
+	| NodeInput<GoMap, 'literal.null'>
 	| BuildInput<GoMap, 'literal.number.float'>
 	| TailInput<GoMap, 'literal.number.float', 'float'>
-	| GoMap['nodes']['literal.number.float']
+	| NodeInput<GoMap, 'literal.number.float'>
 	| BuildInput<GoMap, 'literal.number.float.hex'>
 	| TailInput<GoMap, 'literal.number.float.hex', 'float.hex'>
-	| GoMap['nodes']['literal.number.float.hex']
+	| NodeInput<GoMap, 'literal.number.float.hex'>
 	| BuildInput<GoMap, 'literal.number.float.leading_point'>
 	| TailInput<GoMap, 'literal.number.float.leading_point', 'leading_point'>
-	| GoMap['nodes']['literal.number.float.leading_point']
+	| NodeInput<GoMap, 'literal.number.float.leading_point'>
 	| BuildInput<GoMap, 'literal.number.float.scientific'>
 	| TailInput<GoMap, 'literal.number.float.scientific', 'scientific'>
-	| GoMap['nodes']['literal.number.float.scientific']
+	| NodeInput<GoMap, 'literal.number.float.scientific'>
 	| BuildInput<GoMap, 'literal.number.integer'>
 	| TailInput<GoMap, 'literal.number.integer', 'integer'>
-	| GoMap['nodes']['literal.number.integer']
+	| NodeInput<GoMap, 'literal.number.integer'>
 	| BuildInput<GoMap, 'literal.number.integer.binary'>
 	| TailInput<GoMap, 'literal.number.integer.binary', 'integer.binary'>
-	| GoMap['nodes']['literal.number.integer.binary']
+	| NodeInput<GoMap, 'literal.number.integer.binary'>
 	| BuildInput<GoMap, 'literal.number.integer.hex'>
 	| TailInput<GoMap, 'literal.number.integer.hex', 'integer.hex'>
-	| GoMap['nodes']['literal.number.integer.hex']
+	| NodeInput<GoMap, 'literal.number.integer.hex'>
 	| BuildInput<GoMap, 'literal.number.integer.imaginary'>
 	| TailInput<GoMap, 'literal.number.integer.imaginary', 'imaginary'>
-	| GoMap['nodes']['literal.number.integer.imaginary']
+	| NodeInput<GoMap, 'literal.number.integer.imaginary'>
 	| BuildInput<GoMap, 'literal.number.integer.imaginary.binary'>
 	| TailInput<GoMap, 'literal.number.integer.imaginary.binary', 'imaginary.binary'>
-	| GoMap['nodes']['literal.number.integer.imaginary.binary']
+	| NodeInput<GoMap, 'literal.number.integer.imaginary.binary'>
 	| BuildInput<GoMap, 'literal.number.integer.imaginary.hex'>
 	| TailInput<GoMap, 'literal.number.integer.imaginary.hex', 'imaginary.hex'>
-	| GoMap['nodes']['literal.number.integer.imaginary.hex']
+	| NodeInput<GoMap, 'literal.number.integer.imaginary.hex'>
 	| BuildInput<GoMap, 'literal.number.integer.imaginary.octal'>
 	| TailInput<GoMap, 'literal.number.integer.imaginary.octal', 'imaginary.octal'>
-	| GoMap['nodes']['literal.number.integer.imaginary.octal']
+	| NodeInput<GoMap, 'literal.number.integer.imaginary.octal'>
 	| BuildInput<GoMap, 'literal.number.integer.octal'>
 	| TailInput<GoMap, 'literal.number.integer.octal', 'integer.octal'>
-	| GoMap['nodes']['literal.number.integer.octal']
+	| NodeInput<GoMap, 'literal.number.integer.octal'>
 	| BuildInput<GoMap, 'literal.string'>
 	| TailInput<GoMap, 'literal.string', 'string'>
-	| GoMap['nodes']['literal.string']
+	| NodeInput<GoMap, 'literal.string'>
 	| BuildInput<GoMap, 'literal.string.raw'>
 	| TailInput<GoMap, 'literal.string.raw', 'raw'>
-	| GoMap['nodes']['literal.string.raw']
+	| NodeInput<GoMap, 'literal.string.raw'>
 	| ArmInput<BuildInput<GoMap, 'statement.block'>, statement_block$Slots>
 	| ArmInput<TailInput<GoMap, 'statement.block', 'block'>, statement_block$Slots>
-	| GoMap['nodes']['statement.block']
+	| NodeInput<GoMap, 'statement.block'>
 	| BuildInput<GoMap, 'statement.break'>
 	| TailInput<GoMap, 'statement.break', 'break'>
-	| GoMap['nodes']['statement.break']
+	| NodeInput<GoMap, 'statement.break'>
 	| BuildInput<GoMap, 'statement.continue'>
 	| TailInput<GoMap, 'statement.continue', 'continue'>
-	| GoMap['nodes']['statement.continue']
+	| NodeInput<GoMap, 'statement.continue'>
 	| ArmInput<BuildInput<GoMap, 'statement.defer'>, statement_defer$Slots>
 	| ArmInput<TailInput<GoMap, 'statement.defer', 'defer'>, statement_defer$Slots>
-	| GoMap['nodes']['statement.defer']
+	| NodeInput<GoMap, 'statement.defer'>
 	| ArmInput<BuildInput<GoMap, 'statement.go'>, statement_go$Slots>
 	| ArmInput<TailInput<GoMap, 'statement.go', 'go'>, statement_go$Slots>
-	| GoMap['nodes']['statement.go']
+	| NodeInput<GoMap, 'statement.go'>
 	| BuildInput<GoMap, 'statement.goto'>
 	| TailInput<GoMap, 'statement.goto', 'goto'>
-	| GoMap['nodes']['statement.goto']
+	| NodeInput<GoMap, 'statement.goto'>
 	| ArmInput<BuildInput<GoMap, 'statement.if'>, statement_if$Slots>
 	| ArmInput<TailInput<GoMap, 'statement.if', 'if'>, statement_if$Slots>
-	| GoMap['nodes']['statement.if']
+	| NodeInput<GoMap, 'statement.if'>
 	| BuildInput<GoMap, 'statement.import'>
 	| TailInput<GoMap, 'statement.import', 'import'>
-	| GoMap['nodes']['statement.import']
+	| NodeInput<GoMap, 'statement.import'>
 	| ArmInput<BuildInput<GoMap, 'statement.labeled', 'labeled_statement'>, statement_labeled$Slots>
 	| ArmInput<TailInput<GoMap, 'statement.labeled', 'labeled', 'labeled_statement'>, statement_labeled$Slots>
-	| GoMap['nodes']['statement.labeled']
+	| NodeInput<GoMap, 'statement.labeled'>
 	| ArmInput<BuildInput<GoMap, 'statement.loop'>, statement_loop$Slots>
 	| ArmInput<TailInput<GoMap, 'statement.loop', 'loop'>, statement_loop$Slots>
-	| GoMap['nodes']['statement.loop']
+	| NodeInput<GoMap, 'statement.loop'>
 	| ArmInput<BuildInput<GoMap, 'statement.loop.counted'>, statement_loop_counted$Slots>
 	| ArmInput<TailInput<GoMap, 'statement.loop.counted', 'counted'>, statement_loop_counted$Slots>
-	| GoMap['nodes']['statement.loop.counted']
+	| NodeInput<GoMap, 'statement.loop.counted'>
 	| ArmInput<BuildInput<GoMap, 'statement.loop.for_each'>, statement_loop_for_each$Slots>
 	| ArmInput<TailInput<GoMap, 'statement.loop.for_each', 'for_each'>, statement_loop_for_each$Slots>
-	| GoMap['nodes']['statement.loop.for_each']
+	| NodeInput<GoMap, 'statement.loop.for_each'>
 	| ArmInput<BuildInput<GoMap, 'statement.loop.while'>, statement_loop_while$Slots>
 	| ArmInput<TailInput<GoMap, 'statement.loop.while', 'while'>, statement_loop_while$Slots>
-	| GoMap['nodes']['statement.loop.while']
+	| NodeInput<GoMap, 'statement.loop.while'>
 	| ArmInput<BuildInput<GoMap, 'statement.return'>, statement_return$Slots>
 	| ArmInput<TailInput<GoMap, 'statement.return', 'return'>, statement_return$Slots>
-	| GoMap['nodes']['statement.return']
+	| NodeInput<GoMap, 'statement.return'>
 	| ArmInput<BuildInput<GoMap, 'statement.select'>, statement_select$Slots>
 	| ArmInput<TailInput<GoMap, 'statement.select', 'select'>, statement_select$Slots>
-	| GoMap['nodes']['statement.select']
+	| NodeInput<GoMap, 'statement.select'>
 	| ArmInput<BuildInput<GoMap, 'statement.send'>, statement_send$Slots>
 	| ArmInput<TailInput<GoMap, 'statement.send', 'send'>, statement_send$Slots>
-	| GoMap['nodes']['statement.send']
+	| NodeInput<GoMap, 'statement.send'>
 	| ArmInput<BuildInput<GoMap, 'statement.switch'>, statement_switch$Slots>
 	| ArmInput<TailInput<GoMap, 'statement.switch', 'switch'>, statement_switch$Slots>
-	| GoMap['nodes']['statement.switch']
+	| NodeInput<GoMap, 'statement.switch'>
 	| ArmInput<BuildInput<GoMap, 'statement.switch.type'>, statement_switch_type$Slots>
 	| ArmInput<TailInput<GoMap, 'statement.switch.type', 'type'>, statement_switch_type$Slots>
-	| GoMap['nodes']['statement.switch.type'];
+	| NodeInput<GoMap, 'statement.switch.type'>;
 type _I36 =
 	| string
 	| {
@@ -3983,16 +3985,15 @@ type _I36 =
 	| 'n'
 	| 'r'
 	| 't'
-	| 'v'
-	| GoMap['nodes']['literal.string.escape'];
+	| 'v';
 type _I37 =
 	| Text<GoMap, 'literal.string.text'>
 	| BuildInput<GoMap, 'literal.string.escape'>
 	| TailInput<GoMap, 'literal.string.escape', 'escape'>
-	| GoMap['nodes']['literal.string.escape']
+	| NodeInput<GoMap, 'literal.string.escape'>
 	| BuildInput<GoMap, 'literal.string.text'>
 	| TailInput<GoMap, 'literal.string.text', 'text'>
-	| GoMap['nodes']['literal.string.text'];
+	| NodeInput<GoMap, 'literal.string.text'>;
 type _I38 =
 	| 'iota'
 	| Text<GoMap, 'identifier.simple'>
@@ -4006,16 +4007,16 @@ type _I38 =
 			TailInput<GoMap, 'declaration.variable', 'variable', 'short_var_declaration'>,
 			declaration_variable$199$Slots
 	  >
-	| GoMap['nodes']['declaration.variable']
+	| NodeInput<GoMap, 'declaration.variable'>
 	| ArmInput<BuildInput<GoMap, 'expression.assignment'>, expression_assignment$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.assignment', 'assignment'>, expression_assignment$Slots>
-	| GoMap['nodes']['expression.assignment']
+	| NodeInput<GoMap, 'expression.assignment'>
 	| ArmInput<BuildInput<GoMap, 'expression.assignment.compound.add'>, expression_assignment_compound_add$Slots>
 	| ArmInput<
 			TailInput<GoMap, 'expression.assignment.compound.add', 'compound.add'>,
 			expression_assignment_compound_add$Slots
 	  >
-	| GoMap['nodes']['expression.assignment.compound.add']
+	| NodeInput<GoMap, 'expression.assignment.compound.add'>
 	| ArmInput<
 			BuildInput<GoMap, 'expression.assignment.compound.bitwise_and'>,
 			expression_assignment_compound_bitwise_and$Slots
@@ -4024,7 +4025,7 @@ type _I38 =
 			TailInput<GoMap, 'expression.assignment.compound.bitwise_and', 'bitwise_and'>,
 			expression_assignment_compound_bitwise_and$Slots
 	  >
-	| GoMap['nodes']['expression.assignment.compound.bitwise_and']
+	| NodeInput<GoMap, 'expression.assignment.compound.bitwise_and'>
 	| ArmInput<
 			BuildInput<GoMap, 'expression.assignment.compound.bitwise_and_not'>,
 			expression_assignment_compound_bitwise_and_not$Slots
@@ -4033,7 +4034,7 @@ type _I38 =
 			TailInput<GoMap, 'expression.assignment.compound.bitwise_and_not', 'bitwise_and_not'>,
 			expression_assignment_compound_bitwise_and_not$Slots
 	  >
-	| GoMap['nodes']['expression.assignment.compound.bitwise_and_not']
+	| NodeInput<GoMap, 'expression.assignment.compound.bitwise_and_not'>
 	| ArmInput<
 			BuildInput<GoMap, 'expression.assignment.compound.bitwise_or'>,
 			expression_assignment_compound_bitwise_or$Slots
@@ -4042,7 +4043,7 @@ type _I38 =
 			TailInput<GoMap, 'expression.assignment.compound.bitwise_or', 'bitwise_or'>,
 			expression_assignment_compound_bitwise_or$Slots
 	  >
-	| GoMap['nodes']['expression.assignment.compound.bitwise_or']
+	| NodeInput<GoMap, 'expression.assignment.compound.bitwise_or'>
 	| ArmInput<
 			BuildInput<GoMap, 'expression.assignment.compound.bitwise_xor'>,
 			expression_assignment_compound_bitwise_xor$Slots
@@ -4051,19 +4052,19 @@ type _I38 =
 			TailInput<GoMap, 'expression.assignment.compound.bitwise_xor', 'bitwise_xor'>,
 			expression_assignment_compound_bitwise_xor$Slots
 	  >
-	| GoMap['nodes']['expression.assignment.compound.bitwise_xor']
+	| NodeInput<GoMap, 'expression.assignment.compound.bitwise_xor'>
 	| ArmInput<BuildInput<GoMap, 'expression.assignment.compound.divide'>, expression_assignment_compound_divide$Slots>
 	| ArmInput<
 			TailInput<GoMap, 'expression.assignment.compound.divide', 'compound.divide'>,
 			expression_assignment_compound_divide$Slots
 	  >
-	| GoMap['nodes']['expression.assignment.compound.divide']
+	| NodeInput<GoMap, 'expression.assignment.compound.divide'>
 	| ArmInput<BuildInput<GoMap, 'expression.assignment.compound.modulo'>, expression_assignment_compound_modulo$Slots>
 	| ArmInput<
 			TailInput<GoMap, 'expression.assignment.compound.modulo', 'compound.modulo'>,
 			expression_assignment_compound_modulo$Slots
 	  >
-	| GoMap['nodes']['expression.assignment.compound.modulo']
+	| NodeInput<GoMap, 'expression.assignment.compound.modulo'>
 	| ArmInput<
 			BuildInput<GoMap, 'expression.assignment.compound.multiply'>,
 			expression_assignment_compound_multiply$Slots
@@ -4072,7 +4073,7 @@ type _I38 =
 			TailInput<GoMap, 'expression.assignment.compound.multiply', 'compound.multiply'>,
 			expression_assignment_compound_multiply$Slots
 	  >
-	| GoMap['nodes']['expression.assignment.compound.multiply']
+	| NodeInput<GoMap, 'expression.assignment.compound.multiply'>
 	| ArmInput<
 			BuildInput<GoMap, 'expression.assignment.compound.shift_left'>,
 			expression_assignment_compound_shift_left$Slots
@@ -4081,7 +4082,7 @@ type _I38 =
 			TailInput<GoMap, 'expression.assignment.compound.shift_left', 'shift_left'>,
 			expression_assignment_compound_shift_left$Slots
 	  >
-	| GoMap['nodes']['expression.assignment.compound.shift_left']
+	| NodeInput<GoMap, 'expression.assignment.compound.shift_left'>
 	| ArmInput<
 			BuildInput<GoMap, 'expression.assignment.compound.shift_right'>,
 			expression_assignment_compound_shift_right$Slots
@@ -4090,7 +4091,7 @@ type _I38 =
 			TailInput<GoMap, 'expression.assignment.compound.shift_right', 'shift_right'>,
 			expression_assignment_compound_shift_right$Slots
 	  >
-	| GoMap['nodes']['expression.assignment.compound.shift_right']
+	| NodeInput<GoMap, 'expression.assignment.compound.shift_right'>
 	| ArmInput<
 			BuildInput<GoMap, 'expression.assignment.compound.subtract'>,
 			expression_assignment_compound_subtract$Slots
@@ -4099,58 +4100,58 @@ type _I38 =
 			TailInput<GoMap, 'expression.assignment.compound.subtract', 'compound.subtract'>,
 			expression_assignment_compound_subtract$Slots
 	  >
-	| GoMap['nodes']['expression.assignment.compound.subtract']
+	| NodeInput<GoMap, 'expression.assignment.compound.subtract'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.arithmetic.add'>, expression_binary_arithmetic_add$Slots>
 	| ArmInput<
 			TailInput<GoMap, 'expression.binary.arithmetic.add', 'arithmetic.add'>,
 			expression_binary_arithmetic_add$Slots
 	  >
-	| GoMap['nodes']['expression.binary.arithmetic.add']
+	| NodeInput<GoMap, 'expression.binary.arithmetic.add'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.arithmetic.divide'>, expression_binary_arithmetic_divide$Slots>
 	| ArmInput<
 			TailInput<GoMap, 'expression.binary.arithmetic.divide', 'arithmetic.divide'>,
 			expression_binary_arithmetic_divide$Slots
 	  >
-	| GoMap['nodes']['expression.binary.arithmetic.divide']
+	| NodeInput<GoMap, 'expression.binary.arithmetic.divide'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.arithmetic.modulo'>, expression_binary_arithmetic_modulo$Slots>
 	| ArmInput<
 			TailInput<GoMap, 'expression.binary.arithmetic.modulo', 'arithmetic.modulo'>,
 			expression_binary_arithmetic_modulo$Slots
 	  >
-	| GoMap['nodes']['expression.binary.arithmetic.modulo']
+	| NodeInput<GoMap, 'expression.binary.arithmetic.modulo'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.arithmetic.multiply'>, expression_binary_arithmetic_multiply$Slots>
 	| ArmInput<
 			TailInput<GoMap, 'expression.binary.arithmetic.multiply', 'arithmetic.multiply'>,
 			expression_binary_arithmetic_multiply$Slots
 	  >
-	| GoMap['nodes']['expression.binary.arithmetic.multiply']
+	| NodeInput<GoMap, 'expression.binary.arithmetic.multiply'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.arithmetic.subtract'>, expression_binary_arithmetic_subtract$Slots>
 	| ArmInput<
 			TailInput<GoMap, 'expression.binary.arithmetic.subtract', 'arithmetic.subtract'>,
 			expression_binary_arithmetic_subtract$Slots
 	  >
-	| GoMap['nodes']['expression.binary.arithmetic.subtract']
+	| NodeInput<GoMap, 'expression.binary.arithmetic.subtract'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.bitwise.and'>, expression_binary_bitwise_and$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.bitwise.and', 'bitwise.and'>, expression_binary_bitwise_and$Slots>
-	| GoMap['nodes']['expression.binary.bitwise.and']
+	| NodeInput<GoMap, 'expression.binary.bitwise.and'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.bitwise.and_not'>, expression_binary_bitwise_and_not$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.bitwise.and_not', 'and_not'>, expression_binary_bitwise_and_not$Slots>
-	| GoMap['nodes']['expression.binary.bitwise.and_not']
+	| NodeInput<GoMap, 'expression.binary.bitwise.and_not'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.bitwise.or'>, expression_binary_bitwise_or$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.bitwise.or', 'bitwise.or'>, expression_binary_bitwise_or$Slots>
-	| GoMap['nodes']['expression.binary.bitwise.or']
+	| NodeInput<GoMap, 'expression.binary.bitwise.or'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.bitwise.xor'>, expression_binary_bitwise_xor$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.bitwise.xor', 'xor'>, expression_binary_bitwise_xor$Slots>
-	| GoMap['nodes']['expression.binary.bitwise.xor']
+	| NodeInput<GoMap, 'expression.binary.bitwise.xor'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.comparison.equal'>, expression_binary_comparison_equal$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.comparison.equal', 'equal'>, expression_binary_comparison_equal$Slots>
-	| GoMap['nodes']['expression.binary.comparison.equal']
+	| NodeInput<GoMap, 'expression.binary.comparison.equal'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.comparison.greater'>, expression_binary_comparison_greater$Slots>
 	| ArmInput<
 			TailInput<GoMap, 'expression.binary.comparison.greater', 'greater'>,
 			expression_binary_comparison_greater$Slots
 	  >
-	| GoMap['nodes']['expression.binary.comparison.greater']
+	| NodeInput<GoMap, 'expression.binary.comparison.greater'>
 	| ArmInput<
 			BuildInput<GoMap, 'expression.binary.comparison.greater_equal'>,
 			expression_binary_comparison_greater_equal$Slots
@@ -4159,10 +4160,10 @@ type _I38 =
 			TailInput<GoMap, 'expression.binary.comparison.greater_equal', 'greater_equal'>,
 			expression_binary_comparison_greater_equal$Slots
 	  >
-	| GoMap['nodes']['expression.binary.comparison.greater_equal']
+	| NodeInput<GoMap, 'expression.binary.comparison.greater_equal'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.comparison.less'>, expression_binary_comparison_less$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.comparison.less', 'less'>, expression_binary_comparison_less$Slots>
-	| GoMap['nodes']['expression.binary.comparison.less']
+	| NodeInput<GoMap, 'expression.binary.comparison.less'>
 	| ArmInput<
 			BuildInput<GoMap, 'expression.binary.comparison.less_equal'>,
 			expression_binary_comparison_less_equal$Slots
@@ -4171,157 +4172,157 @@ type _I38 =
 			TailInput<GoMap, 'expression.binary.comparison.less_equal', 'less_equal'>,
 			expression_binary_comparison_less_equal$Slots
 	  >
-	| GoMap['nodes']['expression.binary.comparison.less_equal']
+	| NodeInput<GoMap, 'expression.binary.comparison.less_equal'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.comparison.not_equal'>, expression_binary_comparison_not_equal$Slots>
 	| ArmInput<
 			TailInput<GoMap, 'expression.binary.comparison.not_equal', 'not_equal'>,
 			expression_binary_comparison_not_equal$Slots
 	  >
-	| GoMap['nodes']['expression.binary.comparison.not_equal']
+	| NodeInput<GoMap, 'expression.binary.comparison.not_equal'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.logical.and'>, expression_binary_logical_and$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.logical.and', 'logical.and'>, expression_binary_logical_and$Slots>
-	| GoMap['nodes']['expression.binary.logical.and']
+	| NodeInput<GoMap, 'expression.binary.logical.and'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.logical.or'>, expression_binary_logical_or$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.logical.or', 'logical.or'>, expression_binary_logical_or$Slots>
-	| GoMap['nodes']['expression.binary.logical.or']
+	| NodeInput<GoMap, 'expression.binary.logical.or'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.shift.left'>, expression_binary_shift_left$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.shift.left', 'left'>, expression_binary_shift_left$Slots>
-	| GoMap['nodes']['expression.binary.shift.left']
+	| NodeInput<GoMap, 'expression.binary.shift.left'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.shift.right'>, expression_binary_shift_right$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.shift.right', 'right'>, expression_binary_shift_right$Slots>
-	| GoMap['nodes']['expression.binary.shift.right']
+	| NodeInput<GoMap, 'expression.binary.shift.right'>
 	| ArmInput<BuildInput<GoMap, 'expression.call'>, expression_call$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.call', 'call'>, expression_call$Slots>
-	| GoMap['nodes']['expression.call']
+	| NodeInput<GoMap, 'expression.call'>
 	| ArmInput<BuildInput<GoMap, 'expression.call.member'>, expression_call_member$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.call.member', 'call.member'>, expression_call_member$Slots>
-	| GoMap['nodes']['expression.call.member']
+	| NodeInput<GoMap, 'expression.call.member'>
 	| ArmInput<BuildInput<GoMap, 'expression.cast.assertion'>, expression_cast_assertion$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.cast.assertion', 'assertion'>, expression_cast_assertion$Slots>
-	| GoMap['nodes']['expression.cast.assertion']
+	| NodeInput<GoMap, 'expression.cast.assertion'>
 	| ArmInput<BuildInput<GoMap, 'expression.cast.conversion'>, expression_cast_conversion$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.cast.conversion', 'conversion'>, expression_cast_conversion$Slots>
-	| GoMap['nodes']['expression.cast.conversion']
+	| NodeInput<GoMap, 'expression.cast.conversion'>
 	| ArmInput<BuildInput<GoMap, 'expression.collection.list'>, expression_collection_list$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.collection.list', 'list'>, expression_collection_list$Slots>
-	| GoMap['nodes']['expression.collection.list']
+	| NodeInput<GoMap, 'expression.collection.list'>
 	| ArmInput<BuildInput<GoMap, 'expression.collection.map'>, expression_collection_map$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.collection.map', 'map'>, expression_collection_map$Slots>
-	| GoMap['nodes']['expression.collection.map']
+	| NodeInput<GoMap, 'expression.collection.map'>
 	| ArmInput<BuildInput<GoMap, 'expression.collection.struct'>, expression_collection_struct$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.collection.struct', 'struct'>, expression_collection_struct$Slots>
-	| GoMap['nodes']['expression.collection.struct']
+	| NodeInput<GoMap, 'expression.collection.struct'>
 	| ArmInput<BuildInput<GoMap, 'expression.function'>, expression_function$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.function', 'function'>, expression_function$Slots>
-	| GoMap['nodes']['expression.function']
+	| NodeInput<GoMap, 'expression.function'>
 	| ArmInput<BuildInput<GoMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
-	| GoMap['nodes']['expression.instantiation']
+	| NodeInput<GoMap, 'expression.instantiation'>
 	| ArmInput<BuildInput<GoMap, 'expression.member'>, expression_member$Slots>
-	| GoMap['nodes']['expression.member']
+	| NodeInput<GoMap, 'expression.member'>
 	| ArmInput<BuildInput<GoMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
-	| GoMap['nodes']['expression.parenthesized']
+	| NodeInput<GoMap, 'expression.parenthesized'>
 	| ArmInput<BuildInput<GoMap, 'expression.reference'>, expression_reference$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.reference', 'reference'>, expression_reference$Slots>
-	| GoMap['nodes']['expression.reference']
+	| NodeInput<GoMap, 'expression.reference'>
 	| ArmInput<BuildInput<GoMap, 'expression.slice'>, expression_slice$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.slice', 'slice'>, expression_slice$Slots>
-	| GoMap['nodes']['expression.slice']
+	| NodeInput<GoMap, 'expression.slice'>
 	| ArmInput<BuildInput<GoMap, 'expression.subscript'>, expression_subscript$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
-	| GoMap['nodes']['expression.subscript']
+	| NodeInput<GoMap, 'expression.subscript'>
 	| ArmInput<BuildInput<GoMap, 'expression.unary.bitwise_not'>, expression_unary_bitwise_not$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.unary.bitwise_not', 'bitwise_not'>, expression_unary_bitwise_not$Slots>
-	| GoMap['nodes']['expression.unary.bitwise_not']
+	| NodeInput<GoMap, 'expression.unary.bitwise_not'>
 	| ArmInput<BuildInput<GoMap, 'expression.unary.deref'>, expression_unary_deref$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.unary.deref', 'deref'>, expression_unary_deref$Slots>
-	| GoMap['nodes']['expression.unary.deref']
+	| NodeInput<GoMap, 'expression.unary.deref'>
 	| ArmInput<BuildInput<GoMap, 'expression.unary.negation'>, expression_unary_negation$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.unary.negation', 'negation'>, expression_unary_negation$Slots>
-	| GoMap['nodes']['expression.unary.negation']
+	| NodeInput<GoMap, 'expression.unary.negation'>
 	| ArmInput<BuildInput<GoMap, 'expression.unary.not'>, expression_unary_not$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.unary.not', 'not'>, expression_unary_not$Slots>
-	| GoMap['nodes']['expression.unary.not']
+	| NodeInput<GoMap, 'expression.unary.not'>
 	| ArmInput<BuildInput<GoMap, 'expression.unary.plus'>, expression_unary_plus$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.unary.plus', 'plus'>, expression_unary_plus$Slots>
-	| GoMap['nodes']['expression.unary.plus']
+	| NodeInput<GoMap, 'expression.unary.plus'>
 	| ArmInput<BuildInput<GoMap, 'expression.unary.receive'>, expression_unary_receive$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.unary.receive', 'receive'>, expression_unary_receive$Slots>
-	| GoMap['nodes']['expression.unary.receive']
+	| NodeInput<GoMap, 'expression.unary.receive'>
 	| ArmInput<BuildInput<GoMap, 'expression.update.decrement'>, expression_update_decrement$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.update.decrement', 'decrement'>, expression_update_decrement$Slots>
-	| GoMap['nodes']['expression.update.decrement']
+	| NodeInput<GoMap, 'expression.update.decrement'>
 	| ArmInput<BuildInput<GoMap, 'expression.update.increment'>, expression_update_increment$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.update.increment', 'increment'>, expression_update_increment$Slots>
-	| GoMap['nodes']['expression.update.increment']
+	| NodeInput<GoMap, 'expression.update.increment'>
 	| BuildInput<GoMap, 'identifier.simple'>
 	| TailInput<GoMap, 'identifier.simple', 'simple' | 'identifier'>
-	| GoMap['nodes']['identifier.simple']
+	| NodeInput<GoMap, 'identifier.simple'>
 	| BuildInput<GoMap, 'literal.boolean.false'>
 	| TailInput<GoMap, 'literal.boolean.false', 'false'>
-	| GoMap['nodes']['literal.boolean.false']
+	| NodeInput<GoMap, 'literal.boolean.false'>
 	| BuildInput<GoMap, 'literal.boolean.true'>
 	| TailInput<GoMap, 'literal.boolean.true', 'true'>
-	| GoMap['nodes']['literal.boolean.true']
-	| BuildInput<GoMap, 'literal.character'>
-	| TailInput<GoMap, 'literal.character', 'character'>
-	| GoMap['nodes']['literal.character']
+	| NodeInput<GoMap, 'literal.boolean.true'>
+	| ArmInput<BuildInput<GoMap, 'literal.character'>, literal_character$Slots>
+	| ArmInput<TailInput<GoMap, 'literal.character', 'character'>, literal_character$Slots>
+	| NodeInput<GoMap, 'literal.character'>
 	| BuildInput<GoMap, 'literal.null'>
 	| TailInput<GoMap, 'literal.null', 'null'>
-	| GoMap['nodes']['literal.null']
+	| NodeInput<GoMap, 'literal.null'>
 	| BuildInput<GoMap, 'literal.number.float'>
 	| TailInput<GoMap, 'literal.number.float', 'float'>
-	| GoMap['nodes']['literal.number.float']
+	| NodeInput<GoMap, 'literal.number.float'>
 	| BuildInput<GoMap, 'literal.number.float.hex'>
 	| TailInput<GoMap, 'literal.number.float.hex', 'float.hex'>
-	| GoMap['nodes']['literal.number.float.hex']
+	| NodeInput<GoMap, 'literal.number.float.hex'>
 	| BuildInput<GoMap, 'literal.number.float.leading_point'>
 	| TailInput<GoMap, 'literal.number.float.leading_point', 'leading_point'>
-	| GoMap['nodes']['literal.number.float.leading_point']
+	| NodeInput<GoMap, 'literal.number.float.leading_point'>
 	| BuildInput<GoMap, 'literal.number.float.scientific'>
 	| TailInput<GoMap, 'literal.number.float.scientific', 'scientific'>
-	| GoMap['nodes']['literal.number.float.scientific']
+	| NodeInput<GoMap, 'literal.number.float.scientific'>
 	| BuildInput<GoMap, 'literal.number.integer'>
 	| TailInput<GoMap, 'literal.number.integer', 'integer'>
-	| GoMap['nodes']['literal.number.integer']
+	| NodeInput<GoMap, 'literal.number.integer'>
 	| BuildInput<GoMap, 'literal.number.integer.binary'>
 	| TailInput<GoMap, 'literal.number.integer.binary', 'integer.binary'>
-	| GoMap['nodes']['literal.number.integer.binary']
+	| NodeInput<GoMap, 'literal.number.integer.binary'>
 	| BuildInput<GoMap, 'literal.number.integer.hex'>
 	| TailInput<GoMap, 'literal.number.integer.hex', 'integer.hex'>
-	| GoMap['nodes']['literal.number.integer.hex']
+	| NodeInput<GoMap, 'literal.number.integer.hex'>
 	| BuildInput<GoMap, 'literal.number.integer.imaginary'>
 	| TailInput<GoMap, 'literal.number.integer.imaginary', 'imaginary'>
-	| GoMap['nodes']['literal.number.integer.imaginary']
+	| NodeInput<GoMap, 'literal.number.integer.imaginary'>
 	| BuildInput<GoMap, 'literal.number.integer.imaginary.binary'>
 	| TailInput<GoMap, 'literal.number.integer.imaginary.binary', 'imaginary.binary'>
-	| GoMap['nodes']['literal.number.integer.imaginary.binary']
+	| NodeInput<GoMap, 'literal.number.integer.imaginary.binary'>
 	| BuildInput<GoMap, 'literal.number.integer.imaginary.hex'>
 	| TailInput<GoMap, 'literal.number.integer.imaginary.hex', 'imaginary.hex'>
-	| GoMap['nodes']['literal.number.integer.imaginary.hex']
+	| NodeInput<GoMap, 'literal.number.integer.imaginary.hex'>
 	| BuildInput<GoMap, 'literal.number.integer.imaginary.octal'>
 	| TailInput<GoMap, 'literal.number.integer.imaginary.octal', 'imaginary.octal'>
-	| GoMap['nodes']['literal.number.integer.imaginary.octal']
+	| NodeInput<GoMap, 'literal.number.integer.imaginary.octal'>
 	| BuildInput<GoMap, 'literal.number.integer.octal'>
 	| TailInput<GoMap, 'literal.number.integer.octal', 'integer.octal'>
-	| GoMap['nodes']['literal.number.integer.octal']
+	| NodeInput<GoMap, 'literal.number.integer.octal'>
 	| BuildInput<GoMap, 'literal.string'>
 	| TailInput<GoMap, 'literal.string', 'string'>
-	| GoMap['nodes']['literal.string']
+	| NodeInput<GoMap, 'literal.string'>
 	| BuildInput<GoMap, 'literal.string.raw'>
 	| TailInput<GoMap, 'literal.string.raw', 'raw'>
-	| GoMap['nodes']['literal.string.raw']
+	| NodeInput<GoMap, 'literal.string.raw'>
 	| ArmInput<BuildInput<GoMap, 'statement.send'>, statement_send$Slots>
 	| ArmInput<TailInput<GoMap, 'statement.send', 'send'>, statement_send$Slots>
-	| GoMap['nodes']['statement.send'];
+	| NodeInput<GoMap, 'statement.send'>;
 type _I39 =
 	| BuildInput<GoMap, 'clause.import.wildcard'>
 	| TailInput<GoMap, 'clause.import.wildcard', 'wildcard'>
-	| GoMap['nodes']['clause.import.wildcard']
+	| NodeInput<GoMap, 'clause.import.wildcard'>
 	| BuildInput<GoMap, 'declaration.import.namespace'>
 	| TailInput<GoMap, 'declaration.import.namespace', 'namespace'>
-	| GoMap['nodes']['declaration.import.namespace'];
+	| NodeInput<GoMap, 'declaration.import.namespace'>;
 type _I40 =
 	| ';'
 	| 'fallthrough'
@@ -4336,10 +4337,10 @@ type _I40 =
 	| true
 	| ArmInput<BuildInput<GoMap, 'declaration.constant', 'const_declaration'>, declaration_constant$154$Slots>
 	| ArmInput<TailInput<GoMap, 'declaration.constant', 'constant', 'const_declaration'>, declaration_constant$154$Slots>
-	| GoMap['nodes']['declaration.constant']
+	| NodeInput<GoMap, 'declaration.constant'>
 	| ArmInput<BuildInput<GoMap, 'declaration.type.list'>, declaration_type_list$Slots>
 	| ArmInput<TailInput<GoMap, 'declaration.type.list', 'type.list'>, declaration_type_list$Slots>
-	| GoMap['nodes']['declaration.type.list']
+	| NodeInput<GoMap, 'declaration.type.list'>
 	| ArmInput<
 			BuildInput<GoMap, 'declaration.variable', 'short_var_declaration' | 'var_declaration'>,
 			declaration_variable$156$Slots
@@ -4356,16 +4357,16 @@ type _I40 =
 			TailInput<GoMap, 'declaration.variable', 'variable', 'short_var_declaration' | 'var_declaration'>,
 			declaration_variable$199$Slots
 	  >
-	| GoMap['nodes']['declaration.variable']
+	| NodeInput<GoMap, 'declaration.variable'>
 	| ArmInput<BuildInput<GoMap, 'expression.assignment'>, expression_assignment$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.assignment', 'assignment'>, expression_assignment$Slots>
-	| GoMap['nodes']['expression.assignment']
+	| NodeInput<GoMap, 'expression.assignment'>
 	| ArmInput<BuildInput<GoMap, 'expression.assignment.compound.add'>, expression_assignment_compound_add$Slots>
 	| ArmInput<
 			TailInput<GoMap, 'expression.assignment.compound.add', 'compound.add'>,
 			expression_assignment_compound_add$Slots
 	  >
-	| GoMap['nodes']['expression.assignment.compound.add']
+	| NodeInput<GoMap, 'expression.assignment.compound.add'>
 	| ArmInput<
 			BuildInput<GoMap, 'expression.assignment.compound.bitwise_and'>,
 			expression_assignment_compound_bitwise_and$Slots
@@ -4374,7 +4375,7 @@ type _I40 =
 			TailInput<GoMap, 'expression.assignment.compound.bitwise_and', 'bitwise_and'>,
 			expression_assignment_compound_bitwise_and$Slots
 	  >
-	| GoMap['nodes']['expression.assignment.compound.bitwise_and']
+	| NodeInput<GoMap, 'expression.assignment.compound.bitwise_and'>
 	| ArmInput<
 			BuildInput<GoMap, 'expression.assignment.compound.bitwise_and_not'>,
 			expression_assignment_compound_bitwise_and_not$Slots
@@ -4383,7 +4384,7 @@ type _I40 =
 			TailInput<GoMap, 'expression.assignment.compound.bitwise_and_not', 'bitwise_and_not'>,
 			expression_assignment_compound_bitwise_and_not$Slots
 	  >
-	| GoMap['nodes']['expression.assignment.compound.bitwise_and_not']
+	| NodeInput<GoMap, 'expression.assignment.compound.bitwise_and_not'>
 	| ArmInput<
 			BuildInput<GoMap, 'expression.assignment.compound.bitwise_or'>,
 			expression_assignment_compound_bitwise_or$Slots
@@ -4392,7 +4393,7 @@ type _I40 =
 			TailInput<GoMap, 'expression.assignment.compound.bitwise_or', 'bitwise_or'>,
 			expression_assignment_compound_bitwise_or$Slots
 	  >
-	| GoMap['nodes']['expression.assignment.compound.bitwise_or']
+	| NodeInput<GoMap, 'expression.assignment.compound.bitwise_or'>
 	| ArmInput<
 			BuildInput<GoMap, 'expression.assignment.compound.bitwise_xor'>,
 			expression_assignment_compound_bitwise_xor$Slots
@@ -4401,19 +4402,19 @@ type _I40 =
 			TailInput<GoMap, 'expression.assignment.compound.bitwise_xor', 'bitwise_xor'>,
 			expression_assignment_compound_bitwise_xor$Slots
 	  >
-	| GoMap['nodes']['expression.assignment.compound.bitwise_xor']
+	| NodeInput<GoMap, 'expression.assignment.compound.bitwise_xor'>
 	| ArmInput<BuildInput<GoMap, 'expression.assignment.compound.divide'>, expression_assignment_compound_divide$Slots>
 	| ArmInput<
 			TailInput<GoMap, 'expression.assignment.compound.divide', 'compound.divide'>,
 			expression_assignment_compound_divide$Slots
 	  >
-	| GoMap['nodes']['expression.assignment.compound.divide']
+	| NodeInput<GoMap, 'expression.assignment.compound.divide'>
 	| ArmInput<BuildInput<GoMap, 'expression.assignment.compound.modulo'>, expression_assignment_compound_modulo$Slots>
 	| ArmInput<
 			TailInput<GoMap, 'expression.assignment.compound.modulo', 'compound.modulo'>,
 			expression_assignment_compound_modulo$Slots
 	  >
-	| GoMap['nodes']['expression.assignment.compound.modulo']
+	| NodeInput<GoMap, 'expression.assignment.compound.modulo'>
 	| ArmInput<
 			BuildInput<GoMap, 'expression.assignment.compound.multiply'>,
 			expression_assignment_compound_multiply$Slots
@@ -4422,7 +4423,7 @@ type _I40 =
 			TailInput<GoMap, 'expression.assignment.compound.multiply', 'compound.multiply'>,
 			expression_assignment_compound_multiply$Slots
 	  >
-	| GoMap['nodes']['expression.assignment.compound.multiply']
+	| NodeInput<GoMap, 'expression.assignment.compound.multiply'>
 	| ArmInput<
 			BuildInput<GoMap, 'expression.assignment.compound.shift_left'>,
 			expression_assignment_compound_shift_left$Slots
@@ -4431,7 +4432,7 @@ type _I40 =
 			TailInput<GoMap, 'expression.assignment.compound.shift_left', 'shift_left'>,
 			expression_assignment_compound_shift_left$Slots
 	  >
-	| GoMap['nodes']['expression.assignment.compound.shift_left']
+	| NodeInput<GoMap, 'expression.assignment.compound.shift_left'>
 	| ArmInput<
 			BuildInput<GoMap, 'expression.assignment.compound.shift_right'>,
 			expression_assignment_compound_shift_right$Slots
@@ -4440,7 +4441,7 @@ type _I40 =
 			TailInput<GoMap, 'expression.assignment.compound.shift_right', 'shift_right'>,
 			expression_assignment_compound_shift_right$Slots
 	  >
-	| GoMap['nodes']['expression.assignment.compound.shift_right']
+	| NodeInput<GoMap, 'expression.assignment.compound.shift_right'>
 	| ArmInput<
 			BuildInput<GoMap, 'expression.assignment.compound.subtract'>,
 			expression_assignment_compound_subtract$Slots
@@ -4449,58 +4450,58 @@ type _I40 =
 			TailInput<GoMap, 'expression.assignment.compound.subtract', 'compound.subtract'>,
 			expression_assignment_compound_subtract$Slots
 	  >
-	| GoMap['nodes']['expression.assignment.compound.subtract']
+	| NodeInput<GoMap, 'expression.assignment.compound.subtract'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.arithmetic.add'>, expression_binary_arithmetic_add$Slots>
 	| ArmInput<
 			TailInput<GoMap, 'expression.binary.arithmetic.add', 'arithmetic.add'>,
 			expression_binary_arithmetic_add$Slots
 	  >
-	| GoMap['nodes']['expression.binary.arithmetic.add']
+	| NodeInput<GoMap, 'expression.binary.arithmetic.add'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.arithmetic.divide'>, expression_binary_arithmetic_divide$Slots>
 	| ArmInput<
 			TailInput<GoMap, 'expression.binary.arithmetic.divide', 'arithmetic.divide'>,
 			expression_binary_arithmetic_divide$Slots
 	  >
-	| GoMap['nodes']['expression.binary.arithmetic.divide']
+	| NodeInput<GoMap, 'expression.binary.arithmetic.divide'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.arithmetic.modulo'>, expression_binary_arithmetic_modulo$Slots>
 	| ArmInput<
 			TailInput<GoMap, 'expression.binary.arithmetic.modulo', 'arithmetic.modulo'>,
 			expression_binary_arithmetic_modulo$Slots
 	  >
-	| GoMap['nodes']['expression.binary.arithmetic.modulo']
+	| NodeInput<GoMap, 'expression.binary.arithmetic.modulo'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.arithmetic.multiply'>, expression_binary_arithmetic_multiply$Slots>
 	| ArmInput<
 			TailInput<GoMap, 'expression.binary.arithmetic.multiply', 'arithmetic.multiply'>,
 			expression_binary_arithmetic_multiply$Slots
 	  >
-	| GoMap['nodes']['expression.binary.arithmetic.multiply']
+	| NodeInput<GoMap, 'expression.binary.arithmetic.multiply'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.arithmetic.subtract'>, expression_binary_arithmetic_subtract$Slots>
 	| ArmInput<
 			TailInput<GoMap, 'expression.binary.arithmetic.subtract', 'arithmetic.subtract'>,
 			expression_binary_arithmetic_subtract$Slots
 	  >
-	| GoMap['nodes']['expression.binary.arithmetic.subtract']
+	| NodeInput<GoMap, 'expression.binary.arithmetic.subtract'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.bitwise.and'>, expression_binary_bitwise_and$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.bitwise.and', 'bitwise.and'>, expression_binary_bitwise_and$Slots>
-	| GoMap['nodes']['expression.binary.bitwise.and']
+	| NodeInput<GoMap, 'expression.binary.bitwise.and'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.bitwise.and_not'>, expression_binary_bitwise_and_not$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.bitwise.and_not', 'and_not'>, expression_binary_bitwise_and_not$Slots>
-	| GoMap['nodes']['expression.binary.bitwise.and_not']
+	| NodeInput<GoMap, 'expression.binary.bitwise.and_not'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.bitwise.or'>, expression_binary_bitwise_or$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.bitwise.or', 'bitwise.or'>, expression_binary_bitwise_or$Slots>
-	| GoMap['nodes']['expression.binary.bitwise.or']
+	| NodeInput<GoMap, 'expression.binary.bitwise.or'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.bitwise.xor'>, expression_binary_bitwise_xor$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.bitwise.xor', 'xor'>, expression_binary_bitwise_xor$Slots>
-	| GoMap['nodes']['expression.binary.bitwise.xor']
+	| NodeInput<GoMap, 'expression.binary.bitwise.xor'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.comparison.equal'>, expression_binary_comparison_equal$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.comparison.equal', 'equal'>, expression_binary_comparison_equal$Slots>
-	| GoMap['nodes']['expression.binary.comparison.equal']
+	| NodeInput<GoMap, 'expression.binary.comparison.equal'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.comparison.greater'>, expression_binary_comparison_greater$Slots>
 	| ArmInput<
 			TailInput<GoMap, 'expression.binary.comparison.greater', 'greater'>,
 			expression_binary_comparison_greater$Slots
 	  >
-	| GoMap['nodes']['expression.binary.comparison.greater']
+	| NodeInput<GoMap, 'expression.binary.comparison.greater'>
 	| ArmInput<
 			BuildInput<GoMap, 'expression.binary.comparison.greater_equal'>,
 			expression_binary_comparison_greater_equal$Slots
@@ -4509,10 +4510,10 @@ type _I40 =
 			TailInput<GoMap, 'expression.binary.comparison.greater_equal', 'greater_equal'>,
 			expression_binary_comparison_greater_equal$Slots
 	  >
-	| GoMap['nodes']['expression.binary.comparison.greater_equal']
+	| NodeInput<GoMap, 'expression.binary.comparison.greater_equal'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.comparison.less'>, expression_binary_comparison_less$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.comparison.less', 'less'>, expression_binary_comparison_less$Slots>
-	| GoMap['nodes']['expression.binary.comparison.less']
+	| NodeInput<GoMap, 'expression.binary.comparison.less'>
 	| ArmInput<
 			BuildInput<GoMap, 'expression.binary.comparison.less_equal'>,
 			expression_binary_comparison_less_equal$Slots
@@ -4521,201 +4522,201 @@ type _I40 =
 			TailInput<GoMap, 'expression.binary.comparison.less_equal', 'less_equal'>,
 			expression_binary_comparison_less_equal$Slots
 	  >
-	| GoMap['nodes']['expression.binary.comparison.less_equal']
+	| NodeInput<GoMap, 'expression.binary.comparison.less_equal'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.comparison.not_equal'>, expression_binary_comparison_not_equal$Slots>
 	| ArmInput<
 			TailInput<GoMap, 'expression.binary.comparison.not_equal', 'not_equal'>,
 			expression_binary_comparison_not_equal$Slots
 	  >
-	| GoMap['nodes']['expression.binary.comparison.not_equal']
+	| NodeInput<GoMap, 'expression.binary.comparison.not_equal'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.logical.and'>, expression_binary_logical_and$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.logical.and', 'logical.and'>, expression_binary_logical_and$Slots>
-	| GoMap['nodes']['expression.binary.logical.and']
+	| NodeInput<GoMap, 'expression.binary.logical.and'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.logical.or'>, expression_binary_logical_or$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.logical.or', 'logical.or'>, expression_binary_logical_or$Slots>
-	| GoMap['nodes']['expression.binary.logical.or']
+	| NodeInput<GoMap, 'expression.binary.logical.or'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.shift.left'>, expression_binary_shift_left$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.shift.left', 'left'>, expression_binary_shift_left$Slots>
-	| GoMap['nodes']['expression.binary.shift.left']
+	| NodeInput<GoMap, 'expression.binary.shift.left'>
 	| ArmInput<BuildInput<GoMap, 'expression.binary.shift.right'>, expression_binary_shift_right$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.binary.shift.right', 'right'>, expression_binary_shift_right$Slots>
-	| GoMap['nodes']['expression.binary.shift.right']
+	| NodeInput<GoMap, 'expression.binary.shift.right'>
 	| ArmInput<BuildInput<GoMap, 'expression.call'>, expression_call$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.call', 'call'>, expression_call$Slots>
-	| GoMap['nodes']['expression.call']
+	| NodeInput<GoMap, 'expression.call'>
 	| ArmInput<BuildInput<GoMap, 'expression.call.member'>, expression_call_member$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.call.member', 'call.member'>, expression_call_member$Slots>
-	| GoMap['nodes']['expression.call.member']
+	| NodeInput<GoMap, 'expression.call.member'>
 	| ArmInput<BuildInput<GoMap, 'expression.cast.assertion'>, expression_cast_assertion$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.cast.assertion', 'assertion'>, expression_cast_assertion$Slots>
-	| GoMap['nodes']['expression.cast.assertion']
+	| NodeInput<GoMap, 'expression.cast.assertion'>
 	| ArmInput<BuildInput<GoMap, 'expression.cast.conversion'>, expression_cast_conversion$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.cast.conversion', 'conversion'>, expression_cast_conversion$Slots>
-	| GoMap['nodes']['expression.cast.conversion']
+	| NodeInput<GoMap, 'expression.cast.conversion'>
 	| ArmInput<BuildInput<GoMap, 'expression.collection.list'>, expression_collection_list$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.collection.list', 'collection.list'>, expression_collection_list$Slots>
-	| GoMap['nodes']['expression.collection.list']
+	| NodeInput<GoMap, 'expression.collection.list'>
 	| ArmInput<BuildInput<GoMap, 'expression.collection.map'>, expression_collection_map$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.collection.map', 'map'>, expression_collection_map$Slots>
-	| GoMap['nodes']['expression.collection.map']
+	| NodeInput<GoMap, 'expression.collection.map'>
 	| ArmInput<BuildInput<GoMap, 'expression.collection.struct'>, expression_collection_struct$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.collection.struct', 'struct'>, expression_collection_struct$Slots>
-	| GoMap['nodes']['expression.collection.struct']
+	| NodeInput<GoMap, 'expression.collection.struct'>
 	| ArmInput<BuildInput<GoMap, 'expression.function'>, expression_function$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.function', 'function'>, expression_function$Slots>
-	| GoMap['nodes']['expression.function']
+	| NodeInput<GoMap, 'expression.function'>
 	| ArmInput<BuildInput<GoMap, 'expression.instantiation'>, expression_instantiation$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
-	| GoMap['nodes']['expression.instantiation']
+	| NodeInput<GoMap, 'expression.instantiation'>
 	| ArmInput<BuildInput<GoMap, 'expression.member'>, expression_member$Slots>
-	| GoMap['nodes']['expression.member']
+	| NodeInput<GoMap, 'expression.member'>
 	| ArmInput<BuildInput<GoMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
-	| GoMap['nodes']['expression.parenthesized']
+	| NodeInput<GoMap, 'expression.parenthesized'>
 	| ArmInput<BuildInput<GoMap, 'expression.reference'>, expression_reference$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.reference', 'reference'>, expression_reference$Slots>
-	| GoMap['nodes']['expression.reference']
+	| NodeInput<GoMap, 'expression.reference'>
 	| ArmInput<BuildInput<GoMap, 'expression.slice'>, expression_slice$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.slice', 'slice'>, expression_slice$Slots>
-	| GoMap['nodes']['expression.slice']
+	| NodeInput<GoMap, 'expression.slice'>
 	| ArmInput<BuildInput<GoMap, 'expression.subscript'>, expression_subscript$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
-	| GoMap['nodes']['expression.subscript']
+	| NodeInput<GoMap, 'expression.subscript'>
 	| ArmInput<BuildInput<GoMap, 'expression.unary.bitwise_not'>, expression_unary_bitwise_not$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.unary.bitwise_not', 'bitwise_not'>, expression_unary_bitwise_not$Slots>
-	| GoMap['nodes']['expression.unary.bitwise_not']
+	| NodeInput<GoMap, 'expression.unary.bitwise_not'>
 	| ArmInput<BuildInput<GoMap, 'expression.unary.deref'>, expression_unary_deref$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.unary.deref', 'deref'>, expression_unary_deref$Slots>
-	| GoMap['nodes']['expression.unary.deref']
+	| NodeInput<GoMap, 'expression.unary.deref'>
 	| ArmInput<BuildInput<GoMap, 'expression.unary.negation'>, expression_unary_negation$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.unary.negation', 'negation'>, expression_unary_negation$Slots>
-	| GoMap['nodes']['expression.unary.negation']
+	| NodeInput<GoMap, 'expression.unary.negation'>
 	| ArmInput<BuildInput<GoMap, 'expression.unary.not'>, expression_unary_not$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.unary.not', 'not'>, expression_unary_not$Slots>
-	| GoMap['nodes']['expression.unary.not']
+	| NodeInput<GoMap, 'expression.unary.not'>
 	| ArmInput<BuildInput<GoMap, 'expression.unary.plus'>, expression_unary_plus$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.unary.plus', 'plus'>, expression_unary_plus$Slots>
-	| GoMap['nodes']['expression.unary.plus']
+	| NodeInput<GoMap, 'expression.unary.plus'>
 	| ArmInput<BuildInput<GoMap, 'expression.unary.receive'>, expression_unary_receive$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.unary.receive', 'receive'>, expression_unary_receive$Slots>
-	| GoMap['nodes']['expression.unary.receive']
+	| NodeInput<GoMap, 'expression.unary.receive'>
 	| ArmInput<BuildInput<GoMap, 'expression.update.decrement'>, expression_update_decrement$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.update.decrement', 'decrement'>, expression_update_decrement$Slots>
-	| GoMap['nodes']['expression.update.decrement']
+	| NodeInput<GoMap, 'expression.update.decrement'>
 	| ArmInput<BuildInput<GoMap, 'expression.update.increment'>, expression_update_increment$Slots>
 	| ArmInput<TailInput<GoMap, 'expression.update.increment', 'increment'>, expression_update_increment$Slots>
-	| GoMap['nodes']['expression.update.increment']
+	| NodeInput<GoMap, 'expression.update.increment'>
 	| BuildInput<GoMap, 'identifier.simple'>
 	| TailInput<GoMap, 'identifier.simple', 'simple' | 'identifier'>
-	| GoMap['nodes']['identifier.simple']
+	| NodeInput<GoMap, 'identifier.simple'>
 	| BuildInput<GoMap, 'literal.boolean.false'>
 	| TailInput<GoMap, 'literal.boolean.false', 'false'>
-	| GoMap['nodes']['literal.boolean.false']
+	| NodeInput<GoMap, 'literal.boolean.false'>
 	| BuildInput<GoMap, 'literal.boolean.true'>
 	| TailInput<GoMap, 'literal.boolean.true', 'true'>
-	| GoMap['nodes']['literal.boolean.true']
-	| BuildInput<GoMap, 'literal.character'>
-	| TailInput<GoMap, 'literal.character', 'character'>
-	| GoMap['nodes']['literal.character']
+	| NodeInput<GoMap, 'literal.boolean.true'>
+	| ArmInput<BuildInput<GoMap, 'literal.character'>, literal_character$Slots>
+	| ArmInput<TailInput<GoMap, 'literal.character', 'character'>, literal_character$Slots>
+	| NodeInput<GoMap, 'literal.character'>
 	| BuildInput<GoMap, 'literal.null'>
 	| TailInput<GoMap, 'literal.null', 'null'>
-	| GoMap['nodes']['literal.null']
+	| NodeInput<GoMap, 'literal.null'>
 	| BuildInput<GoMap, 'literal.number.float'>
 	| TailInput<GoMap, 'literal.number.float', 'float'>
-	| GoMap['nodes']['literal.number.float']
+	| NodeInput<GoMap, 'literal.number.float'>
 	| BuildInput<GoMap, 'literal.number.float.hex'>
 	| TailInput<GoMap, 'literal.number.float.hex', 'float.hex'>
-	| GoMap['nodes']['literal.number.float.hex']
+	| NodeInput<GoMap, 'literal.number.float.hex'>
 	| BuildInput<GoMap, 'literal.number.float.leading_point'>
 	| TailInput<GoMap, 'literal.number.float.leading_point', 'leading_point'>
-	| GoMap['nodes']['literal.number.float.leading_point']
+	| NodeInput<GoMap, 'literal.number.float.leading_point'>
 	| BuildInput<GoMap, 'literal.number.float.scientific'>
 	| TailInput<GoMap, 'literal.number.float.scientific', 'scientific'>
-	| GoMap['nodes']['literal.number.float.scientific']
+	| NodeInput<GoMap, 'literal.number.float.scientific'>
 	| BuildInput<GoMap, 'literal.number.integer'>
 	| TailInput<GoMap, 'literal.number.integer', 'integer'>
-	| GoMap['nodes']['literal.number.integer']
+	| NodeInput<GoMap, 'literal.number.integer'>
 	| BuildInput<GoMap, 'literal.number.integer.binary'>
 	| TailInput<GoMap, 'literal.number.integer.binary', 'integer.binary'>
-	| GoMap['nodes']['literal.number.integer.binary']
+	| NodeInput<GoMap, 'literal.number.integer.binary'>
 	| BuildInput<GoMap, 'literal.number.integer.hex'>
 	| TailInput<GoMap, 'literal.number.integer.hex', 'integer.hex'>
-	| GoMap['nodes']['literal.number.integer.hex']
+	| NodeInput<GoMap, 'literal.number.integer.hex'>
 	| BuildInput<GoMap, 'literal.number.integer.imaginary'>
 	| TailInput<GoMap, 'literal.number.integer.imaginary', 'imaginary'>
-	| GoMap['nodes']['literal.number.integer.imaginary']
+	| NodeInput<GoMap, 'literal.number.integer.imaginary'>
 	| BuildInput<GoMap, 'literal.number.integer.imaginary.binary'>
 	| TailInput<GoMap, 'literal.number.integer.imaginary.binary', 'imaginary.binary'>
-	| GoMap['nodes']['literal.number.integer.imaginary.binary']
+	| NodeInput<GoMap, 'literal.number.integer.imaginary.binary'>
 	| BuildInput<GoMap, 'literal.number.integer.imaginary.hex'>
 	| TailInput<GoMap, 'literal.number.integer.imaginary.hex', 'imaginary.hex'>
-	| GoMap['nodes']['literal.number.integer.imaginary.hex']
+	| NodeInput<GoMap, 'literal.number.integer.imaginary.hex'>
 	| BuildInput<GoMap, 'literal.number.integer.imaginary.octal'>
 	| TailInput<GoMap, 'literal.number.integer.imaginary.octal', 'imaginary.octal'>
-	| GoMap['nodes']['literal.number.integer.imaginary.octal']
+	| NodeInput<GoMap, 'literal.number.integer.imaginary.octal'>
 	| BuildInput<GoMap, 'literal.number.integer.octal'>
 	| TailInput<GoMap, 'literal.number.integer.octal', 'integer.octal'>
-	| GoMap['nodes']['literal.number.integer.octal']
+	| NodeInput<GoMap, 'literal.number.integer.octal'>
 	| BuildInput<GoMap, 'literal.string'>
 	| TailInput<GoMap, 'literal.string', 'string'>
-	| GoMap['nodes']['literal.string']
+	| NodeInput<GoMap, 'literal.string'>
 	| BuildInput<GoMap, 'literal.string.raw'>
 	| TailInput<GoMap, 'literal.string.raw', 'raw'>
-	| GoMap['nodes']['literal.string.raw']
+	| NodeInput<GoMap, 'literal.string.raw'>
 	| ArmInput<BuildInput<GoMap, 'statement.block'>, statement_block$Slots>
 	| ArmInput<TailInput<GoMap, 'statement.block', 'block'>, statement_block$Slots>
-	| GoMap['nodes']['statement.block']
+	| NodeInput<GoMap, 'statement.block'>
 	| BuildInput<GoMap, 'statement.break'>
 	| TailInput<GoMap, 'statement.break', 'break'>
-	| GoMap['nodes']['statement.break']
+	| NodeInput<GoMap, 'statement.break'>
 	| BuildInput<GoMap, 'statement.continue'>
 	| TailInput<GoMap, 'statement.continue', 'continue'>
-	| GoMap['nodes']['statement.continue']
+	| NodeInput<GoMap, 'statement.continue'>
 	| ArmInput<BuildInput<GoMap, 'statement.defer'>, statement_defer$Slots>
 	| ArmInput<TailInput<GoMap, 'statement.defer', 'defer'>, statement_defer$Slots>
-	| GoMap['nodes']['statement.defer']
+	| NodeInput<GoMap, 'statement.defer'>
 	| ArmInput<BuildInput<GoMap, 'statement.go'>, statement_go$Slots>
 	| ArmInput<TailInput<GoMap, 'statement.go', 'go'>, statement_go$Slots>
-	| GoMap['nodes']['statement.go']
+	| NodeInput<GoMap, 'statement.go'>
 	| BuildInput<GoMap, 'statement.goto'>
 	| TailInput<GoMap, 'statement.goto', 'goto'>
-	| GoMap['nodes']['statement.goto']
+	| NodeInput<GoMap, 'statement.goto'>
 	| ArmInput<BuildInput<GoMap, 'statement.if'>, statement_if$Slots>
 	| ArmInput<TailInput<GoMap, 'statement.if', 'if'>, statement_if$Slots>
-	| GoMap['nodes']['statement.if']
+	| NodeInput<GoMap, 'statement.if'>
 	| ArmInput<BuildInput<GoMap, 'statement.labeled', 'labeled_statement'>, statement_labeled$Slots>
 	| ArmInput<TailInput<GoMap, 'statement.labeled', 'labeled', 'labeled_statement'>, statement_labeled$Slots>
-	| GoMap['nodes']['statement.labeled']
+	| NodeInput<GoMap, 'statement.labeled'>
 	| ArmInput<BuildInput<GoMap, 'statement.loop'>, statement_loop$Slots>
 	| ArmInput<TailInput<GoMap, 'statement.loop', 'loop'>, statement_loop$Slots>
-	| GoMap['nodes']['statement.loop']
+	| NodeInput<GoMap, 'statement.loop'>
 	| ArmInput<BuildInput<GoMap, 'statement.loop.counted'>, statement_loop_counted$Slots>
 	| ArmInput<TailInput<GoMap, 'statement.loop.counted', 'counted'>, statement_loop_counted$Slots>
-	| GoMap['nodes']['statement.loop.counted']
+	| NodeInput<GoMap, 'statement.loop.counted'>
 	| ArmInput<BuildInput<GoMap, 'statement.loop.for_each'>, statement_loop_for_each$Slots>
 	| ArmInput<TailInput<GoMap, 'statement.loop.for_each', 'for_each'>, statement_loop_for_each$Slots>
-	| GoMap['nodes']['statement.loop.for_each']
+	| NodeInput<GoMap, 'statement.loop.for_each'>
 	| ArmInput<BuildInput<GoMap, 'statement.loop.while'>, statement_loop_while$Slots>
 	| ArmInput<TailInput<GoMap, 'statement.loop.while', 'while'>, statement_loop_while$Slots>
-	| GoMap['nodes']['statement.loop.while']
+	| NodeInput<GoMap, 'statement.loop.while'>
 	| ArmInput<BuildInput<GoMap, 'statement.return'>, statement_return$Slots>
 	| ArmInput<TailInput<GoMap, 'statement.return', 'return'>, statement_return$Slots>
-	| GoMap['nodes']['statement.return']
+	| NodeInput<GoMap, 'statement.return'>
 	| ArmInput<BuildInput<GoMap, 'statement.select'>, statement_select$Slots>
 	| ArmInput<TailInput<GoMap, 'statement.select', 'select'>, statement_select$Slots>
-	| GoMap['nodes']['statement.select']
+	| NodeInput<GoMap, 'statement.select'>
 	| ArmInput<BuildInput<GoMap, 'statement.send'>, statement_send$Slots>
 	| ArmInput<TailInput<GoMap, 'statement.send', 'send'>, statement_send$Slots>
-	| GoMap['nodes']['statement.send']
+	| NodeInput<GoMap, 'statement.send'>
 	| ArmInput<BuildInput<GoMap, 'statement.switch'>, statement_switch$Slots>
 	| ArmInput<TailInput<GoMap, 'statement.switch', 'switch'>, statement_switch$Slots>
-	| GoMap['nodes']['statement.switch']
+	| NodeInput<GoMap, 'statement.switch'>
 	| ArmInput<BuildInput<GoMap, 'statement.switch.type'>, statement_switch_type$Slots>
 	| ArmInput<TailInput<GoMap, 'statement.switch.type', 'type'>, statement_switch_type$Slots>
-	| GoMap['nodes']['statement.switch.type'];
+	| NodeInput<GoMap, 'statement.switch.type'>;
 type _I41 =
 	| ArmInput<PathInput<GoMap, 'clause.case.select'>, clause_case_select$Slots>
-	| GoMap['nodes']['clause.case.select'];
+	| NodeInput<GoMap, 'clause.case.select'>;
 type _I42 =
 	| ArmInput<
 			PathInput<GoMap, 'clause.case.switch', never, 'default_case' | 'expression_case'>,
@@ -4725,19 +4726,19 @@ type _I42 =
 			PathInput<GoMap, 'clause.case.switch', never, 'default_case' | 'expression_case'>,
 			clause_case_switch$214$Slots
 	  >
-	| GoMap['nodes']['clause.case.switch'];
+	| NodeInput<GoMap, 'clause.case.switch'>;
 type _I43 =
 	| ArmInput<PathInput<GoMap, 'clause.case.switch', never, 'default_case' | 'type_case'>, clause_case_switch$Slots>
 	| ArmInput<PathInput<GoMap, 'clause.case.switch', never, 'default_case' | 'type_case'>, clause_case_switch$218$Slots>
-	| GoMap['nodes']['clause.case.switch'];
+	| NodeInput<GoMap, 'clause.case.switch'>;
 type _I44 =
 	| Text<GoMap, 'identifier.simple'>
 	| PathInput<GoMap, 'identifier.qualified'>
 	| TailInput<GoMap, 'identifier.qualified', 'qualified'>
-	| GoMap['nodes']['identifier.qualified']
+	| NodeInput<GoMap, 'identifier.qualified'>
 	| BuildInput<GoMap, 'identifier.simple'>
 	| TailInput<GoMap, 'identifier.simple', 'simple' | 'identifier'>
-	| GoMap['nodes']['identifier.simple'];
+	| NodeInput<GoMap, 'identifier.simple'>;
 type _I45 =
 	| 'bool'
 	| 'float32'
@@ -4769,13 +4770,13 @@ type _I45 =
 	| Text<GoMap, 'type.primitive.string'>
 	| BuildInput<GoMap, 'identifier.qualified'>
 	| TailInput<GoMap, 'identifier.qualified', 'qualified'>
-	| GoMap['nodes']['identifier.qualified']
+	| NodeInput<GoMap, 'identifier.qualified'>
 	| BuildInput<GoMap, 'identifier.simple'>
 	| TailInput<GoMap, 'identifier.simple', 'simple' | 'identifier'>
-	| GoMap['nodes']['identifier.simple']
+	| NodeInput<GoMap, 'identifier.simple'>
 	| ArmInput<BuildInput<GoMap, 'type.expression.instantiation'>, type_expression_instantiation$Slots>
 	| ArmInput<TailInput<GoMap, 'type.expression.instantiation', 'instantiation'>, type_expression_instantiation$Slots>
-	| GoMap['nodes']['type.expression.instantiation'];
+	| NodeInput<GoMap, 'type.expression.instantiation'>;
 type clause_case_select$Slots = {
 	readonly communication: clause_case_select$220_communication$Item;
 	readonly statements:
@@ -5296,6 +5297,15 @@ type expression_update_increment$Slots = {
 };
 type file$Slots = {
 	readonly statements: file$147_statements$item$Item;
+};
+type literal_character$Slots = {
+	readonly content:
+		| literal_character$129_content$Item
+		| literal_character$130_content$Item
+		| literal_character$131_content$Item
+		| literal_character$132_content$Item
+		| literal_character$133_content$Item
+		| literal_character$134_content$Item;
 };
 type statement_block$Slots = {
 	readonly statements: statement_block$188_statements$item$Item | statement_block$188_statements$last$Item;
@@ -61642,7 +61652,7 @@ const identifier_qualified$240_qualifier = (value: identifier_qualified$240_qual
 	}
 };
 type literal_character$129_content$Item = _I36;
-const literal_character$129_content = (value: literal_character$129_content$Item) => {
+const literal_character$129_content = (value: literal_character$Slots['content']) => {
 	if (typeof value === 'string') {
 		return value;
 	}
@@ -61657,7 +61667,7 @@ const literal_character$129_content = (value: literal_character$129_content$Item
 	throw new Error('literal.character.content takes no structure');
 };
 type literal_character$130_content$Item = _I36;
-const literal_character$130_content = (value: literal_character$130_content$Item) => {
+const literal_character$130_content = (value: literal_character$Slots['content']) => {
 	if (typeof value === 'string') return untexted('literal.character.content', value);
 	if (partIs(value, 'literal.string.escape')) {
 		return value.$value;
@@ -61672,7 +61682,7 @@ const literal_character$130_content = (value: literal_character$130_content$Item
 	throw new Error('literal.character.content takes no structure');
 };
 type literal_character$131_content$Item = _I36;
-const literal_character$131_content = (value: literal_character$131_content$Item) => {
+const literal_character$131_content = (value: literal_character$Slots['content']) => {
 	if (typeof value === 'string') return untexted('literal.character.content', value);
 	if (partIs(value, 'literal.string.escape')) {
 		return value.$value;
@@ -61687,7 +61697,7 @@ const literal_character$131_content = (value: literal_character$131_content$Item
 	throw new Error('literal.character.content takes no structure');
 };
 type literal_character$132_content$Item = _I36;
-const literal_character$132_content = (value: literal_character$132_content$Item) => {
+const literal_character$132_content = (value: literal_character$Slots['content']) => {
 	if (typeof value === 'string') return untexted('literal.character.content', value);
 	if (partIs(value, 'literal.string.escape')) {
 		return value.$value;
@@ -61702,7 +61712,7 @@ const literal_character$132_content = (value: literal_character$132_content$Item
 	throw new Error('literal.character.content takes no structure');
 };
 type literal_character$133_content$Item = _I36;
-const literal_character$133_content = (value: literal_character$133_content$Item) => {
+const literal_character$133_content = (value: literal_character$Slots['content']) => {
 	if (typeof value === 'string') return untexted('literal.character.content', value);
 	if (partIs(value, 'literal.string.escape')) {
 		return value.$value;
@@ -61717,7 +61727,7 @@ const literal_character$133_content = (value: literal_character$133_content$Item
 	throw new Error('literal.character.content takes no structure');
 };
 type literal_character$134_content$Item = _I36;
-const literal_character$134_content = (value: literal_character$134_content$Item) => {
+const literal_character$134_content = (value: literal_character$Slots['content']) => {
 	if (typeof value === 'string') return untexted('literal.character.content', value);
 	if (partIs(value, 'literal.string.escape')) {
 		switch (value.$value) {
@@ -82861,7 +82871,7 @@ const literal_boolean_true$249 = (input: PathInput<GoMap, 'literal.boolean.true'
 	return 249;
 };
 const literal_character$129 = (
-	input: PathInput<GoMap, 'literal.character', 'character'>
+	input: ArmInput<PathInput<GoMap, 'literal.character', 'character'>, literal_character$Slots>
 ): ReturnType<typeof b.runeLiteralPlain> => {
 	refuseUnheld('literal.character', input, ['content']);
 	return b.runeLiteralPlain(
@@ -82869,7 +82879,7 @@ const literal_character$129 = (
 	);
 };
 const literal_character$130 = (
-	input: PathInput<GoMap, 'literal.character', 'character'>
+	input: ArmInput<PathInput<GoMap, 'literal.character', 'character'>, literal_character$Slots>
 ): ReturnType<typeof b.runeLiteralEscapedHex> => {
 	refuseUnheld('literal.character', input, ['content']);
 	return b.runeLiteralEscapedHex(
@@ -82877,7 +82887,7 @@ const literal_character$130 = (
 	);
 };
 const literal_character$131 = (
-	input: PathInput<GoMap, 'literal.character', 'character'>
+	input: ArmInput<PathInput<GoMap, 'literal.character', 'character'>, literal_character$Slots>
 ): ReturnType<typeof b.runeLiteralEscapedOctal> => {
 	refuseUnheld('literal.character', input, ['content']);
 	return b.runeLiteralEscapedOctal(
@@ -82885,7 +82895,7 @@ const literal_character$131 = (
 	);
 };
 const literal_character$132 = (
-	input: PathInput<GoMap, 'literal.character', 'character'>
+	input: ArmInput<PathInput<GoMap, 'literal.character', 'character'>, literal_character$Slots>
 ): ReturnType<typeof b.runeLiteralEscapedUnicodeFixed> => {
 	refuseUnheld('literal.character', input, ['content']);
 	return b.runeLiteralEscapedUnicodeFixed(
@@ -82893,7 +82903,7 @@ const literal_character$132 = (
 	);
 };
 const literal_character$133 = (
-	input: PathInput<GoMap, 'literal.character', 'character'>
+	input: ArmInput<PathInput<GoMap, 'literal.character', 'character'>, literal_character$Slots>
 ): ReturnType<typeof b.runeLiteralEscapedUnicodeWide> => {
 	refuseUnheld('literal.character', input, ['content']);
 	return b.runeLiteralEscapedUnicodeWide(
@@ -82901,7 +82911,7 @@ const literal_character$133 = (
 	);
 };
 const literal_character$134 = (
-	input: PathInput<GoMap, 'literal.character', 'character'>
+	input: ArmInput<PathInput<GoMap, 'literal.character', 'character'>, literal_character$Slots>
 ): ReturnType<typeof b.runeLiteralEscapedSimple> => {
 	refuseUnheld('literal.character', input, ['content']);
 	return b.runeLiteralEscapedSimple(
@@ -84846,10 +84856,14 @@ const identifier_qualified = (input: PathInput<GoMap, 'identifier.qualified'>): 
 	return identifier_qualified$240(input);
 };
 counted(identifier_qualified, 1);
-const identifier_simple = (input: PathInput<GoMap, 'identifier.simple'>): ReturnType<typeof b.identifier> => {
+function identifier_simple<const I>(
+	input: StatedInput<I, PathInput<GoMap, 'identifier.simple'>, GoMap, 'identifier.simple'>
+): StatedLeaf<I, ReturnType<typeof b.identifier>>;
+function identifier_simple(input: PathInput<GoMap, 'identifier.simple'>) {
 	refuseOtherPath('identifier.simple', input, true);
 	return identifier_simple$1(input);
-};
+}
+
 counted(identifier_simple, 1);
 const literal_boolean_false = (input: PathInput<GoMap, 'literal.boolean.false'>) => {
 	refuseOtherPath('literal.boolean.false', input);
@@ -84862,7 +84876,7 @@ const literal_boolean_true = (input: PathInput<GoMap, 'literal.boolean.true'>) =
 };
 counted(literal_boolean_true, 1);
 const literal_character = (
-	input: PathInput<GoMap, 'literal.character'>
+	input: ArmInput<PathInput<GoMap, 'literal.character'>, literal_character$Slots>
 ):
 	| ReturnType<typeof b.runeLiteralPlain>
 	| ReturnType<typeof b.runeLiteralEscapedHex>
@@ -85379,15 +85393,7 @@ const type_primitive_string = (input: PathInput<GoMap, 'type.primitive.string'>)
 	return type_primitive_string$16(input);
 };
 counted(type_primitive_string, 1);
-type identifier$Name =
-	| string
-	| Extract<
-			GoMap['nodes']['identifier.simple'],
-			{
-				readonly $type: unknown;
-			}
-	  >
-	| ReturnType<typeof identifier_simple>;
+type identifier$Name = string | NodeInput<GoMap, 'identifier.simple'>;
 function identifier<A extends SeveralNames<identifier$Name, 2>>(
 	...names: A &
 		RefuseNames<
@@ -85408,7 +85414,7 @@ function identifier<A extends NamesFromText<identifier$Name, 2>>(
 function identifier<const I>(
 	input: StatedInput<I, PathInput<GoMap, 'identifier'>, GoMap, 'identifier'>,
 	...none: never[]
-): ReturnType<typeof identifier_simple>;
+): StatedLeaf<I, ReturnType<typeof identifier_simple>>;
 function identifier(input: PathInput<GoMap, 'identifier'> | identifier$Name, ...more: any[]) {
 	if (more.length > 0)
 		return nameOfParts(
@@ -85907,7 +85913,7 @@ export const portableBuild = {
 	file: file as StatedBuild<typeof file, GoMap, 'file'>,
 	identifier: Object.assign(identifier, {
 		qualified: identifier_qualified as StatedBuild<typeof identifier_qualified, GoMap, 'identifier.qualified'>,
-		simple: identifier_simple as StatedBuild<typeof identifier_simple, GoMap, 'identifier.simple'>
+		simple: identifier_simple
 	}),
 	literal: {
 		boolean: Object.assign(literal_boolean, { false: literal_boolean_false, true: literal_boolean_true }),

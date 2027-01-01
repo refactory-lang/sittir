@@ -18,6 +18,7 @@ const LONGEST_SWAPPED = 260;
 const READS_PER_PATH = 12;
 const SCALARS = ['a', 1, 2n, true] as const;
 const NAME = 'aName';
+const NAME_PATH = 'identifier';
 const SIDES = ['onlyType', 'onlyBuild'] as const;
 
 type Side = (typeof SIDES)[number];
@@ -48,13 +49,16 @@ export interface InputExceptions extends Listed, Readonly<Record<Given, Listed>>
 	readonly unread: readonly string[];
 }
 
-const isObject = (value: unknown): value is Readonly<Record<string, unknown>> => typeof value === 'object' && value !== null && !Array.isArray(value);
+const isObject = (value: unknown): value is Readonly<Record<PropertyKey, unknown>> => typeof value === 'object' && value !== null && !Array.isArray(value);
 
 const isStructure = (value: unknown): value is Structure => isObject(value) && typeof value['$path'] === 'string';
 
 const holdsNode = (value: unknown): boolean => (Array.isArray(value) ? value.some(holdsNode) : isObject(value) && ('$type' in value || Object.values(value).some(holdsNode)));
 
+const CALL: unique symbol = Symbol('a call in the source text of an input');
+
 const sourceOf = (value: unknown): string => {
+	if (isObject(value) && CALL in value) return String(value[CALL]);
 	if (typeof value === 'bigint') return `${value}n`;
 	if (Array.isArray(value)) return `[${value.map(sourceOf).join(', ')}]`;
 	if (!isObject(value)) return JSON.stringify(value);
@@ -137,6 +141,7 @@ interface InputCase {
 	readonly at: string;
 	readonly how: string;
 	readonly input: unknown;
+	readonly source?: string;
 }
 
 function* ownCases(path: string, reads: readonly Structure[], built: readonly Structure[]): Iterable<InputCase> {
@@ -164,29 +169,40 @@ function* swappedCases(path: string, reads: readonly Structure[], pool: readonly
 		for (const value of pool) yield { path, at: `${path}.${slot}`, how: nameOf(value), input: { ...read, [slot]: Array.isArray(read[slot]) ? [value] : value } };
 }
 
-interface TextPlace {
+interface LeafPlace {
 	readonly at: string;
-	readonly put: (text: string) => Structure;
+	readonly held: string | Structure;
+	readonly put: (value: unknown) => Structure;
 }
 
-function* textPlaces(structure: Structure, path: string): Iterable<TextPlace> {
+function* leafPlaces(structure: Structure, path: string): Iterable<LeafPlace> {
 	for (const [slot, value] of Object.entries(structure)) {
 		if (slot.startsWith('$')) continue;
 		const list = Array.isArray(value);
 		for (const [i, held] of (list ? value : [value]).entries()) {
-			const putting = (item: unknown): Structure => ({ ...structure, [slot]: list ? value.with(i, item) : item });
-			if (typeof held === 'string') yield { at: `${path}.${slot}`, put: putting };
-			else if (isStructure(held)) for (const { at, put } of textPlaces(held, held.$path)) yield { at, put: (text) => putting(put(text)) };
+			const at = `${path}.${slot}`;
+			const put = (item: unknown): Structure => ({ ...structure, [slot]: list ? value.with(i, item) : item });
+			if (typeof held === 'string' || (isStructure(held) && '$value' in held)) yield { at, held, put };
+			if (isStructure(held)) for (const inner of leafPlaces(held, held.$path)) yield { ...inner, put: (item) => put(inner.put(item)) };
 		}
 	}
 }
 
-function* wordCases(path: string, built: readonly Structure[], build: BuildFunction, words: readonly string[], everyWord: boolean, tried: Set<string>): Iterable<InputCase> {
+const callOf = (path: string, input: unknown): string => `build${path.split('.').map((name) => `[${JSON.stringify(name)}]`).join('')}(${sourceOf(input)})`;
+
+function* leafCases(path: string, built: readonly Structure[], functions: ReadonlyMap<string, BuildFunction>, words: readonly string[], everyWord: boolean, tried: Set<string>): Iterable<InputCase> {
+	const build = functions.get(path)!;
 	for (const read of built)
-		for (const { at, put } of textPlaces(read, path)) {
+		for (const { at, held, put } of leafPlaces(read, path)) {
 			const place = at.startsWith(`${path}.`) ? at : `a structure's ${at}`;
-			if (tried.has(place) || !('node' in builtFrom(build, put(NAME)))) continue;
-			tried.add(place);
+			const name = typeof held === 'string';
+			const leaf = name ? { path: NAME_PATH, input: NAME } : { path: held.$path, input: held };
+			const key = `${place} ${leaf.path}`;
+			if (tried.has(key) || (name && !('node' in builtFrom(build, put(NAME))))) continue;
+			tried.add(key);
+			const made = functions.has(leaf.path) ? builtFrom(functions.get(leaf.path)!, leaf.input) : undefined;
+			if (made !== undefined && 'node' in made && isObject(made.node)) yield { path, at: place, how: `a built ${leaf.path}`, input: put(made.node), source: sourceOf(put({ [CALL]: callOf(leaf.path, leaf.input) })) };
+			if (!name) continue;
 			const refused = words.filter((word) => !('node' in builtFrom(build, put(word))));
 			const [first] = refused;
 			for (const word of everyWord ? words : words.filter((word) => word === first || !refused.includes(word))) yield { path, at: place, how: 'a word', input: put(word) };
@@ -196,7 +212,7 @@ function* wordCases(path: string, built: readonly Structure[], build: BuildFunct
 function typeRefusals(grammar: string, cases: readonly InputCase[]): ReadonlyMap<number, string> {
 	const dir = grammarPackageDir(grammar as GrammarName);
 	const refusals = new Map<number, string>();
-	const calls = cases.map(({ path, input }) => `build${path.split('.').map((name) => `[${JSON.stringify(name)}]`).join('')}(${sourceOf(input)});`);
+	const calls = cases.map(({ path, input, source }) => `${callOf(path, source === undefined ? input : { [CALL]: source })};`);
 	for (let from = 0; from < cases.length; from += CALLS_PER_PROBE) {
 		const text = [`import { portableBuild as build } from '${join(dir, 'src/portable/build.ts')}';`, ...calls.slice(from, from + CALLS_PER_PROBE)].join('\n');
 		for (const { file, line, head, message } of probeDiagnostics({ extends: join(dir, 'tsconfig.json'), sources: { [PROBE]: text } }, REPO_ROOT)) {
@@ -237,20 +253,20 @@ export async function inputCensus(grammar: string, given: readonly Given[] = [])
 	const words = wordsOf(grammar);
 	const tried = new Set<string>();
 	for (const [path, built] of buildable)
-		for (const made of [...ownCases(path, reads.get(path) ?? [], built), ...swappedCases(path, built, pool), ...wordCases(path, built, functions.get(path)!, words, given.includes('everyWord'), tried)]) {
-			const text = `${path} ${sourceOf(made.input)}`;
+		for (const made of [...ownCases(path, reads.get(path) ?? [], built), ...swappedCases(path, built, pool), ...leafCases(path, built, functions, words, given.includes('everyWord'), tried)]) {
+			const text = `${path} ${made.source ?? sourceOf(made.input)}`;
 			if (text.length <= LONGEST_INPUT && !cases.has(text)) cases.set(text, made);
 		}
 	const made = [...cases.values()];
 	const byType = typeRefusals(grammar, made);
 	const rows: Record<Side, InputRow[]> = { onlyType: [], onlyBuild: [] };
 	const counts = { taken: 0, refused: 0 };
-	for (const [i, { path, at, how, input }] of made.entries()) {
+	for (const [i, { path, at, how, input, source = sourceOf(input) }] of made.entries()) {
 		const [type, built] = [byType.get(i), builtFrom(functions.get(path)!, input)];
 		if ('node' in built) {
 			if (type === undefined) counts.taken++;
-			else rows.onlyBuild.push({ at, how, input: sourceOf(input), refusal: type, outcome: String(portable.render(built.node as never)) });
-		} else if (type === undefined) rows.onlyType.push({ at, how, input: sourceOf(input), refusal: built.refusal, outcome: built.refusal });
+			else rows.onlyBuild.push({ at, how, input: source, refusal: type, outcome: String(portable.render(built.node as never)) });
+		} else if (type === undefined) rows.onlyType.push({ at, how, input: source, refusal: built.refusal, outcome: built.refusal });
 		else counts.refused++;
 	}
 	return { grammar, paths: functions.size, unread: [...functions.keys()].filter((path) => !reads.has(path)).sort(), ...counts, ...rows };

@@ -1,7 +1,7 @@
 import type { AtMostOneArray } from '../index.ts';
-import type { RefusedWord, RefusesWords, ShadowsTexts } from '../node-surface.ts';
+import type { LeafLiteral, RefusedWord, RefusesWords, ShadowsTexts } from '../node-surface.ts';
 import type { DefaultForms } from './contract.ts';
-import type { Formed, FormsRead, GrammarMap, NodesAt, OnlyText, Paths, Read, Valued } from './map.ts';
+import type { Formed, FormsRead, GrammarMap, NodeInput, NodesAt, OnlyText, Paths, Read, Valued } from './map.ts';
 import type { Missing, NamedModifiers } from './utils.ts';
 
 type Extra<G extends GrammarMap, P> = P extends keyof G['inputs'] ? Exclude<G['inputs'][P], string> : never;
@@ -29,7 +29,7 @@ type MemberInput<T, G extends GrammarMap, D, S, N, W, B> = T extends readonly un
 		? AtMostOneInput<MemberInput<T[number], G, D, S, N, W, B>>
 		: { readonly [I in keyof T]: MemberInput<T[I], G, D, S, N, W, B> }
 	: T extends { readonly $path: infer P }
-		? T | _Inputs<T, G> | (P extends D ? Pathless<T, G> : never) | (P extends keyof S ? Tailed<T, G, S[P]> : never) | Extra<G, P> | (P extends B ? string : never) | (P extends keyof N ? N[P] : NodesAt<G, P>) | W
+		? T | _Inputs<T, G> | (P extends D ? Pathless<T, G> : never) | (P extends keyof S ? Tailed<T, G, S[P]> : never) | Extra<G, P> | (P extends B ? string : never) | (P extends keyof N ? N[P] : NodeInput<G, P>) | W
 		: T;
 
 type Member<R, G extends GrammarMap, M extends keyof R> = MemberInput<R[M], G, Decided<G, R, M>, Tails<G, R, M>, Narrowings<G, R, M>, Wrappers<G, R, M>, BareText<G, R, M>>;
@@ -123,15 +123,17 @@ type WordsUnless<Words, V> = Words extends { readonly words: infer W; readonly u
 
 type RefusedText<V, Words> = V extends string ? (string extends V ? never : V extends Words ? RefusedWord<V, ''> : never) : never;
 
+type NameText<V, G extends GrammarMap> = V extends LeafLiteral<NodesAt<G, PlainName>['$type' & keyof NodesAt<G, PlainName>] & number, infer Text> ? Text : V;
+
 type Refusing<V, G extends GrammarMap, Words, Path, Root extends boolean = false> = 0 extends 1 & V
 	? unknown
-	: [RefusedText<V, Words>] extends [never]
+	: [RefusedText<NameText<V, G>, Words>] extends [never]
 		? [V] extends [{ readonly $type: unknown }]
 			? unknown
 			: [V] extends [object]
 				? RefusingWithin<V, G, Path, Words, Root>
 				: unknown
-		: RefusedText<V, Words>;
+		: RefusedText<NameText<V, G>, Words>;
 
 type RefusingAt<V, G extends GrammarMap, P, M, Words> = [V] extends [readonly unknown[]] ? { readonly [I in keyof V]: RefusingAt<V[I], G, P, M, Words> } : Refusing<V, G, Words, PathGiven<G, P, M, V>>;
 
@@ -160,6 +162,14 @@ type RefusingBuild<I, G extends GrammarMap, P> = P extends keyof DefaultForms ? 
  * @typeParam P - the path.
  */
 export type StatedInput<I, T, G extends GrammarMap, P> = [I] extends [never] ? I : NoInfer<[I] extends [RefusingBuild<I, G, P>] ? T : RefusingBuild<I, G, P>>;
+
+/**
+ * What the builder of a plain name returns for an input `I`: the leaf `Leaf` with the text that `I` states, so that a slot can refuse it by name.
+ *
+ * @typeParam I - the input as inferred.
+ * @typeParam Leaf - the leaf the builder returns.
+ */
+export type StatedLeaf<I, Leaf> = Leaf extends LeafLiteral<infer Id, string> ? LeafLiteral<Id, I extends string ? I : I extends { readonly $value: infer Text extends string } ? Text : string> : Leaf;
 
 /**
  * A build function `F` of the path `P` as its callers see it: the same function, with {@link StatedInput} as its parameter.

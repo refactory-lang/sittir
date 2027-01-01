@@ -2892,6 +2892,10 @@ A reserved word is found by comparing `I` with a mirror of it (`Refusing`) that 
 
 `NoInfer` keeps the compiler from inferring `I` from `T` as well, where nothing is to be inferred. It walked all of `T` for that, and `Parameters<typeof build.file>` went over its limit.
 
+### `packages/types/src/vocabulary/input.ts::StatedLeaf`
+
+What the portable builder of a plain name returns: its leaf, with the text the caller wrote as its type. A slot that takes the leaf can then refuse it where its text is a reserved word. The builders don't check a leaf's text again when it is placed, so `callee: build.identifier('class')` would write `class()` in typescript, where `class` is a name after a dot.
+
 ### `packages/types/src/vocabulary/input.ts::StatedBuild`
 
 A portable build function as its callers see it. The generated module keeps its functions plain and puts this type on them where it exports them, for every path that takes a name somewhere. Nothing changes at run time. A function that is generic already, because its return type depends on the input, writes `StatedInput` itself.
@@ -2902,7 +2906,7 @@ The words a slot of a path refuses, in the form `RefuseNames` reads, for `build.
 
 ### `packages/types/src/vocabulary/input.ts::Refusing`
 
-The mirror of an input that `StatedInput` compares it with: the refusal where a text is one of `Words`, a list or a structure mirrored item by item, and `unknown` for everything else. The words come from the map by path and slot. A structure's path is its own `$path`, a short form of one, or what the slot decides for a structure without one. A structure that may have one of several paths isn't read, and neither is a built node, whose builder has checked its words.
+The mirror of an input that `StatedInput` compares it with: the refusal where a text is one of `Words`, a list or a structure mirrored item by item, and `unknown` for everything else. The words come from the map by path and slot. A structure's path is its own `$path`, a short form of one, or what the slot decides for a structure without one. A structure that may have one of several paths isn't read, and neither is a built node, whose builder has checked its words. A plain name's leaf is read for its text (`NameText`), since another place may refuse what its builder took.
 
 ### `packages/types/src/vocabulary/input.ts::WordsUnless`
 
@@ -2915,6 +2919,14 @@ What a builder returns that puts its node in a wrapper where the caller states o
 ### `packages/types/src/vocabulary/map.ts::NodesAt`
 
 The node type the grammar map records for path `P`, or `never` when the grammar has no `nodes` entry for it.
+
+### `packages/types/src/vocabulary/map.ts::NodeInput`
+
+The nodes a slot takes for a path: those the map records for it, and the leaf a builder returns. A leaf's builder gives a value of its own (`LeafLiteral`) and no node of the tree, so the two types don't fit each other. Only inputs have it. What a read returns is a node of the tree, and keeps the narrower type.
+
+### `packages/types/src/vocabulary/map.ts::LeafOf`
+
+The value a leaf's builder returns, for each leaf among the nodes `N`. A leaf is told by its `$text(): string`, which the node of a kind with slots doesn't have.
 
 ### `packages/types/src/vocabulary/map.ts::NodesOf`
 

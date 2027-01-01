@@ -16,10 +16,11 @@ declare const go: PortableSurface<GoAPI>;
 const plain = ts.build.identifier('a');
 const qualified = ts.build.identifier('A', 'B', 'C');
 expectTypeOf(plain.$type).toEqualTypeOf<Identifier.Bound['$type']>();
+expectTypeOf(plain.$text()).toEqualTypeOf<'a'>();
 expectTypeOf(qualified.$type).toEqualTypeOf<QualifiedIdentifier.Bound['$type']>();
 expectTypeOf(rs.build.identifier('crate', 'a').$type).toEqualTypeOf<RustQualifiedIdentifier.Bound['$type']>();
 expectTypeOf(go.build.identifier('a', 'B').$type).toEqualTypeOf<QualifiedType.Bound['$type']>();
-expectTypeOf(ts.build.identifier(...parts)).toEqualTypeOf<typeof plain | QualifiedIdentifier.Bound>();
+expectTypeOf(ts.build.identifier(...parts)).toEqualTypeOf<ReturnType<typeof ts.build.identifier.simple> | QualifiedIdentifier.Bound>();
 ts.build.identifier(plain, 'b');
 names.map((name) => ts.build.identifier(name));
 // @ts-expect-error a list that may be empty names nothing
