@@ -1,0 +1,22 @@
+diff --git a/packages/typescript/grammar.sittir.ts b/packages/typescript/grammar.sittir.ts
+index 3daaf7a1b..3509db000 100644
+--- a/packages/typescript/grammar.sittir.ts
++++ b/packages/typescript/grammar.sittir.ts
+@@ -644 +644 @@ export default grammar(enrich(base), wire({
+-		quotes: { style: preference('double') },
++		quotes: { style: preference('"') },
+@@ -769 +769,2 @@ export default grammar(enrich(base), wire({
+-			'string/variant': 'quotes/style',
++			'string/open:': 'quotes/style',
++			'string/close:': 'quotes/style',
+@@ -1028,4 +1029,6 @@ export default grammar(enrich(base), wire({
+-		string: [
+-			{ '0/2': token.immediate('"'), '1/2': token.immediate("'") },
+-			{ 0: variant('double'), 1: variant('single') }
+-		],
++		string: {
++			'0/0': () => field('open', '"'),
++			'1/0': () => field('open', "'"),
++			'0/2': () => field('close', token.immediate('"')),
++			'1/2': () => field('close', token.immediate("'"))
++		},
