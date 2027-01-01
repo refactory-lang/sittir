@@ -560,8 +560,18 @@ interface WitnessParsers {
 	readonly authored: TreeParser | undefined;
 }
 
-function needsSentinelWithin(rule: Rule<'evaluate'>, sentinels: ReadonlySet<string>): boolean {
-	return new RuleWalker<Rule<'evaluate'>>().find(rule, (node) => needsSentinel(node, sentinels)) !== undefined;
+function needsSentinelWithin({ rules, expands }: Derivation, name: string, sentinels: ReadonlySet<string>): boolean {
+	const reached = new Set([name]);
+	for (const reachedName of reached) {
+		const rule = rules[reachedName];
+		if (rule === undefined) continue;
+		const found = new RuleWalker<Rule<'evaluate'>>().find(rule, (node) => {
+			if (node.type === 'SYMBOL' && expands(node.name)) reached.add(node.name);
+			return needsSentinel(node, sentinels);
+		});
+		if (found !== undefined) return true;
+	}
+	return false;
 }
 
 function textJudgement(grammar: string, parsers: WitnessParsers, witness: OtherKindWitness): string | undefined {
@@ -633,7 +643,7 @@ function judgeNarrowingWitnesses(
 			if (!derivesForm(upstream, witness.kind, witness.form)) return `upstream '${witness.kind}' does not derive the witness form`;
 			if (authored.rules[witness.kind] === undefined) return `the grammar has no authored rule '${witness.kind}'`;
 			if (derivesForm(authored, witness.kind, witness.form)) {
-				if (parsers !== undefined && needsSentinelWithin(authored.rules[witness.kind]!, parsers.sentinels))
+				if (parsers !== undefined && needsSentinelWithin(authored, name, parsers.sentinels))
 					return textJudgement(grammar, parsers, witness);
 				return `the authored rule still derives the witness form through '${witness.kind}'`;
 			}

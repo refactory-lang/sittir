@@ -14,7 +14,8 @@ import type {
 	RefuseUndeclared,
 	RefusingArgument,
 	RefusingInput,
-	FoldBuilt
+	FoldBuilt,
+	NamesInParts
 } from '@sittir/types';
 import {
 	configArguments,
@@ -30,6 +31,8 @@ import {
 	restItems,
 	withOptions
 } from '@sittir/common/utils';
+import { resolveCommentSlot } from './comments.js';
+export { coerceToCommentArm1 } from './comments.js';
 import {
 	refusedWords0,
 	refusedWords4,
@@ -172,70 +175,74 @@ function _lexed_integer_literal_decimal(text: string): any {
 
 const _pattern_integer_literal_hex =
 	/^(?<radix_prefix>0x|0X)(?<content>(?:[0-9a-fA-F_]*[0-9a-fA-F]))(?<suffix>ul|uL|Ul|UL|lu|lU|Lu|LU|u|U|l|L)?$/su;
-function _lexed_integer_literal_hex(text: string): any {
+function _lexed_integer_literal_hex(text: string, options?: object): any {
 	const groups = _pattern_integer_literal_hex.exec(text)?.groups;
 	return groups === undefined
 		? undefined
-		: F.buildIntegerLiteralHex({
-				radixPrefix: groups.radix_prefix,
-				content: groups.content,
-				suffix: groups.suffix
-			} as never);
+		: F.buildIntegerLiteralHex(
+				{ content: groups.content, suffix: groups.suffix } as never,
+				{ radixPrefix: groups.radix_prefix, ...options } as never
+			);
 }
 
 const _pattern_integer_literal_binary =
 	/^(?<radix_prefix>0b|0B)(?<content>(?:[01_]*[01]))(?<suffix>ul|uL|Ul|UL|lu|lU|Lu|LU|u|U|l|L)?$/su;
-function _lexed_integer_literal_binary(text: string): any {
+function _lexed_integer_literal_binary(text: string, options?: object): any {
 	const groups = _pattern_integer_literal_binary.exec(text)?.groups;
 	return groups === undefined
 		? undefined
-		: F.buildIntegerLiteralBinary({
-				radixPrefix: groups.radix_prefix,
-				content: groups.content,
-				suffix: groups.suffix
-			} as never);
+		: F.buildIntegerLiteralBinary(
+				{ content: groups.content, suffix: groups.suffix } as never,
+				{ radixPrefix: groups.radix_prefix, ...options } as never
+			);
 }
 
-function _lexed_real_literal_point(text: string): any {
+function _lexed_real_literal_point(text: string, options?: object): any {
 	const groups = F._leafRe_buildRealLiteralPoint.exec(text)?.groups;
 	return groups === undefined
 		? undefined
-		: F.buildRealLiteralPoint({
-				integer: groups.integer,
-				fraction: groups.fraction,
-				marker: groups.marker,
-				exponentSign: groups.exponent_sign,
-				exponent: groups.exponent,
-				suffix: groups.suffix
-			} as never);
+		: F.buildRealLiteralPoint(
+				{
+					integer: groups.integer,
+					fraction: groups.fraction,
+					exponentSign: groups.exponent_sign,
+					exponent: groups.exponent,
+					suffix: groups.suffix
+				} as never,
+				{ marker: groups.marker, ...options } as never
+			);
 }
 
-function _lexed_real_literal_leading_point(text: string): any {
+function _lexed_real_literal_leading_point(text: string, options?: object): any {
 	const groups = F._leafRe_buildRealLiteralLeadingPoint.exec(text)?.groups;
 	return groups === undefined
 		? undefined
-		: F.buildRealLiteralLeadingPoint({
-				fraction: groups.fraction,
-				marker: groups.marker,
-				exponentSign: groups.exponent_sign,
-				exponent: groups.exponent,
-				suffix: groups.suffix
-			} as never);
+		: F.buildRealLiteralLeadingPoint(
+				{
+					fraction: groups.fraction,
+					exponentSign: groups.exponent_sign,
+					exponent: groups.exponent,
+					suffix: groups.suffix
+				} as never,
+				{ marker: groups.marker, ...options } as never
+			);
 }
 
 const _pattern_real_literal_scientific =
 	/^(?<integer>(?:(?:[0-9][0-9_]*[0-9]|[0-9])))(?<marker>e|E)(?<exponent_sign>-|\+)?(?<exponent>(?:[0-9][0-9_]*))(?<suffix>f|F|d|D|m|M)?$/su;
-function _lexed_real_literal_scientific(text: string): any {
+function _lexed_real_literal_scientific(text: string, options?: object): any {
 	const groups = _pattern_real_literal_scientific.exec(text)?.groups;
 	return groups === undefined
 		? undefined
-		: F.buildRealLiteralScientific({
-				integer: groups.integer,
-				marker: groups.marker,
-				exponentSign: groups.exponent_sign,
-				exponent: groups.exponent,
-				suffix: groups.suffix
-			} as never);
+		: F.buildRealLiteralScientific(
+				{
+					integer: groups.integer,
+					exponentSign: groups.exponent_sign,
+					exponent: groups.exponent,
+					suffix: groups.suffix
+				} as never,
+				{ marker: groups.marker, ...options } as never
+			);
 }
 
 const _pattern_real_literal_suffixed = /^(?<content>(?:(?:[0-9][0-9_]*[0-9]|[0-9])))(?<suffix>f|F|d|D|m|M)$/su;
@@ -11482,12 +11489,18 @@ export function coerceToBracketedArgumentList(...args: unknown[]): ReturnType<ty
 }
 
 export function coerceToAliasQualifiedName<const A extends [input: T.AliasQualifiedName.Loose]>(
-	...input: A & RefusingArgument<A, T.AliasQualifiedName.Loose>
+	...input: A & RefusingArgument<A, T.AliasQualifiedName.Loose | NamesInParts<'::', 2, 2>>
 ): ReturnType<typeof F.buildAliasQualifiedName>;
 
 export function coerceToAliasQualifiedName(
 	input: T.AliasQualifiedName.Loose
 ): ReturnType<typeof F.buildAliasQualifiedName> {
+	if (typeof input === 'string') {
+		const _at = input.lastIndexOf('::');
+		if (_at === -1) return _refuse(input, 'AliasQualifiedName', "a name with '::' in it");
+		const _left = input.slice(0, _at);
+		input = { qualifier: _left, name: input.slice(_at + 2) } as never;
+	}
 	if (!_isLooseConfig<T.AliasQualifiedName.LooseConfig>(input)) {
 		currentHandle()?.admitOwn?.(TSKindId.AliasQualifiedName, input);
 		return input as unknown as ReturnType<typeof F.buildAliasQualifiedName>;
@@ -11500,10 +11513,23 @@ export function coerceToAliasQualifiedName(
 }
 
 export function coerceToQualifiedName<const A extends [input: T.QualifiedName.Loose]>(
-	...input: A & RefusingArgument<A, T.QualifiedName.Loose>
+	...input: A & RefusingArgument<A, T.QualifiedName.Loose | NamesInParts<'.', 2, number>>
 ): ReturnType<typeof F.buildQualifiedName>;
 
 export function coerceToQualifiedName(input: T.QualifiedName.Loose): ReturnType<typeof F.buildQualifiedName> {
+	if (typeof input === 'string') {
+		const _at = input.lastIndexOf('.');
+		if (_at === -1) return _refuse(input, 'QualifiedName', "a name with '.' in it");
+		const _left = input.slice(0, _at);
+		input = {
+			qualifier: _left.includes('.')
+				? coerceToQualifiedName(_left)
+				: _left.includes('::')
+					? coerceToAliasQualifiedName(_left)
+					: _left,
+			name: input.slice(_at + 1)
+		} as never;
+	}
 	if (!_isLooseConfig<T.QualifiedName.LooseConfig>(input)) {
 		currentHandle()?.admitOwn?.(TSKindId.QualifiedName, input);
 		return input as unknown as ReturnType<typeof F.buildQualifiedName>;
@@ -14615,31 +14641,6 @@ export function coerceToShebangDirective(input: T.ShebangDirective.Loose): Retur
 	);
 }
 
-export function coerceToCommentArm1<const A extends [input: T.CommentArm1.Loose]>(
-	...input: A & RefusingArgument<A, T.CommentArm1.Loose>
-): ReturnType<typeof F.buildCommentArm1>;
-
-export function coerceToCommentArm1(input: T.CommentArm1.Loose): ReturnType<typeof F.buildCommentArm1> {
-	if (isNodeValue(input)) {
-		currentHandle()?.admitOwn?.(TSKindId.CommentArm1, input);
-		return input as unknown as ReturnType<typeof F.buildCommentArm1>;
-	}
-	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.CommentArm1))
-		currentHandle()?.admit?.(TSKindId.CommentArm1, [input], undefined, true);
-	return F.buildCommentArm1(
-		_resolve60(
-			configFieldOr(
-				input,
-				'content',
-				() =>
-					typeof input === 'string' ? spelledInterior(input, '//', '', F._slotRe_buildCommentArm1_content) : input,
-				TSKindId.CommentArm1
-			),
-			'CommentArm1.content'
-		)
-	);
-}
-
 export function coerceToCommentArm2<const A extends [input: T.CommentArm2.Loose]>(
 	...input: A & RefusingArgument<A, T.CommentArm2.Loose>
 ): ReturnType<typeof F.buildCommentArm2>;
@@ -15572,27 +15573,40 @@ export function coerceToIntegerLiteralHex<const I extends T.IntegerLiteralHex.Lo
 				content: true;
 			}
 		> &
-		RefuseUndeclared<I, T.IntegerLiteralHex.Loose>
+		RefuseUndeclared<I, T.IntegerLiteralHex.Loose>,
+	options?: T.IntegerLiteralHex.Options
 ): ReturnType<typeof F.buildIntegerLiteralHex>;
 
 export function coerceToIntegerLiteralHex(
-	input: T.IntegerLiteralHex.Loose
+	input: T.IntegerLiteralHex.Loose,
+	options?: T.IntegerLiteralHex.Options
 ): ReturnType<typeof F.buildIntegerLiteralHex> {
-	if (!_isLooseConfig<T.IntegerLiteralHex.LooseConfig>(input)) {
+	const _config: unknown = input;
+	if (_isConfig(_config)) {
+		const { radixPrefix: _own0 } = _config;
+		if (_own0 !== undefined && options?.radixPrefix !== undefined)
+			throw new TypeError('integer_literal_hex: radixPrefix given twice, in the options and in the config');
+		if (_own0 !== undefined)
+			options = { radixPrefix: _own0 === undefined ? options?.radixPrefix : _own0 } as typeof options;
+	}
+	if (!_isLooseConfig<T.IntegerLiteralHex.LooseConfig | string | NumberBeside<TSKindId> | bigint>(input)) {
 		currentHandle()?.admitOwn?.(TSKindId.IntegerLiteralHex, input);
 		return input as unknown as ReturnType<typeof F.buildIntegerLiteralHex>;
 	}
-	currentHandle()?.admit?.(TSKindId.IntegerLiteralHex, [input], undefined, true);
-	return F.buildIntegerLiteralHex({
-		radixPrefix: _resolve60(input.radixPrefix, 'IntegerLiteralHex.radixPrefix') as Admit<
-			NonNullable<T.IntegerLiteralHex['_radix_prefix']>
-		>,
-		content:
-			typeof input.content === 'number' || typeof input.content === 'bigint'
-				? numberText(16, '', input.content)
-				: _resolve60(input.content, 'IntegerLiteralHex.content'),
-		suffix: _resolve60(input.suffix, 'IntegerLiteralHex.suffix') as Admit<NonNullable<T.IntegerLiteralHex['_suffix']>>
-	});
+	const _cfg = (
+		typeof input === 'string' || typeof input === 'number' || typeof input === 'bigint' ? { content: input } : input
+	) as T.IntegerLiteralHex.LooseConfig;
+	currentHandle()?.admit?.(TSKindId.IntegerLiteralHex, [_cfg], undefined, true);
+	return F.buildIntegerLiteralHex(
+		{
+			content:
+				typeof _cfg.content === 'number' || typeof _cfg.content === 'bigint'
+					? numberText(16, '', _cfg.content)
+					: _resolve60(_cfg.content, 'IntegerLiteralHex.content'),
+			suffix: _resolve60(_cfg.suffix, 'IntegerLiteralHex.suffix') as Admit<NonNullable<T.IntegerLiteralHex['_suffix']>>
+		},
+		options
+	);
 }
 
 export function coerceToIntegerLiteralBinary<const I extends T.IntegerLiteralBinary.Loose>(
@@ -15604,29 +15618,42 @@ export function coerceToIntegerLiteralBinary<const I extends T.IntegerLiteralBin
 				content: true;
 			}
 		> &
-		RefuseUndeclared<I, T.IntegerLiteralBinary.Loose>
+		RefuseUndeclared<I, T.IntegerLiteralBinary.Loose>,
+	options?: T.IntegerLiteralBinary.Options
 ): ReturnType<typeof F.buildIntegerLiteralBinary>;
 
 export function coerceToIntegerLiteralBinary(
-	input: T.IntegerLiteralBinary.Loose
+	input: T.IntegerLiteralBinary.Loose,
+	options?: T.IntegerLiteralBinary.Options
 ): ReturnType<typeof F.buildIntegerLiteralBinary> {
-	if (!_isLooseConfig<T.IntegerLiteralBinary.LooseConfig>(input)) {
+	const _config: unknown = input;
+	if (_isConfig(_config)) {
+		const { radixPrefix: _own0 } = _config;
+		if (_own0 !== undefined && options?.radixPrefix !== undefined)
+			throw new TypeError('integer_literal_binary: radixPrefix given twice, in the options and in the config');
+		if (_own0 !== undefined)
+			options = { radixPrefix: _own0 === undefined ? options?.radixPrefix : _own0 } as typeof options;
+	}
+	if (!_isLooseConfig<T.IntegerLiteralBinary.LooseConfig | string | NumberBeside<TSKindId> | bigint>(input)) {
 		currentHandle()?.admitOwn?.(TSKindId.IntegerLiteralBinary, input);
 		return input as unknown as ReturnType<typeof F.buildIntegerLiteralBinary>;
 	}
-	currentHandle()?.admit?.(TSKindId.IntegerLiteralBinary, [input], undefined, true);
-	return F.buildIntegerLiteralBinary({
-		radixPrefix: _resolve60(input.radixPrefix, 'IntegerLiteralBinary.radixPrefix') as Admit<
-			NonNullable<T.IntegerLiteralBinary['_radix_prefix']>
-		>,
-		content:
-			typeof input.content === 'number' || typeof input.content === 'bigint'
-				? numberText(2, '', input.content)
-				: _resolve60(input.content, 'IntegerLiteralBinary.content'),
-		suffix: _resolve60(input.suffix, 'IntegerLiteralBinary.suffix') as Admit<
-			NonNullable<T.IntegerLiteralBinary['_suffix']>
-		>
-	});
+	const _cfg = (
+		typeof input === 'string' || typeof input === 'number' || typeof input === 'bigint' ? { content: input } : input
+	) as T.IntegerLiteralBinary.LooseConfig;
+	currentHandle()?.admit?.(TSKindId.IntegerLiteralBinary, [_cfg], undefined, true);
+	return F.buildIntegerLiteralBinary(
+		{
+			content:
+				typeof _cfg.content === 'number' || typeof _cfg.content === 'bigint'
+					? numberText(2, '', _cfg.content)
+					: _resolve60(_cfg.content, 'IntegerLiteralBinary.content'),
+			suffix: _resolve60(_cfg.suffix, 'IntegerLiteralBinary.suffix') as Admit<
+				NonNullable<T.IntegerLiteralBinary['_suffix']>
+			>
+		},
+		options
+	);
 }
 
 export function coerceToRealLiteralPoint<const I extends T.RealLiteralPoint.Loose>(
@@ -15640,40 +15667,53 @@ export function coerceToRealLiteralPoint<const I extends T.RealLiteralPoint.Loos
 				exponent: true;
 			}
 		> &
-		RefuseUndeclared<I, T.RealLiteralPoint.Loose>
+		RefuseUndeclared<I, T.RealLiteralPoint.Loose>,
+	options?: T.RealLiteralPoint.Options
 ): ReturnType<typeof F.buildRealLiteralPoint>;
 
-export function coerceToRealLiteralPoint(input: T.RealLiteralPoint.Loose): ReturnType<typeof F.buildRealLiteralPoint> {
+export function coerceToRealLiteralPoint(
+	input: T.RealLiteralPoint.Loose,
+	options?: T.RealLiteralPoint.Options
+): ReturnType<typeof F.buildRealLiteralPoint> {
+	const _config: unknown = input;
+	if (_isConfig(_config)) {
+		const { marker: _own0 } = _config;
+		if (_own0 !== undefined && options?.marker !== undefined)
+			throw new TypeError('real_literal_point: marker given twice, in the options and in the config');
+		if (_own0 !== undefined) options = { marker: _own0 === undefined ? options?.marker : _own0 } as typeof options;
+	}
 	if (!_isLooseConfig<T.RealLiteralPoint.LooseConfig | string | NumberBeside<TSKindId>>(input)) {
 		currentHandle()?.admitOwn?.(TSKindId.RealLiteralPoint, input);
 		return input as unknown as ReturnType<typeof F.buildRealLiteralPoint>;
 	}
 	if (typeof input === 'string' || typeof input === 'number' || typeof input === 'bigint')
 		return (
-			_lexed_real_literal_point(numberText('float', '.0', input)) ??
+			_lexed_real_literal_point(numberText('float', '.0', input), options) ??
 			_refuse(input, 'RealLiteralPoint', 'the text of its kind')
 		);
 	const _cfg = input as T.RealLiteralPoint.LooseConfig;
 	currentHandle()?.admit?.(TSKindId.RealLiteralPoint, [_cfg], undefined, true);
-	return F.buildRealLiteralPoint({
-		integer:
-			typeof _cfg.integer === 'number' || typeof _cfg.integer === 'bigint'
-				? numberText(10, '', _cfg.integer)
-				: _resolve60(_cfg.integer, 'RealLiteralPoint.integer'),
-		fraction:
-			typeof _cfg.fraction === 'number' || typeof _cfg.fraction === 'bigint'
-				? numberText(10, '', _cfg.fraction)
-				: _resolve60(_cfg.fraction, 'RealLiteralPoint.fraction'),
-		marker: _resolve60(_cfg.marker, 'RealLiteralPoint.marker') as Admit<NonNullable<T.RealLiteralPoint['_marker']>>,
-		exponentSign: _resolve60(_cfg.exponentSign, 'RealLiteralPoint.exponentSign') as Admit<
-			NonNullable<T.RealLiteralPoint['_exponent_sign']>
-		>,
-		exponent:
-			typeof _cfg.exponent === 'number' || typeof _cfg.exponent === 'bigint'
-				? numberText(10, '', _cfg.exponent)
-				: _resolve60(_cfg.exponent, 'RealLiteralPoint.exponent'),
-		suffix: _resolve60(_cfg.suffix, 'RealLiteralPoint.suffix') as Admit<NonNullable<T.RealLiteralPoint['_suffix']>>
-	});
+	return F.buildRealLiteralPoint(
+		{
+			integer:
+				typeof _cfg.integer === 'number' || typeof _cfg.integer === 'bigint'
+					? numberText(10, '', _cfg.integer)
+					: _resolve60(_cfg.integer, 'RealLiteralPoint.integer'),
+			fraction:
+				typeof _cfg.fraction === 'number' || typeof _cfg.fraction === 'bigint'
+					? numberText(10, '', _cfg.fraction)
+					: _resolve60(_cfg.fraction, 'RealLiteralPoint.fraction'),
+			exponentSign: _resolve60(_cfg.exponentSign, 'RealLiteralPoint.exponentSign') as Admit<
+				NonNullable<T.RealLiteralPoint['_exponent_sign']>
+			>,
+			exponent:
+				typeof _cfg.exponent === 'number' || typeof _cfg.exponent === 'bigint'
+					? numberText(10, '', _cfg.exponent)
+					: _resolve60(_cfg.exponent, 'RealLiteralPoint.exponent'),
+			suffix: _resolve60(_cfg.suffix, 'RealLiteralPoint.suffix') as Admit<NonNullable<T.RealLiteralPoint['_suffix']>>
+		},
+		options
+	);
 }
 
 export function coerceToRealLiteralLeadingPoint<const I extends T.RealLiteralLeadingPoint.Loose>(
@@ -15686,42 +15726,51 @@ export function coerceToRealLiteralLeadingPoint<const I extends T.RealLiteralLea
 				exponent: true;
 			}
 		> &
-		RefuseUndeclared<I, T.RealLiteralLeadingPoint.Loose>
+		RefuseUndeclared<I, T.RealLiteralLeadingPoint.Loose>,
+	options?: T.RealLiteralLeadingPoint.Options
 ): ReturnType<typeof F.buildRealLiteralLeadingPoint>;
 
 export function coerceToRealLiteralLeadingPoint(
-	input: T.RealLiteralLeadingPoint.Loose
+	input: T.RealLiteralLeadingPoint.Loose,
+	options?: T.RealLiteralLeadingPoint.Options
 ): ReturnType<typeof F.buildRealLiteralLeadingPoint> {
+	const _config: unknown = input;
+	if (_isConfig(_config)) {
+		const { marker: _own0 } = _config;
+		if (_own0 !== undefined && options?.marker !== undefined)
+			throw new TypeError('real_literal_leading_point: marker given twice, in the options and in the config');
+		if (_own0 !== undefined) options = { marker: _own0 === undefined ? options?.marker : _own0 } as typeof options;
+	}
 	if (!_isLooseConfig<T.RealLiteralLeadingPoint.LooseConfig | string | NumberBeside<TSKindId>>(input)) {
 		currentHandle()?.admitOwn?.(TSKindId.RealLiteralLeadingPoint, input);
 		return input as unknown as ReturnType<typeof F.buildRealLiteralLeadingPoint>;
 	}
 	if (typeof input === 'string' || typeof input === 'number' || typeof input === 'bigint')
 		return (
-			_lexed_real_literal_leading_point(numberText('float', '', input)) ??
+			_lexed_real_literal_leading_point(numberText('float', '', input), options) ??
 			_refuse(input, 'RealLiteralLeadingPoint', 'the text of its kind')
 		);
 	const _cfg = input as T.RealLiteralLeadingPoint.LooseConfig;
 	currentHandle()?.admit?.(TSKindId.RealLiteralLeadingPoint, [_cfg], undefined, true);
-	return F.buildRealLiteralLeadingPoint({
-		fraction:
-			typeof _cfg.fraction === 'number' || typeof _cfg.fraction === 'bigint'
-				? numberText(10, '', _cfg.fraction)
-				: _resolve60(_cfg.fraction, 'RealLiteralLeadingPoint.fraction'),
-		marker: _resolve60(_cfg.marker, 'RealLiteralLeadingPoint.marker') as Admit<
-			NonNullable<T.RealLiteralLeadingPoint['_marker']>
-		>,
-		exponentSign: _resolve60(_cfg.exponentSign, 'RealLiteralLeadingPoint.exponentSign') as Admit<
-			NonNullable<T.RealLiteralLeadingPoint['_exponent_sign']>
-		>,
-		exponent:
-			typeof _cfg.exponent === 'number' || typeof _cfg.exponent === 'bigint'
-				? numberText(10, '', _cfg.exponent)
-				: _resolve60(_cfg.exponent, 'RealLiteralLeadingPoint.exponent'),
-		suffix: _resolve60(_cfg.suffix, 'RealLiteralLeadingPoint.suffix') as Admit<
-			NonNullable<T.RealLiteralLeadingPoint['_suffix']>
-		>
-	});
+	return F.buildRealLiteralLeadingPoint(
+		{
+			fraction:
+				typeof _cfg.fraction === 'number' || typeof _cfg.fraction === 'bigint'
+					? numberText(10, '', _cfg.fraction)
+					: _resolve60(_cfg.fraction, 'RealLiteralLeadingPoint.fraction'),
+			exponentSign: _resolve60(_cfg.exponentSign, 'RealLiteralLeadingPoint.exponentSign') as Admit<
+				NonNullable<T.RealLiteralLeadingPoint['_exponent_sign']>
+			>,
+			exponent:
+				typeof _cfg.exponent === 'number' || typeof _cfg.exponent === 'bigint'
+					? numberText(10, '', _cfg.exponent)
+					: _resolve60(_cfg.exponent, 'RealLiteralLeadingPoint.exponent'),
+			suffix: _resolve60(_cfg.suffix, 'RealLiteralLeadingPoint.suffix') as Admit<
+				NonNullable<T.RealLiteralLeadingPoint['_suffix']>
+			>
+		},
+		options
+	);
 }
 
 export function coerceToRealLiteralScientific<const I extends T.RealLiteralScientific.Loose>(
@@ -15734,42 +15783,51 @@ export function coerceToRealLiteralScientific<const I extends T.RealLiteralScien
 				exponent: true;
 			}
 		> &
-		RefuseUndeclared<I, T.RealLiteralScientific.Loose>
+		RefuseUndeclared<I, T.RealLiteralScientific.Loose>,
+	options?: T.RealLiteralScientific.Options
 ): ReturnType<typeof F.buildRealLiteralScientific>;
 
 export function coerceToRealLiteralScientific(
-	input: T.RealLiteralScientific.Loose
+	input: T.RealLiteralScientific.Loose,
+	options?: T.RealLiteralScientific.Options
 ): ReturnType<typeof F.buildRealLiteralScientific> {
+	const _config: unknown = input;
+	if (_isConfig(_config)) {
+		const { marker: _own0 } = _config;
+		if (_own0 !== undefined && options?.marker !== undefined)
+			throw new TypeError('real_literal_scientific: marker given twice, in the options and in the config');
+		if (_own0 !== undefined) options = { marker: _own0 === undefined ? options?.marker : _own0 } as typeof options;
+	}
 	if (!_isLooseConfig<T.RealLiteralScientific.LooseConfig | string | NumberBeside<TSKindId>>(input)) {
 		currentHandle()?.admitOwn?.(TSKindId.RealLiteralScientific, input);
 		return input as unknown as ReturnType<typeof F.buildRealLiteralScientific>;
 	}
 	if (typeof input === 'string' || typeof input === 'number' || typeof input === 'bigint')
 		return (
-			_lexed_real_literal_scientific(numberText('float', 'e0', input)) ??
+			_lexed_real_literal_scientific(numberText('float', 'e0', input), options) ??
 			_refuse(input, 'RealLiteralScientific', 'the text of its kind')
 		);
 	const _cfg = input as T.RealLiteralScientific.LooseConfig;
 	currentHandle()?.admit?.(TSKindId.RealLiteralScientific, [_cfg], undefined, true);
-	return F.buildRealLiteralScientific({
-		integer:
-			typeof _cfg.integer === 'number' || typeof _cfg.integer === 'bigint'
-				? numberText(10, '', _cfg.integer)
-				: _resolve60(_cfg.integer, 'RealLiteralScientific.integer'),
-		marker: _resolve60(_cfg.marker, 'RealLiteralScientific.marker') as Admit<
-			NonNullable<T.RealLiteralScientific['_marker']>
-		>,
-		exponentSign: _resolve60(_cfg.exponentSign, 'RealLiteralScientific.exponentSign') as Admit<
-			NonNullable<T.RealLiteralScientific['_exponent_sign']>
-		>,
-		exponent:
-			typeof _cfg.exponent === 'number' || typeof _cfg.exponent === 'bigint'
-				? numberText(10, '', _cfg.exponent)
-				: _resolve60(_cfg.exponent, 'RealLiteralScientific.exponent'),
-		suffix: _resolve60(_cfg.suffix, 'RealLiteralScientific.suffix') as Admit<
-			NonNullable<T.RealLiteralScientific['_suffix']>
-		>
-	});
+	return F.buildRealLiteralScientific(
+		{
+			integer:
+				typeof _cfg.integer === 'number' || typeof _cfg.integer === 'bigint'
+					? numberText(10, '', _cfg.integer)
+					: _resolve60(_cfg.integer, 'RealLiteralScientific.integer'),
+			exponentSign: _resolve60(_cfg.exponentSign, 'RealLiteralScientific.exponentSign') as Admit<
+				NonNullable<T.RealLiteralScientific['_exponent_sign']>
+			>,
+			exponent:
+				typeof _cfg.exponent === 'number' || typeof _cfg.exponent === 'bigint'
+					? numberText(10, '', _cfg.exponent)
+					: _resolve60(_cfg.exponent, 'RealLiteralScientific.exponent'),
+			suffix: _resolve60(_cfg.suffix, 'RealLiteralScientific.suffix') as Admit<
+				NonNullable<T.RealLiteralScientific['_suffix']>
+			>
+		},
+		options
+	);
 }
 
 export function coerceToRealLiteralSuffixed<const I extends T.RealLiteralSuffixed.Loose>(
@@ -18809,13 +18867,6 @@ export function resolveSlot(kind: number, slot: string, value: unknown): unknown
 					return _resolve60(value, where);
 			}
 			break;
-		case TSKindId.CommentArm1:
-			where = 'CommentArm1.' + slot;
-			switch (slot) {
-				case 'content':
-					return _resolve60(value, where);
-			}
-			break;
 		case TSKindId.CommentArm2:
 			where = 'CommentArm2.' + slot;
 			switch (slot) {
@@ -19100,25 +19151,23 @@ export function resolveSlot(kind: number, slot: string, value: unknown): unknown
 		case TSKindId.IntegerLiteralHex:
 			where = 'IntegerLiteralHex.' + slot;
 			switch (slot) {
-				case 'radixPrefix':
-				case 'suffix':
-					return _resolve60(value, where);
 				case 'content':
 					return typeof value === 'number' || typeof value === 'bigint'
 						? numberText(16, '', value)
 						: _resolve60(value, where);
+				case 'suffix':
+					return _resolve60(value, where);
 			}
 			break;
 		case TSKindId.IntegerLiteralBinary:
 			where = 'IntegerLiteralBinary.' + slot;
 			switch (slot) {
-				case 'radixPrefix':
-				case 'suffix':
-					return _resolve60(value, where);
 				case 'content':
 					return typeof value === 'number' || typeof value === 'bigint'
 						? numberText(2, '', value)
 						: _resolve60(value, where);
+				case 'suffix':
+					return _resolve60(value, where);
 			}
 			break;
 		case TSKindId.RealLiteralPoint:
@@ -19130,7 +19179,6 @@ export function resolveSlot(kind: number, slot: string, value: unknown): unknown
 					return typeof value === 'number' || typeof value === 'bigint'
 						? numberText(10, '', value)
 						: _resolve60(value, where);
-				case 'marker':
 				case 'exponentSign':
 				case 'suffix':
 					return _resolve60(value, where);
@@ -19144,7 +19192,6 @@ export function resolveSlot(kind: number, slot: string, value: unknown): unknown
 					return typeof value === 'number' || typeof value === 'bigint'
 						? numberText(10, '', value)
 						: _resolve60(value, where);
-				case 'marker':
 				case 'exponentSign':
 				case 'suffix':
 					return _resolve60(value, where);
@@ -19158,7 +19205,6 @@ export function resolveSlot(kind: number, slot: string, value: unknown): unknown
 					return typeof value === 'number' || typeof value === 'bigint'
 						? numberText(10, '', value)
 						: _resolve60(value, where);
-				case 'marker':
 				case 'exponentSign':
 				case 'suffix':
 					return _resolve60(value, where);
@@ -19520,5 +19566,5 @@ export function resolveSlot(kind: number, slot: string, value: unknown): unknown
 			}
 			break;
 	}
-	return value;
+	return resolveCommentSlot(kind, slot, value);
 }

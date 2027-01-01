@@ -1951,7 +1951,7 @@ The refusal may be stricter than the run-time check needs: its message says that
 
 ### `packages/codegen/src/compiler/link.ts::withoutReferences`
 
-The grammar with everything that needs a named external gone from its rules (`dsl/primitives/role.ts::needsSentinel`), and every other reference to one, applied to the zero-width externals before link reads any rule. A sequence that needs a `sentinel` goes whole, so none of its other tokens reaches the model. A sequence that holds a `lookahead` loses that reference only, since a parse does reach it. A rule, sequence or choice a removal empties goes with it, and a choice that loses an arm that could match nothing becomes optional: a repetition, an optional, or an arm of `lookahead` references alone, which the scanner emits over no text. An arm that needs a `sentinel` leaves no such match, since no parse takes it. A choice arm that a removal leaves as one symbol, where another arm of the choice is a supertype that holds that symbol (`supertypeHolds`), goes: it differed from the supertype's member only by a zero-width external, and the supertype arm reads it, so the slot holds the supertype alone; a rule left with nothing is refused. A rule that held none of them is returned as the same object, so a grammar without sentinels is untouched.
+The grammar with everything that needs a named external gone from its rules (`dsl/primitives/role.ts::needsSentinel`), and every other reference to one, applied to the zero-width externals before link reads any rule. A sequence that needs a `sentinel` goes whole, so none of its other tokens reaches the model. A sequence that holds a `lookahead` loses that reference only, since a parse does reach it. A rule, sequence or choice a removal empties goes with it, and a choice that loses an arm that could match nothing becomes optional: a repetition, an optional, or an arm of `lookahead` references alone, which the scanner emits over no text. An arm that needs a `sentinel` leaves no such match, since no parse takes it. A choice arm that a removal leaves as one symbol, where another arm of the choice is a supertype that holds that symbol (`supertypeHolds`), goes: it differed from the supertype's member only by a zero-width external, and the supertype arm reads it, so the slot holds the supertype alone; a rule left with nothing is refused. The references are collected from what is left, so a kind that also stands in an arm no parse reaches still counts as held once, and keeps the variant parent that rests on that. A rule that held none of them is returned as the same object, so a grammar without sentinels is untouched.
 
 ### `packages/codegen/src/compiler/link.ts::buildExternalRolesMap`
 
@@ -7665,6 +7665,10 @@ One pattern with flags in the evaluated grammar: the rule that holds it (`ownerK
 ### `packages/codegen/src/compiler/compile.ts::carryingRecords`
 
 Runs a node map's completion. A refusal raised there keeps the grammar's records on the error (`EmitHaltedError.records`) and names the grammar, so the CLI writes `grammar-diagnostics.json` before it fails.
+
+### `packages/codegen/src/compiler/compile.ts::withOwnModel`
+
+The compilation with a new node map, assembled again from its evaluated grammar. `generate.ts::generate` asks for it when the compilation it is given already carries the claims of an earlier run, whose bindings may have been others; everything the emitters keep per node map starts afresh with it. The grammar isn't evaluated again, and its diagnostics stay.
 
 ### `packages/codegen/src/compiler/compile.ts::completeNodeMap`
 

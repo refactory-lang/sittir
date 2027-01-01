@@ -107,6 +107,7 @@ export function stubScannerSource(grammar: string): string {
 }
 
 function checkTrackedScannerCopies(pkg: GrammarPackage, upstreamDir: string): void {
+	if (upstreamScannerDirOf(upstreamDir, pkg.name) === undefined) return;
 	const upstream = upstreamPackage(pkg.name);
 	for (const file of TRACKED_SCANNER_COPIES) {
 		const copy = join(pkg.dir, file);
@@ -133,7 +134,8 @@ function copyExternalScannerSources(pkg: GrammarPackage, parserName: string, out
 	const baseSrc = upstreamScannerDirOf(basePkgPath, grammar);
 	mkdirSync(targetSrc, { recursive: true });
 	if (baseSrc === undefined) {
-		writeFileIfChanged(join(targetSrc, 'scanner.c'), stubScannerSource(parserName));
+		const ownScanner = join(pkg.dir, 'scanner.c');
+		writeFileIfChanged(join(targetSrc, 'scanner.c'), existsSync(ownScanner) ? readFileSync(ownScanner) : stubScannerSource(parserName));
 		return;
 	}
 	for (const file of readdirSync(baseSrc)) {

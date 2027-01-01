@@ -18,7 +18,8 @@ import type {
 	WithSpelling,
 	FoldItems,
 	FoldGiven,
-	FoldBuilt
+	FoldBuilt,
+	NamesInParts
 } from '@sittir/types';
 import {
 	configArguments,
@@ -34,6 +35,8 @@ import {
 	restItems,
 	withOptions
 } from '@sittir/common/utils';
+import { resolveCommentSlot } from './comments.js';
+export { coerceToCommentLine } from './comments.js';
 import { refusedWords0, refusedWords1, refusedWords2 } from '../refused-words.js';
 function _refuse(v: unknown, where: string, takes: string): never {
 	throw new Error(`${where}: takes ${takes}, not ${typeof v === 'string' ? JSON.stringify(v) : describeValue(v)}`);
@@ -3300,7 +3303,7 @@ function _resolve_argument_list(v: unknown, where: string): any {
 	return _refuse(v, where, 'argument_list');
 }
 
-function _resolve29(v: unknown, where: string): Admit<NonNullable<T.CommentLine['_content']>>;
+function _resolve29(v: unknown, where: string): Admit<NonNullable<T.CommentBlock['_content']>>;
 function _resolve29(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
@@ -7391,10 +7394,16 @@ export function coerceToBinaryExpression(input: T.BinaryExpression.Loose): Retur
 }
 
 export function coerceToQualifiedType<const A extends [input: T.QualifiedType.Loose]>(
-	...input: A & RefusingArgument<A, T.QualifiedType.Loose>
+	...input: A & RefusingArgument<A, T.QualifiedType.Loose | NamesInParts<'.', 2, 2>>
 ): ReturnType<typeof F.buildQualifiedType>;
 
 export function coerceToQualifiedType(input: T.QualifiedType.Loose): ReturnType<typeof F.buildQualifiedType> {
+	if (typeof input === 'string') {
+		const _at = input.lastIndexOf('.');
+		if (_at === -1) return _refuse(input, 'QualifiedType', "a name with '.' in it");
+		const _left = input.slice(0, _at);
+		input = { qualifier: _left, name: input.slice(_at + 1) } as never;
+	}
 	if (!_isLooseConfig<T.QualifiedType.LooseConfig>(input)) {
 		currentHandle()?.admitOwn?.(TSKindId.QualifiedType, input);
 		return input as unknown as ReturnType<typeof F.buildQualifiedType>;
@@ -8371,31 +8380,6 @@ export function coerceToChannelTypeReceiveOnly(
 		_resolve_type(
 			configFieldOr(input, 'element', () => input, TSKindId.ChannelTypeReceiveOnly),
 			'ChannelTypeReceiveOnly.element'
-		)
-	);
-}
-
-export function coerceToCommentLine<const A extends [input: T.CommentLine.Loose]>(
-	...input: A & RefusingArgument<A, T.CommentLine.Loose>
-): ReturnType<typeof F.buildCommentLine>;
-
-export function coerceToCommentLine(input: T.CommentLine.Loose): ReturnType<typeof F.buildCommentLine> {
-	if (isNodeValue(input)) {
-		currentHandle()?.admitOwn?.(TSKindId.CommentLine, input);
-		return input as unknown as ReturnType<typeof F.buildCommentLine>;
-	}
-	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.CommentLine))
-		currentHandle()?.admit?.(TSKindId.CommentLine, [input], undefined, true);
-	return F.buildCommentLine(
-		_resolve29(
-			configFieldOr(
-				input,
-				'content',
-				() =>
-					typeof input === 'string' ? spelledInterior(input, '//', '', F._slotRe_buildCommentLine_content) : input,
-				TSKindId.CommentLine
-			),
-			'CommentLine.content'
 		)
 	);
 }
@@ -11352,13 +11336,6 @@ export function resolveSlot(kind: number, slot: string, value: unknown): unknown
 					return _resolve_type(value, where);
 			}
 			break;
-		case TSKindId.CommentLine:
-			where = 'CommentLine.' + slot;
-			switch (slot) {
-				case 'content':
-					return _resolve29(value, where);
-			}
-			break;
 		case TSKindId.CommentBlock:
 			where = 'CommentBlock.' + slot;
 			switch (slot) {
@@ -11800,5 +11777,5 @@ export function resolveSlot(kind: number, slot: string, value: unknown): unknown
 			}
 			break;
 	}
-	return value;
+	return resolveCommentSlot(kind, slot, value);
 }

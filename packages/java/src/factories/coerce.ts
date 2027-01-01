@@ -15,7 +15,8 @@ import type {
 	RefusingArgument,
 	RefusingInput,
 	FoldGiven,
-	FoldBuilt
+	FoldBuilt,
+	NamesInParts
 } from '@sittir/types';
 import {
 	configArguments,
@@ -8041,10 +8042,19 @@ export function coerceToConstructorBody(...input: T.ConstructorBody.LooseArgs): 
 }
 
 export function coerceToScopedIdentifier<const A extends [input: T.ScopedIdentifier.Loose]>(
-	...input: A & RefusingArgument<A, T.ScopedIdentifier.Loose>
+	...input: A & RefusingArgument<A, T.ScopedIdentifier.Loose | NamesInParts<'.', 2, number>>
 ): ReturnType<typeof F.buildScopedIdentifier>;
 
 export function coerceToScopedIdentifier(input: T.ScopedIdentifier.Loose): ReturnType<typeof F.buildScopedIdentifier> {
+	if (typeof input === 'string') {
+		const _at = input.lastIndexOf('.');
+		if (_at === -1) return _refuse(input, 'ScopedIdentifier', "a name with '.' in it");
+		const _left = input.slice(0, _at);
+		input = {
+			qualifier: _left.includes('.') ? coerceToScopedIdentifier(_left) : _left,
+			name: input.slice(_at + 1)
+		} as never;
+	}
 	if (!_isLooseConfig<T.ScopedIdentifier.LooseConfig>(input)) {
 		currentHandle()?.admitOwn?.(TSKindId.ScopedIdentifier, input);
 		return input as unknown as ReturnType<typeof F.buildScopedIdentifier>;
@@ -8359,12 +8369,21 @@ export function coerceToAnnotatedType(input: T.AnnotatedType.Loose): T.Annotated
 }
 
 export function coerceToScopedTypeIdentifier<const A extends [input: T.ScopedTypeIdentifier.Loose]>(
-	...input: A & RefusingArgument<A, T.ScopedTypeIdentifier.Loose>
+	...input: A & RefusingArgument<A, T.ScopedTypeIdentifier.Loose | NamesInParts<'.', 2, number>>
 ): ReturnType<typeof F.buildScopedTypeIdentifier>;
 
 export function coerceToScopedTypeIdentifier(
 	input: T.ScopedTypeIdentifier.Loose
 ): ReturnType<typeof F.buildScopedTypeIdentifier> {
+	if (typeof input === 'string') {
+		const _at = input.lastIndexOf('.');
+		if (_at === -1) return _refuse(input, 'ScopedTypeIdentifier', "a name with '.' in it");
+		const _left = input.slice(0, _at);
+		input = {
+			qualifier: _left.includes('.') ? coerceToScopedTypeIdentifier(_left) : _left,
+			name: input.slice(_at + 1)
+		} as never;
+	}
 	if (!_isLooseConfig<T.ScopedTypeIdentifier.LooseConfig>(input)) {
 		currentHandle()?.admitOwn?.(TSKindId.ScopedTypeIdentifier, input);
 		return input as unknown as ReturnType<typeof F.buildScopedTypeIdentifier>;

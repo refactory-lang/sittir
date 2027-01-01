@@ -171,14 +171,8 @@ import {
 	_slotRe_buildIntegerLiteralBinary_suffix,
 	_slotRe_buildRealLiteralPoint_integer,
 	_slotRe_buildRealLiteralPoint_fraction,
-	_slotRe_buildRealLiteralPoint_marker,
-	_slotRe_buildRealLiteralPoint_exponent_sign,
-	_slotRe_buildRealLiteralPoint_exponent,
 	_slotRe_buildRealLiteralPoint_suffix,
 	_slotRe_buildRealLiteralLeadingPoint_fraction,
-	_slotRe_buildRealLiteralLeadingPoint_marker,
-	_slotRe_buildRealLiteralLeadingPoint_exponent_sign,
-	_slotRe_buildRealLiteralLeadingPoint_exponent,
 	_slotRe_buildRealLiteralLeadingPoint_suffix,
 	_slotRe_buildRealLiteralScientific_integer,
 	_slotRe_buildRealLiteralScientific_marker,
@@ -19925,10 +19919,11 @@ function withIntegerLiteralDecimal(node: object, setter: string, args: readonly 
 
 function buildIntegerLiteralHex$patch(
 	source: object,
-	config: WidenSlots<T.IntegerLiteralHex.Config, { content: NumberBeside<TSKindId> | bigint }>
+	config: WidenSlots<T.IntegerLiteralHex.Config, { content: NumberBeside<TSKindId> | bigint }>,
+	options?: T.IntegerLiteralHex.Options
 ): T.IntegerLiteralHex.Bound {
 	currentHandle()?.admit?.(TSKindId.IntegerLiteralHex, [config]);
-	const { _radix_prefix, _content, _suffix } = D.buildIntegerLiteralHex$data(config);
+	const { _radix_prefix, _content, _suffix } = D.buildIntegerLiteralHex$data(config, options);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'integer_literal_hex', { radixPrefix: _radix_prefix, content: _content, suffix: _suffix });
@@ -19943,39 +19938,28 @@ function buildIntegerLiteralHex$patch(
 function buildIntegerLiteralHex$set(
 	source: object,
 	...[slot, input]:
-		| ['radixPrefix', Partial<T.IntegerLiteralHex.Config>]
 		| ['content', Partial<T.IntegerLiteralHex.Config>]
 		| ['suffix', Partial<T.IntegerLiteralHex.Config>]
+		| ['radixPrefix', T.IntegerLiteralHex.Options]
 ): T.IntegerLiteralHex.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
-			case 'radixPrefix':
 			case 'content':
 			case 'suffix':
-				return buildIntegerLiteralHex$patch(source, { ...(inputs.config as T.IntegerLiteralHex.Config), ...input });
+				return buildIntegerLiteralHex$patch(
+					source,
+					{ ...(inputs.config as T.IntegerLiteralHex.Config), ...input },
+					inputs.options as T.IntegerLiteralHex.Options
+				);
+			case 'radixPrefix':
+				return buildIntegerLiteralHex$patch(source, inputs.config as T.IntegerLiteralHex.Config, {
+					...(inputs.options as T.IntegerLiteralHex.Options),
+					...input
+				});
 		}
 	}
 	switch (slot) {
-		case 'radixPrefix': {
-			const config = input;
-			const _radix_prefix = config.radixPrefix;
-			if (typeof _radix_prefix !== 'string')
-				throw new Error(`integer_literal_hex.radix_prefix: text must be a string: ${describeValue(_radix_prefix)}`);
-			if (!_slotRe_buildIntegerLiteralHex_radix_prefix.test(_radix_prefix))
-				throw new Error(
-					`integer_literal_hex.radix_prefix: text does not match pattern: ${describeValue(_radix_prefix)}`
-				);
-			return setSlot(
-				source,
-				TSKindId.IntegerLiteralHex as const,
-				'integer_literal_hex',
-				0,
-				'radixPrefix',
-				'_radix_prefix',
-				_radix_prefix
-			) as unknown as T.IntegerLiteralHex.Bound;
-		}
 		case 'content': {
 			const config = input;
 			const _content = numberText(16, '', config.content);
@@ -20010,14 +19994,33 @@ function buildIntegerLiteralHex$set(
 				_suffix
 			) as unknown as T.IntegerLiteralHex.Bound;
 		}
+		case 'radixPrefix': {
+			const options = input;
+			const _radix_prefix = options?.radixPrefix ?? '0x';
+			if (_radix_prefix !== undefined && typeof _radix_prefix !== 'string')
+				throw new Error(`integer_literal_hex.radix_prefix: text must be a string: ${describeValue(_radix_prefix)}`);
+			if (_radix_prefix !== undefined && !_slotRe_buildIntegerLiteralHex_radix_prefix.test(_radix_prefix))
+				throw new Error(
+					`integer_literal_hex.radix_prefix: text does not match pattern: ${describeValue(_radix_prefix)}`
+				);
+			return setSlot(
+				source,
+				TSKindId.IntegerLiteralHex as const,
+				'integer_literal_hex',
+				0,
+				'radixPrefix',
+				'_radix_prefix',
+				_radix_prefix
+			) as unknown as T.IntegerLiteralHex.Bound;
+		}
 	}
 }
 function withIntegerLiteralHex(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'radixPrefix':
-			return applySetter(args, (value: Admit<'0x' | '0X'>) =>
-				rebuilt(node, handle, () => buildIntegerLiteralHex$set(node, 'radixPrefix', { radixPrefix: value }))
+			return applySetter(args, (spelling: '0x' | '0X') =>
+				rebuilt(node, handle, () => buildIntegerLiteralHex$set(node, 'radixPrefix', { radixPrefix: spelling }))
 			);
 		case 'content':
 			return applySetter(args, (value: Admit<string | NumberBeside<TSKindId> | bigint>) =>
@@ -20035,10 +20038,11 @@ function withIntegerLiteralHex(node: object, setter: string, args: readonly unkn
 
 function buildIntegerLiteralBinary$patch(
 	source: object,
-	config: WidenSlots<T.IntegerLiteralBinary.Config, { content: NumberBeside<TSKindId> | bigint }>
+	config: WidenSlots<T.IntegerLiteralBinary.Config, { content: NumberBeside<TSKindId> | bigint }>,
+	options?: T.IntegerLiteralBinary.Options
 ): T.IntegerLiteralBinary.Bound {
 	currentHandle()?.admit?.(TSKindId.IntegerLiteralBinary, [config]);
-	const { _radix_prefix, _content, _suffix } = D.buildIntegerLiteralBinary$data(config);
+	const { _radix_prefix, _content, _suffix } = D.buildIntegerLiteralBinary$data(config, options);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'integer_literal_binary', { radixPrefix: _radix_prefix, content: _content, suffix: _suffix });
@@ -20053,42 +20057,28 @@ function buildIntegerLiteralBinary$patch(
 function buildIntegerLiteralBinary$set(
 	source: object,
 	...[slot, input]:
-		| ['radixPrefix', Partial<T.IntegerLiteralBinary.Config>]
 		| ['content', Partial<T.IntegerLiteralBinary.Config>]
 		| ['suffix', Partial<T.IntegerLiteralBinary.Config>]
+		| ['radixPrefix', T.IntegerLiteralBinary.Options]
 ): T.IntegerLiteralBinary.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
-			case 'radixPrefix':
 			case 'content':
 			case 'suffix':
-				return buildIntegerLiteralBinary$patch(source, {
-					...(inputs.config as T.IntegerLiteralBinary.Config),
+				return buildIntegerLiteralBinary$patch(
+					source,
+					{ ...(inputs.config as T.IntegerLiteralBinary.Config), ...input },
+					inputs.options as T.IntegerLiteralBinary.Options
+				);
+			case 'radixPrefix':
+				return buildIntegerLiteralBinary$patch(source, inputs.config as T.IntegerLiteralBinary.Config, {
+					...(inputs.options as T.IntegerLiteralBinary.Options),
 					...input
 				});
 		}
 	}
 	switch (slot) {
-		case 'radixPrefix': {
-			const config = input;
-			const _radix_prefix = config.radixPrefix;
-			if (typeof _radix_prefix !== 'string')
-				throw new Error(`integer_literal_binary.radix_prefix: text must be a string: ${describeValue(_radix_prefix)}`);
-			if (!_slotRe_buildIntegerLiteralBinary_radix_prefix.test(_radix_prefix))
-				throw new Error(
-					`integer_literal_binary.radix_prefix: text does not match pattern: ${describeValue(_radix_prefix)}`
-				);
-			return setSlot(
-				source,
-				TSKindId.IntegerLiteralBinary as const,
-				'integer_literal_binary',
-				0,
-				'radixPrefix',
-				'_radix_prefix',
-				_radix_prefix
-			) as unknown as T.IntegerLiteralBinary.Bound;
-		}
 		case 'content': {
 			const config = input;
 			const _content = numberText(2, '', config.content);
@@ -20123,14 +20113,33 @@ function buildIntegerLiteralBinary$set(
 				_suffix
 			) as unknown as T.IntegerLiteralBinary.Bound;
 		}
+		case 'radixPrefix': {
+			const options = input;
+			const _radix_prefix = options?.radixPrefix ?? '0b';
+			if (_radix_prefix !== undefined && typeof _radix_prefix !== 'string')
+				throw new Error(`integer_literal_binary.radix_prefix: text must be a string: ${describeValue(_radix_prefix)}`);
+			if (_radix_prefix !== undefined && !_slotRe_buildIntegerLiteralBinary_radix_prefix.test(_radix_prefix))
+				throw new Error(
+					`integer_literal_binary.radix_prefix: text does not match pattern: ${describeValue(_radix_prefix)}`
+				);
+			return setSlot(
+				source,
+				TSKindId.IntegerLiteralBinary as const,
+				'integer_literal_binary',
+				0,
+				'radixPrefix',
+				'_radix_prefix',
+				_radix_prefix
+			) as unknown as T.IntegerLiteralBinary.Bound;
+		}
 	}
 }
 function withIntegerLiteralBinary(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'radixPrefix':
-			return applySetter(args, (value: Admit<'0b' | '0B'>) =>
-				rebuilt(node, handle, () => buildIntegerLiteralBinary$set(node, 'radixPrefix', { radixPrefix: value }))
+			return applySetter(args, (spelling: '0b' | '0B') =>
+				rebuilt(node, handle, () => buildIntegerLiteralBinary$set(node, 'radixPrefix', { radixPrefix: spelling }))
 			);
 		case 'content':
 			return applySetter(args, (value: Admit<string | NumberBeside<TSKindId> | bigint>) =>
@@ -20155,10 +20164,14 @@ function buildRealLiteralPoint$patch(
 			fraction: NumberBeside<TSKindId> | bigint;
 			exponent: NumberBeside<TSKindId> | bigint;
 		}
-	>
+	>,
+	options?: T.RealLiteralPoint.Options
 ): T.RealLiteralPoint.Bound {
 	currentHandle()?.admit?.(TSKindId.RealLiteralPoint, [config]);
-	const { _integer, _fraction, _marker, _exponent_sign, _exponent, _suffix } = D.buildRealLiteralPoint$data(config);
+	const { _integer, _fraction, _marker, _exponent_sign, _exponent, _suffix } = D.buildRealLiteralPoint$data(
+		config,
+		options
+	);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'real_literal_point', {
@@ -20192,9 +20205,6 @@ function buildRealLiteralPoint$set(
 	...[slot, input]:
 		| ['integer', Partial<T.RealLiteralPoint.Config>]
 		| ['fraction', Partial<T.RealLiteralPoint.Config>]
-		| ['marker', Partial<T.RealLiteralPoint.Config>]
-		| ['exponentSign', Partial<T.RealLiteralPoint.Config>]
-		| ['exponent', Partial<T.RealLiteralPoint.Config>]
 		| ['suffix', Partial<T.RealLiteralPoint.Config>]
 ): T.RealLiteralPoint.Bound {
 	if (!patchesByCopy(source)) {
@@ -20202,11 +20212,12 @@ function buildRealLiteralPoint$set(
 		switch (slot) {
 			case 'integer':
 			case 'fraction':
-			case 'marker':
-			case 'exponentSign':
-			case 'exponent':
 			case 'suffix':
-				return buildRealLiteralPoint$patch(source, { ...(inputs.config as T.RealLiteralPoint.Config), ...input });
+				return buildRealLiteralPoint$patch(
+					source,
+					{ ...(inputs.config as T.RealLiteralPoint.Config), ...input },
+					inputs.options as T.RealLiteralPoint.Options
+				);
 		}
 	}
 	switch (slot) {
@@ -20244,59 +20255,6 @@ function buildRealLiteralPoint$set(
 				_fraction
 			) as unknown as T.RealLiteralPoint.Bound;
 		}
-		case 'marker': {
-			const config = input;
-			const _marker = config.marker;
-			if (_marker !== undefined && typeof _marker !== 'string')
-				throw new Error(`real_literal_point.marker: text must be a string: ${describeValue(_marker)}`);
-			if (_marker !== undefined && !_slotRe_buildRealLiteralPoint_marker.test(_marker))
-				throw new Error(`real_literal_point.marker: text does not match pattern: ${describeValue(_marker)}`);
-			return setSlot(
-				source,
-				TSKindId.RealLiteralPoint as const,
-				'real_literal_point',
-				2,
-				'marker',
-				'_marker',
-				_marker
-			) as unknown as T.RealLiteralPoint.Bound;
-		}
-		case 'exponentSign': {
-			const config = input;
-			const _exponent_sign = config.exponentSign;
-			if (_exponent_sign !== undefined && typeof _exponent_sign !== 'string')
-				throw new Error(`real_literal_point.exponent_sign: text must be a string: ${describeValue(_exponent_sign)}`);
-			if (_exponent_sign !== undefined && !_slotRe_buildRealLiteralPoint_exponent_sign.test(_exponent_sign))
-				throw new Error(
-					`real_literal_point.exponent_sign: text does not match pattern: ${describeValue(_exponent_sign)}`
-				);
-			return setSlot(
-				source,
-				TSKindId.RealLiteralPoint as const,
-				'real_literal_point',
-				3,
-				'exponentSign',
-				'_exponent_sign',
-				_exponent_sign
-			) as unknown as T.RealLiteralPoint.Bound;
-		}
-		case 'exponent': {
-			const config = input;
-			const _exponent = numberText(10, '', config.exponent);
-			if (_exponent !== undefined && typeof _exponent !== 'string')
-				throw new Error(`real_literal_point.exponent: text must be a string: ${describeValue(_exponent)}`);
-			if (_exponent !== undefined && !_slotRe_buildRealLiteralPoint_exponent.test(_exponent))
-				throw new Error(`real_literal_point.exponent: text does not match pattern: ${describeValue(_exponent)}`);
-			return setSlot(
-				source,
-				TSKindId.RealLiteralPoint as const,
-				'real_literal_point',
-				4,
-				'exponent',
-				'_exponent',
-				_exponent
-			) as unknown as T.RealLiteralPoint.Bound;
-		}
 		case 'suffix': {
 			const config = input;
 			const _suffix = config.suffix;
@@ -20327,36 +20285,38 @@ function withRealLiteralPoint(node: object, setter: string, args: readonly unkno
 			return applySetter(args, (value: Admit<string | NumberBeside<TSKindId> | bigint>) =>
 				rebuilt(node, handle, () => buildRealLiteralPoint$set(node, 'fraction', { fraction: value }))
 			);
-		case 'marker':
-			return applySetter(args, (value?: Admit<'e' | 'E'>) =>
-				rebuilt(node, handle, () =>
-					value === undefined
-						? buildRealLiteralPoint$patch(node, {
-								...(builtInputs(node).config as T.RealLiteralPoint.Config),
-								marker: undefined,
-								exponentSign: undefined,
-								exponent: undefined
-							})
-						: buildRealLiteralPoint$set(node, 'marker', { marker: value })
-				)
+		case 'marker': {
+			const inputs = builtInputs(node);
+			const config = inputs.config as T.RealLiteralPoint.Config;
+			const options = inputs.options as T.RealLiteralPoint.Options;
+			return applySetter(args, (spelling: 'e' | 'E') =>
+				rebuilt(node, handle, () => buildRealLiteralPoint$patch(node, config, { ...options, marker: spelling }))
 			);
-		case 'exponentSign':
+		}
+		case 'exponentSign': {
+			const inputs = builtInputs(node);
+			const config = inputs.config as T.RealLiteralPoint.Config;
+			const options = inputs.options as T.RealLiteralPoint.Options;
 			return applySetter(args, (value?: Admit<'-' | '+'>) =>
-				rebuilt(node, handle, () => buildRealLiteralPoint$set(node, 'exponentSign', { exponentSign: value }))
+				rebuilt(node, handle, () => buildRealLiteralPoint$patch(node, { ...config, exponentSign: value }, options))
 			);
-		case 'exponent':
+		}
+		case 'exponent': {
+			const inputs = builtInputs(node);
+			const config = inputs.config as T.RealLiteralPoint.Config;
+			const options = inputs.options as T.RealLiteralPoint.Options;
 			return applySetter(args, (value?: Admit<string | NumberBeside<TSKindId> | bigint>) =>
 				rebuilt(node, handle, () =>
 					value === undefined
-						? buildRealLiteralPoint$patch(node, {
-								...(builtInputs(node).config as T.RealLiteralPoint.Config),
-								marker: undefined,
-								exponentSign: undefined,
-								exponent: undefined
-							})
-						: buildRealLiteralPoint$set(node, 'exponent', { exponent: value })
+						? buildRealLiteralPoint$patch(
+								node,
+								{ ...config, exponentSign: undefined, exponent: undefined },
+								{ ...options, marker: undefined }
+							)
+						: buildRealLiteralPoint$patch(node, { ...config, exponent: value }, options)
 				)
 			);
+		}
 		case 'suffix':
 			return applySetter(args, (value?: Admit<'f' | 'F' | 'd' | 'D' | 'm' | 'M'>) =>
 				rebuilt(node, handle, () => buildRealLiteralPoint$set(node, 'suffix', { suffix: value }))
@@ -20370,10 +20330,14 @@ function buildRealLiteralLeadingPoint$patch(
 	config: WidenSlots<
 		T.RealLiteralLeadingPoint.Config,
 		{ fraction: NumberBeside<TSKindId> | bigint; exponent: NumberBeside<TSKindId> | bigint }
-	>
+	>,
+	options?: T.RealLiteralLeadingPoint.Options
 ): T.RealLiteralLeadingPoint.Bound {
 	currentHandle()?.admit?.(TSKindId.RealLiteralLeadingPoint, [config]);
-	const { _fraction, _marker, _exponent_sign, _exponent, _suffix } = D.buildRealLiteralLeadingPoint$data(config);
+	const { _fraction, _marker, _exponent_sign, _exponent, _suffix } = D.buildRealLiteralLeadingPoint$data(
+		config,
+		options
+	);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'real_literal_leading_point', {
@@ -20403,23 +20367,18 @@ function buildRealLiteralLeadingPoint$set(
 	source: object,
 	...[slot, input]:
 		| ['fraction', Partial<T.RealLiteralLeadingPoint.Config>]
-		| ['marker', Partial<T.RealLiteralLeadingPoint.Config>]
-		| ['exponentSign', Partial<T.RealLiteralLeadingPoint.Config>]
-		| ['exponent', Partial<T.RealLiteralLeadingPoint.Config>]
 		| ['suffix', Partial<T.RealLiteralLeadingPoint.Config>]
 ): T.RealLiteralLeadingPoint.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
 			case 'fraction':
-			case 'marker':
-			case 'exponentSign':
-			case 'exponent':
 			case 'suffix':
-				return buildRealLiteralLeadingPoint$patch(source, {
-					...(inputs.config as T.RealLiteralLeadingPoint.Config),
-					...input
-				});
+				return buildRealLiteralLeadingPoint$patch(
+					source,
+					{ ...(inputs.config as T.RealLiteralLeadingPoint.Config), ...input },
+					inputs.options as T.RealLiteralLeadingPoint.Options
+				);
 		}
 	}
 	switch (slot) {
@@ -20440,63 +20399,6 @@ function buildRealLiteralLeadingPoint$set(
 				'fraction',
 				'_fraction',
 				_fraction
-			) as unknown as T.RealLiteralLeadingPoint.Bound;
-		}
-		case 'marker': {
-			const config = input;
-			const _marker = config.marker;
-			if (_marker !== undefined && typeof _marker !== 'string')
-				throw new Error(`real_literal_leading_point.marker: text must be a string: ${describeValue(_marker)}`);
-			if (_marker !== undefined && !_slotRe_buildRealLiteralLeadingPoint_marker.test(_marker))
-				throw new Error(`real_literal_leading_point.marker: text does not match pattern: ${describeValue(_marker)}`);
-			return setSlot(
-				source,
-				TSKindId.RealLiteralLeadingPoint as const,
-				'real_literal_leading_point',
-				1,
-				'marker',
-				'_marker',
-				_marker
-			) as unknown as T.RealLiteralLeadingPoint.Bound;
-		}
-		case 'exponentSign': {
-			const config = input;
-			const _exponent_sign = config.exponentSign;
-			if (_exponent_sign !== undefined && typeof _exponent_sign !== 'string')
-				throw new Error(
-					`real_literal_leading_point.exponent_sign: text must be a string: ${describeValue(_exponent_sign)}`
-				);
-			if (_exponent_sign !== undefined && !_slotRe_buildRealLiteralLeadingPoint_exponent_sign.test(_exponent_sign))
-				throw new Error(
-					`real_literal_leading_point.exponent_sign: text does not match pattern: ${describeValue(_exponent_sign)}`
-				);
-			return setSlot(
-				source,
-				TSKindId.RealLiteralLeadingPoint as const,
-				'real_literal_leading_point',
-				2,
-				'exponentSign',
-				'_exponent_sign',
-				_exponent_sign
-			) as unknown as T.RealLiteralLeadingPoint.Bound;
-		}
-		case 'exponent': {
-			const config = input;
-			const _exponent = numberText(10, '', config.exponent);
-			if (_exponent !== undefined && typeof _exponent !== 'string')
-				throw new Error(`real_literal_leading_point.exponent: text must be a string: ${describeValue(_exponent)}`);
-			if (_exponent !== undefined && !_slotRe_buildRealLiteralLeadingPoint_exponent.test(_exponent))
-				throw new Error(
-					`real_literal_leading_point.exponent: text does not match pattern: ${describeValue(_exponent)}`
-				);
-			return setSlot(
-				source,
-				TSKindId.RealLiteralLeadingPoint as const,
-				'real_literal_leading_point',
-				3,
-				'exponent',
-				'_exponent',
-				_exponent
 			) as unknown as T.RealLiteralLeadingPoint.Bound;
 		}
 		case 'suffix': {
@@ -20525,36 +20427,40 @@ function withRealLiteralLeadingPoint(node: object, setter: string, args: readonl
 			return applySetter(args, (value: Admit<string | NumberBeside<TSKindId> | bigint>) =>
 				rebuilt(node, handle, () => buildRealLiteralLeadingPoint$set(node, 'fraction', { fraction: value }))
 			);
-		case 'marker':
-			return applySetter(args, (value?: Admit<'e' | 'E'>) =>
+		case 'marker': {
+			const inputs = builtInputs(node);
+			const config = inputs.config as T.RealLiteralLeadingPoint.Config;
+			const options = inputs.options as T.RealLiteralLeadingPoint.Options;
+			return applySetter(args, (spelling: 'e' | 'E') =>
+				rebuilt(node, handle, () => buildRealLiteralLeadingPoint$patch(node, config, { ...options, marker: spelling }))
+			);
+		}
+		case 'exponentSign': {
+			const inputs = builtInputs(node);
+			const config = inputs.config as T.RealLiteralLeadingPoint.Config;
+			const options = inputs.options as T.RealLiteralLeadingPoint.Options;
+			return applySetter(args, (value?: Admit<'-' | '+'>) =>
 				rebuilt(node, handle, () =>
-					value === undefined
-						? buildRealLiteralLeadingPoint$patch(node, {
-								...(builtInputs(node).config as T.RealLiteralLeadingPoint.Config),
-								marker: undefined,
-								exponentSign: undefined,
-								exponent: undefined
-							})
-						: buildRealLiteralLeadingPoint$set(node, 'marker', { marker: value })
+					buildRealLiteralLeadingPoint$patch(node, { ...config, exponentSign: value }, options)
 				)
 			);
-		case 'exponentSign':
-			return applySetter(args, (value?: Admit<'-' | '+'>) =>
-				rebuilt(node, handle, () => buildRealLiteralLeadingPoint$set(node, 'exponentSign', { exponentSign: value }))
-			);
-		case 'exponent':
+		}
+		case 'exponent': {
+			const inputs = builtInputs(node);
+			const config = inputs.config as T.RealLiteralLeadingPoint.Config;
+			const options = inputs.options as T.RealLiteralLeadingPoint.Options;
 			return applySetter(args, (value?: Admit<string | NumberBeside<TSKindId> | bigint>) =>
 				rebuilt(node, handle, () =>
 					value === undefined
-						? buildRealLiteralLeadingPoint$patch(node, {
-								...(builtInputs(node).config as T.RealLiteralLeadingPoint.Config),
-								marker: undefined,
-								exponentSign: undefined,
-								exponent: undefined
-							})
-						: buildRealLiteralLeadingPoint$set(node, 'exponent', { exponent: value })
+						? buildRealLiteralLeadingPoint$patch(
+								node,
+								{ ...config, exponentSign: undefined, exponent: undefined },
+								{ ...options, marker: undefined }
+							)
+						: buildRealLiteralLeadingPoint$patch(node, { ...config, exponent: value }, options)
 				)
 			);
+		}
 		case 'suffix':
 			return applySetter(args, (value?: Admit<'f' | 'F' | 'd' | 'D' | 'm' | 'M'>) =>
 				rebuilt(node, handle, () => buildRealLiteralLeadingPoint$set(node, 'suffix', { suffix: value }))
@@ -20568,10 +20474,11 @@ function buildRealLiteralScientific$patch(
 	config: WidenSlots<
 		T.RealLiteralScientific.Config,
 		{ integer: NumberBeside<TSKindId> | bigint; exponent: NumberBeside<TSKindId> | bigint }
-	>
+	>,
+	options?: T.RealLiteralScientific.Options
 ): T.RealLiteralScientific.Bound {
 	currentHandle()?.admit?.(TSKindId.RealLiteralScientific, [config]);
-	const { _integer, _marker, _exponent_sign, _exponent, _suffix } = D.buildRealLiteralScientific$data(config);
+	const { _integer, _marker, _exponent_sign, _exponent, _suffix } = D.buildRealLiteralScientific$data(config, options);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'real_literal_scientific', {
@@ -20601,21 +20508,26 @@ function buildRealLiteralScientific$set(
 	source: object,
 	...[slot, input]:
 		| ['integer', Partial<T.RealLiteralScientific.Config>]
-		| ['marker', Partial<T.RealLiteralScientific.Config>]
 		| ['exponentSign', Partial<T.RealLiteralScientific.Config>]
 		| ['exponent', Partial<T.RealLiteralScientific.Config>]
 		| ['suffix', Partial<T.RealLiteralScientific.Config>]
+		| ['marker', T.RealLiteralScientific.Options]
 ): T.RealLiteralScientific.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
 			case 'integer':
-			case 'marker':
 			case 'exponentSign':
 			case 'exponent':
 			case 'suffix':
-				return buildRealLiteralScientific$patch(source, {
-					...(inputs.config as T.RealLiteralScientific.Config),
+				return buildRealLiteralScientific$patch(
+					source,
+					{ ...(inputs.config as T.RealLiteralScientific.Config), ...input },
+					inputs.options as T.RealLiteralScientific.Options
+				);
+			case 'marker':
+				return buildRealLiteralScientific$patch(source, inputs.config as T.RealLiteralScientific.Config, {
+					...(inputs.options as T.RealLiteralScientific.Options),
 					...input
 				});
 		}
@@ -20636,23 +20548,6 @@ function buildRealLiteralScientific$set(
 				'integer',
 				'_integer',
 				_integer
-			) as unknown as T.RealLiteralScientific.Bound;
-		}
-		case 'marker': {
-			const config = input;
-			const _marker = config.marker;
-			if (typeof _marker !== 'string')
-				throw new Error(`real_literal_scientific.marker: text must be a string: ${describeValue(_marker)}`);
-			if (!_slotRe_buildRealLiteralScientific_marker.test(_marker))
-				throw new Error(`real_literal_scientific.marker: text does not match pattern: ${describeValue(_marker)}`);
-			return setSlot(
-				source,
-				TSKindId.RealLiteralScientific as const,
-				'real_literal_scientific',
-				1,
-				'marker',
-				'_marker',
-				_marker
 			) as unknown as T.RealLiteralScientific.Bound;
 		}
 		case 'exponentSign': {
@@ -20710,6 +20605,23 @@ function buildRealLiteralScientific$set(
 				_suffix
 			) as unknown as T.RealLiteralScientific.Bound;
 		}
+		case 'marker': {
+			const options = input;
+			const _marker = options?.marker ?? 'e';
+			if (_marker !== undefined && typeof _marker !== 'string')
+				throw new Error(`real_literal_scientific.marker: text must be a string: ${describeValue(_marker)}`);
+			if (_marker !== undefined && !_slotRe_buildRealLiteralScientific_marker.test(_marker))
+				throw new Error(`real_literal_scientific.marker: text does not match pattern: ${describeValue(_marker)}`);
+			return setSlot(
+				source,
+				TSKindId.RealLiteralScientific as const,
+				'real_literal_scientific',
+				1,
+				'marker',
+				'_marker',
+				_marker
+			) as unknown as T.RealLiteralScientific.Bound;
+		}
 	}
 }
 function withRealLiteralScientific(node: object, setter: string, args: readonly unknown[]): unknown {
@@ -20720,8 +20632,8 @@ function withRealLiteralScientific(node: object, setter: string, args: readonly 
 				rebuilt(node, handle, () => buildRealLiteralScientific$set(node, 'integer', { integer: value }))
 			);
 		case 'marker':
-			return applySetter(args, (value: Admit<'e' | 'E'>) =>
-				rebuilt(node, handle, () => buildRealLiteralScientific$set(node, 'marker', { marker: value }))
+			return applySetter(args, (spelling: 'e' | 'E') =>
+				rebuilt(node, handle, () => buildRealLiteralScientific$set(node, 'marker', { marker: spelling }))
 			);
 		case 'exponentSign':
 			return applySetter(args, (value?: Admit<'-' | '+'>) =>

@@ -533,11 +533,12 @@ export const ERASED_HELPERS = [
 interface RouteParent {
 	readonly kind: string;
 	readonly options: 0 | 1;
+	readonly optional: boolean;
 }
 
 function routeParentOf(parent: AssembledNode, wires: PolymorphWires): RouteParent {
 	const { nodeMap, kindEntries } = wires;
-	return { kind: parent.kind, options: builderArityOf(parent, nodeMap, kindEntries) === 1 ? 0 : 1 };
+	return { kind: parent.kind, options: builderArityOf(parent, nodeMap, kindEntries) === 1 ? 0 : 1, optional: storageNodeOf(parent).argumentOptional(nodeMap) };
 }
 
 function wrappedArrow(helper: string, given: string, arrow: readonly [string, ...string[]]): string[] {
@@ -632,9 +633,9 @@ function shape(
 			return {
 				method: [
 					`export const ${m} = <${PFV}${generic}>(parent: PF, value: unknown) =>`,
-					...countedArrow(owner, 1, [`	(arg: ArgsOf<PF>[0], options?: OptionsArg<PF>): ${type} => _s<${type}>(parent)(arg as never, _m(options, { ${k}: value }) as never);`])
+					...countedArrow(owner, 1, [`	(arg${owner.optional ? '?' : ''}: ArgsOf<PF>[0], options?: OptionsArg<PF>): ${type} => _s<${type}>(parent)(arg as never, _m(options, { ${k}: value }) as never);`])
 				],
-				paramFor: (p) => withTrailingParam(refusingParam('arg', `ArgsOf<${p}>[0]`, { loose }), optionsOf(p))
+				paramFor: (p) => withTrailingParam(refusingParam('arg', `ArgsOf<${p}>[0]`, { optional: owner.optional, loose }), optionsOf(p))
 			};
 		}
 		throw new Error(`[polymorphs] '${m}' presets a slot beside others, which emitForm writes`);

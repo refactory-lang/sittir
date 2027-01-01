@@ -66,7 +66,7 @@ describe('the compile generation runs', () => {
 
 	function layeredPackage(module: string): string {
 		const pkg = fixturePackage();
-		writeFileSync(join(pkg, BINDINGS_FILE), '(item) @expression\n');
+		writeFileSync(join(pkg, BINDINGS_FILE), '(source) @file\n(item) @expression\n');
 		writeFileSync(join(pkg, BINDINGS_MODULE), module);
 		return pkg;
 	}

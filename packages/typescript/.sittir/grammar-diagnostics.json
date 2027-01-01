@@ -2264,7 +2264,6 @@
           "arrow_function",
           "arrow_function",
           "arrow_function",
-          "arrow_function",
           "_property_name"
         ]
       }
@@ -2301,7 +2300,6 @@
         "lookahead": "'('",
         "interpretations": [
           "primary_expression",
-          "arrow_function",
           "arrow_function",
           "arrow_function",
           "arrow_function"
@@ -3073,6 +3071,48 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "typescript",
+    "message": "conflict between class, _formal_parameter_without_receiver, _parameter_name_without_receiver on 'public' resolved by AddConflict (default)",
+    "canProceed": true,
+    "details": {
+      "resolution": {
+        "kind": "AddConflict",
+        "symbols": [
+          "class",
+          "_formal_parameter_without_receiver",
+          "_parameter_name_without_receiver"
+        ]
+      },
+      "step": "default",
+      "sourceChains": [
+        [
+          "class"
+        ],
+        [
+          "_formal_parameter_without_receiver"
+        ],
+        [
+          "_parameter_name_without_receiver",
+          "_parameter_name"
+        ]
+      ],
+      "conflict": {
+        "symbolSequence": [
+          "'('",
+          "decorator"
+        ],
+        "lookahead": "'public'",
+        "interpretations": [
+          "class_repeat1",
+          "_formal_parameter_repeat1"
+        ]
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-resolution",
+    "severity": "info",
+    "grammar": "typescript",
     "message": "conflict between class, _parameter_name_set_accessor_signature on 'class' resolved by AddConflict (default)",
     "canProceed": true,
     "details": {
@@ -3104,7 +3144,7 @@
         "lookahead": "'class'",
         "interpretations": [
           "class_repeat1",
-          "class_body_member_method_repeat1"
+          "_formal_parameter_repeat1"
         ]
       }
     }
@@ -3164,7 +3204,7 @@
         "lookahead": "'export'",
         "interpretations": [
           "class_repeat1",
-          "class_body_member_method_repeat1"
+          "_formal_parameter_repeat1"
         ]
       }
     }

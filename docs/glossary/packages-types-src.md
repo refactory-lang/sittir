@@ -1494,6 +1494,14 @@ The words the setters of a node of the whole kind refuse: `RefusedWordsAt`'s, an
 
 The value of a config's field without the texts that some form of the config takes there. A slot may hold a kind in two narrower forms, one that refuses a text and one that builds it: python's case tuple holds a rest as a target, whose `_` is refused, and as a case item, whose `_` is the wildcard. The refusal reads the declared field of every form at once, so without this one form's refusal would hold for all. It asks each form as a whole, since a single form's field also has string arms that carry no refused text. Only a config that names its kind is read this way: one that doesn't may be the config of any kind the place takes, and their fields say nothing about each other.
 
+### `packages/types/src/node-surface.ts::NamesInParts`
+
+How many names a text of a qualified name may hold, carried by the declared input of the kind's coercer as `RefusesWords` carries words. A text written at the call is refused where it has no mark though the kind needs one (rust's `qualifiedIdentifier('a')`), or a third name where two fit (go's `qualifiedType('a.b.C')`). It is read at the whole value only: a slot that takes such a text hands it to the coercer, whose own checks at run time apply. A value typed `string` is not refused, since only the run time sees its text; nor are the parts read, so `A<B>.C` compiles and the builder refuses it.
+
+### `packages/types/src/node-surface.ts::NameGiven`
+
+What the return type of a fold's coercer may know of a whole name given as one text. The types don't split the text, so one with a mark in it, or one that may have it, gives `never`, for which `FoldBuilt` answers any node of the fold. Read as the name alone, python's `dottedName('a.b')` would say that it has no qualifier. A plain name stays what it is, and reads as before.
+
 ### `packages/types/src/node-surface.ts::ShadowsTexts`
 
 The texts a slot's enum arms spell where the slot also admits another arm that a bare text would build, carried by the slot's declared type under an optional key no value holds, as `RefusesWords` carries words, and read from the node's `__shadowedTexts__` table. A builder's parameter refuses a string literal equal to one of them, `'<text>' is a word this slot refuses: <path>`, and takes the member's kind id instead; a leaf node holding the text is not refused, and nor is a value typed `string`. The texts also hold the reserved words that build nothing at the slot. It is a separate key from the words because a word node is refused for every reserved word, while a text such as `this` may still build. `ShadowedTextsAt` reads the table by slot key; a coercer's declared input and the loose bag's string arms carry it. An object arm carries nothing, and `Configs` reads no primitive arm as a config shape, because `keyof string` holds `number` and would admit every numeric key.
