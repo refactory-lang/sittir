@@ -11122,15 +11122,15 @@ const argument_named$237_value = (value: argument_named$Slots['value']) => {
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
 					216, 219, 220, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 260, 261, 262, 292,
 					293, 294, 295, 296
 				]
@@ -11290,16 +11290,16 @@ const argument_named$237_value = (value: argument_named$Slots['value']) => {
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'KeywordArgument.value'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -11440,15 +11440,15 @@ const attribute$329_arguments$item = (value: attribute$Slots['arguments']) => {
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 176, 177, 184, 211, 212,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 176, 177, 184, 211, 212,
 					213, 214, 215, 216, 219, 220, 226, 227, 229, 237, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253,
 					260, 261, 262, 292, 293, 294, 295, 296
 				]
@@ -11619,16 +11619,16 @@ const attribute$329_arguments$item = (value: attribute$Slots['arguments']) => {
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ArgumentListElements.items'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -11769,15 +11769,15 @@ const attribute$330_expression = (value: attribute$Slots['expression']) => {
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
 					216, 219, 220, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 260, 261, 262, 292,
 					293, 294, 295, 296
 				]
@@ -11937,16 +11937,16 @@ const attribute$330_expression = (value: attribute$Slots['expression']) => {
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'DecoratorExpression.expression'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -12058,15 +12058,15 @@ const clause_case_match$164_guard = (value: clause_case_match$Slots['guard']) =>
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
 					216, 219, 220, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 260, 261, 262, 292,
 					293, 294, 295, 296
 				]
@@ -12226,16 +12226,16 @@ const clause_case_match$164_guard = (value: clause_case_match$Slots['guard']) =>
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'IfClause.condition'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -12357,10 +12357,10 @@ const clause_case_match$164_pattern = (value: clause_case_match$Slots['pattern']
 	}
 	if (typeof value === 'boolean') {
 		if (value === true)
-			return b.casePattern(b.simplePattern(literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value })));
+			return b.casePattern(b.simplePattern(literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value })));
 		if (value === false)
 			return b.casePattern(
-				b.simplePattern(literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value }))
+				b.simplePattern(literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value }))
 			);
 	}
 	if (isNode(value)) {
@@ -12370,7 +12370,7 @@ const clause_case_match$164_pattern = (value: clause_case_match$Slots['pattern']
 			seated(
 				value,
 				[
-					69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 190, 194, 195, 198, 199, 252, 253,
+					70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 190, 194, 195, 198, 199, 252, 253,
 					260, 261, 289, 292, 293, 294, 295, 296, 297, 323, 324, 325
 				]
 			)
@@ -12385,13 +12385,13 @@ const clause_case_match$164_pattern = (value: clause_case_match$Slots['pattern']
 			return b.casePattern(b.simplePattern(identifier_qualified$190(value)));
 		case 'false':
 		case 'literal.boolean.false':
-			return b.casePattern(b.simplePattern(literal_boolean_false$70(value)));
+			return b.casePattern(b.simplePattern(literal_boolean_false$71(value)));
 		case 'true':
 		case 'literal.boolean.true':
-			return b.casePattern(b.simplePattern(literal_boolean_true$69(value)));
+			return b.casePattern(b.simplePattern(literal_boolean_true$70(value)));
 		case 'null':
 		case 'literal.null':
-			return b.casePattern(b.simplePattern(literal_null$71(value)));
+			return b.casePattern(b.simplePattern(literal_null$72(value)));
 		case 'float':
 		case 'literal.number.float':
 			return b.casePattern(b.simplePattern(literal_number_float$102(value)));
@@ -12571,13 +12571,13 @@ const clause_case_match$164_statements = (value: clause_case_match$Slots['statem
 		if (value === true)
 			return b.simpleStatements(
 				b.simpleStatementsElements(
-					b.expressionStatement(literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value }))
+					b.expressionStatement(literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value }))
 				)
 			);
 		if (value === false)
 			return b.simpleStatements(
 				b.simpleStatementsElements(
-					b.expressionStatement(literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value }))
+					b.expressionStatement(literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value }))
 				)
 			);
 	}
@@ -12590,7 +12590,7 @@ const clause_case_match$164_statements = (value: clause_case_match$Slots['statem
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
 					216, 219, 220, 221, 222, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 260,
 					261, 262, 292, 293, 294, 295, 296, 304, 305, 306, 307
 				]
@@ -12954,16 +12954,16 @@ const clause_case_match$164_statements = (value: clause_case_match$Slots['statem
 			);
 		case 'false':
 		case 'literal.boolean.false':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_false$70(value))));
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_false$71(value))));
 		case 'true':
 		case 'literal.boolean.true':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_true$69(value))));
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_true$70(value))));
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_ellipsis$63(value))));
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_ellipsis$64(value))));
 		case 'null':
 		case 'literal.null':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_null$71(value))));
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_null$72(value))));
 		case 'float':
 		case 'literal.number.float':
 			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_number_float$102(value))));
@@ -13172,15 +13172,15 @@ const clause_catch$168_name = (value: clause_catch$Slots['name']) => {
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
 					216, 219, 220, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 260, 261, 262, 292,
 					293, 294, 295, 296
 				]
@@ -13340,16 +13340,16 @@ const clause_catch$168_name = (value: clause_catch$Slots['name']) => {
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ExceptClauseExceptionNamed.alias'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -13493,13 +13493,13 @@ const clause_catch$168_statements = (value: clause_catch$Slots['statements']) =>
 		if (value === true)
 			return b.simpleStatements(
 				b.simpleStatementsElements(
-					b.expressionStatement(literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value }))
+					b.expressionStatement(literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value }))
 				)
 			);
 		if (value === false)
 			return b.simpleStatements(
 				b.simpleStatementsElements(
-					b.expressionStatement(literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value }))
+					b.expressionStatement(literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value }))
 				)
 			);
 	}
@@ -13512,7 +13512,7 @@ const clause_catch$168_statements = (value: clause_catch$Slots['statements']) =>
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
 					216, 219, 220, 221, 222, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 260,
 					261, 262, 292, 293, 294, 295, 296, 304, 305, 306, 307
 				]
@@ -13876,16 +13876,16 @@ const clause_catch$168_statements = (value: clause_catch$Slots['statements']) =>
 			);
 		case 'false':
 		case 'literal.boolean.false':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_false$70(value))));
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_false$71(value))));
 		case 'true':
 		case 'literal.boolean.true':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_true$69(value))));
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_true$70(value))));
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_ellipsis$63(value))));
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_ellipsis$64(value))));
 		case 'null':
 		case 'literal.null':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_null$71(value))));
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_null$72(value))));
 		case 'float':
 		case 'literal.number.float':
 			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_number_float$102(value))));
@@ -14094,15 +14094,15 @@ const clause_catch$168_type = (value: clause_catch$Slots['type']) => {
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
 					216, 219, 220, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 260, 261, 262, 292,
 					293, 294, 295, 296
 				]
@@ -14262,16 +14262,16 @@ const clause_catch$168_type = (value: clause_catch$Slots['type']) => {
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ExceptClauseExceptionNamed.value'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -14383,15 +14383,15 @@ const clause_catch$168_type$1$list = (value: clause_catch$Slots['type']) => {
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
 					216, 219, 220, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 260, 261, 262, 292,
 					293, 294, 295, 296
 				]
@@ -14551,16 +14551,16 @@ const clause_catch$168_type$1$list = (value: clause_catch$Slots['type']) => {
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ExceptClauseExceptionList.values'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -14672,15 +14672,15 @@ const clause_comprehension_for$249_iterable = (value: clause_comprehension_for$S
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 213, 214, 215, 216, 219,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 213, 214, 215, 216, 219,
 					226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 292, 293, 294, 295, 296
 				]
 			)
@@ -14830,16 +14830,16 @@ const clause_comprehension_for$249_iterable = (value: clause_comprehension_for$S
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ForInClause.iterable'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -14999,15 +14999,15 @@ const clause_comprehension_if$250_condition = (value: clause_comprehension_if$Sl
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
 					216, 219, 220, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 260, 261, 262, 292,
 					293, 294, 295, 296
 				]
@@ -15167,16 +15167,16 @@ const clause_comprehension_if$250_condition = (value: clause_comprehension_if$Sl
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'IfClause.condition'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -15340,15 +15340,15 @@ const declaration_constant$304_value = (value: declaration_constant$Slots['value
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 189, 211, 212, 213, 214,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 189, 211, 212, 213, 214,
 					215, 216, 219, 220, 221, 223, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253,
 					260, 261, 262, 292, 293, 294, 295, 296, 304, 305, 306
 				]
@@ -15530,16 +15530,16 @@ const declaration_constant$304_value = (value: declaration_constant$Slots['value
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'AssignmentUntyped.value'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -15676,8 +15676,8 @@ const declaration_constant$305_type = (value: declaration_constant$Slots['type']
 		return b.type(literal_number_float$102({ $path: 'literal.number.float', $value: value }));
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return b.type(literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value }));
-		if (value === false) return b.type(literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value }));
+		if (value === true) return b.type(literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value }));
+		if (value === false) return b.type(literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value }));
 	}
 	if (isNode(value)) {
 		if (seated(value, [231])) return value;
@@ -15685,7 +15685,7 @@ const declaration_constant$305_type = (value: declaration_constant$Slots['type']
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 212, 213, 214, 215, 216,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 212, 213, 214, 215, 216,
 					219, 220, 226, 227, 229, 232, 233, 234, 235, 236, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253,
 					260, 261, 262, 292, 293, 294, 295, 296
 				]
@@ -15847,16 +15847,16 @@ const declaration_constant$305_type = (value: declaration_constant$Slots['type']
 			return b.type(identifier_simple$1(admittedStructure(value, refusedWords0, 'Type.content')));
 		case 'false':
 		case 'literal.boolean.false':
-			return b.type(literal_boolean_false$70(value));
+			return b.type(literal_boolean_false$71(value));
 		case 'true':
 		case 'literal.boolean.true':
-			return b.type(literal_boolean_true$69(value));
+			return b.type(literal_boolean_true$70(value));
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return b.type(literal_ellipsis$63(value));
+			return b.type(literal_ellipsis$64(value));
 		case 'null':
 		case 'literal.null':
-			return b.type(literal_null$71(value));
+			return b.type(literal_null$72(value));
 		case 'float':
 		case 'literal.number.float':
 			return b.type(literal_number_float$102(value));
@@ -16005,8 +16005,8 @@ const declaration_constant$306_type = (value: declaration_constant$Slots['type']
 		return b.type(literal_number_float$102({ $path: 'literal.number.float', $value: value }));
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return b.type(literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value }));
-		if (value === false) return b.type(literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value }));
+		if (value === true) return b.type(literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value }));
+		if (value === false) return b.type(literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value }));
 	}
 	if (isNode(value)) {
 		if (seated(value, [231])) return value;
@@ -16014,7 +16014,7 @@ const declaration_constant$306_type = (value: declaration_constant$Slots['type']
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 212, 213, 214, 215, 216,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 212, 213, 214, 215, 216,
 					219, 220, 226, 227, 229, 232, 233, 234, 235, 236, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253,
 					260, 261, 262, 292, 293, 294, 295, 296
 				]
@@ -16176,16 +16176,16 @@ const declaration_constant$306_type = (value: declaration_constant$Slots['type']
 			return b.type(identifier_simple$1(admittedStructure(value, refusedWords0, 'Type.content')));
 		case 'false':
 		case 'literal.boolean.false':
-			return b.type(literal_boolean_false$70(value));
+			return b.type(literal_boolean_false$71(value));
 		case 'true':
 		case 'literal.boolean.true':
-			return b.type(literal_boolean_true$69(value));
+			return b.type(literal_boolean_true$70(value));
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return b.type(literal_ellipsis$63(value));
+			return b.type(literal_ellipsis$64(value));
 		case 'null':
 		case 'literal.null':
-			return b.type(literal_null$71(value));
+			return b.type(literal_null$72(value));
 		case 'float':
 		case 'literal.number.float':
 			return b.type(literal_number_float$102(value));
@@ -16313,15 +16313,15 @@ const declaration_constant$306_value = (value: declaration_constant$Slots['value
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 189, 211, 212, 213, 214,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 189, 211, 212, 213, 214,
 					215, 216, 219, 220, 223, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 260,
 					261, 262, 292, 293, 294, 295, 296
 				]
@@ -16489,16 +16489,16 @@ const declaration_constant$306_value = (value: declaration_constant$Slots['value
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'AssignmentTyped.value'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -16792,8 +16792,8 @@ const declaration_function$173_returnType = (value: declaration_function$Slots['
 		return b.type(literal_number_float$102({ $path: 'literal.number.float', $value: value }));
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return b.type(literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value }));
-		if (value === false) return b.type(literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value }));
+		if (value === true) return b.type(literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value }));
+		if (value === false) return b.type(literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value }));
 	}
 	if (isNode(value)) {
 		if (seated(value, [231])) return value;
@@ -16801,7 +16801,7 @@ const declaration_function$173_returnType = (value: declaration_function$Slots['
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 212, 213, 214, 215, 216,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 212, 213, 214, 215, 216,
 					219, 220, 226, 227, 229, 232, 233, 234, 235, 236, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253,
 					260, 261, 262, 292, 293, 294, 295, 296
 				]
@@ -16963,16 +16963,16 @@ const declaration_function$173_returnType = (value: declaration_function$Slots['
 			return b.type(identifier_simple$1(admittedStructure(value, refusedWords0, 'Type.content')));
 		case 'false':
 		case 'literal.boolean.false':
-			return b.type(literal_boolean_false$70(value));
+			return b.type(literal_boolean_false$71(value));
 		case 'true':
 		case 'literal.boolean.true':
-			return b.type(literal_boolean_true$69(value));
+			return b.type(literal_boolean_true$70(value));
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return b.type(literal_ellipsis$63(value));
+			return b.type(literal_ellipsis$64(value));
 		case 'null':
 		case 'literal.null':
-			return b.type(literal_null$71(value));
+			return b.type(literal_null$72(value));
 		case 'float':
 		case 'literal.number.float':
 			return b.type(literal_number_float$102(value));
@@ -17130,13 +17130,13 @@ const declaration_function$173_statements = (value: declaration_function$Slots['
 		if (value === true)
 			return b.simpleStatements(
 				b.simpleStatementsElements(
-					b.expressionStatement(literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value }))
+					b.expressionStatement(literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value }))
 				)
 			);
 		if (value === false)
 			return b.simpleStatements(
 				b.simpleStatementsElements(
-					b.expressionStatement(literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value }))
+					b.expressionStatement(literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value }))
 				)
 			);
 	}
@@ -17149,7 +17149,7 @@ const declaration_function$173_statements = (value: declaration_function$Slots['
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
 					216, 219, 220, 221, 222, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 260,
 					261, 262, 292, 293, 294, 295, 296, 304, 305, 306, 307
 				]
@@ -17513,16 +17513,16 @@ const declaration_function$173_statements = (value: declaration_function$Slots['
 			);
 		case 'false':
 		case 'literal.boolean.false':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_false$70(value))));
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_false$71(value))));
 		case 'true':
 		case 'literal.boolean.true':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_true$69(value))));
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_true$70(value))));
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_ellipsis$63(value))));
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_ellipsis$64(value))));
 		case 'null':
 		case 'literal.null':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_null$71(value))));
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_null$72(value))));
 		case 'float':
 		case 'literal.number.float':
 			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_number_float$102(value))));
@@ -17915,8 +17915,8 @@ const declaration_function$337_returnType = (value: declaration_function$337_382
 		return b.type(literal_number_float$102({ $path: 'literal.number.float', $value: value }));
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return b.type(literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value }));
-		if (value === false) return b.type(literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value }));
+		if (value === true) return b.type(literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value }));
+		if (value === false) return b.type(literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value }));
 	}
 	if (isNode(value)) {
 		if (seated(value, [231])) return value;
@@ -17924,7 +17924,7 @@ const declaration_function$337_returnType = (value: declaration_function$337_382
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 212, 213, 214, 215, 216,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 212, 213, 214, 215, 216,
 					219, 220, 226, 227, 229, 232, 233, 234, 235, 236, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253,
 					260, 261, 262, 292, 293, 294, 295, 296
 				]
@@ -18086,16 +18086,16 @@ const declaration_function$337_returnType = (value: declaration_function$337_382
 			return b.type(identifier_simple$1(admittedStructure(value, refusedWords0, 'Type.content')));
 		case 'false':
 		case 'literal.boolean.false':
-			return b.type(literal_boolean_false$70(value));
+			return b.type(literal_boolean_false$71(value));
 		case 'true':
 		case 'literal.boolean.true':
-			return b.type(literal_boolean_true$69(value));
+			return b.type(literal_boolean_true$70(value));
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return b.type(literal_ellipsis$63(value));
+			return b.type(literal_ellipsis$64(value));
 		case 'null':
 		case 'literal.null':
-			return b.type(literal_null$71(value));
+			return b.type(literal_null$72(value));
 		case 'float':
 		case 'literal.number.float':
 			return b.type(literal_number_float$102(value));
@@ -18253,13 +18253,13 @@ const declaration_function$337_statements = (value: declaration_function$337_382
 		if (value === true)
 			return b.simpleStatements(
 				b.simpleStatementsElements(
-					b.expressionStatement(literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value }))
+					b.expressionStatement(literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value }))
 				)
 			);
 		if (value === false)
 			return b.simpleStatements(
 				b.simpleStatementsElements(
-					b.expressionStatement(literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value }))
+					b.expressionStatement(literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value }))
 				)
 			);
 	}
@@ -18272,7 +18272,7 @@ const declaration_function$337_statements = (value: declaration_function$337_382
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
 					216, 219, 220, 221, 222, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 260,
 					261, 262, 292, 293, 294, 295, 296, 304, 305, 306, 307
 				]
@@ -18636,16 +18636,16 @@ const declaration_function$337_statements = (value: declaration_function$337_382
 			);
 		case 'false':
 		case 'literal.boolean.false':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_false$70(value))));
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_false$71(value))));
 		case 'true':
 		case 'literal.boolean.true':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_true$69(value))));
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_true$70(value))));
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_ellipsis$63(value))));
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_ellipsis$64(value))));
 		case 'null':
 		case 'literal.null':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_null$71(value))));
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_null$72(value))));
 		case 'float':
 		case 'literal.number.float':
 			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_number_float$102(value))));
@@ -19061,8 +19061,8 @@ const declaration_function$382_returnType = (value: declaration_function$337_382
 		return b.type(literal_number_float$102({ $path: 'literal.number.float', $value: value }));
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return b.type(literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value }));
-		if (value === false) return b.type(literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value }));
+		if (value === true) return b.type(literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value }));
+		if (value === false) return b.type(literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value }));
 	}
 	if (isNode(value)) {
 		if (seated(value, [231])) return value;
@@ -19070,7 +19070,7 @@ const declaration_function$382_returnType = (value: declaration_function$337_382
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 212, 213, 214, 215, 216,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 212, 213, 214, 215, 216,
 					219, 220, 226, 227, 229, 232, 233, 234, 235, 236, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253,
 					260, 261, 262, 292, 293, 294, 295, 296
 				]
@@ -19232,16 +19232,16 @@ const declaration_function$382_returnType = (value: declaration_function$337_382
 			return b.type(identifier_simple$1(admittedStructure(value, refusedWords0, 'Type.content')));
 		case 'false':
 		case 'literal.boolean.false':
-			return b.type(literal_boolean_false$70(value));
+			return b.type(literal_boolean_false$71(value));
 		case 'true':
 		case 'literal.boolean.true':
-			return b.type(literal_boolean_true$69(value));
+			return b.type(literal_boolean_true$70(value));
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return b.type(literal_ellipsis$63(value));
+			return b.type(literal_ellipsis$64(value));
 		case 'null':
 		case 'literal.null':
-			return b.type(literal_null$71(value));
+			return b.type(literal_null$72(value));
 		case 'float':
 		case 'literal.number.float':
 			return b.type(literal_number_float$102(value));
@@ -19399,13 +19399,13 @@ const declaration_function$382_statements = (value: declaration_function$337_382
 		if (value === true)
 			return b.simpleStatements(
 				b.simpleStatementsElements(
-					b.expressionStatement(literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value }))
+					b.expressionStatement(literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value }))
 				)
 			);
 		if (value === false)
 			return b.simpleStatements(
 				b.simpleStatementsElements(
-					b.expressionStatement(literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value }))
+					b.expressionStatement(literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value }))
 				)
 			);
 	}
@@ -19418,7 +19418,7 @@ const declaration_function$382_statements = (value: declaration_function$337_382
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
 					216, 219, 220, 221, 222, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 260,
 					261, 262, 292, 293, 294, 295, 296, 304, 305, 306, 307
 				]
@@ -19782,16 +19782,16 @@ const declaration_function$382_statements = (value: declaration_function$337_382
 			);
 		case 'false':
 		case 'literal.boolean.false':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_false$70(value))));
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_false$71(value))));
 		case 'true':
 		case 'literal.boolean.true':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_true$69(value))));
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_true$70(value))));
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_ellipsis$63(value))));
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_ellipsis$64(value))));
 		case 'null':
 		case 'literal.null':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_null$71(value))));
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_null$72(value))));
 		case 'float':
 		case 'literal.number.float':
 			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_number_float$102(value))));
@@ -20290,13 +20290,13 @@ const declaration_member_accessor_getter$382_statements = (
 		if (value === true)
 			return b.simpleStatements(
 				b.simpleStatementsElements(
-					b.expressionStatement(literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value }))
+					b.expressionStatement(literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value }))
 				)
 			);
 		if (value === false)
 			return b.simpleStatements(
 				b.simpleStatementsElements(
-					b.expressionStatement(literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value }))
+					b.expressionStatement(literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value }))
 				)
 			);
 	}
@@ -20309,7 +20309,7 @@ const declaration_member_accessor_getter$382_statements = (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
 					216, 219, 220, 221, 222, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 260,
 					261, 262, 292, 293, 294, 295, 296, 304, 305, 306, 307
 				]
@@ -20674,16 +20674,16 @@ const declaration_member_accessor_getter$382_statements = (
 			);
 		case 'false':
 		case 'literal.boolean.false':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_false$70(value))));
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_false$71(value))));
 		case 'true':
 		case 'literal.boolean.true':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_true$69(value))));
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_true$70(value))));
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_ellipsis$63(value))));
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_ellipsis$64(value))));
 		case 'null':
 		case 'literal.null':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_null$71(value))));
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_null$72(value))));
 		case 'float':
 		case 'literal.number.float':
 			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_number_float$102(value))));
@@ -20892,8 +20892,8 @@ const declaration_member_accessor_getter$382_type = (value: declaration_member_a
 		return b.type(literal_number_float$102({ $path: 'literal.number.float', $value: value }));
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return b.type(literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value }));
-		if (value === false) return b.type(literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value }));
+		if (value === true) return b.type(literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value }));
+		if (value === false) return b.type(literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value }));
 	}
 	if (isNode(value)) {
 		if (seated(value, [231])) return value;
@@ -20901,7 +20901,7 @@ const declaration_member_accessor_getter$382_type = (value: declaration_member_a
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 212, 213, 214, 215, 216,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 212, 213, 214, 215, 216,
 					219, 220, 226, 227, 229, 232, 233, 234, 235, 236, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253,
 					260, 261, 262, 292, 293, 294, 295, 296
 				]
@@ -21063,16 +21063,16 @@ const declaration_member_accessor_getter$382_type = (value: declaration_member_a
 			return b.type(identifier_simple$1(admittedStructure(value, refusedWords0, 'Type.content')));
 		case 'false':
 		case 'literal.boolean.false':
-			return b.type(literal_boolean_false$70(value));
+			return b.type(literal_boolean_false$71(value));
 		case 'true':
 		case 'literal.boolean.true':
-			return b.type(literal_boolean_true$69(value));
+			return b.type(literal_boolean_true$70(value));
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return b.type(literal_ellipsis$63(value));
+			return b.type(literal_ellipsis$64(value));
 		case 'null':
 		case 'literal.null':
-			return b.type(literal_null$71(value));
+			return b.type(literal_null$72(value));
 		case 'float':
 		case 'literal.number.float':
 			return b.type(literal_number_float$102(value));
@@ -21425,8 +21425,8 @@ const declaration_member_accessor_setter$382_returnType = (
 		return b.type(literal_number_float$102({ $path: 'literal.number.float', $value: value }));
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return b.type(literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value }));
-		if (value === false) return b.type(literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value }));
+		if (value === true) return b.type(literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value }));
+		if (value === false) return b.type(literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value }));
 	}
 	if (isNode(value)) {
 		if (seated(value, [231])) return value;
@@ -21434,7 +21434,7 @@ const declaration_member_accessor_setter$382_returnType = (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 212, 213, 214, 215, 216,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 212, 213, 214, 215, 216,
 					219, 220, 226, 227, 229, 232, 233, 234, 235, 236, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253,
 					260, 261, 262, 292, 293, 294, 295, 296
 				]
@@ -21597,16 +21597,16 @@ const declaration_member_accessor_setter$382_returnType = (
 			return b.type(identifier_simple$1(admittedStructure(value, refusedWords0, 'Type.content')));
 		case 'false':
 		case 'literal.boolean.false':
-			return b.type(literal_boolean_false$70(value));
+			return b.type(literal_boolean_false$71(value));
 		case 'true':
 		case 'literal.boolean.true':
-			return b.type(literal_boolean_true$69(value));
+			return b.type(literal_boolean_true$70(value));
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return b.type(literal_ellipsis$63(value));
+			return b.type(literal_ellipsis$64(value));
 		case 'null':
 		case 'literal.null':
-			return b.type(literal_null$71(value));
+			return b.type(literal_null$72(value));
 		case 'float':
 		case 'literal.number.float':
 			return b.type(literal_number_float$102(value));
@@ -21768,13 +21768,13 @@ const declaration_member_accessor_setter$382_statements = (
 		if (value === true)
 			return b.simpleStatements(
 				b.simpleStatementsElements(
-					b.expressionStatement(literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value }))
+					b.expressionStatement(literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value }))
 				)
 			);
 		if (value === false)
 			return b.simpleStatements(
 				b.simpleStatementsElements(
-					b.expressionStatement(literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value }))
+					b.expressionStatement(literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value }))
 				)
 			);
 	}
@@ -21787,7 +21787,7 @@ const declaration_member_accessor_setter$382_statements = (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
 					216, 219, 220, 221, 222, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 260,
 					261, 262, 292, 293, 294, 295, 296, 304, 305, 306, 307
 				]
@@ -22152,16 +22152,16 @@ const declaration_member_accessor_setter$382_statements = (
 			);
 		case 'false':
 		case 'literal.boolean.false':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_false$70(value))));
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_false$71(value))));
 		case 'true':
 		case 'literal.boolean.true':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_true$69(value))));
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_true$70(value))));
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_ellipsis$63(value))));
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_ellipsis$64(value))));
 		case 'null':
 		case 'literal.null':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_null$71(value))));
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_null$72(value))));
 		case 'float':
 		case 'literal.number.float':
 			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_number_float$102(value))));
@@ -22560,8 +22560,8 @@ const declaration_member_constructor$337_returnType = (value: declaration_member
 		return b.type(literal_number_float$102({ $path: 'literal.number.float', $value: value }));
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return b.type(literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value }));
-		if (value === false) return b.type(literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value }));
+		if (value === true) return b.type(literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value }));
+		if (value === false) return b.type(literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value }));
 	}
 	if (isNode(value)) {
 		if (seated(value, [231])) return value;
@@ -22569,7 +22569,7 @@ const declaration_member_constructor$337_returnType = (value: declaration_member
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 212, 213, 214, 215, 216,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 212, 213, 214, 215, 216,
 					219, 220, 226, 227, 229, 232, 233, 234, 235, 236, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253,
 					260, 261, 262, 292, 293, 294, 295, 296
 				]
@@ -22731,16 +22731,16 @@ const declaration_member_constructor$337_returnType = (value: declaration_member
 			return b.type(identifier_simple$1(admittedStructure(value, refusedWords0, 'Type.content')));
 		case 'false':
 		case 'literal.boolean.false':
-			return b.type(literal_boolean_false$70(value));
+			return b.type(literal_boolean_false$71(value));
 		case 'true':
 		case 'literal.boolean.true':
-			return b.type(literal_boolean_true$69(value));
+			return b.type(literal_boolean_true$70(value));
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return b.type(literal_ellipsis$63(value));
+			return b.type(literal_ellipsis$64(value));
 		case 'null':
 		case 'literal.null':
-			return b.type(literal_null$71(value));
+			return b.type(literal_null$72(value));
 		case 'float':
 		case 'literal.number.float':
 			return b.type(literal_number_float$102(value));
@@ -22900,13 +22900,13 @@ const declaration_member_constructor$337_statements = (value: declaration_member
 		if (value === true)
 			return b.simpleStatements(
 				b.simpleStatementsElements(
-					b.expressionStatement(literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value }))
+					b.expressionStatement(literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value }))
 				)
 			);
 		if (value === false)
 			return b.simpleStatements(
 				b.simpleStatementsElements(
-					b.expressionStatement(literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value }))
+					b.expressionStatement(literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value }))
 				)
 			);
 	}
@@ -22919,7 +22919,7 @@ const declaration_member_constructor$337_statements = (value: declaration_member
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
 					216, 219, 220, 221, 222, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 260,
 					261, 262, 292, 293, 294, 295, 296, 304, 305, 306, 307
 				]
@@ -23283,16 +23283,16 @@ const declaration_member_constructor$337_statements = (value: declaration_member
 			);
 		case 'false':
 		case 'literal.boolean.false':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_false$70(value))));
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_false$71(value))));
 		case 'true':
 		case 'literal.boolean.true':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_true$69(value))));
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_true$70(value))));
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_ellipsis$63(value))));
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_ellipsis$64(value))));
 		case 'null':
 		case 'literal.null':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_null$71(value))));
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_null$72(value))));
 		case 'float':
 		case 'literal.number.float':
 			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_number_float$102(value))));
@@ -23714,8 +23714,8 @@ const declaration_member_method$382_returnType = (value: declaration_member_meth
 		return b.type(literal_number_float$102({ $path: 'literal.number.float', $value: value }));
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return b.type(literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value }));
-		if (value === false) return b.type(literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value }));
+		if (value === true) return b.type(literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value }));
+		if (value === false) return b.type(literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value }));
 	}
 	if (isNode(value)) {
 		if (seated(value, [231])) return value;
@@ -23723,7 +23723,7 @@ const declaration_member_method$382_returnType = (value: declaration_member_meth
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 212, 213, 214, 215, 216,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 212, 213, 214, 215, 216,
 					219, 220, 226, 227, 229, 232, 233, 234, 235, 236, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253,
 					260, 261, 262, 292, 293, 294, 295, 296
 				]
@@ -23885,16 +23885,16 @@ const declaration_member_method$382_returnType = (value: declaration_member_meth
 			return b.type(identifier_simple$1(admittedStructure(value, refusedWords0, 'Type.content')));
 		case 'false':
 		case 'literal.boolean.false':
-			return b.type(literal_boolean_false$70(value));
+			return b.type(literal_boolean_false$71(value));
 		case 'true':
 		case 'literal.boolean.true':
-			return b.type(literal_boolean_true$69(value));
+			return b.type(literal_boolean_true$70(value));
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return b.type(literal_ellipsis$63(value));
+			return b.type(literal_ellipsis$64(value));
 		case 'null':
 		case 'literal.null':
-			return b.type(literal_null$71(value));
+			return b.type(literal_null$72(value));
 		case 'float':
 		case 'literal.number.float':
 			return b.type(literal_number_float$102(value));
@@ -24054,13 +24054,13 @@ const declaration_member_method$382_statements = (value: declaration_member_meth
 		if (value === true)
 			return b.simpleStatements(
 				b.simpleStatementsElements(
-					b.expressionStatement(literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value }))
+					b.expressionStatement(literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value }))
 				)
 			);
 		if (value === false)
 			return b.simpleStatements(
 				b.simpleStatementsElements(
-					b.expressionStatement(literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value }))
+					b.expressionStatement(literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value }))
 				)
 			);
 	}
@@ -24073,7 +24073,7 @@ const declaration_member_method$382_statements = (value: declaration_member_meth
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
 					216, 219, 220, 221, 222, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 260,
 					261, 262, 292, 293, 294, 295, 296, 304, 305, 306, 307
 				]
@@ -24437,16 +24437,16 @@ const declaration_member_method$382_statements = (value: declaration_member_meth
 			);
 		case 'false':
 		case 'literal.boolean.false':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_false$70(value))));
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_false$71(value))));
 		case 'true':
 		case 'literal.boolean.true':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_true$69(value))));
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_true$70(value))));
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_ellipsis$63(value))));
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_ellipsis$64(value))));
 		case 'null':
 		case 'literal.null':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_null$71(value))));
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_null$72(value))));
 		case 'float':
 		case 'literal.number.float':
 			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_number_float$102(value))));
@@ -24864,8 +24864,8 @@ const declaration_member_method_class$382_returnType = (value: declaration_membe
 		return b.type(literal_number_float$102({ $path: 'literal.number.float', $value: value }));
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return b.type(literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value }));
-		if (value === false) return b.type(literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value }));
+		if (value === true) return b.type(literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value }));
+		if (value === false) return b.type(literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value }));
 	}
 	if (isNode(value)) {
 		if (seated(value, [231])) return value;
@@ -24873,7 +24873,7 @@ const declaration_member_method_class$382_returnType = (value: declaration_membe
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 212, 213, 214, 215, 216,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 212, 213, 214, 215, 216,
 					219, 220, 226, 227, 229, 232, 233, 234, 235, 236, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253,
 					260, 261, 262, 292, 293, 294, 295, 296
 				]
@@ -25035,16 +25035,16 @@ const declaration_member_method_class$382_returnType = (value: declaration_membe
 			return b.type(identifier_simple$1(admittedStructure(value, refusedWords0, 'Type.content')));
 		case 'false':
 		case 'literal.boolean.false':
-			return b.type(literal_boolean_false$70(value));
+			return b.type(literal_boolean_false$71(value));
 		case 'true':
 		case 'literal.boolean.true':
-			return b.type(literal_boolean_true$69(value));
+			return b.type(literal_boolean_true$70(value));
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return b.type(literal_ellipsis$63(value));
+			return b.type(literal_ellipsis$64(value));
 		case 'null':
 		case 'literal.null':
-			return b.type(literal_null$71(value));
+			return b.type(literal_null$72(value));
 		case 'float':
 		case 'literal.number.float':
 			return b.type(literal_number_float$102(value));
@@ -25204,13 +25204,13 @@ const declaration_member_method_class$382_statements = (value: declaration_membe
 		if (value === true)
 			return b.simpleStatements(
 				b.simpleStatementsElements(
-					b.expressionStatement(literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value }))
+					b.expressionStatement(literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value }))
 				)
 			);
 		if (value === false)
 			return b.simpleStatements(
 				b.simpleStatementsElements(
-					b.expressionStatement(literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value }))
+					b.expressionStatement(literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value }))
 				)
 			);
 	}
@@ -25223,7 +25223,7 @@ const declaration_member_method_class$382_statements = (value: declaration_membe
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
 					216, 219, 220, 221, 222, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 260,
 					261, 262, 292, 293, 294, 295, 296, 304, 305, 306, 307
 				]
@@ -25587,16 +25587,16 @@ const declaration_member_method_class$382_statements = (value: declaration_membe
 			);
 		case 'false':
 		case 'literal.boolean.false':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_false$70(value))));
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_false$71(value))));
 		case 'true':
 		case 'literal.boolean.true':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_true$69(value))));
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_true$70(value))));
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_ellipsis$63(value))));
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_ellipsis$64(value))));
 		case 'null':
 		case 'literal.null':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_null$71(value))));
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_null$72(value))));
 		case 'float':
 		case 'literal.number.float':
 			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_number_float$102(value))));
@@ -26044,8 +26044,8 @@ const declaration_member_method_class_private_name$382_returnType = (
 		return b.type(literal_number_float$102({ $path: 'literal.number.float', $value: value }));
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return b.type(literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value }));
-		if (value === false) return b.type(literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value }));
+		if (value === true) return b.type(literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value }));
+		if (value === false) return b.type(literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value }));
 	}
 	if (isNode(value)) {
 		if (seated(value, [231])) return value;
@@ -26053,7 +26053,7 @@ const declaration_member_method_class_private_name$382_returnType = (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 212, 213, 214, 215, 216,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 212, 213, 214, 215, 216,
 					219, 220, 226, 227, 229, 232, 233, 234, 235, 236, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253,
 					260, 261, 262, 292, 293, 294, 295, 296
 				]
@@ -26216,16 +26216,16 @@ const declaration_member_method_class_private_name$382_returnType = (
 			return b.type(identifier_simple$1(admittedStructure(value, refusedWords0, 'Type.content')));
 		case 'false':
 		case 'literal.boolean.false':
-			return b.type(literal_boolean_false$70(value));
+			return b.type(literal_boolean_false$71(value));
 		case 'true':
 		case 'literal.boolean.true':
-			return b.type(literal_boolean_true$69(value));
+			return b.type(literal_boolean_true$70(value));
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return b.type(literal_ellipsis$63(value));
+			return b.type(literal_ellipsis$64(value));
 		case 'null':
 		case 'literal.null':
-			return b.type(literal_null$71(value));
+			return b.type(literal_null$72(value));
 		case 'float':
 		case 'literal.number.float':
 			return b.type(literal_number_float$102(value));
@@ -26387,13 +26387,13 @@ const declaration_member_method_class_private_name$382_statements = (
 		if (value === true)
 			return b.simpleStatements(
 				b.simpleStatementsElements(
-					b.expressionStatement(literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value }))
+					b.expressionStatement(literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value }))
 				)
 			);
 		if (value === false)
 			return b.simpleStatements(
 				b.simpleStatementsElements(
-					b.expressionStatement(literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value }))
+					b.expressionStatement(literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value }))
 				)
 			);
 	}
@@ -26406,7 +26406,7 @@ const declaration_member_method_class_private_name$382_statements = (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
 					216, 219, 220, 221, 222, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 260,
 					261, 262, 292, 293, 294, 295, 296, 304, 305, 306, 307
 				]
@@ -26771,16 +26771,16 @@ const declaration_member_method_class_private_name$382_statements = (
 			);
 		case 'false':
 		case 'literal.boolean.false':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_false$70(value))));
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_false$71(value))));
 		case 'true':
 		case 'literal.boolean.true':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_true$69(value))));
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_true$70(value))));
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_ellipsis$63(value))));
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_ellipsis$64(value))));
 		case 'null':
 		case 'literal.null':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_null$71(value))));
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_null$72(value))));
 		case 'float':
 		case 'literal.number.float':
 			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_number_float$102(value))));
@@ -27218,8 +27218,8 @@ const declaration_member_method_private_name$382_returnType = (
 		return b.type(literal_number_float$102({ $path: 'literal.number.float', $value: value }));
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return b.type(literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value }));
-		if (value === false) return b.type(literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value }));
+		if (value === true) return b.type(literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value }));
+		if (value === false) return b.type(literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value }));
 	}
 	if (isNode(value)) {
 		if (seated(value, [231])) return value;
@@ -27227,7 +27227,7 @@ const declaration_member_method_private_name$382_returnType = (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 212, 213, 214, 215, 216,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 212, 213, 214, 215, 216,
 					219, 220, 226, 227, 229, 232, 233, 234, 235, 236, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253,
 					260, 261, 262, 292, 293, 294, 295, 296
 				]
@@ -27390,16 +27390,16 @@ const declaration_member_method_private_name$382_returnType = (
 			return b.type(identifier_simple$1(admittedStructure(value, refusedWords0, 'Type.content')));
 		case 'false':
 		case 'literal.boolean.false':
-			return b.type(literal_boolean_false$70(value));
+			return b.type(literal_boolean_false$71(value));
 		case 'true':
 		case 'literal.boolean.true':
-			return b.type(literal_boolean_true$69(value));
+			return b.type(literal_boolean_true$70(value));
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return b.type(literal_ellipsis$63(value));
+			return b.type(literal_ellipsis$64(value));
 		case 'null':
 		case 'literal.null':
-			return b.type(literal_null$71(value));
+			return b.type(literal_null$72(value));
 		case 'float':
 		case 'literal.number.float':
 			return b.type(literal_number_float$102(value));
@@ -27561,13 +27561,13 @@ const declaration_member_method_private_name$382_statements = (
 		if (value === true)
 			return b.simpleStatements(
 				b.simpleStatementsElements(
-					b.expressionStatement(literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value }))
+					b.expressionStatement(literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value }))
 				)
 			);
 		if (value === false)
 			return b.simpleStatements(
 				b.simpleStatementsElements(
-					b.expressionStatement(literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value }))
+					b.expressionStatement(literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value }))
 				)
 			);
 	}
@@ -27580,7 +27580,7 @@ const declaration_member_method_private_name$382_statements = (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
 					216, 219, 220, 221, 222, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 260,
 					261, 262, 292, 293, 294, 295, 296, 304, 305, 306, 307
 				]
@@ -27945,16 +27945,16 @@ const declaration_member_method_private_name$382_statements = (
 			);
 		case 'false':
 		case 'literal.boolean.false':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_false$70(value))));
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_false$71(value))));
 		case 'true':
 		case 'literal.boolean.true':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_true$69(value))));
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_true$70(value))));
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_ellipsis$63(value))));
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_ellipsis$64(value))));
 		case 'null':
 		case 'literal.null':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_null$71(value))));
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_null$72(value))));
 		case 'float':
 		case 'literal.number.float':
 			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_number_float$102(value))));
@@ -28390,8 +28390,8 @@ const declaration_member_method_special$382$1_returnType = (
 		return b.type(literal_number_float$102({ $path: 'literal.number.float', $value: value }));
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return b.type(literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value }));
-		if (value === false) return b.type(literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value }));
+		if (value === true) return b.type(literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value }));
+		if (value === false) return b.type(literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value }));
 	}
 	if (isNode(value)) {
 		if (seated(value, [231])) return value;
@@ -28399,7 +28399,7 @@ const declaration_member_method_special$382$1_returnType = (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 212, 213, 214, 215, 216,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 212, 213, 214, 215, 216,
 					219, 220, 226, 227, 229, 232, 233, 234, 235, 236, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253,
 					260, 261, 262, 292, 293, 294, 295, 296
 				]
@@ -28562,16 +28562,16 @@ const declaration_member_method_special$382$1_returnType = (
 			return b.type(identifier_simple$1(admittedStructure(value, refusedWords0, 'Type.content')));
 		case 'false':
 		case 'literal.boolean.false':
-			return b.type(literal_boolean_false$70(value));
+			return b.type(literal_boolean_false$71(value));
 		case 'true':
 		case 'literal.boolean.true':
-			return b.type(literal_boolean_true$69(value));
+			return b.type(literal_boolean_true$70(value));
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return b.type(literal_ellipsis$63(value));
+			return b.type(literal_ellipsis$64(value));
 		case 'null':
 		case 'literal.null':
-			return b.type(literal_null$71(value));
+			return b.type(literal_null$72(value));
 		case 'float':
 		case 'literal.number.float':
 			return b.type(literal_number_float$102(value));
@@ -28733,13 +28733,13 @@ const declaration_member_method_special$382$1_statements = (
 		if (value === true)
 			return b.simpleStatements(
 				b.simpleStatementsElements(
-					b.expressionStatement(literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value }))
+					b.expressionStatement(literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value }))
 				)
 			);
 		if (value === false)
 			return b.simpleStatements(
 				b.simpleStatementsElements(
-					b.expressionStatement(literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value }))
+					b.expressionStatement(literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value }))
 				)
 			);
 	}
@@ -28752,7 +28752,7 @@ const declaration_member_method_special$382$1_statements = (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
 					216, 219, 220, 221, 222, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 260,
 					261, 262, 292, 293, 294, 295, 296, 304, 305, 306, 307
 				]
@@ -29117,16 +29117,16 @@ const declaration_member_method_special$382$1_statements = (
 			);
 		case 'false':
 		case 'literal.boolean.false':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_false$70(value))));
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_false$71(value))));
 		case 'true':
 		case 'literal.boolean.true':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_true$69(value))));
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_true$70(value))));
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_ellipsis$63(value))));
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_ellipsis$64(value))));
 		case 'null':
 		case 'literal.null':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_null$71(value))));
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_null$72(value))));
 		case 'float':
 		case 'literal.number.float':
 			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_number_float$102(value))));
@@ -29562,8 +29562,8 @@ const declaration_member_method_special$382_returnType = (
 		return b.type(literal_number_float$102({ $path: 'literal.number.float', $value: value }));
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return b.type(literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value }));
-		if (value === false) return b.type(literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value }));
+		if (value === true) return b.type(literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value }));
+		if (value === false) return b.type(literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value }));
 	}
 	if (isNode(value)) {
 		if (seated(value, [231])) return value;
@@ -29571,7 +29571,7 @@ const declaration_member_method_special$382_returnType = (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 212, 213, 214, 215, 216,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 212, 213, 214, 215, 216,
 					219, 220, 226, 227, 229, 232, 233, 234, 235, 236, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253,
 					260, 261, 262, 292, 293, 294, 295, 296
 				]
@@ -29734,16 +29734,16 @@ const declaration_member_method_special$382_returnType = (
 			return b.type(identifier_simple$1(admittedStructure(value, refusedWords0, 'Type.content')));
 		case 'false':
 		case 'literal.boolean.false':
-			return b.type(literal_boolean_false$70(value));
+			return b.type(literal_boolean_false$71(value));
 		case 'true':
 		case 'literal.boolean.true':
-			return b.type(literal_boolean_true$69(value));
+			return b.type(literal_boolean_true$70(value));
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return b.type(literal_ellipsis$63(value));
+			return b.type(literal_ellipsis$64(value));
 		case 'null':
 		case 'literal.null':
-			return b.type(literal_null$71(value));
+			return b.type(literal_null$72(value));
 		case 'float':
 		case 'literal.number.float':
 			return b.type(literal_number_float$102(value));
@@ -29905,13 +29905,13 @@ const declaration_member_method_special$382_statements = (
 		if (value === true)
 			return b.simpleStatements(
 				b.simpleStatementsElements(
-					b.expressionStatement(literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value }))
+					b.expressionStatement(literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value }))
 				)
 			);
 		if (value === false)
 			return b.simpleStatements(
 				b.simpleStatementsElements(
-					b.expressionStatement(literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value }))
+					b.expressionStatement(literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value }))
 				)
 			);
 	}
@@ -29924,7 +29924,7 @@ const declaration_member_method_special$382_statements = (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
 					216, 219, 220, 221, 222, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 260,
 					261, 262, 292, 293, 294, 295, 296, 304, 305, 306, 307
 				]
@@ -30289,16 +30289,16 @@ const declaration_member_method_special$382_statements = (
 			);
 		case 'false':
 		case 'literal.boolean.false':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_false$70(value))));
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_false$71(value))));
 		case 'true':
 		case 'literal.boolean.true':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_true$69(value))));
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_true$70(value))));
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_ellipsis$63(value))));
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_ellipsis$64(value))));
 		case 'null':
 		case 'literal.null':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_null$71(value))));
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_null$72(value))));
 		case 'float':
 		case 'literal.number.float':
 			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_number_float$102(value))));
@@ -30726,8 +30726,8 @@ const declaration_member_method_static$382_returnType = (
 		return b.type(literal_number_float$102({ $path: 'literal.number.float', $value: value }));
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return b.type(literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value }));
-		if (value === false) return b.type(literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value }));
+		if (value === true) return b.type(literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value }));
+		if (value === false) return b.type(literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value }));
 	}
 	if (isNode(value)) {
 		if (seated(value, [231])) return value;
@@ -30735,7 +30735,7 @@ const declaration_member_method_static$382_returnType = (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 212, 213, 214, 215, 216,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 212, 213, 214, 215, 216,
 					219, 220, 226, 227, 229, 232, 233, 234, 235, 236, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253,
 					260, 261, 262, 292, 293, 294, 295, 296
 				]
@@ -30897,16 +30897,16 @@ const declaration_member_method_static$382_returnType = (
 			return b.type(identifier_simple$1(admittedStructure(value, refusedWords0, 'Type.content')));
 		case 'false':
 		case 'literal.boolean.false':
-			return b.type(literal_boolean_false$70(value));
+			return b.type(literal_boolean_false$71(value));
 		case 'true':
 		case 'literal.boolean.true':
-			return b.type(literal_boolean_true$69(value));
+			return b.type(literal_boolean_true$70(value));
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return b.type(literal_ellipsis$63(value));
+			return b.type(literal_ellipsis$64(value));
 		case 'null':
 		case 'literal.null':
-			return b.type(literal_null$71(value));
+			return b.type(literal_null$72(value));
 		case 'float':
 		case 'literal.number.float':
 			return b.type(literal_number_float$102(value));
@@ -31068,13 +31068,13 @@ const declaration_member_method_static$382_statements = (
 		if (value === true)
 			return b.simpleStatements(
 				b.simpleStatementsElements(
-					b.expressionStatement(literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value }))
+					b.expressionStatement(literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value }))
 				)
 			);
 		if (value === false)
 			return b.simpleStatements(
 				b.simpleStatementsElements(
-					b.expressionStatement(literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value }))
+					b.expressionStatement(literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value }))
 				)
 			);
 	}
@@ -31087,7 +31087,7 @@ const declaration_member_method_static$382_statements = (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
 					216, 219, 220, 221, 222, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 260,
 					261, 262, 292, 293, 294, 295, 296, 304, 305, 306, 307
 				]
@@ -31451,16 +31451,16 @@ const declaration_member_method_static$382_statements = (
 			);
 		case 'false':
 		case 'literal.boolean.false':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_false$70(value))));
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_false$71(value))));
 		case 'true':
 		case 'literal.boolean.true':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_true$69(value))));
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_true$70(value))));
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_ellipsis$63(value))));
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_ellipsis$64(value))));
 		case 'null':
 		case 'literal.null':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_null$71(value))));
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_null$72(value))));
 		case 'float':
 		case 'literal.number.float':
 			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_number_float$102(value))));
@@ -31908,8 +31908,8 @@ const declaration_member_method_static_private_name$382_returnType = (
 		return b.type(literal_number_float$102({ $path: 'literal.number.float', $value: value }));
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return b.type(literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value }));
-		if (value === false) return b.type(literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value }));
+		if (value === true) return b.type(literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value }));
+		if (value === false) return b.type(literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value }));
 	}
 	if (isNode(value)) {
 		if (seated(value, [231])) return value;
@@ -31917,7 +31917,7 @@ const declaration_member_method_static_private_name$382_returnType = (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 212, 213, 214, 215, 216,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 212, 213, 214, 215, 216,
 					219, 220, 226, 227, 229, 232, 233, 234, 235, 236, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253,
 					260, 261, 262, 292, 293, 294, 295, 296
 				]
@@ -32080,16 +32080,16 @@ const declaration_member_method_static_private_name$382_returnType = (
 			return b.type(identifier_simple$1(admittedStructure(value, refusedWords0, 'Type.content')));
 		case 'false':
 		case 'literal.boolean.false':
-			return b.type(literal_boolean_false$70(value));
+			return b.type(literal_boolean_false$71(value));
 		case 'true':
 		case 'literal.boolean.true':
-			return b.type(literal_boolean_true$69(value));
+			return b.type(literal_boolean_true$70(value));
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return b.type(literal_ellipsis$63(value));
+			return b.type(literal_ellipsis$64(value));
 		case 'null':
 		case 'literal.null':
-			return b.type(literal_null$71(value));
+			return b.type(literal_null$72(value));
 		case 'float':
 		case 'literal.number.float':
 			return b.type(literal_number_float$102(value));
@@ -32251,13 +32251,13 @@ const declaration_member_method_static_private_name$382_statements = (
 		if (value === true)
 			return b.simpleStatements(
 				b.simpleStatementsElements(
-					b.expressionStatement(literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value }))
+					b.expressionStatement(literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value }))
 				)
 			);
 		if (value === false)
 			return b.simpleStatements(
 				b.simpleStatementsElements(
-					b.expressionStatement(literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value }))
+					b.expressionStatement(literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value }))
 				)
 			);
 	}
@@ -32270,7 +32270,7 @@ const declaration_member_method_static_private_name$382_statements = (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
 					216, 219, 220, 221, 222, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 260,
 					261, 262, 292, 293, 294, 295, 296, 304, 305, 306, 307
 				]
@@ -32635,16 +32635,16 @@ const declaration_member_method_static_private_name$382_statements = (
 			);
 		case 'false':
 		case 'literal.boolean.false':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_false$70(value))));
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_false$71(value))));
 		case 'true':
 		case 'literal.boolean.true':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_true$69(value))));
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_true$70(value))));
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_ellipsis$63(value))));
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_ellipsis$64(value))));
 		case 'null':
 		case 'literal.null':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_null$71(value))));
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_null$72(value))));
 		case 'float':
 		case 'literal.number.float':
 			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_number_float$102(value))));
@@ -32886,15 +32886,15 @@ const declaration_parameter$206_default = (value: declaration_parameter$Slots['d
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
 					216, 219, 220, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 260, 261, 262, 292,
 					293, 294, 295, 296
 				]
@@ -33054,16 +33054,16 @@ const declaration_parameter$206_default = (value: declaration_parameter$Slots['d
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'DefaultParameter.default'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -33202,15 +33202,15 @@ const declaration_parameter$207_default = (value: declaration_parameter$Slots['d
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
 					216, 219, 220, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 260, 261, 262, 292,
 					293, 294, 295, 296
 				]
@@ -33370,16 +33370,16 @@ const declaration_parameter$207_default = (value: declaration_parameter$Slots['d
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'TypedDefaultParameter.default'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -33515,8 +33515,8 @@ const declaration_parameter$207_type = (value: declaration_parameter$Slots['type
 		return b.type(literal_number_float$102({ $path: 'literal.number.float', $value: value }));
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return b.type(literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value }));
-		if (value === false) return b.type(literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value }));
+		if (value === true) return b.type(literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value }));
+		if (value === false) return b.type(literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value }));
 	}
 	if (isNode(value)) {
 		if (seated(value, [231])) return value;
@@ -33524,7 +33524,7 @@ const declaration_parameter$207_type = (value: declaration_parameter$Slots['type
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 212, 213, 214, 215, 216,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 212, 213, 214, 215, 216,
 					219, 220, 226, 227, 229, 232, 233, 234, 235, 236, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253,
 					260, 261, 262, 292, 293, 294, 295, 296
 				]
@@ -33686,16 +33686,16 @@ const declaration_parameter$207_type = (value: declaration_parameter$Slots['type
 			return b.type(identifier_simple$1(admittedStructure(value, refusedWords0, 'Type.content')));
 		case 'false':
 		case 'literal.boolean.false':
-			return b.type(literal_boolean_false$70(value));
+			return b.type(literal_boolean_false$71(value));
 		case 'true':
 		case 'literal.boolean.true':
-			return b.type(literal_boolean_true$69(value));
+			return b.type(literal_boolean_true$70(value));
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return b.type(literal_ellipsis$63(value));
+			return b.type(literal_ellipsis$64(value));
 		case 'null':
 		case 'literal.null':
-			return b.type(literal_null$71(value));
+			return b.type(literal_null$72(value));
 		case 'float':
 		case 'literal.number.float':
 			return b.type(literal_number_float$102(value));
@@ -33853,8 +33853,8 @@ const declaration_parameter$230_type = (value: declaration_parameter$Slots['type
 		return b.type(literal_number_float$102({ $path: 'literal.number.float', $value: value }));
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return b.type(literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value }));
-		if (value === false) return b.type(literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value }));
+		if (value === true) return b.type(literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value }));
+		if (value === false) return b.type(literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value }));
 	}
 	if (isNode(value)) {
 		if (seated(value, [231])) return value;
@@ -33862,7 +33862,7 @@ const declaration_parameter$230_type = (value: declaration_parameter$Slots['type
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 212, 213, 214, 215, 216,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 212, 213, 214, 215, 216,
 					219, 220, 226, 227, 229, 232, 233, 234, 235, 236, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253,
 					260, 261, 262, 292, 293, 294, 295, 296
 				]
@@ -34024,16 +34024,16 @@ const declaration_parameter$230_type = (value: declaration_parameter$Slots['type
 			return b.type(identifier_simple$1(admittedStructure(value, refusedWords0, 'Type.content')));
 		case 'false':
 		case 'literal.boolean.false':
-			return b.type(literal_boolean_false$70(value));
+			return b.type(literal_boolean_false$71(value));
 		case 'true':
 		case 'literal.boolean.true':
-			return b.type(literal_boolean_true$69(value));
+			return b.type(literal_boolean_true$70(value));
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return b.type(literal_ellipsis$63(value));
+			return b.type(literal_ellipsis$64(value));
 		case 'null':
 		case 'literal.null':
-			return b.type(literal_null$71(value));
+			return b.type(literal_null$72(value));
 		case 'float':
 		case 'literal.number.float':
 			return b.type(literal_number_float$102(value));
@@ -34237,15 +34237,15 @@ const declaration_type_class$182_bases$item = (value: declaration_type_class$Slo
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 176, 177, 184, 211, 212,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 176, 177, 184, 211, 212,
 					213, 214, 215, 216, 219, 220, 226, 227, 229, 237, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253,
 					260, 261, 262, 292, 293, 294, 295, 296
 				]
@@ -34416,16 +34416,16 @@ const declaration_type_class$182_bases$item = (value: declaration_type_class$Slo
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ArgumentListElements.items'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -34638,13 +34638,13 @@ const declaration_type_class$182_members = (value: declaration_type_class$Slots[
 		if (value === true)
 			return b.simpleStatements(
 				b.simpleStatementsElements(
-					b.expressionStatement(literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value }))
+					b.expressionStatement(literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value }))
 				)
 			);
 		if (value === false)
 			return b.simpleStatements(
 				b.simpleStatementsElements(
-					b.expressionStatement(literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value }))
+					b.expressionStatement(literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value }))
 				)
 			);
 	}
@@ -34657,7 +34657,7 @@ const declaration_type_class$182_members = (value: declaration_type_class$Slots[
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
 					216, 219, 220, 221, 222, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 260,
 					261, 262, 292, 293, 294, 295, 296, 304, 305, 306, 307
 				]
@@ -35505,16 +35505,16 @@ const declaration_type_class$182_members = (value: declaration_type_class$Slots[
 			);
 		case 'false':
 		case 'literal.boolean.false':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_false$70(value))));
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_false$71(value))));
 		case 'true':
 		case 'literal.boolean.true':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_true$69(value))));
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_true$70(value))));
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_ellipsis$63(value))));
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_ellipsis$64(value))));
 		case 'null':
 		case 'literal.null':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_null$71(value))));
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_null$72(value))));
 		case 'float':
 		case 'literal.number.float':
 			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_number_float$102(value))));
@@ -35773,8 +35773,8 @@ const declaration_type_parameter$333_bounds = (value: declaration_type_parameter
 		return b.type(literal_number_float$102({ $path: 'literal.number.float', $value: value }));
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return b.type(literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value }));
-		if (value === false) return b.type(literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value }));
+		if (value === true) return b.type(literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value }));
+		if (value === false) return b.type(literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value }));
 	}
 	if (isNode(value)) {
 		if (seated(value, [231])) return value;
@@ -35782,7 +35782,7 @@ const declaration_type_parameter$333_bounds = (value: declaration_type_parameter
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 212, 213, 214, 215, 216,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 212, 213, 214, 215, 216,
 					219, 220, 226, 227, 229, 232, 233, 234, 235, 236, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253,
 					260, 261, 262, 292, 293, 294, 295, 296
 				]
@@ -35944,16 +35944,16 @@ const declaration_type_parameter$333_bounds = (value: declaration_type_parameter
 			return b.type(identifier_simple$1(admittedStructure(value, refusedWords0, 'Type.content')));
 		case 'false':
 		case 'literal.boolean.false':
-			return b.type(literal_boolean_false$70(value));
+			return b.type(literal_boolean_false$71(value));
 		case 'true':
 		case 'literal.boolean.true':
-			return b.type(literal_boolean_true$69(value));
+			return b.type(literal_boolean_true$70(value));
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return b.type(literal_ellipsis$63(value));
+			return b.type(literal_ellipsis$64(value));
 		case 'null':
 		case 'literal.null':
-			return b.type(literal_null$71(value));
+			return b.type(literal_null$72(value));
 		case 'float':
 		case 'literal.number.float':
 			return b.type(literal_number_float$102(value));
@@ -36090,8 +36090,8 @@ const declaration_type_parameter$333_default = (value: declaration_type_paramete
 		return b.type(literal_number_float$102({ $path: 'literal.number.float', $value: value }));
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return b.type(literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value }));
-		if (value === false) return b.type(literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value }));
+		if (value === true) return b.type(literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value }));
+		if (value === false) return b.type(literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value }));
 	}
 	if (isNode(value)) {
 		if (seated(value, [231])) return value;
@@ -36099,7 +36099,7 @@ const declaration_type_parameter$333_default = (value: declaration_type_paramete
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 212, 213, 214, 215, 216,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 212, 213, 214, 215, 216,
 					219, 220, 226, 227, 229, 232, 233, 234, 235, 236, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253,
 					260, 261, 262, 292, 293, 294, 295, 296
 				]
@@ -36261,16 +36261,16 @@ const declaration_type_parameter$333_default = (value: declaration_type_paramete
 			return b.type(identifier_simple$1(admittedStructure(value, refusedWords0, 'Type.content')));
 		case 'false':
 		case 'literal.boolean.false':
-			return b.type(literal_boolean_false$70(value));
+			return b.type(literal_boolean_false$71(value));
 		case 'true':
 		case 'literal.boolean.true':
-			return b.type(literal_boolean_true$69(value));
+			return b.type(literal_boolean_true$70(value));
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return b.type(literal_ellipsis$63(value));
+			return b.type(literal_ellipsis$64(value));
 		case 'null':
 		case 'literal.null':
-			return b.type(literal_null$71(value));
+			return b.type(literal_null$72(value));
 		case 'float':
 		case 'literal.number.float':
 			return b.type(literal_number_float$102(value));
@@ -36421,8 +36421,8 @@ const declaration_type_parameter_parameters$335_default = (
 		return b.type(literal_number_float$102({ $path: 'literal.number.float', $value: value }));
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return b.type(literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value }));
-		if (value === false) return b.type(literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value }));
+		if (value === true) return b.type(literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value }));
+		if (value === false) return b.type(literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value }));
 	}
 	if (isNode(value)) {
 		if (seated(value, [231])) return value;
@@ -36430,7 +36430,7 @@ const declaration_type_parameter_parameters$335_default = (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 212, 213, 214, 215, 216,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 212, 213, 214, 215, 216,
 					219, 220, 226, 227, 229, 232, 233, 234, 235, 236, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253,
 					260, 261, 262, 292, 293, 294, 295, 296
 				]
@@ -36593,16 +36593,16 @@ const declaration_type_parameter_parameters$335_default = (
 			return b.type(identifier_simple$1(admittedStructure(value, refusedWords0, 'Type.content')));
 		case 'false':
 		case 'literal.boolean.false':
-			return b.type(literal_boolean_false$70(value));
+			return b.type(literal_boolean_false$71(value));
 		case 'true':
 		case 'literal.boolean.true':
-			return b.type(literal_boolean_true$69(value));
+			return b.type(literal_boolean_true$70(value));
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return b.type(literal_ellipsis$63(value));
+			return b.type(literal_ellipsis$64(value));
 		case 'null':
 		case 'literal.null':
-			return b.type(literal_null$71(value));
+			return b.type(literal_null$72(value));
 		case 'float':
 		case 'literal.number.float':
 			return b.type(literal_number_float$102(value));
@@ -36753,8 +36753,8 @@ const declaration_type_parameter_variadic$334_default = (
 		return b.type(literal_number_float$102({ $path: 'literal.number.float', $value: value }));
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return b.type(literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value }));
-		if (value === false) return b.type(literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value }));
+		if (value === true) return b.type(literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value }));
+		if (value === false) return b.type(literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value }));
 	}
 	if (isNode(value)) {
 		if (seated(value, [231])) return value;
@@ -36762,7 +36762,7 @@ const declaration_type_parameter_variadic$334_default = (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 212, 213, 214, 215, 216,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 212, 213, 214, 215, 216,
 					219, 220, 226, 227, 229, 232, 233, 234, 235, 236, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253,
 					260, 261, 262, 292, 293, 294, 295, 296
 				]
@@ -36924,16 +36924,16 @@ const declaration_type_parameter_variadic$334_default = (
 			return b.type(identifier_simple$1(admittedStructure(value, refusedWords0, 'Type.content')));
 		case 'false':
 		case 'literal.boolean.false':
-			return b.type(literal_boolean_false$70(value));
+			return b.type(literal_boolean_false$71(value));
 		case 'true':
 		case 'literal.boolean.true':
-			return b.type(literal_boolean_true$69(value));
+			return b.type(literal_boolean_true$70(value));
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return b.type(literal_ellipsis$63(value));
+			return b.type(literal_ellipsis$64(value));
 		case 'null':
 		case 'literal.null':
-			return b.type(literal_null$71(value));
+			return b.type(literal_null$72(value));
 		case 'float':
 		case 'literal.number.float':
 			return b.type(literal_number_float$102(value));
@@ -37134,8 +37134,8 @@ const declaration_type_type_alias$181_value = (value: declaration_type_type_alia
 		return b.type(literal_number_float$102({ $path: 'literal.number.float', $value: value }));
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return b.type(literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value }));
-		if (value === false) return b.type(literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value }));
+		if (value === true) return b.type(literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value }));
+		if (value === false) return b.type(literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value }));
 	}
 	if (isNode(value)) {
 		if (seated(value, [231])) return value;
@@ -37143,7 +37143,7 @@ const declaration_type_type_alias$181_value = (value: declaration_type_type_alia
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 212, 213, 214, 215, 216,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 212, 213, 214, 215, 216,
 					219, 220, 226, 227, 229, 232, 233, 234, 235, 236, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253,
 					260, 261, 262, 292, 293, 294, 295, 296
 				]
@@ -37305,16 +37305,16 @@ const declaration_type_type_alias$181_value = (value: declaration_type_type_alia
 			return b.type(identifier_simple$1(admittedStructure(value, refusedWords0, 'Type.content')));
 		case 'false':
 		case 'literal.boolean.false':
-			return b.type(literal_boolean_false$70(value));
+			return b.type(literal_boolean_false$71(value));
 		case 'true':
 		case 'literal.boolean.true':
-			return b.type(literal_boolean_true$69(value));
+			return b.type(literal_boolean_true$70(value));
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return b.type(literal_ellipsis$63(value));
+			return b.type(literal_ellipsis$64(value));
 		case 'null':
 		case 'literal.null':
-			return b.type(literal_null$71(value));
+			return b.type(literal_null$72(value));
 		case 'float':
 		case 'literal.number.float':
 			return b.type(literal_number_float$102(value));
@@ -37490,15 +37490,15 @@ const declaration_variable$304_value = (value: declaration_variable$Slots['value
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 189, 211, 212, 213, 214,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 189, 211, 212, 213, 214,
 					215, 216, 219, 220, 221, 223, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253,
 					260, 261, 262, 292, 293, 294, 295, 296, 304, 305, 306
 				]
@@ -37680,16 +37680,16 @@ const declaration_variable$304_value = (value: declaration_variable$Slots['value
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'AssignmentUntyped.value'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -37851,8 +37851,8 @@ const declaration_variable$305_type = (value: declaration_variable$Slots['type']
 		return b.type(literal_number_float$102({ $path: 'literal.number.float', $value: value }));
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return b.type(literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value }));
-		if (value === false) return b.type(literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value }));
+		if (value === true) return b.type(literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value }));
+		if (value === false) return b.type(literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value }));
 	}
 	if (isNode(value)) {
 		if (seated(value, [231])) return value;
@@ -37860,7 +37860,7 @@ const declaration_variable$305_type = (value: declaration_variable$Slots['type']
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 212, 213, 214, 215, 216,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 212, 213, 214, 215, 216,
 					219, 220, 226, 227, 229, 232, 233, 234, 235, 236, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253,
 					260, 261, 262, 292, 293, 294, 295, 296
 				]
@@ -38022,16 +38022,16 @@ const declaration_variable$305_type = (value: declaration_variable$Slots['type']
 			return b.type(identifier_simple$1(admittedStructure(value, refusedWords0, 'Type.content')));
 		case 'false':
 		case 'literal.boolean.false':
-			return b.type(literal_boolean_false$70(value));
+			return b.type(literal_boolean_false$71(value));
 		case 'true':
 		case 'literal.boolean.true':
-			return b.type(literal_boolean_true$69(value));
+			return b.type(literal_boolean_true$70(value));
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return b.type(literal_ellipsis$63(value));
+			return b.type(literal_ellipsis$64(value));
 		case 'null':
 		case 'literal.null':
-			return b.type(literal_null$71(value));
+			return b.type(literal_null$72(value));
 		case 'float':
 		case 'literal.number.float':
 			return b.type(literal_number_float$102(value));
@@ -38205,8 +38205,8 @@ const declaration_variable$306_type = (value: declaration_variable$Slots['type']
 		return b.type(literal_number_float$102({ $path: 'literal.number.float', $value: value }));
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return b.type(literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value }));
-		if (value === false) return b.type(literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value }));
+		if (value === true) return b.type(literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value }));
+		if (value === false) return b.type(literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value }));
 	}
 	if (isNode(value)) {
 		if (seated(value, [231])) return value;
@@ -38214,7 +38214,7 @@ const declaration_variable$306_type = (value: declaration_variable$Slots['type']
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 212, 213, 214, 215, 216,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 212, 213, 214, 215, 216,
 					219, 220, 226, 227, 229, 232, 233, 234, 235, 236, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253,
 					260, 261, 262, 292, 293, 294, 295, 296
 				]
@@ -38376,16 +38376,16 @@ const declaration_variable$306_type = (value: declaration_variable$Slots['type']
 			return b.type(identifier_simple$1(admittedStructure(value, refusedWords0, 'Type.content')));
 		case 'false':
 		case 'literal.boolean.false':
-			return b.type(literal_boolean_false$70(value));
+			return b.type(literal_boolean_false$71(value));
 		case 'true':
 		case 'literal.boolean.true':
-			return b.type(literal_boolean_true$69(value));
+			return b.type(literal_boolean_true$70(value));
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return b.type(literal_ellipsis$63(value));
+			return b.type(literal_ellipsis$64(value));
 		case 'null':
 		case 'literal.null':
-			return b.type(literal_null$71(value));
+			return b.type(literal_null$72(value));
 		case 'float':
 		case 'literal.number.float':
 			return b.type(literal_number_float$102(value));
@@ -38513,15 +38513,15 @@ const declaration_variable$306_value = (value: declaration_variable$Slots['value
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 189, 211, 212, 213, 214,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 189, 211, 212, 213, 214,
 					215, 216, 219, 220, 223, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 260,
 					261, 262, 292, 293, 294, 295, 296
 				]
@@ -38689,16 +38689,16 @@ const declaration_variable$306_value = (value: declaration_variable$Slots['value
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'AssignmentTyped.value'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -38812,15 +38812,15 @@ const element_comparator_comparison_equal$314_right = (value: element_comparator
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
 					238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 292, 293, 294, 295, 296
 				]
 			)
@@ -38927,16 +38927,16 @@ const element_comparator_comparison_equal$314_right = (value: element_comparator
 			);
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -39050,15 +39050,15 @@ const element_comparator_comparison_greater$314_right = (
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
 					238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 292, 293, 294, 295, 296
 				]
 			)
@@ -39165,16 +39165,16 @@ const element_comparator_comparison_greater$314_right = (
 			);
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -39288,15 +39288,15 @@ const element_comparator_comparison_greater_equal$314_right = (
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
 					238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 292, 293, 294, 295, 296
 				]
 			)
@@ -39404,16 +39404,16 @@ const element_comparator_comparison_greater_equal$314_right = (
 			);
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -39525,15 +39525,15 @@ const element_comparator_comparison_less$314_right = (value: element_comparator_
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
 					238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 292, 293, 294, 295, 296
 				]
 			)
@@ -39640,16 +39640,16 @@ const element_comparator_comparison_less$314_right = (value: element_comparator_
 			);
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -39763,15 +39763,15 @@ const element_comparator_comparison_less_equal$314_right = (
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
 					238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 292, 293, 294, 295, 296
 				]
 			)
@@ -39879,16 +39879,16 @@ const element_comparator_comparison_less_equal$314_right = (
 			);
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -40002,15 +40002,15 @@ const element_comparator_comparison_not_equal$314_right = (
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
 					238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 292, 293, 294, 295, 296
 				]
 			)
@@ -40118,16 +40118,16 @@ const element_comparator_comparison_not_equal$314_right = (
 			);
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -40241,15 +40241,15 @@ const element_comparator_comparison_not_equal_legacy$314_right = (
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
 					238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 292, 293, 294, 295, 296
 				]
 			)
@@ -40357,16 +40357,16 @@ const element_comparator_comparison_not_equal_legacy$314_right = (
 			);
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -40478,15 +40478,15 @@ const element_comparator_identity_is$314_right = (value: element_comparator_iden
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
 					238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 292, 293, 294, 295, 296
 				]
 			)
@@ -40593,16 +40593,16 @@ const element_comparator_identity_is$314_right = (value: element_comparator_iden
 			);
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -40714,15 +40714,15 @@ const element_comparator_identity_is_not$314_right = (value: element_comparator_
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
 					238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 292, 293, 294, 295, 296
 				]
 			)
@@ -40829,16 +40829,16 @@ const element_comparator_identity_is_not$314_right = (value: element_comparator_
 			);
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -40950,15 +40950,15 @@ const element_comparator_membership_in$314_right = (value: element_comparator_me
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
 					238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 292, 293, 294, 295, 296
 				]
 			)
@@ -41065,16 +41065,16 @@ const element_comparator_membership_in$314_right = (value: element_comparator_me
 			);
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -41186,15 +41186,15 @@ const element_comparator_membership_not_in$314_right = (value: element_comparato
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
 					238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 292, 293, 294, 295, 296
 				]
 			)
@@ -41301,16 +41301,16 @@ const element_comparator_membership_not_in$314_right = (value: element_comparato
 			);
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -41422,15 +41422,15 @@ const element_pair$242_key = (value: element_pair$Slots['key']) => {
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
 					216, 219, 220, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 260, 261, 262, 292,
 					293, 294, 295, 296
 				]
@@ -41590,16 +41590,16 @@ const element_pair$242_key = (value: element_pair$Slots['key']) => {
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'Pair.key'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -41711,15 +41711,15 @@ const element_pair$242_value = (value: element_pair$Slots['value']) => {
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
 					216, 219, 220, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 260, 261, 262, 292,
 					293, 294, 295, 296
 				]
@@ -41879,16 +41879,16 @@ const element_pair$242_value = (value: element_pair$Slots['value']) => {
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'Pair.value'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -42000,15 +42000,15 @@ const element_resource$172_target = (value: element_resource$Slots['target']) =>
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
 					216, 219, 220, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 260, 261, 262, 292,
 					293, 294, 295, 296
 				]
@@ -42168,16 +42168,16 @@ const element_resource$172_target = (value: element_resource$Slots['target']) =>
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'AsPatternTarget.content'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -42289,15 +42289,15 @@ const element_resource$172_value = (value: element_resource$Slots['value']) => {
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 213, 214, 215, 216, 219, 220,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 213, 214, 215, 216, 219, 220,
 					226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 262
 				]
 			)
@@ -42456,16 +42456,16 @@ const element_resource$172_value = (value: element_resource$Slots['value']) => {
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'WithItem.value'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -42577,15 +42577,15 @@ const element_resource$172_value$1 = (value: element_resource$Slots['value']) =>
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
 					216, 219, 220, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 260, 261, 262, 292,
 					293, 294, 295, 296
 				]
@@ -42745,16 +42745,16 @@ const element_resource$172_value$1 = (value: element_resource$Slots['value']) =>
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'AsPattern.expression'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -42866,15 +42866,15 @@ const element_spread$176_expression = (value: element_spread$Slots['expression']
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
 					216, 219, 220, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 260, 261, 262, 292,
 					293, 294, 295, 296
 				]
@@ -43034,16 +43034,16 @@ const element_spread$176_expression = (value: element_spread$Slots['expression']
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ListSplat.expression'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -43155,15 +43155,15 @@ const element_spread_map$177_expression = (value: element_spread_map$Slots['expr
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
 					216, 219, 220, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 260, 261, 262, 292,
 					293, 294, 295, 296
 				]
@@ -43323,16 +43323,16 @@ const element_spread_map$177_expression = (value: element_spread_map$Slots['expr
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'DictionarySplat.expression'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -43491,15 +43491,15 @@ const expression_assignment$151_right = (value: expression_assignment$Slots['rig
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
 					216, 219, 220, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 260, 261, 262, 292,
 					293, 294, 295, 296
 				]
@@ -43659,16 +43659,16 @@ const expression_assignment$151_right = (value: expression_assignment$Slots['rig
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'NamedExpression.right'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -43830,15 +43830,15 @@ const expression_assignment_compound_add$222_right = (value: expression_assignme
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 189, 211, 212, 213, 214,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 189, 211, 212, 213, 214,
 					215, 216, 219, 220, 223, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 260,
 					261, 262, 292, 293, 294, 295, 296
 				]
@@ -44006,16 +44006,16 @@ const expression_assignment_compound_add$222_right = (value: expression_assignme
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'AugmentedAssignment.right'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -44187,15 +44187,15 @@ const expression_assignment_compound_bitwise_and$222_right = (
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 189, 211, 212, 213, 214,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 189, 211, 212, 213, 214,
 					215, 216, 219, 220, 223, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 260,
 					261, 262, 292, 293, 294, 295, 296
 				]
@@ -44364,16 +44364,16 @@ const expression_assignment_compound_bitwise_and$222_right = (
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'AugmentedAssignment.right'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -44545,15 +44545,15 @@ const expression_assignment_compound_bitwise_or$222_right = (
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 189, 211, 212, 213, 214,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 189, 211, 212, 213, 214,
 					215, 216, 219, 220, 223, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 260,
 					261, 262, 292, 293, 294, 295, 296
 				]
@@ -44722,16 +44722,16 @@ const expression_assignment_compound_bitwise_or$222_right = (
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'AugmentedAssignment.right'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -44903,15 +44903,15 @@ const expression_assignment_compound_bitwise_xor$222_right = (
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 189, 211, 212, 213, 214,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 189, 211, 212, 213, 214,
 					215, 216, 219, 220, 223, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 260,
 					261, 262, 292, 293, 294, 295, 296
 				]
@@ -45080,16 +45080,16 @@ const expression_assignment_compound_bitwise_xor$222_right = (
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'AugmentedAssignment.right'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -45255,15 +45255,15 @@ const expression_assignment_compound_divide$222_right = (
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 189, 211, 212, 213, 214,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 189, 211, 212, 213, 214,
 					215, 216, 219, 220, 223, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 260,
 					261, 262, 292, 293, 294, 295, 296
 				]
@@ -45431,16 +45431,16 @@ const expression_assignment_compound_divide$222_right = (
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'AugmentedAssignment.right'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -45612,15 +45612,15 @@ const expression_assignment_compound_exponent$222_right = (
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 189, 211, 212, 213, 214,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 189, 211, 212, 213, 214,
 					215, 216, 219, 220, 223, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 260,
 					261, 262, 292, 293, 294, 295, 296
 				]
@@ -45789,16 +45789,16 @@ const expression_assignment_compound_exponent$222_right = (
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'AugmentedAssignment.right'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -45970,15 +45970,15 @@ const expression_assignment_compound_floor_divide$222_right = (
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 189, 211, 212, 213, 214,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 189, 211, 212, 213, 214,
 					215, 216, 219, 220, 223, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 260,
 					261, 262, 292, 293, 294, 295, 296
 				]
@@ -46147,16 +46147,16 @@ const expression_assignment_compound_floor_divide$222_right = (
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'AugmentedAssignment.right'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -46328,15 +46328,15 @@ const expression_assignment_compound_matrix_multiply$222_right = (
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 189, 211, 212, 213, 214,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 189, 211, 212, 213, 214,
 					215, 216, 219, 220, 223, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 260,
 					261, 262, 292, 293, 294, 295, 296
 				]
@@ -46505,16 +46505,16 @@ const expression_assignment_compound_matrix_multiply$222_right = (
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'AugmentedAssignment.right'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -46680,15 +46680,15 @@ const expression_assignment_compound_modulo$222_right = (
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 189, 211, 212, 213, 214,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 189, 211, 212, 213, 214,
 					215, 216, 219, 220, 223, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 260,
 					261, 262, 292, 293, 294, 295, 296
 				]
@@ -46856,16 +46856,16 @@ const expression_assignment_compound_modulo$222_right = (
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'AugmentedAssignment.right'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -47037,15 +47037,15 @@ const expression_assignment_compound_multiply$222_right = (
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 189, 211, 212, 213, 214,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 189, 211, 212, 213, 214,
 					215, 216, 219, 220, 223, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 260,
 					261, 262, 292, 293, 294, 295, 296
 				]
@@ -47214,16 +47214,16 @@ const expression_assignment_compound_multiply$222_right = (
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'AugmentedAssignment.right'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -47395,15 +47395,15 @@ const expression_assignment_compound_shift_left$222_right = (
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 189, 211, 212, 213, 214,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 189, 211, 212, 213, 214,
 					215, 216, 219, 220, 223, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 260,
 					261, 262, 292, 293, 294, 295, 296
 				]
@@ -47572,16 +47572,16 @@ const expression_assignment_compound_shift_left$222_right = (
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'AugmentedAssignment.right'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -47753,15 +47753,15 @@ const expression_assignment_compound_shift_right$222_right = (
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 189, 211, 212, 213, 214,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 189, 211, 212, 213, 214,
 					215, 216, 219, 220, 223, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 260,
 					261, 262, 292, 293, 294, 295, 296
 				]
@@ -47930,16 +47930,16 @@ const expression_assignment_compound_shift_right$222_right = (
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'AugmentedAssignment.right'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -48111,15 +48111,15 @@ const expression_assignment_compound_subtract$222_right = (
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 189, 211, 212, 213, 214,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 189, 211, 212, 213, 214,
 					215, 216, 219, 220, 223, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 260,
 					261, 262, 292, 293, 294, 295, 296
 				]
@@ -48288,16 +48288,16 @@ const expression_assignment_compound_subtract$222_right = (
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'AugmentedAssignment.right'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -48411,15 +48411,15 @@ const expression_await$262_expression = (value: expression_await$Slots['expressi
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
 					238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 292, 293, 294, 295, 296
 				]
 			)
@@ -48524,16 +48524,16 @@ const expression_await$262_expression = (value: expression_await$Slots['expressi
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'Await.expression'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -48645,15 +48645,15 @@ const expression_binary_arithmetic_add$215_left = (value: expression_binary_arit
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
 					238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 292, 293, 294, 295, 296
 				]
 			)
@@ -48758,16 +48758,16 @@ const expression_binary_arithmetic_add$215_left = (value: expression_binary_arit
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'BinaryOperator.left'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -48879,15 +48879,15 @@ const expression_binary_arithmetic_add$215_right = (value: expression_binary_ari
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
 					238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 292, 293, 294, 295, 296
 				]
 			)
@@ -48992,16 +48992,16 @@ const expression_binary_arithmetic_add$215_right = (value: expression_binary_ari
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'BinaryOperator.right'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -49113,15 +49113,15 @@ const expression_binary_arithmetic_divide$215_left = (value: expression_binary_a
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
 					238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 292, 293, 294, 295, 296
 				]
 			)
@@ -49226,16 +49226,16 @@ const expression_binary_arithmetic_divide$215_left = (value: expression_binary_a
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'BinaryOperator.left'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -49347,15 +49347,15 @@ const expression_binary_arithmetic_divide$215_right = (value: expression_binary_
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
 					238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 292, 293, 294, 295, 296
 				]
 			)
@@ -49460,16 +49460,16 @@ const expression_binary_arithmetic_divide$215_right = (value: expression_binary_
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'BinaryOperator.right'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -49581,15 +49581,15 @@ const expression_binary_arithmetic_exponent$215_left = (value: expression_binary
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
 					238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 292, 293, 294, 295, 296
 				]
 			)
@@ -49694,16 +49694,16 @@ const expression_binary_arithmetic_exponent$215_left = (value: expression_binary
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'BinaryOperator.left'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -49817,15 +49817,15 @@ const expression_binary_arithmetic_exponent$215_right = (
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
 					238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 292, 293, 294, 295, 296
 				]
 			)
@@ -49930,16 +49930,16 @@ const expression_binary_arithmetic_exponent$215_right = (
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'BinaryOperator.right'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -50053,15 +50053,15 @@ const expression_binary_arithmetic_floor_divide$215_left = (
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
 					238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 292, 293, 294, 295, 296
 				]
 			)
@@ -50167,16 +50167,16 @@ const expression_binary_arithmetic_floor_divide$215_left = (
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'BinaryOperator.left'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -50290,15 +50290,15 @@ const expression_binary_arithmetic_floor_divide$215_right = (
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
 					238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 292, 293, 294, 295, 296
 				]
 			)
@@ -50404,16 +50404,16 @@ const expression_binary_arithmetic_floor_divide$215_right = (
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'BinaryOperator.right'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -50525,15 +50525,15 @@ const expression_binary_arithmetic_modulo$215_left = (value: expression_binary_a
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
 					238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 292, 293, 294, 295, 296
 				]
 			)
@@ -50638,16 +50638,16 @@ const expression_binary_arithmetic_modulo$215_left = (value: expression_binary_a
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'BinaryOperator.left'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -50759,15 +50759,15 @@ const expression_binary_arithmetic_modulo$215_right = (value: expression_binary_
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
 					238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 292, 293, 294, 295, 296
 				]
 			)
@@ -50872,16 +50872,16 @@ const expression_binary_arithmetic_modulo$215_right = (value: expression_binary_
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'BinaryOperator.right'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -50993,15 +50993,15 @@ const expression_binary_arithmetic_multiply$215_left = (value: expression_binary
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
 					238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 292, 293, 294, 295, 296
 				]
 			)
@@ -51106,16 +51106,16 @@ const expression_binary_arithmetic_multiply$215_left = (value: expression_binary
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'BinaryOperator.left'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -51229,15 +51229,15 @@ const expression_binary_arithmetic_multiply$215_right = (
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
 					238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 292, 293, 294, 295, 296
 				]
 			)
@@ -51342,16 +51342,16 @@ const expression_binary_arithmetic_multiply$215_right = (
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'BinaryOperator.right'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -51463,15 +51463,15 @@ const expression_binary_arithmetic_subtract$215_left = (value: expression_binary
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
 					238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 292, 293, 294, 295, 296
 				]
 			)
@@ -51576,16 +51576,16 @@ const expression_binary_arithmetic_subtract$215_left = (value: expression_binary
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'BinaryOperator.left'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -51699,15 +51699,15 @@ const expression_binary_arithmetic_subtract$215_right = (
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
 					238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 292, 293, 294, 295, 296
 				]
 			)
@@ -51812,16 +51812,16 @@ const expression_binary_arithmetic_subtract$215_right = (
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'BinaryOperator.right'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -51933,15 +51933,15 @@ const expression_binary_bitwise_and$215_left = (value: expression_binary_bitwise
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
 					238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 292, 293, 294, 295, 296
 				]
 			)
@@ -52046,16 +52046,16 @@ const expression_binary_bitwise_and$215_left = (value: expression_binary_bitwise
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'BinaryOperator.left'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -52167,15 +52167,15 @@ const expression_binary_bitwise_and$215_right = (value: expression_binary_bitwis
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
 					238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 292, 293, 294, 295, 296
 				]
 			)
@@ -52280,16 +52280,16 @@ const expression_binary_bitwise_and$215_right = (value: expression_binary_bitwis
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'BinaryOperator.right'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -52401,15 +52401,15 @@ const expression_binary_bitwise_or$215_left = (value: expression_binary_bitwise_
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
 					238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 292, 293, 294, 295, 296
 				]
 			)
@@ -52514,16 +52514,16 @@ const expression_binary_bitwise_or$215_left = (value: expression_binary_bitwise_
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'BinaryOperator.left'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -52635,15 +52635,15 @@ const expression_binary_bitwise_or$215_right = (value: expression_binary_bitwise
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
 					238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 292, 293, 294, 295, 296
 				]
 			)
@@ -52748,16 +52748,16 @@ const expression_binary_bitwise_or$215_right = (value: expression_binary_bitwise
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'BinaryOperator.right'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -52869,15 +52869,15 @@ const expression_binary_bitwise_xor$215_left = (value: expression_binary_bitwise
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
 					238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 292, 293, 294, 295, 296
 				]
 			)
@@ -52982,16 +52982,16 @@ const expression_binary_bitwise_xor$215_left = (value: expression_binary_bitwise
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'BinaryOperator.left'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -53103,15 +53103,15 @@ const expression_binary_bitwise_xor$215_right = (value: expression_binary_bitwis
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
 					238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 292, 293, 294, 295, 296
 				]
 			)
@@ -53216,16 +53216,16 @@ const expression_binary_bitwise_xor$215_right = (value: expression_binary_bitwis
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'BinaryOperator.right'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -53394,15 +53394,15 @@ const expression_binary_comparison_chain$219_left = (value: expression_binary_co
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
 					238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 292, 293, 294, 295, 296
 				]
 			)
@@ -53507,16 +53507,16 @@ const expression_binary_comparison_chain$219_left = (value: expression_binary_co
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ComparisonOperator.left'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -53628,15 +53628,15 @@ const expression_binary_comparison_equal$219_left = (value: expression_binary_co
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
 					238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 292, 293, 294, 295, 296
 				]
 			)
@@ -53741,16 +53741,16 @@ const expression_binary_comparison_equal$219_left = (value: expression_binary_co
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ComparisonOperator.left'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -53862,15 +53862,15 @@ const expression_binary_comparison_equal$219_right = (value: expression_binary_c
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
 					238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 292, 293, 294, 295, 296
 				]
 			)
@@ -53977,16 +53977,16 @@ const expression_binary_comparison_equal$219_right = (value: expression_binary_c
 			);
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -54098,15 +54098,15 @@ const expression_binary_comparison_greater$219_left = (value: expression_binary_
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
 					238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 292, 293, 294, 295, 296
 				]
 			)
@@ -54211,16 +54211,16 @@ const expression_binary_comparison_greater$219_left = (value: expression_binary_
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ComparisonOperator.left'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -54332,15 +54332,15 @@ const expression_binary_comparison_greater$219_right = (value: expression_binary
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
 					238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 292, 293, 294, 295, 296
 				]
 			)
@@ -54447,16 +54447,16 @@ const expression_binary_comparison_greater$219_right = (value: expression_binary
 			);
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -54570,15 +54570,15 @@ const expression_binary_comparison_greater_equal$219_left = (
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
 					238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 292, 293, 294, 295, 296
 				]
 			)
@@ -54684,16 +54684,16 @@ const expression_binary_comparison_greater_equal$219_left = (
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ComparisonOperator.left'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -54807,15 +54807,15 @@ const expression_binary_comparison_greater_equal$219_right = (
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
 					238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 292, 293, 294, 295, 296
 				]
 			)
@@ -54923,16 +54923,16 @@ const expression_binary_comparison_greater_equal$219_right = (
 			);
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -55044,15 +55044,15 @@ const expression_binary_comparison_less$219_left = (value: expression_binary_com
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
 					238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 292, 293, 294, 295, 296
 				]
 			)
@@ -55157,16 +55157,16 @@ const expression_binary_comparison_less$219_left = (value: expression_binary_com
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ComparisonOperator.left'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -55278,15 +55278,15 @@ const expression_binary_comparison_less$219_right = (value: expression_binary_co
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
 					238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 292, 293, 294, 295, 296
 				]
 			)
@@ -55393,16 +55393,16 @@ const expression_binary_comparison_less$219_right = (value: expression_binary_co
 			);
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -55516,15 +55516,15 @@ const expression_binary_comparison_less_equal$219_left = (
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
 					238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 292, 293, 294, 295, 296
 				]
 			)
@@ -55630,16 +55630,16 @@ const expression_binary_comparison_less_equal$219_left = (
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ComparisonOperator.left'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -55753,15 +55753,15 @@ const expression_binary_comparison_less_equal$219_right = (
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
 					238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 292, 293, 294, 295, 296
 				]
 			)
@@ -55869,16 +55869,16 @@ const expression_binary_comparison_less_equal$219_right = (
 			);
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -55992,15 +55992,15 @@ const expression_binary_comparison_not_equal$219_left = (
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
 					238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 292, 293, 294, 295, 296
 				]
 			)
@@ -56105,16 +56105,16 @@ const expression_binary_comparison_not_equal$219_left = (
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ComparisonOperator.left'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -56228,15 +56228,15 @@ const expression_binary_comparison_not_equal$219_right = (
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
 					238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 292, 293, 294, 295, 296
 				]
 			)
@@ -56344,16 +56344,16 @@ const expression_binary_comparison_not_equal$219_right = (
 			);
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -56467,15 +56467,15 @@ const expression_binary_comparison_not_equal_legacy$219_left = (
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
 					238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 292, 293, 294, 295, 296
 				]
 			)
@@ -56581,16 +56581,16 @@ const expression_binary_comparison_not_equal_legacy$219_left = (
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ComparisonOperator.left'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -56704,15 +56704,15 @@ const expression_binary_comparison_not_equal_legacy$219_right = (
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
 					238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 292, 293, 294, 295, 296
 				]
 			)
@@ -56820,16 +56820,16 @@ const expression_binary_comparison_not_equal_legacy$219_right = (
 			);
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -56941,15 +56941,15 @@ const expression_binary_identity_is$219_left = (value: expression_binary_identit
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
 					238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 292, 293, 294, 295, 296
 				]
 			)
@@ -57054,16 +57054,16 @@ const expression_binary_identity_is$219_left = (value: expression_binary_identit
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ComparisonOperator.left'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -57175,15 +57175,15 @@ const expression_binary_identity_is$219_right = (value: expression_binary_identi
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
 					238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 292, 293, 294, 295, 296
 				]
 			)
@@ -57290,16 +57290,16 @@ const expression_binary_identity_is$219_right = (value: expression_binary_identi
 			);
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -57411,15 +57411,15 @@ const expression_binary_identity_is_not$219_left = (value: expression_binary_ide
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
 					238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 292, 293, 294, 295, 296
 				]
 			)
@@ -57524,16 +57524,16 @@ const expression_binary_identity_is_not$219_left = (value: expression_binary_ide
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ComparisonOperator.left'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -57645,15 +57645,15 @@ const expression_binary_identity_is_not$219_right = (value: expression_binary_id
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
 					238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 292, 293, 294, 295, 296
 				]
 			)
@@ -57760,16 +57760,16 @@ const expression_binary_identity_is_not$219_right = (value: expression_binary_id
 			);
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -57881,15 +57881,15 @@ const expression_binary_logical_and$214_left = (value: expression_binary_logical
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
 					216, 219, 220, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 260, 261, 262, 292,
 					293, 294, 295, 296
 				]
@@ -58049,16 +58049,16 @@ const expression_binary_logical_and$214_left = (value: expression_binary_logical
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'BooleanOperator.left'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -58170,15 +58170,15 @@ const expression_binary_logical_and$214_right = (value: expression_binary_logica
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
 					216, 219, 220, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 260, 261, 262, 292,
 					293, 294, 295, 296
 				]
@@ -58338,16 +58338,16 @@ const expression_binary_logical_and$214_right = (value: expression_binary_logica
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'BooleanOperator.right'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -58459,15 +58459,15 @@ const expression_binary_logical_or$214_left = (value: expression_binary_logical_
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
 					216, 219, 220, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 260, 261, 262, 292,
 					293, 294, 295, 296
 				]
@@ -58627,16 +58627,16 @@ const expression_binary_logical_or$214_left = (value: expression_binary_logical_
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'BooleanOperator.left'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -58748,15 +58748,15 @@ const expression_binary_logical_or$214_right = (value: expression_binary_logical
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
 					216, 219, 220, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 260, 261, 262, 292,
 					293, 294, 295, 296
 				]
@@ -58916,16 +58916,16 @@ const expression_binary_logical_or$214_right = (value: expression_binary_logical
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'BooleanOperator.right'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -59037,15 +59037,15 @@ const expression_binary_matrix_multiply$215_left = (value: expression_binary_mat
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
 					238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 292, 293, 294, 295, 296
 				]
 			)
@@ -59150,16 +59150,16 @@ const expression_binary_matrix_multiply$215_left = (value: expression_binary_mat
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'BinaryOperator.left'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -59271,15 +59271,15 @@ const expression_binary_matrix_multiply$215_right = (value: expression_binary_ma
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
 					238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 292, 293, 294, 295, 296
 				]
 			)
@@ -59384,16 +59384,16 @@ const expression_binary_matrix_multiply$215_right = (value: expression_binary_ma
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'BinaryOperator.right'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -59505,15 +59505,15 @@ const expression_binary_membership_in$219_left = (value: expression_binary_membe
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
 					238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 292, 293, 294, 295, 296
 				]
 			)
@@ -59618,16 +59618,16 @@ const expression_binary_membership_in$219_left = (value: expression_binary_membe
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ComparisonOperator.left'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -59739,15 +59739,15 @@ const expression_binary_membership_in$219_right = (value: expression_binary_memb
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
 					238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 292, 293, 294, 295, 296
 				]
 			)
@@ -59854,16 +59854,16 @@ const expression_binary_membership_in$219_right = (value: expression_binary_memb
 			);
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -59975,15 +59975,15 @@ const expression_binary_membership_not_in$219_left = (value: expression_binary_m
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
 					238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 292, 293, 294, 295, 296
 				]
 			)
@@ -60088,16 +60088,16 @@ const expression_binary_membership_not_in$219_left = (value: expression_binary_m
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ComparisonOperator.left'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -60209,15 +60209,15 @@ const expression_binary_membership_not_in$219_right = (value: expression_binary_
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
 					238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 292, 293, 294, 295, 296
 				]
 			)
@@ -60324,16 +60324,16 @@ const expression_binary_membership_not_in$219_right = (value: expression_binary_
 			);
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -60445,15 +60445,15 @@ const expression_binary_shift_left$215_count = (value: expression_binary_shift_l
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
 					238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 292, 293, 294, 295, 296
 				]
 			)
@@ -60558,16 +60558,16 @@ const expression_binary_shift_left$215_count = (value: expression_binary_shift_l
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'BinaryOperator.right'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -60679,15 +60679,15 @@ const expression_binary_shift_left$215_operand = (value: expression_binary_shift
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
 					238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 292, 293, 294, 295, 296
 				]
 			)
@@ -60792,16 +60792,16 @@ const expression_binary_shift_left$215_operand = (value: expression_binary_shift
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'BinaryOperator.left'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -60913,15 +60913,15 @@ const expression_binary_shift_right$215_count = (value: expression_binary_shift_
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
 					238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 292, 293, 294, 295, 296
 				]
 			)
@@ -61026,16 +61026,16 @@ const expression_binary_shift_right$215_count = (value: expression_binary_shift_
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'BinaryOperator.right'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -61147,15 +61147,15 @@ const expression_binary_shift_right$215_operand = (value: expression_binary_shif
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
 					238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 292, 293, 294, 295, 296
 				]
 			)
@@ -61260,16 +61260,16 @@ const expression_binary_shift_right$215_operand = (value: expression_binary_shif
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'BinaryOperator.left'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -61393,11 +61393,11 @@ const expression_call$229_arguments = (value: expression_call$Slots['arguments']
 	if (typeof value === 'boolean') {
 		if (value === true)
 			return b.argumentList(
-				b.argumentListElements(literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value }))
+				b.argumentListElements(literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value }))
 			);
 		if (value === false)
 			return b.argumentList(
-				b.argumentListElements(literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value }))
+				b.argumentListElements(literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value }))
 			);
 	}
 	if (isNode(value)) {
@@ -61406,7 +61406,7 @@ const expression_call$229_arguments = (value: expression_call$Slots['arguments']
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 176, 177, 184, 211, 212,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 176, 177, 184, 211, 212,
 					213, 214, 215, 216, 219, 220, 226, 227, 229, 237, 238, 239, 240, 241, 243, 244, 245, 247, 251, 252, 253, 260,
 					261, 262, 292, 293, 294, 295, 296
 				]
@@ -61581,16 +61581,16 @@ const expression_call$229_arguments = (value: expression_call$Slots['arguments']
 			);
 		case 'false':
 		case 'literal.boolean.false':
-			return b.argumentList(b.argumentListElements(literal_boolean_false$70(value)));
+			return b.argumentList(b.argumentListElements(literal_boolean_false$71(value)));
 		case 'true':
 		case 'literal.boolean.true':
-			return b.argumentList(b.argumentListElements(literal_boolean_true$69(value)));
+			return b.argumentList(b.argumentListElements(literal_boolean_true$70(value)));
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return b.argumentList(b.argumentListElements(literal_ellipsis$63(value)));
+			return b.argumentList(b.argumentListElements(literal_ellipsis$64(value)));
 		case 'null':
 		case 'literal.null':
-			return b.argumentList(b.argumentListElements(literal_null$71(value)));
+			return b.argumentList(b.argumentListElements(literal_null$72(value)));
 		case 'float':
 		case 'literal.number.float':
 			return b.argumentList(b.argumentListElements(literal_number_float$102(value)));
@@ -61702,15 +61702,15 @@ const expression_call$229_arguments$item = (value: expression_call$Slots['argume
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 176, 177, 184, 211, 212,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 176, 177, 184, 211, 212,
 					213, 214, 215, 216, 219, 220, 226, 227, 229, 237, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253,
 					260, 261, 262, 292, 293, 294, 295, 296
 				]
@@ -61881,16 +61881,16 @@ const expression_call$229_arguments$item = (value: expression_call$Slots['argume
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ArgumentListElements.items'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -62002,15 +62002,15 @@ const expression_call$229_callee = (value: expression_call$Slots['callee']) => {
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 215, 216, 227, 229, 238, 239,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 215, 216, 227, 229, 238, 239,
 					240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 292, 293, 294, 295, 296
 				]
 			)
@@ -62113,16 +62113,16 @@ const expression_call$229_callee = (value: expression_call$Slots['callee']) => {
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'Call.callee'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -62246,11 +62246,11 @@ const expression_call_member$229_arguments = (value: expression_call_member$Slot
 	if (typeof value === 'boolean') {
 		if (value === true)
 			return b.argumentList(
-				b.argumentListElements(literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value }))
+				b.argumentListElements(literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value }))
 			);
 		if (value === false)
 			return b.argumentList(
-				b.argumentListElements(literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value }))
+				b.argumentListElements(literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value }))
 			);
 	}
 	if (isNode(value)) {
@@ -62259,7 +62259,7 @@ const expression_call_member$229_arguments = (value: expression_call_member$Slot
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 176, 177, 184, 211, 212,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 176, 177, 184, 211, 212,
 					213, 214, 215, 216, 219, 220, 226, 227, 229, 237, 238, 239, 240, 241, 243, 244, 245, 247, 251, 252, 253, 260,
 					261, 262, 292, 293, 294, 295, 296
 				]
@@ -62434,16 +62434,16 @@ const expression_call_member$229_arguments = (value: expression_call_member$Slot
 			);
 		case 'false':
 		case 'literal.boolean.false':
-			return b.argumentList(b.argumentListElements(literal_boolean_false$70(value)));
+			return b.argumentList(b.argumentListElements(literal_boolean_false$71(value)));
 		case 'true':
 		case 'literal.boolean.true':
-			return b.argumentList(b.argumentListElements(literal_boolean_true$69(value)));
+			return b.argumentList(b.argumentListElements(literal_boolean_true$70(value)));
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return b.argumentList(b.argumentListElements(literal_ellipsis$63(value)));
+			return b.argumentList(b.argumentListElements(literal_ellipsis$64(value)));
 		case 'null':
 		case 'literal.null':
-			return b.argumentList(b.argumentListElements(literal_null$71(value)));
+			return b.argumentList(b.argumentListElements(literal_null$72(value)));
 		case 'float':
 		case 'literal.number.float':
 			return b.argumentList(b.argumentListElements(literal_number_float$102(value)));
@@ -62555,15 +62555,15 @@ const expression_call_member$229_arguments$item = (value: expression_call_member
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 176, 177, 184, 211, 212,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 176, 177, 184, 211, 212,
 					213, 214, 215, 216, 219, 220, 226, 227, 229, 237, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253,
 					260, 261, 262, 292, 293, 294, 295, 296
 				]
@@ -62734,16 +62734,16 @@ const expression_call_member$229_arguments$item = (value: expression_call_member
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ArgumentListElements.items'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -62877,15 +62877,15 @@ const expression_collection_list$238_elements$item = (value: expression_collecti
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 176, 184, 211, 212, 213,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 176, 184, 211, 212, 213,
 					214, 215, 216, 219, 220, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 260,
 					261, 262, 292, 293, 294, 295, 296
 				]
@@ -63056,16 +63056,16 @@ const expression_collection_list$238_elements$item = (value: expression_collecti
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'CollectionElements.items'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -63201,15 +63201,15 @@ const expression_collection_set$239_elements$item = (value: expression_collectio
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 176, 184, 211, 212, 213,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 176, 184, 211, 212, 213,
 					214, 215, 216, 219, 220, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 260,
 					261, 262, 292, 293, 294, 295, 296
 				]
@@ -63380,16 +63380,16 @@ const expression_collection_set$239_elements$item = (value: expression_collectio
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'CollectionElements.items'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -63501,15 +63501,15 @@ const expression_collection_tuple$240_elements$item = (value: expression_collect
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 176, 184, 211, 212, 213,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 176, 184, 211, 212, 213,
 					214, 215, 216, 219, 220, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 260,
 					261, 262, 292, 293, 294, 295, 296
 				]
@@ -63680,16 +63680,16 @@ const expression_collection_tuple$240_elements$item = (value: expression_collect
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'TupleElements.items'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -63801,15 +63801,15 @@ const expression_collection_tuple_bare$189_elements = (value: expression_collect
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 176, 211, 212, 213, 214,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 176, 211, 212, 213, 214,
 					215, 216, 219, 220, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 260, 261, 262,
 					292, 293, 294, 295, 296
 				]
@@ -63972,16 +63972,16 @@ const expression_collection_tuple_bare$189_elements = (value: expression_collect
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ExpressionList.elements'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -64095,15 +64095,15 @@ const expression_collection_tuple_bare$271_elements = (
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 176, 211, 212, 213, 214,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 176, 211, 212, 213, 214,
 					215, 216, 219, 220, 226, 227, 228, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 260, 261,
 					262, 292, 293, 294, 295, 296
 				]
@@ -64269,16 +64269,16 @@ const expression_collection_tuple_bare$271_elements = (
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'Subscripts.elements'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -64392,15 +64392,15 @@ const expression_collection_tuple_bare$307$150_elements = (
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 176, 211, 212, 213, 214,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 176, 211, 212, 213, 214,
 					215, 216, 219, 220, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 260, 261, 262,
 					292, 293, 294, 295, 296
 				]
@@ -64563,16 +64563,16 @@ const expression_collection_tuple_bare$307$150_elements = (
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ExpressionStatementTuple.elements'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -64684,15 +64684,15 @@ const expression_comprehension_generator$246_body = (value: expression_comprehen
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 176, 211, 212, 213, 214,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 176, 211, 212, 213, 214,
 					215, 216, 219, 220, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 260, 261, 262,
 					292, 293, 294, 295, 296
 				]
@@ -64855,16 +64855,16 @@ const expression_comprehension_generator$246_body = (value: expression_comprehen
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'GeneratorExpression.body'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -65002,15 +65002,15 @@ const expression_comprehension_list$243_body = (value: expression_comprehension_
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 176, 211, 212, 213, 214,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 176, 211, 212, 213, 214,
 					215, 216, 219, 220, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 260, 261, 262,
 					292, 293, 294, 295, 296
 				]
@@ -65173,16 +65173,16 @@ const expression_comprehension_list$243_body = (value: expression_comprehension_
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ListComprehension.body'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -65366,15 +65366,15 @@ const expression_comprehension_set$245_body = (value: expression_comprehension_s
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 176, 211, 212, 213, 214,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 176, 211, 212, 213, 214,
 					215, 216, 219, 220, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 260, 261, 262,
 					292, 293, 294, 295, 296
 				]
@@ -65537,16 +65537,16 @@ const expression_comprehension_set$245_body = (value: expression_comprehension_s
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'SetComprehension.body'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -65682,15 +65682,15 @@ const expression_conditional$251_alternative = (value: expression_conditional$Sl
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
 					216, 219, 220, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 260, 261, 262, 292,
 					293, 294, 295, 296
 				]
@@ -65850,16 +65850,16 @@ const expression_conditional$251_alternative = (value: expression_conditional$Sl
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ConditionalExpression.alternative'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -65971,15 +65971,15 @@ const expression_conditional$251_condition = (value: expression_conditional$Slot
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
 					216, 219, 220, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 260, 261, 262, 292,
 					293, 294, 295, 296
 				]
@@ -66139,16 +66139,16 @@ const expression_conditional$251_condition = (value: expression_conditional$Slot
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ConditionalExpression.condition'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -66260,15 +66260,15 @@ const expression_conditional$251_consequence = (value: expression_conditional$Sl
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
 					216, 219, 220, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 260, 261, 262, 292,
 					293, 294, 295, 296
 				]
@@ -66428,16 +66428,16 @@ const expression_conditional$251_consequence = (value: expression_conditional$Sl
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ConditionalExpression.consequence'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -66542,13 +66542,13 @@ const expression_interpolation$255_conversion = (value: expression_interpolation
 		return unnumbered('expression.interpolation.conversion', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [66])) return value;
+		if (seated(value, [67])) return value;
 		return unseated('expression.interpolation.conversion', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('expression.interpolation.conversion', value);
 	switch (value.$path) {
 		case 'expression.interpolation.conversion':
-			return expression_interpolation_conversion$66(value);
+			return expression_interpolation_conversion$67(value);
 		default:
 			return unbuilt('expression.interpolation.conversion', value);
 	}
@@ -66572,15 +66572,15 @@ const expression_interpolation$255_expression = (value: expression_interpolation
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 189, 211, 212, 213, 214,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 189, 211, 212, 213, 214,
 					215, 216, 219, 220, 223, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 260,
 					261, 262, 292, 293, 294, 295, 296
 				]
@@ -66748,16 +66748,16 @@ const expression_interpolation$255_expression = (value: expression_interpolation
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'Interpolation.expression'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -66886,13 +66886,13 @@ const expression_interpolation$381_conversion = (value: expression_interpolation
 		return unnumbered('expression.interpolation.conversion', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [66])) return value;
+		if (seated(value, [67])) return value;
 		return unseated('expression.interpolation.conversion', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('expression.interpolation.conversion', value);
 	switch (value.$path) {
 		case 'expression.interpolation.conversion':
-			return expression_interpolation_conversion$66(value);
+			return expression_interpolation_conversion$67(value);
 		default:
 			return unbuilt('expression.interpolation.conversion', value);
 	}
@@ -66916,15 +66916,15 @@ const expression_interpolation$381_expression = (value: expression_interpolation
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 189, 211, 212, 213, 214,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 189, 211, 212, 213, 214,
 					215, 216, 219, 220, 223, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 260,
 					261, 262, 292, 293, 294, 295, 296
 				]
@@ -67092,16 +67092,16 @@ const expression_interpolation$381_expression = (value: expression_interpolation
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'FormatExpression.expression'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -67230,7 +67230,7 @@ const expression_interpolation_format$259_elements = (value: expression_interpol
 		return unnumbered('expression.interpolation.format.elements', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [65, 381])) return value;
+		if (seated(value, [66, 381])) return value;
 		return unseated('expression.interpolation.format.elements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('expression.interpolation.format.elements', value);
@@ -67260,15 +67260,15 @@ const expression_lambda$220_body = (value: expression_lambda$Slots['body']) => {
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
 					216, 219, 220, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 260, 261, 262, 292,
 					293, 294, 295, 296
 				]
@@ -67428,16 +67428,16 @@ const expression_lambda$220_body = (value: expression_lambda$Slots['body']) => {
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'Lambda.body'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -67654,15 +67654,15 @@ const expression_member$226_object = (value: expression_member$Slots['object']) 
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
 					238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 292, 293, 294, 295, 296
 				]
 			)
@@ -67767,16 +67767,16 @@ const expression_member$226_object = (value: expression_member$Slots['object']) 
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'Attribute.object'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -67911,15 +67911,15 @@ const expression_parenthesized$247_expression = (value: expression_parenthesized
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
 					216, 219, 220, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 260, 261, 262,
 					292, 293, 294, 295, 296
 				]
@@ -68085,16 +68085,16 @@ const expression_parenthesized$247_expression = (value: expression_parenthesized
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ParenthesizedExpression.expression'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -68206,15 +68206,15 @@ const expression_slice$228_start = (value: expression_slice$Slots['start']) => {
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
 					216, 219, 220, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 260, 261, 262, 292,
 					293, 294, 295, 296
 				]
@@ -68374,16 +68374,16 @@ const expression_slice$228_start = (value: expression_slice$Slots['start']) => {
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'Slice.start'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -68495,15 +68495,15 @@ const expression_slice$228_step = (value: expression_slice$Slots['step']) => {
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
 					216, 219, 220, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 260, 261, 262, 292,
 					293, 294, 295, 296
 				]
@@ -68663,16 +68663,16 @@ const expression_slice$228_step = (value: expression_slice$Slots['step']) => {
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'SliceGroup.expression'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -68784,15 +68784,15 @@ const expression_slice$228_stop = (value: expression_slice$Slots['stop']) => {
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
 					216, 219, 220, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 260, 261, 262, 292,
 					293, 294, 295, 296
 				]
@@ -68952,16 +68952,16 @@ const expression_slice$228_stop = (value: expression_slice$Slots['stop']) => {
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'Slice.stop'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -69073,9 +69073,9 @@ const expression_subscript$227_index = (value: expression_subscript$Slots['index
 		return b.subscripts(literal_number_float$102({ $path: 'literal.number.float', $value: value }));
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return b.subscripts(literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value }));
+		if (value === true) return b.subscripts(literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value }));
 		if (value === false)
-			return b.subscripts(literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value }));
+			return b.subscripts(literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value }));
 	}
 	if (isNode(value)) {
 		if (seated(value, [271])) return value;
@@ -69083,7 +69083,7 @@ const expression_subscript$227_index = (value: expression_subscript$Slots['index
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 176, 211, 212, 213, 214,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 176, 211, 212, 213, 214,
 					215, 216, 219, 220, 226, 227, 228, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 260, 261,
 					262, 292, 293, 294, 295, 296
 				]
@@ -69252,16 +69252,16 @@ const expression_subscript$227_index = (value: expression_subscript$Slots['index
 			return b.subscripts(identifier_simple$1(admittedStructure(value, refusedWords0, 'Subscripts.elements')));
 		case 'false':
 		case 'literal.boolean.false':
-			return b.subscripts(literal_boolean_false$70(value));
+			return b.subscripts(literal_boolean_false$71(value));
 		case 'true':
 		case 'literal.boolean.true':
-			return b.subscripts(literal_boolean_true$69(value));
+			return b.subscripts(literal_boolean_true$70(value));
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return b.subscripts(literal_ellipsis$63(value));
+			return b.subscripts(literal_ellipsis$64(value));
 		case 'null':
 		case 'literal.null':
-			return b.subscripts(literal_null$71(value));
+			return b.subscripts(literal_null$72(value));
 		case 'float':
 		case 'literal.number.float':
 			return b.subscripts(literal_number_float$102(value));
@@ -69373,15 +69373,15 @@ const expression_subscript$227_object = (value: expression_subscript$Slots['obje
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
 					238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 292, 293, 294, 295, 296
 				]
 			)
@@ -69486,16 +69486,16 @@ const expression_subscript$227_object = (value: expression_subscript$Slots['obje
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'Subscript.object'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -69607,15 +69607,15 @@ const expression_unary_bitwise_not$216_argument = (value: expression_unary_bitwi
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
 					238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 292, 293, 294, 295, 296
 				]
 			)
@@ -69720,16 +69720,16 @@ const expression_unary_bitwise_not$216_argument = (value: expression_unary_bitwi
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'UnaryOperator.argument'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -69841,15 +69841,15 @@ const expression_unary_negation$216_argument = (value: expression_unary_negation
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
 					238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 292, 293, 294, 295, 296
 				]
 			)
@@ -69954,16 +69954,16 @@ const expression_unary_negation$216_argument = (value: expression_unary_negation
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'UnaryOperator.argument'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -70075,15 +70075,15 @@ const expression_unary_not$213_argument = (value: expression_unary_not$Slots['ar
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
 					216, 219, 220, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 260, 261, 262, 292,
 					293, 294, 295, 296
 				]
@@ -70243,16 +70243,16 @@ const expression_unary_not$213_argument = (value: expression_unary_not$Slots['ar
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'NotOperator.argument'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -70364,15 +70364,15 @@ const expression_unary_plus$216_argument = (value: expression_unary_plus$Slots['
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
 					238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 292, 293, 294, 295, 296
 				]
 			)
@@ -70477,16 +70477,16 @@ const expression_unary_plus$216_argument = (value: expression_unary_plus$Slots['
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'UnaryOperator.argument'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -70598,15 +70598,15 @@ const expression_yield$225_expression = (value: expression_yield$Slots['expressi
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 189, 211, 212, 213, 214,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 189, 211, 212, 213, 214,
 					215, 216, 219, 220, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 260, 261, 262,
 					292, 293, 294, 295, 296
 				]
@@ -70769,16 +70769,16 @@ const expression_yield$225_expression = (value: expression_yield$Slots['expressi
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'Yield.content'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -70890,15 +70890,15 @@ const expression_yield_delegate$225_expression = (value: expression_yield_delega
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
 					216, 219, 220, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 260, 261, 262, 292,
 					293, 294, 295, 296
 				]
@@ -71058,16 +71058,16 @@ const expression_yield_delegate$225_expression = (value: expression_yield_delega
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'YieldFromClause.expression'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -71211,13 +71211,13 @@ const file$136_statements = (value: file$Slots['statements']) => {
 		if (value === true)
 			return b.simpleStatements(
 				b.simpleStatementsElements(
-					b.expressionStatement(literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value }))
+					b.expressionStatement(literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value }))
 				)
 			);
 		if (value === false)
 			return b.simpleStatements(
 				b.simpleStatementsElements(
-					b.expressionStatement(literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value }))
+					b.expressionStatement(literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value }))
 				)
 			);
 	}
@@ -71230,7 +71230,7 @@ const file$136_statements = (value: file$Slots['statements']) => {
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
 					216, 219, 220, 221, 222, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 260,
 					261, 262, 292, 293, 294, 295, 296, 304, 305, 306, 307
 				]
@@ -71594,16 +71594,16 @@ const file$136_statements = (value: file$Slots['statements']) => {
 			);
 		case 'false':
 		case 'literal.boolean.false':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_false$70(value))));
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_false$71(value))));
 		case 'true':
 		case 'literal.boolean.true':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_true$69(value))));
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_true$70(value))));
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_ellipsis$63(value))));
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_ellipsis$64(value))));
 		case 'null':
 		case 'literal.null':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_null$71(value))));
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_null$72(value))));
 		case 'float':
 		case 'literal.number.float':
 			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_number_float$102(value))));
@@ -73261,10 +73261,10 @@ const pattern_declaration_variable$193_pattern = (value: pattern_declaration_var
 	}
 	if (typeof value === 'boolean') {
 		if (value === true)
-			return b.casePattern(b.simplePattern(literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value })));
+			return b.casePattern(b.simplePattern(literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value })));
 		if (value === false)
 			return b.casePattern(
-				b.simplePattern(literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value }))
+				b.simplePattern(literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value }))
 			);
 	}
 	if (isNode(value)) {
@@ -73273,7 +73273,7 @@ const pattern_declaration_variable$193_pattern = (value: pattern_declaration_var
 			seated(
 				value,
 				[
-					69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 190, 194, 195, 198, 199, 252, 253,
+					70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 190, 194, 195, 198, 199, 252, 253,
 					260, 261, 289, 292, 293, 294, 295, 296, 297, 323, 324, 325
 				]
 			)
@@ -73288,13 +73288,13 @@ const pattern_declaration_variable$193_pattern = (value: pattern_declaration_var
 			return b.casePattern(b.simplePattern(identifier_qualified$190(value)));
 		case 'false':
 		case 'literal.boolean.false':
-			return b.casePattern(b.simplePattern(literal_boolean_false$70(value)));
+			return b.casePattern(b.simplePattern(literal_boolean_false$71(value)));
 		case 'true':
 		case 'literal.boolean.true':
-			return b.casePattern(b.simplePattern(literal_boolean_true$69(value)));
+			return b.casePattern(b.simplePattern(literal_boolean_true$70(value)));
 		case 'null':
 		case 'literal.null':
-			return b.casePattern(b.simplePattern(literal_null$71(value)));
+			return b.casePattern(b.simplePattern(literal_null$72(value)));
 		case 'float':
 		case 'literal.number.float':
 			return b.casePattern(b.simplePattern(literal_number_float$102(value)));
@@ -73439,15 +73439,15 @@ const pattern_element_pair$196_key = (value: pattern_element_pair$Slots['key']) 
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 199, 252, 253, 260, 261, 292, 293,
+					70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 199, 252, 253, 260, 261, 292, 293,
 					294, 295, 296, 297, 327
 				]
 			)
@@ -73462,13 +73462,13 @@ const pattern_element_pair$196_key = (value: pattern_element_pair$Slots['key']) 
 			return identifier_qualified$327(value);
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -73597,10 +73597,10 @@ const pattern_element_pair$196_value = (value: pattern_element_pair$Slots['value
 	}
 	if (typeof value === 'boolean') {
 		if (value === true)
-			return b.casePattern(b.simplePattern(literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value })));
+			return b.casePattern(b.simplePattern(literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value })));
 		if (value === false)
 			return b.casePattern(
-				b.simplePattern(literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value }))
+				b.simplePattern(literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value }))
 			);
 	}
 	if (isNode(value)) {
@@ -73609,7 +73609,7 @@ const pattern_element_pair$196_value = (value: pattern_element_pair$Slots['value
 			seated(
 				value,
 				[
-					69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 190, 194, 195, 198, 199, 252, 253,
+					70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 190, 194, 195, 198, 199, 252, 253,
 					260, 261, 289, 292, 293, 294, 295, 296, 297, 323, 324, 325
 				]
 			)
@@ -73624,13 +73624,13 @@ const pattern_element_pair$196_value = (value: pattern_element_pair$Slots['value
 			return b.casePattern(b.simplePattern(identifier_qualified$190(value)));
 		case 'false':
 		case 'literal.boolean.false':
-			return b.casePattern(b.simplePattern(literal_boolean_false$70(value)));
+			return b.casePattern(b.simplePattern(literal_boolean_false$71(value)));
 		case 'true':
 		case 'literal.boolean.true':
-			return b.casePattern(b.simplePattern(literal_boolean_true$69(value)));
+			return b.casePattern(b.simplePattern(literal_boolean_true$70(value)));
 		case 'null':
 		case 'literal.null':
-			return b.casePattern(b.simplePattern(literal_null$71(value)));
+			return b.casePattern(b.simplePattern(literal_null$72(value)));
 		case 'float':
 		case 'literal.number.float':
 			return b.casePattern(b.simplePattern(literal_number_float$102(value)));
@@ -73793,13 +73793,13 @@ const pattern_element_spread$302_pattern = (value: pattern_element_spread$208_30
 	if (typeof value === 'string') {
 		switch (value) {
 			case '_':
-				return 90;
+				return 47;
 			default:
 				if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
-					if (value === '_') return 90;
+					if (value === '_') return 47;
 					return b.identifier(admittedWord(value, refusedWords0, 'SpreadPattern.pattern'));
 				}
-				if (value === '_') return 90;
+				if (value === '_') return 47;
 				return b.identifier(admittedWord(value, refusedWords0, 'SpreadPattern.pattern'));
 		}
 	}
@@ -73807,7 +73807,7 @@ const pattern_element_spread$302_pattern = (value: pattern_element_spread$208_30
 		return unnumbered('pattern.element.spread.pattern', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [1, 90])) return value;
+		if (seated(value, [1, 47])) return value;
 		return unseated('pattern.element.spread.pattern', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('pattern.element.spread.pattern', value);
@@ -73816,7 +73816,7 @@ const pattern_element_spread$302_pattern = (value: pattern_element_spread$208_30
 		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
-				? 90
+				? 47
 				: identifier_simple$1(admittedStructure(value, refusedWords0, 'SpreadPattern.pattern'));
 		default:
 			return unbuilt('pattern.element.spread.pattern', value);
@@ -73919,15 +73919,15 @@ const pattern_element_struct_field$197_pattern = (value: pattern_element_struct_
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 190, 194, 195, 198, 199, 252, 253,
+					70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 190, 194, 195, 198, 199, 252, 253,
 					260, 261, 289, 292, 293, 294, 295, 296, 297, 323, 324, 325
 				]
 			)
@@ -73942,13 +73942,13 @@ const pattern_element_struct_field$197_pattern = (value: pattern_element_struct_
 			return identifier_qualified$190(value);
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -74348,15 +74348,15 @@ const pattern_expression_binary_logical_or$194_patterns = (
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 190, 194, 195, 198, 199, 252, 253,
+					70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 190, 194, 195, 198, 199, 252, 253,
 					260, 261, 289, 292, 293, 294, 295, 296, 297, 323, 324, 325
 				]
 			)
@@ -74372,13 +74372,13 @@ const pattern_expression_binary_logical_or$194_patterns = (
 			return identifier_qualified$190(value);
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -74527,10 +74527,10 @@ const pattern_expression_call_construct$198_arguments = (
 	}
 	if (typeof value === 'boolean') {
 		if (value === true)
-			return b.casePattern(b.simplePattern(literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value })));
+			return b.casePattern(b.simplePattern(literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value })));
 		if (value === false)
 			return b.casePattern(
-				b.simplePattern(literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value }))
+				b.simplePattern(literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value }))
 			);
 	}
 	if (isNode(value)) {
@@ -74539,7 +74539,7 @@ const pattern_expression_call_construct$198_arguments = (
 			seated(
 				value,
 				[
-					69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 190, 194, 195, 198, 199, 252, 253,
+					70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 190, 194, 195, 198, 199, 252, 253,
 					260, 261, 289, 292, 293, 294, 295, 296, 297, 323, 324, 325
 				]
 			)
@@ -74554,13 +74554,13 @@ const pattern_expression_call_construct$198_arguments = (
 			return b.casePattern(b.simplePattern(identifier_qualified$190(value)));
 		case 'false':
 		case 'literal.boolean.false':
-			return b.casePattern(b.simplePattern(literal_boolean_false$70(value)));
+			return b.casePattern(b.simplePattern(literal_boolean_false$71(value)));
 		case 'true':
 		case 'literal.boolean.true':
-			return b.casePattern(b.simplePattern(literal_boolean_true$69(value)));
+			return b.casePattern(b.simplePattern(literal_boolean_true$70(value)));
 		case 'null':
 		case 'literal.null':
-			return b.casePattern(b.simplePattern(literal_null$71(value)));
+			return b.casePattern(b.simplePattern(literal_null$72(value)));
 		case 'float':
 		case 'literal.number.float':
 			return b.casePattern(b.simplePattern(literal_number_float$102(value)));
@@ -74882,10 +74882,10 @@ const pattern_expression_collection_list$323_elements$item = (
 	}
 	if (typeof value === 'boolean') {
 		if (value === true)
-			return b.casePattern(b.simplePattern(literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value })));
+			return b.casePattern(b.simplePattern(literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value })));
 		if (value === false)
 			return b.casePattern(
-				b.simplePattern(literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value }))
+				b.simplePattern(literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value }))
 			);
 	}
 	if (isNode(value)) {
@@ -74895,7 +74895,7 @@ const pattern_expression_collection_list$323_elements$item = (
 			seated(
 				value,
 				[
-					69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 190, 194, 195, 198, 199, 252, 253,
+					70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 190, 194, 195, 198, 199, 252, 253,
 					260, 261, 289, 292, 293, 294, 295, 296, 297, 323, 324, 325
 				]
 			)
@@ -74910,13 +74910,13 @@ const pattern_expression_collection_list$323_elements$item = (
 			return b.casePattern(b.simplePattern(identifier_qualified$190(value)));
 		case 'false':
 		case 'literal.boolean.false':
-			return b.casePattern(b.simplePattern(literal_boolean_false$70(value)));
+			return b.casePattern(b.simplePattern(literal_boolean_false$71(value)));
 		case 'true':
 		case 'literal.boolean.true':
-			return b.casePattern(b.simplePattern(literal_boolean_true$69(value)));
+			return b.casePattern(b.simplePattern(literal_boolean_true$70(value)));
 		case 'null':
 		case 'literal.null':
-			return b.casePattern(b.simplePattern(literal_null$71(value)));
+			return b.casePattern(b.simplePattern(literal_null$72(value)));
 		case 'float':
 		case 'literal.number.float':
 			return b.casePattern(b.simplePattern(literal_number_float$102(value)));
@@ -75260,10 +75260,10 @@ const pattern_expression_collection_tuple$324_elements$item = (
 	}
 	if (typeof value === 'boolean') {
 		if (value === true)
-			return b.casePattern(b.simplePattern(literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value })));
+			return b.casePattern(b.simplePattern(literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value })));
 		if (value === false)
 			return b.casePattern(
-				b.simplePattern(literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value }))
+				b.simplePattern(literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value }))
 			);
 	}
 	if (isNode(value)) {
@@ -75273,7 +75273,7 @@ const pattern_expression_collection_tuple$324_elements$item = (
 			seated(
 				value,
 				[
-					69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 190, 194, 195, 198, 199, 252, 253,
+					70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 190, 194, 195, 198, 199, 252, 253,
 					260, 261, 289, 292, 293, 294, 295, 296, 297, 323, 324, 325
 				]
 			)
@@ -75289,13 +75289,13 @@ const pattern_expression_collection_tuple$324_elements$item = (
 			return b.casePattern(b.simplePattern(identifier_qualified$190(value)));
 		case 'false':
 		case 'literal.boolean.false':
-			return b.casePattern(b.simplePattern(literal_boolean_false$70(value)));
+			return b.casePattern(b.simplePattern(literal_boolean_false$71(value)));
 		case 'true':
 		case 'literal.boolean.true':
-			return b.casePattern(b.simplePattern(literal_boolean_true$69(value)));
+			return b.casePattern(b.simplePattern(literal_boolean_true$70(value)));
 		case 'null':
 		case 'literal.null':
-			return b.casePattern(b.simplePattern(literal_null$71(value)));
+			return b.casePattern(b.simplePattern(literal_null$72(value)));
 		case 'float':
 		case 'literal.number.float':
 			return b.casePattern(b.simplePattern(literal_number_float$102(value)));
@@ -75583,10 +75583,10 @@ const pattern_expression_collection_tuple_bare$282_elements = (
 	}
 	if (typeof value === 'boolean') {
 		if (value === true)
-			return b.casePattern(b.simplePattern(literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value })));
+			return b.casePattern(b.simplePattern(literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value })));
 		if (value === false)
 			return b.casePattern(
-				b.simplePattern(literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value }))
+				b.simplePattern(literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value }))
 			);
 	}
 	if (isNode(value)) {
@@ -75596,7 +75596,7 @@ const pattern_expression_collection_tuple_bare$282_elements = (
 			seated(
 				value,
 				[
-					69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 190, 194, 195, 198, 199, 252, 253,
+					70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 190, 194, 195, 198, 199, 252, 253,
 					260, 261, 289, 292, 293, 294, 295, 296, 297, 323, 324, 325
 				]
 			)
@@ -75612,13 +75612,13 @@ const pattern_expression_collection_tuple_bare$282_elements = (
 			return b.casePattern(b.simplePattern(identifier_qualified$190(value)));
 		case 'false':
 		case 'literal.boolean.false':
-			return b.casePattern(b.simplePattern(literal_boolean_false$70(value)));
+			return b.casePattern(b.simplePattern(literal_boolean_false$71(value)));
 		case 'true':
 		case 'literal.boolean.true':
-			return b.casePattern(b.simplePattern(literal_boolean_true$69(value)));
+			return b.casePattern(b.simplePattern(literal_boolean_true$70(value)));
 		case 'null':
 		case 'literal.null':
-			return b.casePattern(b.simplePattern(literal_null$71(value)));
+			return b.casePattern(b.simplePattern(literal_null$72(value)));
 		case 'float':
 		case 'literal.number.float':
 			return b.casePattern(b.simplePattern(literal_number_float$102(value)));
@@ -75774,10 +75774,10 @@ const pattern_expression_parenthesized$325_pattern = (value: pattern_expression_
 	}
 	if (typeof value === 'boolean') {
 		if (value === true)
-			return b.casePattern(b.simplePattern(literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value })));
+			return b.casePattern(b.simplePattern(literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value })));
 		if (value === false)
 			return b.casePattern(
-				b.simplePattern(literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value }))
+				b.simplePattern(literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value }))
 			);
 	}
 	if (isNode(value)) {
@@ -75786,7 +75786,7 @@ const pattern_expression_parenthesized$325_pattern = (value: pattern_expression_
 			seated(
 				value,
 				[
-					69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 190, 194, 195, 198, 199, 252, 253,
+					70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 190, 194, 195, 198, 199, 252, 253,
 					260, 261, 289, 292, 293, 294, 295, 296, 297, 323, 324, 325
 				]
 			)
@@ -75801,13 +75801,13 @@ const pattern_expression_parenthesized$325_pattern = (value: pattern_expression_
 			return b.casePattern(b.simplePattern(identifier_qualified$190(value)));
 		case 'false':
 		case 'literal.boolean.false':
-			return b.casePattern(b.simplePattern(literal_boolean_false$70(value)));
+			return b.casePattern(b.simplePattern(literal_boolean_false$71(value)));
 		case 'true':
 		case 'literal.boolean.true':
-			return b.casePattern(b.simplePattern(literal_boolean_true$69(value)));
+			return b.casePattern(b.simplePattern(literal_boolean_true$70(value)));
 		case 'null':
 		case 'literal.null':
-			return b.casePattern(b.simplePattern(literal_null$71(value)));
+			return b.casePattern(b.simplePattern(literal_null$72(value)));
 		case 'float':
 		case 'literal.number.float':
 			return b.casePattern(b.simplePattern(literal_number_float$102(value)));
@@ -76064,15 +76064,15 @@ const statement_assert$149_condition = (value: statement_assert$Slots['condition
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
 					216, 219, 220, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 260, 261, 262, 292,
 					293, 294, 295, 296
 				]
@@ -76232,16 +76232,16 @@ const statement_assert$149_condition = (value: statement_assert$Slots['condition
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'AssertStatement.condition'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -76353,15 +76353,15 @@ const statement_assert$149_message = (value: statement_assert$Slots['message']) 
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
 					216, 219, 220, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 260, 261, 262, 292,
 					293, 294, 295, 296
 				]
@@ -76521,16 +76521,16 @@ const statement_assert$149_message = (value: statement_assert$Slots['message']) 
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'AssertStatement.message'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -76642,15 +76642,15 @@ const statement_delete$154_targets = (value: statement_delete$Slots['targets']) 
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 189, 211, 212, 213, 214,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 189, 211, 212, 213, 214,
 					215, 216, 219, 220, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 260, 261, 262,
 					292, 293, 294, 295, 296
 				]
@@ -76813,16 +76813,16 @@ const statement_delete$154_targets = (value: statement_delete$Slots['targets']) 
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'DeleteStatement.expressions'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -77009,15 +77009,15 @@ const statement_exec$180_globals = (value: statement_exec$Slots['globals']) => {
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
 					216, 219, 220, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 260, 261, 262, 292,
 					293, 294, 295, 296
 				]
@@ -77177,16 +77177,16 @@ const statement_exec$180_globals = (value: statement_exec$Slots['globals']) => {
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ExecStatement.globals'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -77298,15 +77298,15 @@ const statement_exec$180_locals = (value: statement_exec$Slots['locals']) => {
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
 					216, 219, 220, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 260, 261, 262, 292,
 					293, 294, 295, 296
 				]
@@ -77466,16 +77466,16 @@ const statement_exec$180_locals = (value: statement_exec$Slots['locals']) => {
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ExecStatement.locals'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -77642,13 +77642,13 @@ const statement_if$159_alternative$1 = (value: statement_if$159_160$Slots['alter
 		if (value === true)
 			return b.simpleStatements(
 				b.simpleStatementsElements(
-					b.expressionStatement(literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value }))
+					b.expressionStatement(literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value }))
 				)
 			);
 		if (value === false)
 			return b.simpleStatements(
 				b.simpleStatementsElements(
-					b.expressionStatement(literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value }))
+					b.expressionStatement(literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value }))
 				)
 			);
 	}
@@ -77661,7 +77661,7 @@ const statement_if$159_alternative$1 = (value: statement_if$159_160$Slots['alter
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
 					216, 219, 220, 221, 222, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 260,
 					261, 262, 292, 293, 294, 295, 296, 304, 305, 306, 307
 				]
@@ -78025,16 +78025,16 @@ const statement_if$159_alternative$1 = (value: statement_if$159_160$Slots['alter
 			);
 		case 'false':
 		case 'literal.boolean.false':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_false$70(value))));
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_false$71(value))));
 		case 'true':
 		case 'literal.boolean.true':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_true$69(value))));
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_true$70(value))));
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_ellipsis$63(value))));
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_ellipsis$64(value))));
 		case 'null':
 		case 'literal.null':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_null$71(value))));
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_null$72(value))));
 		case 'float':
 		case 'literal.number.float':
 			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_number_float$102(value))));
@@ -78261,15 +78261,15 @@ const statement_if$159_condition = (value: statement_if$159_160$Slots['condition
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
 					216, 219, 220, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 260, 261, 262, 292,
 					293, 294, 295, 296
 				]
@@ -78429,16 +78429,16 @@ const statement_if$159_condition = (value: statement_if$159_160$Slots['condition
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'IfStatement.condition'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -78582,13 +78582,13 @@ const statement_if$159_statements = (value: statement_if$159_160$Slots['statemen
 		if (value === true)
 			return b.simpleStatements(
 				b.simpleStatementsElements(
-					b.expressionStatement(literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value }))
+					b.expressionStatement(literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value }))
 				)
 			);
 		if (value === false)
 			return b.simpleStatements(
 				b.simpleStatementsElements(
-					b.expressionStatement(literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value }))
+					b.expressionStatement(literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value }))
 				)
 			);
 	}
@@ -78601,7 +78601,7 @@ const statement_if$159_statements = (value: statement_if$159_160$Slots['statemen
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
 					216, 219, 220, 221, 222, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 260,
 					261, 262, 292, 293, 294, 295, 296, 304, 305, 306, 307
 				]
@@ -78965,16 +78965,16 @@ const statement_if$159_statements = (value: statement_if$159_160$Slots['statemen
 			);
 		case 'false':
 		case 'literal.boolean.false':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_false$70(value))));
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_false$71(value))));
 		case 'true':
 		case 'literal.boolean.true':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_true$69(value))));
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_true$70(value))));
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_ellipsis$63(value))));
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_ellipsis$64(value))));
 		case 'null':
 		case 'literal.null':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_null$71(value))));
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_null$72(value))));
 		case 'float':
 		case 'literal.number.float':
 			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_number_float$102(value))));
@@ -79215,13 +79215,13 @@ const statement_if$160_alternative$1 = (value: statement_if$159_160$Slots['alter
 		if (value === true)
 			return b.simpleStatements(
 				b.simpleStatementsElements(
-					b.expressionStatement(literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value }))
+					b.expressionStatement(literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value }))
 				)
 			);
 		if (value === false)
 			return b.simpleStatements(
 				b.simpleStatementsElements(
-					b.expressionStatement(literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value }))
+					b.expressionStatement(literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value }))
 				)
 			);
 	}
@@ -79234,7 +79234,7 @@ const statement_if$160_alternative$1 = (value: statement_if$159_160$Slots['alter
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
 					216, 219, 220, 221, 222, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 260,
 					261, 262, 292, 293, 294, 295, 296, 304, 305, 306, 307
 				]
@@ -79598,16 +79598,16 @@ const statement_if$160_alternative$1 = (value: statement_if$159_160$Slots['alter
 			);
 		case 'false':
 		case 'literal.boolean.false':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_false$70(value))));
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_false$71(value))));
 		case 'true':
 		case 'literal.boolean.true':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_true$69(value))));
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_true$70(value))));
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_ellipsis$63(value))));
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_ellipsis$64(value))));
 		case 'null':
 		case 'literal.null':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_null$71(value))));
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_null$72(value))));
 		case 'float':
 		case 'literal.number.float':
 			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_number_float$102(value))));
@@ -79834,15 +79834,15 @@ const statement_if$160_condition = (value: statement_if$159_160$Slots['condition
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
 					216, 219, 220, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 260, 261, 262, 292,
 					293, 294, 295, 296
 				]
@@ -80002,16 +80002,16 @@ const statement_if$160_condition = (value: statement_if$159_160$Slots['condition
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ElifClause.condition'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -80155,13 +80155,13 @@ const statement_if$160_statements = (value: statement_if$159_160$Slots['statemen
 		if (value === true)
 			return b.simpleStatements(
 				b.simpleStatementsElements(
-					b.expressionStatement(literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value }))
+					b.expressionStatement(literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value }))
 				)
 			);
 		if (value === false)
 			return b.simpleStatements(
 				b.simpleStatementsElements(
-					b.expressionStatement(literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value }))
+					b.expressionStatement(literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value }))
 				)
 			);
 	}
@@ -80174,7 +80174,7 @@ const statement_if$160_statements = (value: statement_if$159_160$Slots['statemen
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
 					216, 219, 220, 221, 222, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 260,
 					261, 262, 292, 293, 294, 295, 296, 304, 305, 306, 307
 				]
@@ -80538,16 +80538,16 @@ const statement_if$160_statements = (value: statement_if$159_160$Slots['statemen
 			);
 		case 'false':
 		case 'literal.boolean.false':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_false$70(value))));
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_false$71(value))));
 		case 'true':
 		case 'literal.boolean.true':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_true$69(value))));
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_true$70(value))));
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_ellipsis$63(value))));
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_ellipsis$64(value))));
 		case 'null':
 		case 'literal.null':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_null$71(value))));
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_null$72(value))));
 		case 'float':
 		case 'literal.number.float':
 			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_number_float$102(value))));
@@ -80915,13 +80915,13 @@ const statement_loop_for_each$165_alternative = (value: statement_loop_for_each$
 		if (value === true)
 			return b.simpleStatements(
 				b.simpleStatementsElements(
-					b.expressionStatement(literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value }))
+					b.expressionStatement(literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value }))
 				)
 			);
 		if (value === false)
 			return b.simpleStatements(
 				b.simpleStatementsElements(
-					b.expressionStatement(literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value }))
+					b.expressionStatement(literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value }))
 				)
 			);
 	}
@@ -80934,7 +80934,7 @@ const statement_loop_for_each$165_alternative = (value: statement_loop_for_each$
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
 					216, 219, 220, 221, 222, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 260,
 					261, 262, 292, 293, 294, 295, 296, 304, 305, 306, 307
 				]
@@ -81298,16 +81298,16 @@ const statement_loop_for_each$165_alternative = (value: statement_loop_for_each$
 			);
 		case 'false':
 		case 'literal.boolean.false':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_false$70(value))));
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_false$71(value))));
 		case 'true':
 		case 'literal.boolean.true':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_true$69(value))));
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_true$70(value))));
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_ellipsis$63(value))));
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_ellipsis$64(value))));
 		case 'null':
 		case 'literal.null':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_null$71(value))));
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_null$72(value))));
 		case 'float':
 		case 'literal.number.float':
 			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_number_float$102(value))));
@@ -81516,15 +81516,15 @@ const statement_loop_for_each$165_iterable = (value: statement_loop_for_each$Slo
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 189, 211, 212, 213, 214,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 189, 211, 212, 213, 214,
 					215, 216, 219, 220, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 260, 261, 262,
 					292, 293, 294, 295, 296
 				]
@@ -81687,16 +81687,16 @@ const statement_loop_for_each$165_iterable = (value: statement_loop_for_each$Slo
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ForStatement.iterable'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -81840,13 +81840,13 @@ const statement_loop_for_each$165_statements = (value: statement_loop_for_each$S
 		if (value === true)
 			return b.simpleStatements(
 				b.simpleStatementsElements(
-					b.expressionStatement(literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value }))
+					b.expressionStatement(literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value }))
 				)
 			);
 		if (value === false)
 			return b.simpleStatements(
 				b.simpleStatementsElements(
-					b.expressionStatement(literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value }))
+					b.expressionStatement(literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value }))
 				)
 			);
 	}
@@ -81859,7 +81859,7 @@ const statement_loop_for_each$165_statements = (value: statement_loop_for_each$S
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
 					216, 219, 220, 221, 222, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 260,
 					261, 262, 292, 293, 294, 295, 296, 304, 305, 306, 307
 				]
@@ -82223,16 +82223,16 @@ const statement_loop_for_each$165_statements = (value: statement_loop_for_each$S
 			);
 		case 'false':
 		case 'literal.boolean.false':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_false$70(value))));
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_false$71(value))));
 		case 'true':
 		case 'literal.boolean.true':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_true$69(value))));
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_true$70(value))));
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_ellipsis$63(value))));
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_ellipsis$64(value))));
 		case 'null':
 		case 'literal.null':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_null$71(value))));
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_null$72(value))));
 		case 'float':
 		case 'literal.number.float':
 			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_number_float$102(value))));
@@ -82521,13 +82521,13 @@ const statement_loop_while$166_alternative = (value: statement_loop_while$Slots[
 		if (value === true)
 			return b.simpleStatements(
 				b.simpleStatementsElements(
-					b.expressionStatement(literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value }))
+					b.expressionStatement(literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value }))
 				)
 			);
 		if (value === false)
 			return b.simpleStatements(
 				b.simpleStatementsElements(
-					b.expressionStatement(literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value }))
+					b.expressionStatement(literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value }))
 				)
 			);
 	}
@@ -82540,7 +82540,7 @@ const statement_loop_while$166_alternative = (value: statement_loop_while$Slots[
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
 					216, 219, 220, 221, 222, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 260,
 					261, 262, 292, 293, 294, 295, 296, 304, 305, 306, 307
 				]
@@ -82904,16 +82904,16 @@ const statement_loop_while$166_alternative = (value: statement_loop_while$Slots[
 			);
 		case 'false':
 		case 'literal.boolean.false':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_false$70(value))));
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_false$71(value))));
 		case 'true':
 		case 'literal.boolean.true':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_true$69(value))));
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_true$70(value))));
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_ellipsis$63(value))));
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_ellipsis$64(value))));
 		case 'null':
 		case 'literal.null':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_null$71(value))));
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_null$72(value))));
 		case 'float':
 		case 'literal.number.float':
 			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_number_float$102(value))));
@@ -83122,15 +83122,15 @@ const statement_loop_while$166_condition = (value: statement_loop_while$Slots['c
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
 					216, 219, 220, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 260, 261, 262, 292,
 					293, 294, 295, 296
 				]
@@ -83290,16 +83290,16 @@ const statement_loop_while$166_condition = (value: statement_loop_while$Slots['c
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'WhileStatement.condition'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -83443,13 +83443,13 @@ const statement_loop_while$166_statements = (value: statement_loop_while$Slots['
 		if (value === true)
 			return b.simpleStatements(
 				b.simpleStatementsElements(
-					b.expressionStatement(literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value }))
+					b.expressionStatement(literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value }))
 				)
 			);
 		if (value === false)
 			return b.simpleStatements(
 				b.simpleStatementsElements(
-					b.expressionStatement(literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value }))
+					b.expressionStatement(literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value }))
 				)
 			);
 	}
@@ -83462,7 +83462,7 @@ const statement_loop_while$166_statements = (value: statement_loop_while$Slots['
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
 					216, 219, 220, 221, 222, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 260,
 					261, 262, 292, 293, 294, 295, 296, 304, 305, 306, 307
 				]
@@ -83826,16 +83826,16 @@ const statement_loop_while$166_statements = (value: statement_loop_while$Slots['
 			);
 		case 'false':
 		case 'literal.boolean.false':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_false$70(value))));
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_false$71(value))));
 		case 'true':
 		case 'literal.boolean.true':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_true$69(value))));
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_true$70(value))));
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_ellipsis$63(value))));
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_ellipsis$64(value))));
 		case 'null':
 		case 'literal.null':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_null$71(value))));
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_null$72(value))));
 		case 'float':
 		case 'literal.number.float':
 			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_number_float$102(value))));
@@ -84066,15 +84066,15 @@ const statement_match$162_subject = (value: statement_match$Slots['subject']) =>
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 189, 211, 212, 213, 214,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 189, 211, 212, 213, 214,
 					215, 216, 219, 220, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 260, 261, 262,
 					292, 293, 294, 295, 296
 				]
@@ -84237,16 +84237,16 @@ const statement_match$162_subject = (value: statement_match$Slots['subject']) =>
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'MatchStatement.subject'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -84381,15 +84381,15 @@ const statement_print$287_arguments$item = (value: statement_print$Slots['argume
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
 					216, 219, 220, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 260, 261, 262, 292,
 					293, 294, 295, 296
 				]
@@ -84549,16 +84549,16 @@ const statement_print$287_arguments$item = (value: statement_print$Slots['argume
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'PrintChevronArguments.items'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -84670,15 +84670,15 @@ const statement_print$287_destination = (value: statement_print$Slots['destinati
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
 					216, 219, 220, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 260, 261, 262, 292,
 					293, 294, 295, 296
 				]
@@ -84838,16 +84838,16 @@ const statement_print$287_destination = (value: statement_print$Slots['destinati
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'Chevron.expression'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -84959,15 +84959,15 @@ const statement_print$288_arguments$item = (value: statement_print$Slots['argume
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
 					216, 219, 220, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 260, 261, 262, 292,
 					293, 294, 295, 296
 				]
@@ -85127,16 +85127,16 @@ const statement_print$288_arguments$item = (value: statement_print$Slots['argume
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'PrintArguments.items'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -85324,13 +85324,13 @@ const statement_resource$170_statements = (value: statement_resource$Slots['stat
 		if (value === true)
 			return b.simpleStatements(
 				b.simpleStatementsElements(
-					b.expressionStatement(literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value }))
+					b.expressionStatement(literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value }))
 				)
 			);
 		if (value === false)
 			return b.simpleStatements(
 				b.simpleStatementsElements(
-					b.expressionStatement(literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value }))
+					b.expressionStatement(literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value }))
 				)
 			);
 	}
@@ -85343,7 +85343,7 @@ const statement_resource$170_statements = (value: statement_resource$Slots['stat
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
 					216, 219, 220, 221, 222, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 260,
 					261, 262, 292, 293, 294, 295, 296, 304, 305, 306, 307
 				]
@@ -85707,16 +85707,16 @@ const statement_resource$170_statements = (value: statement_resource$Slots['stat
 			);
 		case 'false':
 		case 'literal.boolean.false':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_false$70(value))));
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_false$71(value))));
 		case 'true':
 		case 'literal.boolean.true':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_true$69(value))));
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_true$70(value))));
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_ellipsis$63(value))));
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_ellipsis$64(value))));
 		case 'null':
 		case 'literal.null':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_null$71(value))));
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_null$72(value))));
 		case 'float':
 		case 'literal.number.float':
 			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_number_float$102(value))));
@@ -85925,15 +85925,15 @@ const statement_return$153_expression = (value: statement_return$Slots['expressi
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 189, 211, 212, 213, 214,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 189, 211, 212, 213, 214,
 					215, 216, 219, 220, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 260, 261, 262,
 					292, 293, 294, 295, 296
 				]
@@ -86096,16 +86096,16 @@ const statement_return$153_expression = (value: statement_return$Slots['expressi
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ReturnStatement.expressions'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -86217,15 +86217,15 @@ const statement_throw$155_cause = (value: statement_throw$Slots['cause']) => {
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
 					216, 219, 220, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 260, 261, 262, 292,
 					293, 294, 295, 296
 				]
@@ -86385,16 +86385,16 @@ const statement_throw$155_cause = (value: statement_throw$Slots['cause']) => {
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'RaiseStatement.cause'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -86506,15 +86506,15 @@ const statement_throw$155_expression = (value: statement_throw$Slots['expression
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 189, 211, 212, 213, 214,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 189, 211, 212, 213, 214,
 					215, 216, 219, 220, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 260, 261, 262,
 					292, 293, 294, 295, 296
 				]
@@ -86677,16 +86677,16 @@ const statement_throw$155_expression = (value: statement_throw$Slots['expression
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'RaiseStatement.expressions'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -86830,13 +86830,13 @@ const statement_try$167_alternative = (value: statement_try$Slots['alternative']
 		if (value === true)
 			return b.simpleStatements(
 				b.simpleStatementsElements(
-					b.expressionStatement(literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value }))
+					b.expressionStatement(literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value }))
 				)
 			);
 		if (value === false)
 			return b.simpleStatements(
 				b.simpleStatementsElements(
-					b.expressionStatement(literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value }))
+					b.expressionStatement(literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value }))
 				)
 			);
 	}
@@ -86849,7 +86849,7 @@ const statement_try$167_alternative = (value: statement_try$Slots['alternative']
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
 					216, 219, 220, 221, 222, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 260,
 					261, 262, 292, 293, 294, 295, 296, 304, 305, 306, 307
 				]
@@ -87213,16 +87213,16 @@ const statement_try$167_alternative = (value: statement_try$Slots['alternative']
 			);
 		case 'false':
 		case 'literal.boolean.false':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_false$70(value))));
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_false$71(value))));
 		case 'true':
 		case 'literal.boolean.true':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_true$69(value))));
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_true$70(value))));
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_ellipsis$63(value))));
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_ellipsis$64(value))));
 		case 'null':
 		case 'literal.null':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_null$71(value))));
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_null$72(value))));
 		case 'float':
 		case 'literal.number.float':
 			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_number_float$102(value))));
@@ -87463,13 +87463,13 @@ const statement_try$167_finalizer = (value: statement_try$Slots['finalizer']) =>
 		if (value === true)
 			return b.simpleStatements(
 				b.simpleStatementsElements(
-					b.expressionStatement(literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value }))
+					b.expressionStatement(literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value }))
 				)
 			);
 		if (value === false)
 			return b.simpleStatements(
 				b.simpleStatementsElements(
-					b.expressionStatement(literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value }))
+					b.expressionStatement(literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value }))
 				)
 			);
 	}
@@ -87482,7 +87482,7 @@ const statement_try$167_finalizer = (value: statement_try$Slots['finalizer']) =>
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
 					216, 219, 220, 221, 222, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 260,
 					261, 262, 292, 293, 294, 295, 296, 304, 305, 306, 307
 				]
@@ -87846,16 +87846,16 @@ const statement_try$167_finalizer = (value: statement_try$Slots['finalizer']) =>
 			);
 		case 'false':
 		case 'literal.boolean.false':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_false$70(value))));
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_false$71(value))));
 		case 'true':
 		case 'literal.boolean.true':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_true$69(value))));
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_true$70(value))));
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_ellipsis$63(value))));
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_ellipsis$64(value))));
 		case 'null':
 		case 'literal.null':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_null$71(value))));
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_null$72(value))));
 		case 'float':
 		case 'literal.number.float':
 			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_number_float$102(value))));
@@ -88118,13 +88118,13 @@ const statement_try$167_statements = (value: statement_try$Slots['statements']) 
 		if (value === true)
 			return b.simpleStatements(
 				b.simpleStatementsElements(
-					b.expressionStatement(literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value }))
+					b.expressionStatement(literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value }))
 				)
 			);
 		if (value === false)
 			return b.simpleStatements(
 				b.simpleStatementsElements(
-					b.expressionStatement(literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value }))
+					b.expressionStatement(literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value }))
 				)
 			);
 	}
@@ -88137,7 +88137,7 @@ const statement_try$167_statements = (value: statement_try$Slots['statements']) 
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 212, 213, 214, 215,
 					216, 219, 220, 221, 222, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 260,
 					261, 262, 292, 293, 294, 295, 296, 304, 305, 306, 307
 				]
@@ -88501,16 +88501,16 @@ const statement_try$167_statements = (value: statement_try$Slots['statements']) 
 			);
 		case 'false':
 		case 'literal.boolean.false':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_false$70(value))));
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_false$71(value))));
 		case 'true':
 		case 'literal.boolean.true':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_true$69(value))));
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_boolean_true$70(value))));
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_ellipsis$63(value))));
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_ellipsis$64(value))));
 		case 'null':
 		case 'literal.null':
-			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_null$71(value))));
+			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_null$72(value))));
 		case 'float':
 		case 'literal.number.float':
 			return b.simpleStatements(b.simpleStatementsElements(b.expressionStatement(literal_number_float$102(value))));
@@ -88719,8 +88719,8 @@ const type_constrained$235_baseType = (value: type_constrained$Slots['baseType']
 		return b.type(literal_number_float$102({ $path: 'literal.number.float', $value: value }));
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return b.type(literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value }));
-		if (value === false) return b.type(literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value }));
+		if (value === true) return b.type(literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value }));
+		if (value === false) return b.type(literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value }));
 	}
 	if (isNode(value)) {
 		if (seated(value, [231])) return value;
@@ -88728,7 +88728,7 @@ const type_constrained$235_baseType = (value: type_constrained$Slots['baseType']
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 212, 213, 214, 215, 216,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 212, 213, 214, 215, 216,
 					219, 220, 226, 227, 229, 232, 233, 234, 235, 236, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253,
 					260, 261, 262, 292, 293, 294, 295, 296
 				]
@@ -88890,16 +88890,16 @@ const type_constrained$235_baseType = (value: type_constrained$Slots['baseType']
 			return b.type(identifier_simple$1(admittedStructure(value, refusedWords0, 'Type.content')));
 		case 'false':
 		case 'literal.boolean.false':
-			return b.type(literal_boolean_false$70(value));
+			return b.type(literal_boolean_false$71(value));
 		case 'true':
 		case 'literal.boolean.true':
-			return b.type(literal_boolean_true$69(value));
+			return b.type(literal_boolean_true$70(value));
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return b.type(literal_ellipsis$63(value));
+			return b.type(literal_ellipsis$64(value));
 		case 'null':
 		case 'literal.null':
-			return b.type(literal_null$71(value));
+			return b.type(literal_null$72(value));
 		case 'float':
 		case 'literal.number.float':
 			return b.type(literal_number_float$102(value));
@@ -89025,8 +89025,8 @@ const type_constrained$235_constraint = (value: type_constrained$Slots['constrai
 		return b.type(literal_number_float$102({ $path: 'literal.number.float', $value: value }));
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return b.type(literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value }));
-		if (value === false) return b.type(literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value }));
+		if (value === true) return b.type(literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value }));
+		if (value === false) return b.type(literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value }));
 	}
 	if (isNode(value)) {
 		if (seated(value, [231])) return value;
@@ -89034,7 +89034,7 @@ const type_constrained$235_constraint = (value: type_constrained$Slots['constrai
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 212, 213, 214, 215, 216,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 212, 213, 214, 215, 216,
 					219, 220, 226, 227, 229, 232, 233, 234, 235, 236, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253,
 					260, 261, 262, 292, 293, 294, 295, 296
 				]
@@ -89196,16 +89196,16 @@ const type_constrained$235_constraint = (value: type_constrained$Slots['constrai
 			return b.type(identifier_simple$1(admittedStructure(value, refusedWords0, 'Type.content')));
 		case 'false':
 		case 'literal.boolean.false':
-			return b.type(literal_boolean_false$70(value));
+			return b.type(literal_boolean_false$71(value));
 		case 'true':
 		case 'literal.boolean.true':
-			return b.type(literal_boolean_true$69(value));
+			return b.type(literal_boolean_true$70(value));
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return b.type(literal_ellipsis$63(value));
+			return b.type(literal_ellipsis$64(value));
 		case 'null':
 		case 'literal.null':
-			return b.type(literal_null$71(value));
+			return b.type(literal_null$72(value));
 		case 'float':
 		case 'literal.number.float':
 			return b.type(literal_number_float$102(value));
@@ -89331,15 +89331,15 @@ const type_element_spread$232_type = (value: type_element_spread$Slots['type']) 
 		return literal_number_float$102({ $path: 'literal.number.float', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value });
-		if (value === false) return literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value });
+		if (value === true) return literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
 					233, 236, 238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 292, 293, 294, 295, 296
 				]
 			)
@@ -89447,16 +89447,16 @@ const type_element_spread$232_type = (value: type_element_spread$Slots['type']) 
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'SplatType.type'));
 		case 'false':
 		case 'literal.boolean.false':
-			return literal_boolean_false$70(value);
+			return literal_boolean_false$71(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return literal_boolean_true$69(value);
+			return literal_boolean_true$70(value);
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return literal_ellipsis$63(value);
+			return literal_ellipsis$64(value);
 		case 'null':
 		case 'literal.null':
-			return literal_null$71(value);
+			return literal_null$72(value);
 		case 'float':
 		case 'literal.number.float':
 			return literal_number_float$102(value);
@@ -89574,8 +89574,8 @@ const type_expression_binary_logical_or$234_types = (value: type_expression_bina
 		return b.type(literal_number_float$102({ $path: 'literal.number.float', $value: value }));
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return b.type(literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value }));
-		if (value === false) return b.type(literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value }));
+		if (value === true) return b.type(literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value }));
+		if (value === false) return b.type(literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value }));
 	}
 	if (isNode(value)) {
 		if (seated(value, [321])) return value;
@@ -89583,7 +89583,7 @@ const type_expression_binary_logical_or$234_types = (value: type_expression_bina
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 212, 215, 216, 226, 227, 229,
 					233, 236, 238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 292, 293, 294, 295, 296
 				]
 			)
@@ -89691,16 +89691,16 @@ const type_expression_binary_logical_or$234_types = (value: type_expression_bina
 			return b.type(identifier_simple$1(admittedStructure(value, refusedWords0, 'Type.content')));
 		case 'false':
 		case 'literal.boolean.false':
-			return b.type(literal_boolean_false$70(value));
+			return b.type(literal_boolean_false$71(value));
 		case 'true':
 		case 'literal.boolean.true':
-			return b.type(literal_boolean_true$69(value));
+			return b.type(literal_boolean_true$70(value));
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return b.type(literal_ellipsis$63(value));
+			return b.type(literal_ellipsis$64(value));
 		case 'null':
 		case 'literal.null':
-			return b.type(literal_null$71(value));
+			return b.type(literal_null$72(value));
 		case 'float':
 		case 'literal.number.float':
 			return b.type(literal_number_float$102(value));
@@ -89843,8 +89843,8 @@ const type_expression_instantiation$233_typeArguments$item = (
 		return b.type(literal_number_float$102({ $path: 'literal.number.float', $value: value }));
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return b.type(literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value }));
-		if (value === false) return b.type(literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value }));
+		if (value === true) return b.type(literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value }));
+		if (value === false) return b.type(literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value }));
 	}
 	if (isNode(value)) {
 		if (seated(value, [231])) return value;
@@ -89852,7 +89852,7 @@ const type_expression_instantiation$233_typeArguments$item = (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 212, 213, 214, 215, 216,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 212, 213, 214, 215, 216,
 					219, 220, 226, 227, 229, 232, 233, 234, 235, 236, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253,
 					260, 261, 262, 292, 293, 294, 295, 296
 				]
@@ -90014,16 +90014,16 @@ const type_expression_instantiation$233_typeArguments$item = (
 			return b.type(identifier_simple$1(admittedStructure(value, refusedWords0, 'Type.content')));
 		case 'false':
 		case 'literal.boolean.false':
-			return b.type(literal_boolean_false$70(value));
+			return b.type(literal_boolean_false$71(value));
 		case 'true':
 		case 'literal.boolean.true':
-			return b.type(literal_boolean_true$69(value));
+			return b.type(literal_boolean_true$70(value));
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return b.type(literal_ellipsis$63(value));
+			return b.type(literal_ellipsis$64(value));
 		case 'null':
 		case 'literal.null':
-			return b.type(literal_null$71(value));
+			return b.type(literal_null$72(value));
 		case 'float':
 		case 'literal.number.float':
 			return b.type(literal_number_float$102(value));
@@ -90151,8 +90151,8 @@ const type_expression_instantiation_nullable$233_type = (
 		return b.type(literal_number_float$102({ $path: 'literal.number.float', $value: value }));
 	}
 	if (typeof value === 'boolean') {
-		if (value === true) return b.type(literal_boolean_true$69({ $path: 'literal.boolean.true', $value: value }));
-		if (value === false) return b.type(literal_boolean_false$70({ $path: 'literal.boolean.false', $value: value }));
+		if (value === true) return b.type(literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value }));
+		if (value === false) return b.type(literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value }));
 	}
 	if (isNode(value)) {
 		if (seated(value, [231])) return value;
@@ -90160,7 +90160,7 @@ const type_expression_instantiation_nullable$233_type = (
 			seated(
 				value,
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 212, 213, 214, 215, 216,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 212, 213, 214, 215, 216,
 					219, 220, 226, 227, 229, 232, 233, 234, 235, 236, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253,
 					260, 261, 262, 292, 293, 294, 295, 296
 				]
@@ -90322,16 +90322,16 @@ const type_expression_instantiation_nullable$233_type = (
 			return b.type(identifier_simple$1(admittedStructure(value, refusedWords0, 'Type.content')));
 		case 'false':
 		case 'literal.boolean.false':
-			return b.type(literal_boolean_false$70(value));
+			return b.type(literal_boolean_false$71(value));
 		case 'true':
 		case 'literal.boolean.true':
-			return b.type(literal_boolean_true$69(value));
+			return b.type(literal_boolean_true$70(value));
 		case 'ellipsis':
 		case 'literal.ellipsis':
-			return b.type(literal_ellipsis$63(value));
+			return b.type(literal_ellipsis$64(value));
 		case 'null':
 		case 'literal.null':
-			return b.type(literal_null$71(value));
+			return b.type(literal_null$72(value));
 		case 'float':
 		case 'literal.number.float':
 			return b.type(literal_number_float$102(value));
@@ -91100,7 +91100,7 @@ const clause_import_wildcard$146 = (input: PathInput<PythonMap, 'clause.import.w
 	refuseUnheld('clause.import.wildcard', input);
 	return 146;
 };
-const comment_line$73 = (input: PathInput<PythonMap, 'comment.line'>): ReturnType<typeof b.comment> => {
+const comment_line$74 = (input: PathInput<PythonMap, 'comment.line'>): ReturnType<typeof b.comment> => {
 	refuseUnheld('comment.line', input, ['$value']);
 	const text = input.$value;
 	return b.comment(text);
@@ -92440,7 +92440,7 @@ const element_comparator_identity_is$314 = (
 	input: ArmInput<PathInput<PythonMap, 'element.comparator.identity.is', 'is'>, element_comparator_identity_is$Slots>
 ) => {
 	refuseUnheld('element.comparator.identity.is', input, ['right']);
-	return { primaryExpression: element_comparator_identity_is$314_right(input.right), operators: 60 };
+	return { primaryExpression: element_comparator_identity_is$314_right(input.right), operators: 61 };
 };
 const element_comparator_identity_is_not$314 = (
 	input: ArmInput<
@@ -92548,7 +92548,7 @@ const expression_assignment_compound_add$222 = (
 	return b.augmentedAssignment({
 		left: expression_assignment_compound_add$222_left(input.left),
 		right: expression_assignment_compound_add$222_right(input.right),
-		operator: 77
+		operator: 78
 	});
 };
 const expression_assignment_compound_bitwise_and$222 = (
@@ -92568,7 +92568,7 @@ const expression_assignment_compound_bitwise_and$222 = (
 	return b.augmentedAssignment({
 		left: expression_assignment_compound_bitwise_and$222_left(input.left),
 		right: expression_assignment_compound_bitwise_and$222_right(input.right),
-		operator: 87
+		operator: 88
 	});
 };
 const expression_assignment_compound_bitwise_or$222 = (
@@ -92588,7 +92588,7 @@ const expression_assignment_compound_bitwise_or$222 = (
 	return b.augmentedAssignment({
 		left: expression_assignment_compound_bitwise_or$222_left(input.left),
 		right: expression_assignment_compound_bitwise_or$222_right(input.right),
-		operator: 89
+		operator: 90
 	});
 };
 const expression_assignment_compound_bitwise_xor$222 = (
@@ -92608,7 +92608,7 @@ const expression_assignment_compound_bitwise_xor$222 = (
 	return b.augmentedAssignment({
 		left: expression_assignment_compound_bitwise_xor$222_left(input.left),
 		right: expression_assignment_compound_bitwise_xor$222_right(input.right),
-		operator: 88
+		operator: 89
 	});
 };
 const expression_assignment_compound_divide$222 = (
@@ -92628,7 +92628,7 @@ const expression_assignment_compound_divide$222 = (
 	return b.augmentedAssignment({
 		left: expression_assignment_compound_divide$222_left(input.left),
 		right: expression_assignment_compound_divide$222_right(input.right),
-		operator: 80
+		operator: 81
 	});
 };
 const expression_assignment_compound_exponent$222 = (
@@ -92648,7 +92648,7 @@ const expression_assignment_compound_exponent$222 = (
 	return b.augmentedAssignment({
 		left: expression_assignment_compound_exponent$222_left(input.left),
 		right: expression_assignment_compound_exponent$222_right(input.right),
-		operator: 84
+		operator: 85
 	});
 };
 const expression_assignment_compound_floor_divide$222 = (
@@ -92668,7 +92668,7 @@ const expression_assignment_compound_floor_divide$222 = (
 	return b.augmentedAssignment({
 		left: expression_assignment_compound_floor_divide$222_left(input.left),
 		right: expression_assignment_compound_floor_divide$222_right(input.right),
-		operator: 82
+		operator: 83
 	});
 };
 const expression_assignment_compound_matrix_multiply$222 = (
@@ -92688,7 +92688,7 @@ const expression_assignment_compound_matrix_multiply$222 = (
 	return b.augmentedAssignment({
 		left: expression_assignment_compound_matrix_multiply$222_left(input.left),
 		right: expression_assignment_compound_matrix_multiply$222_right(input.right),
-		operator: 81
+		operator: 82
 	});
 };
 const expression_assignment_compound_modulo$222 = (
@@ -92708,7 +92708,7 @@ const expression_assignment_compound_modulo$222 = (
 	return b.augmentedAssignment({
 		left: expression_assignment_compound_modulo$222_left(input.left),
 		right: expression_assignment_compound_modulo$222_right(input.right),
-		operator: 83
+		operator: 84
 	});
 };
 const expression_assignment_compound_multiply$222 = (
@@ -92728,7 +92728,7 @@ const expression_assignment_compound_multiply$222 = (
 	return b.augmentedAssignment({
 		left: expression_assignment_compound_multiply$222_left(input.left),
 		right: expression_assignment_compound_multiply$222_right(input.right),
-		operator: 79
+		operator: 80
 	});
 };
 const expression_assignment_compound_shift_left$222 = (
@@ -92748,7 +92748,7 @@ const expression_assignment_compound_shift_left$222 = (
 	return b.augmentedAssignment({
 		left: expression_assignment_compound_shift_left$222_left(input.left),
 		right: expression_assignment_compound_shift_left$222_right(input.right),
-		operator: 86
+		operator: 87
 	});
 };
 const expression_assignment_compound_shift_right$222 = (
@@ -92768,7 +92768,7 @@ const expression_assignment_compound_shift_right$222 = (
 	return b.augmentedAssignment({
 		left: expression_assignment_compound_shift_right$222_left(input.left),
 		right: expression_assignment_compound_shift_right$222_right(input.right),
-		operator: 85
+		operator: 86
 	});
 };
 const expression_assignment_compound_subtract$222 = (
@@ -92788,7 +92788,7 @@ const expression_assignment_compound_subtract$222 = (
 	return b.augmentedAssignment({
 		left: expression_assignment_compound_subtract$222_left(input.left),
 		right: expression_assignment_compound_subtract$222_right(input.right),
-		operator: 78
+		operator: 79
 	});
 };
 const expression_await$262 = (
@@ -92813,7 +92813,7 @@ const expression_binary_arithmetic_add$215 = (
 			input.right === undefined
 				? missing('expression.binary.arithmetic.add.right')
 				: expression_binary_arithmetic_add$215_right(input.right),
-		operator: 47
+		operator: 48
 	});
 };
 const expression_binary_arithmetic_divide$215 = (
@@ -92832,7 +92832,7 @@ const expression_binary_arithmetic_divide$215 = (
 			input.right === undefined
 				? missing('expression.binary.arithmetic.divide.right')
 				: expression_binary_arithmetic_divide$215_right(input.right),
-		operator: 53
+		operator: 54
 	});
 };
 const expression_binary_arithmetic_exponent$215 = (
@@ -92870,7 +92870,7 @@ const expression_binary_arithmetic_floor_divide$215 = (
 			input.right === undefined
 				? missing('expression.binary.arithmetic.floor_divide.right')
 				: expression_binary_arithmetic_floor_divide$215_right(input.right),
-		operator: 55
+		operator: 56
 	});
 };
 const expression_binary_arithmetic_modulo$215 = (
@@ -92889,7 +92889,7 @@ const expression_binary_arithmetic_modulo$215 = (
 			input.right === undefined
 				? missing('expression.binary.arithmetic.modulo.right')
 				: expression_binary_arithmetic_modulo$215_right(input.right),
-		operator: 54
+		operator: 55
 	});
 };
 const expression_binary_arithmetic_multiply$215 = (
@@ -92927,7 +92927,7 @@ const expression_binary_arithmetic_subtract$215 = (
 			input.right === undefined
 				? missing('expression.binary.arithmetic.subtract.right')
 				: expression_binary_arithmetic_subtract$215_right(input.right),
-		operator: 48
+		operator: 49
 	});
 };
 const expression_binary_bitwise_and$215 = (
@@ -92946,7 +92946,7 @@ const expression_binary_bitwise_and$215 = (
 			input.right === undefined
 				? missing('expression.binary.bitwise.and.right')
 				: expression_binary_bitwise_and$215_right(input.right),
-		operator: 56
+		operator: 57
 	});
 };
 const expression_binary_bitwise_or$215 = (
@@ -92981,7 +92981,7 @@ const expression_binary_bitwise_xor$215 = (
 			input.right === undefined
 				? missing('expression.binary.bitwise.xor.right')
 				: expression_binary_bitwise_xor$215_right(input.right),
-		operator: 57
+		operator: 58
 	});
 };
 const expression_binary_comparison_chain$219 = (
@@ -93177,7 +93177,7 @@ const expression_binary_identity_is$219 = (
 					input.right === undefined
 						? missing('expression.binary.identity.is.right')
 						: expression_binary_identity_is$219_right(input.right),
-				operators: 60
+				operators: 61
 			}
 		]
 	});
@@ -93218,7 +93218,7 @@ const expression_binary_logical_and$214 = (
 			input.right === undefined
 				? missing('expression.binary.logical.and.right')
 				: expression_binary_logical_and$214_right(input.right),
-		operator: 50
+		operator: 51
 	});
 };
 const expression_binary_logical_or$214 = (
@@ -93237,7 +93237,7 @@ const expression_binary_logical_or$214 = (
 			input.right === undefined
 				? missing('expression.binary.logical.or.right')
 				: expression_binary_logical_or$214_right(input.right),
-		operator: 51
+		operator: 52
 	});
 };
 const expression_binary_matrix_multiply$215 = (
@@ -93256,7 +93256,7 @@ const expression_binary_matrix_multiply$215 = (
 			input.right === undefined
 				? missing('expression.binary.matrix_multiply.right')
 				: expression_binary_matrix_multiply$215_right(input.right),
-		operator: 52
+		operator: 53
 	});
 };
 const expression_binary_membership_in$219 = (
@@ -93312,7 +93312,7 @@ const expression_binary_shift_left$215 = (
 			input.count === undefined
 				? missing('expression.binary.shift.left.count')
 				: expression_binary_shift_left$215_count(input.count),
-		operator: 58
+		operator: 59
 	});
 };
 const expression_binary_shift_right$215 = (
@@ -93630,7 +93630,7 @@ const expression_interpolation$381 = (
 		debug: (input.$modifiers ?? []).includes('debug')
 	});
 };
-const expression_interpolation_conversion$66 = (
+const expression_interpolation_conversion$67 = (
 	input: PathInput<PythonMap, 'expression.interpolation.conversion'>
 ): ReturnType<typeof b.typeConversion> => {
 	refuseUnheld('expression.interpolation.conversion', input, ['$value']);
@@ -93709,13 +93709,13 @@ const expression_unary_bitwise_not$216 = (
 	>
 ): ReturnType<typeof b.unaryOperator> => {
 	refuseUnheld('expression.unary.bitwise_not', input, ['argument']);
-	return b.unaryOperator({ argument: expression_unary_bitwise_not$216_argument(input.argument), operator: 59 });
+	return b.unaryOperator({ argument: expression_unary_bitwise_not$216_argument(input.argument), operator: 60 });
 };
 const expression_unary_negation$216 = (
 	input: ArmInput<PathInput<PythonMap, 'expression.unary.negation', 'negation'>, expression_unary_negation$Slots>
 ): ReturnType<typeof b.unaryOperator> => {
 	refuseUnheld('expression.unary.negation', input, ['argument']);
-	return b.unaryOperator({ argument: expression_unary_negation$216_argument(input.argument), operator: 48 });
+	return b.unaryOperator({ argument: expression_unary_negation$216_argument(input.argument), operator: 49 });
 };
 const expression_unary_not$213 = (
 	input: ArmInput<PathInput<PythonMap, 'expression.unary.not', 'not'>, expression_unary_not$Slots>
@@ -93727,7 +93727,7 @@ const expression_unary_plus$216 = (
 	input: ArmInput<PathInput<PythonMap, 'expression.unary.plus', 'plus'>, expression_unary_plus$Slots>
 ): ReturnType<typeof b.unaryOperator> => {
 	refuseUnheld('expression.unary.plus', input, ['argument']);
-	return b.unaryOperator({ argument: expression_unary_plus$216_argument(input.argument), operator: 47 });
+	return b.unaryOperator({ argument: expression_unary_plus$216_argument(input.argument), operator: 48 });
 };
 const expression_yield$225 = (
 	input: ArmInput<PathInput<PythonMap, 'expression.yield', 'yield'>, expression_yield$Slots>
@@ -93811,23 +93811,23 @@ const identifier_simple$1 = (
 	refuseUnheld('identifier.simple', input, ['$value']);
 	return b.identifier(typeof input === 'string' ? input : input.$value);
 };
-const literal_boolean_false$70 = (input: PathInput<PythonMap, 'literal.boolean.false', 'false'>) => {
+const literal_boolean_false$71 = (input: PathInput<PythonMap, 'literal.boolean.false', 'false'>) => {
 	refuseUnheld('literal.boolean.false', input, ['$value']);
 	refuseOtherValue('literal.boolean.false', input, false);
-	return 70;
+	return 71;
 };
-const literal_boolean_true$69 = (input: PathInput<PythonMap, 'literal.boolean.true', 'true'>) => {
+const literal_boolean_true$70 = (input: PathInput<PythonMap, 'literal.boolean.true', 'true'>) => {
 	refuseUnheld('literal.boolean.true', input, ['$value']);
 	refuseOtherValue('literal.boolean.true', input, true);
-	return 69;
+	return 70;
 };
-const literal_ellipsis$63 = (input: PathInput<PythonMap, 'literal.ellipsis', 'ellipsis'>) => {
+const literal_ellipsis$64 = (input: PathInput<PythonMap, 'literal.ellipsis', 'ellipsis'>) => {
 	refuseUnheld('literal.ellipsis', input);
-	return 63;
+	return 64;
 };
-const literal_null$71 = (input: PathInput<PythonMap, 'literal.null', 'null'>) => {
+const literal_null$72 = (input: PathInput<PythonMap, 'literal.null', 'null'>) => {
 	refuseUnheld('literal.null', input);
-	return 71;
+	return 72;
 };
 const literal_number_float$102 = (
 	input: PathInput<PythonMap, 'literal.number.float', 'float'>
@@ -94311,7 +94311,7 @@ const pattern_expression_binary_arithmetic_add$199 = (
 	return b.complexPattern({
 		left: pattern_expression_binary_arithmetic_add$199_left(input.left),
 		right: pattern_expression_binary_arithmetic_add$199_right(input.right),
-		operator: 47,
+		operator: 48,
 		negative: (input.$modifiers ?? []).includes('negative')
 	});
 };
@@ -94322,7 +94322,7 @@ const pattern_expression_binary_arithmetic_subtract$199 = (
 	return b.complexPattern({
 		left: pattern_expression_binary_arithmetic_subtract$199_left(input.left),
 		right: pattern_expression_binary_arithmetic_subtract$199_right(input.right),
-		operator: 48,
+		operator: 49,
 		negative: (input.$modifiers ?? []).includes('negative')
 	});
 };
@@ -95111,7 +95111,7 @@ const clause_import_wildcard = (input: PathInput<PythonMap, 'clause.import.wildc
 counted(clause_import_wildcard, 1);
 const comment_line = (input: PathInput<PythonMap, 'comment.line'>): ReturnType<typeof b.comment> => {
 	refuseOtherPath('comment.line', input);
-	return comment_line$73(input);
+	return comment_line$74(input);
 };
 counted(comment_line, 1);
 const declaration_constant = (
@@ -96318,7 +96318,7 @@ const expression_interpolation_conversion = (
 	input: PathInput<PythonMap, 'expression.interpolation.conversion'>
 ): ReturnType<typeof b.typeConversion> => {
 	refuseOtherPath('expression.interpolation.conversion', input, true);
-	return expression_interpolation_conversion$66(input);
+	return expression_interpolation_conversion$67(input);
 };
 counted(expression_interpolation_conversion, 1);
 const expression_interpolation_format = (
@@ -96417,22 +96417,22 @@ const identifier_simple = (input: PathInput<PythonMap, 'identifier.simple'>): Re
 counted(identifier_simple, 1);
 const literal_boolean_false = (input: PathInput<PythonMap, 'literal.boolean.false'>) => {
 	refuseOtherPath('literal.boolean.false', input);
-	return literal_boolean_false$70(input);
+	return literal_boolean_false$71(input);
 };
 counted(literal_boolean_false, 1);
 const literal_boolean_true = (input: PathInput<PythonMap, 'literal.boolean.true'>) => {
 	refuseOtherPath('literal.boolean.true', input);
-	return literal_boolean_true$69(input);
+	return literal_boolean_true$70(input);
 };
 counted(literal_boolean_true, 1);
 const literal_ellipsis = (input: PathInput<PythonMap, 'literal.ellipsis'>) => {
 	refuseOtherPath('literal.ellipsis', input);
-	return literal_ellipsis$63(input);
+	return literal_ellipsis$64(input);
 };
 counted(literal_ellipsis, 1);
 const literal_null = (input: PathInput<PythonMap, 'literal.null'>) => {
 	refuseOtherPath('literal.null', input);
-	return literal_null$71(input);
+	return literal_null$72(input);
 };
 counted(literal_null, 1);
 const literal_number_float = (input: PathInput<PythonMap, 'literal.number.float'>): ReturnType<typeof b.floatPoint> => {

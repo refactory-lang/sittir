@@ -6820,7 +6820,7 @@ export type FluentKindMap = {
 
 export const builtViews: BuiltViews = Object.freeze({
 	words: Object.freeze({
-		73: 3,
+		74: 3,
 		91: 5,
 		92: 4,
 		93: 5,
@@ -7007,7 +7007,7 @@ export const builtViews: BuiltViews = Object.freeze({
 		382: 8
 	}),
 	places: Object.freeze({
-		73: [[2, false, '_content']],
+		74: [[2, false, '_content']],
 		91: [
 			[2, false, '_radix_prefix'],
 			[3, false, '_content'],
@@ -7573,8 +7573,8 @@ export const builtViews: BuiltViews = Object.freeze({
 	} as const),
 	leaves: Object.freeze({
 		1: leafIdentifier,
-		65: leafFormatSpecifierText,
-		66: leafTypeConversion,
+		66: leafFormatSpecifierText,
+		67: leafTypeConversion,
 		101: leafIntegerDecimalPlain,
 		112: leafLineContinuationNewline,
 		126: leafStringFragment,

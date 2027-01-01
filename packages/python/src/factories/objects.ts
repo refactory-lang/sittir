@@ -15872,7 +15872,7 @@ export function viewNode(
 			return objectFormatSpecifier$view(data, handle, route);
 		case 262 /* Await */:
 			return objectAwait$view(data, handle, route);
-		case 73 /* Comment */:
+		case 74 /* Comment */:
 			return objectComment$view(data, handle, route);
 		case 265 /* SimpleStatementsElements */:
 			return objectSimpleStatementsElements$view(data, handle, route, given);
@@ -16037,8 +16037,8 @@ export function viewNode(
 			return objectFormatExpression$view(data, handle, route);
 		case 382 /* MethodDeclaration */:
 			return objectMethodDeclaration$view(data, handle, route);
-		case 65 /* FormatSpecifierText */:
-		case 66 /* TypeConversion */:
+		case 66 /* FormatSpecifierText */:
+		case 67 /* TypeConversion */:
 		case 1 /* Identifier */:
 		case 101 /* IntegerDecimalPlain */:
 		case 126 /* StringFragment */:

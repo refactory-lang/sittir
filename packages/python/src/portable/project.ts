@@ -123,10 +123,10 @@ const kinds2 = (kind: number): any => {
 const kinds3 = (kind: number): any => {
 	switch (kind) {
 		case 1:
-		case 63:
-		case 69:
+		case 64:
 		case 70:
 		case 71:
+		case 72:
 		case 91:
 		case 92:
 		case 93:
@@ -170,9 +170,9 @@ const kinds3 = (kind: number): any => {
 };
 const kinds4 = (kind: number): any => {
 	switch (kind) {
-		case 69:
 		case 70:
 		case 71:
+		case 72:
 		case 91:
 		case 92:
 		case 93:
@@ -229,10 +229,10 @@ const kinds5 = (kind: number): any => {
 const kinds6 = (kind: number): any => {
 	switch (kind) {
 		case 1:
-		case 63:
-		case 69:
+		case 64:
 		case 70:
 		case 71:
+		case 72:
 		case 91:
 		case 92:
 		case 93:
@@ -274,10 +274,10 @@ const kinds6 = (kind: number): any => {
 const kinds7 = (kind: number): any => {
 	switch (kind) {
 		case 1:
-		case 63:
-		case 69:
+		case 64:
 		case 70:
 		case 71:
+		case 72:
 		case 91:
 		case 92:
 		case 93:
@@ -364,10 +364,10 @@ const kinds7 = (kind: number): any => {
 const kinds8 = (kind: number): any => {
 	switch (kind) {
 		case 1:
-		case 63:
-		case 69:
+		case 64:
 		case 70:
 		case 71:
+		case 72:
 		case 91:
 		case 92:
 		case 93:
@@ -2644,7 +2644,7 @@ const read_statements = (node: any): any => {
 const read_content = (node: any): any => {
 	if (!isNode(node)) return undefined;
 	switch (node.$type) {
-		case 73:
+		case 74:
 			return node.content();
 		case 91:
 			return node.content();
@@ -3202,7 +3202,7 @@ const open27 = (item: any) =>
 		? item
 		: unfit;
 const open28 = (item: any) =>
-	typeof item === 'number' || (isNode(item) && (item.$type === 1 || item.$type === 90)) ? item : unfit;
+	typeof item === 'number' || (isNode(item) && (item.$type === 1 || item.$type === 47)) ? item : unfit;
 const open29 = (item: any) => (typeof item === 'number' || (isNode(item) && item.$type === 1) ? item : unfit);
 const open30 = (item: any): any => {
 	if (typeof item === 'number') return item;
@@ -3636,12 +3636,12 @@ const seat100 = (item: any) => mapped(item, (held: any) => leafText(held, [1]));
 const seat101 = (item: any) => mapped(item, (held: any) => leafText(held, [1]));
 const seat102 = (item: any) => mapped(item, (held: any) => leafText(held, [1]));
 const seat103 = (item: any) => mapped(item, (held: any) => leafText(held, [1]));
-const seat104 = (item: any) => mapped(item, (held: any) => leafText(held, [66]));
+const seat104 = (item: any) => mapped(item, (held: any) => leafText(held, [67]));
 const seat105 = (item: any) => item;
 const seat106 = (item: any) => mapped(item, (held: any) => leafText(held, [1]));
-const seat107 = (item: any) => mapped(item, (held: any) => leafText(held, [66]));
+const seat107 = (item: any) => mapped(item, (held: any) => leafText(held, [67]));
 const seat108 = (item: any) => item;
-const seat109 = (item: any) => mapped(item, (held: any) => leafText(held, [65]));
+const seat109 = (item: any) => mapped(item, (held: any) => leafText(held, [66]));
 const seat110 = (item: any) =>
 	mapped(openedOr(item, open22), (held: any) => leafText(spelledToken(spelledToken(held, 264, '*'), 263, '/'), [1]));
 const seat111 = (item: any) => mapped(item, (held: any) => leafText(held, [1]));
@@ -3684,8 +3684,8 @@ const seat143 = (item: any) => mapped(item, (held: any) => leafText(held, [1]));
 const seat144 = (item: any) => item;
 const seat145 = (item: any) => mapped(openedOr(item, open26), (held: any) => spelledToken(held, 289, '_'));
 const seat146 = (item: any) => mapped(item, (held: any) => leafText(held, [1]));
-const seat147 = (item: any) => mapped(item, (held: any) => leafText(spelledToken(held, 90, '_'), [1]));
-const seat148 = (item: any) => mapped(item, (held: any) => leafText(spelledToken(held, 90, '_'), [1]));
+const seat147 = (item: any) => mapped(item, (held: any) => leafText(spelledToken(held, 47, '_'), [1]));
+const seat148 = (item: any) => mapped(item, (held: any) => leafText(spelledToken(held, 47, '_'), [1]));
 const seat149 = (item: any) => mapped(item, (held: any) => leafText(held, [1]));
 const seat150 = (item: any) => mapped(item, (held: any) => leafText(held, [1]));
 const seat151 = (item: any) => mapped(item, (held: any) => leafText(held, [1]));
@@ -4378,7 +4378,7 @@ const clause_comprehension_for$249 = (
 	const target_seated = route11(node);
 	const iterable_seated = route12(node);
 	const node_async = node.async();
-	const flags = keywordItems(node_async, 'async', 74).some((item0: any) => valueText(item0, fixedText) !== undefined)
+	const flags = keywordItems(node_async, 'async', 75).some((item0: any) => valueText(item0, fixedText) !== undefined)
 		? ['async']
 		: [];
 	const structure0 = {
@@ -4440,7 +4440,7 @@ const clause_import_wildcard$146 = (
 	const structure0 = { $path: 'clause.import.wildcard' };
 	return structure0;
 };
-const comment_line$73 = (
+const comment_line$74 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -4530,7 +4530,7 @@ const declaration_function$337 = (
 	const statements_seated = route26(node);
 	const doc_seated = route27(node);
 	const node_async = node.async();
-	const flags = keywordItems(node_async, 'async', 74).some((item0: any) => valueText(item0, fixedText) !== undefined)
+	const flags = keywordItems(node_async, 'async', 75).some((item0: any) => valueText(item0, fixedText) !== undefined)
 		? ['async']
 		: [];
 	const structure0 = {
@@ -4576,7 +4576,7 @@ const declaration_function$173 = (
 	const statements_seated = route26(node);
 	const doc_seated = route27(node);
 	const node_async = node.async();
-	const flags = keywordItems(node_async, 'async', 74).some((item0: any) => valueText(item0, fixedText) !== undefined)
+	const flags = keywordItems(node_async, 'async', 75).some((item0: any) => valueText(item0, fixedText) !== undefined)
 		? ['async']
 		: [];
 	const structure0 = {
@@ -4622,7 +4622,7 @@ const declaration_function$382 = (
 	const statements_seated = route26(node);
 	const doc_seated = route27(node);
 	const node_async = node.async();
-	const flags = keywordItems(node_async, 'async', 74).some((item0: any) => valueText(item0, fixedText) !== undefined)
+	const flags = keywordItems(node_async, 'async', 75).some((item0: any) => valueText(item0, fixedText) !== undefined)
 		? ['async']
 		: [];
 	const structure0 = {
@@ -4714,7 +4714,7 @@ const declaration_member_accessor_getter$382 = (
 	const doc_seated = route27(node);
 	const node_async = node.async();
 	const flags = [
-		...(keywordItems(node_async, 'async', 74).some((item0: any) => valueText(item0, fixedText) !== undefined)
+		...(keywordItems(node_async, 'async', 75).some((item0: any) => valueText(item0, fixedText) !== undefined)
 			? ['async']
 			: []),
 		...((placed === undefined ? [] : placed.modifiers).includes('override') ? ['override'] : [])
@@ -4770,7 +4770,7 @@ const declaration_member_accessor_setter$382 = (
 	const parameter_seated = route41(node);
 	const node_async = node.async();
 	const flags = [
-		...(keywordItems(node_async, 'async', 74).some((item0: any) => valueText(item0, fixedText) !== undefined)
+		...(keywordItems(node_async, 'async', 75).some((item0: any) => valueText(item0, fixedText) !== undefined)
 			? ['async']
 			: []),
 		...((placed === undefined ? [] : placed.modifiers).includes('override') ? ['override'] : [])
@@ -4825,7 +4825,7 @@ const declaration_member_constructor$337 = (
 	const doc_seated = route27(node);
 	const parameters_seated = route42(node);
 	const node_async = node.async();
-	const flags = keywordItems(node_async, 'async', 74).some((item0: any) => valueText(item0, fixedText) !== undefined)
+	const flags = keywordItems(node_async, 'async', 75).some((item0: any) => valueText(item0, fixedText) !== undefined)
 		? ['async']
 		: [];
 	const structure0 = {
@@ -4878,7 +4878,7 @@ const declaration_member_method$382 = (
 	const parameters_seated = route43(node);
 	const node_async = node.async();
 	const flags = [
-		...(keywordItems(node_async, 'async', 74).some((item0: any) => valueText(item0, fixedText) !== undefined)
+		...(keywordItems(node_async, 'async', 75).some((item0: any) => valueText(item0, fixedText) !== undefined)
 			? ['async']
 			: []),
 		...((placed === undefined ? [] : placed.modifiers).includes('override') ? ['override'] : [])
@@ -4935,7 +4935,7 @@ const declaration_member_method_class$382 = (
 	const parameters_seated = route44(node);
 	const node_async = node.async();
 	const flags = [
-		...(keywordItems(node_async, 'async', 74).some((item0: any) => valueText(item0, fixedText) !== undefined)
+		...(keywordItems(node_async, 'async', 75).some((item0: any) => valueText(item0, fixedText) !== undefined)
 			? ['async']
 			: []),
 		...((placed === undefined ? [] : placed.modifiers).includes('override') ? ['override'] : [])
@@ -4993,7 +4993,7 @@ const declaration_member_method_class_private_name$382 = (
 	const parameters_seated = route44(node);
 	const node_async = node.async();
 	const flags = [
-		...(keywordItems(node_async, 'async', 74).some((item0: any) => valueText(item0, fixedText) !== undefined)
+		...(keywordItems(node_async, 'async', 75).some((item0: any) => valueText(item0, fixedText) !== undefined)
 			? ['async']
 			: []),
 		...((placed === undefined ? [] : placed.modifiers).includes('override') ? ['override'] : [])
@@ -5057,7 +5057,7 @@ const declaration_member_method_private_name$382 = (
 	const parameters_seated = route43(node);
 	const node_async = node.async();
 	const flags = [
-		...(keywordItems(node_async, 'async', 74).some((item0: any) => valueText(item0, fixedText) !== undefined)
+		...(keywordItems(node_async, 'async', 75).some((item0: any) => valueText(item0, fixedText) !== undefined)
 			? ['async']
 			: []),
 		...((placed === undefined ? [] : placed.modifiers).includes('override') ? ['override'] : [])
@@ -5114,7 +5114,7 @@ const declaration_member_method_special$382$picked0 = (
 	const doc_seated = route27(node);
 	const node_async = node.async();
 	const flags = [
-		...(keywordItems(node_async, 'async', 74).some((item0: any) => valueText(item0, fixedText) !== undefined)
+		...(keywordItems(node_async, 'async', 75).some((item0: any) => valueText(item0, fixedText) !== undefined)
 			? ['async']
 			: []),
 		...((placed === undefined ? [] : placed.modifiers).includes('override') ? ['override'] : [])
@@ -5171,7 +5171,7 @@ const declaration_member_method_special$382 = (
 	const parameters_seated = route44(node);
 	const node_async = node.async();
 	const flags = [
-		...(keywordItems(node_async, 'async', 74).some((item0: any) => valueText(item0, fixedText) !== undefined)
+		...(keywordItems(node_async, 'async', 75).some((item0: any) => valueText(item0, fixedText) !== undefined)
 			? ['async']
 			: []),
 		...((placed === undefined ? [] : placed.modifiers).includes('override') ? ['override'] : [])
@@ -5221,7 +5221,7 @@ const declaration_member_method_static$382 = (
 	const doc_seated = route27(node);
 	const node_async = node.async();
 	const flags = [
-		...(keywordItems(node_async, 'async', 74).some((item0: any) => valueText(item0, fixedText) !== undefined)
+		...(keywordItems(node_async, 'async', 75).some((item0: any) => valueText(item0, fixedText) !== undefined)
 			? ['async']
 			: []),
 		...((placed === undefined ? [] : placed.modifiers).includes('override') ? ['override'] : [])
@@ -5272,7 +5272,7 @@ const declaration_member_method_static_private_name$382 = (
 	const doc_seated = route27(node);
 	const node_async = node.async();
 	const flags = [
-		...(keywordItems(node_async, 'async', 74).some((item0: any) => valueText(item0, fixedText) !== undefined)
+		...(keywordItems(node_async, 'async', 75).some((item0: any) => valueText(item0, fixedText) !== undefined)
 			? ['async']
 			: []),
 		...((placed === undefined ? [] : placed.modifiers).includes('override') ? ['override'] : [])
@@ -5704,7 +5704,7 @@ const element_comparator_identity_is$314 = (
 ): any => {
 	const node_operators = node.operators();
 	const preset0_0 = node_operators;
-	if (!Array.isArray(preset0_0) && valueKind(preset0_0) !== -1 && valueKind(preset0_0) !== 60)
+	if (!Array.isArray(preset0_0) && valueKind(preset0_0) !== -1 && valueKind(preset0_0) !== 61)
 		return kept(node, { reason: 'preset' }, carried);
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'element.comparator.identity.is', carried);
@@ -5896,7 +5896,7 @@ const expression_assignment_compound_add$222 = (
 ): any => {
 	const node_operator = node.operator();
 	const preset0_0 = node_operator;
-	if (!Array.isArray(preset0_0) && valueKind(preset0_0) !== -1 && valueKind(preset0_0) !== 77)
+	if (!Array.isArray(preset0_0) && valueKind(preset0_0) !== -1 && valueKind(preset0_0) !== 78)
 		return kept(node, { reason: 'preset' }, carried);
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.assignment.compound.add', carried);
@@ -5919,7 +5919,7 @@ const expression_assignment_compound_bitwise_and$222 = (
 ): any => {
 	const node_operator = node.operator();
 	const preset0_0 = node_operator;
-	if (!Array.isArray(preset0_0) && valueKind(preset0_0) !== -1 && valueKind(preset0_0) !== 87)
+	if (!Array.isArray(preset0_0) && valueKind(preset0_0) !== -1 && valueKind(preset0_0) !== 88)
 		return kept(node, { reason: 'preset' }, carried);
 	const own = nodeText(node);
 	if (own !== undefined)
@@ -5943,7 +5943,7 @@ const expression_assignment_compound_bitwise_or$222 = (
 ): any => {
 	const node_operator = node.operator();
 	const preset0_0 = node_operator;
-	if (!Array.isArray(preset0_0) && valueKind(preset0_0) !== -1 && valueKind(preset0_0) !== 89)
+	if (!Array.isArray(preset0_0) && valueKind(preset0_0) !== -1 && valueKind(preset0_0) !== 90)
 		return kept(node, { reason: 'preset' }, carried);
 	const own = nodeText(node);
 	if (own !== undefined)
@@ -5967,7 +5967,7 @@ const expression_assignment_compound_bitwise_xor$222 = (
 ): any => {
 	const node_operator = node.operator();
 	const preset0_0 = node_operator;
-	if (!Array.isArray(preset0_0) && valueKind(preset0_0) !== -1 && valueKind(preset0_0) !== 88)
+	if (!Array.isArray(preset0_0) && valueKind(preset0_0) !== -1 && valueKind(preset0_0) !== 89)
 		return kept(node, { reason: 'preset' }, carried);
 	const own = nodeText(node);
 	if (own !== undefined)
@@ -5991,7 +5991,7 @@ const expression_assignment_compound_divide$222 = (
 ): any => {
 	const node_operator = node.operator();
 	const preset0_0 = node_operator;
-	if (!Array.isArray(preset0_0) && valueKind(preset0_0) !== -1 && valueKind(preset0_0) !== 80)
+	if (!Array.isArray(preset0_0) && valueKind(preset0_0) !== -1 && valueKind(preset0_0) !== 81)
 		return kept(node, { reason: 'preset' }, carried);
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.assignment.compound.divide', carried);
@@ -6014,7 +6014,7 @@ const expression_assignment_compound_exponent$222 = (
 ): any => {
 	const node_operator = node.operator();
 	const preset0_0 = node_operator;
-	if (!Array.isArray(preset0_0) && valueKind(preset0_0) !== -1 && valueKind(preset0_0) !== 84)
+	if (!Array.isArray(preset0_0) && valueKind(preset0_0) !== -1 && valueKind(preset0_0) !== 85)
 		return kept(node, { reason: 'preset' }, carried);
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.assignment.compound.exponent', carried);
@@ -6037,7 +6037,7 @@ const expression_assignment_compound_floor_divide$222 = (
 ): any => {
 	const node_operator = node.operator();
 	const preset0_0 = node_operator;
-	if (!Array.isArray(preset0_0) && valueKind(preset0_0) !== -1 && valueKind(preset0_0) !== 82)
+	if (!Array.isArray(preset0_0) && valueKind(preset0_0) !== -1 && valueKind(preset0_0) !== 83)
 		return kept(node, { reason: 'preset' }, carried);
 	const own = nodeText(node);
 	if (own !== undefined)
@@ -6061,7 +6061,7 @@ const expression_assignment_compound_matrix_multiply$222 = (
 ): any => {
 	const node_operator = node.operator();
 	const preset0_0 = node_operator;
-	if (!Array.isArray(preset0_0) && valueKind(preset0_0) !== -1 && valueKind(preset0_0) !== 81)
+	if (!Array.isArray(preset0_0) && valueKind(preset0_0) !== -1 && valueKind(preset0_0) !== 82)
 		return kept(node, { reason: 'preset' }, carried);
 	const own = nodeText(node);
 	if (own !== undefined)
@@ -6085,7 +6085,7 @@ const expression_assignment_compound_modulo$222 = (
 ): any => {
 	const node_operator = node.operator();
 	const preset0_0 = node_operator;
-	if (!Array.isArray(preset0_0) && valueKind(preset0_0) !== -1 && valueKind(preset0_0) !== 83)
+	if (!Array.isArray(preset0_0) && valueKind(preset0_0) !== -1 && valueKind(preset0_0) !== 84)
 		return kept(node, { reason: 'preset' }, carried);
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.assignment.compound.modulo', carried);
@@ -6108,7 +6108,7 @@ const expression_assignment_compound_multiply$222 = (
 ): any => {
 	const node_operator = node.operator();
 	const preset0_0 = node_operator;
-	if (!Array.isArray(preset0_0) && valueKind(preset0_0) !== -1 && valueKind(preset0_0) !== 79)
+	if (!Array.isArray(preset0_0) && valueKind(preset0_0) !== -1 && valueKind(preset0_0) !== 80)
 		return kept(node, { reason: 'preset' }, carried);
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.assignment.compound.multiply', carried);
@@ -6131,7 +6131,7 @@ const expression_assignment_compound_shift_left$222 = (
 ): any => {
 	const node_operator = node.operator();
 	const preset0_0 = node_operator;
-	if (!Array.isArray(preset0_0) && valueKind(preset0_0) !== -1 && valueKind(preset0_0) !== 86)
+	if (!Array.isArray(preset0_0) && valueKind(preset0_0) !== -1 && valueKind(preset0_0) !== 87)
 		return kept(node, { reason: 'preset' }, carried);
 	const own = nodeText(node);
 	if (own !== undefined)
@@ -6155,7 +6155,7 @@ const expression_assignment_compound_shift_right$222 = (
 ): any => {
 	const node_operator = node.operator();
 	const preset0_0 = node_operator;
-	if (!Array.isArray(preset0_0) && valueKind(preset0_0) !== -1 && valueKind(preset0_0) !== 85)
+	if (!Array.isArray(preset0_0) && valueKind(preset0_0) !== -1 && valueKind(preset0_0) !== 86)
 		return kept(node, { reason: 'preset' }, carried);
 	const own = nodeText(node);
 	if (own !== undefined)
@@ -6179,7 +6179,7 @@ const expression_assignment_compound_subtract$222 = (
 ): any => {
 	const node_operator = node.operator();
 	const preset0_0 = node_operator;
-	if (!Array.isArray(preset0_0) && valueKind(preset0_0) !== -1 && valueKind(preset0_0) !== 78)
+	if (!Array.isArray(preset0_0) && valueKind(preset0_0) !== -1 && valueKind(preset0_0) !== 79)
 		return kept(node, { reason: 'preset' }, carried);
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.assignment.compound.subtract', carried);
@@ -6219,7 +6219,7 @@ const expression_binary_arithmetic_add$215 = (
 ): any => {
 	const node_operator = node.operator();
 	const preset0_0 = node_operator;
-	if (!Array.isArray(preset0_0) && valueKind(preset0_0) !== -1 && valueKind(preset0_0) !== 47)
+	if (!Array.isArray(preset0_0) && valueKind(preset0_0) !== -1 && valueKind(preset0_0) !== 48)
 		return kept(node, { reason: 'preset' }, carried);
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.binary.arithmetic.add', carried);
@@ -6242,7 +6242,7 @@ const expression_binary_arithmetic_divide$215 = (
 ): any => {
 	const node_operator = node.operator();
 	const preset0_0 = node_operator;
-	if (!Array.isArray(preset0_0) && valueKind(preset0_0) !== -1 && valueKind(preset0_0) !== 53)
+	if (!Array.isArray(preset0_0) && valueKind(preset0_0) !== -1 && valueKind(preset0_0) !== 54)
 		return kept(node, { reason: 'preset' }, carried);
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.binary.arithmetic.divide', carried);
@@ -6288,7 +6288,7 @@ const expression_binary_arithmetic_floor_divide$215 = (
 ): any => {
 	const node_operator = node.operator();
 	const preset0_0 = node_operator;
-	if (!Array.isArray(preset0_0) && valueKind(preset0_0) !== -1 && valueKind(preset0_0) !== 55)
+	if (!Array.isArray(preset0_0) && valueKind(preset0_0) !== -1 && valueKind(preset0_0) !== 56)
 		return kept(node, { reason: 'preset' }, carried);
 	const own = nodeText(node);
 	if (own !== undefined)
@@ -6312,7 +6312,7 @@ const expression_binary_arithmetic_modulo$215 = (
 ): any => {
 	const node_operator = node.operator();
 	const preset0_0 = node_operator;
-	if (!Array.isArray(preset0_0) && valueKind(preset0_0) !== -1 && valueKind(preset0_0) !== 54)
+	if (!Array.isArray(preset0_0) && valueKind(preset0_0) !== -1 && valueKind(preset0_0) !== 55)
 		return kept(node, { reason: 'preset' }, carried);
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.binary.arithmetic.modulo', carried);
@@ -6358,7 +6358,7 @@ const expression_binary_arithmetic_subtract$215 = (
 ): any => {
 	const node_operator = node.operator();
 	const preset0_0 = node_operator;
-	if (!Array.isArray(preset0_0) && valueKind(preset0_0) !== -1 && valueKind(preset0_0) !== 48)
+	if (!Array.isArray(preset0_0) && valueKind(preset0_0) !== -1 && valueKind(preset0_0) !== 49)
 		return kept(node, { reason: 'preset' }, carried);
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.binary.arithmetic.subtract', carried);
@@ -6381,7 +6381,7 @@ const expression_binary_bitwise_and$215 = (
 ): any => {
 	const node_operator = node.operator();
 	const preset0_0 = node_operator;
-	if (!Array.isArray(preset0_0) && valueKind(preset0_0) !== -1 && valueKind(preset0_0) !== 56)
+	if (!Array.isArray(preset0_0) && valueKind(preset0_0) !== -1 && valueKind(preset0_0) !== 57)
 		return kept(node, { reason: 'preset' }, carried);
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.binary.bitwise.and', carried);
@@ -6427,7 +6427,7 @@ const expression_binary_bitwise_xor$215 = (
 ): any => {
 	const node_operator = node.operator();
 	const preset0_0 = node_operator;
-	if (!Array.isArray(preset0_0) && valueKind(preset0_0) !== -1 && valueKind(preset0_0) !== 57)
+	if (!Array.isArray(preset0_0) && valueKind(preset0_0) !== -1 && valueKind(preset0_0) !== 58)
 		return kept(node, { reason: 'preset' }, carried);
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.binary.bitwise.xor', carried);
@@ -6640,7 +6640,7 @@ const expression_binary_identity_is$219 = (
 	const node_comparators = node.comparators();
 	const preset0_0 = node_comparators;
 	const preset0_1 = preset0_0.flatMap((at: any) => asList(read_operators(at)));
-	if (!Array.isArray(preset0_1) && valueKind(preset0_1) !== -1 && valueKind(preset0_1) !== 60)
+	if (!Array.isArray(preset0_1) && valueKind(preset0_1) !== -1 && valueKind(preset0_1) !== 61)
 		return kept(node, { reason: 'preset' }, carried);
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.binary.identity.is', carried);
@@ -6687,7 +6687,7 @@ const expression_binary_logical_and$214 = (
 ): any => {
 	const node_operator = node.operator();
 	const preset0_0 = node_operator;
-	if (!Array.isArray(preset0_0) && valueKind(preset0_0) !== -1 && valueKind(preset0_0) !== 50)
+	if (!Array.isArray(preset0_0) && valueKind(preset0_0) !== -1 && valueKind(preset0_0) !== 51)
 		return kept(node, { reason: 'preset' }, carried);
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.binary.logical.and', carried);
@@ -6710,7 +6710,7 @@ const expression_binary_logical_or$214 = (
 ): any => {
 	const node_operator = node.operator();
 	const preset0_0 = node_operator;
-	if (!Array.isArray(preset0_0) && valueKind(preset0_0) !== -1 && valueKind(preset0_0) !== 51)
+	if (!Array.isArray(preset0_0) && valueKind(preset0_0) !== -1 && valueKind(preset0_0) !== 52)
 		return kept(node, { reason: 'preset' }, carried);
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.binary.logical.or', carried);
@@ -6733,7 +6733,7 @@ const expression_binary_matrix_multiply$215 = (
 ): any => {
 	const node_operator = node.operator();
 	const preset0_0 = node_operator;
-	if (!Array.isArray(preset0_0) && valueKind(preset0_0) !== -1 && valueKind(preset0_0) !== 52)
+	if (!Array.isArray(preset0_0) && valueKind(preset0_0) !== -1 && valueKind(preset0_0) !== 53)
 		return kept(node, { reason: 'preset' }, carried);
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.binary.matrix_multiply', carried);
@@ -6804,7 +6804,7 @@ const expression_binary_shift_left$215 = (
 ): any => {
 	const node_operator = node.operator();
 	const preset0_0 = node_operator;
-	if (!Array.isArray(preset0_0) && valueKind(preset0_0) !== -1 && valueKind(preset0_0) !== 58)
+	if (!Array.isArray(preset0_0) && valueKind(preset0_0) !== -1 && valueKind(preset0_0) !== 59)
 		return kept(node, { reason: 'preset' }, carried);
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.binary.shift.left', carried);
@@ -7171,7 +7171,7 @@ const expression_interpolation$381 = (
 	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
-const expression_interpolation_conversion$66 = (
+const expression_interpolation_conversion$67 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -7316,7 +7316,7 @@ const expression_unary_bitwise_not$216 = (
 ): any => {
 	const node_operator = node.operator();
 	const preset0_0 = node_operator;
-	if (!Array.isArray(preset0_0) && valueKind(preset0_0) !== -1 && valueKind(preset0_0) !== 59)
+	if (!Array.isArray(preset0_0) && valueKind(preset0_0) !== -1 && valueKind(preset0_0) !== 60)
 		return kept(node, { reason: 'preset' }, carried);
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.unary.bitwise_not', carried);
@@ -7337,7 +7337,7 @@ const expression_unary_negation$216 = (
 ): any => {
 	const node_operator = node.operator();
 	const preset0_0 = node_operator;
-	if (!Array.isArray(preset0_0) && valueKind(preset0_0) !== -1 && valueKind(preset0_0) !== 48)
+	if (!Array.isArray(preset0_0) && valueKind(preset0_0) !== -1 && valueKind(preset0_0) !== 49)
 		return kept(node, { reason: 'preset' }, carried);
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.unary.negation', carried);
@@ -7375,7 +7375,7 @@ const expression_unary_plus$216 = (
 ): any => {
 	const node_operator = node.operator();
 	const preset0_0 = node_operator;
-	if (!Array.isArray(preset0_0) && valueKind(preset0_0) !== -1 && valueKind(preset0_0) !== 47)
+	if (!Array.isArray(preset0_0) && valueKind(preset0_0) !== -1 && valueKind(preset0_0) !== 48)
 		return kept(node, { reason: 'preset' }, carried);
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'expression.unary.plus', carried);
@@ -7651,7 +7651,7 @@ const identifier_simple$1 = (
 	if (own !== undefined) return spelledText(node, own, mode, true, 'identifier.simple', carried);
 	return spelledText(node, valueText(node, fixedText), mode, true, 'identifier.simple', carried);
 };
-const literal_boolean_false$70 = (
+const literal_boolean_false$71 = (
 	_node: any,
 	_held: any,
 	_placed: any,
@@ -7661,7 +7661,7 @@ const literal_boolean_false$70 = (
 ): any => {
 	return { $path: 'literal.boolean.false', $value: false };
 };
-const literal_boolean_true$69 = (
+const literal_boolean_true$70 = (
 	_node: any,
 	_held: any,
 	_placed: any,
@@ -7671,7 +7671,7 @@ const literal_boolean_true$69 = (
 ): any => {
 	return { $path: 'literal.boolean.true', $value: true };
 };
-const literal_ellipsis$63 = (
+const literal_ellipsis$64 = (
 	_node: any,
 	_held: any,
 	_placed: any,
@@ -7681,7 +7681,7 @@ const literal_ellipsis$63 = (
 ): any => {
 	return { $path: 'literal.ellipsis' };
 };
-const literal_null$71 = (
+const literal_null$72 = (
 	_node: any,
 	_held: any,
 	_placed: any,
@@ -8896,7 +8896,7 @@ const pattern_expression_binary_arithmetic_add$199 = (
 ): any => {
 	const node_operator = node.operator();
 	const preset0_0 = node_operator;
-	if (!Array.isArray(preset0_0) && valueKind(preset0_0) !== -1 && valueKind(preset0_0) !== 47)
+	if (!Array.isArray(preset0_0) && valueKind(preset0_0) !== -1 && valueKind(preset0_0) !== 48)
 		return kept(node, { reason: 'preset' }, carried);
 	const own = nodeText(node);
 	if (own !== undefined)
@@ -8904,7 +8904,7 @@ const pattern_expression_binary_arithmetic_add$199 = (
 	const left_seated = route152(node);
 	const right_seated = route153(node);
 	const node_negative = node.negative();
-	const flags = keywordItems(node_negative, '-', 48).some((item0: any) => valueText(item0, fixedText) !== undefined)
+	const flags = keywordItems(node_negative, '-', 49).some((item0: any) => valueText(item0, fixedText) !== undefined)
 		? ['negative']
 		: [];
 	const structure0 = {
@@ -8927,7 +8927,7 @@ const pattern_expression_binary_arithmetic_subtract$199 = (
 ): any => {
 	const node_operator = node.operator();
 	const preset0_0 = node_operator;
-	if (!Array.isArray(preset0_0) && valueKind(preset0_0) !== -1 && valueKind(preset0_0) !== 48)
+	if (!Array.isArray(preset0_0) && valueKind(preset0_0) !== -1 && valueKind(preset0_0) !== 49)
 		return kept(node, { reason: 'preset' }, carried);
 	const own = nodeText(node);
 	if (own !== undefined)
@@ -8935,7 +8935,7 @@ const pattern_expression_binary_arithmetic_subtract$199 = (
 	const left_seated = route152(node);
 	const right_seated = route153(node);
 	const node_negative = node.negative();
-	const flags = keywordItems(node_negative, '-', 48).some((item0: any) => valueText(item0, fixedText) !== undefined)
+	const flags = keywordItems(node_negative, '-', 49).some((item0: any) => valueText(item0, fixedText) !== undefined)
 		? ['negative']
 		: [];
 	const structure0 = {
@@ -9426,7 +9426,7 @@ const statement_import$139 = (
 	if (own !== undefined) return spelledText(node, own, mode, false, 'statement.import', carried);
 	const names_seated = route181(node);
 	const node_lazy = node.lazy();
-	const flags = keywordItems(node_lazy, 'lazy', 68).some((item0: any) => valueText(item0, fixedText) !== undefined)
+	const flags = keywordItems(node_lazy, 'lazy', 69).some((item0: any) => valueText(item0, fixedText) !== undefined)
 		? ['lazy']
 		: [];
 	const structure0 = {
@@ -9451,7 +9451,7 @@ const statement_import_from$143 = (
 	const module_seated = route182(node);
 	const names_seated = route183(node);
 	const node_lazy = node.lazy();
-	const flags = keywordItems(node_lazy, 'lazy', 68).some((item0: any) => valueText(item0, fixedText) !== undefined)
+	const flags = keywordItems(node_lazy, 'lazy', 69).some((item0: any) => valueText(item0, fixedText) !== undefined)
 		? ['lazy']
 		: [];
 	const structure0 = {
@@ -9496,7 +9496,7 @@ const statement_loop_for_each$165 = (
 	const statements_seated = route8(node);
 	const alternative_seated = route187(node);
 	const node_async = node.async();
-	const flags = keywordItems(node_async, 'async', 74).some((item0: any) => valueText(item0, fixedText) !== undefined)
+	const flags = keywordItems(node_async, 'async', 75).some((item0: any) => valueText(item0, fixedText) !== undefined)
 		? ['async']
 		: [];
 	const structure0 = {
@@ -9631,7 +9631,7 @@ const statement_resource$170 = (
 	const resources_seated = route196(node);
 	const statements_seated = route197(node);
 	const node_async = node.async();
-	const flags = keywordItems(node_async, 'async', 74).some((item0: any) => valueText(item0, fixedText) !== undefined)
+	const flags = keywordItems(node_async, 'async', 75).some((item0: any) => valueText(item0, fixedText) !== undefined)
 		? ['async']
 		: [];
 	const structure0 = {
@@ -9899,7 +9899,7 @@ const read1 = (
 	const placed = undefined;
 	return identifier_simple$1(node, held, placed, carried, mode, extra);
 };
-const read63 = (
+const read64 = (
 	node: any,
 	_container: any,
 	held: any,
@@ -9919,9 +9919,9 @@ const read63 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	return literal_ellipsis$63(node, held, placed, carried, mode, extra);
+	return literal_ellipsis$64(node, held, placed, carried, mode, extra);
 };
-const read66 = (
+const read67 = (
 	node: any,
 	_container: any,
 	held: any,
@@ -9941,9 +9941,9 @@ const read66 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	return expression_interpolation_conversion$66(node, held, placed, carried, mode, extra);
+	return expression_interpolation_conversion$67(node, held, placed, carried, mode, extra);
 };
-const read69 = (
+const read70 = (
 	node: any,
 	_container: any,
 	held: any,
@@ -9963,9 +9963,9 @@ const read69 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	return literal_boolean_true$69(node, held, placed, carried, mode, extra);
+	return literal_boolean_true$70(node, held, placed, carried, mode, extra);
 };
-const read70 = (
+const read71 = (
 	node: any,
 	_container: any,
 	held: any,
@@ -9985,9 +9985,9 @@ const read70 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	return literal_boolean_false$70(node, held, placed, carried, mode, extra);
+	return literal_boolean_false$71(node, held, placed, carried, mode, extra);
 };
-const read71 = (
+const read72 = (
 	node: any,
 	_container: any,
 	held: any,
@@ -10007,9 +10007,9 @@ const read71 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	return literal_null$71(node, held, placed, carried, mode, extra);
+	return literal_null$72(node, held, placed, carried, mode, extra);
 };
-const read73 = (
+const read74 = (
 	node: any,
 	_container: any,
 	held: any,
@@ -10029,7 +10029,7 @@ const read73 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	return comment_line$73(node, held, placed, carried, mode, extra);
+	return comment_line$74(node, held, placed, carried, mode, extra);
 };
 const read91 = (
 	node: any,
@@ -13941,18 +13941,18 @@ const dispatchNode = (
 	switch (node.$type) {
 		case 1:
 			return read1(node, container, held, carried, mode, fold, extra);
-		case 63:
-			return read63(node, container, held, carried, mode, fold, extra);
-		case 66:
-			return read66(node, container, held, carried, mode, fold, extra);
-		case 69:
-			return read69(node, container, held, carried, mode, fold, extra);
+		case 64:
+			return read64(node, container, held, carried, mode, fold, extra);
+		case 67:
+			return read67(node, container, held, carried, mode, fold, extra);
 		case 70:
 			return read70(node, container, held, carried, mode, fold, extra);
 		case 71:
 			return read71(node, container, held, carried, mode, fold, extra);
-		case 73:
-			return read73(node, container, held, carried, mode, fold, extra);
+		case 72:
+			return read72(node, container, held, carried, mode, fold, extra);
+		case 74:
+			return read74(node, container, held, carried, mode, fold, extra);
 		case 91:
 			return read91(node, container, held, carried, mode, fold, extra);
 		case 92:
@@ -14284,13 +14284,13 @@ const readNode = (
 		: settled(node, dispatchNode(handed(node), container, held, carried, mode, fold, extra), carried, readThrough);
 const readId = (node: any): any => {
 	switch (node) {
-		case 63:
+		case 64:
 			return { $path: 'literal.ellipsis' };
-		case 69:
-			return { $path: 'literal.boolean.true', $value: true };
 		case 70:
-			return { $path: 'literal.boolean.false', $value: false };
+			return { $path: 'literal.boolean.true', $value: true };
 		case 71:
+			return { $path: 'literal.boolean.false', $value: false };
+		case 72:
 			return { $path: 'literal.null' };
 		default:
 			return node;

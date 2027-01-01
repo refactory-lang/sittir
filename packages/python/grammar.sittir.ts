@@ -93,6 +93,9 @@ const PARENTHESIZED_PATTERN_GAP = [
 		meaning: 'Matches what the pattern inside it matches, rather than a one-element sequence, which takes its comma.'
 	}
 ] as const;
+const KEYWORD_UNDERSCORE_WITNESSES = [
+	{ text: 'match x:\n    case C(_=y): pass\n', form: ['_', '=', { symbol: '_simple_pattern' }], kind: 'keyword_pattern' }
+] as const;
 const DOUBLE_STAR_WILDCARD_WITNESSES = [
 	{ text: 'match x:\n    case {**_}: pass\n', form: ['**', '_'], kind: 'splat_pattern', production: 'Python match statement (PEP 634): a double-star pattern takes a capture target, a name and never the wildcard `_` (CPython: invalid syntax)' }
 ] as const;
@@ -620,10 +623,7 @@ export default grammar(enrich(base), wire({
 			'2/0': field('debug')
 		},
 
-		keyword_pattern: {
-			0: field('name'),
-			2: field('value')
-		},
+		keyword_pattern: { 2: field('value') },
 
 		slice: {
 			0: field('start'),
@@ -916,6 +916,8 @@ export default grammar(enrich(base), wire({
 
 		_wildcard_pattern: vocabulary(($) => '_'),
 
+		// See docs/python-grammar-sittir-glossary.md::keyword_pattern
+		keyword_pattern: reauthored('rejects-valid-syntax', KEYWORD_UNDERSCORE_WITNESSES, ($, original) => edit(original, { 0: field('name', choice($.identifier, alias('_', $.identifier))) })),
 		class_pattern_arguments: vocabulary(($) => seq(field('item', $.case_pattern), repeat(seq(',', field('item', $.case_pattern))), optional(','))),
 		dict_pattern: reauthored('accepts-invalid-syntax', SPLAT_IN_MAPPING_WITNESSES, ($, original) => {
 			const pair = alias($._key_value_pattern, $.key_value_pattern);

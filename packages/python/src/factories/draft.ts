@@ -2897,7 +2897,7 @@ export function fromSlots(kind: number, slots: Readonly<Record<string, unknown>>
 			);
 		case 262 /* Await */:
 			return R.buildAwait(slots._expression as never);
-		case 73 /* Comment */:
+		case 74 /* Comment */:
 			return R.buildComment(slots._content as never);
 		case 265 /* SimpleStatementsElements */:
 			return R.buildSimpleStatementsElements(
@@ -3276,7 +3276,7 @@ export function hasDraft(kind: number): boolean {
 		case 255 /* Interpolation */:
 		case 259 /* FormatSpecifier */:
 		case 262 /* Await */:
-		case 73 /* Comment */:
+		case 74 /* Comment */:
 		case 265 /* SimpleStatementsElements */:
 		case 266 /* WithClauseWithItems */:
 		case 267 /* Types */:
@@ -3532,7 +3532,7 @@ export function holdsUnits(kind: number, slot: string): boolean {
 
 export function holdsText(kind: number, slot: string): boolean {
 	switch (kind) {
-		case 73 /* Comment */:
+		case 74 /* Comment */:
 		case 98 /* IntegerLegacyOctalPlain */:
 		case 105 /* EscapeSequenceUnicodeFixed */:
 		case 106 /* EscapeSequenceUnicodeWide */:
@@ -3585,7 +3585,7 @@ export function restaged(kind: number, again: (slot: string) => void): void {
 		case 140 /* ImportPrefix */:
 			again('dots');
 			return;
-		case 73 /* Comment */:
+		case 74 /* Comment */:
 		case 98 /* IntegerLegacyOctalPlain */:
 		case 105 /* EscapeSequenceUnicodeFixed */:
 		case 106 /* EscapeSequenceUnicodeWide */:
@@ -4454,9 +4454,9 @@ export function contentSlot(kind: number): string | undefined {
 
 export function leafText(kind: number, text: string): string | undefined {
 	switch (kind) {
-		case 65 /* FormatSpecifierText */:
+		case 66 /* FormatSpecifierText */:
 			return D.buildFormatSpecifierText$text(text);
-		case 66 /* TypeConversion */:
+		case 67 /* TypeConversion */:
 			return D.buildTypeConversion$text(text);
 		case 1 /* Identifier */:
 			return D.buildIdentifier$text(text);
@@ -4474,7 +4474,7 @@ export function leafText(kind: number, text: string): string | undefined {
 
 export function triviaInterior(kind: number): boolean {
 	switch (kind) {
-		case 73 /* Comment */:
+		case 74 /* Comment */:
 		case 112 /* LineContinuationNewline */:
 		case 113 /* LineContinuationNul */:
 			return true;
@@ -4484,9 +4484,9 @@ export function triviaInterior(kind: number): boolean {
 
 export function refusedComments(kind: number, side: 'leading' | 'trailing'): readonly number[] {
 	switch (kind) {
-		case 65 /* FormatSpecifierText */:
+		case 66 /* FormatSpecifierText */:
 		case 381 /* FormatExpression */:
-			return [73 /* Comment */, 112 /* LineContinuationNewline */, 113 /* LineContinuationNul */];
+			return [74 /* Comment */, 112 /* LineContinuationNewline */, 113 /* LineContinuationNul */];
 		case 105 /* EscapeSequenceUnicodeFixed */:
 		case 106 /* EscapeSequenceUnicodeWide */:
 		case 107 /* EscapeSequenceHex */:
@@ -4499,15 +4499,15 @@ export function refusedComments(kind: number, side: 'leading' | 'trailing'): rea
 		case 254 /* StringContent */:
 		case 255 /* Interpolation */:
 		case 258 /* NotEscapeSequence */:
-			return [73 /* Comment */, 112 /* LineContinuationNewline */];
+			return [74 /* Comment */, 112 /* LineContinuationNewline */];
 		case 125 /* StringStart */:
-			return side === 'leading' ? [] : [73 /* Comment */, 112 /* LineContinuationNewline */];
+			return side === 'leading' ? [] : [74 /* Comment */, 112 /* LineContinuationNewline */];
 		case 128 /* StringEnd */:
-			return side === 'leading' ? [73 /* Comment */, 112 /* LineContinuationNewline */] : [];
+			return side === 'leading' ? [74 /* Comment */, 112 /* LineContinuationNewline */] : [];
 		case 259 /* FormatSpecifier */:
 			return side === 'leading'
 				? []
-				: [73 /* Comment */, 112 /* LineContinuationNewline */, 113 /* LineContinuationNul */];
+				: [74 /* Comment */, 112 /* LineContinuationNewline */, 113 /* LineContinuationNul */];
 	}
 	return [];
 }

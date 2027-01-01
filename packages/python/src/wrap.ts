@@ -9712,7 +9712,7 @@ function viewRecord(data: RecordPosition, tree: TreeHandle): object | undefined 
 			return viewFormatSpecifier(data, tree);
 		case 262 /* Await */:
 			return viewAwait(data, tree);
-		case 73 /* Comment */:
+		case 74 /* Comment */:
 			return viewComment(data, tree);
 		case 265 /* SimpleStatementsElements */:
 			return viewSimpleStatementsElements(data, tree);

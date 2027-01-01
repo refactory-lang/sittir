@@ -25,11 +25,11 @@ import {
 const kinds0 = (kind: number): any => {
 	switch (kind) {
 		case 1:
-		case 63:
-		case 66:
-		case 69:
+		case 64:
+		case 67:
 		case 70:
 		case 71:
+		case 72:
 		case 91:
 		case 92:
 		case 93:
@@ -110,11 +110,11 @@ const kinds1 = (kind: number): any => {
 const kinds2 = (kind: number): any => {
 	switch (kind) {
 		case 1:
-		case 63:
-		case 66:
-		case 69:
+		case 64:
+		case 67:
 		case 70:
 		case 71:
+		case 72:
 		case 91:
 		case 92:
 		case 93:
@@ -229,10 +229,10 @@ const kinds2 = (kind: number): any => {
 const kinds3 = (kind: number): any => {
 	switch (kind) {
 		case 1:
-		case 63:
-		case 69:
+		case 64:
 		case 70:
 		case 71:
+		case 72:
 		case 91:
 		case 92:
 		case 93:
@@ -393,7 +393,7 @@ const kinds10 = (kind: number): any => {
 };
 const kinds11 = (kind: number): any => {
 	switch (kind) {
-		case 66:
+		case 67:
 		case 255:
 		case 259:
 		case 381:
@@ -404,10 +404,10 @@ const kinds11 = (kind: number): any => {
 };
 const kinds12 = (kind: number): any => {
 	switch (kind) {
-		case 63:
-		case 69:
+		case 64:
 		case 70:
 		case 71:
+		case 72:
 		case 91:
 		case 92:
 		case 93:
@@ -608,10 +608,10 @@ const kinds23 = (kind: number): any => {
 const kinds24 = (kind: number): any => {
 	switch (kind) {
 		case 1:
-		case 63:
-		case 69:
+		case 64:
 		case 70:
 		case 71:
+		case 72:
 		case 91:
 		case 92:
 		case 93:
@@ -1122,13 +1122,13 @@ const kindsOfText = (text: string | undefined): any => {
 		case '!=':
 			return [117];
 		case '%':
-			return [54];
+			return [55];
 		case '%=':
-			return [83];
+			return [84];
 		case '&':
-			return [56];
+			return [57];
 		case '&=':
-			return [87];
+			return [88];
 		case '(':
 			return [33];
 		case ')':
@@ -1138,31 +1138,31 @@ const kindsOfText = (text: string | undefined): any => {
 		case '**':
 			return [35];
 		case '**=':
-			return [84];
+			return [85];
 		case '*=':
-			return [79];
+			return [80];
 		case '+':
-			return [47];
+			return [48];
 		case '+=':
-			return [77];
+			return [78];
 		case ',':
 			return [6];
 		case '-':
-			return [48];
+			return [49];
 		case '-=':
-			return [78];
+			return [79];
 		case '->':
-			return [76];
+			return [77];
 		case '.':
 			return [3];
 		case '/':
-			return [53, 263];
+			return [54, 263];
 		case '//':
-			return [55];
+			return [56];
 		case '//=':
-			return [82];
+			return [83];
 		case '/=':
-			return [80];
+			return [81];
 		case ':':
 			return [19];
 		case ':=':
@@ -1170,9 +1170,9 @@ const kindsOfText = (text: string | undefined): any => {
 		case '<':
 			return [114];
 		case '<<':
-			return [58];
+			return [59];
 		case '<<=':
-			return [86];
+			return [87];
 		case '<=':
 			return [115];
 		case '<>':
@@ -1188,39 +1188,39 @@ const kindsOfText = (text: string | undefined): any => {
 		case '>>':
 			return [9];
 		case '>>=':
-			return [85];
+			return [86];
 		case '@':
-			return [52];
+			return [53];
 		case '@=':
-			return [81];
+			return [82];
 		case '[':
 			return [42];
 		case '\\':
-			return [64, 258];
+			return [65, 258];
 		case '\\\u0000':
 			return [113];
 		case ']':
 			return [43];
 		case '^':
-			return [57];
+			return [58];
 		case '^=':
-			return [88];
+			return [89];
 		case '_':
-			return [90, 289];
+			return [47, 289];
 		case '__future__':
 			return [5];
 		case '__init__':
 			return [121];
 		case 'and':
-			return [50];
+			return [51];
 		case 'as':
 			return [7];
 		case 'assert':
 			return [10];
 		case 'async':
-			return [74];
+			return [75];
 		case 'await':
-			return [72];
+			return [73];
 		case 'break':
 			return [16, 157];
 		case 'case':
@@ -1256,27 +1256,27 @@ const kindsOfText = (text: string | undefined): any => {
 		case 'in':
 			return [25];
 		case 'is':
-			return [60];
+			return [61];
 		case 'is not':
 			return [218];
 		case 'lambda':
-			return [61];
+			return [62];
 		case 'lazy':
-			return [68];
+			return [69];
 		case 'match':
 			return [22];
 		case 'nonlocal':
 			return [37];
 		case 'not':
-			return [49];
+			return [50];
 		case 'not in':
 			return [217];
 		case 'or':
-			return [51];
+			return [52];
 		case 'pass':
 			return [15, 156];
 		case 'print':
-			return [67];
+			return [68];
 		case 'raise':
 			return [14];
 		case 'return':
@@ -1290,17 +1290,17 @@ const kindsOfText = (text: string | undefined): any => {
 		case 'with':
 			return [31];
 		case 'yield':
-			return [62];
+			return [63];
 		case '{':
 			return [45];
 		case '|':
 			return [44];
 		case '|=':
-			return [89];
+			return [90];
 		case '}':
 			return [46];
 		case '~':
-			return [59];
+			return [60];
 		default:
 			return [];
 	}
@@ -1324,8 +1324,8 @@ const tree = (path: any, namespace: any) => ({
 			wildcard: path('clause.import.wildcard', (kind: number) => kind === 146)
 		})
 	}),
-	comment: path('comment', (kind: number) => kind === 73, {
-		line: path('comment.line', (kind: number) => kind === 73)
+	comment: path('comment', (kind: number) => kind === 74, {
+		line: path('comment.line', (kind: number) => kind === 74)
 	}),
 	declaration: path('declaration', kinds8, {
 		constant: path('declaration.constant', reads0),
@@ -1474,7 +1474,7 @@ const tree = (path: any, namespace: any) => ({
 		conditional: path('expression.conditional', (kind: number) => kind === 251),
 		identifier: namespace('expression.identifier', kinds5),
 		interpolation: path('expression.interpolation', kinds11, {
-			conversion: path('expression.interpolation.conversion', (kind: number) => kind === 66),
+			conversion: path('expression.interpolation.conversion', (kind: number) => kind === 67),
 			format: path('expression.interpolation.format', (kind: number) => kind === 259)
 		}),
 		lambda: path('expression.lambda', (kind: number) => kind === 220),
@@ -1499,12 +1499,12 @@ const tree = (path: any, namespace: any) => ({
 		simple: path('identifier.simple', (kind: number) => kind === 1)
 	}),
 	literal: path('literal', kinds12, {
-		boolean: path('literal.boolean', (kind: number) => kind === 69 || kind === 70, {
-			false: path('literal.boolean.false', (kind: number) => kind === 70),
-			true: path('literal.boolean.true', (kind: number) => kind === 69)
+		boolean: path('literal.boolean', (kind: number) => kind === 70 || kind === 71, {
+			false: path('literal.boolean.false', (kind: number) => kind === 71),
+			true: path('literal.boolean.true', (kind: number) => kind === 70)
 		}),
-		ellipsis: path('literal.ellipsis', (kind: number) => kind === 63),
-		null: path('literal.null', (kind: number) => kind === 71),
+		ellipsis: path('literal.ellipsis', (kind: number) => kind === 64),
+		null: path('literal.null', (kind: number) => kind === 72),
 		number: path('literal.number', kinds17, {
 			float: path('literal.number.float', (kind: number) => kind === 102 || kind === 103 || kind === 104, {
 				leading_point: path('literal.number.float.leading_point', (kind: number) => kind === 103),

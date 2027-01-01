@@ -911,9 +911,9 @@ export function buildAsPattern$data(
 			case 102:
 			case 103:
 			case 104:
-			case 69:
 			case 70:
 			case 71:
+			case 72:
 			case 216:
 			case 226:
 			case 227:
@@ -927,7 +927,7 @@ export function buildAsPattern$data(
 			case 240:
 			case 247:
 			case 246:
-			case 63:
+			case 64:
 			case 251:
 			case 151:
 				return buildAsPatternTarget(v as never);

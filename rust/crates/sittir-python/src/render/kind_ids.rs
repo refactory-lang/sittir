@@ -53,50 +53,50 @@ pub const RBRACK: KindId = KindId(43);
 pub const PIPE: KindId = KindId(44);
 pub const LBRACE: KindId = KindId(45);
 pub const RBRACE: KindId = KindId(46);
-pub const PLUS: KindId = KindId(47);
-pub const DASH: KindId = KindId(48);
-pub const NOT_KEYWORD: KindId = KindId(49);
-pub const AND_KEYWORD: KindId = KindId(50);
-pub const OR_KEYWORD: KindId = KindId(51);
-pub const AT: KindId = KindId(52);
-pub const SLASH: KindId = KindId(53);
-pub const PERCENT: KindId = KindId(54);
-pub const SLASH_SLASH: KindId = KindId(55);
-pub const AMP: KindId = KindId(56);
-pub const CARET: KindId = KindId(57);
-pub const LT_LT: KindId = KindId(58);
-pub const TILDE: KindId = KindId(59);
-pub const IS_KEYWORD: KindId = KindId(60);
-pub const LAMBDA_KEYWORD: KindId = KindId(61);
-pub const YIELD_KEYWORD: KindId = KindId(62);
-pub const ELLIPSIS: KindId = KindId(63);
-pub const BSLASH: KindId = KindId(64);
-pub const FORMAT_SPECIFIER_TEXT: KindId = KindId(65);
-pub const TYPE_CONVERSION: KindId = KindId(66);
-pub const PRINT_KEYWORD: KindId = KindId(67);
-pub const LAZY_KEYWORD: KindId = KindId(68);
-pub const TRUE: KindId = KindId(69);
-pub const FALSE: KindId = KindId(70);
-pub const NONE: KindId = KindId(71);
-pub const AWAIT_KEYWORD: KindId = KindId(72);
-pub const COMMENT: KindId = KindId(73);
-pub const ASYNC_KEYWORD: KindId = KindId(74);
-pub const SEMI: KindId = KindId(75);
-pub const DASH_GT: KindId = KindId(76);
-pub const PLUS_EQ: KindId = KindId(77);
-pub const DASH_EQ: KindId = KindId(78);
-pub const STAR_EQ: KindId = KindId(79);
-pub const SLASH_EQ: KindId = KindId(80);
-pub const AT_EQ: KindId = KindId(81);
-pub const SLASH_SLASH_EQ: KindId = KindId(82);
-pub const PERCENT_EQ: KindId = KindId(83);
-pub const STAR_STAR_EQ: KindId = KindId(84);
-pub const GT_GT_EQ: KindId = KindId(85);
-pub const LT_LT_EQ: KindId = KindId(86);
-pub const AMP_EQ: KindId = KindId(87);
-pub const CARET_EQ: KindId = KindId(88);
-pub const PIPE_EQ: KindId = KindId(89);
-pub const UNDERSCORE: KindId = KindId(90);
+pub const UNDERSCORE: KindId = KindId(47);
+pub const PLUS: KindId = KindId(48);
+pub const DASH: KindId = KindId(49);
+pub const NOT_KEYWORD: KindId = KindId(50);
+pub const AND_KEYWORD: KindId = KindId(51);
+pub const OR_KEYWORD: KindId = KindId(52);
+pub const AT: KindId = KindId(53);
+pub const SLASH: KindId = KindId(54);
+pub const PERCENT: KindId = KindId(55);
+pub const SLASH_SLASH: KindId = KindId(56);
+pub const AMP: KindId = KindId(57);
+pub const CARET: KindId = KindId(58);
+pub const LT_LT: KindId = KindId(59);
+pub const TILDE: KindId = KindId(60);
+pub const IS_KEYWORD: KindId = KindId(61);
+pub const LAMBDA_KEYWORD: KindId = KindId(62);
+pub const YIELD_KEYWORD: KindId = KindId(63);
+pub const ELLIPSIS: KindId = KindId(64);
+pub const BSLASH: KindId = KindId(65);
+pub const FORMAT_SPECIFIER_TEXT: KindId = KindId(66);
+pub const TYPE_CONVERSION: KindId = KindId(67);
+pub const PRINT_KEYWORD: KindId = KindId(68);
+pub const LAZY_KEYWORD: KindId = KindId(69);
+pub const TRUE: KindId = KindId(70);
+pub const FALSE: KindId = KindId(71);
+pub const NONE: KindId = KindId(72);
+pub const AWAIT_KEYWORD: KindId = KindId(73);
+pub const COMMENT: KindId = KindId(74);
+pub const ASYNC_KEYWORD: KindId = KindId(75);
+pub const SEMI: KindId = KindId(76);
+pub const DASH_GT: KindId = KindId(77);
+pub const PLUS_EQ: KindId = KindId(78);
+pub const DASH_EQ: KindId = KindId(79);
+pub const STAR_EQ: KindId = KindId(80);
+pub const SLASH_EQ: KindId = KindId(81);
+pub const AT_EQ: KindId = KindId(82);
+pub const SLASH_SLASH_EQ: KindId = KindId(83);
+pub const PERCENT_EQ: KindId = KindId(84);
+pub const STAR_STAR_EQ: KindId = KindId(85);
+pub const GT_GT_EQ: KindId = KindId(86);
+pub const LT_LT_EQ: KindId = KindId(87);
+pub const AMP_EQ: KindId = KindId(88);
+pub const CARET_EQ: KindId = KindId(89);
+pub const PIPE_EQ: KindId = KindId(90);
 pub const INTEGER_HEX_LONG: KindId = KindId(91);
 pub const INTEGER_HEX_PLAIN: KindId = KindId(92);
 pub const INTEGER_OCTAL_LONG: KindId = KindId(93);
@@ -396,7 +396,7 @@ pub const SIMPLE_PATTERN: KindId = KindId(383);
 const _: () = assert!(ERROR.get() == KindId::ERROR.get());
 
 /// The surface kinds: list kinds, whose items the surface exposes in their place, the wrappers a list seats around each element, which expose the element in their place, unit kinds, which it exposes as a kind id, the extras that are layout members, which it assigns as layout, the depth members a layout run's excess indentation reads as, the kinds a row holds that have an inner side, their own template's or that of the kind they show as, and whether the grammar has trivia that isn't whitespace.
-pub const SURFACE_KINDS: ::sittir_core::trivia_table::SurfaceKinds = ::sittir_core::trivia_table::SurfaceKinds { lists: &[KindId(144), KindId(189), KindId(200), KindId(201), KindId(223), KindId(223), KindId(248), KindId(265), KindId(266), KindId(267), KindId(268), KindId(269), KindId(270), KindId(271), KindId(272), KindId(280), KindId(281), KindId(282), KindId(283), KindId(284), KindId(285), KindId(286), KindId(290), KindId(307), KindId(308), KindId(331)], wrappers: &[], units: &[KindId(2), KindId(3), KindId(4), KindId(5), KindId(6), KindId(7), KindId(8), KindId(9), KindId(10), KindId(11), KindId(12), KindId(13), KindId(14), KindId(15), KindId(16), KindId(17), KindId(18), KindId(19), KindId(20), KindId(21), KindId(22), KindId(23), KindId(24), KindId(25), KindId(26), KindId(27), KindId(28), KindId(30), KindId(31), KindId(32), KindId(33), KindId(34), KindId(35), KindId(36), KindId(37), KindId(38), KindId(39), KindId(40), KindId(41), KindId(42), KindId(43), KindId(44), KindId(45), KindId(46), KindId(47), KindId(48), KindId(49), KindId(50), KindId(51), KindId(52), KindId(53), KindId(54), KindId(55), KindId(56), KindId(57), KindId(58), KindId(59), KindId(60), KindId(61), KindId(62), KindId(63), KindId(64), KindId(67), KindId(68), KindId(69), KindId(70), KindId(71), KindId(72), KindId(74), KindId(76), KindId(77), KindId(78), KindId(79), KindId(80), KindId(81), KindId(82), KindId(83), KindId(84), KindId(85), KindId(86), KindId(87), KindId(88), KindId(89), KindId(90), KindId(113), KindId(114), KindId(115), KindId(116), KindId(117), KindId(118), KindId(119), KindId(120), KindId(121), KindId(122), KindId(123), KindId(124), KindId(129), KindId(130), KindId(131), KindId(132), KindId(133), KindId(146), KindId(156), KindId(157), KindId(158), KindId(217), KindId(218), KindId(258), KindId(263), KindId(264), KindId(289)], layout: &[KindId(112), KindId(113)], indent: KindId(123), dedent: KindId(124), inner: &[KindId(136), KindId(163), KindId(174), KindId(185), KindId(195), KindId(204), KindId(205), KindId(238), KindId(240), KindId(241), KindId(323), KindId(324)], named_extras: true, };
+pub const SURFACE_KINDS: ::sittir_core::trivia_table::SurfaceKinds = ::sittir_core::trivia_table::SurfaceKinds { lists: &[KindId(144), KindId(189), KindId(200), KindId(201), KindId(223), KindId(223), KindId(248), KindId(265), KindId(266), KindId(267), KindId(268), KindId(269), KindId(270), KindId(271), KindId(272), KindId(280), KindId(281), KindId(282), KindId(283), KindId(284), KindId(285), KindId(286), KindId(290), KindId(307), KindId(308), KindId(331)], wrappers: &[], units: &[KindId(2), KindId(3), KindId(4), KindId(5), KindId(6), KindId(7), KindId(8), KindId(9), KindId(10), KindId(11), KindId(12), KindId(13), KindId(14), KindId(15), KindId(16), KindId(17), KindId(18), KindId(19), KindId(20), KindId(21), KindId(22), KindId(23), KindId(24), KindId(25), KindId(26), KindId(27), KindId(28), KindId(30), KindId(31), KindId(32), KindId(33), KindId(34), KindId(35), KindId(36), KindId(37), KindId(38), KindId(39), KindId(40), KindId(41), KindId(42), KindId(43), KindId(44), KindId(45), KindId(46), KindId(47), KindId(48), KindId(49), KindId(50), KindId(51), KindId(52), KindId(53), KindId(54), KindId(55), KindId(56), KindId(57), KindId(58), KindId(59), KindId(60), KindId(61), KindId(62), KindId(63), KindId(64), KindId(65), KindId(68), KindId(69), KindId(70), KindId(71), KindId(72), KindId(73), KindId(75), KindId(77), KindId(78), KindId(79), KindId(80), KindId(81), KindId(82), KindId(83), KindId(84), KindId(85), KindId(86), KindId(87), KindId(88), KindId(89), KindId(90), KindId(113), KindId(114), KindId(115), KindId(116), KindId(117), KindId(118), KindId(119), KindId(120), KindId(121), KindId(122), KindId(123), KindId(124), KindId(129), KindId(130), KindId(131), KindId(132), KindId(133), KindId(146), KindId(156), KindId(157), KindId(158), KindId(217), KindId(218), KindId(258), KindId(263), KindId(264), KindId(289)], layout: &[KindId(112), KindId(113)], indent: KindId(123), dedent: KindId(124), inner: &[KindId(136), KindId(163), KindId(174), KindId(185), KindId(195), KindId(204), KindId(205), KindId(238), KindId(240), KindId(241), KindId(323), KindId(324)], named_extras: true, };
 
 /// The grammar's root kinds: a render whose root is one of them is a document.
 pub const ROOT_KINDS: &[KindId] = &[KindId(136)];
@@ -406,7 +406,7 @@ pub const ROOT_KINDS: &[KindId] = &[KindId(136)];
 pub fn decided_kind(grammar: KindId, display: KindId) -> KindId {
     match (grammar.0, display.0) {
         (_, 190 | 192 | 208 | 209 | 223 | 231 | 380..=382) => display,
-        (22 | 38 | 39 | 67 | 68 | 121, 1) => display,
+        (22 | 38 | 39 | 47 | 68 | 69 | 121, 1) => display,
         (29, 8) => display,
         _ => grammar,
     }
@@ -463,50 +463,50 @@ pub fn kind_name_from_id(id: KindId) -> &'static str {
         44 => "|", // "pipe"
         45 => "{", // "lbrace"
         46 => "}", // "rbrace"
-        47 => "+", // "plus"
-        48 => "-", // "dash"
-        49 => "not", // "not_keyword"
-        50 => "and", // "and_keyword"
-        51 => "or", // "or_keyword"
-        52 => "@", // "at"
-        53 => "/", // "slash"
-        54 => "%", // "percent"
-        55 => "//", // "slash_slash"
-        56 => "&", // "amp"
-        57 => "^", // "caret"
-        58 => "<<", // "lt_lt"
-        59 => "~", // "tilde"
-        60 => "is", // "is_keyword"
-        61 => "lambda", // "lambda_keyword"
-        62 => "yield", // "yield_keyword"
-        63 => "ellipsis", // "ellipsis"
-        64 => "\\", // "bslash"
-        65 => "format_specifier_text", // "format_specifier_text"
-        66 => "type_conversion", // "type_conversion"
-        67 => "print", // "print_keyword"
-        68 => "lazy", // "lazy_keyword"
-        69 => "true", // "true"
-        70 => "false", // "false"
-        71 => "none", // "none"
-        72 => "await", // "await_keyword"
-        73 => "comment", // "comment"
-        74 => "async", // "async_keyword"
-        75 => ";", // "semi"
-        76 => "->", // "dash_gt"
-        77 => "+=", // "plus_eq"
-        78 => "-=", // "dash_eq"
-        79 => "*=", // "star_eq"
-        80 => "/=", // "slash_eq"
-        81 => "@=", // "at_eq"
-        82 => "//=", // "slash_slash_eq"
-        83 => "%=", // "percent_eq"
-        84 => "**=", // "star_star_eq"
-        85 => ">>=", // "gt_gt_eq"
-        86 => "<<=", // "lt_lt_eq"
-        87 => "&=", // "amp_eq"
-        88 => "^=", // "caret_eq"
-        89 => "|=", // "pipe_eq"
-        90 => "_", // "underscore"
+        47 => "_", // "underscore"
+        48 => "+", // "plus"
+        49 => "-", // "dash"
+        50 => "not", // "not_keyword"
+        51 => "and", // "and_keyword"
+        52 => "or", // "or_keyword"
+        53 => "@", // "at"
+        54 => "/", // "slash"
+        55 => "%", // "percent"
+        56 => "//", // "slash_slash"
+        57 => "&", // "amp"
+        58 => "^", // "caret"
+        59 => "<<", // "lt_lt"
+        60 => "~", // "tilde"
+        61 => "is", // "is_keyword"
+        62 => "lambda", // "lambda_keyword"
+        63 => "yield", // "yield_keyword"
+        64 => "ellipsis", // "ellipsis"
+        65 => "\\", // "bslash"
+        66 => "format_specifier_text", // "format_specifier_text"
+        67 => "type_conversion", // "type_conversion"
+        68 => "print", // "print_keyword"
+        69 => "lazy", // "lazy_keyword"
+        70 => "true", // "true"
+        71 => "false", // "false"
+        72 => "none", // "none"
+        73 => "await", // "await_keyword"
+        74 => "comment", // "comment"
+        75 => "async", // "async_keyword"
+        76 => ";", // "semi"
+        77 => "->", // "dash_gt"
+        78 => "+=", // "plus_eq"
+        79 => "-=", // "dash_eq"
+        80 => "*=", // "star_eq"
+        81 => "/=", // "slash_eq"
+        82 => "@=", // "at_eq"
+        83 => "//=", // "slash_slash_eq"
+        84 => "%=", // "percent_eq"
+        85 => "**=", // "star_star_eq"
+        86 => ">>=", // "gt_gt_eq"
+        87 => "<<=", // "lt_lt_eq"
+        88 => "&=", // "amp_eq"
+        89 => "^=", // "caret_eq"
+        90 => "|=", // "pipe_eq"
         91 => "integer_hex_long", // "integer_hex_long"
         92 => "integer_hex_plain", // "integer_hex_plain"
         93 => "integer_octal_long", // "integer_octal_long"

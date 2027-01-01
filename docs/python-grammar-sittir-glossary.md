@@ -752,6 +752,12 @@ CPython refuses.
 				// named tokens (`unescaped_double_string_fragment`).
 ```
 
+### `keyword_pattern` (`packages/python/grammar.sittir.ts`, `rules`)
+
+`case C(_=x):` matches the attribute named `_`. Upstream's lexer takes the
+underscore for the wildcard there, which no `=` may follow, so the name is also
+read from the wildcard's token.
+
 ### `decorated_definition` (`packages/python/grammar.sittir.ts`, `rules`)
 
 The list of decorators gets a second arm, `_line_start` and then `_refused`,

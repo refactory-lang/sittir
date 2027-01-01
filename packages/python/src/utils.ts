@@ -52,7 +52,7 @@ export const triviaFacts = Object.freeze({
 		[323, ['_elements']],
 		[324, ['_elements']]
 	]),
-	namedUnits: new Set<number>([63, 69, 70, 71, 113, 121, 122, 123, 124, 146, 156, 157, 158, 258, 263, 264, 289]),
+	namedUnits: new Set<number>([64, 70, 71, 72, 113, 121, 122, 123, 124, 146, 156, 157, 158, 258, 263, 264, 289]),
 	whitespace: Object.freeze({
 		run: /^(?:[\x09-\x0D\x20\f\uFEFF\u2060\u200B]+)$/u,
 		kindIdByText: Object.freeze({ '': 129, ' ': 130, '\t': 131, '\n': 122, '\n\n': 132, '\n\n\n': 133 })
@@ -60,7 +60,7 @@ export const triviaFacts = Object.freeze({
 } satisfies TriviaFacts<TSKindId>);
 
 export const querySlots: QuerySlots = Object.freeze({
-	73: [['content', 0, undefined, '_content']],
+	74: [['content', 0, undefined, '_content']],
 	91: [
 		['radixPrefix', 0, undefined, '_radix_prefix'],
 		['content', 1, undefined, '_content'],
@@ -180,7 +180,7 @@ export const querySlots: QuerySlots = Object.freeze({
 	136: [['statements', 0, undefined, '_statements']],
 	138: [['statements', 0, undefined, '_statements']],
 	139: [
-		['lazy', 0, 'lazy', '_lazy', 68],
+		['lazy', 0, 'lazy', '_lazy', 69],
 		['names', 1, undefined, '_names']
 	],
 	140: [['dots', 0, '.', '_dot', 3]],
@@ -190,7 +190,7 @@ export const querySlots: QuerySlots = Object.freeze({
 	],
 	142: [['content', 0, undefined, '_content']],
 	143: [
-		['lazy', 0, 'lazy', '_lazy', 68],
+		['lazy', 0, 'lazy', '_lazy', 69],
 		['module', 1, undefined, '_module'],
 		['content', 2, undefined, '_content']
 	],
@@ -239,7 +239,7 @@ export const querySlots: QuerySlots = Object.freeze({
 		['body', 2, undefined, '_body']
 	],
 	165: [
-		['async', 0, 'async', '_async', 74],
+		['async', 0, 'async', '_async', 75],
 		['target', 1, undefined, '_target'],
 		['iterable', 2, undefined, '_iterable'],
 		['body', 3, undefined, '_body'],
@@ -263,13 +263,13 @@ export const querySlots: QuerySlots = Object.freeze({
 	],
 	169: [['body', 0, undefined, '_body']],
 	170: [
-		['async', 0, 'async', '_async', 74],
+		['async', 0, 'async', '_async', 75],
 		['resources', 1, undefined, '_resources'],
 		['body', 2, undefined, '_body']
 	],
 	172: [['value', 0, undefined, '_value']],
 	173: [
-		['async', 0, 'async', '_async', 74],
+		['async', 0, 'async', '_async', 75],
 		['name', 1, undefined, '_name'],
 		['typeParameters', 2, undefined, '_type_parameters'],
 		['parameters', 3, undefined, '_parameters'],
@@ -332,7 +332,7 @@ export const querySlots: QuerySlots = Object.freeze({
 		['arguments', 1, undefined, '_arguments']
 	],
 	199: [
-		['negative', 0, '-', '_negative', 48],
+		['negative', 0, '-', '_negative', 49],
 		['left', 1, undefined, '_left'],
 		['operator', 2, undefined, '_operator'],
 		['right', 3, undefined, '_right']
@@ -453,7 +453,7 @@ export const querySlots: QuerySlots = Object.freeze({
 	247: [['expression', 0, undefined, '_expression']],
 	248: [['items', 0, undefined, '_item']],
 	249: [
-		['async', 0, 'async', '_async', 74],
+		['async', 0, 'async', '_async', 75],
 		['target', 1, undefined, '_target'],
 		['iterable', 2, undefined, '_iterable']
 	],
@@ -579,7 +579,7 @@ export const querySlots: QuerySlots = Object.freeze({
 	],
 	336: [['pattern', 0, undefined, '_pattern']],
 	337: [
-		['async', 0, 'async', '_async', 74],
+		['async', 0, 'async', '_async', 75],
 		['typeParameters', 1, undefined, '_type_parameters'],
 		['parameters', 2, undefined, '_parameters'],
 		['returnType', 3, undefined, '_return_type'],
@@ -599,7 +599,7 @@ export const querySlots: QuerySlots = Object.freeze({
 		['formatSpec', 3, undefined, '_format_spec']
 	],
 	382: [
-		['async', 0, 'async', '_async', 74],
+		['async', 0, 'async', '_async', 75],
 		['name', 1, undefined, '_name'],
 		['typeParameters', 2, undefined, '_type_parameters'],
 		['parameters', 3, undefined, '_parameters'],
@@ -1061,15 +1061,15 @@ const kinds8: readonly number[] = [145, 190];
 const kinds9: readonly number[] = [1];
 const kinds10: readonly number[] = [287, 288];
 const kinds11: readonly number[] = [
-	1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 213, 214, 215, 216, 219, 220,
+	1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 213, 214, 215, 216, 219, 220,
 	226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 262
 ];
 const kinds12: readonly number[] = [
-	1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 213, 214, 215, 216, 219, 220,
+	1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 213, 214, 215, 216, 219, 220,
 	222, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 262, 304, 305, 306, 307
 ];
 const kinds13: readonly number[] = [
-	1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 189, 213, 214, 215, 216, 219,
+	1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 189, 213, 214, 215, 216, 219,
 	220, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 262
 ];
 const kinds14: readonly number[] = [310, 311, 312];
@@ -1081,13 +1081,13 @@ const kinds19: readonly number[] = [168];
 const kinds20: readonly number[] = [298, 299];
 const kinds21: readonly number[] = [308, 309];
 const kinds22: readonly number[] = [
-	1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 210, 213, 214, 215, 216, 219, 220,
+	1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 210, 213, 214, 215, 216, 219, 220,
 	226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 262
 ];
 const kinds23: readonly number[] = [333, 334, 335];
 const kinds24: readonly number[] = [1, 204, 206, 207, 208, 209, 230, 263, 264];
 const kinds25: readonly number[] = [
-	1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 213, 214, 215, 216, 219, 220,
+	1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 213, 214, 215, 216, 219, 220,
 	226, 227, 229, 232, 233, 234, 235, 236, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 262
 ];
 const kinds26: readonly number[] = [1, 253];
@@ -1095,73 +1095,73 @@ const kinds27: readonly number[] = [185];
 const kinds28: readonly number[] = [310, 312, 340];
 const kinds29: readonly number[] = [176, 184];
 const kinds30: readonly number[] = [
-	1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 176, 177, 184, 213, 214, 215,
+	1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 176, 177, 184, 213, 214, 215,
 	216, 219, 220, 226, 227, 229, 237, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 262
 ];
 const kinds31: readonly number[] = [328, 329, 330];
 const kinds32: readonly number[] = [173, 182];
 const kinds33: readonly number[] = [
-	1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 176, 213, 214, 215, 216, 219,
+	1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 176, 213, 214, 215, 216, 219,
 	220, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 262
 ];
 const kinds34: readonly number[] = [192, 193, 197];
 const kinds35: readonly number[] = [
-	69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 190, 194, 195, 198, 199, 252, 253, 289, 297,
+	70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 190, 194, 195, 198, 199, 252, 253, 289, 297,
 	323, 324, 325
 ];
 const kinds36: readonly number[] = [196, 209];
 const kinds37: readonly number[] = [
-	69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 190, 199, 252, 253, 297
+	70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 190, 199, 252, 253, 297
 ];
 const kinds38: readonly number[] = [91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104];
-const kinds39: readonly number[] = [47, 48];
+const kinds39: readonly number[] = [48, 49];
 const kinds40: readonly number[] = [1, 204, 205, 208, 226, 227, 336];
 const kinds41: readonly number[] = [1, 204];
-const kinds42: readonly number[] = [1, 90, 226, 227];
+const kinds42: readonly number[] = [1, 47, 226, 227];
 const kinds43: readonly number[] = [1, 226, 227];
 const kinds44: readonly number[] = [380];
-const kinds45: readonly number[] = [50, 51];
+const kinds45: readonly number[] = [51, 52];
 const kinds46: readonly number[] = [
-	1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 215, 216, 226, 227, 229, 238, 239,
+	1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 215, 216, 226, 227, 229, 238, 239,
 	240, 241, 243, 244, 245, 246, 247, 252, 253, 262
 ];
-const kinds47: readonly number[] = [8, 9, 35, 44, 47, 48, 52, 53, 54, 55, 56, 57, 58];
-const kinds48: readonly number[] = [47, 48, 59];
+const kinds47: readonly number[] = [8, 9, 35, 44, 48, 49, 53, 54, 55, 56, 57, 58, 59];
+const kinds48: readonly number[] = [48, 49, 60];
 const kinds49: readonly number[] = [314];
-const kinds50: readonly number[] = [77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89];
+const kinds50: readonly number[] = [78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90];
 const kinds51: readonly number[] = [
-	1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 189, 213, 214, 215, 216, 219,
+	1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 189, 213, 214, 215, 216, 219,
 	220, 223, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 262
 ];
 const kinds52: readonly number[] = [1, 191, 204, 205, 208, 226, 227, 336];
 const kinds53: readonly number[] = [
-	1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 189, 213, 214, 215, 216, 219,
+	1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 189, 213, 214, 215, 216, 219,
 	220, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 262, 315
 ];
 const kinds54: readonly number[] = [
-	1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 176, 213, 214, 215, 216, 219,
+	1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 176, 213, 214, 215, 216, 219,
 	220, 226, 227, 228, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 262
 ];
 const kinds55: readonly number[] = [273];
 const kinds56: readonly number[] = [185, 246];
 const kinds57: readonly number[] = [1, 208, 209];
 const kinds58: readonly number[] = [
-	1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 215, 216, 226, 227, 229, 233, 236,
+	1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 215, 216, 226, 227, 229, 233, 236,
 	238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 262
 ];
 const kinds59: readonly number[] = [233, 236];
 const kinds60: readonly number[] = [
-	1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 176, 184, 213, 214, 215, 216,
+	1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 176, 184, 213, 214, 215, 216,
 	219, 220, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 262
 ];
 const kinds61: readonly number[] = [177, 242];
 const kinds62: readonly number[] = [249, 250];
 const kinds63: readonly number[] = [
-	1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 213, 214, 215, 216, 219, 220,
+	1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 213, 214, 215, 216, 219, 220,
 	225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 262
 ];
 const kinds64: readonly number[] = [
-	1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 213, 214, 215, 216, 219, 226, 227,
+	1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 213, 214, 215, 216, 219, 226, 227,
 	229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 262
 ];
 const kinds65: readonly number[] = [253];
@@ -1169,17 +1169,17 @@ const kinds66: readonly number[] = [125];
 const kinds67: readonly number[] = [254, 255];
 const kinds68: readonly number[] = [128];
 const kinds69: readonly number[] = [105, 106, 107, 108, 109, 110, 111, 126, 127, 258];
-const kinds70: readonly number[] = [66];
+const kinds70: readonly number[] = [67];
 const kinds71: readonly number[] = [259];
-const kinds72: readonly number[] = [65, 381];
+const kinds72: readonly number[] = [66, 381];
 const kinds73: readonly number[] = [139, 142, 143, 147, 149, 150, 153, 154, 155, 156, 157, 158, 178, 179, 180, 181];
 const kinds74: readonly number[] = [191, 208];
-const kinds75: readonly number[] = [1, 90];
+const kinds75: readonly number[] = [1, 47];
 const kinds76: readonly number[] = [
-	1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 189, 213, 214, 215, 216, 219,
+	1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 189, 213, 214, 215, 216, 219,
 	220, 223, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 262, 304, 305, 306
 ];
-const kinds77: readonly number[] = [25, 60, 114, 115, 116, 117, 118, 119, 120, 217, 218];
+const kinds77: readonly number[] = [25, 61, 114, 115, 116, 117, 118, 119, 120, 217, 218];
 const kinds78: readonly number[] = [1, 190];
 const kinds79: readonly number[] = [1, 204, 205, 226, 227, 336];
 const kinds80: readonly number[] = [138, 159, 162, 165, 166, 167, 170, 182, 337, 341, 382];
@@ -2345,15 +2345,15 @@ export const querySlotKinds: QuerySlotKinds = (kind, slot) => {
 
 const NO_WORDS: readonly number[] = [];
 const words0: readonly number[] = [146];
-const words1: readonly number[] = [63, 69, 70, 71];
-const words2: readonly number[] = [69, 70, 71, 289];
-const words3: readonly number[] = [69, 70, 71];
+const words1: readonly number[] = [64, 70, 71, 72];
+const words2: readonly number[] = [70, 71, 72, 289];
+const words3: readonly number[] = [70, 71, 72];
 const words4: readonly number[] = [263, 264];
 const words5: readonly number[] = [258];
 const words6: readonly number[] = [156, 157, 158];
 export const visitStored: VisitStored = (kind, stored, slot) => {
 	switch (kind) {
-		case 73:
+		case 74:
 		case 98:
 		case 105:
 		case 106:
@@ -2760,7 +2760,7 @@ export const visitStored: VisitStored = (kind, stored, slot) => {
 
 export const visitPlaces: VisitPlaces = (kind, cell, list, flag, count) => {
 	switch (kind) {
-		case 73:
+		case 74:
 		case 98:
 		case 105:
 		case 106:
@@ -3023,7 +3023,7 @@ export const visitPlaces: VisitPlaces = (kind, cell, list, flag, count) => {
 };
 
 export const structure: StructureTable = Object.freeze({
-	73: {
+	74: {
 		kind: 'comment',
 		required: [['_content', 'content']],
 		single: [['_content', 'Comment.content']],
@@ -3658,7 +3658,7 @@ export const structure: StructureTable = Object.freeze({
 				'ExceptClause.exception',
 				'a built ExceptClauseException',
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 213, 214, 215, 216,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 211, 213, 214, 215, 216,
 					219, 220, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 262, 298, 299, 300
 				]
 			]
@@ -3922,7 +3922,7 @@ export const structure: StructureTable = Object.freeze({
 				'_content',
 				'SimplePattern.content',
 				'a built ClassPattern / UnionPattern / CaseListPattern / CaseTuplePattern / DictPattern / String / ConcatenatedString / Integer / Float / SimplePatternNegative / ComplexPattern / DottedName / CaseParenthesizedPattern',
-				[69, 70, 71, 190, 194, 195, 198, 199, 252, 253, 260, 261, 289, 297, 323, 324, 325]
+				[70, 71, 72, 190, 194, 195, 198, 199, 252, 253, 260, 261, 289, 297, 323, 324, 325]
 			]
 		],
 		narrowings: [
@@ -3931,7 +3931,7 @@ export const structure: StructureTable = Object.freeze({
 				[
 					[
 						'content',
-						[69, 70, 71, 190, 199, 252, 253, 260, 261, 297],
+						[70, 71, 72, 190, 199, 252, 253, 260, 261, 297],
 						true,
 						[[190, ['a dotted_name whose qualifier is dotted_name']]]
 					]
@@ -3960,7 +3960,7 @@ export const structure: StructureTable = Object.freeze({
 				'CaseAsPattern.casePattern',
 				'a built CasePattern',
 				[
-					1, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 190, 191, 192, 193, 194, 195, 197,
+					1, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 190, 191, 192, 193, 194, 195, 197,
 					198, 199, 252, 253, 289, 297, 323, 324, 325
 				]
 			]
@@ -3975,7 +3975,7 @@ export const structure: StructureTable = Object.freeze({
 				'_patterns',
 				'UnionPattern.patterns',
 				'a built ClassPattern / UnionPattern / CaseListPattern / CaseTuplePattern / DictPattern / String / ConcatenatedString / Integer / Float / SimplePatternNegative / ComplexPattern / DottedName / CaseParenthesizedPattern',
-				[69, 70, 71, 190, 194, 195, 198, 199, 252, 253, 260, 261, 289, 297, 323, 324, 325]
+				[70, 71, 72, 190, 194, 195, 198, 199, 252, 253, 260, 261, 289, 297, 323, 324, 325]
 			]
 		],
 		lists: [['patterns', false, 0]]
@@ -4002,7 +4002,7 @@ export const structure: StructureTable = Object.freeze({
 				'_key',
 				'KeyValuePattern.key',
 				'a built String / ConcatenatedString / Integer / Float / SimplePatternNegative / ComplexPattern / DottedName',
-				[69, 70, 71, 190, 199, 252, 253, 260, 261, 297]
+				[70, 71, 72, 190, 199, 252, 253, 260, 261, 297]
 			],
 			['_value', 'KeyValuePattern.value', 'a built CasePattern', [191]]
 		],
@@ -4012,7 +4012,7 @@ export const structure: StructureTable = Object.freeze({
 				'KeyValuePattern.value',
 				'a built CasePattern',
 				[
-					1, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 190, 191, 192, 193, 194, 195, 197,
+					1, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 190, 191, 192, 193, 194, 195, 197,
 					198, 199, 252, 253, 289, 297, 323, 324, 325
 				]
 			]
@@ -4036,7 +4036,7 @@ export const structure: StructureTable = Object.freeze({
 				'_pattern',
 				'KeywordPattern.pattern',
 				'a built ClassPattern / UnionPattern / CaseListPattern / CaseTuplePattern / DictPattern / String / ConcatenatedString / Integer / Float / SimplePatternNegative / ComplexPattern / DottedName / CaseParenthesizedPattern',
-				[69, 70, 71, 190, 194, 195, 198, 199, 252, 253, 260, 261, 289, 297, 323, 324, 325]
+				[70, 71, 72, 190, 194, 195, 198, 199, 252, 253, 260, 261, 289, 297, 323, 324, 325]
 			]
 		],
 		config: ['member', 'pattern']
@@ -4058,7 +4058,7 @@ export const structure: StructureTable = Object.freeze({
 				'ClassPattern.arguments',
 				'a built ClassPatternArguments',
 				[
-					1, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 190, 191, 192, 193, 194, 195, 197,
+					1, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 190, 191, 192, 193, 194, 195, 197,
 					198, 199, 252, 253, 289, 290, 297, 323, 324, 325
 				]
 			]
@@ -4083,7 +4083,7 @@ export const structure: StructureTable = Object.freeze({
 			['_right', 'ComplexPattern.right', 'a built Integer / Float', [260, 261]]
 		],
 		booleans: [['_negative', 'ComplexPattern.negative']],
-		kindIds: [['_operator', 'ComplexPattern.operator', [47, 48]]],
+		kindIds: [['_operator', 'ComplexPattern.operator', [48, 49]]],
 		config: ['negative', 'left', 'operator', 'right']
 	},
 	200: {
@@ -4159,7 +4159,7 @@ export const structure: StructureTable = Object.freeze({
 		nodeOnly: [['_pattern', 'SpreadPattern.pattern', 'buildIdentifier(\u2026)', [1, 226, 227]]],
 		narrowings: [
 			['list_splat_pattern', [['pattern', [1, 226, 227], true]]],
-			['splat_pattern_list', [['pattern', [1, 90], true]]]
+			['splat_pattern_list', [['pattern', [1, 47], true]]]
 		],
 		config: ['pattern']
 	},
@@ -4210,7 +4210,7 @@ export const structure: StructureTable = Object.freeze({
 			['_left', 'BooleanOperator.left', 'a built Expression', [211]],
 			['_right', 'BooleanOperator.right', 'a built Expression', [211]]
 		],
-		kindIds: [['_operator', 'BooleanOperator.operator', [50, 51]]],
+		kindIds: [['_operator', 'BooleanOperator.operator', [51, 52]]],
 		config: ['left', 'operator', 'right']
 	},
 	215: {
@@ -4229,7 +4229,7 @@ export const structure: StructureTable = Object.freeze({
 			['_left', 'BinaryOperator.left', 'a built PrimaryExpression', [212]],
 			['_right', 'BinaryOperator.right', 'a built PrimaryExpression', [212]]
 		],
-		kindIds: [['_operator', 'BinaryOperator.operator', [8, 9, 35, 44, 47, 48, 52, 53, 54, 55, 56, 57, 58]]],
+		kindIds: [['_operator', 'BinaryOperator.operator', [8, 9, 35, 44, 48, 49, 53, 54, 55, 56, 57, 58, 59]]],
 		config: ['left', 'operator', 'right']
 	},
 	216: {
@@ -4243,7 +4243,7 @@ export const structure: StructureTable = Object.freeze({
 			['_argument', 'UnaryOperator.argument']
 		],
 		nodeOnly: [['_argument', 'UnaryOperator.argument', 'a built PrimaryExpression', [212]]],
-		kindIds: [['_operator', 'UnaryOperator.operator', [47, 48, 59]]],
+		kindIds: [['_operator', 'UnaryOperator.operator', [48, 49, 60]]],
 		config: ['operator', 'argument']
 	},
 	219: {
@@ -4293,7 +4293,7 @@ export const structure: StructureTable = Object.freeze({
 				[189, 211, 223, 225]
 			]
 		],
-		kindIds: [['_operator', 'AugmentedAssignment.operator', [77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89]]],
+		kindIds: [['_operator', 'AugmentedAssignment.operator', [78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90]]],
 		folds: [
 			['_left', 'augmented_assignment.left', 208, ['list_splat_pattern']],
 			['_left', 'augmented_assignment.left', 223, ['pattern_list']],
@@ -4416,7 +4416,7 @@ export const structure: StructureTable = Object.freeze({
 		narrowings: [
 			[
 				'a type whose content is ellipsis / true / false / none / primary_expression / generic_type / member_type',
-				[['content', [63, 69, 70, 71, 212, 233, 236], true]]
+				[['content', [64, 70, 71, 72, 212, 233, 236], true]]
 			]
 		],
 		config: ['content']
@@ -4759,7 +4759,7 @@ export const structure: StructureTable = Object.freeze({
 				'a built Expression / ExpressionList / BareTuplePattern / Yield',
 				[189, 211, 223, 225]
 			],
-			['_conversion', 'Interpolation.conversion', 'buildTypeConversion(\u2026)', [66]],
+			['_conversion', 'Interpolation.conversion', 'buildTypeConversion(\u2026)', [67]],
 			['_format_spec', 'Interpolation.formatSpec', 'a built FormatSpecifier', [259]]
 		],
 		booleans: [['_debug', 'Interpolation.debug']],
@@ -4768,7 +4768,7 @@ export const structure: StructureTable = Object.freeze({
 	},
 	259: {
 		kind: 'format_specifier',
-		nodeOnly: [['_elements', 'FormatSpecifier.elements', 'buildFormatSpecifierText(\u2026)', [65, 381]]],
+		nodeOnly: [['_elements', 'FormatSpecifier.elements', 'buildFormatSpecifierText(\u2026)', [66, 381]]],
 		lists: [['elements', false, 0]]
 	},
 	262: {
@@ -5119,7 +5119,7 @@ export const structure: StructureTable = Object.freeze({
 				'SuiteBlock.block',
 				'a built Block',
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 137, 139, 142, 143, 147, 149,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 137, 139, 142, 143, 147, 149,
 					150, 151, 153, 154, 155, 156, 157, 158, 176, 178, 179, 180, 181, 188, 213, 214, 215, 216, 219, 220, 222, 225,
 					226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 262, 265, 285, 287, 288, 304, 305,
 					306, 307
@@ -5159,7 +5159,7 @@ export const structure: StructureTable = Object.freeze({
 			['_primary_expression', 'ComparisonOperatorComparator.primaryExpression', 'a built PrimaryExpression', [212]]
 		],
 		kindIds: [
-			['_operators', 'ComparisonOperatorComparator.operators', [25, 60, 114, 115, 116, 117, 118, 119, 120, 217, 218]]
+			['_operators', 'ComparisonOperatorComparator.operators', [25, 61, 114, 115, 116, 117, 118, 119, 120, 217, 218]]
 		],
 		config: ['operators', 'primaryExpression']
 	},
@@ -5180,7 +5180,7 @@ export const structure: StructureTable = Object.freeze({
 				'CaseListPattern.elements',
 				'a built ListPatternCasePatterns',
 				[
-					1, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 190, 191, 192, 193, 194, 195, 197,
+					1, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 190, 191, 192, 193, 194, 195, 197,
 					198, 199, 208, 252, 253, 269, 289, 297, 323, 324, 325
 				]
 			]
@@ -5197,7 +5197,7 @@ export const structure: StructureTable = Object.freeze({
 				'CaseTuplePattern.elements',
 				'a built CaseTuplePatternElements',
 				[
-					1, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 190, 191, 192, 193, 194, 195, 197,
+					1, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 190, 191, 192, 193, 194, 195, 197,
 					198, 199, 208, 252, 253, 284, 289, 297, 323, 324, 325
 				]
 			]
@@ -5215,7 +5215,7 @@ export const structure: StructureTable = Object.freeze({
 				'CaseParenthesizedPattern.pattern',
 				'a built CasePattern',
 				[
-					1, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 190, 191, 192, 193, 194, 195, 197,
+					1, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 190, 191, 192, 193, 194, 195, 197,
 					198, 199, 252, 253, 289, 297, 323, 324, 325
 				]
 			]
@@ -5375,7 +5375,7 @@ export const structure: StructureTable = Object.freeze({
 				'SuiteBlockClassDeclaration.blockClassDeclaration',
 				'a built BlockClassDeclaration',
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 139, 142, 143, 147, 149, 150,
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 139, 142, 143, 147, 149, 150,
 					151, 153, 154, 155, 156, 157, 158, 176, 178, 179, 180, 181, 213, 214, 215, 216, 219, 220, 222, 225, 226, 227,
 					229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 262, 265, 285, 287, 288, 304, 305, 306, 307,
 					338, 339
@@ -5424,7 +5424,7 @@ export const structure: StructureTable = Object.freeze({
 				'a built Expression / ExpressionList / BareTuplePattern / Yield',
 				[189, 211, 223, 225]
 			],
-			['_conversion', 'FormatExpression.conversion', 'buildTypeConversion(\u2026)', [66]],
+			['_conversion', 'FormatExpression.conversion', 'buildTypeConversion(\u2026)', [67]],
 			['_format_spec', 'FormatExpression.formatSpec', 'a built FormatSpecifier', [259]]
 		],
 		booleans: [['_debug', 'FormatExpression.debug']],
