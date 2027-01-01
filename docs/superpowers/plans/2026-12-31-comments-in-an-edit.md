@@ -43,7 +43,7 @@
 
 ### Task 1: Python's half of the writer
 
-**Status:** started, on `feat/python-comment-line-end`: the parked `feat/comment-ends-line` converted to the new names, over PR 1943. It takes nothing of PR 1824's writer. Of step 3, `listsMayBreak`, python's `layout.newline` and the writer's rule for the tokens it writes are in; the brackets and line breaks of copied source are not. Steps 1, 2, 4 and 5 remain; step 6 follows the PR that carries comments through the portable API.
+**Status:** started, on `feat/python-comment-line-end`: the parked `feat/comment-ends-line` converted to the new names, over PR 1943. It takes nothing of PR 1824's writer. Steps 1 to 4 are in, except that a held comment and one already in copied source still share a line. Step 5's run is started. Step 6 follows the PR that carries comments through the portable API.
 
 **Files:**
 - Modify: `rust/crates/semmetree-core/src/spacing.rs`, `rust/crates/semmetree-core/src/spacing/splice.rs`, `rust/crates/semmetree-core/src/options.rs`
