@@ -533,10 +533,15 @@ function stress(rounds) {
   return { rounds, ...finish(f) };
 }
 
-const results = {
-  flat: [800, 6400].map(flat),
-  alternating: alternating(6400, 10),
-  cases: cases(),
-  stress: stress(1000)
-};
-console.log(JSON.stringify(results, null, 2));
+// Also used by the separate on/off timing driver.
+export { branch, clean, counters, leaf, list, Owner, Pool, render, replace, savedCall, visitCalls };
+
+if (import.meta.main ?? true) {
+  const results = {
+    flat: [800, 6400].map(flat),
+    alternating: alternating(6400, 10),
+    cases: cases(),
+    stress: stress(1000)
+  };
+  console.log(JSON.stringify(results, null, 2));
+}
