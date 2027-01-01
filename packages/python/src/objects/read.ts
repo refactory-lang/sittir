@@ -221,37 +221,37 @@ function objectMethodDeclaration$returnType$native(this: object) {
 
 export function nativeSlot(kind: number, accessor: string): NativeSlotReader | undefined {
 	switch (kind) {
-		case 137 /* ImportStatement */:
+		case 139 /* ImportStatement */:
 			switch (accessor) {
 				case 'names':
 					return objectImportStatement$names$native;
 			}
 			return undefined;
-		case 160 /* MatchStatement */:
+		case 162 /* MatchStatement */:
 			switch (accessor) {
 				case 'body':
 					return objectMatchStatement$body$native;
 			}
 			return undefined;
-		case 162 /* CaseClause */:
+		case 164 /* CaseClause */:
 			switch (accessor) {
 				case 'guard':
 					return objectCaseClause$guard$native;
 			}
 			return undefined;
-		case 163 /* ForStatement */:
+		case 165 /* ForStatement */:
 			switch (accessor) {
 				case 'alternative':
 					return objectForStatement$alternative$native;
 			}
 			return undefined;
-		case 164 /* WhileStatement */:
+		case 166 /* WhileStatement */:
 			switch (accessor) {
 				case 'alternative':
 					return objectWhileStatement$alternative$native;
 			}
 			return undefined;
-		case 165 /* TryStatement */:
+		case 167 /* TryStatement */:
 			switch (accessor) {
 				case 'elseClause':
 					return objectTryStatement$elseClause$native;
@@ -259,13 +259,13 @@ export function nativeSlot(kind: number, accessor: string): NativeSlotReader | u
 					return objectTryStatement$finallyClause$native;
 			}
 			return undefined;
-		case 166 /* ExceptClause */:
+		case 168 /* ExceptClause */:
 			switch (accessor) {
 				case 'exception':
 					return objectExceptClause$exception$native;
 			}
 			return undefined;
-		case 171 /* FunctionDefinition */:
+		case 173 /* FunctionDefinition */:
 			switch (accessor) {
 				case 'typeParameters':
 					return objectFunctionDefinition$typeParameters$native;
@@ -275,19 +275,19 @@ export function nativeSlot(kind: number, accessor: string): NativeSlotReader | u
 					return objectFunctionDefinition$returnType$native;
 			}
 			return undefined;
-		case 172 /* Parameters */:
+		case 174 /* Parameters */:
 			switch (accessor) {
 				case 'elements':
 					return objectParameters$elements$native;
 			}
 			return undefined;
-		case 173 /* LambdaParameters */:
+		case 175 /* LambdaParameters */:
 			switch (accessor) {
 				case 'parametersElements':
 					return objectLambdaParameters$parametersElements$native;
 			}
 			return undefined;
-		case 179 /* TypeAliasStatement */:
+		case 181 /* TypeAliasStatement */:
 			switch (accessor) {
 				case 'typeParameters':
 					return objectTypeAliasStatement$typeParameters$native;
@@ -295,97 +295,97 @@ export function nativeSlot(kind: number, accessor: string): NativeSlotReader | u
 					return objectTypeAliasStatement$value$native;
 			}
 			return undefined;
-		case 180 /* ClassDefinition */:
+		case 182 /* ClassDefinition */:
 			switch (accessor) {
 				case 'typeParameters':
 					return objectClassDefinition$typeParameters$native;
 			}
 			return undefined;
-		case 181 /* TypeParameter */:
+		case 183 /* TypeParameter */:
 			switch (accessor) {
 				case 'types':
 					return objectTypeParameter$types$native;
 			}
 			return undefined;
-		case 183 /* ArgumentList */:
+		case 185 /* ArgumentList */:
 			switch (accessor) {
 				case 'arguments':
 					return objectArgumentList$arguments$native;
 			}
 			return undefined;
-		case 191 /* CaseAsPattern */:
+		case 193 /* CaseAsPattern */:
 			switch (accessor) {
 				case 'casePattern':
 					return objectCaseAsPattern$casePattern$native;
 			}
 			return undefined;
-		case 193 /* DictPattern */:
+		case 195 /* DictPattern */:
 			switch (accessor) {
 				case 'elements':
 					return objectDictPattern$elements$native;
 			}
 			return undefined;
-		case 194 /* KeyValuePattern */:
+		case 196 /* KeyValuePattern */:
 			switch (accessor) {
 				case 'value':
 					return objectKeyValuePattern$value$native;
 			}
 			return undefined;
-		case 196 /* ClassPattern */:
+		case 198 /* ClassPattern */:
 			switch (accessor) {
 				case 'arguments':
 					return objectClassPattern$arguments$native;
 			}
 			return undefined;
-		case 202 /* TuplePattern */:
+		case 204 /* TuplePattern */:
 			switch (accessor) {
 				case 'elements':
 					return objectTuplePattern$elements$native;
 			}
 			return undefined;
-		case 203 /* ListPattern */:
+		case 205 /* ListPattern */:
 			switch (accessor) {
 				case 'elements':
 					return objectListPattern$elements$native;
 			}
 			return undefined;
-		case 205 /* TypedDefaultParameter */:
+		case 207 /* TypedDefaultParameter */:
 			switch (accessor) {
 				case 'type':
 					return objectTypedDefaultParameter$type$native;
 			}
 			return undefined;
-		case 218 /* Lambda */:
+		case 220 /* Lambda */:
 			switch (accessor) {
 				case 'parameters':
 					return objectLambda$parameters$native;
 			}
 			return undefined;
-		case 225 /* Subscript */:
+		case 227 /* Subscript */:
 			switch (accessor) {
 				case 'index':
 					return objectSubscript$index$native;
 			}
 			return undefined;
-		case 228 /* TypedParameter */:
+		case 230 /* TypedParameter */:
 			switch (accessor) {
 				case 'type':
 					return objectTypedParameter$type$native;
 			}
 			return undefined;
-		case 231 /* GenericType */:
+		case 233 /* GenericType */:
 			switch (accessor) {
 				case 'typeParameter':
 					return objectGenericType$typeParameter$native;
 			}
 			return undefined;
-		case 232 /* UnionType */:
+		case 234 /* UnionType */:
 			switch (accessor) {
 				case 'types':
 					return objectUnionType$types$native;
 			}
 			return undefined;
-		case 233 /* ConstrainedType */:
+		case 235 /* ConstrainedType */:
 			switch (accessor) {
 				case 'baseType':
 					return objectConstrainedType$baseType$native;
@@ -393,73 +393,73 @@ export function nativeSlot(kind: number, accessor: string): NativeSlotReader | u
 					return objectConstrainedType$constraint$native;
 			}
 			return undefined;
-		case 236 /* List */:
+		case 238 /* List */:
 			switch (accessor) {
 				case 'elements':
 					return objectList$elements$native;
 			}
 			return undefined;
-		case 237 /* Set */:
+		case 239 /* Set */:
 			switch (accessor) {
 				case 'elements':
 					return objectSet$elements$native;
 			}
 			return undefined;
-		case 238 /* Tuple */:
+		case 240 /* Tuple */:
 			switch (accessor) {
 				case 'elements':
 					return objectTuple$elements$native;
 			}
 			return undefined;
-		case 239 /* Dictionary */:
+		case 241 /* Dictionary */:
 			switch (accessor) {
 				case 'elements':
 					return objectDictionary$elements$native;
 			}
 			return undefined;
-		case 241 /* ListComprehension */:
+		case 243 /* ListComprehension */:
 			switch (accessor) {
 				case 'clauses':
 					return objectListComprehension$clauses$native;
 			}
 			return undefined;
-		case 242 /* DictionaryComprehension */:
+		case 244 /* DictionaryComprehension */:
 			switch (accessor) {
 				case 'clauses':
 					return objectDictionaryComprehension$clauses$native;
 			}
 			return undefined;
-		case 243 /* SetComprehension */:
+		case 245 /* SetComprehension */:
 			switch (accessor) {
 				case 'clauses':
 					return objectSetComprehension$clauses$native;
 			}
 			return undefined;
-		case 244 /* GeneratorExpression */:
+		case 246 /* GeneratorExpression */:
 			switch (accessor) {
 				case 'clauses':
 					return objectGeneratorExpression$clauses$native;
 			}
 			return undefined;
-		case 264 /* WithClauseWithItems */:
+		case 266 /* WithClauseWithItems */:
 			switch (accessor) {
 				case 'items':
 					return objectWithClauseWithItems$items$native;
 			}
 			return undefined;
-		case 265 /* Types */:
+		case 267 /* Types */:
 			switch (accessor) {
 				case 'items':
 					return objectTypes$items$native;
 			}
 			return undefined;
-		case 277 /* TypeParams */:
+		case 279 /* TypeParams */:
 			switch (accessor) {
 				case 'items':
 					return objectTypeParams$items$native;
 			}
 			return undefined;
-		case 285 /* PrintStatementChevron */:
+		case 287 /* PrintStatementChevron */:
 			switch (accessor) {
 				case 'chevron':
 					return objectPrintStatementChevron$chevron$native;
@@ -467,85 +467,85 @@ export function nativeSlot(kind: number, accessor: string): NativeSlotReader | u
 					return objectPrintStatementChevron$arguments$native;
 			}
 			return undefined;
-		case 286 /* PrintStatementPlain */:
+		case 288 /* PrintStatementPlain */:
 			switch (accessor) {
 				case 'arguments':
 					return objectPrintStatementPlain$arguments$native;
 			}
 			return undefined;
-		case 288 /* ClassPatternArguments */:
+		case 290 /* ClassPatternArguments */:
 			switch (accessor) {
 				case 'items':
 					return objectClassPatternArguments$items$native;
 			}
 			return undefined;
-		case 299 /* ParenthesizedImportList */:
+		case 301 /* ParenthesizedImportList */:
 			switch (accessor) {
 				case 'importList':
 					return objectParenthesizedImportList$importList$native;
 			}
 			return undefined;
-		case 303 /* AssignmentUninitialized */:
+		case 305 /* AssignmentUninitialized */:
 			switch (accessor) {
 				case 'type':
 					return objectAssignmentUninitialized$type$native;
 			}
 			return undefined;
-		case 304 /* AssignmentTyped */:
+		case 306 /* AssignmentTyped */:
 			switch (accessor) {
 				case 'type':
 					return objectAssignmentTyped$type$native;
 			}
 			return undefined;
-		case 306 /* WithClauseBare */:
+		case 308 /* WithClauseBare */:
 			switch (accessor) {
 				case 'items':
 					return objectWithClauseBare$items$native;
 			}
 			return undefined;
-		case 307 /* WithClauseParenthesized */:
+		case 309 /* WithClauseParenthesized */:
 			switch (accessor) {
 				case 'withItems':
 					return objectWithClauseParenthesized$withItems$native;
 			}
 			return undefined;
-		case 308 /* SuiteInline */:
+		case 310 /* SuiteInline */:
 			switch (accessor) {
 				case 'statements':
 					return objectSuiteInline$statements$native;
 			}
 			return undefined;
-		case 309 /* SuiteBlock */:
+		case 311 /* SuiteBlock */:
 			switch (accessor) {
 				case 'block':
 					return objectSuiteBlock$block$native;
 			}
 			return undefined;
-		case 321 /* CaseListPattern */:
+		case 323 /* CaseListPattern */:
 			switch (accessor) {
 				case 'elements':
 					return objectCaseListPattern$elements$native;
 			}
 			return undefined;
-		case 322 /* CaseTuplePattern */:
+		case 324 /* CaseTuplePattern */:
 			switch (accessor) {
 				case 'elements':
 					return objectCaseTuplePattern$elements$native;
 			}
 			return undefined;
-		case 323 /* CaseParenthesizedPattern */:
+		case 325 /* CaseParenthesizedPattern */:
 			switch (accessor) {
 				case 'pattern':
 					return objectCaseParenthesizedPattern$pattern$native;
 			}
 			return undefined;
-		case 327 /* DecoratorCall */:
+		case 329 /* DecoratorCall */:
 			switch (accessor) {
 				case 'arguments':
 					return objectDecoratorCall$arguments$native;
 			}
 			return undefined;
-		case 331 /* TypeParamTypeVar */:
+		case 333 /* TypeParamTypeVar */:
 			switch (accessor) {
 				case 'bounds':
 					return objectTypeParamTypeVar$bounds$native;
@@ -553,19 +553,19 @@ export function nativeSlot(kind: number, accessor: string): NativeSlotReader | u
 					return objectTypeParamTypeVar$default$native;
 			}
 			return undefined;
-		case 332 /* TypeParamTypeVarTuple */:
+		case 334 /* TypeParamTypeVarTuple */:
 			switch (accessor) {
 				case 'default':
 					return objectTypeParamTypeVarTuple$default$native;
 			}
 			return undefined;
-		case 333 /* TypeParamParamSpec */:
+		case 335 /* TypeParamParamSpec */:
 			switch (accessor) {
 				case 'default':
 					return objectTypeParamParamSpec$default$native;
 			}
 			return undefined;
-		case 335 /* ConstructorDeclaration */:
+		case 337 /* ConstructorDeclaration */:
 			switch (accessor) {
 				case 'typeParameters':
 					return objectConstructorDeclaration$typeParameters$native;
@@ -575,13 +575,13 @@ export function nativeSlot(kind: number, accessor: string): NativeSlotReader | u
 					return objectConstructorDeclaration$returnType$native;
 			}
 			return undefined;
-		case 338 /* SuiteBlockClassDeclaration */:
+		case 340 /* SuiteBlockClassDeclaration */:
 			switch (accessor) {
 				case 'blockClassDeclaration':
 					return objectSuiteBlockClassDeclaration$blockClassDeclaration$native;
 			}
 			return undefined;
-		case 380 /* MethodDeclaration */:
+		case 382 /* MethodDeclaration */:
 			switch (accessor) {
 				case 'typeParameters':
 					return objectMethodDeclaration$typeParameters$native;

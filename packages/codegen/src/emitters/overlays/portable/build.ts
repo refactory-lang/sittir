@@ -22,7 +22,7 @@ import { portableSpelledFactOf } from './spelled-facts.ts';
 import { renderBodyOf } from '../../templates.ts';
 import type { Body } from '@semmetree/model/render-body';
 import { nodeSlotNumbers, nodeSlotShapeOf } from '../../render-module.ts';
-import type { SlotModel, TemplateFact } from '../../../bindings/facts.ts';
+import type { ClaimFact, SlotModel, TemplateFact } from '../../../bindings/facts.ts';
 import type { ModelMount, ModelSlot } from '@semmetree/model/node-model-portable';
 import type { VocabularyScalar } from '../../../bindings/vocabulary.ts';
 import type { NodeMap } from '../../../compiler/types.ts';
@@ -36,7 +36,7 @@ import type { PatternDfa } from '@semmetree/model/pattern-automaton';
 import { addsNoText, slotResolverKinds } from '../../../compiler/model/from.ts';
 import { interiorSlotGuards, collidesWithEarlier, interiorTextForm, type RoutedTextForm, numberSlotsSpellValue, readsEveryInteger, wholeTextPattern } from '../../interior.ts';
 import { DECIMAL_PARTS, kindNumberShape, numberSpelling, numericSlotShape, slotPattern, spelledNumberShape, wholeTextShape, type NumberShape } from '../../../compiler/model/interior.ts';
-import { leafReDeclaration, takenKeywordEntries, wordSiteOf } from '../../factories.ts';
+import { foldSlotsOf, leafReDeclaration, takenKeywordEntries, wordSiteOf } from '../../factories.ts';
 import { wordLeafKinds } from '../../../compiler/model/reserved-wordsets.ts';
 import { fixedTextKinds, kindDiscriminantExprForId } from '../../kind-discriminant.ts';
 import { findKindEntry, type KindEnumEntry } from '../../../compiler/model/kind-discriminant.ts';
@@ -86,6 +86,7 @@ export interface PortableBuildInput {
 	readonly valueScalarOf: (path: string) => VocabularyScalar | undefined;
 	readonly readsText: (path: string) => boolean;
 	readonly headOf: (path: string) => string | undefined;
+	readonly isDefault: (claim: ClaimFact) => boolean;
 	readonly declares: (path: string, slot: string) => boolean;
 	readonly bodies: ReadonlyMap<string, Body>;
 }
@@ -360,7 +361,7 @@ const sortedIds = (ids: Iterable<number>): readonly number[] => [...new Set(ids)
 const disjoint = (sets: readonly ReadonlySet<number>[]): boolean =>
 	sets.every((a, i) => sets.every((b, j) => i === j || [...a].every((id) => !b.has(id))));
 
-export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifierPlans: flagPlans, unreadTokens, features, factOf, readTest, modifiersOf: flagsOf, valueScalarOf, readsText, headOf, declares, bodies }: PortableBuildInput): PortableBuildOutput {
+export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifierPlans: flagPlans, unreadTokens, features, factOf, readTest, modifiersOf: flagsOf, valueScalarOf, readsText, headOf, isDefault, declares, bodies }: PortableBuildInput): PortableBuildOutput {
 	const typeOf = (kind: string): number | undefined => findKindEntry(kindEntries, kind)?.id;
 	const subjectOf = slotSubjectOf(nodeMap);
 	const tableEntries = tableReadEntries(routes.readEntries, factOf, typeOf);
@@ -2078,8 +2079,8 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 		const covering = covers.length === 1 ? covers : covers.filter((arm) => !covers.some((other) => modelNode(model, arm.kind)?.aliasStorage === other.kind));
 		const onlyWordsBeside = live.every((arm) => arm === covering[0] || arm.text !== undefined);
 		const shown = live.find((arm) => live.some((other) => shows(other, arm)) && live.every((other) => other === arm || other.text !== undefined || shows(other, arm)));
-		const marked = live.find((arm) => arm.entry.claim.default === true && arm.kind === arm.entry.claim.kind);
-		const rooted = marked ?? (covering.length === 1 && (unpicked.has(covering[0]!) || onlyWordsBeside) ? covering[0] : shown);
+		const byDefault = live.find((arm) => isDefault(arm.entry.claim) && arm.kind === arm.entry.claim.kind);
+		const rooted = byDefault ?? (covering.length === 1 && (unpicked.has(covering[0]!) || onlyWordsBeside) ? covering[0] : shown);
 		if (rooted !== undefined && live.every((arm) => holders.has(arm))) {
 			holders.delete(rooted);
 			unpicked.clear();
@@ -2323,7 +2324,8 @@ function namePartsOf(paths: Readonly<Record<string, PortableBuildPath>>, nodeMap
 		...QUALIFIED_SLOTS,
 		plain: SIMPLE,
 		kinds: sortedIds(parts.plain.flatMap(({ kind }) => typeOf(kind) ?? [])),
-		...(parts.most === undefined ? {} : { most: parts.most })
+		...(parts.most === undefined ? {} : { most: parts.most }),
+		...(foldSlotsOf(parts.node, nodeMap).length === 0 ? {} : { fold: { qualifier: parts.qualifier.propertyName, name: parts.name.propertyName, ...(parts.alone === 'the name' ? { alone: true as const } : {}) } })
 	};
 }
 
@@ -2361,11 +2363,7 @@ function valueBuilds(
 		memo.set(path, found);
 		return found;
 	};
-	const textOf = (path: string): string | undefined => {
-		const forms = childrenOf(path).filter((child) => headOf(child) === path);
-		if (forms.length > 1) throw emitShapeFailure({ code: 'portable-default-form-twice', message: `${path} has two default forms, ${forms.join(' and ')}`, details: { path, forms } });
-		return forms.find((form) => paths[form]?.root === true);
-	};
+	const textOf = (path: string): string | undefined => childrenOf(path).find((child) => headOf(child) === path && paths[child]?.root === true);
 	return Object.fromEntries(
 		[...named].sort().flatMap((path) => {
 			if (!armless(path)) return [];

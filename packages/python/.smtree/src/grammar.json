@@ -2168,8 +2168,26 @@
           "content": {
             "type": "REPEAT1",
             "content": {
-              "type": "SYMBOL",
-              "name": "decorator"
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "SYMBOL",
+                  "name": "decorator"
+                },
+                {
+                  "type": "SEQ",
+                  "members": [
+                    {
+                      "type": "SYMBOL",
+                      "name": "_line_start"
+                    },
+                    {
+                      "type": "SYMBOL",
+                      "name": "_refused"
+                    }
+                  ]
+                }
+              ]
             }
           },
           "annotations": {
@@ -2792,8 +2810,22 @@
           "type": "FIELD",
           "name": "member",
           "content": {
-            "type": "SYMBOL",
-            "name": "identifier"
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "identifier"
+              },
+              {
+                "type": "ALIAS",
+                "content": {
+                  "type": "STRING",
+                  "value": "_"
+                },
+                "named": true,
+                "value": "identifier"
+              }
+            ]
           },
           "annotations": {
             "fieldSource": "override"
@@ -9417,7 +9449,7 @@
             },
             {
               "type": "PATTERN",
-              "value": "\\d{1,3}"
+              "value": "[0-7]{1,3}"
             }
           ]
         }
@@ -11685,8 +11717,26 @@
           "content": {
             "type": "REPEAT1",
             "content": {
-              "type": "SYMBOL",
-              "name": "decorator"
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "SYMBOL",
+                  "name": "decorator"
+                },
+                {
+                  "type": "SEQ",
+                  "members": [
+                    {
+                      "type": "SYMBOL",
+                      "name": "_line_start"
+                    },
+                    {
+                      "type": "SYMBOL",
+                      "name": "_refused"
+                    }
+                  ]
+                }
+              ]
             }
           },
           "annotations": {
@@ -11885,6 +11935,26 @@
     {
       "type": "SYMBOL",
       "name": "_double_blankline"
+    },
+    {
+      "type": "STRING",
+      "value": "("
+    },
+    {
+      "type": "STRING",
+      "value": "["
+    },
+    {
+      "type": "STRING",
+      "value": "{"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "_line_start"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "_refused"
     }
   ],
   "inline": [

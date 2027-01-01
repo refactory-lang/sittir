@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import type { CallsResult } from '../src/profile/paired-calls.ts';
 import type { WorkerRequest, WorkerResult } from '../src/profile/paired-worker.ts';
+import { workload } from '../src/profile/paired-workloads.ts';
 
 const ROOT = fileURLToPath(new URL('../../../', import.meta.url));
 const WORKER = join(ROOT, 'packages/tools/dist/profile/paired-worker.js');
@@ -108,6 +109,18 @@ describe('the paired worker', { timeout: 120_000 }, () => {
 		expect(Object.keys(arena.rows).sort()).toEqual(['names.20000 plain names.directMs', 'names.20000 plain names.portableMs']);
 		for (const times of Object.values(arena.rows)) expect(times).toHaveLength(2);
 		expect(arena.signature).toBe(object.signature);
+	});
+
+	it('takes both engines of the plain names from its caller, which disposes them', async () => {
+		const request = { kind: 'names', grammar: 'rust', storage: 'object', tree: ROOT, gc: false } as const;
+		const asked: (string | undefined)[] = [];
+		const nameAt = (text: string) => ({ $text: () => text });
+		const load = await workload(request, async (api) => {
+			asked.push(api);
+			return { build: { identifier: nameAt } } as never;
+		});
+		expect(asked).toEqual([undefined, 'portable']);
+		expect(load.calibrated && (await load.sample(0)).identity).toMatchObject({ name: '20000 plain names' });
 	});
 
 	it('measures retained and held memory once, in bytes, with heap and external apart', () => {

@@ -555,49 +555,9 @@ Line numbers are at 7023fd1a8. The rows edit `bindings.scm` only.
   A conflict change beyond the two renames (§ What the edit writes), a corpus entry that reads differently but `Literals`, a contextual swap that fails against upstream, a reserved swap read as a name, or any change to a stable grammar's outputs or rows is a stop for design. The edit touches C#'s layer alone, so a stable grammar moving means a shared mechanism moved.
 - [x] **Step 8: Commit** by pathspec: Steps 1 and 2 as one commit (16b86abcb), Step 3 as its own, then Steps 4 to 7 as C#'s. Done: 16b86abcb, 68ac91bb3, 937029595.
 
-### Task 2: Kind renames reach the parser
+### Tasks 2 and 3: Kind renames reach the parser, and every grammar regenerated with them
 
-**Files:**
-- Modify: `packages/codegen/src/bindings/module.ts` (`printBindingsModule`, `editEntries`; delete `renamesData` and the `renames` export)
-- Modify: `packages/codegen/src/dsl/verbs/rename.ts` (`applyRename`: the rename carries down to the kind's variants)
-- Modify: `packages/codegen/src/bindings/grammar-bindings.ts` (`deriveGrammarBindings`: report refused renames; `sameShapeAs`: a member's count tells two kinds apart)
-- Modify: `packages/tools/src/inventory/index.ts` (`bindingsModule`: check captures against the derivation's result)
-- Modify: `docs/glossary/bindings.md`, `docs/glossary/packages-tools-src-inventory.md` (the entries for every symbol changed)
-- Test: `packages/codegen/src/bindings/__tests__/grammar-bindings.test.ts`, `packages/codegen/src/bindings/__tests__/round-trip.test.ts`
-
-**Interfaces:**
-- Produces: the generated layer's `edits` carry `{ [baseKind]: { '.': rename(boundName) } }` for every accepted rename, and each rename carries down to the kind's variants the layer doesn't rename itself (Step 3b). `GrammarBindings.renames` stays the derivation's output. `GrammarBindings.refusedRenames: readonly { kind: string; to: string; reason: 'merge' | 'start-rule' | 'factory-inline' | 'hiddenness' }[]`, printed by the inventory report.
-
-**Ruled: a list member and a single member of one name don't merge** (the user, 2026-12-07, taking design's proposal). Until Step 3, `sameShapeAs` compares only the member names a kind supplies, not whether a member holds a list.
-- **The case** (engine-api, 2026-12-05). Typescript's statement `lexical_declaration` and the `for…in` head's `for_declaration_let_const_kind` both supply `kind`, `declarators` and the `terminator` option, so they merge under one name. But `declarators` is a list on the statement and one `for_binding` on the head.
-  - It's inert until this task, since nothing applies the generated `renames`. The `lexical_declaration → variable_declaration` rename it held before the `for_binding` commit has dropped out of them.
-  - Applied in the parser, the merge would give both kinds one name. The head's `declarators` would then read and build a list, and the builder would accept `for (let a, b of c)`, which tsc rejects (TS1091, TS1188). That's the shape the user's accessor-class grant (2026-12-05) kept out.
-  - Step 1's first test names that rename, so it can't pass while the merge stands.
-- **The ruling.** A member's count is part of what a kind supplies, so a list member and a single member of one name tell two kinds apart. A path is defined by its slots, and `x: T` and `x: T[]` are two slots, not one slot restricted. `lambda_within_for_in_clause` stays a legitimate merge: its members agree in name and count, and only its body admits less.
-- **The change, in Step 3.** `sameShapeAs` compares each supplied member's name together with whether it holds a list, read from `slotShape`, the fact `formFieldRenames` already compares when it refuses a field rename because "a form holds the slot in another shape". A routed member with no model slot holds no list. Compile-time only. Step 1 adds `it('a list member and a single member of one name keep two kinds apart')`, on two kinds that supply one member name, a list on one and a single node on the other.
-- **Not checked:** which other merges in the five grammars pair a list member with a single one. Step 3 lists every merge the change splits; each keeps its base name and is an API row, sent to brainstorm before the commit.
-
-- [ ] **Step 1: Failing tests.** In `grammar-bindings.test.ts`: `it('a derived kind rename is a rename entry in the generated layer')`, asserting the printed module holds `rename('variable_declaration')` under `lexical_declaration` and no `export const renames`; `it('a rename onto a kind another rename already gives is refused as a merge')`, on two naming claims of one path, asserting the second appears in `refusedRenames` with `reason: 'merge'` and keeps its base name. typescript's header kinds are placed claims, pinned by the `for` header branch's test, which keeps passing.
-- [ ] **Step 2:** Run them; they fail.
-- [ ] **Step 3:** Implement. `printBindingsModule` writes each accepted rename as a `rename` entry beside the patch sets; `deriveGrammarBindings` checks each rename against `applyRename`'s refusals before printing it and records the refused ones.
-- [ ] **Step 3b: A rename carries down to the kind's variants** (the user, 2026-12-15: "Cascade; a claim wins"). In `verbs/rename.ts::applyRename`, each variant of the renamed kind takes the new name followed by its own label, at every level, unless the layer renames that variant itself; a claimed variant's rename entry is that case. A carried name the grammar already has is refused as a merge, as the kind's own rename is.
-  - Failing tests first, in the rename verb's suite: `it('a rename carries down to the kind\'s unclaimed variants at every level')`, on a kind with a variant that has a variant of its own, asserting both nested names and that the old names are blank rules; `it('a variant the layer renames itself keeps that name')`; `it('a carried variant name the grammar already has is refused as a merge')`.
-  - Not checked: where a variant's parent and label are recorded for the verb to read, and whether every variant's name is its parent's followed by its label. If either fails, send brainstorm the cases before choosing a mechanism.
-- [ ] **Step 4: The start rule.** If every grammar's start rule lands in `refusedRenames` (`reason: 'start-rule'`), stop and send brainstorm the three cases and what keeping or renaming the start rule needs; the maintainer rules before Task 3. Don't work around the refusal.
-- [ ] **Step 5: Inventory in one pass.** Failing test: a capture that renames a field passes `bindings-inventory --check` without a prior regen. Make the inventory check captures against `deriveGrammarBindings`'s result, not the last generated grammar's fields. Run; it passes.
-- [ ] **Step 6:** Tests pass; `missing_docs` and `stale_docs` clean for the changed symbols; commit (pathspec).
-
-### Task 3: Every grammar regenerated with renamed kinds
-
-**Files:**
-- Modify: the generated outputs of every grammar on this branch; tests that name a kind by its base name; validators that compare a parse with a corpus tree
-- Test: `packages/tools/tests/` (the corpus comparison for a renamed kind)
-
-- [ ] **Step 1: Failing test.** A corpus entry whose expected tree names `lexical_declaration` matches a parse in which the kind is `variable_declaration`, through `baseNamesOf`.
-- [ ] **Step 2:** Make the validators' corpus comparison read kind names through `baseNamesOf`; the test passes.
-- [ ] **Step 3:** `pnpm run validate:native`, then `regen:all`. Fix tests that name a kind by its base name by naming it as the parser now does (never by loosening an assertion).
-- [ ] **Step 4:** Verify: `semmetree validate history` counts unchanged in every grammar (rows may be renamed, not moved); storage parity 0 apart; the full suite and the cargo workspace green.
-- [ ] **Step 5:** Write the public-change list: per grammar, every low-level kind name that changed, and every refused rename with its reason. Commit; send brainstorm the list and the numbers.
+The [kind names plan](2027-01-01-kind-names.md) replaces both. Its Tasks 3 and 5 hold what stood here, and the rulings of 2026-12-07 (a list and a single value are two shapes) and 2026-12-15 (a rename carries down to the variants, and a claim wins) are in it.
 
 ### Task 4: The seed report
 

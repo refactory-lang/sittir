@@ -337,7 +337,7 @@
 (union_type) @type.expression.binary.logical.or
 (union_type (_) @types)
 (constrained_type) @type.constrained
-(member_type) @identifier.qualified
+(member_type) @identifier.qualified.TypePath
 (member_type base_type: (_) @qualifier)
 (splat_type) @type.element.splat
 (splat_type type: (_) @type)
@@ -385,7 +385,7 @@
 
 ; ── identifier ─────────────────────────────────────────────────────────────────
 (identifier) @identifier.simple
-((dotted_name) @identifier.dotted (#set! default))
+(dotted_name) @identifier.dotted.Path
 
 ; none: Python's modifiers are `async` and `lazy` (members) and decorators (attributes)
 

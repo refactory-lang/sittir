@@ -20,11 +20,13 @@ import type {
 	FoldGiven,
 	FoldBuilt,
 	NameTextHeld,
-	NamesHeld,
+	NamesBuilt,
 	NamesInParts,
 	LeafLiteral,
 	NamesFromText,
+	NameWordsAt,
 	NoMoreNames,
+	RefuseNames,
 	SeveralNames,
 	SpreadNames
 } from '@semmetree/types';
@@ -11165,20 +11167,23 @@ export function coerceToIdentifier(input: T.Identifier.Loose): ReturnType<typeof
 }
 
 export function coerceNamesToIdentifier<A extends SeveralNames<T.Identifier.Loose>>(
-	...names: A
-): FoldBuilt<
-	NamesHeld<A, 'qualifier', 'name', TSKindId.QualifiedIdentifier, T.FoldFacts>,
-	TSKindId.QualifiedIdentifier,
-	T.FoldFacts
->;
+	...names: A &
+		RefuseNames<A, NameWordsAt<T.QualifiedIdentifier, 'qualifier'>, NameWordsAt<T.QualifiedIdentifier, 'name'>>
+): NamesBuilt<A, T.QualifiedIdentifier.Bound, 'qualifier', 'name', TSKindId.QualifiedIdentifier, T.FoldFacts>;
 
 export function coerceNamesToIdentifier<A extends NamesFromText<T.Identifier.Loose>>(
-	...names: A & SpreadNames<A>
+	...names: A &
+		SpreadNames<A> &
+		RefuseNames<A, NameWordsAt<T.QualifiedIdentifier, 'qualifier'>, NameWordsAt<T.QualifiedIdentifier, 'name'>>
 ): ReturnType<typeof F.buildIdentifier> | T.QualifiedIdentifier.Bound;
 
 export function coerceNamesToIdentifier<const W extends string>(
 	text: W,
-	...none: NoMoreNames<never>[]
+	...none: NoMoreNames<
+		never,
+		NameWordsAt<T.QualifiedIdentifier, 'qualifier'>,
+		NameWordsAt<T.QualifiedIdentifier, 'name'>
+	>[]
 ): LeafLiteral<T.Identifier.Bound['$type'], W>;
 
 export function coerceNamesToIdentifier(

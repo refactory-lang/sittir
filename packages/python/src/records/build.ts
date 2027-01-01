@@ -6824,7 +6824,7 @@ export type FluentKindMap = {
 
 export const builtViews: BuiltViews = Object.freeze({
 	words: Object.freeze({
-		73: 3,
+		74: 3,
 		91: 5,
 		92: 4,
 		93: 5,
@@ -6847,115 +6847,113 @@ export const builtViews: BuiltViews = Object.freeze({
 		111: 3,
 		125: 4,
 		128: 4,
-		134: 3,
 		136: 3,
-		137: 4,
 		138: 3,
 		139: 4,
 		140: 3,
-		141: 5,
+		141: 4,
 		142: 3,
-		143: 4,
-		145: 3,
-		146: 3,
-		147: 4,
+		143: 5,
+		144: 3,
+		145: 4,
+		147: 3,
 		148: 3,
 		149: 4,
 		150: 3,
-		151: 3,
+		151: 4,
 		152: 3,
-		153: 4,
-		157: 5,
-		158: 5,
-		159: 3,
-		160: 4,
+		153: 3,
+		154: 3,
+		155: 4,
+		159: 5,
+		160: 5,
 		161: 3,
-		162: 5,
-		163: 7,
+		162: 4,
+		163: 3,
 		164: 5,
-		165: 6,
+		165: 7,
 		166: 5,
-		167: 3,
+		167: 6,
 		168: 5,
-		170: 3,
-		171: 8,
+		169: 3,
+		170: 5,
 		172: 3,
-		173: 3,
+		173: 8,
 		174: 3,
 		175: 3,
 		176: 3,
 		177: 3,
-		178: 5,
-		179: 5,
-		180: 6,
-		181: 3,
-		182: 3,
+		178: 3,
+		179: 3,
+		180: 5,
+		181: 5,
+		182: 6,
 		183: 3,
-		184: 4,
-		186: 3,
-		187: 3,
-		188: 4,
+		184: 3,
+		185: 3,
+		186: 4,
+		188: 3,
 		189: 3,
-		190: 3,
-		191: 4,
+		190: 4,
+		191: 3,
 		192: 3,
-		193: 3,
-		194: 4,
-		195: 4,
+		193: 4,
+		194: 3,
+		195: 3,
 		196: 4,
-		197: 6,
-		198: 3,
-		199: 3,
-		202: 3,
-		203: 3,
-		204: 4,
-		205: 5,
-		206: 3,
-		207: 3,
-		208: 4,
-		211: 3,
-		212: 5,
-		213: 5,
-		214: 4,
-		217: 4,
-		218: 4,
-		220: 5,
-		221: 3,
+		197: 4,
+		198: 4,
+		199: 6,
+		200: 3,
+		201: 3,
+		204: 3,
+		205: 3,
+		206: 4,
+		207: 5,
+		208: 3,
+		209: 3,
+		210: 4,
+		213: 3,
+		214: 5,
+		215: 5,
+		216: 4,
+		219: 4,
+		220: 4,
+		222: 5,
 		223: 3,
-		224: 4,
-		225: 4,
-		226: 5,
+		225: 3,
+		226: 4,
 		227: 4,
-		228: 4,
-		229: 3,
-		230: 3,
-		231: 4,
+		228: 5,
+		229: 4,
+		230: 4,
+		231: 3,
 		232: 3,
 		233: 4,
-		234: 4,
+		234: 3,
 		235: 4,
-		236: 3,
-		237: 3,
+		236: 4,
+		237: 4,
 		238: 3,
 		239: 3,
-		240: 4,
-		241: 4,
+		240: 3,
+		241: 3,
 		242: 4,
 		243: 4,
 		244: 4,
-		245: 3,
-		246: 3,
-		247: 5,
+		245: 4,
+		246: 4,
+		247: 3,
 		248: 3,
 		249: 5,
 		250: 3,
 		251: 5,
 		252: 3,
-		253: 6,
-		257: 3,
-		260: 3,
-		263: 3,
-		264: 3,
+		253: 5,
+		254: 3,
+		255: 6,
+		259: 3,
+		262: 3,
 		265: 3,
 		266: 3,
 		267: 3,
@@ -6963,55 +6961,57 @@ export const builtViews: BuiltViews = Object.freeze({
 		269: 3,
 		270: 3,
 		271: 3,
-		277: 3,
-		278: 3,
+		272: 3,
+		273: 3,
 		279: 3,
+		280: 3,
 		281: 3,
-		282: 3,
 		283: 3,
 		284: 3,
-		285: 4,
+		285: 3,
 		286: 3,
+		287: 4,
 		288: 3,
-		289: 3,
-		295: 3,
-		296: 4,
+		290: 3,
+		291: 3,
 		297: 3,
-		298: 3,
+		298: 4,
 		299: 3,
-		302: 4,
-		303: 4,
-		304: 5,
-		305: 3,
-		306: 3,
+		300: 3,
+		301: 3,
+		304: 4,
+		305: 4,
+		306: 5,
 		307: 3,
 		308: 3,
 		309: 3,
-		310: 2,
-		311: 4,
-		312: 4,
-		313: 3,
-		321: 3,
-		322: 3,
+		310: 3,
+		311: 3,
+		312: 2,
+		313: 4,
+		314: 4,
+		315: 3,
 		323: 3,
-		326: 3,
-		327: 4,
+		324: 3,
+		325: 3,
 		328: 3,
-		329: 3,
-		331: 5,
-		332: 4,
-		333: 4,
-		334: 3,
-		335: 7,
-		337: 3,
-		338: 3,
-		339: 4,
-		378: 3,
-		379: 6,
-		380: 8
+		329: 4,
+		330: 3,
+		331: 3,
+		333: 5,
+		334: 4,
+		335: 4,
+		336: 3,
+		337: 7,
+		339: 3,
+		340: 3,
+		341: 4,
+		380: 3,
+		381: 6,
+		382: 8
 	}),
 	places: Object.freeze({
-		73: [[2, false, '_content']],
+		74: [[2, false, '_content']],
 		91: [
 			[2, false, '_radix_prefix'],
 			[3, false, '_content'],
@@ -7090,101 +7090,101 @@ export const builtViews: BuiltViews = Object.freeze({
 			[2, false, '_content'],
 			[3, false, '_quote']
 		],
-		134: [[2, true, '_statements']],
-		136: [[2, false, '_statements']],
-		137: [
+		136: [[2, true, '_statements']],
+		138: [[2, false, '_statements']],
+		139: [
 			[2, 0, '_lazy'],
 			[3, false, '_names']
 		],
-		138: [[2]],
-		139: [
+		140: [[2]],
+		141: [
 			[2, false, '_level'],
 			[3, false, '_module']
 		],
-		140: [[2, false, '_content']],
-		141: [
+		142: [[2, false, '_content']],
+		143: [
 			[2, 0, '_lazy'],
 			[3, false, '_module'],
 			[4, false, '_content']
 		],
-		142: [
+		144: [
 			[2, true, '_name'],
 			['side', true, false]
 		],
-		143: [
+		145: [
 			[2, false, '_export'],
 			[3, false, '_name']
 		],
-		145: [[2, false, '_content']],
-		146: [[2, false, '_expression']],
-		147: [
+		147: [[2, false, '_content']],
+		148: [[2, false, '_expression']],
+		149: [
 			[2, false, '_condition'],
 			[3, false, '_message']
 		],
-		148: [[2, false, '_content']],
-		149: [
+		150: [[2, false, '_content']],
+		151: [
 			[2, false, '_left'],
 			[3, false, '_right']
 		],
-		150: [[2, false, '_identifier']],
-		151: [[2, false, '_expressions']],
-		152: [[2, false, '_expressions']],
-		153: [
+		152: [[2, false, '_identifier']],
+		153: [[2, false, '_expressions']],
+		154: [[2, false, '_expressions']],
+		155: [
 			[2, false, '_expressions'],
 			[3, false, '_cause']
 		],
-		157: [
+		159: [
 			[2, false, '_condition'],
 			[3, false, '_consequence'],
 			[4, false, '_alternative']
 		],
-		158: [
-			[2, false, '_condition'],
-			[3, false, '_consequence'],
-			[4, false, '_alternative']
-		],
-		159: [[2, false, '_body']],
 		160: [
+			[2, false, '_condition'],
+			[3, false, '_consequence'],
+			[4, false, '_alternative']
+		],
+		161: [[2, false, '_body']],
+		162: [
 			[2, false, '_subject'],
 			[3, false, '_body']
 		],
-		161: [[2, true, '_alternative']],
-		162: [
+		163: [[2, true, '_alternative']],
+		164: [
 			[2, false, '_pattern'],
 			[3, false, '_guard'],
 			[4, false, '_body']
 		],
-		163: [
+		165: [
 			[2, 0, '_async'],
 			[3, false, '_target'],
 			[4, false, '_iterable'],
 			[5, false, '_body'],
 			[6, false, '_alternative']
 		],
-		164: [
+		166: [
 			[2, false, '_condition'],
 			[3, false, '_body'],
 			[4, false, '_alternative']
 		],
-		165: [
+		167: [
 			[2, false, '_body'],
 			[3, true, '_handlers'],
 			[4, false, '_else_clause'],
 			[5, false, '_finally_clause']
 		],
-		166: [
+		168: [
 			[2, 0, '_group'],
 			[3, false, '_exception'],
 			[4, false, '_body']
 		],
-		167: [[2, false, '_body']],
-		168: [
+		169: [[2, false, '_body']],
+		170: [
 			[2, 0, '_async'],
 			[3, false, '_resources'],
 			[4, false, '_body']
 		],
-		170: [[2, false, '_value']],
-		171: [
+		172: [[2, false, '_value']],
+		173: [
 			[2, 0, '_async'],
 			[3, false, '_name'],
 			[4, false, '_type_parameters'],
@@ -7192,183 +7192,175 @@ export const builtViews: BuiltViews = Object.freeze({
 			[6, false, '_return_type'],
 			[7, false, '_body']
 		],
-		172: [[2, false, '_elements']],
-		173: [[2, false, '_parameters_elements']],
-		174: [[2, false, '_expression']],
-		175: [[2, false, '_expression']],
-		176: [[2, true, '_names']],
-		177: [[2, true, '_names']],
-		178: [
+		174: [[2, false, '_elements']],
+		175: [[2, false, '_parameters_elements']],
+		176: [[2, false, '_expression']],
+		177: [[2, false, '_expression']],
+		178: [[2, true, '_names']],
+		179: [[2, true, '_names']],
+		180: [
 			[2, false, '_code'],
 			[3, false, '_globals'],
 			[4, false, '_locals']
 		],
-		179: [
+		181: [
 			[2, false, '_name'],
 			[3, false, '_type_parameters'],
 			[4, false, '_value']
 		],
-		180: [
+		182: [
 			[2, false, '_name'],
 			[3, false, '_type_parameters'],
 			[4, false, '_bases'],
 			[5, false, '_body']
 		],
-		181: [[2, false, '_types']],
-		182: [[2, false, '_expression']],
-		183: [[2, false, '_arguments']],
-		184: [
+		183: [[2, false, '_types']],
+		184: [[2, false, '_expression']],
+		185: [[2, false, '_arguments']],
+		186: [
 			[2, true, '_decorators'],
 			[3, false, '_definition']
 		],
-		186: [[2, true, '_statements']],
-		187: [
+		188: [[2, true, '_statements']],
+		189: [
 			[2, true, '_elements'],
 			['side', true, false]
 		],
-		188: [
+		190: [
 			[2, false, '_qualifier'],
 			[3, false, '_name']
 		],
-		189: [[2, false, '_content']],
-		190: [[2, false, '_content']],
-		191: [
+		191: [[2, false, '_content']],
+		192: [[2, false, '_content']],
+		193: [
 			[2, false, '_case_pattern'],
 			[3, false, '_identifier']
 		],
-		192: [[2, true, '_patterns']],
-		193: [[2, false, '_elements']],
-		194: [
+		194: [[2, true, '_patterns']],
+		195: [[2, false, '_elements']],
+		196: [
 			[2, false, '_key'],
 			[3, false, '_value']
 		],
-		195: [
+		197: [
 			[2, false, '_member'],
 			[3, false, '_pattern']
 		],
-		196: [
+		198: [
 			[2, false, '_type'],
 			[3, false, '_arguments']
 		],
-		197: [
+		199: [
 			[2, 0, '_negative'],
 			[3, false, '_left'],
 			[4, false, '_operator'],
 			[5, false, '_right']
 		],
-		198: [
+		200: [
 			[2, true, '_item'],
 			['side', true, false]
 		],
-		199: [
+		201: [
 			[2, true, '_item'],
 			['side', true, false]
 		],
-		202: [[2, false, '_elements']],
-		203: [[2, false, '_elements']],
-		204: [
+		204: [[2, false, '_elements']],
+		205: [[2, false, '_elements']],
+		206: [
 			[2, false, '_name'],
 			[3, false, '_default']
 		],
-		205: [
+		207: [
 			[2, false, '_name'],
 			[3, false, '_type'],
 			[4, false, '_default']
 		],
-		206: [[2, false, '_pattern']],
-		207: [[2, false, '_pattern']],
-		208: [
+		208: [[2, false, '_pattern']],
+		209: [[2, false, '_pattern']],
+		210: [
 			[2, false, '_expression'],
 			[3, false, '_alias']
 		],
-		211: [[2, false, '_argument']],
-		212: [
-			[2, false, '_left'],
-			[3, false, '_operator'],
-			[4, false, '_right']
-		],
-		213: [
-			[2, false, '_left'],
-			[3, false, '_operator'],
-			[4, false, '_right']
-		],
+		213: [[2, false, '_argument']],
 		214: [
+			[2, false, '_left'],
+			[3, false, '_operator'],
+			[4, false, '_right']
+		],
+		215: [
+			[2, false, '_left'],
+			[3, false, '_operator'],
+			[4, false, '_right']
+		],
+		216: [
 			[2, false, '_operator'],
 			[3, false, '_argument']
 		],
-		217: [
+		219: [
 			[2, false, '_left'],
 			[3, true, '_comparators']
 		],
-		218: [
+		220: [
 			[2, false, '_parameters'],
 			[3, false, '_body']
 		],
-		220: [
+		222: [
 			[2, false, '_left'],
 			[3, false, '_operator'],
 			[4, false, '_right']
 		],
-		221: [
+		223: [
 			[2, true, '_elements'],
 			['side', true, false]
 		],
-		223: [[2, false, '_content']],
-		224: [
+		225: [[2, false, '_content']],
+		226: [
 			[2, false, '_object'],
 			[3, false, '_property']
 		],
-		225: [
+		227: [
 			[2, false, '_object'],
 			[3, false, '_index']
 		],
-		226: [
+		228: [
 			[2, false, '_start'],
 			[3, false, '_stop'],
 			[4, false, '_step']
 		],
-		227: [
+		229: [
 			[2, false, '_callee'],
 			[3, false, '_arguments']
 		],
-		228: [
+		230: [
 			[2, false, '_name'],
 			[3, false, '_type']
 		],
-		229: [[2, false, '_content']],
-		230: [[2, false, '_type']],
-		231: [
+		231: [[2, false, '_content']],
+		232: [[2, false, '_type']],
+		233: [
 			[2, false, '_type'],
 			[3, false, '_type_parameter']
 		],
-		232: [[2, true, '_types']],
-		233: [
+		234: [[2, true, '_types']],
+		235: [
 			[2, false, '_base_type'],
 			[3, false, '_constraint']
 		],
-		234: [
+		236: [
 			[2, false, '_qualifier'],
 			[3, false, '_name']
 		],
-		235: [
+		237: [
 			[2, false, '_parameter'],
 			[3, false, '_value']
 		],
-		236: [[2, false, '_elements']],
-		237: [[2, false, '_elements']],
 		238: [[2, false, '_elements']],
 		239: [[2, false, '_elements']],
-		240: [
+		240: [[2, false, '_elements']],
+		241: [[2, false, '_elements']],
+		242: [
 			[2, false, '_key'],
 			[3, false, '_value']
-		],
-		241: [
-			[2, false, '_body'],
-			[3, false, '_clauses']
-		],
-		242: [
-			[2, false, '_body'],
-			[3, false, '_clauses']
 		],
 		243: [
 			[2, false, '_body'],
@@ -7378,45 +7370,45 @@ export const builtViews: BuiltViews = Object.freeze({
 			[2, false, '_body'],
 			[3, false, '_clauses']
 		],
-		245: [[2, false, '_expression']],
+		245: [
+			[2, false, '_body'],
+			[3, false, '_clauses']
+		],
 		246: [
+			[2, false, '_body'],
+			[3, false, '_clauses']
+		],
+		247: [[2, false, '_expression']],
+		248: [
 			[2, true, '_item'],
 			['side', true, false]
 		],
-		247: [
+		249: [
 			[2, 0, '_async'],
 			[3, false, '_target'],
 			[4, false, '_iterable']
 		],
-		248: [[2, false, '_condition']],
-		249: [
+		250: [[2, false, '_condition']],
+		251: [
 			[2, false, '_consequence'],
 			[3, false, '_condition'],
 			[4, false, '_alternative']
 		],
-		250: [[2, true, '_string']],
-		251: [
+		252: [[2, true, '_string']],
+		253: [
 			[2, false, '_string_start'],
 			[3, true, '_content'],
 			[4, false, '_string_end']
 		],
-		252: [[2, true, '_elements']],
-		253: [
+		254: [[2, true, '_elements']],
+		255: [
 			[3, false, '_expression'],
 			[2, 0, '_debug'],
 			[4, false, '_conversion'],
 			[5, false, '_format_spec']
 		],
-		257: [[2, true, '_elements']],
-		260: [[2, false, '_expression']],
-		263: [
-			[2, true, '_item'],
-			['side', true, false]
-		],
-		264: [
-			[2, true, '_item'],
-			['side', true, false]
-		],
+		259: [[2, true, '_elements']],
+		262: [[2, false, '_expression']],
 		265: [
 			[2, true, '_item'],
 			['side', true, false]
@@ -7434,28 +7426,28 @@ export const builtViews: BuiltViews = Object.freeze({
 			['side', true, false]
 		],
 		269: [
-			[2, true, '_elements'],
+			[2, true, '_item'],
 			['side', true, false]
 		],
 		270: [
 			[2, true, '_item'],
 			['side', true, false]
 		],
-		271: [[2, false, '_expression']],
-		277: [[2, false, '_items']],
-		278: [
+		271: [
+			[2, true, '_elements'],
+			['side', true, false]
+		],
+		272: [
 			[2, true, '_item'],
 			['side', true, false]
 		],
-		279: [
+		273: [[2, false, '_expression']],
+		279: [[2, false, '_items']],
+		280: [
 			[2, true, '_item'],
 			['side', true, false]
 		],
 		281: [
-			[2, true, '_item'],
-			['side', true, false]
-		],
-		282: [
 			[2, true, '_item'],
 			['side', true, false]
 		],
@@ -7468,105 +7460,113 @@ export const builtViews: BuiltViews = Object.freeze({
 			['side', true, false]
 		],
 		285: [
-			[2, false, '_chevron'],
-			[3, false, '_arguments']
-		],
-		286: [[2, false, '_arguments']],
-		288: [
 			[2, true, '_item'],
 			['side', true, false]
 		],
-		289: [[2, true, '_content']],
-		295: [[2, false, '_value']],
-		296: [
+		286: [
+			[2, true, '_item'],
+			['side', true, false]
+		],
+		287: [
+			[2, false, '_chevron'],
+			[3, false, '_arguments']
+		],
+		288: [[2, false, '_arguments']],
+		290: [
+			[2, true, '_item'],
+			['side', true, false]
+		],
+		291: [[2, true, '_content']],
+		297: [[2, false, '_value']],
+		298: [
 			[2, false, '_value'],
 			[3, false, '_alias']
 		],
-		297: [[2, true, '_value']],
-		298: [[2, false, '_content']],
-		299: [[2, false, '_import_list']],
-		302: [
+		299: [[2, true, '_value']],
+		300: [[2, false, '_content']],
+		301: [[2, false, '_import_list']],
+		304: [
 			[2, false, '_name'],
 			[3, false, '_value']
 		],
-		303: [
+		305: [
 			[2, false, '_name'],
 			[3, false, '_type']
 		],
-		304: [
+		306: [
 			[2, false, '_name'],
 			[3, false, '_type'],
 			[4, false, '_value']
 		],
-		305: [
+		307: [
 			[2, true, '_elements'],
 			['side', true, false]
 		],
-		306: [
+		308: [
 			[2, true, '_item'],
 			['side', true, false]
 		],
-		307: [[2, false, '_with_items']],
-		308: [[2, false, '_statements']],
-		309: [[2, false, '_block']],
-		310: [],
-		311: [
+		309: [[2, false, '_with_items']],
+		310: [[2, false, '_statements']],
+		311: [[2, false, '_block']],
+		312: [],
+		313: [
 			[2, false, '_module'],
 			[3, false, '_name']
 		],
-		312: [
+		314: [
 			[2, false, '_operators'],
 			[3, false, '_primary_expression']
 		],
-		313: [[2, false, '_expression']],
-		321: [[2, false, '_elements']],
-		322: [[2, false, '_elements']],
-		323: [[2, false, '_pattern']],
-		326: [[2, false, '_path']],
-		327: [
+		315: [[2, false, '_expression']],
+		323: [[2, false, '_elements']],
+		324: [[2, false, '_elements']],
+		325: [[2, false, '_pattern']],
+		328: [[2, false, '_path']],
+		329: [
 			[2, false, '_path'],
 			[3, false, '_arguments']
 		],
-		328: [[2, false, '_expression']],
-		329: [
+		330: [[2, false, '_expression']],
+		331: [
 			[2, true, '_name'],
 			['side', true, false]
 		],
-		331: [
+		333: [
 			[2, false, '_name'],
 			[3, false, '_bounds'],
 			[4, false, '_default']
 		],
-		332: [
+		334: [
 			[2, false, '_name'],
 			[3, false, '_default']
 		],
-		333: [
-			[2, false, '_name'],
-			[3, false, '_default']
-		],
-		334: [[2, false, '_pattern']],
 		335: [
+			[2, false, '_name'],
+			[3, false, '_default']
+		],
+		336: [[2, false, '_pattern']],
+		337: [
 			[2, 0, '_async'],
 			[3, false, '_type_parameters'],
 			[4, false, '_parameters'],
 			[5, false, '_return_type'],
 			[6, false, '_body']
 		],
-		337: [[2, true, '_statements']],
-		338: [[2, false, '_block_class_declaration']],
-		339: [
+		339: [[2, true, '_statements']],
+		340: [[2, false, '_block_class_declaration']],
+		341: [
 			[2, true, '_decorators'],
 			[3, false, '_definition']
 		],
-		378: [[2, false, '_content']],
-		379: [
+		380: [[2, false, '_content']],
+		381: [
 			[3, false, '_expression'],
 			[2, 0, '_debug'],
 			[4, false, '_conversion'],
 			[5, false, '_format_spec']
 		],
-		380: [
+		382: [
 			[2, 0, '_async'],
 			[3, false, '_name'],
 			[4, false, '_type_parameters'],
@@ -7577,8 +7577,8 @@ export const builtViews: BuiltViews = Object.freeze({
 	} as const),
 	leaves: Object.freeze({
 		1: leafIdentifier,
-		65: leafFormatSpecifierText,
-		66: leafTypeConversion,
+		66: leafFormatSpecifierText,
+		67: leafTypeConversion,
 		101: leafIntegerDecimalPlain,
 		112: leafLineContinuationNewline,
 		126: leafStringFragment,

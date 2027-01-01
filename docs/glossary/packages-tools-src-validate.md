@@ -2114,7 +2114,7 @@ A grammar's misfits (`misfitsOf`) under its package tsconfig, read from its comm
 
 ### `packages/tools/src/portable/input-census.ts::inputCensus`
 
-What a language's portable build functions build, compared with what their types take, over inputs made from the language's own corpus. The corpus is read node by node, and each path keeps its shortest read of each shape. A build function gets each of those reads, only its path, its path with a `$value` of each type, a bare value of each type in place of the structure, and the read again with one thing changed: a slot left out, a text, a number or a boolean in a slot, a list emptied, doubled or given for one value, and one value given as a list of none, one and two, a structure without its `$path`, the bare value of one that has it. With `everyRead` it also gets one read of every path in every slot. A read its function can't build is tried as it is and not changed, since every change would fail for the same reason.
+What a language's portable build functions build, compared with what their types take, over inputs made from the language's own corpus. The corpus is read node by node, and each path keeps its shortest read of each shape. A build function gets each of those reads, only its path, its path with a `$value` of each type, a bare value of each type in place of the structure, and the read again with one thing changed: a slot left out, a text, a number or a boolean in a slot, a list emptied, doubled or given for one value, and one value given as a list of none, one and two, a structure without its `$path`, the bare value of one that has it. A name in a read, or in a structure one or more levels down, is replaced by a reserved word: once for each path and slot with the first word the build refuses there and with every one it takes. A name, and any other leaf that has a builder, is also replaced by the node that builder returns. With `everyRead` it also gets one read of every path in every slot, and with `everyWord` every word at every such name. A read its function can't build is tried as it is and not changed, since every change would fail for the same reason.
 
 The build judges by building. The type judges by one type-check of a file with a call per input: a call with an error is refused. An input that both take or both refuse is only counted; the others are `onlyType`, which would fail or write wrong code when run, and `onlyBuild`, which a caller could not write. A function no corpus source reads as (`unread`) is tried only with its path and the bare values.
 
@@ -2128,7 +2128,7 @@ One input that only one side takes: the path and slot it was changed at, what wa
 
 ### `packages/tools/src/portable/input-census.ts::InputExceptions`
 
-What `packages/tools/portable-input-exceptions.json` holds for a grammar: the differences between the type and the build by their reason, those found only with every read in every slot (`everyRead`), and the build functions no corpus source reads as. A difference names the path and slot, how the input differs, and what came out: the build's refusal, or the text it built. Another defect at the same place is so a new difference. The list can only shrink. A new difference is a type or a build to correct, and it goes on the list only when it can't be, with its reason.
+What `packages/tools/portable-input-exceptions.json` holds for a grammar: the differences between the type and the build by their reason, those found only with every read in every slot (`everyRead`) or every word at every name (`everyWord`), and the build functions no corpus source reads as. A difference names the path and slot, how the input differs, and what came out: the build's refusal, or the text it built. Another defect at the same place is so a new difference. The list can only shrink. A new difference is a type or a build to correct, and it goes on the list only when it can't be, with its reason.
 
 ### `packages/tools/src/portable/input-census.ts::inputExceptions`
 
@@ -2136,15 +2136,15 @@ The exceptions of every grammar with a portable build, read from their file.
 
 ### `packages/tools/src/portable/input-census.ts::censusChanges`
 
-How a census differs from the exceptions listed for it, one line each: a difference that isn't listed, with its input and the refusal; a listed one that no longer shows; a build function that lost its reads or gained some. Empty when they agree. A difference counts once per path and slot, change and outcome, however many inputs show it, so a new corpus entry adds a line only where it shows something new. With `everyRead` the exceptions found only that way are expected too.
+How a census differs from the exceptions listed for it, one line each: a difference that isn't listed, with its input and the refusal; a listed one that no longer shows; a build function that lost its reads or gained some. Empty when they agree. A difference counts once per path and slot, change and outcome, however many inputs show it, so a new corpus entry adds a line only where it shows something new. The exceptions found only with `everyRead` or `everyWord` are expected too when they are given.
 
 ### `packages/tools/src/portable/input-census.ts::PortableInputCensusOptions`
 
-The census command's options: the grammars (every one with exceptions listed by default), whether to put every read in every slot, and whether to print every row as JSON.
+The census command's options: the grammars (every one with exceptions listed by default), whether to put every read in every slot or every word at every name, and whether to print every row as JSON.
 
 ### `packages/tools/src/portable/input-census.ts::run`
 
-The census command: prints a line of counts per grammar and the changes against the exceptions, and returns 1 when there are any. With `everyRead` a grammar takes up to a minute and 2 GB, which is why the test runs without it.
+The census command: prints a line of counts per grammar and the changes against the exceptions, and returns 1 when there are any. With `everyRead` a grammar takes up to a minute and 2 GB, and `everyWord` doubles the inputs, which is why the test runs without them.
 
 ### `packages/tools/src/validate/encode-stack.ts::heightKinds`
 
