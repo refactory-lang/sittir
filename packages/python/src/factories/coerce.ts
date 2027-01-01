@@ -23,6 +23,7 @@ import type {
 	NamesBuilt,
 	LeafLiteral,
 	NamesFromText,
+	NamedWords,
 	NameWordsAt,
 	NoMoreNames,
 	RefuseNames,
@@ -9902,7 +9903,12 @@ export function coerceNamesToIdentifier<A extends SeveralNames<T.Identifier.Loos
 export function coerceNamesToIdentifier<A extends NamesFromText<T.Identifier.Loose>>(
 	...names: A &
 		SpreadNames<A> &
-		RefuseNames<A, NameWordsAt<T.DottedName, 'qualifier'>, NameWordsAt<T.DottedName, 'name'>>
+		RefuseNames<
+			A,
+			NameWordsAt<T.DottedName, 'qualifier'>,
+			NameWordsAt<T.DottedName, 'name'>,
+			NamedWords<F._ReservedWord_buildIdentifier>
+		>
 ): ReturnType<typeof F.buildIdentifier> | T.DottedName.Bound;
 
 export function coerceNamesToIdentifier<const W extends string>(

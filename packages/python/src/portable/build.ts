@@ -97136,7 +97136,8 @@ function identifier<A extends NamesFromText<identifier$Name>>(
 		RefuseNames<
 			A,
 			PathWords<PythonMap, 'identifier.qualified', 'qualifier'>,
-			PathWords<PythonMap, 'identifier.qualified', 'name'>
+			PathWords<PythonMap, 'identifier.qualified', 'name'>,
+			PathWords<PythonMap, 'identifier.simple', '$value'>
 		>
 ): ReturnType<typeof identifier_simple> | ReturnType<typeof identifier_qualified>;
 function identifier<const I>(

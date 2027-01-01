@@ -594,17 +594,27 @@ export type SpreadNames<A extends readonly unknown[]> = [A['length']] extends [1
  */
 export type NameWordsAt<N, Key> = ShadowedTextsAt<N, Key> | RefusedWordsAt<N, Key>;
 
+/**
+ * A list of words as a slot refuses them: of a text and of a leaf node.
+ *
+ * @typeParam Words - the words, or `never` where none is refused.
+ */
+export type NamedWords<Words> = [Words] extends [never] ? never : RefusesWords<Words & string> | ShadowsTexts<Words & string>;
+
 type NameSlots<A, First, Rest> = { readonly [I in keyof A]: I extends '0' ? First : Rest };
 
 /**
  * What a call of a builder of names intersects its arguments `A` with to refuse a reserved word in any place: `unknown` where no name is one,
- * and a text that isn't known is none. The first name stands in the qualified name's left slot, and each later one in its right slot.
+ * and a text that isn't known is none. The first name stands in the qualified name's left slot, and each later one in its right slot. A spread
+ * that may be one name alone is checked as that.
  *
  * @typeParam A - the arguments as inferred.
- * @typeParam First - the words the first name's slot refuses.
+ * @typeParam First - the words the first of several names refuses.
  * @typeParam Rest - the words the later names' slot refuses.
+ * @typeParam Alone - the words a name on its own refuses.
  */
-export type RefuseNames<A extends readonly unknown[], First, Rest> = RefuseUndeclared<A, NameSlots<A, First, Rest>>;
+export type RefuseNames<A extends readonly unknown[], First, Rest, Alone = never> = RefuseUndeclared<Exclude<A, readonly [unknown]>, NameSlots<A, First, Rest>> &
+	RefuseUndeclared<Extract<A, readonly [unknown]>, readonly [Alone]>;
 
 declare const reservedNames: unique symbol;
 
@@ -631,7 +641,7 @@ export interface NoMoreNames<Words extends string = never, First = never, Rest =
  */
 export type NameArgs<Name, Most extends number = number, Words extends string = never, First = never, Rest = never> = [text: string, ...none: NoMoreNames<Words, First, Rest>[]] | SeveralNames<Name, Most> | NamesFromText<Name, Most>;
 
-type NamesIn<Text extends string, Mark extends string> = Text extends `${infer First}${Mark}${infer Rest}` ? [First, ...NamesIn<Rest, Mark>] : [Text];
+type NamesIn<Text extends string, Mark extends string, Names extends readonly string[] = []> = Text extends `${infer First}${Mark}${infer Rest}` ? NamesIn<Rest, Mark, [...Names, First]> : [...Names, Text];
 
 type UnreadName<I, Mark extends string> = I extends string ? (IsPattern<I> extends true ? I : I extends `${Mark}${string}` ? I : never) : never;
 

@@ -180111,7 +180111,8 @@ function identifier<A extends NamesFromText<identifier$Name>>(
 		RefuseNames<
 			A,
 			PathWords<TypeScriptMap, 'identifier.qualified', 'qualifier'>,
-			PathWords<TypeScriptMap, 'identifier.qualified', 'name'>
+			PathWords<TypeScriptMap, 'identifier.qualified', 'name'>,
+			PathWords<TypeScriptMap, 'identifier.simple', '$value'>
 		>
 ): ReturnType<typeof identifier_simple> | ReturnType<typeof identifier_qualified>;
 function identifier<const I>(

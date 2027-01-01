@@ -85408,7 +85408,8 @@ function identifier<A extends NamesFromText<identifier$Name, 2>>(
 		RefuseNames<
 			A,
 			PathWords<GoMap, 'identifier.qualified', 'qualifier'>,
-			PathWords<GoMap, 'identifier.qualified', 'name'>
+			PathWords<GoMap, 'identifier.qualified', 'name'>,
+			PathWords<GoMap, 'identifier.simple', '$value'>
 		>
 ): ReturnType<typeof identifier_simple> | ReturnType<typeof identifier_qualified>;
 function identifier<const I>(

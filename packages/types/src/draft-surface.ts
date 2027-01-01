@@ -1,6 +1,6 @@
 import type { ArgsOf } from './index.ts';
 import type { GrammarTriviaEntry, TriviaItem } from './core-types.ts';
-import type { Admit, NamesFromText, NodeMarker, NoMoreNames, RefuseNames, Seat, SpreadNames } from './node-surface.ts';
+import type { Admit, NamedWords, NamesFromText, NodeMarker, NoMoreNames, RefuseNames, Seat, SpreadNames } from './node-surface.ts';
 import type { ClearedBy, FlatHint, FlatKeyNames, FlatOf, IntersectionOf, IsBroadNumber, ListViewHint, SlotHintsOf, SlotInput, SlotOptional, SlotRest } from './slot-hints.ts';
 
 declare const DraftMember: unique symbol;
@@ -43,7 +43,7 @@ type AfterOneName<Args> = Args extends readonly [string, ...infer None] ? (numbe
 
 interface NamesSeat<Names extends readonly unknown[], Spread extends readonly unknown[], Words, First, Rest, One, Several> {
 	<A extends Names>(...names: A & RefuseNames<A, First, Rest>): DraftNodeOf<Several>;
-	<A extends Spread>(...names: A & SpreadNames<A> & RefuseNames<A, First, Rest>): DraftNodeOf<One | Several>;
+	<A extends Spread>(...names: A & SpreadNames<A> & RefuseNames<A, First, Rest, NamedWords<Words>>): DraftNodeOf<One | Several>;
 	<const W extends string>(text: W extends string ? ([W] extends [Words] ? never : W) : never, ...none: NoMoreNames[]): DraftNodeOf<One>;
 }
 

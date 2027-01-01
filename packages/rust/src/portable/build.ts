@@ -214672,7 +214672,8 @@ function identifier<A extends NamesFromText<identifier$Name>>(
 		RefuseNames<
 			A,
 			PathWords<RustMap, 'identifier.qualified', 'qualifier'>,
-			PathWords<RustMap, 'identifier.qualified', 'name'>
+			PathWords<RustMap, 'identifier.qualified', 'name'>,
+			PathWords<RustMap, 'identifier.simple', '$value'>
 		>
 ): ReturnType<typeof identifier_simple> | ReturnType<typeof identifier_qualified>;
 function identifier<const I>(

@@ -139,6 +139,19 @@ javaEdit.identifier('a', 'class');
 // @ts-expect-error
 javaEdit.identifier(...reservedLast);
 javaEdit.identifier('a', someText);
+// A list that may be one name alone is checked for that length as a name on its own.
+declare const aloneOrTwo: readonly ['class'] | readonly ['a', 'b'];
+declare const oneOrReserved: readonly ['a'] | readonly ['class', 'b'];
+t.build.identifier(...aloneOrTwo);
+edit.identifier(...aloneOrTwo);
+// @ts-expect-error
+t.build.identifier(...oneOrReserved);
+// @ts-expect-error
+edit.identifier(...oneOrReserved);
+// @ts-expect-error
+j.build.identifier(...aloneOrTwo);
+// @ts-expect-error
+javaEdit.identifier(...aloneOrTwo);
 // The words a language takes as a part stay parts, and typescript's last name may be any word.
 r.build.identifier('crate', 'a');
 r.build.identifier('super', 'super', 'a');
