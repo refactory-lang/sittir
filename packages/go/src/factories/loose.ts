@@ -86,7 +86,7 @@ export {
 	coerceToUnaryExpression as buildUnaryExpression,
 	coerceToBinaryExpression as buildBinaryExpression,
 	coerceToQualifiedType as buildQualifiedType,
-	coerceToIdentifier as buildIdentifier,
+	coerceNamesToIdentifier as buildIdentifier,
 	coerceToRawStringLiteral as buildRawStringLiteral,
 	coerceToInterpretedStringLiteral as buildInterpretedStringLiteral,
 	coerceToNil as buildNil,

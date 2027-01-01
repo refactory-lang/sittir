@@ -1236,7 +1236,7 @@ A lexed kind's coercer accepts a bare string for its content slot: the string is
 
 #### loose trivia
 
-The coercer of every kind with a full form (`fullForm`), `ir.comment`'s default arm among them, passes a bare string through `spelledInterior`: text spelled with the kind's literal delimiters sheds them, and any other text is the content as it stands, checked by the content's leaf guard. The full form is tried first, so `'// TODO'` and `' TODO'` both build rust `// TODO`, and python `comment('# x')` is `# x`, never `## x`. The coercer passes the content slot's guard, the raw module's exported `_slotRe_<factory>_<slot>` (`interiorSlotGuards`), as the fourth argument: when what stripping leaves is text the pattern rejects and the input whole is text it accepts, the input is the interior. So a lone `\` is the escape `\\` in ts `escapeSequence`, rust and python `escapeSequence.simple`, regex `identityEscape` and scm `escapeSequence`, while `'\\'` still sheds its delimiter and builds the same escape. When the kind is a polymorph, a function of its own (`SlotFunctions.leads`) then refuses an interior that starts the way another arm can, naming that arm's builder.
+The coercer of every kind with a full form (`fullForm`), `ir.comment`'s default arm among them, passes a bare string through `spelledInterior`: text spelled with the kind's literal delimiters sheds them, and any other text is the content as it stands, checked by the content's leaf guard. The full form is tried first, so `'// TODO'` and `' TODO'` both build rust `// TODO`, and python `comment('# x')` is `# x`, never `## x`. The coercer passes the content slot's guard, the raw module's exported `_slotRe_<factory>_<slot>` (`interiorSlotGuards`), as the fourth argument: when what stripping leaves is text the pattern rejects and the input whole is text it accepts, the input is the interior. So a lone `\` is the escape `\\` in ts `escapeSequence`, rust and python `escapeSequence.simple`, regex `identityEscape` and scm `escapeSequence`, while `'\\'` still sheds its delimiter and builds the same escape. When the kind is a polymorph, its content slot's resolver refuses a text that starts the way another arm can, naming that arm's builder (`LeadFunctionInput`), so the bare text, the text in a config and the text a draft assigns are read alike.
 
 A delimiter that is a spelling choice is read by a pattern of the kind (`SlotFunctions.spelling`) instead, and the alternative typed becomes that slot's option: python `integer.hex('0XFF')` renders `0XFF`, `integer.hex('FF')` the default `0xFF`, and an explicit option wins over the typed text.
 
@@ -5303,7 +5303,19 @@ The declared-type fragment a coercer, a variant wire or a seat names for a slot 
 
 ### `packages/codegen/src/emitters/shared.ts::coercerShadow`
 
-The one place that decides which slot a kind's coercer guards, and so what every surface derived from the coercer carries: a list kind's single item slot, the bare value slot, the sole child slot, or, for a kind that forwards its list, the list's own item slot. The coercer's declarations, the options overloads, a variant wire that forwards to the child (`ArgsOf` erases the child's declared input, so the wire names the child's guard itself) and the seated loose declarations all read it.
+The one place that decides what a kind's coercer refuses of its input, and so what every surface derived from the coercer carries: the texts that can't stand behind its opening (`refusedStartsOf`), and the shadowed texts of the slot it guards: a list kind's single item slot, the bare value slot, the sole child slot, or, for a kind that forwards its list, the list's own item slot. The coercer's declarations, the options overloads, a variant wire that forwards to the child (`ArgsOf` erases the child's declared input, so the wire names the child's guard itself) and the seated loose declarations all read it.
+
+### `packages/codegen/src/emitters/shared.ts::refusedStartsOf`
+
+The texts a kind refuses by how they start, because its opening counts only before other text (`FullFormAffix.followedBy`): `content`, as its config holds them, and `input`, as its builder takes them, where a text spelled with the delimiters sheds them first. So rust's outer block doc comment refuses `''`, `'*…'` and `'/…'` in `doc`, and takes `'* x'` as its input, which is the text ` x`. Nothing for a kind without such an opening, or where the characters can't be listed (`notFollowing`); the builder then refuses the text at run time only.
+
+### `packages/codegen/src/emitters/shared.ts::startingWith`
+
+The type of the texts in `texts` and of every text that starts with one of `starts`.
+
+### `packages/codegen/src/emitters/shared.ts::shadowedInputOf`
+
+The shadowed texts of the slot a kind's coercer guards: a list kind's single item slot, the bare value slot, the sole child slot, or the item slot of the list it forwards.
 
 ### `packages/codegen/src/emitters/factories.ts::chainParamOptional`
 
@@ -5607,6 +5619,10 @@ The expression that places one value at a slot, or the value itself where the sl
 ### `packages/codegen/src/emitters/place.ts::placedItems`
 
 The expression that places each item of an array at a slot, or the array itself where the slot has no placement function.
+
+### `packages/codegen/src/emitters/place.ts::renamerText`
+
+The generated function that turns a node of the default qualified name into another kind of name (`NodePlacement.renames`), such as java's `nameScopedIdentifierAsScopedTypeIdentifier`. It builds the other kind from the node's own parts, read as a node's methods or, where the name is a part of a draft, as its properties, and keeps the comments beside the name (`withSidesOf`). The left end goes through the placement function of its slot, so a name of several parts changes at each level. Every placement function of the grammar with such a case calls the same one.
 
 ### `packages/codegen/src/emitters/place.ts::placedInText`
 
@@ -8556,6 +8572,14 @@ The arity of a keyword leaf's pair: its coercer takes one optional `<Kind>.Loose
 
 The list a slot of a kind holds through a wrapper (`hoistedListKind`), `undefined` where the slot has no wrapper chain.
 
+### `packages/codegen/src/emitters/from.ts::namePartsType`
+
+The `NamesInParts` a coercer's declared input carries for a kind that takes a whole name as one text (`nameTextOf`), so that a text written at the call is refused by the types where it has no mark or a third name where two fit. Nothing where one name alone is the kind and a longer one fits as well.
+
+### `packages/codegen/src/emitters/from.ts::nameTextReads`
+
+The lines at the top of a coercer that turn a text into the config it stands for: split at the last mark, what follows as the name, what comes before as the qualifier, handed to the coercer of the kind whose mark it still holds (`namesHeldLeft`). Each part is then what its slot makes of a text, so rust's `crate` is the kind and `A<B>` is refused there by name. A text without the mark is refused, or goes on as one name where that is the kind.
+
 ### `packages/codegen/src/emitters/from.ts::givenWhereOnlyTheListStands`
 
 The code for a slot's value where the slot holds the wrapper in a copy that takes nothing but the list. A list's config given there needs no tag, since the slot's type names one kind. The wrapper's own coercer still has several to choose from, so the config gets the list's kind (`taggedContent`) before it is handed on: java's `record R(…)` takes `parameters: { item: […] }`, though a parameter list elsewhere may also start with a receiver.
@@ -8626,9 +8650,37 @@ Every function asked for so far, in the order the module declares them. A tagged
 
 The kinds a slot takes as a tagged config although they have no public loose builder, each with the name of the internal one the module has to declare.
 
+### `packages/codegen/src/emitters/from.ts::emitNamesFrom`
+
+The function `namesFunctionOf` names. The signature for one name stands last, because `ReturnType` and `ArgsOf` read the last one, and its type is the raw builder's. For one text the function adds one check, of the number of arguments. The names after the first are a rest parameter and not read from `arguments`: V8 leaves the rest array out of a call that has none, and made an `arguments` object of about 50 bytes on every call of the portable builder.
+
+### `packages/codegen/src/emitters/from.ts::nameOfPartsCall`
+
+The call of `nameOfParts` in the builder of names, with the coercer of the qualified name as the one that joins two parts.
+
+### `packages/codegen/src/emitters/types.ts::nameArgsOf`
+
+The argument list of a grammar's plain name in its `LooseArgs` row (`NameArgs`), and nothing for any other leaf, whose row is its text.
+
+### `packages/codegen/src/emitters/overlays/portable/build.ts::namePartsOf`
+
+The `PortableNameParts` of a language: how the root builder of `identifier.qualified` takes the names. `undefined` where the path has no builder of its own. The facts are `name-text.ts::defaultNameParts`, with kind ids for kinds.
+
+### `packages/codegen/src/emitters/from.ts::namesFunctionOf`
+
+The name of the default builder of a grammar's plain name, `coerceNamesToIdentifier`, which `loose.ts` exports as `buildIdentifier`. It takes one text, as the raw builder does and with the same type, or several names (`name-text.ts::namePartsAt`). The kind's coercer stays a function of its own: a slot hands it a node as well, which the public builder refuses.
+
+### `packages/codegen/src/emitters/factories.ts::reservedWordTypeOf`
+
+The name of the type that lists the words a grammar's plain name refuses, for a kind whose raw builder refuses them, and `undefined` for any other kind. `raw.ts` exports the type, so the builder of names refuses the same words.
+
+### `packages/codegen/src/emitters/overlays/polymorphs.ts::leafRefOf`
+
+The builder a namespace seats for a leaf: the raw one, which the strict and the default surface share, except for the grammar's plain name, whose default builder takes several names too (`from.ts::namesFunctionOf`).
+
 ### `packages/codegen/src/emitters/slot-functions.ts::SlotFunctions::slot`
 
-The function for one slot. `ids` are the ids a parse stores there (`slotStoredIds`) and those of the leaves that go inside a kind it holds; any other number is a number. A text goes to the first rule that takes it: a member's text, a leaf's text in lexical order, a keyword branch, then the branch that takes any text, and last the branches that take the text's leaf alone, by default or as a list's item. Where no rule takes a value, the function refuses it and names what the slot takes; a hidden copy of a kind goes by the name of the kind it was split from. `wrapsLone` asks for `lone`, the wrapping of one node given where a list goes.
+The function for one slot. `ids` are the ids a parse stores there (`slotStoredIds`) and those of the leaves that go inside a kind it holds; any other number is a number. A text goes to the first rule that takes it: a member's text, a leaf's text in lexical order, a keyword branch, then the branch that takes any text, and last the branches that take the text's leaf alone, by default or as a list's item. Where the only such branch takes a whole name as one text and one name alone is such a name (`nameTextOf`), every text goes to it, so python's `import` takes `os.path` as it takes `sys`. Where no rule takes a value, the function refuses it and names what the slot takes; a hidden copy of a kind goes by the name of the kind it was split from. `wrapsLone` asks for `lone`, the wrapping of one node given where a list goes.
 
 ### `packages/codegen/src/emitters/slot-functions.ts::SlotFunctions::listTest`
 
@@ -8653,10 +8705,6 @@ The function that builds a kind from its text by reading the slots out of the te
 ### `packages/codegen/src/emitters/slot-functions.ts::SlotFunctions::spelling`
 
 A pattern that splits a text into its opening delimiter, its content and its closing delimiter.
-
-### `packages/codegen/src/emitters/slot-functions.ts::SlotFunctions::leads`
-
-The function that refuses a text starting like one of the kind's siblings, and names the builder that takes it.
 
 ### `packages/codegen/src/emitters/slot-functions.ts::SlotFunctions::states`
 
@@ -8698,6 +8746,7 @@ What one slot does with each type of value.
 - `lone`: where the slot holds a wrapper around a list, the wrapper's kind and its loose builder. A node that `place` leaves as it was, and that is neither the wrapper nor a list, goes to that builder as one item. A node that is no item either then stands inside the wrapper, and the render names its kind.
 - `ids`: the kind ids it takes. `idsPlaced`: some of them go inside a kind the slot holds, so ids go through `place` too.
 - `number`, `bigint`, `boolean`: what those values become; `booleans` are the ids for `true` and `false`.
+- `leads`: the function a text goes through first, which refuses one that starts like another arm of the slot's polymorph.
 - `fixed`: texts with an answer of their own. `patterns`: checks in the order they are asked. `text`: any other text.
 - `tagged`: the function for a config that names its kind. `config`: the kind a config without a tag builds. `list`: the list an array builds.
 - `takes`: what the refusal says the slot takes.
@@ -8772,7 +8821,7 @@ A pattern constant for a kind whose delimiters the caller may write in the text.
 
 ### `packages/codegen/src/emitters/inputs/coerce.ts::LeadFunctionInput`
 
-The function that refuses a text that starts like a sibling kind, with each sibling's lead and builder.
+The function that refuses a text that starts like a sibling kind, with each sibling's lead and builder. The content slot of a polymorph with a full form has one, and its resolver calls it on every text, whichever way the text arrives: bare, in a config or from a draft.
 
 ### `packages/codegen/src/emitters/inputs/coerce.ts::ItemFunctionInput`
 
@@ -8800,11 +8849,17 @@ The place of the word lists' import among the declarations.
 
 What `FromEmitter` hands over before the word lists have names: the module's declarations and the lists themselves. The names come from `nameRefusedWords`, because the portable table shares equal lists.
 
+### `packages/codegen/src/emitters/from.ts::CoerceEmitDraft::comments`
+
+A second module, `factories/comments.ts`, holding the coercers a comment string is built by: `ir.comment`'s, each spelled form that has no strict builder of its own, and every coercer those name. Every engine needs them at its start, to take a comment given as text, and none of the other loose builders: the engine's hooks import them from here, and `factories/coerce.ts` re-exports them and imports the ones its own code names, so each is declared once. A draft's slots of a comment kind are resolved there too, by `resolveCommentSlot`, which `resolveSlot` hands every kind it has no case for, so no module builds a slot function its own builders don't call. A slot function or helper both modules need is written in both, private to each. Absent where the grammar has no comment coercer.
+
 ### `packages/codegen/src/emitters/shared.ts::slotStoredIds`
 
 The kind ids a slot can store: its members' in the slot's order, those of the kinds it holds that are stored by id, and those of its fixed tokens. The types and the loose builders both read it, so a kind constant the types take is one the builder takes.
 
 ### `packages/codegen/src/emitters/from.ts::FromEmitter::finalize`
+
+Where the grammar has comment coercers, two modules are assembled, each from a new emitter asked only for the emissions of the coercers it keeps, so that it holds what they call and nothing else: a coercer filtered out of an assembled module would leave behind what it had already asked `SlotFunctions` for. Each emission is therefore recorded as it is asked for. The comment module takes the coercers a comment string is built by and every coercer they name, found by walking the items for words, since a slot function names a coercer in its own structured fields, which `referencesOf` does not read. Each module resolves the slots of its own kinds.
 
 #### body
 
@@ -10833,6 +10888,14 @@ Builds a `RepeatNode`: `body` written once per occurrence the count slot `test` 
 ### `packages/codegen/src/emitters/render-body.ts::KindEdge`
 
 A kind's own edge, as the body's `edge` lookup answers it for a seam name (`kindEdgeWriterOf`): the kind's id, the side, and on the grammar root's edges only `flank`, whether that side is a flank only. An edge that has a `flank` is written through `RenderSink::root_edge`, with it, and any other through `RenderSink::edge`.
+
+### `packages/codegen/src/emitters/factories.ts::followedBy`
+
+What has to follow the opening of a kind with a full form, so the pattern its content has to begin with; nothing where any content may.
+
+### `packages/codegen/src/emitters/factories.ts::followedByKey`
+
+The key under which the regex for `followedBy` is registered.
 
 ### `packages/codegen/src/emitters/factories.ts::slotGuardKey`
 

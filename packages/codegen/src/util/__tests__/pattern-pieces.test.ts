@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { asLexed, closingParen, patternLiteral, pieceAt, pieces, sameUpToGroups, withoutCaptures } from '../pattern-pieces.ts';
+import { asLexed, closingParen, followedText, looksAround, patternLiteral, pieceAt, pieces, sameUpToGroups, withoutCaptures } from '../pattern-pieces.ts';
 
 const shape = (source: string) => [...pieces(source)].map((piece) => [piece.kind, piece.at, piece.text, 'group' in piece ? piece.group : undefined]);
 
@@ -143,5 +143,20 @@ describe('patternLiteral', () => {
 
 	it('reads no text from a pattern with a choice, a class, a quantifier, a class escape or a group', () => {
 		for (const source of ['a|b', '[ab]', 'a+', '\\d', '(?<x>a)', '(a)', '.']) expect(patternLiteral(source), source).toBeUndefined();
+	});
+});
+
+describe('followedText', () => {
+	it('reads a fixed text with one lookahead at its end', () => {
+		expect(followedText('\\*(?=[^*\\/])')).toEqual({ text: '*', followedBy: '[^*\\/]' });
+		expect(followedText('ab(?=c|d)')).toEqual({ text: 'ab', followedBy: 'c|d' });
+	});
+
+	it.each([['a*'], ['\\*'], ['(?=a)b'], ['a(?!b)'], ['(?<=a)b'], ['[ab](?=c)'], ['a(?=b(?=c))']])('reads nothing else, as %s', (source) => {
+		expect(followedText(source)).toBeUndefined();
+	});
+
+	it.each([['a(?=b)', true], ['a(?!b)', true], ['(?<=a)b', true], ['(?<!a)b', true], ['(?<name>a)', false], ['(?:a)[(?=]', false]])('%s looks around: %s', (source, looks) => {
+		expect(looksAround(source)).toBe(looks);
 	});
 });

@@ -213,11 +213,17 @@ function hazardousArms(content: ContentArms, facts: DelimitedFacts): { readonly 
 	return { hazardous, otherLeaders: armLeaders.reduce((all, leaders, i) => (hazardous[i] ? all : all.union(leaders)), CharSet.EMPTY) };
 }
 
+function reopeningEnds(open: string, close: string): readonly string[] {
+	const shared = Math.min(open.length - 1, close.length);
+	return Array.from({ length: Math.max(0, shared) }, (_, at) => at + 1).flatMap((length) => (open.endsWith(close.slice(0, length)) ? [open.slice(0, -length)] : []));
+}
+
 function delimitedVerdictOf(
 	node: AbstractAssembledCompound,
 	facts: DelimitedFacts,
 	nodes: ReadonlyMap<string, AssembledNode>,
-	isWordChar: (char: string) => boolean
+	isWordChar: (char: string) => boolean,
+	externals: ReadonlySet<string>
 ): { readonly delimited?: Delimited; readonly skipped?: { readonly closer: string | undefined; readonly content: readonly RenderRule[] } } | undefined {
 	const content = contentArmsOf(node, facts, nodes);
 	if (content === undefined) return undefined;
@@ -228,7 +234,9 @@ function delimitedVerdictOf(
 	if (!hazardous.some(Boolean)) return { skipped };
 	const excluded = otherLeaders.union(closing);
 	const nodeKinds = arms.flatMap((arm) => (arm.type === SYMBOL && !facts.isText(arm) ? [arm.name] : []));
-	return { delimited: { open, close, excluded: excluded.ranges, nodeKinds, varying: open.slot !== undefined || close.slot !== undefined } };
+	const scanned = arms.some((arm, i) => hazardous[i] && facts.textLeaves(arm).some(({ name }) => name !== undefined && externals.has(name)));
+	const excludedEnds = scanned && open.text !== undefined && close.text !== undefined ? reopeningEnds(open.text, close.text) : [];
+	return { delimited: { open, close, excluded: excluded.ranges, excludedEnds, nodeKinds, varying: open.slot !== undefined || close.slot !== undefined } };
 }
 
 function delimiterSlotsOf(node: AbstractAssembledCompound, facts: DelimitedFacts, nodes: ReadonlyMap<string, AssembledNode>): readonly string[] {
@@ -324,7 +332,7 @@ function leafSafety(
 	return leaf.name !== undefined && grammar.externals.has(leaf.name) ? 'unguarded' : 'regular-token';
 }
 
-export function stampDelimited({ nodes, rules }: ModelTrees, wordMatcher: RegExp | undefined, lineBreaks: CharSet): void {
+export function stampDelimited({ nodes, rules }: ModelTrees, wordMatcher: RegExp | undefined, lineBreaks: CharSet, externals: ReadonlySet<string>): void {
 	const facts = new DelimitedFacts(nodes, rules);
 	const isWordChar = wordCharPredicate(wordMatcher);
 	const derived = delimiterOwners(nodes);
@@ -332,7 +340,7 @@ export function stampDelimited({ nodes, rules }: ModelTrees, wordMatcher: RegExp
 		if (node.modelType === 'alias' || !(node instanceof AbstractAssembledCompound)) continue;
 		node.delimiterSlots = delimiterSlotsOf(node, facts, nodes);
 		if (derived.has(node.kind)) continue;
-		const delimited = delimitedVerdictOf(node, facts, nodes, isWordChar)?.delimited;
+		const delimited = delimitedVerdictOf(node, facts, nodes, isWordChar, externals)?.delimited;
 		node.delimited = delimited && { ...delimited, excluded: CharSet.of(delimited.excluded).union(lineBreaks).ranges };
 		if (delimited !== undefined) node.delimiterSamples = delimiterSamplesOf(facts.rules[node.kind]!, nodes);
 	}
@@ -364,7 +372,7 @@ export function delimitedLeafVerdicts(
 	for (const [kind, node] of nodes) {
 		const nodeStorage = storageNodeOf(node);
 		if (!(nodeStorage instanceof AbstractAssembledCompound) || derived.has(kind)) continue;
-		const skipped = delimitedVerdictOf(nodeStorage, facts, nodes, isWordChar)?.skipped;
+		const skipped = delimitedVerdictOf(nodeStorage, facts, nodes, isWordChar, grammar.externals)?.skipped;
 		if (skipped === undefined) continue;
 		const leaves = new Map(skipped.content.flatMap((arm) => facts.textLeaves(arm)).map((leaf) => [leaf.name ?? `/${leaf.pattern}/`, leaf]));
 		for (const [leafName, leaf] of leaves) {

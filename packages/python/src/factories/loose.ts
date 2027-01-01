@@ -115,7 +115,7 @@ export {
 	coerceToFormatSpecifier as buildFormatSpecifier,
 	coerceToFormatSpecifierText as buildFormatSpecifierText,
 	coerceToTypeConversion as buildTypeConversion,
-	coerceToIdentifier as buildIdentifier,
+	coerceNamesToIdentifier as buildIdentifier,
 	coerceToTrue as buildTrue,
 	coerceToFalse as buildFalse,
 	coerceToNone as buildNone,

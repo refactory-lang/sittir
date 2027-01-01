@@ -9893,7 +9893,7 @@ function viewLineCommentDocInner(data: RecordPosition, tree: TreeHandle): T.Line
 }
 
 function viewBlockCommentDocOuter$doc(this: RecordHandle) {
-	return viewSlot<T.BlockCommentContent | undefined>(this, 2);
+	return viewSlot<T.BlockCommentContent>(this, 2);
 }
 function viewBlockCommentDocOuter(data: RecordPosition, tree: TreeHandle): T.BlockCommentDocOuter.Parsed {
 	const node = {

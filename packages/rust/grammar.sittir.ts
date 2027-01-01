@@ -1587,7 +1587,7 @@ export default grammar(enrich(base), wire({
 		string_content: token.immediate(/[^"\\]+/),
 		string_close: token.immediate('"'),
 		raw_string_literal_content: token.immediate(/[\s\S]*/),
-		_outer_block_doc_comment_marker: token.immediate('*'),
+		_outer_block_doc_comment_marker: token.immediate(/\*(?=[^*\/])/),
 		_inner_block_doc_comment_marker: token.immediate('!'),
 		_raw_string_literal_start: token(seq(field('prefix', spellings({ r: {}, br: {}, cr: {} })), field('hashes', /#{0,255}/), '"')),
 		_raw_string_literal_end: token.immediate(seq('"', field('hashes', /#{0,255}/))),

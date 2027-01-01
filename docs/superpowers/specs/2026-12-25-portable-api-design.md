@@ -16,7 +16,7 @@ This document says how the portable API reads, builds and is typed, and how it i
 | [6. The types](#6-the-types) | built, except the engine type over a composition |
 | [7. How a build finds its form](#7-how-a-build-finds-its-form) | built |
 | [8. Several grammar kinds under one name](#8-several-grammar-kinds-under-one-name) | built |
-| [9. The generated code](#9-the-generated-code) | built; go leaves out 95 places and java 70 |
+| [9. The generated code](#9-the-generated-code) | built, except that functions and types are written several times; go leaves out 95 places and java 70 |
 
 ## 1. The engine
 
@@ -68,6 +68,7 @@ The same `getter({ … })` on a typescript engine writes `get x() {⏎  return 1
 - **Every root reads as `file`,** whatever its grammar calls it. A grammar whose root has no such path isn't generated.
 - **What the vocabulary can't express stays in its slot as the node itself:** a kind no path claims, a node a syntax error sits on, a modifier no form builds. A build passes it through. In python's `x = = 1` the `1` stays a node. So does whatever holds a token that the parser only made up, such as a missing `)`: it is never read as if it stood there (the user, 2026-11-08).
 - **Nothing is lost silently, except comments.** A parse returns a structure that holds everything of the file but its comments, or it throws `ParseErrors` with the number of errors and the place of the first. It throws when an error sits on the file itself, as in python's `f(`. *Comments are to be carried in the structure (the user, 2026-12-28: "Carry them in the structure"), which ends the exception; not built. A structure carries its own comments in `$trivia`, with the sides `leading`, `trailing` and `inner` (the user, 2026-12-28), and a node without comments has no `$trivia`. The shape is the direct API's, exactly, an empty list's comments included (the user, 2026-12-28: "we can follow the exact shape used in the low-level api"). A comment beside a bare value reads through the value's long form (the user, 2026-12-28: "The value's long form"): in `f(a, /* two */ b)` only the value with a comment reads as `{ $path: 'identifier.simple', $value: 'b', $trivia: { leading: […] } }`. A name is typed as a string or that form in every read already; the few slots that hold only a string keep their type, and a comment beside one goes to the structure that holds it. A build in another language spells that language's marks and keeps the text; where the target lacks a form it takes the nearest one, by the table on [issue 1033](https://github.com/refactory-lang/sittir/issues/1033) (the user, 2026-12-28: "Approve the table"). A comment that can't be written where it stands is handled as the direct API handles it (the user, 2026-12-28: "same as we do in the low-level api - these problems aren't unique to the portable api"). A [translation](2026-12-25-projects-design.md#17-what-it-doesnt-do-and-what-comes-later) from one language to another needs them.* *A second exception, not built: in a language with conditional directives, a parse holds the one reading its symbols choose and nothing of the branches not read (the user, 2026-12-29: "Outside the tree, edits refused"); the [conditional directives design](2026-12-29-conditional-directives-design.md#5-the-portable-api) has the rule.*
+- **A field that only a condition has isn't in it.** A query can ask for the `name` of `o.f` or the `result` of a getter ([vocabulary spec, section 3.7](2026-09-13-bindings-and-vocabulary-design.md#37-fields-only-a-condition-has)). The structure has the slot that answers, `property` or `type`, and a build takes that one alone.
 - **A read may change a spelling, never a value** (the user, 2026-11-23). `0X1F` reads as 31 and is built as `0x1f`. Python's `f"{a+b = }"` prints its own source text, so it stays a node.
 - **Afterwards the parse's memory is freed,** unless a node stayed. Then the engine keeps the tree until it is disposed.
 - **A node that is read by itself is read from itself:** what only its surroundings say, `project(node)` doesn't know. A wrapper without a path, such as python's line of statements, comes back as the node.
@@ -131,7 +132,7 @@ An `else` that holds one `if` is written as the language writes it, `else if (d)
 - **`null` is a hole** in a list that has holes, `[a,, b]`, and nowhere the null literal, which is `{ $path: 'literal.null' }` (the user, 2026-12-25). A value that is missing in JSON can so never become a `return null;`. Elsewhere it is refused by name, and so are an `undefined` item and a slot that is left out though the path needs it. *In typescript's calls it still writes a hole that no compiler takes, `f(, 1)` ([issue 1549](https://github.com/refactory-lang/sittir/issues/1549)).*
 - **A list of one item also fills a place that holds one value** (the user, 2026-11-16): `names: ['*']` writes python's `from a import *`.
 - **A node goes where its kind goes.** A node of another language, or of a kind the slot doesn't take, is refused by the type and by the build.
-- **What doesn't fit is refused by name, in every mode** (the user, 2026-12-25): a slot, a modifier, a `$at` fact or a `$` key the path doesn't hold, another `$path` than the builder's or than the slot takes, a path the language doesn't have. A path the language can't build is no input in the types. One case only the running program refuses: a `$at` fact whose modifier isn't given (the user, 2026-11-19).
+- **What doesn't fit is refused by name, in every mode** (the user, 2026-12-25): a slot, a modifier, a `$at` fact or a `$` key the path doesn't hold, another `$path` than the builder's or than the slot takes, a path the language doesn't have. The name is the portable one, also for a reserved word: `expression.cast.assertion.expression: 'class' is a reserved word` (the user, 2026-12-31; today `AsExpression.expression: …`). A path the language can't build is no input in the types. One case only the running program refuses: a `$at` fact whose modifier isn't given (the user, 2026-11-19).
 - **An empty list at a slot the language lacks is nothing** (the user, 2026-12-29: "Approve"). A structure that one language read may be built by another whose path has no such slot. Where no grammar tells an empty list from a missing one at that path and slot (the [list rule](#3-what-a-structure-holds) of section 3: `REPEAT(…)` and `OPTIONAL(REPEAT(…))` read alike), the build takes `[]` there as nothing, and it refuses a list with items by naming the feature the language lacks. Typescript reads `client.fetch(url)` with `typeArguments: []`, and python's `build.expression.call.member` builds `client.fetch(url)` from it; the read of `client.fetch<T>(url)` is still refused. Where some grammar has the two codes, as python's `@cache` and `@cache()`, `[]` stays refused, since there it says the part is written. A build in the language that read the structure doesn't change.
 - **A path that no kind reads as builds its value as the path under it that takes it.** `{ $path: 'literal.number', $value: 42 }` builds python's `literal.number.integer`, and `1.5` its float.
 - **A family builds its default form.** The vocabulary marks one path under a family's head as its default form (`DefaultForm`), and the head's path stands for it wherever a build takes a structure: `build.identifier('x')`, `build.identifier({ $value: 'x' })`, and `{ $path: 'identifier', $value: 'x' }` in any slot that takes a plain name, all build `identifier.simple`. A read says `$path: 'identifier.simple'` where it writes the long form. `identifier` is the one family with a default form; a family without one builds nothing by its head's path.
@@ -206,9 +207,9 @@ A path can have several forms in a grammar: a struct with fields or with positio
 4. the slots that are given: everything the form needs, nothing it doesn't have;
 5. the kinds of the values in a slot. Of two forms where one takes less, that one first;
 6. the grammar's default (`variant(…, { default: true })`, `arm.default`, `preference()`), written only where a tie needs it (the user, 2026-10-28);
-7. the place. A form that one place alone takes is built there, and by itself it is refused.
+7. the place. A form that one place alone takes is built there, and by itself it is refused, unless the bindings mark it as the path's default, `(#set! default)`. Python writes `expression.assignment` as `x = a` where a statement stands and at the right of another `=`, and as `x := a` inside an expression. By itself it is `x = a` (the user, 2026-12-31). That node is a statement's, so a call refuses it as an argument, and the structure gives `f(x := a)`. *Python's two forms aren't built ([plan](../plans/2026-11-13-portable-generated-builders.md), Task 14).*
 
-A tie that remains stops the generation. Nothing is guessed at run time, and the bindings declare no default.
+A tie that remains stops the generation. Nothing is guessed at run time.
 
 **Numbers.** A form that must have an exponent writes a whole mantissa: 1000 is `1e3`, 1500 `15e2`, 0.5 `5e-1` (the user, 2026-11-12: "Integer mantissa"). One that can't hold the point writes the shortest digits after it: 500 is `.5e3`.
 
@@ -237,7 +238,7 @@ Rust's grammar has three rules for `a::b`: in an expression, in a type, and in a
 | file | what it is |
 | --- | --- |
 | `build.ts` | one typed function per path, and one per slot that takes more than a text. They call the language's strict builders |
-| `project.ts` | the read: a `switch` over the grammar's kinds, each case writing out its slots |
+| `project.ts`, to be renamed `read.ts` (the user, 2026-12-31) | the read: a `switch` over the grammar's kinds, each case writing out its slots |
 | `paths.ts` | which path a node reads as, where its kind alone doesn't say |
 | `is.ts` | the guards, and the tree behind `kinds` |
 | `structures.ts` | the guards' tests of a structure's `$path`, and the guards and kinds of the paths the language never reads, which only a portable surface loads |
@@ -246,6 +247,16 @@ Rust's grammar has three rules for `a::b`: in an expression, in a type, and in a
 | `index.ts` | the types of the language's guards and kinds |
 
 - **Nothing reads a table at run time.** What the generator knows of forms, routes and reads stays beside the grammar in `.sittir/`, as a record that isn't shipped.
+- **Each function and each type is written once.** *Not built ([plan](../plans/2026-11-13-portable-generated-builders.md), Task 13).* Today every path and form has its own function for each of its slots, and each writes out all that the slot can hold: 134 of typescript's are the same `switch` over all expressions. Two slots share a function when the generator's answer for them is the same, as in the loose builders (`SlotFunctions`). The slot's name, which only an error needs, is an argument:
+
+	```ts
+	// today
+	declaration_member_enum_member$323_value(input.value)
+	// then: the function is shared by all slots that take any expression
+	_slot12(input.value, 'declaration.member.enum_member.value')
+	```
+
+	The same holds for the reader's functions and for the types of the map. A type that several places share is a member of an interface that the module doesn't export, never a `type` alias: a hover and a compile error show the name of an alias (`callee: _M70`) instead of what the slot holds. A [trial](../probes/2026-12-31-portable-shared-functions/README.md) took typescript's `build.js` from 7.7 to 1.2 MB and c#'s from 15.4 to 2.3.
 - **A build function works in the engine it is called through:** in its storage, under its `verifyStructure`. Called without one it builds plain objects.
 - **The modules may be large as long as they can be left out** (the user, 2026-12-15: "I don't mind as long as we can tree shake"). Importing one does nothing. A program that never makes a portable engine loads none of them, and one that only builds, through `language.load()`, carries no reader. A bundle test holds both.
 - **The generator writes them with sittir's own typescript builders,** from the pinned release and never as text. What those can't express stops the generation (`portable-emit-pinned-gap`) and is repaired in `@sittir/typescript`.

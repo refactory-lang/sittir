@@ -18,7 +18,7 @@ export interface Groups<Builders extends AnyBuilders> {
 		readonly array: Builders['buildArrayType'];
 		readonly aliasQualifiedName: Builders['buildAliasQualifiedName'];
 		readonly qualifiedName: Builders['buildQualifiedName'];
-		readonly identifier: typeof F.buildIdentifier;
+		readonly identifier: Builders['buildIdentifier'];
 		readonly genericName: Builders['buildGenericName'];
 		readonly nullable: Builders['buildNullableType'];
 		readonly pointer: Builders['buildPointerType'];
@@ -70,7 +70,7 @@ export interface Groups<Builders extends AnyBuilders> {
 	readonly lvalueExpression: {
 		readonly memberAccess: Overlay.Routes<Builders>['memberAccessExpression'];
 		readonly tuple: Builders['buildTupleExpression'];
-		readonly identifier: typeof F.buildIdentifier;
+		readonly identifier: Builders['buildIdentifier'];
 		readonly genericName: Builders['buildGenericName'];
 		readonly elementAccess: Overlay.Routes<Builders>['elementAccessExpression'];
 		readonly pointerIndirection: Overlay.Routes<Builders>['pointerIndirectionExpression'];

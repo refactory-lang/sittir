@@ -224,6 +224,7 @@ counted(C.coerceToNotEscapeSequence, 1, TSKindId.NotEscapeSequence);
 counted(C.coerceToFormatSpecifierText, 1, TSKindId.FormatSpecifierText);
 counted(C.coerceToTypeConversion, 1, TSKindId.TypeConversion);
 counted(C.coerceToIdentifier, 1, TSKindId.Identifier);
+counted(C.coerceNamesToIdentifier, Infinity, TSKindId.Identifier);
 counted(C.coerceToTrue, 1, TSKindId.True);
 counted(C.coerceToFalse, 1, TSKindId.False);
 counted(C.coerceToNone, 1, TSKindId.None);

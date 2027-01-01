@@ -24,6 +24,11 @@ describe('the worker kinds', () => {
 		expect(rowName('update', 'update.6400 updated items.renameAfterPrintMs')).toBe('update:renameAfterPrintMs');
 	});
 
+	it('time the plain names only when named, each builder a row of its own', () => {
+		expect(selectedKinds(undefined, true)).not.toContain('names');
+		expect(rowName('names', 'names.20000 plain names.portableMs')).toBe('names:portableMs');
+	});
+
 	it('measure the rust kinds on rust alone, when rust is among the grammars', () => {
 		expect(grammarsOf('construction', ['regex', 'rust'])).toEqual(['rust']);
 		expect(grammarsOf('memory', ['regex'])).toEqual([]);

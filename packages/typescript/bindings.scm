@@ -571,7 +571,7 @@
 (identifier) @identifier.simple
 (private_property_identifier) @identifier.simple
 (computed_property_name) @identifier.computed
-(nested_identifier) @identifier.nested
+((nested_identifier) @identifier.nested (#set! default))
 (nested_identifier object: (_) @qualifier property: (_) @name)
 (nested_type_identifier) @identifier.nested
 (nested_type_identifier module: (_) @qualifier)

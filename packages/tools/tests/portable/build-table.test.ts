@@ -76,14 +76,16 @@ describe('the portable build table', () => {
 		expect(closure.seated).toBe('direct');
 	});
 
-	it.each(Object.keys(languages) as (keyof typeof languages)[])('%s: a qualified identifier has no root entry', (grammar) => {
-		expect(tables[grammar].table.paths['identifier.qualified']!.root).toBe(false);
+	it.each(Object.keys(languages) as (keyof typeof languages)[])('%s: a qualified identifier has a root entry, which builds the kind its bindings mark as the default', (grammar) => {
+		const { root, arms } = tables[grammar].table.paths['identifier.qualified']!;
+		expect(root).toBe(true);
+		expect(arms.filter((arm) => arm.holders === undefined).length).toBe(1);
 	});
 
 	it("keys a rust qualified type identifier by the type slots that admit it alone, and builds every kind of the fold through the fold's builder", () => {
 		const typed = armOf('rust', 'identifier.qualified', rust.kinds.ScopedTypeIdentifier);
 		expect(typed.holders).toContainEqual([rust.kinds.ReferenceType, 'type']);
-		expect(armOf('rust', 'identifier.qualified', rust.kinds.QualifiedIdentifier).holders).not.toContainEqual([rust.kinds.ReferenceType, 'type']);
+		expect(armOf('rust', 'identifier.qualified', rust.kinds.QualifiedIdentifier).holders).toBeUndefined();
 		expect(new Set(armsOf('rust', 'identifier.qualified').map((arm) => arm.builder))).toEqual(new Set(['qualifiedIdentifier']));
 	});
 

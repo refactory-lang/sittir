@@ -33,6 +33,36 @@ const fn = strict.build.statement.function({
 fn.$render(); // "fn main() {}"
 ```
 
+A default builder also takes the JavaScript value its kind stands for: a number for a number literal, a boolean for a boolean literal, and the whole text of a qualified name. This is **vocabulary-driven coercion**: the kind's path in the language's bindings (`literal.number`, `literal.boolean`, `identifier.qualified`) decides that the builder takes the value, and the grammar how it is written.
+
+```ts
+import rust from '@sittir/rust';
+import typescript from '@sittir/typescript';
+
+using rs = await rust.createEngine();
+using ts = await typescript.createEngine();
+ts.build.qualifiedIdentifier('A.B.C').$render(); // "A.B.C"
+rs.build.qualifiedIdentifier('std::fmt::Display').$render(); // "std::fmt::Display"
+rs.build.qualifiedIdentifier('::std').$render(); // "::std"
+```
+
+Each part is a plain name. A text without the mark, or with a part such as `Vec<T>`, is refused; build that name from its nodes. A slot that also holds a plain name doesn't guess from a dot in the text, so name the builder there: `genericType({ type: ts.build.qualifiedIdentifier('A.B'), … })`. The strict builders coerce nothing.
+
+Where the names are separate already, `identifier` takes them one by one, and one call works in every language, since each writes its own mark:
+
+```ts
+import python from '@sittir/python';
+import rust from '@sittir/rust';
+
+using py = await python.createEngine();
+using rs = await rust.createEngine();
+py.build.identifier('os', 'path').$render(); // "os.path"
+rs.build.identifier('std', 'fmt', 'Display').$render(); // "std::fmt::Display"
+rs.build.identifier('x').$render(); // "x"
+```
+
+Each name is a text or a node of a plain name. The portable API's `build.identifier` does the same. Since every argument is a name, write `names.map((name) => rs.build.identifier(name))`, not `names.map(rs.build.identifier)`, which is refused.
+
 Builders expose the grammar's forms, not a uniform object constructor for every kind. Lists may be variadic; forms may have separate named paths; required slots remain required. Use the generated signature rather than guessing an omitted field or a default arm. Lexical validation does not establish semantic validity of the resulting program.
 
 ## Parsing and errors
