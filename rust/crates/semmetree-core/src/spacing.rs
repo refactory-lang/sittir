@@ -636,6 +636,8 @@ struct Run<'t> {
     inside: Vec<u32>,
     breaks: Vec<u32>,
     kind: Option<crate::types::KindId>,
+    /// The node the run copies, which says where its tokens' breaks lie.
+    coord: crate::slot::NodeIdOrOwnedCoordinate,
     /// Whether the seams before its first bytes are placed.
     opened: bool,
     /// What the range filled last was filled with, until bytes follow it.
@@ -1005,7 +1007,7 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
     fn copied<'t>(&mut self, coord: crate::slot::NodeIdOrCoordinate<'_>, (source, span): (&'t [u8], crate::types::Span), sources: &dyn crate::render::SourceTable) -> crate::line_endings::Taken<'t> {
         let range = self.at_whole_breaks(coord, (source, span), sources);
         let text = &source[range.clone()];
-        if !self.splits(sources.breaks_spelled(coord), text) {
+        if !self.splits(sources.breaks_spelled(coord), text) && !self.holds_to_line_end() {
             return (self.reindented(coord, (source, span), range, sources), None);
         }
         let breaks = Self::token_breaks(coord, span, sources);
@@ -1062,7 +1064,19 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
         let split = self.splits(sources.breaks_spelled(coord), &source[start..end]);
         let inside = Self::kept_lines(coord, span, shift.as_ref(), sources);
         let breaks = if split { Self::token_breaks(coord, span, sources) } else { Vec::new() };
-        Run { source, span, at: start, end, shift, split, inside, breaks, kind: crate::render::RenderSink::kind_of(self, coord), opened: false, filled: None, gap: None }
+        Run { source, span, at: start, end, shift, split, inside, breaks, kind: crate::render::RenderSink::kind_of(self, coord), coord: coord.into(), opened: false, filled: None, gap: None }
+    }
+
+    /// Splits what `run` has left along its tokens where a comment is held
+    /// to the next line break (`holds_to_line_end`).
+    fn split_to_line_end(&self, run: &mut Run<'_>) {
+        if run.split || !self.holds_to_line_end() {
+            return;
+        }
+        if let Some(sources) = self.sources {
+            run.breaks = Self::token_breaks(run.coord.at(), run.span, sources);
+            run.split = true;
+        }
     }
 
     /// Writes `run` up to `until`, less the whitespace it ends in there: that
@@ -1072,6 +1086,7 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
     /// one too, for a range that starts where the token before it ends: what
     /// fills it touches that token as well.
     fn copy_run(&mut self, run: &mut Run<'_>, until: u32, glue: bool) {
+        self.split_to_line_end(run);
         let (text, exact) = run.text(run.edge(until).max(run.at));
         let from = self.enter_run(run, &text);
         let text = &text[from..];
@@ -1136,6 +1151,7 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
     /// Writes what is left of `run`, as a source token's bytes end
     /// (`close_leaf`).
     fn close_run(&mut self, mut run: Run<'_>) {
+        self.split_to_line_end(&mut run);
         let (text, exact) = run.text(run.end.max(run.at));
         let from = self.enter_run(&mut run, &text);
         self.close_leaf(run.kind, &text[from..], run_write(run.split, &exact, from));
@@ -1916,7 +1932,9 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
         }
         if !self.held.is_empty() && self.deferring.is_none() {
             if self.lines_end_in_brackets_only() {
-                self.meet_held(s);
+                if self.write_to_line_end(s, how) {
+                    return;
+                }
             } else {
             let past = if self.held_breaks() { 0 } else { past_closers(s, self.closing()) };
             let past = if past > 0 && self.holds_doc_comment() { 0 } else { past };
@@ -1967,17 +1985,43 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
     }
 
     /// Where a line may end only inside brackets, meets the held comments
-    /// with `s`, about to be written: a line break between two tokens
-    /// releases them ahead of it, and other text passes them. A line break
-    /// inside a token's text is no end of a line.
-    fn meet_held(&mut self, s: &[u8]) {
-        if (self.held_breaks() && !self.held_seam_dropped()) || (!self.leaf_open && starts_with_break(s)) {
-            self.release_held();
-        } else if !s.iter().all(|&byte| byte == b' ' || byte == b'\t') {
-            for run in &mut self.held {
-                run.spaced = true;
+    /// with `s`, about to be written as `how` says: they are released where
+    /// the line ends, and other text passes them. Answers whether it wrote
+    /// `s`, which it does where the line ends inside of it.
+    fn write_to_line_end(&mut self, s: &[u8], how: Write<'_>) -> bool {
+        let ends_at = if self.held_breaks() && !self.held_seam_dropped() { Some(0) } else { self.line_end_in(s, how) };
+        match ends_at {
+            Some(0) => self.release_held(),
+            Some(at) => {
+                self.write_chunk(&s[..at], how);
+                self.release_held();
+                self.write_chunk(&s[at..], how.offset(at));
+                return true;
             }
+            None if !s.iter().all(|&byte| byte == b' ' || byte == b'\t') => {
+                for run in &mut self.held {
+                    run.spaced = true;
+                }
+            }
+            None => {}
         }
+        false
+    }
+
+    /// Where `s`, written as `how` says, ends a line between two tokens: at
+    /// a line break that is no byte of a token's text. A text written whole
+    /// is one token, which ends a line only where it starts with a break.
+    fn line_end_in(&self, s: &[u8], how: Write<'_>) -> Option<usize> {
+        let Write::Spans(exact, from) = how else {
+            return (!self.leaf_open && starts_with_break(s)).then_some(0);
+        };
+        crate::line_endings::breaks(s).find(|&(at, len)| !exact.iter().any(|range| range.contains(&(from + at + len - 1)))).map(|(at, _)| at)
+    }
+
+    /// Whether a comment is held to the next line break between two tokens:
+    /// what is copied then has to say which of its breaks those are.
+    fn holds_to_line_end(&self) -> bool {
+        !self.held.is_empty() && self.lines_end_in_brackets_only()
     }
 
     /// Counts `s`, a token's text just written, where it is a bracket.
@@ -4147,6 +4191,33 @@ mod sink_tests {
         let before = scans();
         let out = written_in(newline, width, Some(&tokens), &mut |w| w.slice((&coord).into()).unwrap());
         (out, scans() - before)
+    }
+
+    /// What a render where a line may end only inside brackets writes: a
+    /// word, a held comment, then a copied slice of the whole of `source`,
+    /// whose tokens hold the breaks that end at `inside`.
+    fn held_before_a_slice(source: &'static str, inside: &[u32]) -> String {
+        let tokens = Tokens { source, facts: crate::byte_facts::ByteFacts::holding(crate::line_endings::BreakSpelling::Lf, inside) };
+        let coord = crate::slot::NodeCoordinate::new(crate::types::TreeId(1), crate::types::NodeIndex::ROOT, crate::types::NodeIndex(1), crate::types::Span { start: 0, end: crate::types::narrow(source.len()) });
+        let options = crate::options::ResolvedOptions { lines_end_in_brackets_only: true, ..crate::options::ResolvedOptions::default() };
+        let mut out = Vec::new();
+        let mut w = SpacingWriter::new(&mut out, WordMatcher::default_ident()).with_table(&TABLE).with_options(&options).with_sources(&tokens);
+        texts(&mut w, &["return"]);
+        hold_comment(&mut w, "# c");
+        w.slice((&coord).into()).unwrap();
+        w.finish().unwrap();
+        String::from_utf8(out).unwrap()
+    }
+
+    #[test]
+    fn a_held_comment_is_written_at_the_first_break_between_tokens_of_a_copied_slice() {
+        assert_eq!(held_before_a_slice("{\n  a\n}", &[]), "return{ # c\n  a\n}");
+        assert_eq!(held_before_a_slice("ab", &[]), "return ab # c\n");
+    }
+
+    #[test]
+    fn a_break_inside_a_token_of_a_copied_slice_releases_no_held_comment() {
+        assert_eq!(held_before_a_slice("'a\nb'\nz", &[2]), "return'a\nb' # c\nz");
     }
 
     #[test]
