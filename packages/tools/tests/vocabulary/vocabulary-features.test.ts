@@ -380,6 +380,34 @@ export namespace Expression {
 		]);
 	});
 
+	it('lets a kind a feature adds declare an inherited slot itself, without extending the owner, only with the type the owner gives it', async () => {
+		const results = feature('results', 'export interface Results {\n\treadonly results: true;\n}', {
+			'declaration.ts': `export namespace Declaration {
+	export interface Function<G extends GrammarMap> {
+		readonly result?: G['expression'];
+	}
+}
+`
+		});
+		const arrows = (type: string): Record<string, string> =>
+			feature('arrows', 'export interface Arrows {\n\treadonly arrows: true;\n}', {
+				'declaration.ts': `export namespace Declaration {
+	export namespace Function {
+		export interface Arrow<G extends GrammarMap, K extends Under<'declaration.function.arrow'> = 'declaration.function.arrow'> extends SubKindOf<V.Declaration.Function<G>, 'result'> {
+			readonly $path: K;
+			readonly result: ${type};
+		}
+	}
+}
+`
+			});
+		const own = plan(await readVocabularySource(vocabulary({ ...CLEAN, ...results, ...arrows("G['expression']") })));
+		expect([own.issues, own.kinds.get('declaration.function.arrow')?.restated]).toEqual([[], ['result']]);
+		expect(await issues({ ...CLEAN, ...results, ...arrows("G['identifier']") })).toEqual([
+			'Results owns result at declaration.function, and the kind, which Arrows adds, declares it at declaration.function.arrow, which inherits it, without extending Results'
+		]);
+	});
+
 	it('reports a feature whose folder sits in another feature’s folder without extending it', async () => {
 		const getters = feature('methods/getters', 'export interface Getters {\n\treadonly getters: true;\n}', {});
 		expect(await issues({ ...CLEAN, ...getters })).toEqual(['Getters sits in features/methods but does not extend Methods']);

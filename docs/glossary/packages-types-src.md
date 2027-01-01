@@ -4008,7 +4008,7 @@ The `Declaration` namespace of Java's patterns, beneath `pattern.declaration`. I
 
 ### `packages/types/src/vocabulary/features/java-statements/index.ts::JavaStatements`
 
-The java-statements feature: what Java's statements hold that no other language in the feature matrix does. It adds a try-with-resources' `handlers` and `finalizer`; C#'s `using` takes no catch. It also adds `statement.break.yield`.
+The java-statements feature: what Java's statements hold that no other language in the feature matrix does. It adds a try-with-resources' `handlers` and `finalizer`; C#'s `using` takes no catch. It also adds `statement.break.yield`, which declares its value itself: Java's plain `break` gives none.
 
 ### `packages/types/src/vocabulary/features/java-statements/statement.ts::Statement`
 
@@ -4156,7 +4156,7 @@ The switch-expressions feature: a switch that stands where an expression stands 
 
 ### `packages/types/src/vocabulary/features/valued-breaks/index.ts::ValuedBreaks`
 
-The valued-breaks feature: a `break` that carries a value out of the construct it leaves (rust's `break 'a v`, Java's `yield v`). It adds the `expression` member of `statement.break`. Valued blocks and Java's statements extend it.
+The valued-breaks feature: a `break` that carries a value out of the construct it leaves (rust's `break 'a v`). It adds the `expression` member of `statement.break`. Valued blocks extend it.
 
 ### `packages/types/src/vocabulary/features/valued-breaks/statement.ts::Statement`
 

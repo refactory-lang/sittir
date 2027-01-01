@@ -152,8 +152,9 @@ export function plan(source: VocabularySource): Plan {
 				const by = owned.get(other)?.get(name)?.feature;
 				if (by === o.feature || (by === undefined && list.every((d) => d.gated))) continue;
 				const declaring = by ?? kinds.get(other)?.feature;
+				const declaresItself = by === undefined && declaring !== undefined && list.every((d) => d.slot.type === o.slot.type);
 				const declarer = by?.name ?? `the kind, which ${owner(declaring)} adds,`;
-				if (lines.get(other)?.includes(path) && !extending(declaring, o.feature, features))
+				if (lines.get(other)?.includes(path) && !declaresItself && !extending(declaring, o.feature, features))
 					issues.push(`${o.feature.name} owns ${name} at ${path}, and ${declarer} declares it at ${other}, which inherits it, without extending ${o.feature.name}`);
 				if (lines.get(path)?.includes(other) && !extending(o.feature, declaring, features))
 					issues.push(`${o.feature.name} owns ${name} at ${path}, and ${declarer} declares it at ${other}, which it inherits from, and ${o.feature.name} does not extend ${owner(declaring)}`);

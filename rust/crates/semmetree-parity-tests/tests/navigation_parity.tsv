@@ -38,14 +38,14 @@ scm	lines	dfade0bb7dbb44ff
 scm	placed	ee9f6ffa4ea5df30
 scm	queries	9a4ffdcc813b2165
 scm	node-facts	f12a26f18bb2cb35
-typescript	nodes	09a9c151678f04b4
-typescript	edges	63d4c995e84af7e6
-typescript	depth	d6486070f5f33dfe
-typescript	lists	876b2548543e97df
-typescript	lines	e0fafd520b15957e
-typescript	placed	f1f607be7f6dc288
-typescript	queries	8fcee649d56265ca
-typescript	node-facts	f4c146134b2d9df3
+typescript	nodes	7de116bcd612544b
+typescript	edges	1d19a23c98fca694
+typescript	depth	cff719a71bb184f0
+typescript	lists	9322a9626bebc44d
+typescript	lines	ccfabf4b28812cf5
+typescript	placed	ad379dfbc029609e
+typescript	queries	ea0983aec4dff198
+typescript	node-facts	fbcecf4b45ea6d95
 java	cf3e0b992d501d5f	c68bc39320fe08ee
 java	e1f43c2109b16568	6efac71fced2f7cc
 java	fa8f07de6911748e	52721c4d1276628b
@@ -4547,6 +4547,7 @@ typescript	b249bef9c7b2290e	04ca147271c3579f
 typescript	b81ff55f99b9dd77	7f0979632b02357c
 typescript	a5dd5cf81c21d89c	9e32e7de745393ea
 typescript	719cf3ec49af916e	d0e5494d588ae687
+typescript	65a51eded77ffb07	e20680c66c56c330
 typescript	04f2ca987e4495b7	e16fb5db648a2ee3
 typescript	53754e1d3783e75d	e0db7ddd16535e48
 typescript	6cfeb8949ac168c2	5978b7c7b6cf647b
@@ -4639,6 +4640,9 @@ typescript	4bd9649bcd66f07c	91a03afb03413e2a
 typescript	7cb97ecf1491dd64	b761e0ffb79e5606
 typescript	d5182e17d8941289	611fe49f2ca83bc5
 typescript	6a3a5b65126fe814	466e1d04aa804e30
+typescript	094d182a9a186bab	e80527a6ecd53cec
+typescript	5a2e91cdb7108c4a	e80527a6ecd53cec
+typescript	ef37037a50cf167d	e80527a6ecd53cec
 typescript	a430a75b013545c7	b761e0ffb79e5606
 typescript	0ee5762fb1d62d23	b89cc5857eec1c86
 typescript	a8b32d05ab5750b9	3fecbfb209f00539
@@ -4653,6 +4657,7 @@ typescript	162f4f38d1b0cdd1	e80527a6ecd53cec
 typescript	f4d62455d78ed3ba	30f8a121ac177b2d
 typescript	dcdd4ba1ec7623eb	30f8a121ac177b2d
 typescript	8985d483cdb9ef46	abde104c587225b2
+typescript	1cb95a1e17414953	3cb73035e08b286a
 typescript	d434bc17d7d30b8e	611fe49f2ca83bc5
 typescript	c3faff5a01c93a48	06c5292109b5ed9c
 typescript	c26a2a889ec399a7	65a5342fe96b08e1
@@ -4853,6 +4858,7 @@ typescript	239727cb11a2a182	fdbd1baec8dc74a9
 typescript	3dd09a3f0012dc33	d7a3ddb268dd3e43
 typescript	9a6e8e9d44802247	0e8278224082d25e
 typescript	8101f51d6d9fb7b3	3db446b60eb7c62c
+typescript	031e29611acef5f1	976ee21b919b2f10
 typescript	1b28da008da0af22	2c1e7ecd3f8823d1
 typescript	12802317fb945334	19112d35980bba7d
 typescript	07e44607b4a8de76	e3768994b420fb72
@@ -5593,6 +5599,7 @@ typescript	7c2672acbe86b152	f3371b84031028cd
 typescript	8b15e2578fff162d	842898e67fe4f235
 typescript	8f9ebf646143b2c8	5d35c5d708ac1638
 typescript	65f04c1a4c107f60	0833baed50b2e51e
+typescript	39d9b779f3ce84d3	e6b46732a03284a7
 typescript	6342f5f1bb313116	2e382cc31322a58d
 typescript	22c9bde9b0b3a577	e723ebc478dedc0c
 typescript	f6e37e47b25ad49e	caf07b8bd0f1c8a6
@@ -5611,7 +5618,9 @@ typescript	ded52f9d44accb24	7570fdb3d4226e6e
 typescript	de988117a49dda9c	76d2b9c8c02ecfa0
 typescript	9305dcb27a40e416	45467f0f0780f401
 typescript	92b87a40e81cd125	aaca9098f8e8867a
+typescript	0fa9a01c39a1659b	eaf63fd7f93cc26d
 typescript	f087db137251045c	364f741bbd6b62d7
+typescript	1f31324cd2618518	e5e9efeccf7220d2
 typescript	ee3e566f475824bf	3b7c8571be60ea46
 typescript	a12b2df2eee006bb	36fabf8dc89a2aac
 typescript	838556b8b9d98601	9cb475f94a53022a
@@ -5654,6 +5663,7 @@ typescript	57bf4a5cc1175d37	18fa1d0068a842c9
 typescript	6d53dd67f45be876	03b120d1d29f588b
 typescript	de6c3539ec77d3d8	85331bbc50c1783a
 typescript	520c40a190bade2b	aaca9098f8e8867a
+typescript	5b0bd23fc928df58	3f2f0b92e1fef3f3
 typescript	1137d1ef319c2397	d656b4f718741ce1
 typescript	318cfc974b0ddf57	91a042bb3ca701b2
 typescript	81ca1a02a83e845f	94d8cdf0355ff0a2
@@ -6282,6 +6292,7 @@ typescript	a1c9ed8ae7c4155b	33fdfc334d776754
 typescript	fc9aebc11848f1fd	98f2b4f7b6bf05bb
 typescript	f9df68cccc70c3d0	c41dabe4db1fa43e
 typescript	2e0839c80f116de1	5216bd2f8ed48538
+typescript	fbfc4947ebfb97e5	3e414dfe06a5f991
 typescript	70f68465b824bd28	27a9115596ffb60c
 typescript	5c5da8331b1ab045	d0888fb3392a858b
 typescript	db16c96d628a9a33	2b06f0159c539aab
@@ -6327,6 +6338,7 @@ typescript	c5fffd97d87b31e6	4b877f4a7694eb20
 typescript	ed68ae5bd58d8333	4bb41ed3b9d87dce
 typescript	f769d66940a1e088	0d7166ad9c55d8ef
 typescript	0ab807d8d310d029	81ee0514fc27f60b
+typescript	2a863feb7a496fe7	7783ae7f7317c64b
 typescript	af63f54c86021707	12573b6571ee170d
 typescript	05ebe829fa2a9fba	a2b64a0fa4fd2e1d
 typescript	12563048e1fed561	160d0563bbbdafc8
@@ -6530,6 +6542,7 @@ typescript	cc7fb5b500a64bab	f642941856045271
 typescript	9d83f0333df1962b	9faa2ed87e954457
 typescript	28da14328880ee70	f36d134c8de10f1a
 typescript	09f0150b2313ce2b	e77444d4cf0f9bd2
+typescript	b25186557ec7c387	66e708af06ff14bc
 typescript	d85448d5c69fd224	f448346a78e0677f
 typescript	f4b51ba7db7baf05	fca3b80d7f0f7c5a
 typescript	4669835b2ee9b330	dffe4a130ce58b7a

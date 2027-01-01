@@ -34,7 +34,7 @@ A feature kind under another feature's kind is only a note, when its own feature
 
 **Members.** Each member-only stub declares its members at the kind with the same qualified name, gated by its feature. A stub for a kind the vocabulary does not declare is an issue.
 
-**Ownership and inheritance lines.** `ownership` decides who owns each member at each kind. Then, along each inheritance line, nothing but the owning feature may declare an owned member at a kind above or below. Otherwise the gated and the ungated declarations would disagree in every context that lacks the feature. A line whose declarations are all gated and unowned has no owner, and `ownership` has already reported it.
+**Ownership and inheritance lines.** `ownership` decides who owns each member at each kind. Then, along each inheritance line, nothing but the owning feature may declare an owned member at a kind above or below. Otherwise the gated and the ungated declarations would disagree in every context that lacks the feature. A kind that a feature adds beneath the owning kind may still declare the member itself, with the type the owner gives it: its declaration replaces the inherited one (`SubKindOf` leaves that out), so the kind has the member with or without the owner's feature. A base kind may not, since the member would then stand in every language. A line whose declarations are all gated and unowned has no owner, and `ownership` has already reported it.
 
 A member that some kinds gate while base kinds leave it ungated is a note naming those kinds; it is probably one feature's member left in the base.
 

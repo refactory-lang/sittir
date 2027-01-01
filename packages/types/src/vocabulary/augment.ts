@@ -29884,7 +29884,6 @@ declare module './contract.ts' {
 			| 'union-types'
 			| 'union-visibility'
 			| 'unsigned-shift'
-			| 'valued-breaks'
 			| 'variadic-parameters'
 			| 'visibility'
 			| 'volatile-fields'
