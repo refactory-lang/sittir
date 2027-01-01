@@ -2,10 +2,9 @@
 // Only the benchmark worker's in-memory flag changes. No files in the measured tree change.
 import assert from 'node:assert/strict';
 import { performance } from 'node:perf_hooks';
-import { pathToFileURL } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { resolve } from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { fileURLToPath } from 'node:url';
 
 const load = path => import(pathToFileURL(resolve(path)));
 const { default: rust } = await load('packages/rust/dist/index.js');
@@ -192,7 +191,17 @@ async function worker(pair) {
         stats[prefix+'EditAndPrint'] = clock()-begin;
         assert.equal(arena.publications-prior, Number(on));
         assert.equal(result,printed);
-        if (which==='now') {
+        if (which.startsWith('gap')) {
+          // A fresh tree for each print count. Pay scheduled work before
+          // the next print or release. Deliberate wait time is kept separate.
+          await drain(which+'Idle');
+          const times = Number(which.slice(3));
+          for (let i=1;i<times;++i) {
+            const next = measure(which+'Again'+i,()=>render(engine,root));
+            assert.equal(next,printed);
+            await drain(which+'Pause'+i);
+          }
+        } else if (which==='now') {
           // Release below without waiting or reading again.
         } else if (which==='repeat') {
           assert.equal(measure('again',()=>render(engine,root)),printed);
@@ -206,7 +215,7 @@ async function worker(pair) {
           read(engine,root,prefix,expected);
           lookup(engine,root,'readyQuery');
         } else if (which==='reverse') {
-          measure('reverseEdit',()=>root.$update(d=>void d.statements.reverse()));
+          measure('reverseList',()=>root.$update(d=>void d.statements.reverse()));
           assert.equal(root.statements()[0].name().$text(), expected[n-1]);
           assert.equal(root.statements()[n-1].name().$text(), expected[0]);
         } else if (which==='force') {
@@ -227,6 +236,13 @@ async function worker(pair) {
         global.gc?.();
         await tick();
         await scenario(n,which);
+      }
+      if (n === 6400) {
+        for (let i=0;i<4;++i) {
+          global.gc?.();
+          await tick();
+          await scenario(n,'gap'+(1+((pair+i)%4)));
+        }
       }
       assert.equal(stats.nowPrintMoveCalls ?? 0, Number(on));
       assert.ok(!on || stats.idleDrainCalls>0);
