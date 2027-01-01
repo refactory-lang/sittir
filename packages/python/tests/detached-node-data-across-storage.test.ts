@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
-import { PLAIN_KINDS, readStored, toDetachedNodeData } from '@sittir/common/utils';
+import { createEngine } from '@semmetree/common';
+import { PLAIN_KINDS, readStored, toDetachedNodeData } from '@semmetree/common/utils';
 import python from '../src/index.ts';
 
 type Engine = {

@@ -2,7 +2,7 @@
  * Type-level pins: a qualified object creation takes a class body with or without type arguments, as both of its arms
  * do.
  *
- * Compile-time only: `pnpm --filter @sittir/java type-check`.
+ * Compile-time only: `pnpm --filter @semmetree/java type-check`.
  */
 
 import type * as T from '../src/types.ts';

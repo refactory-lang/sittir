@@ -1,7 +1,7 @@
 import { mkdirSync, existsSync, writeFileSync, renameSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { basename, dirname, join, posix } from 'node:path';
-import { layerPath, packageRequire, parserNameOf, SCANNER_SOURCES, sittirDirOf, topLayerPath, TRACKED_SCANNER_COPIES, upstreamScannerDirOf, type GrammarPackage } from '../grammars.ts';
-import { GRAMMAR_ENTRY, grammarTypePrefix, upstreamPackage } from '@sittir/model/grammars';
+import { layerPath, packageRequire, parserNameOf, SCANNER_SOURCES, semmetreeDirOf, topLayerPath, TRACKED_SCANNER_COPIES, upstreamScannerDirOf, type GrammarPackage } from '../grammars.ts';
+import { GRAMMAR_ENTRY, grammarTypePrefix, upstreamPackage } from '@semmetree/model/grammars';
 import { upstreamFileTypes } from '../compiler/upstream-file-types.ts';
 import { ensureConflictResolutions } from './conflict-resolutions-file.ts';
 
@@ -29,8 +29,8 @@ export interface TranspileResult {
 
 export function transpileOverrides(opts: TranspileOptions): TranspileResult {
 	const grammar = parserNameOf(opts.package);
-	const inputPath = layerPath(opts.package, 'sittir');
-	const outputDir = opts.outputDir ?? sittirDirOf(opts.package);
+	const inputPath = layerPath(opts.package, 'semmetree');
+	const outputDir = opts.outputDir ?? semmetreeDirOf(opts.package);
 	const outputPath = join(outputDir, 'grammar.js');
 
 	if (!existsSync(inputPath)) {
@@ -78,8 +78,8 @@ export function transpileOverrides(opts: TranspileOptions): TranspileResult {
 				metadata: {
 					version: '0.0.1',
 					license: 'MIT',
-					description: `Sittir-bundled ${grammar} grammar`,
-					authors: [{ name: 'sittir', email: 'noreply@example.com' }]
+					description: `Semmetree-bundled ${grammar} grammar`,
+					authors: [{ name: 'semmetree', email: 'noreply@example.com' }]
 				}
 			},
 			null,

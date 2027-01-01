@@ -1,6 +1,6 @@
 import { emitModule } from './bindings/read.ts';
 import { GrammarDiagnosticError } from './compiler/diagnostics/grammar-diagnostics.ts';
-import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
+import type { GrammarDiagnostic } from '@semmetree/model/diagnostics';
 import { formatSource } from './format-source.ts';
 import { assertAsciiSource } from './util/generated-source.ts';
 import type { EmitDiagnostic, EmitModule, EmitRequest } from './emitters/inputs/index.ts';

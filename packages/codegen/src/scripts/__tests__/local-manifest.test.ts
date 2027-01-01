@@ -27,11 +27,11 @@ vi.mock('../../transpile/tree-sitter-cli.ts', async (importOriginal) => {
 });
 
 const GRAMMAR = 'python';
-const GRAMMAR_SOURCE = 'packages/python/grammar.sittir.ts';
+const GRAMMAR_SOURCE = 'packages/python/grammar.smtree.ts';
 const CODEGEN_SOURCE = 'packages/codegen/src/emit.ts';
 const CODEGEN_TEST = 'packages/codegen/src/__tests__/emit.test.ts';
 const GENERATED = 'packages/python/src/from-codegen.ts';
-const UPSTREAM_RECORD = 'packages/python/.sittir/upstream.json';
+const UPSTREAM_RECORD = 'packages/python/.smtree/upstream.json';
 
 let repo: string;
 let toolchainCache: string;
@@ -107,13 +107,13 @@ const toolchainExecutable = (dir: string, name: string, versionLine: string): vo
 };
 
 beforeEach(() => {
-	toolchainCache = mkdtempSync(join(tmpdir(), 'sittir-toolchain-'));
+	toolchainCache = mkdtempSync(join(tmpdir(), 'semmetree-toolchain-'));
 	vi.stubEnv('XDG_CACHE_HOME', toolchainCache);
 	vi.stubEnv('TREE_SITTER_WASI_SDK_PATH', undefined);
 	vi.stubEnv('TREE_SITTER_BINARYEN_PATH', undefined);
 	installToolchain(join(toolchainCache, 'tree-sitter', 'wasi-sdk'), '34.0');
 	installToolchain(join(toolchainCache, 'tree-sitter', 'binaryen'), '132');
-	repo = mkdtempSync(join(tmpdir(), 'sittir-stamp-'));
+	repo = mkdtempSync(join(tmpdir(), 'semmetree-stamp-'));
 	git('init', '-q', '-b', 'master');
 	write('.gitignore', 'node_modules\n');
 	write(GRAMMAR_SOURCE, 'grammar one');
@@ -318,7 +318,7 @@ describe('the shared runtime generation executes as a source', () => {
 		write(
 			'packages/common/package.json',
 			JSON.stringify({
-				name: '@sittir/common',
+				name: '@semmetree/common',
 				exports: {
 					'.': { types: './dist/index.d.ts', import: './dist/index.js' },
 					'./error-kind': { types: './src/error-kind.ts', import: './src/error-kind.ts' }
@@ -333,7 +333,7 @@ describe('the shared runtime generation executes as a source', () => {
 		write('packages/common/src/engine.ts', 'export const unrelated = 1;\n');
 		write(
 			CODEGEN_SOURCE,
-			"import { hostTemplateFor } from '@sittir/common';\nimport type { Shape } from '@sittir/common';\nimport { ERROR_KIND_ID } from '@sittir/common/error-kind';\nconst emitted = \"import { unrelated } from './engine.ts';\";\n"
+			"import { hostTemplateFor } from '@semmetree/common';\nimport type { Shape } from '@semmetree/common';\nimport { ERROR_KIND_ID } from '@semmetree/common/error-kind';\nconst emitted = \"import { unrelated } from './engine.ts';\";\n"
 		);
 		regenerate();
 		commitAll('common in use');

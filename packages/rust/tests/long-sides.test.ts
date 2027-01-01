@@ -3,7 +3,7 @@
 // of what they hold alike, also where the node is a list that keeps its own choice
 // of a separator after its last item.
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 import rust from '../src/index.ts';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */

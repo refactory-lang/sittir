@@ -38,7 +38,7 @@ Compatibility entry point for `compileNodeMap`. Tools that need an assembled nod
 
 ### `packages/tools/src/codegen-surface.ts::compileNodeMap`
 
-The node map of `compileGrammarOf`. With `unbound`, it compiles layer 1, `grammar.sittir.ts`, with the id tables that evaluation predicts: the base grammar's model, which the grammar bindings are derived against. Canonical grammar diagnosis resolves declared preferences through the existing site resolver, and compilation hydrates slot references. Both tool loader names share this path; phase-specific tools retain `evaluateGrammar` and `buildSimplifiedGrammar`.
+The node map of `compileGrammarOf`. With `unbound`, it compiles layer 1, `grammar.smtree.ts`, with the id tables that evaluation predicts: the base grammar's model, which the grammar bindings are derived against. Canonical grammar diagnosis resolves declared preferences through the existing site resolver, and compilation hydrates slot references. Both tool loader names share this path; phase-specific tools retain `evaluateGrammar` and `buildSimplifiedGrammar`.
 
 ### `packages/tools/src/sync-base.ts::syncBase`
 
@@ -50,7 +50,7 @@ The repository's `SyncBaseTarget`: every registered grammar's generated roots (s
 
 ### `packages/tools/src/regen.ts::regenerateGrammars`
 
-Installs a missing wasm toolchain first (`ensureWasmToolchain`), so every fingerprint it and the generations take names the toolchain that builds the parsers. Then writes the vocabulary path list (`writeVocabularyPaths`), once per run and whether or not any grammar is stale, since no grammar owns it. Regenerates the stale ones of `grammars` (all of them under `force`), each step in a fresh `gen` process, in two passes. The first generates every stale grammar at once (`gen --all --no-build-native --no-workspace-check`, at most `availableParallelism()` at a time, through `runPrefixed`), with no native build, because cargo resolves every workspace crate and a grammar not yet regenerated would not compile against the new emitters. The second builds each native binding in turn from the sources the first wrote (`gen --native-only`, which generates nothing, through `buildNative`), and only the last runs the workspace check (`runWorkspaceCheck`). When no grammar is regenerated, it runs the workspace check itself, once, after any re-extraction, so a run in which everything is fresh still proves the workspace compiles. The bindings build one at a time: they share a cargo target, and sittir-core must recompile under each grammar's napi typedef folder for its types to reach that grammar's `index.d.ts`. Before any work it clears the completion record (`clearRegenRecord`) of every grammar it regenerates, and it writes each one's record (`writeRegenRecord`) only after every native build and the workspace check have succeeded; a run that fails anywhere leaves those grammars to regenerate on the next run, however fresh their files look. A grammar whose generation and native binary are current but whose fixtures are not (`staleness`) instead has only its parity fixtures re-extracted (`gen --all --post-generate-only`, at most `availableParallelism()` at a time, output prefixed), after the native builds; its record is written once that succeeds. A run that succeeds ends with one line per grammar: its outcome from `pendingWork` (or `regenerated: forced`) and its diagnostic counts by severity (`severitySummary` over `readGrammarDiagnostics`). Each record carries the source hash and fixture sources taken before any work starts (`runInputs`), beside the binary and fixture files hashed after (`recordAfter`). Returns the exit status of the first generation that failed, in grammar order, before any native build starts; otherwise that of a failed native build (1 when it has none), then that of the first failed re-extraction, then that of its own workspace check; 0 when every one succeeds: `regen:all` exits with it, and `repoSyncTarget` throws on it. `pnpm run regen:all` runs it over the stable grammars, and `repoSyncTarget` over the grammars a merge affected.
+Installs a missing wasm toolchain first (`ensureWasmToolchain`), so every fingerprint it and the generations take names the toolchain that builds the parsers. Then writes the vocabulary path list (`writeVocabularyPaths`), once per run and whether or not any grammar is stale, since no grammar owns it. Regenerates the stale ones of `grammars` (all of them under `force`), each step in a fresh `gen` process, in two passes. The first generates every stale grammar at once (`gen --all --no-build-native --no-workspace-check`, at most `availableParallelism()` at a time, through `runPrefixed`), with no native build, because cargo resolves every workspace crate and a grammar not yet regenerated would not compile against the new emitters. The second builds each native binding in turn from the sources the first wrote (`gen --native-only`, which generates nothing, through `buildNative`), and only the last runs the workspace check (`runWorkspaceCheck`). When no grammar is regenerated, it runs the workspace check itself, once, after any re-extraction, so a run in which everything is fresh still proves the workspace compiles. The bindings build one at a time: they share a cargo target, and semmetree-core must recompile under each grammar's napi typedef folder for its types to reach that grammar's `index.d.ts`. Before any work it clears the completion record (`clearRegenRecord`) of every grammar it regenerates, and it writes each one's record (`writeRegenRecord`) only after every native build and the workspace check have succeeded; a run that fails anywhere leaves those grammars to regenerate on the next run, however fresh their files look. A grammar whose generation and native binary are current but whose fixtures are not (`staleness`) instead has only its parity fixtures re-extracted (`gen --all --post-generate-only`, at most `availableParallelism()` at a time, output prefixed), after the native builds; its record is written once that succeeds. A run that succeeds ends with one line per grammar: its outcome from `pendingWork` (or `regenerated: forced`) and its diagnostic counts by severity (`severitySummary` over `readGrammarDiagnostics`). Each record carries the source hash and fixture sources taken before any work starts (`runInputs`), beside the binary and fixture files hashed after (`recordAfter`). Returns the exit status of the first generation that failed, in grammar order, before any native build starts; otherwise that of a failed native build (1 when it has none), then that of the first failed re-extraction, then that of its own workspace check; 0 when every one succeeds: `regen:all` exits with it, and `repoSyncTarget` throws on it. `pnpm run regen:all` runs it over the stable grammars, and `repoSyncTarget` over the grammars a merge affected.
 
 ### `packages/tools/src/regen.ts::pendingWork`
 
@@ -78,7 +78,7 @@ What a grammar needs, or undefined when it is current. A full regeneration when 
 
 ### `packages/tools/src/regen.ts::RegenerateOptions`
 
-`force` regenerates every grammar, fresh or not: `regen:all --force` or `SITTIR_REGEN_FORCE=1`. `verbose` streams every child's output as it prints it, as `regen:all --verbose` or `SITTIR_REGEN_VERBOSE=1`; without it the run is quiet (`runPrefixed`, `buildNative`).
+`force` regenerates every grammar, fresh or not: `regen:all --force` or `SMTREE_REGEN_FORCE=1`. `verbose` streams every child's output as it prints it, as `regen:all --verbose` or `SMTREE_REGEN_VERBOSE=1`; without it the run is quiet (`runPrefixed`, `buildNative`).
 
 ### `packages/tools/src/regen.ts::runPrefixed`
 
@@ -110,7 +110,7 @@ What a finished regeneration of one grammar produced: the source hash it generat
 
 ### `packages/tools/src/regen-record.ts::readRegenRecord`
 
-The grammar's completion record, from `node_modules/.cache/sittir/regen/<grammar>.json` under `cwd`, or undefined when there is none.
+The grammar's completion record, from `node_modules/.cache/semmetree/regen/<grammar>.json` under `cwd`, or undefined when there is none.
 
 ### `packages/tools/src/regen-record.ts::writeRegenRecord`
 
@@ -284,7 +284,7 @@ A package manifest's `exports`: each subpath's conditions and the file each one 
 What a packed manifest's exports get wrong: a subpath the workspace exports that
 the pack does not (outside the workspace-only list), and a condition naming a
 file the pack does not hold. The workspace exports some entries from `src`, so
-that tree-sitter's run of a grammar and sittir's own builds resolve them with no
+that tree-sitter's run of a grammar and semmetree's own builds resolve them with no
 `dist`; a package ships only `dist`, so `publishConfig.exports` replaces the map
 when pnpm packs it. That replacement is whole, so a subpath added to `exports`
 alone would vanish from the published package.
@@ -307,11 +307,11 @@ The bytes a consumer on this host installs of a grammar, from one tree: the gram
 
 ### `packages/tools/src/scripts/published-shape.ts::module`
 
-Checks a grammar package as a consumer receives it. It packs `@sittir/types`, `@sittir/common` and each grammar with `pnpm pack` (which rewrites `workspace:*` to versions), runs `nativePackGaps` over each grammar tarball, installs the tarballs into a directory under the system temp directory — outside the workspace, so nothing resolves through workspace links or source aliases — and there creates an engine, parses a sample and renders it back. Failures the workspace hides show up here: a binary missing from `files`, a loader path that only resolves in the repo, a dependency that is not declared. A types file type-checked there reads a portable path through the map that each bound grammar's package exports, so a map that is missing or resolves to `any` fails. `--release` requires a binary for every target in `NATIVE_TARGETS` and no other binary; without it the host's binary is enough. The temp directory is removed when the run ends, pass or fail.
+Checks a grammar package as a consumer receives it. It packs `@semmetree/types`, `@semmetree/common` and each grammar with `pnpm pack` (which rewrites `workspace:*` to versions), runs `nativePackGaps` over each grammar tarball, installs the tarballs into a directory under the system temp directory — outside the workspace, so nothing resolves through workspace links or source aliases — and there creates an engine, parses a sample and renders it back. Failures the workspace hides show up here: a binary missing from `files`, a loader path that only resolves in the repo, a dependency that is not declared. A types file type-checked there reads a portable path through the map that each bound grammar's package exports, so a map that is missing or resolves to `any` fails. `--release` requires a binary for every target in `NATIVE_TARGETS` and no other binary; without it the host's binary is enough. The temp directory is removed when the run ends, pass or fail.
 
 ### `packages/tools/src/probe/ast-diff.ts::run`
 
-Compares the tree-sitter parse trees of two files with the validator's comparison (`astStructuralDiff`), so two renderings of one source can be shown to have the same tree without a second comparer. Both files are parsed with the grammar's own parser (the sittir-built wasm, so the kinds are the grammar's, variant kinds included), and the diff walks visible children: kind, field names, named and anonymous children, leaf text. Whitespace and trivia between tokens are not nodes and do not count; comments are compared as extras. It exits non-zero and names the first differing path when the trees differ.
+Compares the tree-sitter parse trees of two files with the validator's comparison (`astStructuralDiff`), so two renderings of one source can be shown to have the same tree without a second comparer. Both files are parsed with the grammar's own parser (the semmetree-built wasm, so the kinds are the grammar's, variant kinds included), and the diff walks visible children: kind, field names, named and anonymous children, leaf text. Whitespace and trivia between tokens are not nodes and do not count; comments are compared as extras. It exits non-zero and names the first differing path when the trees differ.
 
 ### `packages/tools/src/scripts/collect-baseline.ts::GrammarEntry`
 
@@ -477,7 +477,7 @@ The count of read-render-parse matches that needed spelling normalization.
 
 ### `packages/tools/src/probe/stages.ts::run`
 
-`sittir tool probe-stages`: one kind's rule as each compiler phase leaves it (evaluate, link, normalize, simplify), the assembled node, its interface and its template, as JSON. The template is emitted without join facts (`NO_JOINS`), so a fixed token's own seams are absent from it while generation emits them: Java's `method_declaration` ends in `choice(field('body', block), ';')`, whose `;` arm is plain text here and `[seam semi_before, ";"]` in generation, and the two take different paths through `emitChoice`. A template fix seen here is confirmed by generating the grammar.
+`semmetree tool probe-stages`: one kind's rule as each compiler phase leaves it (evaluate, link, normalize, simplify), the assembled node, its interface and its template, as JSON. The template is emitted without join facts (`NO_JOINS`), so a fixed token's own seams are absent from it while generation emits them: Java's `method_declaration` ends in `choice(field('body', block), ';')`, whose `;` arm is plain text here and `[seam semi_before, ";"]` in generation, and the two take different paths through `emitChoice`. A template fix seen here is confirmed by generating the grammar.
 
 ### `packages/tools/src/scripts/record-test-run.ts::VitestJsonAssertionResult`
 
@@ -553,7 +553,7 @@ Reads the vitest JSON report and prints its per-file durations, the slowest test
 
 ### `packages/tools/src/scripts/grammar-rule.ts::GrammarRuleOptions`
 
-Options for `run`: the grammar whose `.sittir/src/grammar.json` is read, and the rule name to print.
+Options for `run`: the grammar whose `.smtree/src/grammar.json` is read, and the rule name to print.
 
 ### `packages/tools/src/scripts/grammar-rule.ts::GrammarJsonRule`
 
@@ -569,7 +569,7 @@ Reads the grammar.json at a path and returns the named rule in compact form. Thr
 
 ### `packages/tools/src/scripts/grammar-rule.ts::run`
 
-Prints one rule of `packages/<grammar>/.sittir/src/grammar.json` in compact form. Returns 0 when the rule was printed. Returns 1, printing the reason to stderr, when the grammar.json cannot be read, has no rule of that name, or holds a rule type the printer does not know.
+Prints one rule of `packages/<grammar>/.smtree/src/grammar.json` in compact form. Returns 0 when the rule was printed. Returns 1, printing the reason to stderr, when the grammar.json cannot be read, has no rule of that name, or holds a rule type the printer does not know.
 
 ### `packages/tools/src/scripts/type-errors.ts::TypeErrorsOptions`
 
@@ -703,7 +703,7 @@ Every module specifier a source text names: an import, an export or namespace ex
 
 ### `packages/tools/src/native-pack.ts::forwardedSubpaths`
 
-The export subpaths of `pkg` that the sources under `sourceDir` name (`moduleSpecifiersOf`), read from the sources so the list is never written by hand. The published guard asks it which of `@sittir/model`'s subpaths `@sittir/common` forwards: those are published, and the rest are workspace-only.
+The export subpaths of `pkg` that the sources under `sourceDir` name (`moduleSpecifiersOf`), read from the sources so the list is never written by hand. The published guard asks it which of `@semmetree/model`'s subpaths `@semmetree/common` forwards: those are published, and the rest are workspace-only.
 
 ### `packages/tools/src/native-pack.ts::unforwardedExportGaps`
 
@@ -715,7 +715,7 @@ All of standard input, or of the stream given, read to its end as UTF-8 text. It
 
 ### `packages/tools/src/rust-source.ts::readRust`
 
-Parses Rust source with sittir's own rust engine and hands the file's items to a reader, while the engine is alive. Tools that read sittir's Rust go through it, so a change in layout changes nothing they see. The engine's packages and addon must be built.
+Parses Rust source with semmetree's own rust engine and hands the file's items to a reader, while the engine is alive. Tools that read semmetree's Rust go through it, so a change in layout changes nothing they see. The engine's packages and addon must be built.
 
 ### `packages/tools/src/rust-source.ts::RustSourceEngine`
 

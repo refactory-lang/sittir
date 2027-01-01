@@ -1,4 +1,4 @@
-import { scopeBuilders } from '@sittir/common/engine';
+import { scopeBuilders } from '@semmetree/common/engine';
 import { afterAll, describe, expect, it } from 'vitest';
 import { requireGrammarModule } from '../src/grammar-internals.ts';
 import { disposeNativeEngines, loadNativeEngine } from '../src/validate/common.ts';

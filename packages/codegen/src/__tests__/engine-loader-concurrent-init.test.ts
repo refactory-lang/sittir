@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { Parser as TSParser } from 'web-tree-sitter';
 import { loadWebTreeSitter, treeParser } from '../engine-loader.ts';
 
-const wasm = fileURLToPath(new URL('../../../rust/.sittir/parser.wasm', import.meta.url));
+const wasm = fileURLToPath(new URL('../../../rust/.smtree/parser.wasm', import.meta.url));
 
 describe('loadWebTreeSitter — concurrent callers', () => {
 	it('initializes the web-tree-sitter binding once, shared by callers already in flight', async () => {

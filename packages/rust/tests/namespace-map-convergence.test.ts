@@ -30,7 +30,7 @@ import type {
 	TypeParameter
 } from '../src/index.ts';
 import type { buildParametersElements } from '../src/factories/raw.ts';
-import type { Admit, DirectValue } from '@sittir/types';
+import type { Admit, DirectValue } from '@semmetree/types';
 
 type Equals<A, B> = (<T>() => T extends A ? 1 : 2) extends <T>() => T extends B ? 1 : 2 ? true : false;
 

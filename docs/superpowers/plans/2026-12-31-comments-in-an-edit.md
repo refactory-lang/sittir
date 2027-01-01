@@ -4,13 +4,13 @@
 
 **Goal:** in an edit, `build.comment(text)` picks the form that fits the place, a side refuses a comment that can't stand there, and the builders of the forms have the vocabulary's names in every language.
 
-**Architecture:** the draft already checks each entry when it is put on a side (`DraftEdit.#entryTaken` in `packages/common/src/with-draft.ts`) and refuses some comment kinds by kind and side (`refusedComments`). The form is picked at that point, and the refusal gains the place. The writer in `rust/crates/sittir-core` moves a comment that nobody put where it stands. Names come from `bindings.scm` through the generated `grammar.bindings.ts`.
+**Architecture:** the draft already checks each entry when it is put on a side (`DraftEdit.#entryTaken` in `packages/common/src/with-draft.ts`) and refuses some comment kinds by kind and side (`refusedComments`). The form is picked at that point, and the refusal gains the place. The writer in `rust/crates/semmetree-core` moves a comment that nobody put where it stands. Names come from `bindings.scm` through the generated `grammar.bindings.ts`.
 
-**Tech stack:** TypeScript (codegen, `@sittir/common`), Rust (`sittir-core`), the generated packages.
+**Tech stack:** TypeScript (codegen, `@semmetree/common`), Rust (`semmetree-core`), the generated packages.
 
 **Spec:** [builders, "Comments"](../specs/2026-12-25-builders-design.md#comments); [formatting, "A comment that ends its line"](../specs/2026-12-25-formatting-design.md#a-comment-that-ends-its-line); [lowerings, section 7](../specs/2026-12-30-lowerings-design.md#7-the-lowerings-for-comments). Read them first. This plan doesn't restate them.
 
-**Reviewer:** sittir-brainstorm. Each task is a PR of its own.
+**Reviewer:** smtree-brainstorm. Each task is a PR of its own.
 
 ## Global constraints
 
@@ -25,11 +25,11 @@
 
 | task | executor | waits for |
 | --- | --- | --- |
-| 1. Python's half of the writer | sittir-implement | nothing |
-| 2. The names of the forms | sittir-vocab, in the grammar bundle | nothing |
-| 3. `build.comment(text)` picks the form | sittir-engine-api | 1 for python, 2 for the names |
-| 4. A side refuses what can't stand there | sittir-engine-api | 3, and for typescript and go the fact "a line may end here" (sittir-vocab, `.sittir/join-seams.json`) |
-| 5. The writer for typescript and go, and the end of the interim rule | sittir-implement, sittir-tooling | the same fact, and the PR that carries comments through the portable API |
+| 1. Python's half of the writer | smtree-implement | nothing |
+| 2. The names of the forms | smtree-vocab, in the grammar bundle | nothing |
+| 3. `build.comment(text)` picks the form | smtree-engine-api | 1 for python, 2 for the names |
+| 4. A side refuses what can't stand there | smtree-engine-api | 3, and for typescript and go the fact "a line may end here" (smtree-vocab, `.smtree/join-seams.json`) |
+| 5. The writer for typescript and go, and the end of the interim rule | smtree-implement, smtree-tooling | the same fact, and the PR that carries comments through the portable API |
 
 ## Review focus
 
@@ -46,10 +46,10 @@
 **Status:** not started. It starts from `feat/comment-ends-line`, which is parked.
 
 **Files:**
-- Modify: `rust/crates/sittir-core/src/spacing.rs`, `rust/crates/sittir-core/src/spacing/splice.rs`, `rust/crates/sittir-core/src/options.rs`
-- Modify: `packages/python/grammar.sittir.ts`, one line: `layout: { newline: { outside: '\\', within: '' } }`, as formatting section 7 says. It changes options only: python's parser comes out unchanged. The line is a commit of its own, with the code that reads it (sittir-vocab, 2026-12-31: it can ride in this PR)
+- Modify: `rust/crates/semmetree-core/src/spacing.rs`, `rust/crates/semmetree-core/src/spacing/splice.rs`, `rust/crates/semmetree-core/src/options.rs`
+- Modify: `packages/python/grammar.smtree.ts`, one line: `layout: { newline: { outside: '\\', within: '' } }`, as formatting section 7 says. It changes options only: python's parser comes out unchanged. The line is a commit of its own, with the code that reads it (smtree-vocab, 2026-12-31: it can ride in this PR)
 - Modify: `listsMayBreak` in `packages/codegen/src/dsl/wire/options-block.ts`, which refuses every form but `'lists'` today. It takes python's form too and answers false for it: python's lists don't break for a line width yet (formatting section 11)
-- Test: `packages/python/tests/comment-ends-line.test.ts`, `rust/crates/sittir-core/tests/`
+- Test: `packages/python/tests/comment-ends-line.test.ts`, `rust/crates/semmetree-core/tests/`
 
 **Interfaces:**
 - Consumes: `SpacingWriter::defer_trailing`, `write_deferred` and `hold_line_end`, and the held comment of the branch
@@ -94,7 +94,7 @@ expect(namesUnder(python.build.comment)).toEqual(['line']);
 expect(namesUnder(rust.build.comment)).toEqual(['block', 'block.doc', 'block.doc.inner', 'line', 'line.doc', 'line.doc.inner']);
 ```
 
-- [ ] **Step 2:** C#'s arms get names in its grammar first: `variant('line', { default: true })` and `variant('block')` on `comment`, as Go and TypeScript have them. `arm1` is a number that sittir gave the arm, and in a public name it is a bug (the user, 2026-12-31). Then the generated layer writes the names. Kinds that bindings claim take the name of their path anyway once [renames reach the parser](../specs/2026-12-25-grammar-rules-design.md#4-kind-renames-reach-the-parser); if that hasn't landed, only the builder's route is written here, from the same derivation. No list of comment kinds in the generator.
+- [ ] **Step 2:** C#'s arms get names in its grammar first: `variant('line', { default: true })` and `variant('block')` on `comment`, as Go and TypeScript have them. `arm1` is a number that semmetree gave the arm, and in a public name it is a bug (the user, 2026-12-31). Then the generated layer writes the names. Kinds that bindings claim take the name of their path anyway once [renames reach the parser](../specs/2026-12-25-grammar-rules-design.md#4-kind-renames-reach-the-parser); if that hasn't landed, only the builder's route is written here, from the same derivation. No list of comment kinds in the generator.
 - [ ] **Step 3: A doc builder writes its marks.** `comment.block.doc('Adds two numbers.')` is `/** Adds two numbers. */`; `'a\nb'` is `/**⏎ * a⏎ * b⏎ */`; rust's and c#'s `comment.line.doc('a\nb')` is `/// a⏎/// b`. Put on a side, it stands on lines of its own. Today a block above a function stays on the function's line: `/** why */ function f() {`.
 - [ ] **Step 4: Java takes a comment as text,** `'// c'` and `'/* c */'`.
 - [ ] **Before Step 5, a question for the user:** may a plain builder refuse a text that reads as a doc comment, `comment.block('* x')`, and name the doc builder? Today it is the only way to write a doc comment by hand in typescript, java and c#, so nothing refuses it until `comment.block.doc` is there. Rust's cases are in issue 1901.
@@ -153,7 +153,7 @@ expect(put('return y;', 'y', 'leading', '* x')).toBe('return /* * x */ y;');
 **Status:** not started.
 
 **Files:**
-- Modify: `rust/crates/sittir-core/src/spacing.rs` and what carries the fact of a gap to it (`JoinArm`), the emitter that writes it
+- Modify: `rust/crates/semmetree-core/src/spacing.rs` and what carries the fact of a gap to it (`JoinArm`), the emitter that writes it
 - Modify: the portable build's place for a carried comment (`packages/codegen/src/emitters/pinned/portable-build.ts`)
 - Test: `packages/<lang>/tests/comment-ends-line.test.ts` from `feat/comment-ends-line`
 

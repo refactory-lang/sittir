@@ -2,11 +2,11 @@
  * Type-level pins: a body in braces has one slot, so its builder takes that slot's value, and the loose surface takes the
  * config beside it. No form takes a field it sets, and the node a form builds reads what the form sets.
  *
- * Compile-time only: `pnpm --filter @sittir/typescript type-check`.
+ * Compile-time only: `pnpm --filter @semmetree/typescript type-check`.
  */
 
 import typescript from '../src/index.ts';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 import type { Expect, FormReads } from '../../types/tests/support/row-is-the-call.ts';
 import type { ir as looseIr } from '../src/ir.ts';
 import type { ir as strictIr } from '../src/ir-strict.ts';

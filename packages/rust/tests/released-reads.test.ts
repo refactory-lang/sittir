@@ -1,7 +1,7 @@
 import { setImmediate as nextTurn } from 'node:timers/promises';
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
-import { recordOf } from '@sittir/common/utils';
+import { createEngine } from '@semmetree/common';
+import { recordOf } from '@semmetree/common/utils';
 import { arenaRefOf } from '../../common/src/built-ref.ts';
 import rust from '../src/index.ts';
 

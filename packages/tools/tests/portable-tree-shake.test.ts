@@ -1,7 +1,7 @@
 import { join } from 'node:path';
 import { build } from 'esbuild';
 import { describe, expect, it } from 'vitest';
-import { REPO_ROOT } from '@sittir/codegen/grammars';
+import { REPO_ROOT } from '@semmetree/codegen/grammars';
 
 const bundled = async (entry: string): Promise<string> => {
 	const { outputFiles } = await build({

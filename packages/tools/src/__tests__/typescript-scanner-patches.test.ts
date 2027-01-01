@@ -56,7 +56,7 @@ it("refuses the grammar's reserved words as a `let` binding, and no others", () 
 	const typescript = new URL('../../../typescript/', import.meta.url);
 	const scanner = readFileSync(new URL('common/scanner.h', typescript), 'utf8');
 	const list = /RESERVED_WORDS\[\] = \{([^}]*)\}/.exec(scanner)?.[1] ?? '';
-	const grammar: { reserved: { global: { value: string }[] } } = JSON.parse(readFileSync(new URL('.sittir/src/grammar.json', typescript), 'utf8'));
+	const grammar: { reserved: { global: { value: string }[] } } = JSON.parse(readFileSync(new URL('.smtree/src/grammar.json', typescript), 'utf8'));
 	expect([...list.matchAll(/"(\w+)"/g)].map((match) => match[1]).sort()).toEqual(grammar.reserved.global.map((word) => word.value).sort());
 });
 

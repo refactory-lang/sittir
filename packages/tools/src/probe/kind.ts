@@ -24,7 +24,7 @@
  * - `cst`:       tree-sitter parse result as a structured tree (type / named /
  *                text / field-name / children). Shows EXACTLY what tree-sitter
  *                emits, including anonymous tokens and field assignments.
- * - `untypedNode`:  output of `readNode(root)` — sittir's UntypedNode view.
+ * - `untypedNode`:  output of `readNode(root)` — semmetree's UntypedNode view.
  *                Shows `$type` (the grammar-symbol
  *                wire identity stamped by the read).
  * - `rendered`:  output of `render(untypedNode)` — the text re-emitted by the
@@ -35,16 +35,16 @@
  * With `--baseline <dir>`:
  *   - `baseline`: same shape as the top-level report, computed via the
  *                 baseline dir's `src/records/views.ts` + `templates/` (and optionally
- *                 `.sittir/parser.wasm` with `--baseline-parser`).
+ *                 `.smtree/parser.wasm` with `--baseline-parser`).
  *   - `compare`:  `{ renderedEqual, renderedLenDelta, astShapeEqual,
  *                   inputAstShapeEqual, summary }` — quick verdict on
  *                 whether the two pipelines agreed.
  *
  * With `--shipped`:
  *   - `shipped`: `{ cst, sexp, hasError }` from parsing the SAME source with
- *                the grammar's upstream parser (`.sittir/upstream.wasm`, the
- *                unmodified upstream grammar) instead of sittir's override-compiled
- *                `packages/<lang>/.sittir/parser.wasm`. Lets a single probe
+ *                the grammar's upstream parser (`.smtree/upstream.wasm`, the
+ *                unmodified upstream grammar) instead of semmetree's override-compiled
+ *                `packages/<lang>/.smtree/parser.wasm`. Lets a single probe
  *                answer "does this diverge in the override grammar, or does
  *                the real grammar already parse it this way?" without
  *                standing up a corpus-wide base-vs-override sweep.
@@ -109,11 +109,11 @@ import {
 	findReparsedNodeAtOffset
 } from '../validate/read-render-parse.ts';
 import { join } from 'node:path';
-import { sittirDirOf } from '@sittir/codegen/grammars';
+import { semmetreeDirOf } from '@semmetree/codegen/grammars';
 import { load } from '../codegen-surface.ts';
-import type { AnyUntypedNode, NodeCoordinate } from '@sittir/types';
-import { sourceSpans, type ByteSpan, type SourceSpans } from '@sittir/common';
-import { coordinateOf, dataOf, spanOf, readNode as readUntyped, PLAIN_KINDS, toNodeData, type TreeHandle } from '@sittir/common/utils';
+import type { AnyUntypedNode, NodeCoordinate } from '@semmetree/types';
+import { sourceSpans, type ByteSpan, type SourceSpans } from '@semmetree/common';
+import { coordinateOf, dataOf, spanOf, readNode as readUntyped, PLAIN_KINDS, toNodeData, type TreeHandle } from '@semmetree/common/utils';
 import { readStdin } from '../read-stdin.ts';
 // ---------------------------------------------------------------------------
 // CLI
@@ -493,7 +493,7 @@ export async function probe(
 		 *  + templates/ resolution to that dir for this probe pass.
 		 *  See `--baseline` CLI flag. */
 		baselineDir?: string;
-		/** When true, also load the parser from `<baselineDir>/.sittir/parser.wasm`
+		/** When true, also load the parser from `<baselineDir>/.smtree/parser.wasm`
 		 *  instead of the current package's. Default false — most baselines
 		 *  only differ in render-side artifacts. */
 		useBaselineParser?: boolean;
@@ -502,7 +502,7 @@ export async function probe(
 		 *    - `js`: parse via web-tree-sitter wasm, read via
 		 *                    `<lang>/src/records/views.ts:readNode`, render
 		 *                    rendered through the native engine.
-		 *    - `native`:     parse via `@sittir/<lang>-native`'s
+		 *    - `native`:     parse via `@semmetree/<lang>-native`'s
 		 *                    embedded `tree_sitter` Rust crate (no
 		 *                    wasm), read via napi `parseAndRead`,
 		 *                    render via napi `render`. Fully native
@@ -621,9 +621,9 @@ export async function probe(
 }
 
 /**
- * Parse `source` with the grammar's upstream parser (`.sittir/upstream.wasm`,
- * the unmodified upstream grammar) rather than sittir's
- * override-compiled `packages/<lang>/.sittir/parser.wasm`. This is the
+ * Parse `source` with the grammar's upstream parser (`.smtree/upstream.wasm`,
+ * the unmodified upstream grammar) rather than semmetree's
+ * override-compiled `packages/<lang>/.smtree/parser.wasm`. This is the
  * "unmodified base grammar" lane: it answers whether a parse divergence
  * originates in the override grammar or already exists upstream, without
  * standing up a corpus-wide base-vs-override sweep (see `--shipped`).
@@ -923,13 +923,13 @@ async function renderUntypedNode(grammar: string, untypedNode: unknown): Promise
 }
 
 /** @internal — the node data the engine renders for `untypedNode`: the
- *  same projection `SittirEngine.render` applies, exposed for the trace. */
+ *  same projection `SemmetreeEngine.render` applies, exposed for the trace. */
 function nativeRenderPayload(untypedNode: unknown): Record<string, unknown> {
 	return toNodeData(plainCopy(untypedNode) as AnyUntypedNode, PLAIN_KINDS) as unknown as Record<string, unknown>;
 }
 
 /** @internal — render via the native napi engine.
- *  `SittirEngine.render(untypedNode)` — stateless, no
+ *  `SemmetreeEngine.render(untypedNode)` — stateless, no
  *  parse / tree dependency. The native crate uses the `tree_sitter`
  *  Rust crate + `tree_sitter_<lang>::LANGUAGE`; zero web-tree-sitter
  *  on this path. */
@@ -957,7 +957,7 @@ async function readNodeOfPath(
 
 function probeLanguage(grammar: string, opts: { readonly baselineDir?: string; readonly useBaselineParser?: boolean }): Promise<ParserLanguage> {
 	return opts.baselineDir && opts.useBaselineParser
-		? languageAt(join(sittirDirOf({ dir: resolveBaselinePath(opts.baselineDir, '.') }), 'parser.wasm'))
+		? languageAt(join(semmetreeDirOf({ dir: resolveBaselinePath(opts.baselineDir, '.') }), 'parser.wasm'))
 		: loadLanguageForGrammar(grammar);
 }
 

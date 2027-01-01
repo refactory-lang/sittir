@@ -39,9 +39,9 @@ import { loadPackageIdTables } from './compiler/generated-metadata.ts';
 import { assertGrammarJsonInlineIntegrity } from './compiler/inline-sets.ts';
 import { DiagnosticSink, PICK_DIAGNOSTIC_CODES, type CompilerDiagnostic } from './types/diagnostics.ts';
 import { OPTION_SLOTS_FILE, optionSlotsEmitInput } from './emitters/option-slots.ts';
-import { nameRefusedWords, refusedWordsOf } from '@sittir/model/portable-table';
-import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
-import { REFUSED_WORDS_FILE } from '@sittir/model/grammars';
+import { nameRefusedWords, refusedWordsOf } from '@semmetree/model/portable-table';
+import type { GrammarDiagnostic } from '@semmetree/model/diagnostics';
+import { REFUSED_WORDS_FILE } from '@semmetree/model/grammars';
 import { assertGatePasses, expectationsInEitherSpelling, FLOORED_PORTABLE_CODES, formatCompilerDiagnostics, formatNamingEvents, fromStaleJoinSeams, GrammarDiagnosticError, REFUSED_PORTABLE_CODES, staleExpectEntries } from './compiler/diagnostics/grammar-diagnostics.ts';
 import { addUnnamedChoiceListener } from './compiler/collect-slots.ts';
 
@@ -169,13 +169,13 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 
 		const joinInput = joinSeamInputOf(nodeMap, compilation.evaluated, generatedIdTables, cfg.grammar);
 		const settled = settleJoinSeams(
-			readJoinSeams(joinInput.parser.sittirDir),
+			readJoinSeams(joinInput.parser.semmetreeDir),
 			joinStampOf(joinInput),
 			cfg.rederiveJoinSeams === true,
 			() => deriveJoinSeams(joinInput)
 		);
 		if ('stale' in settled) {
-			const stale = fromStaleJoinSeams(cfg.grammar, relative(REPO_ROOT, join(joinInput.parser.sittirDir, JOIN_SEAMS_FILE)), settled.stale);
+			const stale = fromStaleJoinSeams(cfg.grammar, relative(REPO_ROOT, join(joinInput.parser.semmetreeDir, JOIN_SEAMS_FILE)), settled.stale);
 			throw new GrammarDiagnosticError([stale], [stale]);
 		}
 		const joins = joinFactsOf(settled.file, joinInput);

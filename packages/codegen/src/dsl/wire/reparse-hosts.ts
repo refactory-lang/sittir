@@ -1,5 +1,5 @@
-import type { ReparseHostsShape } from '@sittir/model/node-model';
-import type { ReparseHostsConfig } from '@sittir/model/reparse-hosts';
+import type { ReparseHostsShape } from '@semmetree/model/node-model';
+import type { ReparseHostsConfig } from '@semmetree/model/reparse-hosts';
 
 export const REPARSE_HOST_PRIORITY: readonly string[] = [
 	'declaration',

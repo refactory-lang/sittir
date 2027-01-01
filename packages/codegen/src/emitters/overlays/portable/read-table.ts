@@ -1,5 +1,5 @@
-import type { PortableCondition, PortableReadEntry, PortableReadTable, SlotModifierTests } from '@sittir/model/portable-read-table';
-import type { QueryPlan } from '@sittir/types';
+import type { PortableCondition, PortableReadEntry, PortableReadTable, SlotModifierTests } from '@semmetree/model/portable-read-table';
+import type { QueryPlan } from '@semmetree/types';
 import { WILDCARD } from '../../../bindings/facts.ts';
 import type { GrammarRoutes, ReadEntry } from '../../../bindings/routes.ts';
 import type { VocabularyAlias } from '../../../bindings/vocabulary.ts';

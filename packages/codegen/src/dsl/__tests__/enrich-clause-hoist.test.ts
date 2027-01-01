@@ -14,11 +14,11 @@
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import { enrich, getEnrichVisibleSubsequenceSources, type EnrichAuthoredConfig } from '../enrich.ts';
 import { installFakeDsl, restoreFakeDsl } from './_test-helpers.ts';
-import { readAnnotations } from '@sittir/model/annotations';
+import { readAnnotations } from '@semmetree/model/annotations';
 
 // enrich's builders call the runtime-injected DSL constructors
 // (globalThis.field/symbol/alias); install the fakes for these raw enrich()
-// calls so construction resolves to sittir's IR shapes.
+// calls so construction resolves to semmetree's IR shapes.
 beforeAll(() => installFakeDsl());
 afterAll(() => restoreFakeDsl());
 
@@ -574,7 +574,7 @@ describe('enrich clause-hoist pass — trailing separator absorption (listSepara
 // stamps (`id`/`_ref`, plus the belt-and-braces `metadata`/`hidden`/`inline`)
 // so `visibleGroupSynthName`'s cross-parent dedupe (`groupDedupeMap`) treats
 // two STRUCTURALLY identical clause bodies as the same group even when the
-// sittir runtime's `createProxy` (dsl/evaluate.ts) has stamped each
+// semmetree runtime's `createProxy` (dsl/evaluate.ts) has stamped each
 // `$.foo` reference with a PARENT-specific `_ref: { from: currentRule, ... }`
 // (tree-sitter's own dsl.js runtime never stamps this, so the two runtimes
 // would otherwise compute different dedupe hashes for the identical body —
@@ -584,7 +584,7 @@ describe('enrich clause-hoist pass — trailing separator absorption (listSepara
 // ---------------------------------------------------------------------------
 describe('enrich clause-hoist pass — cross-parent group dedupe ignores runtime-only stamps', () => {
 	it('two parents with a structurally-identical bare-choice clause body dedupe to ONE shared visible group, even when id/_ref provenance stamps differ', () => {
-		// Simulates the sittir runtime's createProxy provenance stamp
+		// Simulates the semmetree runtime's createProxy provenance stamp
 		// (`id`/`_ref`) landing on an otherwise-identical clause body once per
 		// referencing parent — these tests build raw rule literals directly
 		// (bypassing the DSL proxy), so the stamps are injected by hand here.

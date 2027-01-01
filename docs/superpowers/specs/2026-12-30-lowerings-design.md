@@ -58,12 +58,12 @@ The choice is never made by an order the rules stand in, by how specific they ar
 
 ## 4. The preference
 
-A preference is what it is everywhere in sittir: a declared choice among forms that all fit. The grammar of the target states the default, and the caller's options override it.
+A preference is what it is everywhere in semmetree: a declared choice among forms that all fit. The grammar of the target states the default, and the caller's options override it.
 
 *Proposed form, not built:*
 
 ```ts
-// grammar.sittir.ts of typescript
+// grammar.smtree.ts of typescript
 lowerings: { 'line-doc-comments': preference('doc') }
 
 // a caller who wants plain comments: rust's `/// n` becomes `// n`, not `/** n */`
@@ -247,7 +247,7 @@ Two doc blocks in a row, `/** a */⏎/** b */`, both count in Rust, and only the
 | wasm-bindgen | writes Rust's `///` lines as one `/**⏎ * a⏎ * b⏎ */` | lowering 3 |
 | rust-analyzer's "convert comment block" | merges a run of comments of one kind; a blank line ends the run | lowering 3, but for the blank line: a structure has no lines, and in Rust both parts document the item |
 | rustfmt's `normalize_comments` | writes `/* */` as `//` where possible | lowering 1 |
-| sittir's own `preference(…)` | the grammar states a default, the options override it | how both are written |
+| semmetree's own `preference(…)` | the grammar states a default, the options override it | how both are written |
 
 ## 11. What must hold
 

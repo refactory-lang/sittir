@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import type { Engine } from '@sittir/types';
+import type { Engine } from '@semmetree/types';
 import rust, { type RustAPI } from '../../rust/src/index.ts';
 import { isDataKey } from '../src/node-data.ts';
 

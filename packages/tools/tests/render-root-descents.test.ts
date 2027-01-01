@@ -1,5 +1,5 @@
 import { afterAll, describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 import rust from '../../rust/src/index.ts';
 import typescript from '../../typescript/src/index.ts';
 import { layoutWorkOf } from '../src/validate/stored-layout.ts';

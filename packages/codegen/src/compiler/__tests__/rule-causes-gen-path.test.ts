@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { compileGrammar } from '../compile.ts';
-import { blockedRecords } from '@sittir/model/grammar-diagnostics';
+import { blockedRecords } from '@semmetree/model/grammar-diagnostics';
 import { grammarPackage } from '../../grammars.ts';
 
 const RULE_CAUSE_CODES = /^(rule-|render-only|vocabulary-)/;

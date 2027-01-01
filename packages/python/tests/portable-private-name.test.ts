@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
-import { portableOn, sharedEngine } from '@sittir/common/testing';
+import { createEngine } from '@semmetree/common';
+import { portableOn, sharedEngine } from '@semmetree/common/testing';
 import python from '../src/index.ts';
 
 describe.each(['arena', 'object'] as const)('a python name read for its text, however it is given, in %s storage', async (nodeStorage) => {

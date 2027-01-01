@@ -1,4 +1,4 @@
-import type { ByteSpan } from '@sittir/types';
+import type { ByteSpan } from '@semmetree/types';
 import type { ItemRun } from './list-runs.ts';
 
 export const REPLACED_PARTS = { all: 0, leading: 1, node: 2, trailing: 3, otherKind: 4, added: 5, kept: 6, moved: 7 } as const;

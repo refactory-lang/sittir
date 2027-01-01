@@ -2,9 +2,9 @@ import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { evaluateSittirGrammar, writeSittirGrammarPackage, type FixtureLayers } from '../../__tests__/helpers/sittir-grammar.ts';
-import { NO_FILE_TYPES } from '@sittir/model/upstream-file-types';
-import { GRAMMAR_ENTRY } from '@sittir/model/grammars';
+import { evaluateSemmetreeGrammar, writeSemmetreeGrammarPackage, type FixtureLayers } from '../../__tests__/helpers/semmetree-grammar.ts';
+import { NO_FILE_TYPES } from '@semmetree/model/upstream-file-types';
+import { GRAMMAR_ENTRY } from '@semmetree/model/grammars';
 import { EMPTY_CONFLICT_RESOLUTIONS } from '../conflict-resolutions.ts';
 import { evaluate } from '../evaluate.ts';
 
@@ -18,11 +18,11 @@ const SHARED_IN_RULE = "source: ($) => $._body, _body: () => seq(token(seq('a', 
 const UNREACHED_LIFT = "source: ($) => repeat($.id), root: ($) => choice(seq('a', choice($.id, choice())), seq('b', $.id)), id: () => /[a-z]+/";
 
 async function emptyChoices(rules: string, layers: FixtureLayers = {}): Promise<[string, string][]> {
-	const dir = mkdtempSync(resolve(tmpdir(), 'sittir-empty-choice-'));
+	const dir = mkdtempSync(resolve(tmpdir(), 'semmetree-empty-choice-'));
 	const base = resolve(dir, 'base.js');
 	writeFileSync(base, `module.exports = grammar({ name: "probe", extras: () => [], rules: { ${rules} } });\n`, 'utf8');
 	try {
-		const raw = await evaluateSittirGrammar(base, 'probe', '', undefined, layers);
+		const raw = await evaluateSemmetreeGrammar(base, 'probe', '', undefined, layers);
 		return (raw.emptyChoices ?? []).map(({ ownerKind, path }): [string, string] => [ownerKind, path]);
 	} finally {
 		rmSync(dir, { recursive: true, force: true });
@@ -30,12 +30,12 @@ async function emptyChoices(rules: string, layers: FixtureLayers = {}): Promise<
 }
 
 async function emptyChoicesUnder(rules: string, config: string): Promise<[string, string][]> {
-	const dir = mkdtempSync(resolve(tmpdir(), 'sittir-empty-choice-'));
+	const dir = mkdtempSync(resolve(tmpdir(), 'semmetree-empty-choice-'));
 	const dsl = (file: string) => JSON.stringify(resolve(__dirname, '..', file));
 	try {
 		const base = join(dir, 'base.js');
 		writeFileSync(base, `module.exports = grammar({ name: "probe", extras: () => [], rules: { ${rules} } });\n`, 'utf8');
-		writeSittirGrammarPackage(dir, base, 'probe', '', EMPTY_CONFLICT_RESOLUTIONS);
+		writeSemmetreeGrammarPackage(dir, base, 'probe', '', EMPTY_CONFLICT_RESOLUTIONS);
 		writeFileSync(
 			join(dir, 'layer2.ts'),
 			`import below from './${GRAMMAR_ENTRY}';\nimport { enrich, wire } from ${dsl('index.ts')};\nimport { match, narrow, rename, variant } from ${dsl('dsl-authoring.ts')};\nexport default grammar(enrich(below), wire({ ${config} }));\n`
@@ -300,11 +300,11 @@ describe('an empty choice is refused where the pass that drops it finds it, and 
 			[['root_arm', ''], ['_root_arm_source', 'members.1/members.1']]
 		]
 	])('is refused only where the final rules hold it when an edit replaces %s', async (_label, rules, config, expected) => {
-		const dir = mkdtempSync(resolve(tmpdir(), 'sittir-empty-choice-'));
+		const dir = mkdtempSync(resolve(tmpdir(), 'semmetree-empty-choice-'));
 		const base = resolve(dir, 'base.js');
 		writeFileSync(base, `module.exports = grammar({ name: "probe", extras: () => [], rules: { ${rules} } });\n`, 'utf8');
 		try {
-			const raw = await evaluateSittirGrammar(base, 'probe', config);
+			const raw = await evaluateSemmetreeGrammar(base, 'probe', config);
 			expect((raw.emptyChoices ?? []).map(({ ownerKind, path }) => [ownerKind, path])).toEqual(expected);
 		} finally {
 			rmSync(dir, { recursive: true, force: true });
@@ -312,11 +312,11 @@ describe('an empty choice is refused where the pass that drops it finds it, and 
 	});
 
 	it('is refused where a later layer carves into a variant the inline token an edit kept', async () => {
-		const dir = mkdtempSync(resolve(tmpdir(), 'sittir-empty-choice-'));
+		const dir = mkdtempSync(resolve(tmpdir(), 'semmetree-empty-choice-'));
 		const base = resolve(dir, 'base.js');
 		writeFileSync(base, `module.exports = grammar({ name: "probe", extras: () => [], rules: { source: ($) => choice(token(seq('[', choice('x', choice()), ']')), seq('a', $.id)), id: () => /[a-z]+/ } });\n`, 'utf8');
 		try {
-			const raw = await evaluateSittirGrammar(base, 'probe', 'edits: { source: { 0: (_, old) => old } }', undefined, { bindings: "edits: { source: { 0: variant('x') } }" });
+			const raw = await evaluateSemmetreeGrammar(base, 'probe', 'edits: { source: { 0: (_, old) => old } }', undefined, { bindings: "edits: { source: { 0: variant('x') } }" });
 			expect((raw.emptyChoices ?? []).map(({ ownerKind, path }) => [ownerKind, path])).toEqual([['source_x', 'content/members.1/members.1']]);
 		} finally {
 			rmSync(dir, { recursive: true, force: true });
@@ -324,11 +324,11 @@ describe('an empty choice is refused where the pass that drops it finds it, and 
 	});
 
 	it('is refused in each of three arms when two layers each name variants inside one of them', async () => {
-		const dir = mkdtempSync(resolve(tmpdir(), 'sittir-empty-choice-'));
+		const dir = mkdtempSync(resolve(tmpdir(), 'semmetree-empty-choice-'));
 		const base = resolve(dir, 'base.js');
 		writeFileSync(base, `module.exports = grammar({ name: "probe", extras: () => [], rules: { source: ($) => choice(seq('a', choice($.id, choice())), seq('b', choice($.id, choice())), seq('c', choice($.id, choice()))), id: () => /[a-z]+/ } });\n`, 'utf8');
 		try {
-			const raw = await evaluateSittirGrammar(base, 'probe', "edits: { source: { '2/1/0': variant('c_id'), '2/1/1': variant('c_none') } }", undefined, {
+			const raw = await evaluateSemmetreeGrammar(base, 'probe', "edits: { source: { '2/1/0': variant('c_id'), '2/1/1': variant('c_none') } }", undefined, {
 				bindings: "edits: { source: { '0/1/0': variant('a_id'), '0/1/1': variant('a_none') } }"
 			});
 			expect((raw.emptyChoices ?? []).map(({ ownerKind, path }) => [ownerKind, path])).toEqual([
@@ -342,11 +342,11 @@ describe('an empty choice is refused where the pass that drops it finds it, and 
 	});
 
 	it('is refused once where a copy of a mint the layer blanks holds it', async () => {
-		const dir = mkdtempSync(resolve(tmpdir(), 'sittir-empty-choice-'));
+		const dir = mkdtempSync(resolve(tmpdir(), 'semmetree-empty-choice-'));
 		const base = resolve(dir, 'base.js');
 		writeFileSync(base, `module.exports = grammar({ name: "probe", extras: () => [], rules: { source: ($) => choice(seq('a', choice($.id, choice())), seq('b', $.id)), id: () => /[a-z]+/ } });\n`, 'utf8');
 		try {
-			const raw = await evaluateSittirGrammar(base, 'probe', "rules: { source: reauthored('alias-shape', ($) => copy.base('source_arm')) }");
+			const raw = await evaluateSemmetreeGrammar(base, 'probe', "rules: { source: reauthored('alias-shape', ($) => copy.base('source_arm')) }");
 			expect((raw.emptyChoices ?? []).map(({ ownerKind, path }) => [ownerKind, path])).toEqual([['_source_arm_source', 'members.1/members.1']]);
 		} finally {
 			rmSync(dir, { recursive: true, force: true });

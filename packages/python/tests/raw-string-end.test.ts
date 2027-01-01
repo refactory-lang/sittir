@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
-import { scopeBuilders } from '@sittir/common/engine';
-import { portableOn } from '@sittir/common/testing';
+import { createEngine } from '@semmetree/common';
+import { scopeBuilders } from '@semmetree/common/engine';
+import { portableOn } from '@semmetree/common/testing';
 import python from '../src/index.ts';
 import { buildStringEnd } from '../src/factories/raw.ts';
 

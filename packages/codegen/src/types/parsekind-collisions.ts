@@ -1,4 +1,4 @@
-import type { Diagnostic, Severity } from '@sittir/model/diagnostics';
+import type { Diagnostic, Severity } from '@semmetree/model/diagnostics';
 
 export interface ParseKindCollisionDiagnostic extends Diagnostic {
 	readonly code: 'parsekind-noninjective';

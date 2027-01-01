@@ -1,6 +1,6 @@
-import { createEngine } from '@sittir/common';
-import { Delimiter } from '@sittir/model/delimiter';
-import type { ListOptions } from '@sittir/types';
+import { createEngine } from '@semmetree/common';
+import { Delimiter } from '@semmetree/model/delimiter';
+import type { ListOptions } from '@semmetree/types';
 import rust from '../../packages/rust/src/index.ts';
 
 const strict = (await createEngine(rust, { api: 'strict' })).build;

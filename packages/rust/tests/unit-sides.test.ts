@@ -122,7 +122,7 @@ describe("a rebuild's carried unit sides once its parsed source is gone", () => 
 		const out = execFileSync(process.execPath, ['--expose-gc', '--import', 'tsx', fixture], {
 			cwd: fileURLToPath(new URL('..', import.meta.url)),
 			encoding: 'utf8',
-			env: { ...process.env, SITTIR_BACKEND: 'native' }
+			env: { ...process.env, SMTREE_BACKEND: 'native' }
 		});
 		const report = JSON.parse(out.trim().split('\n').at(-1) ?? '') as Record<'object' | 'record', unknown>;
 		const rendered = '{\n    /* c */ ;\n    y();\n}';

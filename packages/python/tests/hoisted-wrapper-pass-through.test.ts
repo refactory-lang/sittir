@@ -1,8 +1,8 @@
 // The typed `$with.arguments` takes the list node only; these calls pass
 // items, which the runtime setter admits, through the untyped path.
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
-import { dataOf, isCoordinate } from '@sittir/common/utils';
+import { createEngine } from '@semmetree/common';
+import { dataOf, isCoordinate } from '@semmetree/common/utils';
 import python from '../src/index.ts';
 
 const SOURCE = 'match x:\n    case C(a, b):\n        pass\n';

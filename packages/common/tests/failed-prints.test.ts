@@ -4,7 +4,7 @@ import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it, onTestFinished } from 'vitest';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 import rust from '../../rust/src/index.ts';
 
 const SOURCE = '/* a */ fn a( x:X ) { b(1 , 2); }\n\nfn d( ) { "one\ntwo"; }\n';
@@ -12,7 +12,7 @@ const EDITED = SOURCE.replace('fn a(', 'fn n(');
 
 let directory: string;
 beforeAll(() => {
-	directory = mkdtempSync(join(tmpdir(), 'sittir-failed-prints-'));
+	directory = mkdtempSync(join(tmpdir(), 'semmetree-failed-prints-'));
 });
 afterAll(() => rmSync(directory, { recursive: true, force: true }));
 

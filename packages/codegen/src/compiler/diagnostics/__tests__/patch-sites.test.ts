@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { blockedRecords } from '@sittir/model/grammar-diagnostics';
+import { blockedRecords } from '@semmetree/model/grammar-diagnostics';
 import { diagnosePatchSites, labelPatchSites } from '../patch-sites.ts';
 import type { DiagnosticRecord } from '../diagnostic-records.ts';
 import type { PatchSite } from '../../../dsl/wire/wire.ts';

@@ -1,8 +1,8 @@
-import type { GrammarRule } from '@sittir/model/grammar-json';
-import type { Rule, RuleId } from '@sittir/model/rule';
+import type { GrammarRule } from '@semmetree/model/grammar-json';
+import type { Rule, RuleId } from '@semmetree/model/rule';
 import { canonicalRuleTree } from '../../canonical-rules.ts';
 import { rebasedRuleId } from '../../rule-catalog.ts';
-import { ruleIdOwner } from '@sittir/model/rule-catalog';
+import { ruleIdOwner } from '@semmetree/model/rule-catalog';
 
 export interface RuleIdAlignment {
 	readonly idsOf: ReadonlyMap<GrammarRule, readonly RuleId[]>;

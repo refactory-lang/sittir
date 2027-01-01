@@ -8,7 +8,7 @@
 - **(iv) anything else.**
 
 ```sh
-SITTIR_BACKEND=native pnpm exec tsx docs/superpowers/probes/2026-10-09-relative-coordinates/census-classes/dump.mts /tmp/dump.json
+SMTREE_BACKEND=native pnpm exec tsx docs/superpowers/probes/2026-10-09-relative-coordinates/census-classes/dump.mts /tmp/dump.json
 python3 docs/superpowers/probes/2026-10-09-relative-coordinates/census-classes/classify.py /tmp/dump.json
 ```
 

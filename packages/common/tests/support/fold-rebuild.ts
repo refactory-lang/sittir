@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
-import { portableOn, sharedEngine } from '@sittir/common/testing';
-import type { Language, LanguageAPI } from '@sittir/types';
+import { createEngine } from '@semmetree/common';
+import { portableOn, sharedEngine } from '@semmetree/common/testing';
+import type { Language, LanguageAPI } from '@semmetree/types';
 
 /** Each source parsed, read, built back through the builders and rendered, in object and arena storage and with the structure checked at run time or not: the render is the source. */
 export function describeFoldRebuild<API extends LanguageAPI>(grammar: Language<API>, rows: readonly (readonly [fold: string, source: string])[]): void {

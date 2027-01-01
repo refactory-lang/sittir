@@ -1,6 +1,6 @@
 # Projects
 
-How sittir knows what the names in a program mean, how a program is built before it has files, and how it is changed, printed and saved.
+How semmetree knows what the names in a program mean, how a program is built before it has files, and how it is changed, printed and saved.
 
 **Status:** approved by the user (2026-12-25). Nothing of it is built, and nothing starts before the user says so (2026-12-23: "We can wait on 1471").
 
@@ -58,7 +58,7 @@ Four rules carry the rest:
 | one print | the destinations, the spellings, the imports and exports it adds, the checked text | one call |
 | the engine and [TextRef](2026-12-16-textref-rendered-text-design.md) | syntax, storage, rendering, release | as without a project |
 
-- **There is one resolver,** in `sittir-core`, for every language. Its register belongs to the project, and JavaScript and Rust ask through a project. There is no `engine.resolve`, no resolution object, and no environment for a caller to pass in (the user, 2026-12-23).
+- **There is one resolver,** in `semmetree-core`, for every language. Its register belongs to the project, and JavaScript and Rust ask through a project. There is no `engine.resolve`, no resolution object, and no environment for a caller to pass in (the user, 2026-12-23).
 - **Who opens no project pays nothing.** Parse, build, query, render and `engine.project(node)`, the portable view of a node, stay as they are.
 - **A file has no meaning of its own.** It supplies bytes, an origin or a destination. A Go package spans several files, one Rust file holds several modules, and several TypeScript scripts share a scope. The language says what a scope is, never the number of files.
 - **An engine can have several projects,** each apart from the others. A project has one language. It takes the language, the storage, the builders and the render options from its engine. From phase 3 on it can have a folder that paths start from. `using` closes a project, and closing the engine closes its projects.
@@ -85,7 +85,7 @@ Four rules carry the rest:
 
 The default and the strict engine have `openProject` first, and the portable engine gets it as well. `$reference` and `$unresolved` are fields of a project's nodes only. An engine's nodes and a draft don't have them.
 
-`@sittir/types` declares a `Project` today that nobody implements. This one replaces it, and its `engine()` goes, since the engine opens the project. `engine.create` and `engine.write` have nothing to do with a project's print and save, and stay. All names here are provisional: the user sees each one with the PR that adds it.
+`@semmetree/types` declares a `Project` today that nobody implements. This one replaces it, and its `engine()` goes, since the engine opens the project. `engine.create` and `engine.write` have nothing to do with a project's print and save, and stay. All names here are provisional: the user sees each one with the PR that adds it.
 
 **What goes in**
 
@@ -630,7 +630,7 @@ A `local` from `outputs` asks for an alias in this destination. If it can't be u
 A project's nodes have the five [node operations](2026-12-25-queries-design.md#7-edits-at-a-hit), which return nothing. An edit changes the program in memory at once, and files only when it is saved. A query's `forEach` groups its edits by itself, and `project.transaction(fn)` groups several queries and edits, across contributions ([the example](#editing-after-phase-1)).
 
 - **Everybody reads the state before.** Inside the outermost of these, every query, every field and every nested loop sees the program as it was when it began, with earlier unsaved edits. Only a draft sees its own writes. A nested one joins the one around it. Afterwards nodes are read afresh.
-- **It is synchronous.** Async functions, generators and thenables are refused, and so are adding, discarding and saving inside one, and a second write while a draft is open. An error that leaves the callback ends all of it, also one from a nested step that was caught. What the callback does outside sittir isn't undone.
+- **It is synchronous.** Async functions, generators and thenables are refused, and so are adding, discarding and saving inside one, and a second write while a draft is open. An error that leaves the callback ends all of it, also one from a nested step that was caught. What the callback does outside semmetree isn't undone.
 - **Prepare.** The edits of all callbacks are composed by the [rules of the queries spec](2026-12-25-queries-design.md#how-the-edits-come-together) and applied to a private copy, once per root. No callback runs twice. A changed name keeps its symbol, a replaced one starts anew. A reference without a spelling can't be edited as text.
 - **Publish.** The affected roots, scopes, usages and promises are checked together, and then everything becomes visible at once: code, addresses, reasons. The caller's old nodes of the changed roots expire. If a check fails, or nothing was changed, everything stays valid as it was.
 
@@ -811,7 +811,7 @@ The user settled both on 2026-12-22.
 - **Saving.** Skipped files, failing writes and files changed on disk leave no half-written batch.
 - **Bytes.** A rename on the corpora touches identifiers only. Tested on their own: wider joins, text beyond ASCII, CRLF, lost comments, missing parentheses, an edit inside inserted text.
 - **Language servers as a second opinion,** in the corpus workflow: typescript-language-server, rust-analyzer, pyright, gopls, jdtls. Each answer to "go to definition" is compared with the project's. Agreements, differences, open names by reason and partial answers are counted per grammar, and the number of agreements may only rise. A server is never asked at run time.
-- **The first user is sittir's own generator,** which keeps names and imports by hand today. With a project it has to write the same bytes.
+- **The first user is semmetree's own generator,** which keeps names and imports by hand today. With a project it has to write the same bytes.
 - **Cost.** Collecting, binding, planning, printing and checking are measured apart, next to a parse of the same code, on ARM64. An engine without a project costs what it cost before. Changing a long list item by item must not hold memory that grows with the square of its length ([probe](../probes/2026-12-10-list-rebuild-growth/README.md)).
 
 ## 19. Considered and dropped

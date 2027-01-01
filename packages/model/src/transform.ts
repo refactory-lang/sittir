@@ -1,4 +1,4 @@
 import type { RuntimeRule } from './runtime-shapes.ts';
-import type { SittirRuleFn } from './wire.ts';
+import type { SemmetreeRuleFn } from './wire.ts';
 
-export type ReplacingFn = ($: Parameters<SittirRuleFn>[0], member: RuntimeRule) => RuntimeRule;
+export type ReplacingFn = ($: Parameters<SemmetreeRuleFn>[0], member: RuntimeRule) => RuntimeRule;

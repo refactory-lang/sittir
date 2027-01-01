@@ -1,4 +1,4 @@
-import type { Engine } from '@sittir/types';
+import type { Engine } from '@semmetree/types';
 import rust, { type FunctionItem, type RustAPI } from '../src/index.ts';
 
 type Equals<A, B> = (<X>() => X extends A ? 1 : 2) extends <X>() => X extends B ? 1 : 2 ? true : false;

@@ -1,7 +1,7 @@
 import { printTypeExpression } from '../type-expression.ts';
 import { collectKindEntries, type KindEnumEntry } from '../../compiler/model/kind-discriminant.ts';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
+import { FULL_PIPELINE_TIMEOUT } from '@semmetree/model/timeouts';
 import { readFileSync } from 'node:fs';
 import { compileGrammar } from '../../compiler/compile.ts';
 import { allGrammars, grammarPackage } from '../../grammars.ts';

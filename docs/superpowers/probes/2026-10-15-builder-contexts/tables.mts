@@ -1,5 +1,5 @@
-// The kinds-only context tables, run over sittir's own parse trees. It checks three things:
-// - every requiring kind, providing slot and bounding slot exists in the grammar sittir generates
+// The kinds-only context tables, run over semmetree's own parse trees. It checks three things:
+// - every requiring kind, providing slot and bounding slot exists in the grammar semmetree generates
 //   (a prototype of the declaration's diagnostics);
 // - which of the census's early-error witnesses the tables refuse (coverage);
 // - that no valid corpus entry is refused (soundness: a missing kind may cost a refusal, never a
@@ -114,9 +114,9 @@ function compile(table: Table): Compiled {
 	return c;
 }
 
-// The declaration diagnostics, against the grammar sittir generates.
+// The declaration diagnostics, against the grammar semmetree generates.
 function validate(grammar: string, table: Table): string[] {
-	const rules = JSON.parse(readFileSync(join(ROOT, `packages/${grammar}/.sittir/src/grammar.json`), 'utf8')).rules as Record<string, unknown>;
+	const rules = JSON.parse(readFileSync(join(ROOT, `packages/${grammar}/.smtree/src/grammar.json`), 'utf8')).rules as Record<string, unknown>;
 	const fieldsOf = (kind: string): Set<string> => {
 		const out = new Set<string>();
 		const seen = new Set<string>();
@@ -177,7 +177,7 @@ for (const [grammar, table] of Object.entries(TABLES)) {
 	console.log(`${grammar}: ${problems.length === 0 ? 'declaration valid' : problems.join('; ')}`);
 	const c = compile(table);
 	const parser = new Parser();
-	parser.setLanguage(await Language.load(join(ROOT, `packages/${grammar}/.sittir/parser.wasm`)));
+	parser.setLanguage(await Language.load(join(ROOT, `packages/${grammar}/.smtree/parser.wasm`)));
 	const early = witnesses[grammar]!.filter((w) => w[3] === 'early-error' || w[0] === 'control');
 	let covered = 0;
 	for (const [cls, name, source] of early) {

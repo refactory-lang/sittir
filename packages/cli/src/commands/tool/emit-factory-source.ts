@@ -22,7 +22,7 @@ export const emitFactorySource: CommandModule = {
 					surface: 'strict' | 'loose';
 					nested: 'calls' | 'configs';
 				}) => {
-					const { emitFactorySource: runEmitFactorySource } = await import('@sittir/tools');
+					const { emitFactorySource: runEmitFactorySource } = await import('@semmetree/tools');
 					const code = await runEmitFactorySource({
 						grammar: opts.grammar ?? 'rust',
 						file: opts.file,

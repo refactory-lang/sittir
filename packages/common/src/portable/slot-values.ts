@@ -1,4 +1,4 @@
-export { anchoredValues } from '@sittir/model/plan-holds';
+export { anchoredValues } from '@semmetree/model/plan-holds';
 import { engineOf, isLive } from '../engine-scope.ts';
 import { sourceTextOf } from '../node-data.ts';
 import { treeOf } from '../tree-token.ts';

@@ -37,7 +37,7 @@
 # window counts, and a block still live at its end does not). Each allocation is put in the first bucket of
 # alloc-buckets.json (rules in order, each a pattern on a function's name) that
 # a frame matches, looking from the allocation outward; the site is the nearest
-# sittir function. Writes <phase>-allocs.md: per tree the allocations and bytes
+# semmetree function. Writes <phase>-allocs.md: per tree the allocations and bytes
 # per batch, per root, and by bucket, native callback, site and function, each
 # tree beside the first, and, per tree, <grammar>-<name>.bytes.collapsed.gz
 # (the bytes asked for, folded the same way) and the head of perf's output.
@@ -114,7 +114,7 @@ PROBED = [*ALLOC_FUNCTIONS, 'free']
 DECODED = re.compile(r'^<(.+?) as (?:[\w:]*::)?FromNapiValue>::')
 EVENT = re.compile(r'^\s*(.+?)\s+(?:\S+:(\w+):\s+)?\([0-9a-f]+\)\s*(.*)$')
 INLINE_FRAME = re.compile(r'\s+([0-9a-f]+) (\S+) \(([^()]*)\)$')
-SITTIR = re.compile(r'^<?sittir')
+SMTREE = re.compile(r'^<?semmetree')
 BUCKETS = [(rule['bucket'], re.compile(rule['match'])) for rule in json.loads((here / 'alloc-buckets.json').read_text())]
 UNMATCHED = 'no bucket matches'
 TABLE_FULL = 'not placed: the table was full'
@@ -209,7 +209,7 @@ def packageOf(url):
     if '/scripts/ci/' in url:
         return "the benchmark's own code"
     if '/packages/common/' in url:
-        return '@sittir/common: wrap layer and runtime'
+        return '@semmetree/common: wrap layer and runtime'
     if re.search(r'/packages/[^/]+/(dist|src)/factories/', url):
         return 'generated factories'
     if re.search(r'/packages/[^/]+/(dist|src)/', url):
@@ -506,7 +506,7 @@ def allocAnalysis(folded, weights, kinds):
         result['events'] += count
         result['bytes'] += size
         at = next((i for i, frame in enumerate(frames) if CALLBACK.search(frame)), None)
-        site = next((frame for frame in reversed(frames) if SITTIR.match(frame)), frames[at] if at is not None else OUTSIDE)
+        site = next((frame for frame in reversed(frames) if SMTREE.match(frame)), frames[at] if at is not None else OUTSIDE)
         for table, key in ((result['buckets'], bucketOf(frames)), (result['sites'], site), (result['callbacks'], frames[at] if at is not None else OUTSIDE)):
             table[key][0] += count
             table[key][1] += size
@@ -562,7 +562,7 @@ def allocReport(grammar, names, results):
     lines += comparison('allocations by bucket (the nearest frame to the allocation that a rule of `alloc-buckets.json` names)', 'buckets', 20)
     lines += comparison('allocations by native callback (the stack\'s outermost `*_c_callback` frame)', 'callbacks', 20)
     lines += comparison('allocations under a decode from JavaScript, by the type decoded (the nearest `FromNapiValue` implementor on the stack)', 'decoded', 40)
-    lines += comparison('allocations by site (the nearest sittir function to the allocation)', 'sites', 60, 0.002)
+    lines += comparison('allocations by site (the nearest semmetree function to the allocation)', 'sites', 60, 0.002)
     lines += comparison('allocations by function, inclusive (every function on the stack)', 'inclusive', 60, 0.01)
     if INTERPOSER and all('heap' in results[name][1] for name in names):
         lines += heapReport(grammar, names, results)

@@ -1,4 +1,4 @@
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 import { describe, expect, it } from 'vitest';
 import { calleeOf, GRAMMARS, outcomeOf, type Builder, type Root } from './typed-calls.ts';
 

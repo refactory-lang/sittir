@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
-import { scopeBuilders } from '@sittir/common/engine';
-import { sharedEngine } from '@sittir/common/testing';
+import { createEngine } from '@semmetree/common';
+import { scopeBuilders } from '@semmetree/common/engine';
+import { sharedEngine } from '@semmetree/common/testing';
 import regex from '../src/index.ts';
 import * as raw from '../src/factories/raw.ts';
 

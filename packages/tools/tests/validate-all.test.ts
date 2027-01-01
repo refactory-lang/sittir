@@ -1,9 +1,9 @@
 import { describe, it, expect, beforeAll } from 'vitest';
-import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
+import { FULL_PIPELINE_TIMEOUT } from '@semmetree/model/timeouts';
 import { generate } from '../../codegen/src/generate.ts';
 import { validateReadRenderParse } from '../src/validate/read-render-parse.ts';
 import { validateFactoryStorage } from '../src/validate/factory-storage.ts';
-import { stableGrammars } from '@sittir/codegen/grammars';
+import { stableGrammars } from '@semmetree/codegen/grammars';
 
 const GRAMMARS = stableGrammars();
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { PATTERN } from '@sittir/model/rule-types'; // @rule-type-consts
+import { PATTERN } from '@semmetree/model/rule-types'; // @rule-type-consts
 import type { RawGrammar } from '../../compiler/types.ts';
 import { assemblePredicted, rawIdTablesOf, withFixtureLexicalRanks } from '../../__tests__/helpers/linked.ts';
 import { FactoryEmitter } from '../factories.ts';

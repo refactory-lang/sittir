@@ -51,5 +51,5 @@ supertypes.has(name) ||
 ```
 
 Then `pnpm run regen:all`. The counts come from the regenerated
-`rust/crates/sittir-python/test-fixtures.json` and `test-fixtures.left-out.json`, and the model
+`rust/crates/semmetree-python/test-fixtures.json` and `test-fixtures.left-out.json`, and the model
 types from `packages/python/src/node-model.json5`. The worktree was removed after the measurement.

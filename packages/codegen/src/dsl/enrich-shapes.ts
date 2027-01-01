@@ -1,5 +1,5 @@
-import type { Rule } from '@sittir/model/rule';
-import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
+import type { Rule } from '@semmetree/model/rule';
+import type { GrammarDiagnostic } from '@semmetree/model/diagnostics';
 
 export interface EnrichShapeInfo {
 	readonly pass: string;

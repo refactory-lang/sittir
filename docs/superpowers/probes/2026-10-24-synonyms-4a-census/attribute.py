@@ -5,7 +5,7 @@ levels, excluded = p['levels'], set(p['excluded'])
 WORD = re.compile(r'^[a-z][a-z0-9_]*$')
 spelled = {}
 for g in ('python', 'rust', 'typescript'):
-    gj = json.load(open(f'{root}/packages/{g}/.sittir/src/grammar.json'))
+    gj = json.load(open(f'{root}/packages/{g}/.smtree/src/grammar.json'))
     toks, kinds = set(), set(gj['rules'].keys())
     def walk(r):
         if isinstance(r, dict):
@@ -15,7 +15,7 @@ for g in ('python', 'rust', 'typescript'):
         elif isinstance(r, list):
             for v in r: walk(v)
     walk(gj['rules'])
-    for nt in json.load(open(f'{root}/packages/{g}/.sittir/src/node-types.json')):
+    for nt in json.load(open(f'{root}/packages/{g}/.smtree/src/node-types.json')):
         kinds.add(nt['type'])
     parts = {w for k in kinds for w in k.strip('_').split('_') if w}
     spelled[g] = (toks, parts)

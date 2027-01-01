@@ -1,17 +1,17 @@
-# @sittir/regex
+# @semmetree/regex
 
-Typed Regex IR builders generated from the `tree-sitter-regex` grammar by `@sittir/codegen`.
+Typed Regex IR builders generated from the `tree-sitter-regex` grammar by `@semmetree/codegen`.
 
 ## Quick start
 
 Install the language package with your preferred package manager; for example:
 
 ```bash
-npm install @sittir/regex
+npm install @semmetree/regex
 ```
 
 ```ts
-import regex from '@sittir/regex';
+import regex from '@semmetree/regex';
 
 using rx = await regex.createEngine();
 const source = '[a-z]+';

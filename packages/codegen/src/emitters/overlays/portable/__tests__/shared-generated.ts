@@ -1,6 +1,6 @@
-import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
+import { FULL_PIPELINE_TIMEOUT } from '@semmetree/model/timeouts';
 
-export const SHARED_GENERATED_ENV = 'SITTIR_SHARED_GENERATED';
+export const SHARED_GENERATED_ENV = 'SMTREE_SHARED_GENERATED';
 
 const REPORT_MS = 5_000;
 

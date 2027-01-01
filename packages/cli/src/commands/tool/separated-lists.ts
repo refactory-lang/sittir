@@ -9,7 +9,7 @@ export const separatedLists: CommandModule = {
 			.option('--all-grammars', 'Run every stable grammar')
 			.option('--format <fmt>', 'Output format: table | json', 'table')
 			.action(async (opts: { grammar?: string; allGrammars?: boolean; format?: string }) => {
-				const { separatedLists: runSeparatedLists } = await import('@sittir/tools');
+				const { separatedLists: runSeparatedLists } = await import('@semmetree/tools');
 				const code = await runSeparatedLists({
 					grammar: opts.grammar ?? 'rust',
 					allGrammars: opts.allGrammars ?? false,

@@ -1,6 +1,6 @@
-import { createEngine } from '@sittir/common';
-import type { Engine } from '@sittir/types';
-import regex, { type RegexAPI, type RegexNode } from '@sittir/regex';
+import { createEngine } from '@semmetree/common';
+import type { Engine } from '@semmetree/types';
+import regex, { type RegexAPI, type RegexNode } from '@semmetree/regex';
 
 declare const rx: Engine<RegexAPI>;
 declare const node: RegexNode;

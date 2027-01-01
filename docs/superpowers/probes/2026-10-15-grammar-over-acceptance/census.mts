@@ -1,5 +1,5 @@
-// Each witness against three judges: sittir's parser (packages/<g>/.sittir/parser.wasm), the
-// upstream parser the grammar is built from (`upstreamWasmPath`: .sittir/upstream.wasm, built from
+// Each witness against three judges: semmetree's parser (packages/<g>/.smtree/parser.wasm), the
+// upstream parser the grammar is built from (`upstreamWasmPath`: .smtree/upstream.wasm, built from
 // base.ts by the same CLI), and the language's compiler
 // (tsc, CPython's compile, rustc). Writes results/<grammar>.tsv and prints the over-accepted rows.
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -41,18 +41,18 @@ const { upstreamWasmPath } = await import(join(ROOT, 'packages/tools/src/validat
 const upstream = (g: string): string => upstreamWasmPath(g)!;
 
 for (const [grammar, list] of Object.entries(witnesses)) {
-	const sittir = await parserFor(join(ROOT, `packages/${grammar}/.sittir/parser.wasm`));
+	const semmetree = await parserFor(join(ROOT, `packages/${grammar}/.smtree/parser.wasm`));
 	const base = await parserFor(upstream(grammar));
 	const verdicts = judges[grammar]!(list.map(([, , s]) => s));
-	const rows = list.map(([cls, name, source, line = '', cite = ''], i) => ({ cls, name, source, line, cite, sittir: sittir(source), upstream: base(source), compiler: verdicts[i]! }));
-	const tsv = ['class\twitness\tsittir\tupstream\tcompiler\tline\tcite\tsource', ...rows.map((r) => [r.cls, r.name, r.sittir, r.upstream, r.compiler, r.line, r.cite, JSON.stringify(r.source)].join('\t'))].join('\n');
+	const rows = list.map(([cls, name, source, line = '', cite = ''], i) => ({ cls, name, source, line, cite, semmetree: semmetree(source), upstream: base(source), compiler: verdicts[i]! }));
+	const tsv = ['class\twitness\tsemmetree\tupstream\tcompiler\tline\tcite\tsource', ...rows.map((r) => [r.cls, r.name, r.semmetree, r.upstream, r.compiler, r.line, r.cite, JSON.stringify(r.source)].join('\t'))].join('\n');
 	writeFileSync(join(HERE, 'results', `${grammar}.tsv`), `${tsv}\n`);
-	const over = rows.filter((r) => r.cls !== 'control' && r.sittir === 'clean' && r.compiler !== 'accepted');
+	const over = rows.filter((r) => r.cls !== 'control' && r.semmetree === 'clean' && r.compiler !== 'accepted');
 	const control = rows.filter((r) => r.cls === 'control');
 	const unsorted = over.filter((r) => !r.line);
 	if (unsorted.length > 0) throw new Error(`${grammar}: over-accepted without a line: ${unsorted.map((r) => r.name).join('; ')}`);
 	const byLine = Object.groupBy(over, (r) => r.line);
-	console.log(`${grammar}: ${rows.length - control.length} witnesses, ${over.length} over-accepted by sittir's parser (${Object.entries(byLine).map(([l, rs]) => `${l} ${rs!.length}`).join(', ')}); control ${control.map((r) => `${r.sittir}/${r.compiler}`).join(', ')}`);
+	console.log(`${grammar}: ${rows.length - control.length} witnesses, ${over.length} over-accepted by semmetree's parser (${Object.entries(byLine).map(([l, rs]) => `${l} ${rs!.length}`).join(', ')}); control ${control.map((r) => `${r.semmetree}/${r.compiler}`).join(', ')}`);
 }
 // The upstream rows: issues and open PRs from the four trackers, each with a witness where one can
 // be written. Only the compiler's syntax errors count here, so a witness's unresolved names do not
@@ -64,16 +64,16 @@ const syntaxOnly: Record<string, (verdict: string) => boolean> = {
 	rust: (v) => v.split(' | ').some((e) => e.startsWith('error:'))
 };
 const upstreamRows = JSON.parse(readFileSync(join(HERE, 'upstream-rows.json'), 'utf8')) as UpstreamRow[];
-const upstreamOut = ['grammar\tclass\trefs\ttitle\troute\tline\tsittir\tupstream\tcompiler\tobserved\tnote'];
+const upstreamOut = ['grammar\tclass\trefs\ttitle\troute\tline\tsemmetree\tupstream\tcompiler\tobserved\tnote'];
 for (const grammar of ['typescript', 'rust', 'python']) {
 	const rows = upstreamRows.filter((r) => r.grammar === grammar);
-	const sittir = await parserFor(join(ROOT, `packages/${grammar}/.sittir/parser.wasm`));
+	const semmetree = await parserFor(join(ROOT, `packages/${grammar}/.smtree/parser.wasm`));
 	const base = await parserFor(upstream(grammar));
 	const withWitness = rows.filter((r) => r.witness !== null);
 	const verdicts = judges[grammar]!(withWitness.map((r) => r.witness!));
 	for (const r of rows) {
 		const i = withWitness.indexOf(r);
-		const parse = r.witness === null ? '-' : sittir(r.witness);
+		const parse = r.witness === null ? '-' : semmetree(r.witness);
 		const verdict = i < 0 ? '-' : verdicts[i]!;
 		const rejects = i < 0 ? undefined : syntaxOnly[grammar]!(verdict);
 		const observed =

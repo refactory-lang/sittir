@@ -2,7 +2,7 @@
 // left out, never the slot's content.
 import { describe, expect, it } from 'vitest';
 import rust from '../src/index.ts';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 
 const rs = await createEngine(rust);
 const fn = (parameters: unknown): string =>

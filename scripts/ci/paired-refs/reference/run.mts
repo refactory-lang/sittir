@@ -1,7 +1,7 @@
 // Usage: node run.mts <out-dir> <tree> <corpora-dir> <grammar> [<batches>] [<rounds>]
 // Rounds of the corpus reference over <grammar>'s corpora that admit.mjs
 // admitted in <corpora-dir>, each admitted manifest copied into <out-dir> for
-// the summary. Each round runs, for each corpus, fresh processes: sittir
+// the summary. Each round runs, for each corpus, fresh processes: semmetree
 // (built at <tree>) in object and in arena storage and the arena whole read's
 // native call alone (deep-read), each timing <batches> batches
 // (reference-worker.mjs); for typescript also oxfmt's format(), as another

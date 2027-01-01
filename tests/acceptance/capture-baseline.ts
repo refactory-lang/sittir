@@ -1,12 +1,12 @@
 /**
  * One-shot baseline capture for the US1 acceptance suite. Runs the
- * inline codemod with `SITTIR_BACKEND=typescript` forced, writing each
+ * inline codemod with `SMTREE_BACKEND=typescript` forced, writing each
  * rewritten source to `fixtures/codemod-sample/baseline/<name>`. The
  * acceptance test compares fresh codemod runs (default backend, which
  * picks native when available) against these bytes.
  *
  * Run via:
- *   SITTIR_BACKEND=typescript node --experimental-strip-types \
+ *   SMTREE_BACKEND=typescript node --experimental-strip-types \
  *     tests/acceptance/capture-baseline.ts
  *
  * Idempotent — re-running with the same corpus rewrites the same bytes.
@@ -21,9 +21,9 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const CORPUS_DIR = join(__dirname, 'fixtures', 'codemod-sample');
 const BASELINE_DIR = join(CORPUS_DIR, 'baseline');
 
-if (process.env.SITTIR_BACKEND !== 'typescript') {
+if (process.env.SMTREE_BACKEND !== 'typescript') {
 	console.error(
-		'capture-baseline must run with SITTIR_BACKEND=typescript so the ' +
+		'capture-baseline must run with SMTREE_BACKEND=typescript so the ' +
 			'baseline reflects the TS engine output, not whatever backend ' +
 			'the developer happens to have built.'
 	);

@@ -22,11 +22,11 @@ Both worktrees are detached and hold nothing but the prototype. Their `scratchpa
 
 Switches the patches add (environment variables, read by the native code):
 
-- `SITTIR_LAYOUT_WIDTH=<n>` forces the table on every render at that width (validation and oracle variants).
-- `SITTIR_LAYOUT_UNSAFE=1` drops the bracket requirement.
-- `SITTIR_LAYOUT_STATS=1` prints writer time and table size per render; `SITTIR_LAYOUT_DUMP=1` prints the table of a small render; `SITTIR_LAYOUT_ROWS=1` prints rows by kind.
-- `SITTIR_SEAM_ORACLE=<dir>` records every gap of every render and what the parser could read there; `SITTIR_SEAM_WATCH=<names>` names the tokens to look for (oracle variant).
-- `SITTIR_FORCE_LINE_SITE=<site>` and `SITTIR_FORCE_LINE_SITES=<file>` force a line break at one site, or at every site listed in a file (oracle variant).
+- `SMTREE_LAYOUT_WIDTH=<n>` forces the table on every render at that width (validation and oracle variants).
+- `SMTREE_LAYOUT_UNSAFE=1` drops the bracket requirement.
+- `SMTREE_LAYOUT_STATS=1` prints writer time and table size per render; `SMTREE_LAYOUT_DUMP=1` prints the table of a small render; `SMTREE_LAYOUT_ROWS=1` prints rows by kind.
+- `SMTREE_SEAM_ORACLE=<dir>` records every gap of every render and what the parser could read there; `SMTREE_SEAM_WATCH=<names>` names the tokens to look for (oracle variant).
+- `SMTREE_FORCE_LINE_SITE=<site>` and `SMTREE_FORCE_LINE_SITES=<file>` force a line break at one site, or at every site listed in a file (oracle variant).
 
 ## The scripts
 
@@ -40,13 +40,13 @@ D=$PWD/docs/superpowers/probes/2026-10-02-layout-table; P=$D/probes     # from t
 |---|---|
 | `make-fixtures.sh` | (support) the factory rebuilds of `probes/fixtures/*` that the render probes build their trees from |
 | `render-files.mts` | four real files at a width and rule: bytes, line widths, render time split into projection and native |
-| `writer-stats.mts`, `writer-stats.py` | the native writer's own time per render and the table's size (`SITTIR_LAYOUT_STATS`) |
+| `writer-stats.mts`, `writer-stats.py` | the native writer's own time per render and the table's size (`SMTREE_LAYOUT_STATS`) |
 | `example-conditional-separator.mts` | the trailing separator that is written only when its list is broken |
 | `example-explicit-site.mts` | an explicitly set site wins over the pass |
 | `example-python.mts` | python: lists inside brackets break, lists outside do not |
-| `statement-runs.mts` | blank lines within runs and at run boundaries of statement lists, under four keyings (parser kind; through wrappers; role; rust attributes seated onto their item), on the corpora and on real-world files; python import-to-definition boundaries. Needs only the parsers (`packages/<g>/.sittir/parser.wasm`). Output: `outputs/statement-runs.txt` |
+| `statement-runs.mts` | blank lines within runs and at run boundaries of statement lists, under four keyings (parser kind; through wrappers; role; rust attributes seated onto their item), on the corpora and on real-world files; python import-to-definition boundaries. Needs only the parsers (`packages/<g>/.smtree/parser.wasm`). Output: `outputs/statement-runs.txt` |
 | `example-fstring.mts` | python: the f-string field the bracket rule alone gets wrong |
-| `example-table-dump.mts` | the table of a small render, row by row (`SITTIR_LAYOUT_DUMP`) |
+| `example-table-dump.mts` | the table of a small render, row by row (`SMTREE_LAYOUT_DUMP`) |
 | `validate-through-table.sh` | validator counts with the table off, on with nothing to break, and with everything broken |
 | `binary-size.sh`, `writer-code-size.py` | library and `.node` size, writer symbol counts, code bytes per writer instantiation |
 | `build-time.sh` | release rebuild time, wall clock and CPU |
@@ -72,14 +72,14 @@ sh $P/make-fixtures.sh
 ./node_modules/.bin/tsx $P/render-files.mts off
 ./node_modules/.bin/tsx $P/render-files.mts 100
 # writer-only time and table size, three runs, then the summary
-for run in 1 2 3; do SITTIR_LAYOUT_STATS=1 ./node_modules/.bin/tsx $P/writer-stats.mts off 100 2> $D/logs/stats-output-trait-$run.log; done
+for run in 1 2 3; do SMTREE_LAYOUT_STATS=1 ./node_modules/.bin/tsx $P/writer-stats.mts off 100 2> $D/logs/stats-output-trait-$run.log; done
 python3 $P/writer-stats.py $D/logs/stats-output-trait-*.log
 # single behaviours
 ./node_modules/.bin/tsx $P/example-conditional-separator.mts
 ./node_modules/.bin/tsx $P/example-explicit-site.mts
 # size and build time (each rebuilds; binary-size.sh also rebuilds the .node)
 sh $P/binary-size.sh output-trait rust typescript
-python3 $P/writer-code-size.py target/release/libsittir_rust.dylib
+python3 $P/writer-code-size.py target/release/libsemmetree_rust.dylib
 sh $P/build-time.sh output-trait rust typescript
 cargo test --workspace --no-default-features
 ```
@@ -92,11 +92,11 @@ Logs of the earlier runs: `logs/stats-base-*.log` (master), `logs/stats-proto-*.
 cd scratchpad/wt-386m
 sh $P/make-fixtures.sh
 sh $P/validate-through-table.sh $D/logs/through-table            # all five grammars; about four validator passes
-SITTIR_LAYOUT_UNSAFE=1 sh $P/validate-through-table.sh $D/logs/through-table-unsafe python typescript rust
+SMTREE_LAYOUT_UNSAFE=1 sh $P/validate-through-table.sh $D/logs/through-table-unsafe python typescript rust
 ./node_modules/.bin/tsx $P/render-files.mts 100 fill
 ./node_modules/.bin/tsx $P/example-python.mts
 ./node_modules/.bin/tsx $P/example-fstring.mts
-SITTIR_LAYOUT_DUMP=1 ./node_modules/.bin/tsx $P/example-table-dump.mts
+SMTREE_LAYOUT_DUMP=1 ./node_modules/.bin/tsx $P/example-table-dump.mts
 ```
 
 Logs of the earlier runs: `logs/validate-*.log` (at `fd189d4c9`), `logs/master-0f9556b17/`.
@@ -124,7 +124,7 @@ done
 
 ## Rules for rerunning
 
-- `sittir validate counts` records a commit on the checkout it runs in unless `SITTIR_HISTORY_NO_COMMIT=1` is set. The drivers set it. A bare validator run in a worktree needs it too.
+- `semmetree validate counts` records a commit on the checkout it runs in unless `SMTREE_HISTORY_NO_COMMIT=1` is set. The drivers set it. A bare validator run in a worktree needs it too.
 - `pnpm exec` can wait for minutes while another session runs pnpm. The scripts call `./node_modules/.bin/tsx` and napi directly.
 - Site ids and parse-state numbers belong to the checkout the records were made in. Pass that checkout (`scratchpad/wt-386m` for the records kept here) as the root argument of the report scripts, not the main checkout.
 - `tree-sitter generate --report-states-for-rule` needs `'*'`; with `-` it prints only counts. The CLI rebuilds its cached parsers in `~/.cache/tree-sitter/lib/` when `tree-sitter parse --grammar-path` is used.
@@ -133,6 +133,6 @@ done
 
 ## Switching variants, and discarding
 
-To switch a worktree to another variant: `git checkout -- rust/crates`, delete the files the patch added (`rust/crates/sittir-core/src/layout.rs`, and `oracle.rs` for the oracle variant; they are added with intent-to-add, so `git reset -q -- <file>` first), `git apply` the wanted patch or pair, then `./node_modules/.bin/tsx $P/build-native-direct.mts <grammar> --release` for each grammar used.
+To switch a worktree to another variant: `git checkout -- rust/crates`, delete the files the patch added (`rust/crates/semmetree-core/src/layout.rs`, and `oracle.rs` for the oracle variant; they are added with intent-to-add, so `git reset -q -- <file>` first), `git apply` the wanted patch or pair, then `./node_modules/.bin/tsx $P/build-native-direct.mts <grammar> --release` for each grammar used.
 
 To discard everything: in each worktree run `git checkout -- .` and delete the added files as above, then `git worktree remove scratchpad/wt-386` and `git worktree remove scratchpad/wt-386m`, and delete this folder.

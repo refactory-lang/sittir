@@ -8,7 +8,7 @@ import type {
 	ParseOptions,
 	UnitSidesWire,
 	WireNode
-} from '@sittir/types';
+} from '@semmetree/types';
 import { closes, runWithin, type OpenScope } from './commit-scope.ts';
 import { bindTree, engineOf, isLive, sameLanguage, type TreeEngineHandle } from './engine-scope.ts';
 import { asReadOutput, cellNameOf, coordinateIndex, coordinateOf, holdParsedTree, type KindView, keyName, namesIn, refuseReleasedCoordinate, isUnitItem, itemRuns, toDetachedNodeData, unitPlaces, type HeldItems, type ItemNames, type KnownOrigins } from './node-data.ts';

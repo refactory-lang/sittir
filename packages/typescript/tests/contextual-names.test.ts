@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 
 type Rule = { readonly type: string; readonly name?: string; readonly value?: unknown; readonly content?: Rule; readonly members?: readonly Rule[] };
 
-const { rules } = JSON.parse(readFileSync(new URL('../.sittir/src/grammar.json', import.meta.url), 'utf8')) as { readonly rules: Readonly<Record<string, Rule>> };
+const { rules } = JSON.parse(readFileSync(new URL('../.smtree/src/grammar.json', import.meta.url), 'utf8')) as { readonly rules: Readonly<Record<string, Rule>> };
 
 const wordOf = (rule: Rule): string | undefined => (rule.type === 'ALIAS' && rule.value === 'identifier' && rule.content?.type === 'STRING' ? (rule.content.value as string) : undefined);
 

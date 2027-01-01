@@ -3,13 +3,13 @@
  * node of the slot's kinds, built, parsed or a draft, checked by kind; never
  * a node of another kind, and never the storage shape.
  *
- * Compile-time only: `pnpm --filter @sittir/rust type-check`.
+ * Compile-time only: `pnpm --filter @semmetree/rust type-check`.
  */
 
-import type { HoldsTree } from '@sittir/types';
+import type { HoldsTree } from '@semmetree/types';
 import type * as T from '../src/types.ts';
 import rust from '../src/index.ts';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 
 const rs = await createEngine(rust);
 const rsStrict = await createEngine(rust, { api: 'strict' });

@@ -1,6 +1,6 @@
 import { afterAll, describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
-import { scopeBuilders } from '@sittir/common/engine';
+import { createEngine } from '@semmetree/common';
+import { scopeBuilders } from '@semmetree/common/engine';
 import python from '../src/index.ts';
 import * as coercers from '../src/factories/coerce.ts';
 

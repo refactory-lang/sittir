@@ -1,6 +1,6 @@
-import { createEngine } from '@sittir/common';
-import type { Engine } from '@sittir/types';
-import regex, { type RegexAPI } from '@sittir/regex';
+import { createEngine } from '@semmetree/common';
+import type { Engine } from '@semmetree/types';
+import regex, { type RegexAPI } from '@semmetree/regex';
 
 // The descriptor's createEngine takes exactly what createEngine(regex, …) takes.
 const viaDescriptor: Promise<Engine<RegexAPI>> = regex.createEngine();

@@ -1,8 +1,8 @@
 import { polymorphVisibleName } from '../arm-names.ts';
-import { isBlankVariantName } from '@sittir/model/variant';
+import { isBlankVariantName } from '@semmetree/model/variant';
 
 export interface VariantPlaceholder {
-	readonly __sittirPlaceholder: 'variant';
+	readonly __semmetreePlaceholder: 'variant';
 	readonly name: string;
 	readonly nestedUnder?: readonly string[];
 	readonly absent?: true;
@@ -18,10 +18,10 @@ export const ABSENT_VARIANT_NAME = 'bare';
 export const DEFAULT_VARIANT_NAME = 'default';
 
 export function isVariantPlaceholder(v: unknown): v is VariantPlaceholder {
-	return !!v && typeof v === 'object' && (v as { __sittirPlaceholder?: unknown }).__sittirPlaceholder === 'variant';
+	return !!v && typeof v === 'object' && (v as { __semmetreePlaceholder?: unknown }).__semmetreePlaceholder === 'variant';
 }
 
-export const DIRECT_VARIANT_KEY: unique symbol = Symbol.for('sittir.directVariant');
+export const DIRECT_VARIANT_KEY: unique symbol = Symbol.for('semmetree.directVariant');
 
 export function variant(name: string, options?: VariantOptions): VariantPlaceholder;
 export function variant<R extends object>(name: string, rule: R, options?: VariantOptions): R;
@@ -31,7 +31,7 @@ export function variant(name: string, ruleOrOptions?: object, options?: VariantO
 }
 
 function variantPlaceholder(name: string, options: VariantOptions | undefined): VariantPlaceholder {
-	return { __sittirPlaceholder: 'variant' as const, name, ...(options?.absent === true ? { absent: true as const } : {}), ...(options?.default === true ? { default: true as const } : {}) };
+	return { __semmetreePlaceholder: 'variant' as const, name, ...(options?.absent === true ? { absent: true as const } : {}), ...(options?.default === true ? { default: true as const } : {}) };
 }
 
 function isRuleShape(value: unknown): value is object {

@@ -1,7 +1,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { PORTABLE_FITS_TEST, allGrammars, grammarPackageDir } from '@sittir/codegen/grammars';
+import { PORTABLE_FITS_TEST, allGrammars, grammarPackageDir } from '@semmetree/codegen/grammars';
 
 const MISFITS: Readonly<Record<string, number>> = JSON.parse(readFileSync(new URL('../portable-misfits.ceiling.json', import.meta.url), 'utf8'));
 

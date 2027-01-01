@@ -10,17 +10,17 @@ import {
 	STRING,
 	SYMBOL,
 	TOKEN,
-} from '@sittir/model/rule-types'; // @rule-type-consts
+} from '@semmetree/model/rule-types'; // @rule-type-consts
 // PR-P Task 2: TERMINAL removed from import — TerminalRule deleted from Rule union.
 import { makeAnnotations } from '../../dsl/annotations.ts';
 import { describe, it, expect } from 'vitest';
 import { deriveVariantChildren } from '../model/variant-children.ts';
 import { link, enrichPositions, computeParentSets, liftSeparators, LinkCtx, canonicalizeRuleLiterals, reportKindIdStampMisses, type KindIdStampMisses } from '../link.ts';
 import { linkPredicted } from '../../__tests__/helpers/linked.ts';
-import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
-import type { Rule, SymbolRef, SymbolRule, StringRule, PatternRule } from '@sittir/model/rule';
+import { FULL_PIPELINE_TIMEOUT } from '@semmetree/model/timeouts';
+import type { Rule, SymbolRef, SymbolRule, StringRule, PatternRule } from '@semmetree/model/rule';
 import type { RawGrammar } from '../types.ts';
-import { readAnnotations } from '@sittir/model/annotations';
+import { readAnnotations } from '@semmetree/model/annotations';
 import { DiagnosticSink, type CompilerDiagnostic } from '../../types/diagnostics.ts';
 import type { GeneratedKindEntry } from '../../dsl/symbol-table.ts';
 import { loadGeneratedIdTables } from '../generated-metadata.ts';
@@ -507,7 +507,7 @@ describe('Link — variant tagging + polymorph promotion', () => {
 		// simplify pipeline's cross-branch hoist + mergeBranchesForChoice
 		// handling same-shape merges directly, anonymous auto-tags
 		// served only to block those passes and to mask the grammar
-		// author's need to declare named `variant()` in grammar.sittir.ts.
+		// author's need to declare named `variant()` in grammar.smtree.ts.
 		// Link now leaves the choice structure alone — promotion happens
 		// via `applyOverridePolymorphs` on user-declared variants only.
 		const raw = makeRaw({

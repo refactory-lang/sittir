@@ -1,7 +1,7 @@
 import { afterAll, describe, expect, it } from 'vitest';
-import { sharedEngine } from '@sittir/common/testing';
-import type { AnyUntypedNode } from '@sittir/types';
-import { createEngine } from '@sittir/common';
+import { sharedEngine } from '@semmetree/common/testing';
+import type { AnyUntypedNode } from '@semmetree/types';
+import { createEngine } from '@semmetree/common';
 import rust from '../../rust/src/index.ts';
 import { fixtureReplayOf, kindViewOf, loadNativeEngine, loadSlotAccessorOf, materializeDetached, nativeLanguageEngineOf, parseNativeTree, readNodeOf, disposeNativeEngines } from '../src/validate/common.ts';
 import { selfContainedRenderInput } from '../src/validate/read-render-parse.ts';

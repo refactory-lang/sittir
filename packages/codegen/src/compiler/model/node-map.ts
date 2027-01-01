@@ -1,14 +1,14 @@
-import type { TokenInteriorShape } from '@sittir/model/node-model';
+import type { TokenInteriorShape } from '@semmetree/model/node-model';
 import type { VariantChild } from './variant-children.ts';
 import { anchoredLeafRegexLiteral } from './leaf-pattern.ts';
-import type { FlagTokens } from '@sittir/model/node-model-members';
-import type { ValueShape, AliasShape, CompoundShape, EnumShape, KeywordShape, ListShape, PatternShape, PunctuationShape, SlotShape, SupertypeShape } from '@sittir/model/node-model';
+import type { FlagTokens } from '@semmetree/model/node-model-members';
+import type { ValueShape, AliasShape, CompoundShape, EnumShape, KeywordShape, ListShape, PatternShape, PunctuationShape, SlotShape, SupertypeShape } from '@semmetree/model/node-model';
 import type { ExternalRole } from '../../types/ir.ts';
-import { CHOICE, DEDENT, INDENT, NEWLINE, PATTERN, SEQ, STRING, SUPERTYPE, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
-import type { AnyRule, Rule, RuleBase, RenderRule, SimplifiedRule, ChoiceRule, StringRule, SupertypeRule, SymbolRule, RuleId, LabelProvenance } from '@sittir/model/rule';
-import type { Multiplicity } from '@sittir/model/multiplicity';
-import type { RuleAnnotations } from '@sittir/model/rule-annotations-brand';
-import type { SeamRole } from '@sittir/model/spacing';
+import { CHOICE, DEDENT, INDENT, NEWLINE, PATTERN, SEQ, STRING, SUPERTYPE, SYMBOL } from '@semmetree/model/rule-types'; // @rule-type-consts
+import type { AnyRule, Rule, RuleBase, RenderRule, SimplifiedRule, ChoiceRule, StringRule, SupertypeRule, SymbolRule, RuleId, LabelProvenance } from '@semmetree/model/rule';
+import type { Multiplicity } from '@semmetree/model/multiplicity';
+import type { RuleAnnotations } from '@semmetree/model/rule-annotations-brand';
+import type { SeamRole } from '@semmetree/model/spacing';
 import { isBlank, isEnumChoiceRule, collectFixedLiteral } from '../../dsl/rule-patterns.ts';
 import { ownRuleIds, spelledFieldsWithin } from '../../dsl/rule-attrs.ts';
 import { patternDfa, uniqueShortestAccepted } from './pattern-automaton.ts';
@@ -20,7 +20,7 @@ import {
 	subtypeRestampPairsOf,
 	aliasRestampRequired,
 	transitiveParseKinds
-} from '@sittir/model/rule';
+} from '@semmetree/model/rule';
 import { isStringType, realizesEmpty, type EmptinessCtx } from '../../types/runtime-shapes.ts';
 import { isDepthText } from '../../dsl/primitives/spacing.ts';
 import { GLOBAL_WORDSET } from './reserved-wordsets.ts';
@@ -28,7 +28,7 @@ import type { GeneratedKindEntry } from '../../dsl/symbol-table.ts';
 import type { CycleRole } from '../../dsl/rule-transforms.ts';
 import type { KindProvenance, NodeMap } from '../types.ts';
 import { isAliasedHiddenStorage, parseKindIdOf, seatedOf, surfaceHiddenOf } from '../../dsl/symbol-table.ts';
-import { findEntryForKindName, findEntryForLiteralText, findOwnKindEntry } from '@sittir/model/symbol-table';
+import { findEntryForKindName, findEntryForLiteralText, findOwnKindEntry } from '@semmetree/model/symbol-table';
 import { stampDisplay, type DisplayStamp, type RowlessDisplaySource } from './display-name.ts';
 import { armNameOf, undisplayedKindAddress } from '../../dsl/arm-names.ts';
 import { foldOf, readBag } from '../../dsl/annotations.ts';
@@ -36,8 +36,8 @@ import { tokenToName } from '../normalize.ts';
 import { casingWords, irKeyOfTypeName, kindTypeName } from './casing.ts';
 import { collectSlots, drainSynthesizedUnionChoiceIds, setUnionSlotRouting } from '../collect-slots.ts';
 import type { SurfaceFacts } from './surface.ts';
-import type { FactoryShape } from '@sittir/model/node-model-members';
-import type { Seat } from '@sittir/model/node-model-members';
+import type { FactoryShape } from '@semmetree/model/node-model-members';
+import type { Seat } from '@semmetree/model/node-model-members';
 import {
 	diagnoseParseKindCollisions,
 	type ParseKindCollisionDiagnostic,
@@ -47,9 +47,9 @@ import { RuleWalker } from '../../dsl/rule-walker.ts';
 import { layoutOf } from '../merge-shape.ts';
 import { copyBaseOf, type CopyBase } from '../../dsl/automatic-variants.ts';
 import { wordCharAsciiTable } from '../../util/word-matcher.ts';
-import type { FullForm, DelimiterFacets, DelimiterFacetRole, ModelType, SlotChain, UnresolvedRef, FieldStorageKind } from '@sittir/model/node-model-members';
-import { guaranteesOne, isRepeatedMultiplicity, isSingle } from '@sittir/model/multiplicity';
-import { storageKeyOf } from '@sittir/model/node-map';
+import type { FullForm, DelimiterFacets, DelimiterFacetRole, ModelType, SlotChain, UnresolvedRef, FieldStorageKind } from '@semmetree/model/node-model-members';
+import { guaranteesOne, isRepeatedMultiplicity, isSingle } from '@semmetree/model/multiplicity';
+import { storageKeyOf } from '@semmetree/model/node-map';
 
 const renderRuleWalker = new RuleWalker<RenderRule>();
 const anyRuleWalker = new RuleWalker<AnyRule>();

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { createEngine, snapshotOf } from '@sittir/common';
-import { sharedEngine } from '@sittir/common/testing';
+import { createEngine, snapshotOf } from '@semmetree/common';
+import { sharedEngine } from '@semmetree/common/testing';
 import language from '../src/index.ts';
 
 const engines = {

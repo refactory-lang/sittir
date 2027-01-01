@@ -1,4 +1,4 @@
-import type { PortableDecimalParts, StepAnchor } from '@sittir/types/query-plan';
+import type { PortableDecimalParts, StepAnchor } from '@semmetree/types/query-plan';
 import { setsOn } from './portable-seats.ts';
 
 export type PortableCallShape = 'config' | 'spread' | 'text' | 'constant' | 'nullary' | 'direct' | 'elements' | 'forwarded';

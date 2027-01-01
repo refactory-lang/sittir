@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
-import { treeOf } from '@sittir/common/utils';
+import { createEngine } from '@semmetree/common';
+import { treeOf } from '@semmetree/common/utils';
 import rust from '../src/index.ts';
 import { queryModifiers } from '../src/portable/query.ts';
 import { TSKindId } from '../src/types.ts';

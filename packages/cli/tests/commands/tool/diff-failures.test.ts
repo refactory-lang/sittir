@@ -1,9 +1,9 @@
 import { describe, it, expect, vi } from 'vitest';
 import { Command } from 'commander';
 
-vi.mock('@sittir/tools', () => ({ diffFailures: vi.fn().mockResolvedValue(0) }));
+vi.mock('@semmetree/tools', () => ({ diffFailures: vi.fn().mockResolvedValue(0) }));
 import { diffFailures as diffFailuresCmd } from '../../../src/commands/tool/diff-failures.ts';
-import { diffFailures as runDiffFailures } from '@sittir/tools';
+import { diffFailures as runDiffFailures } from '@semmetree/tools';
 
 describe('tool diff-failures command', () => {
 	it('registers command named diff-failures', () => {

@@ -11,7 +11,7 @@ revision = sys.argv[1] if len(sys.argv) > 1 else None
 
 
 def grammar_json(grammar):
-    path = os.path.join('packages', grammar, '.sittir', 'src', 'grammar.json')
+    path = os.path.join('packages', grammar, '.smtree', 'src', 'grammar.json')
     if revision is None:
         return json.load(open(path)) if os.path.exists(path) else None
     shown = subprocess.run(['git', 'show', f'{revision}:{path}'], capture_output=True, text=True)

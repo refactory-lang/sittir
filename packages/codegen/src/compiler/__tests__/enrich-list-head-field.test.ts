@@ -1,9 +1,9 @@
 import { createRequire } from 'node:module';
 import { describe, expect, it } from 'vitest';
 import { unwrapPrec } from '../../dsl/rule-patterns.ts';
-import { FIELD, REPEAT, SEQ, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
+import { FIELD, REPEAT, SEQ, SYMBOL } from '@semmetree/model/rule-types'; // @rule-type-consts
 import { grammarPackage } from '../../grammars.ts';
-import { evaluateSittirGrammar } from '../../__tests__/helpers/sittir-grammar.ts';
+import { evaluateSemmetreeGrammar } from '../../__tests__/helpers/semmetree-grammar.ts';
 import type { RawGrammar } from '../types.ts';
 import { evaluatePackage } from '../../dsl/evaluate-package.ts';
 
@@ -35,7 +35,7 @@ function headOnlyListFields(rules: RawGrammar['rules']): string[] {
 
 describe('enrich fields a separated list head together with its tail', () => {
 	it('tree-sitter-go: statement_list carries one field on its head and on every tail element', async () => {
-		const raw = await evaluateSittirGrammar(require.resolve('tree-sitter-go/grammar.js'), 'go');
+		const raw = await evaluateSemmetreeGrammar(require.resolve('tree-sitter-go/grammar.js'), 'go');
 		const [statements] = (raw.rules['statement_list'] as unknown as Node).members!;
 		const [head, repeat] = statements!.members!;
 		const tailElement = repeat!.content!.members!.at(-1)!;
@@ -52,7 +52,7 @@ describe('enrich fields a separated list head together with its tail', () => {
 	}
 
 	it('tree-sitter-c: no list head is fielded apart from its tail', async () => {
-		const raw = await evaluateSittirGrammar(require.resolve('tree-sitter-c/grammar.js'), 'c');
+		const raw = await evaluateSemmetreeGrammar(require.resolve('tree-sitter-c/grammar.js'), 'c');
 		expect(headOnlyListFields(raw.rules)).toEqual([]);
 	}, 120_000);
 });

@@ -12,7 +12,7 @@ afterEach(() => {
 });
 
 function scratchPackage(name: string) {
-	const dir = mkdtempSync(join(tmpdir(), 'sittir-missing-transpile-'));
+	const dir = mkdtempSync(join(tmpdir(), 'semmetree-missing-transpile-'));
 	dirs.push(dir);
 	return grammarPackage(name, dir);
 }

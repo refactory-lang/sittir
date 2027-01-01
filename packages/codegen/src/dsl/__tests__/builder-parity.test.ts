@@ -9,7 +9,7 @@ import { evaluateDsl } from '../evaluate.ts';
 const fixture = fileURLToPath(new URL('./fixtures/builder-parity/grammar.js', import.meta.url));
 
 function generatedRules(): Record<string, unknown> {
-	const dir = mkdtempSync(join(tmpdir(), 'sittir-builder-parity-'));
+	const dir = mkdtempSync(join(tmpdir(), 'semmetree-builder-parity-'));
 	try {
 		const run = runTreeSitterCliCapturing(['generate', '--no-parser', '--output', dir, fixture], dir);
 		if (run.status !== 0) throw new Error(`tree-sitter generate failed: ${run.stderr}`);
@@ -19,7 +19,7 @@ function generatedRules(): Record<string, unknown> {
 	}
 }
 
-describe("sittir's builders", () => {
+describe("semmetree's builders", () => {
 	it("build every rule as tree-sitter's builders do, so layer code sees one representation in both runtimes", async () => {
 		const evaluated = await evaluateDsl(fixture);
 		expect(evaluated.rules).toEqual(generatedRules());

@@ -17,7 +17,7 @@ export function functionCase(build, name) {
 	return build.function_item({ name: build.identifier(name), parameters: build.parameters(), body: build.block() });
 }
 
-const parser = new grammarNative.SittirEngine();
+const parser = new grammarNative.SemmetreeEngine();
 
 export function parseDeep(text) {
 	const parsed = JSON.parse(parser.parse(text));

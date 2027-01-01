@@ -3,11 +3,11 @@
  * builder takes (spread items and one array), and refuses no items, as a never-empty list does; the member's kind id
  * passes in each form.
  *
- * Compile-time only: `pnpm --filter @sittir/java type-check`.
+ * Compile-time only: `pnpm --filter @semmetree/java type-check`.
  */
 
 import java from '../src/index.ts';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 
 const e = await createEngine(java);
 

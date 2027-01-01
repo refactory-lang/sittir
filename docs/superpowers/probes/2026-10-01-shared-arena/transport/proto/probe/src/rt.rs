@@ -1,5 +1,5 @@
 //! The shared runtime the macro's expansion calls: slot values, route resolution, the child
-//! reader and the arena encoding. Hand-written once, the way `sittir-core` is.
+//! reader and the arena encoding. Hand-written once, the way `semmetree-core` is.
 use napi::bindgen_prelude::{FromNapiValue, Null, ToNapiValue};
 use napi::sys;
 use napi_derive::napi;

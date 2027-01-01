@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { QueryPlan } from '@sittir/types';
+import type { QueryPlan } from '@semmetree/types';
 import { slotModifiersOf } from '../modifiers.ts';
 
 const ALWAYS: QueryPlan = { op: 'and', of: [] };

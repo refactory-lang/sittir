@@ -1,5 +1,5 @@
 import { beforeAll, describe, expect, it } from 'vitest';
-import type { PortableBuildArm } from '@sittir/model/portable-table';
+import type { PortableBuildArm } from '@semmetree/model/portable-table';
 import { assemblePredicted } from '../../../../__tests__/helpers/linked.ts';
 import { evaluateTempGrammar } from '../../../../__tests__/helpers/temp-grammar.ts';
 import { declaredVocabulary } from '../../../../__tests__/helpers/vocabulary.ts';

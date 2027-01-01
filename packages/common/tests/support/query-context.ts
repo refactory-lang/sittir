@@ -1,4 +1,4 @@
-import type { QueryPlan, QuerySlots, SlotModifierRefusal, SlotModifierTest } from '@sittir/types';
+import type { QueryPlan, QuerySlots, SlotModifierRefusal, SlotModifierTest } from '@semmetree/types';
 import { queryFacet, type DescendantWalk, type QueryHooks } from '../../src/query.ts';
 import { holdTreeOn, mintTreeToken, registerTree } from '../../src/tree-token.ts';
 import { holdsKinds } from '../../src/language.ts';

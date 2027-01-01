@@ -1,7 +1,7 @@
 /**
  * Spec 012 T063 — SC-008 gate (no breaking API changes).
  *
- * Captures the top-level export surface of `@sittir/rust` as a
+ * Captures the top-level export surface of `@semmetree/rust` as a
  * vitest snapshot. Adding/removing/renaming an export, or changing
  * an export's TypeScript runtime kind (function vs object vs class),
  * fails this test until the snapshot is regenerated with
@@ -17,9 +17,9 @@
 
 import { describe, expect, test } from 'vitest';
 
-describe('@sittir/rust — API surface snapshot (SC-008)', () => {
+describe('@semmetree/rust — API surface snapshot (SC-008)', () => {
 	test('top-level exports', async () => {
-		const mod = (await import('@sittir/rust')) as Record<string, unknown>;
+		const mod = (await import('@semmetree/rust')) as Record<string, unknown>;
 		const surface: Record<string, string> = {};
 		for (const name of Object.keys(mod).sort()) {
 			const value = mod[name];

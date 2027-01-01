@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { cellFormatOf, packedSite, unpackedSite, type NodeIdFormat } from '../src/record-cell.ts';
 import { getActiveBackend } from '../../rust/src/backend.ts';
 
-const fixture = JSON.parse(readFileSync(new URL('../../../rust/crates/sittir-core/src/arena/cell-forms.json', import.meta.url), 'utf8')) as {
+const fixture = JSON.parse(readFileSync(new URL('../../../rust/crates/semmetree-core/src/arena/cell-forms.json', import.meta.url), 'utf8')) as {
 	readonly packedSites: readonly { readonly site: readonly [number, number] | null; readonly packed: number }[];
 };
 

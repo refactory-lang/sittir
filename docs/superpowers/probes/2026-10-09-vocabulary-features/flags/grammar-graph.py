@@ -1,9 +1,9 @@
 """The modules Node loads to run each grammar: python3 grammar-graph.py, from the repository root.
 
-Starts at each grammar package's `.sittir/grammar.js`, the file tree-sitter's CLI loads, and follows
+Starts at each grammar package's `.smtree/grammar.js`, the file tree-sitter's CLI loads, and follows
 the imports and re-exports Node evaluates: a type-only import or export (`import type`,
 `export type`, an import whose every name is `type`) is stripped and loads nothing. Resolves a
-relative specifier as a path and a `@sittir/*` one through its package's `exports` (the `import`
+relative specifier as a path and a `@semmetree/*` one through its package's `exports` (the `import`
 condition). Prints each grammar's loaded modules by package, any module that declares an enum,
 and whether any loaded module lies under the vocabulary."""
 import json
@@ -29,7 +29,7 @@ def resolve(spec: str, frm: str) -> str | None:
     if spec.startswith('.'):
         p = os.path.normpath(os.path.join(os.path.dirname(frm), spec))
         return p if os.path.exists(p) else None
-    m = re.match(r'(@sittir/[\w-]+)(/.*)?$', spec)
+    m = re.match(r'(@semmetree/[\w-]+)(/.*)?$', spec)
     if m is None:
         return None
     pkg_dir = os.path.join(ROOT, 'packages', m.group(1).split('/')[1])
@@ -40,7 +40,7 @@ def resolve(spec: str, frm: str) -> str | None:
 
 
 for g in GRAMMARS:
-    start = os.path.join(ROOT, f'packages/{g}/.sittir/grammar.js')
+    start = os.path.join(ROOT, f'packages/{g}/.smtree/grammar.js')
     seen, todo, bare, missing = set(), [start], set(), set()
     while todo:
         f = todo.pop()
@@ -55,7 +55,7 @@ for g in GRAMMARS:
                 bare.add(spec)
             r = resolve(spec, f)
             if r is None:
-                if not spec.startswith('node:') and spec.startswith(('.', '@sittir/')):
+                if not spec.startswith('node:') and spec.startswith(('.', '@semmetree/')):
                     missing.add(spec)
                 continue
             todo.append(r)

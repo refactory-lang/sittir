@@ -9,7 +9,7 @@ export function emitRenderEngine(builders: B, input: RenderEngineEmitInput, pin:
 		codeKit(t, kinds);
 	const { grammar, rootTypeName } = input;
 	const rootType = `${rootTypeName}Root`;
-	const engineType = typeRef('SittirEngine', rootType, 'Options', 'IndentChar');
+	const engineType = typeRef('SemmetreeEngine', rootType, 'Options', 'IndentChar');
 	const engine = dot(id('result'), 'engine');
 	const create = t.functionDeclaration({
 		name: 'createRenderEngine',
@@ -81,10 +81,10 @@ export function emitRenderEngine(builders: B, input: RenderEngineEmitInput, pin:
 	});
 	const root = t.program({
 		statements: [
-			imported('@sittir/common/engine', specifier('createNativeEngine'), typeSpecifier('SittirEngine')).$trivia.leading(
+			imported('@semmetree/common/engine', specifier('createNativeEngine'), typeSpecifier('SemmetreeEngine')).$trivia.leading(
 				header(),
 				doc(
-					`Render-only engine for @sittir/${grammar}.`,
+					`Render-only engine for @semmetree/${grammar}.`,
 					'',
 					'Renders and edits node DATA. It imports no node views:',
 					'a `parse()` surface here would pull them into every render. Parsing lives in',
@@ -96,7 +96,7 @@ export function emitRenderEngine(builders: B, input: RenderEngineEmitInput, pin:
 			),
 			imported('./types.js', specifier('KIND_NAMES'), typeSpecifier(rootTypeName)),
 			types('./options.js', 'IndentChar', 'Options'),
-			types('@sittir/types', 'IndentOption', 'NativeEngineOptions', 'UntypedNodeOf'),
+			types('@semmetree/types', 'IndentOption', 'NativeEngineOptions', 'UntypedNodeOf'),
 			values('./backend.js', 'getActiveBackend'),
 			values('./utils.js', 'triviaFacts'),
 			values('node:path', 'dirname', 'join'),
@@ -208,7 +208,7 @@ export function emitBackend(builders: B, input: BackendEmitInput, pin: string, k
 			values('node:module', 'createRequire').$trivia.leading(
 				header(),
 				doc(
-					`Backend selection. Loads the grammar-local \`sittir-${grammar}\` native build`,
+					`Backend selection. Loads the grammar-local \`semmetree-${grammar}\` native build`,
 					'and checks its render-module hash and node ABI against this package.',
 					'',
 					'The selection runs once per module load, is cached as a module-local',
@@ -216,15 +216,15 @@ export function emitBackend(builders: B, input: BackendEmitInput, pin: string, k
 					'lifetime. A native load failure is recorded as the `js` status (there is',
 					'no JS engine behind it; `createRenderEngine` throws on it); consumers see',
 					'the decision via `getActiveBackend()` and',
-					'optionally via the `SITTIR_BACKEND_DEBUG` stderr nudge.'
+					'optionally via the `SMTREE_BACKEND_DEBUG` stderr nudge.'
 				),
 				'\n'
 			),
 			values('node:path', 'dirname'),
 			values('node:url', 'fileURLToPath'),
-			values('@sittir/common/engine', 'nativeLoadFailure', 'recordLoadedEngine'),
+			values('@semmetree/common/engine', 'nativeLoadFailure', 'recordLoadedEngine'),
 			types(
-				'@sittir/common/engine',
+				'@semmetree/common/engine',
 				'JsBackendStatusLike',
 				'NativeBackendStatusLike',
 				'NativeModuleLike'
@@ -275,7 +275,7 @@ export function emitBackend(builders: B, input: BackendEmitInput, pin: string, k
 				})
 			).$trivia.leading(
 				doc(
-					`Structural shape of the grammar-local \`sittir-${grammar}\` native module: its`,
+					`Structural shape of the grammar-local \`semmetree-${grammar}\` native module: its`,
 					'functions. Declared locally',
 					'(not imported) so the package type-checks even when the native package is',
 					'not installed.'
@@ -294,8 +294,8 @@ export function emitBackend(builders: B, input: BackendEmitInput, pin: string, k
 				doc('Fires only once across the process lifetime; see emitDebug.'),
 				'\n'
 			),
-			variable('const', 'PACKAGE_ID', str(`sittir/${grammar}`)).$trivia.leading(
-				doc('Package identifier baked into the `SITTIR_BACKEND_DEBUG` log line.'),
+			variable('const', 'PACKAGE_ID', str(`semmetree/${grammar}`)).$trivia.leading(
+				doc('Package identifier baked into the `SMTREE_BACKEND_DEBUG` log line.'),
 				'\n'
 			),
 			variable(
@@ -354,7 +354,7 @@ export function emitBackend(builders: B, input: BackendEmitInput, pin: string, k
 				[param('status', 'BackendStatus')],
 				kinds.VoidKeyword,
 				when(id('debugEmitted'), ret()),
-				when(not(dot(dot(id('process'), 'env'), 'SITTIR_BACKEND_DEBUG')), ret()),
+				when(not(dot(dot(id('process'), 'env'), 'SMTREE_BACKEND_DEBUG')), ret()),
 				set('debugEmitted', t.true),
 				variable(
 					'const',
@@ -386,7 +386,7 @@ export function emitBackend(builders: B, input: BackendEmitInput, pin: string, k
 				)
 			).$trivia.leading(
 				doc(
-					'Emit the `SITTIR_BACKEND_DEBUG` stderr line exactly once per process',
+					'Emit the `SMTREE_BACKEND_DEBUG` stderr line exactly once per process',
 					'lifetime. Guarded by both the env var and the module-scoped flag so',
 					'repeat `getActiveBackend()` calls after the singleton is cached do',
 					'not re-emit.'
@@ -421,7 +421,7 @@ export function emitBackend(builders: B, input: BackendEmitInput, pin: string, k
 										call(
 											id('nativeLoadFailure'),
 											obj([
-												['packageName', str(`@sittir/${grammar}`)],
+												['packageName', str(`@semmetree/${grammar}`)],
 												['binaryName', str(binaryName)],
 												['platformPackage', str(platformPackage)],
 												['dir', call(id('dirname'), id('NATIVE_MODULE_PATH'))]
@@ -447,13 +447,13 @@ export function emitBackend(builders: B, input: BackendEmitInput, pin: string, k
 				'computeBackend',
 				[],
 				'BackendStatus',
-				variable('const', 'forced', dot(dot(id('process'), 'env'), 'SITTIR_BACKEND')),
-				when(isForced('js'), block(ret(jsStatus(str('forced by SITTIR_BACKEND=js'))))),
+				variable('const', 'forced', dot(dot(id('process'), 'env'), 'SMTREE_BACKEND')),
+				when(isForced('js'), block(ret(jsStatus(str('forced by SMTREE_BACKEND=js'))))),
 				when(
 					isForced('wasm'),
 					block(
 						ret(
-							jsStatus(str(`forced by SITTIR_BACKEND=wasm, but @sittir/${grammar} does not package a WASM backend yet`))
+							jsStatus(str(`forced by SMTREE_BACKEND=wasm, but @semmetree/${grammar} does not package a WASM backend yet`))
 						)
 					)
 				),
@@ -463,7 +463,7 @@ export function emitBackend(builders: B, input: BackendEmitInput, pin: string, k
 					block(
 						...nativeFailure(
 							t.templateString(
-								'SITTIR_BACKEND=native but native engine unavailable ',
+								'SMTREE_BACKEND=native but native engine unavailable ',
 								t.escapeSequence('u2014'),
 								' ',
 								sub(dot(id('loaded'), 'reason'))
@@ -510,7 +510,7 @@ export function emitBackend(builders: B, input: BackendEmitInput, pin: string, k
 								})
 							),
 							...nativeFailure(
-								t.templateString('SITTIR_BACKEND=native but native-engine error at init: ', sub(id('message'))),
+								t.templateString('SMTREE_BACKEND=native but native-engine error at init: ', sub(id('message'))),
 								t.templateString('native-engine error at init: ', sub(id('message')))
 							)
 						)
@@ -521,7 +521,7 @@ export function emitBackend(builders: B, input: BackendEmitInput, pin: string, k
 					block(
 						...nativeFailure(
 							t.templateString(
-								'SITTIR_BACKEND=native but render-module hash mismatch (native=',
+								'SMTREE_BACKEND=native but render-module hash mismatch (native=',
 								sub(id('nativeHash')),
 								', js=',
 								sub(id('RENDER_MODULE_HASH')),
@@ -537,7 +537,7 @@ export function emitBackend(builders: B, input: BackendEmitInput, pin: string, k
 					block(
 						...nativeFailure(
 							t.templateString(
-								'SITTIR_BACKEND=native but native render node ABI mismatch (native=',
+								'SMTREE_BACKEND=native but native render node ABI mismatch (native=',
 								sub(call(id('String'), id('nativeRenderNodeAbi'))),
 								', js=',
 								sub(id('NATIVE_RENDER_NODE_ABI')),
@@ -552,10 +552,10 @@ export function emitBackend(builders: B, input: BackendEmitInput, pin: string, k
 				doc(
 					'Run the native load + hash-compare algorithm. Any failure yields the',
 					'`js` status; the reason field carries enough context for the',
-					'`SITTIR_BACKEND_DEBUG` nudge and programmatic inspection via',
+					'`SMTREE_BACKEND_DEBUG` nudge and programmatic inspection via',
 					'`getActiveBackend()`.',
 					'',
-					'`SITTIR_BACKEND` forced-selection:',
+					'`SMTREE_BACKEND` forced-selection:',
 					'  - `js`: skip the native load entirely; status.reason',
 					'    records the override.',
 					'  - `wasm`: reserved grammar-local backend choice. Until the',
@@ -583,7 +583,7 @@ export function emitBackend(builders: B, input: BackendEmitInput, pin: string, k
 					'Return the active backend for this package. Safe to call from any',
 					'consumer code path; it never throws, never writes to stdout, writes',
 					'at most one line to stderr across the process lifetime (gated on',
-					'`SITTIR_BACKEND_DEBUG`).'
+					'`SMTREE_BACKEND_DEBUG`).'
 				),
 				'\n'
 			)
@@ -779,8 +779,8 @@ export function emitApi(builders: B, input: ApiEmitInput, pin: string, kinds: Pi
 	);
 	const root = t.program({
 		statements: [
-			types('@sittir/types', 'IndentOption', 'KindTypes', 'LanguageAPI', 'LanguageHooks', ...bound.map(() => 'PortableSurfaceGuards')).$trivia.leading(header()),
-			imported('@sittir/common/engine', specifier('nativeLanguageEngine')),
+			types('@semmetree/types', 'IndentOption', 'KindTypes', 'LanguageAPI', 'LanguageHooks', ...bound.map(() => 'PortableSurfaceGuards')).$trivia.leading(header()),
+			imported('@semmetree/common/engine', specifier('nativeLanguageEngine')),
 			...modeImports,
 			imported('./is.js', specifier('isMember'), specifier('membersOf'), typeSpecifier('is')),
 			...bound.flatMap(({ surface, query, build, map }) => [

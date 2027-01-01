@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
-import { treeOf } from '@sittir/common/utils';
-import { sharedEngine } from '@sittir/common/testing';
+import { createEngine } from '@semmetree/common';
+import { treeOf } from '@semmetree/common/utils';
+import { sharedEngine } from '@semmetree/common/testing';
 import typescript from '../src/index.ts';
 import { hooks } from '../src/api.ts';
 import { queryModifiers } from '../src/portable/query.ts';

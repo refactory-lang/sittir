@@ -124,13 +124,13 @@ The emit input of `src/consts.ts`: the token interiors and the inner kinds, both
 
 ### `packages/codegen/src/emitters/pinned/engine-modules.ts::emitRenderEngine`
 
-The grammar's `render-engine.ts`: `createRenderEngine`, generic in the indent unit `I` it is given (`const I extends string`), so a literal `indent` in its options is checked whole against the grammar's `IndentChar` (`IndentOption`). The engine it returns is a `SittirEngine<Root, Options, IndentChar>`, whose `render` checks a per-call unit the same way.
+The grammar's `render-engine.ts`: `createRenderEngine`, generic in the indent unit `I` it is given (`const I extends string`), so a literal `indent` in its options is checked whole against the grammar's `IndentChar` (`IndentOption`). The engine it returns is a `SemmetreeEngine<Root, Options, IndentChar>`, whose `render` checks a per-call unit the same way.
 
 It imports no wrapper: built nodes render themselves, so `factories → utils → boundary` reaches this module, and an import of a node view module here would close a cycle back onto the factories.
 
 ### `packages/codegen/src/emitters/pinned/engine-modules.ts::emitBackend`
 
-`backend.ts`: loads the native build the package ships (`native/index.cjs`, resolved relative to the module, so the same path holds in the workspace and in an installed package) once per process and checks its render-module hash and node ABI against the package's generated `RENDER_MODULE_HASH` / `NATIVE_RENDER_NODE_ABI`. The outcome is `native` or `js`; `js` means "native unavailable" — there is no JS engine behind it, and `createRenderEngine` throws on it. `SITTIR_BACKEND` forces a choice; a forced `native` that fails to load throws. A load failure's reason comes from `nativeLoadFailure`, so it names the host platform and what the package ships.
+`backend.ts`: loads the native build the package ships (`native/index.cjs`, resolved relative to the module, so the same path holds in the workspace and in an installed package) once per process and checks its render-module hash and node ABI against the package's generated `RENDER_MODULE_HASH` / `NATIVE_RENDER_NODE_ABI`. The outcome is `native` or `js`; `js` means "native unavailable" — there is no JS engine behind it, and `createRenderEngine` throws on it. `SMTREE_BACKEND` forces a choice; a forced `native` that fails to load throws. A load failure's reason comes from `nativeLoadFailure`, so it names the host platform and what the package ships.
 
 ### `packages/codegen/src/emitters/pinned/engine-modules.ts::emitApi`
 
@@ -360,7 +360,7 @@ The name of a grammar's type map, `<Prefix>TypeMap` (`RustTypeMap`), from the sa
  * The old `_setField`, `_setFields`, `_branchMethods`, and `_leafMethods`
  * helpers are replaced by `withMethods` — emitted per-grammar in each
  * package's own `utils.ts` as a facade over `withMethods` from
- * `@sittir/common/utils` (see `.claude/codegen-conventions.md` rule 3).
+ * `@semmetree/common/utils` (see `.claude/codegen-conventions.md` rule 3).
  * Nothing to emit here.
  *
  * @returns Empty array.
@@ -443,7 +443,7 @@ Each polymorph wrapper's seat passage, the rows of `SEAT_WRAPPERS`: its kind
 id and the field id of its content slot (`wrapperSlotOf`), none for an
 unfielded content slot, which seats through `SeatPath::Content`. A coordinate of a wrapper kind seats through the node
 it holds there, as a wrapper node seats through its content
-(`sittir_core::prepare::coord_seat`). A fielded content slot with no field id
+(`semmetree_core::prepare::coord_seat`). A fielded content slot with no field id
 fails at codegen.
 
 ### `packages/codegen/src/emitters/render-module.ts::slotElementsReach`
@@ -496,7 +496,7 @@ The seat target (`SeatTargetImplInput`) of one node struct that reaches a seat, 
 kind looks itself up in the table by its kind id (`seat_site`) and answers
 its own base `edges` with the site; a polymorph wrapper that is not itself
 seated descends into its content slot: into a node through its own
-`seat_target`, and into a coordinate through `sittir_core::prepare::coord_seat`,
+`seat_target`, and into a coordinate through `semmetree_core::prepare::coord_seat`,
 which answers the wrapper's own `edges` with the site the coordinate's node
 seats at, its kind's or that of the node it holds through the wrappers it is
 (`SEAT_WRAPPERS`). So a wrapper read with its content past the depth seats as
@@ -1124,7 +1124,7 @@ The lines that split a leading options object off a rest argument list: the firs
 
 ### `packages/codegen/src/emitters/shared.ts::pruneUnusedImports`
 
-The one mechanism for "import only what the body uses" in every generated TypeScript module. An emitter writes its preamble naming every candidate import, then passes its finished lines and the candidate local names here. The body is every line that is not an `import`; a named import specifier (`X`, or `X as Y` tested by its local name `Y`) that the body does not use as a whole identifier, `$` counting as part of one, is removed, and an import line left with no specifiers is dropped whole. A namespace import (`import * as X`, `import type * as X`) is dropped whole when the body neither reads a member of `X` nor takes `typeof X`, so a property key or a string that spells the name keeps nothing. Keying on the imported name, not on the import's path or line text, keeps it correct wherever the import sits: the `Delimiter` import in the raw factories, the coerce module and wrap; `listStorage` in the coerce module; the `@sittir/types` names in the factories, the coerce module and the types module; wrap's `projectInterior`, keyword-storage coercers and `FR` namespace. An emitter keeps a usage flag only where the flag gates a helper it writes, never to choose imports. A grammar that never uses a name (scm and regex have no separated lists and no keyword-presence slots) gets no import of it, so its generated package lints clean.
+The one mechanism for "import only what the body uses" in every generated TypeScript module. An emitter writes its preamble naming every candidate import, then passes its finished lines and the candidate local names here. The body is every line that is not an `import`; a named import specifier (`X`, or `X as Y` tested by its local name `Y`) that the body does not use as a whole identifier, `$` counting as part of one, is removed, and an import line left with no specifiers is dropped whole. A namespace import (`import * as X`, `import type * as X`) is dropped whole when the body neither reads a member of `X` nor takes `typeof X`, so a property key or a string that spells the name keeps nothing. Keying on the imported name, not on the import's path or line text, keeps it correct wherever the import sits: the `Delimiter` import in the raw factories, the coerce module and wrap; `listStorage` in the coerce module; the `@semmetree/types` names in the factories, the coerce module and the types module; wrap's `projectInterior`, keyword-storage coercers and `FR` namespace. An emitter keeps a usage flag only where the flag gates a helper it writes, never to choose imports. A grammar that never uses a name (scm and regex have no separated lists and no keyword-presence slots) gets no import of it, so its generated package lints clean.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::isDeclaredSupertype`
 
@@ -1132,7 +1132,7 @@ Whether a node is a supertype the grammar declares (`AssembledSupertype.declared
 
 ### `packages/codegen/src/emitters/shared.ts::DELIMITER_IMPORT`
 
-The import line every generated module that names `Delimiter` carries. `Delimiter` is one fact shared by every grammar, declared once in `@sittir/common/utils`; no grammar declares its own. Each emitter writes this line into its preamble and lets `pruneUnusedImports` drop it when the body never names `Delimiter`.
+The import line every generated module that names `Delimiter` carries. `Delimiter` is one fact shared by every grammar, declared once in `@semmetree/common/utils`; no grammar declares its own. Each emitter writes this line into its preamble and lets `pruneUnusedImports` drop it when the body never names `Delimiter`.
 
 ### `packages/codegen/src/emitters/shared.ts::importLocalName`
 
@@ -1140,7 +1140,7 @@ The name an import specifier binds in the module: `Y` for `X as Y`, otherwise `X
 
 ### `packages/codegen/src/emitters/types.ts::VOCABULARY_IMPORTS`
 
-The `@sittir/types` vocabulary a generated types module may import, in the order the import line lists them. The line names all of them and `usedImports` keeps only those the module's declarations refer to, so there is no per-name usage flag to keep in step with the list. The keyword-presence brand is imported as `BaseBooleanKeyword`, with the same `Base` prefix as the other vocabulary imports, because a grammar may have a kind whose type is named `BooleanKeyword` (typescript's `boolean` keyword).
+The `@semmetree/types` vocabulary a generated types module may import, in the order the import line lists them. The line names all of them and `usedImports` keeps only those the module's declarations refer to, so there is no per-name usage flag to keep in step with the list. The keyword-presence brand is imported as `BaseBooleanKeyword`, with the same `Base` prefix as the other vocabulary imports, because a grammar may have a kind whose type is named `BooleanKeyword` (typescript's `boolean` keyword).
 
 ### `packages/codegen/src/emitters/types.ts::surfacedEmptyForms`
 
@@ -1752,7 +1752,7 @@ the per-kind bodies are what the render functions and the validators'
 sidecar are both read from — the assembled node map, and the parser's
 kind-id tables. The tables are required: every node decodes by kind id,
 so the parser is generated before the render module is emitted.
-`node.rs` imports `sittir_core::VerbatimNode`, so every verbatim
+`node.rs` imports `semmetree_core::VerbatimNode`, so every verbatim
 variant the module names holds the core's type. It
 hands `node.rs` on as input (`NodeRsEmitInput`), which the pinned
 builders write. Kinds are taken in ordinal order of their names, so the
@@ -2135,14 +2135,14 @@ between the seams the template and the joins write.
 
 `TriviaNode` implements `TriviaSeam` for the whitespace trivia kinds (`whitespaceTriviaKinds`): such an entry is merged into the gap it sits in and replaces that gap's spacing, instead of rendering as a line of its own. Its seam text is the kind's fixed text: JS names a whitespace entry by its exact spelling, so the kind determines the text.
 
-A line continuation kind with a text of its own (`continuationTriviaKinds`) holds a `sittir_core::trivia::TriviaText` rather than its kind's struct, so it carries the adjacency an `ERROR` carries (`$before`/`$after`, the source's in-line runs beside it, `TriviaText::verbatim`). It is never a seam member: `seam_gap` returns a layout kind for whitespace trivia only. It renders verbatim with the runs beside it (a read continuation, `ParsedTree::assigned_side`), as an `ERROR` does, so the continuation line's alignment survives as text.
+A line continuation kind with a text of its own (`continuationTriviaKinds`) holds a `semmetree_core::trivia::TriviaText` rather than its kind's struct, so it carries the adjacency an `ERROR` carries (`$before`/`$after`, the source's in-line runs beside it, `TriviaText::verbatim`). It is never a seam member: `seam_gap` returns a layout kind for whitespace trivia only. It renders verbatim with the runs beside it (a read continuation, `ParsedTree::assigned_side`), as an `ERROR` does, so the continuation line's alignment survives as text.
 
-`NodeLayout` is an alias for `sittir_core::layout::NodeLayout<TriviaNode>`, the layout every struct node carries; its trivia is a `sittir_core::trivia::NodeTrivia<TriviaNode>`.
+`NodeLayout` is an alias for `semmetree_core::layout::NodeLayout<TriviaNode>`, the layout every struct node carries; its trivia is a `semmetree_core::trivia::NodeTrivia<TriviaNode>`.
 The carrier's shape (leading, trailing and inner entries, each with its
 same-line facts) and where each entry renders are the core module's, the
 same for every grammar.
 
-It also emits a `Text` variant (`sittir_core::trivia::TriviaText`): a detached read entry that carries its stamped kind and captured text. `TriviaNode` implements `FromTriviaText` as that variant, so a snapshot read builds each extra it places as its text and span. Its `from_layout` takes the member's read text (`TriviaText`) and builds the variant its kind names, one line per whitespace or continuation trivia kind, the same kinds `TriviaSeam` names: a whitespace kind's unit variant, whatever the text, and a continuation kind's variant holding the text with its adjacency. A parsed tree's trivia table reads each stored run of line layout as the member it classifies into. It writes that kind's edges around the text, like a rendered node of the kind. It is decoded from an object with `$text` whose kind is a compound trivia kind; a leaf trivia kind stores `$text` itself and keeps its own native node. A trivia entry needs no line-end handling of its own: each variant's render tells the sink its kind (`NodeLayout::render` for a typed variant, the kind's render function for a unit, `TriviaText`'s own render for `Text`), and the sink holds the line end from the grammar's `KIND_FLAGS` table (`renderOptionsInput`), as it does for any node.
+It also emits a `Text` variant (`semmetree_core::trivia::TriviaText`): a detached read entry that carries its stamped kind and captured text. `TriviaNode` implements `FromTriviaText` as that variant, so a snapshot read builds each extra it places as its text and span. Its `from_layout` takes the member's read text (`TriviaText`) and builds the variant its kind names, one line per whitespace or continuation trivia kind, the same kinds `TriviaSeam` names: a whitespace kind's unit variant, whatever the text, and a continuation kind's variant holding the text with its adjacency. A parsed tree's trivia table reads each stored run of line layout as the member it classifies into. It writes that kind's edges around the text, like a rendered node of the kind. It is decoded from an object with `$text` whose kind is a compound trivia kind; a leaf trivia kind stores `$text` itself and keeps its own native node. A trivia entry needs no line-end handling of its own: each variant's render tells the sink its kind (`NodeLayout::render` for a typed variant, the kind's render function for a unit, `TriviaText`'s own render for `Text`), and the sink holds the line end from the grammar's `KIND_FLAGS` table (`renderOptionsInput`), as it does for any node.
 
 The grammar's depth pair (`depthMembersOf`) takes its own unit variants, `Indent` and `Dedent`, kept out of the per-kind variants: each renders as a change to the writer's excess indentation (`RenderSink::layout_depth`) rather than as the template's depth mark, decodes from its kind id, is built by `from_layout`, and answers `TriviaSeam::depth`; `TriviaSeam::depth_member` builds the variant a change's sign names.
 
@@ -2169,7 +2169,7 @@ from the bare kind id with no edge set and writes back as that id.
 
 A fixed literal's render arm: its kind's render function, or, edged, that
 function between its kind's two edges (`edgedKindId`,
-`sittir_core::render::render_edged`), the way a node's render writes its own.
+`semmetree_core::render::render_edged`), the way a node's render writes its own.
 
 ### `packages/codegen/src/emitters/render-module.ts::edgedKindIdOf`
 
@@ -2228,7 +2228,7 @@ stamps (`viewArg`) and writes the view's impls for (`recordViewImpls`).
 ### `packages/codegen/src/emitters/render-module.ts::recordViewImpls`
 
 The items `implsFor` gives for a type's record view, inside
-`::sittir_core::records_codec!`, so they exist only where the derive emits the
+`::semmetree_core::records_codec!`, so they exist only where the derive emits the
 view: in a build with the arena. Each emitter gives its native items and its
 view's from one function of the subject (`ImplSubjectInput`), so the two cannot
 drift. A view's payloads are their own views, never boxes (`heldRenderArm`).
@@ -3121,7 +3121,7 @@ A choice's declaration with each payload in `boxed` held in a `Box`. The trivia 
 
 ### `packages/codegen/src/emitters/boxed-payloads.ts::LEAVES`
 
-The layouts of the types a `node.rs` names but does not declare: size, alignment, and the largest niche (the offset and width of the field holding the values its type never takes, and how many there are). `Box`, `Vec`, `NonEmptyVec` and `String` hold what they name behind a pointer, so their layout is the same whatever they hold: a pointer's niche is its null value; a buffer's is its capacity's top bit (`CAPACITY`). The `sittir_core` types (`NodeCoordinate`, `Edges`, `TriviaText`, `VerbatimNode`, `KindId`, `Delimiter`) are rustc's layouts of their definitions. A change to one of those types that moves a payload across the ceiling fails the generated ceiling assertions; the fix is its entry here.
+The layouts of the types a `node.rs` names but does not declare: size, alignment, and the largest niche (the offset and width of the field holding the values its type never takes, and how many there are). `Box`, `Vec`, `NonEmptyVec` and `String` hold what they name behind a pointer, so their layout is the same whatever they hold: a pointer's niche is its null value; a buffer's is its capacity's top bit (`CAPACITY`). The `semmetree_core` types (`NodeCoordinate`, `Edges`, `TriviaText`, `VerbatimNode`, `KindId`, `Delimiter`) are rustc's layouts of their definitions. A change to one of those types that moves a payload across the ceiling fails the generated ceiling assertions; the fix is its entry here.
 
 ### `packages/codegen/src/emitters/boxed-payloads.ts::placeFields`
 
@@ -3166,7 +3166,7 @@ CRLF → LF normalization.
 ### `packages/codegen/src/emitters/templates.ts::EmittedTemplates`
 
 `bodies` is the render body per kind (empty for a kind whose model type
-emits nothing); it is written to `packages/<grammar>/.sittir/render-bodies.json`,
+emits nothing); it is written to `packages/<grammar>/.smtree/render-bodies.json`,
 the validators' catalog of renderable kinds. `seamCensus` tallies the
 static/runtime seam resolutions of the walk.
 
@@ -3455,7 +3455,7 @@ build error naming the kind and the slots.
  * (snake_case, what the emitter writes into the body) as a slot reference,
  * a gate test, or a whole word of literal text.
  *
- * Set SITTIR_SLOT_PRESERVATION=0 to bypass for survey / iteration mode.
+ * Set SMTREE_SLOT_PRESERVATION=0 to bypass for survey / iteration mode.
  *
  * Skips terminal-only slots (all values are literal terminals with no
  * node-refs) — these are deterministic-value tokens emitted as literals, not
@@ -3698,7 +3698,7 @@ Among the off-path candidates the first whose stub closes (`stubCloses`) wins, s
  * `FromNapiValue` rejects it ("unknown kind id 1 in ..."). The native JS
  * render engine tolerated this because it does not validate structural/enum
  * conformance — only the native node layer does — so the bug was
- * invisible under `SITTIR_BACKEND=js`.
+ * invisible under `SMTREE_BACKEND=js`.
  *
  * The fix: only resolve *within* the field's own candidate kinds (plus
  * their supertype expansions), never substitute an unrelated kind from
@@ -3994,7 +3994,7 @@ Builds `src/kinds.ts` through the pinned builders: the type import of `ERROR_KIN
  * types keep naming the kind while the value stored is the id. Hidden or
  * visible makes no difference: every referenced kind has a type. Pattern
  * kinds alias `Terminal<kind, string>`, the one shared leaf-node shape
- * from `@sittir/types`.
+ * from `@semmetree/types`.
  *
  * A line continuation kind (`continuationTriviaKinds`) aliases
  * `Terminal<kind, string> & TriviaFlanks`: read as a trivia item, it carries
@@ -4216,7 +4216,7 @@ kept, and any other pair fails at codegen.
  *  a config bag. `kind` is the grammar name, the `kind` tag a multi-kind
  *  slot's config bag carries: the runtime dispatches such a bag through the
  *  from map, keyed by grammar name, so only a kind with a coercer gets a
- *  name on its row. Only literals cross into the row; `@sittir/types` widens
+ *  name on its row. Only literals cross into the row; `@semmetree/types` widens
  *  the bare slot inside its depth-guarded recursion (`BareLoose` /
  *  `BareArm`) — spelling the widened type at the row, or indexing the
  *  kind's `LooseArgs` tuple for it, resolves eagerly and re-enters the row
@@ -4428,7 +4428,7 @@ The grammar's unit kinds as sorted kind ids: every node whose model type is a ke
 
 ```text
 /** Kind → reason for known-failing generated tests (`expectTestFailures:`
-	 *  in grammar.sittir.ts) — threaded to `emitTests` for `describe.skip` emission. */
+	 *  in grammar.smtree.ts) — threaded to `emitTests` for `describe.skip` emission. */
 ```
 
 ### `packages/codegen/src/emitters/emitter.ts::CodegenEmitter`
@@ -4467,7 +4467,7 @@ The grammar's unit kinds as sorted kind ids: every node whose model type is a ke
 
 ```text
 /**
-	 * Kind names evaluate synthesized on the sittir side only (provenance
+	 * Kind names evaluate synthesized on the semmetree side only (provenance
 	 * `evaluate-synthesized`). These have no parser symbol; warn and skip,
 	 * same treatment as inline-list kinds.
 	 */
@@ -4542,7 +4542,7 @@ One entry of `FluentKindMap`: the kind, its type name, and whether its builder r
 ### `packages/codegen/src/emitters/render-module.ts::nodeRs`
 
 ```text
-/** `rust/crates/sittir-{lang}/src/render/node.rs` — AnyNode + FromNapiValue + typed dispatch */
+/** `rust/crates/semmetree-{lang}/src/render/node.rs` — AnyNode + FromNapiValue + typed dispatch */
 ```
 
 ### `packages/codegen/src/emitters/render-module.ts::EffectiveSupertypeNodeShape::parseNames`
@@ -4673,7 +4673,7 @@ A slot the template names with this set is reported as a `HelperSlotRead` (`help
 /**
 	 * `parseKind -> storageKind` pairs for this slot's values whose wire
 	 * `$type` (`parseKind`, e.g. `type_identifier`) diverges from the
-	 * canonical storage kind sittir models it under (`node`, e.g.
+	 * canonical storage kind semmetree models it under (`node`, e.g.
 	 * `identifier` — see `aliasTargetToSourceMapOf`'s doc comment,
 	 * node-map.ts). A visible-to-visible `alias($.identifier,
 	 * $.type_identifier)` reference site canonicalizes to the SOURCE kind
@@ -4812,7 +4812,7 @@ The compiled render bodies by kind. `rendersText` reads them to decide whether a
 ```text
 /**
 	 * Kind → reason for known-failing tests (`expectTestFailures:` in the
-	 * grammar's grammar.sittir.ts). Listed kinds emit `describe.skip` with the
+	 * grammar's grammar.smtree.ts). Listed kinds emit `describe.skip` with the
 	 * reason inline so the suite stays green on tracked defects without
 	 * masking regressions in other kinds.
 	 */
@@ -4854,7 +4854,7 @@ The setter names of a kind, from the emitter that writes them (`FactoryEmitter::
 
 ```text
 /**
-	 * Kind names evaluate synthesized on the sittir side only (provenance
+	 * Kind names evaluate synthesized on the semmetree side only (provenance
 	 * `evaluate-synthesized`). No parser symbol; warn and skip.
 	 */
 ```
@@ -4869,7 +4869,7 @@ The setter names of a kind, from the emitter that writes them (`FactoryEmitter::
 
 ```text
 /**
- * Sittir-infra node type names `rustNodeStructName` must never
+ * Semmetree-infra node type names `rustNodeStructName` must never
  * collide with — `renderNodeSupport` emits exactly one of each,
  * unconditionally, as global dispatch/support machinery (the `AnyNode`
  * kind_id-dispatch enum, `VerbatimNode`/`ProtectedNode`'s bare-text
@@ -4889,14 +4889,14 @@ The setter names of a kind, from the emitter that writes them (`FactoryEmitter::
 
 The one field every struct node carries besides its content:
 `$_layout` → `layout: Option<NodeLayout>`, the node's layout
-(`sittir_core::layout::NodeLayout`): the trivia it owns, its base
+(`semmetree_core::layout::NodeLayout`): the trivia it owns, its base
 edges, and the source evidence a rebuilt node keeps, its gap toward the list
 item before it and, for a list, its flanks. It is stamped `#[layout]`, the
 role the derive knows it by. A compound declares no text field: its content is
 its slots, and a node that arrives with storage renders from that storage. It is an `Option` because the derive's codec reads a
 non-`Option` field as required, and a node with no layout sends no
 `$_layout`. The generated
-code reads it through `sittir_core::layout::Layout`, so an absent layout
+code reads it through `semmetree_core::layout::Layout`, so an absent layout
 reads as an empty one.
 
 The edges never arrive on the wire. An unset side means "not yet prepared":
@@ -5372,7 +5372,7 @@ The signature of a guard that narrows to a set of kinds by id, bare ids included
  *                unit kind's guard and `_sg` test the id directly.
  *
  * Whether a value is a node is the common guard's question (`isNode` in
- * `@sittir/common/utils`), not a per-grammar one.
+ * `@semmetree/common/utils`), not a per-grammar one.
  */
 ```
 
@@ -6109,7 +6109,7 @@ The text of the types module's input, for callers that need only the public surf
 #### body
 
 ```text
-// Placeholder for the @sittir/types import — patched in below once the
+// Placeholder for the @semmetree/types import — patched in below once the
 // body is emitted so we only import names actually referenced (avoids
 // `no-unused-vars` on grammars that don't use ConfigOf).
 ```
@@ -6256,14 +6256,14 @@ The text of the types module's input, for callers that need only the public surf
 #### body
 
 ```text
-// Header layout: comment, blank, grammar import, sittir import, blank.
-// Insert the consts import after the sittir import.
+// Header layout: comment, blank, grammar import, semmetree import, blank.
+// Insert the consts import after the semmetree import.
 ```
 
 #### body
 
 ```text
-// Patch the @sittir/types import: include only names referenced in the
+// Patch the @semmetree/types import: include only names referenced in the
 // emitted body. Always-used: NodeNs/Terminal/NonEmptyArray/BooleanKeyword.
 // Optional: ConfigOf
 // (used by polymorph dispatcher signatures), KindEnum. Empty grammars don't pull any of these, so emitting
@@ -6320,7 +6320,7 @@ Every member of a node interface is `readonly`, its slot getters included: a get
 ```text
 // Emit `_<name>: T` storage + `<name>(): T` accessor function
 // types at the top level instead of the old `$fields: { name: T }` nested
-// wrapper. FieldsOf<T> in @sittir/types now extracts _-prefixed keys and
+// wrapper. FieldsOf<T> in @semmetree/types now extracts _-prefixed keys and
 // strips the underscore prefix for the ConfigOf derivation.
 ```
 
@@ -6398,9 +6398,9 @@ A kind with a repeated slot takes an array of what that slot holds. A kind with 
 
 ### `packages/codegen/src/emitters/templates.ts::module`
 
-Turns each kind's render rule into its render body (`Body`, `@sittir/model/render-body`): slot references, presence gates, literal text and seams. `runTemplateEmitter` walks the node map, dispatches each node by its `modelType` to `TemplateEmitter`, and returns the bodies by kind with the seam census and the dropped tokens. `stampStaticSpacing` is the same walk run once before, for the seam stamps the other emitters read.
+Turns each kind's render rule into its render body (`Body`, `@semmetree/model/render-body`): slot references, presence gates, literal text and seams. `runTemplateEmitter` walks the node map, dispatches each node by its `modelType` to `TemplateEmitter`, and returns the bodies by kind with the seam census and the dropped tokens. `stampStaticSpacing` is the same walk run once before, for the seam stamps the other emitters read.
 
-`render-module.ts` prints the bodies as the grammar's Rust render functions, and `runCodegen` writes them to `.sittir/render-bodies.json`, which the validators read.
+`render-module.ts` prints the bodies as the grammar's Rust render functions, and `runCodegen` writes them to `.smtree/render-bodies.json`, which the validators read.
 
 ### `packages/codegen/src/emitters/templates.ts::SeamBoundaryRecord`
 
@@ -6545,7 +6545,7 @@ the `keywordKindsOf` argument the emitter passes to `gateKeywordSlotSeams`.
 
 ```text
 // Slot-preservation gate: assert every declared slot appears at least
-// once in the emitted body. Set SITTIR_SLOT_PRESERVATION=0 to bypass.
+// once in the emitted body. Set SMTREE_SLOT_PRESERVATION=0 to bypass.
 ```
 
 ### `packages/codegen/src/emitters/templates.ts::renderRuleEdge`
@@ -6974,7 +6974,7 @@ between arms that write the same; the slot is written once for all of them, so
 it gets the marks of every arm (`withSlotArms`); a choice in which no arm keeps text before the slot (every arm a lone fixed-text leaf) is left to the other resolutions. Tried first in `emitChoice`, before the
 slot lookup, on both the fielded choice (`field(x, choice(...))`) and the
 plain one, so the weight-based arm merge never gets to keep one arm's
-literal for every value. `SITTIR_TRACE_GATED=<kind>` prints why a choice of
+literal for every value. `SMTREE_TRACE_GATED=<kind>` prints why a choice of
 that kind was left alone.
 
 ### `packages/codegen/src/emitters/templates.ts::emitChoice`
@@ -7163,7 +7163,7 @@ The union of the grammar's trivia kind types, `AnyUntypedNode` when it has none:
 
 ### `packages/codegen/src/emitters/client-utils.ts::module`
 
-Builds the input of the grammar's `utils.ts`: its trivia facts (`triviaFacts`) and the runtime bound to its type map (`bindRuntime`), destructured as `isNode`. Every other runtime helper is grammar-free and generated code imports it from `@sittir/common/utils`. The binding stays in its own module rather than `api.ts`: the factories index calls `hoist` while it loads, and `api.ts` reads `ir` while it loads, so a factory importing the runtime from `api.ts` would reach `ir` before it is initialised.
+Builds the input of the grammar's `utils.ts`: its trivia facts (`triviaFacts`) and the runtime bound to its type map (`bindRuntime`), destructured as `isNode`. Every other runtime helper is grammar-free and generated code imports it from `@semmetree/common/utils`. The binding stays in its own module rather than `api.ts`: the factories index calls `hoist` while it loads, and `api.ts` reads `ir` while it loads, so a factory importing the runtime from `api.ts` would reach `ir` before it is initialised.
 
 ### `packages/codegen/src/emitters/inputs/utils.ts::TriviaFactsInput`
 
@@ -7289,7 +7289,7 @@ Only the factory, wrap, template and render-module emitters take the
 
 ### `packages/codegen/src/emitters/emit.ts::classifyRenderModuleEmission`
 
-Whether `emitAll` emits the render module: only when asked to and for a grammar sittir knows. The parser's id tables are always present, because `emitAll` requires them.
+Whether `emitAll` emits the render module: only when asked to and for a grammar semmetree knows. The parser's id tables are always present, because `emitAll` requires them.
 
 ### `packages/codegen/src/emitters/engine.ts::EmitEngineConfig`
 
@@ -8373,7 +8373,7 @@ The block of a pattern leaf. The builder checks its pattern at run time, so the 
 
 The flat namespace holds each builder once, under its own `irKey`; a supertype-stripped name exists only as a member of its group namespace (`ir.expression.binary`, never a flat `ir.binary`).
 
-A supertype gets an ir namespace if and only if the grammar declares it (`AssembledSupertype.declared`). An undeclared hidden choice gets no ir namespace however it would be emitted, neither a supertype group here nor flattened-parent routes (`flattenedVariantParents`); each of its arms keeps its own flat builder. Declare it in `grammar.sittir.ts` (`supertypes`) to give it one. The kind's type union is unaffected.
+A supertype gets an ir namespace if and only if the grammar declares it (`AssembledSupertype.declared`). An undeclared hidden choice gets no ir namespace however it would be emitted, neither a supertype group here nor flattened-parent routes (`flattenedVariantParents`); each of its arms keeps its own flat builder. Declare it in `grammar.smtree.ts` (`supertypes`) to give it one. The kind's type union is unaffected.
 
 ### `packages/codegen/src/emitters/factories.ts::ownTextArgs`
 
@@ -8413,7 +8413,7 @@ The argument row of an own-text leaf, as both its `BuildArgs` and its `LooseArgs
 ### `packages/codegen/src/emitters/from.ts::ARGS_HELPER`
 
 ```text
-/** The `@sittir/types` names the generated from-module may reference.
+/** The `@semmetree/types` names the generated from-module may reference.
  *  `AnyUntypedNode` is unconditional (every leaf-registry entry names it); the
  *  rest depend on per-kind emission decisions made long after the preamble
  *  is written, so the preamble names them all and `pruneUnusedImports`
@@ -8959,7 +8959,7 @@ The `: T.<Kind>.Parsed` annotation on a wrap's signature, or an empty string whe
 
 `records/views.ts`, the views of arena storage's records: the imports `pruneUnusedImports` leaves, `ParsedOfData` (a node's `$type` mapped to its viewed surface through `T.ParsedByKindId`, the data type itself for a kind that map does not have), every kind's record view with its native slot readers, `viewSlot` and `viewSlots` (`childSlot` and `childItems` over a cell), `viewRecord` and `viewNode`. It imports nothing from `records/read.ts`.
 
-`hydrate` binds `@sittir/common`'s `hydrateWith` to `viewNode`: a stored coordinate is read through `readNode` on the holder's tree and viewed, a native node is viewed, anything else (a kind id) is returned as it is. It is exported, so a tool that hydrates read data takes the same path as the accessors.
+`hydrate` binds `@semmetree/common`'s `hydrateWith` to `viewNode`: a stored coordinate is read through `readNode` on the holder's tree and viewed, a native node is viewed, anything else (a kind id) is returned as it is. It is exported, so a tool that hydrates read data takes the same path as the accessors.
 
 `viewNode` runs inside `inTreeEngine`, so a node is made under the engine that read its tree however long after the parse it is first reached. A record goes to its kind's view through `viewRecord`, a `switch` over the kind ids of `viewedKinds`. A record of a kind with no view (`recordStorageOf`) is read as its row's data (`rowData`). Data is shown by the view of the engine in scope (`viewInScope`). `viewNode` has a narrowing overload: a `$type`-narrowed input (an `is.*` guard) resolves to that kind's viewed surface, read through an indexed `D['$type']` so a guard-narrowed intersection reduces instead of unioning every constituent's discriminant.
 
@@ -9026,7 +9026,7 @@ What a record view's `$cache` starts as when no builder hands it one: none, type
 ```text
 /**
  * Rust render-module emitter. Owns codegen output for
- * `rust/crates/sittir-{lang}/src/render/*.rs` and the companion
+ * `rust/crates/semmetree-{lang}/src/render/*.rs` and the companion
  * `packages/{lang}/src/hash.ts` that the TS backend shim imports.
  *
  * It emits `hash.rs` + `hash.ts`, the kind and field id tables, the
@@ -10436,7 +10436,7 @@ The cell count of a dense table: one past its highest key. It fails at codegen w
 
 ### `packages/codegen/src/emitters/render-options-rs.ts::fitsId`
 
-An id that fits the `u16` of its `sittir_core::types` newtype (`SiteId`, `FlankId`, `EdgeRow`, `FieldId`); a larger one fails at codegen.
+An id that fits the `u16` of its `semmetree_core::types` newtype (`SiteId`, `FlankId`, `EdgeRow`, `FieldId`); a larger one fails at codegen.
 
 ### `packages/codegen/src/emitters/render-options-rs.ts::denseOf`
 
@@ -10452,7 +10452,7 @@ Per kind id, the leaf's `LeafEdges` packed into one cell: the leading set in the
 
 ### `packages/codegen/src/emitters/render-options-rs.ts::kindFlagsOf`
 
-Per kind id, the OR of its flags over every kind entry that carries that id: `KIND_ANON` when the entry is the parser's anonymous token (`anon`), `KIND_LINE_TERMINATED` when it is an outermost line-terminated kind (`lineTerminatedKinds`), `KIND_LINE_BREAK_TERMINATED` when it is an outermost kind ending in the declared newline token (`lineBreakTerminatedKinds`), `KIND_JOINS_NEXT` for a kind whose last token can join the next, `KIND_TERMINATOR_ONLY` for a list item kind that spells nothing but its list's terminator (`terminatorOnlyKinds`), before which the writer breaks no line (`RenderSink::stay_on_line`), `KIND_LAYOUT_BREAKS` for a kind whose text ends in layout (`layoutBreakKinds`), or an entry whose literal is a line break alone (`isLineBreakText`), `KIND_SWALLOWS_CR` for a kind whose text can take the `\r` of the line break after it (`carriageReturnKinds`), and `KIND_KEEPS_TEXT` for a directive, or a part of one, whose slots don't spell all of its text (`triviaWithoutFullForm`): a node of it keeps that text beside its slots, and prints it until one of them changes. The layout facts (line-terminated, line-break-terminated, terminator-only, layout breaks, swallowed carriage returns) and `KIND_JOINS_NEXT` are read under the entry's model kind (`modelKindOfEntry`), the name those predicates return and the join facts' `joinsNextKinds` holds, so an entry named apart from its model kind (typescript's `_empty_member`, python's `_suite_block_class_definition`) takes its model kind's flags. `KIND_OWN_TEXT` goes on every id the read admits a kind holding its own text by (`ownTextIdsOf`): a query walk returns a node of it but does not enter it. The bit values match `sittir_core::options::KindFlags`'s constants. The sink reads them by kind id. A coordinate onto an anonymous token is a token, not an owner, so the writer seats no held trailing entries before it. A node of a line-terminated kind, whether a native node, a coordinate or detached trivia text, holds its line end (`RenderSink::end_line_after`) as a `LineHold::Terminated`; a node of a kind ending in the declared newline token holds it as a `LineHold::Break`, which the end of a render drops. By `KIND_LAYOUT_BREAKS` the writer tells the line breaks that take the newline option from those that are a token's bytes, in a text it writes and in a slice it splits, and the engine tells how a source spells its line breaks outside tokens (`Engine::break_spelling`). By both `KIND_LAYOUT_BREAKS` and `KIND_SWALLOWS_CR` a slice starts and ends at whole line breaks (`SpacingWriter::at_whole_breaks`).
+Per kind id, the OR of its flags over every kind entry that carries that id: `KIND_ANON` when the entry is the parser's anonymous token (`anon`), `KIND_LINE_TERMINATED` when it is an outermost line-terminated kind (`lineTerminatedKinds`), `KIND_LINE_BREAK_TERMINATED` when it is an outermost kind ending in the declared newline token (`lineBreakTerminatedKinds`), `KIND_JOINS_NEXT` for a kind whose last token can join the next, `KIND_TERMINATOR_ONLY` for a list item kind that spells nothing but its list's terminator (`terminatorOnlyKinds`), before which the writer breaks no line (`RenderSink::stay_on_line`), `KIND_LAYOUT_BREAKS` for a kind whose text ends in layout (`layoutBreakKinds`), or an entry whose literal is a line break alone (`isLineBreakText`), `KIND_SWALLOWS_CR` for a kind whose text can take the `\r` of the line break after it (`carriageReturnKinds`), and `KIND_KEEPS_TEXT` for a directive, or a part of one, whose slots don't spell all of its text (`triviaWithoutFullForm`): a node of it keeps that text beside its slots, and prints it until one of them changes. The layout facts (line-terminated, line-break-terminated, terminator-only, layout breaks, swallowed carriage returns) and `KIND_JOINS_NEXT` are read under the entry's model kind (`modelKindOfEntry`), the name those predicates return and the join facts' `joinsNextKinds` holds, so an entry named apart from its model kind (typescript's `_empty_member`, python's `_suite_block_class_definition`) takes its model kind's flags. `KIND_OWN_TEXT` goes on every id the read admits a kind holding its own text by (`ownTextIdsOf`): a query walk returns a node of it but does not enter it. The bit values match `semmetree_core::options::KindFlags`'s constants. The sink reads them by kind id. A coordinate onto an anonymous token is a token, not an owner, so the writer seats no held trailing entries before it. A node of a line-terminated kind, whether a native node, a coordinate or detached trivia text, holds its line end (`RenderSink::end_line_after`) as a `LineHold::Terminated`; a node of a kind ending in the declared newline token holds it as a `LineHold::Break`, which the end of a render drops. By `KIND_LAYOUT_BREAKS` the writer tells the line breaks that take the newline option from those that are a token's bytes, in a text it writes and in a slice it splits, and the engine tells how a source spells its line breaks outside tokens (`Engine::break_spelling`). By both `KIND_LAYOUT_BREAKS` and `KIND_SWALLOWS_CR` a slice starts and ends at whole line breaks (`SpacingWriter::at_whole_breaks`).
 
 ### `packages/codegen/src/emitters/render-options-rs.ts::EdgeSiteRow`
 
@@ -10544,7 +10544,7 @@ The delimiter a list takes when unset: its site, and whether its trailing delimi
 ### `packages/codegen/src/emitters/render-module.ts::delimitersOf`
 
 The facts a delimited kind's delimiters are chosen by when its content changes
-(`sittir_core::delimiters::fill`): the slots that hold them, the content slots the
+(`semmetree_core::delimiters::fill`): the slots that hold them, the content slots the
 choice reads, and the kind's delimiter spec from its model facets. A facet kind
 with no kind id, or a run or escape that is not one character, fails codegen. A
 kind whose facets name neither arms nor a run chooses nothing, so it has none.
@@ -10997,7 +10997,7 @@ The rest parameter of a spreading kind is typed from the slot's own cardinality,
 
 ### `packages/codegen/src/emitters/native-crate.ts::nativeCrateFiles`
 
-The scaffold of a grammar's native crate (`rust/crates/sittir-<name>`). It returns the manifests and the napi config; `build.rs` and `src/lib.rs` come from their own emitters. The crate as a whole: `Cargo.toml` (its `arena` feature turns on the core's record codec beside the object codec; `scripts/build-native.mts` enables it in every napi build, so one binary serves both node storages), `build.rs` (compiles the generated `.sittir/src/parser.c` and a C `scanner.c` as C11; a C++ `scanner.cc`, which transpile also copies, compiles in its own C++ build so `parser.c` never goes through the C++ compiler), the napi `package.json` (private: the crate is never published; its `build` scripts run `scripts/build-native.mts`, which writes the loader, typings and binary into the grammar package's `native/` directory), and `src/lib.rs` (the `LanguageFn`, the `EngineGrammar` impl over the generated render module, built with or without napi bindings so a Rust test parses through the shared engine, whose `shows` is the generated `AnyNode`'s set of display ids it claims a node by, so every coordinate stamps the display id at an alias envelope and the grammar id elsewhere, whose `Trivia` is the generated `TriviaNode`, whose `whitespace` is the render options' whitespace table and layout kinds, whose `surface_kinds` is `kind_ids.rs`'s `SURFACE_KINDS`, whose `option_tables` is the render options' site tables (the addresses a parse's inferred options are written at), whose `read_units` reads a node one level down as the generated `AnyNode` and takes the sides of its unit children from its layout, whose `slot_routes` and `router` are `AnyNode`'s routing (each child's route, and how a node's kind finds its slots for a query), whose `unit_id` is `AnyNode`'s (the id the read stores for a node it stores as a unit, which a query walk selects the node by and yields in place of its coordinate); the `RecordGrammar` impl, inside `records_codec!` so it exists only when `sittir-core` is built with the arena, whose `render_record` is the render module's generated one, so a parsed tree renders a record from its address (`ParsedTree::render_record`); and `sittir_core::napi_engine!`). `runCodegenInternal` writes these files on every `gen --all`, like the render module beside them, so a crate exists only alongside generated code it can compile and never lags its generator. No grammar edits its crate. A scanner that shares a header outside the generated sources (typescript's `scanner.c` includes `common/scanner.h`) needs no special case: `build.rs` follows each scanner source's quoted `#include`s at build time and has cargo rebuild when any of them changes. A new crate (no `Cargo.toml` yet) also triggers `pnpm install`. Pinned by a test: every grammar's crate files match the emitter.
+The scaffold of a grammar's native crate (`rust/crates/semmetree-<name>`). It returns the manifests and the napi config; `build.rs` and `src/lib.rs` come from their own emitters. The crate as a whole: `Cargo.toml` (its `arena` feature turns on the core's record codec beside the object codec; `scripts/build-native.mts` enables it in every napi build, so one binary serves both node storages), `build.rs` (compiles the generated `.smtree/src/parser.c` and a C `scanner.c` as C11; a C++ `scanner.cc`, which transpile also copies, compiles in its own C++ build so `parser.c` never goes through the C++ compiler), the napi `package.json` (private: the crate is never published; its `build` scripts run `scripts/build-native.mts`, which writes the loader, typings and binary into the grammar package's `native/` directory), and `src/lib.rs` (the `LanguageFn`, the `EngineGrammar` impl over the generated render module, built with or without napi bindings so a Rust test parses through the shared engine, whose `shows` is the generated `AnyNode`'s set of display ids it claims a node by, so every coordinate stamps the display id at an alias envelope and the grammar id elsewhere, whose `Trivia` is the generated `TriviaNode`, whose `whitespace` is the render options' whitespace table and layout kinds, whose `surface_kinds` is `kind_ids.rs`'s `SURFACE_KINDS`, whose `option_tables` is the render options' site tables (the addresses a parse's inferred options are written at), whose `read_units` reads a node one level down as the generated `AnyNode` and takes the sides of its unit children from its layout, whose `slot_routes` and `router` are `AnyNode`'s routing (each child's route, and how a node's kind finds its slots for a query), whose `unit_id` is `AnyNode`'s (the id the read stores for a node it stores as a unit, which a query walk selects the node by and yields in place of its coordinate); the `RecordGrammar` impl, inside `records_codec!` so it exists only when `semmetree-core` is built with the arena, whose `render_record` is the render module's generated one, so a parsed tree renders a record from its address (`ParsedTree::render_record`); and `semmetree_core::napi_engine!`). `runCodegenInternal` writes these files on every `gen --all`, like the render module beside them, so a crate exists only alongside generated code it can compile and never lags its generator. No grammar edits its crate. A scanner that shares a header outside the generated sources (typescript's `scanner.c` includes `common/scanner.h`) needs no special case: `build.rs` follows each scanner source's quoted `#include`s at build time and has cargo rebuild when any of them changes. A new crate (no `Cargo.toml` yet) also triggers `pnpm install`. Pinned by a test: every grammar's crate files match the emitter.
 
 ### `packages/codegen/src/emitters/native-crate.ts::NativeCrateFile`
 
@@ -11200,7 +11200,7 @@ The kind ids of a slot's drop set, for the reader: the `separatorKindId` stamped
 
 ### `packages/codegen/src/emitters/shared.ts::reportSkippedParserSymbol`
 
-Says why an emitter skipped a kind `classifyParserSymbolEmission` found no parser symbol for, when there is something to say. A kind the grammar inlines is named on stdout, as a note rather than a warning, since inlining is the grammar's choice. A synthesized kind and a kind tree-sitter left out of the parser are skipped silently. The kinds left out are unreachable by construction: rust's `comment` is a choice over `line_comment` and `block_comment`, which extras name directly, and `_layout` is sittir's layout-trivia union. A kind that goes missing by mistake shows up in the phantom-kind ratchet (`packages/codegen/src/__tests__/phantom-kind-ratchet.test.ts`), which only tightens.
+Says why an emitter skipped a kind `classifyParserSymbolEmission` found no parser symbol for, when there is something to say. A kind the grammar inlines is named on stdout, as a note rather than a warning, since inlining is the grammar's choice. A synthesized kind and a kind tree-sitter left out of the parser are skipped silently. The kinds left out are unreachable by construction: rust's `comment` is a choice over `line_comment` and `block_comment`, which extras name directly, and `_layout` is semmetree's layout-trivia union. A kind that goes missing by mistake shows up in the phantom-kind ratchet (`packages/codegen/src/__tests__/phantom-kind-ratchet.test.ts`), which only tightens.
 
 ### `packages/codegen/src/emitters/shared.ts::typeExpressionOf`
 
@@ -11874,7 +11874,7 @@ The names of the `$with` setters among `setters` that take exactly one value, so
 
 ### `packages/codegen/src/emitters/factories.ts::utilsImportLine`
 
-The builder modules' import from `@sittir/common/utils`; the record module adds the record stores to the names the others share, and `pruneUnusedImports` leaves each module the ones it uses.
+The builder modules' import from `@semmetree/common/utils`; the record module adds the record stores to the names the others share, and `pruneUnusedImports` leaves each module the ones it uses.
 
 ### `packages/codegen/src/emitters/factories.ts::givenItems`
 
@@ -12749,9 +12749,9 @@ The names each seated declaration refers to, by builder surface: the seated loca
 
 The wiring chunks the overlay emits.
 
-### `packages/codegen/src/emitters/overlays/polymorphs.ts::SITTIR_TYPES`
+### `packages/codegen/src/emitters/overlays/polymorphs.ts::SMTREE_TYPES`
 
-The `@sittir/types` names a wiring module may import, each imported only when the module's declarations or combinator text name it.
+The `@semmetree/types` names a wiring module may import, each imported only when the module's declarations or combinator text name it.
 
 ### `packages/codegen/src/emitters/overlays/polymorphs.ts::declOf`
 
@@ -13195,7 +13195,7 @@ Writes one kind under a fold where a supertype copy includes it (`narrowedTypeTe
 
 ### `packages/codegen/src/emitters/shared.ts::LIST_ROW_TYPES`
 
-The `@sittir/types` names a list's argument rows are written with. Every generated module that can hold such a row (the types, the factories and the loose coercers) lists them among its imports, and `pruneUnusedImports` drops the ones a grammar doesn't use.
+The `@semmetree/types` names a list's argument rows are written with. Every generated module that can hold such a row (the types, the factories and the loose coercers) lists them among its imports, and `pruneUnusedImports` drops the ones a grammar doesn't use.
 
 ### `packages/codegen/src/emitters/shared.ts::itemsTypeOf`
 
@@ -13443,7 +13443,7 @@ What a slot holds narrowed of each fold it reaches (`foldHoldingsOf`), as `[fold
 
 ### `packages/codegen/src/emitters/factories.ts::NarrowingRead`
 
-One read of a fold's narrowing as the structure table writes it, `[accessor, kinds, required, fold?]`, taken from `@sittir/types`' `StructureRow['narrowings']`, so the emitter writes the type the run-time check reads (`foldReadsUnder`, `narrowingNameOf`).
+One read of a fold's narrowing as the structure table writes it, `[accessor, kinds, required, fold?]`, taken from `@semmetree/types`' `StructureRow['narrowings']`, so the emitter writes the type the run-time check reads (`foldReadsUnder`, `narrowingNameOf`).
 
 ### `packages/codegen/src/emitters/factories.ts::itemsArrayForm`
 
@@ -13789,11 +13789,11 @@ Per-package `vitest.config.ts`: test include/env plus `resolve.alias` from `sour
 
 ### `packages/codegen/src/emitters/pinned/small-modules.ts::emitIndex`
 
-The grammar's `index.ts`: the descriptor module (`emitDescriptor`) as the default export (`export * as default`), so `import rust from '@sittir/rust'` is that module's namespace, with its values and its types under one name, and the descriptor's types again by name. It depends on nothing but the file layout.
+The grammar's `index.ts`: the descriptor module (`emitDescriptor`) as the default export (`export * as default`), so `import rust from '@semmetree/rust'` is that module's namespace, with its values and its types under one name, and the descriptor's types again by name. It depends on nothing but the file layout.
 
 ### `packages/codegen/src/emitters/pinned/small-modules.ts::emitDescriptor`
 
-The grammar's `descriptor.ts`, the language descriptor. A namespace cannot merge with a `const`, so the descriptor is a module: its values are `name`, `fileTypes` (the model's file types, an empty list for a grammar with none), `kinds` (the grammar's `TSKindId`; a bound grammar's adds `portable`, its portable kinds typed by `PortableKinds`), `is` (the grammar's guards, built by its `guardsWith` with the language's kind test against the module itself, `languageGuards`; a bound grammar's adds `portable`, its generated portable guards, typed by its `PortableIs` and built by `languageGuards`' `shared` builder (`portableGuards`), which checks the language itself), `load`, which imports `./api.js` on demand, and `createEngine`, which imports `@sittir/common` on the first call and delegates to the one `createEngine` there. Its types are the grammar's types, its options, `IsGuards`, the language API type and `Engine`, the engine type for a surface. At import it loads only the kind-id module, the guards, `@sittir/common/language` and, for a bound grammar, its guards and path modules with `@sittir/common/portable/utils` (the portable surface is imported for its types only), so naming the language loads no factories, no wrap, no 824 KB types module and no native binding; `rust.is` and `rust.kinds` work before any engine exists, and every engine's `is` and `kinds` are these objects. The module checks itself against `Language` (`satisfies`).
+The grammar's `descriptor.ts`, the language descriptor. A namespace cannot merge with a `const`, so the descriptor is a module: its values are `name`, `fileTypes` (the model's file types, an empty list for a grammar with none), `kinds` (the grammar's `TSKindId`; a bound grammar's adds `portable`, its portable kinds typed by `PortableKinds`), `is` (the grammar's guards, built by its `guardsWith` with the language's kind test against the module itself, `languageGuards`; a bound grammar's adds `portable`, its generated portable guards, typed by its `PortableIs` and built by `languageGuards`' `shared` builder (`portableGuards`), which checks the language itself), `load`, which imports `./api.js` on demand, and `createEngine`, which imports `@semmetree/common` on the first call and delegates to the one `createEngine` there. Its types are the grammar's types, its options, `IsGuards`, the language API type and `Engine`, the engine type for a surface. At import it loads only the kind-id module, the guards, `@semmetree/common/language` and, for a bound grammar, its guards and path modules with `@semmetree/common/portable/utils` (the portable surface is imported for its types only), so naming the language loads no factories, no wrap, no 824 KB types module and no native binding; `rust.is` and `rust.kinds` work before any engine exists, and every engine's `is` and `kinds` are these objects. The module checks itself against `Language` (`satisfies`).
 
 ### `packages/codegen/src/emitters/pinned/portable-is.ts::emitPortableIs`
 
@@ -14037,7 +14037,7 @@ Every node a test builds passes through the file's `expectBuiltNode`: it has no 
 #### body
 
 ```text
-// Known-failing kind (`expectTestFailures:` in grammar.sittir.ts): emit the
+// Known-failing kind (`expectTestFailures:` in grammar.smtree.ts): emit the
 // tests into a scratch buffer, then splice them in as `describe.skip`
 // with the declared reason. Skipping at the describe level (rather than
 // per-`it`) keeps the override surface to one kind→reason entry.
@@ -14107,7 +14107,7 @@ What `src/render/kind_ids.rs` is written from: every constant, the constant that
 
 Decides every fact of `kind_ids.rs` from the node map and the parser's tables, and refuses a kind id that doesn't fit a unit cell. Only a unit cell limits the width of a kind id (`UNIT_KIND_BITS`): a record header and a `TextRef` head hold a whole `KindId`, so no per-grammar kind width is emitted.
 
-The `ERROR` constant is followed by an assert that it equals `sittir_core::types::KindId::ERROR`, so the id TypeScript emits from `ERROR_KIND_ID` and the one the Rust core names can't differ.
+The `ERROR` constant is followed by an assert that it equals `semmetree_core::types::KindId::ERROR`, so the id TypeScript emits from `ERROR_KIND_ID` and the one the Rust core names can't differ.
 
 ### `packages/codegen/src/emitters/pinned/id-tables.ts::emitKindIds`
 
@@ -14135,7 +14135,7 @@ Writes a grammar crate's `build.rs` through the pinned Rust builders: it compile
 
 ### `packages/codegen/src/emitters/pinned/native-crate.ts::emitLibRs`
 
-Writes a grammar crate's `src/lib.rs` through the pinned Rust builders: the parser entry point, the `EngineGrammar` and record grammar impls, and the engine class from `sittir_core::napi_engine`.
+Writes a grammar crate's `src/lib.rs` through the pinned Rust builders: the parser entry point, the `EngineGrammar` and record grammar impls, and the engine class from `semmetree_core::napi_engine`.
 
 ### `packages/codegen/src/util/generated-source.ts::generatedNotice`
 
@@ -14187,11 +14187,11 @@ The resolve tests a grammar's addresses allow; a shape no address has is left ou
 
 ### `packages/codegen/src/emitters/pinned/render-options.ts::emitRenderOptions`
 
-Writes `src/render/options.rs` through the pinned Rust builders: the site constants, `SPACING_SITES`/`DELIMITER_SITES`/`SITE_SPECS`, the edge rows and `EDGE_ROWS`, the per-kind tables, `spacing_text`, `defaults()`, the address trie, a `Sites` marker implementing `sittir_core::options::OptionSites` over those tables, `pub type Options`, and the resolve tests. No per-grammar struct, deserializer or resolver is emitted: reading a JS object through the trie and resolving it over a base table live once in core, and this file only supplies the tables. `defaults()` builds `spacing` through `ResolvedOptions::default_spacing`, so every site is already a `SeamArm` at its default arm and strength.
+Writes `src/render/options.rs` through the pinned Rust builders: the site constants, `SPACING_SITES`/`DELIMITER_SITES`/`SITE_SPECS`, the edge rows and `EDGE_ROWS`, the per-kind tables, `spacing_text`, `defaults()`, the address trie, a `Sites` marker implementing `semmetree_core::options::OptionSites` over those tables, `pub type Options`, and the resolve tests. No per-grammar struct, deserializer or resolver is emitted: reading a JS object through the trie and resolving it over a base table live once in core, and this file only supplies the tables. `defaults()` builds `spacing` through `ResolvedOptions::default_spacing`, so every site is already a `SeamArm` at its default arm and strength.
 
 ### `packages/codegen/src/emitters/pinned/rust-code.ts::rustKit`
 
-The pieces every pinned Rust emitter writes: module paths of two, three and four names (one helper each, since no one builder type covers a path of any depth), absolute paths into `sittir_core` (an item of a module, or a member of it), a set of layout kinds, an integer literal, and an escaped string or character literal.
+The pieces every pinned Rust emitter writes: module paths of two, three and four names (one helper each, since no one builder type covers a path of any depth), absolute paths into `semmetree_core` (an item of a module, or a member of it), a set of layout kinds, an integer literal, and an escaped string or character literal.
 
 ### `packages/codegen/src/emitters/pinned/rust-code.ts::rustCodeOf`
 
@@ -14230,7 +14230,7 @@ What the two hash files are written from: the grammar, its render module's direc
 
 ### `packages/codegen/src/emitters/pinned/native-modules.ts::emitHashRs`
 
-Writes `src/render/hash.rs` through the pinned Rust builders. The native module exports the hash as `SittirEngine.renderModuleHash`, and the package's backend compares it with its own copy to detect a binary built from older generated code.
+Writes `src/render/hash.rs` through the pinned Rust builders. The native module exports the hash as `SemmetreeEngine.renderModuleHash`, and the package's backend compares it with its own copy to detect a binary built from older generated code.
 
 ### `packages/codegen/src/emitters/pinned/render-module-files.ts::emitHashTs`
 
@@ -14453,7 +14453,7 @@ each from its own input shape.
 Writes `prepare_<kind>`, generic over the kind's prepare trait (`<Kind>Prepare`,
 which the derive emits from the struct's stamps), so one body prepares the struct
 and a record alike. It takes every place at once (`prepare_parts`) and writes each
-through its handle's core trait (`sittir_core::prepare`): the layout through
+through its handle's core trait (`semmetree_core::prepare`): the layout through
 `LayoutTarget`, a slot through `SlotTarget` (and `SeatSlot`, `UnitSlot`, `ArmOf`
 where its stamp gives it them), a print setting through `Setting`. Every
 operation, a read as well as a write, passes the overlay the function takes beside
@@ -14515,7 +14515,7 @@ legacy-deserializer exception.
 
 ### `packages/codegen/src/emitters/inputs/render-module.ts::RustTypeInput`
 
-A Rust type as data: its name, its generic arguments (`true` is a const argument), and its path when it is named in `sittir_core` or one of that crate's modules. The boxing rule sizes the same types the builders write.
+A Rust type as data: its name, its generic arguments (`true` is a const argument), and its path when it is named in `semmetree_core` or one of that crate's modules. The boxing rule sizes the same types the builders write.
 
 ### `packages/codegen/src/emitters/inputs/render-module.ts::RustAttributeInput`
 
@@ -14543,11 +14543,11 @@ A type `node.rs` names without a path.
 
 ### `packages/codegen/src/emitters/rust-types.ts::coreType`
 
-A type at the root of `sittir_core`, named by its absolute path.
+A type at the root of `semmetree_core`, named by its absolute path.
 
 ### `packages/codegen/src/emitters/rust-types.ts::coreModuleType`
 
-A type in a module of `sittir_core`, named by its absolute path.
+A type in a module of `semmetree_core`, named by its absolute path.
 
 ### `packages/codegen/src/emitters/render-module.ts::Declared`
 

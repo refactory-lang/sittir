@@ -22,7 +22,7 @@ function portableIds(lang) {
 
 const out = {};
 for (const [lang, rules] of Object.entries(RULES)) {
-	const dir = path.join(root, 'packages', lang, '.sittir');
+	const dir = path.join(root, 'packages', lang, '.smtree');
 	const types = JSON.parse(fs.readFileSync(path.join(dir, 'src/node-types.json'), 'utf8'));
 	const model = JSON.parse(fs.readFileSync(path.join(dir, 'node-model-portable.json5'), 'utf8'));
 	const reads = portableIds(lang);

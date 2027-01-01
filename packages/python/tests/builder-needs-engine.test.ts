@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 import python from '../src/index.ts';
 import { buildIdentifier, buildReturnStatement } from '../src/factories/raw.ts';
 import { ir } from '../src/ir.ts';

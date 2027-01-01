@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import type { JoinFacts } from '@sittir/model/join-seams';
+import type { JoinFacts } from '@semmetree/model/join-seams';
 import { compileGrammar } from '../compiler/compile.ts';
 import { JOIN_SEAMS_FILE, printJoinSeams, readJoinSeams } from '../compiler/model/join-seams/file.ts';
 import { deriveJoinSeams, joinArmOf, joinFactsOf, joinSeamInputOf, joinsOutsideLists } from '../compiler/model/join-seams/index.ts';
@@ -11,7 +11,7 @@ import { resolveRenderRules, whitespaceTextOf } from '../compiler/model/render-r
 import { ruleIdsWithin } from '../dsl/rule-attrs.ts';
 import { renderModuleSrcDir } from '../emitters/render-module-paths.ts';
 import { runTemplateEmitter, stampStaticSpacing } from '../emitters/templates.ts';
-import { allGrammars, grammarPackage, REPO_ROOT, sittirDirOf } from '../grammars.ts';
+import { allGrammars, grammarPackage, REPO_ROOT, semmetreeDirOf } from '../grammars.ts';
 import { JOIN_DERIVATION_TIMEOUT } from './helpers/timeouts.ts';
 
 describe.each(allGrammars())('the committed join seams of %s', (grammar) => {
@@ -26,8 +26,8 @@ describe.each(allGrammars())('the committed join seams of %s', (grammar) => {
 			const derived = printJoinSeams(deriveJoinSeams(joinSeamInputOf(nodeMap, evaluated, generatedIdTables, grammar)));
 			expect(
 				derived,
-				`${grammar}: delete packages/${grammar}/.sittir/${JOIN_SEAMS_FILE} and regenerate ${grammar}`
-			).toBe(readFileSync(join(sittirDirOf(pkg), JOIN_SEAMS_FILE), 'utf8'));
+				`${grammar}: delete packages/${grammar}/.smtree/${JOIN_SEAMS_FILE} and regenerate ${grammar}`
+			).toBe(readFileSync(join(semmetreeDirOf(pkg), JOIN_SEAMS_FILE), 'utf8'));
 		},
 		JOIN_DERIVATION_TIMEOUT
 	);
@@ -36,7 +36,7 @@ describe.each(allGrammars())('the committed join seams of %s', (grammar) => {
 		'each reach a write, taken alone',
 		async () => {
 			const { raw, nodeMap, evaluated, generatedIdTables } = await compile();
-			const { seams, ...file } = readJoinSeams(sittirDirOf(pkg))!;
+			const { seams, ...file } = readJoinSeams(semmetreeDirOf(pkg))!;
 			const facts = joinFactsOf({ seams, ...file }, joinSeamInputOf(nodeMap, evaluated, generatedIdTables, grammar));
 			const kindEntries = collectKindEntries(nodeMap, generatedIdTables);
 			const { tight, tightAfter } = facts;
@@ -64,7 +64,7 @@ describe.each(allGrammars())('the committed join seams of %s', (grammar) => {
 	it('mark the tokens whose writer says they join what follows, and no other', () => {
 		const source = readFileSync(join(REPO_ROOT, renderModuleSrcDir(grammar), 'node.rs'), 'utf8');
 		const saying = source.split(/^fn /m).flatMap((fn) => (fn.includes('w.joins_next();') ? [/^\w+/.exec(fn)![0]] : []));
-		const marked = readJoinSeams(sittirDirOf(pkg))!.tokens.map(({ token }) => `render_${token.replace(/^_/, '')}`);
+		const marked = readJoinSeams(semmetreeDirOf(pkg))!.tokens.map(({ token }) => `render_${token.replace(/^_/, '')}`);
 		expect(saying.sort()).toEqual(marked.sort());
 	});
 });

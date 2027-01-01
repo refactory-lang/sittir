@@ -99,7 +99,7 @@ Materialises `wordCharClass` over the 128 ASCII code points; it owns no regex pr
  * symbol references (which would need another rule lookup) and
  * anything outside the supported text-terminal shapes.
  *
- * This walker runs in BOTH the sittir pipeline and the tree-sitter CLI path
+ * This walker runs in BOTH the semmetree pipeline and the tree-sitter CLI path
  * (where enrich() sees the native DSL objects), and both use UPPERCASE
  * discriminants (`'PATTERN'`, `'TOKEN'`, `'IMMEDIATE_TOKEN'`, …), so no case
  * normalization is needed. Both paths compile the grammar's own word rule:
@@ -108,14 +108,14 @@ Materialises `wordCharClass` over the 128 ASCII code points; it owns no regex pr
  */
 ```
 
-Besides word shapes, `nodelessExtrasRun` resolves a grammar's hidden SYMBOL extras through it, and the token-form split (`distributeTokenForms`) matches one arm against another arm's fixed text with it. It takes any rule with a string `type`, the shape both pipelines share. A choice with a blank arm and an `optional` write one source (`alternationSource`): enrich sees an optional as the blank-armed choice tree-sitter's DSL builds, link sees sittir's `OPTIONAL`, and both must pin the same word matcher.
+Besides word shapes, `nodelessExtrasRun` resolves a grammar's hidden SYMBOL extras through it, and the token-form split (`distributeTokenForms`) matches one arm against another arm's fixed text with it. It takes any rule with a string `type`, the shape both pipelines share. A choice with a blank arm and an `optional` write one source (`alternationSource`): enrich sees an optional as the blank-armed choice tree-sitter's DSL builds, link sees semmetree's `OPTIONAL`, and both must pin the same word matcher.
 
 #### body
 
 ```text
 /* No TERMINAL case: the Rule union has no TerminalRule variant.
 			   (IMMEDIATE_TOKEN is a tree-sitter-native shape that never appears in
-			   sittir's AnyRule union, so no case is needed for it either.) */
+			   semmetree's AnyRule union, so no case is needed for it either.) */
 ```
 
 #### body
@@ -179,7 +179,7 @@ The regex source of a choice: its arms' sources as one non-capturing alternation
  * util/identifier-shape.ts — fixed ASCII identifier predicate, grammar-INDEPENDENT.
  *
  * Answers "is `value` a valid identifier in EMITTED code (TS / Rust) or in
- * authored config (grammar.sittir.ts paths / discriminators)?" — a fixed lexical
+ * authored config (grammar.smtree.ts paths / discriminators)?" — a fixed lexical
  * shape (`/^[A-Za-z_][A-Za-z0-9_]*$/`: letter/underscore start, no leading
  * digit), independent of any grammar.
  *
@@ -200,7 +200,7 @@ The regex source of a choice: its arms' sources as one non-capturing alternation
  * derivation behind pruning unreferenced hidden rules from BOTH pipelines'
  * final rule sets
  * (`transpile/prune-grammar-json.ts` for the tree-sitter CLI's grammar.json,
- * `dsl/evaluate.ts` for the sittir-evaluated rule map). The two prunes
+ * `dsl/evaluate.ts` for the semmetree-evaluated rule map). The two prunes
  * MUST agree or the model diverges from the parser (the phantom-kind class),
  * which is why the traversal lives here once.
  *
@@ -220,7 +220,7 @@ The regex source of a choice: its arms' sources as one non-capturing alternation
 
 ### `packages/codegen/src/util/reachable-rules.ts::grammarRootNames`
 
-The rules tree-sitter keeps a grammar's reachability from: the start rule (`rootRuleName`) and every rule an extras SYMBOL entry names. The symbol-table predictor (`liveRuleNames`) walks from exactly these, and `canonicalGrammar` adds sittir's own protections to them for its orphan prune and rule catalog, so a hidden rule referenced only from the extras (a `_ws` whitespace token) survives in sittir's grammar as it does in the parser's.
+The rules tree-sitter keeps a grammar's reachability from: the start rule (`rootRuleName`) and every rule an extras SYMBOL entry names. The symbol-table predictor (`liveRuleNames`) walks from exactly these, and `canonicalGrammar` adds semmetree's own protections to them for its orphan prune and rule catalog, so a hidden rule referenced only from the extras (a `_ws` whitespace token) survives in semmetree's grammar as it does in the parser's.
 
 ### `packages/codegen/src/util/reachable-rules.ts::collectSymbolRefs`
 

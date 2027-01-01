@@ -4,7 +4,7 @@
  * Wraps `vitest run` for the root `pnpm test` script: runs the suite
  * exactly once (vitest.config.ts's `json` reporter writes a side-artifact
  * report alongside the normal terminal output — no second, separate vitest
- * invocation the way `sittir tool test-history --record` spawns one), then
+ * invocation the way `semmetree tool test-history --record` spawns one), then
  * records that report to `test-history.jsonl` via `recordFromReport`.
  *
  * Recording is skipped when extra CLI args narrow which tests run (e.g.

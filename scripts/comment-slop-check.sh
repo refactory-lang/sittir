@@ -33,8 +33,8 @@ esac
 paths=(
   -- '*.ts' '*.mts' '*.cts' '*.rs' 'docs/*.md' 'docs/glossary/*.md' 'scripts/*.sh'
   ':!packages/rust/src' ':!packages/typescript/src' ':!packages/python/src'
-  ':!packages/*/.sittir' ':!packages/*/tests'
-  ':!rust/crates/sittir-rust' ':!rust/crates/sittir-typescript' ':!rust/crates/sittir-python'
+  ':!packages/*/.smtree' ':!packages/*/tests'
+  ':!rust/crates/semmetree-rust' ':!rust/crates/semmetree-typescript' ':!rust/crates/semmetree-python'
   ':!docs/superpowers' ':!docs/archive/superpowers' ':!node_modules'
 )
 
@@ -88,8 +88,8 @@ if [ "$mode" = "--content" ]; then
   esac
   case "$content_path" in
     packages/rust/src/*|packages/typescript/src/*|packages/python/src/*) exit 0 ;;
-    packages/*/.sittir/*|packages/*/tests/*) exit 0 ;;
-    rust/crates/sittir-rust/*|rust/crates/sittir-typescript/*|rust/crates/sittir-python/*) exit 0 ;;
+    packages/*/.smtree/*|packages/*/tests/*) exit 0 ;;
+    rust/crates/semmetree-rust/*|rust/crates/semmetree-typescript/*|rust/crates/semmetree-python/*) exit 0 ;;
   esac
 
   tmp_new=$(mktemp)

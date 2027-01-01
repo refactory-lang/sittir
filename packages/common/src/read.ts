@@ -1,6 +1,6 @@
 import type { Arena } from './built-arena.ts';
 import type { CellFormat, CellSite } from './record-cell.ts';
-import type { ByteSpan, ErrorRegion, NodeCoordinate, SlotLayoutWire, UnitSidesWire, WireNode } from '@sittir/types';
+import type { ByteSpan, ErrorRegion, NodeCoordinate, SlotLayoutWire, UnitSidesWire, WireNode } from '@semmetree/types';
 import type { TreeQuery } from './query.ts';
 import type { TreeToken } from './tree-token.ts';
 import type { TriviaSides } from './trivia.ts';

@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 import rust from '../../rust/src/index.ts';
 
 const SOURCE = 'fn main() { let answer = compute(41, "a string longer than thirteen"); }\n';

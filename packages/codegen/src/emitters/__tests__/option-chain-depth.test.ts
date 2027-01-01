@@ -3,7 +3,7 @@ import { beforeAll, describe as suite, expect, it } from 'vitest';
 import { stripTypes } from '../../__tests__/helpers/strip-types.ts';
 import { emitted, typeProbe, type EmittedPackage } from '../../__tests__/helpers/emitted-package.ts';
 import { runLoose, type LooseBuilders } from '../../__tests__/helpers/loose-module.ts';
-import { isNodeValue, leafLiteral } from '@sittir/common/utils';
+import { isNodeValue, leafLiteral } from '@semmetree/common/utils';
 
 const describe = suite.skipIf(!isBootstrapped(bootstrapDir()));
 

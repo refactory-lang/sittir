@@ -1,6 +1,6 @@
 # `packages/tools/src/bootstrap/` glossary
 
-Scaffolding for a new grammar package: `sittir tool bootstrap-grammar`.
+Scaffolding for a new grammar package: `semmetree tool bootstrap-grammar`.
 
 ---
 
@@ -10,7 +10,7 @@ The files outside a grammar's own package that name every grammar, each with
 the edit that adds one:
 
 - the root `tsconfig.json` references each grammar's build config;
-- `@sittir/tools` depends on each grammar package, because `LanguageApis`
+- `@semmetree/tools` depends on each grammar package, because `LanguageApis`
   type-imports every grammar's API. Without the dependency, the package
   build (`tsc -p tsconfig.build.json`, no path mapping) cannot resolve the
   import, and `pnpm -r run build` does not order the grammar before tools;
@@ -36,12 +36,12 @@ before the packages that import them. It throws if that anchor is missing.
 
 ### `packages/tools/src/bootstrap/grammar.ts::addWorkspaceDependency`
 
-Adds `"@sittir/<name>": "workspace:*"` to a manifest's `dependencies`. The
+Adds `"@semmetree/<name>": "workspace:*"` to a manifest's `dependencies`. The
 entries are kept sorted, as pnpm writes them, so the edit changes one line.
 
 ### `packages/tools/src/bootstrap/grammar.ts::addLanguageApi`
 
-Adds the grammar's `import type { <Prefix>API } from '@sittir/<name>'` and
+Adds the grammar's `import type { <Prefix>API } from '@semmetree/<name>'` and
 its `readonly <name>: <Prefix>API;` member to `LanguageApis`. Both blocks are
 kept sorted and deduplicated, so the edit is a no-op for a grammar already
 there. It throws if the file has no single-name grammar API imports or no

@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
-import { createEngine } from '@sittir/common';
-import { stableGrammars } from '@sittir/codegen/grammars';
+import { createEngine } from '@semmetree/common';
+import { stableGrammars } from '@semmetree/codegen/grammars';
 import { grammarModulePath, importGrammarModule, requireGrammarModule } from '../src/grammar-internals.ts';
 import { languageByName } from '../src/languages.ts';
 import { loadBuilders, loadCoercers, readNativeTree, readNodeOf } from '../src/validate/common.ts';

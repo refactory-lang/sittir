@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import python from '../src/index.ts';
-import { createEngine } from '@sittir/common';
-import { sharedEngine } from '@sittir/common/testing';
+import { createEngine } from '@semmetree/common';
+import { sharedEngine } from '@semmetree/common/testing';
 
 const py = await sharedEngine(() => createEngine(python));
 const pyStrict = await sharedEngine(() => createEngine(python, { api: 'strict' }));

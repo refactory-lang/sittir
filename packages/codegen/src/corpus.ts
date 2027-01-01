@@ -73,7 +73,7 @@ export function loadCorpusEntries(grammar: string): CorpusEntry[] {
 	const entries = files.flatMap((file) => parseCorpus(readFileSync(file, 'utf-8'), grammar));
 	if (entries.length === 0) {
 		throw new Error(
-			`corpus: grammar '${grammar}' has no corpus entries under ${corpusDir(grammar)}; run \`sittir tool fetch-corpus --grammar ${grammar}\``
+			`corpus: grammar '${grammar}' has no corpus entries under ${corpusDir(grammar)}; run \`semmetree tool fetch-corpus --grammar ${grammar}\``
 		);
 	}
 	return entries;

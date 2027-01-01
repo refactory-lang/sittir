@@ -1,7 +1,7 @@
-import { CHOICE, PATTERN, STRING, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
+import { CHOICE, PATTERN, STRING, SYMBOL } from '@semmetree/model/rule-types'; // @rule-type-consts
 import { describe, expect, it } from 'vitest';
 import { AssembledList, AssembledPattern, separatorCandidateTexts, type AssembledNode, type SeparatedListElementRule, storageNodeOf } from '../node-map.ts';
-import type { RenderRule, SimplifiedRule } from '@sittir/model/rule';
+import type { RenderRule, SimplifiedRule } from '@semmetree/model/rule';
 import { makeNodeMapWith } from '../../../__tests__/helpers/node-map-fixtures.ts';
 import { collectSitePreferences, registerOptions, undeclaredSeparatorSites, type SitePreferencesConfig } from '../site-preferences.ts';
 import { preference } from '../../../dsl/primitives/preference.ts';

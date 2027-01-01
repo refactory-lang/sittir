@@ -1,4 +1,4 @@
-import type { GrammarRule, PatternRule, StringRule } from '@sittir/model/grammar-json';
+import type { GrammarRule, PatternRule, StringRule } from '@semmetree/model/grammar-json';
 
 export type AuthoringRule = GrammarRule | string | RegExp;
 

@@ -1,21 +1,21 @@
-import type { PortableBuildTable } from '@sittir/model/portable-table';
+import type { PortableBuildTable } from '@semmetree/model/portable-table';
 import { readFileSync } from 'node:fs';
-import type { PortableNodeModel } from '@sittir/model/node-model-portable';
+import type { PortableNodeModel } from '@semmetree/model/node-model-portable';
 import { describe, expect, it } from 'vitest';
-import type { PortableCondition } from '@sittir/model/portable-read-table';
-import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
+import type { PortableCondition } from '@semmetree/model/portable-read-table';
+import { FULL_PIPELINE_TIMEOUT } from '@semmetree/model/timeouts';
 import { resolveRoutes, type ReadEntry } from '../../../codegen/src/bindings/routes.ts';
 import { compileGrammar } from '../../../codegen/src/compiler/compile.ts';
 import { loadGeneratedIdTables } from '../../../codegen/src/compiler/generated-metadata.ts';
 import { collectGeneratedKindEntries } from '../../../codegen/src/dsl/symbol-table.ts';
-import { findEntryForKindName } from '@sittir/model/symbol-table';
+import { findEntryForKindName } from '@semmetree/model/symbol-table';
 import { collectKindEntries } from '../../../codegen/src/compiler/model/kind-discriminant.ts';
 import { grammarPackage, nodeModelPath } from '../../../codegen/src/grammars.ts';
-import { PORTABLE_NODE_MODEL_FILE } from '@sittir/model/grammars';
+import { PORTABLE_NODE_MODEL_FILE } from '@semmetree/model/grammars';
 import { familyCoverageOf } from '../../../codegen/src/emitters/overlays/portable/covered.ts';
 import { distinctReadEntries } from '../../../codegen/src/emitters/overlays/portable/read-tests.ts';
 import { loadInputs } from '../../src/inventory/index.ts';
-import { readPortableTable } from '@sittir/codegen/grammars';
+import { readPortableTable } from '@semmetree/codegen/grammars';
 
 const pythonTable = readPortableTable('python')!;
 const rustTable = readPortableTable('rust')!;

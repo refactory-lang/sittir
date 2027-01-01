@@ -2,12 +2,12 @@ import { spawnSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { onlyPathOf, slotClaimsOf } from '@sittir/model/portable-unread';
-import type { PortableReadTable } from '@sittir/model/portable-read-table';
-import type { QuerySlots } from '@sittir/types';
+import { onlyPathOf, slotClaimsOf } from '@semmetree/model/portable-unread';
+import type { PortableReadTable } from '@semmetree/model/portable-read-table';
+import type { QuerySlots } from '@semmetree/types';
 import { readableEntries } from '../../../bindings/read-entries.ts';
 import { REPO_ROOT } from '../../../grammars.ts';
-import type { PortableSlotRoute } from '@sittir/model/portable-table';
+import type { PortableSlotRoute } from '@semmetree/model/portable-table';
 import type { EmitInputs, EmitModule, EmitOutput } from '../../inputs/index.ts';
 import type { PathsEmitInput } from '../../inputs/portable-project.ts';
 
@@ -18,7 +18,7 @@ const WAITING_REPORT_MS = 100_000;
 export const PINNED_EMITTERS = join(REPO_ROOT, 'packages/codegen/src/emitters/pinned/index.ts');
 
 export function runThroughPin(source: string): EmitOutput {
-	const dir = mkdtempSync(join(tmpdir(), 'sittir-emit-'));
+	const dir = mkdtempSync(join(tmpdir(), 'semmetree-emit-'));
 	try {
 		const probe = join(dir, 'probe.mts');
 		writeFileSync(probe, source);
@@ -70,7 +70,7 @@ export const projectThroughPin = (input: Pick<ProjectionInput, 'root' | 'arms' |
 	emitThroughPin('src/portable/project.ts', {
 		grammar: 'python',
 		kindNames: {},
-		imports: { values: '@sittir/common/portable/utils', paths: './paths.js' },
+		imports: { values: '@semmetree/common/portable/utils', paths: './paths.js' },
 		containers: [],
 		hoisted: {},
 		fixedText: {},
@@ -112,7 +112,7 @@ export const pathReader = ({ entries, fixedText }: Pick<PortableReadTable, 'entr
 		hoisted: {},
 		querySlots,
 		slots: {},
-		imports: { values: '@sittir/common/portable/guards' },
+		imports: { values: '@semmetree/common/portable/guards' },
 		fixedText,
 		entries: Object.fromEntries(Object.entries(entries).map(([kind, held]) => [Number(kind), slotClaimsOf(readableEntries(held))]))
 	});

@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import type { AnyUntypedNode } from '@sittir/types';
+import type { AnyUntypedNode } from '@semmetree/types';
 import { inEngine } from '../src/engine-scope.ts';
 import { asReadOutput, holdParsedTree } from '../src/node-data.ts';
 import { mintTreeToken } from '../src/tree-token.ts';
@@ -14,7 +14,7 @@ import {
 	ERROR_KIND_ID
 } from '../src/utils.ts';
 
-describe('@sittir/common/utils runtime surface', () => {
+describe('@semmetree/common/utils runtime surface', () => {
 	it('exports the shared runtime helpers', () => {
 		expect(typeof isNode).toBe('function');
 		expect(typeof hasKind).toBe('function');

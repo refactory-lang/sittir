@@ -1,4 +1,4 @@
-import type { AnyUntypedNode, EmptyForm, GrammarTypeMap } from '@sittir/types';
+import type { AnyUntypedNode, EmptyForm, GrammarTypeMap } from '@semmetree/types';
 import { describeValue, isNode as isAnyNode, isNodeValue, isNodeWhere } from './utils.ts';
 import { draftInScope } from './draft.ts';
 import { countedLike } from './engine-scope.ts';

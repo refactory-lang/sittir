@@ -12,7 +12,7 @@ import type {
 	TypeAliasDeclaration,
 	TypeParameter,
 	OrTypeExpression
-} from '@sittir/typescript';
+} from '@semmetree/typescript';
 import { isNode, parsedTypescript, type Kinds, type Span, type Statement, type TypescriptSource } from './pinned-typescript.ts';
 import { ANY_WITH, type Declared, EXCLUDE, type FeatureIndex, MODIFIED, MODIFIER, GATED, type DeclaredSlot, type SlotArity, PATH_FACTS, SLOT, SUB_KIND_OF, TEXT } from './vocabulary.ts';
 

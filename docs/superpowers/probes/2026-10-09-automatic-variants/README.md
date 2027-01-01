@@ -29,7 +29,7 @@ one-line counts.
   key is in the automatic record, `'override'` for an authored `variant()`, `alias()` or group label), compared with
   the split master's `ir` used for flattened routes (child named `<parent>_<label>` and reachable only through that
   parent), over every variant-bearing supertype.
-- Bindings: automatically named kinds (above) that are parser kinds (`.sittir/src/grammar.json` rules), and whether a
+- Bindings: automatically named kinds (above) that are parser kinds (`.smtree/src/grammar.json` rules), and whether a
   `bindings.scm` / `bindings.seed.scm` claim names them.
 
 ## Results

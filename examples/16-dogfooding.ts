@@ -1,4 +1,4 @@
-import typescript from '@sittir/typescript';
+import typescript from '@semmetree/typescript';
 
 const ts = await typescript.createEngine();
 

@@ -4,14 +4,14 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { evaluate } from '../../dsl/evaluate.ts';
 import { collectGeneratedKindEntries, predictedIdTablesOf } from '../../dsl/symbol-table.ts';
-import { NO_FILE_TYPES } from '@sittir/model/upstream-file-types';
+import { NO_FILE_TYPES } from '@semmetree/model/upstream-file-types';
 import { kindIdsEmitInput, relaxedWordTokenIds } from '../kind-id-rust.ts';
 import { collectKindEntries } from '../../compiler/model/kind-discriminant.ts';
 import { relaxedKeywordsOf } from '../../compiler/model/reserved-wordsets.ts';
 import { compileGrammar } from '../../compiler/compile.ts';
 import { grammarPackage } from '../../grammars.ts';
-import type { GrammarName } from '@sittir/model/grammars';
-import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
+import type { GrammarName } from '@semmetree/model/grammars';
+import { FULL_PIPELINE_TIMEOUT } from '@semmetree/model/timeouts';
 
 async function emittedKindIds(grammar: GrammarName) {
 	const { nodeMap, generatedIdTables } = await compileGrammar({ package: grammarPackage(grammar) });
@@ -57,7 +57,7 @@ describe('facts the wrap layer owns', () => {
 	);
 
 	it('reads a rule whose pattern matches one string as a literal kind with that text', async () => {
-		const dir = mkdtempSync(join(tmpdir(), 'sittir-literal-pattern-'));
+		const dir = mkdtempSync(join(tmpdir(), 'semmetree-literal-pattern-'));
 		const entry = join(dir, 'grammar.js');
 		writeFileSync(entry, "module.exports = grammar({ name: 'lines', rules: { source_file: ($) => repeat(seq('x', $.line_end)), line_end: (_) => /\\n/ } });\n");
 		try {

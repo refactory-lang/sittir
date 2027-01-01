@@ -11,11 +11,11 @@ const fixtures = {
 
 // Literal imports keep the test graph visible to the ahead-of-time compiler.
 const grammars = {
-  rust: () => import('@sittir/rust'),
-  typescript: () => import('@sittir/typescript'),
-  python: () => import('@sittir/python'),
-  regex: () => import('@sittir/regex'),
-  scm: () => import('@sittir/scm')
+  rust: () => import('@semmetree/rust'),
+  typescript: () => import('@semmetree/typescript'),
+  python: () => import('@semmetree/python'),
+  regex: () => import('@semmetree/regex'),
+  scm: () => import('@semmetree/scm')
 }
 
 async function lifetime(retry) {

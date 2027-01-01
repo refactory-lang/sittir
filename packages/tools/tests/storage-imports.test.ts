@@ -1,7 +1,7 @@
 import { join } from 'node:path';
 import { build } from 'esbuild';
 import { describe, expect, it } from 'vitest';
-import { allGrammars, grammarPackageDir } from '@sittir/codegen/grammars';
+import { allGrammars, grammarPackageDir } from '@semmetree/codegen/grammars';
 
 async function loadedBy(grammar: string, entry: string): Promise<readonly string[]> {
 	const src = join(grammarPackageDir(grammar), 'src');

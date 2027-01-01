@@ -1,11 +1,11 @@
 import { beforeAll, describe, expect, it } from 'vitest';
-import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
+import { FULL_PIPELINE_TIMEOUT } from '@semmetree/model/timeouts';
 import { compileGrammar } from '../../compiler/compile.ts';
 import { AssembledList, type AssembledNode } from '../../compiler/model/node-map.ts';
 import type { NodeMap } from '../../compiler/types.ts';
 import { grammarPackage } from '../../grammars.ts';
 import { utilsEmitInput } from '../client-utils.ts';
-import type { StructureRow } from '@sittir/types';
+import type { StructureRow } from '@semmetree/types';
 import { compoundStructureRow, listStructureRow } from '../factories.ts';
 import { collectKindEntries, type KindEnumEntry } from '../../compiler/model/kind-discriminant.ts';
 import { entriesOf } from './support/kind-entries.ts';

@@ -3,7 +3,7 @@
  * `LooseArgs` row of the kind it builds. The paths come from the generated
  * map; what counts as a difference is declared in the shared support file.
  *
- * Compile-time only: `pnpm --filter @sittir/rust type-check`.
+ * Compile-time only: `pnpm --filter @semmetree/rust type-check`.
  */
 
 import type { Expect, IsNever, SubBuilderDiffersFromRow } from '../../types/tests/support/row-is-the-call.ts';

@@ -1,17 +1,17 @@
 import { predictedIdTablesOf } from '../../dsl/symbol-table.ts';
 import { createRequire } from 'node:module';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
+import { FULL_PIPELINE_TIMEOUT } from '@semmetree/model/timeouts';
 import { EMPTY_CONFLICT_RESOLUTIONS } from '../../dsl/conflict-resolutions.ts';
-import { type ConflictResolutionsFile } from '@sittir/model/conflict-resolutions';
+import { type ConflictResolutionsFile } from '@semmetree/model/conflict-resolutions';
 import type { ConflictReport } from '../../transpile/conflict-summary.ts';
 import { grammarPackage } from '../../grammars.ts';
 import { diagnoseGrammar } from '../compile.ts';
 import { conflictRecords, conflictStaleRecord, conflictUnresolvableRecord } from '../diagnostics/conflicts.ts';
 import { unexpectableExpectEntries } from '../diagnostics/grammar-diagnostics.ts';
-import { blockedRecords } from '@sittir/model/grammar-diagnostics';
+import { blockedRecords } from '@semmetree/model/grammar-diagnostics';
 import type { RawGrammar } from '../types.ts';
-import { evaluateSittirGrammar } from '../../__tests__/helpers/sittir-grammar.ts';
+import { evaluateSemmetreeGrammar } from '../../__tests__/helpers/semmetree-grammar.ts';
 import { evaluatePackage } from '../../dsl/evaluate-package.ts';
 
 const require = createRequire(import.meta.url);
@@ -53,11 +53,11 @@ describe('python conflict records', () => {
 	});
 });
 
-describe('conflicts authored in a sittir grammar', () => {
+describe('conflicts authored in a semmetree grammar', () => {
 	const go = require.resolve('tree-sitter-go/grammar.js');
 
 	it('block the grammar with conflict-authored', async () => {
-		const authored = await evaluateSittirGrammar(go, 'go', 'conflicts: ($) => [[$.call_expression]],');
+		const authored = await evaluateSemmetreeGrammar(go, 'go', 'conflicts: ($) => [[$.call_expression]],');
 		expect(codesOf(authored)).toContain('conflict-authored');
 		const diagnosis = diagnoseGrammar({ grammar: 'go', evaluated: authored , generatedIdTables: predictedIdTablesOf(authored) });
 		expect(diagnosis.passed).toBe(false);
@@ -65,7 +65,7 @@ describe('conflicts authored in a sittir grammar', () => {
 	});
 
 	it('are absent from a grammar that leaves conflicts to the derivation', async () => {
-		expect(codesOf(await evaluateSittirGrammar(go, 'go'))).not.toContain('conflict-authored');
+		expect(codesOf(await evaluateSemmetreeGrammar(go, 'go'))).not.toContain('conflict-authored');
 	});
 
 	it('reach the collected diagnostics through diagnoseGrammar', async () => {
@@ -81,7 +81,7 @@ describe('conflicts authored in a sittir grammar', () => {
 				}
 			]
 		};
-		const evaluated = await evaluateSittirGrammar(go, 'go', '', resolutions);
+		const evaluated = await evaluateSemmetreeGrammar(go, 'go', '', resolutions);
 		const diagnosis = diagnoseGrammar({ grammar: 'go', evaluated, generatedIdTables: predictedIdTablesOf(evaluated) });
 		expect(diagnosis.grammarDiagnostics.filter((record) => record.code === 'conflict-resolution')).toHaveLength(1);
 	});

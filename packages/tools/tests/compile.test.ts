@@ -18,10 +18,10 @@ import {
 import { tmpdir } from 'node:os';
 import { basename, dirname, join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
-import { assertBunFloor } from '@sittir/codegen';
-import { PACKAGES_DIR, REPO_ROOT, allGrammars, grammarPackageDir, nativeBindingDir } from '@sittir/codegen/grammars';
-import { NATIVE_LOADER } from '@sittir/model/grammars';
-import { ENGINE_REFUSAL, addonFileName, engineLibraryName, hostPlatform, platformSuffix } from '@sittir/common/engine';
+import { assertBunFloor } from '@semmetree/codegen';
+import { PACKAGES_DIR, REPO_ROOT, allGrammars, grammarPackageDir, nativeBindingDir } from '@semmetree/codegen/grammars';
+import { NATIVE_LOADER } from '@semmetree/model/grammars';
+import { ENGINE_REFUSAL, addonFileName, engineLibraryName, hostPlatform, platformSuffix } from '@semmetree/common/engine';
 import {
 	type Bundler,
 	type BundlerMessage,
@@ -37,7 +37,7 @@ const SUFFIX = platformSuffix(hostPlatform());
 const scratches: string[] = [];
 
 function scratch(): string {
-	const dir = realpathSync(mkdtempSync(join(tmpdir(), 'sittir-compile-test-')));
+	const dir = realpathSync(mkdtempSync(join(tmpdir(), 'semmetree-compile-test-')));
 	scratches.push(dir);
 	return dir;
 }
@@ -62,7 +62,7 @@ describe('embeddedBackend', () => {
 	it.each(allGrammars())("takes %s's native loader from the embedded files", (grammar) => {
 		const dir = grammarPackageDir(grammar);
 		const text = embeddedBackend(join(dir, 'src', 'backend.ts'), (from) => `the files of ${from}`)!;
-		expect(text).toContain(`import { createRequire } from ${JSON.stringify(`sittir-native:the files of ${dir}`)};`);
+		expect(text).toContain(`import { createRequire } from ${JSON.stringify(`semmetree-native:the files of ${dir}`)};`);
 		expect(text).not.toContain('node:module');
 	});
 
@@ -91,7 +91,7 @@ describe('embeddedBackend', () => {
 	it.each([0, 2])('refuses a grammar backend that imports node:module %i times', (times) => {
 		const dir = tree(scratch(), {
 			'dist/backend.js': "import { createRequire } from 'node:module';\n".repeat(times),
-			'package.json': '{"name":"@sittir/x"}',
+			'package.json': '{"name":"@semmetree/x"}',
 			'native/index.cjs': ''
 		});
 		expect(() => embeddedBackend(join(dir, 'dist/backend.js'), unused)).toThrow(
@@ -101,30 +101,30 @@ describe('embeddedBackend', () => {
 });
 
 const STD = 'libstd-0123456789abcdef.so';
-const addon = addonFileName('sittir-x', SUFFIX);
+const addon = addonFileName('semmetree-x', SUFFIX);
 const binaries = { [addon]: `${STD}\0`, [engineLibraryName(SUFFIX)]: 'engine', [STD]: 'std' };
 
 describe('nativeFiles', () => {
 	it('lists the addon a workspace build holds, then the engine and std copies it links', () => {
-		const dir = tree(scratch(), { 'package.json': '{"name":"@sittir/x"}' });
+		const dir = tree(scratch(), { 'package.json': '{"name":"@semmetree/x"}' });
 		tree(join(dir, 'native'), binaries);
 		expect(nativeFiles(dir)).toEqual([addon, engineLibraryName(SUFFIX), STD].map((file) => join(dir, 'native', file)));
 	});
 
 	it('lists those of the installed per-platform package when the package holds none', () => {
 		const modules = join(scratch(), 'node_modules');
-		const dir = tree(join(modules, '@sittir/x'), { 'package.json': '{"name":"@sittir/x"}', 'native/index.cjs': '' });
-		const platform = tree(join(modules, `sittir-x-${SUFFIX}`), {
+		const dir = tree(join(modules, '@semmetree/x'), { 'package.json': '{"name":"@semmetree/x"}', 'native/index.cjs': '' });
+		const platform = tree(join(modules, `semmetree-x-${SUFFIX}`), {
 			...binaries,
-			'package.json': `{"name":"sittir-x-${SUFFIX}"}`
+			'package.json': `{"name":"semmetree-x-${SUFFIX}"}`
 		});
 		expect(nativeFiles(dir)).toEqual([addon, engineLibraryName(SUFFIX), STD].map((file) => join(platform, file)));
 	});
 
 	it('names the file and the package it looked for when neither holds it', () => {
-		const dir = tree(scratch(), { 'package.json': '{"name":"@sittir/x"}', 'native/index.cjs': '' });
+		const dir = tree(scratch(), { 'package.json': '{"name":"@semmetree/x"}', 'native/index.cjs': '' });
 		expect(() => nativeFiles(dir)).toThrow(
-			`@sittir/x has no ${addon} in ${join(dir, 'native')} or an installed sittir-x-${SUFFIX}`
+			`@semmetree/x has no ${addon} in ${join(dir, 'native')} or an installed semmetree-x-${SUFFIX}`
 		);
 	});
 });
@@ -178,9 +178,9 @@ describe('unpacking', () => {
 	);
 
 	it('names the directory for the user and the content', () => {
-		expect(unpackDir('abc', '/tmp', 7)).toBe(join('/tmp', 'sittir-7-abc'));
+		expect(unpackDir('abc', '/tmp', 7)).toBe(join('/tmp', 'semmetree-7-abc'));
 		expect(unpackDir('abc', '/tmp', undefined)).toBe(
-			join('/tmp', process.getuid === undefined ? 'sittir-abc' : `sittir-${process.getuid()}-abc`)
+			join('/tmp', process.getuid === undefined ? 'semmetree-abc' : `semmetree-${process.getuid()}-abc`)
 		);
 	});
 
@@ -198,7 +198,7 @@ describe('unpacking', () => {
 		}
 	);
 
-	it("reports a library that does not load as sittir's own message, with the loader's reason", () => {
+	it("reports a library that does not load as semmetree's own message, with the loader's reason", () => {
 		const dir = join(scratch(), 'out');
 		const attempt = () =>
 			loadEmbedded({ digest: 'd', addon: 'x.node', files: [embedded('not a library')], refusal: ENGINE_REFUSAL }, dir);
@@ -209,7 +209,7 @@ describe('unpacking', () => {
 describe('run', () => {
 	const grammarBackend = (): string => {
 		const dir = tree(scratch(), {
-			'package.json': '{"name":"@sittir/x"}',
+			'package.json': '{"name":"@semmetree/x"}',
 			'dist/backend.js': "import { createRequire } from 'node:module';"
 		});
 		tree(join(dir, 'native'), { 'index.cjs': '', ...binaries });
@@ -248,10 +248,10 @@ describe('run', () => {
 		]);
 	});
 
-	it("passes on what the bundler says about the codemod, and not what it says about sittir's own packages", async () => {
+	it("passes on what the bundler says about the codemod, and not what it says about semmetree's own packages", async () => {
 		const root = tree(scratch(), {
 			'package.json': '{"name":"codemod"}',
-			'node_modules/@sittir/x/package.json': '{"name":"@sittir/x"}'
+			'node_modules/@semmetree/x/package.json': '{"name":"@semmetree/x"}'
 		});
 		const said = (message: string, file: string): BundlerMessage => ({
 			message,
@@ -259,7 +259,7 @@ describe('run', () => {
 		});
 		const logs = [
 			said('reads a file that is not in the executable', 'src/a.ts'),
-			said('is not constant', 'node_modules/@sittir/x/dist/backend.js'),
+			said('is not constant', 'node_modules/@semmetree/x/dist/backend.js'),
 			{ message: 'has no place', position: null }
 		];
 		const { warnings } = await run({ entry: 'a.ts', outfile: '/out/a' }, recording([], logs));
@@ -269,7 +269,7 @@ describe('run', () => {
 		]);
 	});
 
-	it('warns that the executable holds no grammar, as when the codemod carries sittir already bundled', async () => {
+	it('warns that the executable holds no grammar, as when the codemod carries semmetree already bundled', async () => {
 		const logs = [{ message: 'has no place', position: null }];
 		const { warnings } = await run({ entry: 'a.ts', outfile: '/out/a' }, recording([], logs, ['/codemod/bundled.mjs']));
 		expect(warnings).toEqual([
@@ -302,7 +302,7 @@ describe('run', () => {
 		expect(() => hostBundler({})).toThrow(
 			'compiling an executable needs Bun, which builds it: this process runs on Node'
 		);
-		expect(() => hostBundler({ Bun: { version: '1.4.5' } })).toThrow('sittir needs bun >=1.5.0, and this is bun 1.4.5');
+		expect(() => hostBundler({ Bun: { version: '1.4.5' } })).toThrow('semmetree needs bun >=1.5.0, and this is bun 1.4.5');
 		expect(hostBundler({ Bun: { version: '1.5.0' } })).toEqual({ version: '1.5.0' });
 	});
 });
@@ -320,13 +320,13 @@ const bunVersion = spawnSync('bun', ['--version'], { encoding: 'utf8' }).stdout?
 const compiles = Boolean(bunVersion) && meetsBunFloor(bunVersion);
 const built = ['regex', 'scm'].every(
 	(grammar) =>
-		existsSync(join(nativeBindingDir(grammar), addonFileName(`sittir-${grammar}`, SUFFIX))) &&
+		existsSync(join(nativeBindingDir(grammar), addonFileName(`semmetree-${grammar}`, SUFFIX))) &&
 		existsSync(join(grammarPackageDir(grammar), 'dist'))
 );
 
 const CODEMOD = `
-import regex from '@sittir/regex';
-import scm from '@sittir/scm';
+import regex from '@semmetree/regex';
+import scm from '@semmetree/scm';
 using r = await regex.createEngine();
 using s = await scm.createEngine();
 console.log(JSON.stringify([r.parse('a|b').$render(), s.parse('(identifier) @name').$render()]));
@@ -337,7 +337,7 @@ describe.skipIf(!compiles || !built)('an executable with two grammars', { timeou
 		const modules = join(root, 'node_modules');
 		for (const name of ['common', 'types', 'model', 'regex', 'scm']) {
 			const from = join(PACKAGES_DIR, name);
-			const to = join(modules, '@sittir', name);
+			const to = join(modules, '@semmetree', name);
 			const manifest = JSON.parse(readFileSync(join(from, 'package.json'), 'utf8')) as {
 				exports?: unknown;
 				publishConfig?: { exports?: unknown };
@@ -349,8 +349,8 @@ describe.skipIf(!compiles || !built)('an executable with two grammars', { timeou
 			if (name !== 'regex' && name !== 'scm') continue;
 			mkdirSync(join(to, 'native'));
 			copyFileSync(join(from, 'native', NATIVE_LOADER), join(to, 'native', NATIVE_LOADER));
-			const platform = tree(join(modules, `sittir-${name}-${SUFFIX}`), {
-				'package.json': `{"name":"sittir-${name}-${SUFFIX}"}`
+			const platform = tree(join(modules, `semmetree-${name}-${SUFFIX}`), {
+				'package.json': `{"name":"semmetree-${name}-${SUFFIX}"}`
 			});
 			for (const file of nativeFiles(from)) copyFileSync(file, join(platform, basename(file)));
 		}
@@ -366,7 +366,7 @@ describe.skipIf(!compiles || !built)('an executable with two grammars', { timeou
 			const root =
 				layout === 'published'
 					? scratch()
-					: realpathSync(mkdtempSync(join(REPO_ROOT, 'packages', 'tools', 'node_modules', '.sittir-compile-')));
+					: realpathSync(mkdtempSync(join(REPO_ROOT, 'packages', 'tools', 'node_modules', '.semmetree-compile-')));
 			scratches.push(root);
 			if (layout === 'published') published(root);
 			const entry = join(tree(root, { 'codemod.mjs': CODEMOD, 'package.json': '{"name":"codemod"}' }), 'codemod.mjs');
@@ -378,8 +378,8 @@ describe.skipIf(!compiles || !built)('an executable with two grammars', { timeou
 				{ cwd: REPO_ROOT, encoding: 'utf8' }
 			);
 			expect(compiled).toMatchObject({ status: 0, stdout: `${outfile}\n`, stderr: '' });
-			expect(readFileSync(outfile).includes(`sittir-native:${root}`)).toBe(false);
-			expect(readFileSync(outfile).includes(`sittir-native:${PACKAGES_DIR}`)).toBe(false);
+			expect(readFileSync(outfile).includes(`semmetree-native:${root}`)).toBe(false);
+			expect(readFileSync(outfile).includes(`semmetree-native:${PACKAGES_DIR}`)).toBe(false);
 			rmSync(root, { recursive: true, force: true });
 			const temporary = join(alone, 'tmp');
 			mkdirSync(temporary);
@@ -392,7 +392,7 @@ describe.skipIf(!compiles || !built)('an executable with two grammars', { timeou
 				status: 0,
 				stdout: JSON.stringify(['a|b', '(identifier) @name'])
 			});
-			expect(readdirSync(temporary).filter((name) => !name.startsWith('sittir-'))).toEqual([]);
+			expect(readdirSync(temporary).filter((name) => !name.startsWith('semmetree-'))).toEqual([]);
 		}
 	);
 });

@@ -2,7 +2,7 @@
  * Deep read-render-parse floor test.
  *
  * The committed `packages/tools/baselines/native.json` (diffed by CI's
- * baseline regression check and refreshable via `sittir tool check-baseline
+ * baseline regression check and refreshable via `semmetree tool check-baseline
  * --collect --backend native`) is the single floor authority for the
  * shallow-read validators: from(), template coverage, shallow
  * read-render-parse, factory-storage, and parity fixtures. This file

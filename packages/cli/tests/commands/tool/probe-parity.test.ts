@@ -1,9 +1,9 @@
 import { describe, it, expect, vi } from 'vitest';
 import { Command } from 'commander';
 
-vi.mock('@sittir/tools', () => ({ probeParity: vi.fn().mockResolvedValue(0) }));
+vi.mock('@semmetree/tools', () => ({ probeParity: vi.fn().mockResolvedValue(0) }));
 import { probeParity as probeParityCmd } from '../../../src/commands/tool/probe-parity.ts';
-import { probeParity as runProbeParity } from '@sittir/tools';
+import { probeParity as runProbeParity } from '@semmetree/tools';
 
 describe('tool probe-parity command', () => {
 	it('registers command named probe-parity', () => {

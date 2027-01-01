@@ -4,8 +4,8 @@
 // and a node the read keeps has the type of its kind.
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
-import { REPO_ROOT } from '@sittir/codegen/grammars';
+import { createEngine } from '@semmetree/common';
+import { REPO_ROOT } from '@semmetree/codegen/grammars';
 import { probeDiagnostics } from '../../../codegen/src/typecheck.ts';
 import { loadCorpusEntries } from '../../src/validate/common.ts';
 import python from '../../../python/src/index.ts';
@@ -30,7 +30,7 @@ function literalOf(value: unknown, broken: ReadonlySet<unknown>): string {
 function misfits(grammar: string, map: string, reads: readonly Source[]): readonly string[] {
 	const at = (path: string): string => join(REPO_ROOT, 'packages', grammar, path);
 	const head = [
-		"import type * as V from '@sittir/types/vocabulary';",
+		"import type * as V from '@semmetree/types/vocabulary';",
 		`import type { ${map} as Map } from '${at('src/portable/map.ts')}';`,
 		`import type { ParsedByKindId } from '${at('src/types.ts')}';`,
 		"type File = V.Read<Map, 'file'>;",

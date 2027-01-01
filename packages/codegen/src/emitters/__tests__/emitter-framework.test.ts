@@ -1,10 +1,10 @@
 import { collectGeneratedKindEntries } from '../../dsl/symbol-table.ts';
 import { layoutNodes, makeNodeMapWith, withGeneratedIdTables } from '../../__tests__/helpers/node-map-fixtures.ts';
 import type { GeneratedKindEntry } from '../../dsl/symbol-table.ts';
-import { CHOICE, FIELD, PATTERN, SEQ, STRING, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
+import { CHOICE, FIELD, PATTERN, SEQ, STRING, SYMBOL } from '@semmetree/model/rule-types'; // @rule-type-consts
 import { describe, expect, it } from 'vitest';
 import type { NodeMap } from '../../compiler/types.ts';
-import type { ChoiceRule, SeqRule } from '@sittir/model/rule';
+import type { ChoiceRule, SeqRule } from '@semmetree/model/rule';
 import {
 	AssembledBranch,
 	AssembledPattern,
@@ -16,7 +16,7 @@ import { emitAll } from '../emit.ts';
 import { TemplateEmitter } from '../templates.ts';
 import { flatten } from '../../compiler/flatten.ts';
 import { resolveIrKeys } from '../../compiler/assemble.ts';
-import { NO_JOINS } from '@sittir/model/join-seams';
+import { NO_JOINS } from '@semmetree/model/join-seams';
 
 function labelRender(label: string) {
 	return flatten({ type: SEQ, members: [{ type: STRING, value: label }] } satisfies SeqRule<'link'>);

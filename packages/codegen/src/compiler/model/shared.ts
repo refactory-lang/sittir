@@ -3,7 +3,7 @@ import { emitShapeFailure } from '../diagnostics/emit-diagnostics.ts';
 import type { SlotBearingCompound, StorageNode, AssembledAlias } from './node-map.ts';
 import type { NodeMap } from '../types.ts';
 import { storageNodeOf, isWordOrBuilderTextLeaf, isBuilderTextLeaf, suppliesNoContent, isBuilderlessPunctuationLeaf, isHiddenPresenceMarker, isDelimiterToken, AssembledSupertype, isNodeRef, storageKindOfRef, canonicalSeparatedListField } from './node-map.ts';
-import { type FullFormAffix } from '@sittir/model/node-model-members';
+import { type FullFormAffix } from '@semmetree/model/node-model-members';
 import type { AssembledNonterminal, NodeOrTerminal, AssembledNode } from './node-map.ts';
 import { isNamelessCopy, AssembledKeyword, AssembledPunctuation, AssembledEnum, isTerminalValue, isPatternValue, isRequired, isMultiple, AbstractAssembledCompound, AssembledLexedPattern, AssembledPattern, AssembledList } from './node-map.ts';
 import { slotKindNames } from './slot-kinds.ts';
@@ -11,7 +11,7 @@ import { keywordPresenceKind, resolveFieldStorageInfo } from './field-storage.ts
 import type { KindEnumEntry } from './kind-discriminant.ts';
 import { hasCatalogEntry } from './kind-discriminant.ts';
 import { isNonEmpty } from './node-map.ts';
-import type { ClassifiedFactoryShape } from '@sittir/model/node-model-members';
+import type { ClassifiedFactoryShape } from '@semmetree/model/node-model-members';
 
 export function isSlotBearingCompound(node: StorageNode): node is SlotBearingCompound;
 

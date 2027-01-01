@@ -2,7 +2,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
-import { grammarPackage, grammarPackages, sittirDirOf } from '../../grammars.ts';
+import { grammarPackage, grammarPackages, semmetreeDirOf } from '../../grammars.ts';
 import { evaluatePackage } from '../../dsl/evaluate-package.ts';
 import { upstreamFileTypes } from '../upstream-file-types.ts';
 
@@ -22,7 +22,7 @@ describe('the file types every grammar package declares', () => {
 		it(`${name}: ${JSON.stringify(expected)}, from its upstream package and in its generated tree-sitter.json`, () => {
 			const pkg = grammarPackage(name);
 			expect(upstreamFileTypes(pkg)).toEqual(expected);
-			const generated = JSON.parse(readFileSync(join(sittirDirOf(pkg), 'tree-sitter.json'), 'utf8')) as {
+			const generated = JSON.parse(readFileSync(join(semmetreeDirOf(pkg), 'tree-sitter.json'), 'utf8')) as {
 				grammars: { 'file-types': string[] }[];
 			};
 			expect(generated.grammars[0]!['file-types']).toEqual(expected);
@@ -46,7 +46,7 @@ describe('evaluating a grammar package', () => {
 });
 
 describe('choosing the upstream entry', () => {
-	const root = mkdtempSync(join(tmpdir(), 'sittir-file-types-'));
+	const root = mkdtempSync(join(tmpdir(), 'semmetree-file-types-'));
 	afterAll(() => rmSync(root, { recursive: true, force: true }));
 
 	function pkgWith(name: string, grammars: unknown[] | undefined) {

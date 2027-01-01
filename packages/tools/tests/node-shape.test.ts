@@ -1,8 +1,8 @@
 import v8 from 'node:v8';
 import { describe, expect, it } from 'vitest';
-import { sharedEngine } from '@sittir/common/testing';
-import { createEngine } from '@sittir/common';
-import { coordinateOf, isStorageKey, PLAIN_KINDS, toNodeData, treeTokenOf } from '@sittir/common/utils';
+import { sharedEngine } from '@semmetree/common/testing';
+import { createEngine } from '@semmetree/common';
+import { coordinateOf, isStorageKey, PLAIN_KINDS, toNodeData, treeTokenOf } from '@semmetree/common/utils';
 import rust from '../../rust/src/index.ts';
 import typescript from '../../typescript/src/index.ts';
 import python from '../../python/src/index.ts';

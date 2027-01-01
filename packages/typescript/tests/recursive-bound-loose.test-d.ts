@@ -1,4 +1,4 @@
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 import typescript, { type Statement, type TypescriptAPI } from '../src/index.ts';
 
 type ExportIr = ReturnType<TypescriptAPI['build']['default']['exportedDeclaration']>;

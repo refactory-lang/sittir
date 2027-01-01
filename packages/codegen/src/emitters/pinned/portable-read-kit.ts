@@ -1,6 +1,6 @@
-import { slotFactsOf } from '@sittir/model/portable-unread';
+import { slotFactsOf } from '@semmetree/model/portable-unread';
 import { GENERATED_HEADER_TEXT } from '../../util/generated-source.ts';
-import type { ItemPlace, PortableStep, QueryPlan, QuerySubject, SlotSubject, StepAnchor } from '@sittir/types/query-plan';
+import type { ItemPlace, PortableStep, QueryPlan, QuerySubject, SlotSubject, StepAnchor } from '@semmetree/types/query-plan';
 import type { PortableReadInput } from '../inputs/portable-project.ts';
 import { codeKit, pinnedGapsOf, regexOf, type B, type Built, type Expression, type Operand, type Primary, type Statement, type TypeNode, type UnionArm } from './code.ts';
 import type { PinnedKinds } from './engine.ts';

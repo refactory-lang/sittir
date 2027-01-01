@@ -1,8 +1,8 @@
 import { type ContainerCapture, KNOWN_PREDICATE_OPERATORS, SUB_GRAMMARS, WILDCARD, isFixedText } from './facts.ts';
-import { type ModelSlot } from '@sittir/model/node-model-portable';
+import { type ModelSlot } from '@semmetree/model/node-model-portable';
 import { camel, snake } from './names.ts';
 import { HOST_NAMESPACES, type Vocabulary } from './vocabulary.ts';
-import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
+import type { GrammarDiagnostic } from '@semmetree/model/diagnostics';
 import { type GrammarInput, type GrammarRoutes, capturedKinds, concreteKinds, containerCaptureSlot, containerSlots, declaredContainerKinds, formsOf, guaranteedBy, holdsContainer, isLayout, modelNode, readsList, resolveRoutes, slotFor, spelledMemberText, uncapturedKinds, uncapturedKindsText, unenteredForms, unreadClaims, unreadClaimText } from './routes.ts';
 
 interface Resolution {

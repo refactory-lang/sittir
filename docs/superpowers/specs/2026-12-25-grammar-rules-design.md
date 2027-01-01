@@ -13,7 +13,7 @@ How a grammar's layer changes the rules it gets from upstream, and how grammars 
 
 ## 1. What a grammar's layer is for
 
-Each grammar of sittir is a layer (`grammar.sittir.ts`) on an upstream tree-sitter grammar. The layer changes upstream's rules by edits, or writes a rule anew with its cause and witnesses.
+Each grammar of semmetree is a layer (`grammar.smtree.ts`) on an upstream tree-sitter grammar. The layer changes upstream's rules by edits, or writes a rule anew with its cause and witnesses.
 
 - **The goal is correct lexing and parsing,** "not identical parsing/minimal changes to the upstream" (the user, 2026-11-20). A rule is written to the language's own grammar, its lexical part included. Where upstream is wrong, the layer differs from it.
 - **The line is the language's grammar productions** ("Grammar rules only", the user, 2026-11-20). Early errors stay out of the parser: strict mode, duplicate names, a label's context, a modifier that excludes another. The builders refuse those ([builders](2026-12-25-builders-design.md)).
@@ -23,7 +23,7 @@ Each grammar of sittir is a layer (`grammar.sittir.ts`) on an upstream tree-sitt
 - **Scanners.** A grammar may have a scanner of its own, preferably one that several grammars share (the user, 2026-11-23). Upstream's package is never edited, and no upstream grammar is forked. Where upstream's scanner reads code wrong, the fault doesn't wait for a release: the grammar keeps a changed copy of the scanner and repairs it there (the user, 2026-12-25). The copy's header names the version it was made from and lists each change with its cause and a witness, and the generator refuses a copy made from another version. Rust's `scanner.c` and typescript's `common/scanner.h` are such copies.
 - **Positions that hold nothing but tokens are a count.** C#'s `new[,,]` and `typeof(D<,>)` hold the number of their commas (the user, 2026-11-24, over a list of empty positions).
 
-**Unstable grammars.** C#, Go and Java are on `master` marked unstable: their `package.json` doesn't set `"sittir": { "stable": true }`, so the default gates leave them out (the user, 2026-11-23). C waits for a design of preprocessor directives, since a conditional can wrap any run of tokens.
+**Unstable grammars.** C#, Go and Java are on `master` marked unstable: their `package.json` doesn't set `"semmetree": { "stable": true }`, so the default gates leave them out (the user, 2026-11-23). C waits for a design of preprocessor directives, since a conditional can wrap any run of tokens.
 
 ## 2. A library rule
 
@@ -35,7 +35,7 @@ Every grammar with C's syntax needs the same repairs: the `for` header with its 
 - **It brings:** the path it binds, or none for something below a path (a terminator, a separated list); its witnesses; and any conflict or precedence it needs.
 - **It says what the vocabulary says.** The vocabulary is the one source of a path's slots and flags. The library's check refuses a rule that doesn't produce exactly those.
 - **It is written by hand.** The seed report proposes, and nothing generates a library rule.
-- **It is plain tree-sitter syntax** in erasable TypeScript and needs nothing of sittir, since a grammar runs in tree-sitter's CLI as well as in sittir. The library is a package of its own from the start, so it can be published later.
+- **It is plain tree-sitter syntax** in erasable TypeScript and needs nothing of semmetree, since a grammar runs in tree-sitter's CLI as well as in semmetree. The library is a package of its own from the start, so it can be published later.
 
 ## 3. Adopting one
 

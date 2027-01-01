@@ -1,4 +1,4 @@
-// The cells read_census.rs dumps (SITTIR_CENSUS_LEAVES), one per line, with
+// The cells read_census.rs dumps (SMTREE_CENSUS_LEAVES), one per line, with
 // each slot's admitted leaf kinds from the slot contract and each read's
 // source text (read as latin1, so byte offsets are string offsets).
 import { readFileSync } from 'node:fs';

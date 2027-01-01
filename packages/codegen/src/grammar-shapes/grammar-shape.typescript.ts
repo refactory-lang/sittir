@@ -1,4 +1,4 @@
-import type { GrammarJson } from '@sittir/model/grammar-json';
+import type { GrammarJson } from '@semmetree/model/grammar-json';
 export const typescriptGrammarShape = {
 	name: 'typescript',
 	rules: {

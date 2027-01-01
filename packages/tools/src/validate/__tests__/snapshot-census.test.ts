@@ -1,7 +1,7 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { createEngine, snapshotOf } from '@sittir/common';
+import { createEngine, snapshotOf } from '@semmetree/common';
 import { languageByName } from '../../languages.ts';
 import { loadCorpusEntries, parseHoldsError } from '../common.ts';
 

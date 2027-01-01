@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
-import { portableOn } from '@sittir/common/testing';
-import { storedSlotRead } from '@sittir/common/utils';
+import { createEngine } from '@semmetree/common';
+import { portableOn } from '@semmetree/common/testing';
+import { storedSlotRead } from '@semmetree/common/utils';
 import rust from '../src/index.ts';
 
 type Accessors = Readonly<Record<string, () => unknown>>;

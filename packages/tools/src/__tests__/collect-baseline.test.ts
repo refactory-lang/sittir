@@ -34,7 +34,7 @@ import { fileURLToPath } from 'node:url';
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import * as baseline from '../scripts/collect-baseline.ts';
 import { deriveRuleKinds } from '../validate/render-bodies.ts';
-import { stableGrammars } from '@sittir/codegen/grammars';
+import { stableGrammars } from '@semmetree/codegen/grammars';
 import { disposeNativeEngines } from '../validate/common.ts';
 
 afterAll(disposeNativeEngines);
@@ -61,7 +61,7 @@ describe('collect-baseline', () => {
 		const scriptPath = `${repoRoot}/packages/tools/src/scripts/collect-baseline.ts`;
 		cli = spawnSync(tsxBin, [scriptPath], {
 			encoding: 'utf8',
-			env: { ...process.env, SITTIR_BACKEND: 'native' },
+			env: { ...process.env, SMTREE_BACKEND: 'native' },
 			timeout: 600_000
 		});
 		if (cli.status === 0) {
@@ -79,7 +79,7 @@ describe('collect-baseline', () => {
 		await (await import('../validate/common.ts')).disposeNativeEngines();
 		vi.restoreAllMocks();
 		vi.resetModules();
-		delete process.env.SITTIR_BACKEND;
+		delete process.env.SMTREE_BACKEND;
 	});
 
 	it('determinism — a fresh in-process run is byte-identical to the CLI subprocess run', async () => {
@@ -270,7 +270,7 @@ describe('collect-baseline', () => {
 		// quietly slipping to other numbers labelled "native".
 		await expect(
 			baseline.collectParityFixtures('python', 'native', async () => {
-				throw new Error("SITTIR_BACKEND=native but no native engine is available for grammar 'python'");
+				throw new Error("SMTREE_BACKEND=native but no native engine is available for grammar 'python'");
 			})
 		).rejects.toThrow(/no native engine is available for grammar/);
 	}, 600_000);

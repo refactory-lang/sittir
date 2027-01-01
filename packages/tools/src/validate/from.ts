@@ -9,13 +9,13 @@
  * No tree-sitter re-parsing needed — pure structural comparison.
  */
 
-import { scopeBuilders } from '@sittir/common/engine';
-import type { AnyUntypedNode } from '@sittir/types';
-import { sliceSpan, sourceSpans } from '@sittir/common';
-import { listSeparatorOf, nodeText, spanOf } from '@sittir/common/utils';
-import type { TokenInterior, TreeHandle } from '@sittir/common/utils';
+import { scopeBuilders } from '@semmetree/common/engine';
+import type { AnyUntypedNode } from '@semmetree/types';
+import { sliceSpan, sourceSpans } from '@semmetree/common';
+import { listSeparatorOf, nodeText, spanOf } from '@semmetree/common/utils';
+import type { TokenInterior, TreeHandle } from '@semmetree/common/utils';
 import type { FactorySlotMeta } from '../codegen-surface.ts';
-import type { FactoryShape } from '@sittir/model/node-model-members';
+import type { FactoryShape } from '@semmetree/model/node-model-members';
 import { physicalDisplayKind, type DisplayFamilies } from './display-families.ts';
 import {
 	loadStorageKindNameFromId,

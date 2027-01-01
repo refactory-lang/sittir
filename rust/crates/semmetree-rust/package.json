@@ -1,0 +1,33 @@
+{
+	"name": "semmetree-rust",
+	"private": true,
+	"description": "Grammar-local Rust / napi-rs engine for @semmetree/rust.",
+	"keywords": [
+		"n-api",
+		"napi",
+		"native",
+		"rust",
+		"semmetree",
+		"tree-sitter"
+	],
+	"homepage": "https://github.com/refactory-lang/sittir#readme",
+	"license": "MIT",
+	"author": "Pradeep Mouli",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/refactory-lang/sittir.git",
+		"directory": "rust/crates/semmetree-rust"
+	},
+	"scripts": {
+		"build": "tsx ../../../scripts/build-native.mts rust --release",
+		"build:debug": "tsx ../../../scripts/build-native.mts rust",
+		"build:gate": "tsx ../../../scripts/build-native.mts rust --profile gate"
+	},
+	"devDependencies": {
+		"@napi-rs/cli": "catalog:"
+	},
+	"engines": {
+		"bun": ">=1.5.0",
+		"node": ">=26.0.0"
+	}
+}

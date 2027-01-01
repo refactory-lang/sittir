@@ -12,10 +12,10 @@ import { surfaceCompilation, surfaceDiagnosis } from './emitters/surface/diagnos
 import { JOIN_SEAMS_FILE } from './compiler/model/join-seams/file.ts';
 import type { Compilation } from './compiler/compile.ts';
 import { GrammarDiagnosticError, writeDiagnostics, writeGrammarDiagnosticsJson, fromDroppedTokens, fromHelperSlotRead, fromSlotGrouping, fromStaleParser } from './compiler/diagnostics/grammar-diagnostics.ts';
-import { blockedRecords, formatGrammarDiagnostics } from '@sittir/model/grammar-diagnostics';
-import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
+import { blockedRecords, formatGrammarDiagnostics } from '@semmetree/model/grammar-diagnostics';
+import type { GrammarDiagnostic } from '@semmetree/model/diagnostics';
 import { EmitHaltedError } from './types/diagnostics.ts';
-import type { Diagnostic } from '@sittir/model/diagnostics';
+import type { Diagnostic } from '@semmetree/model/diagnostics';
 import { drainUnnamedChoiceSlots } from './compiler/collect-slots.ts';
 import { transpileOverrides } from './transpile/transpile-overrides.ts';
 import { pruneOrphanedPlaceholderRules } from './transpile/prune-grammar-json.ts';
@@ -23,9 +23,9 @@ import { generateWithDerivedConflicts } from './transpile/conflict-driver.ts';
 import { assertGrammarRuntime } from './transpile/tree-sitter-cli.ts';
 import { renderModuleSrcDir } from './emitters/render-module-paths.ts';
 import { manifestPath, recordNativeBuild, recordedGeneration, sourceFingerprint, writeManifestForGrammar, type SourceFingerprint } from './scripts/generated-manifest.ts';
-import { REPO_ROOT, PORTABLE_FITS_TEST, PORTABLE_SURFACE_FILE, grammarPackage, moduleSpecifier, isGrammar, nativeCrateDir, parserNameOf, sittirDirOf, type GrammarPackage } from './grammars.ts';
+import { REPO_ROOT, PORTABLE_FITS_TEST, PORTABLE_SURFACE_FILE, grammarPackage, moduleSpecifier, isGrammar, nativeCrateDir, parserNameOf, semmetreeDirOf, type GrammarPackage } from './grammars.ts';
 import { OPTION_SLOTS_FILE } from './emitters/option-slots.ts';
-import { GRAMMAR_ENTRY, NODE_MODEL_FILE, PORTABLE_BUILD_FILE, PORTABLE_IS_FILE, PORTABLE_MAP_FILE, PORTABLE_PATHS_FILE, PORTABLE_PROJECT_FILE, PORTABLE_QUERY_FILE, PORTABLE_STRUCTURES_FILE, PORTABLE_READ_TABLE_FILE, PORTABLE_TABLE_FILE, PORTABLE_NODE_MODEL_FILE, REFUSED_WORDS_FILE, nativeCrateRelDir } from '@sittir/model/grammars';
+import { GRAMMAR_ENTRY, NODE_MODEL_FILE, PORTABLE_BUILD_FILE, PORTABLE_IS_FILE, PORTABLE_MAP_FILE, PORTABLE_PATHS_FILE, PORTABLE_PROJECT_FILE, PORTABLE_QUERY_FILE, PORTABLE_STRUCTURES_FILE, PORTABLE_READ_TABLE_FILE, PORTABLE_TABLE_FILE, PORTABLE_NODE_MODEL_FILE, REFUSED_WORDS_FILE, nativeCrateRelDir } from '@semmetree/model/grammars';
 import { conflictResolutionsPath } from './transpile/conflict-resolutions-file.ts';
 import { nativeCrateFiles } from './emitters/native-crate.ts';
 import type { NodeMap } from './compiler/types.ts';
@@ -65,9 +65,9 @@ export async function writeFile(path: string, content: string): Promise<void> {
 	writeFileSync(path, finalContent, 'utf8');
 }
 
-async function writePortableMap(sittirDir: string, output: PortableMapOutput | undefined): Promise<void> {
-	const map = join(dirname(sittirDir), 'src', PORTABLE_MAP_FILE);
-	const fits = join(dirname(sittirDir), PORTABLE_FITS_TEST);
+async function writePortableMap(semmetreeDir: string, output: PortableMapOutput | undefined): Promise<void> {
+	const map = join(dirname(semmetreeDir), 'src', PORTABLE_MAP_FILE);
+	const fits = join(dirname(semmetreeDir), PORTABLE_FITS_TEST);
 	if (output === undefined) for (const path of [map, fits]) rmSync(path, { force: true });
 	else {
 		await writeFile(map, output.source);
@@ -77,8 +77,8 @@ async function writePortableMap(sittirDir: string, output: PortableMapOutput | u
 
 export const PORTABLE_BUILD_TSCONFIG = 'tsconfig.portable-build.json';
 
-export async function portableBuildTypeDiagnostics(grammar: string, sittirDir: string, buildModule: string): Promise<GrammarDiagnostic[]> {
-	const dir = resolve(sittirDir);
+export async function portableBuildTypeDiagnostics(grammar: string, semmetreeDir: string, buildModule: string): Promise<GrammarDiagnostic[]> {
+	const dir = resolve(semmetreeDir);
 	const tsconfig = join(dir, PORTABLE_BUILD_TSCONFIG);
 	const module = resolve(buildModule);
 	await writeFile(tsconfig, `${JSON.stringify({ extends: relative(dir, join(REPO_ROOT, 'tsconfig.json')), compilerOptions: { noEmit: true, types: ['node'] }, include: [relative(dir, module)] }, null, '\t')}\n`);
@@ -95,12 +95,12 @@ function transpile(pkg: GrammarPackage): void {
 export async function runTreeSitterGenerate(pkg: GrammarPackage): Promise<void> {
 	assertGrammarRuntime();
 	transpile(pkg);
-	const sittirDir = sittirDirOf(pkg);
-	console.log(`Running 'tree-sitter generate' in ${sittirDir}, deriving conflicts...`);
+	const semmetreeDir = semmetreeDirOf(pkg);
+	console.log(`Running 'tree-sitter generate' in ${semmetreeDir}, deriving conflicts...`);
 	await generateWithDerivedConflicts(pkg);
-	pruneOrphanedPlaceholderRules(sittirDir);
+	pruneOrphanedPlaceholderRules(semmetreeDir);
 	const { recordGeneratedParser } = await import('./transpile/compile-parser.ts');
-	recordGeneratedParser(sittirDir);
+	recordGeneratedParser(semmetreeDir);
 }
 
 export async function runStandaloneSteps(opts: CodegenOptions): Promise<void> {
@@ -191,13 +191,13 @@ async function gatedCompilation(pkg: GrammarPackage, allowDiagnostics: ReadonlyS
 			return { records: compilation.grammarDiagnostics, blocked, compilation };
 		},
 		(error: unknown): GatedCompilation => {
-			if (error instanceof EmitHaltedError) writeGrammarDiagnosticsJson([...error.records, ...error.blocking], join(sittirDirOf(pkg), 'grammar-diagnostics.json'));
+			if (error instanceof EmitHaltedError) writeGrammarDiagnosticsJson([...error.records, ...error.blocking], join(semmetreeDirOf(pkg), 'grammar-diagnostics.json'));
 			if (!(error instanceof GrammarDiagnosticError)) throw error;
 			const { grammarDiagnostics, blocked } = surfaceDiagnosis({ grammarDiagnostics: error.records, blocked: error.diagnostics, assembled: error.assembled }, allowDiagnostics);
 			return { records: grammarDiagnostics, blocked };
 		}
 	);
-	writeGrammarDiagnosticsJson(gated.records, join(sittirDirOf(pkg), 'grammar-diagnostics.json'));
+	writeGrammarDiagnosticsJson(gated.records, join(semmetreeDirOf(pkg), 'grammar-diagnostics.json'));
 	return gated;
 }
 
@@ -237,13 +237,13 @@ export async function runCodegenCli(
 }
 
 async function withInternalCodegenRun<T>(fn: () => Promise<T>): Promise<T> {
-	const previous = process.env.SITTIR_INTERNAL_CODEGEN_RUN;
-	process.env.SITTIR_INTERNAL_CODEGEN_RUN = '1';
+	const previous = process.env.SMTREE_INTERNAL_CODEGEN_RUN;
+	process.env.SMTREE_INTERNAL_CODEGEN_RUN = '1';
 	try {
 		return await fn();
 	} finally {
-		if (previous === undefined) delete process.env.SITTIR_INTERNAL_CODEGEN_RUN;
-		else process.env.SITTIR_INTERNAL_CODEGEN_RUN = previous;
+		if (previous === undefined) delete process.env.SMTREE_INTERNAL_CODEGEN_RUN;
+		else process.env.SMTREE_INTERNAL_CODEGEN_RUN = previous;
 	}
 }
 
@@ -272,7 +272,7 @@ async function runCodegenInternal(opts: CodegenOptions, read: SourceFingerprint 
 	});
 
 	const recordEmitDiagnostics = (emitted: readonly Diagnostic[]): void =>
-		writeGrammarDiagnosticsJson([...(compilation?.grammarDiagnostics ?? []), ...emitted], join(sittirDirOf(grammarPackage(grammar)), 'grammar-diagnostics.json'));
+		writeGrammarDiagnosticsJson([...(compilation?.grammarDiagnostics ?? []), ...emitted], join(semmetreeDirOf(grammarPackage(grammar)), 'grammar-diagnostics.json'));
 
 	console.log(`Generating ${grammar} IR...`);
 	const result = await generate({
@@ -302,7 +302,7 @@ async function runCodegenInternal(opts: CodegenOptions, read: SourceFingerprint 
 	);
 
 	const outDir = outputDir;
-	const sittirDir = sittirDirOf({ dir: dirname(outDir) });
+	const semmetreeDir = semmetreeDirOf({ dir: dirname(outDir) });
 
 	await writeFile(join(outDir, 'render-engine.ts'), result.renderEngine);
 	await writeFile(join(outDir, 'api.ts'), result.api);
@@ -352,7 +352,7 @@ async function runCodegenInternal(opts: CodegenOptions, read: SourceFingerprint 
 	await writeFile(join(outDir, 'index.ts'), result.index);
 
 	writeFileSync(
-		join(sittirDir, 'render-bodies.json'),
+		join(semmetreeDir, 'render-bodies.json'),
 		JSON.stringify(
 			Object.fromEntries([...result.templates.bodies].sort(([a], [b]) => compareOrdinal(a, b))),
 			null,
@@ -361,7 +361,7 @@ async function runCodegenInternal(opts: CodegenOptions, read: SourceFingerprint 
 		'utf8'
 	);
 
-	if (result.derivedJoinSeams !== undefined) writeFileSync(join(sittirDir, JOIN_SEAMS_FILE), result.derivedJoinSeams, 'utf8');
+	if (result.derivedJoinSeams !== undefined) writeFileSync(join(semmetreeDir, JOIN_SEAMS_FILE), result.derivedJoinSeams, 'utf8');
 
 	{
 		const census = result.templates.seamCensus;
@@ -375,7 +375,7 @@ async function runCodegenInternal(opts: CodegenOptions, read: SourceFingerprint 
 				`origin: ${census.preferenceOrigin} preference, ${census.literalDefaultOrigin} literal-default, ${census.wordDefaultOrigin} word-default, ${census.cascadeOrigin} cascade, ${census.fallbackOrigin} fallback`
 		);
 		writeFileSync(
-			join(sittirDir, 'seam-census.json'),
+			join(semmetreeDir, 'seam-census.json'),
 			JSON.stringify(
 				{
 					total,
@@ -398,16 +398,16 @@ async function runCodegenInternal(opts: CodegenOptions, read: SourceFingerprint 
 	}
 
 	for (const file of [PORTABLE_PATHS_FILE, PORTABLE_IS_FILE, PORTABLE_STRUCTURES_FILE, PORTABLE_QUERY_FILE, PORTABLE_PROJECT_FILE]) rmSync(join(outDir, file), { force: true });
-	await writeFile(join(sittirDir, NODE_MODEL_FILE), result.nodeModel);
-	if (result.enrichedShape === undefined) rmSync(join(sittirDir, ENRICHED_SHAPE_FILE), { force: true });
-	else await writeFile(join(sittirDir, ENRICHED_SHAPE_FILE), result.enrichedShape);
-	if (result.portableNodeModel === undefined) rmSync(join(sittirDir, PORTABLE_NODE_MODEL_FILE), { force: true });
-	else await writeFile(join(sittirDir, PORTABLE_NODE_MODEL_FILE), result.portableNodeModel);
+	await writeFile(join(semmetreeDir, NODE_MODEL_FILE), result.nodeModel);
+	if (result.enrichedShape === undefined) rmSync(join(semmetreeDir, ENRICHED_SHAPE_FILE), { force: true });
+	else await writeFile(join(semmetreeDir, ENRICHED_SHAPE_FILE), result.enrichedShape);
+	if (result.portableNodeModel === undefined) rmSync(join(semmetreeDir, PORTABLE_NODE_MODEL_FILE), { force: true });
+	else await writeFile(join(semmetreeDir, PORTABLE_NODE_MODEL_FILE), result.portableNodeModel);
 	if (result.portable === undefined) rmSync(join(outDir, PORTABLE_SURFACE_FILE), { force: true });
 	else await writeFile(join(outDir, PORTABLE_SURFACE_FILE), result.portable);
 	for (const [file, table] of [[PORTABLE_TABLE_FILE, result.portableTables?.build], [PORTABLE_READ_TABLE_FILE, result.portableTables?.read]] as const)
-		if (table === undefined) rmSync(join(sittirDir, file), { force: true });
-		else await writeFile(join(sittirDir, file), `${asciiJson(table, '\t')}\n`);
+		if (table === undefined) rmSync(join(semmetreeDir, file), { force: true });
+		else await writeFile(join(semmetreeDir, file), `${asciiJson(table, '\t')}\n`);
 	if (result.portableBuild === undefined) rmSync(join(outDir, PORTABLE_BUILD_FILE), { force: true });
 	else await writeFile(join(outDir, PORTABLE_BUILD_FILE), result.portableBuild);
 	if (result.refusedWords === undefined) rmSync(join(outDir, REFUSED_WORDS_FILE), { force: true });
@@ -415,7 +415,7 @@ async function runCodegenInternal(opts: CodegenOptions, read: SourceFingerprint 
 	if (result.optionSlots === undefined) rmSync(join(outDir, OPTION_SLOTS_FILE), { force: true });
 	else await writeFile(join(outDir, OPTION_SLOTS_FILE), result.optionSlots);
 	if (result.portableTables !== undefined) {
-		const inputs = await portableModuleInputsOf(grammar, outDir, sittirDir, result.portableTables, {
+		const inputs = await portableModuleInputsOf(grammar, outDir, semmetreeDir, result.portableTables, {
 			paths: moduleSpecifier(PORTABLE_PROJECT_FILE, PORTABLE_PATHS_FILE),
 			is: moduleSpecifier(PORTABLE_QUERY_FILE, PORTABLE_IS_FILE)
 		});
@@ -431,9 +431,9 @@ async function runCodegenInternal(opts: CodegenOptions, read: SourceFingerprint 
 			await writeFile(join(outDir, file), text);
 		}
 	}
-	await writePortableMap(sittirDir, result.portableMap);
-	if (result.portableBuild === undefined) rmSync(join(sittirDir, PORTABLE_BUILD_TSCONFIG), { force: true });
-	const emitDiagnostics = [...result.emitDiagnostics, ...(result.portableBuild === undefined ? [] : await portableBuildTypeDiagnostics(grammar, sittirDir, join(outDir, PORTABLE_BUILD_FILE)))];
+	await writePortableMap(semmetreeDir, result.portableMap);
+	if (result.portableBuild === undefined) rmSync(join(semmetreeDir, PORTABLE_BUILD_TSCONFIG), { force: true });
+	const emitDiagnostics = [...result.emitDiagnostics, ...(result.portableBuild === undefined ? [] : await portableBuildTypeDiagnostics(grammar, semmetreeDir, join(outDir, PORTABLE_BUILD_FILE)))];
 	if (emitDiagnostics.length > 0) {
 		writeDiagnostics(emitDiagnostics, formatGrammarDiagnostics);
 		recordEmitDiagnostics(emitDiagnostics);
@@ -494,7 +494,7 @@ async function runCodegenInternal(opts: CodegenOptions, read: SourceFingerprint 
 	const unnamedChoiceKinds = drainUnnamedChoiceSlots();
 	if (unnamedChoiceKinds.length > 0) {
 		console.warn(
-			`\n⚠ ${unnamedChoiceKinds.length} unnamed choice slot(s) in ${grammar} — give each choice an explicit field name in packages/${grammar}/grammar.sittir.ts:\n  ` +
+			`\n⚠ ${unnamedChoiceKinds.length} unnamed choice slot(s) in ${grammar} — give each choice an explicit field name in packages/${grammar}/grammar.smtree.ts:\n  ` +
 				unnamedChoiceKinds.join('\n  ')
 		);
 	}
@@ -514,7 +514,7 @@ async function runCodegenInternal(opts: CodegenOptions, read: SourceFingerprint 
 
 	console.log(`
 Done! Generated:
-  .sittir/render-bodies.json, grammar.ts, types.ts, factories/, utils.ts, from.ts, consts.ts, index.ts
+  .smtree/render-bodies.json, grammar.ts, types.ts, factories/, utils.ts, from.ts, consts.ts, index.ts
   vitest.config.ts
 `);
 
@@ -566,7 +566,7 @@ async function refuseParserOfAnotherGrammar(grammar: string): Promise<void> {
 	const { generatedFromCurrentGrammar } = await import('./transpile/compile-parser.ts');
 	const pkg = grammarPackage(grammar);
 	if (generatedFromCurrentGrammar(pkg)) return;
-	const stale = fromStaleParser(grammar, relative(REPO_ROOT, join(sittirDirOf(pkg), 'parser.wasm')), 'the grammar, its bindings, its scanner or its generated sources have changed since it was generated');
+	const stale = fromStaleParser(grammar, relative(REPO_ROOT, join(semmetreeDirOf(pkg), 'parser.wasm')), 'the grammar, its bindings, its scanner or its generated sources have changed since it was generated');
 	throw new GrammarDiagnosticError([stale], [stale]);
 }
 
@@ -575,7 +575,7 @@ async function runFullRegenInternal(opts: CodegenOptions): Promise<NodeMap> {
 	const read = sourceFingerprint(grammar);
 
 	if (!skipTsChain && !opts.transpile && !tsGenerate) {
-		console.log(`Full regenerate for ${grammar}: transpile + tree-sitter generate + compile-parser + sittir codegen`);
+		console.log(`Full regenerate for ${grammar}: transpile + tree-sitter generate + compile-parser + semmetree codegen`);
 		const pkg = grammarPackage(grammar);
 		await runTreeSitterGenerate(pkg);
 		await compileParsers(grammar, pkg);

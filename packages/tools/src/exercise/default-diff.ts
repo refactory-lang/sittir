@@ -1,9 +1,9 @@
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { createEngine } from '@sittir/common';
-import type { Expression, StructExpression } from '@sittir/rust';
-import { isNode } from '@sittir/common/utils';
+import { createEngine } from '@semmetree/common';
+import type { Expression, StructExpression } from '@semmetree/rust';
+import { isNode } from '@semmetree/common/utils';
 import { emitFactorySourceText } from '../emit/factory-source.ts';
 import { languageByName } from '../languages.ts';
 import { readRust } from '../rust-source.ts';
@@ -155,7 +155,7 @@ export function differences(
 	return { list, gaps, mismatches };
 }
 
-const optionsRsOf = (grammar: string): string => readFileSync(join(REPO_ROOT, 'rust', 'crates', `sittir-${grammar}`, 'src', 'render', 'options.rs'), 'utf8');
+const optionsRsOf = (grammar: string): string => readFileSync(join(REPO_ROOT, 'rust', 'crates', `semmetree-${grammar}`, 'src', 'render', 'options.rs'), 'utf8');
 
 export async function sitesOf(grammar: string, optionsRs: string = optionsRsOf(grammar)): Promise<Site[]> {
 	return readRust(optionsRs, (statements, kinds) => {

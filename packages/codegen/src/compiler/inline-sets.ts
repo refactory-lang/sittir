@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import { isNonInlinableLeafShape } from '../dsl/rule-patterns.ts';
 import { isHeldCycleMember } from '../dsl/rule-transforms.ts';
 import type { LinkedGrammar } from './types.ts';
-import { sittirDirOf, type GrammarPackage } from '../grammars.ts';
+import { semmetreeDirOf, type GrammarPackage } from '../grammars.ts';
 
 interface GrammarJsonFile {
 	readonly inline?: unknown;
@@ -11,7 +11,7 @@ interface GrammarJsonFile {
 }
 
 function readGrammarJson(pkg: GrammarPackage): GrammarJsonFile | undefined {
-	const grammarJsonPath = join(sittirDirOf(pkg), 'src', 'grammar.json');
+	const grammarJsonPath = join(semmetreeDirOf(pkg), 'src', 'grammar.json');
 	if (!existsSync(grammarJsonPath)) return undefined;
 	try {
 		return JSON.parse(readFileSync(grammarJsonPath, 'utf8')) as GrammarJsonFile;

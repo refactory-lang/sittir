@@ -1,7 +1,7 @@
-import { byCodepoint, compositionOf, declaredModifiers, derive, lineageOf, readVocabulary, readVocabularySource, resolveRoutes, snake, VOCABULARY_DIR, type Vocabulary, wrappedSlots } from '@sittir/codegen/bindings';
-import { readPortableTable } from '@sittir/codegen/grammars';
-import type { GrammarName } from '@sittir/model/grammars';
-import type { PortableBuildTable } from '@sittir/model/portable-table';
+import { byCodepoint, compositionOf, declaredModifiers, derive, lineageOf, readVocabulary, readVocabularySource, resolveRoutes, snake, VOCABULARY_DIR, type Vocabulary, wrappedSlots } from '@semmetree/codegen/bindings';
+import { readPortableTable } from '@semmetree/codegen/grammars';
+import type { GrammarName } from '@semmetree/model/grammars';
+import type { PortableBuildTable } from '@semmetree/model/portable-table';
 import { loadInputs } from '../inventory/index.ts';
 import { composes, plan, under, type Plan } from '../vocabulary/plan.ts';
 

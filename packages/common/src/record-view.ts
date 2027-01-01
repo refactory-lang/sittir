@@ -1,4 +1,4 @@
-import type { ByteSpan, NativeSlotReader, NodeCoordinate, QuerySlotEntry } from '@sittir/types';
+import type { ByteSpan, NativeSlotReader, NodeCoordinate, QuerySlotEntry } from '@semmetree/types';
 import { type ChunkWords, type ReadIdentity, type RecordWords, type TreeHandle } from './read.ts';
 import { blankArmStored } from './blank-arm.ts';
 import { spelledMember } from './spelled.ts';

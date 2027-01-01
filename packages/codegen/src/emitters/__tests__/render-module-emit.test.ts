@@ -14,10 +14,10 @@ import type { NodeRsEmitInput } from '../inputs/render-module.ts';
  */
 
 import { beforeAll, describe, expect, it } from 'vitest';
-import { DEDENT_TEXT, INDENT_TEXT } from '@sittir/model/spacing';
+import { DEDENT_TEXT, INDENT_TEXT } from '@semmetree/model/spacing';
 
 import { closeUsedSupertypes, emitRenderModule, grammarRenderInputs, holderArmSeams, RenderModuleEmitter, rustNodeStructName, nodeSlotShapeOf } from '../render-module.ts';
-import { NO_JOINS } from '@sittir/model/join-seams';
+import { NO_JOINS } from '@semmetree/model/join-seams';
 import { PAYLOAD_CEILING_BYTES } from '../boxed-payloads.ts';
 import { ENVELOPE_PINS } from '../envelope-claims.ts';
 import { findKindEntryForLiteral } from '../kind-discriminant.ts';
@@ -26,7 +26,7 @@ import { decidedKindOf } from '../kind-id-rust.ts';
 import { rootKindIds } from '../wrap.ts';
 import { emitReadyModel } from '../../__tests__/helpers/emit-ready-model.ts';
 import { makeNodeMapWith, withGeneratedIdTables } from '../../__tests__/helpers/node-map-fixtures.ts';
-import { PATTERN, SUPERTYPE, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
+import { PATTERN, SUPERTYPE, SYMBOL } from '@semmetree/model/rule-types'; // @rule-type-consts
 import { runTemplateEmitter } from '../templates.ts';
 import type { NodeMap } from '../../compiler/types.ts';
 import { generatedFieldIds, type GeneratedKindEntry } from '../../dsl/symbol-table.ts';
@@ -222,7 +222,7 @@ describe('Phase 1 — single-concrete-kind field slots (rust grammar)', () => {
 		const structBody = extractStructBody(src, 'ConstItemNode');
 		expect(structBody).not.toBe('');
 		// name field has kinds: ["identifier"] — single kind → concrete
-		expect(structBody).toMatch(/pub name: ::sittir_core::SlotValue<IdentifierNode>,/);
+		expect(structBody).toMatch(/pub name: ::semmetree_core::SlotValue<IdentifierNode>,/);
 	});
 
 	it('const_item.name field is NOT Box<AnyNode>', async () => {
@@ -238,7 +238,7 @@ describe('Phase 1 — single-concrete-kind field slots (rust grammar)', () => {
 		const structBody = extractStructBody(src, 'FunctionItemNode');
 		expect(structBody).not.toBe('');
 		// body field has kinds: ["block"] — single kind → concrete
-		expect(structBody).toMatch(/pub body: ::sittir_core::SlotValue<BlockNode>,/);
+		expect(structBody).toMatch(/pub body: ::semmetree_core::SlotValue<BlockNode>,/);
 	});
 
 	it('macro_invocation.callee is MacroInvocationCalleeNodeSlot (proper subset of _path stays heterogeneous, not collapsed)', async () => {
@@ -288,7 +288,7 @@ describe('Phase 1 — single-concrete-kind field slots (rust grammar)', () => {
 		const src = await getRustTemplatesRs();
 		expect(extractStructBody(src, 'ReferenceTypeNode')).toContain('pub exclusive: bool,');
 		expect(extractFnBody(src, 'render_reference_type')).toContain(
-			'let exclusive = View::new(::sittir_core::view::Presence::new(node.exclusive(), MutableSpecifierNode::MutableSpecifier), "{}");'
+			'let exclusive = View::new(::semmetree_core::view::Presence::new(node.exclusive(), MutableSpecifierNode::MutableSpecifier), "{}");'
 		);
 		expect(src).not.toContain('::napi::ValueType::Boolean');
 	});
@@ -297,7 +297,7 @@ describe('Phase 1 — single-concrete-kind field slots (rust grammar)', () => {
 		const src = await getTypescriptNodeRs();
 		expect(src).toContain('#[node(choice, stamp = kind::decided_kind)]\npub enum PlusNode {\n    #[kind(kind::PLUS)]\n    Plus,\n}');
 		expect(src).toMatch(
-			/fn render_plus\(w: &mut dyn ::sittir_core::render::RenderSink\) -> ::sittir_core::render::RenderResult \{\n    NodeLayout::render\(None, Some\(::sittir_core::types::KindId\(\d+\)\), ::sittir_core::layout::TriviaRole::Token, w, \|w\| w\.text\("\+"\)\)/
+			/fn render_plus\(w: &mut dyn ::semmetree_core::render::RenderSink\) -> ::semmetree_core::render::RenderResult \{\n    NodeLayout::render\(None, Some\(::semmetree_core::types::KindId\(\d+\)\), ::semmetree_core::layout::TriviaRole::Token, w, \|w\| w\.text\("\+"\)\)/
 		);
 	});
 });
@@ -327,7 +327,7 @@ describe('render options on nodes', () => {
 		expect(body).toContain('pub item_separator_space_before: Option<KindId>,');
 		expect(body).toContain('wire(key = "_item_separator_space_after")');
 		expect(body).toContain('pub item_separator_space_after: Option<KindId>,');
-		expect(body).toContain('pub delimiter: Option<::sittir_core::types::Delimiter>,');
+		expect(body).toContain('pub delimiter: Option<::semmetree_core::types::Delimiter>,');
 		expect(src).not.toContain('ListSpacing');
 	});
 
@@ -336,13 +336,13 @@ describe('render options on nodes', () => {
 		const listFill = prepareBody(src, 'FormalParametersElements');
 		expect(listFill).not.toContain('SEPARATOR_SPACE');
 		expect(listFill).toMatch(
-			/let delimiter = ::sittir_core::prepare::LayoutTarget::chosen_delimiter\(&parts\.layout, overlay, ctx\.options\.delimiter_at\(options::DELIM_FORMAL_PARAMETERS_ELEMENTS_ITEM\)\)\?;\n\s*::sittir_core::prepare::Setting::fill\(&mut parts\.delimiter, overlay, delimiter\);/
+			/let delimiter = ::semmetree_core::prepare::LayoutTarget::chosen_delimiter\(&parts\.layout, overlay, ctx\.options\.delimiter_at\(options::DELIM_FORMAL_PARAMETERS_ELEMENTS_ITEM\)\)\?;\n\s*::semmetree_core::prepare::Setting::fill\(&mut parts\.delimiter, overlay, delimiter\);/
 		);
 		expect(extractStructBody(src, 'FormalParametersElementsNode')).toMatch(
 			/    #\[space\(slot = \d+, side = before, site = options::SITE_FORMAL_PARAMETERS_ELEMENTS_ITEM_SEPARATOR_SPACE_BEFORE\)\]\n    pub item_separator_space_before: Option<KindId>,/
 		);
 		const ownerFill = prepareBody(src, 'FormalParameters');
-		expect(ownerFill).toContain('::sittir_core::prepare::SlotTarget::prepare(&mut parts.elements, overlay, ctx)?;');
+		expect(ownerFill).toContain('::semmetree_core::prepare::SlotTarget::prepare(&mut parts.elements, overlay, ctx)?;');
 		expect(ownerFill).not.toContain('SEPARATOR_SPACE');
 		expect(ownerFill).not.toContain('lparen_after');
 	});
@@ -367,14 +367,14 @@ describe('render options on nodes', () => {
 		expect(body).not.toContain('wire(key = "_lparen_after")');
 		expect(body).not.toContain('pub lparen_after: Option<KindId>,');
 		expect(body).not.toMatch(/pub \w+_(start|end): Option<KindId>,/);
-		const fillImpl = src.slice(src.indexOf('impl ::sittir_core::prepare::Prepare for ArgumentsNode {'));
+		const fillImpl = src.slice(src.indexOf('impl ::semmetree_core::prepare::Prepare for ArgumentsNode {'));
 		expect(fillImpl.slice(0, fillImpl.indexOf('\n}\n'))).not.toContain('lparen_after');
 		const fn = src.slice(src.indexOf('fn render_arguments<'));
 		const render = fn.slice(0, fn.indexOf('\n}\n'));
 		expect(render).toMatch(
-			/w\.edge\(::sittir_core::types::KindId\(\d+\), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges\(node\.layout\(\)\)\.before\);\s*\n\s*w\.text\("\("\)\?;\s*\n\s*w\.site_at\(options::SITE_ARGUMENTS_LPAREN_AFTER\);/
+			/w\.edge\(::semmetree_core::types::KindId\(\d+\), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges\(node\.layout\(\)\)\.before\);\s*\n\s*w\.text\("\("\)\?;\s*\n\s*w\.site_at\(options::SITE_ARGUMENTS_LPAREN_AFTER\);/
 		);
-		expect(src).toContain('::sittir_core::render::write_root(ctx, ');
+		expect(src).toContain('::semmetree_core::render::write_root(ctx, ');
 		const binary = extractStructBody(src, 'BinaryExpressionNode');
 		expect(binary).not.toContain('pub operator_before: Option<KindId>,');
 		expect(binary).not.toContain('pub operator_after: Option<KindId>,');
@@ -387,7 +387,7 @@ describe('render options on nodes', () => {
 
 	it("a literal arm's owner-kind seam sites are written by the slot's holder, gated by the arm's kind, and not by the arm", async () => {
 		const src = await getTypescriptNodeRs();
-		const choice = extractStructBody(src, 'LexicalDeclarationNode').match(/pub terminator: Option<::sittir_core::SlotValue<(\w+)>>/)?.[1];
+		const choice = extractStructBody(src, 'LexicalDeclarationNode').match(/pub terminator: Option<::semmetree_core::SlotValue<(\w+)>>/)?.[1];
 		expect(choice).toBeDefined();
 		const enumSrc = src.slice(src.indexOf(`pub enum ${choice} {`));
 		expect(enumSrc.slice(0, enumSrc.indexOf('\n}\n'))).toMatch(/^    Semi,$/m);
@@ -398,7 +398,7 @@ describe('render options on nodes', () => {
 			arms: [{ when: { tag: 'kindIn', field: 'terminator', kindIds: [expect.any(Number)] }, body: [{ tag: 'site', site: 'SITE_LEXICAL_DECLARATION_SEMI_BEFORE' }] }]
 		});
 		expect(body[at]).toEqual({ tag: 'slot', field: 'terminator', unit: '_terminator' });
-		const render = src.slice(src.indexOf(`impl ::sittir_core::render::Render for ${choice} {`));
+		const render = src.slice(src.indexOf(`impl ::semmetree_core::render::Render for ${choice} {`));
 		const arms = render.slice(0, render.indexOf('\n}\n'));
 		expect(arms).toMatch(/::Semi => render_semi\(w\),/);
 		expect(arms).not.toContain('w.site_at(');
@@ -414,11 +414,11 @@ describe('render options on nodes', () => {
 	it('the render entry prepares the tree through the context before dispatch, then releases it a level at a time', async () => {
 		const src = await getTypescriptNodeRs();
 		expect(src).toContain('pub fn render_node_parts(');
-		expect(src).toContain("    ctx: &::sittir_core::prepare::RenderContext<'_>,");
+		expect(src).toContain("    ctx: &::semmetree_core::prepare::RenderContext<'_>,");
 		const entry = src.slice(src.indexOf('pub fn render_node_parts('));
-		const prepare = entry.indexOf('    let rendered = match ::sittir_core::prepare::Prepare::prepare(&mut node, ctx) {');
+		const prepare = entry.indexOf('    let rendered = match ::semmetree_core::prepare::Prepare::prepare(&mut node, ctx) {');
 		const dispatch = entry.indexOf('        Ok(()) => render_node_dispatch(&node, ctx),');
-		const release = entry.indexOf('    ::sittir_core::codec::release::<TriviaNode, _>(node);');
+		const release = entry.indexOf('    ::semmetree_core::codec::release::<TriviaNode, _>(node);');
 		expect([prepare, dispatch, release].every((at) => at >= 0)).toBe(true);
 		expect(prepare < dispatch && dispatch < release).toBe(true);
 	});
@@ -429,18 +429,18 @@ describe('render options on nodes', () => {
 			const body = extractStructBody(src, name);
 			expect(body).toContain('wire(key = "$_layout")');
 			expect(body).toContain('pub layout: Option<Box<NodeLayout>>,');
-			expect(src).toContain(`impl ::sittir_core::options::Edged for ${name} {`);
+			expect(src).toContain(`impl ::semmetree_core::options::Edged for ${name} {`);
 			expect(prepareBody(src, name.replace(/Node$/, ''))).toMatch(
-				/::sittir_core::prepare::prepare_edges\(::sittir_core::prepare::LayoutTarget::edges_mut\(&mut parts\.layout, overlay\), ::sittir_core::types::KindId\(\d+\), \(None, None\), ctx\);/
+				/::semmetree_core::prepare::prepare_edges\(::semmetree_core::prepare::LayoutTarget::edges_mut\(&mut parts\.layout, overlay\), ::semmetree_core::types::KindId\(\d+\), \(None, None\), ctx\);/
 			);
 		}
 		expect(src).not.toMatch(/pub (arguments|statement_block)_(before|after): Option<KindId>,/);
 		expect(src).not.toContain('self.statement_block_before.get_or_insert');
 		const blockFn = src.slice(src.indexOf('fn render_statement_block<'));
 		expect(blockFn.slice(0, blockFn.indexOf('\n}\n'))).toMatch(
-			/w\.edge\(::sittir_core::types::KindId\(\d+\), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges\(node\.layout\(\)\)\.before\);/
+			/w\.edge\(::semmetree_core::types::KindId\(\d+\), ::semmetree_core::options::Side::Before, ::semmetree_core::layout::BodyLayout::edges\(node\.layout\(\)\)\.before\);/
 		);
-		expect(src).toContain('::sittir_core::render::write_root(ctx, &GRAMMAR_WORD_MATCHER, &options::WHITESPACE, document, root)');
+		expect(src).toContain('::semmetree_core::render::write_root(ctx, &GRAMMAR_WORD_MATCHER, &options::WHITESPACE, document, root)');
 		expect(src).not.toMatch(/t\.\w+_after\.get_or_insert/);
 	});
 });
@@ -482,14 +482,14 @@ describe('the typed sink replaces the mark-based Display path', () => {
 		expect(nodeRs).not.toContain('impl ::std::fmt::Display for');
 		expect(nodeRs).not.toMatch(/[\u{FFFE}\u{FDD0}-\u{FDD3}]/u);
 		expect(nodeRs).not.toContain('mark_adjacent');
-		expect(nodeRs).toContain('impl ::sittir_core::render::Render for FunctionItemNode {');
+		expect(nodeRs).toContain('impl ::semmetree_core::render::Render for FunctionItemNode {');
 		expect(nodeRs).toContain(
-			'fn render_function_item<N: FunctionItemFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {'
+			'fn render_function_item<N: FunctionItemFields + ?Sized>(node: &N, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {'
 		);
 		expect(nodeRs).toContain(
-			"pub fn render_node_dispatch(node: &RenderRoot, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<Vec<u8>, ::sittir_core::render::RenderError> {"
+			"pub fn render_node_dispatch(node: &RenderRoot, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<Vec<u8>, ::semmetree_core::render::RenderError> {"
 		);
-		expect(nodeRs).toContain('::sittir_core::render::write_root(ctx, &GRAMMAR_WORD_MATCHER, &options::WHITESPACE, ');
+		expect(nodeRs).toContain('::semmetree_core::render::write_root(ctx, &GRAMMAR_WORD_MATCHER, &options::WHITESPACE, ');
 	});
 
 	it("renders each struct through a body generic over the node's fields trait", async () => {
@@ -501,9 +501,9 @@ describe('the typed sink replaces the mark-based Display path', () => {
 		expect(body).toContain('let parameters = node.parameters();');
 		expect(body).toContain('let return_type = View::new(node.return_type(), ');
 		expect(body).toContain(
-			'::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_name", ::sittir_core::types::ItemIndex(0), w, |w| name.render(w))?;'
+			'::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_name", ::semmetree_core::types::ItemIndex(0), w, |w| name.render(w))?;'
 		);
-		expect(body).toContain('::sittir_core::layout::BodyLayout::edges(node.layout()).before);');
+		expect(body).toContain('::semmetree_core::layout::BodyLayout::edges(node.layout()).before);');
 		const generic = [...nodeRs.matchAll(/^fn render_\w+<N: \w+Fields \+ \?Sized>\((node|t): &N,[^]*?\n\}\n/gm)].map((m) => m[0]);
 		expect(generic.length).toBeGreaterThan(100);
 		for (const fn of generic) {
@@ -511,7 +511,7 @@ describe('the typed sink replaces the mark-based Display path', () => {
 			expect(fn).not.toMatch(/\b(node|t)\.\w+(?!\w*\()/);
 		}
 		expect(nodeRs).toContain('fn render_identifier<N: IdentifierFields + ?Sized>(t: &N,');
-		const leaf = nodeRs.indexOf('impl ::sittir_core::render::Render for IdentifierNode {');
+		const leaf = nodeRs.indexOf('impl ::semmetree_core::render::Render for IdentifierNode {');
 		expect(nodeRs.slice(leaf, nodeRs.indexOf('\n}\n', leaf))).toContain('render_identifier(self, w)');
 	});
 
@@ -552,31 +552,31 @@ describe('the typed sink replaces the mark-based Display path', () => {
 	it('prepares every node through the render context and renders with its sources', async () => {
 		const nodeRs = await getRustTemplatesRs();
 		expect(nodeRs).not.toContain('FillOptions');
-		expect(nodeRs).toContain('impl ::sittir_core::prepare::Prepare for FunctionItemNode {');
+		expect(nodeRs).toContain('impl ::semmetree_core::prepare::Prepare for FunctionItemNode {');
 		expect(nodeRs).toContain(
-			"fn prepare(&mut self, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {"
+			"fn prepare(&mut self, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<(), ::semmetree_core::render::RenderError> {"
 		);
 		expect(nodeRs).toMatch(/ctx\.options\.delimiter_at\(options::DELIM_/);
 		expect(nodeRs).toContain('        prepare_function_item(self, &mut (), ctx)\n');
 		expect(nodeRs).toContain(
-			"pub fn render_node_dispatch(node: &RenderRoot, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<Vec<u8>, ::sittir_core::render::RenderError> {"
+			"pub fn render_node_dispatch(node: &RenderRoot, ctx: &::semmetree_core::prepare::RenderContext<'_>) -> Result<Vec<u8>, ::semmetree_core::render::RenderError> {"
 		);
-		expect(nodeRs).toContain('::sittir_core::render::write_root(ctx, &GRAMMAR_WORD_MATCHER, &options::WHITESPACE, document, root)');
+		expect(nodeRs).toContain('::semmetree_core::render::write_root(ctx, &GRAMMAR_WORD_MATCHER, &options::WHITESPACE, document, root)');
 		expect(nodeRs).toContain(
-			'render_root(ctx, |w| ::sittir_core::view::KindTest::kind_in(node, w, kind::ROOT_KINDS), |w| match node {\n        ::sittir_core::SlotValue::Coord(coord) => write_source_root(coord.into(), w),\n        ::sittir_core::SlotValue::Node(node) => node.render(w),\n    })'
+			'render_root(ctx, |w| ::semmetree_core::view::KindTest::kind_in(node, w, kind::ROOT_KINDS), |w| match node {\n        ::semmetree_core::SlotValue::Coord(coord) => write_source_root(coord.into(), w),\n        ::semmetree_core::SlotValue::Node(node) => node.render(w),\n    })'
 		);
-		expect(nodeRs).toContain('    with_record_node(root, reads, built, store, ctx, |node| render_root(ctx, |_| ::sittir_core::view::KindOf::kind_in(node, kind::ROOT_KINDS), |w| node.render(w)))\n');
+		expect(nodeRs).toContain('    with_record_node(root, reads, built, store, ctx, |node| render_root(ctx, |_| ::semmetree_core::view::KindOf::kind_in(node, kind::ROOT_KINDS), |w| node.render(w)))\n');
 		expect(nodeRs).toContain('    with_record_node(root, reads, built, store, ctx, |node| node.render(w))\n');
-		expect(nodeRs).toContain('let prepared = ::sittir_core::arena::prepare_root::<');
+		expect(nodeRs).toContain('let prepared = ::semmetree_core::arena::prepare_root::<');
 		expect(nodeRs).not.toContain('STAMPED_TRIVIA_KINDS');
 	});
 
 	it('writes a coordinate root through one depth-token check that only the two outermost entries call', async () => {
 		const nodeRs = await getRustTemplatesRs();
 		expect(nodeRs).toContain(
-			'    if w.kind_of(at).is_some_and(|kind| w.standalone_depth(kind)) {\n        return Ok(());\n    }\n    ::sittir_core::slot::write_coordinate(at, false, w)\n}'
+			'    if w.kind_of(at).is_some_and(|kind| w.standalone_depth(kind)) {\n        return Ok(());\n    }\n    ::semmetree_core::slot::write_coordinate(at, false, w)\n}'
 		);
-		expect(nodeRs).toContain('::sittir_core::SlotValue::Coord(coord) => write_source_root(coord.into(), w),');
+		expect(nodeRs).toContain('::semmetree_core::SlotValue::Coord(coord) => write_source_root(coord.into(), w),');
 		expect(nodeRs).toContain(
 			"render_root(ctx, |w| w.kind_of(at).is_some_and(|kind| kind::ROOT_KINDS.contains(&kind)), |w| write_source_root(at, w))"
 		);
@@ -591,7 +591,7 @@ describe('the typed sink replaces the mark-based Display path', () => {
 		for (const id of ids) {
 			expect(nodeRs).toMatch(
 				new RegExp(
-					`fn render_\\w+\\(w: &mut dyn ::sittir_core::render::RenderSink\\) -> ::sittir_core::render::RenderResult \\{\\n    if w\\.standalone_depth\\(::sittir_core::types::KindId\\(${id}\\)\\) \\{\\n        return Ok\\(\\(\\)\\);\\n    \\}\\n    NodeLayout::render\\(None, Some\\(::sittir_core::types::KindId\\(${id}\\)\\)`
+					`fn render_\\w+\\(w: &mut dyn ::semmetree_core::render::RenderSink\\) -> ::semmetree_core::render::RenderResult \\{\\n    if w\\.standalone_depth\\(::semmetree_core::types::KindId\\(${id}\\)\\) \\{\\n        return Ok\\(\\(\\)\\);\\n    \\}\\n    NodeLayout::render\\(None, Some\\(::semmetree_core::types::KindId\\(${id}\\)\\)`
 				)
 			);
 		}
@@ -601,7 +601,7 @@ describe('the typed sink replaces the mark-based Display path', () => {
 
 	it('admits verbatim text only where a slot admits a pattern kind', async () => {
 		const nodeRs = await getRustTemplatesRs();
-		expect(nodeRs).toContain('pub type VerbatimNode = ::sittir_core::VerbatimNode<TriviaNode>;');
+		expect(nodeRs).toContain('pub type VerbatimNode = ::semmetree_core::VerbatimNode<TriviaNode>;');
 		// MacroInvocation.function admits identifier, a pattern-modeled kind.
 		expect(nodeRs).toMatch(/pub enum MacroInvocationCalleeNodeSlot \{[^}]*Verbatim\(VerbatimNode\),/s);
 		// EnumVariant.body admits two field lists and no pattern kind.
@@ -622,13 +622,13 @@ describe('the typed sink replaces the mark-based Display path', () => {
 		const cells = seatTables.find((table) => table.name === 'SEATS_SOURCE_FILE_STATEMENTS')!.cells;
 		expect(cells.filter((cell) => cell !== null).length).toBeGreaterThan(0);
 		expect(prepareBody(nodeRs, 'SourceFile')).toContain(
-			'::sittir_core::prepare::SeatSlot::fill_seats(&mut parts.statements, overlay, options::SEATS_SOURCE_FILE_STATEMENTS, ctx);'
+			'::semmetree_core::prepare::SeatSlot::fill_seats(&mut parts.statements, overlay, options::SEATS_SOURCE_FILE_STATEMENTS, ctx);'
 		);
 		expect(extractStructBody(nodeRs, 'SourceFileNode')).toMatch(/    #\[slot\([^\n]*, seated\)\]\n    pub statements: /);
 		expect(nodeRs).not.toContain('let seated_last');
 		expect(nodeRs).not.toContain('edges_mut().after.get_or_insert');
-		expect(nodeRs).toContain('impl ::sittir_core::prepare::SeatTarget for AttributeItemNode {');
-		expect(nodeRs).toContain('::sittir_core::prepare::seat_site(table, ::sittir_core::types::KindId(');
+		expect(nodeRs).toContain('impl ::semmetree_core::prepare::SeatTarget for AttributeItemNode {');
+		expect(nodeRs).toContain('::semmetree_core::prepare::seat_site(table, ::semmetree_core::types::KindId(');
 	});
 
 	it('binds a list view over site ids and writes a seam site as a call', async () => {
@@ -957,17 +957,17 @@ describe('node attributes', () => {
 		const src = await getRustTemplatesRs();
 		expect(src).toContain('use super::{field_ids as field, kind_ids as kind};');
 		expect(src).toMatch(
-			/#\[derive\(Debug, Clone, PartialEq, ?::sittir_core::Node\)\]\n#\[node\(kind = kind::FUNCTION_ITEM, displays = \[kind::_METHOD_DECLARATION\], layout = \[kind::FN_KEYWORD, kind::DASH_GT\], words = 11, order = \[visibility_modifier, defaultness, const_, async_, unsafe_, extern_, name, type_parameters, parameters, return_type, where_clause, body\], edges = ?\(\[slot\(visibility_modifier\), slot\(defaultness\), slot\(const_\), slot\(async_\), slot\(unsafe_\), slot\(extern_\), token\(kind::FN_KEYWORD\)\], \[slot\(body\)\]\), fields = FunctionItemFields, prepare = FunctionItemPrepare, view = FunctionItemNodeRecord, prepare_fn = prepare_function_item\)\]\npub struct FunctionItemNode \{\n    #\[wire\(key = "\$type"\)\]\n    pub kind: KindId,/
+			/#\[derive\(Debug, Clone, PartialEq, ?::semmetree_core::Node\)\]\n#\[node\(kind = kind::FUNCTION_ITEM, displays = \[kind::_METHOD_DECLARATION\], layout = \[kind::FN_KEYWORD, kind::DASH_GT\], words = 11, order = \[visibility_modifier, defaultness, const_, async_, unsafe_, extern_, name, type_parameters, parameters, return_type, where_clause, body\], edges = ?\(\[slot\(visibility_modifier\), slot\(defaultness\), slot\(const_\), slot\(async_\), slot\(unsafe_\), slot\(extern_\), token\(kind::FN_KEYWORD\)\], \[slot\(body\)\]\), fields = FunctionItemFields, prepare = FunctionItemPrepare, view = FunctionItemNodeRecord, prepare_fn = prepare_function_item\)\]\npub struct FunctionItemNode \{\n    #\[wire\(key = "\$type"\)\]\n    pub kind: KindId,/
 		);
 		expect(extractStructBody(src, 'FunctionItemNode')).toMatch(/    #\[slot\(number = 6, field = field::NAME, word = 5\)\]\n    pub name: /);
-		expect(extractStructBody(src, 'ParametersElementsNode')).toMatch(/    #\[flank\(trailing = 0\)\]\n    pub delimiter: Option<::sittir_core::types::Delimiter>,/);
+		expect(extractStructBody(src, 'ParametersElementsNode')).toMatch(/    #\[flank\(trailing = 0\)\]\n    pub delimiter: Option<::semmetree_core::types::Delimiter>,/);
 	});
 
 	it("gives a choice's variants the ids today's decode claims for them", async () => {
 		const src = await getRustTemplatesRs();
 		const typeEnum = src.slice(src.indexOf('pub enum TypeNode {'));
 		expect(src).toMatch(/#\[node\(choice, stamp = kind::decided_kind, view = TypeNodeRecord\)\]\npub enum TypeNode \{/);
-		expect(typeEnum).toMatch(/    #\[kind\(kind::NEVER_TYPE[^\]]*\)\]\n    #\[node\(edged\)\]\n    NeverType\(::sittir_core::options::Edges\),/);
+		expect(typeEnum).toMatch(/    #\[kind\(kind::NEVER_TYPE[^\]]*\)\]\n    #\[node\(edged\)\]\n    NeverType\(::semmetree_core::options::Edges\),/);
 		expect(typeEnum).toMatch(/    #\[kind\(kind::_PRIMITIVE_TYPE[^\]]*kind::U8_KEYWORD[^\]]*\)\]\n    PrimitiveType\(PrimitiveTypeEnum\),/);
 		expect(src).toMatch(/#\[node\(kind = kind::_PRIMITIVE_TYPE, spelled\)\]\npub enum PrimitiveTypeEnum \{\n    #\[kind\(kind::U8_KEYWORD\)\]\n    U8,/);
 	});
@@ -975,7 +975,7 @@ describe('node attributes', () => {
 	it('shares a choice that differs from another only by its own name and its view\'s', async () => {
 		const src = await getRustTemplatesRs();
 		expect(src).toContain('#[node(choice, stamp = kind::decided_kind, view = IfExpressionConditionNodeSlotRecord)]\npub enum IfExpressionConditionNodeSlot {');
-		expect(extractStructBody(src, 'WhileExpressionNode')).toMatch(/pub condition: ::sittir_core::SlotValue<(Box<)?IfExpressionConditionNodeSlot>?>,/);
+		expect(extractStructBody(src, 'WhileExpressionNode')).toMatch(/pub condition: ::semmetree_core::SlotValue<(Box<)?IfExpressionConditionNodeSlot>?>,/);
 		expect(src).not.toContain('pub enum WhileExpressionConditionNodeSlot');
 	});
 
@@ -995,7 +995,7 @@ describe('node attributes', () => {
 			})
 			.filter(hasBlankArm);
 		const blankChoices = [...src.matchAll(/pub enum (\w+) \{[^}]*\n    #\[node\(blank\)\]\n    Blank,/g)].map((m) => m[1]!);
-		const heldByBlankChoices = [...src.matchAll(/pub \w+: Option<::sittir_core::SlotValue<(\w+)>>,/g)].filter((m) => blankChoices.includes(m[1]!));
+		const heldByBlankChoices = [...src.matchAll(/pub \w+: Option<::semmetree_core::SlotValue<(\w+)>>,/g)].filter((m) => blankChoices.includes(m[1]!));
 		expect(blankOptions).toHaveLength(12);
 		expect(heldByBlankChoices).toHaveLength(blankOptions.length);
 		expect(blankChoices).toHaveLength(3);
@@ -1005,9 +1005,9 @@ describe('node attributes', () => {
 describe('a slot whose only scalar source is an enum of immediate tokens', () => {
 	it('keeps its adjacency flag and the renderer writes it', async () => {
 		const scm = await getNodeRsForGrammar('scm');
-		expect(extractStructBody(scm, 'PredicateNode')).toContain('pub type_: ::sittir_core::SlotValue<PredicateTypeEnum, true>,');
+		expect(extractStructBody(scm, 'PredicateNode')).toContain('pub type_: ::semmetree_core::SlotValue<PredicateTypeEnum, true>,');
 		expect(extractFnBody(scm, 'render_predicate')).toContain('type_.render(w)');
-		const writer = scm.slice(scm.indexOf('impl ::sittir_core::render::Render for PredicateTypeEnum {'));
+		const writer = scm.slice(scm.indexOf('impl ::semmetree_core::render::Render for PredicateTypeEnum {'));
 		expect(writer.slice(0, writer.indexOf('\n}\n'))).toMatch(/w\.text\(match self \{\s*Self::Question => "\?",\s*Self::Bang => "!",/);
 	}, 120_000);
 });
@@ -1015,9 +1015,9 @@ describe('a slot whose only scalar source is an enum of immediate tokens', () =>
 describe('a slot holding an immediate lexed token', () => {
 	it('keeps its adjacency flag', async () => {
 		const python = await getNodeRsForGrammar('python');
-		expect(extractStructBody(python, 'StringNode')).toContain('pub string_end: ::sittir_core::SlotValue<StringEndNode, true>,');
+		expect(extractStructBody(python, 'StringNode')).toContain('pub string_end: ::semmetree_core::SlotValue<StringEndNode, true>,');
 		const rust = await getNodeRsForGrammar('rust');
-		expect(extractStructBody(rust, 'RawStringLiteralNode')).toContain('pub raw_string_literal_end: ::sittir_core::SlotValue<RawStringLiteralEndNode, true>,');
+		expect(extractStructBody(rust, 'RawStringLiteralNode')).toContain('pub raw_string_literal_end: ::semmetree_core::SlotValue<RawStringLiteralEndNode, true>,');
 	}, 120_000);
 });
 
@@ -1051,7 +1051,7 @@ describe('the wire codec facts', () => {
 		for (const gone of ['napi(object)', 'FromNapiValue', 'ToNapiValue', 'debug-node', 'decodes as none of its members', 'pub struct VerbatimNode']) {
 			expect(src).not.toContain(gone);
 		}
-		expect(src).toContain('pub type VerbatimNode = ::sittir_core::VerbatimNode<TriviaNode>;');
+		expect(src).toContain('pub type VerbatimNode = ::semmetree_core::VerbatimNode<TriviaNode>;');
 		const item = extractStructBody(src, 'FunctionItemNode');
 		expect(item).toMatch(/    #\[wire\(key = "\$_layout"\)\]\n    #\[layout\]\n    pub layout: Option<Box<NodeLayout>>,/);
 		expect(item).toMatch(/    #\[wire\(key = "_name"\)\]\n    #\[slot\(number = 6, field = field::NAME, word = 5\)\]\n    pub name: /);
@@ -1077,8 +1077,8 @@ describe('the wire codec facts', () => {
 
 	it('derives the codec alone for trivia', async () => {
 		const src = await getRustTemplatesRs();
-		expect(src).toMatch(/#\[derive\(Debug, Clone, PartialEq, ?::sittir_core::Node\)\]\n#\[node\(choice, stamp = kind::decided_kind, codec_only\)\]\npub enum TriviaNode \{/);
-		expect(src).toMatch(/    #\[node\(text\)\]\n    #\[kind\([^\n]*\)\]\n    Text\(::sittir_core::trivia::TriviaText\),/);
+		expect(src).toMatch(/#\[derive\(Debug, Clone, PartialEq, ?::semmetree_core::Node\)\]\n#\[node\(choice, stamp = kind::decided_kind, codec_only\)\]\npub enum TriviaNode \{/);
+		expect(src).toMatch(/    #\[node\(text\)\]\n    #\[kind\([^\n]*\)\]\n    Text\(::semmetree_core::trivia::TriviaText\),/);
 		expect(src).toMatch(/    #\[node\(verbatim\)\]\n    Verbatim\(VerbatimNode\),\n    #\[node\(text\)\]/);
 	});
 });
@@ -1140,9 +1140,9 @@ describe('the payload ceiling', () => {
 describe('list storage', () => {
 	it('prints a possibly-empty list as a Vec and a repeat1 list as a NonEmptyVec', async () => {
 		const rust = await getNodeRsForGrammar('python');
-		expect(rust).toContain('pub handlers: Vec<::sittir_core::SlotValue<ExceptClauseNode>>');
+		expect(rust).toContain('pub handlers: Vec<::semmetree_core::SlotValue<ExceptClauseNode>>');
 		expect(rust).not.toMatch(/Option<Vec</);
-		expect(rust).toContain('pub decorators: ::sittir_core::NonEmptyVec<::sittir_core::SlotValue<DecoratorNode>>');
+		expect(rust).toContain('pub decorators: ::semmetree_core::NonEmptyVec<::semmetree_core::SlotValue<DecoratorNode>>');
 	}, 120_000);
 });
 
@@ -1191,14 +1191,14 @@ describe('closeUsedSupertypes', () => {
 
 describe('the grammar root', () => {
 	const call = (root: number, side: 'before' | 'after', flank: boolean) =>
-		`w.root_edge(::sittir_core::types::KindId(${root}), ::sittir_core::options::Side::${side === 'before' ? 'Before' : 'After'}, ::sittir_core::layout::BodyLayout::edges(node.layout()).${side}, ${flank});`;
+		`w.root_edge(::semmetree_core::types::KindId(${root}), ::semmetree_core::options::Side::${side === 'before' ? 'Before' : 'After'}, ::semmetree_core::layout::BodyLayout::edges(node.layout()).${side}, ${flank});`;
 
 	it('writes its edges through root_edge, a flank only on neither side when its edges meet nothing tight', async () => {
 		const nodeRs = await getRustTemplatesRs();
 		const [root] = rootKindIds((await modelFor('rust')).nodeMap);
 		expect(nodeRs).toContain(call(root!, 'before', false));
 		expect(nodeRs).toContain(call(root!, 'after', false));
-		expect(nodeRs).not.toContain(`w.edge(::sittir_core::types::KindId(${root}),`);
+		expect(nodeRs).not.toContain(`w.edge(::semmetree_core::types::KindId(${root}),`);
 	});
 
 	it('says of each side whether it is a flank only, from the sides on which the root meets its neighbours tight', async () => {

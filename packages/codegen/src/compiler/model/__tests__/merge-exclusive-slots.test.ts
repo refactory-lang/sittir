@@ -3,8 +3,8 @@ import { flatten } from '../../flatten.ts';
 import { deriveSlots } from '../node-map.ts';
 import { queryRoutesOf } from '../../../emitters/client-utils.ts';
 import { makeNodeMapWith } from '../../../__tests__/helpers/node-map-fixtures.ts';
-import { CHOICE, FIELD, OPTIONAL, SEQ, STRING, SYMBOL } from '@sittir/model/rule-types';
-import type { Rule, RuleId } from '@sittir/model/rule';
+import { CHOICE, FIELD, OPTIONAL, SEQ, STRING, SYMBOL } from '@semmetree/model/rule-types';
+import type { Rule, RuleId } from '@semmetree/model/rule';
 
 const id = (path: string): RuleId => `rule:creation:${path}`;
 

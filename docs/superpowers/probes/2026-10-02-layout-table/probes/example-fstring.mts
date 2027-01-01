@@ -8,7 +8,7 @@
  * Needs:  fixtures (make-fixtures.sh) and a prototype variant built for python.
  * Run (from the root of the checkout to measure):
  *   ./node_modules/.bin/tsx <probes>/example-fstring.mts [width]   default: 30
- *   With SITTIR_LAYOUT_DUMP=1 (validation variant) the table of each render
+ *   With SMTREE_LAYOUT_DUMP=1 (validation variant) the table of each render
  *   is printed too.
  * Prints: the rendering with the width unset and at the width.
  */

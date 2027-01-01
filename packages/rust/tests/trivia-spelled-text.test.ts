@@ -3,7 +3,7 @@
 // as its content.
 import { describe, expect, it } from 'vitest';
 import rust from '../src/index.ts';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 
 const engine = await createEngine(rust);
 const ir = engine.build;

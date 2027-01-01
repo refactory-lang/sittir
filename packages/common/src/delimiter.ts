@@ -1,1 +1,1 @@
-export { Delimiter } from '@sittir/model/delimiter';
+export { Delimiter } from '@semmetree/model/delimiter';

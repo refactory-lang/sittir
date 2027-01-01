@@ -1,13 +1,13 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { allGrammars, grammarPackageDir } from '@sittir/codegen/grammars';
-import { PORTABLE_MAP_FILE } from '@sittir/model/grammars';
+import { allGrammars, grammarPackageDir } from '@semmetree/codegen/grammars';
+import { PORTABLE_MAP_FILE } from '@semmetree/model/grammars';
 import { censusChanges, inputCensus, inputExceptions, type InputCensus, type InputExceptions } from '../src/portable/input-census.ts';
 
 const EXCEPTIONS = inputExceptions();
 
-describe("the type of a portable build function takes the inputs the function builds, over inputs made from the corpus's own reads (`sittir tool portable-input-census --every-read` puts every read into every slot, and checks the entries under `everyRead`)", () => {
+describe("the type of a portable build function takes the inputs the function builds, over inputs made from the corpus's own reads (`semmetree tool portable-input-census --every-read` puts every read into every slot, and checks the entries under `everyRead`)", () => {
 	it('lists the exceptions of every grammar with a portable map', () => {
 		const mapped = allGrammars().filter((grammar) => existsSync(join(grammarPackageDir(grammar), 'src', PORTABLE_MAP_FILE)));
 		expect(Object.keys(EXCEPTIONS).sort()).toEqual([...mapped].sort());

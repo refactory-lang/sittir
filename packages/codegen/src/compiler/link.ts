@@ -18,7 +18,7 @@ import {
 	SUPERTYPE,
 	SYMBOL,
 	TOKEN
-} from '@sittir/model/rule-types'; // @rule-type-consts
+} from '@semmetree/model/rule-types'; // @rule-type-consts
 import type {
 	AliasRule,
 	AnyRule,
@@ -33,9 +33,9 @@ import type {
 	Repeat1Rule,
 	SymbolRule,
 	StringRule
-} from '@sittir/model/rule';
+} from '@semmetree/model/rule';
 import { isPrecWrapper } from '../types/runtime-shapes.ts';
-import { aliasTargetOf, storageNameOf } from '@sittir/model/rule';
+import { aliasTargetOf, storageNameOf } from '@semmetree/model/rule';
 import { assertNever } from '../polymorph-variant.ts';
 import {
 	isSeq,
@@ -48,16 +48,16 @@ import {
 	isRepeat,
 	isOptional,
 	isField
-} from '@sittir/model/rule';
+} from '@semmetree/model/rule';
 import { normalizeEnumMembers } from '../dsl/rule-patterns.ts';
 import { isGroupBody, type CycleRole } from '../dsl/rule-transforms.ts';
 import { simpleCycles, stronglyConnected, subsetsOfSize } from './loops.ts';
 import { GLOBAL_WORDSET } from './model/reserved-wordsets.ts';
 import { runToFixpoint } from './fixpoint.ts';
 import { findEntryForPatternValue, isParserHiddenKind, isSurfaceHiddenKind, isAliasedHiddenStorage, isShownConcreteKind, type GeneratedIdTables, type GeneratedKindEntry } from '../dsl/symbol-table.ts';
-import { findEntryForKindName, findEntryForLiteralText, modelKindOfEntry } from '@sittir/model/symbol-table';
+import { findEntryForKindName, findEntryForLiteralText, modelKindOfEntry } from '@semmetree/model/symbol-table';
 import type { RawGrammar, LinkedGrammar, ExternalRole, RefineForm, LinkedRefineForm, NarrowedField } from './types.ts';
-import type { DisplayUnionMember, DisplayUnions } from '@sittir/model/node-model-members';
+import type { DisplayUnionMember, DisplayUnions } from '@semmetree/model/node-model-members';
 import { buildRuleCatalog, collectReferences } from './rule-catalog.ts';
 import { stampSpellings, structureTokenInterior } from './token-interior.ts';
 

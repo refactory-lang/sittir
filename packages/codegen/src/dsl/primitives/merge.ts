@@ -5,13 +5,13 @@ export interface MergeEntry {
 }
 
 export interface MergePlaceholder extends MergeEntry {
-	readonly __sittirPlaceholder: 'merge';
+	readonly __semmetreePlaceholder: 'merge';
 }
 
 export function isMergePlaceholder(v: unknown): v is MergePlaceholder {
-	return !!v && typeof v === 'object' && (v as { __sittirPlaceholder?: unknown }).__sittirPlaceholder === 'merge';
+	return !!v && typeof v === 'object' && (v as { __semmetreePlaceholder?: unknown }).__semmetreePlaceholder === 'merge';
 }
 
 export function merge(name: string, kinds: readonly string[], places?: Readonly<Record<string, string>>): MergePlaceholder {
-	return { __sittirPlaceholder: 'merge' as const, name, kinds, ...(places === undefined ? {} : { places }) };
+	return { __semmetreePlaceholder: 'merge' as const, name, kinds, ...(places === undefined ? {} : { places }) };
 }

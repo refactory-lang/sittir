@@ -1,12 +1,12 @@
 export interface RenamePlaceholder {
-	readonly __sittirPlaceholder: 'rename';
+	readonly __semmetreePlaceholder: 'rename';
 	readonly to: string;
 }
 
 export function isRenamePlaceholder(v: unknown): v is RenamePlaceholder {
-	return !!v && typeof v === 'object' && (v as { __sittirPlaceholder?: unknown }).__sittirPlaceholder === 'rename';
+	return !!v && typeof v === 'object' && (v as { __semmetreePlaceholder?: unknown }).__semmetreePlaceholder === 'rename';
 }
 
 export function rename(to: string): RenamePlaceholder {
-	return { __sittirPlaceholder: 'rename' as const, to };
+	return { __semmetreePlaceholder: 'rename' as const, to };
 }

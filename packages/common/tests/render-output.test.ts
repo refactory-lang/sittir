@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import rust from '@sittir/rust';
+import rust from '@semmetree/rust';
 import { createEngine } from '../src/create-engine.ts';
 
 describe.each(['arena', 'object'] as const)('rendered strings (%s)', (nodeStorage) => {

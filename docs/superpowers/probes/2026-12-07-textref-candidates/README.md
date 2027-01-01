@@ -4,7 +4,7 @@ Phase 1 of the maintainer's brief for record deduplication and common text refer
 
 ## Method
 
-`read_census.rs` writes each leaf and captured-text cell of a read, in its walk order, when `SITTIR_CENSUS_LEAVES` names a file: its source, its holder's address, kind and start, its slot, and its kind and span. `candidates.mts` lays those cells out in each candidate's words, in chunks of 2^14 words as the arena's, one read's words in chunks of their own:
+`read_census.rs` writes each leaf and captured-text cell of a read, in its walk order, when `SMTREE_CENSUS_LEAVES` names a file: its source, its holder's address, kind and start, its slot, and its kind and span. `candidates.mts` lays those cells out in each candidate's words, in chunks of 2^14 words as the arena's, one read's words in chunks of their own:
 
 - every candidate's holder is a record of a header and the cells;
 - it checks that every candidate gives back each cell's kind, span and source as the dump holds them;
@@ -133,7 +133,7 @@ Two layouts that keep a leaf's kind out of its text's entry were measured too: `
 
 ## The whole arena with navigation removed
 
-`arena.mts` takes each read's words by what holds them (`SITTIR_CENSUS_READS`) and, for every candidate but the control, removes the navigation the brief's § 5 names, then adds the candidate's text words:
+`arena.mts` takes each read's words by what holds them (`SMTREE_CENSUS_READS`) and, for every candidate but the control, removes the navigation the brief's § 5 names, then adds the candidate's text words:
 
 - a leaf's row: the cell names its text instead;
 - the run's record entries: the cells name the child records;

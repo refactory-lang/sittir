@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
-import { scopeBuilders } from '@sittir/common/engine';
-import { isNode } from '@sittir/common/utils';
-import { allGrammars } from '@sittir/codegen/grammars';
+import { createEngine } from '@semmetree/common';
+import { scopeBuilders } from '@semmetree/common/engine';
+import { isNode } from '@semmetree/common/utils';
+import { allGrammars } from '@semmetree/codegen/grammars';
 import { compileNodeMap, load } from '../src/codegen-surface.ts';
 import { requireGrammarModule } from '../src/grammar-internals.ts';
 import { languageByName } from '../src/languages.ts';

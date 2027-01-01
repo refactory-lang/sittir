@@ -28,7 +28,7 @@ import type {
 	CreateEngineOptions,
 	StructureTable,
 	NativeSlot
-} from '@sittir/types';
+} from '@semmetree/types';
 import { engineClosed, engineOpened } from './engine-census.ts';
 import { ParseErrors } from './parse-errors.ts';
 import { currentHandle, bindTree, builderCountOf, rootKindOf, engineOf, foreignEngine, hydrateStored, inEngine, nodeStorageOf, stampEngineStorage, type EngineHandle, type OpenDraft, type TreeEngineHandle, type ViewNode } from './engine-scope.ts';

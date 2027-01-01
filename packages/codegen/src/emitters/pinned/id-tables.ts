@@ -1,4 +1,4 @@
-import { Delimiter } from '@sittir/model/delimiter';
+import { Delimiter } from '@semmetree/model/delimiter';
 import { parserTablesNotice } from '../../util/generated-source.ts';
 import { rustStringLiteral } from '../../util/string-literal.ts';
 import type { FieldIdsEmitInput, KindIdsEmitInput } from '../inputs/id-tables.ts';
@@ -9,7 +9,7 @@ import { rustKit } from './rust-code.ts';
 
 export function emitFieldIds(builders: PinnedRustBuilders, input: FieldIdsEmitInput, pin: string): EmitBuilt {
 	const t = pinnedGapsOf(builders, pin);
-	const crate = t.qualifiedIdentifier({ name: 'sittir_core' });
+	const crate = t.qualifiedIdentifier({ name: 'semmetree_core' });
 	const imported = t.useDeclaration({
 		argument: t.qualifiedIdentifier({
 			qualifier: t.qualifiedIdentifier({ qualifier: crate, name: 'types' }),
@@ -49,7 +49,7 @@ export function emitKindIds(
 	};
 	const corePath = (module: string, name: string) =>
 		t.qualifiedIdentifier({
-			qualifier: t.qualifiedIdentifier({ qualifier: t.qualifiedIdentifier({ name: 'sittir_core' }), name: module }),
+			qualifier: t.qualifiedIdentifier({ qualifier: t.qualifiedIdentifier({ name: 'semmetree_core' }), name: module }),
 			name
 		});
 	const constant = (name: string, type: string, value: ReturnType<typeof kindId>) =>

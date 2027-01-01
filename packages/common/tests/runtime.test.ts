@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import type { GrammarTypeMap } from '@sittir/types';
+import type { GrammarTypeMap } from '@semmetree/types';
 import { inEngine } from '../src/engine-scope.ts';
 import { withMembers } from './support/members.ts';
 import { factoryNode } from './support/factory-node.ts';

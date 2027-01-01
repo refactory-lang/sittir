@@ -3,8 +3,8 @@
 // from its bag or from the group's nested config, refuses it in both, and refuses it
 // beside a group that is already built.
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
-import { scopeBuilders } from '@sittir/common/engine';
+import { createEngine } from '@semmetree/common';
+import { scopeBuilders } from '@semmetree/common/engine';
 import go from '../src/index.ts';
 import * as coercers from '../src/factories/coerce.ts';
 

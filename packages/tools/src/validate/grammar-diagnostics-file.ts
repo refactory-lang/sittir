@@ -1,11 +1,11 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { grammarPackage, sittirDirOf } from '@sittir/codegen/grammars';
-import type { GrammarName } from '@sittir/model/grammars';
+import { grammarPackage, semmetreeDirOf } from '@semmetree/codegen/grammars';
+import type { GrammarName } from '@semmetree/model/grammars';
 import type { DiagnosticEntryBase, GrammarDiagnosticEntry, GrammarDiagnosticsInput } from './validation-report.ts';
 
 export function grammarDiagnosticsPath(grammar: GrammarName): string {
-	return join(sittirDirOf(grammarPackage(grammar)), 'grammar-diagnostics.json');
+	return join(semmetreeDirOf(grammarPackage(grammar)), 'grammar-diagnostics.json');
 }
 
 export function readGrammarDiagnostics(grammar: GrammarName): GrammarDiagnosticsInput {

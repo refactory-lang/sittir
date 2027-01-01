@@ -1,19 +1,19 @@
 import { foldDisplays, type KindDisplay } from './fold-displays.ts';
 import { emitShapeFailure, emitShapeFailures, type EmitShapeFailure } from './diagnostics/emit-diagnostics.ts';
-import { CHOICE, SEQ, SUPERTYPE, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
-import { isRepeatedMultiplicity } from '@sittir/model/multiplicity';
-import type { RenderRule, Rule, SimplifiedRule, SymbolRule } from '@sittir/model/rule';
+import { CHOICE, SEQ, SUPERTYPE, SYMBOL } from '@semmetree/model/rule-types'; // @rule-type-consts
+import { isRepeatedMultiplicity } from '@semmetree/model/multiplicity';
+import type { RenderRule, Rule, SimplifiedRule, SymbolRule } from '@semmetree/model/rule';
 import { RuleWalker } from '../dsl/rule-walker.ts';
 import { type GeneratedKindEntry } from '../dsl/symbol-table.ts';
-import { findEntryForKindName } from '@sittir/model/symbol-table';
-import type { DisplayUnions } from '@sittir/model/node-model-members';
+import { findEntryForKindName } from '@semmetree/model/symbol-table';
+import type { DisplayUnions } from '@semmetree/model/node-model-members';
 import { withOwnAnnotations } from '../dsl/annotations.ts';
 import { absorbAlignedIds, reownRuleIds, withKindFacts } from '../dsl/rule-attrs.ts';
 import { runToFixpoint } from './fixpoint.ts';
 import { wideningOf, withoutLeftOut, type KindOf, type NarrowingCtx } from './copy-narrowing.ts';
 import { asSourceHolds, copyDifference, foldDifference, heldFoldDifference, heldFoldShape, isSlotLayout, layoutOf, slotKindsInLayout, type HeldFoldShape, type MergeShape } from './merge-shape.ts';
 import { AbstractAssembledCompound, AssembledSupertype, aliasContentRefs, concreteKindsOf, foldedKindOf, isAliasEnvelopeKind, isFixedTextLeaf, isMergeDisplay, isMultiple, isNamelessCopy, isNodeRef, isRequired, isTerminalValue, isUnresolvedRef, nodeOfRef, slotMaximum, slotMinimum, storageKindOfRef, storageKindOfValue, storageNodeOf, surfaceNodeOf, withoutMinimum, type AssembledNode, type AssembledNonterminal, type DeriveCtx, type NodeBackedRef, type NodeOrTerminal, type NodesCtx, type StorageNode, type SubtypeRef } from './model/node-map.ts';
-import { type UnresolvedRef } from '@sittir/model/node-model-members';
+import { type UnresolvedRef } from '@semmetree/model/node-model-members';
 
 export interface AliasStorage {
 	readonly name: string;

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 import java from '../src/index.ts';
 
 const base = { module: { $type: java.kinds.Identifier, text: 'test' } as never };

@@ -32,7 +32,7 @@ describe('runNativeOnly', () => {
 	it('builds the binding under the gate profile, checks the workspace, then records the generation against the generation it was built from', async () => {
 		await runNativeOnly({ grammar: 'rust', outputDir: '' });
 		expect(clearNapiTypedefs).toHaveBeenCalledWith('rust', process.cwd());
-		expect(builds()).toEqual(['pnpm -C rust/crates/sittir-rust run build:gate']);
+		expect(builds()).toEqual(['pnpm -C rust/crates/semmetree-rust run build:gate']);
 		expect(checks()).toEqual(['cargo check --workspace --features napi-bindings']);
 		expect(spawnSync.mock.invocationCallOrder[0]!).toBeGreaterThan(execSync.mock.invocationCallOrder[0]!);
 		expect(recordNativeBuild).toHaveBeenCalledWith('rust', RECORDED);
@@ -41,12 +41,12 @@ describe('runNativeOnly', () => {
 
 	it('builds a debug binding under --native-debug', async () => {
 		await runNativeOnly({ grammar: 'rust', outputDir: '', nativeDebug: true });
-		expect(builds()[0]).toBe('pnpm -C rust/crates/sittir-rust run build:debug');
+		expect(builds()[0]).toBe('pnpm -C rust/crates/semmetree-rust run build:debug');
 	});
 
 	it('leaves the workspace check to the caller under --no-workspace-check', async () => {
 		await runNativeOnly({ grammar: 'rust', outputDir: '', workspaceCheck: false });
-		expect(builds()).toEqual(['pnpm -C rust/crates/sittir-rust run build:gate']);
+		expect(builds()).toEqual(['pnpm -C rust/crates/semmetree-rust run build:gate']);
 		expect(checks()).toEqual([]);
 	});
 

@@ -1,7 +1,7 @@
 /**
  * Opt-in render telemetry — spec 054-post-016-perf-tracking.
  *
- * Gated entirely on the `SITTIR_METRICS=1` env var, which is read ONCE
+ * Gated entirely on the `SMTREE_METRICS=1` env var, which is read ONCE
  * at module initialisation and cached as a boolean. When the var is unset,
  * `withMetrics` is a transparent passthrough with zero runtime cost — no
  * branch inside the hot path, no allocation.
@@ -19,14 +19,14 @@ import { snapshotOf } from './snapshot.ts';
 // Boot-time flag — evaluated ONCE, never re-read.
 // ---------------------------------------------------------------------------
 
-const METRICS_ENABLED: boolean = process.env['SITTIR_METRICS'] === '1';
+const METRICS_ENABLED: boolean = process.env['SMTREE_METRICS'] === '1';
 
 // ---------------------------------------------------------------------------
 // Public types
 // ---------------------------------------------------------------------------
 
 /**
- * @forFutureUse SITTIR_METRICS per-render timing and FFI-cost tracking.
+ * @forFutureUse SMTREE_METRICS per-render timing and FFI-cost tracking.
  * Drafted, not implemented; deferred, not abandoned.
  */
 export interface PerKindMetrics {
@@ -45,7 +45,7 @@ export interface PerKindMetrics {
 }
 
 /**
- * @forFutureUse SITTIR_METRICS per-render timing and FFI-cost tracking.
+ * @forFutureUse SMTREE_METRICS per-render timing and FFI-cost tracking.
  * Drafted, not implemented; deferred, not abandoned.
  */
 export interface FfiMetrics {
@@ -56,7 +56,7 @@ export interface FfiMetrics {
 }
 
 /**
- * @forFutureUse SITTIR_METRICS per-render timing and FFI-cost tracking.
+ * @forFutureUse SMTREE_METRICS per-render timing and FFI-cost tracking.
  * Drafted, not implemented; deferred, not abandoned.
  */
 export interface MetricsFile {
@@ -123,7 +123,7 @@ function _p99(samples: number[]): number {
 // ---------------------------------------------------------------------------
 
 /**
- * Wrap a render call with telemetry capture. When `SITTIR_METRICS=1` is unset
+ * Wrap a render call with telemetry capture. When `SMTREE_METRICS=1` is unset
  * this is a transparent passthrough — zero overhead, no allocation, no branch
  * inside the hot path (the guard is eliminated at module-load time by the
  * conditional below that replaces the function reference with an identity).
@@ -170,7 +170,7 @@ export function withMetrics<T>(grammar: string, kind: string, fn: () => T): T {
 /**
  * Record a single FFI (napi) round-trip cost. Called by each grammar
  * package's boundary.ts around its native `engine.render(node)` call when
- * SITTIR_METRICS=1 (spec 054, specs/054-post-016-perf-tracking).
+ * SMTREE_METRICS=1 (spec 054, specs/054-post-016-perf-tracking).
  *
  * @param grammar - Grammar name (used for per-kind correlation).
  * @param kind - Node kind (used to attribute `napiCopyBytes` to the right bucket).
@@ -212,7 +212,7 @@ export function recordFfi(
 
 /**
  * Serialise the accumulated MetricsStore to `metrics-{ts,native}.json`.
- * No-op when `SITTIR_METRICS=1` is unset.
+ * No-op when `SMTREE_METRICS=1` is unset.
  *
  * @param backend - Which backend produced the metrics.
  * @param outDir - Directory to write the file into (defaults to `process.cwd()`).

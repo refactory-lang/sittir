@@ -1,7 +1,7 @@
-import { readPortableReadTable } from '@sittir/codegen/grammars';
-import type { PortableCondition, PortableReadEntry, PortableReadTable } from '@sittir/model/portable-read-table';
-import type { GrammarName } from '@sittir/model/grammars';
-import type { QuerySlots } from '@sittir/types';
+import { readPortableReadTable } from '@semmetree/codegen/grammars';
+import type { PortableCondition, PortableReadEntry, PortableReadTable } from '@semmetree/model/portable-read-table';
+import type { GrammarName } from '@semmetree/model/grammars';
+import type { QuerySlots } from '@semmetree/types';
 import { tableReader } from './table-reader.ts';
 
 const PROBE = 'probe';

@@ -3,7 +3,7 @@
  * the builder compiles, for every builder of an integer or a float, and a
  * config with an undeclared key is still refused.
  *
- * Compile-time only: `pnpm --filter @sittir/python type-check`.
+ * Compile-time only: `pnpm --filter @semmetree/python type-check`.
  */
 
 import { ir } from '../src/ir.ts';

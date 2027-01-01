@@ -2,7 +2,7 @@
  * Type-level pins for a kind's options: they go in its own config at every depth, each one optional, and a
  * kind's arm admits only that kind's own. The fields a default form pins may be left out at every depth too, together.
  *
- * Compile-time only: `pnpm --filter @sittir/typescript type-check`.
+ * Compile-time only: `pnpm --filter @semmetree/typescript type-check`.
  */
 
 import { buildDebuggerStatement } from '../src/objects/build.ts';

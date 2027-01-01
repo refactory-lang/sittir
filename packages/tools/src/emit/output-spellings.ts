@@ -1,6 +1,6 @@
-import { detachCoordinates, sliceSpan } from '@sittir/common';
-import { isStorageKey, spanOf } from '@sittir/common/utils';
-import type { AnyUntypedNode } from '@sittir/types';
+import { detachCoordinates, sliceSpan } from '@semmetree/common';
+import { isStorageKey, spanOf } from '@semmetree/common/utils';
+import type { AnyUntypedNode } from '@semmetree/types';
 import { holdingTreeOf, type LoadedNodeModel } from '../validate/common.ts';
 import { displayStorageKinds } from '../validate/display-families.ts';
 

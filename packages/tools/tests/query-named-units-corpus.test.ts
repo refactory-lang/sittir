@@ -3,8 +3,8 @@
 // (`namedUnitsAt`), and on every node of every parsed corpus entry the native
 // walk gives the same answer.
 import { expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
-import { allGrammars } from '@sittir/codegen/grammars';
+import { createEngine } from '@semmetree/common';
+import { allGrammars } from '@semmetree/codegen/grammars';
 import { collectKindEntries } from '../../codegen/src/compiler/model/kind-discriminant.ts';
 import { storageNodeOf } from '../../codegen/src/compiler/model/node-map.ts';
 import { namedUnitsAt } from '../../codegen/src/emitters/client-utils.ts';

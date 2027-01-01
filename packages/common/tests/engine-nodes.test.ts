@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { AnyUntypedNode, TriviaFacts } from '@sittir/types';
+import type { AnyUntypedNode, TriviaFacts } from '@semmetree/types';
 import { createEngine } from '../src/create-engine.ts';
 import { createRenderHandle } from '../src/engine.ts';
 import { inEngine, inTreeEngine, type EngineHandle } from '../src/engine-scope.ts';

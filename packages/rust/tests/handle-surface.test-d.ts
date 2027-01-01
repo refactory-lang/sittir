@@ -1,4 +1,4 @@
-import type { FunctionItem, Identifier } from '@sittir/rust';
+import type { FunctionItem, Identifier } from '@semmetree/rust';
 import type { SourceFileTree } from '../src/records/views.ts';
 
 declare const built: FunctionItem;
