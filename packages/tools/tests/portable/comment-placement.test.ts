@@ -1,4 +1,6 @@
+import { createEngine } from '@sittir/common';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { languageByName } from '../../src/languages.ts';
 import { createPortableNativeEngine, loadLanguageForGrammar, treeParser } from '../../src/validate/common.ts';
 
 interface Engine extends Disposable {
@@ -90,5 +92,86 @@ describe.each(TARGETS)('a line comment that a structure carries, built into %s',
 		}
 		if (from === to) expect(judged).toBeGreaterThan(0);
 		expect(broken.slice(0, 3), `${broken.length} of ${judged} built sources changed`).toEqual([]);
+	});
+});
+
+interface Built {
+	$update(edit: (draft: { $trivia: { leading: unknown[] } }) => void): unknown;
+}
+
+interface Builders {
+	build: {
+		file(structure: object): unknown;
+		expression: { call(structure: object): Built };
+		statement: { return(structure: object): unknown };
+	};
+	render(node: unknown): unknown;
+}
+
+const line = { $path: 'comment.line', $value: ' n' };
+const named = (name: string, trivia?: object) => ({ $path: 'identifier.simple', $value: name, ...(trivia && { $trivia: trivia }) });
+const added = (left: unknown, right: unknown) => ({ $path: 'expression.binary.arithmetic.add', left, right });
+const returning = (expression: unknown, trivia?: object, grammar = 'typescript') => ({ $path: 'statement.return', ...(grammar === 'go' ? { values: [expression] } : { expression }), ...(trivia && { $trivia: trivia }) });
+const functionOf = (statements: readonly unknown[]) => ({ $path: 'file', statements: [{ $path: 'declaration.function', name: 'f', parameters: [], statements }] });
+
+const frozen = <T>(value: T): T => {
+	if (typeof value !== 'object' || value === null) return value;
+	Object.values(value).forEach(frozen);
+	return Object.freeze(value);
+};
+
+const engineIn = async (grammar: string, nodeStorage: 'arena' | 'object'): Promise<Builders & Disposable> =>
+	(await createEngine(await languageByName(grammar), { api: 'portable' as 'strict', nodeStorage })) as unknown as Builders & Disposable;
+
+describe.each(['arena', 'object'] as const)('where a carried line comment moves, in %s storage', (nodeStorage) => {
+	it.each(['typescript', 'go', 'python'])('in %s, goes above the statement that holds its place, and the structure given stays as it was', async (grammar) => {
+		using engine = await engineIn(grammar, nodeStorage);
+		const structure = frozen(functionOf([returning(added('a', named('b', { leading: [line] })), undefined, grammar)]));
+		const plain = functionOf([returning(added('a', named('b')), { leading: [line] }, grammar)]);
+		expect(String(engine.build.file(structure))).toBe(String(engine.build.file(plain)));
+		expect(JSON.stringify(structure)).toContain(JSON.stringify(named('b', { leading: [line] })));
+	});
+
+	it('stays on a statement it already ends', async () => {
+		using engine = await engineIn('typescript', nodeStorage);
+		expect(String(engine.build.statement.return(returning('a', { trailing: [line] })))).toBe('return a; // n\n');
+	});
+
+	it('reads a structure with a shortened or a left-out path as the one with the full path', async () => {
+		using engine = await engineIn('typescript', nodeStorage);
+		const switching = (value: object, clause: object, returned: object) => ({ $path: 'file', statements: [{ $path: 'statement.switch', value, cases: [{ ...clause, labels: ['a'], statements: [returned] }] }] });
+		const right = named('b', { leading: [line] });
+		const short = switching({ expression: 'x' }, {}, { $path: 'return', expression: { $path: 'arithmetic.add', left: 'a', right } });
+		const full = switching({ $path: 'expression.parenthesized', expression: 'x' }, { $path: 'clause.case.switch' }, returning(added('a', right)));
+		const plain = switching({ $path: 'expression.parenthesized', expression: 'x' }, { $path: 'clause.case.switch' }, returning(added('a', named('b')), { leading: [line] }));
+		expect(String(engine.build.file(full))).toBe(String(engine.build.file(plain)));
+		expect(String(engine.build.file(short))).toBe(String(engine.build.file(plain)));
+	});
+
+	it('leaves a child the caller built as usable as a build without the comment does', async () => {
+		using engine = await engineIn('typescript', nodeStorage);
+		const built = (comment: object | undefined) => {
+			const child = engine.build.expression.call({ callee: 'g', arguments: ['a'] });
+			const parent = engine.build.statement.return(returning(added(child, named('b', comment))));
+			const updated = child.$update((draft) => {
+				draft.$trivia.leading.push('/* x */');
+			});
+			return { child: String(updated), parent: String(parent) };
+		};
+		const bare = built(undefined);
+		const commented = built({ leading: [line] });
+		expect(commented.child).toBe(bare.child);
+		expect(commented.parent).toBe(`// n\n${bare.parent}`);
+	});
+
+	it.fails('keeps a trailing comment of a returned value at the end of its line: a known narrowing, issue 1835', async () => {
+		using engine = await engineIn('python', nodeStorage);
+		expect(String(engine.build.statement.return(returning(named('a', { trailing: [line] }))))).toBe('return a # n');
+	});
+
+	it.fails('moves a comment of a value that was built on its own: a known limit, issue 1835', async () => {
+		using engine = await engineIn('typescript', nodeStorage);
+		const call = engine.build.expression.call({ callee: 'g', arguments: [], $trivia: { leading: [line] } });
+		expect(String(engine.build.statement.return(returning(call)))).toBe('// n\nreturn g();');
 	});
 });
