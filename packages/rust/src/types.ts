@@ -12,6 +12,7 @@ import type {
 	KeywordNs,
 	LayoutNs,
 	LeafNs,
+	NameArgs,
 	Terminal,
 	NonEmptyArray,
 	TwoOrMoreArray,
@@ -27499,7 +27500,13 @@ export interface TokenRepetitionPatternTextNs extends LeafNs<
 
 export interface StringOpenNs extends LeafNs<StringOpen, string, StringOpen.Bound, TSKindId.StringOpen> {}
 
-export interface IdentifierNs extends LeafNs<Identifier, string, Identifier.Bound, TSKindId.Identifier> {}
+export interface IdentifierNs extends LeafNs<
+	Identifier,
+	string,
+	Identifier.Bound,
+	TSKindId.Identifier,
+	NameArgs<Identifier | string>
+> {}
 
 export interface CharLiteralEmptyNs extends LeafNs<
 	CharLiteralEmpty,

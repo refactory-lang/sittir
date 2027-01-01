@@ -594,7 +594,7 @@ export interface Routes<Builders extends AnyBuilders> {
 		readonly class: Builders['buildClassLiteral'];
 		readonly this: typeof F.buildThis;
 		readonly qualifiedThis: Builders['buildQualifiedThis'];
-		readonly identifier: typeof F.buildIdentifier;
+		readonly identifier: Builders['buildIdentifier'];
 		readonly parenthesized: Builders['buildParenthesizedExpression'];
 		readonly objectCreation: Overlay.Routes<Builders>['objectCreationExpression'];
 		readonly fieldAccess: Builders['buildFieldAccess'];

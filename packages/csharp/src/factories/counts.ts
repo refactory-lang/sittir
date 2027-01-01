@@ -383,6 +383,7 @@ counted(C.coerceToStringLiteralEncoding, 2, TSKindId.StringLiteralEncoding);
 counted(C.coerceToRawStringLiteral, 1, TSKindId.RawStringLiteral);
 counted(C.coerceToRawStringLiteralText, 2, TSKindId.RawStringLiteralText);
 counted(C.coerceToIdentifier, 1, TSKindId.Identifier);
+counted(C.coerceNamesToIdentifier, Infinity, TSKindId.Identifier);
 counted(C.coerceToPreprocIf, 1, TSKindId.PreprocIf);
 counted(C.coerceToPreprocIfText2, 1, TSKindId.PreprocIfText2);
 counted(C.coerceToPreprocElif, 1, TSKindId.PreprocElif);

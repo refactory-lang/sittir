@@ -35490,7 +35490,17 @@
 	},
 	"values": {
 		"identifier": {
-			"text": "identifier.simple"
+			"text": "identifier.simple",
+			"names": {
+				"path": "identifier.qualified",
+				"qualifier": "qualifier",
+				"name": "name",
+				"plain": "identifier.simple",
+				"kinds": [
+					1
+				],
+				"most": 2
+			}
 		},
 		"literal": {
 			"integer": "literal.number.integer",

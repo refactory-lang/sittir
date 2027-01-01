@@ -38,7 +38,7 @@ export interface Groups<Builders extends AnyBuilders> {
 		readonly unit: typeof F.buildUnitType;
 		readonly array: Builders['buildArrayType'];
 		readonly function: Overlay.Routes<Builders>['functionType'];
-		readonly identifier: typeof F.buildIdentifier;
+		readonly identifier: Builders['buildIdentifier'];
 		readonly macro: Builders['buildMacroType'];
 		readonly never: typeof F.buildNeverType;
 		readonly dynamic: Overlay.Routes<Builders>['dynamicType'];
@@ -57,7 +57,7 @@ export interface Groups<Builders extends AnyBuilders> {
 		readonly call: Builders['buildCallExpression'];
 		readonly return: Builders['buildReturnExpression'];
 		readonly yield: Builders['buildYieldExpression'];
-		readonly identifier: typeof F.buildIdentifier;
+		readonly identifier: Builders['buildIdentifier'];
 		readonly self: typeof F.buildSelf;
 		readonly qualifiedIdentifier: Builders['buildQualifiedIdentifier'];
 		readonly genericFunction: Builders['buildGenericFunction'];

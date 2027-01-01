@@ -207,6 +207,16 @@ export interface PortableValueBuild {
 	readonly true?: string;
 	readonly false?: string;
 	readonly text?: string;
+	readonly names?: PortableNameParts;
+}
+
+export interface PortableNameParts {
+	readonly path: string;
+	readonly qualifier: string;
+	readonly name: string;
+	readonly plain: string;
+	readonly kinds: readonly number[];
+	readonly most?: number;
 }
 
 export interface PortableDelimiterToken {

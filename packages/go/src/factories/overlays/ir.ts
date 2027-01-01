@@ -182,7 +182,7 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly runeLiteralEscapedUnicodeFixed: typeof F.buildRuneLiteralEscapedUnicodeFixed;
 	readonly runeLiteralEscapedUnicodeWide: typeof F.buildRuneLiteralEscapedUnicodeWide;
 	readonly sourceFileText: typeof F.buildSourceFileText;
-	readonly identifier: typeof F.buildIdentifier;
+	readonly identifier: Builders['buildIdentifier'];
 	readonly rawStringLiteralContent: typeof F.buildRawStringLiteralContent;
 	readonly interpretedStringLiteralContent: typeof F.buildInterpretedStringLiteralContent;
 	readonly type: Overlay.Group<Builders, 'type'>;
@@ -752,13 +752,13 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		runeLiteralEscapedUnicodeFixed: F.buildRuneLiteralEscapedUnicodeFixed,
 		runeLiteralEscapedUnicodeWide: F.buildRuneLiteralEscapedUnicodeWide,
 		sourceFileText: F.buildSourceFileText,
-		identifier: F.buildIdentifier,
+		identifier: $at('buildIdentifier'),
 		rawStringLiteralContent: F.buildRawStringLiteralContent,
 		interpretedStringLiteralContent: F.buildInterpretedStringLiteralContent,
 		type: namedRoot(Object.freeze({ parenthesized: $at('buildParenthesizedType') } as const), '_type'),
 		simpleType: namedRoot(
 			Object.freeze({
-				identifier: F.buildIdentifier,
+				identifier: $at('buildIdentifier'),
 				generic: $at('buildGenericType'),
 				qualified: $at('buildQualifiedType'),
 				pointer: $at('buildPointerType'),
@@ -808,7 +808,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 				typeAssertion: $at('buildTypeAssertionExpression'),
 				typeConversion: $at('buildTypeConversionExpression'),
 				typeInstantiation: typeInstantiationExpression,
-				identifier: F.buildIdentifier,
+				identifier: $at('buildIdentifier'),
 				composite: $at('buildCompositeLiteral'),
 				func: $at('buildFuncLiteral'),
 				rawString: $at('buildRawStringLiteral'),

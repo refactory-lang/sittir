@@ -3041,6 +3041,10 @@ By delimiter token kind id, the facets of each delimiter token that carry meanin
 
 By kind id, the kinds whose read can be kept whole as `opaque`. A lexed token the external scanner makes from no rule of the grammar's own, its interior authored under `renderAs` (`AssembledLexedPattern::renderOnly`), is listed with no accessors: its text can fail that interior, and then it reads verbatim. Each holder of such a token that never reads by itself is listed with the accessors of the slots that can hold one: python's `string`, whose `string_start` the scanner reads with a prefix like `bf` outside the prefix enum, and rust's `raw_string_literal`. A token with a claim of its own, as rust's float literal, lists no holder: it is kept whole by itself, and the node around it still reads. A token the grammar writes as its own rule is never listed, even when the externals list holds it, as typescript's `escape_sequence` is: no scanner emits one, so its rule is its interior and its text cannot fail it. The portable reader keeps a listed kind's node raw when it, or an item at one of its accessors, reads verbatim, and throws on a verbatim token of a kind not listed (`emitPortableProjection`); a kind listed here gains the `opaque` raw arm in its read type.
 
+### `packages/model/src/portable-table.ts::PortableNameParts`
+
+How `build.identifier` builds a qualified name from several names: the `path` it builds and that path's two members, the path of a plain name and its kinds, and `most` where only that many names fit. The slots read it too, to turn a name of plain parts into the kind they hold.
+
 ### `packages/model/src/portable-table.ts::PortableDelimiterToken`
 
 A delimiter token's facets that carry meaning: its meaning, and where present its content facet, its spellings, and its read-only members.

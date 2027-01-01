@@ -27,6 +27,6 @@ export function leafEntriesTakeTextOnly(): void {
 	// @ts-expect-error a built integer is not text
 	ir.integer.decimal(three);
 
-	expectTrue<Equals<typeof strictIr.parameter.identifier, typeof ir.parameter.identifier>>();
+	expectTrue<Equals<typeof ir.parameter.identifier, typeof ir.identifier>>();
 	expectTrue<Equals<typeof strictIr.integer.decimal.plain, typeof ir.integer.decimal.plain>>();
 }
