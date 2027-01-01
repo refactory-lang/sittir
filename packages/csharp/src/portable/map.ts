@@ -125,8 +125,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -246,8 +244,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -371,8 +367,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -493,8 +487,6 @@ export interface CsharpMap extends V.GrammarMap {
 								| V.Unmapped<'csharp:preproc_if_in_expression'>
 								| T.ConditionalAccessExpressionSubscript.Parsed
 								| T.ElementAccessExpression.Parsed
-								| T.IntegerLiteralBinary.Parsed
-								| T.IntegerLiteralHex.Parsed
 								| T.InterpolatedStringExpressionRaw.Parsed
 								| T.InterpolatedStringExpressionVerbatim.Parsed
 								| T.RawStringLiteral.Parsed
@@ -620,8 +612,6 @@ export interface CsharpMap extends V.GrammarMap {
 								| V.Unmapped<'csharp:preproc_if_in_expression'>
 								| T.ConditionalAccessExpressionSubscript.Parsed
 								| T.ElementAccessExpression.Parsed
-								| T.IntegerLiteralBinary.Parsed
-								| T.IntegerLiteralHex.Parsed
 								| T.InterpolatedStringExpressionRaw.Parsed
 								| T.InterpolatedStringExpressionVerbatim.Parsed
 								| T.RawStringLiteral.Parsed
@@ -748,8 +738,6 @@ export interface CsharpMap extends V.GrammarMap {
 							| V.Unmapped<'csharp:preproc_if_in_expression'>
 							| T.ConditionalAccessExpressionSubscript.Parsed
 							| T.ElementAccessExpression.Parsed
-							| T.IntegerLiteralBinary.Parsed
-							| T.IntegerLiteralHex.Parsed
 							| T.InterpolatedStringExpressionRaw.Parsed
 							| T.InterpolatedStringExpressionVerbatim.Parsed
 							| T.RawStringLiteral.Parsed
@@ -871,8 +859,6 @@ export interface CsharpMap extends V.GrammarMap {
 							| V.Unmapped<'csharp:preproc_if_in_expression'>
 							| T.ConditionalAccessExpressionSubscript.Parsed
 							| T.ElementAccessExpression.Parsed
-							| T.IntegerLiteralBinary.Parsed
-							| T.IntegerLiteralHex.Parsed
 							| T.InterpolatedStringExpressionRaw.Parsed
 							| T.InterpolatedStringExpressionVerbatim.Parsed
 							| T.RawStringLiteral.Parsed
@@ -994,8 +980,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -1115,8 +1099,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -1237,8 +1219,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -1415,8 +1395,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -1546,8 +1524,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -1664,8 +1640,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -1784,8 +1758,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -1917,8 +1889,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -2105,8 +2075,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -2339,8 +2307,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -2506,8 +2472,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -2623,8 +2587,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -2743,8 +2705,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -2864,8 +2824,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -2992,8 +2950,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -3109,8 +3065,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -3226,8 +3180,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -3394,8 +3346,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -3951,8 +3901,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -4198,8 +4146,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -4443,8 +4389,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -4742,8 +4686,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -4931,8 +4873,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -5120,8 +5060,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -5309,8 +5247,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -5498,8 +5434,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -5687,8 +5621,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -5876,8 +5808,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -6064,8 +5994,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -6252,8 +6180,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -6440,8 +6366,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -6628,8 +6552,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -6816,8 +6738,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -7004,8 +6924,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -7193,8 +7111,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -7382,8 +7298,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -7571,8 +7485,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -7760,8 +7672,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -7949,8 +7859,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -8138,8 +8046,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -8326,8 +8232,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -8514,8 +8418,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -8702,8 +8604,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -8890,8 +8790,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -9078,8 +8976,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -9266,8 +9162,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -9455,8 +9349,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -9644,8 +9536,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -9833,8 +9723,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -10022,8 +9910,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -10211,8 +10097,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -10400,8 +10284,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -10588,8 +10470,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -10776,8 +10656,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -10964,8 +10842,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -11152,8 +11028,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -11340,8 +11214,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -11528,8 +11400,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -11717,8 +11587,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -11906,8 +11774,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -12095,8 +11961,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -12284,8 +12148,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -12473,8 +12335,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -12662,8 +12522,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -12851,8 +12709,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -13039,8 +12895,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -13227,8 +13081,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -13415,8 +13267,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -13603,8 +13453,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -13791,8 +13639,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -13979,8 +13825,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -14168,8 +14012,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -14357,8 +14199,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -14546,8 +14386,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -14735,8 +14573,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -14924,8 +14760,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -15112,8 +14946,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -15300,8 +15132,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -15488,8 +15318,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -15676,8 +15504,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -15864,8 +15690,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -16052,8 +15876,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -16252,8 +16074,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -16452,8 +16272,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -16652,8 +16470,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -16852,8 +16668,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -17052,8 +16866,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -17252,8 +17064,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -17452,8 +17262,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -17650,8 +17458,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -17848,8 +17654,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -18046,8 +17850,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -18244,8 +18046,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -18460,8 +18260,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -18658,8 +18456,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -18856,8 +18652,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -19054,8 +18848,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -19252,8 +19044,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -19468,8 +19258,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -19666,8 +19454,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -19864,8 +19650,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -20054,8 +19838,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -20245,8 +20027,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -24190,8 +23970,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -24434,8 +24212,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -24678,8 +24454,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -24922,8 +24696,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -25166,8 +24938,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -25410,8 +25180,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -25654,8 +25422,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -25898,8 +25664,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -26142,8 +25906,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -26386,8 +26148,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -26630,8 +26390,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -26874,8 +26632,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -27118,8 +26874,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -27362,8 +27116,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -27606,8 +27358,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -27850,8 +27600,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -28094,8 +27842,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -28338,8 +28084,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -28582,8 +28326,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -28826,8 +28568,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -29070,8 +28810,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -29252,8 +28990,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -29504,8 +29240,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -29756,8 +29490,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -30008,8 +29740,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -30260,8 +29990,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -30512,8 +30240,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -30764,8 +30490,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -31016,8 +30740,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -31266,8 +30988,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -31516,8 +31236,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -31766,8 +31484,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -32016,8 +31732,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -32336,8 +32050,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -32586,8 +32298,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -32836,8 +32546,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -33086,8 +32794,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -33336,8 +33042,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -33586,8 +33290,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -33906,8 +33608,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -34156,8 +33856,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -34406,8 +34104,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -34656,8 +34352,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -34906,8 +34600,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -35226,8 +34918,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -35476,8 +35166,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -35726,8 +35414,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -35976,8 +35662,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -36226,8 +35910,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -36476,8 +36158,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -36726,8 +36406,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -37046,8 +36724,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -37296,8 +36972,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -37546,8 +37220,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -37796,8 +37468,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -38046,8 +37716,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -38366,8 +38034,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -38616,8 +38282,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -38866,8 +38530,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -39118,8 +38780,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -39370,8 +39030,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -39622,8 +39280,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -39874,8 +39530,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -40126,8 +39780,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -40378,8 +40030,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -40630,8 +40280,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -40876,8 +40524,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -41125,8 +40771,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -41374,8 +41018,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -41623,8 +41265,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -41872,8 +41512,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -42121,8 +41759,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -42370,8 +42006,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -42619,8 +42253,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -42868,8 +42500,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -43117,8 +42747,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -43366,8 +42994,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -43615,8 +43241,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -43864,8 +43488,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -44113,8 +43735,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -44362,8 +43982,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -44611,8 +44229,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -44860,8 +44476,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -45109,8 +44723,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -45358,8 +44970,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -45607,8 +45217,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -45856,8 +45464,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -46105,8 +45711,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -46354,8 +45958,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -46603,8 +46205,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -46852,8 +46452,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -47101,8 +46699,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -47350,8 +46946,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -47599,8 +47193,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -47848,8 +47440,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -48097,8 +47687,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -48346,8 +47934,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -48595,8 +48181,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -48844,8 +48428,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -49090,8 +48672,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -49339,8 +48919,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -49588,8 +49166,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -49837,8 +49413,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -50086,8 +49660,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -50335,8 +49907,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -50584,8 +50154,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -50833,8 +50401,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -51082,8 +50648,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -51331,8 +50895,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -51580,8 +51142,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -51829,8 +51389,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -52078,8 +51636,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -52327,8 +51883,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -52576,8 +52130,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -52825,8 +52377,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -53074,8 +52624,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -53323,8 +52871,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -53634,8 +53180,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -53803,8 +53347,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -53991,8 +53533,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -54160,8 +53700,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -54348,8 +53886,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -54517,8 +54053,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -54705,8 +54239,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -54874,8 +54406,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -55062,8 +54592,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -55231,8 +54759,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -55419,8 +54945,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -55588,8 +55112,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -55776,8 +55298,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -55945,8 +55465,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -56133,8 +55651,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -56302,8 +55818,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -56490,8 +56004,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -56659,8 +56171,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -56847,8 +56357,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -57016,8 +56524,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -57204,8 +56710,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -57373,8 +56877,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -57561,8 +57063,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -57730,8 +57230,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -57918,8 +57416,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -58087,8 +57583,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -58275,8 +57769,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -58444,8 +57936,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -58632,8 +58122,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -58801,8 +58289,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -58989,8 +58475,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -59158,8 +58642,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -59346,8 +58828,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -59515,8 +58995,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -59703,8 +59181,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -59872,8 +59348,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -60060,8 +59534,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -60229,8 +59701,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -60417,8 +59887,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -60586,8 +60054,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -60774,8 +60240,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -60943,8 +60407,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -61377,8 +60839,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -61601,8 +61061,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -61825,8 +61283,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -61996,8 +61452,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -62220,8 +61674,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -77623,8 +77075,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -77789,8 +77239,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -78025,8 +77473,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -78145,8 +77591,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -78265,8 +77709,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -78386,8 +77828,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -78565,8 +78005,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -78686,8 +78124,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -78808,8 +78244,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
 				| T.ElementBindingExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -78925,8 +78359,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -79047,8 +78479,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
 				| T.ElementBindingExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -79164,8 +78594,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -79286,8 +78714,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
 				| T.ElementBindingExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -79403,8 +78829,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -79525,8 +78949,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
 				| T.ElementBindingExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -79642,8 +79064,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -79764,8 +79184,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
 				| T.ElementBindingExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -79881,8 +79299,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -80003,8 +79419,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
 				| T.ElementBindingExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -80120,8 +79534,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -80242,8 +79654,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
 				| T.ElementBindingExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -80359,8 +79769,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -80481,8 +79889,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
 				| T.ElementBindingExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -80598,8 +80004,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -80720,8 +80124,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
 				| T.ElementBindingExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -80837,8 +80239,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -80959,8 +80359,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
 				| T.ElementBindingExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -81076,8 +80474,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -81198,8 +80594,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
 				| T.ElementBindingExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -81315,8 +80709,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -81437,8 +80829,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
 				| T.ElementBindingExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -81554,8 +80944,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -81676,8 +81064,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
 				| T.ElementBindingExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -81793,8 +81179,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -81913,8 +81297,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -82033,8 +81415,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -82150,8 +81530,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -82269,8 +81647,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -82386,8 +81762,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -82506,8 +81880,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -82623,8 +81995,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -82743,8 +82113,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -82860,8 +82228,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -82980,8 +82346,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -83097,8 +82461,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -83217,8 +82579,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -83334,8 +82694,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -83454,8 +82812,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -83571,8 +82927,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -83691,8 +83045,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -83808,8 +83160,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -83928,8 +83278,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -84045,8 +83393,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -84165,8 +83511,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -84282,8 +83626,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -84402,8 +83744,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -84519,8 +83859,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -84639,8 +83977,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -84756,8 +84092,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -84876,8 +84210,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -84993,8 +84325,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -85113,8 +84443,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -85230,8 +84558,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -85350,8 +84676,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -85467,8 +84791,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -85587,8 +84909,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -85704,8 +85024,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -85824,8 +85142,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -85941,8 +85257,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -86061,8 +85375,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -86178,8 +85490,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -86298,8 +85608,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -86472,8 +85780,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
 				| T.FunctionPointerType.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -86593,8 +85899,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -86710,8 +86014,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -86830,8 +86132,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -86947,8 +86247,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -87067,8 +86365,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -87184,8 +86480,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -87309,8 +86603,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -87369,8 +86661,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| 'true'
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -87481,8 +86771,6 @@ export interface CsharpMap extends V.GrammarMap {
 								| 'true'
 								| T.ConditionalAccessExpressionSubscript.Parsed
 								| T.ElementAccessExpression.Parsed
-								| T.IntegerLiteralBinary.Parsed
-								| T.IntegerLiteralHex.Parsed
 								| T.InterpolatedStringExpressionRaw.Parsed
 								| T.InterpolatedStringExpressionVerbatim.Parsed
 								| T.RawStringLiteral.Parsed
@@ -87549,8 +86837,6 @@ export interface CsharpMap extends V.GrammarMap {
 							| 'true'
 							| T.ConditionalAccessExpressionSubscript.Parsed
 							| T.ElementAccessExpression.Parsed
-							| T.IntegerLiteralBinary.Parsed
-							| T.IntegerLiteralHex.Parsed
 							| T.InterpolatedStringExpressionRaw.Parsed
 							| T.InterpolatedStringExpressionVerbatim.Parsed
 							| T.RawStringLiteral.Parsed
@@ -87676,8 +86962,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -87839,8 +87123,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -88093,8 +87375,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -88210,8 +87490,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -88336,8 +87614,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -88458,8 +87734,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -88624,8 +87898,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -88735,8 +88007,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| 'true'
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -88856,8 +88126,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -88978,8 +88246,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -89096,8 +88362,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -89258,8 +88522,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -89380,8 +88642,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -89498,8 +88758,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -89619,8 +88877,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -89737,8 +88993,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -89899,8 +89153,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -90023,8 +89275,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -90144,8 +89394,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -90271,8 +89519,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -90388,8 +89634,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -90505,8 +89749,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -90749,8 +89991,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -90866,8 +90106,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -90998,8 +90236,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -91239,8 +90475,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -91336,8 +90570,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| 'void'
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -91405,8 +90637,6 @@ export interface CsharpMap extends V.GrammarMap {
 							| 'true'
 							| T.ConditionalAccessExpressionSubscript.Parsed
 							| T.ElementAccessExpression.Parsed
-							| T.IntegerLiteralBinary.Parsed
-							| T.IntegerLiteralHex.Parsed
 							| T.InterpolatedStringExpressionRaw.Parsed
 							| T.InterpolatedStringExpressionVerbatim.Parsed
 							| T.RawStringLiteral.Parsed
@@ -91504,8 +90734,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| 'void'
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -91625,8 +90853,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -91757,8 +90983,6 @@ export interface CsharpMap extends V.GrammarMap {
 								| 'true'
 								| V.Unmapped<'csharp:preproc_if_in_expression'>
 								| T.ConditionalAccessExpressionSubscript.Parsed
-								| T.IntegerLiteralBinary.Parsed
-								| T.IntegerLiteralHex.Parsed
 								| T.InterpolatedStringExpressionRaw.Parsed
 								| T.InterpolatedStringExpressionVerbatim.Parsed
 								| T.RawStringLiteral.Parsed
@@ -91873,8 +91097,6 @@ export interface CsharpMap extends V.GrammarMap {
 							| 'true'
 							| V.Unmapped<'csharp:preproc_if_in_expression'>
 							| T.ConditionalAccessExpressionSubscript.Parsed
-							| T.IntegerLiteralBinary.Parsed
-							| T.IntegerLiteralHex.Parsed
 							| T.InterpolatedStringExpressionRaw.Parsed
 							| T.InterpolatedStringExpressionVerbatim.Parsed
 							| T.RawStringLiteral.Parsed
@@ -91967,8 +91189,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| 'true'
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -92084,8 +91304,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -92203,8 +91421,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -92323,8 +91539,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -92489,8 +91703,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -92614,8 +91826,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -92676,8 +91886,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| 'true'
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -92801,8 +92009,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -92922,8 +92128,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -93042,8 +92246,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -93162,8 +92364,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -93281,8 +92481,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -93355,8 +92553,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| 'true'
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -93475,8 +92671,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -93595,8 +92789,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -93715,8 +92907,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -93835,8 +93025,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -94004,8 +93192,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -94124,8 +93310,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -94243,8 +93427,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -94311,8 +93493,6 @@ export interface CsharpMap extends V.GrammarMap {
 							| 'true'
 							| T.ConditionalAccessExpressionSubscript.Parsed
 							| T.ElementAccessExpression.Parsed
-							| T.IntegerLiteralBinary.Parsed
-							| T.IntegerLiteralHex.Parsed
 							| T.InterpolatedStringExpressionRaw.Parsed
 							| T.InterpolatedStringExpressionVerbatim.Parsed
 							| T.RawStringLiteral.Parsed
@@ -94433,8 +93613,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -94501,8 +93679,6 @@ export interface CsharpMap extends V.GrammarMap {
 							| 'true'
 							| T.ConditionalAccessExpressionSubscript.Parsed
 							| T.ElementAccessExpression.Parsed
-							| T.IntegerLiteralBinary.Parsed
-							| T.IntegerLiteralHex.Parsed
 							| T.InterpolatedStringExpressionRaw.Parsed
 							| T.InterpolatedStringExpressionVerbatim.Parsed
 							| T.RawStringLiteral.Parsed
@@ -94624,8 +93800,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -94744,8 +93918,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -95258,8 +94430,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -95375,8 +94545,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -95506,8 +94674,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -95627,8 +94793,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -95747,8 +94911,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -95867,8 +95029,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -95987,8 +95147,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -96121,8 +95279,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -96256,8 +95412,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -96392,8 +95546,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -96525,8 +95677,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -96709,8 +95859,6 @@ export interface CsharpMap extends V.GrammarMap {
 								| V.Unmapped<'csharp:preproc_if_in_expression'>
 								| T.ConditionalAccessExpressionSubscript.Parsed
 								| T.ElementAccessExpression.Parsed
-								| T.IntegerLiteralBinary.Parsed
-								| T.IntegerLiteralHex.Parsed
 								| T.InterpolatedStringExpressionRaw.Parsed
 								| T.InterpolatedStringExpressionVerbatim.Parsed
 								| T.RawStringLiteral.Parsed
@@ -96852,8 +96000,6 @@ export interface CsharpMap extends V.GrammarMap {
 								| V.Unmapped<'csharp:preproc_if_in_expression'>
 								| T.ConditionalAccessExpressionSubscript.Parsed
 								| T.ElementAccessExpression.Parsed
-								| T.IntegerLiteralBinary.Parsed
-								| T.IntegerLiteralHex.Parsed
 								| T.InterpolatedStringExpressionRaw.Parsed
 								| T.InterpolatedStringExpressionVerbatim.Parsed
 								| T.RawStringLiteral.Parsed
@@ -96990,8 +96136,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -97151,8 +96295,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -97286,8 +96428,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -97809,8 +96949,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -97997,8 +97135,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -98322,8 +97458,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -98442,8 +97576,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -98559,8 +97691,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -98677,8 +97807,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -98862,8 +97990,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -99047,8 +98173,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -99230,8 +98354,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -99350,8 +98472,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -99536,8 +98656,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -99721,8 +98839,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -99844,8 +98960,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -99967,8 +99081,6 @@ export interface CsharpMap extends V.GrammarMap {
 								| V.Unmapped<'csharp:preproc_if_in_expression'>
 								| T.ConditionalAccessExpressionSubscript.Parsed
 								| T.ElementAccessExpression.Parsed
-								| T.IntegerLiteralBinary.Parsed
-								| T.IntegerLiteralHex.Parsed
 								| T.InterpolatedStringExpressionRaw.Parsed
 								| T.InterpolatedStringExpressionVerbatim.Parsed
 								| T.RawStringLiteral.Parsed
@@ -100088,8 +99200,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -100341,8 +99451,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed
@@ -100553,8 +99661,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
 				| T.InterpolatedStringExpressionRaw.Parsed
 				| T.InterpolatedStringExpressionVerbatim.Parsed
 				| T.RawStringLiteral.Parsed

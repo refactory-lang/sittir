@@ -3302,12 +3302,13 @@ export function buildIntegerLiteralDecimal$data(
 }
 
 export function buildIntegerLiteralHex$data(
-	config: WidenSlots<T.IntegerLiteralHex.Config, { content: NumberBeside<TSKindId> | bigint }>
+	config: WidenSlots<T.IntegerLiteralHex.Config, { content: NumberBeside<TSKindId> | bigint }>,
+	options: T.IntegerLiteralHex.Options | undefined
 ): Pick<T.IntegerLiteralHex, '_radix_prefix' | '_content' | '_suffix'> {
-	const _radix_prefix = config.radixPrefix;
-	if (typeof _radix_prefix !== 'string')
+	const _radix_prefix = options?.radixPrefix ?? '0x';
+	if (_radix_prefix !== undefined && typeof _radix_prefix !== 'string')
 		throw new Error(`integer_literal_hex.radix_prefix: text must be a string: ${describeValue(_radix_prefix)}`);
-	if (!_slotRe_buildIntegerLiteralHex_radix_prefix.test(_radix_prefix))
+	if (_radix_prefix !== undefined && !_slotRe_buildIntegerLiteralHex_radix_prefix.test(_radix_prefix))
 		throw new Error(`integer_literal_hex.radix_prefix: text does not match pattern: ${describeValue(_radix_prefix)}`);
 	const _content = numberText(16, '', config.content);
 	if (typeof _content !== 'string')
@@ -3326,12 +3327,13 @@ export function buildIntegerLiteralHex$data(
 }
 
 export function buildIntegerLiteralBinary$data(
-	config: WidenSlots<T.IntegerLiteralBinary.Config, { content: NumberBeside<TSKindId> | bigint }>
+	config: WidenSlots<T.IntegerLiteralBinary.Config, { content: NumberBeside<TSKindId> | bigint }>,
+	options: T.IntegerLiteralBinary.Options | undefined
 ): Pick<T.IntegerLiteralBinary, '_radix_prefix' | '_content' | '_suffix'> {
-	const _radix_prefix = config.radixPrefix;
-	if (typeof _radix_prefix !== 'string')
+	const _radix_prefix = options?.radixPrefix ?? '0b';
+	if (_radix_prefix !== undefined && typeof _radix_prefix !== 'string')
 		throw new Error(`integer_literal_binary.radix_prefix: text must be a string: ${describeValue(_radix_prefix)}`);
-	if (!_slotRe_buildIntegerLiteralBinary_radix_prefix.test(_radix_prefix))
+	if (_radix_prefix !== undefined && !_slotRe_buildIntegerLiteralBinary_radix_prefix.test(_radix_prefix))
 		throw new Error(
 			`integer_literal_binary.radix_prefix: text does not match pattern: ${describeValue(_radix_prefix)}`
 		);
@@ -3359,7 +3361,8 @@ export function buildRealLiteralPoint$data(
 			fraction: NumberBeside<TSKindId> | bigint;
 			exponent: NumberBeside<TSKindId> | bigint;
 		}
-	>
+	>,
+	options: T.RealLiteralPoint.Options | undefined
 ): Pick<T.RealLiteralPoint, '_integer' | '_fraction' | '_marker' | '_exponent_sign' | '_exponent' | '_suffix'> {
 	const _integer = numberText(10, '', config.integer);
 	if (typeof _integer !== 'string')
@@ -3371,7 +3374,8 @@ export function buildRealLiteralPoint$data(
 		throw new Error(`real_literal_point.fraction: text must be a string: ${describeValue(_fraction)}`);
 	if (!_slotRe_buildRealLiteralPoint_fraction.test(_fraction))
 		throw new Error(`real_literal_point.fraction: text does not match pattern: ${describeValue(_fraction)}`);
-	const _marker = config.marker;
+	const _marker =
+		config.exponentSign !== undefined || config.exponent !== undefined ? (options?.marker ?? 'e') : undefined;
 	if (_marker !== undefined && typeof _marker !== 'string')
 		throw new Error(`real_literal_point.marker: text must be a string: ${describeValue(_marker)}`);
 	if (_marker !== undefined && !_slotRe_buildRealLiteralPoint_marker.test(_marker))
@@ -3391,6 +3395,9 @@ export function buildRealLiteralPoint$data(
 		throw new Error(`real_literal_point.suffix: text must be a string: ${describeValue(_suffix)}`);
 	if (_suffix !== undefined && !_slotRe_buildRealLiteralPoint_suffix.test(_suffix))
 		throw new Error(`real_literal_point.suffix: text does not match pattern: ${describeValue(_suffix)}`);
+	currentHandle()?.admitGroup?.(TSKindId.RealLiteralPoint, { marker: options?.marker, exponent: _exponent }, [
+		'exponent'
+	]);
 	currentHandle()?.admitText?.(
 		TSKindId.RealLiteralPoint,
 		_leafRe_buildRealLiteralPoint,
@@ -3406,14 +3413,16 @@ export function buildRealLiteralLeadingPoint$data(
 	config: WidenSlots<
 		T.RealLiteralLeadingPoint.Config,
 		{ fraction: NumberBeside<TSKindId> | bigint; exponent: NumberBeside<TSKindId> | bigint }
-	>
+	>,
+	options: T.RealLiteralLeadingPoint.Options | undefined
 ): Pick<T.RealLiteralLeadingPoint, '_fraction' | '_marker' | '_exponent_sign' | '_exponent' | '_suffix'> {
 	const _fraction = numberText(10, '', config.fraction);
 	if (typeof _fraction !== 'string')
 		throw new Error(`real_literal_leading_point.fraction: text must be a string: ${describeValue(_fraction)}`);
 	if (!_slotRe_buildRealLiteralLeadingPoint_fraction.test(_fraction))
 		throw new Error(`real_literal_leading_point.fraction: text does not match pattern: ${describeValue(_fraction)}`);
-	const _marker = config.marker;
+	const _marker =
+		config.exponentSign !== undefined || config.exponent !== undefined ? (options?.marker ?? 'e') : undefined;
 	if (_marker !== undefined && typeof _marker !== 'string')
 		throw new Error(`real_literal_leading_point.marker: text must be a string: ${describeValue(_marker)}`);
 	if (_marker !== undefined && !_slotRe_buildRealLiteralLeadingPoint_marker.test(_marker))
@@ -3437,6 +3446,9 @@ export function buildRealLiteralLeadingPoint$data(
 		throw new Error(`real_literal_leading_point.suffix: text must be a string: ${describeValue(_suffix)}`);
 	if (_suffix !== undefined && !_slotRe_buildRealLiteralLeadingPoint_suffix.test(_suffix))
 		throw new Error(`real_literal_leading_point.suffix: text does not match pattern: ${describeValue(_suffix)}`);
+	currentHandle()?.admitGroup?.(TSKindId.RealLiteralLeadingPoint, { marker: options?.marker, exponent: _exponent }, [
+		'exponent'
+	]);
 	currentHandle()?.admitText?.(
 		TSKindId.RealLiteralLeadingPoint,
 		_leafRe_buildRealLiteralLeadingPoint,
@@ -3452,17 +3464,18 @@ export function buildRealLiteralScientific$data(
 	config: WidenSlots<
 		T.RealLiteralScientific.Config,
 		{ integer: NumberBeside<TSKindId> | bigint; exponent: NumberBeside<TSKindId> | bigint }
-	>
+	>,
+	options: T.RealLiteralScientific.Options | undefined
 ): Pick<T.RealLiteralScientific, '_integer' | '_marker' | '_exponent_sign' | '_exponent' | '_suffix'> {
 	const _integer = numberText(10, '', config.integer);
 	if (typeof _integer !== 'string')
 		throw new Error(`real_literal_scientific.integer: text must be a string: ${describeValue(_integer)}`);
 	if (!_slotRe_buildRealLiteralScientific_integer.test(_integer))
 		throw new Error(`real_literal_scientific.integer: text does not match pattern: ${describeValue(_integer)}`);
-	const _marker = config.marker;
-	if (typeof _marker !== 'string')
+	const _marker = options?.marker ?? 'e';
+	if (_marker !== undefined && typeof _marker !== 'string')
 		throw new Error(`real_literal_scientific.marker: text must be a string: ${describeValue(_marker)}`);
-	if (!_slotRe_buildRealLiteralScientific_marker.test(_marker))
+	if (_marker !== undefined && !_slotRe_buildRealLiteralScientific_marker.test(_marker))
 		throw new Error(`real_literal_scientific.marker: text does not match pattern: ${describeValue(_marker)}`);
 	const _exponent_sign = config.exponentSign;
 	if (_exponent_sign !== undefined && typeof _exponent_sign !== 'string')

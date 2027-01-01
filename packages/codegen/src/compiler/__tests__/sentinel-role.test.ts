@@ -41,6 +41,54 @@ describe('the zero-width externals: a sentinel the scanner never emits, and a lo
 		expect(linked).toContain('"!"');
 	}, 60_000);
 
+	it.each([
+		['bare', (rule: string) => rule],
+		['under a precedence', (rule: string) => `prec.right(${rule})`]
+	])('models a rule beside an arm that ends in a sentinel as the rule alone, %s', async (_, wrapped) => {
+		const mark = "seq(field('a', 'a'), optional(field('b', 'b')), choice($.word, $.other))";
+		const modelOf = async (rule: string): Promise<{ codes: string[]; rules: Record<string, string> }> => {
+			const raw = await evaluateTempGrammar(
+				{ extras: '/\\s/', externals: '$._never', rules: "source: ($) => repeat(choice($.word, $.other, $.mark)), other: ($) => seq('(', $.word, ')'), mark: ($) => seq('!', $.word)" },
+				`externals: ($, previous) => { role($._never, 'sentinel'); return previous; }, rules: { mark: ($) => ${rule} }`
+			);
+			const collected = diagnosePredicted(raw);
+			completeNodeMap(collected, raw.name);
+			return {
+				codes: [...(raw.layerDiagnostics ?? []), ...collected.diagnostics].map((d) => d.code).filter((code) => code === 'structured-choice-arm' || code === 'optional-sequence-visible' || code === 'layer-not-enrich-fixpoint'),
+				rules: Object.fromEntries(Object.entries(collected.linked.rules).map(([name, body]) => [name, JSON.stringify(body, (key, value: unknown) => (key === 'id' ? undefined : value))]))
+			};
+		};
+		const marked = await modelOf(wrapped(`choice(${mark}, seq('a', $._never))`));
+		const alone = await modelOf(wrapped(mark));
+		expect(marked).toEqual({ ...alone, rules: { ...alone.rules, mark: expect.stringContaining(alone.rules.mark!.slice(alone.rules.mark!.indexOf('"members"'), alone.rules.mark!.lastIndexOf(']'))) as string } });
+		expect(marked.codes).toEqual([]);
+		expect(marked.rules.mark).toContain('"variantOf":"mark"');
+	}, 60_000);
+
+	it('counts an arm that needs a lookahead among the variants, and none where the other arms need a sentinel', async () => {
+		const ownersWith = async (role: string): Promise<(string | undefined)[]> => {
+			const raw = await evaluateTempGrammar(
+				{ extras: '/\\s/', externals: '$._mark', rules: "source: ($) => repeat($.group), other: ($) => seq('<', $.word, '>'), group: ($) => seq('(', $.word, ')')" },
+				`externals: ($, previous) => { role($._mark, '${role}'); return previous; }, rules: { group: ($) => choice(seq($.other, $._mark), $.word) }`
+			);
+			const group = raw.rules['group'] as { members: { annotations?: { variantOf?: string } }[] };
+			return group.members.map(({ annotations }) => annotations?.variantOf);
+		};
+
+		expect(await ownersWith('lookahead')).toEqual(['group', 'group']);
+		expect(await ownersWith('sentinel')).toEqual([undefined, undefined]);
+	}, 60_000);
+
+	it('counts no reference to a kind from an arm no parse reaches', async () => {
+		const raw = await evaluateTempGrammar(
+			{ extras: '/\\s/', externals: '$._never', rules: "source: ($) => repeat($.mark), mark: ($) => seq('!', $.word)" },
+			"externals: ($, previous) => { role($._never, 'sentinel'); return previous; }, rules: { mark: ($) => choice(seq('!', $.word), seq($.word, $._never)) }"
+		);
+		const references = diagnosePredicted(raw).linked.references;
+
+		expect(references.filter(({ from }) => from === 'mark').map(({ to }) => to)).toEqual(['word']);
+	}, 60_000);
+
 	it('models what holds a lookahead, an external the scanner does emit, without the token', async () => {
 		const raw = await evaluateTempGrammar(
 			{ extras: '/\\s/', externals: '$._ahead', rules: "source: ($) => repeat(choice($.word, $.group)), group: ($) => seq('(', $.word, ')')" },
