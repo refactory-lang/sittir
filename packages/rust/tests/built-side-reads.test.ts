@@ -1,7 +1,7 @@
 import { createRequire } from 'node:module';
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
-import { isErrorNode } from '@sittir/common/utils';
+import { createEngine } from '@semmetree/common';
+import { isErrorNode } from '@semmetree/common/utils';
 import { arenaRefOf, siteOf } from '../../common/src/built-ref.ts';
 import { unitSidesOf } from '../../common/src/node-data.ts';
 import { writeUnitSides } from '../../common/src/sides.ts';

@@ -3,11 +3,11 @@
  * hash run, so the run is not an input. Its loose prefix is one of the
  * prefix's spellings, never any string.
  *
- * Compile-time only: `pnpm --filter @sittir/rust type-check`.
+ * Compile-time only: `pnpm --filter @semmetree/rust type-check`.
  */
 
 import rust from '../src/index.ts';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 import type * as T from '../src/types.ts';
 import { ir } from '../src/ir-strict.ts';
 

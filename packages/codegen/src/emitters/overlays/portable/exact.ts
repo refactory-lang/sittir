@@ -1,11 +1,11 @@
-import { type PortableBuildArm, type PortableSlotRoute, holeTakerOf, nullaryBuilt, readableModifiers, tableSeats, textBuilt } from '@sittir/model/portable-table';
-import { seatReadsOf, slotFactsOf } from '@sittir/model/portable-unread';
-import type { PortableCarry } from '@sittir/types';
+import { type PortableBuildArm, type PortableSlotRoute, holeTakerOf, nullaryBuilt, readableModifiers, tableSeats, textBuilt } from '@semmetree/model/portable-table';
+import { seatReadsOf, slotFactsOf } from '@semmetree/model/portable-unread';
+import type { PortableCarry } from '@semmetree/types';
 import { type ModelNode } from '../../../bindings/facts.ts';
-import { type ModelSlot } from '@sittir/model/node-model-portable';
+import { type ModelSlot } from '@semmetree/model/node-model-portable';
 import { derive, levelSlots, type Derivation, type Scalar } from '../../../bindings/derive.ts';
 import { capturedKinds, concreteKinds, entryRoutes, exceptOf, guaranteedBy, modelNode, partsOf, pathKey, readEntriesLookup, seatedKindsOf, valueTokensOf, type ReadEntry, type SeatedKinds } from '../../../bindings/routes.ts';
-import { type SlotStep } from '@sittir/model/node-model-portable';
+import { type SlotStep } from '@semmetree/model/node-model-portable';
 import { stringLiteral as q } from '../../../util/string-literal.ts';
 import { textKind, textValued } from '../../../bindings/vocabulary.ts';
 import { fixedTextKinds } from '../../kind-discriminant.ts';

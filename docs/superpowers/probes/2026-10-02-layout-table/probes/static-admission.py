@@ -26,7 +26,7 @@ from oracle_lib import Sites, line_tokens, records
 root, grammar, report_path, records_path = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4]
 external = set(line_tokens(grammar, 'external', sys.argv[5] if len(sys.argv) > 5 else '-'))
 runtime = set(line_tokens(grammar, 'runtime', sys.argv[6] if len(sys.argv) > 6 else '-'))
-pkg = os.path.join(root, 'packages', grammar, '.sittir', 'src')
+pkg = os.path.join(root, 'packages', grammar, '.smtree', 'src')
 parser = open(os.path.join(pkg, 'parser.c')).read()
 
 # parse state -> external lex state -> valid external tokens
@@ -71,7 +71,7 @@ for line in open(report_path, errors='replace'):
             before[(lhs.strip(), syms[d + 1])].add(state)
 print(f'{items} kernel items read')
 
-# sittir kind -> tree-sitter variables (the kind, its hidden form, what it aliases, their repeat helpers)
+# semmetree kind -> tree-sitter variables (the kind, its hidden form, what it aliases, their repeat helpers)
 g = json.load(open(os.path.join(pkg, 'grammar.json')))
 aliased = collections.defaultdict(set)
 

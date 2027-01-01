@@ -1,6 +1,6 @@
 # C# Reads and Builds Through the Vocabulary
 
-**Status:** Built on `feat/csharp-bindings` (2026-12-28, sittir-design), checked on this machine, before CI. The user's answers are built (§ Rulings). Every name below is an API row the user sees with the pull request.
+**Status:** Built on `feat/csharp-bindings` (2026-12-28, smtree-design), checked on this machine, before CI. The user's answers are built (§ Rulings). Every name below is an API row the user sees with the pull request.
 
 **Goal:** `packages/csharp/bindings.scm`, so that C# has the portable API and its own builders take the vocabulary's slot names.
 
@@ -13,6 +13,7 @@
 | date | question | the user's words | built as |
 | --- | --- | --- | --- |
 | 2026-12-28 | `class C : B, I { }` | "bases - but let's put this behavior behind a feature common to Python and C#, so we can eventually implement a lowering targeting this" | `bases`, owned by `base-lists`, which python and C# compose |
+| 2027-01-01 | the same, and `C() : base(1) { }`, `class P(int x) : B(x) { }` | "the shape of the rule really ought to be more like seq(…optional(field(extends,$…),field(implements, repeat(…"; "initializer + arguments (Recommended)" | replaces `bases` and both calls: `extends`, `implements`, `initializer` and `arguments`, built by the [kind names plan](2027-01-01-kind-names.md) |
 | 2026-12-28 | `protected internal`, `private protected`, `file` | "Nested but we should consider whether there are common cross language terms that we can alias from/to" | `.protected.internal`, `.private.protected`, `.private.file` |
 | 2026-12-28 | java's `protected`, which its package sees too | the approved split, in the user's comment on the pull request; "Can you address codex's recommendations on 1800?" (2026-12-29) | `union-visibility` owns `.protected.internal` (C# and java), `intersection-visibility` owns `.private.protected` (C#); java's 15 `protected` claims read `.protected.internal` |
 | 2026-12-28 | another language's word for a level | "Add fileprivate", then the path "`.private.fileprivate` (Recommended)" | `fileprivate` is a synonym of the segment `file`, so a claim may write `private.fileprivate` for `private.file` |

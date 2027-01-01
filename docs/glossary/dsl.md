@@ -48,7 +48,7 @@ The names whose origin is `visible-subsequence` or `promoted-group`: the source 
  * Wire filters these OUT of the grammar's final
  * `inline:` list before it reaches tree-sitter: an inlined source rule is
  * erased during tree-sitter's inline processing, which vaporizes the alias
- * (and the minted kind's parser identity) while sittir's IR still models
+ * (and the minted kind's parser identity) while semmetree's IR still models
  * the kind — the phantom-kind divergence. Un-inlining the source keeps the
  * mint real on both sides.
  */
@@ -66,8 +66,8 @@ The names a grammar lists under `supertypes`, `externals` or `inline`, whether t
 ```text
 /**
  * Resolve the grammar's `word` declaration to a rule NAME across both
- * runtimes. Under sittir's grammarFn it is already a string; in the emitted
- * `.sittir/grammar.js` (which runs enrich BEFORE tree-sitter's native
+ * runtimes. Under semmetree's grammarFn it is already a string; in the emitted
+ * `.smtree/grammar.js` (which runs enrich BEFORE tree-sitter's native
  * `grammar()`) it is still the raw `$ => $.identifier` callback — invoke it
  * with the same symbol-shaped proxy `extractGrammarSymbolNames` uses and take
  * the returned symbol's name. Returns null when absent/unresolvable (the
@@ -92,7 +92,7 @@ The names a grammar lists under `supertypes`, `externals` or `inline`, whether t
 ```text
 /** Fetch a runtime-injected DSL rule constructor from `globalThis`, or throw.
  *  enrich runs inside `grammar(enrich(base), …)`, which executes under an
- *  injected DSL runtime — sittir's lowercase constructors during evaluate.ts,
+ *  injected DSL runtime — semmetree's lowercase constructors during evaluate.ts,
  *  tree-sitter's uppercase ones during CLI generation. Calling the injected fn
  *  directly produces a rule in the active runtime's case with no hand-rolled
  *  detection, and inherits the runtime's construction semantics (content
@@ -101,7 +101,7 @@ The names a grammar lists under `supertypes`, `externals` or `inline`, whether t
  *  the authoring surface (`dsl-authoring.ts::runtimeDsl`) called outside an evaluation.
  *
  *  Accepts alternate names because the two runtimes don't agree on every
- *  constructor's name: the symbol constructor is `symbol` under sittir but
+ *  constructor's name: the symbol constructor is `symbol` under semmetree but
  *  `sym` under tree-sitter's CLI. The first name found wins.
  *
  *  Exported so other DSL-phase modules (e.g. `dsl/transform/transform.ts`'s
@@ -171,7 +171,7 @@ The content of an optional rule in either representation: `OPTIONAL(x)`, or a `C
 A `CHOICE` that is not optional-shaped (`optionalContentOf` finds no content).
 A predicate that asks "is this a choice between arms" uses it, so
 `CHOICE(x, BLANK)` from tree-sitter's `optional()` reads as the `OPTIONAL(x)`
-sittir's builder produces, never as a two-arm choice.
+semmetree's builder produces, never as a two-arm choice.
 
 ### `packages/codegen/src/dsl/rule-patterns.ts::withOptionalContent`
 
@@ -618,7 +618,7 @@ the list would be split across two nodes.
 
 ```text
 // Optional position with a NON-seq body (optional(seq) was peeled above).
-// `optionalContentOf` normalizes both runtime spellings — sittir's
+// `optionalContentOf` normalizes both runtime spellings — semmetree's
 // `{ type: OPTIONAL, content }` and the tree-sitter CLI's desugared
 // `CHOICE[content, BLANK]` — into ONE hoist path. Before this branch the
 // desugared form reached the mint via the generic CHOICE arm walk while
@@ -695,7 +695,7 @@ the list would be split across two nodes.
 
 ```text
 // Runtime-native constructors so each pipeline gets ITS optional
-// spelling (sittir: OPTIONAL; tree-sitter CLI: CHOICE[X, BLANK]).
+// spelling (semmetree: OPTIONAL; tree-sitter CLI: CHOICE[X, BLANK]).
 ```
 
 #### body
@@ -1079,7 +1079,7 @@ The one derivation of names, literals and patterns from an `extras` rule list. A
  * it's a genuine shared-prefix ambiguity between two live productions).
  * Skipping the mint leaves BOTH arms exactly as enrich found them —
  * whatever OTHER mechanism (variant() patches in this grammar's own
- * grammar.sittir.ts, same as before) already handles them keeps doing so,
+ * grammar.smtree.ts, same as before) already handles them keeps doing so,
  * unimpeded.
  */
 ```
@@ -1123,7 +1123,7 @@ The one derivation of names, literals and patterns from an `extras` rule list. A
 // ALIAS case identify this population structurally via
 // `isClauseHoistVisibleGroupAlias`.
 // Route through the runtime-injected symbol constructor (`symbol` under
-// sittir, `sym` under tree-sitter's CLI — see `nativeRuleFn`) so the ref
+// semmetree, `sym` under tree-sitter's CLI — see `nativeRuleFn`) so the ref
 // is built as every other ref is, `{ type: SYMBOL, name }` in both
 // runtimes. Whether it inlines is link's stamp (`stampParserVisibility`).
 ```
@@ -1158,7 +1158,7 @@ The one derivation of names, literals and patterns from an `extras` rule list. A
  *   `rules`, and the hidden content symbol not being in the grammar's
  *   `inline:` list.
  * - Case is the active runtime's: built via the injected `alias()`/`symbol()`
- *   constructors, so sittir evaluate yields lowercase, tree-sitter CLI uppercase.
+ *   constructors, so semmetree evaluate yields lowercase, tree-sitter CLI uppercase.
  */
 ```
 
@@ -1206,7 +1206,7 @@ It reads rules through `realizesEmpty` (`types/runtime-shapes.ts`), the same emp
  * group classification.
  *
  * **Scope: DSL layer only.** Uses `runtime-shapes.ts` predicates so these
- * work on both sittir and tree-sitter-CLI rule forms (dual-RUNTIME, not
+ * work on both semmetree and tree-sitter-CLI rule forms (dual-RUNTIME, not
  * dual-case — both runtimes agree on UPPERCASE discriminants).
  *
  * Two exported functions, used by enrich (hoist decision) and, later, the
@@ -1569,7 +1569,7 @@ or a named ALIAS over a STRING or a symbol (`aliasesSymbol`).
 
 ### `packages/codegen/src/dsl/rule-patterns.ts::flattenChoiceMembers`
 
-A choice's members with every nested CHOICE spread in place, each member read through its precedence wrappers (`unwrapPrec`). The automatic stamp (`automatic-variants.ts::isSupertypeOwner`) classifies the DSL rule, where a member keeps the precedence wrapper tree-sitter sees (rust's `_expression_except_range` holds an arm under `prec.left`), and link (`compiler/link.ts::classifyHiddenChoiceRule`) classifies sittir's evaluated rule, where the wrapper is gone; reading through it is what lets the two classify one rule alike.
+A choice's members with every nested CHOICE spread in place, each member read through its precedence wrappers (`unwrapPrec`). The automatic stamp (`automatic-variants.ts::isSupertypeOwner`) classifies the DSL rule, where a member keeps the precedence wrapper tree-sitter sees (rust's `_expression_except_range` holds an arm under `prec.left`), and link (`compiler/link.ts::classifyHiddenChoiceRule`) classifies semmetree's evaluated rule, where the wrapper is gone; reading through it is what lets the two classify one rule alike.
 
 ### `packages/codegen/src/dsl/rule-patterns.ts::isSupertypeLike`
 
@@ -1587,9 +1587,9 @@ A choice's members with every nested CHOICE spread in place, each member read th
  *
  * Deliberately SHAPE-ONLY (string type tags via runtime-shapes, no
  * constructor stamps, no name conventions, no provenance registries): the
- * result must be identical under sittir's runtime and tree-sitter's CLI
+ * result must be identical under semmetree's runtime and tree-sitter's CLI
  * runtime, or the two sides mint divergently (the
- * `_expression_statement_block_ending` phantom: sittir's transparent
+ * `_expression_statement_block_ending` phantom: semmetree's transparent
  * `prec()` exposed a bare SYMBOL arm that minted, while the CLI saw
  * `PREC(SYMBOL)` and never minted — the IR then modeled a kind the parser
  * never produces).
@@ -1991,7 +1991,7 @@ more members stay a ChoiceRule (enum-shaped). No annotations are attached.
  *
  *  2. grammar.inline path: hidden symbol refs whose target appears in the
  *     grammar's `inline:` array are inlined unconditionally — these are
- *     helpers tree-sitter itself expands at parse time. Sittir's derivation
+ *     helpers tree-sitter itself expands at parse time. Semmetree's derivation
  *     view must match what tree-sitter produces: if the parser inlines a
  *     helper, the simplified rule must too. Skipped when the reference
  *     carries `aliasedTo` — an aliased occurrence materializes as its own
@@ -2283,7 +2283,7 @@ The authoring view of `primitives/copy.ts::copy`.
 
 ### `packages/codegen/src/dsl/dsl-authoring.ts::runtimeDsl`
 
-A function that calls the DSL runtime's `name`, or its `member` on it, when it is called, fetching it then (`enrich.ts::nativeRuleFn`). The authoring `prec`, `token` and `reserved` are built from it, so they call whichever runtime is installed when a grammar's rules are evaluated: tree-sitter's under its CLI, sittir's inside `dsl/evaluate.ts::withDslGlobals`. Importing the authoring surface outside a runtime therefore binds nothing, and a call made outside one throws `nativeRuleFn`'s error.
+A function that calls the DSL runtime's `name`, or its `member` on it, when it is called, fetching it then (`enrich.ts::nativeRuleFn`). The authoring `prec`, `token` and `reserved` are built from it, so they call whichever runtime is installed when a grammar's rules are evaluated: tree-sitter's under its CLI, semmetree's inside `dsl/evaluate.ts::withDslGlobals`. Importing the authoring surface outside a runtime therefore binds nothing, and a call made outside one throws `nativeRuleFn`'s error.
 
 ### `packages/codegen/src/dsl/dsl-authoring.ts::prec`
 
@@ -2755,25 +2755,25 @@ A replacement carrying the label of the arm it replaced, for a copy, which keeps
 
 ### `dsl-authoring.ts` — module purpose (`packages/codegen/src/dsl/dsl-authoring.ts`)
 
-An authoring-typed facade over the DSL primitives, imported by `grammar.sittir.ts`.
+An authoring-typed facade over the DSL primitives, imported by `grammar.smtree.ts`.
 Same runtime implementations as `./index.ts`, but with grammar-shapes return
 types that are accurate in the tree-sitter authoring context, where these
 primitives produce tree-sitter-shaped rules. The loose dual-runtime
-`FieldLike` / `RuntimeRule` types stay codegen-internal — `grammar.sittir.ts` never
+`FieldLike` / `RuntimeRule` types stay codegen-internal — `grammar.smtree.ts` never
 sees them. One boundary cast per primitive asserts the authoring-context
 contract; runtime behaviour is unchanged.
 
 ### `prec` / `token` (`packages/codegen/src/dsl/dsl-authoring.ts`)
 
 Both are runtime-injected by `saveAndInjectDslGlobals` (see
-`dsl/evaluate.ts`) before an `grammar.sittir.ts` module graph is evaluated —
+`dsl/evaluate.ts`) before an `grammar.smtree.ts` module graph is evaluated —
 the same mechanism as `field` / `alias`'s underlying primitives. Unlike those
-two there is no sittir-owned `primitives/prec.ts` / `primitives/token.ts`
+two there is no semmetree-owned `primitives/prec.ts` / `primitives/token.ts`
 runtime, because tree-sitter's own `prec` / `token` need no override-specific
 placeholder behaviour. So this module re-types the SAME injected global rather
 than re-implementing it.
 
-`grammar.sittir.ts` imports these and thereby shadows the ambient `prec` / `token`
+`grammar.smtree.ts` imports these and thereby shadows the ambient `prec` / `token`
 declared in `authoring-globals.d.ts`, via ordinary lexical scoping. That
 sidesteps the fact that `const`-declared ambient globals don't merge as
 overloads across files the way `declare function` does. `seq` / `choice` /
@@ -2972,7 +2972,7 @@ optional(x): the core formula, with no empty-match folding. `flatten` (`compiler
  * interface is the grammar DSL's own constructor vocabulary — `seq(...)`,
  * `choice(...)`, `optional(x)`, `repeat(x)`, `field(name, x)`,
  * `alias(x, target)`, `token(x)` / `token.immediate(x)`, `prec(n, x)` /
- * `prec.left` / `prec.right` / `prec.dynamic`, plus sittir's `variant` /
+ * `prec.left` / `prec.right` / `prec.dynamic`, plus semmetree's `variant` /
  * `group` and the leaf constructors — with only the types changed: every
  * constructor takes and returns `Rule<P>` for one phase `P`.
  * `structuralBuilder` is `RuleBuilder<'evaluate'>` (what the DSL evaluates
@@ -3200,11 +3200,11 @@ only coerce their inputs before delegating here.
 ### `packages/codegen/src/dsl/authoring-globals.d.ts::module`
 
 ```text
-// Sittir-owned authoring type surface for grammar.sittir.ts.
+// Semmetree-owned authoring type surface for grammar.smtree.ts.
 //
 // These ambient `declare global` signatures type the tree-sitter-INJECTED DSL
-// globals (`seq`/`choice`/`field`/…) over the sittir-owned `AuthoringRule`
-// vocabulary (grammar-shapes rules + bare literals), so authoring in grammar.sittir.ts
+// globals (`seq`/`choice`/`field`/…) over the semmetree-owned `AuthoringRule`
+// vocabulary (grammar-shapes rules + bare literals), so authoring in grammar.smtree.ts
 // composes into the recursive rule types and gets IntelliSense.
 //
 // Why our own `AuthoringRule` and not tree-sitter's `RuleOrLiteral`: our rule
@@ -3213,9 +3213,9 @@ only coerce their inputs before delegating here.
 // over `AuthoringRule` lets our rules compose into each other (the mismatch that
 // otherwise breaks `seq(choice(...))`). These merge with tree-sitter's ambient
 // `declare function seq` as overloads; ours matches the grammar-shapes args.
-// Scoped to overrides via tsconfig.grammar-sittir.json; codegen internals untouched.
+// Scoped to overrides via tsconfig.grammar-smtree.json; codegen internals untouched.
 //
-// The declared set mirrors EXACTLY the runtime globals sittir injects
+// The declared set mirrors EXACTLY the runtime globals semmetree injects
 // (dsl/evaluate.ts saveAndInjectDslGlobals): grammar, seq, choice,
 // optional, repeat, repeat1, sym, string, field, token, prec, alias, blank.
 // Do not declare a global here without a runtime counterpart there — a
@@ -3238,7 +3238,7 @@ only coerce their inputs before delegating here.
 
 ### `packages/codegen/src/dsl/evaluate.ts::eof`
 
-The global `eof()` a grammar file calls. Under tree-sitter's CLI it is tree-sitter's own builder; under sittir's evaluate it is `evaluate.ts::eof`. Both give `{ type: 'EOF' }`.
+The global `eof()` a grammar file calls. Under tree-sitter's CLI it is tree-sitter's own builder; under semmetree's evaluate it is `evaluate.ts::eof`. Both give `{ type: 'EOF' }`.
 
 ### `packages/codegen/src/dsl/rule-walker.ts::module`
 
@@ -3296,7 +3296,7 @@ The global `eof()` a grammar file calls. Under tree-sitter's CLI it is tree-sitt
  * Deliberately minimal traversal: `type`, `name`, `value`, `named`,
  * `separator`, and children (`.members` or `.content`, whichever is present)
  * are the only fields read. DSL-layer rules are materialized by two
- * different runtimes (sittir's own `evaluate()`, tree-sitter's CLI) that
+ * different runtimes (semmetree's own `evaluate()`, tree-sitter's CLI) that
  * agree on these but aren't guaranteed to agree on every shape a field can
  * take, or on which extra bookkeeping fields get stamped onto a rule object
  * along the way — e.g. `.separator` is a plain string pre-lift and a
@@ -3344,7 +3344,7 @@ The tree-sitter version whose `dsl.js` call order the layer hook and wire's eval
 
 ### `packages/codegen/src/dsl/shared.ts::baseRulesOf`
 
-The rules a grammar object offers when it is used as a base: its `.rules`, through a `{ grammar }` wrapper or not. sittir's `grammar()` returns rules exactly as its DSL built them — canonicalization runs later, at the compile boundary — so enrich, wire and an extending `grammar()` read the same shapes under sittir's evaluation as under tree-sitter's.
+The rules a grammar object offers when it is used as a base: its `.rules`, through a `{ grammar }` wrapper or not. semmetree's `grammar()` returns rules exactly as its DSL built them — canonicalization runs later, at the compile boundary — so enrich, wire and an extending `grammar()` read the same shapes under semmetree's evaluation as under tree-sitter's.
 
 ### `packages/codegen/src/dsl/rule-transforms.ts::module`
 
@@ -3410,7 +3410,7 @@ The rules a grammar object offers when it is used as a base: its `.rules`, throu
  * is re-deriving something that belongs here.
  *
  * **Runtime-agnostic by design.** DSL-layer code runs under two runtimes
- * (sittir, tree-sitter CLI) that agree on UPPERCASE discriminants; enrich in
+ * (semmetree, tree-sitter CLI) that agree on UPPERCASE discriminants; enrich in
  * particular sees both. The list and group recognizers therefore type their
  * input as `RuntimeRule` and compare tags through `typeEq`, while the
  * terminality and phase-typed predicates take the `Rule` union directly.
@@ -3499,7 +3499,7 @@ How a whitespace member is defined: a string (its text), a choice over strings w
 
 ### `packages/codegen/src/dsl/whitespace.ts::WHITESPACE_MEMBERS`
 
-Every whitespace member sittir can mint, in the order `_layout` lists them: `_tight`, `_space`, `_tab`, `_newline`, `_blankline`, `_double_blankline`, `_indent`, `_dedent`, each with its `rule` (`MemberRule`). The text everything downstream sees is the rule's canonical text (`canonicalText`).
+Every whitespace member semmetree can mint, in the order `_layout` lists them: `_tight`, `_space`, `_tab`, `_newline`, `_blankline`, `_double_blankline`, `_indent`, `_dedent`, each with its `rule` (`MemberRule`). The text everything downstream sees is the rule's canonical text (`canonicalText`).
 
 ### `packages/codegen/src/dsl/whitespace.ts::whitespaceMemberRule`
 
@@ -3543,13 +3543,13 @@ What `inlinesAtReference` reads: one `SymbolSource`, the grammar's `inline:` nam
 
 ### `packages/codegen/src/dsl/rule-patterns.ts::inlinesAtReference`
 
-The one decision whether a reference to `name` is spliced (`inline: true`), meaning the referenced rule has no node of its own in sittir's model of the tree. It asks only the `SymbolSource`, so link's stamp (over the catalog) and any check over the evaluated rules (over the prediction) run the same predicate. It follows the parser: a parser-hidden kind splices and a visible one does not; the grammar's `inline:` array splices whatever the spelling; and a hidden terminal the model can represent (one with a rule body, or a visible external) keeps its own leaf kind, since the parser gives it a token of its own. A hidden external scanner token with neither (rust `_error_sentinel`, typescript `__error_recovery`, python `_indent`/`_dedent`) has no text to model, so a reference to it splices.
+The one decision whether a reference to `name` is spliced (`inline: true`), meaning the referenced rule has no node of its own in semmetree's model of the tree. It asks only the `SymbolSource`, so link's stamp (over the catalog) and any check over the evaluated rules (over the prediction) run the same predicate. It follows the parser: a parser-hidden kind splices and a visible one does not; the grammar's `inline:` array splices whatever the spelling; and a hidden terminal the model can represent (one with a rule body, or a visible external) keeps its own leaf kind, since the parser gives it a token of its own. A hidden external scanner token with neither (rust `_error_sentinel`, typescript `__error_recovery`, python `_indent`/`_dedent`) has no text to model, so a reference to it splices.
 
 Three structural boundaries override the parser fact, each derived from the rule, never from the name:
 
 - a supertype never splices, even when it is also in `inline:`: it is a dispatch over its members, and splicing it would leave its slot with no kind to dispatch on;
 - a rule that references itself (`isSelfReferencing`) never splices: splicing a cycle has no finite result, and tree-sitter keeps the recursion as nested hidden nodes (flattening a hidden left-recursive rule into a repeat, as tree-sitter does, is not modelled yet);
-- a hidden rule whose body is only anonymous tokens (`isLiteralChoiceContent`: one STRING, or a choice of STRINGs) stays a leaf kind. This is the one boundary that is not a parser fact: the parser splices such a nonterminal, but sittir models it as a leaf so its members keep their enum's identity and seams (`enumKind`).
+- a hidden rule whose body is only anonymous tokens (`isLiteralChoiceContent`: one STRING, or a choice of STRINGs) stays a leaf kind. This is the one boundary that is not a parser fact: the parser splices such a nonterminal, but semmetree models it as a leaf so its members keep their enum's identity and seams (`enumKind`).
 
 ### `packages/codegen/src/dsl/rule-patterns.ts::isSelfReferencing`
 
@@ -3877,10 +3877,10 @@ The owner and every hidden rule it reaches through hidden rules alone, stopping 
  * fielded under one name pair, or unfielded), where at least one arm's base field is a bare (non-alias-wrapped)
  * SYMBOL reference to THIS rule's own name whose name is
  * `isParserHiddenName` — the PARSER's own hiddenness rule (leading `_`),
- * not `RuleBase.hidden` (sittir's published-visibility fact, stamped by
+ * not `RuleBase.hidden` (semmetree's published-visibility fact, stamped by
  * link from the parser catalog): tree-sitter
  * flattens an occurrence of a symbol whenever THAT occurrence's name is
- * hidden, regardless of whether sittir later publishes the target rule as
+ * hidden, regardless of whether semmetree later publishes the target rule as
  * visible under an alias — an unaliased inner self-reference is still
  * flattened by the parser even when the rule it names is otherwise
  * published visibly elsewhere. Tree-sitter's LR table collapses the
@@ -3939,7 +3939,7 @@ A separated-list body in the form enrich's list-body stage gives it: the nested 
  * @internal — derive the element name a separated-list position exposes from
  * mint-time-visible facts ONLY (`type`/`name`/`members`/`content`), never the
  * per-pipeline decoration stamps (`id`/`metadata`) — the tree-sitter CLI
- * bundle and sittir's evaluate() must derive the SAME name for the same body.
+ * bundle and semmetree's evaluate() must derive the SAME name for the same body.
  * A single symbol (or choice-of-one, or FIELD wrapper) names the element; a
  * multi-arm choice or compound seq has no single name (`null` — the caller
  * falls back to the `elements` basis).
@@ -4344,16 +4344,16 @@ A literal-choice position is a string, a choice of them, or a symbol with no nod
 
 ```text
 /**
- * @sittir/codegen/dsl — sittir's DSL layer for override files.
+ * @semmetree/codegen/dsl — semmetree's DSL layer for override files.
  *
- * This is the stable import surface for `packages/<lang>/grammar.sittir.ts`.
+ * This is the stable import surface for `packages/<lang>/grammar.smtree.ts`.
  * Override files import from here:
  *
- *     import { edit, role, enrich, field, alias } from '@sittir/codegen/dsl'
+ *     import { edit, role, enrich, field, alias } from '@semmetree/codegen/dsl'
  *
  * Two categories of exports:
  *
- * **Pure sittir extensions** (no tree-sitter equivalent):
+ * **Pure semmetree extensions** (no tree-sitter equivalent):
  *   - `edit(previous, sets)` — applies `edits:`-entry sets to a rule
  *     inside a `rules:` callback (the authoring name of `transform`).
  *   - `role` — structural-whitespace annotation with per-grammar
@@ -4363,7 +4363,7 @@ A literal-choice position is a string, a choice of them, or a symbol with no nod
  *   - `wire(config)` — a layer's options half, whose `externals`
  *     callback runs the layer pass (`layer.ts::layerOptions`).
  *
- * **Sittir shadows of baseline tree-sitter DSL** (add one-arg shorthand;
+ * **Semmetree shadows of baseline tree-sitter DSL** (add one-arg shorthand;
  * two-arg calls delegate to the runtime-injected native):
  *   - `field(name)` — one-arg placeholder for `edit()` patches.
  *     Two-arg form delegates to the runtime's native `field()`.
@@ -4373,7 +4373,7 @@ A literal-choice position is a string, a choice of them, or a symbol with no nod
  * The remaining baseline tree-sitter DSL functions (`grammar`, `seq`,
  * `choice`, `optional`, `repeat`, `repeat1`, `token`, `prec`, `blank`)
  * are NOT exported from here — they're injected as globals by
- * `dsl/evaluate.ts` (sittir runtime) or by `tree-sitter` CLI
+ * `dsl/evaluate.ts` (semmetree runtime) or by `tree-sitter` CLI
  * (transpiled output), mirroring tree-sitter's own convention where
  * grammar.js files call `grammar(...)` without importing it.
  */
@@ -4513,10 +4513,10 @@ An override field is a patch's own content and is opaque to the clause hoist and
 
 ```text
 // Grammar-wide word-shape matcher (Camp A). `word`'s shape depends on
-// which runtime is evaluating us: under sittir's own `grammarFn` (the
+// which runtime is evaluating us: under semmetree's own `grammarFn` (the
 // globalThis.grammar shim — see dsl/evaluate.ts
 // saveAndInjectDslGlobals) it is already a resolved rule NAME (string |
-// null); but the emitted `.sittir/grammar.js` runs enrich() BEFORE
+// null); but the emitted `.smtree/grammar.js` runs enrich() BEFORE
 // tree-sitter's native `grammar()`, so there `word` is still the raw `$
 // => $.identifier` callback. Resolve the callback form with the same
 // symbol-shaped-proxy trick `extractGrammarSymbolNames` uses, so both paths
@@ -5362,7 +5362,7 @@ field labels instead of taking the minted `element` field.
 
 ```text
 // Both runtimes inject the symbol constructor under the SAME name `sym`
-// (sittir's `saveAndInjectDslGlobals` shadows tree-sitter's baseline `sym`).
+// (semmetree's `saveAndInjectDslGlobals` shadows tree-sitter's baseline `sym`).
 ```
 
 ### `packages/codegen/src/dsl/enrich.ts::SymbolTarget`
@@ -5497,7 +5497,7 @@ field labels instead of taking the minted `element` field.
 ### `packages/codegen/src/dsl/enrich.ts::tryPromoteOptionalNode`
 
 ```text
-// Peels an optional-shape node (sittir's own OPTIONAL wrapper, or
+// Peels an optional-shape node (semmetree's own OPTIONAL wrapper, or
 // tree-sitter's native CHOICE(X, BLANK) sugar for optional()) and attempts
 // keyword-prefix promotion on its inner content. `matched: false` means the
 // node isn't optional-shaped at all — caller should try other handling.
@@ -5512,7 +5512,7 @@ field labels instead of taking the minted `element` field.
 ```text
 // tree-sitter's native optional() is sugar for choice(rule, blank()) —
 // it never produces a distinct OPTIONAL wrapper, so a CHOICE(X, BLANK)
-// arriving here (as opposed to sittir's own optional(), which preserves
+// arriving here (as opposed to semmetree's own optional(), which preserves
 // OPTIONAL) IS an optional-shape and must be tried via optionalContentOf
 // before falling back to generic per-member CHOICE recursion below.
 ```
@@ -5552,7 +5552,7 @@ field labels instead of taking the minted `element` field.
 //   - optional(seq(field, field)) — seq has no string
 //   - optional(seq(symbol, …))   — seq has no field
 //
-// Handles both the sittir-shape `optional(seq(...))` and the tree-sitter-
+// Handles both the semmetree-shape `optional(seq(...))` and the tree-sitter-
 // normalized `CHOICE[seq, BLANK]` form (same descent as the existing
 // optionalContentOf helper).
 //
@@ -5728,7 +5728,7 @@ field labels instead of taking the minted `element` field.
 ```text
 // Descend through a precedence wrapper (PREC/PREC_LEFT/PREC_RIGHT/
 // PREC_DYNAMIC — tree-sitter's own dsl.js prec shape, now matched under
-// sittir's runtime too, see evaluate.ts's `prec`). Mint on the CONTENT,
+// semmetree's runtime too, see evaluate.ts's `prec`). Mint on the CONTENT,
 // then re-wrap the resulting alias/symbol-ref IN THE SAME PREC — not the
 // other way around. Tree-sitter's LR conflict resolution needs the
 // precedence visible AT THE CHOICE-ARM POSITION (where this alternative
@@ -5767,7 +5767,7 @@ field labels instead of taking the minted `element` field.
 ```text
 // Hidden-ness by NAME (`_` prefix — tree-sitter's own convention), NOT
 // the constructor-stamped `hidden` attribute: the stamp exists only
-// under sittir's runtime. Under tree-sitter's CLI runtime (the bundled
+// under semmetree's runtime. Under tree-sitter's CLI runtime (the bundled
 // grammar.js executing this same code), `sym()` produces no `hidden`
 // property, so a stamp-based check silently declines the mint on the
 // parser side while the IR side mints — the exact phantom-kind
@@ -5817,7 +5817,7 @@ field labels instead of taking the minted `element` field.
 // Complements (does not replace) the declared gate: covers undeclared
 // unions like `_expression_ending_with_block`. Shape-only test, so
 // both runtimes decline identically — the prec-transparency
-// divergence (sittir minted this arm, the CLI never saw it as a
+// divergence (semmetree minted this arm, the CLI never saw it as a
 // SYMBOL) cannot recur for this class.
 ```
 
@@ -5858,7 +5858,7 @@ Each enum rule it adds is recorded in `ruleOrigins` as a `field-enum` mint, owne
 // docs/archive/superpowers/specs/2026-07-30-kindid-invariant-restoration.md §1.
 // Mints a named hidden rule for each distinct field-enum member set directly
 // into the rules bag here, at enrich time, so BOTH runtimes (tree-sitter's
-// CLI and sittir's evaluate()) see the same name and tree-sitter issues it a
+// CLI and semmetree's evaluate()) see the same name and tree-sitter issues it a
 // real symbol.
 //
 // `dsl/evaluate.ts`'s post-pass version of this same mechanism is
@@ -5866,7 +5866,7 @@ Each enum rule it adds is recorded in `ruleOrigins` as a `field-enum` mint, owne
 // docs/archive/superpowers/specs/2026-07-30-kindid-invariant-restoration.md §1 calls
 // for the post-pass to become assertion-only; that follow-up hasn't landed
 // yet). Concretely: `enrich(base)` runs before `wire()` applies overrides
-// (see e.g. `packages/typescript/grammar.sittir.ts`), so a field-enum shape
+// (see e.g. `packages/typescript/grammar.smtree.ts`), so a field-enum shape
 // introduced only by an override is invisible to this pass and nothing
 // synthesizes it — a known, currently-unexercised coverage gap, not a
 // silently-caught case.
@@ -5911,7 +5911,7 @@ Each enum rule it adds is recorded in `ruleOrigins` as a `field-enum` mint, owne
 // Candidates are collected per key, then resolved to the lexicographically
 // smallest name — NOT first-registration-wins over `Object.entries`
 // iteration order, which is insertion-order-dependent and therefore not
-// guaranteed identical between sittir's own runtime and tree-sitter's CLI
+// guaranteed identical between semmetree's own runtime and tree-sitter's CLI
 // (the same live hazard `project_grammar_js_nondeterministic_reorder`
 // documents for python's `grammar.js`). A pick that depends on host
 // iteration order can choose DIFFERENT existing names under the two
@@ -6106,7 +6106,7 @@ The non-enumerable key under which enrich leaves its whitespace sidecar (`Enrich
 
 ### `packages/codegen/src/dsl/enrich.ts::stampWiredVariants`
 
-Labels the rules of a wired grammar that wire created or changed against `base` (the layout supertype excepted, which enrich mints after its own labelling) with `stampAutomaticVariants`, into the wire context's record. It is the same stamping enrich applies to a kind it mints, run on the arms a patch or `groups:` entry authored after enrich, so a later enrich pass finds those arms already labelled. It reads the grammar's supertypes, inline names, externals, extras and word the way enrich reads its base, so it works on either pipeline's `grammar()` result. The layer pass calls it when it completes a layer (`layer.ts::completeLayer`), so tree-sitter's `grammar.json` carries the labels the sittir side reads.
+Labels the rules of a wired grammar that wire created or changed against `base` (the layout supertype excepted, which enrich mints after its own labelling) with `stampAutomaticVariants`, into the wire context's record. It is the same stamping enrich applies to a kind it mints, run on the arms a patch or `groups:` entry authored after enrich, so a later enrich pass finds those arms already labelled. It reads the grammar's supertypes, inline names, externals, extras and word the way enrich reads its base, so it works on either pipeline's `grammar()` result. The layer pass calls it when it completes a layer (`layer.ts::completeLayer`), so tree-sitter's `grammar.json` carries the labels the semmetree side reads.
 
 ### `packages/codegen/src/dsl/enrich.ts::EnrichWhitespaceSidecar`
 
@@ -6118,7 +6118,7 @@ Reads the sidecar enrich left under `ENRICH_WHITESPACE_KEY`; a grammar enrich di
 
 ### `packages/codegen/src/dsl/wire/symbol-renames.ts::renameRule`
 
-Applies a rename map to every `SYMBOL` name and every `variantOf` arm owner in a value, however deep, following chains (`a` renamed to `b` renamed to `c` resolves to `c`). `wire()` runs it, at the end of its own assembly, over `reserved`; the list-shaped callbacks (`extras`, `externals`, `precedences`) go through `renameNameList`, since sittir's evaluate hands them base entries as bare names, reading the live rename map when the callback runs so it sees every rename registered while the rules evaluated. A rename registered by a `variant()` on an enrich-minted arm therefore reaches every reference, not only the rule bodies. A changed node is copied, never written: the copy is built from the original's property descriptors with the renamed values set in them, so a frozen input (the enriched base) copies cleanly.
+Applies a rename map to every `SYMBOL` name and every `variantOf` arm owner in a value, however deep, following chains (`a` renamed to `b` renamed to `c` resolves to `c`). `wire()` runs it, at the end of its own assembly, over `reserved`; the list-shaped callbacks (`extras`, `externals`, `precedences`) go through `renameNameList`, since semmetree's evaluate hands them base entries as bare names, reading the live rename map when the callback runs so it sees every rename registered while the rules evaluated. A rename registered by a `variant()` on an enrich-minted arm therefore reaches every reference, not only the rule bodies. A changed node is copied, never written: the copy is built from the original's property descriptors with the renamed values set in them, so a frozen input (the enriched base) copies cleanly.
 
 A `variantOf` annotation names a rule as well, so it follows the same map: when a `variant()` renames an enrich-minted parent whose arms were already stamped with that parent as owner, the arms' `variantOf` moves with it. Without that, a renamed nested token-form parent would keep arms owned by its minted name, and the flattened-parent derivation would reject them.
 
@@ -6128,7 +6128,7 @@ The same rename for the lists tree-sitter holds as names (`conflicts`, `inline`,
 
 ### `packages/codegen/src/dsl/enrich.ts::replaceExtras`
 
-A token-form parent that the grammar lists in `extras` is replaced there by its minted arms (`tokenFormArms`, read from the parent's final members after ordinals collapse), for an array of rules, an array of bare names (what sittir's evaluate holds) or a `$ => [...]` function alike. The arms are then renamed with everything else when `variant()` names them, so a grammar no longer restates its extras to swap a parent for its arms.
+A token-form parent that the grammar lists in `extras` is replaced there by its minted arms (`tokenFormArms`, read from the parent's final members after ordinals collapse), for an array of rules, an array of bare names (what semmetree's evaluate holds) or a `$ => [...]` function alike. The arms are then renamed with everything else when `variant()` names them, so a grammar no longer restates its extras to swap a parent for its arms.
 
 ### `packages/codegen/src/dsl/rule-transforms.ts::DistributeAliasCtx`
 
@@ -6151,7 +6151,7 @@ as it stands.
 
 A distributed alias that is itself a member of a choice splices its arms into that choice: a nested choice there
 would be lifted into an arm rule of its own, a visible kind the parser would then build. Runs in enrich, so
-tree-sitter's grammar and sittir's evaluate see the same arms. It is the only place distribution happens:
+tree-sitter's grammar and semmetree's evaluate see the same arms. It is the only place distribution happens:
 distributing earlier on one side only would hand the two enrich runs different shapes.
 ```
 
@@ -6194,7 +6194,7 @@ Whether a rule, under PREC and token wrappers, is only literal text: a STRING, o
 
 ### `packages/codegen/src/dsl/rule-transforms.ts::tokenBodyKey`
 
-The identity of a token body, compared the way tree-sitter compares tokens: the rule's JSON without the sittir-side `annotations`, `metadata`, `id` and `hidden` stamps. `mintInlineTextTokens` shares a minted rule among sites with one key, and `auxTokenKinds` finds the named rules tree-sitter folds onto one token.
+The identity of a token body, compared the way tree-sitter compares tokens: the rule's JSON without the semmetree-side `annotations`, `metadata`, `id` and `hidden` stamps. `mintInlineTextTokens` shares a minted rule among sites with one key, and `auxTokenKinds` finds the named rules tree-sitter folds onto one token.
 
 ### `packages/codegen/src/dsl/rule-transforms.ts::mintInlineTextTokens`
 
@@ -6435,7 +6435,7 @@ The one derivation of the kind catalog's rows from a symbol table and its gramma
 
 ### `packages/codegen/src/dsl/symbol-table.ts::ERROR_KIND_ROW`
 
-The catalog row for tree-sitter's builtin ERROR symbol (`ts_builtin_sym_error`), under `ERROR_KIND_NAME` at `ERROR_KIND_ID` from `@sittir/common/error-kind`. parser.c's symbol enum never lists it, since tree-sitter issues it and no grammar declares it, so `kindTableOfSymbolTable` adds it to every table. The TS and Rust kind tables then carry it for every grammar, and a read tree holding an ERROR stays within the ids its native nodes decode. The row is named, visible and neither an alias nor aux, which is how the parser shows an ERROR node.
+The catalog row for tree-sitter's builtin ERROR symbol (`ts_builtin_sym_error`), under `ERROR_KIND_NAME` at `ERROR_KIND_ID` from `@semmetree/common/error-kind`. parser.c's symbol enum never lists it, since tree-sitter issues it and no grammar declares it, so `kindTableOfSymbolTable` adds it to every table. The TS and Rust kind tables then carry it for every grammar, and a read tree holding an ERROR stays within the ids its native nodes decode. The row is named, visible and neither an alias nor aux, which is how the parser shows an ERROR node.
 
 ### `packages/codegen/src/dsl/symbol-table.ts::literalRuleValue`
 
@@ -6467,7 +6467,7 @@ The lexical precedence of every rule, external and alias display in the compiled
 3. fixed text before a pattern (`isFixedTextRule`) — tree-sitter prefers a string match over a regex match of the same length;
 4. position — the index in `externals` or `rules`.
 
-A sittir mint (a `SYMBOL` stamped `metadata.symbolSource: 'group-lift'`) takes its source rule's position followed by its arm order within that rule, so it ranks where its text was declared. A named `ALIAS` display that is not itself a rule takes its storage symbol's key, since the lexer matches the storage token. Ties at the key are broken by name so the order is deterministic.
+A semmetree mint (a `SYMBOL` stamped `metadata.symbolSource: 'group-lift'`) takes its source rule's position followed by its arm order within that rule, so it ranks where its text was declared. A named `ALIAS` display that is not itself a rule takes its storage symbol's key, since the lexer matches the storage token. Ties at the key are broken by name so the order is deterministic.
 
 ### `packages/codegen/src/dsl/symbol-table.ts::GrammarJsonRule`
 
@@ -6704,7 +6704,7 @@ The one reader of a grammar's declared reserved wordsets. For the named wordset 
 
 ### `packages/codegen/src/dsl/symbol-table.ts::parserHiddenOf`
 
-Whether a kind is hidden in the parser: its catalog row's `hidden` fact (never for an alias row). The leading-underscore spelling decides only for a name with no catalog row: a phantom kind (a sittir mint with no parser symbol, held to the phantom-kind ceilings) or an `inline:` entry, which the parser never gives a symbol. A name the catalog owns never reaches that fallback (`findOwnKindEntry` throws instead).
+Whether a kind is hidden in the parser: its catalog row's `hidden` fact (never for an alias row). The leading-underscore spelling decides only for a name with no catalog row: a phantom kind (a semmetree mint with no parser symbol, held to the phantom-kind ceilings) or an `inline:` entry, which the parser never gives a symbol. A name the catalog owns never reaches that fallback (`findOwnKindEntry` throws instead).
 
 ### `packages/codegen/src/dsl/symbol-table.ts::isParserHiddenKind`
 
@@ -6842,7 +6842,7 @@ Adds metadata to an interned rule: merged into an existing non-token `META`, oth
 
 ### `packages/codegen/src/dsl/symbol-table.ts::internRule`
 
-Interns one evaluated rule the way tree-sitter's grammar preparation does, resolving each reference to its symbol key. A sittir-only rule type (`SUPERTYPE`, `INDENT`, `DEDENT`, `NEWLINE`) has no parser symbol and throws. An `OPTIONAL` is interned as a choice with a blank. The evaluated grammar it reads holds none, since `optional` builds that choice; the case stays because the switch is exhaustive over the evaluate phase, which keeps `OPTIONAL` for the canonical IR.
+Interns one evaluated rule the way tree-sitter's grammar preparation does, resolving each reference to its symbol key. A semmetree-only rule type (`SUPERTYPE`, `INDENT`, `DEDENT`, `NEWLINE`) has no parser symbol and throws. An `OPTIONAL` is interned as a choice with a blank. The evaluated grammar it reads holds none, since `optional` builds that choice; the case stays because the switch is exhaustive over the evaluate phase, which keeps `OPTIONAL` for the canonical IR.
 
 ### `packages/codegen/src/dsl/symbol-table.ts::TokenExtractor`
 
@@ -6968,7 +6968,7 @@ layer's inherited records pass through `rewriteInherited`, and its own merge ove
 
 ### `packages/codegen/src/dsl/layer-record.ts::LayerRecord`
 
-The one record a completed layer hands the layer above, on its result's start rule: its `depth` (1 for `grammar.sittir.ts`, one more per layer above), the `upstream` grammar (`GrammarJson`) its derivation records stay keyed to, the base the first layer edits (`firstLayerBase`), whether the layer is `generated`, its `fixpoint` (`LayerFixpoint`: enrich's checked run over the layer's result with its three sidecars, which the layer above takes as its base, and the check's diagnostics), run once when first asked, the conflict `resolutions` (the file the first layer gave), the dead enrich mints, the text tokens, the lift names, the effect log, the records (`mergedRecords`), where each layer's render bodies go among the rules (`SynthesizedRules`), the top layer's automatic-variant record (`automatic-variants.ts::AutomaticVariants`), the stage bases (`StageBases`), the projections (`verbs/effects.ts::Provenance`; on layer 1 only its own copies' `splitFrom`, with no binding effects), the conflict-derivation records (`wire/derivation-records.ts::DerivationRecords`) and the diagnostics the passes recorded (`layer-not-enrich-fixpoint`, `edit-site-missing`), which `evaluate` hands the compile gate. JSON never carries it.
+The one record a completed layer hands the layer above, on its result's start rule: its `depth` (1 for `grammar.smtree.ts`, one more per layer above), the `upstream` grammar (`GrammarJson`) its derivation records stay keyed to, the base the first layer edits (`firstLayerBase`), whether the layer is `generated`, its `fixpoint` (`LayerFixpoint`: enrich's checked run over the layer's result with its three sidecars, which the layer above takes as its base, and the check's diagnostics), run once when first asked, the conflict `resolutions` (the file the first layer gave), the dead enrich mints, the text tokens, the lift names, the effect log, the records (`mergedRecords`), where each layer's render bodies go among the rules (`SynthesizedRules`), the top layer's automatic-variant record (`automatic-variants.ts::AutomaticVariants`), the stage bases (`StageBases`), the projections (`verbs/effects.ts::Provenance`; on layer 1 only its own copies' `splitFrom`, with no binding effects), the conflict-derivation records (`wire/derivation-records.ts::DerivationRecords`) and the diagnostics the passes recorded (`layer-not-enrich-fixpoint`, `edit-site-missing`), which `evaluate` hands the compile gate. JSON never carries it.
 
 ### `packages/codegen/src/dsl/layer-record.ts::SynthesizedRules`
 
@@ -7248,9 +7248,9 @@ The conflict sets the `conflicts` callback returns. The first layer's are its se
 
 ### `packages/codegen/src/dsl/layer.ts::completeLayer`
 
-Completion, in order. The layer's lists, its conflict sets among them, are renamed by its renames (`verbs/rename.ts::renamedLists`, as `LAYER_LIST_RENAMES` says), and so are the enrich text tokens. Reachability (`reachableRuleNames`) is decided next, and the layer's projections drop the split of every copy it reaches whose source is a rule it no longer reaches (`withoutDeadSources`), so that copy is its own base (`automatic-variants.ts::copyBaseOf`). Automatic variants are then stamped over the layer's grammar view, with the supertype and inline lists the verbs' copies joined and each copy labelled through its base, so a label never names a rule the grammar drops. Enrich mints that nothing reaches (`wire/dead-mints.ts::deadEnrichMints`) are blanked, and `inline` and `supertypes` leave them out. The dead set covers every way a mint dies without tracking any one of them: a lift renamed onto an authored variant, a lift whose owner the grammar re-authors, a lift left behind by a body rewrite. Each dead rule's entry is reassigned to the runtime's own `blank()` and no rule object is changed; the blank carries, as its `emptyChoices` annotation (`annotations.ts::withEmptyChoices`), the empty choices the blanking erases (`blankedEmptyChoices`), so a body another rule shares is untouched, and reassigning an existing key keeps the key order, which fixes parser symbol ids. tree-sitter's generate drops the unreachable blank rule, `transpile/prune-grammar-json.ts::pruneOrphanedPlaceholderRules` removes it from grammar.json, and the canonical prune removes it from sittir's grammar. The record's dead mints, the layer's own and the inherited ones this layer still does not reach, become `orphanedSyntheticGroups`: one reachability (`reachableRuleNames`) decides both, so a name a lower layer left dead and this layer reaches again is live, and every record it owns is raised. Reachability starts from the extras, externals and `word` as the layer renamed them, a list the layer leaves out being its base's, so a rule a renamed extra reaches is live. The layer's result (`layerResult`), its bodies and lists as the runtime takes them, is checked against enrich (`enrichFixpoint`) with the display families every effect so far declares, the inherited ones and the layer's own. The check is the record's `fixpoint`, run at most once. Every layer is checked where it is produced: an authored layer runs it at completion and records its diagnostic, while a generated layer (`LayerConfig`'s `generated`) runs it only when asked, by the layer above taking its base or by its producer (`dsl/evaluate.ts::generatedLayerDiagnostics`). The layer's result is taken here, so a later run checks the layer as it completed. No layer checks its base again. The record is built: depth, upstream, whether the layer is generated, the fixpoint check, resolutions, dead mints, text tokens, lift names, effects, the records (`layer-record.ts::mergedRecords`: the ones its base's record carries, rewritten through the effects (`rewriteInherited`), under the layer's own (`ownRecordsOf`), which take the `groups:` entries that nothing in the final rules references (`wire/wire.ts::unmatchedGroupPatterns`)), where the layer's render bodies go (`layer-record.ts::synthesizedOf`, after the rules the runtime holds once the layer's bodies join its base's), wire's automatic-variant record, the stage bases, the projections, derivation records and diagnostics. A layer that inherits a record projects its effects (`provenanceOf`, over the rules before dead mints are blanked) after the ones it inherits (`appendProvenance`); layer 1 projects only its own copies' `splitFrom`, with no binding effects. The record rides on the start rule's body (`withLayerRecord`), normalized for it.
+Completion, in order. The layer's lists, its conflict sets among them, are renamed by its renames (`verbs/rename.ts::renamedLists`, as `LAYER_LIST_RENAMES` says), and so are the enrich text tokens. Reachability (`reachableRuleNames`) is decided next, and the layer's projections drop the split of every copy it reaches whose source is a rule it no longer reaches (`withoutDeadSources`), so that copy is its own base (`automatic-variants.ts::copyBaseOf`). Automatic variants are then stamped over the layer's grammar view, with the supertype and inline lists the verbs' copies joined and each copy labelled through its base, so a label never names a rule the grammar drops. Enrich mints that nothing reaches (`wire/dead-mints.ts::deadEnrichMints`) are blanked, and `inline` and `supertypes` leave them out. The dead set covers every way a mint dies without tracking any one of them: a lift renamed onto an authored variant, a lift whose owner the grammar re-authors, a lift left behind by a body rewrite. Each dead rule's entry is reassigned to the runtime's own `blank()` and no rule object is changed; the blank carries, as its `emptyChoices` annotation (`annotations.ts::withEmptyChoices`), the empty choices the blanking erases (`blankedEmptyChoices`), so a body another rule shares is untouched, and reassigning an existing key keeps the key order, which fixes parser symbol ids. tree-sitter's generate drops the unreachable blank rule, `transpile/prune-grammar-json.ts::pruneOrphanedPlaceholderRules` removes it from grammar.json, and the canonical prune removes it from semmetree's grammar. The record's dead mints, the layer's own and the inherited ones this layer still does not reach, become `orphanedSyntheticGroups`: one reachability (`reachableRuleNames`) decides both, so a name a lower layer left dead and this layer reaches again is live, and every record it owns is raised. Reachability starts from the extras, externals and `word` as the layer renamed them, a list the layer leaves out being its base's, so a rule a renamed extra reaches is live. The layer's result (`layerResult`), its bodies and lists as the runtime takes them, is checked against enrich (`enrichFixpoint`) with the display families every effect so far declares, the inherited ones and the layer's own. The check is the record's `fixpoint`, run at most once. Every layer is checked where it is produced: an authored layer runs it at completion and records its diagnostic, while a generated layer (`LayerConfig`'s `generated`) runs it only when asked, by the layer above taking its base or by its producer (`dsl/evaluate.ts::generatedLayerDiagnostics`). The layer's result is taken here, so a later run checks the layer as it completed. No layer checks its base again. The record is built: depth, upstream, whether the layer is generated, the fixpoint check, resolutions, dead mints, text tokens, lift names, effects, the records (`layer-record.ts::mergedRecords`: the ones its base's record carries, rewritten through the effects (`rewriteInherited`), under the layer's own (`ownRecordsOf`), which take the `groups:` entries that nothing in the final rules references (`wire/wire.ts::unmatchedGroupPatterns`)), where the layer's render bodies go (`layer-record.ts::synthesizedOf`, after the rules the runtime holds once the layer's bodies join its base's), wire's automatic-variant record, the stage bases, the projections, derivation records and diagnostics. A layer that inherits a record projects its effects (`provenanceOf`, over the rules before dead mints are blanked) after the ones it inherits (`appendProvenance`); layer 1 projects only its own copies' `splitFrom`, with no binding effects. The record rides on the start rule's body (`withLayerRecord`), normalized for it.
 
-Each other body is returned as its callback returned it unless the pass replaced it: an object body as the pass left it, a dead mint as `blank()`, a kind a rename vacated as the blank the rename left (`verbs/rename.ts::vacatedNames`), and a string or RegExp as written, for the runtime to normalize, because the runtimes normalize a RegExp differently (sittir's `PATTERN` drops its flags). The rules the verbs created follow every body wire evaluated, in creation order, so the runtime appends them last.
+Each other body is returned as its callback returned it unless the pass replaced it: an object body as the pass left it, a dead mint as `blank()`, a kind a rename vacated as the blank the rename left (`verbs/rename.ts::vacatedNames`), and a string or RegExp as written, for the runtime to normalize, because the runtimes normalize a RegExp differently (semmetree's `PATTERN` drops its flags). The rules the verbs created follow every body wire evaluated, in creation order, so the runtime appends them last.
 
 ### `packages/codegen/src/dsl/layer.ts::ownRecordsOf`
 
@@ -7310,7 +7310,7 @@ The resolutions a grammar's layer 1 passes to `wire`: the base section and the `
 
 ### `packages/codegen/src/dsl/conflict-resolutions.ts::CONFLICT_RESOLUTIONS_FILE`
 
-The file name under a package's `.sittir/` that holds the derived resolutions, and that every `grammar.sittir.ts` imports as `./.sittir/resolutions.json`.
+The file name under a package's `.smtree/` that holds the derived resolutions, and that every `grammar.smtree.ts` imports as `./.smtree/resolutions.json`.
 
 ### `packages/codegen/src/dsl/conflict-resolutions.ts::EMPTY_CONFLICT_RESOLUTIONS`
 
@@ -7350,7 +7350,7 @@ Simplify-stage reading: a field is the `fieldName` stamp on the node itself, and
 
 ### `packages/codegen/src/dsl/choice-arm-partition.ts::dslArmStage`
 
-DSL-stage reading: a field is a `FIELD` wrapper whose body is its content, slot-ness is `isNonterminalRuleType` (a `SYMBOL`/`ALIAS` reference), and `PREC*` and optional wrappers are transparent. An optional is read through `optionalContentOf`, so tree-sitter's `CHOICE(x, BLANK)` and sittir's `OPTIONAL(x)` classify alike and the two pipelines mint the same kinds.
+DSL-stage reading: a field is a `FIELD` wrapper whose body is its content, slot-ness is `isNonterminalRuleType` (a `SYMBOL`/`ALIAS` reference), and `PREC*` and optional wrappers are transparent. An optional is read through `optionalContentOf`, so tree-sitter's `CHOICE(x, BLANK)` and semmetree's `OPTIONAL(x)` classify alike and the two pipelines mint the same kinds.
 
 ### `packages/codegen/src/dsl/choice-arm-partition.ts::carriesNamedField`
 
@@ -7480,7 +7480,7 @@ Whether an unlabelled arm can join a choice's union slot. At the DSL stage it is
 
 #### body
 
-A `BLANK` is never a slot. Tree-sitter's DSL spells an optional as `CHOICE(x, BLANK)`, so a rule read at the DSL stage under tree-sitter's run carries blanks that sittir's own rule union does not name.
+A `BLANK` is never a slot. Tree-sitter's DSL spells an optional as `CHOICE(x, BLANK)`, so a rule read at the DSL stage under tree-sitter's run carries blanks that semmetree's own rule union does not name.
 
 ### `packages/codegen/src/dsl/symbol-table.ts::generatedFieldIds`
 
@@ -7694,7 +7694,7 @@ as given; `repeat1(repeat1(x))` collapses at the compile boundary
  *
  * Tree-sitter's grammar.js API accepts plain JS strings wherever string
  * rules are needed (e.g. `seq('(', $._expr, ')')`) AND also provides an
- * explicit `string(value)` form. Sittir's `normalize()` already handles
+ * explicit `string(value)` form. Semmetree's `normalize()` already handles
  * both: bare strings normalize to `{ type: 'STRING', value }`.
  *
  * This explicit form is injected as a DSL global so that `renderAs`
@@ -7982,7 +7982,7 @@ as given; `repeat1(repeat1(x))` collapses at the compile boundary
 
 ```text
 /**
- * Run the grammar's DSL a second time, sittir-side, and return the
+ * Run the grammar's DSL a second time, semmetree-side, and return the
  * `RawGrammar`: `evaluateDsl`'s grammar, canonicalized at the compile
  * boundary (`canonicalGrammar`). The bundled grammar is written against tree-sitter's global
  * DSL, so for the duration of one call the DSL functions are installed on
@@ -8114,7 +8114,7 @@ Each `reserved` wordset callback runs like the list callbacks, with a fresh `$` 
 
 ```text
 /**
- * Evaluate a grammar.js (or grammar.sittir.ts) file and return a RawGrammar.
+ * Evaluate a grammar.js (or grammar.smtree.ts) file and return a RawGrammar.
  *
  * Injects DSL functions as globals, then imports the module. Evaluate has
  * no parser catalog, so it stamps no `hidden` or `inline` fact; link stamps
@@ -8143,8 +8143,8 @@ which one fails; this is the only place `globalThis` is touched.
  * @returns A snapshot of the globals that were overwritten, keyed by name.
  * @remarks
  * Only tree-sitter baseline DSL shadows are injected as globals.
- * Sittir extensions (transform/insert/replace/role/enrich) are explicitly
- * imported from `@sittir/codegen/dsl` by override files and must not be
+ * Semmetree extensions (transform/insert/replace/role/enrich) are explicitly
+ * imported from `@semmetree/codegen/dsl` by override files and must not be
  * injected here.
  * @remarks
  * `globalThis` is typed as `typeof globalThis`, which doesn't include
@@ -8155,7 +8155,7 @@ which one fails; this is the only place `globalThis` is touched.
 
 ### `packages/codegen/src/dsl/evaluate.ts::evaluateDsl`
 
-Runs the grammar's DSL sittir-side and returns the `EvaluatedGrammar`: every
+Runs the grammar's DSL semmetree-side and returns the `EvaluatedGrammar`: every
 rule exactly as the DSL built it, the shape tree-sitter builds from the same
 source (`dsl-shape-fidelity.test.ts` holds each grammar to its shipped
 `grammar.json` under `rulesEqual`). `evaluate` is this plus the compile
@@ -8185,7 +8185,7 @@ A grammar with a layer's records: each record becomes the grammar key of the sam
 them place them (`withSynthesizedRules`). A body enters under its storage name, which for a visible external is the
 hidden name: the visible name is parse identity only, carried by the alias each reference takes, and a rule under
 the visible name would be a second node on the same type name. A body replaces a rule of the same name in place.
-`evaluateSynthesized` names these rules. They are sittir's alone: the external scanner produces the symbols, so
+`evaluateSynthesized` names these rules. They are semmetree's alone: the external scanner produces the symbols, so
 tree-sitter's grammar never holds them, and the runtime's `grammar()` never sees them.
 
 ### `packages/codegen/src/dsl/evaluate.ts::withSynthesizedRules`
@@ -8236,7 +8236,7 @@ The file a grammar package evaluates: its top layer (`grammars.ts::topLayerPath`
 
 ### `packages/codegen/src/dsl/resolve-grammar.ts::PackageSourceOptions`
 
-`base`: evaluate the upstream `grammar.js`. `unbound`: evaluate layer 1, `grammar.sittir.ts`, rather than the top layer.
+`base`: evaluate the upstream `grammar.js`. `unbound`: evaluate layer 1, `grammar.smtree.ts`, rather than the top layer.
 
 ### `packages/codegen/src/dsl/evaluate-package.ts::evaluatePackage`
 
@@ -8252,7 +8252,7 @@ The options of a package evaluation: the entry it reads (`resolve-grammar.ts::Pa
 
 ### `packages/codegen/src/dsl/evaluate-package.ts::readsGrammarBindings`
 
-Whether evaluating the package with these options reads its grammar bindings: exactly when the evaluation is not `unbound` and its entry (`resolve-grammar.ts::packageSourceEntry`, the one `evaluatePackage` evaluates) is the package's top layer (`grammars.ts::layerPath`): its `grammar.bindings.ts`, or its `grammar.sittir.ts` when it commits none, so a missing bindings module is checked and refused rather than skipped. Layer 1 (`unbound`) and the upstream grammar (`base`, or a package with no grammar entry) read no grammar bindings. `compileGrammar` checks the grammar bindings for freshness exactly when it holds.
+Whether evaluating the package with these options reads its grammar bindings: exactly when the evaluation is not `unbound` and its entry (`resolve-grammar.ts::packageSourceEntry`, the one `evaluatePackage` evaluates) is the package's top layer (`grammars.ts::layerPath`): its `grammar.bindings.ts`, or its `grammar.smtree.ts` when it commits none, so a missing bindings module is checked and refused rather than skipped. Layer 1 (`unbound`) and the upstream grammar (`base`, or a package with no grammar entry) read no grammar bindings. `compileGrammar` checks the grammar bindings for freshness exactly when it holds.
 
 ### `packages/codegen/src/dsl/resolve-grammar.ts::resolveGrammarJsPath`
 
@@ -8342,7 +8342,7 @@ The context of one `grammarFn` call: the options, the base's rules and grammar, 
  * dsl/evaluate.ts — Evaluate phase.
  *
  * Executes grammar.js DSL and produces a RawGrammar.
- * When grammar.sittir.ts exists, it uses tree-sitter's native grammar(base, { rules })
+ * When grammar.smtree.ts exists, it uses tree-sitter's native grammar(base, { rules })
  * extension mechanism — each rule fn receives ($, original).
  */
 ```
@@ -8382,8 +8382,8 @@ The symbol an undefined-symbol `ReferenceError` carries as `.symbol`, which `ali
 // ---------------------------------------------------------------------------
 // Override primitives — transform/insert/replace/role have moved to
 // packages/codegen/src/dsl/. Override files import them explicitly
-// from '@sittir/codegen/dsl'. They are no longer injected as globals
-// here because they are sittir extensions, not tree-sitter baseline.
+// from '@semmetree/codegen/dsl'. They are no longer injected as globals
+// here because they are semmetree extensions, not tree-sitter baseline.
 // ---------------------------------------------------------------------------
 ```
 
@@ -8467,7 +8467,7 @@ It is the counterpart of `dsl.js`'s `grammar()` over evaluate's rule types. It e
 base's rules (`evaluateRuleFunctions`) and the list callbacks (`evaluateMetadataCallbacks`), inherits the lists the
 options do not declare (`inheritBaseGrammarMetadata`), and records the result. It reads no wire context and merges no
 record of its base: what crosses layers rides on the layer record, which `evaluatedGrammarOf` reads. So a layer above
-receives the same base in both runtimes. Its `evaluateSynthesized` is empty: only a layer record names rules sittir
+receives the same base in both runtimes. Its `evaluateSynthesized` is empty: only a layer record names rules semmetree
 adds.
 
 ### `packages/codegen/src/dsl/evaluate.ts::appendCallbackMetadataNames`
@@ -8488,7 +8488,7 @@ adds.
 // passes as `previous` to `supertypes`, `inline` and each `conflicts` group.
 // Wired callbacks match SYMBOL entries only (inline removals, symbol renames,
 // existing-name dedupe); bare strings would leave those steps inert on the
-// sittir side and its inline and conflicts would diverge from grammar.json.
+// semmetree side and its inline and conflicts would diverge from grammar.json.
 ```
 
 ### `packages/codegen/src/dsl/resolve-grammar.ts::module`
@@ -9211,7 +9211,7 @@ Whether a rule is a `CHOICE` with no members. tree-sitter reads one as matching 
 
 ### `packages/codegen/src/dsl/rule-patterns.ts::ruleOf`
 
-The rule a rule-body value stands for, as tree-sitter's `dsl.js` normalizes it: a string is a `STRING`, a RegExp a `PATTERN` with its source as the value and its flags kept when it has any, a rule object passes through, and a `ReferenceError` (a reference to a name the grammar lacks) is thrown again. `undefined` or `null` throws, naming the rule when `name` is given, and anything else throws `Invalid rule`. Every place sittir turns an authored value into a rule goes through it: evaluate's builders and metadata lists, the layer's rule bodies, `ruleListEntryOf` and `normalizeMember`. So a RegExp reads the same in both runtimes, flags included.
+The rule a rule-body value stands for, as tree-sitter's `dsl.js` normalizes it: a string is a `STRING`, a RegExp a `PATTERN` with its source as the value and its flags kept when it has any, a rule object passes through, and a `ReferenceError` (a reference to a name the grammar lacks) is thrown again. `undefined` or `null` throws, naming the rule when `name` is given, and anything else throws `Invalid rule`. Every place semmetree turns an authored value into a rule goes through it: evaluate's builders and metadata lists, the layer's rule bodies, `ruleListEntryOf` and `normalizeMember`. So a RegExp reads the same in both runtimes, flags included.
 
 ### `packages/codegen/src/dsl/rule-patterns.ts::optionalStepOf`
 

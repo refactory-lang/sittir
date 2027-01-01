@@ -4,7 +4,7 @@
  * the kind's affixes, a built node is not text, and the strict builder namespace holds
  * the same builder.
  *
- * Compile-time only: `pnpm --filter @sittir/typescript type-check`.
+ * Compile-time only: `pnpm --filter @semmetree/typescript type-check`.
  */
 
 import { ir } from '../src/ir.ts';

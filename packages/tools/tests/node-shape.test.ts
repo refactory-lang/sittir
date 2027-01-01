@@ -1,8 +1,8 @@
 import v8 from 'node:v8';
 import { describe, expect, it } from 'vitest';
-import { sharedEngine } from '@sittir/common/testing';
-import { createEngine } from '@sittir/common';
-import { coordinateOf, isStorageKey, PLAIN_KINDS, toNodeData, treeTokenOf } from '@sittir/common/utils';
+import { sharedEngine } from '@semmetree/common/testing';
+import { createEngine } from '@semmetree/common';
+import { coordinateOf, isStorageKey, PLAIN_KINDS, toNodeData, treeTokenOf } from '@semmetree/common/utils';
 import rust from '../../rust/src/index.ts';
 import typescript from '../../typescript/src/index.ts';
 import python from '../../python/src/index.ts';
@@ -23,7 +23,6 @@ const objects = {
 	ts: await sharedEngine(() => createEngine(typescript, { nodeStorage: 'object' })),
 	py: await sharedEngine(() => createEngine(python, { nodeStorage: 'object' }))
 };
-const { identifier: buildIdentifier } = await (await rust.load()).namespaces.default();
 const rustSlots = await loadSlotAccessorOf('rust');
 
 const parsedMatchBlock = (rs: typeof objects.rs) => {
@@ -122,21 +121,7 @@ describe.skipIf(!onV8).each(Object.entries(classes))('a built node keeps fast pr
 	}
 });
 
-describe('a built node without an engine', () => {
-	it('has no engine and refuses to render', () => {
-		const node = buildIdentifier('x');
-		expect(() => node.$render()).toThrow('node has no engine');
-		expect(() => node.toString()).toThrow('node has no engine');
-		expect('$trivia' in node).toBe(false);
-		expect((node as unknown as { $engine(): unknown }).$engine()).toBeUndefined();
-	});
-});
-
-describe.skipIf(!onV8)('a built node without an engine, or with trivia, keeps fast properties', () => {
-	it('has no engine, as one shape', () => {
-		expect(fastCount(() => buildIdentifier('x'))).toBe(COUNT);
-	});
-
+describe.skipIf(!onV8)('a built node with trivia keeps fast properties', () => {
 	it('a placed leaf that gets trivia attached stays fast', () => {
 		const comment = rs.build.comment(' c');
 		expect(

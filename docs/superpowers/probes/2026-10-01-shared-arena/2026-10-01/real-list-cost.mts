@@ -3,7 +3,7 @@ import v8 from 'node:v8';
 import { performance } from 'node:perf_hooks';
 v8.setFlagsFromString('--allow-natives-syntax');
 const fast = new Function('o', 'return %HasFastProperties(o)') as (o: object) => boolean;
-const WT = process.env.SITTIR_ROOT ?? process.cwd();
+const WT = process.env.SMTREE_ROOT ?? process.cwd();
 process.env.NODE_ENV ??= 'production';
 const { createEngine } = (await import(`${WT}/packages/common/src/index.ts`)) as { createEngine: (l: unknown, o?: unknown) => Promise<any> };
 const language = ((await import(`${WT}/packages/rust/src/index.ts`)) as { default: unknown }).default;

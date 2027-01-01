@@ -1,8 +1,8 @@
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { addressOf, cellFormatOf, nativeEngineOf } from '@sittir/common/engine';
-import { recordOf, treeOf } from '@sittir/common/utils';
+import { addressOf, cellFormatOf, nativeEngineOf } from '@semmetree/common/engine';
+import { recordOf, treeOf } from '@semmetree/common/utils';
 import { sideEntryOf } from '../../common/src/built-arena.ts';
 import { arenaRefOf, siteOf } from '../../common/src/built-ref.ts';
 import { writeTrivia } from '../../common/src/sides.ts';
@@ -292,7 +292,7 @@ describe('a built arena rendered natively', () => {
 		const out = execFileSync(process.execPath, ['--expose-gc', '--import', 'tsx', fixture], {
 			cwd: fileURLToPath(new URL('..', import.meta.url)),
 			encoding: 'utf8',
-			env: { ...process.env, SITTIR_BACKEND: 'native' }
+			env: { ...process.env, SMTREE_BACKEND: 'native' }
 		});
 		expect(JSON.parse(out.trim().split('\n').at(-1) ?? '')).toEqual({ before: '/* its builder */ x;', after: '/* its builder */ x;' });
 	}, 60_000);

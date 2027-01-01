@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { callValue, dottedValue, memberValue, stringValue } from '@sittir/codegen/value-expression';
+import { callValue, dottedValue, memberValue, stringValue } from '@semmetree/codegen/value-expression';
 import {
 	Printed,
 	printingFactoryMap,

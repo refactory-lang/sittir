@@ -1,5 +1,5 @@
 // A measurement copy of the grammar-bindings derivation, kept runnable as the record of how the binding was measured. Production
-// writes packages/<grammar>/grammar.bindings.ts through `sittir tool bindings-inventory --write`
+// writes packages/<grammar>/grammar.bindings.ts through `semmetree tool bindings-inventory --write`
 // (packages/codegen/src/bindings/grammar-bindings.ts); this script never writes there.
 // Derives grammar bindings from the grammar's bindings.scm against its base grammar and prints every claim and member
 // route it does not turn into a grammar change, with the reason.

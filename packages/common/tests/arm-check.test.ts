@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { armsAfter } from '@sittir/model/arms';
+import { armsAfter } from '@semmetree/model/arms';
 import { fillsSlot } from '../src/arm-check.ts';
 import { wholeOr } from '../src/utils.ts';
 import { factoryNode } from './support/factory-node.ts';

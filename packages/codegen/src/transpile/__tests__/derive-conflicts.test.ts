@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { draftOf, sourceChain } from '../../dsl/conflict-resolutions.ts';
-import { type DerivedResolution, type ResolutionSection } from '@sittir/model/conflict-resolutions';
+import { type DerivedResolution, type ResolutionSection } from '@semmetree/model/conflict-resolutions';
 import {
 	chooseResolution,
 	deriveConflictResolutions,

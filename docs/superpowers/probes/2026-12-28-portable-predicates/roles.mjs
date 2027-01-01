@@ -58,7 +58,7 @@ for (const grammar of grammars) {
   const load = file => import(pathToFileURL(join(dir, 'dist', file)).href);
   const { queryPaths } = await load('portable/query.js');
   const { querySlots } = await load('utils.js');
-  const { paths } = JSON.parse(read(join(dir, '.sittir/portable-read-table.json')));
+  const { paths } = JSON.parse(read(join(dir, '.smtree/portable-read-table.json')));
   for (const path of Object.keys(paths)) assert(queryPaths(path), grammar + ' ' + path);
   // Index capture spellings for source review. Synonyms and guarded choices are
   // already resolved by the binding compiler in the map and selector inputs.

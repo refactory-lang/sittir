@@ -1,1 +1,1 @@
-export { guaranteesOne, isRepeatedMultiplicity, isSingle, type Multiplicity } from '@sittir/model/multiplicity';
+export { guaranteesOne, isRepeatedMultiplicity, isSingle, type Multiplicity } from '@semmetree/model/multiplicity';

@@ -1,13 +1,13 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { CONFLICT_RESOLUTIONS_FILE, EMPTY_CONFLICT_RESOLUTIONS } from '../dsl/conflict-resolutions.ts';
-import { type ConflictResolutionsFile, type ResolutionSection } from '@sittir/model/conflict-resolutions';
-import { sittirDirOf, type GrammarPackage } from '../grammars.ts';
+import { type ConflictResolutionsFile, type ResolutionSection } from '@semmetree/model/conflict-resolutions';
+import { semmetreeDirOf, type GrammarPackage } from '../grammars.ts';
 import { printRecordLines } from '../util/record-lines.ts';
 import { compareOrdinal } from '../util/ordinal.ts';
 
 export function conflictResolutionsPath(pkg: Pick<GrammarPackage, 'dir'>): string {
-	return join(sittirDirOf(pkg), CONFLICT_RESOLUTIONS_FILE);
+	return join(semmetreeDirOf(pkg), CONFLICT_RESOLUTIONS_FILE);
 }
 
 export function writeConflictResolutions(pkg: Pick<GrammarPackage, 'dir'>, file: ConflictResolutionsFile): void {

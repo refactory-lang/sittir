@@ -1,5 +1,5 @@
 import python from '../src/index.ts';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 
 const py = await createEngine(python);
 

@@ -3,13 +3,13 @@
 // same items. A slot that counts a repeated keyword is that keyword's kind id as
 // many times as its getter counts.
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
-import { allGrammars } from '@sittir/codegen/grammars';
+import { createEngine } from '@semmetree/common';
+import { allGrammars } from '@semmetree/codegen/grammars';
 import { identityOf, Labelled } from '../../common/tests/support/occurrences.ts';
 import { requireGrammarModule } from '../src/grammar-internals.ts';
 import { languageByName } from '../src/languages.ts';
 import { loadCorpusEntries } from '../src/validate/common.ts';
-import { slotRowsOf } from '@sittir/model/slot-rows';
+import { slotRowsOf } from '@semmetree/model/slot-rows';
 
 type Viewed = Readonly<Record<string, () => unknown>> & { readonly $type: number; $query(): Readonly<Record<string, Iterable<unknown>>> };
 

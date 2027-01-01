@@ -7,8 +7,8 @@
 // token of its kind, or a named node that tokens of its kind alone spell, and
 // none where its token is anonymous.
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
-import { allGrammars } from '@sittir/codegen/grammars';
+import { createEngine } from '@semmetree/common';
+import { allGrammars } from '@semmetree/codegen/grammars';
 import { byteLength } from '../../common/src/span.ts';
 import { spanOf } from '../../common/src/utils.ts';
 import { Labelled } from '../../common/tests/support/occurrences.ts';

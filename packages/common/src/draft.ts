@@ -1,4 +1,4 @@
-import type { AnyUntypedNode, LanguageSlots } from '@sittir/types';
+import type { AnyUntypedNode, LanguageSlots } from '@semmetree/types';
 import { admitEngines, currentHandle, inEngine, isLive, type EngineHandle } from './engine-scope.ts';
 import type { DraftFunctions } from './draft-kinds.ts';
 import { accessorStoredAs } from './language-slots.ts';
@@ -109,7 +109,7 @@ export class DraftSession {
 		const live = (): EngineHandle => this.#live();
 		this.#handle = {
 			session: this,
-			records: builders,
+			builders,
 			settle: (node) => node,
 			admitText: engine.admitText,
 			admitGroup: engine.admitGroup,

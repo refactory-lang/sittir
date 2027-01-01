@@ -26,15 +26,15 @@
  * its source.
  */
 
-import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
+import type { GrammarDiagnostic } from '@semmetree/model/diagnostics';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { grammarPackageDir, nodeModelPath, sittirDirOf } from '@sittir/codegen/grammars';
-import { NODE_MODEL_FILE } from '@sittir/model/grammars';
+import { grammarPackageDir, nodeModelPath, semmetreeDirOf } from '@semmetree/codegen/grammars';
+import { NODE_MODEL_FILE } from '@semmetree/model/grammars';
 import { load } from '../codegen-surface.ts';
 import { sharedDisplayEntries, type DisplayFamilies } from './display-families.ts';
 import type { RawNodeEntry } from '../codegen-surface.ts';
-import type { PolymorphVariantMap } from '@sittir/model/node-model-members';
+import type { PolymorphVariantMap } from '@semmetree/model/node-model-members';
 
 const { loadRawEntries } = await load('nodeTypesLoader');
 import { bodyToLegacyRule, loadRenderBodies, renderBodiesPath } from './render-bodies.ts';
@@ -59,8 +59,8 @@ function loadRulesFor(grammar: string): {
 	return { rules, rawByKind };
 }
 
-import type { TemplateRule, TemplateRuleObject } from '@sittir/types';
-import { isPrecWrapperType } from '@sittir/model/runtime-shapes';
+import type { TemplateRule, TemplateRuleObject } from '@semmetree/types';
+import { isPrecWrapperType } from '@semmetree/model/runtime-shapes';
 
 // ---------------------------------------------------------------------------
 // Result shape
@@ -509,7 +509,7 @@ function computeHoistedOuterFields(grammar: GrammarJson): Map<string, Set<string
 /**
  * Compute, for each polymorph in `node-model.json5`'s `polymorphVariants`
  * (a parent dispatching to a set of separately-aliased
- * variant kinds via `edits:` `variant()` labels in grammar.sittir.ts,
+ * variant kinds via `edits:` `variant()` labels in grammar.smtree.ts,
  * e.g. `call_expression` → `call_expression_call`/`_member`/
  * `_template_call`), the set of field names declared on ANY of those
  * children. Tree-sitter's own node-types.json generator unions each
@@ -840,13 +840,13 @@ function isAlias(n: unknown): n is AliasNode {
 }
 
 /**
- * Load a grammar's `grammar.json` from `packages/<grammar>/.sittir/src/`.
+ * Load a grammar's `grammar.json` from `packages/<grammar>/.smtree/src/`.
  * Returns null when the file isn't present (older test fixtures, fresh
  * checkouts where codegen hasn't run) — caller should treat the absence
  * as "no transitive-coverage data; fall back to strict checking".
  */
 function loadGrammarJson(grammar: string): GrammarJson | null {
-	const path = join(sittirDirOf({ dir: grammarPackageDir(grammar) }), 'src', 'grammar.json');
+	const path = join(semmetreeDirOf({ dir: grammarPackageDir(grammar) }), 'src', 'grammar.json');
 	if (!existsSync(path)) return null;
 	return JSON.parse(readFileSync(path, 'utf8')) as GrammarJson;
 }
@@ -896,7 +896,7 @@ interface UnionSlotRoutedDiagnostic extends Pick<GrammarDiagnostic, 'code' | 'ow
 }
 
 /**
- * Load `union-slot-routed` diagnostics from `packages/<grammar>/.sittir/grammar-diagnostics.json`
+ * Load `union-slot-routed` diagnostics from `packages/<grammar>/.smtree/grammar-diagnostics.json`
  * and index them by (visible) kind name → the union slot name + the set of
  * field-labeled arm names collect-slots folded into it.
  *
@@ -914,7 +914,7 @@ interface UnionSlotRoutedDiagnostic extends Pick<GrammarDiagnostic, 'code' | 'ow
  */
 function loadUnionSlotRoutedFields(grammar: string): Map<string, { unionSlot: string; fields: Set<string> }> {
 	const out = new Map<string, { unionSlot: string; fields: Set<string> }>();
-	const path = join(sittirDirOf({ dir: grammarPackageDir(grammar) }), 'grammar-diagnostics.json');
+	const path = join(semmetreeDirOf({ dir: grammarPackageDir(grammar) }), 'grammar-diagnostics.json');
 	if (!existsSync(path)) return out;
 	const diagnostics = JSON.parse(readFileSync(path, 'utf8')) as UnionSlotRoutedDiagnostic[];
 	for (const d of diagnostics) {

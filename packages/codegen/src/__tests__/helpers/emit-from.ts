@@ -3,7 +3,7 @@
  * Non-test module — safe to import without registering test cases.
  */
 
-import { nameRefusedWords } from '@sittir/model/portable-table';
+import { nameRefusedWords } from '@semmetree/model/portable-table';
 import { FromEmitter, type CoerceEmitDraft, type EmitFromConfig } from '../../emitters/from.ts';
 import { emitThroughPin } from '../../emitters/pinned/__tests__/support.ts';
 

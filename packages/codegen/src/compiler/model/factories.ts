@@ -1,4 +1,4 @@
-import { armsDiffer } from '@sittir/model/arms';
+import { armsDiffer } from '@semmetree/model/arms';
 import { widestArms } from './widest-arms.ts';
 import type { AssembledAlias, AuthoredCompound } from './node-map.ts';
 import type { NodeMap } from '../types.ts';

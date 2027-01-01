@@ -2,13 +2,13 @@ import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { afterAll, describe, expect, it, vi } from 'vitest';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 import { emitFactorySourceText } from '../../src/emit/factory-source.ts';
 import { languageByName } from '../../src/languages.ts';
 import { releaseTrackedEngines } from '../helpers/track-engines.ts';
 import { withoutLayout } from './expect-printed.ts';
 
-vi.mock('@sittir/common', async (importOriginal) => (await import('../helpers/track-engines.ts')).trackingEngines(await importOriginal<typeof import('@sittir/common')>()));
+vi.mock('@semmetree/common', async (importOriginal) => (await import('../helpers/track-engines.ts')).trackingEngines(await importOriginal<typeof import('@semmetree/common')>()));
 afterAll(releaseTrackedEngines);
 
 const SCRATCH = join(dirname(fileURLToPath(import.meta.url)), '__scratch__');

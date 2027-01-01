@@ -1,4 +1,4 @@
-import type { SlotModifierTests } from '@sittir/model/portable-read-table';
+import type { SlotModifierTests } from '@semmetree/model/portable-read-table';
 import type { PortableQueryEmitInput } from '../inputs/portable-query.ts';
 import { alike, codeKit, pinnedGapsOf, type B, type Expression, type Statement } from './code.ts';
 import type { PinnedKinds } from './engine.ts';

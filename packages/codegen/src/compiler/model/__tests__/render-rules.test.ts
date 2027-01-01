@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { spacingLabelOf } from '../../../dsl/primitives/spacing.ts';
-import { DEDENT_TEXT, INDENT_TEXT } from '@sittir/model/spacing';
+import { DEDENT_TEXT, INDENT_TEXT } from '@semmetree/model/spacing';
 import type { NodeMap } from '../../types.ts';
-import type { RenderRule } from '@sittir/model/rule';
+import type { RenderRule } from '@semmetree/model/rule';
 import { flanksOf, isSeamChoice, mixedSeamChoices, resolveRenderRules, seamChoiceDefault, seamPartOf, seamRenderRules, spaceRenderRules, spacedSeparatorOf, spacingSitesOf } from '../render-rules.ts';
 import { AssembledBranch, AssembledEnum, AssembledKeyword, AssembledPattern, AssembledSupertype, AssembledPunctuation } from '../node-map.ts';
 import { preference } from '../../../dsl/primitives/preference.ts';
@@ -10,7 +10,7 @@ import { formatPreferencePath } from '../../../dsl/primitives/preference-path.ts
 import { stampDisplay } from '../display-name.ts';
 import { FIXTURE_LINE_ENDINGS } from '../../../__tests__/helpers/node-map-fixtures.ts';
 import { joinsOutsideLists } from '../join-seams/index.ts';
-import { NO_JOINS } from '@sittir/model/join-seams';
+import { NO_JOINS } from '@semmetree/model/join-seams';
 
 const sym = (name: string, extra: object = {}): RenderRule =>
 	({ type: 'SYMBOL', name, nonterminal: true, ...extra }) as unknown as RenderRule;

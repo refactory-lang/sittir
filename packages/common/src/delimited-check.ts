@@ -1,4 +1,4 @@
-import type { AnyUntypedNode } from '@sittir/types';
+import type { AnyUntypedNode } from '@semmetree/types';
 import { isLive, type EngineHandle, type LiveEngine } from './engine-scope.ts';
 import { applyHost } from './reparse.ts';
 import { byteLength } from './span.ts';

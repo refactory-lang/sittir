@@ -6,7 +6,7 @@
 
 **Architecture:** Two steps after the typed reader's one-reader step. The trivia step moves comment ownership to the side of a token, adds the closing gap, and resolves every trivia join at prepare from a per-source line table, so `$sameLine` and `$tokensBetween` go. The snapshot step adds `$snapshot()`, which computes points relative to each node's holder while the tree is loaded, renders snapshot seams from those points, makes the parity fixtures snapshots, and adds `$cst()` by index.
 
-**Tech Stack:** Rust 1.88 workspace (tree-sitter 0.26, napi-rs 3); TypeScript codegen in `packages/codegen`; vitest; the `sittir-parity-tests` crate.
+**Tech Stack:** Rust 1.88 workspace (tree-sitter 0.26, napi-rs 3); TypeScript codegen in `packages/codegen`; vitest; the `semmetree-parity-tests` crate.
 
 **Spec:** `docs/superpowers/specs/2026-10-06-relative-coordinates-design.md`.
 
@@ -35,9 +35,9 @@ Task 1 adds declarations that only the snapshot step reads, so it lands with tha
 - Points keep tree-sitter's `{ row, column }`; a column counts bytes within its line. The tree's descendant index is named `index`.
 - A row is counted by `\n` only, as tree-sitter counts it; a `\r` before it stays on the row it ends.
 - Every point in snapshot data is measured from the start of the node whose bytes contain it, and no offset is negative.
-- `sittir-core` holds no grammar fact.
+- `semmetree-core` holds no grammar fact.
 - Generated files are never hand-edited. Change `packages/codegen/src/**` and regenerate with `pnpm exec tsx packages/cli/src/cli.ts gen --grammar <g> --all --output packages/<g>/src` for rust, typescript, python, scm and regex.
-- `packages/codegen/src/` carries no explanatory comments: each new declaration there gets a `###` entry in its directory's glossary under `docs/glossary/`. Rust in `sittir-core` carries doc comments.
+- `packages/codegen/src/` carries no explanatory comments: each new declaration there gets a `###` entry in its directory's glossary under `docs/glossary/`. Rust in `semmetree-core` carries doc comments.
 - No PR, issue, spec, ruling or task number in code, comments, glossary entries or doc comments.
 - Every commit uses `git commit -F <msg> -- <paths>`, with `git add` first for new files.
 - Gates for a task that touches generated output, unless the task says otherwise:
@@ -62,22 +62,22 @@ Task 1 adds declarations that only the snapshot step reads, so it lands with tha
 ## Task 1: Points and the line table
 
 **Files:**
-- Create: `rust/crates/sittir-core/src/points.rs`
-- Modify: `rust/crates/sittir-core/src/lib.rs` (add `pub mod points;` after `pub mod options;`)
+- Create: `rust/crates/semmetree-core/src/points.rs`
+- Modify: `rust/crates/semmetree-core/src/lib.rs` (add `pub mod points;` after `pub mod options;`)
 - Test: unit tests in `points.rs`
 
 **Interfaces:**
 - Consumes: nothing.
 - Produces:
-  - `sittir_core::points::Point { pub row: u32, pub column: u32 }`, with `Point::ZERO`, `Point::then(self, offset: Point) -> Point` and `Point::offset_from(self, base: Point) -> Point`;
-  - `sittir_core::points::PointSpan { pub start: Point, pub end: Point }`, with `PointSpan::last_row(&self) -> u32`;
-  - `sittir_core::points::LineTable`, with `LineTable::new(source: &str) -> Self`, `LineTable::point(&self, byte: usize) -> Option<Point>` and `LineTable::byte(&self, point: Point) -> Option<usize>`.
+  - `semmetree_core::points::Point { pub row: u32, pub column: u32 }`, with `Point::ZERO`, `Point::then(self, offset: Point) -> Point` and `Point::offset_from(self, base: Point) -> Point`;
+  - `semmetree_core::points::PointSpan { pub start: Point, pub end: Point }`, with `PointSpan::last_row(&self) -> u32`;
+  - `semmetree_core::points::LineTable`, with `LineTable::new(source: &str) -> Self`, `LineTable::point(&self, byte: usize) -> Option<Point>` and `LineTable::byte(&self, point: Point) -> Option<usize>`.
 
-  The Rust name is `PointSpan` because `sittir_core::types::Span` is the byte range. On the wire a snapshot's key stays `span` (the snapshot step gives `PointSpan` its codec).
+  The Rust name is `PointSpan` because `semmetree_core::types::Span` is the byte range. On the wire a snapshot's key stays `span` (the snapshot step gives `PointSpan` its codec).
 
 - [ ] **Step 1: Write the failing tests**
 
-Create `rust/crates/sittir-core/src/points.rs` with only the tests:
+Create `rust/crates/semmetree-core/src/points.rs` with only the tests:
 
 ```rust
 #[cfg(test)]
@@ -152,7 +152,7 @@ Add `pub mod points;` to `lib.rs` after `pub mod options;`.
 
 - [ ] **Step 2: Run the tests to verify they fail**
 
-Run: `rtk cargo test -p sittir-core --no-default-features points`
+Run: `rtk cargo test -p semmetree-core --no-default-features points`
 Expected: compile errors (`Point`, `PointSpan`, `LineTable` not found).
 
 - [ ] **Step 3: Write the implementation**
@@ -258,17 +258,17 @@ impl LineTable {
 
 - [ ] **Step 4: Run the tests to verify they pass**
 
-Run: `rtk cargo test -p sittir-core --no-default-features points`
+Run: `rtk cargo test -p semmetree-core --no-default-features points`
 Expected: 6 passed.
 
 - [ ] **Step 5: Lint and commit**
 
-Run: `rtk cargo clippy -p sittir-core --no-default-features -- -D warnings`
+Run: `rtk cargo clippy -p semmetree-core --no-default-features -- -D warnings`
 Expected: no warnings.
 
 ```bash
-git add rust/crates/sittir-core/src/points.rs
-git commit -F <msg> -- rust/crates/sittir-core/src/points.rs rust/crates/sittir-core/src/lib.rs
+git add rust/crates/semmetree-core/src/points.rs
+git commit -F <msg> -- rust/crates/semmetree-core/src/points.rs rust/crates/semmetree-core/src/lib.rs
 ```
 
 Message: `feat(core): points and the line table`, with a body naming `Point`'s composition rule and the line table's two directions.
@@ -278,10 +278,10 @@ Message: `feat(core): points and the line table`, with a body naming `Point`'s c
 ## Task 2: Index offsets from a start node
 
 **Files:**
-- Create: `rust/crates/sittir-parity-tests/tests/descendant_index.rs`
+- Create: `rust/crates/semmetree-parity-tests/tests/descendant_index.rs`
 
 **Interfaces:**
-- Consumes: `sittir_rust::language()`, `sittir_typescript::language()`, `sittir_python::language()`; tree-sitter's `TreeCursor::descendant_index`, `TreeCursor::goto_descendant` and `Node::descendant_count`.
+- Consumes: `semmetree_rust::language()`, `semmetree_typescript::language()`, `semmetree_python::language()`; tree-sitter's `TreeCursor::descendant_index`, `TreeCursor::goto_descendant` and `Node::descendant_count`.
 - Produces: no declaration. It pins the tree-sitter behaviour the one-reader step's native query relies on: a walk from a node whose index is `s` reports `d` for the node whose root-cursor index is `s + d`, and a node's descendants are exactly `[index, index + descendant_count())`.
 
 - [ ] **Step 1: Write the test**
@@ -344,32 +344,32 @@ fn check(language: &Language, source: &str) {
 
 #[test]
 fn rust_offsets_from_every_start_node_are_root_indexes() {
-    check(&sittir_rust::language(), "/// doc\nfn f(a: u8, /* x */ b: u8) -> u8 {\n    a + b // y\n}\n");
+    check(&semmetree_rust::language(), "/// doc\nfn f(a: u8, /* x */ b: u8) -> u8 {\n    a + b // y\n}\n");
 }
 
 #[test]
 fn typescript_offsets_from_every_start_node_are_root_indexes() {
-    check(&sittir_typescript::language(), "const a = [1, , 2]; // c\nclass C { m(): void {} }\n");
+    check(&semmetree_typescript::language(), "const a = [1, , 2]; // c\nclass C { m(): void {} }\n");
 }
 
 #[test]
 fn python_offsets_from_every_start_node_are_root_indexes() {
-    check(&sittir_python::language(), "def f(a):\n    # c\n    return a\n");
+    check(&semmetree_python::language(), "def f(a):\n    # c\n    return a\n");
 }
 ```
 
-The crate already depends on `sittir-rust`, `sittir-typescript`, `sittir-python` and `tree-sitter`.
+The crate already depends on `semmetree-rust`, `semmetree-typescript`, `semmetree-python` and `tree-sitter`.
 
 - [ ] **Step 2: Run the tests**
 
-Run: `rtk cargo test -p sittir-parity-tests --test descendant_index`
+Run: `rtk cargo test -p semmetree-parity-tests --test descendant_index`
 Expected: 3 passed. A failure here is a finding, not a test to adjust: report it, since the one-reader step's query offsets depend on it.
 
 - [ ] **Step 3: Commit**
 
 ```bash
-git add rust/crates/sittir-parity-tests/tests/descendant_index.rs
-git commit -F <msg> -- rust/crates/sittir-parity-tests/tests/descendant_index.rs
+git add rust/crates/semmetree-parity-tests/tests/descendant_index.rs
+git commit -F <msg> -- rust/crates/semmetree-parity-tests/tests/descendant_index.rs
 ```
 
 Message: `test(parity): a walk from any node reports root indexes less the node's own`.
@@ -522,7 +522,7 @@ export function closingSlotDiagnostics(grammar: string, nodeMap: NodeMap): Gramm
 			ownerKind: node.kind,
 			slotName: 'closing',
 			message: `kind '${node.kind}' has a slot named 'closing', which collides with its closing trivia gap.`,
-			proposal: `Rename the field or slot in grammar.sittir.ts.`,
+			proposal: `Rename the field or slot in grammar.smtree.ts.`,
 			canProceed: false
 		}));
 }
@@ -570,7 +570,7 @@ In `docs/glossary/compiler-diagnostics.md`, after the `triviaLineEndDiagnostics`
 ```markdown
 ### `packages/codegen/src/compiler/diagnostics/grammar-diagnostics.ts::closingSlotDiagnostics`
 
-One blocking `closing-slot-name-reserved` error per kind that has a closing gap (`AbstractAssembledCompound.closingGap`) and a slot named `closing`. The node's `closing` inner key and the slot would name the same position in its trivia, so the grammar renames the field or slot in `grammar.sittir.ts`. No grammar has one today.
+One blocking `closing-slot-name-reserved` error per kind that has a closing gap (`AbstractAssembledCompound.closingGap`) and a slot named `closing`. The node's `closing` inner key and the slot would name the same position in its trivia, so the grammar renames the field or slot in `grammar.smtree.ts`. No grammar has one today.
 ```
 
 - [ ] **Step 7: Gates and commit**
@@ -598,7 +598,7 @@ Moved to the trivia table (`docs/superpowers/specs/2026-10-09-trivia-table-desig
 
 Detailed against master after the one-reader step lands. The PR carries Tasks 1 and 3 first.
 
-4. **The closing gap reaches the reader.** Codegen stamps the closing gap on each kind with `closingGap` beside its `gap(n) = slot` attributes; the derive expands it; `sittir_core::read::place` puts an extra after the last child's tokens and before the closer there, keyed `closing`. The node surface's `inner` gains the `closing` gap on those kinds' types, and `innerGapsKeyed` counts it.
+4. **The closing gap reaches the reader.** Codegen stamps the closing gap on each kind with `closingGap` beside its `gap(n) = slot` attributes; the derive expands it; `semmetree_core::read::place` puts an extra after the last child's tokens and before the closer there, keyed `closing`. The node surface's `inner` gains the `closing` gap on those kinds' types, and `innerGapsKeyed` counts it.
 5. **Ownership by token side.** `place` assigns each extra by the spec's three rules (trailing the previous sibling when no token lies between, leading the next when one does, the closing gap when no next sibling exists), and stops computing `same_line` and `tokens_between`. Tests: the five comment cases of verification 7, read and placed.
 6. **Joins resolved at prepare.** A resolved join per trivia entry, filled by prepare: from the source's `LineTable` (Task 1) for tree-backed entries, from an explicit whitespace entry or the defaults for built ones. `NodeTrivia::render_leading` and `render_trailing` read only the resolved join; `render_trailing`'s held entries go.
 7. **The stamps go.** `$sameLine` and `$tokensBetween` leave `TriviaEntry`, the wire, the types and the self-contained fixture copies; the codec and the typed reader stop carrying them.
@@ -655,7 +655,7 @@ Accepted on review. D4's JavaScript walk covers edited ranges only.
   
   No second reader is added.
 - **D3. What a point is measured from when there is no holder.** The snapshot's root, and any tree-backed node whose holder is built, is measured from its own start: its span starts at `Point::ZERO`. A tree-backed holder passes its start byte to the native call.
-- **D4. Edited parsed nodes are walked in JavaScript.** `snapshotOf(value)` in `@sittir/common`, which the `$snapshot` member calls:
+- **D4. Edited parsed nodes are walked in JavaScript.** `snapshotOf(value)` in `@semmetree/common`, which the `$snapshot` member calls:
   - **A clean range** (`!editedWithin(tree, index, end)`) is one native `snapshot(treeId, index, holderByte?)`.
   - **An edited parsed node** keeps its own data and slots, with every key that names a tree removed. Its span, and the spans of the coordinate trivia it still carries, come from one native `snapshotSpans(treeId, holderByte, ranges)`. Each coordinate slot is a clean range, so it gets a native `snapshot`.
   - **A built node or draft** keeps its data and gets no span.
@@ -690,11 +690,11 @@ As detailed above, unchanged. It is the PR's first commit.
 ### Task 9: The snapshot wire form
 
 **Files:**
-- Modify: `rust/crates/sittir-core/src/points.rs` (napi codec for `Point` and `PointSpan`)
-- Modify: `rust/crates/sittir-core/src/layout.rs` (`NodeLayout::span`, decoded and encoded under `span`)
-- Modify: `rust/crates/sittir-core/src/trivia.rs` (`TriviaText::span`, under `span`)
+- Modify: `rust/crates/semmetree-core/src/points.rs` (napi codec for `Point` and `PointSpan`)
+- Modify: `rust/crates/semmetree-core/src/layout.rs` (`NodeLayout::span`, decoded and encoded under `span`)
+- Modify: `rust/crates/semmetree-core/src/trivia.rs` (`TriviaText::span`, under `span`)
 - Modify: every literal of `NodeLayout { … }` and `TriviaText { … }` (`read.rs`, `layout.rs` tests, `prepare.rs` tests, `error_read.rs`)
-- Test: `rust/crates/sittir-core/src/points.rs` (unit), `packages/rust/tests/snapshot-wire.test.ts`
+- Test: `rust/crates/semmetree-core/src/points.rs` (unit), `packages/rust/tests/snapshot-wire.test.ts`
 
 **Interfaces:**
 - Consumes: Task 1's `Point` and `PointSpan`.
@@ -709,7 +709,7 @@ As detailed above, unchanged. It is the PR's first commit.
 
 ```ts
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 import language from '../src/index.ts';
 
 const engine = await createEngine(language);
@@ -758,7 +758,7 @@ The same pair is written for `PointSpan` over `start` and `end`. `NodeLayout`'s 
 
 - [ ] **Step 4: Run it to verify it passes**
 
-Run: `pnpm --filter @sittir/rust run build:native && pnpm exec vitest run packages/rust/tests/snapshot-wire.test.ts`
+Run: `pnpm --filter @semmetree/rust run build:native && pnpm exec vitest run packages/rust/tests/snapshot-wire.test.ts`
 Expected: 2 passed.
 
 - [ ] **Step 5: Gates and commit**
@@ -770,22 +770,22 @@ Expected: 2 passed.
 ### Task 10: `$snapshot()`
 
 **Files:**
-- Modify: `rust/crates/sittir-core/src/read.rs` (`SnapshotCtx`, `Origin`, `ReadCtx::{snapshot, holding, at_of}`, `Entry::into_trivia`, `into_layout`, `envelope_layout`)
-- Modify: `rust/crates/sittir-node-macros/src/expand.rs` (the struct and envelope reads take children under `ctx.holding(cursor)`)
-- Modify: `rust/crates/sittir-core/src/engine.rs` (`ParsedTree::lines`, `ParsedTree::snapshot`, `ParsedTree::snapshot_spans`)
-- Modify: `rust/crates/sittir-core/src/napi_engine.rs` (`snapshot`, `snapshot_spans`)
+- Modify: `rust/crates/semmetree-core/src/read.rs` (`SnapshotCtx`, `Origin`, `ReadCtx::{snapshot, holding, at_of}`, `Entry::into_trivia`, `into_layout`, `envelope_layout`)
+- Modify: `rust/crates/semmetree-node-macros/src/expand.rs` (the struct and envelope reads take children under `ctx.holding(cursor)`)
+- Modify: `rust/crates/semmetree-core/src/engine.rs` (`ParsedTree::lines`, `ParsedTree::snapshot`, `ParsedTree::snapshot_spans`)
+- Modify: `rust/crates/semmetree-core/src/napi_engine.rs` (`snapshot`, `snapshot_spans`)
 - Modify: `packages/common/src/engine.ts` (`NativeEngineLike`, `TreeHandle` gains `snapshot` and `snapshotSpans`), `packages/common/src/read.ts` (`TreeHandle`)
 - Create: `packages/common/src/snapshot.ts` (`snapshotOf`)
 - Modify: `packages/codegen/src/emitters/node-members.ts` (`$snapshot` beside `$query`), `packages/codegen/src/emitters/types.ts` (`readonly $snapshot: () => Snapshot<…>` on `Parsed…`), `packages/types/src/` (`Snapshot<K>`)
 - Docs: `docs/glossary/emitters.md`, `docs/glossary/packages-common-src.md`, `docs/glossary/packages-types-src.md`
-- Test: `rust/crates/sittir-core/src/read.rs` (unit), `packages/rust/tests/snapshot.test.ts`, `packages/typescript/tests/parsed-surface.test-d.ts`
+- Test: `rust/crates/semmetree-core/src/read.rs` (unit), `packages/rust/tests/snapshot.test.ts`, `packages/typescript/tests/parsed-surface.test-d.ts`
 
 **Interfaces:**
 - Consumes: Task 1's `LineTable::point` and `Point::offset_from`; Task 9's spans.
 - Produces:
   - `ParsedTree::snapshot<T: ReadNode>(&self, index: u32, holder: Option<u32>) -> Result<T, ReadError>`;
   - napi `snapshot(treeId, index, holderByte?)`, which returns `$any | ErrorRead` like `read`, and `snapshotSpans(treeId, holderByte, ranges: number[]) -> number[]`, whose output is row and column pairs, flat;
-  - `snapshotOf(value: unknown): unknown` from `@sittir/common`;
+  - `snapshotOf(value: unknown): unknown` from `@semmetree/common`;
   - the node member `$snapshot`.
 
 - [ ] **Step 1: Write the failing Rust test**
@@ -812,7 +812,7 @@ fn a_snapshot_measures_each_child_from_its_holders_start() {
 
 - [ ] **Step 2: Run it to verify it fails**
 
-Run: `rtk cargo test -p sittir-core --no-default-features a_snapshot_measures`
+Run: `rtk cargo test -p semmetree-core --no-default-features a_snapshot_measures`
 Expected: a compile error, since `snapshot`, `holding` and `Origin` don't exist yet.
 
 - [ ] **Step 3: Implement the context**
@@ -979,7 +979,7 @@ The member: `nodeMemberLines`' parsed branch adds the following after `$query`:
 if (withNode && name.startsWith('Parsed')) lines.push(`${indent}  readonly $snapshot: () => Snapshot<${surface.mainType}['$type']>;`);
 ```
 
-`@sittir/types` exports:
+`@semmetree/types` exports:
 
 ```ts
 /** A snapshot of a parsed node of kind `K` (`$snapshot()`): plain data with geometry that `engine.render` accepts. */
@@ -994,7 +994,7 @@ export type Snapshot<K extends number = number> = { readonly $type: K } & { read
 
 ```ts
 import { describe, expect, it } from 'vitest';
-import { createEngine, snapshotOf } from '@sittir/common';
+import { createEngine, snapshotOf } from '@semmetree/common';
 import language from '../src/index.ts';
 
 const engine = await createEngine(language);
@@ -1048,11 +1048,11 @@ Gates: the step's full set (Global Constraints); validation rows identical, sinc
 ### Task 11a: Gaps and root edges from geometry
 
 **Files:**
-- Modify: `rust/crates/sittir-core/src/classify.rs` (`geometry_gap_text`, `classify_points`)
-- Modify: `rust/crates/sittir-core/src/prepare.rs` (`root_flanks` and `fill_list_gaps` take an item's span when it has no coordinate or gap)
-- Modify: `rust/crates/sittir-core/src/layout.rs` (`Layout::span`), `prepare.rs` (`Prepare::source_span`, defaulting to `None`; `SlotValue`'s reads its node's layout)
+- Modify: `rust/crates/semmetree-core/src/classify.rs` (`geometry_gap_text`, `classify_points`)
+- Modify: `rust/crates/semmetree-core/src/prepare.rs` (`root_flanks` and `fill_list_gaps` take an item's span when it has no coordinate or gap)
+- Modify: `rust/crates/semmetree-core/src/layout.rs` (`Layout::span`), `prepare.rs` (`Prepare::source_span`, defaulting to `None`; `SlotValue`'s reads its node's layout)
 - Docs: the doc comments of the touched functions
-- Test: `rust/crates/sittir-core/tests/classify.rs`, `rust/crates/sittir-core/tests/prepare.rs`, the census in `packages/tools/src/validate/__tests__/snapshot-census.test.ts`
+- Test: `rust/crates/semmetree-core/tests/classify.rs`, `rust/crates/semmetree-core/tests/prepare.rs`, the census in `packages/tools/src/validate/__tests__/snapshot-census.test.ts`
 
 **Interfaces:**
 - Consumes: Task 9's `NodeLayout::span`.
@@ -1061,8 +1061,8 @@ Gates: the step's full set (Global Constraints); validation rows identical, sinc
 - [ ] **Step 1: Failing tests** (`tests/classify.rs`)
 
 ```rust
-use sittir_core::classify::geometry_gap_text;
-use sittir_core::points::{Point, PointSpan};
+use semmetree_core::classify::geometry_gap_text;
+use semmetree_core::points::{Point, PointSpan};
 
 const fn s(r0: u32, c0: u32, r1: u32, c1: u32) -> PointSpan {
     PointSpan { start: Point { row: r0, column: c0 }, end: Point { row: r1, column: c1 } }
@@ -1101,12 +1101,12 @@ In `tests/prepare.rs`, `root_edges_from_geometry` takes a root whose two items h
 
 - [ ] **Step 2: Run them to verify they fail**
 
-Run: `rtk cargo test -p sittir-core --no-default-features --test classify --test prepare`
+Run: `rtk cargo test -p semmetree-core --no-default-features --test classify --test prepare`
 Expected: compile errors.
 
 - [ ] **Step 3: Implement**
 
-`geometry_gap_text` is the parked branch's function (`git show cf34dc2f4:rust/crates/sittir-core/src/classify.rs`), on `PointSpan` and `last_row`. Code:
+`geometry_gap_text` is the parked branch's function (`git show cf34dc2f4:rust/crates/semmetree-core/src/classify.rs`), on `PointSpan` and `last_row`. Code:
 
 ```rust
 /// The whitespace two spans in one frame imply for the gap between them, `a`
@@ -1183,7 +1183,7 @@ This task follows 11b and 11c: until then, a fixture rewritten as a snapshot wou
 - Modify: `packages/tools/src/validate/__tests__/helpers/detached-renderer.ts` (renders `snapshotOf`)
 - Delete: `packages/tools/src/validate/__tests__/self-contained-render-input.test.ts`; its four cases become `snapshot.test.ts` cases where a case still applies.
 - Modify: `packages/tools/src/validate/parity-fixtures.ts` (the left-out gate, D6)
-- Regenerate: `rust/crates/sittir-*/test-fixtures.json` and `test-fixtures.left-out.json`, through `pnpm run validate:native`.
+- Regenerate: `rust/crates/semmetree-*/test-fixtures.json` and `test-fixtures.left-out.json`, through `pnpm run validate:native`.
 - Docs: `docs/glossary/packages-tools-src-validate.md` (`RenderFixture`, `validateReadRenderParse`); remove `selfContainedRenderInput`'s entry.
 
 - [ ] **Step 1: Failing gate**
@@ -1197,7 +1197,7 @@ In `parity-fixtures.ts`, after extraction, compare each kind's left-out count wi
 - [ ] **Step 3: Gates**
 
 - validation rows identical;
-- `sittir-parity-tests` green: every fixture renders its `expectedOutput`;
+- `semmetree-parity-tests` green: every fixture renders its `expectedOutput`;
 - no kind newly left out on any grammar (D6). Rust's `source_file` stays at 3 or below;
 - a fixture's expected output differs from its source only in class (i) in-line spacing, and the census names each such fixture.
 
@@ -1214,7 +1214,7 @@ A fixture that moves is reported with the census line that explains it; nothing 
 This lands in the second snapshot PR, with Task 12. Nothing in it depends on 3a, so it can move to the first PR if that is wanted.
 
 **Files:**
-- Modify: `rust/crates/sittir-core/src/engine.rs` (`ParsedTree::cst`), `napi_engine.rs` (`cst(treeId, index)`)
+- Modify: `rust/crates/semmetree-core/src/engine.rs` (`ParsedTree::cst`), `napi_engine.rs` (`cst(treeId, index)`)
 - Modify: `packages/common/src/engine.ts` (`NativeEngineLike.cst`, `TreeHandle.cst`), `packages/common/src/snapshot.ts` or a sibling `cst.ts` (`cstOf`)
 - Modify: `packages/codegen/src/emitters/node-members.ts` (`$cst`), `types.ts` (`readonly $cst: () => CstFacts` on `Parsed…`), `packages/types/src/engine-api.ts` (`CstFacts`)
 - `engine.cst(value)` on the engine surface, for any parsed value, leaves included (Q4), with JSDoc: what it returns, and that it throws for a value no live tree holds.

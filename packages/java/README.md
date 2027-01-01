@@ -1,6 +1,6 @@
-# @sittir/java
+# @semmetree/java
 
-Typed Java IR builders generated from the `tree-sitter-java` grammar by `@sittir/codegen`.
+Typed Java IR builders generated from the `tree-sitter-java` grammar by `@semmetree/codegen`.
 
 Regenerate:
 
@@ -9,4 +9,4 @@ pnpm exec tsx packages/cli/src/cli.ts gen --grammar java --all --output packages
 ```
 
 This grammar is not yet part of the default validation gates. Once it matures, add
-`"sittir": { "stable": true }` to `package.json`.
+`"semmetree": { "stable": true }` to `package.json`.

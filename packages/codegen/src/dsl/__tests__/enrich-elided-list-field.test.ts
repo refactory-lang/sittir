@@ -1,7 +1,7 @@
-import { CHOICE, FIELD, OPTIONAL, REPEAT, REPEAT1, SEQ, STRING, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
+import { CHOICE, FIELD, OPTIONAL, REPEAT, REPEAT1, SEQ, STRING, SYMBOL } from '@semmetree/model/rule-types'; // @rule-type-consts
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import { enrich } from '../enrich.ts';
-import type { Rule } from '@sittir/model/rule';
+import type { Rule } from '@semmetree/model/rule';
 import { installFakeDsl, restoreFakeDsl } from './_test-helpers.ts';
 
 const sym = (name: string) => ({ type: SYMBOL, name }) as unknown as Rule;

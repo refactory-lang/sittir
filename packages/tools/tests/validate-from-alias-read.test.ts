@@ -1,5 +1,5 @@
 import { afterAll, describe, expect, it } from 'vitest';
-import type { AnyUntypedNode } from '@sittir/types';
+import type { AnyUntypedNode } from '@semmetree/types';
 import { structuralDiff, validateFrom } from '../src/validate/from.ts';
 import { disposeNativeEngines } from '../src/validate/common.ts';
 

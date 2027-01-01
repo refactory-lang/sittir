@@ -1,13 +1,13 @@
-import { NO_JOINS } from '@sittir/model/join-seams';
+import { NO_JOINS } from '@semmetree/model/join-seams';
 import type { GeneratedKindEntry } from '../../dsl/symbol-table.ts';
-import { CHOICE, FIELD, OPTIONAL, PATTERN, REPEAT1, SEQ, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
+import { CHOICE, FIELD, OPTIONAL, PATTERN, REPEAT1, SEQ, SYMBOL } from '@semmetree/model/rule-types'; // @rule-type-consts
 import { emittedTemplates } from './support/emitted-templates.ts';
-import { slot } from '@sittir/model/render-body';
+import { slot } from '@semmetree/model/render-body';
 import { describe, expect, it } from 'vitest';
 import { AssembledBranch, AssembledPattern } from '../../compiler/model/node-map.ts';
 import type { AssembledNode } from '../../compiler/model/node-map.ts';
 import type { NodeMap } from '../../compiler/types.ts';
-import type { SeqRule } from '@sittir/model/rule';
+import type { SeqRule } from '@semmetree/model/rule';
 import { emitRenderModule } from '../render-module.ts';
 import { makeNodeMapWith, withGeneratedIdTables } from '../../__tests__/helpers/node-map-fixtures.ts';
 import { flatten } from '../../compiler/flatten.ts';
@@ -85,7 +85,7 @@ describe('render-module unnamed structural signals', () => {
 		));
 
 		expect(parent.slots[0]!.values.every((value) => value.multiplicity === 'nonEmptyArray')).toBe(true);
-		expect(emitted).toContain('pub content: ::sittir_core::NonEmptyVec<::sittir_core::SlotValue<MixedParentContentNodeSlot>>,');
+		expect(emitted).toContain('pub content: ::semmetree_core::NonEmptyVec<::semmetree_core::SlotValue<MixedParentContentNodeSlot>>,');
 		expect(emitted).toContain('let identifier = ListView {');
 		expect(emitted).toContain('items: node.content(),');
 		expect(emitted).not.toContain('items: NO_ITEMS,');
@@ -111,8 +111,8 @@ describe('render-module unnamed structural signals', () => {
 		const start = emitted.indexOf('pub struct ParentHelperNode');
 		const end = emitted.indexOf('}', start);
 		const structBody = emitted.slice(start, end);
-		expect(structBody).toContain('pub helper: Option<::sittir_core::SlotValue<HelperNode>>,');
-		expect(structBody).toContain('pub value: Option<::sittir_core::SlotValue<IdentifierNode>>,');
+		expect(structBody).toContain('pub helper: Option<::semmetree_core::SlotValue<HelperNode>>,');
+		expect(structBody).toContain('pub value: Option<::semmetree_core::SlotValue<IdentifierNode>>,');
 		expect(structBody).not.toContain('pub integer:');
 	});
 });

@@ -1,5 +1,5 @@
-import type { SlotTable } from '@sittir/model/slot-rows';
-import type { QueryPlan, SlotModifierRefusal, SlotModifierTest } from '@sittir/types';
+import type { SlotTable } from '@semmetree/model/slot-rows';
+import type { QueryPlan, SlotModifierRefusal, SlotModifierTest } from '@semmetree/types';
 import { queryFacet, type DescendantWalk, type QueryHooks } from '../../src/query.ts';
 import { holdTreeOn, mintTreeToken, registerTree } from '../../src/tree-token.ts';
 import { languageSlotsOf } from './language-slots.ts';
@@ -49,7 +49,7 @@ export function queryContext<View>(rows: SlotTable, membership = IDENTITY, modif
 		kindTest: holdsKinds,
 		queryPaths: undefined,
 		kindName: (kind) => `kind_${kind}`,
-		wrap: (data) => data,
+		viewRead: (data) => data,
 		view: (data) => data
 	};
 	const facet = queryFacet(node, hooks) as { readonly $descendants: View };

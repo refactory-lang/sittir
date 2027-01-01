@@ -1,4 +1,4 @@
-import type { LanguageSlots } from '@sittir/types';
+import type { LanguageSlots } from '@semmetree/types';
 
 export function slotStoredAs(slots: LanguageSlots, kind: number, key: string): number | undefined {
 	let found: number | undefined;

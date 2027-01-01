@@ -8,7 +8,7 @@ export const diffFailures: CommandModule = {
 		withGrammar(defineCommand(program, diffFailures))
 			.argument('[which]', 'Which validators: all | from | rt | cov | factory', 'all')
 			.action(async (which: string, opts: { grammar?: string }) => {
-				const { diffFailures: runDiffFailures } = await import('@sittir/tools');
+				const { diffFailures: runDiffFailures } = await import('@semmetree/tools');
 				const code = await runDiffFailures({
 					grammar: opts.grammar ?? 'rust',
 					which: which ?? 'all'

@@ -3,7 +3,7 @@
 // every parsed corpus entry, in both storages, each such slot reads an array,
 // each is read present at least once, and the absent ones read "no items".
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 import { loadCorpusEntries } from '../src/validate/common.ts';
 import { languageByName } from '../src/languages.ts';
 

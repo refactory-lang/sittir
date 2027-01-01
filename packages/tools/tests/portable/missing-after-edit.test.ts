@@ -3,9 +3,9 @@
 // `error`, also after an edit elsewhere in the file and in a copy of the node.
 // Once an edit has changed that node itself, it is what the edit says it is.
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
-import { portableOn, sharedEngine } from '@sittir/common/testing';
-import type { PortableCarry } from '@sittir/types';
+import { createEngine } from '@semmetree/common';
+import { portableOn, sharedEngine } from '@semmetree/common/testing';
+import type { PortableCarry } from '@semmetree/types';
 import rust from '../../../rust/src/index.ts';
 import typescript from '../../../typescript/src/index.ts';
 

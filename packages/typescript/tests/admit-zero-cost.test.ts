@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
-import { currentHandle } from '@sittir/common/utils';
+import { createEngine } from '@semmetree/common';
+import { currentHandle } from '@semmetree/common/utils';
 import typescript from '../src/index.ts';
 
 const handleOf = async (verifyStructure: 'runtime' | undefined) => {

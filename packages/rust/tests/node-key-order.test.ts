@@ -3,7 +3,7 @@
 // presence slot is never absent, since it holds its boolean either way.
 import { createRequire } from 'node:module';
 import { describe, expect, it } from 'vitest';
-import { nativeEngineOf, type NativeModuleLike } from '@sittir/common/engine';
+import { nativeEngineOf, type NativeModuleLike } from '@semmetree/common/engine';
 
 const native = createRequire(import.meta.url)('../native/index.cjs') as NativeModuleLike;
 const engine = nativeEngineOf(native);

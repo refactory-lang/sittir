@@ -7,9 +7,9 @@
  * Compile-time only: `pnpm run type-check:cross-language`.
  */
 
-import type { DraftBuilders, Engine, DraftNode } from '@sittir/types';
-import type { PythonAPI } from '@sittir/python';
-import type { RustAPI } from '@sittir/rust';
+import type { DraftBuilders, Engine, DraftNode } from '@semmetree/types';
+import type { PythonAPI } from '@semmetree/python';
+import type { RustAPI } from '@semmetree/rust';
 
 declare const engine: Engine<RustAPI>;
 declare const loose: DraftBuilders<Engine<RustAPI>['build']>;

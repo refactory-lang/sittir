@@ -1,7 +1,10 @@
 import { afterAll, describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
+import { scopeBuilders } from '@semmetree/common/engine';
 import python from '../src/index.ts';
-import { coerceToExecStatement, coerceToString } from '../src/factories/coerce.ts';
+import * as coercers from '../src/factories/coerce.ts';
+
+const scoped = (engine: object) => scopeBuilders(engine, { ...coercers });
 
 describe.each(['object', 'arena'] as const)('a nested string_start config takes its quote, %s storage', (nodeStorage) => {
 	const engine = createEngine(python, { nodeStorage });
@@ -11,7 +14,7 @@ describe.each(['object', 'arena'] as const)('a nested string_start config takes 
 
 	it("renders '' for string_start: { quote: \"'\" }, the same as the bag form", async () => {
 		const py = await engine;
-		const nested = coerceToString({ stringStart: { quote: "'" }, contents: [] } as never);
+		const nested = scoped(py).coerceToString({ stringStart: { quote: "'" }, contents: [] } as never);
 		const bag = py.build.string({ contents: [] } as never, { quote: "'" } as never);
 		expect(String(await py.render(nested))).toBe("''");
 		expect(String(await py.render(bag))).toBe("''");
@@ -26,7 +29,7 @@ describe.each(['object', 'arena'] as const)('a nested config tagged with its kin
 
 	it('accepts the stamped id of string_start as the tag, and renders its quote', async () => {
 		const py = await engine;
-		const tagged = coerceToString({ stringStart: { $type: py.kinds.StringStart, quote: "'" }, contents: [] } as never);
+		const tagged = scoped(py).coerceToString({ stringStart: { $type: py.kinds.StringStart, quote: "'" }, contents: [] } as never);
 		expect(String(await py.render(tagged))).toBe("''");
 	});
 });
@@ -40,7 +43,7 @@ describe.each(['object', 'arena'] as const)('an option split keeps the slots the
 	it("renders r'' for a string_start whose prefix is a getter and whose quote is its own", async () => {
 		const py = await engine;
 		const start = Object.defineProperty({ quote: "'" }, 'prefix', { get: () => 'r', enumerable: false });
-		const built = coerceToString({ stringStart: start, contents: [] } as never);
+		const built = scoped(py).coerceToString({ stringStart: start, contents: [] } as never);
 		expect(String(await py.render(built))).toBe("r''");
 	});
 });
@@ -54,7 +57,7 @@ describe.each(['object', 'arena'] as const)('a tag split keeps the slots the con
 	it("renders r'' for a tagged string_start whose prefix is a non-enumerable getter", async () => {
 		const py = await engine;
 		const start = Object.defineProperty({ $type: py.kinds.StringStart, quote: "'" }, 'prefix', { get: () => 'r', enumerable: false });
-		const built = coerceToString({ stringStart: start, contents: [] } as never);
+		const built = scoped(py).coerceToString({ stringStart: start, contents: [] } as never);
 		expect(String(await py.render(built))).toBe("r''");
 	});
 
@@ -93,8 +96,8 @@ describe('a tagged config built from nodes read out of a parse, object storage',
 		const parsed = find(tree.root ?? tree);
 		expect(parsed).toBeDefined();
 		const slots = { stringStart: parsed!['stringStart']!(), contents: parsed!['contents']!(), stringEnd: parsed!['stringEnd']!() };
-		const untagged = String(await py.render(coerceToExecStatement({ code: slots } as never)));
-		const tagged = String(await py.render(coerceToExecStatement({ code: { $type: py.kinds.String, ...slots } } as never)));
+		const untagged = String(await py.render(scoped(py).coerceToExecStatement({ code: slots } as never)));
+		const tagged = String(await py.render(scoped(py).coerceToExecStatement({ code: { $type: py.kinds.String, ...slots } } as never)));
 		expect(untagged).toBe("exec r'a'");
 		expect(tagged).toBe(untagged);
 	});
@@ -112,7 +115,7 @@ describe.each(['object', 'arena'] as const)('a lexed config without its options 
 		['no keys at all', {}]
 	] as const)('builds a string_start with %s', async (_label, stringStart) => {
 		const py = await engine;
-		const built = coerceToString({ stringStart, contents: [] } as never);
+		const built = scoped(py).coerceToString({ stringStart, contents: [] } as never);
 		const expected = _label === 'no keys at all' ? '""' : 'r""';
 		expect(String(await py.render(built))).toBe(expected);
 	});

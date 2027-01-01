@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import typescript from '../src/index.ts';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 import { TSKindId } from '../src/kinds.ts';
 
 const ts = await createEngine(typescript);

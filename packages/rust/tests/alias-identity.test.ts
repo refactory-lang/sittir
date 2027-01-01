@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 import rust, { type Engine } from '../src/index.ts';
 import { nativeEngineOf } from '../../common/src/engine.ts';
 import { getActiveBackend } from '../src/backend.ts';

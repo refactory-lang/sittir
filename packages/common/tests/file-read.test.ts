@@ -3,7 +3,7 @@ import { mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import rust from '@sittir/rust';
+import rust from '@semmetree/rust';
 import { createEngine } from '../src/create-engine.ts';
 import { getActiveBackend } from '../../rust/src/backend.ts';
 import { ParseErrors } from '../src/parse-errors.ts';
@@ -20,7 +20,7 @@ function addon() {
 const text = '// 🦀\r\nfn café() {}\r\n';
 
 beforeEach(() => {
-	directory = mkdtempSync(join(tmpdir(), 'sittir-read-'));
+	directory = mkdtempSync(join(tmpdir(), 'semmetree-read-'));
 	path = join(directory, '源.rs');
 });
 

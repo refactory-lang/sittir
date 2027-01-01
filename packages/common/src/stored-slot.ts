@@ -1,4 +1,4 @@
-import type { NodeCoordinate } from '@sittir/types';
+import type { NodeCoordinate } from '@semmetree/types';
 import { dataReadAt, keepDataRead } from './data-read.ts';
 import { engineOf, hydrateStored, liveTreeOf, NO_ENGINE, treeEngineHandle, type EngineHandle, type TreeEngineHandle, type ViewNode } from './engine-scope.ts';
 import { HANDLE, INPUT, isObjectNode, isRecordPosition, resolveRoot, type Held, type ObjectLink } from './handle.ts';

@@ -7,8 +7,8 @@ import type { IsPreferencePath } from '../../dsl/primitives/preference-path.ts';
 import { wire } from '../../dsl/wire/wire.ts';
 import { field, variant, preference } from '../../dsl/index.ts';
 import { alias, field as authoringField, role } from '../../dsl/dsl-authoring.ts';
-import type { SymbolRule } from '@sittir/model/grammar-json';
-import type { ReplacingFn } from '@sittir/model/transform';
+import type { SymbolRule } from '@semmetree/model/grammar-json';
+import type { ReplacingFn } from '@semmetree/model/transform';
 import { emptyBase } from '../../__tests__/helpers/empty-base.ts';
 
 type RustEnriched = EnrichedGrammar<typeof rustBase>['rules'];

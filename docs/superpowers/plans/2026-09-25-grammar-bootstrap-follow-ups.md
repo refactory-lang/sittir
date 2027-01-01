@@ -6,14 +6,14 @@ is worked around in the grammar packages today; none is fixed in codegen.
 ## 1. wire's base parameter is optional but semantically required (closed)
 
 Closed: `wire(cfg, base)` requires the base, and grammars compose through
-`sittirGrammar(base, cfg)`, where enrich sees the authored `groups:` patterns
+`semmetreeGrammar(base, cfg)`, where enrich sees the authored `groups:` patterns
 and declines a group they cover, so wire has no minted group to adopt.
 
 `wire(cfg, base?)` accepts a missing base, yet without it wire silently
 skips its base-dependent passes: no passthrough callbacks for base rules,
 no enrich-clause inline registration, no body-pattern group replacement
 over base rules, and no adoption of enrich-minted groups. Patches that
-write through an enrich group-lift then land only in sittir's IR and never
+write through an enrich group-lift then land only in semmetree's IR and never
 reach the parser, so the two pipelines disagree with no error.
 
 - Shape that hit it: `grammar(enrichedBase, wire({...patches}))`, with the
@@ -22,7 +22,7 @@ reach the parser, so the two pipelines disagree with no error.
   `wire({...}, enrichedBase)` composition for the bootstrap template and
   every grammar on disk.
 - Fix direction: make the base required, or fold the composition into a
-  single `sittirGrammar(base, cfg)` entry point. That entry point also lets
+  single `semmetreeGrammar(base, cfg)` entry point. That entry point also lets
   enrich see the authored config, so wire's `adoptMintedGroups` bridge can go
   (enrich declines a mint an authored `groups:` pattern covers). At the very
   least, raise a wire-time error when patches are present and the base is
@@ -66,7 +66,7 @@ With only the two `variant()` patches on scm's `named_node_group` (no
 
 ```text
 error[E0308]: mismatched types
-  --> rust/crates/sittir-scm/src/render/node.rs
+  --> rust/crates/semmetree-scm/src/render/node.rs
    expected `Vec<SlotValue<NamedNodeGroupContentNodeSlot, false>>`, found `SlotValue<_, _>`
 ```
 
@@ -76,7 +76,7 @@ arity disagreement hasn't been traced. The shipped grammar avoids it with
 `field('last')`, which takes `X` out of `content`.
 
 - Reproduce: drop `'1/1/1/0': field('last')` from
-  `packages/scm/grammar.sittir.ts`, regenerate scm, then run
+  `packages/scm/grammar.smtree.ts`, regenerate scm, then run
   `cargo check --workspace`.
 - Fix direction: the slot's node type has to take its arity per arm
   (or the slot has to split per arm) when variant arms give it different
@@ -89,7 +89,7 @@ arity disagreement hasn't been traced. The shipped grammar avoids it with
 change no longer leaves an unstable grammar's manifest stale. `stable` gates only
 `validate counts`, the censuses and the baseline ratchets.
 
-Each grammar's `.sittir/generated.manifest.json` records a `source_hash` over
+Each grammar's `.smtree/generated.manifest.json` records a `source_hash` over
 the codegen source. `regen:all` regenerates only stable grammars, so any
 change under `packages/codegen/src/` leaves an unstable grammar's committed
 manifest stale, with nothing failing at commit time. The first sign is later:

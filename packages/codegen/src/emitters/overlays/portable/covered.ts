@@ -1,7 +1,7 @@
 import { entriesHolding, readableEntries } from '../../../bindings/read-entries.ts';
-import type { PlanItems } from '@sittir/model/plan-holds';
-import type { PortableCondition } from '@sittir/model/portable-read-table';
-import type { QueryPlan, QuerySubject } from '@sittir/types';
+import type { PlanItems } from '@semmetree/model/plan-holds';
+import type { PortableCondition } from '@semmetree/model/portable-read-table';
+import type { QueryPlan, QuerySubject } from '@semmetree/types';
 import type { ReadEntry } from '../../../bindings/routes.ts';
 import { emitShapeFailures, type EmitShapeFailure } from '../../../compiler/diagnostics/emit-diagnostics.ts';
 import { isMultiple, isNodeRef, isNonEmpty, isRequired, isTerminalValue, isUnresolvedRef, type NodeRef } from '../../../compiler/model/node-map.ts';

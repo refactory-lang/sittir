@@ -1,11 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
+import { scopeBuilders } from '@semmetree/common/engine';
 import regex from '../src/index.ts';
-import { buildCountQuantifierGroup } from '../src/factories/raw.ts';
+import * as raw from '../src/factories/raw.ts';
 
 const trusting = await createEngine(regex, { api: 'strict' });
 const verifying = await createEngine(regex, { api: 'strict', verifyStructure: 'runtime' });
 const trustingObjects = await createEngine(regex, { api: 'strict', nodeStorage: 'object' });
+const { buildCountQuantifierGroup } = scopeBuilders(trustingObjects, { ...raw });
 
 const quantifier = (engine: typeof trusting, content: unknown) =>
 	(engine.build.countQuantifier as unknown as (config: { content: unknown }) => { $render(): string })({ content });
@@ -24,8 +26,8 @@ describe('a value the strict types refuse, given anyway: the default mode trusts
 		expect(() => quantifier(verifying, 1n)).toThrow('CountQuantifier.content: a strict factory takes a built node, not a bigint');
 	});
 
-	it('a hidden helper built outside any engine is never checked, and the native decode refuses a wrong-typed value in its optional leaf slot', () => {
-		const rendered = (digits: unknown) => trusting.render(buildCountQuantifierGroup(digits as never)).toString();
+	it('a hidden helper of an object engine is never checked, and the native decode refuses a wrong-typed value in its optional leaf slot', () => {
+		const rendered = (digits: unknown) => trustingObjects.render(buildCountQuantifierGroup(digits as never)).toString();
 		expect(() => rendered(1n)).toThrow(/DecimalDigitsNode: expected a string, a kind id or an object, not a bigint/);
 		expect(() => rendered(true)).toThrow(/DecimalDigitsNode: expected a string, a kind id or an object, not a boolean/);
 		expect(() => rendered({})).toThrow(/DecimalDigitsNode: an object carries no `\$text`, and the kind has no fixed text/);

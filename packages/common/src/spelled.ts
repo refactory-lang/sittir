@@ -1,4 +1,4 @@
-import type { LanguageSlots } from '@sittir/types';
+import type { LanguageSlots } from '@semmetree/types';
 
 let stored = false;
 

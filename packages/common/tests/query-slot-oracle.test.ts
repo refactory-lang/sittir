@@ -1,9 +1,9 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import type { LanguageSlots } from '@sittir/types';
-import rust from '@sittir/rust';
-import python from '@sittir/python';
-import typescript from '@sittir/typescript';
+import type { LanguageSlots } from '@semmetree/types';
+import rust from '@semmetree/rust';
+import python from '@semmetree/python';
+import typescript from '@semmetree/typescript';
 import { createEngine } from '../src/create-engine.ts';
 import { spanSlicer } from '../src/span.ts';
 import { spanOf } from '../src/utils.ts';
@@ -11,7 +11,7 @@ import { identityOf } from './support/occurrences.ts';
 import { hooks as rustHooks } from '../../rust/src/api.ts';
 import { hooks as pythonHooks } from '../../python/src/api.ts';
 import { hooks as typescriptHooks } from '../../typescript/src/api.ts';
-import { slotRowsOf } from '@sittir/model/slot-rows';
+import { slotRowsOf } from '@semmetree/model/slot-rows';
 
 type Node = { readonly $type: number; readonly $_layout: { readonly at: { readonly $span: { readonly start: number; readonly end: number } } } };
 type View = Iterable<Node> & { ofType(kind: number): View; where(condition: (c: Record<string, { eq(v: unknown): unknown; match(p: RegExp): unknown }>) => unknown): View };
@@ -21,7 +21,7 @@ const ORACLE_TIMEOUT = 60_000;
 const source = (path: string): string => readFileSync(new URL(`../../../${path}`, import.meta.url), 'utf8');
 
 const GRAMMARS = [
-	['rust', () => createEngine(rust), rustHooks.slots, source('rust/crates/sittir-core/src/query.rs')],
+	['rust', () => createEngine(rust), rustHooks.slots, source('rust/crates/semmetree-core/src/query.rs')],
 	['python', () => createEngine(python), pythonHooks.slots, `${source('docs/superpowers/probes/2026-10-13-node-flags/census.py')}\nfrom ..flags import census\n`],
 	['typescript', () => createEngine(typescript), typescriptHooks.slots, source('packages/common/src/query.ts')]
 ] as const;

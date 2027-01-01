@@ -1,5 +1,5 @@
-import type { SlotTable } from '@sittir/model/slot-rows';
-import type { LanguageSlots } from '@sittir/types';
+import type { SlotTable } from '@semmetree/model/slot-rows';
+import type { LanguageSlots } from '@semmetree/types';
 
 /** The slot functions of a language with these rows, as `slots.ts` answers for a generated one. */
 export function languageSlotsOf(rows: SlotTable): LanguageSlots {

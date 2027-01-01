@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import type { Engine } from '@sittir/types';
+import type { Engine } from '@semmetree/types';
 import python, { type PythonAPI } from '../src/index.ts';
 
 async function engineWithMemory() {

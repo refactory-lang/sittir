@@ -10,9 +10,9 @@
 // equal the records'. A placed node has no span and no query address in either:
 // it stands where nothing was read.
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
-import { sharedEngine } from '@sittir/common/testing';
-import { nodeAddressOf, spanOf, treeOf } from '@sittir/common/utils';
+import { createEngine } from '@semmetree/common';
+import { sharedEngine } from '@semmetree/common/testing';
+import { nodeAddressOf, spanOf, treeOf } from '@semmetree/common/utils';
 import rust from '../src/index.ts';
 
 const records = await sharedEngine(() => createEngine(rust));

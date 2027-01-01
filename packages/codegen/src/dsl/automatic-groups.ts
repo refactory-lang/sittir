@@ -1,6 +1,6 @@
-import type { Rule } from '@sittir/model/rule';
+import type { Rule } from '@semmetree/model/rule';
 import { isChoiceType, isPrecWrapper, isSymbolType } from '../types/runtime-shapes.ts';
-import { type RuntimeRule } from '@sittir/model/runtime-shapes';
+import { type RuntimeRule } from '@semmetree/model/runtime-shapes';
 import { recordMintOwner, type EnrichCtx, type EnrichRuleOrigin } from './enrich-ctx.ts';
 import { flattenedListBody, mintedBodyPrecs, ruleKey, rulesEqual, separatedListBodyInfo, unwrapPrec, type SeparatedListBodyInfo } from './rule-patterns.ts';
 

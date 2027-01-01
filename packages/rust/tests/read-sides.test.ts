@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
-import { recordOf } from '@sittir/common/utils';
+import { createEngine } from '@semmetree/common';
+import { recordOf } from '@semmetree/common/utils';
 import rust from '../src/index.ts';
 
 type ReadArena = { readSide(key: number, side: 'leading' | 'trailing' | 'inner'): unknown[] };

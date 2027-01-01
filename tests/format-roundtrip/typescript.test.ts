@@ -4,8 +4,8 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { createEngine } from '@sittir/common';
-import typescript from '@sittir/typescript';
+import { createEngine } from '@semmetree/common';
+import typescript from '@semmetree/typescript';
 import {
 	loadFixtureSource,
 	loadFormatCorpusEntries,

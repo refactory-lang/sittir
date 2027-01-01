@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 import rust from '../src/index.ts';
 
 const SOURCE = 'use x;\n\nfn process(input: &str) {\n    // keep me\n    println!("{}",   input);\n}\n';
@@ -143,7 +143,7 @@ describe('the language facts an engine shares', () => {
 		expect(() => {
 			(first.build as unknown as Record<string, unknown>).identifier = () => undefined;
 		}).toThrow(/read-only/);
-		expect(second.trivia.comment).toBe(first.trivia.comment);
+		expect(second.trivia.innerKinds).toBe(first.trivia.innerKinds);
 		expect(second.parse('fn f() {}\n').statements()).toHaveLength(1);
 	});
 

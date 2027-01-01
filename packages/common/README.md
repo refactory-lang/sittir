@@ -1,10 +1,10 @@
-# @sittir/common
+# @semmetree/common
 
-The shared runtime boundary for Sittir: language loading, engine ownership, node operations, query evaluation, and native integration.
+The shared runtime boundary for Semmetree: language loading, engine ownership, node operations, query evaluation, and native integration.
 
 ```ts
-import { createEngine } from '@sittir/common';
-import rust from '@sittir/rust';
+import { createEngine } from '@semmetree/common';
+import rust from '@semmetree/rust';
 
 using rs = await createEngine(rust);
 rs.build.identifier('value').$render(); // "value"
@@ -17,7 +17,7 @@ The language descriptor supplies the generated API and native binding. There is 
 For a language with bindings, `api: 'portable'` returns an engine over the cross-language vocabulary. It parses source into plain structures, each named by its vocabulary path in `$path`, and builds nodes from them with one function per path:
 
 ```ts
-import python from '@sittir/python';
+import python from '@semmetree/python';
 
 using py = await python.createEngine({ api: 'portable' });
 const file = py.parse('a = 1\n');

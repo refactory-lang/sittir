@@ -2,7 +2,7 @@
 
 This is the probe behind [the exclusions in the builders spec](../../specs/2026-12-25-builders-design.md#9-what-one-node-may-hold-exclusions). It answers two questions:
 
-1. Across the three grammars, which combinations of one node's own facts does sittir's parser accept, while the language rejects them?
+1. Across the three grammars, which combinations of one node's own facts does semmetree's parser accept, while the language rejects them?
 2. Can a builder's types refuse such a combination, and name it in the message?
 
 ## Run
@@ -11,13 +11,13 @@ This is the probe behind [the exclusions in the builders spec](../../specs/2026-
 pnpm exec tsx docs/superpowers/probes/2026-10-19-modifier-exclusions/census.mts [checkout]
 ```
 
-`checkout` names the tree whose parsers (`packages/<g>/.sittir/parser.wasm`) and node models (`packages/<g>/src/node-model.json5`) are read. It defaults to this repository.
+`checkout` names the tree whose parsers (`packages/<g>/.smtree/parser.wasm`) and node models (`packages/<g>/src/node-model.json5`) are read. It defaults to this repository.
 
 - **`sites.mts`**: per grammar, each modifier-bearing kind in a source template that compiles with none of its atoms.
   - An atom is one fact of the node: a modifier keyword, a form of a slot (a private name, a rest or `this` pattern), or a slot filled or left empty.
   - Each atom names the model slot that holds it, when the kind's model has one.
 - **`census.mts`** builds every combination of up to three atoms at each site, at most one per position.
-  - It renders each combination in every order of its modifiers, and keeps the orders sittir's parser reads with no error and with the site's kind present.
+  - It renders each combination in every order of its modifiers, and keeps the orders semmetree's parser reads with no error and with the site's kind present.
   - It judges those with the language's compiler, through the over-acceptance probe's judges (`../2026-10-15-grammar-over-acceptance/judges.mts`): tsc 7, CPython's `compile()`, rustc in edition 2024.
   - Only syntax and grammar errors count. For TypeScript that is TS1xxx, TS17xxx and TS18xxx, plus TS2369 (a parameter property outside a constructor), a grammar rule the checker numbers among the type errors. So a type error in a template never reads as a combination's.
 - **`results/<grammar>.tsv`**: every combination, with its verdict, minimality, line, the kind parsed, the compiler's codes and the witness.

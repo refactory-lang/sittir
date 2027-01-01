@@ -7,10 +7,10 @@ import type { SitePreference } from '../../compiler/model/site-preferences.ts';
 import { makeMinimalNodeMap, makeSiteKindsNodeMap, displayFamilyNodeMap, withGeneratedIdTables, withGeneratedIdTablesNode } from '../../__tests__/helpers/node-map-fixtures.ts';
 import { AssembledPunctuation } from '../../compiler/model/node-map.ts';
 import { collectKindEntries, findKindEntry } from '../../compiler/model/kind-discriminant.ts';
-import { NO_JOINS } from '@sittir/model/join-seams';
+import { NO_JOINS } from '@semmetree/model/join-seams';
 import { EmitHaltedError } from '../../types/diagnostics.ts';
-import { STRING } from '@sittir/model/rule-types'; // @rule-type-consts
-import { DEDENT_TEXT, INDENT_TEXT } from '@sittir/model/spacing';
+import { STRING } from '@semmetree/model/rule-types'; // @rule-type-consts
+import { DEDENT_TEXT, INDENT_TEXT } from '@semmetree/model/spacing';
 
 const SPACING = ['tight', 'space', 'newline'].map((k) => ({ value: k, kind: k }));
 const kindEntries = [

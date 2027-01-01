@@ -1,5 +1,5 @@
 import { describe, expectTypeOf, it } from 'vitest';
-import type { Admit } from '@sittir/types';
+import type { Admit } from '@semmetree/types';
 import type { MappedType, MappedTypeReadonlyToken, TSKindId } from '../src/types.ts';
 
 type HeldToken = NonNullable<MappedType.LooseConfig['readonlyToken']>;

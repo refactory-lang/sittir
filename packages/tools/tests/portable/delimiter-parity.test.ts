@@ -1,15 +1,15 @@
 import { afterAll, describe, expect, it, vi } from 'vitest';
-import { dataOf, nodeAddressOf, treeOf } from '@sittir/common/utils';
+import { dataOf, nodeAddressOf, treeOf } from '@semmetree/common/utils';
 import { routeReadOf } from '../../../common/src/record-view.ts';
-import type { QueryPlan } from '@sittir/types';
+import type { QueryPlan } from '@semmetree/types';
 import { requireGrammarModule } from '../../src/grammar-internals.ts';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 import { languageByName } from '../../src/languages.ts';
 import { loadCorpusEntries } from '../../src/validate/common.ts';
 import { releaseTrackedEngines } from '../helpers/track-engines.ts';
-import { slotRowsOf } from '@sittir/model/slot-rows';
+import { slotRowsOf } from '@semmetree/model/slot-rows';
 
-vi.mock('@sittir/common', async (importOriginal) => (await import('../helpers/track-engines.ts')).trackingEngines(await importOriginal<typeof import('@sittir/common')>()));
+vi.mock('@semmetree/common', async (importOriginal) => (await import('../helpers/track-engines.ts')).trackingEngines(await importOriginal<typeof import('@semmetree/common')>()));
 afterAll(releaseTrackedEngines);
 
 interface Walked {

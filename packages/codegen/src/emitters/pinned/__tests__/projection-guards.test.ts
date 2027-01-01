@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { PORTABLE_PATHS_FILE } from '@sittir/model/grammars';
+import { PORTABLE_PATHS_FILE } from '@semmetree/model/grammars';
 import { grammarPackages } from '../../../grammars.ts';
 
 const CONSTANT_HOLD = /const (held\d+) = (true|false);/g;

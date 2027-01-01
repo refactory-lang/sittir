@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { ALIAS, CHOICE, FIELD, PATTERN, REPEAT, SEQ, STRING, SYMBOL } from '@sittir/model/rule-types';
+import { ALIAS, CHOICE, FIELD, PATTERN, REPEAT, SEQ, STRING, SYMBOL } from '@semmetree/model/rule-types';
 import { assemblePredicted } from '../../../../__tests__/helpers/linked.ts';
 import { buildNodeMap } from '../../../../__tests__/helpers/synth-node-map.ts';
 import { evaluateTempGrammar } from '../../../../__tests__/helpers/temp-grammar.ts';
-import { EMPTY_VOCABULARY, modifierVocabulary } from '../../../../__tests__/helpers/vocabulary.ts';
+import { EMPTY_VOCABULARY, modifierVocabulary, vocabularyWithDefault } from '../../../../__tests__/helpers/vocabulary.ts';
 import { readBindings, resolveModifiers, slotModelOf } from '../../../../bindings/index.ts';
 import { hydrateSlotRefs } from '../../../../compiler/assemble.ts';
 import { collectKindEntries } from '../../../../compiler/model/kind-discriminant.ts';
@@ -35,11 +35,11 @@ const DECLARATOR = ['(declarator) @declaration.variable', '(declarator name: (_)
 
 const pathOf = (binding: unknown, claims: readonly string[]) => pathIn(rulesWith(binding), claims);
 
-const pathIn = async (rules: never, claims: readonly string[]) => {
+const pathIn = async (rules: never, claims: readonly string[], declared: readonly string[] = DECLARATOR, vocabulary = EMPTY_VOCABULARY) => {
 	const { nodeMap, generatedIdTables } = buildNodeMap(rules);
 	const kindEntries = collectKindEntries(nodeMap, generatedIdTables);
 	const model = slotModelOf(buildNodeModel(nodeMap, generatedIdTables), { rules, supertypes: [] });
-	const input = { grammar: 'g', bindings: await readBindings([...HOLDERS, ...DECLARATOR, ...claims].join('\n')), model, textTokens: new Set<string>(), layoutSlots: [], vocabulary: EMPTY_VOCABULARY };
+	const input = { grammar: 'g', bindings: await readBindings([...HOLDERS, ...declared, ...claims].join('\n')), model, textTokens: new Set<string>(), layoutSlots: [], vocabulary };
 	const path = emitPortable(input, nodeMap, kindEntries, new Map()).emit.table.paths['declaration.variable']!;
 	const armOf = (builder: string) => path.arms.find((arm) => arm.builder === builder);
 	return { root: path.root, declarator: armOf('declarator'), binding: armOf('binding') };
@@ -91,21 +91,13 @@ describe('a path two of whose arms state the same slots, each taken by several s
 		expect(binding?.holders?.length).toBe(2);
 	});
 
-	it('builds at the root through the kind the bindings mark as the default, and keeps the other to its holders', async () => {
-		const { root, declarator, binding } = await pathOf(NAME_AND_VALUE, ['((binding) @declaration.variable (#set! default))', ...SLOTS.slice(1)]);
+	it("builds at the root through the kind whose claim has the default form's name, and keeps the other to its holders", async () => {
+		const named = [...DECLARATOR.with(0, '(declarator) @declaration.variable.Declarator'), '(binding) @declaration.variable.Binding', ...SLOTS.slice(1)];
+		const { root, declarator, binding } = await pathIn(rulesWith(NAME_AND_VALUE), named, [], vocabularyWithDefault('declaration.variable', { place: 'Binding' }));
 		expect(root).toBe(true);
 		expect(binding?.holders).toBeUndefined();
 		expect(declarator?.holders?.length).toBe(2);
-	});
-
-	it('refuses two defaults on it, and a default on a path one kind claims, naming the line', async () => {
-		const marked = '((binding) @declaration.variable (#set! default))';
-		await expect(pathOf(NAME_AND_VALUE, [marked, ...SLOTS.slice(1), '((declarator) @declaration.variable (#set! default))'])).rejects.toThrow(
-			'bindings.scm line 15: #set! default marks declarator, but line 12 marks binding as the default of declaration.variable already'
-		);
-		await expect(pathOf(NAME_AND_VALUE, ['((binding) @declaration.constant (#set! default))', '(binding name: (_) @name)', '(binding value: (_) @value)'])).rejects.toThrow(
-			'bindings.scm line 12: #set! default marks binding, the only kind that claims declaration.constant'
-		);
+		expect((await pathIn(rulesWith(NAME_AND_VALUE), named, [])).root).toBe(false);
 	});
 
 	it('has no root build when they are two kinds', async () => {

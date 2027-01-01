@@ -8,7 +8,7 @@ export const grammarRule: CommandModule = {
 		withGrammar(defineCommand(program, grammarRule))
 			.argument('<kind>', 'Rule name in the grammar.json')
 			.action(async (kind: string, opts: { grammar?: string }) => {
-				const { grammarRule: runGrammarRule } = await import('@sittir/tools');
+				const { grammarRule: runGrammarRule } = await import('@semmetree/tools');
 				const code = await runGrammarRule({ grammar: opts.grammar ?? 'rust', kind });
 				if (code !== 0) process.exitCode = code;
 			});

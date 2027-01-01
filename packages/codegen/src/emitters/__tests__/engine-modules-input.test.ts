@@ -18,7 +18,6 @@ describe('apiEmitInput', () => {
 			api: 'PythonAPI',
 			nodeType: 'PythonNode',
 			typeMap: 'PythonTypeMap',
-			rootTypeName: 'Module',
 			rootTreeTypeName: 'ModuleTree',
 			rootKinds: [108],
 			builderModes: [
@@ -53,7 +52,7 @@ describe('backendEmitInput', () => {
 		expect(backendEmitInput({ grammar: 'rust' })).toEqual({
 			grammar: 'rust',
 			loader: 'index.cjs',
-			binaryName: 'sittir-rust',
+			binaryName: 'semmetree-rust',
 			platformPackage: expect.stringContaining('rust'),
 			renderNodeAbi: NATIVE_RENDER_NODE_ABI
 		});

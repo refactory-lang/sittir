@@ -1,6 +1,6 @@
 import { afterAll, describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
-import type { LayoutWork } from '@sittir/common/engine';
+import { createEngine } from '@semmetree/common';
+import type { LayoutWork } from '@semmetree/common/engine';
 import { languageByName } from '../src/languages.ts';
 import { layoutWorkOf } from '../src/validate/stored-layout.ts';
 

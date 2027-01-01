@@ -3,15 +3,15 @@
  * exact type of its input, and a position takes it only when the input fits
  * the grammar kind that position holds.
  *
- * Compile-time only: `pnpm --filter @sittir/python type-check`.
+ * Compile-time only: `pnpm --filter @semmetree/python type-check`.
  */
 
 import python from '../src/index.ts';
 import { buildBareTuplePattern } from '../src/factories/raw.ts';
 import type { TSKindId } from '../src/kinds.ts';
 import type * as T from '../src/types.ts';
-import { createEngine } from '@sittir/common';
-import { Delimiter } from '@sittir/common/utils';
+import { createEngine } from '@semmetree/common';
+import { Delimiter } from '@semmetree/common/utils';
 
 const py = await createEngine(python);
 

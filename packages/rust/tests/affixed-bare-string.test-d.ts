@@ -2,7 +2,7 @@
  * Type-level pin: a bare string reaches a slot only through an unaffixed
  * candidate. An affixed kind (`metavariable`, `shebang`) is given as itself.
  *
- * Compile-time only: `pnpm --filter @sittir/rust type-check`.
+ * Compile-time only: `pnpm --filter @semmetree/rust type-check`.
  */
 
 import { ir } from '../src/ir.ts';

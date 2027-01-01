@@ -4,10 +4,10 @@
  * in the arm of a switch that runs statements, or in the first and last part of a `for`. The arm of a switch that gives
  * a value takes every expression.
  *
- * Compile-time only: `pnpm --filter @sittir/java type-check`.
+ * Compile-time only: `pnpm --filter @semmetree/java type-check`.
  */
 
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 import java from '../src/index.ts';
 
 const { build } = await createEngine(java);

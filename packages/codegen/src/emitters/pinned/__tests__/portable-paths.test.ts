@@ -1,6 +1,6 @@
 import { beforeAll, describe, expect, it } from 'vitest';
-import type { PortableCondition, PortableReadTable } from '@sittir/model/portable-read-table';
-import type { SlotTable } from '@sittir/model/slot-rows';
+import type { PortableCondition, PortableReadTable } from '@semmetree/model/portable-read-table';
+import type { SlotTable } from '@semmetree/model/slot-rows';
 import { bootstrapDir, isBootstrapped } from '../../../bootstrap/bootstrap.ts';
 import { idPathOf } from '../../overlays/portable/id-paths.ts';
 import { pathReader, type PathReader } from './support.ts';

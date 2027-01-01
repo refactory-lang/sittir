@@ -2,9 +2,9 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import type { LanguageSlots, StructureTable } from '@sittir/types';
-import { allGrammars, grammarPackageDir } from '@sittir/codegen/grammars';
-import { slotTableOf } from '@sittir/model/slot-rows';
+import type { LanguageSlots, StructureTable } from '@semmetree/types';
+import { allGrammars, grammarPackageDir } from '@semmetree/codegen/grammars';
+import { slotTableOf } from '@semmetree/model/slot-rows';
 
 interface Draft {
 	hasDraft(kind: number): boolean;
@@ -36,7 +36,7 @@ describe.each(allGrammars())("what a slot of %s's drafts takes", (grammar) => {
 
 	it('is what the loose builder makes of it, but for an option, a stored text and a kind without a loose builder, whose values stay as they are', async () => {
 		const { TSKindId } = await load<{ readonly TSKindId: Readonly<Record<number, string>> }>('kinds.ts');
-		const draft = await load<Draft>('factories/draft.ts');
+		const draft = await load<Draft>('draft/build.ts');
 		const slots = await load<LanguageSlots>('slots.ts');
 		const { structure } = await load<{ readonly structure: StructureTable }>('utils.ts');
 		const { resolveSlot, ...builders } = await load<Record<string, unknown> & { resolveSlot(kind: number, slot: string, value: unknown): unknown }>('factories/coerce.ts');

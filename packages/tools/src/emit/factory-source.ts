@@ -1,11 +1,11 @@
 import { type BuiltSided, buildFactoryNodeFromReference, type FactoryDispatchArtifacts, type FactoryEntry, type FactoryDispatchOpts, type IrEntry, type IrSurface, type ReadNodeLike, seatKindOf, type SeatTable, type SidedDraft } from '../validate/common.ts';
-import { type Seat } from '@sittir/model/node-model-members';
-import type { FactoryShape } from '@sittir/model/node-model-members';
-import type { NodeTrivia as ReadTrivia, TriviaEntry } from '@sittir/types';
-import type { TriviaSides } from '@sittir/common';
-import { isStorageKey, mapTriviaEntries, sidesOf } from '@sittir/common/utils';
-import { BLANK_KIND_ID } from '@sittir/model/blank-arm';
-import { arrayValue, arrowValue, assignmentValue, booleanValue, callValue, dottedValue, memberValue, nameValue, nullValue, numberValue, objectValue, sequenceValue, stringValue, subscriptValue, type ValueExpression } from '@sittir/codegen/value-expression';
+import { type Seat } from '@semmetree/model/node-model-members';
+import type { FactoryShape } from '@semmetree/model/node-model-members';
+import type { NodeTrivia as ReadTrivia, TriviaEntry } from '@semmetree/types';
+import type { TriviaSides } from '@semmetree/common';
+import { isStorageKey, mapTriviaEntries, sidesOf } from '@semmetree/common/utils';
+import { BLANK_KIND_ID } from '@semmetree/model/blank-arm';
+import { arrayValue, arrowValue, assignmentValue, booleanValue, callValue, dottedValue, memberValue, nameValue, nullValue, numberValue, objectValue, sequenceValue, stringValue, subscriptValue, type ValueExpression } from '@semmetree/codegen/value-expression';
 
 export type Surface = 'strict' | 'loose';
 
@@ -818,13 +818,13 @@ import {
 	treeParser,
 	type ModelFullForm
 } from '../validate/common.ts';
-import { Delimiter } from '@sittir/model/delimiter';
+import { Delimiter } from '@semmetree/model/delimiter';
 import { invoke } from '../codegen-surface.ts';
 import { languageByName } from '../languages.ts';
 import { outputSpellingSites, refuseRespelledOutput } from './output-spellings.ts';
 import type { GeneratedIdTables, GeneratedKindEntry } from '../codegen-surface.ts';
-import { findEntryForLiteralText } from '@sittir/model/symbol-table';
-import { emitFormatted } from '@sittir/codegen/emit-generated';
+import { findEntryForLiteralText } from '@semmetree/model/symbol-table';
+import { emitFormatted } from '@semmetree/codegen/emit-generated';
 
 function pascalCase(name: string): string {
 	const c = camelCase(name.replace(/[^A-Za-z0-9_]+/g, '_'));
@@ -1112,7 +1112,7 @@ export async function emitFactorySourceText(
 	const value = rebuildOf(root, rootKind, artifacts, { kindNameFromId, accessorOf, tree: handle, hydrate }, ctx);
 	for (const finding of new Set(leafFindings)) process.stderr.write(`[emit-factory-source] leaf finding: ${finding}\n`);
 	const flags = surface === 'loose' ? ` --surface loose${nested === 'configs' ? ' --nested configs' : ''}` : '';
-	const input = { command: `sittir tool emit-factory-source${flags}`, grammar, ...binding, strict: surface === 'strict', name: exportName, value };
+	const input = { command: `semmetree tool emit-factory-source${flags}`, grammar, ...binding, strict: surface === 'strict', name: exportName, value };
 	return emitFormatted(grammar, 'rebuild.ts', { module: 'examples/rebuild.ts', input });
 }
 

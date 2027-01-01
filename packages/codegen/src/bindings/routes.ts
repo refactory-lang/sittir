@@ -1,14 +1,14 @@
 import { WILDCARD, isFixedText, literalClaimOf, readsAbove, refineClaims, type RefinedClaim, isIdentifierPath, type Anchor, type BindingFacts, type CaptureSite, type ChildFact, type ClaimFact, type ContainerCapture, type ContainerFact, type SlotFact, type NamedSlotFact, type ModelNode, type PredicateFact, type Sibling, type SlotModel, type TemplateFact, isNamedSlot } from './facts.ts';
-import { type ModelSlot, type SlotSelector } from '@sittir/model/node-model-portable';
-import { pathHasFacts } from '@sittir/model/path-facts';
-import { type EnumMember } from '@sittir/model/node-model-members';
-import { Delimiter } from '@sittir/model/delimiter';
+import { type ModelSlot, type SlotSelector } from '@semmetree/model/node-model-portable';
+import { pathHasFacts } from '@semmetree/model/path-facts';
+import { type EnumMember } from '@semmetree/model/node-model-members';
+import { Delimiter } from '@semmetree/model/delimiter';
 import { boundKindName, camel, snake } from './names.ts';
-import { isParserHiddenName } from '@sittir/model/rule-patterns';
+import { isParserHiddenName } from '@semmetree/model/rule-patterns';
 import { leavesOut, takesLists, type BoundNaming, textValued, type Vocabulary } from './vocabulary.ts';
-import type { Pin, SlotStep } from '@sittir/model/node-model-portable';
+import type { Pin, SlotStep } from '@semmetree/model/node-model-portable';
 import { isSymbolLayout } from '../compiler/merge-shape.ts';
-import type { ContainerUnwrap, ContainerDataSlot } from '@sittir/model/node-model-portable';
+import type { ContainerUnwrap, ContainerDataSlot } from '@semmetree/model/node-model-portable';
 
 export interface LayoutSlot {
 	readonly kind: string | null;
@@ -2264,7 +2264,6 @@ export function resolveRoutes(given: GrammarInput): GrammarRoutes {
 		if (entries.length > 0) readEntries.set(kind, entries);
 	}
 	stateEmptySlots(input, readEntries);
-	refuseDefaults(readEntries);
 	for (const [kind, entries] of readEntries) readEntries.set(kind, stampRefinements(entries, input.vocabulary.namespaces, (entry) => claims[entry.index]!.basePath));
 
 	for (const entries of readEntries.values()) for (const entry of entries) refuseAnchoredCaptures(input.model, entry);
@@ -2510,17 +2509,6 @@ export const uncapturedKindsText = ({ names, holder, slot, kinds, line }: Omit<U
 	const listed = kinds.length > SHOWN_KINDS ? `${kinds.slice(0, SHOWN_KINDS).join(', ')} and ${kinds.length - SHOWN_KINDS} more` : kinds.join(', ');
 	return `the claim at bindings.scm line ${line} reads ${holder}'s ${slot} slot as ${names.map((name) => `@${name}`).join(' and ')}, but the slot also holds ${listed}, which a read would leave out. Capture ${kinds.length === 1 ? 'it' : 'them'}, mark ${kinds.length === 1 ? 'it' : 'them'} @dropped, or bar ${kinds.length === 1 ? 'it' : 'them'} from the claim with #not-kind-eq?`;
 };
-
-function refuseDefaults(readEntries: ReadonlyMap<string, readonly ReadEntry[]>): void {
-	const claims = [...readEntries.values()].flat();
-	for (const [path, entries] of Map.groupBy(claims, ({ vocab }) => vocab)) {
-		const [marked, ...others] = [...new Set(entries.flatMap(({ claim }) => (claim.default === true ? [claim] : [])))].sort((a, b) => a.line - b.line);
-		if (marked === undefined) continue;
-		const refused = ({ line, kind }: ClaimFact, reason: string): Error => new Error(`bindings.scm line ${line}: #set! default marks ${kind}, ${reason}`);
-		if (others.length > 0) throw refused(others[0]!, `but line ${marked.line} marks ${marked.kind} as the default of ${path} already`);
-		if (new Set(entries.map(({ claim }) => claim.kind)).size === 1) throw refused(marked, `the only kind that claims ${path}`);
-	}
-}
 
 function stateEmptySlots({ bindings: { emptySlots = [] }, model, vocabulary }: GrammarInput, readEntries: Map<string, ReadEntry[]>): void {
 	for (const { owner, name, line } of emptySlots) {

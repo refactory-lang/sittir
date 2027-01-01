@@ -1,12 +1,12 @@
 {
-	"name": "@sittir/cli",
+	"name": "@semmetree/cli",
 	"version": "0.1.0",
 	"private": true,
-	"description": "Unified sittir command-line surface",
+	"description": "Unified semmetree command-line surface",
 	"license": "MIT",
 	"type": "module",
 	"bin": {
-		"sittir": "./dist/cli.js"
+		"semmetree": "./dist/cli.js"
 	},
 	"main": "./dist/index.js",
 	"types": "./dist/index.d.ts",
@@ -29,8 +29,8 @@
 		"type-check": "tsrs --noEmit"
 	},
 	"dependencies": {
-		"@sittir/codegen": "workspace:*",
-		"@sittir/tools": "workspace:*",
+		"@semmetree/codegen": "workspace:*",
+		"@semmetree/tools": "workspace:*",
 		"commander": "^15.0.0-0"
 	},
 	"devDependencies": {

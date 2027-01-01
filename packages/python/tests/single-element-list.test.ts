@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
-import { sharedEngine } from '@sittir/common/testing';
-import { Delimiter } from '@sittir/common/utils';
+import { createEngine } from '@semmetree/common';
+import { sharedEngine } from '@semmetree/common/testing';
+import { Delimiter } from '@semmetree/common/utils';
 import { is } from '../src/is.ts';
 import python from '../src/index.ts';
 import type { ExpressionList, BareTuplePattern } from '../src/types.ts';

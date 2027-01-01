@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
-import { ERROR_KIND_ID } from '@sittir/common/error-kind';
-import { sharedEngine } from '@sittir/common/testing';
+import { createEngine } from '@semmetree/common';
+import { ERROR_KIND_ID } from '@semmetree/common/error-kind';
+import { sharedEngine } from '@semmetree/common/testing';
 import python from '../src/index.ts';
 
 const storages = {

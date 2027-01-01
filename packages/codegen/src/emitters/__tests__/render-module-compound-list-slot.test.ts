@@ -1,17 +1,17 @@
 import { describe, expect, it } from 'vitest';
 import { emittedTemplates } from './support/emitted-templates.ts';
-import { slot } from '@sittir/model/render-body';
-import { type Body } from '@sittir/model/render-body';
-import { NO_JOINS } from '@sittir/model/join-seams';
-import { PATTERN, SEQ, STRING, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
+import { slot } from '@semmetree/model/render-body';
+import { type Body } from '@semmetree/model/render-body';
+import { NO_JOINS } from '@semmetree/model/join-seams';
+import { PATTERN, SEQ, STRING, SYMBOL } from '@semmetree/model/rule-types'; // @rule-type-consts
 import { AssembledBranch, AssembledPattern, type AssembledNode } from '../../compiler/model/node-map.ts';
-import type { DelimiterMode, RenderRule } from '@sittir/model/rule';
+import type { DelimiterMode, RenderRule } from '@semmetree/model/rule';
 import { EmitHaltedError } from '../../types/diagnostics.ts';
-import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
+import type { GrammarDiagnostic } from '@semmetree/model/diagnostics';
 import { layoutNodes, makeNodeMapWith, withGeneratedIdTables } from '../../__tests__/helpers/node-map-fixtures.ts';
 import { emitRenderModule } from '../render-module.ts';
 import { type GeneratedKindEntry } from '../../dsl/symbol-table.ts';
-import { findEntryForLiteralText } from '@sittir/model/symbol-table';
+import { findEntryForLiteralText } from '@semmetree/model/symbol-table';
 import { nodeRsText } from './node-rs-text.ts';
 
 interface Member {
@@ -72,8 +72,8 @@ describe("a compound kind's list slot renders its own separator and delimiters",
 		);
 		const view = listViewOf(emitted, 'member');
 		expect(view).toContain('token: ",",');
-		expect(view).toContain('leading: ::sittir_core::view::Leading::Written,');
-		expect(view).toContain('trailing: ::sittir_core::view::Trailing::No,');
+		expect(view).toContain('leading: ::semmetree_core::view::Leading::Written,');
+		expect(view).toContain('trailing: ::semmetree_core::view::Trailing::No,');
 	});
 
 	it('writes the separator after the last item when the slot carries a mandatory trailing delimiter', async () => {
@@ -86,8 +86,8 @@ describe("a compound kind's list slot renders its own separator and delimiters",
 		);
 		const view = listViewOf(emitted, 'label');
 		expect(view).toContain('token: ":",');
-		expect(view).toContain('leading: ::sittir_core::view::Leading::No,');
-		expect(view).toContain('trailing: ::sittir_core::view::Trailing::Always,');
+		expect(view).toContain('leading: ::semmetree_core::view::Leading::No,');
+		expect(view).toContain('trailing: ::semmetree_core::view::Trailing::Always,');
 	});
 
 	it("does not give a list slot without a separator another slot's separator", async () => {
@@ -101,8 +101,8 @@ describe("a compound kind's list slot renders its own separator and delimiters",
 		expect(listViewOf(emitted, 'label')).toContain('token: ":",');
 		const statements = listViewOf(emitted, 'statements');
 		expect(statements).toContain('token: "",');
-		expect(statements).toContain('leading: ::sittir_core::view::Leading::No,');
-		expect(statements).toContain('trailing: ::sittir_core::view::Trailing::No,');
+		expect(statements).toContain('leading: ::semmetree_core::view::Leading::No,');
+		expect(statements).toContain('trailing: ::semmetree_core::view::Trailing::No,');
 	});
 
 	it('refuses an optional delimiter on a compound kind, which has no field to record it per node', async () => {

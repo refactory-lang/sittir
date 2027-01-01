@@ -1,7 +1,7 @@
 // A string literal stands in an expression as well as in a `#line` or
 // `#pragma` directive, so it holds comments as any other expression does.
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 import language from '../src/index.ts';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */

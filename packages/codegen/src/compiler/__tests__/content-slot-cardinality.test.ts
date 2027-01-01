@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { collectSlots } from '../collect-slots.ts';
 import { isNonEmpty, isRequired } from '../model/node-map.ts';
-import type { SimplifiedRule } from '@sittir/model/rule';
+import type { SimplifiedRule } from '@semmetree/model/rule';
 
 describe('repeat slot cardinality', () => {
 	it.each(['content', 'clauses'])('preserves repeat1 for the %s field', (fieldName) => {

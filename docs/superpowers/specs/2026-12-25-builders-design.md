@@ -90,7 +90,7 @@ A builder that needs one slot takes that slot's value itself, beside its config.
 
 - **An enum member is given by its kind id,** never by its text (the user, 2026-12-15: "take the enum values (kindIds) only - no runtime lookup"), also in a slot that holds nothing else. `typeAnnotation(TSKindId.StringKeyword)` builds the keyword type and `typeAnnotation('string')` doesn't compile. The check in the types is generated from the enum's members and costs nothing at run time (the user, 2026-12-15: "Add the type guard").
 - **A word that is no enum member,** in an operator slot for instance, is given by its text or its kind id (the user, 2026-12-22: "Enum members only", and "Keep both forms"). A text that is both, such as rust's `bool` or typescript's `any`, is the word.
-- **A reserved word given as text is refused by the types wherever it builds nothing,** as the builder refuses it at run time: `typeAliasDeclaration({ name: 'N', value: 'null' })` doesn't compile and `kinds.Null` does. A reserved word that builds, such as `'this'` there, stays.
+- **A reserved word given as text is refused by the types wherever it builds nothing,** as the builder refuses it at run time: `typeAliasDeclaration({ name: 'N', value: 'null' })` doesn't compile and `kinds.Null` does. A reserved word that builds, such as `'this'` there, stays. This holds on both surfaces, for each of several names (`build.identifier('a', 'class')`) and at any depth of a portable structure. The portable types know a word by its path and slot. Where one place of a slot takes it and another doesn't, as java's `returnType: 'void'` in a class and in an annotation type, they let it pass and the builder refuses it.
 - **A member's text that gets past the types** goes through rule 1 like any other: it becomes the leaf it matches, which prints the same text. If no leaf of the slot matches, it is refused in every mode, and the error names the slot and the member's kind id. Under `verifyStructure: 'runtime'` it is always refused.
 - **A number that isn't a kind id the slot holds is a number.** Where the slot takes one it builds the literal, so typescript's `arguments(75)` is `(75)`, although 75 is also the id of `super`. Only the types can refuse a kind id there. A member of the caller's own enum is a number.
 - **Where the slot takes no number,** a loose builder refuses it at the call and names the slot. A strict one builds the node, which fails when it is printed, or at the call under `'runtime'`.
@@ -202,7 +202,7 @@ Each name is a text or a node of `identifier.simple`. The language writes its ow
 | rust | a path: 280; a type: 181; the type of a struct literal: 2 |
 | python | a dotted name: 19 and 2 more, by the place; a type after type arguments: 26, which no plain names can build |
 
-- **On its own** it is the kind whose binding says so, one for each language: typescript's `nested_identifier`, java's `scoped_identifier`, rust's `scoped_identifier`, python's `dotted_name`. The bindings mark it, `((scoped_identifier) @identifier.scoped.Path (#set! default))`.
+- **On its own** it is the path's default form, which the vocabulary names `Path` ([bindings spec, section 3.2](2026-09-13-bindings-and-vocabulary-design.md#32-path-and-kind-set)). The bindings give that name to one kind in each language: typescript's `nested_identifier`, java's `scoped_identifier`, rust's `scoped_identifier`, python's `dotted_name`. In go and c# one kind claims the path.
 - **At a slot that holds another kind of the same path,** it becomes that kind, with the same parts, on both surfaces that take a name this way. The slot's placement does it, as it puts an expression into a statement, so a builder, a setter and an edit do the same, and java's `extends` takes the name too. Only a slot that holds another kind has the case. Kinds that share a builder share their stored form and need none: typescript's copies in types, rust's three, python's dotted names. So it is java's type names and typescript's name after `typeof` that change. The comments of the name stay. Only a name of plain parts changes its kind. One with type arguments that the slot's kind has no place for is refused, as now.
 - **In an expression** `a.b` is no qualified name in typescript, python, go, java and c#, but a member access, `build.expression.member`. There the slot refuses the name, as today: `expression.binary.arithmetic.add.left takes no identifier.qualified`. Rust's slots take it.
 
@@ -357,7 +357,7 @@ The generated coercers hold all of this as code, never as tables read at run tim
 
 A group is a hidden sequence that binds slots to each other: the `(e: T)` of a catch clause, an operator with its operand in a comparison, one of the headers of a `for`. The parser needs it as a rule. Who builds doesn't need to know it: a group's slots belong to the parent, and the types say which of them come together.
 
-**Which rules are groups is stamped, not guessed.** Each step that makes a group stamps `annotations.hoisted` on the rule it makes: a variant lift in `edits`, a `groups:` entry, enrich's clause hoist, and link's group lift. The stamp is the only form of the fact, and every reader takes it from the rule it holds. A hidden rule that no step of sittir made has no stamp and is an ordinary hidden rule. An author who wants it on the parent declares `group()` in `edits` (`'.'` is the rule itself). `flatten()` does the same for a visible wrapper at one reference.
+**Which rules are groups is stamped, not guessed.** Each step that makes a group stamps `annotations.hoisted` on the rule it makes: a variant lift in `edits`, a `groups:` entry, enrich's clause hoist, and link's group lift. The stamp is the only form of the fact, and every reader takes it from the rule it holds. A hidden rule that no step of semmetree made has no stamp and is an ordinary hidden rule. An author who wants it on the parent declares `group()` in `edits` (`'.'` is the rule itself). `flatten()` does the same for a visible wrapper at one reference.
 
 A group keeps its class, its shape and its builder, but has no name on the flat `ir`. The name of a group that enrich made (`_<parent>_group<n>`) shows up only in diagnostics.
 
@@ -376,7 +376,7 @@ A group keeps its class, its shape and its builder, but has no name on the flat 
 - **A flattened key that meets another key** of the parent takes the slot's name in front: the group's `left` in slot `binaryIn` is `binaryInLeft`.
 - **A list that enrich lifted** (`_arguments_elements`) is no group here. Its parent takes the items, or options and items, or the list node ([section 7](#7-reading-through-a-wrapper)).
 
-`sittir tool` counts the groups that no place reaches; the count is zero in every grammar.
+`semmetree tool` counts the groups that no place reaches; the count is zero in every grammar.
 
 ## 4. Optional branches and arms
 
@@ -434,7 +434,7 @@ This is not an [exclusion](#9-what-one-node-may-hold-exclusions). An arm says wh
 A kind whose rule is nothing but a choice of its variants is a supertype, and its variants are its subtypes. It has no node of its own, no `content` slot and no builder: the variant stands directly in the slot. `ir.<parent>` remains as the place of its variants' builders, `ir.withClause.bare(…)`, and its type is the union of them.
 
 - **Which parents.** Every arm is a `variant()` or an enrich lift that carries one, and is a kind of its own; the parent is no extra; and no rule uses its name as an alias's value. Any other parent keeps its node.
-- **Every variant is a kind,** in the parser and in sittir, also one over a single symbol or a single token. A variant the parser would never show (a hidden rule with no token of its own and at most one named child) is no variant, and its parent isn't only a choice.
+- **Every variant is a kind,** in the parser and in semmetree, also one over a single symbol or a single token. A variant the parser would never show (a hidden rule with no token of its own and at most one named child) is no variant, and its parent isn't only a choice.
 - **A copy of a variant under a name of its own** stands beside the variants: typescript's `constructor_declaration` is a subtype of the class body's methods. It has no variant name, and claims on the variant it copies don't reach it.
 - **Edits reach through it.** At such a parent, a choice position followed by `/k` is variant `k`, and any other position is that position in every variant. A position that a variant lacks is an error that names the variant.
 - **Guards.** Each route `ir.<kind>.<form>` has a guard `is.<kind>.<form>` beside it, made from the same fact. It is true for what the route builds and for a parsed node in that form, and false for a sibling. An arm that stores a token is no form but an enum value, and has no guard.
@@ -506,7 +506,7 @@ It holds wherever its three conditions do (the user, 2026-11-15: "The rule where
 - **Never a leaf.** Rust's `'a` would read as an identifier.
 - **It composes.** When the wrapper's slot admits only another wrapper, the read goes through both. It stops at a slot that admits more than one kind, and where a list of wrappers meets a wrapper that holds a list: regex's `a|b` and `ab` would read the same (the user, 2026-11-17: "The chain stops there").
 
-`sittir tool hoist-census` prints every slot the rule holds at, with its chain, and a test pins the counts: rust 107, typescript 113, python 66, regex 8, scm 3. The user approved the change to the surface in 2026-11 from that list.
+`semmetree tool hoist-census` prints every slot the rule holds at, with its chain, and a test pins the counts: rust 107, typescript 113, python 66, regex 8, scm 3. The user approved the change to the surface in 2026-11 from that list.
 
 ### One stamp
 
@@ -770,7 +770,7 @@ A setter changes one slot, and nothing else is cleared for it (October 2026: "No
 
 - **The place decides, not the node:** the kind is valid at another place. That is a [context](#8-where-a-node-may-stand-contexts): modifiers on an object literal's method or an interface's, `const` on an interface's type parameter, a function's `const`, `async` and `unsafe` in a trait or an extern block.
 - **Nightly syntax,** such as Rust's `default` and `static` closures, is refused with a feature gate. That is no exclusion.
-- **A parser that refuses valid code** is repaired in the grammar. `abstract override` on a field is valid, and sittir's grammar accepts it. The field stays one kind with a flag per modifier (the user, 2026-11-23: "Keep one kind").
+- **A parser that refuses valid code** is repaired in the grammar. `abstract override` on a field is valid, and semmetree's grammar accepts it. The field stays one kind with a flag per modifier (the user, 2026-11-23: "Keep one kind").
 - **A rule that needs types,** such as `override` without a base member, is outside every check here.
 
 ## 10. The order of modifiers, and a build no arm admits

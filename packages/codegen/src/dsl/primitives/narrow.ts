@@ -1,18 +1,18 @@
-import type { LeadMatch, LeadWithin } from '@sittir/model/effects';
+import type { LeadMatch, LeadWithin } from '@semmetree/model/effects';
 import type { NarrowDirection } from '../verbs/narrow.ts';
 
 export interface NarrowPlaceholder {
-	readonly __sittirPlaceholder: 'narrow';
+	readonly __semmetreePlaceholder: 'narrow';
 	readonly direction: NarrowDirection;
 	readonly admits: readonly LeadMatch[];
 }
 
 export function isNarrowPlaceholder(v: unknown): v is NarrowPlaceholder {
-	return !!v && typeof v === 'object' && (v as { __sittirPlaceholder?: unknown }).__sittirPlaceholder === 'narrow';
+	return !!v && typeof v === 'object' && (v as { __semmetreePlaceholder?: unknown }).__semmetreePlaceholder === 'narrow';
 }
 
 function narrowing(direction: NarrowDirection): (...admits: LeadMatch[]) => NarrowPlaceholder {
-	return (...admits) => ({ __sittirPlaceholder: 'narrow' as const, direction, admits });
+	return (...admits) => ({ __semmetreePlaceholder: 'narrow' as const, direction, admits });
 }
 
 export const narrow: ((...admits: LeadMatch[]) => NarrowPlaceholder) & { readonly except: (...admits: LeadMatch[]) => NarrowPlaceholder } = Object.assign(

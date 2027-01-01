@@ -28,7 +28,7 @@ function build(feature: string): ReturnType<typeof parseCargoArtifacts> {
 }
 
 beforeAll(() => {
-	root = realpathSync(mkdtempSync(join(tmpdir(), 'sittir-native-artifacts-')));
+	root = realpathSync(mkdtempSync(join(tmpdir(), 'semmetree-native-artifacts-')));
 	targetDir = join(root, 'target');
 	manifest = join(root, 'Cargo.toml');
 	mkdirSync(join(root, 'src'));

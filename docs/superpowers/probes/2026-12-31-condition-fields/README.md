@@ -7,16 +7,16 @@ The trial behind [section 3.7 of the bindings spec](../../specs/2026-09-13-bindi
 | what was tried | result |
 | --- | --- |
 | 40 lines of declarations for python, rust, typescript, c#, go and java | each field stands once, beside its slot; the paths with a modifier inherit it. The reader finds 34, 200, 146, 219, 69 and 123 fields on the languages' paths, and the checks find nothing wrong |
-| the types | `@sittir/types` and its tests compile. The marker has to be an optional member, as `Modifier` is: as a required one, three tests fail, because an interface used as a data type then asks for a value that nobody can give |
+| the types | `@semmetree/types` and its tests compile. The marker has to be an optional member, as `Modifier` is: as a required one, three tests fail, because an interface used as a data type then asks for a value that nobody can give |
 | six mistakes ([`mistakes.mts`](mistakes.mts)) | each is reported with its path and field: a misspelled slot, a list, a field nothing there has, a slot given a new meaning with nothing said, a slot of another feature, no string |
 | 68 examples in six languages ([`examples.txt`](examples.txt)) | all right |
 | 19,338 calls in real files ([`files.mjs`](files.mjs)) | 19,227 have a name for what they call, 99.4% |
 
 | files | calls | with a name | without, by what is called |
 | --- | --- | --- | --- |
-| typescript: 60 of sittir's own | 4,704 | 98.7% | 46 calls, as in `it.each(rows)(…)`; 10 subscripts, as in `READS[mode]()`; 5 in parentheses; 1 `xs[0]!()` |
+| typescript: 60 of semmetree's own | 4,704 | 98.7% | 46 calls, as in `it.each(rows)(…)`; 10 subscripts, as in `READS[mode]()`; 5 in parentheses; 1 `xs[0]!()` |
 | python: 60 of the library's `json`, `http`, `email`, `asyncio` | 4,365 | 99.7% | 8 subscripts, 3 calls |
-| rust: 40 of `sittir-core` | 7,897 | 99.8% | 15 in parentheses, as in `(self.listed)(x)` |
+| rust: 40 of `semmetree-core` | 7,897 | 99.8% | 15 in parentheses, as in `(self.listed)(x)` |
 | go: 60 of the library's `net`, `encoding` | 2,372 | 99.0% | 8 in parentheses, 8 function literals, 7 calls |
 
 None of the 111 is a name that was missed.

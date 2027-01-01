@@ -7,10 +7,10 @@
  * Compile-time only: `pnpm run type-check:cross-language`.
  */
 
-import type { Draft, DraftBuilders, Engine } from '@sittir/types';
-import type { ExecStatement, PythonAPI } from '@sittir/python';
-import type { FunctionItem, Identifier, LineComment, RustAPI, SourceFile, StructItem } from '@sittir/rust';
-import type { EmptyStatementBlock, StatementBlock } from '@sittir/typescript';
+import type { Draft, DraftBuilders, Engine } from '@semmetree/types';
+import type { ExecStatement, PythonAPI } from '@semmetree/python';
+import type { FunctionItem, Identifier, LineComment, RustAPI, SourceFile, StructItem } from '@semmetree/rust';
+import type { EmptyStatementBlock, StatementBlock } from '@semmetree/typescript';
 
 declare const rust: Engine<RustAPI>;
 declare const fn: FunctionItem.Parsed;

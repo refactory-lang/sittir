@@ -1,5 +1,5 @@
 import { readFileSync, writeFileSync } from 'node:fs'
-import rust from '@sittir/rust'
+import rust from '@semmetree/rust'
 
 function select(rs, root, name) {
   if (root.$errors.length) throw new Error('Rust parse diagnostics')

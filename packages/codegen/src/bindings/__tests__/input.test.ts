@@ -7,8 +7,8 @@ import { preference } from '../../dsl/primitives/preference.ts';
 import { EMPTY_VOCABULARY } from '../../__tests__/helpers/vocabulary.ts';
 import { grammarInput } from '../input.ts';
 import { layoutSlots, renamedFromOf, slotModelOf } from '../index.ts';
-import type { Rule } from '@sittir/model/rule';
-import { CHOICE, FIELD, SEQ, STRING, SYMBOL, TOKEN } from '@sittir/model/rule-types';
+import type { Rule } from '@semmetree/model/rule';
+import { CHOICE, FIELD, SEQ, STRING, SYMBOL, TOKEN } from '@semmetree/model/rule-types';
 
 const RECORD = modelRecord({
 	nodes: [
@@ -80,7 +80,7 @@ describe('slotModelOf', () => {
 
 describe('grammarInput', () => {
 	it('binds a field an alias kind captures through the renames of the kind it is stored as', async () => {
-		const scm = join(mkdtempSync(join(tmpdir(), 'sittir-input-')), 'bindings.scm');
+		const scm = join(mkdtempSync(join(tmpdir(), 'semmetree-input-')), 'bindings.scm');
 		writeFileSync(scm, '(macro_pattern macro: (_) @function)\n(macro_invocation macro: (_) @function)\n');
 		const identifier = { kind: 'node-ref' as const, parseKind: 'identifier' };
 		const record = modelRecord({
@@ -101,7 +101,7 @@ describe('grammarInput', () => {
 	});
 
 	it('binds a field a claim captures on the name a hidden rule is shown under through the renames of that rule', async () => {
-		const scm = join(mkdtempSync(join(tmpdir(), 'sittir-input-')), 'bindings.scm');
+		const scm = join(mkdtempSync(join(tmpdir(), 'semmetree-input-')), 'bindings.scm');
 		writeFileSync(scm, '(new_expression type: (_) @callee)\n');
 		const record = modelRecord({
 			nodes: [

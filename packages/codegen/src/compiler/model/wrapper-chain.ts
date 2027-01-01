@@ -1,8 +1,8 @@
 import type { NodeMap } from '../types.ts';
-import type { RenderRule } from '@sittir/model/rule';
-import { guaranteesOne, isRepeatedMultiplicity } from '@sittir/model/multiplicity';
+import type { RenderRule } from '@semmetree/model/rule';
+import { guaranteesOne, isRepeatedMultiplicity } from '@semmetree/model/multiplicity';
 import { slotKindNames } from './slot-kinds.ts';
-import { CHOICE, PATTERN, SEQ, STRING, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
+import { CHOICE, PATTERN, SEQ, STRING, SYMBOL } from '@semmetree/model/rule-types'; // @rule-type-consts
 import {
 	storageNodeOf,
 	AbstractAssembledCompound,

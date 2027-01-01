@@ -16,7 +16,7 @@ What a parsed tree's trivia table stores, three ways: only the gaps whose layout
 (a)–(e) are what differs from the defaults, and a parsed tree's table stores them: an in-line class that differs is a layout difference, as a break is (the maintainer, 2026-10-12). (f) derives from the seam defaults. A "moved" gap holds comments the default render does not hold in the same order.
 
 ```sh
-SITTIR_BACKEND=native ./node_modules/.bin/tsx docs/superpowers/probes/2026-10-09-trivia-table/whitespace.mts /tmp/whitespace.json
+SMTREE_BACKEND=native ./node_modules/.bin/tsx docs/superpowers/probes/2026-10-09-trivia-table/whitespace.mts /tmp/whitespace.json
 ```
 
 ### Results
@@ -97,7 +97,7 @@ Every corpus entry lands in a side; none is unowned. **The native table agrees**
 Over every corpus entry, the cost of computing what a tree stores of its layout (`storedLayout`, which renders the baseline records the deviation test reads) against a plain render of the same tree from its templates (read to full depth, rendered under its options). Each mode runs in a child process of its own, so its peak resident size is its own; the `parse` mode only parses and is the floor. Each mode reports its fastest of five passes.
 
 ```sh
-SITTIR_BACKEND=native ./node_modules/.bin/tsx docs/superpowers/probes/2026-10-09-trivia-table/baseline-cost.mts 5
+SMTREE_BACKEND=native ./node_modules/.bin/tsx docs/superpowers/probes/2026-10-09-trivia-table/baseline-cost.mts 5
 ```
 
 ### Results

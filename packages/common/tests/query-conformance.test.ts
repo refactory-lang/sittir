@@ -1,7 +1,7 @@
 import { afterAll, describe, expect, it } from 'vitest';
-import type { PortableCondition } from '@sittir/model/portable-read-table';
-import type { QueryPlan, SlotSubject, StepAnchor } from '@sittir/types';
-import rust from '@sittir/rust';
+import type { PortableCondition } from '@semmetree/model/portable-read-table';
+import type { QueryPlan, SlotSubject, StepAnchor } from '@semmetree/types';
+import rust from '@semmetree/rust';
 import { createEngine } from '../src/create-engine.ts';
 import { sourceTextOf } from '../src/node-data.ts';
 import { routeReadOf } from '../src/record-view.ts';

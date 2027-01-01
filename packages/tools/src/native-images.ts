@@ -2,7 +2,7 @@ import { execFileSync } from 'node:child_process';
 import { closeSync, openSync, readSync } from 'node:fs';
 import { win32 } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { engineLibraryName, engineStampOf, hostPlatform, isStdLibrary, platformSuffix } from '@sittir/common/engine';
+import { engineLibraryName, engineStampOf, hostPlatform, isStdLibrary, platformSuffix } from '@semmetree/common/engine';
 import { type LlvmTool, load } from './codegen-surface.ts';
 import { run as runCommand } from './spawn.ts';
 

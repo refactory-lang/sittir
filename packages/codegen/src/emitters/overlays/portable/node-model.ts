@@ -1,6 +1,6 @@
 import { asciiJson } from '../../../util/generated-source.ts';
-import type { PortableCondition } from '@sittir/model/portable-read-table';
-import type { PortableNodeModel } from '@sittir/model/node-model-portable';
+import type { PortableCondition } from '@semmetree/model/portable-read-table';
+import type { PortableNodeModel } from '@semmetree/model/node-model-portable';
 import type { GrammarRoutes, SlotRoute, ReadEntry } from '../../../bindings/routes.ts';
 import { distinctReadEntries } from './read-tests.ts';
 import { namespaceSection } from './namespaces.ts';

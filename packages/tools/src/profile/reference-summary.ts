@@ -106,7 +106,7 @@ interface ReferenceRow {
 }
 
 export interface ReferenceSummary {
-	readonly sittir: readonly string[];
+	readonly semmetree: readonly string[];
 	readonly versions: Readonly<Record<string, string | undefined>>;
 	readonly copies: number;
 	readonly mismatches: readonly string[];
@@ -191,7 +191,7 @@ export function referenceSummary(dirs: readonly string[]): ReferenceSummary {
 			copiesByCorpus.set(result.corpus, (copiesByCorpus.get(result.corpus) ?? new Set()).add(copy));
 			const processes = row.processes.get(tool) ?? new Map<string, ReferenceResult>();
 			row.processes.set(tool, processes.set(`${copy}:${receipt.round}`, result));
-			const family = `${result.corpus}\u0000${(STORAGES as readonly string[]).includes(tool) ? 'sittir' : tool}`;
+			const family = `${result.corpus}\u0000${(STORAGES as readonly string[]).includes(tool) ? 'semmetree' : tool}`;
 			signatures.set(family, [...(signatures.get(family) ?? []), { copy, round: receipt.round, tool, signature: result.signature }]);
 			versions[tool] = result.version ?? result.buildProfile;
 			versions['node'] = result.node;
@@ -303,9 +303,9 @@ export function referenceSummary(dirs: readonly string[]): ReferenceSummary {
 			if (kept.treeBytes !== measured.treeBytes || kept.treeAllocations !== measured.treeAllocations || kept.visibleNodes !== measured.visibleNodes)
 				mismatches.push(`${measured.corpus} tree-sitter memory differs between copies`);
 		}
-	const sittir = [...new Set(dirs.filter((dir) => existsSync(join(dir, 'refs.json'))).map((dir) => readJson<{ feature: string }>(join(dir, 'refs.json')).feature))].sort();
+	const semmetree = [...new Set(dirs.filter((dir) => existsSync(join(dir, 'refs.json'))).map((dir) => readJson<{ feature: string }>(join(dir, 'refs.json')).feature))].sort();
 	const copies = Math.max(0, ...[...copiesByCorpus.values()].map((seen) => seen.size));
-	return { sittir, versions, copies, mismatches, corpora: [...corpora.values()].sort((a, b) => (a.grammar < b.grammar ? -1 : 1)), rows: summary, treeSitterMemory };
+	return { semmetree, versions, copies, mismatches, corpora: [...corpora.values()].sort((a, b) => (a.grammar < b.grammar ? -1 : 1)), rows: summary, treeSitterMemory };
 }
 
 const cell = ({ ratio, range }: PairedRatio): string => `${ratio.toFixed(2)} [${range.low.toFixed(2)}, ${range.high.toFixed(2)}]`;
@@ -378,10 +378,10 @@ function walkTable(entries: readonly ReferenceRow[]): string[] {
 	const ratios = ['walk / parse', 'walk / object whole read', 'walk / arena whole read', 'parse / object parse', 'parse / arena parse'] as const;
 	return [
 		'',
-		"tree-sitter alone (walk): its parse, one TreeCursor walk copying every visible node into a flat row, and the tree's drop; ratios paired by round with sittir's processes on this runner.",
+		"tree-sitter alone (walk): its parse, one TreeCursor walk copying every visible node into a flat row, and the tree's drop; ratios paired by round with semmetree's processes on this runner.",
 		'',
 		...table(
-			['corpus', 'visible nodes', 'parse ns/node', 'walk ns/node', 'drop ns/node', 'walk ÷ parse', 'walk ÷ whole read, object', 'walk ÷ whole read, arena', 'walk parse ÷ sittir parse, object', 'walk parse ÷ sittir parse, arena'],
+			['corpus', 'visible nodes', 'parse ns/node', 'walk ns/node', 'drop ns/node', 'walk ÷ parse', 'walk ÷ whole read, object', 'walk ÷ whole read, arena', 'walk parse ÷ semmetree parse, object', 'walk parse ÷ semmetree parse, arena'],
 			walked.map((e) => {
 				const walk = e.treeSitter!;
 				return [e.corpus, String(walk.visibleNodes), ...['parseMs', 'walkMs', 'dropMs'].map((phase) => walk.nsPerNode[phase]!.toFixed(1)), ...ratios.map((key) => cell(walk[key]!))];
@@ -452,14 +452,14 @@ export function referenceMarkdown(summary: ReferenceSummary): string {
 		...('walk' in versions ? [`tree-sitter ${versions['walk']}`] : [])
 	];
 	const lines = [
-		'# Corpus reference: sittir on one project corpus a grammar',
+		'# Corpus reference: semmetree on one project corpus a grammar',
 		'',
 		`${[
-			`sittir ${summary.sittir.map((commit) => `\`${commit.slice(0, 12)}\``).join(', ') || '(commit not recorded)'}`,
+			`semmetree ${summary.semmetree.map((commit) => `\`${commit.slice(0, 12)}\``).join(', ') || '(commit not recorded)'}`,
 			...(tools.length ? [tools.join(', ')] : []),
 			...(copies ? [`${copies} cop${copies === 1 ? 'y' : 'ies'}`] : [])
 		].join('; ')}.`,
-		"MB/s is admitted source bytes (10^6) over the median process time. A ratio is sittir's time over the tool's on the same bytes (×N: sittir takes N times as long), the median over rounds with a bootstrap 95% range. sittir's edit is a same-value edit of each root's settable members; whole read is a parse with depth: Infinity; text reread is ten reads after the first.",
+		"MB/s is admitted source bytes (10^6) over the median process time. A ratio is semmetree's time over the tool's on the same bytes (×N: semmetree takes N times as long), the median over rounds with a bootstrap 95% range. semmetree's edit is a same-value edit of each root's settable members; whole read is a parse with depth: Infinity; text reread is ten reads after the first.",
 		...('oxfmt' in versions ? ['oxfmt is format() in process, one awaited call per file; oxlint is its command at --threads=1, net of the median startup of the same command over an empty file.'] : []),
 		`Output differences: ${mismatches.length ? mismatches.join('; ') : 'none'}.`,
 		''

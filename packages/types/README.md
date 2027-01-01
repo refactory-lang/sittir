@@ -1,9 +1,9 @@
-# @sittir/types
+# @semmetree/types
 
-Shared TypeScript contracts and type projections for Sittir engines, generated language APIs, node families, queries, and rendering.
+Shared TypeScript contracts and type projections for Semmetree engines, generated language APIs, node families, queries, and rendering.
 
 ```sh
-pnpm add @sittir/types
+pnpm add @semmetree/types
 ```
 
 | Type | Contract |
@@ -18,8 +18,8 @@ pnpm add @sittir/types
 | `EngineDiagnostics`, `ParsedRead` | Low-level read diagnostics for tooling |
 
 ```ts
-import type { Engine } from '@sittir/types';
-import rust, { type RustAPI } from '@sittir/rust';
+import type { Engine } from '@semmetree/types';
+import rust, { type RustAPI } from '@semmetree/rust';
 
 function identifier(rs: Engine<RustAPI>, name: string) {
 	return rs.build.identifier(name);

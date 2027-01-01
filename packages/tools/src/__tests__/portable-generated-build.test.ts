@@ -1,13 +1,13 @@
 import { isDeepStrictEqual } from 'node:util';
-import { createEngine } from '@sittir/common';
-import { portableOn } from '@sittir/common/testing';
-import { scopeBuilders } from '@sittir/common/engine';
-import { recordOf } from '@sittir/common/utils';
-import type { Engine, LanguageAPI } from '@sittir/types';
+import { createEngine } from '@semmetree/common';
+import { portableOn } from '@semmetree/common/testing';
+import { scopeBuilders } from '@semmetree/common/engine';
+import { recordOf } from '@semmetree/common/utils';
+import type { Engine, LanguageAPI } from '@semmetree/types';
 import { describe, expect, it } from 'vitest';
 import { languageByName } from '../languages.ts';
 import { loadCorpusEntries } from '../validate/common.ts';
-import { readPortableTable } from '@sittir/codegen/grammars';
+import { readPortableTable } from '@semmetree/codegen/grammars';
 
 const GRAMMARS = ['python', 'rust', 'typescript'] as const;
 
@@ -990,13 +990,13 @@ type Returning = { readonly statement: { readonly return: (input: { readonly $pa
 const pythonBuild = async (): Promise<Returning> => (await portableFunctions('python')) as Returning;
 
 describe('the portable build, by the engine that scopes it', () => {
-	it('builds arena records inside an arena engine, and object nodes unscoped', async () => {
+	it('builds arena records inside an arena engine, and refuses outside one', async () => {
 		using engine = await createEngine(await languageByName('python'), { api: 'strict', nodeStorage: 'arena' });
 		const portableBuild = await pythonBuild();
 		const scoped = scopeBuilders(engine, portableBuild).statement.return({ $path: 'statement.return', expression: 'x' });
 		expect(recordOf(scoped)).toBeTypeOf('number');
 		expect(engine.render(scoped as never).toString()).toBe('return x');
-		expect(recordOf(portableBuild.statement.return({ $path: 'statement.return', expression: 'x' }))).toBeUndefined();
+		expect(() => portableBuild.statement.return({ $path: 'statement.return', expression: 'x' })).toThrow('runs only inside an engine');
 	});
 
 	it('refuses a slot the path admits that its arm has no route for', async () => {

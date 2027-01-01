@@ -1,10 +1,10 @@
-import type { PortableSpelledFact, PortableSpelling } from '@sittir/model/portable-table';
+import type { PortableSpelledFact, PortableSpelling } from '@semmetree/model/portable-table';
 import { emitShapeFailure } from '../../../compiler/diagnostics/emit-diagnostics.ts';
-import type { ModelSlot, SlotSelector } from '@sittir/model/node-model-portable';
+import type { ModelSlot, SlotSelector } from '@semmetree/model/node-model-portable';
 import type { SlotModel } from '../../../bindings/facts.ts';
 import { camel } from '../../../bindings/names.ts';
 import { shownSlots, slotFor, type GrammarRoutes, type ReadEntry, type SlotRoute } from '../../../bindings/routes.ts';
-import { EMPTY, type Body, type IfNode } from '@sittir/model/render-body';
+import { EMPTY, type Body, type IfNode } from '@semmetree/model/render-body';
 import { armTests } from '../../render-body.ts';
 import type { PortableFactRecord } from './read-tests.ts';
 

@@ -8,11 +8,11 @@
  * the `parse` mode only parses, giving the floor the other two are read against. Each mode makes
  * `passes` passes over the corpus and reports its fastest pass, wall and user+sys.
  *
- *   SITTIR_BACKEND=native ./node_modules/.bin/tsx docs/superpowers/probes/2026-10-09-trivia-table/baseline-cost.mts [passes]
+ *   SMTREE_BACKEND=native ./node_modules/.bin/tsx docs/superpowers/probes/2026-10-09-trivia-table/baseline-cost.mts [passes]
  */
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import type { AnyUntypedNode } from '@sittir/types';
+import type { AnyUntypedNode } from '@semmetree/types';
 import { loadCorpusEntries, loadNativeEngine, materializeDetached, nativeLanguageEngineOf, readNativeTree, readNodeOf } from '../../../../packages/tools/src/validate/common.ts';
 import { storedLayoutOf } from '../../../../packages/tools/src/validate/layout-runs.ts';
 

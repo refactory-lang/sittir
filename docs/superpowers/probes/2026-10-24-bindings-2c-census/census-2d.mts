@@ -1,4 +1,4 @@
-import { resolveRoutes } from '@sittir/codegen/bindings';
+import { resolveRoutes } from '@semmetree/codegen/bindings';
 import { bindingsModule, loadInputs } from './inventory/index.ts';
 const g = globalThis as { __fallback?: Set<string>; __strip?: Set<string> };
 for (const grammar of ['python', 'rust', 'typescript'] as const) {

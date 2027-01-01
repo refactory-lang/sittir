@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 import { arenaRefOf } from '../../common/src/built-ref.ts';
 import { getActiveBackend } from '../src/backend.ts';
 import rust from '../src/index.ts';

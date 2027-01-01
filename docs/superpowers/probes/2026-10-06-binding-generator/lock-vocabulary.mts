@@ -4,14 +4,14 @@
  * beneath it ('type' | `type.${string}`) and a refinement is assignable where its parent is.
  * Nothing else changes. The real vocabulary under packages/types is never touched.
  *
- *   SITTIR_ROOT=<checkout> pnpm exec tsx lock-vocabulary.mts
+ *   SMTREE_ROOT=<checkout> pnpm exec tsx lock-vocabulary.mts
  */
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
-const ROOT = process.env.SITTIR_ROOT ?? join(HERE, '..', '..', '..', '..');
+const ROOT = process.env.SMTREE_ROOT ?? join(HERE, '..', '..', '..', '..');
 const FROM = join(ROOT, 'packages/types/src/vocabulary');
 const TO = join(HERE, 'locked');
 

@@ -5,7 +5,7 @@
  * position that carries only a node's words, read by the slot's key, passes them to a list's items and checks
  * nothing else.
  *
- * Run with: pnpm --filter @sittir/types type-check
+ * Run with: pnpm --filter @semmetree/types type-check
  */
 
 import type { Admit, NodeMarker, LeafLiteral, RefuseUndeclared, RefusedWordsAt, RefusesWords, ShadowsTexts } from '../src/index.ts';

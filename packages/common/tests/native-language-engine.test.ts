@@ -1,12 +1,12 @@
 import { describe, it, expect } from 'vitest';
-import type { AnyUntypedNode } from '@sittir/types';
-import { createRenderHandle, nativeLanguageEngine, type SittirEngine } from '../src/engine.ts';
+import type { AnyUntypedNode } from '@semmetree/types';
+import { createRenderHandle, nativeLanguageEngine, type SemmetreeEngine } from '../src/engine.ts';
 
 const writesNoFile = (): never => {
 	throw new Error('a fake engine writes no file');
 };
 
-function fakeSittirEngine() {
+function fakeSemmetreeEngine() {
 	const calls: { render: unknown[]; disposed: number } = { render: [], disposed: 0 };
 	let reads = 0;
 	const engine = {
@@ -29,19 +29,19 @@ function fakeSittirEngine() {
 			}
 		}
 	};
-	return { engine: engine as unknown as SittirEngine, calls };
+	return { engine: engine as unknown as SemmetreeEngine, calls };
 }
 
 describe('nativeLanguageEngine', () => {
 	it('passes no per-call options when the call has none', () => {
-		const { engine, calls } = fakeSittirEngine();
+		const { engine, calls } = fakeSemmetreeEngine();
 		const native = nativeLanguageEngine(engine);
 		expect(native.render({ $type: 7 }).toString()).toBe('rendered:7');
 		expect(calls.render).toEqual([undefined]);
 	});
 
 	it('passes flat per-call options as the native render options, and none for an empty object', () => {
-		const { engine, calls } = fakeSittirEngine();
+		const { engine, calls } = fakeSemmetreeEngine();
 		const native = nativeLanguageEngine<never>(engine);
 		native.render({ $type: 7 }, { indent: '\t' } as never);
 		native.render({ $type: 7 }, {} as never);
@@ -49,7 +49,7 @@ describe('nativeLanguageEngine', () => {
 	});
 
 	it('disposes through the native engine', () => {
-		const { engine, calls } = fakeSittirEngine();
+		const { engine, calls } = fakeSemmetreeEngine();
 		const native = nativeLanguageEngine(engine);
 		native.dispose();
 		expect(calls.disposed).toBe(1);

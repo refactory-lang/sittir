@@ -127,8 +127,8 @@ export function emitUtils(builders: B, input: UtilsEmitInput, pin: string, kinds
 	]);
 	const root = t.program({
 		statements: [
-			typeImported('@sittir/types', ...['AnyUntypedNode', ...(paths.named.length === 0 ? [] : ['QuerySlotPath']), 'QuerySlotPaths', 'QuerySlotKinds', 'StructureTable', 'TriviaFacts', 'VisitPlaces', 'VisitStored'].map(specifier)).$trivia.leading(header()),
-			imported('@sittir/common/utils', specifier('bindRuntime')),
+			typeImported('@semmetree/types', ...['AnyUntypedNode', ...(paths.named.length === 0 ? [] : ['QuerySlotPath']), 'QuerySlotPaths', 'QuerySlotKinds', 'StructureTable', 'TriviaFacts', 'VisitPlaces', 'VisitStored'].map(specifier)).$trivia.leading(header()),
+			imported('@semmetree/common/utils', specifier('bindRuntime')),
 			imported('./types.js', specifier('KIND_NAMES'), typeSpecifier(input.typeMap)),
 			imported('./consts.js', specifier('INNER_SITES')),
 			typeImported('./kinds.js', specifier('TSKindId')),

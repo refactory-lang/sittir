@@ -87,7 +87,7 @@ export default defineConfig({
 		// Probes committed with their design: a record, not project source.
 		'docs/superpowers/probes/**',
 		'**/tests/nodes.test.ts',
-		'**/.sittir/**',
+		'**/.smtree/**',
 		'specs/**',
 		'node_modules/',
 		'dist/',
@@ -95,7 +95,7 @@ export default defineConfig({
 		'.agents/**',
 		'.claude/**',
 		'.specify/**',
-		'**/grammar.sittir.ts',
+		'**/grammar.smtree.ts',
 		'**/grammar.bindings.ts',
 		'tests/format-roundtrip/fixtures/**',
 		// Render fixtures for emit-factory-source: deliberately not real code.

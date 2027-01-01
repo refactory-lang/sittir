@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { peelWrapper } from '../canonical-rules.ts';
-import type { Rule } from '@sittir/model/rule';
+import type { Rule } from '@semmetree/model/rule';
 
 const seq = (extra: object = {}): Rule<'evaluate'> =>
 	({ type: 'SEQ', members: [{ type: 'STRING', value: '[' }], ...extra }) as unknown as Rule<'evaluate'>;

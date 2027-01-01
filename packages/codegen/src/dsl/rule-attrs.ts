@@ -1,12 +1,12 @@
-import { CHOICE, SEQ } from '@sittir/model/rule-types'; // @rule-type-consts
+import { CHOICE, SEQ } from '@semmetree/model/rule-types'; // @rule-type-consts
 import { mergeOwnAnnotations } from './annotations.ts';
-import type { AnyRule, PhaseName, Rule, RuleBase, RuleId, SeqRule } from '@sittir/model/rule';
-import type { Multiplicity } from '@sittir/model/multiplicity';
-import type { RuleAnnotations } from '@sittir/model/rule-annotations-brand';
+import type { AnyRule, PhaseName, Rule, RuleBase, RuleId, SeqRule } from '@semmetree/model/rule';
+import type { Multiplicity } from '@semmetree/model/multiplicity';
+import type { RuleAnnotations } from '@semmetree/model/rule-annotations-brand';
 import { RuleWalker } from './rule-walker.ts';
 import { separatorFactsEqual } from './rule-patterns.ts';
 import { rebasedRuleId, reownedRuleId } from '../compiler/rule-catalog.ts';
-import { isRepeatedMultiplicity, isSingle } from '@sittir/model/multiplicity';
+import { isRepeatedMultiplicity, isSingle } from '@semmetree/model/multiplicity';
 
 type NormalizedAttr = Exclude<keyof RuleBase<'normalize'>, keyof RuleBase<'link'>>;
 const NORMALIZED_ATTRS = {

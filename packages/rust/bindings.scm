@@ -1,5 +1,5 @@
 ; bindings.scm — rust: which rust node is which vocabulary kind, and which slot is which member.
-; How `sittir tool bindings-inventory` reads a pattern: docs/glossary/packages-tools-src-inventory.md
+; How `semmetree tool bindings-inventory` reads a pattern: docs/glossary/packages-tools-src-inventory.md
 ; (`readBindings` for the captures, `derive` for the members a claim takes from its slots).
 
 ; ── file ───────────────────────────────────────────────────────────────────────
@@ -574,7 +574,7 @@
 (gen_block body: (block statements: (_) @statements))
 (gen_block body: (block trailing_expression: (_) @trailingExpression))
 (generic_function) @expression.instantiation
-((scoped_identifier) @identifier.scoped.Path (#set! default))
+(scoped_identifier) @identifier.scoped.Path
 (scoped_identifier path: (_) @qualifier)
 
 ; ── pattern ────────────────────────────────────────────────────────────────────

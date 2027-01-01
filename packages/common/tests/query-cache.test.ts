@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
-import type { SlotTable } from '@sittir/model/slot-rows';
-import type { Cond, SlotRef } from '@sittir/types';
+import type { SlotTable } from '@semmetree/model/slot-rows';
+import type { Cond, SlotRef } from '@semmetree/types';
 import type { QueryHooks } from '../src/query.ts';
 import { queryContext as contextOf } from './support/query-context.ts';
 

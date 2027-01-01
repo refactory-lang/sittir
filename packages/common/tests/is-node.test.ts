@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import type { Engine } from '@sittir/types';
+import type { Engine } from '@semmetree/types';
 import python from '../../python/src/index.ts';
 import rust, { type RustAPI } from '../../rust/src/index.ts';
 import { isNode } from '../src/utils.ts';

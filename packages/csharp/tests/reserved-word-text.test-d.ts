@@ -1,10 +1,10 @@
 /**
  * Type-level pins: a slot of several kinds takes a text that the slot's default kind builds from, alone or as an item, and refuses a reserved word, also inside a list given as an item.
  *
- * Compile-time only: `pnpm --filter @sittir/csharp type-check`.
+ * Compile-time only: `pnpm --filter @semmetree/csharp type-check`.
  */
 
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 import csharp from '../src/index.ts';
 
 const { build } = await createEngine(csharp);

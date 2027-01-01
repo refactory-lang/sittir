@@ -3,7 +3,7 @@
 
 # CLI Command Glossary
 
-Per-command reference for every `sittir` sub-command. This document is
+Per-command reference for every `semmetree` sub-command. This document is
 generated from the live commander program tree; run the command above to
 refresh after adding or modifying commands.
 
@@ -19,9 +19,9 @@ Generate typed factories, templates, and native bindings from a grammar
 - `-o, --output <dir>` — Output directory
 - `-a, --all` — Generate TS + native render-module artifacts (full chain)
 - `--tests-dir <dir>` — Output directory for test files
-- `--transpile` — Transpile grammar.sittir.ts → .sittir/grammar.js
-- `--compile-parser` — Compile override grammar to .sittir/parser.wasm
-- `--ts-generate` — Transpile, then run 'tree-sitter generate' in .sittir/
+- `--transpile` — Transpile grammar.smtree.ts → .smtree/grammar.js
+- `--compile-parser` — Compile override grammar to .smtree/parser.wasm
+- `--ts-generate` — Transpile, then run 'tree-sitter generate' in .smtree/
 - `--skip-ts-chain` — Skip the auto transpile + tree-sitter generate chain; refused where the grammar has changed since the parser was generated
 - `--roundtrip` — Run validator probes after generation
 - `--post-generate-only` — Run only the post-generate fixtures and probes
@@ -42,7 +42,7 @@ pnpm exec tsx packages/cli/src/cli.ts gen [options]
 
 ## `bootstrap`
 
-Build the pinned sittir the generator reads with (the commit in bootstrap.json), once per commit
+Build the pinned semmetree the generator reads with (the commit in bootstrap.json), once per commit
 
 **Example**
 
@@ -75,7 +75,7 @@ pnpm exec tsx packages/cli/src/cli.ts compile <entry> [options]
 
 ## `validate`
 
-Validation utilities for sittir grammar packages
+Validation utilities for semmetree grammar packages
 
 ### `validate counts`
 
@@ -245,7 +245,7 @@ Scaffold a new grammar package from an upstream tree-sitter grammar (its native 
 
 **Options**
 
-- `-n, --name <name>` — Sittir grammar name (package dir, crate suffix, wire name)
+- `-n, --name <name>` — Semmetree grammar name (package dir, crate suffix, wire name)
 - `-u, --upstream <package>` — Upstream npm package, or a verbatim non-npm spec such as github:owner/repo#tag (default: tree-sitter-<name>)
 - `-r, --range <range>` — Upstream version range (default: ^<latest>)
 - `--no-install` — Skip pnpm install
@@ -302,7 +302,7 @@ Check or collect parity baselines
 **Options**
 
 - `--collect` — Run collect-baseline (collect fresh baseline to stdout)
-- `--metrics` — Emit metrics file when SITTIR_METRICS=1 is set (collect mode only)
+- `--metrics` — Emit metrics file when SMTREE_METRICS=1 is set (collect mode only)
 - `--base <path>` — Base baseline JSON path (check mode)
 - `--head <path>` — Head baseline JSON path (check mode)
 
@@ -454,10 +454,10 @@ Compile the bindings, derive the vocabulary they imply, and check it against the
 
 **Options**
 
-- `--check` — Compile every bindings.scm against its parser, report totality diagnostics, report where the bindings and the vocabulary disagree, check the vocabulary modifiers module against its Modifier declarations, and check that each grammar.bindings.ts is enrich's fixpoint over grammar.sittir.ts
+- `--check` — Compile every bindings.scm against its parser, report totality diagnostics, report where the bindings and the vocabulary disagree, check the vocabulary modifiers module against its Modifier declarations, and check that each grammar.bindings.ts is enrich's fixpoint over grammar.smtree.ts
 - `--grammar <grammar...>` — The grammars to compile (default: every stable grammar with bindings)
 - `--slots` — Print slot names and kinds per shared kind
-- `--write` — Write the vocabulary modifiers module from its Modifier declarations, then each grammar.bindings.ts: the generated layer above grammar.sittir.ts, with the hash of the sources it was derived from, failing when the written layer is not enrich's fixpoint
+- `--write` — Write the vocabulary modifiers module from its Modifier declarations, then each grammar.bindings.ts: the generated layer above grammar.smtree.ts, with the hash of the sources it was derived from, failing when the written layer is not enrich's fixpoint
 
 **Example**
 
@@ -509,7 +509,7 @@ Check each built release addon's whole-encode stack, RECURSION_LIMIT levels and 
 
 **Options**
 
-- `--addon <paths...>` — Unstripped addon files to check instead of the copy each release build keeps (sittir-<grammar>.<platform>.node)
+- `--addon <paths...>` — Unstripped addon files to check instead of the copy each release build keeps (semmetree-<grammar>.<platform>.node)
 - `--objdump <path>` — llvm-objdump to disassemble with (default: $LLVM_OBJDUMP, then the pinned Rust toolchain's llvm-tools, then xcrun on macOS)
 - `--paths` — Print every costliest path, not only those over budget
 - `--json` — Print the measurements as JSON
@@ -858,6 +858,7 @@ Compare what each portable build function's type takes with what the function bu
 
 - `--grammar <grammar...>` — The grammars to compare (default: every grammar with a portable build)
 - `--every-read` — Also put one read of every path in every slot, which takes up to a minute and 2 GB a grammar
+- `--every-word` — Also put every word the language refuses somewhere where the corpus has a name
 - `--rows` — Print every input the two judge differently, one JSON record a line
 
 **Example**
@@ -888,7 +889,7 @@ Structured diagnostics for one parse → read → render cycle
 - `--trace` — Emit full multi-lane trace (both read paths, shallow + deep)
 - `--log-parse` — Log tree-sitter parse events to stderr
 - `--full` — Emit complete multi-lane trace (like --trace)
-- `--shipped` — Also parse with the grammar's upstream parser (.sittir/upstream.wasm, the unmodified upstream grammar) and include its cst/sexp/hasError for comparison against the override parser
+- `--shipped` — Also parse with the grammar's upstream parser (.smtree/upstream.wasm, the unmodified upstream grammar) and include its cst/sexp/hasError for comparison against the override parser
 
 **Example**
 
@@ -919,7 +920,7 @@ Dump a rule shape at every compiler phase
 
 - `-g, --grammar <name>` — Grammar to operate on — choices: `csharp` | `go` | `java` | `python` | `regex` | `rust` | `scm` | `typescript`
 - `-k, --kind <kind>` — Rule kind to probe
-- `--no-overrides` — Skip grammar.sittir.ts, use base grammar.js directly
+- `--no-overrides` — Skip grammar.smtree.ts, use base grammar.js directly
 - `--compact` — Compact JSON output (no indent)
 - `--skip-emit` — Skip the emit phases (types + template)
 - `--brief` — Print only grammar, kind, and simplify fields

@@ -1,10 +1,10 @@
 /**
  * Type-level pins: a slot refuses a reserved word given as text where no build takes it, itself or through the kind the text goes to, and still takes a reserved word that builds.
  *
- * Compile-time only: `pnpm --filter @sittir/typescript type-check`.
+ * Compile-time only: `pnpm --filter @semmetree/typescript type-check`.
  */
 
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 import typescript from '../src/index.ts';
 
 const { build, kinds } = await createEngine(typescript);

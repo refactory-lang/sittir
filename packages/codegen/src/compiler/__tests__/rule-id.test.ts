@@ -1,12 +1,12 @@
 import { beforeAll, describe, expect, it } from 'vitest';
-import { readAnnotations } from '@sittir/model/annotations';
-import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
+import { readAnnotations } from '@semmetree/model/annotations';
+import { FULL_PIPELINE_TIMEOUT } from '@semmetree/model/timeouts';
 import { buildRuleCatalog, createRuleId, isRuleIdUnder, memberRuleId, ruleIdPath } from '../rule-catalog.ts';
 import { collapseRenamedRules } from '../link.ts';
 import { collectGeneratedKindEntries, stampVisibleExternals } from '../../dsl/symbol-table.ts';
 import { loadGeneratedIdTables } from '../generated-metadata.ts';
 import { rebaseRuleIds } from '../../dsl/rule-attrs.ts';
-import type { Rule } from '@sittir/model/rule';
+import type { Rule } from '@semmetree/model/rule';
 import { evaluatePackage } from '../../dsl/evaluate-package.ts';
 import { grammarPackage } from '../../grammars.ts';
 

@@ -39,9 +39,9 @@ import { loadPackageIdTables } from './compiler/generated-metadata.ts';
 import { assertGrammarJsonInlineIntegrity } from './compiler/inline-sets.ts';
 import { DiagnosticSink, PICK_DIAGNOSTIC_CODES, type CompilerDiagnostic } from './types/diagnostics.ts';
 import { OPTION_SLOTS_FILE, optionSlotsEmitInput } from './emitters/option-slots.ts';
-import { nameRefusedWords, refusedWordsOf } from '@sittir/model/portable-table';
-import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
-import { REFUSED_WORDS_FILE } from '@sittir/model/grammars';
+import { nameRefusedWords, refusedWordsOf } from '@semmetree/model/portable-table';
+import type { GrammarDiagnostic } from '@semmetree/model/diagnostics';
+import { REFUSED_WORDS_FILE } from '@semmetree/model/grammars';
 import { assertGatePasses, expectationsInEitherSpelling, FLOORED_PORTABLE_CODES, formatCompilerDiagnostics, formatNamingEvents, fromStaleJoinSeams, GrammarDiagnosticError, REFUSED_PORTABLE_CODES, staleExpectEntries } from './compiler/diagnostics/grammar-diagnostics.ts';
 import { addUnnamedChoiceListener } from './compiler/collect-slots.ts';
 
@@ -67,14 +67,18 @@ export interface GeneratedFiles {
 	backend: string;
 	templates: EmittedTemplates;
 	factories: string;
-	factoriesRecords: string;
+	objectViews: string;
+	recordBuilders: string;
+	recordViews: string;
+	recordRead: string;
+	objectRead: string;
 	factoriesSetters: string;
 	factoriesCounts: string;
 	factoriesData: string;
+	factoriesWith: string;
 	factoriesDrafts: string;
 	factoriesDispatch: string;
 	builderNamespaceFiles: Readonly<Record<string, string>>;
-	wrap: string;
 	utils: string;
 	slots: string;
 	from: string;
@@ -166,13 +170,13 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 
 		const joinInput = joinSeamInputOf(nodeMap, compilation.evaluated, generatedIdTables, cfg.grammar);
 		const settled = settleJoinSeams(
-			readJoinSeams(joinInput.parser.sittirDir),
+			readJoinSeams(joinInput.parser.semmetreeDir),
 			joinStampOf(joinInput),
 			cfg.rederiveJoinSeams === true,
 			() => deriveJoinSeams(joinInput)
 		);
 		if ('stale' in settled) {
-			const stale = fromStaleJoinSeams(cfg.grammar, relative(REPO_ROOT, join(joinInput.parser.sittirDir, JOIN_SEAMS_FILE)), settled.stale);
+			const stale = fromStaleJoinSeams(cfg.grammar, relative(REPO_ROOT, join(joinInput.parser.semmetreeDir, JOIN_SEAMS_FILE)), settled.stale);
 			throw new GrammarDiagnosticError([stale], [stale]);
 		}
 		const joins = joinFactsOf(settled.file, joinInput);
@@ -186,7 +190,7 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 		const routesInput = await grammarInput(cfg.grammar, raw, nodeModelData, bindingsPathIn(pkg.dir), vocabulary);
 		const vocabularyRecords = routesInput === undefined ? [] : vocabularyDiagnostics(routesInput);
 		assertGatePasses(vocabularyRecords, undefined, cfg.allowDiagnostics);
-		if (routesInput !== undefined) stampClaims(nodeMap, routesInput.bindings);
+		if (routesInput !== undefined) stampClaims(nodeMap, routesInput);
 
 		const emitted = emitAll({
 			grammar: cfg.grammar,
@@ -339,14 +343,18 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 			descriptor,
 			templates: emitted.templates,
 			factories: emitted.factories,
-			factoriesRecords: emitted.factoriesRecords,
+			objectViews: emitted.objectViews,
+			recordBuilders: emitted.recordBuilders,
+			recordViews: emitted.recordViews,
+			recordRead: emitted.recordRead,
+			objectRead: emitted.objectRead,
 			factoriesSetters: emitted.factoriesSetters,
 			factoriesCounts: emitted.factoriesCounts,
 			factoriesData: emitted.factoriesData,
+			factoriesWith: emitted.factoriesWith,
 			factoriesDrafts: emitted.factoriesDrafts,
 			factoriesDispatch: emitted.factoriesDispatch,
 			builderNamespaceFiles: Object.fromEntries(overlayModules),
-			wrap: emitted.wrap,
 			utils,
 			slots: emitted.slots,
 			from: await moduleText('src/factories/coerce.ts', 'factories/coerce.ts', { items: emitted.from.items, words: refusedWords.named.slice(0, emitted.from.words.length) }),

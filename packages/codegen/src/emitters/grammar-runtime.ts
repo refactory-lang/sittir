@@ -1,4 +1,4 @@
-import { NATIVE_LOADER, nativeBinaryName, nativePlatformPackage } from '@sittir/model/grammars';
+import { NATIVE_LOADER, nativeBinaryName, nativePlatformPackage } from '@semmetree/model/grammars';
 import { NATIVE_RENDER_NODE_ABI } from './native-crate.ts';
 import type { BackendEmitInput } from './inputs/engine-modules.ts';
 

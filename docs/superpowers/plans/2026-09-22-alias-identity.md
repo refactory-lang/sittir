@@ -41,7 +41,7 @@
 | `packages/codegen/src/dsl/transform/transform.ts` | `resolvePatch` handles `rule()`; `resolveAliasPlaceholder` sets `named: true`; `registerAliasedVariant` stamps `hoisted` only on compound bodies |
 | `packages/codegen/src/compiler/diagnostics/alias-distributed.ts` (new) | the `alias-distributed` preflight diagnostic |
 | `packages/tools/src/validate/read-render-parse.ts` | `astStructuralDiff` compares `grammarType`; the (already empty) tolerance table and its plumbing deleted |
-| `packages/{rust,python}/grammar.sittir.ts` | overrides retired through the new primitives |
+| `packages/{rust,python}/grammar.smtree.ts` | overrides retired through the new primitives |
 
 ---
 
@@ -318,7 +318,7 @@ The display union type (`export type PropertyIdentifier = Identifier | ReservedI
 - [ ] **Step 10: Commit**
 
 ```bash
-git add -- packages/codegen/src/compiler/evaluate.ts packages/codegen/src/compiler/link.ts packages/codegen/src/compiler/types.ts packages/codegen/src/compiler/normalize.ts packages/codegen/src/compiler/assemble.ts packages/codegen/src/types/rule.ts packages/codegen/src/emitters/types.ts packages/codegen/src/emitters/is.ts packages/codegen/src/compiler/__tests__/evaluate-inline-alias.test.ts packages/codegen/src/compiler/__tests__/link-display-unions.test.ts packages/*/src packages/*/.sittir rust/crates/sittir-*/src rust/crates/sittir-*/index.d.ts packages/*/tests/__snapshots__ packages/tools/validation-history.jsonl
+git add -- packages/codegen/src/compiler/evaluate.ts packages/codegen/src/compiler/link.ts packages/codegen/src/compiler/types.ts packages/codegen/src/compiler/normalize.ts packages/codegen/src/compiler/assemble.ts packages/codegen/src/types/rule.ts packages/codegen/src/emitters/types.ts packages/codegen/src/emitters/is.ts packages/codegen/src/compiler/__tests__/evaluate-inline-alias.test.ts packages/codegen/src/compiler/__tests__/link-display-unions.test.ts packages/*/src packages/*/.smtree rust/crates/semmetree-*/src rust/crates/semmetree-*/index.d.ts packages/*/tests/__snapshots__ packages/tools/validation-history.jsonl
 git commit -m "feat(compiler): an inline alias distributes over its arms; link builds one display union per target"
 ```
 
@@ -330,7 +330,7 @@ git commit -m "feat(compiler): an inline alias distributes over its arms; link b
 
 - `compiler/model/display-name.ts`: `stampDisplay` sets `AssembledNodeBase.display = { name, source }` at construction from the kind's own catalog row (`findOwnKindEntry`); `displayNameOf(kind, nodeMap)` reads it and throws for a name that is not a node; `displayNameOfEntry(entry, kindEntries)` answers for a catalog row (an anonymous token has no node); `displayNameOfRef(ref)` is the per-site display. The display is the row's parser symbol (`symbolName`), never the literal spelling: a hidden rule the parser shows as an anonymous token displays as that token's kind (typescript `_ternary_qmark` → `qmark`).
 - One naming rule for a name the parser does not show, `displayOfParserName` → `undisplayedKindAddress`: a hidden-prefixed parser name keeps its underscore-less address (rust `_let_chain`, `_token_keywords`; python `_augmented_assignment_operator`, `_simple_statements`). No other strip survives.
-- A node with no own row: `source` records why, with `supertype` for a supertype tree-sitter issues no symbol for, `alias-name` for a node assemble mints under an alias name, and `phantom` otherwise (the six sittir-minted operator enums, python `keyword_identifier`). Its display comes from the same naming rule. `AssembledSupertype` now receives the catalog; this moved no output.
+- A node with no own row: `source` records why, with `supertype` for a supertype tree-sitter issues no symbol for, `alias-name` for a node assemble mints under an alias name, and `phantom` otherwise (the six semmetree-minted operator enums, python `keyword_identifier`). Its display comes from the same naming rule. `AssembledSupertype` now receives the catalog; this moved no output.
 - Shared displays: the kind that owns its display (`ownsItsDisplay`) holds the options hint home; any other collision throws. The visible-twin merge in `emitOptionsHints` is gone.
 - Whitespace arms are stamped on each `whitespaceChoice` member (`annotations.arm`) and read back by `partOf`/`seamChoiceDefault`; `whitespaceSymbolsOf` maps arm to member symbol from the `_whitespace` supertype.
 - `admitsNoExtras` names a lexical kind by structure (`isLexicalSymbol`: an external, or a rule lexical all the way down), not by the `_`-reprefix name bridge.
@@ -409,17 +409,17 @@ Expected: FAIL, `../primitives/rule.ts` not found.
 import type { RuntimeRule } from '../../types/runtime-shapes.ts';
 
 export interface RulePlaceholder {
-	readonly __sittirPlaceholder: 'rule';
+	readonly __semmetreePlaceholder: 'rule';
 	readonly name: string;
 	readonly body: ($: Record<string, RuntimeRule>) => RuntimeRule;
 }
 
 export function isRulePlaceholder(v: unknown): v is RulePlaceholder {
-	return !!v && typeof v === 'object' && (v as { __sittirPlaceholder?: unknown }).__sittirPlaceholder === 'rule';
+	return !!v && typeof v === 'object' && (v as { __semmetreePlaceholder?: unknown }).__semmetreePlaceholder === 'rule';
 }
 
 export function rule(name: string, body: RulePlaceholder['body']): RulePlaceholder {
-	return { __sittirPlaceholder: 'rule' as const, name, body };
+	return { __semmetreePlaceholder: 'rule' as const, name, body };
 }
 ```
 
@@ -736,7 +736,7 @@ Expected: FAIL on the new signature and on the first new case.
 
 - [ ] **Step 3: Implement**
 
-In `astStructuralDiff`: remove the `rootAliasPair` and `leafAliasPairs` parameters and the block at lines 236-254; compare `a.grammarId !== b.grammarId` and report `` `${path || 'root'}: grammar type ${a.grammarType} ≠ ${b.grammarType}` ``; the child descent at line 323 passes no tolerance. Keep `variantChildKinds` (a sittir-side group-lift transparency, not an alias fact). Delete `LEAF_ALIAS_TOLERANCE_BY_GRAMMAR` and `leafAliasKey`. At the call site (`:910-918`) delete `rootAliasPair` and pass `variantChildKinds` as the fourth argument. `findNodeAt` (`:125,162,172`) keeps matching on `type`, since `renderedKind` there is the display kind the validator was asked for.
+In `astStructuralDiff`: remove the `rootAliasPair` and `leafAliasPairs` parameters and the block at lines 236-254; compare `a.grammarId !== b.grammarId` and report `` `${path || 'root'}: grammar type ${a.grammarType} ≠ ${b.grammarType}` ``; the child descent at line 323 passes no tolerance. Keep `variantChildKinds` (a semmetree-side group-lift transparency, not an alias fact). Delete `LEAF_ALIAS_TOLERANCE_BY_GRAMMAR` and `leafAliasKey`. At the call site (`:910-918`) delete `rootAliasPair` and pass `variantChildKinds` as the fourth argument. `findNodeAt` (`:125,162,172`) keeps matching on `type`, since `renderedKind` there is the display kind the validator was asked for.
 
 - [ ] **Step 4: Run the test and the three validation runs**
 
@@ -755,8 +755,8 @@ git commit -m "fix(validator): the structural diff compares grammar types; the a
 ### Task 7: Retire the four overrides through the new primitives
 
 **Files:**
-- Modify: `packages/rust/grammar.sittir.ts:657` (`_wildcard_pattern` rule) and `:667-670` (`string_literal` rule with `_string_literal_open`) → patches
-- Modify: `packages/python/grammar.sittir.ts:377` (`case_as_pattern`) and `:381` (`comprehension_clauses`, referenced at `:119`) → patches
+- Modify: `packages/rust/grammar.smtree.ts:657` (`_wildcard_pattern` rule) and `:667-670` (`string_literal` rule with `_string_literal_open`) → patches
+- Modify: `packages/python/grammar.smtree.ts:377` (`case_as_pattern`) and `:381` (`comprehension_clauses`, referenced at `:119`) → patches
 - Test: the existing `packages/{rust,python}/tests/nodes.test.ts` (generated) and `packages/tools/tests/census/hoisted.test.ts`
 
 Task 1 already retired two other rust overrides by other means (`_let_chain` → ten `field()` patches; the `_non_delim_token` `$` alias deleted, the bare `$` now drops its alias in enrich) and added one (`_primitive_type: ($, original) => prec(-1, original)` over the enrich mint). Those are settled; this task is the four named here only. The hand-written rule ceilings in the unsupported-shape diagnostics plan (ts 17 / rust 25 / py 22) drop by this task's count when it lands.
@@ -806,7 +806,7 @@ Expected: python rows equal; `(x for x in y for z in w)` renders once per clause
 Run the regen loop for all three, `pnpm run validate:native`, `pnpm run type-check`, `pnpm run lint`, vitest.
 
 ```bash
-git add -- packages/rust/grammar.sittir.ts packages/python/grammar.sittir.ts packages/*/src packages/*/.sittir rust/crates/sittir-*/src rust/crates/sittir-*/index.d.ts packages/*/tests/__snapshots__ packages/tools/validation-history.jsonl
+git add -- packages/rust/grammar.smtree.ts packages/python/grammar.smtree.ts packages/*/src packages/*/.smtree rust/crates/semmetree-*/src rust/crates/semmetree-*/index.d.ts packages/*/tests/__snapshots__ packages/tools/validation-history.jsonl
 git commit -m "refactor(rust,python): four hand-written rules retire into alias() and rule() patches"
 ```
 
@@ -858,9 +858,9 @@ The user's rule: a sub-factory arm exists exactly where a variant label (`varian
 
 **Follow-up:** the `collect-baseline` determinism test (`packages/tools/src/__tests__/collect-baseline.test.ts`) is flaky: web-tree-sitter `setLanguage` throws "Incompatible language version 0" inside `validateFrom` under full-suite load. Isolation: it failed on 3 of 7 full runs at 8e7b5cf1e's tree, one of them with a trivial placeholder test in place of the new class_body test (so the new test's content is not the trigger), and passed on every run of the file alone; all three `parser.wasm` files load at ABI 15 sequentially and in parallel, and no test rewrites them during the run.
 
-**Follow-up:** unreferenced leftover mints ship in grammar.json: rust `range_pattern_arm1`–`3`, `visibility_modifier_group`, `reference_expression_arm`; typescript `export_statement_arm2`/`4`/`5`, `class_body_arm2`. Nothing references them; each is superseded by a later mint. Find the pass that leaves them behind and prune a mint once it is superseded — they are dead rules in the parser's input. Also typescript `object_type_elements`: a sittir mint (absent from upstream tree-sitter-typescript) that ships in `packages/typescript/.sittir/src/grammar.json` with no referencing rule (`object_type` routes through `object_type_content`) and no node-model entry. A separator census found it as the only stable separator detection with a non-STRING arm (`","`, `_semicolon`).
+**Follow-up:** unreferenced leftover mints ship in grammar.json: rust `range_pattern_arm1`–`3`, `visibility_modifier_group`, `reference_expression_arm`; typescript `export_statement_arm2`/`4`/`5`, `class_body_arm2`. Nothing references them; each is superseded by a later mint. Find the pass that leaves them behind and prune a mint once it is superseded — they are dead rules in the parser's input. Also typescript `object_type_elements`: a semmetree mint (absent from upstream tree-sitter-typescript) that ships in `packages/typescript/.smtree/src/grammar.json` with no referencing rule (`object_type` routes through `object_type_content`) and no node-model entry. A separator census found it as the only stable separator detection with a non-STRING arm (`","`, `_semicolon`).
 
-**Follow-up:** `wire`'s base parameter is optional but semantically required: patches resolve against the base grammar. Make it required, or error when patches exist without a base. `sittirGrammar(base, cfg)` is the long-term form and would also retire the `adoptMintedGroups` bridge. Minimal shape and repro: `docs/plans/2026-09-25-grammar-bootstrap-follow-ups.md` (feat/grammar-bootstrap).
+**Follow-up:** `wire`'s base parameter is optional but semantically required: patches resolve against the base grammar. Make it required, or error when patches exist without a base. `semmetreeGrammar(base, cfg)` is the long-term form and would also retire the `adoptMintedGroups` bridge. Minimal shape and repro: `docs/plans/2026-09-25-grammar-bootstrap-follow-ups.md` (feat/grammar-bootstrap).
 
 **Follow-up:** shared-slot choice lowering emits non-exclusive if-tests, so a slot shared by two choice arms renders twice. Add a blocking shared-slot-choice diagnostic first, then fix the lowering. Repro in the same follow-ups doc.
 
@@ -898,7 +898,7 @@ Facts:
 
 ### Task 7e: A keyword literal arm is named by its text
 
-The user's ruling: a literal arm whose token is one of sittir's keyword mints (`<text>_keyword`) is named by its source text, so `junction.andKeyword` becomes `junction.and`. The `_keyword` suffix exists for parser disambiguation, not as a name. This narrows the rule that literal arms take their token kind's name: every non-keyword literal keeps its kind name. Run it right after the push of Task 7c, before retiring the alias-shape hand-written rules.
+The user's ruling: a literal arm whose token is one of semmetree's keyword mints (`<text>_keyword`) is named by its source text, so `junction.andKeyword` becomes `junction.and`. The `_keyword` suffix exists for parser disambiguation, not as a name. This narrows the rule that literal arms take their token kind's name: every non-keyword literal keeps its kind name. Run it right after the push of Task 7c, before retiring the alias-shape hand-written rules.
 
 - [x] The keyword mint records a fact on the kind it mints: its source text (or that it is a keyword mint). No emitter strips `_keyword` from a name.
 - [x] `armFactsOf` names a literal arm whose resolved kind carries that fact by the fact's text, through `armNameOf`.
@@ -914,13 +914,13 @@ A hand-written rule is retired when it reduces to enrich plus a patch with the p
 - [x] `alias(name)` on a site enrich wrapped in an inferred field reads the site as the author wrote it: the inferred field (`isEnrichShapedFieldWrapper`, the predicate `field()` placeholders use) is dropped and the symbol aliased in place. Test: alias() over an enrich-inferred field gives an ALIAS over the SYMBOL, no FIELD, no `_<name>` deposit.
 - [x] typescript `extends_clause` → `{ '1/0': alias('extends_clause_single'), '1/1/0/1': alias('extends_clause_single') }`. grammar.json and node-types.json byte-identical.
 - [x] Kept, with causes: typescript `arrow_function`; python `string_content`; python `_simple_pattern`/`_wildcard_pattern`/`case_list_pattern`/`case_tuple_pattern` (the user's ruling that the names stay); rust `tuple_type`, `tuple_expression`, `_non_special_token` families; python `print_statement` family.
-- [x] typescript `class_body` → `'1/0/4': alias('empty_member')` on the stray `';'` arm (the user's name). It mints `_empty_member` over `';'`, so the read keeps the minted symbol's own id (a leaf aliased in place would read with the shared `';'` token's grammar symbol). The sittir-invented `semicolon` kind (and its public `Semicolon` type, namespace and factory) is replaced by the hidden leaf kind `_empty_member` shown as `empty_member`; the slot is fielded, so no arm moves. Test: a native read of `class C { ; foo() {} }` gives `contents()[0] === TSKindId.EmptyMember`.
+- [x] typescript `class_body` → `'1/0/4': alias('empty_member')` on the stray `';'` arm (the user's name). It mints `_empty_member` over `';'`, so the read keeps the minted symbol's own id (a leaf aliased in place would read with the shared `';'` token's grammar symbol). The semmetree-invented `semicolon` kind (and its public `Semicolon` type, namespace and factory) is replaced by the hidden leaf kind `_empty_member` shown as `empty_member`; the slot is fielded, so no arm moves. Test: a native read of `class C { ; foo() {} }` gives `contents()[0] === TSKindId.EmptyMember`.
 
 **Follow-up:** a leaf mint's input hint admits the anonymous token id beside its own: typescript `KindEnum<';', TSKindId.EmptyMember | TSKindId.Semi>`, python `KindEnum<'_', … TSKindId.WildcardPattern | TSKindId.Underscore>`. The stored value should be the mint's own id only.
 
 ### Task 7g: Role slots are fielded
 
-The user's ruling: a fielded slot takes no automatic arms, so an unfielded choice that names a role (not a form selector) gets a `field()` patch in `grammar.sittir.ts`, which reaches the parser. The census of unfielded choice slots classified the role slots; typescript `string_content` is held.
+The user's ruling: a fielded slot takes no automatic arms, so an unfielded choice that names a role (not a form selector) gets a `field()` patch in `grammar.smtree.ts`, which reaches the parser. The census of unfielded choice slots classified the role slots; typescript `string_content` is held.
 
 - [x] Fielded (node-types field added, the automatic arms under the slot removed): rust `bracketed_type` type, `else_clause` body, `generic_pattern` name; typescript `asserts` value, `class_body` member, `decorator` expression, `decorator_parenthesized_expression` expression, `object_type_content` members, `template_type` type, `type_query` expression; python `dictionary_splat_pattern` target, `format_specifier` elements, `list_splat_pattern` target, `parenthesized_expression` expression, `parenthesized_list_splat` content, `_simple_pattern` negative arm value, `typed_parameter` name.
 - [x] Skipped, with causes: typescript `enum_body_elements` (an arm is already fielded as `name`, so fielding the choice nests the field and removes `name`); rust `attributed_parameter`, `attributed_type_parameter`, `type_argument` (fielding the group's choice moves the `attribute_item` list into the parent `type_parameters_elements`).

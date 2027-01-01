@@ -1,4 +1,4 @@
-import { STRING } from '@sittir/model/rule-types'; // @rule-type-consts
+import { STRING } from '@semmetree/model/rule-types'; // @rule-type-consts
 import { emitShapeFailure } from '../diagnostics/emit-diagnostics.ts';
 import type { NodeMap } from '../types.ts';
 import { AbstractAssembledCompound, AssembledPattern, isRequired, storageNodeOf, surfaceNodeOf, type AssembledNode, type AssembledNonterminal } from './node-map.ts';

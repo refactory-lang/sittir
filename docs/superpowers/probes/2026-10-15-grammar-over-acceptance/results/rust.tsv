@@ -1,4 +1,4 @@
-class	witness	sittir	upstream	compiler	line	cite	source
+class	witness	semmetree	upstream	compiler	line	cite	source
 control	control	clean	clean	accepted			"pub struct S;\nimpl S {\n    pub fn f(&self) {}\n    pub fn g() {}\n}\n"
 receiver	self parameter on a free function	clean	clean	error: `self` parameter is only allowed in associated functions	early-error	Rust Reference, Functions: SelfParam only in associated functions (prose)	"pub fn f(self) {}\n"
 receiver	self parameter not first	clean	clean	error: unexpected `self` parameter in function	production	Rust Reference, Functions: FunctionParameters: SelfParam ,? | (SelfParam ,)? FunctionParam …	"pub struct S;\nimpl S {\n    pub fn f(a: u8, self) {}\n}\n"

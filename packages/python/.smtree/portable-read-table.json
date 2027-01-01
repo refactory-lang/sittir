@@ -1,0 +1,10883 @@
+{
+	"paths": {
+		"argument": {
+			"ids": [
+				237
+			],
+			"structurePaths": {
+				"under": [
+					"argument"
+				],
+				"also": []
+			}
+		},
+		"argument.named": {
+			"ids": [
+				237
+			],
+			"structurePaths": {
+				"under": [
+					"argument.named"
+				],
+				"also": []
+			}
+		},
+		"attribute": {
+			"ids": [
+				329,
+				330,
+				328
+			],
+			"structurePaths": {
+				"under": [
+					"attribute"
+				],
+				"also": []
+			}
+		},
+		"clause": {
+			"ids": [
+				164,
+				168,
+				249,
+				250,
+				141,
+				146
+			],
+			"structurePaths": {
+				"under": [
+					"clause"
+				],
+				"also": []
+			}
+		},
+		"clause.case": {
+			"ids": [
+				164
+			],
+			"structurePaths": {
+				"under": [
+					"clause.case"
+				],
+				"also": []
+			}
+		},
+		"clause.case.match": {
+			"ids": [
+				164
+			],
+			"structurePaths": {
+				"under": [
+					"clause.case.match"
+				],
+				"also": []
+			}
+		},
+		"clause.catch": {
+			"ids": [
+				168
+			],
+			"structurePaths": {
+				"under": [
+					"clause.catch"
+				],
+				"also": []
+			}
+		},
+		"clause.comprehension": {
+			"ids": [
+				249,
+				250
+			],
+			"structurePaths": {
+				"under": [
+					"clause.comprehension"
+				],
+				"also": []
+			}
+		},
+		"clause.comprehension.for": {
+			"ids": [
+				249
+			],
+			"structurePaths": {
+				"under": [
+					"clause.comprehension.for"
+				],
+				"also": []
+			}
+		},
+		"clause.comprehension.if": {
+			"ids": [
+				250
+			],
+			"structurePaths": {
+				"under": [
+					"clause.comprehension.if"
+				],
+				"also": []
+			}
+		},
+		"clause.import": {
+			"ids": [
+				141,
+				146
+			],
+			"structurePaths": {
+				"under": [
+					"clause.import"
+				],
+				"also": []
+			}
+		},
+		"clause.import.relative": {
+			"ids": [
+				141
+			],
+			"structurePaths": {
+				"under": [
+					"clause.import.relative"
+				],
+				"also": []
+			}
+		},
+		"clause.import.wildcard": {
+			"ids": [
+				146
+			],
+			"structurePaths": {
+				"under": [
+					"clause.import.wildcard"
+				],
+				"also": []
+			}
+		},
+		"comment": {
+			"ids": [
+				74
+			],
+			"structurePaths": {
+				"under": [
+					"comment"
+				],
+				"also": []
+			}
+		},
+		"comment.line": {
+			"ids": [
+				74
+			],
+			"structurePaths": {
+				"under": [
+					"comment.line"
+				],
+				"also": []
+			}
+		},
+		"declaration": {
+			"ids": [
+				316,
+				318,
+				317,
+				327,
+				145,
+				306,
+				305,
+				304,
+				182,
+				337,
+				206,
+				209,
+				190,
+				173,
+				1,
+				208,
+				236,
+				382,
+				313,
+				303,
+				302,
+				181,
+				335,
+				333,
+				334,
+				207,
+				230
+			],
+			"structurePaths": {
+				"under": [
+					"declaration",
+					"identifier",
+					"pattern.element.spread"
+				],
+				"also": []
+			},
+			"targets": [
+				"declaration.constant",
+				"declaration.type",
+				"identifier",
+				"pattern.element.spread"
+			]
+		},
+		"declaration.constant": {
+			"ids": [
+				306,
+				305,
+				304
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.constant"
+				],
+				"also": []
+			}
+		},
+		"declaration.function": {
+			"ids": [
+				337,
+				173,
+				382
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.function"
+				],
+				"also": []
+			}
+		},
+		"declaration.import": {
+			"ids": [
+				145,
+				313
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.import"
+				],
+				"also": []
+			}
+		},
+		"declaration.import.namespace": {
+			"ids": [
+				313
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.import.namespace"
+				],
+				"also": []
+			}
+		},
+		"declaration.import.specifier": {
+			"ids": [
+				145
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.import.specifier"
+				],
+				"also": []
+			}
+		},
+		"declaration.member": {
+			"ids": [
+				306,
+				305,
+				304,
+				182,
+				337,
+				382,
+				181
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.constant",
+					"declaration.member",
+					"declaration.type"
+				],
+				"also": []
+			},
+			"namespace": true,
+			"targets": [
+				"declaration.constant",
+				"declaration.type"
+			]
+		},
+		"declaration.member.accessor": {
+			"ids": [
+				382
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.member.accessor"
+				],
+				"also": []
+			},
+			"namespace": true
+		},
+		"declaration.member.accessor.getter": {
+			"ids": [
+				382
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.member.accessor.getter"
+				],
+				"also": []
+			}
+		},
+		"declaration.member.accessor.setter": {
+			"ids": [
+				382
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.member.accessor.setter"
+				],
+				"also": []
+			}
+		},
+		"declaration.member.constant": {
+			"ids": [
+				306,
+				305,
+				304
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.constant",
+					"declaration.member.constant"
+				],
+				"also": []
+			},
+			"namespace": true,
+			"targets": [
+				"declaration.constant"
+			]
+		},
+		"declaration.member.constructor": {
+			"ids": [
+				337,
+				382
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.member.constructor"
+				],
+				"also": []
+			}
+		},
+		"declaration.member.method": {
+			"ids": [
+				382
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.member.method"
+				],
+				"also": []
+			}
+		},
+		"declaration.member.method.class": {
+			"ids": [
+				382
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.member.method.class"
+				],
+				"also": []
+			}
+		},
+		"declaration.member.method.class.private_name": {
+			"ids": [
+				382
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.member.method.class.private_name"
+				],
+				"also": []
+			}
+		},
+		"declaration.member.method.private_name": {
+			"ids": [
+				382
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.member.method.private_name"
+				],
+				"also": [
+					"declaration.member.method.class.private_name",
+					"declaration.member.method.extern.private_name",
+					"declaration.member.method.signature.extern.private_name",
+					"declaration.member.method.signature.private_name",
+					"declaration.member.method.signature.static.extern.private_name",
+					"declaration.member.method.signature.static.private_name",
+					"declaration.member.method.static.extern.private_name",
+					"declaration.member.method.static.private_name"
+				]
+			}
+		},
+		"declaration.member.method.special": {
+			"ids": [
+				382
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.member.method.special"
+				],
+				"also": []
+			}
+		},
+		"declaration.member.method.static": {
+			"ids": [
+				382
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.member.method.static"
+				],
+				"also": [
+					"declaration.member.method.signature.static",
+					"declaration.member.method.signature.static.extern",
+					"declaration.member.method.signature.static.extern.private",
+					"declaration.member.method.signature.static.extern.private.protected",
+					"declaration.member.method.signature.static.extern.private_name",
+					"declaration.member.method.signature.static.extern.protected",
+					"declaration.member.method.signature.static.extern.protected.internal",
+					"declaration.member.method.signature.static.extern.public",
+					"declaration.member.method.signature.static.extern.public.internal",
+					"declaration.member.method.signature.static.extern.public.restricted",
+					"declaration.member.method.signature.static.private",
+					"declaration.member.method.signature.static.private.protected",
+					"declaration.member.method.signature.static.private_name",
+					"declaration.member.method.signature.static.protected",
+					"declaration.member.method.signature.static.protected.internal",
+					"declaration.member.method.signature.static.public",
+					"declaration.member.method.signature.static.public.internal",
+					"declaration.member.method.signature.static.public.restricted"
+				]
+			}
+		},
+		"declaration.member.method.static.private_name": {
+			"ids": [
+				382
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.member.method.static.private_name"
+				],
+				"also": [
+					"declaration.member.method.signature.static.extern.private_name",
+					"declaration.member.method.signature.static.private_name",
+					"declaration.member.method.static.extern.private_name"
+				]
+			}
+		},
+		"declaration.member.type": {
+			"ids": [
+				182,
+				181
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.member.type",
+					"declaration.type"
+				],
+				"also": []
+			},
+			"namespace": true,
+			"targets": [
+				"declaration.type"
+			]
+		},
+		"declaration.parameter": {
+			"ids": [
+				316,
+				318,
+				317,
+				327,
+				206,
+				209,
+				190,
+				1,
+				208,
+				236,
+				303,
+				302,
+				207,
+				230
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.parameter",
+					"identifier",
+					"pattern.element.spread"
+				],
+				"also": []
+			},
+			"targets": [
+				"identifier",
+				"pattern.element.spread"
+			]
+		},
+		"declaration.parameter.identifier": {
+			"ids": [
+				316,
+				318,
+				317,
+				327,
+				190,
+				1,
+				236
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.parameter.identifier",
+					"identifier"
+				],
+				"also": []
+			},
+			"namespace": true,
+			"targets": [
+				"identifier"
+			]
+		},
+		"declaration.parameter.spread": {
+			"ids": [
+				209,
+				208,
+				303,
+				302
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.parameter.spread",
+					"pattern.element.spread"
+				],
+				"also": []
+			},
+			"namespace": true,
+			"targets": [
+				"pattern.element.spread"
+			]
+		},
+		"declaration.type": {
+			"ids": [
+				182,
+				181
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.type"
+				],
+				"also": []
+			},
+			"namespace": true
+		},
+		"declaration.type.class": {
+			"ids": [
+				182
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.type.class"
+				],
+				"also": []
+			}
+		},
+		"declaration.type.type_alias": {
+			"ids": [
+				181
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.type.type_alias"
+				],
+				"also": []
+			}
+		},
+		"declaration.type_parameter": {
+			"ids": [
+				335,
+				333,
+				334
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.type_parameter"
+				],
+				"also": []
+			}
+		},
+		"declaration.type_parameter.parameters": {
+			"ids": [
+				335
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.type_parameter.parameters"
+				],
+				"also": []
+			}
+		},
+		"declaration.type_parameter.variadic": {
+			"ids": [
+				334
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.type_parameter.variadic"
+				],
+				"also": []
+			}
+		},
+		"declaration.variable": {
+			"ids": [
+				306,
+				305,
+				304
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.variable"
+				],
+				"also": []
+			}
+		},
+		"element": {
+			"ids": [
+				314,
+				177,
+				176,
+				242,
+				184,
+				172
+			],
+			"structurePaths": {
+				"under": [
+					"element"
+				],
+				"also": []
+			}
+		},
+		"element.comparator": {
+			"ids": [
+				314
+			],
+			"structurePaths": {
+				"under": [
+					"element.comparator"
+				],
+				"also": []
+			}
+		},
+		"element.comparator.comparison": {
+			"ids": [
+				314
+			],
+			"structurePaths": {
+				"under": [
+					"element.comparator.comparison"
+				],
+				"also": []
+			},
+			"namespace": true
+		},
+		"element.comparator.comparison.equal": {
+			"ids": [
+				314
+			],
+			"structurePaths": {
+				"under": [
+					"element.comparator.comparison.equal"
+				],
+				"also": []
+			}
+		},
+		"element.comparator.comparison.greater": {
+			"ids": [
+				314
+			],
+			"structurePaths": {
+				"under": [
+					"element.comparator.comparison.greater"
+				],
+				"also": []
+			}
+		},
+		"element.comparator.comparison.greater_equal": {
+			"ids": [
+				314
+			],
+			"structurePaths": {
+				"under": [
+					"element.comparator.comparison.greater_equal"
+				],
+				"also": []
+			}
+		},
+		"element.comparator.comparison.less": {
+			"ids": [
+				314
+			],
+			"structurePaths": {
+				"under": [
+					"element.comparator.comparison.less"
+				],
+				"also": []
+			}
+		},
+		"element.comparator.comparison.less_equal": {
+			"ids": [
+				314
+			],
+			"structurePaths": {
+				"under": [
+					"element.comparator.comparison.less_equal"
+				],
+				"also": []
+			}
+		},
+		"element.comparator.comparison.not_equal": {
+			"ids": [
+				314
+			],
+			"structurePaths": {
+				"under": [
+					"element.comparator.comparison.not_equal"
+				],
+				"also": []
+			}
+		},
+		"element.comparator.comparison.not_equal.legacy": {
+			"ids": [
+				314
+			],
+			"structurePaths": {
+				"under": [
+					"element.comparator.comparison.not_equal.legacy"
+				],
+				"also": []
+			}
+		},
+		"element.comparator.identity": {
+			"ids": [
+				314
+			],
+			"structurePaths": {
+				"under": [
+					"element.comparator.identity"
+				],
+				"also": []
+			},
+			"namespace": true
+		},
+		"element.comparator.identity.is": {
+			"ids": [
+				314
+			],
+			"structurePaths": {
+				"under": [
+					"element.comparator.identity.is"
+				],
+				"also": []
+			}
+		},
+		"element.comparator.identity.is_not": {
+			"ids": [
+				314
+			],
+			"structurePaths": {
+				"under": [
+					"element.comparator.identity.is_not"
+				],
+				"also": []
+			}
+		},
+		"element.comparator.membership": {
+			"ids": [
+				314
+			],
+			"structurePaths": {
+				"under": [
+					"element.comparator.membership"
+				],
+				"also": []
+			},
+			"namespace": true
+		},
+		"element.comparator.membership.in": {
+			"ids": [
+				314
+			],
+			"structurePaths": {
+				"under": [
+					"element.comparator.membership.in"
+				],
+				"also": []
+			}
+		},
+		"element.comparator.membership.not_in": {
+			"ids": [
+				314
+			],
+			"structurePaths": {
+				"under": [
+					"element.comparator.membership.not_in"
+				],
+				"also": []
+			}
+		},
+		"element.pair": {
+			"ids": [
+				242
+			],
+			"structurePaths": {
+				"under": [
+					"element.pair"
+				],
+				"also": []
+			}
+		},
+		"element.resource": {
+			"ids": [
+				172
+			],
+			"structurePaths": {
+				"under": [
+					"element.resource"
+				],
+				"also": []
+			}
+		},
+		"element.spread": {
+			"ids": [
+				177,
+				176,
+				184
+			],
+			"structurePaths": {
+				"under": [
+					"element.spread"
+				],
+				"also": []
+			}
+		},
+		"element.spread.map": {
+			"ids": [
+				177
+			],
+			"structurePaths": {
+				"under": [
+					"element.spread.map"
+				],
+				"also": []
+			}
+		},
+		"element.spread.parenthesized": {
+			"ids": [
+				184
+			],
+			"structurePaths": {
+				"under": [
+					"element.spread.parenthesized"
+				],
+				"also": []
+			}
+		},
+		"expression": {
+			"ids": [
+				316,
+				318,
+				317,
+				327,
+				226,
+				222,
+				262,
+				215,
+				214,
+				229,
+				219,
+				252,
+				251,
+				241,
+				244,
+				190,
+				64,
+				127,
+				107,
+				109,
+				111,
+				108,
+				110,
+				105,
+				106,
+				189,
+				307,
+				71,
+				103,
+				102,
+				104,
+				381,
+				259,
+				246,
+				1,
+				95,
+				96,
+				100,
+				99,
+				101,
+				91,
+				92,
+				97,
+				98,
+				93,
+				94,
+				255,
+				220,
+				238,
+				243,
+				236,
+				151,
+				72,
+				213,
+				247,
+				239,
+				245,
+				297,
+				228,
+				253,
+				126,
+				227,
+				271,
+				70,
+				240,
+				67,
+				216,
+				225
+			],
+			"structurePaths": {
+				"under": [
+					"expression",
+					"identifier",
+					"literal"
+				],
+				"also": []
+			},
+			"targets": [
+				"identifier",
+				"literal"
+			]
+		},
+		"expression.assignment": {
+			"ids": [
+				222,
+				151
+			],
+			"structurePaths": {
+				"under": [
+					"expression.assignment"
+				],
+				"also": []
+			}
+		},
+		"expression.assignment.compound": {
+			"ids": [
+				222
+			],
+			"structurePaths": {
+				"under": [
+					"expression.assignment.compound"
+				],
+				"also": []
+			}
+		},
+		"expression.assignment.compound.add": {
+			"ids": [
+				222
+			],
+			"structurePaths": {
+				"under": [
+					"expression.assignment.compound.add"
+				],
+				"also": []
+			}
+		},
+		"expression.assignment.compound.bitwise_and": {
+			"ids": [
+				222
+			],
+			"structurePaths": {
+				"under": [
+					"expression.assignment.compound.bitwise_and"
+				],
+				"also": []
+			}
+		},
+		"expression.assignment.compound.bitwise_or": {
+			"ids": [
+				222
+			],
+			"structurePaths": {
+				"under": [
+					"expression.assignment.compound.bitwise_or"
+				],
+				"also": []
+			}
+		},
+		"expression.assignment.compound.bitwise_xor": {
+			"ids": [
+				222
+			],
+			"structurePaths": {
+				"under": [
+					"expression.assignment.compound.bitwise_xor"
+				],
+				"also": []
+			}
+		},
+		"expression.assignment.compound.divide": {
+			"ids": [
+				222
+			],
+			"structurePaths": {
+				"under": [
+					"expression.assignment.compound.divide"
+				],
+				"also": []
+			}
+		},
+		"expression.assignment.compound.exponent": {
+			"ids": [
+				222
+			],
+			"structurePaths": {
+				"under": [
+					"expression.assignment.compound.exponent"
+				],
+				"also": []
+			}
+		},
+		"expression.assignment.compound.floor_divide": {
+			"ids": [
+				222
+			],
+			"structurePaths": {
+				"under": [
+					"expression.assignment.compound.floor_divide"
+				],
+				"also": []
+			}
+		},
+		"expression.assignment.compound.matrix_multiply": {
+			"ids": [
+				222
+			],
+			"structurePaths": {
+				"under": [
+					"expression.assignment.compound.matrix_multiply"
+				],
+				"also": []
+			}
+		},
+		"expression.assignment.compound.modulo": {
+			"ids": [
+				222
+			],
+			"structurePaths": {
+				"under": [
+					"expression.assignment.compound.modulo"
+				],
+				"also": []
+			}
+		},
+		"expression.assignment.compound.multiply": {
+			"ids": [
+				222
+			],
+			"structurePaths": {
+				"under": [
+					"expression.assignment.compound.multiply"
+				],
+				"also": []
+			}
+		},
+		"expression.assignment.compound.shift_left": {
+			"ids": [
+				222
+			],
+			"structurePaths": {
+				"under": [
+					"expression.assignment.compound.shift_left"
+				],
+				"also": []
+			}
+		},
+		"expression.assignment.compound.shift_right": {
+			"ids": [
+				222
+			],
+			"structurePaths": {
+				"under": [
+					"expression.assignment.compound.shift_right"
+				],
+				"also": []
+			}
+		},
+		"expression.assignment.compound.subtract": {
+			"ids": [
+				222
+			],
+			"structurePaths": {
+				"under": [
+					"expression.assignment.compound.subtract"
+				],
+				"also": []
+			}
+		},
+		"expression.await": {
+			"ids": [
+				262
+			],
+			"structurePaths": {
+				"under": [
+					"expression.await"
+				],
+				"also": []
+			}
+		},
+		"expression.binary": {
+			"ids": [
+				215,
+				214,
+				219
+			],
+			"structurePaths": {
+				"under": [
+					"expression.binary"
+				],
+				"also": []
+			}
+		},
+		"expression.binary.arithmetic": {
+			"ids": [
+				215
+			],
+			"structurePaths": {
+				"under": [
+					"expression.binary.arithmetic"
+				],
+				"also": []
+			},
+			"namespace": true
+		},
+		"expression.binary.arithmetic.add": {
+			"ids": [
+				215
+			],
+			"structurePaths": {
+				"under": [
+					"expression.binary.arithmetic.add"
+				],
+				"also": []
+			}
+		},
+		"expression.binary.arithmetic.divide": {
+			"ids": [
+				215
+			],
+			"structurePaths": {
+				"under": [
+					"expression.binary.arithmetic.divide"
+				],
+				"also": []
+			}
+		},
+		"expression.binary.arithmetic.exponent": {
+			"ids": [
+				215
+			],
+			"structurePaths": {
+				"under": [
+					"expression.binary.arithmetic.exponent"
+				],
+				"also": []
+			}
+		},
+		"expression.binary.arithmetic.floor_divide": {
+			"ids": [
+				215
+			],
+			"structurePaths": {
+				"under": [
+					"expression.binary.arithmetic.floor_divide"
+				],
+				"also": []
+			}
+		},
+		"expression.binary.arithmetic.modulo": {
+			"ids": [
+				215
+			],
+			"structurePaths": {
+				"under": [
+					"expression.binary.arithmetic.modulo"
+				],
+				"also": []
+			}
+		},
+		"expression.binary.arithmetic.multiply": {
+			"ids": [
+				215
+			],
+			"structurePaths": {
+				"under": [
+					"expression.binary.arithmetic.multiply"
+				],
+				"also": []
+			}
+		},
+		"expression.binary.arithmetic.subtract": {
+			"ids": [
+				215
+			],
+			"structurePaths": {
+				"under": [
+					"expression.binary.arithmetic.subtract"
+				],
+				"also": []
+			}
+		},
+		"expression.binary.bitwise": {
+			"ids": [
+				215
+			],
+			"structurePaths": {
+				"under": [
+					"expression.binary.bitwise"
+				],
+				"also": []
+			},
+			"namespace": true
+		},
+		"expression.binary.bitwise.and": {
+			"ids": [
+				215
+			],
+			"structurePaths": {
+				"under": [
+					"expression.binary.bitwise.and"
+				],
+				"also": []
+			}
+		},
+		"expression.binary.bitwise.or": {
+			"ids": [
+				215
+			],
+			"structurePaths": {
+				"under": [
+					"expression.binary.bitwise.or"
+				],
+				"also": []
+			}
+		},
+		"expression.binary.bitwise.xor": {
+			"ids": [
+				215
+			],
+			"structurePaths": {
+				"under": [
+					"expression.binary.bitwise.xor"
+				],
+				"also": []
+			}
+		},
+		"expression.binary.comparison": {
+			"ids": [
+				219
+			],
+			"structurePaths": {
+				"under": [
+					"expression.binary.comparison"
+				],
+				"also": []
+			},
+			"namespace": true
+		},
+		"expression.binary.comparison.chain": {
+			"ids": [
+				219
+			],
+			"structurePaths": {
+				"under": [
+					"expression.binary.comparison.chain"
+				],
+				"also": []
+			}
+		},
+		"expression.binary.comparison.equal": {
+			"ids": [
+				219
+			],
+			"structurePaths": {
+				"under": [
+					"expression.binary.comparison.equal"
+				],
+				"also": []
+			}
+		},
+		"expression.binary.comparison.greater": {
+			"ids": [
+				219
+			],
+			"structurePaths": {
+				"under": [
+					"expression.binary.comparison.greater"
+				],
+				"also": []
+			}
+		},
+		"expression.binary.comparison.greater_equal": {
+			"ids": [
+				219
+			],
+			"structurePaths": {
+				"under": [
+					"expression.binary.comparison.greater_equal"
+				],
+				"also": []
+			}
+		},
+		"expression.binary.comparison.less": {
+			"ids": [
+				219
+			],
+			"structurePaths": {
+				"under": [
+					"expression.binary.comparison.less"
+				],
+				"also": []
+			}
+		},
+		"expression.binary.comparison.less_equal": {
+			"ids": [
+				219
+			],
+			"structurePaths": {
+				"under": [
+					"expression.binary.comparison.less_equal"
+				],
+				"also": []
+			}
+		},
+		"expression.binary.comparison.not_equal": {
+			"ids": [
+				219
+			],
+			"structurePaths": {
+				"under": [
+					"expression.binary.comparison.not_equal"
+				],
+				"also": []
+			}
+		},
+		"expression.binary.comparison.not_equal.legacy": {
+			"ids": [
+				219
+			],
+			"structurePaths": {
+				"under": [
+					"expression.binary.comparison.not_equal.legacy"
+				],
+				"also": []
+			}
+		},
+		"expression.binary.identity": {
+			"ids": [
+				219
+			],
+			"structurePaths": {
+				"under": [
+					"expression.binary.identity"
+				],
+				"also": []
+			}
+		},
+		"expression.binary.identity.is": {
+			"ids": [
+				219
+			],
+			"structurePaths": {
+				"under": [
+					"expression.binary.identity.is"
+				],
+				"also": []
+			}
+		},
+		"expression.binary.identity.is_not": {
+			"ids": [
+				219
+			],
+			"structurePaths": {
+				"under": [
+					"expression.binary.identity.is_not"
+				],
+				"also": []
+			}
+		},
+		"expression.binary.logical": {
+			"ids": [
+				214
+			],
+			"structurePaths": {
+				"under": [
+					"expression.binary.logical"
+				],
+				"also": []
+			}
+		},
+		"expression.binary.logical.and": {
+			"ids": [
+				214
+			],
+			"structurePaths": {
+				"under": [
+					"expression.binary.logical.and"
+				],
+				"also": []
+			}
+		},
+		"expression.binary.logical.or": {
+			"ids": [
+				214
+			],
+			"structurePaths": {
+				"under": [
+					"expression.binary.logical.or"
+				],
+				"also": []
+			}
+		},
+		"expression.binary.matrix_multiply": {
+			"ids": [
+				215
+			],
+			"structurePaths": {
+				"under": [
+					"expression.binary.matrix_multiply"
+				],
+				"also": []
+			}
+		},
+		"expression.binary.membership": {
+			"ids": [
+				219
+			],
+			"structurePaths": {
+				"under": [
+					"expression.binary.membership"
+				],
+				"also": []
+			}
+		},
+		"expression.binary.membership.in": {
+			"ids": [
+				219
+			],
+			"structurePaths": {
+				"under": [
+					"expression.binary.membership.in"
+				],
+				"also": []
+			}
+		},
+		"expression.binary.membership.not_in": {
+			"ids": [
+				219
+			],
+			"structurePaths": {
+				"under": [
+					"expression.binary.membership.not_in"
+				],
+				"also": []
+			}
+		},
+		"expression.binary.shift": {
+			"ids": [
+				215
+			],
+			"structurePaths": {
+				"under": [
+					"expression.binary.shift"
+				],
+				"also": []
+			},
+			"namespace": true
+		},
+		"expression.binary.shift.left": {
+			"ids": [
+				215
+			],
+			"structurePaths": {
+				"under": [
+					"expression.binary.shift.left"
+				],
+				"also": []
+			}
+		},
+		"expression.binary.shift.right": {
+			"ids": [
+				215
+			],
+			"structurePaths": {
+				"under": [
+					"expression.binary.shift.right"
+				],
+				"also": []
+			}
+		},
+		"expression.call": {
+			"ids": [
+				229
+			],
+			"structurePaths": {
+				"under": [
+					"expression.call"
+				],
+				"also": []
+			}
+		},
+		"expression.call.member": {
+			"ids": [
+				229
+			],
+			"structurePaths": {
+				"under": [
+					"expression.call.member"
+				],
+				"also": []
+			}
+		},
+		"expression.collection": {
+			"ids": [
+				241,
+				189,
+				307,
+				238,
+				239,
+				271,
+				240
+			],
+			"structurePaths": {
+				"under": [
+					"expression.collection"
+				],
+				"also": []
+			},
+			"namespace": true
+		},
+		"expression.collection.list": {
+			"ids": [
+				238
+			],
+			"structurePaths": {
+				"under": [
+					"expression.collection.list"
+				],
+				"also": []
+			}
+		},
+		"expression.collection.map": {
+			"ids": [
+				241
+			],
+			"structurePaths": {
+				"under": [
+					"expression.collection.map"
+				],
+				"also": []
+			}
+		},
+		"expression.collection.set": {
+			"ids": [
+				239
+			],
+			"structurePaths": {
+				"under": [
+					"expression.collection.set"
+				],
+				"also": []
+			}
+		},
+		"expression.collection.tuple": {
+			"ids": [
+				189,
+				307,
+				271,
+				240
+			],
+			"structurePaths": {
+				"under": [
+					"expression.collection.tuple"
+				],
+				"also": []
+			}
+		},
+		"expression.collection.tuple.bare": {
+			"ids": [
+				189,
+				307,
+				271
+			],
+			"structurePaths": {
+				"under": [
+					"expression.collection.tuple.bare"
+				],
+				"also": []
+			}
+		},
+		"expression.comprehension": {
+			"ids": [
+				244,
+				246,
+				243,
+				245
+			],
+			"structurePaths": {
+				"under": [
+					"expression.comprehension"
+				],
+				"also": []
+			}
+		},
+		"expression.comprehension.generator": {
+			"ids": [
+				246
+			],
+			"structurePaths": {
+				"under": [
+					"expression.comprehension.generator"
+				],
+				"also": []
+			}
+		},
+		"expression.comprehension.list": {
+			"ids": [
+				243
+			],
+			"structurePaths": {
+				"under": [
+					"expression.comprehension.list"
+				],
+				"also": []
+			}
+		},
+		"expression.comprehension.map": {
+			"ids": [
+				244
+			],
+			"structurePaths": {
+				"under": [
+					"expression.comprehension.map"
+				],
+				"also": []
+			}
+		},
+		"expression.comprehension.set": {
+			"ids": [
+				245
+			],
+			"structurePaths": {
+				"under": [
+					"expression.comprehension.set"
+				],
+				"also": []
+			}
+		},
+		"expression.conditional": {
+			"ids": [
+				251
+			],
+			"structurePaths": {
+				"under": [
+					"expression.conditional"
+				],
+				"also": []
+			}
+		},
+		"expression.identifier": {
+			"ids": [
+				316,
+				318,
+				317,
+				327,
+				190,
+				1,
+				236
+			],
+			"structurePaths": {
+				"under": [
+					"expression.identifier",
+					"identifier"
+				],
+				"also": []
+			},
+			"namespace": true,
+			"targets": [
+				"identifier"
+			]
+		},
+		"expression.interpolation": {
+			"ids": [
+				381,
+				259,
+				255,
+				67
+			],
+			"structurePaths": {
+				"under": [
+					"expression.interpolation"
+				],
+				"also": []
+			}
+		},
+		"expression.interpolation.conversion": {
+			"ids": [
+				67
+			],
+			"structurePaths": {
+				"under": [
+					"expression.interpolation.conversion"
+				],
+				"also": []
+			}
+		},
+		"expression.interpolation.format": {
+			"ids": [
+				259
+			],
+			"structurePaths": {
+				"under": [
+					"expression.interpolation.format"
+				],
+				"also": []
+			}
+		},
+		"expression.lambda": {
+			"ids": [
+				220
+			],
+			"structurePaths": {
+				"under": [
+					"expression.lambda"
+				],
+				"also": []
+			}
+		},
+		"expression.literal": {
+			"ids": [
+				252,
+				64,
+				127,
+				107,
+				109,
+				111,
+				108,
+				110,
+				105,
+				106,
+				71,
+				103,
+				102,
+				104,
+				95,
+				96,
+				100,
+				99,
+				101,
+				91,
+				92,
+				97,
+				98,
+				93,
+				94,
+				72,
+				297,
+				253,
+				126,
+				70
+			],
+			"structurePaths": {
+				"under": [
+					"expression.literal",
+					"literal"
+				],
+				"also": []
+			},
+			"namespace": true,
+			"targets": [
+				"literal"
+			]
+		},
+		"expression.member": {
+			"ids": [
+				226
+			],
+			"structurePaths": {
+				"under": [
+					"expression.member"
+				],
+				"also": []
+			}
+		},
+		"expression.parenthesized": {
+			"ids": [
+				247
+			],
+			"structurePaths": {
+				"under": [
+					"expression.parenthesized"
+				],
+				"also": []
+			}
+		},
+		"expression.slice": {
+			"ids": [
+				228
+			],
+			"structurePaths": {
+				"under": [
+					"expression.slice"
+				],
+				"also": []
+			}
+		},
+		"expression.subscript": {
+			"ids": [
+				227
+			],
+			"structurePaths": {
+				"under": [
+					"expression.subscript"
+				],
+				"also": []
+			}
+		},
+		"expression.unary": {
+			"ids": [
+				213,
+				216
+			],
+			"structurePaths": {
+				"under": [
+					"expression.unary"
+				],
+				"also": []
+			}
+		},
+		"expression.unary.bitwise_not": {
+			"ids": [
+				216
+			],
+			"structurePaths": {
+				"under": [
+					"expression.unary.bitwise_not"
+				],
+				"also": []
+			}
+		},
+		"expression.unary.negation": {
+			"ids": [
+				216
+			],
+			"structurePaths": {
+				"under": [
+					"expression.unary.negation"
+				],
+				"also": []
+			}
+		},
+		"expression.unary.not": {
+			"ids": [
+				213
+			],
+			"structurePaths": {
+				"under": [
+					"expression.unary.not"
+				],
+				"also": []
+			}
+		},
+		"expression.unary.plus": {
+			"ids": [
+				216
+			],
+			"structurePaths": {
+				"under": [
+					"expression.unary.plus"
+				],
+				"also": []
+			}
+		},
+		"expression.yield": {
+			"ids": [
+				225
+			],
+			"structurePaths": {
+				"under": [
+					"expression.yield"
+				],
+				"also": []
+			}
+		},
+		"expression.yield.delegate": {
+			"ids": [
+				225
+			],
+			"structurePaths": {
+				"under": [
+					"expression.yield.delegate"
+				],
+				"also": []
+			}
+		},
+		"file": {
+			"ids": [
+				136
+			],
+			"structurePaths": {
+				"under": [
+					"file"
+				],
+				"also": []
+			}
+		},
+		"identifier": {
+			"ids": [
+				316,
+				318,
+				317,
+				327,
+				190,
+				1,
+				236
+			],
+			"structurePaths": {
+				"under": [
+					"identifier"
+				],
+				"also": []
+			}
+		},
+		"identifier.qualified": {
+			"ids": [
+				316,
+				318,
+				317,
+				327,
+				190,
+				236
+			],
+			"structurePaths": {
+				"under": [
+					"identifier.qualified"
+				],
+				"also": []
+			}
+		},
+		"identifier.simple": {
+			"ids": [
+				1
+			],
+			"structurePaths": {
+				"under": [
+					"identifier.simple"
+				],
+				"also": []
+			}
+		},
+		"literal": {
+			"ids": [
+				252,
+				64,
+				127,
+				107,
+				109,
+				111,
+				108,
+				110,
+				105,
+				106,
+				71,
+				103,
+				102,
+				104,
+				95,
+				96,
+				100,
+				99,
+				101,
+				91,
+				92,
+				97,
+				98,
+				93,
+				94,
+				72,
+				297,
+				253,
+				126,
+				70
+			],
+			"structurePaths": {
+				"under": [
+					"literal"
+				],
+				"also": []
+			}
+		},
+		"literal.boolean": {
+			"ids": [
+				71,
+				70
+			],
+			"structurePaths": {
+				"under": [
+					"literal.boolean"
+				],
+				"also": []
+			}
+		},
+		"literal.boolean.false": {
+			"ids": [
+				71
+			],
+			"structurePaths": {
+				"under": [
+					"literal.boolean.false"
+				],
+				"also": []
+			}
+		},
+		"literal.boolean.true": {
+			"ids": [
+				70
+			],
+			"structurePaths": {
+				"under": [
+					"literal.boolean.true"
+				],
+				"also": []
+			}
+		},
+		"literal.ellipsis": {
+			"ids": [
+				64
+			],
+			"structurePaths": {
+				"under": [
+					"literal.ellipsis"
+				],
+				"also": []
+			}
+		},
+		"literal.null": {
+			"ids": [
+				72
+			],
+			"structurePaths": {
+				"under": [
+					"literal.null"
+				],
+				"also": []
+			}
+		},
+		"literal.number": {
+			"ids": [
+				103,
+				102,
+				104,
+				95,
+				96,
+				100,
+				99,
+				101,
+				91,
+				92,
+				97,
+				98,
+				93,
+				94,
+				297
+			],
+			"structurePaths": {
+				"under": [
+					"literal.number"
+				],
+				"also": []
+			}
+		},
+		"literal.number.float": {
+			"ids": [
+				103,
+				102,
+				104
+			],
+			"structurePaths": {
+				"under": [
+					"literal.number.float"
+				],
+				"also": []
+			}
+		},
+		"literal.number.float.leading_point": {
+			"ids": [
+				103
+			],
+			"structurePaths": {
+				"under": [
+					"literal.number.float.leading_point"
+				],
+				"also": []
+			}
+		},
+		"literal.number.float.scientific": {
+			"ids": [
+				104
+			],
+			"structurePaths": {
+				"under": [
+					"literal.number.float.scientific"
+				],
+				"also": []
+			}
+		},
+		"literal.number.integer": {
+			"ids": [
+				95,
+				96,
+				100,
+				99,
+				101,
+				91,
+				92,
+				97,
+				98,
+				93,
+				94
+			],
+			"structurePaths": {
+				"under": [
+					"literal.number.integer"
+				],
+				"also": []
+			}
+		},
+		"literal.number.integer.big": {
+			"ids": [
+				95,
+				99,
+				91,
+				97,
+				93
+			],
+			"structurePaths": {
+				"under": [
+					"literal.number.integer.big"
+				],
+				"also": []
+			}
+		},
+		"literal.number.integer.big.binary": {
+			"ids": [
+				95
+			],
+			"structurePaths": {
+				"under": [
+					"literal.number.integer.big.binary"
+				],
+				"also": []
+			}
+		},
+		"literal.number.integer.big.hex": {
+			"ids": [
+				91
+			],
+			"structurePaths": {
+				"under": [
+					"literal.number.integer.big.hex"
+				],
+				"also": []
+			}
+		},
+		"literal.number.integer.big.octal": {
+			"ids": [
+				97,
+				93
+			],
+			"structurePaths": {
+				"under": [
+					"literal.number.integer.big.octal"
+				],
+				"also": []
+			}
+		},
+		"literal.number.integer.binary": {
+			"ids": [
+				95,
+				96
+			],
+			"structurePaths": {
+				"under": [
+					"literal.number.integer.binary"
+				],
+				"also": [
+					"literal.number.integer.big.binary",
+					"literal.number.integer.imaginary.binary"
+				]
+			}
+		},
+		"literal.number.integer.hex": {
+			"ids": [
+				91,
+				92
+			],
+			"structurePaths": {
+				"under": [
+					"literal.number.integer.hex"
+				],
+				"also": [
+					"literal.number.integer.big.hex",
+					"literal.number.integer.imaginary.hex"
+				]
+			}
+		},
+		"literal.number.integer.imaginary": {
+			"ids": [
+				100
+			],
+			"structurePaths": {
+				"under": [
+					"literal.number.integer.imaginary"
+				],
+				"also": []
+			}
+		},
+		"literal.number.integer.octal": {
+			"ids": [
+				97,
+				98,
+				93,
+				94
+			],
+			"structurePaths": {
+				"under": [
+					"literal.number.integer.octal"
+				],
+				"also": [
+					"literal.number.integer.big.octal",
+					"literal.number.integer.imaginary.octal"
+				]
+			}
+		},
+		"literal.number.negative": {
+			"ids": [
+				297
+			],
+			"structurePaths": {
+				"under": [
+					"literal.number.negative"
+				],
+				"also": []
+			}
+		},
+		"literal.string": {
+			"ids": [
+				252,
+				127,
+				107,
+				109,
+				111,
+				108,
+				110,
+				105,
+				106,
+				253,
+				126
+			],
+			"structurePaths": {
+				"under": [
+					"literal.string"
+				],
+				"also": []
+			}
+		},
+		"literal.string.bytes": {
+			"ids": [
+				253
+			],
+			"structurePaths": {
+				"under": [
+					"literal.string.bytes"
+				],
+				"also": []
+			}
+		},
+		"literal.string.bytes.multiline": {
+			"ids": [
+				253
+			],
+			"structurePaths": {
+				"under": [
+					"literal.string.bytes.multiline"
+				],
+				"also": [
+					"literal.string.bytes.raw.multiline"
+				]
+			}
+		},
+		"literal.string.bytes.raw": {
+			"ids": [
+				253
+			],
+			"structurePaths": {
+				"under": [
+					"literal.string.bytes.raw"
+				],
+				"also": []
+			}
+		},
+		"literal.string.bytes.raw.multiline": {
+			"ids": [
+				253
+			],
+			"structurePaths": {
+				"under": [
+					"literal.string.bytes.raw.multiline"
+				],
+				"also": []
+			}
+		},
+		"literal.string.concatenated": {
+			"ids": [
+				252
+			],
+			"structurePaths": {
+				"under": [
+					"literal.string.concatenated"
+				],
+				"also": []
+			}
+		},
+		"literal.string.escape": {
+			"ids": [
+				127,
+				107,
+				109,
+				111,
+				108,
+				110,
+				105,
+				106
+			],
+			"structurePaths": {
+				"under": [
+					"literal.string.escape"
+				],
+				"also": []
+			}
+		},
+		"literal.string.interpolated": {
+			"ids": [
+				253
+			],
+			"structurePaths": {
+				"under": [
+					"literal.string.interpolated"
+				],
+				"also": []
+			}
+		},
+		"literal.string.interpolated.deferred": {
+			"ids": [
+				253
+			],
+			"structurePaths": {
+				"under": [
+					"literal.string.interpolated.deferred"
+				],
+				"also": []
+			}
+		},
+		"literal.string.interpolated.deferred.multiline": {
+			"ids": [
+				253
+			],
+			"structurePaths": {
+				"under": [
+					"literal.string.interpolated.deferred.multiline"
+				],
+				"also": [
+					"literal.string.interpolated.deferred.raw.multiline"
+				]
+			}
+		},
+		"literal.string.interpolated.deferred.raw": {
+			"ids": [
+				253
+			],
+			"structurePaths": {
+				"under": [
+					"literal.string.interpolated.deferred.raw"
+				],
+				"also": []
+			}
+		},
+		"literal.string.interpolated.deferred.raw.multiline": {
+			"ids": [
+				253
+			],
+			"structurePaths": {
+				"under": [
+					"literal.string.interpolated.deferred.raw.multiline"
+				],
+				"also": []
+			}
+		},
+		"literal.string.interpolated.multiline": {
+			"ids": [
+				253
+			],
+			"structurePaths": {
+				"under": [
+					"literal.string.interpolated.multiline"
+				],
+				"also": [
+					"literal.string.interpolated.deferred.multiline",
+					"literal.string.interpolated.deferred.raw.multiline",
+					"literal.string.interpolated.raw.multiline"
+				]
+			}
+		},
+		"literal.string.interpolated.raw": {
+			"ids": [
+				253
+			],
+			"structurePaths": {
+				"under": [
+					"literal.string.interpolated.raw"
+				],
+				"also": [
+					"literal.string.interpolated.deferred.raw",
+					"literal.string.interpolated.deferred.raw.multiline"
+				]
+			}
+		},
+		"literal.string.interpolated.raw.multiline": {
+			"ids": [
+				253
+			],
+			"structurePaths": {
+				"under": [
+					"literal.string.interpolated.raw.multiline"
+				],
+				"also": [
+					"literal.string.interpolated.deferred.raw.multiline"
+				]
+			}
+		},
+		"literal.string.multiline": {
+			"ids": [
+				253
+			],
+			"structurePaths": {
+				"under": [
+					"literal.string.multiline"
+				],
+				"also": [
+					"literal.string.bytes.multiline",
+					"literal.string.bytes.raw.multiline",
+					"literal.string.interpolated.deferred.multiline",
+					"literal.string.interpolated.deferred.raw.multiline",
+					"literal.string.interpolated.multiline",
+					"literal.string.interpolated.raw.multiline",
+					"literal.string.raw.multiline"
+				]
+			}
+		},
+		"literal.string.raw": {
+			"ids": [
+				253
+			],
+			"structurePaths": {
+				"under": [
+					"literal.string.raw"
+				],
+				"also": [
+					"literal.string.bytes.raw",
+					"literal.string.bytes.raw.multiline",
+					"literal.string.c.raw",
+					"literal.string.interpolated.deferred.raw",
+					"literal.string.interpolated.deferred.raw.multiline",
+					"literal.string.interpolated.raw",
+					"literal.string.interpolated.raw.multiline"
+				]
+			}
+		},
+		"literal.string.raw.multiline": {
+			"ids": [
+				253
+			],
+			"structurePaths": {
+				"under": [
+					"literal.string.raw.multiline"
+				],
+				"also": [
+					"literal.string.bytes.raw.multiline",
+					"literal.string.interpolated.deferred.raw.multiline",
+					"literal.string.interpolated.raw.multiline"
+				]
+			}
+		},
+		"literal.string.text": {
+			"ids": [
+				126
+			],
+			"structurePaths": {
+				"under": [
+					"literal.string.text"
+				],
+				"also": []
+			}
+		},
+		"literal.string.unicode": {
+			"ids": [
+				253
+			],
+			"structurePaths": {
+				"under": [
+					"literal.string.unicode"
+				],
+				"also": []
+			}
+		},
+		"pattern": {
+			"ids": [
+				316,
+				318,
+				317,
+				327,
+				193,
+				323,
+				325,
+				282,
+				324,
+				198,
+				199,
+				252,
+				195,
+				209,
+				190,
+				64,
+				127,
+				107,
+				109,
+				111,
+				108,
+				110,
+				105,
+				106,
+				71,
+				103,
+				102,
+				104,
+				1,
+				95,
+				96,
+				100,
+				99,
+				101,
+				91,
+				92,
+				97,
+				98,
+				93,
+				94,
+				196,
+				197,
+				205,
+				208,
+				236,
+				72,
+				336,
+				223,
+				297,
+				303,
+				302,
+				253,
+				126,
+				70,
+				204,
+				194,
+				289
+			],
+			"structurePaths": {
+				"under": [
+					"identifier",
+					"literal",
+					"pattern"
+				],
+				"also": []
+			},
+			"targets": [
+				"identifier",
+				"literal",
+				"pattern.expression.binary.logical.or"
+			]
+		},
+		"pattern.declaration": {
+			"ids": [
+				193
+			],
+			"structurePaths": {
+				"under": [
+					"pattern.declaration"
+				],
+				"also": []
+			},
+			"namespace": true
+		},
+		"pattern.declaration.variable": {
+			"ids": [
+				193
+			],
+			"structurePaths": {
+				"under": [
+					"pattern.declaration.variable"
+				],
+				"also": []
+			}
+		},
+		"pattern.element": {
+			"ids": [
+				209,
+				196,
+				197,
+				208,
+				303,
+				302
+			],
+			"structurePaths": {
+				"under": [
+					"pattern.element"
+				],
+				"also": []
+			},
+			"namespace": true
+		},
+		"pattern.element.pair": {
+			"ids": [
+				196
+			],
+			"structurePaths": {
+				"under": [
+					"pattern.element.pair"
+				],
+				"also": []
+			}
+		},
+		"pattern.element.spread": {
+			"ids": [
+				209,
+				208,
+				303,
+				302
+			],
+			"structurePaths": {
+				"under": [
+					"pattern.element.spread"
+				],
+				"also": []
+			}
+		},
+		"pattern.element.spread.map": {
+			"ids": [
+				209,
+				303
+			],
+			"structurePaths": {
+				"under": [
+					"pattern.element.spread.map"
+				],
+				"also": []
+			}
+		},
+		"pattern.element.struct": {
+			"ids": [
+				197
+			],
+			"structurePaths": {
+				"under": [
+					"pattern.element.struct"
+				],
+				"also": []
+			}
+		},
+		"pattern.element.struct.field": {
+			"ids": [
+				197
+			],
+			"structurePaths": {
+				"under": [
+					"pattern.element.struct.field"
+				],
+				"also": []
+			}
+		},
+		"pattern.expression": {
+			"ids": [
+				323,
+				325,
+				282,
+				324,
+				198,
+				199,
+				195,
+				205,
+				336,
+				223,
+				204,
+				194
+			],
+			"structurePaths": {
+				"under": [
+					"pattern.expression"
+				],
+				"also": []
+			},
+			"namespace": true
+		},
+		"pattern.expression.binary": {
+			"ids": [
+				199,
+				194
+			],
+			"structurePaths": {
+				"under": [
+					"pattern.expression.binary"
+				],
+				"also": []
+			},
+			"namespace": true
+		},
+		"pattern.expression.binary.arithmetic": {
+			"ids": [
+				199
+			],
+			"structurePaths": {
+				"under": [
+					"pattern.expression.binary.arithmetic"
+				],
+				"also": []
+			}
+		},
+		"pattern.expression.binary.arithmetic.add": {
+			"ids": [
+				199
+			],
+			"structurePaths": {
+				"under": [
+					"pattern.expression.binary.arithmetic.add"
+				],
+				"also": []
+			}
+		},
+		"pattern.expression.binary.arithmetic.subtract": {
+			"ids": [
+				199
+			],
+			"structurePaths": {
+				"under": [
+					"pattern.expression.binary.arithmetic.subtract"
+				],
+				"also": []
+			}
+		},
+		"pattern.expression.binary.logical": {
+			"ids": [
+				194
+			],
+			"structurePaths": {
+				"under": [
+					"pattern.expression.binary.logical"
+				],
+				"also": []
+			},
+			"namespace": true
+		},
+		"pattern.expression.binary.logical.or": {
+			"ids": [
+				194
+			],
+			"structurePaths": {
+				"under": [
+					"pattern.expression.binary.logical.or"
+				],
+				"also": []
+			}
+		},
+		"pattern.expression.call": {
+			"ids": [
+				198
+			],
+			"structurePaths": {
+				"under": [
+					"pattern.expression.call"
+				],
+				"also": []
+			},
+			"namespace": true
+		},
+		"pattern.expression.call.construct": {
+			"ids": [
+				198
+			],
+			"structurePaths": {
+				"under": [
+					"pattern.expression.call.construct"
+				],
+				"also": []
+			}
+		},
+		"pattern.expression.collection": {
+			"ids": [
+				323,
+				282,
+				324,
+				195,
+				205,
+				223,
+				204
+			],
+			"structurePaths": {
+				"under": [
+					"pattern.expression.collection"
+				],
+				"also": []
+			},
+			"namespace": true
+		},
+		"pattern.expression.collection.list": {
+			"ids": [
+				323,
+				205
+			],
+			"structurePaths": {
+				"under": [
+					"pattern.expression.collection.list"
+				],
+				"also": []
+			}
+		},
+		"pattern.expression.collection.map": {
+			"ids": [
+				195
+			],
+			"structurePaths": {
+				"under": [
+					"pattern.expression.collection.map"
+				],
+				"also": []
+			}
+		},
+		"pattern.expression.collection.tuple": {
+			"ids": [
+				282,
+				324,
+				223,
+				204
+			],
+			"structurePaths": {
+				"under": [
+					"pattern.expression.collection.tuple"
+				],
+				"also": []
+			}
+		},
+		"pattern.expression.collection.tuple.bare": {
+			"ids": [
+				282,
+				223
+			],
+			"structurePaths": {
+				"under": [
+					"pattern.expression.collection.tuple.bare"
+				],
+				"also": []
+			}
+		},
+		"pattern.expression.parenthesized": {
+			"ids": [
+				325,
+				336
+			],
+			"structurePaths": {
+				"under": [
+					"pattern.expression.parenthesized"
+				],
+				"also": []
+			}
+		},
+		"pattern.identifier": {
+			"ids": [
+				316,
+				318,
+				317,
+				327,
+				190,
+				1,
+				236
+			],
+			"structurePaths": {
+				"under": [
+					"identifier",
+					"pattern.identifier"
+				],
+				"also": []
+			},
+			"namespace": true,
+			"targets": [
+				"identifier"
+			]
+		},
+		"pattern.literal": {
+			"ids": [
+				252,
+				64,
+				127,
+				107,
+				109,
+				111,
+				108,
+				110,
+				105,
+				106,
+				71,
+				103,
+				102,
+				104,
+				95,
+				96,
+				100,
+				99,
+				101,
+				91,
+				92,
+				97,
+				98,
+				93,
+				94,
+				72,
+				297,
+				253,
+				126,
+				70
+			],
+			"structurePaths": {
+				"under": [
+					"literal",
+					"pattern.literal"
+				],
+				"also": []
+			},
+			"namespace": true,
+			"targets": [
+				"literal"
+			]
+		},
+		"pattern.or": {
+			"ids": [
+				194
+			],
+			"structurePaths": {
+				"under": [
+					"pattern.expression.binary.logical.or",
+					"pattern.or"
+				],
+				"also": []
+			},
+			"namespace": true,
+			"targets": [
+				"pattern.expression.binary.logical.or"
+			]
+		},
+		"pattern.wildcard": {
+			"ids": [
+				289
+			],
+			"structurePaths": {
+				"under": [
+					"pattern.wildcard"
+				],
+				"also": []
+			}
+		},
+		"statement": {
+			"ids": [
+				316,
+				318,
+				317,
+				327,
+				145,
+				149,
+				306,
+				305,
+				304,
+				226,
+				222,
+				262,
+				215,
+				188,
+				339,
+				214,
+				157,
+				229,
+				182,
+				219,
+				252,
+				251,
+				337,
+				158,
+				206,
+				154,
+				241,
+				244,
+				209,
+				190,
+				160,
+				64,
+				127,
+				107,
+				109,
+				111,
+				108,
+				110,
+				105,
+				106,
+				180,
+				189,
+				307,
+				71,
+				103,
+				102,
+				104,
+				165,
+				381,
+				259,
+				173,
+				142,
+				246,
+				178,
+				1,
+				159,
+				143,
+				139,
+				95,
+				96,
+				100,
+				99,
+				101,
+				91,
+				92,
+				97,
+				98,
+				93,
+				94,
+				255,
+				220,
+				238,
+				243,
+				208,
+				162,
+				236,
+				382,
+				151,
+				313,
+				72,
+				179,
+				213,
+				247,
+				156,
+				287,
+				288,
+				155,
+				153,
+				239,
+				245,
+				297,
+				228,
+				303,
+				302,
+				253,
+				126,
+				227,
+				271,
+				312,
+				310,
+				70,
+				167,
+				240,
+				181,
+				67,
+				335,
+				333,
+				334,
+				207,
+				230,
+				216,
+				166,
+				170,
+				225
+			],
+			"structurePaths": {
+				"under": [
+					"declaration",
+					"expression",
+					"identifier",
+					"literal",
+					"pattern.element.spread",
+					"statement"
+				],
+				"also": []
+			},
+			"targets": [
+				"declaration",
+				"declaration.constant",
+				"declaration.type",
+				"expression",
+				"identifier",
+				"literal",
+				"pattern.element.spread"
+			]
+		},
+		"statement.assert": {
+			"ids": [
+				149
+			],
+			"structurePaths": {
+				"under": [
+					"statement.assert"
+				],
+				"also": []
+			}
+		},
+		"statement.block": {
+			"ids": [
+				188,
+				339,
+				312,
+				310
+			],
+			"structurePaths": {
+				"under": [
+					"statement.block"
+				],
+				"also": []
+			}
+		},
+		"statement.break": {
+			"ids": [
+				157
+			],
+			"structurePaths": {
+				"under": [
+					"statement.break"
+				],
+				"also": []
+			}
+		},
+		"statement.continue": {
+			"ids": [
+				158
+			],
+			"structurePaths": {
+				"under": [
+					"statement.continue"
+				],
+				"also": []
+			}
+		},
+		"statement.declaration": {
+			"ids": [
+				316,
+				318,
+				317,
+				327,
+				145,
+				306,
+				305,
+				304,
+				182,
+				337,
+				206,
+				209,
+				190,
+				173,
+				1,
+				208,
+				236,
+				382,
+				313,
+				303,
+				302,
+				181,
+				335,
+				333,
+				334,
+				207,
+				230
+			],
+			"structurePaths": {
+				"under": [
+					"declaration",
+					"identifier",
+					"pattern.element.spread",
+					"statement.declaration"
+				],
+				"also": []
+			},
+			"namespace": true,
+			"targets": [
+				"declaration",
+				"declaration.constant",
+				"declaration.type",
+				"identifier",
+				"pattern.element.spread"
+			]
+		},
+		"statement.delete": {
+			"ids": [
+				154
+			],
+			"structurePaths": {
+				"under": [
+					"statement.delete"
+				],
+				"also": []
+			}
+		},
+		"statement.empty": {
+			"ids": [
+				156
+			],
+			"structurePaths": {
+				"under": [
+					"statement.empty"
+				],
+				"also": []
+			}
+		},
+		"statement.exec": {
+			"ids": [
+				180
+			],
+			"structurePaths": {
+				"under": [
+					"statement.exec"
+				],
+				"also": []
+			}
+		},
+		"statement.expression": {
+			"ids": [
+				316,
+				318,
+				317,
+				327,
+				226,
+				222,
+				262,
+				215,
+				214,
+				229,
+				219,
+				252,
+				251,
+				241,
+				244,
+				190,
+				64,
+				127,
+				107,
+				109,
+				111,
+				108,
+				110,
+				105,
+				106,
+				189,
+				307,
+				71,
+				103,
+				102,
+				104,
+				381,
+				259,
+				246,
+				1,
+				95,
+				96,
+				100,
+				99,
+				101,
+				91,
+				92,
+				97,
+				98,
+				93,
+				94,
+				255,
+				220,
+				238,
+				243,
+				236,
+				151,
+				72,
+				213,
+				247,
+				239,
+				245,
+				297,
+				228,
+				253,
+				126,
+				227,
+				271,
+				70,
+				240,
+				67,
+				216,
+				225
+			],
+			"structurePaths": {
+				"under": [
+					"expression",
+					"identifier",
+					"literal",
+					"statement.expression"
+				],
+				"also": []
+			},
+			"namespace": true,
+			"targets": [
+				"expression",
+				"identifier",
+				"literal"
+			]
+		},
+		"statement.global": {
+			"ids": [
+				178
+			],
+			"structurePaths": {
+				"under": [
+					"statement.global"
+				],
+				"also": []
+			}
+		},
+		"statement.if": {
+			"ids": [
+				160,
+				159
+			],
+			"structurePaths": {
+				"under": [
+					"statement.if"
+				],
+				"also": []
+			}
+		},
+		"statement.import": {
+			"ids": [
+				142,
+				143,
+				139
+			],
+			"structurePaths": {
+				"under": [
+					"statement.import"
+				],
+				"also": []
+			}
+		},
+		"statement.import.from": {
+			"ids": [
+				143
+			],
+			"structurePaths": {
+				"under": [
+					"statement.import.from"
+				],
+				"also": []
+			}
+		},
+		"statement.import.future": {
+			"ids": [
+				142
+			],
+			"structurePaths": {
+				"under": [
+					"statement.import.future"
+				],
+				"also": []
+			}
+		},
+		"statement.loop": {
+			"ids": [
+				165,
+				166
+			],
+			"structurePaths": {
+				"under": [
+					"statement.loop"
+				],
+				"also": []
+			}
+		},
+		"statement.loop.for_each": {
+			"ids": [
+				165
+			],
+			"structurePaths": {
+				"under": [
+					"statement.loop.for_each"
+				],
+				"also": []
+			}
+		},
+		"statement.loop.while": {
+			"ids": [
+				166
+			],
+			"structurePaths": {
+				"under": [
+					"statement.loop.while"
+				],
+				"also": []
+			}
+		},
+		"statement.match": {
+			"ids": [
+				162
+			],
+			"structurePaths": {
+				"under": [
+					"statement.match"
+				],
+				"also": []
+			}
+		},
+		"statement.nonlocal": {
+			"ids": [
+				179
+			],
+			"structurePaths": {
+				"under": [
+					"statement.nonlocal"
+				],
+				"also": []
+			}
+		},
+		"statement.print": {
+			"ids": [
+				287,
+				288
+			],
+			"structurePaths": {
+				"under": [
+					"statement.print"
+				],
+				"also": []
+			}
+		},
+		"statement.resource": {
+			"ids": [
+				170
+			],
+			"structurePaths": {
+				"under": [
+					"statement.resource"
+				],
+				"also": []
+			}
+		},
+		"statement.return": {
+			"ids": [
+				153
+			],
+			"structurePaths": {
+				"under": [
+					"statement.return"
+				],
+				"also": []
+			}
+		},
+		"statement.throw": {
+			"ids": [
+				155
+			],
+			"structurePaths": {
+				"under": [
+					"statement.throw"
+				],
+				"also": []
+			}
+		},
+		"statement.try": {
+			"ids": [
+				167
+			],
+			"structurePaths": {
+				"under": [
+					"statement.try"
+				],
+				"also": []
+			}
+		},
+		"type": {
+			"ids": [
+				316,
+				318,
+				317,
+				327,
+				321,
+				252,
+				235,
+				190,
+				64,
+				127,
+				107,
+				109,
+				111,
+				108,
+				110,
+				105,
+				106,
+				71,
+				103,
+				102,
+				104,
+				233,
+				1,
+				95,
+				96,
+				100,
+				99,
+				101,
+				91,
+				92,
+				97,
+				98,
+				93,
+				94,
+				236,
+				72,
+				297,
+				232,
+				253,
+				126,
+				70,
+				231,
+				234
+			],
+			"structurePaths": {
+				"under": [
+					"identifier",
+					"literal",
+					"type"
+				],
+				"also": []
+			},
+			"targets": [
+				"identifier",
+				"literal",
+				"type.expression.binary.logical.or"
+			]
+		},
+		"type.constrained": {
+			"ids": [
+				235
+			],
+			"structurePaths": {
+				"under": [
+					"type.constrained"
+				],
+				"also": []
+			}
+		},
+		"type.element": {
+			"ids": [
+				232
+			],
+			"structurePaths": {
+				"under": [
+					"type.element"
+				],
+				"also": []
+			},
+			"namespace": true
+		},
+		"type.element.spread": {
+			"ids": [
+				232
+			],
+			"structurePaths": {
+				"under": [
+					"type.element.spread"
+				],
+				"also": []
+			}
+		},
+		"type.expression": {
+			"ids": [
+				233,
+				234
+			],
+			"structurePaths": {
+				"under": [
+					"type.expression"
+				],
+				"also": []
+			}
+		},
+		"type.expression.binary": {
+			"ids": [
+				234
+			],
+			"structurePaths": {
+				"under": [
+					"type.expression.binary"
+				],
+				"also": []
+			},
+			"namespace": true
+		},
+		"type.expression.binary.logical": {
+			"ids": [
+				234
+			],
+			"structurePaths": {
+				"under": [
+					"type.expression.binary.logical"
+				],
+				"also": []
+			},
+			"namespace": true
+		},
+		"type.expression.binary.logical.or": {
+			"ids": [
+				234
+			],
+			"structurePaths": {
+				"under": [
+					"type.expression.binary.logical.or"
+				],
+				"also": []
+			}
+		},
+		"type.expression.instantiation": {
+			"ids": [
+				233
+			],
+			"structurePaths": {
+				"under": [
+					"type.expression.instantiation"
+				],
+				"also": []
+			}
+		},
+		"type.expression.instantiation.nullable": {
+			"ids": [
+				233
+			],
+			"structurePaths": {
+				"under": [
+					"type.expression.instantiation.nullable"
+				],
+				"also": []
+			}
+		},
+		"type.identifier": {
+			"ids": [
+				316,
+				318,
+				317,
+				327,
+				190,
+				1,
+				236
+			],
+			"structurePaths": {
+				"under": [
+					"identifier",
+					"type.identifier"
+				],
+				"also": []
+			},
+			"namespace": true,
+			"targets": [
+				"identifier"
+			]
+		},
+		"type.literal": {
+			"ids": [
+				252,
+				64,
+				127,
+				107,
+				109,
+				111,
+				108,
+				110,
+				105,
+				106,
+				71,
+				103,
+				102,
+				104,
+				95,
+				96,
+				100,
+				99,
+				101,
+				91,
+				92,
+				97,
+				98,
+				93,
+				94,
+				72,
+				297,
+				253,
+				126,
+				70
+			],
+			"structurePaths": {
+				"under": [
+					"literal",
+					"type.literal"
+				],
+				"also": []
+			},
+			"namespace": true,
+			"targets": [
+				"literal"
+			]
+		},
+		"type.primitive": {
+			"ids": [
+				321,
+				231
+			],
+			"structurePaths": {
+				"under": [
+					"type.primitive"
+				],
+				"also": []
+			}
+		},
+		"type.primitive.boolean": {
+			"ids": [
+				321,
+				231
+			],
+			"structurePaths": {
+				"under": [
+					"type.primitive.boolean"
+				],
+				"also": []
+			}
+		},
+		"type.primitive.floating": {
+			"ids": [
+				321,
+				231
+			],
+			"structurePaths": {
+				"under": [
+					"type.primitive.floating"
+				],
+				"also": []
+			}
+		},
+		"type.primitive.floating.float64": {
+			"ids": [
+				321,
+				231
+			],
+			"structurePaths": {
+				"under": [
+					"type.primitive.floating.float64"
+				],
+				"also": []
+			}
+		},
+		"type.primitive.integral": {
+			"ids": [
+				321,
+				231
+			],
+			"structurePaths": {
+				"under": [
+					"type.primitive.integral"
+				],
+				"also": []
+			}
+		},
+		"type.primitive.string": {
+			"ids": [
+				321,
+				231
+			],
+			"structurePaths": {
+				"under": [
+					"type.primitive.string"
+				],
+				"also": []
+			}
+		},
+		"type.union": {
+			"ids": [
+				234
+			],
+			"structurePaths": {
+				"under": [
+					"type.expression.binary.logical.or",
+					"type.union"
+				],
+				"also": []
+			},
+			"namespace": true,
+			"targets": [
+				"type.expression.binary.logical.or"
+			]
+		}
+	},
+	"entries": {
+		"1": [
+			{
+				"path": "identifier.simple",
+				"within": [],
+				"test": []
+			}
+		],
+		"64": [
+			{
+				"path": "literal.ellipsis",
+				"within": [],
+				"test": []
+			}
+		],
+		"67": [
+			{
+				"path": "expression.interpolation.conversion",
+				"within": [],
+				"test": []
+			}
+		],
+		"70": [
+			{
+				"path": "literal.boolean.true",
+				"within": [],
+				"test": []
+			}
+		],
+		"71": [
+			{
+				"path": "literal.boolean.false",
+				"within": [],
+				"test": []
+			}
+		],
+		"72": [
+			{
+				"path": "literal.null",
+				"within": [],
+				"test": []
+			}
+		],
+		"74": [
+			{
+				"path": "comment.line",
+				"within": [],
+				"test": []
+			}
+		],
+		"91": [
+			{
+				"path": "literal.number.integer.big.hex",
+				"within": [],
+				"test": []
+			}
+		],
+		"92": [
+			{
+				"path": "literal.number.integer.hex",
+				"within": [],
+				"test": []
+			}
+		],
+		"93": [
+			{
+				"path": "literal.number.integer.big.octal",
+				"within": [],
+				"test": []
+			}
+		],
+		"94": [
+			{
+				"path": "literal.number.integer.octal",
+				"within": [],
+				"test": []
+			}
+		],
+		"95": [
+			{
+				"path": "literal.number.integer.big.binary",
+				"within": [],
+				"test": []
+			}
+		],
+		"96": [
+			{
+				"path": "literal.number.integer.binary",
+				"within": [],
+				"test": []
+			}
+		],
+		"97": [
+			{
+				"path": "literal.number.integer.big.octal",
+				"within": [],
+				"test": []
+			}
+		],
+		"98": [
+			{
+				"path": "literal.number.integer.octal",
+				"within": [],
+				"test": []
+			}
+		],
+		"99": [
+			{
+				"path": "literal.number.integer.big",
+				"within": [],
+				"test": []
+			}
+		],
+		"100": [
+			{
+				"path": "literal.number.integer.imaginary",
+				"within": [],
+				"test": []
+			}
+		],
+		"101": [
+			{
+				"path": "literal.number.integer",
+				"within": [],
+				"test": []
+			}
+		],
+		"102": [
+			{
+				"path": "literal.number.float",
+				"within": [],
+				"test": []
+			}
+		],
+		"103": [
+			{
+				"path": "literal.number.float.leading_point",
+				"within": [],
+				"test": []
+			}
+		],
+		"104": [
+			{
+				"path": "literal.number.float.scientific",
+				"within": [],
+				"test": []
+			}
+		],
+		"105": [
+			{
+				"path": "literal.string.escape",
+				"within": [],
+				"test": []
+			}
+		],
+		"106": [
+			{
+				"path": "literal.string.escape",
+				"within": [],
+				"test": []
+			}
+		],
+		"107": [
+			{
+				"path": "literal.string.escape",
+				"within": [],
+				"test": []
+			}
+		],
+		"108": [
+			{
+				"path": "literal.string.escape",
+				"within": [],
+				"test": []
+			}
+		],
+		"109": [
+			{
+				"path": "literal.string.escape",
+				"within": [],
+				"test": []
+			}
+		],
+		"110": [
+			{
+				"path": "literal.string.escape",
+				"within": [],
+				"test": []
+			}
+		],
+		"111": [
+			{
+				"path": "literal.string.escape",
+				"within": [],
+				"test": []
+			}
+		],
+		"126": [
+			{
+				"path": "literal.string.text",
+				"within": [],
+				"test": []
+			}
+		],
+		"127": [
+			{
+				"path": "literal.string.escape",
+				"within": [],
+				"test": []
+			}
+		],
+		"136": [
+			{
+				"path": "file",
+				"within": [],
+				"test": []
+			}
+		],
+		"139": [
+			{
+				"path": "statement.import",
+				"within": [],
+				"test": []
+			}
+		],
+		"141": [
+			{
+				"path": "clause.import.relative",
+				"within": [],
+				"test": []
+			}
+		],
+		"142": [
+			{
+				"path": "statement.import.future",
+				"within": [],
+				"test": []
+			}
+		],
+		"143": [
+			{
+				"path": "statement.import.from",
+				"within": [],
+				"test": []
+			}
+		],
+		"145": [
+			{
+				"path": "declaration.import.specifier",
+				"within": [],
+				"test": []
+			}
+		],
+		"146": [
+			{
+				"path": "clause.import.wildcard",
+				"within": [],
+				"test": []
+			}
+		],
+		"149": [
+			{
+				"path": "statement.assert",
+				"within": [],
+				"test": []
+			}
+		],
+		"151": [
+			{
+				"path": "expression.assignment",
+				"within": [],
+				"test": []
+			}
+		],
+		"153": [
+			{
+				"path": "statement.return",
+				"within": [],
+				"test": []
+			}
+		],
+		"154": [
+			{
+				"path": "statement.delete",
+				"within": [],
+				"test": []
+			}
+		],
+		"155": [
+			{
+				"path": "statement.throw",
+				"within": [],
+				"test": []
+			}
+		],
+		"156": [
+			{
+				"path": "statement.empty",
+				"within": [],
+				"test": []
+			}
+		],
+		"157": [
+			{
+				"path": "statement.break",
+				"within": [],
+				"test": []
+			}
+		],
+		"158": [
+			{
+				"path": "statement.continue",
+				"within": [],
+				"test": []
+			}
+		],
+		"159": [
+			{
+				"path": "statement.if",
+				"within": [],
+				"test": []
+			}
+		],
+		"160": [
+			{
+				"path": "statement.if",
+				"within": [],
+				"test": []
+			}
+		],
+		"162": [
+			{
+				"path": "statement.match",
+				"within": [],
+				"test": []
+			}
+		],
+		"164": [
+			{
+				"path": "clause.case.match",
+				"within": [],
+				"test": []
+			}
+		],
+		"165": [
+			{
+				"path": "statement.loop.for_each",
+				"within": [],
+				"test": []
+			}
+		],
+		"166": [
+			{
+				"path": "statement.loop.while",
+				"within": [],
+				"test": []
+			}
+		],
+		"167": [
+			{
+				"path": "statement.try",
+				"within": [],
+				"test": []
+			}
+		],
+		"168": [
+			{
+				"path": "clause.catch",
+				"within": [],
+				"test": []
+			}
+		],
+		"170": [
+			{
+				"path": "statement.resource",
+				"within": [],
+				"test": []
+			}
+		],
+		"172": [
+			{
+				"path": "element.resource",
+				"within": [],
+				"test": []
+			}
+		],
+		"173": [
+			{
+				"path": "declaration.function",
+				"within": [],
+				"test": []
+			}
+		],
+		"176": [
+			{
+				"path": "element.spread",
+				"within": [],
+				"test": []
+			}
+		],
+		"177": [
+			{
+				"path": "element.spread.map",
+				"within": [],
+				"test": []
+			}
+		],
+		"178": [
+			{
+				"path": "statement.global",
+				"within": [],
+				"test": []
+			}
+		],
+		"179": [
+			{
+				"path": "statement.nonlocal",
+				"within": [],
+				"test": []
+			}
+		],
+		"180": [
+			{
+				"path": "statement.exec",
+				"within": [],
+				"test": []
+			}
+		],
+		"181": [
+			{
+				"path": "declaration.type.type_alias",
+				"within": [],
+				"test": []
+			}
+		],
+		"182": [
+			{
+				"path": "declaration.type.class",
+				"within": [],
+				"test": []
+			}
+		],
+		"184": [
+			{
+				"path": "element.spread.parenthesized",
+				"within": [],
+				"test": []
+			}
+		],
+		"188": [
+			{
+				"path": "statement.block",
+				"within": [],
+				"test": []
+			}
+		],
+		"189": [
+			{
+				"path": "expression.collection.tuple.bare",
+				"within": [],
+				"test": []
+			}
+		],
+		"190": [
+			{
+				"path": "identifier.qualified",
+				"within": [],
+				"test": []
+			}
+		],
+		"193": [
+			{
+				"path": "pattern.declaration.variable",
+				"within": [],
+				"test": []
+			}
+		],
+		"194": [
+			{
+				"path": "pattern.expression.binary.logical.or",
+				"within": [],
+				"test": []
+			}
+		],
+		"195": [
+			{
+				"path": "pattern.expression.collection.map",
+				"within": [],
+				"test": []
+			}
+		],
+		"196": [
+			{
+				"path": "pattern.element.pair",
+				"within": [],
+				"test": []
+			}
+		],
+		"197": [
+			{
+				"path": "pattern.element.struct.field",
+				"within": [],
+				"test": []
+			}
+		],
+		"198": [
+			{
+				"path": "pattern.expression.call.construct",
+				"within": [],
+				"test": []
+			}
+		],
+		"199": [
+			{
+				"path": "pattern.expression.binary.arithmetic.add",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "eq",
+							"text": "+",
+							"slots": {
+								"199": 2
+							}
+						}
+					}
+				],
+				"refines": [
+					"pattern.expression.binary.arithmetic"
+				]
+			},
+			{
+				"path": "pattern.expression.binary.arithmetic.subtract",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "eq",
+							"text": "-",
+							"slots": {
+								"199": 2
+							}
+						}
+					}
+				],
+				"refines": [
+					"pattern.expression.binary.arithmetic"
+				]
+			},
+			{
+				"path": "pattern.expression.binary.arithmetic",
+				"within": [],
+				"test": []
+			}
+		],
+		"204": [
+			{
+				"path": "pattern.expression.collection.tuple",
+				"within": [],
+				"test": []
+			}
+		],
+		"205": [
+			{
+				"path": "pattern.expression.collection.list",
+				"within": [],
+				"test": []
+			}
+		],
+		"206": [
+			{
+				"path": "declaration.parameter",
+				"within": [],
+				"test": []
+			}
+		],
+		"207": [
+			{
+				"path": "declaration.parameter",
+				"within": [],
+				"test": []
+			}
+		],
+		"208": [
+			{
+				"path": "pattern.element.spread",
+				"within": [],
+				"test": []
+			}
+		],
+		"209": [
+			{
+				"path": "pattern.element.spread.map",
+				"within": [],
+				"test": []
+			}
+		],
+		"213": [
+			{
+				"path": "expression.unary.not",
+				"within": [],
+				"test": []
+			}
+		],
+		"214": [
+			{
+				"path": "expression.binary.logical.and",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "eq",
+							"text": "and",
+							"slots": {
+								"214": 1
+							}
+						}
+					}
+				],
+				"refines": [
+					"expression.binary.logical"
+				]
+			},
+			{
+				"path": "expression.binary.logical.or",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "eq",
+							"text": "or",
+							"slots": {
+								"214": 1
+							}
+						}
+					}
+				],
+				"refines": [
+					"expression.binary.logical"
+				]
+			},
+			{
+				"path": "expression.binary.logical",
+				"within": [],
+				"test": []
+			}
+		],
+		"215": [
+			{
+				"path": "expression.binary.shift.left",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "eq",
+							"text": "<<",
+							"slots": {
+								"215": 1
+							}
+						}
+					}
+				],
+				"refines": [
+					"expression.binary"
+				]
+			},
+			{
+				"path": "expression.binary.shift.right",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "eq",
+							"text": ">>",
+							"slots": {
+								"215": 1
+							}
+						}
+					}
+				],
+				"refines": [
+					"expression.binary"
+				]
+			},
+			{
+				"path": "expression.binary.arithmetic.add",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "eq",
+							"text": "+",
+							"slots": {
+								"215": 1
+							}
+						}
+					}
+				],
+				"refines": [
+					"expression.binary"
+				]
+			},
+			{
+				"path": "expression.binary.arithmetic.subtract",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "eq",
+							"text": "-",
+							"slots": {
+								"215": 1
+							}
+						}
+					}
+				],
+				"refines": [
+					"expression.binary"
+				]
+			},
+			{
+				"path": "expression.binary.arithmetic.multiply",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "eq",
+							"text": "*",
+							"slots": {
+								"215": 1
+							}
+						}
+					}
+				],
+				"refines": [
+					"expression.binary"
+				]
+			},
+			{
+				"path": "expression.binary.arithmetic.divide",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "eq",
+							"text": "/",
+							"slots": {
+								"215": 1
+							}
+						}
+					}
+				],
+				"refines": [
+					"expression.binary"
+				]
+			},
+			{
+				"path": "expression.binary.arithmetic.modulo",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "eq",
+							"text": "%",
+							"slots": {
+								"215": 1
+							}
+						}
+					}
+				],
+				"refines": [
+					"expression.binary"
+				]
+			},
+			{
+				"path": "expression.binary.arithmetic.floor_divide",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "eq",
+							"text": "//",
+							"slots": {
+								"215": 1
+							}
+						}
+					}
+				],
+				"refines": [
+					"expression.binary"
+				]
+			},
+			{
+				"path": "expression.binary.arithmetic.exponent",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "eq",
+							"text": "**",
+							"slots": {
+								"215": 1
+							}
+						}
+					}
+				],
+				"refines": [
+					"expression.binary"
+				]
+			},
+			{
+				"path": "expression.binary.matrix_multiply",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "eq",
+							"text": "@",
+							"slots": {
+								"215": 1
+							}
+						}
+					}
+				],
+				"refines": [
+					"expression.binary"
+				]
+			},
+			{
+				"path": "expression.binary.bitwise.and",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "eq",
+							"text": "&",
+							"slots": {
+								"215": 1
+							}
+						}
+					}
+				],
+				"refines": [
+					"expression.binary"
+				]
+			},
+			{
+				"path": "expression.binary.bitwise.or",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "eq",
+							"text": "|",
+							"slots": {
+								"215": 1
+							}
+						}
+					}
+				],
+				"refines": [
+					"expression.binary"
+				]
+			},
+			{
+				"path": "expression.binary.bitwise.xor",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "eq",
+							"text": "^",
+							"slots": {
+								"215": 1
+							}
+						}
+					}
+				],
+				"refines": [
+					"expression.binary"
+				]
+			},
+			{
+				"path": "expression.binary",
+				"within": [],
+				"test": []
+			}
+		],
+		"216": [
+			{
+				"path": "expression.unary.negation",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "eq",
+							"text": "-",
+							"slots": {
+								"216": 0
+							}
+						}
+					}
+				],
+				"refines": [
+					"expression.unary"
+				]
+			},
+			{
+				"path": "expression.unary.plus",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "eq",
+							"text": "+",
+							"slots": {
+								"216": 0
+							}
+						}
+					}
+				],
+				"refines": [
+					"expression.unary"
+				]
+			},
+			{
+				"path": "expression.unary.bitwise_not",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "eq",
+							"text": "~",
+							"slots": {
+								"216": 0
+							}
+						}
+					}
+				],
+				"refines": [
+					"expression.unary"
+				]
+			},
+			{
+				"path": "expression.unary",
+				"within": [],
+				"test": []
+			}
+		],
+		"219": [
+			{
+				"path": "expression.binary.comparison.equal",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [
+							{
+								"slots": {
+									"219": 1
+								},
+								"anchor": "only"
+							}
+						],
+						"plan": {
+							"op": "eq",
+							"text": "==",
+							"slots": {
+								"314": 0
+							}
+						}
+					}
+				],
+				"refines": [
+					"expression.binary"
+				]
+			},
+			{
+				"path": "expression.binary.comparison.not_equal",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [
+							{
+								"slots": {
+									"219": 1
+								},
+								"anchor": "only"
+							}
+						],
+						"plan": {
+							"op": "eq",
+							"text": "!=",
+							"slots": {
+								"314": 0
+							}
+						}
+					}
+				],
+				"refines": [
+					"expression.binary"
+				]
+			},
+			{
+				"path": "expression.binary.comparison.not_equal.legacy",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [
+							{
+								"slots": {
+									"219": 1
+								},
+								"anchor": "only"
+							}
+						],
+						"plan": {
+							"op": "eq",
+							"text": "<>",
+							"slots": {
+								"314": 0
+							}
+						}
+					}
+				],
+				"refines": [
+					"expression.binary.comparison.not_equal",
+					"expression.binary"
+				]
+			},
+			{
+				"path": "expression.binary.comparison.less",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [
+							{
+								"slots": {
+									"219": 1
+								},
+								"anchor": "only"
+							}
+						],
+						"plan": {
+							"op": "eq",
+							"text": "<",
+							"slots": {
+								"314": 0
+							}
+						}
+					}
+				],
+				"refines": [
+					"expression.binary"
+				]
+			},
+			{
+				"path": "expression.binary.comparison.greater",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [
+							{
+								"slots": {
+									"219": 1
+								},
+								"anchor": "only"
+							}
+						],
+						"plan": {
+							"op": "eq",
+							"text": ">",
+							"slots": {
+								"314": 0
+							}
+						}
+					}
+				],
+				"refines": [
+					"expression.binary"
+				]
+			},
+			{
+				"path": "expression.binary.comparison.less_equal",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [
+							{
+								"slots": {
+									"219": 1
+								},
+								"anchor": "only"
+							}
+						],
+						"plan": {
+							"op": "eq",
+							"text": "<=",
+							"slots": {
+								"314": 0
+							}
+						}
+					}
+				],
+				"refines": [
+					"expression.binary"
+				]
+			},
+			{
+				"path": "expression.binary.comparison.greater_equal",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [
+							{
+								"slots": {
+									"219": 1
+								},
+								"anchor": "only"
+							}
+						],
+						"plan": {
+							"op": "eq",
+							"text": ">=",
+							"slots": {
+								"314": 0
+							}
+						}
+					}
+				],
+				"refines": [
+					"expression.binary"
+				]
+			},
+			{
+				"path": "expression.binary.membership.in",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [
+							{
+								"slots": {
+									"219": 1
+								},
+								"anchor": "only"
+							}
+						],
+						"plan": {
+							"op": "eq",
+							"text": "in",
+							"slots": {
+								"314": 0
+							}
+						}
+					}
+				],
+				"refines": [
+					"expression.binary"
+				]
+			},
+			{
+				"path": "expression.binary.membership.not_in",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [
+							{
+								"slots": {
+									"219": 1
+								},
+								"anchor": "only"
+							}
+						],
+						"plan": {
+							"op": "eq",
+							"text": "not in",
+							"slots": {
+								"314": 0
+							}
+						}
+					}
+				],
+				"refines": [
+					"expression.binary"
+				]
+			},
+			{
+				"path": "expression.binary.identity.is",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [
+							{
+								"slots": {
+									"219": 1
+								},
+								"anchor": "only"
+							}
+						],
+						"plan": {
+							"op": "eq",
+							"text": "is",
+							"slots": {
+								"314": 0
+							}
+						}
+					}
+				],
+				"refines": [
+					"expression.binary"
+				]
+			},
+			{
+				"path": "expression.binary.identity.is_not",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [
+							{
+								"slots": {
+									"219": 1
+								},
+								"anchor": "only"
+							}
+						],
+						"plan": {
+							"op": "eq",
+							"text": "is not",
+							"slots": {
+								"314": 0
+							}
+						}
+					}
+				],
+				"refines": [
+					"expression.binary"
+				]
+			},
+			{
+				"path": "expression.binary.comparison.chain",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [
+							{
+								"slots": {
+									"219": 1
+								},
+								"anchor": "only"
+							}
+						],
+						"plan": {
+							"op": "not",
+							"of": {
+								"op": "is",
+								"types": [
+									314
+								],
+								"self": true
+							}
+						}
+					}
+				],
+				"refines": [
+					"expression.binary"
+				]
+			},
+			{
+				"path": "expression.binary",
+				"within": [],
+				"test": []
+			}
+		],
+		"220": [
+			{
+				"path": "expression.lambda",
+				"within": [],
+				"test": []
+			}
+		],
+		"222": [
+			{
+				"path": "expression.assignment.compound.add",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "eq",
+							"text": "+=",
+							"slots": {
+								"222": 1
+							}
+						}
+					}
+				],
+				"refines": [
+					"expression.assignment.compound"
+				]
+			},
+			{
+				"path": "expression.assignment.compound.subtract",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "eq",
+							"text": "-=",
+							"slots": {
+								"222": 1
+							}
+						}
+					}
+				],
+				"refines": [
+					"expression.assignment.compound"
+				]
+			},
+			{
+				"path": "expression.assignment.compound.multiply",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "eq",
+							"text": "*=",
+							"slots": {
+								"222": 1
+							}
+						}
+					}
+				],
+				"refines": [
+					"expression.assignment.compound"
+				]
+			},
+			{
+				"path": "expression.assignment.compound.divide",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "eq",
+							"text": "/=",
+							"slots": {
+								"222": 1
+							}
+						}
+					}
+				],
+				"refines": [
+					"expression.assignment.compound"
+				]
+			},
+			{
+				"path": "expression.assignment.compound.floor_divide",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "eq",
+							"text": "//=",
+							"slots": {
+								"222": 1
+							}
+						}
+					}
+				],
+				"refines": [
+					"expression.assignment.compound"
+				]
+			},
+			{
+				"path": "expression.assignment.compound.modulo",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "eq",
+							"text": "%=",
+							"slots": {
+								"222": 1
+							}
+						}
+					}
+				],
+				"refines": [
+					"expression.assignment.compound"
+				]
+			},
+			{
+				"path": "expression.assignment.compound.exponent",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "eq",
+							"text": "**=",
+							"slots": {
+								"222": 1
+							}
+						}
+					}
+				],
+				"refines": [
+					"expression.assignment.compound"
+				]
+			},
+			{
+				"path": "expression.assignment.compound.matrix_multiply",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "eq",
+							"text": "@=",
+							"slots": {
+								"222": 1
+							}
+						}
+					}
+				],
+				"refines": [
+					"expression.assignment.compound"
+				]
+			},
+			{
+				"path": "expression.assignment.compound.bitwise_and",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "eq",
+							"text": "&=",
+							"slots": {
+								"222": 1
+							}
+						}
+					}
+				],
+				"refines": [
+					"expression.assignment.compound"
+				]
+			},
+			{
+				"path": "expression.assignment.compound.bitwise_or",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "eq",
+							"text": "|=",
+							"slots": {
+								"222": 1
+							}
+						}
+					}
+				],
+				"refines": [
+					"expression.assignment.compound"
+				]
+			},
+			{
+				"path": "expression.assignment.compound.bitwise_xor",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "eq",
+							"text": "^=",
+							"slots": {
+								"222": 1
+							}
+						}
+					}
+				],
+				"refines": [
+					"expression.assignment.compound"
+				]
+			},
+			{
+				"path": "expression.assignment.compound.shift_left",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "eq",
+							"text": "<<=",
+							"slots": {
+								"222": 1
+							}
+						}
+					}
+				],
+				"refines": [
+					"expression.assignment.compound"
+				]
+			},
+			{
+				"path": "expression.assignment.compound.shift_right",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "eq",
+							"text": ">>=",
+							"slots": {
+								"222": 1
+							}
+						}
+					}
+				],
+				"refines": [
+					"expression.assignment.compound"
+				]
+			},
+			{
+				"path": "expression.assignment.compound",
+				"within": [],
+				"test": []
+			}
+		],
+		"223": [
+			{
+				"path": "pattern.expression.collection.tuple.bare",
+				"within": [],
+				"test": []
+			}
+		],
+		"225": [
+			{
+				"path": "expression.yield.delegate",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "is",
+							"types": [
+								315
+							],
+							"slots": {
+								"225": 0
+							}
+						}
+					}
+				],
+				"refines": [
+					"expression.yield"
+				]
+			},
+			{
+				"path": "expression.yield",
+				"within": [],
+				"test": []
+			}
+		],
+		"226": [
+			{
+				"path": "expression.member",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "match",
+							"pattern": "^__(?<property>.*[^_]_?)$",
+							"slots": {
+								"226": 1
+							}
+						}
+					}
+				]
+			},
+			{
+				"path": "expression.member",
+				"within": [],
+				"test": []
+			}
+		],
+		"227": [
+			{
+				"path": "expression.subscript",
+				"within": [],
+				"test": []
+			}
+		],
+		"228": [
+			{
+				"path": "expression.slice",
+				"within": [],
+				"test": []
+			}
+		],
+		"229": [
+			{
+				"path": "expression.call.member",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "is",
+							"types": [
+								226
+							],
+							"slots": {
+								"229": 0
+							}
+						}
+					}
+				],
+				"refines": [
+					"expression.call"
+				]
+			},
+			{
+				"path": "expression.call",
+				"within": [],
+				"test": []
+			}
+		],
+		"230": [
+			{
+				"path": "declaration.parameter",
+				"within": [],
+				"test": []
+			}
+		],
+		"231": [
+			{
+				"path": "type.primitive.string",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "eq",
+							"text": "str",
+							"slots": {
+								"231": 0
+							}
+						}
+					},
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "is",
+							"types": [
+								1
+							],
+							"slots": {
+								"231": 0
+							}
+						}
+					}
+				]
+			},
+			{
+				"path": "type.primitive.boolean",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "eq",
+							"text": "bool",
+							"slots": {
+								"231": 0
+							}
+						}
+					},
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "is",
+							"types": [
+								1
+							],
+							"slots": {
+								"231": 0
+							}
+						}
+					}
+				]
+			},
+			{
+				"path": "type.primitive.floating.float64",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "eq",
+							"text": "float",
+							"slots": {
+								"231": 0
+							}
+						}
+					},
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "is",
+							"types": [
+								1
+							],
+							"slots": {
+								"231": 0
+							}
+						}
+					}
+				]
+			},
+			{
+				"path": "type.primitive.integral",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "eq",
+							"text": "int",
+							"slots": {
+								"231": 0
+							}
+						}
+					},
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "is",
+							"types": [
+								1
+							],
+							"slots": {
+								"231": 0
+							}
+						}
+					}
+				]
+			}
+		],
+		"232": [
+			{
+				"path": "type.element.spread",
+				"within": [],
+				"test": []
+			}
+		],
+		"233": [
+			{
+				"path": "type.expression.instantiation.nullable",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "eq",
+							"text": "Optional",
+							"slots": {
+								"233": 0
+							}
+						}
+					},
+					{
+						"up": 0,
+						"via": [
+							{
+								"slots": {
+									"233": 1
+								}
+							},
+							{
+								"slots": {
+									"183": 0
+								}
+							},
+							{
+								"slots": {
+									"267": 0
+								},
+								"anchor": "only"
+							}
+						],
+						"plan": {
+							"op": "is",
+							"types": [
+								231
+							],
+							"self": true
+						}
+					}
+				],
+				"refines": [
+					"type.expression.instantiation"
+				]
+			},
+			{
+				"path": "type.expression.instantiation",
+				"within": [],
+				"test": []
+			}
+		],
+		"234": [
+			{
+				"path": "type.expression.binary.logical.or",
+				"within": [],
+				"test": []
+			}
+		],
+		"235": [
+			{
+				"path": "type.constrained",
+				"within": [],
+				"test": []
+			}
+		],
+		"236": [
+			{
+				"path": "identifier.qualified",
+				"within": [],
+				"test": []
+			}
+		],
+		"237": [
+			{
+				"path": "argument.named",
+				"within": [],
+				"test": []
+			}
+		],
+		"238": [
+			{
+				"path": "expression.collection.list",
+				"within": [],
+				"test": []
+			}
+		],
+		"239": [
+			{
+				"path": "expression.collection.set",
+				"within": [],
+				"test": []
+			}
+		],
+		"240": [
+			{
+				"path": "expression.collection.tuple",
+				"within": [],
+				"test": []
+			}
+		],
+		"241": [
+			{
+				"path": "expression.collection.map",
+				"within": [],
+				"test": []
+			}
+		],
+		"242": [
+			{
+				"path": "element.pair",
+				"within": [],
+				"test": []
+			}
+		],
+		"243": [
+			{
+				"path": "expression.comprehension.list",
+				"within": [],
+				"test": []
+			}
+		],
+		"244": [
+			{
+				"path": "expression.comprehension.map",
+				"within": [],
+				"test": []
+			}
+		],
+		"245": [
+			{
+				"path": "expression.comprehension.set",
+				"within": [],
+				"test": []
+			}
+		],
+		"246": [
+			{
+				"path": "expression.comprehension.generator",
+				"within": [],
+				"test": []
+			}
+		],
+		"247": [
+			{
+				"path": "expression.parenthesized",
+				"within": [],
+				"test": []
+			}
+		],
+		"249": [
+			{
+				"path": "clause.comprehension.for",
+				"within": [],
+				"test": []
+			}
+		],
+		"250": [
+			{
+				"path": "clause.comprehension.if",
+				"within": [],
+				"test": []
+			}
+		],
+		"251": [
+			{
+				"path": "expression.conditional",
+				"within": [],
+				"test": []
+			}
+		],
+		"252": [
+			{
+				"path": "literal.string.concatenated",
+				"within": [],
+				"test": []
+			}
+		],
+		"253": [
+			{
+				"path": "literal.string.interpolated.deferred.raw.multiline",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "match",
+							"pattern": "^[a-zA-Z]*[tT]",
+							"slots": {
+								"253": 0
+							}
+						}
+					},
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "match",
+							"pattern": "^[a-zA-Z]*[rR]",
+							"slots": {
+								"253": 0
+							}
+						}
+					},
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "match",
+							"pattern": "\"\"\"|'''",
+							"slots": {
+								"253": 0
+							}
+						}
+					}
+				],
+				"refines": [
+					"literal.string.interpolated.raw.multiline",
+					"literal.string.interpolated.deferred.raw",
+					"literal.string.interpolated.deferred.multiline",
+					"literal.string.interpolated.raw",
+					"literal.string.interpolated.multiline",
+					"literal.string.raw.multiline",
+					"literal.string.interpolated.deferred",
+					"literal.string.interpolated",
+					"literal.string.raw",
+					"literal.string.multiline",
+					"literal.string"
+				]
+			},
+			{
+				"path": "literal.string.interpolated.raw.multiline",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "match",
+							"pattern": "^[a-zA-Z]*[fF]",
+							"slots": {
+								"253": 0
+							}
+						}
+					},
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "match",
+							"pattern": "^[a-zA-Z]*[rR]",
+							"slots": {
+								"253": 0
+							}
+						}
+					},
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "match",
+							"pattern": "\"\"\"|'''",
+							"slots": {
+								"253": 0
+							}
+						}
+					}
+				],
+				"refines": [
+					"literal.string.interpolated.raw",
+					"literal.string.interpolated.multiline",
+					"literal.string.raw.multiline",
+					"literal.string.interpolated",
+					"literal.string.raw",
+					"literal.string.multiline",
+					"literal.string"
+				]
+			},
+			{
+				"path": "literal.string.bytes.raw.multiline",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "match",
+							"pattern": "^[a-zA-Z]*[bB]",
+							"slots": {
+								"253": 0
+							}
+						}
+					},
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "match",
+							"pattern": "^[a-zA-Z]*[rR]",
+							"slots": {
+								"253": 0
+							}
+						}
+					},
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "match",
+							"pattern": "\"\"\"|'''",
+							"slots": {
+								"253": 0
+							}
+						}
+					}
+				],
+				"refines": [
+					"literal.string.bytes.raw",
+					"literal.string.bytes.multiline",
+					"literal.string.raw.multiline",
+					"literal.string.bytes",
+					"literal.string.raw",
+					"literal.string.multiline",
+					"literal.string"
+				]
+			},
+			{
+				"path": "literal.string.interpolated.deferred.raw",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "match",
+							"pattern": "^[a-zA-Z]*[tT]",
+							"slots": {
+								"253": 0
+							}
+						}
+					},
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "match",
+							"pattern": "^[a-zA-Z]*[rR]",
+							"slots": {
+								"253": 0
+							}
+						}
+					}
+				],
+				"refines": [
+					"literal.string.interpolated.raw",
+					"literal.string.interpolated.deferred",
+					"literal.string.interpolated",
+					"literal.string.raw",
+					"literal.string"
+				]
+			},
+			{
+				"path": "literal.string.interpolated.deferred.multiline",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "match",
+							"pattern": "^[a-zA-Z]*[tT]",
+							"slots": {
+								"253": 0
+							}
+						}
+					},
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "match",
+							"pattern": "\"\"\"|'''",
+							"slots": {
+								"253": 0
+							}
+						}
+					}
+				],
+				"refines": [
+					"literal.string.interpolated.multiline",
+					"literal.string.interpolated.deferred",
+					"literal.string.interpolated",
+					"literal.string.multiline",
+					"literal.string"
+				]
+			},
+			{
+				"path": "literal.string.interpolated.raw",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "match",
+							"pattern": "^[a-zA-Z]*[fF]",
+							"slots": {
+								"253": 0
+							}
+						}
+					},
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "match",
+							"pattern": "^[a-zA-Z]*[rR]",
+							"slots": {
+								"253": 0
+							}
+						}
+					}
+				],
+				"refines": [
+					"literal.string.interpolated",
+					"literal.string.raw",
+					"literal.string"
+				]
+			},
+			{
+				"path": "literal.string.interpolated.multiline",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "match",
+							"pattern": "^[a-zA-Z]*[fF]",
+							"slots": {
+								"253": 0
+							}
+						}
+					},
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "match",
+							"pattern": "\"\"\"|'''",
+							"slots": {
+								"253": 0
+							}
+						}
+					}
+				],
+				"refines": [
+					"literal.string.interpolated",
+					"literal.string.multiline",
+					"literal.string"
+				]
+			},
+			{
+				"path": "literal.string.bytes.raw",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "match",
+							"pattern": "^[a-zA-Z]*[bB]",
+							"slots": {
+								"253": 0
+							}
+						}
+					},
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "match",
+							"pattern": "^[a-zA-Z]*[rR]",
+							"slots": {
+								"253": 0
+							}
+						}
+					}
+				],
+				"refines": [
+					"literal.string.bytes",
+					"literal.string.raw",
+					"literal.string"
+				]
+			},
+			{
+				"path": "literal.string.bytes.multiline",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "match",
+							"pattern": "^[a-zA-Z]*[bB]",
+							"slots": {
+								"253": 0
+							}
+						}
+					},
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "match",
+							"pattern": "\"\"\"|'''",
+							"slots": {
+								"253": 0
+							}
+						}
+					}
+				],
+				"refines": [
+					"literal.string.bytes",
+					"literal.string.multiline",
+					"literal.string"
+				]
+			},
+			{
+				"path": "literal.string.raw.multiline",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "match",
+							"pattern": "^[a-zA-Z]*[rR]",
+							"slots": {
+								"253": 0
+							}
+						}
+					},
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "match",
+							"pattern": "\"\"\"|'''",
+							"slots": {
+								"253": 0
+							}
+						}
+					}
+				],
+				"refines": [
+					"literal.string.raw",
+					"literal.string.multiline",
+					"literal.string"
+				]
+			},
+			{
+				"path": "literal.string.interpolated.deferred",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "match",
+							"pattern": "^[a-zA-Z]*[tT]",
+							"slots": {
+								"253": 0
+							}
+						}
+					}
+				],
+				"refines": [
+					"literal.string.interpolated",
+					"literal.string"
+				]
+			},
+			{
+				"path": "literal.string.interpolated",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "match",
+							"pattern": "^[a-zA-Z]*[fF]",
+							"slots": {
+								"253": 0
+							}
+						}
+					}
+				],
+				"refines": [
+					"literal.string"
+				]
+			},
+			{
+				"path": "literal.string.bytes",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "match",
+							"pattern": "^[a-zA-Z]*[bB]",
+							"slots": {
+								"253": 0
+							}
+						}
+					}
+				],
+				"refines": [
+					"literal.string"
+				]
+			},
+			{
+				"path": "literal.string.raw",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "match",
+							"pattern": "^[a-zA-Z]*[rR]",
+							"slots": {
+								"253": 0
+							}
+						}
+					}
+				],
+				"refines": [
+					"literal.string"
+				]
+			},
+			{
+				"path": "literal.string.unicode",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "match",
+							"pattern": "^[a-zA-Z]*[uU]",
+							"slots": {
+								"253": 0
+							}
+						}
+					}
+				],
+				"refines": [
+					"literal.string"
+				]
+			},
+			{
+				"path": "literal.string.multiline",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "match",
+							"pattern": "\"\"\"|'''",
+							"slots": {
+								"253": 0
+							}
+						}
+					}
+				],
+				"refines": [
+					"literal.string"
+				]
+			},
+			{
+				"path": "literal.string",
+				"within": [],
+				"test": []
+			}
+		],
+		"255": [
+			{
+				"path": "expression.interpolation",
+				"within": [],
+				"test": []
+			}
+		],
+		"259": [
+			{
+				"path": "expression.interpolation.format",
+				"within": [],
+				"test": []
+			}
+		],
+		"262": [
+			{
+				"path": "expression.await",
+				"within": [],
+				"test": []
+			}
+		],
+		"271": [
+			{
+				"path": "expression.collection.tuple.bare",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "or",
+							"of": [
+								{
+									"op": "count",
+									"min": 2,
+									"slots": {
+										"271": 0
+									}
+								},
+								{
+									"op": "delimiter",
+									"delimiter": 2
+								}
+							]
+						}
+					}
+				]
+			}
+		],
+		"282": [
+			{
+				"path": "pattern.expression.collection.tuple.bare",
+				"within": [],
+				"test": []
+			}
+		],
+		"287": [
+			{
+				"path": "statement.print",
+				"within": [],
+				"test": []
+			}
+		],
+		"288": [
+			{
+				"path": "statement.print",
+				"within": [],
+				"test": []
+			}
+		],
+		"289": [
+			{
+				"path": "pattern.wildcard",
+				"within": [],
+				"test": []
+			}
+		],
+		"297": [
+			{
+				"path": "literal.number.negative",
+				"within": [],
+				"test": []
+			}
+		],
+		"302": [
+			{
+				"path": "pattern.element.spread",
+				"within": [],
+				"test": []
+			}
+		],
+		"303": [
+			{
+				"path": "pattern.element.spread.map",
+				"within": [],
+				"test": []
+			}
+		],
+		"304": [
+			{
+				"path": "declaration.constant",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "match",
+							"pattern": "^[A-Z][A-Z_0-9]*$",
+							"slots": {
+								"304": 0
+							}
+						}
+					},
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "is",
+							"types": [
+								1
+							],
+							"slots": {
+								"304": 0
+							}
+						}
+					}
+				]
+			},
+			{
+				"path": "declaration.variable",
+				"within": [],
+				"test": []
+			}
+		],
+		"305": [
+			{
+				"path": "declaration.constant",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "match",
+							"pattern": "^[A-Z][A-Z_0-9]*$",
+							"slots": {
+								"305": 0
+							}
+						}
+					},
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "is",
+							"types": [
+								1
+							],
+							"slots": {
+								"305": 0
+							}
+						}
+					}
+				],
+				"refines": [
+					"declaration.variable"
+				]
+			},
+			{
+				"path": "declaration.variable",
+				"within": [],
+				"test": []
+			}
+		],
+		"306": [
+			{
+				"path": "declaration.constant",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "match",
+							"pattern": "^[A-Z][A-Z_0-9]*$",
+							"slots": {
+								"306": 0
+							}
+						}
+					},
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "is",
+							"types": [
+								1
+							],
+							"slots": {
+								"306": 0
+							}
+						}
+					}
+				]
+			},
+			{
+				"path": "declaration.variable",
+				"within": [],
+				"test": []
+			}
+		],
+		"307": [
+			{
+				"path": "expression.collection.tuple.bare",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "or",
+							"of": [
+								{
+									"op": "count",
+									"min": 2,
+									"slots": {
+										"307": 0
+									}
+								},
+								{
+									"op": "delimiter",
+									"delimiter": 2
+								}
+							]
+						}
+					}
+				]
+			}
+		],
+		"310": [
+			{
+				"path": "statement.block",
+				"within": [],
+				"test": []
+			}
+		],
+		"312": [
+			{
+				"path": "statement.block",
+				"within": [],
+				"test": []
+			}
+		],
+		"313": [
+			{
+				"path": "declaration.import.namespace",
+				"within": [],
+				"test": []
+			}
+		],
+		"314": [
+			{
+				"path": "element.comparator.comparison.equal",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "eq",
+							"text": "==",
+							"slots": {
+								"314": 0
+							}
+						}
+					}
+				],
+				"refines": [
+					"element.comparator"
+				]
+			},
+			{
+				"path": "element.comparator.comparison.not_equal",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "eq",
+							"text": "!=",
+							"slots": {
+								"314": 0
+							}
+						}
+					}
+				],
+				"refines": [
+					"element.comparator"
+				]
+			},
+			{
+				"path": "element.comparator.comparison.not_equal.legacy",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "eq",
+							"text": "<>",
+							"slots": {
+								"314": 0
+							}
+						}
+					}
+				],
+				"refines": [
+					"element.comparator.comparison.not_equal",
+					"element.comparator"
+				]
+			},
+			{
+				"path": "element.comparator.comparison.less",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "eq",
+							"text": "<",
+							"slots": {
+								"314": 0
+							}
+						}
+					}
+				],
+				"refines": [
+					"element.comparator"
+				]
+			},
+			{
+				"path": "element.comparator.comparison.greater",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "eq",
+							"text": ">",
+							"slots": {
+								"314": 0
+							}
+						}
+					}
+				],
+				"refines": [
+					"element.comparator"
+				]
+			},
+			{
+				"path": "element.comparator.comparison.less_equal",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "eq",
+							"text": "<=",
+							"slots": {
+								"314": 0
+							}
+						}
+					}
+				],
+				"refines": [
+					"element.comparator"
+				]
+			},
+			{
+				"path": "element.comparator.comparison.greater_equal",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "eq",
+							"text": ">=",
+							"slots": {
+								"314": 0
+							}
+						}
+					}
+				],
+				"refines": [
+					"element.comparator"
+				]
+			},
+			{
+				"path": "element.comparator.membership.in",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "eq",
+							"text": "in",
+							"slots": {
+								"314": 0
+							}
+						}
+					}
+				],
+				"refines": [
+					"element.comparator"
+				]
+			},
+			{
+				"path": "element.comparator.membership.not_in",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "eq",
+							"text": "not in",
+							"slots": {
+								"314": 0
+							}
+						}
+					}
+				],
+				"refines": [
+					"element.comparator"
+				]
+			},
+			{
+				"path": "element.comparator.identity.is",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "eq",
+							"text": "is",
+							"slots": {
+								"314": 0
+							}
+						}
+					}
+				],
+				"refines": [
+					"element.comparator"
+				]
+			},
+			{
+				"path": "element.comparator.identity.is_not",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "eq",
+							"text": "is not",
+							"slots": {
+								"314": 0
+							}
+						}
+					}
+				],
+				"refines": [
+					"element.comparator"
+				]
+			},
+			{
+				"path": "element.comparator",
+				"within": [],
+				"test": []
+			}
+		],
+		"316": [
+			{
+				"path": "identifier.qualified",
+				"within": [],
+				"test": []
+			}
+		],
+		"317": [
+			{
+				"path": "identifier.qualified",
+				"within": [],
+				"test": []
+			}
+		],
+		"318": [
+			{
+				"path": "identifier.qualified",
+				"within": [],
+				"test": []
+			}
+		],
+		"321": [
+			{
+				"path": "type.primitive.string",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "eq",
+							"text": "str",
+							"slots": {
+								"321": 0
+							}
+						}
+					},
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "is",
+							"types": [
+								1
+							],
+							"slots": {
+								"321": 0
+							}
+						}
+					}
+				]
+			},
+			{
+				"path": "type.primitive.boolean",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "eq",
+							"text": "bool",
+							"slots": {
+								"321": 0
+							}
+						}
+					},
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "is",
+							"types": [
+								1
+							],
+							"slots": {
+								"321": 0
+							}
+						}
+					}
+				]
+			},
+			{
+				"path": "type.primitive.floating.float64",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "eq",
+							"text": "float",
+							"slots": {
+								"321": 0
+							}
+						}
+					},
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "is",
+							"types": [
+								1
+							],
+							"slots": {
+								"321": 0
+							}
+						}
+					}
+				]
+			},
+			{
+				"path": "type.primitive.integral",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "eq",
+							"text": "int",
+							"slots": {
+								"321": 0
+							}
+						}
+					},
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "is",
+							"types": [
+								1
+							],
+							"slots": {
+								"321": 0
+							}
+						}
+					}
+				]
+			}
+		],
+		"323": [
+			{
+				"path": "pattern.expression.collection.list",
+				"within": [],
+				"test": []
+			}
+		],
+		"324": [
+			{
+				"path": "pattern.expression.collection.tuple",
+				"within": [],
+				"test": []
+			}
+		],
+		"325": [
+			{
+				"path": "pattern.expression.parenthesized",
+				"within": [],
+				"test": []
+			}
+		],
+		"327": [
+			{
+				"path": "identifier.qualified",
+				"within": [],
+				"test": []
+			}
+		],
+		"328": [
+			{
+				"path": "attribute",
+				"within": [],
+				"test": []
+			}
+		],
+		"329": [
+			{
+				"path": "attribute",
+				"within": [],
+				"test": []
+			}
+		],
+		"330": [
+			{
+				"path": "attribute",
+				"within": [],
+				"test": []
+			}
+		],
+		"333": [
+			{
+				"path": "declaration.type_parameter",
+				"within": [],
+				"test": []
+			}
+		],
+		"334": [
+			{
+				"path": "declaration.type_parameter.variadic",
+				"within": [],
+				"test": []
+			}
+		],
+		"335": [
+			{
+				"path": "declaration.type_parameter.parameters",
+				"within": [],
+				"test": []
+			}
+		],
+		"336": [
+			{
+				"path": "pattern.expression.parenthesized",
+				"within": [],
+				"test": []
+			}
+		],
+		"337": [
+			{
+				"path": "declaration.member.constructor",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [
+							{
+								"slots": {
+									"337": 2
+								}
+							},
+							{
+								"slots": {
+									"174": 0
+								}
+							},
+							{
+								"slots": {
+									"200": 0
+								},
+								"anchor": "first"
+							}
+						],
+						"plan": {
+							"op": "eq",
+							"text": "self",
+							"self": true
+						}
+					},
+					{
+						"up": 0,
+						"via": [
+							{
+								"slots": {
+									"337": 2
+								}
+							}
+						],
+						"plan": {
+							"op": "is",
+							"types": [
+								200
+							],
+							"slots": {
+								"174": 0
+							}
+						}
+					},
+					{
+						"up": 0,
+						"via": [
+							{
+								"slots": {
+									"337": 2
+								}
+							},
+							{
+								"slots": {
+									"174": 0
+								}
+							},
+							{
+								"slots": {
+									"200": 0
+								},
+								"anchor": "first"
+							}
+						],
+						"plan": {
+							"op": "is",
+							"types": [
+								1
+							],
+							"self": true
+						}
+					}
+				],
+				"refines": [
+					"declaration.function"
+				]
+			},
+			{
+				"path": "declaration.function",
+				"within": [],
+				"test": []
+			}
+		],
+		"339": [
+			{
+				"path": "statement.block",
+				"within": [],
+				"test": []
+			}
+		],
+		"381": [
+			{
+				"path": "expression.interpolation",
+				"within": [],
+				"test": []
+			}
+		],
+		"382": [
+			{
+				"path": "declaration.member.method",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [
+							{
+								"slots": {
+									"382": 3
+								}
+							},
+							{
+								"slots": {
+									"174": 0
+								}
+							},
+							{
+								"slots": {
+									"200": 0
+								},
+								"anchor": "first"
+							}
+						],
+						"plan": {
+							"op": "eq",
+							"text": "self",
+							"self": true
+						}
+					},
+					{
+						"up": 0,
+						"via": [
+							{
+								"slots": {
+									"382": 3
+								}
+							}
+						],
+						"plan": {
+							"op": "is",
+							"types": [
+								200
+							],
+							"slots": {
+								"174": 0
+							}
+						}
+					},
+					{
+						"up": 0,
+						"via": [
+							{
+								"slots": {
+									"382": 3
+								}
+							},
+							{
+								"slots": {
+									"174": 0
+								}
+							},
+							{
+								"slots": {
+									"200": 0
+								},
+								"anchor": "first"
+							}
+						],
+						"plan": {
+							"op": "is",
+							"types": [
+								1
+							],
+							"self": true
+						}
+					}
+				],
+				"refines": [
+					"declaration.function"
+				]
+			},
+			{
+				"path": "declaration.member.method.special",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "match",
+							"pattern": "^__.*__$",
+							"slots": {
+								"382": 1
+							}
+						}
+					},
+					{
+						"up": 0,
+						"via": [
+							{
+								"slots": {
+									"382": 3
+								}
+							},
+							{
+								"slots": {
+									"174": 0
+								}
+							},
+							{
+								"slots": {
+									"200": 0
+								},
+								"anchor": "first"
+							}
+						],
+						"plan": {
+							"op": "eq",
+							"text": "self",
+							"self": true
+						}
+					},
+					{
+						"up": 0,
+						"via": [
+							{
+								"slots": {
+									"382": 3
+								}
+							}
+						],
+						"plan": {
+							"op": "is",
+							"types": [
+								200
+							],
+							"slots": {
+								"174": 0
+							}
+						}
+					},
+					{
+						"up": 0,
+						"via": [
+							{
+								"slots": {
+									"382": 3
+								}
+							},
+							{
+								"slots": {
+									"174": 0
+								}
+							},
+							{
+								"slots": {
+									"200": 0
+								},
+								"anchor": "first"
+							}
+						],
+						"plan": {
+							"op": "is",
+							"types": [
+								1
+							],
+							"self": true
+						}
+					}
+				],
+				"refines": [
+					"declaration.member.method",
+					"declaration.function"
+				]
+			},
+			{
+				"path": "declaration.member.method.special",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "eq",
+							"text": "__new__",
+							"slots": {
+								"382": 1
+							}
+						}
+					}
+				],
+				"refines": [
+					"declaration.member.method",
+					"declaration.function"
+				]
+			},
+			{
+				"path": "declaration.member.method.special",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "eq",
+							"text": "__init_subclass__",
+							"slots": {
+								"382": 1
+							}
+						}
+					}
+				],
+				"refines": [
+					"declaration.member.method",
+					"declaration.function"
+				]
+			},
+			{
+				"path": "declaration.member.method.special",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "eq",
+							"text": "__class_getitem__",
+							"slots": {
+								"382": 1
+							}
+						}
+					}
+				],
+				"refines": [
+					"declaration.member.method",
+					"declaration.function"
+				]
+			},
+			{
+				"path": "declaration.member.method.private_name",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "match",
+							"pattern": "^__(?<name>.*[^_]_?)$",
+							"slots": {
+								"382": 1
+							}
+						}
+					},
+					{
+						"up": 0,
+						"via": [
+							{
+								"slots": {
+									"382": 3
+								}
+							},
+							{
+								"slots": {
+									"174": 0
+								}
+							},
+							{
+								"slots": {
+									"200": 0
+								},
+								"anchor": "first"
+							}
+						],
+						"plan": {
+							"op": "eq",
+							"text": "self",
+							"self": true
+						}
+					}
+				],
+				"refines": [
+					"declaration.member.method",
+					"declaration.function"
+				]
+			},
+			{
+				"path": "declaration.member.constructor",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "eq",
+							"text": "__init__",
+							"slots": {
+								"382": 1
+							}
+						}
+					}
+				],
+				"refines": [
+					"declaration.function"
+				]
+			},
+			{
+				"path": "declaration.function",
+				"within": [],
+				"test": []
+			}
+		]
+	},
+	"facts": {
+		"382": [
+			{
+				"container": 341,
+				"name": "getter",
+				"path": "declaration.member.accessor.getter",
+				"slot": "attributes",
+				"items": {
+					"slots": {
+						"341": 0
+					}
+				},
+				"test": {
+					"op": "eq",
+					"text": "property",
+					"slots": {
+						"328": 0
+					}
+				},
+				"own": {
+					"op": "and",
+					"of": [
+						{
+							"op": "child",
+							"slots": {
+								"382": 3
+							},
+							"of": {
+								"op": "child",
+								"slots": {
+									"174": 0
+								},
+								"of": {
+									"op": "child",
+									"slots": {
+										"200": 0
+									},
+									"anchor": "only",
+									"of": {
+										"op": "eq",
+										"text": "self",
+										"self": true
+									}
+								}
+							}
+						},
+						{
+							"op": "child",
+							"slots": {
+								"382": 3
+							},
+							"of": {
+								"op": "is",
+								"types": [
+									200
+								],
+								"slots": {
+									"174": 0
+								}
+							}
+						},
+						{
+							"op": "child",
+							"slots": {
+								"382": 3
+							},
+							"of": {
+								"op": "child",
+								"slots": {
+									"174": 0
+								},
+								"of": {
+									"op": "child",
+									"slots": {
+										"200": 0
+									},
+									"anchor": "only",
+									"of": {
+										"op": "is",
+										"types": [
+											1
+										],
+										"self": true
+									}
+								}
+							}
+						}
+					]
+				},
+				"spelled": {
+					"slots": {
+						"328": 0
+					}
+				}
+			},
+			{
+				"container": 341,
+				"name": "setter",
+				"path": "declaration.member.accessor.setter",
+				"slot": "attributes",
+				"items": {
+					"slots": {
+						"341": 0
+					}
+				},
+				"test": {
+					"op": "and",
+					"of": [
+						{
+							"op": "child",
+							"slots": {
+								"328": 0
+							},
+							"of": {
+								"op": "child",
+								"slots": {
+									"190": 0
+								},
+								"of": {
+									"op": "absent",
+									"slots": {
+										"190": 0
+									}
+								}
+							}
+						},
+						{
+							"op": "child",
+							"slots": {
+								"328": 0
+							},
+							"of": {
+								"op": "eq",
+								"text": "setter",
+								"slots": {
+									"190": 1
+								}
+							}
+						}
+					]
+				},
+				"own": {
+					"op": "and",
+					"of": [
+						{
+							"op": "child",
+							"slots": {
+								"382": 3
+							},
+							"of": {
+								"op": "child",
+								"slots": {
+									"174": 0
+								},
+								"of": {
+									"op": "count",
+									"min": 2,
+									"below": 3,
+									"slots": {
+										"200": 0
+									}
+								}
+							}
+						},
+						{
+							"op": "child",
+							"slots": {
+								"382": 3
+							},
+							"of": {
+								"op": "child",
+								"slots": {
+									"174": 0
+								},
+								"of": {
+									"op": "child",
+									"slots": {
+										"200": 0
+									},
+									"anchor": "first",
+									"of": {
+										"op": "eq",
+										"text": "self",
+										"self": true
+									}
+								}
+							}
+						},
+						{
+							"op": "child",
+							"slots": {
+								"382": 3
+							},
+							"of": {
+								"op": "is",
+								"types": [
+									200
+								],
+								"slots": {
+									"174": 0
+								}
+							}
+						},
+						{
+							"op": "child",
+							"slots": {
+								"382": 3
+							},
+							"of": {
+								"op": "child",
+								"slots": {
+									"174": 0
+								},
+								"of": {
+									"op": "not",
+									"of": {
+										"op": "is",
+										"types": [
+											264,
+											263
+										],
+										"slots": {
+											"200": 0
+										}
+									}
+								}
+							}
+						},
+						{
+							"op": "child",
+							"slots": {
+								"382": 3
+							},
+							"of": {
+								"op": "child",
+								"slots": {
+									"174": 0
+								},
+								"of": {
+									"op": "child",
+									"slots": {
+										"200": 0
+									},
+									"anchor": "first",
+									"of": {
+										"op": "is",
+										"types": [
+											1
+										],
+										"self": true
+									}
+								}
+							}
+						}
+					]
+				},
+				"spelled": {
+					"slots": {
+						"328": 0
+					}
+				},
+				"same": {
+					"item": [
+						{
+							"slots": {
+								"328": 0
+							}
+						},
+						{
+							"slots": {
+								"190": 0
+							}
+						},
+						{
+							"slots": {
+								"190": 1
+							}
+						}
+					],
+					"node": [
+						{
+							"slots": {
+								"382": 1
+							}
+						}
+					]
+				}
+			},
+			{
+				"container": 341,
+				"name": "static",
+				"path": "declaration.member.method.static.private_name",
+				"slot": "attributes",
+				"items": {
+					"slots": {
+						"341": 0
+					}
+				},
+				"test": {
+					"op": "eq",
+					"text": "staticmethod",
+					"slots": {
+						"328": 0
+					}
+				},
+				"own": {
+					"op": "match",
+					"pattern": "^__(?<name>.*[^_]_?)$",
+					"slots": {
+						"382": 1
+					}
+				},
+				"spelled": {
+					"slots": {
+						"328": 0
+					}
+				}
+			},
+			{
+				"container": 341,
+				"name": "static",
+				"path": "declaration.member.method.static",
+				"slot": "attributes",
+				"items": {
+					"slots": {
+						"341": 0
+					}
+				},
+				"test": {
+					"op": "eq",
+					"text": "staticmethod",
+					"slots": {
+						"328": 0
+					}
+				},
+				"spelled": {
+					"slots": {
+						"328": 0
+					}
+				}
+			},
+			{
+				"container": 341,
+				"name": "class",
+				"path": "declaration.member.method.class.private_name",
+				"slot": "attributes",
+				"items": {
+					"slots": {
+						"341": 0
+					}
+				},
+				"test": {
+					"op": "eq",
+					"text": "classmethod",
+					"slots": {
+						"328": 0
+					}
+				},
+				"own": {
+					"op": "and",
+					"of": [
+						{
+							"op": "child",
+							"slots": {
+								"382": 3
+							},
+							"of": {
+								"op": "child",
+								"slots": {
+									"174": 0
+								},
+								"of": {
+									"op": "child",
+									"slots": {
+										"200": 0
+									},
+									"anchor": "first",
+									"of": {
+										"op": "eq",
+										"text": "cls",
+										"self": true
+									}
+								}
+							}
+						},
+						{
+							"op": "match",
+							"pattern": "^__(?<name>.*[^_]_?)$",
+							"slots": {
+								"382": 1
+							}
+						},
+						{
+							"op": "child",
+							"slots": {
+								"382": 3
+							},
+							"of": {
+								"op": "is",
+								"types": [
+									200
+								],
+								"slots": {
+									"174": 0
+								}
+							}
+						},
+						{
+							"op": "child",
+							"slots": {
+								"382": 3
+							},
+							"of": {
+								"op": "child",
+								"slots": {
+									"174": 0
+								},
+								"of": {
+									"op": "child",
+									"slots": {
+										"200": 0
+									},
+									"anchor": "first",
+									"of": {
+										"op": "is",
+										"types": [
+											1
+										],
+										"self": true
+									}
+								}
+							}
+						}
+					]
+				},
+				"spelled": {
+					"slots": {
+						"328": 0
+					}
+				}
+			},
+			{
+				"container": 341,
+				"name": "class",
+				"path": "declaration.member.method.class",
+				"slot": "attributes",
+				"items": {
+					"slots": {
+						"341": 0
+					}
+				},
+				"test": {
+					"op": "eq",
+					"text": "classmethod",
+					"slots": {
+						"328": 0
+					}
+				},
+				"own": {
+					"op": "and",
+					"of": [
+						{
+							"op": "child",
+							"slots": {
+								"382": 3
+							},
+							"of": {
+								"op": "child",
+								"slots": {
+									"174": 0
+								},
+								"of": {
+									"op": "child",
+									"slots": {
+										"200": 0
+									},
+									"anchor": "first",
+									"of": {
+										"op": "eq",
+										"text": "cls",
+										"self": true
+									}
+								}
+							}
+						},
+						{
+							"op": "child",
+							"slots": {
+								"382": 3
+							},
+							"of": {
+								"op": "is",
+								"types": [
+									200
+								],
+								"slots": {
+									"174": 0
+								}
+							}
+						},
+						{
+							"op": "child",
+							"slots": {
+								"382": 3
+							},
+							"of": {
+								"op": "child",
+								"slots": {
+									"174": 0
+								},
+								"of": {
+									"op": "child",
+									"slots": {
+										"200": 0
+									},
+									"anchor": "first",
+									"of": {
+										"op": "is",
+										"types": [
+											1
+										],
+										"self": true
+									}
+								}
+							}
+						}
+					]
+				},
+				"spelled": {
+					"slots": {
+						"328": 0
+					}
+				}
+			},
+			{
+				"container": 341,
+				"name": "override",
+				"modifier": "override",
+				"slot": "attributes",
+				"items": {
+					"slots": {
+						"341": 0
+					}
+				},
+				"test": {
+					"op": "eq",
+					"text": "override",
+					"slots": {
+						"328": 0
+					}
+				},
+				"spelled": {
+					"slots": {
+						"328": 0
+					}
+				}
+			},
+			{
+				"container": 341,
+				"name": "override",
+				"modifier": "override",
+				"slot": "attributes",
+				"items": {
+					"slots": {
+						"341": 0
+					}
+				},
+				"test": {
+					"op": "and",
+					"of": [
+						{
+							"op": "child",
+							"slots": {
+								"328": 0
+							},
+							"of": {
+								"op": "child",
+								"slots": {
+									"190": 0
+								},
+								"of": {
+									"op": "absent",
+									"slots": {
+										"190": 0
+									}
+								}
+							}
+						},
+						{
+							"op": "child",
+							"slots": {
+								"328": 0
+							},
+							"of": {
+								"op": "child",
+								"slots": {
+									"190": 0
+								},
+								"of": {
+									"op": "eq",
+									"text": "typing",
+									"slots": {
+										"190": 1
+									}
+								}
+							}
+						},
+						{
+							"op": "child",
+							"slots": {
+								"328": 0
+							},
+							"of": {
+								"op": "eq",
+								"text": "override",
+								"slots": {
+									"190": 1
+								}
+							}
+						}
+					]
+				},
+				"spelled": {
+					"slots": {
+						"328": 0
+					}
+				}
+			}
+		]
+	},
+	"fixedText": {
+		"2": "import",
+		"3": ".",
+		"4": "from",
+		"5": "__future__",
+		"6": ",",
+		"7": "as",
+		"8": "*",
+		"9": ">>",
+		"10": "assert",
+		"11": ":=",
+		"12": "return",
+		"13": "del",
+		"14": "raise",
+		"15": "pass",
+		"16": "break",
+		"17": "continue",
+		"18": "if",
+		"19": ":",
+		"20": "elif",
+		"21": "else",
+		"22": "match",
+		"23": "case",
+		"24": "for",
+		"25": "in",
+		"26": "while",
+		"27": "try",
+		"28": "except",
+		"30": "finally",
+		"31": "with",
+		"32": "def",
+		"33": "(",
+		"34": ")",
+		"35": "**",
+		"36": "global",
+		"37": "nonlocal",
+		"38": "exec",
+		"39": "type",
+		"40": "=",
+		"41": "class",
+		"42": "[",
+		"43": "]",
+		"44": "|",
+		"45": "{",
+		"46": "}",
+		"47": "_",
+		"48": "+",
+		"49": "-",
+		"50": "not",
+		"51": "and",
+		"52": "or",
+		"53": "@",
+		"54": "/",
+		"55": "%",
+		"56": "//",
+		"57": "&",
+		"58": "^",
+		"59": "<<",
+		"60": "~",
+		"61": "is",
+		"62": "lambda",
+		"63": "yield",
+		"64": "...",
+		"65": "\\",
+		"68": "print",
+		"69": "lazy",
+		"70": "True",
+		"71": "False",
+		"72": "None",
+		"73": "await",
+		"75": "async",
+		"77": "->",
+		"78": "+=",
+		"79": "-=",
+		"80": "*=",
+		"81": "/=",
+		"82": "@=",
+		"83": "//=",
+		"84": "%=",
+		"85": "**=",
+		"86": ">>=",
+		"87": "<<=",
+		"88": "&=",
+		"89": "^=",
+		"90": "|=",
+		"113": "\\\u0000",
+		"114": "<",
+		"115": "<=",
+		"116": "==",
+		"117": "!=",
+		"118": ">=",
+		"119": ">",
+		"120": "<>",
+		"121": "__init__",
+		"122": "\n",
+		"130": " ",
+		"131": "\t",
+		"132": "\n\n",
+		"133": "\n\n\n",
+		"146": "*",
+		"156": "pass",
+		"157": "break",
+		"158": "continue",
+		"217": "not in",
+		"218": "is not",
+		"258": "\\",
+		"263": "/",
+		"264": "*",
+		"289": "_"
+	},
+	"literals": [
+		64,
+		71,
+		72,
+		70
+	],
+	"modifiers": {
+		"102": {
+			"imaginary": {
+				"op": "present",
+				"slots": {
+					"102": 5
+				}
+			}
+		},
+		"103": {
+			"imaginary": {
+				"op": "present",
+				"slots": {
+					"103": 5
+				}
+			}
+		},
+		"104": {
+			"imaginary": {
+				"op": "present",
+				"slots": {
+					"104": 4
+				}
+			}
+		},
+		"139": {
+			"lazy": {
+				"op": "present",
+				"slots": {
+					"139": 0
+				}
+			}
+		},
+		"143": {
+			"lazy": {
+				"op": "present",
+				"slots": {
+					"143": 0
+				}
+			}
+		},
+		"165": {
+			"async": {
+				"op": "present",
+				"slots": {
+					"165": 0
+				}
+			}
+		},
+		"168": {
+			"group": {
+				"op": "present",
+				"slots": {
+					"168": 0
+				}
+			}
+		},
+		"170": {
+			"async": {
+				"op": "present",
+				"slots": {
+					"170": 0
+				}
+			}
+		},
+		"173": {
+			"async": {
+				"op": "present",
+				"slots": {
+					"173": 0
+				}
+			}
+		},
+		"189": {
+			"trailingComma": {
+				"op": "and",
+				"of": [
+					{
+						"op": "delimiter",
+						"delimiter": 2
+					},
+					{
+						"op": "count",
+						"min": 2,
+						"slots": {
+							"189": 0
+						}
+					}
+				]
+			}
+		},
+		"199": {
+			"negative": {
+				"op": "present",
+				"slots": {
+					"199": 0
+				}
+			}
+		},
+		"223": {
+			"trailingComma": {
+				"op": "and",
+				"of": [
+					{
+						"op": "delimiter",
+						"delimiter": 2
+					},
+					{
+						"op": "count",
+						"min": 2,
+						"slots": {
+							"223": 0
+						}
+					}
+				]
+			}
+		},
+		"226": {
+			"privateName": {
+				"op": "match",
+				"pattern": "^__(?<property>.*[^_]_?)$",
+				"slots": {
+					"226": 1
+				}
+			}
+		},
+		"249": {
+			"async": {
+				"op": "present",
+				"slots": {
+					"249": 0
+				}
+			}
+		},
+		"255": {
+			"debug": {
+				"op": "present",
+				"slots": {
+					"255": 1
+				}
+			}
+		},
+		"271": {
+			"trailingComma": {
+				"op": "and",
+				"of": [
+					{
+						"op": "delimiter",
+						"delimiter": 2
+					},
+					{
+						"op": "count",
+						"min": 2,
+						"slots": {
+							"271": 0
+						}
+					}
+				]
+			}
+		},
+		"282": {
+			"trailingComma": {
+				"op": "and",
+				"of": [
+					{
+						"op": "delimiter",
+						"delimiter": 2
+					},
+					{
+						"op": "count",
+						"min": 2,
+						"slots": {
+							"282": 0
+						}
+					}
+				]
+			}
+		},
+		"287": {
+			"suppressNewline": {
+				"op": "child",
+				"slots": {
+					"287": 1
+				},
+				"of": {
+					"op": "delimiter",
+					"delimiter": 2
+				}
+			}
+		},
+		"288": {
+			"suppressNewline": {
+				"op": "child",
+				"slots": {
+					"288": 0
+				},
+				"of": {
+					"op": "delimiter",
+					"delimiter": 2
+				}
+			}
+		},
+		"307": {
+			"trailingComma": {
+				"op": "and",
+				"of": [
+					{
+						"op": "delimiter",
+						"delimiter": 2
+					},
+					{
+						"op": "count",
+						"min": 2,
+						"slots": {
+							"307": 0
+						}
+					}
+				]
+			}
+		},
+		"337": {
+			"async": {
+				"op": "present",
+				"slots": {
+					"337": 0
+				}
+			}
+		},
+		"381": {
+			"debug": {
+				"op": "present",
+				"slots": {
+					"381": 1
+				}
+			}
+		},
+		"382": {
+			"async": {
+				"op": "present",
+				"slots": {
+					"382": 0
+				}
+			},
+			"override": null
+		}
+	},
+	"slotModifiers": {
+		"136": {
+			"statements": {
+				"async": {
+					"types": [],
+					"kinds": [
+						165,
+						170,
+						173
+					]
+				}
+			}
+		},
+		"147": {
+			"content": {
+				"suppressNewline": {
+					"types": [],
+					"kinds": [
+						287,
+						288
+					]
+				}
+			}
+		},
+		"148": {
+			"expression": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						226
+					]
+				}
+			}
+		},
+		"149": {
+			"condition": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						226
+					]
+				}
+			},
+			"message": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						226
+					]
+				}
+			}
+		},
+		"150": {
+			"content": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						226
+					]
+				},
+				"trailingComma": {
+					"types": [],
+					"kinds": [
+						307
+					]
+				}
+			}
+		},
+		"151": {
+			"right": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						226
+					]
+				}
+			}
+		},
+		"153": {
+			"expressions": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						226
+					]
+				},
+				"trailingComma": {
+					"types": [],
+					"kinds": [
+						189
+					]
+				}
+			}
+		},
+		"154": {
+			"expressions": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						226
+					]
+				},
+				"trailingComma": {
+					"types": [],
+					"kinds": [
+						189
+					]
+				}
+			}
+		},
+		"155": {
+			"expressions": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						226
+					]
+				},
+				"trailingComma": {
+					"types": [],
+					"kinds": [
+						189
+					]
+				}
+			},
+			"cause": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						226
+					]
+				}
+			}
+		},
+		"159": {
+			"condition": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						226
+					]
+				}
+			}
+		},
+		"160": {
+			"condition": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						226
+					]
+				}
+			}
+		},
+		"162": {
+			"subject": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						226
+					]
+				},
+				"trailingComma": {
+					"types": [],
+					"kinds": [
+						189
+					]
+				}
+			}
+		},
+		"164": {
+			"guard": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						226
+					]
+				}
+			}
+		},
+		"165": {
+			"target": {
+				"privateName": {
+					"types": [],
+					"kinds": [
+						226
+					]
+				}
+			},
+			"iterable": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						226
+					]
+				},
+				"trailingComma": {
+					"types": [],
+					"kinds": [
+						189
+					]
+				}
+			}
+		},
+		"166": {
+			"condition": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						226
+					]
+				}
+			}
+		},
+		"167": {
+			"handlers": {
+				"group": {
+					"types": [],
+					"kinds": [
+						168
+					]
+				}
+			}
+		},
+		"172": {
+			"value": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						226
+					]
+				}
+			}
+		},
+		"173": {
+			"returnType": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						226
+					]
+				}
+			}
+		},
+		"176": {
+			"expression": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						226
+					]
+				}
+			}
+		},
+		"177": {
+			"expression": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						226
+					]
+				}
+			}
+		},
+		"180": {
+			"globals": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						226
+					]
+				}
+			},
+			"locals": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						226
+					]
+				}
+			}
+		},
+		"181": {
+			"value": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						226
+					]
+				}
+			}
+		},
+		"183": {
+			"types": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						226
+					]
+				}
+			}
+		},
+		"185": {
+			"arguments": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						226
+					]
+				}
+			}
+		},
+		"186": {
+			"definition": {
+				"async": {
+					"types": [],
+					"kinds": [
+						173
+					]
+				}
+			}
+		},
+		"188": {
+			"statements": {
+				"async": {
+					"types": [],
+					"kinds": [
+						165,
+						170,
+						173
+					]
+				}
+			}
+		},
+		"189": {
+			"elements": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						226
+					]
+				}
+			}
+		},
+		"192": {
+			"content": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"negative": {
+					"types": [],
+					"kinds": [
+						199
+					]
+				}
+			}
+		},
+		"194": {
+			"patterns": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"negative": {
+					"types": [],
+					"kinds": [
+						199
+					]
+				}
+			}
+		},
+		"196": {
+			"key": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"negative": {
+					"types": [],
+					"kinds": [
+						199
+					]
+				}
+			}
+		},
+		"197": {
+			"pattern": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"negative": {
+					"types": [],
+					"kinds": [
+						199
+					]
+				}
+			}
+		},
+		"199": {
+			"left": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				}
+			},
+			"right": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				}
+			}
+		},
+		"201": {
+			"items": {
+				"privateName": {
+					"types": [],
+					"kinds": [
+						226
+					]
+				}
+			}
+		},
+		"204": {
+			"elements": {
+				"privateName": {
+					"types": [],
+					"kinds": [
+						226
+					]
+				}
+			}
+		},
+		"205": {
+			"elements": {
+				"privateName": {
+					"types": [],
+					"kinds": [
+						226
+					]
+				}
+			}
+		},
+		"206": {
+			"default": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						226
+					]
+				}
+			}
+		},
+		"207": {
+			"type": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						226
+					]
+				}
+			},
+			"default": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						226
+					]
+				}
+			}
+		},
+		"208": {
+			"pattern": {
+				"privateName": {
+					"types": [],
+					"kinds": [
+						226
+					]
+				}
+			}
+		},
+		"209": {
+			"pattern": {
+				"privateName": {
+					"types": [],
+					"kinds": [
+						226
+					]
+				}
+			}
+		},
+		"210": {
+			"expression": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						226
+					]
+				}
+			}
+		},
+		"213": {
+			"argument": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						226
+					]
+				}
+			}
+		},
+		"214": {
+			"left": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						226
+					]
+				}
+			},
+			"right": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						226
+					]
+				}
+			}
+		},
+		"215": {
+			"left": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						226
+					]
+				}
+			},
+			"right": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						226
+					]
+				}
+			}
+		},
+		"216": {
+			"argument": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						226
+					]
+				}
+			}
+		},
+		"219": {
+			"left": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						226
+					]
+				}
+			}
+		},
+		"220": {
+			"body": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						226
+					]
+				}
+			}
+		},
+		"222": {
+			"left": {
+				"privateName": {
+					"types": [],
+					"kinds": [
+						226
+					]
+				}
+			},
+			"right": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						226
+					]
+				},
+				"trailingComma": {
+					"types": [],
+					"kinds": [
+						189
+					]
+				}
+			}
+		},
+		"223": {
+			"elements": {
+				"privateName": {
+					"types": [],
+					"kinds": [
+						226
+					]
+				}
+			}
+		},
+		"225": {
+			"content": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						226
+					]
+				},
+				"trailingComma": {
+					"types": [],
+					"kinds": [
+						189
+					]
+				}
+			}
+		},
+		"226": {
+			"object": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						226
+					]
+				}
+			}
+		},
+		"227": {
+			"object": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						226
+					]
+				}
+			},
+			"index": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						226
+					]
+				}
+			}
+		},
+		"228": {
+			"start": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						226
+					]
+				}
+			},
+			"stop": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						226
+					]
+				}
+			}
+		},
+		"229": {
+			"callee": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						226
+					]
+				}
+			}
+		},
+		"230": {
+			"type": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						226
+					]
+				}
+			}
+		},
+		"231": {
+			"content": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						226
+					]
+				}
+			}
+		},
+		"232": {
+			"type": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						226
+					]
+				}
+			}
+		},
+		"233": {
+			"typeParameter": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						226
+					]
+				}
+			}
+		},
+		"234": {
+			"types": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						226
+					]
+				}
+			}
+		},
+		"235": {
+			"baseType": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						226
+					]
+				}
+			},
+			"constraint": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						226
+					]
+				}
+			}
+		},
+		"237": {
+			"value": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						226
+					]
+				}
+			}
+		},
+		"238": {
+			"elements": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						226
+					]
+				}
+			}
+		},
+		"239": {
+			"elements": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						226
+					]
+				}
+			}
+		},
+		"240": {
+			"elements": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						226
+					]
+				}
+			}
+		},
+		"242": {
+			"key": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						226
+					]
+				}
+			},
+			"value": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						226
+					]
+				}
+			}
+		},
+		"243": {
+			"body": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						226
+					]
+				}
+			},
+			"clauses": {
+				"async": {
+					"types": [],
+					"kinds": [
+						249
+					]
+				}
+			}
+		},
+		"244": {
+			"clauses": {
+				"async": {
+					"types": [],
+					"kinds": [
+						249
+					]
+				}
+			}
+		},
+		"245": {
+			"body": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						226
+					]
+				}
+			},
+			"clauses": {
+				"async": {
+					"types": [],
+					"kinds": [
+						249
+					]
+				}
+			}
+		},
+		"246": {
+			"body": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						226
+					]
+				}
+			},
+			"clauses": {
+				"async": {
+					"types": [],
+					"kinds": [
+						249
+					]
+				}
+			}
+		},
+		"247": {
+			"expression": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						226
+					]
+				}
+			}
+		},
+		"248": {
+			"items": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						226
+					]
+				}
+			}
+		},
+		"249": {
+			"target": {
+				"privateName": {
+					"types": [],
+					"kinds": [
+						226
+					]
+				}
+			},
+			"iterable": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						226
+					]
+				}
+			}
+		},
+		"250": {
+			"condition": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						226
+					]
+				}
+			}
+		},
+		"251": {
+			"consequence": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						226
+					]
+				}
+			},
+			"condition": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						226
+					]
+				}
+			},
+			"alternative": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						226
+					]
+				}
+			}
+		},
+		"253": {
+			"contents": {
+				"debug": {
+					"types": [],
+					"kinds": [
+						255
+					]
+				}
+			}
+		},
+		"255": {
+			"expression": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						226
+					]
+				},
+				"trailingComma": {
+					"types": [],
+					"kinds": [
+						189
+					]
+				}
+			}
+		},
+		"259": {
+			"elements": {
+				"debug": {
+					"types": [],
+					"kinds": [
+						381
+					]
+				}
+			}
+		},
+		"262": {
+			"expression": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						226
+					]
+				}
+			}
+		},
+		"265": {
+			"items": {
+				"lazy": {
+					"types": [],
+					"kinds": [
+						139,
+						143
+					]
+				}
+			}
+		},
+		"266": {
+			"items": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						226
+					]
+				}
+			}
+		},
+		"267": {
+			"items": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						226
+					]
+				}
+			}
+		},
+		"268": {
+			"items": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						226
+					]
+				}
+			}
+		},
+		"271": {
+			"elements": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						226
+					]
+				}
+			}
+		},
+		"273": {
+			"expression": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						226
+					]
+				}
+			}
+		},
+		"281": {
+			"items": {
+				"privateName": {
+					"types": [],
+					"kinds": [
+						226
+					]
+				}
+			}
+		},
+		"283": {
+			"items": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						226
+					]
+				}
+			}
+		},
+		"285": {
+			"items": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						226
+					]
+				}
+			}
+		},
+		"286": {
+			"items": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						226
+					]
+				}
+			}
+		},
+		"287": {
+			"chevron": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						226
+					]
+				}
+			},
+			"arguments": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						226
+					]
+				}
+			}
+		},
+		"288": {
+			"arguments": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						226
+					]
+				}
+			}
+		},
+		"291": {
+			"contents": {
+				"async": {
+					"types": [],
+					"kinds": [
+						249
+					]
+				}
+			}
+		},
+		"297": {
+			"value": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				}
+			}
+		},
+		"298": {
+			"value": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						226
+					]
+				}
+			},
+			"alias": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						226
+					]
+				}
+			}
+		},
+		"299": {
+			"values": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						226
+					]
+				}
+			}
+		},
+		"304": {
+			"name": {
+				"privateName": {
+					"types": [],
+					"kinds": [
+						226
+					]
+				}
+			},
+			"value": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						226
+					]
+				},
+				"trailingComma": {
+					"types": [],
+					"kinds": [
+						189
+					]
+				}
+			}
+		},
+		"305": {
+			"name": {
+				"privateName": {
+					"types": [],
+					"kinds": [
+						226
+					]
+				}
+			},
+			"type": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						226
+					]
+				}
+			}
+		},
+		"306": {
+			"name": {
+				"privateName": {
+					"types": [],
+					"kinds": [
+						226
+					]
+				}
+			},
+			"type": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						226
+					]
+				}
+			},
+			"value": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						226
+					]
+				},
+				"trailingComma": {
+					"types": [],
+					"kinds": [
+						189
+					]
+				}
+			}
+		},
+		"307": {
+			"elements": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						226
+					]
+				}
+			}
+		},
+		"308": {
+			"items": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						226
+					]
+				}
+			}
+		},
+		"309": {
+			"withItems": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						226
+					]
+				}
+			}
+		},
+		"310": {
+			"statements": {
+				"lazy": {
+					"types": [],
+					"kinds": [
+						139,
+						143
+					]
+				}
+			}
+		},
+		"311": {
+			"block": {
+				"async": {
+					"types": [],
+					"kinds": [
+						165,
+						170,
+						173
+					]
+				}
+			}
+		},
+		"314": {
+			"primaryExpression": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						226
+					]
+				}
+			}
+		},
+		"315": {
+			"expression": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						226
+					]
+				}
+			}
+		},
+		"321": {
+			"content": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						226
+					]
+				}
+			}
+		},
+		"326": {
+			"content": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"negative": {
+					"types": [],
+					"kinds": [
+						199
+					]
+				}
+			}
+		},
+		"329": {
+			"arguments": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						226
+					]
+				}
+			}
+		},
+		"330": {
+			"expression": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						226
+					]
+				}
+			}
+		},
+		"333": {
+			"bounds": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						226
+					]
+				}
+			},
+			"default": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						226
+					]
+				}
+			}
+		},
+		"334": {
+			"default": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						226
+					]
+				}
+			}
+		},
+		"335": {
+			"default": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						226
+					]
+				}
+			}
+		},
+		"336": {
+			"pattern": {
+				"privateName": {
+					"types": [],
+					"kinds": [
+						226
+					]
+				}
+			}
+		},
+		"337": {
+			"returnType": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						226
+					]
+				}
+			}
+		},
+		"339": {
+			"statements": {
+				"async": {
+					"types": [],
+					"kinds": [
+						165,
+						170,
+						337,
+						382
+					]
+				},
+				"override": {
+					"kind": 382
+				}
+			}
+		},
+		"340": {
+			"blockClassDeclaration": {
+				"async": {
+					"types": [],
+					"kinds": [
+						165,
+						170,
+						337,
+						382
+					]
+				},
+				"override": {
+					"kind": 382
+				}
+			}
+		},
+		"341": {
+			"definition": {
+				"async": {
+					"types": [],
+					"kinds": [
+						337,
+						382
+					]
+				},
+				"override": {
+					"kind": 382
+				}
+			}
+		},
+		"380": {
+			"content": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						226
+					]
+				}
+			}
+		},
+		"381": {
+			"expression": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						226
+					]
+				},
+				"trailingComma": {
+					"types": [],
+					"kinds": [
+						189
+					]
+				}
+			}
+		},
+		"382": {
+			"returnType": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						226
+					]
+				}
+			}
+		}
+	}
+}

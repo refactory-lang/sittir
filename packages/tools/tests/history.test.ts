@@ -32,7 +32,7 @@ function makeEntry(overrides: Partial<ValidationRun> = {}): ValidationRun {
 	};
 }
 
-describe('@sittir/validator history surface', () => {
+describe('@semmetree/validator history surface', () => {
 	it('historyPath returns a string ending in .jsonl', () => {
 		expect(typeof REAL_HISTORY).toBe('string');
 		expect(REAL_HISTORY.endsWith('.jsonl')).toBe(true);
@@ -61,14 +61,14 @@ describe('@sittir/validator history surface', () => {
 	});
 });
 
-describe('@sittir/validator history round-trip (scratch file)', () => {
+describe('@semmetree/validator history round-trip (scratch file)', () => {
 	beforeEach(() => {
-		process.env['SITTIR_HISTORY_PATH'] = SCRATCH;
+		process.env['SMTREE_HISTORY_PATH'] = SCRATCH;
 		writeFileSync(SCRATCH, '');
 	});
 
 	afterEach(() => {
-		delete process.env['SITTIR_HISTORY_PATH'];
+		delete process.env['SMTREE_HISTORY_PATH'];
 		if (existsSync(SCRATCH)) unlinkSync(SCRATCH);
 	});
 
@@ -102,7 +102,7 @@ describe('@sittir/validator history round-trip (scratch file)', () => {
 		// Pre-populate the scratch file with a schema header line (as the real file has).
 		const schemaLine = JSON.stringify({
 			schema: 'v1',
-			description: 'sittir validation history',
+			description: 'semmetree validation history',
 			fields: ['ts', 'grammar']
 		});
 		writeFileSync(SCRATCH, schemaLine + '\n');

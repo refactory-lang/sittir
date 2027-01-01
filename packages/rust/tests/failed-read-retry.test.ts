@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
-import { treeOf } from '@sittir/common/utils';
+import { createEngine } from '@semmetree/common';
+import { treeOf } from '@semmetree/common/utils';
 import rust from '../src/index.ts';
 
 type Members = Record<string, (...args: unknown[]) => unknown>;

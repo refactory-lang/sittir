@@ -1,20 +1,21 @@
 import { GENERATED_HEADER, asciiJson } from '../util/generated-source.ts';
+import type { NameParts } from '../compiler/model/name-text.ts';
 import { isListKind, itemsSlotOf, listViewTarget } from '../compiler/model/bare-text.ts';
-import type { StructureRow } from '@sittir/types';
+import type { StructureRow } from '@semmetree/types';
 import { emitShapeFailure } from '../compiler/diagnostics/emit-diagnostics.ts';
-import { LIST_VIEW_MEMBERS } from '@sittir/common/utils';
-import { NO_REPARSE_HOSTS, hostTemplateFor } from '@sittir/common';
-import { armsAfter, armsRequireSlot } from '@sittir/model/arms';
+import { LIST_VIEW_MEMBERS } from '@semmetree/common/utils';
+import { NO_REPARSE_HOSTS, hostTemplateFor } from '@semmetree/common';
+import { armsAfter, armsRequireSlot } from '@semmetree/model/arms';
 import { withHoists, groupSeatReaders, triviaPositionsOf, listSelfViewParts, ObjectViewTable, ownerViewParts, seatedSetters, triviaInnerImports, appliedSetter, hoistedArgsWrap, type HeldRead, type SetterEntry, type StoredAccessor, type StoredHoist } from './node-members.ts';
 import { viewedKinds } from './viewed-kinds.ts';
-import { findOwnKindEntry } from '@sittir/model/symbol-table';
+import { findOwnKindEntry } from '@semmetree/model/symbol-table';
 import type { AssembledAlias, AuthoredCompound, NodesCtx, StorageNode } from '../compiler/model/node-map.ts';
-import type { ModelType } from '@sittir/model/node-model-members';
+import type { ModelType } from '@semmetree/model/node-model-members';
 import type { NodeMap } from '../compiler/types.ts';
 import { buildableMembersOf, delimiterPreferenceOf, holdsFixedText, isBuilderTextLeaf, isPatternValue, separatorRequired, slotFilledWhenOmitted, storesNodes, spelledReadOf, storageNodeOf, nodeOfRef, isFoldedCopy, surfaceNodeOf } from '../compiler/model/node-map.ts';
-import { BLANK_KIND_ID } from '@sittir/model/blank-arm';
+import { BLANK_KIND_ID } from '@semmetree/model/blank-arm';
 import { hasBlankArm } from '../compiler/model/site-preferences.ts';
-import type { JoinFacts } from '@sittir/model/join-seams';
+import type { JoinFacts } from '@semmetree/model/join-seams';
 import { depthTriviaKinds, whitespaceTriviaKinds, type InnerSideCtx } from '../compiler/model/trivia.ts';
 import { relaxedKeywordsOf, wordLeafKinds } from '../compiler/model/reserved-wordsets.ts';
 import { bareArrayType, foldMemberType, foldMemberTypeText, foldNarrowingsOf, foldPositionsOf, foldPositionTypes, type FoldNarrowing } from './types.ts';
@@ -88,17 +89,24 @@ function givenItems(backend: Backend, args: string): string {
 	return backend.name === 'drafts' ? `(isNodeValue(${args}[0]) ? ${args} : restItems(${args}))` : `restItems(${args})`;
 }
 
-function utilsImportLine(names: readonly string[]): string {
-	return `import { ${[...new Set(names)].join(', ')} } from '@sittir/common/utils';`;
+function optionSlotsImportLine(names: readonly string[], folder: string): string {
+	return `import { ${names.join(', ')} } from '${folder}/option-slots.js';`;
 }
 
-type BuilderModule = Backend['name'] | 'data' | 'setters';
+function utilsImportLine(names: readonly string[]): string {
+	return `import { ${[...new Set(names)].join(', ')} } from '@semmetree/common/utils';`;
+}
+
+type BuilderModule = Backend['name'] | 'objectViews' | 'data' | 'setters';
+
+const FACTORIES_FROM: Readonly<Record<BuilderModule, string>> = { objects: '../factories', objectViews: '../factories', records: '../factories', setters: '.', drafts: '../factories', data: '.' };
 
 const MODULE_IMPORTS: Readonly<Record<BuilderModule, readonly string[]>> = {
-	objects: ["import * as D from './data.js';"],
-	records: [`import type { ${RECORD_VIEW_TYPES.join(', ')} } from '@sittir/common/utils';`, "import * as D from './data.js';"],
-	setters: ["import type { RecordHandle } from '@sittir/common/utils';", "import * as D from './data.js';"],
-	drafts: ["import { stageLeaf, stageNode } from '@sittir/common/utils';", "import * as D from './data.js';", "import * as R from './raw.js';"],
+	objects: ["import * as D from '../factories/data.js';"],
+	objectViews: [],
+	records: [`import type { ${RECORD_VIEW_TYPES.join(', ')} } from '@semmetree/common/utils';`, "import * as D from '../factories/data.js';"],
+	setters: ["import type { RecordHandle } from '@semmetree/common/utils';", "import * as D from './data.js';"],
+	drafts: ["import { stageLeaf, stageNode } from '@semmetree/common/utils';", "import * as D from '../factories/data.js';", "import * as R from '../factories/raw.js';"],
 	data: []
 };
 
@@ -502,18 +510,12 @@ export namespace factory {
 				...textFactoryFunction(backend, leaf, unguardedFactoryName(leaf.rawFactoryName!), '', 'text: string', 'string', guards.join(' '), kindEntries, ctx)
 			].join('\n');
 		};
-		const textLeaf = (leaf: AssembledKeyword | AssembledPunctuation | AssembledAlias<AssembledKeyword | AssembledPunctuation>): string | undefined =>
-			isBuilderTextLeaf(leaf) ? emitKindIdFactory(leaf, kindEntries, nodeMap) : undefined;
 		let result: string | undefined;
 		switch (node.modelType) {
 			case 'alias':
 				switch (node.storageNode.modelType) {
 					case 'pattern':
 						result = patternLeaf(node as AssembledAlias<AssembledPattern>);
-						break;
-					case 'keyword':
-					case 'punctuation':
-						result = textLeaf(node as AssembledAlias<AssembledKeyword | AssembledPunctuation>);
 						break;
 					default:
 						break;
@@ -522,15 +524,18 @@ export namespace factory {
 			case 'pattern':
 				result = patternLeaf(node);
 				break;
-			case 'keyword':
-			case 'punctuation':
-				result = textLeaf(node);
-				break;
 			default:
 				break;
 		}
 		if (result) output.push(result);
 
+	}
+
+	export function constant(node: AssembledNode, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): string | undefined {
+		const stored = node.modelType === 'alias' ? node.storageNode.modelType : node.modelType;
+		if (stored !== 'keyword' && stored !== 'punctuation') return undefined;
+		const leaf = node as AssembledKeyword | AssembledPunctuation | AssembledAlias<AssembledKeyword | AssembledPunctuation>;
+		return leaf.rawFactoryName && isBuilderTextLeaf(leaf) ? emitKindIdFactory(leaf, kindEntries, nodeMap) : undefined;
 	}
 
 	export function branch(
@@ -584,6 +589,11 @@ function buildLeafGuards(node: { kind: string; textPattern?: string }, leafReCon
 }
 
 const reservedWordTypeName = (wordFactory: string): string => `_ReservedWord_${wordFactory}`;
+
+export function nameWordTypesOf({ node, qualifier, name }: NameParts, typeOf: (typeName: string) => TypeExpression): readonly [first: TypeExpression, later: TypeExpression] {
+	const at = (slot: AssembledNonterminal): TypeExpression => genericType('NameWordsAt', typeOf(node.typeName), literalType(slot.propertyName));
+	return [at(qualifier), at(name)];
+}
 
 export function reservedWordTypeOf(node: { readonly kind: string }, nodeMap: NodeMap): string | undefined {
 	const word = nodeMap.word ? nodeMap.nodes.get(nodeMap.word)?.rawFactoryName : undefined;
@@ -2523,16 +2533,16 @@ function objectField(node: AssembledNode, slot: AssembledNonterminal, { name, st
 
 interface ObjectTail {
 	readonly type: string;
-	readonly members: string;
+	readonly view: string;
 	readonly fields: readonly string[];
 	readonly given: readonly string[];
 	readonly check?: string;
 	readonly result: string;
 }
 
-function objectTailLines({ type, members, fields, given, check, result }: ObjectTail): string[] {
+function objectTailLines({ type, view, fields, given, check, result }: ObjectTail): string[] {
 	const data = `{ ${[`$type: ${type}`, ...fields, '$_layout: undefined'].join(', ')} }`;
-	const made = `${members}$view(${[data, 'handle', 'start', ...given].join(', ')}) as unknown as ${result}`;
+	const made = `${view}(${[data, 'handle', 'start', ...given].join(', ')}) as unknown as ${result}`;
 	return ['  const handle = currentHandle();', '  const start = startOf(handle);', ...(check === undefined ? [`  return ${made};`] : [`  const node = ${made};`, `  ${check};`, '  return node;'])];
 }
 
@@ -2853,21 +2863,19 @@ function fieldCarryingFactoryText(
 		lines.push(stageLine(typeExpr, slotsToEmit.map((f) => f.storageKey), builtName));
 	} else {
 		const members = objectMembersOf(node.typeName);
-		after.push(
-			...backend.views.add(node.kind, {
-				members,
-				type: typeExpr,
-				accessors: slotsToEmit.map((f) => storedAccessor(node, f.propertyName, f.storageKey, f, nodeMap)),
-				setters: seated.map(({ name }) => name),
-				plan,
-				list: plan.viewPlan === undefined || owner === undefined ? undefined : ownerViewParts(plan.viewPlan, owner, members),
-				trivia: triviaPositionsOf(typeKind, ctx),
-				shapes: hasShapes(node, nodeMap, kindEntries),
-				root: node.grammarRoot === true,
-				verbatim: interiorOf(node) !== undefined
-			})
-		);
-		lines.push(...objectTailLines({ type: typeExpr, members, fields: slotsToEmit.map((f) => objectField(node, f, admittedSlot(f), nodeMap)), given: owner === undefined ? [] : [owner.storage], check, result: builtName }));
+		backend.views.add(node.kind, {
+			members,
+			type: typeExpr,
+			accessors: slotsToEmit.map((f) => storedAccessor(node, f.propertyName, f.storageKey, f, nodeMap)),
+			setters: seated.map(({ name }) => name),
+			plan,
+			list: plan.viewPlan === undefined || owner === undefined ? undefined : ownerViewParts(plan.viewPlan, owner, members),
+			trivia: triviaPositionsOf(typeKind, ctx),
+			shapes: hasShapes(node, nodeMap, kindEntries),
+			root: node.grammarRoot === true,
+			verbatim: interiorOf(node) !== undefined
+		});
+		lines.push(...objectTailLines({ type: typeExpr, view: backend.views.viewOfBuilt(members), fields: slotsToEmit.map((f) => objectField(node, f, admittedSlot(f), nodeMap)), given: owner === undefined ? [] : [owner.storage], check, result: builtName }));
 	}
 	lines.push('}');
 
@@ -4090,24 +4098,22 @@ function emitSeparatedListFactory(
 			const viewPlan = plan.viewPlan!;
 			const members = objectMembersOf(node.typeName);
 			const slot = canonicalSeparatedListField(nodeStorage);
-			after.push(
-				...backend.views.add(node.kind, {
-					members,
-					type: typeExpr,
-					accessors: [storedAccessor(node, contentAccessorName, contentStorageKey, slot, nodeMap)],
-					setters: seated.map(({ name }) => name),
-					plan,
-					list: listSelfViewParts(viewPlan, contentStorageKey, contentAccessorName, members),
-					trivia: triviaPositionsOf(node.kind, ctx),
-					shapes: false,
-					root: node.grammarRoot === true,
-					verbatim: interiorOf(node) !== undefined
-				})
-			);
+			backend.views.add(node.kind, {
+				members,
+				type: typeExpr,
+				accessors: [storedAccessor(node, contentAccessorName, contentStorageKey, slot, nodeMap)],
+				setters: seated.map(({ name }) => name),
+				plan,
+				list: listSelfViewParts(viewPlan, contentStorageKey, contentAccessorName, members),
+				trivia: triviaPositionsOf(node.kind, ctx),
+				shapes: false,
+				root: node.grammarRoot === true,
+				verbatim: interiorOf(node) !== undefined
+			});
 			lines.push(
 				...objectTailLines({
 					type: typeExpr,
-					members,
+					view: backend.views.viewOfBuilt(members),
 					fields: [objectField(node, slot, content, nodeMap), ...(hasSeparatorKindOption ? ['_separator'] : []), ...(hasDelimiterOption ? ['_delimiter'] : [])],
 					given: viewPlan.hoisted ? [] : [contentStorageKey, ...(viewPlan.wrapper === undefined ? [] : ['elements'])],
 					result: listBuiltName
@@ -4204,6 +4210,7 @@ export class FactoryEmitter implements CodegenEmitter<string> {
 	readonly #leafReConsts: Map<string, string>;
 	readonly #preambleLines: string[];
 	readonly #utilsImportAt: number;
+	readonly #optionSlots: { readonly at: number; readonly names: readonly string[] };
 	readonly #utilsImports: readonly string[];
 	readonly #shared: { readonly from: number; readonly to: number; readonly names: readonly string[] };
 	readonly #output: string[] = [];
@@ -4217,6 +4224,7 @@ export class FactoryEmitter implements CodegenEmitter<string> {
 	readonly #draftKinds = new DraftKindTable();
 	readonly #backends: readonly { readonly backend: Backend; readonly output: string[] }[];
 	readonly #structure = new Map<number, StructureRow>();
+	readonly #constants = new Map<string, string>();
 
 	constructor(config: EmitFactoriesConfig) {
 		const { nodeMap, generatedIdTables, inlineKinds, synthesizedKinds } = config;
@@ -4228,12 +4236,13 @@ export class FactoryEmitter implements CodegenEmitter<string> {
 		lines.push(DELIMITER_IMPORT);
 		lines.push(`import { TSKindId } from '../kinds.js';`);
 		const optionSlots = optionSlotNames(nodeMap, kindEntries);
-		if (optionSlots.length > 0) lines.push(`import { ${optionSlots.join(', ')} } from './option-slots.js';`);
+		const optionSlotsAt = lines.length;
+		if (optionSlots.length > 0) lines.push(optionSlotsImportLine(optionSlots, FACTORIES_FROM.data));
 		const usesElementWrap = wrappedItemLists(nodeMap, kindEntries).length > 0;
 		const storageCoercionImports = collectStorageCoercionImports(nodeMap, kindEntries);
-		lines.push(`import type { ${SITTIR_TYPES_IMPORT_CANDIDATES.join(', ')} } from '@sittir/types';`);
-		if (hasDelimited(nodeMap)) lines.push(`import type { DelimitedSpec } from '@sittir/common/utils';`);
-		lines.push(`import type { ${OBJECT_MEMBER_TYPES.join(', ')} } from '@sittir/common/utils';`);
+		lines.push(`import type { ${SMTREE_TYPES_IMPORT_CANDIDATES.join(', ')} } from '@semmetree/types';`);
+		if (hasDelimited(nodeMap)) lines.push(`import type { DelimitedSpec } from '@semmetree/common/utils';`);
+		lines.push(`import type { ${OBJECT_MEMBER_TYPES.join(', ')} } from '@semmetree/common/utils';`);
 		const utilsImports = ['currentHandle', 'admitChildren', ...(hasDelimited(nodeMap) ? ['checkDelimited'] : []), ...([...nodeMap.nodes.values()].some((node) => followedBy(node) !== undefined) ? ['nodeText'] : []), ...(anyShapes(nodeMap, kindEntries) ? ['hasSlot'] : []), ...(anyOptionsOnlyRoutes(nodeMap, kindEntries) ? ['isNodeValue'] : []),...seatedSetterImports(config, kindEntries), 'rebuilt', 'refuseJSON', 'nodeEquals', 'RECEIVER', ...OBJECT_MEMBER_VALUES, ...triviaInnerImports(config), 'describeValue', 'restItems', ...blankArmImports(nodeMap), ...spelledReadImports(nodeMap), ...(usesElementWrap ? ['toElement'] : []), ...storageCoercionImports];
 		const utilsImportAt = lines.length;
 		lines.push(utilsImportLine(utilsImports));
@@ -4261,10 +4270,16 @@ export class FactoryEmitter implements CodegenEmitter<string> {
 		this.#preambleLines = lines;
 		this.#utilsImportAt = utilsImportAt;
 		this.#utilsImports = utilsImports;
+		this.#optionSlots = { at: optionSlotsAt, names: optionSlots };
 		this.#shared = { from: sharedFrom, to: sharedFrom + shared.length, names: sharedNames(shared) };
 	}
 
 	emitLeaf(node: AssembledPattern | AssembledKeyword | AssembledPunctuation | AssembledEnum | AssembledAlias<AssembledPattern | AssembledKeyword | AssembledPunctuation | AssembledEnum>): void {
+		const constant = factory.constant(node, this.#ctx.nodeMap, this.#kindEntries);
+		if (constant !== undefined) {
+			this.#constants.set(node.rawFactoryName!, constant);
+			return;
+		}
 		for (const { backend, output } of this.#backends) factory.leaf(backend, output, node, this.#ctx, this.#leafReConsts, this.#kindEntries);
 	}
 
@@ -4359,6 +4374,10 @@ export class FactoryEmitter implements CodegenEmitter<string> {
 		return this.#module('objects', this.#output);
 	}
 
+	finalizeViews(): string {
+		return this.#module('objectViews', []);
+	}
+
 	finalizeRecords(): string {
 		return this.#module('records', this.#records);
 	}
@@ -4372,28 +4391,35 @@ export class FactoryEmitter implements CodegenEmitter<string> {
 	}
 
 	finalizeData(): string {
-		return this.#module('data', this.#data.lines());
+		return this.#module('data', [...this.#constants.values(), ...this.#data.lines()]);
+	}
+
+	finalizeWith(): string {
+		return [GENERATED_HEADER, '', "import { callSetter, type WithMembers } from '@semmetree/common/utils';", '', ...this.#objectViews.setterFunctionLines(), ''].join('\n');
 	}
 
 	finalizeDispatch(objects: string): string {
 		const builders = [...objects.matchAll(/^export (function|const) (build\w+)/gm)];
-		const dispatched = new Map(builders.map(([, form, name]) => [name!, form === 'function']));
+		const stray = builders.filter(([, form]) => form === 'const').map(([, , name]) => name!);
+		if (stray.length > 0) throw new Error(`objects/build.ts declares ${stray.join(', ')}, a builder constant factories/data.ts does not hold`);
+		const dispatched = [...new Set(builders.map(([, , name]) => name!))];
 		const recorded = new Set([...this.#records.join('\n').matchAll(/^export function (build\w+)/gm)].map(([, name]) => name!));
-		const unrecorded = [...dispatched].filter(([name, isFunction]) => isFunction && !recorded.has(name)).map(([name]) => name);
+		const unrecorded = dispatched.filter((name) => !recorded.has(name));
 		if (unrecorded.length > 0) throw new Error(`arena storage has no builder for ${unrecorded.join(', ')}`);
 		const placers = [...this.#placers().values()];
 		const lines = [
 			GENERATED_HEADER,
 			'',
-			"import * as O from './objects.js';",
-			`import { ${['dispatched', 'recordBuilders', ...['hasLeading', 'withSidesOf'].filter((helper) => placers.some((placer) => placer.includes(`${helper}(`)))].join(', ')} } from '@sittir/common/utils';`,
+			"import type * as O from '../objects/build.js';",
+			`import { ${['dispatched', 'engineBuilders', ...['hasLeading', 'withSidesOf'].filter((helper) => placers.some((placer) => placer.includes(`${helper}(`)))].join(', ')} } from '@semmetree/common/utils';`,
 			...(placers.length === 0 ? [] : ["import { TSKindId } from '../kinds.js';"]),
 			'',
-			"export * from './objects.js';",
+			"export type * from '../objects/build.js';",
+			`export { ${[...this.#shared.names, ...this.#constants.keys()].join(', ')} } from './data.js';`,
 			'',
-			'const records = recordBuilders<typeof O>;',
+			'const builders = engineBuilders<typeof O>;',
 			'',
-			...[...dispatched].map(([name, isFunction]) => (isFunction ? `export const ${name} = /* @__PURE__ */ dispatched(() => records()?.${name} ?? O.${name});` : `export const ${name} = O.${name};`)),
+			...dispatched.map((name) => `export const ${name} = /* @__PURE__ */ dispatched(() => builders().${name});`),
 			'',
 			...placers.flatMap((placer) => [placer, ''])
 		];
@@ -4408,7 +4434,7 @@ export class FactoryEmitter implements CodegenEmitter<string> {
 			'',
 			"import * as C from './coerce.js';",
 			"import * as F from './raw.js';",
-			"import { counted } from '@sittir/common/utils';",
+			"import { counted } from '@semmetree/common/utils';",
 			...(lines.some((line) => line.includes('TSKindId.')) ? ["import { TSKindId } from '../kinds.js';"] : []),
 			'',
 			...lines,
@@ -4421,27 +4447,35 @@ export class FactoryEmitter implements CodegenEmitter<string> {
 	}
 
 	#sharedImportLines(module: Exclude<BuilderModule, 'data'>): string[] {
-		if (this.#shared.names.length === 0) return [];
+		const data = `'${FACTORIES_FROM[module]}/data.js'`;
+		const constants = module === 'objects' || module === 'records' ? [...this.#constants.keys()] : [];
 		const names = `{ ${this.#shared.names.join(', ')} }`;
-		return [`import ${names} from './data.js';`, ...(module === 'objects' ? [`export ${names};`] : [])];
+		return [
+			...(constants.length === 0 ? [] : [`import { ${constants.join(', ')} } from ${data};`, `export { ${constants.join(', ')} };`]),
+			...(this.#shared.names.length === 0 ? [] : [`import ${names} from ${data};`, ...(module === 'objects' ? [`export ${names};`] : [])])
+		];
 	}
 
 	#module(module: BuilderModule, output: readonly string[]): string {
 		const lines = [...this.#preambleLines];
+		const { at, names } = this.#optionSlots;
+		if (names.length > 0) lines[at] = optionSlotsImportLine(names, FACTORIES_FROM[module]);
 		const placers = this.#placers();
 		if (module !== 'data') lines.splice(this.#shared.from, this.#shared.to - this.#shared.from, ...this.#sharedImportLines(module));
 		const utils = [...this.#utilsImports, ...(MODULE_UTILS[module] ?? [])];
-		lines.splice(this.#utilsImportAt, 1, utilsImportLine(utils), ...MODULE_IMPORTS[module], ...(module === 'setters' ? childBuilderImports(output, placers) : []));
+		const setterFunctions = module === 'objectViews' ? this.#objectViews.setterFunctionNames() : [];
+		const built = module === 'objects' ? this.#objectViews.builtViewNames() : [];
+		lines.splice(this.#utilsImportAt, 1, utilsImportLine(utils), ...MODULE_IMPORTS[module], ...(built.length === 0 ? [] : [`import { ${built.join(', ')} } from './views.js';`]), ...(setterFunctions.length === 0 ? [] : [`import { ${setterFunctions.join(', ')} } from '../factories/with.js';`]), ...(module === 'setters' ? childBuilderImports(output, placers) : []));
 		for (const source of output) {
 			lines.push(source);
 			lines.push('');
 		}
 		if (module === 'objects' || module === 'records') lines.push(...emitFluentKindMap(buildFluentKindEntries(this.#ctx.nodeMap, this.#kindEntries)), '');
-		if (module === 'objects') lines.push(...this.#objectViews.lines(viewedKinds(this.#ctx, this.#kindEntries, this.#objectViews)), '');
+		if (module === 'objectViews') lines.push(...this.#objectViews.lines(viewedKinds(this.#ctx, this.#kindEntries, this.#objectViews)), '');
 		if (module === 'records') lines.push(...this.#views.tableLines(), '');
 		if (module === 'setters') lines.push(...this.#views.withNodeLines(), '');
 		if (module === 'drafts') lines.push(...this.#draftKinds.lines(this.#kindEntries), ...triviaInteriorLines(viewedKinds(this.#ctx, this.#kindEntries, this.#objectViews), this.#ctx), ...refusedCommentsLines(this.#ctx.commentSides ?? new Map(), new Set([...whitespaceTriviaKinds(this.#ctx.nodeMap), ...depthTriviaKinds(this.#ctx.nodeMap)]), this.#kindEntries));
-		return pruneUnusedImports(lines, ['T', 'TSKindId', 'kindIdFromName', 'Delimiter', 'DelimitedSpec', 'D', 'R', 'stageLeaf', 'stageNode', ...SITTIR_TYPES_IMPORT_CANDIDATES, ...OBJECT_MEMBER_TYPES, ...RECORD_VIEW_TYPES, ...utils, ...optionSlotNames(this.#ctx.nodeMap, this.#kindEntries), ...this.#shared.names.map(importLocalName)]).join('\n');
+		return pruneUnusedImports(lines, ['T', 'TSKindId', 'kindIdFromName', 'Delimiter', 'DelimitedSpec', 'D', 'R', 'stageLeaf', 'stageNode', ...SMTREE_TYPES_IMPORT_CANDIDATES, ...OBJECT_MEMBER_TYPES, ...RECORD_VIEW_TYPES, ...utils, ...optionSlotNames(this.#ctx.nodeMap, this.#kindEntries), ...this.#shared.names.map(importLocalName)]).join('\n');
 	}
 
 }
@@ -4453,4 +4487,4 @@ function objectMembersOf(typeName: string): string {
 const OBJECT_MEMBER_VALUES = ['HANDLE', 'SELF', 'TREE', 'INPUT', 'ERROR_KIND_ID', 'startOf', 'placeSlot', 'callSetter', 'objectSlot', 'objectSlots', 'objectList', 'ownedList', 'listLength', 'listSeparatorOf', 'listOption', 'readInterior', 'receiverOf', 'applySetter', 'fillsSlot', 'refuseLoneDelimiter', 'refuseSeparator', 'refuseSetting', 'storedSlotRead', 'triviaLeading', 'triviaTrailing', 'triviaWith', 'handleUpdate', 'handleWithEdits', 'objectRender', 'objectEngine', 'objectQuery', 'objectDispose', 'showPosition', 'leafView', 'interiorLeafView', 'errorView', 'handleToString', 'handleSave', 'renderText', 'leafLiteral'];
 const OBJECT_MEMBER_TYPES = ['Held', 'Received', 'EngineHandle', 'ListViewWrapper', 'NodeData', 'ObjectLink', 'WithMembers'];
 
-const SITTIR_TYPES_IMPORT_CANDIDATES = ['Admit', 'BareArray', 'BareNodesAt', 'LeafLiteral', ...LIST_ROW_TYPES, 'AnyUntypedNode', 'ConfigOf', 'LooseValue', 'NonEmptyArray', 'TwoOrMoreArray', 'NumberBeside', 'NumericConfig', 'NumericLiteral', 'OmitEach', 'RefuseUndeclared', 'RefusingArgument', 'RefusingConfig', 'SupertypeSurface', 'FoldBuilt', 'WidenSlots', 'RefusedWordsAt'];
+const SMTREE_TYPES_IMPORT_CANDIDATES = ['Admit', 'BareArray', 'BareNodesAt', 'LeafLiteral', ...LIST_ROW_TYPES, 'AnyUntypedNode', 'ConfigOf', 'LooseValue', 'NonEmptyArray', 'TwoOrMoreArray', 'NumberBeside', 'NumericConfig', 'NumericLiteral', 'OmitEach', 'RefuseUndeclared', 'RefusingArgument', 'RefusingConfig', 'SupertypeSurface', 'FoldBuilt', 'WidenSlots', 'RefusedWordsAt'];

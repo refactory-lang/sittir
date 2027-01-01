@@ -1,14 +1,14 @@
 /**
  * Unified validation report — combines Task 13's per-grammar static grammar
- * diagnostics (`packages/<grammar>/.sittir/grammar-diagnostics.json`) with the
+ * diagnostics (`packages/<grammar>/.smtree/grammar-diagnostics.json`) with the
  * (previously stdout-only, capped) validator failure lists into a single
  * persisted, structured, unbounded JSON artifact.
  */
 
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
-import type { Diagnostic } from '@sittir/model/diagnostics';
-import { stableGrammars } from '@sittir/codegen/grammars';
+import type { Diagnostic } from '@semmetree/model/diagnostics';
+import { stableGrammars } from '@semmetree/codegen/grammars';
 import { load } from '../codegen-surface.ts';
 
 const { printRecordLines } = await load('recordLines');
@@ -16,7 +16,7 @@ const { printRecordLines } = await load('recordLines');
 export type DiagnosticEntryBase = Pick<Diagnostic, 'code' | 'severity' | 'message'>;
 
 /**
- * A row of `.sittir/grammar-diagnostics.json`, whose other fields are preserved
+ * A row of `.smtree/grammar-diagnostics.json`, whose other fields are preserved
  * as written. `location` is added by the caller from `ownerKind` and `slotName`.
  */
 export interface GrammarDiagnosticEntry extends DiagnosticEntryBase, Partial<Pick<Diagnostic, 'canProceed' | 'proposal'>> {

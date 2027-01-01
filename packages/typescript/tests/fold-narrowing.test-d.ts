@@ -3,12 +3,12 @@
  * folds: a slot reads as the node its input builds, whatever form the input
  * takes.
  *
- * Compile-time only: `pnpm --filter @sittir/typescript type-check`.
+ * Compile-time only: `pnpm --filter @semmetree/typescript type-check`.
  */
 
 import typescript from '../src/index.ts';
 import type * as T from '../src/types.ts';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 
 const ts = await createEngine(typescript);
 const tsStrict = await createEngine(typescript, { api: 'strict' });

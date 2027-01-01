@@ -4,8 +4,8 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { createEngine } from '@sittir/common';
-import python from '@sittir/python';
+import { createEngine } from '@semmetree/common';
+import python from '@semmetree/python';
 import {
 	loadFixtureSource,
 	loadFormatCorpusEntries,

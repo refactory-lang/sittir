@@ -4,7 +4,7 @@
  * the kind's affixes, a built node is not text, and the strict builder namespace holds
  * the same builder.
  *
- * Compile-time only: `pnpm --filter @sittir/rust type-check`.
+ * Compile-time only: `pnpm --filter @semmetree/rust type-check`.
  */
 
 import { ir } from '../src/ir.ts';

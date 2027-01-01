@@ -1,7 +1,7 @@
 {
-	"name": "@sittir/model",
+	"name": "@semmetree/model",
 	"version": "0.1.0",
-	"description": "The model facts sittir's codegen shares with its runtime",
+	"description": "The model facts semmetree's codegen shares with its runtime",
 	"license": "MIT",
 	"repository": {
 		"type": "git",
@@ -259,7 +259,7 @@
 		"type-check": "tsrs --noEmit"
 	},
 	"dependencies": {
-		"@sittir/types": "workspace:*"
+		"@semmetree/types": "workspace:*"
 	},
 	"publishConfig": {
 		"exports": {

@@ -1,7 +1,7 @@
 // Usage: node arena.mts <grammar> <reads.jsonl> <cells.tsv> <source list>
 //        node arena.mts <grammar> <reads.jsonl> <cells.tsv> <source list> --one <candidate>
 // Each candidate's whole-arena words, read by read, from the census's per-read
-// words (SITTIR_CENSUS_READS) and its cells (SITTIR_CENSUS_LEAVES), with the
+// words (SMTREE_CENSUS_READS) and its cells (SMTREE_CENSUS_LEAVES), with the
 // navigation the brief's § 5 removes taken out of every candidate but the
 // control:
 // - a leaf's row: the cell names its text instead;

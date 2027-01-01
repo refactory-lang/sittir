@@ -1,17 +1,17 @@
-import { EOF, FIELD, PATTERN, STRING, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
-import { sym } from '@sittir/model/rule';
-import type { AliasRule, FieldRule, Rule, StringRule, SymbolRule, TokenRule } from '@sittir/model/rule';
+import { EOF, FIELD, PATTERN, STRING, SYMBOL } from '@semmetree/model/rule-types'; // @rule-type-consts
+import { sym } from '@semmetree/model/rule';
+import type { AliasRule, FieldRule, Rule, StringRule, SymbolRule, TokenRule } from '@semmetree/model/rule';
 import { structuralBuilder } from './builders.ts';
 import type { RawGrammar, EvaluatedGrammar, EvaluationStages, StageEvaluation } from '../compiler/types.ts';
 import { canonicalGrammar } from '../compiler/canonical-rules.ts';
 import { precedenceEntryOf, ruleKey, ruleListEntryOf, ruleOf, type PrecedenceEntry, type RuleListEntry } from './rule-patterns.ts';
-import { isRecord } from '@sittir/model/rule-patterns';
+import { isRecord } from '@semmetree/model/rule-patterns';
 import { baseRulesOf } from './shared.ts';
 import { wireWithoutConfig, type WiredOpts } from './wire/wire.ts';
 import { ownRecordsOf } from './layer.ts';
 import { layerRecordOf, mergedRecords, synthesizedOf, type LayerRecords, type StageBases, type SynthesizedRules } from './layer-record.ts';
 import { pathToFileURL } from 'node:url';
-import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
+import type { GrammarDiagnostic } from '@semmetree/model/diagnostics';
 import { sha256File } from '../util/content-hash.ts';
 import type { GrammarResult } from './enrich.ts';
 import type { ProjectedGrammar } from './verbs/effects.ts';

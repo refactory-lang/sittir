@@ -1,7 +1,7 @@
 import { join } from 'node:path';
 import { build } from 'esbuild';
 import { describe, expect, it } from 'vitest';
-import { REPO_ROOT } from '@sittir/codegen/grammars';
+import { REPO_ROOT } from '@semmetree/codegen/grammars';
 
 const bundled = async (entry: string): Promise<string> => {
 	const { outputFiles } = await build({
@@ -19,8 +19,8 @@ const bundled = async (entry: string): Promise<string> => {
 
 describe.each(['python', 'typescript', 'rust', 'java', 'go'])('the generated %s reader, as the built package ships it', (grammar) => {
 	const module = JSON.stringify(join(REPO_ROOT, 'packages', grammar, 'dist/portable/project.js'));
-	const wrap = JSON.stringify(join(REPO_ROOT, 'packages', grammar, 'dist/wrap.js'));
-	const beside = `import { nativeSlots } from ${wrap};\nexport { nativeSlots };\n`;
+	const objects = JSON.stringify(join(REPO_ROOT, 'packages', grammar, 'dist/objects/read.js'));
+	const beside = `import { nativeSlot } from ${objects};\nexport { nativeSlot };\n`;
 
 	it('adds nothing to a bundle that never calls project', async () => {
 		const without = await bundled(beside);

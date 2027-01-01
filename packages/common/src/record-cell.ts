@@ -1,4 +1,4 @@
-import type { ByteSpan } from '@sittir/types';
+import type { ByteSpan } from '@semmetree/types';
 import type { ReplacedRow } from './base-slice.ts';
 import { BLANK_KIND_ID } from './blank-arm.ts';
 import { ERROR_KIND_ID } from './error-kind.ts';

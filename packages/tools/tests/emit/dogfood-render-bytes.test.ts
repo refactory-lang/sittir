@@ -1,14 +1,14 @@
 import { afterAll, describe, expect, it, vi } from 'vitest';
-import type { AnyUntypedNode } from '@sittir/types';
-import type { TypescriptAPI } from '@sittir/typescript';
+import type { AnyUntypedNode } from '@semmetree/types';
+import type { TypescriptAPI } from '@semmetree/typescript';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 import { GENERATED_REBUILDS } from '../../src/emit/dogfood-targets.ts';
 import { languageByName } from '../../src/languages.ts';
 import { releaseTrackedEngines } from '../helpers/track-engines.ts';
 
-vi.mock('@sittir/common', async (importOriginal) => (await import('../helpers/track-engines.ts')).trackingEngines(await importOriginal<typeof import('@sittir/common')>()));
+vi.mock('@semmetree/common', async (importOriginal) => (await import('../helpers/track-engines.ts')).trackingEngines(await importOriginal<typeof import('@semmetree/common')>()));
 afterAll(releaseTrackedEngines);
 
 const ROOT = fileURLToPath(new URL('../../../../', import.meta.url));
@@ -36,7 +36,7 @@ describe('dogfood rebuild render bytes', () => {
 // untouched tree folds to the root's coordinate at either depth and renders
 // the source byte for byte.
 const READ_CASES = [
-	['rust', 'rust/crates/sittir-core/src/render.rs'],
+	['rust', 'rust/crates/semmetree-core/src/render.rs'],
 	['typescript', 'packages/common/src/node-data.ts'],
 	['python', 'tests/format-roundtrip/fixtures/python-4space.py']
 ] as const;

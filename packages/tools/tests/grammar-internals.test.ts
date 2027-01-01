@@ -1,9 +1,9 @@
 import { describe, expect, it, vi } from 'vitest';
-import { createEngine } from '@sittir/common';
-import { stableGrammars } from '@sittir/codegen/grammars';
+import { createEngine } from '@semmetree/common';
+import { stableGrammars } from '@semmetree/codegen/grammars';
 import { grammarModulePath, importGrammarModule, requireGrammarModule } from '../src/grammar-internals.ts';
 import { languageByName } from '../src/languages.ts';
-import { loadBuilders, loadCoercers, readNativeTree } from '../src/validate/common.ts';
+import { loadBuilders, loadCoercers, readNativeTree, readNodeOf } from '../src/validate/common.ts';
 
 const sources: Readonly<Record<string, string>> = {
 	rust: 'fn main() {}\n',
@@ -49,14 +49,14 @@ describe.each(stableGrammars())('%s grammar internals', (grammar) => {
 		if (source === undefined) throw new Error(`Missing fixture for ${grammar}`);
 		const engine = await createEngine(await languageByName(grammar));
 		try {
-			const [types, factories, coercers, wrap] = await Promise.all([
+			const [types, factories, coercers, read] = await Promise.all([
 				requireGrammarModule(grammar, 'types.ts'),
 				loadBuilders(grammar),
 				loadCoercers(grammar),
-				requireGrammarModule(grammar, 'wrap.ts')
+				readNodeOf(grammar)
 			]);
 			const parsed = readNativeTree(engine, source);
-			const wrapped = wrap.wrapNode(parsed.root, parsed.tree);
+			const wrapped = read(parsed.tree);
 			if (!engine.isNode(wrapped)) throw new Error(`Invalid wrapped root for ${grammar}`);
 			if (typeof wrapped.$type !== 'number') throw new Error(`Non-numeric root kind for ${grammar}`);
 			const kind = types.KIND_NAMES.get(wrapped.$type);
@@ -66,7 +66,7 @@ describe.each(stableGrammars())('%s grammar internals', (grammar) => {
 			expect(factories[kind]).toBeTypeOf('function');
 			expect(coercers[kind]).toBeTypeOf('function');
 			expect(engine.render(wrapped).toString()).toBe(source);
-			expect(wrap.wrapNode(parsed.tree.read!(0), parsed.tree)).toMatchObject({ $type: wrapped.$type });
+			expect(read(parsed.tree)).toMatchObject({ $type: wrapped.$type });
 		} finally {
 			engine.dispose();
 		}

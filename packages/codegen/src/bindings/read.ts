@@ -12,7 +12,7 @@ import type { Declared, FeatureIndex } from './vocabulary.ts';
 import type { RebuildFileInput, RebuiltFileItem } from './pinned-rebuild.ts';
 import type { EmitModule, EmitOutput, EmitRequest } from '../emitters/inputs/index.ts';
 
-export const PINNED_READER_MARKER = '\u0000sittir-pinned-reader\u0000';
+export const PINNED_READER_MARKER = '\u0000semmetree-pinned-reader\u0000';
 
 export const pinnedLine = (message: unknown): string => `${JSON.stringify(message).replace(/[\u2028\u2029]/g, (separator) => `\\u${separator.charCodeAt(0).toString(16)}`)}\n`;
 

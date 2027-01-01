@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import type { Engine } from '@sittir/types';
+import type { Engine } from '@semmetree/types';
 import python, { type PythonAPI } from '../../python/src/index.ts';
 import rust, { type RustAPI } from '../../rust/src/index.ts';
 import { DraftNode, type DraftSession, type DraftData } from '../src/draft.ts';
@@ -124,6 +124,20 @@ describe.each(storages)("a callback's builders, in %s storage", (nodeStorage) =>
 		expect(String(inside)).toBe('n: N');
 		expect(dataOf(slot(parameter, '_name'))).toEqual({ form: 'leaf', kind: kinds.Identifier, text: 'x' });
 		expect(dataOf(slot(parameter, '_type'))).toMatchObject({ text: 'T' });
+	});
+
+	it('build an ordinary comment for engine.trivia when a getter of a config calls it', () => {
+		const { build } = draftOf(engine);
+		let inside: unknown;
+		build.parameter({
+			get name() {
+				inside = engine.trivia.comment!('// c');
+				return 'x';
+			},
+			type: 'T'
+		});
+		expect(inside).not.toBeInstanceOf(DraftNode);
+		expect(String(inside).trim()).toBe('// c');
 	});
 
 	it('build an ordinary node for engine.build when the iterator of a list they spread calls it', () => {
@@ -268,6 +282,6 @@ it("a draft builder refuses an engine that is disposed, and one no callback's bu
 	const { build } = draftOf(engine);
 	engine.dispose();
 	expect(() => build.block()).toThrow('engine disposed; build with a live engine');
-	const { buildBlock } = (await import('../../rust/src/factories/draft.ts')) as { buildBlock: () => unknown };
+	const { buildBlock } = (await import('../../rust/src/draft/build.ts')) as { buildBlock: () => unknown };
 	expect(() => buildBlock()).toThrow("a draft builder runs only for a callback's build");
 });

@@ -1,11 +1,10 @@
 import { hexFloatValue, holdsDecimal, holdsHexFloat, integerValue } from '../number.ts';
-import type { ErrorRegion, NodeTrivia, PortableCarried, PortableCarry, UnitSidesWire } from '@sittir/types';
+import type { ErrorRegion, NodeTrivia, PortableCarried, PortableCarry, UnitSidesWire } from '@semmetree/types';
 import { coordinateOf, nodeText, parseErrorsOf, sidesOf, unitSidesOf } from '../node-data.ts';
 import { arenaRefOf } from '../built-ref.ts';
 import { TRIVIA_SIDES } from '../trivia.ts';
 import { isErrorNode } from '../utils.ts';
 import { slotTablesOf, storedSlotRead } from '../stored-slot.ts';
-import { isRecordPosition } from '../handle.ts';
 import { slotItems } from '../record-view.ts';
 import { asList, Carrying, hasKind, isNode, NO_KIND, presentItems, valueKind, valueText, type ReadNode } from './slot-values.ts';
 
@@ -17,9 +16,6 @@ export const storedValues = (node: object, accessor: string, storage: string): r
 };
 
 export const presentValue = (value: unknown): unknown => (value === null || (Array.isArray(value) && value.length === 0) ? undefined : value);
-
-export const storedRead = (node: object, native: (this: object) => unknown, accessor: string, storage: string): unknown =>
-	isRecordPosition(node) ? native.call(node) : storedSlotRead(node, accessor, storage);
 
 const firstText = (value: unknown): string | undefined => valueText(presentItems(value)[0], () => undefined);
 

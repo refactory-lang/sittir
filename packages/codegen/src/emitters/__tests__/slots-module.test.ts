@@ -1,4 +1,4 @@
-import type { LanguageSlots } from '@sittir/types';
+import type { LanguageSlots } from '@semmetree/types';
 import { stripTypeScriptTypes } from 'node:module';
 import { describe, expect, it } from 'vitest';
 import type { QuerySlotInput } from '../inputs/utils.ts';

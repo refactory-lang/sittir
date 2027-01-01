@@ -2,10 +2,10 @@
 // query's condition counts it, the places after it come after it, and it has
 // no text and is no node, so no test of an item holds on it.
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
-import { sharedEngine } from '@sittir/common/testing';
-import type { GrammarName } from '@sittir/model/grammars';
-import type { QueryPlan } from '@sittir/types';
+import { createEngine } from '@semmetree/common';
+import { sharedEngine } from '@semmetree/common/testing';
+import type { GrammarName } from '@semmetree/model/grammars';
+import type { QueryPlan } from '@semmetree/types';
 import { routeReadOf } from '../../common/src/record-view.ts';
 import { nodeAddressOf, treeOf } from '../../common/src/utils.ts';
 import { conditionReads, readRowsOf } from '../../common/tests/support/probed.ts';

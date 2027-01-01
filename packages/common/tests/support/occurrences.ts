@@ -1,7 +1,7 @@
-import type { LanguageSlots } from '@sittir/types';
+import type { LanguageSlots } from '@semmetree/types';
 import { slotItems } from '../../src/record-view.ts';
 import { spanOf } from '../../src/utils.ts';
-import { slotRowsOf } from '@sittir/model/slot-rows';
+import { slotRowsOf } from '@semmetree/model/slot-rows';
 
 /** One expected occurrence: where its accessors reach it, its kind, and what it spells. */
 export interface Occurrence {

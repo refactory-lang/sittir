@@ -1,4 +1,4 @@
-import type { AnyUntypedNode, ByteSpan, CommitScope, NodeCoordinate, UnitSidesWire } from '@sittir/types';
+import type { AnyUntypedNode, ByteSpan, CommitScope, NodeCoordinate, UnitSidesWire } from '@semmetree/types';
 import { closes, runWithin, type OpenScope } from './commit-scope.ts';
 import { ListChange, type DraftPlace } from './draft-list.ts';
 import { admitChild, type EngineHandle, type TreeEngineHandle } from './engine-scope.ts';

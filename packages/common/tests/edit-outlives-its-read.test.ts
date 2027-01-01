@@ -2,7 +2,7 @@
 // gone and other files were read where that lay, whichever way it was edited and
 // also while another file of the same text is still open.
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 import { snapshotOf } from '../src/utils.ts';
 import rust from '../../rust/src/index.ts';
 

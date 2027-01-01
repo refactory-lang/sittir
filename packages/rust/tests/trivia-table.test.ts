@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
-import { sidesOf, snapshotOf } from '@sittir/common/utils';
+import { createEngine } from '@semmetree/common';
+import { sidesOf, snapshotOf } from '@semmetree/common/utils';
 import rust from '../src/index.ts';
 
 const engine = await createEngine(rust);

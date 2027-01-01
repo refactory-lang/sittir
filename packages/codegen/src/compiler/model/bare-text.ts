@@ -1,4 +1,4 @@
-import type { TextKindCheck } from '@sittir/model/from';
+import type { TextKindCheck } from '@semmetree/model/from';
 import type { NodeMap } from '../types.ts';
 import { emitShapeFailure } from '../diagnostics/emit-diagnostics.ts';
 import { matchesWordShape } from '../../util/word-matcher.ts';

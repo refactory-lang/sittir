@@ -3,7 +3,7 @@ import { assertNever } from '../polymorph-variant.ts';
 import { emitShapeFailure, emitShapeFailures, type EmitShapeFailure } from '../compiler/diagnostics/emit-diagnostics.ts';
 import { isParserHiddenKind } from '../dsl/symbol-table.ts';
 import type { AssembledAlias, AssembledNonterminal, AssembledNode } from '../compiler/model/node-map.ts';
-import type { ModelType } from '@sittir/model/node-model-members';
+import type { ModelType } from '@semmetree/model/node-model-members';
 import {
 	AbstractAssembledCompound, AssembledLexedPattern,
 	AssembledSupertypeEnvelope,
@@ -18,7 +18,7 @@ import {
 	storageNodeOf,	storageTargetOf
 } from '../compiler/model/node-map.ts';
 import { findKindEntry, type KindEnumEntry } from '../compiler/model/kind-discriminant.ts';
-import { DEDENT_TEXT, INDENT_TEXT } from '@sittir/model/spacing';
+import { DEDENT_TEXT, INDENT_TEXT } from '@semmetree/model/spacing';
 import { foldedTokens, kindConstants } from './kind-id-rust.ts';
 import { fieldConstName } from './field-id-rust.ts';
 import { queryRoutesOf } from './client-utils.ts';
@@ -30,7 +30,7 @@ import { interiorOf } from '../compiler/model/interior.ts';
 import { ruleListParts } from '../dsl/rule-patterns.ts';
 import type { RustArgumentInput } from './inputs/render-module.ts';
 import { rustArg } from './rust-arguments.ts';
-import { STRING, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
+import { STRING, SYMBOL } from '@semmetree/model/rule-types'; // @rule-type-consts
 
 import { DECIDED_STAMP, type NodeSlotShape } from './render-module.ts';
 import { slotKindNames } from '../compiler/model/slot-kinds.ts';

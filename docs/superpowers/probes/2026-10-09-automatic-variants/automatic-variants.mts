@@ -42,7 +42,7 @@ for (const g of ['rust', 'typescript', 'python', 'scm', 'regex']) {
 	const nodeMap = assemble(AssembleCtx.from(normalizeGrammar(link(raw, undefined)), ids));
 	hydrateSlotRefs(nodeMap, { inline: new Set(raw.inline) });
 	const { ir } = (await import(`${root}/packages/${g}/src/ir.ts`)) as { ir: Record<string, unknown> };
-	const sittir = readFileSync(`${root}/packages/${g}/grammar.sittir.ts`, 'utf8');
+	const semmetree = readFileSync(`${root}/packages/${g}/grammar.smtree.ts`, 'utf8');
 	const nodeOf = (name: string) => nodeMap.nodes.get(name) ?? nodeMap.nodes.get(`_${name}`);
 	const flatKeyOf = (name: string): string | undefined => {
 		const node = nodeOf(name);
@@ -50,7 +50,7 @@ for (const g of ['rust', 'typescript', 'python', 'scm', 'regex']) {
 		return key in ir ? key : undefined;
 	};
 	const authoredSite = (owner: string): string =>
-		new RegExp(`(^|[\\s{,'"])${owner}['"]?\\s*:`, 'm').test(sittir) ? 'grammar.sittir.ts (rule has an entry)' : 'upstream rule (needs a patches: entry)';
+		new RegExp(`(^|[\\s{,'"])${owner}['"]?\\s*:`, 'm').test(semmetree) ? 'grammar.smtree.ts (rule has an entry)' : 'upstream rule (needs a patches: entry)';
 	const labels = [...record.keys].map(parseKey);
 	const g1 = labels.filter((l) => record.supertypeOwners.has(l.owner));
 	const g2 = labels.filter((l) => !record.supertypeOwners.has(l.owner));
@@ -100,7 +100,7 @@ for (const g of ['rust', 'typescript', 'python', 'scm', 'regex']) {
 		}
 		if (minted > 0 && minted < node.variantSubtypes.length) provenance.push(`| ${kind} (mixed: ${minted} minted, ${authored} authored, of ${node.variantSubtypes.length}) | | | | |`);
 	}
-	const grammarJson = JSON.parse(readFileSync(`${root}/packages/${g}/.sittir/src/grammar.json`, 'utf8')) as { rules: Record<string, unknown> };
+	const grammarJson = JSON.parse(readFileSync(`${root}/packages/${g}/.smtree/src/grammar.json`, 'utf8')) as { rules: Record<string, unknown> };
 	const bindingsText = ['bindings.scm', 'bindings.seed.scm'].map((f) => `${root}/packages/${g}/${f}`).filter(existsSync).map((f) => readFileSync(f, 'utf8')).join('\n');
 	const namedKinds = [...new Set(g2.filter((l) => l.refKind !== 'literal' && l.variant !== '' && l.ref === polymorphVisibleName(l.owner, l.variant)).map((l) => l.ref))];
 	const parserNamed = namedKinds.filter((k) => k in grammarJson.rules);

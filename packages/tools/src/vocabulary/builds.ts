@@ -1,11 +1,11 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { compositionOf, composedFeatures, portableAmong, type VocabularySource, byCodepoint } from '@sittir/codegen/bindings';
-import { allGrammars, grammarPackageDir, sittirDirOf } from '@sittir/codegen/grammars';
-import { type GrammarName, PORTABLE_READ_TABLE_FILE, PORTABLE_TABLE_FILE } from '@sittir/model/grammars';
-import type { PortableReadTable } from '@sittir/model/portable-read-table';
-import { emptyListsKeptApart, type PortableBuildTable } from '@sittir/model/portable-table';
+import { compositionOf, composedFeatures, portableAmong, type VocabularySource, byCodepoint } from '@semmetree/codegen/bindings';
+import { allGrammars, grammarPackageDir, semmetreeDirOf } from '@semmetree/codegen/grammars';
+import { type GrammarName, PORTABLE_READ_TABLE_FILE, PORTABLE_TABLE_FILE } from '@semmetree/model/grammars';
+import type { PortableReadTable } from '@semmetree/model/portable-read-table';
+import { emptyListsKeptApart, type PortableBuildTable } from '@semmetree/model/portable-table';
 import { composes, type Plan } from './plan.ts';
 
 export interface LanguagePaths {
@@ -39,7 +39,7 @@ function functionsUnder(tree: object, at: string): (readonly [path: string, held
 	});
 }
 
-const generatedTable = <T>(grammar: GrammarName, file: string): T => JSON.parse(readFileSync(join(sittirDirOf({ dir: grammarPackageDir(grammar) }), file), 'utf8')) as T;
+export const generatedTable = <T>(grammar: GrammarName, file: string): T => JSON.parse(readFileSync(join(semmetreeDirOf({ dir: grammarPackageDir(grammar) }), file), 'utf8')) as T;
 
 function keptApartBy(grammar: GrammarName): ReadonlyMap<string, readonly string[]> {
 	const { paths } = generatedTable<PortableBuildTable>(grammar, PORTABLE_TABLE_FILE);
@@ -56,9 +56,11 @@ async function generated<T>(grammar: GrammarName, module: string): Promise<T> {
 	return (await import(pathToFileURL(join(grammarPackageDir(grammar), 'src', 'portable', module)).href)) as T;
 }
 
+export const portableIn = async (source: VocabularySource): Promise<readonly GrammarName[]> => (await portableAmong(allGrammars())).filter((grammar) => source.compositions.has(compositionOf(grammar)));
+
 export async function languagePaths(source: VocabularySource): Promise<readonly LanguagePaths[]> {
 	const featuresOf = composedFeatures(source);
-	const bound = (await portableAmong(allGrammars())).filter((grammar) => source.compositions.has(compositionOf(grammar)));
+	const bound = await portableIn(source);
 	return Promise.all(
 		bound.map(async (grammar) => {
 			const { portableBuild } = await generated<{ readonly portableBuild: object }>(grammar, 'build.ts');

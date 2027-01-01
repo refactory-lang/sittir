@@ -101,9 +101,9 @@ export function emitNodeTests(builders: B, input: NodeTestsEmitInput, pin: strin
 	const suite = titled(each, '%s construction', construction);
 	const imports = [
 		values('vitest', 'describe', 'it', 'expect'),
-		values('@sittir/common', 'createEngine'),
-		values('@sittir/common/testing', 'sharedEngine'),
-		values('@sittir/common/utils', 'isNode'),
+		values('@semmetree/common', 'createEngine'),
+		values('@semmetree/common/testing', 'sharedEngine'),
+		values('@semmetree/common/utils', 'isNode'),
 		t.importStatement.clauseFrom({ importClause: t.importClause.defaultImport({ identifier: 'language' }), source: str('../src/index.ts') })
 	];
 	const root = t.program({

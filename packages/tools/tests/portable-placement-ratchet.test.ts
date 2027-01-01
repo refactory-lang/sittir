@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { readPortableReadTable } from '@sittir/codegen/grammars';
+import { readPortableReadTable } from '@semmetree/codegen/grammars';
 
 const PLACED_CEILING = {
 	python: { within: 0, up: 0 },

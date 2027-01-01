@@ -2,7 +2,7 @@ import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { evaluateSittirGrammar, writeSittirGrammarPackage } from '../../__tests__/helpers/sittir-grammar.ts';
+import { evaluateSemmetreeGrammar, writeSemmetreeGrammarPackage } from '../../__tests__/helpers/semmetree-grammar.ts';
 import { evaluateForDerivation } from '../../transpile/evaluate-for-derivation.ts';
 import { baseNamesOf, boundNameOf, lead } from '../bind.ts';
 import { match } from '../primitives/narrow.ts';
@@ -11,7 +11,7 @@ import { boundFieldNameOf, effectsForOwners, rewriteInherited, type SegmentEffec
 
 function grammarPackageWith(bindings?: string): { dir: string } {
 	const pkg = mkdtempSync(join(dir, 'pkg-'));
-	writeSittirGrammarPackage(pkg, baseModule, 'bindtest', '', undefined, bindings === undefined ? {} : { bindings });
+	writeSemmetreeGrammarPackage(pkg, baseModule, 'bindtest', '', undefined, bindings === undefined ? {} : { bindings });
 	return { dir: pkg };
 }
 
@@ -185,9 +185,9 @@ describe('baseNamesOf', () => {
 	});
 });
 
-describe('grammar bindings as the layer above grammar.sittir.ts', () => {
+describe('grammar bindings as the layer above grammar.smtree.ts', () => {
 	it('applies its edits and keeps the upstream kind names, its renames being data', async () => {
-		const raw = await evaluateSittirGrammar(baseModule, 'bindtest', '', undefined, BOUND);
+		const raw = await evaluateSemmetreeGrammar(baseModule, 'bindtest', '', undefined, BOUND);
 		expect(Object.keys(raw.rules)).toContain('let_item');
 		expect(Object.keys(raw.rules)).not.toContain('binding');
 		const text = JSON.stringify(raw.rules.let_item);
@@ -202,7 +202,7 @@ describe('grammar bindings as the layer above grammar.sittir.ts', () => {
 
 	it('preserves parser names in each reparse host, priority entry and gated host', async () => {
 		const hosts = `reparseHosts: { hosts: { let_item: '$r', call: '$r' }, priority: ['_item', 'let_item'], gated: ['let_item'] }`;
-		const raw = await evaluateSittirGrammar(baseModule, 'bindtest', hosts, undefined, BOUND);
+		const raw = await evaluateSemmetreeGrammar(baseModule, 'bindtest', hosts, undefined, BOUND);
 		expect(raw.reparseHosts).toEqual({
 			hosts: { let_item: '$r', call: '$r' },
 			priority: ['_item', 'let_item'],
@@ -211,7 +211,7 @@ describe('grammar bindings as the layer above grammar.sittir.ts', () => {
 	}, 120_000);
 
 	it('leaves layer 1, evaluated alone, without the edits of the layer above it', async () => {
-		const raw = await evaluateSittirGrammar(baseModule, 'bindtest', '', undefined, { ...BOUND, layer: 'sittir' });
+		const raw = await evaluateSemmetreeGrammar(baseModule, 'bindtest', '', undefined, { ...BOUND, layer: 'semmetree' });
 		expect(Object.keys(raw.rules)).toContain('let_item');
 		expect(Object.keys(raw.rules)).not.toContain('binding');
 		expect(JSON.stringify(raw.rules.let_item)).toContain('"name":"left"');
@@ -224,8 +224,8 @@ describe('grammar bindings as the layer above grammar.sittir.ts', () => {
 			shared,
 			`export default grammar({ name: 'bindtest', rules: { source_file: $ => repeat(choice($.call, $.array)), call: $ => seq($.identifier, '(', optional(seq($._arg, repeat(seq(',', $._arg)))), ')'), array: $ => seq('[', optional(seq($._arg, repeat(seq(',', $._arg)))), ']'), _arg: $ => choice($.identifier, $.number), number: _ => /[0-9]+/, identifier: _ => /[a-z]+/ } });`
 		);
-		const unbound = await evaluateSittirGrammar(shared, 'bindtest');
-		const bound = await evaluateSittirGrammar(shared, 'bindtest', '', undefined, { bindings: "edits: { call: { '2/0/0': field('first') } }" });
+		const unbound = await evaluateSemmetreeGrammar(shared, 'bindtest');
+		const bound = await evaluateSemmetreeGrammar(shared, 'bindtest', '', undefined, { bindings: "edits: { call: { '2/0/0': field('first') } }" });
 		expect(JSON.stringify(unbound.rules.array)).toContain('"name":"_call_optional1"');
 		expect(JSON.stringify(bound.rules.call)).toContain('"name":"_call_optional1"');
 		expect(JSON.stringify(bound.rules._call_optional1)).toContain('"name":"first"');
@@ -235,7 +235,7 @@ describe('grammar bindings as the layer above grammar.sittir.ts', () => {
 	}, 120_000);
 
 	it('refuses an alias whose target its base already names, as a blocking diagnostic of the layer', async () => {
-		const raw = await evaluateSittirGrammar(baseModule, 'bindtest', '', undefined, { bindings: "edits: { call: { '0/0': alias('type') } }" });
+		const raw = await evaluateSemmetreeGrammar(baseModule, 'bindtest', '', undefined, { bindings: "edits: { call: { '0/0': alias('type') } }" });
 		expect(raw.layerDiagnostics).toContainEqual(
 			expect.objectContaining({ code: 'alias-target-invalid', canProceed: false, ownerKind: 'call', message: expect.stringMatching(/alias 'identifier' → 'type'.*already names/) })
 		);
@@ -243,9 +243,9 @@ describe('grammar bindings as the layer above grammar.sittir.ts', () => {
 
 	it('refuses an alias that flips hiddenness in a layer above the first, and allows both in layer 1', async () => {
 		const flip = "edits: { call: { '0/0': alias('_callee') } }";
-		const above = await evaluateSittirGrammar(baseModule, 'bindtest', '', undefined, { bindings: flip });
+		const above = await evaluateSemmetreeGrammar(baseModule, 'bindtest', '', undefined, { bindings: flip });
 		expect(above.layerDiagnostics).toContainEqual(expect.objectContaining({ code: 'alias-target-invalid', message: expect.stringMatching(/flips hiddenness/) }));
-		const first = await evaluateSittirGrammar(baseModule, 'bindtest', flip);
+		const first = await evaluateSemmetreeGrammar(baseModule, 'bindtest', flip);
 		expect(first.layerDiagnostics ?? []).not.toContainEqual(expect.objectContaining({ code: 'alias-target-invalid' }));
 		expect(JSON.stringify(first.rules.call)).toContain('"value":"_callee"');
 	}, 120_000);
@@ -253,10 +253,10 @@ describe('grammar bindings as the layer above grammar.sittir.ts', () => {
 	it('lets an alias above the first layer change the display of a member a lower layer already shows, and refuses one that shows a member that sat bare', async () => {
 		const shown = "edits: { source_file: { '0/0': alias('item') } }";
 		const display = { bindings: "edits: { source_file: { '0/0': ($) => alias(copy('_item'), $.entry) } }" };
-		const redisplayed = await evaluateSittirGrammar(baseModule, 'bindtest', shown, undefined, display);
+		const redisplayed = await evaluateSemmetreeGrammar(baseModule, 'bindtest', shown, undefined, display);
 		expect(redisplayed.layerDiagnostics ?? []).not.toContainEqual(expect.objectContaining({ code: 'alias-target-invalid' }));
 		expect(JSON.stringify(redisplayed.rules.source_file)).toContain('"value":"entry"');
-		const elided = await evaluateSittirGrammar(baseModule, 'bindtest', '', undefined, display);
+		const elided = await evaluateSemmetreeGrammar(baseModule, 'bindtest', '', undefined, display);
 		expect(elided.layerDiagnostics).toContainEqual(
 			expect.objectContaining({ code: 'alias-target-invalid', ownerKind: 'source_file', message: expect.stringMatching(/alias '_item' → 'entry': flips hiddenness/) })
 		);
@@ -264,14 +264,14 @@ describe('grammar bindings as the layer above grammar.sittir.ts', () => {
 
 	it('records an alias edit as the display its site showed before and the display after, not the source it copies', async () => {
 		const shown = "edits: { source_file: { '0/0': alias('item') } }";
-		const raw = await evaluateSittirGrammar(baseModule, 'bindtest', shown, undefined, { bindings: "edits: { source_file: { '0/0': ($) => alias(copy('_item'), $.entry) } }" });
+		const raw = await evaluateSemmetreeGrammar(baseModule, 'bindtest', shown, undefined, { bindings: "edits: { source_file: { '0/0': ($) => alias(copy('_item'), $.entry) } }" });
 		const aliases = (raw.bindingEffects ?? []).filter((effect) => effect.kind === 'alias');
 		expect(aliases).toContainEqual(expect.objectContaining({ from: 'item', to: 'entry' }));
 		expect(aliases).not.toContainEqual(expect.objectContaining({ from: '_item' }));
 	}, 120_000);
 
 	it('reads a literal shown under an alias in place of a member as a replacement, not an alias edit of the member', async () => {
-		const raw = await evaluateSittirGrammar(baseModule, 'bindtest', '', undefined, { bindings: "edits: { source_file: { '0/0': ($) => alias('main', $.identifier) } }" });
+		const raw = await evaluateSemmetreeGrammar(baseModule, 'bindtest', '', undefined, { bindings: "edits: { source_file: { '0/0': ($) => alias('main', $.identifier) } }" });
 		expect(raw.layerDiagnostics ?? []).not.toContainEqual(expect.objectContaining({ code: 'alias-target-invalid' }));
 		expect(JSON.stringify(raw.rules.source_file)).toContain('"value":"identifier"');
 	}, 120_000);
@@ -283,11 +283,11 @@ describe('grammar bindings as the layer above grammar.sittir.ts', () => {
 			`export default grammar({ name: 'bindtest', rules: { source_file: $ => seq(repeat($._item), $.block), block: $ => seq('{', $._item, '}'), _item: $ => choice($.call, $.identifier), call: $ => seq($.identifier, '(', ')'), identifier: _ => /[a-z]+/ } });`
 		);
 		const shown = "edits: { source_file: { '0/0/0': alias('item') }, block: { 1: alias('item') } }";
-		const folded = await evaluateSittirGrammar(twoSites, 'bindtest', shown, undefined, { bindings: "edits: { block: { 1: alias('entry') } }" });
+		const folded = await evaluateSemmetreeGrammar(twoSites, 'bindtest', shown, undefined, { bindings: "edits: { block: { 1: alias('entry') } }" });
 		expect(folded.layerDiagnostics).toContainEqual(
 			expect.objectContaining({ code: 'hidden-display-fold', canProceed: false, ownerKind: '_item', details: { kind: '_item', displays: ['entry', 'item'] } })
 		);
-		const copied = await evaluateSittirGrammar(twoSites, 'bindtest', shown, undefined, { bindings: "edits: { block: { 1: ($) => alias(copy('_item'), $.entry) } }" });
+		const copied = await evaluateSemmetreeGrammar(twoSites, 'bindtest', shown, undefined, { bindings: "edits: { block: { 1: ($) => alias(copy('_item'), $.entry) } }" });
 		expect(copied.layerDiagnostics ?? []).not.toContainEqual(expect.objectContaining({ code: 'hidden-display-fold' }));
 	}, 120_000);
 
@@ -319,7 +319,7 @@ describe('grammar bindings as the layer above grammar.sittir.ts', () => {
 			resolutions: [set(['let_item', 'call'])],
 			bound: { grammarHash: '', resolutions: [set(['let_item', 'identifier'])] }
 		};
-		const bound = await evaluateSittirGrammar(baseModule, 'bindtest', '', resolutions, BOUND);
+		const bound = await evaluateSemmetreeGrammar(baseModule, 'bindtest', '', resolutions, BOUND);
 		expect(bound.conflicts).toEqual([
 			['let_item', 'call'],
 			['let_item', 'identifier']
@@ -327,7 +327,7 @@ describe('grammar bindings as the layer above grammar.sittir.ts', () => {
 		expect(bound.derivationRecords?.boundResolutions.map((entry) => entry.resolution.symbols)).toEqual([
 			['let_item', 'identifier']
 		]);
-		const unbound = await evaluateSittirGrammar(baseModule, 'bindtest', '', resolutions, { ...BOUND, layer: 'sittir' });
+		const unbound = await evaluateSemmetreeGrammar(baseModule, 'bindtest', '', resolutions, { ...BOUND, layer: 'semmetree' });
 		expect(unbound.conflicts).toEqual([['let_item', 'call']]);
 		expect(unbound.derivationRecords?.boundResolutions).toEqual([]);
 	}, 120_000);
@@ -338,7 +338,7 @@ describe('grammar bindings as the layer above grammar.sittir.ts', () => {
 		_labels: { 'identifier/x:/separator': 'gap/separator' }
 	}`;
 		const bindings = `edits: { let_item: { 1: field('name'), 3: field('terminator') }, call: { '0/0': alias('callee') } }`;
-		const raw = await evaluateSittirGrammar(baseModule, 'bindtest', options, undefined, { bindings, renames: { let_item: 'binding' } });
+		const raw = await evaluateSemmetreeGrammar(baseModule, 'bindtest', options, undefined, { bindings, renames: { let_item: 'binding' } });
 		const block = raw.options as Record<string, Record<string, unknown>>;
 		expect(Object.keys(block.let_item ?? {}).sort()).toEqual(['name:/before', 'terminator:/before']);
 		expect(Object.keys(block._labels ?? {})).toEqual(['identifier/x:/separator']);

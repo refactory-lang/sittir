@@ -8,7 +8,7 @@
  */
 
 import { invoke } from '../codegen-surface.ts';
-import { stableGrammars } from '@sittir/codegen/grammars';
+import { stableGrammars } from '@semmetree/codegen/grammars';
 
 export interface PhantomKindsOptions {
 	grammars: string[];

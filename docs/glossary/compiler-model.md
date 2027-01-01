@@ -1468,7 +1468,7 @@ reads it back out after `assemble()` runs), so its owner is
 // Records compiler-phase conditions discovered during the assemble pass
 // (typeName collisions, storageName collisions, unresolved slot refs) as
 // structured diagnostic payloads so they surface through the grammar-diagnostics
-// preflight rather than being silently swallowed when SITTIR_QUIET is set.
+// preflight rather than being silently swallowed when SMTREE_QUIET is set.
 // ---------------------------------------------------------------------------
 ```
 
@@ -2126,7 +2126,7 @@ Whether a kind is a terminal of the model: a pattern leaf, or a kind stored as i
 /**
 	 * Visible variant children — each the child's kind paired with the name
 	 * the arm is addressed by — registered via `variant()` adoption in
-	 * grammar.sittir.ts (empty on non-override-polymorph parents). Populated
+	 * grammar.smtree.ts (empty on non-override-polymorph parents). Populated
 	 * for parents whose variant children live deep in the rule and were
 	 * handled by Link's push-down path — they classify as branches
 	 * rather than polymorphs but still need the metadata for `.from()`
@@ -2297,7 +2297,7 @@ the rule shape.
 
 ```text
 /**
- * Sidecar for facts sittir decided rather than facts the parser stamped —
+ * Sidecar for facts semmetree decided rather than facts the parser stamped —
  * currently only `hoisted`. Threaded through `CompoundOpts.hoisted` at
  * construction and read back via `AbstractAssembledCompound`'s
  * `hoisted`/`detectToken`/`name`/`parentKind`/`overridePassthrough`
@@ -3742,7 +3742,7 @@ A seam site that states its own default (`SeamArms.defaultArm`) uses it instead 
 
 Why a node has the display it has. `catalog`: its own catalog row names it
 (the parser's symbol for the kind). `supertype`: a supertype tree-sitter issues no symbol for,
-legitimately rowless. `phantom`: any other rowless node, either a kind sittir
+legitimately rowless. `phantom`: any other rowless node, either a kind semmetree
 mints that the parser never sees (the operator enums) or a grammar rule whose
 every use aliases it away (python `keyword_identifier`). The rowless sources
 share one naming rule but stay distinguishable: a phantom is debt the
@@ -5446,7 +5446,7 @@ Joins the arm stamps of two same-named slots that merge into one, whether `merge
 
 ### `packages/codegen/src/compiler/model/node-map.ts::separatorTextOfArm`
 
-The text sittir writes for one separator arm of a list. A string arm writes its value. A fixed-text kind writes its literal (`fixedTextOfKind`). A pattern kind writes the one shortest text its pattern admits (`pattern-automaton.ts::uniqueShortestAccepted`, read from the pattern's DFA), so Go's statement terminator `\n+` writes a newline. Any other separator kind halts emit with `separator-without-text`, naming the kind and its owner. This is the only derivation of a separator's text. `separatorCandidateTexts` maps a list's arms through it, and `planRenderOptions` runs the separator site's default arm (`site-preferences.ts::PreferenceArm`) through it. It is called at emit, after `stampIrSurface` has stamped `renderAs` texts: TypeScript's `_automatic_semicolon` has its text (`'\n'`) only from `renderAs`.
+The text semmetree writes for one separator arm of a list. A string arm writes its value. A fixed-text kind writes its literal (`fixedTextOfKind`). A pattern kind writes the one shortest text its pattern admits (`pattern-automaton.ts::uniqueShortestAccepted`, read from the pattern's DFA), so Go's statement terminator `\n+` writes a newline. Any other separator kind halts emit with `separator-without-text`, naming the kind and its owner. This is the only derivation of a separator's text. `separatorCandidateTexts` maps a list's arms through it, and `planRenderOptions` runs the separator site's default arm (`site-preferences.ts::PreferenceArm`) through it. It is called at emit, after `stampIrSurface` has stamped `renderAs` texts: TypeScript's `_automatic_semicolon` has its text (`'\n'`) only from `renderAs`.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::admitsOnlyTight`
 
@@ -6398,7 +6398,7 @@ nodes and names the variants; `slotElementKinds` reads the kinds alone.
  *                     resolved subtypes; emit `<Supertype>Node` enum.
  *                     `supertypeName` is the supertype's `typeName` (PascalCase).
  * - `heterogeneous` — no grammar-bound type (theoretically unreachable in
- *                     sittir's pipeline; retained as a compile-safety escape).
+ *                     semmetree's pipeline; retained as a compile-safety escape).
  */
 ```
 
@@ -6984,7 +6984,7 @@ Whether a kind row names a copy no node carries: a hidden copy (`isHiddenCopyEnt
 /** Does this keyword / pattern kind get a flat `ir.<irKey>` entry —
  *  no copy that gets no generated name (`node-map.ts::isNamelessCopy`),
  *  user-facing (the assemble-time fact: visible, or hidden but an alias
- *  source or a variant child; sittir's own layout kinds are not), not
+ *  source or a variant child; semmetree's own layout kinds are not), not
  *  inlined, with a factory, a legal identifier key and a catalog id?
  *  A hidden pattern whose key keeps its underscore because the bare name
  *  is taken (python's `_string_content` beside `string_content`) still
@@ -7249,7 +7249,7 @@ group is not a seat: the parent's own builder already takes it whole.
 
 #### declared visible wrappers
 
-A group is flattenable when its kind is `seated` (a hidden group) or the reference to it carries `annotations.flattened` (a visible wrapper the grammar declares, `isHoistedAt`). A declared seat is never inferred: only `flatten()` in `grammar.sittir.ts` puts the annotation on a reference.
+A group is flattenable when its kind is `seated` (a hidden group) or the reference to it carries `annotations.flattened` (a visible wrapper the grammar declares, `isHoistedAt`). A declared seat is never inferred: only `flatten()` in `grammar.smtree.ts` puts the annotation on a reference.
 
 ### `packages/codegen/src/compiler/model/sub-factories.ts::elementsSeatOf`
 
@@ -7840,7 +7840,7 @@ A grammar whose `ir.comment` is one kind has nothing to choose between and gets 
 
 The table does not replace the default: text that matches no form is the default comment kind's content (`defaultTriviaForm`), so `' x'` is a line comment in every grammar that has one. What happens inside the picked kind is that kind's own surface. A polymorph parent picked by `//` still refuses text that reads as one of its other arms.
 
-The node model carries the table (`spelledTrivia`), where `sittir tool spelled-trivia` reads it.
+The node model carries the table (`spelledTrivia`), where `semmetree tool spelled-trivia` reads it.
 
 ### `packages/codegen/src/compiler/model/spelled-trivia.ts::spelledFormsClash`
 
@@ -8548,7 +8548,7 @@ The record's facts the surface pass writes on a node, apart from its surface. `b
 
 ### `packages/codegen/src/compiler/model/node-map.ts::VocabularyClaim`
 
-One path of the vocabulary a kind claims in its language's bindings, under the vocabulary's own name for it. `text` is the text of the kind the claim holds for, where it holds for one alone (rust's `boolean_literal` that reads `true`), and `value` the value the bindings set. `tokens` are the tokens the claim's pattern names, and `slots` the grammar's names of the slots the bindings capture under another name: typescript's `object` as `qualifier`. `default` is set on the one kind a structure of the path builds on its own: the kind the bindings mark (`facts.ts::ClaimFact::default`), or the only one that claims the path. A kind that takes the claims of another, such as a folded copy, never has it.
+One path of the vocabulary a kind claims in its language's bindings, under the vocabulary's own name for it. `text` is the text of the kind the claim holds for, where it holds for one alone (rust's `boolean_literal` that reads `true`), and `value` the value the bindings set. `tokens` are the tokens the claim's pattern names, and `slots` the grammar's names of the slots the bindings capture under another name: typescript's `object` as `qualifier`. `default` is set on the one kind a structure of the path builds on its own: the kind whose claim has the name of the path's default form (`vocabulary.ts::isDefaultForm`), or the only one that claims the path. A kind that takes the claims of another, such as a folded copy, never has it.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::SurfacedNode::stampClaims`
 

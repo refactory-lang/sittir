@@ -1,7 +1,7 @@
 import { afterAll, describe, expect, it } from 'vitest';
-import type { QueryPlan } from '@sittir/types';
-import python from '@sittir/python';
-import rust from '@sittir/rust';
+import type { QueryPlan } from '@semmetree/types';
+import python from '@semmetree/python';
+import rust from '@semmetree/rust';
 import { hooks as pythonHooks } from '../../python/src/api.ts';
 import { hooks as rustHooks } from '../../rust/src/api.ts';
 import { createEngine } from '../src/create-engine.ts';

@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
-import { createEngine } from '@sittir/common';
-import { Arena } from '@sittir/common/engine';
-import { isCoordinate } from '@sittir/common/utils';
+import { createEngine } from '@semmetree/common';
+import { Arena } from '@semmetree/common/engine';
+import { isCoordinate } from '@semmetree/common/utils';
 import rust from '../src/index.ts';
 import { asNode, heldCoordinate } from './constructions.mts';
 

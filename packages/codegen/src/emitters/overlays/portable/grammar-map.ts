@@ -2,10 +2,10 @@ import { GENERATED_HEADER } from '../../../util/generated-source.ts';
 import { byCodepoint, compositionOf, headOf, lineageOf, takesLists, textKind, textValued } from '../../../bindings/vocabulary.ts';
 import { posix } from 'node:path';
 import { PORTABLE_FITS_TEST, PORTABLE_SURFACE_FILE, grammarDisplayName, moduleSpecifier } from '../../../grammars.ts';
-import { PORTABLE_MAP_FILE, type GrammarName } from '@sittir/model/grammars';
+import { PORTABLE_MAP_FILE, type GrammarName } from '@semmetree/model/grammars';
 import { stringLiteral as q } from '../../../util/string-literal.ts';
-import { type PortableBuildArm, type PortableBuildTable, type PortablePickTest, type PortableSlotRoute, builtModifiers, containerLists, containerSetModifiers, textBuilt } from '@sittir/model/portable-table';
-import { holdsList, kindsWithWrappers } from '@sittir/model/portable-seats';
+import { type PortableBuildArm, type PortableBuildTable, type PortablePickTest, type PortableSlotRoute, builtModifiers, containerLists, containerSetModifiers, textBuilt } from '@semmetree/model/portable-table';
+import { holdsList, kindsWithWrappers } from '@semmetree/model/portable-seats';
 import type { NodeMap } from '../../../compiler/types.ts';
 import type { AssembledNode } from '../../../compiler/model/node-map.ts';
 import { isFoldedCopy, surfaceNodeOf } from '../../../compiler/model/node-map.ts';
@@ -14,9 +14,10 @@ import { kindDiscriminantExpr } from '../../kind-discriminant.ts';
 import { emitShapeFailure } from '../../../compiler/diagnostics/emit-diagnostics.ts';
 import { exactReadsOf, type ExactArms, type ExactReads, type ExactSet, type ExactSets, type ExactSlots } from './exact.ts';
 import type { PortableMapInput } from './portable-map.ts';
+import { refusedTextsOf, type SlotTexts } from './refused-texts.ts';
 import { foldMemberNameOf, foldMemberTypeText, foldNarrowingNameOf, foldNarrowingsOf } from '../../types.ts';
 
-export const VOCABULARY_MODULE = '@sittir/types/vocabulary';
+export const VOCABULARY_MODULE = '@semmetree/types/vocabulary';
 
 export const grammarMapName = (grammar: string): string => `${grammarDisplayName(grammar as GrammarName)}Map`;
 
@@ -639,6 +640,17 @@ export function emitGrammarMap(mapInput: PortableMapInput, exact: ExactSets): Gr
 	const { forms, arms: statedArms, unformed, neededLists, armsOf, namesOf, held } = formed;
 	const flags = mapModifiersOf(mapInput);
 	const facts = mapFactsOf(mapInput);
+	const refused = refusedTextsOf(mapInput.table, nodeMap);
+	const wordLists: (readonly string[])[] = [];
+	const listIndex = new Map<string, number>();
+	const wordsType = (words: readonly string[]): string => {
+		const key = words.join(' ');
+		const at = listIndex.get(key) ?? wordLists.push(words) - 1;
+		listIndex.set(key, at);
+		return `Words${at}`;
+	};
+	const wordLines = (texts: SlotTexts): readonly string[] =>
+		[...texts].map(([path, held]) => `\t\treadonly ${q(path)}: { ${[...held].map(([slot, { words, unless }]) => `readonly ${slot}: ${unless === undefined ? wordsType(words) : `{ readonly words: ${wordsType(words)}; readonly unless: ${q(unless)} }`};`).join(' ')} };`);
 	const lines = [
 		GENERATED_HEADER,
 		'',
@@ -723,6 +735,12 @@ export function emitGrammarMap(mapInput: PortableMapInput, exact: ExactSets): Gr
 		'\treadonly onlyTexts: {',
 		...reads.textPaths.filter((path) => forms.get(path)?.length === 0).map((path) => `\t\treadonly ${q(path)}: PortableTexts[${q(path)}];`),
 		'\t};',
+		'\treadonly refusedWords: {',
+		...wordLines(refused.slots),
+		'\t};',
+		'\treadonly rootRefusedWords: {',
+		...wordLines(refused.root),
+		'\t};',
 		'}',
 		'',
 		...unmappedKindsBlock(VOCABULARY_MODULE, input.grammar, nodeMap, unmapped),
@@ -742,18 +760,19 @@ export function emitGrammarMap(mapInput: PortableMapInput, exact: ExactSets): Gr
 	const copies = [...narrowing.keys()].filter((member) => isFoldedCopy(member) && (narrowed.includes(foldNarrowingNameOf(member)) || (member.kindId !== undefined && built.has(member.kindId))));
 	const copyNames = copies.map(foldNarrowingNameOf).sort();
 	const imported = narrowed.filter((name) => !copyNames.includes(name));
+	const wordTypes = wordLists.map((words, i) => `type Words${i} = ${words.map(q).join(' | ')};`);
 	const copyTypes = copies.map((copy) => `export type ${foldNarrowingNameOf(copy)} = ${foldMemberTypeText(copy, nodeMap, mapInput.kindEntries, narrowing, 'T.')};`);
 	const surfaces = [...['NonEmptyArray', 'TwoOrMoreArray'].filter((name) => copyTypes.some((type) => type.includes(`${name}<`))), ...(narrowed.length === 0 ? [] : ['SupertypeSurface'])].sort();
 	lines.splice(
 		lines.indexOf(''),
 		0,
-		...(surfaces.length === 0 ? [] : [`import type { ${surfaces.join(', ')} } from '@sittir/types';`]),
+		...(surfaces.length === 0 ? [] : [`import type { ${surfaces.join(', ')} } from '@semmetree/types';`]),
 		...(imported.length === 0 ? [] : [`import type { ${imported.join(', ')} } from '${moduleSpecifier(PORTABLE_MAP_FILE, 'types-internal.ts')}';`])
 	);
 	lines.splice(
 		lines.findIndex((line) => line.startsWith(`export interface ${map} `)),
 		0,
-		...copyTypes.flatMap((type) => [type, ''])
+		...[...wordTypes, ...copyTypes].flatMap((type) => [type, ''])
 	);
 	const textInputs = textBuiltPaths(mapInput);
 	return {

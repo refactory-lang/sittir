@@ -37,12 +37,12 @@ export interface TestRun {
 
 /**
  * Resolve the history file path. Evaluated at call time so tests can override
- * it via the `SITTIR_TEST_HISTORY_PATH` environment variable without
+ * it via the `SMTREE_TEST_HISTORY_PATH` environment variable without
  * requiring a module reload.
  */
 function getTestHistoryPath(): string {
 	return (
-		process.env['SITTIR_TEST_HISTORY_PATH'] ??
+		process.env['SMTREE_TEST_HISTORY_PATH'] ??
 		resolve(fileURLToPath(new URL('..', import.meta.url)), 'test-history.jsonl')
 	);
 }
@@ -56,7 +56,7 @@ function isTestRun(entry: unknown): entry is TestRun {
 /** Append a single test run entry to the history file, unless this branch records nothing (`historyRecording`). */
 export function appendTestHistory(entry: TestRun): void {
 	const path = getTestHistoryPath();
-	if (!process.env['SITTIR_TEST_HISTORY_PATH'] && historyRecording(path) === 'none') return;
+	if (!process.env['SMTREE_TEST_HISTORY_PATH'] && historyRecording(path) === 'none') return;
 	appendFileSync(path, JSON.stringify(entry) + '\n', 'utf8');
 }
 
@@ -64,11 +64,11 @@ export function appendTestHistory(entry: TestRun): void {
  * Best-effort commit of the history file, scoped to just that path — same
  * contract as `history.ts`'s `commitHistory` (see its doc comment for the
  * full rationale). Commits only when `historyRecording` says so, never for a
- * custom `SITTIR_TEST_HISTORY_PATH` (tests/scratch locations), and swallows
+ * custom `SMTREE_TEST_HISTORY_PATH` (tests/scratch locations), and swallows
  * any git failure so the calling test run is never disrupted.
  */
 export function commitTestHistory(message: string): void {
-	if (process.env['SITTIR_TEST_HISTORY_PATH']) return;
+	if (process.env['SMTREE_TEST_HISTORY_PATH']) return;
 	const path = getTestHistoryPath();
 	if (historyRecording(path) !== 'commit') return;
 	try {

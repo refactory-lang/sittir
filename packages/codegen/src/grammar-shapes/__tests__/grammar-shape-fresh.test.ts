@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { bootstrapDir, isBootstrapped } from '../../bootstrap/bootstrap.ts';
 import { grammarPackages } from '../../grammars.ts';
-import { BASE_ENTRY } from '@sittir/model/grammars';
+import { BASE_ENTRY } from '@semmetree/model/grammars';
 import {
 	emitGrammarShapeSource,
 	emitUpstreamDeclarationSource,

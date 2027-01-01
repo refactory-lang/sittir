@@ -1,5 +1,5 @@
 import type { CycleRole } from '../dsl/rule-transforms.ts';
-import type { NodeMapShape, ReparseHostsShape } from '@sittir/model/node-model';
+import type { NodeMapShape, ReparseHostsShape } from '@semmetree/model/node-model';
 import type { EmitShapeFailure } from './diagnostics/emit-diagnostics.ts';
 import type { ChoicePartition } from './model/choice-partition.ts';
 import type { AutomaticVariants } from '../dsl/automatic-variants.ts';
@@ -7,24 +7,24 @@ import type { WhitespaceCollision } from '../dsl/whitespace.ts';
 import type { AuthoredExternalAlias, ExternalAliasSite, RenderAsAliasProblem } from '../dsl/wire/render-as-visibility.ts';
 import type { PrecedenceEntry, RuleListEntry } from '../dsl/rule-patterns.ts';
 import type { GeneratedIdTables, PredictedKinds } from '../dsl/symbol-table.ts';
-import type { AnyRule, PhaseName, Rule, RenderRule, SimplifiedRule, RuleId, SymbolRef } from '@sittir/model/rule';
+import type { AnyRule, PhaseName, Rule, RenderRule, SimplifiedRule, RuleId, SymbolRef } from '@semmetree/model/rule';
 import type { AssembledNode, AssembledNonterminal } from './model/node-map.ts';
 import type { LineEndings } from './model/line-endings.ts';
 import type { SCCAnalysis } from './scc.ts';
 import type { AliasStorage } from './alias-envelopes.ts';
 import type { IrSurface } from './model/surface.ts';
-import type { SpelledTriviaTable } from '@sittir/model/node-model-members';
-import type { PolymorphVariantMap } from '@sittir/model/node-model-members';
+import type { SpelledTriviaTable } from '@semmetree/model/node-model-members';
+import type { PolymorphVariantMap } from '@semmetree/model/node-model-members';
 
 import type { ExternalRole } from '../types/ir.ts';
 export type { ExternalRole };
 export type { OptionsConfig } from '../dsl/wire/options-block.ts';
 import type { OptionsConfig, LayoutConfig } from '../dsl/wire/options-block.ts';
 import type { BindingEffect } from '../dsl/verbs/effects.ts';
-import type { ReparseHostsConfig } from '@sittir/model/reparse-hosts';
+import type { ReparseHostsConfig } from '@semmetree/model/reparse-hosts';
 import type { RuleCauseDeclaration } from '../dsl/primitives/rule-cause.ts';
 import type { SpellingFields } from '../dsl/primitives/spellings.ts';
-import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
+import type { GrammarDiagnostic } from '@semmetree/model/diagnostics';
 
 export type RulePathSegment =
 	| { readonly edge: 'content' }

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
-import { Arena, builtCell, cellFormatOf, chunkOf, decodeCell, unitCell, wordOf } from '@sittir/common/engine';
+import { createEngine } from '@semmetree/common';
+import { Arena, builtCell, cellFormatOf, chunkOf, decodeCell, unitCell, wordOf } from '@semmetree/common/engine';
 import {
 	Delimiter,
 	builtRecordOf,
@@ -10,7 +10,7 @@ import {
 	positionAllocation,
 	storeCell,
 	storeList
-} from '@sittir/common/utils';
+} from '@semmetree/common/utils';
 import { grantBuilderBytes, patchCell, type ArenaChunk, type BuiltDraft } from '../../common/src/built-arena.ts';
 import type { RecordHandle } from '../../common/src/handle.ts';
 import { arenaRefOf, packSite, siteOf } from '../../common/src/built-ref.ts';
@@ -103,7 +103,7 @@ function granted(records: Builder): Records {
 }
 
 const engineHandle = (current: object = {}): never =>
-	({ current, settle: <T>(node: T): T => node, hydrate: () => undefined, querySlots: {}, slots: languageSlotsOf({}), structure: {} }) as never;
+	({ current, settle: <T>(node: T): T => node, hydrate: () => undefined, slots: languageSlotsOf({}), structure: {} }) as never;
 
 const arenaOf = (
 	views: Views = NO_VIEWS,

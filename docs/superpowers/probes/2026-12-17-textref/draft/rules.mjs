@@ -6,7 +6,7 @@ const grammars = new Map();
 
 function load(language) {
 	if (!['rust', 'typescript', 'python'].includes(language)) throw new TypeError('Unsupported probe grammar');
-	const url = new URL('../../../../../packages/' + language + '/.sittir/node-model.json5', import.meta.url);
+	const url = new URL('../../../../../packages/' + language + '/.smtree/node-model.json5', import.meta.url);
 	const { nodes, reservedWordsets, relaxedKeywords } = JSON.parse(readFileSync(url, 'utf8'));
 	const identifier = nodes.find((n) => n.kind === 'identifier');
 	const pattern = identifier.leafPattern;

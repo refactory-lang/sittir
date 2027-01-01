@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import type { QueryPlan } from '@sittir/types';
+import type { QueryPlan } from '@semmetree/types';
 import typescript from '../src/index.ts';
 import { hooks } from '../src/api.ts';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 import { nodeAddressOf, treeOf } from '../../common/src/utils.ts';
 import { routeReadOf } from '../../common/src/record-view.ts';
 import { conditionReads, readRowsOf } from '../../common/tests/support/probed.ts';

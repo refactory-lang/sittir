@@ -2,11 +2,11 @@
  * Type-level pin: the root of a whole-source parse offers `$trivia.inner`, because a file with no
  * item holds its trivia on the root's inner side.
  *
- * Compile-time only: `pnpm --filter @sittir/rust type-check`.
+ * Compile-time only: `pnpm --filter @semmetree/rust type-check`.
  */
 
 import rust from '../src/index.ts';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 
 const engine = await createEngine(rust);
 

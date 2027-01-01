@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import scm from '../src/index.ts';
-import { sharedEngine } from '@sittir/common/testing';
+import { sharedEngine } from '@semmetree/common/testing';
 
 const engines = { object: await sharedEngine(() => scm.createEngine({ nodeStorage: 'object' })), arena: await sharedEngine(() => scm.createEngine({ nodeStorage: 'arena' })) };
 

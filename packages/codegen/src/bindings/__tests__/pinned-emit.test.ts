@@ -1,7 +1,7 @@
 import { mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import type { PortableBuildArm, PortableBuildTable, PortableContainer, PortableReadTexts, PortableSeat, PortableSlotRoute, PortableSlotStep, PortableSpelledFact } from '@sittir/model/portable-table';
+import type { PortableBuildArm, PortableBuildTable, PortableContainer, PortableReadTexts, PortableSeat, PortableSlotRoute, PortableSlotStep, PortableSpelledFact } from '@semmetree/model/portable-table';
 import { describe, expect, it } from 'vitest';
 import { runPinned } from '../read.ts';
 import type { EmitInputs } from '../../emitters/inputs/index.ts';
@@ -32,7 +32,7 @@ describe('the pinned child emits a portable build module', () => {
 			grammar: 'python',
 			node: 'PythonNode',
 			map: 'PythonMap',
-			imports: { vocabulary: '@sittir/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: '@sittir/common/utils', types: '../types.js', internal: '../types-internal.js', surface: '@sittir/types', words: '../refused-words.js' },
+			imports: { vocabulary: '@semmetree/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@semmetree/common/portable/utils', nodes: '@semmetree/common/utils', types: '../types.js', internal: '../types-internal.js', surface: '@semmetree/types', words: '../refused-words.js' },
 			table: {
 				builders: { passStatement: 'nullary' },
 				paths: { 'statement.pass': { root: true, arms: [{ kind: 1, builder: 'passStatement', when: [], slots: [], presets: [], modifiers: {} }] } }
@@ -63,7 +63,7 @@ describe('the pinned child emits a portable build module', () => {
 			grammar: 'python',
 			node: 'PythonNode',
 			map: 'PythonMap',
-			imports: { vocabulary: '@sittir/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: '@sittir/common/utils', types: '../types.js', internal: '../types-internal.js', surface: '@sittir/types', words: '../refused-words.js' },
+			imports: { vocabulary: '@semmetree/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@semmetree/common/portable/utils', nodes: '@semmetree/common/utils', types: '../types.js', internal: '../types-internal.js', surface: '@semmetree/types', words: '../refused-words.js' },
 			table: {
 				builders: { andType: 'spread' },
 				paths: { 'type.intersection': { root: true, arms: [{ kind: 9, builder: 'andType', when: [], slots: [], presets: [], modifiers: {} }] } }
@@ -90,7 +90,7 @@ describe('the pinned child emits a portable build module', () => {
 			grammar: 'python',
 			node: 'PythonNode',
 			map: 'PythonMap',
-			imports: { vocabulary: '@sittir/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: '@sittir/common/utils', types: '../types.js', internal: '../types-internal.js', surface: '@sittir/types', words: '../refused-words.js' },
+			imports: { vocabulary: '@semmetree/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@semmetree/common/portable/utils', nodes: '@semmetree/common/utils', types: '../types.js', internal: '../types-internal.js', surface: '@semmetree/types', words: '../refused-words.js' },
 			table: {
 				builders: { andType: 'spread' },
 				paths: { 'type.intersection': { root: true, arms: [{ kind: 9, builder: 'andType', when: [], slots: [], presets: [], modifiers: {} }] }, 'type.member': { root: true, arms: [{ kind: 10, builder: 'andType', when: [], slots: [], presets: [], modifiers: {} }] } }
@@ -117,7 +117,7 @@ describe('the pinned child emits a portable build module', () => {
 			grammar: 'python',
 			node: 'PythonNode',
 			map: 'PythonMap',
-			imports: { vocabulary: '@sittir/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: '@sittir/common/utils', types: '../types.js', internal: '../types-internal.js', surface: '@sittir/types', words: '../refused-words.js' },
+			imports: { vocabulary: '@semmetree/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@semmetree/common/portable/utils', nodes: '@semmetree/common/utils', types: '../types.js', internal: '../types-internal.js', surface: '@semmetree/types', words: '../refused-words.js' },
 			table: {
 				builders: { passStatement: 'nullary', breakStatement: 'nullary' },
 				paths: {
@@ -151,7 +151,7 @@ describe('the pinned child emits a portable build module', () => {
 			grammar: 'python',
 			node: 'PythonNode',
 			map: 'PythonMap',
-			imports: { vocabulary: '@sittir/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: '@sittir/common/utils', types: '../types.js', internal: '../types-internal.js', surface: '@sittir/types', words: '../refused-words.js' },
+			imports: { vocabulary: '@semmetree/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@semmetree/common/portable/utils', nodes: '@semmetree/common/utils', types: '../types.js', internal: '../types-internal.js', surface: '@semmetree/types', words: '../refused-words.js' },
 			table: {
 				builders: { exampleStatement: 'config', other: 'nullary' },
 				paths: {
@@ -203,7 +203,7 @@ describe('the pinned child emits a portable build module', () => {
 			grammar: 'python',
 			node: 'PythonNode',
 			map: 'PythonMap',
-			imports: { vocabulary: '@sittir/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: '@sittir/common/utils', types: '../types.js', internal: '../types-internal.js', surface: '@sittir/types', words: '../refused-words.js' },
+			imports: { vocabulary: '@semmetree/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@semmetree/common/portable/utils', nodes: '@semmetree/common/utils', types: '../types.js', internal: '../types-internal.js', surface: '@semmetree/types', words: '../refused-words.js' },
 			table: {
 				builders: { lineContinuation: 'config' },
 				paths: { 'element.continuation': { root: true, arms: [{ kind: 2, builder: 'lineContinuation', when: [], slots: [], presets: [{ steps: [{ key: 'text' }], text: "\\'" }], modifiers: {} }] } }
@@ -227,7 +227,7 @@ describe('the pinned child emits a portable build module', () => {
 			grammar: 'python',
 			node: 'PythonNode',
 			map: 'PythonMap',
-			imports: { vocabulary: '@sittir/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: '@sittir/common/utils', types: '../types.js', internal: '../types-internal.js', surface: '@sittir/types', words: '../refused-words.js' },
+			imports: { vocabulary: '@semmetree/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@semmetree/common/portable/utils', nodes: '@semmetree/common/utils', types: '../types.js', internal: '../types-internal.js', surface: '@semmetree/types', words: '../refused-words.js' },
 			table: {
 				builders: { string: 'config' },
 				paths: {
@@ -256,7 +256,7 @@ describe('the pinned child emits a portable build module', () => {
 			grammar: 'python',
 			node: 'PythonNode',
 			map: 'PythonMap',
-			imports: { vocabulary: '@sittir/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: '@sittir/common/utils', types: '../types.js', internal: '../types-internal.js', surface: '@sittir/types', words: '../refused-words.js' },
+			imports: { vocabulary: '@semmetree/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@semmetree/common/portable/utils', nodes: '@semmetree/common/utils', types: '../types.js', internal: '../types-internal.js', surface: '@semmetree/types', words: '../refused-words.js' },
 			table: {
 				builders: { root: 'config', holder: 'config', leaf: 'text' },
 				paths: {
@@ -294,7 +294,7 @@ describe('the pinned child emits a portable build module', () => {
 			grammar: 'python',
 			node: 'PythonNode',
 			map: 'PythonMap',
-			imports: { vocabulary: '@sittir/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: '@sittir/common/utils', types: '../types.js', internal: '../types-internal.js', surface: '@sittir/types', words: '../refused-words.js' },
+			imports: { vocabulary: '@semmetree/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@semmetree/common/portable/utils', nodes: '@semmetree/common/utils', types: '../types.js', internal: '../types-internal.js', surface: '@semmetree/types', words: '../refused-words.js' },
 			table: {
 				builders: { root: 'config', holder: 'config', leaf: 'text' },
 				paths: {
@@ -335,7 +335,7 @@ describe('the pinned child emits a portable build module', () => {
 			grammar: 'typescript',
 			node: 'TypeScriptNode',
 			map: 'TypeScriptMap',
-			imports: { vocabulary: '@sittir/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: '@sittir/common/utils', types: '../types.js', internal: '../types-internal.js', surface: '@sittir/types', words: '../refused-words.js' },
+			imports: { vocabulary: '@semmetree/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@semmetree/common/portable/utils', nodes: '@semmetree/common/utils', types: '../types.js', internal: '../types-internal.js', surface: '@semmetree/types', words: '../refused-words.js' },
 			table: {
 				builders: { array: 'spread' },
 				paths: {
@@ -354,7 +354,7 @@ describe('the pinned child emits a portable build module', () => {
 		});
 		expect(diagnostics).toEqual([]);
 		expect(text).toContain("import type { TypeScriptNode } from '../types.js';");
-		expect(text).toContain("import { isNode as isAnyNode } from '@sittir/common/utils';");
+		expect(text).toContain("import { isNode as isAnyNode } from '@semmetree/common/utils';");
 		expect(text).toContain('const isNode = (value: unknown): value is TypeScriptNode => isAnyNode(value);');
 		expect(text).toContain('if (isNode(value)) {');
 		expect(text).toContain('if (seated(value, [7, 9])) return value;');
@@ -369,7 +369,7 @@ describe('the pinned child emits a portable build module', () => {
 			grammar: 'python',
 			node: 'PythonNode',
 			map: 'PythonMap',
-			imports: { vocabulary: '@sittir/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: '@sittir/common/utils', types: '../types.js', internal: '../types-internal.js', surface: '@sittir/types', words: '../refused-words.js' },
+			imports: { vocabulary: '@semmetree/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@semmetree/common/portable/utils', nodes: '@semmetree/common/utils', types: '../types.js', internal: '../types-internal.js', surface: '@semmetree/types', words: '../refused-words.js' },
 			table: {
 				builders: { block: 'config', blockBody: 'spread' },
 				paths: {
@@ -422,7 +422,7 @@ describe('the pinned child emits a portable build module', () => {
 			grammar: 'python',
 			node: 'PythonNode',
 			map: 'PythonMap',
-			imports: { vocabulary: '@sittir/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: '@sittir/common/utils', types: '../types.js', internal: '../types-internal.js', surface: '@sittir/types', words: '../refused-words.js' },
+			imports: { vocabulary: '@semmetree/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@semmetree/common/portable/utils', nodes: '@semmetree/common/utils', types: '../types.js', internal: '../types-internal.js', surface: '@semmetree/types', words: '../refused-words.js' },
 			table: {
 				builders: { functionDefinition: 'config', block: 'elements', expressionStatement: 'direct' },
 				paths: {
@@ -477,7 +477,7 @@ describe('the pinned child emits a portable build module', () => {
 			grammar: 'python',
 			node: 'PythonNode',
 			map: 'PythonMap',
-			imports: { vocabulary: '@sittir/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: '@sittir/common/utils', types: '../types.js', internal: '../types-internal.js', surface: '@sittir/types', words: '../refused-words.js' },
+			imports: { vocabulary: '@semmetree/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@semmetree/common/portable/utils', nodes: '@semmetree/common/utils', types: '../types.js', internal: '../types-internal.js', surface: '@semmetree/types', words: '../refused-words.js' },
 			table: {
 				builders: { dottedName: 'config', lambdaParameters: 'forwarded' },
 				paths: {
@@ -536,7 +536,7 @@ describe('the pinned child emits a portable build module', () => {
 			grammar: 'rust',
 			map: 'RustMap',
 			node: 'RustNode',
-			imports: { vocabulary: '@sittir/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: '@sittir/common/utils', types: '../types.js', internal: '../types-internal.js', surface: '@sittir/types', words: '../refused-words.js' },
+			imports: { vocabulary: '@semmetree/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@semmetree/common/portable/utils', nodes: '@semmetree/common/utils', types: '../types.js', internal: '../types-internal.js', surface: '@semmetree/types', words: '../refused-words.js' },
 			table: {
 				builders: { tokenBinding: 'config' },
 				paths: {
@@ -568,7 +568,7 @@ describe('the pinned child emits a portable build module', () => {
 		expect(diagnostics).toEqual([]);
 		expect(aliasIn(text, 'macro_group$3_fragment$Item')).toBe("'block' | 'expr' | Text<RustMap, 'identifier'>");
 		expect(text).toContain('const macro_group$3_fragment = (value: macro_group$3_fragment$Item) =>');
-		expect(text).toContain("import type { PathInput, Text } from '@sittir/types/vocabulary';");
+		expect(text).toContain("import type { PathInput, StatedBuild, Text } from '@semmetree/types/vocabulary';");
 	}, 60_000);
 
 	it('picks a value-built path\'s arm by its scalar, and passes the scalar to the arm\'s builder', async () => {
@@ -576,7 +576,7 @@ describe('the pinned child emits a portable build module', () => {
 			grammar: 'typescript',
 			node: 'TypeScriptNode',
 			map: 'TypeScriptMap',
-			imports: { vocabulary: '@sittir/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: '@sittir/common/utils', types: '../types.js', internal: '../types-internal.js', surface: '@sittir/types', words: '../refused-words.js' },
+			imports: { vocabulary: '@semmetree/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@semmetree/common/portable/utils', nodes: '@semmetree/common/utils', types: '../types.js', internal: '../types-internal.js', surface: '@semmetree/types', words: '../refused-words.js' },
 			table: {
 				builders: { numberDecimal: 'text', numberBigint: 'direct' },
 				paths: {
@@ -614,7 +614,7 @@ describe('the pinned child emits a portable build module', () => {
 			grammar: 'typescript',
 			node: 'TypeScriptNode',
 			map: 'TypeScriptMap',
-			imports: { vocabulary: '@sittir/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: '@sittir/common/utils', types: '../types.js', internal: '../types-internal.js', surface: '@sittir/types', words: '../refused-words.js' },
+			imports: { vocabulary: '@semmetree/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@semmetree/common/portable/utils', nodes: '@semmetree/common/utils', types: '../types.js', internal: '../types-internal.js', surface: '@semmetree/types', words: '../refused-words.js' },
 			table,
 			slots: {},
 			viewed: [],
@@ -654,7 +654,7 @@ describe('the pinned child emits a portable build module', () => {
 			grammar: 'typescript',
 			node: 'TypeScriptNode',
 			map: 'TypeScriptMap',
-			imports: { vocabulary: '@sittir/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: '@sittir/common/utils', types: '../types.js', internal: '../types-internal.js', surface: '@sittir/types', words: '../refused-words.js' },
+			imports: { vocabulary: '@semmetree/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@semmetree/common/portable/utils', nodes: '@semmetree/common/utils', types: '../types.js', internal: '../types-internal.js', surface: '@semmetree/types', words: '../refused-words.js' },
 			table,
 			slots,
 			viewed: ['literal.character'],
@@ -679,7 +679,7 @@ describe('the pinned child emits a portable build module', () => {
 			grammar: 'python',
 			node: 'PythonNode',
 			map: 'PythonMap',
-			imports: { vocabulary: '@sittir/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: '@sittir/common/utils', types: '../types.js', internal: '../types-internal.js', surface: '@sittir/types', words: '../refused-words.js' },
+			imports: { vocabulary: '@semmetree/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@semmetree/common/portable/utils', nodes: '@semmetree/common/utils', types: '../types.js', internal: '../types-internal.js', surface: '@semmetree/types', words: '../refused-words.js' },
 			table: {
 				builders: { returnStatement: 'config', integer: 'text', float: 'text' },
 				paths: {
@@ -738,7 +738,7 @@ describe('the pinned child emits a portable build module', () => {
 			grammar: 'python',
 			node: 'PythonNode',
 			map: 'PythonMap',
-			imports: { vocabulary: '@sittir/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: '@sittir/common/utils', types: '../types.js', internal: '../types-internal.js', surface: '@sittir/types', words: '../refused-words.js' },
+			imports: { vocabulary: '@semmetree/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@semmetree/common/portable/utils', nodes: '@semmetree/common/utils', types: '../types.js', internal: '../types-internal.js', surface: '@semmetree/types', words: '../refused-words.js' },
 			table: {
 				builders: { unaryOperator: 'config', expressionStatement: 'config' },
 				paths: {
@@ -778,7 +778,7 @@ describe('the pinned child emits a portable build module', () => {
 			grammar: 'typescript',
 			node: 'TypeScriptNode',
 			map: 'TypeScriptMap',
-			imports: { vocabulary: '@sittir/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: '@sittir/common/utils', types: '../types.js', internal: '../types-internal.js', surface: '@sittir/types', words: '../refused-words.js' },
+			imports: { vocabulary: '@semmetree/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@semmetree/common/portable/utils', nodes: '@semmetree/common/utils', types: '../types.js', internal: '../types-internal.js', surface: '@semmetree/types', words: '../refused-words.js' },
 			table: {
 				builders: { numberFloatPoint: 'config', numberFloatScientific: 'config' },
 				options: { numberFloatScientific: ['marker'] },
@@ -818,7 +818,7 @@ describe('the pinned child emits a portable build module', () => {
 			narrowings: {}
 		});
 		expect(diagnostics).toEqual([]);
-		expect(text).toContain("import { counted, decimalSpelling, noFormBuildsError, refuseOtherPath, refuseUnheld } from '@sittir/common/portable/utils';");
+		expect(text).toContain("import { counted, decimalSpelling, noFormBuildsError, refuseOtherPath, refuseUnheld } from '@semmetree/common/portable/utils';");
 		expect(text).toContain("const parts = decimalSpelling(input.$value, { integer: 'integer', fraction: 'fraction' }, false);");
 		expect(text).toContain("const parts = decimalSpelling(input.$value, { integer: 'integer', exponent: 'exponent', marker: 'marker' }, true);");
 		expect(text).toContain("if (parts === undefined) return unspelled('literal.number.float', input.$value);");
@@ -832,7 +832,7 @@ describe('the pinned child emits a portable build module', () => {
 			grammar: 'python',
 			node: 'PythonNode',
 			map: 'PythonMap',
-			imports: { vocabulary: '@sittir/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: '@sittir/common/utils', types: '../types.js', internal: '../types-internal.js', surface: '@sittir/types', words: '../refused-words.js' },
+			imports: { vocabulary: '@semmetree/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@semmetree/common/portable/utils', nodes: '@semmetree/common/utils', types: '../types.js', internal: '../types-internal.js', surface: '@semmetree/types', words: '../refused-words.js' },
 			table: { builders: { passStatement: 'nullary' }, paths: { 'statement.empty': { root: true, arms: [{ kind: 1, builder: 'passStatement', when: [], slots: [], presets: [], modifiers: {} }] } } },
 			slots: {},
 			viewed: ['statement.empty'],
@@ -848,7 +848,7 @@ describe('the pinned child emits a portable build module', () => {
 	it('imports the key a narrowed surface carries beside the surface, so a declaration of an inferred type that holds it can name it', async () => {
 		const narrowed = await emitted({ 1: 'PassNarrowing' });
 		expect(narrowed.diagnostics).toEqual([]);
-		expect(narrowed.text).toContain("import type { NarrowingMember, SupertypeSurface } from '@sittir/types';");
+		expect(narrowed.text).toContain("import type { NarrowingMember, SupertypeSurface } from '@semmetree/types';");
 		expect((await emitted({})).text).not.toContain('NarrowingMember');
 	}, 60_000);
 
@@ -857,7 +857,7 @@ describe('the pinned child emits a portable build module', () => {
 			grammar: 'typescript',
 			node: 'TypeScriptNode',
 			map: 'TypeScriptMap',
-			imports: { vocabulary: '@sittir/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: '@sittir/common/utils', types: '../types.js', internal: '../types-internal.js', surface: '@sittir/types', words: '../refused-words.js' },
+			imports: { vocabulary: '@semmetree/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@semmetree/common/portable/utils', nodes: '@semmetree/common/utils', types: '../types.js', internal: '../types-internal.js', surface: '@semmetree/types', words: '../refused-words.js' },
 			table: {
 				builders: { numberFloatPoint: 'config' },
 				options: { numberFloatPoint: ['marker'] },
@@ -904,7 +904,7 @@ describe('the pinned child emits a portable build module', () => {
 				grammar: 'python',
 				node: 'PythonNode',
 				map: 'PythonMap',
-				imports: { vocabulary: '@sittir/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: '@sittir/common/utils', types: '../types.js', internal: '../types-internal.js', surface: '@sittir/types', words: '../refused-words.js' },
+				imports: { vocabulary: '@semmetree/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@semmetree/common/portable/utils', nodes: '@semmetree/common/utils', types: '../types.js', internal: '../types-internal.js', surface: '@semmetree/types', words: '../refused-words.js' },
 				table: {
 					builders: { call: 'config', argumentList: 'config', argumentListElements: 'elements', generatorExpression: 'nullary' },
 					paths: {
@@ -945,7 +945,7 @@ describe('the pinned child emits a portable build module', () => {
 			grammar: 'python',
 			node: 'PythonNode',
 			map: 'PythonMap',
-			imports: { vocabulary: '@sittir/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: '@sittir/common/utils', types: '../types.js', internal: '../types-internal.js', surface: '@sittir/types', words: '../refused-words.js' },
+			imports: { vocabulary: '@semmetree/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@semmetree/common/portable/utils', nodes: '@semmetree/common/utils', types: '../types.js', internal: '../types-internal.js', surface: '@semmetree/types', words: '../refused-words.js' },
 			table: { builders: { stringFragment: 'text' }, paths: { 'literal.string.text': { root: true, arms: [{ kind: 1, builder: 'stringFragment', when: [], slots: [], presets: [], modifiers: {} }] } } },
 			slots: {},
 			viewed: [],
@@ -969,7 +969,7 @@ describe('the pinned child emits a portable build module', () => {
 			grammar: 'python',
 			node: 'PythonNode',
 			map: 'PythonMap',
-			imports: { vocabulary: '@sittir/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: '@sittir/common/utils', types: '../types.js', internal: '../types-internal.js', surface: '@sittir/types', words: '../refused-words.js' },
+			imports: { vocabulary: '@semmetree/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@semmetree/common/portable/utils', nodes: '@semmetree/common/utils', types: '../types.js', internal: '../types-internal.js', surface: '@semmetree/types', words: '../refused-words.js' },
 			table: {
 				builders: { functionDefinition: 'config', block: 'nullary', dottedName: 'nullary' },
 				paths: {
@@ -1001,7 +1001,7 @@ describe('the pinned child emits a portable build module', () => {
 		grammar: 'python',
 		node: 'PythonNode',
 		map: 'PythonMap',
-		imports: { vocabulary: '@sittir/types/vocabulary', builders: './builders.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: './nodes.js', types: '../types.js', internal: '../types-internal.js', surface: '@sittir/types', words: '../refused-words.js' },
+		imports: { vocabulary: '@semmetree/types/vocabulary', builders: './builders.js', map: './map.js', utils: '@semmetree/common/portable/utils', nodes: './nodes.js', types: '../types.js', internal: '../types-internal.js', surface: '@semmetree/types', words: '../refused-words.js' },
 		table: {
 			builders: { functionDefinition: 'config', block: 'nullary' },
 			paths: {
@@ -1048,7 +1048,7 @@ describe('the pinned child emits a portable build module', () => {
 			grammar: 'python',
 			node: 'PythonNode',
 			map: 'PythonMap',
-			imports: { vocabulary: '@sittir/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: '@sittir/common/utils', types: '../types.js', internal: '../types-internal.js', surface: '@sittir/types', words: '../refused-words.js' },
+			imports: { vocabulary: '@semmetree/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@semmetree/common/portable/utils', nodes: '@semmetree/common/utils', types: '../types.js', internal: '../types-internal.js', surface: '@semmetree/types', words: '../refused-words.js' },
 			table: {
 				builders: { functionDefinition: 'config', block: 'nullary', suiteBlock: 'forwarded', expressionStatement: 'direct', string: 'nullary', typeParams: 'forwarded', typeParamsItems: 'elements', typeVar: 'nullary', formalParameters: 'forwarded', formalParametersElements: 'elements', requiredParameter: 'nullary' },
 				paths: {
@@ -1115,7 +1115,7 @@ describe('the pinned child emits a portable build module', () => {
 			grammar: 'python',
 			node: 'PythonNode',
 			map: 'PythonMap',
-			imports: { vocabulary: '@sittir/types/vocabulary', builders: './builders.js', map: './map.js', utils: './utils.ts', nodes: './nodes.js', types: '../types.js', internal: '../types-internal.js', surface: '@sittir/types', words: '../refused-words.js' },
+			imports: { vocabulary: '@semmetree/types/vocabulary', builders: './builders.js', map: './map.js', utils: './utils.ts', nodes: './nodes.js', types: '../types.js', internal: '../types-internal.js', surface: '@semmetree/types', words: '../refused-words.js' },
 			table: {
 				builders: { either: 'spread', one: 'nullary' },
 				paths: {
@@ -1175,7 +1175,7 @@ describe('the pinned child emits a portable build module', () => {
 			grammar: 'python',
 			node: 'PythonNode',
 			map: 'PythonMap',
-			imports: { vocabulary: '@sittir/types/vocabulary', builders: './builders.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: './nodes.js', types: '../types.js', internal: '../types-internal.js', surface: '@sittir/types', words: '../refused-words.js' },
+			imports: { vocabulary: '@semmetree/types/vocabulary', builders: './builders.js', map: './map.js', utils: '@semmetree/common/portable/utils', nodes: './nodes.js', types: '../types.js', internal: '../types-internal.js', surface: '@semmetree/types', words: '../refused-words.js' },
 			table: {
 				builders: { owner: 'config', heldOne: 'config', heldTwo: 'config', one: 'nullary', two: 'nullary' },
 				paths: {
@@ -1273,7 +1273,7 @@ describe('the pinned child emits a portable build module', () => {
 			grammar: 'python',
 			node: 'PythonNode',
 			map: 'PythonMap',
-			imports: { vocabulary: '@sittir/types/vocabulary', builders: './builders.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: './nodes.js', types: '../types.js', internal: '../types-internal.js', surface: '@sittir/types', words: '../refused-words.js' },
+			imports: { vocabulary: '@semmetree/types/vocabulary', builders: './builders.js', map: './map.js', utils: '@semmetree/common/portable/utils', nodes: './nodes.js', types: '../types.js', internal: '../types-internal.js', surface: '@semmetree/types', words: '../refused-words.js' },
 			table: {
 				builders: { execStatement: 'config', identifier: 'text' },
 				branches: { execStatement: { keys: ['globals', 'locals'], needed: ['globals'], options: [] } },
@@ -1307,7 +1307,7 @@ describe('the pinned child emits a portable build module', () => {
 			grammar: 'python',
 			node: 'PythonNode',
 			map: 'PythonMap',
-			imports: { vocabulary: '@sittir/types/vocabulary', builders: './builders.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: './nodes.js', types: '../types.js', internal: '../types-internal.js', surface: '@sittir/types', words: '../refused-words.js' },
+			imports: { vocabulary: '@semmetree/types/vocabulary', builders: './builders.js', map: './map.js', utils: '@semmetree/common/portable/utils', nodes: './nodes.js', types: '../types.js', internal: '../types-internal.js', surface: '@semmetree/types', words: '../refused-words.js' },
 			table: {
 				builders: { functionDefinition: 'config', suiteInline: 'config', block: 'config', identifier: 'text' },
 				paths: {
@@ -1365,7 +1365,7 @@ describe('the pinned child emits a portable build module', () => {
 			grammar: 'rust',
 			node: 'RustNode',
 			map: 'RustMap',
-			imports: { vocabulary: '@sittir/types/vocabulary', builders: './builders.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: './nodes.js', types: '../types.js', internal: '../types-internal.js', surface: '@sittir/types', words: '../refused-words.js' },
+			imports: { vocabulary: '@semmetree/types/vocabulary', builders: './builders.js', map: './map.js', utils: '@semmetree/common/portable/utils', nodes: './nodes.js', types: '../types.js', internal: '../types-internal.js', surface: '@semmetree/types', words: '../refused-words.js' },
 			table: {
 				builders: { block: 'config', expressionStatement: 'config', macroInvocation: 'config', identifier: 'text' },
 				paths: {
@@ -1406,7 +1406,7 @@ describe('the pinned child emits a portable build module', () => {
 			grammar: 'typescript',
 			node: 'TypescriptNode',
 			map: 'TypeScriptMap',
-			imports: { vocabulary: '@sittir/types/vocabulary', builders: './builders.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: './nodes.js', types: '../types.js', internal: '../types-internal.js', surface: '@sittir/types', words: '../refused-words.js' },
+			imports: { vocabulary: '@semmetree/types/vocabulary', builders: './builders.js', map: './map.js', utils: '@semmetree/common/portable/utils', nodes: './nodes.js', types: '../types.js', internal: '../types-internal.js', surface: '@semmetree/types', words: '../refused-words.js' },
 			table: {
 				builders: { parenthesizedSequence: 'config', parenthesizedExpression: 'config', sequenceExpression: 'nullary', awaitExpression: 'nullary' },
 				paths: {
@@ -1445,7 +1445,7 @@ describe('the pinned child emits a portable build module', () => {
 			grammar: 'typescript',
 			node: 'TypescriptNode',
 			map: 'TypeScriptMap',
-			imports: { vocabulary: '@sittir/types/vocabulary', builders: './builders.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: './nodes.js', types: '../types.js', internal: '../types-internal.js', surface: '@sittir/types', words: '../refused-words.js' },
+			imports: { vocabulary: '@semmetree/types/vocabulary', builders: './builders.js', map: './map.js', utils: '@semmetree/common/portable/utils', nodes: './nodes.js', types: '../types.js', internal: '../types-internal.js', surface: '@semmetree/types', words: '../refused-words.js' },
 			table: {
 				builders: { unaryExpression: 'config', intLiteral: 'direct', floatLiteral: 'direct' },
 				paths: {
@@ -1491,7 +1491,7 @@ describe('the pinned child emits a portable build module', () => {
 			grammar: 'typescript',
 			node: 'TypescriptNode',
 			map: 'TypeScriptMap',
-			imports: { vocabulary: '@sittir/types/vocabulary', builders: './builders.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: './nodes.js', types: '../types.js', internal: '../types-internal.js', surface: '@sittir/types', words: '../refused-words.js' },
+			imports: { vocabulary: '@semmetree/types/vocabulary', builders: './builders.js', map: './map.js', utils: '@semmetree/common/portable/utils', nodes: './nodes.js', types: '../types.js', internal: '../types-internal.js', surface: '@semmetree/types', words: '../refused-words.js' },
 			table: {
 				builders: { parameterDeclaration: 'config', qualifiedType: 'nullary', typeIdentifier: 'nullary' },
 				paths: {
@@ -1516,7 +1516,7 @@ describe('the pinned child emits a portable build module', () => {
 		expect(diagnostics).toEqual([]);
 		expect(text).toContain("case 'identifier.qualified':");
 		expect(text).not.toContain("case 'type.primitive.boolean':");
-		expect(aliasIn(text, 'declaration_parameter$30_type$Item')).toMatch(/Text<TypeScriptMap, 'type\.primitive\.boolean'>.*TypeScriptMap\['nodes'\]\['type\.primitive\.boolean'\]/s);
+		expect(aliasIn(text, 'declaration_parameter$30_type$Item')).toMatch(/Text<TypeScriptMap, 'type\.primitive\.boolean'>.*NodeInput<TypeScriptMap, 'type\.primitive\.boolean'>/s);
 	}, 60_000);
 
 	it("places facts in the container that spells them, at the index and in the spelling $at records, and builds the container at the root when a fact is set or a slot it holds is stated", async () => {
@@ -1548,7 +1548,7 @@ describe('the pinned child emits a portable build module', () => {
 			grammar: 'python',
 			node: 'PythonNode',
 			map: 'PythonMap',
-			imports: { vocabulary: '@sittir/types/vocabulary', builders: './builders.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: './nodes.js', types: '../types.js', internal: '../types-internal.js', surface: '@sittir/types', words: '../refused-words.js' },
+			imports: { vocabulary: '@semmetree/types/vocabulary', builders: './builders.js', map: './map.js', utils: '@semmetree/common/portable/utils', nodes: './nodes.js', types: '../types.js', internal: '../types-internal.js', surface: '@semmetree/types', words: '../refused-words.js' },
 			table: {
 				builders: { functionDefinition: 'config', decoratedDefinition: 'config', decorator: 'config', identifier: 'text', attribute: 'config', block: 'config' },
 				paths: {
@@ -1656,7 +1656,7 @@ describe('the generated build of an arm whose slot a merge mount fills', () => {
 		grammar: 'g',
 		map: 'GMap',
 		node: 'GNode',
-		imports: { vocabulary: '@sittir/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: '@sittir/common/utils', types: '../types.js', internal: '../types-internal.js', surface: '@sittir/types', words: '../refused-words.js' },
+		imports: { vocabulary: '@semmetree/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@semmetree/common/portable/utils', nodes: '@semmetree/common/utils', types: '../types.js', internal: '../types-internal.js', surface: '@semmetree/types', words: '../refused-words.js' },
 		table,
 		slots: {
 			'expression.call.member': { function: exact(['expression.member']), typeArguments: exact(['identifier'], true) },
@@ -1732,7 +1732,7 @@ describe('the generated build of arms picked by the texts of a slot', () => {
 		grammar: 'g',
 		map: 'GMap',
 		node: 'GNode',
-		imports: { vocabulary: '@sittir/types/vocabulary', builders: './builders.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: './nodes.js', types: '../types.js', internal: '../types-internal.js', surface: '@sittir/types', words: '../refused-words.js' },
+		imports: { vocabulary: '@semmetree/types/vocabulary', builders: './builders.js', map: './map.js', utils: '@semmetree/common/portable/utils', nodes: './nodes.js', types: '../types.js', internal: '../types-internal.js', surface: '@semmetree/types', words: '../refused-words.js' },
 		table: {
 			builders: { special: 'config', method: 'config', identifier: 'text' },
 			paths: {
@@ -1769,7 +1769,7 @@ describe('the generated build of a route to the items after a first one', () => 
 		grammar: 'g',
 		map: 'GMap',
 		node: 'GNode',
-		imports: { vocabulary: '@sittir/types/vocabulary', builders: './builders.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: './nodes.js', types: '../types.js', internal: '../types-internal.js', surface: '@sittir/types', words: '../refused-words.js' },
+		imports: { vocabulary: '@semmetree/types/vocabulary', builders: './builders.js', map: './map.js', utils: '@semmetree/common/portable/utils', nodes: './nodes.js', types: '../types.js', internal: '../types-internal.js', surface: '@semmetree/types', words: '../refused-words.js' },
 		table: {
 			builders: { method: 'config', parameters: 'forwarded', parametersElements: 'elements', identifier: 'text' },
 			paths: {
@@ -1830,7 +1830,7 @@ describe('the generated build of a slot spelled from holes', () => {
 		grammar: 'g',
 		map: 'GMap',
 		node: 'GNode',
-		imports: { vocabulary: '@sittir/types/vocabulary', builders: './builders.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: './nodes.js', types: '../types.js', internal: '../types-internal.js', surface: '@sittir/types', words: '../refused-words.js' },
+		imports: { vocabulary: '@semmetree/types/vocabulary', builders: './builders.js', map: './map.js', utils: '@semmetree/common/portable/utils', nodes: './nodes.js', types: '../types.js', internal: '../types-internal.js', surface: '@semmetree/types', words: '../refused-words.js' },
 		table: {
 			builders: { method: 'config', generics: 'elements', identifier: 'text' },
 			paths: {
@@ -1934,7 +1934,7 @@ describe('the generated build of a form built through the container that sets it
 		grammar: 'g',
 		map: 'GMap',
 		node: 'GNode',
-		imports: { vocabulary: '@sittir/types/vocabulary', builders: './builders.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: './nodes.js', types: '../types.js', internal: '../types-internal.js', surface: '@sittir/types', words: '../refused-words.js' },
+		imports: { vocabulary: '@semmetree/types/vocabulary', builders: './builders.js', map: './map.js', utils: '@semmetree/common/portable/utils', nodes: './nodes.js', types: '../types.js', internal: '../types-internal.js', surface: '@semmetree/types', words: '../refused-words.js' },
 		table: {
 			builders: { file: 'spread', ambient: 'direct', 'ambient.global': 'nullary', binding: 'nullary' },
 			paths: {

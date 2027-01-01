@@ -3,10 +3,10 @@
  * that grammar's declared render options with no cast, and a concrete grammar still
  * rejects an option it does not declare.
  *
- * Compile-time only: `pnpm --filter @sittir/tools type-check`.
+ * Compile-time only: `pnpm --filter @semmetree/tools type-check`.
  */
 
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 import { languageByName, type LanguageApis } from '../src/languages.ts';
 
 export async function engineByName<G extends keyof LanguageApis>(name: G, render?: LanguageApis[G]['options']) {

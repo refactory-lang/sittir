@@ -1,8 +1,8 @@
 import { type ContainerCapture, KNOWN_PREDICATE_OPERATORS, SUB_GRAMMARS, WILDCARD, isFixedText } from './facts.ts';
-import { type ModelSlot } from '@sittir/model/node-model-portable';
+import { type ModelSlot } from '@semmetree/model/node-model-portable';
 import { camel, snake } from './names.ts';
-import { HOST_NAMESPACES, type Vocabulary } from './vocabulary.ts';
-import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
+import { defaultPlaceOf, HOST_NAMESPACES, type Vocabulary } from './vocabulary.ts';
+import type { GrammarDiagnostic } from '@semmetree/model/diagnostics';
 import { type GrammarInput, type GrammarRoutes, capturedKinds, concreteKinds, containerCaptureSlot, containerSlots, declaredContainerKinds, formsOf, guaranteedBy, holdsContainer, isLayout, modelNode, readsList, resolveRoutes, slotFor, spelledMemberText, uncapturedKinds, uncapturedKindsText, unenteredForms, unreadClaims, unreadClaimText } from './routes.ts';
 
 interface Resolution {
@@ -593,7 +593,24 @@ export function vocabularyDiagnostics(input: GrammarInput): GrammarDiagnostic[] 
 			canProceed,
 			message
 		});
-	return [...undeclaredClaims(d, input.vocabulary).map(diagnostic(false)), ...undeclaredSlots(d, input.vocabulary).map(diagnostic(true))];
+	return [...undeclaredClaims(d, input.vocabulary).map(diagnostic(false)), ...undeclaredSlots(d, input.vocabulary).map(diagnostic(true)), ...placeDiagnostics(input)];
+}
+
+export function placeDiagnostics({ grammar, bindings, vocabulary }: Pick<GrammarInput, 'grammar' | 'bindings' | 'vocabulary'>): GrammarDiagnostic[] {
+	const refused = (code: string, path: string, message: string): GrammarDiagnostic => ({ scope: 'grammar', grammar, code, severity: 'fail', canProceed: false, message: `bindings.scm${message}`, details: { path } });
+	return [...Map.groupBy(bindings.claims, ({ vocab }) => vocab)].flatMap(([path, claims]) => {
+		const kinds = [...new Set(claims.map(({ kind }) => kind))];
+		const named = claims.filter(({ place }) => place !== undefined);
+		if (kinds.length === 1) return named.slice(0, 1).map(({ kind, place, line }) => refused('place-alone', path, ` line ${line}: ${kind} names its form ${place}, and no other kind claims ${path}; a name tells the kinds of one path apart`));
+		const repeated = named.flatMap((claim, i) => {
+			const first = named.slice(0, i).find(({ kind, place }) => place === claim.place && kind !== claim.kind);
+			return first === undefined ? [] : [refused('place-repeated', path, ` line ${claim.line}: ${claim.kind} names its form of ${path} ${claim.place}, which line ${first.line} names ${first.kind}`)];
+		});
+		const expected = defaultPlaceOf(vocabulary, path);
+		if (expected === undefined || named.some(({ place }) => place === expected)) return repeated;
+		const held = kinds.map((kind) => kind ?? 'a token');
+		return [...repeated, refused('default-form-unclaimed', path, `: ${held.slice(0, -1).join(', ')} and ${held.at(-1)} claim ${path}, which builds its form ${expected} on its own, and ${held.length === 2 ? 'neither' : 'none of them'} has that name; end the claim of one in .${expected}`)];
+	});
 }
 
 export type Scalar = 'string' | 'boolean' | 'number';

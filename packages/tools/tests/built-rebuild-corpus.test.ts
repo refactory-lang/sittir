@@ -11,9 +11,9 @@
 // children it built for it too, so a corpus with refused cases holds no record
 // either; the refusal is made here, by one kind's factory throwing.
 import { afterAll, describe, expect, it, vi } from 'vitest';
-import { isLeafLiteral, isNode, snapshotOf, storedSlotValues } from '@sittir/common/utils';
+import { isLeafLiteral, isNode, snapshotOf, storedSlotValues } from '@semmetree/common/utils';
 import { arenaRefOf } from '../../common/src/built-ref.ts';
-import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
+import { FULL_PIPELINE_TIMEOUT } from '@semmetree/model/timeouts';
 import {
 	buildFactoryNodeFromReference,
 	loadNativeEngine,

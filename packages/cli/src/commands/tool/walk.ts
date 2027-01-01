@@ -9,7 +9,7 @@ export const walk: CommandModule = {
 			.option('-s, --source <text>', 'Source text to parse')
 			.option('--render', 'Render each visited node')
 			.action(async (opts: { grammar?: string; source?: string; render?: boolean }) => {
-				const { walk: runWalk } = await import('@sittir/tools');
+				const { walk: runWalk } = await import('@semmetree/tools');
 				const code = await runWalk({
 					grammar: opts.grammar ?? 'rust',
 					source: opts.source,

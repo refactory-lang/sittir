@@ -1,8 +1,8 @@
 import { afterAll, describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
-import type { NativeEngineLike } from '@sittir/common/engine';
-import { allGrammars } from '@sittir/codegen/grammars';
-import { ERROR_KIND_ID } from '@sittir/model/error-kind';
+import { createEngine } from '@semmetree/common';
+import type { NativeEngineLike } from '@semmetree/common/engine';
+import { allGrammars } from '@semmetree/codegen/grammars';
+import { ERROR_KIND_ID } from '@semmetree/model/error-kind';
 import { layoutOf } from '../../common/src/node-data.ts';
 import { languageByName } from '../src/languages.ts';
 import { disposeNativeEngines, loadCorpusEntries, loadSlotAccessorOf, wrappedNodesOf } from '../src/validate/common.ts';

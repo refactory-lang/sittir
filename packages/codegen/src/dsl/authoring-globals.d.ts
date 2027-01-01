@@ -1,4 +1,4 @@
-import type { SeqRule, ChoiceRule, FieldRule, RepeatRule, Repeat1Rule, TokenRule, AliasRule, SymbolRule, StringRule, PrecRule, PrecLeftRule, PrecRightRule, PrecDynamicRule, ReservedRule, ImmediateTokenRule, BlankRule, EofRule } from '@sittir/model/grammar-json';
+import type { SeqRule, ChoiceRule, FieldRule, RepeatRule, Repeat1Rule, TokenRule, AliasRule, SymbolRule, StringRule, PrecRule, PrecLeftRule, PrecRightRule, PrecDynamicRule, ReservedRule, ImmediateTokenRule, BlankRule, EofRule } from '@semmetree/model/grammar-json';
 import type { AuthoringRule, ToGrammarRule, AuthoringRulesToRules } from '../grammar-shapes/authoring-rule.ts';
 import type { GrammarResult } from './enrich.ts';
 import type { LayerOptions, PendingBase } from './layer.ts';

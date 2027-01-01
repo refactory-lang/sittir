@@ -6,7 +6,7 @@ Measured on master `ffe35c80b`, after one-view-per-kind Tasks 5 and 6 (the one-w
 
 ## Method
 
-The probe is the read census of `docs/superpowers/probes/2026-11-17-read-coordinate-census/`, extended in place: the ignored test `rust/crates/sittir-parity-tests/tests/read_census.rs` gains a `textref` section. For each source it reads the records with `Engine::parse_records`, walks them from the root with the arena's public decoders, and counts:
+The probe is the read census of `docs/superpowers/probes/2026-11-17-read-coordinate-census/`, extended in place: the ignored test `rust/crates/semmetree-parity-tests/tests/read_census.rs` gains a `textref` section. For each source it reads the records with `Engine::parse_records`, walks them from the root with the arena's public decoders, and counts:
 
 - each leaf cell's and captured-text cell's span length, bucketed, and the largest byte offset a span ends at;
 - each row's facts beyond its kind and span (`NodeFacts` and `inner`), by the row's role (slot content, trivia, or unnamed: inside a row a cell names);
@@ -21,7 +21,7 @@ The scripts in this directory:
 - `run.sh <out.jsonl> [<corpora dir>...]` runs the census over every paired-run corpus (`scripts/ci/paired-refs/corpus-<grammar>.json`) and over each corpus a corpora dir holds;
 - `halve.mjs` writes the malformed corpus: each source of a fetched corpus cut to its first half of lines, as an editor holds a file mid-edit;
 - `analyze.mjs <out.jsonl>` prints the census tables;
-- `admitted.mjs <out.jsonl>` joins each slot's observed leaf kinds with the kinds the slot admits in `packages/<grammar>/.sittir/node-model.json5`: the rule each slot value names, through supertypes, kept where it is a variable-text leaf (`pattern` or `lexedPattern`) or an alias stored as one; an alias holder's slots are its storage's. Kind ids resolve to rule names through the grammar's generated `KIND_NAMES`;
+- `admitted.mjs <out.jsonl>` joins each slot's observed leaf kinds with the kinds the slot admits in `packages/<grammar>/.smtree/node-model.json5`: the rule each slot value names, through supertypes, kept where it is a variable-text leaf (`pattern` or `lexedPattern`) or an alias stored as one; an alias holder's slots are its storage's. Kind ids resolve to rule names through the grammar's generated `KIND_NAMES`;
 - `slot-contract.mjs` is that slot-contract lookup, which `admitted.mjs` and the candidates probe (`../2026-12-07-textref-candidates/`) share;
 - `retention.mts` measures what a kept leaf text or leaf node retains after its tree is released;
 - `kinds.mjs` decides each leaf's kind as a layout without a stored kind would: by its slot, or by its text against the slot's admitted kinds' whole-text patterns, and times the text decision;
@@ -29,7 +29,7 @@ The scripts in this directory:
 
 `read_census.rs`'s second ignored test, `read_chunk_numbers`, reads every source of a corpus into one engine, releases none, and counts the chunks the engine then holds (`chunk-numbers.jsonl`). Its per-read dump also counts each read's leaf and captured-text cells and its allocations longer than a chunk, which take a chunk of their own.
 
-With `SITTIR_CENSUS_LEAVES=<file>` the census also writes each leaf and captured-text cell's facts, one line each, which the candidates probe lays out.
+With `SMTREE_CENSUS_LEAVES=<file>` the census also writes each leaf and captured-text cell's facts, one line each, which the candidates probe lays out.
 
 `report.md` holds every table for the runs below. The corpora: the five paired-run corpora; matter.js and next.js at the commits `scripts/ci/paired-refs/reference/corpora.json` pins, fetched with `fetch-corpora.py` as the November census was (`.ts`, `.mts` and `.cts` files, no declaration files); and matter.js halved.
 
@@ -59,8 +59,8 @@ The last column is wrong for an engine holding many reads: the census reads each
 | next.js | 5,563 | 2,118 | 1,160 | 3,278 | 0.59 |
 | matter.js and next.js | 7,973 | 3,138 | 1,722 | 4,860 | 0.61 |
 | matter.js halved | 2,410 | 282 | 336 | 618 | 0.26 |
-| sittir's TypeScript (`packages/`) | 2,763 | 6,403 | 743 | 7,146 | 2.59 |
-| sittir's rust crates | 178 | 2,723 | 109 | 2,832 | 15.9 |
+| semmetree's TypeScript (`packages/`) | 2,763 | 6,403 | 743 | 7,146 | 2.59 |
+| semmetree's rust crates | 178 | 2,723 | 109 | 2,832 | 15.9 |
 | Python standard library | 2,059 | 6,021 | 1,132 | 7,153 | 3.47 |
 | cargo registry | 18,470 | 39,195 | 9,138 | 48,333 | 2.62 |
 
@@ -140,7 +140,7 @@ A leaf cell names a row, which holds the leaf's decided kind (the user's ruling 
 | paired regex | 18 | 13 | 15.5% | 15.5% |
 | paired scm | 10 | 9 | 100% | 84.2% |
 
-Every observed kind is one its slot admits. Observation overstates what the contract decides: most leaves sit in a slot that admits several leaf kinds yet holds one in practice. On matter.js and next.js the heaviest are `member_expression.property` (identifier or private property identifier), a string's elements (its fragment or an escape sequence), and expression slots such as `call_expression.function`, `member_expression.object` and `arguments.elements`, which admit identifier and the 12 leaf kinds sittir splits `number` into.
+Every observed kind is one its slot admits. Observation overstates what the contract decides: most leaves sit in a slot that admits several leaf kinds yet holds one in practice. On matter.js and next.js the heaviest are `member_expression.property` (identifier or private property identifier), a string's elements (its fragment or an escape sequence), and expression slots such as `call_expression.function`, `member_expression.object` and `arguments.elements`, which admit identifier and the 12 leaf kinds semmetree splits `number` into.
 
 Named among its slot's admitted leaf kinds, every leaf's kind fits in 4 bits:
 
@@ -201,11 +201,11 @@ Under arena storage a leaf's first `$text()` is a slice of the source's one stri
 
 ### What decides a leaf's kind
 
-`kinds.mjs` (`kinds.jsonl`). No leaf on any corpus is of an affixed kind: an affixed kind has a content slot, so it has a record, whose header holds its kind. A leaf's slot decides its kind for 12% (matter.js) to 42% (sittir's rust) of parsed leaves; one whole-text pattern among the slot's admitted kinds decides 60–87%; 0–0.1% are undecided where two patterns overlap (python's `{{` and `}}`, rust's comment variants, typescript template text with `$`), 0.8% on the paired python corpus. The text decision costs one regex test per access, 18–46 ns a leaf by corpus, and python's `integer_decimal_imaginary` pattern, which nests one unbounded quantifier in another, does not return in JavaScript on a 66-digit integer; the census sets apart long leaves in slots with such a pattern. A built leaf has no slot when it is made, so its kind is stored either way.
+`kinds.mjs` (`kinds.jsonl`). No leaf on any corpus is of an affixed kind: an affixed kind has a content slot, so it has a record, whose header holds its kind. A leaf's slot decides its kind for 12% (matter.js) to 42% (semmetree's rust) of parsed leaves; one whole-text pattern among the slot's admitted kinds decides 60–87%; 0–0.1% are undecided where two patterns overlap (python's `{{` and `}}`, rust's comment variants, typescript template text with `$`), 0.8% on the paired python corpus. The text decision costs one regex test per access, 18–46 ns a leaf by corpus, and python's `integer_decimal_imaginary` pattern, which nests one unbounded quantifier in another, does not return in JavaScript on a 66-digit integer; the census sets apart long leaves in slots with such a pattern. A built leaf has no slot when it is made, so its kind is stored either way.
 
 ### Offsets and lengths
 
-`spans.mjs` (`spans.jsonl`). The largest offset takes 23 bits (sittir's generated TypeScript) and the largest length 17 (the cargo sample). A one-word `offset:23 | length:9` holds all but 0.006–0.39% of spans on every corpus; `22 | 10` misses 3.8% on sittir's TypeScript.
+`spans.mjs` (`spans.jsonl`). The largest offset takes 23 bits (semmetree's generated TypeScript) and the largest length 17 (the cargo sample). A one-word `offset:23 | length:9` holds all but 0.006–0.39% of spans on every corpus; `22 | 10` misses 3.8% on semmetree's TypeScript.
 
 ## Navigation facts and their readers
 

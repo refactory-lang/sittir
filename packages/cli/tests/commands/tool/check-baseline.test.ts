@@ -1,9 +1,9 @@
 import { describe, it, expect, vi } from 'vitest';
 import { Command } from 'commander';
 
-vi.mock('@sittir/tools', () => ({ checkBaseline: vi.fn().mockResolvedValue(0) }));
+vi.mock('@semmetree/tools', () => ({ checkBaseline: vi.fn().mockResolvedValue(0) }));
 import { checkBaseline as checkBaselineCmd } from '../../../src/commands/tool/check-baseline.ts';
-import { checkBaseline as runCheckBaseline } from '@sittir/tools';
+import { checkBaseline as runCheckBaseline } from '@semmetree/tools';
 
 describe('tool check-baseline command', () => {
 	it('registers with --collect and --base/--head options', () => {

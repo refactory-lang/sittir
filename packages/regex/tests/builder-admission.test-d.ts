@@ -3,12 +3,12 @@
  * node of the slot's kinds, built, parsed or a draft, checked by kind; never
  * a node of another kind, and never the storage shape.
  *
- * Compile-time only: `pnpm --filter @sittir/regex type-check`.
+ * Compile-time only: `pnpm --filter @semmetree/regex type-check`.
  */
 
 import type * as T from '../src/types.ts';
 import regex from '../src/index.ts';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 
 const re = await createEngine(regex);
 const reStrict = await createEngine(regex, { api: 'strict' });

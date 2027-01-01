@@ -3,7 +3,7 @@
  * every single-slot wrapper it meets, and a wrapper's own slot reads through
  * the rest of its chain.
  *
- * Compile-time only: `pnpm --filter @sittir/typescript type-check`.
+ * Compile-time only: `pnpm --filter @semmetree/typescript type-check`.
  */
 
 import type * as T from '../src/types.ts';

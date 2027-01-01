@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { buildsOnlyItem } from '@sittir/model/portable-seats';
-import type { PortableSlotRoute } from '@sittir/model/portable-table';
+import { buildsOnlyItem } from '@semmetree/model/portable-seats';
+import type { PortableSlotRoute } from '@semmetree/model/portable-table';
 
 describe('buildsOnlyItem', () => {
 	const route = (list: boolean, many: boolean, kind: number): PortableSlotRoute => ({

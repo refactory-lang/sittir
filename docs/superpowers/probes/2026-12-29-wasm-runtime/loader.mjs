@@ -3,7 +3,7 @@ import { instantiateNapiModule, createContext, WASI, emnapiAsyncWorkPlugin, emna
 // A worker owns one grammar instance. Never publish a partially initialized binding.
 let active;
 export function getActiveBackend() {
-  if (!active) throw new Error('Sittir Wasm is not initialized');
+  if (!active) throw new Error('Semmetree Wasm is not initialized');
   return active;
 }
 export function refuse() {
@@ -38,7 +38,7 @@ export async function initialize(bytes, expectedHash) {
     }
   });
   const native = liveBindings(napiModule.exports, napiModule.emnapi, memory);
-  const engine = native.SittirEngine ? new native.SittirEngine() : undefined;
+  const engine = native.SemmetreeEngine ? new native.SemmetreeEngine() : undefined;
   try {
     for (const [field, expected, actual] of [
       ['render hash', expectedHash, engine ? engine.renderModuleHash : native.renderModuleHash()],
@@ -123,10 +123,10 @@ function liveBindings(native, emnapi, memory) {
   }
   const binding = { ...native };
   for (const [name, fn] of Object.entries(native)) {
-    if (typeof fn === 'function' && name !== 'SittirEngine') binding[name] = wrap(fn);
+    if (typeof fn === 'function' && name !== 'SemmetreeEngine') binding[name] = wrap(fn);
   }
   binding.writeText = binding.renderToFile = binding.arenaRenderToFile = refuse;
-  const proto = binding.SittirEngine?.prototype ?? binding;
+  const proto = binding.SemmetreeEngine?.prototype ?? binding;
   const { readSource } = proto;
   proto.readSource = function (input, ...rest) {
     if (typeof input === 'string') return refuse();

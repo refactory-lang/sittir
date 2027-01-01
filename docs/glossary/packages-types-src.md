@@ -58,7 +58,7 @@ The `layout` group key that carries the newline setting. Absent when the grammar
 
 ### `packages/types/src/engine-api.ts::TriviaFacts`
 
-The grammar facts `$trivia` checks against: each kind's name, the gaps an empty node of each kind holds inner trivia in, and `ir.comment`, which builds a loose string into its default arm (taking either the full spelling or the interior). It lives here so a language's hooks can carry it without importing `@sittir/common`, which re-exports it.
+The grammar facts `$trivia` checks against: each kind's name, the gaps an empty node of each kind holds inner trivia in, and `ir.comment`, which builds a loose string into its default arm (taking either the full spelling or the interior). It lives here so a language's hooks can carry it without importing `@semmetree/common`, which re-exports it.
 
 Every member is `readonly`, `comment` included: the facts belong to the language and are frozen where the language module builds them, so an engine cannot change them for the others. The comment coercer is a per-language fact fixed when `hooks` is built; nothing per engine sets it.
 
@@ -138,7 +138,7 @@ The optional `hydrate` hook reuses the grammar's `hydrateChild` for a shallow ch
 
 ### `packages/types/src/engine-api.ts::LanguageHooks::draftBuilders`
 
-The language's draft builders (`factories/draft.ts`), loaded with every engine so that a synchronous callback can build through them.
+The language's draft builders (`draft/build.ts`), loaded with every engine so that a synchronous callback can build through them.
 
 ### `packages/types/src/engine-api.ts::LanguageHooks::resolveSlot`
 
@@ -218,7 +218,7 @@ The item type of a slot's read when the slot is a list, else the read itself. A 
 
 ### `packages/types/src/type-utils.ts::IsExactly`
 
-Whether two types are identical, by comparing two generic signatures that differ only in `A` and `B`. The comparison is between function types, which are not generic objects, so it resolves even while `A` and `B` are still deferred type parameters. It is the one identity test of `@sittir/types`: `RenderOptionsCheck` skips its check on it, and the refusal walk stops on it (`Refusals`). It lives in a module the package does not re-export, so it is not public. type-fest's `IsEqual` is not used in its place: it first tests assignability both ways, which does not resolve while `A` and `B` are deferred type parameters, so a caller generic over the language could no longer forward options typed `API['options']`, and across the refusal walk it costs about nine percent more instantiations.
+Whether two types are identical, by comparing two generic signatures that differ only in `A` and `B`. The comparison is between function types, which are not generic objects, so it resolves even while `A` and `B` are still deferred type parameters. It is the one identity test of `@semmetree/types`: `RenderOptionsCheck` skips its check on it, and the refusal walk stops on it (`Refusals`). It lives in a module the package does not re-export, so it is not public. type-fest's `IsEqual` is not used in its place: it first tests assignability both ways, which does not resolve while `A` and `B` are deferred type parameters, so a caller generic over the language could no longer forward options typed `API['options']`, and across the refusal walk it costs about nine percent more instantiations.
 
 ### `packages/types/src/type-utils.ts::IsKindConstant`
 
@@ -488,7 +488,7 @@ The surface of every engine-bound node, computed from a kind's main interface an
 
 ### `packages/types/src/node-surface.ts::ParsedOf`
 
-The surface of a tree-bound node: the same computation as `BoundOf` with children resolved through the id-keyed map of `.Parsed` interfaces, so a parsed node's children are parsed nodes. A seated group's slot and flattened keys are left to `FlatShapesOf`, as for `BoundOf`. It receives only the parsed map. A parsed node carries its position (`$span`, a `ByteSpan`) at run time, but the position is not part of the public node type; internal tools read it through `spanOf` in `@sittir/common/utils`. The emitted `X.Parsed` interface of a kind with a structure adds `HoldsTree`, the node methods and `$with` through `WithNode`, which takes the `.Bound` map, because a slot replaced through `$with` holds a factory node until it is committed and reads as its `.Bound` surface. A terminal kind's `X.Parsed` does not go through `ParsedOf`: it is the leaf's data over `HoldsTree`, with no node methods and no `$with`, because a parsed leaf is plain data.
+The surface of a tree-bound node: the same computation as `BoundOf` with children resolved through the id-keyed map of `.Parsed` interfaces, so a parsed node's children are parsed nodes. A seated group's slot and flattened keys are left to `FlatShapesOf`, as for `BoundOf`. It receives only the parsed map. A parsed node carries its position (`$span`, a `ByteSpan`) at run time, but the position is not part of the public node type; internal tools read it through `spanOf` in `@semmetree/common/utils`. The emitted `X.Parsed` interface of a kind with a structure adds `HoldsTree`, the node methods and `$with` through `WithNode`, which takes the `.Bound` map, because a slot replaced through `$with` holds a factory node until it is committed and reads as its `.Bound` surface. A terminal kind's `X.Parsed` does not go through `ParsedOf`: it is the leaf's data over `HoldsTree`, with no node methods and no `$with`, because a parsed leaf is plain data.
 
 ### `packages/types/src/node-surface.ts::Admit`
 
@@ -708,7 +708,7 @@ Each kind's slot flags by stamped kind id and slot accessor (`slotFlagsOf`): for
 
 ### `packages/types/src/query-plan.ts::StepAnchor`
 
-The one anchor vocabulary shared by a portable read test's `via` step, a plan's `child` step and a build table's step (`PortableSlotStep::anchor`), declared with the query plan, which the build table's module in `@sittir/model` imports it from: `first`, `last`, `rest`, which reaches every value after the first, or `only`, which reaches the value only when the slot holds exactly one.
+The one anchor vocabulary shared by a portable read test's `via` step, a plan's `child` step and a build table's step (`PortableSlotStep::anchor`), declared with the query plan, which the build table's module in `@semmetree/model` imports it from: `first`, `last`, `rest`, which reaches every value after the first, or `only`, which reaches the value only when the slot holds exactly one.
 
 ### `packages/types/src/query-plan.ts::SlotSubject`
 
@@ -1488,7 +1488,7 @@ Refuses the spread signature for exactly one argument. That call belongs to the 
 
 ### `packages/types/src/node-surface.ts::NoMoreNames`
 
-What may follow a single name: nothing, as no value has the type. It refuses `names.map(build.identifier)`. It also carries the language's reserved words, from which an edit's builders refuse them (`draft-surface.ts::DraftBuilders`), since the overloads of a builder can't be asked about one text.
+What may follow a single name: nothing, as no value has the type. It refuses `names.map(build.identifier)`. It also carries what the builder refuses, as three lists: the language's reserved words, those the first of several names refuses, and those each later one does. An edit's builders read them from it (`draft-surface.ts::AfterOneName`), since the overloads of a builder can't be asked about one text.
 
 ### `packages/types/src/node-surface.ts::NameArgs`
 
@@ -1496,15 +1496,39 @@ The `LooseArgs` row of a grammar's plain name: every argument list its default b
 
 ### `packages/types/src/node-surface.ts::NamesHeld`
 
-The config that several names stand for, nested from the left end. The builder's return type reads from it what each slot of the built name holds, so a slot that takes only a path of plain names, such as rust's type slots, takes the result. `never` for a list of unknown length, which gives any node of the kind.
+The config that several names stand for, nested from the left end; `never` for a list of unknown length. Where the left end of a language's qualified name is a qualified name of one part (python), a lone name on the left is held as that (`LeftHeld`), so the type says what the builder makes of it.
+
+### `packages/types/src/node-surface.ts::LeftHeld`
+
+What the qualifier of several names holds: the one name that is left, or the qualified name of the rest. With `Alone`, a name that is no qualified name already is put into one of a single part.
+
+### `packages/types/src/node-surface.ts::NamesBuilt`
+
+The return type of a builder of several names, on both surfaces. Each slot reads as the name it holds, so a slot that takes only some qualified names takes the result: rust's type slots refuse a last name `super`, and python's decorator needs two names. Where the number of names isn't known, it is any node the builder returns, `Whole`, which the portable builder narrows to the path's default form.
+
+### `packages/types/src/node-surface.ts::NamesStated`
+
+The two names of a portable structure `{ qualifier, name }` as a list for `NamesBuilt`, so `build.identifier.qualified` returns as narrow a type as `build.identifier` does. Only texts and built nodes are read. A structure in a slot, or a slot that may be left out, gives a list of unknown length, and with it the whole type.
+
+### `packages/types/src/node-surface.ts::NameWordsAt`
+
+The words that refuse a name at one slot of a qualified name, whether it comes as a text or as a leaf node. The tables are the slot's own (`ShadowedTextsAt`, `RefusedWordsAt`), so a word is refused among several names exactly where it is refused in the config of the qualified name: rust's `crate` starts a path, and typescript's `class` ends one.
+
+### `packages/types/src/node-surface.ts::NamedWords`
+
+A list of words in the form in which the types refuse a name: as a text, and as a leaf node that holds it. `RefuseNames` reads it where the words come as a plain list: those of a name on its own, and those of the portable map.
+
+### `packages/types/src/node-surface.ts::RefuseNames`
+
+Refuses a reserved word among several names, in any place. It walks the arguments as `RefuseUndeclared` walks a list, with the first name's words at index `0` and the later names' words everywhere else, so a spread is read as far as its type names the texts. A spread of one name or several builds one of two kinds, so its two lengths are checked apart: typescript's `['class'] | ['a', 'b']` passes, because `class` is refused as a first name and taken as a name on its own.
+
+### `packages/types/src/node-surface.ts::RefusedWord`
+
+The text a refused word is reported with, one wording for texts and leaf nodes, for both surfaces.
 
 ### `packages/types/src/node-surface.ts::NameTextHeld`
 
-`NamesHeld` for a qualified name given as one text: a literal text is split at its mark. A text the types can't read, such as `string` or one that starts with the mark, gives `never`.
-
-### `packages/types/src/node-surface.ts::NameGiven`
-
-What the return type of a fold's coercer may know of a whole name given as one text, where the left end alone is a qualified name of one part (python). Here the types don't split the text, as `NameTextHeld` does elsewhere, so one with a mark in it, or one that may have it, gives `never`, for which `FoldBuilt` answers any node of the fold. Read as the name alone, python's `dottedName('a.b')` would say that it has no qualifier. A plain name stays what it is, and reads as before.
+The config of a qualified name given as one text: a literal text is split at its mark. A text the types can't read, such as `string` or one that starts with the mark, gives `never`.
 
 ### `packages/types/src/node-surface.ts::ShadowsTexts`
 
@@ -2862,7 +2886,31 @@ The lists of inputs in a slot type `V`: its list members, less those that hold o
 
 ### `packages/types/src/vocabulary/input.ts::StatedInput`
 
-The parameter type of a builder whose return depends on what the caller states: `T`, with the argument's own type inferred as `I`. TypeScript infers into both branches of a conditional type before it evaluates it, so `I` takes the argument's type and the parameter then is `T` itself. An argument is therefore checked against `T` alone, and its errors read as those of a builder that takes `T`. An intersection with `I` would let an unknown member through, and a type parameter that extends `T` would too.
+The parameter type of a portable build function: `T`, with the argument's own type inferred as `I`. TypeScript infers into both branches of a conditional type before it evaluates it, so `I` takes the argument's type and the parameter then is `T` itself. An argument is therefore checked against `T` alone, and its errors read as those of a builder that takes `T`. An intersection with `I` would let an unknown member through, and a type parameter that extends `T` would too.
+
+A reserved word is found by comparing `I` with a mirror of it (`Refusing`) that has the refusal in the word's place and the input's own type in every other. Only when they differ is the mirror the parameter, so the error stands at the word, and an input without one pays for the comparison alone. The comparison goes property by property, so it has no depth limit. A type that collected the refusals would count every level towards the compiler's limit on nested types, and refused a valid structure ten calls deep.
+
+`NoInfer` keeps the compiler from inferring `I` from `T` as well, where nothing is to be inferred. It walked all of `T` for that, and `Parameters<typeof build.file>` went over its limit.
+
+### `packages/types/src/vocabulary/input.ts::StatedLeaf`
+
+What the portable builder of a plain name returns: its leaf, with the text the caller wrote as its type. A slot that takes the leaf can then refuse it where its text is a reserved word. The builders don't check a leaf's text again when it is placed, so `callee: build.identifier('class')` would write `class()` in typescript, where `class` is a name after a dot.
+
+### `packages/types/src/vocabulary/input.ts::StatedBuild`
+
+A portable build function as its callers see it. The generated module keeps its functions plain and puts this type on them where it exports them, for every path that takes a name somewhere. Nothing changes at run time. A function that is generic already, because its return type depends on the input, writes `StatedInput` itself.
+
+### `packages/types/src/vocabulary/input.ts::PathWords`
+
+The words a slot of a path refuses, in the form `RefuseNames` reads, for `build.identifier` with several names. They are those of the path built on its own (`rootRefusedWords`).
+
+### `packages/types/src/vocabulary/input.ts::Refusing`
+
+The mirror of an input that `StatedInput` compares it with: the refusal where a text is one of `Words`, a list or a structure mirrored item by item, and the value's own type for everything else. Each member of a union is mirrored on its own, so `'ok' | ['class']` is refused for its list. The words come from the map by path and slot. A structure's path is its own `$path`, a short form of one, or what the slot decides for a structure without one. Structures of several paths in one union aren't read: each path brings its own slots and words, which costs the compiler far more than one path does, and the builder still refuses the word when it is called. A built node isn't read either, since its builder has checked its words, except a plain name's leaf: its text is read (`RefusingText`), since another place may refuse what its builder took. A plain name given as a structure refuses the words of its own text as well as those of its slot: java's `return` takes `'this'`, and `{ $path: 'identifier.simple', $value: 'this' }` says it is a name.
+
+### `packages/types/src/vocabulary/input.ts::WordsUnless`
+
+A slot's words without those a modifier of the structure lifts: python's `property: 'class'` is a word, and with `privateName` it is `__class`. The modifier lifts them only where the structure's type says that it is given, in every member of a union (`SurelyGives`). A list that may leave it out lifts nothing.
 
 ### `packages/types/src/vocabulary/input.ts::WrappedBuild`
 
@@ -2871,6 +2919,14 @@ What a builder returns that puts its node in a wrapper where the caller states o
 ### `packages/types/src/vocabulary/map.ts::NodesAt`
 
 The node type the grammar map records for path `P`, or `never` when the grammar has no `nodes` entry for it.
+
+### `packages/types/src/vocabulary/map.ts::NodeInput`
+
+The nodes a slot takes for a path: those the map records for it, and the leaf a builder returns. A leaf's builder gives a value of its own (`LeafLiteral`) and no node of the tree, so the two types don't fit each other. Only inputs have it. What a read returns is a node of the tree, and keeps the narrower type.
+
+### `packages/types/src/vocabulary/map.ts::LeafOf`
+
+The value a leaf's builder returns, for each leaf among the nodes `N`. A leaf is told by its `$text(): string`, which the node of a kind with slots doesn't have.
 
 ### `packages/types/src/vocabulary/map.ts::NodesOf`
 
@@ -2922,7 +2978,7 @@ Per vocabulary path, the languages whose guard answers true for some bare text t
 
 ### `packages/types/src/vocabulary/contract.ts::DefaultForms`
 
-Per path above a family's default form, that form's path: `identifier` builds as `identifier.simple`. Augmented by the generated `augment.ts` from the kinds marked `DefaultForm`. It is a fact of the vocabulary, so no grammar's map repeats it.
+Per path above a family's default form, that form's path: `identifier` builds as `identifier.simple`. Augmented by the generated `augment.ts` from the `DefaultForm` types of the vocabulary's namespaces. It is a fact of the vocabulary, so no grammar's map repeats it.
 
 ### `packages/types/src/vocabulary/contract.ts::TextArm`
 
@@ -3226,9 +3282,9 @@ Variables take every access level: rust's `pub static A`, and a Go variable whos
 
 A native slot read: called on the node, returns the slot as the tree stores it.
 
-### `packages/types/src/query.ts::NativeSlots`
+### `packages/types/src/query.ts::NativeSlot`
 
-A tree's native slot reads, by kind id and accessor name.
+A storage's answer to which reader takes a slot as the tree stores it, by kind id and accessor name.
 
 ### `packages/types/src/query.ts::QueryModifiers::planOf`
 

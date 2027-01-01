@@ -67,7 +67,7 @@ import { variantDerivationProbe } from './variant-derivation-probe.ts';
 import { vocabularyFeatures } from './vocabulary-features.ts';
 import { walk } from './walk.ts';
 
-/** All developer-diagnostic tool CommandModules, registered under `sittir tool`. */
+/** All developer-diagnostic tool CommandModules, registered under `semmetree tool`. */
 export const toolModules: readonly CommandModule[] = [
 	assembleShapeCensus,
 	astDiff,

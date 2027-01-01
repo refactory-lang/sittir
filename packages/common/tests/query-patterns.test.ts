@@ -1,6 +1,6 @@
 import { afterAll, describe, expect, it } from 'vitest';
-import type { Cond, QueryPlan } from '@sittir/types';
-import rust from '@sittir/rust';
+import type { Cond, QueryPlan } from '@semmetree/types';
+import rust from '@semmetree/rust';
 import { createEngine } from '../src/create-engine.ts';
 import { routeReadOf } from '../src/record-view.ts';
 import { nodeAddressOf, treeOf } from '../src/utils.ts';

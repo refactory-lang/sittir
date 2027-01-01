@@ -1,5 +1,5 @@
 import { describe, expectTypeOf, it } from 'vitest';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 import rust from '../src/index.ts';
 import type { PortableIds, PortableIs } from '../src/portable/index.ts';
 import type * as T from '../src/types.ts';

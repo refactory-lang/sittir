@@ -3,9 +3,9 @@ import { join } from 'node:path';
 import { conflictStaleRecord, conflictUnresolvableRecord } from '../compiler/diagnostics/conflicts.ts';
 import { GrammarDiagnosticError, writeGrammarDiagnosticsJson } from '../compiler/diagnostics/grammar-diagnostics.ts';
 import { UNVERIFIED_GRAMMAR_HASH, draftOf, resolutionSection, type SectionDraft } from '../dsl/conflict-resolutions.ts';
-import { type ConflictResolutionsFile, type ResolutionSection } from '@sittir/model/conflict-resolutions';
-import { sittirDirOf, type GrammarPackage } from '../grammars.ts';
-import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
+import { type ConflictResolutionsFile, type ResolutionSection } from '@semmetree/model/conflict-resolutions';
+import { semmetreeDirOf, type GrammarPackage } from '../grammars.ts';
+import type { GrammarDiagnostic } from '@semmetree/model/diagnostics';
 import { parseGenerateOutcome, splitGenerateStderr, type GenerateOutcome } from './conflict-summary.ts';
 import { readConflictResolutions, rewriteConflictResolutions, writeConflictResolutions } from './conflict-resolutions-file.ts';
 import { reuseOrDeriveConflictResolutions, type DerivationResult } from './derive-conflicts.ts';
@@ -74,8 +74,8 @@ export async function settleConflictResolutions(input: {
 	return { kind: 'settled', base: settledBase, bound };
 }
 
-function stopRegen(sittirDir: string, blocking: GrammarDiagnostic): never {
-	writeGrammarDiagnosticsJson([blocking], join(sittirDir, 'grammar-diagnostics.json'));
+function stopRegen(semmetreeDir: string, blocking: GrammarDiagnostic): never {
+	writeGrammarDiagnosticsJson([blocking], join(semmetreeDir, 'grammar-diagnostics.json'));
 	throw new GrammarDiagnosticError([blocking]);
 }
 
@@ -85,10 +85,10 @@ const settledLine = (grammar: GeneratedGrammar, result: SettledResult): string =
 		: `${grammar} ${result.resolutions.length} resolutions re-derived (${result.iterations} iterations)`) +
 	(result.withdrawn.length === 0 ? '' : `, ${result.withdrawn.length} inherited withdrawn`);
 
-export function generateInPlace(sittirDir: string): ReturnType<typeof runTreeSitterCliCapturing> {
-	const grammarJson = join(sittirDir, 'src', 'grammar.json');
+export function generateInPlace(semmetreeDir: string): ReturnType<typeof runTreeSitterCliCapturing> {
+	const grammarJson = join(semmetreeDir, 'src', 'grammar.json');
 	const ofParser = existsSync(grammarJson) ? readFileSync(grammarJson) : undefined;
-	const run = runTreeSitterCliCapturing(GENERATE, sittirDir);
+	const run = runTreeSitterCliCapturing(GENERATE, semmetreeDir);
 	if (run.status !== 0) {
 		if (ofParser === undefined) rmSync(grammarJson, { force: true });
 		else writeFileSync(grammarJson, ofParser);
@@ -97,7 +97,7 @@ export function generateInPlace(sittirDir: string): ReturnType<typeof runTreeSit
 }
 
 export async function generateWithDerivedConflicts(pkg: GrammarPackage): Promise<SettledConflicts> {
-	const sittirDir = sittirDirOf(pkg);
+	const semmetreeDir = semmetreeDirOf(pkg);
 	const result = await settleConflictResolutions({
 		store: {
 			read: () => readConflictResolutions(pkg),
@@ -105,7 +105,7 @@ export async function generateWithDerivedConflicts(pkg: GrammarPackage): Promise
 		},
 		inputs: evaluateForDerivation(pkg),
 		runGenerate: async (grammar) => {
-			const run = grammar === 'base' ? withScratchEntry(pkg, 'sittir', (dir) => runTreeSitterCliCapturing(GENERATE, dir)) : generateInPlace(sittirDir);
+			const run = grammar === 'base' ? withScratchEntry(pkg, 'semmetree', (dir) => runTreeSitterCliCapturing(GENERATE, dir)) : generateInPlace(semmetreeDir);
 			if (run.status === 0) {
 				const { preamble, summary } = splitGenerateStderr(run.stderr);
 				process.stderr.write(preamble);
@@ -117,7 +117,7 @@ export async function generateWithDerivedConflicts(pkg: GrammarPackage): Promise
 	if (result.kind === 'failed') {
 		const failure = result.result;
 		stopRegen(
-			sittirDir,
+			semmetreeDir,
 			failure.kind === 'stale' ? conflictStaleRecord(pkg.name, failure.outcome) : conflictUnresolvableRecord(pkg.name, failure.reason, failure.report)
 		);
 	}

@@ -2,6 +2,7 @@ import { AssembledSupertype, storageNodeOf, type VocabularyClaim } from '../comp
 import { takesNumber } from '../compiler/model/interior.ts';
 import type { NodeMap } from '../compiler/types.ts';
 import type { BindingFacts, ClaimFact } from './facts.ts';
+import { isDefaultForm, type Vocabulary } from './vocabulary.ts';
 
 function claimedText({ predicates }: ClaimFact): string | undefined {
 	const [only, ...others] = predicates;
@@ -37,12 +38,12 @@ function heldBy(nodeMap: NodeMap): ReadonlyMap<string, readonly string[]> {
 	return holders;
 }
 
-export function stampClaims(nodeMap: NodeMap, { claims, slots }: Pick<BindingFacts, 'claims' | 'slots'>): void {
+export function stampClaims(nodeMap: NodeMap, { bindings: { claims, slots }, vocabulary }: { readonly bindings: Pick<BindingFacts, 'claims' | 'slots'>; readonly vocabulary: Pick<Vocabulary, 'kinds'> }): void {
 	if (nodeMap.claimed === true) throw new Error('bindings: the model already has the claims of one run; a run with other bindings needs a model of its own');
 	nodeMap.claimed = true;
 	const named = slotsNamedIn(slots);
 	const kindsAt = Map.groupBy(claims, ({ vocab }) => vocab);
-	const isDefault = (claim: ClaimFact): boolean => claim.default === true || kindsAt.get(claim.vocab)!.every(({ kind }) => kind === claim.kind);
+	const isDefault = (claim: ClaimFact): boolean => isDefaultForm(vocabulary, claim) || kindsAt.get(claim.vocab)!.every(({ kind }) => kind === claim.kind);
 	const own = Map.groupBy(claims.flatMap((claim) => (claim.kind === null ? [] : [{ kind: claim.kind, claim: claimOf(claim, named.get(claim.kind), isDefault(claim)) }])), ({ kind }) => kind);
 	const inherited = ({ default: _, ...claim }: VocabularyClaim): VocabularyClaim => claim;
 	const holders = heldBy(nodeMap);

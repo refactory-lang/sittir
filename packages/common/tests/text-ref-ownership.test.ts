@@ -14,7 +14,7 @@ function kept(kase: 'first-ascii' | 'first-two-byte' | 'first-short' | 'first-tw
 	const out = execFileSync(process.execPath, ['--expose-gc', '--import', 'tsx', fixture, kase], {
 		cwd: fileURLToPath(new URL('../../rust', import.meta.url)),
 		encoding: 'utf8',
-		env: { ...process.env, SITTIR_BACKEND: 'native' }
+		env: { ...process.env, SMTREE_BACKEND: 'native' }
 	});
 	return JSON.parse(out.trim().split('\n').at(-1) ?? '') as number;
 }

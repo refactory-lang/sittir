@@ -19,10 +19,10 @@ import {
 	SEQ,
 	STRING,
 	SYMBOL
-} from '@sittir/model/rule-types'; // @rule-type-consts
+} from '@semmetree/model/rule-types'; // @rule-type-consts
 import { describe, it, expect } from 'vitest';
 import { flatten, flattenRules } from '../flatten.ts';
-import type { Rule } from '@sittir/model/rule';
+import type { Rule } from '@semmetree/model/rule';
 
 const sym = (name: string): Rule => ({ type: SYMBOL, name });
 const str = (value: string): Rule => ({ type: STRING, value });

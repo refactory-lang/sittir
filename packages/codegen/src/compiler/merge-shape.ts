@@ -1,7 +1,7 @@
 import { RuleWalker } from '../dsl/rule-walker.ts';
-import { CHOICE } from '@sittir/model/rule-types'; // @rule-type-consts
-import { guaranteesOne, isRepeatedMultiplicity, type Multiplicity } from '@sittir/model/multiplicity';
-import type { DelimiterMode, RenderRule } from '@sittir/model/rule';
+import { CHOICE } from '@semmetree/model/rule-types'; // @rule-type-consts
+import { guaranteesOne, isRepeatedMultiplicity, type Multiplicity } from '@semmetree/model/multiplicity';
+import type { DelimiterMode, RenderRule } from '@semmetree/model/rule';
 
 export interface MergeSlotShape {
 	readonly name: string;

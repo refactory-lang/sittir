@@ -1,4 +1,4 @@
-import type { AnyUntypedNode, StructureRow, UnitSidesWire } from '@sittir/types';
+import type { AnyUntypedNode, StructureRow, UnitSidesWire } from '@semmetree/types';
 import { checkArms } from './arm-check.ts';
 import { BLANK_KIND_ID } from './blank-arm.ts';
 import { arenaRefOf } from './built-ref.ts';
@@ -194,7 +194,7 @@ class DraftLeafView extends DraftView {
 
 const ENDED = 'this draft belongs to a callback that has ended';
 const CHANGED = 'a draft was given a node that was then updated or placed elsewhere: give it the node again after that change';
-const EMPTIED: unique symbol = Symbol('sittir.emptied');
+const EMPTIED: unique symbol = Symbol('semmetree.emptied');
 const NEW_SLOTS: Slots = Object.freeze({});
 const LEAF_SIDES = ['leading', 'trailing'] as const;
 const NO_ITEM = -1;

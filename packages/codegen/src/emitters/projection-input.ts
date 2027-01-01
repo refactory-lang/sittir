@@ -1,15 +1,15 @@
-import { type PortableBuildArm, type PortableBuildTable, type PortableSeat, containerSlots, readableModifiers, textBuilt, textPickOf } from '@sittir/model/portable-table';
+import { type PortableBuildArm, type PortableBuildTable, type PortableSeat, containerSlots, readableModifiers, textBuilt, textPickOf } from '@semmetree/model/portable-table';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { VOCABULARY_DIR } from '../bindings/facts.ts';
 import { readableEntries } from '../bindings/read-entries.ts';
 import { compositionOf, contractTreePaths, readVocabulary } from '../bindings/vocabulary.ts';
-import { NODE_MODEL_FILE } from '@sittir/model/grammars';
-import type { NodeModelRecord } from '@sittir/model/node-model';
-import { slotClaimsOf } from '@sittir/model/portable-unread';
-import type { PortableReadTable } from '@sittir/model/portable-read-table';
-import type { LanguageSlots } from '@sittir/types';
+import { NODE_MODEL_FILE } from '@semmetree/model/grammars';
+import type { NodeModelRecord } from '@semmetree/model/node-model';
+import { slotClaimsOf } from '@semmetree/model/portable-unread';
+import type { PortableReadTable } from '@semmetree/model/portable-read-table';
+import type { LanguageSlots } from '@semmetree/types';
 import { resolvedModelNodes } from '../bindings/input.ts';
 import type { PathsEmitInput, PortableReadInput, ProjectionEmitInput } from './inputs/portable-project.ts';
 import type { PortableIsEmitInput } from './inputs/portable-is.ts';
@@ -18,7 +18,7 @@ import type { PortableStructuresEmitInput } from './inputs/portable-structures.t
 import { readsStating, structurePathsAt } from './overlays/portable/namespaces.ts';
 import { claimedTextsOf, guardedPathsOf, textKindsOf } from './overlays/portable/guarded-paths.ts';
 import { idPathOf } from './overlays/portable/id-paths.ts';
-import { slotTableOf, type SlotTable } from '@sittir/model/slot-rows';
+import { slotTableOf, type SlotTable } from '@semmetree/model/slot-rows';
 
 const distinct = <T>(items: readonly T[]): T[] => [...new Map(items.map((item) => [JSON.stringify(item), item] as const)).values()];
 
@@ -110,19 +110,25 @@ const containersOf = (querySlots: SlotTable, table: PortableBuildTable): Project
 	return [...found.values()];
 };
 
-const slotFactsOf = async (grammar: string, outDir: string, sittirDir: string): Promise<Pick<ProjectionEmitInput, 'hoisted' | 'querySlots' | 'root' | 'kindNames'>> => {
-	const { nativeSlots } = (await importFresh(join(outDir, 'wrap.ts'))) as { nativeSlots: Readonly<Record<number, object>> };
+const slotFactsOf = async (grammar: string, outDir: string, semmetreeDir: string): Promise<Pick<ProjectionEmitInput, 'hoisted' | 'querySlots' | 'root' | 'kindNames'>> => {
+	const { nativeSlot } = (await importFresh(join(outDir, 'objects', 'read.ts'))) as { nativeSlot: (kind: number, accessor: string) => unknown };
 	const querySlots = slotTableOf((await importFresh(join(outDir, 'slots.ts'))) as LanguageSlots);
-	const record = JSON.parse(readFileSync(join(sittirDir, NODE_MODEL_FILE), 'utf8')) as NodeModelRecord;
+	const record = JSON.parse(readFileSync(join(semmetreeDir, NODE_MODEL_FILE), 'utf8')) as NodeModelRecord;
 	const root = resolvedModelNodes(record.nodes).find((node) => node.kind === record.root)?.kindId;
 	if (root === undefined) throw new Error(`portable projection: the root kind ${record.root} of ${grammar} has no kind id`);
-	return { querySlots, hoisted: Object.fromEntries(Object.entries(nativeSlots).map(([kind, reads]) => [Number(kind), Object.keys(reads)])), root, kindNames: Object.fromEntries(resolvedModelNodes(record.nodes).flatMap((node) => (node.kindId === undefined ? [] : [[node.kindId, node.kind] as const]))) };
+	const hoisted = Object.fromEntries(
+		Object.entries(querySlots).flatMap(([kind, rows]) => {
+			const accessors = rows.map(([accessor]) => accessor).filter((accessor) => nativeSlot(Number(kind), accessor) !== undefined);
+			return accessors.length === 0 ? [] : [[Number(kind), accessors] as const];
+		})
+	);
+	return { querySlots, hoisted, root, kindNames: Object.fromEntries(resolvedModelNodes(record.nodes).flatMap((node) => (node.kindId === undefined ? [] : [[node.kindId, node.kind] as const]))) };
 };
 
 const importFresh = (file: string): Promise<unknown> => import(`${pathToFileURL(file).href}?t=${Date.now()}`);
 
-const VALUES_MODULE = '@sittir/common/portable/utils';
-const GUARD_VALUES_MODULE = '@sittir/common/portable/guards';
+const VALUES_MODULE = '@semmetree/common/portable/utils';
+const GUARD_VALUES_MODULE = '@semmetree/common/portable/guards';
 
 export interface PortableModuleInputs {
 	readonly paths: PathsEmitInput;
@@ -137,8 +143,8 @@ export interface PortableTables {
 	readonly build: PortableBuildTable;
 }
 
-export const portableModuleInputsOf = async (grammar: string, outDir: string, sittirDir: string, { read, build }: PortableTables, imports: { readonly natives: string; readonly paths: string; readonly is: string }): Promise<PortableModuleInputs> => {
-	const { hoisted, querySlots, ...facts } = await slotFactsOf(grammar, outDir, sittirDir);
+export const portableModuleInputsOf = async (grammar: string, outDir: string, semmetreeDir: string, { read, build }: PortableTables, imports: { readonly paths: string; readonly is: string }): Promise<PortableModuleInputs> => {
+	const { hoisted, querySlots, ...facts } = await slotFactsOf(grammar, outDir, semmetreeDir);
 	const slots: PortableReadInput = { hoisted, querySlots, slots: build.slots ?? {} };
 	const { fixedText } = read;
 	const entries = Object.fromEntries(Object.entries(read.entries).map(([kind, all]) => [Number(kind), slotClaimsOf(readableEntries(all))]));
@@ -163,8 +169,8 @@ export const portableModuleInputsOf = async (grammar: string, outDir: string, si
 			paths: Object.entries(read.paths).map(([path, { structurePaths }]) => ({ path, structure: structurePaths })),
 			unread
 		},
-		query: { imports: { is: imports.is, types: '@sittir/types' }, paths, modifiers: read.modifiers, slotModifiers: read.slotModifiers },
-		project: { ...facts, ...slots, imports: { values: VALUES_MODULE, natives: imports.natives, paths: imports.paths }, fixedText, entries, idPaths, ...tableInput(read, querySlots, build), grammar }
+		query: { imports: { is: imports.is, types: '@semmetree/types' }, paths, modifiers: read.modifiers, slotModifiers: read.slotModifiers },
+		project: { ...facts, ...slots, imports: { values: VALUES_MODULE, paths: imports.paths }, fixedText, entries, idPaths, ...tableInput(read, querySlots, build), grammar }
 	};
 };
 

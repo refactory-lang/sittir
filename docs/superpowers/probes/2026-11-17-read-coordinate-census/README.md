@@ -16,19 +16,19 @@ A token of a parse has one of three roles, depending on its parent kind:
   - a variable-text leaf;
   - a unit whose kind id is the slot's value: a keyword flag, a punctuation or enum choice, or a token the external scanner issues, such as typescript's automatic semicolon.
 
-  A kind's slots are listed in `packages/<lang>/.sittir/node-model.json5` (`nodes[].slots`, derived by `collectSlots`). How each value is stored is classed once by `classifyValueStorage` (`node`, `kindId` or `literal`). Its glossary entry is in `docs/glossary/emitters.md` under the heading `packages/codegen/src/emitters/shared.ts::classifyValueStorage`. For example, `expression_statement.terminator` is a `kindEnum` slot over `_automatic_semicolon` and `";"`, and a boolean slot (`"storage":"boolean"`) holds a keyword such as `async`.
+  A kind's slots are listed in `packages/<lang>/.smtree/node-model.json5` (`nodes[].slots`, derived by `collectSlots`). How each value is stored is classed once by `classifyValueStorage` (`node`, `kindId` or `literal`). Its glossary entry is in `docs/glossary/emitters.md` under the heading `packages/codegen/src/emitters/shared.ts::classifyValueStorage`. For example, `expression_statement.terminator` is a `kindEnum` slot over `_automatic_semicolon` and `";"`, and a boolean slot (`"storage":"boolean"`) holds a keyword such as `async`.
 - **Trivia.** An extra: a comment, `ERROR` or a line continuation.
-- **Fixed token.** The rule's own literal text that no slot holds and the render template writes. These are the parts of a kind's render body in `packages/<lang>/.sittir/render-bodies.json`:
+- **Fixed token.** The rule's own literal text that no slot holds and the render template writes. These are the parts of a kind's render body in `packages/<lang>/.smtree/render-bodies.json`:
   - a `text` part (`(` in `arguments`, `if` in `if_statement`);
   - a `tokenSeam` part (python's `"\n"`);
   - an `indent` or `dedent` part;
-  - a separator a list writes between its items. In the generated crate this is the slot's `separator` stamp, for example `#[slot(... separator = kind::PIPE ...)]` in `rust/crates/sittir-regex/src/render/node.rs`. A list kind whose separator is a choice lists its `separatorCandidates` in the node model; typescript's `object_type_content` lists `,`, `;` and `_automatic_semicolon`.
+  - a separator a list writes between its items. In the generated crate this is the slot's `separator` stamp, for example `#[slot(... separator = kind::PIPE ...)]` in `rust/crates/semmetree-regex/src/render/node.rs`. A list kind whose separator is a choice lists its `separatorCandidates` in the node model; typescript's `object_type_content` lists `,`, `;` and `_automatic_semicolon`.
 
 Today a read keeps a run row (`RunEntry::Row`: facts, start, end, inner) for every node that has no record, whatever its role. The fixed-token rows are the ones to remove.
 
 ## Method
 
-The probe is kept as the ignored test `rust/crates/sittir-parity-tests/tests/read_census.rs`, first committed at `fe7115ea4`. Its module doc gives the run command: one grammar and corpus a run, each appending a line to one file. For each source it calls `Engine::parse_records::<AnyNode>` and walks the read from its root record with the arena's public decoders:
+The probe is kept as the ignored test `rust/crates/semmetree-parity-tests/tests/read_census.rs`, first committed at `fe7115ea4`. Its module doc gives the run command: one grammar and corpus a run, each appending a line to one file. For each source it calls `Engine::parse_records::<AnyNode>` and walks the read from its root record with the arena's public decoders:
 
 - `header_of` reads the record's header;
 - `RecordCells::shape` gives the record's shape;
@@ -58,7 +58,7 @@ The slot-content class comes from the row kind's entry in the node model:
 | variable-text leaf | `pattern` or `lexedPattern`; the glossary entry `compiler/model/node-map.ts::isPatternLeaf` describes these as "a leaf whose text the parse carries" |
 | keyword unit | `keyword` |
 | punctuation or enum unit | `punctuation` or `enum` |
-| external-scanner unit | a unit whose kind is in the grammar's `externals` in `.sittir/src/grammar.json` |
+| external-scanner unit | a unit whose kind is in the grammar's `externals` in `.smtree/src/grammar.json` |
 
 An `alias` entry is resolved through its content slot's `parseKind`.
 
@@ -180,7 +180,7 @@ Each column is a share of today's read words; lower is better. Each row's lowest
 
 ## Readers of a fixed token's offsets
 
-Every reader takes a fixed token's offsets through navigation's `Kid`. A row's span becomes the `Kid` span in `RunNodes::kids_of` (`rust/crates/sittir-core/src/arena/run_nodes.rs`, through `meet`).
+Every reader takes a fixed token's offsets through navigation's `Kid`. A row's span becomes the `Kid` span in `RunNodes::kids_of` (`rust/crates/semmetree-core/src/arena/run_nodes.rs`, through `meet`).
 
 These readers are deleted with placement, in the steps of the parsed-comments spec (`docs/superpowers/specs/2026-11-15-parsed-comments-at-parse-design.md`):
 - the placer;
@@ -312,5 +312,5 @@ The run's `out.jsonl` lists every case, 29,447 in all, under each corpus's `stag
 
 ## Files
 
-- **`analyze.mjs`:** the role rule's model and render-body lookups and the cost arithmetic. `node analyze.mjs <dir>` reads the probe's tallies (`<dir>/out.jsonl`, not kept here: 401 KB) and `<dir>/models/<lang>.*`, which are `node-model.json5`, `render-bodies.json` and `.sittir/src/grammar.json`'s `externals` at `1f0170702`. It passes each corpus's stage-one tallies through as `stageOne`.
+- **`analyze.mjs`:** the role rule's model and render-body lookups and the cost arithmetic. `node analyze.mjs <dir>` reads the probe's tallies (`<dir>/out.jsonl`, not kept here: 401 KB) and `<dir>/models/<lang>.*`, which are `node-model.json5`, `render-bodies.json` and `.smtree/src/grammar.json`'s `externals` at `1f0170702`. It passes each corpus's stage-one tallies through as `stageOne`.
 - **`report.json`:** what `analyze.mjs` printed: rows by role for each corpus, with the unexplained rows by holder and kind, and the stage-one tallies.

@@ -3,7 +3,7 @@
  * spelling the read accepts but the builder never writes does not type-check
  * on the strict surface (the loose surface takes any text).
  *
- * Compile-time only: `pnpm --filter @sittir/python type-check`.
+ * Compile-time only: `pnpm --filter @semmetree/python type-check`.
  */
 
 import type * as T from '../src/types.ts';

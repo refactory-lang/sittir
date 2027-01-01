@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
-import { sharedEngine } from '@sittir/common/testing';
-import csharp from '@sittir/csharp';
-import go from '@sittir/go';
-import java from '@sittir/java';
-import python from '@sittir/python';
-import rust from '@sittir/rust';
-import typescript from '@sittir/typescript';
+import { createEngine } from '@semmetree/common';
+import { sharedEngine } from '@semmetree/common/testing';
+import csharp from '@semmetree/csharp';
+import go from '@semmetree/go';
+import java from '@semmetree/java';
+import python from '@semmetree/python';
+import rust from '@semmetree/rust';
+import typescript from '@semmetree/typescript';
 
 const textOf = (built: { $render(): unknown }): string => String(built.$render());
 
@@ -39,7 +39,7 @@ describe.each(['object', 'arena'] as const)('build.identifier with several names
 			expect(dotted.$type).toBe(py.build.identifier('A', 'B').$type);
 			expect(dotted.qualifier()?.$type).toBe(dotted.$type);
 		}
-		expect(() => py.build.identifier.qualified({ qualifier: 'class', name: 'B' })).toThrow("'class' is a reserved word");
+		expect(() => py.build.identifier.qualified({ qualifier: 'class' as string, name: 'B' })).toThrow("'class' is a reserved word");
 	});
 
 	it('builds the plain name from one, as text and as node', () => {

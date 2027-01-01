@@ -25,5 +25,5 @@ def walk(value):
         for child in value:
             walk(child)
 
-walk(json.load(open(f'rust/crates/sittir-{lang}/test-fixtures.json')))
+walk(json.load(open(f'rust/crates/semmetree-{lang}/test-fixtures.json')))
 print(lang, 'optional list keys:', sum(map(len, optional.values())), 'unresolved kinds:', unresolved, dict(counts))

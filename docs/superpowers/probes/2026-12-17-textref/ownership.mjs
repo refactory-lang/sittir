@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
-const load = (name) => import(pathToFileURL(resolve(process.env.SITTIR_DIR ?? ".", "packages", name)));
+const load = (name) => import(pathToFileURL(resolve(process.env.SMTREE_DIR ?? ".", "packages", name)));
 const { default: rust } = await load("rust/dist/index.js");
 const { placeOf } = await load("common/dist/node-data.js");
 const { treeOf } = await load("common/dist/tree-token.js");

@@ -1,11 +1,11 @@
 // A slot that holds a list beside other kinds takes that list as an array of
 // its items. The items may sit in a wrapper of their own, as go's type
 // arguments do, or be trees of the same sort, as a rust macro's tokens are.
-import { createEngine } from '@sittir/common';
-import csharp from '@sittir/csharp';
-import go from '@sittir/go';
-import python from '@sittir/python';
-import rust from '@sittir/rust';
+import { createEngine } from '@semmetree/common';
+import csharp from '@semmetree/csharp';
+import go from '@semmetree/go';
+import python from '@semmetree/python';
+import rust from '@semmetree/rust';
 
 export async function csharpArrays() {
 	const { build } = await createEngine(csharp);

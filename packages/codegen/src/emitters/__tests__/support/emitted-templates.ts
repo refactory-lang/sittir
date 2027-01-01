@@ -1,4 +1,4 @@
-import type { Body } from '@sittir/model/render-body';
+import type { Body } from '@semmetree/model/render-body';
 import type { EmittedTemplates } from '../../templates.ts';
 
 export function emittedTemplates(bodies: Readonly<Record<string, Body>>): EmittedTemplates {

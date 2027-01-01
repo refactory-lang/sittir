@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 import python from '../src/index.ts';
 
 describe.each(['object', 'arena'] as const)('a built leaf written to a side, in %s storage', (nodeStorage) => {

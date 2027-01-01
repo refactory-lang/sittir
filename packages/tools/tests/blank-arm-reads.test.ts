@@ -1,16 +1,16 @@
 import { readFileSync } from 'node:fs';
 import { afterAll, describe, expect, it, vi } from 'vitest';
-import { createEngine } from '@sittir/common';
-import { snapshotOf } from '@sittir/common/utils';
-import { BLANK_KIND_ID } from '@sittir/model/blank-arm';
-import { nodeModelPath } from '@sittir/codegen/grammars';
-import { NODE_MODEL_FILE } from '@sittir/model/grammars';
-import type { LanguageSlots } from '@sittir/types';
+import { createEngine } from '@semmetree/common';
+import { snapshotOf } from '@semmetree/common/utils';
+import { BLANK_KIND_ID } from '@semmetree/model/blank-arm';
+import { nodeModelPath } from '@semmetree/codegen/grammars';
+import { NODE_MODEL_FILE } from '@semmetree/model/grammars';
+import type { LanguageSlots } from '@semmetree/types';
 import { languageByName } from '../src/languages.ts';
 import { releaseTrackedEngines } from './helpers/track-engines.ts';
-import { slotRowsOf } from '@sittir/model/slot-rows';
+import { slotRowsOf } from '@semmetree/model/slot-rows';
 
-vi.mock('@sittir/common', async (importOriginal) => (await import('./helpers/track-engines.ts')).trackingEngines(await importOriginal<typeof import('@sittir/common')>()));
+vi.mock('@semmetree/common', async (importOriginal) => (await import('./helpers/track-engines.ts')).trackingEngines(await importOriginal<typeof import('@semmetree/common')>()));
 afterAll(releaseTrackedEngines);
 
 interface ModelSlot {
@@ -78,7 +78,7 @@ describe('the blank arm of an optional preference reads as null and is stored as
 
 	it.each(cases)('%s storage: %s %s', async (storage, grammar, slot, source) => {
 		const engine = (await createEngine(await languageByName(grammar), { nodeStorage: storage })) as unknown as Engine;
-		const { hooks } = (await import(`@sittir/${grammar}/api`)) as { hooks: { slots: LanguageSlots } };
+		const { hooks } = (await import(`@semmetree/${grammar}/api`)) as { hooks: { slots: LanguageSlots } };
 		const [typeName, slotName] = slot.split('.') as [string, string];
 		const kindId = engine.kinds[typeName]!;
 		const storageKey = `_${slotName}`;

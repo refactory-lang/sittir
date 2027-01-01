@@ -54,7 +54,7 @@ interface SideForm extends RowsForm {
 	readonly words: Words;
 }
 
-const forms = JSON.parse(readFileSync(new URL('../../../rust/crates/sittir-core/src/arena/side-forms.json', import.meta.url), 'utf8')) as {
+const forms = JSON.parse(readFileSync(new URL('../../../rust/crates/semmetree-core/src/arena/side-forms.json', import.meta.url), 'utf8')) as {
 	readonly constants: SideConstants;
 	readonly linked: readonly (RowsForm & { readonly name: string; readonly at: number; readonly words: Words })[];
 	readonly refusedLinked: readonly { readonly why: string; readonly at: number; readonly words: Words }[];

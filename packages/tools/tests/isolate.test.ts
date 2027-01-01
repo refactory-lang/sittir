@@ -4,7 +4,7 @@
  * isolate-mode code path of runCountsCli (mocked child_process).
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { stableGrammars } from '@sittir/codegen/grammars';
+import { stableGrammars } from '@semmetree/codegen/grammars';
 
 // Mock child_process so we don't actually spawn anything.
 vi.mock('node:child_process', () => {
@@ -365,14 +365,14 @@ describe('runCountsCli --isolate mode', () => {
 		logSpy.mockRestore();
 	});
 
-	it('sets SITTIR_ISOLATE_WORKER env on child spawn', async () => {
+	it('sets SMTREE_ISOLATE_WORKER env on child spawn', async () => {
 		const mockSpawn = vi.mocked(spawn);
 		mockSpawn.mockReturnValue(makeMockChild({ exitCode: 0 }) as ReturnType<typeof spawn>);
 		const writeSpy = vi.spyOn(process.stdout, 'write').mockImplementation(() => true);
 
 		await runCountsCli(['rust'], 'native', { isolate: true });
 		const spawnOpts = mockSpawn.mock.calls[0]![2] as { env?: NodeJS.ProcessEnv };
-		expect(spawnOpts.env?.['SITTIR_ISOLATE_WORKER']).toBe('1');
+		expect(spawnOpts.env?.['SMTREE_ISOLATE_WORKER']).toBe('1');
 		writeSpy.mockRestore();
 	});
 });

@@ -2,7 +2,7 @@
  * A character literal's content reads one part of a string: its text, or an escape as a string holds it.
  */
 
-import type * as V from '@sittir/types/vocabulary';
+import type * as V from '@semmetree/types/vocabulary';
 import type { GoMap } from '../src/portable/map.ts';
 
 type Holds<S, A> = [Extract<S, A>] extends [never] ? false : true;

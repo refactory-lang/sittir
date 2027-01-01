@@ -5,11 +5,11 @@
 **Goal:** a file goes in as a path and comes out as a file, with no source or rendered text in JavaScript on the way. One native writer serves every write. An arena-only threaded batch, `engine.applyStyle` and `engine.checkStyle`, formats files and is measured beside oxfmt. A guard keeps unrequested crossings from coming back.
 
 **Architecture:**
-- One Rust module, `sittir-core::file_io`, reads a source file (with UTF-8 validation) and writes a rendered file in place, restoring the original bytes if a write fails. Every save, write, create and batch file goes through it.
+- One Rust module, `semmetree-core::file_io`, reads a source file (with UTF-8 validation) and writes a rendered file in place, restoring the original bytes if a write fails. Every save, write, create and batch file goes through it.
 - The napi layer gains a file sibling for each render entry point, a file parse and the batch task. Its results cross as objects and numbers, not JSON.
 - `packages/common` builds `Pending`, the file verbs, `$save` and the batch on those entry points. The batch runs scoped Rust threads with one engine each, inside one asynchronous napi task.
 
-**Tech stack:** Rust (`sittir-core`, the `napi_engine!` macro), napi-rs, TypeScript in `packages/{types,common,codegen}`, and the oxc reference harness on `bench/oxc-reference`.
+**Tech stack:** Rust (`semmetree-core`, the `napi_engine!` macro), napi-rs, TypeScript in `packages/{types,common,codegen}`, and the oxc reference harness on `bench/oxc-reference`.
 
 **Spec:** the [file spec](../specs/2026-11-10-native-file-io-and-format-batch-design.md) for Tasks 1 to 7, and the [formatting spec](../specs/2026-12-25-formatting-design.md#13-formatting-files), section 13, for Tasks 8 and 9. Read them first. `engine.styleFrom` isn't part of this plan.
 
@@ -18,8 +18,8 @@
 - `createRenderHandle(renderText, saveImpl?)` (`packages/common/src/engine.ts:38`) falls back to `writeFileSync`. Object storage's `renderToFile` (`napi_engine.rs:677`) uses `std::fs::write`, so both storages rewrite an unchanged file today.
 - napi `parse` returns JSON (`napi_engine.rs:344`). `descendants` and `planHolds` take JSON (`napi_engine.rs:587, 631`) and are module functions with no engine handle (`TREE_FUNCTIONS`, `engine.ts:328`). `EngineCell` is `Rc<RefCell<Engine>>` (`napi_engine.rs:263`).
 - The trivia side crosses as a string in `triviaSide`, `writeTriviaSide`, `builtTriviaSide`, `writeBuiltTriviaSide`, `builtLeafSide` and `writeBuiltLeafSide`.
-- `SittirEngine.findAndRead` has no caller beyond the generated `backend.ts` type (`emitters/grammar-runtime.ts:61`). `readMany` has none in `packages/`.
-- `packages/codegen/src/emitters/__tests__/native-typings.test.ts` pins each grammar's napi exports (`ADDON_FUNCTIONS`). `rust/crates/sittir-core/tests/lock_free_census.rs` pins each file's exact count of `Mutex`, `RwLock`, `OnceLock`, `LazyLock`, `Arc`, `Weak`, `Rc`, `RefCell` and `Atomic*`.
+- `SemmetreeEngine.findAndRead` has no caller beyond the generated `backend.ts` type (`emitters/grammar-runtime.ts:61`). `readMany` has none in `packages/`.
+- `packages/codegen/src/emitters/__tests__/native-typings.test.ts` pins each grammar's napi exports (`ADDON_FUNCTIONS`). `rust/crates/semmetree-core/tests/lock_free_census.rs` pins each file's exact count of `Mutex`, `RwLock`, `OnceLock`, `LazyLock`, `Arc`, `Weak`, `Rc`, `RefCell` and `Atomic*`.
 - Node members are emitted in three places: `emitters/node-members.ts::nodeMemberParts` (object nodes), `emitters/wrap.ts::emitRecordHandle` (arena record views) and `emitters/record-construction.ts` (arena built nodes). The root is flagged by `node.grammarRoot`. `engine-scope.ts::engineOf` is the one engine lookup, and `NO_ENGINE` is its refusal.
 - The root kinds are stamped natively as `kind::ROOT_KINDS`, from `emitters/wrap.ts::rootKindIds`. Each descriptor's `fileTypes` is typed `readonly string[]` today.
 - Render writes the `layout.newline` option, `'\n'` by default. A file's own line ending isn't inferred.
@@ -27,7 +27,7 @@
 - **Arena Task 6** (the arena tree drop, prototype) changes what `parse` answers in arena storage. The tree lives only inside the read call, and only the nodes and the source text outlive it. There's no held-parse slot, held table or per-tree count (the arena spec's Tree lifetime section). Tasks 2 and 5 take `parse`, `parseTree` and the parse result as that task leaves them.
 - **Reference:** `origin/probe/threading` (`parse_render_batch`, `packages/tools/src/profile/threading/pipeline.ts`), and the oxc reference harness in `scripts/ci/paired-refs/reference/` on `origin/bench/oxc-reference`.
 
-**Executor:** sittir-engine-api for Tasks 1–8, sittir-prototype for Task 9 (the maintainer, 2026-11-10). The query transfer removes Task 6 from this assignment. **Reviewer:** sittir-brainstorm, at the end of every task.
+**Executor:** smtree-engine-api for Tasks 1–8, smtree-prototype for Task 9 (the maintainer, 2026-11-10). The query transfer removes Task 6 from this assignment. **Reviewer:** smtree-brainstorm, at the end of every task.
 
 **Base and order:**
 - Each task is its own PR from `origin/master`, once the one before it has merged. Merges wait for the maintainer's word.
@@ -37,7 +37,7 @@
 ## Global Constraints
 
 - **No text in JavaScript on a file path.** `read` (unless a parse interceptor calls `source()`), `write`, `create`, `$save`, `Rendered.save`, `applyStyle` and `checkStyle` carry no source or rendered text through JavaScript. Text crosses only for directly requested slot values, `toString()`, `$render()`, `print()`, `$text()`, `diff()`, trivia sides, `parse(source)` and an interceptor's request.
-- **One writer.** Every file write goes through `sittir-core::file_io::write_file`. No `writeFileSync` and no `std::fs::write` remain on a runtime write path. Codegen's `util/write-file-atomic.ts` writes generated outputs and is not a runtime path.
+- **One writer.** Every file write goes through `semmetree-core::file_io::write_file`. No `writeFileSync` and no `std::fs::write` remain on a runtime write path. Codegen's `util/write-file-atomic.ts` writes generated outputs and is not a runtime path.
 - **The writer writes in place** (the maintainer, 2026-11-10: "In place, restore on error"). It never replaces the file, so every kind of metadata survives. It uses no scratch file, hard link or rename, and calls no `sync_data` or `sync_all`. A create whose write fails partway leaves the partial file and says so; nothing is removed by path (the maintainer, 2026-11-11).
 - **A parsed tree's source bytes and strings never cross to JavaScript in bulk.**
 - **The batch is arena-only.** It refuses object storage, and an engine with a `render`, `parse` or `file` interceptor, by name.
@@ -75,7 +75,7 @@
 **Status:** merged as #1178 (9063a1960), 2026-11-11.
 
 **Files:**
-- Create: `rust/crates/sittir-core/src/file_io.rs`, registered in `lib.rs`
+- Create: `rust/crates/semmetree-core/src/file_io.rs`, registered in `lib.rs`
 - Modify: `napi_engine.rs` (`render_to_file`, three new file siblings, and `write_text`)
 - Modify: `packages/common/src/engine.ts` (`createRenderHandle`, `saverOf`, `NativeEngineLike`, `ENGINE_FUNCTIONS`, `renderNativeNode`); `create-engine.ts::interceptedRender`
 - Modify: `native-typings.test.ts` (`ADDON_FUNCTIONS`)
@@ -115,7 +115,7 @@
 #[test] fn a_non_utf8_source_is_refused_by_path()      // read_source of [b'a', 0xff] → Err(Encoding { byte: 1, .. }); Display names the path
 ```
 
-- [x] **Step 2:** Run `cargo test -p sittir-core --no-default-features file_io`. Expected: FAIL (no module).
+- [x] **Step 2:** Run `cargo test -p semmetree-core --no-default-features file_io`. Expected: FAIL (no module).
 - [x] **Step 3: Implement `file_io`.**
   - Read the current bytes when the file exists. Equal bytes under `Replace` return `Ok(false)` without writing.
   - Refuse a path whose metadata isn't a regular file before opening it, so a FIFO never blocks.
@@ -149,13 +149,13 @@ it('an intercepted render saves the intercepted text') // intercept: [{ render: 
 ### Task 2: `parse` returns an object (after the arena tree drop)
 
 **Files:**
-- Modify: `napi_engine.rs` (`SittirEngine::parse`)
+- Modify: `napi_engine.rs` (`SemmetreeEngine::parse`)
 - Modify: `packages/common/src/engine.ts` (`NativeEngineLike.parse`, `NativeEngineInstance.parse`, `parseTree`)
 - Regenerate: the natives
 - Test: `packages/common/tests/native-parse-result.test.ts`
 
 **Interfaces:**
-- Produces: napi `SittirEngine.parse(source: string): NativeParseResult`, a plain object with every field the JSON carries when the task starts, as the arena tree drop leaves it.
+- Produces: napi `SemmetreeEngine.parse(source: string): NativeParseResult`, a plain object with every field the JSON carries when the task starts, as the arena tree drop leaves it.
 - Produces: `treeFromParse(parsed: NativeParseResult): TreeHandle` in `engine.ts`. It's `parseTree` from the parsed result on, keeping all of its behavior as the arena tree drop leaves it. Task 5 reuses it. The name stays clear of `tree-token.ts::treeOf`.
 
 - [ ] **Step 1: Write the failing test.**
@@ -297,7 +297,7 @@ The file guard records whichever query crossings exist when it lands. For any re
 - Create: `packages/codegen/src/emitters/__tests__/native-crossings.test.ts`
 - Modify: `napi_engine.rs`.
   - The six side-taking functions take the side as a number, from napi constants `TRIVIA_SIDE_LEADING`, `TRIVIA_SIDE_TRAILING` and `TRIVIA_SIDE_INNER`, which TypeScript reads from the module. The side writes keep returning the `[slot, treeId]` pairs they freed.
-  - Remove `SittirEngine::find_and_read`.
+  - Remove `SemmetreeEngine::find_and_read`.
   - Remove `read_many` when nothing calls it on master or on any `origin/bench/*` branch. Otherwise its `wire` becomes a number, and it gets a `'record words'` entry.
 - Modify: `packages/codegen/src/emitters/grammar-runtime.ts` (drop `findAndRead`), and every TypeScript caller of a side-taking function
 - Regenerate: all five grammars
@@ -308,7 +308,7 @@ The file guard records whichever query crossings exist when it lands. For any re
 
 - [ ] **Step 1: Write the guard.**
   - Parse each grammar's `native/index.d.ts` with the `typescript` compiler API.
-  - Take every exported function, and every `SittirEngine` method as `SittirEngine.<name>`, whose parameter or return type text contains `string`, `Uint8Array`, `Uint32Array`, `ArrayBuffer` or `Buffer`.
+  - Take every exported function, and every `SemmetreeEngine` method as `SemmetreeEngine.<name>`, whose parameter or return type text contains `string`, `Uint8Array`, `Uint32Array`, `ArrayBuffer` or `Buffer`.
   - Include query entries for the actual build alongside the file entries shown below. Mark supplied operands as `caller input` and requested routes, direct slot values or terminal outputs as `query results`. The signature check alone cannot inspect object fields. The query plan tests the payload, including a selective query on a native file read that returns no source, rejected candidate addresses or rejected text.
 
 ```ts
@@ -318,7 +318,7 @@ it.each(GRAMMARS)('%s crosses strings and buffers only where CROSSINGS says', (g
 const CROSSINGS = {
 	render: 'requested text', renderRecord: 'requested text', renderBuilt: 'requested text', renderBuiltLeaf: 'requested text',
 	text: 'requested text', readSource: 'requested text',
-	'SittirEngine.parse': 'caller input', 'SittirEngine.parseFile': 'caller input', writeText: 'caller input',
+	'SemmetreeEngine.parse': 'caller input', 'SemmetreeEngine.parseFile': 'caller input', writeText: 'caller input',
 	renderToFile: 'caller input', renderRecordToFile: 'caller input', renderBuiltToFile: 'caller input', renderBuiltLeafToFile: 'caller input',
 	builtWords: 'built buffers', builtBytes: 'built buffers',
 	chunk: 'record words'
@@ -335,7 +335,7 @@ const CROSSINGS = {
 **Waits for `reformat`** ([formatting spec](../specs/2026-12-25-formatting-design.md#11-reformat), no plan yet; the user, 2026-12-25). Without it a render copies an untouched file, so the batch could only change line ends. Both calls render each file with `{ reformat: true }` over the engine's options, and the first test below compares with that render of one file at a time.
 
 **Files:**
-- Create: `rust/crates/sittir-core/src/format_batch.rs` (the schedule and the worker loop, generic over the grammar as the probe's `parse_render_batch` is)
+- Create: `rust/crates/semmetree-core/src/format_batch.rs` (the schedule and the worker loop, generic over the grammar as the probe's `parse_render_batch` is)
 - Modify: `napi_engine.rs` (`style_files`, an `AsyncTask`, with a `check` flag)
 - Modify: `packages/types/src/engine-api.ts`:
   - `Engine.applyStyle`, `checkStyle` and `isSourcePath`;

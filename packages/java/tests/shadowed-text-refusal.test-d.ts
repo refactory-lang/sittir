@@ -1,12 +1,12 @@
 /**
  * Type-level pins: a slot that hands a bare text to a kind built from text refuses the texts that kind's own slot refuses, as the kind's own slot does, so a text no build accepts is no type either.
  *
- * Compile-time only: `pnpm --filter @sittir/java type-check`.
+ * Compile-time only: `pnpm --filter @semmetree/java type-check`.
  */
 
 import type * as T from '../src/types.ts';
 import java from '../src/index.ts';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 
 const e = await createEngine(java);
 declare const config: never;

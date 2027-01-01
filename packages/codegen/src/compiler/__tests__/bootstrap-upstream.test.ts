@@ -2,7 +2,7 @@ import { diagnosePredicted } from '../../__tests__/helpers/linked.ts';
 import { createRequire } from 'node:module';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { evaluateSittirGrammar } from '../../__tests__/helpers/sittir-grammar.ts';
+import { evaluateSemmetreeGrammar } from '../../__tests__/helpers/semmetree-grammar.ts';
 import { toScreamingSnakeCase } from '../model/casing.ts';
 import type { RawGrammar } from '../types.ts';
 
@@ -16,14 +16,14 @@ function predictedKeys(raw: RawGrammar): ReadonlySet<string> {
 
 describe('bootstrapping an upstream grammar predicts a catalog with one key per parser symbol', () => {
 	it('tree-sitter-c keeps the case of its keyword keys', async () => {
-		const raw = await evaluateSittirGrammar(require.resolve('tree-sitter-c/grammar.js'), 'c');
+		const raw = await evaluateSemmetreeGrammar(require.resolve('tree-sitter-c/grammar.js'), 'c');
 		const keys = predictedKeys(raw);
 		expect(keys.has('_alignof_keyword')).toBe(true);
 		expect(keys.has('_Alignof_keyword')).toBe(true);
 	}, 120_000);
 
 	it('tree-sitter-c keeps the literal letters of its punctuation keys, so quote prefixes differing only by case stay apart', async () => {
-		const raw = await evaluateSittirGrammar(require.resolve('tree-sitter-c/grammar.js'), 'c');
+		const raw = await evaluateSemmetreeGrammar(require.resolve('tree-sitter-c/grammar.js'), 'c');
 		const keys = predictedKeys(raw);
 		for (const key of ['u_squote', 'U_squote', 'L_squote', 'u_dquote', 'U_dquote', 'L_dquote']) expect(keys.has(key)).toBe(true);
 		const kinds = raw.predictedKinds;
@@ -31,7 +31,7 @@ describe('bootstrapping an upstream grammar predicts a catalog with one key per 
 	}, 120_000);
 
 	it('keywords that differ only by case keep distinct derived names, the collapsed type name renamed as a naming event', async () => {
-		const raw = await evaluateSittirGrammar(resolve(__dirname, '../../__tests__/fixtures/keyword-case-grammar.js'), 'keyword_case');
+		const raw = await evaluateSemmetreeGrammar(resolve(__dirname, '../../__tests__/fixtures/keyword-case-grammar.js'), 'keyword_case');
 		const { nodeMap } = diagnosePredicted(raw);
 		const names = ['_alignof_keyword', '_Alignof_keyword'].map((kind) => {
 			const node = nodeMap.nodes.get(kind)!;
@@ -45,7 +45,7 @@ describe('bootstrapping an upstream grammar predicts a catalog with one key per 
 	}, 120_000);
 
 	it('tree-sitter-go gives the anonymous side of a punctuation/named collision the punctuation suffix', async () => {
-		const raw = await evaluateSittirGrammar(require.resolve('tree-sitter-go/grammar.js'), 'go');
+		const raw = await evaluateSemmetreeGrammar(require.resolve('tree-sitter-go/grammar.js'), 'go');
 		const keys = predictedKeys(raw);
 		expect(keys.has('dot')).toBe(true);
 		expect(keys.has('dot_punctuation')).toBe(true);

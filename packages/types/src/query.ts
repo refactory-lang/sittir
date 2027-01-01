@@ -15,7 +15,7 @@ export interface KindMembership {
 
 export type NativeSlotReader = (this: object) => unknown;
 
-export type NativeSlots = Readonly<Record<number, Readonly<Record<string, NativeSlotReader>>>>;
+export type NativeSlot = (kind: number, accessor: string) => NativeSlotReader | undefined;
 
 /** Each kind's vocabulary modifiers. */
 export interface QueryModifiers {

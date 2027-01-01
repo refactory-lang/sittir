@@ -3,15 +3,15 @@ import { existsSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSy
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import rust, { type RustAPI } from '@sittir/rust';
-import type { BuildSurface, Engine, EngineOptions, FileChange, Pending } from '@sittir/types';
+import rust, { type RustAPI } from '@semmetree/rust';
+import type { BuildSurface, Engine, EngineOptions, FileChange, Pending } from '@semmetree/types';
 import { createEngine } from '../src/create-engine.ts';
 
 const engines: { dispose(): void }[] = [];
 let directory = '';
 
 beforeEach(() => {
-	directory = mkdtempSync(join(tmpdir(), 'sittir-file-verbs-'));
+	directory = mkdtempSync(join(tmpdir(), 'semmetree-file-verbs-'));
 });
 
 afterEach(() => {

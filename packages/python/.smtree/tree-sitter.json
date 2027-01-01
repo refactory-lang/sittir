@@ -1,0 +1,25 @@
+{
+    "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/config.schema.json",
+    "grammars": [
+        {
+            "name": "python",
+            "camelcase": "Python",
+            "scope": "source.python",
+            "path": ".",
+            "file-types": [
+                "py"
+            ]
+        }
+    ],
+    "metadata": {
+        "version": "0.0.1",
+        "license": "MIT",
+        "description": "Semmetree-bundled python grammar",
+        "authors": [
+            {
+                "name": "semmetree",
+                "email": "noreply@example.com"
+            }
+        ]
+    }
+}

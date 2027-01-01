@@ -2,8 +2,8 @@
 // braces. What follows begins the next statement, also where it could be an
 // operator. An `async` or a `gen` block is an operand instead.
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
-import { sharedEngine } from '@sittir/common/testing';
+import { createEngine } from '@semmetree/common';
+import { sharedEngine } from '@semmetree/common/testing';
 import rust from '../src/index.ts';
 
 const rs = await sharedEngine(() => createEngine(rust));

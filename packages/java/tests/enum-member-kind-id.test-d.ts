@@ -1,11 +1,11 @@
 /**
  * Type-level pins: an enum member is given by its kind id, so its spelling is no type.
  *
- * Compile-time only: `pnpm --filter @sittir/java type-check`.
+ * Compile-time only: `pnpm --filter @semmetree/java type-check`.
  */
 
 import java from '../src/index.ts';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 
 const e = await createEngine(java);
 const base = { module: { $type: java.kinds.Identifier, text: 'test' } as never };

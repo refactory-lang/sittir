@@ -26,8 +26,9 @@ import type {
 	Rendered,
 	RenderArgument,
 	CreateEngineOptions,
-	StructureTable
-} from '@sittir/types';
+	StructureTable,
+	NativeSlot
+} from '@semmetree/types';
 import { engineClosed, engineOpened } from './engine-census.ts';
 import { ParseErrors } from './parse-errors.ts';
 import { bindTree, builderCountOf, rootKindOf, engineOf, foreignEngine, hydrateStored, inEngine, nodeStorageOf, stampEngineStorage, type EngineHandle, type OpenDraft, type TreeEngineHandle, type ViewNode } from './engine-scope.ts';
@@ -41,7 +42,7 @@ import { Arena, type BuiltViews } from './built-arena.ts';
 import { viewingErrors } from './error-view.ts';
 import { ObjectStorage, objectsOf, type NodeData } from './object-storage.ts';
 import { isCoordinate, type TreeHandle } from './read.ts';
-import { childView } from './stored-slot.ts';
+import { childView, hydrateWith } from './stored-slot.ts';
 import { storedNodeOf } from './stored-node.ts';
 import { queryFacet, type QueryHooks } from './query.ts';
 import { refuseReviver } from './json-refusal.ts';
@@ -101,7 +102,7 @@ async function loadBuilders<API extends LanguageAPI, K extends keyof typeof BUIL
 	}
 }
 
-const BUILDER_MODULES = { records: 'record builders', draftBuilders: 'draft builders', setters: 'setters', resolveSlot: 'slot resolver', counts: 'argument counts' } as const;
+const BUILDER_MODULES = { records: 'arena storage', objects: 'object storage', draftBuilders: 'draft builders', setters: 'setters', resolveSlot: 'slot resolver', counts: 'argument counts' } as const;
 
 function nativeEngineOptions<API extends LanguageAPI>(
 	options: EngineSettings<API> | undefined,
@@ -191,6 +192,18 @@ function countingTrivia<T extends LanguageHooks<LanguageAPI>['trivia']>(trivia: 
 		...trivia,
 		...(comment === undefined ? {} : { comment: oneText('trivia.comment', comment) }),
 		...(spelled === undefined ? {} : { spelled: Object.freeze(spelled.map((form) => Object.freeze({ ...form, build: oneText('trivia.spelled', form.build) }))) })
+	});
+}
+
+function scopedTrivia<T extends LanguageHooks<LanguageAPI>['trivia']>(trivia: T, call: BuilderCall): T {
+	const inScope =
+		<F extends (...args: never[]) => unknown>(build: F): F =>
+		((...args: unknown[]) => call(build as unknown as Builder, undefined, args, '')) as unknown as F;
+	const { comment, spelled } = trivia;
+	return Object.freeze({
+		...trivia,
+		...(comment === undefined ? {} : { comment: inScope(comment) }),
+		...(spelled === undefined ? {} : { spelled: Object.freeze(spelled.map((form) => Object.freeze({ ...form, build: inScope(form.build) }))) })
 	});
 }
 
@@ -369,9 +382,15 @@ function hoistedAdmitterOf(mode: EngineOptions<LanguageAPI>['verifyStructure'], 
 	};
 }
 
+interface NodeStorageModule {
+	readonly view: ViewNode;
+	readonly viewRead: (data: object, tree: TreeHandle) => unknown;
+	readonly nativeSlot: NativeSlot;
+}
+
 function loadModules<API extends LanguageAPI>(language: LanguageIdentity<API>, hooks: LanguageHooks<API>, storage: NodeStorage, mode: BuilderMode, verify: EngineOptions<LanguageAPI>['verifyStructure']) {
 	return Promise.all([
-		storage === 'arena' ? loadBuilders(language, hooks, 'records') : undefined,
+		loadBuilders(language, hooks, storage === 'arena' ? 'records' : 'objects'),
 		loadBuilders(language, hooks, 'draftBuilders'),
 		loadBuilders(language, hooks, 'setters'),
 		mode === 'default' ? loadBuilders(language, hooks, 'resolveSlot') : undefined,
@@ -386,8 +405,10 @@ function assembleEngine<API extends LanguageAPI, M extends BuilderMode>(
 	table: API['build'][M],
 	options: EngineSettings<API> | undefined,
 	storage: NodeStorage,
-	[records, draftBuilders, setters, resolveSlot]: Awaited<ReturnType<typeof loadModules>>
+	[stored, draftBuilders, setters, resolveSlot]: Awaited<ReturnType<typeof loadModules>>
 ): Engine<API, M> {
+	const nodes = stored as NodeStorageModule;
+	const records = storage === 'arena' ? stored : undefined;
 	const native = hooks.createNative(nativeEngineOptions(options, storage));
 	let open = true;
 	const kindName = kindNamerOf(options?.verifyStructure, hooks.structure, hooks.trivia);
@@ -399,17 +420,17 @@ function assembleEngine<API extends LanguageAPI, M extends BuilderMode>(
 		rootKinds: hooks.rootKinds
 	});
 	stampEngineStorage(identity, storage);
-	const view = hooks.view as ViewNode;
+	const view = nodes.view;
 	const viewed = (data: object): object => view(data as NodeData, handle, null);
 	const named: NamedMembership = { ...hooks.membership, nameOf: (kind) => hooks.trivia.kindName(kind as API['kindId']), view: (stored) => storedNodeOf(hydrateStored(stored) as object, hooks.slots, handle).node };
 	const setterModule = setters as { readonly withNode?: EngineHandle['withNode']; readonly setterTakes?: SetterCounts };
 	const handle: TreeEngineHandle = {
 		current: identity,
-		hydrate: hooks.hydrate,
+		hydrate: (value, tree) => hydrateWith(value, tree as TreeHandle, nodes.viewRead),
 		view,
 		withNode: countingSetters(setterModule.withNode, setterModule.setterTakes, kindName),
 		slots: hooks.slots,
-		nativeSlots: hooks.nativeSlots,
+		nativeSlot: nodes.nativeSlot,
 		structure: hooks.structure,
 		membership: hooks.membership,
 		settle: keepingBuilt(settlerOf(options?.verifyStructure, hooks.structure, named), records === undefined ? viewed : undefined),
@@ -555,11 +576,12 @@ function assembleEngine<API extends LanguageAPI, M extends BuilderMode>(
 		membership: hooks.membership,
 		kindTest: kindTestOf(language),
 		kindName: (kind) => hooks.trivia.kindName(kind),
-		wrap: hooks.wrap,
+		viewRead: nodes.viewRead,
 		view
 	};
 	const engine: Engine<API, M> = {
 		...identity,
+		trivia: scopedTrivia(identity.trivia, call),
 		build,
 		is: guardsOf(language),
 		kinds: language.kinds,
@@ -665,9 +687,9 @@ function assembleEngine<API extends LanguageAPI, M extends BuilderMode>(
 		if (built === undefined) throw new Error(ARENA_FEATURE_REFUSED);
 		const views = (records as { readonly builtViews?: BuiltViews }).builtViews;
 		if (views === undefined) throw new Error(`the record builders of language "${language.name}" export no builtViews`);
-		handle.arena = new Arena(built, viewingErrors(hooks.wrap as (data: object, tree: TreeHandle) => unknown), handle, views);
-		handle.records = records;
+		handle.arena = new Arena(built, viewingErrors(nodes.viewRead), handle, views);
 	} else handle.objects = new ObjectStorage(handle);
+	handle.builders = stored;
 	engineOpened();
 	return frozen;
 }

@@ -10,7 +10,7 @@ export const uncoveredContent: CommandModule = {
 			.option('--all-grammars', 'Run every grammar')
 			.option('--json', 'Print the census as JSON')
 			.action(async (opts: { grammar?: string; allGrammars?: boolean; json?: boolean }) => {
-				const { uncoveredContent: runUncoveredContent } = await import('@sittir/tools');
+				const { uncoveredContent: runUncoveredContent } = await import('@semmetree/tools');
 				const code = await runUncoveredContent({
 					grammar: opts.grammar ?? 'rust',
 					allGrammars: opts.allGrammars ?? false,

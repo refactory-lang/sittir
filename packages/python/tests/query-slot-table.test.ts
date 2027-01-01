@@ -1,8 +1,8 @@
 import { expect, it } from 'vitest';
 import python from '../src/index.ts';
 import { hooks } from '../src/api.ts';
-import { createEngine } from '@sittir/common';
-import { slotRowsOf } from '@sittir/model/slot-rows';
+import { createEngine } from '@semmetree/common';
+import { slotRowsOf } from '@semmetree/model/slot-rows';
 
 const py = await createEngine(python);
 

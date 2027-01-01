@@ -9,7 +9,7 @@ export const testDurations: CommandModule = {
 			.option('--json', 'Machine-readable JSON output')
 			.option('--slowest <n>', 'Slowest tests shown', (value) => Number.parseInt(value, 10), 10)
 			.action(async (opts: { report?: string; json?: boolean; slowest: number }) => {
-				const { testDurations: runTestDurations } = await import('@sittir/tools');
+				const { testDurations: runTestDurations } = await import('@semmetree/tools');
 				const code = await runTestDurations({ report: opts.report, json: opts.json ?? false, slowest: opts.slowest });
 				if (code !== 0) process.exitCode = code;
 			});

@@ -11,7 +11,7 @@ export const backerParity: CommandModule = {
 			.option('--files <paths...>', 'These paths under the corpus root, without an admitted list')
 			.option('--json', 'Print the census as JSON')
 			.action(async (opts: { corpus: string; admitted?: string; files?: string[]; json?: boolean }) => {
-				const { backerParity: runBackerParity } = await import('@sittir/tools');
+				const { backerParity: runBackerParity } = await import('@semmetree/tools');
 				const code = await runBackerParity({
 					corpus: opts.corpus,
 					admitted: opts.admitted,

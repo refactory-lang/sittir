@@ -1,4 +1,4 @@
-import type { LanguageSlots } from '@sittir/types/query-plan';
+import type { LanguageSlots } from '@semmetree/types/query-plan';
 
 const KIND_IDS = 2 ** 16;
 

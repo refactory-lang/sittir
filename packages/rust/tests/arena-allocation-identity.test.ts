@@ -1,6 +1,6 @@
 import { createRequire } from 'node:module';
 import { describe, expect, it } from 'vitest';
-import { cellFormatOf, chunkOf } from '@sittir/common/engine';
+import { cellFormatOf, chunkOf } from '@semmetree/common/engine';
 import { arenaRefOf } from '../../common/src/built-ref.ts';
 import rust from '../src/index.ts';
 

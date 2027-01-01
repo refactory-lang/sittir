@@ -1,13 +1,13 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { Arena, cellFormatOf, chunkOf } from '@sittir/common/engine';
+import { Arena, cellFormatOf, chunkOf } from '@semmetree/common/engine';
 import { grantBuilderBytes } from '../src/built-arena.ts';
 import { PLAIN_KINDS } from '../src/node-data.ts';
 import { languageSlotsOf } from './support/language-slots.ts';
 import { getActiveBackend } from '../../rust/src/backend.ts';
 
 const fixture = JSON.parse(
-	readFileSync(new URL('../../../rust/crates/sittir-core/src/arena/text-resolution.json', import.meta.url), 'utf8')
+	readFileSync(new URL('../../../rust/crates/semmetree-core/src/arena/text-resolution.json', import.meta.url), 'utf8')
 ) as {
 	readonly sources: readonly string[];
 	readonly refs: readonly {

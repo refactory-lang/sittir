@@ -15,10 +15,10 @@
  * field-free members).
  */
 
-import { CHOICE, FIELD, OPTIONAL, SEQ, STRING, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
+import { CHOICE, FIELD, OPTIONAL, SEQ, STRING, SYMBOL } from '@semmetree/model/rule-types'; // @rule-type-consts
 import { describe, it, expect } from 'vitest';
-import type { AnyRule, Rule, RenderRule } from '@sittir/model/rule';
-import type { ChoiceRule } from '@sittir/model/rule';
+import type { AnyRule, Rule, RenderRule } from '@semmetree/model/rule';
+import type { ChoiceRule } from '@semmetree/model/rule';
 import { simplifyRule } from '../simplify.ts';
 import { mergeBranchesForChoice } from '../simplify.ts';
 import { attributeBuilder } from '../../dsl/builders.ts';

@@ -1,5 +1,5 @@
-import type { PortableReadTable } from '@sittir/model/portable-read-table';
-import type { PortableBuildTable } from '@sittir/model/portable-table';
+import type { PortableReadTable } from '@semmetree/model/portable-read-table';
+import type { PortableBuildTable } from '@semmetree/model/portable-table';
 import { portableRowHasFacts, readableEntries } from '../../../bindings/read-entries.ts';
 import type { GuardedKind, GuardedPath, PortableIsEmitInput } from '../../inputs/portable-is.ts';
 import { idPathOf } from './id-paths.ts';

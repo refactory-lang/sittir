@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
-import { hasKind } from '@sittir/common/portable';
-import { accessedValues, storedValues } from '@sittir/common/portable/utils';
+import { createEngine } from '@semmetree/common';
+import { hasKind } from '@semmetree/common/portable';
+import { accessedValues, storedValues } from '@semmetree/common/portable/utils';
 import { requireGrammarModule } from '../src/grammar-internals.ts';
 import { languageByName } from '../src/languages.ts';
-import { slotRowsOf } from '@sittir/model/slot-rows';
+import { slotRowsOf } from '@semmetree/model/slot-rows';
 
 describe('a stored slot read', () => {
 	it.each(['object', 'arena'] as const)("gives the slots of every node it reaches again, walking from a parsed root by stored reads alone in %s storage", async (nodeStorage) => {

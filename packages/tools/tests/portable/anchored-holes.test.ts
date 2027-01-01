@@ -1,16 +1,16 @@
 import { beforeAll, describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
-import { sharedEngine } from '@sittir/common/testing';
-import { nodeAddressOf, treeOf } from '@sittir/common/utils';
+import { createEngine } from '@semmetree/common';
+import { sharedEngine } from '@semmetree/common/testing';
+import { nodeAddressOf, treeOf } from '@semmetree/common/utils';
 import { routeReadOf } from '../../../common/src/record-view.ts';
-import type { QueryPlan, StepAnchor } from '@sittir/types';
+import type { QueryPlan, StepAnchor } from '@semmetree/types';
 import { bootstrapDir, isBootstrapped } from '../../../codegen/src/bootstrap/bootstrap.ts';
 import { pathReader, type PathReader } from '../../../codegen/src/emitters/pinned/__tests__/support.ts';
 import { slotSubjects } from '../../../common/tests/support/slot-subjects.ts';
 import typescript from '../../../typescript/src/index.ts';
 import { TSKindId } from '../../../typescript/src/types.ts';
 import * as slots from '../../../typescript/src/slots.ts';
-import { slotTableOf } from '@sittir/model/slot-rows';
+import { slotTableOf } from '@semmetree/model/slot-rows';
 
 const ts = await sharedEngine(() => createEngine(typescript));
 

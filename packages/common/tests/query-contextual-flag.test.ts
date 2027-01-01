@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import type { SlotTable } from '@sittir/model/slot-rows';
-import type { Cond } from '@sittir/types';
+import type { SlotTable } from '@semmetree/model/slot-rows';
+import type { Cond } from '@semmetree/types';
 import { queryContext } from './support/query-context.ts';
 
 interface FlagRecorder {

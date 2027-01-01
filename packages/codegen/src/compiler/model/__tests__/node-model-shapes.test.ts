@@ -20,7 +20,7 @@ import {
 	type PunctuationShape,
 	type SlotShape,
 	type SupertypeShape
-} from '@sittir/model/node-model';
+} from '@semmetree/model/node-model';
 import { compileGrammar } from '../../compile.ts';
 import { grammarPackage } from '../../../grammars.ts';
 import type { NodeMap } from '../../types.ts';

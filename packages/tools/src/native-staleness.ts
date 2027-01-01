@@ -3,7 +3,7 @@
  *
  * The native render path is the generated render module compiled into the
  * `.node` at crate build time. A regen that skips `--all` (or uses
- * `--no-build-native`) rewrites `rust/crates/sittir-<g>/src/render/` WITHOUT
+ * `--no-build-native`) rewrites `rust/crates/semmetree-<g>/src/render/` WITHOUT
  * rebuilding the binding, leaving the `.node` with the PREVIOUS render module.
  * At runtime the backend shim detects the resulting render-module-hash
  * mismatch and falls back to the JS backend status — so `--backend native`
@@ -23,8 +23,8 @@
  */
 import { existsSync, readdirSync, statSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { nativeBindingDir, nativeCrateDir } from '@sittir/codegen/grammars';
-import { nativeBindingRelDir, nativeCrateRelDir } from '@sittir/model/grammars';
+import { nativeBindingDir, nativeCrateDir } from '@semmetree/codegen/grammars';
+import { nativeBindingRelDir, nativeCrateRelDir } from '@semmetree/model/grammars';
 
 /** Newest mtime (ms) among files in `dir` ending with `ext`, or undefined if none/missing. */
 function newestMtimeMs(dir: string, ext: string): number | undefined {
@@ -43,7 +43,7 @@ function newestMtimeMs(dir: string, ext: string): number | undefined {
  * render module, i.e. the `.node` was not rebuilt after the last regen. No-op
  * for grammars without a native crate.
  *
- * @param grammar — grammar name (used to locate `rust/crates/sittir-<grammar>`).
+ * @param grammar — grammar name (used to locate `rust/crates/semmetree-<grammar>`).
  */
 export function warnIfNativeBinaryStale(grammar: string): void {
 	const crateDir = nativeCrateDir(grammar);

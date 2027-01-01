@@ -1,4 +1,4 @@
-import type { ModelSlot } from '@sittir/model/node-model-portable';
+import type { ModelSlot } from '@semmetree/model/node-model-portable';
 import type { ModelNode } from '../../bindings/index.ts';
 
 export const modelSlot = (name: string, kinds: readonly string[], extra: Partial<ModelSlot> = {}): ModelSlot => ({

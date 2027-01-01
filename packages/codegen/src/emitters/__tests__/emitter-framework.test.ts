@@ -1,10 +1,10 @@
 import { collectGeneratedKindEntries } from '../../dsl/symbol-table.ts';
 import { layoutNodes, makeNodeMapWith, withGeneratedIdTables } from '../../__tests__/helpers/node-map-fixtures.ts';
 import type { GeneratedKindEntry } from '../../dsl/symbol-table.ts';
-import { CHOICE, FIELD, PATTERN, SEQ, STRING, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
+import { CHOICE, FIELD, PATTERN, SEQ, STRING, SYMBOL } from '@semmetree/model/rule-types'; // @rule-type-consts
 import { describe, expect, it } from 'vitest';
 import type { NodeMap } from '../../compiler/types.ts';
-import type { ChoiceRule, SeqRule } from '@sittir/model/rule';
+import type { ChoiceRule, SeqRule } from '@semmetree/model/rule';
 import {
 	AssembledBranch,
 	AssembledPattern,
@@ -16,7 +16,7 @@ import { emitAll } from '../emit.ts';
 import { TemplateEmitter } from '../templates.ts';
 import { flatten } from '../../compiler/flatten.ts';
 import { resolveIrKeys } from '../../compiler/assemble.ts';
-import { NO_JOINS } from '@sittir/model/join-seams';
+import { NO_JOINS } from '@semmetree/model/join-seams';
 
 function labelRender(label: string) {
 	return flatten({ type: SEQ, members: [{ type: STRING, value: label }] } satisfies SeqRule<'link'>);
@@ -98,16 +98,16 @@ describe('loop-driven emitters', () => {
 	});
 
 	it('emitAll routes group nodes through the wrap emitter', () => {
-		const { wrap } = emitAll({ grammar: 'synth', joins: NO_JOINS, ...withGeneratedIdTables((kindEntries) => makeHiddenHelperNodeMap(kindEntries))});
+		const { recordViews } = emitAll({ grammar: 'synth', joins: NO_JOINS, ...withGeneratedIdTables((kindEntries) => makeHiddenHelperNodeMap(kindEntries))});
 
-		expect(wrap).toContain('function viewAssignmentEq(data: RecordPosition, tree: TreeHandle): T.AssignmentEq.Parsed {');
-		expect(wrap).toMatch(/\/\* AssignmentEq \*\/:\s+return viewAssignmentEq\(data, tree\);/);
+		expect(recordViews).toContain('function viewAssignmentEq(data: RecordPosition, tree: TreeHandle): T.AssignmentEq.Parsed {');
+		expect(recordViews).toMatch(/\/\* AssignmentEq \*\/:\s+return viewAssignmentEq\(data, tree\);/);
 	});
 
 	it('emitAll emits no view for a supertype node', () => {
-		const { wrap } = emitAll({ grammar: 'synth', joins: NO_JOINS, ...withGeneratedIdTables((kindEntries) => makeHiddenSupertypeNodeMap(kindEntries))});
+		const { recordViews } = emitAll({ grammar: 'synth', joins: NO_JOINS, ...withGeneratedIdTables((kindEntries) => makeHiddenSupertypeNodeMap(kindEntries))});
 
-		expect(wrap).not.toContain('viewExportStatementDefault');
-		expect(wrap).not.toContain("'_export_statement_default'");
+		expect(recordViews).not.toContain('viewExportStatementDefault');
+		expect(recordViews).not.toContain("'_export_statement_default'");
 	});
 });

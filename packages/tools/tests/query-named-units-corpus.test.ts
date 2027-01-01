@@ -3,8 +3,8 @@
 // (`namedUnitsAt`), and on every node of every parsed corpus entry the native
 // walk gives the same answer.
 import { expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
-import { allGrammars } from '@sittir/codegen/grammars';
+import { createEngine } from '@semmetree/common';
+import { allGrammars } from '@semmetree/codegen/grammars';
 import { collectKindEntries } from '../../codegen/src/compiler/model/kind-discriminant.ts';
 import { storageNodeOf } from '../../codegen/src/compiler/model/node-map.ts';
 import { namedUnitsAt } from '../../codegen/src/emitters/client-utils.ts';
@@ -13,7 +13,7 @@ import { compileGrammarOf } from '../src/codegen-surface.ts';
 import { requireGrammarModule } from '../src/grammar-internals.ts';
 import { languageByName } from '../src/languages.ts';
 import { loadCorpusEntries } from '../src/validate/common.ts';
-import { slotRowsOf } from '@sittir/model/slot-rows';
+import { slotRowsOf } from '@semmetree/model/slot-rows';
 
 const isHolder = (item: unknown): item is { readonly $type: number; $query(): { readonly $children: Iterable<unknown>; readonly $descendants: Iterable<unknown> } } =>
 	typeof item === 'object' && item !== null && '$query' in item;

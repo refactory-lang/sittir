@@ -15,7 +15,7 @@ array: the list a boxing pin at ceiling N holds once it is settled. When
 the grammar's list there is that list.
 
 It writes a temporary integration test into each grammar crate
-(`rust/crates/sittir-<grammar>/tests/zz_size_census.rs`), runs it with
+(`rust/crates/semmetree-<grammar>/tests/zz_size_census.rs`), runs it with
 `--no-default-features`, and deletes it.
 
 Usage (from the repo root): python3 size-census.py [--pins N] [grammar ...]
@@ -35,7 +35,7 @@ PINS_FILE = ROOT / "packages" / "codegen" / "src" / "emitters" / "boxed-payloads
 
 
 def crate(grammar):
-    return ROOT / "rust" / "crates" / f"sittir-{grammar}"
+    return ROOT / "rust" / "crates" / f"semmetree-{grammar}"
 
 
 def declarations(grammar):
@@ -53,12 +53,12 @@ def measure(grammar):
     test.parent.mkdir(exist_ok=True)
     lines = ["#[test]", "fn sizes() {"]
     for name in names:
-        lines.append(f'    println!("SIZE {name} {{}}", ::std::mem::size_of::<sittir_{grammar}::render::transport::{name}>());')
+        lines.append(f'    println!("SIZE {name} {{}}", ::std::mem::size_of::<semmetree_{grammar}::render::transport::{name}>());')
     lines.append("}")
     test.write_text("\n".join(lines) + "\n")
     try:
         out = subprocess.run(
-            ["cargo", "test", "-p", f"sittir-{grammar}", "--no-default-features", "--test", "zz_size_census", "--", "--nocapture"],
+            ["cargo", "test", "-p", f"semmetree-{grammar}", "--no-default-features", "--test", "zz_size_census", "--", "--nocapture"],
             cwd=ROOT / "rust", capture_output=True, text=True)
     finally:
         test.unlink()

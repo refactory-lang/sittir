@@ -6,7 +6,7 @@
 // take their statement block's options first, then statements.
 import { describe, expect, it } from 'vitest';
 import typescript from '../src/index.ts';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 
 describe('setter_trailing_comma', () => {
 	it.each([

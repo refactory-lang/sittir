@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { vocabularyNamespaces, vocabularyPaths } from '@sittir/common/portable';
+import { vocabularyNamespaces, vocabularyPaths } from '@semmetree/common/portable';
 import { byCodepoint, readVocabulary, VOCABULARY_DIR } from '../index.ts';
 import { vocabularyNestedValues } from '../vocabulary-nested-values.ts';
 import { emitVocabularyNestedValues, emitVocabularyPaths, VOCABULARY_NESTED_VALUES_FILE, VOCABULARY_PATHS_FILE } from '../vocabulary-paths.ts';

@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { runCodegen, runFullRegen, runGrammarDiagnosticsPreflight, type CodegenOptions } from '../src/run-codegen.ts';
-import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
+import type { GrammarDiagnostic } from '@semmetree/model/diagnostics';
 
 describe('run-codegen library surface', () => {
 	it('exports runCodegen and runFullRegen as functions', () => {
@@ -12,17 +12,17 @@ describe('run-codegen library surface', () => {
 		expect(opts.grammar).toBe('rust');
 	});
 
-	it('restores SITTIR_INTERNAL_CODEGEN_RUN after a rejected call, so a manifest check made afterward is not skipped', async () => {
-		const previous = process.env['SITTIR_INTERNAL_CODEGEN_RUN'];
-		delete process.env['SITTIR_INTERNAL_CODEGEN_RUN'];
+	it('restores SMTREE_INTERNAL_CODEGEN_RUN after a rejected call, so a manifest check made afterward is not skipped', async () => {
+		const previous = process.env['SMTREE_INTERNAL_CODEGEN_RUN'];
+		delete process.env['SMTREE_INTERNAL_CODEGEN_RUN'];
 		try {
 			await expect(runCodegen({ grammar: 'rust' } as CodegenOptions)).rejects.toThrow(
 				'Missing required argument: --output'
 			);
-			expect(process.env['SITTIR_INTERNAL_CODEGEN_RUN']).toBeUndefined();
+			expect(process.env['SMTREE_INTERNAL_CODEGEN_RUN']).toBeUndefined();
 		} finally {
-			if (previous === undefined) delete process.env['SITTIR_INTERNAL_CODEGEN_RUN'];
-			else process.env['SITTIR_INTERNAL_CODEGEN_RUN'] = previous;
+			if (previous === undefined) delete process.env['SMTREE_INTERNAL_CODEGEN_RUN'];
+			else process.env['SMTREE_INTERNAL_CODEGEN_RUN'] = previous;
 		}
 	});
 });

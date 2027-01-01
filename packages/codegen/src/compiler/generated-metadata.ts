@@ -2,7 +2,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 import { createRequire } from 'node:module';
 import { languageAt, languageOf, treeParser, type ParserLanguage, type TreeParser } from '../engine-loader.ts';
-import { grammarPackage, REPO_ROOT, sittirDirOf, type GrammarPackage } from '../grammars.ts';
+import { grammarPackage, REPO_ROOT, semmetreeDirOf, type GrammarPackage } from '../grammars.ts';
 import type * as TS from 'web-tree-sitter';
 import { fromMissingParserTables, fromStaleParser, GrammarDiagnosticError } from './diagnostics/grammar-diagnostics.ts';
 import { builtParserWasm, builtUpstreamWasm } from '../transpile/compile-parser.ts';
@@ -18,10 +18,10 @@ import {
 	type ParserSymbolTable,
 	type BuiltParser
 } from '../dsl/symbol-table.ts';
-import type { GrammarJson } from '@sittir/model/grammar-json';
+import type { GrammarJson } from '@semmetree/model/grammar-json';
 
 export async function loadPackageIdTables(pkg: GrammarPackage): Promise<GeneratedIdTables> {
-	const parserCPath = join(sittirDirOf(pkg), 'src', 'parser.c');
+	const parserCPath = join(semmetreeDirOf(pkg), 'src', 'parser.c');
 	if (!existsSync(parserCPath)) {
 		const missing = fromMissingParserTables(pkg.name, relative(REPO_ROOT, parserCPath));
 		throw new GrammarDiagnosticError([missing], [missing]);
@@ -51,7 +51,7 @@ async function loadBuiltParser(pkg: GrammarPackage, grammar: GrammarJson): Promi
 		const stale = fromStaleParser(pkg.name, relative(REPO_ROOT, wasm.wasmPath), wasm.reason);
 		throw new GrammarDiagnosticError([stale], [stale]);
 	}
-	return { language: await languageOf(wasm.bytes, wasm.record.wasm), grammar, record: wasm.record, sittirDir: sittirDirOf(pkg) };
+	return { language: await languageOf(wasm.bytes, wasm.record.wasm), grammar, record: wasm.record, semmetreeDir: semmetreeDirOf(pkg) };
 }
 
 

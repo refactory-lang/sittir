@@ -4,12 +4,12 @@ These examples target `master` and are type-checked and executed by the document
 
 ## Engine and language
 
-Install the language package with your preferred package manager (for example, `npm install @sittir/rust`). It exports generated types and a descriptor with its own `createEngine()` factory. Use the resulting engine's `build`, `is`, `kinds`, `parse`, and `render` surface. A node's rendering and query operations depend on its engine. A `using` declaration disposes the engine when its scope exits, including when an exception is thrown; keep the node operations inside that scope.
+Install the language package with your preferred package manager (for example, `npm install @semmetree/rust`). It exports generated types and a descriptor with its own `createEngine()` factory. Use the resulting engine's `build`, `is`, `kinds`, `parse`, and `render` surface. A node's rendering and query operations depend on its engine. A `using` declaration disposes the engine when its scope exits, including when an exception is thrown; keep the node operations inside that scope.
 
 At module scope, `using` disposes the engine when module evaluation finishes, so exported engines or callbacks that run later need an explicitly managed, longer-lived engine.
 
 ```ts
-import rust from '@sittir/rust';
+import rust from '@semmetree/rust';
 
 using rs = await rust.createEngine();
 const name = rs.build.identifier('value');
@@ -22,7 +22,7 @@ rs.isNode(name); // true
 The default engine's builder resolves ergonomic inputs according to the slot's grammar-derived type. An engine created with `api: 'strict'` builds with the explicit constructor shape. A lexical builder still takes text, and fixed syntax may be represented by a kind ID rather than a node factory.
 
 ```ts
-import rust from '@sittir/rust';
+import rust from '@semmetree/rust';
 
 using strict = await rust.createEngine({ api: 'strict' });
 const fn = strict.build.statement.function({
@@ -36,8 +36,8 @@ fn.$render(); // "fn main() {}"
 A default builder also takes the JavaScript value its kind stands for: a number for a number literal, a boolean for a boolean literal, and the whole text of a qualified name. This is **vocabulary-driven coercion**: the kind's path in the language's bindings (`literal.number`, `literal.boolean`, `identifier.qualified`) decides that the builder takes the value, and the grammar how it is written.
 
 ```ts
-import rust from '@sittir/rust';
-import typescript from '@sittir/typescript';
+import rust from '@semmetree/rust';
+import typescript from '@semmetree/typescript';
 
 using rs = await rust.createEngine();
 using ts = await typescript.createEngine();
@@ -51,8 +51,8 @@ Each part is a plain name. A text without the mark, or with a part such as `Vec<
 Where the names are separate already, `identifier` takes them one by one, and one call works in every language, since each writes its own mark:
 
 ```ts
-import python from '@sittir/python';
-import rust from '@sittir/rust';
+import python from '@semmetree/python';
+import rust from '@semmetree/rust';
 
 using py = await python.createEngine();
 using rs = await rust.createEngine();
@@ -70,7 +70,7 @@ Builders expose the grammar's forms, not a uniform object constructor for every 
 `parse` returns the typed root. Accessors materialize children on demand. An untouched root retains its source spelling.
 
 ```ts
-import typescript from '@sittir/typescript';
+import typescript from '@semmetree/typescript';
 
 using ts = await typescript.createEngine();
 const source = 'const answer: number = 42; // retained\n';
@@ -88,7 +88,7 @@ Without `errors: 'throw'`, inspect `root.$errors` before assuming a complete par
 Accessors return their declared slot values. A guard narrows a grammar kind; it is not a structural test for an arbitrary object with a matching `$type`.
 
 ```ts
-import rust from '@sittir/rust';
+import rust from '@semmetree/rust';
 
 using rs = await rust.createEngine();
 const root = rs.parse('fn old_name() {}\n');
@@ -109,7 +109,7 @@ Rebuilding a child leaves its ancestors unchanged. Return or render the updated 
 A parsed node's `$query()` exposes typed slot views and structural walks. `ofType` narrows kinds; `where` predicates operate on query facets rather than eagerly materialized node accessors.
 
 ```ts
-import python from '@sittir/python';
+import python from '@semmetree/python';
 
 using py = await python.createEngine();
 const root = py.parse('load(1)\nstore(2)\n');
@@ -127,7 +127,7 @@ Queries require parsed structure. A newly constructed node or draft is not a par
 `node.$render()` returns source text. `engine.render(node)` returns a render result with `toString()`, `print()`, and `save(path)`. Render options are typed by the selected grammar.
 
 ```ts
-import rust from '@sittir/rust';
+import rust from '@semmetree/rust';
 
 using rs = await rust.createEngine();
 const name = rs.build.identifier('value');
@@ -141,7 +141,7 @@ Parsed nodes can reuse their source bytes. A fresh build is rendered from its st
 Use `$trivia` rather than editing raw layout storage. Leading and trailing trivia belong to the node. Inner trivia requires an appropriate empty node; the grammar and engine determine eligibility. `$trivia.with` gives a changed copy, and `$update` changes the node where it stands: in its draft each side is an array to assign or change, `draft.$trivia.leading.push('// note')`. After an update, read the nodes of that tree again from its root.
 
 ```ts
-import rust from '@sittir/rust';
+import rust from '@semmetree/rust';
 
 using rs = await rust.createEngine();
 const fn = rs.build.statement.function({

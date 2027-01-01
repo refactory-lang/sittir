@@ -4,17 +4,15 @@ import type {
 	AnyUntypedNode,
 	EngineIdentity,
 	KindMembership,
-	LanguageAPI,
-	LanguageHooks,
 	LanguageSlots,
-	NativeSlots,
+	NativeSlot,
 	NodeCoordinate,
 	NodeStorage,
 	NodeStorageOptions,
 	Pending,
 	Rendered,
 	StructureTable
-} from '@sittir/types';
+} from '@semmetree/types';
 import { HANDLE, isLeafLiteral, isObjectNode, NOT_EDITABLE, type ObjectLink } from './handle.ts';
 import type { NodeData, ObjectStorage } from './object-storage.ts';
 import { assertHoldsTree, treeOf } from './tree-token.ts';
@@ -33,8 +31,7 @@ export interface EngineHandle {
 	objects?: ObjectStorage;
 	withNode?: (node: object, setter: string, args: readonly unknown[]) => unknown;
 	editors?: DraftEditors;
-	/** The record builder module the engine's builders dispatch to; without one they build objects. */
-	records?: object;
+	builders?: object;
 	readonly settle: <T>(node: T) => T;
 	readonly admit?: (kindId: unknown, args: readonly unknown[], declared?: readonly string[], keysOnly?: boolean) => void;
 	readonly admitText?: (kind: number, pattern: RegExp, text: string) => void;
@@ -62,10 +59,10 @@ export interface DraftEditors {
 export type ViewNode = (data: NodeData, handle: EngineHandle | undefined, route: ObjectLink | null, given?: unknown, contents?: unknown) => object;
 
 export interface TreeEngineHandle extends EngineHandle {
-	hydrate: LanguageHooks<LanguageAPI>['hydrate'];
+	hydrate: (value: unknown, tree: object) => unknown;
 	readonly view: ViewNode;
 	readonly slots: LanguageSlots;
-	readonly nativeSlots?: NativeSlots;
+	readonly nativeSlot: NativeSlot;
 	readonly structure: StructureTable;
 	readonly membership: KindMembership;
 }
@@ -165,6 +162,12 @@ export function currentHandle(): EngineHandle | undefined {
 	return active;
 }
 
+export function viewInScope(data: NodeData): object {
+	const handle = active as TreeEngineHandle | undefined;
+	if (handle === undefined) throw new Error('a read node is viewed through the engine that read its tree, and no engine is in scope');
+	return handle.view(data, handle, null);
+}
+
 export const NO_ENGINE = 'node has no engine; render it with engine.render(node)';
 
 export const ENGINE_DISPOSED = 'engine disposed; render it with engine.render(node)';
@@ -175,10 +178,10 @@ export function renderText(handle: EngineHandle | undefined, node: object): stri
 	return handle.current.render(node as AnyUntypedNode).toString();
 }
 
-const BUILDER_KIND = Symbol('sittir.builderKind');
-const BUILDER_TAKES = Symbol('sittir.builderTakes');
-const FORWARDS_TO: unique symbol = Symbol('sittir.builderForwardsTo');
-const TAKES_AT_LEAST: unique symbol = Symbol('sittir.builderTakesAtLeast');
+const BUILDER_KIND = Symbol('semmetree.builderKind');
+const BUILDER_TAKES = Symbol('semmetree.builderTakes');
+const FORWARDS_TO: unique symbol = Symbol('semmetree.builderForwardsTo');
+const TAKES_AT_LEAST: unique symbol = Symbol('semmetree.builderTakesAtLeast');
 
 export interface BuilderCount {
 	readonly kind?: number | string | undefined;
@@ -231,9 +234,12 @@ export function dispatched<F extends (...args: never[]) => unknown>(pick: () => 
 	} as unknown as F;
 }
 
-/** The record builder module of the engine in scope, `undefined` when it builds objects. */
-export function recordBuilders<T extends object>(): T | undefined {
-	return currentHandle()?.records as T | undefined;
+const NO_BUILDERS = 'a builder runs only inside an engine: build through engine.build';
+
+export function engineBuilders<T extends object>(): T {
+	const builders = currentHandle()?.builders;
+	if (builders === undefined) throw new Error(NO_BUILDERS);
+	return builders as T;
 }
 
 /**
@@ -302,10 +308,6 @@ export function hydrateStored(value: unknown): unknown {
 
 export function treeSlots(tree: object): LanguageSlots | undefined {
 	return treeHandles.get(tree)?.slots;
-}
-
-export function treeNativeSlots(tree: object): NativeSlots | undefined {
-	return treeHandles.get(tree)?.nativeSlots;
 }
 
 /** `value` as an accessor of a node of `tree` returns it, through the engine `tree` is bound to; `value` as it is when none is. */

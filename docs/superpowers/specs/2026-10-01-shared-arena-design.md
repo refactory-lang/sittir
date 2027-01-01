@@ -35,7 +35,7 @@ kept: records are the wire in both directions (ruling 3).
 
 ## Packed AST is definitive
 
-The grammar-generated packed, immutable AST is Sittir's **canonical constructed-node representation** and its typed native interchange representation. Records are not the only storage. Both node backends stay as engine options: `nodeStorage: 'arena'` (the default) reads arena views and builds records; `nodeStorage: 'object'` reads and builds objects. The storage also decides how built nodes are stored; no option chooses that apart from it. The object reader, the object codec and object construction are kept beside records, not retired, and measurements choose the defaults. Performance measurements determine layout, batching, wrapper and allocation optimizations; they do **not** reopen the record format as what arena storage and record construction hold.
+The grammar-generated packed, immutable AST is Semmetree's **canonical constructed-node representation** and its typed native interchange representation. Records are not the only storage. Both node backends stay as engine options: `nodeStorage: 'arena'` (the default) reads arena views and builds records; `nodeStorage: 'object'` reads and builds objects. The storage also decides how built nodes are stored; no option chooses that apart from it. The object reader, the object codec and object construction are kept beside records, not retired, and measurements choose the defaults. Performance measurements determine layout, batching, wrapper and allocation optimizations; they do **not** reopen the record format as what arena storage and record construction hold.
 
 **The option.** The public choice is the node backend, one key:
 
@@ -364,7 +364,7 @@ Each is derived once, in codegen; a fact a type states is not repeated in an att
 | **The render projection** | `toNodeData` (fold, trivia view, detach) and the generated `FromNapiValue` decode | the wire codec; folding by coordinate (§ Render) |
 | **Query routes** | `{ fields, kinds }` plans compiled in JavaScript from the `querySlots` table `wireRoutesOf` derives | unchanged, from the same derivation (ruling 8) |
 
-The native reader stays the only place the tree is walked, and `sittir-core` stays free of any
+The native reader stays the only place the tree is walked, and `semmetree-core` stays free of any
 grammar: it holds the cursor, coordinate and sink machinery, and every grammar fact reaches native
 code through a generated type or attribute.
 
@@ -491,7 +491,7 @@ none either (ruling 14).
 ### Reclamation
 
 A built arena frees its records by count, in native code. Nothing on the JavaScript heap keeps a
-record alive, and the garbage collector frees none. The source of truth is `sittir-core`'s `arena`
+record alive, and the garbage collector frees none. The source of truth is `semmetree-core`'s `arena`
 module and its `count` module.
 
 - **Chunks are native memory, lent to JavaScript.** Every chunk is native memory, zeroed when it's
@@ -605,7 +605,7 @@ members in the builder's literal — changed all three, and the maintainer ruled
 
 ## What is removed
 
-**`sittir-core`**
+**`semmetree-core`**
 
 - `read_untyped_node.rs`: `UntypedNode` reading, `ReadDepth`, `HandleMint`, `ReadModel`, the stub and
   leaf readers and the per-node trivia read. Its placement rule goes too: the reader skips extras,
@@ -627,7 +627,7 @@ members in the builder's literal — changed all three, and the maintainer ruled
 - In `wrap.ts`: every projection helper listed under § What the JavaScript wrap keeps, the
   `_ROUTES_<Kind>` tables, `_LIST_OWNER_KINDS`, and stub hydration.
 
-**`@sittir/common`**
+**`@semmetree/common`**
 
 - `modelSlots`, the storage coercions and the stub machinery (`isStub`, `hydrateStub`) in `utils.ts`
   and `readUntypedNode.ts`.
@@ -701,7 +701,7 @@ members in the builder's literal — changed all three, and the maintainer ruled
 8. **Trivia ownership.** Every corpus extra's gap is owned by the node tree-sitter makes the
    extra's parent, and the extra is on the side the assignment gives it or counted among those no
    side takes, in all five grammars.
-9. **No grammar in `sittir-core`.** No grammar fact appears in `sittir-core`; every one reaches
+9. **No grammar in `semmetree-core`.** No grammar fact appears in `semmetree-core`; every one reaches
    native code through a generated attribute, and the macro's expansion is a pure function of the
    declaration.
 10. **Malformed wire,** at the record step. Arbitrary words in a record buffer are refused or
@@ -712,7 +712,7 @@ members in the builder's literal — changed all three, and the maintainer ruled
     `node.rs`, before and after each step, with the same commands.
 13. **Type-check time** does not regress beyond noise.
 14. **Measurements, recorded and not asserted:** the tables in this document, re-taken at each step
-    with the same files, commands and populations; the stage breakdown becomes a `sittir tool`.
+    with the same files, commands and populations; the stage breakdown becomes a `semmetree tool`.
 15. **The first step is render-neutral.** With the typed reader on today's object wire, render input
     still crosses as napi objects, so rebuilt render's cost per slot value is unchanged within noise,
     measured back to back with `measure-rebuilt.mts` before and after. The macro's napi codec replaces
@@ -745,7 +745,7 @@ members in the builder's literal — changed all three, and the maintainer ruled
 A proc macro (`slot-derive`) and a napi addon in
 `docs/superpowers/probes/2026-10-01-shared-arena/transport/proto/`. They bound the design and are
 not its implementation. The addon declares rust `function_item` (as `FunctionItemNode` holds
-its eight slots) and `function_modifiers` through the macro, and reads them with sittir's generated
+its eight slots) and `function_modifiers` through the macro, and reads them with semmetree's generated
 parser. The macro expands the declaration into the cursor reader (fields
 and kinds routed, keyword tokens stored as kind ids, leaves inline, children with structure as
 coordinates, layout tokens skipped and any other child refused) and into all three wires.
@@ -1031,8 +1031,8 @@ counts.
 | `node-model.json5`, lines | 26 753 | 28 826 | 16 679 | 2 326 | 2 880 | **still needed**, off the read path: tools, censuses and validators read it |
 | `factory-map.json5` | — | — | — | — | — | **already retired**: `node-model.json5` replaced it |
 | `test-fixtures.json`, fixtures | 4 078 | 4 158 | 2 790 | 38 | 108 | **still needed** for render parity and the rebuilt-render bench; its encoding follows the wire at the record step |
-| `.sittir/render-bodies.json`, `resolutions.json`, lines | 8 319, 223 | 8 557, 1 909 | 4 443, 346 | 706, 4 | 953, 63 | **still needed**, off the read path: the validators' renderable catalog, and conflict resolutions for codegen |
-| `STORED_SLOT_READERS` (`@sittir/common`, hand-written) | — | — | — | — | — | **JS by nature**: the key a node keeps its seated slots' readers under |
+| `.smtree/render-bodies.json`, `resolutions.json`, lines | 8 319, 223 | 8 557, 1 909 | 4 443, 346 | 706, 4 | 953, 63 | **still needed**, off the read path: the validators' renderable catalog, and conflict resolutions for codegen |
+| `STORED_SLOT_READERS` (`@semmetree/common`, hand-written) | — | — | — | — | — | **JS by nature**: the key a node keeps its seated slots' readers under |
 | types, `is`, `ir`, factories and glue, lines | 55 521 | 59 419 | 34 275 | 5 399 | 7 943 | **JS by nature** |
 
 The typed reader retires or folds the read's projection: 29 518 lines of wrap projection across the

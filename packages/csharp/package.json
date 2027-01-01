@@ -1,5 +1,5 @@
 {
-	"name": "@sittir/csharp",
+	"name": "@semmetree/csharp",
 	"version": "0.1.0",
 	"description": "Typed Csharp IR builder — node kinds from the tree-sitter-csharp grammar",
 	"keywords": [
@@ -45,16 +45,16 @@
 		"test": "vitest run",
 		"test:coverage": "vitest run --coverage",
 		"type-check": "tsrs --noEmit",
-		"type-check:grammar": "tsrs -p tsconfig.grammar-sittir.json"
+		"type-check:grammar": "tsrs -p tsconfig.grammar-smtree.json"
 	},
 	"dependencies": {
-		"@sittir/types": "workspace:*",
-		"@sittir/common": "workspace:*"
+		"@semmetree/types": "workspace:*",
+		"@semmetree/common": "workspace:*"
 	},
 	"devDependencies": {
-		"@sittir/model": "workspace:*",
+		"@semmetree/model": "workspace:*",
 		"@types/node": "^25.6.0",
 		"tree-sitter-csharp": "npm:tree-sitter-c-sharp@^0.23.5"
 	},
-	"//native": "Native artifacts are grammar-local implementation details for @sittir/csharp, built from rust/crates/sittir-csharp: native/ holds the loader and its typings, and each platform's binary ships in its own sittir-csharp-<platform> package with the engine and std it links."
+	"//native": "Native artifacts are grammar-local implementation details for @semmetree/csharp, built from rust/crates/semmetree-csharp: native/ holds the loader and its typings, and each platform's binary ships in its own semmetree-csharp-<platform> package with the engine and std it links."
 }
