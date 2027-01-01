@@ -14,7 +14,13 @@ const closuresIn = (source: string): string[] =>
 
 describe('no node has a member attached after it is built', () => {
 	for (const grammar of allGrammars()) {
-		for (const file of ['factories/objects.ts', 'wrap.ts']) {
+		it(`${grammar}/objects/build.ts: no member is attached`, () => {
+			const source = read(grammar, 'objects/build.ts');
+			expect(source).not.toMatch(ATTACHERS);
+			expect(source).not.toMatch(PER_NODE_DEFINITIONS);
+		});
+
+		for (const file of ['objects/views.ts', 'wrap.ts']) {
 			it(`${grammar}/${file}: every member is written in the node's literal`, () => {
 				const source = read(grammar, file);
 				expect(source).not.toMatch(ATTACHERS);

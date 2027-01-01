@@ -16,8 +16,8 @@ import type {
 import type { EngineHandle, ListViewWrapper } from '@sittir/common/utils';
 import { checkDelimited, refuseSetting, restItems, isNodeValue } from '@sittir/common/utils';
 import { stageLeaf, stageNode } from '@sittir/common/utils';
-import * as D from './data.js';
-import * as R from './raw.js';
+import * as D from '../factories/data.js';
+import * as R from '../factories/raw.js';
 
 import {
 	type _ReservedWord_buildIdentifier,
@@ -26,7 +26,7 @@ import {
 	_delimited_buildInterpolatedStringExpressionVerbatim,
 	_delimited_buildCharacterLiteralEscapedSimple,
 	_delimited_buildVerbatimStringLiteralText
-} from './data.js';
+} from '../factories/data.js';
 
 export function buildCompilationUnit(config: Partial<T.CompilationUnit.Config> = {}): T.CompilationUnit.Bound {
 	const { _shebang, _statements } = D.buildCompilationUnit$data(config);

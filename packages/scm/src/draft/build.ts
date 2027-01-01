@@ -6,8 +6,8 @@ import type { Admit, LeafLiteral, NonEmptyArgs } from '@sittir/types';
 import type { EngineHandle, ListViewWrapper } from '@sittir/common/utils';
 import { restItems, isNodeValue } from '@sittir/common/utils';
 import { stageLeaf, stageNode } from '@sittir/common/utils';
-import * as D from './data.js';
-import * as R from './raw.js';
+import * as D from '../factories/data.js';
+import * as R from '../factories/raw.js';
 
 export function buildProgram(...args: unknown[]): T.Program.Bound {
 	const children = (isNodeValue(args[0]) ? args : restItems(args)) as unknown as Admit<T.Definition[]>;

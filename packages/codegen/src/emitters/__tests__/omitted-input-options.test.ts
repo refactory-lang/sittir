@@ -10,7 +10,7 @@ const Q11 = [
 	{ lang: 'rust', names: ['buildConstBlock', 'buildUnsafeBlock', 'buildTryBlock'] }
 ] as const;
 
-const STORAGES = ['objects', 'records'] as const;
+const STORAGES = { objects: 'objects/build.ts', records: 'factories/records.ts' } as const;
 
 const OPTIONS = { marker: 'kept' };
 
@@ -39,8 +39,8 @@ function callWrapper(text: string, name: string, args: readonly unknown[]): Reco
 
 describe('a Q11 wrapper given no input builds its default and keeps any options passed', () => {
 	for (const { lang, names } of Q11) {
-		for (const storage of STORAGES) {
-			const text = readFileSync(join(REPO_ROOT, `packages/${lang}/src/factories/${storage}.ts`), 'utf8');
+		for (const [storage, file] of Object.entries(STORAGES)) {
+			const text = readFileSync(join(REPO_ROOT, `packages/${lang}/src/${file}`), 'utf8');
 			for (const name of names) {
 				describe(`${lang} ${storage} ${name}`, () => {
 					it('takes an explicit undefined input as omitted', () => {

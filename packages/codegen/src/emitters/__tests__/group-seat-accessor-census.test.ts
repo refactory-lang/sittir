@@ -87,7 +87,7 @@ describe('a group seat flattens exactly the group fields its config surface name
 			const keyed = hints.filter((hint) => hint.keys.length > 0);
 			expect([...read(grammar, 'factories/setters.ts').matchAll(/const readGroup_\w+ = /g)], 'setters').toHaveLength(keyed.length);
 			const keys = hints.flatMap((hint) => hint.keys);
-			expect([...read(grammar, 'factories/objects.ts').matchAll(/return groupField\(objectSlot\(this, '\w+', viewNode\) as object \| undefined, '\w+'\);/g)], 'object views').toHaveLength(keys.length);
+			expect([...read(grammar, 'objects/views.ts').matchAll(/return groupField\(objectSlot\(this, '\w+', viewNode\) as object \| undefined, '\w+'\);/g)], 'object views').toHaveLength(keys.length);
 			expect([...read(grammar, 'wrap.ts').matchAll(/return groupField\(viewSlot<T\.\w+ \| undefined>\(this, [^)]*\), '\w+'\);/g)], 'record views').toHaveLength(keys.length);
 		});
 	}

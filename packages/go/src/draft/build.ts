@@ -15,10 +15,10 @@ import type {
 import type { EngineHandle, ListViewWrapper } from '@sittir/common/utils';
 import { checkDelimited, refuseSeparator, refuseSetting, restItems, isNodeValue } from '@sittir/common/utils';
 import { stageLeaf, stageNode } from '@sittir/common/utils';
-import * as D from './data.js';
-import * as R from './raw.js';
+import * as D from '../factories/data.js';
+import * as R from '../factories/raw.js';
 
-import { type _ReservedWord_buildIdentifier, _delimited_buildCommentBlock } from './data.js';
+import { type _ReservedWord_buildIdentifier, _delimited_buildCommentBlock } from '../factories/data.js';
 
 export function buildSourceFile(config: Partial<T.SourceFile.Config> = {}): T.SourceFile.Bound {
 	const { _package, _statements } = D.buildSourceFile$data(config, buildSourceFileStatements);

@@ -16,10 +16,10 @@ import type {
 import type { EngineHandle, ListViewWrapper } from '@sittir/common/utils';
 import { checkDelimited, refuseSeparator, refuseSetting, restItems, isNodeValue } from '@sittir/common/utils';
 import { stageLeaf, stageNode } from '@sittir/common/utils';
-import * as D from './data.js';
-import * as R from './raw.js';
+import * as D from '../factories/data.js';
+import * as R from '../factories/raw.js';
 
-import { _delimited_buildCommentBlock } from './data.js';
+import { _delimited_buildCommentBlock } from '../factories/data.js';
 
 export function buildProgram(config: Partial<T.Program.Config> = {}): T.Program.Bound {
 	const { _shebang, _statements } = D.buildProgram$data(config);

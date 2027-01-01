@@ -31,24 +31,26 @@ export async function emitted(grammar: { rules: readonly string[]; options: stri
 	return { factories: pkg.factories, loose: coerceText(pkg.from), pkg: { ...pkg, optionSlots: optionSlots === undefined ? undefined : emitThroughPin('src/factories/option-slots.ts', optionSlots).text! } };
 }
 
-const flatSpecifiers = (text: string): string => text.replace(/from ['"](?:\.\.?\/)+([^'"]+)\.js['"]/g, "from './$1.ts'");
+const sourceSpecifiers = (text: string): string => text.replace(/(from ['"]\.\.?\/[^'"]+)\.js(['"])/g, '$1.ts$2');
 
 export async function typeProbe(pkg: EmittedPackage, probe: string): Promise<TypeCheckDiagnostic[]> {
 	return probeDiagnostics(
 		{
 			extends: join(REPO_ROOT, 'tsconfig.json'),
 			sources: {
-				'types.ts': flatSpecifiers(printTypesInput(pkg.types)),
-				'types-internal.ts': flatSpecifiers(printTypesInput(pkg.typesInternal)),
-				'kinds.ts': flatSpecifiers(emitThroughPin('src/kinds.ts', pkg.kinds).text!),
-				'is.ts': flatSpecifiers(emitThroughPin('src/is.ts', pkg.is).text!),
-				'objects.ts': flatSpecifiers(pkg.factories),
-				'data.ts': flatSpecifiers(pkg.factoriesData),
-				'with.ts': flatSpecifiers(pkg.factoriesWith),
-				'factories.ts': "export * from './objects.ts';",
-				...(pkg.optionSlots === undefined ? {} : { 'option-slots.ts': flatSpecifiers(pkg.optionSlots) }),
-				'from.ts': flatSpecifiers(coerceText(pkg.from)),
-				'raw.ts': flatSpecifiers(pkg.factoriesDispatch),
+				'types.ts': sourceSpecifiers(printTypesInput(pkg.types)),
+				'types-internal.ts': sourceSpecifiers(printTypesInput(pkg.typesInternal)),
+				'kinds.ts': sourceSpecifiers(emitThroughPin('src/kinds.ts', pkg.kinds).text!),
+				'is.ts': sourceSpecifiers(emitThroughPin('src/is.ts', pkg.is).text!),
+				'objects/build.ts': sourceSpecifiers(pkg.factories),
+				'objects/views.ts': sourceSpecifiers(pkg.objectViews),
+				'factories/data.ts': sourceSpecifiers(pkg.factoriesData),
+				'factories/with.ts': sourceSpecifiers(pkg.factoriesWith),
+				'factories.ts': "export * from './objects/build.ts';",
+				...(pkg.optionSlots === undefined ? {} : { 'factories/option-slots.ts': sourceSpecifiers(pkg.optionSlots) }),
+				'factories/coerce.ts': sourceSpecifiers(coerceText(pkg.from)),
+				'from.ts': "export * from './factories/coerce.ts';",
+				'factories/raw.ts': sourceSpecifiers(pkg.factoriesDispatch),
 				'ir.ts': IR_STAND_IN,
 				'probe.ts': probe
 			}

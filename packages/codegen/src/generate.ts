@@ -66,6 +66,7 @@ export interface GeneratedFiles {
 	backend: string;
 	templates: EmittedTemplates;
 	factories: string;
+	objectViews: string;
 	factoriesRecords: string;
 	factoriesSetters: string;
 	factoriesCounts: string;
@@ -335,6 +336,7 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 			descriptor,
 			templates: emitted.templates,
 			factories: emitted.factories,
+			objectViews: emitted.objectViews,
 			factoriesRecords: emitted.factoriesRecords,
 			factoriesSetters: emitted.factoriesSetters,
 			factoriesCounts: emitted.factoriesCounts,

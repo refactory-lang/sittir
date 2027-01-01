@@ -738,7 +738,7 @@ export function emitApi(builders: B, input: ApiEmitInput, pin: string, kinds: Pi
 			)
 		),
 		pair('records', lambda([], call(t.import, str('./factories/records.js')))),
-		pair('draftBuilders', lambda([], call(t.import, str('./factories/draft.js')))),
+		pair('draftBuilders', lambda([], call(t.import, str('./draft/build.js')))),
 		pair('setters', lambda([], call(t.import, str('./factories/setters.js')))),
 			pair('counts', lambda([], call(t.import, str('./factories/counts.js')))),
 		pair('resolveSlot', lambda([], loaded('./factories/coerce.js', dot(id('m'), 'resolveSlot')))),
@@ -819,7 +819,7 @@ export function emitApi(builders: B, input: ApiEmitInput, pin: string, kinds: Pi
 			types('./options.js', 'IndentChar', 'Options'),
 			values('./utils.js', 'querySlots', 'querySlotPaths', 'querySlotKinds', 'visitStored', 'visitPlaces', 'structure', 'triviaFacts'),
 			...factoryImports,
-			values('./factories/objects.js', 'viewNode'),
+			values('./objects/views.js', 'viewNode'),
 			values('./hash.js', 'RENDER_MODULE_HASH'),
 			imported('./render-engine.js', specifier('createRenderEngine'), typeSpecifier(`${rootTypeName}Root`)),
 			imported(

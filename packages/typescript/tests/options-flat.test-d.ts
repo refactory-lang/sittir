@@ -5,7 +5,7 @@
  * Compile-time only: `pnpm --filter @sittir/typescript type-check`.
  */
 
-import { buildDebuggerStatement } from '../src/factories/objects.ts';
+import { buildDebuggerStatement } from '../src/objects/build.ts';
 import { coerceToClassStaticBlock, coerceToExpressionStatement, coerceToNumberHex, coerceToTryStatement } from '../src/factories/coerce.ts';
 import { TSKindId } from '../src/kinds.ts';
 import type * as T from '../src/types.ts';

@@ -6,8 +6,8 @@ import type { Admit, LeafLiteral, NonEmptyArgs, TwoOrMoreArgs, NumberBeside } fr
 import type { EngineHandle, ListViewWrapper } from '@sittir/common/utils';
 import { restItems, isNodeValue } from '@sittir/common/utils';
 import { stageLeaf, stageNode } from '@sittir/common/utils';
-import * as D from './data.js';
-import * as R from './raw.js';
+import * as D from '../factories/data.js';
+import * as R from '../factories/raw.js';
 
 export function buildPattern(value: Admit<T.Alternation | T.Term>): T.Pattern.Bound {
 	const { _content } = D.buildPattern$data(value);

@@ -15,10 +15,10 @@ import type {
 import type { EngineHandle, ListViewWrapper } from '@sittir/common/utils';
 import { refuseSetting, restItems, isNodeValue } from '@sittir/common/utils';
 import { stageLeaf, stageNode } from '@sittir/common/utils';
-import * as D from './data.js';
-import * as R from './raw.js';
+import * as D from '../factories/data.js';
+import * as R from '../factories/raw.js';
 
-import { type _ReservedWord_buildIdentifier } from './data.js';
+import { type _ReservedWord_buildIdentifier } from '../factories/data.js';
 
 export function buildModule(...args: unknown[]): T.Module.Bound {
 	const children = (isNodeValue(args[0]) ? args : restItems(args)) as unknown as Admit<T.Statement[]>;

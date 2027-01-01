@@ -61,6 +61,7 @@ export interface EmitAllConfig {
 
 export interface EmitAllResult {
 	factories: string;
+	objectViews: string;
 	factoriesRecords: string;
 	factoriesSetters: string;
 	factoriesData: string;
@@ -197,6 +198,7 @@ function emitStages(config: EmitAllConfig, collector: EmitCollector): EmitAllRes
 	);
 
 	const factories = collector.guard(() => factoryEmitter.finalize());
+	const objectViews = collector.guard(() => factoryEmitter.finalizeViews());
 	const factoriesRecords = collector.guard(() => factoryEmitter.finalizeRecords());
 	const factoriesSetters = collector.guard(() => factoryEmitter.finalizeSetters());
 	const factoriesData = collector.guard(() => factoryEmitter.finalizeData());
@@ -236,6 +238,7 @@ function emitStages(config: EmitAllConfig, collector: EmitCollector): EmitAllRes
 	collector.assertClear();
 	if (
 		factories === undefined ||
+		objectViews === undefined ||
 		factoriesRecords === undefined ||
 		factoriesSetters === undefined ||
 		factoriesData === undefined ||
@@ -260,6 +263,7 @@ function emitStages(config: EmitAllConfig, collector: EmitCollector): EmitAllRes
 
 	return {
 		factories,
+		objectViews,
 		factoriesRecords,
 		factoriesSetters,
 		factoriesData,

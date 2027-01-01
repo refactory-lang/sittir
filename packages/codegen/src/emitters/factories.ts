@@ -91,13 +91,16 @@ function utilsImportLine(names: readonly string[]): string {
 	return `import { ${[...new Set(names)].join(', ')} } from '@sittir/common/utils';`;
 }
 
-type BuilderModule = Backend['name'] | 'data' | 'setters';
+type BuilderModule = Backend['name'] | 'objectViews' | 'data' | 'setters';
+
+const FACTORIES_FROM: Readonly<Record<BuilderModule, string>> = { objects: '../factories', objectViews: '../factories', records: '.', setters: '.', drafts: '../factories', data: '.' };
 
 const MODULE_IMPORTS: Readonly<Record<BuilderModule, readonly string[]>> = {
-	objects: ["import * as D from './data.js';"],
+	objects: ["import * as D from '../factories/data.js';"],
+	objectViews: [],
 	records: [`import type { ${RECORD_VIEW_TYPES.join(', ')} } from '@sittir/common/utils';`, "import * as D from './data.js';"],
 	setters: ["import type { RecordHandle } from '@sittir/common/utils';", "import * as D from './data.js';"],
-	drafts: ["import { stageLeaf, stageNode } from '@sittir/common/utils';", "import * as D from './data.js';", "import * as R from './raw.js';"],
+	drafts: ["import { stageLeaf, stageNode } from '@sittir/common/utils';", "import * as D from '../factories/data.js';", "import * as R from '../factories/raw.js';"],
 	data: []
 };
 
@@ -2824,20 +2827,18 @@ function fieldCarryingFactoryText(
 		lines.push(stageLine(typeExpr, slotsToEmit.map((f) => f.storageKey), builtName));
 	} else {
 		const members = objectMembersOf(node.typeName);
-		after.push(
-			...backend.views.add(node.kind, {
-				members,
-				type: typeExpr,
-				accessors: slotsToEmit.map((f) => storedAccessor(node, f.propertyName, f.storageKey, f, nodeMap)),
-				setters: seated.map(({ name }) => name),
-				plan,
-				list: plan.viewPlan === undefined || owner === undefined ? undefined : ownerViewParts(plan.viewPlan, owner, members),
-				trivia: triviaPositionsOf(typeKind, ctx),
-				shapes: hasShapes(node, nodeMap, kindEntries),
-				root: node.grammarRoot === true,
-				verbatim: interiorOf(node) !== undefined
-			})
-		);
+		backend.views.add(node.kind, {
+			members,
+			type: typeExpr,
+			accessors: slotsToEmit.map((f) => storedAccessor(node, f.propertyName, f.storageKey, f, nodeMap)),
+			setters: seated.map(({ name }) => name),
+			plan,
+			list: plan.viewPlan === undefined || owner === undefined ? undefined : ownerViewParts(plan.viewPlan, owner, members),
+			trivia: triviaPositionsOf(typeKind, ctx),
+			shapes: hasShapes(node, nodeMap, kindEntries),
+			root: node.grammarRoot === true,
+			verbatim: interiorOf(node) !== undefined
+		});
 		lines.push(...objectTailLines({ type: typeExpr, members, fields: slotsToEmit.map((f) => objectField(node, f, admittedSlot(f), nodeMap)), given: owner === undefined ? [] : [owner.storage], check, result: builtName }));
 	}
 	lines.push('}');
@@ -4061,20 +4062,18 @@ function emitSeparatedListFactory(
 			const viewPlan = plan.viewPlan!;
 			const members = objectMembersOf(node.typeName);
 			const slot = canonicalSeparatedListField(nodeStorage);
-			after.push(
-				...backend.views.add(node.kind, {
-					members,
-					type: typeExpr,
-					accessors: [storedAccessor(node, contentAccessorName, contentStorageKey, slot, nodeMap)],
-					setters: seated.map(({ name }) => name),
-					plan,
-					list: listSelfViewParts(viewPlan, contentStorageKey, contentAccessorName, members),
-					trivia: triviaPositionsOf(node.kind, ctx),
-					shapes: false,
-					root: node.grammarRoot === true,
-					verbatim: interiorOf(node) !== undefined
-				})
-			);
+			backend.views.add(node.kind, {
+				members,
+				type: typeExpr,
+				accessors: [storedAccessor(node, contentAccessorName, contentStorageKey, slot, nodeMap)],
+				setters: seated.map(({ name }) => name),
+				plan,
+				list: listSelfViewParts(viewPlan, contentStorageKey, contentAccessorName, members),
+				trivia: triviaPositionsOf(node.kind, ctx),
+				shapes: false,
+				root: node.grammarRoot === true,
+				verbatim: interiorOf(node) !== undefined
+			});
 			lines.push(
 				...objectTailLines({
 					type: typeExpr,
@@ -4330,6 +4329,10 @@ export class FactoryEmitter implements CodegenEmitter<string> {
 		return this.#module('objects', this.#output);
 	}
 
+	finalizeViews(): string {
+		return this.#module('objectViews', []);
+	}
+
 	finalizeRecords(): string {
 		return this.#module('records', this.#records);
 	}
@@ -4361,11 +4364,11 @@ export class FactoryEmitter implements CodegenEmitter<string> {
 		const lines = [
 			GENERATED_HEADER,
 			'',
-			"import * as O from './objects.js';",
+			"import * as O from '../objects/build.js';",
 			`import { ${['dispatched', 'recordBuilders', ...(placers.some((placer) => placer.includes('hasLeading(')) ? ['hasLeading'] : [])].join(', ')} } from '@sittir/common/utils';`,
 			...(placers.length === 0 ? [] : ["import { TSKindId } from '../kinds.js';"]),
 			'',
-			"export * from './objects.js';",
+			"export * from '../objects/build.js';",
 			'',
 			'const records = recordBuilders<typeof O>;',
 			'',
@@ -4399,22 +4402,31 @@ export class FactoryEmitter implements CodegenEmitter<string> {
 	#sharedImportLines(module: Exclude<BuilderModule, 'data'>): string[] {
 		if (this.#shared.names.length === 0) return [];
 		const names = `{ ${this.#shared.names.join(', ')} }`;
-		return [`import ${names} from './data.js';`, ...(module === 'objects' ? [`export ${names};`] : [])];
+		return [`import ${names} from '${FACTORIES_FROM[module]}/data.js';`, ...(module === 'objects' ? [`export ${names};`] : [])];
+	}
+
+	#viewText(): { readonly lines: readonly string[]; readonly called: ReadonlySet<string> } {
+		const lines = this.#objectViews.lines(viewedKinds(this.#ctx, this.#kindEntries, this.#objectViews));
+		const words = new Set(this.#output.join('\n').match(/[\w$]+/g));
+		const declared = [...lines.join('\n').matchAll(/^(?:function|const) ([\w$]+)/gm)].map((match) => match[1]!);
+		return { lines, called: new Set(declared.filter((name) => words.has(name))) };
 	}
 
 	#module(module: BuilderModule, output: readonly string[]): string {
-		const lines = [...this.#preambleLines];
+		const views = module === 'objects' || module === 'objectViews' ? this.#viewText() : undefined;
+		const lines = this.#preambleLines.map((line) => line.replace("from './option-slots.js'", `from '${FACTORIES_FROM[module]}/option-slots.js'`));
 		const placers = this.#placers();
 		if (module !== 'data') lines.splice(this.#shared.from, this.#shared.to - this.#shared.from, ...this.#sharedImportLines(module));
 		const utils = [...this.#utilsImports, ...(MODULE_UTILS[module] ?? [])];
-		const setterFunctions = module === 'objects' ? this.#objectViews.setterFunctionNames() : [];
-		lines.splice(this.#utilsImportAt, 1, utilsImportLine(utils), ...MODULE_IMPORTS[module], ...(setterFunctions.length === 0 ? [] : [`import { ${setterFunctions.join(', ')} } from './with.js';`]), ...(module === 'setters' ? childBuilderImports(output, placers) : []));
+		const setterFunctions = module === 'objectViews' ? this.#objectViews.setterFunctionNames() : [];
+		const called = module === 'objects' ? [...views!.called].sort() : [];
+		lines.splice(this.#utilsImportAt, 1, utilsImportLine(utils), ...MODULE_IMPORTS[module], ...(called.length === 0 ? [] : [`import { ${called.join(', ')} } from './views.js';`]), ...(setterFunctions.length === 0 ? [] : [`import { ${setterFunctions.join(', ')} } from '../factories/with.js';`]), ...(module === 'setters' ? childBuilderImports(output, placers) : []));
 		for (const source of output) {
 			lines.push(source);
 			lines.push('');
 		}
 		if (module === 'objects' || module === 'records') lines.push(...emitFluentKindMap(buildFluentKindEntries(this.#ctx.nodeMap, this.#kindEntries)), '');
-		if (module === 'objects') lines.push(...this.#objectViews.lines(viewedKinds(this.#ctx, this.#kindEntries, this.#objectViews)), '');
+		if (module === 'objectViews') lines.push(...views!.lines.map((line) => line.replace(/^(function|const) ([\w$]+)/gm, (declaration, _form, name: string) => (views!.called.has(name) ? `export ${declaration}` : declaration))), '');
 		if (module === 'records') lines.push(...this.#views.tableLines(), '');
 		if (module === 'setters') lines.push(...this.#views.withNodeLines(), '');
 		if (module === 'drafts') lines.push(...this.#draftKinds.lines(this.#kindEntries), '', ...triviaInteriorLines(viewedKinds(this.#ctx, this.#kindEntries, this.#objectViews), this.#ctx), '', ...refusedCommentsLines(this.#ctx.commentSides ?? new Map(), new Set([...whitespaceTriviaKinds(this.#ctx.nodeMap), ...depthTriviaKinds(this.#ctx.nodeMap)]), this.#kindEntries), '');

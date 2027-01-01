@@ -268,6 +268,6 @@ it("a draft builder refuses an engine that is disposed, and one no callback's bu
 	const { build } = draftOf(engine);
 	engine.dispose();
 	expect(() => build.block()).toThrow('engine disposed; build with a live engine');
-	const { buildBlock } = (await import('../../rust/src/factories/draft.ts')) as { buildBlock: () => unknown };
+	const { buildBlock } = (await import('../../rust/src/draft/build.ts')) as { buildBlock: () => unknown };
 	expect(() => buildBlock()).toThrow("a draft builder runs only for a callback's build");
 });

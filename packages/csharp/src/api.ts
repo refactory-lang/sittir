@@ -29,7 +29,7 @@ import {
 } from './utils.js';
 import { buildCommentArm1, buildCommentArm2 } from './factories/raw.js';
 import { coerceToCommentArm1 } from './factories/comments.js';
-import { viewNode } from './factories/objects.js';
+import { viewNode } from './objects/views.js';
 import { RENDER_MODULE_HASH } from './hash.js';
 import { createRenderEngine, type CompilationUnitRoot } from './render-engine.js';
 import { wrapNode, hydrate, nativeSlots, type CompilationUnitTree } from './wrap.js';
@@ -80,7 +80,7 @@ export const hooks: LanguageHooks<CsharpAPI> = Object.freeze<LanguageHooks<Cshar
 		strict: () => import('./ir-strict.js').then((m) => m.ir)
 	}),
 	records: () => import('./factories/records.js'),
-	draftBuilders: () => import('./factories/draft.js'),
+	draftBuilders: () => import('./draft/build.js'),
 	setters: () => import('./factories/setters.js'),
 	counts: () => import('./factories/counts.js'),
 	resolveSlot: () => import('./factories/coerce.js').then((m) => m.resolveSlot),

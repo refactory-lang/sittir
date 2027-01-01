@@ -17,10 +17,10 @@ import type {
 import type { EngineHandle, ListViewWrapper } from '@sittir/common/utils';
 import { checkDelimited, refuseSetting, restItems, isNodeValue } from '@sittir/common/utils';
 import { stageLeaf, stageNode } from '@sittir/common/utils';
-import * as D from './data.js';
-import * as R from './raw.js';
+import * as D from '../factories/data.js';
+import * as R from '../factories/raw.js';
 
-import { _delimited_buildBlockComment } from './data.js';
+import { _delimited_buildBlockComment } from '../factories/data.js';
 
 export function buildSourceFile(config: Partial<T.SourceFile.Config> = {}): T.SourceFile.Bound {
 	const { _shebang, _statements } = D.buildSourceFile$data(config);

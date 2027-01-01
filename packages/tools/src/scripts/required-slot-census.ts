@@ -25,7 +25,7 @@ export const admittingSlots = async (
 		ts.sys,
 		dirname(configPath)
 	);
-	const rawPath = grammarModulePath(grammar, 'factories/objects.ts');
+	const rawPath = grammarModulePath(grammar, 'objects/build.ts');
 	if (rawPath === undefined) throw new Error(`Missing raw factories for ${grammar}`);
 	const options = { ...parsed.options, strict: true, noEmit: true };
 	const probeLines = [`import type * as T from '${resolve(root, `packages/${grammar}/src/types-internal.ts`)}';`];

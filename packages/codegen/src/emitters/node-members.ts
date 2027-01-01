@@ -244,12 +244,11 @@ export function objectViewLines({ members, type, accessors, setters, plan, list,
 }
 
 export class ObjectViewTable {
-	readonly #views = new Map<string, Pick<ObjectView, 'members' | 'setters'> & { readonly given: readonly string[] }>();
+	readonly #views = new Map<string, Pick<ObjectView, 'members' | 'setters'> & { readonly given: readonly string[]; readonly lines: readonly string[] }>();
 
-	add(kind: string, view: ObjectView): string[] {
+	add(kind: string, view: ObjectView): void {
 		if (this.#views.has(kind)) throw new Error(`object views: ${kind} has two builders that each write its view`);
-		this.#views.set(kind, { members: view.members, setters: view.setters, given: view.list?.given ?? [] });
-		return objectViewLines(view);
+		this.#views.set(kind, { members: view.members, setters: view.setters, given: view.list?.given ?? [], lines: objectViewLines(view) });
 	}
 
 	has(kind: string): boolean {
@@ -292,6 +291,7 @@ export class ObjectViewTable {
 		for (const { entry, interior } of leaves) label(`${interior ? 'interiorLeafView' : 'leafView'}(${VIEW_ARGUMENTS.join(', ')})`, entry, entry.member);
 		const given = [...new Set([...this.#views.values()].flatMap((view) => view.given))];
 		return [
+			...[...this.#views.values()].flatMap(({ lines }) => lines),
 			`export function viewNode(${[...VIEW_PARAMETERS, ...givenParameters(given)].join(', ')}): object {`,
 			'  switch (data.$type) {',
 			...[...labels].flatMap(([call, cases]) => [...cases, `      return ${call};`]),

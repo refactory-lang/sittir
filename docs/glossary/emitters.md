@@ -1124,7 +1124,7 @@ The lines that split a leading options object off a rest argument list: the firs
 
 ### `packages/codegen/src/emitters/shared.ts::pruneUnusedImports`
 
-The one mechanism for "import only what the body uses" in every generated TypeScript module. An emitter writes its preamble naming every candidate import, then passes its finished lines and the candidate local names here. The body is every line that is not an `import`; a named import specifier (`X`, or `X as Y` tested by its local name `Y`) that the body does not use as a whole identifier, `$` counting as part of one, is removed, and an import line left with no specifiers is dropped whole. A namespace import (`import * as X`) is dropped whole when `X` is unused. Keying on the imported name, not on the import's path or line text, keeps it correct wherever the import sits: the `Delimiter` import in the raw factories, the coerce module and wrap; `listStorage` in the coerce module; the `@sittir/types` names in the factories, the coerce module and the types module; wrap's `projectInterior`, keyword-storage coercers and `FR` namespace. An emitter keeps a usage flag only where the flag gates a helper it writes, never to choose imports. A grammar that never uses a name (scm and regex have no separated lists and no keyword-presence slots) gets no import of it, so its generated package lints clean.
+The one mechanism for "import only what the body uses" in every generated TypeScript module. An emitter writes its preamble naming every candidate import, then passes its finished lines and the candidate local names here. The body is every line that is not an `import`; a named import specifier (`X`, or `X as Y` tested by its local name `Y`) that the body does not use as a whole identifier, `$` counting as part of one, is removed, and an import line left with no specifiers is dropped whole. A namespace import (`import * as X`, `import type * as X`) is dropped whole when the body neither reads a member of `X` nor takes `typeof X`, so a property key or a string that spells the name keeps nothing. Keying on the imported name, not on the import's path or line text, keeps it correct wherever the import sits: the `Delimiter` import in the raw factories, the coerce module and wrap; `listStorage` in the coerce module; the `@sittir/types` names in the factories, the coerce module and the types module; wrap's `projectInterior`, keyword-storage coercers and `FR` namespace. An emitter keeps a usage flag only where the flag gates a helper it writes, never to choose imports. A grammar that never uses a name (scm and regex have no separated lists and no keyword-presence slots) gets no import of it, so its generated package lints clean.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::isDeclaredSupertype`
 
@@ -11725,9 +11725,13 @@ The builders a piece of generated code calls or passes on, each once, in the ord
 
 `factories/with.ts`: the `$with` setter functions of every kind, one for each setter name. The node views of both storages name them, so they stand in neither storage's own module.
 
+### `packages/codegen/src/emitters/factories.ts::FactoryEmitter::finalizeViews`
+
+`objects/views.ts`: the node views of object storage and `viewNode`. `objects/build.ts` imports from it the names its builders call, and no view calls a builder, so the import goes one way. It is the only module of object storage that names the `$with` setter functions.
+
 ### `packages/codegen/src/emitters/factories.ts::FactoryEmitter::finalizeRecords`
 
-The text of `factories/records.ts`: the record backend's builders, with the same preamble and maps as `objects.ts` and the shared record stores added to its imports. Its table of views names each kind's setters from `setters.ts`. Only an engine that builds records loads it (`useRecordConstruction`).
+The text of `factories/records.ts`: the record backend's builders, with the same preamble and maps as `objects/build.ts` and the shared record stores added to its imports. Its table of views names each kind's setters from `setters.ts`. Only an engine that builds records loads it (`useRecordConstruction`).
 
 ### `packages/codegen/src/emitters/factories.ts::FactoryEmitter::finalizeDrafts`
 
@@ -13502,7 +13506,7 @@ The setter functions themselves, one for each setter name whatever kinds have it
 
 ### `packages/codegen/src/emitters/node-members.ts::ObjectViewTable::add`
 
-The lines of a kind's view, written where its builder stands. A second view for a kind fails generation.
+Holds the lines of a kind's view for `objects/views.ts`. A second view for a kind fails generation.
 
 ### `packages/codegen/src/emitters/node-members.ts::ObjectViewTable::has`
 
@@ -13514,7 +13518,7 @@ The names of a kind's setters, in the order its `$with` lists them.
 
 ### `packages/codegen/src/emitters/node-members.ts::ObjectViewTable::lines`
 
-What the objects module has once for all kinds: the setter functions (`setterMember`) and `viewNode`, which shows data as its kind's view. `viewNode` is a `switch` over the kind ids of `viewedKinds`, with a comment naming each kind. The parser's error kind is tested after it, since its id lies far from the others and would keep V8 from a jump table. Data of a kind with no view is refused.
+`objects/views.ts`'s declarations: each kind's view, in the order they were added, then `viewNode`, which shows data as its kind's view. `viewNode` is a `switch` over the kind ids of `viewedKinds`, with a comment naming each kind. The parser's error kind is tested after it, since its id lies far from the others and would keep V8 from a jump table. Data of a kind with no view is refused.
 
 ### `packages/codegen/src/emitters/viewed-kinds.ts::viewedKinds`
 

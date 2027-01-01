@@ -42,7 +42,7 @@ const DECLARED_EXPORTS = {
 	'portable/paths.ts': ['fixedText']
 } as const satisfies { readonly [K in keyof GrammarModules]: readonly (keyof GrammarModules[K] & string)[] };
 
-export type GrammarFile = keyof GrammarModules | 'factories/objects.ts';
+export type GrammarFile = keyof GrammarModules | 'objects/build.ts';
 
 export function grammarModulePath(grammar: string, file: GrammarFile): string | undefined {
 	if (!isGrammar(grammar)) return undefined;

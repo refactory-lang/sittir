@@ -1,7 +1,7 @@
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 
 export interface TypeCheckDiagnostic {
 	readonly head: string;
@@ -56,6 +56,7 @@ export function probeDiagnostics(probe: TypeCheckProbe, cwd: string): TypeCheckD
 	try {
 		const include = Object.entries(probe.sources).map(([name, text]) => {
 			const path = join(dir, name);
+			mkdirSync(dirname(path), { recursive: true });
 			writeFileSync(path, text);
 			return path;
 		});

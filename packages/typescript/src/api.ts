@@ -29,7 +29,7 @@ import {
 } from './utils.js';
 import { buildCommentBlock, buildCommentLine } from './factories/raw.js';
 import { coerceToCommentLine } from './factories/comments.js';
-import { viewNode } from './factories/objects.js';
+import { viewNode } from './objects/views.js';
 import { RENDER_MODULE_HASH } from './hash.js';
 import { createRenderEngine, type ProgramRoot } from './render-engine.js';
 import { wrapNode, hydrate, nativeSlots, type ProgramTree } from './wrap.js';
@@ -80,7 +80,7 @@ export const hooks: LanguageHooks<TypescriptAPI> = Object.freeze<LanguageHooks<T
 		strict: () => import('./ir-strict.js').then((m) => m.ir)
 	}),
 	records: () => import('./factories/records.js'),
-	draftBuilders: () => import('./factories/draft.js'),
+	draftBuilders: () => import('./draft/build.js'),
 	setters: () => import('./factories/setters.js'),
 	counts: () => import('./factories/counts.js'),
 	resolveSlot: () => import('./factories/coerce.js').then((m) => m.resolveSlot),
