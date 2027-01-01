@@ -3,7 +3,7 @@ import { checkArms } from './arm-check.ts';
 import { BLANK_KIND_ID } from './blank-arm.ts';
 import { arenaRefOf } from './built-ref.ts';
 import { Delimiter } from './delimiter.ts';
-import { DraftNode, GIVEN_ELSEWHERE, type DraftData, type DraftOptionsData, type DraftSession } from './draft.ts';
+import { DraftNode, GIVEN_ELSEWHERE, type CommentOnceMade, type DraftData, type DraftOptionsData, type DraftSession } from './draft.ts';
 import type { DraftFunctions, DraftStep } from './draft-kinds.ts';
 import { draftArray, DraftList, isDraftArray, isKeptRun, ListChange, UNREAD, type DraftArrayFace, type DraftItems, type DraftPlace, type ListPiece } from './draft-list.ts';
 import { ERROR_KIND_ID } from './error-kind.ts';
@@ -46,6 +46,7 @@ export class DraftItem {
 	view: object | undefined;
 	sides: Partial<Record<TriviaSideName, DraftList>> | undefined;
 	text: string | undefined;
+	commented: CommentOnceMade | undefined;
 	readonly kind: number;
 	readonly base: DraftBase;
 
@@ -918,7 +919,9 @@ export class DraftEdit implements PartEdit {
 		if (value instanceof DraftNode) {
 			const data = this.#session.dataOf(value);
 			const wrapper = this.#wrapped(value)?.envelope;
-			return wrapper?.kind === data.kind ? wrapper : new DraftItem(data.kind, data);
+			const item = wrapper?.kind === data.kind ? wrapper : new DraftItem(data.kind, data);
+			item.commented = data.commented ?? item.commented;
+			return item;
 		}
 		const stored = value instanceof StoredNode ? value : isNodeValue(value) ? storedNodeOf(hydrateStored(value) as object, this.#handle) : undefined;
 		return stored === undefined ? value : new DraftItem(stored.kind, { form: 'node', stored, given });
@@ -1140,6 +1143,8 @@ export class DraftEdit implements PartEdit {
 			const made = this.#written(item, changes, copies);
 			this.#placeLeafSides(item, made);
 			this.#placeUnitSides(item, made, given, changes);
+			const { commented } = edited;
+			if (commented !== undefined) inEngine(this.#handle, () => commented(made, (entry) => this.#settled(entry)));
 			return made;
 		} finally {
 			this.#making.delete(edited);

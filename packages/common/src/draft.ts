@@ -12,13 +12,17 @@ type Stored = Readonly<Record<string, unknown>>;
 type Member = (...args: unknown[]) => unknown;
 export type TextCheck = (kind: number, slots: Stored) => void;
 
+export type CommentOnceMade = (made: unknown, settled: (entry: unknown) => unknown) => void;
+
 export interface DraftLeafData {
+	readonly commented?: CommentOnceMade;
 	readonly form: 'leaf';
 	readonly kind: number;
 	readonly text: string;
 }
 
 export interface DraftSlotsData {
+	readonly commented?: CommentOnceMade;
 	readonly form: 'slots';
 	readonly kind: number;
 	readonly slots: Stored;
@@ -26,6 +30,7 @@ export interface DraftSlotsData {
 }
 
 export interface DraftOptionsData {
+	readonly commented?: CommentOnceMade;
 	readonly form: 'options';
 	readonly kind: number;
 	readonly node: AnyUntypedNode;
@@ -193,6 +198,21 @@ export class DraftSession {
 		const staged = data?.form === 'options' ? data : undefined;
 		const calls = Object.fromEntries(Object.keys(given).map((option) => [option, this.#call]));
 		return this.#keep({ form: 'options', kind: node.$type as number, node, options: Object.freeze({ ...staged?.options, ...given }), calls: Object.freeze({ ...staged?.calls, ...calls }), given: staged?.given ?? changeCount() });
+	}
+
+	commentOnceMade(node: DraftNode, commented: CommentOnceMade): void {
+		const data = this.dataOf(node);
+		const held = data.commented;
+		this.#nodes!.set(node, {
+			...data,
+			commented:
+				held === undefined
+					? commented
+					: (made, settled) => {
+							held(made, settled);
+							commented(made, settled);
+						}
+		});
 	}
 
 	dataOf(value: DraftNode): DraftData {

@@ -3,6 +3,7 @@ import { TRIVIA_SIDES } from '../trivia.ts';
 import type { TriviaSideName } from '../read.ts';
 import { isLeafLiteral } from '../handle.ts';
 import { commentOncePlaced } from '../engine-scope.ts';
+import { DraftNode, draftInScope } from '../draft.ts';
 import { sidesOf } from '../node-data.ts';
 import { handleOf } from '../utils.ts';
 import { literalValueIs, statedTextOf } from './facts.ts';
@@ -259,14 +260,7 @@ const runsOf = (entries: readonly unknown[], joins: CommentNodes['joins']): read
 	return runs;
 };
 
-export const commentedBuild = <N>(node: N, input: unknown, comment: CommentNodes, isStructure: StructureKinds, path?: string): N => {
-	const given = typeof input === 'object' && input !== null ? (input as { readonly $trivia?: unknown }).$trivia : undefined;
-	if (given === undefined) return node;
-	const trivia = sidesGiven(given);
-	if (typeof node === 'number') {
-		if (Object.values(trivia).every((entries) => entries === undefined || entries.length === 0)) return node;
-		throw new Error(`${path ?? (input as { readonly $path?: string }).$path} holds no comments: it is written as a bare word, so put the comment on the statement that holds it`);
-	}
+const commentNode = <N>(node: N, trivia: Sides, comment: CommentNodes, isStructure: StructureKinds): N => {
 	const nodesOf = (side: TriviaSideName): unknown[] => runsOf(trivia[side] ?? [], comment.joins).flatMap((entry) => written(comment, entry));
 	if (isLeafLiteral(node)) {
 		const leading = [...nodesOf('leading'), ...nodesOf('inner')];
@@ -284,6 +278,23 @@ export const commentedBuild = <N>(node: N, input: unknown, comment: CommentNodes
 	const trailing = nodesOf('trailing');
 	if (holder !== undefined) setSides(holder, handle, { inner });
 	setSides(built, handle, { ...(leading.length > 0 && { leading }), ...(trailing.length > 0 && { trailing }) });
+	return node;
+};
+
+const settledSides = (sides: Sides, settled: (entry: unknown) => unknown): Sides =>
+	Object.fromEntries(Object.entries(sides).map(([side, entries]) => [side, entries?.map(settled)]));
+
+export const commentedBuild = <N>(node: N, input: unknown, comment: CommentNodes, isStructure: StructureKinds, path?: string): N => {
+	const given = typeof input === 'object' && input !== null ? (input as { readonly $trivia?: unknown }).$trivia : undefined;
+	if (given === undefined) return node;
+	const trivia = sidesGiven(given);
+	if (typeof node === 'number') {
+		if (Object.values(trivia).every((entries) => entries === undefined || entries.length === 0)) return node;
+		throw new Error(`${path ?? (input as { readonly $path?: string }).$path} holds no comments: it is written as a bare word, so put the comment on the statement that holds it`);
+	}
+	if (!(node instanceof DraftNode)) return commentNode(node, trivia, comment, isStructure);
+	const held = settledSides(trivia, (entry) => entry);
+	draftInScope()!.commentOnceMade(node, (made, settled) => void commentNode(made, settledSides(held, settled), comment, isStructure));
 	return node;
 };
 

@@ -131,12 +131,16 @@ interface NameRoot {
 
 type BuilderCall = (builder: Builder, self: unknown, args: readonly unknown[], path: string) => unknown;
 
+function commentPlaced(storage: Arena | ObjectStorage): void {
+	if (pendingLeaves.length !== 0 && !storage.building) commentPlacedLeaves(takePendingLeaves(storage));
+}
+
 function engineCall(handle: EngineHandle): BuilderCall {
 	return (builder, self, args) =>
 		inEngine(handle, () => {
 			const storage = storageOf(handle);
 			const built = storage.call((): unknown => handle.settle(Reflect.apply(builder, self, args)));
-			if (pendingLeaves.length !== 0 && !storage.building) commentPlacedLeaves(takePendingLeaves(storage));
+			commentPlaced(storage);
 			return built;
 		});
 }
@@ -666,8 +670,15 @@ function assembleEngine<API extends LanguageAPI, M extends BuilderMode>(
 	};
 	handle.editors = Object.freeze({
 		open: openDraft,
-		withDraft: <N extends object>(node: N, callback: unknown): N => draftCopy(openDraft(), node, callback),
-		updateDraft: (node: object, callback: unknown): void => draftUpdate(openDraft(), node, callback)
+		withDraft: <N extends object>(node: N, callback: unknown): N => {
+			const copy = draftCopy(openDraft(), node, callback);
+			commentPlaced((handle.arena ?? handle.objects)!);
+			return copy;
+		},
+		updateDraft: (node: object, callback: unknown): void => {
+			draftUpdate(openDraft(), node, callback);
+			commentPlaced((handle.arena ?? handle.objects)!);
+		}
 	});
 	if (records !== undefined) {
 		const built = nativeArenaRecords(native);
