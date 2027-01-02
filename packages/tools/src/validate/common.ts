@@ -295,7 +295,6 @@ export function parseNativeTree(engine: NativeEngine, source: string, options?: 
 	return engine.diagnostics.parseTree(source, options) as TreeHandle;
 }
 
-/** A source's tree and viewed root, as an engine of the run's storage shows it. */
 export function readRoot(engine: NativeEngine, readNode: (tree: TreeHandle, coordinate?: NodeCoordinate, depth?: number) => unknown, source: string, options?: ParseOptions): { readonly tree: TreeHandle; readonly readable: boolean; readonly root: (depth?: number) => unknown } {
 	if (validationStorage() === 'arena') {
 		const root = engine.parse(source, options) as object;

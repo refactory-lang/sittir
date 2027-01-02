@@ -35,26 +35,27 @@ describe('a candidate rendered alone is its own span', () => {
 		expect(render(candidateData(data, triviaOf))).not.toContain('# no args');
 	});
 
-	it('is a record view itself, never a copy of it: its record renders none of its outer sides', async () => {
+	it('of a parsed record view is the node without its outer sides, and leaves the tree and the view as they were', async () => {
 		using arena = await createEngine(python, { nodeStorage: 'arena' });
-		const statement = arena.parse('# lead\nfoo()\n').$query().$descendants.ofType(arena.kinds.ExpressionStatement).at(0);
-		if (statement === undefined) throw new Error('expected an expression statement');
-		const sides = (): NodeTrivia => ({ leading: [statement as never] });
-		expect(candidateData(statement as AnyUntypedNode, sides)).toBe(statement);
-		arena.dispose();
+		const source = 'x = 1\n# lead\nfoo()\n';
+		const root = arena.parse(source);
+		const held = [...root.$query().$descendants].find((node) => typeof node !== 'number' && sidesOf(node)?.leading !== undefined);
+		if (held === undefined) throw new Error('expected a node holding the comment');
+		const candidate = candidateData(held as unknown as AnyUntypedNode, sidesOf);
+		expect(arena.render(candidate as never).toString()).toBe('foo()');
+		expect(arena.render(held).toString()).toBe('# lead\nfoo()');
+		expect(arena.render(root).toString()).toBe(source);
 	});
 
-	it('is a built record itself, the outer sides a write gave it emptied, so it renders as its own span', async () => {
+	it('of a built record is the node without the outer sides a write gave it, which the node keeps', async () => {
 		using arena = await createEngine(python, { nodeStorage: 'arena' });
 		const b = arena.build;
 		const statement = b.expressionStatement(b.call({ callee: b.identifier('foo'), arguments: b.argumentList() }));
 		statement.$update((draft) => {
 			draft.$trivia.leading = [b.comment(' lead')];
 		});
-		expect(arena.render(statement).toString()).toBe('# lead\nfoo()');
 		const candidate = candidateData(statement as unknown as AnyUntypedNode, sidesOf);
-		expect(candidate).toBe(statement);
-		expect(arena.render(statement).toString()).toBe('foo()');
-		arena.dispose();
+		expect(arena.render(candidate as never).toString()).toBe('foo()');
+		expect(arena.render(statement).toString()).toBe('# lead\nfoo()');
 	});
 });

@@ -34,7 +34,6 @@ import { load } from '../codegen-surface.ts';
 
 const { loadRawEntries } = await load('nodeTypesLoader');
 import {
-	type BuiltSided,
 	loadCorpusEntries,
 	loadLanguageForGrammar,
 	treeParser,
@@ -68,7 +67,8 @@ import {
 	loadFlagTokens,
 	type DelimiterSpelling,
 	type FlagTokens,
-	readRoot
+	readRoot,
+	validationStorage
 } from './common.ts';
 import { deriveReparseHosts } from './reparse-derive.ts';
 import { requireGrammarModule } from '../grammar-internals.ts';
@@ -787,10 +787,7 @@ export function candidateData(data: AnyUntypedNode, triviaOf: (node: object) => 
 	if (record && !isArenaNode(data)) return data;
 	const trivia = triviaOf(data);
 	if (trivia?.leading === undefined && trivia?.trailing === undefined) return data;
-	if (record) {
-		(data as unknown as BuiltSided).$update((draft) => void Object.assign(draft.$trivia, { leading: [], trailing: [] }));
-		return data;
-	}
+	if (record) return (data as unknown as { readonly $trivia: { with(sides: NodeTrivia): AnyUntypedNode } }).$trivia.with({ leading: [], trailing: [] });
 	const stored = dataOf(data) as AnyUntypedNode;
 	return markEdited({ ...stored, $_layout: { ...stored.$_layout, trivia: { ...trivia, leading: [], trailing: [] } } } as AnyUntypedNode);
 }
@@ -835,7 +832,7 @@ export function renderReparse(
 	});
 	ctx.profile?.output(renderedKind, targetKind, rendered);
 	if (dumpLabel !== undefined) {
-		writeSync(2, `[dump-render] ${dumpLabel} data=${JSON.stringify(data)}\n`);
+		writeSync(2, `[dump-render] ${dumpLabel} data=${JSON.stringify(typeof data !== 'function' && recordOf(data) !== undefined ? (data as unknown as { $snapshot(): unknown }).$snapshot() : data)}\n`);
 		writeSync(2, `[dump-render] ${dumpLabel} rendered=${JSON.stringify(rendered)}\n`);
 	}
 	const hostKind = reparseHostKind(renderedKind, source, ctx);
@@ -1015,6 +1012,7 @@ export async function validateReadRenderParse(
 		return { grammar, ...FAILED_RUN, astMatchPass: 0, errors: [{ name: '(wrap-module-load)', message: readNode.message }], astMismatches: [], foldedMismatches: [], skips: [], excluded: [], trivia: [], spellingNormalized: [], flagReordered: [] };
 	const canonicalKindNameFromId = await loadStorageKindNameFromId(grammar);
 	const { recursive } = options;
+	const printsParsedView = recursive !== true && options.onFixture === undefined && validationStorage() === 'arena';
 	const entries = loadCorpusEntries(grammar);
 	const errors: {
 		name: string;
@@ -1155,7 +1153,8 @@ export async function validateReadRenderParse(
 					let data: AnyUntypedNode | undefined;
 					try {
 						const at = (cand.node as AnyUntypedNode).$_layout?.at;
-						if (recursive !== true || options.onFixture !== undefined)
+						if (printsParsedView) data = cand.node as AnyUntypedNode;
+						else if (recursive !== true || options.onFixture !== undefined)
 							data = measureRoundtrip(options.profile, 'copy', () =>
 								recursive !== true && at !== undefined
 									? materializeShallow(cand.node, accessorOf, onAccessorThrow)
