@@ -8,7 +8,7 @@ import { allGrammars, grammarPackage } from '../../grammars.ts';
 import type { AssembledNode } from '../../compiler/model/node-map.ts';
 import { groupSeatHints, heldArgumentsText, listOptionKeys, listSlotHints, listViewHint, listViewPlanOf } from '../factories.ts';
 
-const compact = (text: string): string => text.replace(/\s+/g, '').replace(/<[|(]+/g, '<').replace(/\)>/g, '>').replace(/;(?=\}>)/g, '');
+const compact = (text: string): string => text.replace(/\s+/g, '').replace(/<[|(]+/g, '<').replace(/\)>/g, '>').replace(/;(?=\}(?:[>,]|$))/g, '');
 
 const keysOf = (text: string): string[] => [...text.matchAll(/\b(separator|delimiter)\??:/g)].map((m) => m[1]!).sort();
 
