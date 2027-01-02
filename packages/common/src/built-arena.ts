@@ -2171,9 +2171,13 @@ export class Arena {
 		const held = isRead ? this.#spanOf(at, holder, word, item) : this.#spanIn(this.#sideUnder(at));
 		if (held === undefined) return link;
 		if (!isRead) return { text: held.entry, start: held.span.start };
-		if (placement.checked && holder === null && held.entry !== this.sourceOf(readOfLink(link)!)) throw new Error(`the root at ${at} is not in the source of its read`);
-		link.text = held.entry;
-		link.start = held.span.start;
+		return this.#placeLink(link, held);
+	}
+
+	#placeLink(link: Link, { entry, span }: SideSpan): Link {
+		if (placement.checked && link.link === null && entry !== this.sourceOf(readOfLink(link)!)) throw new Error(`the root at ${link.at} is not in the source of its read`);
+		link.text = entry;
+		link.start = span.start;
 		return link;
 	}
 
@@ -3231,8 +3235,8 @@ export class Arena {
 	}
 
 	/** Where the sides of the record at `at`, which stands as its read left it, stand in its text, its own and those of its leaves, units and keywords, and with `values` each value with a text of its own; and the bytes its template writes, its own with the comments past them that the items at its edges hold. */
-	#standing(at: number, held: SideSpan, values = false): { readonly written: ByteSpan; readonly rows: BaseRows } {
-		const found = values ? this.#standingWords(at, true, held.entry, held.span.start) : this.#foundOf(at, held);
+	#standing(at: number, held?: SideSpan, values = false): { readonly written: ByteSpan; readonly rows: BaseRows } {
+		const found = values ? this.#standingWords(at, true, held?.entry, held?.span.start) : this.#foundOf(at, held);
 		const ends = found.length % STANDING_WORDS === STANDING_AT ? 0 : found[found.length - 1]!;
 		const rows = new BaseRows(ends === 0 ? undefined : OUTER_SIDES.filter((_, n) => (ends & (1 << n)) !== 0));
 		for (let n = STANDING_AT; n + STANDING_WORDS <= found.length; n += STANDING_WORDS) rows.stand(found[n]!, found[n + 1]!, STANDING[found[n + 2]!]!, { start: found[n + 3]!, end: found[n + 4]! });
@@ -3240,10 +3244,10 @@ export class Arena {
 	}
 
 	/** What native code finds of the record at `at`, asked for once in an edit: for the record's own changed copy and for the holder it stood in. */
-	#foundOf(at: number, { entry, span }: SideSpan): readonly number[] {
+	#foundOf(at: number, held: SideSpan | undefined): readonly number[] {
 		const known = this.#found.get(at);
 		if (known !== undefined) return known;
-		const found = this.#standingWords(at, false, entry, span.start);
+		const found = this.#standingWords(at, false, held?.entry, held?.span.start);
 		if (this.#table !== undefined) this.#found.set(at, found);
 		return found;
 	}
@@ -3354,7 +3358,7 @@ export class Arena {
 	#formerCell(from: number, word: number, item: number, old: RecordCell, base: BaseSlice, rows: BaseRows): FormerValue | undefined {
 		if (old.form !== 'child' && old.form !== 'leaf') return undefined;
 		const over = this.#sliceAt(old, base);
-		if (over === undefined && this.standsAsRead(from) && rows.standingNode(word, item) === undefined) rows.takeStanding(word, item, this.#standing(from, this.#spanIn(this.#sideUnder(from))!, true).rows);
+		if (over === undefined && this.standsAsRead(from) && rows.standingNode(word, item) === undefined) rows.takeStanding(word, item, this.#standing(from, undefined, true).rows);
 		return { leaf: old.form === 'leaf', kind: old.kind, over, own: () => (over !== undefined && old.form === 'child' && this.standsAsRead(old.at) ? this.#spanIn(this.#sideUnder(old.at))!.span : undefined), stood: () => rows.standingNode(word, item) ?? this.#keptIn(old, base), sides: () => (over === undefined ? rows : old.form === 'child' ? this.#sidesOf(old.at) : undefined) };
 	}
 
@@ -3367,7 +3371,7 @@ export class Arena {
 
 	/** Where the sides of the record at `at` stand, or the ranges that replaced them; `undefined` for a changed record that keeps no base slice. */
 	#sidesOf(at: number): BaseRows | undefined {
-		if (this.standsAsRead(at)) return this.#standing(at, this.#spanIn(this.#sideUnder(at))!).rows;
+		if (this.standsAsRead(at)) return this.#standing(at).rows;
 		const base = this.#baseIn(at);
 		return base === undefined ? undefined : this.#rowsOf(at, base);
 	}
@@ -4226,6 +4230,7 @@ export class Arena {
 	/** The bytes the record at `at` took in the source of `read`, the read that left it: its side record's span, or, for one over a text of its own, a comment's, one inside a comment or an opaque token's, its position. */
 	recordCoordinate(at: number, kind: number, read: ReadIdentity, holder: Link | null, word: number, item: number): RecordCoordinate {
 		const held = this.#spanOf(at, holder, word, item);
+		if (word === OWN_LINK && holder !== null && held !== undefined) this.#placeLink(holder, held);
 		const inSource = held !== undefined && held.entry === (holder === null ? this.sourceOf(read) : this.placed(holder.root).text);
 		const coordinate = { $node: at, $span: inSource ? held.span : this.#positionOf(read, at), $type: kind } as unknown as RecordCoordinate;
 		return inSource || held === undefined ? coordinate : { ...coordinate, [OWN_TEXT]: { text: held.entry, start: held.span.start } };
