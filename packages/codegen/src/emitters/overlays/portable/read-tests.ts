@@ -280,7 +280,7 @@ export function readTestOf(entry: ReadEntry, model: SlotModel, subjectOf: SlotSu
 	const negated = facts.absent.map((field) => slotConditionOf(entry, model, subjectOf, field, (holder, slot) => absenceTestOf(holder, slot, subjectOf)));
 	const separated = facts.separated ? [separatedTestOf(entry, model, subjectOf)] : [];
 	const stated = facts.stated === undefined ? [] : [statedConditionOf(entry, facts.stated, model, subjectOf, typeOf)];
-	const conditions = [...pins, ...negated, ...separated, ...conditionsOf(entry, facts, model, subjectOf, typeOf), ...stated];
+	const conditions = [...stated, ...pins, ...negated, ...separated, ...conditionsOf(entry, facts, model, subjectOf, typeOf)];
 	const refused = conditions.filter((c) => typeof c === 'string');
 	if (refused.length > 0) throw emitShapeFailure({ code: 'portable-read-untestable', ownerKind: entry.kind, message: `cannot test ${entry.kind} as ${entry.vocab}: ${refused.join('; ')}`, details: { vocab: entry.vocab } });
 	const unique = new Map((conditions as PortableCondition[]).map((condition) => [JSON.stringify(condition), condition]));

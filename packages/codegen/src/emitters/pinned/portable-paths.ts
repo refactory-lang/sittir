@@ -58,7 +58,8 @@ export function emitPortablePaths(builders: B, input: PathsEmitInput, pin: strin
 			slots.set(slot, held);
 			held.tests.push(first === undefined ? { steps, plan: ofItems(plan) } : { ...(first.anchor === undefined ? {} : { anchor: first.anchor }), steps, plan });
 		}
-		return [...[...slots].map(([slot, held]) => ({ ...held, slot, key: JSON.stringify(held.tests) })), ...alone];
+		const { stepped = [], beside = [] } = Object.groupBy(alone, ({ plan }) => (plan.op === 'child' ? 'stepped' : 'beside'));
+		return [...stepped, ...[...slots].map(([slot, held]) => ({ ...held, slot, key: JSON.stringify(held.tests) })), ...beside];
 	};
 	const claims = Object.entries(input.entries)
 		.map(([kind, entries]) => ({ kind: Number(kind), entries: entries.map((entry) => ({ ...entry, inputs: inputsOf(entry.test, Number(kind)) })) }))

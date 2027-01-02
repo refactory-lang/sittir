@@ -86,6 +86,11 @@ describe("a path that an item of the node's own list states", () => {
 		expect(JSON.stringify(condition)).toContain('"text":"setter"');
 	});
 
+	it('is tested before the other slots of its claim, so a node with nothing in the list is done with at once', async () => {
+		const named = '((method decorators: (decorator path: (identifier) @_fact) name: (identifier) @_name) @declaration.method.static (#eq? @_name "f") (#eq? @_fact "static"))';
+		expect(testOf(await entryOf('declaration.method.static', named)).map(({ plan }) => plan)).toMatchObject([{ op: 'child', slots: { 1: 0 } }, { op: 'eq', text: 'f' }]);
+	});
+
 	it.each([
 		['its one decorator', 'a', ['a.setter'], true],
 		['one of several', 'a', ['other', 'a.setter', 'x.foo'], true],

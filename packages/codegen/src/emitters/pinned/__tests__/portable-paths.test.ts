@@ -277,6 +277,33 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the path functions through a l
 	});
 });
 
+describe.skipIf(!isBootstrapped(bootstrapDir()))("the path functions of a claim that an item of the node's own list states", () => {
+	const [METHOD, MARK, PARAMS] = [30, 31, 32];
+	const SLOTS: SlotTable = {
+		[METHOD]: [
+			['marks', 0, undefined, '_marks'],
+			['params', 1, undefined, '_params']
+		],
+		[MARK]: [['name', 0, undefined, '_name']],
+		[PARAMS]: [['items', 0, undefined, '_items']]
+	};
+	const marked: PortableCondition = { up: 0, via: [], plan: { op: 'child', slots: { [METHOD]: 0 }, of: { op: 'eq', text: 'static', slots: { [MARK]: 0 } } } };
+	const oneParameter: PortableCondition = { up: 0, via: [{ slots: { [METHOD]: 1 } }], plan: { op: 'is', types: [IDENTIFIER], slots: { [PARAMS]: 0 } } };
+	let read: PathReader;
+	let walked = 0;
+	beforeAll(async () => void (read = await pathReader({ fixedText: {}, entries: { [METHOD]: [{ path: 'method.static', within: [], test: [marked, oneParameter] }, { path: 'method', within: [], test: [] }] } }, SLOTS)));
+	const method = (...marks: readonly string[]) => {
+		const params = { $type: PARAMS, items: () => (walked++, [leaf(IDENTIFIER, 'a')]) };
+		return holding(METHOD, { marks: marks.map((name) => holding(MARK, { name: leaf(IDENTIFIER, name) })), params });
+	};
+
+	it('look at that list first, and at the other slots only where an item of it fits', () => {
+		walked = 0;
+		expect([read(method()), read(method('other')), walked]).toEqual(['method', 'method', 0]);
+		expect([read(method('other', 'static')), walked]).toEqual(['method.static', 1]);
+	});
+});
+
 describe.skipIf(!isBootstrapped(bootstrapDir()))('the path functions of refinements', () => {
 	const METHOD = 13;
 	const VISIBILITY = 14;

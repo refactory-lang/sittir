@@ -6,6 +6,7 @@ import { EMPTY_VOCABULARY } from '../../__tests__/helpers/vocabulary.ts';
 import { buildNodeModel } from '../../emitters/node-model.ts';
 import { deriveGrammarBindings, readBindings, resolveRoutes } from '../index.ts';
 import { slotModelOf } from '../input.ts';
+import { holdsChildTests } from '../routes.ts';
 
 const UPSTREAM = {
 	extras: '/\\s/',
@@ -17,10 +18,14 @@ const UPSTREAM = {
 	].join(', ')
 };
 
-const renamesWith = async (held: string): Promise<readonly FieldRename[]> => {
-	const raw = await evaluateTempGrammar(UPSTREAM, held === '' ? '' : `rules: { holder: ($) => seq('h', field('name', ${held})) }`);
+const modelHolding = async (held: string, narrowed = '') => {
+	const raw = await evaluateTempGrammar(UPSTREAM, held === '' ? '' : `rules: { holder: ($) => seq('h', field('name', ${held}))${narrowed} }`);
 	const { nodeMap, generatedIdTables } = assemblePredicted(raw);
-	const model = slotModelOf(buildNodeModel(nodeMap, generatedIdTables), raw);
+	return { raw, model: slotModelOf(buildNodeModel(nodeMap, generatedIdTables), raw) };
+};
+
+const renamesWith = async (held: string): Promise<readonly FieldRename[]> => {
+	const { raw, model } = await modelHolding(held);
 	const facts = await readBindings('(dotted) @identifier.qualified\n(dotted object: (_) @qualifier property: (_) @name)\n');
 	const routes = resolveRoutes({ grammar: 'demo', bindings: facts, model, textTokens: new Set(), layoutSlots: [], vocabulary: EMPTY_VOCABULARY });
 	const { report } = deriveGrammarBindings({ file: 'x', facts, base: raw, layerRules: raw.rules, wordMatcher: undefined, vocabSlots: new Map(), naming: { shortened: new Set(), subNamespaces: new Set() }, routes, model });
@@ -47,6 +52,21 @@ describe('a field the bindings rename on a kind', () => {
 
 	it('is left on a copy re-shown under a name of its own, which is its own kind', async () => {
 		expect(await renamesWith(`alias(${PLAIN}, $.plain_dotted)`)).toEqual(SOURCE);
+	});
+});
+
+describe('a claim that tests the kind of a child', () => {
+	const NARROWED = ", _narrow: ($) => seq(field('object', $.word), '.', field('property', $.word))";
+
+	it.each([
+		['dotted', 'the kind a narrower rule in the slot is shown as', true],
+		['word', 'another kind the slot takes', true],
+		['holder', 'a kind the slot neither takes nor shows', false]
+	])('by naming %s, %s: holds is %s', async (kind, _, expected) => {
+		const { model } = await modelHolding('choice($.word, alias($._narrow, $.dotted))', NARROWED);
+		expect(model.get('holder')!.slots.map((slot) => slot.kinds)).toEqual([['word', '_narrow']]);
+		const { claims } = await readBindings(`(holder name: (${kind})) @expression.held`);
+		expect(holdsChildTests(model, 'holder', claims[0]!)).toBe(expected);
 	});
 });
 

@@ -2528,7 +2528,7 @@ The kinds a `nested` route takes from inside its slot's items, given the kinds t
 
 ### `packages/codegen/src/bindings/routes.ts::holdsChildTests`
 
-Whether a kind can pass every child test of a claim: no child of the claim is one the kind can never hold (`childTestsOf` gives a reason), each tested slot exists on the kind, and where the test names kinds, the slot admits one of them. A test above the kind passes, since the kind doesn't decide it, and so does one on a slot that holds tokens. A read entry whose kind fails it is one no node reaches: typescript's `(required_parameter pattern: (this))` holds only on the receiver's own kind, so an ordinary parameter never reads as a receiver.
+Whether a kind can pass every child test of a claim: no child of the claim is one the kind can never hold (`childTestsOf` gives a reason), each tested slot exists on the kind, and where the test names kinds, the slot admits one a pattern naming them matches (`matchedKinds`), so a slot that lists a hidden copy by the copy's own name holds the kind the parser shows it as. A test above the kind passes, since the kind doesn't decide it, and so does one on a slot that holds tokens. A read entry whose kind fails it is one no node reaches: typescript's `(required_parameter pattern: (this))` holds only on the receiver's own kind, so an ordinary parameter never reads as a receiver.
 
 ### `packages/codegen/src/bindings/routes.ts::capturesAny`
 

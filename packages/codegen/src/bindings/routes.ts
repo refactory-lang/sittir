@@ -1746,7 +1746,7 @@ export function holdsChildTests(model: SlotModel, kind: string, claim: ClaimFact
 			const slot = down.held.at(-1)?.at(-1)?.slot;
 			if (slot === undefined || !('kinds' in test) || slot.terminals.length > 0) return true;
 			const admitted = new Set(concreteKinds(model, slot.kinds));
-			return concreteKinds(model, test.kinds).some((held) => admitted.has(held));
+			return matchedKinds(model, test.kinds).some((held) => admitted.has(held));
 		})
 	);
 }
