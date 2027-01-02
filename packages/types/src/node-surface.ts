@@ -831,7 +831,7 @@ type OpenedRefusals<V, Declared, Signed extends boolean, Depth extends readonly 
 		: Depth['length'] extends WalkDepth
 			? `an input nested too deep to check: ${Path}`
 			: [ListOf<V>] extends [never]
-				? KeyRefusals<V, ConfigShapes<V, Declared>, Path> | FieldRefusals<V, ConfigShapes<V, Declared>, Signed, [...Depth, 0], Path>
+				? KeyRefusals<V, ConfigShapes<V, Declared>, Path> | MixedRefusals<V, ConfigShapes<V, Declared>, Path> | FieldRefusals<V, ConfigShapes<V, Declared>, Signed, [...Depth, 0], Path>
 				: ItemRefusals<ListOf<V>, Declared, Signed, [...Depth, 0], Path>;
 
 type ListOf<V> = V extends readonly unknown[]
@@ -862,6 +862,18 @@ type KeyRefusals<V, Shapes, Path extends string> = [Shapes] extends [never]
 	? never
 	: `an unknown key: ${Step<Path, KeyText<Exclude<keyof V, KeysOfUnion<Shapes> | '$type'>>>}`;
 
+type MixedRefusals<V, Shapes, Path extends string> = [Exclude<keyof V, KeysOfUnion<Shapes> | '$type'>] extends [never]
+	? [Extract<V, PartlyNaming<V, Shapes>>] extends [never]
+		? never
+		: V extends Naming<V, Shapes>
+			? never
+			: AtPath<'no one config takes this value', Path>
+	: never;
+
+type Naming<V, Shapes> = Shapes extends unknown ? ([Exclude<keyof V, keyof Shapes | '$type'>] extends [never] ? Shapes : never) : never;
+
+type PartlyNaming<V, Shapes> = Shapes extends unknown ? ([Exclude<keyof V, keyof Shapes | '$type'>] extends [never] ? never : Shapes) : never;
+
 type KeyText<K> = K extends string | number ? `${K}` : '[symbol]';
 
 type FieldRefusals<V, Shapes, Signed extends boolean, Depth extends readonly 0[], Path extends string> = {
@@ -889,8 +901,9 @@ type ItemOf<D, I> = D extends readonly unknown[] ? (I extends keyof D ? D[I] : D
  * function that admits a node is generic over the value and takes `value: V & RefuseUndeclared<V>`. A node of the slot's
  * language keeps its kind, and a node of another language is refused by its own enum. Given the parameter's declared
  * input, a key that no declared config at that place names is refused too, at any depth: TypeScript's own
- * excess-property check does not reach a generic parameter. A config that needs its `$type` counts only for a value that
- * has one, so a value without it is held to the keys of the configs that may leave it out. Given a declared input, a negative number or bigint literal
+ * excess-property check does not reach a generic parameter. Where several configs may stand at that place, one of them has to
+ * take the whole value, all its keys with what they hold. A config that needs its `$type` counts only for a value that
+ * has one, so a value without it is held to the configs that may leave it out. Given a declared input, a negative number or bigint literal
  * is refused too, at any depth, unless `Signed`: a numeric literal a builder writes carries no sign. A value nested
  * deeper than the check reads is refused as too deep to check rather than admitted unread. A value typed `any` proves
  * nothing, so it is admitted.
@@ -901,7 +914,7 @@ type ItemOf<D, I> = D extends readonly unknown[] ? (I extends keyof D ? D[I] : D
  * @typeParam Signed - `true` when one of the grammar's numeric literals spells its own sign, so a negative number can
  *   build one.
  * @returns `unknown` when `V` holds nothing refused, otherwise `{ readonly refused: … }`, which no argument carries,
- *   naming each refusal: `an untyped node has no language`, `an unknown key: <path>`,
+ *   naming each refusal: `an untyped node has no language`, `an unknown key: <path>`, `no one config takes this value: <path>`,
  *   `a part of a draft goes only to the build of its own callback: <path>`,
  *   `a negative number is a unary minus applied to a positive literal: <path>`,
  *   `'<text>' is a word this slot refuses: <path>` for a leaf whose literal text its position's {@link RefusesWords}

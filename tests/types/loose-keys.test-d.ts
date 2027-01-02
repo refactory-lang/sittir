@@ -10,8 +10,10 @@
  */
 
 import type { Engine } from '@semmetree/types';
+import type rust from '@semmetree/rust';
 import type { RustAPI } from '@semmetree/rust';
 import type { PythonAPI } from '@semmetree/python';
+import type typescript from '@semmetree/typescript';
 import type { TypescriptAPI } from '@semmetree/typescript';
 import type { CsharpAPI } from '@semmetree/csharp';
 
@@ -76,10 +78,42 @@ export const numericKeys = rs.build.integerLiteralDecimal({ content: 1 });
 export const strictNumericKeys = rsStrict.build.integerLiteralDecimal({ content: 1 });
 export const pythonKeys = py.build.ifStatement({ condition: 'x', consequence: py.build.block() });
 
-// The one shape whose keys stay unchecked:
-// an untagged config where the place declares several untagged configs (a list's own and that of its one item kind) is
-// checked against the keys of both together, so `value`, a with item's key, passes in the list's config.
-export const uncheckedSeveralConfigs = py.build.withClauseBare({ items: ['a'], value: 'b' });
+// Where a place takes several untagged configs, one of them has to take the whole value: its keys and what they hold.
+// TypeScript alone admits a value that fits one config while its other keys belong to another.
+// @ts-expect-error `value` is a key of a with item, which stands in the same place as the list's config
+py.build.withClauseBare({ items: ['a'], value: 'b' });
+declare const program: typescript.Program.Bound;
+declare const broken: typescript.BreakStatement.Bound;
+// @ts-expect-error a block's options beside its config's key, with a value the config refuses
+ts.build.statementBlock({ terminator: null, statements: program });
+// @ts-expect-error the same before the statements
+ts.build.statementBlock({ terminator: null, statements: program }, broken);
+// @ts-expect-error a static block's key beside the option of the block it holds
+ts.build.classStaticBlock({ terminator: null, body: program });
+// @ts-expect-error a module block takes no program
+ts.build.moduleBlock({ terminator: null, statements: program });
+// @ts-expect-error the same in a nested config
+ts.build.functionDeclaration({ name: 'f', parameters: ts.build.formalParameters(), body: { terminator: null, statements: program } });
+declare const source: rust.SourceFile.Bound;
+declare const parameter: rust.Parameter.Bound;
+// @ts-expect-error an option beside a key of an item's config
+rs.build.parametersElements({ delimiter: 0, content: source }, parameter);
+// @ts-expect-error an option beside a key of an item's config, in the strict builder
+rsStrict.build.parametersElements({ delimiter: 0, content: source }, parameter);
+export const optionsAndItems = [
+	ts.build.statementBlock({ terminator: null, statements: [broken] }),
+	ts.build.statementBlock({ terminator: null }, broken),
+	ts.build.statementBlock({ terminator: null }),
+	ts.build.statementBlock({ statements: [broken] }),
+	ts.build.classStaticBlock({ terminator: null, body: [broken] }),
+	ts.build.classStaticBlock({ terminator: null, statements: [broken] }),
+	ts.build.functionDeclaration({ name: 'f', parameters: ts.build.formalParameters(), body: { terminator: null, statements: [broken] } }),
+	rs.build.parametersElements({ delimiter: 0 }, parameter),
+	rsStrict.build.parametersElements({ delimiter: 0 }, parameter),
+	rs.build.parametersElements({ content: parameter }, parameter),
+	py.build.withClauseBare({ items: ['a'] }),
+	py.build.withClauseBare({ value: 'b' })
+];
 declare const anything: any;
 // @ts-expect-error a value typed any is refused inside a config, by its key
 export const refusedAny = rs.build.block({ trailingExpression: anything });
