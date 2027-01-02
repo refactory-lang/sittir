@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { compileGrammar } from '../compile.ts';
 import { storageNodeOf } from '../model/node-map.ts';
+import { reservedPatternOf } from '../model/reserved-wordsets.ts';
 import { grammarPackage } from '../../grammars.ts';
 import type { GrammarName } from '@semmetree/model/grammars';
 import { FULL_PIPELINE_TIMEOUT } from '@semmetree/model/timeouts';
@@ -54,6 +55,22 @@ describe('the words a slot refuses', () => {
 			for (const path of ['function_definition.name', 'class_definition.name', 'attribute.property'] as const) {
 				expect(of(path), path).toEqual(nodeMap.wordLeafReserved);
 			}
+		},
+		FULL_PIPELINE_TIMEOUT
+	);
+
+	it(
+		"are also those a token of the slot's wordset matches",
+		async () => {
+			const { nodeMap, of } = await reservedBySlot('csharp');
+			const tokensOf = (kind: string, name: string) => storageNodeOf(nodeMap.nodes.get(kind)!).slots.find((slot) => slot.name === name)!.reservedTokens;
+			expect(tokensOf('base_list_class', 'extends')).toEqual(['_interface_identifier']);
+			expect(of('base_list_class.extends')).toEqual(of('base_list_class.implements'));
+			for (const [kind, name] of [['base_list_class', 'implements'], ['generic_name', 'type'], ['primary_constructor_base_type', 'type']] as const) expect(tokensOf(kind, name), `${kind}.${name}`).toBeUndefined();
+			const pattern = reservedPatternOf(nodeMap, '_interface_identifier')!;
+			expect(['IFoo', 'IF', 'IF2', 'IÄb'].filter((name) => !pattern.test(name))).toEqual([]);
+			expect(['IOException', 'IBMs', 'Item', 'I', 'I2', 'Foo'].filter((name) => pattern.test(name))).toEqual([]);
+			expect(reservedPatternOf(nodeMap, 'class')).toBeUndefined();
 		},
 		FULL_PIPELINE_TIMEOUT
 	);

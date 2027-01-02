@@ -60,7 +60,6 @@ export interface Routes<Builders extends AnyBuilders> {
 	>;
 	readonly typeElem: Builders['buildTypeElem'] & {
 		readonly union: Overlay.Routes<Builders>['typeElem$union'];
-		readonly simple: {};
 		readonly parenthesized: Overlay.Routes<Builders>['typeElem$parenthesized'];
 	};
 	readonly receiveStatement$assign: Seat<
@@ -113,7 +112,6 @@ export interface Routes<Builders extends AnyBuilders> {
 	>;
 	readonly typeConstraint: Builders['buildTypeConstraint'] & {
 		readonly union: Overlay.Routes<Builders>['typeConstraint$union'];
-		readonly simple: {};
 		readonly parenthesized: Overlay.Routes<Builders>['typeConstraint$parenthesized'];
 	};
 	readonly constSpec: Builders['buildConstSpecExplicit'] & {

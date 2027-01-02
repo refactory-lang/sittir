@@ -770,11 +770,11 @@
 			"kind": "if",
 			"arms": [
 				{
-					"test": "bases",
+					"test": "superclasses",
 					"body": [
 						{
 							"kind": "slot",
-							"name": "bases"
+							"name": "superclasses"
 						}
 					]
 				}

@@ -192985,9 +192985,6 @@
         },
         {
           "$type": 182,
-          "_bases": {
-            "$type": 185
-          },
           "_body": {
             "$type": 340,
             "_block_class_declaration": {
@@ -193012,26 +193009,13 @@
           "_name": {
             "$text": "B",
             "$type": 1
+          },
+          "_superclasses": {
+            "$type": 185
           }
         },
         {
           "$type": 182,
-          "_bases": {
-            "$type": 185,
-            "_arguments": {
-              "$_layout": {
-                "trailing": false
-              },
-              "$type": 268,
-              "_delimiter": 0,
-              "_item": [
-                {
-                  "$text": "method1",
-                  "$type": 1
-                }
-              ]
-            }
-          },
           "_body": {
             "$type": 340,
             "_block_class_declaration": {
@@ -193090,11 +193074,52 @@
           "_name": {
             "$text": "B",
             "$type": 1
+          },
+          "_superclasses": {
+            "$type": 185,
+            "_arguments": {
+              "$_layout": {
+                "trailing": false
+              },
+              "$type": 268,
+              "_delimiter": 0,
+              "_item": [
+                {
+                  "$text": "method1",
+                  "$type": 1
+                }
+              ]
+            }
           }
         },
         {
           "$type": 182,
-          "_bases": {
+          "_body": {
+            "$type": 340,
+            "_block_class_declaration": {
+              "$type": 339,
+              "_statements": [
+                {
+                  "$type": 138,
+                  "_statements": {
+                    "$_layout": {
+                      "trailing": false
+                    },
+                    "$type": 265,
+                    "_delimiter": 0,
+                    "_item": [
+                      156
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          "_name": {
+            "$text": "C",
+            "$type": 1
+          },
+          "_superclasses": {
             "$type": 185,
             "_arguments": {
               "$_layout": {
@@ -193129,7 +193154,10 @@
                 }
               ]
             }
-          },
+          }
+        },
+        {
+          "$type": 182,
           "_body": {
             "$type": 340,
             "_block_class_declaration": {
@@ -193152,13 +193180,10 @@
             }
           },
           "_name": {
-            "$text": "C",
+            "$text": "D",
             "$type": 1
-          }
-        },
-        {
-          "$type": 182,
-          "_bases": {
+          },
+          "_superclasses": {
             "$type": 185,
             "_arguments": {
               "$_layout": {
@@ -193193,31 +193218,6 @@
                 }
               ]
             }
-          },
-          "_body": {
-            "$type": 340,
-            "_block_class_declaration": {
-              "$type": 339,
-              "_statements": [
-                {
-                  "$type": 138,
-                  "_statements": {
-                    "$_layout": {
-                      "trailing": false
-                    },
-                    "$type": 265,
-                    "_delimiter": 0,
-                    "_item": [
-                      156
-                    ]
-                  }
-                }
-              ]
-            }
-          },
-          "_name": {
-            "$text": "D",
-            "$type": 1
           }
         }
       ]
@@ -193228,7 +193228,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(module statements: (class_definition name: (identifier) body: (suite_block_class_declaration (indent) (block_class_declaration statements: (method_declaration name: (identifier) parameters: (parameters elements: (parameters_elements item: (identifier))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (return_statement (identifier))) (newline)) (dedent)))) (dedent)))) statements: (class_definition name: (identifier) bases: (argument_list) body: (suite_block_class_declaration (indent) (block_class_declaration statements: (simple_statements statements: (simple_statements_elements item: (pass_statement)) (newline)) (dedent)))) statements: (class_definition name: (identifier) bases: (argument_list arguments: (argument_list_elements item: (identifier))) body: (suite_block_class_declaration (indent) (block_class_declaration statements: (method_declaration name: (identifier) parameters: (parameters elements: (parameters_elements item: (identifier))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (return_statement)) (newline)) (dedent)))) (dedent)))) statements: (class_definition name: (identifier) bases: (argument_list arguments: (argument_list_elements item: (identifier) item: (subscript object: (identifier) index: (subscripts elements: (identifier))))) body: (suite_block_class_declaration (indent) (block_class_declaration statements: (simple_statements statements: (simple_statements_elements item: (pass_statement)) (newline)) (dedent)))) statements: (class_definition name: (identifier) bases: (argument_list arguments: (argument_list_elements item: (subscript object: (identifier) index: (subscripts elements: (identifier) elements: (identifier))))) body: (suite_block_class_declaration (indent) (block_class_declaration statements: (simple_statements statements: (simple_statements_elements item: (pass_statement)) (newline)) (dedent)))))",
+    "expectedReparseTree": "(module statements: (class_definition name: (identifier) body: (suite_block_class_declaration (indent) (block_class_declaration statements: (method_declaration name: (identifier) parameters: (parameters elements: (parameters_elements item: (identifier))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (return_statement (identifier))) (newline)) (dedent)))) (dedent)))) statements: (class_definition name: (identifier) superclasses: (argument_list) body: (suite_block_class_declaration (indent) (block_class_declaration statements: (simple_statements statements: (simple_statements_elements item: (pass_statement)) (newline)) (dedent)))) statements: (class_definition name: (identifier) superclasses: (argument_list arguments: (argument_list_elements item: (identifier))) body: (suite_block_class_declaration (indent) (block_class_declaration statements: (method_declaration name: (identifier) parameters: (parameters elements: (parameters_elements item: (identifier))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (return_statement)) (newline)) (dedent)))) (dedent)))) statements: (class_definition name: (identifier) superclasses: (argument_list arguments: (argument_list_elements item: (identifier) item: (subscript object: (identifier) index: (subscripts elements: (identifier))))) body: (suite_block_class_declaration (indent) (block_class_declaration statements: (simple_statements statements: (simple_statements_elements item: (pass_statement)) (newline)) (dedent)))) statements: (class_definition name: (identifier) superclasses: (argument_list arguments: (argument_list_elements item: (subscript object: (identifier) index: (subscripts elements: (identifier) elements: (identifier))))) body: (suite_block_class_declaration (indent) (block_class_declaration statements: (simple_statements statements: (simple_statements_elements item: (pass_statement)) (newline)) (dedent)))))",
     "expectedSourceOut": "\nclass A:\n  def b(self):\n    return c\n\n\nclass B():\n  pass\n\n\nclass B(method1):\n  def method1(self):\n    return\n\n\nclass C(method1, Sequence[T]):\n  pass\n\n\nclass D(Sequence[T, U]):\n  pass\n",
     "grammar": "python",
     "kind": "roundtrip",
@@ -193326,9 +193326,6 @@
     "grammar": "python",
     "input": {
       "$type": 182,
-      "_bases": {
-        "$type": 185
-      },
       "_body": {
         "$type": 340,
         "_block_class_declaration": {
@@ -193353,6 +193350,9 @@
       "_name": {
         "$text": "B",
         "$type": 1
+      },
+      "_superclasses": {
+        "$type": 185
       }
     },
     "kind": "render",
@@ -193361,7 +193361,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(class_definition name: (identifier) bases: (argument_list) body: (suite_block_class_declaration (indent) (block_class_declaration statements: (simple_statements statements: (simple_statements_elements item: (pass_statement)) (newline)) (dedent))))",
+    "expectedReparseTree": "(class_definition name: (identifier) superclasses: (argument_list) body: (suite_block_class_declaration (indent) (block_class_declaration statements: (simple_statements statements: (simple_statements_elements item: (pass_statement)) (newline)) (dedent))))",
     "expectedSourceOut": "class B():\n  pass\n",
     "grammar": "python",
     "kind": "roundtrip",
@@ -193375,22 +193375,6 @@
     "grammar": "python",
     "input": {
       "$type": 182,
-      "_bases": {
-        "$type": 185,
-        "_arguments": {
-          "$_layout": {
-            "trailing": false
-          },
-          "$type": 268,
-          "_delimiter": 0,
-          "_item": [
-            {
-              "$text": "method1",
-              "$type": 1
-            }
-          ]
-        }
-      },
       "_body": {
         "$type": 340,
         "_block_class_declaration": {
@@ -193449,6 +193433,22 @@
       "_name": {
         "$text": "B",
         "$type": 1
+      },
+      "_superclasses": {
+        "$type": 185,
+        "_arguments": {
+          "$_layout": {
+            "trailing": false
+          },
+          "$type": 268,
+          "_delimiter": 0,
+          "_item": [
+            {
+              "$text": "method1",
+              "$type": 1
+            }
+          ]
+        }
       }
     },
     "kind": "render",
@@ -193457,7 +193457,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(class_definition name: (identifier) bases: (argument_list arguments: (argument_list_elements item: (identifier))) body: (suite_block_class_declaration (indent) (block_class_declaration statements: (method_declaration name: (identifier) parameters: (parameters elements: (parameters_elements item: (identifier))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (return_statement)) (newline)) (dedent)))) (dedent))))",
+    "expectedReparseTree": "(class_definition name: (identifier) superclasses: (argument_list arguments: (argument_list_elements item: (identifier))) body: (suite_block_class_declaration (indent) (block_class_declaration statements: (method_declaration name: (identifier) parameters: (parameters elements: (parameters_elements item: (identifier))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (return_statement)) (newline)) (dedent)))) (dedent))))",
     "expectedSourceOut": "class B(method1):\n  def method1(self):\n    return\n",
     "grammar": "python",
     "kind": "roundtrip",
@@ -193471,7 +193471,32 @@
     "grammar": "python",
     "input": {
       "$type": 182,
-      "_bases": {
+      "_body": {
+        "$type": 340,
+        "_block_class_declaration": {
+          "$type": 339,
+          "_statements": [
+            {
+              "$type": 138,
+              "_statements": {
+                "$_layout": {
+                  "trailing": false
+                },
+                "$type": 265,
+                "_delimiter": 0,
+                "_item": [
+                  156
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "_name": {
+        "$text": "C",
+        "$type": 1
+      },
+      "_superclasses": {
         "$type": 185,
         "_arguments": {
           "$_layout": {
@@ -193506,7 +193531,28 @@
             }
           ]
         }
-      },
+      }
+    },
+    "kind": "render",
+    "pattern": "class_definition",
+    "source": "\nclass A:\n  def b(self):\n    return c\nclass B():\n  pass\nclass B(method1):\n  def method1(self):\n    return\nclass C(method1, Sequence[T]):\n  pass\nclass D(Sequence[T, U]):\n  pass\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(class_definition name: (identifier) superclasses: (argument_list arguments: (argument_list_elements item: (identifier) item: (subscript object: (identifier) index: (subscripts elements: (identifier))))) body: (suite_block_class_declaration (indent) (block_class_declaration statements: (simple_statements statements: (simple_statements_elements item: (pass_statement)) (newline)) (dedent))))",
+    "expectedSourceOut": "class C(method1, Sequence[T]):\n  pass\n",
+    "grammar": "python",
+    "kind": "roundtrip",
+    "pattern": "class_definition",
+    "sourceIn": "class C(method1, Sequence[T]):\n  pass",
+    "wrappedOffset": 0,
+    "wrappedText": "class C(method1, Sequence[T]):\n  pass\n"
+  },
+  {
+    "expectedOutput": "class D(Sequence[T, U]):\n  pass\n",
+    "grammar": "python",
+    "input": {
+      "$type": 182,
       "_body": {
         "$type": 340,
         "_block_class_declaration": {
@@ -193529,31 +193575,10 @@
         }
       },
       "_name": {
-        "$text": "C",
+        "$text": "D",
         "$type": 1
-      }
-    },
-    "kind": "render",
-    "pattern": "class_definition",
-    "source": "\nclass A:\n  def b(self):\n    return c\nclass B():\n  pass\nclass B(method1):\n  def method1(self):\n    return\nclass C(method1, Sequence[T]):\n  pass\nclass D(Sequence[T, U]):\n  pass\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(class_definition name: (identifier) bases: (argument_list arguments: (argument_list_elements item: (identifier) item: (subscript object: (identifier) index: (subscripts elements: (identifier))))) body: (suite_block_class_declaration (indent) (block_class_declaration statements: (simple_statements statements: (simple_statements_elements item: (pass_statement)) (newline)) (dedent))))",
-    "expectedSourceOut": "class C(method1, Sequence[T]):\n  pass\n",
-    "grammar": "python",
-    "kind": "roundtrip",
-    "pattern": "class_definition",
-    "sourceIn": "class C(method1, Sequence[T]):\n  pass",
-    "wrappedOffset": 0,
-    "wrappedText": "class C(method1, Sequence[T]):\n  pass\n"
-  },
-  {
-    "expectedOutput": "class D(Sequence[T, U]):\n  pass\n",
-    "grammar": "python",
-    "input": {
-      "$type": 182,
-      "_bases": {
+      },
+      "_superclasses": {
         "$type": 185,
         "_arguments": {
           "$_layout": {
@@ -193588,31 +193613,6 @@
             }
           ]
         }
-      },
-      "_body": {
-        "$type": 340,
-        "_block_class_declaration": {
-          "$type": 339,
-          "_statements": [
-            {
-              "$type": 138,
-              "_statements": {
-                "$_layout": {
-                  "trailing": false
-                },
-                "$type": 265,
-                "_delimiter": 0,
-                "_item": [
-                  156
-                ]
-              }
-            }
-          ]
-        }
-      },
-      "_name": {
-        "$text": "D",
-        "$type": 1
       }
     },
     "kind": "render",
@@ -193621,7 +193621,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(class_definition name: (identifier) bases: (argument_list arguments: (argument_list_elements item: (subscript object: (identifier) index: (subscripts elements: (identifier) elements: (identifier))))) body: (suite_block_class_declaration (indent) (block_class_declaration statements: (simple_statements statements: (simple_statements_elements item: (pass_statement)) (newline)) (dedent))))",
+    "expectedReparseTree": "(class_definition name: (identifier) superclasses: (argument_list arguments: (argument_list_elements item: (subscript object: (identifier) index: (subscripts elements: (identifier) elements: (identifier))))) body: (suite_block_class_declaration (indent) (block_class_declaration statements: (simple_statements statements: (simple_statements_elements item: (pass_statement)) (newline)) (dedent))))",
     "expectedSourceOut": "class D(Sequence[T, U]):\n  pass\n",
     "grammar": "python",
     "kind": "roundtrip",
@@ -195388,26 +195388,6 @@
       "_statements": [
         {
           "$type": 182,
-          "_bases": {
-            "$type": 185,
-            "_arguments": {
-              "$_layout": {
-                "trailing": false
-              },
-              "$type": 268,
-              "_delimiter": 0,
-              "_item": [
-                {
-                  "$text": "B",
-                  "$type": 1
-                },
-                {
-                  "$text": "C",
-                  "$type": 1
-                }
-              ]
-            }
-          },
           "_body": {
             "$type": 340,
             "_block_class_declaration": {
@@ -195457,6 +195437,26 @@
           "_name": {
             "$text": "A",
             "$type": 1
+          },
+          "_superclasses": {
+            "$type": 185,
+            "_arguments": {
+              "$_layout": {
+                "trailing": false
+              },
+              "$type": 268,
+              "_delimiter": 0,
+              "_item": [
+                {
+                  "$text": "B",
+                  "$type": 1
+                },
+                {
+                  "$text": "C",
+                  "$type": 1
+                }
+              ]
+            }
           }
         }
       ]
@@ -195467,7 +195467,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(module statements: (class_definition name: (identifier) bases: (argument_list arguments: (argument_list_elements item: (identifier) item: (identifier))) body: (suite_block_class_declaration (indent) (block_class_declaration statements: (method_declaration name: (identifier) parameters: (parameters) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (identifier))) (newline)) (dedent)))) (dedent)))))",
+    "expectedReparseTree": "(module statements: (class_definition name: (identifier) superclasses: (argument_list arguments: (argument_list_elements item: (identifier) item: (identifier))) body: (suite_block_class_declaration (indent) (block_class_declaration statements: (method_declaration name: (identifier) parameters: (parameters) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (identifier))) (newline)) (dedent)))) (dedent)))))",
     "expectedSourceOut": "\nclass A(B, C):\n  def d():\n    e\n",
     "grammar": "python",
     "kind": "roundtrip",
@@ -195481,26 +195481,6 @@
     "grammar": "python",
     "input": {
       "$type": 182,
-      "_bases": {
-        "$type": 185,
-        "_arguments": {
-          "$_layout": {
-            "trailing": false
-          },
-          "$type": 268,
-          "_delimiter": 0,
-          "_item": [
-            {
-              "$text": "B",
-              "$type": 1
-            },
-            {
-              "$text": "C",
-              "$type": 1
-            }
-          ]
-        }
-      },
       "_body": {
         "$type": 340,
         "_block_class_declaration": {
@@ -195550,6 +195530,26 @@
       "_name": {
         "$text": "A",
         "$type": 1
+      },
+      "_superclasses": {
+        "$type": 185,
+        "_arguments": {
+          "$_layout": {
+            "trailing": false
+          },
+          "$type": 268,
+          "_delimiter": 0,
+          "_item": [
+            {
+              "$text": "B",
+              "$type": 1
+            },
+            {
+              "$text": "C",
+              "$type": 1
+            }
+          ]
+        }
       }
     },
     "kind": "render",
@@ -195558,7 +195558,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(class_definition name: (identifier) bases: (argument_list arguments: (argument_list_elements item: (identifier) item: (identifier))) body: (suite_block_class_declaration (indent) (block_class_declaration statements: (method_declaration name: (identifier) parameters: (parameters) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (identifier))) (newline)) (dedent)))) (dedent))))",
+    "expectedReparseTree": "(class_definition name: (identifier) superclasses: (argument_list arguments: (argument_list_elements item: (identifier) item: (identifier))) body: (suite_block_class_declaration (indent) (block_class_declaration statements: (method_declaration name: (identifier) parameters: (parameters) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (identifier))) (newline)) (dedent)))) (dedent))))",
     "expectedSourceOut": "class A(B, C):\n  def d():\n    e\n",
     "grammar": "python",
     "kind": "roundtrip",

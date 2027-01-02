@@ -19,7 +19,7 @@
 		{"resolution":{"kind":"AddConflict","symbols":["tuple_pattern","tuple"]},"step":"upstream-declared","sourceChains":[["tuple_pattern"],["tuple"]],"conflict":{"symbolSequence":["'('","')'"],"lookahead":"','","interpretations":["tuple_pattern","tuple"]}}
 	],
 	"bound": {
-		"grammarHash": "44a9ab9afaee6cf9a7c72a7c1d265b5e4a26d8174c05c67a52b5a739d39c3bc1",
+		"grammarHash": "5eda92ff0dd39a9f6cc85ff4ee5973b3daa69add148b2ee51eee440678750bcc",
 		"resolutions": []
 	}
 }

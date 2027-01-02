@@ -19,13 +19,21 @@ describe.each(Object.entries(engines))("C#'s for statement keeps every update in
 
 	it.each(['i++', 'i++, j--', 'i++, j--, k = 1'])('%s', (updates) => {
 		const loop = loopOf(`for (i = 0, j = 9; i < j; ${updates}) ;`);
-		expect(loop.increments().map(oneLine)).toEqual(updates.split(', '));
+		expect([...loop.update()].map(oneLine)).toEqual(updates.split(', '));
 		expect(oneLine(loop.$with.body(loop.body()))).toBe(`for (i = 0, j = 9; i < j; ${updates}) ;`);
+	});
+
+	it('takes statement expressions alone, and no comma after the last', () => {
+		const errorsOf = (head: string): number => engine.parse(`class C { void M() { for (${head}) ; } }`).$errors.length;
+		for (const head of ['a = 1, b(); a < b; a++', 'var a = 1; ; ', '; ; await a', 'new A(); ; --a']) expect(errorsOf(head), head).toBe(0);
+		for (const head of ['a; ; ', '; ; a', '; ; a + 1', 'a = 1,; ; ', '; ; a++,']) expect(errorsOf(head), head).toBeGreaterThan(0);
 	});
 
 	it('reads no update where there is none', () => {
 		const loop = loopOf('for (;;) ;');
-		expect(loop.increments()).toEqual([]);
-		expect(oneLine(loop.$with.increments(build.identifier('a'), build.identifier('b')))).toBe('for (;; a, b) ;');
+		expect([...loop.update()]).toEqual([]);
+		const [first, second] = [...loopOf('for (;; a++, b()) ;').update()];
+		expect(oneLine(loop.$with.update(first!, second!))).toBe('for (;; a++, b()) ;');
+		expect(() => oneLine(loop.$with.update(build.identifier('a') as never))).toThrow();
 	});
 });

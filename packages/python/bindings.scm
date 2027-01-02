@@ -16,7 +16,8 @@
 (constructor_declaration body: (_) @dropped)
 (constructor_declaration body: (suite_block (block . (simple_statements (simple_statements_elements . item: (expression_statement (string) @doc))))))
 (function_definition body: (suite_block (block . (simple_statements (simple_statements_elements . item: (expression_statement (string) @doc))))))
-(class_definition superclasses: (_)? @bases) @declaration.type.class
+(class_definition) @declaration.type.class
+(class_definition superclasses: (argument_list (argument_list_elements item: [(expression) (list_splat) (parenthesized_list_splat)]* @extends item: [(keyword_argument) (dictionary_splat)]* @keywords)))
 (class_definition type_parameters: (type_params (_) @typeParameters))
 (class_definition body: (suite_block (block statements: (_) @members)))
 (class_definition body: (suite_inline elements: (_) @members))

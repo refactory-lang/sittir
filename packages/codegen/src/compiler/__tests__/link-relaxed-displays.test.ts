@@ -62,6 +62,31 @@ describe('link fixed names of the word', () => {
 });
 
 describe('link word arms', () => {
+	it('reads a token shown as the word as the word, where each of its texts is one of the word’s, and dissolves the rules that hold nothing else', () => {
+		const tokens = (pattern: string) =>
+			link(
+				makeRaw(
+					{
+						root: { type: 'SEQ', members: [{ type: 'FIELD', name: 'name', content: sym('_name') }, { type: 'FIELD', name: 'base', content: { type: 'CHOICE', members: [alias('identifier', sym('_upper')), sym('identifier')] } }, str('(')] } as Rule<'evaluate'>,
+						_name: { type: 'CHOICE', members: [sym('_plain'), alias('identifier', sym('_upper'))] } as Rule<'evaluate'>,
+						_plain: { type: 'CHOICE', members: [sym('identifier'), alias('identifier', str('for'))] } as Rule<'evaluate'>,
+						_upper: { type: 'TOKEN', content: { type: 'PATTERN', value: pattern } } as Rule<'evaluate'>,
+						identifier: { type: 'PATTERN', value: '[A-Za-z]+' } as Rule<'evaluate'>
+					},
+					{ word: 'identifier', wordMatcher: /^[A-Za-z]+$/, reserved: { global: [str('while')], base: [sym('_upper')] } as never }
+				),
+				{ generatedIdTables: { ...idTables, kindIds: { ...idTables.kindIds, '(': anonEntry(9, '('), identifier: aliasEntry(10, 'identifier'), root: aliasEntry(11, 'root'), _upper: { ...aliasEntry(12, '_upper'), parser: { ...aliasEntry(12, '_upper').parser, hidden: true } } } } as GeneratedIdTables }
+			);
+		const contents = (linked: ReturnType<typeof link>): unknown[] => (linked.rules.root as unknown as { members: { content: unknown }[] }).members.slice(0, 2).map(({ content }) => content);
+		const upper = tokens('[A-Z]+');
+		expect(contents(upper)).toMatchObject([{ type: 'SYMBOL', name: 'identifier', relaxedKeywords: ['for'], relaxedTokens: ['_upper'] }, { type: 'SYMBOL', name: 'identifier', relaxedTokens: ['_upper'] }]);
+		expect(Object.keys(upper.rules)).toEqual(expect.arrayContaining(['root', '_upper', 'identifier']));
+		expect(upper.rules).not.toHaveProperty('_plain');
+		expect(upper.rules).not.toHaveProperty('_name');
+		const apart = tokens('[A-Z]+[0-9]');
+		expect(contents(apart)[1]).toMatchObject({ type: 'CHOICE' });
+	});
+
 	it('collapses the word and its relaxed keywords into one reference that holds them and the site\'s reserved wordset', () => {
 		const arms = { type: 'CHOICE', members: [sym('identifier'), alias('identifier', str('for')), alias('identifier', str('while'))] };
 		const site = canonicalRuleTree({ type: 'RESERVED', context_name: 'properties', content: arms } as never);

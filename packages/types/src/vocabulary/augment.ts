@@ -37,7 +37,6 @@ import type * as autoAccessors from './features/methods/accessors/auto-accessors
 import type * as bareNewExpressions from './features/methods/classes/new-expressions/bare-new-expressions/index.ts';
 import type * as bareTraitObjects from './features/type-annotations/systems-types/bare-trait-objects/index.ts';
 import type * as bareTuples from './features/tuples/bare-tuples/index.ts';
-import type * as baseLists from './features/methods/classes/base-lists/index.ts';
 import type * as bigIntegerRadixes from './features/arbitrary-precision-integers/big-integer-radixes/index.ts';
 import type * as blockComments from './features/block-comments/index.ts';
 import type * as bottomTypes from './features/type-annotations/bottom-types/index.ts';
@@ -173,7 +172,6 @@ import type * as inferredTypes from './features/type-annotations/inferred-types/
 import type * as innerDocComments from './features/inner-doc-comments/index.ts';
 import type * as instantiationExpressions from './features/parametric-polymorphism/instantiation-expressions/index.ts';
 import type * as interfaceConformance from './features/interface-conformance/index.ts';
-import type * as interfaceExtends from './features/interfaces/interface-extends/index.ts';
 import type * as interfaces from './features/interfaces/index.ts';
 import type * as internalVisibility from './features/visibility/internal-visibility/index.ts';
 import type * as interpolatedStrings from './features/string-interpolation/interpolated-strings/index.ts';
@@ -217,6 +215,7 @@ import type * as moduleDeclarations from './features/modules/module-declarations
 import type * as modules from './features/modules/index.ts';
 import type * as multilineByteStrings from './features/byte-strings/multiline-byte-strings/index.ts';
 import type * as multilineStrings from './features/multiline-strings/index.ts';
+import type * as multipleInheritance from './features/methods/classes/multiple-inheritance/index.ts';
 import type * as multiwayBranch from './features/multiway-branch/index.ts';
 import type * as namedArguments from './features/named-arguments/index.ts';
 import type * as namedImports from './features/modules/import-aliases/named-imports/index.ts';
@@ -658,21 +657,6 @@ declare module './clause.ts' {
 				| V.Clause.Comprehension.Let<G>
 				| V.Clause.Comprehension.Sort<G>;
 		}
-		interface Extends<
-			G extends GrammarMap,
-			K extends gate.Under<'clause.extends'> = 'clause.extends'
-		> extends javascriptClasses.Clause.Extends<G, K> {}
-		namespace Extends {
-			interface Type<
-				G extends GrammarMap,
-				K extends gate.Under<'clause.extends.type'> = 'clause.extends.type'
-			> extends interfaceExtends.Clause.Extends.Type<G, K> {}
-			type Any<G extends GrammarMap> = V.Clause.Extends<G> | V.Clause.Extends.Type<G>;
-		}
-		interface Implements<
-			G extends GrammarMap,
-			K extends gate.Under<'clause.implements'> = 'clause.implements'
-		> extends typescriptDeclarations.Clause.Implements<G, K> {}
 		interface Let<G extends GrammarMap, K extends gate.Under<'clause.let'> = 'clause.let'> extends letPatterns.Clause
 			.Let<G, K> {}
 		namespace Let {
@@ -736,9 +720,6 @@ declare module './clause.ts' {
 			| V.Clause.Comprehension.Join<G>
 			| V.Clause.Comprehension.Let<G>
 			| V.Clause.Comprehension.Sort<G>
-			| V.Clause.Extends<G>
-			| V.Clause.Extends.Type<G>
-			| V.Clause.Implements<G>
 			| V.Clause.Let<G>
 			| V.Clause.Let.Chain<G>
 			| V.Clause.Module.Exports<G>
@@ -2936,6 +2917,11 @@ declare module './declaration.ts' {
 				G extends GrammarMap,
 				K extends gate.Under<'declaration.member.constructor'> = 'declaration.member.constructor'
 			> extends classes.Declaration.Member.Constructor<G, K> {
+				readonly arguments?: gate.In<
+					G,
+					features.ConstructorInitializers,
+					constructorInitializers.Declaration.Member.Constructor<G, K>['arguments']
+				>;
 				readonly async?: gate.In<
 					G,
 					features.AsyncContexts,
@@ -11063,23 +11049,22 @@ declare module './declaration.ts' {
 					features.AmbientDeclarations,
 					ambientDeclarations.Declaration.Type.Class<G, K>['ambient']
 				>;
+				readonly arguments?: gate.In<
+					G,
+					features.CsharpDeclarations,
+					csharpDeclarations.Declaration.Type.Class<G, K>['arguments']
+				>;
 				readonly attributes?: gate.In<
 					G,
 					features.ClassAttributes,
 					classAttributes.Declaration.Type.Class<G, K>['attributes']
 				>;
-				readonly bases?: gate.In<G, features.BaseLists, baseLists.Declaration.Type.Class<G, K>['bases']>;
 				readonly bounds?: gate.In<
 					G,
 					features.ClassWhereClauses,
 					classWhereClauses.Declaration.Type.Class<G, K>['bounds']
 				>;
 				readonly doc?: gate.In<G, features.PythonDeclarations, pythonDeclarations.Declaration.Type.Class<G, K>['doc']>;
-				readonly extends?: gate.In<
-					G,
-					features.SingleInheritance,
-					singleInheritance.Declaration.Type.Class<G, K>['extends']
-				>;
 				readonly final?: gate.In<G, features.FinalClasses, finalClasses.Declaration.Type.Class<G, K>['final']>;
 				readonly hiding?: gate.In<
 					G,
@@ -11090,6 +11075,11 @@ declare module './declaration.ts' {
 					G,
 					features.InterfaceConformance,
 					interfaceConformance.Declaration.Type.Class<G, K>['implements']
+				>;
+				readonly keywords?: gate.In<
+					G,
+					features.MultipleInheritance,
+					multipleInheritance.Declaration.Type.Class<G, K>['keywords']
 				>;
 				readonly nonSealed?: gate.In<
 					G,
@@ -16983,13 +16973,6 @@ declare module './map.ts' {
 		readonly 'clause.comprehension.join': gate.In<G, features.QueryExpressions, V.Clause.Comprehension.Join<G>>;
 		readonly 'clause.comprehension.let': gate.In<G, features.QueryExpressions, V.Clause.Comprehension.Let<G>>;
 		readonly 'clause.comprehension.sort': gate.In<G, features.QueryExpressions, V.Clause.Comprehension.Sort<G>>;
-		readonly 'clause.extends': gate.In<G, features.JavaScriptClasses, V.Clause.Extends<G>>;
-		readonly 'clause.extends.type': gate.In<
-			G,
-			features.InterfaceExtends & features.JavaScriptClasses,
-			V.Clause.Extends.Type<G>
-		>;
-		readonly 'clause.implements': gate.In<G, features.TypeScriptDeclarations, V.Clause.Implements<G>>;
 		readonly 'clause.let': gate.In<G, features.LetPatterns, V.Clause.Let<G>>;
 		readonly 'clause.let.chain': gate.In<G, features.LetPatterns, V.Clause.Let.Chain<G>>;
 		readonly 'clause.module.exports': gate.In<G, features.JavaModules, V.Clause.Module.Exports<G>>;
@@ -29132,7 +29115,6 @@ declare module './contract.ts' {
 		readonly 'bare-new-expressions': features.BareNewExpressions;
 		readonly 'bare-trait-objects': features.BareTraitObjects;
 		readonly 'bare-tuples': features.BareTuples;
-		readonly 'base-lists': features.BaseLists;
 		readonly 'big-integer-radixes': features.BigIntegerRadixes;
 		readonly 'block-comments': features.BlockComments;
 		readonly 'bottom-types': features.BottomTypes;
@@ -29274,7 +29256,6 @@ declare module './contract.ts' {
 		readonly 'inner-doc-comments': features.InnerDocComments;
 		readonly 'instantiation-expressions': features.InstantiationExpressions;
 		readonly 'interface-conformance': features.InterfaceConformance;
-		readonly 'interface-extends': features.InterfaceExtends;
 		readonly 'interface-visibility': features.InterfaceVisibility;
 		readonly interfaces: features.Interfaces;
 		readonly 'internal-visibility': features.InternalVisibility;
@@ -29322,6 +29303,7 @@ declare module './contract.ts' {
 		readonly modules: features.Modules;
 		readonly 'multiline-byte-strings': features.MultilineByteStrings;
 		readonly 'multiline-strings': features.MultilineStrings;
+		readonly 'multiple-inheritance': features.MultipleInheritance;
 		readonly 'multiway-branch': features.MultiwayBranch;
 		readonly 'named-accessors': features.NamedAccessors;
 		readonly 'named-arguments': features.NamedArguments;
@@ -29501,7 +29483,6 @@ declare module './contract.ts' {
 			| 'attribute-targets'
 			| 'attributes'
 			| 'auto-accessors'
-			| 'base-lists'
 			| 'block-comments'
 			| 'byte-strings'
 			| 'c-family-unary-operators'
@@ -29578,6 +29559,7 @@ declare module './contract.ts' {
 			| 'indexers'
 			| 'inferred-construction'
 			| 'inferred-types'
+			| 'interface-conformance'
 			| 'interface-visibility'
 			| 'interfaces'
 			| 'internal-visibility'
@@ -29642,6 +29624,7 @@ declare module './contract.ts' {
 			| 'resource-management'
 			| 'resource-statements'
 			| 'rest-patterns'
+			| 'single-inheritance'
 			| 'sizeof-expressions'
 			| 'spreads'
 			| 'standalone-attributes'
@@ -29907,7 +29890,6 @@ declare module './contract.ts' {
 			| 'attribute-arguments'
 			| 'attributes'
 			| 'bare-tuples'
-			| 'base-lists'
 			| 'big-integer-radixes'
 			| 'bounded-quantification'
 			| 'byte-strings'
@@ -29964,6 +29946,7 @@ declare module './contract.ts' {
 			| 'modules'
 			| 'multiline-byte-strings'
 			| 'multiline-strings'
+			| 'multiple-inheritance'
 			| 'named-accessors'
 			| 'named-arguments'
 			| 'named-imports'
@@ -30231,7 +30214,6 @@ declare module './contract.ts' {
 			| 'increment-decrement'
 			| 'instantiation-expressions'
 			| 'interface-conformance'
-			| 'interface-extends'
 			| 'interfaces'
 			| 'interpolated-strings'
 			| 'intersection-types'
@@ -30523,8 +30505,6 @@ declare module './contract.ts' {
 		readonly 'expression.binary.identity': 'python';
 		readonly 'expression.binary.logical': 'csharp' | 'go' | 'java' | 'python' | 'rust' | 'typescript';
 		readonly 'expression.binary.membership': 'python' | 'typescript';
-		readonly 'expression.call': 'csharp';
-		readonly 'expression.call.construct': 'csharp';
 		readonly 'expression.cast': 'go' | 'rust' | 'typescript';
 		readonly 'expression.collection.list': 'java';
 		readonly 'expression.comprehension': 'python';
@@ -30694,10 +30674,6 @@ declare module './contract.ts' {
 				readonly let: PathAt<G, 'clause.comprehension.let', M, `clause.comprehension.${string}`>;
 				readonly sort: PathAt<G, 'clause.comprehension.sort', M, `clause.comprehension.${string}`>;
 			};
-			readonly extends: PathAt<G, 'clause.extends', M, 'clause.extends' | `clause.extends.${string}`> & {
-				readonly type: PathAt<G, 'clause.extends.type', M, `clause.extends.${string}`>;
-			};
-			readonly implements: PathAt<G, 'clause.implements', M, 'clause.implements' | `clause.implements.${string}`>;
 			readonly let: PathAt<G, 'clause.let', M, 'clause.let' | `clause.let.${string}`> & {
 				readonly chain: PathAt<G, 'clause.let.chain', M, `clause.let.${string}`>;
 			};

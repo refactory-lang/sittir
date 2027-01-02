@@ -655,39 +655,6 @@ function viewNamedExpression(data: RecordPosition, tree: TreeHandle): T.NamedExp
 	return node as unknown as T.NamedExpression.Parsed;
 }
 
-function viewNamedExpressionLhs$identifier(this: RecordHandle) {
-	return viewSlot<T.Identifier>(this, 2);
-}
-function viewNamedExpressionLhs(data: RecordPosition, tree: TreeHandle): T.NamedExpressionLhs.Parsed {
-	const node = {
-		$type: TSKindId.NamedExpressionLhs as const,
-		$tree: tree,
-		$at: data.$at,
-		$link: data.$link,
-		$cellWord: data.$cellWord,
-		$item: data.$item,
-		$allocation: positionAllocation(data),
-		$cache: undefined as Record<number, unknown> | undefined,
-		$_layout: data.$_layout,
-		identifier: viewNamedExpressionLhs$identifier,
-		$with: undefined as unknown as object,
-		$render: handleRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: handleQuery,
-		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
-		$engine: handleEngine,
-		$update: handleUpdate,
-		$withEdits: handleWithEdits,
-		[Symbol.dispose]: handleDispose
-	};
-	node.$with = { identifier: O.$with$identifier, [RECEIVER]: node };
-	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
-	return node as unknown as T.NamedExpressionLhs.Parsed;
-}
-
 function viewReturnStatement$expressions(this: RecordHandle) {
 	return viewSlot<T.Expression | T.ExpressionList | undefined>(this, 2);
 }
@@ -1899,7 +1866,7 @@ function viewClassDefinition$typeParameters(this: RecordHandle) {
 		true
 	);
 }
-function viewClassDefinition$bases(this: RecordHandle) {
+function viewClassDefinition$superclasses(this: RecordHandle) {
 	return viewSlot<T.ArgumentList | undefined>(this, 4);
 }
 function viewClassDefinition$body(this: RecordHandle) {
@@ -1921,7 +1888,7 @@ function viewClassDefinition(data: RecordPosition, tree: TreeHandle): T.ClassDef
 		$_layout: data.$_layout,
 		name: viewClassDefinition$name,
 		typeParameters: viewClassDefinition$typeParameters,
-		bases: viewClassDefinition$bases,
+		superclasses: viewClassDefinition$superclasses,
 		body: viewClassDefinition$body,
 		$with: undefined as unknown as object,
 		$render: handleRender,
@@ -1939,7 +1906,7 @@ function viewClassDefinition(data: RecordPosition, tree: TreeHandle): T.ClassDef
 	node.$with = {
 		name: O.$with$name,
 		typeParameters: O.$with$typeParameters,
-		bases: O.$with$bases,
+		superclasses: O.$with$superclasses,
 		body: O.$with$body,
 		[RECEIVER]: node
 	};
@@ -9520,8 +9487,6 @@ function viewRecord(data: RecordPosition, tree: TreeHandle): object | undefined 
 			return viewExpressionStatement(data, tree);
 		case 151 /* NamedExpression */:
 			return viewNamedExpression(data, tree);
-		case 152 /* NamedExpressionLhs */:
-			return viewNamedExpressionLhs(data, tree);
 		case 153 /* ReturnStatement */:
 			return viewReturnStatement(data, tree);
 		case 154 /* DeleteStatement */:

@@ -2,13 +2,12 @@
 /// <reference path="../codegen/src/dsl/authoring-globals.d.ts" />
 import semmetree from './grammar.smtree.ts';
 import { enrich, field, merge, wire } from '../codegen/src/dsl/dsl-authoring.ts';
-export const hash = '28867c7cda162cfa9648ef71f697c790894ab2d246bd32bbc69d30c4319a7575';
+export const hash = 'ad20948b3288b0d4c531e10f4618310b589d9349b2863b04a702748d2a96db09';
 
 export const renames = {
 	compilation_unit: 'file',
 	record_declaration_class: 'record_class_declaration',
 	record_declaration_struct: 'record_struct_declaration',
-	constructor_initializer: 'call_expression',
 	parameter: 'parameter_declaration',
 	type_parameter: 'type_parameter_declaration',
 	type_parameter_constraints_clause: 'predicate_element',
@@ -45,6 +44,7 @@ export const renames = {
 	goto_statement_case: 'case_goto_statement',
 	goto_statement_default: 'default_goto_statement',
 	using_statement: 'resource_statement',
+	invocation_expression: 'call_expression',
 	conditional_access_expression_member: 'member_expression',
 	conditional_access_expression_subscript: 'subscript_expression',
 	anonymous_method_expression: 'function_expression',
@@ -111,12 +111,10 @@ export default grammar(
 		generated: true,
 		edits: {
 			_argument_name: { '0': field('parameter') },
-			_bound_generic_name: { '0': field('type') },
 			_class_declaration_initializer: { '0': field('attributes'), '5': field('bounds') },
-			_constructor_declaration_initializer: { '0': field('attributes'), '4/0': field('initializer') },
+			_constructor_declaration_initializer: { '0': field('attributes') },
 			_delegate_declaration_initializer: { '0': field('attributes'), '3': field('return_type') },
 			_enum_declaration_initializer: { '0': field('attributes') },
-			_for_statement_conditions: { '5': field('increments') },
 			_foreach_statement_initializer: { '0/0': field('async'), '5': field('iterable') },
 			_interface_declaration_initializer: { '0': field('attributes'), '6': field('bounds') },
 			_join_header: { '1': field('target'), '3': field('iterable') },
@@ -126,7 +124,6 @@ export default grammar(
 			_record_struct_declaration_initializer: { '0': field('attributes'), '8': field('bounds') },
 			_struct_declaration_initializer: { '0': field('attributes'), '2/0': field('by_ref_like'), '6': field('bounds') },
 			accessor_declaration: { '0': field('attributes') },
-			alias_qualified_name: { '0': field('qualifier') },
 			anonymous_object_member_declarator_arm: { '0': field('key') },
 			array_rank_specifier: { '1': field('lengths') },
 			as_expression: { '0': field('expression'), '2': field('type') },
@@ -148,7 +145,6 @@ export default grammar(
 			fixed_statement: { '2': field('declaration') },
 			from_clause: { '2': field('target'), '4': field('iterable') },
 			function_pointer_type: { '4/0/0': field('parameters'), '5': field('return_type') },
-			generic_name: { '0': field('type') },
 			goto_statement_case: { '1/1': field('expression') },
 			group_clause: { '1': field('body'), '3': field('key') },
 			indexer_declaration: { '0': field('attributes') },
@@ -178,7 +174,6 @@ export default grammar(
 			prefix_unary_expression_operator: { '1': field('argument') },
 			prefix_unary_expression_reference: { '1': field('argument') },
 			prefix_unary_expression_update: { '1': field('argument') },
-			primary_constructor_base_type: { '0': field('callee') },
 			property_declaration: { '0': field('attributes') },
 			query_continuation: { '1': field('target') },
 			range_expression: { '0/0': field('start'), '1/1/0': field('end') },

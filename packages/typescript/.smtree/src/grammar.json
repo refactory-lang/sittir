@@ -8496,88 +8496,30 @@
           "value": "extends"
         },
         {
-          "type": "SEQ",
-          "members": [
-            {
-              "type": "FIELD",
-              "name": "types",
-              "content": {
-                "type": "ALIAS",
+          "type": "FIELD",
+          "name": "value",
+          "content": {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "generic_type"
+              },
+              {
+                "type": "PREC",
+                "value": "extends",
                 "content": {
                   "type": "SYMBOL",
-                  "name": "_extends_clause_single"
-                },
-                "named": true,
-                "value": "extends_clause_single"
-              },
-              "annotations": {
-                "fieldSource": "override"
+                  "name": "expression"
+                }
               }
-            },
-            {
-              "type": "REPEAT",
-              "content": {
-                "type": "SEQ",
-                "members": [
-                  {
-                    "type": "STRING",
-                    "value": ","
-                  },
-                  {
-                    "type": "FIELD",
-                    "name": "types",
-                    "content": {
-                      "type": "ALIAS",
-                      "content": {
-                        "type": "SYMBOL",
-                        "name": "_extends_clause_single"
-                      },
-                      "named": true,
-                      "value": "extends_clause_single"
-                    },
-                    "annotations": {
-                      "fieldSource": "override"
-                    }
-                  }
-                ]
-              }
-            }
-          ]
+            ]
+          },
+          "annotations": {
+            "fieldSource": "override"
+          }
         }
       ]
-    },
-    "_extends_clause_single": {
-      "type": "PREC",
-      "value": "extends",
-      "content": {
-        "type": "SEQ",
-        "members": [
-          {
-            "type": "FIELD",
-            "name": "value",
-            "content": {
-              "type": "SYMBOL",
-              "name": "expression"
-            }
-          },
-          {
-            "type": "FIELD",
-            "name": "type_arguments",
-            "content": {
-              "type": "CHOICE",
-              "members": [
-                {
-                  "type": "SYMBOL",
-                  "name": "type_arguments"
-                },
-                {
-                  "type": "BLANK"
-                }
-              ]
-            }
-          }
-        ]
-      }
     },
     "implements_clause": {
       "type": "CHOICE",

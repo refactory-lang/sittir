@@ -4,14 +4,6 @@ import type { TypeScriptMap } from '../src/portable/map.ts';
 
 type Fit<C extends P, P> = C;
 
-export declare namespace Clause.Extends.Type {
-	type Child = V.Clause.Extends.Type<TypeScriptMap>;
-	type Parent = V.Clause.Extends<TypeScriptMap, 'clause.extends.type'>;
-	interface Restated {
-		readonly types: Fit<Child['types'], Parent['types']>;
-	}
-}
-
 export declare namespace Comment.Html {
 	type Child = V.Comment.Html<TypeScriptMap>;
 	type Parent = V.Comment<TypeScriptMap, 'comment.html'>;

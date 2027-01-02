@@ -57,7 +57,7 @@ const LISTS: Record<string, ListCase> = {
 	'java arguments': { language: java, kind: 'ArgumentList', slot: 'expressions', source: ['class A { void f() { g<(', 'a', 'b', ')>; } }\n'], separators: [','], comments: C },
 	'java statements': { language: java, kind: 'Block', slot: 'statements', spread: true, source: ['class A { void f() <{ ', 'a();', 'b();', ' }> }\n'], separators: [''], comments: C },
 	'c# arguments': { language: csharp, kind: 'ArgumentList', slot: 'arguments', source: ['class A { void F() { G<(', 'a', 'b', ')>; } }\n'], separators: [','], comments: C },
-	'c# bases': { language: csharp, kind: 'BaseList', slot: 'types', source: ['record R(int X) <: ', 'I', 'J', '>;\n'], separators: [','], endsLine: true, comments: C },
+	'c# bases': { language: csharp, kind: 'InterfaceBase', slot: 'types', source: ['record struct R(int X) <: ', 'I', 'J', '>;\n'], separators: [','], endsLine: true, comments: C },
 	'c# statements': { language: csharp, kind: 'Block', slot: 'statements', spread: true, source: ['class A { void F() <{ ', 'a();', 'b();', ' }> }\n'], separators: [''], comments: C },
 	'scm patterns': { language: scm, kind: 'Program', slot: 'definitions', spread: true, source: ['<', '(a)', '(b)', '\n>'], separators: [''], comments: SCM }
 };

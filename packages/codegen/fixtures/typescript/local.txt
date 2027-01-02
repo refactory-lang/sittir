@@ -2940,3 +2940,117 @@ export { default as c } from "./c.json" with { type: "json" };
           (identifier)
           (string_double
             (string_fragment)))))))
+
+=======================================
+Generic types of the one class a class extends
+=======================================
+
+class A<
+  B,
+  C,
+> {}
+
+class D extends A<
+  X,
+  Y,
+> {}
+
+class E extends funThatEvalsToClass()<
+  X,
+  Y,
+> {}
+
+class F extends H<T> {}
+
+class G extends ns.H<T, U> implements I<T> {}
+
+class J extends Mixin<T>(H) {}
+
+---
+
+(program
+  (class_declaration
+    (identifier)
+    (type_parameters
+      (type_parameters_elements
+        (type_parameter
+          (identifier))
+        (type_parameter
+          (identifier))))
+    (class_body)
+    (automatic_semicolon))
+  (class_declaration
+    (identifier)
+    (class_heritage
+      (class_heritage_extends_clause
+        (extends_clause
+          (generic_type
+            (identifier)
+            (type_arguments
+              (types
+                (identifier)
+                (identifier)))))))
+    (class_body)
+    (automatic_semicolon))
+  (class_declaration
+    (identifier)
+    (class_heritage
+      (class_heritage_extends_clause
+        (extends_clause
+          (instantiation_expression
+            (call_expression_call
+              (identifier)
+              (arguments))
+            (type_arguments
+              (types
+                (identifier)
+                (identifier)))))))
+    (class_body)
+    (automatic_semicolon))
+  (class_declaration
+    (identifier)
+    (class_heritage
+      (class_heritage_extends_clause
+        (extends_clause
+          (generic_type
+            (identifier)
+            (type_arguments
+              (types
+                (identifier)))))))
+    (class_body)
+    (automatic_semicolon))
+  (class_declaration
+    (identifier)
+    (class_heritage
+      (class_heritage_extends_clause
+        (extends_clause
+          (generic_type
+            (qualified_identifier
+              (identifier)
+              (identifier))
+            (type_arguments
+              (types
+                (identifier)
+                (identifier)))))
+        (implements_clause
+          (generic_type
+            (identifier)
+            (type_arguments
+              (types
+                (identifier)))))))
+    (class_body)
+    (automatic_semicolon))
+  (class_declaration
+    (identifier)
+    (class_heritage
+      (class_heritage_extends_clause
+        (extends_clause
+          (call_expression_call
+            (identifier)
+            (type_arguments
+              (types
+                (identifier)))
+            (arguments
+              (identifier))))))
+    (class_body)
+    (automatic_semicolon)))

@@ -58,7 +58,6 @@ import {
 	buildArrowExpressionClause,
 	buildAttributeArgumentList,
 	buildAttributeListPlain,
-	buildBaseList,
 	buildBlock,
 	buildBracketedArgumentList,
 	buildBracketedParameterList,
@@ -70,12 +69,14 @@ import {
 	buildDeclarationList,
 	buildDeclarationListBodyWithBody,
 	buildElementBindingExpression,
+	buildEnumBase,
 	buildEnumMemberDeclarationList,
 	buildEnumMemberDeclarationListElements,
 	buildExplicitInterfaceSpecifier,
 	buildExpressions,
 	buildFinallyClause,
 	buildInitializerExpression,
+	buildInterfaceBase,
 	buildInterpolatedStringExpressionRegular,
 	buildInterpolationAlignmentClause,
 	buildInterpolationCloseBrace,
@@ -93,6 +94,7 @@ import {
 	buildPropertyPatternClause,
 	buildRawStringEnd,
 	buildRawStringStart,
+	buildStatementExpressionList,
 	buildStringLiteral,
 	buildSubpattern,
 	buildSubpatterns,
@@ -124,7 +126,6 @@ import {
 	place29,
 	place3,
 	place30,
-	place32,
 	place33,
 	place35,
 	place37,
@@ -727,7 +728,7 @@ function withFileScopedNamespaceDeclaration(node: object, setter: string, args: 
 function buildClassDeclaration$patch(source: object, config: T.ClassDeclaration.Config): T.ClassDeclaration.Bound {
 	currentHandle()?.admit?.(TSKindId.ClassDeclaration, [config]);
 	const { _attributes, _modifiers, _name, _type_parameters, _parameters, _base_list, _bounds, _members } =
-		D.buildClassDeclaration$data(config, buildTypeParameterList, buildBaseList);
+		D.buildClassDeclaration$data(config, buildTypeParameterList);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'class_declaration', {
@@ -863,12 +864,7 @@ function buildClassDeclaration$set(
 		}
 		case 'baseList': {
 			const config = input;
-			const _base_list = wrapHoisted(
-				config.baseList,
-				(v: readonly never[]) =>
-					v.length === 0 ? undefined : (buildBaseList as unknown as (...items: never[]) => never)(...(v as never[])),
-				TSKindId.BaseList
-			);
+			const _base_list = config.baseList;
 			return setSlot(
 				source,
 				TSKindId.ClassDeclaration as const,
@@ -1002,43 +998,8 @@ function withClassDeclaration(node: object, setter: string, args: readonly unkno
 				)
 			);
 		case 'baseList':
-			return hoistedWith(
-				node,
-				'baseList',
-				'_base_list',
-				'types',
-				true,
-				true,
-				undefined,
-				handle,
-				args,
-				(args) =>
-					applySetter(args, (...args: unknown[]) =>
-						rebuilt(node, handle, () =>
-							listSlotWith(
-								node,
-								args,
-								{
-									slot: 'baseList',
-									kind: TSKindId.BaseList as const,
-									items: 'types',
-									optional: true,
-									make: buildBaseList
-								},
-								(value?: Admit<NonNullable<T.ClassDeclaration.Config>['baseList']>) =>
-									buildClassDeclaration$set(node, 'baseList', { baseList: value })
-							)
-						)
-					),
-				undefined,
-				(args: readonly never[]) => [
-					((v: readonly never[]) =>
-						v.length === 0 ? undefined : (buildBaseList as unknown as (...items: never[]) => never)(...(v as never[])))(
-						args
-					)
-				],
-				(kind) => kind === TSKindId.BaseList,
-				(kind) => kind === TSKindId.BaseList
+			return applySetter(args, (value?: Admit<T.BaseList>) =>
+				rebuilt(node, handle, () => buildClassDeclaration$set(node, 'baseList', { baseList: value }))
 			);
 		case 'bounds':
 			return applySetter(args, (...values: Admit<T.TypeParameterConstraintsClause[]>) =>
@@ -1073,8 +1034,17 @@ function withClassDeclaration(node: object, setter: string, args: readonly unkno
 
 function buildStructDeclaration$patch(source: object, config: T.StructDeclaration.Config): T.StructDeclaration.Bound {
 	currentHandle()?.admit?.(TSKindId.StructDeclaration, [config]);
-	const { _attributes, _modifiers, _by_ref_like, _name, _type_parameters, _parameters, _base_list, _bounds, _members } =
-		D.buildStructDeclaration$data(config, buildTypeParameterList, buildBaseList);
+	const {
+		_attributes,
+		_modifiers,
+		_by_ref_like,
+		_name,
+		_type_parameters,
+		_parameters,
+		_interface_base,
+		_bounds,
+		_members
+	} = D.buildStructDeclaration$data(config, buildTypeParameterList, buildInterfaceBase);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'struct_declaration', {
@@ -1084,7 +1054,7 @@ function buildStructDeclaration$patch(source: object, config: T.StructDeclaratio
 			name: _name,
 			typeParameters: _type_parameters,
 			parameters: _parameters,
-			baseList: _base_list,
+			interfaceBase: _interface_base,
 			bounds: _bounds,
 			members: _members
 		});
@@ -1095,7 +1065,7 @@ function buildStructDeclaration$patch(source: object, config: T.StructDeclaratio
 		_name,
 		_type_parameters,
 		_parameters,
-		_base_list,
+		_interface_base,
 		_bounds,
 		_members
 	});
@@ -1106,7 +1076,7 @@ function buildStructDeclaration$patch(source: object, config: T.StructDeclaratio
 		{ at: 3, key: '_name', value: _name },
 		{ at: 4, key: '_type_parameters', value: _type_parameters },
 		{ at: 5, key: '_parameters', value: _parameters },
-		{ at: 6, key: '_base_list', value: _base_list },
+		{ at: 6, key: '_interface_base', value: _interface_base },
 		{ at: 7, key: '_bounds', value: _bounds },
 		{ at: 8, key: '_members', value: _members }
 	]);
@@ -1121,7 +1091,7 @@ function buildStructDeclaration$set(
 		| ['name', Partial<T.StructDeclaration.Config>]
 		| ['typeParameters', Partial<T.StructDeclaration.Config>]
 		| ['parameters', Partial<T.StructDeclaration.Config>]
-		| ['baseList', Partial<T.StructDeclaration.Config>]
+		| ['interfaceBase', Partial<T.StructDeclaration.Config>]
 		| ['bounds', Partial<T.StructDeclaration.Config>]
 		| ['members', Partial<T.StructDeclaration.Config>]
 ): T.StructDeclaration.Bound {
@@ -1134,7 +1104,7 @@ function buildStructDeclaration$set(
 			case 'name':
 			case 'typeParameters':
 			case 'parameters':
-			case 'baseList':
+			case 'interfaceBase':
 			case 'bounds':
 			case 'members':
 				return buildStructDeclaration$patch(source, { ...(inputs.config as T.StructDeclaration.Config), ...input });
@@ -1226,22 +1196,24 @@ function buildStructDeclaration$set(
 				_parameters
 			) as unknown as T.StructDeclaration.Bound;
 		}
-		case 'baseList': {
+		case 'interfaceBase': {
 			const config = input;
-			const _base_list = wrapHoisted(
-				config.baseList,
+			const _interface_base = wrapHoisted(
+				config.interfaceBase,
 				(v: readonly never[]) =>
-					v.length === 0 ? undefined : (buildBaseList as unknown as (...items: never[]) => never)(...(v as never[])),
-				TSKindId.BaseList
+					v.length === 0
+						? undefined
+						: (buildInterfaceBase as unknown as (...items: never[]) => never)(...(v as never[])),
+				TSKindId.InterfaceBase
 			);
 			return setSlot(
 				source,
 				TSKindId.StructDeclaration as const,
 				'struct_declaration',
 				6,
-				'baseList',
-				'_base_list',
-				_base_list
+				'interfaceBase',
+				'_interface_base',
+				_interface_base
 			) as unknown as T.StructDeclaration.Bound;
 		}
 		case 'bounds': {
@@ -1370,11 +1342,11 @@ function withStructDeclaration(node: object, setter: string, args: readonly unkn
 					)
 				)
 			);
-		case 'baseList':
+		case 'interfaceBase':
 			return hoistedWith(
 				node,
-				'baseList',
-				'_base_list',
+				'interfaceBase',
+				'_interface_base',
 				'types',
 				true,
 				true,
@@ -1388,26 +1360,26 @@ function withStructDeclaration(node: object, setter: string, args: readonly unkn
 								node,
 								args,
 								{
-									slot: 'baseList',
-									kind: TSKindId.BaseList as const,
+									slot: 'interfaceBase',
+									kind: TSKindId.InterfaceBase as const,
 									items: 'types',
 									optional: true,
-									make: buildBaseList
+									make: buildInterfaceBase
 								},
-								(value?: Admit<NonNullable<T.StructDeclaration.Config>['baseList']>) =>
-									buildStructDeclaration$set(node, 'baseList', { baseList: value })
+								(value?: Admit<NonNullable<T.StructDeclaration.Config>['interfaceBase']>) =>
+									buildStructDeclaration$set(node, 'interfaceBase', { interfaceBase: value })
 							)
 						)
 					),
 				undefined,
 				(args: readonly never[]) => [
 					((v: readonly never[]) =>
-						v.length === 0 ? undefined : (buildBaseList as unknown as (...items: never[]) => never)(...(v as never[])))(
-						args
-					)
+						v.length === 0
+							? undefined
+							: (buildInterfaceBase as unknown as (...items: never[]) => never)(...(v as never[])))(args)
 				],
-				(kind) => kind === TSKindId.BaseList,
-				(kind) => kind === TSKindId.BaseList
+				(kind) => kind === TSKindId.InterfaceBase,
+				(kind) => kind === TSKindId.InterfaceBase
 			);
 		case 'bounds':
 			return applySetter(args, (...values: Admit<T.TypeParameterConstraintsClause[]>) =>
@@ -1612,8 +1584,8 @@ function buildInterfaceDeclaration$patch(
 	config: T.InterfaceDeclaration.Config
 ): T.InterfaceDeclaration.Bound {
 	currentHandle()?.admit?.(TSKindId.InterfaceDeclaration, [config]);
-	const { _attributes, _modifiers, _name, _type_parameters, _base_list, _bounds, _members } =
-		D.buildInterfaceDeclaration$data(config, buildTypeParameterList, buildBaseList);
+	const { _attributes, _modifiers, _name, _type_parameters, _interface_base, _bounds, _members } =
+		D.buildInterfaceDeclaration$data(config, buildTypeParameterList, buildInterfaceBase);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'interface_declaration', {
@@ -1621,7 +1593,7 @@ function buildInterfaceDeclaration$patch(
 			modifiers: _modifiers,
 			name: _name,
 			typeParameters: _type_parameters,
-			baseList: _base_list,
+			interfaceBase: _interface_base,
 			bounds: _bounds,
 			members: _members
 		});
@@ -1630,7 +1602,7 @@ function buildInterfaceDeclaration$patch(
 		_modifiers,
 		_name,
 		_type_parameters,
-		_base_list,
+		_interface_base,
 		_bounds,
 		_members
 	});
@@ -1639,7 +1611,7 @@ function buildInterfaceDeclaration$patch(
 		{ at: 1, key: '_modifiers', value: _modifiers },
 		{ at: 2, key: '_name', value: _name },
 		{ at: 3, key: '_type_parameters', value: _type_parameters },
-		{ at: 4, key: '_base_list', value: _base_list },
+		{ at: 4, key: '_interface_base', value: _interface_base },
 		{ at: 5, key: '_bounds', value: _bounds },
 		{ at: 6, key: '_members', value: _members }
 	]);
@@ -1652,7 +1624,7 @@ function buildInterfaceDeclaration$set(
 		| ['modifiers', Partial<T.InterfaceDeclaration.Config>]
 		| ['name', Partial<T.InterfaceDeclaration.Config>]
 		| ['typeParameters', Partial<T.InterfaceDeclaration.Config>]
-		| ['baseList', Partial<T.InterfaceDeclaration.Config>]
+		| ['interfaceBase', Partial<T.InterfaceDeclaration.Config>]
 		| ['bounds', Partial<T.InterfaceDeclaration.Config>]
 		| ['members', Partial<T.InterfaceDeclaration.Config>]
 ): T.InterfaceDeclaration.Bound {
@@ -1663,7 +1635,7 @@ function buildInterfaceDeclaration$set(
 			case 'modifiers':
 			case 'name':
 			case 'typeParameters':
-			case 'baseList':
+			case 'interfaceBase':
 			case 'bounds':
 			case 'members':
 				return buildInterfaceDeclaration$patch(source, {
@@ -1732,22 +1704,24 @@ function buildInterfaceDeclaration$set(
 				_type_parameters
 			) as unknown as T.InterfaceDeclaration.Bound;
 		}
-		case 'baseList': {
+		case 'interfaceBase': {
 			const config = input;
-			const _base_list = wrapHoisted(
-				config.baseList,
+			const _interface_base = wrapHoisted(
+				config.interfaceBase,
 				(v: readonly never[]) =>
-					v.length === 0 ? undefined : (buildBaseList as unknown as (...items: never[]) => never)(...(v as never[])),
-				TSKindId.BaseList
+					v.length === 0
+						? undefined
+						: (buildInterfaceBase as unknown as (...items: never[]) => never)(...(v as never[])),
+				TSKindId.InterfaceBase
 			);
 			return setSlot(
 				source,
 				TSKindId.InterfaceDeclaration as const,
 				'interface_declaration',
 				4,
-				'baseList',
-				'_base_list',
-				_base_list
+				'interfaceBase',
+				'_interface_base',
+				_interface_base
 			) as unknown as T.InterfaceDeclaration.Bound;
 		}
 		case 'bounds': {
@@ -1852,11 +1826,11 @@ function withInterfaceDeclaration(node: object, setter: string, args: readonly u
 				(kind) => kind === TSKindId.TypeParameterList,
 				(kind) => kind === TSKindId.TypeParameterList
 			);
-		case 'baseList':
+		case 'interfaceBase':
 			return hoistedWith(
 				node,
-				'baseList',
-				'_base_list',
+				'interfaceBase',
+				'_interface_base',
 				'types',
 				true,
 				true,
@@ -1870,26 +1844,26 @@ function withInterfaceDeclaration(node: object, setter: string, args: readonly u
 								node,
 								args,
 								{
-									slot: 'baseList',
-									kind: TSKindId.BaseList as const,
+									slot: 'interfaceBase',
+									kind: TSKindId.InterfaceBase as const,
 									items: 'types',
 									optional: true,
-									make: buildBaseList
+									make: buildInterfaceBase
 								},
-								(value?: Admit<NonNullable<T.InterfaceDeclaration.Config>['baseList']>) =>
-									buildInterfaceDeclaration$set(node, 'baseList', { baseList: value })
+								(value?: Admit<NonNullable<T.InterfaceDeclaration.Config>['interfaceBase']>) =>
+									buildInterfaceDeclaration$set(node, 'interfaceBase', { interfaceBase: value })
 							)
 						)
 					),
 				undefined,
 				(args: readonly never[]) => [
 					((v: readonly never[]) =>
-						v.length === 0 ? undefined : (buildBaseList as unknown as (...items: never[]) => never)(...(v as never[])))(
-						args
-					)
+						v.length === 0
+							? undefined
+							: (buildInterfaceBase as unknown as (...items: never[]) => never)(...(v as never[])))(args)
 				],
-				(kind) => kind === TSKindId.BaseList,
-				(kind) => kind === TSKindId.BaseList
+				(kind) => kind === TSKindId.InterfaceBase,
+				(kind) => kind === TSKindId.InterfaceBase
 			);
 		case 'bounds':
 			return applySetter(args, (...values: Admit<T.TypeParameterConstraintsClause[]>) =>
@@ -2228,13 +2202,13 @@ function buildPrimaryConstructorBaseType$patch(
 	config: T.PrimaryConstructorBaseType.Config
 ): T.PrimaryConstructorBaseType.Bound {
 	currentHandle()?.admit?.(TSKindId.PrimaryConstructorBaseType, [config]);
-	const { _callee, _argument_list } = D.buildPrimaryConstructorBaseType$data(config, buildArgumentList);
+	const { _type, _argument_list } = D.buildPrimaryConstructorBaseType$data(config, buildArgumentList);
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'primary_constructor_base_type', { callee: _callee, argumentList: _argument_list });
-	handle?.verifyStored?.(TSKindId.PrimaryConstructorBaseType as const, { _callee, _argument_list });
+		admitChildren(handle, 'primary_constructor_base_type', { type: _type, argumentList: _argument_list });
+	handle?.verifyStored?.(TSKindId.PrimaryConstructorBaseType as const, { _type, _argument_list });
 	const node = setSlots(source, TSKindId.PrimaryConstructorBaseType as const, [
-		{ at: 0, key: '_callee', value: _callee },
+		{ at: 0, key: '_type', value: _type },
 		{ at: 1, key: '_argument_list', value: _argument_list }
 	]);
 	return node as unknown as T.PrimaryConstructorBaseType.Bound;
@@ -2242,13 +2216,13 @@ function buildPrimaryConstructorBaseType$patch(
 function buildPrimaryConstructorBaseType$set(
 	source: object,
 	...[slot, input]:
-		| ['callee', Partial<T.PrimaryConstructorBaseType.Config>]
+		| ['type', Partial<T.PrimaryConstructorBaseType.Config>]
 		| ['argumentList', Partial<T.PrimaryConstructorBaseType.Config>]
 ): T.PrimaryConstructorBaseType.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
-			case 'callee':
+			case 'type':
 			case 'argumentList':
 				return buildPrimaryConstructorBaseType$patch(source, {
 					...(inputs.config as T.PrimaryConstructorBaseType.Config),
@@ -2257,17 +2231,17 @@ function buildPrimaryConstructorBaseType$set(
 		}
 	}
 	switch (slot) {
-		case 'callee': {
+		case 'type': {
 			const config = input;
-			const _callee = config.callee;
+			const _type = config.type;
 			return setSlot(
 				source,
 				TSKindId.PrimaryConstructorBaseType as const,
 				'primary_constructor_base_type',
 				0,
-				'callee',
-				'_callee',
-				_callee
+				'type',
+				'_type',
+				_type
 			) as unknown as T.PrimaryConstructorBaseType.Bound;
 		}
 		case 'argumentList': {
@@ -2298,9 +2272,9 @@ function buildPrimaryConstructorBaseType$set(
 function withPrimaryConstructorBaseType(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
-		case 'callee':
+		case 'type':
 			return applySetter(args, (value: Admit<T.AliasQualifiedName | T.QualifiedName | T.Identifier | T.GenericName>) =>
-				rebuilt(node, handle, () => buildPrimaryConstructorBaseType$set(node, 'callee', { callee: value }))
+				rebuilt(node, handle, () => buildPrimaryConstructorBaseType$set(node, 'type', { type: value }))
 			);
 		case 'argumentList':
 			return hoistedWith(
@@ -2484,27 +2458,6 @@ function withTypeParameter(node: object, setter: string, args: readonly unknown[
 			);
 	}
 	throw new Error(`type_parameter has no $with.${setter}`);
-}
-
-function buildBaseList$patch(source: object, ...args: unknown[]): T.BaseList.Bound {
-	const children = restItems(args) as unknown as NonEmptyArgs<Admit<T.Type | T.PrimaryConstructorBaseType>>;
-	currentHandle()?.admit?.(TSKindId.BaseList, children);
-	const { _type } = D.buildBaseList$data(children);
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'base_list', { types: _type });
-	handle?.verifyStored?.(TSKindId.BaseList as const, { _type });
-	const node = setSlots(source, TSKindId.BaseList as const, [{ at: 0, key: '_type', value: _type }]);
-	return node as unknown as T.BaseList.Bound;
-}
-function withBaseList(node: object, setter: string, args: readonly unknown[]): unknown {
-	const handle = handleOf(node as RecordHandle);
-	switch (setter) {
-		case 'types':
-			return applySetter(args, (...vs: NonEmptyArgs<Admit<T.Type | T.PrimaryConstructorBaseType>>) =>
-				rebuilt(node, handle, () => buildBaseList$patch(node, ...restItems(vs)))
-			);
-	}
-	throw new Error(`base_list has no $with.${setter}`);
 }
 
 function buildTypeParameterConstraintsClause$patch(
@@ -3376,10 +3329,8 @@ function buildConstructorDeclaration$patch(
 	config: T.ConstructorDeclaration.Config
 ): T.ConstructorDeclaration.Bound {
 	currentHandle()?.admit?.(TSKindId.ConstructorDeclaration, [config]);
-	const { _attributes, _modifiers, _name, _parameters, _initializer, _body } = D.buildConstructorDeclaration$data(
-		config,
-		buildParameterList
-	);
+	const { _attributes, _modifiers, _name, _parameters, _constructor_initializer, _body } =
+		D.buildConstructorDeclaration$data(config, buildParameterList);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'constructor_declaration', {
@@ -3387,7 +3338,7 @@ function buildConstructorDeclaration$patch(
 			modifiers: _modifiers,
 			name: _name,
 			parameters: _parameters,
-			initializer: _initializer,
+			constructorInitializer: _constructor_initializer,
 			body: _body
 		});
 	handle?.verifyStored?.(TSKindId.ConstructorDeclaration as const, {
@@ -3395,7 +3346,7 @@ function buildConstructorDeclaration$patch(
 		_modifiers,
 		_name,
 		_parameters,
-		_initializer,
+		_constructor_initializer,
 		_body
 	});
 	const node = setSlots(source, TSKindId.ConstructorDeclaration as const, [
@@ -3403,7 +3354,7 @@ function buildConstructorDeclaration$patch(
 		{ at: 1, key: '_modifiers', value: _modifiers },
 		{ at: 2, key: '_name', value: _name },
 		{ at: 3, key: '_parameters', value: _parameters },
-		{ at: 4, key: '_initializer', value: _initializer },
+		{ at: 4, key: '_constructor_initializer', value: _constructor_initializer },
 		{ at: 5, key: '_body', value: _body }
 	]);
 	return node as unknown as T.ConstructorDeclaration.Bound;
@@ -3415,7 +3366,7 @@ function buildConstructorDeclaration$set(
 		| ['modifiers', Partial<T.ConstructorDeclaration.Config>]
 		| ['name', Partial<T.ConstructorDeclaration.Config>]
 		| ['parameters', Partial<T.ConstructorDeclaration.Config>]
-		| ['initializer', Partial<T.ConstructorDeclaration.Config>]
+		| ['constructorInitializer', Partial<T.ConstructorDeclaration.Config>]
 		| ['body', Partial<T.ConstructorDeclaration.Config>]
 ): T.ConstructorDeclaration.Bound {
 	if (!patchesByCopy(source)) {
@@ -3425,7 +3376,7 @@ function buildConstructorDeclaration$set(
 			case 'modifiers':
 			case 'name':
 			case 'parameters':
-			case 'initializer':
+			case 'constructorInitializer':
 			case 'body':
 				return buildConstructorDeclaration$patch(source, {
 					...(inputs.config as T.ConstructorDeclaration.Config),
@@ -3496,17 +3447,17 @@ function buildConstructorDeclaration$set(
 				_parameters
 			) as unknown as T.ConstructorDeclaration.Bound;
 		}
-		case 'initializer': {
+		case 'constructorInitializer': {
 			const config = input;
-			const _initializer = config.initializer;
+			const _constructor_initializer = config.constructorInitializer;
 			return setSlot(
 				source,
 				TSKindId.ConstructorDeclaration as const,
 				'constructor_declaration',
 				4,
-				'initializer',
-				'_initializer',
-				_initializer
+				'constructorInitializer',
+				'_constructor_initializer',
+				_constructor_initializer
 			) as unknown as T.ConstructorDeclaration.Bound;
 		}
 		case 'body': {
@@ -3598,9 +3549,11 @@ function withConstructorDeclaration(node: object, setter: string, args: readonly
 				(kind) => kind === TSKindId.ParameterList,
 				(kind) => kind === TSKindId.ParameterList
 			);
-		case 'initializer':
+		case 'constructorInitializer':
 			return applySetter(args, (value?: Admit<T.ConstructorInitializer>) =>
-				rebuilt(node, handle, () => buildConstructorDeclaration$set(node, 'initializer', { initializer: value }))
+				rebuilt(node, handle, () =>
+					buildConstructorDeclaration$set(node, 'constructorInitializer', { constructorInitializer: value })
+				)
 			);
 		case 'body':
 			return applySetter(args, (value?: Admit<T.Block | T.ArrowExpressionClause>) =>
@@ -7436,11 +7389,10 @@ function buildExpressionStatement$patch(
 	value: Admit<
 		| T.AssignmentExpression
 		| T.InvocationExpression
-		| T.PostfixUnaryExpression
-		| T.PrefixUnaryExpression
+		| T.PostfixUnaryExpressionUpdate
+		| T.PrefixUnaryExpressionUpdate
 		| T.AwaitExpression
 		| T.ObjectCreationExpression
-		| T.ParenthesizedExpression
 	>
 ): T.ExpressionStatement.Bound {
 	const { _expression_statement_expression } = D.buildExpressionStatement$data(value);
@@ -7463,11 +7415,10 @@ function withExpressionStatement(node: object, setter: string, args: readonly un
 					value: Admit<
 						| T.AssignmentExpression
 						| T.InvocationExpression
-						| T.PostfixUnaryExpression
-						| T.PrefixUnaryExpression
+						| T.PostfixUnaryExpressionUpdate
+						| T.PrefixUnaryExpressionUpdate
 						| T.AwaitExpression
 						| T.ObjectCreationExpression
-						| T.ParenthesizedExpression
 					>
 				) => rebuilt(node, handle, () => buildExpressionStatement$patch(node, value))
 			);
@@ -7546,20 +7497,20 @@ function withFixedStatement(node: object, setter: string, args: readonly unknown
 
 function buildForStatement$patch(source: object, config: T.ForStatement.Config): T.ForStatement.Bound {
 	currentHandle()?.admit?.(TSKindId.ForStatement, [config]);
-	const { _initializers, _condition, _increments, _body } = D.buildForStatement$data(config);
+	const { _initializers, _condition, _update, _body } = D.buildForStatement$data(config, buildStatementExpressionList);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'for_statement', {
 			initializers: _initializers,
 			condition: _condition,
-			increments: _increments,
+			update: _update,
 			body: _body
 		});
-	handle?.verifyStored?.(TSKindId.ForStatement as const, { _initializers, _condition, _increments, _body });
+	handle?.verifyStored?.(TSKindId.ForStatement as const, { _initializers, _condition, _update, _body });
 	const node = setSlots(source, TSKindId.ForStatement as const, [
 		{ at: 0, key: '_initializers', value: _initializers },
 		{ at: 1, key: '_condition', value: _condition },
-		{ at: 2, key: '_increments', value: _increments },
+		{ at: 2, key: '_update', value: _update },
 		{ at: 3, key: '_body', value: _body }
 	]);
 	return node as unknown as T.ForStatement.Bound;
@@ -7569,7 +7520,7 @@ function buildForStatement$set(
 	...[slot, input]:
 		| ['initializers', Partial<T.ForStatement.Config>]
 		| ['condition', Partial<T.ForStatement.Config>]
-		| ['increments', Partial<T.ForStatement.Config>]
+		| ['update', Partial<T.ForStatement.Config>]
 		| ['body', Partial<T.ForStatement.Config>]
 ): T.ForStatement.Bound {
 	if (!patchesByCopy(source)) {
@@ -7577,7 +7528,7 @@ function buildForStatement$set(
 		switch (slot) {
 			case 'initializers':
 			case 'condition':
-			case 'increments':
+			case 'update':
 			case 'body':
 				return buildForStatement$patch(source, { ...(inputs.config as T.ForStatement.Config), ...input });
 		}
@@ -7609,20 +7560,24 @@ function buildForStatement$set(
 				_condition
 			) as unknown as T.ForStatement.Bound;
 		}
-		case 'increments': {
+		case 'update': {
 			const config = input;
-			const _increments = listStorage<NonNullable<T.ForStatement['_increments']>>(
-				config.increments ?? [],
-				kindIdStorage
+			const _update = wrapHoisted(
+				config.update,
+				(v: readonly never[]) =>
+					v.length === 0
+						? undefined
+						: (buildStatementExpressionList as unknown as (...items: never[]) => never)(...(v as never[])),
+				TSKindId.StatementExpressionList
 			);
 			return setSlot(
 				source,
 				TSKindId.ForStatement as const,
 				'for_statement',
 				2,
-				'increments',
-				'_increments',
-				_increments
+				'update',
+				'_update',
+				_update
 			) as unknown as T.ForStatement.Bound;
 		}
 		case 'body': {
@@ -7644,21 +7599,51 @@ function withForStatement(node: object, setter: string, args: readonly unknown[]
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'initializers':
-			return applySetter(args, (value?: Admit<T.VariableDeclaration | T.Expressions>) =>
-				rebuilt(node, handle, () => buildForStatement$set(node, 'initializers', { initializers: place32(value) }))
+			return applySetter(args, (value?: Admit<T.VariableDeclaration | T.StatementExpressionList>) =>
+				rebuilt(node, handle, () => buildForStatement$set(node, 'initializers', { initializers: value }))
 			);
 		case 'condition':
 			return applySetter(args, (value?: Admit<NonNullable<T.ForStatement.Config>['condition']>) =>
 				rebuilt(node, handle, () => buildForStatement$set(node, 'condition', { condition: value }))
 			);
-		case 'increments':
-			return applySetter(
+		case 'update':
+			return hoistedWith(
+				node,
+				'update',
+				'_update',
+				'items',
+				true,
+				true,
+				undefined,
+				handle,
 				args,
-				(
-					...values: Admit<
-						Extract<NonNullable<NonNullable<T.ForStatement.Config>['increments']>, readonly unknown[]>[number][]
-					>
-				) => rebuilt(node, handle, () => buildForStatement$set(node, 'increments', { increments: restItems(values) }))
+				(args) =>
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								node,
+								args,
+								{
+									slot: 'update',
+									kind: TSKindId.StatementExpressionList as const,
+									items: 'items',
+									optional: true,
+									make: buildStatementExpressionList
+								},
+								(value?: Admit<NonNullable<T.ForStatement.Config>['update']>) =>
+									buildForStatement$set(node, 'update', { update: value })
+							)
+						)
+					),
+				undefined,
+				(args: readonly never[]) => [
+					((v: readonly never[]) =>
+						v.length === 0
+							? undefined
+							: (buildStatementExpressionList as unknown as (...items: never[]) => never)(...(v as never[])))(args)
+				],
+				(kind) => kind === TSKindId.StatementExpressionList,
+				(kind) => kind === TSKindId.StatementExpressionList
 			);
 		case 'body':
 			return applySetter(args, (value: Admit<NonNullable<T.ForStatement.Config>['body']>) =>
@@ -18766,6 +18751,92 @@ function withAnonymousObjectMemberDeclaratorArm(node: object, setter: string, ar
 	throw new Error(`anonymous_object_member_declarator_arm has no $with.${setter}`);
 }
 
+function buildStatementExpressionList$patch(source: object, ...args: unknown[]): T.StatementExpressionList.Bound {
+	const children = restItems(args) as unknown as NonEmptyArgs<
+		Admit<
+			| T.AssignmentExpression
+			| T.InvocationExpression
+			| T.PostfixUnaryExpressionUpdate
+			| T.PrefixUnaryExpressionUpdate
+			| T.AwaitExpression
+			| T.ObjectCreationExpression
+		>
+	>;
+	currentHandle()?.admit?.(TSKindId.StatementExpressionList, children);
+	const { _item } = D.buildStatementExpressionList$data(children);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'statement_expression_list', { items: _item });
+	handle?.verifyStored?.(TSKindId.StatementExpressionList as const, { _item });
+	const node = setSlots(source, TSKindId.StatementExpressionList as const, [{ at: 0, key: '_item', value: _item }]);
+	return node as unknown as T.StatementExpressionList.Bound;
+}
+function withStatementExpressionList(node: object, setter: string, args: readonly unknown[]): unknown {
+	const handle = handleOf(node as RecordHandle);
+	switch (setter) {
+		case 'items':
+			return applySetter(
+				args,
+				(
+					...vs: NonEmptyArgs<
+						Admit<
+							| T.AssignmentExpression
+							| T.InvocationExpression
+							| T.PostfixUnaryExpressionUpdate
+							| T.PrefixUnaryExpressionUpdate
+							| T.AwaitExpression
+							| T.ObjectCreationExpression
+						>
+					>
+				) => rebuilt(node, handle, () => buildStatementExpressionList$patch(node, ...restItems(vs)))
+			);
+	}
+	throw new Error(`statement_expression_list has no $with.${setter}`);
+}
+
+function buildInterfaceBase$patch(source: object, ...args: unknown[]): T.InterfaceBase.Bound {
+	const children = restItems(args) as unknown as NonEmptyArgs<
+		Admit<T.AliasQualifiedName | T.QualifiedName | T.Identifier | T.GenericName>
+	>;
+	currentHandle()?.admit?.(TSKindId.InterfaceBase, children);
+	const { _types } = D.buildInterfaceBase$data(children);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'interface_base', { types: _types });
+	handle?.verifyStored?.(TSKindId.InterfaceBase as const, { _types });
+	const node = setSlots(source, TSKindId.InterfaceBase as const, [{ at: 0, key: '_types', value: _types }]);
+	return node as unknown as T.InterfaceBase.Bound;
+}
+function withInterfaceBase(node: object, setter: string, args: readonly unknown[]): unknown {
+	const handle = handleOf(node as RecordHandle);
+	switch (setter) {
+		case 'types':
+			return applySetter(
+				args,
+				(...vs: NonEmptyArgs<Admit<T.AliasQualifiedName | T.QualifiedName | T.Identifier | T.GenericName>>) =>
+					rebuilt(node, handle, () => buildInterfaceBase$patch(node, ...restItems(vs)))
+			);
+	}
+	throw new Error(`interface_base has no $with.${setter}`);
+}
+
+function buildEnumBase$patch(source: object, value: Admit<T.Type>): T.EnumBase.Bound {
+	const { _type } = D.buildEnumBase$data(value);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'enum_base', { type: _type });
+	handle?.verifyStored?.(TSKindId.EnumBase as const, { _type });
+	const node = setSlots(source, TSKindId.EnumBase as const, [{ at: 0, key: '_type', value: _type }]);
+	return node as unknown as T.EnumBase.Bound;
+}
+function withEnumBase(node: object, setter: string, args: readonly unknown[]): unknown {
+	const handle = handleOf(node as RecordHandle);
+	switch (setter) {
+		case 'type':
+			return applySetter(args, (value: Admit<NonNullable<T.Type>>) =>
+				rebuilt(node, handle, () => buildEnumBase$patch(node, value))
+			);
+	}
+	throw new Error(`enum_base has no $with.${setter}`);
+}
+
 function buildSlicePattern$patch(source: object, value: Admit<T.Pattern>): T.SlicePattern.Bound {
 	const { _pattern } = D.buildSlicePattern$data(value);
 	const handle = currentHandle();
@@ -20956,6 +21027,103 @@ function withInterpolatedStringExpressionRaw(node: object, setter: string, args:
 	throw new Error(`interpolated_string_expression_raw has no $with.${setter}`);
 }
 
+function buildBaseListClass$patch(source: object, config: T.BaseListClass.Config): T.BaseListClass.Bound {
+	currentHandle()?.admit?.(TSKindId.BaseListClass, [config]);
+	const { _extends, _implements } = D.buildBaseListClass$data(config);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'base_list_class', { extends: _extends, implements: _implements });
+	handle?.verifyStored?.(TSKindId.BaseListClass as const, { _extends, _implements });
+	const node = setSlots(source, TSKindId.BaseListClass as const, [
+		{ at: 0, key: '_extends', value: _extends },
+		{ at: 1, key: '_implements', value: _implements }
+	]);
+	return node as unknown as T.BaseListClass.Bound;
+}
+function buildBaseListClass$set(
+	source: object,
+	...[slot, input]: ['extends', Partial<T.BaseListClass.Config>] | ['implements', Partial<T.BaseListClass.Config>]
+): T.BaseListClass.Bound {
+	if (!patchesByCopy(source)) {
+		const inputs = builtInputs(source);
+		switch (slot) {
+			case 'extends':
+			case 'implements':
+				return buildBaseListClass$patch(source, { ...(inputs.config as T.BaseListClass.Config), ...input });
+		}
+	}
+	switch (slot) {
+		case 'extends': {
+			const config = input;
+			const _extends = kindIdStorage<NonNullable<T.BaseListClass['_extends']>>(config.extends);
+			return setSlot(
+				source,
+				TSKindId.BaseListClass as const,
+				'base_list_class',
+				0,
+				'extends',
+				'_extends',
+				_extends
+			) as unknown as T.BaseListClass.Bound;
+		}
+		case 'implements': {
+			const config = input;
+			const _implements = listStorage<NonNullable<T.BaseListClass['_implements']>>(config.implements ?? []);
+			return setSlot(
+				source,
+				TSKindId.BaseListClass as const,
+				'base_list_class',
+				1,
+				'implements',
+				'_implements',
+				_implements
+			) as unknown as T.BaseListClass.Bound;
+		}
+	}
+}
+function withBaseListClass(node: object, setter: string, args: readonly unknown[]): unknown {
+	const handle = handleOf(node as RecordHandle);
+	switch (setter) {
+		case 'extends':
+			return applySetter(args, (value: Admit<NonNullable<T.BaseListClass.Config>['extends']>) =>
+				rebuilt(node, handle, () => buildBaseListClass$set(node, 'extends', { extends: value }))
+			);
+		case 'implements':
+			return applySetter(
+				args,
+				(...values: Admit<(T.AliasQualifiedName | T.QualifiedName | T.Identifier | T.GenericName)[]>) =>
+					rebuilt(node, handle, () => buildBaseListClass$set(node, 'implements', { implements: restItems(values) }))
+			);
+	}
+	throw new Error(`base_list_class has no $with.${setter}`);
+}
+
+function buildBaseListInterfaces$patch(source: object, ...args: unknown[]): T.BaseListInterfaces.Bound {
+	const children = restItems(args) as unknown as NonEmptyArgs<
+		Admit<T.AliasQualifiedName | T.QualifiedName | T.Identifier | T.GenericName>
+	>;
+	currentHandle()?.admit?.(TSKindId.BaseListInterfaces, children);
+	const { _implements } = D.buildBaseListInterfaces$data(children);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'base_list_interfaces', { implements: _implements });
+	handle?.verifyStored?.(TSKindId.BaseListInterfaces as const, { _implements });
+	const node = setSlots(source, TSKindId.BaseListInterfaces as const, [
+		{ at: 0, key: '_implements', value: _implements }
+	]);
+	return node as unknown as T.BaseListInterfaces.Bound;
+}
+function withBaseListInterfaces(node: object, setter: string, args: readonly unknown[]): unknown {
+	const handle = handleOf(node as RecordHandle);
+	switch (setter) {
+		case 'implements':
+			return applySetter(
+				args,
+				(...vs: NonEmptyArgs<Admit<T.AliasQualifiedName | T.QualifiedName | T.Identifier | T.GenericName>>) =>
+					rebuilt(node, handle, () => buildBaseListInterfaces$patch(node, ...restItems(vs)))
+			);
+	}
+	throw new Error(`base_list_interfaces has no $with.${setter}`);
+}
+
 function buildPostfixUnaryExpressionUpdate$patch(
 	source: object,
 	config: ConfigOf<T.PostfixUnaryExpressionUpdate>
@@ -21734,10 +21902,10 @@ function buildEnumDeclarationWithBody$patch(
 	options?: T.EnumDeclarationWithBody.Options
 ): T.EnumDeclarationWithBody.Bound {
 	currentHandle()?.admit?.(TSKindId.EnumDeclarationWithBody, [config]);
-	const { _attributes, _modifiers, _name, _base_list, _body, _terminator } = D.buildEnumDeclarationWithBody$data(
+	const { _attributes, _modifiers, _name, _enum_base, _body, _terminator } = D.buildEnumDeclarationWithBody$data(
 		config,
 		options,
-		buildBaseList,
+		buildEnumBase,
 		buildEnumMemberDeclarationList,
 		buildEnumMemberDeclarationListElements
 	);
@@ -21747,7 +21915,7 @@ function buildEnumDeclarationWithBody$patch(
 			attributes: _attributes,
 			modifiers: _modifiers,
 			name: _name,
-			baseList: _base_list,
+			enumBase: _enum_base,
 			body: _body,
 			terminator: _terminator
 		});
@@ -21755,7 +21923,7 @@ function buildEnumDeclarationWithBody$patch(
 		_attributes,
 		_modifiers,
 		_name,
-		_base_list,
+		_enum_base,
 		_body,
 		_terminator
 	});
@@ -21763,7 +21931,7 @@ function buildEnumDeclarationWithBody$patch(
 		{ at: 0, key: '_attributes', value: _attributes },
 		{ at: 1, key: '_modifiers', value: _modifiers },
 		{ at: 2, key: '_name', value: _name },
-		{ at: 3, key: '_base_list', value: _base_list },
+		{ at: 3, key: '_enum_base', value: _enum_base },
 		{ at: 4, key: '_body', value: _body },
 		{ at: 5, key: '_terminator', value: _terminator }
 	]);
@@ -21775,7 +21943,7 @@ function buildEnumDeclarationWithBody$set(
 		| ['attributes', Partial<T.EnumDeclarationWithBody.Config>]
 		| ['modifiers', Partial<T.EnumDeclarationWithBody.Config>]
 		| ['name', Partial<T.EnumDeclarationWithBody.Config>]
-		| ['baseList', Partial<T.EnumDeclarationWithBody.Config>]
+		| ['enumBase', Partial<T.EnumDeclarationWithBody.Config>]
 		| ['body', Partial<T.EnumDeclarationWithBody.Config>]
 		| ['terminator', T.EnumDeclarationWithBody.Options]
 ): T.EnumDeclarationWithBody.Bound {
@@ -21785,7 +21953,7 @@ function buildEnumDeclarationWithBody$set(
 			case 'attributes':
 			case 'modifiers':
 			case 'name':
-			case 'baseList':
+			case 'enumBase':
 			case 'body':
 				return buildEnumDeclarationWithBody$patch(
 					source,
@@ -21839,22 +22007,17 @@ function buildEnumDeclarationWithBody$set(
 				_name
 			) as unknown as T.EnumDeclarationWithBody.Bound;
 		}
-		case 'baseList': {
+		case 'enumBase': {
 			const config = input;
-			const _base_list = wrapHoisted(
-				config.baseList,
-				(v: readonly never[]) =>
-					v.length === 0 ? undefined : (buildBaseList as unknown as (...items: never[]) => never)(...(v as never[])),
-				TSKindId.BaseList
-			);
+			const _enum_base = wrapHoisted(config.enumBase, (v: never) => buildEnumBase(v), TSKindId.EnumBase);
 			return setSlot(
 				source,
 				TSKindId.EnumDeclarationWithBody as const,
 				'enum_declaration_with_body',
 				3,
-				'baseList',
-				'_base_list',
-				_base_list
+				'enumBase',
+				'_enum_base',
+				_enum_base
 			) as unknown as T.EnumDeclarationWithBody.Bound;
 		}
 		case 'body': {
@@ -21936,44 +22099,24 @@ function withEnumDeclarationWithBody(node: object, setter: string, args: readonl
 			return applySetter(args, (value: Admit<T.Identifier>) =>
 				rebuilt(node, handle, () => buildEnumDeclarationWithBody$set(node, 'name', { name: value }))
 			);
-		case 'baseList':
+		case 'enumBase':
 			return hoistedWith(
 				node,
-				'baseList',
-				'_base_list',
-				'types',
+				'enumBase',
+				'_enum_base',
+				'type',
 				true,
-				true,
+				false,
 				undefined,
 				handle,
 				args,
 				(args) =>
-					applySetter(args, (...args: unknown[]) =>
-						rebuilt(node, handle, () =>
-							listSlotWith(
-								node,
-								args,
-								{
-									slot: 'baseList',
-									kind: TSKindId.BaseList as const,
-									items: 'types',
-									optional: true,
-									make: buildBaseList
-								},
-								(value?: Admit<NonNullable<T.EnumDeclarationWithBody.Config>['baseList']>) =>
-									buildEnumDeclarationWithBody$set(node, 'baseList', { baseList: value })
-							)
-						)
+					applySetter(args, (value?: Admit<NonNullable<T.EnumDeclarationWithBody.Config>['enumBase']>) =>
+						rebuilt(node, handle, () => buildEnumDeclarationWithBody$set(node, 'enumBase', { enumBase: value }))
 					),
 				undefined,
-				(args: readonly never[]) => [
-					((v: readonly never[]) =>
-						v.length === 0 ? undefined : (buildBaseList as unknown as (...items: never[]) => never)(...(v as never[])))(
-						args
-					)
-				],
-				(kind) => kind === TSKindId.BaseList,
-				(kind) => kind === TSKindId.BaseList
+				(args: readonly never[]) => args.map((v) => wrapHoisted(v, (v: never) => buildEnumBase(v), TSKindId.EnumBase)),
+				(kind) => kind === TSKindId.EnumBase
 			);
 		case 'body':
 			return hoistedWith(
@@ -22037,21 +22180,21 @@ function buildEnumDeclarationWithoutBody$patch(
 	config: T.EnumDeclarationWithoutBody.Config
 ): T.EnumDeclarationWithoutBody.Bound {
 	currentHandle()?.admit?.(TSKindId.EnumDeclarationWithoutBody, [config]);
-	const { _attributes, _modifiers, _name, _base_list } = D.buildEnumDeclarationWithoutBody$data(config, buildBaseList);
+	const { _attributes, _modifiers, _name, _enum_base } = D.buildEnumDeclarationWithoutBody$data(config, buildEnumBase);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'enum_declaration_without_body', {
 			attributes: _attributes,
 			modifiers: _modifiers,
 			name: _name,
-			baseList: _base_list
+			enumBase: _enum_base
 		});
-	handle?.verifyStored?.(TSKindId.EnumDeclarationWithoutBody as const, { _attributes, _modifiers, _name, _base_list });
+	handle?.verifyStored?.(TSKindId.EnumDeclarationWithoutBody as const, { _attributes, _modifiers, _name, _enum_base });
 	const node = setSlots(source, TSKindId.EnumDeclarationWithoutBody as const, [
 		{ at: 0, key: '_attributes', value: _attributes },
 		{ at: 1, key: '_modifiers', value: _modifiers },
 		{ at: 2, key: '_name', value: _name },
-		{ at: 3, key: '_base_list', value: _base_list }
+		{ at: 3, key: '_enum_base', value: _enum_base }
 	]);
 	return node as unknown as T.EnumDeclarationWithoutBody.Bound;
 }
@@ -22061,7 +22204,7 @@ function buildEnumDeclarationWithoutBody$set(
 		| ['attributes', Partial<T.EnumDeclarationWithoutBody.Config>]
 		| ['modifiers', Partial<T.EnumDeclarationWithoutBody.Config>]
 		| ['name', Partial<T.EnumDeclarationWithoutBody.Config>]
-		| ['baseList', Partial<T.EnumDeclarationWithoutBody.Config>]
+		| ['enumBase', Partial<T.EnumDeclarationWithoutBody.Config>]
 ): T.EnumDeclarationWithoutBody.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
@@ -22069,7 +22212,7 @@ function buildEnumDeclarationWithoutBody$set(
 			case 'attributes':
 			case 'modifiers':
 			case 'name':
-			case 'baseList':
+			case 'enumBase':
 				return buildEnumDeclarationWithoutBody$patch(source, {
 					...(inputs.config as T.EnumDeclarationWithoutBody.Config),
 					...input
@@ -22118,22 +22261,17 @@ function buildEnumDeclarationWithoutBody$set(
 				_name
 			) as unknown as T.EnumDeclarationWithoutBody.Bound;
 		}
-		case 'baseList': {
+		case 'enumBase': {
 			const config = input;
-			const _base_list = wrapHoisted(
-				config.baseList,
-				(v: readonly never[]) =>
-					v.length === 0 ? undefined : (buildBaseList as unknown as (...items: never[]) => never)(...(v as never[])),
-				TSKindId.BaseList
-			);
+			const _enum_base = wrapHoisted(config.enumBase, (v: never) => buildEnumBase(v), TSKindId.EnumBase);
 			return setSlot(
 				source,
 				TSKindId.EnumDeclarationWithoutBody as const,
 				'enum_declaration_without_body',
 				3,
-				'baseList',
-				'_base_list',
-				_base_list
+				'enumBase',
+				'_enum_base',
+				_enum_base
 			) as unknown as T.EnumDeclarationWithoutBody.Bound;
 		}
 	}
@@ -22170,44 +22308,24 @@ function withEnumDeclarationWithoutBody(node: object, setter: string, args: read
 			return applySetter(args, (value: Admit<T.Identifier>) =>
 				rebuilt(node, handle, () => buildEnumDeclarationWithoutBody$set(node, 'name', { name: value }))
 			);
-		case 'baseList':
+		case 'enumBase':
 			return hoistedWith(
 				node,
-				'baseList',
-				'_base_list',
-				'types',
+				'enumBase',
+				'_enum_base',
+				'type',
 				true,
-				true,
+				false,
 				undefined,
 				handle,
 				args,
 				(args) =>
-					applySetter(args, (...args: unknown[]) =>
-						rebuilt(node, handle, () =>
-							listSlotWith(
-								node,
-								args,
-								{
-									slot: 'baseList',
-									kind: TSKindId.BaseList as const,
-									items: 'types',
-									optional: true,
-									make: buildBaseList
-								},
-								(value?: Admit<NonNullable<T.EnumDeclarationWithoutBody.Config>['baseList']>) =>
-									buildEnumDeclarationWithoutBody$set(node, 'baseList', { baseList: value })
-							)
-						)
+					applySetter(args, (value?: Admit<NonNullable<T.EnumDeclarationWithoutBody.Config>['enumBase']>) =>
+						rebuilt(node, handle, () => buildEnumDeclarationWithoutBody$set(node, 'enumBase', { enumBase: value }))
 					),
 				undefined,
-				(args: readonly never[]) => [
-					((v: readonly never[]) =>
-						v.length === 0 ? undefined : (buildBaseList as unknown as (...items: never[]) => never)(...(v as never[])))(
-						args
-					)
-				],
-				(kind) => kind === TSKindId.BaseList,
-				(kind) => kind === TSKindId.BaseList
+				(args: readonly never[]) => args.map((v) => wrapHoisted(v, (v: never) => buildEnumBase(v), TSKindId.EnumBase)),
+				(kind) => kind === TSKindId.EnumBase
 			);
 	}
 	throw new Error(`enum_declaration_without_body has no $with.${setter}`);
@@ -22340,7 +22458,7 @@ function buildRecordDeclarationClass$patch(
 ): T.RecordDeclarationClass.Bound {
 	currentHandle()?.admit?.(TSKindId.RecordDeclarationClass, [config]);
 	const { _attributes, _modifiers, _class, _name, _type_parameters, _parameters, _base_list, _bounds, _members } =
-		D.buildRecordDeclarationClass$data(config, buildTypeParameterList, buildBaseList);
+		D.buildRecordDeclarationClass$data(config, buildTypeParameterList);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'record_declaration_class', {
@@ -22497,12 +22615,7 @@ function buildRecordDeclarationClass$set(
 		}
 		case 'baseList': {
 			const config = input;
-			const _base_list = wrapHoisted(
-				config.baseList,
-				(v: readonly never[]) =>
-					v.length === 0 ? undefined : (buildBaseList as unknown as (...items: never[]) => never)(...(v as never[])),
-				TSKindId.BaseList
-			);
+			const _base_list = config.baseList;
 			return setSlot(
 				source,
 				TSKindId.RecordDeclarationClass as const,
@@ -22641,43 +22754,8 @@ function withRecordDeclarationClass(node: object, setter: string, args: readonly
 				)
 			);
 		case 'baseList':
-			return hoistedWith(
-				node,
-				'baseList',
-				'_base_list',
-				'types',
-				true,
-				true,
-				undefined,
-				handle,
-				args,
-				(args) =>
-					applySetter(args, (...args: unknown[]) =>
-						rebuilt(node, handle, () =>
-							listSlotWith(
-								node,
-								args,
-								{
-									slot: 'baseList',
-									kind: TSKindId.BaseList as const,
-									items: 'types',
-									optional: true,
-									make: buildBaseList
-								},
-								(value?: Admit<NonNullable<T.RecordDeclarationClass.Config>['baseList']>) =>
-									buildRecordDeclarationClass$set(node, 'baseList', { baseList: value })
-							)
-						)
-					),
-				undefined,
-				(args: readonly never[]) => [
-					((v: readonly never[]) =>
-						v.length === 0 ? undefined : (buildBaseList as unknown as (...items: never[]) => never)(...(v as never[])))(
-						args
-					)
-				],
-				(kind) => kind === TSKindId.BaseList,
-				(kind) => kind === TSKindId.BaseList
+			return applySetter(args, (value?: Admit<T.BaseList>) =>
+				rebuilt(node, handle, () => buildRecordDeclarationClass$set(node, 'baseList', { baseList: value }))
 			);
 		case 'bounds':
 			return applySetter(args, (...values: Admit<T.TypeParameterConstraintsClause[]>) =>
@@ -22715,8 +22793,8 @@ function buildRecordDeclarationStruct$patch(
 	config: T.RecordDeclarationStruct.Config
 ): T.RecordDeclarationStruct.Bound {
 	currentHandle()?.admit?.(TSKindId.RecordDeclarationStruct, [config]);
-	const { _attributes, _modifiers, _name, _type_parameters, _parameters, _base_list, _bounds, _members } =
-		D.buildRecordDeclarationStruct$data(config, buildTypeParameterList, buildBaseList);
+	const { _attributes, _modifiers, _name, _type_parameters, _parameters, _interface_base, _bounds, _members } =
+		D.buildRecordDeclarationStruct$data(config, buildTypeParameterList, buildInterfaceBase);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'record_declaration_struct', {
@@ -22725,7 +22803,7 @@ function buildRecordDeclarationStruct$patch(
 			name: _name,
 			typeParameters: _type_parameters,
 			parameters: _parameters,
-			baseList: _base_list,
+			interfaceBase: _interface_base,
 			bounds: _bounds,
 			members: _members
 		});
@@ -22735,7 +22813,7 @@ function buildRecordDeclarationStruct$patch(
 		_name,
 		_type_parameters,
 		_parameters,
-		_base_list,
+		_interface_base,
 		_bounds,
 		_members
 	});
@@ -22745,7 +22823,7 @@ function buildRecordDeclarationStruct$patch(
 		{ at: 2, key: '_name', value: _name },
 		{ at: 3, key: '_type_parameters', value: _type_parameters },
 		{ at: 4, key: '_parameters', value: _parameters },
-		{ at: 5, key: '_base_list', value: _base_list },
+		{ at: 5, key: '_interface_base', value: _interface_base },
 		{ at: 6, key: '_bounds', value: _bounds },
 		{ at: 7, key: '_members', value: _members }
 	]);
@@ -22759,7 +22837,7 @@ function buildRecordDeclarationStruct$set(
 		| ['name', Partial<T.RecordDeclarationStruct.Config>]
 		| ['typeParameters', Partial<T.RecordDeclarationStruct.Config>]
 		| ['parameters', Partial<T.RecordDeclarationStruct.Config>]
-		| ['baseList', Partial<T.RecordDeclarationStruct.Config>]
+		| ['interfaceBase', Partial<T.RecordDeclarationStruct.Config>]
 		| ['bounds', Partial<T.RecordDeclarationStruct.Config>]
 		| ['members', Partial<T.RecordDeclarationStruct.Config>]
 ): T.RecordDeclarationStruct.Bound {
@@ -22771,7 +22849,7 @@ function buildRecordDeclarationStruct$set(
 			case 'name':
 			case 'typeParameters':
 			case 'parameters':
-			case 'baseList':
+			case 'interfaceBase':
 			case 'bounds':
 			case 'members':
 				return buildRecordDeclarationStruct$patch(source, {
@@ -22853,22 +22931,24 @@ function buildRecordDeclarationStruct$set(
 				_parameters
 			) as unknown as T.RecordDeclarationStruct.Bound;
 		}
-		case 'baseList': {
+		case 'interfaceBase': {
 			const config = input;
-			const _base_list = wrapHoisted(
-				config.baseList,
+			const _interface_base = wrapHoisted(
+				config.interfaceBase,
 				(v: readonly never[]) =>
-					v.length === 0 ? undefined : (buildBaseList as unknown as (...items: never[]) => never)(...(v as never[])),
-				TSKindId.BaseList
+					v.length === 0
+						? undefined
+						: (buildInterfaceBase as unknown as (...items: never[]) => never)(...(v as never[])),
+				TSKindId.InterfaceBase
 			);
 			return setSlot(
 				source,
 				TSKindId.RecordDeclarationStruct as const,
 				'record_declaration_struct',
 				5,
-				'baseList',
-				'_base_list',
-				_base_list
+				'interfaceBase',
+				'_interface_base',
+				_interface_base
 			) as unknown as T.RecordDeclarationStruct.Bound;
 		}
 		case 'bounds': {
@@ -22994,11 +23074,11 @@ function withRecordDeclarationStruct(node: object, setter: string, args: readonl
 					)
 				)
 			);
-		case 'baseList':
+		case 'interfaceBase':
 			return hoistedWith(
 				node,
-				'baseList',
-				'_base_list',
+				'interfaceBase',
+				'_interface_base',
 				'types',
 				true,
 				true,
@@ -23012,26 +23092,26 @@ function withRecordDeclarationStruct(node: object, setter: string, args: readonl
 								node,
 								args,
 								{
-									slot: 'baseList',
-									kind: TSKindId.BaseList as const,
+									slot: 'interfaceBase',
+									kind: TSKindId.InterfaceBase as const,
 									items: 'types',
 									optional: true,
-									make: buildBaseList
+									make: buildInterfaceBase
 								},
-								(value?: Admit<NonNullable<T.RecordDeclarationStruct.Config>['baseList']>) =>
-									buildRecordDeclarationStruct$set(node, 'baseList', { baseList: value })
+								(value?: Admit<NonNullable<T.RecordDeclarationStruct.Config>['interfaceBase']>) =>
+									buildRecordDeclarationStruct$set(node, 'interfaceBase', { interfaceBase: value })
 							)
 						)
 					),
 				undefined,
 				(args: readonly never[]) => [
 					((v: readonly never[]) =>
-						v.length === 0 ? undefined : (buildBaseList as unknown as (...items: never[]) => never)(...(v as never[])))(
-						args
-					)
+						v.length === 0
+							? undefined
+							: (buildInterfaceBase as unknown as (...items: never[]) => never)(...(v as never[])))(args)
 				],
-				(kind) => kind === TSKindId.BaseList,
-				(kind) => kind === TSKindId.BaseList
+				(kind) => kind === TSKindId.InterfaceBase,
+				(kind) => kind === TSKindId.InterfaceBase
 			);
 		case 'bounds':
 			return applySetter(args, (...values: Admit<T.TypeParameterConstraintsClause[]>) =>
@@ -24174,541 +24254,549 @@ export function withNode(node: object, setter: string, args: readonly unknown[])
 			return withCommentArm1(node, setter, args);
 		case 168 /* CommentArm2 */:
 			return withCommentArm2(node, setter, args);
-		case 210 /* IntegerLiteralDecimal */:
+		case 211 /* IntegerLiteralDecimal */:
 			return withIntegerLiteralDecimal(node, setter, args);
-		case 211 /* IntegerLiteralHex */:
+		case 212 /* IntegerLiteralHex */:
 			return withIntegerLiteralHex(node, setter, args);
-		case 212 /* IntegerLiteralBinary */:
+		case 213 /* IntegerLiteralBinary */:
 			return withIntegerLiteralBinary(node, setter, args);
-		case 213 /* RealLiteralPoint */:
+		case 214 /* RealLiteralPoint */:
 			return withRealLiteralPoint(node, setter, args);
-		case 214 /* RealLiteralLeadingPoint */:
+		case 215 /* RealLiteralLeadingPoint */:
 			return withRealLiteralLeadingPoint(node, setter, args);
-		case 215 /* RealLiteralScientific */:
+		case 216 /* RealLiteralScientific */:
 			return withRealLiteralScientific(node, setter, args);
-		case 216 /* RealLiteralSuffixed */:
+		case 217 /* RealLiteralSuffixed */:
 			return withRealLiteralSuffixed(node, setter, args);
-		case 223 /* CharacterLiteralPlain */:
+		case 224 /* CharacterLiteralPlain */:
 			return withCharacterLiteralPlain(node, setter, args);
-		case 224 /* CharacterLiteralEscapedSimple */:
+		case 225 /* CharacterLiteralEscapedSimple */:
 			return withCharacterLiteralEscapedSimple(node, setter, args);
-		case 225 /* CharacterLiteralEscapedHex */:
+		case 226 /* CharacterLiteralEscapedHex */:
 			return withCharacterLiteralEscapedHex(node, setter, args);
-		case 226 /* CharacterLiteralEscapedUnicodeFixed */:
+		case 227 /* CharacterLiteralEscapedUnicodeFixed */:
 			return withCharacterLiteralEscapedUnicodeFixed(node, setter, args);
-		case 227 /* CharacterLiteralEscapedUnicodeWide */:
+		case 228 /* CharacterLiteralEscapedUnicodeWide */:
 			return withCharacterLiteralEscapedUnicodeWide(node, setter, args);
-		case 228 /* EscapeSequenceSimple */:
+		case 229 /* EscapeSequenceSimple */:
 			return withEscapeSequenceSimple(node, setter, args);
-		case 229 /* EscapeSequenceHex */:
+		case 230 /* EscapeSequenceHex */:
 			return withEscapeSequenceHex(node, setter, args);
-		case 230 /* EscapeSequenceUnicodeFixed */:
+		case 231 /* EscapeSequenceUnicodeFixed */:
 			return withEscapeSequenceUnicodeFixed(node, setter, args);
-		case 231 /* EscapeSequenceUnicodeWide */:
+		case 232 /* EscapeSequenceUnicodeWide */:
 			return withEscapeSequenceUnicodeWide(node, setter, args);
-		case 232 /* VerbatimStringLiteralText */:
+		case 233 /* VerbatimStringLiteralText */:
 			return withVerbatimStringLiteralText(node, setter, args);
-		case 233 /* VerbatimStringLiteralBytes */:
+		case 234 /* VerbatimStringLiteralBytes */:
 			return withVerbatimStringLiteralBytes(node, setter, args);
-		case 238 /* InterpolationVerbatimStart */:
+		case 239 /* InterpolationVerbatimStart */:
 			return withInterpolationVerbatimStart(node, setter, args);
-		case 239 /* InterpolationRawStart */:
+		case 240 /* InterpolationRawStart */:
 			return withInterpolationRawStart(node, setter, args);
-		case 240 /* InterpolationStartQuote */:
+		case 241 /* InterpolationStartQuote */:
 			return withInterpolationStartQuote(node, setter, args);
-		case 241 /* InterpolationEndQuote */:
+		case 242 /* InterpolationEndQuote */:
 			return withInterpolationEndQuote(node, setter, args);
-		case 242 /* InterpolationOpenBrace */:
+		case 243 /* InterpolationOpenBrace */:
 			return withInterpolationOpenBrace(node, setter, args);
-		case 243 /* InterpolationCloseBrace */:
+		case 244 /* InterpolationCloseBrace */:
 			return withInterpolationCloseBrace(node, setter, args);
-		case 245 /* RawStringStart */:
+		case 246 /* RawStringStart */:
 			return withRawStringStart(node, setter, args);
-		case 246 /* RawStringEnd */:
+		case 247 /* RawStringEnd */:
 			return withRawStringEnd(node, setter, args);
-		case 256 /* CompilationUnit */:
+		case 257 /* CompilationUnit */:
 			return withCompilationUnit(node, setter, args);
-		case 258 /* GlobalStatement */:
+		case 259 /* GlobalStatement */:
 			return withGlobalStatement(node, setter, args);
-		case 259 /* ExternAliasDirective */:
+		case 260 /* ExternAliasDirective */:
 			return withExternAliasDirective(node, setter, args);
-		case 260 /* UsingDirective */:
+		case 261 /* UsingDirective */:
 			return withUsingDirective(node, setter, args);
-		case 261 /* ListAttribute */:
+		case 262 /* ListAttribute */:
 			return withListAttribute(node, setter, args);
-		case 262 /* Attribute */:
+		case 263 /* Attribute */:
 			return withAttribute(node, setter, args);
-		case 263 /* AttributeArgumentList */:
+		case 264 /* AttributeArgumentList */:
 			return withAttributeArgumentList(node, setter, args);
-		case 267 /* NamespaceDeclaration */:
+		case 268 /* NamespaceDeclaration */:
 			return withNamespaceDeclaration(node, setter, args);
-		case 268 /* FileScopedNamespaceDeclaration */:
+		case 269 /* FileScopedNamespaceDeclaration */:
 			return withFileScopedNamespaceDeclaration(node, setter, args);
-		case 270 /* ClassDeclaration */:
+		case 271 /* ClassDeclaration */:
 			return withClassDeclaration(node, setter, args);
-		case 272 /* StructDeclaration */:
+		case 273 /* StructDeclaration */:
 			return withStructDeclaration(node, setter, args);
-		case 276 /* EnumMemberDeclarationList */:
+		case 277 /* EnumMemberDeclarationList */:
 			return withEnumMemberDeclarationList(node, setter, args);
-		case 277 /* EnumMemberDeclaration */:
+		case 278 /* EnumMemberDeclaration */:
 			return withEnumMemberDeclaration(node, setter, args);
-		case 278 /* InterfaceDeclaration */:
+		case 279 /* InterfaceDeclaration */:
 			return withInterfaceDeclaration(node, setter, args);
-		case 280 /* DelegateDeclaration */:
+		case 281 /* DelegateDeclaration */:
 			return withDelegateDeclaration(node, setter, args);
-		case 285 /* PrimaryConstructorBaseType */:
+		case 286 /* PrimaryConstructorBaseType */:
 			return withPrimaryConstructorBaseType(node, setter, args);
-		case 286 /* TypeParameterList */:
+		case 287 /* TypeParameterList */:
 			return withTypeParameterList(node, setter, args);
-		case 287 /* TypeParameter */:
+		case 288 /* TypeParameter */:
 			return withTypeParameter(node, setter, args);
-		case 288 /* BaseList */:
-			return withBaseList(node, setter, args);
-		case 289 /* TypeParameterConstraintsClause */:
+		case 290 /* TypeParameterConstraintsClause */:
 			return withTypeParameterConstraintsClause(node, setter, args);
-		case 292 /* OperatorDeclaration */:
+		case 293 /* OperatorDeclaration */:
 			return withOperatorDeclaration(node, setter, args);
-		case 293 /* ConversionOperatorDeclaration */:
+		case 294 /* ConversionOperatorDeclaration */:
 			return withConversionOperatorDeclaration(node, setter, args);
-		case 294 /* DeclarationList */:
+		case 295 /* DeclarationList */:
 			return withDeclarationList(node, setter, args);
-		case 296 /* FieldDeclaration */:
+		case 297 /* FieldDeclaration */:
 			return withFieldDeclaration(node, setter, args);
-		case 297 /* ConstructorDeclaration */:
+		case 298 /* ConstructorDeclaration */:
 			return withConstructorDeclaration(node, setter, args);
-		case 299 /* DestructorDeclaration */:
+		case 300 /* DestructorDeclaration */:
 			return withDestructorDeclaration(node, setter, args);
-		case 300 /* MethodDeclaration */:
+		case 301 /* MethodDeclaration */:
 			return withMethodDeclaration(node, setter, args);
-		case 301 /* EventDeclaration */:
+		case 302 /* EventDeclaration */:
 			return withEventDeclaration(node, setter, args);
-		case 302 /* EventFieldDeclaration */:
+		case 303 /* EventFieldDeclaration */:
 			return withEventFieldDeclaration(node, setter, args);
-		case 303 /* AccessorList */:
+		case 304 /* AccessorList */:
 			return withAccessorList(node, setter, args);
-		case 304 /* AccessorDeclaration */:
+		case 305 /* AccessorDeclaration */:
 			return withAccessorDeclaration(node, setter, args);
-		case 305 /* IndexerDeclaration */:
+		case 306 /* IndexerDeclaration */:
 			return withIndexerDeclaration(node, setter, args);
-		case 306 /* BracketedParameterList */:
+		case 307 /* BracketedParameterList */:
 			return withBracketedParameterList(node, setter, args);
-		case 307 /* PropertyDeclaration */:
+		case 308 /* PropertyDeclaration */:
 			return withPropertyDeclaration(node, setter, args);
-		case 308 /* ExplicitInterfaceSpecifier */:
+		case 309 /* ExplicitInterfaceSpecifier */:
 			return withExplicitInterfaceSpecifier(node, setter, args);
-		case 309 /* ParameterList */:
+		case 310 /* ParameterList */:
 			return withParameterList(node, setter, args);
-		case 310 /* Parameter */:
+		case 311 /* Parameter */:
 			return withParameter(node, setter, args);
-		case 311 /* ParameterArray */:
+		case 312 /* ParameterArray */:
 			return withParameterArray(node, setter, args);
-		case 312 /* ConstructorInitializer */:
+		case 313 /* ConstructorInitializer */:
 			return withConstructorInitializer(node, setter, args);
-		case 313 /* ArgumentList */:
+		case 314 /* ArgumentList */:
 			return withArgumentList(node, setter, args);
-		case 314 /* TuplePattern */:
+		case 315 /* TuplePattern */:
 			return withTuplePattern(node, setter, args);
-		case 316 /* Block */:
+		case 317 /* Block */:
 			return withBlock(node, setter, args);
-		case 317 /* ArrowExpressionClause */:
+		case 318 /* ArrowExpressionClause */:
 			return withArrowExpressionClause(node, setter, args);
-		case 319 /* VariableDeclaration */:
+		case 320 /* VariableDeclaration */:
 			return withVariableDeclaration(node, setter, args);
-		case 320 /* UsingVariableDeclaration */:
+		case 321 /* UsingVariableDeclaration */:
 			return withUsingVariableDeclaration(node, setter, args);
-		case 321 /* VariableDeclarator */:
+		case 322 /* VariableDeclarator */:
 			return withVariableDeclarator(node, setter, args);
-		case 322 /* UsingVariableDeclarator */:
+		case 323 /* UsingVariableDeclarator */:
 			return withUsingVariableDeclarator(node, setter, args);
-		case 323 /* BracketedArgumentList */:
+		case 324 /* BracketedArgumentList */:
 			return withBracketedArgumentList(node, setter, args);
-		case 325 /* AliasQualifiedName */:
+		case 326 /* AliasQualifiedName */:
 			return withAliasQualifiedName(node, setter, args);
-		case 327 /* QualifiedName */:
+		case 328 /* QualifiedName */:
 			return withQualifiedName(node, setter, args);
-		case 328 /* GenericName */:
+		case 329 /* GenericName */:
 			return withGenericName(node, setter, args);
-		case 329 /* TypeArgumentList */:
+		case 330 /* TypeArgumentList */:
 			return withTypeArgumentList(node, setter, args);
-		case 332 /* ArrayType */:
+		case 333 /* ArrayType */:
 			return withArrayType(node, setter, args);
-		case 334 /* ArrayRankSpecifier */:
+		case 335 /* ArrayRankSpecifier */:
 			return withArrayRankSpecifier(node, setter, args);
-		case 335 /* NullableType */:
+		case 336 /* NullableType */:
 			return withNullableType(node, setter, args);
-		case 336 /* PointerType */:
+		case 337 /* PointerType */:
 			return withPointerType(node, setter, args);
-		case 338 /* FunctionPointerType */:
+		case 339 /* FunctionPointerType */:
 			return withFunctionPointerType(node, setter, args);
-		case 339 /* CallingConvention */:
+		case 340 /* CallingConvention */:
 			return withCallingConvention(node, setter, args);
-		case 340 /* FunctionPointerParameter */:
+		case 341 /* FunctionPointerParameter */:
 			return withFunctionPointerParameter(node, setter, args);
-		case 342 /* RefType */:
+		case 343 /* RefType */:
 			return withRefType(node, setter, args);
-		case 344 /* ScopedType */:
+		case 345 /* ScopedType */:
 			return withScopedType(node, setter, args);
-		case 346 /* TupleType */:
+		case 347 /* TupleType */:
 			return withTupleType(node, setter, args);
-		case 347 /* TupleElement */:
+		case 348 /* TupleElement */:
 			return withTupleElement(node, setter, args);
-		case 350 /* CheckedStatement */:
+		case 351 /* CheckedStatement */:
 			return withCheckedStatement(node, setter, args);
-		case 352 /* DoStatement */:
+		case 353 /* DoStatement */:
 			return withDoStatement(node, setter, args);
-		case 354 /* ExpressionStatement */:
+		case 355 /* ExpressionStatement */:
 			return withExpressionStatement(node, setter, args);
-		case 355 /* FixedStatement */:
+		case 356 /* FixedStatement */:
 			return withFixedStatement(node, setter, args);
-		case 356 /* ForStatement */:
+		case 357 /* ForStatement */:
 			return withForStatement(node, setter, args);
-		case 358 /* ReturnStatement */:
+		case 359 /* ReturnStatement */:
 			return withReturnStatement(node, setter, args);
-		case 359 /* LockStatement */:
+		case 360 /* LockStatement */:
 			return withLockStatement(node, setter, args);
-		case 362 /* SwitchBody */:
+		case 363 /* SwitchBody */:
 			return withSwitchBody(node, setter, args);
-		case 364 /* ThrowStatement */:
+		case 365 /* ThrowStatement */:
 			return withThrowStatement(node, setter, args);
-		case 365 /* TryStatement */:
+		case 366 /* TryStatement */:
 			return withTryStatement(node, setter, args);
-		case 366 /* CatchClause */:
+		case 367 /* CatchClause */:
 			return withCatchClause(node, setter, args);
-		case 367 /* CatchDeclaration */:
+		case 368 /* CatchDeclaration */:
 			return withCatchDeclaration(node, setter, args);
-		case 368 /* CatchFilterClause */:
+		case 369 /* CatchFilterClause */:
 			return withCatchFilterClause(node, setter, args);
-		case 369 /* FinallyClause */:
+		case 370 /* FinallyClause */:
 			return withFinallyClause(node, setter, args);
-		case 370 /* UnsafeStatement */:
+		case 371 /* UnsafeStatement */:
 			return withUnsafeStatement(node, setter, args);
-		case 371 /* UsingStatement */:
+		case 372 /* UsingStatement */:
 			return withUsingStatement(node, setter, args);
-		case 372 /* ForeachStatement */:
+		case 373 /* ForeachStatement */:
 			return withForeachStatement(node, setter, args);
-		case 375 /* LabeledStatement */:
+		case 376 /* LabeledStatement */:
 			return withLabeledStatement(node, setter, args);
-		case 376 /* IfStatement */:
+		case 377 /* IfStatement */:
 			return withIfStatement(node, setter, args);
-		case 377 /* WhileStatement */:
+		case 378 /* WhileStatement */:
 			return withWhileStatement(node, setter, args);
-		case 378 /* LocalDeclarationStatement */:
+		case 379 /* LocalDeclarationStatement */:
 			return withLocalDeclarationStatement(node, setter, args);
-		case 379 /* LocalFunctionStatement */:
+		case 380 /* LocalFunctionStatement */:
 			return withLocalFunctionStatement(node, setter, args);
-		case 382 /* ParenthesizedPatternWithDesignation */:
+		case 383 /* ParenthesizedPatternWithDesignation */:
 			return withParenthesizedPatternWithDesignation(node, setter, args);
-		case 383 /* ConstantPattern */:
+		case 384 /* ConstantPattern */:
 			return withConstantPattern(node, setter, args);
-		case 384 /* ParenthesizedPattern */:
+		case 385 /* ParenthesizedPattern */:
 			return withParenthesizedPattern(node, setter, args);
-		case 385 /* VarPattern */:
+		case 386 /* VarPattern */:
 			return withVarPattern(node, setter, args);
-		case 386 /* TypePattern */:
+		case 387 /* TypePattern */:
 			return withTypePattern(node, setter, args);
-		case 387 /* ListPattern */:
+		case 388 /* ListPattern */:
 			return withListPattern(node, setter, args);
-		case 388 /* RecursivePattern */:
+		case 389 /* RecursivePattern */:
 			return withRecursivePattern(node, setter, args);
-		case 389 /* PositionalPatternClause */:
+		case 390 /* PositionalPatternClause */:
 			return withPositionalPatternClause(node, setter, args);
-		case 390 /* PropertyPatternClause */:
+		case 391 /* PropertyPatternClause */:
 			return withPropertyPatternClause(node, setter, args);
-		case 391 /* Subpattern */:
+		case 392 /* Subpattern */:
 			return withSubpattern(node, setter, args);
-		case 392 /* RelationalPattern */:
+		case 393 /* RelationalPattern */:
 			return withRelationalPattern(node, setter, args);
-		case 393 /* NegatedPattern */:
+		case 394 /* NegatedPattern */:
 			return withNegatedPattern(node, setter, args);
-		case 394 /* AndPattern */:
+		case 395 /* AndPattern */:
 			return withAndPattern(node, setter, args);
-		case 395 /* OrPattern */:
+		case 396 /* OrPattern */:
 			return withOrPattern(node, setter, args);
-		case 396 /* DeclarationPattern */:
+		case 397 /* DeclarationPattern */:
 			return withDeclarationPattern(node, setter, args);
-		case 397 /* VariableDesignation */:
+		case 398 /* VariableDesignation */:
 			return withVariableDesignation(node, setter, args);
-		case 398 /* ParenthesizedVariableDesignation */:
+		case 399 /* ParenthesizedVariableDesignation */:
 			return withParenthesizedVariableDesignation(node, setter, args);
-		case 403 /* AssignmentExpression */:
+		case 404 /* AssignmentExpression */:
 			return withAssignmentExpression(node, setter, args);
-		case 404 /* BinaryExpression */:
+		case 405 /* BinaryExpression */:
 			return withBinaryExpression(node, setter, args);
-		case 407 /* PointerIndirectionExpression */:
+		case 408 /* PointerIndirectionExpression */:
 			return withPointerIndirectionExpression(node, setter, args);
-		case 408 /* QueryExpression */:
+		case 409 /* QueryExpression */:
 			return withQueryExpression(node, setter, args);
-		case 409 /* FromClause */:
+		case 410 /* FromClause */:
 			return withFromClause(node, setter, args);
-		case 411 /* JoinClause */:
+		case 412 /* JoinClause */:
 			return withJoinClause(node, setter, args);
-		case 414 /* JoinIntoClause */:
+		case 415 /* JoinIntoClause */:
 			return withJoinIntoClause(node, setter, args);
-		case 415 /* LetClause */:
+		case 416 /* LetClause */:
 			return withLetClause(node, setter, args);
-		case 416 /* OrderByClause */:
+		case 417 /* OrderByClause */:
 			return withOrderByClause(node, setter, args);
-		case 417 /* WhereClause */:
+		case 418 /* WhereClause */:
 			return withWhereClause(node, setter, args);
-		case 419 /* GroupClause */:
+		case 420 /* GroupClause */:
 			return withGroupClause(node, setter, args);
-		case 420 /* SelectClause */:
+		case 421 /* SelectClause */:
 			return withSelectClause(node, setter, args);
-		case 421 /* ConditionalExpression */:
+		case 422 /* ConditionalExpression */:
 			return withConditionalExpression(node, setter, args);
-		case 423 /* AsExpression */:
+		case 424 /* AsExpression */:
 			return withAsExpression(node, setter, args);
-		case 424 /* IsExpression */:
+		case 425 /* IsExpression */:
 			return withIsExpression(node, setter, args);
-		case 425 /* CastExpression */:
+		case 426 /* CastExpression */:
 			return withCastExpression(node, setter, args);
-		case 426 /* CheckedExpression */:
+		case 427 /* CheckedExpression */:
 			return withCheckedExpression(node, setter, args);
-		case 427 /* InvocationExpression */:
+		case 428 /* InvocationExpression */:
 			return withInvocationExpression(node, setter, args);
-		case 428 /* SwitchExpression */:
+		case 429 /* SwitchExpression */:
 			return withSwitchExpression(node, setter, args);
-		case 430 /* SwitchExpressionArm */:
+		case 431 /* SwitchExpressionArm */:
 			return withSwitchExpressionArm(node, setter, args);
-		case 431 /* WhenClause */:
+		case 432 /* WhenClause */:
 			return withWhenClause(node, setter, args);
-		case 432 /* AwaitExpression */:
+		case 433 /* AwaitExpression */:
 			return withAwaitExpression(node, setter, args);
-		case 433 /* ThrowExpression */:
+		case 434 /* ThrowExpression */:
 			return withThrowExpression(node, setter, args);
-		case 434 /* ElementAccessExpression */:
+		case 435 /* ElementAccessExpression */:
 			return withElementAccessExpression(node, setter, args);
-		case 439 /* Interpolation */:
+		case 440 /* Interpolation */:
 			return withInterpolation(node, setter, args);
-		case 440 /* InterpolationAlignmentClause */:
+		case 441 /* InterpolationAlignmentClause */:
 			return withInterpolationAlignmentClause(node, setter, args);
-		case 441 /* InterpolationFormatClause */:
+		case 442 /* InterpolationFormatClause */:
 			return withInterpolationFormatClause(node, setter, args);
-		case 442 /* MemberAccessExpression */:
+		case 443 /* MemberAccessExpression */:
 			return withMemberAccessExpression(node, setter, args);
-		case 443 /* MemberBindingExpression */:
+		case 444 /* MemberBindingExpression */:
 			return withMemberBindingExpression(node, setter, args);
-		case 444 /* ObjectCreationExpression */:
+		case 445 /* ObjectCreationExpression */:
 			return withObjectCreationExpression(node, setter, args);
-		case 445 /* ParenthesizedExpression */:
+		case 446 /* ParenthesizedExpression */:
 			return withParenthesizedExpression(node, setter, args);
-		case 446 /* ParenthesizedLvalueExpression */:
+		case 447 /* ParenthesizedLvalueExpression */:
 			return withParenthesizedLvalueExpression(node, setter, args);
-		case 447 /* LambdaExpression */:
+		case 448 /* LambdaExpression */:
 			return withLambdaExpression(node, setter, args);
-		case 450 /* ArrayCreationExpression */:
+		case 451 /* ArrayCreationExpression */:
 			return withArrayCreationExpression(node, setter, args);
-		case 451 /* AnonymousMethodExpression */:
+		case 452 /* AnonymousMethodExpression */:
 			return withAnonymousMethodExpression(node, setter, args);
-		case 452 /* AnonymousObjectCreationExpression */:
+		case 453 /* AnonymousObjectCreationExpression */:
 			return withAnonymousObjectCreationExpression(node, setter, args);
-		case 454 /* ImplicitArrayCreationExpression */:
+		case 455 /* ImplicitArrayCreationExpression */:
 			return withImplicitArrayCreationExpression(node, setter, args);
-		case 455 /* ImplicitObjectCreationExpression */:
+		case 456 /* ImplicitObjectCreationExpression */:
 			return withImplicitObjectCreationExpression(node, setter, args);
-		case 456 /* ImplicitStackallocExpression */:
+		case 457 /* ImplicitStackallocExpression */:
 			return withImplicitStackallocExpression(node, setter, args);
-		case 457 /* CollectionExpression */:
+		case 458 /* CollectionExpression */:
 			return withCollectionExpression(node, setter, args);
-		case 458 /* CollectionElement */:
+		case 459 /* CollectionElement */:
 			return withCollectionElement(node, setter, args);
-		case 459 /* ExpressionElement */:
+		case 460 /* ExpressionElement */:
 			return withExpressionElement(node, setter, args);
-		case 460 /* SpreadElement */:
+		case 461 /* SpreadElement */:
 			return withSpreadElement(node, setter, args);
-		case 461 /* InitializerExpression */:
+		case 462 /* InitializerExpression */:
 			return withInitializerExpression(node, setter, args);
-		case 462 /* DeclarationExpression */:
+		case 463 /* DeclarationExpression */:
 			return withDeclarationExpression(node, setter, args);
-		case 463 /* DefaultExpression */:
+		case 464 /* DefaultExpression */:
 			return withDefaultExpression(node, setter, args);
-		case 464 /* WithExpression */:
+		case 465 /* WithExpression */:
 			return withWithExpression(node, setter, args);
-		case 466 /* WithInitializer */:
+		case 467 /* WithInitializer */:
 			return withWithInitializer(node, setter, args);
-		case 467 /* SizeofExpression */:
+		case 468 /* SizeofExpression */:
 			return withSizeofExpression(node, setter, args);
-		case 468 /* TypeofExpression */:
+		case 469 /* TypeofExpression */:
 			return withTypeofExpression(node, setter, args);
-		case 469 /* MakerefExpression */:
+		case 470 /* MakerefExpression */:
 			return withMakerefExpression(node, setter, args);
-		case 470 /* RefExpression */:
+		case 471 /* RefExpression */:
 			return withRefExpression(node, setter, args);
-		case 471 /* ReftypeExpression */:
+		case 472 /* ReftypeExpression */:
 			return withReftypeExpression(node, setter, args);
-		case 472 /* RefvalueExpression */:
+		case 473 /* RefvalueExpression */:
 			return withRefvalueExpression(node, setter, args);
-		case 473 /* StackallocExpression */:
+		case 474 /* StackallocExpression */:
 			return withStackallocExpression(node, setter, args);
-		case 474 /* RangeExpression */:
+		case 475 /* RangeExpression */:
 			return withRangeExpression(node, setter, args);
-		case 475 /* TupleExpression */:
+		case 476 /* TupleExpression */:
 			return withTupleExpression(node, setter, args);
-		case 480 /* StringLiteral */:
+		case 481 /* StringLiteral */:
 			return withStringLiteral(node, setter, args);
-		case 483 /* RawStringLiteral */:
+		case 484 /* RawStringLiteral */:
 			return withRawStringLiteral(node, setter, args);
-		case 485 /* PreprocIf */:
+		case 486 /* PreprocIf */:
 			return withPreprocIf(node, setter, args);
-		case 486 /* PreprocElse */:
+		case 487 /* PreprocElse */:
 			return withPreprocElse(node, setter, args);
-		case 487 /* PreprocElif */:
+		case 488 /* PreprocElif */:
 			return withPreprocElif(node, setter, args);
-		case 488 /* PreprocIfInTopLevel */:
+		case 489 /* PreprocIfInTopLevel */:
 			return withPreprocIfInTopLevel(node, setter, args);
-		case 489 /* PreprocElseInTopLevel */:
+		case 490 /* PreprocElseInTopLevel */:
 			return withPreprocElseInTopLevel(node, setter, args);
-		case 490 /* PreprocElifInTopLevel */:
+		case 491 /* PreprocElifInTopLevel */:
 			return withPreprocElifInTopLevel(node, setter, args);
-		case 491 /* PreprocIfInExpression */:
+		case 492 /* PreprocIfInExpression */:
 			return withPreprocIfInExpression(node, setter, args);
-		case 492 /* PreprocElseInExpression */:
+		case 493 /* PreprocElseInExpression */:
 			return withPreprocElseInExpression(node, setter, args);
-		case 493 /* PreprocElifInExpression */:
+		case 494 /* PreprocElifInExpression */:
 			return withPreprocElifInExpression(node, setter, args);
-		case 494 /* PreprocIfInEnumMemberDeclaration */:
+		case 495 /* PreprocIfInEnumMemberDeclaration */:
 			return withPreprocIfInEnumMemberDeclaration(node, setter, args);
-		case 495 /* PreprocElseInEnumMemberDeclaration */:
+		case 496 /* PreprocElseInEnumMemberDeclaration */:
 			return withPreprocElseInEnumMemberDeclaration(node, setter, args);
-		case 496 /* PreprocElifInEnumMemberDeclaration */:
+		case 497 /* PreprocElifInEnumMemberDeclaration */:
 			return withPreprocElifInEnumMemberDeclaration(node, setter, args);
-		case 497 /* PreprocIfInAttributeList */:
+		case 498 /* PreprocIfInAttributeList */:
 			return withPreprocIfInAttributeList(node, setter, args);
-		case 498 /* PreprocElseInAttributeList */:
+		case 499 /* PreprocElseInAttributeList */:
 			return withPreprocElseInAttributeList(node, setter, args);
-		case 499 /* PreprocElifInAttributeList */:
+		case 500 /* PreprocElifInAttributeList */:
 			return withPreprocElifInAttributeList(node, setter, args);
-		case 501 /* PreprocParenthesizedExpression */:
+		case 502 /* PreprocParenthesizedExpression */:
 			return withPreprocParenthesizedExpression(node, setter, args);
-		case 502 /* UnaryExpression */:
+		case 503 /* UnaryExpression */:
 			return withUnaryExpression(node, setter, args);
-		case 503 /* PreprocBinaryExpression */:
+		case 504 /* PreprocBinaryExpression */:
 			return withPreprocBinaryExpression(node, setter, args);
-		case 504 /* PreprocRegion */:
+		case 505 /* PreprocRegion */:
 			return withPreprocRegion(node, setter, args);
-		case 505 /* PreprocEndregion */:
+		case 506 /* PreprocEndregion */:
 			return withPreprocEndregion(node, setter, args);
-		case 506 /* PreprocLine */:
+		case 507 /* PreprocLine */:
 			return withPreprocLine(node, setter, args);
-		case 507 /* PreprocPragma */:
+		case 508 /* PreprocPragma */:
 			return withPreprocPragma(node, setter, args);
-		case 508 /* PreprocNullable */:
+		case 509 /* PreprocNullable */:
 			return withPreprocNullable(node, setter, args);
-		case 509 /* PreprocError */:
+		case 510 /* PreprocError */:
 			return withPreprocError(node, setter, args);
-		case 510 /* PreprocWarning */:
+		case 511 /* PreprocWarning */:
 			return withPreprocWarning(node, setter, args);
-		case 511 /* PreprocDefine */:
+		case 512 /* PreprocDefine */:
 			return withPreprocDefine(node, setter, args);
-		case 512 /* PreprocUndef */:
+		case 513 /* PreprocUndef */:
 			return withPreprocUndef(node, setter, args);
-		case 513 /* EnumMemberDeclarationListElements */:
+		case 514 /* EnumMemberDeclarationListElements */:
 			return withEnumMemberDeclarationListElements(node, setter, args);
-		case 515 /* Arguments */:
+		case 516 /* Arguments */:
 			return withArguments(node, setter, args);
-		case 516 /* ListPatternElements */:
+		case 517 /* ListPatternElements */:
 			return withListPatternElements(node, setter, args);
-		case 517 /* Subpatterns */:
+		case 518 /* Subpatterns */:
 			return withSubpatterns(node, setter, args);
-		case 518 /* SwitchExpressionArms */:
+		case 519 /* SwitchExpressionArms */:
 			return withSwitchExpressionArms(node, setter, args);
-		case 519 /* AnonymousObjectMemberDeclarators */:
+		case 520 /* AnonymousObjectMemberDeclarators */:
 			return withAnonymousObjectMemberDeclarators(node, setter, args);
-		case 520 /* CollectionElements */:
+		case 521 /* CollectionElements */:
 			return withCollectionElements(node, setter, args);
-		case 521 /* Expressions */:
+		case 522 /* Expressions */:
 			return withExpressions(node, setter, args);
-		case 522 /* WithInitializers */:
+		case 523 /* WithInitializers */:
 			return withWithInitializers(node, setter, args);
-		case 523 /* PreprocLineArm1 */:
+		case 524 /* PreprocLineArm1 */:
 			return withPreprocLineArm1(node, setter, args);
-		case 524 /* PreprocLineArm2 */:
+		case 525 /* PreprocLineArm2 */:
 			return withPreprocLineArm2(node, setter, args);
-		case 525 /* PreprocPragmaArm1 */:
+		case 526 /* PreprocPragmaArm1 */:
 			return withPreprocPragmaArm1(node, setter, args);
-		case 526 /* PreprocPragmaArm2 */:
+		case 527 /* PreprocPragmaArm2 */:
 			return withPreprocPragmaArm2(node, setter, args);
-		case 527 /* PropertyDeclarationArm */:
+		case 528 /* PropertyDeclarationArm */:
 			return withPropertyDeclarationArm(node, setter, args);
-		case 528 /* CallingConventionArm */:
+		case 529 /* CallingConventionArm */:
 			return withCallingConventionArm(node, setter, args);
-		case 529 /* AnonymousObjectMemberDeclaratorArm */:
+		case 530 /* AnonymousObjectMemberDeclaratorArm */:
 			return withAnonymousObjectMemberDeclaratorArm(node, setter, args);
-		case 537 /* SlicePattern */:
+		case 532 /* StatementExpressionList */:
+			return withStatementExpressionList(node, setter, args);
+		case 533 /* InterfaceBase */:
+			return withInterfaceBase(node, setter, args);
+		case 534 /* EnumBase */:
+			return withEnumBase(node, setter, args);
+		case 542 /* SlicePattern */:
 			return withSlicePattern(node, setter, args);
-		case 540 /* NamedArgument */:
+		case 545 /* NamedArgument */:
 			return withNamedArgument(node, setter, args);
-		case 541 /* ReferenceArgument */:
+		case 546 /* ReferenceArgument */:
 			return withReferenceArgument(node, setter, args);
-		case 542 /* NamedAttributeArgument */:
+		case 547 /* NamedAttributeArgument */:
 			return withNamedAttributeArgument(node, setter, args);
-		case 543 /* PositionalAttributeArgument */:
+		case 548 /* PositionalAttributeArgument */:
 			return withPositionalAttributeArgument(node, setter, args);
-		case 545 /* Modifiers */:
+		case 551 /* Modifiers */:
 			return withModifiers(node, setter, args);
-		case 546 /* QueryContinuation */:
+		case 552 /* QueryContinuation */:
 			return withQueryContinuation(node, setter, args);
-		case 547 /* ForeachVariableDeclaration */:
+		case 553 /* ForeachVariableDeclaration */:
 			return withForeachVariableDeclaration(node, setter, args);
-		case 548 /* UsingDirectiveAlias */:
+		case 554 /* UsingDirectiveAlias */:
 			return withUsingDirectiveAlias(node, setter, args);
-		case 549 /* UsingDirectiveNamespace */:
+		case 555 /* UsingDirectiveNamespace */:
 			return withUsingDirectiveNamespace(node, setter, args);
-		case 551 /* Ordering */:
+		case 557 /* Ordering */:
 			return withOrdering(node, setter, args);
-		case 552 /* SwitchStatementParenthesized */:
+		case 558 /* SwitchStatementParenthesized */:
 			return withSwitchStatementParenthesized(node, setter, args);
-		case 553 /* SwitchStatementTuple */:
+		case 559 /* SwitchStatementTuple */:
 			return withSwitchStatementTuple(node, setter, args);
-		case 554 /* TypeParameterConstraintClass */:
+		case 560 /* TypeParameterConstraintClass */:
 			return withTypeParameterConstraintClass(node, setter, args);
-		case 558 /* TypeParameterConstraintDefault */:
+		case 564 /* TypeParameterConstraintDefault */:
 			return withTypeParameterConstraintDefault(node, setter, args);
-		case 559 /* InterpolatedStringExpressionRegular */:
+		case 565 /* InterpolatedStringExpressionRegular */:
 			return withInterpolatedStringExpressionRegular(node, setter, args);
-		case 560 /* InterpolatedStringExpressionVerbatim */:
+		case 566 /* InterpolatedStringExpressionVerbatim */:
 			return withInterpolatedStringExpressionVerbatim(node, setter, args);
-		case 561 /* InterpolatedStringExpressionRaw */:
+		case 567 /* InterpolatedStringExpressionRaw */:
 			return withInterpolatedStringExpressionRaw(node, setter, args);
-		case 562 /* PostfixUnaryExpressionUpdate */:
+		case 568 /* BaseListClass */:
+			return withBaseListClass(node, setter, args);
+		case 569 /* BaseListInterfaces */:
+			return withBaseListInterfaces(node, setter, args);
+		case 570 /* PostfixUnaryExpressionUpdate */:
 			return withPostfixUnaryExpressionUpdate(node, setter, args);
-		case 563 /* PostfixUnaryExpressionNonNull */:
+		case 571 /* PostfixUnaryExpressionNonNull */:
 			return withPostfixUnaryExpressionNonNull(node, setter, args);
-		case 564 /* PrefixUnaryExpressionOperator */:
+		case 572 /* PrefixUnaryExpressionOperator */:
 			return withPrefixUnaryExpressionOperator(node, setter, args);
-		case 565 /* PrefixUnaryExpressionUpdate */:
+		case 573 /* PrefixUnaryExpressionUpdate */:
 			return withPrefixUnaryExpressionUpdate(node, setter, args);
-		case 566 /* PrefixUnaryExpressionReference */:
+		case 574 /* PrefixUnaryExpressionReference */:
 			return withPrefixUnaryExpressionReference(node, setter, args);
-		case 567 /* AttributeListPlain */:
+		case 575 /* AttributeListPlain */:
 			return withAttributeListPlain(node, setter, args);
-		case 569 /* YieldStatementReturn */:
+		case 577 /* YieldStatementReturn */:
 			return withYieldStatementReturn(node, setter, args);
-		case 572 /* EnumDeclarationWithBody */:
+		case 580 /* EnumDeclarationWithBody */:
 			return withEnumDeclarationWithBody(node, setter, args);
-		case 573 /* EnumDeclarationWithoutBody */:
+		case 581 /* EnumDeclarationWithoutBody */:
 			return withEnumDeclarationWithoutBody(node, setter, args);
-		case 574 /* DeclarationListBodyWithBody */:
+		case 582 /* DeclarationListBodyWithBody */:
 			return withDeclarationListBodyWithBody(node, setter, args);
-		case 576 /* RecordDeclarationClass */:
+		case 584 /* RecordDeclarationClass */:
 			return withRecordDeclarationClass(node, setter, args);
-		case 577 /* RecordDeclarationStruct */:
+		case 585 /* RecordDeclarationStruct */:
 			return withRecordDeclarationStruct(node, setter, args);
-		case 578 /* ConditionalAccessExpressionMember */:
+		case 586 /* ConditionalAccessExpressionMember */:
 			return withConditionalAccessExpressionMember(node, setter, args);
-		case 579 /* ConditionalAccessExpressionSubscript */:
+		case 587 /* ConditionalAccessExpressionSubscript */:
 			return withConditionalAccessExpressionSubscript(node, setter, args);
-		case 580 /* SwitchSectionCase */:
+		case 588 /* SwitchSectionCase */:
 			return withSwitchSectionCase(node, setter, args);
-		case 581 /* SwitchSectionDefault */:
+		case 589 /* SwitchSectionDefault */:
 			return withSwitchSectionDefault(node, setter, args);
-		case 582 /* GotoStatementLabel */:
+		case 590 /* GotoStatementLabel */:
 			return withGotoStatementLabel(node, setter, args);
-		case 583 /* GotoStatementCase */:
+		case 591 /* GotoStatementCase */:
 			return withGotoStatementCase(node, setter, args);
-		case 637 /* ElementBindingExpression */:
+		case 649 /* ElementBindingExpression */:
 			return withElementBindingExpression(node, setter, args);
-		case 638 /* InterpolationQuote */:
+		case 650 /* InterpolationQuote */:
 			return withInterpolationQuote(node, setter, args);
 	}
 	throw new Error(`no builder writes kind ${kind}, so a node of that kind has no $with`);
@@ -24726,13 +24814,13 @@ export function setterTakes(kind: number, setter: string): number | undefined {
 			return setter === 'content' ? 1 : undefined;
 		case 168 /* CommentArm2 */:
 			return setter === 'content' ? 1 : undefined;
-		case 210 /* IntegerLiteralDecimal */:
+		case 211 /* IntegerLiteralDecimal */:
 			return setter === 'content' || setter === 'suffix' ? 1 : undefined;
-		case 211 /* IntegerLiteralHex */:
+		case 212 /* IntegerLiteralHex */:
 			return setter === 'radixPrefix' || setter === 'content' || setter === 'suffix' ? 1 : undefined;
-		case 212 /* IntegerLiteralBinary */:
+		case 213 /* IntegerLiteralBinary */:
 			return setter === 'radixPrefix' || setter === 'content' || setter === 'suffix' ? 1 : undefined;
-		case 213 /* RealLiteralPoint */:
+		case 214 /* RealLiteralPoint */:
 			return setter === 'integer' ||
 				setter === 'fraction' ||
 				setter === 'marker' ||
@@ -24741,7 +24829,7 @@ export function setterTakes(kind: number, setter: string): number | undefined {
 				setter === 'suffix'
 				? 1
 				: undefined;
-		case 214 /* RealLiteralLeadingPoint */:
+		case 215 /* RealLiteralLeadingPoint */:
 			return setter === 'fraction' ||
 				setter === 'marker' ||
 				setter === 'exponentSign' ||
@@ -24749,7 +24837,7 @@ export function setterTakes(kind: number, setter: string): number | undefined {
 				setter === 'suffix'
 				? 1
 				: undefined;
-		case 215 /* RealLiteralScientific */:
+		case 216 /* RealLiteralScientific */:
 			return setter === 'integer' ||
 				setter === 'marker' ||
 				setter === 'exponentSign' ||
@@ -24757,79 +24845,79 @@ export function setterTakes(kind: number, setter: string): number | undefined {
 				setter === 'suffix'
 				? 1
 				: undefined;
-		case 216 /* RealLiteralSuffixed */:
+		case 217 /* RealLiteralSuffixed */:
 			return setter === 'content' || setter === 'suffix' ? 1 : undefined;
-		case 223 /* CharacterLiteralPlain */:
+		case 224 /* CharacterLiteralPlain */:
 			return setter === 'content' ? 1 : undefined;
-		case 224 /* CharacterLiteralEscapedSimple */:
+		case 225 /* CharacterLiteralEscapedSimple */:
 			return setter === 'content' ? 1 : undefined;
-		case 225 /* CharacterLiteralEscapedHex */:
+		case 226 /* CharacterLiteralEscapedHex */:
 			return setter === 'content' ? 1 : undefined;
-		case 226 /* CharacterLiteralEscapedUnicodeFixed */:
+		case 227 /* CharacterLiteralEscapedUnicodeFixed */:
 			return setter === 'content' ? 1 : undefined;
-		case 227 /* CharacterLiteralEscapedUnicodeWide */:
+		case 228 /* CharacterLiteralEscapedUnicodeWide */:
 			return setter === 'content' ? 1 : undefined;
-		case 228 /* EscapeSequenceSimple */:
+		case 229 /* EscapeSequenceSimple */:
 			return setter === 'content' ? 1 : undefined;
-		case 229 /* EscapeSequenceHex */:
+		case 230 /* EscapeSequenceHex */:
 			return setter === 'content' ? 1 : undefined;
-		case 230 /* EscapeSequenceUnicodeFixed */:
+		case 231 /* EscapeSequenceUnicodeFixed */:
 			return setter === 'content' ? 1 : undefined;
-		case 231 /* EscapeSequenceUnicodeWide */:
+		case 232 /* EscapeSequenceUnicodeWide */:
 			return setter === 'content' ? 1 : undefined;
-		case 232 /* VerbatimStringLiteralText */:
+		case 233 /* VerbatimStringLiteralText */:
 			return setter === 'content' ? 1 : undefined;
-		case 233 /* VerbatimStringLiteralBytes */:
+		case 234 /* VerbatimStringLiteralBytes */:
 			return setter === 'content' || setter === 'encoding' ? 1 : undefined;
-		case 238 /* InterpolationVerbatimStart */:
+		case 239 /* InterpolationVerbatimStart */:
 			return setter === 'mark' ? 1 : undefined;
-		case 239 /* InterpolationRawStart */:
+		case 240 /* InterpolationRawStart */:
 			return setter === 'dollars' ? 1 : undefined;
-		case 240 /* InterpolationStartQuote */:
+		case 241 /* InterpolationStartQuote */:
 			return setter === 'quotes' ? 1 : undefined;
-		case 241 /* InterpolationEndQuote */:
+		case 242 /* InterpolationEndQuote */:
 			return setter === 'quotes' ? 1 : undefined;
-		case 242 /* InterpolationOpenBrace */:
+		case 243 /* InterpolationOpenBrace */:
 			return setter === 'braces' ? 1 : undefined;
-		case 243 /* InterpolationCloseBrace */:
+		case 244 /* InterpolationCloseBrace */:
 			return setter === 'whitespace' || setter === 'braces' ? 1 : undefined;
-		case 245 /* RawStringStart */:
+		case 246 /* RawStringStart */:
 			return setter === 'quotes' ? 1 : undefined;
-		case 246 /* RawStringEnd */:
+		case 247 /* RawStringEnd */:
 			return setter === 'quotes' ? 1 : undefined;
-		case 256 /* CompilationUnit */:
+		case 257 /* CompilationUnit */:
 			return setter === 'shebang' ? 1 : undefined;
-		case 258 /* GlobalStatement */:
+		case 259 /* GlobalStatement */:
 			return setter === 'statement' ? 1 : undefined;
-		case 259 /* ExternAliasDirective */:
+		case 260 /* ExternAliasDirective */:
 			return setter === 'module' ? 1 : undefined;
-		case 260 /* UsingDirective */:
+		case 261 /* UsingDirective */:
 			return setter === 'global' || setter === 'static' || setter === 'unsafe' || setter === 'argument' ? 1 : undefined;
-		case 261 /* ListAttribute */:
+		case 262 /* ListAttribute */:
 			return setter === 'target' || setter === 'trailingComma' ? 1 : undefined;
-		case 262 /* Attribute */:
+		case 263 /* Attribute */:
 			return setter === 'path' ? 1 : undefined;
-		case 267 /* NamespaceDeclaration */:
+		case 268 /* NamespaceDeclaration */:
 			return setter === 'name' || setter === 'terminator' ? 1 : undefined;
-		case 268 /* FileScopedNamespaceDeclaration */:
+		case 269 /* FileScopedNamespaceDeclaration */:
 			return setter === 'name' ? 1 : undefined;
-		case 270 /* ClassDeclaration */:
-			return setter === 'name' ? 1 : undefined;
-		case 272 /* StructDeclaration */:
+		case 271 /* ClassDeclaration */:
+			return setter === 'name' || setter === 'baseList' ? 1 : undefined;
+		case 273 /* StructDeclaration */:
 			return setter === 'byRefLike' || setter === 'name' ? 1 : undefined;
-		case 277 /* EnumMemberDeclaration */:
+		case 278 /* EnumMemberDeclaration */:
 			return setter === 'name' || setter === 'value' ? 1 : undefined;
-		case 278 /* InterfaceDeclaration */:
+		case 279 /* InterfaceDeclaration */:
 			return setter === 'name' ? 1 : undefined;
-		case 280 /* DelegateDeclaration */:
+		case 281 /* DelegateDeclaration */:
 			return setter === 'returnType' || setter === 'name' ? 1 : undefined;
-		case 285 /* PrimaryConstructorBaseType */:
-			return setter === 'callee' ? 1 : undefined;
-		case 287 /* TypeParameter */:
+		case 286 /* PrimaryConstructorBaseType */:
+			return setter === 'type' ? 1 : undefined;
+		case 288 /* TypeParameter */:
 			return setter === 'contravariant' || setter === 'covariant' || setter === 'name' ? 1 : undefined;
-		case 289 /* TypeParameterConstraintsClause */:
+		case 290 /* TypeParameterConstraintsClause */:
 			return setter === 'bounded' ? 1 : undefined;
-		case 292 /* OperatorDeclaration */:
+		case 293 /* OperatorDeclaration */:
 			return setter === 'returnType' ||
 				setter === 'explicitInterfaceSpecifier' ||
 				setter === 'checked' ||
@@ -24837,7 +24925,7 @@ export function setterTakes(kind: number, setter: string): number | undefined {
 				setter === 'body'
 				? 1
 				: undefined;
-		case 293 /* ConversionOperatorDeclaration */:
+		case 294 /* ConversionOperatorDeclaration */:
 			return setter === 'operator' ||
 				setter === 'explicitInterfaceSpecifier' ||
 				setter === 'checked' ||
@@ -24845,34 +24933,34 @@ export function setterTakes(kind: number, setter: string): number | undefined {
 				setter === 'body'
 				? 1
 				: undefined;
-		case 296 /* FieldDeclaration */:
+		case 297 /* FieldDeclaration */:
 			return setter === 'variableDeclaration' ? 1 : undefined;
-		case 297 /* ConstructorDeclaration */:
-			return setter === 'name' || setter === 'initializer' || setter === 'body' ? 1 : undefined;
-		case 299 /* DestructorDeclaration */:
+		case 298 /* ConstructorDeclaration */:
+			return setter === 'name' || setter === 'constructorInitializer' || setter === 'body' ? 1 : undefined;
+		case 300 /* DestructorDeclaration */:
 			return setter === 'extern' || setter === 'name' || setter === 'body' ? 1 : undefined;
-		case 300 /* MethodDeclaration */:
+		case 301 /* MethodDeclaration */:
 			return setter === 'returnType' ||
 				setter === 'explicitInterfaceSpecifier' ||
 				setter === 'name' ||
 				setter === 'body'
 				? 1
 				: undefined;
-		case 301 /* EventDeclaration */:
+		case 302 /* EventDeclaration */:
 			return setter === 'type' || setter === 'explicitInterfaceSpecifier' || setter === 'name' ? 1 : undefined;
-		case 302 /* EventFieldDeclaration */:
+		case 303 /* EventFieldDeclaration */:
 			return setter === 'variableDeclaration' ? 1 : undefined;
-		case 304 /* AccessorDeclaration */:
+		case 305 /* AccessorDeclaration */:
 			return setter === 'name' || setter === 'body' ? 1 : undefined;
-		case 305 /* IndexerDeclaration */:
+		case 306 /* IndexerDeclaration */:
 			return setter === 'type' || setter === 'explicitInterfaceSpecifier' || setter === 'value' ? 1 : undefined;
-		case 307 /* PropertyDeclaration */:
+		case 308 /* PropertyDeclaration */:
 			return setter === 'type' || setter === 'explicitInterfaceSpecifier' || setter === 'name' || setter === 'content'
 				? 1
 				: undefined;
-		case 308 /* ExplicitInterfaceSpecifier */:
+		case 309 /* ExplicitInterfaceSpecifier */:
 			return setter === 'name' ? 1 : undefined;
-		case 310 /* Parameter */:
+		case 311 /* Parameter */:
 			return setter === 'extension' ||
 				setter === 'scoped' ||
 				setter === 'mode' ||
@@ -24881,109 +24969,109 @@ export function setterTakes(kind: number, setter: string): number | undefined {
 				setter === 'expression'
 				? 1
 				: undefined;
-		case 311 /* ParameterArray */:
+		case 312 /* ParameterArray */:
 			return setter === 'type' || setter === 'name' ? 1 : undefined;
-		case 312 /* ConstructorInitializer */:
+		case 313 /* ConstructorInitializer */:
 			return setter === 'operator' ? 1 : undefined;
-		case 317 /* ArrowExpressionClause */:
+		case 318 /* ArrowExpressionClause */:
 			return setter === 'expression' ? 1 : undefined;
-		case 319 /* VariableDeclaration */:
+		case 320 /* VariableDeclaration */:
 			return setter === 'type' ? 1 : undefined;
-		case 320 /* UsingVariableDeclaration */:
+		case 321 /* UsingVariableDeclaration */:
 			return setter === 'type' ? 1 : undefined;
-		case 321 /* VariableDeclarator */:
+		case 322 /* VariableDeclarator */:
 			return setter === 'expression' ? 1 : undefined;
-		case 322 /* UsingVariableDeclarator */:
+		case 323 /* UsingVariableDeclarator */:
 			return setter === 'name' || setter === 'expression' ? 1 : undefined;
-		case 325 /* AliasQualifiedName */:
+		case 326 /* AliasQualifiedName */:
 			return setter === 'qualifier' || setter === 'name' ? 1 : undefined;
-		case 327 /* QualifiedName */:
+		case 328 /* QualifiedName */:
 			return setter === 'qualifier' || setter === 'name' ? 1 : undefined;
-		case 328 /* GenericName */:
+		case 329 /* GenericName */:
 			return setter === 'type' ? 1 : undefined;
-		case 332 /* ArrayType */:
+		case 333 /* ArrayType */:
 			return setter === 'element' ? 1 : undefined;
-		case 335 /* NullableType */:
+		case 336 /* NullableType */:
 			return setter === 'type' ? 1 : undefined;
-		case 336 /* PointerType */:
+		case 337 /* PointerType */:
 			return setter === 'type' ? 1 : undefined;
-		case 338 /* FunctionPointerType */:
+		case 339 /* FunctionPointerType */:
 			return setter === 'returnType' ? 1 : undefined;
-		case 340 /* FunctionPointerParameter */:
+		case 341 /* FunctionPointerParameter */:
 			return setter === 'operator' || setter === 'type' ? 1 : undefined;
-		case 342 /* RefType */:
+		case 343 /* RefType */:
 			return setter === 'readonly' || setter === 'type' ? 1 : undefined;
-		case 344 /* ScopedType */:
+		case 345 /* ScopedType */:
 			return setter === 'type' ? 1 : undefined;
-		case 347 /* TupleElement */:
+		case 348 /* TupleElement */:
 			return setter === 'type' || setter === 'name' ? 1 : undefined;
-		case 350 /* CheckedStatement */:
+		case 351 /* CheckedStatement */:
 			return setter === 'operator' ? 1 : undefined;
-		case 352 /* DoStatement */:
+		case 353 /* DoStatement */:
 			return setter === 'body' || setter === 'condition' ? 1 : undefined;
-		case 354 /* ExpressionStatement */:
+		case 355 /* ExpressionStatement */:
 			return setter === 'expressionStatementExpression' ? 1 : undefined;
-		case 355 /* FixedStatement */:
+		case 356 /* FixedStatement */:
 			return setter === 'declaration' || setter === 'statement' ? 1 : undefined;
-		case 356 /* ForStatement */:
+		case 357 /* ForStatement */:
 			return setter === 'initializers' || setter === 'condition' || setter === 'body' ? 1 : undefined;
-		case 358 /* ReturnStatement */:
+		case 359 /* ReturnStatement */:
 			return setter === 'expression' ? 1 : undefined;
-		case 359 /* LockStatement */:
+		case 360 /* LockStatement */:
 			return setter === 'value' || setter === 'statement' ? 1 : undefined;
-		case 364 /* ThrowStatement */:
+		case 365 /* ThrowStatement */:
 			return setter === 'expression' ? 1 : undefined;
-		case 366 /* CatchClause */:
+		case 367 /* CatchClause */:
 			return setter === 'declaration' || setter === 'filter' ? 1 : undefined;
-		case 367 /* CatchDeclaration */:
+		case 368 /* CatchDeclaration */:
 			return setter === 'type' || setter === 'name' ? 1 : undefined;
-		case 368 /* CatchFilterClause */:
+		case 369 /* CatchFilterClause */:
 			return setter === 'expression' ? 1 : undefined;
-		case 371 /* UsingStatement */:
+		case 372 /* UsingStatement */:
 			return setter === 'async' || setter === 'resources' || setter === 'body' ? 1 : undefined;
-		case 372 /* ForeachStatement */:
+		case 373 /* ForeachStatement */:
 			return setter === 'async' || setter === 'target' || setter === 'iterable' || setter === 'body' ? 1 : undefined;
-		case 375 /* LabeledStatement */:
+		case 376 /* LabeledStatement */:
 			return setter === 'label' || setter === 'body' ? 1 : undefined;
-		case 376 /* IfStatement */:
+		case 377 /* IfStatement */:
 			return setter === 'condition' || setter === 'consequence' || setter === 'alternative' ? 1 : undefined;
-		case 377 /* WhileStatement */:
+		case 378 /* WhileStatement */:
 			return setter === 'condition' || setter === 'body' ? 1 : undefined;
-		case 378 /* LocalDeclarationStatement */:
+		case 379 /* LocalDeclarationStatement */:
 			return setter === 'async' || setter === 'disposable' || setter === 'const' || setter === 'variableDeclaration'
 				? 1
 				: undefined;
-		case 379 /* LocalFunctionStatement */:
+		case 380 /* LocalFunctionStatement */:
 			return setter === 'returnType' || setter === 'name' || setter === 'body' ? 1 : undefined;
-		case 382 /* ParenthesizedPatternWithDesignation */:
+		case 383 /* ParenthesizedPatternWithDesignation */:
 			return setter === 'pattern' ? 1 : undefined;
-		case 383 /* ConstantPattern */:
+		case 384 /* ConstantPattern */:
 			return setter === 'expression' ? 1 : undefined;
-		case 384 /* ParenthesizedPattern */:
+		case 385 /* ParenthesizedPattern */:
 			return setter === 'pattern' ? 1 : undefined;
-		case 386 /* TypePattern */:
+		case 387 /* TypePattern */:
 			return setter === 'type' ? 1 : undefined;
-		case 388 /* RecursivePattern */:
+		case 389 /* RecursivePattern */:
 			return setter === 'type' ? 1 : undefined;
-		case 391 /* Subpattern */:
+		case 392 /* Subpattern */:
 			return setter === 'member' || setter === 'pattern' ? 1 : undefined;
-		case 392 /* RelationalPattern */:
+		case 393 /* RelationalPattern */:
 			return setter === 'operator' || setter === 'right' ? 1 : undefined;
-		case 393 /* NegatedPattern */:
+		case 394 /* NegatedPattern */:
 			return setter === 'argument' ? 1 : undefined;
-		case 396 /* DeclarationPattern */:
+		case 397 /* DeclarationPattern */:
 			return setter === 'type' ? 1 : undefined;
-		case 403 /* AssignmentExpression */:
+		case 404 /* AssignmentExpression */:
 			return setter === 'left' || setter === 'operator' || setter === 'right' ? 1 : undefined;
-		case 404 /* BinaryExpression */:
+		case 405 /* BinaryExpression */:
 			return setter === 'left' || setter === 'operator' || setter === 'right' ? 1 : undefined;
-		case 407 /* PointerIndirectionExpression */:
+		case 408 /* PointerIndirectionExpression */:
 			return setter === 'expression' ? 1 : undefined;
-		case 408 /* QueryExpression */:
+		case 409 /* QueryExpression */:
 			return setter === 'body' ? 1 : undefined;
-		case 409 /* FromClause */:
+		case 410 /* FromClause */:
 			return setter === 'type' || setter === 'target' || setter === 'iterable' ? 1 : undefined;
-		case 411 /* JoinClause */:
+		case 412 /* JoinClause */:
 			return setter === 'type' ||
 				setter === 'target' ||
 				setter === 'iterable' ||
@@ -24992,37 +25080,37 @@ export function setterTakes(kind: number, setter: string): number | undefined {
 				setter === 'joinIntoClause'
 				? 1
 				: undefined;
-		case 414 /* JoinIntoClause */:
+		case 415 /* JoinIntoClause */:
 			return setter === 'identifier' ? 1 : undefined;
-		case 415 /* LetClause */:
+		case 416 /* LetClause */:
 			return setter === 'name' || setter === 'value' ? 1 : undefined;
-		case 417 /* WhereClause */:
+		case 418 /* WhereClause */:
 			return setter === 'condition' ? 1 : undefined;
-		case 419 /* GroupClause */:
+		case 420 /* GroupClause */:
 			return setter === 'body' || setter === 'key' ? 1 : undefined;
-		case 420 /* SelectClause */:
+		case 421 /* SelectClause */:
 			return setter === 'expression' ? 1 : undefined;
-		case 421 /* ConditionalExpression */:
+		case 422 /* ConditionalExpression */:
 			return setter === 'condition' || setter === 'consequence' || setter === 'alternative' ? 1 : undefined;
-		case 423 /* AsExpression */:
+		case 424 /* AsExpression */:
 			return setter === 'expression' || setter === 'type' ? 1 : undefined;
-		case 424 /* IsExpression */:
+		case 425 /* IsExpression */:
 			return setter === 'left' || setter === 'right' ? 1 : undefined;
-		case 425 /* CastExpression */:
+		case 426 /* CastExpression */:
 			return setter === 'type' || setter === 'expression' ? 1 : undefined;
-		case 426 /* CheckedExpression */:
+		case 427 /* CheckedExpression */:
 			return setter === 'operator' || setter === 'expression' ? 1 : undefined;
-		case 428 /* SwitchExpression */:
+		case 429 /* SwitchExpression */:
 			return setter === 'value' ? 1 : undefined;
-		case 430 /* SwitchExpressionArm */:
+		case 431 /* SwitchExpressionArm */:
 			return setter === 'pattern' || setter === 'whenClause' || setter === 'value' ? 1 : undefined;
-		case 431 /* WhenClause */:
+		case 432 /* WhenClause */:
 			return setter === 'expression' ? 1 : undefined;
-		case 432 /* AwaitExpression */:
+		case 433 /* AwaitExpression */:
 			return setter === 'expression' ? 1 : undefined;
-		case 433 /* ThrowExpression */:
+		case 434 /* ThrowExpression */:
 			return setter === 'expression' ? 1 : undefined;
-		case 439 /* Interpolation */:
+		case 440 /* Interpolation */:
 			return setter === 'interpolationOpenBrace' ||
 				setter === 'expression' ||
 				setter === 'interpolationAlignmentClause' ||
@@ -25030,154 +25118,154 @@ export function setterTakes(kind: number, setter: string): number | undefined {
 				setter === 'interpolationCloseBrace'
 				? 1
 				: undefined;
-		case 440 /* InterpolationAlignmentClause */:
+		case 441 /* InterpolationAlignmentClause */:
 			return setter === 'expression' ? 1 : undefined;
-		case 441 /* InterpolationFormatClause */:
+		case 442 /* InterpolationFormatClause */:
 			return setter === 'elements' ? 1 : undefined;
-		case 442 /* MemberAccessExpression */:
+		case 443 /* MemberAccessExpression */:
 			return setter === 'operator' || setter === 'property' ? 1 : undefined;
-		case 443 /* MemberBindingExpression */:
+		case 444 /* MemberBindingExpression */:
 			return setter === 'name' ? 1 : undefined;
-		case 444 /* ObjectCreationExpression */:
+		case 445 /* ObjectCreationExpression */:
 			return setter === 'callee' ? 1 : undefined;
-		case 445 /* ParenthesizedExpression */:
+		case 446 /* ParenthesizedExpression */:
 			return setter === 'expression' ? 1 : undefined;
-		case 446 /* ParenthesizedLvalueExpression */:
+		case 447 /* ParenthesizedLvalueExpression */:
 			return setter === 'lvalueExpression' ? 1 : undefined;
-		case 447 /* LambdaExpression */:
+		case 448 /* LambdaExpression */:
 			return setter === 'static' || setter === 'async' || setter === 'returnType' || setter === 'body' ? 1 : undefined;
-		case 450 /* ArrayCreationExpression */:
+		case 451 /* ArrayCreationExpression */:
 			return setter === 'type' ? 1 : undefined;
-		case 451 /* AnonymousMethodExpression */:
+		case 452 /* AnonymousMethodExpression */:
 			return setter === 'static' || setter === 'async' ? 1 : undefined;
-		case 458 /* CollectionElement */:
+		case 459 /* CollectionElement */:
 			return setter === 'content' ? 1 : undefined;
-		case 459 /* ExpressionElement */:
+		case 460 /* ExpressionElement */:
 			return setter === 'expression' ? 1 : undefined;
-		case 460 /* SpreadElement */:
+		case 461 /* SpreadElement */:
 			return setter === 'expression' ? 1 : undefined;
-		case 462 /* DeclarationExpression */:
+		case 463 /* DeclarationExpression */:
 			return setter === 'type' || setter === 'name' ? 1 : undefined;
-		case 463 /* DefaultExpression */:
+		case 464 /* DefaultExpression */:
 			return setter === 'type' ? 1 : undefined;
-		case 464 /* WithExpression */:
+		case 465 /* WithExpression */:
 			return setter === 'object' ? 1 : undefined;
-		case 466 /* WithInitializer */:
+		case 467 /* WithInitializer */:
 			return setter === 'name' || setter === 'value' ? 1 : undefined;
-		case 467 /* SizeofExpression */:
+		case 468 /* SizeofExpression */:
 			return setter === 'argument' ? 1 : undefined;
-		case 468 /* TypeofExpression */:
+		case 469 /* TypeofExpression */:
 			return setter === 'type' ? 1 : undefined;
-		case 469 /* MakerefExpression */:
+		case 470 /* MakerefExpression */:
 			return setter === 'expression' ? 1 : undefined;
-		case 470 /* RefExpression */:
+		case 471 /* RefExpression */:
 			return setter === 'argument' ? 1 : undefined;
-		case 471 /* ReftypeExpression */:
+		case 472 /* ReftypeExpression */:
 			return setter === 'expression' ? 1 : undefined;
-		case 472 /* RefvalueExpression */:
+		case 473 /* RefvalueExpression */:
 			return setter === 'value' || setter === 'type' ? 1 : undefined;
-		case 473 /* StackallocExpression */:
+		case 474 /* StackallocExpression */:
 			return setter === 'type' ? 1 : undefined;
-		case 474 /* RangeExpression */:
+		case 475 /* RangeExpression */:
 			return setter === 'start' || setter === 'end' ? 1 : undefined;
-		case 480 /* StringLiteral */:
+		case 481 /* StringLiteral */:
 			return setter === 'stringLiteralEncoding' ? 1 : undefined;
-		case 483 /* RawStringLiteral */:
+		case 484 /* RawStringLiteral */:
 			return setter === 'rawStringStart' ||
 				setter === 'rawStringContent' ||
 				setter === 'rawStringEnd' ||
 				setter === 'rawStringLiteralText'
 				? 1
 				: undefined;
-		case 485 /* PreprocIf */:
+		case 486 /* PreprocIf */:
 			return setter === 'condition' || setter === 'preprocIfText2' || setter === 'alternative' ? 1 : undefined;
-		case 487 /* PreprocElif */:
+		case 488 /* PreprocElif */:
 			return setter === 'condition' || setter === 'preprocIfText2' || setter === 'alternative' ? 1 : undefined;
-		case 488 /* PreprocIfInTopLevel */:
+		case 489 /* PreprocIfInTopLevel */:
 			return setter === 'condition' || setter === 'preprocIfText2' || setter === 'alternative' ? 1 : undefined;
-		case 490 /* PreprocElifInTopLevel */:
+		case 491 /* PreprocElifInTopLevel */:
 			return setter === 'condition' || setter === 'preprocIfText2' || setter === 'alternative' ? 1 : undefined;
-		case 491 /* PreprocIfInExpression */:
+		case 492 /* PreprocIfInExpression */:
 			return setter === 'condition' ||
 				setter === 'preprocIfText2' ||
 				setter === 'expression' ||
 				setter === 'alternative'
 				? 1
 				: undefined;
-		case 492 /* PreprocElseInExpression */:
+		case 493 /* PreprocElseInExpression */:
 			return setter === 'expression' ? 1 : undefined;
-		case 493 /* PreprocElifInExpression */:
+		case 494 /* PreprocElifInExpression */:
 			return setter === 'condition' ||
 				setter === 'preprocIfText2' ||
 				setter === 'expression' ||
 				setter === 'alternative'
 				? 1
 				: undefined;
-		case 494 /* PreprocIfInEnumMemberDeclaration */:
+		case 495 /* PreprocIfInEnumMemberDeclaration */:
 			return setter === 'condition' ||
 				setter === 'preprocIfText2' ||
 				setter === 'enumMemberDeclaration' ||
 				setter === 'alternative'
 				? 1
 				: undefined;
-		case 495 /* PreprocElseInEnumMemberDeclaration */:
+		case 496 /* PreprocElseInEnumMemberDeclaration */:
 			return setter === 'enumMemberDeclaration' ? 1 : undefined;
-		case 496 /* PreprocElifInEnumMemberDeclaration */:
+		case 497 /* PreprocElifInEnumMemberDeclaration */:
 			return setter === 'condition' ||
 				setter === 'preprocIfText2' ||
 				setter === 'enumMemberDeclaration' ||
 				setter === 'alternative'
 				? 1
 				: undefined;
-		case 497 /* PreprocIfInAttributeList */:
+		case 498 /* PreprocIfInAttributeList */:
 			return setter === 'condition' || setter === 'preprocIfText2' || setter === 'alternative' ? 1 : undefined;
-		case 499 /* PreprocElifInAttributeList */:
+		case 500 /* PreprocElifInAttributeList */:
 			return setter === 'condition' || setter === 'preprocIfText2' || setter === 'alternative' ? 1 : undefined;
-		case 501 /* PreprocParenthesizedExpression */:
+		case 502 /* PreprocParenthesizedExpression */:
 			return setter === 'preprocExpression' ? 1 : undefined;
-		case 502 /* UnaryExpression */:
+		case 503 /* UnaryExpression */:
 			return setter === 'argument' ? 1 : undefined;
-		case 503 /* PreprocBinaryExpression */:
+		case 504 /* PreprocBinaryExpression */:
 			return setter === 'left' || setter === 'operator' || setter === 'right' ? 1 : undefined;
-		case 504 /* PreprocRegion */:
+		case 505 /* PreprocRegion */:
 			return setter === 'content' || setter === 'preprocIfText2' ? 1 : undefined;
-		case 505 /* PreprocEndregion */:
+		case 506 /* PreprocEndregion */:
 			return setter === 'content' || setter === 'preprocIfText2' ? 1 : undefined;
-		case 506 /* PreprocLine */:
+		case 507 /* PreprocLine */:
 			return setter === 'content' || setter === 'preprocIfText2' ? 1 : undefined;
-		case 507 /* PreprocPragma */:
+		case 508 /* PreprocPragma */:
 			return setter === 'content' || setter === 'preprocIfText2' ? 1 : undefined;
-		case 508 /* PreprocNullable */:
+		case 509 /* PreprocNullable */:
 			return setter === 'setting' || setter === 'target' || setter === 'preprocIfText2' ? 1 : undefined;
-		case 509 /* PreprocError */:
+		case 510 /* PreprocError */:
 			return setter === 'preprocArg' || setter === 'preprocIfText2' ? 1 : undefined;
-		case 510 /* PreprocWarning */:
+		case 511 /* PreprocWarning */:
 			return setter === 'preprocArg' || setter === 'preprocIfText2' ? 1 : undefined;
-		case 511 /* PreprocDefine */:
+		case 512 /* PreprocDefine */:
 			return setter === 'preprocArg' || setter === 'preprocIfText2' ? 1 : undefined;
-		case 512 /* PreprocUndef */:
+		case 513 /* PreprocUndef */:
 			return setter === 'preprocArg' || setter === 'preprocIfText2' ? 1 : undefined;
-		case 513 /* EnumMemberDeclarationListElements */:
+		case 514 /* EnumMemberDeclarationListElements */:
 			return setter === 'delimiter' ? 1 : undefined;
-		case 515 /* Arguments */:
+		case 516 /* Arguments */:
 			return setter === 'delimiter' ? 1 : undefined;
-		case 516 /* ListPatternElements */:
+		case 517 /* ListPatternElements */:
 			return setter === 'delimiter' ? 1 : undefined;
-		case 517 /* Subpatterns */:
+		case 518 /* Subpatterns */:
 			return setter === 'delimiter' ? 1 : undefined;
-		case 518 /* SwitchExpressionArms */:
+		case 519 /* SwitchExpressionArms */:
 			return setter === 'delimiter' ? 1 : undefined;
-		case 519 /* AnonymousObjectMemberDeclarators */:
+		case 520 /* AnonymousObjectMemberDeclarators */:
 			return setter === 'delimiter' ? 1 : undefined;
-		case 520 /* CollectionElements */:
+		case 521 /* CollectionElements */:
 			return setter === 'delimiter' ? 1 : undefined;
-		case 521 /* Expressions */:
+		case 522 /* Expressions */:
 			return setter === 'delimiter' ? 1 : undefined;
-		case 522 /* WithInitializers */:
+		case 523 /* WithInitializers */:
 			return setter === 'delimiter' ? 1 : undefined;
-		case 523 /* PreprocLineArm1 */:
+		case 524 /* PreprocLineArm1 */:
 			return setter === 'integerLiteral' || setter === 'stringLiteral' ? 1 : undefined;
-		case 524 /* PreprocLineArm2 */:
+		case 525 /* PreprocLineArm2 */:
 			return setter === 'startLine' ||
 				setter === 'startCharacter' ||
 				setter === 'endLine' ||
@@ -25186,77 +25274,81 @@ export function setterTakes(kind: number, setter: string): number | undefined {
 				setter === 'stringLiteral'
 				? 1
 				: undefined;
-		case 525 /* PreprocPragmaArm1 */:
+		case 526 /* PreprocPragmaArm1 */:
 			return setter === 'operator' ? 1 : undefined;
-		case 526 /* PreprocPragmaArm2 */:
+		case 527 /* PreprocPragmaArm2 */:
 			return setter === 'fileName' || setter === 'guid' || setter === 'checksum' ? 1 : undefined;
-		case 527 /* PropertyDeclarationArm */:
+		case 528 /* PropertyDeclarationArm */:
 			return setter === 'value' ? 1 : undefined;
-		case 529 /* AnonymousObjectMemberDeclaratorArm */:
+		case 530 /* AnonymousObjectMemberDeclaratorArm */:
 			return setter === 'key' || setter === 'value' ? 1 : undefined;
-		case 537 /* SlicePattern */:
-			return setter === 'pattern' ? 1 : undefined;
-		case 540 /* NamedArgument */:
-			return setter === 'parameter' || setter === 'value' ? 1 : undefined;
-		case 541 /* ReferenceArgument */:
-			return setter === 'mode' || setter === 'value' ? 1 : undefined;
-		case 542 /* NamedAttributeArgument */:
-			return setter === 'parameter' || setter === 'value' ? 1 : undefined;
-		case 543 /* PositionalAttributeArgument */:
-			return setter === 'parameter' || setter === 'value' ? 1 : undefined;
-		case 546 /* QueryContinuation */:
-			return setter === 'target' || setter === 'body' ? 1 : undefined;
-		case 547 /* ForeachVariableDeclaration */:
+		case 534 /* EnumBase */:
 			return setter === 'type' ? 1 : undefined;
-		case 548 /* UsingDirectiveAlias */:
+		case 542 /* SlicePattern */:
+			return setter === 'pattern' ? 1 : undefined;
+		case 545 /* NamedArgument */:
+			return setter === 'parameter' || setter === 'value' ? 1 : undefined;
+		case 546 /* ReferenceArgument */:
+			return setter === 'mode' || setter === 'value' ? 1 : undefined;
+		case 547 /* NamedAttributeArgument */:
+			return setter === 'parameter' || setter === 'value' ? 1 : undefined;
+		case 548 /* PositionalAttributeArgument */:
+			return setter === 'parameter' || setter === 'value' ? 1 : undefined;
+		case 552 /* QueryContinuation */:
+			return setter === 'target' || setter === 'body' ? 1 : undefined;
+		case 553 /* ForeachVariableDeclaration */:
+			return setter === 'type' ? 1 : undefined;
+		case 554 /* UsingDirectiveAlias */:
 			return setter === 'name' || setter === 'path' ? 1 : undefined;
-		case 549 /* UsingDirectiveNamespace */:
+		case 555 /* UsingDirectiveNamespace */:
 			return setter === 'path' ? 1 : undefined;
-		case 551 /* Ordering */:
+		case 557 /* Ordering */:
 			return setter === 'expression' ? 1 : undefined;
-		case 552 /* SwitchStatementParenthesized */:
+		case 558 /* SwitchStatementParenthesized */:
 			return setter === 'value' ? 1 : undefined;
-		case 554 /* TypeParameterConstraintClass */:
+		case 560 /* TypeParameterConstraintClass */:
 			return setter === 'nullable' ? 1 : undefined;
-		case 558 /* TypeParameterConstraintDefault */:
+		case 564 /* TypeParameterConstraintDefault */:
 			return setter === 'content' ? 1 : undefined;
-		case 560 /* InterpolatedStringExpressionVerbatim */:
+		case 566 /* InterpolatedStringExpressionVerbatim */:
 			return setter === 'interpolationVerbatimStart' ? 1 : undefined;
-		case 561 /* InterpolatedStringExpressionRaw */:
+		case 567 /* InterpolatedStringExpressionRaw */:
 			return setter === 'interpolationRawStart' ||
 				setter === 'interpolationStartQuote' ||
 				setter === 'interpolationEndQuote'
 				? 1
 				: undefined;
-		case 564 /* PrefixUnaryExpressionOperator */:
+		case 568 /* BaseListClass */:
+			return setter === 'extends' ? 1 : undefined;
+		case 572 /* PrefixUnaryExpressionOperator */:
 			return setter === 'argument' ? 1 : undefined;
-		case 565 /* PrefixUnaryExpressionUpdate */:
+		case 573 /* PrefixUnaryExpressionUpdate */:
 			return setter === 'argument' ? 1 : undefined;
-		case 566 /* PrefixUnaryExpressionReference */:
+		case 574 /* PrefixUnaryExpressionReference */:
 			return setter === 'argument' ? 1 : undefined;
-		case 567 /* AttributeListPlain */:
+		case 575 /* AttributeListPlain */:
 			return setter === 'trailingComma' ? 1 : undefined;
-		case 569 /* YieldStatementReturn */:
+		case 577 /* YieldStatementReturn */:
 			return setter === 'expression' ? 1 : undefined;
-		case 572 /* EnumDeclarationWithBody */:
-			return setter === 'name' || setter === 'terminator' ? 1 : undefined;
-		case 573 /* EnumDeclarationWithoutBody */:
-			return setter === 'name' ? 1 : undefined;
-		case 574 /* DeclarationListBodyWithBody */:
+		case 580 /* EnumDeclarationWithBody */:
+			return setter === 'name' || setter === 'enumBase' || setter === 'terminator' ? 1 : undefined;
+		case 581 /* EnumDeclarationWithoutBody */:
+			return setter === 'name' || setter === 'enumBase' ? 1 : undefined;
+		case 582 /* DeclarationListBodyWithBody */:
 			return setter === 'terminator' ? 1 : undefined;
-		case 576 /* RecordDeclarationClass */:
-			return setter === 'class' || setter === 'name' ? 1 : undefined;
-		case 577 /* RecordDeclarationStruct */:
+		case 584 /* RecordDeclarationClass */:
+			return setter === 'class' || setter === 'name' || setter === 'baseList' ? 1 : undefined;
+		case 585 /* RecordDeclarationStruct */:
 			return setter === 'name' ? 1 : undefined;
-		case 578 /* ConditionalAccessExpressionMember */:
+		case 586 /* ConditionalAccessExpressionMember */:
 			return setter === 'memberBindingExpression' ? 1 : undefined;
-		case 580 /* SwitchSectionCase */:
+		case 588 /* SwitchSectionCase */:
 			return setter === 'pattern' || setter === 'whenClause' ? 1 : undefined;
-		case 582 /* GotoStatementLabel */:
+		case 590 /* GotoStatementLabel */:
 			return setter === 'label' ? 1 : undefined;
-		case 583 /* GotoStatementCase */:
+		case 591 /* GotoStatementCase */:
 			return setter === 'expression' ? 1 : undefined;
-		case 638 /* InterpolationQuote */:
+		case 650 /* InterpolationQuote */:
 			return setter === 'content' ? 1 : undefined;
 	}
 	return undefined;

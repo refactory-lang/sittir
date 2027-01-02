@@ -310,7 +310,8 @@ export function diagnoseRuleCauses(input: RuleCausesInput): GrammarDiagnostic[] 
 		for (const diagnostic of diagnostics) if (diagnostic !== undefined) out.push(diagnostic);
 	}
 	for (const name of raw.undeclaredReserved ?? []) {
-		if (restatesUpstreamSet(authored.reserved.get(name), upstream.reserved.get(name))) continue;
+		const words = authored.reserved.get(name);
+		if (restatesUpstreamSet(words, upstream.reserved.get(name)) || (name !== GLOBAL_WORDSET && sameWords(words, authored.reserved.get(GLOBAL_WORDSET)))) continue;
 		out.push(
 			blocking(
 				grammar,
@@ -353,8 +354,11 @@ export function diagnoseRuleCauses(input: RuleCausesInput): GrammarDiagnostic[] 
 
 function restatesUpstreamSet(authored: ReadonlySet<string> | undefined, upstream: ReadonlySet<string> | undefined): boolean {
 	const words = authored ?? new Set<string>();
-	if (upstream === undefined) return words.size === 0;
-	return words.size === upstream.size && [...words].every((word) => upstream.has(word));
+	return upstream === undefined ? words.size === 0 : sameWords(words, upstream);
+}
+
+function sameWords(words: ReadonlySet<string> | undefined, others: ReadonlySet<string> | undefined): boolean {
+	return words !== undefined && others !== undefined && words.size === others.size && [...words].every((word) => others.has(word));
 }
 
 function judgeVocabulary(grammar: string, name: string, enriched: StageDiagnosis): GrammarDiagnostic | undefined {

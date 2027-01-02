@@ -1564,6 +1564,11 @@ describe("keptKinds over a supertype the slot holds", () => {
 		expect(routes.slots.get('suite_holder_x')?.find((m) => m.name === 'body')).toEqual(expect.objectContaining({ route: 'slot', slot: expect.objectContaining({ kinds: ['_suite_x'] }) }));
 	});
 
+	it('leaves out an unclaimed grammar slot when deeper claims read every form it holds', async () => {
+		const routes = resolveRoutes(await grammar('(suite_holder_x) @expression.tuple\n(suite_holder_x body: (suite_blk_x statements: (_) @statements))\n(suite_holder_x body: (suite_inl_x items: (_) @elements))'));
+		expect(routes.slots.get('suite_holder_x')?.map((m) => m.name).sort()).toEqual(['elements', 'statements']);
+	});
+
 	it('leaves out a supertype slot whose one kind the claim itself names and a deeper capture passes through', async () => {
 		const held = 'body: (suite_blk_x statements: (_) @statements)';
 		const routes = resolveRoutes(await grammar(`(suite_holder_x) @expression.collection\n(suite_holder_x ${held}) @expression.tuple`));

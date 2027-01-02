@@ -84,6 +84,7 @@ import {
 	_leafRe_buildIdentifier,
 	_leafRe_buildPreprocIfText2,
 	_leafRe_buildPreprocArg,
+	_leafRe_buildInterfaceIdentifier,
 	_leafRe_buildStringContent,
 	_leafRe_buildRawStringContent,
 	_leafRe_buildRealLiteralPoint,
@@ -154,6 +155,7 @@ export {
 	_leafRe_buildIdentifier,
 	_leafRe_buildPreprocIfText2,
 	_leafRe_buildPreprocArg,
+	_leafRe_buildInterfaceIdentifier,
 	_leafRe_buildStringContent,
 	_leafRe_buildRawStringContent,
 	_leafRe_buildRealLiteralPoint,
@@ -748,7 +750,7 @@ export function buildClassDeclaration<
 export function buildClassDeclaration(config: T.ClassDeclaration.Config): T.ClassDeclaration.Bound {
 	currentHandle()?.admit?.(TSKindId.ClassDeclaration, [config]);
 	const { _attributes, _modifiers, _name, _type_parameters, _parameters, _base_list, _bounds, _members } =
-		D.buildClassDeclaration$data(config, buildTypeParameterList, buildBaseList);
+		D.buildClassDeclaration$data(config, buildTypeParameterList);
 	const handle = currentHandle();
 	const start = startOf(handle);
 	return objectClassDeclaration$view(
@@ -798,13 +800,7 @@ function objectClassDeclaration$parameters(this: Held): unknown {
 	return objectSlot(this, '_parameters', viewNode);
 }
 function objectClassDeclaration$baseList(this: Held): unknown {
-	return hoistRead(
-		objectSlot(this, '_base_list', viewNode),
-		function (this: Held): unknown {
-			return storedSlotRead(this, 'types', '_type', true, viewNode);
-		},
-		true
-	);
+	return objectSlot(this, '_base_list', viewNode);
 }
 function objectClassDeclaration$bounds(this: Held): unknown {
 	return objectSlots(this, '_bounds', viewNode);
@@ -864,7 +860,7 @@ export function buildStructDeclaration<
 	NameSlot extends T.StructDeclaration.Config['name'],
 	TypeParametersSlot extends T.StructDeclaration.Config['typeParameters'],
 	ParametersSlot extends T.StructDeclaration.Config['parameters'],
-	BaseListSlot extends T.StructDeclaration.Config['baseList'],
+	InterfaceBaseSlot extends T.StructDeclaration.Config['interfaceBase'],
 	BoundsSlot extends T.StructDeclaration.Config['bounds'],
 	MembersSlot extends T.StructDeclaration.Config['members']
 >(
@@ -876,7 +872,7 @@ export function buildStructDeclaration<
 			name: NameSlot;
 			typeParameters: TypeParametersSlot;
 			parameters: ParametersSlot;
-			baseList: BaseListSlot;
+			interfaceBase: InterfaceBaseSlot;
 			bounds: BoundsSlot;
 			members: MembersSlot;
 		},
@@ -885,8 +881,17 @@ export function buildStructDeclaration<
 ): T.StructDeclaration.Bound;
 export function buildStructDeclaration(config: T.StructDeclaration.Config): T.StructDeclaration.Bound {
 	currentHandle()?.admit?.(TSKindId.StructDeclaration, [config]);
-	const { _attributes, _modifiers, _by_ref_like, _name, _type_parameters, _parameters, _base_list, _bounds, _members } =
-		D.buildStructDeclaration$data(config, buildTypeParameterList, buildBaseList);
+	const {
+		_attributes,
+		_modifiers,
+		_by_ref_like,
+		_name,
+		_type_parameters,
+		_parameters,
+		_interface_base,
+		_bounds,
+		_members
+	} = D.buildStructDeclaration$data(config, buildTypeParameterList, buildInterfaceBase);
 	const handle = currentHandle();
 	const start = startOf(handle);
 	return objectStructDeclaration$view(
@@ -905,7 +910,14 @@ export function buildStructDeclaration(config: T.StructDeclaration.Config): T.St
 				_type_parameters
 			),
 			_parameters: placeSlot(handle, 'struct_declaration', 'parameters', start, '_parameters', _parameters),
-			_base_list: placeSlot(handle, 'struct_declaration', 'baseList', start, '_base_list', _base_list),
+			_interface_base: placeSlot(
+				handle,
+				'struct_declaration',
+				'interfaceBase',
+				start,
+				'_interface_base',
+				_interface_base
+			),
 			_bounds: placeSlot(handle, 'struct_declaration', 'bounds', start, '_bounds', _bounds),
 			_members: placeSlot(handle, 'struct_declaration', 'members', start, '_members', _members),
 			$_layout: undefined
@@ -939,11 +951,11 @@ function objectStructDeclaration$typeParameters(this: Held): unknown {
 function objectStructDeclaration$parameters(this: Held): unknown {
 	return objectSlot(this, '_parameters', viewNode);
 }
-function objectStructDeclaration$baseList(this: Held): unknown {
+function objectStructDeclaration$interfaceBase(this: Held): unknown {
 	return hoistRead(
-		objectSlot(this, '_base_list', viewNode),
+		objectSlot(this, '_interface_base', viewNode),
 		function (this: Held): unknown {
-			return storedSlotRead(this, 'types', '_type', true, viewNode);
+			return storedSlotRead(this, 'types', '_types', true, viewNode);
 		},
 		true
 	);
@@ -969,7 +981,7 @@ function objectStructDeclaration$view(
 		name: objectStructDeclaration$name,
 		typeParameters: objectStructDeclaration$typeParameters,
 		parameters: objectStructDeclaration$parameters,
-		baseList: objectStructDeclaration$baseList,
+		interfaceBase: objectStructDeclaration$interfaceBase,
 		bounds: objectStructDeclaration$bounds,
 		members: objectStructDeclaration$members,
 		$render: objectRender,
@@ -992,7 +1004,7 @@ function objectStructDeclaration$view(
 		name: $with$name,
 		typeParameters: $with$typeParameters,
 		parameters: $with$parameters,
-		baseList: $with$baseList,
+		interfaceBase: $with$interfaceBase,
 		bounds: $with$bounds,
 		members: $with$members,
 		[RECEIVER]: node
@@ -1236,7 +1248,7 @@ export function buildInterfaceDeclaration<
 	ModifiersSlot extends T.InterfaceDeclaration.Config['modifiers'],
 	NameSlot extends T.InterfaceDeclaration.Config['name'],
 	TypeParametersSlot extends T.InterfaceDeclaration.Config['typeParameters'],
-	BaseListSlot extends T.InterfaceDeclaration.Config['baseList'],
+	InterfaceBaseSlot extends T.InterfaceDeclaration.Config['interfaceBase'],
 	BoundsSlot extends T.InterfaceDeclaration.Config['bounds'],
 	MembersSlot extends T.InterfaceDeclaration.Config['members']
 >(
@@ -1247,7 +1259,7 @@ export function buildInterfaceDeclaration<
 			modifiers: ModifiersSlot;
 			name: NameSlot;
 			typeParameters: TypeParametersSlot;
-			baseList: BaseListSlot;
+			interfaceBase: InterfaceBaseSlot;
 			bounds: BoundsSlot;
 			members: MembersSlot;
 		},
@@ -1256,8 +1268,8 @@ export function buildInterfaceDeclaration<
 ): T.InterfaceDeclaration.Bound;
 export function buildInterfaceDeclaration(config: T.InterfaceDeclaration.Config): T.InterfaceDeclaration.Bound {
 	currentHandle()?.admit?.(TSKindId.InterfaceDeclaration, [config]);
-	const { _attributes, _modifiers, _name, _type_parameters, _base_list, _bounds, _members } =
-		D.buildInterfaceDeclaration$data(config, buildTypeParameterList, buildBaseList);
+	const { _attributes, _modifiers, _name, _type_parameters, _interface_base, _bounds, _members } =
+		D.buildInterfaceDeclaration$data(config, buildTypeParameterList, buildInterfaceBase);
 	const handle = currentHandle();
 	const start = startOf(handle);
 	return objectInterfaceDeclaration$view(
@@ -1274,7 +1286,14 @@ export function buildInterfaceDeclaration(config: T.InterfaceDeclaration.Config)
 				'_type_parameters',
 				_type_parameters
 			),
-			_base_list: placeSlot(handle, 'interface_declaration', 'baseList', start, '_base_list', _base_list),
+			_interface_base: placeSlot(
+				handle,
+				'interface_declaration',
+				'interfaceBase',
+				start,
+				'_interface_base',
+				_interface_base
+			),
 			_bounds: placeSlot(handle, 'interface_declaration', 'bounds', start, '_bounds', _bounds),
 			_members: placeSlot(handle, 'interface_declaration', 'members', start, '_members', _members),
 			$_layout: undefined
@@ -1302,11 +1321,11 @@ function objectInterfaceDeclaration$typeParameters(this: Held): unknown {
 		true
 	);
 }
-function objectInterfaceDeclaration$baseList(this: Held): unknown {
+function objectInterfaceDeclaration$interfaceBase(this: Held): unknown {
 	return hoistRead(
-		objectSlot(this, '_base_list', viewNode),
+		objectSlot(this, '_interface_base', viewNode),
 		function (this: Held): unknown {
-			return storedSlotRead(this, 'types', '_type', true, viewNode);
+			return storedSlotRead(this, 'types', '_types', true, viewNode);
 		},
 		true
 	);
@@ -1330,7 +1349,7 @@ function objectInterfaceDeclaration$view(
 		modifiers: objectInterfaceDeclaration$modifiers,
 		name: objectInterfaceDeclaration$name,
 		typeParameters: objectInterfaceDeclaration$typeParameters,
-		baseList: objectInterfaceDeclaration$baseList,
+		interfaceBase: objectInterfaceDeclaration$interfaceBase,
 		bounds: objectInterfaceDeclaration$bounds,
 		members: objectInterfaceDeclaration$members,
 		$render: objectRender,
@@ -1351,7 +1370,7 @@ function objectInterfaceDeclaration$view(
 		modifiers: $with$modifiers,
 		name: $with$name,
 		typeParameters: $with$typeParameters,
-		baseList: $with$baseList,
+		interfaceBase: $with$interfaceBase,
 		bounds: $with$bounds,
 		members: $with$members,
 		[RECEIVER]: node
@@ -1492,12 +1511,12 @@ function objectDelegateDeclaration$view(
 }
 
 export function buildPrimaryConstructorBaseType<
-	CalleeSlot extends T.PrimaryConstructorBaseType.Config['callee'],
+	TypeSlot extends T.PrimaryConstructorBaseType.Config['type'],
 	ArgumentListSlot extends T.PrimaryConstructorBaseType.Config['argumentList']
 >(
 	config: RefusingConfig<
 		T.PrimaryConstructorBaseType.Config,
-		{ callee: CalleeSlot; argumentList: ArgumentListSlot },
+		{ type: TypeSlot; argumentList: ArgumentListSlot },
 		T.PrimaryConstructorBaseType
 	>
 ): T.PrimaryConstructorBaseType.Bound;
@@ -1505,13 +1524,13 @@ export function buildPrimaryConstructorBaseType(
 	config: T.PrimaryConstructorBaseType.Config
 ): T.PrimaryConstructorBaseType.Bound {
 	currentHandle()?.admit?.(TSKindId.PrimaryConstructorBaseType, [config]);
-	const { _callee, _argument_list } = D.buildPrimaryConstructorBaseType$data(config, buildArgumentList);
+	const { _type, _argument_list } = D.buildPrimaryConstructorBaseType$data(config, buildArgumentList);
 	const handle = currentHandle();
 	const start = startOf(handle);
 	return objectPrimaryConstructorBaseType$view(
 		{
 			$type: TSKindId.PrimaryConstructorBaseType as const,
-			_callee: placeSlot(handle, 'primary_constructor_base_type', 'callee', start, '_callee', _callee),
+			_type: placeSlot(handle, 'primary_constructor_base_type', 'type', start, '_type', _type),
 			_argument_list: placeSlot(
 				handle,
 				'primary_constructor_base_type',
@@ -1527,8 +1546,8 @@ export function buildPrimaryConstructorBaseType(
 	) as unknown as T.PrimaryConstructorBaseType.Bound;
 }
 
-function objectPrimaryConstructorBaseType$callee(this: Held): unknown {
-	return objectSlot(this, '_callee', viewNode);
+function objectPrimaryConstructorBaseType$type(this: Held): unknown {
+	return objectSlot(this, '_type', viewNode);
 }
 function objectPrimaryConstructorBaseType$argumentList(this: Held): unknown {
 	return hoistRead(
@@ -1548,7 +1567,7 @@ function objectPrimaryConstructorBaseType$view(
 		$type: TSKindId.PrimaryConstructorBaseType as const,
 		$link: route,
 		$with: undefined as unknown as object,
-		callee: objectPrimaryConstructorBaseType$callee,
+		type: objectPrimaryConstructorBaseType$type,
 		argumentList: objectPrimaryConstructorBaseType$argumentList,
 		$render: objectRender,
 		toString: handleToString,
@@ -1563,7 +1582,7 @@ function objectPrimaryConstructorBaseType$view(
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
 	};
-	node.$with = { callee: $with$callee, argumentList: $with$argumentList, [RECEIVER]: node };
+	node.$with = { type: $with$type, argumentList: $with$argumentList, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
@@ -1697,57 +1716,6 @@ function objectTypeParameter$view(data: NodeData, handle: EngineHandle | undefin
 		name: $with$name,
 		[RECEIVER]: node
 	};
-	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
-	if (data.$_layout?.at !== undefined) showPosition(node);
-	return node;
-}
-
-export function buildBaseList<A extends NonEmptyArgs<Admit<T.Type | T.PrimaryConstructorBaseType>>>(
-	...children: A & RefuseUndeclared<A, RefusedWordsAt<T.BaseList, 'types'>>
-): T.BaseList.Bound;
-export function buildBaseList<V extends ListItems<NonEmptyArgs<Admit<T.Type | T.PrimaryConstructorBaseType>>>>(
-	children: V & RefuseUndeclared<V, RefusedWordsAt<T.BaseList, 'types'>>
-): T.BaseList.Bound;
-export function buildBaseList(...args: unknown[]): T.BaseList.Bound {
-	const children = restItems(args) as unknown as NonEmptyArgs<Admit<T.Type | T.PrimaryConstructorBaseType>>;
-	currentHandle()?.admit?.(TSKindId.BaseList, children);
-	const { _type } = D.buildBaseList$data(children);
-	const handle = currentHandle();
-	const start = startOf(handle);
-	return objectBaseList$view(
-		{
-			$type: TSKindId.BaseList as const,
-			_type: placeSlot(handle, 'base_list', 'types', start, '_type', _type),
-			$_layout: undefined
-		},
-		handle,
-		start
-	) as unknown as T.BaseList.Bound;
-}
-
-function objectBaseList$types(this: Held): unknown {
-	return objectSlots(this, '_type', viewNode);
-}
-function objectBaseList$view(data: NodeData, handle: EngineHandle | undefined, route: ObjectLink | null): object {
-	const node = {
-		$type: TSKindId.BaseList as const,
-		$link: route,
-		$with: undefined as unknown as object,
-		types: objectBaseList$types,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		$query: handle && objectQuery,
-		$update: handleUpdate,
-		$withEdits: handleWithEdits,
-		[HANDLE]: handle,
-		[INPUT]: data,
-		[Symbol.dispose]: objectDispose
-	};
-	node.$with = { types: $with$types, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
@@ -2274,7 +2242,7 @@ export function buildConstructorDeclaration<
 	ModifiersSlot extends T.ConstructorDeclaration.Config['modifiers'],
 	NameSlot extends T.ConstructorDeclaration.Config['name'],
 	ParametersSlot extends T.ConstructorDeclaration.Config['parameters'],
-	InitializerSlot extends T.ConstructorDeclaration.Config['initializer'],
+	ConstructorInitializerSlot extends T.ConstructorDeclaration.Config['constructorInitializer'],
 	BodySlot extends T.ConstructorDeclaration.Config['body']
 >(
 	config: RefusingConfig<
@@ -2284,7 +2252,7 @@ export function buildConstructorDeclaration<
 			modifiers: ModifiersSlot;
 			name: NameSlot;
 			parameters: ParametersSlot;
-			initializer: InitializerSlot;
+			constructorInitializer: ConstructorInitializerSlot;
 			body: BodySlot;
 		},
 		T.ConstructorDeclaration
@@ -2292,10 +2260,8 @@ export function buildConstructorDeclaration<
 ): T.ConstructorDeclaration.Bound;
 export function buildConstructorDeclaration(config: T.ConstructorDeclaration.Config): T.ConstructorDeclaration.Bound {
 	currentHandle()?.admit?.(TSKindId.ConstructorDeclaration, [config]);
-	const { _attributes, _modifiers, _name, _parameters, _initializer, _body } = D.buildConstructorDeclaration$data(
-		config,
-		buildParameterList
-	);
+	const { _attributes, _modifiers, _name, _parameters, _constructor_initializer, _body } =
+		D.buildConstructorDeclaration$data(config, buildParameterList);
 	const handle = currentHandle();
 	const start = startOf(handle);
 	return objectConstructorDeclaration$view(
@@ -2305,7 +2271,14 @@ export function buildConstructorDeclaration(config: T.ConstructorDeclaration.Con
 			_modifiers: placeSlot(handle, 'constructor_declaration', 'modifiers', start, '_modifiers', _modifiers),
 			_name: placeSlot(handle, 'constructor_declaration', 'name', start, '_name', _name),
 			_parameters: placeSlot(handle, 'constructor_declaration', 'parameters', start, '_parameters', _parameters),
-			_initializer: placeSlot(handle, 'constructor_declaration', 'initializer', start, '_initializer', _initializer),
+			_constructor_initializer: placeSlot(
+				handle,
+				'constructor_declaration',
+				'constructorInitializer',
+				start,
+				'_constructor_initializer',
+				_constructor_initializer
+			),
 			_body: placeSlot(handle, 'constructor_declaration', 'body', start, '_body', _body),
 			$_layout: undefined
 		},
@@ -2332,8 +2305,8 @@ function objectConstructorDeclaration$parameters(this: Held): unknown {
 		true
 	);
 }
-function objectConstructorDeclaration$initializer(this: Held): unknown {
-	return objectSlot(this, '_initializer', viewNode);
+function objectConstructorDeclaration$constructorInitializer(this: Held): unknown {
+	return objectSlot(this, '_constructor_initializer', viewNode);
 }
 function objectConstructorDeclaration$body(this: Held): unknown {
 	return objectSlot(this, '_body', viewNode);
@@ -2351,7 +2324,7 @@ function objectConstructorDeclaration$view(
 		modifiers: objectConstructorDeclaration$modifiers,
 		name: objectConstructorDeclaration$name,
 		parameters: objectConstructorDeclaration$parameters,
-		initializer: objectConstructorDeclaration$initializer,
+		constructorInitializer: objectConstructorDeclaration$constructorInitializer,
 		body: objectConstructorDeclaration$body,
 		$render: objectRender,
 		toString: handleToString,
@@ -2371,7 +2344,7 @@ function objectConstructorDeclaration$view(
 		modifiers: $with$modifiers,
 		name: $with$name,
 		parameters: $with$parameters,
-		initializer: $with$initializer,
+		constructorInitializer: $with$constructorInitializer,
 		body: $with$body,
 		[RECEIVER]: node
 	};
@@ -4294,15 +4267,15 @@ function objectBracketedArgumentList$view(
 }
 
 export function buildAliasQualifiedName<
-	QualifierSlot extends T.AliasQualifiedName.Config['qualifier'],
-	NameSlot extends T.AliasQualifiedName.Config['name']
+	QualifierSlot extends T.AliasQualifiedName.Config['qualifier'] = T.AliasQualifiedName.Config['qualifier'],
+	NameSlot extends T.AliasQualifiedName.Config['name'] = T.AliasQualifiedName.Config['name']
 >(
 	config: RefusingConfig<
 		T.AliasQualifiedName.Config,
 		{ qualifier: QualifierSlot; name: NameSlot },
 		T.AliasQualifiedName
 	>
-): T.AliasQualifiedName.Bound;
+): FoldBuilt<{ readonly qualifier: QualifierSlot; readonly name: NameSlot }, TSKindId.AliasQualifiedName, T.FoldFacts>;
 export function buildAliasQualifiedName(config: T.AliasQualifiedName.Config): T.AliasQualifiedName.Bound {
 	currentHandle()?.admit?.(TSKindId.AliasQualifiedName, [config]);
 	const { _qualifier, _name } = D.buildAliasQualifiedName$data(config);
@@ -4357,11 +4330,11 @@ function objectAliasQualifiedName$view(
 }
 
 export function buildQualifiedName<
-	QualifierSlot extends T.QualifiedName.Config['qualifier'],
-	NameSlot extends T.QualifiedName.Config['name']
+	QualifierSlot extends T.QualifiedName.Config['qualifier'] = T.QualifiedName.Config['qualifier'],
+	NameSlot extends T.QualifiedName.Config['name'] = T.QualifiedName.Config['name']
 >(
 	config: RefusingConfig<T.QualifiedName.Config, { qualifier: QualifierSlot; name: NameSlot }, T.QualifiedName>
-): T.QualifiedName.Bound;
+): FoldBuilt<{ readonly qualifier: QualifierSlot; readonly name: NameSlot }, TSKindId.QualifiedName, T.FoldFacts>;
 export function buildQualifiedName(config: T.QualifiedName.Config): T.QualifiedName.Bound {
 	currentHandle()?.admit?.(TSKindId.QualifiedName, [config]);
 	const { _qualifier, _name } = D.buildQualifiedName$data(config);
@@ -5408,22 +5381,20 @@ export function buildExpressionStatement<
 	V extends Admit<
 		| T.AssignmentExpression
 		| T.InvocationExpression
-		| T.PostfixUnaryExpression
-		| T.PrefixUnaryExpression
+		| T.PostfixUnaryExpressionUpdate
+		| T.PrefixUnaryExpressionUpdate
 		| T.AwaitExpression
 		| T.ObjectCreationExpression
-		| T.ParenthesizedExpression
 	>
 >(value: V & RefuseUndeclared<V>): T.ExpressionStatement.Bound;
 export function buildExpressionStatement(
 	value: Admit<
 		| T.AssignmentExpression
 		| T.InvocationExpression
-		| T.PostfixUnaryExpression
-		| T.PrefixUnaryExpression
+		| T.PostfixUnaryExpressionUpdate
+		| T.PrefixUnaryExpressionUpdate
 		| T.AwaitExpression
 		| T.ObjectCreationExpression
-		| T.ParenthesizedExpression
 	>
 ): T.ExpressionStatement.Bound {
 	const { _expression_statement_expression } = D.buildExpressionStatement$data(value);
@@ -5537,18 +5508,18 @@ function objectFixedStatement$view(data: NodeData, handle: EngineHandle | undefi
 export function buildForStatement<
 	InitializersSlot extends T.ForStatement.Config['initializers'],
 	ConditionSlot extends T.ForStatement.Config['condition'],
-	IncrementsSlot extends T.ForStatement.Config['increments'],
+	UpdateSlot extends T.ForStatement.Config['update'],
 	BodySlot extends T.ForStatement.Config['body']
 >(
 	config: RefusingConfig<
 		T.ForStatement.Config,
-		{ initializers: InitializersSlot; condition: ConditionSlot; increments: IncrementsSlot; body: BodySlot },
+		{ initializers: InitializersSlot; condition: ConditionSlot; update: UpdateSlot; body: BodySlot },
 		T.ForStatement
 	>
 ): T.ForStatement.Bound;
 export function buildForStatement(config: T.ForStatement.Config): T.ForStatement.Bound {
 	currentHandle()?.admit?.(TSKindId.ForStatement, [config]);
-	const { _initializers, _condition, _increments, _body } = D.buildForStatement$data(config);
+	const { _initializers, _condition, _update, _body } = D.buildForStatement$data(config, buildStatementExpressionList);
 	const handle = currentHandle();
 	const start = startOf(handle);
 	return objectForStatement$view(
@@ -5556,7 +5527,7 @@ export function buildForStatement(config: T.ForStatement.Config): T.ForStatement
 			$type: TSKindId.ForStatement as const,
 			_initializers: placeSlot(handle, 'for_statement', 'initializers', start, '_initializers', _initializers),
 			_condition: placeSlot(handle, 'for_statement', 'condition', start, '_condition', _condition),
-			_increments: placeSlot(handle, 'for_statement', 'increments', start, '_increments', _increments),
+			_update: placeSlot(handle, 'for_statement', 'update', start, '_update', _update),
 			_body: placeSlot(handle, 'for_statement', 'body', start, '_body', _body),
 			$_layout: undefined
 		},
@@ -5571,8 +5542,14 @@ function objectForStatement$initializers(this: Held): unknown {
 function objectForStatement$condition(this: Held): unknown {
 	return objectSlot(this, '_condition', viewNode);
 }
-function objectForStatement$increments(this: Held): unknown {
-	return objectSlots(this, '_increments', viewNode);
+function objectForStatement$update(this: Held): unknown {
+	return hoistRead(
+		objectSlot(this, '_update', viewNode),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'items', '_item', true, viewNode);
+		},
+		true
+	);
 }
 function objectForStatement$body(this: Held): unknown {
 	return objectSlot(this, '_body', viewNode);
@@ -5584,7 +5561,7 @@ function objectForStatement$view(data: NodeData, handle: EngineHandle | undefine
 		$with: undefined as unknown as object,
 		initializers: objectForStatement$initializers,
 		condition: objectForStatement$condition,
-		increments: objectForStatement$increments,
+		update: objectForStatement$update,
 		body: objectForStatement$body,
 		$render: objectRender,
 		toString: handleToString,
@@ -5602,7 +5579,7 @@ function objectForStatement$view(data: NodeData, handle: EngineHandle | undefine
 	node.$with = {
 		initializers: $with$initializers,
 		condition: $with$condition,
-		increments: $with$increments,
+		update: $with$update,
 		body: $with$body,
 		[RECEIVER]: node
 	};
@@ -16167,6 +16144,196 @@ function objectAnonymousObjectMemberDeclaratorArm$view(
 	return node;
 }
 
+export function buildInterfaceIdentifier(text: string): LeafLiteral<T.InterfaceIdentifier.Bound['$type']> {
+	return leafLiteral(
+		TSKindId.InterfaceIdentifier as const,
+		D.buildInterfaceIdentifier$text(text)
+	) as unknown as LeafLiteral<T.InterfaceIdentifier.Bound['$type']>;
+}
+
+export function buildStatementExpressionList<
+	A extends NonEmptyArgs<
+		Admit<
+			| T.AssignmentExpression
+			| T.InvocationExpression
+			| T.PostfixUnaryExpressionUpdate
+			| T.PrefixUnaryExpressionUpdate
+			| T.AwaitExpression
+			| T.ObjectCreationExpression
+		>
+	>
+>(...children: A & RefuseUndeclared<A>): T.StatementExpressionList.Bound;
+export function buildStatementExpressionList<
+	V extends ListItems<
+		NonEmptyArgs<
+			Admit<
+				| T.AssignmentExpression
+				| T.InvocationExpression
+				| T.PostfixUnaryExpressionUpdate
+				| T.PrefixUnaryExpressionUpdate
+				| T.AwaitExpression
+				| T.ObjectCreationExpression
+			>
+		>
+	>
+>(children: V & RefuseUndeclared<V>): T.StatementExpressionList.Bound;
+export function buildStatementExpressionList(...args: unknown[]): T.StatementExpressionList.Bound {
+	const children = restItems(args) as unknown as NonEmptyArgs<
+		Admit<
+			| T.AssignmentExpression
+			| T.InvocationExpression
+			| T.PostfixUnaryExpressionUpdate
+			| T.PrefixUnaryExpressionUpdate
+			| T.AwaitExpression
+			| T.ObjectCreationExpression
+		>
+	>;
+	currentHandle()?.admit?.(TSKindId.StatementExpressionList, children);
+	const { _item } = D.buildStatementExpressionList$data(children);
+	const handle = currentHandle();
+	const start = startOf(handle);
+	return objectStatementExpressionList$view(
+		{
+			$type: TSKindId.StatementExpressionList as const,
+			_item: placeSlot(handle, 'statement_expression_list', 'items', start, '_item', _item),
+			$_layout: undefined
+		},
+		handle,
+		start
+	) as unknown as T.StatementExpressionList.Bound;
+}
+
+function objectStatementExpressionList$items(this: Held): unknown {
+	return objectSlots(this, '_item', viewNode);
+}
+function objectStatementExpressionList$view(
+	data: NodeData,
+	handle: EngineHandle | undefined,
+	route: ObjectLink | null
+): object {
+	const node = {
+		$type: TSKindId.StatementExpressionList as const,
+		$link: route,
+		$with: undefined as unknown as object,
+		items: objectStatementExpressionList$items,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$engine: handle && objectEngine,
+		$query: handle && objectQuery,
+		$update: handleUpdate,
+		$withEdits: handleWithEdits,
+		[HANDLE]: handle,
+		[INPUT]: data,
+		[Symbol.dispose]: objectDispose
+	};
+	node.$with = { items: $with$items, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
+	if (data.$_layout?.at !== undefined) showPosition(node);
+	return node;
+}
+
+export function buildInterfaceBase<
+	A extends NonEmptyArgs<Admit<T.AliasQualifiedName | T.QualifiedName | T.Identifier | T.GenericName>>
+>(...children: A & RefuseUndeclared<A, RefusedWordsAt<T.InterfaceBase, 'types'>>): T.InterfaceBase.Bound;
+export function buildInterfaceBase<
+	V extends ListItems<NonEmptyArgs<Admit<T.AliasQualifiedName | T.QualifiedName | T.Identifier | T.GenericName>>>
+>(children: V & RefuseUndeclared<V, RefusedWordsAt<T.InterfaceBase, 'types'>>): T.InterfaceBase.Bound;
+export function buildInterfaceBase(...args: unknown[]): T.InterfaceBase.Bound {
+	const children = restItems(args) as unknown as NonEmptyArgs<
+		Admit<T.AliasQualifiedName | T.QualifiedName | T.Identifier | T.GenericName>
+	>;
+	currentHandle()?.admit?.(TSKindId.InterfaceBase, children);
+	const { _types } = D.buildInterfaceBase$data(children);
+	const handle = currentHandle();
+	const start = startOf(handle);
+	return objectInterfaceBase$view(
+		{
+			$type: TSKindId.InterfaceBase as const,
+			_types: placeSlot(handle, 'interface_base', 'types', start, '_types', _types),
+			$_layout: undefined
+		},
+		handle,
+		start
+	) as unknown as T.InterfaceBase.Bound;
+}
+
+function objectInterfaceBase$types(this: Held): unknown {
+	return objectSlots(this, '_types', viewNode);
+}
+function objectInterfaceBase$view(data: NodeData, handle: EngineHandle | undefined, route: ObjectLink | null): object {
+	const node = {
+		$type: TSKindId.InterfaceBase as const,
+		$link: route,
+		$with: undefined as unknown as object,
+		types: objectInterfaceBase$types,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$engine: handle && objectEngine,
+		$query: handle && objectQuery,
+		$update: handleUpdate,
+		$withEdits: handleWithEdits,
+		[HANDLE]: handle,
+		[INPUT]: data,
+		[Symbol.dispose]: objectDispose
+	};
+	node.$with = { types: $with$types, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
+	if (data.$_layout?.at !== undefined) showPosition(node);
+	return node;
+}
+
+export function buildEnumBase<V extends Admit<T.Type>>(
+	value: V & RefuseUndeclared<V, RefusedWordsAt<T.EnumBase, 'type'>>
+): T.EnumBase.Bound;
+export function buildEnumBase(value: Admit<T.Type>): T.EnumBase.Bound {
+	const { _type } = D.buildEnumBase$data(value);
+	const handle = currentHandle();
+	const start = startOf(handle);
+	return objectEnumBase$view(
+		{
+			$type: TSKindId.EnumBase as const,
+			_type: placeSlot(handle, 'enum_base', 'type', start, '_type', _type),
+			$_layout: undefined
+		},
+		handle,
+		start
+	) as unknown as T.EnumBase.Bound;
+}
+
+function objectEnumBase$type(this: Held): unknown {
+	return objectSlot(this, '_type', viewNode);
+}
+function objectEnumBase$view(data: NodeData, handle: EngineHandle | undefined, route: ObjectLink | null): object {
+	const node = {
+		$type: TSKindId.EnumBase as const,
+		$link: route,
+		$with: undefined as unknown as object,
+		type: objectEnumBase$type,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$engine: handle && objectEngine,
+		$query: handle && objectQuery,
+		$update: handleUpdate,
+		$withEdits: handleWithEdits,
+		[HANDLE]: handle,
+		[INPUT]: data,
+		[Symbol.dispose]: objectDispose
+	};
+	node.$with = { type: $with$type, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
+	if (data.$_layout?.at !== undefined) showPosition(node);
+	return node;
+}
+
 export const buildDefaultSwitchLabel: TSKindId.DefaultSwitchLabel = TSKindId.DefaultSwitchLabel;
 
 export function buildSlicePattern<V extends Admit<T.Pattern>>(value: V & RefuseUndeclared<V>): T.SlicePattern.Bound;
@@ -18053,6 +18220,118 @@ function objectInterpolatedStringExpressionRaw$view(
 	return node;
 }
 
+export function buildBaseListClass<
+	ExtendsSlot extends T.BaseListClass.Config['extends'],
+	ImplementsSlot extends T.BaseListClass.Config['implements']
+>(
+	config: RefusingConfig<T.BaseListClass.Config, { extends: ExtendsSlot; implements: ImplementsSlot }, T.BaseListClass>
+): T.BaseListClass.Bound;
+export function buildBaseListClass(config: T.BaseListClass.Config): T.BaseListClass.Bound {
+	currentHandle()?.admit?.(TSKindId.BaseListClass, [config]);
+	const { _extends, _implements } = D.buildBaseListClass$data(config);
+	const handle = currentHandle();
+	const start = startOf(handle);
+	return objectBaseListClass$view(
+		{
+			$type: TSKindId.BaseListClass as const,
+			_extends: placeSlot(handle, 'base_list_class', 'extends', start, '_extends', _extends),
+			_implements: placeSlot(handle, 'base_list_class', 'implements', start, '_implements', _implements),
+			$_layout: undefined
+		},
+		handle,
+		start
+	) as unknown as T.BaseListClass.Bound;
+}
+
+function objectBaseListClass$extends(this: Held): unknown {
+	return objectSlot(this, '_extends', viewNode);
+}
+function objectBaseListClass$implements(this: Held): unknown {
+	return objectSlots(this, '_implements', viewNode);
+}
+function objectBaseListClass$view(data: NodeData, handle: EngineHandle | undefined, route: ObjectLink | null): object {
+	const node = {
+		$type: TSKindId.BaseListClass as const,
+		$link: route,
+		$with: undefined as unknown as object,
+		extends: objectBaseListClass$extends,
+		implements: objectBaseListClass$implements,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$engine: handle && objectEngine,
+		$query: handle && objectQuery,
+		$update: handleUpdate,
+		$withEdits: handleWithEdits,
+		[HANDLE]: handle,
+		[INPUT]: data,
+		[Symbol.dispose]: objectDispose
+	};
+	node.$with = { extends: $with$extends, implements: $with$implements, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
+	if (data.$_layout?.at !== undefined) showPosition(node);
+	return node;
+}
+
+export function buildBaseListInterfaces<
+	A extends NonEmptyArgs<Admit<T.AliasQualifiedName | T.QualifiedName | T.Identifier | T.GenericName>>
+>(...children: A & RefuseUndeclared<A, RefusedWordsAt<T.BaseListInterfaces, 'implements'>>): T.BaseListInterfaces.Bound;
+export function buildBaseListInterfaces<
+	V extends ListItems<NonEmptyArgs<Admit<T.AliasQualifiedName | T.QualifiedName | T.Identifier | T.GenericName>>>
+>(children: V & RefuseUndeclared<V, RefusedWordsAt<T.BaseListInterfaces, 'implements'>>): T.BaseListInterfaces.Bound;
+export function buildBaseListInterfaces(...args: unknown[]): T.BaseListInterfaces.Bound {
+	const children = restItems(args) as unknown as NonEmptyArgs<
+		Admit<T.AliasQualifiedName | T.QualifiedName | T.Identifier | T.GenericName>
+	>;
+	currentHandle()?.admit?.(TSKindId.BaseListInterfaces, children);
+	const { _implements } = D.buildBaseListInterfaces$data(children);
+	const handle = currentHandle();
+	const start = startOf(handle);
+	return objectBaseListInterfaces$view(
+		{
+			$type: TSKindId.BaseListInterfaces as const,
+			_implements: placeSlot(handle, 'base_list_interfaces', 'implements', start, '_implements', _implements),
+			$_layout: undefined
+		},
+		handle,
+		start
+	) as unknown as T.BaseListInterfaces.Bound;
+}
+
+function objectBaseListInterfaces$implements(this: Held): unknown {
+	return objectSlots(this, '_implements', viewNode);
+}
+function objectBaseListInterfaces$view(
+	data: NodeData,
+	handle: EngineHandle | undefined,
+	route: ObjectLink | null
+): object {
+	const node = {
+		$type: TSKindId.BaseListInterfaces as const,
+		$link: route,
+		$with: undefined as unknown as object,
+		implements: objectBaseListInterfaces$implements,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$engine: handle && objectEngine,
+		$query: handle && objectQuery,
+		$update: handleUpdate,
+		$withEdits: handleWithEdits,
+		[HANDLE]: handle,
+		[INPUT]: data,
+		[Symbol.dispose]: objectDispose
+	};
+	node.$with = { implements: $with$implements, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
+	if (data.$_layout?.at !== undefined) showPosition(node);
+	return node;
+}
+
 export function buildPostfixUnaryExpressionUpdate<
 	ArgumentSlot extends ConfigOf<T.PostfixUnaryExpressionUpdate>['argument']
 >(
@@ -19162,12 +19441,12 @@ export function buildEnumDeclarationWithBody<
 	AttributesSlot extends T.EnumDeclarationWithBody.Config['attributes'],
 	ModifiersSlot extends T.EnumDeclarationWithBody.Config['modifiers'],
 	NameSlot extends T.EnumDeclarationWithBody.Config['name'],
-	BaseListSlot extends T.EnumDeclarationWithBody.Config['baseList'],
+	EnumBaseSlot extends T.EnumDeclarationWithBody.Config['enumBase'],
 	BodySlot extends T.EnumDeclarationWithBody.Config['body']
 >(
 	config: RefusingConfig<
 		T.EnumDeclarationWithBody.Config,
-		{ attributes: AttributesSlot; modifiers: ModifiersSlot; name: NameSlot; baseList: BaseListSlot; body: BodySlot },
+		{ attributes: AttributesSlot; modifiers: ModifiersSlot; name: NameSlot; enumBase: EnumBaseSlot; body: BodySlot },
 		T.EnumDeclarationWithBody
 	>,
 	options?: T.EnumDeclarationWithBody.Options
@@ -19177,10 +19456,10 @@ export function buildEnumDeclarationWithBody(
 	options?: T.EnumDeclarationWithBody.Options
 ): T.EnumDeclarationWithBody.Bound {
 	currentHandle()?.admit?.(TSKindId.EnumDeclarationWithBody, [config]);
-	const { _attributes, _modifiers, _name, _base_list, _body, _terminator } = D.buildEnumDeclarationWithBody$data(
+	const { _attributes, _modifiers, _name, _enum_base, _body, _terminator } = D.buildEnumDeclarationWithBody$data(
 		config,
 		options,
-		buildBaseList,
+		buildEnumBase,
 		buildEnumMemberDeclarationList,
 		buildEnumMemberDeclarationListElements
 	);
@@ -19192,7 +19471,7 @@ export function buildEnumDeclarationWithBody(
 			_attributes: placeSlot(handle, 'enum_declaration_with_body', 'attributes', start, '_attributes', _attributes),
 			_modifiers: placeSlot(handle, 'enum_declaration_with_body', 'modifiers', start, '_modifiers', _modifiers),
 			_name: placeSlot(handle, 'enum_declaration_with_body', 'name', start, '_name', _name),
-			_base_list: placeSlot(handle, 'enum_declaration_with_body', 'baseList', start, '_base_list', _base_list),
+			_enum_base: placeSlot(handle, 'enum_declaration_with_body', 'enumBase', start, '_enum_base', _enum_base),
 			_body: placeSlot(handle, 'enum_declaration_with_body', 'body', start, '_body', _body),
 			_terminator,
 			$_layout: undefined
@@ -19211,13 +19490,13 @@ function objectEnumDeclarationWithBody$modifiers(this: Held): unknown {
 function objectEnumDeclarationWithBody$name(this: Held): unknown {
 	return objectSlot(this, '_name', viewNode);
 }
-function objectEnumDeclarationWithBody$baseList(this: Held): unknown {
+function objectEnumDeclarationWithBody$enumBase(this: Held): unknown {
 	return hoistRead(
-		objectSlot(this, '_base_list', viewNode),
+		objectSlot(this, '_enum_base', viewNode),
 		function (this: Held): unknown {
-			return storedSlotRead(this, 'types', '_type', true, viewNode);
+			return storedSlotRead(this, 'type', '_type', false, viewNode);
 		},
-		true
+		false
 	);
 }
 function objectEnumDeclarationWithBody$body(this: Held): unknown {
@@ -19244,7 +19523,7 @@ function objectEnumDeclarationWithBody$view(
 		attributes: objectEnumDeclarationWithBody$attributes,
 		modifiers: objectEnumDeclarationWithBody$modifiers,
 		name: objectEnumDeclarationWithBody$name,
-		baseList: objectEnumDeclarationWithBody$baseList,
+		enumBase: objectEnumDeclarationWithBody$enumBase,
 		body: objectEnumDeclarationWithBody$body,
 		terminator: objectEnumDeclarationWithBody$terminator,
 		$render: objectRender,
@@ -19264,7 +19543,7 @@ function objectEnumDeclarationWithBody$view(
 		attributes: $with$attributes,
 		modifiers: $with$modifiers,
 		name: $with$name,
-		baseList: $with$baseList,
+		enumBase: $with$enumBase,
 		body: $with$body,
 		terminator: $with$terminator,
 		[RECEIVER]: node
@@ -19278,11 +19557,11 @@ export function buildEnumDeclarationWithoutBody<
 	AttributesSlot extends T.EnumDeclarationWithoutBody.Config['attributes'],
 	ModifiersSlot extends T.EnumDeclarationWithoutBody.Config['modifiers'],
 	NameSlot extends T.EnumDeclarationWithoutBody.Config['name'],
-	BaseListSlot extends T.EnumDeclarationWithoutBody.Config['baseList']
+	EnumBaseSlot extends T.EnumDeclarationWithoutBody.Config['enumBase']
 >(
 	config: RefusingConfig<
 		T.EnumDeclarationWithoutBody.Config,
-		{ attributes: AttributesSlot; modifiers: ModifiersSlot; name: NameSlot; baseList: BaseListSlot },
+		{ attributes: AttributesSlot; modifiers: ModifiersSlot; name: NameSlot; enumBase: EnumBaseSlot },
 		T.EnumDeclarationWithoutBody
 	>
 ): T.EnumDeclarationWithoutBody.Bound;
@@ -19290,7 +19569,7 @@ export function buildEnumDeclarationWithoutBody(
 	config: T.EnumDeclarationWithoutBody.Config
 ): T.EnumDeclarationWithoutBody.Bound {
 	currentHandle()?.admit?.(TSKindId.EnumDeclarationWithoutBody, [config]);
-	const { _attributes, _modifiers, _name, _base_list } = D.buildEnumDeclarationWithoutBody$data(config, buildBaseList);
+	const { _attributes, _modifiers, _name, _enum_base } = D.buildEnumDeclarationWithoutBody$data(config, buildEnumBase);
 	const handle = currentHandle();
 	const start = startOf(handle);
 	return objectEnumDeclarationWithoutBody$view(
@@ -19299,7 +19578,7 @@ export function buildEnumDeclarationWithoutBody(
 			_attributes: placeSlot(handle, 'enum_declaration_without_body', 'attributes', start, '_attributes', _attributes),
 			_modifiers: placeSlot(handle, 'enum_declaration_without_body', 'modifiers', start, '_modifiers', _modifiers),
 			_name: placeSlot(handle, 'enum_declaration_without_body', 'name', start, '_name', _name),
-			_base_list: placeSlot(handle, 'enum_declaration_without_body', 'baseList', start, '_base_list', _base_list),
+			_enum_base: placeSlot(handle, 'enum_declaration_without_body', 'enumBase', start, '_enum_base', _enum_base),
 			$_layout: undefined
 		},
 		handle,
@@ -19316,13 +19595,13 @@ function objectEnumDeclarationWithoutBody$modifiers(this: Held): unknown {
 function objectEnumDeclarationWithoutBody$name(this: Held): unknown {
 	return objectSlot(this, '_name', viewNode);
 }
-function objectEnumDeclarationWithoutBody$baseList(this: Held): unknown {
+function objectEnumDeclarationWithoutBody$enumBase(this: Held): unknown {
 	return hoistRead(
-		objectSlot(this, '_base_list', viewNode),
+		objectSlot(this, '_enum_base', viewNode),
 		function (this: Held): unknown {
-			return storedSlotRead(this, 'types', '_type', true, viewNode);
+			return storedSlotRead(this, 'type', '_type', false, viewNode);
 		},
-		true
+		false
 	);
 }
 function objectEnumDeclarationWithoutBody$view(
@@ -19337,7 +19616,7 @@ function objectEnumDeclarationWithoutBody$view(
 		attributes: objectEnumDeclarationWithoutBody$attributes,
 		modifiers: objectEnumDeclarationWithoutBody$modifiers,
 		name: objectEnumDeclarationWithoutBody$name,
-		baseList: objectEnumDeclarationWithoutBody$baseList,
+		enumBase: objectEnumDeclarationWithoutBody$enumBase,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -19355,7 +19634,7 @@ function objectEnumDeclarationWithoutBody$view(
 		attributes: $with$attributes,
 		modifiers: $with$modifiers,
 		name: $with$name,
-		baseList: $with$baseList,
+		enumBase: $with$enumBase,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
@@ -19505,7 +19784,7 @@ export function buildRecordDeclarationClass<
 export function buildRecordDeclarationClass(config: T.RecordDeclarationClass.Config): T.RecordDeclarationClass.Bound {
 	currentHandle()?.admit?.(TSKindId.RecordDeclarationClass, [config]);
 	const { _attributes, _modifiers, _class, _name, _type_parameters, _parameters, _base_list, _bounds, _members } =
-		D.buildRecordDeclarationClass$data(config, buildTypeParameterList, buildBaseList);
+		D.buildRecordDeclarationClass$data(config, buildTypeParameterList);
 	const handle = currentHandle();
 	const start = startOf(handle);
 	return objectRecordDeclarationClass$view(
@@ -19559,13 +19838,7 @@ function objectRecordDeclarationClass$parameters(this: Held): unknown {
 	return objectSlot(this, '_parameters', viewNode);
 }
 function objectRecordDeclarationClass$baseList(this: Held): unknown {
-	return hoistRead(
-		objectSlot(this, '_base_list', viewNode),
-		function (this: Held): unknown {
-			return storedSlotRead(this, 'types', '_type', true, viewNode);
-		},
-		true
-	);
+	return objectSlot(this, '_base_list', viewNode);
 }
 function objectRecordDeclarationClass$bounds(this: Held): unknown {
 	return objectSlots(this, '_bounds', viewNode);
@@ -19627,7 +19900,7 @@ export function buildRecordDeclarationStruct<
 	NameSlot extends T.RecordDeclarationStruct.Config['name'],
 	TypeParametersSlot extends T.RecordDeclarationStruct.Config['typeParameters'],
 	ParametersSlot extends T.RecordDeclarationStruct.Config['parameters'],
-	BaseListSlot extends T.RecordDeclarationStruct.Config['baseList'],
+	InterfaceBaseSlot extends T.RecordDeclarationStruct.Config['interfaceBase'],
 	BoundsSlot extends T.RecordDeclarationStruct.Config['bounds'],
 	MembersSlot extends T.RecordDeclarationStruct.Config['members']
 >(
@@ -19639,7 +19912,7 @@ export function buildRecordDeclarationStruct<
 			name: NameSlot;
 			typeParameters: TypeParametersSlot;
 			parameters: ParametersSlot;
-			baseList: BaseListSlot;
+			interfaceBase: InterfaceBaseSlot;
 			bounds: BoundsSlot;
 			members: MembersSlot;
 		},
@@ -19650,8 +19923,8 @@ export function buildRecordDeclarationStruct(
 	config: T.RecordDeclarationStruct.Config
 ): T.RecordDeclarationStruct.Bound {
 	currentHandle()?.admit?.(TSKindId.RecordDeclarationStruct, [config]);
-	const { _attributes, _modifiers, _name, _type_parameters, _parameters, _base_list, _bounds, _members } =
-		D.buildRecordDeclarationStruct$data(config, buildTypeParameterList, buildBaseList);
+	const { _attributes, _modifiers, _name, _type_parameters, _parameters, _interface_base, _bounds, _members } =
+		D.buildRecordDeclarationStruct$data(config, buildTypeParameterList, buildInterfaceBase);
 	const handle = currentHandle();
 	const start = startOf(handle);
 	return objectRecordDeclarationStruct$view(
@@ -19669,7 +19942,14 @@ export function buildRecordDeclarationStruct(
 				_type_parameters
 			),
 			_parameters: placeSlot(handle, 'record_declaration_struct', 'parameters', start, '_parameters', _parameters),
-			_base_list: placeSlot(handle, 'record_declaration_struct', 'baseList', start, '_base_list', _base_list),
+			_interface_base: placeSlot(
+				handle,
+				'record_declaration_struct',
+				'interfaceBase',
+				start,
+				'_interface_base',
+				_interface_base
+			),
 			_bounds: placeSlot(handle, 'record_declaration_struct', 'bounds', start, '_bounds', _bounds),
 			_members: placeSlot(handle, 'record_declaration_struct', 'members', start, '_members', _members),
 			$_layout: undefined
@@ -19700,11 +19980,11 @@ function objectRecordDeclarationStruct$typeParameters(this: Held): unknown {
 function objectRecordDeclarationStruct$parameters(this: Held): unknown {
 	return objectSlot(this, '_parameters', viewNode);
 }
-function objectRecordDeclarationStruct$baseList(this: Held): unknown {
+function objectRecordDeclarationStruct$interfaceBase(this: Held): unknown {
 	return hoistRead(
-		objectSlot(this, '_base_list', viewNode),
+		objectSlot(this, '_interface_base', viewNode),
 		function (this: Held): unknown {
-			return storedSlotRead(this, 'types', '_type', true, viewNode);
+			return storedSlotRead(this, 'types', '_types', true, viewNode);
 		},
 		true
 	);
@@ -19729,7 +20009,7 @@ function objectRecordDeclarationStruct$view(
 		name: objectRecordDeclarationStruct$name,
 		typeParameters: objectRecordDeclarationStruct$typeParameters,
 		parameters: objectRecordDeclarationStruct$parameters,
-		baseList: objectRecordDeclarationStruct$baseList,
+		interfaceBase: objectRecordDeclarationStruct$interfaceBase,
 		bounds: objectRecordDeclarationStruct$bounds,
 		members: objectRecordDeclarationStruct$members,
 		$render: objectRender,
@@ -19751,7 +20031,7 @@ function objectRecordDeclarationStruct$view(
 		name: $with$name,
 		typeParameters: $with$typeParameters,
 		parameters: $with$parameters,
-		baseList: $with$baseList,
+		interfaceBase: $with$interfaceBase,
 		bounds: $with$bounds,
 		members: $with$members,
 		[RECEIVER]: node
@@ -20837,7 +21117,6 @@ export type FluentKindMap = {
 	primary_constructor_base_type: T.PrimaryConstructorBaseType.Bound;
 	type_parameter_list: T.TypeParameterList.Bound;
 	type_parameter: T.TypeParameter.Bound;
-	base_list: T.BaseList.Bound;
 	type_parameter_constraints_clause: T.TypeParameterConstraintsClause.Bound;
 	constructor_constraint: T.ConstructorConstraint;
 	operator_declaration: T.OperatorDeclaration.Bound;
@@ -21040,6 +21319,10 @@ export type FluentKindMap = {
 	property_declaration_arm: T.PropertyDeclarationArm.Bound;
 	calling_convention_arm: T.CallingConventionArm.Bound;
 	anonymous_object_member_declarator_arm: T.AnonymousObjectMemberDeclaratorArm.Bound;
+	_interface_identifier: T.InterfaceIdentifier;
+	statement_expression_list: T.StatementExpressionList.Bound;
+	interface_base: T.InterfaceBase.Bound;
+	enum_base: T.EnumBase.Bound;
 	default_switch_label: T.DefaultSwitchLabel;
 	slice_pattern: T.SlicePattern.Bound;
 	named_argument: T.NamedArgument.Bound;
@@ -21070,6 +21353,8 @@ export type FluentKindMap = {
 	interpolated_string_expression_regular: T.InterpolatedStringExpressionRegular.Bound;
 	interpolated_string_expression_verbatim: T.InterpolatedStringExpressionVerbatim.Bound;
 	interpolated_string_expression_raw: T.InterpolatedStringExpressionRaw.Bound;
+	base_list_class: T.BaseListClass.Bound;
+	base_list_interfaces: T.BaseListInterfaces.Bound;
 	postfix_unary_expression_update: T.PostfixUnaryExpressionUpdate.Bound;
 	postfix_unary_expression_non_null: T.PostfixUnaryExpressionNonNull.Bound;
 	prefix_unary_expression_operator: T.PrefixUnaryExpressionOperator.Bound;
@@ -21225,6 +21510,9 @@ export function $with$consequence(this: WithMembers, ...args: unknown[]): unknow
 export function $with$const(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'const', args);
 }
+export function $with$constructorInitializer(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'constructorInitializer', args);
+}
 export function $with$content(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'content', args);
 }
@@ -21282,6 +21570,9 @@ export function $with$endCharacter(this: WithMembers, ...args: unknown[]): unkno
 export function $with$endLine(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'endLine', args);
 }
+export function $with$enumBase(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'enumBase', args);
+}
 export function $with$enumMemberDeclaration(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'enumMemberDeclaration', args);
 }
@@ -21302,6 +21593,9 @@ export function $with$expressionStatementExpression(this: WithMembers, ...args: 
 }
 export function $with$expressions(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'expressions', args);
+}
+export function $with$extends(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'extends', args);
 }
 export function $with$extension(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'extension', args);
@@ -21339,8 +21633,8 @@ export function $with$handlers(this: WithMembers, ...args: unknown[]): unknown {
 export function $with$identifier(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'identifier', args);
 }
-export function $with$increments(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'increments', args);
+export function $with$implements(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'implements', args);
 }
 export function $with$initializer(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'initializer', args);
@@ -21356,6 +21650,9 @@ export function $with$integer(this: WithMembers, ...args: unknown[]): unknown {
 }
 export function $with$integerLiteral(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'integerLiteral', args);
+}
+export function $with$interfaceBase(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'interfaceBase', args);
 }
 export function $with$interpolationAlignmentClause(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'interpolationAlignmentClause', args);
@@ -21579,6 +21876,9 @@ export function $with$types(this: WithMembers, ...args: unknown[]): unknown {
 export function $with$unsafe(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'unsafe', args);
 }
+export function $with$update(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'update', args);
+}
 export function $with$value(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'value', args);
 }
@@ -21605,385 +21905,386 @@ export function viewNode(
 	contents?: unknown
 ): object {
 	switch (data.$type) {
-		case 256 /* CompilationUnit */:
+		case 257 /* CompilationUnit */:
 			return objectCompilationUnit$view(data, handle, route);
-		case 258 /* GlobalStatement */:
+		case 259 /* GlobalStatement */:
 			return objectGlobalStatement$view(data, handle, route);
-		case 259 /* ExternAliasDirective */:
+		case 260 /* ExternAliasDirective */:
 			return objectExternAliasDirective$view(data, handle, route);
-		case 260 /* UsingDirective */:
+		case 261 /* UsingDirective */:
 			return objectUsingDirective$view(data, handle, route);
-		case 262 /* Attribute */:
+		case 263 /* Attribute */:
 			return objectAttribute$view(data, handle, route);
-		case 263 /* AttributeArgumentList */:
+		case 264 /* AttributeArgumentList */:
 			return objectAttributeArgumentList$view(data, handle, route);
-		case 267 /* NamespaceDeclaration */:
+		case 268 /* NamespaceDeclaration */:
 			return objectNamespaceDeclaration$view(data, handle, route);
-		case 268 /* FileScopedNamespaceDeclaration */:
+		case 269 /* FileScopedNamespaceDeclaration */:
 			return objectFileScopedNamespaceDeclaration$view(data, handle, route);
-		case 270 /* ClassDeclaration */:
+		case 271 /* ClassDeclaration */:
 			return objectClassDeclaration$view(data, handle, route);
-		case 272 /* StructDeclaration */:
+		case 273 /* StructDeclaration */:
 			return objectStructDeclaration$view(data, handle, route);
-		case 276 /* EnumMemberDeclarationList */:
+		case 277 /* EnumMemberDeclarationList */:
 			return objectEnumMemberDeclarationList$view(data, handle, route, given);
-		case 277 /* EnumMemberDeclaration */:
+		case 278 /* EnumMemberDeclaration */:
 			return objectEnumMemberDeclaration$view(data, handle, route);
-		case 278 /* InterfaceDeclaration */:
+		case 279 /* InterfaceDeclaration */:
 			return objectInterfaceDeclaration$view(data, handle, route);
-		case 280 /* DelegateDeclaration */:
+		case 281 /* DelegateDeclaration */:
 			return objectDelegateDeclaration$view(data, handle, route);
-		case 285 /* PrimaryConstructorBaseType */:
+		case 286 /* PrimaryConstructorBaseType */:
 			return objectPrimaryConstructorBaseType$view(data, handle, route);
-		case 286 /* TypeParameterList */:
+		case 287 /* TypeParameterList */:
 			return objectTypeParameterList$view(data, handle, route);
-		case 287 /* TypeParameter */:
+		case 288 /* TypeParameter */:
 			return objectTypeParameter$view(data, handle, route);
-		case 288 /* BaseList */:
-			return objectBaseList$view(data, handle, route);
-		case 289 /* TypeParameterConstraintsClause */:
+		case 290 /* TypeParameterConstraintsClause */:
 			return objectTypeParameterConstraintsClause$view(data, handle, route);
-		case 292 /* OperatorDeclaration */:
+		case 293 /* OperatorDeclaration */:
 			return objectOperatorDeclaration$view(data, handle, route);
-		case 293 /* ConversionOperatorDeclaration */:
+		case 294 /* ConversionOperatorDeclaration */:
 			return objectConversionOperatorDeclaration$view(data, handle, route);
-		case 294 /* DeclarationList */:
+		case 295 /* DeclarationList */:
 			return objectDeclarationList$view(data, handle, route);
-		case 296 /* FieldDeclaration */:
+		case 297 /* FieldDeclaration */:
 			return objectFieldDeclaration$view(data, handle, route);
-		case 297 /* ConstructorDeclaration */:
+		case 298 /* ConstructorDeclaration */:
 			return objectConstructorDeclaration$view(data, handle, route);
-		case 299 /* DestructorDeclaration */:
+		case 300 /* DestructorDeclaration */:
 			return objectDestructorDeclaration$view(data, handle, route);
-		case 300 /* MethodDeclaration */:
+		case 301 /* MethodDeclaration */:
 			return objectMethodDeclaration$view(data, handle, route);
-		case 301 /* EventDeclaration */:
+		case 302 /* EventDeclaration */:
 			return objectEventDeclaration$view(data, handle, route);
-		case 302 /* EventFieldDeclaration */:
+		case 303 /* EventFieldDeclaration */:
 			return objectEventFieldDeclaration$view(data, handle, route);
-		case 303 /* AccessorList */:
+		case 304 /* AccessorList */:
 			return objectAccessorList$view(data, handle, route);
-		case 304 /* AccessorDeclaration */:
+		case 305 /* AccessorDeclaration */:
 			return objectAccessorDeclaration$view(data, handle, route);
-		case 305 /* IndexerDeclaration */:
+		case 306 /* IndexerDeclaration */:
 			return objectIndexerDeclaration$view(data, handle, route);
-		case 306 /* BracketedParameterList */:
+		case 307 /* BracketedParameterList */:
 			return objectBracketedParameterList$view(data, handle, route);
-		case 307 /* PropertyDeclaration */:
+		case 308 /* PropertyDeclaration */:
 			return objectPropertyDeclaration$view(data, handle, route);
-		case 308 /* ExplicitInterfaceSpecifier */:
+		case 309 /* ExplicitInterfaceSpecifier */:
 			return objectExplicitInterfaceSpecifier$view(data, handle, route);
-		case 309 /* ParameterList */:
+		case 310 /* ParameterList */:
 			return objectParameterList$view(data, handle, route);
-		case 310 /* Parameter */:
+		case 311 /* Parameter */:
 			return objectParameter$view(data, handle, route);
-		case 311 /* ParameterArray */:
+		case 312 /* ParameterArray */:
 			return objectParameterArray$view(data, handle, route);
-		case 312 /* ConstructorInitializer */:
+		case 313 /* ConstructorInitializer */:
 			return objectConstructorInitializer$view(data, handle, route);
-		case 313 /* ArgumentList */:
+		case 314 /* ArgumentList */:
 			return objectArgumentList$view(data, handle, route);
-		case 314 /* TuplePattern */:
+		case 315 /* TuplePattern */:
 			return objectTuplePattern$view(data, handle, route);
-		case 316 /* Block */:
+		case 317 /* Block */:
 			return objectBlock$view(data, handle, route);
-		case 317 /* ArrowExpressionClause */:
+		case 318 /* ArrowExpressionClause */:
 			return objectArrowExpressionClause$view(data, handle, route);
-		case 319 /* VariableDeclaration */:
+		case 320 /* VariableDeclaration */:
 			return objectVariableDeclaration$view(data, handle, route);
-		case 320 /* UsingVariableDeclaration */:
+		case 321 /* UsingVariableDeclaration */:
 			return objectUsingVariableDeclaration$view(data, handle, route);
-		case 321 /* VariableDeclarator */:
+		case 322 /* VariableDeclarator */:
 			return objectVariableDeclarator$view(data, handle, route);
-		case 322 /* UsingVariableDeclarator */:
+		case 323 /* UsingVariableDeclarator */:
 			return objectUsingVariableDeclarator$view(data, handle, route);
-		case 323 /* BracketedArgumentList */:
+		case 324 /* BracketedArgumentList */:
 			return objectBracketedArgumentList$view(data, handle, route, given);
-		case 325 /* AliasQualifiedName */:
+		case 326 /* AliasQualifiedName */:
+		case 595 /* AliasQualifiedName */:
 			return objectAliasQualifiedName$view(data, handle, route);
-		case 327 /* QualifiedName */:
+		case 328 /* QualifiedName */:
+		case 594 /* QualifiedName */:
 			return objectQualifiedName$view(data, handle, route);
-		case 328 /* GenericName */:
-		case 586 /* GenericName */:
+		case 329 /* GenericName */:
+		case 597 /* GenericName */:
+		case 593 /* GenericName */:
 			return objectGenericName$view(data, handle, route);
-		case 329 /* TypeArgumentList */:
-		case 585 /* TypeArgumentList */:
+		case 330 /* TypeArgumentList */:
+		case 596 /* TypeArgumentList */:
 			return objectTypeArgumentList$view(data, handle, route);
-		case 332 /* ArrayType */:
+		case 333 /* ArrayType */:
 			return objectArrayType$view(data, handle, route);
-		case 334 /* ArrayRankSpecifier */:
+		case 335 /* ArrayRankSpecifier */:
 			return objectArrayRankSpecifier$view(data, handle, route);
-		case 335 /* NullableType */:
+		case 336 /* NullableType */:
 			return objectNullableType$view(data, handle, route);
-		case 336 /* PointerType */:
+		case 337 /* PointerType */:
 			return objectPointerType$view(data, handle, route);
-		case 338 /* FunctionPointerType */:
+		case 339 /* FunctionPointerType */:
 			return objectFunctionPointerType$view(data, handle, route);
-		case 339 /* CallingConvention */:
+		case 340 /* CallingConvention */:
 			return objectCallingConvention$view(data, handle, route);
-		case 340 /* FunctionPointerParameter */:
+		case 341 /* FunctionPointerParameter */:
 			return objectFunctionPointerParameter$view(data, handle, route);
-		case 342 /* RefType */:
+		case 343 /* RefType */:
 			return objectRefType$view(data, handle, route);
-		case 344 /* ScopedType */:
+		case 345 /* ScopedType */:
 			return objectScopedType$view(data, handle, route);
-		case 346 /* TupleType */:
+		case 347 /* TupleType */:
 			return objectTupleType$view(data, handle, route);
-		case 347 /* TupleElement */:
+		case 348 /* TupleElement */:
 			return objectTupleElement$view(data, handle, route);
-		case 350 /* CheckedStatement */:
+		case 351 /* CheckedStatement */:
 			return objectCheckedStatement$view(data, handle, route);
-		case 352 /* DoStatement */:
+		case 353 /* DoStatement */:
 			return objectDoStatement$view(data, handle, route);
-		case 354 /* ExpressionStatement */:
+		case 355 /* ExpressionStatement */:
 			return objectExpressionStatement$view(data, handle, route);
-		case 355 /* FixedStatement */:
+		case 356 /* FixedStatement */:
 			return objectFixedStatement$view(data, handle, route);
-		case 356 /* ForStatement */:
+		case 357 /* ForStatement */:
 			return objectForStatement$view(data, handle, route);
-		case 358 /* ReturnStatement */:
+		case 359 /* ReturnStatement */:
 			return objectReturnStatement$view(data, handle, route);
-		case 359 /* LockStatement */:
+		case 360 /* LockStatement */:
 			return objectLockStatement$view(data, handle, route);
-		case 362 /* SwitchBody */:
+		case 363 /* SwitchBody */:
 			return objectSwitchBody$view(data, handle, route);
-		case 364 /* ThrowStatement */:
+		case 365 /* ThrowStatement */:
 			return objectThrowStatement$view(data, handle, route);
-		case 365 /* TryStatement */:
+		case 366 /* TryStatement */:
 			return objectTryStatement$view(data, handle, route);
-		case 366 /* CatchClause */:
+		case 367 /* CatchClause */:
 			return objectCatchClause$view(data, handle, route);
-		case 367 /* CatchDeclaration */:
+		case 368 /* CatchDeclaration */:
 			return objectCatchDeclaration$view(data, handle, route);
-		case 368 /* CatchFilterClause */:
+		case 369 /* CatchFilterClause */:
 			return objectCatchFilterClause$view(data, handle, route);
-		case 369 /* FinallyClause */:
+		case 370 /* FinallyClause */:
 			return objectFinallyClause$view(data, handle, route);
-		case 370 /* UnsafeStatement */:
+		case 371 /* UnsafeStatement */:
 			return objectUnsafeStatement$view(data, handle, route);
-		case 371 /* UsingStatement */:
+		case 372 /* UsingStatement */:
 			return objectUsingStatement$view(data, handle, route);
-		case 372 /* ForeachStatement */:
+		case 373 /* ForeachStatement */:
 			return objectForeachStatement$view(data, handle, route);
-		case 375 /* LabeledStatement */:
+		case 376 /* LabeledStatement */:
 			return objectLabeledStatement$view(data, handle, route);
-		case 376 /* IfStatement */:
+		case 377 /* IfStatement */:
 			return objectIfStatement$view(data, handle, route);
-		case 377 /* WhileStatement */:
+		case 378 /* WhileStatement */:
 			return objectWhileStatement$view(data, handle, route);
-		case 378 /* LocalDeclarationStatement */:
+		case 379 /* LocalDeclarationStatement */:
 			return objectLocalDeclarationStatement$view(data, handle, route);
-		case 379 /* LocalFunctionStatement */:
+		case 380 /* LocalFunctionStatement */:
 			return objectLocalFunctionStatement$view(data, handle, route);
-		case 382 /* ParenthesizedPatternWithDesignation */:
+		case 383 /* ParenthesizedPatternWithDesignation */:
 			return objectParenthesizedPatternWithDesignation$view(data, handle, route);
-		case 383 /* ConstantPattern */:
+		case 384 /* ConstantPattern */:
 			return objectConstantPattern$view(data, handle, route);
-		case 384 /* ParenthesizedPattern */:
+		case 385 /* ParenthesizedPattern */:
 			return objectParenthesizedPattern$view(data, handle, route);
-		case 385 /* VarPattern */:
+		case 386 /* VarPattern */:
 			return objectVarPattern$view(data, handle, route);
-		case 386 /* TypePattern */:
+		case 387 /* TypePattern */:
 			return objectTypePattern$view(data, handle, route);
-		case 387 /* ListPattern */:
+		case 388 /* ListPattern */:
 			return objectListPattern$view(data, handle, route);
-		case 388 /* RecursivePattern */:
+		case 389 /* RecursivePattern */:
 			return objectRecursivePattern$view(data, handle, route);
-		case 389 /* PositionalPatternClause */:
+		case 390 /* PositionalPatternClause */:
 			return objectPositionalPatternClause$view(data, handle, route);
-		case 390 /* PropertyPatternClause */:
+		case 391 /* PropertyPatternClause */:
 			return objectPropertyPatternClause$view(data, handle, route, given);
-		case 391 /* Subpattern */:
+		case 392 /* Subpattern */:
 			return objectSubpattern$view(data, handle, route);
-		case 392 /* RelationalPattern */:
+		case 393 /* RelationalPattern */:
 			return objectRelationalPattern$view(data, handle, route);
-		case 393 /* NegatedPattern */:
+		case 394 /* NegatedPattern */:
 			return objectNegatedPattern$view(data, handle, route);
-		case 394 /* AndPattern */:
+		case 395 /* AndPattern */:
 			return objectAndPattern$view(data, handle, route);
-		case 395 /* OrPattern */:
+		case 396 /* OrPattern */:
 			return objectOrPattern$view(data, handle, route);
-		case 396 /* DeclarationPattern */:
+		case 397 /* DeclarationPattern */:
 			return objectDeclarationPattern$view(data, handle, route);
-		case 397 /* VariableDesignation */:
+		case 398 /* VariableDesignation */:
 			return objectVariableDesignation$view(data, handle, route);
-		case 398 /* ParenthesizedVariableDesignation */:
+		case 399 /* ParenthesizedVariableDesignation */:
 			return objectParenthesizedVariableDesignation$view(data, handle, route);
-		case 403 /* AssignmentExpression */:
+		case 404 /* AssignmentExpression */:
 			return objectAssignmentExpression$view(data, handle, route);
-		case 404 /* BinaryExpression */:
+		case 405 /* BinaryExpression */:
 			return objectBinaryExpression$view(data, handle, route);
-		case 407 /* PointerIndirectionExpression */:
+		case 408 /* PointerIndirectionExpression */:
 			return objectPointerIndirectionExpression$view(data, handle, route);
-		case 408 /* QueryExpression */:
+		case 409 /* QueryExpression */:
 			return objectQueryExpression$view(data, handle, route);
-		case 409 /* FromClause */:
+		case 410 /* FromClause */:
 			return objectFromClause$view(data, handle, route);
-		case 411 /* JoinClause */:
+		case 412 /* JoinClause */:
 			return objectJoinClause$view(data, handle, route);
-		case 414 /* JoinIntoClause */:
+		case 415 /* JoinIntoClause */:
 			return objectJoinIntoClause$view(data, handle, route);
-		case 415 /* LetClause */:
+		case 416 /* LetClause */:
 			return objectLetClause$view(data, handle, route);
-		case 416 /* OrderByClause */:
+		case 417 /* OrderByClause */:
 			return objectOrderByClause$view(data, handle, route);
-		case 417 /* WhereClause */:
+		case 418 /* WhereClause */:
 			return objectWhereClause$view(data, handle, route);
-		case 419 /* GroupClause */:
+		case 420 /* GroupClause */:
 			return objectGroupClause$view(data, handle, route);
-		case 420 /* SelectClause */:
+		case 421 /* SelectClause */:
 			return objectSelectClause$view(data, handle, route);
-		case 421 /* ConditionalExpression */:
+		case 422 /* ConditionalExpression */:
 			return objectConditionalExpression$view(data, handle, route);
-		case 423 /* AsExpression */:
+		case 424 /* AsExpression */:
 			return objectAsExpression$view(data, handle, route);
-		case 424 /* IsExpression */:
+		case 425 /* IsExpression */:
 			return objectIsExpression$view(data, handle, route);
-		case 425 /* CastExpression */:
+		case 426 /* CastExpression */:
 			return objectCastExpression$view(data, handle, route);
-		case 426 /* CheckedExpression */:
+		case 427 /* CheckedExpression */:
 			return objectCheckedExpression$view(data, handle, route);
-		case 427 /* InvocationExpression */:
+		case 428 /* InvocationExpression */:
 			return objectInvocationExpression$view(data, handle, route);
-		case 428 /* SwitchExpression */:
+		case 429 /* SwitchExpression */:
 			return objectSwitchExpression$view(data, handle, route);
-		case 430 /* SwitchExpressionArm */:
+		case 431 /* SwitchExpressionArm */:
 			return objectSwitchExpressionArm$view(data, handle, route);
-		case 431 /* WhenClause */:
+		case 432 /* WhenClause */:
 			return objectWhenClause$view(data, handle, route);
-		case 432 /* AwaitExpression */:
+		case 433 /* AwaitExpression */:
 			return objectAwaitExpression$view(data, handle, route);
-		case 433 /* ThrowExpression */:
+		case 434 /* ThrowExpression */:
 			return objectThrowExpression$view(data, handle, route);
-		case 434 /* ElementAccessExpression */:
+		case 435 /* ElementAccessExpression */:
 			return objectElementAccessExpression$view(data, handle, route);
-		case 439 /* Interpolation */:
+		case 440 /* Interpolation */:
 			return objectInterpolation$view(data, handle, route);
-		case 440 /* InterpolationAlignmentClause */:
+		case 441 /* InterpolationAlignmentClause */:
 			return objectInterpolationAlignmentClause$view(data, handle, route);
-		case 441 /* InterpolationFormatClause */:
+		case 442 /* InterpolationFormatClause */:
 			return objectInterpolationFormatClause$view(data, handle, route);
-		case 442 /* MemberAccessExpression */:
+		case 443 /* MemberAccessExpression */:
 			return objectMemberAccessExpression$view(data, handle, route);
-		case 443 /* MemberBindingExpression */:
+		case 444 /* MemberBindingExpression */:
 			return objectMemberBindingExpression$view(data, handle, route);
-		case 444 /* ObjectCreationExpression */:
+		case 445 /* ObjectCreationExpression */:
 			return objectObjectCreationExpression$view(data, handle, route);
-		case 445 /* ParenthesizedExpression */:
+		case 446 /* ParenthesizedExpression */:
 			return objectParenthesizedExpression$view(data, handle, route);
-		case 446 /* ParenthesizedLvalueExpression */:
+		case 447 /* ParenthesizedLvalueExpression */:
 			return objectParenthesizedLvalueExpression$view(data, handle, route);
-		case 447 /* LambdaExpression */:
+		case 448 /* LambdaExpression */:
 			return objectLambdaExpression$view(data, handle, route);
-		case 450 /* ArrayCreationExpression */:
+		case 451 /* ArrayCreationExpression */:
 			return objectArrayCreationExpression$view(data, handle, route);
-		case 451 /* AnonymousMethodExpression */:
+		case 452 /* AnonymousMethodExpression */:
 			return objectAnonymousMethodExpression$view(data, handle, route);
-		case 452 /* AnonymousObjectCreationExpression */:
+		case 453 /* AnonymousObjectCreationExpression */:
 			return objectAnonymousObjectCreationExpression$view(data, handle, route, given);
-		case 454 /* ImplicitArrayCreationExpression */:
+		case 455 /* ImplicitArrayCreationExpression */:
 			return objectImplicitArrayCreationExpression$view(data, handle, route);
-		case 455 /* ImplicitObjectCreationExpression */:
+		case 456 /* ImplicitObjectCreationExpression */:
 			return objectImplicitObjectCreationExpression$view(data, handle, route);
-		case 456 /* ImplicitStackallocExpression */:
+		case 457 /* ImplicitStackallocExpression */:
 			return objectImplicitStackallocExpression$view(data, handle, route);
-		case 457 /* CollectionExpression */:
+		case 458 /* CollectionExpression */:
 			return objectCollectionExpression$view(data, handle, route, given);
-		case 458 /* CollectionElement */:
+		case 459 /* CollectionElement */:
 			return objectCollectionElement$view(data, handle, route);
-		case 459 /* ExpressionElement */:
+		case 460 /* ExpressionElement */:
 			return objectExpressionElement$view(data, handle, route);
-		case 460 /* SpreadElement */:
+		case 461 /* SpreadElement */:
 			return objectSpreadElement$view(data, handle, route);
-		case 461 /* InitializerExpression */:
+		case 462 /* InitializerExpression */:
 			return objectInitializerExpression$view(data, handle, route, given);
-		case 462 /* DeclarationExpression */:
+		case 463 /* DeclarationExpression */:
 			return objectDeclarationExpression$view(data, handle, route);
-		case 463 /* DefaultExpression */:
+		case 464 /* DefaultExpression */:
 			return objectDefaultExpression$view(data, handle, route);
-		case 464 /* WithExpression */:
+		case 465 /* WithExpression */:
 			return objectWithExpression$view(data, handle, route);
-		case 466 /* WithInitializer */:
+		case 467 /* WithInitializer */:
 			return objectWithInitializer$view(data, handle, route);
-		case 467 /* SizeofExpression */:
+		case 468 /* SizeofExpression */:
 			return objectSizeofExpression$view(data, handle, route);
-		case 468 /* TypeofExpression */:
+		case 469 /* TypeofExpression */:
 			return objectTypeofExpression$view(data, handle, route);
-		case 469 /* MakerefExpression */:
+		case 470 /* MakerefExpression */:
 			return objectMakerefExpression$view(data, handle, route);
-		case 470 /* RefExpression */:
+		case 471 /* RefExpression */:
 			return objectRefExpression$view(data, handle, route);
-		case 471 /* ReftypeExpression */:
+		case 472 /* ReftypeExpression */:
 			return objectReftypeExpression$view(data, handle, route);
-		case 472 /* RefvalueExpression */:
+		case 473 /* RefvalueExpression */:
 			return objectRefvalueExpression$view(data, handle, route);
-		case 473 /* StackallocExpression */:
+		case 474 /* StackallocExpression */:
 			return objectStackallocExpression$view(data, handle, route);
-		case 474 /* RangeExpression */:
+		case 475 /* RangeExpression */:
 			return objectRangeExpression$view(data, handle, route);
-		case 475 /* TupleExpression */:
+		case 476 /* TupleExpression */:
 			return objectTupleExpression$view(data, handle, route);
-		case 480 /* StringLiteral */:
+		case 481 /* StringLiteral */:
 			return objectStringLiteral$view(data, handle, route);
 		case 138 /* StringLiteralEncoding */:
 			return objectStringLiteralEncoding$view(data, handle, route);
-		case 483 /* RawStringLiteral */:
+		case 484 /* RawStringLiteral */:
 			return objectRawStringLiteral$view(data, handle, route);
 		case 139 /* RawStringLiteralText */:
 			return objectRawStringLiteralText$view(data, handle, route);
-		case 485 /* PreprocIf */:
+		case 486 /* PreprocIf */:
 			return objectPreprocIf$view(data, handle, route);
-		case 486 /* PreprocElse */:
+		case 487 /* PreprocElse */:
 			return objectPreprocElse$view(data, handle, route);
-		case 487 /* PreprocElif */:
+		case 488 /* PreprocElif */:
 			return objectPreprocElif$view(data, handle, route);
-		case 488 /* PreprocIfInTopLevel */:
+		case 489 /* PreprocIfInTopLevel */:
 			return objectPreprocIfInTopLevel$view(data, handle, route);
-		case 489 /* PreprocElseInTopLevel */:
+		case 490 /* PreprocElseInTopLevel */:
 			return objectPreprocElseInTopLevel$view(data, handle, route);
-		case 490 /* PreprocElifInTopLevel */:
+		case 491 /* PreprocElifInTopLevel */:
 			return objectPreprocElifInTopLevel$view(data, handle, route);
-		case 491 /* PreprocIfInExpression */:
+		case 492 /* PreprocIfInExpression */:
 			return objectPreprocIfInExpression$view(data, handle, route);
-		case 492 /* PreprocElseInExpression */:
+		case 493 /* PreprocElseInExpression */:
 			return objectPreprocElseInExpression$view(data, handle, route);
-		case 493 /* PreprocElifInExpression */:
+		case 494 /* PreprocElifInExpression */:
 			return objectPreprocElifInExpression$view(data, handle, route);
-		case 494 /* PreprocIfInEnumMemberDeclaration */:
+		case 495 /* PreprocIfInEnumMemberDeclaration */:
 			return objectPreprocIfInEnumMemberDeclaration$view(data, handle, route);
-		case 495 /* PreprocElseInEnumMemberDeclaration */:
+		case 496 /* PreprocElseInEnumMemberDeclaration */:
 			return objectPreprocElseInEnumMemberDeclaration$view(data, handle, route);
-		case 496 /* PreprocElifInEnumMemberDeclaration */:
+		case 497 /* PreprocElifInEnumMemberDeclaration */:
 			return objectPreprocElifInEnumMemberDeclaration$view(data, handle, route);
-		case 497 /* PreprocIfInAttributeList */:
+		case 498 /* PreprocIfInAttributeList */:
 			return objectPreprocIfInAttributeList$view(data, handle, route);
-		case 498 /* PreprocElseInAttributeList */:
+		case 499 /* PreprocElseInAttributeList */:
 			return objectPreprocElseInAttributeList$view(data, handle, route);
-		case 499 /* PreprocElifInAttributeList */:
+		case 500 /* PreprocElifInAttributeList */:
 			return objectPreprocElifInAttributeList$view(data, handle, route);
-		case 501 /* PreprocParenthesizedExpression */:
+		case 502 /* PreprocParenthesizedExpression */:
 			return objectPreprocParenthesizedExpression$view(data, handle, route);
-		case 502 /* UnaryExpression */:
+		case 503 /* UnaryExpression */:
 			return objectUnaryExpression$view(data, handle, route);
-		case 503 /* PreprocBinaryExpression */:
+		case 504 /* PreprocBinaryExpression */:
 			return objectPreprocBinaryExpression$view(data, handle, route);
-		case 504 /* PreprocRegion */:
+		case 505 /* PreprocRegion */:
 			return objectPreprocRegion$view(data, handle, route);
-		case 505 /* PreprocEndregion */:
+		case 506 /* PreprocEndregion */:
 			return objectPreprocEndregion$view(data, handle, route);
-		case 506 /* PreprocLine */:
+		case 507 /* PreprocLine */:
 			return objectPreprocLine$view(data, handle, route);
-		case 507 /* PreprocPragma */:
+		case 508 /* PreprocPragma */:
 			return objectPreprocPragma$view(data, handle, route);
-		case 508 /* PreprocNullable */:
+		case 509 /* PreprocNullable */:
 			return objectPreprocNullable$view(data, handle, route);
-		case 509 /* PreprocError */:
+		case 510 /* PreprocError */:
 			return objectPreprocError$view(data, handle, route);
-		case 510 /* PreprocWarning */:
+		case 511 /* PreprocWarning */:
 			return objectPreprocWarning$view(data, handle, route);
-		case 511 /* PreprocDefine */:
+		case 512 /* PreprocDefine */:
 			return objectPreprocDefine$view(data, handle, route);
-		case 512 /* PreprocUndef */:
+		case 513 /* PreprocUndef */:
 			return objectPreprocUndef$view(data, handle, route);
 		case 164 /* ShebangDirective */:
 			return objectShebangDirective$view(data, handle, route);
@@ -21991,175 +22292,186 @@ export function viewNode(
 			return objectCommentArm1$view(data, handle, route);
 		case 168 /* CommentArm2 */:
 			return objectCommentArm2$view(data, handle, route);
-		case 513 /* EnumMemberDeclarationListElements */:
+		case 514 /* EnumMemberDeclarationListElements */:
 			return objectEnumMemberDeclarationListElements$view(data, handle, route, given);
-		case 515 /* Arguments */:
+		case 516 /* Arguments */:
 			return objectArguments$view(data, handle, route, given);
-		case 516 /* ListPatternElements */:
+		case 517 /* ListPatternElements */:
 			return objectListPatternElements$view(data, handle, route, given);
-		case 517 /* Subpatterns */:
+		case 518 /* Subpatterns */:
 			return objectSubpatterns$view(data, handle, route, given, contents);
-		case 518 /* SwitchExpressionArms */:
+		case 519 /* SwitchExpressionArms */:
 			return objectSwitchExpressionArms$view(data, handle, route, given);
-		case 519 /* AnonymousObjectMemberDeclarators */:
+		case 520 /* AnonymousObjectMemberDeclarators */:
 			return objectAnonymousObjectMemberDeclarators$view(data, handle, route, given);
-		case 520 /* CollectionElements */:
+		case 521 /* CollectionElements */:
 			return objectCollectionElements$view(data, handle, route, given);
-		case 521 /* Expressions */:
+		case 522 /* Expressions */:
 			return objectExpressions$view(data, handle, route, given);
-		case 522 /* WithInitializers */:
+		case 523 /* WithInitializers */:
 			return objectWithInitializers$view(data, handle, route, given);
-		case 523 /* PreprocLineArm1 */:
+		case 524 /* PreprocLineArm1 */:
 			return objectPreprocLineArm1$view(data, handle, route);
-		case 524 /* PreprocLineArm2 */:
+		case 525 /* PreprocLineArm2 */:
 			return objectPreprocLineArm2$view(data, handle, route);
-		case 525 /* PreprocPragmaArm1 */:
+		case 526 /* PreprocPragmaArm1 */:
 			return objectPreprocPragmaArm1$view(data, handle, route);
-		case 526 /* PreprocPragmaArm2 */:
+		case 527 /* PreprocPragmaArm2 */:
 			return objectPreprocPragmaArm2$view(data, handle, route);
-		case 527 /* PropertyDeclarationArm */:
+		case 528 /* PropertyDeclarationArm */:
 			return objectPropertyDeclarationArm$view(data, handle, route);
-		case 528 /* CallingConventionArm */:
+		case 529 /* CallingConventionArm */:
 			return objectCallingConventionArm$view(data, handle, route);
-		case 529 /* AnonymousObjectMemberDeclaratorArm */:
+		case 530 /* AnonymousObjectMemberDeclaratorArm */:
 			return objectAnonymousObjectMemberDeclaratorArm$view(data, handle, route);
-		case 537 /* SlicePattern */:
+		case 532 /* StatementExpressionList */:
+			return objectStatementExpressionList$view(data, handle, route);
+		case 533 /* InterfaceBase */:
+			return objectInterfaceBase$view(data, handle, route);
+		case 534 /* EnumBase */:
+			return objectEnumBase$view(data, handle, route);
+		case 542 /* SlicePattern */:
 			return objectSlicePattern$view(data, handle, route);
-		case 540 /* NamedArgument */:
+		case 545 /* NamedArgument */:
 			return objectNamedArgument$view(data, handle, route);
-		case 541 /* ReferenceArgument */:
+		case 546 /* ReferenceArgument */:
 			return objectReferenceArgument$view(data, handle, route);
-		case 542 /* NamedAttributeArgument */:
+		case 547 /* NamedAttributeArgument */:
 			return objectNamedAttributeArgument$view(data, handle, route);
-		case 543 /* PositionalAttributeArgument */:
+		case 548 /* PositionalAttributeArgument */:
 			return objectPositionalAttributeArgument$view(data, handle, route);
-		case 545 /* Modifiers */:
+		case 551 /* Modifiers */:
 			return objectModifiers$view(data, handle, route);
-		case 546 /* QueryContinuation */:
+		case 552 /* QueryContinuation */:
 			return objectQueryContinuation$view(data, handle, route);
-		case 547 /* ForeachVariableDeclaration */:
+		case 553 /* ForeachVariableDeclaration */:
 			return objectForeachVariableDeclaration$view(data, handle, route);
-		case 548 /* UsingDirectiveAlias */:
+		case 554 /* UsingDirectiveAlias */:
 			return objectUsingDirectiveAlias$view(data, handle, route);
-		case 549 /* UsingDirectiveNamespace */:
+		case 555 /* UsingDirectiveNamespace */:
 			return objectUsingDirectiveNamespace$view(data, handle, route);
-		case 551 /* Ordering */:
+		case 557 /* Ordering */:
 			return objectOrdering$view(data, handle, route);
-		case 552 /* SwitchStatementParenthesized */:
+		case 558 /* SwitchStatementParenthesized */:
 			return objectSwitchStatementParenthesized$view(data, handle, route);
-		case 553 /* SwitchStatementTuple */:
+		case 559 /* SwitchStatementTuple */:
 			return objectSwitchStatementTuple$view(data, handle, route);
-		case 554 /* TypeParameterConstraintClass */:
+		case 560 /* TypeParameterConstraintClass */:
 			return objectTypeParameterConstraintClass$view(data, handle, route);
-		case 558 /* TypeParameterConstraintDefault */:
+		case 564 /* TypeParameterConstraintDefault */:
 			return objectTypeParameterConstraintDefault$view(data, handle, route);
-		case 210 /* IntegerLiteralDecimal */:
+		case 211 /* IntegerLiteralDecimal */:
 			return objectIntegerLiteralDecimal$view(data, handle, route);
-		case 211 /* IntegerLiteralHex */:
+		case 212 /* IntegerLiteralHex */:
 			return objectIntegerLiteralHex$view(data, handle, route);
-		case 212 /* IntegerLiteralBinary */:
+		case 213 /* IntegerLiteralBinary */:
 			return objectIntegerLiteralBinary$view(data, handle, route);
-		case 213 /* RealLiteralPoint */:
+		case 214 /* RealLiteralPoint */:
 			return objectRealLiteralPoint$view(data, handle, route);
-		case 214 /* RealLiteralLeadingPoint */:
+		case 215 /* RealLiteralLeadingPoint */:
 			return objectRealLiteralLeadingPoint$view(data, handle, route);
-		case 215 /* RealLiteralScientific */:
+		case 216 /* RealLiteralScientific */:
 			return objectRealLiteralScientific$view(data, handle, route);
-		case 216 /* RealLiteralSuffixed */:
+		case 217 /* RealLiteralSuffixed */:
 			return objectRealLiteralSuffixed$view(data, handle, route);
-		case 559 /* InterpolatedStringExpressionRegular */:
+		case 565 /* InterpolatedStringExpressionRegular */:
 			return objectInterpolatedStringExpressionRegular$view(data, handle, route);
-		case 560 /* InterpolatedStringExpressionVerbatim */:
+		case 566 /* InterpolatedStringExpressionVerbatim */:
 			return objectInterpolatedStringExpressionVerbatim$view(data, handle, route);
-		case 561 /* InterpolatedStringExpressionRaw */:
+		case 567 /* InterpolatedStringExpressionRaw */:
 			return objectInterpolatedStringExpressionRaw$view(data, handle, route);
-		case 562 /* PostfixUnaryExpressionUpdate */:
+		case 568 /* BaseListClass */:
+			return objectBaseListClass$view(data, handle, route);
+		case 569 /* BaseListInterfaces */:
+			return objectBaseListInterfaces$view(data, handle, route);
+		case 570 /* PostfixUnaryExpressionUpdate */:
 			return objectPostfixUnaryExpressionUpdate$view(data, handle, route);
-		case 563 /* PostfixUnaryExpressionNonNull */:
+		case 571 /* PostfixUnaryExpressionNonNull */:
 			return objectPostfixUnaryExpressionNonNull$view(data, handle, route);
-		case 564 /* PrefixUnaryExpressionOperator */:
+		case 572 /* PrefixUnaryExpressionOperator */:
 			return objectPrefixUnaryExpressionOperator$view(data, handle, route);
-		case 565 /* PrefixUnaryExpressionUpdate */:
+		case 573 /* PrefixUnaryExpressionUpdate */:
 			return objectPrefixUnaryExpressionUpdate$view(data, handle, route);
-		case 566 /* PrefixUnaryExpressionReference */:
+		case 574 /* PrefixUnaryExpressionReference */:
 			return objectPrefixUnaryExpressionReference$view(data, handle, route);
-		case 567 /* AttributeListPlain */:
+		case 575 /* AttributeListPlain */:
 			return objectAttributeListPlain$view(data, handle, route);
-		case 569 /* YieldStatementReturn */:
+		case 577 /* YieldStatementReturn */:
 			return objectYieldStatementReturn$view(data, handle, route);
-		case 223 /* CharacterLiteralPlain */:
+		case 224 /* CharacterLiteralPlain */:
 			return objectCharacterLiteralPlain$view(data, handle, route);
-		case 224 /* CharacterLiteralEscapedSimple */:
+		case 225 /* CharacterLiteralEscapedSimple */:
 			return objectCharacterLiteralEscapedSimple$view(data, handle, route);
-		case 225 /* CharacterLiteralEscapedHex */:
+		case 226 /* CharacterLiteralEscapedHex */:
 			return objectCharacterLiteralEscapedHex$view(data, handle, route);
-		case 226 /* CharacterLiteralEscapedUnicodeFixed */:
+		case 227 /* CharacterLiteralEscapedUnicodeFixed */:
 			return objectCharacterLiteralEscapedUnicodeFixed$view(data, handle, route);
-		case 227 /* CharacterLiteralEscapedUnicodeWide */:
+		case 228 /* CharacterLiteralEscapedUnicodeWide */:
 			return objectCharacterLiteralEscapedUnicodeWide$view(data, handle, route);
-		case 228 /* EscapeSequenceSimple */:
+		case 229 /* EscapeSequenceSimple */:
 			return objectEscapeSequenceSimple$view(data, handle, route);
-		case 229 /* EscapeSequenceHex */:
+		case 230 /* EscapeSequenceHex */:
 			return objectEscapeSequenceHex$view(data, handle, route);
-		case 230 /* EscapeSequenceUnicodeFixed */:
+		case 231 /* EscapeSequenceUnicodeFixed */:
 			return objectEscapeSequenceUnicodeFixed$view(data, handle, route);
-		case 231 /* EscapeSequenceUnicodeWide */:
+		case 232 /* EscapeSequenceUnicodeWide */:
 			return objectEscapeSequenceUnicodeWide$view(data, handle, route);
-		case 232 /* VerbatimStringLiteralText */:
+		case 233 /* VerbatimStringLiteralText */:
 			return objectVerbatimStringLiteralText$view(data, handle, route);
-		case 233 /* VerbatimStringLiteralBytes */:
+		case 234 /* VerbatimStringLiteralBytes */:
 			return objectVerbatimStringLiteralBytes$view(data, handle, route);
-		case 572 /* EnumDeclarationWithBody */:
+		case 580 /* EnumDeclarationWithBody */:
 			return objectEnumDeclarationWithBody$view(data, handle, route);
-		case 573 /* EnumDeclarationWithoutBody */:
+		case 581 /* EnumDeclarationWithoutBody */:
 			return objectEnumDeclarationWithoutBody$view(data, handle, route);
-		case 574 /* DeclarationListBodyWithBody */:
+		case 582 /* DeclarationListBodyWithBody */:
 			return objectDeclarationListBodyWithBody$view(data, handle, route);
-		case 576 /* RecordDeclarationClass */:
+		case 584 /* RecordDeclarationClass */:
 			return objectRecordDeclarationClass$view(data, handle, route);
-		case 577 /* RecordDeclarationStruct */:
+		case 585 /* RecordDeclarationStruct */:
 			return objectRecordDeclarationStruct$view(data, handle, route);
-		case 578 /* ConditionalAccessExpressionMember */:
+		case 586 /* ConditionalAccessExpressionMember */:
 			return objectConditionalAccessExpressionMember$view(data, handle, route);
-		case 579 /* ConditionalAccessExpressionSubscript */:
+		case 587 /* ConditionalAccessExpressionSubscript */:
 			return objectConditionalAccessExpressionSubscript$view(data, handle, route);
-		case 580 /* SwitchSectionCase */:
+		case 588 /* SwitchSectionCase */:
 			return objectSwitchSectionCase$view(data, handle, route);
-		case 581 /* SwitchSectionDefault */:
+		case 589 /* SwitchSectionDefault */:
 			return objectSwitchSectionDefault$view(data, handle, route);
-		case 582 /* GotoStatementLabel */:
+		case 590 /* GotoStatementLabel */:
 			return objectGotoStatementLabel$view(data, handle, route);
-		case 583 /* GotoStatementCase */:
+		case 591 /* GotoStatementCase */:
 			return objectGotoStatementCase$view(data, handle, route);
-		case 238 /* InterpolationVerbatimStart */:
+		case 239 /* InterpolationVerbatimStart */:
 			return objectInterpolationVerbatimStart$view(data, handle, route);
-		case 239 /* InterpolationRawStart */:
+		case 240 /* InterpolationRawStart */:
 			return objectInterpolationRawStart$view(data, handle, route);
-		case 240 /* InterpolationStartQuote */:
+		case 241 /* InterpolationStartQuote */:
 			return objectInterpolationStartQuote$view(data, handle, route);
-		case 241 /* InterpolationEndQuote */:
+		case 242 /* InterpolationEndQuote */:
 			return objectInterpolationEndQuote$view(data, handle, route);
-		case 242 /* InterpolationOpenBrace */:
+		case 243 /* InterpolationOpenBrace */:
 			return objectInterpolationOpenBrace$view(data, handle, route);
-		case 243 /* InterpolationCloseBrace */:
+		case 244 /* InterpolationCloseBrace */:
 			return objectInterpolationCloseBrace$view(data, handle, route);
-		case 245 /* RawStringStart */:
+		case 246 /* RawStringStart */:
 			return objectRawStringStart$view(data, handle, route);
-		case 246 /* RawStringEnd */:
+		case 247 /* RawStringEnd */:
 			return objectRawStringEnd$view(data, handle, route);
-		case 261 /* ListAttribute */:
-		case 568 /* ListAttribute */:
+		case 262 /* ListAttribute */:
+		case 576 /* ListAttribute */:
 			return objectListAttribute$view(data, handle, route);
-		case 637 /* ElementBindingExpression */:
+		case 649 /* ElementBindingExpression */:
 			return objectElementBindingExpression$view(data, handle, route);
-		case 638 /* InterpolationQuote */:
+		case 650 /* InterpolationQuote */:
 			return objectInterpolationQuote$view(data, handle, route);
 		case 124 /* InterpolationFormatClauseText */:
 		case 137 /* StringLiteralContent */:
 		case 1 /* Identifier */:
 		case 143 /* PreprocIfText2 */:
-		case 244 /* StringContent */:
-		case 247 /* RawStringContent */:
+		case 192 /* InterfaceIdentifier */:
+		case 245 /* StringContent */:
+		case 248 /* RawStringContent */:
 			return leafView(data, handle, route);
 		case 147 /* PreprocArg */:
 			return interiorLeafView(data, handle, route);

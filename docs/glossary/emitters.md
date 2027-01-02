@@ -142,7 +142,7 @@ The trivia hook: the `trivia` member of the language hooks: the generated facts,
 
 ### `packages/codegen/src/emitters/pinned/refused-words.ts::emitRefusedWords`
 
-The grammar's `src/refused-words.ts`: one function per distinct list of words a slot refuses (`refusedWordsOf`), each a `switch` from the word to why the grammar can't take it there, and `undefined` for any other text. The build functions call them before they place a text in the slot. A grammar whose slots refuse no word has no such module.
+The grammar's `src/refused-words.ts`: one function per distinct list of words a slot refuses (`refusedWordsOf`), each a test of the patterns it refuses and a `switch` from the word to why the grammar can't take it there, and `undefined` for any other text. The build functions call them before they place a text in the slot. A grammar whose slots refuse no word has no such module.
 
 ### `packages/codegen/src/emitters/inputs/types.ts::TypesItem`
 
@@ -1557,7 +1557,7 @@ Every kind with a parser id that a kind id alone renders as text (`compiler/mode
 
 ### `packages/codegen/src/emitters/kind-id-rust.ts::decidedKindOf`
 
-The kind a node with a grammar id and a display id stamps, as codegen's one fact for it: the display id where the grammar claims the node by it (`displayClaimedIds`), or where the node's grammar id is one the display kind takes (`foldedTokens`: a token the display id folds, `shownFolds`, or a kind under the display kind's fold, a folded copy among them), and the grammar id everywhere else. The display kind's native node admits a folded token by this stamp, so a row holds the kind the read stamps. The `decided_kind` match in each grammar's `kind_ids.rs` prints these arm sets, and the boundary arms are keyed by `of`.
+The kind a node with a grammar id and a display id stamps, as codegen's one fact for it: the display id where the grammar claims the node by it (`displayClaimedIds`), or where the node's grammar id is one the display kind takes (`foldedTokens`: a token the display id folds, `shownFolds`, or a kind under the display kind's fold, a folded copy among them), or a pattern token the grammar shows as its word (`relaxedTokensOf`), and the grammar id everywhere else. The display kind's native node admits a folded token by this stamp, so a row holds the kind the read stamps. The `decided_kind` match in each grammar's `kind_ids.rs` prints these arm sets, and the boundary arms are keyed by `of`.
 
 ### `packages/codegen/src/emitters/kind-id-rust.ts::DecidedKindCtx`
 
@@ -2011,8 +2011,9 @@ alone.
 
 ```text
 // Claim each accepted kind id once. Unit claims come first, from
-// `unitKindIdsOf`, then the blank id, then each payload variant's
-// accepted ids; an id already claimed stays with its first claimant.
+// `unitKindIdsOf`, then the blank id, then each payload variant's own id,
+// then its other accepted ids (`claimMemberIds`); an id already claimed
+// stays with its first claimant.
 ```
 
 #### body
@@ -9227,6 +9228,10 @@ answers the kind's own id.
 // references are fine at Rust module scope).
 ```
 
+### `packages/codegen/src/emitters/render-module.ts::claimMemberIds`
+
+Claims each member's kind ids for its variant, every member's own ids before any member's accepted ids, so an id goes to the kind it names and not to a token shown as it, whichever the grammar lists first. C#'s `generic_name` lists `alias($._interface_identifier, $.identifier)` before `identifier`, and a plain name still reads as `Identifier`. An id already claimed stays with its claimant.
+
 ### `packages/codegen/src/emitters/render-module.ts::claimSupertypeIds`
 
 The kind ids each member of a supertype's enum claims, by variant. The
@@ -9237,8 +9242,8 @@ hidden supertype visible (`alias($._expression_except_range,
 $.expression_group1)`): its nodes arrive under the alias occurrence's own id
 with their child under a kind-keyed slot, which no member decodes.
 
-Members then claim in stored-kind-id-first order (`kindIdStoredFirst`):
-every member's own ids, then every member's accepted ids. An aliased arm's
+Members then claim in stored-kind-id-first order (`kindIdStoredFirst`) through
+`claimMemberIds`: every member's own ids, then every member's accepted ids. An aliased arm's
 accepted ids include its parse name's id (`parseNames.get(subKind)`), the
 id tree-sitter emits at that arm's position. An id goes to its first
 claimant. Owner-kind and supertype-membership ids stay name-resolved; enum
@@ -13367,7 +13372,7 @@ Wraps a builder's positional items in `rejectBareText(items, '<Kind>.<propertyNa
 
 ### `packages/codegen/src/emitters/factories.ts::wordSiteOf`
 
-The words a slot refuses where text becomes its word leaf, each with the reason its refusal prints: the slot's stamped `reservedWords` as `is a reserved word`, then its `seatedKeywordTexts` as `is this slot's keyword`, which wins for a text that is both, as the keyword arm is what the parser reads there. `undefined` when the slot refuses nothing. Each distinct set of words is written as one function that answers a word's reason (`emitRefusedWords`); the loose resolvers ask it once, where they make the word (`_word`), and name the slot by the label `'<Kind>.<slot>'`. Nothing checks a built node's text again: a word built in a looser context and moved into this slot is not refused.
+The words a slot refuses where text becomes its word leaf, each with the reason its refusal prints: the slot's stamped `reservedWords` as `is a reserved word`, then its `seatedKeywordTexts` as `is this slot's keyword`, which wins for a text that is both, as the keyword arm is what the parser reads there. A token of the slot's wordset (`reservedTokens`) stands in it under the token's name, with its pattern and the reason `reads as <token>`: the parser reads such a text as that token, so it would land in another slot. `undefined` when the slot refuses nothing. Each distinct set of words is written as one function that answers a word's reason (`emitRefusedWords`); the loose resolvers ask it once, where they make the word (`_word`), and name the slot by the label `'<Kind>.<slot>'`. Nothing checks a built node's text again: a word built in a looser context and moved into this slot is not refused.
 
 ### `packages/codegen/src/emitters/factories.ts::wordMakerOf`
 

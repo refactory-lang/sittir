@@ -547,7 +547,10 @@ export interface PortableIds {
 	'element.struct': TSKindId.WithInitializer;
 	'element.struct.field': TSKindId.WithInitializer;
 	expression:
-		| 586
+		| 597
+		| 595
+		| 593
+		| 594
 		| TSKindId.AliasQualifiedName
 		| TSKindId.AnonymousMethodExpression
 		| TSKindId.AnonymousObjectCreationExpression
@@ -568,7 +571,6 @@ export interface PortableIds {
 		| TSKindId.ConditionalAccessExpressionMember
 		| TSKindId.ConditionalAccessExpressionSubscript
 		| TSKindId.ConditionalExpression
-		| TSKindId.ConstructorInitializer
 		| TSKindId.DeclarationExpression
 		| TSKindId.DefaultExpression
 		| TSKindId.ElementAccessExpression
@@ -608,7 +610,6 @@ export interface PortableIds {
 		| TSKindId.PrefixUnaryExpressionOperator
 		| TSKindId.PrefixUnaryExpressionReference
 		| TSKindId.PrefixUnaryExpressionUpdate
-		| TSKindId.PrimaryConstructorBaseType
 		| TSKindId.QualifiedName
 		| TSKindId.QueryExpression
 		| TSKindId.RangeExpression
@@ -680,15 +681,10 @@ export interface PortableIds {
 	'expression.binary.shift.right': TSKindId.BinaryExpression;
 	'expression.binary.shift.right_unsigned': TSKindId.BinaryExpression;
 	'expression.call':
-		| TSKindId.ConstructorInitializer
 		| TSKindId.ImplicitObjectCreationExpression
 		| TSKindId.InvocationExpression
-		| TSKindId.ObjectCreationExpression
-		| TSKindId.PrimaryConstructorBaseType;
-	'expression.call.construct':
-		| TSKindId.ImplicitObjectCreationExpression
-		| TSKindId.ObjectCreationExpression
-		| TSKindId.PrimaryConstructorBaseType;
+		| TSKindId.ObjectCreationExpression;
+	'expression.call.construct': TSKindId.ImplicitObjectCreationExpression | TSKindId.ObjectCreationExpression;
 	'expression.call.construct.inferred': TSKindId.ImplicitObjectCreationExpression;
 	'expression.call.member': TSKindId.InvocationExpression;
 	'expression.cast': TSKindId.AsExpression | TSKindId.CastExpression | TSKindId.PostfixUnaryExpressionNonNull;
@@ -722,7 +718,10 @@ export interface PortableIds {
 	'expression.declaration': TSKindId.DeclarationExpression;
 	'expression.function': TSKindId.AnonymousMethodExpression;
 	'expression.identifier':
-		| 586
+		| 597
+		| 595
+		| 593
+		| 594
 		| TSKindId.AliasQualifiedName
 		| TSKindId.BaseKeyword
 		| TSKindId.GenericName
@@ -800,7 +799,10 @@ export interface PortableIds {
 	'expression.yield': TSKindId.YieldStatementReturn;
 	file: TSKindId.CompilationUnit;
 	identifier:
-		| 586
+		| 597
+		| 595
+		| 593
+		| 594
 		| TSKindId.AliasQualifiedName
 		| TSKindId.BaseKeyword
 		| TSKindId.GenericName
@@ -808,9 +810,9 @@ export interface PortableIds {
 		| TSKindId.NullableType
 		| TSKindId.QualifiedName
 		| TSKindId.ThisKeyword;
-	'identifier.instantiation': 586 | TSKindId.GenericName | TSKindId.NullableType;
-	'identifier.qualified': TSKindId.AliasQualifiedName | TSKindId.QualifiedName;
-	'identifier.qualified.alias': TSKindId.AliasQualifiedName;
+	'identifier.instantiation': 597 | 593 | TSKindId.GenericName | TSKindId.NullableType;
+	'identifier.qualified': 595 | 594 | TSKindId.AliasQualifiedName | TSKindId.QualifiedName;
+	'identifier.qualified.alias': 595 | TSKindId.AliasQualifiedName;
 	'identifier.receiver': TSKindId.ThisKeyword;
 	'identifier.simple': TSKindId.Identifier;
 	'identifier.super': TSKindId.BaseKeyword;
@@ -912,7 +914,10 @@ export interface PortableIds {
 		| TSKindId.VerbatimStringLiteralBytes
 		| TSKindId.VerbatimStringLiteralText;
 	pattern:
-		| 586
+		| 597
+		| 595
+		| 593
+		| 594
 		| TSKindId.AliasQualifiedName
 		| TSKindId.AndPattern
 		| TSKindId.AnonymousMethodExpression
@@ -934,7 +939,6 @@ export interface PortableIds {
 		| TSKindId.ConditionalAccessExpressionMember
 		| TSKindId.ConditionalAccessExpressionSubscript
 		| TSKindId.ConditionalExpression
-		| TSKindId.ConstructorInitializer
 		| TSKindId.DeclarationExpression
 		| TSKindId.DeclarationPattern
 		| TSKindId.DefaultExpression
@@ -982,7 +986,6 @@ export interface PortableIds {
 		| TSKindId.PrefixUnaryExpressionOperator
 		| TSKindId.PrefixUnaryExpressionReference
 		| TSKindId.PrefixUnaryExpressionUpdate
-		| TSKindId.PrimaryConstructorBaseType
 		| TSKindId.QualifiedName
 		| TSKindId.QueryExpression
 		| TSKindId.RangeExpression
@@ -1018,7 +1021,10 @@ export interface PortableIds {
 		| TSKindId.WithExpression
 		| TSKindId.YieldStatementReturn;
 	'pattern.constant':
-		| 586
+		| 597
+		| 595
+		| 593
+		| 594
 		| TSKindId.AliasQualifiedName
 		| TSKindId.AnonymousMethodExpression
 		| TSKindId.AnonymousObjectCreationExpression
@@ -1039,7 +1045,6 @@ export interface PortableIds {
 		| TSKindId.ConditionalAccessExpressionMember
 		| TSKindId.ConditionalAccessExpressionSubscript
 		| TSKindId.ConditionalExpression
-		| TSKindId.ConstructorInitializer
 		| TSKindId.DeclarationExpression
 		| TSKindId.DefaultExpression
 		| TSKindId.ElementAccessExpression
@@ -1079,7 +1084,6 @@ export interface PortableIds {
 		| TSKindId.PrefixUnaryExpressionOperator
 		| TSKindId.PrefixUnaryExpressionReference
 		| TSKindId.PrefixUnaryExpressionUpdate
-		| TSKindId.PrimaryConstructorBaseType
 		| TSKindId.QualifiedName
 		| TSKindId.QueryExpression
 		| TSKindId.RangeExpression
@@ -1145,7 +1149,10 @@ export interface PortableIds {
 	'pattern.expression.unary': TSKindId.NegatedPattern;
 	'pattern.expression.unary.not': TSKindId.NegatedPattern;
 	'pattern.identifier':
-		| 586
+		| 597
+		| 595
+		| 593
+		| 594
 		| TSKindId.AliasQualifiedName
 		| TSKindId.BaseKeyword
 		| TSKindId.GenericName
@@ -1188,7 +1195,10 @@ export interface PortableIds {
 		| TSKindId.VerbatimStringLiteralText;
 	'pattern.wildcard': TSKindId.Discard;
 	statement:
-		| 586
+		| 597
+		| 595
+		| 593
+		| 594
 		| TSKindId.AccessorDeclaration
 		| TSKindId.AliasQualifiedName
 		| TSKindId.AnonymousMethodExpression
@@ -1217,7 +1227,6 @@ export interface PortableIds {
 		| TSKindId.ConditionalAccessExpressionSubscript
 		| TSKindId.ConditionalExpression
 		| TSKindId.ConstructorDeclaration
-		| TSKindId.ConstructorInitializer
 		| TSKindId.ContinueStatement
 		| TSKindId.ConversionOperatorDeclaration
 		| TSKindId.DeclarationExpression
@@ -1292,7 +1301,6 @@ export interface PortableIds {
 		| TSKindId.PrefixUnaryExpressionOperator
 		| TSKindId.PrefixUnaryExpressionReference
 		| TSKindId.PrefixUnaryExpressionUpdate
-		| TSKindId.PrimaryConstructorBaseType
 		| TSKindId.PropertyDeclaration
 		| TSKindId.QualifiedName
 		| TSKindId.QueryExpression
@@ -1388,7 +1396,10 @@ export interface PortableIds {
 		| TSKindId.VariableDeclarator;
 	'statement.empty': TSKindId.EmptyStatement;
 	'statement.expression':
-		| 586
+		| 597
+		| 595
+		| 593
+		| 594
 		| TSKindId.AliasQualifiedName
 		| TSKindId.AnonymousMethodExpression
 		| TSKindId.AnonymousObjectCreationExpression
@@ -1409,7 +1420,6 @@ export interface PortableIds {
 		| TSKindId.ConditionalAccessExpressionMember
 		| TSKindId.ConditionalAccessExpressionSubscript
 		| TSKindId.ConditionalExpression
-		| TSKindId.ConstructorInitializer
 		| TSKindId.DeclarationExpression
 		| TSKindId.DefaultExpression
 		| TSKindId.ElementAccessExpression
@@ -1449,7 +1459,6 @@ export interface PortableIds {
 		| TSKindId.PrefixUnaryExpressionOperator
 		| TSKindId.PrefixUnaryExpressionReference
 		| TSKindId.PrefixUnaryExpressionUpdate
-		| TSKindId.PrimaryConstructorBaseType
 		| TSKindId.QualifiedName
 		| TSKindId.QueryExpression
 		| TSKindId.RangeExpression
@@ -1497,7 +1506,10 @@ export interface PortableIds {
 	'statement.throw': TSKindId.ThrowStatement;
 	'statement.try': TSKindId.TryStatement;
 	type:
-		| 586
+		| 597
+		| 595
+		| 593
+		| 594
 		| TSKindId.AliasQualifiedName
 		| TSKindId.ArrayRankSpecifier
 		| TSKindId.ArrayType
@@ -1568,7 +1580,8 @@ export interface PortableIds {
 	'type.element.tuple': TSKindId.TupleElement;
 	'type.element.tuple.member': TSKindId.TupleElement;
 	'type.expression':
-		| 586
+		| 597
+		| 593
 		| TSKindId.ArrayType
 		| TSKindId.FunctionPointerType
 		| TSKindId.GenericName
@@ -1581,12 +1594,15 @@ export interface PortableIds {
 	'type.expression.collection.tuple': TSKindId.TupleType;
 	'type.expression.function': TSKindId.FunctionPointerType;
 	'type.expression.function.pointer': TSKindId.FunctionPointerType;
-	'type.expression.instantiation': 586 | TSKindId.GenericName | TSKindId.NullableType;
+	'type.expression.instantiation': 597 | 593 | TSKindId.GenericName | TSKindId.NullableType;
 	'type.expression.instantiation.nullable': TSKindId.NullableType;
 	'type.expression.reference': TSKindId.PointerType | TSKindId.RefType;
 	'type.expression.reference.raw': TSKindId.PointerType;
 	'type.identifier':
-		| 586
+		| 597
+		| 595
+		| 593
+		| 594
 		| TSKindId.AliasQualifiedName
 		| TSKindId.BaseKeyword
 		| TSKindId.GenericName
@@ -11243,25 +11259,16 @@ declare module '../types.js' {
 		};
 	}
 	interface ClassDeclaration {
-		readonly __slotModifiers__?: {
-			readonly typeParameters: 'contravariant' | 'covariant';
-			readonly baseList: 'readonly';
-		};
+		readonly __slotModifiers__?: { readonly typeParameters: 'contravariant' | 'covariant' };
 	}
 	interface StructDeclaration {
-		readonly __slotModifiers__?: {
-			readonly typeParameters: 'contravariant' | 'covariant';
-			readonly baseList: 'readonly';
-		};
+		readonly __slotModifiers__?: { readonly typeParameters: 'contravariant' | 'covariant' };
 	}
 	interface EnumMemberDeclaration {
 		readonly __slotModifiers__?: { readonly value: 'async' | 'optionalChain' | 'prefix' | 'raw' | 'static' };
 	}
 	interface InterfaceDeclaration {
-		readonly __slotModifiers__?: {
-			readonly typeParameters: 'contravariant' | 'covariant';
-			readonly baseList: 'readonly';
-		};
+		readonly __slotModifiers__?: { readonly typeParameters: 'contravariant' | 'covariant' };
 	}
 	interface DelegateDeclaration {
 		readonly __slotModifiers__?: {
@@ -11275,9 +11282,6 @@ declare module '../types.js' {
 	}
 	interface TypeParameterList {
 		readonly __slotModifiers__?: { readonly typeParameters: 'contravariant' | 'covariant' };
-	}
-	interface BaseList {
-		readonly __slotModifiers__?: { readonly types: 'readonly' };
 	}
 	interface TypeParameterConstraintsClause {
 		readonly __slotModifiers__?: { readonly bounds: 'nullable' };
@@ -11417,7 +11421,7 @@ declare module '../types.js' {
 		};
 	}
 	interface ExpressionStatement {
-		readonly __slotModifiers__?: { readonly expressionStatementExpression: 'prefix' | 'raw' };
+		readonly __slotModifiers__?: { readonly expressionStatementExpression: 'prefix' };
 	}
 	interface FixedStatement {
 		readonly __slotModifiers__?: { readonly statement: 'async' | 'disposable' | 'static' | 'unsafe' };
@@ -11425,7 +11429,7 @@ declare module '../types.js' {
 	interface ForStatement {
 		readonly __slotModifiers__?: {
 			readonly condition: 'async' | 'optionalChain' | 'prefix' | 'raw' | 'static';
-			readonly increments: 'async' | 'optionalChain' | 'prefix' | 'raw' | 'static';
+			readonly update: 'prefix';
 			readonly body: 'async' | 'disposable' | 'static' | 'unsafe';
 		};
 	}
@@ -11847,6 +11851,12 @@ declare module '../types.js' {
 	interface AnonymousObjectMemberDeclaratorArm {
 		readonly __slotModifiers__?: { readonly value: 'async' | 'optionalChain' | 'prefix' | 'raw' | 'static' };
 	}
+	interface StatementExpressionList {
+		readonly __slotModifiers__?: { readonly items: 'prefix' };
+	}
+	interface EnumBase {
+		readonly __slotModifiers__?: { readonly type: 'readonly' };
+	}
 	interface NamedArgument {
 		readonly __slotModifiers__?: { readonly value: 'async' | 'optionalChain' | 'prefix' | 'raw' | 'static' };
 	}
@@ -11896,10 +11906,10 @@ declare module '../types.js' {
 		readonly __slotModifiers__?: { readonly expression: 'async' | 'optionalChain' | 'prefix' | 'raw' | 'static' };
 	}
 	interface EnumDeclarationWithBody {
-		readonly __slotModifiers__?: { readonly baseList: 'readonly' };
+		readonly __slotModifiers__?: { readonly enumBase: 'readonly' };
 	}
 	interface EnumDeclarationWithoutBody {
-		readonly __slotModifiers__?: { readonly baseList: 'readonly' };
+		readonly __slotModifiers__?: { readonly enumBase: 'readonly' };
 	}
 	interface DeclarationListBodyWithBody {
 		readonly __slotModifiers__?: {
@@ -11923,16 +11933,10 @@ declare module '../types.js' {
 		};
 	}
 	interface RecordDeclarationClass {
-		readonly __slotModifiers__?: {
-			readonly typeParameters: 'contravariant' | 'covariant';
-			readonly baseList: 'readonly';
-		};
+		readonly __slotModifiers__?: { readonly typeParameters: 'contravariant' | 'covariant' };
 	}
 	interface RecordDeclarationStruct {
-		readonly __slotModifiers__?: {
-			readonly typeParameters: 'contravariant' | 'covariant';
-			readonly baseList: 'readonly';
-		};
+		readonly __slotModifiers__?: { readonly typeParameters: 'contravariant' | 'covariant' };
 	}
 	interface ConditionalAccessExpressionMember {
 		readonly __slotModifiers__?: { readonly object: 'async' | 'optionalChain' | 'static' };

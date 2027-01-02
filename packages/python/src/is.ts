@@ -632,22 +632,6 @@ export interface IsGuards {
 	> & {
 		readonly $type: TSKindId.NamedExpression;
 	};
-	namedExpressionLhs<
-		T extends
-			| {
-					readonly $type: number;
-			  }
-			| number
-	>(
-		v: T
-	): v is Extract<
-		T,
-		{
-			readonly $type: number;
-		}
-	> & {
-		readonly $type: TSKindId.NamedExpressionLhs;
-	};
 	returnStatement<
 		T extends
 			| {
@@ -6534,7 +6518,6 @@ export function guardsWith(test: KindTest): IsGuards {
 	const _kind_RelativeImport_guard = _g(TSKindId.RelativeImport);
 	const _kind_AliasedImport_guard = _g(TSKindId.AliasedImport);
 	const _kind_Chevron_guard = _g(TSKindId.Chevron);
-	const _kind_NamedExpressionLhs_guard = _g(TSKindId.NamedExpressionLhs);
 	const _kind_ElifClause_guard = _g(TSKindId.ElifClause);
 	const _kind_ElseClause_guard = _g(TSKindId.ElseClause);
 	const _kind_MatchBlock_guard = _g(TSKindId.MatchBlock);
@@ -6890,7 +6873,6 @@ export function guardsWith(test: KindTest): IsGuards {
 		assertStatement: _kind_AssertStatement_guard,
 		expressionStatement: _form_ExpressionStatement_guard,
 		namedExpression: _kind_NamedExpression_guard,
-		namedExpressionLhs: _kind_NamedExpressionLhs_guard,
 		returnStatement: _kind_ReturnStatement_guard,
 		deleteStatement: _kind_DeleteStatement_guard,
 		raiseStatement: _kind_RaiseStatement_guard,

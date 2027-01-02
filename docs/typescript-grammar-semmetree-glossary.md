@@ -813,7 +813,17 @@ without its entry):
   splitting the row, until the structured-arm enrich mint gives each
   structured arm its own kind in the union slot.
 
-The `portable-kind-unclaimed` floor: the kinds a route seats that no claim or container reads, so a portable read of one carries the raw node. The floor only shrinks: once a claim reads a kind, its entry matches nothing, and generation stops until the entry goes. `extends_clause_single` (`class A extends B {}` reads its type as the raw node) leaves when a claim reads it. `type_query_subscript_expression` is an arm of `type_query` the parser never yields (`typeof a["k"]` parses as `lookup_type` over `type_query`) and leaves when the arm is dropped from its four referencing choices, which needs a rule cause for an arm the parser never yields.
+The `portable-kind-unclaimed` floor: the kinds a route seats that no claim or container reads, so a portable read of one carries the raw node. The floor only shrinks: once a claim reads a kind, its entry matches nothing, and generation stops until the entry goes. `type_query_subscript_expression` is an arm of `type_query` the parser never yields (`typeof a["k"]` parses as `lookup_type` over `type_query`) and leaves when the arm is dropped from its four referencing choices, which needs a rule cause for an arm the parser never yields.
+
+### `extends_clause` — a class extends one class (`packages/typescript/grammar.smtree.ts`, `rules:`)
+
+Reauthored with `accepts-invalid-syntax`. Upstream takes a list after a class's `extends` and reads each entry as an
+expression with type arguments beside it. tsc refuses a second class (TS1174), and an empty one is no class at all
+(TS1097), so the clause takes one `value`. A name with type arguments, `B<T>` or `ns.B<T>`, is a `generic_type`, as it
+is after an interface's `extends`; anything else is an `expression`, whose own `instantiation_expression` takes the type
+arguments of a call or a member (`f()<T>`). `instantiation_expression` has a dynamic precedence below zero, so where
+both readings fit the type wins. Upstream's corpus entry "Generic types" has a class with two bases and no longer
+parses; the local entry "Generic types of the one class a class extends" holds the rest of it.
 
 ### `jsx_namespace_name` (`packages/typescript/grammar.smtree.ts:1194`)
 

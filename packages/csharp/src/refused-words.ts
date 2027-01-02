@@ -85,6 +85,81 @@ export const refusedWords0 = (text: string): string | undefined => {
 };
 
 export const refusedWords1 = (text: string): string | undefined => {
+	if (
+		/^(?:(?:I\p{Lu}([\p{Ll}\p{Lt}\p{Nl}\p{Mn}\p{Mc}\p{Nd}\p{Pc}](\p{XID_Continue}|\\u[0-9A-Fa-f]{4}|\\U[0-9A-Fa-f]{8})*)?))$/u.test(
+			text
+		)
+	)
+		return 'reads as interface_identifier';
+	switch (text) {
+		case 'abstract':
+		case 'as':
+		case 'base':
+		case 'break':
+		case 'case':
+		case 'catch':
+		case 'checked':
+		case 'class':
+		case 'const':
+		case 'continue':
+		case 'default':
+		case 'delegate':
+		case 'do':
+		case 'else':
+		case 'enum':
+		case 'event':
+		case 'explicit':
+		case 'extern':
+		case 'false':
+		case 'finally':
+		case 'fixed':
+		case 'for':
+		case 'foreach':
+		case 'goto':
+		case 'if':
+		case 'implicit':
+		case 'in':
+		case 'interface':
+		case 'internal':
+		case 'is':
+		case 'lock':
+		case 'namespace':
+		case 'new':
+		case 'null':
+		case 'operator':
+		case 'out':
+		case 'override':
+		case 'params':
+		case 'private':
+		case 'protected':
+		case 'public':
+		case 'readonly':
+		case 'ref':
+		case 'return':
+		case 'sealed':
+		case 'sizeof':
+		case 'stackalloc':
+		case 'static':
+		case 'struct':
+		case 'switch':
+		case 'this':
+		case 'throw':
+		case 'true':
+		case 'try':
+		case 'typeof':
+		case 'unchecked':
+		case 'unsafe':
+		case 'using':
+		case 'virtual':
+		case 'volatile':
+		case 'while':
+			return 'is a reserved word';
+		default:
+			return undefined;
+	}
+};
+
+export const refusedWords2 = (text: string): string | undefined => {
 	switch (text) {
 		case 'abstract':
 		case 'as':
@@ -167,7 +242,7 @@ export const refusedWords1 = (text: string): string | undefined => {
 	}
 };
 
-export const refusedWords2 = (text: string): string | undefined => {
+export const refusedWords3 = (text: string): string | undefined => {
 	switch (text) {
 		case 'abstract':
 		case 'as':
@@ -234,7 +309,7 @@ export const refusedWords2 = (text: string): string | undefined => {
 	}
 };
 
-export const refusedWords3 = (text: string): string | undefined => {
+export const refusedWords4 = (text: string): string | undefined => {
 	switch (text) {
 		case 'abstract':
 		case 'as':
@@ -303,7 +378,7 @@ export const refusedWords3 = (text: string): string | undefined => {
 	}
 };
 
-export const refusedWords4 = (text: string): string | undefined => {
+export const refusedWords5 = (text: string): string | undefined => {
 	switch (text) {
 		case 'abstract':
 		case 'as':
@@ -391,7 +466,7 @@ export const refusedWords4 = (text: string): string | undefined => {
 	}
 };
 
-export const refusedWords5 = (text: string): string | undefined => {
+export const refusedWords6 = (text: string): string | undefined => {
 	switch (text) {
 		case 'abstract':
 		case 'as':
@@ -480,7 +555,7 @@ export const refusedWords5 = (text: string): string | undefined => {
 	}
 };
 
-export const refusedWords6 = (text: string): string | undefined => {
+export const refusedWords7 = (text: string): string | undefined => {
 	switch (text) {
 		case '_':
 			return "is this slot's keyword";
@@ -567,7 +642,7 @@ export const refusedWords6 = (text: string): string | undefined => {
 	}
 };
 
-export const refusedWords7 = (text: string): string | undefined => {
+export const refusedWords8 = (text: string): string | undefined => {
 	switch (text) {
 		case 'abstract':
 		case 'as':
@@ -653,7 +728,7 @@ export const refusedWords7 = (text: string): string | undefined => {
 	}
 };
 
-export const refusedWords8 = (text: string): string | undefined => {
+export const refusedWords9 = (text: string): string | undefined => {
 	switch (text) {
 		case 'abstract':
 		case 'as':
@@ -741,7 +816,7 @@ export const refusedWords8 = (text: string): string | undefined => {
 	}
 };
 
-export const refusedWords9 = (text: string): string | undefined => {
+export const refusedWords10 = (text: string): string | undefined => {
 	switch (text) {
 		case 'abstract':
 		case 'as':
@@ -827,7 +902,7 @@ export const refusedWords9 = (text: string): string | undefined => {
 	}
 };
 
-export const refusedWords10 = (text: string): string | undefined => {
+export const refusedWords11 = (text: string): string | undefined => {
 	switch (text) {
 		case 'Cdecl':
 		case 'Fastcall':
@@ -912,6 +987,100 @@ export const refusedWords10 = (text: string): string | undefined => {
 		case 'volatile':
 		case 'while':
 			return 'is a reserved word';
+		default:
+			return undefined;
+	}
+};
+
+export const refusedWords12 = (text: string): string | undefined => {
+	if (
+		/^(?:(?:I\p{Lu}([\p{Ll}\p{Lt}\p{Nl}\p{Mn}\p{Mc}\p{Nd}\p{Pc}](\p{XID_Continue}|\\u[0-9A-Fa-f]{4}|\\U[0-9A-Fa-f]{8})*)?))$/u.test(
+			text
+		)
+	)
+		return 'reads as interface_identifier';
+	switch (text) {
+		case 'abstract':
+		case 'as':
+		case 'base':
+		case 'break':
+		case 'case':
+		case 'catch':
+		case 'checked':
+		case 'class':
+		case 'const':
+		case 'continue':
+		case 'default':
+		case 'delegate':
+		case 'do':
+		case 'else':
+		case 'enum':
+		case 'event':
+		case 'explicit':
+		case 'extern':
+		case 'false':
+		case 'finally':
+		case 'fixed':
+		case 'for':
+		case 'foreach':
+		case 'goto':
+		case 'if':
+		case 'implicit':
+		case 'in':
+		case 'interface':
+		case 'internal':
+		case 'is':
+		case 'lock':
+		case 'namespace':
+		case 'new':
+		case 'null':
+		case 'operator':
+		case 'out':
+		case 'override':
+		case 'params':
+		case 'private':
+		case 'protected':
+		case 'public':
+		case 'readonly':
+		case 'ref':
+		case 'return':
+		case 'sealed':
+		case 'sizeof':
+		case 'stackalloc':
+		case 'static':
+		case 'struct':
+		case 'switch':
+		case 'this':
+		case 'throw':
+		case 'true':
+		case 'try':
+		case 'typeof':
+		case 'unchecked':
+		case 'unsafe':
+		case 'using':
+		case 'virtual':
+		case 'volatile':
+		case 'while':
+			return 'is a reserved word';
+		case 'bool':
+		case 'byte':
+		case 'char':
+		case 'decimal':
+		case 'double':
+		case 'float':
+		case 'int':
+		case 'long':
+		case 'nint':
+		case 'nuint':
+		case 'object':
+		case 'sbyte':
+		case 'short':
+		case 'string':
+		case 'uint':
+		case 'ulong':
+		case 'ushort':
+		case 'void':
+			return "is this slot's keyword";
 		default:
 			return undefined;
 	}

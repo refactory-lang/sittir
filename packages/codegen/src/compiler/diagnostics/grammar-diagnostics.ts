@@ -15,6 +15,7 @@ import { diagnoseRepeatedSeqGrouping, type SlotGroupingDiagnostic } from './slot
 import { isLiteralOnlyRule } from '../../dsl/rule-transforms.ts';
 import { boundNameOf } from '../../dsl/bind.ts';
 import type { RawGrammar, LinkedGrammar, NormalizedGrammar, ReservedWordsets, RuleCatalog } from '../types.ts';
+import { reservedPatternOf } from '../model/reserved-wordsets.ts';
 import { collectGeneratedKindEntries, predictedEntriesOf, predictedIdTablesOf, renameAwareSymbolSource, reservedWordset, type GeneratedIdTables } from '../../dsl/symbol-table.ts';
 import type { KindEntryLike } from '@semmetree/model/symbol-table';
 import type { CompilerDiagnostic, PickDiagnosticCode } from '../../types/diagnostics.ts';
@@ -389,17 +390,18 @@ export function undeclaredSeparatorDiagnostics(grammar: string, config: SitePref
 export function reservedMemberDiagnostics(
 	grammar: string,
 	reserved: ReservedWordsets | undefined,
-	entries: readonly KindEntryLike[]
+	entries: readonly KindEntryLike[],
+	hasPattern: (token: string) => boolean
 ): GrammarDiagnostic[] {
 	return Object.keys(reserved ?? {}).flatMap((wordset) =>
-		reservedWordset(reserved, wordset, entries).nonLiteral.map((member) => ({
+		reservedWordset(reserved, wordset, entries).nonLiteral.filter((member) => !hasPattern(member)).map((member) => ({
 			scope: 'grammar' as const,
 			code: 'reserved-member-not-literal',
 			severity: 'warning' as const,
 			grammar,
 			ownerKind: member,
-			message: `reserved wordset '${wordset}' member '${member}' has no literal text, so the word builder cannot reject it.`,
-			proposal: `List the word as a string, or as a symbol whose rule is a single literal.`,
+			message: `reserved wordset '${wordset}' member '${member}' has neither a literal text nor a pattern, so no builder can refuse it.`,
+			proposal: `List the word as a string, or as a symbol whose rule is a single literal or a token's pattern.`,
 			canProceed: true
 		}))
 	);
@@ -658,7 +660,7 @@ export function collectGrammarDiagnosticsForGrammar(input: {
 			...diagnoseDistributedAliases({ grammar: rawGrammar.name, symbols }),
 			...diagnoseInlineTokenAliases({ grammar: rawGrammar.name, symbols }),
 			...diagnoseMixedDisplayUnions({ grammar: rawGrammar.name, displayUnions: linked.displayUnions, symbols }),
-			...reservedMemberDiagnostics(rawGrammar.name, nodeMap.reserved, kindEntries),
+			...reservedMemberDiagnostics(rawGrammar.name, nodeMap.reserved, kindEntries, (token) => reservedPatternOf(nodeMap, token) !== undefined),
 			...triviaLineEndDiagnostics(rawGrammar.name, nodeMap),
 			...terminalRootDiagnostics(rawGrammar.name, nodeMap),
 			...optionalFlankFieldDiagnostics(rawGrammar.name, nodeMap),

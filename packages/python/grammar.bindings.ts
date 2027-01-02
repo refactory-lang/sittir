@@ -2,7 +2,7 @@
 /// <reference path="../codegen/src/dsl/authoring-globals.d.ts" />
 import semmetree from './grammar.smtree.ts';
 import { alias, copy, edit, enrich, field, merge, wire } from '../codegen/src/dsl/dsl-authoring.ts';
-export const hash = '73182779e612736ccd5d74ea6f65751f95b68e66bcb8f2c7e8aae4ceaa7275bc';
+export const hash = '3dac67813fe5729a2db883f1c9440aaee909d75eeca023ec3ac019ee17e594ba';
 
 export const renames = {
 	module: 'file',
@@ -104,29 +104,6 @@ export default grammar(
 			attribute: { '2': field('property') },
 			call: { '0': field('callee') },
 			case_pattern_list: { '0/0': field('elements'), '1/0/0': field('elements'), '2/0': field('elements') },
-			class_definition: [
-				{ '3': field('bases') },
-				{
-					'body:/(suite_block as suite_block_class_declaration)/(block as block_class_declaration)/(function_definition)':
-						($, member) =>
-							choice(
-								alias(member, $.method_declaration),
-								alias(
-									edit(copy('function_definition'), { 'name:': alias('__init__', $.identifier) }),
-									$.constructor_declaration
-								)
-							),
-					'body:/(suite_block as suite_block_class_declaration)/(block as block_class_declaration)/(decorated_definition as decorated_definition_class_declaration)/definition:/(function_definition)':
-						($, member) =>
-							choice(
-								alias(member, $.method_declaration),
-								alias(
-									edit(copy('function_definition'), { 'name:': alias('__init__', $.identifier) }),
-									$.constructor_declaration
-								)
-							)
-				}
-			],
 			class_pattern: { '0': field('type') },
 			conditional_expression: { '0': field('consequence') },
 			default_parameter: { '2': field('default') },
@@ -179,7 +156,27 @@ export default grammar(
 			typed_default_parameter: { '4': field('default') },
 			union_pattern: { '0': field('patterns'), '1/0/1': field('patterns') },
 			union_type: { '0': field('types'), '1/0/1': field('types') },
-			with_statement: { '2': field('resources') }
+			with_statement: { '2': field('resources') },
+			class_definition: {
+				'body:/(suite_block as suite_block_class_declaration)/(block as block_class_declaration)/(function_definition)':
+					($, member) =>
+						choice(
+							alias(member, $.method_declaration),
+							alias(
+								edit(copy('function_definition'), { 'name:': alias('__init__', $.identifier) }),
+								$.constructor_declaration
+							)
+						),
+				'body:/(suite_block as suite_block_class_declaration)/(block as block_class_declaration)/(decorated_definition as decorated_definition_class_declaration)/definition:/(function_definition)':
+					($, member) =>
+						choice(
+							alias(member, $.method_declaration),
+							alias(
+								edit(copy('function_definition'), { 'name:': alias('__init__', $.identifier) }),
+								$.constructor_declaration
+							)
+						)
+			}
 		}
 	})
 );

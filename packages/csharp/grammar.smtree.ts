@@ -11,7 +11,7 @@ import type { WitnessFormItem } from '../codegen/src/dsl/primitives/rule-cause.t
 import { blockCommentEnd, blockCommentText } from '../codegen/src/dsl/shared-comments.ts';
 import { decimalExponent } from '../codegen/src/dsl/shared-numbers.ts';
 import { sharedPunctuation } from '../codegen/src/dsl/shared-punctuation.ts';
-import { alias, arm, copy, edit, enrich, field, match, narrow, prec, preference, reauthored, refine, role, token, variant, vocabulary, wire } from '../codegen/src/dsl/dsl-authoring.ts';
+import { alias, arm, copy, edit, enrich, field, match, narrow, prec, preference, reauthored, refine, replace, reserved, role, token, variant, vocabulary, wire } from '../codegen/src/dsl/dsl-authoring.ts';
 
 const flag = (word: string) => optional(field(word, word));
 const staticAsync = () => choice(seq(flag('static'), flag('async')), seq(flag('async'), flag('static')));
@@ -40,6 +40,7 @@ const RESERVED_KEYWORD_WITNESSES = [
 
 const RANK = { unary: 17, range: 16, relational: 10, patternNot: 9, patternAnd: 8, patternOr: 6, assignment: 2, bareRange: -1 } as const;
 const DECISIVE = 20;
+const CLASS_TYPE = 19;
 const expressionSymbol = { symbol: 'expression' } as const;
 const CONDITIONAL_ACCESS_MISREAD = [
 	{ text: 'x = a == b?.c;\n', form: [expressionSymbol, '?', { symbol: 'member_binding_expression' }], kind: 'conditional_access_expression', nodeText: 'b?.c' },
@@ -113,6 +114,23 @@ const CAST_MISREAD = [
 const PATTERN_OPERAND_MISREAD = [{ text: 'y = x is A<B> && z;\n', form: [expressionSymbol, '&&', expressionSymbol], kind: 'is_expression', nodeText: 'x is A<B>' }] as const;
 const COLLECTION_MISREAD = [{ text: 'x = (a)[b];\n', form: [expressionSymbol, { symbol: 'bracketed_argument_list' }], kind: 'element_access_expression', nodeText: '(a)[b]' }] as const;
 
+const CLASS_BASE = 'C# class_base: a class_type, a class_type with arguments, or interface_types; a class_type is a type name, `object`, `string` or `dynamic`';
+const BASE_LIST_WITNESSES = [
+	{ text: 'class A : int[] { }\n', form: [':', { symbol: 'type' }], kind: 'base_list', production: CLASS_BASE }
+] as const;
+const STATEMENT_EXPRESSION = 'C# statement_expression: an invocation, an object creation, an assignment, `++` or `--`, or `await`';
+const STATEMENT_EXPRESSION_WITNESSES = (
+	[
+		['(a);', 'parenthesized_expression'],
+		['(f());', 'parenthesized_expression'],
+		['-a;', 'prefix_unary_expression'],
+		['!b;', 'prefix_unary_expression'],
+		['~a;', 'prefix_unary_expression'],
+		['&a;', 'prefix_unary_expression'],
+		['a!;', 'postfix_unary_expression']
+	] as const
+).map(([text, symbol]) => ({ text: `${text}\n`, form: [{ symbol }, ';'], kind: 'expression_statement', production: STATEMENT_EXPRESSION }));
+
 const OPTIONAL_SEMICOLON = "C# record_body: '{' class_member_declaration* '}' ';'?, and the same optional `;` after the body of a class, struct, interface, enum and namespace; white space may stand before it as before any token";
 
 const TYPE_SEMICOLON_WITNESSES = [
@@ -143,6 +161,12 @@ const optionalRealSuffix = () => field('suffix', optional(choice(...REAL_SUFFIXE
 const attributeItems = ($: Parameters<ReplacingFn>[0]) => field('attributes', seq($.attribute, repeat(seq(',', $.attribute))));
 const unlikelyDeclaration = ($: Parameters<ReplacingFn>[0]) => prec(-1, prec.dynamic(-2 * DECISIVE, $.declaration_expression));
 const joinedPatterns = (word: string, rank: number): ReplacingFn => ($) => field('patterns', seq(prec.left(rank, $.pattern), prec.right(0, repeat1(prec.left(rank, seq(word, $.pattern))))));
+const INTERFACE_IDENTIFIER = /I\p{Lu}([\p{Ll}\p{Lt}\p{Nl}\p{Mn}\p{Mc}\p{Nd}\p{Pc}](\p{XID_Continue}|\\u[0-9A-Fa-f]{4}|\\U[0-9A-Fa-f]{8})*)?/;
+const interfaceIdentifier = ($: Record<string, SymbolRule>) => alias($._interface_identifier!, $.identifier!);
+const classCopy = (source: string, name: string, body: GrammarRule) => replace(copy(source, { name }), '.', prec(CLASS_TYPE, body));
+const contextualNames = ($: Record<string, SymbolRule>) => [...CONTEXTUAL_KEYWORDS, 'nameof'].map((keyword) => (keyword === 'var' ? prec.dynamic(-DECISIVE - 2, alias(keyword, $.identifier!)) : alias(keyword, $.identifier!)));
+const classSimpleName = ($: Record<string, SymbolRule>) => choice($._class_identifier!, alias($._class_generic_name!, $.generic_name!));
+
 const optionalModifiers = ($: Parameters<ReplacingFn>[0]) => optional(field('modifiers', $.modifiers));
 
 // What an operator that binds tightest can stand on, with the name it takes.
@@ -187,7 +211,11 @@ export default grammar(enrich(base), wire({
 		role($._optional_semi, 'sentinel');
 		return previous;
 	},
-	reserved: { global: reauthored('accepts-invalid-syntax', RESERVED_KEYWORD_WITNESSES, () => RESERVED_KEYWORDS) },
+	reserved: {
+		global: reauthored('accepts-invalid-syntax', RESERVED_KEYWORD_WITNESSES, () => RESERVED_KEYWORDS),
+		// What the name of a class a class extends can't be: a keyword, or a name that reads as an interface's.
+		class_name: ($) => [...RESERVED_KEYWORDS, $._interface_identifier]
+	},
 	options: {
 		indent: preference('    '),
 		body: { before: preference('indent'), after: preference('dedent') },
@@ -301,6 +329,7 @@ export default grammar(enrich(base), wire({
 		labeled_statement: { '":"/before': preference('tight'), '":"/after': preference('newline') },
 		enum_member_declaration_list: { before: preference('newline') },
 		enum_member_declaration_list_elements: { '_/separator/","/after': preference('newline') },
+		base_list_class: { 'implements:/start': preference('tight') },
 		constructor_initializer: { '"base"/after': preference('tight'), '"this"/after': preference('tight') },
 		declaration_list_body_with_body: { 'terminator:': preference('blank') },
 		enum_declaration_with_body: { 'terminator:': preference('blank') },
@@ -353,12 +382,6 @@ export default grammar(enrich(base), wire({
 		event_field_declaration: { 1: optionalModifiers },
 		indexer_declaration: { 1: optionalModifiers },
 		local_declaration_statement: { 2: () => optional(field('const', 'const')) },
-		base_list: {
-			'.': ($) => {
-				const base = () => field('type', choice($.type, $.primary_constructor_base_type));
-				return seq(':', base(), repeat(seq(',', base())));
-			}
-		},
 		_bracketed_parameter_list_optional1: { '0/0/1': alias('parameter_array'), '1/0/1/0/1': alias('parameter_array') },
 		pattern: { '(constant_pattern)': arm.default },
 		statement: { '(expression_statement)': arm.default },
@@ -393,6 +416,7 @@ export default grammar(enrich(base), wire({
 			{ 0: variant('point', { default: true }), 1: variant('leading_point'), 2: variant('scientific'), 3: variant('suffixed') }
 		],
 		interpolated_string_expression: { 0: variant('regular', { default: true }), 1: variant('verbatim'), 2: variant('raw') },
+		base_list: { 0: variant('class'), 1: variant('interfaces') },
 		postfix_unary_expression: { 0: variant('update'), 1: variant('non_null') },
 		prefix_unary_expression: { 0: variant('operator', { default: true }), 1: variant('update'), 2: variant('reference') },
 		prefix_unary_expression_operator: { '.': refine({ plus: { 'operator:': '+' }, dash: { 'operator:': '-' }, bang: { 'operator:': '!' }, tilde: { 'operator:': '~' }, caret: { 'operator:': '^' } }) },
@@ -411,7 +435,7 @@ export default grammar(enrich(base), wire({
 			{ 0: variant('plain', { default: true }), 1: variant('targeted') }
 		],
 		global_attribute: { '.': ($) => seq('[', field('target', choice('assembly', 'module')), ':', attributeItems($), optional(field('trailing_comma', ',')), ']') },
-		_for_statement_conditions: { 1: ($) => field('initializers', optional(choice($.variable_declaration, $.expressions))) },
+		_for_statement_conditions: { 1: ($) => field('initializers', optional(choice($.variable_declaration, $.statement_expression_list))), 5: ($) => field('update', optional($.statement_expression_list)) },
 		yield_statement: { '1/0': variant('return'), '1/1': variant('break') },
 		object_creation_expression: { 'arguments:': ($) => optional(prec.dynamic(DECISIVE, $.argument_list)) },
 		character_literal: [
@@ -457,7 +481,10 @@ export default grammar(enrich(base), wire({
 		_parenthesized_pattern_with_designation: { 1: field('pattern') },
 		list_pattern_elements: { 'item:': ($) => choice($.pattern, $.slice_pattern, '..') },
 		using_directive: { 1: () => seq('using', flag('static'), flag('unsafe')), 2: ($) => field('argument', choice($.using_directive_alias, $.using_directive_namespace)) },
-		non_lvalue_expression: { '.': narrow.except(match('is_pattern_expression')) },
+		non_lvalue_expression: [
+			{ '.': narrow.except(match('is_pattern_expression')) },
+			{ '(_expression_statement_expression)': ($) => choice($.assignment_expression, $.invocation_expression, $.postfix_unary_expression, $.prefix_unary_expression, $.await_expression, $.object_creation_expression, $.parenthesized_expression) }
+		],
 		and_pattern: { '.': joinedPatterns('and', RANK.patternAnd) },
 		or_pattern: { '.': joinedPatterns('or', RANK.patternOr) },
 		_lambda_expression_init: { '.': ($) => seq(field('attribute_lists', repeat($._attribute_list)), staticAsync(), optional(field('type', $.type)), field('parameters', $._lambda_parameters)) },
@@ -476,10 +503,10 @@ export default grammar(enrich(base), wire({
 		switch_section: [{ '0/0/1': ($) => seq($.pattern, optional($.when_clause)) }, { '0/1': ($) => field('label', $.default_switch_label) }, { '0/0': variant('case'), '0/1': variant('default') }],
 		extern_alias_directive: { '2/0': identifierOrContextualKeyword },
 		_class_declaration_initializer: { 1: optionalModifiers, '3/0': identifierOrContextualKeyword, 4: ($) => seq(optional(field('type_parameters', $.type_parameter_list)), optional(field('parameters', $.parameter_list)), optional(field('base_list', $.base_list))) },
-		_struct_declaration_initializer: { 1: optionalModifiers, '4/0': identifierOrContextualKeyword, 5: ($) => seq(optional(field('type_parameters', $.type_parameter_list)), optional(field('parameters', $.parameter_list)), optional(field('base_list', $.base_list))) },
-		_enum_declaration_initializer: { 1: optionalModifiers, '3/0': identifierOrContextualKeyword },
+		_struct_declaration_initializer: { 1: optionalModifiers, '4/0': identifierOrContextualKeyword, 5: ($) => seq(optional(field('type_parameters', $.type_parameter_list)), optional(field('parameters', $.parameter_list)), optional(field('interface_base', $.interface_base))) },
+		_enum_declaration_initializer: { 1: optionalModifiers, '3/0': identifierOrContextualKeyword, 4: ($) => optional(field('enum_base', $.enum_base)) },
 		enum_member_declaration: { '1/0': identifierOrContextualKeyword },
-		_interface_declaration_initializer: { 1: optionalModifiers, '3/0': identifierOrContextualKeyword },
+		_interface_declaration_initializer: { 1: optionalModifiers, '3/0': identifierOrContextualKeyword, 5: ($) => optional(field('interface_base', $.interface_base)) },
 		_delegate_declaration_initializer: { 1: optionalModifiers, '4/0': identifierOrContextualKeyword },
 		_record_declaration_initializer: { 1: optionalModifiers, 3: () => flag('class'), '4/0': identifierOrContextualKeyword, 5: ($) => seq(optional(field('type_parameters', $.type_parameter_list)), optional(field('parameters', $.parameter_list))), 6: ($) => optional(field('base_list', $.base_list)) },
 		type_parameter: { '2/0': identifierOrContextualKeyword },
@@ -502,9 +529,9 @@ export default grammar(enrich(base), wire({
 		variable_declarator: { '0/0/0': identifierOrContextualKeyword, '0/1': (_$, original) => prec.dynamic(-2, original as AuthoringRule) },
 		using_variable_declarator: { '0/0': identifierOrContextualKeyword },
 		qualified_identifier: { 0: identifierOrContextualKeyword, '1/0/1': identifierOrContextualKeyword },
-		alias_qualified_name: { '0/0': identifierOrContextualKeyword },
+		alias_qualified_name: { 0: ($) => field('qualifier', $._identifier) },
 		_simple_name: { 0: identifierOrContextualKeyword },
-		generic_name: { 0: identifierOrContextualKeyword },
+		generic_name: { 0: ($) => field('type', choice(interfaceIdentifier($), $._class_identifier)) },
 		calling_convention: [{ '1/1/0/1/0': identifierOrContextualKeyword, '1/1/0/1/1/0/1': identifierOrContextualKeyword }, { '.': (_$, original) => field('convention', original as AuthoringRule) }],
 		tuple_element: { '1/0/0': identifierOrContextualKeyword },
 		catch_declaration: { '2/0/0': identifierOrContextualKeyword },
@@ -536,6 +563,27 @@ export default grammar(enrich(base), wire({
 		preproc_if_text2: { '.': /\n+/ }
 	},
 	rules: {
+		// A class lists the one class it extends and its interfaces together, and
+		// nothing says which is which. A first name is the class, unless it starts
+		// with exactly two capitals, the first an `I`, as an interface's does. Where
+		// both readings fit, the precedence takes the class.
+		_interface_identifier: vocabulary(() => token(prec(1, INTERFACE_IDENTIFIER))),
+		_class_generic_name: vocabulary(($) => classCopy('generic_name', '_class_generic_name', seq(field('type', $._class_identifier), field('type_argument_list', $.type_argument_list)))),
+		_class_qualified_name: vocabulary(($) => classCopy('qualified_name', '_class_qualified_name', seq(field('qualifier', $._name), '.', field('name', classSimpleName($))))),
+		_class_alias_qualified_name: vocabulary(($) => classCopy('alias_qualified_name', '_class_alias_qualified_name', seq(field('qualifier', $._identifier), '::', field('name', classSimpleName($))))),
+		_class_type: vocabulary(($) => prec(CLASS_TYPE, choice(reserved('class_name', $.identifier), ...contextualNames($), alias($._class_generic_name, $.generic_name), alias($._class_qualified_name, $.qualified_name), alias($._class_alias_qualified_name, $.alias_qualified_name)))),
+		_expression_statement_expression: reauthored('accepts-invalid-syntax', STATEMENT_EXPRESSION_WITNESSES, ($) =>
+			choice($.assignment_expression, $.invocation_expression, $.postfix_unary_expression_update, $.prefix_unary_expression_update, $.await_expression, $.object_creation_expression)
+		),
+		statement_expression_list: vocabulary(($) => seq(field('item', $._expression_statement_expression), repeat(seq(',', field('item', $._expression_statement_expression))))),
+		base_list: reauthored('accepts-invalid-syntax', BASE_LIST_WITNESSES, ($) =>
+			choice(
+				seq(':', field('extends', choice($._class_type, $.predefined_type, $.primary_constructor_base_type)), repeat(seq(',', field('implements', $._name)))),
+				seq(':', field('implements', seq($._name, repeat(seq(',', $._name)))))
+			)
+		),
+		interface_base: vocabulary(($) => seq(':', field('types', seq($._name, repeat(seq(',', $._name)))))),
+		enum_base: vocabulary(($) => seq(':', field('type', $.type))),
 		_record_struct_declaration_initializer: vocabulary(($) =>
 			seq(
 				field('attribute_lists', repeat($._attribute_list)),
@@ -545,7 +593,7 @@ export default grammar(enrich(base), wire({
 				field('name', $._identifier),
 				optional(field('type_parameters', $.type_parameter_list)),
 				optional(field('parameters', $.parameter_list)),
-				optional(field('base_list', $.base_list)),
+				optional(field('interface_base', $.interface_base)),
 				field('type_parameter_constraints_clause', repeat($.type_parameter_constraints_clause))
 			)
 		),
@@ -676,7 +724,8 @@ export default grammar(enrich(base), wire({
 			})
 		),
 		collection_expression: reauthored('misreads-valid-syntax', COLLECTION_MISREAD, (_$, original) => prec.dynamic(-2, original)),
-		_identifier: vocabulary(($) => choice($.identifier, ...[...CONTEXTUAL_KEYWORDS, 'nameof'].map((keyword) => (keyword === 'var' ? prec.dynamic(-DECISIVE - 2, alias(keyword, $.identifier)) : alias(keyword, $.identifier))))),
+		_class_identifier: vocabulary(($) => choice($.identifier, ...contextualNames($))),
+		_identifier: vocabulary(($) => choice($._class_identifier, interfaceIdentifier($))),
 		identifier: reauthored('alias-shape', () => identifierToken),
 		_declaration_list_body: reauthored('rejects-valid-syntax', TYPE_SEMICOLON_WITNESSES, ($) => choice(withOptionalSemicolon(field('body', $.declaration_list)), ';')),
 		enum_declaration: reauthored('rejects-valid-syntax', ENUM_SEMICOLON_WITNESSES, ($) =>

@@ -1,5 +1,5 @@
 import { NO_JOINS } from '@semmetree/model/join-seams';
-import { CHOICE, FIELD, PATTERN, SEQ, STRING, SYMBOL } from '@semmetree/model/rule-types'; // @rule-type-consts
+import { ALIAS, CHOICE, FIELD, PATTERN, SEQ, STRING, SYMBOL } from '@semmetree/model/rule-types'; // @rule-type-consts
 import { describe, expect, it } from 'vitest';
 import { AssembledBranch, AssembledEnum, AssembledPattern, AssembledSupertype } from '../../compiler/model/node-map.ts';
 import type { AssembledNode } from '../../compiler/model/node-map.ts';
@@ -63,5 +63,32 @@ describe('supertype node arm precedence', () => {
 		));
 		expect(emitted).toContain('    #[kind(kind::IDENTIFIER)]\n    Identifier(IdentifierNode),');
 		expect(emitted).toContain('    #[kind(kind::_PRIM, kind::U8, kind::BOOL)]\n    Prim(PrimEnum),');
+	});
+});
+
+describe('slot arm precedence', () => {
+	const nameSlot = async (aliasFirst: boolean) => {
+		const entries = [
+			{ id: 1, kind: 'identifier', symbolName: 'identifier' },
+			{ id: 3, kind: '_upper', symbolName: '_upper', hidden: true }
+		];
+		const shown = { type: ALIAS, content: { type: SYMBOL, name: '_upper' }, named: true, value: 'identifier', kindId: 1 } as const;
+		const plain = { type: SYMBOL, name: 'identifier' } as const;
+		const rule = { type: SEQ, members: [{ type: FIELD, name: 'name', content: { type: CHOICE, members: aliasFirst ? [shown, plain] : [plain, shown] } }] } as unknown as SeqRule<'link'>;
+		const nodes = new Map<string, AssembledNode>([
+			['named', new AssembledBranch('named', flatten(rule), flatten(rule), { kindEntries: entries })],
+			['identifier', new AssembledPattern('identifier', { type: PATTERN, value: '[A-Za-z]+' }, { kindEntries: entries })],
+			['_upper', new AssembledPattern('_upper', { type: PATTERN, value: '[A-Z]+' }, { kindEntries: entries })]
+		]);
+		const generatedIdTables: GeneratedIdTables = { folds: new Map(), kindIds: { identifier: 1, _upper: 3, named: 60 }, fieldIds: { name: 1 }, sourceArtifact: 'test', parser: null };
+		const emitted = await nodeRsText(emitRenderModule('rust', emittedTemplates({ named: slot('name') }), makeNodeMapWith(nodes), generatedIdTables, { joins: NO_JOINS }));
+		const at = emitted.indexOf('pub enum NamedNameNodeSlot {');
+		return emitted.slice(at, emitted.indexOf('\n}', at));
+	};
+
+	it.each([true, false])('routes a kind to its own arm, and not to a token shown as it, whichever the grammar lists first (%s)', async (aliasFirst) => {
+		const arms = await nameSlot(aliasFirst);
+		expect(arms).toContain('#[kind(kind::IDENTIFIER)]\n    Identifier(IdentifierNode),');
+		expect(arms).toContain('#[kind(kind::_UPPER)]\n    Upper(UpperNode),');
 	});
 });

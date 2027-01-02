@@ -379,7 +379,7 @@ describe('the portable build table', () => {
 			),
 			'portable-narrowing-intersected pattern.expression.call.construct.type'
 		],
-		typescript: ['portable-kind-unclaimed clause.extends.types', 'portable-kind-unclaimed expression.instantiation.function']
+		typescript: ['portable-kind-unclaimed expression.instantiation.function']
 	};
 
 	it.each(Object.keys(languages) as (keyof typeof languages)[])('%s: the pick leaves no codegen diagnostic but the integer reads, the intersected narrowings and the floored unclaimed seat kinds named here', (grammar) => {

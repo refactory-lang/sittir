@@ -28,7 +28,11 @@
 (class_declaration attribute_lists: (_) @attributes)
 (class_declaration type_parameters: (type_parameter_list type_parameter: (_) @typeParameters))
 (class_declaration parameters: (parameter_list element: (_) @parameters))
-(class_declaration base_list: (base_list type: (_) @bases))
+(class_declaration base_list: (base_list_class extends: (primary_constructor_base_type type: (_) @extends)))
+(class_declaration base_list: (base_list_class extends: (primary_constructor_base_type argument_list: (argument_list argument: (_) @arguments))))
+(class_declaration base_list: (base_list_class extends: [(identifier) (generic_name) (qualified_name) (alias_qualified_name) (predefined_type)] @extends))
+(class_declaration base_list: (base_list_class implements: (_) @implements))
+(class_declaration base_list: (base_list_interfaces implements: (_) @implements))
 (class_declaration (type_parameter_constraints_clause) @bounds)
 (class_declaration declaration_list_body: (_) @members)
 ((class_declaration declaration_list_body: (declaration_list_body_without_body) @dropped) (#set! reason "Roslyn holds a body written `;` as no members"))
@@ -51,7 +55,11 @@
 (record_declaration_class attribute_lists: (_) @attributes)
 (record_declaration_class type_parameters: (type_parameter_list type_parameter: (_) @typeParameters))
 (record_declaration_class parameters: (parameter_list element: (_) @parameters))
-(record_declaration_class base_list: (base_list type: (_) @bases))
+(record_declaration_class base_list: (base_list_class extends: (primary_constructor_base_type type: (_) @extends)))
+(record_declaration_class base_list: (base_list_class extends: (primary_constructor_base_type argument_list: (argument_list argument: (_) @arguments))))
+(record_declaration_class base_list: (base_list_class extends: [(identifier) (generic_name) (qualified_name) (alias_qualified_name) (predefined_type)] @extends))
+(record_declaration_class base_list: (base_list_class implements: (_) @implements))
+(record_declaration_class base_list: (base_list_interfaces implements: (_) @implements))
 ((record_declaration_class class: "class" @dropped) (#set! reason "a record is a class whether or not it says so"))
 (record_declaration_class (type_parameter_constraints_clause) @bounds)
 (record_declaration_class declaration_list_body: (_) @members)
@@ -74,7 +82,7 @@
 (record_declaration_struct attribute_lists: (_) @attributes)
 (record_declaration_struct type_parameters: (type_parameter_list type_parameter: (_) @typeParameters))
 (record_declaration_struct parameters: (parameter_list element: (_) @parameters))
-(record_declaration_struct base_list: (base_list type: (_) @implements))
+(record_declaration_struct interface_base: (interface_base types: (_) @implements))
 (record_declaration_struct (type_parameter_constraints_clause) @bounds)
 (record_declaration_struct declaration_list_body: (_) @members)
 ((record_declaration_struct declaration_list_body: (declaration_list_body_without_body) @dropped) (#set! reason "Roslyn holds a body written `;` as no members"))
@@ -95,7 +103,7 @@
 (struct_declaration attribute_lists: (_) @attributes)
 (struct_declaration type_parameters: (type_parameter_list type_parameter: (_) @typeParameters))
 (struct_declaration parameters: (parameter_list element: (_) @parameters))
-(struct_declaration base_list: (base_list type: (_) @implements))
+(struct_declaration interface_base: (interface_base types: (_) @implements))
 (struct_declaration ref: "ref" @byRefLike)
 (struct_declaration (type_parameter_constraints_clause) @bounds)
 (struct_declaration declaration_list_body: (_) @members)
@@ -116,7 +124,7 @@
 ((interface_declaration (modifiers "private")) @declaration.type.interface.private)
 (interface_declaration attribute_lists: (_) @attributes)
 (interface_declaration type_parameters: (type_parameter_list type_parameter: (_) @typeParameters))
-(interface_declaration (base_list type: (_) @extends))
+(interface_declaration interface_base: (interface_base types: (_) @extends))
 (interface_declaration (type_parameter_constraints_clause) @bounds)
 (interface_declaration declaration_list_body: (_) @members)
 ((interface_declaration declaration_list_body: (declaration_list_body_without_body) @dropped) (#set! reason "Roslyn holds a body written `;` as no members"))
@@ -135,7 +143,7 @@
 ((enum_declaration_with_body (modifiers "private")) @declaration.type.enum.private)
 ((enum_declaration_with_body terminator: _ @dropped) (#set! reason "a semicolon after a body is layout: it ends nothing"))
 (enum_declaration_with_body attribute_lists: (_) @attributes)
-(enum_declaration_with_body (base_list type: (_) @underlyingType))
+(enum_declaration_with_body enum_base: (enum_base type: (_) @underlyingType))
 (enum_declaration_with_body body: (enum_member_declaration_list elements: (enum_member_declaration_list_elements item: (_) @members)))
 (enum_declaration_with_body (modifiers "new" @hiding))
 (enum_declaration_without_body) @declaration.type.enum
@@ -150,7 +158,7 @@
 ((enum_declaration_without_body (modifiers "private")) @declaration.type.enum.private)
 ((enum_declaration_without_body) (#set! empty members))
 (enum_declaration_without_body attribute_lists: (_) @attributes)
-(enum_declaration_without_body (base_list type: (_) @underlyingType))
+(enum_declaration_without_body enum_base: (enum_base type: (_) @underlyingType))
 (enum_declaration_without_body (modifiers "new" @hiding))
 (enum_member_declaration) @declaration.member.enum_member
 (enum_member_declaration attribute_lists: (_) @attributes)
@@ -282,14 +290,12 @@
 ((constructor_declaration (modifiers "extern" "private") !body) @declaration.member.constructor.signature.extern.private)
 (constructor_declaration attribute_lists: (_) @attributes)
 (constructor_declaration parameters: (parameter_list element: (_) @parameters))
-(constructor_declaration (constructor_initializer) @initializer)
+(constructor_declaration (constructor_initializer operator: _ @initializer))
+(constructor_declaration (constructor_initializer argument_list: (argument_list argument: (_) @arguments)))
 (constructor_declaration body: (block statements: (_) @statements))
 (constructor_declaration body: (arrow_expression_clause expression: (_) @body))
 (constructor_declaration (modifiers "static" @static))
 (constructor_declaration (modifiers "unsafe" @unsafe))
-(constructor_initializer) @expression.call
-(constructor_initializer operator: _ @callee)
-(constructor_initializer argument_list: (argument_list argument: (_) @arguments))
 (destructor_declaration) @declaration.member.destructor
 ((destructor_declaration extern: "extern") @declaration.member.destructor.extern)
 (destructor_declaration attribute_lists: (_) @attributes)
@@ -803,8 +809,8 @@
 (do_statement body: (_) @statements)
 (for_statement) @statement.loop.counted
 (for_statement initializers: (variable_declaration) @initializers)
-(for_statement initializers: (expressions item: (_) @initializers))
-(for_statement update: (_) @increments)
+(for_statement initializers: (statement_expression_list item: (_) @initializers))
+(for_statement update: (statement_expression_list item: (_) @increments))
 (for_statement body: (block statements: (_) @statements))
 (for_statement body: (_) @statements)
 (foreach_statement) @statement.loop.for_each
@@ -857,7 +863,7 @@
 ; ── expression ────────────────────────────────────────────────────────────────────
 (invocation_expression) @expression.call
 (invocation_expression function: (_) @callee)
-(invocation_expression function: (generic_name identifier: (_) @callee type_argument_list: (type_argument_list types: (_) @typeArguments)))
+(invocation_expression function: (generic_name type: (_) @callee type_argument_list: (type_argument_list types: (_) @typeArguments)))
 (invocation_expression function: (member_access_expression)) @expression.call.member
 (invocation_expression arguments: (argument_list argument: (_) @arguments))
 (member_access_expression operator: ".") @expression.member
@@ -1104,11 +1110,8 @@
 (function_pointer_parameter "out") @declaration.parameter.output
 (function_pointer_parameter "in") @declaration.parameter.input
 (generic_name) @type.expression.instantiation
-(generic_name identifier: (_) @type)
+(generic_name type: (_) @type)
 (generic_name type_argument_list: (type_argument_list types: (_) @typeArguments))
-(primary_constructor_base_type) @expression.call.construct
-(primary_constructor_base_type type: (_) @callee)
-(primary_constructor_base_type argument_list: (argument_list argument: (_) @arguments))
 
 ; ── literal ───────────────────────────────────────────────────────────────────────
 (integer_literal_decimal) @literal.number.integer
@@ -1163,7 +1166,6 @@
 (identifier) @identifier.simple
 (qualified_name) @identifier.qualified
 (alias_qualified_name) @identifier.qualified.alias
-(alias_qualified_name alias: (_) @qualifier)
 "this" @identifier.receiver
 "base" @identifier.super
 

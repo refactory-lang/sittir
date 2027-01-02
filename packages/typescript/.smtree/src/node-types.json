@@ -4075,38 +4075,16 @@
     "type": "extends_clause",
     "named": true,
     "fields": {
-      "types": {
-        "multiple": true,
-        "required": true,
-        "types": [
-          {
-            "type": "extends_clause_single",
-            "named": true
-          }
-        ]
-      }
-    }
-  },
-  {
-    "type": "extends_clause_single",
-    "named": true,
-    "fields": {
-      "type_arguments": {
-        "multiple": false,
-        "required": false,
-        "types": [
-          {
-            "type": "type_arguments",
-            "named": true
-          }
-        ]
-      },
       "value": {
         "multiple": false,
         "required": true,
         "types": [
           {
             "type": "expression",
+            "named": true
+          },
+          {
+            "type": "generic_type",
             "named": true
           }
         ]

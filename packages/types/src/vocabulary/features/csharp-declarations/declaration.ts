@@ -28,6 +28,7 @@ export namespace Declaration {
 			}
 		}
 		export interface Class<G extends GrammarMap, K extends Under<'declaration.type.class'> = 'declaration.type.class'> {
+			readonly arguments?: Slot<G, K, 'arguments', V.Expression.AnyWithArgument<G>>[];
 			readonly hiding?: Modifier;
 			readonly partial?: Modifier;
 			readonly unsafe?: Modifier;

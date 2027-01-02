@@ -2,7 +2,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { type BindingFacts, type ClaimFact, type SlotFact, type ModelNode, type Vocabulary, canonicalFacts, canonicalPaths, headOf, modifierSegment, readVocabulary, resolveModifiers } from '../index.ts';
+import { type BindingFacts, type ClaimFact, type SlotFact, type ModelNode, type Vocabulary, canonicalFacts, canonicalPaths, headOf, modifierSegment, readVocabulary, resolveModifiers, VOCABULARY_DIR } from '../index.ts';
 
 const vocabularyIn = async (...lines: readonly string[]) => {
 	const dir = mkdtempSync(join(tmpdir(), 'vocabulary-'));
@@ -265,6 +265,21 @@ describe('readVocabulary', () => {
 		);
 		const slots = vocabulary.slots('declaration');
 		expect(Object.fromEntries([...slots].map(([name, slot]) => [name, slot.arity ?? 'one']))).toEqual({ extern: 'one', name: 'one', bounds: 'list', extends: 'list', arguments: 'either' });
+	});
+
+	it('takes a slot as a list only in a language whose feature makes it one', async () => {
+		const vocabulary = await vocabularyIn(
+			'export interface Declaration<G, K = "declaration"> {',
+			"\treadonly $path: K;",
+			'\treadonly extends?: gate.In<G, features.Multiple, Slot<G, K, "extends", V.Type.Any<G>>[], gate.In<G, features.Single & features.Classes, V.Type.Any<G>>>;',
+			'\treadonly names: gate.In<G, features.Multiple, V.Type.Any<G>[]>;',
+			'}'
+		);
+		const arities = (slots: ReadonlyMap<string, { readonly arity?: string }>) => Object.fromEntries([...slots].map(([name, slot]) => [name, slot.arity ?? 'one']));
+		expect(arities(vocabulary.slots('declaration'))).toEqual({ extends: 'either', names: 'list' });
+		const own = await readVocabulary(VOCABULARY_DIR);
+		const inClasses = (language: string) => own.composedAs(`${language}Features`).slots('declaration.type.class').get('extends')?.arity ?? 'one';
+		expect(['Python', 'Csharp', 'Java', 'TypeScript'].map(inClasses)).toEqual(['list', 'one', 'one', 'one']);
 	});
 
 	it('reads a slot named by a keyword like any other', async () => {

@@ -58,7 +58,7 @@ describe('a python type parameter is a name with an optional bound, as CPython r
 
 	it('reads a class\'s parameters', () => {
 		expect(readOf('class C[T]: pass\n')).toBe(
-			'{"$path":"file","statements":[{"$path":"declaration.type.class","name":"C","typeParameters":[{"$path":"declaration.type_parameter","name":"T","bounds":[]}],"bases":[],"members":["pass"],"attributes":[]}]}'
+			'{"$path":"file","statements":[{"$path":"declaration.type.class","name":"C","typeParameters":[{"$path":"declaration.type_parameter","name":"T","bounds":[]}],"extends":[],"keywords":[],"members":["pass"],"attributes":[]}]}'
 		);
 	});
 

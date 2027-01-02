@@ -1,15 +1,13 @@
 {
 	"parser": {
-		"source": "3396a412e3387921b20d482ff1f1455f3b51622c3028cb289fd55c7365cadbd0",
-		"wasm": "53d9b35af28e06a25b8428e883238b6c867b995d7c5627528dd70457025ee9fa"
+		"source": "ac3c09396288479c634f5d485e79969ed77d2fd0908a3a71eddf4881ea24db7e",
+		"wasm": "1245ada2e3e1807677ad5aeb95b300d8a65bb1e219af6cfba51e5c24251e8d95"
 	},
-	"inputs": "c267cfd3225edab43e18635ffb59069d1c138d31ba70fa6e4b27f9afbd2c628e",
+	"inputs": "4da591487d5f1441771fe54613aa576aec0c1ee0cfaa4ddd9b1b10bcb2bde5ac",
 	"seams": [
 		{"seam":"_expressions:members.0","next":"proven","ends":"+-"},
 		{"seam":"_expressions:members.1","next":"proven","ends":"+-"},
 		{"seam":"_expressions:root","next":"proven","ends":"+-"},
-		{"seam":"_extends_clause_single:members.1","next":"proven","ends":"<"},
-		{"seam":"_extends_clause_single:members.1/members.0","next":"proven","ends":"<"},
 		{"seam":"_for_header:members.3","next":"proven","ends":"+-"},
 		{"seam":"_initializer:members.1","next":"proven","ends":"+-"},
 		{"seam":"_pair_import_attribute_elements:members.2","next":"proven","ends":"+-"},
@@ -87,8 +85,7 @@
 		{"seam":"export_assignment_default:members.3","next":"proven","ends":"+-"},
 		{"seam":"export_assignment_equals:members.2","next":"proven","ends":"+-"},
 		{"seam":"extends_clause:members.1","next":"proven","ends":"+-"},
-		{"seam":"extends_clause:members.1/members.0","next":"proven","ends":"+-"},
-		{"seam":"extends_clause:members.1/members.1/content/members.1","next":"proven","ends":"+-"},
+		{"seam":"extends_clause:members.1/members.1","next":"proven","ends":"+-"},
 		{"seam":"for_in_statement:members.3","next":"proven","ends":"+-"},
 		{"seam":"for_statement:members.2","next":"proven","ends":"+-"},
 		{"seam":"for_statement:members.2/members.1","next":"proven","ends":"+-"},
@@ -146,7 +143,7 @@
 		{"seam":"tuple_type:members.1/members.0","next":"proven","ends":"-"},
 		{"seam":"type_annotation:members.1","next":"proven","ends":"-"},
 		{"seam":"type_arguments:members.0","next":"proven","ends":"<"},
-		{"seam":"type_arguments:members.1","previous":"proven","next":"proven","ends":"-"},
+		{"seam":"type_arguments:members.1","previous":"proven"},
 		{"seam":"type_assertion:members.0/members.1","previous":"proven"},
 		{"seam":"type_assertion:members.1","next":"proven","ends":"+-"},
 		{"seam":"unary_expression:members.0","next":"proven","ends":"+-"},
@@ -216,7 +213,6 @@
 		"enum_body_elements",
 		"expression",
 		"extends_clause",
-		"extends_clause_single",
 		"for_initializer_block_scoped",
 		"for_initializer_disposable",
 		"for_initializer_function_scoped",

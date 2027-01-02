@@ -1944,7 +1944,7 @@ function _resolve_type1(v: unknown, where: string): any {
 	return _refuse(v, where, 'type');
 }
 
-function _resolve_argument_list(v: unknown, where: string): Admit<NonNullable<T.ClassDefinition['_bases']>>;
+function _resolve_argument_list(v: unknown, where: string): Admit<NonNullable<T.ClassDefinition['_superclasses']>>;
 function _resolve_argument_list(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
@@ -8533,7 +8533,7 @@ export function coerceToClassDefinition(input: T.ClassDefinition.Loose): ReturnT
 					coerceToTypeParamsItems(...(input.typeParameters as unknown as Parameters<typeof coerceToTypeParamsItems>))
 				)
 			: _resolve_type_params(input.typeParameters, 'ClassDefinition.typeParameters'),
-		bases: _resolve_argument_list(input.bases, 'ClassDefinition.bases'),
+		superclasses: _resolve_argument_list(input.superclasses, 'ClassDefinition.superclasses'),
 		body: _resolve12(input.body, 'ClassDefinition.body')
 	});
 }
@@ -13715,7 +13715,7 @@ export function resolveSlot(kind: number, slot: string, value: unknown): unknown
 								coerceToTypeParamsItems(...(value as unknown as Parameters<typeof coerceToTypeParamsItems>))
 							)
 						: _resolve_type_params(value, where);
-				case 'bases':
+				case 'superclasses':
 					return _resolve_argument_list(value, where);
 				case 'body':
 					return _resolve12(value, where);

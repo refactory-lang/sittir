@@ -138,12 +138,6 @@
 					],
 					"pattern.expression.call.construct.arguments, pattern.expression.collection.tuple": [
 						"pattern.expression.collection.tuple.elements has no route that seats the text \"a\""
-					],
-					"pattern.expression.collection.tuple.bare.elements, pattern.expression.collection.list": [
-						"pattern.expression.collection.list.elements takes no literal.string"
-					],
-					"pattern.expression.parenthesized.pattern, pattern.expression.collection.list": [
-						"pattern.expression.collection.list.elements takes no literal.string"
 					]
 				}
 			},
@@ -711,7 +705,6 @@
 		},
 		"unread": [
 			"clause.case.label.default",
-			"clause.extends",
 			"comment.block",
 			"comment.block.doc",
 			"comment.html",
@@ -1648,8 +1641,17 @@
 				"declaration.member.field.public.declarators, an empty list": [
 					"portable build: declaration.member.field.public: type builds only beside declarators"
 				],
+				"declaration.type.class.record.extends, left out": [
+					"portable build: no csharp form of declaration.type.class.record builds this structure (slots attributes, name, typeParameters, bounds, members, parameters, arguments, implements)"
+				],
 				"declaration.variable.constant.declarators, an empty list": [
 					"portable build: declaration.variable.constant: type builds only beside declarators"
+				],
+				"expression.call.callee, a boolean": [
+					"portable build: expression.call.callee builds no boolean"
+				],
+				"expression.call.callee, a number": [
+					"expression.call.callee builds no integer number"
 				],
 				"pattern.expression.call.construct.arguments, a list of two": [
 					"pattern.expression.call.construct.arguments holds one value, not 2"
@@ -1792,138 +1794,6 @@
 					]
 				},
 				"the type names a path whose kind the slot's build has no route for": {
-					"clause.case.switch.statements, expression.parenthesized": [
-						"expression.parenthesized.expression has no route that seats the text \"a\""
-					],
-					"clause.catch.statements, expression.parenthesized": [
-						"expression.parenthesized.expression has no route that seats the text \"a\""
-					],
-					"declaration.function.statements, expression.parenthesized": [
-						"expression.parenthesized.expression has no route that seats the text \"a\""
-					],
-					"declaration.member.accessor.adder.statements, expression.parenthesized": [
-						"expression.parenthesized.expression has no route that seats the text \"a\""
-					],
-					"declaration.member.accessor.getter.statements, expression.parenthesized": [
-						"expression.parenthesized.expression has no route that seats the text \"a\""
-					],
-					"declaration.member.accessor.remover.statements, expression.parenthesized": [
-						"expression.parenthesized.expression has no route that seats the text \"a\""
-					],
-					"declaration.member.accessor.setter.statements, expression.parenthesized": [
-						"expression.parenthesized.expression has no route that seats the text \"a\""
-					],
-					"declaration.member.constructor.public.statements, expression.parenthesized": [
-						"expression.parenthesized.expression has no route that seats the text \"a\""
-					],
-					"declaration.member.constructor.statements, expression.parenthesized": [
-						"expression.parenthesized.expression has no route that seats the text \"a\""
-					],
-					"declaration.member.destructor.extern.statements, expression.parenthesized": [
-						"expression.parenthesized.expression has no route that seats the text \"a\""
-					],
-					"declaration.member.method.private.statements, expression.parenthesized": [
-						"expression.parenthesized.expression has no route that seats the text \"a\""
-					],
-					"declaration.member.method.public.statements, expression.parenthesized": [
-						"expression.parenthesized.expression has no route that seats the text \"a\""
-					],
-					"declaration.member.method.statements, expression.parenthesized": [
-						"expression.parenthesized.expression has no route that seats the text \"a\""
-					],
-					"declaration.member.method.static.statements, expression.parenthesized": [
-						"expression.parenthesized.expression has no route that seats the text \"a\""
-					],
-					"declaration.member.operator.arithmetic.add.public.statements, expression.parenthesized": [
-						"expression.parenthesized.expression has no route that seats the text \"a\""
-					],
-					"declaration.member.operator.arithmetic.add.statements, expression.parenthesized": [
-						"expression.parenthesized.expression has no route that seats the text \"a\""
-					],
-					"declaration.member.operator.arithmetic.divide.public.statements, expression.parenthesized": [
-						"expression.parenthesized.expression has no route that seats the text \"a\""
-					],
-					"declaration.member.operator.arithmetic.modulo.public.statements, expression.parenthesized": [
-						"expression.parenthesized.expression has no route that seats the text \"a\""
-					],
-					"declaration.member.operator.arithmetic.multiply.public.statements, expression.parenthesized": [
-						"expression.parenthesized.expression has no route that seats the text \"a\""
-					],
-					"declaration.member.operator.arithmetic.subtract.public.statements, expression.parenthesized": [
-						"expression.parenthesized.expression has no route that seats the text \"a\""
-					],
-					"declaration.member.operator.arithmetic.subtract.statements, expression.parenthesized": [
-						"expression.parenthesized.expression has no route that seats the text \"a\""
-					],
-					"declaration.member.operator.bitwise.and.public.statements, expression.parenthesized": [
-						"expression.parenthesized.expression has no route that seats the text \"a\""
-					],
-					"declaration.member.operator.bitwise.or.public.statements, expression.parenthesized": [
-						"expression.parenthesized.expression has no route that seats the text \"a\""
-					],
-					"declaration.member.operator.bitwise.xor.public.statements, expression.parenthesized": [
-						"expression.parenthesized.expression has no route that seats the text \"a\""
-					],
-					"declaration.member.operator.boolean.false.public.statements, expression.parenthesized": [
-						"expression.parenthesized.expression has no route that seats the text \"a\""
-					],
-					"declaration.member.operator.boolean.false.statements, expression.parenthesized": [
-						"expression.parenthesized.expression has no route that seats the text \"a\""
-					],
-					"declaration.member.operator.boolean.true.public.statements, expression.parenthesized": [
-						"expression.parenthesized.expression has no route that seats the text \"a\""
-					],
-					"declaration.member.operator.comparison.equal.public.statements, expression.parenthesized": [
-						"expression.parenthesized.expression has no route that seats the text \"a\""
-					],
-					"declaration.member.operator.comparison.greater.public.statements, expression.parenthesized": [
-						"expression.parenthesized.expression has no route that seats the text \"a\""
-					],
-					"declaration.member.operator.comparison.greater_equal.public.statements, expression.parenthesized": [
-						"expression.parenthesized.expression has no route that seats the text \"a\""
-					],
-					"declaration.member.operator.comparison.less.public.statements, expression.parenthesized": [
-						"expression.parenthesized.expression has no route that seats the text \"a\""
-					],
-					"declaration.member.operator.comparison.less_equal.public.statements, expression.parenthesized": [
-						"expression.parenthesized.expression has no route that seats the text \"a\""
-					],
-					"declaration.member.operator.comparison.not_equal.public.statements, expression.parenthesized": [
-						"expression.parenthesized.expression has no route that seats the text \"a\""
-					],
-					"declaration.member.operator.conversion.explicit.statements, expression.parenthesized": [
-						"expression.parenthesized.expression has no route that seats the text \"a\""
-					],
-					"declaration.member.operator.conversion.implicit.public.statements, expression.parenthesized": [
-						"expression.parenthesized.expression has no route that seats the text \"a\""
-					],
-					"declaration.member.operator.shift.left.public.statements, expression.parenthesized": [
-						"expression.parenthesized.expression has no route that seats the text \"a\""
-					],
-					"declaration.member.operator.shift.right.public.statements, expression.parenthesized": [
-						"expression.parenthesized.expression has no route that seats the text \"a\""
-					],
-					"declaration.member.operator.shift.right_unsigned.public.statements, expression.parenthesized": [
-						"expression.parenthesized.expression has no route that seats the text \"a\""
-					],
-					"declaration.member.operator.unary.bitwise_not.public.statements, expression.parenthesized": [
-						"expression.parenthesized.expression has no route that seats the text \"a\""
-					],
-					"declaration.member.operator.unary.not.public.statements, expression.parenthesized": [
-						"expression.parenthesized.expression has no route that seats the text \"a\""
-					],
-					"declaration.member.operator.update.decrement.public.statements, expression.parenthesized": [
-						"expression.parenthesized.expression has no route that seats the text \"a\""
-					],
-					"declaration.member.operator.update.increment.public.statements, expression.parenthesized": [
-						"expression.parenthesized.expression has no route that seats the text \"a\""
-					],
-					"expression.function.statements, expression.parenthesized": [
-						"expression.parenthesized.expression has no route that seats the text \"a\""
-					],
-					"expression.lambda.statements, expression.parenthesized": [
-						"expression.parenthesized.expression has no route that seats the text \"a\""
-					],
 					"expression.update.decrement.argument, expression.assignment": [
 						"expression.update.decrement.argument takes no expression.assignment"
 					],
@@ -2211,57 +2081,6 @@
 					],
 					"expression.update.increment.argument, expression.with": [
 						"expression.update.increment.argument takes no expression.with"
-					],
-					"file.statements, expression.parenthesized": [
-						"expression.parenthesized.expression has no route that seats the text \"a\""
-					],
-					"statement.block.checked.statements, expression.parenthesized": [
-						"expression.parenthesized.expression has no route that seats the text \"a\""
-					],
-					"statement.block.statements, expression.parenthesized": [
-						"expression.parenthesized.expression has no route that seats the text \"a\""
-					],
-					"statement.block.unchecked.statements, expression.parenthesized": [
-						"expression.parenthesized.expression has no route that seats the text \"a\""
-					],
-					"statement.block.unsafe.statements, expression.parenthesized": [
-						"expression.parenthesized.expression has no route that seats the text \"a\""
-					],
-					"statement.fixed.statements, expression.parenthesized": [
-						"expression.parenthesized.expression has no route that seats the text \"a\""
-					],
-					"statement.if.alternative, expression.parenthesized": [
-						"expression.parenthesized.expression has no route that seats the text \"a\""
-					],
-					"statement.if.statements, expression.parenthesized": [
-						"expression.parenthesized.expression has no route that seats the text \"a\""
-					],
-					"statement.labeled.body, expression.parenthesized": [
-						"expression.parenthesized.expression has no route that seats the text \"a\""
-					],
-					"statement.lock.statements, expression.parenthesized": [
-						"expression.parenthesized.expression has no route that seats the text \"a\""
-					],
-					"statement.loop.counted.statements, expression.parenthesized": [
-						"expression.parenthesized.expression has no route that seats the text \"a\""
-					],
-					"statement.loop.do_while.statements, expression.parenthesized": [
-						"expression.parenthesized.expression has no route that seats the text \"a\""
-					],
-					"statement.loop.for_each.statements, expression.parenthesized": [
-						"expression.parenthesized.expression has no route that seats the text \"a\""
-					],
-					"statement.loop.while.statements, expression.parenthesized": [
-						"expression.parenthesized.expression has no route that seats the text \"a\""
-					],
-					"statement.resource.statements, expression.parenthesized": [
-						"expression.parenthesized.expression has no route that seats the text \"a\""
-					],
-					"statement.try.finalizer, expression.parenthesized": [
-						"expression.parenthesized.expression has no route that seats the text \"a\""
-					],
-					"statement.try.statements, expression.parenthesized": [
-						"expression.parenthesized.expression has no route that seats the text \"a\""
 					]
 				}
 			},
