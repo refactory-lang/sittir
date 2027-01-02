@@ -35,6 +35,8 @@ For every peer:
     ```
     Without `CLAUDE_PLUGIN_DATA` the hook finds no broker and does nothing. Once the tree is gone the hook resolves the main checkout instead, so a broker left in a removed tree is stopped by its pid (`kill -TERM`, which closes its app-server), and its `state/<tree>-<hash>/broker.json` is deleted.
 
+    **A review that read nothing isn't a review.** Codex can end with "no material findings" without having opened a file: `~/.local/bin/codex` is a link with no `codex-code-mode-host` beside it, so no command of the review runs. Start the companion with `PATH=/opt/homebrew/bin:$PATH`. Before you report a review, count the commands in its log, `~/.claude/plugins/data/codex-openai-codex/state/<tree>-<hash>/jobs/<job>.log`: a real one has 30 to 130, an empty one has none. Report the number with the findings.
+
 For `smtree-brainstorm`:
 
 12. **A ruling goes into the spec first,** and the plan task if it changes the work. That includes a ruling a peer relays from the user under rule 10, recorded on the day it arrives. The message to a peer then cites the path and section; it doesn't carry the ruling as its only copy.

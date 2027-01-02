@@ -1,0 +1,3 @@
+import base from '/Users/pmouli/GitHub.nosync/refactory-lang/sittir/scratchpad/wt-tooling/vitest.config.ts';
+const b: any = typeof base === 'function' ? await (base as any)({ mode: 'test', command: 'serve' }) : base;
+export default { root: '/Users/pmouli/GitHub.nosync/refactory-lang/sittir/scratchpad/wt-tooling', resolve: b.resolve, plugins: b.plugins, server: { fs: { strict: false } }, test: { include: ['/Users/pmouli/GitHub.nosync/refactory-lang/sittir/scratchpad/keep-design/word-comments/*.test.ts'], dir: '/Users/pmouli/GitHub.nosync/refactory-lang/sittir/scratchpad/keep-design/word-comments', fileParallelism: false, maxWorkers: 1, cache: false } };

@@ -1,0 +1,209 @@
+diff --git a/packages/csharp/bindings.scm b/packages/csharp/bindings.scm
+index 0a07e04fa..93e87ef0b 100644
+--- a/packages/csharp/bindings.scm
++++ b/packages/csharp/bindings.scm
+@@ -1007,19 +1007,19 @@
+ (postfix_unary_expression_update operator: "--") @expression.update.decrement
+ (postfix_unary_expression_update expression: (_) @argument)
+ (postfix_unary_expression_non_null) @expression.cast.non_null
+-(assignment_expression operator: "=") @expression.assignment
+-(assignment_expression operator: "+=") @expression.assignment.compound.add
+-(assignment_expression operator: "-=") @expression.assignment.compound.subtract
+-(assignment_expression operator: "*=") @expression.assignment.compound.multiply
+-(assignment_expression operator: "/=") @expression.assignment.compound.divide
+-(assignment_expression operator: "%=") @expression.assignment.compound.modulo
+-(assignment_expression operator: "&=") @expression.assignment.compound.bitwise_and
+-(assignment_expression operator: "|=") @expression.assignment.compound.bitwise_or
+-(assignment_expression operator: "^=") @expression.assignment.compound.bitwise_xor
+-(assignment_expression operator: "<<=") @expression.assignment.compound.shift_left
+-(assignment_expression operator: ">>=") @expression.assignment.compound.shift_right
+-(assignment_expression operator: ">>>=") @expression.assignment.compound.shift_right_unsigned
+-(assignment_expression operator: "??=") @expression.assignment.compound.coalesce
++(assignment_expression_plain) @expression.assignment
++(assignment_expression_compound operator: "+=") @expression.assignment.compound.add
++(assignment_expression_compound operator: "-=") @expression.assignment.compound.subtract
++(assignment_expression_compound operator: "*=") @expression.assignment.compound.multiply
++(assignment_expression_compound operator: "/=") @expression.assignment.compound.divide
++(assignment_expression_compound operator: "%=") @expression.assignment.compound.modulo
++(assignment_expression_compound operator: "&=") @expression.assignment.compound.bitwise_and
++(assignment_expression_compound operator: "|=") @expression.assignment.compound.bitwise_or
++(assignment_expression_compound operator: "^=") @expression.assignment.compound.bitwise_xor
++(assignment_expression_compound operator: "<<=") @expression.assignment.compound.shift_left
++(assignment_expression_compound operator: ">>=") @expression.assignment.compound.shift_right
++(assignment_expression_compound operator: ">>>=") @expression.assignment.compound.shift_right_unsigned
++(assignment_expression_compound operator: "??=") @expression.assignment.compound.coalesce
+ 
+ ; ── pattern ───────────────────────────────────────────────────────────────────────
+ (constant_pattern expression: (_) @element)
+diff --git a/packages/csharp/grammar.smtree.ts b/packages/csharp/grammar.smtree.ts
+index 150b2ccff..af94f7f94 100644
+--- a/packages/csharp/grammar.smtree.ts
++++ b/packages/csharp/grammar.smtree.ts
+@@ -79,9 +79,15 @@ const DEREFERENCE_OPERAND = [
+ 	{ text: 'x = *(int*)p;\n', form: ['*', { symbol: 'cast_expression' }], kind: 'cast_expression' },
+ 	{ text: 'x = *-a;\n', form: ['*', { symbol: 'prefix_unary_expression' }], kind: 'prefix_unary_expression' }
+ ] as const;
++const ASSIGNABLE = 'Roslyn Binder.CheckValueKind: the operand must be a variable, property or indexer (CS0131, CS1059)';
++const TARGET_WITNESSES = [
++	{ text: '(a, b) += t;\n', form: [{ symbol: 'lvalue_expression' }, '+=', expressionSymbol], kind: 'assignment_expression', production: ASSIGNABLE }
++] as const;
++const INCREMENT_TARGET_WITNESSES = [{ text: '1++;\n', form: [expressionSymbol, '++'], kind: 'postfix_unary_expression', production: ASSIGNABLE }] as const;
++const PREFIX_INCREMENT_TARGET_WITNESSES = [{ text: '++1;\n', form: ['++', expressionSymbol], kind: 'prefix_unary_expression', production: ASSIGNABLE }] as const;
+ const ASSIGNMENT_TARGET = [
+-	{ text: '*(int*)p = 5;\n', form: [expressionSymbol, '=', expressionSymbol], kind: 'assignment_expression' },
+-	{ text: 'a?.b = c;\n', form: [expressionSymbol, '=', expressionSymbol], kind: 'assignment_expression' }
++	{ text: '*(int*)p = 5;\n', form: [{ symbol: '_target_expression' }, '=', expressionSymbol], kind: 'assignment_expression' },
++	{ text: 'a?.b = c;\n', form: [{ symbol: 'conditional_access_expression' }, '=', expressionSymbol], kind: 'assignment_expression' }
+ ] as const;
+ const LIST_PATTERN_WITNESSES = [
+ 	{ text: 'y = x is [.. var z];\n', form: ['[', '..', { symbol: 'pattern' }, ']'], kind: 'list_pattern' },
+@@ -145,21 +151,31 @@ const unlikelyDeclaration = ($: Parameters<ReplacingFn>[0]) => prec(-1, prec.dyn
+ const joinedPatterns = (word: string, rank: number): ReplacingFn => ($) => field('patterns', seq(prec.left(rank, $.pattern), prec.right(0, repeat1(prec.left(rank, seq(word, $.pattern))))));
+ const optionalModifiers = ($: Parameters<ReplacingFn>[0]) => optional(field('modifiers', $.modifiers));
+ 
++const last = (rule: GrammarRule) => prec(-1, rule);
++// What can be assigned to beside a name, a member and an element.
++const assignableResults = ($: Record<string, SymbolRule>) => [$.parenthesized_expression, $.postfix_unary_expression_non_null, $.checked_expression, $.invocation_expression, $.refvalue_expression];
++// An expression that ends in its operator's operand, so it can't be assigned to.
++const closedByOperator = ($: Record<string, SymbolRule>) =>
++	choice($.binary_expression, $.prefix_unary_expression, $.cast_expression, $.await_expression, $.is_expression, $.as_expression, $.range_expression, $.switch_expression, $.with_expression);
++
+ // What an operator that binds tightest can stand on, with the name it takes.
+-const primaryExpression = ($: Record<string, SymbolRule>, name: GrammarRule) =>
++const assignablePrimary = ($: Record<string, SymbolRule>, name: GrammarRule) => [
++	'this',
++	name,
++	$.member_access_expression,
++	$.element_access_expression,
++	alias($._parenthesized_lvalue_expression, $.parenthesized_lvalue_expression)
++];
++const primaryExpression = ($: Record<string, SymbolRule>, ...assignable: readonly (GrammarRule | string)[]) =>
+ 	choice(
+ 		'base',
+-		'this',
+-		name,
++		...assignable,
+ 		$.literal,
+ 		$.interpolated_string_expression,
+ 		$.parenthesized_expression,
+-		alias($._parenthesized_lvalue_expression, $.parenthesized_lvalue_expression),
+ 		$.tuple_expression,
+-		$.member_access_expression,
+ 		$.conditional_access_expression,
+ 		$.invocation_expression,
+-		$.element_access_expression,
+ 		$.postfix_unary_expression,
+ 		$.object_creation_expression,
+ 		$.implicit_object_creation_expression,
+@@ -182,10 +198,10 @@ const primaryExpression = ($: Record<string, SymbolRule>, name: GrammarRule) =>
+ export default grammar(enrich(base), wire({
+ 	resolutions,
+ 	word: ($) => $.identifier,
+-	supertypes: ($, previous) => [...(previous ?? []), $.argument, $.attribute_argument, $.character_literal_escaped],
++	supertypes: ($, previous) => [...(previous ?? []), $.argument, $.attribute_argument, $.character_literal_escaped, $._target_expression],
+ 	externals: ($, previous) => {
+ 		role($._optional_semi, 'sentinel');
+-		return previous;
++		return [...previous, role($._refused, 'sentinel')];
+ 	},
+ 	reserved: { global: reauthored('accepts-invalid-syntax', RESERVED_KEYWORD_WITNESSES, () => RESERVED_KEYWORDS) },
+ 	options: {
+@@ -279,7 +295,8 @@ export default grammar(enrich(base), wire({
+ 		preproc_warning: { before: preference('newline') },
+ 		type_parameter_list: { before: preference('tight'), '"<"/after': preference('tight'), '">"/before': preference('tight') },
+ 		binary_expression: { 'operator:/after': preference('space') },
+-		assignment_expression: { 'operator:/after': preference('space') },
++		assignment_expression_plain: { 'operator:/after': preference('space') },
++		assignment_expression_compound: { 'operator:/after': preference('space') },
+ 		variable_declarator: { '"="/after': preference('space') },
+ 		lambda_expression: { '"=>"/after': preference('space') },
+ 		switch_expression_arm: { '"=>"/after': preference('space') },
+@@ -395,6 +412,7 @@ export default grammar(enrich(base), wire({
+ 		interpolated_string_expression: { 0: variant('regular', { default: true }), 1: variant('verbatim'), 2: variant('raw') },
+ 		postfix_unary_expression: { 0: variant('update'), 1: variant('non_null') },
+ 		prefix_unary_expression: { 0: variant('operator', { default: true }), 1: variant('update'), 2: variant('reference') },
++		assignment_expression: { 0: variant('plain', { default: true }), 1: variant('compound') },
+ 		prefix_unary_expression_operator: { '.': refine({ plus: { 'operator:': '+' }, dash: { 'operator:': '-' }, bang: { 'operator:': '!' }, tilde: { 'operator:': '~' }, caret: { 'operator:': '^' } }) },
+ 		prefix_unary_expression_update: { '.': refine({ plusPlus: { 'operator:': '++' }, dashDash: { 'operator:': '--' } }) },
+ 		postfix_unary_expression_update: { '.': refine({ plusPlus: { 'operator:': '++' }, dashDash: { 'operator:': '--' } }) },
+@@ -552,7 +570,9 @@ export default grammar(enrich(base), wire({
+ 		_subpattern_optional1: vocabulary(($) => seq(field('member', choice($.expression, $._identifier)), ':')),
+ 		default_switch_label: vocabulary(() => 'default'),
+ 		_simple_name_expression: vocabulary(($) => choice($._identifier, prec.dynamic(-1, $.generic_name))),
+-		_primary_expression: vocabulary({ serves: 'conditional_access_expression' }, ($) => primaryExpression($, $._simple_name_expression)),
++		_primary_expression: vocabulary({ serves: 'conditional_access_expression' }, ($) => primaryExpression($, $._assignable_primary)),
++		_assignable_primary: vocabulary(($) => choice(...assignablePrimary($, $._simple_name_expression))),
++		_target_expression: vocabulary(($) => choice(...[$._assignable_primary, alias($._pointer_indirection_expression, $.pointer_indirection_expression), ...assignableResults($)].map(last))),
+ 		_unary_operand: vocabulary(($) =>
+ 			choice($._primary_expression, $.prefix_unary_expression, $.cast_expression, $.await_expression, alias($._pointer_indirection_expression, $.pointer_indirection_expression))
+ 		),
+@@ -563,7 +583,7 @@ export default grammar(enrich(base), wire({
+ 		_bound_generic_name: vocabulary(($) =>
+ 			edit(copy('generic_name', { name: '_bound_generic_name' }), { 'type_argument_list:': field('type_argument_list', alias($._bound_type_argument_list, $.type_argument_list)) })
+ 		),
+-		_called_expression: vocabulary({ serves: 'invocation_expression' }, ($) => primaryExpression($, $._identifier)),
++		_called_expression: vocabulary({ serves: 'invocation_expression' }, ($) => primaryExpression($, ...assignablePrimary($, $._identifier))),
+ 		// `f<>(x)` is no call: the brackets are empty in `typeof(G<>)` and
+ 		// `nameof(G<>)` alone.
+ 		invocation_expression: reauthored('accepts-invalid-syntax', [...INVOCATION_OPERAND, ...UNBOUND_CALLEE], ($, original) =>
+@@ -589,30 +609,27 @@ export default grammar(enrich(base), wire({
+ 		member_binding_expression: reauthored('misreads-valid-syntax', BINDING_SHIFT_MISREAD, ($, original) =>
+ 			edit(original, { 'name:': $._simple_name_expression })
+ 		),
+-		postfix_unary_expression: reauthored('accepts-invalid-syntax', POSTFIX_OPERAND, ($) => {
+-			const operand = () => field('expression', $._primary_expression);
+-			return choice(seq(operand(), field('operator', choice('++', '--'))), seq(operand(), '!'));
+-		}),
++		postfix_unary_expression: reauthored('accepts-invalid-syntax', [...POSTFIX_OPERAND, ...INCREMENT_TARGET_WITNESSES], ($) =>
++			choice(seq(field('expression', choice($._assignable_primary, ...assignableResults($))), field('operator', choice('++', '--'))), seq(field('expression', $._primary_expression), '!'))
++		),
+ 		lvalue_expression: reauthored('misreads-valid-syntax', GENERIC_NAME_MISREAD, ($) =>
+-			choice(
+-				'this',
+-				$.member_access_expression,
+-				$.tuple_expression,
+-				$._simple_name_expression,
+-				$.element_access_expression,
+-				alias($._pointer_indirection_expression, $.pointer_indirection_expression),
+-				alias($._parenthesized_lvalue_expression, $.parenthesized_lvalue_expression)
+-			)
++			choice($._assignable_primary, $.tuple_expression, alias($._pointer_indirection_expression, $.pointer_indirection_expression))
+ 		),
+ 		range_expression: reauthored('misreads-valid-syntax', RANGE_MISREADS, ($, original) => {
+ 			const [start, dots, end] = edit(original.content, { 'expression2:': $._unary_operand }).members;
+ 			return prec(RANK.range, seq(start, prec.right(RANK.bareRange, seq(dots, optional(prec.left(RANK.range, end.members[0]))))));
+ 		}),
+-		spread_element: reauthored('misreads-valid-syntax', SPREAD_MISREADS, (_$, original) => original.content.content),
++		spread_element: reauthored('misreads-valid-syntax', SPREAD_MISREADS, (_$, original) => prec.dynamic(1, original.content.content)),
+ 		_pointer_indirection_expression: reauthored('rejects-valid-syntax', DEREFERENCE_OPERAND, ($) => prec.right(RANK.unary, seq('*', field('expression', $._unary_operand)))),
+-		assignment_expression: reauthored('rejects-valid-syntax', ASSIGNMENT_TARGET, ($, original) =>
+-			prec.right(RANK.assignment, edit(original, { 'left:': choice($.expression, prec.dynamic(-DECISIVE, $.binary_expression), alias($.bracketed_argument_list, $.element_binding_expression)) }))
+-		),
++		assignment_expression: reauthored([['rejects-valid-syntax', ASSIGNMENT_TARGET], ['accepts-invalid-syntax', TARGET_WITNESSES]], ($, original) => {
++			const [, operator, right] = original.members;
++			const compound = () => choice('+=', '-=', '*=', '/=', '%=', '&=', '^=', '|=', '<<=', '>>=', '>>>=', '??=');
++			const target = () => [$._target_expression, $.conditional_access_expression, alias($.bracketed_argument_list, $.element_binding_expression)];
++			return choice(
++				prec.right(RANK.assignment, choice(seq(field('left', choice(...target(), $.tuple_expression)), field('operator', '='), right), seq(closedByOperator($), '=', $._refused))),
++				prec.right(RANK.assignment, choice(seq(field('left', choice(...target())), field('operator', compound()), right), seq(choice(closedByOperator($), $.tuple_expression), compound(), $._refused)))
++			);
++		}),
+ 		list_pattern: reauthored('rejects-valid-syntax', LIST_PATTERN_WITNESSES, (_$, original) => original.content),
+ 		slice_pattern: vocabulary(($) => prec.dynamic(1, seq('..', field('pattern', $.pattern)))),
+ 		constant_pattern: reauthored('misreads-valid-syntax', CONSTANT_PATTERN_MISREAD, ($) => prec.left(RANK.relational, field('expression', $.expression))),
+@@ -659,13 +676,13 @@ export default grammar(enrich(base), wire({
+ 			const item = field('elements', choice($.argument, prec.dynamic(1 - DECISIVE, $.declaration_expression)));
+ 			return seq('(', item, repeat1(seq(',', item)), ')');
+ 		}),
+-		prefix_unary_expression: reauthored('misreads-valid-syntax', PATTERN_OPERAND_MISREAD, ($, original) => {
++		prefix_unary_expression: reauthored([['misreads-valid-syntax', PATTERN_OPERAND_MISREAD], ['accepts-invalid-syntax', PREFIX_INCREMENT_TARGET_WITNESSES]], ($, original) => {
+ 			const operand = () => field('expression', $.expression);
+ 			return prec(
+ 				original.value,
+ 				choice(
+ 					seq(field('operator', choice('+', '-', '!', '~', prec.dynamic(-DECISIVE, '^'))), operand()),
+-					seq(field('operator', choice('++', '--')), operand()),
++					seq(field('operator', choice('++', '--')), field('expression', $._target_expression)),
+ 					seq(prec.dynamic(-DECISIVE, '&'), operand())
+ 				)
+ 			);

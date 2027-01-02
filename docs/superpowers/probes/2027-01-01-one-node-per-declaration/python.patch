@@ -1,0 +1,110 @@
+diff --git a/packages/python/bindings.scm b/packages/python/bindings.scm
+index 8639d7551..6b8ecf5ce 100644
+--- a/packages/python/bindings.scm
++++ b/packages/python/bindings.scm
+@@ -26,15 +26,14 @@
+ (method_declaration) @declaration.function
+ (constructor_declaration) @declaration.function
+ (constructor_declaration name: _ @name)
+-((class_definition body: (suite_block (block (decorated_definition definition: (function_definition parameters: (parameters (parameters_elements . (identifier) @_self (_)* @parameters))) @declaration.member.method)))) (#eq? @_self "self"))
+-((decorated_definition_class_declaration (decorator_plain path: (identifier) @_fact) definition: (method_declaration parameters: (parameters (parameters_elements . (identifier) @_self .)) return_type: (_) @type) @declaration.member.accessor.getter) (#eq? @_fact "property") (#eq? @_self "self"))
+-((decorated_definition_class_declaration (decorator_plain path: (dotted_name qualifier: (dotted_name !qualifier name: (identifier) @_object) name: (identifier) @_fact)) definition: (method_declaration name: (identifier) @name parameters: (parameters (parameters_elements . (identifier) @_self . (_) @parameter .)) return_type: (_) @returnType) @declaration.member.accessor.setter) (#eq? @_object @name) (#eq? @_fact "setter") (#eq? @_self "self"))
+-((decorated_definition_class_declaration (decorator_plain path: (identifier) @_fact) definition: (method_declaration name: (identifier) @name parameters: (parameters) @parameters) @declaration.member.method.static.private_name) (#eq? @_fact "staticmethod") (#match? @name "^__(?<name>.*[^_]_?)$"))
+-((decorated_definition_class_declaration (decorator_plain path: (identifier) @_fact) definition: (method_declaration parameters: (parameters) @parameters) @declaration.member.method.static) (#eq? @_fact "staticmethod"))
+-((decorated_definition_class_declaration (decorator_plain path: (identifier) @_fact) definition: (method_declaration name: (identifier) @name parameters: (parameters (parameters_elements . (identifier) @_cls (_)* @parameters))) @declaration.member.method.class.private_name) (#eq? @_fact "classmethod") (#eq? @_cls "cls") (#match? @name "^__(?<name>.*[^_]_?)$"))
+-((decorated_definition_class_declaration (decorator_plain path: (identifier) @_fact) definition: (method_declaration parameters: (parameters (parameters_elements . (identifier) @_cls (_)* @parameters))) @declaration.member.method.class) (#eq? @_fact "classmethod") (#eq? @_cls "cls"))
+-((decorated_definition_class_declaration (decorator_plain path: (identifier) @_fact) definition: (method_declaration) @declaration.member.method.override) (#eq? @_fact "override"))
+-((decorated_definition_class_declaration (decorator_plain path: (dotted_name qualifier: (dotted_name !qualifier name: (identifier) @_module) name: (identifier) @_fact)) definition: (method_declaration) @declaration.member.method.override) (#eq? @_module "typing") (#eq? @_fact "override"))
++((method_declaration attributes: (decorator_plain path: (identifier) @_fact) parameters: (parameters (parameters_elements . (identifier) @_self .)) return_type: (_) @type) @declaration.member.accessor.getter (#eq? @_fact "property") (#eq? @_self "self"))
++((method_declaration attributes: (decorator_plain path: (dotted_name qualifier: (dotted_name !qualifier name: (identifier) @_object) name: (identifier) @_fact)) name: (identifier) @name parameters: (parameters (parameters_elements . (identifier) @_self . (_) @parameter .)) return_type: (_) @returnType) @declaration.member.accessor.setter (#eq? @_object @name) (#eq? @_fact "setter") (#eq? @_self "self"))
++((method_declaration attributes: (decorator_plain path: (identifier) @_fact) name: (identifier) @name parameters: (parameters) @parameters) @declaration.member.method.static.private_name (#eq? @_fact "staticmethod") (#match? @name "^__(?<name>.*[^_]_?)$"))
++((method_declaration attributes: (decorator_plain path: (identifier) @_fact) parameters: (parameters) @parameters) @declaration.member.method.static (#eq? @_fact "staticmethod"))
++((method_declaration attributes: (decorator_plain path: (identifier) @_fact) name: (identifier) @name parameters: (parameters (parameters_elements . (identifier) @_cls (_)* @parameters))) @declaration.member.method.class.private_name (#eq? @_fact "classmethod") (#eq? @_cls "cls") (#match? @name "^__(?<name>.*[^_]_?)$"))
++((method_declaration attributes: (decorator_plain path: (identifier) @_fact) parameters: (parameters (parameters_elements . (identifier) @_cls (_)* @parameters))) @declaration.member.method.class (#eq? @_fact "classmethod") (#eq? @_cls "cls"))
++((method_declaration attributes: (decorator_plain path: (identifier) @_fact)) @declaration.member.method.override (#eq? @_fact "override"))
++((method_declaration attributes: (decorator_plain path: (dotted_name qualifier: (dotted_name !qualifier name: (identifier) @_module) name: (identifier) @_fact))) @declaration.member.method.override (#eq? @_module "typing") (#eq? @_fact "override"))
+ ((method_declaration name: (identifier) @_name) @declaration.member.constructor (#eq? @_name "__init__"))
+ ((constructor_declaration parameters: (parameters (parameters_elements . (identifier) @_self (_)* @parameters))) @declaration.member.constructor (#eq? @_self "self"))
+ ((method_declaration name: (identifier) @name parameters: (parameters (parameters_elements . (identifier) @_self (_)* @parameters))) @declaration.member.method.special (#match? @name "^__.*__$") (#eq? @_self "self"))
+@@ -42,7 +41,6 @@
+ ((method_declaration name: (identifier) @name parameters: (parameters) @parameters) @declaration.member.method.special (#eq? @name "__init_subclass__"))
+ ((method_declaration name: (identifier) @name parameters: (parameters) @parameters) @declaration.member.method.special (#eq? @name "__class_getitem__"))
+ ((method_declaration name: (identifier) @name) @declaration.member.method.private_name (#match? @name "^__(?<name>.*[^_]_?)$"))
+-(decorated_definition decorators: (_) @attributes definition: (_) @element)
+ (typed_parameter) @declaration.parameter
+ (default_parameter value: (_)? @default) @declaration.parameter
+ (typed_default_parameter value: (_)? @default) @declaration.parameter
+diff --git a/packages/python/grammar.smtree.ts b/packages/python/grammar.smtree.ts
+index 544861050..246014dcc 100644
+--- a/packages/python/grammar.smtree.ts
++++ b/packages/python/grammar.smtree.ts
+@@ -127,6 +127,10 @@ const ASSIGNMENT_WITNESSES = [
+ const TYPE_PARAM_PRODUCTION =
+ 	'CPython type_params: "[" ",".type_param+ [","] "]"; type_param: NAME [type_param_bound] [type_param_default] | "*" NAME [type_param_starred_default] | "**" NAME [type_param_default]';
+ 
++const DECORATED_GAP = [
++	{ text: '@a\ndef f(): pass\n', form: [{ symbol: 'decorated_definition' }], kind: '_compound_statement', meaning: 'a decorated function or class is one definition with its decorators (ast FunctionDef.decorator_list), not a statement that holds another' }
++] as const;
++const withDecorators = ($: any, definition: any): GrammarRule => seq(optional(field('attributes', $._decorators)), ...definition.members);
+ const FUNCTION_TYPE_PARAMS_WITNESSES = [
+ 	{
+ 		text: 'def f[1](): pass\n',
+@@ -396,8 +400,7 @@ export default grammar(enrich(base), wire({
+ 		module: {
+ 			'statements:/separator': preference('tight'),
+ 			'statements:/(function_definition)/after': preference('double_blankline'),
+-			'statements:/(class_definition)/after': preference('double_blankline'),
+-			'statements:/(decorated_definition)/after': preference('double_blankline')
++			'statements:/(class_definition)/after': preference('double_blankline')
+ 		},
+ 
+ 		_: {
+@@ -454,7 +457,8 @@ export default grammar(enrich(base), wire({
+ 
+ 		_labels: {
+ 			'block/statements:/separator': 'gap/separator',
+-			'decorated_definition/decorators:/separator': 'gap/separator',
++			'function_definition/attributes:/separator': 'gap/separator',
++			'class_definition/attributes:/separator': 'gap/separator',
+ 			'match_block/alternative:/separator': 'gap/separator',
+ 			'try_statement/except_clauses:/separator': 'gap/separator'
+ 		}
+@@ -713,14 +717,8 @@ export default grammar(enrich(base), wire({
+ 			}
+ 		),
+ 		escape_sequence: reauthored('misreads-valid-syntax', OCTAL_ESCAPE_MISREAD, (_$, original) => edit(original, { '0/1/3': /[0-7]{1,3}/ })),
+-		// See docs/python-grammar-semmetree-glossary.md::decorated_definition
+-		decorated_definition: reauthored(
+-			[
+-				['accepts-invalid-syntax', LINE_BREAK_WITNESSES],
+-				['rejects-valid-syntax', BRACKETED_LINE_BREAK_WITNESSES]
+-			],
+-			($, original) => edit(original, { '0/0': ($$, decorator) => choice(decorator as GrammarRule, seq($$._line_start, $$._refused)) })
+-		),
++		_compound_statement: reauthored('semantic-gap', DECORATED_GAP, (_$, original) => edit(original, { '.': narrow.except(match('decorated_definition')) })),
++		_decorators: vocabulary(($) => repeat1(choice($.decorator, seq($._line_start, $._refused)))),
+ 		_exec_statement_optional1: reauthored('accepts-invalid-syntax', EXEC_WITNESSES, ($) => seq('in', field('globals', $.expression), optional($.__exec_statement_optional1_optional1))),
+ 		__exec_statement_optional1_optional1: vocabulary(($) => seq(',', field('locals', $.expression))),
+ 		assert_statement: reauthored('accepts-invalid-syntax', ASSERT_WITNESSES, ($) =>
+@@ -774,17 +772,17 @@ export default grammar(enrich(base), wire({
+ 		),
+ 		function_definition: reauthored(
+ 			[
+-				['accepts-invalid-syntax', FUNCTION_TYPE_PARAMS_WITNESSES],
+-				['rejects-valid-syntax', FUNCTION_TYPE_DEFAULT_WITNESSES]
++				['accepts-invalid-syntax', [...FUNCTION_TYPE_PARAMS_WITNESSES, ...LINE_BREAK_WITNESSES]],
++				['rejects-valid-syntax', [...FUNCTION_TYPE_DEFAULT_WITNESSES, ...BRACKETED_LINE_BREAK_WITNESSES]]
+ 			],
+-			($, original) => edit(original, { 3: field('type_parameters', optional($.type_params)) })
++			($, original) => withDecorators($, edit(original, { 3: field('type_parameters', optional($.type_params)) }))
+ 		),
+ 		class_definition: reauthored(
+ 			[
+ 				['accepts-invalid-syntax', CLASS_TYPE_PARAMS_WITNESSES],
+ 				['rejects-valid-syntax', CLASS_TYPE_DEFAULT_WITNESSES]
+ 			],
+-			($, original) => edit(original, { 2: field('type_parameters', optional($.type_params)) })
++			($, original) => withDecorators($, edit(original, { 2: field('type_parameters', optional($.type_params)) }))
+ 		),
+ 		type_param: vocabulary(($) =>
+ 			choice(
