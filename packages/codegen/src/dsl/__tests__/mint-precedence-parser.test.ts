@@ -3,8 +3,8 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { Language, Parser, type Node } from 'web-tree-sitter';
-import { writeSittirGrammarPackage } from '../../__tests__/helpers/sittir-grammar.ts';
-import { NO_FILE_TYPES } from '@sittir/model/upstream-file-types';
+import { writeSemmetreeGrammarPackage } from '../../__tests__/helpers/semmetree-grammar.ts';
+import { NO_FILE_TYPES } from '@semmetree/model/upstream-file-types';
 import { runTreeSitterCliCapturing } from '../../transpile/tree-sitter-cli.ts';
 import { stubScannerSource } from '../../transpile/transpile-overrides.ts';
 import { evaluate } from '../evaluate.ts';
@@ -24,32 +24,32 @@ function namedSpans(node: Node, out: string[] = []): string[] {
 
 async function layered(dir: string, base: string, config: string): Promise<Layered> {
 	writeFileSync(join(dir, 'base.js'), base);
-	writeSittirGrammarPackage(dir, join(dir, 'base.js'), 'demo', config);
-	const evaluated = (await evaluate(join(dir, 'grammar.sittir.ts'), NO_FILE_TYPES)) as {
+	writeSemmetreeGrammarPackage(dir, join(dir, 'base.js'), 'demo', config);
+	const evaluated = (await evaluate(join(dir, 'grammar.smtree.ts'), NO_FILE_TYPES)) as {
 		readonly layerDiagnostics?: readonly {
 			readonly code: string;
 			readonly details?: { readonly owners?: readonly unknown[] };
 		}[];
 		readonly precedences?: readonly (readonly { readonly name?: string; readonly value?: string }[])[];
 	};
-	const sittir = join(dir, '.sittir');
-	const entry = join(sittir, 'grammar.js');
-	writeFileSync(entry, "export { default } from '../grammar.sittir.ts';\n");
+	const semmetree = join(dir, '.smtree');
+	const entry = join(semmetree, 'grammar.js');
+	writeFileSync(entry, "export { default } from '../grammar.smtree.ts';\n");
 	return {
 		diagnostics: (evaluated.layerDiagnostics ?? []).map((diagnostic) => diagnostic.code),
 		owners: (code) =>
 			(evaluated.layerDiagnostics ?? []).find((diagnostic) => diagnostic.code === code)?.details?.owners,
 		levels: (evaluated.precedences ?? []).map((level) => level.map((entry) => entry.name ?? entry.value).join(' > ')),
 		spans: async (text) => {
-			const generated = runTreeSitterCliCapturing(['generate', entry], sittir);
+			const generated = runTreeSitterCliCapturing(['generate', entry], semmetree);
 			if (generated.status !== 0) throw new Error(`tree-sitter generate failed: ${generated.stderr}`);
-			mkdirSync(join(sittir, 'src'), { recursive: true });
-			writeFileSync(join(sittir, 'src', 'scanner.c'), stubScannerSource('demo'));
-			const built = runTreeSitterCliCapturing(['build', '--wasm', '-o', 'parser.wasm'], sittir);
+			mkdirSync(join(semmetree, 'src'), { recursive: true });
+			writeFileSync(join(semmetree, 'src', 'scanner.c'), stubScannerSource('demo'));
+			const built = runTreeSitterCliCapturing(['build', '--wasm', '-o', 'parser.wasm'], semmetree);
 			if (built.status !== 0) throw new Error(`tree-sitter build failed: ${built.stderr}`);
 			await Parser.init();
 			const parser = new Parser();
-			parser.setLanguage(await Language.load(join(sittir, 'parser.wasm')));
+			parser.setLanguage(await Language.load(join(semmetree, 'parser.wasm')));
 			const tree = parser.parse(text);
 			if (tree === null) throw new Error(`no tree for ${text}`);
 			return namedSpans(tree.rootNode);

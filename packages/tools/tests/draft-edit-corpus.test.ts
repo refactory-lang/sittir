@@ -20,12 +20,12 @@
 // the child the direct setter shares keeps its source: no kind prints other
 // tokens from its slots than its source has.
 import { afterAll, describe, expect, it, vi } from 'vitest';
-import { isNode, snapshotOf } from '@sittir/common/utils';
-import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
+import { isNode, snapshotOf } from '@semmetree/common/utils';
+import { FULL_PIPELINE_TIMEOUT } from '@semmetree/model/timeouts';
 import { structureOf } from '../../../examples/helpers.ts';
 
-vi.mock('@sittir/common', async (original) => {
-	const real = await original<typeof import('@sittir/common')>();
+vi.mock('@semmetree/common', async (original) => {
+	const real = await original<typeof import('@semmetree/common')>();
 	const createEngine = (language: never, options: object): unknown => real.createEngine(language, { ...options, verifyStructure: 'compileTimeOnly' });
 	return { ...real, createEngine };
 });

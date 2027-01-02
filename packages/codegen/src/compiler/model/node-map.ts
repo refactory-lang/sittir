@@ -1,14 +1,14 @@
-import type { TokenInteriorShape } from '@sittir/model/node-model';
+import type { TokenInteriorShape } from '@semmetree/model/node-model';
 import type { VariantChild } from './variant-children.ts';
 import { anchoredLeafRegexLiteral } from './leaf-pattern.ts';
-import type { FlagTokens } from '@sittir/model/node-model-members';
-import type { ValueShape, AliasShape, CompoundShape, EnumShape, KeywordShape, ListShape, PatternShape, PunctuationShape, SlotShape, SupertypeShape } from '@sittir/model/node-model';
+import type { FlagTokens } from '@semmetree/model/node-model-members';
+import type { ValueShape, AliasShape, CompoundShape, EnumShape, KeywordShape, ListShape, PatternShape, PunctuationShape, SlotShape, SupertypeShape } from '@semmetree/model/node-model';
 import type { ExternalRole } from '../../types/ir.ts';
-import { CHOICE, DEDENT, INDENT, NEWLINE, PATTERN, SEQ, STRING, SUPERTYPE, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
-import type { AnyRule, Rule, RuleBase, RenderRule, SimplifiedRule, ChoiceRule, StringRule, SupertypeRule, SymbolRule, RuleId, LabelProvenance } from '@sittir/model/rule';
-import type { Multiplicity } from '@sittir/model/multiplicity';
-import type { RuleAnnotations } from '@sittir/model/rule-annotations-brand';
-import type { SeamRole } from '@sittir/model/spacing';
+import { CHOICE, DEDENT, INDENT, NEWLINE, PATTERN, SEQ, STRING, SUPERTYPE, SYMBOL } from '@semmetree/model/rule-types'; // @rule-type-consts
+import type { AnyRule, Rule, RuleBase, RenderRule, SimplifiedRule, ChoiceRule, StringRule, SupertypeRule, SymbolRule, RuleId, LabelProvenance } from '@semmetree/model/rule';
+import type { Multiplicity } from '@semmetree/model/multiplicity';
+import type { RuleAnnotations } from '@semmetree/model/rule-annotations-brand';
+import type { SeamRole } from '@semmetree/model/spacing';
 import { isBlank, isEnumChoiceRule, collectFixedLiteral } from '../../dsl/rule-patterns.ts';
 import { ownRuleIds, spelledFieldsWithin } from '../../dsl/rule-attrs.ts';
 import { patternDfa, uniqueShortestAccepted } from './pattern-automaton.ts';
@@ -20,7 +20,7 @@ import {
 	subtypeRestampPairsOf,
 	aliasRestampRequired,
 	transitiveParseKinds
-} from '@sittir/model/rule';
+} from '@semmetree/model/rule';
 import { isStringType, realizesEmpty, type EmptinessCtx } from '../../types/runtime-shapes.ts';
 import { isDepthText } from '../../dsl/primitives/spacing.ts';
 import { GLOBAL_WORDSET } from './reserved-wordsets.ts';
@@ -28,7 +28,7 @@ import type { GeneratedKindEntry } from '../../dsl/symbol-table.ts';
 import type { CycleRole } from '../../dsl/rule-transforms.ts';
 import type { KindProvenance, NodeMap } from '../types.ts';
 import { isAliasedHiddenStorage, parseKindIdOf, seatedOf, surfaceHiddenOf } from '../../dsl/symbol-table.ts';
-import { findEntryForKindName, findEntryForLiteralText, findOwnKindEntry } from '@sittir/model/symbol-table';
+import { findEntryForKindName, findEntryForLiteralText, findOwnKindEntry } from '@semmetree/model/symbol-table';
 import { stampDisplay, type DisplayStamp, type RowlessDisplaySource } from './display-name.ts';
 import { armNameOf, undisplayedKindAddress } from '../../dsl/arm-names.ts';
 import { foldOf, readBag } from '../../dsl/annotations.ts';
@@ -36,8 +36,8 @@ import { tokenToName } from '../normalize.ts';
 import { casingWords, irKeyOfTypeName, kindTypeName } from './casing.ts';
 import { collectSlots, drainSynthesizedUnionChoiceIds, setUnionSlotRouting } from '../collect-slots.ts';
 import type { SurfaceFacts } from './surface.ts';
-import type { FactoryShape } from '@sittir/model/node-model-members';
-import type { Seat } from '@sittir/model/node-model-members';
+import type { FactoryShape } from '@semmetree/model/node-model-members';
+import type { Seat } from '@semmetree/model/node-model-members';
 import {
 	diagnoseParseKindCollisions,
 	type ParseKindCollisionDiagnostic,
@@ -47,14 +47,14 @@ import { RuleWalker } from '../../dsl/rule-walker.ts';
 import { layoutOf } from '../merge-shape.ts';
 import { copyBaseOf, type CopyBase } from '../../dsl/automatic-variants.ts';
 import { wordCharAsciiTable } from '../../util/word-matcher.ts';
-import type { FullForm, DelimiterFacets, DelimiterFacetRole, ModelType, SlotChain, UnresolvedRef, FieldStorageKind } from '@sittir/model/node-model-members';
-import { guaranteesOne, isRepeatedMultiplicity, isSingle } from '@sittir/model/multiplicity';
-import { storageKeyOf } from '@sittir/model/node-map';
+import type { FullForm, DelimiterFacets, DelimiterFacetRole, ModelType, SlotChain, UnresolvedRef, FieldStorageKind } from '@semmetree/model/node-model-members';
+import { guaranteesOne, isRepeatedMultiplicity, isSingle } from '@semmetree/model/multiplicity';
+import { storageKeyOf } from '@semmetree/model/node-map';
 
 const renderRuleWalker = new RuleWalker<RenderRule>();
 const anyRuleWalker = new RuleWalker<AnyRule>();
 
-export type EdgeTerminal = { readonly literal: string } | { readonly pattern: string } | 'empty' | { readonly symbol: string };
+export type EdgeTerminal = { readonly literal: string; readonly followedBy?: string } | { readonly pattern: string } | 'empty' | { readonly symbol: string };
 
 interface EdgeCtx {
 	readonly edge: 'start' | 'end';
@@ -63,7 +63,7 @@ interface EdgeCtx {
 function ruleEdgeTerminals(rule: AnyRule, ctx: EdgeCtx): EdgeTerminal[] {
 	switch (rule.type) {
 		case STRING:
-			return [rule.value === '' ? 'empty' : { literal: rule.value }];
+			return [rule.value === '' ? 'empty' : { literal: rule.value, ...(rule.followedBy === undefined ? {} : { followedBy: rule.followedBy }) }];
 		case PATTERN:
 			return [{ pattern: rule.value }];
 		case SYMBOL:
@@ -1332,8 +1332,28 @@ export interface RecordFacts {
 	readonly admitsOnlyWhitespace: boolean;
 }
 
+export interface VocabularyClaim {
+	readonly path: string;
+	readonly text?: string;
+	readonly value?: boolean | number;
+	readonly tokens?: readonly string[];
+	readonly slots?: Readonly<Record<string, string>>;
+	readonly default?: true;
+}
+
 export abstract class SurfacedNode {
 	abstract readonly kind: string;
+	private claimed: readonly VocabularyClaim[] | undefined;
+
+	stampClaims(claims: readonly VocabularyClaim[]): void {
+		if (this.claimed !== undefined) throw new Error(`bindings: '${this.kind}' already has its claims; the bindings are read once`);
+		this.claimed = claims;
+	}
+
+	get claims(): readonly VocabularyClaim[] {
+		return this.claimed ?? [];
+	}
+
 	private surface: NodeSurface | undefined;
 
 	stampSurface(surface: NodeSurface): void {
@@ -1657,6 +1677,16 @@ export class AssembledNonterminal implements SlotShape {
 
 	get registered(): boolean {
 		return this.factoryFacted().registered;
+	}
+
+	private inNumber = false;
+
+	stampInNumber(): void {
+		this.inNumber = true;
+	}
+
+	get spellsNumber(): boolean {
+		return this.inNumber;
 	}
 
 	private bareRoutesDerive: (() => ReadonlyMap<string, string>) | undefined;
@@ -2308,6 +2338,7 @@ export interface Delimited {
 	readonly open: DelimiterEnd;
 	readonly close: DelimiterEnd;
 	readonly excluded: readonly (readonly [number, number])[];
+	readonly excludedEnds: readonly string[];
 	readonly nodeKinds: readonly string[];
 	readonly varying: boolean;
 }
@@ -2411,35 +2442,37 @@ function interiorTreeOf(rule: RenderRule): InteriorTree {
 }
 
 export type TemplateToken =
-	| { readonly type: typeof STRING; readonly within: readonly string[]; readonly value: string; readonly resolvedKindId?: number }
+	| { readonly type: typeof STRING; readonly within: readonly string[]; readonly value: string; readonly resolvedKindId?: number; readonly optional?: true }
 	| { readonly type: typeof SYMBOL; readonly within: readonly string[]; readonly field?: string; readonly name: string; readonly literal?: string; readonly kindId?: number };
 
 interface TemplateWalkCtx {
 	readonly within: readonly string[];
+	readonly optional: boolean;
 	readonly out: TemplateToken[];
 }
 
 function collectTemplateTokens(rule: RenderRule, ctx: TemplateWalkCtx): void {
 	const field = (rule as { readonly fieldName?: string }).fieldName;
 	const within = field === undefined ? ctx.within : [...ctx.within, field];
+	const optional = ctx.optional || rule.multiplicity === 'optional' || rule.multiplicity === 'array';
 	switch (rule.type) {
 		case STRING:
-			ctx.out.push({ type: STRING, within, value: rule.value, resolvedKindId: rule.resolvedKindId });
+			ctx.out.push({ type: STRING, within, value: rule.value, resolvedKindId: rule.resolvedKindId, ...(optional ? { optional } : {}) });
 			return;
 		case SYMBOL:
 			if (rule.nonterminal === false) ctx.out.push({ type: SYMBOL, within, field, name: rule.name, literal: rule.literal, kindId: rule.kindId });
 			return;
 		default: {
 			const inner = rule as { readonly members?: readonly RenderRule[]; readonly content?: RenderRule };
-			for (const member of inner.members ?? []) collectTemplateTokens(member, { within, out: ctx.out });
-			if (inner.content !== undefined) collectTemplateTokens(inner.content, { within, out: ctx.out });
+			for (const member of inner.members ?? []) collectTemplateTokens(member, { within, optional, out: ctx.out });
+			if (inner.content !== undefined) collectTemplateTokens(inner.content, { within, optional, out: ctx.out });
 		}
 	}
 }
 
 function templateTokensOf(rule: RenderRule): readonly TemplateToken[] {
 	const out: TemplateToken[] = [];
-	collectTemplateTokens(rule, { within: [], out });
+	collectTemplateTokens(rule, { within: [], optional: false, out });
 	return out;
 }
 

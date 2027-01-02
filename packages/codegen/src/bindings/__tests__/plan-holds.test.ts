@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import type { QueryPlan, QuerySubject, SlotSubject, StepAnchor } from '@sittir/types';
-import { holds, type PlanSubjects } from '@sittir/model/plan-holds';
+import type { QueryPlan, QuerySubject, SlotSubject, StepAnchor } from '@semmetree/types';
+import { holds, type PlanSubjects } from '@semmetree/model/plan-holds';
 
 const DEF = 1;
 const NAME = { slots: { [DEF]: 0 } };

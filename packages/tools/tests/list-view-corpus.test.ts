@@ -4,8 +4,8 @@
 // Where a list's items stand in a wrapper that only holds them, a node that
 // owns the list gives what they hold, as its own accessor does.
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
-import { allGrammars } from '@sittir/codegen/grammars';
+import { createEngine } from '@semmetree/common';
+import { allGrammars } from '@semmetree/codegen/grammars';
 import { loadCorpusEntries } from '../src/validate/common.ts';
 import { languageByName } from '../src/languages.ts';
 

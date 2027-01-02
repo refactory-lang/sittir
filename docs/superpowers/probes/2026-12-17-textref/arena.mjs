@@ -1,9 +1,9 @@
-// Run from the built ef805f1 checkout with the matching native addon, or set SITTIR_DIR.
+// Run from the built ef805f1 checkout with the matching native addon, or set SMTREE_DIR.
 import assert from "node:assert/strict";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
-const base = process.env.SITTIR_DIR ?? process.cwd();
+const base = process.env.SMTREE_DIR ?? process.cwd();
 const { default: rust } = await import(pathToFileURL(resolve(base, "packages/rust/dist/index.js")));
 const engine = () => rust.createEngine({ nodeStorage: "arena" });
 const measure = (rs) => {

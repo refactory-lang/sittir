@@ -35,8 +35,8 @@ export function emitOptions(builders: B, input: OptionsEmitInput, pin: string, k
 	const spelled = (texts: readonly string[]): TypeNode => unionOrNever(texts.map(literal));
 	const kindIds = [...(usesKindIds ? ['TSKindId'] : []), 'WhitespaceKindId', 'LayoutKindId'];
 	const imports = [
-		typeImported('@sittir/types', specifier('DerivedOptions')),
-		...(usesDelimiters ? [t.importStatement.clauseFrom({ importClause: t.importClause(t.namedImports(specifier('Delimiter'))), source: str('@sittir/common/utils') })] : []),
+		typeImported('@semmetree/types', specifier('DerivedOptions')),
+		...(usesDelimiters ? [t.importStatement.clauseFrom({ importClause: t.importClause(t.namedImports(specifier('Delimiter'))), source: str('@semmetree/common/utils') })] : []),
 		typeImported('./types.js', ...kindIds.map(specifier)),
 		t.importStatement.clauseFrom({ typeOnly: true, importClause: t.importClause(t.namespaceImport(id('T'))), source: str('./types.js') })
 	];

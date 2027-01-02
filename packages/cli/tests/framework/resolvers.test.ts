@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { resolveGrammars, resolveBackends } from '../../src/framework/resolvers.ts';
-import { stableGrammars } from '@sittir/codegen/grammars';
+import { stableGrammars } from '@semmetree/codegen/grammars';
 
 describe('resolvers', () => {
 	it('resolveGrammars refuses an unknown name and defaults to the stable grammars', () => {

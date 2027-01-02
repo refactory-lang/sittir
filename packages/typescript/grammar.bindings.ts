@@ -1,8 +1,8 @@
 // Generated from bindings.scm and the vocabulary by `pnpm exec tsx packages/cli/src/cli.ts tool bindings-inventory --write`. Do not edit.
 /// <reference path="../codegen/src/dsl/authoring-globals.d.ts" />
-import sittir from './grammar.sittir.ts';
+import semmetree from './grammar.smtree.ts';
 import { enrich, field, merge, lead, match, wire } from '../codegen/src/dsl/dsl-authoring.ts';
-export const hash = '98f944bbee86bc861ea88addfdee45ae49c711eba4e5ce97d2381ac2d871d260';
+export const hash = '83cb7392c0234d34b8dc3ad9f2ad5a1c9e55d1d0c89186a9f4f5470ee610b3b3';
 
 export const renames = {
 	program: 'file',
@@ -120,7 +120,7 @@ export const renames = {
 };
 
 export default grammar(
-	enrich(sittir),
+	enrich(semmetree),
 	wire({
 		generated: true,
 		edits: {
@@ -139,17 +139,21 @@ export default grammar(
 			_parameter_name: { '0/0': field('attributes'), '4': field('name') },
 			_parameter_name_without_receiver: { '0/0': field('attributes'), '4': field('name') },
 			_type_nested_identifier: { '0': field('qualifier'), '2': field('name') },
-			abstract_class_declaration: { '0/0': field('attributes'), '1': field('abstract') },
+			abstract_class_declaration: {
+				'0/0/0': field('attributes'),
+				'0/1': field('abstract'),
+				'1/0/0': field('attributes'),
+				'1/1': field('abstract')
+			},
 			abstract_method_signature_plain: { '3/0': field('generator') },
 			as_expression: { '2': field('type') },
-			asserts: { '0': field('asserts') },
 			assignment_pattern: { '0': field('name'), '2': field('default') },
 			call_expression_call: { '0/0': field('callee') },
 			call_expression_member: { '0': field('callee'), '1': field('optional_chain') },
 			call_expression_template_call: { '0': field('callee') },
 			class: { '0/0': field('attributes') },
 			class_declaration: { '0/0': field('attributes') },
-			conditional_type: { '0': field('check_type'), '2': field('extends_type') },
+			conditional_type: { '0/0': field('check_type'), '0/2': field('extends_type') },
 			constructor_declaration: { '0/0': field('attributes') },
 			constructor_signature: { '0/0': field('attributes') },
 			export_assignment_default: { '0/0': field('attributes') },
@@ -171,7 +175,7 @@ export default grammar(
 			import_specifier: { '0/0': field('type_only') },
 			import_statement: { '1': field('type_only'), '3/0': field('attributes') },
 			import_type: { '2': field('module') },
-			infer_type: { '2/0/1': field('bounds') },
+			infer_type: { '0/2/0/1': field('bounds') },
 			instantiation_expression: { '0': field('function') },
 			intersection_type_list: [
 				{ '0': field('types'), '1/0/1': field('types') },
@@ -183,7 +187,12 @@ export default grammar(
 			method_signature_plain: { '5/0': field('generator') },
 			nested_identifier: [
 				{ '0': field('qualifier'), '2': field('name') },
-				{ '.': merge('qualified_identifier', ['nested_identifier', 'nested_type_identifier']) }
+				{
+					'.': merge('qualified_identifier', ['nested_identifier', 'nested_type_identifier'], {
+						nested_identifier: 'Path',
+						nested_type_identifier: 'TypePath'
+					})
+				}
 			],
 			nested_type_identifier: { '0': field('qualifier') },
 			new_expression: { '1/0': field('callee') },

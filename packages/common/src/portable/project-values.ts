@@ -1,13 +1,13 @@
 import type { SideOwners } from '../built-arena.ts';
 import { hexFloatValue, holdsDecimal, holdsHexFloat, integerValue } from '../number.ts';
-import type { ErrorRegion, NodeTrivia, PortableCarried, PortableCarry, UnitSidesWire } from '@sittir/types';
+import type { ErrorRegion, NodeTrivia, PortableCarried, PortableCarry, UnitSidesWire } from '@semmetree/types';
 import { coordinateOf, nodeText, parseErrorsOf, sidesOf, unitSidesOf } from '../node-data.ts';
-import { sideRead, unitSideRead } from '../sides.ts';
+import { sideHeld, unitSideRead } from '../sides.ts';
 import { arenaRefOf } from '../built-ref.ts';
 import { TRIVIA_SIDES } from '../trivia.ts';
+import { owners } from '../side-owners.ts';
 import { handleOf, isErrorNode } from '../utils.ts';
 import { slotTablesOf, storedSlotRead } from '../stored-slot.ts';
-import { isRecordPosition } from '../handle.ts';
 import { slotItems } from '../record-view.ts';
 import { asList, Carrying, hasKind, isNode, NO_KIND, presentItems, valueKind, valueText, type ReadNode } from './slot-values.ts';
 
@@ -19,9 +19,6 @@ export const storedValues = (node: object, accessor: string, storage: string): r
 };
 
 export const presentValue = (value: unknown): unknown => (value === null || (Array.isArray(value) && value.length === 0) ? undefined : value);
-
-export const storedRead = (node: object, native: (this: object) => unknown, accessor: string, storage: string): unknown =>
-	isRecordPosition(node) ? native.call(node) : storedSlotRead(node, accessor, storage);
 
 const firstText = (value: unknown): string | undefined => valueText(presentItems(value)[0], () => undefined);
 
@@ -173,18 +170,6 @@ export const erred = (node: { readonly $type: number }): boolean => {
 	return holdsError(sidesOf(node) ?? {}) || (unitSidesOf(node) ?? []).some(holdsError) || holdsMissing(node, errors);
 };
 
-let owners: SideOwners | undefined;
-
-export const readOwned = <T>(sideOwners: SideOwners | undefined, read: () => T): T => {
-	const outer = owners;
-	owners = sideOwners;
-	try {
-		return read();
-	} finally {
-		owners = outer;
-	}
-};
-
 const firstFrom = (spans: SideOwners, start: number): number => {
 	let low = 0;
 	let high = spans.length >> 1;
@@ -213,27 +198,34 @@ const holdsOwner = (node: object): boolean => {
 };
 
 let handedOn = new Set<object>();
+let takenFrom = new Map<object, readonly (() => void)[]>();
 let shownAs = new Map<object, Structured>();
 
 export const withRead = <T>(read: () => T): T => {
 	const outer = handedOn;
+	const outerTaken = takenFrom;
 	const outerShown = shownAs;
 	const outerLentTo = lentTo;
 	const outerLent = lent;
 	const outerWhole = whole;
+	const outerMarks = marks;
 	handedOn = new Set();
+	takenFrom = new Map();
 	shownAs = new Map();
 	lentTo = new Map();
 	lent = new Map();
 	whole = new Set();
+	marks = undefined;
 	try {
 		return read();
 	} finally {
 		handedOn = outer;
+		takenFrom = outerTaken;
 		shownAs = outerShown;
 		lentTo = outerLentTo;
 		lent = outerLent;
 		whole = outerWhole;
+		marks = outerMarks;
 	}
 };
 
@@ -283,6 +275,7 @@ const commentsOn = (node: object, isComment: (kind: number) => boolean): Comment
 	const trailing: unknown[] = [];
 	const after: unknown[] = [];
 	for (const { wrapper, mark, sides } of lenders) {
+		takeBack(wrapper);
 		const theirs = ownCommentsOn(wrapper, isComment);
 		if (theirs === undefined) continue;
 		const leads = sides.includes('leading') ? (theirs.leading ?? []) : [];
@@ -307,16 +300,27 @@ const ownCommentsOn = (node: object, isComment: (kind: number) => boolean): Comm
 	let found: Comments | undefined;
 	for (const side of TRIVIA_SIDES) {
 		if (sides[side] === undefined) continue;
-		const comments = commentViews(sideRead(node, handle, side), isComment);
+		const comments = commentViews(sideHeld(node, handle, side), isComment);
 		if (comments.length > 0) (found ??= {})[side] = comments;
 	}
 	return found;
 };
 
-const attach = (to: Structured, side: Side, comments: readonly unknown[], outside: boolean): void => {
+const attach = (to: Structured, side: Side, comments: readonly unknown[], outside: boolean): (() => void) => {
 	const trivia = (to.$trivia ??= {});
 	const held = trivia[side] ?? [];
 	trivia[side] = outside ? [...comments, ...held] : [...held, ...comments];
+	return () => {
+		const left = to.$trivia?.[side]?.filter((comment) => !comments.includes(comment)) ?? [];
+		if (left.length > 0) to.$trivia![side] = left;
+		else delete to.$trivia?.[side];
+		if (to.$trivia !== undefined && Object.keys(to.$trivia).length === 0) delete to.$trivia;
+	};
+};
+
+const takeBack = (node: object): void => {
+	for (const undo of takenFrom.get(node) ?? []) undo();
+	takenFrom.delete(node);
 };
 
 const edgeShown = (node: { readonly $type: number }, edge: 0 | -1): Structured | undefined => {
@@ -365,19 +369,22 @@ const takeConsumed = (node: { readonly $type: number }, holder: Structured, isCo
 		for (const [at, item] of items.entries()) {
 			if (!hasKind(item) || shownAs.has(item) || whole.has(item)) continue;
 			const beside = items.length > 1 ? besideOf(items, at, around) : around;
+			takeBack(item);
 			const comments = unlent(item, ownCommentsOn(item, isComment));
 			if (comments !== undefined) {
+				const undone: (() => void)[] = [];
 				if (comments.leading !== undefined) {
 					const first = edgeShown(item, 0);
 					const [to, side, outside] = first !== undefined ? ([first, 'leading', true] as const) : beside.before !== undefined ? ([beside.before, 'trailing', false] as const) : ([holder, 'leading', false] as const);
-					attach(to, side, comments.leading.map(read), outside);
+					undone.push(attach(to, side, comments.leading.map(read), outside));
 				}
-				if (comments.inner !== undefined) attach(holder, 'inner', comments.inner.map(read), false);
+				if (comments.inner !== undefined) undone.push(attach(holder, 'inner', comments.inner.map(read), false));
 				if (comments.trailing !== undefined) {
 					const last = edgeShown(item, -1);
 					const [to, side, outside] = last !== undefined ? ([last, 'trailing', false] as const) : beside.after !== undefined ? ([beside.after, 'leading', true] as const) : ([holder, atEnd ? 'trailing' : 'leading', false] as const);
-					attach(to, side, comments.trailing.map(read), outside);
+					undone.push(attach(to, side, comments.trailing.map(read), outside));
 				}
+				takenFrom.set(item, undone);
 			}
 			takeConsumed(item, holder, isComment, read, beside, atEnd);
 		}
@@ -387,13 +394,18 @@ const takeConsumed = (node: { readonly $type: number }, holder: Structured, isCo
 const unlent = (node: object, comments: Comments | undefined): Comments | undefined => {
 	const taken = lent.get(node);
 	if (taken === undefined || comments === undefined) return comments;
-	return Object.fromEntries(Object.entries(comments).filter(([side]) => side !== 'inner' && !taken.has(side as Side)));
+	return Object.fromEntries(Object.entries(comments).filter(([side]) => !taken.has(side as Side)));
 };
 
 export const commented = <T>(node: { readonly $type: number }, result: T, isComment: (kind: number) => boolean, read: CommentReader, carried: PortableCarried | undefined): T => {
 	if (owners?.length === 0 || (result as unknown) === node || !isStructured(result)) return result;
 	const readComment: ReadComment = (entry) => read(entry, carried, 1);
 	takeConsumed(node, result, isComment, readComment);
+	if (result.$trivia?.leading !== undefined && handleOf(node)?.refusedComments?.(node.$type, 'leading').length) {
+		const { leading, ...rest } = result.$trivia;
+		result.$trivia = { ...rest, inner: [...leading, ...(rest.inner ?? [])] };
+	}
+	takeBack(node);
 	const own = commentsOn(node, isComment);
 	if (own !== undefined) {
 		const taken = lent.get(node);

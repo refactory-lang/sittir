@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { allGrammars } from '@sittir/codegen/grammars';
+import { allGrammars } from '@semmetree/codegen/grammars';
 import { loadCorpusEntries, loadLanguageForGrammar, treeParser, upstreamLanguageOf, type TSNode } from '../validate/common.ts';
 
 interface Held {

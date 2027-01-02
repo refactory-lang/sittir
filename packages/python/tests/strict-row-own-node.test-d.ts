@@ -5,7 +5,7 @@
  * the kind itself, where the node is that slot's value and the call wraps
  * it.
  *
- * Compile-time only: `pnpm --filter @sittir/python type-check`.
+ * Compile-time only: `pnpm --filter @semmetree/python type-check`.
  */
 
 import type { Expect, SameKinds, TakesOwnNode } from '../../types/tests/support/row-is-the-call.ts';

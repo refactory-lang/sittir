@@ -2,14 +2,14 @@ import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
-import { createEngine } from '@sittir/common';
-import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
+import { createEngine } from '@semmetree/common';
+import { FULL_PIPELINE_TIMEOUT } from '@semmetree/model/timeouts';
 import { bindingsPath } from '../../bindings/facts.ts';
 import { portableModuleInputsOf } from '../../emitters/projection-input.ts';
 import { emittedPathReader } from '../../emitters/pinned/__tests__/support.ts';
 import { generate } from '../../generate.ts';
 import { REPO_ROOT, readPortableReadTable } from '../../grammars.ts';
-import type { GrammarName } from '@sittir/model/grammars';
+import type { GrammarName } from '@semmetree/model/grammars';
 import go from '../../../../go/src/index.ts';
 import typescript from '../../../../typescript/src/index.ts';
 
@@ -21,7 +21,7 @@ vi.mock('../../bindings/input.ts', async (importOriginal) => {
 		...actual,
 		grammarInput: async (...[grammar, raw, record, scmPath, vocabulary]: Parameters<typeof actual.grammarInput>) => {
 			if (grammar !== 'typescript') return actual.grammarInput(grammar, raw, record, scmPath, vocabulary);
-			const claimed = join(mkdtempSync(join(tmpdir(), 'sittir-outside-base-')), 'bindings.scm');
+			const claimed = join(mkdtempSync(join(tmpdir(), 'semmetree-outside-base-')), 'bindings.scm');
 			writeFileSync(claimed, `${readFileSync(scmPath ?? bindingsPath(grammar), 'utf8')}\n${FUNCTION_VALUE_AS_FIELD}\n`);
 			return actual.grammarInput(grammar, raw, record, claimed, vocabulary);
 		}
@@ -32,7 +32,7 @@ type Node = { readonly $type: number };
 type Language = typeof typescript;
 
 async function readsOf(language: Language, grammar: GrammarName, kindName: string, sources: readonly string[]): Promise<readonly (string | undefined)[]> {
-	const generated = await generate({ grammar, outputDir: join(mkdtempSync(join(tmpdir(), 'sittir-outside-base-out-')), 'src') });
+	const generated = await generate({ grammar, outputDir: join(mkdtempSync(join(tmpdir(), 'semmetree-outside-base-out-')), 'src') });
 	using engine = await createEngine(language);
 	const nodesOf = (source: string): Node[] => {
 		const out: Node[] = [];
@@ -53,7 +53,7 @@ async function readsOf(language: Language, grammar: GrammarName, kindName: strin
 	const kind = nodes[0]!.$type;
 	const at = join(REPO_ROOT, 'packages', grammar);
 	const changed = { ...own, entries: { ...own.entries, [kind]: read.entries[kind]! } };
-	const { paths } = await portableModuleInputsOf(grammar, join(at, 'src'), join(at, '.sittir'), { read: changed, build }, { natives: join(at, 'src/wrap.ts'), paths: './paths.js', is: './is.js' });
+	const { paths } = await portableModuleInputsOf(grammar, join(at, 'src'), join(at, '.smtree'), { read: changed, build }, { paths: './paths.js', is: './is.js' });
 	return nodes.map(await emittedPathReader(paths));
 }
 

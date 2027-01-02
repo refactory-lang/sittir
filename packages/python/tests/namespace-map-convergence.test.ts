@@ -1,5 +1,5 @@
 /**
- * Type-level convergence assertion for @sittir/python (spec 008 SC-010).
+ * Type-level convergence assertion for @semmetree/python (spec 008 SC-010).
  */
 
 import { describe, it } from 'vitest';
@@ -19,7 +19,7 @@ import type {
 	SimpleStatements
 } from '../src/index.ts';
 import type { buildSimpleStatementsElements } from '../src/factories/raw.ts';
-import type { Admit } from '@sittir/types';
+import type { Admit } from '@semmetree/types';
 
 type Equals<A, B> = (<T>() => T extends A ? 1 : 2) extends <T>() => T extends B ? 1 : 2 ? true : false;
 

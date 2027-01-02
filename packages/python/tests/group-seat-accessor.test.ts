@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import python from '../src/index.ts';
 import { TSKindId } from '../src/types.ts';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 
 const py = await createEngine(python);
 const objects = await createEngine(python, { nodeStorage: 'object' });

@@ -33,7 +33,7 @@ const { loadCorpusEntries, loadWebTreeSitter } = await import(`${ROOT}packages/t
 // The parser alone: the tools' loader also checks the native binaries, which this probe never uses.
 async function loadLanguageForGrammar(grammar: string): Promise<{ Parser: new () => any; lang: unknown }> {
 	const { Parser, Language } = await loadWebTreeSitter();
-	return { Parser, lang: await Language.load(`${ROOT}packages/${grammar}/.sittir/parser.wasm`) };
+	return { Parser, lang: await Language.load(`${ROOT}packages/${grammar}/.smtree/parser.wasm`) };
 }
 const { blankBucketOf, rolesOfBindings, BLANK_BUCKETS } = await import(`${ROOT}packages/tools/src/validate/gap-runs.ts`);
 const { grammarPackage } = await import(`${ROOT}packages/codegen/src/grammars.ts`);

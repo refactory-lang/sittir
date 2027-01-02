@@ -70,7 +70,7 @@ property) is never counted undocumented, whether or not an entry documents it. F
 - Authors do not write explanatory comments. The why of a non-obvious
   decision goes in the commit message.
 - A PR that adds exported declarations in a covered tree writes their
-  entries: the key ratchet (`sittir tool glossary-keys`) gates master and
+  entries: the key ratchet (`semmetree tool glossary-keys`) gates master and
   fails on any rise in undocumented declarations.
 - The docs peer writes entries after a PR merges to master, from that PR's
   commits: a new declaration gets a section (a `#### body` sub-section for a

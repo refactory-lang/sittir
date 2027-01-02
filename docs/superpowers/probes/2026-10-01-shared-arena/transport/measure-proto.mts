@@ -2,7 +2,7 @@
  * The transport probe against today's engine, per rust `function_item` read one level.
  *
  *   (cd proto && CARGO_TARGET_DIR=$PWD/target cargo build --release --offline)
- *   SITTIR_ROOT=<checkout> pnpm exec tsx --expose-gc <this file> [source file]
+ *   SMTREE_ROOT=<checkout> pnpm exec tsx --expose-gc <this file> [source file]
  *
  * Run from a checkout whose rust native is built (the engine side of the comparison). Prints:
  * the native read alone; each wire form (napi objects, JSON, arena words) in batch and one node
@@ -14,7 +14,7 @@ import { copyFileSync, readFileSync } from 'node:fs';
 import { performance } from 'node:perf_hooks';
 import { fileURLToPath } from 'node:url';
 
-const ROOT = process.env.SITTIR_ROOT ?? process.cwd();
+const ROOT = process.env.SMTREE_ROOT ?? process.cwd();
 const HERE = fileURLToPath(new URL('.', import.meta.url));
 const VIEWS = process.argv.includes('--views');
 const sourcePath = process.argv.slice(2).find((arg) => !arg.startsWith('--')) ?? `${HERE}inputs/engine.rs`;
@@ -731,8 +731,8 @@ console.log(`=> per function_item, walk + read + wrap: ${per(lazyAll.ms - parseO
 // The same split on today's raw native surface: the kind-filtered walk alone (one batch), then
 // the one-level read of each match (`readUntypedNode` + JSON.parse). The rest is the wrap and the
 // query's batching.
-const nativeMod = req(`${ROOT}/packages/rust/native/index.cjs`) as { SittirEngine: new () => any; disposeTree(id: number): void };
-const raw = new nativeMod.SittirEngine();
+const nativeMod = req(`${ROOT}/packages/rust/native/index.cjs`) as { SemmetreeEngine: new () => any; disposeTree(id: number): void };
+const raw = new nativeMod.SemmetreeEngine();
 const rootRead = JSON.parse(raw.parseAndRead(source)) as { untypedNode: { $handle: number }; treeId: number };
 const from = JSON.stringify({ handle: rootRead.untypedNode.$handle });
 const walkOnly = time(40, () => JSON.parse(raw.descendants(from, [kind], null, 1_000_000, null, null)) as { stubs: any[] });

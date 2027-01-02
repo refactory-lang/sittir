@@ -1,0 +1,688 @@
+diff --git a/packages/codegen/src/bindings/pinned-vocabulary.ts b/packages/codegen/src/bindings/pinned-vocabulary.ts
+--- a/packages/codegen/src/bindings/pinned-vocabulary.ts
++++ b/packages/codegen/src/bindings/pinned-vocabulary.ts
+@@ -14,7 +14,7 @@
+ 	OrTypeExpression
+ } from '@semmetree/typescript';
+ import { isNode, parsedTypescript, type Kinds, type Span, type Statement, type TypescriptSource } from './pinned-typescript.ts';
+-import { ANY_WITH, type Declared, EXCLUDE, type FeatureIndex, MODIFIED, MODIFIER, GATED, type DeclaredSlot, type SlotArity, PATH_FACTS, SLOT, SUB_KIND_OF, TEXT } from './vocabulary.ts';
++import { ANY_WITH, BOUND_TO, type Declared, NAMELESS, EXCLUDE, type FeatureIndex, MODIFIED, MODIFIER, GATED, type DeclaredSlot, type SlotArity, PATH_FACTS, SLOT, SUB_KIND_OF, TEXT } from './vocabulary.ts';
+ 
+ interface Source extends Omit<TypescriptSource, 'spelled'> {
+ 	readonly text: (item: object | number) => string;
+@@ -195,6 +195,7 @@
+ 			...arityOf(annotation, source),
+ 			modifier: isNode(annotation) && annotation.$type === K.Identifier && text(annotation) === MODIFIER,
+ 			...(isNode(annotation) && annotation.$type === K.GenericType && text(annotation.type()) === MODIFIER ? { fact: true as const } : {}),
++			...conditionOnly(annotation, source),
+ 			references: typed === undefined ? [] : references(typed, source),
+ 			...(typed !== undefined && slotted(typed, source) ? { slotted: true as const } : {}),
+ 			...(typed !== undefined && slotAdmitsNull(typed, source) ? { admitsNull: true as const } : {}),
+@@ -302,6 +303,16 @@
+ 	return isNode(literal) && (literal.$type === K.StringSingle || literal.$type === K.StringDouble) ? [text(literal).slice(1, -1)] : undefined;
+ }
+ 
++function conditionOnly(annotation: Annotation | undefined, source: Source): Pick<DeclaredSlot, 'boundTo' | 'nameless'> {
++	const { K, text } = source;
++	if (!isNode(annotation)) return {};
++	if (annotation.$type === K.QualifiedIdentifier && NAMELESS.has(text(annotation))) return { nameless: text(annotation) };
++	if (annotation.$type !== K.GenericType || text(annotation.type()) !== BOUND_TO) return {};
++	const [path] = stringLiterals(annotation.typeArguments()[0]!, source) ?? [];
++	if (path === undefined) throw new Error(`vocabulary: ${text(annotation)} names no slot; write its name as a string`);
++	return { boundTo: path };
++}
++
+ type Heritage = NonNullable<ReturnType<InterfaceDeclaration.Parsed['extendsTypeClause']>>;
+ 
+ type HeritageType = Heritage[number];
+diff --git a/packages/codegen/src/bindings/vocabulary.ts b/packages/codegen/src/bindings/vocabulary.ts
+--- a/packages/codegen/src/bindings/vocabulary.ts
++++ b/packages/codegen/src/bindings/vocabulary.ts
+@@ -26,6 +26,8 @@
+ export const SYNONYMS = 'Synonyms';
+ export const ANY_WITH = 'AnyWith';
+ export const NEVER = 'never';
++export const BOUND_TO = 'BoundTo';
++export const NAMELESS: ReadonlySet<string> = new Set(['Name.Receiver', 'Name.Anonymous']);
+ export const EXCLUDE = 'Exclude';
+ export const ANY = 'Any';
+ 
+@@ -41,6 +43,8 @@
+ 	readonly slotted?: true;
+ 	readonly admitsNull?: true;
+ 	readonly fact?: true;
++	readonly boundTo?: string;
++	readonly nameless?: string;
+ }
+ 
+ export interface Declared {
+@@ -124,6 +128,9 @@
+ 	readonly scalar?: VocabularyScalar;
+ 	readonly text?: true;
+ 	readonly admitsNull?: true;
++	readonly boundTo?: string;
++	readonly nameless?: string;
++	readonly references?: readonly string[];
+ }
+ 
+ export type VocabularyScalar = 'number' | 'bigint';
+@@ -157,6 +164,7 @@
+ 	readonly synonyms: Synonyms;
+ 	slots(path: string): ReadonlyMap<string, VocabularySlot>;
+ 	slotsOfEveryComposition(path: string): ReadonlyMap<string, VocabularySlot>;
++	fields(path: string): ReadonlyMap<string, VocabularySlot>;
+ 	featuresOf(composition: string): ReadonlySet<string>;
+ 	readonly emptyListsKeptApart: ReadonlyMap<string, readonly string[]>;
+ 	composedAs(composition: string): Vocabulary;
+@@ -447,7 +455,10 @@
+ 			...scalarOf(m.type),
+ 			...textOf(m),
+ 			...(m.admitsNull === true || held?.admitsNull === true ? { admitsNull: true as const } : {}),
+-			...(m.type === NEVER ? { excluded: true as const } : {})
++			...(m.type === NEVER ? { excluded: true as const } : {}),
++			...(m.boundTo === undefined ? {} : { boundTo: m.boundTo }),
++			...(m.nameless === undefined ? {} : { nameless: m.nameless }),
++			references: [...(held?.references ?? []), ...m.references]
+ 		};
+ 	};
+ 	const own = new Map<string, Map<string, VocabularySlot>>(declared.map((d) => [d.qname, new Map(d.slots.map((m) => [m.name, slotOf(m)]))]));
+@@ -473,7 +484,8 @@
+ 		kinds.set(d.path, { name: d.qname, own: own.get(d.qname) ?? new Map(), parent: pathOf(d.parent), ...(d.text === true ? { text: true as const } : {}), ...(declaresDefaultForm(d) ? { defaultForm: true as const } : {}), ...(feature === undefined ? {} : { feature }), ...(owner === undefined ? {} : { owner }) });
+ 	}
+ 	const textFamilies = new Set([...kinds].flatMap(([path, kind]) => (kind.own.get('$value')?.text === true ? (headOf({ kinds }, path) ?? []) : [])));
+-	const slotsWithin = (composed: ReadonlySet<string> | undefined) => (path: string): ReadonlyMap<string, VocabularySlot> => {
++	const conditionOnly = (slot: VocabularySlot) => slot.boundTo !== undefined || slot.nameless !== undefined;
++	const membersWithin = (composed: ReadonlySet<string> | undefined, fields: boolean) => (path: string): ReadonlyMap<string, VocabularySlot> => {
+ 		const all = new Map<string, VocabularySlot>();
+ 		const seen = new Set<string>();
+ 		for (const at of lineageOf(path, (line) => kinds.get(line)))
+@@ -481,12 +493,13 @@
+ 				if (seen.has(name)) continue;
+ 				seen.add(name);
+ 				if (slot.excluded === true || (composed !== undefined && slot.features !== undefined && !slot.features.some((feature) => composed.has(feature)))) continue;
+-				all.set(name, slot);
++				if (conditionOnly(slot) === fields) all.set(name, slot);
+ 			}
+ 		const kind = kinds.get(path);
+-		if (kind?.text === true && textFamilies.has(kind.parent ?? '')) all.set('$value', TEXT_VALUE);
++		if (!fields && kind?.text === true && textFamilies.has(kind.parent ?? '')) all.set('$value', TEXT_VALUE);
+ 		return all;
+ 	};
++	const slotsWithin = (composed: ReadonlySet<string> | undefined) => membersWithin(composed, false);
+ 	const flags = new Set([...kinds.values()].flatMap((kind) => [...kind.own].flatMap(([name, slot]) => (slot.modifier ? [name] : []))));
+ 	const namespaces = vocabularyNamespaces(kinds.keys());
+ 	const nestedValues = new Set(source.facts.values.flatMap(({ segments }) => segments.slice(1).map((segment, i) => `${snake(segments[i]!)}.${snake(segment)}`)));
+@@ -507,6 +520,7 @@
+ 		synonyms: source.synonyms,
+ 		slots: slotsWithin(composed),
+ 		slotsOfEveryComposition: slotsWithin(undefined),
++		fields: membersWithin(composed, true),
+ 		featuresOf,
+ 		emptyListsKeptApart,
+ 		composedAs: (composition) => view(featuresOf(composition))
+@@ -656,5 +670,37 @@
+ 				throw new Error(`bindings: ${slot.owner}'s capture @${slot.name} is a modifier at ${flagAt[0]} and data at ${dataAt[0]}; one name names one thing`);
+ 			return flagAt === undefined ? slot : { ...slot, modifier: true };
+ 		})
++	};
++}
++
++export function checkFields(vocabulary: Vocabulary, composed: ReadonlySet<string>): string[] {
++	const here = [...vocabulary.kinds].filter(([, kind]) => kind.feature === undefined || composed.has(kind.feature)).map(([path]) => path);
++	const pathOf = new Map([...vocabulary.kinds].map(([path, kind]) => [kind.name, path]));
++	const heldBy = (reference: string): string[] => {
++		const any = /^(.*)\.Any(With\w+)?$/.exec(reference);
++		if (any === null) return [pathOf.get(reference) ?? []].flat();
++		const heads = [any[1]!, ...(any[2] === undefined ? [] : any[2].slice(4).split('And'))].map((name) => pathOf.get(name) ?? name.toLowerCase());
++		return here.filter((path) => heads.some((head) => path === head || path.startsWith(`${head}.`)));
+ 	};
++	const wrong: string[] = [];
++	for (const path of here) {
++		const slots = vocabulary.slots(path);
++		const own = vocabulary.kinds.get(path)!.own, above = vocabulary.kinds.get(path)!.parent;
++		for (const [field, { boundTo }] of above === undefined ? [] : vocabulary.fields(above)) {
++			const name = boundTo?.split('.')[0] ?? '';
++			if (own.has(name) && !own.has(field)) wrong.push(`vocabulary: ${path} declares ${name} anew, which ${field} of ${above} is bound to; declare ${field} again, or leave it out with never`);
++		}
++		for (const [field, { boundTo }] of vocabulary.fields(path)) {
++			if (boundTo === undefined) continue;
++			const [name = '', next, ...more] = boundTo.split('.');
++			const slot = slots.get(name);
++			const at = `vocabulary: ${path}.${field} is bound to '${boundTo}'`;
++			if (more.length > 0) wrong.push(`${at}, which has more than one step into a value`);
++			else if (slot === undefined) wrong.push(`${at}, but ${path} has no slot ${name}`);
++			else if (slot.modifier) wrong.push(`${at}, but ${name} is a modifier`);
++			else if (slot.arity !== undefined) wrong.push(`${at}, but ${name} holds a list`);
++			else if (next !== undefined && !(slot.references ?? []).flatMap(heldBy).some((held) => vocabulary.slots(held).has(next) || vocabulary.fields(held).get(next)?.boundTo !== undefined)) wrong.push(`${at}, but nothing that ${name} can hold has a ${next}`);
++		}
++	}
++	return wrong;
+ }
+diff --git a/packages/types/src/vocabulary/expression.ts b/packages/types/src/vocabulary/expression.ts
+--- a/packages/types/src/vocabulary/expression.ts
++++ b/packages/types/src/vocabulary/expression.ts
+@@ -1,5 +1,5 @@
+ import type { GrammarMap, Slot } from './map.ts';
+-import type { SubKindOf, Under } from './utils.ts';
++import type { BoundTo, Name, SubKindOf, Under } from './utils.ts';
+ import type * as V from './index.ts';
+ import type * as gate from './utils.ts';
+ import type * as features from './features/index.ts';
+@@ -161,16 +161,16 @@
+ 			export interface Left<G extends GrammarMap, K extends Under<'expression.binary.shift.left'> = 'expression.binary.shift.left'> extends SubKindOf<V.Expression.Binary<G, K>, 'left' | 'operator' | 'right'> {
+ 				readonly $path: K;
+ 				readonly operator?: never;
+-				readonly left?: never;
+-				readonly right?: never;
++				readonly left?: BoundTo<'operand'>;
++				readonly right?: BoundTo<'count'>;
+ 				readonly operand?: Slot<G, K, 'operand', V.Expression.Any<G>>;
+ 				readonly count?: Slot<G, K, 'count', V.Expression.Any<G>>;
+ 			}
+ 			export interface Right<G extends GrammarMap, K extends Under<'expression.binary.shift.right'> = 'expression.binary.shift.right'> extends SubKindOf<V.Expression.Binary<G, K>, 'left' | 'operator' | 'right'> {
+ 				readonly $path: K;
+ 				readonly operator?: never;
+-				readonly left?: never;
+-				readonly right?: never;
++				readonly left?: BoundTo<'operand'>;
++				readonly right?: BoundTo<'count'>;
+ 				readonly operand?: Slot<G, K, 'operand', V.Expression.Any<G>>;
+ 				readonly count?: Slot<G, K, 'count', V.Expression.Any<G>>;
+ 			}
+@@ -209,6 +209,7 @@
+ 	export interface Lambda<G extends GrammarMap, K extends Under<'expression.lambda'> = 'expression.lambda'> extends SubKindOf<V.Expression<G, K>> {
+ 		// claimed by prt
+ 		readonly $path: K;
++		readonly name?: Name.Anonymous;
+ 		readonly body?: Slot<G, K, 'body', V.Expression.Any<G> | string>;
+ 		readonly statements?: Slot<G, K, 'statements', V.Statement.Any<G>>[];
+ 		readonly parameters?: Slot<G, K, 'parameters', V.Identifier.Any<G> | V.Declaration.Parameter.AnyWithPattern<G>> | Slot<G, K, 'parameters', V.Identifier.Any<G> | V.Declaration.Parameter.AnyWithPattern<G>>[];
+@@ -227,6 +228,7 @@
+ 			| V.Literal.Number.Integer.Hex<G>
+ 			| V.Literal.Number.Integer.Octal<G>
+ 		>;
++		readonly name?: BoundTo<'property.name'>;
+ 	}
+ 	export interface Parenthesized<G extends GrammarMap, K extends Under<'expression.parenthesized'> = 'expression.parenthesized'> extends SubKindOf<V.Expression<G, K>> {
+ 		// claimed by prt
+diff --git a/packages/types/src/vocabulary/features/annotated-lambdas/expression.ts b/packages/types/src/vocabulary/features/annotated-lambdas/expression.ts
+--- a/packages/types/src/vocabulary/features/annotated-lambdas/expression.ts
++++ b/packages/types/src/vocabulary/features/annotated-lambdas/expression.ts
+@@ -1,9 +1,10 @@
+ import type { GrammarMap, Slot } from '../../map.ts';
+-import type { Under } from '../../utils.ts';
++import type { BoundTo, Under } from '../../utils.ts';
+ import type * as V from '../../index.ts';
+ export namespace Expression {
+ 	export interface Lambda<G extends GrammarMap, K extends Under<'expression.lambda'> = 'expression.lambda'> {
+ 		readonly returnType?: Slot<G, K, 'returnType', V.Identifier.Any<G> | V.Type.Any<G>>;
++		readonly result?: BoundTo<'returnType'>;
+ 		// r only
+ 	}
+ }
+diff --git a/packages/types/src/vocabulary/features/attributed-types/type.ts b/packages/types/src/vocabulary/features/attributed-types/type.ts
+--- a/packages/types/src/vocabulary/features/attributed-types/type.ts
++++ b/packages/types/src/vocabulary/features/attributed-types/type.ts
+@@ -1,5 +1,5 @@
+ import type { GrammarMap, Slot } from '../../map.ts';
+-import type { SubKindOf, Under } from '../../utils.ts';
++import type { BoundTo, SubKindOf, Under } from '../../utils.ts';
+ import type * as V from '../../index.ts';
+ export namespace Type {
+ 	export namespace Element {
+@@ -7,6 +7,7 @@
+ 			readonly $path: K;
+ 			readonly attributes: Slot<G, K, 'attributes', V.Attribute.Any<G>>[];
+ 			readonly type: Slot<G, K, 'type', V.Type.Any<G>>;
++			readonly name?: BoundTo<'type.name'>;
+ 		}
+ 	}
+ }
+diff --git a/packages/types/src/vocabulary/features/csharp-declarations/declaration.ts b/packages/types/src/vocabulary/features/csharp-declarations/declaration.ts
+--- a/packages/types/src/vocabulary/features/csharp-declarations/declaration.ts
++++ b/packages/types/src/vocabulary/features/csharp-declarations/declaration.ts
+@@ -1,5 +1,5 @@
+ import type { GrammarMap, Slot } from '../../map.ts';
+-import type { Modifier, SubKindOf, Under } from '../../utils.ts';
++import type { BoundTo, Modifier, SubKindOf, Under } from '../../utils.ts';
+ import type * as V from '../../index.ts';
+ export namespace Declaration {
+ 	export namespace Type {
+@@ -11,6 +11,7 @@
+ 			readonly name: Slot<G, K, 'name', V.Identifier.Any<G>>;
+ 			readonly parameters: Slot<G, K, 'parameters', V.Declaration.Parameter.Any<G>>[];
+ 			readonly returnType: Slot<G, K, 'returnType', V.Identifier.Any<G> | V.Literal.Any<G> | V.Type.AnyWithExpression<G>>;
++			readonly result?: BoundTo<'returnType'>;
+ 			readonly typeParameters?: Slot<G, K, 'typeParameters', V.Declaration.TypeParameter.Any<G>>[];
+ 			readonly unsafe?: Modifier;
+ 			readonly accessLevel?: Modifier<V.AccessLevel.Any<G>>;
+diff --git a/packages/types/src/vocabulary/features/explicit-receivers/receiver-parameters/declaration.ts b/packages/types/src/vocabulary/features/explicit-receivers/receiver-parameters/declaration.ts
+--- a/packages/types/src/vocabulary/features/explicit-receivers/receiver-parameters/declaration.ts
++++ b/packages/types/src/vocabulary/features/explicit-receivers/receiver-parameters/declaration.ts
+@@ -1,12 +1,12 @@
+ import type { GrammarMap } from '../../../map.ts';
+-import type { SubKindOf, Under } from '../../../utils.ts';
++import type { Name, SubKindOf, Under } from '../../../utils.ts';
+ import type * as V from '../../../index.ts';
+ export namespace Declaration {
+ 	export namespace Parameter {
+ 		export interface Receiver<G extends GrammarMap, K extends Under<'declaration.parameter.receiver'> = 'declaration.parameter.receiver'> extends SubKindOf<V.Declaration.Parameter<G, K>, 'mutable' | 'name'> {
+ 			// claimed by rt
+ 			readonly $path: K;
+-			readonly name?: never;
++			readonly name?: Name.Receiver;
+ 		}
+ 	}
+ }
+diff --git a/packages/types/src/vocabulary/features/methods/member-references/expression.ts b/packages/types/src/vocabulary/features/methods/member-references/expression.ts
+--- a/packages/types/src/vocabulary/features/methods/member-references/expression.ts
++++ b/packages/types/src/vocabulary/features/methods/member-references/expression.ts
+@@ -1,5 +1,5 @@
+ import type { GrammarMap, Slot } from '../../../map.ts';
+-import type { SubKindOf, Under } from '../../../utils.ts';
++import type { BoundTo, SubKindOf, Under } from '../../../utils.ts';
+ import type * as V from '../../../index.ts';
+ export namespace Expression {
+ 	export interface MemberReference<G extends GrammarMap, K extends Under<'expression.member_reference'> = 'expression.member_reference'> extends SubKindOf<V.Expression<G, K>> {
+@@ -7,5 +7,6 @@
+ 		readonly object: Slot<G, K, 'object', V.Expression.AnyWithType<G>>;
+ 		readonly typeArguments?: Slot<G, K, 'typeArguments', V.Type.AnyWithTypeArgument<G>>[];
+ 		readonly method: Slot<G, K, 'method', V.Identifier.Any<G>>;
++		readonly name?: BoundTo<'method.name'>;
+ 	}
+ }
+diff --git a/packages/types/src/vocabulary/features/operator-overloading/declaration.ts b/packages/types/src/vocabulary/features/operator-overloading/declaration.ts
+--- a/packages/types/src/vocabulary/features/operator-overloading/declaration.ts
++++ b/packages/types/src/vocabulary/features/operator-overloading/declaration.ts
+@@ -1,5 +1,5 @@
+ import type { GrammarMap, Slot } from '../../map.ts';
+-import type { SubKindOf, Under } from '../../utils.ts';
++import type { BoundTo, SubKindOf, Under } from '../../utils.ts';
+ import type * as V from '../../index.ts';
+ export namespace Declaration {
+ 	export namespace Member {
+@@ -8,6 +8,7 @@
+ 			readonly attributes?: Slot<G, K, 'attributes', V.Attribute.Any<G>>[];
+ 			readonly parameters: Slot<G, K, 'parameters', V.Declaration.Parameter.Any<G>>[];
+ 			readonly returnType: Slot<G, K, 'returnType', V.Identifier.Any<G> | V.Literal.Any<G> | V.Type.AnyWithExpression<G>>;
++			readonly result?: BoundTo<'returnType'>;
+ 			readonly statements?: Slot<G, K, 'statements', V.Statement.Any<G>>[];
+ 		}
+ 		export namespace Operator {
+diff --git a/packages/types/src/vocabulary/features/parametric-polymorphism/generic-items/pattern.ts b/packages/types/src/vocabulary/features/parametric-polymorphism/generic-items/pattern.ts
+--- a/packages/types/src/vocabulary/features/parametric-polymorphism/generic-items/pattern.ts
++++ b/packages/types/src/vocabulary/features/parametric-polymorphism/generic-items/pattern.ts
+@@ -1,5 +1,5 @@
+ import type { GrammarMap, Slot } from '../../../map.ts';
+-import type { SubKindOf, Under } from '../../../utils.ts';
++import type { BoundTo, SubKindOf, Under } from '../../../utils.ts';
+ import type * as V from '../../../index.ts';
+ export namespace Pattern {
+ 	export namespace Expression {
+@@ -7,6 +7,8 @@
+ 			// claimed by r
+ 			readonly $path: K;
+ 			readonly type: Slot<G, K, 'type', V.Identifier.Any<G>>;
++			readonly genericTarget?: BoundTo<'type'>;
++			readonly name?: BoundTo<'type.name'>;
+ 			readonly typeArguments: Slot<G, K, 'typeArguments', V.Element.TypeArgument<G>>[];
+ 		}
+ 	}
+diff --git a/packages/types/src/vocabulary/features/parametric-polymorphism/instantiation-expressions/expression.ts b/packages/types/src/vocabulary/features/parametric-polymorphism/instantiation-expressions/expression.ts
+--- a/packages/types/src/vocabulary/features/parametric-polymorphism/instantiation-expressions/expression.ts
++++ b/packages/types/src/vocabulary/features/parametric-polymorphism/instantiation-expressions/expression.ts
+@@ -1,11 +1,13 @@
+ import type { GrammarMap, Slot } from '../../../map.ts';
+-import type { SubKindOf, Under } from '../../../utils.ts';
++import type { BoundTo, SubKindOf, Under } from '../../../utils.ts';
+ import type * as V from '../../../index.ts';
+ export namespace Expression {
+ 	export interface Instantiation<G extends GrammarMap, K extends Under<'expression.instantiation'> = 'expression.instantiation'> extends SubKindOf<V.Expression<G, K>> {
+ 		// claimed by rt
+ 		readonly $path: K;
+ 		readonly function: Slot<G, K, 'function', V.Expression.AnyWithType<G>>;
++		readonly genericTarget?: BoundTo<'function'>;
++		readonly name?: BoundTo<'function.name'>;
+ 		readonly typeArguments: Slot<G, K, 'typeArguments', V.Type.AnyWithTypeArgument<G>>[];
+ 	}
+ }
+diff --git a/packages/types/src/vocabulary/features/python-declarations/declaration.ts b/packages/types/src/vocabulary/features/python-declarations/declaration.ts
+--- a/packages/types/src/vocabulary/features/python-declarations/declaration.ts
++++ b/packages/types/src/vocabulary/features/python-declarations/declaration.ts
+@@ -1,5 +1,5 @@
+ import type { GrammarMap, Slot } from '../../map.ts';
+-import type { SubKindOf, Under } from '../../utils.ts';
++import type { BoundTo, SubKindOf, Under } from '../../utils.ts';
+ import type * as gate from '../../utils.ts';
+ import type * as features from '../index.ts';
+ import type * as V from '../../index.ts';
+@@ -38,6 +38,7 @@
+ 					| V.Literal.Any<G>
+ 					| V.Type.AnyWithExpression<G>
+ 				>;
++				readonly result?: BoundTo<'returnType'>;
+ 				readonly typeParameters?: Slot<G, K, 'typeParameters', V.Declaration.TypeParameter.Any<G>>[];
+ 			}
+ 		}
+diff --git a/packages/types/src/vocabulary/features/type-annotations/accessor-annotations/declaration.ts b/packages/types/src/vocabulary/features/type-annotations/accessor-annotations/declaration.ts
+--- a/packages/types/src/vocabulary/features/type-annotations/accessor-annotations/declaration.ts
++++ b/packages/types/src/vocabulary/features/type-annotations/accessor-annotations/declaration.ts
+@@ -1,5 +1,5 @@
+ import type { GrammarMap, Slot } from '../../../map.ts';
+-import type { Under } from '../../../utils.ts';
++import type { BoundTo, Under } from '../../../utils.ts';
+ import type * as V from '../../../index.ts';
+ export namespace Declaration {
+ 	export namespace Member {
+@@ -13,6 +13,7 @@
+ 					| V.Literal.Any<G>
+ 					| V.Type.AnyWithExpression<G>
+ 				>;
++				readonly result?: BoundTo<'type'>;
+ 			}
+ 		}
+ 	}
+diff --git a/packages/types/src/vocabulary/features/type-annotations/annotated-function-expressions/expression.ts b/packages/types/src/vocabulary/features/type-annotations/annotated-function-expressions/expression.ts
+--- a/packages/types/src/vocabulary/features/type-annotations/annotated-function-expressions/expression.ts
++++ b/packages/types/src/vocabulary/features/type-annotations/annotated-function-expressions/expression.ts
+@@ -1,8 +1,9 @@
+ import type { GrammarMap, Slot } from '../../../map.ts';
+-import type { Under } from '../../../utils.ts';
++import type { BoundTo, Under } from '../../../utils.ts';
+ import type * as V from '../../../index.ts';
+ export namespace Expression {
+ 	export interface Function<G extends GrammarMap, K extends Under<'expression.function'> = 'expression.function'> {
+ 		readonly returnType?: Slot<G, K, 'returnType', V.Identifier.Any<G> | V.Type.Any<G>>;
++		readonly result?: BoundTo<'returnType'>;
+ 	}
+ }
+diff --git a/packages/types/src/vocabulary/features/type-annotations/function-pointer-types/type.ts b/packages/types/src/vocabulary/features/type-annotations/function-pointer-types/type.ts
+--- a/packages/types/src/vocabulary/features/type-annotations/function-pointer-types/type.ts
++++ b/packages/types/src/vocabulary/features/type-annotations/function-pointer-types/type.ts
+@@ -1,5 +1,5 @@
+ import type { GrammarMap, Slot } from '../../../map.ts';
+-import type { SubKindOf, Under } from '../../../utils.ts';
++import type { BoundTo, SubKindOf, Under } from '../../../utils.ts';
+ import type * as V from '../../../index.ts';
+ export namespace Type {
+ 	export namespace Expression {
+@@ -8,6 +8,7 @@
+ 				readonly $path: K;
+ 				readonly parameters?: Slot<G, K, 'parameters', V.Declaration.Parameter.Any<G>>[];
+ 				readonly returnType: Slot<G, K, 'returnType', V.Identifier.Any<G> | V.Literal.Any<G> | V.Type.AnyWithExpression<G>>;
++				readonly result?: BoundTo<'returnType'>;
+ 			}
+ 		}
+ 	}
+diff --git a/packages/types/src/vocabulary/features/type-annotations/function-return-types/declaration.ts b/packages/types/src/vocabulary/features/type-annotations/function-return-types/declaration.ts
+--- a/packages/types/src/vocabulary/features/type-annotations/function-return-types/declaration.ts
++++ b/packages/types/src/vocabulary/features/type-annotations/function-return-types/declaration.ts
+@@ -1,5 +1,5 @@
+ import type { GrammarMap, Slot } from '../../../map.ts';
+-import type { Under } from '../../../utils.ts';
++import type { BoundTo, Under } from '../../../utils.ts';
+ import type * as V from '../../../index.ts';
+ export namespace Declaration {
+ 	export interface Function<G extends GrammarMap, K extends Under<'declaration.function'> = 'declaration.function'> {
+@@ -11,10 +11,12 @@
+ 			| V.Literal.Any<G>
+ 			| V.Type.AnyWithExpression<G>
+ 		>;
++		readonly result?: BoundTo<'returnType'>;
+ 	}
+ 	export namespace Function {
+ 		export interface Signature<G extends GrammarMap, K extends Under<'declaration.function.signature'> = 'declaration.function.signature'> {
+ 			readonly returnType?: Slot<G, K, 'returnType', V.Identifier.Any<G> | V.Type.Any<G>>;
++			readonly result?: BoundTo<'returnType'>;
+ 		}
+ 	}
+ }
+diff --git a/packages/types/src/vocabulary/features/type-annotations/function-types/type.ts b/packages/types/src/vocabulary/features/type-annotations/function-types/type.ts
+--- a/packages/types/src/vocabulary/features/type-annotations/function-types/type.ts
++++ b/packages/types/src/vocabulary/features/type-annotations/function-types/type.ts
+@@ -1,5 +1,5 @@
+ import type { GrammarMap, Slot } from '../../../map.ts';
+-import type { SubKindOf, Under } from '../../../utils.ts';
++import type { BoundTo, SubKindOf, Under } from '../../../utils.ts';
+ import type * as V from '../../../index.ts';
+ export namespace Type {
+ 	export namespace Expression {
+@@ -8,6 +8,7 @@
+ 			readonly $path: K;
+ 			readonly parameters: Slot<G, K, 'parameters', V.Declaration.Parameter.AnyWithType<G> | string>[];
+ 			readonly returnType?: Slot<G, K, 'returnType', V.Identifier.Any<G> | V.Type.Any<G>>;
++			readonly result?: BoundTo<'returnType'>;
+ 			readonly trait?: Slot<G, K, 'trait', V.Identifier.Simple<G> | V.Identifier.Qualified<G> | V.Identifier.Any<G>>;
+ 			// r only
+ 		}
+diff --git a/packages/types/src/vocabulary/features/type-annotations/method-return-types/declaration.ts b/packages/types/src/vocabulary/features/type-annotations/method-return-types/declaration.ts
+--- a/packages/types/src/vocabulary/features/type-annotations/method-return-types/declaration.ts
++++ b/packages/types/src/vocabulary/features/type-annotations/method-return-types/declaration.ts
+@@ -1,5 +1,5 @@
+ import type { GrammarMap, Slot } from '../../../map.ts';
+-import type { Under } from '../../../utils.ts';
++import type { BoundTo, Under } from '../../../utils.ts';
+ import type * as V from '../../../index.ts';
+ export namespace Declaration {
+ 	export namespace Member {
+@@ -12,14 +12,17 @@
+ 				| V.Literal.Any<G>
+ 				| V.Type.AnyWithExpression<G>
+ 			>;
++			readonly result?: BoundTo<'returnType'>;
+ 		}
+ 		export namespace Method {
+ 			export interface Signature<G extends GrammarMap, K extends Under<'declaration.member.method.signature'> = 'declaration.member.method.signature'> {
+ 				readonly returnType?: Slot<G, K, 'returnType', V.Identifier.Any<G> | V.Type.Any<G>>;
++				readonly result?: BoundTo<'returnType'>;
+ 			}
+ 			export namespace Signature {
+ 				export interface Abstract<G extends GrammarMap, K extends Under<'declaration.member.method.signature.abstract'> = 'declaration.member.method.signature.abstract'> {
+ 					readonly returnType?: Slot<G, K, 'returnType', V.Identifier.Any<G> | V.Type.Any<G>>;
++					readonly result?: BoundTo<'returnType'>;
+ 				}
+ 			}
+ 		}
+diff --git a/packages/types/src/vocabulary/features/type-annotations/nullable-types/type.ts b/packages/types/src/vocabulary/features/type-annotations/nullable-types/type.ts
+--- a/packages/types/src/vocabulary/features/type-annotations/nullable-types/type.ts
++++ b/packages/types/src/vocabulary/features/type-annotations/nullable-types/type.ts
+@@ -4,10 +4,12 @@
+ export namespace Type {
+ 	export namespace Expression {
+ 		export namespace Instantiation {
+-			export interface Nullable<G extends GrammarMap, K extends Under<'type.expression.instantiation.nullable'> = 'type.expression.instantiation.nullable'> extends SubKindOf<V.Type.Expression.Instantiation<G, K>, 'type' | 'typeArguments'> {
++			export interface Nullable<G extends GrammarMap, K extends Under<'type.expression.instantiation.nullable'> = 'type.expression.instantiation.nullable'> extends SubKindOf<V.Type.Expression.Instantiation<G, K>, 'genericTarget' | 'name' | 'type' | 'typeArguments'> {
+ 				// claimed by t
+ 				readonly $path: K;
+ 				readonly typeArguments?: never;
++				readonly genericTarget?: never;
++				readonly name?: never;
+ 				readonly type: Slot<
+ 					G,
+ 					K,
+diff --git a/packages/types/src/vocabulary/features/type-annotations/python-type-forms/declaration.ts b/packages/types/src/vocabulary/features/type-annotations/python-type-forms/declaration.ts
+--- a/packages/types/src/vocabulary/features/type-annotations/python-type-forms/declaration.ts
++++ b/packages/types/src/vocabulary/features/type-annotations/python-type-forms/declaration.ts
+@@ -1,5 +1,5 @@
+ import type { GrammarMap, Slot } from '../../../map.ts';
+-import type { Under } from '../../../utils.ts';
++import type { BoundTo, Under } from '../../../utils.ts';
+ import type * as V from '../../../index.ts';
+ export namespace Declaration {
+ 	export namespace Member {
+@@ -12,6 +12,7 @@
+ 				| V.Literal.Any<G>
+ 				| V.Type.AnyWithExpression<G>
+ 			>;
++			readonly result?: BoundTo<'returnType'>;
+ 			// p only
+ 		}
+ 	}
+diff --git a/packages/types/src/vocabulary/features/type-annotations/structural-conformance/declaration.ts b/packages/types/src/vocabulary/features/type-annotations/structural-conformance/declaration.ts
+--- a/packages/types/src/vocabulary/features/type-annotations/structural-conformance/declaration.ts
++++ b/packages/types/src/vocabulary/features/type-annotations/structural-conformance/declaration.ts
+@@ -1,5 +1,5 @@
+ import type { GrammarMap, Slot } from '../../../map.ts';
+-import type { Modifier, SubKindOf, Under } from '../../../utils.ts';
++import type { BoundTo, Modifier, SubKindOf, Under } from '../../../utils.ts';
+ import type * as V from '../../../index.ts';
+ export namespace Declaration {
+ 	export namespace Member {
+@@ -21,6 +21,7 @@
+ 					| V.Declaration.Parameter.Receiver<G>
+ 				>[];
+ 				readonly returnType?: Slot<G, K, 'returnType', V.Identifier.Any<G> | V.Type.Any<G>>;
++				readonly result?: BoundTo<'returnType'>;
+ 			}
+ 			export interface Construct<G extends GrammarMap, K extends Under<'declaration.member.signature.construct'> = 'declaration.member.signature.construct'> extends SubKindOf<V.Declaration.Member.Signature<G, K>> {
+ 				// claimed by t
+@@ -36,6 +37,7 @@
+ 					| V.Declaration.Parameter.Receiver<G>
+ 				>[];
+ 				readonly type?: Slot<G, K, 'type', V.Identifier.Any<G> | V.Type.Any<G>>;
++				readonly result?: BoundTo<'type'>;
+ 			}
+ 			export interface Index<G extends GrammarMap, K extends Under<'declaration.member.signature.index'> = 'declaration.member.signature.index'> extends SubKindOf<V.Declaration.Member.Signature<G, K>> {
+ 				// claimed by t
+diff --git a/packages/types/src/vocabulary/features/type-annotations/systems-types/type.ts b/packages/types/src/vocabulary/features/type-annotations/systems-types/type.ts
+--- a/packages/types/src/vocabulary/features/type-annotations/systems-types/type.ts
++++ b/packages/types/src/vocabulary/features/type-annotations/systems-types/type.ts
+@@ -1,5 +1,5 @@
+ import type { GrammarMap, Slot, Text } from '../../../map.ts';
+-import type { Modifier, SubKindOf, Under } from '../../../utils.ts';
++import type { BoundTo, Modifier, SubKindOf, Under } from '../../../utils.ts';
+ import type * as V from '../../../index.ts';
+ export namespace Type {
+ 	export interface Abstract<G extends GrammarMap, K extends Under<'type.abstract'> = 'type.abstract'> extends SubKindOf<V.Type<G, K>> {
+@@ -14,10 +14,12 @@
+ 	}
+ 	export namespace Expression {
+ 		export namespace Instantiation {
+-			export interface Turbofish<G extends GrammarMap, K extends Under<'type.expression.instantiation.turbofish'> = 'type.expression.instantiation.turbofish'> extends SubKindOf<V.Type.Expression.Instantiation<G, K>, 'type' | 'typeArguments'> {
++			export interface Turbofish<G extends GrammarMap, K extends Under<'type.expression.instantiation.turbofish'> = 'type.expression.instantiation.turbofish'> extends SubKindOf<V.Type.Expression.Instantiation<G, K>, 'genericTarget' | 'name' | 'type' | 'typeArguments'> {
+ 				// claimed by r
+ 				readonly $path: K;
+ 				readonly type: Slot<G, K, 'type', V.Identifier.Any<G>>;
++				readonly genericTarget?: BoundTo<'type'>;
++				readonly name?: BoundTo<'type.name'>;
+ 				readonly typeArguments: Slot<G, K, 'typeArguments', V.Element.TypeArgument<G>>[];
+ 			}
+ 		}
+diff --git a/packages/types/src/vocabulary/features/type-annotations/type-algebra/type.ts b/packages/types/src/vocabulary/features/type-annotations/type-algebra/type.ts
+--- a/packages/types/src/vocabulary/features/type-annotations/type-algebra/type.ts
++++ b/packages/types/src/vocabulary/features/type-annotations/type-algebra/type.ts
+@@ -1,5 +1,5 @@
+ import type { GrammarMap, Slot, Text } from '../../../map.ts';
+-import type { Modifier, SubKindOf, Under } from '../../../utils.ts';
++import type { BoundTo, Modifier, SubKindOf, Under } from '../../../utils.ts';
+ import type * as V from '../../../index.ts';
+ export namespace Type {
+ 	export namespace Declaration {
+@@ -31,7 +31,7 @@
+ 			readonly extendsType: Slot<G, K, 'extendsType', V.Identifier.Any<G> | V.Type.Any<G>>;
+ 		}
+ 		export namespace Function {
+-			export interface Constructor<G extends GrammarMap, K extends Under<'type.expression.function.constructor'> = 'type.expression.function.constructor'> extends SubKindOf<V.Type.Expression.Function<G, K>, 'parameters' | 'typeParameters'> {
++			export interface Constructor<G extends GrammarMap, K extends Under<'type.expression.function.constructor'> = 'type.expression.function.constructor'> extends SubKindOf<V.Type.Expression.Function<G, K>, 'parameters' | 'result' | 'typeParameters'> {
+ 				// claimed by t
+ 				readonly $path: K;
+ 				readonly parameters: Slot<
+@@ -45,6 +45,7 @@
+ 					| V.Declaration.Parameter.Receiver<G>
+ 				>[];
+ 				readonly type: Slot<G, K, 'type', V.Identifier.Any<G> | V.Type.Any<G>>;
++				readonly result?: BoundTo<'type'>;
+ 			}
+ 		}
+ 		export interface Subscript<G extends GrammarMap, K extends Under<'type.expression.subscript'> = 'type.expression.subscript'> extends SubKindOf<V.Type.Expression<G, K>> {
+diff --git a/packages/types/src/vocabulary/features/type-annotations/type.ts b/packages/types/src/vocabulary/features/type-annotations/type.ts
+--- a/packages/types/src/vocabulary/features/type-annotations/type.ts
++++ b/packages/types/src/vocabulary/features/type-annotations/type.ts
+@@ -1,5 +1,5 @@
+ import type { GrammarMap, Slot } from '../../map.ts';
+-import type { SubKindOf, Under } from '../../utils.ts';
++import type { BoundTo, SubKindOf, Under } from '../../utils.ts';
+ import type * as gate from '../../utils.ts';
+ import type * as features from '../index.ts';
+ import type * as V from '../../index.ts';
+@@ -9,6 +9,8 @@
+ 			// claimed by prt
+ 			readonly $path: K;
+ 			readonly type?: Slot<G, K, 'type', V.Identifier.Any<G> | string | V.Identifier.Qualified<G>>;
++			readonly genericTarget?: BoundTo<'type'>;
++			readonly name?: BoundTo<'type.name'>;
+ 			readonly typeArguments?: Slot<G, K, 'typeArguments', V.Type.AnyWithTypeArgument<G> | gate.In<G, features.CsharpTypes, null>>[];
+ 		}
+ 	}
+diff --git a/packages/types/src/vocabulary/features/unsigned-shift/expression.ts b/packages/types/src/vocabulary/features/unsigned-shift/expression.ts
+--- a/packages/types/src/vocabulary/features/unsigned-shift/expression.ts
++++ b/packages/types/src/vocabulary/features/unsigned-shift/expression.ts
+@@ -1,5 +1,5 @@
+ import type { GrammarMap, Slot } from '../../map.ts';
+-import type { SubKindOf, Under } from '../../utils.ts';
++import type { BoundTo, SubKindOf, Under } from '../../utils.ts';
+ import type * as V from '../../index.ts';
+ export namespace Expression {
+ 	export namespace Assignment {
+@@ -16,8 +16,8 @@
+ 			export interface RightUnsigned<G extends GrammarMap, K extends Under<'expression.binary.shift.right_unsigned'> = 'expression.binary.shift.right_unsigned'> extends SubKindOf<V.Expression.Binary<G, K>, 'left' | 'operator' | 'right'> {
+ 				readonly $path: K;
+ 				readonly operator?: never;
+-				readonly left?: never;
+-				readonly right?: never;
++				readonly left?: BoundTo<'operand'>;
++				readonly right?: BoundTo<'count'>;
+ 				readonly operand?: Slot<G, K, 'operand', V.Expression.Any<G>>;
+ 				readonly count?: Slot<G, K, 'count', V.Expression.Any<G>>;
+ 			}
+diff --git a/packages/types/src/vocabulary/identifier.ts b/packages/types/src/vocabulary/identifier.ts
+--- a/packages/types/src/vocabulary/identifier.ts
++++ b/packages/types/src/vocabulary/identifier.ts
+@@ -1,5 +1,5 @@
+ import type { GrammarMap, Slot } from './map.ts';
+-import type { DefaultForm, SubKindOf, Under } from './utils.ts';
++import type { BoundTo, DefaultForm, SubKindOf, Under } from './utils.ts';
+ import type * as V from './index.ts';
+ import type * as gate from './utils.ts';
+ import type * as features from './features/index.ts';
+@@ -18,11 +18,13 @@
+ 		// claimed by prt
+ 		readonly $path: K;
+ 		readonly $value: string;
++		readonly name?: BoundTo<'$value'>;
+ 	}
+ 	export interface Qualified<G extends GrammarMap, K extends Under<'identifier.qualified'> = 'identifier.qualified'> extends SubKindOf<V.Identifier<G, K>> {
+ 		// claimed by prt
+ 		readonly $path: K;
+-		readonly name: Slot<G, K, 'name', V.Identifier.Any<G> | gate.In<G, features.AttributedTypes, V.Type.Element.Attributed<G>>>;
++		readonly segment: Slot<G, K, 'segment', V.Identifier.Any<G> | gate.In<G, features.AttributedTypes, V.Type.Element.Attributed<G>>>;
++		readonly name?: BoundTo<'segment.name'>;
+ 		readonly qualifier?: Slot<
+ 			G,
+ 			K,
+diff --git a/packages/types/src/vocabulary/utils.ts b/packages/types/src/vocabulary/utils.ts
+--- a/packages/types/src/vocabulary/utils.ts
++++ b/packages/types/src/vocabulary/utils.ts
+@@ -33,6 +33,22 @@
+  */
+ export type Modifier<Values = true> = { readonly [modifier]: Values };
+ 
++declare const boundTo: unique symbol;
++
++/**
++ * Marks a field that only a condition has: `readonly result?: BoundTo<'returnType'>` is answered by the form's own slot `returnType`, and
++ * `BoundTo<'property.name'>` by the `name` of what stands in `property`. No value satisfies the marker, and the member itself is no slot.
++ */
++export type BoundTo<S extends string> = { readonly [boundTo]: S };
++
++declare const absent: unique symbol;
++
++/** Why a form has no name: its receiver is fixed by the language, or it is anonymous. No value satisfies either. */
++export namespace Name {
++	export type Receiver = { readonly [absent]: 'receiver' };
++	export type Anonymous = { readonly [absent]: 'anonymous' };
++}
++
+ /** The facts a path keeps, in the order it writes them. */
+ export type PathFacts = readonly ['extern', 'accessLevel'];
+ 

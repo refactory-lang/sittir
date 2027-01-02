@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { NO_FILE_TYPES } from '@sittir/model/upstream-file-types';
+import { NO_FILE_TYPES } from '@semmetree/model/upstream-file-types';
 import { contentKeysOf, droppedFieldsOf, fieldContentsOf, judgeFields, recordedRenames, type FieldEditSite } from '../../__tests__/helpers/reauthored-fields.ts';
 import { copyBaseOf } from '../../dsl/automatic-variants.ts';
 import { evaluate } from '../../dsl/evaluate.ts';

@@ -2,16 +2,17 @@ import { asciiJson } from '../util/generated-source.ts';
 import { formTypeName, pinnedReads, seatedRowsOf } from './overlays/polymorphs.ts';
 import { collectPolymorphWires, type PolymorphWires } from '../compiler/model/polymorphs.ts';
 import { emitShapeFailure } from '../compiler/diagnostics/emit-diagnostics.ts';
-import { findOwnKindEntry, modelKindOfEntry, treeNameOf } from '@sittir/model/symbol-table';
+import { findOwnKindEntry, modelKindOfEntry, treeNameOf } from '@semmetree/model/symbol-table';
 import type { AssembledAlias, SlotBearingCompound } from '../compiler/model/node-map.ts';
 import type { NodeMap } from '../compiler/types.ts';
 import { AssembledSupertype, foldedKindOf, isBuilderlessPunctuationLeaf, isDeclaredSupertype, isFoldedCopy, isNamelessCopy, isNodeRef, isWordOrBuilderTextLeaf, nodeOfRef, slotMinimum, surfaceNodeOf, withoutMinimum, type NodeOrTerminal, type NodesCtx } from '../compiler/model/node-map.ts';
 import { AbstractAssembledCompound, delimiterPreferenceOf, isFixedTextLeaf, isKindIdStored, separatorCandidateTexts, storageNodeOf } from '../compiler/model/node-map.ts';
 import type { GeneratedIdTables } from '../dsl/symbol-table.ts';
-import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
+import type { GrammarDiagnostic } from '@semmetree/model/diagnostics';
 import { assertNever } from '../polymorph-variant.ts';
 import { NUMBER_BESIDE_KINDS, numberInputTypeOf, numericLeaves } from './interior.ts';
-import { bareInteriorText, kindNumberShape, numericLeafShape } from '../compiler/model/interior.ts';
+import { bareInteriorText, kindNumberShape, leafNumberShape, takesNumber } from '../compiler/model/interior.ts';
+import { namePartsAt, nameTextOf } from '../compiler/model/name-text.ts';
 import { kindDiscriminantExpr, kindDiscriminantType, kindRefOf, errorKindEntry, findKindEntryForLiteral, fixedTextKinds, hasKindId, kindIdRef, kindIdType } from './kind-discriminant.ts';
 import { aliasIdsOf, collectKindEntries, findKindEntry, kindNamesById, isUncarriedCopyEntry, type KindEnumEntry } from '../compiler/model/kind-discriminant.ts';
 import { kindTypeName } from '../compiler/model/casing.ts';
@@ -55,18 +56,18 @@ import {
 	fixedTextOfKind,
 	snakeToCamel
 } from '../compiler/model/node-map.ts';
-import { LIST_ROW_TYPES, possiblyEmptyListTypes, bareNodesType, catalogRowOfId, kindIdsType, slotStoredIds, soleWrappedKindOf, optionsTypeOf, shadowedSlotTexts, isRequired, isMultiple, slotListType, finalSeatOf, referencedKinds, fieldTypeComponents, nodeType, typeNamed, namedMemberType, subtypesThroughCopies, emitsBuildArgsAlias, emitsPlainBuiltAlias, scalarLeafKinds, canonicalSeparatedListField, enumMemberDiscriminantType, needsNonEmptyHoist, spelledReadTypeExpression, kindEnumTextEntries, storedLeafTextEntries, type KindEnumTextEntry } from './shared.ts';
+import { LIST_ROW_TYPES, possiblyEmptyListTypes, bareNodesType, catalogRowOfId, kindIdsType, slotStoredIds, soleWrappedKindOf, optionsTypeOf, refusedStartsOf, shadowedSlotTexts, isRequired, isMultiple, slotListType, finalSeatOf, referencedKinds, fieldTypeComponents, nodeType, typeNamed, namedMemberType, subtypesThroughCopies, emitsBuildArgsAlias, emitsPlainBuiltAlias, scalarLeafKinds, canonicalSeparatedListField, enumMemberDiscriminantType, needsNonEmptyHoist, spelledReadTypeExpression, kindEnumTextEntries, storedLeafTextEntries, type KindEnumTextEntry } from './shared.ts';
 import { placedIdsAt } from './place.ts';
-import { arrayFormAt, arrayKindAt, bareContentSlot, defaultArrayKind, directSlotOf, heldContentSlot, slotResolverKinds } from '../compiler/model/from.ts';
+import { arrayFormAt, arrayKindAt, bareContentSlot, defaultArrayKind, directSlotOf, heldContentSlot, nodePlacementsAt, slotResolverKinds } from '../compiler/model/from.ts';
 import { bareTextSlot, fromBareInput, bareValueSlot, lexedContentSlot, soleSlotFacts } from '../compiler/model/shared.ts';
 import { isAffixedLeaf, rankedTextChecks, slotTextKinds, stringConstructibleTexts } from '../compiler/model/bare-text.ts';
 import { slotLiteralValues, isSlotBearingCompound, isListStorage, classifyFromEmission } from '../compiler/model/shared.ts';
 import { chainReadsAsList } from '../compiler/model/held-lists.ts';
 import { alwaysHeld, chainHeldBy, heldListItems, heldSlotsOf, wrapperChainFor, type WrapperChain } from '../compiler/model/wrapper-chain.ts';
-import { armClearsOfNode, builtTypeSurfaceOf, heldArgumentsType, listViewHint, elementConfigsOf, hoistedItemRead, listSlotHints, type ListSlotHintFacts, groupSeatHints, omitRegisteredType, spellingTypeExpression, widenSlotInputsType, splicedEnvelopeTypeExpression, separatedListSurface, listOptionStorageSignatures, slotSetter, holedType, type BuiltTypeSurface, wordSiteOf, foldKeywordEntries, foldSlotsOf } from './factories.ts';
+import { armClearsOfNode, builtTypeSurfaceOf, heldArgumentsType, listViewHint, elementConfigsOf, hoistedItemRead, listSlotHints, type ListSlotHintFacts, groupSeatHints, omitRegisteredType, spellingTypeExpression, widenSlotInputsType, splicedEnvelopeTypeExpression, separatedListSurface, listOptionStorageSignatures, slotSetter, holedType, type BuiltTypeSurface, wordSiteOf, foldKeywordEntries, foldSlotsOf, nameWordTypesOf, reservedWordTypeOf } from './factories.ts';
 import { coOptionalBranchOfNode } from '../compiler/model/factories.ts';
 import { hasBlankArm } from '../compiler/model/site-preferences.ts';
-import { BLANK_KIND_ID } from '@sittir/model/blank-arm';
+import { BLANK_KIND_ID } from '@semmetree/model/blank-arm';
 import { declaredFormsOf, defaultFormOf, pinnedPropertiesOf, type BuilderForm } from '../compiler/model/refine-forms.ts';
 import { omittableWithDefaultType } from './refine-emit.ts';
 import { layoutKindAliasesOf, hintEmitterOf, hintType, optionArmsType, type AddressTables, type HintEmitter, type HintRoot } from './options.ts';
@@ -259,7 +260,7 @@ export function emitTypesModules(config: EmitTypesConfig): TypesModules {
 		lines.item(
 			namespaceInterface(
 				node.typeName,
-				genericType('LeafNs', typeIdentifier(node.typeName), leafConstructionType(node), qualifiedIdentifier(node.typeName, 'Bound'), kindIdOrNeverType(kind, nodeMap, kindEntries)),
+				genericType('LeafNs', typeIdentifier(node.typeName), leafConstructionType(node), qualifiedIdentifier(node.typeName, 'Bound'), kindIdOrNeverType(kind, nodeMap, kindEntries), ...nameArgsOf(node, nodeMap)),
 				[]
 			)
 		);
@@ -352,12 +353,12 @@ export function emitTypesModules(config: EmitTypesConfig): TypesModules {
 	const internalNames = [...new Set([...emittedSupertypes.filter((st) => st.internal && used.names.has(st.typeName)).map((st) => st.typeName), ...narrowingNames])];
 	const imports = usedImports(
 		[
-			{ kind: 'import', source: '@sittir/types', typeOnly: true, specifiers: vocabularySpecifiers },
-			{ kind: 'import', source: '@sittir/common/utils', typeOnly: false, specifiers: [{ name: 'Delimiter' }] },
+			{ kind: 'import', source: '@semmetree/types', typeOnly: true, specifiers: vocabularySpecifiers },
+			{ kind: 'import', source: '@semmetree/common/utils', typeOnly: false, specifiers: [{ name: 'Delimiter' }] },
 			{ kind: 'import', source: './kinds.js', typeOnly: false, specifiers: [{ name: 'TSKindId' }], reexport: true },
 			...(internalNames.length > 0 ? [{ kind: 'import' as const, source: './types-internal.js', typeOnly: true, specifiers: internalNames.map((name) => ({ name })) as [ImportSpecifierInput, ...ImportSpecifierInput[]] }] : []),
 			{ kind: 'namespaceImport', source: './types-internal.js', name: 'T', typeOnly: true },
-			{ kind: 'import', source: '@sittir/common/error-kind', typeOnly: true, specifiers: [{ name: 'ERROR_KIND_ID' }] },
+			{ kind: 'import', source: '@semmetree/common/error-kind', typeOnly: true, specifiers: [{ name: 'ERROR_KIND_ID' }] },
 			{ kind: 'import', source: './is.js', typeOnly: true, specifiers: [{ name: 'KindMembers' }] },
 			{ kind: 'import', source: './ir.js', typeOnly: true, specifiers: [{ name: 'ir' }] },
 			{ kind: 'namespaceImport', source: './factories/raw.js', name: 'F$', typeOnly: true }
@@ -376,7 +377,7 @@ function internalModule(items: readonly DeclaredItem[], publicTypeNames: readonl
 	const used = referencesOf(items);
 	const imports = usedImports(
 		[
-			{ kind: 'import', source: '@sittir/types', typeOnly: true, specifiers: vocabularySpecifiers },
+			{ kind: 'import', source: '@semmetree/types', typeOnly: true, specifiers: vocabularySpecifiers },
 			{ kind: 'import', source: './types.js', typeOnly: true, specifiers: [...publicTypeNames, 'BoundByKindId', 'LeafScalarMap', 'TSKindId'].map((name) => ({ name })) as [ImportSpecifierInput, ...ImportSpecifierInput[]] },
 			{ kind: 'exportStar', source: './types.js' }
 		],
@@ -400,6 +401,8 @@ const VOCABULARY_IMPORTS: readonly (string | ImportSpecifierInput)[] = [
 	'KeywordNs',
 	'LayoutNs',
 	'LeafNs',
+	'NameArgs',
+	'NameWordsAt',
 	'Terminal',
 	'TriviaFlanks',
 	'NonEmptyArray',
@@ -447,6 +450,7 @@ const VOCABULARY_IMPORTS: readonly (string | ImportSpecifierInput)[] = [
 	'Snapshot',
 	'Proven',
 	'KeyRefusesEmpty',
+	'StartingWith',
 	'SetterRefusesEmpty'
 ];
 
@@ -676,7 +680,7 @@ function leafTextTypeOf(node: AssembledNode): TypeExpression {
 }
 
 function leafConstructionType(node: AssembledNode): TypeExpression {
-	const shape = numericLeafShape(node.kind, node);
+	const shape = leafNumberShape(node);
 	return shape === undefined ? leafTextTypeOf(node) : unionType([predefinedType('string'), ...(shape.base === 'float' ? [predefinedType('number')] : [predefinedType('number'), predefinedType('bigint')])]);
 }
 
@@ -684,6 +688,15 @@ interface EmittedSupertype {
 	readonly kind: string;
 	readonly typeName: string;
 	readonly internal: boolean;
+}
+
+function nameArgsOf(node: AssembledNode, nodeMap: NodeMap): readonly TypeExpression[] {
+	const names = namePartsAt(node, nodeMap);
+	if (names === undefined) return [];
+	const reserved = reservedWordTypeOf(node, nodeMap);
+	const most = names.most === undefined ? predefinedType('number') : literalType(names.most);
+	const words = reserved === undefined ? predefinedType('never') : qualifiedIdentifier('F$', reserved);
+	return [genericType('NameArgs', unionType([typeIdentifier(node.typeName), predefinedType('string')]), most, words, ...nameWordTypesOf(names, typeIdentifier))];
 }
 
 function supertypeTypeName(kind: string, nodeMap: NodeMap): string {
@@ -1170,10 +1183,8 @@ export function foldPlaceDiagnostics(nodeMap: NodeMap, grammar: string, kindEntr
 		details: { kind: member.kind, fold: member.foldedInto!.kind }
 	});
 	return [...new Set(nodeMap.nodes.values())].flatMap((member) => {
-		if (member.foldedInto === undefined || isFoldedCopy(member) || narrowings.has(member) === (member.foldPlace !== undefined)) return [];
-		return member.foldPlace === undefined
-			? [failure(member, 'fold-place-missing', `'${member.kind}' shows as '${member.foldedInto.kind}' and reads narrower, so its type needs a name of its own; append a PascalCase narrowing name to its claim`)]
-			: [failure(member, 'fold-place-unused', `'${member.kind}' reads as '${member.foldedInto.kind}' does, so it has no type of its own; the name '${member.foldPlace}' on its claim names nothing`)];
+		if (member.foldedInto === undefined || member.foldPlace !== undefined || isFoldedCopy(member) || !narrowings.has(member)) return [];
+		return [failure(member, 'fold-place-missing', `'${member.kind}' shows as '${member.foldedInto.kind}' and reads narrower, so its type needs a name of its own; append a PascalCase narrowing name to its claim`)];
 	});
 }
 
@@ -1615,7 +1626,8 @@ function fieldLooseHintType(
 	if (wrappers.length > 0) arms.push(unionType([fieldType(f, nodeMap, narrowing, kindEntries), ...wrappers]));
 	const listHint = wrapChildrenListHint(f, nodeMap, kindEntries, narrowing);
 	if (listHint !== undefined) arms.push(listHint);
-	const arrays = bareArrayArms(f, nodeMap, kindEntries, narrowing);
+	const names = nodePlacementsAt(f, nodeMap).flatMap(({ kind, renames }) => (renames === true ? [typeIdentifier(nodeMap.nodes.get(kind)!.typeName)] : []));
+	const arrays = [...bareArrayArms(f, nodeMap, kindEntries, narrowing), ...names];
 	if (arrays.length > 0 && isListStorage(f, nodeMap))
 		arms.push(slotListType(f, (slot) => unionType([storageElementType(slot), ...arrays]), 'readonly'));
 	else arms.push(...arrays);
@@ -1661,9 +1673,12 @@ function fieldInputHintMembers(
 		const entries = foldKeywordEntries(field, nodeMap, kindEntries);
 		return entries.length === 0 ? [] : [entry(field.propertyName, textIdsType(entries, kindEntries), false)];
 	});
+	const holder = nodeMap.nodes.get(kind);
 	const shadowedTexts = slots.flatMap((field) => {
 		const texts = shadowedSlotTexts(kind, field, nodeMap, kindEntries);
-		return texts.length === 0 ? [] : [entry(field.propertyName, wordUnions.nameOf(stringUnionType([...new Set(texts)])), false)];
+		const starts = holder !== undefined && slots.length === 1 ? refusedStartsOf(holder)?.content : undefined;
+		const refused = [...(texts.length === 0 ? [] : [wordUnions.nameOf(stringUnionType([...new Set(texts)]))]), ...(starts === undefined ? [] : [starts])];
+		return refused.length === 0 ? [] : [entry(field.propertyName, unionType(refused), false)];
 	});
 	const bareNodes = slots.flatMap((field) => {
 		const nodes = bareNodesType(kind, field, nodeMap, kindEntries);
@@ -1714,7 +1729,7 @@ function namespaceSugarOf(
 	const heldConfig = genericType('LooseConfigFor', nsKey);
 	const looseConfig = facet === undefined ? heldConfig : intersectionType(heldConfig, typeIdentifier('Options'));
 	const widenedLooseConfig = widenSlotInputsType(looseConfig, node, nodeMap, kindEntries);
-	const bareShape = lexedContentSlot(node) === bareTextSlot(node) ? kindNumberShape(kind, node) : undefined;
+	const bareShape = takesNumber(node) && lexedContentSlot(node) === bareTextSlot(node) ? kindNumberShape(kind, node) : undefined;
 	const bareSlot = fromBareInput(node, nodeMap) === 'value' ? bareValueSlot(node, nodeMap) : undefined;
 	const directSlot = directSlotOf(node, nodeMap);
 	const bareEnvelope = bareSlot === undefined ? undefined : splicedEnvelopeTypeExpression(bareSlot, nodeMap, kindEntries);
@@ -1724,7 +1739,7 @@ function namespaceSugarOf(
 			unionOf([
 				genericType('LooseFor', nsKey),
 				...(widenedLooseConfig === heldConfig ? [] : [widenedLooseConfig]),
-				...(bareInteriorText(kind, node) === undefined ? [] : [predefinedType('string')]),
+				...(bareInteriorText(kind, node) !== undefined || (directSlot === undefined && nameTextOf(node, nodeMap) !== undefined) ? [predefinedType('string')] : []),
 				...(bareShape === undefined ? [] : [numberInputTypeOf(bareShape)]),
 				...(bareEnvelope === undefined ? [] : [bareEnvelope]),
 				...(directSlot === undefined ? [] : [genericType('DirectValue', lookupType(typeIdentifier('LooseConfig'), literalType(directSlot.propertyName)))])

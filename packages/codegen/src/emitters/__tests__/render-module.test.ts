@@ -21,8 +21,8 @@ describe('completeRenderModule', () => {
 	it('writes each file to its per-grammar path', async () => {
 		const { emit } = await complete('rust');
 		expect([emit.optionsRs.path, emit.hashRs.path, emit.hashTs.path]).toEqual([
-			'rust/crates/sittir-rust/src/render/options.rs',
-			'rust/crates/sittir-rust/src/render/hash.rs',
+			'rust/crates/semmetree-rust/src/render/options.rs',
+			'rust/crates/semmetree-rust/src/render/hash.rs',
 			'packages/rust/src/hash.ts'
 		]);
 	});

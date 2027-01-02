@@ -14,7 +14,7 @@ export const grammarDiagnostics: CommandModule = {
 				])
 			)
 			.action(async (opts: { grammar?: string; stage?: 'raw' | 'enriched' }) => {
-				const { grammarDiagnostics: runGrammarDiagnostics } = await import('@sittir/tools');
+				const { grammarDiagnostics: runGrammarDiagnostics } = await import('@semmetree/tools');
 				const code = await runGrammarDiagnostics({
 					grammar: opts.grammar ?? 'rust',
 					...(opts.stage === undefined ? {} : { stage: opts.stage })

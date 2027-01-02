@@ -168,7 +168,7 @@ Whether a predicate compares one capture's text (`eq`, `match`) rather than its 
 
 ### `packages/codegen/src/emitters/overlays/portable/read-tests.ts::comparisonOf`
 
-The plan a predicate compares with, given the subject it reads, or the reason it cannot compile: `eq` and `match` of one capture against one text, and `kind-eq` and `not-kind-eq` of one capture against kind names, which become an `is` of the ids of every kind a node of those kinds reads as (`readAs`), negated for `not-kind-eq`. A kind with no id is refused, and so is a pattern one of the plan's evaluators cannot answer (`@sittir/common`'s `patternRefusal`), which would otherwise fail only when a query runs the plan natively.
+The plan a predicate compares with, given the subject it reads, or the reason it cannot compile: `eq` and `match` of one capture against one text, and `kind-eq` and `not-kind-eq` of one capture against kind names, which become an `is` of the ids of every kind a node of those kinds reads as (`readAs`), negated for `not-kind-eq`. A kind with no id is refused, and so is a pattern one of the plan's evaluators cannot answer (`@semmetree/common`'s `patternRefusal`), which would otherwise fail only when a query runs the plan natively.
 
 ### `packages/codegen/src/emitters/overlays/portable/read-tests.ts::readAs`
 
@@ -502,6 +502,20 @@ The narrowings the portable map holds per path: for each slot whose set admits a
 
 Collects `MapNarrowings` from the typed slot sets, leaving out every slot with no narrowed child and every path with no such slot.
 
+### `packages/codegen/src/emitters/overlays/portable/refused-texts.ts::refusedTextsOf`
+
+The words each slot of each path refuses, for the types of the portable build, read from the table the build functions are generated from. A word counts at a slot only where no form of the path takes it there and at least one refuses it, so the types refuse nothing that builds. It is taken where it is the text of a token, where a form of the path is told by it (`labels: ['default']`), and where the leaf the text becomes doesn't refuse it. A slot whose text is rewritten before it is built refuses none.
+
+`root` holds what differs for a path that is built on its own, where the forms only a holder builds don't count: java's `super` is a callee only in a constructor's first statement. What one place of a slot takes and another refuses passes the types, and the builder refuses it.
+
+### `packages/codegen/src/emitters/overlays/portable/refused-texts.ts::RefusedTexts`
+
+The words a slot refuses, and the modifier with which it takes them all (`unless`), since the builder then rewrites the text.
+
+### `packages/codegen/src/emitters/overlays/portable/refused-texts.ts::SlotTexts`
+
+The refused words by path and slot. A plain name's own are at `$value`.
+
 ### `packages/codegen/src/emitters/overlays/portable/grammar-map.ts::MapWrappers`
 
 The wrappers the portable map holds per path: for each slot, the kinds of the nodes it takes around what it holds, `decorated_definition` in the `statements` of python's `file`. A slot that takes none is left out, and so is a path with no such slot. The map's `wrappers` types what a slot takes as input. A read returns the structure inside, with the wrapper's slots and modifiers on it, so the types of reads never name a wrapper.
@@ -538,9 +552,11 @@ A route with `reads` places only what its read keeps. Before a route's steps bec
 
 After each path's function it marks it as taking one argument (`counted`), which is what its type declares. The mark is made by the module itself, as it loads, so a table any engine scopes carries it (`scopeBuilders` hands the table to a strict engine that never loads the portable surface); the mark costs a property per path, and only code that loads the module pays it. The function itself is unchanged by it.
 
+A node of the default qualified name given to a slot that holds another form of it is placed as that form. Where that form has a builder of its own, the node is built again from its parts, with its comments. Where both share a builder the node is passed on as it is, after a check of each part for which the slot's form has no place: in rust a path may end in `super` and a type may not. Forms that a shared builder makes count as one another's kinds in that comparison.
+
 ### `packages/codegen/src/emitters/overlays/polymorphs.ts::RouteParent`
 
-What a route needs of the kind it builds: the kind's name, and whether its builder has an options place.
+What a route needs of the kind it builds: the kind's name, whether its builder has an options place, and whether that builder can be called without a value. A route that sets an option takes the builder's own value, so its value may be left out in the same cases.
 
 ### `packages/codegen/src/emitters/overlays/polymorphs.ts::routeParentOf`
 
@@ -628,7 +644,7 @@ Whether an absent slot leaves anything out on its way: some step's key may be le
 
 ### `packages/codegen/src/emitters/pinned/code.ts::PinnedGap`
 
-A construct the pinned builders can't express: a pinned builder refused what the emitter gave it. It is an `Unfit`, so the path it sits in is not generated, and the root reports it as `emit-pinned-gap` instead of an unfit slot. There is no string or parsed-snippet fallback; the fix lands in `@sittir/typescript` and a later commit bumps the pin.
+A construct the pinned builders can't express: a pinned builder refused what the emitter gave it. It is an `Unfit`, so the path it sits in is not generated, and the root reports it as `emit-pinned-gap` instead of an unfit slot. There is no string or parsed-snippet fallback; the fix lands in `@semmetree/typescript` and a later commit bumps the pin.
 
 ### `packages/codegen/src/emitters/pinned/code.ts::pinnedGapsOf`
 
@@ -718,11 +734,11 @@ The nodes a route passes on its way to what it reads are checked too (`portable-
 
 What the emitters of a grammar's portable read modules share: `codeKit` with constant folding, the import bookkeeping, kind sets of more than three kinds as shared `switch` functions, called in a test (`kindIn`) or named as one (`kindTest`), the slot reads, and query plans compiled into plain expressions over the value helpers. Every builder call records the names its arguments read, so the module is built by reference: a block keeps a `const` only when a statement that is kept reads its name, the module keeps a declaration only when a kept statement reads it (or the input retains it), a parameter nothing in its body reads is written with a `_` prefix, and the value imports are the names the kept statements read. A name another statement reads keeps the declarations it reads in turn, so dropping one declaration can drop the declarations only it read.
 
-A slot only a native reader reaches is read through `nativeSlots` where the module names the source of it (`imports.natives`), and through `storedSlotRead` where it does not, so a module that a descriptor loads does not load the wrap module.
+A slot only a native reader reaches is read through `storedSlotRead`, which asks the node's storage for the reader, so the module imports no storage module and one module serves both storages.
 
 ### `packages/codegen/src/emitters/pinned/portable-read-kit.ts::ReadImports`
 
-The modules an emitted read module imports from: the value helpers, and, where it uses them, the native slot readers and the path module.
+The modules an emitted read module imports from: the value helpers, and, where it uses it, the path module.
 
 ### `packages/codegen/src/emitters/pinned/portable-read-kit.ts::Reached`
 
@@ -931,3 +947,20 @@ The read tests of a path's claims on a kind.
 ### `packages/codegen/src/emitters/overlays/portable/list-presets.ts::ListPresetInput::modifierPlanned`
 
 Whether a kind's modifier has a read plan.
+
+### `packages/codegen/src/emitters/overlays/portable/slot-layouts.ts::slotLayoutsOf`
+
+The slots a language's portable build moves carried comments by. Only a language that ends a statement at a line end gets them.
+
+A list a route reaches is written one item per line where its items default to a newline, where its separator can be a line end, where its holder indents it, or where every item holds an indented body. A single value also counts as written one item per line where it starts a line and nothing else stands on it: the route enters such a list, and every holder below holds nothing but the slot. A python docstring is one.
+
+A list is `bracket` where its holder, or a place along the route, stands it between brackets, and `ownBrackets` where every value the route ends at brings its own (the arguments of a call, which are an argument list or a generator, each in parentheses). A slot with both answers is `ownBrackets`. Every form the route can take there must have them, since the builder may write any of them: one bracketed form of a python `with` says nothing about the bare one. A quoted list holds no comment and counts for nothing. A route straight into a place that holds the values outside a list shows they can be written without brackets, so a bracketed slot with one counts as neither.
+
+Where brackets join lines (`bracketsJoinLines`: python), a single value between brackets counts as bracketed too, as a parenthesized condition or a comprehension's body. Typescript refuses a line end between some tokens inside brackets as well (`yield x`, `x++`), and go's newline rule applies inside parentheses, so they take only lists.
+
+A route that counts as none of these is still recorded at its path where its name has an answer elsewhere, as bracketed or as neither, so that one path's answer is never read at another: an if statement's `alternative` is written on its own line, a conditional expression's is not.
+
+`lineKinds` are the kinds a value may start a line with wherever it is placed: kinds only `statement.` and `declaration.` paths build, that a list written one item per line takes. A parameter, an import's `a as b` or an expression can stand in the middle of a line, and is none.
+
+A slot name that means the same on every path is listed once. One that differs is listed by path instead, with each shortened end of a path whose paths all agree, so a structure that shortens its `$path` reads as the full one; a structure that leaves the `$path` out moves such a comment further up, which never changes the code's meaning.
+

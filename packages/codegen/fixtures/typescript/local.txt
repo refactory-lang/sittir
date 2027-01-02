@@ -2717,3 +2717,181 @@ interface I {
             (identifier))
           (type_annotation
             (predefined_type)))))))
+
+================================================================================
+A conditional after what could also be a modifier, a type or a key
+================================================================================
+
+x = (readonly ? .5 : b);
+x = (public ? .5 : b);
+x = (override ? .5 : b);
+x = a < (["s" ? .5 : b]);
+x = a < ([`t` ? .5 : b]);
+x = a < (("s" ? .5 : b));
+{
+  "s" ? .5 : b;
+}
+
+--------------------------------------------------------------------------------
+
+(program
+  (expression_statement
+    (assignment_expression
+      (lhs_expression
+        (identifier))
+      (parenthesized_expression
+        (ternary_expression
+          (identifier)
+          (number_float_leading_point)
+          (identifier)))))
+  (expression_statement
+    (assignment_expression
+      (lhs_expression
+        (identifier))
+      (parenthesized_expression
+        (ternary_expression
+          (identifier)
+          (number_float_leading_point)
+          (identifier)))))
+  (expression_statement
+    (assignment_expression
+      (lhs_expression
+        (identifier))
+      (parenthesized_expression
+        (ternary_expression
+          (identifier)
+          (number_float_leading_point)
+          (identifier)))))
+  (expression_statement
+    (assignment_expression
+      (lhs_expression
+        (identifier))
+      (binary_expression_default
+        (identifier)
+        (parenthesized_expression
+          (array
+            (ternary_expression
+              (string_double
+                (string_fragment))
+              (number_float_leading_point)
+              (identifier)))))))
+  (expression_statement
+    (assignment_expression
+      (lhs_expression
+        (identifier))
+      (binary_expression_default
+        (identifier)
+        (parenthesized_expression
+          (array
+            (ternary_expression
+              (template_string
+                (string_fragment))
+              (number_float_leading_point)
+              (identifier)))))))
+  (expression_statement
+    (assignment_expression
+      (lhs_expression
+        (identifier))
+      (binary_expression_default
+        (identifier)
+        (parenthesized_expression
+          (parenthesized_expression
+            (ternary_expression
+              (string_double
+                (string_fragment))
+              (number_float_leading_point)
+              (identifier)))))))
+  (statement_block
+    (expression_statement
+      (ternary_expression
+        (string_double
+          (string_fragment))
+        (number_float_leading_point)
+        (identifier)))
+    (automatic_semicolon)))
+
+=============================================================
+A constraint on the first type parameter of an arrow function
+=============================================================
+
+const f = <T extends U>(x: T): T => x;
+f(<T extends U, V>(x: T): T => x);
+class C {
+  p = <T extends U = V>(x: T): T => x;
+}
+
+---
+
+(program
+  (lexical_declaration
+    (variable_declarator_plain
+      (identifier)
+      (arrow_function
+        (call_signature
+          (type_parameters
+            (type_parameters_elements
+              (type_parameter
+                (identifier)
+                (constraint
+                  (identifier)))))
+          (formal_parameters
+            (formal_parameters_elements
+              (required_parameter
+                (lhs_expression
+                  (identifier))
+                (type_annotation
+                  (identifier)))))
+          (type_annotation
+            (identifier)))
+        (identifier))))
+  (expression_statement
+    (call_expression_call
+      (identifier)
+      (arguments
+        (arrow_function
+          (call_signature
+            (type_parameters
+              (type_parameters_elements
+                (type_parameter
+                  (identifier)
+                  (constraint
+                    (identifier)))
+                (type_parameter
+                  (identifier))))
+            (formal_parameters
+              (formal_parameters_elements
+                (required_parameter
+                  (lhs_expression
+                    (identifier))
+                  (type_annotation
+                    (identifier)))))
+            (type_annotation
+              (identifier)))
+          (identifier)))))
+  (class_declaration
+    (identifier)
+    (class_body
+      (class_body_member_declaration
+        (public_field_definition_plain
+          (identifier)
+          (arrow_function
+            (call_signature
+              (type_parameters
+                (type_parameters_elements
+                  (type_parameter
+                    (identifier)
+                    (constraint
+                      (identifier))
+                    (default_type
+                      (identifier)))))
+              (formal_parameters
+                (formal_parameters_elements
+                  (required_parameter
+                    (lhs_expression
+                      (identifier))
+                    (type_annotation
+                      (identifier)))))
+              (type_annotation
+                (identifier)))
+            (identifier)))))
+    (automatic_semicolon)))

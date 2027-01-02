@@ -3,9 +3,9 @@ import { Command } from 'commander';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('node:child_process', () => ({ spawnSync: vi.fn() }));
-vi.mock('@sittir/tools', () => ({ compile: vi.fn() }));
+vi.mock('@semmetree/tools', () => ({ compile: vi.fn() }));
 
-import { compile as compileEntry } from '@sittir/tools';
+import { compile as compileEntry } from '@semmetree/tools';
 import { compile } from '../../src/commands/compile.ts';
 
 const onBun = process.versions.bun !== undefined;

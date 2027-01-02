@@ -4,7 +4,7 @@
  * the wrapping call compiles with no cast. A list that cannot hold itself
  * has its own node in its row too, as its elements.
  *
- * Compile-time only: `pnpm --filter @sittir/typescript type-check`.
+ * Compile-time only: `pnpm --filter @semmetree/typescript type-check`.
  */
 
 import { ir } from '../src/ir.ts';

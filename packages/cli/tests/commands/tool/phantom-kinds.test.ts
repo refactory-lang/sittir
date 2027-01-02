@@ -1,9 +1,9 @@
 import { describe, it, expect, vi } from 'vitest';
 import { Command } from 'commander';
 
-vi.mock('@sittir/tools', () => ({ phantomKinds: vi.fn().mockResolvedValue(0) }));
+vi.mock('@semmetree/tools', () => ({ phantomKinds: vi.fn().mockResolvedValue(0) }));
 import { phantomKinds as phantomKindsCmd } from '../../../src/commands/tool/phantom-kinds.ts';
-import { phantomKinds as runPhantomKinds } from '@sittir/tools';
+import { phantomKinds as runPhantomKinds } from '@semmetree/tools';
 
 describe('tool phantom-kinds command', () => {
 	it('registers command named phantom-kinds', () => {

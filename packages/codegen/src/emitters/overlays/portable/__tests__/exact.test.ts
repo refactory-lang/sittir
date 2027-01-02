@@ -4,7 +4,7 @@ import { exactSetsOf, rawGroupOf, type ExactSlots } from '../exact.ts';
 import type { PortableMapInput } from '../portable-map.ts';
 import { guardedOf, type ReadEntry } from '../../../../bindings/routes.ts';
 import { tmpdir } from 'node:os';
-import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
+import { FULL_PIPELINE_TIMEOUT } from '@semmetree/model/timeouts';
 
 const mapInputs = new Map<string, PortableMapInput>();
 
@@ -43,7 +43,7 @@ const exacts = new Map<string, Promise<ExactSlots>>();
 const exactOf = (grammar: string): Promise<ExactSlots> => {
 	const held = exacts.get(grammar);
 	if (held !== undefined) return held;
-	const made = generate({ grammar, outputDir: `${tmpdir()}/sittir-portable-exact-${grammar}/src` }).then((generated) => {
+	const made = generate({ grammar, outputDir: `${tmpdir()}/semmetree-portable-exact-${grammar}/src` }).then((generated) => {
 		if (generated.portableMap === undefined) throw new Error(`${grammar} has no portable map`);
 		return generated.portableMap.exact;
 	});

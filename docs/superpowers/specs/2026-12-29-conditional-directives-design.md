@@ -1,6 +1,6 @@
 # Conditional directives
 
-A C# file with `#if` is several source files in one, one for each choice of branches. sittir reads one of them at a time, in place.
+A C# file with `#if` is several source files in one, one for each choice of branches. semmetree reads one of them at a time, in place.
 
 **Status:** the shape is approved by the user (2026-12-29), except how far the refusal of edits reaches ([section 4](#4-edits)). Nothing is built.
 

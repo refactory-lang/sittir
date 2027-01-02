@@ -1,6 +1,6 @@
 import { readFileSync, writeFileSync } from 'node:fs';
-import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
-import type { NodeModelRecord } from '@sittir/model/node-model';
+import type { GrammarDiagnostic } from '@semmetree/model/diagnostics';
+import type { NodeModelRecord } from '@semmetree/model/node-model';
 import { relative } from 'node:path';
 import { bindingIssues, compileQuery } from './bindings.ts';
 import {
@@ -12,6 +12,9 @@ import {
 	bindingGrammars,
 	bindingsModulePath,
 	bindingsPath,
+	claimsRoot,
+	portableGrammars,
+	readBindings,
 	bindingsStaleness,
 	boundKindName,
 	byCodepoint,
@@ -28,12 +31,12 @@ import {
 	type Vocabulary,
 	vocabularyDisagreements,
 	VOCABULARY_DIR
-} from '@sittir/codegen/bindings';
-import { REPO_ROOT, assertGrammar, grammarPackageDir } from '@sittir/codegen/grammars';
-import type { GrammarName } from '@sittir/model/grammars';
+} from '@semmetree/codegen/bindings';
+import { REPO_ROOT, assertGrammar, grammarPackageDir } from '@semmetree/codegen/grammars';
+import type { GrammarName } from '@semmetree/model/grammars';
 import { compileGrammarOf, evaluateGrammar, invoke, load } from '../codegen-surface.ts';
 import { readNodeModelFile } from '../validate/common.ts';
-import { formatGrammarDiagnostics } from '@sittir/model/grammar-diagnostics';
+import { formatGrammarDiagnostics } from '@semmetree/model/grammar-diagnostics';
 
 export { VOCABULARY_DIR, vocabularyDisagreements };
 export interface BindingsInventoryOptions {
@@ -138,8 +141,8 @@ export async function generatedLayerReport(grammars: readonly GrammarName[]): Pr
 		if (unsettled.length > 0) failed = true;
 		lines.push(
 			unsettled.length === 0
-				? `${grammar}: grammar.bindings.ts is enrich's fixpoint over grammar.sittir.ts`
-				: `${grammar}: grammar.bindings.ts is not enrich's fixpoint over grammar.sittir.ts\n${formatGrammarDiagnostics(unsettled)}`
+				? `${grammar}: grammar.bindings.ts is enrich's fixpoint over grammar.smtree.ts`
+				: `${grammar}: grammar.bindings.ts is not enrich's fixpoint over grammar.smtree.ts\n${formatGrammarDiagnostics(unsettled)}`
 		);
 	}
 	return { failed, text: lines.join('\n') };
@@ -161,8 +164,8 @@ export function grammarBindingsSummary(grammar: string, { bindings, report }: Om
 	return lines.join('\n');
 }
 
-export async function deriveVocabulary(grammars: readonly GrammarName[] = bindingGrammars()): Promise<Derivation> {
-	return derive(await loadInputs(grammars));
+export async function deriveVocabulary(grammars?: readonly GrammarName[]): Promise<Derivation> {
+	return derive(await loadInputs(grammars ?? (await portableGrammars())));
 }
 
 const KIND_SETS: readonly string[] = ['expression', 'type', 'pattern', 'statement', 'declaration.member'];
@@ -252,9 +255,14 @@ export function slotsTable(d: Derivation): string {
 
 export async function run(opts: BindingsInventoryOptions): Promise<number> {
 	const grammars = opts.grammars?.map(assertGrammar) ?? bindingGrammars();
+	const portableOf = async (): Promise<readonly GrammarName[]> => (await portableGrammars()).filter((grammar) => grammars.includes(grammar));
 	let code = 0;
 	if (opts.write) {
 		for (const grammar of grammars) {
+			if (!claimsRoot(await readBindings(readFileSync(bindingsPath(grammar), 'utf8')))) {
+				process.stdout.write(`${grammar}: bindings.scm claims no root, so it only says what its kinds mean and has no grammar bindings to write\n`);
+				continue;
+			}
 			const module = await bindingsModule(grammar);
 			writeFileSync(bindingsModulePath(grammar), module.text);
 			process.stdout.write(`${grammarBindingsSummary(grammar, module)}\n`);
@@ -268,11 +276,12 @@ export async function run(opts: BindingsInventoryOptions): Promise<number> {
 				process.stdout.write(`${report.grammar}: bindings.scm does not compile:\n  ${report.error}\n`);
 			} else process.stdout.write(`${report.grammar}: bindings.scm compiles, ${report.patterns} patterns\n`);
 		}
-		const fixpoints = await generatedLayerReport(grammars);
+		const fixpoints = await generatedLayerReport(await portableOf());
 		if (fixpoints.failed) code = 1;
 		process.stdout.write(`${fixpoints.text}\n`);
 	}
-	const d = await deriveVocabulary(grammars);
+	const portable = await portableOf();
+	const d = await deriveVocabulary(portable);
 	process.stdout.write(`${summarize(d)}\n`);
 	if (opts.slots) process.stdout.write(`${slotsTable(d)}\n`);
 	if (opts.check) {
@@ -282,7 +291,7 @@ export async function run(opts: BindingsInventoryOptions): Promise<number> {
 		process.stdout.write(
 			`bindings and vocabulary: ${disagreements.length === 0 ? 'agree' : `${disagreements.length} disagreements\n  ${disagreements.join('\n  ')}`}\n`
 		);
-		process.stdout.write(`kind-set rules and aliases:\n${(await loadInputs(grammars)).flatMap(kindSetRows).map(kindSetLine).join('\n')}\n`);
+		process.stdout.write(`kind-set rules and aliases:\n${(await loadInputs(portable)).flatMap(kindSetRows).map(kindSetLine).join('\n')}\n`);
 	}
 	if (d.cycles.length > 0 || d.untargeted.length > 0 || d.uncaptured.length > 0 || d.unknownPredicates.length > 0 || d.wildcardContainers.length > 0 || d.unenteredForms.length > 0 || d.unreadClaims.length > 0 || d.uncapturedKinds.length > 0)
 		code = 1;

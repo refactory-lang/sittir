@@ -16,18 +16,18 @@ fi
 
 # Discover the grammar crates from their generated readers and printers.
 if (( $# == 0 )); then
-    for file in rust/crates/sittir-*/src/render/node.rs; do
-        grammar=${file#rust/crates/sittir-}
+    for file in rust/crates/semmetree-*/src/render/node.rs; do
+        grammar=${file#rust/crates/semmetree-}
         set -- "$@" "${grammar%%/*}"
     done
 fi
 packages=()
 for grammar in "$@"; do
-    if [[ ! "$grammar" =~ ^[a-z][a-z0-9_]*$ || ! -f "rust/crates/sittir-$grammar/src/render/node.rs" ]]; then
-        echo "Unknown Sittir grammar: $grammar" >&2
+    if [[ ! "$grammar" =~ ^[a-z][a-z0-9_]*$ || ! -f "rust/crates/semmetree-$grammar/src/render/node.rs" ]]; then
+        echo "Unknown Semmetree grammar: $grammar" >&2
         exit 1
     fi
-    packages+=(-p "sittir-$grammar")
+    packages+=(-p "semmetree-$grammar")
 done
 
 # The arena codec is additive. Each module supports both node storages.
@@ -35,7 +35,7 @@ cargo build --locked --target "$target" --profile gate --features arena "${packa
 out=${CARGO_TARGET_DIR:-target}
 mkdir -p "$out/wasm"
 for grammar in "$@"; do
-    module="$out/$target/gate/sittir_$grammar.wasm"
+    module="$out/$target/gate/semmetree_$grammar.wasm"
     node --input-type=module - "$module" <<'JS'
 import { readFileSync } from 'node:fs'
 const file = process.argv[2]
@@ -45,7 +45,7 @@ for (const name of ['_initialize', 'napi_register_wasm_v1', 'emnapi_create_env',
     if (!names.includes(name)) throw Error(`${file} does not export ${name}`)
 }
 const constructor = names.some(name => name.startsWith('__napi_register__create_engine_'))
-    ? 'create_engine' : 'SittirEngine_impl'
+    ? 'create_engine' : 'SemmetreeEngine_impl'
 for (const method of [constructor, 'read', 'render']) {
     if (!names.some(name => name.startsWith(`__napi_register__${method}_`))) {
         throw Error(`${file} does not register ${method}`)

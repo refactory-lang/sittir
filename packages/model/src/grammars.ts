@@ -1,16 +1,16 @@
 export type GrammarName = string;
 
-export const GRAMMAR_ENTRY = 'grammar.sittir.ts';
+export const GRAMMAR_ENTRY = 'grammar.smtree.ts';
 
 export const BINDINGS_MODULE = 'grammar.bindings.ts';
 
-export const GRAMMAR_LAYERS = ['sittir', 'top'] as const;
+export const GRAMMAR_LAYERS = ['semmetree', 'top'] as const;
 
 export const BASE_ENTRY = 'base.ts';
 
 export const BOOTSTRAP_INDENT_UNIT = '    ';
 
-export const GRAMMAR_TSCONFIG = 'tsconfig.grammar-sittir.json';
+export const GRAMMAR_TSCONFIG = 'tsconfig.grammar-smtree.json';
 
 
 export const PORTABLE_BUILD_FILE = 'portable/build.ts';
@@ -57,7 +57,7 @@ export function upstreamPackage(name: GrammarName): string {
 export const UPSTREAM_WASM = 'upstream.wasm';
 
 export function nativeCrateRelDir(name: GrammarName): string {
-	return `rust/crates/sittir-${name}`;
+	return `rust/crates/semmetree-${name}`;
 }
 
 export const NATIVE_LOADER = 'index.cjs';
@@ -79,11 +79,11 @@ export const NODE_ENGINES = '>=26.0.0';
 export const BUN_ENGINES = '>=1.5.0';
 
 export function nativeBinaryName(name: GrammarName): string {
-	return `sittir-${name}`;
+	return `semmetree-${name}`;
 }
 
 export function nativePlatformPackage(name: GrammarName): string {
-	return `sittir-${name}`;
+	return `semmetree-${name}`;
 }
 
 export function nativeBindingRelDir(name: GrammarName): string {

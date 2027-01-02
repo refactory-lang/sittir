@@ -1,9 +1,9 @@
 import { emptyChoicesWithin, withEmptyChoices } from './annotations.ts';
 import { enrichShapeDiagnostics, enrichShapesOf } from './enrich-shapes.ts';
-import type { GrammarJson, SymbolRule } from '@sittir/model/grammar-json';
-import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
-import type { Rule } from '@sittir/model/rule';
-import { FIELD } from '@sittir/model/rule-types'; // @rule-type-consts
+import type { GrammarJson, SymbolRule } from '@semmetree/model/grammar-json';
+import type { GrammarDiagnostic } from '@semmetree/model/diagnostics';
+import type { Rule, TokenRule } from '@semmetree/model/rule';
+import { FIELD, PATTERN, STRING } from '@semmetree/model/rule-types'; // @rule-type-consts
 import { EMPTY_CONFLICT_RESOLUTIONS, sameConflictSet, type ConflictResolutionsInput, type ResolutionSectionInput } from './conflict-resolutions.ts';
 import {
 	enrich,
@@ -18,16 +18,17 @@ import {
 import type { TransformPatchMap } from '../grammar-shapes/path-type.ts';
 import type { ExternalRole } from '../types/ir.ts';
 import { layerRecordOf, mergedRecords, synthesizedOf, withLayerRecord, type LayerFixpoint, type LayerRecord, type LayerRecords, type StageBases } from './layer-record.ts';
-import { zeroWidthNamesOf, withRoleScope } from './primitives/role.ts';
+import { sentinelNamesOf, withRoleScope } from './primitives/role.ts';
 import { ruleCauseOf, withRuleCause, type RuleCauseDeclaration } from './primitives/rule-cause.ts';
 import { isTokenWrapperType } from '../types/runtime-shapes.ts';
-import { type RuntimeRule } from '@sittir/model/runtime-shapes';
+import { type RuntimeRule } from '@semmetree/model/runtime-shapes';
 import { ruleOf, symbolNames } from './rule-patterns.ts';
-import { isRecord, type GrammarRecord } from '@sittir/model/rule-patterns';
+import { isRecord, type GrammarRecord } from '@semmetree/model/rule-patterns';
 import { spellingFieldsOf } from './primitives/spellings.ts';
+import { followedText, looksAround } from '../util/pattern-pieces.ts';
 import { RuleWalker } from './rule-walker.ts';
 import { shownDisplaysOf } from './rule-transforms.ts';
-import type { AnyRule } from '@sittir/model/rule';
+import type { AnyRule } from '@semmetree/model/rule';
 import { baseRulesOf, VERIFIED_TREE_SITTER } from './shared.ts';
 import { enlistWholeCopies, verbCtxOf, type VerbCtx } from './verbs/copy.ts';
 import { appendProvenance, displayFamiliesOf, effectsForOwners, provenanceOf, renameMapOf, rewriteInherited, scopedAlias, splitFromOf, type Effect, type Provenance } from './verbs/effects.ts';
@@ -181,7 +182,7 @@ interface LayerHandle {
 	consumed: boolean;
 }
 
-const LAYER_HANDLE: unique symbol = Symbol.for('sittir.layerHandle') as never;
+const LAYER_HANDLE: unique symbol = Symbol.for('semmetree.layerHandle') as never;
 
 const PENDING_KEYS = ['rules', 'extras', 'conflicts', 'precedences', 'inline', 'supertypes', 'word', 'reserved'] as const;
 
@@ -327,11 +328,14 @@ function layerResult(ctx: LayerCtx, bodies: ReadonlyMap<string, unknown>, lists:
 	});
 }
 
-function enrichFixpoint(result: GrammarResult, ctx: LayerCtx, effects: readonly Effect[], roles: ReadonlyMap<string, ExternalRole>): LayerFixpoint {
+function externalRolesOf(ctx: LayerCtx, roles: ReadonlyMap<string, ExternalRole>): ReadonlyMap<string, ExternalRole> {
+	return new Map([...(ctx.inherited?.records.externalRoles ?? []), ...roles]);
+}
+
+function enrichFixpoint(result: GrammarResult, ctx: LayerCtx, effects: readonly Effect[], externalRoles: ReadonlyMap<string, ExternalRole>): LayerFixpoint {
 	const before = baseRulesOf<unknown>(result) ?? {};
 	const displayFamilies = displayFamiliesOf(effects, shownDisplaysOf(before as Record<string, AnyRule>));
-	const sentinels = zeroWidthNamesOf(new Map([...(ctx.inherited?.records.externalRoles ?? []), ...roles]));
-	const checked = enrich(withEnrichSidecarsOf(result, ctx.base, ctx.wire.liftCopies), { displayFamilies, sentinels }) as unknown as GrammarResult;
+	const checked = enrich(withEnrichSidecarsOf(result, ctx.base, ctx.wire.liftCopies), { displayFamilies, externalRoles }) as unknown as GrammarResult;
 	const after = baseRulesOf<unknown>(checked) ?? {};
 	const changed = [...new Set([...Object.keys(before), ...Object.keys(after)])]
 		.filter((name) => JSON.stringify(before[name]) !== JSON.stringify(after[name]))
@@ -595,7 +599,8 @@ function completeLayer(evaluated: Omit<LayerLists, 'conflicts'>, ctx: LayerCtx, 
 		ctx.inherited === undefined
 			? { splitFrom: provenanceHere.splitFrom, ...(provenanceHere.clones === undefined ? {} : { clones: provenanceHere.clones }), bindingEffects: [] }
 			: withoutDeadSources(appendProvenance(ctx.inherited.projections, provenanceHere), rules, reachable);
-	stampWiredVariants(view, ctx.base, wire.automaticVariants, new Set(wire.elementSupertypes.keys()), copyBaseOf(projections.splitFrom));
+	const externalRoles = externalRolesOf(ctx, roles);
+	stampWiredVariants(view, ctx.base, wire.automaticVariants, new Set(wire.elementSupertypes.keys()), sentinelNamesOf(externalRoles), copyBaseOf(projections.splitFrom));
 	const dead = deadEnrichMints(view.grammar, getEnrichMints(ctx.base), reachable);
 	const blank = nativeRuleFn<() => Rule<'evaluate'>>('blank');
 	const erased = blankedEmptyChoices(rules, dead);
@@ -619,7 +624,7 @@ function completeLayer(evaluated: Omit<LayerLists, 'conflicts'>, ctx: LayerCtx, 
 	const effects = [...(ctx.inherited?.effects ?? []), ...ctx.effects];
 	const result = layerResult(ctx, bodies, lists);
 	let fixpointResult: LayerFixpoint | undefined;
-	const fixpoint = (): LayerFixpoint => (fixpointResult ??= enrichFixpoint(result, ctx, effects, roles));
+	const fixpoint = (): LayerFixpoint => (fixpointResult ??= enrichFixpoint(result, ctx, effects, externalRoles));
 	const generated = ctx.config.generated === true;
 	if (!generated) ctx.diagnostics.push(...fixpoint().diagnostics);
 	const own = ownRecordsOf(wire, { supertypes: [...symbolNamesOf(supertypes)], roles, unmatchedGroups: unmatchedGroupPatterns(rules, baseRules, wire, effects) });
@@ -733,5 +738,16 @@ function definedEntries<V>(entries: Partial<Record<string, V>> | undefined): Rec
 }
 
 function normalizedBodies(bodies: Readonly<Record<string, unknown>> | undefined): Record<string, Rule<'evaluate'>> | undefined {
-	return nonEmpty(Object.fromEntries(Object.entries(bodies ?? {}).map(([name, body]) => [name, ruleOf(body, name)])));
+	return nonEmpty(Object.fromEntries(Object.entries(bodies ?? {}).map(([name, body]) => [name, withFollowing(ruleOf(body, name), name)])));
+}
+
+function withFollowing(rule: Rule<'evaluate'>, name: string): Rule<'evaluate'> {
+	if (isTokenWrapperType(rule.type)) {
+		const token = rule as TokenRule<'evaluate'>;
+		return { ...token, content: withFollowing(token.content, name) };
+	}
+	if (rule.type !== PATTERN || !looksAround(rule.value)) return rule;
+	const followed = followedText(rule.value);
+	if (followed === undefined) throw new Error(`renderAs: '${name}' is written /${rule.value}/; what stands beside a token can only be said by one (?=…) at the end of a fixed text`);
+	return { type: STRING, value: followed.text, followedBy: followed.followedBy };
 }

@@ -1,6 +1,6 @@
 import type { ArgsOf } from './index.ts';
 import type { GrammarTriviaEntry, TriviaItem } from './core-types.ts';
-import type { Admit, NodeMarker, Seat } from './node-surface.ts';
+import type { Admit, NamedWords, NamesFromText, NodeMarker, NoMoreNames, RefuseNames, Seat, SpreadNames } from './node-surface.ts';
 import type { ClearedBy, FlatHint, FlatKeyNames, FlatOf, IntersectionOf, IsBroadNumber, ListViewHint, SlotHintsOf, SlotInput, SlotOptional, SlotRest } from './slot-hints.ts';
 
 declare const DraftMember: unique symbol;
@@ -39,9 +39,25 @@ type TextSeat<F extends (...args: never[]) => unknown> = <const A extends readon
 	...args: A & (F extends (...args: A) => unknown ? unknown : never)
 ) => DraftNodeOf<ReturnType<F>>;
 
+type AfterOneName<Args> = Args extends readonly [string, ...infer None] ? (number extends None['length'] ? (None[number] extends NoMoreNames<infer Words, infer First, infer Rest> ? [Words, First, Rest] : never) : never) : never;
+
+interface NamesSeat<Names extends readonly unknown[], Spread extends readonly unknown[], Words, First, Rest, One, Several> {
+	<A extends Names>(...names: A & RefuseNames<A, First, Rest>): DraftNodeOf<Several>;
+	<A extends Spread>(...names: A & SpreadNames<A> & RefuseNames<A, First, Rest, NamedWords<Words>>): DraftNodeOf<One | Several>;
+	<const W extends string>(text: W extends string ? ([W] extends [Words] ? never : W) : never, ...none: NoMoreNames[]): DraftNodeOf<One>;
+}
+
+type NamesWithDrafts<Names extends readonly unknown[], One> = { [I in keyof Names]: WithDrafts<Names[I]> | DraftNodeOf<One> };
+
 type DraftSeat<F extends (...args: never[]) => unknown> = [ArgsOf<F>] extends [readonly [text: string]]
 	? TextSeat<F>
-	: Seat<Extract<WithDrafts<ArgsOf<F>>, readonly unknown[]>, DraftNodeOf<ReturnType<F>>>;
+	: [AfterOneName<ArgsOf<F>>] extends [never]
+		? Seat<Extract<WithDrafts<ArgsOf<F>>, readonly unknown[]>, DraftNodeOf<ReturnType<F>>>
+		: AfterOneName<ArgsOf<F>> extends [infer Words, infer First, infer Rest]
+			? F extends { (...names: infer Names extends readonly unknown[]): infer Several; (...spread: any): any; (text: any, ...none: any): infer One }
+				? NamesSeat<NamesWithDrafts<Names, One>, NamesFromText<WithDrafts<Names[number]> | DraftNodeOf<One>, Names['length']>, Words, First, Rest, One, Several>
+				: never
+			: never;
 
 /**
  * A builder namespace as a callback's `build` offers it: the same builders at the same paths, each taking what it takes

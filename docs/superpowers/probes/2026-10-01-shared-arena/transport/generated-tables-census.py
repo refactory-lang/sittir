@@ -65,7 +65,7 @@ def fn_arms(lines, name):
 rows = {}
 for g in GRAMMARS:
     src = os.path.join(ROOT, 'packages', g, 'src')
-    crate = os.path.join(ROOT, 'rust', 'crates', f'sittir-{g}')
+    crate = os.path.join(ROOT, 'rust', 'crates', f'semmetree-{g}')
     r = rows.setdefault(g, {})
     wrap = read(os.path.join(src, 'wrap.ts'))
     wl = wrap.split('\n')
@@ -121,8 +121,8 @@ for g in GRAMMARS:
                          f"({100 * tc['napi_lines'] / tc['lines']:.1f} %), render fns {tc['render_lines']}")
     fixtures = os.path.join(crate, 'test-fixtures.json')
     r['test-fixtures.json'] = f'{len(json.loads(read(fixtures)))} fixtures, {count_lines(fixtures)} lines'
-    sittir = os.path.join(ROOT, 'packages', g, '.sittir')
-    r['render-bodies.json / resolutions.json lines'] = f"{count_lines(os.path.join(sittir, 'render-bodies.json'))} / {count_lines(os.path.join(sittir, 'resolutions.json'))}"
+    semmetree = os.path.join(ROOT, 'packages', g, '.smtree')
+    r['render-bodies.json / resolutions.json lines'] = f"{count_lines(os.path.join(semmetree, 'render-bodies.json'))} / {count_lines(os.path.join(semmetree, 'resolutions.json'))}"
     r['JS-only surface lines (types, is, ir, factories, glue)'] = sum(count_lines(os.path.join(src, f)) for f in JS_ONLY if os.path.exists(os.path.join(src, f)))
 
 keys = list(rows[GRAMMARS[0]])

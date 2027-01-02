@@ -1,13 +1,12 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { allGrammars, grammarPackage, sittirDirOf } from '../../../grammars.ts';
+import { allGrammars, grammarPackage, semmetreeDirOf } from '../../../grammars.ts';
 import { compileGrammar } from '../../compile.ts';
 import { loadGeneratedIdTables } from '../../generated-metadata.ts';
-import { anchoredLeafRegex, literalPrefixOf } from '../leaf-pattern.ts';
-import { backtracksExponentially } from '../pattern-ambiguity.ts';
+import { anchoredLeafRegex } from '../leaf-pattern.ts';
 import { acceptsSomeEndingWith, acceptsSomeStartingWith, admitsInside, armsThrough, breaksStandAlone, carriageReturnsOf, dfaAccepts, endsWithLineBreak, includesNonEmpty, leadingChars, lineBreaksOf, opensLineEnd, patternDfa, patternsMeet, requiresNonSpace, shortestEndings, uniqueShortestAccepted } from '../pattern-automaton.ts';
-import { CharSet, shortestAccepted, type PatternDfa } from '@sittir/model/pattern-automaton';
+import { CharSet, shortestAccepted, type PatternDfa } from '@semmetree/model/pattern-automaton';
 import { lineTerminated, lineTerminatedKinds, triviaKinds } from '../trivia.ts';
 import { storageNodeOf } from '../node-map.ts';
 
@@ -40,7 +39,7 @@ function patternsIn(root: unknown, found: Set<string>): void {
 
 async function grammarPatterns(grammar: string): Promise<Set<string>> {
 	const found = new Set<string>();
-	patternsIn(JSON.parse(readFileSync(join(sittirDirOf(grammarPackage(grammar)), 'src', 'grammar.json'), 'utf8')).rules, found);
+	patternsIn(JSON.parse(readFileSync(join(semmetreeDirOf(grammarPackage(grammar)), 'src', 'grammar.json'), 'utf8')).rules, found);
 	const nodeMap = await nodeMapOf(grammar);
 	for (const node of nodeMap.nodes.values()) patternsIn(nodeMap.normalizedRules[storageNodeOf(node).kind], found);
 	return found;
@@ -346,18 +345,5 @@ describe('uniqueShortestAccepted', () => {
 
 	it('reads nothing when two strings share the shortest length', () => {
 		for (const pattern of ['[\\r\\n]+', 'a|b', '\\s+', '.']) expect(uniqueShortestAccepted(dfa(pattern)), pattern).toBeUndefined();
-	});
-});
-
-describe('an end anchor inside a pattern', () => {
-	const pattern = '^///([^/]|$)';
-
-	it('leaves the literal text before it readable', () => {
-		expect(literalPrefixOf(pattern)).toBe('///');
-	});
-
-	it('is still a pattern no automaton is built for, and no backtracking answer is given for', () => {
-		expect(patternDfa(pattern)).toBeUndefined();
-		expect(backtracksExponentially('(a|$)b')).toBeUndefined();
 	});
 });

@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import { assemblePredicted, predictedRawGrammarOf } from '../../__tests__/helpers/linked.ts';
 import { collectGeneratedKindEntries } from '../../dsl/symbol-table.ts';
-import { NO_JOINS } from '@sittir/model/join-seams';
+import { NO_JOINS } from '@semmetree/model/join-seams';
 import { EmitHaltedError } from '../../types/diagnostics.ts';
-import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
+import type { GrammarDiagnostic } from '@semmetree/model/diagnostics';
 import { ADJACENT, duplicateSlots, seam, withJoinArm } from '../render-body.ts';
-import { concat, gate, slot } from '@sittir/model/render-body';
-import { type Body, type IfArm } from '@sittir/model/render-body';
+import { concat, gate, slot } from '@semmetree/model/render-body';
+import { type Body, type IfArm } from '@semmetree/model/render-body';
 import { flatSlotBody, runTemplateEmitter } from '../templates.ts';
 import { flatSlotOrder, type PartitionTree } from '../../compiler/model/choice-partition.ts';
 import { storageKindOfValue, type NodeOrTerminal } from '../../compiler/model/node-map.ts';

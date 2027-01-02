@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 import { coordinateOf } from '../../common/src/node-data.ts';
 import regex from '../src/index.ts';
 

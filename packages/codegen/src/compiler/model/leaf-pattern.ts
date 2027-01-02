@@ -1,28 +1,8 @@
 import { asciiJson, isAscii } from '../../util/generated-source.ts';
 import { compileAnchoredPattern } from '../../types/runtime-shapes.ts';
 import { pieces } from '../../util/pattern-pieces.ts';
-import { parsePattern, type PatternNode } from './pattern-automaton.ts';
 
 const LITERAL_IN_CLASS = '+.*?(){}|$/"';
-
-const soleCharacter = (node: PatternNode): string | undefined => {
-	if (node.type !== 'set' || node.set.ranges.length !== 1) return undefined;
-	const [low, high] = node.set.ranges[0]!;
-	return low === high ? String.fromCodePoint(low) : undefined;
-};
-
-export function literalPrefixOf(pattern: string): string {
-	const root = parsePattern(pattern.startsWith('^') ? pattern.slice(1) : pattern);
-	if (root === undefined) return '';
-	let prefix = '';
-	for (const item of root.type === 'seq' ? root.items : [root]) {
-		const character = soleCharacter(item.type === 'repeat' && item.min > 0 ? item.item : item);
-		if (character === undefined) return prefix;
-		prefix += character;
-		if (item.type === 'repeat') return prefix;
-	}
-	return prefix;
-}
 
 export function stripUselessEscapes(pattern: string): string {
 	let out = '';

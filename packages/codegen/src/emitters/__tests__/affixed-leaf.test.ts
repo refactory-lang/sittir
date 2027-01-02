@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { withGeneratedIdTablesNode } from '../../__tests__/helpers/node-map-fixtures.ts';
 import { AssembledLexedPattern } from '../../compiler/model/node-map.ts';
-import type { RenderRule } from '@sittir/model/rule';
-import { PATTERN, SEQ, STRING } from '@sittir/model/rule-types';
+import type { RenderRule } from '@semmetree/model/rule';
+import { PATTERN, SEQ, STRING } from '@semmetree/model/rule-types';
 import { isAffixedLeaf } from '../../compiler/model/bare-text.ts';
 
 const bracketed = (extra: { readonly fieldName?: string }): RenderRule => ({

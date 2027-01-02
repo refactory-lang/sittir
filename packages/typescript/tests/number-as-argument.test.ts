@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
-import { sharedEngine } from '@sittir/common/testing';
+import { createEngine } from '@semmetree/common';
+import { sharedEngine } from '@semmetree/common/testing';
 import typescript from '../src/index.ts';
 
 describe.each(['object', 'arena'] as const)('a number where an expression goes, %s storage', async (nodeStorage) => {

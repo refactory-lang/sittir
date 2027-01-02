@@ -10,10 +10,10 @@ import { conflictRecords } from './diagnostics/conflicts.ts';
 import { dynamicPrecedenceRecords } from './diagnostics/dynamic-precedence.ts';
 import { placementRecords } from './diagnostics/placement.ts';
 import { CompilePhaseFailed, type AssembledDiagnosis, expectationsInEitherSpelling, collectGrammarDiagnosticsForGrammar, evaluateRecords, GrammarDiagnosticError, SURFACED_COMPILER_CODES } from './diagnostics/grammar-diagnostics.ts';
-import { blockedRecords } from '@sittir/model/grammar-diagnostics';
+import { blockedRecords } from '@semmetree/model/grammar-diagnostics';
 import type { SlotGroupingDiagnostic } from './diagnostics/slot-grouping.ts';
 import { DiagnosticSink, EmitHaltedError } from '../types/diagnostics.ts';
-import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
+import type { GrammarDiagnostic } from '@semmetree/model/diagnostics';
 import type { RawGrammar, LinkedGrammar, NormalizedGrammar } from './types.ts';
 import { collectGeneratedKindEntries, orderKindEntries, predictedIdTablesOf, type GeneratedIdTables } from '../dsl/symbol-table.ts';
 import { diagnoseEvaluationStages, type StageDiagnoses } from './stage.ts';
@@ -75,6 +75,15 @@ export async function compileGrammar(cfg: CompileGrammarConfig): Promise<Compila
 		stages,
 		diagnosticRecords
 	};
+}
+
+export function withOwnModel(compilation: Compilation): Compilation {
+	const { grammar, evaluated, generatedIdTables } = compilation;
+	const collected = collectGrammarDiagnosticsForGrammar({ rawGrammar: evaluated, generatedIdTables });
+	const { raw, linked, normalized, nodeMap, compilerDiagnostics, slotGroupingDiagnostics } = collected;
+	if (compilation.nodeMap.unbound === true) nodeMap.unbound = true;
+	completeNodeMap(collected, grammar);
+	return { ...compilation, raw, linked, normalized, nodeMap, diagnostics: compilerDiagnostics, slotGroupingDiagnostics };
 }
 
 export function completeNodeMap({ raw, linked, nodeMap }: ReturnType<typeof collectGrammarDiagnosticsForGrammar>, grammar: string): void {

@@ -1,5 +1,5 @@
 {
-	"name": "@sittir/go",
+	"name": "@semmetree/go",
 	"version": "0.1.0",
 	"description": "Typed Go IR builder — node kinds from the tree-sitter-go grammar",
 	"keywords": [
@@ -45,16 +45,16 @@
 		"test": "vitest run",
 		"test:coverage": "vitest run --coverage",
 		"type-check": "tsrs --noEmit",
-		"type-check:grammar": "tsrs -p tsconfig.grammar-sittir.json"
+		"type-check:grammar": "tsrs -p tsconfig.grammar-smtree.json"
 	},
 	"dependencies": {
-		"@sittir/types": "workspace:*",
-		"@sittir/common": "workspace:*"
+		"@semmetree/types": "workspace:*",
+		"@semmetree/common": "workspace:*"
 	},
 	"devDependencies": {
-		"@sittir/model": "workspace:*",
+		"@semmetree/model": "workspace:*",
 		"@types/node": "^25.6.0",
 		"tree-sitter-go": "^0.25.0"
 	},
-	"//native": "Native artifacts are grammar-local implementation details for @sittir/go, built from rust/crates/sittir-go: native/ holds the loader and its typings, and each platform's binary ships in its own sittir-go-<platform> package with the engine and std it links."
+	"//native": "Native artifacts are grammar-local implementation details for @semmetree/go, built from rust/crates/semmetree-go: native/ holds the loader and its typings, and each platform's binary ships in its own semmetree-go-<platform> package with the engine and std it links."
 }

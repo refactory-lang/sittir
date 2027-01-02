@@ -13,20 +13,20 @@ test('runtime bundles preserve relative paths and reject a changed runtime or co
 		const destination = join(directory, 'restored');
 		const stamp = { commit: 'revision', platform: 'linux', arch: 'x64', node: 'pinned', rust: 'pinned' };
 		mkdirSync(join(root, 'packages/regex/native'), { recursive: true });
-		mkdirSync(join(root, 'node_modules/.cache/sittir/native-build'), { recursive: true });
+		mkdirSync(join(root, 'node_modules/.cache/semmetree/native-build'), { recursive: true });
 		writeFileSync(join(root, 'packages/regex/native/addon.node'), 'binary');
-		writeFileSync(join(root, 'node_modules/.cache/sittir/native-build/stamp.json'), 'stamp');
+		writeFileSync(join(root, 'node_modules/.cache/semmetree/native-build/stamp.json'), 'stamp');
 		pack({
 			root,
 			directory: output,
 			label: 'native-regex',
-			paths: ['packages/regex/native', 'node_modules/.cache/sittir/native-build'],
+			paths: ['packages/regex/native', 'node_modules/.cache/semmetree/native-build'],
 			stamp
 		});
 		restore({ root: destination, directory: output, required: ['native-regex'], stamp });
 		assert.equal(readFileSync(join(destination, 'packages/regex/native/addon.node'), 'utf8'), 'binary');
 		assert.equal(
-			readFileSync(join(destination, 'node_modules/.cache/sittir/native-build/stamp.json'), 'utf8'),
+			readFileSync(join(destination, 'node_modules/.cache/semmetree/native-build/stamp.json'), 'utf8'),
 			'stamp'
 		);
 		assert.throws(

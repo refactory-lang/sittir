@@ -1,5 +1,5 @@
-import type { FunctionItem, Identifier } from '@sittir/rust';
-import type { SourceFileTree } from '../src/wrap.ts';
+import type { FunctionItem, Identifier } from '@semmetree/rust';
+import type { SourceFileTree } from '../src/records/views.ts';
 
 declare const built: FunctionItem;
 declare const leaf: Identifier;

@@ -5,8 +5,8 @@
 import { describe, it, expect } from 'vitest';
 import type { LineComment } from '../src/types.js';
 import rust from '../src/index.ts';
-import { createEngine } from '@sittir/common';
-import { isCoordinate, sideOf } from '@sittir/common/utils';
+import { createEngine } from '@semmetree/common';
+import { isCoordinate, sideOf } from '@semmetree/common/utils';
 
 const rs = await createEngine(rust, { nodeStorage: 'object' });
 const rsNative = (await rust.load()).createNative({ nodeStorage: 'object' });

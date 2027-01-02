@@ -8,7 +8,7 @@ This spec defines:
 - every verb, both existing and new;
 - the copy primitive, `narrow` and the `lead` helper.
 
-It replaces three things: the `bindings({ hash, patches, renames, leads, splits })` record, `bindGrammar`, and `sittirGrammar`.
+It replaces three things: the `bindings({ hash, patches, renames, leads, splits })` record, `bindGrammar`, and `semmetreeGrammar`.
 
 The rewrite is staged in `docs/superpowers/plans/2026-10-15-authoring-dsl-rewrite.md`. Its first stage reshapes every layer and must be byte-identical to the 2b head, except that three provenance keys leave `grammar.json`.
 
@@ -17,7 +17,7 @@ Status: built, except three parts: renames that reach the parser (§ 2.4, § 3.3
 ## Rulings
 
 Maintainer, 2026-10-15:
-- **Layers.** Every layer is `grammar(enrich(base), wire(config))`, with tree-sitter's stock `grammar`, in the same shape at every layer. No sittir function shadows `grammar`. grammar.bindings.ts extends grammar.sittir.ts: `grammar(enrich(sittir), wire({ … }))`.
+- **Layers.** Every layer is `grammar(enrich(base), wire(config))`, with tree-sitter's stock `grammar`, in the same shape at every layer. No semmetree function shadows `grammar`. grammar.bindings.ts extends grammar.smtree.ts: `grammar(enrich(semmetree), wire({ … }))`.
 - **Two levels.**
   - One declarative section per layer, keyed kind → path → entry. It replaces `patches:` and the bindings record's patches, leads and splits.
   - The verbs sit underneath, and the section lowers to the same verb applications.
@@ -48,7 +48,7 @@ Carried forward unchanged:
 - A visible copy that options address needs a name of its own. Aliased back, it gives its kind a second site, and the render options refuse an address that names two sites.
 - A shared visible kind is narrowed in place rather than copied when every site may change.
 - A literal split's literal must lex as a keyword at its position.
-- Kinds sittir synthesizes from structure are minted by enrich, and `variant()` supplies their names.
+- Kinds semmetree synthesizes from structure are minted by enrich, and `variant()` supplies their names.
 - Registered variant families survive field authoring.
 - The enrich fixpoint check is strict and carries enrich's three sidecars.
 - Pipeline functions take `(target, ctx)`.
@@ -72,17 +72,17 @@ User, 2026-11-12 (question box):
 | layer | file | form |
 | --- | --- | --- |
 | 0, upstream | `node_modules/tree-sitter-<lang>/grammar.js` | re-exported by `packages/<lang>/base.ts` |
-| 1, authored | `packages/<lang>/grammar.sittir.ts` | `export default grammar(enrich(base), wire({ … }))` |
-| 2, generated | `packages/<lang>/grammar.bindings.ts` | `export default grammar(enrich(sittir), wire({ edits }))` |
-| entry | `packages/<lang>/.sittir/grammar.js` | `export { default } from '../grammar.bindings.ts'` |
+| 1, authored | `packages/<lang>/grammar.smtree.ts` | `export default grammar(enrich(base), wire({ … }))` |
+| 2, generated | `packages/<lang>/grammar.bindings.ts` | `export default grammar(enrich(semmetree), wire({ edits }))` |
+| entry | `packages/<lang>/.smtree/grammar.js` | `export { default } from '../grammar.bindings.ts'` |
 
-- **`grammar` is the runtime's own function.** That is tree-sitter's under the CLI and sittir's `grammarFn` under `evaluate()`; each runtime installs it as a global, and layer files call the global.
+- **`grammar` is the runtime's own function.** That is tree-sitter's under the CLI and semmetree's `grammarFn` under `evaluate()`; each runtime installs it as a global, and layer files call the global.
   - `authoring-globals.d.ts` declares its type, generic over the base.
   - TypeScript infers `wire`'s base type from the call's contextual return type, so `wire(config)` is checked against the base. A `$.name` that the base lacks is a type error, as a reduced type probe confirmed, and so is an `edits` path that a base kind lacks (§2.1).
 - **`enrich(base)` is the base half, and `wire(config)` is the options half.** Neither sees the other when it is called; §1.2 says where they meet.
 - **`name`** defaults to the base's. `wire` sets `options.name` when it completes the layer, before the runtime reads it.
-- **Imports run upward.** Each layer imports the one below it, so grammar.sittir.ts no longer imports grammar.bindings.ts.
-- **`.sittir/grammar.js` re-exports the top layer.** That is grammar.bindings.ts where the package has one, and grammar.sittir.ts otherwise.
+- **Imports run upward.** Each layer imports the one below it, so grammar.smtree.ts no longer imports grammar.bindings.ts.
+- **`.smtree/grammar.js` re-exports the top layer.** That is grammar.bindings.ts where the package has one, and grammar.smtree.ts otherwise.
   - One function, `topLayerPath`, names the top layer.
   - Both the transpiler that writes this file and every consumer that evaluates the full grammar use it.
 - **Every layer file uses erasable syntax only,** and so does every module it imports, because Node strips the types when tree-sitter's CLI loads them. A generated layer holds imports, the `hash` and `renames` constants, and data.
@@ -96,7 +96,7 @@ The runtime's `grammar(base, options)` reads in this order (tree-sitter 0.27.1's
 4. each rule callback, given the base's rule of that name;
 5. `reserved`, `extras`, `word`, `conflicts`, `inline`, `supertypes` and `precedences`, each given the base's list.
 
-Sittir's `grammarFn` must read in the same order. Today it reads the base's rules before it calls the externals callback; that changes.
+Semmetree's `grammarFn` must read in the same order. Today it reads the base's rules before it calls the externals callback; that changes.
 
 The externals callback is therefore the one point where a layer sees its base before the runtime fixes the rule names, and a rule the layer creates must be a key of `options.rules` by then. The layer uses that point:
 - **`enrich(base)` returns a pending base.**
@@ -123,7 +123,7 @@ The two halves share only that handle. No state is ambient: two layers evaluated
 The layer pass runs five steps. They are the same at every depth and in both runtimes.
 
 1. **Intake.**
-   - Over an upstream base, which carries no layer record, enrich runs with the config's enrich inputs: `groups:` bodies, authored extras, and the field sites that `edits` names. This is today's sittir layer.
+   - Over an upstream base, which carries no layer record, enrich runs with the config's enrich inputs: `groups:` bodies, authored extras, and the field sites that `edits` names. This is today's semmetree layer.
    - Before that enrich, a `rules:` entry that reauthors a token rule refines upstream's token: its callback runs on upstream's body, and enrich runs over the refined body. Wire then passes the refined rule through with its declared cause. Every other `rules:` entry runs at evaluation (step 3), on the enriched base.
    - Over a completed layer, the layer takes the enrichment that its base's completion checked (step 5) and does not enrich again.
    - Over a completed layer, the config's enrich inputs reach no enrich. A rule that one of them would have changed is reported by this layer's own check.
@@ -167,16 +167,16 @@ The layer pass runs five steps. They are the same at every depth and in both run
 
 ### 1.4 Both runtimes see every edit
 
-Tree-sitter's CLI serializes the default export of `.sittir/grammar.js` into `grammar.json`, and that file is the ground truth for what the parser sees. Sittir's `evaluate()` reads the same object.
+Tree-sitter's CLI serializes the default export of `.smtree/grammar.js` into `grammar.json`, and that file is the ground truth for what the parser sees. Semmetree's `evaluate()` reads the same object.
 
-**The rule.** Every step that changes a rule runs in the layer pass, inside wire's externals callback, and reaches the runtime only through the callbacks. The runtime's `grammar()` only interprets: tree-sitter normalizes and records, and sittir's `grammarFn` records.
+**The rule.** Every step that changes a rule runs in the layer pass, inside wire's externals callback, and reaches the runtime only through the callbacks. The runtime's `grammar()` only interprets: tree-sitter normalizes and records, and semmetree's `grammarFn` records.
 
 Today the rule is broken in four places:
-- **`sittirGrammar` completes each layer after `grammar()` returns.**
+- **`semmetreeGrammar` completes each layer after `grammar()` returns.**
   - It writes the conflict sets, blanks dead mints and stamps variants on the runtime's result object, which tree-sitter then serializes.
   - The stock shape has no step after `grammar()`, so these steps move into the pass.
 - **`bindGrammar` runs after `grammar()`.**
-  - Its splits and leads do reach `grammar.json`, because `sittirGrammar` returns the rewritten object. But they skip tree-sitter's normalization and the checks `grammar()` makes of the rule lists.
+  - Its splits and leads do reach `grammar.json`, because `semmetreeGrammar` returns the rewritten object. But they skip tree-sitter's normalization and the checks `grammar()` makes of the rule lists.
   - It also writes `splitFrom`, `leadFrom` and `bindingEffects` as enumerable keys, which tree-sitter serializes.
   - The pass moves the edits before the runtime, and the records move into the layer record, out of `grammar.json`.
 - **`evaluate()` keeps its own copies of four wire passes:**
@@ -193,7 +193,7 @@ Compile-time passes after `evaluate()`, from link onward, must not mint a kind t
 ### 1.5 Evaluating up to a layer
 
 To evaluate up to layer N, load layer N's module.
-- Sittir's `evaluate()` imports it.
+- Semmetree's `evaluate()` imports it.
 - A tree-sitter CLI run that needs a lower layer gets a scratch `grammar.js` that re-exports that layer. The source parser already works this way.
 
 The consumers that need a lower layer select its module:
@@ -202,7 +202,7 @@ The consumers that need a lower layer select its module:
 - the unbound source parser;
 - `compile` with `unbound`.
 
-`SITTIR_UNBOUND`, `UNBOUND_ENV` and evaluate's `?unbound` re-import go.
+`SMTREE_UNBOUND`, `UNBOUND_ENV` and evaluate's `?unbound` re-import go.
 
 Both evaluations share layer 1's module instance, so **no layer mutates its base**. Verbs build new rule objects, and the layer record is copied, never edited in place.
 
@@ -212,14 +212,14 @@ Today, facts cross from one layer to the next by five routes:
 - enrich's three sidecars, re-attached by `withEnrichSidecarsOf`;
 - non-enumerable keys that `completeLayer` copies from the previous grammar: dead mints, text tokens and derivation records;
 - evaluate's inherit helpers (`inheritedRecord`, `inheritedMap`, `inheritedPatchSites`), which merge groups, refine forms, render-as, visible externals, options, rule causes, patch sites and the expectations;
-- `sittirGrammar` merging the bindings layer's lift names into the sittir layer's wire context, so that derivation records see them;
+- `semmetreeGrammar` merging the bindings layer's lift names into the semmetree layer's wire context, so that derivation records see them;
 - enumerable provenance keys: `bindGrammar` writes `splitFrom`, `leadFrom` and `bindingEffects`, and `renameGrammar` writes `renamedFrom`.
 
 Instead, a completed layer's result carries one non-enumerable **layer record**. Its schema, `LayerRecord`, is the single list of what crosses layers.
 
 **Where it rides.**
 - The runtime's result is a fresh object, and nothing runs after the runtime builds it.
-- Both runtimes keep a rule callback's return value by identity: tree-sitter's `normalize` and sittir's `ruleOf` return a rule object unchanged.
+- Both runtimes keep a rule callback's return value by identity: tree-sitter's `normalize` and semmetree's `ruleOf` return a rule object unchanged.
 - So the layer's callback for its start rule, the grammar's first rule, returns a fresh copy of that rule's body that carries the record under a symbol key. `layerRecordOf(result)` reads it there.
 - JSON serialization skips symbol keys, so `grammar.json` never sees the record. An upstream grammar has none.
 - **The pass owns the start rule's callback.**
@@ -229,7 +229,7 @@ Instead, a completed layer's result carries one non-enumerable **layer record**.
 
 | field | contents | across layers |
 | --- | --- | --- |
-| `depth` | 1 for grammar.sittir.ts, one more per layer above | — |
+| `depth` | 1 for grammar.smtree.ts, one more per layer above | — |
 | `upstream` | the layer-0 grammar | kept from layer 1; derivation records stay keyed to it |
 | `enrichment` | enrich's checked run over this layer's result (§1.3, step 5), with its three sidecars: rule origins, whitespace and automatic variants | the layer above takes it as its base |
 | `resolutions` | the conflict resolutions file | from layer 1; each layer applies its own section (§6) |
@@ -239,7 +239,7 @@ Instead, a completed layer's result carries one non-enumerable **layer record**.
 | `records` | options and `_labels`, groups, render-as, visible externals, reparse hosts, refine forms, rule causes and undeclared rules, patch sites, external roles, the expectations, contexts, stages, protected rule names, whitespace collisions, body-pattern zero matches | inherited entries are rewritten (§1.7), then a layer's own entry wins |
 
 - `splitFrom`, `leadFrom`, `renamedFrom` and `bindingEffects` become projections of `effects` (§1.7). The evaluated grammar still exposes them under those names, so their readers do not change. `grammar.json` no longer carries them.
-- Sittir's `grammarFn` becomes the exact counterpart of `dsl.js`'s `grammar()`, over evaluate's rule types. It stops draining the wire context and merging inherited metadata. `importAndExtractGrammar` reads the record.
+- Semmetree's `grammarFn` becomes the exact counterpart of `dsl.js`'s `grammar()`, over evaluate's rule types. It stops draining the wire context and merging inherited metadata. `importAndExtractGrammar` reads the record.
 
 ### 1.7 Effects: edits follow into inherited records
 
@@ -347,13 +347,13 @@ Inside a `rules:` callback or a replacing function:
 ```ts
 // Generated from bindings.scm and the vocabulary by `pnpm exec tsx packages/cli/src/cli.ts tool bindings-inventory --write`. Do not edit.
 /// <reference path="../codegen/src/dsl/authoring-globals.d.ts" />
-import sittir from './grammar.sittir.ts';
+import semmetree from './grammar.smtree.ts';
 import { enrich, field, lead, match, rename, wire } from '../codegen/src/dsl/dsl-authoring.ts';
 
 export const hash = '…';
 
 export default grammar(
-	enrich(sittir),
+	enrich(semmetree),
 	wire({
 		edits: {
 			function_item: { '.': rename('function_declaration') },
@@ -369,13 +369,13 @@ export default grammar(
 
 - **The staleness hash** is the named export `hash`. `assertBindingsFresh` reads it from there, never from the grammar config.
   - `compile` checks freshness before it evaluates the top layer. A stale layer then reports the regenerate command, not a missing site.
-  - The hash covers bindings.scm and the vocabulary, not grammar.sittir.ts. A layer-1 change that moves a site is caught when the layer evaluates (`edit-site-missing`, and the alias check in §3.2) and by the regeneration drift check.
+  - The hash covers bindings.scm and the vocabulary, not grammar.smtree.ts. A layer-1 change that moves a site is caught when the layer evaluates (`edit-site-missing`, and the alias check in §3.2) and by the regeneration drift check.
 - **The derived kind renames are `rename` entries** (§3.3): each kind the bindings claim takes its bound name in the parser, as field names do ("Kind renames reach the parser", 2026-11-20). The layer exports no `renames` map. Not built: the generated layers still export `renames`, and rust's parser still says `function_item`; the rule-library plan changes it.
   - A rename the derivation refuses is reported by the inventory with its reason: a merge (onto an existing kind, or one another rename already gives), the start rule, a `factoryInline` kind, or a change of hiddenness.
-  - A variant the bindings claim takes its claim's name. A kind they don't claim keeps its base name, except a variant of a renamed kind, which follows its parent (§3.3).
+  - A variant the bindings claim takes its claim's name. A kind they don't claim keeps its base name, except a variant of a renamed kind, which follows its parent (§3.3). Kinds of different shape on one path are no merge: each keeps its rule, and its name says its form (bindings spec, §4.5).
 - **Paths are derived against layer 1's result.** The inventory derives every path there, and the existence and alias checks run when the layer evaluates, as today.
 - **The printer prints entries, never a record.**
-- **Splits stay off until the wiring plan's contextual-alias stage turns them on.** Until then the generator computes and reports split entries but does not print them. Today this switch is grammar.sittir.ts passing `splits: []`.
+- **Splits stay off until the wiring plan's contextual-alias stage turns them on.** Until then the generator computes and reports split entries but does not print them. Today this switch is grammar.smtree.ts passing `splits: []`.
 - **One implementation of the field edit.** The deriver finds each field edit's site directly and writes the entry. `fieldRenameGrammar` and `fieldWrapGrammar` go: they apply the same edit a second way only so that the deriver can diff the two grammars.
 
 ## 3. The verbs
@@ -459,7 +459,7 @@ It is refused with `rename-invalid` when:
 - the rename flips hiddenness;
 - the grammar already has the target name, the target of a carried variant name included. That makes it a merge, which an `alias` to the existing display declares (§3.2).
 - the layer is the first. The first layer records no provenance, so a rename there could not give `renamedFrom`, and the conflict derivation would read its sources in first-layer names. The first grammar that needs a first-layer rename designs the mapping from first-layer names to upstream names.
-- the source is a `factoryInline` kind. `factoryInline` is metadata only sittir reads, and a rename does not rewrite it.
+- the source is a `factoryInline` kind. `factoryInline` is metadata only semmetree reads, and a rename does not rewrite it.
 
 The generated grammar bindings use it: each derived kind rename (§2.4) is a `rename` entry, so a kind has its converged name in the parser as well as in the node model (the maintainer, 2026-11-20: "Kind renames reach the parser", replacing the ruling that low-level kind names stay upstream's).
 
@@ -470,7 +470,7 @@ The generated grammar bindings use it: each derived kind rename (§2.4) is a `re
   - A `reauthored` rule declares at least one cause. One that declares none is refused, is never witness-verified, and counts toward the hand-written rule ratchet.
   - A rule with two or more causes lists each with its own witnesses, and each cause is judged on its own. A rule is witness-verified when every one of its causes is a witnessed cause.
   - The witnessed causes take witness arrays. `accepts-invalid-syntax` and `ruled-narrowing` make the same claim: upstream derives each witness form and the authored rule does not. An `accepts-invalid-syntax` witness cites the production that excludes the form. A form the compiler admits only behind an unstable feature (rustc's E0658) is valid syntax, as the builder exclusions hold it, and is never such a witness (the user, 2026-12-21: "Nightly stays valid"). A `ruled-narrowing` witness states, in words, the maintainer ruling's constraint that excludes it, never a PR, spec or task number.
-  - `rejects-valid-syntax` and `misreads-valid-syntax` claim that upstream's parser refuses valid source, or reads it as another tree. The gate parses each `rejects-valid-syntax` witness's text with upstream's own parser, `.sittir/upstream.wasm`, and the witness holds when that parse has an error (the user, 2026-12-15). Upstream's rules may still derive the witness form: tree-sitter decides which keywords a word may be, which reserved set applies and which precedence wins by parse state, which a derivation from the rules cannot see, so the parse is the check. A misread's form may likewise be one upstream derives, where precedence alone picks the other tree. A misread witness names `read`, the kind upstream reads it as. Where both readings nest one kind in itself, as python's `a ^ b & c` does, it names `nodeText` instead: the text of a node of its `kind` that the grammar's own parser has and upstream's has not, which stands at one place in the witness's text. It gives one of the two, never both.
+  - `rejects-valid-syntax` and `misreads-valid-syntax` claim that upstream's parser refuses valid source, or reads it as another tree. The gate parses each `rejects-valid-syntax` witness's text with upstream's own parser, `.smtree/upstream.wasm`, and the witness holds when that parse has an error (the user, 2026-12-15). Upstream's rules may still derive the witness form: tree-sitter decides which keywords a word may be, which reserved set applies and which precedence wins by parse state, which a derivation from the rules cannot see, so the parse is the check. A misread's form may likewise be one upstream derives, where precedence alone picks the other tree. A misread witness names `read`, the kind upstream reads it as. Where both readings nest one kind in itself, as python's `a ^ b & c` does, it names `nodeText` instead: the text of a node of its `kind` that the grammar's own parser has and upstream's has not, which stands at one place in the witness's text. It gives one of the two, never both.
   - `useless-in-parser` marks an upstream arm that conflict resolution never lets the parser reduce, which is bison's name for such a rule (the user, 2026-12-13). Its witness is `{ text, form, kind, read }`: upstream derives `form` for `text` through the arm, and the parser yields `read` for that text, never `kind`. It is the cause by which a rule drops such an arm, since no parse holds the arm for another cause's witness to show.
   - A `reserved` set declares its cause as a rule does: `reserved: { global: reauthored('accepts-invalid-syntax', witnesses, ($) => [...]) }`. A set with no cause is refused as a rule with none is. A set's cause is `accepts-invalid-syntax` or `ruled-narrowing`, and its witnesses face the same judge: upstream derives the form, the authored set refuses it. The judge follows tree-sitter's scope for a set: it covers the words written inside its own rule, and a symbol's body is judged under `global`.
   - **Known limit of a witnessed cause.** Witnesses prove the cause: each form they cite is one upstream derives and the rule does not, or the reverse. They do not prove the body changes nothing else. A rule reauthored for one witnessed cause verifies as clean even when its body, or an `edits:` entry applied to the redefinition, also makes an unrelated change, such as narrowing another slot no witness covers. Only the regrouping proof checks that nothing else changed, and it judges `alias-shape` alone. A reviewer checks a witnessed reauthoring's diff against upstream's rule for changes its cause does not explain.
@@ -730,7 +730,7 @@ The `leadFrom` and `bindingEffects` projections read the same effects (§1.7). `
 | 5 | Lead facts are stamped | §5.2 facts: the copy effects, with the lead entry as their origin; `leadFrom` is a projection |
 | 6 | Split facts and carried options | §4.1 and §1.7: the form-of fact, options by origin, lists, `variantOf` |
 | 7 | Bound resolutions keyed by hash | §6: per-layer sections through the `conflicts` callback; the first stage keeps the hash input equal, and a later stage narrows it |
-| 8 | Evaluate up to layer N | §1.5: select the layer's module; `SITTIR_UNBOUND` goes |
+| 8 | Evaluate up to layer N | §1.5: select the layer's module; `SMTREE_UNBOUND` goes |
 | 9 | Generated-layer provenance | §2.4: `edits` data, `export const hash`, paths derived against layer 1, existence and alias checks at evaluation |
 | 10 | Wire context across layers | §1.6: the `liftNames` union; §1.3: completion stamps each layer's own automatic variants |
 | 11 | Shape predicates; `PREC_LEFT` on lifted arms | §7 |
@@ -755,7 +755,7 @@ The `leadFrom` and `bindingEffects` projections read the same effects (§1.7). `
   - It is recorded once wire's visible-externals rewrite is idempotent. At 946114382 the bindings layer wraps layer 1's aliases a second time, `alias(alias($._newline, newline), newline)`, which enrich cannot run over again. The idempotent rewrite collapses those aliases in `grammar.json` (python 10, rust 8, typescript 8), restores the whitespace factory entries the nesting had dropped, and moves only the grammar hashes in `resolutions.json`. `parser.c`, `node-types.json` and `parser.wasm` do not move.
 - **Generated files.** Every file in the baseline manifest matches its blob, except:
   - grammar.bindings.ts, which is rewritten as a layer;
-  - `.sittir/grammar.js` for rust, typescript and python, which re-exports the top layer;
+  - `.smtree/grammar.js` for rust, typescript and python, which re-exports the top layer;
   - `grammar.json` for rust, typescript and python, which drops `splitFrom`, `leadFrom` and `bindingEffects`. The rest of `grammar.json`, and `parser.c`, `node-types.json` and `parser.wasm`, stay byte-identical.
 - **Validation rows.** `validate:native` rows equal the baseline's rows. Those are `reshape-gate-rows-946114382.txt`, unless the merge moved a row, and any moved row is reported before the baseline is accepted.
 - **Evaluated grammars.** Each layer's evaluated grammar, including the record's projections, deep-equals the baseline's. A snapshot is taken at the baseline. Equality keeps both conflict sections reused.
@@ -775,10 +775,10 @@ The `leadFrom` and `bindingEffects` projections read the same effects (§1.7). `
 | `renameGrammar` | the `rename` verb |
 | `checkBindingPatches` | `alias` in a layer above the first |
 | `BINDING_SET`, `markBindingSet`, `isBindingSet` and the effect gating in `wireWithBindingEffects` | every layer records effects |
-| `sittirGrammar`, `completeLayer`, and `assertEnrichFixpoint` as a `sittirGrammar` step | the stock `grammar(enrich(base), wire(config))`, the pending base, and the completion check |
+| `semmetreeGrammar`, `completeLayer`, and `assertEnrichFixpoint` as a `semmetreeGrammar` step | the stock `grammar(enrich(base), wire(config))`, the pending base, and the completion check |
 | `wireBindings` | the same lowering at every depth |
-| the lift-name merge into the sittir wire context | the record's `liftNames` |
-| `UNBOUND_ENV`, `SITTIR_UNBOUND`, `importUnbound` | module selection |
+| the lift-name merge into the semmetree wire context | the record's `liftNames` |
+| `UNBOUND_ENV`, `SMTREE_UNBOUND`, `importUnbound` | module selection |
 | evaluate's synthetic injection, `groups:` body evaluation, pattern replacement and visible-externals rewrite; `desugarDivergences` and its diagnostic | the layer pass |
 | evaluate's inherit helpers and wire-context draining | the record |
 | wire's lazy `wrapRuleHook` | the eager pass in the externals callback |

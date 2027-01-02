@@ -1,14 +1,18 @@
 # `packages/codegen/src/bindings` — Function Glossary
 
-The bindings facts and the derivation over them. The facts are what a grammar's `bindings.scm` states, as the pinned `@sittir/scm` reads them (`read.ts`). The derivation turns them, with the grammar's slot model, into the vocabulary's kinds, members, refinements and routes.
+The bindings facts and the derivation over them. The facts are what a grammar's `bindings.scm` states, as the pinned `@semmetree/scm` reads them (`read.ts`). The derivation turns them, with the grammar's slot model, into the vocabulary's kinds, members, refinements and routes.
 
 ### `packages/codegen/src/bindings/doc-openings.ts::docOpeningsOf`
 
-How the doc comments of a grammar open, read off the `comment.…doc` claims of its bindings, for the kinds `ofKind` takes. A claim with a `#match?` pattern states its opening in the pattern: plain text after `^`, then optionally the characters that must not follow (`[^x]`, or `([^x]|$)`). A claim that names a kind inside the comment (`(line_comment (line_comment_doc_outer))`) opens with the comment's own fixed start and then that kind's, and is no doc comment where another kind of the same slot opens with more of it: `////` beside `///`. A claim that gives no fixed text either way fails the generation. The answer is used to write each language's test as code; nothing reads it at run time.
+How the doc comments of a grammar open, read off the `comment.…doc` claims of its bindings, for the kinds `ofKind` takes. A claim with a `#match?` pattern states its opening in the pattern: plain text after `^`, then optionally the characters that must not follow (`[^x]`, or `([^x]|$)`). A claim that names a kind inside the comment (`(line_comment (line_comment_doc_outer))`) opens with the comment's own fixed start and then that kind's, and is no doc comment where another kind of the same slot opens with more of it (`////` beside `///`), or where what follows that kind's text is refused by its `followedBy`: `/***` and `/**/` for Rust's `/**`. A claim that gives no fixed text either way fails the generation. The answer is used to write each language's test as code; nothing reads it at run time.
+
+### `packages/codegen/src/bindings/doc-openings.ts::openingOfPattern`
+
+The opening a `#match?` pattern states: the plain text after `^`, and what may not follow it. `undefined` for a pattern of any other shape. It is the one reading of such a pattern, for the doc openings and for the doc mark a read strips and a build writes back.
 
 ### `packages/codegen/src/bindings/doc-openings.ts::plainDocStartsOf`
 
-Where the text of a plain comment of a kind would read as a doc comment: the kind's doc openings (`docOpeningsOf`) less the kind's own fixed mark. A language without doc comments of the kind has none. An opening whose last character repeats the one before it, and that refuses nothing after it, is left out: the grammar may read a further repeat as plain in its scanner alone, as Rust does with `/***`, and then a space would change a plain comment's text. Rust's `/**` is the one opening this leaves out, until the grammar states what may follow it.
+Where the text of a plain comment of a kind would read as a doc comment: the kind's doc openings (`docOpeningsOf`) less the kind's own fixed mark. A language without doc comments of the kind has none.
 
 ### `packages/codegen/src/bindings/facts.ts::BindingFacts`
 
@@ -16,7 +20,7 @@ What a bindings file says, before the slot model is consulted: the claims (`Clai
 
 ### `packages/codegen/src/bindings/facts.ts::Anchor`
 
-Which end of its parent's named children an anchored child is pinned to: `first` for a leading `.`, `last` for a trailing one, `only` for both, tree-sitter's meaning. It is `@sittir/types` `StepAnchor`, so the bindings, the read tests and the query plans spell the anchor one way. As a step's anchor (`routes.ts::SlotStep`, `@sittir/types` `PortableStep`) it narrows the step to its slot's first, last or only value instead, a node or a unit, or to every one after the first (`rest`), where the captured child follows the slot's anchored first one. An anchor constrains only a step below a claimed node; the reader refuses one anywhere else.
+Which end of its parent's named children an anchored child is pinned to: `first` for a leading `.`, `last` for a trailing one, `only` for both, tree-sitter's meaning. It is `@semmetree/types` `StepAnchor`, so the bindings, the read tests and the query plans spell the anchor one way. As a step's anchor (`routes.ts::SlotStep`, `@semmetree/types` `PortableStep`) it narrows the step to its slot's first, last or only value instead, a node or a unit, or to every one after the first (`rest`), where the captured child follows the slot's anchored first one. An anchor constrains only a step below a claimed node; the reader refuses one anywhere else.
 
 ### `packages/codegen/src/bindings/facts.ts::Sibling`
 
@@ -248,7 +252,7 @@ Every kind is keyed by its `$kind` and carries its own members (each optional or
 
 ### `packages/codegen/src/bindings/vocabulary-paths.ts::VOCABULARY_PATHS_FILE`
 
-Where the vocabulary path list is written: `packages/common/src/portable/vocabulary-paths.ts`. It sits in the runtime package because `@sittir/types` holds no runtime values and every top-level file in the vocabulary folder is read as a vocabulary source (`isVocabularySource`).
+Where the vocabulary path list is written: `packages/common/src/portable/vocabulary-paths.ts`. It sits in the runtime package because `@semmetree/types` holds no runtime values and every top-level file in the vocabulary folder is read as a vocabulary source (`isVocabularySource`).
 
 ### `packages/codegen/src/bindings/vocabulary-paths.ts::emitVocabularyPaths`
 
@@ -394,7 +398,7 @@ The facts with their flags resolved against the vocabulary. Each flag claim (`mo
 
 ### `packages/codegen/src/bindings/pinned-vocabulary.ts::vocabularyDeclaredInProcess`
 
-The interfaces one file declares (`vocabulary.ts::Declared`), kinds and stubs alike, read by the pinned build's TypeScript engine through its typed nodes. It runs in the pinned child (`pinned-reader.child.ts::READS`), never in the workspace process, and imports `@sittir/typescript` for types only (`parsed`).
+The interfaces one file declares (`vocabulary.ts::Declared`), kinds and stubs alike, read by the pinned build's TypeScript engine through its typed nodes. It runs in the pinned child (`pinned-reader.child.ts::READS`), never in the workspace process, and imports `@semmetree/typescript` for types only (`parsed`).
 
 ### `packages/codegen/src/bindings/pinned-vocabulary.ts::vocabularyFeatureIndexInProcess`
 
@@ -683,13 +687,13 @@ The copies each kind has that are shown under its name, by the kind. A field ren
 
 ### `packages/codegen/src/bindings/module.ts::bindingsModulePath`
 
-Where `bindings-inventory --write` writes a grammar's generated layer: `grammars.ts::BINDINGS_MODULE` in the grammar's package, beside its `grammar.sittir.ts`.
+Where `bindings-inventory --write` writes a grammar's generated layer: `grammars.ts::BINDINGS_MODULE` in the grammar's package, beside its `grammar.smtree.ts`.
 
 ### `packages/codegen/src/bindings/module.ts::printBindingsModule`
 
-The generated `grammar.bindings.ts`, the layer above `grammar.sittir.ts`: `grammarBindingsEmitInput`, written by `emitters/pinned/grammar-bindings.ts::emitGrammarBindings` and formatted. A gap of the pinned builders throws and names the grammar.
+The generated `grammar.bindings.ts`, the layer above `grammar.smtree.ts`: `grammarBindingsEmitInput`, written by `emitters/pinned/grammar-bindings.ts::emitGrammarBindings` and formatted. A gap of the pinned builders throws and names the grammar.
 
-It exports the hash of the sources it was derived from (`hash`, which `loadBindingsHash` reads) and the kind renames as data (`renames`, each kind to its vocabulary name, which no layer applies), and its default export is `grammar(enrich(sittir), wire({ generated: true, edits }))` over the layer it imports (`editSets`). `generated` marks it as its generator's, so the generator checks it is enrich's fixpoint, not the compile (`dsl/layer.ts::completeLayer`). It is erasable syntax only, since tree-sitter's run of the grammar evaluates it too. Codegen reads the binding facts from `bindings.scm` through the pinned reader, never from this module.
+It exports the hash of the sources it was derived from (`hash`, which `loadBindingsHash` reads) and the kind renames as data (`renames`, each kind to its vocabulary name, which no layer applies), and its default export is `grammar(enrich(semmetree), wire({ generated: true, edits }))` over the layer it imports (`editSets`). `generated` marks it as its generator's, so the generator checks it is enrich's fixpoint, not the compile (`dsl/layer.ts::completeLayer`). It is erasable syntax only, since tree-sitter's run of the grammar evaluates it too. Codegen reads the binding facts from `bindings.scm` through the pinned reader, never from this module.
 
 ### `packages/codegen/src/bindings/module.ts::grammarBindingsEmitInput`
 
@@ -724,7 +728,7 @@ A string as a double-quoted TypeScript literal, written by `asciiJson`: a charac
 
 ### `packages/codegen/src/bindings/pinned-reader.ts::module`
 
-The `bindings.scm` reader, over the pinned `@sittir/scm` build (`bootstrap/pinned.ts::loadPinnedBuild`). It imports `@sittir/scm` and `@sittir/common` for types only: every value it uses comes from the pinned build, so the facts depend on the pin and not on the workspace's packages.
+The `bindings.scm` reader, over the pinned `@semmetree/scm` build (`bootstrap/pinned.ts::loadPinnedBuild`). It imports `@semmetree/scm` and `@semmetree/common` for types only: every value it uses comes from the pinned build, so the facts depend on the pin and not on the workspace's packages.
 
 ### `packages/codegen/src/bindings/pinned-reader.ts::ready`
 
@@ -843,7 +847,7 @@ The scm language engine type, over the `ScmAPI` the type-only import names.
 
 ### `packages/codegen/src/bindings/pinned-reader.ts::K`
 
-The pinned build's kinds, set by `ready`. Every kind comparison in the reader goes through it, so the ids come from the pin and not from the workspace's `@sittir/scm`.
+The pinned build's kinds, set by `ready`. Every kind comparison in the reader goes through it, so the ids come from the pin and not from the workspace's `@semmetree/scm`.
 
 ### `packages/codegen/src/bindings/pinned-reader.ts::engine`
 
@@ -1075,7 +1079,7 @@ The chain of pending answers, so replies leave in request order and the process 
 
 ### `packages/codegen/src/bindings/read.ts::module`
 
-The public face of the pinned build: codegen's every run of a sittir package on its own inputs goes through it. The runs happen in a child process because tsx resolves the root `tsconfig.json` paths for every file it loads, inside the bootstrap directory too, so an in-process import of the pinned build would load the workspace's `@sittir/common` beside the pinned one. The child runs under `tsconfig.pinned.json`, which maps no paths. A process starts one child, on its first read, and sends every later read to it, so a run pays the start-up once (`bootstrap/bootstrap.ts::module` records the cost) whatever grammars and modes it reads.
+The public face of the pinned build: codegen's every run of a semmetree package on its own inputs goes through it. The runs happen in a child process because tsx resolves the root `tsconfig.json` paths for every file it loads, inside the bootstrap directory too, so an in-process import of the pinned build would load the workspace's `@semmetree/common` beside the pinned one. The child runs under `tsconfig.pinned.json`, which maps no paths. A process starts one child, on its first read, and sends every later read to it, so a run pays the start-up once (`bootstrap/bootstrap.ts::module` records the cost) whatever grammars and modes it reads.
 
 ### `packages/codegen/src/bindings/read.ts::PinnedReaderRequest`
 
@@ -1087,7 +1091,7 @@ The child's answer to one request, by its id: the read's value, the lines of a `
 
 ### `packages/codegen/src/bindings/read.ts::childFlags`
 
-The flags that make the running host load the child's TypeScript with `tsconfig.pinned.json`, which maps no `@sittir/*` name to source. Node loads it through `tsx`, which takes the config from `TSX_TSCONFIG_PATH`. Bun runs TypeScript itself and ignores that variable; without its own flag it would apply the nearest `tsconfig.json`, and the pinned build would load the `src` of the packages it imports beside their `dist`.
+The flags that make the running host load the child's TypeScript with `tsconfig.pinned.json`, which maps no `@semmetree/*` name to source. Node loads it through `tsx`, which takes the config from `TSX_TSCONFIG_PATH`. Bun runs TypeScript itself and ignores that variable; without its own flag it would apply the nearest `tsconfig.json`, and the pinned build would load the `src` of the packages it imports beside their `dist`.
 
 ### `packages/codegen/src/bindings/read.ts::startReader`
 
@@ -1188,6 +1192,22 @@ The `bindings.scm` of a grammar by name, in its package directory.
 ### `packages/codegen/src/bindings/facts.ts::bindingGrammars`
 
 The grammars that ship a `bindings.scm`, in `allGrammars` order.
+
+### `packages/codegen/src/bindings/module.ts::hasPortableApi`
+
+Whether the package in a directory has a portable API: its `bindings.scm` claims the root (`facts.ts::claimsRoot`). Only that written source decides. Whether the generated `grammar.bindings.ts` is there says nothing, so a package whose layer isn't written yet is still one of them.
+
+### `packages/codegen/src/bindings/module.ts::portableAmong`
+
+The grammars of a list whose packages have a portable API (`hasPortableApi`), in the list's order.
+
+### `packages/codegen/src/bindings/module.ts::portableGrammars`
+
+The stable grammars with bindings that have a portable API. A tool that reads the portable output, or the vocabulary's use across languages, walks these; `bindingGrammars` also names regex, whose bindings only say what its digits are.
+
+### `packages/codegen/src/bindings/facts.ts::claimsRoot`
+
+Whether bindings claim the grammar's root, which is the path `file`. Bindings that don't only say what some kinds mean: they are stamped on the model (`stamp-claims.ts::stampClaims`), and nothing is renamed and no portable API is made.
 
 ### `packages/codegen/src/bindings/names.ts::module`
 
@@ -1860,9 +1880,13 @@ The entry stored at `file`, or nothing when there is none or its bytes are not a
 ### `packages/codegen/src/bindings/pinned-memo.ts::pinnedMemo`
 
 The store under `dir` for code whose digest is `reader`. A read's entry is `<dir>/<mode>/<sha256 of input>.json`. It answers when its `reader` is this digest and it holds a value; otherwise `run` answers and its value replaces the entry (`writeFileAtomic`), so each mode and input has one entry, the latest code's answer. A rejected `run` stores nothing, so a failure is never memoized. Two checkouts whose reader code differs replace each other's entry for the same input, each paying one child start.
+### `packages/codegen/src/bindings/stamp-claims.ts::stampClaims`
+
+The start of vocabulary-driven coercion: a kind's path decides which JavaScript value its default builder takes. Puts on each kind of the model the paths its bindings claim (`SurfacedNode::claims`), so the emitters of the direct API know what a kind means without reading the bindings or guessing from its name, its text or its pattern. A kind that claims nothing takes what the supertypes that hold it claim: go's two octal forms are claimed through `int_literal_octal`. The kind that several kinds are folded into takes what they claim, as rust's `qualified_identifier` does. The slots of a kind that takes a number are marked with it (`AssembledNonterminal::spellsNumber`). A model takes the claims of one run: what the emitters work out from it is kept per model, so a second stamp throws, and a run with other bindings gets a model of its own (`compile.ts::withOwnModel`).
+
 ### `packages/codegen/src/bindings/module.ts::assertPackageBindingsFresh`
 
-`assertBindingsFresh` for a grammar package: the hash its generated layer exports (`loadBindingsHash`) against its `bindings.scm` (`facts.ts::bindingsPathIn`). `generate.ts::compileForGeneration` runs it before it evaluates the package's top layer (`dsl/evaluate-package.ts::readsGrammarBindings`); `compileGrammar` and `evaluatePackage` do not, so the tools that read a package while its grammar bindings are stale still evaluate it.
+`assertBindingsFresh` for a grammar package: the hash its generated layer exports (`loadBindingsHash`) against its `bindings.scm` (`facts.ts::bindingsPathIn`). `generate.ts::compileForGeneration` runs it before it evaluates the package's top layer (`dsl/evaluate-package.ts::readsGrammarBindings`); `compileGrammar` and `evaluatePackage` do not, so the tools that read a package while its grammar bindings are stale still evaluate it. Whether there has to be a layer is decided by `bindings.scm` alone (`hasPortableApi`): where it claims the root, a missing layer is refused as a stale one is; where it doesn't, the package has no layer, and one left over is refused.
 
 ### `packages/codegen/src/bindings/lead-facts.ts::headSite`
 
@@ -1961,7 +1985,11 @@ The members the bindings route to a declared path whose interface (its own membe
 
 ### `packages/codegen/src/bindings/derive.ts::vocabularyDiagnostics`
 
-One `vocabulary-disagreement` record per disagreement between a grammar's bindings and the vocabulary composed for it. A line of `undeclaredClaims` is blocking and a line of `undeclaredSlots` is a warning. A layer cannot expect the code; a run can allow it by name.
+One `vocabulary-disagreement` record per disagreement between a grammar's bindings and the vocabulary composed for it. A line of `undeclaredClaims` is blocking and a line of `undeclaredSlots` is a warning. A layer cannot expect the code; a run can allow it by name. The refusals of `placeDiagnostics` come with them.
+
+### `packages/codegen/src/bindings/derive.ts::placeDiagnostics`
+
+Checks the names the kinds of each path have for their forms (`ClaimFact::place`): `place-alone` for a name on the only kind of a path, `place-repeated` for one name on two kinds, and `default-form-unclaimed` where several kinds claim a path whose default form has a name (`defaultPlaceOf`) and none of them has it. Without the last one, a forgotten or misspelt name would drop the path's own build from a language, and nothing would say so. It runs on facts whose paths are resolved, since two claims may spell one path by different synonyms (`identifier.scoped`, `identifier.qualified`).
 
 ### `packages/codegen/src/bindings/facts.ts::ClaimFact::absent`
 
@@ -2149,17 +2177,33 @@ Whether a vocabulary path carries a text-valued `$value`: the path is a kind tha
 
 The flags a path declares in the vocabulary: its slots typed as a flag, or none when the vocabulary has no such kind. It is the one derivation of a path's declared flags: the flag paths, the portable emitter's input, the build table's `PortableBuildPath.flags` and the feature guard all read it. The build table carries it whether or not an arm builds the flag, so a refused key can say it is a flag of the path.
 
-### `packages/codegen/src/bindings/vocabulary.ts::declaresDefaultForm`
-
-Whether a declared kind is marked as its family's default form: its heritage names `DefaultForm`. The vocabulary's kinds and the vocabulary generator's plan both read the marker here.
-
 ### `packages/codegen/src/bindings/vocabulary.ts::headOf`
 
-The path above a family's default form, or undefined for any other path. The vocabulary declares the default form by the marker `DefaultForm` in the kind's heritage. A build takes the head's path for the form, at the root (`PortableValueBuild::text`) and in a slot (`mapTailsOf`).
+The path above `path`, where the vocabulary names `path` as that one's default form (`DefaultForm`), or undefined. A build takes the head's path for the form, at the root (`PortableValueBuild::text`) and in a slot (`mapTailsOf`). A default form that is a form of the bindings has no path, so it gives no head (`defaultPlaceOf`).
+
+### `packages/codegen/src/bindings/vocabulary.ts::defaultPlaceOf`
+
+The name of the form a path builds on its own, as the bindings write it (`ClaimFact::place`): `Path` for `identifier.qualified`. Undefined for a path without a default form, and for one whose default form is a path beneath it (`headOf`).
+
+### `packages/codegen/src/bindings/vocabulary.ts::isDefaultForm`
+
+Whether a claim has the name of its path's default form: of the kinds that claim one path, this is the one a structure of the path builds where no slot decides the kind (`build.identifier.qualified({ … })` on its own). The other kinds stay with the slots that hold them. A path that one kind claims needs no name, so there this is false.
 
 ### `packages/codegen/src/bindings/vocabulary.ts::VocabularyKind::defaultForm`
 
-Whether the kind is its family's default form: its declaration extends `DefaultForm`.
+What a build of the path makes where nothing else decides, when the kind's namespace has a `DefaultForm`.
+
+### `packages/codegen/src/bindings/vocabulary.ts::DefaultForm`
+
+A path's default form: a path right beneath it (`identifier` builds `identifier.simple`), or the name the bindings give one of the grammar kinds that claim it (`ClaimFact::place`).
+
+### `packages/codegen/src/bindings/vocabulary.ts::defaultFormsOf`
+
+Each path's default form, from the `DefaultForm` types of the vocabulary's namespaces, base and features together. Refuses one in a namespace that is no kind, two on one path, and a kind that isn't right beneath the path.
+
+### `packages/codegen/src/bindings/vocabulary.ts::DEFAULT_FORM`
+
+The name of the type that gives a namespace's default form. The reader takes it before it looks for aliases, so it is no path (`pinned-vocabulary.ts::declareText`).
 
 ### `packages/codegen/src/bindings/vocabulary.ts::textKind`
 
@@ -2361,9 +2405,17 @@ The fields the kind's form spells as one fixed word, by the kind that spells eac
 
 The path whose part the claimed kind's text reads as, from the pattern's `#set! part "<path>"` directive at its top. A part claim names no kind: an outer claim of the same path already names the kind its pattern captures, and the part claim says only how that kind's text reads. So kind renames and merges leave it out.
 
+### `packages/codegen/src/bindings/pinned-reader.ts::refuseUncarried`
+
+Refuses `#set! part` or `#set! value` on a pattern with no top-level claim, naming the line: the claim carries the mark, so without one it would say nothing. Such a pattern names only members, marks a kind as `@unclaimed`, gives a container's elements, or claims a node below its top.
+
 ### `packages/codegen/src/bindings/facts.ts::ClaimFact::place`
 
-The final PascalCase segment of a top-level claim, when present. The claim `(scoped_type_identifier) @identifier.scoped.TypePath` contributes `identifier.scoped` to the vocabulary and names the narrowed read `QualifiedIdentifier.TypePath`. A kind outside a merge cannot name a narrowing (`place-without-merge`), and the claims of one kind cannot name two (`place-ambiguous`).
+The final PascalCase segment of a top-level claim, when present. The claim `(scoped_type_identifier) @identifier.scoped.TypePath` contributes `identifier.scoped` to the vocabulary and names the kind's form `TypePath`. It tells the kinds of one path apart: the vocabulary names the one built on its own by it (`vocabulary.ts::isDefaultForm`), and a merged kind that reads narrower has its type under it (`QualifiedIdentifier.TypePath`). The claims of one kind cannot name two (`place-ambiguous`), and `derive.ts::placeDiagnostics` checks the names of each path.
+
+### `packages/codegen/src/bindings/facts.ts::isPlaceName`
+
+Whether a segment names a form: PascalCase, as the bindings write it at the end of a claim and the vocabulary in a `DefaultForm`.
 
 ### `packages/codegen/src/bindings/pinned-reader.ts::claimName`
 
@@ -2615,7 +2667,7 @@ One portable emit diagnostic: its code, the path it is about, the slot when it i
 
 ### `packages/codegen/src/emitters/inputs/portable-build.ts::PortableEmitInput`
 
-What codegen hands the pinned child to emit a grammar's portable build module: the grammar, the map and node type names, the import specifiers, the build table, each path's slots as the slot functions type them (`PortableEmitSlot`), the paths the read views, the text paths, text inputs and text values, the paths the vocabulary declares text kinds, each path's flags as the grammar map types them (the flags its input can state), each path's facts as the grammar map types them (the facts its `$at` can name), the holder and key of each strict list argument that takes a hole, each path's slots that read empty when absent, and each path's decided slots (`MapDecided`). It is generic over the table type and imports nothing: codegen instantiates it with `@sittir/types`' `PortableBuildTable`, and the emitter with the same declarations through the one workspace file its program admits.
+What codegen hands the pinned child to emit a grammar's portable build module: the grammar, the map and node type names, the import specifiers, the build table, each path's slots as the slot functions type them (`PortableEmitSlot`), the paths the read views, the text paths, text inputs and text values, the paths the vocabulary declares text kinds, each path's flags as the grammar map types them (the flags its input can state), each path's facts as the grammar map types them (the facts its `$at` can name), the holder and key of each strict list argument that takes a hole, each path's slots that read empty when absent, and each path's decided slots (`MapDecided`). It is generic over the table type and imports nothing: codegen instantiates it with `@semmetree/types`' `PortableBuildTable`, and the emitter with the same declarations through the one workspace file its program admits.
 
 ### `packages/codegen/src/emitters/inputs/portable-build.ts::PortableEmitSlot`
 
@@ -2655,7 +2707,7 @@ The paths no kind reads as, which build by their `$value` alone: for an integer,
 
 ### `packages/codegen/src/emitters/inputs/portable-build.ts::PortableEmitInput::readsEmptyWhenAbsent`
 
-Each path's slots that read empty when absent (`readsEmptyWhenAbsent`), worked out in codegen's process: the pinned emitter imports nothing from `@sittir/common`. The emitter's presence tests and its root refusal leave these slots out of what a form needs.
+Each path's slots that read empty when absent (`readsEmptyWhenAbsent`), worked out in codegen's process: the pinned emitter imports nothing from `@semmetree/common`. The emitter's presence tests and its root refusal leave these slots out of what a form needs.
 
 ### `packages/codegen/src/emitters/inputs/portable-build.ts::PortableEmitInput::lackedLists`
 

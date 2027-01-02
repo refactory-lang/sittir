@@ -4,13 +4,13 @@ import { join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { BINDINGS_FILE } from '../../bindings/facts.ts';
 import { StaleBindingsError } from '../../bindings/hash.ts';
-import { REGENERATE_BINDINGS_COMMAND } from '@sittir/model/hash';
+import { REGENERATE_BINDINGS_COMMAND } from '@semmetree/model/hash';
 import { grammarPackage, layerPath, topLayerPath } from '../../grammars.ts';
-import { BINDINGS_MODULE, GRAMMAR_ENTRY } from '@sittir/model/grammars';
+import { BINDINGS_MODULE, GRAMMAR_ENTRY } from '@semmetree/model/grammars';
 import { compileForGeneration } from '../../generate.ts';
 import { evaluate } from '../evaluate.ts';
-import { NO_FILE_TYPES } from '@sittir/model/upstream-file-types';
-import { writeSittirGrammarPackage } from '../../__tests__/helpers/sittir-grammar.ts';
+import { NO_FILE_TYPES } from '@semmetree/model/upstream-file-types';
+import { writeSemmetreeGrammarPackage } from '../../__tests__/helpers/semmetree-grammar.ts';
 
 const evaluations = vi.hoisted(() => ({ count: 0 }));
 
@@ -38,7 +38,7 @@ afterAll(() => rmSync(dir, { recursive: true, force: true }));
 
 function fixturePackage(): string {
 	const pkg = mkdtempSync(join(dir, 'pkg-'));
-	writeSittirGrammarPackage(pkg, baseModule, 'layered');
+	writeSemmetreeGrammarPackage(pkg, baseModule, 'layered');
 	return pkg;
 }
 
@@ -48,15 +48,15 @@ describe('the layer files', () => {
 		const scm = grammarPackage('scm');
 		expect(topLayerPath(rust)).toBe(join(rust.dir, BINDINGS_MODULE));
 		expect(topLayerPath(scm)).toBe(join(scm.dir, GRAMMAR_ENTRY));
-		expect(layerPath(rust, 'sittir')).toBe(join(rust.dir, GRAMMAR_ENTRY));
+		expect(layerPath(rust, 'semmetree')).toBe(join(rust.dir, GRAMMAR_ENTRY));
 		expect(layerPath(rust, 'top')).toBe(topLayerPath(rust));
-		expect(layerPath(scm, 'top')).toBe(layerPath(scm, 'sittir'));
+		expect(layerPath(scm, 'top')).toBe(layerPath(scm, 'semmetree'));
 	});
 
 	it('evaluate layer 1 without importing the generated layer beside it', async () => {
 		const pkg = fixturePackage();
 		writeFileSync(join(pkg, BINDINGS_MODULE), "throw new Error('the generated layer was imported');\n");
-		await expect(evaluate(layerPath({ dir: pkg }, 'sittir'), NO_FILE_TYPES)).resolves.toMatchObject({ name: 'layered' });
+		await expect(evaluate(layerPath({ dir: pkg }, 'semmetree'), NO_FILE_TYPES)).resolves.toMatchObject({ name: 'layered' });
 		await expect(evaluate(layerPath({ dir: pkg }, 'top'), NO_FILE_TYPES)).rejects.toThrow('the generated layer was imported');
 	}, 60_000);
 });
@@ -66,7 +66,7 @@ describe('the compile generation runs', () => {
 
 	function layeredPackage(module: string): string {
 		const pkg = fixturePackage();
-		writeFileSync(join(pkg, BINDINGS_FILE), '(item) @expression\n');
+		writeFileSync(join(pkg, BINDINGS_FILE), '(source) @file\n(item) @expression\n');
 		writeFileSync(join(pkg, BINDINGS_MODULE), module);
 		return pkg;
 	}

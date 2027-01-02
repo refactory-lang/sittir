@@ -1,5 +1,5 @@
 import type { GeneratedKindEntry } from '../../dsl/symbol-table.ts';
-import { CHOICE, PATTERN, STRING } from '@sittir/model/rule-types'; // @rule-type-consts
+import { CHOICE, PATTERN, STRING } from '@semmetree/model/rule-types'; // @rule-type-consts
 import { describe, expect, it } from 'vitest';
 import { AssembledEnum, AssembledKeyword, AssembledPattern } from '../../compiler/model/node-map.ts';
 import type { AssembledNode } from '../../compiler/model/node-map.ts';
@@ -8,7 +8,7 @@ import { emitBuilderNamespace } from '../../__tests__/helpers/emit-tables.ts';
 
 // A hidden pattern leaf that is an alias source (rust `_string_open`,
 // visible as `string_open`) is user-facing; a hidden pattern that is
-// nothing's alias (sittir's `_space`) is not; an enum of literals is a set
+// nothing's alias (semmetree's `_space`) is not; an enum of literals is a set
 // of kind ids and gets no builder; a hidden keyword marker's value is its
 // kind id, so it gets none either; a hidden pattern whose key keeps the
 // underscore (python's `_string_content` beside `string_content`) stays off.

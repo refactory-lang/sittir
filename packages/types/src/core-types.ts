@@ -1,7 +1,7 @@
 /**
- * Core type definitions for sittir — canonical source of truth.
+ * Core type definitions for semmetree — canonical source of truth.
  *
- * All type definitions live in @sittir/types (zero runtime).
+ * All type definitions live in @semmetree/types (zero runtime).
  */
 
 // ---------------------------------------------------------------------------
@@ -62,7 +62,7 @@ export interface ByteSpan {
 }
 
 /**
- * Runtime node shape — grammar-agnostic. Used by @sittir/common functions
+ * Runtime node shape — grammar-agnostic. Used by @semmetree/common functions
  * that accept any node regardless of grammar.
  *
  * Metadata keys are `$`-prefixed so they never collide with a field name
@@ -112,7 +112,7 @@ export interface AnyUntypedNode {
  * the grammar id, except at an alias envelope, where it is the display id.
  * `$span` is a half-open range of UTF-8 byte offsets, not string indices: get
  * the text of a span through `sourceSpans` (or `sliceSpan`) from
- * `@sittir/common`, never `String.prototype.slice`.
+ * `@semmetree/common`, never `String.prototype.slice`.
  */
 export interface NodeCoordinate {
 	readonly $treeHandle: number;

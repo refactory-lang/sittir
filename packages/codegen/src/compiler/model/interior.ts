@@ -1,11 +1,11 @@
 import { asciiJson } from '../../util/generated-source.ts';
-import { CHOICE, PATTERN, STRING } from '@sittir/model/rule-types'; // @rule-type-consts
+import { CHOICE, PATTERN, STRING } from '@semmetree/model/rule-types'; // @rule-type-consts
 import { emitShapeFailure } from '../diagnostics/emit-diagnostics.ts';
 import { escapeRegexLiteral } from '../../util/word-matcher.ts';
 import { AbstractAssembledCompound, AssembledLexedPattern, AssembledNonterminal, AssembledPattern, isPatternValue, isRequired, storageNodeOf, type AssembledNode, type InteriorMember } from './node-map.ts';
 import { isTextLeaf, lexedContentSlot, registeredSlots, slotLiteralValues } from './shared.ts';
 import { anchoredLeafRegex } from './leaf-pattern.ts';
-import type { PortableDecimalParts } from '@sittir/types';
+import type { PortableDecimalParts } from '@semmetree/types';
 import { asLexed, withoutCaptures } from '../../util/pattern-pieces.ts';
 
 export type InteriorEntry =
@@ -221,6 +221,22 @@ export function numericSlotShape(slot: AssembledNonterminal): NumberShape | unde
 	const pattern = slotPattern(slot);
 	return pattern === undefined ? undefined : numberShapeOfPattern(slot.name, pattern);
 }
+
+const under = (path: string, namespace: string): boolean => path === namespace || path.startsWith(`${namespace}.`);
+
+const OCTAL_CHARACTERS = ['literal.string.escape', 'literal.character'] as const;
+
+export function takesNumber(node: AssembledNode): boolean {
+	return node.claims.some(({ path }) => (under(path, 'literal.number') && !under(path, 'literal.number.negative')) || OCTAL_CHARACTERS.some((namespace) => under(path, namespace)));
+}
+
+export const slotNumberShape = (slot: AssembledNonterminal): NumberShape | undefined => (slot.spellsNumber ? numericSlotShape(slot) : undefined);
+
+export const leafNumberShape = (node: AssembledNode): NumberShape | undefined => (takesNumber(node) ? numericLeafShape(node.kind, node) : undefined);
+
+export const bareNumberText = (node: AssembledNode): NumberShape | undefined => (takesNumber(node) ? bareInteriorText(node.kind, node)?.number : undefined);
+
+export const wholeNumberShape = (node: AssembledNode): NumberShape | undefined => (takesNumber(node) ? wholeTextShape(node.kind, node) : undefined);
 
 export function spellsItsBase(shape: NumberShape): boolean {
 	return shape.base === 'float' || shape.base === 10 || shape.prefix !== '';

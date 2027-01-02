@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import type { RenderRule, RuleId } from '@sittir/model/rule';
-import type { SeamRole } from '@sittir/model/spacing';
-import type { GrammarRule } from '@sittir/model/grammar-json';
+import type { RenderRule, RuleId } from '@semmetree/model/rule';
+import type { SeamRole } from '@semmetree/model/spacing';
+import type { GrammarRule } from '@semmetree/model/grammar-json';
 import { AssembledNonterminal, ownedSlotsOf, slotWrittenAt, tightSlotArmsOf, type AssembledNode } from '../node-map.ts';
 import { forEachSeamKey } from '../join-seams/grammar-view.ts';
 

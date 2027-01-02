@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
-import { Delimiter } from '@sittir/common/utils';
+import { createEngine } from '@semmetree/common';
+import { Delimiter } from '@semmetree/common/utils';
 import rust from '../src/index.ts';
 
 const rs = await createEngine(rust);
@@ -23,11 +23,12 @@ describe('a list owner takes every argument list its list takes', () => {
 	});
 
 	it('seats a config element where the owner spreads a list with no separator options', () => {
-		const bound = (engine: typeof rs | typeof rsStrict) => ({ trait: engine.build.identifier('Fn'), parameters: engine.build.parameters() });
-		expect(rsStrict.build.abstractType(bound(rsStrict)).$render()).toBe('impl Fn()');
-		expect(rsStrict.build.dynamicType(bound(rsStrict), strictX).$render()).toBe('dyn Fn() + x');
-		expect(rs.build.abstractType(bound(rs), x).$render()).toBe('impl Fn() + x');
-		expect(rs.build.dynamicType(x, bound(rs)).$render()).toBe('dyn x + Fn()');
+		const bound = { trait: rs.build.identifier('Fn'), parameters: rs.build.parameters() };
+		const strictBound = { trait: rsStrict.build.identifier('Fn'), parameters: rsStrict.build.parameters() };
+		expect(rsStrict.build.abstractType(strictBound).$render()).toBe('impl Fn()');
+		expect(rsStrict.build.dynamicType(strictBound, strictX).$render()).toBe('dyn Fn() + x');
+		expect(rs.build.abstractType(bound, x).$render()).toBe('impl Fn() + x');
+		expect(rs.build.dynamicType(x, bound).$render()).toBe('dyn x + Fn()');
 	});
 
 	it('takes an options bag first on both surfaces', () => {

@@ -12,11 +12,11 @@ Full dev-command reference: [DEVELOPMENT.md](../DEVELOPMENT.md). Routine checks:
 - `pnpm format:check`
 - `pnpm build` when the task changes emitted/runtime code broadly enough to justify a full rebuild
 
-Workspace packages use `tsrs` under their local `type-check`/`build` scripts; the root `pnpm type-check` and `pnpm build` commands fan out across the workspace. `pnpm run validate:native` (regen all three grammars + `sittir validate counts`) is the primary gate for codegen-affecting work; `sittir validate history [n]` compares runs objectively.
+Workspace packages use `tsrs` under their local `type-check`/`build` scripts; the root `pnpm type-check` and `pnpm build` commands fan out across the workspace. `pnpm run validate:native` (regen all three grammars + `semmetree validate counts`) is the primary gate for codegen-affecting work; `semmetree validate history [n]` compares runs objectively.
 
-## Diagnostic tools (`@sittir/tools`)
+## Diagnostic tools (`@semmetree/tools`)
 
-Developer diagnostics live behind the unified `sittir` CLI (`@sittir/cli`). Prefer these over ad-hoc scripts. Invoke as `pnpm exec tsx packages/cli/src/cli.ts tool <tool> [flags]`. Run with `--help` for the full list. Highlights:
+Developer diagnostics live behind the unified `semmetree` CLI (`@semmetree/cli`). Prefer these over ad-hoc scripts. Invoke as `pnpm exec tsx packages/cli/src/cli.ts tool <tool> [flags]`. Run with `--help` for the full list. Highlights:
 
 - `diff-failures` — per-kind validator failure listing
 - `dump-ast-mismatches` — read-render-parse AST gap diagnostic with `--mode diff`, `--cluster` (bug-class histogram), `--filter`, `--all-grammars`, `--format json`
@@ -26,7 +26,7 @@ Developer diagnostics live behind the unified `sittir` CLI (`@sittir/cli`). Pref
 - `profile` — unified failure aggregation across validators
 - `test-failures` — groups a vitest JSON report's failures by error message (`--report <path>`, `--json`); `--against <older report>` lists the new, fixed and unchanged failures by test name and refuses a comparison that does not reconcile
 - `test-durations` — per-file durations, the slowest tests and worker-seconds of a vitest JSON report (`--report <path>`, `--slowest <n>`, `--json`)
-- `grammar-rule` — prints one rule of a grammar's `.sittir/src/grammar.json` compactly (`-g <grammar> <kind>`); the raw rule, where `probe-stages` shows the rule at each compiler phase
+- `grammar-rule` — prints one rule of a grammar's `.smtree/src/grammar.json` compactly (`-g <grammar> <kind>`); the raw rule, where `probe-stages` shows the rule at each compiler phase
 - `type-errors` — counts a type-check log's errors per package (`--log <path>`, `--json`); refuses a log with an error record it does not parse
 - `cargo-test-tally` — passed, failed and ignored per binary and in total from a `cargo test` log (`--log <path>`, `--storage <label>`, `--json`); refuses a log whose result lines disagree with its per-test lines
 - `check-baseline` / `check-perf` — regression gates
@@ -37,7 +37,7 @@ Developer diagnostics live behind the unified `sittir` CLI (`@sittir/cli`). Pref
 
 Timing tools (`paired-refs`, `trivia-timing`, and `check-baseline --collect --metrics`) measure built code: run `pnpm build`, then `node packages/cli/dist/cli.js tool <tool> [flags]`. Under tsx (which forces esbuild's `keepNames`) or against a build older than its sources, they refuse to run.
 
-Validator entry points live under `sittir validate` (not `tool`): `validate counts` — per-grammar validator pass/total (rrp / shallow / factory-rp + AST match); `validate history [n]` — objective before/after comparison of recorded runs; `validate probe-factory`; `validate trace-rt`.
+Validator entry points live under `semmetree validate` (not `tool`): `validate counts` — per-grammar validator pass/total (rrp / shallow / factory-rp + AST match); `validate history [n]` — objective before/after comparison of recorded runs; `validate probe-factory`; `validate trace-rt`.
 
 When adding a new diagnostic, implement it as `export async function run(opts: <Name>Options)` in `packages/tools/src/<category>/<name>.ts`, re-export it from `packages/tools/src/index.ts` (`export { run as <camelName>, type <Name>Options }`), add a `CommandModule` in `packages/cli/src/commands/tool/<name>.ts` (using the option mixins from `packages/cli/src/framework/options.ts`), and register it in the `toolModules` array in `packages/cli/src/commands/tool/index.ts`. A tool that times work calls `measureBuilt(<name>)` (`packages/tools/src/built.ts`) before it measures.
 
@@ -59,7 +59,7 @@ A tool change needs no regen, validation run, native build or full suite (the ma
 - **"Parse" is a verb.** Write "the parsed tree", "the tree's data" or "the read call", never "a parse" as a thing.
 - **A PR body's first line is `Owner: <session>`,** the session that fixes what its checks and reviews find.
 - **What can be put right at once is put right** in the change at hand, with no issue and no entry on the board. What someone has to pick up later is an issue, one per item, labeled with a type and an area, and it gets its place on the [backlog board](https://github.com/orgs/refactory-lang/projects/2). A PR body links it and doesn't carry it.
-- **Who keeps what:** each session keeps its own plan's ticks and Status line current, and its own entries on the board. sittir-brainstorm merges, on the user's word. sittir-maint watches CI, the open PRs, the disk and the worktrees: [maint-responsibilities.md](maint-responsibilities.md).
+- **Who keeps what:** each session keeps its own plan's ticks and Status line current, and its own entries on the board. smtree-brainstorm merges, on the user's word, and smtree-design coordinates the merges of the PRs Codex works on ([peers.md](peers.md), rule 25). smtree-maint watches CI, the open PRs, the disk and the worktrees: [maint-responsibilities.md](maint-responsibilities.md).
 
 ## Quality gate context
 

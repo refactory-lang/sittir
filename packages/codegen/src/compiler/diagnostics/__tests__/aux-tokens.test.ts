@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { auxTokenKinds } from '../catalog-coverage.ts';
 import type { GeneratedKindEntry } from '../../../dsl/symbol-table.ts';
-import type { Rule } from '@sittir/model/rule';
+import type { Rule } from '@semmetree/model/rule';
 
 const pattern = (value: string) => ({ type: 'PATTERN', value }) as unknown as Rule<'evaluate'>;
 const sym = (name: string) => ({ type: 'SYMBOL', name }) as unknown as Rule<'evaluate'>;

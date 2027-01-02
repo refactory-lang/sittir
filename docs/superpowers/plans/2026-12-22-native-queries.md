@@ -2,7 +2,7 @@
 
 **Design approved 2026-12-22.** The [queries spec](../specs/2026-12-25-queries-design.md) owns the calls, their meaning and how they run. This plan replaces the October migration and takes the query transport work from the [native file plan](2026-11-10-native-file-io-and-format-batch.md).
 
-**Execution.** `sittir-cloud` does steps 1 to 6, and [batched node edits](#batching-node-edits) stay with `sittir-prototype` (the user, 2026-12-24). Step 7 needs an ARM64 machine for its timings, which `sittir-cloud` doesn't have, so who runs it is settled then. Three parts that the [TextRef switch](2026-12-18-textref-rendered-text.md) doesn't touch start now, from `master`: the expected results of step 1, and `Rest` and the pattern rules in step 2. The rest follows the switch. Steps 3 and 4 don't run beside the switch plan's steps 12 to 14, which change `engine.rs`, `engine.ts` and `napi_engine.rs` too. `sittir-brainstorm` reviews the changes. **Status 2026-12-25:** the expected results of step 1, and `Rest` and the pattern rules of step 2, are on `master`. The three evaluators agree on units there, and a binding whose anchor could mean something else in a read than in a query is refused. The view of a repeated keyword, `eq(false)` and a zero count in step 2 are done too, and so is the table test for the facts both providers state today. The other tasks below are open. Check the integrated baseline before adding work already delivered by the switch.
+**Execution.** `smtree-cloud` does steps 1 to 6, and [batched node edits](#batching-node-edits) stay with `smtree-prototype` (the user, 2026-12-24). Step 7 needs an ARM64 machine for its timings, which `smtree-cloud` doesn't have, so who runs it is settled then. Three parts that the [TextRef switch](2026-12-18-textref-rendered-text.md) doesn't touch start now, from `master`: the expected results of step 1, and `Rest` and the pattern rules in step 2. The rest follows the switch. Steps 3 and 4 don't run beside the switch plan's steps 12 to 14, which change `engine.rs`, `engine.ts` and `napi_engine.rs` too. `smtree-brainstorm` reviews the changes. **Status 2026-12-25:** the expected results of step 1, and `Rest` and the pattern rules of step 2, are on `master`. The three evaluators agree on units there, and a binding whose anchor could mean something else in a read than in a query is refused. The view of a repeated keyword, `eq(false)` and a zero count in step 2 are done too, and so is the table test for the facts both providers state today. The other tasks below are open. Check the integrated baseline before adding work already delivered by the switch.
 
 ## What must work
 
@@ -45,6 +45,7 @@ Expect all seven occurrences of `x` in structural order, including the three dec
 | Traversal | Native transport and live routes | One call per batch with a continuation by value |
 | [Built and changed trees](#built-and-changed-trees) | The queries spec's sections 2, 9 and 10; timings on ARM64 | The same queries on code that was built or edited |
 | Typed selection | Traversal | Whole-text shorthand, portable refinements and compound conditions |
+| [Portable conditions](#portable-conditions) | Nothing of the above | One condition for every language, by the vocabulary's names |
 | Windows and terminals | Typed selection | Only requested items or aggregates cross |
 | [Batched iteration](#batching-node-edits) | Query terminals and existing routed drafts | Synchronous per-hit callbacks and one ordinary root update for a changed tree |
 | Project queries and edits | Project register for predicates and private candidate for writes | Shared selection and atomic multi-root publication |
@@ -55,11 +56,11 @@ Use reviewable commits with failing tests first, then implementation, regenerati
 - [ ] Reuse the shared decoder, hydration, physical routes and read revocation from TextRef. Verify the simultaneous switch of both slot consumers before changing them. No second slot decoder, parser routing or query-specific owner scheme.
 - [ ] Reconcile the [file boundary](../specs/2026-11-10-native-file-io-and-format-batch-design.md) with the native text I/O changes. Whichever change lands second merges both versions of the file spec and plan, retains the transfer of query work here and tests the combined path. File verbs need no query cache. Keep one crossing guard.
 
-Paths below use **types** for `packages/types/src/`, **common** for `packages/common/src/`, **emitters** for `packages/codegen/src/emitters/` and **core** for `rust/crates/sittir-core/src/`. New test paths are proposed. Extend existing suites where they already cover a case. Regenerate through the emitters. Never patch a generated package.
+Paths below use **types** for `packages/types/src/`, **common** for `packages/common/src/`, **emitters** for `packages/codegen/src/emitters/` and **core** for `rust/crates/semmetree-core/src/`. New test paths are proposed. Extend existing suites where they already cover a case. Regenerate through the emitters. Never patch a generated package.
 
 ## 1. Establish the reference results
 
-**Files** — `packages/common/tests/query-conformance.test.ts`, `packages/python/tests/query.test.ts`, `packages/rust/tests/query-slot-hits.test.ts`, `rust/crates/sittir-parity-tests/tests/query_plan.rs` and a local driver beside the [original probe](../probes/2026-10-08-one-query-evaluator/README.md).
+**Files** — `packages/common/tests/query-conformance.test.ts`, `packages/python/tests/query.test.ts`, `packages/rust/tests/query-slot-hits.test.ts`, `rust/crates/semmetree-parity-tests/tests/query_plan.rs` and a local driver beside the [original probe](../probes/2026-10-08-one-query-evaluator/README.md).
 
 - [ ] Record the starting behavior of `query.ts` in common. Separate the kind and shared predicate prefix from per-kind `planHolds` batches, later slicing and the `readsAs` callback on refined portable paths. Measure the exact revision before assuming any of these still cost a crossing. Separate source construction, recording, first execution and reuse.
 - [ ] Give selected occurrences stable fixture labels using their enclosing slots and physical list indices. Write independent expected labels and scalar results. Compare direct accessors, today's explicit traversal, the JavaScript interpreter and the new native path on identical input. Include a leaf, units, duplicated text, nested calls, a list wrapper, an alias envelope and trivia. Check ordered multiplicity, including a deliberately swapped pair with the same count. Write the expected order as the form's slot order (`RecordShape::order`), which the switch makes both walks follow. Today they return children in source order. The two orders agree on every upstream source of all eight grammars in both storages (measured 2026-12-24), so no case is marked as an expected failure, and a corpus test keeps them equal. Slot numbers are a third order. They differ from the slot order in C#'s `InterpolatedStringExpression` and `ImplicitArrayCreationExpression`, so a loop over a node's accessors is no reference for the order.
@@ -86,10 +87,10 @@ Paths below use **types** for `packages/types/src/`, **common** for `packages/co
 - [ ] Read `RecordShape.slots` through the shared decoder in direct and descendant evaluation. Test present empty text, unset and set `TextFlag`, a counted unit, an absent optional field, an empty list, an unavailable interior and one forwarded envelope content. Prove Rust `b'a'` exposes `byte` and `content` but adds no phantom descendants. Compare node-only and predicate walks on both storage modes. A zero count on an unavailable slot must fail.
   - **A zero count fails there in every evaluator** (done 2026-12-25), pinned in `query-conformance.test.ts` in both storages. It held in JavaScript before. No plan a grammar emits counts to zero, so no answer over the corpora changes.
 - [ ] Resolve text through current leaf bytes, fixed unit spelling or the structured occurrence's immutable input bounds. Check UTF-8, CRLF, escaped tokens, an alias sharing its content's interval and the distinction between a token spelling and its interior. For the original pinned corpus verify the historical structured matches of 155, 34, 14 and 2 where a leaf-only provider returned zero. Record revisions if rebuilding a different corpus. Test TypeScript doc and line comment guards on independent values. Require exact evidence or a generator diagnostic. Keep undecidable coverage cases undecided.
-  - **A unit of no width reads two ways today.** In object storage the native evaluator reads its empty span, and everything else its fixed text. In typescript's `foo()\nbar();` the first statement's `terminator.eq('\n')` holds in arena storage and fails in object storage, and `eq('')` the other way round. **Its kind's fixed text is right** (the user, 2026-12-25). `sittir-prototype` settles it in the switch's step 11, where queries read from the records alone.
+  - **A unit of no width reads two ways today.** In object storage the native evaluator reads its empty span, and everything else its fixed text. In typescript's `foo()\nbar();` the first statement's `terminator.eq('\n')` holds in arena storage and fails in object storage, and `eq('')` the other way round. **Its kind's fixed text is right** (the user, 2026-12-25). `smtree-prototype` settles it in the switch's step 11, where queries read from the records alone.
 - [x] Use ECMAScript Unicode patterns in both interpreters. Refuse look-around, back-references and inline flags in the recorder, and translate every other pattern to Rust's `regex` for the native one (the user, 2026-12-24). On `café`, `x٣`, `plain` and `naïve_ünïcode`, require `^\w+$` to find only `plain`, `\d` to find none, `^[\p{L}\p{N}_]+$` to find four and `\p{Nd}` to find one. Cover astral characters, boundaries, U+FEFF, U+0085, U+2028 and invalid Unicode escapes. Rust's ASCII `\B` also matches inside a character of several bytes. Reject `i`, `m`, `s`, `g`, `y` and every flag except `u`. No flag still means Unicode. Compare diagnostics as well as successes. Leave token interior regexes alone.
   - **Compare the translation with JavaScript** on generated patterns, counted repeats inside repeats among them. A pattern both accept must give the same answer. Give a pattern `regex` finds too large, and a property it doesn't know, a diagnostic that names it.
-  - **Done.** `sittir-core`'s `pattern.rs` translates, `@sittir/common`'s `patternRefusal` refuses in the recorder and in the generator's `#match?`, and `query-patterns.test.ts` compares the two on 132 patterns and about 2,500 generated ones in Node and Bun. A wider comparison gave no wrong answer on 59,357 random patterns, less the refused ones, and 10,317 of nested repeats. Every property both sides know has the same characters, but for those Unicode 17 added or reclassified.
+  - **Done.** `semmetree-core`'s `pattern.rs` translates, `@semmetree/common`'s `patternRefusal` refuses in the recorder and in the generator's `#match?`, and `query-patterns.test.ts` compares the two on 132 patterns and about 2,500 generated ones in Node and Bun. A wider comparison gave no wrong answer on 59,357 random patterns, less the refused ones, and 10,317 of nested repeats. Every property both sides know has the same characters, but for those Unicode 17 added or reclassified.
   - **Node differs from the standard on `\B`.** Its engine also tries the middle of a surrogate pair, where `\B` holds, so `/\B/u` matches `a🎉b` in Node's own `RegExp`. Bun and the native evaluator follow the standard, which tries whole characters alone. No plan a grammar emits uses `\B`.
   - **Why no library that speaks ECMAScript:** `regress` 0.12.0 was tested on 2026-12-24. It loses the count of an inner loop on backtracking, so `(?:(?:a?a){2})+a` doesn't match `aaa` (its issue 219), and `(?:(?:a?)*)*?z` on `a` takes all the memory there is.
 
@@ -110,7 +111,7 @@ Paths below use **types** for `packages/types/src/`, **common** for `packages/co
 
 ## 4. Resume each walk and preserve the occurrence
 
-**Files** — core `query.rs`, `arena/run_nodes.rs` and `napi_engine.rs`, common `query.ts`, `handle.ts` and `record-view.ts`, `rust/crates/sittir-parity-tests/tests/query_plan.rs`, `batch_routes.rs` and `packages/common/tests/query-lifetime.test.ts`.
+**Files** — core `query.rs`, `arena/run_nodes.rs` and `napi_engine.rs`, common `query.ts`, `handle.ts` and `record-view.ts`, `rust/crates/semmetree-parity-tests/tests/query_plan.rs`, `batch_routes.rs` and `packages/common/tests/query-lifetime.test.ts`.
 
 Both object and arena walks on `feat/textref-switch` [already return per-hit routes](https://github.com/refactory-lang/sittir/commit/fb47e85f02fbba37e15aab974a772e704b1278a7). Start with `batch_routes.rs` passing. Preserve the prefix table and per-item route indices through the transport change.
 
@@ -135,7 +136,7 @@ Target the [upward navigation contract](../specs/2026-12-25-queries-design.md#up
 
 ### Built and changed trees
 
-Target [built or changed code](../specs/2026-12-25-queries-design.md#code-that-was-built-or-changed) and the rules on it in [section 2](../specs/2026-12-25-queries-design.md#2-where-a-query-starts). Owner `sittir-engine-api`. JavaScript walks the nodes that were built or changed, and Rust searches each part that stands as it was read. A tree that was only read keeps today's path. No generated table is read at run time. Where the steps of [upward navigation](#upward-navigation-and-live-handles) ask for `$query()` on built and changed roots, this is the work.
+Target [built or changed code](../specs/2026-12-25-queries-design.md#code-that-was-built-or-changed) and the rules on it in [section 2](../specs/2026-12-25-queries-design.md#2-where-a-query-starts). Owner `smtree-engine-api`. JavaScript walks the nodes that were built or changed, and Rust searches each part that stands as it was read. A tree that was only read keeps today's path. No generated table is read at run time. Where the steps of [upward navigation](#upward-navigation-and-live-handles) ask for `$query()` on built and changed roots, this is the work.
 
 Each step starts with a failing test, in both storages.
 
@@ -163,7 +164,7 @@ Each step starts with a failing test, in both storages.
 - [x] **Which stored entries are hits,** as generated code: a node or a leaf always, a word held as its kind number where its slot shows that kind as named. Take the fact from the model, the one `CellShape::shows_named` has in Rust. On the corpora of all eight languages the walk over stored slots and the native walk give the same hits on read trees.
 - [x] **The walk.** In **common** `query.ts` give `Source` a second provider beside the native one. In object storage it reads the stored slots, in arena storage the records, by generated code for each kind. It makes a node for a hit only: a count over a built tree makes none. In arena storage it makes nothing for a cell either: the places of a kind are constants in the generated code, and a chunk's words are looked up once in a walk. Each hit has the route an edit of it needs. An `$update` of a hit of a built or changed tree changes that place alone.
 - [x] **One native call with several starts.** `descendants` and `arena_descendants` take a list of starts, and the resume path says which start it stopped in. The parts come back in the order of the walk. Page sizes 1, 4 and unlimited give the same hits, and a page may end between two parts. A window and `find()` stop at their item without searching the parts after it.
-- [x] **The evaluator.** `plan-holds.ts` moves from the generator to where both it and `@sittir/common` can import it, so that JavaScript has one. It asks a node for its slots by name: the recorder keeps the accessor's name beside the slot's number. First settle the one difference a caller can meet, the spelling of a word such as python's `UR'a'` prefix ([issue 730](https://github.com/refactory-lang/sittir/issues/730), owner `sittir-cloud`).
+- [x] **The evaluator.** `plan-holds.ts` moves from the generator to where both it and `@semmetree/common` can import it, so that JavaScript has one. It asks a node for its slots by name: the recorder keeps the accessor's name beside the slot's number. First settle the one difference a caller can meet, the spelling of a word such as python's `UR'a'` prefix ([issue 730](https://github.com/refactory-lang/sittir/issues/730), owner `smtree-cloud`).
   - **Done.** The evaluator reads a word as it is written, as Rust does, so a changed node doesn't meet that difference. The portable guards still do.
 - [x] **The two tests that hold the evaluators equal** ([section 10](../specs/2026-12-25-queries-design.md#10-two-evaluators-one-meaning)). (a) In all eight languages and both storages, every operator on every slot of every node of the corpora, through Rust and through JavaScript on the same read tree, with no list of exceptions. (b) Edit a tree, search it, print it, parse the print and search that: the same hits. Texts of nodes with parts are compared where the print is the text.
 - [x] **Text conditions.** On a built or changed node with parts the condition tests its rendered text. Count the renders: one for each node asked, none for a condition that asks no such text, and none for names, literals and keywords.
@@ -197,14 +198,51 @@ Each step starts with a failing test, in both storages.
 
 - [ ] Write positive and negative type tests before adding overloads. Require the exact narrowed type from `node.$query(K)`, `engine.query(node, K)` and the explicit `$descendants.ofType(K)`. Add bare descendant verbs and iteration to the no-argument facet. Preserve slot priority over a colliding verb, explicit `$descendants` access, slot views, `$children`, detached view verbs, portable namespaces, union narrowing and project placement. Test a leaf through both entry points, a draft, a lost read, an unknown argument, an unsupported portable path and the JSX `children` slot.
 - [ ] Delegate shorthand to the existing traversal source and kind logic. Replace `ofTypeSteps`' implicit refinement callback with generated plans preserving `readsAs` row precedence and facts. Check exact, nonexact, nested, namespace, no-path, hidden capture, pinned operator and context-dependent cases against the guards. A required context that cannot be supplied must produce a documented refusal. An unavailable portable path remains empty. Keep every previously valid path working through migration.
-  - **Add `Name.Receiver` and `Name.Anonymous` to the vocabulary with the condition compiler** (the user, 2026-12-29: "Yes, add the markers"). They are decided, only their time is open: a receiver's `name` is typed `Name.Receiver`, as java's `this` and rust's `self`, and a function's that has none `Name.Anonymous`, as python's lambda. A condition on `name` is their one reader, so they land in the change that compiles it, with a test that asks for the name of each.
-  - **Rename a qualified name's last part from `name` to `segment` in the same change** (approved by the user, 2026-12-29), in C#, Go, Java, Python, Rust and TypeScript. `name` then stays as a condition field, read through `segment`, so a condition on `name` keeps working and callers change once. The slot is claimed in the bindings, so the direct API's `name()` becomes `segment()` too: list the languages and kinds as an API row.
+  - Conditions after such a selection are [portable conditions](#portable-conditions), with tasks of their own.
 - [ ] Decide a claim that depends on the enclosing node with that node: in `ofType` the walk passes it, and in a guard the view's route finds it. Start with python, where the `decorated_definition` around a `def` decides `declaration.member.method.static` and `.class` by `@staticmethod` and `@classmethod`, and the accessors by `@property` and `@x.setter`. Until then `is` and `ofType` answer from the `def` alone, so a static or class method answers as `declaration.function` (the user, 2026-12-23: "Accept for now"), and a test pins the rows. Require a guard to agree with `read` for a node reached through its decorated definition and for one a query returned.
 - [ ] Lower `where('x')` and `where(p => p.$text.eq('x'))` identically, and likewise `where(/^get/)` and `where(p => p.$text.match(/^get/))`. Exercise a Rust match arm's `match` slot. Restrict self tests to kinds exposing `$text()`. Verify both TypeScript errors and JavaScript refusals on an incompatible union, primitive items, a TypeScript private name `#p` and a Rust lifetime `'a`. Diagnostics for the last two name `content` and `name` respectively. Verify the explicit slot tests pass. Reject numeric and boolean shorthand, a plain boolean return, mutation and arbitrary recorder calls.
 - [ ] Lower `slot.some(cond)`, `slot.at(i)` and `slot.count()` comparisons. On two parameters with facts `(x, required)` and `(y, optional)`, require “some x” and “some optional” to hold independently while “some optional x” fails. Include a nested child, negated existential, empty reach, first, last, only, rest, out-of-range index, delimiter flags and count thresholds around zero. Test boolean accessor values separately from keyword hits.
 - [ ] Extend `compileFor`, `sharedPlan` and `pushdown` for per-kind dispatch. Keep differently numbered fields and genuinely different predicates in one ordered scan. Exercise two colliding grammar ids, an empty intersection and a later condition after a type guard. Count zero hydrations for rejected entries even when their kinds take different branches.
 
 **Exit** — Type errors are matched by runtime diagnostics where observable. Every supported refinement and recorded condition stays native until a user callback. The older explicit traversal remains equivalent.
+
+### Portable conditions
+
+Target [conditions on a portable path](../specs/2026-12-25-queries-design.md#conditions-on-a-portable-path) and the [fields only a condition has](../specs/2026-09-13-bindings-and-vocabulary-design.md#37-fields-only-a-condition-has). The [trial](../probes/2026-12-31-condition-fields/README.md) has the declarations, a reader that finds them, the checks, 68 examples and what wasn't tried. Three pull requests. The third stands alone and can go first.
+
+**First: the fields in the vocabulary.** Owner `smtree-vocab`, [issue 1829](https://github.com/refactory-lang/sittir/issues/1829). No read and no build changes.
+
+**Files** — types `vocabulary/utils.ts` and the vocabulary files of the trial's `declarations.diff`, codegen `bindings/pinned-vocabulary.ts` and `bindings/vocabulary.ts`, tools `vocabulary/plan.ts`, `packages/tools/tests/feature-guard.test.ts` and `packages/types/tests/vocabulary-consumers.test-d.ts`.
+
+- [ ] Start with the failing tests: each mistake of the trial's `mistakes.mts` with its message, and a fixture vocabulary with a field of one step and one of two.
+- [ ] Add `BoundTo`, `Name.Receiver` and `Name.Anonymous` to `utils.ts`. The reader keeps fields apart from slots: `Vocabulary.slots(path)` never lists one, and `Vocabulary.fields(path)` lists nothing else. Whoever reads slots today, the inventory, the map and the generated packages, sees no difference.
+- [ ] Put the checks into the plan of `vocabulary-features`, beside its other issues, for each language's composition.
+- [ ] Declare the fields of the spec's table and the two markers, each as an optional member. `identifier.qualified` keeps its slot `name` for now, so `BoundTo<'property.name'>` already finds it. Its own field comes with the rename below.
+- [ ] Leave the fields out of the types of structures (`NamedModifiers`), so that `V.Structure` of `expression.member` has no `name`. Pin it with a type test, together with a structure that gives one and is refused.
+- [ ] Regenerate all languages. Expect the fingerprint of the vocabulary to change and nothing else. Anything more is a finding, and the work stops there.
+
+**Second: conditions by the vocabulary's names.** Owner `smtree-engine-api`, [issue 1840](https://github.com/refactory-lang/sittir/issues/1840).
+
+**Files** — types `query.ts`, common `query.ts` (`ofTypeSteps`, `whereStep`, `knownKinds`, `recorder`), emitters `overlays/portable/read-tests.ts` and the portable module it writes, core `query.rs` where a plan needs a step it lacks, `packages/common/tests/query-portable.test.ts` and a corpus test in `packages/tools/tests/`.
+
+- [ ] Start with the failing tests, in both storages: every row of the trial's `examples.txt` as a condition and turned round with `not`, the two tables of the spec, and the spec's first example in all six languages. `nodes.ofType(P.expression.call).where(c => c.callee.some(t => t.name.eq('f')))` has to run unchanged in each of them. So has `c.arguments.count().eq(0)`, which finds `g()` in each. Python's `Call`, typescript's `NewExpression` and c#'s `ObjectCreationExpression` hold the argument list as one node, and a count by the grammar's slot gives 1 there.
+- [ ] Generate for each path and each grammar kind how every name of the path is reached, from the claims the portable read is made from, so that the two can't differ. It is generated code: no table is read at run time. A field is followed at generation, through the kinds its slot can hold, and ends in one test for each of them.
+- [ ] Record with the names of the last `ofType`: the path's after a portable path, the grammar's after one of its kinds. Pin both orders on typescript's `function g(): T`, with `'T'` and with `': T'`. After a portable path, a name the path doesn't declare is refused, and the message names the vocabulary's word where the grammar has the slot under another (`function` is `callee`). A name that a form lacks gives that form a test that fails.
+- [ ] Compare what the portable read gives: the text it gives, or the code of a value with a path. For `name`, follow the spec's table, without decoding anything.
+- [ ] Type it. After a portable path `where` gets the path's names from the vocabulary's map, and a node that is returned keeps its grammar type. Pin a name the path doesn't have, a grammar's slot name and a field as errors.
+- [ ] Rename a qualified name's last part from `name` to `segment` in the same change (the user, 2026-12-29), and declare `name?: BoundTo<'segment.name'>` there. A condition on `name` then works before and after, and callers change once. The claim names the slot for both APIs, so the direct API's `name()` becomes `segment()`: list the languages and kinds as an API row.
+- [ ] Give the two name markers their reader: a condition on `name` of a receiver or a lambda fails, and one that could hold for nothing else is refused with the reason.
+- [ ] Over the corpora of all languages, take every text a portable read gives in a slot, ask for it with `eq`, and find the node it was read from.
+- [ ] Measure on ARM64: building a view, and a condition over a large file against the same condition on the grammar's kind. For a path that the kind alone decides, a node that fails is never made in JavaScript.
+
+**Third: a test that isn't returned is refused.** Owner `smtree-engine-api`, [issue 1942](https://github.com/refactory-lang/sittir/issues/1942).
+
+**Files** — common `query.ts` (`cond`, `whereStep`, `itemsMeeting`, `shapeSome`), the JSDoc of `where` and `some` in types `query.ts`, `packages/common/tests/query-conformance.test.ts`.
+
+- [ ] Start with the failing tests, in both storages and inside `some` too: `a && b`, `a ? b : c` and a first test that is made and not used are refused, and the message names `.and()`, `.or()` and `.not()`. Two tests made first, one of them picked by a flag, are refused, and the same with each made in its own branch works. `a || b` is accepted and tests `a` alone.
+- [ ] While the function runs, every test it makes goes on a list, and `and`, `or` and `not` take those they join off it. If another than the returned one is left, refuse. A `where` inside the function keeps a list of its own, and a function that throws leaves none behind.
+- [ ] Name the lint rule `@typescript-eslint/no-unnecessary-condition` in the JSDoc, since `||` can't be seen.
+- [ ] Measure a view with one test and with three. On a laptop the trial went from 1.3 to at most 2.0 µs and from 2.8 to at most 4.4 µs, and nothing is added for a node.
 
 ## 6. Windows and terminals
 
@@ -264,8 +302,8 @@ pnpm exec vitest run packages/common/tests/query \
   packages/rust/tests/query-slot-hits.test.ts packages/rust/tests/is-guards.test.ts
 pnpm exec vitest run packages/codegen/src/emitters/__tests__/native-typings.test.ts \
   packages/codegen/src/emitters/__tests__/native-crossings.test.ts
-cargo test -p sittir-parity-tests --no-default-features --test query_plan
-cargo test -p sittir-parity-tests --no-default-features --features arena --test query_plan
+cargo test -p semmetree-parity-tests --no-default-features --test query_plan
+cargo test -p semmetree-parity-tests --no-default-features --features arena --test query_plan
 ```
 
 ```sh
@@ -274,7 +312,7 @@ set -e
 : "${label:?use base or candidate}"
 mkdir -p "$out/$label"
 git rev-parse HEAD > "$out/$label/revision"
-SITTIR_REGEN_FORCE=1 pnpm run validate:native
+SMTREE_REGEN_FORCE=1 pnpm run validate:native
 cp packages/tools/validation-report.json "$out/$label/object.json"
 pnpm exec tsx packages/cli/src/cli.ts validate counts --node-storage arena
 cp packages/tools/validation-report.json "$out/$label/arena.json"
@@ -283,7 +321,7 @@ pnpm run build
 pnpm run type-check
 pnpm test
 cargo test --workspace --no-default-features
-cargo test --workspace --no-default-features --features sittir-parity-tests/arena
+cargo test --workspace --no-default-features --features semmetree-parity-tests/arena
 ```
 
 - [ ] Compare validation rows for all grammars and both modes. Expect no unexplained movement. Run the current native query driver on built release packages locally. Keep query timings out of the paired TextRef runner. Use the same machine, corpus, settings and seven repetitions on each revision. Report median and spread for cold compilation, warm reuse, first hit, drain, no-hit, direct guards and aggregates, plus peak and retained bytes. Include the wide list and fixed-width depth series.

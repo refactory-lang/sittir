@@ -1,8 +1,8 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
+import type { GrammarDiagnostic } from '@semmetree/model/diagnostics';
 import { lead } from '../primitives/lead.ts';
 import { match } from '../primitives/narrow.ts';
-import type { GrammarRecord } from '@sittir/model/rule-patterns';
+import type { GrammarRecord } from '@semmetree/model/rule-patterns';
 import { verbCtxOf } from '../verbs/copy.ts';
 import { provenanceOf, type Effect } from '../verbs/effects.ts';
 import { applyLeads } from '../verbs/lead.ts';

@@ -1,4 +1,4 @@
-import type { QueryPlan, QuerySlots, SlotModifierRefusal, SlotModifierTest } from '@sittir/types';
+import type { QueryPlan, QuerySlots, SlotModifierRefusal, SlotModifierTest } from '@semmetree/types';
 import { queryFacet, type DescendantWalk, type QueryHooks } from '../../src/query.ts';
 import { holdTreeOn, mintTreeToken, registerTree } from '../../src/tree-token.ts';
 import { holdsKinds } from '../../src/language.ts';
@@ -47,7 +47,7 @@ export function queryContext<View>(querySlots: QuerySlots, membership = IDENTITY
 		kindTest: holdsKinds,
 		queryPaths: undefined,
 		kindName: (kind) => `kind_${kind}`,
-		wrap: (data) => data,
+		viewRead: (data) => data,
 		view: (data) => data
 	};
 	const facet = queryFacet(node, hooks) as { readonly $descendants: View };

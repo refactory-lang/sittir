@@ -1,4 +1,4 @@
-//! Probe: what a transport attribute macro expands to. Not sittir code.
+//! Probe: what a transport attribute macro expands to. Not semmetree code.
 //!
 //! `#[transport(kind = "function_item", layout = ["fn", "->"])]` on a struct whose fields carry
 //! `#[slot(field = "name")]`, `#[slot(kinds = ["where_clause"], tokens = ["async"])]` or `#[trivia]`.

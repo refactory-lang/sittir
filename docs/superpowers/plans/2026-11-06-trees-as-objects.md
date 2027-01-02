@@ -10,7 +10,7 @@
 - Arena storage: no `Tree` object. The engine's arena holds each tree in a held-tree table slot, counted once by the parse root and once by each link record. A read handle names its tree by slot and tree id, as an uncounted borrow.
 - The native render finds its sources and options layer from the node.
 
-**Tech stack:** Rust (sittir-core, napi-rs 3.15 at `napi10`), the TypeScript engine in `packages/common`, the wrap emitter in `packages/codegen`, and the tools' validators.
+**Tech stack:** Rust (semmetree-core, napi-rs 3.15 at `napi10`), the TypeScript engine in `packages/common`, the wrap emitter in `packages/codegen`, and the tools' validators.
 
 **Spec:** `docs/superpowers/specs/2026-10-23-engine-dylib-migration-design.md`, sections "Tree holders" and "A coordinate carries its tree" (amended on 2026-11-06, most recently for the per-storage holders). Read them first.
 
@@ -22,7 +22,7 @@
 - The generated `[TREE]` stamps: python 354, typescript 480, rust 482, regex 60 and scm 48 sites.
 - The native render's tree id is at `napi_engine.rs:612-660, 945, 974`, and `renderTreeOf` at `engine.ts:70-73`.
 
-**Executor:** sittir-engine-api. **Reviewer:** sittir-brainstorm, at the end of every task. **Base:** master after the shared-library plan (`docs/archive/superpowers/plans/2026-11-06-engine-dylib-library.md`) merges.
+**Executor:** smtree-engine-api. **Reviewer:** smtree-brainstorm, at the end of every task. **Base:** master after the shared-library plan (`docs/archive/superpowers/plans/2026-11-06-engine-dylib-library.md`) merges.
 
 ## Global Constraints
 
@@ -51,9 +51,9 @@
 ### Task 1: The tree cell and its per-tree borrow
 
 **Files:**
-- Modify: `rust/crates/sittir-core/src/engine.rs` (`ParsedTree`, and a new `TreeCell`).
-- Modify: `rust/crates/sittir-core/src/napi_engine.rs`. `LIVE_TREES` holds `Arc<TreeCell>` per tree. `with_live_tree`, `change_trees` and `with_live_trees` borrow per tree.
-- Test: `rust/crates/sittir-core/tests/tree_cell.rs`.
+- Modify: `rust/crates/semmetree-core/src/engine.rs` (`ParsedTree`, and a new `TreeCell`).
+- Modify: `rust/crates/semmetree-core/src/napi_engine.rs`. `LIVE_TREES` holds `Arc<TreeCell>` per tree. `with_live_tree`, `change_trees` and `with_live_trees` borrow per tree.
+- Test: `rust/crates/semmetree-core/tests/tree_cell.rs`.
 
 **Interfaces:**
 - Produces:
@@ -68,7 +68,7 @@
   - a `write` to cell B while cell A is read succeeds;
   - a second `read` alongside the first succeeds;
   - the compile-time assertion is present.
-- [ ] **Step 2:** Run `cargo test -p sittir-core --test tree_cell`. It fails.
+- [ ] **Step 2:** Run `cargo test -p semmetree-core --test tree_cell`. It fails.
 - [ ] **Step 3: Implement.** Writes to the sides go through `TreeWrite`. Placed sides keep their lock-free `&self` path (`trivia_table/place.rs`).
 - [ ] **Step 4:** Run the tests, then the three-way verification. A render with a write to another tree in it is now allowed, so the engine test that pinned "any write during any render is refused" changes. The commit message names that change and why.
 - [ ] **Step 5: Commit:** `refactor(core): each parsed tree carries its own non-blocking borrow`.
@@ -130,7 +130,7 @@
 - Modify: `packages/common/src/built-arena.ts`. `#trees` and the `holdTree` calls in `link` and `rebuiltFrom` go, and the JavaScript LINK twin (`:829-845`) reads the slot.
 - Modify: `packages/common/src/{read,record-view,handle,engine,create-engine}.ts`. An arena `TreeHandle` carries the slot and tree id, and holds no `Tree` object. `handleDispose` on a parse root releases the root's count.
 - Modify: `packages/tools/src/validate/layout-runs.ts` and `packages/tools/src/profile/native-hydration.ts`, which release their roots in arena storage.
-- Test: `rust/crates/sittir-core/tests/arena_held_trees.rs` and `packages/common/tests/arena-held-trees.test.ts`.
+- Test: `rust/crates/semmetree-core/tests/arena_held_trees.rs` and `packages/common/tests/arena-held-trees.test.ts`.
 
 **Interfaces:**
 - Consumes: Task 1's `TreeRef`, and Task 3's coordinate.

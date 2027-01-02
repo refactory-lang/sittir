@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { compileGrammar } from '../compile.ts';
 import { AssembledSupertype, concreteKindsOf } from '../model/node-map.ts';
 import { grammarPackage } from '../../grammars.ts';
-import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
+import { FULL_PIPELINE_TIMEOUT } from '@semmetree/model/timeouts';
 
 describe('a token-form supertype nested under another supertype arm', () => {
 	it.each([

@@ -1,6 +1,6 @@
-import { slotFactsOf } from '@sittir/model/portable-unread';
+import { slotFactsOf } from '@semmetree/model/portable-unread';
 import { GENERATED_HEADER_TEXT } from '../../util/generated-source.ts';
-import type { ItemPlace, PortableStep, QueryPlan, QuerySubject, SlotSubject, StepAnchor } from '@sittir/types/query-plan';
+import type { ItemPlace, PortableStep, QueryPlan, QuerySubject, SlotSubject, StepAnchor } from '@semmetree/types/query-plan';
 import type { PortableReadInput } from '../inputs/portable-project.ts';
 import { codeKit, pinnedGapsOf, regexOf, type B, type Built, type Expression, type Operand, type Primary, type Statement, type TypeNode, type UnionArm } from './code.ts';
 import type { PinnedKinds } from './engine.ts';
@@ -38,7 +38,6 @@ export interface Reached {
 
 export interface ReadImports {
 	readonly values: string;
-	readonly natives?: string;
 	readonly paths?: string;
 }
 
@@ -96,7 +95,7 @@ export function readKitOf(builders: B, input: PortableReadInput, imports: ReadIm
 		return { kept: statements.filter((statement) => kept.has(statement)), live };
 	};
 	const t = tracked(pinnedGapsOf(builders, pin), '') as B;
-	const { id, dot, call, str, num, binary, paren: parenthesized, ternary: conditional, ret, block: plainBlock, when, constant, union, objectOf } = codeKit(t, kinds);
+	const { id, dot, call, str, num, binary, paren: parenthesized, ternary: conditional, ret, block: plainBlock, when, constant, kindSwitch, union, objectOf } = codeKit(t, kinds);
 	const isConstant = (operand: unknown): operand is typeof t.true | typeof t.false => operand === t.true || operand === t.false;
 	const constantOf = (operand: unknown): boolean | undefined => (isConstant(operand) ? operand === t.true : undefined);
 	const paren = (value: Expression) => (isConstant(value) ? value : parenthesized(value));
@@ -179,20 +178,7 @@ export function readKitOf(builders: B, input: PortableReadInput, imports: ReadIm
 		if (name === undefined) {
 			name = `kinds${kindSets.size}`;
 			kindSets.set(key, name);
-			kindSetFunctions.push(
-				constant(
-					name,
-					lambda(
-						block(
-							t.switchStatement({
-								value: paren(id('kind')),
-								body: t.switchBody(...sorted.map((k, i) => t.switchCase({ labels: num(k), statements: i === sorted.length - 1 ? [ret(t.true)] : [] })), t.switchDefault({ statements: [ret(t.false)] }))
-							})
-						),
-						'kind'
-					)
-				)
-			);
+			kindSetFunctions.push(constant(name, lambda(block(kindSwitch(id('kind'), sorted)), 'kind')));
 		}
 		return id(name);
 	};
@@ -234,15 +220,10 @@ export function readKitOf(builders: B, input: PortableReadInput, imports: ReadIm
 		return held;
 	};
 
-	let natives = false;
 	const directRead = (at: string, kind: number, accessor: string): Primary => {
 		const row = rowOf(kind, accessor)!;
 		if (input.hoisted[kind]?.includes(accessor) !== true) return call(dot(id(at), accessor));
-		if (imports.natives === undefined) return call(value('storedSlotRead'), id(at), str(accessor), str(row[3]));
-		natives = true;
-		if (rootFacts !== undefined && kind === rootKindNow) rootFacts.push(`native:${kind}:${accessor}`);
-		const native = t.nonNullExpression(dot(t.nonNullExpression(t.subscriptExpression({ object: id('nativeSlots'), index: num(kind) })), accessor));
-		return call(value('storedRead'), id(at), native, str(accessor), str(row[3]));
+		return call(value('storedSlotRead'), id(at), str(accessor), str(row[3]));
 	};
 
 	interface Scope {
@@ -491,7 +472,6 @@ export function readKitOf(builders: B, input: PortableReadInput, imports: ReadIm
 		const liveIn = (names: ReadonlySet<string>): readonly string[] => [...names].filter((name) => live.has(name)).sort();
 		const imported = [
 			importOf(liveIn(used), imports.values),
-			...(natives && live.has('nativeSlots') ? [importOf(['nativeSlots'], imports.natives!)] : []),
 			...(imports.paths === undefined || liveIn(usedPaths).length === 0 ? [] : [importOf(liveIn(usedPaths), imports.paths)])
 		];
 		return t.program({ statements: [imported[0]!.$trivia.leading(t.comment.line(` ${GENERATED_HEADER_TEXT}`)), ...imported.slice(1), ...kept] });

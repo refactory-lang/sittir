@@ -63,8 +63,8 @@ import {
 	resolveFieldStorageInfo,
 	valueStorageOf
 } from '../compiler/model/field-storage.ts';
-import { findOwnKindEntry } from '@sittir/model/symbol-table';
-import type { DelimiterMode } from '@sittir/model/rule';
+import { findOwnKindEntry } from '@semmetree/model/symbol-table';
+import type { DelimiterMode } from '@semmetree/model/rule';
 
 export { isAuthoredCompound, canonicalSeparatedListField };
 
@@ -96,9 +96,10 @@ export function listDelimitersOf(slot: AssembledNonterminal | undefined, node: S
 import type { KindEnumEntry } from '../compiler/model/kind-discriminant.ts';
 import type { TypeExpression } from './inputs/type-expression.ts';
 import type { NumericArguments } from './interior.ts';
+import { notFollowing } from '../compiler/model/spelled-trivia.ts';
 import type { SignatureInput, SignatureParameter, TypeParameter } from './inputs/types.ts';
 import { printParameter, printSignatureLine, printTypeParameters } from './type-items.ts';
-import { parenthesizeUnion, arrayType, genericType, intersectionType, literalType, objectType, parenthesizedType, predefinedType, printTypeExpression, qualifiedIdentifier, readonlyType, restType, tupleParameter, tupleType, typeIdentifier, unionType, verbatimType } from './type-expression.ts';
+import { parenthesizeUnion, arrayType, genericType, intersectionType, literalType, objectType, parenthesizedType, predefinedType, printTypeExpression, qualifiedIdentifier, readonlyType, restType, stringUnionType, tupleParameter, tupleType, typeIdentifier, unionType, verbatimType } from './type-expression.ts';
 import { kindIdType, kindIdRef, kindDiscriminantEntry, findKindEntryForLiteral, kindDiscriminantExpr, kindDiscriminantExprForId, kindDiscriminantExprForLiteral } from './kind-discriminant.ts';
 import { findKindEntry, hasCatalogEntry } from '../compiler/model/kind-discriminant.ts';
 import { emptyForms, type InnerSideCtx } from '../compiler/model/trivia.ts';
@@ -351,7 +352,29 @@ export function shadowedWordsAt(holder: { readonly kind: string; readonly typeNa
 	return withRefused ? unionType([wordsAt('RefusedWordsAt'), shadowed]) : shadowed;
 }
 
+function startingWith(texts: readonly string[], starts: readonly string[]): TypeExpression {
+	return unionType([...texts.map((text) => literalType(text)), genericType('StartingWith', stringUnionType(starts))]);
+}
+
+export function refusedStartsOf(node: AssembledNode): { readonly content: TypeExpression; readonly input: TypeExpression } | undefined {
+	const nodeStorage = storageNodeOf(node);
+	const form = nodeStorage instanceof AbstractAssembledCompound ? nodeStorage.fullForm : undefined;
+	const starts = form?.open.followedBy === undefined ? undefined : notFollowing(form.open.followedBy);
+	if (form === undefined || starts === undefined) return undefined;
+	const [open] = form.open.texts as [string];
+	const bare = starts.filter((start) => !start.startsWith(open) && !open.startsWith(start));
+	const input = form.close.texts[0] === '' ? startingWith(['', open], [...bare, ...starts.map((start) => `${open}${start}`)]) : startingWith([''], bare);
+	return { content: startingWith([''], starts), input };
+}
+
 export function coercerShadow(node: AssembledNode, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[], withRefused: boolean): TypeExpression | undefined {
+	const starts = refusedStartsOf(node);
+	const shadow = shadowedInputOf(node, nodeMap, kindEntries, withRefused);
+	if (starts === undefined) return shadow;
+	return unionType([...(shadow === undefined ? [] : [shadow]), genericType('ShadowsTexts', starts.input)]);
+}
+
+function shadowedInputOf(node: AssembledNode, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[], withRefused: boolean): TypeExpression | undefined {
 	const storage = storageNodeOf(node);
 	if (storage instanceof AssembledList) return storage.slots.length === 1 ? shadowedWordsAt(node, storage.slots[0], nodeMap, kindEntries, false) : undefined;
 	const bare = fromBareInput(node, nodeMap) === 'value' ? bareValueSlot(node, nodeMap) : undefined;
@@ -460,26 +483,18 @@ export interface ScalarLeafKinds {
 	readonly boolean?: BooleanLeafKinds;
 }
 
-const BOOLEAN_TEXTS = ['true', 'false'] as const;
-
 function booleanLeafKinds(nodeMap: NodeMap): BooleanLeafKinds | undefined {
-	for (const node of nodeMap.nodes.values()) {
-		const nodeStorage = storageNodeOf(node);
-		if (!(nodeStorage instanceof AssembledEnum)) continue;
-		const byText = new Map([...nodeStorage.resolvedByText].map(([text, entry]) => [text.toLowerCase(), entry.kind]));
-		if (byText.size !== 2 || !BOOLEAN_TEXTS.every((t) => byText.has(t))) continue;
-		return { trueKind: byText.get('true')!, falseKind: byText.get('false')! };
-	}
-	const keywords = new Map<string, string>();
-	const hiddenKeywords = new Map<string, string>();
-	for (const [kind, node] of nodeMap.nodes) {
-		const nodeStorage = storageNodeOf(node);
-		if (nodeStorage instanceof AssembledKeyword && BOOLEAN_TEXTS.includes(nodeStorage.text.toLowerCase() as 'true' | 'false'))
-			(node.hidden ? hiddenKeywords : keywords).set(nodeStorage.text.toLowerCase(), node.hidden ? (nodeStorage.resolvedKind ?? kind) : kind);
-	}
-	for (const [text, kind] of hiddenKeywords) if (!keywords.has(text)) keywords.set(text, kind);
-	if (!BOOLEAN_TEXTS.every((t) => keywords.has(t))) return undefined;
-	return { trueKind: keywords.get('true')!, falseKind: keywords.get('false')! };
+	const kindOf = (value: boolean): string | undefined => {
+		for (const [kind, node] of nodeMap.nodes) {
+			const claim = node.claims.find((claimed) => claimed.value === value && claimed.path === `literal.boolean.${value}`);
+			if (claim === undefined) continue;
+			const storage = storageNodeOf(node);
+			return claim.text !== undefined && storage instanceof AssembledEnum ? storage.resolvedByText.get(claim.text)?.kind : kind;
+		}
+		return undefined;
+	};
+	const [trueKind, falseKind] = [kindOf(true), kindOf(false)];
+	return trueKind === undefined || falseKind === undefined ? undefined : { trueKind, falseKind };
 }
 
 export function scalarLeafKinds(nodeMap: NodeMap): ScalarLeafKinds {
@@ -890,10 +905,10 @@ export function escForSource(s: string): string {
 		.replace(/\t/g, '\\t');
 }
 
-export const DELIMITER_IMPORT = "import { Delimiter } from '@sittir/common/utils';";
+export const DELIMITER_IMPORT = "import { Delimiter } from '@semmetree/common/utils';";
 
 const NAMED_IMPORT = /^(import (?:type )?)\{ (.*) \}( from .*)$/;
-const NAMESPACE_IMPORT = /^import \* as (\w+) from /;
+const NAMESPACE_IMPORT = /^import (?:type )?\* as (\w+) from /;
 
 export function importLocalName(specifier: string): string {
 	return specifier.replace(/^type /, '').split(' as ').at(-1)!;
@@ -1009,13 +1024,14 @@ export function nodeType(kind: string, typeName: string, nodeMap: NodeMap, prefi
 export const nodeTypeText = (kind: string, typeName: string, nodeMap: NodeMap, prefix: string, foldMemberText?: FoldMemberText): string =>
 	printTypeExpression(nodeType(kind, typeName, nodeMap, prefix, foldMemberTypeOf(foldMemberText)));
 
+const usesNamespace = (body: string, name: string): boolean => new RegExp(`(?<![\\w$.])${name}\\.|\\btypeof ${name}(?![\\w$])`).test(body);
+
 export function pruneUnusedImports(lines: readonly string[], names: readonly string[]): string[] {
 	const body = lines.filter((l) => !l.startsWith('import ')).join('\n');
 	const unused = new Set(names.filter((name) => !new RegExp(`(?<![\\w$])${name}(?![\\w$])`).test(body)));
-	if (unused.size === 0) return [...lines];
 	return lines.flatMap((l) => {
-		const namespace = NAMESPACE_IMPORT.exec(l);
-		if (namespace) return unused.has(namespace[1]!) ? [] : [l];
+		const namespace = NAMESPACE_IMPORT.exec(l)?.[1];
+		if (namespace !== undefined) return names.includes(namespace) && !usesNamespace(body, namespace) ? [] : [l];
 		const m = NAMED_IMPORT.exec(l);
 		if (!m) return [l];
 		const specifiers = m[2]!.split(', ');

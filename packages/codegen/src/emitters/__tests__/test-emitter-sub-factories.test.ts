@@ -1,8 +1,8 @@
 import type { NodeMapWithIdTables } from '../../__tests__/helpers/node-map-fixtures.ts';
 import { assemblePredicted } from '../../__tests__/helpers/linked.ts';
-import { CHOICE, FIELD, PATTERN, SEQ, STRING, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
+import { CHOICE, FIELD, PATTERN, SEQ, STRING, SYMBOL } from '@semmetree/model/rule-types'; // @rule-type-consts
 import { describe, it, expect } from 'vitest';
-import type { Rule } from '@sittir/model/rule';
+import type { Rule } from '@semmetree/model/rule';
 import type { RawGrammar } from '../../compiler/types.ts';
 import { stampAutomaticVariants } from '../../dsl/automatic-variants.ts';
 import { predictedSymbolSourceOf } from '../../dsl/symbol-table.ts';
@@ -11,9 +11,9 @@ import { printValueExpression } from '../value-expression.ts';
 import type { NodeTestCase } from '../inputs/tests.ts';
 import { evaluatePackage } from '../../dsl/evaluate-package.ts';
 import { grammarPackage } from '../../grammars.ts';
-import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
+import { FULL_PIPELINE_TIMEOUT } from '@semmetree/model/timeouts';
 import { tokenSeam } from '../render-body.ts';
-import { slot, text } from '@sittir/model/render-body';
+import { slot, text } from '@semmetree/model/render-body';
 
 // ---------------------------------------------------------------------------
 // Same synthetic grammar shape as overlays/polymorphs.ts's own test fixture:
@@ -28,7 +28,8 @@ function labelArms(rules: Record<string, Rule<'evaluate'>>): Record<string, Rule
 		new Set(),
 		new Set(),
 		new Set(),
-		predictedSymbolSourceOf({ rules: stamped as never, externals: [], inline: [], supertypes: [], extras: [], word: null })
+		predictedSymbolSourceOf({ rules: stamped as never, externals: [], inline: [], supertypes: [], extras: [], word: null }),
+		new Set()
 	);
 	return stamped as Record<string, Rule<'evaluate'>>;
 }

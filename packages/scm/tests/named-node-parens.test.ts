@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 import scm from '../src/index.ts';
-import { sharedEngine } from '@sittir/common/testing';
+import { sharedEngine } from '@semmetree/common/testing';
 
 const engine = await sharedEngine(() => createEngine(scm));
 

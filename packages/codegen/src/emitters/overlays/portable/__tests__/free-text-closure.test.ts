@@ -2,7 +2,7 @@ import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
+import { FULL_PIPELINE_TIMEOUT } from '@semmetree/model/timeouts';
 import { bindingsPathIn } from '../../../../bindings/facts.ts';
 import { compileGrammar, type Compilation } from '../../../../compiler/compile.ts';
 import { loadPackageIdTables } from '../../../../compiler/generated-metadata.ts';
@@ -22,7 +22,7 @@ const REFINED_STRINGS = /^\(\(string \(string_start\) @_p\).*\n/gm;
 const claim = (path: string, ...tests: readonly string[]): string => `((string (string_start) @_p) @${path} ${tests.map((pattern) => `(#match? @_p "${pattern}")`).join(' ')})`;
 
 const exactWith = async (claims: readonly string[]): Promise<ExactSlots> => {
-	const dir = mkdtempSync(join(tmpdir(), 'sittir-free-text-'));
+	const dir = mkdtempSync(join(tmpdir(), 'semmetree-free-text-'));
 	writeFileSync(bindingsPathIn(dir), `${readFileSync(bindingsPathIn(compilation.package.dir), 'utf8').replace(REFINED_STRINGS, '')}${claims.join('\n')}\n`);
 	const generated = await generate({ grammar: 'python', outputDir: join(dir, 'src'), compilation: { ...compilation, package: { ...compilation.package, dir } } });
 	if (generated.portableMap === undefined) throw new Error('python has no portable map');

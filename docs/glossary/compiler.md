@@ -622,7 +622,7 @@ Every node also gets the key it resolved to as its `typeKey`: the key the engine
 // SEQ is a real structural body, not a wrapper collapse, most commonly
 // a polymorph-variant-adopted arm materialized as its own hidden kind
 // (e.g. python's `_simple_pattern_negative`, `SEQ[OPTIONAL('-'),
-// CHOICE(integer, float)]` — `grammar.sittir.ts`'s `_simple_pattern: { '11':
+// CHOICE(integer, float)]` — `grammar.smtree.ts`'s `_simple_pattern: { '11':
 // 'negative' }`). Recursing into a SEQ's members here would be WRONG:
 // the caller's "opaque → keep the hidden name as-is" fallback
 // (`resolveHiddenSubtypes`'s `resolved.length === 0` branch) is what
@@ -645,7 +645,7 @@ Every node also gets the key it resolved to as its `typeKey`: the key the engine
 ```text
 /**
  * What hydration needs beside the NodeMap: `inline`, the grammar's declared
- * inline kinds (`.sittir/src/grammar.json` `inline` list), which the parser
+ * inline kinds (`.smtree/src/grammar.json` `inline` list), which the parser
  * never issues a node for and which may therefore be referenced without
  * being assembled; `reportedAbsentNames`, the names whose absence is already
  * reported (the undefined names link records, and the kinds assemble
@@ -1050,7 +1050,7 @@ A literal repeated as a whole (`isCountedLiteral`), whether a flattened STRING o
 
 ### `packages/codegen/src/compiler/codegen-switches.ts::CODEGEN_SWITCHES`
 
-The environment variables that change what codegen emits, declared once: `SITTIR_SLOT_PRESERVATION`, `SITTIR_UNION_SLOT_ROUTING` and `SITTIR_ASSERT_UNIVERSAL_SHAPE`. Each reader reads its switch through `codegenSwitch`, and the source hash (`setCodegenSwitches`) hashes from the same list, so a switch cannot be added without reaching the hash. A variable the generated package reads at run time, or one that only locates a build, is not codegen input and is not listed.
+The environment variables that change what codegen emits, declared once: `SMTREE_SLOT_PRESERVATION`, `SMTREE_UNION_SLOT_ROUTING` and `SMTREE_ASSERT_UNIVERSAL_SHAPE`. Each reader reads its switch through `codegenSwitch`, and the source hash (`setCodegenSwitches`) hashes from the same list, so a switch cannot be added without reaching the hash. A variable the generated package reads at run time, or one that only locates a build, is not codegen input and is not listed.
 
 ### `packages/codegen/src/compiler/codegen-switches.ts::CodegenSwitch`
 
@@ -1660,10 +1660,10 @@ records and every record the gate saw when it does not pass. The config names th
 caller resolves it once. The node map is then finished (`completeNodeMap`), which ends with the surface pass (`compiler/model/surface.ts::deriveSurface`).
 It does not check that a package's grammar bindings are fresh: generation compiles through `generate.ts::compileForGeneration`, which does.
 The config's `evaluation` options pass through to `evaluatePackage` unchanged.
-When a witness is judged by parsing (`diagnostics/rule-causes.ts::judgesWitnessText`), it loads our built parser, the package's own when the id tables are predicted (bindings only name what a grammar reads, so the parser built with them judges a grammar evaluated without them), and upstream's parser from the committed `.sittir/upstream.wasm` (`generated-metadata.ts::upstreamLanguageOf`, refused as `stale-parser` when the file is absent or its bytes are not the ones its record names) for the gate, and disposes of it when the compile returns. It does not rebuild that file or check it against its key: the regen does both before it compiles (`transpile/compile-parser.ts::ensureUpstreamWasm`).
+When a witness is judged by parsing (`diagnostics/rule-causes.ts::judgesWitnessText`), it loads our built parser, the package's own when the id tables are predicted (bindings only name what a grammar reads, so the parser built with them judges a grammar evaluated without them), and upstream's parser from the committed `.smtree/upstream.wasm` (`generated-metadata.ts::upstreamLanguageOf`, refused as `stale-parser` when the file is absent or its bytes are not the ones its record names) for the gate, and disposes of it when the compile returns. It does not rebuild that file or check it against its key: the regen does both before it compiles (`transpile/compile-parser.ts::ensureUpstreamWasm`).
 The compile resolves its own id tables from what it evaluated (`evaluationIdTables`); a config's `generatedIdTables` overrides that only for a package that borrows another's parser, as the bootstrap's probe package does.
 With `unbound` it evaluates the package without its grammar bindings: the
-base grammar's compilation, whose model the grammar bindings are derived against. With `base` it evaluates the upstream grammar alone, as it does for a package with no `grammar.sittir.ts`.
+base grammar's compilation, whose model the grammar bindings are derived against. With `base` it evaluates the upstream grammar alone, as it does for a package with no `grammar.smtree.ts`.
 
 ### `packages/codegen/src/compiler/compile.ts::diagnosePackageGrammar`
 
@@ -1734,7 +1734,7 @@ grammar no layer pass built.
 
 ### `packages/codegen/src/compiler/types.ts::EvaluatedGrammar`
 
-A grammar as sittir evaluates it: what its `grammar()` call built, with the
+A grammar as semmetree evaluates it: what its `grammar()` call built, with the
 top layer's records (`evaluate.ts::evaluatedGrammarOf`), rules exactly as the
 DSL built them, without a rule catalog or reference list. It carries what the
 compile boundary needs to finish the grammar — `evaluateSynthesized` for kind
@@ -1823,7 +1823,7 @@ symbols.
 
 ### `packages/codegen/src/compiler/generated-metadata.ts::loadPackageIdTables`
 
-A grammar package's generated id tables: the committed `.sittir/src/parser.c`, with its
+A grammar package's generated id tables: the committed `.smtree/src/parser.c`, with its
 `grammar.json`. The parser.c tables are the only source for a generated grammar: they carry the full symbol catalog (C names,
 visibility, named/anonymous split, supertypes), which a loaded language does
 not expose. A package with no parser.c yet is refused with a `missing-parser-tables` grammar diagnostic (`fromMissingParserTables`) naming the path and the command that writes it; no caller can allow it, because no compile runs without tables. The location never depends on the working directory, so a
@@ -1951,7 +1951,7 @@ The refusal may be stricter than the run-time check needs: its message says that
 
 ### `packages/codegen/src/compiler/link.ts::withoutReferences`
 
-The grammar with everything that needs a named external gone from its rules (`dsl/primitives/role.ts::needsSentinel`), and every other reference to one, applied to the zero-width externals before link reads any rule. A sequence that needs a `sentinel` goes whole, so none of its other tokens reaches the model. A sequence that holds a `lookahead` loses that reference only, since a parse does reach it. A rule, sequence or choice a removal empties goes with it, and a choice that loses an arm that could match nothing becomes optional: a repetition, an optional, or an arm of `lookahead` references alone, which the scanner emits over no text. An arm that needs a `sentinel` leaves no such match, since no parse takes it. A choice arm that a removal leaves as one symbol, where another arm of the choice is a supertype that holds that symbol (`supertypeHolds`), goes: it differed from the supertype's member only by a zero-width external, and the supertype arm reads it, so the slot holds the supertype alone; a rule left with nothing is refused. A rule that held none of them is returned as the same object, so a grammar without sentinels is untouched.
+The grammar with everything that needs a named external gone from its rules (`dsl/primitives/role.ts::needsSentinel`), and every other reference to one, applied to the zero-width externals before link reads any rule. A sequence that needs a `sentinel` goes whole, so none of its other tokens reaches the model. A sequence that holds a `lookahead` loses that reference only, since a parse does reach it. A rule, sequence or choice a removal empties goes with it, and a choice that loses an arm that could match nothing becomes optional: a repetition, an optional, or an arm of `lookahead` references alone, which the scanner emits over no text. An arm that needs a `sentinel` leaves no such match, since no parse takes it. A choice arm that a removal leaves as one symbol, where another arm of the choice is a supertype that holds that symbol (`supertypeHolds`), goes: it differed from the supertype's member only by a zero-width external, and the supertype arm reads it, so the slot holds the supertype alone; a rule left with nothing is refused. The references are collected from what is left, so a kind that also stands in an arm no parse reaches still counts as held once, and keeps the variant parent that rests on that. A rule that held none of them is returned as the same object, so a grammar without sentinels is untouched.
 
 ### `packages/codegen/src/compiler/link.ts::buildExternalRolesMap`
 
@@ -2053,7 +2053,7 @@ When classification changed the shape, `withKindFacts` carries the original rule
 
 ### `packages/codegen/src/compiler/link.ts::namedAliasFaceOf`
 
-The parser-visible face of a group-lift target: unwraps OPTIONAL/REPEAT wrappers and single-non-blank choices down to a named ALIAS and returns its value. When a lift target has such a face, `applyGroupOverrides` mints nothing — group overrides run only on the sittir side of the dual execution, so a hidden mint there is a phantom kind by construction, and it would bury an arm that already owns a parser-issued identity one level deeper. The variant discriminator then rides the existing alias.
+The parser-visible face of a group-lift target: unwraps OPTIONAL/REPEAT wrappers and single-non-blank choices down to a named ALIAS and returns its value. When a lift target has such a face, `applyGroupOverrides` mints nothing — group overrides run only on the semmetree side of the dual execution, so a hidden mint there is a phantom kind by construction, and it would bury an arm that already owns a parser-issued identity one level deeper. The variant discriminator then rides the existing alias.
 
 ### `packages/codegen/src/compiler/link.ts::pruneInlinedAliasBodies`
 
@@ -3959,7 +3959,7 @@ The path part of a rule id (`root`, or `content/members.2`), the inverse of `cre
 ### `packages/codegen/src/bindings/pinned-reader.ts::engine`
 
 ```text
-/** engine.ts — thin wrapper around createNativeEngine from @sittir/common/engine. Native-only; no JS-engine fallback (see emitters/engine.ts). */
+/** engine.ts — thin wrapper around createNativeEngine from @semmetree/common/engine. Native-only; no JS-engine fallback (see emitters/engine.ts). */
 ```
 
 ### `packages/codegen/src/compiler/generated-metadata.ts::collectSymbolFlags`
@@ -3974,7 +3974,7 @@ parser.c's `#define TOKEN_COUNT`: symbol ids below it are the parser's tokens (t
 
 ```text
 /**
- * A single grammar.json rule node — recursive, JSON-shaped (not sittir's own
+ * A single grammar.json rule node — recursive, JSON-shaped (not semmetree's own
  * `Rule<Phase>` IR). Only the fields this module's walk reads are typed.
  */
 ```
@@ -4135,7 +4135,7 @@ parser.c's `#define TOKEN_COUNT`: symbol ids below it are the parser's tokens (t
 
 ### `packages/codegen/src/compiler/types.ts::RawGrammar::evaluateSynthesized`
 
-The names of the rules whose bodies sittir's evaluate added itself: the render-only rules (`renderAs:`) and the visible externals' bodies, which the layer record carries (`evaluate.ts::withRecords`). It says who supplied the rule body, not whether the parser has a symbol for the kind: most of these have none, but a visible external does. `canonical-rules.ts::predictKinds` leaves them out of kind prediction. `generate.ts::collectEvaluateSynthesizedKinds` hands the ones with a catalog root to the emitters, where `emitters/shared.ts::classifyParserSymbolEmission` looks a kind up in the parser catalog first and emits it when it is there; the set only classifies a kind that is missing from the parser catalog as intentionally synthesized, so it is skipped with a warning instead of being an error. link's rename carries the set to the parser-facing names (`renameRules`), and link and normalize carry it on to assemble (`SimplifiedGrammar::evaluateSynthesized`), where an external in it is a scanner token with no rule of the grammar's own (`AssembledLexedPattern::renderOnly`).
+The names of the rules whose bodies semmetree's evaluate added itself: the render-only rules (`renderAs:`) and the visible externals' bodies, which the layer record carries (`evaluate.ts::withRecords`). It says who supplied the rule body, not whether the parser has a symbol for the kind: most of these have none, but a visible external does. `canonical-rules.ts::predictKinds` leaves them out of kind prediction. `generate.ts::collectEvaluateSynthesizedKinds` hands the ones with a catalog root to the emitters, where `emitters/shared.ts::classifyParserSymbolEmission` looks a kind up in the parser catalog first and emits it when it is there; the set only classifies a kind that is missing from the parser catalog as intentionally synthesized, so it is skipped with a warning instead of being an error. link's rename carries the set to the parser-facing names (`renameRules`), and link and normalize carry it on to assemble (`SimplifiedGrammar::evaluateSynthesized`), where an external in it is a scanner token with no rule of the grammar's own (`AssembledLexedPattern::renderOnly`).
 
 It is the only authorship fact evaluate records. Who authored any other rule is answered elsewhere: `RuleProvenanceStage` (`compiler/diagnostics/diagnostic-records.ts`) says which stage first declares a rule (upstream, enrich or wire), and wire holds the authored rule names and patch sites.
 
@@ -4156,7 +4156,7 @@ Blocking diagnostics the DSL recorded while it evaluated the grammar. `diagnosti
  */
 ```
 
-`keyword` is set on a kind sittir minted as `<text>_keyword` (see
+`keyword` is set on a kind semmetree minted as `<text>_keyword` (see
 `generated-metadata.ts::keywordTextOf`). The suffix exists so a keyword
 token cannot collide with a kind of the same name; the fact lets a consumer
 that wants the keyword's own text (a literal arm's name) read `literalText`
@@ -4206,7 +4206,7 @@ The symbol's position in the grammar's lexical precedence order (`collectLexical
 /**
 	 * External-symbol → structural-whitespace role mapping. Populated
 	 * by the overrides extension via the `role()` DSL primitive —
-	 * e.g. `_indent: ($) => role('indent')` in python's grammar.sittir.ts.
+	 * e.g. `_indent: ($) => role('indent')` in python's grammar.smtree.ts.
 	 * Link reads this when resolving symbol references so indent-
 	 * sensitive grammars surface their externals as `indent`/`dedent`/
 	 * `newline` Rule nodes without the pipeline having to pattern-
@@ -4244,14 +4244,14 @@ The normalized and simplified grammars carry the same map through unchanged, as 
 
 ```text
 /**
-	 * Sittir-side render bodies for external scanner symbols. Populated
-	 * by `renderAs:` in the override layer. The bodies enter sittir's
+	 * Semmetree-side render bodies for external scanner symbols. Populated
+	 * by `renderAs:` in the override layer. The bodies enter semmetree's
 	 * slot/render/factory pipeline as if they were regular author-written
 	 * rules; they are NOT present in the tree-sitter rules map (the
 	 * external scanner still produces these symbols).
 	 *
 	 * Record keys are the external symbol names (e.g.
-	 * `_outer_block_doc_comment_marker`); values are the sittir-side Rule
+	 * `_outer_block_doc_comment_marker`); values are the semmetree-side Rule
 	 * bodies (e.g. `{ type: 'STRING', value: '!' }`).
 	 */
 ```
@@ -4266,7 +4266,7 @@ The normalized and simplified grammars carry the same map through unchanged, as 
 	 * for a specific kind, e.g. `{ 'content-collision': ['_object_type_group1'] }`.
 	 * Read directly by `collectGrammarDiagnostics`/`collectGrammarDiagnosticsForGrammar`
 	 * (`compiler/diagnostics/grammar-diagnostics.ts`) — grammar-scoped by
-	 * construction, since only the grammar whose OWN grammar.sittir.ts declares an
+	 * construction, since only the grammar whose OWN grammar.smtree.ts declares an
 	 * entry gets the exception. See docs/KNOWN_ISSUES.md for the canonical
 	 * example (typescript's `_object_type_group1`).
 	 */
@@ -4709,7 +4709,7 @@ compiled, and `LinkedGrammar::wordMatcher` says why no phase recompiles it. `und
  * Sink for unnamed-choice-slot occurrences (Task C2). A naked choice (no
  * `fieldName`, not a polymorph) has no grammar-given name, so it falls back to
  * an unresolvable `content` slot — the grammar author must field-name it in
- * `packages/<lang>/grammar.sittir.ts`. Rather than emit a scattered per-occurrence
+ * `packages/<lang>/grammar.smtree.ts`. Rather than emit a scattered per-occurrence
  * warning, the default sink ACCUMULATES the owning kinds so the codegen run can
  * report them as one collected diagnostic (drain via {@link drainUnnamedChoiceSlots}).
  * Tests install a spy via {@link setUnnamedChoiceWarner}.
@@ -4720,7 +4720,7 @@ compiled, and `LinkedGrammar::wordMatcher` says why no phase recompiles it. `und
 
 ```text
 /**
- * Union-slot routing switch. Default ON; `SITTIR_UNION_SLOT_ROUTING=0` forces
+ * Union-slot routing switch. Default ON; `SMTREE_UNION_SLOT_ROUTING=0` forces
  * the pre-design distribution behavior (A/B comparison + census dry-runs).
  * The gate (a) boundary pass also toggles this off for its pessimistic rerun.
  * Diagnostics (`union-slot-routed` / `union-slot-nondegenerate-arm`) fire on
@@ -4829,7 +4829,7 @@ compiled, and `LinkedGrammar::wordMatcher` says why no phase recompiles it. `und
 
 ```text
 /**
- * What sittir can do with a kind. Behavior-based; complements
+ * What semmetree can do with a kind. Behavior-based; complements
  * `KindPresenceFlag`'s file-based / existence-based view.
  */
 ```
@@ -5376,7 +5376,7 @@ the orphan prune and the rule catalog: the grammar's own roots
 tree-sitter keeps them), the declared supertypes (`_layout` is referenced
 by nothing but `supertypes:`), and the grammar's `protectedRuleNames`: wire's
 deposit names and the `renderAs` / `visibleExternals` names (`protectedWireRuleNames`). `transpile/prune-grammar-json.ts` calls
-the same prune: rules nothing reaches must vanish from the sittir-evaluated
+the same prune: rules nothing reaches must vanish from the semmetree-evaluated
 grammar exactly as they vanish from grammar.json, rules and inline list alike,
 or the model carries kinds the parser never emits.
 Inline and conflict bookkeeping deliberately does not root (an orphaned mint
@@ -5428,7 +5428,7 @@ wire has no protected names and prunes nothing.
 // relative to a nonexistent root set. The RAW `rules` map this function
 // was CALLED with (and
 // hence tree-sitter's own `grammar()`/compiled parser) is untouched —
-// this only prunes sittir's OWN downstream (assemble/derive/emit)
+// this only prunes semmetree's OWN downstream (assemble/derive/emit)
 // view.
 ```
 
@@ -5726,7 +5726,7 @@ wire has no protected names and prunes nothing.
 Token interiors are structured here, after `renderAs` is stamped and before groups seat: `structureTokenInterior`
 rewrites every `token(seq(...))` whose members mix literal text with a pattern, and every bare pattern that draws
 a named group, into a seq of literals and FIELD-named slots. A structured token keeps its kind, its kindId and its
-parser rule; only the sittir-side rule the model reads changes.
+parser rule; only the semmetree-side rule the model reads changes.
 ```
 
 ### `packages/codegen/src/compiler/link.ts::stampAliasTargetId`
@@ -5976,7 +5976,7 @@ interior composes its text pattern from the authored seq and repeat instead.
  *     alias/variant/clause/group)
  *
  * Throws if any segment fails to address. Mirrors path semantics used
- * by `patches:` in `grammar.sittir.ts`.
+ * by `patches:` in `grammar.smtree.ts`.
  */
 ```
 
@@ -6082,6 +6082,14 @@ It applies only the lifts `validateGroupsConfig` keeps and returns the issues of
  *  rule's id and absorbs the ids of the rules in `replaced` (the symbol,
  *  or the field and its content around one). */
 ```
+
+### `packages/codegen/src/compiler/link.ts::followedByOf`
+
+What has to follow a literal, bare or in a token; nothing for any other rule.
+
+### `packages/codegen/src/compiler/link.ts::requiredBehindText`
+
+A sequence that ends in an optional member right behind a literal that needs a following text, with that member required: the parser gives no such literal without one. Where more members follow, one of them can be the text, so the optional stays. So rust's outer block doc comment always has its text, although the upstream rule leaves it out.
 
 ### `packages/codegen/src/compiler/link.ts::rewriteRuleForStamp`
 
@@ -6306,24 +6314,24 @@ identifiers and numbers are read through the C parser, as the name tables are.
 ### `packages/codegen/src/compiler/types.ts::KindUseFlag::Readable`
 
 ```text
-/** Sittir can ingest/hydrate the kind from parsed runtime nodes. */
+/** Semmetree can ingest/hydrate the kind from parsed runtime nodes. */
 ```
 
 ### `packages/codegen/src/compiler/types.ts::KindUseFlag::Buildable`
 
 ```text
-/** Sittir can produce/build it from factories or `.from()`. */
+/** Semmetree can produce/build it from factories or `.from()`. */
 ```
 
 ### `packages/codegen/src/compiler/types.ts::KindUseFlag::Renderable`
 
 ```text
-/** Sittir can render/dispatch it. */
+/** Semmetree can render/dispatch it. */
 ```
 
 ### `packages/codegen/src/compiler/types.ts::ReservedWordsets`
 
-The grammar's `reserved` field as tree-sitter has it: each wordset name mapped to its members as rules, in declaration order. `evaluate` records it verbatim (a member written as a string is a STRING rule), and it equals `.sittir/src/grammar.json`'s `reserved`, which is `{}` for a grammar that declares none. It is carried unchanged through link, normalize and simplify to the node map.
+The grammar's `reserved` field as tree-sitter has it: each wordset name mapped to its members as rules, in declaration order. `evaluate` records it verbatim (a member written as a string is a STRING rule), and it equals `.smtree/src/grammar.json`'s `reserved`, which is `{}` for a grammar that declares none. It is carried unchanged through link, normalize and simplify to the node map.
 
 ### `packages/codegen/src/compiler/types.ts::RawGrammar::factoryInline`
 
@@ -7143,7 +7151,7 @@ The name of every rule whose body some rule carries spliced in place of a refere
 
 ### `packages/codegen/src/compiler/link.ts::spliceTextLeaves`
 
-A rule whose body becomes all text (`isAllTextShape`) once each spliceable reference is replaced by its body gets that body back on sittir's side, so the kind keeps its text-leaf surface: one `$text`, no slot for the spliced token. Each spliced copy absorbs its reference's rule id, so a join seam armed at that position is still held. A reference is spliceable when it names a rule with a body that is a text token (`RawGrammar.textTokens`) or a hidden terminal (the catalog's `isTerminal` and `isHidden`, the pair transform's `isHiddenTerminal` asks). For a text token the parser still reports the token as a named child, and the wrap's `_spelledLeaf` spells the leaf from the children that tile it. A hidden terminal has no node, so the kind's text is its own span (rust `block_comment_regular`). A text token referenced only from such a rule is then unreachable and pruned from the model. Every other reference stays a node-ref to the visible text kind. It runs on the raw grammar before visibility stamping.
+A rule whose body becomes all text (`isAllTextShape`) once each spliceable reference is replaced by its body gets that body back on semmetree's side, so the kind keeps its text-leaf surface: one `$text`, no slot for the spliced token. Each spliced copy absorbs its reference's rule id, so a join seam armed at that position is still held. A reference is spliceable when it names a rule with a body that is a text token (`RawGrammar.textTokens`) or a hidden terminal (the catalog's `isTerminal` and `isHidden`, the pair transform's `isHiddenTerminal` asks). For a text token the parser still reports the token as a named child, and the wrap's `_spelledLeaf` spells the leaf from the children that tile it. A hidden terminal has no node, so the kind's text is its own span (rust `block_comment_regular`). A text token referenced only from such a rule is then unreachable and pruned from the model. Every other reference stays a node-ref to the visible text kind. It runs on the raw grammar before visibility stamping.
 
 ### `packages/codegen/src/compiler/link.ts::stampParserVisibility`
 
@@ -7248,7 +7256,7 @@ The raw symbols a parser folds onto another public symbol: the entries of `ts_sy
 
 ### `packages/codegen/src/compiler/generated-metadata.ts::upstreamLanguageOf`
 
-Upstream's parser for a grammar package, the judge of its rejected-syntax witnesses: `.sittir/upstream.wasm`, loaded only when its bytes are the ones `upstream.json` records (`transpile/compile-parser.ts::builtUpstreamWasm`), under that recorded digest, so the bytes are hashed once. Any other file is refused as `stale-parser` (`diagnostics/grammar-diagnostics.ts::fromStaleParser`), naming the gen command that rebuilds it: an absent file, a missing record, or bytes another build wrote. A foreign parser would read every witness with an error, so loading one would verify them all. Every reader of upstream's parser goes through it: the compile's witness judge (`compile.ts::compileGrammar`) and the tools.
+Upstream's parser for a grammar package, the judge of its rejected-syntax witnesses: `.smtree/upstream.wasm`, loaded only when its bytes are the ones `upstream.json` records (`transpile/compile-parser.ts::builtUpstreamWasm`), under that recorded digest, so the bytes are hashed once. Any other file is refused as `stale-parser` (`diagnostics/grammar-diagnostics.ts::fromStaleParser`), naming the gen command that rebuilds it: an absent file, a missing record, or bytes another build wrote. A foreign parser would read every witness with an error, so loading one would verify them all. Every reader of upstream's parser goes through it: the compile's witness judge (`compile.ts::compileGrammar`) and the tools.
 
 ### `packages/codegen/src/compiler/canonical-rules.ts::canonicalChoiceRule`
 
@@ -7542,7 +7550,7 @@ The symbols whose render-as body is a literal string, each with its literal text
 
 ### `packages/codegen/src/compiler/link.ts::renderAsStampsOf`
 
-Builds the render-as stamps from the grammar's render-as bodies. A string body, or a token wrapping one, becomes a literal entry, and a blank body is recorded as blank.
+Builds the render-as stamps from the grammar's render-as bodies. A string body, or a token wrapping one, becomes a literal entry with what has to follow it (`StringRule`), and a blank body is recorded as blank.
 
 ### `packages/codegen/src/compiler/link.ts::classifyHiddenChoiceRule`
 
@@ -7666,6 +7674,10 @@ One pattern with flags in the evaluated grammar: the rule that holds it (`ownerK
 
 Runs a node map's completion. A refusal raised there keeps the grammar's records on the error (`EmitHaltedError.records`) and names the grammar, so the CLI writes `grammar-diagnostics.json` before it fails.
 
+### `packages/codegen/src/compiler/compile.ts::withOwnModel`
+
+The compilation with a new node map, assembled again from its evaluated grammar. `generate.ts::generate` asks for it when the compilation it is given already carries the claims of an earlier run, whose bindings may have been others; everything the emitters keep per node map starts afresh with it. The grammar isn't evaluated again, and its diagnostics stay.
+
 ### `packages/codegen/src/compiler/compile.ts::completeNodeMap`
 
 The steps that finish the node map a passed diagnosis collected: its slot references are hydrated (`hydrateSlotRefs`, with `droppedKinds` as the names whose absence is already reported) its reserved wordsets and config facts are stamped (`stampReservedWordsets`, `stampConfigFacts`), and the surface is derived (`deriveSurface`). `compileGrammar` runs them before it returns, and the surface-side check runs them for a diagnosis that is not compiled further, adding a refusal to that diagnosis rather than replacing it.
@@ -7676,7 +7688,7 @@ One grammar kind's two names and its class: `storage` is the name the grammar ki
 
 ### `packages/codegen/src/compiler/fold-displays.ts::foldDisplays`
 
-The folds of a grammar: each display that has no rule of its own (no kind is stored under that name) and covers two or more nonterminal grammar kinds, with those kinds' storage names. A display over one kind, a display that is also a kind's name, and a display over terminal kinds are not folds. The compile's `aliasEnvelopeStorages` reads it to refuse each such display that no `merge` declares. Once a fold is declared, readers take the fold from the model's stamps (`foldedKinds`), as the validator's rebuild does, so the compile is its only reader and it lives beside it: the emitter is typed by the pinned build of the packages, which a module new to `@sittir/common` would escape.
+The folds of a grammar: each display that has no rule of its own (no kind is stored under that name) and covers two or more nonterminal grammar kinds, with those kinds' storage names. A display over one kind, a display that is also a kind's name, and a display over terminal kinds are not folds. The compile's `aliasEnvelopeStorages` reads it to refuse each such display that no `merge` declares. Once a fold is declared, readers take the fold from the model's stamps (`foldedKinds`), as the validator's rebuild does, so the compile is its only reader and it lives beside it: the emitter is typed by the pinned build of the packages, which a module new to `@semmetree/common` would escape.
 
 ### `packages/codegen/src/compiler/model/variant-children.ts::VariantChild`
 

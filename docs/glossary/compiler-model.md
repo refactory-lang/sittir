@@ -1468,7 +1468,7 @@ reads it back out after `assemble()` runs), so its owner is
 // Records compiler-phase conditions discovered during the assemble pass
 // (typeName collisions, storageName collisions, unresolved slot refs) as
 // structured diagnostic payloads so they surface through the grammar-diagnostics
-// preflight rather than being silently swallowed when SITTIR_QUIET is set.
+// preflight rather than being silently swallowed when SMTREE_QUIET is set.
 // ---------------------------------------------------------------------------
 ```
 
@@ -2126,7 +2126,7 @@ Whether a kind is a terminal of the model: a pattern leaf, or a kind stored as i
 /**
 	 * Visible variant children — each the child's kind paired with the name
 	 * the arm is addressed by — registered via `variant()` adoption in
-	 * grammar.sittir.ts (empty on non-override-polymorph parents). Populated
+	 * grammar.smtree.ts (empty on non-override-polymorph parents). Populated
 	 * for parents whose variant children live deep in the rule and were
 	 * handled by Link's push-down path — they classify as branches
 	 * rather than polymorphs but still need the metadata for `.from()`
@@ -2297,7 +2297,7 @@ the rule shape.
 
 ```text
 /**
- * Sidecar for facts sittir decided rather than facts the parser stamped —
+ * Sidecar for facts semmetree decided rather than facts the parser stamped —
  * currently only `hoisted`. Threaded through `CompoundOpts.hoisted` at
  * construction and read back via `AbstractAssembledCompound`'s
  * `hoisted`/`detectToken`/`name`/`parentKind`/`overridePassthrough`
@@ -3742,7 +3742,7 @@ A seam site that states its own default (`SeamArms.defaultArm`) uses it instead 
 
 Why a node has the display it has. `catalog`: its own catalog row names it
 (the parser's symbol for the kind). `supertype`: a supertype tree-sitter issues no symbol for,
-legitimately rowless. `phantom`: any other rowless node, either a kind sittir
+legitimately rowless. `phantom`: any other rowless node, either a kind semmetree
 mints that the parser never sees (the operator enums) or a grammar rule whose
 every use aliases it away (python `keyword_identifier`). The rowless sources
 share one naming rule but stay distinguishable: a phantom is debt the
@@ -4689,11 +4689,11 @@ The exact set of a `\p{…}` property body, enumerated by testing every non-surr
 
 ### `packages/codegen/src/compiler/model/pattern-automaton.ts::Node`
 
-The parsed pattern: a character `set`, a `seq` of items, an `alt` of arms, a `repeat` of an item between `min` and `max` times (`max` undefined for unbounded), or `end`, the `$` anchor. An `end` is read so that the text before it can be told (`literalPrefixOf`); no machine is built from it.
+The parsed pattern: a character `set`, a `seq` of items, an `alt` of arms, or a `repeat` of an item between `min` and `max` times (`max` undefined for unbounded).
 
 ### `packages/codegen/src/compiler/model/pattern-automaton.ts::UnsupportedPattern`
 
-The signal for syntax no machine is built from: what the parser does not read (lookaround, backreferences, word boundaries, a `^` anchor, a dangling quantifier, or an unclosed group or class), and a `$` anchor when a machine reaches its node. `patternDfa` and `backtracksExponentially` answer `undefined` on it; any other error propagates.
+The parser's signal for syntax the automaton does not read (lookaround, backreferences, word boundaries, anchors, a dangling quantifier, or an unclosed group or class). `patternDfa` catches only this error and returns `undefined`; any other error propagates.
 
 ### `packages/codegen/src/compiler/model/pattern-automaton.ts::PatternParser`
 
@@ -4774,7 +4774,11 @@ The kind's full form, stamped by `stampFullForms`; undefined when the kind's tex
 
 ### `packages/codegen/src/compiler/model/full-form.ts::stampFullForms`
 
-Stamps `fullForm` on every compound whose render SEQ is literal runs around exactly one text content. Text content is a pattern, a pattern leaf, or a choice of the polymorph's own arms that are each a pattern or a kind with a full form (rust `line_comment`, `block_comment`). A kind whose delimiter can be separated from its content by a word seam (`isSeparated`) has none: `global x` or `* as x` hold a space, so they are source text, not the spelling of one token, and those kinds take only their content. Kinds around node content (`parenthesized_expression`) or a fragment list (every `string`) have no full form, and neither does one whose delimiter is an optional flag (rust `char_literal`'s `b`).
+Stamps `fullForm` on every compound whose render SEQ is literal runs around exactly one text content. Text content is a pattern, a pattern leaf, or a choice of the polymorph's own arms that are each a pattern or a kind with a full form (rust `line_comment`, `block_comment`). A kind whose delimiter can be separated from its content by a word seam (`isSeparated`) has none: `global x` or `* as x` hold a space, so they are source text, not the spelling of one token, and those kinds take only their content. Kinds around node content (`parenthesized_expression`) or a fragment list (every `string`) have no full form, and neither does one whose delimiter is an optional flag (rust `char_literal`'s `b`). A kind that holds a text with a `followedBy` must have a full form that opens with it, since only its content can be tested: any other shape stops generation with `followed-text-untested`.
+
+### `packages/codegen/src/compiler/model/full-form.ts::holdsFollowedText`
+
+Whether a rule holds a literal that counts only before certain text.
 
 ### `packages/codegen/src/compiler/model/full-form.ts::affixOf`
 
@@ -4957,9 +4961,13 @@ Whether every text the pattern accepts holds a character that is not whitespace:
 
 Stamps `delimited` on every compound whose render sequence opens and closes with a token (a literal or a leaf) around free text that can hold the closing delimiter: python `string`, rust `raw_string_literal` and `block_comment`, typescript `comment_block`. An alias is skipped: the verdict is a fact of its storage's rule, stamped at the storage's own visit. A content arm is hazardous when it is variable text (it reaches a pattern leaf, no node reference) and can start with a character that starts the closing delimiter. A kind with no hazardous arm gets nothing, so a composite around node content (`parenthesized_expression`) or one whose arms cannot hold the delimiter (rust `string_literal`, whose content pattern rejects `"`) is not checked. A closing delimiter that can start with a word character (`for`, an identifier) is skipped: a word delimiter is separated by a seam, so content cannot glue to it. Every skipped composite is judged leaf by leaf (`delimitedLeafVerdicts`).
 
-`excluded` is the closing delimiter's leading characters, the leading characters of every arm that is not hazardous (python's `{`, `}` and `\` for the escape and interpolation arms), and the line terminators. Content free of them cannot end the composite or open another arm. `varying` is true when either end is a leaf, so its text differs between builds and the pair must be confirmed by a parse. `nodeKinds` are the node arms a parse-back may legitimately show among the children.
+`excluded` is the closing delimiter's leading characters, the leading characters of every arm that is not hazardous (python's `{`, `}` and `\` for the escape and interpolation arms), and the line terminators. Content free of them cannot end the composite or open another arm. `excludedEnds` are the texts that open another composite with the closer behind them (`reopeningEnds`), where a scanner reads the content: a scanner can count nested openings, as rust's does in `/*x/*/`, and a regular token can't, so there a text may end that way. `varying` is true when either end is a leaf, so its text differs between builds and the pair must be confirmed by a parse. `nodeKinds` are the node arms a parse-back may legitimately show among the children.
 
 It also stamps `delimiterSlots`, the slots that hold an opening or the closing token of such a kind (rust `string_literal`'s `string_open`). Every fixed token before the content is an opening one, and the last of them is the one the closing token pairs with: C#'s raw interpolated string opens with `$` and then its quotes. It stamps them on every compound, whether or not its content can end it early.
+
+### `packages/codegen/src/compiler/model/delimited.ts::reopeningEnds`
+
+The ends of a text that spell the opener together with the start of the closer: the opener without its last characters, for each number of characters the closer starts with and the opener ends with. `/` for `/*` and `*/`; none for two equal quotes.
 
 ### `packages/codegen/src/compiler/model/delimited.ts::delimitedLeafVerdicts`
 
@@ -5002,7 +5010,7 @@ Records `delimited-closer-unguarded` on a skipped delimited composite for each `
 
 ### `packages/codegen/src/compiler/model/node-map.ts::Delimited`
 
-The stamped delimited fact: `open` and `close` (a literal `text` or the `slot` holding the leaf), `excluded` code point ranges, `nodeKinds` and `varying`. Derived once at assembly from the render rules and the leaf patterns, and consumed by the factory emitter and the test emitter, never re-derived.
+The stamped delimited fact: `open` and `close` (a literal `text` or the `slot` holding the leaf), `excluded` code point ranges, `excludedEnds`, the text ends that open another composite with the closer, `nodeKinds` and `varying`. Derived once at assembly from the render rules and the leaf patterns, and consumed by the factory emitter and the test emitter, never re-derived.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::slotPropertyName`
 
@@ -5187,10 +5195,6 @@ Whether the node is a unit, read from its classification.
 ### `packages/codegen/src/compiler/model/leaf-pattern.ts::regexLiteral`
 
 Renders a regular expression as source: its literal when its source is ASCII (`isAscii`), else `new RegExp` over its source and flags written by `asciiJson`, which matches alike and has the same `source`. Every emitter that writes a regular expression as text goes through it: leaf guards, slot guards, sibling leads and the trivia run. The portable build emitter, which builds nodes rather than text, makes the same choice in `regexOf`.
-
-### `packages/codegen/src/compiler/model/leaf-pattern.ts::literalPrefixOf`
-
-The text every match of an anchored pattern begins with: its leading single characters, a repeat that needs at least one counted once, up to the first part that is a choice. Empty for a pattern it can't read.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::isFixedTextValue`
 
@@ -5442,7 +5446,7 @@ Joins the arm stamps of two same-named slots that merge into one, whether `merge
 
 ### `packages/codegen/src/compiler/model/node-map.ts::separatorTextOfArm`
 
-The text sittir writes for one separator arm of a list. A string arm writes its value. A fixed-text kind writes its literal (`fixedTextOfKind`). A pattern kind writes the one shortest text its pattern admits (`pattern-automaton.ts::uniqueShortestAccepted`, read from the pattern's DFA), so Go's statement terminator `\n+` writes a newline. Any other separator kind halts emit with `separator-without-text`, naming the kind and its owner. This is the only derivation of a separator's text. `separatorCandidateTexts` maps a list's arms through it, and `planRenderOptions` runs the separator site's default arm (`site-preferences.ts::PreferenceArm`) through it. It is called at emit, after `stampIrSurface` has stamped `renderAs` texts: TypeScript's `_automatic_semicolon` has its text (`'\n'`) only from `renderAs`.
+The text semmetree writes for one separator arm of a list. A string arm writes its value. A fixed-text kind writes its literal (`fixedTextOfKind`). A pattern kind writes the one shortest text its pattern admits (`pattern-automaton.ts::uniqueShortestAccepted`, read from the pattern's DFA), so Go's statement terminator `\n+` writes a newline. Any other separator kind halts emit with `separator-without-text`, naming the kind and its owner. This is the only derivation of a separator's text. `separatorCandidateTexts` maps a list's arms through it, and `planRenderOptions` runs the separator site's default arm (`site-preferences.ts::PreferenceArm`) through it. It is called at emit, after `stampIrSurface` has stamped `renderAs` texts: TypeScript's `_automatic_semicolon` has its text (`'\n'`) only from `renderAs`.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::admitsOnlyTight`
 
@@ -5923,6 +5927,14 @@ One evidence gap: a seam and a joined character pair (`pair`, the previous token
 
 What a token's pattern says about a space at a seam (`GrammarView.readsSpace`): `space`, the pattern accepts some text that goes on with the space after the given prefix; `other`, it accepts none, or the symbol is a nonterminal, the end of input or an external with a layout role; `unknown`, the token comes from the external scanner and has no pattern to ask. One predicate serves both sides of a seam: the next token with an empty prefix, the previous token with its own text as the prefix.
 
+### `packages/codegen/src/compiler/model/join-seams/grammar-view.ts::GrammarView::literalIds`
+
+The parser's token ids for a literal text in a rule. Another token can have the same name in the parser: typescript's conditional has a `?` of its own, the external `_ternary_qmark`, which the grammar shows as `?`. A literal is never that token, so an id that belongs to a rule's token (`tokenRules`) is left out wherever the literal has one of its own. Otherwise a check of the conditional's `?` would count for every optional mark whose state takes both.
+
+### `packages/codegen/src/compiler/model/join-seams/grammar-view.ts::GrammarView::tokenIdsOf`
+
+The parser's token ids for a grammar rule: those under the rule's name, and those `tokenRules` stamps for it where the parser names the token by its alias.
+
 ### `packages/codegen/src/compiler/model/join-seams/grammar-view.ts::GrammarView::nodeTypesOf`
 
 The names a parse tree can give a token of grammar rule `name`: the rule name, then the parser's node type for each token id the generated kind entries stamp for that rule (`tokenRules`). tree-sitter renames a token that is aliased the same way at every use, so the tree shows the alias where the rule is named: C#'s `interpolation_start_quote` is `"`, typescript's `_template_chars` is `string_fragment`. The corpus witnesses index seams by these names; matching on the rule name alone never reaches such a token's seams.
@@ -6386,7 +6398,7 @@ nodes and names the variants; `slotElementKinds` reads the kinds alone.
  *                     resolved subtypes; emit `<Supertype>Node` enum.
  *                     `supertypeName` is the supertype's `typeName` (PascalCase).
  * - `heterogeneous` — no grammar-bound type (theoretically unreachable in
- *                     sittir's pipeline; retained as a compile-safety escape).
+ *                     semmetree's pipeline; retained as a compile-safety escape).
  */
 ```
 
@@ -6630,7 +6642,7 @@ The kind's template as `InteriorMember`s, recorded when the node is built. It ho
 
 ### `packages/codegen/src/compiler/model/node-map.ts::TemplateToken`
 
-One string or terminal symbol of a compound's template, with its grammar id when link stamped one. `within` names the fields it sits under, so a reader that gives a slot those fields can leave the token out.
+One string or terminal symbol of a compound's template, with its grammar id when link stamped one. `within` names the fields it sits under, so a reader that gives a slot those fields can leave the token out. `optional` marks a token the template writes only beside something that may be left out, as the `.` of python's `dotted_name`.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::collectTemplateTokens`
 
@@ -6972,7 +6984,7 @@ Whether a kind row names a copy no node carries: a hidden copy (`isHiddenCopyEnt
 /** Does this keyword / pattern kind get a flat `ir.<irKey>` entry —
  *  no copy that gets no generated name (`node-map.ts::isNamelessCopy`),
  *  user-facing (the assemble-time fact: visible, or hidden but an alias
- *  source or a variant child; sittir's own layout kinds are not), not
+ *  source or a variant child; semmetree's own layout kinds are not), not
  *  inlined, with a factory, a legal identifier key and a catalog id?
  *  A hidden pattern whose key keeps its underscore because the bare name
  *  is taken (python's `_string_content` beside `string_content`) still
@@ -7237,7 +7249,7 @@ group is not a seat: the parent's own builder already takes it whole.
 
 #### declared visible wrappers
 
-A group is flattenable when its kind is `seated` (a hidden group) or the reference to it carries `annotations.flattened` (a visible wrapper the grammar declares, `isHoistedAt`). A declared seat is never inferred: only `flatten()` in `grammar.sittir.ts` puts the annotation on a reference.
+A group is flattenable when its kind is `seated` (a hidden group) or the reference to it carries `annotations.flattened` (a visible wrapper the grammar declares, `isHoistedAt`). A declared seat is never inferred: only `flatten()` in `grammar.smtree.ts` puts the annotation on a reference.
 
 ### `packages/codegen/src/compiler/model/sub-factories.ts::elementsSeatOf`
 
@@ -7788,11 +7800,27 @@ The `ir` key a loose trivia string is built through: every grammar's `comment`.
 
 ### `packages/codegen/src/compiler/model/spelled-trivia.ts::TriviaSibling`
 
-A non-default arm of a polymorph with a full form: `lead`, the start-anchored regex of how its text can begin, `texts`, the same alternatives as literal texts when every one of them is a literal, and `builder`, the `ir` key that builds it (named in the refusal). A sibling with a pattern among its alternatives has no `texts`: it, and every sibling after it, is refused at runtime only, never at type level.
+A non-default arm of a polymorph with a full form: `lead`, the start-anchored regex of how its text can begin, `texts`, the same alternatives as literal texts when every one of them is a literal (`LeadText`), and `builder`, the `ir` key that builds it (named in the refusal). A sibling with a pattern among its alternatives, or a literal whose condition can't be listed (`leadTextOf`), has no `texts`: it, and every sibling after it, is refused at runtime only, never at type level.
+
+### `packages/codegen/src/compiler/model/spelled-trivia.ts::LeadText`
+
+A literal a sibling's text can begin with, for the typed refusal: `text`, and `unless`, the characters after which it is no opening. Nothing behind it is no opening either: rust's `/***/` is a plain comment.
+
+### `packages/codegen/src/compiler/model/spelled-trivia.ts::leadTextOf`
+
+A lead as a `LeadText`, with the characters that may not follow it (`notFollowing`). Where those can't be listed there is none, and the lead is refused at run time only.
+
+### `packages/codegen/src/compiler/model/spelled-trivia.ts::LISTED_CHARS`
+
+The most characters a type lists as not following a text.
+
+### `packages/codegen/src/compiler/model/spelled-trivia.ts::notFollowing`
+
+The characters that may not stand behind a text with this `followedBy`. The types can only compare texts, so the condition is turned around: every character it doesn't admit, if it is about one character and they are few (`LISTED_CHARS`), and nothing otherwise. The end of the text may not stand there either.
 
 ### `packages/codegen/src/compiler/model/spelled-trivia.ts::LeadAlternative`
 
-One way a kind's text can begin: a literal text or a pattern source. `siblingLeads` derives both the runtime regex and the typed `texts` from one list of these, so the two refusals read one fact. A pattern counts as literal only through a kind's `fixedLiteralText`; a pattern terminal never does.
+One way a kind's text can begin: a literal text, with `followedBy` where it opens the kind only before certain text, or a pattern source. `siblingLeads` derives both the runtime regex and the typed `texts` from one list of these, so the two refusals read one fact. A pattern counts as literal only through a kind's `fixedLiteralText`; a pattern terminal never does.
 
 ### `packages/codegen/src/compiler/model/spelled-trivia.ts::TriviaForm`
 
@@ -7812,7 +7840,7 @@ A grammar whose `ir.comment` is one kind has nothing to choose between and gets 
 
 The table does not replace the default: text that matches no form is the default comment kind's content (`defaultTriviaForm`), so `' x'` is a line comment in every grammar that has one. What happens inside the picked kind is that kind's own surface. A polymorph parent picked by `//` still refuses text that reads as one of its other arms.
 
-The node model carries the table (`spelledTrivia`), where `sittir tool spelled-trivia` reads it.
+The node model carries the table (`spelledTrivia`), where `semmetree tool spelled-trivia` reads it.
 
 ### `packages/codegen/src/compiler/model/spelled-trivia.ts::spelledFormsClash`
 
@@ -7820,7 +7848,7 @@ The sentence naming two kinds a trivia position cannot tell apart by how they op
 
 ### `packages/codegen/src/compiler/model/spelled-trivia.ts::siblingLeads`
 
-The non-default arms of a polymorph, each with its leading regex (the `leadSources` alternatives, compiled by `leadingRegex`) and its builder; none for a kind that is not a polymorph. A full-form coercer refuses an interior that starts the way one of them can. An arm with no `ir` key throws. The regex escapes the literals and groups the patterns; `texts` is set only when every alternative is a literal.
+The non-default arms of a polymorph, each with its leading regex (the `leadSources` alternatives, compiled by `leadingRegex`) and its builder; none for a kind that is not a polymorph. A full-form coercer refuses an interior that starts the way one of them can. An arm with no `ir` key throws. The regex escapes the literals, adds what has to follow one as a lookahead, and groups the patterns; `texts` is set only when every alternative gives a `LeadText`.
 
 ### `packages/codegen/src/compiler/model/spelled-trivia.ts::leadSources`
 
@@ -7864,6 +7892,76 @@ What `numberShape` finds of a guard pattern. `base` says how a value is written:
 ### `packages/codegen/src/compiler/model/interior.ts::numericSlotShape`
 
 The shape of a text slot whose values are one pattern; a slot of any other kind has none.
+
+### `packages/codegen/src/compiler/model/name-text.ts::NameText`
+
+How a kind that claims a qualified name is written as one text: its slots of the name and of the qualifier, the mark between them, the slot the mark stands in where it is one of several (typescript's `.` or `?.` after `typeof`), and what a text without a qualifier is. `alone` is `the name` where the mark is written only beside a qualifier (python's `a`), `behind the mark` where the mark is always written and the qualifier may be missing (rust's `::a`), and `refused` where the qualifier is required.
+
+### `packages/codegen/src/compiler/model/name-text.ts::nameTextOf`
+
+The `NameText` of a kind that claims a path under `identifier.qualified`, and `undefined` for any other: vocabulary-driven coercion for names, as `interior.ts::takesNumber` is for numbers. The path says that the kind's default builder takes a whole name; the grammar says how the name is written. The slots are the ones the bindings capture as `@qualifier` and `@name`, or the slots of those names. A kind whose qualifier or name holds no `identifier.simple` has none, since no text of plain names spells it: python's `member_type`, whose left end has type arguments. A kind the grammar gives no single mark, no such slot, or a further required slot stops the generation (`qualified-name-unwritten`).
+
+### `packages/codegen/src/compiler/model/name-text.ts::QUALIFIED`
+
+The vocabulary path of a qualified name. The kinds that claim it take a whole name as one text (`nameTextOf`), and the one marked as its default is what several plain names build (`namePartsAt`).
+
+### `packages/codegen/src/compiler/model/name-text.ts::SIMPLE`
+
+The vocabulary path of a plain name, the default form of `identifier`.
+
+### `packages/codegen/src/compiler/model/name-text.ts::QUALIFIED_SLOTS`
+
+The two members the vocabulary gives a qualified name, by their roles: what stands on the left, and the last name.
+
+### `packages/codegen/src/compiler/model/name-text.ts::NameParts`
+
+How several plain names build a qualified one: the default kind of the path with its `NameText`, the kinds of a plain name its slots hold (`plain`), and `most`, the number of names that fit where the qualifier can't hold a qualified name itself (go).
+
+### `packages/codegen/src/compiler/model/name-text.ts::defaultNameParts`
+
+The `NameParts` of a grammar, `undefined` where its qualified name can't be built from plain names. Both APIs take them from here: the direct builder through `namePartsAt`, the portable one through `build.ts::namePartsOf`. So they agree on which kinds are a plain name: those that claim `identifier.simple` and that a slot of the default qualified name holds, which leaves out go's `iota` and typescript's `default`.
+
+### `packages/codegen/src/compiler/model/name-text.ts::namePartsAt`
+
+`defaultNameParts` for the grammar's plain name itself, and `undefined` for any other kind. The plain name is the kind of free text among the plain names that stands as the last name, so typescript's `#x` and rust's `super` are none. Its default builder is the one that takes several names (`from.ts::namesFunctionOf`).
+
+### `packages/codegen/src/compiler/model/name-text.ts::defaultNameOf`
+
+The kind that claims the qualified name's path as its default (`VocabularyClaim.default`), and `undefined` where the grammar has none. It is kept for each `NodeMap`, since every slot asks for it.
+
+### `packages/codegen/src/compiler/model/name-text.ts::plainNameTakenBy`
+
+The default qualified name, where `node` is another kind of the same path whose parts can be the same plain names, so a name of the default kind can become one (`nameChangeAt`). Python's `member_type` takes none, since its left end has type arguments.
+
+### `packages/codegen/src/compiler/model/name-text.ts::nameChangeAt`
+
+Which kind a name of plain parts becomes at a slot: `from` is the default qualified name, which the slot doesn't hold, and `to` the one kind of the path it does hold. `undefined` where the slot holds the default kind, holds no name, or holds two kinds that could take it. Kinds that share a builder count as one, since they share their stored form (`node-map.ts::surfaceNodeOf`). The slot's placements carry the change (`from.ts::nodePlacementsAt`).
+
+### `packages/codegen/src/compiler/model/name-text.ts::namesHeldLeft`
+
+The kinds in a name's qualifier that take a whole name as one text themselves, each with its mark, the kind's own first. A left part with one of the marks in it goes to that kind's coercer: C#'s `global::B.C` is `global::B` with the name `C`. Two of them with one mark stop the generation, since the text would not say which is meant.
+
+### `packages/codegen/src/compiler/model/interior.ts::takesNumber`
+
+Whether a kind's builder takes a number, by vocabulary-driven coercion: the kind claims a path under `literal.number`, or holds one that does as its parent. `literal.number.negative` is left out, whose number is a node of its own. That says *whether*; the kind's pattern says *how* the number is written (`numberShape`).
+
+An escape or a character spelled by its octal digits (`OCTAL_CHARACTERS`) takes one as well, though its path names no number. Whether it should is undecided, and this list is the one place that lets it.
+
+### `packages/codegen/src/compiler/model/interior.ts::slotNumberShape`
+
+`numericSlotShape` for a slot of a kind that takes a number, else none.
+
+### `packages/codegen/src/compiler/model/interior.ts::leafNumberShape`
+
+`numericLeafShape` for a kind that takes a number, else none.
+
+### `packages/codegen/src/compiler/model/interior.ts::bareNumberText`
+
+The number shape of the text a kind with an interior is given as (`bareInteriorText`), for a kind that takes a number, else none.
+
+### `packages/codegen/src/compiler/model/interior.ts::wholeNumberShape`
+
+`wholeTextShape` for a kind that takes a number, else none.
 
 ### `packages/codegen/src/compiler/model/interior.ts::numericLeafShape`
 
@@ -8201,6 +8299,8 @@ The chosen kind's own slot places the node again, so both steps are asked here: 
 
 A word that a kind's slot holds as fixed text has no node, only a kind id (C#'s `cdecl` in `unmanaged [Cdecl]`, java's `default` label). At a slot that holds one kind, the words that kind takes (`wordsTakenBy`) are listed too, less the words the slot holds itself. A slot of several kinds takes no such word, as its builder doesn't.
 
+Where the slot holds another kind of qualified name and none of its kinds takes the default one, a last placement turns the name into the slot's kind (`NodePlacement.renames`). It chooses no kind among several, so `bareNodeKindsOf`, which that choice reads, leaves it out.
+
 ### `packages/codegen/src/compiler/model/from.ts::takersAt`
 
 `nodePlacementsAt` by kind: for each kind of node the slot takes without holding it, the slot's own kind it is put into.
@@ -8235,7 +8335,7 @@ The only kind a slot holds, as the forms of it the slot takes, or the kind itsel
 
 ### `packages/codegen/src/compiler/model/from.ts::NodePlacement`
 
-One kind of node a slot takes though it doesn't hold it (`kind`), and the slot's own kind it is put into (`taker`). `takerWithLeading` is the list the node goes into instead when it has leading trivia: it is set where the list opens on a new line and its items take the node, while `taker` keeps the node on the line it opens on. Python's `while a: foo` is such a slot: a comment before `foo` ends that line, so `foo` would stand outside the loop. `nodePlacementsAt` lists the placements.
+One kind of node a slot takes though it doesn't hold it (`kind`), and the slot's own kind it is put into (`taker`). `takerWithLeading` is the list the node goes into instead when it has leading trivia: it is set where the list opens on a new line and its items take the node, while `taker` keeps the node on the line it opens on. Python's `while a: foo` is such a slot: a comment before `foo` ends that line, so `foo` would stand outside the loop. `renames` marks the one placement that puts nothing around the node: a qualified name of the grammar's default kind, which the taker, another kind of qualified name, is built from again (`name-text.ts::nameChangeAt`). `nodePlacementsAt` lists the placements.
 
 ### `packages/codegen/src/compiler/model/from.ts::opensAndCloses`
 
@@ -8316,6 +8416,10 @@ The form the slot holds its array kind in, when that form takes fewer items than
 ### `packages/codegen/src/compiler/model/from.ts::ResolvedArms`
 
 What placing a value at a slot goes by: the kinds the slot holds, sorted into leaves and kinds with a structure, the declared default, the kind an array builds there (`list`), and the narrower forms the slot holds some kinds in (`forms`). `armsOf` reads it off a slot.
+
+### `packages/codegen/src/compiler/model/from.ts::heldOrFound`
+
+An answer about a slot or a kind, worked out the first time it is asked for a node map and kept for it (`HeldPerNodeMap`). Every kept answer is a question with nothing else in it. Where a walk down has already entered some kinds, the answer depends on them, so it is worked out and not kept (`placementsWithin`). The node map must be complete by the first question, as it is when the node model is written and in every emitter.
 
 ### `packages/codegen/src/compiler/model/from.ts::armsOf`
 
@@ -8441,6 +8545,18 @@ The kinds a list admits at its content slot: the slot's own kinds and, when ther
 ### `packages/codegen/src/compiler/model/node-map.ts::RecordFacts`
 
 The record's facts the surface pass writes on a node, apart from its surface. `bareAccepts`: the kind names the kind's `from` takes bare, undefined when its `from` takes no bare input (an empty set is a kind that takes one and names none). `textLeavesThrough`: the leaf kinds a text reaches through a transparent envelope, empty for every other kind. `interiorPart`: the name of a compound's one interior part when it has exactly one and that part is not a flag.
+
+### `packages/codegen/src/compiler/model/node-map.ts::VocabularyClaim`
+
+One path of the vocabulary a kind claims in its language's bindings, under the vocabulary's own name for it. `text` is the text of the kind the claim holds for, where it holds for one alone (rust's `boolean_literal` that reads `true`), and `value` the value the bindings set. `tokens` are the tokens the claim's pattern names, and `slots` the grammar's names of the slots the bindings capture under another name: typescript's `object` as `qualifier`. `default` is set on the one kind a structure of the path builds on its own: the kind whose claim has the name of the path's default form (`vocabulary.ts::isDefaultForm`), or the only one that claims the path. A kind that takes the claims of another, such as a folded copy, never has it.
+
+### `packages/codegen/src/compiler/model/node-map.ts::SurfacedNode::stampClaims`
+
+Writes the paths a kind claims, once (`bindings/stamp-claims.ts::stampClaims`). A second write throws.
+
+### `packages/codegen/src/compiler/model/node-map.ts::SurfacedNode::claims`
+
+The paths the kind claims, so what it means. Empty for a kind that claims none, in a grammar without bindings, and before the generator has read them, which it does before it writes the direct API.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::SurfacedNode::stampRecordFacts`
 
@@ -9024,6 +9140,14 @@ Stamps the bare routes of each slot it is given once, at the end of the surface 
 ### `packages/codegen/src/compiler/model/bare-text.ts::itemsSlotOf`
 
 The slot a kind's items stand in, and the kind that has that slot: a list's element slot, the element slot of the list a list owner forwards to (`listViewTarget`), or the one slot of a kind whose sole slot repeats, such as a block's statements. `undefined` for a kind that is not made of items. The name of a list's own items setter, its element config and the kinds its items can be all come from here.
+
+### `packages/codegen/src/compiler/model/node-map.ts::AssembledNonterminal::stampInNumber`
+
+Marks a slot of a kind that takes a number (`interior.ts::takesNumber`).
+
+### `packages/codegen/src/compiler/model/node-map.ts::AssembledNonterminal::spellsNumber`
+
+Whether the slot belongs to a kind that takes a number. A reader that holds the slot alone asks it.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::AssembledNonterminal::stampBareRoutes`
 

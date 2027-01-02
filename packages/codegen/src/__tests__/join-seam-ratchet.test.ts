@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { readJoinSeams, unprovenArms } from '../compiler/model/join-seams/file.ts';
-import { grammarPackage, sittirDirOf } from '../grammars.ts';
+import { grammarPackage, semmetreeDirOf } from '../grammars.ts';
 
 const CEILINGS: Record<
 	string,
@@ -8,7 +8,7 @@ const CEILINGS: Record<
 > = {
 	rust: { previous: 1, next: 1, pairs: 1, blocked: 11 },
 	python: { previous: 0, next: 0, pairs: 0, blocked: 0 },
-	typescript: { previous: 1, next: 3, pairs: 1, blocked: 1 },
+	typescript: { previous: 1, next: 2, pairs: 1, blocked: 1 },
 	regex: { previous: 0, next: 0, pairs: 0, blocked: 0 },
 	scm: { previous: 0, next: 0, pairs: 0, blocked: 0 }
 };
@@ -18,7 +18,7 @@ const outermost = (seams: readonly string[]): readonly string[] => seams.filter(
 describe('join seam ratchet', () => {
 	for (const [grammar, ceiling] of Object.entries(CEILINGS)) {
 		it(`${grammar}: arms kept only by an unbuildable check (an optional part and what it holds being one seam), and the seams and pairs no buildable check decides, stay at or below their ceilings`, () => {
-			const file = readJoinSeams(sittirDirOf(grammarPackage(grammar)));
+			const file = readJoinSeams(semmetreeDirOf(grammarPackage(grammar)));
 			if (file === undefined) throw new Error(`${grammar} has no committed join seams; regenerate ${grammar}`);
 			const { pairs, tokens, ...arms } = unprovenArms(file);
 			const unproven = { previous: outermost(arms.previous), next: outermost(arms.next), pairs, tokens };

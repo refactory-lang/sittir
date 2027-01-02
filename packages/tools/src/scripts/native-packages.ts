@@ -1,5 +1,5 @@
 import { resolve } from 'node:path';
-import { assertGrammar, stableGrammars } from '@sittir/codegen/grammars';
+import { assertGrammar, stableGrammars } from '@semmetree/codegen/grammars';
 import { assembleNativePackages, declareNativePackages, grammarNapiPackage, publishNativePackages } from '../native-pack.ts';
 
 const USAGE = 'usage: native-packages.ts assemble <artifacts dir> [grammar...] | publish [--dry-run] [grammar...]';

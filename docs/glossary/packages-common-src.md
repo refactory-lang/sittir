@@ -14,7 +14,7 @@ The one mapping from an engine's options to its native engine's: `format` passes
 
 ### `packages/common/src/create-engine.ts::assembleEngine`
 
-Builds one engine from a language's descriptor and loaded hooks: it creates the native engine from the mapped options, an `EngineIdentity` and the handle that shares it with every node the engine stamps, and exposes the language's guards (`guardsOf`: the descriptor's own `is` when it was composed for that descriptor) and kind ids (`language.kinds`), the same objects on every engine of the language, and a scoped `build`. The node guards (`isNode`, `isErrorNode`, `isEmptyNode`) are each their free counterpart in `@sittir/common/utils` and a same-language check on the node's stamp, and none asks what made a node: a node of another engine of the language passes, a node of another language does not even when the kind id is valid in both, and a value with no stamp never does. They read only the stamp's language, so they still accept the nodes of a disposed engine. `isEmptyNode` also requires a kind with an inner side and no content, and narrows through the language's `empty` map. `parse` reads through the native engine, binds the tree to the handle so lazily expanded children are stamped too, and wraps the root, which carries the parse's ERROR and MISSING regions as `$errors` (the native read reports them and the boundary stamps them on the read root); under `errors: 'throw'` it throws `ParseErrors` with that list in place of wrapping a root that has any; `diagnostics.parseAndRead` is the same read and bind without the wrapper, next to the native build's profile. `render` takes a node, or a callback that receives the scoped builders, and renders it through this engine, with this engine's options under the call's. A node stamped with another language is refused, naming both; that is one check on the node, not a walk. A node may hold parts parsed by any engines of the language, alive or disposed: a parsed part crosses as a coordinate that names its tree, and the language's addon holds every live tree, so the render does not depend on which engine parsed what. `admit` is chosen once at assembly alongside `settle` (`admitterOf`, which reads the verify mode and the structure table); `dispose` swaps the handle's engine for the identity and counts a release on the handle's arena (`Arena::engineDisposed`) before releasing the native engine; it releases no tree, since a tree lives as long as a parsed object names it. `types` is type-only and has no run-time value.
+Builds one engine from a language's descriptor and loaded hooks: it creates the native engine from the mapped options, an `EngineIdentity` and the handle that shares it with every node the engine stamps, and exposes the language's guards (`guardsOf`: the descriptor's own `is` when it was composed for that descriptor) and kind ids (`language.kinds`), the same objects on every engine of the language, and a scoped `build`. The node guards (`isNode`, `isErrorNode`, `isEmptyNode`) are each their free counterpart in `@semmetree/common/utils` and a same-language check on the node's stamp, and none asks what made a node: a node of another engine of the language passes, a node of another language does not even when the kind id is valid in both, and a value with no stamp never does. They read only the stamp's language, so they still accept the nodes of a disposed engine. `isEmptyNode` also requires a kind with an inner side and no content, and narrows through the language's `empty` map. `parse` reads through the native engine, binds the tree to the handle so lazily expanded children are stamped too, and wraps the root, which carries the parse's ERROR and MISSING regions as `$errors` (the native read reports them and the boundary stamps them on the read root); under `errors: 'throw'` it throws `ParseErrors` with that list in place of wrapping a root that has any; `diagnostics.parseAndRead` is the same read and bind without the wrapper, next to the native build's profile. `render` takes a node, or a callback that receives the scoped builders, and renders it through this engine, with this engine's options under the call's. A node stamped with another language is refused, naming both; that is one check on the node, not a walk. A node may hold parts parsed by any engines of the language, alive or disposed: a parsed part crosses as a coordinate that names its tree, and the language's addon holds every live tree, so the render does not depend on which engine parsed what. `admit` is chosen once at assembly alongside `settle` (`admitterOf`, which reads the verify mode and the structure table); `dispose` swaps the handle's engine for the identity and counts a release on the handle's arena (`Arena::engineDisposed`) before releasing the native engine; it releases no tree, since a tree lives as long as a parsed object names it. `types` is type-only and has no run-time value.
 
 The `intercept` option activates parse, render and file middleware. The same parse chain surrounds `parse` and `read`. The first call to `call.source()` makes a string from the file snapshot. Raw `diagnostics.parseAndRead` bypasses the chain. Render checks language ownership before invoking its chain, including when a hook short-circuits. `release` refuses a node of another engine, of the same language too, by the engine the node itself names (`handleOf`). A leaf built on its own names none and holds nothing, so releasing one does nothing. File hooks run before a pending write or creation commits.
 
@@ -90,7 +90,7 @@ How a scoped builder namespace makes one call: the builder it reached, the `this
 
 ### `packages/common/src/create-engine.ts::engineCall`
 
-The call the engine's own `build` makes: the builder runs with the engine's handle in scope and its result passes through `settle`, as one `call` of the engine's storage, so a builder that throws leaves the nodes it was given as they were.
+The call the engine's own `build` makes: the builder runs with the engine's handle in scope and its result passes through `settle`, as one `call` of the engine's storage, so a builder that throws leaves the nodes it was given as they were. When that leaves the storage with no build open, it places the comments the build held for its leaves (`commentOncePlaced`). An edit callback places its leaves' comments the same way once the edit is made. A portable build table marked by `placingBuilds` is scoped onto an engine with this call's twin instead (`placingEngineCall`): where the builder set a placing, the first build fails and is rolled back, and the structure's copy with its comments moved is built in its place. A draft builder does the same, with nothing to roll back (`placingDraftCall`).
 
 ### `packages/common/src/create-engine.ts::draftCall`
 
@@ -124,7 +124,9 @@ An engine's identity plus its `render` and `query`: what a node's `$render` and 
 
 The one object an engine shares with every node it stamps. `current` is the live engine, or its identity once the engine is disposed, so swapping it detaches every node of that engine at once with no registry of nodes and no walk over them. A node holds the handle strongly, so `$render` never depends on when the collector runs. `lineGapsOf` is the engine's line-gap query while it lives, the one `readTrivia` derives a read node's whitespace from; dispose removes it, so a detached node reads only the trivia it stores. `settle` is what a build or rebuild hands its result through before returning it (`settlerOf`). `admit(kindId, args, declared?, keysOnly?)`, present only when the engine verifies structure at run time, is what a call's input is handed to before the build is trusted (`admitterOf`); `keysOnly` checks the config keys and not the membership of unresolved values; `declared` is the key list a refine form passes, since the parent kind's row would refuse its valid keys: each generated raw builder and loose coercer of a kind whose row has `config` or `lists` calls it first, through `currentHandle()`, with its own kind id and the arguments it was given (`admitStatement`). `admitOwn(kindId, input)`, present only when the engine verifies structure at run time, is what a loose builder hands a node it is given in place of its input: such a node is the builder's result, so one of another kind would be a wrong result. By default the builder gives the node back and asks nothing. Only the branch that returns a node calls it, so a build from a config or a text pays nothing in either mode.
 
-`records` and `arena`, when present, are the record builder module the engine's builders dispatch to and the arena those builders write into (`useRecordConstruction`); `objects` is there instead for an engine that keeps its nodes as objects (`ObjectStorage`). `withNode` is the language's setters, which every `$with` runs through in either storage (`setterOf`); `verifyStored` is the writer check a record builder runs on the values it stores (`storedVerifierOf`). `editors` is what the engine edits a node with (`DraftEditors`): the members `$update`, `$withEdits` and `$trivia.with` reach the editor through it (`editorOf`).
+`trivia` is the language's trivia facts with builders that run in whatever scope calls them, where the engine's own `trivia` builders enter the engine. A draft makes its comment texts through these, so a comment is staged with the rest of the edit instead of becoming a record of its own.
+
+`builders` is the builder module the engine's builders dispatch to (`engineBuilders`): the storage module the engine loaded, or a draft session's builders. `arena`, when present, is what the record builders write into; `objects` is there instead for an engine that keeps its nodes as objects (`ObjectStorage`). `withNode` is the language's setters, which every `$with` runs through in either storage (`setterOf`); `verifyStored` is the writer check a record builder runs on the values it stores (`storedVerifierOf`). `editors` is what the engine edits a node with (`DraftEditors`): the members `$update`, `$withEdits` and `$trivia.with` reach the editor through it (`editorOf`).
 
 ### `packages/common/src/engine-scope.ts::inEngine`
 
@@ -180,7 +182,7 @@ The handle a parsed tree is bound to: an `EngineHandle` that also carries the en
 
 ### `packages/common/src/engine-scope.ts::ViewNode`
 
-The language's function that shows stored data as a node (`viewNode`, which `factories/objects.ts` generates). `data` is what a tree stores and `route` the view's place in its tree (`ObjectLink`), `null` for a node no route reaches. `given` and `contents` are what a builder or an edit was given for the items of a list it shows, so that items the caller holds already stay the list's members (`holdBuiltItems`, `holdOwnedItems`).
+The language's function that shows stored data as a node (`viewNode`, which `objects/views.ts` generates). `data` is what a tree stores and `route` the view's place in its tree (`ObjectLink`), `null` for a node no route reaches. `given` and `contents` are what a builder or an edit was given for the items of a list it shows, so that items the caller holds already stay the list's members (`holdBuiltItems`, `holdOwnedItems`).
 
 ### `packages/common/src/engine-scope.ts::hydrateStored`
 
@@ -300,7 +302,7 @@ Splits a view's steps into those the source runs before any node is hydrated (`e
 
 ### `packages/common/src/query.ts::QueryView`
 
-What `view` returns, typed loosely inside the module: the read-only array verbs over `unknown` nodes. Callers see it as `View<T>` from `@sittir/types`, which carries the node types; the module only needs the shape.
+What `view` returns, typed loosely inside the module: the read-only array verbs over `unknown` nodes. Callers see it as `View<T>` from `@semmetree/types`, which carries the node types; the module only needs the shape.
 
 ### `packages/common/src/query.ts::view`
 
@@ -522,7 +524,7 @@ The operand of a count's comparison, refused unless it is a whole number from 0.
 
 ### `packages/common/src/query-pattern.ts::patternRefusal`
 
-Why a pattern cannot be a condition's, or nothing when it can: JavaScript's own message when the source is not valid under `u`, or the construct that has no equal in the native evaluator (`unmatchedNatively`). The `where` recorder and the generator's reading of a `#match?` predicate both refuse by it, so no plan holds a pattern that only one evaluator can answer. A pattern the native matcher finds too large, or whose property it doesn't know, passes here and is refused where the plan is compiled (`sittir-core`'s `pattern.rs`), since only that library can tell.
+Why a pattern cannot be a condition's, or nothing when it can: JavaScript's own message when the source is not valid under `u`, or the construct that has no equal in the native evaluator (`unmatchedNatively`). The `where` recorder and the generator's reading of a `#match?` predicate both refuse by it, so no plan holds a pattern that only one evaluator can answer. A pattern the native matcher finds too large, or whose property it doesn't know, passes here and is refused where the plan is compiled (`semmetree-core`'s `pattern.rs`), since only that library can tell.
 
 ### `packages/common/src/query-pattern.ts::unmatchedNatively`
 
@@ -535,6 +537,10 @@ The spellings `unmatchedNatively` tells apart, one named group a construct. An e
 ### `packages/common/src/engine-scope.ts::inTreeEngine`
 
 Runs a call inside the handle of the engine that read a tree, or plainly when the tree is bound to none. Every wrap of a read node goes through it, so a child hydrated long after the parse returned, outside any engine call, is stamped with the reading engine.
+
+### `packages/common/src/engine-scope.ts::viewInScope`
+
+The view of a read node's unwrapped data, made by the engine in scope: its handle's `view`, which its storage chose. A generated read module calls it for data that no record view shows, so it names no storage's views itself. Throws outside an engine, where no storage is known.
 
 ### `packages/common/src/engine-scope.ts::currentHandle`
 
@@ -562,7 +568,7 @@ A lazily rendered text: the render runs on first use and its text is cached. `sa
 
 ### `packages/common/src/engine.ts::NativeEngineDiagnostics`
 
-The public `EngineDiagnostics` fixed to the native engine's types (a root that carries the whole-file span, a `TreeHandle`). Reached through `SittirEngine.diagnostics` rather than the engine's own surface, because it returns raw read data, nodes holding a coordinate for each child past the read's depth; the public entry point is `parse`, which wraps what these produce.
+The public `EngineDiagnostics` fixed to the native engine's types (a root that carries the whole-file span, a `TreeHandle`). Reached through `SemmetreeEngine.diagnostics` rather than the engine's own surface, because it returns raw read data, nodes holding a coordinate for each child past the read's depth; the public entry point is `parse`, which wraps what these produce.
 
 ### `packages/common/src/engine.ts::depthOf`
 
@@ -610,7 +616,7 @@ Parses and registers a native tree, retaining its token in the bound read closur
 
 ### `packages/common/src/utils.ts::isNode`
 
-Whether a value is a sittir node, built or parsed: an object with a numeric `$type` that is a view of a tree (`isObjectNode`, `isHandle`), holds a parsed tree (`treeTokenOf`), or carries the brand (`NODE_BRAND`). Nothing structural counts: storage (`_` keys), text, `$_layout` or a string key make no node, so a factory config, a JSON copy or a string-key copy of a node is not one. It is the run-time side of the fact the types admit by (`NodeMarker`), so the two cannot disagree. A spread copy keeps what the node holds, and stays one. The data object storage keeps under a view is none: it is read through its view. `isNodeValue` adds coordinates.
+Whether a value is a semmetree node, built or parsed: an object with a numeric `$type` that is a view of a tree (`isObjectNode`, `isHandle`), holds a parsed tree (`treeTokenOf`), or carries the brand (`NODE_BRAND`). Nothing structural counts: storage (`_` keys), text, `$_layout` or a string key make no node, so a factory config, a JSON copy or a string-key copy of a node is not one. It is the run-time side of the fact the types admit by (`NodeMarker`), so the two cannot disagree. A spread copy keeps what the node holds, and stays one. The data object storage keeps under a view is none: it is read through its view. `isNodeValue` adds coordinates.
 
 ### `packages/common/src/node-brand.ts::NODE_BRAND`
 
@@ -622,7 +628,7 @@ Whether a value is a node of the `ERROR` kind (`ERROR_KIND_ID`): a node (`isNode
 
 ### `packages/common/src/runtime.ts::module`
 
-The runtime helpers generated code calls, exported through `@sittir/common/utils`. `bindRuntime` is the one piece that depends on a grammar; every other helper here is grammar-free and generated code imports it directly.
+The runtime helpers generated code calls, exported through `@semmetree/common/utils`. `bindRuntime` is the one piece that depends on a grammar; every other helper here is grammar-free and generated code imports it directly.
 
 ### `packages/common/src/runtime.ts::NamespacePart`
 
@@ -792,7 +798,7 @@ A value as the text of a refusal message: a string as itself, anything else as J
 
 ### `packages/common/src/native-binding.ts::ENGINE_REFUSAL`
 
-How every message sittir itself writes about a native library begins, in the engine and in a compiled executable's loader. The load-failure report tells them from the dynamic loader's by it.
+How every message semmetree itself writes about a native library begins, in the engine and in a compiled executable's loader. The load-failure report tells them from the dynamic loader's by it.
 
 ### `packages/common/src/native-binding.ts::BinaryHome`
 
@@ -800,11 +806,11 @@ Where a host's binary was found: its directory, and how a message names it.
 
 ### `packages/common/src/native-binding.ts::nativeBinaryHome`
 
-The one lookup of a host's binary, shared by the load-failure report and by `sittir compile`, so the command embeds the file the package's loader would have opened.
+The one lookup of a host's binary, shared by the load-failure report and by `semmetree compile`, so the command embeds the file the package's loader would have opened.
 
 ### `packages/common/src/native-binding.ts::nativeLoadFailure`
 
-A grammar package holds one binary per platform and napi's loader picks the host's. When that fails the loader's own error is a list of every candidate it tried, which says nothing a consumer can act on, so the generated `backend.ts` asks here instead. Where neither the binding directory nor an installed package holds the binary, an error sittir wrote itself (`ENGINE_REFUSAL`) is reported as it is: a compiled executable has no binary to find, and its loader has already said what went wrong. Otherwise two cases are told apart by reading the binding directory, not the error text: the host's binary is absent (the package was not built for this platform — the message names the file and lists the platforms that are there), or it is present and the dynamic loader refused it (the message carries that reason, taken from the first error in the cause chain that names the file). Directory contents decide the case because the loader reports both the same way. Before either, the loader's environment is checked where the package has its binding directory, and so its loader, which a compiled executable has not: with `NAPI_RS_NATIVE_LIBRARY_PATH` or `NAPI_RS_FORCE_WASI` set the generated loader never tries the packaged binary, so the message names the override and carries the loader's innermost error instead of describing a lookup that did not happen.
+A grammar package holds one binary per platform and napi's loader picks the host's. When that fails the loader's own error is a list of every candidate it tried, which says nothing a consumer can act on, so the generated `backend.ts` asks here instead. Where neither the binding directory nor an installed package holds the binary, an error semmetree wrote itself (`ENGINE_REFUSAL`) is reported as it is: a compiled executable has no binary to find, and its loader has already said what went wrong. Otherwise two cases are told apart by reading the binding directory, not the error text: the host's binary is absent (the package was not built for this platform — the message names the file and lists the platforms that are there), or it is present and the dynamic loader refused it (the message carries that reason, taken from the first error in the cause chain that names the file). Directory contents decide the case because the loader reports both the same way. Before either, the loader's environment is checked where the package has its binding directory, and so its loader, which a compiled executable has not: with `NAPI_RS_NATIVE_LIBRARY_PATH` or `NAPI_RS_FORCE_WASI` set the generated loader never tries the packaged binary, so the message names the override and carries the loader's innermost error instead of describing a lookup that did not happen.
 
 ### `packages/common/src/native-binding.ts::platformSuffix`
 
@@ -1059,6 +1065,10 @@ An inner side that holds entries is refused on a node that is not empty (`isEmpt
 
 A placed arena leaf's sides go to the row of the one site its view names (`Arena::writeLeafSide`), once its view shows its holder live (`refuseReleasedLeaf`). A built record's go to its arena at its address (`Arena::writeSide`), a built node's of object storage into its data (`ObjectStorage::writeSides`), and a raw object's into its own (`$_layout.trivia`). A side of an arena gets each entry as a wire of that arena (`wireSides`): the record of a comment that lies there, and data for one of any other origin, so it outlives the tree the entry was read from.
 
+### `packages/common/src/sides.ts::sidesRead`
+
+Every side of a node that holds entries, each as `sideRead` gives it. `undefined` for a node with none.
+
 ### `packages/common/src/sides.ts::unitSideRead`
 
 The entries on one side of a unit, as views whose route goes through the unit's place. A unit is stored as its kind id and has no `$trivia` of its own.
@@ -1070,6 +1080,10 @@ The sides a built leaf holds as its own data (`writtenSides`), as wires of `aren
 ### `packages/common/src/sides.ts::writeUnitSides`
 
 Gives the units of a node a builder made the sides `units` lists, all of them at once: a built record's in its arena (`Arena::writeUnitSides`), any other's in its data (`ObjectStorage::writeUnitSides`, or a raw object's `$_layout`). A draft calls it on the node it has just made, with the sides that stood and the ones it was given.
+
+### `packages/common/src/sides.ts::entriesBeside`
+
+The entries for the sides given to a leaf, refused (`refuseUnreadableComments`) where the text beside that kind would not be read as a comment. A build calls it before it records a comment that has to move, so that moving can't make an accepted input of a refused one.
 
 ### `packages/common/src/sides.ts::writePlacedSides`
 
@@ -1089,7 +1103,7 @@ Refuses inner entries for a kind with no inner site. A node's `$trivia` and a dr
 
 ### `packages/common/src/trivia-entry.ts::triviaEntryOf`
 
-What a caller gives as a comment, as the entry a side stores: a trivia node, a parsed ERROR node or a whitespace kind id as it is, and a string by `textEntryOf`. A node of another language or storage is refused, and so is anything else.
+What a caller gives as a comment, as the entry a side stores: a trivia node, a parsed ERROR node or a whitespace kind id as it is, and a string by `textEntryOf`, built by the handle's `trivia` facts so that it is made in the scope of the call. A node of another language or storage is refused, and so is anything else.
 
 ### `packages/common/src/trivia-entry.ts::refuseNoExtra`
 
@@ -1233,7 +1247,7 @@ A language's kind test: the language check (`inLanguage`), then membership (`hol
 
 ### `packages/common/src/record-cell.ts::cellFormatOf`
 
-The layout a record's words are read with, taken from the constants the addon exports (`CELL_BLANK_UNIT`, `TEXT_REF_*`, `ARENA_CHUNK_SHIFT` and `SIDE_FIELD_*`, napi consts over the native codec's own constants). The Rust codec is the one source of each value. JavaScript reads them from the binary it talks to and names none itself, so a value the codec renumbers can't drift on the JavaScript side. What it does state itself is the version of the words those constants describe, since a word whose meaning changed may keep its number: an addon of another version, or of none, is refused before a word is read, and so is one that lacks a constant. Every change of what a word means raises the version on both sides (`arena::CODEC_VERSION`). An addon built without the `arena` feature exports none of them, and the answer is `undefined`: that is how the engine learns the addon has no record codec. Object storage reads no arena word and doesn't ask. The decoder's logic is pinned against the codec by the shared fixture `rust/crates/sittir-core/src/arena/cell-forms.json`, which a Rust test encodes and decodes and a TypeScript test decodes.
+The layout a record's words are read with, taken from the constants the addon exports (`CELL_BLANK_UNIT`, `TEXT_REF_*`, `ARENA_CHUNK_SHIFT` and `SIDE_FIELD_*`, napi consts over the native codec's own constants). The Rust codec is the one source of each value. JavaScript reads them from the binary it talks to and names none itself, so a value the codec renumbers can't drift on the JavaScript side. What it does state itself is the version of the words those constants describe, since a word whose meaning changed may keep its number: an addon of another version, or of none, is refused before a word is read, and so is one that lacks a constant. Every change of what a word means raises the version on both sides (`arena::CODEC_VERSION`). An addon built without the `arena` feature exports none of them, and the answer is `undefined`: that is how the engine learns the addon has no record codec. Object storage reads no arena word and doesn't ask. The decoder's logic is pinned against the codec by the shared fixture `rust/crates/semmetree-core/src/arena/cell-forms.json`, which a Rust test encodes and decodes and a TypeScript test decodes.
 
 ### `packages/common/src/record-cell.ts::RecordCodecConstants`
 
@@ -1905,7 +1919,7 @@ A leading or trailing side of gap members alone, no more than the header keeps c
 
 Writing a root's inner side drops its flanks: nothing here tells the comments given from those that stood, so the two ends print as the grammar's own. A draft, which can tell, settles them afterwards (`flanksBeside`).
 
-Native applies the same rules to the records it writes itself and to the sides a parse places. The shared fixture `rust/crates/sittir-core/src/arena/side-writes.json` pins both implementations to the same words.
+Native applies the same rules to the records it writes itself and to the sides a parse places. The shared fixture `rust/crates/semmetree-core/src/arena/side-writes.json` pins both implementations to the same words.
 
 ### `packages/common/src/built-arena.ts::Arena::writeLeafSide`
 
@@ -2183,9 +2197,9 @@ The part of `checkRow` that asks only whether a text stands where a slot takes a
 
 A builder that calls, on each call, the builder `pick` returns, with the same `this` and arguments. A language's `raw.ts` exports one per builder, picking the backend of the engine in scope, so every module that imports builders reaches the right one without knowing there are two.
 
-### `packages/common/src/engine-scope.ts::recordBuilders`
+### `packages/common/src/engine-scope.ts::engineBuilders`
 
-The record builder module of the engine in scope (`EngineHandle.records`), `undefined` outside an engine or in one that builds objects. The cast to the caller's module type is the one place a backend's type is asserted: both backends are generated from the same signatures.
+The builder module of the engine in scope (`EngineHandle.builders`): its storage's, or a draft session's. With no engine in scope it throws, naming `engine.build` as the way to build: a builder has no storage of its own, so a node it made outside an engine could be neither rendered, edited nor given comments. The cast to the caller's module type is the one place a storage's type is asserted: every builder module is generated from the same signatures.
 
 ### `packages/common/src/engine-scope.ts::engineArenaOf`
 
@@ -2459,6 +2473,8 @@ The refusal of a structure that no form of a path builds, in the one wording eve
 
 Refuses a structure that states something its builder doesn't place: a slot, a modifier in `$modifiers`, or a fact in `$at`. A key that holds a `null` is refused too, a list's and a `$` key's alike (`unbuilt`). What this check doesn't look at, a list's items and a slot left out, the slot functions refuse: each asks for `null` and `undefined` once a value is neither text, number nor node. A generated build calls it first, with the three lists of what the function it stands in places, so a misspelled name is an error that names it and not a detail missing from the output. The lists are the function's and not the path's: a holder that writes a modifier itself (python's class, for `override`) takes it off the structure before it calls the function for what it holds. Every other key counts as a slot, `$value` and a misspelled `$modifers` too; only `$path` is left to the caller. A key whose value is `undefined` is not stated. `$modifiers` given as one text, which only untyped code can do, is read as a list of one. A text or a number has nothing to refuse.
 
+`$trivia` is left to `commentedBuild`, except on a comment's path, which holds no comments and refuses it here, since no `commentedBuild` wraps its build.
+
 `lacked` answers for a key the form doesn't hold, and is asked for no other: `undefined` where the key is no list the path lacks, else why a list with items is refused there, or `null` where there is nothing to name. Such a list, empty, states nothing and passes. The generated build writes one per path, a `switch` on the slot, for the lists a surrounding node holds and the lists the language's build lacks.
 
 ### `packages/common/src/portable/structures.ts::refuseOtherPath`
@@ -2495,19 +2511,25 @@ Whether a structure states a comment on a side that lies outside its node, `lead
 
 ### `packages/common/src/portable/structures.ts::commentedAround`
 
-Builds a structure through a seat that can wrap it in a node with its own terminator, such as an expression statement's `;`, with the structure's `leading` and `trailing` on the node the seat returns, so a trailing comment comes after the terminator. Where the seat wraps nothing, that node is the structure's own. It runs the seat again on the structure without those two sides and writes them on what the seat returns. It returns `never` so that the seat's inferred type is the node its own cases return.
+Builds a structure through a seat that can wrap it in a node with its own terminator, such as an expression statement's `;`, with the structure's `leading` and `trailing` on the node the seat returns, so a trailing comment comes after the terminator. Where the seat wraps nothing, that node is the structure's own. It runs the seat again on the structure without those two sides and writes them on what the seat returns. An `inner` comment that no node took is already on that node's leading side, so the structure's `leading` goes in front of it; a leaf takes all three sides together, since the later write replaces the earlier. It returns `never` so that the seat's inferred type is the node its own cases return.
 
 ### `packages/common/src/portable/structures.ts::joiningRuns`
 
-Marks the comment builder of a language without line doc comments with the paths it lowers to a doc block, so `commentedBuild` joins each run of one such path on one side into one comment before building it. A line joins only where the block builder (`block`) takes its text: one it refuses is lowered alone and ends the run, as the lowerings spec counts the doc form as lacking for that comment only. Such a language takes only the last block before a declaration as its documentation, so one block for each line would lose the others.
+Marks the comment builder of a language without line doc comments with a test of the paths it lowers to a doc block (`joinsAt`, which each generated build writes), so `commentedBuild` joins each run of one such path on one side into one comment before building it. A line joins only where the block builder (`block`) takes its text: one it refuses is lowered alone and ends the run, as the lowerings spec counts the doc form as lacking for that comment only. Such a language takes only the last block before a declaration as its documentation, so one block for each line would lose the others.
 
 ### `packages/common/src/portable/structures.ts::commentedBuild`
 
-Writes the comments a structure carries in `$trivia` onto the node a build arm made from it, and returns that node. A comment structure is checked first: its path is a comment's, its `$value`, where it has one, is text, and it states nothing else, so no form fallback accepts what its own form would refuse. A missing `$value` is the empty text. `comment` builds each comment in the node's language, which may take several comments for one, or one for a run of them (`joiningRuns`). `leading` and `trailing` go on the node itself. `inner` goes on the node itself where it has an inner site, so a file that holds statements refuses it as the direct API does. Else it goes on the shallowest node under it that has nothing under it, an inner site and no inner comment yet, the last of that depth, so a body's comments come back into the body a function's structure holds. The search never passes a node with an inner site, nor enters a node another structure could have built (`structures`, the kinds the build's arms make), so it writes into no call or block the caller gave; where no node takes it, it is written before the node. A structure without `$trivia` costs one property read. A built leaf holds no comments until it is placed, so a leaf's are written after the outermost build returns (`commentOncePlaced`), `inner` before the leaf as `leading`; a commented leaf that no build places is refused then, as the direct API refuses it.
+Writes the comments a structure carries in `$trivia` onto the node a build arm made from it, and returns that node. A side the node already holds is kept inside the new one: an arm that takes a nested structure apart into the node, as a Java call takes its callee, writes that structure's comments first, and the outer structure's then stand outside them. A comment structure is checked first: its path is a comment's, its `$value`, where it has one, is text, and it states nothing else, so no form fallback accepts what its own form would refuse. A missing `$value` is the empty text. `comment` builds each comment in the node's language, which may take several comments for one, or one for a run of them (`joiningRuns`). `leading` and `trailing` go on the node itself. `inner` goes on the node itself where it has an inner site, so a file that holds statements refuses it as the direct API does. Else it goes on the shallowest node under it that has nothing under it, an inner site and no inner comment yet, the last of that depth, so a body's comments come back into the body a function's structure holds. The search never passes a node with an inner site, nor enters a node another structure could have built (`isStructure`, which each generated build writes as a `switch` over the kinds its arms make), so it writes into no call or block the caller gave; where no node takes it, it is written before the node. A structure without `$trivia` costs one property read. In an edit callback the node is a draft node, so the built comments are kept on its record as its sides (`DraftData`) instead, and the search for an inner comment's holder walks the draft node's own children. The draft's item takes those sides as `draft.$trivia` would assign them, so the callback reads them, appends after them or replaces them, and the edit writes them as any others. A built leaf holds no comments until it is placed, so a leaf's are written after the outermost build of its engine returns (`commentOncePlaced`), or after the edit that made it ends, which is where a leaf the callback built is queued, `inner` before the leaf as `leading`; a commented leaf that no build places is refused then, as the direct API refuses it. A build that returns a bare kind id, a word the holder writes, has no node to hold a comment, so a comment on it is refused by its path; `path` is given where the input may state none. A build that returns a plain object, a part the node holding it builds (a type argument, an attributed parameter), has no node either and is refused the same way, as is text a node writes inside itself, such as the escape in a character literal.
+
+An `inner` comment on a node that takes none goes to the first node under it that takes one and holds nothing, asked of the same test the write applies (`isEmptyNode`), and otherwise goes `leading`.
+
+A node can refuse a comment before it because the text there would not be read as one, as before the `{` of an interpolation, which is still inside the string. An `inner` comment with no holder under such a node goes after the node's first part, its opening token. A `leading` one is refused, as the direct API refuses it.
+
+Where the language moves carried comments, each comment written beside the node that ends a line leaves that move (`placingAbove`) for the build to make once it stands (`placeOnceBuilt`). Whether it ends a line is read from what was written, not from the input's path, since a builder may give a comment another form: a line comment kind, or a comment holding any line terminator ECMAScript counts (line feed, carriage return, U+2028, U+2029). A comment a placement moved does not join a run (`startsApart`).
 
 ### `packages/common/src/portable/structures.ts::commentLines`
 
-The lines of a comment's text, each as it stands: a line doc comment lowered to line comments keeps its text.
+The lines of a comment's text, split at every line end a language knows (LF, CR LF, CR, U+2028 and U+2029) so that no line comment made of one holds another, each as it stands: a line doc comment lowered to line comments keeps its text.
 
 ### `packages/common/src/portable/structures.ts::blockLines`
 
@@ -2651,7 +2673,7 @@ The slot and value reads a generated path function makes. They stand apart from 
 
 ### `packages/common/src/portable/guards.ts::module`
 
-What a grammar's generated guards and path modules import, at `@sittir/common/portable/guards`: the builders of the kinds and guards, and the slot reads the path functions make. It is kept apart from `portable/utils`, which the generated builders and reader import, so that naming a language does not load what only an engine needs.
+What a grammar's generated guards and path modules import, at `@semmetree/common/portable/guards`: the builders of the kinds and guards, and the slot reads the path functions make. It is kept apart from `portable/utils`, which the generated builders and reader import, so that naming a language does not load what only an engine needs.
 
 ### `packages/common/src/portable/slot-values.ts::delimitersOf`
 
@@ -2765,7 +2787,7 @@ The value of a hoisted slot: `first`, the stored wrapper, read by `through` (`ho
 
 ### `packages/common/src/record-view.ts::nativeSlotReader`
 
-The read of a node's slot as the tree stores it, for a slot whose accessor goes on through a wrapper: the engine's native read for a record, parsed or built, and for a node of object storage the wrapper it stores (`storedSlotRead`). `undefined` for a slot whose accessor returns what is stored.
+The read of a node's slot as the tree stores it, for a slot whose accessor goes on through a wrapper: the reader the node's storage gives for the kind and accessor (`nativeSlot`), from the engine the node's tree is bound to for a record and from the node's own engine otherwise. The reader is called on the node. `undefined` for a slot whose accessor returns what is stored.
 
 ### `packages/common/src/record-view.ts::slotReader`
 
@@ -2787,9 +2809,9 @@ A slot's value as an array, from its reader or its stored value: a single item w
 
 How many times a count slot's keyword occurs: the word at the generated offset of the record, read after checking the word slice, as `recordFlag` reads a presence bit.
 
-### `packages/common/src/engine-scope.ts::treeNativeSlots`
+### `packages/common/src/create-engine.ts::NodeStorageModule`
 
-The native slot reads a tree registered, by kind id and accessor.
+What an engine loads of its node storage, beyond builders: `view` shows data as a node, `viewRead` shows what a read of the engine's tree gives, and `nativeSlot` gives the reader of a hoisted slot. `records/read.ts` and `objects/read.ts` each export the three, and an engine loads one of them.
 
 ### `packages/common/src/engine-scope.ts::admitEngines`
 
@@ -2799,13 +2821,45 @@ The engine check of one slot's value. A child of another language's engine, or o
 
 The kind a refusal message names: a name as given, or an id resolved through the engine's kind names (its digits when the engine has no name for it).
 
-### `packages/common/src/engine-scope.ts::inBuildFrame`
+### `packages/common/src/engine-scope.ts::pendingLeaves`
 
-Runs one build call in a frame of its own, which holds the leaves it commented (`commentOncePlaced`). A call made inside a build of the same engine hands its leaves to the frame around it, since that build places them; the outermost call gives them to `place`. A frame is each call's alone, so a build another engine makes meanwhile neither places nor drops them, and a build that throws drops only its own. A build that comments no leaf does nothing here but swap the frame.
+The built leaves that carry comments and aren't placed yet, each with the storage of the engine that built it. It is one list and not one for each engine, so that a build that fails can cut off everything added while it ran, also what another engine's build inside it added to this engine.
 
 ### `packages/common/src/engine-scope.ts::commentOncePlaced`
 
-Records, in the running build's frame, the comment `sides` that `leaf` takes once the build has placed it. A leaf literal holds no trivia of its own: its comments are held where it stands.
+Holds a built leaf's comments until the leaf is placed (`pendingLeaves`); the engine places them when its storage's outermost build ends (`engineCall`).
+
+### `packages/common/src/engine-scope.ts::takePendingLeaves`
+
+Takes one storage's leaves off `pendingLeaves` and leaves the others', so another engine's build, also one a getter starts meanwhile, neither places nor drops them.
+
+### `packages/common/src/engine-scope.ts::Placing`
+
+The arguments of a build with the comments in `ends` moved to where they can stand: the same array where nothing moves. `kind` is what the first build made, which a draft's session answers, since the draft's own `$type` is read from the session in scope.
+
+### `packages/common/src/engine-scope.ts::PendingPlacing`
+
+The move left for the running build, and the comments it is to move: those the build wrote that end a line.
+
+### `packages/common/src/engine-scope.ts::placeOnceBuilt`
+
+Leaves the move the running build is to make once it has built, and adds the comments it is to move. A build that writes a comment ending a line calls it; the comments of every such build add up, and only the outermost build takes them.
+
+### `packages/common/src/engine-scope.ts::placingBuilds`
+
+Marks a portable build table whose builders may set a placing, which each generated build does where its language moves carried line comments. An engine chooses the builder call when it scopes a table (`isPlacingBuilds`), so the portable engine, a test's `portableOn` and the validators all place comments alike, and no other builder call pays for it.
+
+### `packages/common/src/engine-scope.ts::isPlacingBuilds`
+
+Whether a table was marked by `placingBuilds`.
+
+### `packages/common/src/engine-scope.ts::takePlacing`
+
+Takes the move left for the running build and clears it, so that one build's move never reaches the next.
+
+### `packages/common/src/engine-scope.ts::restorePlacing`
+
+Puts back the move an enclosing build had left, once an inner one has taken its own.
 
 ### `packages/common/src/utils.ts::hoistedWith`
 
@@ -2977,7 +3031,7 @@ Whether a value fills its slot: any value but undefined, null, `false`, a count 
 
 ### `packages/common/src/verify-structure.ts::NarrowingRead`
 
-One read of a fold's narrowing as the structure table holds it, `[accessor, kinds, required, fold?]`, taken from `@sittir/types`' `StructureRow['narrowings']`: what `readMisfit` checks.
+One read of a fold's narrowing as the structure table holds it, `[accessor, kinds, required, fold?]`, taken from `@semmetree/types`' `StructureRow['narrowings']`: what `readMisfit` checks.
 
 ### `packages/common/src/equals.ts::nodeEquals`
 
@@ -3001,7 +3055,7 @@ The `$text` of a built leaf, a literal (`leafLiteral`) and a placed leaf's view 
 
 ### `packages/common/src/leaf-literal.ts::LeafLiteral`
 
-A leaf literal (`leafLiteral`): the public members (`@sittir/types`' `LeafLiteral`), with its text and engine handle under symbols. `$type` and `$text` are its own members, since node data is read from own keys and `$text` among them marks a leaf; `$render`, `toString`, `$engine` and `$update` stand on the prototype, which makes a leaf smaller and faster to build than own members would, and a leaf is built for every name and literal a builder places.
+A leaf literal (`leafLiteral`): the public members (`@semmetree/types`' `LeafLiteral`), with its text and engine handle under symbols. `$type` and `$text` are its own members, since node data is read from own keys and `$text` among them marks a leaf; `$render`, `toString`, `$engine` and `$update` stand on the prototype, which makes a leaf smaller and faster to build than own members would, and a leaf is built for every name and literal a builder places.
 
 The place it notes is in three private fields rather than one object, so noting it allocates nothing, and private rather than under symbols, so two leaves of one text are as equal for a comparison of members whether or not they were placed. The functions that read and write them (`placeOf`, `isPlaced`, `notePlace`) are assigned in the class's static block, the one place that can reach the fields. The leaf isn't frozen: freezing cost more instructions than the note does.
 
@@ -3090,6 +3144,18 @@ Runs one setter of a `$with` object: its receiving node (`receiverOf`, which ref
 ### `packages/common/src/utils.ts::triviaWith`
 
 `node.$trivia.with(sides)` on every node with slots: a `withDraft` whose callback hands `sides` to the edit (`DraftEdit::setSides`), so a side that is absent or `undefined` writes nothing, `$trivia.with({})` returns the node itself, and an empty array clears a side as an edit. A leaf has no such member: a copy of a leaf holds no comment, so its sides change through `$update`. It copies its receiver, so code that builds a tree and then comments it uses `$update`, or comments the small node before it is placed.
+
+### `packages/common/src/utils.ts::withSidesOf`
+
+`built` with the comments of `from`, for a slot that turns a node into another kind: java's `scoped_identifier` at a type slot becomes a `scoped_type_identifier`, and a comment on the name stays. Without comments it returns `built` itself. The comments of the parts need nothing, since the parts are placed as they are. In a callback `built` is a construction, which keeps the comments until it is placed (`DraftSession::withSidesOf`).
+
+### `packages/common/src/name-parts.ts::shownName`
+
+An argument as the refusal of `nameOfParts` shows it.
+
+### `packages/common/src/name-parts.ts::nameOfParts`
+
+Builds a qualified name from two names or more, the left end first, for `build.identifier('A', 'B', 'C')` in the portable API and in the direct one. `joined` is the language's builder of a qualified name. Each name is a text or a node of one of `kinds`; any other argument is refused by its position, so the index that `names.map(build.identifier)` passes is never read as a name. `most` is the number of names that fit.
 
 ### `packages/common/src/handle.ts::LeafMaker`
 
@@ -3293,9 +3359,6 @@ The texts of the values that have one.
 
 Whether two text lists each hold one text and it is the same.
 
-### `packages/common/src/portable/project-values.ts::storedRead`
-
-A hoisted slot as the tree stores it, through the read the grammar generated for it, which the caller names by kind and accessor. That read takes a record for granted, so a node of object storage is read as a stored-slot read reads it (`storedSlotRead`).
 
 ### `packages/common/src/portable/slot-values.ts::presentItems`
 
@@ -3371,7 +3434,7 @@ Gives `to` the route `from` holds, and returns it: for a tool that copies read d
 
 ### `packages/common/src/stored-slot.ts::WrapNode`
 
-How a hydrate turns a native node into its kind's node: the grammar's `wrapNode`.
+How a hydrate turns a native node into its kind's node: the storage's `viewNode`.
 
 ### `packages/common/src/stored-slot.ts::isTypedNode`
 
@@ -3489,11 +3552,21 @@ The text of the first value a token's facet slot holds, or an empty text when it
 
 Gives the structure a node read as the comments the direct API holds for it, in `$trivia` with the sides `leading`, `trailing` and `inner`, and returns it. Entries of the grammar's comment kinds only: a side's layout runs are not carried. Each entry is read as any node is, so a comment reads as its `comment.*` structure. A node kept whole, or one that reads as no structure, is left as it is.
 
+Each comment is read once. A node under this one that is read later than the walk took its comments, as the type arguments a Java call reads through its callee are, takes them back (`takeBack`) before it reads them as its own.
+
 It also takes the comments of the nodes under it that neither read as a structure of their own nor were kept whole (`takeConsumed`): a wrapper with no path, a body whose statements the holder holds, a node read as a list or as bare text. What such a node leads goes to the structure its first item reads as, and what it trails to its last item's (`edgeShown`). Where that item is bare text, the comment goes to the neighbouring item on the comment's side and never past the bare one, and to the holder's own `leading` or `trailing` where no neighbour reads as a structure. Trailing comments with no structure or neighbour to take them go to the holder's `trailing` only where they stand in the holder's last part, as in the body of an `if` with no `else`; in an earlier part, as a body an `else` follows, they go to `leading`, so they pass no later part; its `inner` goes to the holder's `inner`. A comment beside a bare token goes to the holder's side of the same name.
+
+A kind the build writes as a plain object, part of the node that holds it, is not read with `commented`: its comments are taken by the structure holding it, as a node read as bare text is. A comment node whose own text the parser read verbatim is kept as the node, not refused.
+
+Where a node refuses a comment before it (`refusedComments`), what its parts would put on its `leading` side stands inside it, and is read as `inner`.
 
 A wrapper a reader opens to one node lends that node its comments (`openedOr`), so a commented name reads in its long form and keeps them. A wrapper opened by its parent and a wrapper read as itself (`project` on a statement) lend the same way; one that has lent then gives only its `inner`, so nothing is taken twice. A wrapper around a mark, such as `=>`, lends both its sides as `leading` to the next node in the same list. A lender's comments are taken once: by the node that read them, else by the walk above.
 
-### `packages/common/src/portable/project-values.ts::readOwned`
+### `packages/common/src/side-owners.ts::owners`
+
+The nodes that own comments, as the running projection was told them (`readOwned`); `undefined` where it was told none. It stands apart from the portable reader, so an engine that only hands the list in loads nothing else of the portable API.
+
+### `packages/common/src/side-owners.ts::readOwned`
 
 Runs a projection told which nodes own comments (`sideOwnersOf`). With a list, a node's sides are asked for only where the list holds its span, and the walk over consumed nodes skips any node with no listed start inside it, so the work follows the number of comments rather than of nodes; an empty list asks nothing. Without one, every node is asked.
 
@@ -3535,7 +3608,7 @@ Always throws: whatever asks a node for its engine is about to use it as a node.
 
 ### `packages/common/src/draft.ts::DraftData`
 
-What a session keeps for one draft node, told apart by `form`: a leaf (`DraftLeafData`), a compound or list with its slots (`DraftSlotsData`), or an ordinary node with options set over it (`DraftOptionsData`).
+What a session keeps for one draft node, told apart by `form`: a leaf (`DraftLeafData`), a compound or list with its slots (`DraftSlotsData`), or an ordinary node with options set over it (`DraftOptionsData`). Each may hold `sides`: the comments a builder given `$trivia` put on the node, which its item takes when it is made.
 
 ### `packages/common/src/draft.ts::DraftLeafData`
 
@@ -3543,7 +3616,7 @@ A leaf's kind and its checked text.
 
 ### `packages/common/src/draft.ts::DraftSlotsData`
 
-A compound's or list's kind and its stored slots, under the storage keys a node of the kind has. `given` says when the builder took them (`changeCount`), so that a node among them that is changed afterwards is refused.
+A compound's or list's kind and its stored slots, under the storage keys a node of the kind has. `given` says when the builder took them (`changeCount`), so that a node among them that is changed afterwards is refused. `sides` are the comments of the name that a slot turned into this kind, which the draft writes on the node it makes.
 
 ### `packages/common/src/draft.ts::DraftOptionsData`
 
@@ -3593,7 +3666,11 @@ How a refusal message names a part of the draft or a construction: by its text, 
 
 ### `packages/common/src/draft.ts::DraftSession::sidesOf`
 
-The sides a value given to a builder holds, for a builder that keeps only its content and must refuse to lose them: a part's as the callback left them, those of the node under a value with options set, and `sidesOf` for an ordinary node. A construction holds none until it is placed.
+The sides a value given to a builder holds, for a builder that keeps only its content and must refuse to lose them: a part's as the callback left them, those of the node under a value with options set, and `sidesOf` for an ordinary node. A construction holds the ones its config gave it and the ones it took from a name (`withSidesOf`), and no others until it is placed.
+
+### `packages/common/src/draft.ts::DraftSession::withSidesOf`
+
+A construction with the comments of `from`: of an ordinary node, of another construction, or of a part of the draft as the callback left it. A side that `from` holds nothing on keeps what the construction already had. The placed construction shows them as its own sides, so the callback can change them there.
 
 ### `packages/common/src/draft.ts::DraftSession::leaf`
 
@@ -3723,7 +3800,7 @@ One wrapper a stored slot goes through: the wrapper's kind and the slot in it th
 
 ### `packages/common/src/draft-kinds.ts::DraftFunctions`
 
-What a grammar's draft module (`factories/draft.ts`) answers about its kinds. Each function is generated as a `switch` on the kind id (`DraftKindTable`), and a kind it has no case for gets the answer of a kind without that fact. A slot goes by its accessor's name.
+What a grammar's draft module (`draft/build.ts`) answers about its kinds. Each function is generated as a `switch` on the kind id (`DraftKindTable`), and a kind it has no case for gets the answer of a kind without that fact. A slot goes by its accessor's name.
 
 ### `packages/common/src/draft-kinds.ts::DraftFunctions::fromSlots`
 
@@ -4556,6 +4633,10 @@ Writes the sides a draft was given on the node it made and leaves the others. Ea
 
 The entries of one side of a node (`sideEntries`), as its `$trivia` method and a draft read them: each a view of the tree the side lies in. A node with no engine is refused, and so is the inner side of a kind that has none.
 
+### `packages/common/src/sides.ts::sideHeld`
+
+The entries of one side of a node as the node holds them, whatever its kind: `sideRead` without the refusal of an `inner` side. The portable read takes comments through it, since a parser can leave a comment inside a node whose kind has no inner site, such as `return /* c */;`, and a read never refuses code that parses. A node with no engine is still refused.
+
 ### `packages/common/src/verify-structure.ts::checkFilled`
 
 The part of `checkRow` that asks only whether slots are filled: required ones present, non-empty lists not empty. A draft runs it over the slots it wrote (`written`), at every setting of `verifyStructure`, because an array operation can empty a list a setter's types would not let through.
@@ -4566,7 +4647,7 @@ The text a slot's value states, however it is given: a string as it is, a struct
 
 ### `packages/common/src/base-slice.ts::module`
 
-What a changed node keeps of the source, for both storages. A changed node has a base slice: the bytes the node it was made from has in its source, from the first thing the kind's template writes to the last, so with the comments that the items at its edges hold. Beside it stand the ranges of these bytes that edits replaced, each with the slot, the item and the part of the value that takes its place (`BaseRows`). Printing copies every byte outside the ranges and writes into them what the template gives for those values (`rust/crates/sittir-core/src/spacing/splice.rs`).
+What a changed node keeps of the source, for both storages. A changed node has a base slice: the bytes the node it was made from has in its source, from the first thing the kind's template writes to the last, so with the comments that the items at its edges hold. Beside it stand the ranges of these bytes that edits replaced, each with the slot, the item and the part of the value that takes its place (`BaseRows`). Printing copies every byte outside the ranges and writes into them what the template gives for those values (`rust/crates/semmetree-core/src/spacing/splice.rs`).
 
 A range belongs to the node whose value was replaced. A changed node that stands where it stood has none in its holder: its own base slice is a part of its holder's, and printing goes on inside it. So an edit writes one range however deep it lies, and a node that is moved takes its ranges along without a word being changed.
 
@@ -4753,7 +4834,7 @@ Puts the ranges an edit staged for its draft of a node under the node itself, on
 
 ### `packages/common/src/side-next.ts::module`
 
-The JavaScript side of `arena/side_next.rs`: a side record that is one block, in which a record's rows lie beside its other fields or one link away, in a side record of rows alone. Both languages are held to the fixture `rust/crates/sittir-core/src/arena/side-forms.json`, which gives the constants, the words of each side record and those both refuse. No engine reads or writes these words: an addon's side records are those of `record-cell.ts`, and what is the same in both formats is read by that file's functions.
+The JavaScript side of `arena/side_next.rs`: a side record that is one block, in which a record's rows lie beside its other fields or one link away, in a side record of rows alone. Both languages are held to the fixture `rust/crates/semmetree-core/src/arena/side-forms.json`, which gives the constants, the words of each side record and those both refuse. No engine reads or writes these words: an addon's side records are those of `record-cell.ts`, and what is the same in both formats is read by that file's functions.
 
 A function on the path of every read tests, and leaves the words of a refusal to a function of their own (`refusedFields`, `checkMask`, `malformedTextRef`). The optimizer takes only so much code in at one place, whether that code runs or not, and a span read that no longer fits takes twice as long.
 
@@ -4933,3 +5014,28 @@ Walks the nodes under a record of a built or changed tree in arena storage, dept
 Nothing is made for a cell. The cells still to visit are numbers on one stack, each record on the way down has its stretch of it, and the generated `visitPlaces` gives the places of a kind as constants. A link is made for a hit and the records above it only, and the records of one path share theirs.
 
 The words of a chunk are looked up once for each call of `next`. They are looked up again at the next call, because a release between two calls can free a chunk and give its number out again. Each call refuses a tree that was changed or released since.
+
+### `packages/common/src/portable/placement.ts::placingAbove`
+
+Gives a language's comment builder the move a build makes before it stands. `placed(args, ends)` takes the build's arguments and the comments among them that end a line (`ends`), and returns them with each such comment moved to where a line may end.
+
+In a copy of the structure given, a comment inside an item of a list written one item per line goes to the leading side of that item, below the comments already there. What is built counts as such an item too where its kind starts a line wherever it is placed (`startsLine`). A value of any other kind may be nested anywhere, as a sum after `return`, where a comment moved in front of it would change what the code does: there only the lists inside it move comments. Of the comments in front of a value, those up to the last one in `ends` move, in their order; those after a value move all together when one of them is in `ends`. An item of a bracketed list keeps its own comments. A single value that brings its own brackets does not: they stand before or after them, so they move, and only what is inside stays.
+
+An `inner` comment of an item that no node under it takes is written before the node it was given to, which a wrapper around that node can put in the middle of the statement, as `declare` does. Those up to the last one in `ends` move to the item's leading side too, in their order.
+
+Where brackets join lines (`bracketsJoinLines`: python), nothing below a bracketed list or value moves either, until a list written one item per line starts again. Where the language takes a line comment only in front of an item (`frontOnly`: go), a trailing one goes to the front of the next item, or of its own where the next is no structure.
+
+A moved comment given as a structure starts apart (`startsApart`), so it doesn't join a run with the comments it lands beside.
+
+Only the way down to a comment that moves is copied, and a node already built is never entered, so a value the caller holds is never changed, and a comment of a value built on its own stays where it is. A structure with accessor properties can give a new comment on every read, so one of plain objects that has any is read once into a copy, the comments in `ends` are then matched by their path and text, and the copy is returned so the build is made from it. The engine calls it once for an outermost build that wrote such a comment, and builds again only where it returns something new. It goes once the writer moves such a comment itself.
+
+`endsLine` answers whether a comment kind ends its line; `commentedBuild` asks it of each comment it writes.
+
+### `packages/common/src/portable/placement.ts::SlotLayout`
+
+How the items of a portable slot are written on the path that holds it: each on its own line (`lines`), between the holder's brackets (`bracket`), each value bringing its own (`ownBrackets`), or none of these. The path is empty for a structure that states none, which only a slot that reads the same on every path answers.
+
+### `packages/common/src/portable/placement.ts::startsApart`
+
+Whether a placement moved this comment structure to where it now stands. Comment structures that follow one another can be written as one comment, which a moved one must not join: it stood somewhere else in the source.
+

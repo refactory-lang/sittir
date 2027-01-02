@@ -1,6 +1,6 @@
-import { applyHost, hostTemplateFor, lineStartsInsideTokens, type ReparseHosts } from '@sittir/common';
+import { applyHost, hostTemplateFor, lineStartsInsideTokens, type ReparseHosts } from '@semmetree/common';
 import type { ParsedTree, TSNode } from './common.ts';
-import { isParserHiddenName } from '@sittir/model/rule-patterns';
+import { isParserHiddenName } from '@semmetree/model/rule-patterns';
 
 
 const HOLE = '$r';

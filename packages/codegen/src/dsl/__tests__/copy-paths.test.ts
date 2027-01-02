@@ -47,11 +47,11 @@ const PIN_S1 = {
   "options": {
     "body": {
       "before": {
-        "__sittirPlaceholder": "preference",
+        "__semmetreePlaceholder": "preference",
         "default": "space"
       },
       "items:/end": {
-        "__sittirPlaceholder": "preference",
+        "__semmetreePlaceholder": "preference",
         "default": "newline"
       }
     },
@@ -61,11 +61,11 @@ const PIN_S1 = {
     },
     "context_body": {
       "before": {
-        "__sittirPlaceholder": "preference",
+        "__semmetreePlaceholder": "preference",
         "default": "space"
       },
       "items:/end": {
-        "__sittirPlaceholder": "preference",
+        "__semmetreePlaceholder": "preference",
         "default": "newline"
       }
     }

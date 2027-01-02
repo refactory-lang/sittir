@@ -7,7 +7,7 @@ export const probeStages: CommandModule = {
 	register: (program) => {
 		withGrammar(defineCommand(program, probeStages))
 			.requiredOption('-k, --kind <kind>', 'Rule kind to probe')
-			.option('--no-overrides', 'Skip grammar.sittir.ts, use base grammar.js directly')
+			.option('--no-overrides', 'Skip grammar.smtree.ts, use base grammar.js directly')
 			.option('--compact', 'Compact JSON output (no indent)')
 			.option('--skip-emit', 'Skip the emit phases (types + template)')
 			.option('--brief', 'Print only grammar, kind, and simplify fields')
@@ -20,7 +20,7 @@ export const probeStages: CommandModule = {
 					skipEmit?: boolean;
 					brief?: boolean;
 				}) => {
-					const { probeStages: runProbeStages } = await import('@sittir/tools');
+					const { probeStages: runProbeStages } = await import('@semmetree/tools');
 					// Commander stores `--no-overrides` under the positive key
 					// (opts.overrides === false when the flag is passed).
 					const code = await runProbeStages({

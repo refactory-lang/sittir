@@ -9,7 +9,7 @@ function released(construction: string): unknown {
 	const out = execFileSync(process.execPath, ['--expose-gc', '--import', 'tsx', fixture, construction], {
 		cwd: fileURLToPath(new URL('..', import.meta.url)),
 		encoding: 'utf8',
-		env: { ...process.env, SITTIR_BACKEND: 'native' }
+		env: { ...process.env, SMTREE_BACKEND: 'native' }
 	});
 	return JSON.parse(out.trim().split('\n').at(-1) ?? '');
 }

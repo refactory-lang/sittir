@@ -2,8 +2,8 @@
 // spells them, under either line ending, while the layout after it takes the
 // render's line ending.
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
-import { sharedEngine } from '@sittir/common/testing';
+import { createEngine } from '@semmetree/common';
+import { sharedEngine } from '@semmetree/common/testing';
 import python from '../src/index.ts';
 
 const engines = {

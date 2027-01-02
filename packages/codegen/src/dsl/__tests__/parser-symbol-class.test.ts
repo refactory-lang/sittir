@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import type { AnyRule } from '@sittir/model/rule';
+import type { AnyRule } from '@semmetree/model/rule';
 import { stableGrammars } from '../../grammars.ts';
 import { predictedSymbolSourceOf } from '../symbol-table.ts';
 import type { RuleListEntry } from '../rule-patterns.ts';
@@ -61,7 +61,7 @@ function aliasStorages(grammar: GrammarJson, reachable: ReadonlySet<string>): Se
 }
 
 function parserClasses(grammar: string): (name: string) => ParserSymbolClass {
-	const parser = readFileSync(`${ROOT}packages/${grammar}/.sittir/src/parser.c`, 'utf8');
+	const parser = readFileSync(`${ROOT}packages/${grammar}/.smtree/src/parser.c`, 'utf8');
 	const tokenCount = Number(/#define TOKEN_COUNT (\d+)/.exec(parser)![1]);
 	const start = parser.indexOf('enum ts_symbol_identifiers');
 	const body = parser.slice(start, parser.indexOf('};', start));
@@ -77,7 +77,7 @@ function parserClasses(grammar: string): (name: string) => ParserSymbolClass {
 describe('the predicted symbol source agrees with the generated parser at every alias site', () => {
 	for (const grammar of stableGrammars()) {
 		it(grammar, () => {
-			const json = JSON.parse(readFileSync(`${ROOT}packages/${grammar}/.sittir/src/grammar.json`, 'utf8')) as GrammarJson;
+			const json = JSON.parse(readFileSync(`${ROOT}packages/${grammar}/.smtree/src/grammar.json`, 'utf8')) as GrammarJson;
 			const symbols = predictedSymbolSourceOf({
 				rules: json.rules as never,
 				externals: json.externals ?? [],

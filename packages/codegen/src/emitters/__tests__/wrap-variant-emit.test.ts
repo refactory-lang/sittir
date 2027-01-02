@@ -1,5 +1,5 @@
 import type { GeneratedKindEntry } from '../../dsl/symbol-table.ts';
-import { FIELD, PATTERN, SEQ, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
+import { FIELD, PATTERN, SEQ, SYMBOL } from '@semmetree/model/rule-types'; // @rule-type-consts
 import { describe, expect, it } from 'vitest';
 import { emitFactoryModules } from '../../__tests__/helpers/emit-factories.ts';
 import { emitWrap } from '../../__tests__/helpers/emit-wrap.ts';
@@ -10,7 +10,7 @@ import {
 	type AssembledNode,
 	storageNodeOf
 } from '../../compiler/model/node-map.ts';
-import type { SeqRule } from '@sittir/model/rule';
+import type { SeqRule } from '@semmetree/model/rule';
 import { kindIdTablesOf, makeNodeMapWith, withGeneratedIdTables, withIdTables } from '../../__tests__/helpers/node-map-fixtures.ts';
 import { flatten } from '../../compiler/flatten.ts';
 
@@ -54,13 +54,13 @@ describe('wrap emitter — polymorph variant stamping', () => {
 	it('emits a view with accessors and its dispatch for hidden helper groups, in both storages', () => {
 		const config = { grammar: 'synth', ...withGeneratedIdTables((kindEntries) => makeHiddenGroupNodeMap(kindEntries)) };
 		const wrapSrc = emitWrap(config);
-		const { objects } = emitFactoryModules(config);
+		const { views } = emitFactoryModules(config);
 
 		expect(wrapSrc).toContain('function viewAssignmentEq(data: RecordPosition, tree: TreeHandle): T.AssignmentEq.Parsed {');
 		expect(wrapSrc).toContain('right: viewAssignmentEq$right,');
 		expect(wrapSrc).toMatch(/\/\* AssignmentEq \*\/:\s+return viewAssignmentEq\(data, tree\);/);
-		expect(objects).toContain('right: objectAssignmentEq$right,');
-		expect(objects).toMatch(/\/\* AssignmentEq \*\/:\s+return objectAssignmentEq\$view\(data, handle, route\);/);
+		expect(views).toContain('right: objectAssignmentEq$right,');
+		expect(views).toMatch(/\/\* AssignmentEq \*\/:\s+return objectAssignmentEq\$view\(data, handle, route\);/);
 		// A hidden helper visible only through its own alias name is MERGED
 		// into that alias symbol by tree-sitter — one id serves both
 		// spellings, and the native read's KIND_NAMES lookup already yields

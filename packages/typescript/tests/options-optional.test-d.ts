@@ -2,10 +2,10 @@
  * Type-level pins for the shapes a config takes with no options: each is admitted as before, and a kind's
  * options stay an optional trailing parameter.
  *
- * Compile-time only: `pnpm --filter @sittir/typescript type-check`.
+ * Compile-time only: `pnpm --filter @semmetree/typescript type-check`.
  */
 
-import { buildDebuggerStatement, buildNumberHex } from '../src/factories/objects.ts';
+import { buildDebuggerStatement, buildNumberHex } from '../src/objects/build.ts';
 import { coerceToFinallyClause, coerceToNumberHex, coerceToStatementBlock, coerceToTryStatement } from '../src/factories/coerce.ts';
 import type { FinallyClause } from '../src/types.ts';
 

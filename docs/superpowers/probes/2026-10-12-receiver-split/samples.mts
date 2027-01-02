@@ -1,8 +1,8 @@
 /**
  * Parses the receiver cases of one grammar with the parser tree-sitter generated for it
- * (packages/<grammar>/.sittir/parser.wasm), and prints each case's parameter list as tree-sitter's
+ * (packages/<grammar>/.smtree/parser.wasm), and prints each case's parameter list as tree-sitter's
  * s-expression, fields included: a receiver of every shape, the forms that are no receiver, and the
- * forms a receiver split rejects. It reads the parser alone, so it runs whether or not sittir's
+ * forms a receiver split rejects. It reads the parser alone, so it runs whether or not semmetree's
  * codegen accepted the grammar.
  *
  *   pnpm exec tsx docs/superpowers/probes/2026-10-12-receiver-split/samples.mts <rust|typescript>
@@ -54,7 +54,7 @@ const { loadWebTreeSitter } = (await import(pathToFileURL(join(root, 'packages/c
 };
 const { Parser, Language } = await loadWebTreeSitter();
 const parser = new Parser();
-parser.setLanguage(await Language.load(join(root, `packages/${grammar}/.sittir/parser.wasm`)));
+parser.setLanguage(await Language.load(join(root, `packages/${grammar}/.smtree/parser.wasm`)));
 const listKind = grammar === 'rust' ? 'parameters' : 'formal_parameters';
 const lists = (node: SyntaxNode): SyntaxNode[] => [...(node.type === listKind ? [node] : []), ...node.namedChildren.flatMap(lists)];
 for (const source of SAMPLES[grammar] ?? []) {

@@ -1,5 +1,5 @@
 import { PORTABLE_SURFACE_FILE, grammarNodeTypeName, moduleSpecifier } from '../grammars.ts';
-import { PORTABLE_BUILD_FILE, PORTABLE_MAP_FILE, PORTABLE_PROJECT_FILE, PORTABLE_QUERY_FILE, PORTABLE_STRUCTURES_FILE, grammarTypePrefix, languageApiName } from '@sittir/model/grammars';
+import { PORTABLE_BUILD_FILE, PORTABLE_MAP_FILE, PORTABLE_PROJECT_FILE, PORTABLE_QUERY_FILE, PORTABLE_STRUCTURES_FILE, grammarTypePrefix, languageApiName } from '@semmetree/model/grammars';
 import type { NodeMap } from '../compiler/types.ts';
 import { ownTextLeaf } from '../compiler/model/shared.ts';
 import { BUILDER_MODES, irModuleOf } from './overlays/module.ts';
@@ -27,7 +27,7 @@ export function spelledTriviaBuilders(nodeMap: NodeMap): SpelledTriviaBuilder[] 
 		const leaf = form.opens.length === 1 && form.closes.length === 1 ? ownTextLeaf(node) : undefined;
 		const builder: Pick<SpelledTriviaBuilder, 'module' | 'builder' | 'spelledType'> =
 			leaf === undefined
-				? { module: 'coerce', builder: node.fromFunctionName! }
+				? { module: 'comments', builder: node.fromFunctionName! }
 				: { module: 'raw', builder: node.rawFactoryName!, spelledType: { open: leaf.open, close: leaf.close } };
 		return form.opens.flatMap((open) => form.closes.map((close) => ({ open, close, ...builder })));
 	});
@@ -60,7 +60,6 @@ export function apiEmitInput(config: EmitApiConfig): ApiEmitInput {
 		api: languageApiName(grammar),
 		nodeType: grammarNodeTypeName(grammar),
 		typeMap: grammarTypeMapName(grammar),
-		rootTypeName: config.rootTypeName,
 		rootTreeTypeName: config.rootTreeTypeName,
 		rootKinds: config.rootKinds,
 		builderModes: BUILDER_MODES.map(({ mode, surface, alias }) => ({ mode, module: irModuleOf(surface), alias })),

@@ -11,7 +11,7 @@ export const buildInstructions: CommandModule = {
 			.option('--pairs <n>', 'How often each checkout is measured, one after the other', '4')
 			.option('--rounds <n>', 'How often a measured process builds the corpus', '20')
 			.action(async (base: string, other: string, opts: { grammars?: string[]; pairs: string; rounds: string }) => {
-				const { buildInstructions: run } = await import('@sittir/tools');
+				const { buildInstructions: run } = await import('@semmetree/tools');
 				process.exitCode = run({ base, other, ...(opts.grammars !== undefined && { grammars: opts.grammars }), pairs: Number(opts.pairs), rounds: Number(opts.rounds) });
 			});
 	}

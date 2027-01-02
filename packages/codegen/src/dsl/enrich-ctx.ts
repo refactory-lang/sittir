@@ -1,7 +1,7 @@
-import type { Rule } from '@sittir/model/rule';
-import type { RuntimeRule } from '@sittir/model/runtime-shapes';
+import type { Rule } from '@semmetree/model/rule';
+import type { RuntimeRule } from '@semmetree/model/runtime-shapes';
 import { ruleListParts, type RuleListEntry, type SymbolSource } from './rule-patterns.ts';
-import { isParserHiddenName } from '@sittir/model/rule-patterns';
+import { isParserHiddenName } from '@semmetree/model/rule-patterns';
 import { predictedSymbolSourceOf } from './symbol-table.ts';
 import { EnrichShapeLog } from './enrich-shapes.ts';
 
@@ -10,6 +10,7 @@ export interface EnrichCtxInit {
 	readonly supertypeNames: ReadonlySet<string>;
 	readonly externals: readonly RuleListEntry[];
 	readonly sentinels: ReadonlySet<string>;
+	readonly zeroWidth: ReadonlySet<string>;
 	readonly inline: ReadonlySet<string>;
 	readonly extras: readonly RuleListEntry[];
 	readonly word: string | null;
@@ -107,6 +108,7 @@ export class EnrichCtx implements EnrichCtxFields {
 	readonly supertypeNames: ReadonlySet<string>;
 	readonly externals: readonly RuleListEntry[];
 	readonly sentinels: ReadonlySet<string>;
+	readonly zeroWidth: ReadonlySet<string>;
 	readonly inline: ReadonlySet<string>;
 	readonly extras: readonly RuleListEntry[];
 	readonly word: string | null;
@@ -130,6 +132,7 @@ export class EnrichCtx implements EnrichCtxFields {
 		this.supertypeNames = fields.supertypeNames;
 		this.externals = fields.externals;
 		this.sentinels = fields.sentinels;
+		this.zeroWidth = fields.zeroWidth;
 		this.inline = fields.inline;
 		this.extras = fields.extras;
 		this.word = fields.word;

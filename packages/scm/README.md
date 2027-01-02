@@ -1,17 +1,17 @@
-# @sittir/scm
+# @semmetree/scm
 
-Typed Scm IR builders generated from the `tree-sitter-scm` grammar by `@sittir/codegen`.
+Typed Scm IR builders generated from the `tree-sitter-scm` grammar by `@semmetree/codegen`.
 
 ## Quick start
 
 Install the language package with your preferred package manager; for example:
 
 ```bash
-npm install @sittir/scm
+npm install @semmetree/scm
 ```
 
 ```ts
-import scm from '@sittir/scm';
+import scm from '@semmetree/scm';
 
 using q = await scm.createEngine();
 const source = '(identifier) @name';

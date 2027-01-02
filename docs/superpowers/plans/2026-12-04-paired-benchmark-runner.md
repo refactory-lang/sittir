@@ -4,7 +4,7 @@
 
 **Status:** merged: Tasks 1–11 as #1354 (`afacf15ca`), 2026-12-08, and Task 13 as #1386 (`c14b3aec9`), 2026-12-11, with its ceilings (Step 5) as #1424 (`34fe8da61`), 2026-12-18. Task 12 is dropped. Open: Task 11's next pull request, just before reading a node's fields in native code. § History has the status as it was kept while the runner was built.
 
-**Goal:** Build `sittir tool paired-refs`, one TypeScript runner that measures already-built trees in interleaved A/B process pairs under a fixed sampling policy, locally and in CI, and retire the Python harness.
+**Goal:** Build `semmetree tool paired-refs`, one TypeScript runner that measures already-built trees in interleaved A/B process pairs under a fixed sampling policy, locally and in CI, and retire the Python harness.
 
 **Architecture:** The runner lives in `packages/tools/src/profile/` beside `bench-storage`, as flat `paired-*.ts` files. It reuses the existing checks:
 - `staleBuilds` and `nativeBuildFreshness` for freshness;
@@ -19,7 +19,7 @@ Its worker imports the corpus and built batches from `scripts/ci/paired-refs/` b
 
 **Spec:** `docs/superpowers/specs/2026-12-04-paired-benchmark-runner-design.md` (approved by the user 2026-12-04).
 
-**Executor:** sittir-brainstorm, inline (the user, 2026-12-04), on branch `feat/paired-runner` from origin/master in brainstorm's own locked tree, `scratchpad/wt-brainstorm`, for Tasks 1–9. Tasks 10 and 11: sittir-prototype, inline (the user's queue, 2026-12-07), on the same branch in `scratchpad/wt-arena-crossing`. The main checkout stays on master for doc commits.
+**Executor:** smtree-brainstorm, inline (the user, 2026-12-04), on branch `feat/paired-runner` from origin/master in brainstorm's own locked tree, `scratchpad/wt-brainstorm`, for Tasks 1–9. Tasks 10 and 11: smtree-prototype, inline (the user's queue, 2026-12-07), on the same branch in `scratchpad/wt-arena-crossing`. The main checkout stays on master for doc commits.
 - There is no stability study (spec § Decided). Tasks 1–7 build the runner's core and its CI A/A job; Tasks 9–11 follow at once. The view PR's split built rows come with master once it merges.
 
 ## Global Constraints
@@ -32,7 +32,7 @@ Its worker imports the corpus and built batches from `scripts/ci/paired-refs/` b
 - **Glossary rules:**
   - hand-written source under `packages/tools/src/` carries no explanatory comments;
   - each exported declaration gets its entry in `docs/glossary/packages-tools-src-profile.md` (or `packages-tools-src.md` for `built.ts`) in the same commit;
-  - `sittir tool glossary-keys` must not rise.
+  - `semmetree tool glossary-keys` must not rise.
 - **No spec, plan, PR or task numbers** in code, glossary or commit-visible docs.
 - **Commits:** pathspec commits only. Check first, then commit in a separate call.
 
@@ -149,7 +149,7 @@ Expected: FAIL, because the module doesn't exist.
 
 **Interfaces:**
 - Consumes:
-  - `nativeBuildFreshness(repoRoot, grammar, profile)` from `@sittir/codegen` (native-binary-freshness.ts);
+  - `nativeBuildFreshness(repoRoot, grammar, profile)` from `@semmetree/codegen` (native-binary-freshness.ts);
   - `holdOnePath(trees: { name: string; dir: string }[])` from `scripts/ci/paired-refs/build-path.mjs`, imported by `new URL('../../../../scripts/ci/paired-refs/build-path.mjs', import.meta.url).href`, the same depth from `src/profile` and `dist/profile`.
 - Produces:
   - `export function staleBuilds(root?: string): string[]`, defaulting to the tools tree's root as today;
@@ -198,7 +198,7 @@ Expected: FAIL, because the module doesn't exist.
 
 - [x] **Step 1: Write the failing test.** Spawn `node --expose-gc packages/tools/dist/profile/paired-worker.js` on this checkout (built), for `regex`, the smallest corpus, with `{ kind: 'corpus', storage: 'object', warmupMs: 200, count: 3 }`.
   - Assert: `count === 3`; every `rows[...]` has length 3; `cpu.userMicros > 0`; `signature` is a non-empty string.
-  - Then with `count: null` and `WINDOW_MS` overridden by the environment variable `SITTIR_PAIRED_WINDOW_MS=300`: `count >= 1` and `wallMs` within 3× the window.
+  - Then with `count: null` and `WINDOW_MS` overridden by the environment variable `SMTREE_PAIRED_WINDOW_MS=300`: `count >= 1` and `wallMs` within 3× the window.
 - [x] **Step 2: Run it and see it fail** (`pnpm build` first, then the vitest command). Expected: FAIL.
 - [x] **Step 3: Implement the worker:**
   - load the grammar from `<tree>/packages/<grammar>/dist/index.js` and create an engine with `nodeStorage`;
@@ -294,7 +294,7 @@ The loop, fixed by the spec:
 - Modify: `packages/tools/src/profile/paired.ts`, which also writes `summary.md`.
 
 **Interfaces:**
-- **The command:** `sittir tool paired-refs <versions...> [--grammars <g...>] [--kinds corpus|built...] [--aa <n>] [--profile <p>] [--hold-peers] --output <dir>`.
+- **The command:** `semmetree tool paired-refs <versions...> [--grammars <g...>] [--kinds corpus|built...] [--aa <n>] [--profile <p>] [--hold-peers] --output <dir>`.
 - **`summary.md`:**
   - the CPU, node and V8 at the top;
   - one table per kind and grammar with: row, versus, pair ratios, median, range, δ, decision;
@@ -313,7 +313,7 @@ node --expose-gc packages/cli/dist/cli.js tool paired-refs base="$PWD" --grammar
 Expected: exit 0. `summary.md` has an A/A table for `corpus` and `built` on regex. `receipts.json` has 14 entries: 2 kinds × 3 pairs × 2 processes, plus one calibration process per kind.
 - [x] **Step 3: Edit a tracked file in this checkout during that run,** then restore it. Expected: exit 1, naming `base` as the tree whose fingerprint moved.
 - [x] **Step 4: Full gates:** `pnpm run lint`, the workspace type check, `pnpm vitest run packages/tools packages/cli`, and glossary-keys. Expected: green, no rise.
-- [x] **Step 5: Commit**, with the message `feat(cli): sittir tool paired-refs`.
+- [x] **Step 5: Commit**, with the message `feat(cli): semmetree tool paired-refs`.
 
 ### Task 7: The CI A/A job
 
@@ -350,7 +350,7 @@ Expected: exit 0. `summary.md` has an A/A table for `corpus` and `built` on rege
 
 ### Task 9: Local A/B
 
-- `sittir tool paired-refs reference --update [--commit <sha>]`:
+- `semmetree tool paired-refs reference --update [--commit <sha>]`:
   - creates or updates `scratchpad/wt-bench-master`, detached at master or `--commit`;
   - `pnpm install --frozen-lockfile`, `pnpm build`, release addons through the tree's own `build-native`;
   - `git worktree lock --reason "paired-refs master reference"`;
@@ -364,7 +364,7 @@ Expected: exit 0. `summary.md` has an A/A table for `corpus` and `built` on rege
 - The noise-floor history feeds `effectiveDelta` per row, from the A/A pairs of earlier runs on the machine.
   - It pools only ratios measured under the same minimum batch count; a ratio or receipt without one counts as one, so the history of a grammar with a raised minimum starts again until its own A/A pairs fill it.
 
-Done as `sittir tool paired-reference [--commit] [--profile]`, its own command rather than a `paired-refs` mode. A run's `name=reference` resolves to the tree. The forced-GC kinds are selected by `--gc` or by naming them in `--kinds`. Construction, list and memory measure rust alone. The noise history is kept per machine, keyed by grammar and row, last 20 pairs. In CI it lives in the run's output directory.
+Done as `semmetree tool paired-reference [--commit] [--profile]`, its own command rather than a `paired-refs` mode. A run's `name=reference` resolves to the tree. The forced-GC kinds are selected by `--gc` or by naming them in `--kinds`. Construction, list and memory measure rust alone. The noise history is kept per machine, keyed by grammar and row, last 20 pairs. In CI it lives in the run's output directory.
 
 ### Task 10: CI from the build store
 
@@ -374,7 +374,7 @@ Done as `sittir tool paired-reference [--commit] [--profile]`, its own command r
   - First check that its build path equals the benchmark's (`holdOnePath` over one restored tree of each). If not, align `ci.yml`'s flags with the benchmark's, so one build serves both.
 - A candidate restores feature's addon when its native fingerprint matches.
 - Bundle trust: only master pushes write master's bundles. A pull request's bundle is labelled with its head and restored only for that pull request.
-- `benchmark-paired-refs.yml` measures with `sittir tool paired-refs`. Its build step becomes a restore.
+- `benchmark-paired-refs.yml` measures with `semmetree tool paired-refs`. Its build step becomes a restore.
 - `run.py`, `summarize.py` and `summarize.test.mjs` are deleted.
 **Ledger (Task 10).** The rulings brainstorm relayed (2026-12-07), all covered by the spec and this plan:
 
@@ -459,13 +459,13 @@ The spec's "Settled memory under repeated rebuilds" row. The record-deduplicatio
 - [x] **Step 3:** Red first: on the deduplication branch's last commit before the long-run rule, the row reports the probe's high settled memory; at the rule's head, its low one. Then its A/A floor from the first CI run (48840714434: arena chunk and external bytes 0.00% in both shapes).
 - [x] **Step 4:** Commit by pathspec, as its own pull request from `master`.
 - [x] **Step 5:** Once the long-run rule is on `master`: the rows' absolute ceilings (the spec's "The rebuilt rows' ceilings"; the user, 2026-12-11), each set from the first measurement there, rounded up. A row over its ceiling fails. Its own pull request from `master`.
-- The executor's call (sittir-tooling's, not the user's): each shape runs a fixed count of rebuilds, 8,000 of one function in a 1,000-function list for `rebuilt-flat` and 6,000 of one inner function in a 3,000-function list for `rebuilt-nested`, not to the level either settles at (about 100,000 rebuilds for the nested shape, six minutes a measurement on master). At those counts the arena chunks read 27.0 and 78.1 MiB before the long-run rule and 1.0 and 1.5 MiB with it. Each rebuild renames its item after its step, and the workload throws unless the final names are the ones the rebuilds left, so a version whose edits did not all take effect cannot pass. Cost if wrong: a fault that only shows past those counts needs a longer row.
-- The executor's call (sittir-tooling's, not the user's): the rows are the `memory` rows (heap, external and resident-set deltas after two settled collections), which both storages report, plus `arenaChunkBytes`, the arena chunk bytes the rebuilds added, under arena storage alone. Cost if wrong: object storage's rows move only with heap and resident set.
-- The executor's call (sittir-tooling's, not the user's): the kinds measure rust alone, as `memory` does; the probe found python's levels within a few percent of rust's. Cost if wrong: a fault of the rule that only python shows goes unseen.
+- The executor's call (smtree-tooling's, not the user's): each shape runs a fixed count of rebuilds, 8,000 of one function in a 1,000-function list for `rebuilt-flat` and 6,000 of one inner function in a 3,000-function list for `rebuilt-nested`, not to the level either settles at (about 100,000 rebuilds for the nested shape, six minutes a measurement on master). At those counts the arena chunks read 27.0 and 78.1 MiB before the long-run rule and 1.0 and 1.5 MiB with it. Each rebuild renames its item after its step, and the workload throws unless the final names are the ones the rebuilds left, so a version whose edits did not all take effect cannot pass. Cost if wrong: a fault that only shows past those counts needs a longer row.
+- The executor's call (smtree-tooling's, not the user's): the rows are the `memory` rows (heap, external and resident-set deltas after two settled collections), which both storages report, plus `arenaChunkBytes`, the arena chunk bytes the rebuilds added, under arena storage alone. Cost if wrong: object storage's rows move only with heap and resident set.
+- The executor's call (smtree-tooling's, not the user's): the kinds measure rust alone, as `memory` does; the probe found python's levels within a few percent of rust's. Cost if wrong: a fault of the rule that only python shows goes unseen.
 
 ### Task 14: A run can be measured and rerun from its own artifacts (brainstorm, 2026-12-15)
 
-Run 49414759338 showed two faults, both fixed by sittir-tooling as a CI pull request from `master`. The measuring job restored its trees only from the release, which hadn't yet served a bundle the run's store job had just uploaded; it now takes the run's own bundle artifacts first, as the tree jobs do. And artifacts that one job hands another were named with `run_attempt`, so "Re-run failed jobs" couldn't find them; they're named by the run alone, with `overwrite: true`, in the paired, probe and corpus-reference workflows.
+Run 49414759338 showed two faults, both fixed by smtree-tooling as a CI pull request from `master`. The measuring job restored its trees only from the release, which hadn't yet served a bundle the run's store job had just uploaded; it now takes the run's own bundle artifacts first, as the tree jobs do. And artifacts that one job hands another were named with `run_attempt`, so "Re-run failed jobs" couldn't find them; they're named by the run alone, with `overwrite: true`, in the paired, probe and corpus-reference workflows.
 
 The same pull request carries one change outside this plan, at brainstorm's request so that it costs no CI run of its own. When generated output is stale because a `packages/common` or `packages/model` module that codegen imports has changed, the pre-commit refusal now names those modules, and the input files that differ from the committed tree. Before, it named neither, so the refusal read as a false alarm.
 

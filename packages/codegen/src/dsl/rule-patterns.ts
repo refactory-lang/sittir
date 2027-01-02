@@ -1,5 +1,5 @@
 import { isChoiceType, isFieldType, isPrecLike, isPrecWrapper, patternAcceptsEmpty, realizesEmpty, isRepeatType, isSeqType, isStringType, isSymbolType, isTokenWrapperType, typeEq, type EmptinessCtx, type Peeled, type PrecWrapperLike, type PrecWrappersOf } from '../types/runtime-shapes.ts';
-import { type RuntimeRule } from '@sittir/model/runtime-shapes';
+import { type RuntimeRule } from '@semmetree/model/runtime-shapes';
 import { escapeRegexLiteral, matchesWordShape, ruleToRegexSource, wordCharClass } from '../util/word-matcher.ts';
 import { compileAnchoredPattern } from '../types/runtime-shapes.ts';
 import { patternLiteral } from '../util/pattern-pieces.ts';
@@ -22,13 +22,13 @@ import {
 	SUPERTYPE,
 	SYMBOL,
 	TOKEN,
-} from '@sittir/model/rule-types'; // @rule-type-consts
-import type { AnyRule, ChoiceRule, PatternRule, PhaseName, RenderRule, Rule, SeqRule, StringRule } from '@sittir/model/rule';
+} from '@semmetree/model/rule-types'; // @rule-type-consts
+import type { AnyRule, ChoiceRule, PatternRule, PhaseName, RenderRule, Rule, SeqRule, StringRule } from '@semmetree/model/rule';
 import type {
 	PatternRule as GrammarPatternRule,
 	StringRule as GrammarStringRule,
 	SymbolRule as GrammarSymbolRule
-} from '@sittir/model/grammar-json';
+} from '@semmetree/model/grammar-json';
 import { assertNever } from '../polymorph-variant.ts';
 import { RuleWalker } from './rule-walker.ts';
 
@@ -133,9 +133,9 @@ export function isSpliceableBareMember(rule: Rule<'normalize'>): rule is SeqRule
 		rule.multiplicity === undefined
 	);
 }
-import type { DelimiterMode } from '@sittir/model/rule';
-import { isRepeatedMultiplicity } from '@sittir/model/multiplicity';
-import { type GrammarRecord, isParserHiddenName, isRecord } from '@sittir/model/rule-patterns';
+import type { DelimiterMode } from '@semmetree/model/rule';
+import { isRepeatedMultiplicity } from '@semmetree/model/multiplicity';
+import { type GrammarRecord, isParserHiddenName, isRecord } from '@semmetree/model/rule-patterns';
 
 interface SeparatorFact {
 	readonly value: RuntimeRule;

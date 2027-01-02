@@ -4,7 +4,7 @@
  *   brackets (breakable) and outside them (an unparenthesised import list, a
  *   tuple assignment, a return tuple: not breakable).
  * Needs:  fixtures (make-fixtures.sh) and a prototype variant built for
- *   python. With SITTIR_LAYOUT_UNSAFE=1 (validation variant) the bracket
+ *   python. With SMTREE_LAYOUT_UNSAFE=1 (validation variant) the bracket
  *   requirement is dropped and the reparse check turns true.
  * Run (from the root of the checkout to measure):
  *   ./node_modules/.bin/tsx <probes>/example-python.mts [width]   default: 60

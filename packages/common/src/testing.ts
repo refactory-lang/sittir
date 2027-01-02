@@ -1,4 +1,4 @@
-import type { Engine, LanguageAPI, PortableCarried } from '@sittir/types';
+import type { Engine, LanguageAPI, PortableCarried } from '@semmetree/types';
 import { afterAll, TestRunner } from 'vitest';
 import { scopeBuilders } from './create-engine.ts';
 

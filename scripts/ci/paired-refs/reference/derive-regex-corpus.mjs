@@ -1,6 +1,6 @@
 // Usage: node derive-regex-corpus.mjs <tree> <corpora-dir>
 // Derives the regex corpus from the fetched corpus corpora.json names for it:
-// <tree>'s sittir typescript engine parses each of its files, and the pattern
+// <tree>'s semmetree typescript engine parses each of its files, and the pattern
 // of every regex literal is written as a file of its own, in file order and
 // then tree order, under <corpora-dir>/<name> with a manifest beside it like
 // the ones fetch-corpora.mts writes.
@@ -20,7 +20,7 @@ export function regexCorpus(source, patterns) {
     commit,
     license,
     derivedFrom: { name, commit },
-    rule: `the pattern of every regex literal sittir's typescript parse of ${name} yields, one file per pattern`,
+    rule: `the pattern of every regex literal semmetree's typescript parse of ${name} yields, one file per pattern`,
     files: files.map(({ path: file, text }) => ({ path: file, bytes: Buffer.byteLength(text), sha256: createHash('sha256').update(text).digest('hex') }))
   };
   return { manifest, files };

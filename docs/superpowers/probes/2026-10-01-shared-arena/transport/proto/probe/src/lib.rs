@@ -1,7 +1,7 @@
-//! Probe addon for the transport refresh of the shared-arena design. Not sittir code.
+//! Probe addon for the transport refresh of the shared-arena design. Not semmetree code.
 //!
 //! Two rust kinds declared the way codegen would emit them (routes as attributes), expanded by
-//! `slot-derive`. The `Probe` class reads them with sittir's generated rust parser and hands them
+//! `slot-derive`. The `Probe` class reads them with semmetree's generated rust parser and hands them
 //! to JavaScript in three wire forms derived from the same declaration: napi objects, JSON, and
 //! arena words. It also decodes each form back (the render direction) and times the native read
 //! on its own.
@@ -154,7 +154,7 @@ impl Probe {
         Ok(Probe { source, tree, lang, fi_routes, fm_routes, fi_kind, fm_kind })
     }
 
-    /// The parser facts the routes resolved to, for checking the probe reads what sittir reads.
+    /// The parser facts the routes resolved to, for checking the probe reads what semmetree reads.
     #[napi]
     pub fn describe(&self) -> String {
         let names = |ids: &[&str]| ids.iter().map(|f| format!("{f}={:?}", self.lang.field_id_for_name(f))).collect::<Vec<_>>().join(" ");

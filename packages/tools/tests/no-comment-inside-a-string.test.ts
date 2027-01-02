@@ -3,7 +3,7 @@
 // what it held. The expression inside an interpolation still takes one, since
 // the language reads comments there, and so does the string as a whole.
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 import { languageByName } from '../src/languages.ts';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -18,7 +18,7 @@ interface Case {
 const CASES: Readonly<Record<string, Case>> = {
 	java: { source: 'class A { String x = "one\\ntwo"; }\n', pieces: ['one', '\\n', 'two'], around: ['"one\\ntwo"'] },
 	typescript: { source: 'const x = `one\\n${name}two`;\n', pieces: ['one', '\\n', '${name}', 'two'], around: ['`one\\n${name}two`', 'name'] },
-	python: { source: 'x = f"""one\\n{name}two"""\n', pieces: ['one', '\\n', '{name}', 'two'], around: ['f"""one\\n{name}two"""'] },
+	python: { source: 'x = (f"""one\\n{name}two""")\n', pieces: ['one', '\\n', '{name}', 'two'], around: ['f"""one\\n{name}two"""'] },
 	csharp: { source: 'var x = $"one\\n{name}two";\n', pieces: ['one', '\\n', '{name}', 'two'], around: ['$"one\\n{name}two"', 'name'] },
 	rust: { source: 'const X: &str = "one\\ntwo";\n', pieces: ['one', '\\n', 'two'], around: ['"one\\ntwo"'] },
 	go: { source: 'package p\n\nvar x = "one\\ntwo"\n', pieces: ['one', '\\n', 'two'], around: ['"one\\ntwo"'] },

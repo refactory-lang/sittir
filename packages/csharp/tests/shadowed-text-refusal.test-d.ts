@@ -1,7 +1,7 @@
 /**
  * Type-level pins: a slot that hands a bare text to a kind built from text refuses the texts that kind's own slot refuses, as the kind's own slot does, so a text no build accepts is no type either.
  *
- * Compile-time only: `pnpm --filter @sittir/csharp type-check`.
+ * Compile-time only: `pnpm --filter @semmetree/csharp type-check`.
  */
 
 import type * as T from '../src/types.ts';

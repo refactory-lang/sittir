@@ -2,7 +2,7 @@
 // node it stands beside, wherever that one is put, in both storages, for a file
 // that was read and for one a builder made of its parts.
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 import { spanOf } from '../src/utils.ts';
 import python from '../../python/src/index.ts';
 import rust from '../../rust/src/index.ts';

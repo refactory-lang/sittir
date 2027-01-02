@@ -1,11 +1,12 @@
 import { annotationsOf, withAnnotations, withoutDefinedBy } from './annotations.ts';
-import type { Rule } from '@sittir/model/rule';
-import type { RuleAnnotationsShape } from '@sittir/model/annotations';
+import type { Rule } from '@semmetree/model/rule';
+import type { RuleAnnotationsShape } from '@semmetree/model/annotations';
 import { armNameOf, undisplayedKindAddress } from './arm-names.ts';
 import { collectSymbolRefs } from '../util/reachable-rules.ts';
 import { isChoiceType } from '../types/runtime-shapes.ts';
 import { choicesAreListPositions, hiddenChoiceClass, isArmChoice, isBlank, isNamedArmChoice, optionalContentOf, separatedListBodyInfo, throughPrec, unwrapPrec, type SymbolSource } from './rule-patterns.ts';
-import { isParserHiddenName } from '@sittir/model/rule-patterns';
+import { needsSentinel } from './primitives/role.ts';
+import { isParserHiddenName } from '@semmetree/model/rule-patterns';
 
 export const ENRICH_AUTOMATIC_VARIANTS_KEY = '__enrichedAutomaticVariants__' as const;
 
@@ -126,7 +127,8 @@ function stampRuleVariants(
 	ruleOf: (name: string) => unknown,
 	automatic: AutomaticVariants,
 	elementChoices: ReadonlySet<string>,
-	symbols: SymbolSource
+	symbols: SymbolSource,
+	sentinels: ReadonlySet<string>
 ): unknown {
 	const ownerIsSupertype = automatic.supertypeOwners.has(owner);
 	const label = (core: ArmShape): ArmShape => withAutomaticLabel(core, labelOf(owner, armDisplayOf(core), ownerIsSupertype));
@@ -135,11 +137,13 @@ function stampRuleVariants(
 		if (annotationsOf(core)?.variantOf !== undefined || isDisplayedLiteral(core)) return member;
 		return isChoiceType(underOptionals(core).type ?? '') ? visit(member) : throughPrec(member, label);
 	};
+	const isOffered = (member: ArmShape): boolean => !isBlank(member) && !needsSentinel(member as Rule, sentinels);
 	const visit = (node: ArmShape): ArmShape => {
+		if (needsSentinel(node as Rule, sentinels)) return node;
 		if (choicesAreListPositions(separatedListBodyInfo(node as Rule, symbols))) return node;
 		if (node.type === 'CHOICE' && node.members !== undefined) {
-			const choosable = node.members.filter((m) => !isBlank(m)).length >= 2;
-			const members = node.members.map((member) => (choosable && !isBlank(member) ? stamp(member) : visit(member)));
+			const choosable = node.members.filter(isOffered).length >= 2;
+			const members = node.members.map((member) => (choosable && isOffered(member) ? stamp(member) : visit(member)));
 			return members.some((m, i) => m !== node.members![i]) ? { ...node, members } : node;
 		}
 		if (node.type === 'SYMBOL' && typeof node.name === 'string' && annotationsOf(node)?.variantOf === undefined) {
@@ -165,6 +169,7 @@ export function stampAutomaticVariants(
 	inlineNames: ReadonlySet<string>,
 	elementChoices: ReadonlySet<string>,
 	symbols: SymbolSource,
+	sentinels: ReadonlySet<string>,
 	into?: AutomaticVariants,
 	owners?: ReadonlySet<string>,
 	baseOf: CopyBase = (owner) => owner
@@ -184,7 +189,7 @@ export function stampAutomaticVariants(
 		if (rule === undefined || (owners !== undefined && !owners.has(owner))) continue;
 		const stamped = stampedLabels;
 		const labelOwner = splicedHostOf(baseOf(owner), rules, hostsOf, automatic.supertypeOwners);
-		rules[owner] = stampRuleVariants(labelOwner, rule, (name) => rules[name], automatic, elementChoices, symbols) as Rule;
+		rules[owner] = stampRuleVariants(labelOwner, rule, (name) => rules[name], automatic, elementChoices, symbols, sentinels) as Rule;
 		if (into !== undefined && stampedLabels > stamped && supertypeOwners.has(labelOwner)) (into.supertypeOwners as Set<string>).add(labelOwner);
 	}
 	return automatic;

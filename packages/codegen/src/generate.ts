@@ -1,7 +1,7 @@
 import { join, relative } from 'node:path';
 import { computeNodeSCC } from './compiler/scc.ts';
 import { tracePhaseRules, traceAssembleNodes } from './trace.ts';
-import { compileGrammar, assertCompilation, type Compilation, type CompileGrammarConfig } from './compiler/compile.ts';
+import { compileGrammar, assertCompilation, withOwnModel, type Compilation, type CompileGrammarConfig } from './compiler/compile.ts';
 import { readsGrammarBindings } from './dsl/evaluate-package.ts';
 import { assertPackageBindingsFresh } from './bindings/module.ts';
 
@@ -16,9 +16,10 @@ import { descriptorEmitInput, indexEmitInput } from './emitters/index-file.ts';
 import { buildNodeModel, printNodeModel } from './emitters/node-model.ts';
 import { accessorClassDiagnostics } from './compiler/model/accessor-classes.ts';
 import { leadEffectsOf } from './dsl/verbs/effects.ts';
-import { bindingsPathIn, VOCABULARY_DIR } from './bindings/facts.ts';
+import { bindingsPathIn, claimsRoot, VOCABULARY_DIR } from './bindings/facts.ts';
 import { readVocabulary } from './bindings/vocabulary.ts';
 import { grammarInput } from './bindings/input.ts';
+import { stampClaims } from './bindings/stamp-claims.ts';
 import { vocabularyDiagnostics } from './bindings/derive.ts';
 import { uncapturedKindsText, undeclaredSlotText, unreadClaimText, unreadSlotText, unwrittenModifierText } from './bindings/routes.ts';
 import { emitPortable } from './emitters/overlays/portable/index.ts';
@@ -38,9 +39,9 @@ import { loadPackageIdTables } from './compiler/generated-metadata.ts';
 import { assertGrammarJsonInlineIntegrity } from './compiler/inline-sets.ts';
 import { DiagnosticSink, PICK_DIAGNOSTIC_CODES, type CompilerDiagnostic } from './types/diagnostics.ts';
 import { OPTION_SLOTS_FILE, optionSlotsEmitInput } from './emitters/option-slots.ts';
-import { nameRefusedWords, refusedWordsOf } from '@sittir/model/portable-table';
-import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
-import { REFUSED_WORDS_FILE } from '@sittir/model/grammars';
+import { nameRefusedWords, refusedWordsOf } from '@semmetree/model/portable-table';
+import type { GrammarDiagnostic } from '@semmetree/model/diagnostics';
+import { REFUSED_WORDS_FILE } from '@semmetree/model/grammars';
 import { assertGatePasses, expectationsInEitherSpelling, FLOORED_PORTABLE_CODES, formatCompilerDiagnostics, formatNamingEvents, fromStaleJoinSeams, GrammarDiagnosticError, REFUSED_PORTABLE_CODES, staleExpectEntries } from './compiler/diagnostics/grammar-diagnostics.ts';
 import { addUnnamedChoiceListener } from './compiler/collect-slots.ts';
 
@@ -66,16 +67,21 @@ export interface GeneratedFiles {
 	backend: string;
 	templates: EmittedTemplates;
 	factories: string;
-	factoriesRecords: string;
+	objectViews: string;
+	recordBuilders: string;
+	recordViews: string;
+	recordRead: string;
+	objectRead: string;
 	factoriesSetters: string;
 	factoriesCounts: string;
 	factoriesData: string;
+	factoriesWith: string;
 	factoriesDrafts: string;
 	factoriesDispatch: string;
 	builderNamespaceFiles: Readonly<Record<string, string>>;
-	wrap: string;
 	utils: string;
 	from: string;
+	comments: string | undefined;
 	consts: string;
 	options: string;
 	index: string;
@@ -125,7 +131,8 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 	});
 
 	try {
-		const compilation = cfg.compilation ?? (await compileFromPackage(grammarPackage(cfg.grammar), cfg));
+		const given = cfg.compilation ?? (await compileFromPackage(grammarPackage(cfg.grammar), cfg));
+		const compilation = given.nodeMap.claimed === true ? withOwnModel(given) : given;
 		const pkg = compilation.package;
 		const { generatedIdTables } = compilation;
 		const { raw, linked, normalized, nodeMap } = compilation;
@@ -162,19 +169,27 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 
 		const joinInput = joinSeamInputOf(nodeMap, compilation.evaluated, generatedIdTables, cfg.grammar);
 		const settled = settleJoinSeams(
-			readJoinSeams(joinInput.parser.sittirDir),
+			readJoinSeams(joinInput.parser.semmetreeDir),
 			joinStampOf(joinInput),
 			cfg.rederiveJoinSeams === true,
 			() => deriveJoinSeams(joinInput)
 		);
 		if ('stale' in settled) {
-			const stale = fromStaleJoinSeams(cfg.grammar, relative(REPO_ROOT, join(joinInput.parser.sittirDir, JOIN_SEAMS_FILE)), settled.stale);
+			const stale = fromStaleJoinSeams(cfg.grammar, relative(REPO_ROOT, join(joinInput.parser.semmetreeDir, JOIN_SEAMS_FILE)), settled.stale);
 			throw new GrammarDiagnosticError([stale], [stale]);
 		}
 		const joins = joinFactsOf(settled.file, joinInput);
 		for (const unmapped of joins.unmapped) {
 			compilation.diagnostics.fail({ code: 'join-seam-unmapped', message: `${cfg.grammar}: join seam ${unmapped}` });
 		}
+
+		const nodeModelData = buildNodeModel(nodeMap, generatedIdTables);
+		const nodeModel = printNodeModel(nodeModelData);
+		const vocabulary = await readVocabulary(VOCABULARY_DIR);
+		const routesInput = await grammarInput(cfg.grammar, raw, nodeModelData, bindingsPathIn(pkg.dir), vocabulary);
+		const vocabularyRecords = routesInput === undefined ? [] : vocabularyDiagnostics(routesInput);
+		assertGatePasses(vocabularyRecords, undefined, cfg.allowDiagnostics);
+		if (routesInput !== undefined) stampClaims(nodeMap, routesInput);
 
 		const emitted = emitAll({
 			grammar: cfg.grammar,
@@ -198,20 +213,14 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 
 		assertCompilation(compilation);
 
-		const nodeModelData = buildNodeModel(nodeMap, generatedIdTables);
-		const nodeModel = printNodeModel(nodeModelData);
-		const vocabulary = await readVocabulary(VOCABULARY_DIR);
-		const routesInput = await grammarInput(cfg.grammar, raw, nodeModelData, bindingsPathIn(pkg.dir), vocabulary);
-		const vocabularyRecords = routesInput === undefined ? [] : vocabularyDiagnostics(routesInput);
-		assertGatePasses(vocabularyRecords, undefined, cfg.allowDiagnostics);
 		const misplaced = foldPlaceDiagnostics(nodeMap, cfg.grammar, emitted.kindEntries);
 		if (misplaced.length > 0) throw new GrammarDiagnosticError(misplaced, misplaced);
-		const portable = routesInput === undefined ? undefined : emitPortable(routesInput, nodeMap, emitted.kindEntries, emitted.templates.bodies);
+		const portable = routesInput === undefined || !claimsRoot(routesInput.bindings) ? undefined : emitPortable(routesInput, nodeMap, emitted.kindEntries, emitted.templates.bodies, emitted.sitePreferences);
 		const portableModule =
 			portable === undefined
 				? undefined
 				: await emitGenerated(cfg.grammar, { module: 'src/portable/build.ts', input: portable.emit });
-		const refusedWords = nameRefusedWords(emitted.from.words, portable === undefined ? [] : refusedWordsOf(portable.emit.table).flatMap((list) => list ?? []));
+		const refusedWords = nameRefusedWords([...emitted.from.words, ...(emitted.from.comments?.words ?? [])], portable === undefined ? [] : refusedWordsOf(portable.emit.table).flatMap((list) => list ?? []));
 		const moduleText = async <M extends EmitModule>(module: M, path: string, input: EmitInputs[M]): Promise<string> =>
 			(await emitGenerated(cfg.grammar, { module, input })).text;
 		const [descriptor, index, config, tests] = await Promise.all([
@@ -333,16 +342,21 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 			descriptor,
 			templates: emitted.templates,
 			factories: emitted.factories,
-			factoriesRecords: emitted.factoriesRecords,
+			objectViews: emitted.objectViews,
+			recordBuilders: emitted.recordBuilders,
+			recordViews: emitted.recordViews,
+			recordRead: emitted.recordRead,
+			objectRead: emitted.objectRead,
 			factoriesSetters: emitted.factoriesSetters,
 			factoriesCounts: emitted.factoriesCounts,
 			factoriesData: emitted.factoriesData,
+			factoriesWith: emitted.factoriesWith,
 			factoriesDrafts: emitted.factoriesDrafts,
 			factoriesDispatch: emitted.factoriesDispatch,
 			builderNamespaceFiles: Object.fromEntries(overlayModules),
-			wrap: emitted.wrap,
 			utils,
-			from: await moduleText('src/factories/coerce.ts', 'factories/coerce.ts', { ...emitted.from, words: refusedWords.named }),
+			from: await moduleText('src/factories/coerce.ts', 'factories/coerce.ts', { items: emitted.from.items, words: refusedWords.named.slice(0, emitted.from.words.length) }),
+			comments: emitted.from.comments === undefined ? undefined : await moduleText('src/factories/comments.ts', 'factories/comments.ts', { items: emitted.from.comments.items, words: refusedWords.named.slice(emitted.from.words.length) }),
 			consts,
 			options,
 			index,

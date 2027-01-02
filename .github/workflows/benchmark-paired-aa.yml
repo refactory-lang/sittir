@@ -2,7 +2,7 @@ name: Paired runner A/A
 
 # The paired runner's A/A run on master's tree: the tree is restored from the
 # build store where a bundle is stored (built otherwise, which its log shows),
-# the workspace builds only the harness, and `sittir tool paired-refs --aa`
+# the workspace builds only the harness, and `semmetree tool paired-refs --aa`
 # times base-against-base pairs for every grammar and worker kind.
 
 on:

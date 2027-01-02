@@ -1,9 +1,11 @@
 import { diagnosePredicted } from '../../../__tests__/helpers/linked.ts';
 import { createRequire } from 'node:module';
 import { describe, expect, it } from 'vitest';
-import { evaluateSittirGrammar } from '../../../__tests__/helpers/sittir-grammar.ts';
+import { evaluateSemmetreeGrammar } from '../../../__tests__/helpers/semmetree-grammar.ts';
 import { compileGrammar } from '../../compile.ts';
 import { grammarPackage } from '../../../grammars.ts';
+import { SEQ } from '@semmetree/model/rule-types'; // @rule-type-consts
+import { stampFullForms } from '../full-form.ts';
 import { AbstractAssembledCompound, storageNodeOf } from '../node-map.ts';
 import type { NodeMap } from '../../types.ts';
 
@@ -68,7 +70,7 @@ describe('full form stamp', () => {
 	}, COMPILE_TIMEOUT);
 
 	it('takes the literal runs around an enum that is the whole content', async () => {
-		const raw = await evaluateSittirGrammar(require.resolve('tree-sitter-go/grammar.js'), 'go');
+		const raw = await evaluateSemmetreeGrammar(require.resolve('tree-sitter-go/grammar.js'), 'go');
 		const { nodeMap } = diagnosePredicted(raw);
 		expect(fullFormOf(nodeMap, 'rune_literal_arm2_arm5')).toEqual({ open: { texts: ["'\\"] }, close: { texts: ["'"] } });
 		const runeNode = nodeMap.nodes.get('rune_literal_arm2_arm5');
@@ -77,5 +79,19 @@ describe('full form stamp', () => {
 			['a', 'b', 'f', 'n', 'r', 't', 'v', '\\', "'", '"'].map((text) => [text, undefined])
 		);
 	}, COMPILE_TIMEOUT);
-});
 
+	it('keeps what has to follow an opening, and stops where nothing can test it', async () => {
+		const rust = await nodeMapOf('rust');
+		const kind = 'block_comment_doc_outer';
+		expect(fullFormOf(rust, kind)).toEqual({ open: { texts: ['*'], followedBy: '[^*\\/]' }, close: { texts: [''] } });
+		const { nodes, normalizedRules: rules, wordMatcher } = rust;
+		const rule = rules[kind]!;
+		if (rule.type !== SEQ) throw new Error(`'${kind}' is no sequence`);
+		const repeated = { ...rules, [kind]: { ...rule, members: [...rule.members, ...rule.members.slice(1)] } };
+		try {
+			expect(() => stampFullForms({ nodes, rules: repeated }, wordMatcher)).toThrow(`'${kind}' holds a text that counts only before certain text`);
+		} finally {
+			stampFullForms({ nodes, rules }, wordMatcher);
+		}
+	}, COMPILE_TIMEOUT);
+});

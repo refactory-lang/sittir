@@ -10,17 +10,17 @@
 - Paths and members are gated by `G['features']`.
 - The engine's portable `read` and `build` are typed by `G`, and `PortableEngine<C>` is the same shape over a composition.
 
-**Tech stack:** TypeScript (`@sittir/types`, `@sittir/codegen` emitters, `@sittir/common`, `@sittir/tools`), vitest typecheck tests (`*.test-d.ts`), the generated grammar packages.
+**Tech stack:** TypeScript (`@semmetree/types`, `@semmetree/codegen` emitters, `@semmetree/common`, `@semmetree/tools`), vitest typecheck tests (`*.test-d.ts`), the generated grammar packages.
 
 **Spec:** the [portable API spec, section 6](../specs/2026-12-25-portable-api-design.md#6-the-types). Read it first. This plan argues from it and doesn't restate it.
 
-**Executor:** sittir-design. **Reviewer:** sittir-brainstorm, at the end of every task.
+**Executor:** smtree-design. **Reviewer:** smtree-brainstorm, at the end of every task.
 
 ## Global Constraints
 
 - **Worktree and branch:** `scratchpad/wt-role-arms`, branch `feat/portable-grammar-map` from `origin/master`. No new worktrees. Pathspec commits (`git commit -- <paths>`). No force, stash, amend, rebase, revert or abort. Push by literal sha. Merge master in whenever master moves.
 - **The shared vocabulary stays authored.** No emitter writes vocabulary interfaces. The feature-merge generator (`vocabulary-features --write` → `augment.ts`) may change to gate paths by feature, derive input interfaces and let language-feature paths join their namespace, but it only merges authored interfaces.
-- **Generated outputs are never hand-edited:** `packages/{rust,python,typescript}/src/*` and `packages/*/.sittir/*`. Fix the emitter and regenerate.
+- **Generated outputs are never hand-edited:** `packages/{rust,python,typescript}/src/*` and `packages/*/.smtree/*`. Fix the emitter and regenerate.
 - **One source for overrides:** the model's slot facts and the build table, the facts the runtime admission and the reader already use. No second derivation of a slot's set.
 - **Every override fits its default,** checked at compile time and never vacuously. An override narrows and never removes a member.
 - **Absence is a feature the grammar lacks,** and its error names the feature. No per-grammar path or member removal.
@@ -219,7 +219,7 @@ The admission census (`tool portable-admission`) owns both counts. It already re
 - Modify: the feature folders, as the approved Task 1 tree says
 - Modify: `packages/types/src/vocabulary/compositions.ts`
 - Create: `packages/tools/src/portable/feature-guard.ts`, with a test beside it
-- Modify: `packages/python/grammar.sittir.ts` bindings (the Task 1 mapping)
+- Modify: `packages/python/grammar.smtree.ts` bindings (the Task 1 mapping)
 
 **Interfaces:**
 - Produces: `type Missing<F extends string>`, a branded type whose display names the absent feature. A path or member from a feature not in `G['features']` resolves to it.
@@ -240,7 +240,7 @@ The admission census (`tool portable-admission`) owns both counts. It already re
 **Status:** partly done: tokens read as text and ReadOf/InputOf exist (#1158). The rest is **superseded** by the generated-portable-builders plan (`docs/superpowers/plans/2026-11-13-portable-generated-builders.md`): the generated build functions and projection carry the types, and `PortableRuntime` goes, so nothing here types it. The honest reads of typescript `identifier.qualified` move to that plan's projection task (Task 5). The steps below are kept as the record and are not run.
 
 **Files:**
-- Modify: `PortableRuntime<API>` (`build`, `read`) in `@sittir/types`, and `portableRuntime` in `packages/common/src/portable/`
+- Modify: `PortableRuntime<API>` (`build`, `read`) in `@semmetree/types`, and `portableRuntime` in `packages/common/src/portable/`
 - Modify: `packages/common/src/portable/read.ts` (tokens read as text)
 - Test: `packages/tools/tests/portable-read-types.test.ts` (runtime) and `packages/types/tests/engine-portable.test-d.ts`
 
@@ -269,7 +269,7 @@ The admission census (`tool portable-admission`) owns both counts. It already re
 
 **Files:**
 - Create: the approved packages, each a feature folder under `packages/types/src/vocabulary/features/` with no content of its own
-- Modify: `@sittir/types`, adding `PortableEngine<C extends object = {}>`, where `{}`, no features, is the core
+- Modify: `@semmetree/types`, adding `PortableEngine<C extends object = {}>`, where `{}`, no features, is the core
 - Test: `packages/types/tests/portable-engine.test-d.ts`
 
 **Interfaces:**
@@ -313,7 +313,7 @@ The admission census (`tool portable-admission`) owns both counts. It already re
   - validate history against base;
   - the full suite and the workspace type-check;
   - type-check times against the baseline table.
-- [ ] **Step 3: Open the PR to master** with `Owner: sittir-design` on the first line, the counts table, the removals and the times. Brainstorm reviews, and the merge needs the maintainer's word.
+- [ ] **Step 3: Open the PR to master** with `Owner: smtree-design` on the first line, the counts table, the removals and the times. Brainstorm reviews, and the merge needs the maintainer's word.
 
 ## Notes
 

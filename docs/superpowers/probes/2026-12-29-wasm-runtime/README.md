@@ -1,4 +1,4 @@
-# Sittir in a browser worker
+# Semmetree in a browser worker
 
 Experimental host for the [browser engine and playground design](https://github.com/refactory-lang/sittir/pull/1857).
 This does not publish a browser entry point or change the default Node or Bun backend.
@@ -32,7 +32,7 @@ Each grammar initializes in two fresh dedicated module workers sequentially.
 The page compares the order and contents of the results with the native JSON fixtures.
 It terminates each worker after its test, on error or after 90 seconds.
 Keep workers separate because each grammar statically links its own engine and owns its handles.
-The Node harness uses the same browser bundles, and the browser never contacts a running Sittir service.
+The Node harness uses the same browser bundles, and the browser never contacts a running Semmetree service.
 
 ## Coverage
 

@@ -1,10 +1,11 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import { assemblePredicted, rawIdTablesOf, withFixtureLexicalRanks } from '../../__tests__/helpers/linked.ts';
+import { claiming } from '../../__tests__/helpers/node-map-fixtures.ts';
 import { emitFrom } from '../../__tests__/helpers/emit-from.ts';
 import { looseModule } from '../../__tests__/helpers/loose-module.ts';
 import { evaluateTempGrammar } from '../../__tests__/helpers/temp-grammar.ts';
 import { computeNodeSCC } from '../../compiler/scc.ts';
-import { NO_JOINS } from '@sittir/model/join-seams';
+import { NO_JOINS } from '@semmetree/model/join-seams';
 import { resolveRenderRules, whitespaceTextOf } from '../../compiler/model/render-rules.ts';
 import { collectSitePreferences } from '../../compiler/model/site-preferences.ts';
 import { collectKindEntries } from '../../compiler/model/kind-discriminant.ts';
@@ -28,6 +29,10 @@ const config = [
 async function modelOf(grammar: { extras: string; rules: string }, wired: string): Promise<EmitFromConfig> {
 	const raw = await evaluateTempGrammar(grammar, wired);
 	const { nodeMap, generatedIdTables } = assemblePredicted(raw, withFixtureLexicalRanks(rawIdTablesOf(raw)));
+	claiming(
+		nodeMap,
+		['hex', 'long'].filter((kind) => nodeMap.nodes.has(kind)).map((kind) => [kind, 'literal.number.integer'] as const)
+	);
 	nodeMap.scc = computeNodeSCC(nodeMap);
 	const kindEntries = collectKindEntries(nodeMap, generatedIdTables);
 	const rulesConfig = { nodeMap, kindEntries, options: raw.options, whitespaceText: whitespaceTextOf(raw.renderAs, nodeMap) };

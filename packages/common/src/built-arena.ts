@@ -8,9 +8,9 @@ import type {
 	ParseOptions,
 	UnitSidesWire,
 	WireNode
-} from '@sittir/types';
+} from '@semmetree/types';
 import { closes, runWithin, type OpenScope } from './commit-scope.ts';
-import { bindTree, engineOf, isLive, sameLanguage, type TreeEngineHandle } from './engine-scope.ts';
+import { bindTree, engineOf, isLive, pendingLeaves, sameLanguage, type TreeEngineHandle } from './engine-scope.ts';
 import { asReadOutput, cellNameOf, coordinateIndex, coordinateOf, holdParsedTree, type KindView, keyName, namesIn, refuseReleasedCoordinate, isUnitItem, itemRuns, toDetachedNodeData, unitPlaces, type HeldItems, type ItemNames, type KnownOrigins } from './node-data.ts';
 import { isCoordinate } from './read.ts';
 import { mintTreeToken, registerTree, treeOf, treeTokenOf, type TreeToken } from './tree-token.ts';
@@ -850,6 +850,7 @@ export class Arena {
 		const left = this.#left.length;
 		const survivors = this.#survivors.length;
 		const notedLeaves = this.#notedLeafCount;
+		const commented = pendingLeaves.length;
 		if (this.#scopes === 0) this.#scopeStart = minted;
 		this.#scopes++;
 		try {
@@ -861,6 +862,7 @@ export class Arena {
 			}
 			return built;
 		} catch (error) {
+			pendingLeaves.length = commented;
 			this.#claims.length = claims;
 			this.#sharedAt.length = shared;
 			this.#settleNotedLeaves(notedLeaves, false);
@@ -4171,7 +4173,7 @@ function foreignValue(value: unknown): string {
 	if (typeof value !== 'object' || value === null) return `a ${typeof value}`;
 	const kind = (value as { readonly $type?: unknown }).$type;
 	if (typeof kind !== 'number') return `an object with keys ${Object.keys(value).slice(0, 6).join(', ')}`;
-	if (coordinateOf(value) !== undefined) return `a node of kind ${kind} read from a tree`;
+	if (coordinateOf(value) !== undefined) return `a node of kind ${kind} read from a tree: parse the source with engine.parse`;
 	return `an object node of kind ${kind}`;
 }
 

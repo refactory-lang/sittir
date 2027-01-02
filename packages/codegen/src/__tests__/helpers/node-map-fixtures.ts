@@ -3,10 +3,10 @@
  * Non-test module — safe to import without registering test cases.
  */
 
-import { CHOICE, FIELD, PATTERN, SEQ, STRING, SUPERTYPE, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
+import { CHOICE, FIELD, PATTERN, SEQ, STRING, SUPERTYPE, SYMBOL } from '@semmetree/model/rule-types'; // @rule-type-consts
 import { LAYOUT_SUPERTYPE } from '../../dsl/primitives/spacing.ts';
 import { TIGHT_MEMBER } from '../../dsl/whitespace.ts';
-import type { RenderRule, SupertypeRule } from '@sittir/model/rule';
+import type { RenderRule, SupertypeRule } from '@semmetree/model/rule';
 import { deriveSurface } from '../../compiler/model/surface.ts';
 import {
 	AssembledBranch,
@@ -20,15 +20,17 @@ import {
 	unwrittenPassFacts
 } from '../../compiler/model/node-map.ts';
 import { stampConfigFacts, type AssembledNode, type NodeOrTerminal } from '../../compiler/model/node-map.ts';
-import type { ChoiceRule, SeqRule } from '@sittir/model/rule';
+import type { ChoiceRule, SeqRule } from '@semmetree/model/rule';
 import type { KindParserMetadata, NodeMap } from '../../compiler/types.ts';
 import { ERROR_KIND_ROW, collectGeneratedKindEntries } from '../../dsl/symbol-table.ts';
-import { isParserHiddenName } from '@sittir/model/rule-patterns';
-import { ERROR_KIND_NAME } from '@sittir/model/error-kind';
+import { isParserHiddenName } from '@semmetree/model/rule-patterns';
+import { ERROR_KIND_NAME } from '@semmetree/model/error-kind';
 import type { GeneratedIdEntry, GeneratedIdTables, GeneratedKindEntry } from '../../dsl/symbol-table.ts';
 import { flatten } from '../../compiler/flatten.ts';
 import { queryRoutesOf } from '../../emitters/client-utils.ts';
 import { admittedLineEndings } from '../../compiler/model/line-endings.ts';
+import { EMPTY_VOCABULARY } from './vocabulary.ts';
+import { stampClaims } from '../../bindings/stamp-claims.ts';
 
 export const FIXTURE_LINE_ENDINGS = admittedLineEndings({ name: 'fixture', rules: {} }, null);
 
@@ -57,6 +59,28 @@ export function makeNodeMapWith(nodes: Map<string, AssembledNode>): NodeMap {
 		lineEndings: FIXTURE_LINE_ENDINGS,
 	});
 	stampConfigFacts(nodes.values());
+	return nodeMap;
+}
+
+/** `nodeMap` with the kinds a language's bindings would claim, each by the text of its claim: `true` in `literal.boolean.true` where it reads `true`. */
+export function claiming(nodeMap: NodeMap, claims: readonly (readonly [kind: string, path: string, text?: string])[]): NodeMap {
+	stampClaims(nodeMap, { vocabulary: EMPTY_VOCABULARY, bindings: {
+		claims: claims.map(([kind, vocab, text], line) => ({
+			vocab,
+			kind,
+			field: null,
+			predicates: text === undefined ? [] : [{ operator: 'eq', capture: vocab, arguments: [{ text }], subject: { up: 0, down: [] } }],
+			toplevel: true,
+			within: [],
+			fieldLiterals: {},
+			absent: [],
+			tokens: [],
+			children: [],
+			line,
+			...(vocab.startsWith('literal.boolean.') ? { value: vocab.endsWith('.true') } : {})
+		})),
+		slots: []
+	} });
 	return nodeMap;
 }
 

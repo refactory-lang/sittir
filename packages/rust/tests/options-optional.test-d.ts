@@ -2,7 +2,7 @@
  * Type-level pins for the shapes a config takes with no options: each is admitted as before, and a kind's
  * options stay an optional trailing parameter.
  *
- * Compile-time only: `pnpm --filter @sittir/rust type-check`.
+ * Compile-time only: `pnpm --filter @semmetree/rust type-check`.
  */
 
 import { coerceToLastMatchArm } from '../src/factories/coerce.ts';

@@ -1,7 +1,7 @@
 import { setImmediate as nextTurn } from 'node:timers/promises';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
-import type { Engine } from '@sittir/types';
-import { recordOf } from '@sittir/common/utils';
+import type { Engine } from '@semmetree/types';
+import { recordOf } from '@semmetree/common/utils';
 import { dataOf } from '../src/handle.ts';
 import rust, { type RustAPI } from '../../rust/src/index.ts';
 import typescript from '../../typescript/src/index.ts';

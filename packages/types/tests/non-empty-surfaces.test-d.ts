@@ -4,7 +4,7 @@
  * and a loose list input refuses `[]` even when one element's own loose form
  * is an array, since the coercer reads an array as the list itself.
  *
- * Compile-time only: `pnpm --filter @sittir/types type-check`.
+ * Compile-time only: `pnpm --filter @semmetree/types type-check`.
  */
 
 import type { KeyRefusesEmpty, LooseValue, NonEmptyArray, SetterRefusesEmpty } from '../src/index.ts';

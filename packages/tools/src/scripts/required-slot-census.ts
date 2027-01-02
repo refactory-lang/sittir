@@ -1,7 +1,7 @@
 import { basename, dirname, resolve } from 'node:path';
 import ts from 'typescript6';
-import { probeDiagnostics } from '@sittir/codegen';
-import { allGrammars } from '@sittir/codegen/grammars';
+import { probeDiagnostics } from '@semmetree/codegen';
+import { allGrammars } from '@semmetree/codegen/grammars';
 import { compileNodeMap, load } from '../codegen-surface.ts';
 import { grammarModulePath } from '../grammar-internals.ts';
 
@@ -25,7 +25,7 @@ export const admittingSlots = async (
 		ts.sys,
 		dirname(configPath)
 	);
-	const rawPath = grammarModulePath(grammar, 'factories/objects.ts');
+	const rawPath = grammarModulePath(grammar, 'objects/build.ts');
 	if (rawPath === undefined) throw new Error(`Missing raw factories for ${grammar}`);
 	const options = { ...parsed.options, strict: true, noEmit: true };
 	const probeLines = [`import type * as T from '${resolve(root, `packages/${grammar}/src/types-internal.ts`)}';`];

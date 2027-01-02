@@ -1,5 +1,6 @@
-import { needsSentinel, zeroWidthNamesOf } from './primitives/role.ts';
+import { inOnlyReachableArm, needsSentinel, sentinelNamesOf, zeroWidthNamesOf } from './primitives/role.ts';
 import { layerRecordOf } from './layer-record.ts';
+import type { ExternalRole } from '../types/ir.ts';
 import {
 	withContent,
 	pluralizeFieldName,
@@ -15,7 +16,7 @@ import { withOwnAnnotations, withAnnotations, withHoistedAnnotation } from './an
 import { EnrichCtx, enrichSymbolSource, isMintOrigin, recordMintOwner, withLiftCopies, type EnrichRuleOrigin, type LiftCopy } from './enrich-ctx.ts';
 import { ENRICH_SHAPES_KEY } from './enrich-shapes.ts';
 import { keywordRuleName } from './wire/keyword-names.ts';
-import type { Rule, AnyRule } from '@sittir/model/rule';
+import type { Rule, AnyRule } from '@semmetree/model/rule';
 import {
 	distributeInlineAliasChoices,
 	unaliasWordDisplays,
@@ -39,7 +40,7 @@ import {
 	typeEq
 } from '../types/runtime-shapes.ts';
 import type { PrecWrapperLike } from '../types/runtime-shapes.ts';
-import type { RuntimeRule } from '@sittir/model/runtime-shapes';
+import type { RuntimeRule } from '@semmetree/model/runtime-shapes';
 import {
 	ALIAS,
 	CHOICE,
@@ -58,7 +59,7 @@ import {
 	SUPERTYPE,
 	SYMBOL,
 	TOKEN
-} from '@sittir/model/rule-types'; // @rule-type-consts
+} from '@semmetree/model/rule-types'; // @rule-type-consts
 import { assertNever } from '../polymorph-variant.ts';
 import { armTopologies, degenerateArmFieldName, dslArmStage, isTopologyMixed, partitionChoiceArms } from './choice-arm-partition.ts';
 
@@ -134,7 +135,7 @@ export interface AuthoredFieldSite {
 }
 
 export interface EnrichAuthoredConfig {
-	readonly sentinels?: ReadonlySet<string>;
+	readonly externalRoles?: ReadonlyMap<string, ExternalRole>;
 	readonly groupBodies?: readonly RuntimeRule[];
 	readonly extras?: (...args: never[]) => unknown;
 	readonly fieldSites?: ReadonlyMap<string, readonly AuthoredFieldSite[]>;
@@ -179,11 +180,13 @@ export function enrich<B = GrammarResult>(baseInput: B, authored: EnrichAuthored
 	const supertypeNames = extractGrammarSymbolNames(base, hasWrapper, 'supertypes');
 	const inlineNames = extractGrammarSymbolNames(base, hasWrapper, 'inline');
 	const authoredExtras = authoredExtrasOf(base, hasWrapper, authored.extras);
+	const externalRoles = authored.externalRoles ?? layerRecordOf(baseInput)?.records.externalRoles;
 	const ctx = EnrichCtx.create({
 		rulesBag,
 		supertypeNames,
 		externals,
-		sentinels: authored.sentinels ?? zeroWidthNamesOf(layerRecordOf(baseInput)?.records.externalRoles),
+		sentinels: sentinelNamesOf(externalRoles),
+		zeroWidth: zeroWidthNamesOf(externalRoles),
 		inline: inlineNames,
 		extras: ruleListEntries(authoredExtras ?? grammarListOf(base, hasWrapper, 'extras'), 'extras'),
 		word: wordName,
@@ -302,6 +305,7 @@ export function enrich<B = GrammarResult>(baseInput: B, authored: EnrichAuthored
 		inlineNames,
 		new Set(elementSupertypes),
 		ctx.sourceSymbols,
+		ctx.sentinels,
 		seedAutomaticVariants(baseInput)
 	);
 	const textTokens = mintInlineTextTokens(mergedRules, {
@@ -358,7 +362,7 @@ export function enrich<B = GrammarResult>(baseInput: B, authored: EnrichAuthored
 	return result as unknown as EnrichedGrammar<B>;
 }
 
-export function stampWiredVariants(wired: unknown, base: unknown, automatic: AutomaticVariants, elementChoices: ReadonlySet<string>, baseOf: CopyBase): void {
+export function stampWiredVariants(wired: unknown, base: unknown, automatic: AutomaticVariants, elementChoices: ReadonlySet<string>, sentinels: ReadonlySet<string>, baseOf: CopyBase): void {
 	const rules = baseRulesOf<Rule>(wired);
 	if (!rules) return;
 	const baseRules = baseRulesOf<Rule>(base) ?? {};
@@ -375,7 +379,7 @@ export function stampWiredVariants(wired: unknown, base: unknown, automatic: Aut
 		word: extractWordName(grammar.word)
 	});
 	const changed = new Set(Object.keys(rules).filter((name) => name !== LAYOUT_SUPERTYPE && JSON.stringify(rules[name]) !== JSON.stringify(baseRules[name])));
-	stampAutomaticVariants(rules, supertypeNames, inlineNames, elementChoices, symbols, automatic, changed, baseOf);
+	stampAutomaticVariants(rules, supertypeNames, inlineNames, elementChoices, symbols, sentinels, automatic, changed, baseOf);
 }
 
 export const ENRICH_RULE_ORIGINS_KEY = '__enrichedRuleOrigins__' as const;
@@ -491,6 +495,8 @@ function withoutOtherLabels(rule: Rule, holders: ReadonlySet<string>): Rule {
 }
 
 function applyFieldWrapPasses(ruleName: string, rule: Rule, ctx: EnrichCtx): Rule {
+	const wrappedArm = inOnlyReachableArm(rule, ctx.sentinels, (arm) => applyFieldWrapPasses(ruleName, arm, ctx));
+	if (wrappedArm !== undefined) return wrappedArm;
 	const MAX_ITERATIONS = 8;
 	let r = rule;
 	let converged = false;
@@ -506,7 +512,7 @@ function applyFieldWrapPasses(ruleName: string, rule: Rule, ctx: EnrichCtx): Rul
 			break;
 		}
 	}
-	if (!converged && !process.env.SITTIR_QUIET) {
+	if (!converged && !process.env.SMTREE_QUIET) {
 		process.stderr.write(`enrich: fixed-point did not converge for '${ruleName}' after ${MAX_ITERATIONS} iterations\n`);
 	}
 	return r;
@@ -1196,7 +1202,7 @@ export function nativeRuleFn<F>(...names: string[]): F {
 	}
 	throw new Error(
 		`no global ${names.join('()/')}() — a DSL function runs only inside a DSL runtime ` +
-			`(sittir evaluate.ts or tree-sitter CLI; tests inject via _test-helpers.ts)`
+			`(semmetree evaluate.ts or tree-sitter CLI; tests inject via _test-helpers.ts)`
 	);
 }
 
@@ -1399,7 +1405,7 @@ function collectFieldNamesRuntime(rule: Rule): Set<string> {
 }
 
 function reportSkip(pass: string, ruleName: string, reason: string): void {
-	if (process.env.SITTIR_QUIET) return;
+	if (process.env.SMTREE_QUIET) return;
 	process.stdout.write(`enrich: skipped ${pass} on ${ruleName} (${reason})\n`);
 }
 
@@ -2028,7 +2034,9 @@ function applyClauseHoist(
 ): Rule {
 	const { rulesBag } = ctx;
 	const seqBody = optionalSeqBodyOf(rule);
-	if (needsSentinel(seqBody ?? rule, ctx.sentinels)) return rule;
+	if (needsSentinel(seqBody ?? rule, ctx.zeroWidth)) return rule;
+	const hoistedArm = inOnlyReachableArm(rule, ctx.sentinels, (arm) => applyClauseHoist(parentKind, arm, ctx, counter, ambientPrecs, enclosingFieldName));
+	if (hoistedArm !== undefined) return hoistedArm;
 	if (seqBody !== undefined) {
 		const recursedSeqBody = applyClauseHoist(parentKind, seqBody, ctx, counter, ambientPrecs, enclosingFieldName);
 
@@ -2310,7 +2318,7 @@ function mintStructuredChoiceArm(
 ): Rule | null {
 	const { rulesBag, clauseGroupRules, ruleOrigins } = ctx;
 	const t = (arm as { type?: string }).type;
-	if (typeof t !== 'string' || needsSentinel(arm, ctx.sentinels)) return null;
+	if (typeof t !== 'string' || needsSentinel(arm, ctx.zeroWidth)) return null;
 	if (armStartsWithSymbol(arm, collidingLeadingNames, rulesBag)) return null;
 
 	if (isPrecWrapper(arm as { type: string })) {
@@ -2818,7 +2826,7 @@ function deriveCandidateName(
 ): { name: string; priority: number } {
 	const existingName = existingRuleNameByMemberKey.get(first.memberKey);
 	if (existingName !== undefined) {
-		if (existingName !== first.fieldName && !process.env.SITTIR_QUIET) {
+		if (existingName !== first.fieldName && !process.env.SMTREE_QUIET) {
 			process.stdout.write(
 				`enrich: field '${first.fieldName}' on '${first.parentKind}' reuses existing rule '${existingName}' (identical member set) instead of minting a new one\n`
 			);

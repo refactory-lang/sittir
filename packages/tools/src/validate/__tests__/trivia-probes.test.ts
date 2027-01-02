@@ -1,12 +1,12 @@
 import { afterAll, describe, expect, it, vi } from 'vitest';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 import { languageByName } from '../../languages.ts';
 import { loadLanguageForGrammar, treeParser } from '../common.ts';
 import { detachedRenderer } from './helpers/detached-renderer.ts';
 import { ORPHANS, PROBES } from './helpers/trivia-sources.ts';
 import { releaseTrackedEngines } from '../../../tests/helpers/track-engines.ts';
 
-vi.mock('@sittir/common', async (importOriginal) => (await import('../../../tests/helpers/track-engines.ts')).trackingEngines(await importOriginal<typeof import('@sittir/common')>()));
+vi.mock('@semmetree/common', async (importOriginal) => (await import('../../../tests/helpers/track-engines.ts')).trackingEngines(await importOriginal<typeof import('@semmetree/common')>()));
 afterAll(releaseTrackedEngines);
 
 async function sourceRenderer(grammar: string): Promise<(source: string, deep: boolean) => string> {

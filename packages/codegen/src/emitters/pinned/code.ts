@@ -1,5 +1,5 @@
 import { GENERATED_HEADER_TEXT, isAscii, unicodeEscape } from '../../util/generated-source.ts';
-import type * as T from '@sittir/typescript';
+import type * as T from '@semmetree/typescript';
 import type { PinnedBuilders, PinnedKinds } from './engine.ts';
 
 export type B = PinnedBuilders;
@@ -105,6 +105,11 @@ export function codeKit(t: B, kinds: PinnedKinds) {
 	const block = (...statements: Statement[]) => t.statementBlock(...statements);
 	const when = (condition: Expression, consequence: Consequence) => t.ifStatement({ condition: paren(condition), consequence });
 	const constant = (name: string, value: Expression) => t.lexicalDeclaration({ kind: 'const', declarators: [t.variableDeclaratorPlain({ name, value })] });
+	const kindSwitch = (subject: Expression, members: readonly number[]) =>
+		t.switchStatement({
+			value: paren(subject),
+			body: t.switchBody(...members.map((member, i) => t.switchCase({ labels: num(member), statements: i === members.length - 1 ? [ret(t.true)] : [] })), t.switchDefault({ statements: [ret(t.false)] }))
+		});
 	const typeRef = (name: string, first: TypeArgument, ...rest: TypeArgument[]) => t.genericType({ type: name, typeArguments: t.typeArguments(first, ...rest) });
 	const queried = (segments: readonly string[]): SlotOf<B['typeQueryMemberExpression'], 'object'> =>
 		segments.length === 1 ? segments[0]! : t.typeQueryMemberExpression({ object: queried(segments.slice(0, -1)), operator: '.', property: segments.at(-1)! });
@@ -164,5 +169,5 @@ export function codeKit(t: B, kinds: PinnedKinds) {
 			)
 		});
 	const freeze = (value: Expression) => call(dot(id('Object'), 'freeze'), value);
-	return { defaultImport, header, doc, specifier, typeSpecifier, renamed, imported, typeImported, values, types, literal, member, lambda, freeze, id, dot, call, builderRef, str, num, key, obj, objectOf, binary, and, paren, typeIs, ternary, ret, block, switched, when, constant, typeRef, queried, builtType, union, intersection, arrow, listOf, flagged, shaped, raise, kindOf };
+	return { defaultImport, header, doc, specifier, typeSpecifier, renamed, imported, typeImported, values, types, literal, member, lambda, freeze, id, dot, call, builderRef, str, num, key, obj, objectOf, binary, and, paren, typeIs, ternary, ret, block, switched, when, constant, kindSwitch, typeRef, queried, builtType, union, intersection, arrow, listOf, flagged, shaped, raise, kindOf };
 }

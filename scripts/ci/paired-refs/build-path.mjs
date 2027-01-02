@@ -7,7 +7,7 @@ import { pathToFileURL } from 'node:url';
 
 const BUILD_DRIVER = 'scripts/build-native.mts';
 const MODULE_CLOSURE = 'packages/codegen/src/scripts/module-closure.ts';
-const STAMPS = 'node_modules/.cache/sittir/native-build';
+const STAMPS = 'node_modules/.cache/semmetree/native-build';
 const DIFF = ['--no-color', '--no-ext-diff', '--no-renames'];
 
 const git = (cwd, args, input) => execFileSync('git', args, { cwd, encoding: 'utf8', input, maxBuffer: 2 ** 30, stdio: ['pipe', 'pipe', 'pipe'] });

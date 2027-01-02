@@ -1,10 +1,10 @@
-import type { StructureRow } from '@sittir/types';
+import type { StructureRow } from '@semmetree/types';
 import type { QueryPlaceInput, QuerySlotInput, UtilsEmitInput } from './inputs/utils.ts';
 import type { NodeMap } from '../compiler/types.ts';
 import { innerRegions, whitespaceTrivia, type InnerSideCtx } from '../compiler/model/trivia.ts';
 import { expandToConcreteParseKinds, type WireRoutes } from './shared.ts';
 import { AssembledEnum, AssembledSupertype, isMultiple, spelledReadOf, storageNodeOf, valueParseKindsOf, valueParseLabelsOf, type AssembledNode, type AssembledNonterminal } from '../compiler/model/node-map.ts';
-import { storageKeyOf } from '@sittir/model/node-map';
+import { storageKeyOf } from '@semmetree/model/node-map';
 import { findKindEntry, type KindEnumEntry } from '../compiler/model/kind-discriminant.ts';
 import { membershipKindsOf } from './membership.ts';
 import { chainStepsOf } from '../compiler/model/wrapper-chain.ts';

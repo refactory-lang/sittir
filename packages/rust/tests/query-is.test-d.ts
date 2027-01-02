@@ -4,13 +4,13 @@
  * and a flag that depends on the node's context is not one of them. The test
  * imports no portable module: the grammar package carries the flags.
  *
- * Compile-time only: `pnpm --filter @sittir/rust type-check`.
+ * Compile-time only: `pnpm --filter @semmetree/rust type-check`.
  */
 
-import type { ModifierNameOf, View } from '@sittir/types';
+import type { ModifierNameOf, View } from '@semmetree/types';
 import type * as T from '../src/types.ts';
 import rust from '../src/index.ts';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 
 type Equals<A, B> = (<X>() => X extends A ? 1 : 2) extends <X>() => X extends B ? 1 : 2 ? true : false;
 function expectTrue<_T extends true>(): void {}

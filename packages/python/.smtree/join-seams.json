@@ -1,0 +1,64 @@
+{
+	"parser": {
+		"source": "2cde372fda3ebb40fea20120a271babc3b989d2d2cd8d8b4d262df4f89ac700e",
+		"wasm": "b8c2f7c2b043c103bf3190bb189c3bffb98a66803d55ad2b4164516e8e474429"
+	},
+	"inputs": "9ccbd2ba315ead3338b367479ea54955177af10dada47c1de1a931b41c428fb7",
+	"seams": [
+		{"seam":"attribute:members.1","previous":"proven"},
+		{"seam":"interpolation:members.0","next":"proven","ends":"{"},
+		{"seam":"interpolation:members.1","previous":"proven"},
+		{"seam":"string:members.1","next":"proven","ends":"{"},
+		{"seam":"string:members.1/content","next":"proven","ends":"{"}
+	],
+	"pairs": [
+		{"pair":"0.","proof":"proven"},
+		{"pair":"1.","proof":"proven"},
+		{"pair":"2.","proof":"proven"},
+		{"pair":"3.","proof":"proven"},
+		{"pair":"4.","proof":"proven"},
+		{"pair":"5.","proof":"proven"},
+		{"pair":"6.","proof":"proven"},
+		{"pair":"7.","proof":"proven"},
+		{"pair":"8.","proof":"proven"},
+		{"pair":"9.","proof":"proven"},
+		{"pair":"{{","proof":"proven"}
+	],
+	"tokens": [
+		{"token":"integer_decimal_plain","proof":"proven"},
+		{"token":"integer_legacy_octal_plain","proof":"proven"}
+	],
+	"joinsNextKinds": [
+		"integer_decimal_plain",
+		"integer_legacy_octal_plain",
+		"lbrace"
+	],
+	"blocked": [],
+	"commentKinds": [
+		"comment",
+		"line_continuation_newline",
+		"line_continuation_nul"
+	],
+	"commentTrials": [
+		{"seam":"format_specifier:members.1/content","reads":[]},
+		{"seam":"format_specifier:members.1","after":"format_specifier:members.0","reads":[]},
+		{"seam":"interpolation:members.5","after":"interpolation:members.4","reads":[]},
+		{"seam":"string:members.1/content","reads":["line_continuation_nul"]},
+		{"seam":"string:members.1","reads":["line_continuation_nul"]},
+		{"seam":"string:members.1","after":"string:members.0","reads":["line_continuation_nul"]},
+		{"seam":"string:members.2","reads":["line_continuation_nul"]},
+		{"seam":"string:members.2","after":"string:members.0","reads":["line_continuation_nul"]},
+		{"seam":"string:members.2","after":"string:members.1","reads":["line_continuation_nul"]},
+		{"seam":"string_content:content","reads":["line_continuation_nul"]}
+	],
+	"tight": [
+		{"seam":"format_specifier:members.1/content","previous":":","next":"2","witness":"corpus","reason":"the space lexes into the next token"},
+		{"seam":"format_specifier:members.1","previous":":","next":"2","witness":"corpus","reason":"the space lexes into the next token"},
+		{"seam":"interpolation:members.5","previous":"2","next":"}","witness":"corpus","reason":"the space lexes into the previous token","after":"interpolation:members.4"},
+		{"seam":"string:members.1/content","previous":"\"","next":"print ","witness":"corpus","reason":"the space lexes into the next token"},
+		{"seam":"string:members.1","previous":"\"","next":"print ","witness":"corpus","reason":"the space lexes into the next token"},
+		{"seam":"string:members.2","previous":" % (public_function(), len(public_function()))","next":"\"","witness":"corpus","reason":"the space lexes into the previous token"},
+		{"seam":"string_content:content","previous":"print ","next":"\\\"","witness":"corpus","reason":"the space lexes into the previous token"}
+	],
+	"disagreeing": []
+}

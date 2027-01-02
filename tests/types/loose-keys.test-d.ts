@@ -9,11 +9,11 @@
  * Compile-time only: `pnpm run type-check:cross-language`.
  */
 
-import type { Engine } from '@sittir/types';
-import type { RustAPI } from '@sittir/rust';
-import type { PythonAPI } from '@sittir/python';
-import type { TypescriptAPI } from '@sittir/typescript';
-import type { CsharpAPI } from '@sittir/csharp';
+import type { Engine } from '@semmetree/types';
+import type { RustAPI } from '@semmetree/rust';
+import type { PythonAPI } from '@semmetree/python';
+import type { TypescriptAPI } from '@semmetree/typescript';
+import type { CsharpAPI } from '@semmetree/csharp';
 
 declare const rs: Engine<RustAPI>;
 declare const rsStrict: Engine<RustAPI, 'strict'>;

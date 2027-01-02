@@ -1,11 +1,11 @@
 import { entriesHolding, readableEntries } from '../../../codegen/src/bindings/read-entries.ts';
-import type { PlanItems } from '@sittir/model/plan-holds';
-import { hasKind } from '@sittir/common/portable';
-import { valueText } from '@sittir/common/portable/utils';
+import type { PlanItems } from '@semmetree/model/plan-holds';
+import { hasKind } from '@semmetree/common/portable';
+import { valueText } from '@semmetree/common/portable/utils';
 import { keywordsRead } from '../../src/portable/slot-values.ts';
 import { slotItems } from '../../src/record-view.ts';
-import type { PortableReadTable } from '@sittir/model/portable-read-table';
-import type { QuerySlots, SlotSubject } from '@sittir/types';
+import type { PortableReadTable } from '@semmetree/model/portable-read-table';
+import type { QuerySlots, SlotSubject } from '@semmetree/types';
 
 type Node = { readonly $type: number };
 

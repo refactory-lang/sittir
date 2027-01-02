@@ -1,5 +1,5 @@
-import { createEngine } from '@sittir/common';
-import { portableOn } from '@sittir/common/testing';
+import { createEngine } from '@semmetree/common';
+import { portableOn } from '@semmetree/common/testing';
 import { describe, expect, it } from 'vitest';
 import { languageByName } from '../languages.ts';
 import { generatedMap } from '../portable/admission.ts';

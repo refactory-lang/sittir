@@ -18,7 +18,7 @@ import {
 	SUPERTYPE,
 	SYMBOL,
 	TOKEN
-} from '@sittir/model/rule-types'; // @rule-type-consts
+} from '@semmetree/model/rule-types'; // @rule-type-consts
 import type {
 	AliasRule,
 	AnyRule,
@@ -33,9 +33,9 @@ import type {
 	Repeat1Rule,
 	SymbolRule,
 	StringRule
-} from '@sittir/model/rule';
+} from '@semmetree/model/rule';
 import { isPrecWrapper } from '../types/runtime-shapes.ts';
-import { aliasTargetOf, storageNameOf } from '@sittir/model/rule';
+import { aliasTargetOf, storageNameOf } from '@semmetree/model/rule';
 import { assertNever } from '../polymorph-variant.ts';
 import {
 	isSeq,
@@ -48,16 +48,16 @@ import {
 	isRepeat,
 	isOptional,
 	isField
-} from '@sittir/model/rule';
+} from '@semmetree/model/rule';
 import { normalizeEnumMembers } from '../dsl/rule-patterns.ts';
 import { isGroupBody, type CycleRole } from '../dsl/rule-transforms.ts';
 import { simpleCycles, stronglyConnected, subsetsOfSize } from './loops.ts';
 import { GLOBAL_WORDSET } from './model/reserved-wordsets.ts';
 import { runToFixpoint } from './fixpoint.ts';
 import { findEntryForPatternValue, isParserHiddenKind, isSurfaceHiddenKind, isAliasedHiddenStorage, isShownConcreteKind, type GeneratedIdTables, type GeneratedKindEntry } from '../dsl/symbol-table.ts';
-import { findEntryForKindName, findEntryForLiteralText, modelKindOfEntry } from '@sittir/model/symbol-table';
+import { findEntryForKindName, findEntryForLiteralText, modelKindOfEntry } from '@semmetree/model/symbol-table';
 import type { RawGrammar, LinkedGrammar, ExternalRole, RefineForm, LinkedRefineForm, NarrowedField } from './types.ts';
-import type { DisplayUnionMember, DisplayUnions } from '@sittir/model/node-model-members';
+import type { DisplayUnionMember, DisplayUnions } from '@semmetree/model/node-model-members';
 import { buildRuleCatalog, collectReferences } from './rule-catalog.ts';
 import { stampSpellings, structureTokenInterior } from './token-interior.ts';
 
@@ -410,7 +410,7 @@ function withoutReferences(raw: RawGrammar, zeroWidth: ReadonlySet<string>, sent
 			return [name, kept];
 		})
 	);
-	return { ...raw, rules: rules as RawGrammar['rules'] };
+	return { ...raw, rules: rules as RawGrammar['rules'], references: collectReferences(rules, { ruleCatalog: raw.ruleCatalog }) };
 }
 
 interface SupertypeCtx {
@@ -2479,6 +2479,7 @@ function clone<T>(value: T): T {
 interface RenderAsLiteralStamp {
 	readonly value: string;
 	readonly immediate: boolean;
+	readonly followedBy?: string;
 }
 
 export interface RenderAsStamps {
@@ -2491,8 +2492,8 @@ export function renderAsStampsOf(renderAs: Readonly<Record<string, Rule<'evaluat
 	const blanks = new Set<string>();
 	for (const [sym, body] of Object.entries(renderAs)) {
 		if (Object.hasOwn(visibleAs, sym)) continue;
-		if (body.type === STRING) literals[sym] = { value: body.value, immediate: false };
-		else if (body.type === TOKEN && body.content.type === STRING) literals[sym] = { value: body.content.value, immediate: isImmediateToken(body) };
+		const text = body.type === TOKEN ? body.content : body;
+		if (text.type === STRING) literals[sym] = { value: text.value, immediate: isImmediateToken(body), ...(text.followedBy === undefined ? {} : { followedBy: text.followedBy }) };
 		else if (isBlank(body)) blanks.add(sym);
 	}
 	return { literals, blanks };
@@ -2551,10 +2552,19 @@ function literalRuleForStamp(
 	const literal: StringRule<'link'> = {
 		type: STRING,
 		value: stamp.value,
+		...(stamp.followedBy === undefined ? {} : { followedBy: stamp.followedBy }),
 		...(parsedAs === undefined ? {} : { resolvedKindId: parsedAs.id }),
 		...(isParserHiddenKind(symbol, ctx.kindEntries) ? {} : { aliasedTo: symbol })
 	};
 	return literalReplacing(literal, stamp.immediate, id, replaced);
+}
+function followedByOf(rule: Rule<'link'> | undefined): string | undefined {
+	const text = rule?.type === TOKEN ? rule.content : rule;
+	return text?.type === STRING ? text.followedBy : undefined;
+}
+function requiredBehindText(members: readonly Rule<'link'>[]): Rule<'link'>[] {
+	const last = members.at(-1);
+	return last?.type === OPTIONAL && followedByOf(members.at(-2)) !== undefined ? [...members.slice(0, -1), last.content] : [...members];
 }
 function rewriteRuleForStamp(rule: Rule<'link'>, ctx: RenderAsStampCtx): Rule<'link'> {
 	const { symToLit, blankStamps } = ctx;
@@ -2586,7 +2596,7 @@ function rewriteRuleForStamp(rule: Rule<'link'>, ctx: RenderAsStampCtx): Rule<'l
 			return { ...rule, content: rewriteRuleForStamp(rule.content, ctx) } as Rule<'link'>;
 
 		case SEQ:
-			return { ...rule, members: rule.members.map((m) => rewriteRuleForStamp(m, ctx)) };
+			return { ...rule, members: requiredBehindText(rule.members.map((m) => rewriteRuleForStamp(m, ctx))) };
 
 		case CHOICE: {
 			const stamped = { ...rule, members: rule.members.map((m) => rewriteRuleForStamp(m, ctx)) };

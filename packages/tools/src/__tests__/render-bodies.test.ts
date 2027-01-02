@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { bodyToLegacyRule } from '../validate/render-bodies.ts';
-import type { Body } from '@sittir/model/render-body';
-import { INDENT_TEXT, DEDENT_TEXT } from '@sittir/model/spacing';
+import type { Body } from '@semmetree/model/render-body';
+import { INDENT_TEXT, DEDENT_TEXT } from '@semmetree/model/spacing';
 
 describe('bodyToLegacyRule', () => {
 	it('spells a slot as its placeholder and keeps text verbatim', () => {

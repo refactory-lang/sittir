@@ -1,42 +1,43 @@
-import { type HoledSeat, type PortableBranch, type PortableBuildArm, type PortableBuildPath, type PortableBuildTable, type PortableCallShape, type PortableContainer, type PortableDelimiterToken, type PortableHeldSlot, type PortableKeyedMount, type PortableModifierStep, type PortableMount, type PortableMountCall, type PortablePickTest, type PortablePreset, type PortableReadTexts, type PortableSeat, type PortableSlotRoute, type PortableSlotStep, type PortableSlotText, type PortableSpelledFact, type PortableTemplate, type PortableValueBuild, builtModifiers, builtSlots, builtSteps, containerSlots, takesTextValue, textBuilt } from '@sittir/model/portable-table';
+import { type HoledSeat, type PortableBranch, type PortableBuildArm, type PortableBuildPath, type PortableBuildTable, type PortableCallShape, type PortableContainer, type PortableDelimiterToken, type PortableHeldSlot, type PortableKeyedMount, type PortableModifierStep, type PortableNameParts, type PortableMount, type PortableMountCall, type PortablePickTest, type PortablePreset, type PortableReadTexts, type PortableSeat, type PortableSlotRoute, type PortableSlotStep, type PortableSlotText, type PortableSpelledFact, type PortableTemplate, type PortableValueBuild, builtModifiers, builtSlots, builtSteps, containerSlots, takesTextValue, textBuilt } from '@semmetree/model/portable-table';
+import { QUALIFIED, QUALIFIED_SLOTS, SIMPLE, defaultNameParts } from '../../../compiler/model/name-text.ts';
 import { asciiJson } from '../../../util/generated-source.ts';
 import { compareOrdinal } from '../../../util/ordinal.ts';
-import { kindsWithWrappers, wrapperSeats } from '@sittir/model/portable-seats';
-import { armReadsSlots, type SlotClaim, slotClaimsOf } from '@sittir/model/portable-unread';
-import type { PortableCondition } from '@sittir/model/portable-read-table';
-import type { QueryPlan, QuerySubject } from '@sittir/types';
-import type { AnyRule } from '@sittir/model/rule';
+import { kindsWithWrappers, wrapperSeats } from '@semmetree/model/portable-seats';
+import { armReadsSlots, type SlotClaim, slotClaimsOf } from '@semmetree/model/portable-unread';
+import type { PortableCondition } from '@semmetree/model/portable-read-table';
+import type { QueryPlan, QuerySubject } from '@semmetree/types';
+import type { AnyRule } from '@semmetree/model/rule';
 import { emitShapeFailure } from '../../../compiler/diagnostics/emit-diagnostics.ts';
-import { Delimiter } from '@sittir/model/delimiter';
-import { isParserHiddenName } from '@sittir/model/rule-patterns';
-import { modifierFormOf } from '@sittir/model/portable-forms';
-import { buildsOnlyItem, holdsList, reachApart } from '@sittir/model/portable-seats';
-import { holds } from '@sittir/model/plan-holds';
+import { Delimiter } from '@semmetree/model/delimiter';
+import { isParserHiddenName } from '@semmetree/model/rule-patterns';
+import { modifierFormOf } from '@semmetree/model/portable-forms';
+import { buildsOnlyItem, holdsList, reachApart } from '@semmetree/model/portable-seats';
+import { holds } from '@semmetree/model/plan-holds';
 import { portablePathHasFacts, readableEntries } from '../../../bindings/read-entries.ts';
 import type { ChildTest, GrammarRoutes, SlotRoute, ReadEntry, UnreadTokens } from '../../../bindings/routes.ts';
-import type { SlotStep } from '@sittir/model/node-model-portable';
+import type { SlotStep } from '@semmetree/model/node-model-portable';
 import { capturedKinds, concreteKinds, entryRoutes, exceptOf, guaranteedBy, modelNode, mountHoldersOf, namedKindsOf, partsOf, guardedOf, portableClaims, seatedKindsOf, shownSlots, spelledMemberText, VALUE, valueTokensOf, type Guaranteed, type MountHolder } from '../../../bindings/routes.ts';
 import { testedFormsOf, type TestedForm } from './tested-forms.ts';
 import { slotSubjectOf, tableReadEntries, type PortableFactRecord } from './read-tests.ts';
 import { portableSpelledFactOf } from './spelled-facts.ts';
 import { renderBodyOf } from '../../templates.ts';
-import type { Body } from '@sittir/model/render-body';
+import type { Body } from '@semmetree/model/render-body';
 import { nodeSlotNumbers, nodeSlotShapeOf } from '../../render-module.ts';
-import type { SlotModel, TemplateFact } from '../../../bindings/facts.ts';
-import type { ModelMount, ModelSlot } from '@sittir/model/node-model-portable';
+import type { ClaimFact, SlotModel, TemplateFact } from '../../../bindings/facts.ts';
+import type { ModelMount, ModelSlot } from '@semmetree/model/node-model-portable';
 import type { VocabularyScalar } from '../../../bindings/vocabulary.ts';
 import type { NodeMap } from '../../../compiler/types.ts';
 import { forwardedTargetKind } from '../../../compiler/model/shared.ts';
-import { CHOICE, SEQ, STRING } from '@sittir/model/rule-types'; // @rule-type-consts
+import { CHOICE, SEQ, STRING } from '@semmetree/model/rule-types'; // @rule-type-consts
 import { AbstractAssembledCompound, AssembledLexedPattern, AssembledPattern, AssembledSupertype, AssembledBranch, AssembledEnvelope, buildableMembersOf, hasOptionalElements, holdsFixedText, isDelimiterToken, isMergeDisplay, isMultiple, isNodeRef, isNonEmpty, isPatternValue, isRequired, isTerminalValue, memberOf as canonicalMemberOf, slotFilledWhenOmitted, storageKindOfRef, storageKindOfValue, slotMinimum, storageNodeOf, surfaceNodeOf, valueParseKindsOf, type AssembledNode, type AssembledNodeBase, type AssembledNonterminal, type EdgeTerminal, type NodeRef } from '../../../compiler/model/node-map.ts';
-import { storageKeyOf } from '@sittir/model/node-map';
+import { storageKeyOf } from '@semmetree/model/node-map';
 import { wrapperChainFor } from '../../../compiler/model/wrapper-chain.ts';
 import { includesNonEmpty, patternDfa } from '../../../compiler/model/pattern-automaton.ts';
-import type { PatternDfa } from '@sittir/model/pattern-automaton';
+import type { PatternDfa } from '@semmetree/model/pattern-automaton';
 import { addsNoText, slotResolverKinds } from '../../../compiler/model/from.ts';
 import { interiorSlotGuards, collidesWithEarlier, interiorTextForm, type RoutedTextForm, numberSlotsSpellValue, readsEveryInteger, wholeTextPattern } from '../../interior.ts';
 import { DECIMAL_PARTS, kindNumberShape, numberSpelling, numericSlotShape, slotPattern, spelledNumberShape, wholeTextShape, type NumberShape } from '../../../compiler/model/interior.ts';
-import { leafReDeclaration, takenKeywordEntries, wordSiteOf } from '../../factories.ts';
+import { foldSlotsOf, leafReDeclaration, takenKeywordEntries, wordSiteOf } from '../../factories.ts';
 import { wordLeafKinds } from '../../../compiler/model/reserved-wordsets.ts';
 import { fixedTextKinds, kindDiscriminantExprForId } from '../../kind-discriminant.ts';
 import { findKindEntry, type KindEnumEntry } from '../../../compiler/model/kind-discriminant.ts';
@@ -86,6 +87,7 @@ export interface PortableBuildInput {
 	readonly valueScalarOf: (path: string) => VocabularyScalar | undefined;
 	readonly readsText: (path: string) => boolean;
 	readonly headOf: (path: string) => string | undefined;
+	readonly isDefault: (claim: ClaimFact) => boolean;
 	readonly declares: (path: string, slot: string) => boolean;
 	readonly bodies: ReadonlyMap<string, Body>;
 }
@@ -367,7 +369,7 @@ const sortedIds = (ids: Iterable<number>): readonly number[] => [...new Set(ids)
 const disjoint = (sets: readonly ReadonlySet<number>[]): boolean =>
 	sets.every((a, i) => sets.every((b, j) => i === j || [...a].every((id) => !b.has(id))));
 
-export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifierPlans: flagPlans, unreadTokens, features, factOf, readTest, modifiersOf: flagsOf, valueScalarOf, readsText, headOf, declares, bodies }: PortableBuildInput): PortableBuildOutput {
+export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifierPlans: flagPlans, unreadTokens, features, factOf, readTest, modifiersOf: flagsOf, valueScalarOf, readsText, headOf, isDefault, declares, bodies }: PortableBuildInput): PortableBuildOutput {
 	const typeOf = (kind: string): number | undefined => findKindEntry(kindEntries, kind)?.id;
 	const subjectOf = slotSubjectOf(nodeMap);
 	const tableEntries = tableReadEntries(routes.readEntries, factOf, typeOf);
@@ -2086,7 +2088,8 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 		const covering = covers.length === 1 ? covers : covers.filter((arm) => !covers.some((other) => modelNode(model, arm.kind)?.aliasStorage === other.kind));
 		const onlyWordsBeside = live.every((arm) => arm === covering[0] || arm.text !== undefined);
 		const shown = live.find((arm) => live.some((other) => shows(other, arm)) && live.every((other) => other === arm || other.text !== undefined || shows(other, arm)));
-		const rooted = covering.length === 1 && (unpicked.has(covering[0]!) || onlyWordsBeside) ? covering[0] : shown;
+		const byDefault = live.find((arm) => isDefault(arm.entry.claim) && arm.kind === arm.entry.claim.kind);
+		const rooted = byDefault ?? (covering.length === 1 && (unpicked.has(covering[0]!) || onlyWordsBeside) ? covering[0] : shown);
 		if (rooted !== undefined && live.every((arm) => holders.has(arm))) {
 			holders.delete(rooted);
 			unpicked.clear();
@@ -2171,7 +2174,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 			...(flagsOf(path).length === 0 ? {} : { modifiers: flagsOf(path) })
 		};
 	}
-	const values = valueBuilds(paths, decided, (kinds) => grammarDefault(kinds)?.kind, headOf, diagnostics);
+	const values = valueBuilds(paths, decided, (kinds) => grammarDefault(kinds)?.kind, headOf, namePartsOf(paths, nodeMap, typeOf), diagnostics);
 	const renderOnly = (kind: string): boolean => {
 		const token = storageNodeOf(nodeOf(kind));
 		return token instanceof AssembledLexedPattern && token.renderOnly;
@@ -2322,11 +2325,25 @@ const VALUE_KEYS = ['integer', 'float', 'true', 'false'] as const;
 
 type ScalarKey = (typeof VALUE_KEYS)[number];
 
+function namePartsOf(paths: Readonly<Record<string, PortableBuildPath>>, nodeMap: NodeMap, typeOf: (kind: string) => number | undefined): PortableNameParts | undefined {
+	const parts = paths[QUALIFIED]?.root === true ? defaultNameParts(nodeMap) : undefined;
+	if (parts === undefined) return undefined;
+	return {
+		path: QUALIFIED,
+		...QUALIFIED_SLOTS,
+		plain: SIMPLE,
+		kinds: sortedIds(parts.plain.flatMap(({ kind }) => typeOf(kind) ?? [])),
+		...(parts.most === undefined ? {} : { most: parts.most }),
+		...(foldSlotsOf(parts.node, nodeMap).length === 0 ? {} : { fold: { qualifier: parts.qualifier.propertyName, name: parts.name.propertyName, ...(parts.alone === 'the name' ? { alone: true as const } : {}) } })
+	};
+}
+
 function valueBuilds(
 	paths: Readonly<Record<string, PortableBuildPath>>,
 	decided: ReadonlyMap<string, Record<ScalarKey, string | undefined>>,
 	defaultAmong: (kinds: readonly string[]) => string | undefined,
 	headOf: (path: string) => string | undefined,
+	names: PortableNameParts | undefined,
 	diagnostics: PickDiagnostic[]
 ): Record<string, PortableValueBuild> {
 	type Target = { readonly path: string; readonly kind: string };
@@ -2355,16 +2372,12 @@ function valueBuilds(
 		memo.set(path, found);
 		return found;
 	};
-	const textOf = (path: string): string | undefined => {
-		const forms = childrenOf(path).filter((child) => headOf(child) === path);
-		if (forms.length > 1) throw emitShapeFailure({ code: 'portable-default-form-twice', message: `${path} has two default forms, ${forms.join(' and ')}`, details: { path, forms } });
-		return forms.find((form) => paths[form]?.root === true);
-	};
+	const textOf = (path: string): string | undefined => childrenOf(path).find((child) => headOf(child) === path && paths[child]?.root === true);
 	return Object.fromEntries(
 		[...named].sort().flatMap((path) => {
 			if (!armless(path)) return [];
 			const text = textOf(path);
-			const found = { ...Object.fromEntries(Object.entries(derive(path)).map(([key, target]) => [key, target.path])), ...(text === undefined ? {} : { text }) };
+			const found = { ...Object.fromEntries(Object.entries(derive(path)).map(([key, target]) => [key, target.path])), ...(text === undefined ? {} : { text }), ...(text !== SIMPLE || names === undefined ? {} : { names }) };
 			return Object.keys(found).length === 0 ? [] : [[path, found] as const];
 		})
 	);

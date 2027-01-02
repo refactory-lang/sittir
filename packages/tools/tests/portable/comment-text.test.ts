@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 import csharp from '../../../csharp/src/index.ts';
 import go from '../../../go/src/index.ts';
 import java from '../../../java/src/index.ts';

@@ -3,11 +3,11 @@
  * empty form with a `readonly` rest form takes the rest form's own elements,
  * not `unknown`.
  *
- * Compile-time only: `pnpm --filter @sittir/python type-check`.
+ * Compile-time only: `pnpm --filter @semmetree/python type-check`.
  */
 
-import python from '@sittir/python';
-import { createEngine } from '@sittir/common';
+import python from '@semmetree/python';
+import { createEngine } from '@semmetree/common';
 
 const py = await createEngine(python);
 

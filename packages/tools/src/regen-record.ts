@@ -8,7 +8,7 @@ export interface RegenRecord {
 	readonly fixtures: Readonly<Record<string, string>>;
 }
 
-const RECORD_DIR = 'node_modules/.cache/sittir/regen';
+const RECORD_DIR = 'node_modules/.cache/semmetree/regen';
 
 const recordPath = (cwd: string, grammar: string): string => join(cwd, RECORD_DIR, `${grammar}.json`);
 

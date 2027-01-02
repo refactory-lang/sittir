@@ -2,7 +2,7 @@
  * The fold's render time, runnable unchanged at either commit: a whole-tree read rendered untouched,
  * then rendered again after one leading comment on its deepest statement.
  *
- *   cd <checkout> && SITTIR_ROOT=$PWD pnpm exec tsx <this file> <source file>...
+ *   cd <checkout> && SMTREE_ROOT=$PWD pnpm exec tsx <this file> <source file>...
  *
  * The grammar is the source file's: `.rs` rust, `.ts` typescript. Each render is timed after 5
  * warm-ups, and the median of 31 is reported; each render is forced to its text (`$render()` is a lazy
@@ -14,7 +14,7 @@
 import { readFileSync } from 'node:fs';
 import { performance } from 'node:perf_hooks';
 
-const REPO = process.env.SITTIR_ROOT ?? process.cwd();
+const REPO = process.env.SMTREE_ROOT ?? process.cwd();
 const inputs = process.argv.slice(2);
 process.env.NODE_ENV ??= 'production';
 const WHOLE_TREE = { deep: true, depth: Infinity };

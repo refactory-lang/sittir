@@ -58,7 +58,7 @@ import { validateFactoryStorage } from '../src/validate/factory-storage.ts';
 import { validateReadRenderParse } from '../src/validate/read-render-parse.ts';
 import { validateTemplateCoverage } from '../src/validate/template-coverage.ts';
 
-describe('@sittir/validator run surface — exports', () => {
+describe('@semmetree/validator run surface — exports', () => {
 	it('exports runFrom as a function', () => {
 		expect(typeof runFrom).toBe('function');
 	});
@@ -82,7 +82,7 @@ describe('@sittir/validator run surface — exports', () => {
 	});
 });
 
-describe('@sittir/validator run surface — forwarding behavior', () => {
+describe('@semmetree/validator run surface — forwarding behavior', () => {
 	beforeEach(() => {
 		vi.clearAllMocks();
 	});

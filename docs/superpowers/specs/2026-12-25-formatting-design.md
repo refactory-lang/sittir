@@ -1,6 +1,6 @@
 # Formatting
 
-How sittir decides the whitespace and the optional tokens it writes, what a caller can set, how a style is taken from files, and how whole files are formatted.
+How semmetree decides the whitespace and the optional tokens it writes, what a caller can set, how a style is taken from files, and how whole files are formatted.
 
 **Status:** approved by the user (2026-12-25). What isn't built is marked here and in its section.
 
@@ -69,7 +69,7 @@ There is no level for a file or a parse: an engine doesn't know files, and a nod
 
 ## 3. Addresses
 
-A grammar declares its formatting in the `options` block of `grammar.sittir.ts`. A key is a path from a kind to a place, in the path language of `edits`:
+A grammar declares its formatting in the `options` block of `grammar.smtree.ts`. A key is a path from a kind to a place, in the path language of `edits`:
 
 | address | the place |
 | --- | --- |
@@ -145,7 +145,20 @@ Between equals the rank decides: a space, then tight, then a line break, more br
 
 ### A comment that ends its line
 
-*Approved (the user, 2026-12-31): its place is the end of the line, past a following `;` or `,`. In a list it stays beside its item where the line may end behind the `,`, and one on the last item goes to the end. A doc comment never moves. Not built. Today it is written where it was set, so `return // c⏎x` returns nothing.*
+*Approved (the user, 2026-12-31): its place is the end of the line, past a following `;` or `,`. In a list it stays beside its item where the line may end behind the `,`, and one on the last item goes to the end. A doc comment never moves, but for the interim below. Not built. Today it is written where it was set, so `return // c⏎x` returns nothing.*
+
+**Changed later the same day: a caller can't put one where the line may not end.** The user, asked whether the writer moves such a comment or refuses it: "leading/trailing shouldn't accept that as a kind in the slot". So in an edit the side refuses it ([builders](2026-12-25-builders-design.md#comments)), and question 3 below is for comments that nobody put there in that form:
+
+- one that a [translation](2026-12-30-lowerings-design.md#6-when-it-runs) carries over: rust's `return /* n */ x;` built in python;
+- one that `build.comment(text)` lowers to a line comment, as in python always;
+- one that came with its node: the node stood alone, or was moved.
+
+**What is built when.** Python's half needs no other fact, since its writer counts brackets, so it comes first. Typescript and go wait for the fact below. Until a language's part is built, a portable build puts such a comment above the statement (the user, 2026-12-31: "ok"), and a comment that came with its node prints as today.
+
+**The interim rule reaches further than the ruling in two ways** (the user, 2027-01-01, on both: "Yes to all"). Both end when the writer's part is built.
+
+- **A comment inside a statement goes above it even where its line could have ended there.** Only the writer knows at which gap a line may end. In parsed code this is rare, since a comment at a line's end belongs to the statement. It happens where the `;` stands on a line of its own: `return missingName // @ts-ignore⏎;` is built as `// @ts-ignore⏎return missingName;`, and the error is no longer suppressed.
+- **A doc block of several lines that would end a line moves like any comment.** Left where it was set, `return /** …⏎ */ x` returns `undefined`. Moved, it can document something else: `export const x = 1 + /** @deprecated⏎ */ 2;` is built with the block above `export`.
 
 `// c` and `# c` run to the end of their line, so whatever follows one stands on the next. The writer decides at the gap the comment was set in, when it knows the text that comes next. Three questions, in this order:
 
@@ -155,16 +168,17 @@ Between equals the rank decides: a space, then tight, then a line break, more br
 | 2. Does the line end here anyway, or may it? | The comment stays, and its line ends. |
 | 3. Otherwise | The comment is **held**, and written where the line ends. |
 
-| edit | written |
-| --- | --- |
-| `// c` before the value of typescript's `return y;` | `return y; // c` |
-| `# c` before `y` in python's `x = y` | `x = y # c` |
-| `// c` before `b` in `f(a, b)`, every language | `f(a, // c⏎b)`: the line may end there, so nothing moves |
-| `// c` after `a` in `f(a, b)`, every language | `f(a, // c⏎b)`: past the `,`, and there the line may end |
-| `// c` after `b` in `f(a, b);`, with or without a trailing `,` | `f(a, b); // c`: past the `)` and the `;` |
-| the same where the list has a line for each item | `b, // c⏎)`: a line break is asked for before the `)`, so the comment stays with its item |
-| `// c` after `y` in `{ return y; }` on one line | `{ return y; } // c` |
-| `// c` after the `T` of typescript's `interface I { a: T; }` | `a: T; // c` |
+| a comment that is there | written | put there by hand in an edit |
+| --- | --- | --- |
+| `// c` before the value of typescript's `return y;` | `return y; // c` | refused |
+| `# c` before `y` in python's `x = y` | `x = y # c` | refused; `build.comment('c')` gives this |
+| `# c` after `a` in python's `if x: a; b` | `if x: a; b # c`: past the `;`, but the line may not end there either. No bracket is open, and on a line of its own `b` would leave the `if` | refused |
+| `// c` before `b` in `f(a, b)`, every language | `f(a, // c⏎b)`: the line may end there, so nothing moves | taken |
+| `// c` after `a` in `f(a, b)`, every language | `f(a, // c⏎b)`: past the `,`, and there the line may end | taken; refused in go, where no line may end behind `a` |
+| `// c` after `b` in `f(a, b);`, with or without a trailing `,` | `f(a, b); // c`: past the `)` and the `;` | the same |
+| the same where the list has a line for each item | `b, // c⏎)`: a line break is asked for before the `)`, so the comment stays with its item | taken |
+| `// c` after `y` in typescript's `{ return y; }` on one line | `{ return y; } // c` | taken |
+| `// c` after the `T` of typescript's `interface I { a: T; }` | `a: T; // c` | taken |
 
 **A line ends anyway** where the gap has a line break that the comment didn't bring itself, as between two statements, and at the start and the end of what is rendered. So a comment above a statement stays there, in python too.
 
@@ -178,7 +192,7 @@ Between equals the rank decides: a space, then tight, then a line break, more br
 
 **Several on one line** stand as they do today, only further along: the first ends the line, and each further one has a line of its own below. Today `// c1` and `// c2` after the value of `return y;` print `return y // c1⏎// c2⏎;`. Each brings the line break behind it, so two never read as one comment. Those below stand at the deeper of the two depths around them:
 
-| edit | written |
+| the comments that are there | written |
 | --- | --- |
 | `// c1` and `// c2` before the value of `return y;` | `return y; // c1⏎// c2` |
 | `// c1` before the value of `return f(a, b);`, `// c2` before `b` | `return f(a, // c1⏎// c2⏎b);`: `// c2` ends the line, so the held one goes first |
@@ -195,10 +209,11 @@ A comment that already ends a line of a copied piece counts as the further one, 
 | python | Not one for each gap: `a +⏎b` is right inside brackets and wrong outside. A line may end while a `(`, `[` or `{` is open, and nowhere else. The writer counts the brackets it writes and copies. Python's `layout.newline` tells it to, and no other language pays for it. |
 
 - **The fact is only as good as the grammar.** Typescript's and go's have to refuse the breaks their compilers refuse before it is derived from them. Python's rule doesn't wait for its grammar.
-- **Rust, java and c#** take a line break nearly everywhere, so there almost nothing moves. Until their fact is derived, a comment stays where it was set, as today. Question 1 needs no fact and holds in every language from the start.
+- **Rust, java and c#** take a line break nearly everywhere, so there almost nothing moves. Until their fact is derived, a comment stays where it was set, as today. Question 1 holds there from the start.
+- **Question 1 needs the fact elsewhere,** since the line has to end somewhere behind the text a comment passes. Without it, typescript's `(a) => b` becomes `(a) // c⏎=> b`, which is refused, and python's `x = f(a), b` becomes `x = f(a), # c⏎b`, which says something else. Until typescript and go have the fact, a comment passes only `;` and `,` there, and until python counts its brackets, nothing.
 - **A gap without such a comment pays nothing.** The questions are asked where one is set.
 
-**A doc comment never moves.** It says by its place what it documents: past the `,` of `a: u8 /// d⏎, b: u8`, rust reads it as the documentation of `b`. Rust's and c#'s `///` stay where they were set. Typescript, go and python have no doc comment that ends its line.
+**A doc comment never moves.** It says by its place what it documents: past the `,` of `a: u8 /// d⏎, b: u8`, rust reads it as the documentation of `b`. Rust's and c#'s `///` stay where they were set. Typescript, go and python have no doc comment that runs to the end of its line. A doc block of several lines ends one all the same, because a line break stands inside it, and until the writer's part is built it moves (see "What is built when").
 
 **What it costs:** read back, a moved comment belongs to the statement or to the next item, no longer to the value it was set on.
 
@@ -218,7 +233,7 @@ Only the writer can decide it: whether an optional neighbour is there depends on
 
 **A token whose text varies is marked by its own kind.** A whole number before a `.` would read on into a longer number, so `1.toFixed()` is written `1 .toFixed()`; `1.5` and `0x1` are tokens of other kinds and need no space. The place before the `.` can't carry the mark, because a name that ends in a digit can stand there too, and `a1.b` must stay as it is. The generator therefore tries such a token with one text for each character it can end in, and a place's mark counts only after punctuation.
 
-The result is `.sittir/join-seams.json` in each grammar, one record per line, stamped with the hashes of the parser and of the facts the parser doesn't hold (the user, 2026-11-13). Generation derives it again when a hash differs, and a test derives every grammar anew, because no hash sees a change of the derivation itself.
+The result is `.smtree/join-seams.json` in each grammar, one record per line, stamped with the hashes of the parser and of the facts the parser doesn't hold (the user, 2026-11-13). Generation derives it again when a hash differs, and a test derives every grammar anew, because no hash sees a change of the derivation itself.
 
 One table for the whole grammar, without places, isn't enough: tried on the corpora, it repaired nothing and put a space into six outputs that were right.
 
@@ -236,12 +251,24 @@ One table for the whole grammar, without places, isn't enough: tried on the corp
 
 The first fact is derived with the joins of section 6: a space is put into the gap, the text is parsed again, and if the space ends up inside a token, or the parse fails, the gap takes nothing. It is never written by hand in a grammar.
 
-*Not built: line breaks that mean something.* Today `returnStatement: { returnKeyword: { after: kinds.Newline } }` compiles and writes `return⏎x;`, which is two statements. Under `statements: { terminator: kinds.AutomaticSemicolon }` the statements `a;` and `(b);` come out as `a⏎(b)`, which is one. What a grammar has to say about this it says once, in `grammar.sittir.ts` and never as an option (the user, 2026-10-08):
+*Not built: line breaks that mean something.* Today `returnStatement: { returnKeyword: { after: kinds.Newline } }` compiles and writes `return⏎x;`, which is two statements. Under `statements: { terminator: kinds.AutomaticSemicolon }` the statements `a;` and `(b);` come out as `a⏎(b)`, which is one. What a grammar has to say about this it says once, in `grammar.smtree.ts` and never as an option (the user, 2026-10-08). From it the generator derives one fact for each gap, **whether a line may end there**. The options, the line width and the place of a comment (section 5) all read that fact. Where the gap's neighbours disagree, it is no: a break that isn't written, or a comment that goes to the end of its line, is never wrong.
 
 - **Typescript declares the automatic semicolon as the pattern it is:** a line break that no continuing character follows (`(`, `[`, `.`, an operator, a backtick). The rest is derived. Where that token could be read in a gap, the gap takes no line break. Where the next text begins with a continuing character, the writer writes the `;` although the option asks for none.
-- **Python declares how a break is spelled:** plain inside `()`, `[]` and `{}`, and with a `\` before it everywhere else. Its key is `layout: { newline: { outside, within } }`. The break between two statements is a token of its own and isn't concerned.
+- **Typescript marks the other places in its rules.** ECMAScript and `tsc` name the places that take no line break: after `type`, `interface`, `namespace` and `declare`, between the modifiers of a parameter or a type parameter, after `async` and `asserts`, and before a type's `[`, `<` and `extends`. Each has a marker, as `return` and `throw` have. A marker is a token the scanner never gives. It ends an arm of its own beside the rule, `choice(original, seq('return', $._no_line_break, $._refused))`, so it adds almost nothing to the parser. It tells the scanner which place it is in, since many of these words can also be names: `type⏎= 1` is an assignment. The parser then ends the statement there, or refuses the text, as `tsc` does. One place has no marker, the `?` of an optional tuple member (`[T⏎?]`): `tsc` refuses a break there, and a marker for it alone would add 4% to the parser.
+- **Go does what typescript does for its automatic semicolon** (the user, 2026-12-30: "we should simply adapt whatever we did for automatic semicolon"). Go ends the statement by the token before the break alone, also where no statement can end (`f(a⏎, b)`): after a name, a literal, `break`, `continue`, `fallthrough`, `return`, `++`, `--`, `)`, `]` and `}`. Its scanner judges that by the tokens the parser takes next, and a place where that isn't enough has a marker in its rule. Grammar and options have no list of these tokens.
+- **Python declares how a break is spelled:** plain inside `()`, `[]` and `{}`, and with a `\` before it everywhere else. Its key is `layout: { newline: { outside: '\\', within: '' } }`: the text that stands before the break, outside of the brackets and within them. How the line end itself is spelled stays the caller's `layout.newline`. The break between two statements is a token of its own and isn't concerned.
 - **The other places are found by trying,** as the first fact is, with a line break in place of the space. Rust's two come out of that.
-- **Where the parser takes a line break that the language's compiler refuses,** the grammar is repaired ([shared grammar rules](2026-12-25-grammar-rules-design.md#1-what-a-grammars-layer-is-for)). Typescript has two such places, after `throw` and before `=>`. No option works around it.
+- **Two kinds of options lose the line break** (the user, 2026-12-31: "Remove it....."): the one for a gap beside a token, as after typescript's `return`, and the one for a kind's own edge, as before every object literal. An edge applies wherever its kind stands, so it loses the break if the kind can stand at a place that takes none, although it would be harmless elsewhere. No grammar's own default is among them. The numbers are from a trial and will move a little; c# isn't counted yet:
+
+  | language | beside a token | before a kind | after a kind |
+  | --- | --- | --- | --- |
+  | typescript | 72 of 628 | 61 of 209 | 60 of 209 |
+  | go | 69 of 209 | 82 of 118 | 54 of 118 |
+  | rust | 5 of 617 | 45 of 203 | 1 of 203 |
+  | java | 0 of 259 | 2 of 139 | 0 of 139 |
+
+  Rust keeps the option of a line break after `return` (the user, 2026-12-31: "it should be allowed there - the grammar doesn't forbid it"): it reads `return⏎y` as `return y`. What a language's grammar allows, its options offer.
+- **Where the parser takes a line break that the language's compiler refuses,** the grammar is repaired ([shared grammar rules](2026-12-25-grammar-rules-design.md#1-what-a-grammars-layer-is-for)). No option works around it.
 
 ## 8. Blank lines between groups
 
@@ -308,7 +335,7 @@ A grammar takes part by declaring `layout: { newline: 'lists' }`. Python can't y
 
 *Not built. Approved as the goal (the user, 2026-12-25).*
 
-`engine.render(node, { reformat: true })` writes a parsed node anew and copies nothing. Two spellings of one type become equal, and sittir can be compared with a formatter. Without it the render of a parsed file stays as it is.
+`engine.render(node, { reformat: true })` writes a parsed node anew and copies nothing. Two spellings of one type become equal, and semmetree can be compared with a formatter. Without it the render of a parsed file stays as it is.
 
 **It takes from the options** every gap, the indentation, and every choice among equal forms: delimiters, separators, a leading `|`, a trailing comma. With a width set it breaks the lists that are too long (the user, 2026-12-25).
 
@@ -378,12 +405,12 @@ For each file, all in native code: read, parse, write anew, compare, write the f
 
 **Measured** against `oxfmt --write` and `oxfmt --check` with 1, 2, 4 and 8 threads, on the same files with the same line ending: time as a ratio, and peak memory. A probe of read, parse, render and write over matter.js (2,410 files, 17.6 MB) took 1.74 s on one thread and 0.33 s on eight.
 
-Not planned: `worker_threads` as a feature of sittir (a caller can run workers), and splitting one file's render across threads, which gained about 5 % in the same probe.
+Not planned: `worker_threads` as a feature of semmetree (a caller can run workers), and splitting one file's render across threads, which gained about 5 % in the same probe.
 
 ## 14. How the writer does it
 
 - **The options are resolved once,** when an engine is made or a call brings its own: every declaration goes into one table with one entry per place, the wider ones first. A render reads a place with one index.
-- **One writer.** Every generated render function writes through `RenderSink`, and `SpacingWriter` (`rust/crates/sittir-core/src/spacing.rs`) is its one implementation. The writer is made once per render, at the root. A copied piece of source goes through it as well.
+- **One writer.** Every generated render function writes through `RenderSink`, and `SpacingWriter` (`rust/crates/semmetree-core/src/spacing.rs`) is its one implementation. The writer is made once per render, at the root. A copied piece of source goes through it as well.
 - **Two outputs.** Without a width the writer's bytes go straight to the result. With one, a list's line is recorded from its opening to the line's end, judged, and written: one line's record and the open lists are all it holds. The choice falls once, when the writer is made, so a render without a width pays nothing. With one, the prototype's writer took 1.7 to 1.8 times as long, 6 to 7 % of a whole render.
 - **Beside a bracket two words can never touch.** The generator could mark such gaps, and the writer would skip its test there. That changes no output, and nobody has measured what it saves.
 
@@ -400,8 +427,8 @@ Considered and dropped:
 
 - **With nothing set, nothing moves.** Every validation row and every generated render stays byte-identical when an option is added, and the paired benchmark stays within its own noise.
 - **Breaking never changes the parse.** Breaking every gap that may break, in every validator case, keeps every count.
-- **No default is only an accident.** `.sittir/seam-census.json` records for each gap where its default comes from. The number of gaps with the bare fallback is known and falls.
-- **How far from the formatter:** `sittir tool default-diff` rebuilds idiomatic source with the default options and names the address behind each difference. `rebuild-gaps` does it for sittir's own generated files.
+- **No default is only an accident.** `.smtree/seam-census.json` records for each gap where its default comes from. The number of gaps with the bare fallback is known and falls.
+- **How far from the formatter:** `semmetree tool default-diff` rebuilds idiomatic source with the default options and names the address behind each difference. `rebuild-gaps` does it for semmetree's own generated files.
 
 ## 16. Later
 

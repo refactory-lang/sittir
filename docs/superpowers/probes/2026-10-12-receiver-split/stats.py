@@ -1,4 +1,4 @@
-"""Parser and node-types facts for one generated package: python3 stats.py <label> <packages/<grammar>/.sittir/src>.
+"""Parser and node-types facts for one generated package: python3 stats.py <label> <packages/<grammar>/.smtree/src>.
 
 Prints one JSON row: the parser's defines, parser.c's size, the named node types, the rules, and the
 fields and children node-types.json gives the kinds the receiver split touches.

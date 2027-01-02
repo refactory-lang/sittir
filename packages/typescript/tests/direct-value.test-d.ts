@@ -1,10 +1,10 @@
 /**
  * Type-level pins for a default builder that takes its one slot's value directly.
  *
- * Compile-time only: `pnpm --filter @sittir/typescript type-check`.
+ * Compile-time only: `pnpm --filter @semmetree/typescript type-check`.
  */
 
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 import typescript from '../src/index.ts';
 import type * as T from '../src/types.ts';
 

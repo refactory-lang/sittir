@@ -1,4 +1,4 @@
-import type { LooseConfigOf, NumberBeside, Terminal } from '@sittir/types';
+import type { LooseConfigOf, NumberBeside, Terminal } from '@semmetree/types';
 import type { LeafScalarMap } from '../../packages/rust/src/types.ts';
 import { TSKindId } from '../../packages/rust/src/types.ts';
 

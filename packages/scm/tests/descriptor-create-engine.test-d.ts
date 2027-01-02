@@ -1,6 +1,6 @@
-import { createEngine } from '@sittir/common';
-import type { Engine } from '@sittir/types';
-import scm, { type ScmAPI } from '@sittir/scm';
+import { createEngine } from '@semmetree/common';
+import type { Engine } from '@semmetree/types';
+import scm, { type ScmAPI } from '@semmetree/scm';
 
 // The descriptor's createEngine takes exactly what createEngine(scm, …) takes.
 const viaDescriptor: Promise<Engine<ScmAPI>> = scm.createEngine();

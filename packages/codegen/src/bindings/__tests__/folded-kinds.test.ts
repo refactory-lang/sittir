@@ -1,8 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import type { NodeModelRecord } from '@sittir/model/node-model';
-import { NODE_MODEL_FILE } from '@sittir/model/grammars';
-import { findEntryForKindName } from '@sittir/model/symbol-table';
+import type { NodeModelRecord } from '@semmetree/model/node-model';
+import { NODE_MODEL_FILE } from '@semmetree/model/grammars';
+import { findEntryForKindName } from '@semmetree/model/symbol-table';
 import { EMPTY_VOCABULARY } from '../../__tests__/helpers/vocabulary.ts';
 import { readTestOf } from '../../emitters/overlays/portable/read-tests.ts';
 import { allGrammars, nodeModelPath } from '../../grammars.ts';

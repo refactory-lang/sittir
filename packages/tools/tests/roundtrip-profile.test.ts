@@ -1,6 +1,6 @@
 import { createRequire } from 'node:module';
 import { afterAll, expect, it, vi } from 'vitest';
-import type { NativeModuleLike } from '@sittir/common/engine';
+import type { NativeModuleLike } from '@semmetree/common/engine';
 import { measureRoundtrip, RoundtripProfile } from '../src/validate/roundtrip-profile.ts';
 import { validateReadRenderParse } from '../src/validate/read-render-parse.ts';
 import { validateFactoryStorage } from '../src/validate/factory-storage.ts';

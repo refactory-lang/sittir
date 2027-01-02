@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { runTriviaPlacement } from '@sittir/tools';
+import { runTriviaPlacement } from '@semmetree/tools';
 
 describe('tool trivia-placement', () => {
 	it("reports each extra's owner and position as the trivia table places it", async () => {

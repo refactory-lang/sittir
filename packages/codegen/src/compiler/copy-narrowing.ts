@@ -1,9 +1,9 @@
 import { isBlank, separatorFactsEqual } from '../dsl/rule-patterns.ts';
 import { structuralKey } from '../dsl/rule-attrs.ts';
 import { RuleWalker } from '../dsl/rule-walker.ts';
-import { guaranteesOne, isRepeatedMultiplicity, isSingle } from '@sittir/model/multiplicity';
-import { CHOICE, SEQ } from '@sittir/model/rule-types'; // @rule-type-consts
-import type { RenderRule } from '@sittir/model/rule';
+import { guaranteesOne, isRepeatedMultiplicity, isSingle } from '@semmetree/model/multiplicity';
+import { CHOICE, SEQ } from '@semmetree/model/rule-types'; // @rule-type-consts
+import type { RenderRule } from '@semmetree/model/rule';
 import { concreteKindsOf, deriveValuesForRule, type DeriveCtx, type NodeOrTerminal, type NodesCtx } from './model/node-map.ts';
 
 export type KindOf = (kind: string) => string;

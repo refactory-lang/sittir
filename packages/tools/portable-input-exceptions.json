@@ -32,6 +32,26 @@
 					"statement.import.from.names has no route that seats the text \"*\""
 				]
 			},
+			"python's private name `_` would be written `___`, which reads as another name": {
+				"declaration.member.method.class.private_name.name, a word": [
+					"portable build: declaration.member.method.class.private_name spells name \"___\", which ^__(?<name>.*[^_]_?)$ does not match"
+				],
+				"declaration.member.method.private_name.name, a word": [
+					"portable build: declaration.member.method.private_name spells name \"___\", which ^__(?<name>.*[^_]_?)$ does not match"
+				],
+				"declaration.member.method.static.private_name.name, a word": [
+					"portable build: declaration.member.method.static.private_name spells name \"___\", which ^__(?<name>.*[^_]_?)$ does not match"
+				],
+				"a structure's declaration.member.method.private_name.name, a word": [
+					"portable build: declaration.member.method.private_name spells name \"___\", which ^__(?<name>.*[^_]_?)$ does not match"
+				],
+				"a structure's declaration.member.method.static.private_name.name, a word": [
+					"portable build: declaration.member.method.static.private_name spells name \"___\", which ^__(?<name>.*[^_]_?)$ does not match"
+				],
+				"a structure's declaration.member.method.class.private_name.name, a word": [
+					"portable build: declaration.member.method.class.private_name spells name \"___\", which ^__(?<name>.*[^_]_?)$ does not match"
+				]
+			},
 			"a comment on a lone leaf: the leaf holds none until it is placed in a node": {
 				"identifier.simple, a read": [
 					"identifier holds no comments until it is placed: put it in a node first"
@@ -155,6 +175,10 @@
 					]
 				}
 			},
+			"onlyBuild": {}
+		},
+		"everyWord": {
+			"onlyType": {},
 			"onlyBuild": {}
 		},
 		"unread": [
@@ -363,6 +387,36 @@
 			},
 			"onlyBuild": {}
 		},
+		"everyWord": {
+			"onlyType": {
+				"a word that one place of a slot takes and another refuses: the types know the slot, and which place it is depends on the structure around it": {
+					"a structure's declaration.parameter.name, a word": [
+						"portable build: declaration.parameter's name \"self\" builds only in its holder's receiver slot"
+					],
+					"a structure's identifier.qualified.name, a word": [
+						"QualifiedIdentifier.name: 'super' is a reserved word"
+					]
+				},
+				"rust's `pub(self)` reads as `private` and `pub(crate)` as `public.internal`, so neither word is the path of a `restricted` declaration": {
+					"declaration.function.extern.public.restricted.path, a word": [
+						"portable build: declaration.function.extern.public.restricted with the stated path does not read as declaration.function.extern.public.restricted"
+					],
+					"declaration.function.public.restricted.path, a word": [
+						"portable build: declaration.function.public.restricted with the stated path does not read as declaration.function.public.restricted"
+					],
+					"declaration.member.method.extern.public.restricted.path, a word": [
+						"portable build: declaration.member.method.extern.public.restricted with the stated path does not read as declaration.member.method.extern.public.restricted"
+					],
+					"declaration.member.method.static.extern.public.restricted.path, a word": [
+						"portable build: declaration.member.method.static.extern.public.restricted with the stated path does not read as declaration.member.method.static.extern.public.restricted"
+					],
+					"a structure's declaration.function.public.restricted.path, a word": [
+						"portable build: declaration.function.public.restricted with the stated path does not read as declaration.function.public.restricted"
+					]
+				}
+			},
+			"onlyBuild": {}
+		},
 		"unread": [
 			"declaration.constant.private",
 			"declaration.constant.public",
@@ -543,6 +597,15 @@
 				],
 				"statement.export.module, left out": [
 					"statement.export.names takes no declaration.export.namespace"
+				]
+			},
+			"a word that one place of a slot takes and another refuses: the types know the slot, and which place it is depends on the structure around it": {
+				"a structure's identifier.qualified.qualifier, a word": [
+					"QualifiedIdentifier.qualifier: 'break' is a reserved word",
+					"TypeQueryMemberExpression.object: 'break' is a reserved word"
+				],
+				"a structure's identifier.qualified.name, a word": [
+					"QualifiedIdentifier.name: 'break' is a reserved word"
 				]
 			}
 		},
@@ -725,6 +788,134 @@
 			},
 			"onlyBuild": {}
 		},
+		"everyWord": {
+			"onlyType": {
+				"a word that one place of a slot takes and another refuses: the types know the slot, and which place it is depends on the structure around it": {
+					"a structure's identifier.qualified.qualifier, a word": [
+						"QualifiedIdentifier.qualifier: 'case' is a reserved word",
+						"QualifiedIdentifier.qualifier: 'catch' is a reserved word",
+						"QualifiedIdentifier.qualifier: 'class' is a reserved word",
+						"QualifiedIdentifier.qualifier: 'const' is a reserved word",
+						"QualifiedIdentifier.qualifier: 'continue' is a reserved word",
+						"QualifiedIdentifier.qualifier: 'debugger' is a reserved word",
+						"QualifiedIdentifier.qualifier: 'default' is a reserved word",
+						"QualifiedIdentifier.qualifier: 'delete' is a reserved word",
+						"QualifiedIdentifier.qualifier: 'do' is a reserved word",
+						"QualifiedIdentifier.qualifier: 'else' is a reserved word",
+						"QualifiedIdentifier.qualifier: 'enum' is a reserved word",
+						"QualifiedIdentifier.qualifier: 'export' is a reserved word",
+						"QualifiedIdentifier.qualifier: 'extends' is a reserved word",
+						"QualifiedIdentifier.qualifier: 'false' is a reserved word",
+						"QualifiedIdentifier.qualifier: 'finally' is a reserved word",
+						"QualifiedIdentifier.qualifier: 'for' is a reserved word",
+						"QualifiedIdentifier.qualifier: 'function' is a reserved word",
+						"QualifiedIdentifier.qualifier: 'if' is a reserved word",
+						"QualifiedIdentifier.qualifier: 'import' is a reserved word",
+						"QualifiedIdentifier.qualifier: 'in' is a reserved word",
+						"QualifiedIdentifier.qualifier: 'instanceof' is a reserved word",
+						"QualifiedIdentifier.qualifier: 'new' is a reserved word",
+						"QualifiedIdentifier.qualifier: 'null' is a reserved word",
+						"QualifiedIdentifier.qualifier: 'return' is a reserved word",
+						"QualifiedIdentifier.qualifier: 'super' is a reserved word",
+						"QualifiedIdentifier.qualifier: 'switch' is a reserved word",
+						"QualifiedIdentifier.qualifier: 'this' is a reserved word",
+						"QualifiedIdentifier.qualifier: 'throw' is a reserved word",
+						"QualifiedIdentifier.qualifier: 'true' is a reserved word",
+						"QualifiedIdentifier.qualifier: 'try' is a reserved word",
+						"QualifiedIdentifier.qualifier: 'typeof' is a reserved word",
+						"QualifiedIdentifier.qualifier: 'var' is a reserved word",
+						"QualifiedIdentifier.qualifier: 'void' is a reserved word",
+						"QualifiedIdentifier.qualifier: 'while' is a reserved word",
+						"QualifiedIdentifier.qualifier: 'with' is a reserved word",
+						"TypeQueryMemberExpression.object: 'case' is a reserved word",
+						"TypeQueryMemberExpression.object: 'catch' is a reserved word",
+						"TypeQueryMemberExpression.object: 'class' is a reserved word",
+						"TypeQueryMemberExpression.object: 'const' is a reserved word",
+						"TypeQueryMemberExpression.object: 'continue' is a reserved word",
+						"TypeQueryMemberExpression.object: 'debugger' is a reserved word",
+						"TypeQueryMemberExpression.object: 'default' is a reserved word",
+						"TypeQueryMemberExpression.object: 'delete' is a reserved word",
+						"TypeQueryMemberExpression.object: 'do' is a reserved word",
+						"TypeQueryMemberExpression.object: 'else' is a reserved word",
+						"TypeQueryMemberExpression.object: 'enum' is a reserved word",
+						"TypeQueryMemberExpression.object: 'export' is a reserved word",
+						"TypeQueryMemberExpression.object: 'extends' is a reserved word",
+						"TypeQueryMemberExpression.object: 'false' is a reserved word",
+						"TypeQueryMemberExpression.object: 'finally' is a reserved word",
+						"TypeQueryMemberExpression.object: 'for' is a reserved word",
+						"TypeQueryMemberExpression.object: 'function' is a reserved word",
+						"TypeQueryMemberExpression.object: 'if' is a reserved word",
+						"TypeQueryMemberExpression.object: 'import' is a reserved word",
+						"TypeQueryMemberExpression.object: 'in' is a reserved word",
+						"TypeQueryMemberExpression.object: 'instanceof' is a reserved word",
+						"TypeQueryMemberExpression.object: 'new' is a reserved word",
+						"TypeQueryMemberExpression.object: 'null' is a reserved word",
+						"TypeQueryMemberExpression.object: 'return' is a reserved word",
+						"TypeQueryMemberExpression.object: 'super' is a reserved word",
+						"TypeQueryMemberExpression.object: 'switch' is a reserved word",
+						"TypeQueryMemberExpression.object: 'throw' is a reserved word",
+						"TypeQueryMemberExpression.object: 'true' is a reserved word",
+						"TypeQueryMemberExpression.object: 'try' is a reserved word",
+						"TypeQueryMemberExpression.object: 'typeof' is a reserved word",
+						"TypeQueryMemberExpression.object: 'var' is a reserved word",
+						"TypeQueryMemberExpression.object: 'void' is a reserved word",
+						"TypeQueryMemberExpression.object: 'while' is a reserved word",
+						"TypeQueryMemberExpression.object: 'with' is a reserved word"
+					],
+					"a structure's declaration.parameter.name, a word": [
+						"portable build: declaration.parameter's name \"this\" builds only in its holder's receiver slot"
+					],
+					"a structure's declaration.parameter.private.name, a word": [
+						"portable build: declaration.parameter.private's name \"this\" builds only in its holder's receiver slot"
+					],
+					"a structure's identifier.qualified.name, a word": [
+						"QualifiedIdentifier.name: 'case' is a reserved word",
+						"QualifiedIdentifier.name: 'catch' is a reserved word",
+						"QualifiedIdentifier.name: 'class' is a reserved word",
+						"QualifiedIdentifier.name: 'const' is a reserved word",
+						"QualifiedIdentifier.name: 'continue' is a reserved word",
+						"QualifiedIdentifier.name: 'debugger' is a reserved word",
+						"QualifiedIdentifier.name: 'default' is a reserved word",
+						"QualifiedIdentifier.name: 'delete' is a reserved word",
+						"QualifiedIdentifier.name: 'do' is a reserved word",
+						"QualifiedIdentifier.name: 'else' is a reserved word",
+						"QualifiedIdentifier.name: 'enum' is a reserved word",
+						"QualifiedIdentifier.name: 'export' is a reserved word",
+						"QualifiedIdentifier.name: 'extends' is a reserved word",
+						"QualifiedIdentifier.name: 'false' is a reserved word",
+						"QualifiedIdentifier.name: 'finally' is a reserved word",
+						"QualifiedIdentifier.name: 'for' is a reserved word",
+						"QualifiedIdentifier.name: 'function' is a reserved word",
+						"QualifiedIdentifier.name: 'if' is a reserved word",
+						"QualifiedIdentifier.name: 'import' is a reserved word",
+						"QualifiedIdentifier.name: 'in' is a reserved word",
+						"QualifiedIdentifier.name: 'instanceof' is a reserved word",
+						"QualifiedIdentifier.name: 'new' is a reserved word",
+						"QualifiedIdentifier.name: 'null' is a reserved word",
+						"QualifiedIdentifier.name: 'return' is a reserved word",
+						"QualifiedIdentifier.name: 'super' is a reserved word",
+						"QualifiedIdentifier.name: 'switch' is a reserved word",
+						"QualifiedIdentifier.name: 'this' is a reserved word",
+						"QualifiedIdentifier.name: 'throw' is a reserved word",
+						"QualifiedIdentifier.name: 'true' is a reserved word",
+						"QualifiedIdentifier.name: 'try' is a reserved word",
+						"QualifiedIdentifier.name: 'typeof' is a reserved word",
+						"QualifiedIdentifier.name: 'var' is a reserved word",
+						"QualifiedIdentifier.name: 'void' is a reserved word",
+						"QualifiedIdentifier.name: 'while' is a reserved word",
+						"QualifiedIdentifier.name: 'with' is a reserved word"
+					],
+					"a structure's type.predicate.parameter, a word": [
+						"Asserts.content: 'void' is a reserved word"
+					],
+					"a structure's expression.instantiation.function, a word": [
+						"TypeQueryInstantiationExpression.function: 'super' is a reserved word",
+						"TypeQueryInstantiationExpression.function: 'this' is a reserved word"
+					]
+				}
+			},
+			"onlyBuild": {}
+		},
 		"unread": [
 			"clause.case.label.default",
 			"clause.extends",
@@ -884,11 +1075,6 @@
 				],
 				"literal.string.escape.$value, only a string": [
 					"escape_sequence_unicode_fixed.content: text does not match pattern: a"
-				]
-			},
-			"java's `this(…)` and `super(…)` build only as the first statement of a constructor, and the path's own function builds a method call": {
-				"expression.call, a read": [
-					"expression.call has no slot typeArguments"
 				]
 			},
 			"java's lambda takes its one parameter without a list only where it is a bare name": {
@@ -1088,6 +1274,30 @@
 					],
 					"expression.update.increment.argument, expression.switch": [
 						"expression.update.increment.argument takes no expression.switch"
+					]
+				}
+			},
+			"onlyBuild": {}
+		},
+		"everyWord": {
+			"onlyType": {
+				"a word that one place of a slot takes and another refuses: the types know the slot, and which place it is depends on the structure around it": {
+					"a structure's expression.member.property, a word": [
+						"MethodInvocationMember.property: 'super' is a reserved word",
+						"MethodInvocationMember.property: 'this' is a reserved word",
+						"QualifiedThis.object: 'this' is a reserved word",
+						"portable build: expression.member's property \"super\" builds only in its holder's callee or object slot",
+						"portable build: expression.member's property \"this\" builds only in its holder's alternative or argument or arguments or body or callee or condition or consequence or count or defaultValue or elements or expression or guard or index or iterable or labels or left or length or lengths or message or object or operand or right or value slot"
+					],
+					"a structure's expression.call.callee, a word": [
+						"MethodInvocation.callee: 'super' is a reserved word",
+						"MethodInvocation.callee: 'this' is a reserved word"
+					],
+					"a structure's declaration.member.method.signature.returnType, a word": [
+						"identifier: 'void' is a reserved word"
+					],
+					"a structure's expression.member.object, a word": [
+						"QualifiedSuperConstructor.object: 'super' is a reserved word"
 					]
 				}
 			},
@@ -1576,6 +1786,10 @@
 					]
 				}
 			},
+			"onlyBuild": {}
+		},
+		"everyWord": {
+			"onlyType": {},
 			"onlyBuild": {}
 		},
 		"unread": [
@@ -2301,6 +2515,55 @@
 					],
 					"statement.try.statements, expression.parenthesized": [
 						"expression.parenthesized.expression has no route that seats the text \"a\""
+					]
+				}
+			},
+			"onlyBuild": {}
+		},
+		"everyWord": {
+			"onlyType": {
+				"a word that one place of a slot takes and another refuses: the types know the slot, and which place it is depends on the structure around it": {
+					"a structure's expression.parenthesized.expression, a word": [
+						"identifier: 'base' is a reserved word"
+					],
+					"expression.parenthesized.expression, a word": [
+						"identifier: 'base' is a reserved word"
+					],
+					"a structure's expression.call.construct.callee, a word": [
+						"identifier: 'bool' is a reserved word",
+						"identifier: 'byte' is a reserved word",
+						"identifier: 'char' is a reserved word",
+						"identifier: 'decimal' is a reserved word",
+						"identifier: 'double' is a reserved word",
+						"identifier: 'float' is a reserved word",
+						"identifier: 'int' is a reserved word",
+						"identifier: 'long' is a reserved word",
+						"identifier: 'object' is a reserved word",
+						"identifier: 'sbyte' is a reserved word",
+						"identifier: 'short' is a reserved word",
+						"identifier: 'string' is a reserved word",
+						"identifier: 'uint' is a reserved word",
+						"identifier: 'ulong' is a reserved word",
+						"identifier: 'ushort' is a reserved word",
+						"identifier: 'void' is a reserved word"
+					],
+					"a structure's expression.member.object, a word": [
+						"ConditionalAccessExpressionMember.object: 'bool' is a reserved word",
+						"ConditionalAccessExpressionMember.object: 'byte' is a reserved word",
+						"ConditionalAccessExpressionMember.object: 'char' is a reserved word",
+						"ConditionalAccessExpressionMember.object: 'decimal' is a reserved word",
+						"ConditionalAccessExpressionMember.object: 'double' is a reserved word",
+						"ConditionalAccessExpressionMember.object: 'float' is a reserved word",
+						"ConditionalAccessExpressionMember.object: 'int' is a reserved word",
+						"ConditionalAccessExpressionMember.object: 'long' is a reserved word",
+						"ConditionalAccessExpressionMember.object: 'object' is a reserved word",
+						"ConditionalAccessExpressionMember.object: 'sbyte' is a reserved word",
+						"ConditionalAccessExpressionMember.object: 'short' is a reserved word",
+						"ConditionalAccessExpressionMember.object: 'string' is a reserved word",
+						"ConditionalAccessExpressionMember.object: 'uint' is a reserved word",
+						"ConditionalAccessExpressionMember.object: 'ulong' is a reserved word",
+						"ConditionalAccessExpressionMember.object: 'ushort' is a reserved word",
+						"ConditionalAccessExpressionMember.object: 'void' is a reserved word"
 					]
 				}
 			},

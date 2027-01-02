@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
-import { Arena } from '@sittir/common/engine';
+import { createEngine } from '@semmetree/common';
+import { Arena } from '@semmetree/common/engine';
 import { sidesOf, unitSidesOf } from '../../common/src/node-data.ts';
 import typescript from '../src/index.ts';
 

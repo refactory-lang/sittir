@@ -1,8 +1,8 @@
 // Generated from bindings.scm and the vocabulary by `pnpm exec tsx packages/cli/src/cli.ts tool bindings-inventory --write`. Do not edit.
 /// <reference path="../codegen/src/dsl/authoring-globals.d.ts" />
-import sittir from './grammar.sittir.ts';
+import semmetree from './grammar.smtree.ts';
 import { enrich, field, wire } from '../codegen/src/dsl/dsl-authoring.ts';
-export const hash = '939c7d03c537f7152bb3515203facd8b10c6c403aa01de7035ac29c883c3f025';
+export const hash = 'd37af2f24b6c7242011da2cdfb2f938d0116365aaf7507191b7c3a5ebd7d90c4';
 
 export const renames = {
 	source_file: 'file',
@@ -70,27 +70,27 @@ export const renames = {
 };
 
 export default grammar(
-	enrich(sittir),
+	enrich(semmetree),
 	wire({
 		generated: true,
 		edits: {
 			break_statement: { '1/0': field('label') },
 			call_expression_allocation: { '0': field('callee') },
-			call_expression_call: { '0': field('callee') },
+			call_expression_call: { '0/0': field('callee') },
 			continue_statement: { '1/0': field('label') },
 			dec_statement: { '0': field('argument') },
 			defer_statement: { '1': field('call') },
 			expression_switch_statement: { '4': field('cases') },
-			func_literal: { '2': field('results') },
-			function_declaration: { '4': field('results') },
+			func_literal: { '0/2': field('results') },
+			function_declaration: { '0/4': field('results') },
 			function_type: { '2': field('results') },
 			go_statement: { '1': field('call') },
 			goto_statement: { '1': field('label') },
-			import_spec: { '1': field('module') },
-			inc_statement: { '0': field('argument') },
+			import_spec: { '0/1': field('module') },
+			inc_statement: { '0/0': field('argument') },
 			index_expression: { '0': field('object') },
 			labeled_statement: { '2': field('body') },
-			method_declaration: { '5': field('results') },
+			method_declaration: { '0/5': field('results') },
 			method_elem: { '2': field('results') },
 			qualified_type: { '0': field('qualifier') },
 			select_statement: { '2': field('cases') },
@@ -104,8 +104,8 @@ export default grammar(
 			type_conversion_expression: { '2': field('expression') },
 			type_elem_union: { '0': field('types'), '1/0/1': field('types') },
 			type_instantiation_expression: { '0': field('function') },
-			type_parameter_declaration: { '1': field('bounds') },
-			type_switch_statement: { '3': field('cases') },
+			type_parameter_declaration: { '0/1': field('bounds') },
+			type_switch_statement: { '0/3': field('cases') },
 			unary_expression: { '1': field('argument') }
 		}
 	})

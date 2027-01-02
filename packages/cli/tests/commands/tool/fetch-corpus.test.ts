@@ -1,11 +1,11 @@
 import { describe, it, expect, vi } from 'vitest';
 import { Command } from 'commander';
 
-vi.mock('@sittir/tools', () => ({
+vi.mock('@semmetree/tools', () => ({
 	fetchUpstreamCorpus: vi.fn().mockResolvedValue({ files: [], repository: 'r', ref: 'v', commit: 'c' })
 }));
 import { fetchCorpus } from '../../../src/commands/tool/fetch-corpus.ts';
-import { fetchUpstreamCorpus } from '@sittir/tools';
+import { fetchUpstreamCorpus } from '@semmetree/tools';
 
 function program(): Command {
 	const root = new Command().exitOverride().configureOutput({ writeErr: () => {}, writeOut: () => {} });

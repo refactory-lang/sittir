@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { PortableSlotRoute } from '@sittir/model/portable-table';
+import type { PortableSlotRoute } from '@semmetree/model/portable-table';
 import { bootstrapDir, isBootstrapped } from '../../../bootstrap/bootstrap.ts';
 import { projectThroughPin, readArm } from './support.ts';
 

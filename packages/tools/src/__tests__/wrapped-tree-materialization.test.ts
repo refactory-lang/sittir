@@ -1,6 +1,6 @@
 import { afterAll, describe, expect, it } from 'vitest';
 import { verifyManifestForGrammar } from '../../../codegen/src/scripts/generated-manifest.ts';
-import { isNode, TREE, treeTokenOf } from '@sittir/common/utils';
+import { isNode, TREE, treeTokenOf } from '@semmetree/common/utils';
 import {
 	buildReadHandle,
 	loadSlotAccessorOf,
@@ -174,7 +174,7 @@ describe('wrapped tree materialization', () => {
 			// not throw. The ASI-derived automatic_semicolon legitimately
 			// remains present in the materialized (wrap-layer) data — it's
 			// needed for round-trip fidelity — so its absence there isn't
-			// something to assert; `renderAs` (grammar.sittir.ts) only
+			// something to assert; `renderAs` (grammar.smtree.ts) only
 			// affects RENDER output, not this structural layer.
 			expect(() => exported.declaration()).not.toThrow();
 

@@ -26,11 +26,11 @@ import type {
 	AttributeItem,
 	DeclarationList,
 	ExpressionStatement,
-	Identifier,
+	Metavariable,
 	TypeParameter
 } from '../src/index.ts';
 import type { buildParametersElements } from '../src/factories/raw.ts';
-import type { Admit, DirectValue } from '@sittir/types';
+import type { Admit, DirectValue } from '@semmetree/types';
 
 type Equals<A, B> = (<T>() => T extends A ? 1 : 2) extends <T>() => T extends B ? 1 : 2 ? true : false;
 
@@ -98,7 +98,7 @@ describe('rust NamespaceMap access-path convergence', () => {
 		// leaf — a free-text leaf, where the parameter IS the raw text and the
 		// two genuinely coincide. Pinned so that stays a DECISION rather than
 		// drifting back into the missing-widening it looks identical to.
-		expectTrue<Equals<Identifier.BuildArgs, Identifier.LooseArgs>>();
+		expectTrue<Equals<Metavariable.BuildArgs, Metavariable.LooseArgs>>();
 	});
 
 	it('BuildArgs stays a MUTABLE tuple whose element is Config', () => {

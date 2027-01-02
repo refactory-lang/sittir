@@ -1,11 +1,11 @@
 import { tokenBodyKey, tokenBodyOwners } from '../../../dsl/rule-transforms.ts';
-import type { GrammarJson, GrammarRule } from '@sittir/model/grammar-json';
+import type { GrammarJson, GrammarRule } from '@semmetree/model/grammar-json';
 import type { ExternalRole } from '../../../types/ir.ts';
-import type { Rule } from '@sittir/model/rule';
-import type { SeamRole } from '@sittir/model/spacing';
+import type { Rule } from '@semmetree/model/rule';
+import type { SeamRole } from '@semmetree/model/spacing';
 import { matchesWordShape, ruleToRegexSource, wordCharClass } from '../../../util/word-matcher.ts';
 import { acceptsSomeStartingWith, dfaAccepts, longestAcceptedPrefix, patternDfa, shortestEndings, shortestPrintableAccepted } from '../pattern-automaton.ts';
-import type { CharSet, PatternDfa } from '@sittir/model/pattern-automaton';
+import type { CharSet, PatternDfa } from '@semmetree/model/pattern-automaton';
 import { SEAM_SPACE } from './oracle.ts';
 import { END_SYMBOL, type ParserTables } from './parser-tables.ts';
 
@@ -215,7 +215,9 @@ export class GrammarView {
 		let ids = this.literalIdsCache.get(text);
 		if (ids === undefined) {
 			const { tables } = this;
-			const candidates = (tables.idsByName.get(text) ?? []).filter((id) => tables.named[id] === 0);
+			const spelled = (tables.idsByName.get(text) ?? []).filter((id) => tables.named[id] === 0);
+			const literal = spelled.filter((id) => this.tokenRules.get(id)?.type !== 'SYMBOL');
+			const candidates = literal.length > 0 ? literal : spelled;
 			const moving = candidates.filter((id) => tables.moves[id] === 1);
 			ids = moving.length > 0 ? moving : candidates.slice(0, 1);
 			this.literalIdsCache.set(text, ids);
@@ -234,6 +236,10 @@ export class GrammarView {
 			this.namedIdsCache.set(name, ids);
 		}
 		return ids;
+	}
+
+	tokenIdsOf(name: string): readonly number[] {
+		return [...new Set([...this.namedIds(name), ...(this.tokenIdsByRule.get(name) ?? []).filter((id) => this.tables.moves[id] === 1)])];
 	}
 
 	isLexical(name: string): boolean {

@@ -2,7 +2,7 @@
  * The identity registry's retained heap per wrapper, runnable unchanged at either commit, with
  * `measure-heap.mts`'s method: one warm-up, then the median of 5, double gc around each.
  *
- *   cd <checkout> && SITTIR_ROOT=$PWD pnpm exec tsx --expose-gc <this file> <grammar> <source file>
+ *   cd <checkout> && SMTREE_ROOT=$PWD pnpm exec tsx --expose-gc <this file> <grammar> <source file>
  *
  * Populations, each over a whole-tree read:
  *   root alone     the root held, nothing touched
@@ -15,8 +15,8 @@
  */
 import { readFileSync } from 'node:fs';
 
-const REPO = process.env.SITTIR_ROOT ?? process.cwd();
-const [grammar = 'rust', sourcePath = `${REPO}/rust/crates/sittir-core/src/engine.rs`] = process.argv.slice(2);
+const REPO = process.env.SMTREE_ROOT ?? process.cwd();
+const [grammar = 'rust', sourcePath = `${REPO}/rust/crates/semmetree-core/src/engine.rs`] = process.argv.slice(2);
 process.env.NODE_ENV ??= 'production';
 const WHOLE_TREE = { deep: true, depth: Infinity };
 const gc = (globalThis as { gc?: () => void }).gc;

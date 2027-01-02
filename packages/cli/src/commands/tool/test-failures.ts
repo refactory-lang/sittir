@@ -10,7 +10,7 @@ export const testFailures: CommandModule = {
 			.option('--examples <n>', 'Examples shown per group', (value) => Number.parseInt(value, 10), 3)
 			.option('--against <path>', 'Older vitest JSON report: list new, fixed and unchanged failures by test name')
 			.action(async (opts: { report?: string; json?: boolean; examples: number; against?: string }) => {
-				const { testFailures: runTestFailures } = await import('@sittir/tools');
+				const { testFailures: runTestFailures } = await import('@semmetree/tools');
 				const code = await runTestFailures({
 					report: opts.report,
 					json: opts.json ?? false,

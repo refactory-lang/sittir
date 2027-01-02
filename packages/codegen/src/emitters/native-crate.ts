@@ -1,11 +1,11 @@
 import { asciiJson } from '../util/generated-source.ts';
 import { grammarDisplayName } from '../grammars.ts';
-import { BUN_ENGINES, NATIVE_NAPI_CONFIG, NATIVE_TARGETS, NODE_ENGINES, nativeBinaryName, nativePlatformPackage, type GrammarName } from '@sittir/model/grammars';
-import { NATIVE_PROFILE_FLAGS, type NativeProfile } from '@sittir/model/native-binary-freshness';
+import { BUN_ENGINES, NATIVE_NAPI_CONFIG, NATIVE_TARGETS, NODE_ENGINES, nativeBinaryName, nativePlatformPackage, type GrammarName } from '@semmetree/model/grammars';
+import { NATIVE_PROFILE_FLAGS, type NativeProfile } from '@semmetree/model/native-binary-freshness';
 import type { NativeCrateEmitInput } from './inputs/native-modules.ts';
 import { TRIVIA_NODE } from './render-module.ts';
 
-export const NATIVE_RENDER_NODE_ABI = 28;
+export const NATIVE_RENDER_NODE_ABI = 29;
 
 export interface NativeCrateFile {
 	readonly path: string;
@@ -31,25 +31,25 @@ export function nativeCrateFiles(name: GrammarName, parserName: string = name): 
 		{
 			path: 'Cargo.toml',
 			contents: `[package]
-name = "sittir-${v.name}"
+name = "semmetree-${v.name}"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
 repository.workspace = true
-description = "napi-rs binding for the sittir Rust engine, ${v.Name} grammar."
+description = "napi-rs binding for the semmetree Rust engine, ${v.Name} grammar."
 
 [lib]
 crate-type = ["cdylib", "rlib"]
 
 [features]
 default = ["napi-bindings"]
-napi-bindings = ["dep:napi", "dep:napi-derive", "sittir-core/napi-bindings"]
-arena = ["sittir-core/arena"]
+napi-bindings = ["dep:napi", "dep:napi-derive", "semmetree-core/napi-bindings"]
+arena = ["semmetree-core/arena"]
 
 [dependencies]
-sittir-core = { path = "../sittir-core" }
-sittir-engine = { workspace = true }
+semmetree-core = { path = "../semmetree-core" }
+semmetree-engine = { workspace = true }
 napi = { workspace = true, features = ["serde-json"], optional = true }
 napi-derive = { workspace = true, optional = true }
 serde = { workspace = true }
@@ -67,17 +67,17 @@ workspace = true
 		{
 			path: 'package.json',
 			contents: json({
-				name: `sittir-${v.name}`,
+				name: `semmetree-${v.name}`,
 				private: true,
-				description: `Grammar-local Rust / napi-rs engine for @sittir/${v.name}.`,
-				keywords: ['n-api', 'napi', 'native', v.name, 'sittir', 'tree-sitter'].sort(),
+				description: `Grammar-local Rust / napi-rs engine for @semmetree/${v.name}.`,
+				keywords: ['n-api', 'napi', 'native', v.name, 'semmetree', 'tree-sitter'].sort(),
 				homepage: 'https://github.com/refactory-lang/sittir#readme',
 				license: 'MIT',
 				author: 'Pradeep Mouli',
 				repository: {
 					type: 'git',
 					url: 'https://github.com/refactory-lang/sittir.git',
-					directory: `rust/crates/sittir-${v.name}`
+					directory: `rust/crates/semmetree-${v.name}`
 				},
 				scripts: {
 					build: buildNative(v.name, 'release'),

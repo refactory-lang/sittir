@@ -26,7 +26,7 @@
  *                         `runTemplateEmitter`).
  *
  * With `--no-overrides`, evaluates the base tree-sitter grammar.js
- * directly (skipping `grammar.sittir.ts`). Useful for seeing what
+ * directly (skipping `grammar.smtree.ts`). Useful for seeing what
  * enrich vs overrides are each contributing.
  *
  * ## Why
@@ -44,8 +44,8 @@
  */
 
 import { load } from '../codegen-surface.ts';
-import { REPO_ROOT } from '@sittir/codegen/grammars';
-import { NO_JOINS } from '@sittir/model/join-seams';
+import { REPO_ROOT } from '@semmetree/codegen/grammars';
+import { NO_JOINS } from '@semmetree/model/join-seams';
 
 export interface ProbeStagesOptions {
 	grammar: string;

@@ -27,7 +27,7 @@ See [AGENTS.md § Wave-style decomposition before commits](../../AGENTS.md).
  */
 ```
 
-One wasm binding per web-tree-sitter instance, shared by every loader. `Parser.init()` is not safe to call concurrently: its binding check runs before its await, so two first calls in flight build two bindings, and the second replaces the module-global one that `Language.load` and `setLanguage` use. A Language loaded between the two then reads as ABI version 0. The init promise is therefore stored once, synchronously, on the `Parser` class under `Symbol.for('sittir.web-tree-sitter.init')`, and every caller awaits that one promise. Keying on the class rather than this module's scope keeps the rule when two copies of this module share one web-tree-sitter instance (tools reaches it through the dynamic codegen surface, `generated-metadata` imports it statically), and the slot dies with the instance.
+One wasm binding per web-tree-sitter instance, shared by every loader. `Parser.init()` is not safe to call concurrently: its binding check runs before its await, so two first calls in flight build two bindings, and the second replaces the module-global one that `Language.load` and `setLanguage` use. A Language loaded between the two then reads as ABI version 0. The init promise is therefore stored once, synchronously, on the `Parser` class under `Symbol.for('semmetree.web-tree-sitter.init')`, and every caller awaits that one promise. Keying on the class rather than this module's scope keeps the rule when two copies of this module share one web-tree-sitter instance (tools reaches it through the dynamic codegen surface, `generated-metadata` imports it statically), and the slot dies with the instance.
 
 ### `packages/codegen/src/engine-loader.ts::errorNodesOf`
 
@@ -65,9 +65,9 @@ The write is content-aware: it is skipped when the file already holds identical 
 
 ```text
 /**
- * Run 'tree-sitter generate' in a grammar package's .sittir/ directory
- * (`sittirDirOf`) — produces grammar.json + node-types.json from the
- * grammar entry that .sittir/grammar.js re-exports. The directory comes from the package, never from
+ * Run 'tree-sitter generate' in a grammar package's .smtree/ directory
+ * (`semmetreeDirOf`) — produces grammar.json + node-types.json from the
+ * grammar entry that .smtree/grammar.js re-exports. The directory comes from the package, never from
  * the working directory, and the CLI is codegen's own tree-sitter-cli, so a
  * package outside the repo needs no CLI of its own.
  */
@@ -91,7 +91,7 @@ It first refuses a `node` or `bun` on `PATH` below its floor (`transpile/tree-si
 ### `packages/codegen/src/run-codegen.ts::runGrammarDiagnosticsPreflight`
 
 Compiles the grammar through the gate (`compile.ts::compileGrammar`) and persists every record the gate saw to
-`.sittir/grammar-diagnostics.json`, whether or not it passed (`gatedCompilation`). Records the gate lets through are printed as
+`.smtree/grammar-diagnostics.json`, whether or not it passed (`gatedCompilation`). Records the gate lets through are printed as
 non-fatal output by `writeDiagnostics`: info on stdout, every other severity on stderr. A blocked compile throws in a non-interactive run. In an interactive run a confirmation adds
 the blocked codes to the allow set and compiles again, until the compile passes or the user declines; the
 returned `PreflightOutcome` carries the allow set and the passing compilation for `generate()` to reuse.
@@ -117,7 +117,7 @@ prompt. The injected list is written nowhere, so a test that gates an arbitrary 
 ```text
 // Non-blocking (and allow-listed) diagnostics are always surfaced as
 // visible, non-fatal output so every collected grammar condition prints
-// during `sittir gen`/regen, even when none are blocking.
+// during `semmetree gen`/regen, even when none are blocking.
 ```
 
 #### body
@@ -132,7 +132,7 @@ prompt. The injected list is written nowhere, so a test that gates an arbitrary 
 // is a test-only seam (`cli-grammar-diagnostics.test.ts` injects diagnostics
 // for an arbitrary/fake grammar to exercise the gate's allow-list/confirm
 // logic in isolation, bypassing real grammar loading) — writing through to
-// the tracked `packages/<grammar>/.sittir/grammar-diagnostics.json` in that
+// the tracked `packages/<grammar>/.smtree/grammar-diagnostics.json` in that
 // case would contaminate the real artifact with test fixtures. Keep the
 // injection seam side-effect-free.
 ```
@@ -205,7 +205,7 @@ prompt. The injected list is written nowhere, so a test that gates an arbitrary 
 ```text
 // Surface slot-grouping diagnostics from the normalize phase. These are
 // non-blocking propose-promotion suggestions; printing them here (after
-// generate()) ensures they appear during `sittir gen --all` even when
+// generate()) ensures they appear during `semmetree gen --all` even when
 // the preflight and generate() pipelines are separate.
 ```
 
@@ -300,7 +300,7 @@ prompt. The injected list is written nowhere, so a test that gates an arbitrary 
 #### body
 
 ```text
-// Write suggested overrides log next to grammar.sittir.ts at the
+// Write suggested overrides log next to grammar.smtree.ts at the
 // package root. This is a documentation file — not runnable. `undefined`
 // means the emitter has nothing to suggest (emission disabled or empty
 // result) — skip the write, and remove any stale file left by a prior
@@ -332,7 +332,7 @@ prompt. The injected list is written nowhere, so a test that gates an arbitrary 
 ```text
 // Collected diagnostic: kinds whose CHOICE slot has no grammar field name.
 // A naked choice falls back to an unresolvable `content` slot; the author must
-// give it an explicit `field('<name>', ...)` in `packages/<lang>/grammar.sittir.ts`.
+// give it an explicit `field('<name>', ...)` in `packages/<lang>/grammar.smtree.ts`.
 ```
 
 #### body
@@ -405,11 +405,11 @@ prompt. The injected list is written nowhere, so a test that gates an arbitrary 
 
 ```text
 // Auto-chain: with --all, by default run transpile + tree-sitter generate
-// + compile-parser BEFORE sittir codegen. This produces fresh
-// .sittir/grammar.js, .sittir/src/{grammar,node-types}.json, AND a
-// fresh .sittir/parser.wasm — sittir codegen then reads those to emit
+// + compile-parser BEFORE semmetree codegen. This produces fresh
+// .smtree/grammar.js, .smtree/src/{grammar,node-types}.json, AND a
+// fresh .smtree/parser.wasm — semmetree codegen then reads those to emit
 // packages/<grammar>/src/*. Opt out with --skip-ts-chain if you only
-// want the sittir codegen phase (e.g., rapid iteration when the upstream
+// want the semmetree codegen phase (e.g., rapid iteration when the upstream
 // grammar hasn't changed).
 //
 // parser.wasm MUST be rebuilt alongside grammar.js / node-types.json —
@@ -435,7 +435,7 @@ It takes the grammar's source fingerprint (`sourceFingerprint`) before the trans
 ### `packages/codegen/src/run-codegen.ts::withInternalCodegenRun`
 
 ```text
-Sets `SITTIR_INTERNAL_CODEGEN_RUN=1` for the duration of `fn`, restoring (or
+Sets `SMTREE_INTERNAL_CODEGEN_RUN=1` for the duration of `fn`, restoring (or
 deleting) the prior value in `finally` — reentrant, so a call nested inside
 another (`runFullRegen` calling `runCodegen`) restores the outer call's
 value rather than clearing the flag out from under it.
@@ -510,24 +510,24 @@ The source fingerprint it records against (`sourceFingerprint`) defaults to the 
 
 ### `packages/codegen/src/run-codegen.ts::compileParsers`
 
-The regen's wasm step: sittir's `parser.wasm` from the sources `generate` just wrote, then the upstream judge (`ensureUpstreamWasm`), which is rebuilt only when the upstream grammar changed.
+The regen's wasm step: semmetree's `parser.wasm` from the sources `generate` just wrote, then the upstream judge (`ensureUpstreamWasm`), which is rebuilt only when the upstream grammar changed.
 
 ### `packages/codegen/src/run-codegen.ts::compileParser`
 
 ```text
-/** Compile override grammar to .sittir/parser.wasm (standalone step). */
+/** Compile override grammar to .smtree/parser.wasm (standalone step). */
 ```
 
 ### `packages/codegen/src/run-codegen.ts::transpile`
 
 ```text
-/** Transpile grammar.sittir.ts to .sittir/grammar.js (standalone step). */
+/** Transpile grammar.smtree.ts to .smtree/grammar.js (standalone step). */
 ```
 
 ### `packages/codegen/src/run-codegen.ts::tsGenerate`
 
 ```text
-/** Transpile, then run 'tree-sitter generate' in .sittir/ (standalone step). */
+/** Transpile, then run 'tree-sitter generate' in .smtree/ (standalone step). */
 ```
 
 ### `packages/codegen/src/run-codegen.ts::skipTsChain`
@@ -641,7 +641,7 @@ The allow set a preflight ends with, and the compilation that passed the gate wi
 
 ### `packages/codegen/src/run-codegen.ts::gatedCompilation`
 
-One gated compile for the preflight, with the generated top layer's fixpoint checked (`compiler/compile.ts::compileGrammar`'s `checkGeneratedLayers`), so every regeneration checks the layer it compiles: the compilation when it passes, or the blocked records and every record the gate saw when it throws `GrammarDiagnosticError`. Writes `grammar-diagnostics.json` into the package's `.sittir/` either way.
+One gated compile for the preflight, with the generated top layer's fixpoint checked (`compiler/compile.ts::compileGrammar`'s `checkGeneratedLayers`), so every regeneration checks the layer it compiles: the compilation when it passes, or the blocked records and every record the gate saw when it throws `GrammarDiagnosticError`. Writes `grammar-diagnostics.json` into the package's `.smtree/` either way.
 
 ### `packages/codegen/src/run-codegen.ts::writePortableMap`
 
@@ -649,17 +649,17 @@ Writes the grammar map into the package's `src` and the map's fit assertion to `
 
 ### `packages/codegen/src/run-codegen.ts::portableBuildTypeDiagnostics`
 
-Type-checks a grammar's written portable build module with tsrs, through its own tsconfig in `.sittir` (`PORTABLE_BUILD_TSCONFIG`, which includes only the module), and returns one `portable-emit-type` warning per error in the module, by line. Errors in the files it imports are left to the workspace type-check. Generation writes these rows beside the emitter's own into `grammar-diagnostics.json`, after the module is on disk.
+Type-checks a grammar's written portable build module with tsrs, through its own tsconfig in `.smtree` (`PORTABLE_BUILD_TSCONFIG`, which includes only the module), and returns one `portable-emit-type` warning per error in the module, by line. Errors in the files it imports are left to the workspace type-check. Generation writes these rows beside the emitter's own into `grammar-diagnostics.json`, after the module is on disk.
 
 ### `packages/codegen/src/run-codegen.ts::PORTABLE_BUILD_TSCONFIG`
 
-The tsconfig in a grammar's `.sittir` directory that type-checks only its portable build module (`portableBuildTypeDiagnostics`). Generation writes it and removes it when the grammar emits no build module.
+The tsconfig in a grammar's `.smtree` directory that type-checks only its portable build module (`portableBuildTypeDiagnostics`). Generation writes it and removes it when the grammar emits no build module.
 
 ### `packages/codegen/src/index.ts::module`
 
 ```text
 /**
- * @sittir/codegen — public surface.
+ * @semmetree/codegen — public surface.
  *
  * The five-phase pipeline (evaluate → link → normalize → assemble → emit)
  * is exposed as `generate`.
@@ -668,7 +668,7 @@ The tsconfig in a grammar's `.sittir` directory that type-checks only its portab
 
 ### `packages/codegen/src/grammars.ts::module`
 
-The grammar registry. The set of grammars is discovered from disk — every `packages/<name>/` holding a `grammar.sittir.ts` is a grammar — so adding a grammar package is the whole registration; no list of grammar names exists anywhere else. Package, crate and upstream locations are derived from the name here and nowhere else.
+The grammar registry. The set of grammars is discovered from disk — every `packages/<name>/` holding a `grammar.smtree.ts` is a grammar — so adding a grammar package is the whole registration; no list of grammar names exists anywhere else. Package, crate and upstream locations are derived from the name here and nowhere else.
 
 ### `packages/codegen/src/grammars.ts::grammarPackages`
 
@@ -680,7 +680,7 @@ Every grammar on disk. The set a user-supplied grammar name is checked against (
 
 ### `packages/codegen/src/grammars.ts::stableGrammars`
 
-The grammars whose `package.json` sets `"sittir": { "stable": true }` — the default set wherever a command runs "every grammar": `validate counts`, censuses, benches, baseline ratchets and the per-grammar test sweeps. A newly bootstrapped grammar is generatable and validatable by name but stays out of the default gates until it is marked stable.
+The grammars whose `package.json` sets `"semmetree": { "stable": true }` — the default set wherever a command runs "every grammar": `validate counts`, censuses, benches, baseline ratchets and the per-grammar test sweeps. A newly bootstrapped grammar is generatable and validatable by name but stays out of the default gates until it is marked stable.
 
 ### `packages/codegen/src/grammars.ts::isStableGrammar`
 
@@ -688,7 +688,7 @@ Whether a grammar package on disk is marked stable (`stableGrammars`). A name wi
 
 ### `packages/codegen/src/grammars.ts::UPSTREAM_GENERATION_CONFLICTS`
 
-The conflict pairs an upstream grammar needs declared for tree-sitter to generate it at all, by grammar name. The upstream judge's staged grammar adds them to the unmodified upstream rules; the grammar sittir builds does not declare them, because it resolves the construct differently. Typescript lists the two its `using` syntax needs under the pinned javascript.
+The conflict pairs an upstream grammar needs declared for tree-sitter to generate it at all, by grammar name. The upstream judge's staged grammar adds them to the unmodified upstream rules; the grammar semmetree builds does not declare them, because it resolves the construct differently. Typescript lists the two its `using` syntax needs under the pinned javascript.
 ### `packages/codegen/src/grammars.ts::grammarRequire`
 
 `packageRequire` for the grammar's own package directory.
@@ -700,27 +700,31 @@ A `require` rooted at a grammar package, so the upstream grammar resolves throug
 ### `packages/codegen/src/grammars.ts::grammarPackage`
 
 The one resolver of a grammar package: its name, its directory (`packages/<name>` unless given), its `stable`
-flag from `package.json`'s `sittir.stable` (false when the package has no manifest), and its declared
-`sittir.displayName`, which `grammarDisplayName` prefers over the name's casing. Every path into a package —
-the entry, `.sittir/`, the parser tables, node types, grammar.json, the upstream `require` — derives from the
+flag from `package.json`'s `semmetree.stable` (false when the package has no manifest), and its declared
+`semmetree.displayName`, which `grammarDisplayName` prefers over the name's casing. Every path into a package —
+the entry, `.smtree/`, the parser tables, node types, grammar.json, the upstream `require` — derives from the
 package's `dir`, so a package outside the repo (a bootstrap in a temp directory) runs the same pipeline.
 
-### `packages/codegen/src/grammars.ts::sittirDirOf`
+### `packages/codegen/src/grammars.ts::semmetreeDirOf`
 
-A grammar package's `.sittir/` directory: the transpiled grammar, tree-sitter's output and the persisted
+A grammar package's `.smtree/` directory: the transpiled grammar, tree-sitter's output and the persisted
 diagnostics.
 
 ### `packages/codegen/src/grammars.ts::GrammarLayer`
 
 One of `GRAMMAR_LAYERS`.
 
+### `packages/codegen/src/grammars.ts::hasGrammarBindings`
+
+Whether a package's generated layer, `grammar.bindings.ts`, is there, for picking the layer to load (`topLayerPath`). It doesn't say whether the grammar should have one or has a portable API: its `bindings.scm` does (`bindings/module.ts::hasPortableApi`).
+
 ### `packages/codegen/src/grammars.ts::topLayerPath`
 
-A package's top layer: its generated `grammar.bindings.ts` where it commits one, and its `grammar.sittir.ts` otherwise. `.sittir/grammar.js` re-exports it (`transpile/transpile-overrides.ts::transpileOverrides`), and codegen evaluates it unless the caller asks for layer 1.
+A package's top layer: its generated `grammar.bindings.ts` where it commits one, and its `grammar.smtree.ts` otherwise. `.smtree/grammar.js` re-exports it (`transpile/transpile-overrides.ts::transpileOverrides`), and codegen evaluates it unless the caller asks for layer 1.
 
 ### `packages/codegen/src/grammars.ts::layerPath`
 
-The file of one of a package's layers: `grammar.sittir.ts` for `sittir`, `topLayerPath` for `top`. Layer 1 imports nothing above it, so evaluating it never loads the generated layer: a stale or broken generated layer cannot stop the inventory that regenerates it from layer 1.
+The file of one of a package's layers: `grammar.smtree.ts` for `semmetree`, `topLayerPath` for `top`. Layer 1 imports nothing above it, so evaluating it never loads the generated layer: a stale or broken generated layer cannot stop the inventory that regenerates it from layer 1.
 
 ### `packages/codegen/src/grammars.ts::nativeBindingDir`
 
@@ -728,11 +732,11 @@ Where a grammar's native binding is built and loaded from: `packages/<name>/nati
 
 ### `packages/codegen/src/grammars.ts::sourceAliases`
 
-Vite/vitest aliases mapping each workspace package's `exports` entries (`@sittir/<pkg>` and `@sittir/<pkg>/<subpath>`) to the matching `src/` file, derived by rewriting the `import` target's `./dist/…js` to `src/…ts`. Entries whose source file does not exist are dropped. Sorted longest-first because a string alias also matches `find + '/'` prefixes.
+Vite/vitest aliases mapping each workspace package's `exports` entries (`@semmetree/<pkg>` and `@semmetree/<pkg>/<subpath>`) to the matching `src/` file, derived by rewriting the `import` target's `./dist/…js` to `src/…ts`. Entries whose source file does not exist are dropped. Sorted longest-first because a string alias also matches `find + '/'` prefixes.
 
 ### `packages/codegen/src/grammars.ts::grammarDisplayName`
 
-The grammar's display name, used where a generated artifact names the grammar in a type or prose (the native crate's `<Name>Grammar`): the package's declared `sittir.displayName` (`typescript` → `TypeScript`), else PascalCase derived from the name (`scm` → `Scm`, `my_lang` → `MyLang`). A package that does not exist yet, as during bootstrap, takes the derived form.
+The grammar's display name, used where a generated artifact names the grammar in a type or prose (the native crate's `<Name>Grammar`): the package's declared `semmetree.displayName` (`typescript` → `TypeScript`), else PascalCase derived from the name (`scm` → `Scm`, `my_lang` → `MyLang`). A package that does not exist yet, as during bootstrap, takes the derived form.
 
 ### `packages/codegen/src/grammars.ts::grammarNodeTypeName`
 
@@ -768,25 +772,25 @@ The generated type test asserting that a grammar's portable map fits the vocabul
 
 ### `packages/codegen/src/grammars.ts::upstreamWasmOf`
 
-Where a grammar package keeps its upstream parser: `.sittir/upstream.wasm`, the unmodified upstream grammar built with the same CLI as the package's own parser. `transpile/compile-parser.ts::ensureUpstreamWasm` writes it there; a reader goes through `compiler/generated-metadata.ts::upstreamLanguageOf`, which loads it only when its bytes are the ones its record names.
+Where a grammar package keeps its upstream parser: `.smtree/upstream.wasm`, the unmodified upstream grammar built with the same CLI as the package's own parser. `transpile/compile-parser.ts::ensureUpstreamWasm` writes it there; a reader goes through `compiler/generated-metadata.ts::upstreamLanguageOf`, which loads it only when its bytes are the ones its record names.
 
 ### `packages/codegen/src/grammars.ts::readPortableTable`
 
-A grammar's build table, read from `.sittir/portable-build-table.json`, or `undefined` for a grammar with no bindings. The table is codegen's record of how each path is built, beside the portable node model; tests and tools read it, and nothing a package ships does.
+A grammar's build table, read from `.smtree/portable-build-table.json`, or `undefined` for a grammar with no bindings. The table is codegen's record of how each path is built, beside the portable node model; tests and tools read it, and nothing a package ships does.
 
 ### `packages/codegen/src/grammars.ts::readPortableReadTable`
 
-A grammar's read table, read from `.sittir/portable-read-table.json`, or `undefined` for a grammar with no bindings.
+A grammar's read table, read from `.smtree/portable-read-table.json`, or `undefined` for a grammar with no bindings.
 
 ### `packages/codegen/src/corpus.ts::CORPUS_ROOT`
 
 `packages/codegen/fixtures/`. Each grammar owns `<grammar>/upstream/` (the
 upstream `test/corpus/*.txt` files, verbatim, plus `SOURCE.json`) and
-`<grammar>/local.txt` (entries sittir authored, in the same format). Nothing
+`<grammar>/local.txt` (entries semmetree authored, in the same format). Nothing
 under `upstream/` is edited by hand; a fix to an upstream entry is a
 `local.txt` entry or a refetch. The reader lives in codegen because the
 join-seams derivation reads corpus sources as witnesses; the validators and
-the fetch tool import it from `@sittir/codegen/corpus`.
+the fetch tool import it from `@semmetree/codegen/corpus`.
 
 ### `packages/codegen/src/corpus.ts::parseCorpus`
 
@@ -815,8 +819,8 @@ single parser per grammar), or when the input is blank.
 
 A grammar's corpus: every `upstream/*.txt` under
 `packages/codegen/fixtures/<grammar>/` in name order, then that directory's
-`local.txt` (sittir-authored entries). A grammar with no entries throws,
-naming `sittir tool fetch-corpus --grammar <grammar>`; an empty corpus
+`local.txt` (semmetree-authored entries). A grammar with no entries throws,
+naming `semmetree tool fetch-corpus --grammar <grammar>`; an empty corpus
 would otherwise report a passing 0/0 run.
 
 ### `packages/codegen/src/corpus.ts::CorpusEntry`
@@ -826,7 +830,7 @@ cuts them (the expected tree is not kept).
 
 ### `packages/codegen/src/corpus.ts::corpusDir`
 
-The directory that holds `grammar`'s corpus: its fetched upstream files (`upstreamCorpusDir`) and its sittir-authored entries (`localCorpusPath`), both derived from it. Generation reads no corpus for a grammar without one (`join-seams/index.ts::corpusSourcesOf`).
+The directory that holds `grammar`'s corpus: its fetched upstream files (`upstreamCorpusDir`) and its semmetree-authored entries (`localCorpusPath`), both derived from it. Generation reads no corpus for a grammar without one (`join-seams/index.ts::corpusSourcesOf`).
 
 ### `packages/codegen/src/generate.ts::compileForGeneration`
 
@@ -887,7 +891,7 @@ The build table's pick diagnostics pass the same gate. `portable-pick-undecided`
 #### body
 
 ```text
-// Use grammar.sittir.ts if it exists (grammar extension), else base grammar.js
+// Use grammar.smtree.ts if it exists (grammar extension), else base grammar.js
 ```
 
 #### body
@@ -935,7 +939,7 @@ The build table's pick diagnostics pass the same gate. `portable-pick-undecided`
 // token helpers are leaf lexemes that must stay as scalar slot refs. The
 // remaining inline kinds — auto-synthesized group-lift helpers (`branch`)
 // and the hidden structural helpers tree-sitter expands at parse time — ARE
-// inlined so sittir's derivation matches the flat parser output.
+// inlined so semmetree's derivation matches the flat parser output.
 //
 // NOTE: this is a SEPARATE set from `inlineKinds` above, which the emitters
 // use as the "skip emitting this inlined kind" list (emitters/shared.ts).
@@ -1009,7 +1013,7 @@ The build table's pick diagnostics pass the same gate. `portable-pick-undecided`
 #### body
 
 ```text
-// Kinds evaluate synthesized on the sittir side only (provenance
+// Kinds evaluate synthesized on the semmetree side only (provenance
 // 'evaluate-synthesized') have no parser symbol — tree-sitter's execution
 // never registers them. Warn-and-skip at emit time is correct.
 ```
@@ -1123,7 +1127,7 @@ The build table's pick diagnostics pass the same gate. `portable-pick-undecided`
 ```text
 /**
  * Emit the shape of each traced kind from a rules map after a pipeline
- * phase. Rules listed in `SITTIR_TRACE` that don't exist in the current
+ * phase. Rules listed in `SMTREE_TRACE` that don't exist in the current
  * map are silently skipped — the same rule set won't necessarily exist
  * in every phase (Link may classify a kind into a synthetic type;
  * Normalize may inline single-use hidden rules, removing the entry).
@@ -1178,7 +1182,7 @@ The build table's pick diagnostics pass the same gate. `portable-pick-undecided`
 /**
 	 * Slot-grouping diagnostics accumulated during the normalize phase.
 	 * Surfaced by runCodegen() via stderr so propose-promotion suggestions
-	 * print during `sittir gen --all` without requiring a separate preflight run.
+	 * print during `semmetree gen --all` without requiring a separate preflight run.
 	 */
 ```
 
@@ -1221,12 +1225,12 @@ The build table's pick diagnostics pass the same gate. `portable-pick-undecided`
 /**
  * Permanent diagnostic trace logging for the compiler pipeline.
  *
- * Enable by setting `SITTIR_TRACE=<kind1>,<kind2>,...` in the environment.
+ * Enable by setting `SMTREE_TRACE=<kind1>,<kind2>,...` in the environment.
  * Each listed kind is emitted as structured JSON after every pipeline
  * phase (Evaluate, Link, Normalize, Assemble), letting authors see exactly
  * where a rule changes shape — or fails to.
  *
- *   SITTIR_TRACE=import_statement,_import_list npx tsx cli.ts --grammar python --all
+ *   SMTREE_TRACE=import_statement,_import_list npx tsx cli.ts --grammar python --all
  *
  * Noise-free when unset: the env-var lookup is O(1) and returns early.
  */

@@ -1,7 +1,7 @@
-import type { PortableBuildArm, PortableBuildTable, PortableSeat, PortableSlotRoute } from '@sittir/model/portable-table';
-import type { SlotClaim } from '@sittir/model/portable-unread';
-import type { PortableFact, QueryPlan, QuerySlotEntry, QuerySubject } from '@sittir/types/query-plan';
-import type { PortableCommentText } from '@sittir/model/portable-table';
+import type { PortableBuildArm, PortableBuildTable, PortableSeat, PortableSlotRoute } from '@semmetree/model/portable-table';
+import type { SlotClaim } from '@semmetree/model/portable-unread';
+import type { PortableFact, QueryPlan, QuerySlotEntry, QuerySubject } from '@semmetree/types/query-plan';
+import type { PortableCommentText } from '@semmetree/model/portable-table';
 
 export interface ProjectionArm {
 	readonly path: string;
@@ -45,7 +45,7 @@ export interface ProjectionEmitInput extends PortableReadInput {
 	readonly grammar: string;
 	readonly root: number;
 	readonly kindNames: Readonly<Record<number, string>>;
-	readonly imports: { readonly values: string; readonly natives: string; readonly paths: string };
+	readonly imports: { readonly values: string; readonly paths: string };
 	readonly fixedText: Readonly<Record<number, string>>;
 	readonly tokens: Readonly<Record<number, readonly string[]>>;
 	readonly readOnly: Readonly<Record<number, readonly { readonly facet: string; readonly slots: readonly string[]; readonly spellings?: Readonly<Record<string, string>> }[]>>;

@@ -2,14 +2,14 @@ import { cpSync, existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } fro
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { layerPath, sittirDirOf, type GrammarLayer, type GrammarPackage } from '../grammars.ts';
+import { layerPath, semmetreeDirOf, type GrammarLayer, type GrammarPackage } from '../grammars.ts';
 
 export function withScratchEntry<T>(pkg: GrammarPackage, layer: GrammarLayer, run: (parserDir: string) => T): T {
-	const temporary = mkdtempSync(join(tmpdir(), 'sittir-scratch-entry-'));
+	const temporary = mkdtempSync(join(tmpdir(), 'semmetree-scratch-entry-'));
 	try {
-		const parserDir = sittirDirOf({ dir: join(temporary, pkg.name) });
+		const parserDir = semmetreeDirOf({ dir: join(temporary, pkg.name) });
 		mkdirSync(parserDir, { recursive: true });
-		const metadata = join(sittirDirOf(pkg), 'tree-sitter.json');
+		const metadata = join(semmetreeDirOf(pkg), 'tree-sitter.json');
 		if (existsSync(metadata)) cpSync(metadata, join(parserDir, 'tree-sitter.json'));
 		writeFileSync(join(parserDir, 'grammar.js'), `export { default } from ${JSON.stringify(pathToFileURL(layerPath(pkg, layer)).href)};\n`);
 		return run(parserDir);

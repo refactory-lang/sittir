@@ -1,7 +1,7 @@
 export interface SpelledTriviaBuilder {
 	readonly open: string;
 	readonly close: string;
-	readonly module: 'raw' | 'coerce';
+	readonly module: 'raw' | 'comments';
 	readonly builder: string;
 	readonly spelledType?: { readonly open: string; readonly close: string };
 }
@@ -31,7 +31,6 @@ export interface ApiEmitInput {
 	readonly api: string;
 	readonly nodeType: string;
 	readonly typeMap: string;
-	readonly rootTypeName: string;
 	readonly rootTreeTypeName: string;
 	readonly rootKinds: readonly number[];
 	readonly builderModes: readonly BuilderModeImport[];

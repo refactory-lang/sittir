@@ -8,7 +8,7 @@ export const profileFactory: CommandModule = {
 		withGrammar(defineCommand(program, profileFactory))
 			.option('--ast', 'Include AST mismatch breakdown')
 			.action(async (opts: { grammar?: string; ast?: boolean }) => {
-				const { profileFactory: runProfileFactory } = await import('@sittir/tools');
+				const { profileFactory: runProfileFactory } = await import('@semmetree/tools');
 				const code = await runProfileFactory({
 					grammar: opts.grammar,
 					showAst: opts.ast ?? false

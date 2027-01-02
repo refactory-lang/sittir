@@ -1,6 +1,6 @@
-import type { Engine, Pending, Types } from '@sittir/types';
-import type { FunctionItem, RustAPI } from '@sittir/rust';
-import type { SourceFileTree } from '../src/wrap.ts';
+import type { Engine, Pending, Types } from '@semmetree/types';
+import type { FunctionItem, RustAPI } from '@semmetree/rust';
+import type { SourceFileTree } from '../src/records/views.ts';
 
 declare const rs: Engine<RustAPI>;
 
@@ -12,8 +12,8 @@ export type Missing = Types<typeof rs>['notAKind'];
 
 export const parsed: SourceFileTree = rs.parse('fn f() {}\n');
 
-import { createEngine } from '@sittir/common';
-import rust, { type RustNode } from '@sittir/rust';
+import { createEngine } from '@semmetree/common';
+import rust, { type RustNode } from '@semmetree/rust';
 
 declare const node: RustNode;
 const wide: string = 'x';

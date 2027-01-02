@@ -10,10 +10,10 @@
 // as another form than a call of any other name, so that name is not the one
 // edited.
 import { expect, it } from 'vitest';
-import type { QueryPlan, QuerySlotEntry, SlotSubject } from '@sittir/types';
-import { createEngine } from '@sittir/common';
-import { allGrammars } from '@sittir/codegen/grammars';
-import { holds, planSubjects, type PlanSubjects } from '@sittir/model/plan-holds';
+import type { QueryPlan, QuerySlotEntry, SlotSubject } from '@semmetree/types';
+import { createEngine } from '@semmetree/common';
+import { allGrammars } from '@semmetree/codegen/grammars';
+import { holds, planSubjects, type PlanSubjects } from '@semmetree/model/plan-holds';
 import { recordItems, storedItems, storedNodeOf } from '../../common/src/query.ts';
 import { storedRecordOf } from '../../common/src/record-walk.ts';
 import { handleArenaOf } from '../../common/src/built-ref.ts';
@@ -73,11 +73,12 @@ const CASES = allGrammars().flatMap((grammar) => (['object', 'arena'] as const).
 async function askingOf(grammar: string, nodeStorage: Storage) {
 	const engine: any = await createEngine(await languageByName(grammar), { nodeStorage });
 	const { hooks } = await import(`../../${grammar}/src/api.ts`);
+	const { viewNode } = await import(`../../${grammar}/src/objects/views.ts`);
 	const kindNames = new Map(Object.entries(engine.kinds).map(([name, kind]) => [kind, name]));
 	const slotsOf = (kind: number): readonly SlotSubject[] => (hooks.querySlots[kind] ?? []).map(([, slot]: QuerySlotEntry) => ({ slots: { [kind]: slot } }));
 	const differing = new Map<string, string>();
 	let asked = 0;
-	const subjectsOf = (nodes: readonly Node[]): readonly PlanSubjects[] => nodes.map((node) => (nodeStorage === 'object' ? planSubjects([storedNodeOf(node)], storedItems(hooks, node[HANDLE])) : planSubjects([storedRecordOf(node)], recordItems(hooks, handleArenaOf(node)!))));
+	const subjectsOf = (nodes: readonly Node[]): readonly PlanSubjects[] => nodes.map((node) => (nodeStorage === 'object' ? planSubjects([storedNodeOf(node)], storedItems({ querySlots: hooks.querySlots, view: viewNode }, node[HANDLE])) : planSubjects([storedRecordOf(node)], recordItems(hooks, handleArenaOf(node)!))));
 	/** Every condition on every slot, asked in JavaScript of `here` and in Rust of `there`, the same nodes in the same order. */
 	const ask = (name: string, here: readonly Node[], there: readonly Node[], textCompared: (text: string) => boolean = () => true): void => {
 		const tree = treeOf(there[0])!.query!;

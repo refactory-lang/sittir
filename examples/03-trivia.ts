@@ -1,4 +1,4 @@
-import rust from '@sittir/rust';
+import rust from '@semmetree/rust';
 
 const rs = await rust.createEngine();
 

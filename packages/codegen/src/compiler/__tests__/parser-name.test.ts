@@ -13,11 +13,11 @@ describe('the tree-sitter grammar name is upstream’s, and the package name is 
 	}, 60_000);
 
 	it('is read from the generated grammar.json, falling back to the package name before one exists', () => {
-		const dir = mkdtempSync(join(tmpdir(), 'sittir-parser-name-'));
+		const dir = mkdtempSync(join(tmpdir(), 'semmetree-parser-name-'));
 		try {
 			expect(parserNameOf({ dir, name: 'csharp' })).toBe('csharp');
-			mkdirSync(join(dir, '.sittir', 'src'), { recursive: true });
-			writeFileSync(join(dir, '.sittir', 'src', 'grammar.json'), JSON.stringify({ name: 'c_sharp' }));
+			mkdirSync(join(dir, '.smtree', 'src'), { recursive: true });
+			writeFileSync(join(dir, '.smtree', 'src', 'grammar.json'), JSON.stringify({ name: 'c_sharp' }));
 			expect(parserNameOf({ dir, name: 'csharp' })).toBe('c_sharp');
 		} finally {
 			rmSync(dir, { recursive: true, force: true });
@@ -25,7 +25,7 @@ describe('the tree-sitter grammar name is upstream’s, and the package name is 
 	});
 
 	describe('from the upstream package’s tree-sitter.json', () => {
-		const root = mkdtempSync(join(tmpdir(), 'sittir-parser-name-upstream-'));
+		const root = mkdtempSync(join(tmpdir(), 'semmetree-parser-name-upstream-'));
 		afterAll(() => rmSync(root, { recursive: true, force: true }));
 		const pkgWith = (name: string, config: string | undefined) => {
 			const dir = join(root, name);

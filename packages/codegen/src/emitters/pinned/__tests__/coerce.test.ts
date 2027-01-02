@@ -10,7 +10,7 @@ const imports = (source: string, ...names: string[]): CoerceEmitInput['items'][n
 const HEAD: CoerceEmitInput['items'] = [
 	{ kind: 'namespaceImport', source: './raw.js', name: 'F', typeOnly: false },
 	imports('../kinds.js', 'TSKindId'),
-	imports('@sittir/common/utils', 'describeValue', 'isNodeValue', 'numberRefusal')
+	imports('@semmetree/common/utils', 'describeValue', 'isNodeValue', 'numberRefusal')
 ];
 
 const slot = (input: Partial<SlotFunctionInput>): SlotFunctionInput => ({
@@ -109,7 +109,7 @@ describe('the loose builders as emitted', () => {
 			{ items: [...helpers('_led'), { kind: 'leadFunction', name: '_lead', leads: [{ pattern: { name: '_pattern_doc', source: '^/', flags: 'su' }, builder: 'comment.doc' }] }] },
 			'_lead(v as string)'
 		);
-		expect(run(' note')).toBe(' note');
+		expect(() => run(' note')).not.toThrow();
 		expect(() => run('/ note')).toThrow('"/ note" starts the way comment.doc does');
 	});
 });

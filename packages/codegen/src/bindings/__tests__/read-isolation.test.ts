@@ -19,8 +19,8 @@ afterAll(() => {
 	rmSync(STORE, { recursive: true, force: true });
 });
 
-vi.mock('@sittir/common', async (importOriginal) => {
-	const common = await importOriginal<typeof import('@sittir/common')>();
+vi.mock('@semmetree/common', async (importOriginal) => {
+	const common = await importOriginal<typeof import('@semmetree/common')>();
 	return { ...common, createEngine: vi.fn(common.createEngine) };
 });
 
@@ -30,7 +30,7 @@ vi.mock('node:child_process', async (importOriginal) => {
 });
 
 it('reads bindings.scm on the pinned build in a process of its own, so this process creates no scm engine', async () => {
-	const { createEngine } = await import('@sittir/common');
+	const { createEngine } = await import('@semmetree/common');
 	const { readBindings } = await import('../read.ts');
 	expect((await readBindings('(identifier) @identifier')).claims.map((c) => c.vocab)).toEqual(['identifier']);
 	expect(createEngine).not.toHaveBeenCalled();

@@ -1,8 +1,8 @@
 import { createRequire } from 'node:module';
 import { describe, expect, it, vi } from 'vitest';
-import { Arena, type NativeModuleLike } from '@sittir/common/engine';
-import { recordOf, storeList } from '@sittir/common/utils';
-import type { AnyUntypedNode, TriviaSetter } from '@sittir/types';
+import { Arena, type NativeModuleLike } from '@semmetree/common/engine';
+import { recordOf, storeList } from '@semmetree/common/utils';
+import type { AnyUntypedNode, TriviaSetter } from '@semmetree/types';
 import rust from '../src/index.ts';
 import { TSKindId } from '../src/kinds.ts';
 import type { Link, RecordHandle } from '../../common/src/handle.ts';

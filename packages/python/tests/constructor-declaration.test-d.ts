@@ -2,7 +2,7 @@
  * Type-level pin: a constructor declaration's name is fixed text its builder
  * stamps, so it is not an input.
  *
- * Compile-time only: `pnpm --filter @sittir/python type-check`.
+ * Compile-time only: `pnpm --filter @semmetree/python type-check`.
  */
 
 import { ir } from '../src/ir.ts';

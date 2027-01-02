@@ -1,9 +1,9 @@
-import type { AnyUntypedNode, NodeTrivia, TriviaEntry, TriviaFacts, UnitSidesWire, WireNode } from '@sittir/types';
+import type { AnyUntypedNode, NodeTrivia, TriviaEntry, TriviaFacts, UnitSidesWire, WireNode } from '@semmetree/types';
 import { builtLeafOf, arenaRefOf, refuseReleasedLeaf, siteOf } from './built-ref.ts';
 import { refuseArenaEntries, sideEntryOf, type Arena } from './built-arena.ts';
-import { engineOf, hydrateOn, hydrateStored, inEngine, NO_ENGINE, type EngineHandle, type TreeEngineHandle } from './engine-scope.ts';
+import { engineOf, handleOf, hydrateOn, hydrateStored, inEngine, NO_ENGINE, type EngineHandle, type TreeEngineHandle } from './engine-scope.ts';
 import { HANDLE, isObjectNode, type ObjectLink } from './handle.ts';
-import { PLAIN_KINDS, refuseErrorEntry, setTriviaOf, setUnitSides, sideEntries, sitedLeaf, toNodeData, triviaOf, unitSideEntries, writtenSides, type SideEntries } from './node-data.ts';
+import { PLAIN_KINDS, refuseErrorEntry, setTriviaOf, setUnitSides, sideEntries, sidesOf, sitedLeaf, toNodeData, triviaOf, unitSideEntries, writtenSides, type SideEntries } from './node-data.ts';
 import { objectsOf } from './object-storage.ts';
 import type { LeafLiteral, LeafPlace } from './leaf-literal.ts';
 import { isCoordinate, type TreeHandle, type TriviaSideName } from './read.ts';
@@ -48,10 +48,16 @@ export function leafWireSides(leaf: object, arena: Arena): TriviaSides<WireNode>
 	return own === undefined ? undefined : wireSides(arena, own);
 }
 
+export function entriesBeside(leaf: LeafLiteral, sides: TriviaSides<unknown>) {
+	const handle = leaf[HANDLE]!;
+	const entries = mapTriviaEntries(sides, (items) => inEngine(handle, () => items.map((item) => triviaEntryOf(item, handle))));
+	for (const side of ['leading', 'trailing'] as const) refuseBeside(leaf, handle, side, entries[side] ?? []);
+	return entries;
+}
+
 export function writePlacedSides(leaf: LeafLiteral, place: LeafPlace, sides: TriviaSides<unknown>): void {
 	const handle = leaf[HANDLE]!;
-	const entries = mapTriviaEntries(sides, (items) => inEngine(handle, () => items.map((item) => triviaEntryOf(item, handle.current))));
-	for (const side of ['leading', 'trailing'] as const) refuseBeside(leaf, handle, side, entries[side] ?? []);
+	const entries = entriesBeside(leaf, sides);
 	if (handle.arena !== undefined) handle.arena.writePlacedSides(place, wireSides(handle.arena, entries as NodeTrivia));
 	else objectsOf(handle).writePlacedSides(place, entries);
 }
@@ -79,7 +85,7 @@ export function setSides(node: object, handle: EngineHandle, sides: TriviaSides<
 		const items = sides[side];
 		if (items === undefined) continue;
 		if (side === 'inner') refuseInner(node, facts);
-		const entries = inEngine(handle, () => items.map((item) => triviaEntryOf(item, handle.current)));
+		const entries = inEngine(handle, () => items.map((item) => triviaEntryOf(item, handle)));
 		if (side !== 'inner') refuseBeside(node as AnyUntypedNode, handle, side, entries);
 		writeTrivia(node, { [side]: entries });
 	}
@@ -95,9 +101,18 @@ function refuseInner(node: object, facts: TriviaFacts): void {
 }
 
 export function sideRead(node: object, handle: EngineHandle | undefined, side: TriviaSideName): readonly TriviaEntry[] {
+	if (side === 'inner' && handle !== undefined) refuseInner(node, handle.current.trivia);
+	return sideHeld(node, handle, side);
+}
+
+export function sideHeld(node: object, handle: EngineHandle | undefined, side: TriviaSideName): readonly TriviaEntry[] {
 	if (handle === undefined) throw new Error(NO_ENGINE);
-	if (side === 'inner') refuseInner(node, handle.current.trivia);
 	return entryViews(node, handle, sideEntries(node, side), side);
+}
+
+export function sidesRead(node: object): TriviaSides<TriviaEntry> | undefined {
+	const held = sidesOf(node);
+	return held === undefined ? undefined : mapTriviaEntries(held as TriviaSides<TriviaEntry>, (_entries, side) => sideRead(node, handleOf(node), side));
 }
 
 export function unitSideRead(node: object, handle: EngineHandle, slot: string, item: number, side: TriviaSideName): readonly TriviaEntry[] {

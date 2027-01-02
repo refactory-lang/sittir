@@ -1,4 +1,4 @@
-import type { GrammarMap } from './map.ts';
+import type { GrammarMap, Paths } from './map.ts';
 
 export type Under<P extends string> = P | `${P}.${string}`;
 
@@ -17,12 +17,6 @@ export type Modified<T, F extends string> = [F] extends [never] ? T : T;
  * member, or leaves one out by declaring it `never`.
  */
 export type RefinedBy<Owner extends { readonly $path: string }, Value> = SubKindOf<Owner, Extract<keyof Owner, keyof Value>> & Value;
-
-/**
- * Marks the default form of a family: the path that `build.<head>('x')` and `{ $path: '<head>', $value: 'x' }` build, where the head is the path above
- * it. `Identifier.Simple` is the default form of `identifier`.
- */
-export interface DefaultForm {}
 
 declare const modifier: unique symbol;
 
@@ -70,8 +64,9 @@ type FactsAt<G extends GrammarMap, P> = P extends keyof G['facts'] ? G['facts'][
 
 /** A comment in a portable structure: its path under `comment` and its text, without the language's marks. */
 export interface CommentStructure {
-	readonly $path: 'comment' | `comment.${string}`;
+	readonly $path: Extract<keyof Paths<GrammarMap>, `comment.${string}`>;
 	readonly $value?: string;
+	readonly $trivia?: never;
 }
 
 /**
@@ -92,6 +87,8 @@ type Named<T, D extends string, N extends string, F> = [D | N | keyof F] extends
 
 export type NamedModifiers<G extends GrammarMap, T> = T extends readonly unknown[]
 	? { readonly [I in keyof T]: NamedModifiers<G, T[I]> }
-	: T extends { readonly $path: infer P }
-		? Commented<Named<T, FeatureModifiersAt<G, P>, ModifiersAt<G, P>, FactsAt<G, P>>>
-		: T;
+	: T extends CommentStructure
+		? T & { readonly $trivia?: never }
+		: T extends { readonly $path: infer P }
+			? Commented<Named<T, FeatureModifiersAt<G, P>, ModifiersAt<G, P>, FactsAt<G, P>>>
+			: T;

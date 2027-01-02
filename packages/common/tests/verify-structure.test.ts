@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { KindMembership, StructureTable } from '@sittir/types';
+import type { KindMembership, StructureTable } from '@semmetree/types';
 import { holdTreeOn, mintTreeToken } from '../src/tree-token.ts';
 import { checkInput, verifyStructure } from '../src/verify-structure.ts';
 import { factoryNode } from './support/factory-node.ts';

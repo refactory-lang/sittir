@@ -1,6 +1,6 @@
 import { fileURLToPath } from 'node:url';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 import { languageByName } from '../src/languages.ts';
 
 const SCRIPT = fileURLToPath(new URL('../../../scripts/ci/paired-refs/list-rebuild.mjs', import.meta.url));

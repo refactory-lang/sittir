@@ -13,8 +13,8 @@ import {
 	SUPERTYPE_KEYS,
 	TERMINAL_VALUE_KEYS,
 	type NodeModelRecord
-} from '@sittir/model/node-model';
-import type { ModelType } from '@sittir/model/node-model-members';
+} from '@semmetree/model/node-model';
+import type { ModelType } from '@semmetree/model/node-model-members';
 import type { AssembledNode, AssembledNonterminal, NodeOrTerminal } from '../compiler/model/node-map.ts';
 import { isNodeRef, type NodeBackedRef, storageKindOfValue } from '../compiler/model/node-map.ts';
 import type { GeneratedIdTables } from '../dsl/symbol-table.ts';

@@ -1,21 +1,26 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
-import { formatSource } from '@sittir/codegen/format-source';
-import { grammarMapName } from '@sittir/codegen';
-import { grammarPackageDir } from '@sittir/codegen/grammars';
-import { PORTABLE_MAP_FILE, type GrammarName } from '@sittir/model/grammars';
+import { formatSource } from '@semmetree/codegen/format-source';
+import { grammarMapName } from '@semmetree/codegen';
+import { grammarPackageDir } from '@semmetree/codegen/grammars';
+import { PORTABLE_MAP_FILE, type GrammarName } from '@semmetree/model/grammars';
 import { type Plan, plan } from './plan.ts';
 import {
 	AUGMENTATION,
+	bindingsPath,
+	canonicalPaths,
+	type DefaultForm,
 	EMPTY_LISTS_KEPT_APART,
 	VOCABULARY_DIR,
 	type VocabularySource,
-	bindingGrammars,
+	portableGrammars,
 	compositionOf,
 	composedFeatures,
+	readBindings,
+	readVocabulary,
 	readVocabularySource,
 	vocabularySources
-} from '@sittir/codegen/bindings';
+} from '@semmetree/codegen/bindings';
 import {
 	augmentation,
 	FEATURES_INDEX,
@@ -28,7 +33,7 @@ import {
 	type UnfitRestated,
 	WITHHELD_BUILDS
 } from './write.ts';
-import { keptApartReport, languagePaths, withheldBuilds, withheldReport } from './builds.ts';
+import { keptApartReport, languagePaths, portableIn, withheldBuilds, withheldReport } from './builds.ts';
 
 export interface VocabularyFeaturesOptions {
 	readonly write?: boolean;
@@ -46,6 +51,8 @@ export async function generate(dir: string = VOCABULARY_DIR): Promise<Generated>
 	const p = plan(source);
 	const files = new Map<string, string>();
 	if (p.issues.length > 0) return { plan: p, files };
+	const unclaimed = (await portableIn(source)).length === 0 ? [] : await unclaimedDefaultForms(source.defaultForms, dir);
+	if (unclaimed.length > 0) return { plan: { ...p, issues: unclaimed }, files };
 	const languages = await languagePaths(source);
 	files.set(AUGMENTATION, await formatSource(join(dir, AUGMENTATION), augmentation(source, p, unfitRestated(dir), languages)));
 	if (languages.length > 0) {
@@ -54,8 +61,17 @@ export async function generate(dir: string = VOCABULARY_DIR): Promise<Generated>
 	}
 	files.set(FEATURES_INDEX, await formatSource(join(dir, FEATURES_INDEX), featuresIndex(p)));
 	for (const [file, text] of restatedSources(dir, p)) files.set(file, text);
-	for (const [file, text] of restatedTests(dir, source, p)) files.set(file, await formatSource(join(dir, file), text));
+	for (const [file, text] of await restatedTests(dir, source, p)) files.set(file, await formatSource(join(dir, file), text));
 	return { plan: p, files };
+}
+
+export async function unclaimedDefaultForms(defaultForms: ReadonlyMap<string, DefaultForm>, dir: string = VOCABULARY_DIR): Promise<string[]> {
+	const places = [...defaultForms].flatMap(([path, form]) => ('place' in form ? [{ path, place: form.place }] : []));
+	if (places.length === 0) return [];
+	const canonical = canonicalPaths(await readVocabulary(dir));
+	const facts = await Promise.all((await portableGrammars()).map((grammar) => readBindings(readFileSync(bindingsPath(grammar), 'utf8'))));
+	const named = new Set(facts.flatMap(({ claims }) => claims.flatMap(({ vocab, place }) => (place === undefined ? [] : [`${canonical(vocab)}.${place}`]))));
+	return places.filter(({ path, place }) => !named.has(`${path}.${place}`)).map(({ path, place }) => `${path}: its default form ${place} is the name of a form in no language's bindings`);
 }
 
 function restatedSources(dir: string, p: Plan): Map<string, string> {
@@ -78,12 +94,12 @@ function unfitRestated(dir: string): UnfitRestated {
 	return existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : {};
 }
 
-function restatedTests(dir: string, source: VocabularySource, p: Plan): Map<string, string> {
+async function restatedTests(dir: string, source: VocabularySource, p: Plan): Promise<Map<string, string>> {
 	const unfit = unfitRestated(dir);
 	const featuresOf = composedFeatures(source);
 	const checked = new Set<string>();
 	const out = new Map<string, string>();
-	for (const grammar of bindingGrammars()) {
+	for (const grammar of await portableGrammars()) {
 		const composition = compositionOf(grammar);
 		if (!source.compositions.has(composition)) continue;
 		const composed = featuresOf(composition);
@@ -113,7 +129,7 @@ const stale = (dir: string, files: ReadonlyMap<string, string>): [string, string
 	[...files].filter(([file, text]) => !existsSync(join(dir, file)) || readFileSync(join(dir, file), 'utf8') !== text);
 
 export function drift(dir: string, files: ReadonlyMap<string, string>): string[] {
-	return stale(dir, files).map(([file]) => `${file}: not what the feature folders generate; run sittir tool vocabulary-features --write`);
+	return stale(dir, files).map(([file]) => `${file}: not what the feature folders generate; run semmetree tool vocabulary-features --write`);
 }
 
 export async function vocabularyFeatureIssues(dir: string = VOCABULARY_DIR): Promise<string[]> {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { recordOf } from '@sittir/common/utils';
+import { recordOf } from '@semmetree/common/utils';
 import { TSKindId } from '../src/kinds.ts';
 import rust from '../src/index.ts';
 

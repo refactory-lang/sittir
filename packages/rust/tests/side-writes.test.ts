@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
-import { decodeCell, wordOf } from '@sittir/common/engine';
+import { createEngine } from '@semmetree/common';
+import { decodeCell, wordOf } from '@semmetree/common/engine';
 import { arenaRefOf } from '../../common/src/built-ref.ts';
 import { decodeListCell, decodeSideRows, headerGapKinds } from '../../common/src/record-cell.ts';
 import rust from '../src/index.ts';
@@ -20,7 +20,7 @@ interface Case {
 	};
 }
 
-const fixture = JSON.parse(readFileSync(new URL('../../../rust/crates/sittir-core/src/arena/side-writes.json', import.meta.url), 'utf8')) as { readonly cases: readonly Case[] };
+const fixture = JSON.parse(readFileSync(new URL('../../../rust/crates/semmetree-core/src/arena/side-writes.json', import.meta.url), 'utf8')) as { readonly cases: readonly Case[] };
 const NEWLINE_CODE = 4;
 
 describe("a built record's side written in JavaScript, as the shared fixture the native kept core is pinned to holds it", () => {

@@ -12,9 +12,9 @@ import {
 import { tmpdir } from 'node:os';
 import { basename, join } from 'node:path';
 import { gunzipSync } from 'node:zlib';
-import { REPO_ROOT, grammarPackageDir } from '@sittir/codegen/grammars';
-import { upstreamPackage } from '@sittir/model/grammars';
-import { corpusSourcePath, upstreamCorpusDir } from '@sittir/codegen/corpus';
+import { REPO_ROOT, grammarPackageDir } from '@semmetree/codegen/grammars';
+import { upstreamPackage } from '@semmetree/model/grammars';
+import { corpusSourcePath, upstreamCorpusDir } from '@semmetree/codegen/corpus';
 
 export interface FetchCorpusOptions {
 	readonly grammar: string;
@@ -102,7 +102,7 @@ export function flattenCorpusFiles(entries: Iterable<readonly [string, string]>)
 }
 
 function corpusFilesOf(tarball: Buffer): Map<string, string> {
-	const scratch = mkdtempSync(join(tmpdir(), 'sittir-corpus-'));
+	const scratch = mkdtempSync(join(tmpdir(), 'semmetree-corpus-'));
 	try {
 		const archive = join(scratch, 'upstream.tar.gz');
 		writeFileSync(archive, tarball);

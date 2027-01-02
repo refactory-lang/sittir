@@ -1,6 +1,6 @@
 Generating rust IR...
 
-@sittir/rust: 154 kinds
+@semmetree/rust: 154 kinds
   x 126/154 variable resolution
   x 136/154 field coverage
   v 64/64 override consistency (64 nodes with overrides)

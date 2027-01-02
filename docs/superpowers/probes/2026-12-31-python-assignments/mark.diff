@@ -1,0 +1,61 @@
+--- a/packages/python/bindings.scm
++++ b/packages/python/bindings.scm
+@@ -53,10 +53,11 @@
+ (type_param_type_var_tuple default: (_) @default)
+ (type_param_param_spec) @declaration.type_parameter.parameters
+ (type_param_param_spec default: (_) @default)
++((assignment_untyped left: (identifier) @name right: (_) @value) @declaration.constant (#match? @name "^[A-Z][A-Z_0-9]*$"))
++((assignment_untyped left: (_) @left right: (_) @right) @expression.assignment (#set! default))
+ (assignment_untyped left: (_) @name right: (_) @value) @declaration.variable
+ (assignment_typed left: (_) @name right: (_) @value) @declaration.variable
+ (assignment_uninitialized left: (_) @name) @declaration.variable
+-((assignment_untyped left: (identifier) @name) @declaration.constant (#match? @name "^[A-Z][A-Z_0-9]*$"))
+ ((assignment_typed left: (identifier) @name) @declaration.constant (#match? @name "^[A-Z][A-Z_0-9]*$"))
+ ((assignment_uninitialized left: (identifier) @name) @declaration.constant (#match? @name "^[A-Z][A-Z_0-9]*$"))
+ (type_alias_statement) @declaration.type.type_alias
+--- a/packages/python/grammar.smtree.ts
++++ b/packages/python/grammar.smtree.ts
+@@ -274,7 +274,6 @@
+ 	'CPython grammar: `as` binds a target only in a with item (with_item: expression "as" star_target), an except clause (except_block: "except" expression "as" NAME), an import alias (dotted_as_name, import_from_as_name) and a case pattern (as_pattern: or_pattern "as" pattern_capture_target); no expression rule holds `as`, so CPython rejects `x = a as b` and `f(a as b)` with "invalid syntax"';
+ 
+ const AS_OUTSIDE_WITH_WITNESSES = [
+-	{ text: 'x = a as b\n', form: [{ symbol: '_left_hand_side' }, '=', { symbol: 'as_pattern' }], kind: 'assignment', production: AS_BINDING_PRODUCTION },
+ 	{ text: 'f(a as b)\n', form: ['(', { symbol: 'as_pattern' }, ')'], kind: 'argument_list', production: AS_BINDING_PRODUCTION }
+ ] as const;
+ 
+@@ -647,10 +646,11 @@
+ 		assignment: { '1/0': variant('untyped'), '1/1': variant('uninitialized'), '1/2': variant('typed') },
+ 
+ 		expression_statement: {
++			0: ($) => $._expression_without_named,
+ 			1: variant('tuple')
+ 		},
+-		expression_statement_tuple: { 'item:': ($) => choice($.expression, $.list_splat) },
+-		expression_list: { 'item:': ($) => choice($.expression, $.list_splat) },
++		expression_statement_tuple: { '.': ($) => tupleElements(field('item', choice($._expression_without_named, $.list_splat))) },
++		expression_list: { 'item:': ($) => choice($._expression_without_named, $.list_splat) },
+ 		subscripts: { 'subscript:': ($) => choice($.expression, $.slice, $.list_splat) },
+ 
+ 		with_clause: [
+@@ -728,10 +728,11 @@
+ 				{ '.': (_$, disjunction) => prec(1, disjunction) }
+ 			)
+ 		),
++		_expression_without_named: vocabulary(() => edit(copy('expression', { name: '_expression_without_named' }), { '.': narrow.except(match('named_expression'), match('as_pattern')) })),
+ 		for_in_clause: reauthored('accepts-invalid-syntax', COMPREHENSION_FOR_WITNESSES, ($, original) => edit(original, { 4: field('right', $._disjunction), 5: blank() })),
+ 		match_statement: reauthored('rejects-valid-syntax', MATCH_SUBJECT_WITNESSES, ($, original) => edit(original, { 1: field('subject', $._expressions) })),
+ 		with_item: reauthored('misreads-valid-syntax', WITH_TUPLE_MISREAD, ($, original) =>
+-			edit(original, { 0: field('value', edit(copy('expression', { name: '_expression_without_named' }), { '.': narrow.except(match('named_expression')) })) })
++			edit(original, { 0: field('value', choice($._expression_without_named, $.as_pattern)) })
+ 		),
+ 		_match_block: reauthored('accepts-invalid-syntax', MATCH_BLOCK_WITNESSES, ($, original) => original.members[0]),
+ 		expression: reauthored('accepts-invalid-syntax', AS_OUTSIDE_WITH_WITNESSES, ($, original) => edit(original, { '.': narrow.except(match('as_pattern')) })),
+@@ -741,7 +742,7 @@
+ 		),
+ 		await: reauthored('misreads-valid-syntax', AWAIT_OPERAND_MISREAD, ($) => prec.right(UPSTREAM_CALL, seq('await', field('expression', $.primary_expression)))),
+ 		_right_hand_side: reauthored('accepts-invalid-syntax', RIGHT_HAND_SIDE_WITNESSES, ($) =>
+-			choice($.expression, $.expression_list, prec.dynamic(-1, $.pattern_list), $.yield)
++			choice($._expression_without_named, $.expression_list, prec.dynamic(-1, $.pattern_list), $.yield)
+ 		),
+ 		assignment: reauthored('accepts-invalid-syntax', ASSIGNMENT_WITNESSES, ($, original) =>
+ 			edit(original, { '1/0/1': field('right', choice($._right_hand_side, $.assignment)) })

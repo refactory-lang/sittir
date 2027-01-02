@@ -3,9 +3,9 @@ import { existsSync, readdirSync, readFileSync, realpathSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, join, posix } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { BINDINGS_MODULE, GRAMMAR_ENTRY, GRAMMAR_LAYERS, type GrammarName, grammarTypePrefix, NATIVE_TARGETS, nativeBindingRelDir, nativeCrateRelDir, NODE_MODEL_FILE, PORTABLE_NODE_MODEL_FILE, PORTABLE_READ_TABLE_FILE, PORTABLE_TABLE_FILE, UPSTREAM_WASM, upstreamPackage } from '@sittir/model/grammars';
-import type { PortableReadTable } from '@sittir/model/portable-read-table';
-import type { PortableBuildTable } from '@sittir/model/portable-table';
+import { BINDINGS_MODULE, GRAMMAR_ENTRY, GRAMMAR_LAYERS, type GrammarName, grammarTypePrefix, NATIVE_TARGETS, nativeBindingRelDir, nativeCrateRelDir, NODE_MODEL_FILE, PORTABLE_NODE_MODEL_FILE, PORTABLE_READ_TABLE_FILE, PORTABLE_TABLE_FILE, UPSTREAM_WASM, upstreamPackage } from '@semmetree/model/grammars';
+import type { PortableReadTable } from '@semmetree/model/portable-read-table';
+import type { PortableBuildTable } from '@semmetree/model/portable-table';
 import { compareOrdinal } from './util/ordinal.ts';
 
 export interface GrammarPackage {
@@ -66,21 +66,21 @@ export function grammarPackageDir(name: GrammarName): string {
 export function grammarPackage(name: GrammarName, dir: string = grammarPackageDir(name)): GrammarPackage {
 	const manifestPath = join(dir, 'package.json');
 	const manifest = existsSync(manifestPath)
-		? (JSON.parse(readFileSync(manifestPath, 'utf8')) as { sittir?: { stable?: boolean; displayName?: string } })
+		? (JSON.parse(readFileSync(manifestPath, 'utf8')) as { semmetree?: { stable?: boolean; displayName?: string } })
 		: {};
-	return { name, dir, stable: manifest.sittir?.stable === true, displayName: manifest.sittir?.displayName };
+	return { name, dir, stable: manifest.semmetree?.stable === true, displayName: manifest.semmetree?.displayName };
 }
 
-export function sittirDirOf(pkg: Pick<GrammarPackage, 'dir'>): string {
-	return join(pkg.dir, '.sittir');
+export function semmetreeDirOf(pkg: Pick<GrammarPackage, 'dir'>): string {
+	return join(pkg.dir, '.smtree');
 }
 
 export function upstreamWasmOf(pkg: Pick<GrammarPackage, 'dir'>): string {
-	return join(sittirDirOf(pkg), UPSTREAM_WASM);
+	return join(semmetreeDirOf(pkg), UPSTREAM_WASM);
 }
 
 export function nodeModelPath(grammar: GrammarName, file: NodeModelFile): string {
-	return join(sittirDirOf({ dir: grammarPackageDir(grammar) }), file);
+	return join(semmetreeDirOf({ dir: grammarPackageDir(grammar) }), file);
 }
 
 export function readPortableTable(grammar: GrammarName): PortableBuildTable | undefined {
@@ -141,7 +141,7 @@ function grammarNameAt(path: string): string {
 }
 
 export function parserNameOf(pkg: Pick<GrammarPackage, 'dir' | 'name'>): string {
-	const generated = join(sittirDirOf(pkg), 'src', 'grammar.json');
+	const generated = join(semmetreeDirOf(pkg), 'src', 'grammar.json');
 	if (existsSync(generated)) return grammarNameAt(generated);
 	if (upstreamConfigPath(pkg) === undefined) return pkg.name;
 	const { entry, configPath } = upstreamGrammarEntry(pkg);
@@ -152,9 +152,10 @@ export function parserNameOf(pkg: Pick<GrammarPackage, 'dir' | 'name'>): string 
 }
 
 export function topLayerPath(pkg: Pick<GrammarPackage, 'dir'>): string {
-	const generated = join(pkg.dir, BINDINGS_MODULE);
-	return existsSync(generated) ? generated : join(pkg.dir, GRAMMAR_ENTRY);
+	return join(pkg.dir, hasGrammarBindings(pkg) ? BINDINGS_MODULE : GRAMMAR_ENTRY);
 }
+
+export const hasGrammarBindings = (pkg: Pick<GrammarPackage, 'dir'>): boolean => existsSync(join(pkg.dir, BINDINGS_MODULE));
 
 export function layerPath(pkg: Pick<GrammarPackage, 'dir'>, layer: GrammarLayer): string {
 	return layer === 'top' ? topLayerPath(pkg) : join(pkg.dir, GRAMMAR_ENTRY);

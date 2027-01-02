@@ -1,0 +1,15 @@
+class A : B, I, IFoo { }
+class A : IFoo { }
+class A : IOException { }
+class A : IOException, IFoo { }
+class A : System.IO.IOException, IFoo { }
+class A : IList<int>, IFoo { }
+class A : System.IDisposable { }
+class A : System.IO.Stream, IFoo { IFoo x; IOException y; }
+class A(int x) : B(x), IFoo ;
+class A(int x) : IFoo(x), IOThing ;
+class A : Base<IFoo> { }
+class IFoo : IO.Base { }
+class A : I { }
+class A : Item { }
+class A : IPAddress { }

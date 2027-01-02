@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
-import { portableOn, sharedEngine } from '@sittir/common/testing';
-import { allGrammars, grammarPackage } from '@sittir/codegen/grammars';
+import { createEngine } from '@semmetree/common';
+import { portableOn, sharedEngine } from '@semmetree/common/testing';
+import { allGrammars, grammarPackage } from '@semmetree/codegen/grammars';
 import { compileGrammar } from '../../codegen/src/compiler/compile.ts';
 import { displayNameOf } from '../../codegen/src/compiler/model/display-name.ts';
 import { ParseOracle } from '../../codegen/src/compiler/model/join-seams/oracle.ts';

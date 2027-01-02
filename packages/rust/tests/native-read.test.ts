@@ -1,7 +1,7 @@
 // The native read: a node read by its descendant index into its native node,
 // which names the node it came from.
 import { describe, expect, it } from 'vitest';
-import { nativeEngineOf } from '@sittir/common/engine';
+import { nativeEngineOf } from '@semmetree/common/engine';
 import { getActiveBackend } from '../src/backend.js';
 
 type Coordinate = { $treeHandle: number; $end: number; $span: { start: number; end: number }; $type: number };

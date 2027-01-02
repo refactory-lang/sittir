@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
-import { scopeBuilders } from '@sittir/common/engine';
+import { createEngine } from '@semmetree/common';
+import { scopeBuilders } from '@semmetree/common/engine';
 import csharp from '../src/index.ts';
 import { ir } from '../src/ir.ts';
 
@@ -23,8 +23,9 @@ describe.each(['object', 'arena'] as const)('a csharp builder given more argumen
 		for (const engine of [checked, strict]) {
 			expect(() => engine.build.globalStatement.return(undefined, 'x')).toThrow(/^global_statement\.return: takes 1 argument, not 2$/);
 			expect(() => engine.build.returnStatement(undefined, 'x')).toThrow(/^return_statement: takes 1 argument, not 2$/);
-			expect(() => engine.build.realLiteral('1.2', 'x')).toThrow(/^real_literal: takes 1 argument, not 2$/);
-			expect(() => engine.build.realLiteral.point('1.2', 'x')).toThrow(/^real_literal\.point: takes 1 argument, not 2$/);
+			expect(() => engine.build.integerLiteral('5', 'x')).toThrow(/^integer_literal: takes 1 argument, not 2$/);
+			expect(() => engine.build.integerLiteral.decimal('5', 'x')).toThrow(/^integer_literal\.decimal: takes 1 argument, not 2$/);
+			expect(() => engine.build.realLiteral.point('1.2', {}, 'x')).toThrow(/^real_literal\.point: takes 2 arguments, not 3$/);
 			expect(() => engine.build.memberAccessExpression.base.dot(undefined, undefined, undefined, undefined, 'x')).toThrow(/^member_access_expression\.base\.dot: takes /);
 		}
 	});

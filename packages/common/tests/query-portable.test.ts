@@ -1,8 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import python from '@sittir/python';
-import rust from '@sittir/rust';
-import typescript from '@sittir/typescript';
+import python from '@semmetree/python';
+import rust from '@semmetree/rust';
+import typescript from '@semmetree/typescript';
 import { createEngine } from '../src/create-engine.ts';
 import { portableOn } from '../src/testing.ts';
 import { readPortableReadTable } from '../../codegen/src/grammars.ts';
@@ -209,7 +209,7 @@ describe('ofType holds only for an element of the view\'s language, as the guard
 
 describe('ofType keeps exactly what the language guard holds for', () => {
 	const CORPUS = [
-		['rust', rust, 'rust/crates/sittir-core/src/types.rs'],
+		['rust', rust, 'rust/crates/semmetree-core/src/types.rs'],
 		['python', python, 'docs/superpowers/probes/2026-10-13-node-flags/census.py'],
 		['typescript', typescript, 'packages/common/src/portable/project-values.ts']
 	] as const;

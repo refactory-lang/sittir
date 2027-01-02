@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
-import { sharedEngine } from '@sittir/common/testing';
+import { createEngine } from '@semmetree/common';
+import { sharedEngine } from '@semmetree/common/testing';
 import regex from '../src/index.ts';
 
 const rx = await sharedEngine(() => createEngine(regex));
@@ -39,5 +39,12 @@ describe('a count quantifier keeps each form through a parse, an edit and a buil
 	it.each(BUILT)('builds %s, and its lazy form', (form, build) => {
 		expect(build(false).$render().toString()).toBe(form);
 		expect(build(true).$render().toString()).toBe(`${form}?`);
+	});
+});
+
+describe('the digits of a count', () => {
+	it('are given as a number or as text, by themselves and in a quantifier', () => {
+		expect(String(b.decimalDigits(3))).toBe('3');
+		expect(String(b.countQuantifier(3))).toBe(String(b.countQuantifier(digits('3'))));
 	});
 });

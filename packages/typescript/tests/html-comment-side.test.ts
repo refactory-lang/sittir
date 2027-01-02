@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
-import { coordinateOf } from '@sittir/common/utils';
+import { createEngine } from '@semmetree/common';
+import { coordinateOf } from '@semmetree/common/utils';
 import typescript from '../src/index.ts';
 
 const SOURCE = '<!-- x -->\nlet a = 1;\n';

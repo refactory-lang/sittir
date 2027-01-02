@@ -1,4 +1,4 @@
-import type { GrammarRule } from '@sittir/model/grammar-json';
+import type { GrammarRule } from '@semmetree/model/grammar-json';
 import { needsSentinel } from '../../../dsl/primitives/role.ts';
 import { type GrammarView, type Token, unwrap } from './grammar-view.ts';
 import { NO_STATE } from './parser-tables.ts';
@@ -737,7 +737,7 @@ export class SeamWalk {
 			content.type === 'STRING'
 				? view.literalIds(content.value)
 				: content.type === 'SYMBOL' && lexicalSymbol
-					? view.namedIds(content.name)
+					? (rule.named ? view.namedIds(content.name) : view.tokenIdsOf(content.name))
 					: [];
 		if (ownTokens.length > 0 && content.type === 'SYMBOL' && !rule.named) {
 			this.note(rule, content, positions, cont);

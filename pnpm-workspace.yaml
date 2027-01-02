@@ -1,6 +1,6 @@
 packages:
   - 'packages/*'
-  - 'rust/crates/sittir-*'
+  - 'rust/crates/semmetree-*'
 
 # One version for every package that builds a native binding.
 catalog:

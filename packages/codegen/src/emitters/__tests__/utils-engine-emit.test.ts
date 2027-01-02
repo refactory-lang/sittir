@@ -18,10 +18,10 @@ describe('utils runtime binding emission', () => {
 		const wrapSrc = emitWrap({ generatedIdTables, grammar: 'synth', nodeMap });
 
 		expect(factoriesSrc).not.toContain('withMethods');
-		expect(factoriesSrc).toMatch(/import \{ currentHandle[^}]*\} from '@sittir\/common\/utils';/);
+		expect(factoriesSrc).toMatch(/import \{ currentHandle[^}]*\} from '@semmetree\/common\/utils';/);
 		expect(factoriesSrc).not.toContain('methodsEngine');
 		expect(wrapSrc).not.toContain('withMethods');
-		expect(wrapSrc).toContain('currentHandle');
+		expect(wrapSrc).toContain('viewInScope');
 		expect(wrapSrc).not.toContain('_treeEngine');
 		expect(wrapSrc).toContain('inTreeEngine(tree, ');
 	});

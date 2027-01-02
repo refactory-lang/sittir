@@ -4,7 +4,7 @@ import type { IndentOption } from './options.ts';
 import type { Admit, HoldsTree, NodeMarker, Snapshot } from './node-surface.ts';
 import type { DraftBuilders, DraftCallback } from './draft-surface.ts';
 import type { IsExactly } from './type-utils.ts';
-import type { KindMembership, QueryFacet, QueryModifiers, NativeSlots, QueryPaths, QuerySlotKinds, QuerySlotModifiers, QuerySlotPaths, QuerySlots, VisitPlaces, VisitStored } from './query.ts';
+import type { KindMembership, QueryFacet, QueryModifiers, QueryPaths, QuerySlotKinds, QuerySlotModifiers, QuerySlotPaths, QuerySlots, VisitPlaces, VisitStored } from './query.ts';
 import type { PortableCarried, PortableModules, PortableTypes } from './portable.ts';
 import type { ReadOf } from './vocabulary/input.ts';
 import type { Read } from './vocabulary/index.ts';
@@ -239,7 +239,7 @@ export interface Language<API extends LanguageAPI> {
 	readonly __api?: API;
 	/**
 	 * Creates an engine for this language, the same as `createEngine(language, options)` from
-	 * `@sittir/common`. The implementation loads on the first call; importing the descriptor does not.
+	 * `@semmetree/common`. The implementation loads on the first call; importing the descriptor does not.
 	 *
 	 * @param options - Engine options. `api` picks the builder namespace the engine builds with, the default engine's
 	 * loose builders or the strict ones (`'strict'`), and only that table loads. `render` sets the engine's render
@@ -326,8 +326,10 @@ export interface LanguageHooks<API extends LanguageAPI> {
 	readonly renderModuleHash: string;
 	/** Loads each builder namespace, by the engine mode that builds with it, so an engine loads only its own. */
 	readonly namespaces: { readonly [M in BuilderMode]: () => Promise<API['build'][M]> };
-	/** Loads the record builders, which an engine with record construction builds through. */
+	/** Loads arena storage: its record builders, the views of its records and its slot readers. An engine with record construction loads it, and loads no object storage. */
 	readonly records: () => Promise<object>;
+	/** Loads object storage: the views of its nodes and its slot readers. An engine without record construction loads it. */
+	readonly objects: () => Promise<object>;
 	/** Loads the draft builders, which a callback's `build` builds through. */
 	readonly draftBuilders: () => Promise<object>;
 	/** Loads the setters, which a node's `$with` calls. */
@@ -347,17 +349,12 @@ export interface LanguageHooks<API extends LanguageAPI> {
 	readonly visitStored: VisitStored;
 	/** Hands over where a node's record holds its slots in arena storage, which a query over a built or changed node walks. */
 	readonly visitPlaces: VisitPlaces;
-	readonly nativeSlots?: NativeSlots;
 	readonly queryPaths?: QueryPaths;
 	readonly queryModifiers?: QueryModifiers;
 	readonly querySlotModifiers?: QuerySlotModifiers;
 	readonly structure: StructureTable;
 	readonly membership: KindMembership;
 	createNative(options?: NativeEngineOptions<API['options']>): NativeLanguageEngine<API>;
-	wrap(root: unknown, tree: unknown): API['root'];
-	hydrate(node: unknown, tree: unknown): unknown;
-	/** The node an engine's object storage shows for `data`, reached by `route` from its tree's root; `given` and `contents` are what a builder was given for a list it shows. */
-	view(data: object, handle: unknown, route: unknown, given?: unknown, contents?: unknown): object;
 	/** Loads the language's portable build functions and projection, which only a portable surface uses; a language with no bindings has none. */
 	readonly portableModules?: PortableModules;
 }
@@ -416,7 +413,14 @@ export interface EngineDiagnostics<TRoot = unknown, TTree extends object = objec
 	renderTemplates(node: AnyUntypedNode): string;
 	/** Parses and retains a tree without reading any of it, adopting its style under `options.adoptStyle`. */
 	parseTree(source: string, options?: ParseOptions): TTree;
-	/** Parses and retains a tree, and reads its root to `options.depth`. */
+	/**
+	 * Parses and retains a tree, and reads its root to `options.depth`.
+	 *
+	 * The root is the read data as it is stored: it has no accessors and none of a node's members. `engine.parse` gives nodes.
+	 *
+	 * @param source - The text to parse.
+	 * @returns The tree, and its root as data with the regions that did not parse.
+	 */
 	parseAndRead(source: string, options?: ParseOptions): ParsedRead<TRoot & ParsedRoot, TTree>;
 }
 

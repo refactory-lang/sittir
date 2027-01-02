@@ -1,6 +1,6 @@
 # `packages/codegen/src/bootstrap` — Function Glossary
 
-The pinned build: the one commit `bootstrap.json` names, checked out and built apart from the workspace. Every sittir package codegen runs on its own inputs runs from it, never from the workspace, so a change to the workspace's own packages, generated output included, cannot move how codegen reads `bindings.scm` or the vocabulary. Bumping the pin is its own change, gated by a rebuilt bootstrap, a byte-identical regen of every grammar and every grammar's `bindings.scm` reading to the same facts, patterns and round trip (`bindings/read.ts::roundTripBindings`).
+The pinned build: the one commit `bootstrap.json` names, checked out and built apart from the workspace. Every semmetree package codegen runs on its own inputs runs from it, never from the workspace, so a change to the workspace's own packages, generated output included, cannot move how codegen reads `bindings.scm` or the vocabulary. Bumping the pin is its own change, gated by a rebuilt bootstrap, a byte-identical regen of every grammar and every grammar's `bindings.scm` reading to the same facts, patterns and round trip (`bindings/read.ts::roundTripBindings`).
 
 ### `packages/codegen/src/bootstrap/bootstrap.ts::module`
 
@@ -12,7 +12,7 @@ The grammar packages the pinned build holds, each built from its TypeScript pack
 
 ### `packages/codegen/src/bootstrap/bootstrap.ts::BOOTSTRAP_COMMAND`
 
-The command that builds the pin (`sittir bootstrap`). The loader's refusal of a missing build names it.
+The command that builds the pin (`semmetree bootstrap`). The loader's refusal of a missing build names it.
 
 ### `packages/codegen/src/bootstrap/bootstrap.ts::BOOTSTRAP_DIR_ENV`
 
@@ -24,7 +24,7 @@ The pinned commit, read from the checkout's `bootstrap.json`; anything but a ful
 
 ### `packages/codegen/src/bootstrap/bootstrap.ts::bootstrapDir`
 
-Where the pin is built: `<main checkout>/scratchpad/bootstrap/<sha>` (`mainCheckout`), or `<SITTIR_BOOTSTRAP_DIR>/<sha>`. It is the one resolver for that path: `bootstrap` builds there and the pinned loader reads there, so every worktree of the repository shares one build. Keyed by the commit, so builds of different pins sit side by side and a bumped pin never reuses a stale build.
+Where the pin is built: `<main checkout>/scratchpad/bootstrap/<sha>` (`mainCheckout`), or `<SMTREE_BOOTSTRAP_DIR>/<sha>`. It is the one resolver for that path: `bootstrap` builds there and the pinned loader reads there, so every worktree of the repository shares one build. Keyed by the commit, so builds of different pins sit side by side and a bumped pin never reuses a stale build.
 
 ### `packages/codegen/src/bootstrap/bootstrap.ts::mainCheckout`
 
@@ -40,7 +40,7 @@ Writes a finished build's marker: the pinned commit and the packages built into 
 
 ### `packages/codegen/src/bootstrap/bootstrap.ts::bootstrapSteps`
 
-The build, in order: a detached worktree of the pinned commit, added with the repository's hooks off (`core.hooksPath=/dev/null`) so the post-checkout hook's setup does not run there whatever the installed hook's version, an install, then `@sittir/types`, `@sittir/model` when the checkout holds it (common forwards from it), `@sittir/common`, each bootstrap package and last each package's native crate. Every step after the checkout runs in the build directory. Whether the checkout holds the model is read from the build directory, so the steps after the checkout are listed once the checkout exists.
+The build, in order: a detached worktree of the pinned commit, added with the repository's hooks off (`core.hooksPath=/dev/null`) so the post-checkout hook's setup does not run there whatever the installed hook's version, an install, then `@semmetree/types`, `@semmetree/model` when the checkout holds it (common forwards from it), `@semmetree/common`, each bootstrap package and last each package's native crate. Every step after the checkout runs in the build directory. Whether the checkout holds the model is read from the build directory, so the steps after the checkout are listed once the checkout exists.
 
 ### `packages/codegen/src/bootstrap/bootstrap.ts::bootstrap`
 
@@ -64,7 +64,7 @@ One command of a bootstrap: the program, its arguments and the directory it runs
 
 ### `packages/codegen/src/bootstrap/pinned.ts::PinnedBuild`
 
-The pinned build's `@sittir/scm`, `@sittir/typescript`, `@sittir/rust`, `@sittir/common` and `@sittir/common/utils`, loaded from its compiled output. They come from one build, so each engine, its kinds and the span helpers agree.
+The pinned build's `@semmetree/scm`, `@semmetree/typescript`, `@semmetree/rust`, `@semmetree/common` and `@semmetree/common/utils`, loaded from its compiled output. They come from one build, so each engine, its kinds and the span helpers agree.
 
 ### `packages/codegen/src/bootstrap/pinned.ts::loadPinnedBuild`
 
@@ -80,7 +80,7 @@ Imports the pinned build's packages (`PinnedBuild`) from the bootstrap directory
 
 ### `packages/codegen/src/bootstrap/pinned-types.ts::MODEL_PACKAGE`
 
-The one `@sittir` package codegen reads from the workspace while it reads the others from the pinned build. The pinned build's declarations leave it out, and its files are admitted when an import of its specifier, or a relative import, brought them into the program. A model file a file inside the pin imports is not admitted: the program names the workspace copy as the target of that import (a pinned copy at the same version redirected to it), so the pinned common would read the workspace model, not its own.
+The one `@semmetree` package codegen reads from the workspace while it reads the others from the pinned build. The pinned build's declarations leave it out, and its files are admitted when an import of its specifier, or a relative import, brought them into the program. A model file a file inside the pin imports is not admitted: the program names the workspace copy as the target of that import (a pinned copy at the same version redirected to it), so the pinned common would read the workspace model, not its own.
 
 ### `packages/codegen/src/bootstrap/pinned-types.ts::EMITTER_INPUTS`
 
@@ -88,7 +88,7 @@ The checkout's declaration files that the pinned type program reads from the che
 
 ### `packages/codegen/src/bootstrap/bootstrap.ts::pinnedTypePaths`
 
-The `paths` of the pinned type program: every `@sittir` export of the pinned build, by the declaration its types condition names, then the subpath of each `EMITTER_INPUTS` file the checkout's own manifests export, which replaces the pinned build's entry of the same specifier.
+The `paths` of the pinned type program: every `@semmetree` export of the pinned build, by the declaration its types condition names, then the subpath of each `EMITTER_INPUTS` file the checkout's own manifests export, which replaces the pinned build's entry of the same specifier.
 
 ### `packages/codegen/src/bootstrap/pinned-types.ts::PINNED_TYPES_TSCONFIG`
 

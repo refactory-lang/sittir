@@ -1,7 +1,7 @@
 import { RuleWalker } from '../../dsl/rule-walker.ts';
 import { needsSentinel, zeroWidthNamesOf } from '../../dsl/primitives/role.ts';
 import type { RenderAsAliasProblemKind } from '../../dsl/wire/render-as-visibility.ts';
-import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
+import type { GrammarDiagnostic } from '@semmetree/model/diagnostics';
 import {
 	WITNESSED_CAUSES,
 	type DeclaredCause,
@@ -13,7 +13,7 @@ import {
 	type WitnessFormItem,
 	type Witnesses
 } from '../../dsl/primitives/rule-cause.ts';
-import type { Rule } from '@sittir/model/rule';
+import type { Rule } from '@semmetree/model/rule';
 import { copyBaseOf } from '../../dsl/automatic-variants.ts';
 import { nodelessNamesOf, ruleChildren, ruleListParts } from '../../dsl/rule-patterns.ts';
 import {
@@ -34,7 +34,7 @@ import {
 	SUPERTYPE,
 	SYMBOL,
 	TOKEN
-} from '@sittir/model/rule-types';
+} from '@semmetree/model/rule-types';
 import { assertNever } from '../../polymorph-variant.ts';
 import { patternAccepts } from '../../types/runtime-shapes.ts';
 import { matchesWordShape } from '../../util/word-matcher.ts';
@@ -275,7 +275,7 @@ export function diagnoseRuleCauses(input: RuleCausesInput): GrammarDiagnostic[] 
 				grammar,
 				'rule-cause-missing',
 				name,
-				`rules: '${name}' has a bare body. Declare it with reauthored(cause, body) when it replaces the upstream rule of that name, or vocabulary(body) when sittir adds it`
+				`rules: '${name}' has a bare body. Declare it with reauthored(cause, body) when it replaces the upstream rule of that name, or vocabulary(body) when semmetree adds it`
 			)
 		)
 	];
@@ -560,8 +560,18 @@ interface WitnessParsers {
 	readonly authored: TreeParser | undefined;
 }
 
-function needsSentinelWithin(rule: Rule<'evaluate'>, sentinels: ReadonlySet<string>): boolean {
-	return new RuleWalker<Rule<'evaluate'>>().find(rule, (node) => needsSentinel(node, sentinels)) !== undefined;
+function needsSentinelWithin({ rules, expands }: Derivation, name: string, sentinels: ReadonlySet<string>): boolean {
+	const reached = new Set([name]);
+	for (const reachedName of reached) {
+		const rule = rules[reachedName];
+		if (rule === undefined) continue;
+		const found = new RuleWalker<Rule<'evaluate'>>().find(rule, (node) => {
+			if (node.type === 'SYMBOL' && expands(node.name)) reached.add(node.name);
+			return needsSentinel(node, sentinels);
+		});
+		if (found !== undefined) return true;
+	}
+	return false;
 }
 
 function textJudgement(grammar: string, parsers: WitnessParsers, witness: OtherKindWitness): string | undefined {
@@ -633,7 +643,7 @@ function judgeNarrowingWitnesses(
 			if (!derivesForm(upstream, witness.kind, witness.form)) return `upstream '${witness.kind}' does not derive the witness form`;
 			if (authored.rules[witness.kind] === undefined) return `the grammar has no authored rule '${witness.kind}'`;
 			if (derivesForm(authored, witness.kind, witness.form)) {
-				if (parsers !== undefined && needsSentinelWithin(authored.rules[witness.kind]!, parsers.sentinels))
+				if (parsers !== undefined && needsSentinelWithin(authored, name, parsers.sentinels))
 					return textJudgement(grammar, parsers, witness);
 				return `the authored rule still derives the witness form through '${witness.kind}'`;
 			}

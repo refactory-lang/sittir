@@ -14,7 +14,7 @@ See [AGENTS.md § Wave-style decomposition before commits](../../AGENTS.md).
 
 ```text
 /**
- * The generated render bodies of a grammar — `packages/<grammar>/.sittir/render-bodies.json`,
+ * The generated render bodies of a grammar — `packages/<grammar>/.smtree/render-bodies.json`,
  * one body IR per emitted kind — are the validators' catalog of renderable
  * kinds and the source the coverage checker reads a kind's body from.
  */
@@ -172,7 +172,7 @@ Parses `source` in the engine and returns the raw `{ root, tree }` its diagnosti
  * Compile profile of the cached native engine for `grammar` ('debug' |
  * 'release'), or undefined if its engine has not finished loading (or the
  * binary predates the `buildProfile` getter). A debug
- * profile only reaches here via `SITTIR_ALLOW_DEBUG_VALIDATE=1` — the loader
+ * profile only reaches here via `SMTREE_ALLOW_DEBUG_VALIDATE=1` — the loader
  * above refuses debug binaries by default — so callers that record results
  * (e.g. validation-history) still need to check this explicitly.
  */
@@ -276,12 +276,12 @@ The grammar's root kind reparses as written, with no wrapper: `opts.root` names 
 
 ### `packages/tools/src/validate/common.ts::upstreamLanguageOf`
 
-The upstream judge for a grammar name: the parser in `.sittir/upstream.wasm`, the unmodified grammar sittir builds on, built by the regen with the same CLI. It loads through codegen's `compiler/generated-metadata.ts::upstreamLanguageOf`, so a file whose bytes its record does not name, or an absent one, is refused as `stale-parser`, naming the gen command; no other build stands in for it. An unknown name is refused (`assertGrammar`). `probe kind --shipped`, `loadLanguageForGrammar`'s base parser and the parse tests read upstream through it.
+The upstream judge for a grammar name: the parser in `.smtree/upstream.wasm`, the unmodified grammar semmetree builds on, built by the regen with the same CLI. It loads through codegen's `compiler/generated-metadata.ts::upstreamLanguageOf`, so a file whose bytes its record does not name, or an absent one, is refused as `stale-parser`, naming the gen command; no other build stands in for it. An unknown name is refused (`assertGrammar`). `probe kind --shipped`, `loadLanguageForGrammar`'s base parser and the parse tests read upstream through it.
 
 
 ### `packages/tools/src/validate/common.ts::readNodeOf`
 
-The grammar's wrapped read, built from the generated wrap module's `wrapNode` and `hydrate`: the root, or the node a coordinate names, read `depth` levels down and wrapped, so nodes arrive under their source kind. The wrap module is required (`requireGrammarModule`): a module that cannot load, or lacks either export, throws, and each validator turns that into its failed run.
+The grammar's viewed read (`readersOver`): the root, or the node a coordinate names, read `depth` levels down and viewed, so nodes arrive under their source kind. Both views modules, of records and of objects, are required (`requireGrammarModule`): a module that cannot load, or lacks its `viewNode`, throws, and each validator turns that into its failed run.
 
 ### `packages/tools/src/validate/common.ts::SeatTable`
 
@@ -409,7 +409,7 @@ The grammar package's generated `kindIdFromName`, from the required types module
  * WASM if it exists, otherwise the base grammar's WASM from npm.
  *
  * The override WASM is built by every regen (`buildParserWasm`) and lives at
- * `packages/<grammar>/.sittir/parser.wasm`. When present, it carries
+ * `packages/<grammar>/.smtree/parser.wasm`. When present, it carries
  * all field labels from transform()/enrich() patches natively.
  */
 ```
@@ -659,7 +659,7 @@ Each copied node holds the layout of the node it copies by value (`layoutOf`): i
 
 ### `packages/tools/src/validate/common.ts::holdingTreeOf`
 
-Makes a copy hold the tree its original holds, through slots and trivia, and returns the copy. A parsed object holds its tree under a member only `@sittir/common` can write, which a spread copies and nothing that copies by string keys does (JSON, `Object.entries`, `detachCoordinates`). A coordinate that holds no tree is refused at render, so each tool that copies read data and still renders the copy passes the tree on here: `materializeDetached`, and the probe's JSON copy.
+Makes a copy hold the tree its original holds, through slots and trivia, and returns the copy. A parsed object holds its tree under a member only `@semmetree/common` can write, which a spread copies and nothing that copies by string keys does (JSON, `Object.entries`, `detachCoordinates`). A coordinate that holds no tree is refused at render, so each tool that copies read data and still renders the copy passes the tree on here: `materializeDetached`, and the probe's JSON copy.
 
 ### `packages/tools/src/validate/common.ts::detachedHoldingTree`
 
@@ -962,8 +962,8 @@ A factory rebuilds a node from its config alone, and trivia is not config, so th
  * three grammars in one process the final write contains every per-kind
  * entry observed in that run.
  *
- * Backend selection mirrors `buildReadHandle`: `SITTIR_BACKEND=native`
- * → `'native'`; anything else → `'ts'`. No-op when `SITTIR_METRICS=1`
+ * Backend selection mirrors `buildReadHandle`: `SMTREE_BACKEND=native`
+ * → `'native'`; anything else → `'ts'`. No-op when `SMTREE_METRICS=1`
  * is unset (the underlying `dumpMetrics` short-circuits).
  *
  * @see packages/common/src/metrics.ts for the accumulator + writer.
@@ -1016,7 +1016,7 @@ A separated list factory's options bag, built from the list's kind-level separat
 
 ### `packages/tools/src/validate/trivia-placement.ts::module`
 
-The trivia placement census behind `sittir tool trivia-placement`. It reads, it never changes behaviour. The owner rule is never re-derived here: placement comes from the parsed tree's trivia table. For every extra in a source's tree-sitter parse, the census finds the table entry that holds it. It records the owner's kind and the position (`leading`, `trailing` or `inner`), or `lost` when no side holds the extra. The summary counts each position. The command exits non-zero when any extra is lost, and a test pins every corpus and probe extra of rust, typescript and python to a placement.
+The trivia placement census behind `semmetree tool trivia-placement`. It reads, it never changes behaviour. The owner rule is never re-derived here: placement comes from the parsed tree's trivia table. For every extra in a source's tree-sitter parse, the census finds the table entry that holds it. It records the owner's kind and the position (`leading`, `trailing` or `inner`), or `lost` when no side holds the extra. The summary counts each position. The command exits non-zero when any extra is lost, and a test pins every corpus and probe extra of rust, typescript and python to a placement.
 
 ### `packages/tools/src/validate/trivia-placement.ts::descendants`
 
@@ -1106,7 +1106,7 @@ Such text is carried by a token tree-sitter hides from the node API: an unnamed 
 
 ### `packages/tools/src/validate/uncovered-content.ts::hiddenProducers`
 
-For a grammar symbol, the hidden token producers its rule reaches without crossing a visible node boundary, read from `.sittir/src/grammar.json`. It follows symbols into hidden (`_`-prefixed) and inline rules, and stops at visible symbols and at alias contents. It reports each unnamed `PATTERN` or non-literal `TOKEN`/`IMMEDIATE_TOKEN`, each hidden rule whose definition is a terminal, and each hidden external. Results are cached per symbol.
+For a grammar symbol, the hidden token producers its rule reaches without crossing a visible node boundary, read from `.smtree/src/grammar.json`. It follows symbols into hidden (`_`-prefixed) and inline rules, and stops at visible symbols and at alias contents. It reports each unnamed `PATTERN` or non-literal `TOKEN`/`IMMEDIATE_TOKEN`, each hidden rule whose definition is a terminal, and each hidden external. Results are cached per symbol.
 
 ### `packages/tools/src/validate/uncovered-content.ts::uncoveredRuns`
 
@@ -1114,7 +1114,7 @@ The trimmed, non-empty text runs of a node's span that no descendant span covers
 
 ### `packages/tools/src/validate/uncovered-content.ts::run`
 
-`sittir tool uncovered-content`: prints the census per grammar (one line per kind, then each distinct uncovered text with its count), or the census as JSON with `--json`. Exits 1 when any grammar has an uncovered node.
+`semmetree tool uncovered-content`: prints the census per grammar (one line per kind, then each distinct uncovered text with its count), or the census as JSON with `--json`. Exits 1 when any grammar has an uncovered node.
 
 ### `packages/tools/src/validate/from.ts::structuralDiff`
 
@@ -1125,6 +1125,8 @@ Shallow comparison of a `from()` result against the factory's: `$type`, the slot
 A read leaf whose stored kind differs from the kind the corpus shows (an in-place leaf alias reads as the shared anonymous token) is validated by its text: `from(node.$text)` is compared with `factory(nodeToConfig(node))`, and `from(node)` must return the same object. Either the read identity is kept or the row is an error. The scalarized text and constant leaves, which have no node, keep comparing `from(text)` with `factory(text)` through the same closure.
 
 An occurrence the read holds no node for is not a failure. The walk finds the first occurrence of each kind in the WASM tree, and when the native read has no node at its span, `unreadReason` names the model fact that explains it: inside an extra (`native-read-dropped-extra`, reported as trivia); under a parent the model stores as its text (`folded-into-parent-text`, a parent of `factoryShape` `text`, such as regex `zero_or_more` holding its `lazy` `?`); or a grammar symbol the model stores as its kind id (`read-as-unit-variant`, `isUnitModelType`, such as the `\-` a regex class reads as `bslash_dash`). An extra is reported as trivia. Any other kind is retried in later entries, so it is tested directly wherever some entry reads it as a node. A kind no entry reads as a node did not leave the grammar, it is stored inside its parent, so after the walk it is tested through the nearest ancestor of its first occurrence that the read holds, and that ancestor's result is credited to it; it counts toward the total like any tested kind. Each tested kind is one case, under its own name, and `total` and `casesByKind` are read from that one count (`KindCases`); a kind put back to be retried leaves it. An occurrence none of these explains stays an error.
+
+The read and the loose builders belong to one engine storing nodes as objects, whatever storage the run reads, while the strict builders run on the run's storage: a loose builder is handed the read node itself, which an arena engine's builders refuse, and the strict builder is handed plain data materialized from it. So an arena run compares a loose build of object nodes with a strict build of records.
 
 Each occurrence is compared by `validateAt`, which looks the node up by the kind it is read as and credits the pass or error to the kind being tested; the two differ only when an ancestor stands in.
 
@@ -1154,7 +1156,7 @@ Reads the grammar's reparse hosts from its node model once; `wrapForReparse` rea
 
 ### `packages/tools/src/validate/factory-storage.ts::loadFactoryModuleForGrammar`
 
-Loads everything factory storage validates against, or the one reason it could not: the raw factory map through `requireGrammarModule` (builders scoped to the existing engine), the validator-only calling conventions and slot metadata from the node model, factory identity from `loadStorageKindNameFromId`, the folds the node model records, and the wrapped read (`readNodeOf`). A node whose display is a fold rebuilds through the display's builder, and a fold with no builder fails its row, where any other kind with none is skipped; a copy shown as its source is a fold though its display and storage names are one. Every artifact is required, so a missing module, a module without its declared exports, or a failing types or wrap module returns `importFailure`, which the validator reports as a failed run rather than an empty 0/0 pass.
+Loads everything factory storage validates against, or the one reason it could not: the raw factory map through `requireGrammarModule` (builders scoped to the existing engine), the validator-only calling conventions and slot metadata from the node model, factory identity from `loadStorageKindNameFromId`, the folds the node model records, and the viewed read (`readNodeOf`). A node whose display is a fold rebuilds through the display's builder, and a fold with no builder fails its row, where any other kind with none is skipped; a copy shown as its source is a fold though its display and storage names are one. Every artifact is required, so a missing module, a module without its declared exports, or a failing types or views module returns `importFailure`, which the validator reports as a failed run rather than an empty 0/0 pass.
 
 ### `packages/tools/src/validate/factory-storage.ts::buildFactoryUntypedNode`
 
@@ -1170,11 +1172,11 @@ One stored value of a node as the storage comparison reads it: `$text` through `
 
 ### `packages/tools/src/grammar-internals.ts::Hydrate`
 
-The signature of a grammar's generated `hydrate` (`wrap.ts`): a stored value as an accessor would return it, a coordinate read `depth` levels down through the given tree and wrapped.
+The signature of `hydrate` over a grammar's views: a stored value as an accessor would return it, a coordinate read `depth` levels down through the given tree and viewed.
 
 ### `packages/tools/src/validate/common.ts::hydrateOf`
 
-The generated wrap module's `hydrate`, from the required module, so a validator hydrates read data on the same path as the accessors.
+The `hydrate` of `readersOver` for a grammar, so a validator hydrates read data on the same path as the accessors.
 
 ### `packages/tools/src/validate/gap-census.ts::adjacentPairs`
 
@@ -1394,7 +1396,7 @@ Runs one diagnostic call on a new native engine of a grammar's addon and dispose
 
 ### `packages/tools/src/validate/grammar-diagnostics-file.ts::readGrammarDiagnostics`
 
-Reads `packages/<grammar>/.sittir/grammar-diagnostics.json` (written by codegen's `writeGrammarDiagnosticsJson`) as report entries. Every on-disk field is kept; `location` is added from `ownerKind` (and `.slotName` when present). A missing file reads as no entries, since a grammar may not have been generated yet. A file that exists but does not parse reads as one `grammar-diagnostics-read-error` entry naming the path, so a corrupt file is reported rather than counted as clean. The validation report (`writeMergedValidationReport`) and the regen status lines (`regenerateGrammars`) both read through it.
+Reads `packages/<grammar>/.smtree/grammar-diagnostics.json` (written by codegen's `writeGrammarDiagnosticsJson`) as report entries. Every on-disk field is kept; `location` is added from `ownerKind` (and `.slotName` when present). A missing file reads as no entries, since a grammar may not have been generated yet. A file that exists but does not parse reads as one `grammar-diagnostics-read-error` entry naming the path, so a corrupt file is reported rather than counted as clean. The validation report (`writeMergedValidationReport`) and the regen status lines (`regenerateGrammars`) both read through it.
 
 ### `packages/tools/src/validate/grammar-diagnostics-file.ts::severitySummary`
 
@@ -1406,7 +1408,7 @@ Severities from most to least severe: `fail`, `error`, `warning`, `info`. The or
 
 ### `packages/tools/src/validate/grammar-diagnostics-file.ts::grammarDiagnosticsPath`
 
-The path of a grammar's `.sittir/grammar-diagnostics.json`, the one file `readGrammarDiagnostics` reads. A caller that must tell a grammar with nothing to report from one whose file was never written checks that the file exists here, since the reader returns no entries for both.
+The path of a grammar's `.smtree/grammar-diagnostics.json`, the one file `readGrammarDiagnostics` reads. A caller that must tell a grammar with nothing to report from one whose file was never written checks that the file exists here, since the reader returns no entries for both.
 
 ### `packages/tools/src/validate/display-families.ts::DisplayFamilies`
 
@@ -1594,7 +1596,7 @@ The ceilings an `--update` run writes: each count's ceiling lowered to the curre
 
 ### `packages/tools/src/validate/glossary-keys.ts::run`
 
-The `sittir tool glossary-keys` entry point. It measures the repo, reads the ceilings file, and prints the result in the requested form. With `update`, it writes the lowered ceilings and creates the file when absent. Otherwise it fails when any count exceeds its ceiling, or when a ceiling is not a non-negative integer, which is refused rather than compared as NaN.
+The `semmetree tool glossary-keys` entry point. It measures the repo, reads the ceilings file, and prints the result in the requested form. With `update`, it writes the lowered ceilings and creates the file when absent. Otherwise it fails when any count exceeds its ceiling, or when a ceiling is not a non-negative integer, which is refused rather than compared as NaN.
 
 ### `packages/tools/src/validate/glossary-keys.ts::enumerateSource`
 
@@ -1848,6 +1850,10 @@ Whether two texts carry the same spelled meaning under a delimiter spelling: the
 
 A grammar's engine of the named node storage, built with `createEngine`'s default options, for a check that reads one source through both storages side by side (`storage-parity`). It refuses a stale binary and a debug build as `loadNativeEngine` does, but it is not cached and takes neither validation's storage nor its `verifyStructure: 'runtime'`: a comparison of the storages is made on the engine a caller gets by default. The caller disposes it.
 
+### `packages/tools/src/validate/common.ts::loadObjectEngine`
+
+The cached engine of a grammar that stores nodes as objects, whatever storage the run reads, with the checks and render options of `loadNativeEngine`'s. The `from` check reads through it and runs its loose builders in it; `disposeNativeEngines` disposes it with the others.
+
 ### `packages/tools/src/validate/common.ts::loadAdoptingEngine`
 
 The cached native engine the read-render-parse check uses. Its parses adopt each source's style as the engine's options (`adoptStyle`), so it is cached apart from `loadNativeEngine`'s engine, whose options the other validators rely on.
@@ -2096,7 +2102,7 @@ Gives each difference to the first accepted shape it matches and counts them per
 
 ### `packages/tools/src/validate/storage-parity.ts::run`
 
-The `sittir tool storage-parity` command. It compares the two storages on each grammar's validation corpus (`loadCorpusEntries`, what the paired runner's validation kind reads) and prints, for each check, how many of its units are apart, then each accepted count against its ceiling and each unaccepted difference with both storages' answers (or the report and its verdict as JSON). It exits 1 unless the verdict passes.
+The `semmetree tool storage-parity` command. It compares the two storages on each grammar's validation corpus (`loadCorpusEntries`, what the paired runner's validation kind reads) and prints, for each check, how many of its units are apart, then each accepted count against its ceiling and each unaccepted difference with both storages' answers (or the report and its verdict as JSON). It exits 1 unless the verdict passes.
 
 ### `packages/tools/src/portable/misfits.ts::misfitsOf`
 
@@ -2106,9 +2112,17 @@ The places where a grammar map does not fit the vocabulary: each `fitsNoDefault`
 
 A grammar's misfits (`misfitsOf`) under its package tsconfig, read from its committed portable map without regenerating. The misfit ratchet (`packages/tools/tests/portable-misfit-ratchet.test.ts`) holds each count exactly at its ceiling in `portable-misfits.ceiling.json` beside it: a rise fails, and a fall asks for the ceiling to be lowered. Every grammar with a portable map has a ceiling.
 
+### `packages/tools/src/portable/input-census.ts::readsByPath`
+
+The structures the reads of a grammar's corpus hold, by path: every `$path` structure with no node in it, one for each shape a path reads in (which slots it has and what kind of value each holds), the shortest of each shape, shortest first. It is where the inputs of a census over build functions come from, so that they are inputs a caller could have.
+
+### `packages/tools/src/portable/input-census.ts::functionsByPath`
+
+The build functions of a portable engine by dotted path, families and their members alike.
+
 ### `packages/tools/src/portable/input-census.ts::inputCensus`
 
-What a language's portable build functions build, compared with what their types take, over inputs made from the language's own corpus. The corpus is read node by node, and each path keeps its shortest read of each shape. A build function gets each of those reads, only its path, its path with a `$value` of each type, a bare value of each type in place of the structure, and the read again with one thing changed: a slot left out, a text, a number or a boolean in a slot, a list emptied, doubled or given for one value, and one value given as a list of none, one and two, a structure without its `$path`, the bare value of one that has it. With `everyRead` it also gets one read of every path in every slot. A read its function can't build is tried as it is and not changed, since every change would fail for the same reason.
+What a language's portable build functions build, compared with what their types take, over inputs made from the language's own corpus. The corpus is read node by node, and each path keeps its shortest read of each shape. A build function gets each of those reads, only its path, its path with a `$value` of each type, a bare value of each type in place of the structure, and the read again with one thing changed: a slot left out, a text, a number or a boolean in a slot, a list emptied, doubled or given for one value, and one value given as a list of none, one and two, a structure without its `$path`, the bare value of one that has it. A name in a read, or in a structure one or more levels down, is replaced by a reserved word, and so is the `$value` of a structure whose value is a text: with the first word the build refuses there and with every one it takes. Each path and slot is tried once in the read itself and once in every slot that holds a structure of that path, since a slot may build it as another kind, which refuses other words. A name, and any other leaf that has a builder, is also replaced by the node that builder returns. With `everyRead` it also gets one read of every path in every slot, and with `everyWord` every word at every such name. A read its function can't build is tried as it is and not changed, since every change would fail for the same reason.
 
 The build judges by building. The type judges by one type-check of a file with a call per input: a call with an error is refused. An input that both take or both refuse is only counted; the others are `onlyType`, which would fail or write wrong code when run, and `onlyBuild`, which a caller could not write. A function no corpus source reads as (`unread`) is tried only with its path and the bare values.
 
@@ -2122,7 +2136,7 @@ One input that only one side takes: the path and slot it was changed at, what wa
 
 ### `packages/tools/src/portable/input-census.ts::InputExceptions`
 
-What `packages/tools/portable-input-exceptions.json` holds for a grammar: the differences between the type and the build by their reason, those found only with every read in every slot (`everyRead`), and the build functions no corpus source reads as. A difference names the path and slot, how the input differs, and what came out: the build's refusal, or the text it built. Another defect at the same place is so a new difference. The list can only shrink. A new difference is a type or a build to correct, and it goes on the list only when it can't be, with its reason.
+What `packages/tools/portable-input-exceptions.json` holds for a grammar: the differences between the type and the build by their reason, those found only with every read in every slot (`everyRead`) or every word at every name (`everyWord`), and the build functions no corpus source reads as. A difference names the path and slot, how the input differs, and what came out: the build's refusal, or the text it built. Another defect at the same place is so a new difference. The list can only shrink. A new difference is a type or a build to correct, and it goes on the list only when it can't be, with its reason.
 
 ### `packages/tools/src/portable/input-census.ts::inputExceptions`
 
@@ -2130,20 +2144,20 @@ The exceptions of every grammar with a portable build, read from their file.
 
 ### `packages/tools/src/portable/input-census.ts::censusChanges`
 
-How a census differs from the exceptions listed for it, one line each: a difference that isn't listed, with its input and the refusal; a listed one that no longer shows; a build function that lost its reads or gained some. Empty when they agree. A difference counts once per path and slot, change and outcome, however many inputs show it, so a new corpus entry adds a line only where it shows something new. With `everyRead` the exceptions found only that way are expected too.
+How a census differs from the exceptions listed for it, one line each: a difference that isn't listed, with its input and the refusal; a listed one that no longer shows; a build function that lost its reads or gained some. Empty when they agree. A difference counts once per path and slot, change and outcome, however many inputs show it, so a new corpus entry adds a line only where it shows something new. The exceptions found only with `everyRead` or `everyWord` are expected too when they are given.
 
 ### `packages/tools/src/portable/input-census.ts::PortableInputCensusOptions`
 
-The census command's options: the grammars (every one with exceptions listed by default), whether to put every read in every slot, and whether to print every row as JSON.
+The census command's options: the grammars (every one with exceptions listed by default), whether to put every read in every slot or every word at every name, and whether to print every row as JSON.
 
 ### `packages/tools/src/portable/input-census.ts::run`
 
-The census command: prints a line of counts per grammar and the changes against the exceptions, and returns 1 when there are any. With `everyRead` a grammar takes up to a minute and 2 GB, which is why the test runs without it.
+The census command: prints a line of counts per grammar and the changes against the exceptions, and returns 1 when there are any. With `everyRead` a grammar takes up to a minute and 2 GB, and `everyWord` doubles the inputs, which is why the test runs without them.
 
 ### `packages/tools/src/validate/encode-stack.ts::heightKinds`
 
-The structs of `node.rs` with a field stamped `#[height]`, read with sittir's rust engine. A file with none is refused.
+The structs of `node.rs` with a field stamped `#[height]`, read with semmetree's rust engine. A file with none is refused.
 
 ### `packages/tools/src/validate/encode-stack.ts::codecBounds`
 
-`RECURSION_LIMIT` and `ENCODE_STACK_BUDGET` as `codec.rs` declares them, read with sittir's rust engine. A missing one is refused.
+`RECURSION_LIMIT` and `ENCODE_STACK_BUDGET` as `codec.rs` declares them, read with semmetree's rust engine. A missing one is refused.

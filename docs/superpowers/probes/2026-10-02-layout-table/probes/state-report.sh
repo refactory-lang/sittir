@@ -16,7 +16,7 @@
 # missing from a state that really holds it; a listing from a run with state
 # merging off would not have that gap.
 grammar=$1; out=$2
-src=packages/$grammar/.sittir/src
+src=packages/$grammar/.smtree/src
 mkdir -p "$out/$grammar-parser"
 ./node_modules/.bin/tree-sitter generate "$src/grammar.json" -o "$out/$grammar-parser" --report-states-for-rule '*' > /dev/null 2> "$out/$grammar-states.txt"
 echo "$grammar: $(awk '/^state index: /{n++} END{print n+0}' "$out/$grammar-states.txt") states listed"

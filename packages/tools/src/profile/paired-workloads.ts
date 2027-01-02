@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { PerformanceObserver } from 'node:perf_hooks';
 import { setImmediate as nextTurn } from 'node:timers/promises';
 import { pathToFileURL } from 'node:url';
-import { stableGrammars } from '@sittir/codegen/grammars';
+import { stableGrammars } from '@semmetree/codegen/grammars';
 import { load } from '../codegen-surface.ts';
 import { SAMPLE_SOURCE } from '../sample-source.ts';
 import { harnessScript, type NodeStorage } from './paired-gate.ts';
@@ -132,6 +132,11 @@ interface UpdatedListModule {
 	updatedLists(engine: Engine): { timed(n: number): { steps: Readonly<Record<string, number>>; sha256: string } };
 }
 
+interface PlainNamesModule {
+	readonly PLAIN_NAMES: number;
+	plainNames(direct: Engine, portable: Engine): { timed(): { steps: Readonly<Record<string, number>>; sha256: string } };
+}
+
 interface HeldModule {
 	settle(): Promise<void>;
 	heldTrees(
@@ -164,9 +169,10 @@ export interface TreeRequest {
 	readonly storage: NodeStorage;
 }
 
-export const engineOf = async (request: TreeRequest): Promise<Engine> =>
-	((await import(pathToFileURL(`${request.tree}/packages/${request.grammar}/dist/index.js`).href)).default as { createEngine(options: { nodeStorage: NodeStorage }): Promise<Engine> }).createEngine({
-		nodeStorage: request.storage
+export const engineOf = async (request: TreeRequest, api?: 'portable'): Promise<Engine> =>
+	((await import(pathToFileURL(`${request.tree}/packages/${request.grammar}/dist/index.js`).href)).default as { createEngine(options: { nodeStorage: NodeStorage; api?: 'portable' }): Promise<Engine> }).createEngine({
+		nodeStorage: request.storage,
+		...(api === undefined ? {} : { api })
 	});
 
 export const addonOf = <T>(request: TreeRequest): T => createRequire(import.meta.url)(`${request.tree}/packages/${request.grammar}/native/index.cjs`) as T;
@@ -300,7 +306,7 @@ function listSample(list: ListSample, prefix: string, name: string): Sample {
 	};
 }
 
-async function rustWorkload(request: WorkloadRequest, engine: Engine): Promise<Workload> {
+async function rustWorkload(request: WorkloadRequest, engine: Engine, other: (api: 'portable') => Promise<Engine>): Promise<Workload> {
 	const construction = await scriptModule<ConstructionModule>('scripts/ci/paired-refs/construction-cases.mjs');
 	const cases = construction.constructionCases(engine);
 	const warmup = (batch: number): void => void cases.warmup(batch);
@@ -346,6 +352,23 @@ async function rustWorkload(request: WorkloadRequest, engine: Engine): Promise<W
 					return { name: updatedListName(n), rendered: sha256 };
 				});
 				return { values, identity, entries: () => identity.map(({ name, rendered }) => ({ name, rendered, edits: {} })) };
+			}
+		};
+	}
+	if (request.kind === 'names') {
+		const { PLAIN_NAMES, plainNames } = await scriptModule<PlainNamesModule>('scripts/ci/paired-refs/plain-names.mjs');
+		const names = plainNames(engine, await other('portable'));
+		const name = `${PLAIN_NAMES} plain names`;
+		return {
+			calibrated: true,
+			warmup: () => void names.timed(),
+			sample: () => {
+				const { steps, sha256 } = names.timed();
+				return {
+					values: Object.fromEntries(Object.entries(steps).map(([step, ms]) => [`${name}.${step}`, ms])),
+					identity: { name, rendered: sha256 },
+					entries: () => [{ name, rendered: sha256, edits: {} }]
+				};
 			}
 		};
 	}
@@ -574,11 +597,11 @@ async function libraryWorkload(request: WorkloadRequest): Promise<Workload> {
 	};
 }
 
-export async function workload(request: WorkloadRequest, engine: () => Promise<Engine>): Promise<Workload> {
+export async function workload(request: WorkloadRequest, engine: (api?: 'portable') => Promise<Engine>): Promise<Workload> {
 	const { held, rebuilt, grammar } = KINDS[request.kind];
 	if (held !== undefined) return heldWorkload(request, await engine(), held);
 	if (rebuilt !== undefined) return rebuiltWorkload(await engine(), rebuilt);
-	if (grammar === 'rust') return rustWorkload(request, await engine());
+	if (grammar === 'rust') return rustWorkload(request, await engine(), engine);
 	switch (request.kind) {
 		case 'built':
 			return builtWorkload(request, await engine());
