@@ -336,7 +336,8 @@ describe.each(['arena', 'object'] as const)('comments stay with the value they b
 		['if x:\n    pass  # noqa\n    # last\ny\n', 'if x:\n    pass # noqa\n    # last\ny\n'],
 		['if x: a; pass  # noqa\nelse: pass\n', 'if x:\n    a\n    pass # noqa\nelse:\n    pass\n'],
 		['if x: pass  # noqa\n', 'if x:\n    pass # noqa\n'],
-		['def f():  # type: ignore\n    pass\n', 'def f():\n    # type: ignore\n    pass\n']
+		['def f():  # type: ignore\n    pass\n', 'def f():\n    # type: ignore\n    pass\n'],
+		['if x:\n    pass\nelif y:  # head\n    # first\n    a  # tail\n', 'if x:\n    pass\nelif y:\n    # head\n    # first\n    a # tail\n']
 	])('writes a comment on a python word in its place, and the same again, from %j', (source, written) => {
 		const once = rebuilt(other, source);
 		expect(once).toBe(written);
@@ -345,6 +346,14 @@ describe.each(['arena', 'object'] as const)('comments stay with the value they b
 
 	it.each([{ $value: 'x' }, { bogus: 1 }])('refuses %j on a python word in a list of statements, as on the word alone', (extra) => {
 		expect(() => other.build.file({ $path: 'file', statements: [{ $path: 'statement.empty', ...extra }] })).toThrow(`statement.empty has no slot ${Object.keys(extra)[0]}`);
+	});
+
+	it.each([
+		['empty', 'pass'],
+		['break', 'break'],
+		['continue', 'continue']
+	])('takes a python word in a list of statements by its shortest path, %s', (path, word) => {
+		expect(String(other.render(other.build.file({ $path: 'file', statements: [{ $path: path, $trivia: { leading: [line(' c')] } }] })))).toBe(`# c\n${word}\n`);
 	});
 
 	it('keeps a comment on the word it trails on a line of two python statements', () => {

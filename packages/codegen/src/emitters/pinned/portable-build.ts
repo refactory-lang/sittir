@@ -1378,7 +1378,8 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		wordPathsOf(slot, skip).map(({ path, kind, seat }) => {
 			const written = wrapOne((seat.within ?? []).slice(skip), num(kind));
 			const built = carriesComments && !owner.startsWith('comment.') ? call(id(uses('commentedBuild')), written, value, id(uses('commentNodes')), id('isStructure'), str(path)) : written;
-			return when(binary(dot(value, '$path'), '===', str(path)), block(t.expressionStatement(call(id(uses('refuseUnheld')), str(path), value)), ret(built)));
+			const spelled = [path, ...(input.tails?.[owner]?.[slot.name]?.[path] ?? [])].map((spelling) => binary(dot(value, '$path'), '===', str(spelling)));
+			return when(or(spelled)!, block(t.expressionStatement(call(id(uses('refuseUnheld')), str(path), value)), ret(built)));
 		});
 
 	const slotFunctionOf = (name: string, owner: string, arm: PortableBuildArm, slot: PortableSlotRoute, skip: number, every: readonly PortableSeat[]): string => {
@@ -1421,7 +1422,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 				() => t.throwStatement(t.newExpression({ callee: 'Error', arguments: t.arguments(str(`${owner}.${slot.name} takes no structure`)) }))
 			)
 		);
-		recordItemType(name, at, text !== undefined, wordPathsOf(slot, skip).map(({ path }) => path));
+		recordItemType(name, at, text !== undefined, wordPathsOf(slot, skip).flatMap(({ path }) => [path, ...(at.tails[path] ?? [])]));
 		const forwarded = reseats
 			? [t.lexicalDeclaration({ kind: 'const', declarators: [t.variableDeclaratorPlain({ name: again, type: t.typeAnnotation(uses('SeatAgain')), value: untyped(['value'], call(id(name), id('value'))) })] })]
 			: [];

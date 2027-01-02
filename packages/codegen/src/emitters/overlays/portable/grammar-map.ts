@@ -589,7 +589,7 @@ export function mapTailsOf(slots: ReadonlyMap<string, ReadonlyMap<string, ExactS
 		const tailed = [...sets].sort(([a], [b]) => byCodepoint(a, b)).flatMap(([slot, set]) => {
 			const heads = headsOf(set);
 			if (slots.get(path)?.has(slot) !== true) return heads.length === 0 ? [] : [[slot, heads] as const];
-			const tails = tailsOf(set.kinds, viewed, heads.map(([, head]) => head));
+			const tails = tailsOf(set.kinds, set.lineList === true ? new Set([...viewed, ...set.kinds]) : viewed, heads.map(([, head]) => head));
 			for (const [admitted, tail] of tails)
 				if (grammarPaths.has(tail))
 					throw emitShapeFailure({
