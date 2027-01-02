@@ -2442,8 +2442,23 @@ function interiorTreeOf(rule: RenderRule): InteriorTree {
 }
 
 export type TemplateToken =
-	| { readonly type: typeof STRING; readonly within: readonly string[]; readonly value: string; readonly resolvedKindId?: number; readonly optional?: true }
-	| { readonly type: typeof SYMBOL; readonly within: readonly string[]; readonly field?: string; readonly name: string; readonly literal?: string; readonly kindId?: number };
+	| {
+			readonly type: typeof STRING;
+			readonly within: readonly string[];
+			readonly value: string;
+			readonly resolvedKindId?: number;
+			readonly storageKindId?: number;
+			readonly optional?: true;
+	  }
+	| {
+			readonly type: typeof SYMBOL;
+			readonly within: readonly string[];
+			readonly field?: string;
+			readonly name: string;
+			readonly literal?: string;
+			readonly kindId?: number;
+			readonly aliasedTo?: string;
+	  };
 
 interface TemplateWalkCtx {
 	readonly within: readonly string[];
@@ -2457,10 +2472,10 @@ function collectTemplateTokens(rule: RenderRule, ctx: TemplateWalkCtx): void {
 	const optional = ctx.optional || rule.multiplicity === 'optional' || rule.multiplicity === 'array';
 	switch (rule.type) {
 		case STRING:
-			ctx.out.push({ type: STRING, within, value: rule.value, resolvedKindId: rule.resolvedKindId, ...(optional ? { optional } : {}) });
+			ctx.out.push({ type: STRING, within, value: rule.value, resolvedKindId: rule.resolvedKindId, storageKindId: rule.storageKindId, ...(optional ? { optional } : {}) });
 			return;
 		case SYMBOL:
-			if (rule.nonterminal === false) ctx.out.push({ type: SYMBOL, within, field, name: rule.name, literal: rule.literal, kindId: rule.kindId });
+			if (rule.nonterminal === false) ctx.out.push({ type: SYMBOL, within, field, name: rule.name, literal: rule.literal, kindId: rule.kindId, aliasedTo: rule.aliasedTo });
 			return;
 		default: {
 			const inner = rule as { readonly members?: readonly RenderRule[]; readonly content?: RenderRule };

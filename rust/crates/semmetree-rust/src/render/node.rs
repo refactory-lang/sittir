@@ -33044,7 +33044,7 @@ fn prepare_range_expression_upper_bounded<N: RangeExpressionUpperBoundedPrepare 
 }
 
 #[derive(Debug, Clone, PartialEq,::semmetree_core::Node)]
-#[node(kind = kind::RANGE_EXPRESSION_UNBOUNDED, layout = [kind::_RANGE_EXPRESSION_UNBOUNDED], words = 2, order = [], edges =([token(kind::_RANGE_EXPRESSION_UNBOUNDED)], [token(kind::_RANGE_EXPRESSION_UNBOUNDED)]), fields = RangeExpressionUnboundedFields, prepare = RangeExpressionUnboundedPrepare, view = RangeExpressionUnboundedNodeRecord, prepare_fn = prepare_range_expression_unbounded)]
+#[node(kind = kind::RANGE_EXPRESSION_UNBOUNDED, layout = [kind::DOT_DOT], words = 2, order = [], edges =([token(kind::_RANGE_EXPRESSION_UNBOUNDED)], [token(kind::_RANGE_EXPRESSION_UNBOUNDED)]), fields = RangeExpressionUnboundedFields, prepare = RangeExpressionUnboundedPrepare, view = RangeExpressionUnboundedNodeRecord, prepare_fn = prepare_range_expression_unbounded)]
 pub struct RangeExpressionUnboundedNode {
     #[wire(key = "$_layout")]
     #[layout]

@@ -1644,7 +1644,7 @@ supertype only by shape has none.
 
 ### `packages/model/src/rule.ts::StringRule`
 
-A literal aliased to a named symbol carries `aliasedTo` and `aliasedToId`, the parser's name and kind id for the node it reads as. `followedBy` is the pattern source of the text that has to come next for the parser to give this token; it is no part of the token's text.
+A literal aliased to a named symbol carries `aliasedTo` and `aliasedToId`, the parser's name and kind id for the node it reads as. One that stands for a token an alias shows as this text carries that token's kind id as `storageKindId`, and `resolvedKindId` is the id it is shown as: C#'s `alias($.interpolation_start_quote, '"')` is a `"` stored as `interpolation_start_quote`. `followedBy` is the pattern source of the text that has to come next for the parser to give this token; it is no part of the token's text.
 
 ```text
 // ---------------------------------------------------------------------------

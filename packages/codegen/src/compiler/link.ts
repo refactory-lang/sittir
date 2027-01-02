@@ -1843,7 +1843,14 @@ function resolveRule(rule: Rule<'link'>, ctx: LinkCtx, currentName: string): Rul
 				!isParserHiddenKind(rule.value, ctx.kindEntries) &&
 				!ctx.isWordShaped(rule.value)
 			) {
-				return literalReplacing({ type: STRING, value: rule.value }, aliasesImmediateToken(rule.content, ctx), rule.id, [rule, rule.content]);
+				const under = aliasedSymbolWithin(rule.content);
+				const storage = under === undefined ? undefined : findEntryForKindName(ctx.kindEntries, under.name);
+				return literalReplacing(
+					{ type: STRING, value: rule.value, ...(storage?.terminal === true ? { storageKindId: storage.id } : {}) },
+					aliasesImmediateToken(rule.content, ctx),
+					rule.id,
+					[rule, rule.content]
+				);
 			}
 			return resolveRule(rule.content, ctx, currentName);
 		}

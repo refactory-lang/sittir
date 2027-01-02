@@ -231,19 +231,20 @@ const RENDER_MARKERS: ReadonlySet<string> = new Set([INDENT_TEXT, DEDENT_TEXT]);
 
 export interface LayoutToken {
 	readonly id: number;
+	readonly parsedId: number;
 	readonly text: string | undefined;
 }
 
 export function layoutTokenIds(node: AbstractAssembledCompound, ctx: ReadFactsCtx, slots: readonly AssembledNonterminal[]): number[] {
-	return [...new Set(layoutTokens(node, ctx, slots).map(({ id }) => id))];
+	return [...new Set(layoutTokens(node, ctx, slots).map(({ parsedId }) => parsedId))];
 }
 
 export function layoutTokens(node: AbstractAssembledCompound, ctx: ReadFactsCtx, slots: readonly AssembledNonterminal[]): LayoutToken[] {
 	const slotFields = new Set(slots.map((slot) => slot.fieldName));
 	const slotKinds = new Set(slots.flatMap(slotKindNames));
 	const tokens: LayoutToken[] = [];
-	const add = (id: number, text: string | undefined): void => {
-		if (!tokens.some((token) => token.id === id && token.text === text)) tokens.push({ id, text });
+	const add = (id: number, parsedId: number, text: string | undefined): void => {
+		if (!tokens.some((token) => token.id === id && token.parsedId === parsedId && token.text === text)) tokens.push({ id, parsedId, text });
 	};
 	const externals = new Set((ctx.nodeMap.externals ?? []).flatMap((entry) => (entry.type === SYMBOL ? [entry.name] : [])));
 	if (node instanceof AssembledLexedPattern) return tokens;
@@ -252,7 +253,7 @@ export function layoutTokens(node: AbstractAssembledCompound, ctx: ReadFactsCtx,
 		if (token.type === STRING) {
 			if (RENDER_MARKERS.has(token.value)) continue;
 			if (token.resolvedKindId === undefined) throw new Error(`node.rs: '${node.kind}' layout token ${JSON.stringify(token.value)} has no stamped kind id`);
-			add(token.resolvedKindId, token.value);
+			add(token.resolvedKindId, token.storageKindId ?? token.resolvedKindId, token.value);
 			continue;
 		}
 		const referenced = ctx.nodeMap.nodes.get(token.name);
@@ -260,7 +261,8 @@ export function layoutTokens(node: AbstractAssembledCompound, ctx: ReadFactsCtx,
 		const fixed = token.field === undefined ? token.literal !== undefined || externals.has(token.name) || (fixedLeaf && !slotKinds.has(token.name)) : fixedLeaf;
 		if (!fixed) continue;
 		if (token.kindId === undefined) throw new Error(`node.rs: '${node.kind}' layout symbol '${token.name}' has no stamped kind id`);
-		add(token.kindId, token.literal ?? fixedTextOfKind(referenced));
+		const inlined = token.aliasedTo === undefined && fixedLeaf && isParserHiddenKind(referenced.kind, ctx.kindEntries) ? storageNodeOf(referenced).resolvedKindId : undefined;
+		add(token.kindId, inlined ?? token.kindId, token.literal ?? fixedTextOfKind(referenced));
 	}
 	return tokens;
 }
