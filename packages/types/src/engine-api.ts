@@ -693,6 +693,8 @@ export type PortableSurfaceOptions<API extends LanguageAPI = LanguageAPI, R = AP
  * language that has the path, builds nodes from structures, and renders the nodes it built.
  */
 export interface PortableSurface<API extends PortableLanguageAPI> extends EngineIdentity<API>, Disposable {
+	/** The language this engine was created for. Its `name` tells the engines of several languages in one list apart. */
+	readonly language: EngineIdentity<API>['language'];
 	/**
 	 * Per vocabulary path, the function that builds it: `engine.build.statement.return({ expression: 1 })`. Each takes the path's structure, as
 	 * {@link parse} and {@link project} give it, and returns a node of this language, built as a strict engine builds it. A path the language has

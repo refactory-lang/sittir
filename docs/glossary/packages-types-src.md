@@ -762,6 +762,10 @@ The trivia attached to the node.
 
 Every ERROR and MISSING region of the source, in source order; empty when the source parsed cleanly.
 
+### `packages/types/src/engine-api.ts::PortableSurface`
+
+An engine's portable surface. It states `language` itself, with the type `EngineIdentity` gives it, so that it stands before every other member: TypeScript compares an interface's own members in the order they are written, and the inherited ones after them. Two languages' surfaces are compared whenever a list holds both. The type of `parse` can't be compared by the type argument alone, so the compiler goes through the members, and the language's `name`, a literal type, ends the comparison at the first one. With `build` first it compares every builder of the two languages, which costs ten million instantiations for typescript and csharp and makes `tsc` report TS2589.
+
 ### `packages/types/src/engine-api.ts::PortableSurfaceOptions`
 
 The options a portable surface takes.

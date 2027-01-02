@@ -44,8 +44,7 @@ describe.each(['object', 'arena'] as const)('build.identifier with several names
 
 	it('builds the plain name from one, as text and as node', () => {
 		type Names = { identifier(...names: unknown[]): { $render(): unknown } };
-		const listed = (...engines: readonly { readonly build: unknown }[]) => engines;
-		for (const engine of listed(ts, jv, cs, py, rs, g)) {
+		for (const engine of [ts, jv, cs, py, rs, g]) {
 			const build = engine.build as Names;
 			expect(textOf(build.identifier('a'))).toBe('a');
 			expect(textOf(build.identifier(build.identifier('a'), 'b'))).toMatch(/^a(\.|::)b$/);
