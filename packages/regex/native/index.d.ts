@@ -157,10 +157,10 @@ export declare function arenaCopy(engine: object, batch: Uint32Array): number
  * r" `query::NamedAddress`), and the batch names each node it
  * r" finds and its start the same way (`query::NamedBatch`), with
  * r" the route from the start to each (`query::BatchRoutes`), as
- * r" JSON `{ items, resume, origin, prefixes, routes }`. `read` is
+ * r" JSON `{ items, resume, origin, prefixes, routes, offsets }`. `read` is
  * r" the read the node's route starts at (`supplied_read`), and
  * r" `text` and `start` say where the bytes of the record `from`
- * r" names lie (`named_bytes`).
+ * r" names lie (`named_place`).
  * r" Refuses an engine already disposed, a read no longer live, a
  * r" name of a record it did not leave, and a plan whose pattern
  * r" the native matcher cannot compile.
@@ -172,7 +172,7 @@ export declare function arenaDescendants(engine: object, from: string, kinds: Ar
  * r" the built arena that stand as they were read: `starts` (a
  * r" JSON array of `query::NamedAddress`) names each by its record,
  * r" of one read or several, whose bytes lie where `places` says
- * r" (`placed_bytes`), and the batch names what it finds as
+ * r" (`place_at`), and the batch names what it finds as
  * r" `arenaDescendants` does. Refuses an engine already disposed,
  * r" a record that is no such part, and a plan whose pattern the
  * r" native matcher cannot compile.
@@ -240,7 +240,7 @@ export declare function arenaMoveToOutput(engine: object, owner: number, to: num
  * r" arena: `addresses` (a JSON array of `query::NamedAddress`)
  * r" names each past the call, all in `read`, the read their
  * r" routes start at (`supplied_read`), in records whose bytes lie
- * r" where `places` says (`placed_bytes`). Refuses an engine already
+ * r" where `places` says (`place_at`). Refuses an engine already
  * r" disposed, a read no longer live, a name of a record it did
  * r" not leave, and a plan whose pattern the native matcher cannot
  * r" compile.
@@ -320,7 +320,7 @@ export declare function arenaRelease(engine: object, batch: Float64Array, told?:
  * r" side writes went to. Its options are `options` over this
  * r" engine's; its layout's line breaks take their newline. `read` is the read the
  * r" record's route starts at (`RouteRead`), and `text` and `start`
- * r" say where its bytes lie (`named_bytes`). Refuses an address
+ * r" say where its bytes lie (`named_place`). Refuses an address
  * r" naming no record its words admit, a read that did not write
  * r" the record (`refuse_other_read`), a `source` no read wrote,
  * r" and a record whose render refuses.
@@ -334,7 +334,7 @@ export declare function arenaRender(engine: object, owner: object, address: numb
  * r" `options` over the engine's, from the arena alone; `templates`
  * r" as `renderAt`. `read` is the read the node's route starts at
  * r" (`RouteRead`), and `text` and `start` say where the bytes of
- * r" the record it names lie (`named_bytes`). Refuses an engine
+ * r" the record it names lie (`named_place`). Refuses an engine
  * r" already disposed, a number
  * r" that is no key, a read no longer the one named or that did not
  * r" write the name's record, a name no read's record holds, and a
@@ -375,7 +375,7 @@ export declare function arenaSnapshotLayouts(engine: object, node: number, holde
  * r" side, one word for the sides on which a read leaves out of the
  * r" record's bytes what its first or last value holds there: 1 for
  * r" the leading and 2 for the trailing side. `text` and `start` say
- * r" where the record's bytes lie (`named_bytes`). Refuses an engine
+ * r" where the record's bytes lie (`named_place`). Refuses an engine
  * r" already disposed, and a record that names no bytes.
  */
 export declare function arenaStanding(engine: object, at: number, values: boolean, text?: number | undefined | null, start?: number | undefined | null): Array<number>

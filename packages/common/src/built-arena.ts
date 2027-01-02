@@ -31,7 +31,7 @@ import { builtLeafOf, arenaRefOf, handleArenaOf, liveRecordAt, packSite, refuseR
 import { isPlaced, leafLiteral, notePlace, type LeafLiteral, type LeafPlace } from './leaf-literal.ts';
 import { cacheOf, freedRecord, linkUnder, parsedLeaf, parsedPosition } from './record-view.ts';
 import { memberIn } from './spelled.ts';
-import { BUILT_OWNER, CALLBACK_IN_BUILD, endRoot, HANDLE, heldRootOf, isBeingUpdated, isExpired, isInCallback, isLeafHandle, isLeafLiteral, isRecordPosition, LEAF_TEXT, LINK, NO_STEP, noteChange, OWN_LINK, ownStartOf, PLACED_WHILE_UPDATED, readOfLink, refuseExpiredLink, RELEASE_COUNT, replaceStart, resolveRoot, RETURNED_ROOT, SCOPE_IN_BUILD, takeMembers, UPDATE_IN_BUILD, type LeafHandle, type LeafMaker, type LeafSite, type Link, type RecordHandle, type RecordPosition, type RouteRoot, type RouteStep, type Routed, type RoutedCoordinate, type TextPlace, type TreeOwner } from './handle.ts';
+import { BUILT_OWNER, CALLBACK_IN_BUILD, endRoot, HANDLE, heldRootOf, isBeingUpdated, isExpired, isInCallback, isLeafHandle, isLeafLiteral, isRecordPosition, LEAF_TEXT, LINK, NO_STEP, noteChange, OWN_LINK, OWN_TEXT, ownStartOf, PLACED_WHILE_UPDATED, readOfLink, refuseExpiredLink, RELEASE_COUNT, replaceStart, resolveRoot, RETURNED_ROOT, SCOPE_IN_BUILD, takeMembers, UPDATE_IN_BUILD, type LeafHandle, type LeafMaker, type LeafSite, type Link, type RecordCoordinate, type RecordHandle, type RecordPosition, type RouteRoot, type RouteStep, type Routed, type RoutedCoordinate, type TextPlace, type TreeOwner } from './handle.ts';
 import { keepExemplar } from './exemplars.ts';
 import { forEachTriviaList, mapTriviaEntries, TRIVIA_SIDES, type TriviaSides } from './trivia.ts';
 
@@ -503,7 +503,7 @@ function noStep(at: number): string {
 	return `the route to the record at ${at} names no step from its holder, so nothing says which slot holds it`;
 }
 
-function startOf(at: number, allocation: number, scope: number, read: Link['read']): RouteRoot {
+function startOf(at: number, allocation: number, scope: number, read: RouteRoot['read']): RouteRoot {
 	const start = { link: null, word: OWN_LINK, item: -1, at, allocation, read, root: undefined as RouteRoot | undefined, text: 0, start: 0, scope, owner: undefined, layout: undefined };
 	start.root = start as RouteRoot;
 	return start as RouteRoot;
@@ -1015,10 +1015,10 @@ export class Arena {
 		this.#mintedWords[made] = RELEASED_WORDS;
 		endRoot(link as RouteRoot, RETURNED);
 		this.#releaseCount++;
-		return this.#ownRoot(at, link!.read, errors) as T;
+		return this.#ownRoot(at, (link as RouteRoot).read, errors) as T;
 	}
 
-	#ownRoot(at: number, read: Link['read'], errors: readonly unknown[] | undefined): object {
+	#ownRoot(at: number, read: RouteRoot['read'], errors: readonly unknown[] | undefined): object {
 		const start = startOf(at, this.allocationOf(at), 0, read);
 		return errors === undefined ? this.node(at, start, OWN_LINK) : this.#documentView(at, start, errors);
 	}
@@ -2163,15 +2163,25 @@ export class Arena {
 	}
 
 	placed(link: Link): TextPlace {
-		if (link.text !== 0) return link;
+		if (link.text !== 0) {
+			if (placement.checked) this.#checkPlaced(link);
+			return link;
+		}
 		const { at, link: holder, word, item } = link;
 		const isRead = readOfLink(link) !== undefined;
 		const held = isRead ? this.#spanOf(at, holder, word, item) : this.#spanIn(this.#sideUnder(at));
 		if (held === undefined) return link;
 		if (!isRead) return { text: held.entry, start: held.span.start };
+		if (placement.checked && holder === null && held.entry !== this.sourceOf(readOfLink(link)!)) throw new Error(`the root at ${at} is not in the source of its read`);
 		link.text = held.entry;
 		link.start = held.span.start;
 		return link;
+	}
+
+	#checkPlaced({ at, allocation, text, start }: Link): void {
+		const held = this.#spanIn(this.#sideUnder(at));
+		if (this.allocationAt(at) !== allocation) return;
+		if (held?.entry !== text || held.span.start !== start) throw new Error(`the record at ${at} starts at ${held?.span.start} of ${held?.entry}, and its link says at ${start} of ${text}`);
 	}
 
 	placeOfView(view: object): TextPlace | undefined {
@@ -2188,8 +2198,8 @@ export class Arena {
 	}
 
 	/** The bytes the leaf whose TextRef at `textRef` holds `fields` took in the source of `read`, the read that left it: its slice of the source, or, inside a comment, whose text is its own, its position. */
-	leafSpan(textRef: number, read: ReadIdentity, { entry, offset, length }: TextRefFields = this.textRefFields(textRef)): ByteSpan {
-		return length === undefined || entry !== this.sourceOf(read) ? this.#positionOf(read, textRef) : { start: offset, end: offset + length };
+	leafSpan(textRef: number, { root }: Link, { entry, offset, length }: TextRefFields): ByteSpan {
+		return length === undefined || entry !== this.placed(root).text ? this.#positionOf(readOfLink(root)!, textRef) : { start: offset, end: offset + length };
 	}
 
 	/** Whether the cell at `word` and `item` of the read's record at `holder` names the record's own node, as its side record says. */
@@ -3660,7 +3670,11 @@ export class Arena {
 	linkOf(holder: RecordPosition): Link | null {
 		const { $link: link = null, $cellWord: word = NO_STEP, $item: item = -1, $at: at } = holder;
 		if (link === null) return null;
-		return word === OWN_LINK ? this.#ownStart(holder, link as RouteRoot) : this.linkTo(link, word, item, at);
+		if (word === OWN_LINK) return this.#ownStart(holder, link as RouteRoot);
+		const own = readOfLink(link) === undefined ? undefined : holder.$_layout?.at;
+		if (own === undefined) return this.linkTo(link, word, item, at);
+		const { text, start } = own[OWN_TEXT] ?? { text: this.placed(link.root).text, start: own.$span.start };
+		return this.linkTo(link, word, item, at, text, start);
 	}
 
 	#ownStart(root: RecordPosition, start: RouteRoot): RouteRoot {
@@ -3668,8 +3682,8 @@ export class Arena {
 		return ((root as Placed).$link = startOf(root.$at, this.allocationOf(root.$at), start.scope, BUILT_OWNER)) as RouteRoot;
 	}
 
-	linkTo(link: Link, word: number, item: number, at: number): Link {
-		return { link, word, item, at, allocation: this.allocationOf(at), read: link.read, root: link.root, text: 0, start: 0 };
+	linkTo(link: Link, word: number, item: number, at: number, text = 0, start = 0): Link {
+		return { link, word, item, at, allocation: this.allocationOf(at), root: link.root, text, start };
 	}
 
 	allocationAt(at: number): number | undefined {
@@ -3732,7 +3746,7 @@ export class Arena {
 		if (site === undefined) this.#refuseOtherKind(link.at, kind);
 		else {
 			const cell = this.#cellAt(link.at, this.#cellPlace(this.kindAt(link.at), site[0]!), site[1]!);
-			const holds = cell?.form === 'leaf' && cell.kind === kind && (built === undefined ? isSameSpan(this.leafSpan(cell.text, readOfLink(link)!, this.textRefFields(cell.text, link, site[0], site[1])), named!.$span) : cell.text === built.$textRef.at);
+			const holds = cell?.form === 'leaf' && cell.kind === kind && (built === undefined ? isSameSpan(this.leafSpan(cell.text, link!, this.textRefFields(cell.text, link, site[0], site[1])), named!.$span) : cell.text === built.$textRef.at);
 			if (!holds) throw new Error(noLongerHolds(link.at, `the leaf of kind ${kind}`));
 		}
 		return this.#routeUp(link, site === undefined ? [] : [this.#stepsAt(link.at, site[0]!, site[1]!)]);
@@ -4211,9 +4225,11 @@ export class Arena {
 	}
 
 	/** The bytes the record at `at` took in the source of `read`, the read that left it: its side record's span, or, for one over a text of its own, a comment's, one inside a comment or an opaque token's, its position. */
-	recordSpan(at: number, read: ReadIdentity, holder?: Link | null, word?: number, item?: number): ByteSpan {
+	recordCoordinate(at: number, kind: number, read: ReadIdentity, holder: Link | null, word: number, item: number): RecordCoordinate {
 		const held = this.#spanOf(at, holder, word, item);
-		return held === undefined || held.entry !== this.sourceOf(read) ? this.#positionOf(read, at) : held.span;
+		const inSource = held !== undefined && held.entry === (holder === null ? this.sourceOf(read) : this.placed(holder.root).text);
+		const coordinate = { $node: at, $span: inSource ? held.span : this.#positionOf(read, at), $type: kind } as unknown as RecordCoordinate;
+		return inSource || held === undefined ? coordinate : { ...coordinate, [OWN_TEXT]: { text: held.entry, start: held.span.start } };
 	}
 
 	/** The text the record at `at` keeps beside its cells, a directive's or an opaque token's, held once more for a copy of that record; `undefined` for a record that keeps none. */
@@ -4264,7 +4280,7 @@ export class Arena {
 	named(name: { readonly $node: number; readonly $site?: CellSite; readonly $span: { readonly start: number; readonly end: number }; readonly $type: number } | NamedLeaf, link: Link | null = (name as RoutedCoordinate)[LINK] ?? null, word = NO_STEP, item = -1): unknown {
 		if ('$textRef' in name) {
 			const text = this.textRefFields(name.$textRef, link, name.$site?.[0], name.$site?.[1]);
-			return parsedLeaf(this, name.$node, text.kind, this.leafSpan(name.$textRef, readOfLink(link)!, text), name.$site, this.liveRead(name.$node), undefined, text, link);
+			return parsedLeaf(this, name.$node, text.kind, this.leafSpan(name.$textRef, link!, text), name.$site, this.liveRead(name.$node), undefined, text, link);
 		}
 		return name.$site === undefined ? this.node(name.$node, link, word, item) : parsedLeaf(this, name.$node, name.$type, name.$span, name.$site, this.liveRead(name.$node), undefined, undefined, link);
 	}

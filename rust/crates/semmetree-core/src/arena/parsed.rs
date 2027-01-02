@@ -152,7 +152,7 @@ fn cells_name_leaves<N: RecordCells>(runs: &mut super::RunNodes<'_>, arena: &dyn
     for (shape, item, cell) in super::view::parsed_cells(arena, at, N::shape)? {
         let Cell::Leaf { kind, text, .. } = cell else { continue };
         let site = super::site::node_site(arena, N::shape, crate::types::NodeId::leaf(at.0, shape.word, item))?;
-        let Some(index) = runs.index_at(site, holder.bytes) else { return Ok(false) };
+        let Some(index) = runs.index_at(site, holder.bytes.into()) else { return Ok(false) };
         let kid = runs.kid(index);
         if Some(kid.span()) != runs.leaf_place(holder, text)? || (index != own && (kid.display != kind || runs.parent(index).is_none())) {
             return Ok(false);

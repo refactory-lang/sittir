@@ -26,7 +26,6 @@ export interface Link {
 	readonly item: number;
 	readonly at: number;
 	readonly allocation: number;
-	readonly read: ReadIdentity | typeof BUILT_OWNER;
 	readonly root: RouteRoot;
 	text: number;
 	start: number;
@@ -35,7 +34,8 @@ export interface Link {
 export type TextPlace = Pick<Link, 'text' | 'start'>;
 
 export function readOfLink(link: Link | null | undefined): ReadIdentity | undefined {
-	return link == null || typeof link.read === 'string' ? undefined : link.read;
+	const read = link?.root.read;
+	return typeof read === 'string' ? undefined : read;
 }
 
 export interface RouteRoot extends Link {
@@ -44,6 +44,7 @@ export interface RouteRoot extends Link {
 	item: number;
 	at: number;
 	allocation: number;
+	readonly read: ReadIdentity | typeof BUILT_OWNER;
 	root: RouteRoot;
 	owner?: TreeOwner<RouteRoot> | undefined;
 	layout?: { at?: NodeCoordinate | undefined } | undefined;
@@ -244,11 +245,17 @@ export interface RoutedCoordinate {
 	readonly [LINK]?: Link | null;
 }
 
+export const OWN_TEXT: unique symbol = Symbol('semmetree.ownText');
+
+export interface RecordCoordinate extends NodeCoordinate {
+	readonly [OWN_TEXT]?: TextPlace;
+}
+
 export interface RecordPosition extends Routed {
 	readonly $type: number;
 	readonly $tree: TreeHandle;
 	readonly $at: number;
-	readonly $_layout: { readonly at: NodeCoordinate } | undefined;
+	readonly $_layout: { readonly at: RecordCoordinate } | undefined;
 }
 
 export interface RecordHandle extends RecordPosition {

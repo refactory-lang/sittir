@@ -75,6 +75,7 @@ export interface DescendantBatch extends BatchRoutes {
 export interface BatchRoutes {
 	readonly prefixes: readonly number[];
 	readonly routes: readonly number[];
+	readonly offsets?: readonly number[] | undefined;
 }
 
 export interface StartsWalk {
@@ -978,10 +979,16 @@ function storageKeyOf(slots: QuerySlots, kind: number, slot: number): string {
 	return row[3];
 }
 
-function recordEntries({ items, prefixes, routes }: Pick<DescendantBatch, 'items' | 'prefixes' | 'routes'>, { arena, link: start }: { readonly arena: Arena; readonly link: Link | null }, tree: TreeHandle, hooks: QueryHooks): readonly Entry[] {
+function recordEntries({ items, prefixes, routes, offsets = NO_OFFSETS }: Pick<DescendantBatch, 'items' | 'prefixes' | 'routes' | 'offsets'>, { arena, link: start }: { readonly arena: Arena; readonly link: Link | null }, tree: TreeHandle, hooks: QueryHooks): readonly Entry[] {
 	if (start === null) throw new Error(NO_ROUTES);
 	const isRead = readOfLink(start) !== undefined;
-	const linkOf = routeLinks(start, prefixes, (link, step) => arena.linkTo(link, prefixes[step + 2]!, prefixes[step + 3]!, prefixes[step + 1]!));
+	if (isRead && offsets.length * PREFIX_LENGTH !== prefixes.length) throw new Error(NO_ROUTES);
+	const source = isRead ? arena.placed(start.root).text : 0;
+	const linkOf = routeLinks(start, prefixes, (link, step) => {
+		const offset = offsets[step / PREFIX_LENGTH] ?? IN_OWN_TEXT;
+		const inSource = offset !== IN_OWN_TEXT;
+		return arena.linkTo(link, prefixes[step + 2]!, prefixes[step + 3]!, prefixes[step + 1]!, inSource ? source : 0, inSource ? offset : 0);
+	});
 	return items.map((item, index) => {
 		if (typeof item === 'number') return entryOfItem(item);
 		const route = routes[index]!;
@@ -1007,6 +1014,10 @@ function recordEntries({ items, prefixes, routes }: Pick<DescendantBatch, 'items
 }
 
 const PREFIX_LENGTH = 4;
+
+const NO_OFFSETS: readonly number[] = [];
+
+const IN_OWN_TEXT = -1;
 
 function routeLinks<L>(start: L, prefixes: readonly number[], next: (link: L, step: number) => L): (entry: number) => L {
 	const links: (L | undefined)[] = [];

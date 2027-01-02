@@ -7,7 +7,7 @@
 
 use super::cell::ListCell;
 use super::run_nodes::{from_edge, next_from};
-use super::side::{bytes_and_kept, leaf_bytes, record_bytes, Bytes, Holder, RowFields, SideFacts};
+use super::side::{leaf_bytes, record_bytes, stored_bytes, Bytes, Holder, RowFields, SideFacts, StoredBytes};
 use super::site::CellSite;
 use super::{Address, ArenaError, ArenaRead, Cell, CellWord, ReadShape};
 use crate::layout::stretches;
@@ -87,7 +87,7 @@ pub(super) fn value_reach(arena: &dyn ArenaRead, shape: ReadShape, (at, holder):
 /// The text the bytes of the record at `at`, which `holder` holds, are of,
 /// the record, and those bytes.
 fn text_of(arena: &dyn ArenaRead, shape: ReadShape, holder: Holder, at: Address) -> Result<(Text<'_>, Held, Bytes), ArenaError> {
-    let (own, keeps_text) = bytes_and_kept(arena, holder, at)?;
+    let StoredBytes { own, kept: keeps_text, .. } = stored_bytes(arena, holder, at)?;
     Ok((Text { arena, shape, entry: own.entry, bytes: arena.entry_text(own.entry)? }, Held { at, keeps_text }, own))
 }
 
@@ -242,7 +242,7 @@ impl Text<'_> {
             Some(Cell::Child { at, .. }) => {
                 let (_, _, rows) = RowFields::of_record(self.arena, at)?;
                 let (leading, trailing) = rows.map_or((None, None), |rows| (rows.leading, rows.trailing));
-                let (bytes, keeps_text) = bytes_and_kept(self.arena, holder, at)?;
+                let StoredBytes { own: bytes, kept: keeps_text, .. } = stored_bytes(self.arena, holder, at)?;
                 Value { site, says: says(bytes, Some(Held { at, keeps_text })), leading, trailing }
             }
             Some(Cell::Absent | Cell::NamedLeaf { .. }) => return Ok(None),

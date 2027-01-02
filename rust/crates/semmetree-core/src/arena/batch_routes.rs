@@ -15,8 +15,9 @@ pub(crate) struct RouteWriter<'t> {
     start: Address,
     written: BatchRoutes,
     /// The records a route climbs through before it reaches one with an
-    /// entry, each with its node and the cell of its holder that names it.
-    climbed: Vec<(NodeIndex, Address, CellSite)>,
+    /// entry, each with its node, the cell of its holder that names it and
+    /// the byte of the walk's text it starts at.
+    climbed: Vec<(NodeIndex, Address, CellSite, Option<u32>)>,
 }
 
 fn malformed(what: &'static str, word: u32) -> ArenaError {
@@ -84,7 +85,8 @@ impl<'t> RouteWriter<'t> {
             if let Some(known) = met.entry {
                 break i64::from(known);
             }
-            self.climbed.push((index, record, met.step.ok_or(malformed("a found record no cell of its holder names", record.0))?));
+            let step = met.step.ok_or(malformed("a found record no cell of its holder names", record.0))?;
+            self.climbed.push((index, record, step, met.offset));
             index = met.parent.ok_or(malformed("a found node's parent", index.0))?;
             let NodeSite::Record(holder) = self.met(index)?.site else { return Err(malformed("a found record's holder", record.0)) };
             if holder == self.start {
@@ -92,8 +94,9 @@ impl<'t> RouteWriter<'t> {
             }
             record = holder;
         };
-        while let Some((index, record, CellSite { word, item })) = self.climbed.pop() {
+        while let Some((index, record, CellSite { word, item }, offset)) = self.climbed.pop() {
             let entry = self.written.step([prefix, i64::from(record.0), i64::from(word), i64::from(item)]);
+            self.written.offsets.push(offset.map_or(BatchRoutes::OWN_TEXT, i64::from));
             self.table.keep_entry(index, entry);
             prefix = i64::from(entry);
         }

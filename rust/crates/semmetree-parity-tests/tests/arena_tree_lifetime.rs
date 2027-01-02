@@ -344,7 +344,7 @@ fn a_side_holds_a_read_s_comment_by_its_record_over_the_bytes_a_tree_s_coordinat
     let built = engine.built();
     let records = semmetree_parity_tests::records_of(&engine, built, read, root).expect("the records");
     let (at, span, kind) = held_record(&records);
-    assert_eq!(records.index_named(semmetree_core::types::NodeId::record(at.0), None).map(|index| records.nodes().kid(index).span()), span);
+    assert_eq!(records.index_named(semmetree_core::types::NodeId::record(at.0), semmetree_core::arena::Known::Nothing).map(|index| records.nodes().kid(index).span()), span);
     assert_eq!((span, Some(kind)), (Some(kept.span), kept.kind));
 }
 
@@ -431,11 +431,11 @@ fn a_call_reads_a_node_and_its_children_and_makes_one_backer_per_source() {
     let &(deepest, span, kind) = records.last().expect("a record below the root");
     assert_ne!(deepest, root);
     let below = semmetree_parity_tests::records_of(&engine, built, parse.identity(), deepest).expect("the records from one below the root");
-    assert_eq!(below.index_at(NodeSite::Record(deepest), None), Some(NodeIndex::ROOT), "the first node the call names");
+    assert_eq!(below.index_at(NodeSite::Record(deepest), semmetree_core::arena::Known::Nothing), Some(NodeIndex::ROOT), "the first node the call names");
     assert_eq!(below.nodes().parent(NodeIndex::ROOT), None, "named on its own, it answers no parent, as a built node does");
     let kid = below.nodes().kid(NodeIndex::ROOT);
     assert_eq!((kid.span(), kid.grammar), (span, kind));
-    let top = below.index_at(NodeSite::Record(root), None).expect("the source's root, named on its own");
+    let top = below.index_at(NodeSite::Record(root), semmetree_core::arena::Known::Nothing).expect("the source's root, named on its own");
     below.nodes().walk(top, &mut |_, _| Visit::Enter);
     assert!(below.nodes().parent(NodeIndex::ROOT).is_some(), "met again as a child, it answers as that child");
 
@@ -479,7 +479,7 @@ fn sites_and_nodes_agree<G: semmetree_core::arena::RecordGrammar + Copy, N: Hydr
                     let id = semmetree_core::types::NodeId::leaf(holder.0, cell.word, item);
                     let at = node_site(arena, G::shape, id).unwrap_or_else(|refusal| panic!("{name} {source:?}: {site:?} of the record at {}: {refusal}", holder.0));
                     assert_eq!(at, NodeSite::Leaf(semmetree_core::trivia_store::Site { holder, word: cell.word, item: semmetree_core::types::ItemIndex(item) }), "{name} {source:?}: {site:?} of the record at {}", holder.0);
-                    assert!(tree.index_at(at, None).is_some(), "{name} {source:?}: the leaf at {site:?} of the record at {} is a node of its record", holder.0);
+                    assert!(tree.index_at(at, semmetree_core::arena::Known::Nothing).is_some(), "{name} {source:?}: the leaf at {site:?} of the record at {} is a node of its record", holder.0);
                     assert_eq!(site_name(at), Some(id), "{name} {source:?}: the leaf at {site:?} of the record at {} is named by its site", holder.0);
                     kept += 1;
                 }

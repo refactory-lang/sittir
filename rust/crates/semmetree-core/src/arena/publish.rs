@@ -730,8 +730,8 @@ impl ArenaChunks {
     /// # Errors
     ///
     /// What `standing` and `finish_moves` refuse.
-    pub fn settled_standing(&mut self, shape: ReadShape, at: Address, own: Option<super::Bytes>, values: bool) -> Result<Standing, ArenaError> {
-        self.settled(at, |arena, entered| standing_through(arena, shape, (at, super::Holder::alone(own)), values, entered))
+    pub fn settled_standing(&mut self, shape: ReadShape, at: Address, own: Option<super::TextPlace>, values: bool) -> Result<Standing, ArenaError> {
+        self.settled(at, |arena, entered| standing_through(arena, shape, (at, super::Holder::alone(own.into())), values, entered))
     }
 
     /// `value_reach` for the record at `at`, which its namer knew to be
@@ -741,8 +741,8 @@ impl ArenaChunks {
     /// # Errors
     ///
     /// What `value_reach` and `finish_moves` refuse.
-    pub fn settled_reach(&mut self, shape: ReadShape, at: Address, own: Option<super::Bytes>) -> Result<Span, ArenaError> {
-        self.settled(at, |arena, entered| value_reach(arena, shape, (at, super::Holder::alone(own)), entered))
+    pub fn settled_reach(&mut self, shape: ReadShape, at: Address, own: Option<super::TextPlace>) -> Result<Span, ArenaError> {
+        self.settled(at, |arena, entered| value_reach(arena, shape, (at, super::Holder::alone(own.into())), entered))
     }
 
     /// What `read` answers for the record at `at` once no subtree whose inside

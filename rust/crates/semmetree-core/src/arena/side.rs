@@ -1637,6 +1637,36 @@ impl Bytes {
     }
 }
 
+/// Where the bytes of a record start: `start` of the text of the pool entry
+/// at `entry`.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct TextPlace {
+    pub entry: Address,
+    pub start: u32,
+}
+
+/// What whoever names a record knows of the bytes that record is: nothing,
+/// where they start, as a caller outside the arena says it, or all of them,
+/// as a reader that came to the record has them, which read no more of it.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Known {
+    Nothing,
+    Start(TextPlace),
+    Bytes(Bytes),
+}
+
+impl From<Option<TextPlace>> for Known {
+    fn from(place: Option<TextPlace>) -> Self {
+        place.map_or(Known::Nothing, Known::Start)
+    }
+}
+
+impl From<Option<Bytes>> for Known {
+    fn from(bytes: Option<Bytes>) -> Self {
+        bytes.map_or(Known::Nothing, Known::Bytes)
+    }
+}
+
 /// The record a value is held by, as a reader comes to the value through it,
 /// and the bytes that record is: where the value's own bytes lie is told from
 /// these. A root is held by none, and an entry of a side has a text of its
@@ -1654,11 +1684,30 @@ pub struct Holder {
 impl Holder {
     pub const NONE: Holder = Holder { at: Address::NONE, bytes: None };
 
-    /// What holds a record that is named alone, by its own address, whose
-    /// bytes its namer knew to be `own`.
+    /// What holds a record that is named alone, by its own address, of whose
+    /// bytes its namer knew `known`: where only their start is, they end where
+    /// they start.
     #[must_use]
-    pub const fn alone(own: Option<Bytes>) -> Holder {
-        Holder { at: Address::NONE, bytes: own }
+    pub const fn alone(known: Known) -> Holder {
+        let bytes = match known {
+            Known::Nothing => None,
+            Known::Start(TextPlace { entry, start }) => Some(Bytes { entry, span: Span { start, end: start } }),
+            Known::Bytes(bytes) => Some(bytes),
+        };
+        Holder { at: Address::NONE, bytes }
+    }
+
+    /// The record at `at`, named alone, as the holder of its own values: its
+    /// side record is read only for what `known` leaves open.
+    ///
+    /// # Errors
+    ///
+    /// As `of`.
+    pub fn named(arena: &dyn ArenaRead, at: Address, known: Known) -> Result<Holder, ArenaError> {
+        let Known::Bytes(bytes) = known else { return Self::of(arena, Self::alone(known), at) };
+        #[cfg(feature = "read-debug-checks")]
+        assert_eq!(Self::of(arena, Self::NONE, at)?.bytes, Some(bytes), "the bytes of the record at {at:?}, as its namer said them");
+        Ok(Holder { at, bytes: Some(bytes) })
     }
 
     /// The record at `at`, whose side record names `text` as its bytes, as
@@ -1727,26 +1776,38 @@ impl Holder {
 /// What reading its side record refuses, and `ArenaError::Malformed` for a
 /// record a builder made of values alone, which has none.
 pub fn record_bytes(arena: &dyn ArenaRead, holder: Holder, at: Address) -> Result<Bytes, ArenaError> {
-    bytes_and_kept(arena, holder, at).map(|(bytes, _)| bytes)
+    stored_bytes(arena, holder, at).map(|stored| stored.own)
 }
 
-/// `record_bytes`, with whether they are the text the record keeps
-/// (`kept_text`), from one read of its side record.
+/// What the side record of a record says of its bytes, from one read of it.
+#[derive(Debug, Clone, Copy)]
+pub(super) struct StoredBytes {
+    /// The bytes as a holder of values is them (`Holder::bytes`).
+    pub whole: Bytes,
+    /// The bytes its node is (`record_bytes`).
+    pub own: Bytes,
+    /// Whether they are the text the record keeps (`kept_text`).
+    pub kept: bool,
+}
+
+/// What the side record of the record at `at`, which `holder` holds, says of
+/// its bytes.
 ///
 /// # Errors
 ///
 /// As `record_bytes`.
-pub(super) fn bytes_and_kept(arena: &dyn ArenaRead, holder: Holder, at: Address) -> Result<(Bytes, bool), ArenaError> {
+pub(super) fn stored_bytes(arena: &dyn ArenaRead, holder: Holder, at: Address) -> Result<StoredBytes, ArenaError> {
     let (_, side, written) = super::header_side_words(arena, at)?;
     let (text, flags) = SideFacts::text_in(arena, side, written)?.ok_or(malformed("a record with no bytes", at.0))?;
     let entry = text.entry();
-    let span = super::text_span(text).ok_or(malformed("parsed record span", at.0))?;
-    holder.check(arena, at, Some(Bytes { entry, span }));
+    let whole = Bytes { entry, span: super::text_span(text).ok_or(malformed("parsed record span", at.0))? };
+    holder.check(arena, at, Some(whole));
     let kept = flags & mask::KEEPS_TEXT != 0;
     if flags & (mask::TABLE | mask::FLANKS) != mask::TABLE | mask::FLANKS {
-        return Ok((Bytes { entry, span }, kept));
+        return Ok(StoredBytes { whole, own: whole, kept });
     }
-    Ok((Bytes { entry, span: SideFacts::flanks_at(arena, side)?.within(super::source::text(arena, entry)?, span) }, kept))
+    let own = Bytes { entry, span: SideFacts::flanks_at(arena, side)?.within(super::source::text(arena, entry)?, whole.span) };
+    Ok(StoredBytes { whole, own, kept })
 }
 
 /// The text the record at `at` of a kind that keeps one

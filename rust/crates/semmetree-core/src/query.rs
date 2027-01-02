@@ -18,8 +18,8 @@ pub struct DescendantBatch {
     pub items: Vec<QueryItem>,
     pub resume: Option<Vec<crate::types::ChildPosition>>,
     pub origin: crate::types::TreeHandle,
-    pub prefixes: Vec<i64>,
-    pub routes: Vec<i64>,
+    #[serde(flatten)]
+    pub routes: BatchRoutes,
 }
 
 /// One batch of a walk over several starts
@@ -73,8 +73,8 @@ pub struct StartHits<Item = QueryItem> {
     pub start: u32,
     pub own: bool,
     pub items: Vec<Item>,
-    pub prefixes: Vec<i64>,
-    pub routes: Vec<i64>,
+    #[serde(flatten)]
+    pub routes: BatchRoutes,
 }
 
 /// Where a walk over several starts stopped: in the start at `start`, after
@@ -100,10 +100,19 @@ pub struct StartsResume {
 /// and a leaf the one of the record that holds it, whose cell its name
 /// spells. An item no route leads to takes `NO_ROUTE`: a unit, which is no
 /// node, or a node no slot stores.
-#[derive(Debug, Default, Clone, PartialEq, Eq)]
+///
+/// `offsets` holds one number for each step over records: the byte of the
+/// walk's text, its read's source, that the record it leads to starts at,
+/// `OWN_TEXT` for a record with a text of its own. The walk read it on its
+/// way, so who follows the step reads no more of that record. Over a parsed
+/// tree it holds none, and none over the parts of a built or changed tree,
+/// where an edit can give a record other bytes.
+#[derive(Debug, Default, Clone, PartialEq, Eq, serde::Serialize)]
 pub struct BatchRoutes {
     pub prefixes: Vec<i64>,
     pub routes: Vec<i64>,
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub offsets: Vec<i64>,
 }
 
 impl BatchRoutes {
@@ -111,12 +120,14 @@ impl BatchRoutes {
     pub const START: i64 = -1;
     /// The entry of an item no route leads to.
     pub const NO_ROUTE: i64 = -2;
+    /// The offset of a record with a text of its own.
+    pub const OWN_TEXT: i64 = -1;
     /// The item of a step through a slot that holds one value.
     pub const ONE_VALUE: i64 = -1;
 
     #[cfg(feature = "arena")]
     pub(crate) fn with_capacity(items: usize) -> Self {
-        Self { prefixes: Vec::with_capacity(items * 4), routes: Vec::with_capacity(items) }
+        Self { prefixes: Vec::with_capacity(items * 4), routes: Vec::with_capacity(items), offsets: Vec::with_capacity(items) }
     }
 
     /// Writes the step `[from, at, slot, item]` and answers its entry.
@@ -208,8 +219,8 @@ pub struct NamedBatch {
     pub items: Vec<NamedItem>,
     pub resume: Option<Vec<crate::types::ChildPosition>>,
     pub origin: crate::types::NodeId,
-    pub prefixes: Vec<i64>,
-    pub routes: Vec<i64>,
+    #[serde(flatten)]
+    pub routes: BatchRoutes,
 }
 
 /// A `QueryItem` whose node is named past the call.
