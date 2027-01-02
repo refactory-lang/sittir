@@ -2499,11 +2499,15 @@ Gives a build function its modifier steps: a getter for each name, which makes t
 
 ### `packages/common/src/portable/steps.ts::listing`
 
-The build of a path that adds the names of listed modifiers to what it is given. It takes as many arguments as the path's own build. A name that came twice is taken once, here and not in each call. A value with no build of its own gives an empty object, for the steps beneath it.
+The build of a path that adds the names of listed modifiers to what it is given. It takes as many arguments as the path's own build. A name that came twice is taken once, here and not in each call. A value with no build of its own gives an empty object, for the steps beneath it. A name that the path doesn't list, though the kind does on other paths (`unlisted`), is refused when the step is read. So typescript's `property.static.definite` says that a definite accessor has no `static`, as the path itself would when it is called.
+
+### `packages/common/src/portable/steps.ts::Unlisted`
+
+A path with the names it doesn't list, though another path of its kind does.
 
 ### `packages/common/src/portable/steps.ts::withModifiers`
 
-A build's input with the modifiers of steps: added to those the structure states, each once. The names of the steps are given each once (`listing`), so they are compared only with names the structure states. Anything but a structure stays what it is, a bare value too, so the path's own build refuses it in its own words.
+A build's input with the modifiers of steps: added to those the structure states, each once. The names of the steps are given each once (`listing`), so they are compared only with names the structure states. Anything but a structure stays what it is, a bare value too, so the path's own build refuses it in its own words. What the structure has from its prototype, a class's getter for example, is still read from there, since the path's own build reads it too.
 
 ### `packages/common/src/portable/steps.ts::unstepped`
 

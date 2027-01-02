@@ -9,6 +9,7 @@ export interface PathValue {
 export interface PathCase {
 	readonly held: readonly number[];
 	readonly path: string;
+	readonly unlisted?: readonly string[];
 }
 
 export interface KindModifiers {
@@ -55,7 +56,10 @@ export function kindModifiersOf(vocabulary: Pick<Vocabulary, 'kinds'>, modifiers
 			const twice = values.find(({ segment }) => listed.includes(segment));
 			if (twice !== undefined) throw new Error(`bindings: ${kind} keeps ${twice.segment} in its path and also lists it in $modifiers; one name names one step`);
 			if (values.length === 0 && listed.length === 0) return [];
-			const cases = kept.map(({ held, path }) => ({ path, held: held.map((value) => placeOf.get(keyOf(value))!) }));
+			const cases = kept.map(({ held, path, listed: own }): PathCase => {
+				const unlisted = listed.filter((name) => !own.includes(name));
+				return { path, held: held.map((value) => placeOf.get(keyOf(value))!), ...(unlisted.length === 0 ? {} : { unlisted }) };
+			});
 			const wider = cases.flatMap(({ held, path }): PathCase[] => (values[held.at(-1)!]?.beneath === undefined || modifiers.has(pathAbove(path)) ? [] : [{ path: pathAbove(path), held: held.slice(0, -1) }]));
 			return [[kind, { values, cases, unbuilt: [...new Map(wider.map((at) => [at.path, at])).values()], listed }]];
 		})

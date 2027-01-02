@@ -2168,7 +2168,7 @@ A value a path keeps: its segment, its fact, and the wider value of that fact it
 
 ### `packages/codegen/src/bindings/kind-modifiers.ts::PathCase`
 
-One path of a kind with the values it holds, as their places in the kind's list, in the path's order. They are places and not the values themselves, because the pinned emitter gets them as JSON.
+One path of a kind with the values it holds, as their places in the kind's list, in the path's order. They are places and not the values themselves, because the pinned emitter gets them as JSON. `unlisted` names what the kind lists on other paths and not on this one, such as `static` on typescript's `property.definite`.
 
 ### `packages/codegen/src/bindings/kind-modifiers.ts::needsSteps`
 

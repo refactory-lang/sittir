@@ -2664,6 +2664,8 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		const reached = values.filter((_, place) => leadsOn([place])).sort((a, b) => Number(a.beneath === undefined) - Number(b.beneath === undefined));
 		const bySegment = Map.groupBy(reached, ({ segment }) => segment);
 		const offered = [...built, ...between];
+		const refusing = built.filter(({ unlisted }) => unlisted !== undefined);
+		if (refusing.length > 0) live.add('Unlisted');
 		for (const { path, held } of offered) stepped.set(path, { kind, bits: bitsOf(held) });
 		return [
 			...between.filter(({ path }) => standsInTree(path)).map(({ path }) => constant(identifierOf(path), t.object())),
@@ -2691,12 +2693,33 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 					'names'
 				)
 			),
+			...(refusing.length === 0
+				? []
+				: [
+						constant(
+							`${own}$unlisted`,
+							arrow(
+								'values',
+								numberType,
+								block(
+									t.switchStatement({
+										value: paren(state),
+										body: t.switchBody(
+											...refusing.map(({ path, held, unlisted }) => t.switchCase({ labels: num(bitsOf(held)), statements: [ret(t.array(str(path), t.array(...unlisted!.map((name) => str(name)))))] })),
+											t.switchDefault({ statements: [ret(id('undefined'))] })
+										)
+									})
+								),
+								union(['Unlisted', undefinedType])
+							)
+						)
+					]),
 			constant(
 				`${own}$step`,
 				taking(
 					block(
 						constant('build', call(id(`${own}$path`), state)),
-						ret(ternary(binary(dot(names, 'length'), '===', num(0)), build, call(id(`${own}$steps`), call(id('listing'), build, names), state, names)))
+						ret(ternary(binary(dot(names, 'length'), '===', num(0)), build, call(id(`${own}$steps`), call(id('listing'), build, names, ...(refusing.length === 0 ? [] : [call(id(`${own}$unlisted`), state)])), state, names)))
 					),
 					'values',
 					'names'
@@ -2781,7 +2804,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 							? []
 							: [t.importStatement.clauseFrom({ typeOnly: true, importClause: aliasedClause(foldNames), source: str(input.imports.types) })]),
 						...(utilNames.length === 0 ? [] : [valueImport(utilNames, input.imports.utils)]),
-						...(['PathBuild', 'SeatAgain'].some((name) => live.has(name)) ? [typeImport(['PathBuild', 'SeatAgain'].filter((name) => live.has(name)), input.imports.utils)] : []),
+						...(['Unlisted', 'PathBuild', 'SeatAgain'].some((name) => live.has(name)) ? [typeImport(['Unlisted', 'PathBuild', 'SeatAgain'].filter((name) => live.has(name)), input.imports.utils)] : []),
 						...(wordNames.length === 0 ? [] : [valueImport(wordNames, input.imports.words)]),
 						...(live.has('isNode')
 							? [
