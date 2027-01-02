@@ -1,14 +1,35 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import { FULL_PIPELINE_TIMEOUT } from '@semmetree/model/timeouts';
 import { compileGrammar } from '../../compiler/compile.ts';
-import { AssembledList, type AssembledNode } from '../../compiler/model/node-map.ts';
+import { AssembledList, storageNodeOf, type AssembledNode, type AssembledNonterminal } from '../../compiler/model/node-map.ts';
 import type { NodeMap } from '../../compiler/types.ts';
 import { grammarPackage } from '../../grammars.ts';
 import { utilsEmitInput } from '../client-utils.ts';
 import type { StructureRow } from '@semmetree/types';
-import { compoundStructureRow, listStructureRow } from '../factories.ts';
+import { compoundStructureRow, listStructureRow, structureRowOfKind } from '../factories.ts';
+import { membershipKindsOf } from '../membership.ts';
+import { slotStoredIds } from '../shared.ts';
 import { collectKindEntries, type KindEnumEntry } from '../../compiler/model/kind-discriminant.ts';
 import { entriesOf } from './support/kind-entries.ts';
+
+/** Each slot whose row names kinds that admit not every id the slot stores, with those ids. */
+function refusedIds(nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): readonly string[] {
+	const idsOf = (kind: string): readonly number[] => [kind, ...membershipKindsOf([kind], nodeMap)].flatMap((member) => nodeMap.nodes.get(member)?.kindId ?? []);
+	const admittedBy = new Map<number, number[]>();
+	for (const [kind, { kindId }] of nodeMap.nodes) if (kindId !== undefined) admittedBy.set(kindId, [...(admittedBy.get(kindId) ?? [kindId]), ...idsOf(kind)]);
+	return [...nodeMap.nodes].flatMap(([kind, node]) => {
+		const row = structureRowOfKind(kind, nodeMap, kindEntries);
+		const { slots = [] } = storageNodeOf(node) as { readonly slots?: readonly AssembledNonterminal[] };
+		const named = [...(row?.nodeOnly ?? []).map(([key, label, , kinds]) => [key, label, kinds] as const), ...(row?.final ?? []).map(([key, label, rest, last]) => [key, label, [...rest, ...last]] as const)];
+		return named.flatMap(([key, label, kinds]) => {
+			if (kinds === undefined) return [];
+			const admitted = new Set(kinds.flatMap((id) => admittedBy.get(id) ?? []));
+			const slot = slots.find(({ storageKey }) => storageKey === key) ?? slots[0]!;
+			const refused = slotStoredIds(slot, nodeMap, kindEntries).filter((id) => !admitted.has(id));
+			return refused.length === 0 ? [] : [`${label}: ${refused.join(', ')}`];
+		});
+	});
+}
 
 describe('the structure table: what a built node of each kind must hold', () => {
 	let nodeMap: NodeMap;
@@ -100,6 +121,11 @@ describe('the structure table: what a built node of each kind must hold', () => 
 		});
 	});
 
+	it('names the word a node slot stores by id beside its node kinds', () => {
+		const ids = ['identifier', 'attribute', 'subscript', 'underscore'].map((kind) => node(kind).kindId!).sort((a, b) => a - b);
+		expect(compoundStructureRow(node('spread_pattern') as never, nodeMap, kindEntries)?.nodeOnly).toEqual([['_pattern', 'SpreadPattern.pattern', expect.any(String), ids]]);
+	});
+
 	it('rows a non-empty separated list by its elements, each held to what its storage takes', () => {
 		const list = node('expression_list');
 		expect(list).toBeInstanceOf(AssembledList);
@@ -112,8 +138,35 @@ describe('the structure table: what a built node of each kind must hold', () => 
 		});
 	});
 
+	it('admits in every row each id its slot stores', () => {
+		expect(refusedIds(nodeMap, kindEntries)).toEqual([]);
+	});
+
 	it('carries the table into the language utils input by kind id', () => {
 		const row = { kind: 'probe', nonEmpty: [['_items', 'probe.items']] } satisfies StructureRow;
 		expect(utilsEmitInput({ grammar: 'python', nodeMap, kindEntries: entriesOf(nodeMap), structure: new Map([[7, row]]) }).structure).toEqual([[7, row]]);
+	});
+});
+
+describe('the structure table: the words a list stores by id', () => {
+	let nodeMap: NodeMap;
+	let kindEntries: readonly KindEnumEntry[];
+	const idOf = (kind: string): number => nodeMap.nodes.get(kind)!.kindId!;
+
+	beforeAll(async () => {
+		const { nodeMap: compiled, generatedIdTables } = await compileGrammar({ package: grammarPackage('java') });
+		nodeMap = compiled;
+		kindEntries = collectKindEntries(nodeMap, generatedIdTables);
+	}, FULL_PIPELINE_TIMEOUT);
+
+	it('names them beside the node kinds in the row of the list, and where a setter reaches the list through the node around it', () => {
+		const [, , , elements] = compoundStructureRow(nodeMap.nodes.get('modifiers') as never, nodeMap, kindEntries)!.nodeOnly![0]!;
+		expect(elements).toEqual(expect.arrayContaining(['marker_annotation', 'annotation', 'static_keyword', 'final_keyword'].map(idOf)));
+		const body = compoundStructureRow(nodeMap.nodes.get('class_declaration') as never, nodeMap, kindEntries)!.hoisted!.find(([property]) => property === 'body')!;
+		expect(body[3]).toEqual(expect.arrayContaining(['class_body', 'field_declaration', 'empty_statement'].map(idOf)));
+	});
+
+	it('admits in every row each id its slot stores', () => {
+		expect(refusedIds(nodeMap, kindEntries)).toEqual([]);
 	});
 });

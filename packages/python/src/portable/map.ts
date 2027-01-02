@@ -96,6 +96,7 @@ export type Type$321 = {
 export type DottedName$327 = { readonly $type: TSKindId.DottedName; readonly qualifier: () => T.DottedName };
 
 export interface PythonMap extends V.GrammarMap {
+	readonly kinds: TSKindId;
 	readonly features: V.PythonFeatures;
 	readonly overrides: {
 		readonly 'argument.named': {

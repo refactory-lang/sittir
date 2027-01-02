@@ -370452,7 +370452,7 @@ export const portableBuild = {
 		class: literal_class as StatedBuild<typeof literal_class, CsharpMap, 'literal.class'>,
 		default: literal_default as StatedBuild<typeof literal_default, CsharpMap, 'literal.default'>,
 		null: literal_null,
-		number: Object.assign(literal_number, {
+		number: Object.assign(literal_number as StatedBuild<typeof literal_number, CsharpMap, 'literal.number'>, {
 			float: Object.assign(
 				literal_number_float as StatedBuild<typeof literal_number_float, CsharpMap, 'literal.number.float'>,
 				{

@@ -660,6 +660,7 @@ export function emitGrammarMap(mapInput: PortableMapInput, exact: ExactSets): Gr
 		`import type { PortableTexts } from '${moduleSpecifier(PORTABLE_MAP_FILE, PORTABLE_SURFACE_FILE)}';`,
 		'',
 		`export interface ${map} extends V.GrammarMap {`,
+		'\treadonly kinds: TSKindId;',
 		`\treadonly features: V.${compositionOf(input.grammar)};`,
 		'\treadonly overrides: {'
 	];

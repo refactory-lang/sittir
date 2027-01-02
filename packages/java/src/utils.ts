@@ -3530,9 +3530,7 @@ export const structure: StructureTable = Object.freeze({
 				'_type_arguments',
 				'_unqualified_object_creation_expression.typeArguments',
 				190,
-				[
-					'a type_arguments whose elements is byte_keyword / short_keyword / int_keyword / long_keyword / char_keyword / float_keyword / double_keyword / boolean_type / wildcard / _type'
-				]
+				['a type_arguments whose elements is wildcard / _type']
 			]
 		],
 		config: ['typeArguments', 'attributes', 'callee', 'arguments', 'body'],
@@ -3622,16 +3620,14 @@ export const structure: StructureTable = Object.freeze({
 		nodeOnly: [
 			['_object', 'MethodReference.object', 'a built Type / PrimaryExpression / QualifiedSuper', [177, 280, 299, 320]],
 			['_type_arguments', 'MethodReference.typeArguments', 'a built TypeArguments', [190]],
-			['_method', 'MethodReference.method', 'buildIdentifier(\u2026)', [1]]
+			['_method', 'MethodReference.method', 'buildIdentifier(\u2026)', [1, 61]]
 		],
 		folds: [
 			[
 				'_type_arguments',
 				'method_reference.typeArguments',
 				190,
-				[
-					'a type_arguments whose elements is byte_keyword / short_keyword / int_keyword / long_keyword / char_keyword / float_keyword / double_keyword / boolean_type / wildcard / _type'
-				]
+				['a type_arguments whose elements is wildcard / _type']
 			]
 		],
 		config: ['object', 'typeArguments', 'method']
@@ -3639,12 +3635,7 @@ export const structure: StructureTable = Object.freeze({
 	190: {
 		kind: 'type_arguments',
 		nodeOnly: [['_element', 'TypeArguments.elements', 'a built Type / Wildcard', [191, 280]]],
-		narrowings: [
-			[
-				'a type_arguments whose elements is byte_keyword / short_keyword / int_keyword / long_keyword / char_keyword / float_keyword / double_keyword / boolean_type / wildcard / _type',
-				[['elements', [102, 103, 104, 105, 106, 107, 108, 109, 191, 280], true]]
-			]
-		],
+		narrowings: [['a type_arguments whose elements is wildcard / _type', [['elements', [191, 280], true]]]],
 		lists: [['elements', false, 0]]
 	},
 	191: {
@@ -4316,7 +4307,7 @@ export const structure: StructureTable = Object.freeze({
 				'body',
 				'ClassDeclaration.body',
 				'a built ClassBody',
-				[203, 246, 250, 259, 260, 261, 266, 267, 268, 272, 296, 297]
+				[203, 246, 250, 259, 260, 261, 266, 267, 268, 272, 296, 297, 305]
 			]
 		],
 		config: ['modifiers', 'name', 'typeParameters', 'extends', 'implements', 'permitting', 'body']
@@ -4324,7 +4315,14 @@ export const structure: StructureTable = Object.freeze({
 	251: {
 		kind: 'modifiers',
 		nonEmpty: [['_elements', 'modifiers.children']],
-		nodeOnly: [['_elements', 'Modifiers.elements', 'a built MarkerAnnotation / Annotation', [227, 228]]],
+		nodeOnly: [
+			[
+				'_elements',
+				'Modifiers.elements',
+				'a built MarkerAnnotation / Annotation',
+				[75, 86, 100, 114, 119, 122, 123, 124, 125, 126, 127, 128, 129, 130, 227, 228]
+			]
+		],
 		lists: [['elements', false, 0]]
 	},
 	252: {
@@ -4515,7 +4513,7 @@ export const structure: StructureTable = Object.freeze({
 				'body',
 				'RecordDeclaration.body',
 				'a built ClassBody',
-				[203, 246, 250, 259, 260, 261, 266, 267, 268, 272, 296, 297]
+				[203, 246, 250, 259, 260, 261, 266, 267, 268, 272, 296, 297, 305]
 			]
 		],
 		folds: [
@@ -4545,7 +4543,7 @@ export const structure: StructureTable = Object.freeze({
 			['_body', 'AnnotationTypeDeclaration.body', 'a built AnnotationTypeBody', [269]]
 		],
 		hoisted: [
-			['body', 'AnnotationTypeDeclaration.body', 'a built AnnotationTypeBody', [246, 250, 268, 269, 270, 272, 275]]
+			['body', 'AnnotationTypeDeclaration.body', 'a built AnnotationTypeBody', [246, 250, 268, 269, 270, 272, 275, 305]]
 		],
 		config: ['modifiers', 'name', 'body']
 	},
@@ -4617,7 +4615,7 @@ export const structure: StructureTable = Object.freeze({
 			['typeParameters', 'InterfaceDeclaration.typeParameters', 'a built TypeParameters', [1, 252, 253]],
 			['extends', 'InterfaceDeclaration.extends', 'a built ExtendsInterfaces', [257, 265, 273, 280]],
 			['permitting', 'InterfaceDeclaration.permitting', 'a built Permits', [257, 258, 265, 280]],
-			['body', 'InterfaceDeclaration.body', 'a built InterfaceBody', [246, 250, 267, 268, 272, 274, 275, 296]]
+			['body', 'InterfaceDeclaration.body', 'a built InterfaceBody', [246, 250, 267, 268, 272, 274, 275, 296, 305]]
 		],
 		config: ['modifiers', 'name', 'typeParameters', 'extends', 'permitting', 'body']
 	},
@@ -5015,9 +5013,7 @@ export const structure: StructureTable = Object.freeze({
 				'_type_arguments',
 				'qualified_super_constructor.typeArguments',
 				190,
-				[
-					'a type_arguments whose elements is byte_keyword / short_keyword / int_keyword / long_keyword / char_keyword / float_keyword / double_keyword / boolean_type / wildcard / _type'
-				]
+				['a type_arguments whose elements is wildcard / _type']
 			]
 		],
 		config: ['object', 'typeArguments']
@@ -5193,9 +5189,7 @@ export const structure: StructureTable = Object.freeze({
 				'_type_arguments',
 				'method_invocation_member.typeArguments',
 				190,
-				[
-					'a type_arguments whose elements is byte_keyword / short_keyword / int_keyword / long_keyword / char_keyword / float_keyword / double_keyword / boolean_type / wildcard / _type'
-				]
+				['a type_arguments whose elements is wildcard / _type']
 			]
 		],
 		config: ['object', 'typeArguments', 'property']
@@ -5224,9 +5218,7 @@ export const structure: StructureTable = Object.freeze({
 				'_type_arguments',
 				'explicit_constructor_invocation_unqualified.typeArguments',
 				190,
-				[
-					'a type_arguments whose elements is byte_keyword / short_keyword / int_keyword / long_keyword / char_keyword / float_keyword / double_keyword / boolean_type / wildcard / _type'
-				]
+				['a type_arguments whose elements is wildcard / _type']
 			]
 		],
 		config: ['typeArguments', 'callee', 'arguments']
@@ -5295,9 +5287,7 @@ export const structure: StructureTable = Object.freeze({
 				'_type_arguments',
 				'object_creation_expression_qualified.typeArguments',
 				190,
-				[
-					'a type_arguments whose elements is byte_keyword / short_keyword / int_keyword / long_keyword / char_keyword / float_keyword / double_keyword / boolean_type / wildcard / _type'
-				]
+				['a type_arguments whose elements is wildcard / _type']
 			]
 		],
 		config: ['object', 'typeArguments', 'attributes', 'callee', 'arguments', 'body'],

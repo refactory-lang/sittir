@@ -2758,9 +2758,7 @@ export const structure: StructureTable = Object.freeze({
 				'_results',
 				'function_declaration.results',
 				164,
-				[
-					'a parameter_declaration whose names is absent and whose type is bool_keyword / string_keyword / int_keyword / int8_keyword / int16_keyword / int32_keyword / int64_keyword / uint_keyword / uint8_keyword / uint16_keyword / uint32_keyword / uint64_keyword / uintptr_keyword / float32_keyword / float64_keyword / rune_keyword / _simple_type'
-				]
+				['a parameter_declaration whose names is absent and whose type is _simple_type']
 			]
 		],
 		config: ['name', 'typeParameters', 'parameters', 'results', 'body']
@@ -2810,9 +2808,7 @@ export const structure: StructureTable = Object.freeze({
 				'_results',
 				'method_declaration.results',
 				164,
-				[
-					'a parameter_declaration whose names is absent and whose type is bool_keyword / string_keyword / int_keyword / int8_keyword / int16_keyword / int32_keyword / int64_keyword / uint_keyword / uint8_keyword / uint16_keyword / uint32_keyword / uint64_keyword / uintptr_keyword / float32_keyword / float64_keyword / rune_keyword / _simple_type'
-				]
+				['a parameter_declaration whose names is absent and whose type is _simple_type']
 			]
 		],
 		config: ['receiver', 'name', 'typeParameters', 'parameters', 'results', 'body']
@@ -2890,10 +2886,10 @@ export const structure: StructureTable = Object.freeze({
 		],
 		narrowings: [
 			[
-				'a parameter_declaration whose names is absent and whose type is bool_keyword / string_keyword / int_keyword / int8_keyword / int16_keyword / int32_keyword / int64_keyword / uint_keyword / uint8_keyword / uint16_keyword / uint32_keyword / uint64_keyword / uintptr_keyword / float32_keyword / float64_keyword / rune_keyword / _simple_type',
+				'a parameter_declaration whose names is absent and whose type is _simple_type',
 				[
 					['names', [], false],
-					['type', [15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 171], true]
+					['type', [171], true]
 				]
 			]
 		],
@@ -3047,8 +3043,8 @@ export const structure: StructureTable = Object.freeze({
 		],
 		narrowings: [
 			[
-				'a pointer_type whose type is identifier / bool_keyword / string_keyword / int_keyword / int8_keyword / int16_keyword / int32_keyword / int64_keyword / uint_keyword / uint8_keyword / uint16_keyword / uint32_keyword / uint64_keyword / uintptr_keyword / float32_keyword / float64_keyword / rune_keyword / generic_type / qualified_type / primitive_type',
-				[['type', [1, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 172, 240, 271], true]]
+				'a pointer_type whose type is identifier / generic_type / qualified_type / primitive_type',
+				[['type', [1, 172, 240, 271], true]]
 			]
 		],
 		config: ['type']
@@ -3203,9 +3199,7 @@ export const structure: StructureTable = Object.freeze({
 				'_results',
 				'method_elem.results',
 				164,
-				[
-					'a parameter_declaration whose names is absent and whose type is bool_keyword / string_keyword / int_keyword / int8_keyword / int16_keyword / int32_keyword / int64_keyword / uint_keyword / uint8_keyword / uint16_keyword / uint32_keyword / uint64_keyword / uintptr_keyword / float32_keyword / float64_keyword / rune_keyword / _simple_type'
-				]
+				['a parameter_declaration whose names is absent and whose type is _simple_type']
 			]
 		],
 		config: ['name', 'parameters', 'results']
@@ -3283,9 +3277,7 @@ export const structure: StructureTable = Object.freeze({
 				'_results',
 				'function_type.results',
 				164,
-				[
-					'a parameter_declaration whose names is absent and whose type is bool_keyword / string_keyword / int_keyword / int8_keyword / int16_keyword / int32_keyword / int64_keyword / uint_keyword / uint8_keyword / uint16_keyword / uint32_keyword / uint64_keyword / uintptr_keyword / float32_keyword / float64_keyword / rune_keyword / _simple_type'
-				]
+				['a parameter_declaration whose names is absent and whose type is _simple_type']
 			]
 		],
 		config: ['parameters', 'results']
@@ -3881,9 +3873,7 @@ export const structure: StructureTable = Object.freeze({
 				'_results',
 				'func_literal.results',
 				164,
-				[
-					'a parameter_declaration whose names is absent and whose type is bool_keyword / string_keyword / int_keyword / int8_keyword / int16_keyword / int32_keyword / int64_keyword / uint_keyword / uint8_keyword / uint16_keyword / uint32_keyword / uint64_keyword / uintptr_keyword / float32_keyword / float64_keyword / rune_keyword / _simple_type'
-				]
+				['a parameter_declaration whose names is absent and whose type is _simple_type']
 			]
 		],
 		config: ['parameters', 'results', 'body']
@@ -4345,9 +4335,7 @@ export const structure: StructureTable = Object.freeze({
 				'_type',
 				'field_declaration_embedded.type',
 				174,
-				[
-					'a pointer_type whose type is identifier / bool_keyword / string_keyword / int_keyword / int8_keyword / int16_keyword / int32_keyword / int64_keyword / uint_keyword / uint8_keyword / uint16_keyword / uint32_keyword / uint64_keyword / uintptr_keyword / float32_keyword / float64_keyword / rune_keyword / generic_type / qualified_type / primitive_type'
-				]
+				['a pointer_type whose type is identifier / generic_type / qualified_type / primitive_type']
 			]
 		],
 		config: ['type', 'tag']

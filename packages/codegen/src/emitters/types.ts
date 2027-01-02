@@ -1503,7 +1503,7 @@ function storedInputHintType(
 		return genericType('BaseBooleanKeyword', stringUnionType(storageInfo.texts));
 	}
 	if (storageInfo.kind === 'count') {
-		return genericType('BaseCountedKeyword', stringUnionType(storageInfo.texts));
+		return genericType('BaseCountedKeyword', stringUnionType(storageInfo.texts), typeIdentifier('TSKindId'));
 	}
 	if (storageInfo.kind === 'mixedEnum') {
 		const nodeParts = slotTypeParts(f, nodeMap, undefined, narrowing, kindEntries, '', false).parts;

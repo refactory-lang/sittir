@@ -72,6 +72,18 @@ describe('verifyStructure', () => {
 		expect(() => verify(built(CALL, { _callee: name(), _arguments: [name(), built(OTHER)] }))).toThrow('Call.arguments');
 	});
 
+	it('refuses a kind id of another kind in a node-only slot, alone and in a list, and takes one of its own', () => {
+		expect(() => verify(built(CALL, { _callee: OTHER }))).toThrow('Call.callee: a strict factory takes a built Name, not the kind id 4; the slot admits 3');
+		expect(() => verify(built(CALL, { _callee: name(), _arguments: [name(), OTHER] }))).toThrow('Call.arguments: a strict factory takes a built Name, not the kind id 4; the slot admits 3 / 1');
+		expect(() => verify(built(CALL, { _callee: NAME, _arguments: [NAME] }))).not.toThrow();
+	});
+
+	it('refuses a kind id of another kind where a list ends with a kind of its own', () => {
+		expect(() => verify(built(ARMS, { _arms: [CALL, NAME] }))).not.toThrow();
+		expect(() => verify(built(ARMS, { _arms: [CALL, OTHER] }))).toThrow('arms.children: ends with a node of kind 3, not 4');
+		expect(() => verify(built(ARMS, { _arms: [OTHER, NAME] }))).toThrow('arms.children: holds a node of kind 4 at 0, before its last element; only 2 come before it');
+	});
+
 	it('accepts a node that satisfies its row, and a kind with no row', () => {
 		expect(() => verify(built(CALL, { _callee: name(), _arguments: [name()] }))).not.toThrow();
 		expect(() => verify(name())).not.toThrow();

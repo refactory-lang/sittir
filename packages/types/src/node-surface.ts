@@ -1085,7 +1085,9 @@ export type EmptyForm<Empty, F> = (() => Empty) & F;
 export type RefusingConfig<Config, Slots, N = unknown> = (Config extends unknown
 	? { [K in keyof Config]: K extends keyof Slots ? Slots[K] : Config[K] }
 	: never) &
-	RefuseUndeclared<Slots, { [K in keyof Slots]: RefusedWordsAt<N, K> }>;
+	RefuseUndeclared<Slots, { [K in keyof Slots]: RefusedWordsAt<N, K> | CountAt<Config, K> }>;
+
+type CountAt<Config, K> = Config extends unknown ? (K extends keyof Config ? Extract<Config[K], { readonly __countedKeyword__?: unknown }> : never) : never;
 
 type AdmitsOne<Input, Result, Declared> = <A extends [value: Input]>(...value: A & WholeAny<A[0], RefuseUndeclared<A[0], Declared> & RefuseOtherKinds<A[0], Input>>) => Result;
 type RefuseOtherKinds<V, Input> = [KindRefusals<V, Input, ''>] extends [never] ? unknown : { readonly refused: KindRefusals<V, Input, ''> };

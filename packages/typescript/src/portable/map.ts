@@ -266,6 +266,7 @@ export type CallSignature$483 = {
 };
 
 export interface TypeScriptMap extends V.GrammarMap {
+	readonly kinds: TSKindId;
 	readonly features: V.TypeScriptFeatures;
 	readonly overrides: {
 		readonly attribute: {

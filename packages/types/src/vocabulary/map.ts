@@ -2,6 +2,7 @@ import type { LeafLiteral, NodeMarker } from '../index.ts';
 import type { NamedModifiers } from './utils.ts';
 
 export interface GrammarMap {
+	readonly kinds: number;
 	readonly features: object;
 	readonly overrides: { readonly [path: string]: { readonly [member: string]: unknown } };
 	readonly inputs: object;
@@ -20,6 +21,7 @@ export interface GrammarMap {
 
 export interface Contract<F extends object> extends GrammarMap {
 	readonly composed: true;
+	readonly kinds: never;
 	readonly features: F;
 	readonly overrides: {};
 	readonly inputs: { readonly [P in keyof TextPaths['texts'] | TextValued<Contract<F>>]: string };

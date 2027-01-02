@@ -400,6 +400,7 @@ type Words7 =
 export type AnnotatedType$340 = { readonly $type: TSKindId.AnnotatedType; readonly type: () => T.Identifier };
 
 export interface JavaMap extends V.GrammarMap {
+	readonly kinds: TSKindId;
 	readonly features: V.JavaFeatures;
 	readonly overrides: {
 		readonly 'argument.named': {

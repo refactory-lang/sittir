@@ -387,6 +387,15 @@ function slotNodeKindIds(f: AssembledNonterminal, nodeMap: NodeMap): number[] | 
 	return ids.size === 0 ? undefined : [...ids].sort((a, b) => a - b);
 }
 
+function slotHeldKindIds(f: AssembledNonterminal, nodeMap: NodeMap): number[] | undefined {
+	const nodes = slotNodeKindIds(f, nodeMap);
+	const stored = resolveFieldStorageInfo(f, nodeMap).kind;
+	if (nodes === undefined) return stored === 'kindEnum' ? storedKindIds(f, nodeMap) : undefined;
+	if (stored !== 'kindEnum' && stored !== 'mixedEnum') return nodes;
+	const members = new Set(membershipKindsOf(slotKindNames(f), nodeMap).map((kind) => nodeMap.nodes.get(kind)?.kindId));
+	return [...new Set([...nodes, ...storedKindIds(f, nodeMap).filter((id) => !members.has(id))])].sort((a, b) => a - b);
+}
+
 function bareTextLabel(f: AssembledNonterminal, typeName: string): string {
 	return `${typeName}.${f.propertyName}`;
 }
@@ -1401,8 +1410,13 @@ function slotTypeParam(slot: AssembledNonterminal): string {
 	return `${slot.propertyName.charAt(0).toUpperCase()}${slot.propertyName.slice(1)}Slot`;
 }
 
-function refusedConfigSlots(node: FieldCarryingNode, nodeMap: NodeMap): readonly AssembledNonterminal[] {
+function foldConfigSlots(node: FieldCarryingNode, nodeMap: NodeMap): readonly AssembledNonterminal[] {
 	return node.configSlots.filter((slot) => storesNodes(resolveFieldStorageInfo(slot, nodeMap)) || foldedKindsDifferAt(node, slot));
+}
+
+function refusedConfigSlots(node: FieldCarryingNode, nodeMap: NodeMap): readonly AssembledNonterminal[] {
+	const held = foldConfigSlots(node, nodeMap);
+	return node.configSlots.filter((slot) => held.includes(slot) || resolveFieldStorageInfo(slot, nodeMap).kind === 'count');
 }
 
 function foldedKindsDifferAt(node: FieldCarryingNode, slot: AssembledNonterminal): boolean {
@@ -1433,7 +1447,7 @@ function refusingSlots(
 export function foldSlotsOf(node: AssembledNode, nodeMap: NodeMap): readonly AssembledNonterminal[] {
 	if (node.foldedKinds === undefined) return [];
 	const storage = storageNodeOf(node);
-	if (!(storage instanceof AssembledList)) return isAuthoredCompound(storage) ? refusedConfigSlots(storage, nodeMap) : [];
+	if (!(storage instanceof AssembledList)) return isAuthoredCompound(storage) ? foldConfigSlots(storage, nodeMap) : [];
 	const items = storage.slots.length === 1 ? canonicalSeparatedListField(storage) : undefined;
 	return items === undefined ? [] : [items];
 }
@@ -1477,7 +1491,7 @@ export function foldItemsBuiltType(node: AssembledNode, items: AssembledNode, ke
 function foldReadsOf(node: FieldCarryingNode, surface: FactorySurface, nodeMap: NodeMap): readonly { readonly slot: AssembledNonterminal; readonly param: string }[] {
 	if (surface.spreadFacts) return [{ slot: surface.spreadFacts.slot, param: refusingTypeParam(surface.spreadFacts.multiple) }];
 	if (surface.singleField !== undefined) return [{ slot: surface.singleField, param: refusingTypeParam(false) }];
-	return refusedConfigSlots(node, nodeMap).map((slot) => ({ slot, param: slotTypeParam(slot) }));
+	return foldConfigSlots(node, nodeMap).map((slot) => ({ slot, param: slotTypeParam(slot) }));
 }
 
 interface OverloadParams {
@@ -2253,13 +2267,11 @@ function foldReadsUnder(member: AssembledNode, narrowed: readonly (readonly [acc
 		const through = (slot: AssembledNonterminal): readonly AssembledNonterminal[] => (chain === undefined ? [slot] : readThroughSlots(nodeMap, chain, slot));
 		const slots = through(own);
 		const last = slots[slots.length - 1]!;
-		const stored = resolveFieldStorageInfo(last, nodeMap).kind;
-		const nodes = slotNodeKindIds(last, nodeMap);
-		const ids = stored === 'kindEnum' || stored === 'mixedEnum' ? storedKindIds(last, nodeMap) : [];
-		if (nodes === undefined && ids.length === 0) return [];
+		const kinds = slotHeldKindIds(last, nodeMap);
+		if (kinds === undefined) return [];
 		const placed = new Set(foldsHeldBy(through(source).at(-1)!, nodeMap, kindEntries).map((entry) => JSON.stringify(entry)));
 		const held = foldsHeldBy(last, nodeMap, kindEntries).filter((entry) => !placed.has(JSON.stringify(entry)));
-		const read = [accessor, [...new Set([...(nodes ?? []), ...ids])].sort((a, b) => a - b), slots.every(isRequired)] as const;
+		const read = [accessor, kinds, slots.every(isRequired)] as const;
 		const list = slots.find(isMultiple);
 		const items = list === undefined ? undefined : slotMaximum(list);
 		return [items !== undefined ? [...read, held, items] : held.length === 0 ? read : [...read, held]];
@@ -2287,6 +2299,7 @@ function hoistedKindIds(chain: WrapperChain, list: AssembledNode | undefined, no
 			const storage = valueStorageOf(value, nodeMap);
 			if (storage?.via === 'node') add(storage.kind);
 		}
+		for (const id of slotHeldKindIds(slot, nodeMap) ?? []) ids.add(id);
 	};
 	for (const kind of chain.storage) {
 		const node = nodeMap.nodes.get(kind);
@@ -2310,7 +2323,7 @@ function slotStorageChecks(
 		nodeOnly: slots.flatMap(([f, key]) => {
 			const expected = bareTextExpectation(f, nodeMap);
 			if (expected === undefined) return [];
-			const kinds = slotNodeKindIds(f, nodeMap);
+			const kinds = slotHeldKindIds(f, nodeMap);
 			return [kinds === undefined ? ([key, label(f), expected] as const) : ([key, label(f), expected, kinds] as const)];
 		}),
 		booleans: slots.filter(([f]) => storageOf(f).kind === 'boolean').map(([f, key]) => [key, label(f)] as const),
@@ -2364,7 +2377,7 @@ export function admitStatement(
 
 function finalRowsOf(slot: AssembledNonterminal, storageKey: string, label: string, nodeMap: NodeMap): NonNullable<StructureRow['final']> {
 	const seat = finalSeatOf(slot);
-	return seat === undefined ? [] : [[storageKey, label, slotNodeKindIds(seat.rest, nodeMap) ?? [], slotNodeKindIds(seat.last, nodeMap) ?? []]];
+	return seat === undefined ? [] : [[storageKey, label, slotHeldKindIds(seat.rest, nodeMap) ?? [], slotHeldKindIds(seat.last, nodeMap) ?? []]];
 }
 
 export function listStructureRow(node: AssembledList | AssembledAlias<AssembledList>, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): StructureRow | undefined {

@@ -6117,23 +6117,13 @@ export const structure: StructureTable = Object.freeze({
 			['_type_argument_list', 'GenericName.typeArgumentList', 'a built TypeArgumentList', [329]]
 		],
 		hoisted: [['typeArgumentList', 'GenericName.typeArgumentList', 'a built TypeArgumentList', [329, 330]]],
-		narrowings: [
-			[
-				'a generic_name whose typeArgumentList is bool_keyword / byte_keyword / char_keyword / decimal_keyword / double_keyword / float_keyword / int_keyword / long_keyword / object_keyword / sbyte_keyword / short_keyword / string_keyword / uint_keyword / ulong_keyword / ushort_keyword / nint_keyword / nuint_keyword / void_keyword / type / implicit_type',
-				[['typeArgumentList', [51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 330, 331], true]]
-			]
-		],
+		narrowings: [['a generic_name whose typeArgumentList is type', [['typeArgumentList', [330], true]]]],
 		config: ['type', 'typeArgumentList']
 	},
 	329: {
 		kind: 'type_argument_list',
 		nodeOnly: [['_types', 'TypeArgumentList.types', 'a built Type', [330]]],
-		narrowings: [
-			[
-				'a type_argument_list whose types is bool_keyword / byte_keyword / char_keyword / decimal_keyword / double_keyword / float_keyword / int_keyword / long_keyword / object_keyword / sbyte_keyword / short_keyword / string_keyword / uint_keyword / ulong_keyword / ushort_keyword / nint_keyword / nuint_keyword / void_keyword / type / implicit_type',
-				[['types', [51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 330, 331], true]]
-			]
-		],
+		narrowings: [['a type_argument_list whose types is type', [['types', [330], true]]]],
 		lists: [['types', true, 0]]
 	},
 	332: {
@@ -6198,7 +6188,7 @@ export const structure: StructureTable = Object.freeze({
 		kind: 'calling_convention',
 		required: [['_convention', 'convention']],
 		single: [['_convention', 'CallingConvention.convention']],
-		nodeOnly: [['_convention', 'CallingConvention.convention', 'a built CallingConventionArm', [528]]],
+		nodeOnly: [['_convention', 'CallingConvention.convention', 'a built CallingConventionArm', [50, 528]]],
 		config: ['convention']
 	},
 	340: {
@@ -6654,7 +6644,7 @@ export const structure: StructureTable = Object.freeze({
 			['_elements', 'ListPattern.elements', 'a built ListPatternElements', [516]],
 			['_name', 'ListPattern.name', 'a built VariableDesignation', [397]]
 		],
-		hoisted: [['name', 'ListPattern.name', 'a built VariableDesignation', [1, 397, 398]]],
+		hoisted: [['name', 'ListPattern.name', 'a built VariableDesignation', [1, 87, 397, 398]]],
 		config: ['elements', 'name']
 	},
 	388: {
@@ -6859,8 +6849,8 @@ export const structure: StructureTable = Object.freeze({
 				'PointerIndirectionExpression.expression',
 				'buildIdentifier(\u2026)',
 				[
-					1, 328, 405, 406, 407, 422, 425, 426, 427, 432, 434, 435, 442, 444, 445, 446, 450, 451, 452, 454, 455, 456,
-					457, 463, 467, 468, 469, 471, 472, 473, 475, 476
+					1, 37, 44, 328, 405, 406, 407, 422, 425, 426, 427, 432, 434, 435, 442, 444, 445, 446, 450, 451, 452, 454, 455,
+					456, 457, 463, 467, 468, 469, 471, 472, 473, 475, 476
 				]
 			]
 		],
@@ -7092,23 +7082,14 @@ export const structure: StructureTable = Object.freeze({
 				'InvocationExpression.function',
 				'buildIdentifier(\u2026)',
 				[
-					1, 328, 405, 422, 426, 427, 434, 435, 442, 444, 445, 446, 450, 451, 452, 454, 455, 456, 457, 463, 467, 468,
-					469, 471, 472, 473, 475, 476
+					1, 37, 44, 328, 405, 422, 426, 427, 434, 435, 442, 444, 445, 446, 450, 451, 452, 454, 455, 456, 457, 463, 467,
+					468, 469, 471, 472, 473, 475, 476
 				]
 			],
 			['_arguments', 'InvocationExpression.arguments', 'a built ArgumentList', [313]]
 		],
 		hoisted: [['arguments', 'InvocationExpression.arguments', 'a built ArgumentList', [313, 315]]],
-		folds: [
-			[
-				'_function',
-				'invocation_expression.function',
-				328,
-				[
-					'a generic_name whose typeArgumentList is bool_keyword / byte_keyword / char_keyword / decimal_keyword / double_keyword / float_keyword / int_keyword / long_keyword / object_keyword / sbyte_keyword / short_keyword / string_keyword / uint_keyword / ulong_keyword / ushort_keyword / nint_keyword / nuint_keyword / void_keyword / type / implicit_type'
-				]
-			]
-		],
+		folds: [['_function', 'invocation_expression.function', 328, ['a generic_name whose typeArgumentList is type']]],
 		config: ['function', 'arguments']
 	},
 	428: {
@@ -7183,8 +7164,8 @@ export const structure: StructureTable = Object.freeze({
 				'ElementAccessExpression.object',
 				'buildIdentifier(\u2026)',
 				[
-					1, 328, 405, 422, 426, 427, 434, 435, 442, 444, 445, 446, 450, 451, 452, 454, 455, 456, 457, 463, 467, 468,
-					469, 471, 472, 473, 475, 476
+					1, 37, 44, 328, 405, 422, 426, 427, 434, 435, 442, 444, 445, 446, 450, 451, 452, 454, 455, 456, 457, 463, 467,
+					468, 469, 471, 472, 473, 475, 476
 				]
 			],
 			['_subscript', 'ElementAccessExpression.subscript', 'a built BracketedArgumentList', [323]]
@@ -7268,8 +7249,8 @@ export const structure: StructureTable = Object.freeze({
 				'MemberAccessExpression.object',
 				'buildIdentifier(\u2026)',
 				[
-					1, 325, 328, 341, 405, 422, 426, 427, 434, 435, 442, 444, 445, 446, 450, 451, 452, 454, 455, 456, 457, 463,
-					467, 468, 469, 471, 472, 473, 475, 476
+					1, 37, 44, 325, 328, 341, 405, 422, 426, 427, 434, 435, 442, 444, 445, 446, 450, 451, 452, 454, 455, 456, 457,
+					463, 467, 468, 469, 471, 472, 473, 475, 476
 				]
 			],
 			['_property', 'MemberAccessExpression.property', 'buildIdentifier(\u2026)', [1, 328]]
@@ -7659,8 +7640,8 @@ export const structure: StructureTable = Object.freeze({
 				'RangeExpression.end',
 				'buildIdentifier(\u2026)',
 				[
-					1, 328, 405, 406, 407, 422, 425, 426, 427, 432, 434, 435, 442, 444, 445, 446, 450, 451, 452, 454, 455, 456,
-					457, 463, 467, 468, 469, 471, 472, 473, 475, 476
+					1, 37, 44, 328, 405, 406, 407, 422, 425, 426, 427, 432, 434, 435, 442, 444, 445, 446, 450, 451, 452, 454, 455,
+					456, 457, 463, 467, 468, 469, 471, 472, 473, 475, 476
 				]
 			]
 		],
@@ -8108,7 +8089,7 @@ export const structure: StructureTable = Object.freeze({
 			['_preproc_if_text2', 'PreprocLine.preprocIfText2']
 		],
 		nodeOnly: [
-			['_content', 'PreprocLine.content', 'a built PreprocLineArm1 / PreprocLineArm2', [523, 524]],
+			['_content', 'PreprocLine.content', 'a built PreprocLineArm1 / PreprocLineArm2', [128, 151, 523, 524]],
 			['_preproc_if_text2', 'PreprocLine.preprocIfText2', 'buildPreprocIfText2(\u2026)', [143]]
 		],
 		config: ['content', 'preprocIfText2']
@@ -8235,7 +8216,7 @@ export const structure: StructureTable = Object.freeze({
 	516: {
 		kind: 'list_pattern_elements',
 		nonEmpty: [['_item', 'list_pattern_elements.elements']],
-		nodeOnly: [['_item', 'ListPatternElements.items', 'a built Pattern / SlicePattern', [381, 537]]],
+		nodeOnly: [['_item', 'ListPatternElements.items', 'a built Pattern / SlicePattern', [127, 381, 537]]],
 		lists: [['items', false, 0]],
 		options: ['delimiter']
 	},
@@ -8372,7 +8353,7 @@ export const structure: StructureTable = Object.freeze({
 	},
 	528: {
 		kind: 'calling_convention_arm',
-		nodeOnly: [['_element', 'CallingConventionArm.elements', 'buildIdentifier(\u2026)', [1]]],
+		nodeOnly: [['_element', 'CallingConventionArm.elements', 'buildIdentifier(\u2026)', [1, 169, 170, 171, 172]]],
 		lists: [['elements', false, 0]]
 	},
 	529: {
@@ -8675,8 +8656,8 @@ export const structure: StructureTable = Object.freeze({
 				'PostfixUnaryExpressionUpdate.argument',
 				'buildIdentifier(\u2026)',
 				[
-					1, 328, 405, 422, 426, 427, 434, 435, 442, 444, 445, 446, 450, 451, 452, 454, 455, 456, 457, 463, 467, 468,
-					469, 471, 472, 473, 475, 476
+					1, 37, 44, 328, 405, 422, 426, 427, 434, 435, 442, 444, 445, 446, 450, 451, 452, 454, 455, 456, 457, 463, 467,
+					468, 469, 471, 472, 473, 475, 476
 				]
 			]
 		],
@@ -8693,8 +8674,8 @@ export const structure: StructureTable = Object.freeze({
 				'PostfixUnaryExpressionNonNull.expression',
 				'buildIdentifier(\u2026)',
 				[
-					1, 328, 405, 422, 426, 427, 434, 435, 442, 444, 445, 446, 450, 451, 452, 454, 455, 456, 457, 463, 467, 468,
-					469, 471, 472, 473, 475, 476
+					1, 37, 44, 328, 405, 422, 426, 427, 434, 435, 442, 444, 445, 446, 450, 451, 452, 454, 455, 456, 457, 463, 467,
+					468, 469, 471, 472, 473, 475, 476
 				]
 			]
 		],
@@ -8931,8 +8912,8 @@ export const structure: StructureTable = Object.freeze({
 				'ConditionalAccessExpressionMember.object',
 				'buildIdentifier(\u2026)',
 				[
-					1, 328, 405, 422, 426, 427, 434, 435, 442, 444, 445, 446, 450, 451, 452, 454, 455, 456, 457, 463, 467, 468,
-					469, 471, 472, 473, 475, 476
+					1, 37, 44, 328, 405, 422, 426, 427, 434, 435, 442, 444, 445, 446, 450, 451, 452, 454, 455, 456, 457, 463, 467,
+					468, 469, 471, 472, 473, 475, 476
 				]
 			],
 			[
@@ -8968,8 +8949,8 @@ export const structure: StructureTable = Object.freeze({
 				'ConditionalAccessExpressionSubscript.object',
 				'buildIdentifier(\u2026)',
 				[
-					1, 328, 405, 422, 426, 427, 434, 435, 442, 444, 445, 446, 450, 451, 452, 454, 455, 456, 457, 463, 467, 468,
-					469, 471, 472, 473, 475, 476
+					1, 37, 44, 328, 405, 422, 426, 427, 434, 435, 442, 444, 445, 446, 450, 451, 452, 454, 455, 456, 457, 463, 467,
+					468, 469, 471, 472, 473, 475, 476
 				]
 			],
 			[

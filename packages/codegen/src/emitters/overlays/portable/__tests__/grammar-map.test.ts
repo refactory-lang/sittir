@@ -49,7 +49,7 @@ describe('emitGrammarMap, rust', () => {
 
 	it('declares the map over the grammar features, and asserts it fits the vocabulary in a type test outside the package type-check', () => {
 		expect(map).toContain(
-			'export interface RustMap extends V.GrammarMap {\n\treadonly features: V.RustFeatures;\n\treadonly overrides: {\n'
+			'export interface RustMap extends V.GrammarMap {\n\treadonly kinds: TSKindId;\n\treadonly features: V.RustFeatures;\n\treadonly overrides: {\n'
 		);
 		expect(map).not.toContain('V.Fits');
 		expect(fits.split('\n')).toEqual([

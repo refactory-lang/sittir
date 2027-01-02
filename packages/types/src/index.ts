@@ -953,7 +953,7 @@ type ConfigHoistedValue<T, K extends keyof FieldsOf<T>> =
 		: IsKindEnumSlot<FieldInputType<T, K>> extends true
 			? Admit<FieldInputType<T, K>> | UndefinedIfOptional<FieldsOf<T>, K>
 			: IsCountedKeyword<FieldInputType<T, K>> extends true
-				? number | UndefinedIfOptional<FieldsOf<T>, K>
+				? FieldInputType<T, K> | UndefinedIfOptional<FieldsOf<T>, K>
 				: Admit<AdmitSlotInput<FieldInputType<T, K>>> | UndefinedIfOptional<FieldsOf<T>, K>;
 
 /** @internal — `undefined` for a key an input may omit (`RequiredKeys`), never for one it must supply. */
@@ -1155,7 +1155,7 @@ type WidenBrandMembers<T> = T extends { readonly __booleanKeyword__?: unknown }
 	: T extends { readonly __kindEnum__?: unknown }
 		? KindEnumText<T> | T
 		: T extends { readonly __countedKeyword__?: unknown }
-			? number
+			? T
 			: never;
 
 /** @internal — the array members of a slot union, each widened on its own:

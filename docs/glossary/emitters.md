@@ -11428,7 +11428,7 @@ A positional value's or a rest's refusing form (`refusingParam`), over the param
 
 ### `packages/codegen/src/emitters/factories.ts::refusingSlots`
 
-A config's refusing form: one type parameter per node-valued config slot (`storesNodes`), constrained by the config's own field type and mapped through `RefusingConfig`, which also takes the node type (`nodeType`), whose words its refusal reads per key, when one of the slots refuses words (`wordSiteOf`). Each is named `<ConfigKey>Slot`, so it cannot shadow a name the signature itself uses (`ReturnType`, `T`). A config with numeric text slots keeps its literal check's parameter first, generic over the whole config, so TypeScript's excess-property check no longer reaches the config; it refuses an undeclared key through `RefuseUndeclared` with the strict config as its declared input. `undefined` when the config has neither.
+A config's refusing form: one type parameter per config slot that holds nodes or a count (`refusedConfigSlots`), constrained by the config's own field type and mapped through `RefusingConfig`, which also takes the node type (`nodeType`), whose words its refusal reads per key, when one of the slots refuses words (`wordSiteOf`). Each is named `<ConfigKey>Slot`, so it cannot shadow a name the signature itself uses (`ReturnType`, `T`). A config with numeric text slots keeps its literal check's parameter first, generic over the whole config, so TypeScript's excess-property check no longer reaches the config; it refuses an undeclared key through `RefuseUndeclared` with the strict config as its declared input. `undefined` when the config has neither.
 
 ### `packages/codegen/src/emitters/factories.ts::publicParams`
 
@@ -13436,6 +13436,14 @@ The declared type a positional or list builder's refusal walks for a slot that r
 ### `packages/codegen/src/emitters/factories.ts::WORD_TEXT_PARAMS`
 
 The type parameters of a word kind's leaf builders: `<const W extends string>`, so the text a caller passes is inferred as its literal and the builder returns `LeafLiteral<Kind, W>`. A word placed in a slot is then checked against the words the slot refuses at compile time. Text known only as `string` stays `string` and is checked at run time where the word is made. The guarded builder narrows its own parameter to `W extends <reserved words> ? never : W`.
+
+### `packages/codegen/src/emitters/factories.ts::slotHeldKindIds`
+
+The kind ids a slot's structure row names: those of the nodes it holds (`slotNodeKindIds`) and of the words it stores by id. A word that is a member of a kind the slot holds is left out, because the engine's membership table, built from the same members (`membershipKindsOf`), already admits it. Every row that lists kinds reads it, a wrapper chain's (`hoistedKindIds`) and a fold's reads (`foldReadsUnder`) among them: a word one of them left out would be refused under `'runtime'` although the slot takes it. `undefined` when one of the slot's kinds has no id, unless the slot holds words alone; such a row names no kinds and the check lets every node pass.
+
+### `packages/codegen/src/emitters/factories.ts::foldConfigSlots`
+
+The slots of a config that can tell a fold's kinds apart: those that hold nodes, and those whose values one folded kind gives fewer of. `foldSlotsOf` and the fold's built type read it. `refusedConfigSlots` adds the counts, whose numbers a strict builder refuses a kind id among.
 
 ### `packages/codegen/src/emitters/factories.ts::finalRowsOf`
 

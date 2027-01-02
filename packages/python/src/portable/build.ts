@@ -99754,22 +99754,71 @@ export const portableBuild = placingBuilds({
 		boolean: Object.assign(literal_boolean, { false: literal_boolean_false, true: literal_boolean_true }),
 		ellipsis: literal_ellipsis,
 		null: literal_null,
-		number: Object.assign(literal_number, {
-			float: Object.assign(literal_number_float, {
-				leading_point: literal_number_float_leading_point,
-				scientific: literal_number_float_scientific
-			}),
-			integer: Object.assign(literal_number_integer, {
-				big: Object.assign(literal_number_integer_big, {
-					binary: literal_number_integer_big_binary,
-					hex: literal_number_integer_big_hex,
-					octal: literal_number_integer_big_octal
-				}),
-				binary: literal_number_integer_binary,
-				hex: literal_number_integer_hex,
-				imaginary: literal_number_integer_imaginary,
-				octal: literal_number_integer_octal
-			})
+		number: Object.assign(literal_number as StatedBuild<typeof literal_number, PythonMap, 'literal.number'>, {
+			float: Object.assign(
+				literal_number_float as StatedBuild<typeof literal_number_float, PythonMap, 'literal.number.float'>,
+				{
+					leading_point: literal_number_float_leading_point as StatedBuild<
+						typeof literal_number_float_leading_point,
+						PythonMap,
+						'literal.number.float.leading_point'
+					>,
+					scientific: literal_number_float_scientific as StatedBuild<
+						typeof literal_number_float_scientific,
+						PythonMap,
+						'literal.number.float.scientific'
+					>
+				}
+			),
+			integer: Object.assign(
+				literal_number_integer as StatedBuild<typeof literal_number_integer, PythonMap, 'literal.number.integer'>,
+				{
+					big: Object.assign(
+						literal_number_integer_big as StatedBuild<
+							typeof literal_number_integer_big,
+							PythonMap,
+							'literal.number.integer.big'
+						>,
+						{
+							binary: literal_number_integer_big_binary as StatedBuild<
+								typeof literal_number_integer_big_binary,
+								PythonMap,
+								'literal.number.integer.big.binary'
+							>,
+							hex: literal_number_integer_big_hex as StatedBuild<
+								typeof literal_number_integer_big_hex,
+								PythonMap,
+								'literal.number.integer.big.hex'
+							>,
+							octal: literal_number_integer_big_octal as StatedBuild<
+								typeof literal_number_integer_big_octal,
+								PythonMap,
+								'literal.number.integer.big.octal'
+							>
+						}
+					),
+					binary: literal_number_integer_binary as StatedBuild<
+						typeof literal_number_integer_binary,
+						PythonMap,
+						'literal.number.integer.binary'
+					>,
+					hex: literal_number_integer_hex as StatedBuild<
+						typeof literal_number_integer_hex,
+						PythonMap,
+						'literal.number.integer.hex'
+					>,
+					imaginary: literal_number_integer_imaginary as StatedBuild<
+						typeof literal_number_integer_imaginary,
+						PythonMap,
+						'literal.number.integer.imaginary'
+					>,
+					octal: literal_number_integer_octal as StatedBuild<
+						typeof literal_number_integer_octal,
+						PythonMap,
+						'literal.number.integer.octal'
+					>
+				}
+			)
 		}),
 		string: Object.assign(literal_string as StatedBuild<typeof literal_string, PythonMap, 'literal.string'>, {
 			bytes: Object.assign(

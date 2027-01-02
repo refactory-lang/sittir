@@ -2421,7 +2421,10 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		return typeRef(uses('StatedInput'), 'I', type, input.map, t.literalType(str(path)));
 	};
 	const nameBuilders = new Set(tableSeats.flatMap((seat) => (seat.leaf === undefined || seat.wordSite === undefined ? [] : [seat.leaf])));
-	const takesNames = (path: string): boolean => (rowOf(path)?.arms ?? []).some((arm) => arm.slots.length > 0 || (arm.builder !== undefined && nameBuilders.has(arm.builder)));
+	const takesNamesOrNumbers = (path: string): boolean => {
+		const value = input.valueBuilds?.[path];
+		return value?.integer !== undefined || value?.float !== undefined || (rowOf(path)?.arms ?? []).some((arm) => arm.slots.length > 0 || arm.scalar !== undefined || (arm.builder !== undefined && nameBuilders.has(arm.builder)));
+	};
 	const rooted = (path: string, type: TypeNode, statements: readonly Statement[], returns?: RootReturn): void => {
 		if (returns?.input === undefined) pathFunctions.push(constant(identifierOf(path), arrow('input', type, block(...statements), returns?.type)));
 		else {
@@ -2608,7 +2611,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 	const placing = table.slotLayouts !== undefined;
 	const live = new Set(pathFunctions.length === 0 ? roots : [...roots, 'counted', ...(placing ? ['placingBuilds'] : [])]);
 	for (const name of live) for (const next of deps.get(name) ?? []) live.add(next);
-	if (pathsOf(root).some((path) => !statedRoots.has(path) && takesNames(path))) live.add('StatedBuild');
+	if (pathsOf(root).some((path) => !statedRoots.has(path) && takesNamesOrNumbers(path))) live.add('StatedBuild');
 	const slotsDeclarations = sorted([...settled].filter(([key]) => live.has(`${key}$Slots`)), ([key]) => key).map(([key, slots]) => slotsDeclaration(key, slots));
 	const unions = new InternedUnions<TypeNode>('_I', String);
 	const declared = (name: string, types: readonly TypeNode[]): Statement => t.typeAliasDeclaration({ name, value: union(types.length === 0 ? [neverType] : types) });
@@ -2640,7 +2643,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		const children = obj(sorted(node.children, ([segment]) => segment).map(([segment, child]) => [segment, surface(child)] as const));
 		if (node.path === undefined) return children;
 		const own = id(identifierOf(node.path));
-		const built = statedRoots.has(node.path) || !takesNames(node.path) ? own : paren(t.asExpression({ expression: own, type: typeRef('StatedBuild', t.typeQuery(own), input.map, t.literalType(str(node.path))) }));
+		const built = statedRoots.has(node.path) || !takesNamesOrNumbers(node.path) ? own : paren(t.asExpression({ expression: own, type: typeRef('StatedBuild', t.typeQuery(own), input.map, t.literalType(str(node.path))) }));
 		return node.children.size === 0 ? built : call(dot(id('Object'), 'assign'), built, children);
 	};
 	const clauseOf = (names: readonly string[]) => {

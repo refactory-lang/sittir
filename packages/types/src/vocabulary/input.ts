@@ -1,4 +1,5 @@
 import type { AtMostOneArray, LeafLiteral, NamedWords, NodeMarker, RefusedWord } from '../index.ts';
+import type { IsKindConstant } from '../type-utils.ts';
 import type { DefaultForms } from './contract.ts';
 import type { Formed, FormsRead, GrammarMap, NodeInput, NodesAt, OnlyText, Paths, Read, Valued } from './map.ts';
 import type { Missing, NamedModifiers } from './utils.ts';
@@ -122,32 +123,37 @@ type RefusingText<V, G extends GrammarMap, Words> = V extends unknown ? (NameTex
 
 type PathsOf<V> = V extends { readonly $path: infer S } ? S : never;
 
-type Refusing<V, G extends GrammarMap, Words, Path, Root extends boolean = false> = 0 extends 1 & V ? V : V extends string | NodeMarker ? RefusingText<V, G, Words> : V extends object ? RefusingWithin<V, G, Path, Words, Root> : V;
+type Refusing<V, G extends GrammarMap, Words, Path, Root extends boolean = false> = 0 extends 1 & V ? V : V extends string | NodeMarker ? RefusingText<V, G, Words> : V extends object ? RefusingWithin<V, G, Path, Words, Root> : RefusingKind<V, G>;
+
+type RefusingKind<V, G extends GrammarMap> = V extends G['kinds'] ? (IsKindConstant<V> extends true ? 'a kind id, where a number is taken' : V) : V;
 
 type RefusingAt<V, G extends GrammarMap, P, M, Words, Several = IsUnion<PathsOf<V>>> = 0 extends 1 & V
 	? V
 	: V extends readonly unknown[]
-		? { readonly [I in keyof V]: RefusingAt<V[I], G, P, M, Words> }
+		? V extends NodeMarker
+			? V
+			: { readonly [I in keyof V]: RefusingAt<V[I], G, P, M, Words> }
 		: Refusing<V, G, Words, Several extends true ? never : PathGiven<G, P, M, V>>;
 
-type RefusingWithin<V, G extends GrammarMap, P, Words, Root extends boolean> = [P] extends [never]
-	? V
-	: {
-			readonly [M in keyof V]: M extends '$value'
-				? P extends PlainName
-					? RefusingText<V[M], G, Words | WordsAt<G, P, '$value'>>
-					: V[M]
-				: M extends `$${string}`
-					? V[M]
-					: RefusingAt<V[M], G, P, M, WordsUnless<Root extends true ? RootWordsAt<G, P, M> : WordsAt<G, P, M>, V>>;
-		};
+type RefusingWithin<V, G extends GrammarMap, P, Words, Root extends boolean> = {
+	readonly [M in keyof V]: M extends '$value'
+		? [P] extends [never]
+			? RefusingKind<V[M], G>
+			: P extends PlainName
+				? RefusingText<V[M], G, Words | WordsAt<G, P, '$value'>>
+				: RefusingKind<V[M], G>
+		: M extends `$${string}`
+			? V[M]
+			: RefusingAt<V[M], G, P, M, WordsUnless<Root extends true ? RootWordsAt<G, P, M> : WordsAt<G, P, M>, V>>;
+};
 
 type RefusingBuild<I, G extends GrammarMap, P> = P extends keyof DefaultForms ? RefusingBuild<I, G, DefaultForms[P]> : Refusing<I, G, RootWordsAt<G, P, '$value'>, P, true>;
 
 /**
  * A build's parameter: `T`, for an input `I` that is inferred as it is written. A reserved word in it, as the text of a name at any depth, is
  * refused where it stands if the language's builder refuses it when it is called. A text whose type doesn't say what it is passes, and is
- * checked then. So is a structure whose type allows several paths.
+ * checked then. So is a reserved word directly in a structure whose type allows several paths. A kind id of the language is refused where a
+ * number is taken, at any depth: a portable build takes no kind id and would write it as that number.
  *
  * @typeParam I - the input as inferred.
  * @typeParam T - what the path's build takes.
