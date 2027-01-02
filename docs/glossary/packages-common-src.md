@@ -2503,11 +2503,11 @@ The build of a path that adds the names of listed modifiers to what it is given.
 
 ### `packages/common/src/portable/steps.ts::withModifiers`
 
-A build's input with the modifiers of steps: added to those the structure states, each once. The names of the steps are given each once (`listing`), so they are compared only with names the structure states. A bare value becomes a structure with that `$value`, and no input one with only the modifiers. A list, a node or `null` stays what it is, since the build refuses it with its own message.
+A build's input with the modifiers of steps: added to those the structure states, each once. The names of the steps are given each once (`listing`), so they are compared only with names the structure states. Anything but a structure stays what it is, a bare value too, so the path's own build refuses it in its own words.
 
 ### `packages/common/src/portable/steps.ts::unstepped`
 
-Refuses the values a chain has chosen where no path holds them all, by their names: two values of one fact, a narrower value without its wider one, or values that no form has together. The types refuse each of these, so it is reached from untyped code. The bits of `values` stand in the order of `facts`.
+Refuses the values a chain has chosen where no path holds them all, by their names: two values of one fact, a narrower value without its wider one, or values that no form has together. Where the values exist in another order, it names that order, and a narrower value is named with every value it can follow. The types refuse each of these, so it is reached from untyped code. The bits of `values` stand in the order of `facts`.
 
 ### `packages/common/src/portable/steps.ts::PathBuild`
 

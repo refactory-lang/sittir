@@ -441,12 +441,12 @@ The numbers are those of the generated files. A path that only has a builder for
 - Test: `packages/tools/src/__tests__/portable-generated-build.test.ts`, `packages/types/tests/portable-engine.test-d.ts`, `packages/types/tests/vocabulary-consumers.test-d.ts`, `packages/<lang>/tests/modifier-steps.portable.test-d.ts`
 
 **Interfaces:**
-- Produces, in `@semmetree/types`, once for all languages. `F` maps each path to its build function and `L` each path to the values that can follow and the path they lead to. The generator writes both per language, as interfaces that the module doesn't export.
+- Produces, in `@semmetree/types`, once for all languages. `Builds` maps each path to its build function, `Leads` each path to the values that can follow and the path they lead to, and `Wraps` a path whose modifier a node around it writes to that node's type. The generator writes the three per language, as interfaces that the module doesn't export.
 
 ```ts
-export type ModifierSteps<F, L, G extends GrammarMap, P, N = never> = F[P & keyof F]
-	& { readonly [M in Exclude<ModifiersAt<G, P>, N>]: ModifierSteps<F, L, G, P, N | M> }
-	& { readonly [S in keyof L[P & keyof L]]: ModifierSteps<F, L, G, L[P & keyof L][S], N> };
+export type ModifierSteps<Builds, Leads, Wraps, G extends GrammarMap, P, Listed = never> = SteppedBuild<Builds, Wraps, G, P, Listed>
+	& { readonly [M in Exclude<ModifiersAt<G, P>, Listed>]: ModifierSteps<Builds, Leads, Wraps, G, P, Listed | M> }
+	& { readonly [S in keyof Leads[P & keyof Leads]]: ModifierSteps<Builds, Leads, Wraps, G, Leads[P & keyof Leads][S], Listed> };
 ```
 
 - [ ] **Step 1: The marks, test first.** `ModifierOf<'receiver'>` on a method's `static` and `class`, `ModifierOf<'presence'>` on a field's and an auto-accessor's `optional` and `definite`. The generator lists each kind's modifiers from the marks, the facts and `$modifiers`. Expected: typescript's `declaration.member.method` lists `static`, `public`, `protected`, `private`, `private_name`, and its names in `$modifiers`; rust's `declaration.function` has `restricted` beneath `public`; `signature`, `record`, `init` and `abstract` beneath `signature` are in no list. The fact's name is the user's choice (2027-01-01: "presence (Recommended)").
