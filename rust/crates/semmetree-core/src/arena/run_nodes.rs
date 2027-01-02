@@ -776,6 +776,7 @@ impl Walk<'_> {
             return stored_bytes(self.arena, Holder::alone(known), at).map(|StoredBytes { whole, own, .. }| (whole, own));
         }
         let bytes = Holder::of_text(at, text)?.bytes.ok_or(malformed("a record with no bytes", at))?;
+        Holder::alone(known).check(self.arena, at, Some(bytes));
         Ok((bytes, bytes))
     }
 

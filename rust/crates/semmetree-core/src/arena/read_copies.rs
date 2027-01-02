@@ -747,3 +747,67 @@ fn a_turn_adds_a_bounded_part_of_a_wide_list_whose_holder_moves_at_once_with_an_
     arena.finish_moves(copy, None).expect("moved");
     assert_eq!((texts(&arena, copy), arena.moves_wait()), (read, false));
 }
+
+/// What `Holder::check` refuses (`read-debug-checks`): each test hands a
+/// reader a holder or a start that is not the value's.
+#[cfg(feature = "read-debug-checks")]
+mod holder_checks {
+    use super::super::{Holder, NamedBytes, RunNodes, RunTable, TextPlace};
+    use super::*;
+
+    /// Two records of the root's list, the second with a child.
+    fn two_records(arena: &mut ArenaChunks) -> Parsed {
+        parse_with(arena, TEXT, &node(0..44, vec![Item(node(0..6, Vec::new())), Item(node(10..30, vec![Child(node(12..14, Vec::new()))]))]), &[])
+    }
+
+    fn read_under(arena: &ArenaChunks, holder: Address, at: Address) {
+        let holder = Holder::of(arena, Holder::NONE, holder).expect("the holder");
+        super::super::record_bytes(arena, holder, at).expect("its bytes");
+    }
+
+    #[test]
+    fn a_record_is_read_under_the_one_that_holds_it() {
+        let mut arena = Builder::new().arena;
+        let Parsed { records, .. } = two_records(&mut arena);
+        for (holder, at) in [(0, 1), (0, 2), (2, 3)] {
+            read_under(&arena, records[holder], records[at]);
+        }
+    }
+
+    #[test]
+    #[should_panic(expected = "holds no value at")]
+    fn a_record_is_refused_under_the_one_written_before_its_holder() {
+        let mut arena = Builder::new().arena;
+        let Parsed { records, .. } = two_records(&mut arena);
+        read_under(&arena, records[1], records[3]);
+    }
+
+    #[test]
+    #[should_panic(expected = "holds no value at")]
+    fn a_record_is_refused_under_one_with_a_long_list_that_does_not_name_it() {
+        let mut arena = Builder::new().arena;
+        let long = (0..300).map(|_| Leaf(1..2)).collect();
+        let Parsed { records, .. } = parse_with(&mut arena, TEXT, &node(0..44, vec![Item(node(0..6, long)), Item(node(10..30, Vec::new()))]), &[]);
+        read_under(&arena, records[1], records[2]);
+    }
+
+    fn walk_from(shifted: u32) {
+        let mut arena = Builder::new().arena;
+        let Parsed { records, side } = two_records(&mut arena);
+        let source = read_source(&arena, side).expect("its source");
+        let bytes = NamedBytes::of(&arena, source, Some(side)).expect("its bytes");
+        let place = TextPlace { entry: source, start: 10 + shifted };
+        RunNodes::holding(&arena, bytes, (records[2], Some(place)), &RunTable::default(), shape_of(&arena)).map(drop).expect("its node");
+    }
+
+    #[test]
+    fn a_walk_starts_where_its_caller_says_the_record_does() {
+        walk_from(0);
+    }
+
+    #[test]
+    #[should_panic(expected = "its namer said")]
+    fn a_walk_is_refused_from_a_record_that_starts_elsewhere_than_its_caller_says() {
+        walk_from(1);
+    }
+}

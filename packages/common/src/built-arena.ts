@@ -2155,9 +2155,8 @@ export class Arena {
 	}
 
 	#checkHeld({ at: holder }: Link, at: number, word: number, item: number, inText: boolean): void {
-		const place = word <= NO_STEP ? undefined : this.writtenPlaces(this.kindAt(holder))?.find((row): row is CellPlace => isCellPlace(row) && row[0] === word);
-		const cell = place === undefined ? undefined : this.#cellAt(holder, place, item);
-		const named = cell === undefined ? at : cell.form === 'child' ? cell.at : cell.form === 'leaf' || cell.form === 'text' ? cell.text : undefined;
+		const cell = word > NO_STEP ? this.#cellAt(holder, this.#cellPlace(this.kindAt(holder), word), item) : undefined;
+		const named = cell?.form === 'leaf' || cell?.form === 'text' ? cell.text : this.#recordAtStep(holder, word, item);
 		if (named !== at) throw new Error(`the record at ${holder} holds ${named}, not ${at}, at word ${word}, item ${item}`);
 		if (word < OWN_LINK && inText && this.kindAt(at) !== ERROR_KIND_ID) throw new Error(`the entry at ${at} beside the record at ${holder} has no text of its own`);
 	}

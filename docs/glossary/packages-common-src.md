@@ -4821,7 +4821,7 @@ Whether a print publishes (`Arena.publish`, `Arena.publishToFile`), and whether 
 
 ### `packages/common/src/built-arena.ts::placement`
 
-Whether the arena checks, at each read of a value's bytes, that the holder its reader came through is the one that holds the value (`checked`): the holder's cell at the value's word and item names it, and an entry of a side has a text of its own, an `ERROR` apart. It also checks each time a link that says where its record's bytes start is asked, that the record's own words say the same, unless the record's chunk was handed out again: a view of a released record is refused elsewhere. Off by default; a test run turns it on.
+Whether the arena checks, at each read of a value's bytes, that the holder its reader came through is the one that holds the value (`checked`): the holder's cell or side at the value's word and item names it, and an entry of a side has a text of its own, an `ERROR` apart. A route to no cell is refused too. It also checks each time a link that says where its record's bytes start is asked, that the record's own words say the same, unless the record's chunk was handed out again: a view of a released record is refused elsewhere. Off by default; a test run turns it on.
 
 ### `packages/common/src/built-arena.ts::Arena::placed`
 

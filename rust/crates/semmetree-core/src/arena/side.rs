@@ -1705,9 +1705,17 @@ impl Holder {
     /// As `of`.
     pub fn named(arena: &dyn ArenaRead, at: Address, known: Known) -> Result<Holder, ArenaError> {
         let Known::Bytes(bytes) = known else { return Self::of(arena, Self::alone(known), at) };
+        let named = Holder { at, bytes: Some(bytes) };
         #[cfg(feature = "read-debug-checks")]
-        assert_eq!(Self::of(arena, Self::NONE, at)?.bytes, Some(bytes), "the bytes of the record at {at:?}, as its namer said them");
-        Ok(Holder { at, bytes: Some(bytes) })
+        named.check_bytes(Self::of(arena, Self::NONE, at)?);
+        Ok(named)
+    }
+
+    /// Checks that this record's namer knew its bytes as `stored`, the record
+    /// from its own words, has them.
+    #[cfg(feature = "read-debug-checks")]
+    fn check_bytes(self, stored: Holder) {
+        assert_eq!(self, stored, "the record at {:?}, as its namer said it and as it says itself", self.at);
     }
 
     /// The record at `at`, whose side record names `text` as its bytes, as
@@ -1748,21 +1756,20 @@ impl Holder {
 
     /// Checks, under `read-debug-checks`, that this record holds
     /// `value`, the address of a record or a leaf's `TextRef`, whose own words
-    /// say that it is `stored`: a cell of it names the value, or an item of a
-    /// list does; and for a record named alone, that it starts where its
-    /// namer says.
+    /// say that it is `stored`: a word of it, up to where the next entry of
+    /// its chunk starts, names the value, or an item of a list one names
+    /// does; and for a record named alone, that it starts where its namer
+    /// says.
     #[cfg_attr(not(feature = "read-debug-checks"), allow(unused_variables, clippy::unused_self, reason = "only the feature compares"))]
-    fn check(self, arena: &dyn ArenaRead, value: Address, stored: Option<Bytes>) {
+    pub(super) fn check(self, arena: &dyn ArenaRead, value: Address, stored: Option<Bytes>) {
         #[cfg(feature = "read-debug-checks")]
         if self.at == Address::NONE {
             let starts = |bytes: Option<Bytes>| bytes.map(|bytes| (bytes.entry, bytes.span.start));
             assert!(self.bytes.is_none() || starts(self.bytes) == starts(stored), "the record at {value:?} is {stored:?}, and its namer said {:?}", self.bytes);
         } else {
-            const MOST_WORDS: u32 = 64;
-            const MOST_ITEMS: usize = 256;
             let names = |word: u32| CellWord(word).address() == value;
-            let in_run = |word: u32| ListCell::of_word(CellWord(word), arena).and_then(|list| Ok(list.cells(arena)?.enumerate().any(|(n, cell)| n >= MOST_ITEMS || cell.address() == value))).unwrap_or(false);
-            let words = || (crate::record::HEADER_WORDS..MOST_WORDS).map_while(|word| arena.word(self.at.offset(word)?).ok());
+            let in_run = |word: u32| ListCell::of_word(CellWord(word), arena).and_then(|list| Ok(list.cells(arena)?.any(|cell| cell.address() == value))).unwrap_or(false);
+            let words = || (crate::record::HEADER_WORDS..).map_while(|word| self.at.offset(word).filter(|&at| !arena.entry_at(at)).and_then(|at| arena.word(at).ok()));
             assert!(words().any(names) || words().any(in_run), "the record at {:?} holds no value at {value:?}", self.at);
         }
     }
